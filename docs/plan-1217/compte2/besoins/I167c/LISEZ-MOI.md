@@ -1,0 +1,19 @@
+# I167c (compte 2, 19.12.2026) — R45, R58 sur la tête reprise/pose-1218-n-essai, echte_daten + sans_kopie AN
+
+## R45 · Motifs 22–02 et 00–06, fractionnable puis indivisible — concept couvert par le repli (aucun correctif)
+Les juges réels (anschluss/gesamtEcht.js, lesen.js) rendent un verdict par Schicht ENTIÈRE ; `teilbar` ne fait que traverser
+(gesamtEcht.js:83, lesen.js:126) ; aucune source ne porte une cause sur une PARTIE de Schicht (22–02 Unterkunft, 00–06 Material).
+La règle elle-même (l0/regeln.js stundenEinmal, dossier/segmente.js) est tenue par l0/__tests__/sechs-versuche.test.js:177 et
+dossier/__tests__/segmente.test.js:64 ; sur vraies données, src/__tests__/c2-echt-r-serie-1219/echt-repli-kopie-1219.test.jsx
+(déjà dans la tête) prouve « nicht gemessen », jamais la Kopie. Statut : **GETESTET-PRÊT (repli prouvé, source absente)**.
+
+## R58 · Covoiturage du lendemain, conducteur changé — défaut c2 corrigé sous clé AUS + un patch C1
+I161d disait « ni l'heure ni le déclencheur ne sont enregistrés ». Mesuré : l'HEURE de la dernière analyse EST enregistrée
+(`state:fahrgemeinschaft_vorschlaege.staende[jour|baustelle]`, fahrgemeinschaft/repository.js vorschlagWert, U8 31.10.2026) ;
+seul le déclencheur ne l'est pas. Le conducteur actuel du véhicule est lisible (fuhrpark.zuordnungen, déjà dans appStand).
+`fix:v2_fahrer_echt_1219` (I160e) traite R09 (permis, véhicule gardé) : ce n'est pas le lecteur de R58 (il ne lit pas les propositions).
+- c2 (branche) : `src/modules/v2/ansicht/fahrgemeinschaft/fgEcht.js` sous `concept:v2_fg_echt_1219` (AUS), fiche, ligne plan.js, banc.
+- C1 (zone anschluss) : `r58-fg/01-fg-vorschlaege-appstand.patch` — zusatz.js lit `state:fahrgemeinschaft_vorschlaege`
+  SEULEMENT si la clé est AN et dépose `fgVorschlaege` ; appStand.js l'ajoute à TEIL_FELDER. Clé AUS : aucune lecture de plus,
+  champ absent. `git apply --check` OK sur 7f29601cca. Banc du patch : `r58-fg/02-patch-probe.test.js.txt` (posé à la main
+  sous src/__tests__/…, 1/1 sous wache, puis retiré).
