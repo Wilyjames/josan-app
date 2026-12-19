@@ -4,6 +4,9 @@
 //  StrategieGF.jsx (InverseEcht) : avec concept:v2_inverse_reel_1219 et concept:v2_abwaegung_rang_1219 absentes ou ≠ « an »,
 //  le Vergleich (Strategie GF + Choix) et l'écran Choix rendent exactement ce que rendait la pose n 1127c6eda2, AVANT le lot.
 //  Fixture rang-aus-empreinte-1219.json : écrite par CE fichier (RANG_AUS_SCHREIBEN=1), d'abord sur la pose n 1127c6eda2, puis (I145, après hotfix3/4 et #149) sur b5537e74a9 SANS le lot (câblage de StrategieGF/Choix/choixWelt défait) ;
+//  I170 (19.12, compte 2) : fixture réécrite par RANG_AUS_SCHREIBEN=1 sur la tête f6a860c6f8 — cause bissectée : 9f027c75d4 (REPRISE, TERRAIN
+//  aus-octet 4/19) sort les 2 règles 2.75rem de V2E_CSS (sans clé) vers ZUGANG_C1_CSS (concept:v2_zugang_c1_1219) : V2E_CSS = octet prod
+//  0cfa530676 ; chaque écran perd ces 257 octets de CSS et rien d'autre (même fixture à 9f027c75d4 et à f6a860c6f8).
 //  ce banc n'importe aucun fichier du lot (il tourne tel quel sur la pose n). Données fictives des écrans. UTC et Berlin.
 // ============================================================
 import fs from "node:fs";
