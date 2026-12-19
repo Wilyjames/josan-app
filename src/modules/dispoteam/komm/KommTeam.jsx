@@ -28,7 +28,7 @@ import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WAL
 import { sakraImTeam, sakraMichBuero } from "./sakraFaden.js"; import SakraZeilenQuelle from "./SakraZeilenQuelle.jsx"; import MaTeamUnterSchirm from "../../maTeamB2/MaTeamUnterSchirm.jsx"; import { istBureau } from "./vollbildWunsch.js";   /* HOTFIX 13.11 : le Sakra-Kanal dans Team (le sous-écran du Team MA) */   // HOTFIX 11.11 rubriques : le MÊME seuil que le plein écran (bureau et tablette)
 import { dispoNachrichtenRepository } from "../repository.js";
 import { koordinationRepository } from "../../koordination/repository.js"; import { nachGesteFrisch } from "../../../lib/glockeFrisch.js";   // AUDIT-1111 komm D1 · Lot 1061-b
-import { dispoKontenLesen } from "../kontenLeser.js";
+import { dispoKontenLesen } from "../kontenLeser.js"; import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // fix:dossier_audit_3_1219
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, baustellenKandidaten, offeneAufgabeMit, dtAusstehendNehmen, dtZielFaden, OEFFNEN_EREIGNIS } from "../logic.js";
 import { hakenStand, reaktionenListe, zitatBauen, tagUndZeit } from "../modern.js";
 import { teamZitatVon, zitateEinmischen } from "../../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message d'Alle ou d'un groupe
@@ -539,8 +539,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   };
 
   // --- Dispo-Team (dispomsgs) : les mêmes calculs que DispoTeamPanel. ---
-  const [konten, setKonten] = useState(null);
-  useEffect(() => { let lebt = true; dispoKontenLesen().then((r) => { if (lebt) setKonten(r.konten); }, () => {}); return () => { lebt = false; }; }, []);
+  const [konten, setKonten] = useState(null); const [kontenGefallen, setKontenGefallen] = useState(false); const profileGefallen = useLeseFehler(auditQuellen(["state:dispoprofiles"]));   // fix:dossier_audit_3_1219
+  useEffect(() => { let lebt = true; dispoKontenLesen().then((r) => { if (lebt) setKonten(r.konten); if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler"); }, () => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }); return () => { lebt = false; }; }, []);
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   // KOMM-12 ⑦c (112500, Proprietaire : « T. Yaffo, Y. Foko… » — « Corrige ») : le nom saisi par chaque compte Dispo (team_anzeigename),
   // relu quand un message ou un membre arrive ; il remplace le nom tiré de l'adresse dans Ganzes Team et dans les lignes de personnes.
@@ -1161,7 +1161,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       <span className="body"><span className="l"><span className="nm">{tt("Neue Gruppe")}</span></span><span className="l"><span className="pv">{tt("Mitglieder auswählen")}</span></span></span></button>}{personen.filter((k) => k.email).map((k) => (
       <button key={k.email} className="row" onClick={() => oeffnen("dm:" + k.email)}><PersonAv foto={fotoVonAdresse(k.email)} ab={avatarFarbe(k.email)} ini={initialen(wer(k))} label={wer(k)} />
         <span className="body"><span className="l"><span className="nm">{wer(k)}</span></span><span className="l"><span className="pv">{tt(DROLE_LABEL[k.drole] || "Disposition")}{k.online ? " · " + tt("online") : ""}</span></span></span></button>))}
-      {!personen.some((k) => k.email) && <div className="empty-l">{tt("Keine Kontakte")}</div>}
+      {!personen.some((k) => k.email) && <div className="empty-l">{tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))}</div>}
       {Array.isArray(msgs) && maVerz.length > 0 && <NeuMitarbeiter mitarbeiter={maVerz} onWahl={(m) => oeffnen(maZeilenId(m.id))} />}</div></>;
   else links = <>
     <div className="lh"><h1>{tt("Chats")}</h1>
