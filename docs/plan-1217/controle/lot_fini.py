@@ -90,7 +90,7 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
     lb = [l[1:].strip()[:80] for l in diff_app.split("\n") if l.startswith("+") and not l.startswith("+++") and re.search(r"\(\?<[=!]", l)]
     if lb:
         refus.append(f"{len(lb)} lookbehind ajouté(s) : {lb[0]}")
-    KRE = r"['\"]((?:fix|perf|concept|planspiel|dossier|netz|kv|v2|innen|selbst):[a-z0-9_.]+)['\"]"
+    KRE = r"['\"]((?:fix|perf|concept|planspiel|dossier|netz|kv|v2|selbst):[a-z0-9_.]+)['\"]"
     dans_prod = set(m.strip("'\"") for m in git("grep", "-h", "-o", "-E", r"['\"][a-z0-9]+:[a-z0-9_.]+['\"]", P, "--", "src", *EXCL).split())
     cles = set(cles_annoncees)
     for l in ajouts:

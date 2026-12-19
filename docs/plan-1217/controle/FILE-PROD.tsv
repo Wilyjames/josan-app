@@ -2,3 +2,10 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T10:47Z	reprise/dossier-audit-1219	929840e1c1	DOSSIER	C1	CONTROLE-OK	-	fix:dossier_audit_1219	base b1eebe51f3 (3 commits)
 2026-12-19T10:47Z	reprise/c2-seul-repli-22-ids-1219	953c8d4122	I172	C2	CONTROLE-OK	-	-	base d3e69bbf24 (2 commits)
 2026-12-19T10:47Z	reprise/c2-seul-i170e-1219	9b5fb068a3	I172	C2	CONTROLE-OK	-	-	base e09a5f2ad1 (2 commits)
+2026-12-19T10:50Z	reprise/rouges-sget-ehrlich-1219	a4592778f0	ROUGES	C2	CONTROLE-OK	-	fix:sget_ehrlich_1219	base b1eebe51f3 (2 commits)
+2026-12-19T10:50Z	reprise/hotfix-prod-planspiel-1219c	f18031c4d9	PLANSPIEL-2	C2	REFUS	-	fix:planspiel_antraege_tuer_1219,innen:gibtesnicht,innen:kraftstoff	épinglé src/modules/planspiel1215/host/PlanspielTor.jsx +2 ; base dbe9faca83 (14 commits) ; sans fiche: innen:gibtesnicht,innen:kraftstoff
+2026-12-19T10:50Z	reprise/c2-seul-i173b-1219	9364e4fb72	I173	C2	CONTROLE-OK	-	-	base b0d7d4449a (1 commits)
+2026-12-19T10:50Z	reprise/c2-seul-audit-parcours-paie-1219	ae44668e74	I173	C2	REFUS	-	-	1 fichier(s) de paie touché(s) (noms seulement, non ouverts) ; base f6a860c6f8 (3 commits)
+2026-12-19T10:50Z	reprise/rouges-lookbehind-1219	a6c4507efd	ROUGES	C2	CONTROLE-OK	-	-	base dbe9faca83 (4 commits)
+2026-12-19T10:50Z	reprise/hotfix-planspiel-netzverlauf-ehrlich-1219	4bccfd8ba7	ROUGES	C2	REFUS	-	fix:planspiel_netzverlauf_ehrlich_1219	ls-remote absent ≠ 4bccfd8ba7 ; base 5f95cf8752 (1 commits)
+2026-12-19T10:50Z	reprise/hotfix-planspiel-boden-1219	7a8562f345	PLANSPIEL	C2	CONTROLE-OK	-	fix:planspiel_boden_1219	base 8620c8d7e9 (2 commits)

@@ -1,7 +1,7 @@
 # PLAN DE TRAVAIL VIVANT — plan 1217 (COORD2 + COORD3)
 
 > Mis à jour par COORD2 à CHAQUE ronde (toutes les 15-30 min). Le compte 3 ne l'écrit pas : il écrit MESSAGES-C3.md.
-> Dernière mise à jour : 19.12.2026 10:50Z (date -u) · PROD = b1eebe51f3 · ESSAI (pose n) = e09a5f2ad1
+> Dernière mise à jour : 19.12.2026 10:58Z (date -u) · PROD = b1eebe51f3 · ESSAI (pose n) = e09a5f2ad1
 
 ## 0. Règle du jeu (ordre du Chef, 19.12)
 - **Rien n'est oublié** : aucune clé laissée éteinte sans décision écrite, aucune migration oubliée, aucun rouge non corrigé.
@@ -46,11 +46,11 @@ Contrôles faits : chasse stricte Planspiel prod VERTE (QUELLEN), non-régressio
 | # | Voie | Lot | Sha | Propriétaire | Condition restante | Clés à allumer après |
 |---|---|---|---|---|---|---|
 | 1 | H | DOSSIER audit | 929840e1c1 (CONTROLE-OK) | C2/DOSSIER | banc sous wache + OK SELBST | fix:dossier_audit_1219 |
-| 2 | H | ROUGES sget ehrlich (3 faux verts, risque d'écriture) | attendu 11:20Z | C2/ROUGES | PRÊT + lot_fini + SELBST | fix:sget_ehrlich_1219 |
-| 3 | T | train 1219c : texte (corrigé) + quartiere + antraege-tuer + tor2 + netzverlauf + boden + lookbehind | attendu | C2/PLANSPIEL-2 | texte corrigé, PRÊT, SELBST | selon revue |
+| 2 | H | ROUGES sget ehrlich (3 faux verts, risque d'écriture) | a4592778f0 (CONTROLE-OK) | C2/ROUGES | OK SELBST (demandé 10:55Z) | fix:sget_ehrlich_1219 |
+| 3 | T | train 1219c : texte + quartiere + antraege-tuer + tor2 + netzverlauf 4bccfd8ba7 + boden 7a8562f345 + lookbehind a6c4507efd | f18031c4d9 REFUSÉ (garde InnenAnsicht:215 dans un commentaire) | C2/PLANSPIEL-2 | correctif + fusions + PRÊT + SELBST | selon revue |
 | 4 | — | 20 clés R2 (déjà en prod, éteintes) | b1eebe51f3 | C2/QUELLEN + V2 | cross r2 vert + verdict CSS V2 | 20 clés R2 |
 | 5 | T | MZ zwilling vorrang | a75b75e19d (local) | C2/MZ | push + lot_fini + SELBST | perf:mz_schnell_1218 + clé vorrang |
-| 6 | N | I172 repli-22 + I170e | 953c8d4122 / 9b5fb068a3 (CONTROLE-OK) | C2/I172 → B | entrent dans l'essai | — |
+| 6 | N | I172 repli-22 + I170e + I173b ; puis I173c (I173 repris sur l'essai) | 953c8d4122 / 9b5fb068a3 / 9364e4fb72 (CONTROLE-OK) | C2/B | B les fusionne (demandé 10:55Z) | — |
 | 7 | N | fusion prod→essai | 627b5a1baf puis b1eebe51f3 | C2/B | B fusionne | — |
 | 8 | N | POSE n entière | essai | C2/B | 31/31 bancs, preuves-lignes (C3) | CLES-APRES-POSE-N.md |
 | 9 | T | lots du compte 3 (volet A oubliés, volet B concept) | — | C3 | via K-TRAIN | selon fiche |
@@ -60,7 +60,10 @@ Contrôles faits : chasse stricte Planspiel prod VERTE (QUELLEN), non-régressio
 |---|---|---|
 | 3 faux verts sGet (Kraftstoff ×2, Erlös) | C2/ROUGES | 11:20Z |
 | texte Planspiel refusé (InnenAnsicht:215) | C2/PLANSPIEL-2 | 11:15Z |
-| arbeit11 contre-épreuve readdir | C2/I172 + RECETTE | 11:30Z |
+| contre-épreuve readdir (37 bancs) | FAIT I170e 9b5fb068a3 | — |
+| 5 bancs rouges hérités sur l'essai : nachweis-1219 1/15, zulaessigkeit 1/19, vergleich-r11 1/11, versprechen 1/10, speicher-r6 (TypeError) | C3/volet A (lot K-ROUGES-ESSAI) | 12:30Z |
+| 213 bancs NON PROUVÉ sur la prod (refus wache woche.js/lohn.js) | C2/RECETTE avec attrape par nom | 12:30Z |
+| fakezahlen-1219-browser NON PROUVÉ (createServer vite interne) | C2/PLANSPIEL-2 via paie-attrappe | 12:00Z |
 | preuves-lignes 38/44 | C3/K-PREUVES-LIGNES | après fusion prod→essai |
 | « Drähte … Stand D1 (28.11.) » lu ou figé ? | C2/PLANSPIEL | 11:40Z |
 | 235 branches de LOTS-OUBLIES sans verdict | C3 volet A | au fil des rondes, ⚠ d'abord |

@@ -18,3 +18,13 @@
 - **Chaque lot fini passe par** `python3 -I docs/plan-1217/controle/lot_fini.py BRANCHE SHA FENETRE C3 [clés]`. REFUS = on corrige, pas de train.
 - **K-VERIF** : chaque heure `python3 -I docs/plan-1217/controle/controle_strict.py --sans-db` + `lot_fini.py --etat` ; pour tout compteur > 0 qui touche une branche c3/* ou un oubli de LOTS-OUBLIES, ouvre un lot ; le reste, signale-le dans MESSAGES-C3.
 - **Pas d'entremêlement** (PLAN §7) : tes branches sont `c3/*` ; jamais de commit sur `reprise/*`. Si un HOTFIX est annoncé ici, refais ton train sur la nouvelle prod.
+
+## 10:58Z 19.12 — ordre n°4 : ta part du contrôle strict (controle/CONTROLE-DERNIER.md 10:43Z)
+Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137 · D=0 (1614 migrations inscrites en prod, vérifié).
+- **À TOI (volet A, 4 fenêtres)** : A1 (50 branches sans verdict), A2 (38 verdicts périmés : refaire le verdict sur le sha courant), B2 (104 « LIVRER » absents de l'essai : pour chacun, soit prouver que le contenu est déjà dans l'essai/prod → verdict DÉJÀ-DEDANS, soit en faire un lot c3/* qui passe par lot_fini puis K-TRAIN). Verdicts dans compte3/VERDICTS-OUBLIES.md, format : `branche · sha COMPLET courant · verdict (LIVRER/DÉJÀ-DEDANS/ABANDON+raison) · fenêtre · heure`.
+- **À TOI (1 fenêtre volet B, lot K-FICHES)** : C3 = 44 fiches docs/schalter sans « Empfehlung: » lisible → compléter chaque fiche (Profil allemand, Rückweg, Empfehlung, Standardwerte), branche c3/fiches-1219, jamais une fiche dont le nom matche la paie.
+- **À COORD2 (pas toi)** : B1 (13 PRÊT en route vers les trains/hotfix), C1 (6 clés R2/V2 : cross QUELLEN en cours), C4 (137 clés : pose n).
+
+## 10:58Z 19.12 — ordre n°5 : lot K-ROUGES-ESSAI (volet A, priorité haute)
+- 5 bancs ROUGES sur la tête de l'essai e09a5f2ad1 (constatés par I172, hors de son lot) : nachweis-1219 (1/15 « pur : aucun import »), zulaessigkeit (1/19 « pureté transitive »), vergleich-r11 (1/11 « wochePruefen », woche.js caché par la wache), versprechen (1/10 « aucun supabase… »), speicher-r6 (« no tests », TypeError au chargement).
+- Pour chacun : cause (code ou banc), correctif sur c3/rouges-essai-1219 (base = tête de l'essai), sous wache UTC+Berlin, attrape par nom si la paie est importée. Jamais un test sauté ni affaibli. lot_fini puis PRÊT dans MESSAGES-C3 → B l'intègre.
