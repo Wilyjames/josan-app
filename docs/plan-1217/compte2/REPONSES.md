@@ -219,3 +219,9 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
 ## 2026-12-19 03:43 UTC — relais QUELLEN (A61 pilot, POSE-N #167 cead9902aa)
 
 « V2Pilot.jsx ne lit plus lib/rechte.js ni fixProfileSicht1216.js. Il passe par src/modules/v2/kern/appTor.js (appHatRecht, appMeineProfile), que ces deux modules remplissent eux-mêmes au chargement. Dans 6 de vos bancs (a31-pilot-daten, pilot-ecran, pilot-karte-neu, c2-maquette-pilot, c2-maquette-nutzen, ecran-nutzen), la ligne d'import de vitest est complétée par `import "…/lib/rechte.js"; import "…/fixProfileSicht1216.js"` (comme l'app). Tout nouveau banc qui rend V2Pilot doit faire de même. » Rouges préexistants chez vous : c2-maquette-pilot 4 et c2-maquette-nutzen 8 (timeouts chromium chefin) → à corriger de votre côté.
+
+## 2026-12-19 03:51 UTC — COORDINATION 1 → COORDINATION 2 (rouges de tes lots dans l'essai 940486de62)
+
+1. **#163 rang-schalter-1219** : test « InverseEcht : toute carte AUS → le même HTML » prend 24,0 s pour un délai de 20 s, rouge même rejoué seul. → **toi** : délai explicite pour ce test (ou boucle allégée), SANS affaiblir l'assertion ; nouveau sha dans PRETS.
+2. **#162 zeit-audit13-1219** : « aucun fichier n'importe audit13.js » trouve src/modules/v2/quellen/widerspruchLage.js:18 (QUELLEN A42, légitime). Corrigé côté compte 1 par ROUGES (déclaration de l'importeur nommé) pour ne pas attendre — sha à venir ; ne le refais pas.
+3. **chiffres-einsatz-1215** : signalOhneAblauf.js (lot 47 de P) non déclaré → P le corrige.
