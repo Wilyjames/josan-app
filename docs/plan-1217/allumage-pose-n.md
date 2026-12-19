@@ -95,6 +95,9 @@ change au serveur. L'effet se constate à l'écran.
 | 15.16 | `fix:v2_fermeture_1219` | client | Lage complète, Vergleich ; lot 4c66524113 **pas encore fusionné** |
 | 15.17 | `fix:v2_dossier_garde_1219` | client | `concept:v2_dossier_1218` ; n° 105 fusionné |
 | 15.18 | `concept:v2_audit_12_1219` | client | signaux V2 ; après la fusion de n° 114 (9430a45e28, fusionné) |
+| 16.1 | `fix:zeit_berlin_ma_1218` | client | — (LIVRAISON § B, C) |
+| 16.2 | `fix:planungspanel_1218` | client | — (LIVRAISON § B, C) |
+| 16.3 | `netz:app_config_wache` | client | — ; agit après la prochaine lecture de la carte (LIVRAISON § B, C) |
 | 14.16 | `perf:lauf_worker_1218` | client | **en tout dernier** (après 13.5–13.10), après les logs edge ; fiche sans Empfehlung, décision COORD 01:07 |
 | 14.17 | `fix:v2_sprache_1219` | client | 0a0caa03ae dans la pose (n° 74) ; à allumer **avant** 14.16 (qui reste la dernière) |
 
@@ -1605,7 +1608,7 @@ qui a maintenant son écran (n° 88). `concept:v2_audit_12_1219` est 15.18 (apr�
 en n° 100 (82b9389adb), sont 15.13 à 15.15 ; 15.16 ferme les orphelines A46/A48/A49/A50 ;
 15.17 est la garde du bureau de DOSSIER (n° 105).
 
-**Ordre** : 15.1 à 15.10 et 15.13 à 15.18 (client ; 15.16 après sa fusion), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
+**Ordre** : 15.1 à 15.10 et 15.13 à 15.18 (client ; 15.16 après sa fusion ; **15.18 et 15.13 dans la MÊME pose, 15.18 `audit_12` d'abord**, COORD 02:20), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
 reste la toute dernière**.
 
 ### 15.1 `concept:v2_entscheidung_anlegen_1219` (client seulement)
@@ -1947,7 +1950,7 @@ update public.app_config set value = value - 'fix:selbst_rueckgaengig_1218' wher
 
 ### 15.13 `fix:v2_eskalation_katalog_1219` (client seulement)
 
-**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` (les signaux V2) ; n° 100 (82b9389adb) **dans** la tête `e19e77461b`.
+**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` (les signaux V2) ; n° 100 (82b9389adb) **dans** la tête `e19e77461b` ; **dans la même pose que 15.18, juste après elle** (COORD 02:20).
 
 **Ce qui change** : pour « Schicht ohne Besetzung » et « Schwere Meldung », le porteur (« du handelst ») et le profil d'escalade viennent du catalogue des signaux (`signalPlan.js`) au lieu du premier profil de la liste du serveur : l'escalade part à l'échéance si le porteur n'a pas réagi (A13). Aucun droit neuf, jamais la paie.
 
@@ -2025,7 +2028,7 @@ update public.app_config set value = value - 'fix:v2_signal_domaenen_1219' where
 
 ### 15.16 `fix:v2_fermeture_1219` (client seulement)
 
-**Prérequis** : `concept:v2_ecran_lage_voll_1218` (Lage complète), `concept:v2_ecran_vergleich_1217` (Vergleich) ; lot C fermeture (4c66524113) — **pas encore** dans la tête `e19e77461b` : ne pas allumer avant sa fusion.
+**Prérequis** : `concept:v2_ecran_lage_voll_1218` (Lage complète), `concept:v2_ecran_vergleich_1217` (Vergleich) ; lot C fermeture (4c66524113, n° 119) — **pas encore** dans la tête `e19e77461b` : ne pas allumer avant sa fusion.
 
 **Ce qui change** : orphelines A46, A48, A49, A50 : la Lage complète a quatre groupes (blockiert · zu prüfen · fragil · bereit, « fragil » non mesuré → « nicht gemessen ») ; « gemeinsame Besetzung noch offen » seulement si le contrôle commun n'a pas tourné ; « Preis: nicht gelesen » au lieu de tout montant dans le Vergleich et le choix ; préférences Fahrzeug / Material / Projekt / Büro « nicht gelesen », jamais utilisées pour classer.
 
@@ -2100,6 +2103,116 @@ Banc : `src/modules/v2/propagation/__tests__/audit12-1219.test.js`, `audit12-gf-
 ```sql
 update public.app_config set value = value - 'concept:v2_audit_12_1219' where key = 'read_from';
 ```
+
+## 16. LIVRAISON COMPLÈTE § B — périmètre C : clés de moteur sans écran (ordre du Chef 02:20 ; COORD 02:19)
+
+**Source** : `LIVRAISON-COMPLETE.md` § B (relevé 02:20, code de prod `cff1236f3d`). Périmètre C : `fix:*`, `perf:*`,
+`tagesbericht:*`, `netz:*`, `zwilling:*`, `autopilot:selbst_1214`, `autopilot:ln_1214` (+ ce que fait `autopilot:geld_1214`).
+Chaque clé a été cherchée dans `src/`, `supabase/` et `docs/schalter/` de `cff1236f3d` (fichiers de paie exclus de la lecture).
+**Résultat : 3 clés à allumer ici (16.1 à 16.3) + `perf:lauf_worker_1218` (14.16, toujours la dernière).** Les 34 autres
+ne s'allument pas : la raison de chacune est au tableau « 16.4 hors liste » ci-dessous. Aucune de ces clés ne lit la paie ;
+aucune migration n'est requise pour 16.1 à 16.3 (client seulement). Pas d'écran neuf : la vérification CSS du § B est
+remplacée par les bancs AUS/AN (règle du § B pour C).
+
+**Ordre** : 16.1, 16.2, 16.3 (indépendantes, client), après le § 15 ; puis 14.16 en tout dernier.
+
+### 16.1 `fix:zeit_berlin_ma_1218` (client seulement)
+
+**Prérequis** : — (aucune migration, aucune autre clé) ; dans la prod `cff1236f3d`.
+
+**Ce qui change** : la Durchführung (`istFaellig` → `istFaelligBerlin`) et « Heute » du Mitarbeiter (`uhr`, `kurzTag`, « Ab morgen », « Diese Woche ») comptent l'heure et le jour de **Berlin**, quel que soit le fuseau de l'appareil. Paie : rien lu. Fiche `docs/schalter/fix-zeit-berlin-ma-1218.md`.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:zeit_berlin_ma_1218']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : zeit_berlin_ma_1218 absente ; après : « an »
+```
+
+**À constater** : sur un appareil hors de Berlin, la fin d'une Schicht et le jour affiché sont ceux de Berlin ; à Berlin : identique. **Verdict : ALLUMER.**
+
+Banc : `src/__tests__/v2-mz-zeit-1218/zeit-berlin-ma.test.js` (AUS = règle d'hier ; AN = mêmes valeurs en UTC, Berlin, Los Angeles, Tokyo).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:zeit_berlin_ma_1218' where key = 'read_from';
+```
+
+### 16.2 `fix:planungspanel_1218` (client seulement)
+
+**Prérequis** : — (aucune migration) ; dans la prod `cff1236f3d`.
+
+**Ce qui change** : Planungsassistent : « Alle übernehmen » s'arrête au **premier refus** (mois clos, porte de la cellule) et le dit sous le bouton ; la porte du Zwilling est enregistrée une fois au montage (plus à chaque rendu) ; la phrase du Josan-Assistent est lue aussi quand le panneau est déjà monté. Fiche `docs/schalter/fix-planungspanel-1218.md`. Paie : rien.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:planungspanel_1218']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : planungspanel_1218 absente ; après : « an »
+```
+
+**À constater** : dans le Planungsassistent, « Alle übernehmen » sur un mois clos : « Angehalten: n / m übernommen … ». **Verdict : ALLUMER.**
+
+Banc : `src/modules/einsatzsteuerung/__tests__/planungspanel-1218.test.jsx` (AUS = rendu de l'ancien fichier ; AN = arrêt au premier refus).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:planungspanel_1218' where key = 'read_from';
+```
+
+### 16.3 `netz:app_config_wache` (client seulement)
+
+**Prérequis** : — (aucune migration) ; dans la prod `cff1236f3d`. La clé est lue dans la mémoire des clés de l'appareil (`v2:schalter_gemerkt`) : elle agit sur un appareil **après** sa prochaine lecture de la carte.
+
+**Ce qui change** : une requête `/rest/v1/app_config` partie **sans session** reçoit localement le 401 des autres tables au lieu de partir au serveur (err24 prod, 42501) ; avec une session : inchangé. Fiche `docs/schalter/netz-app-config-wache.md`.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['netz:app_config_wache']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : app_config_wache absente ; après : « an »
+```
+
+**À constater** : aucun changement visible ; plus de « permission denied for table app_config » dans les journaux pour les navigateurs sans session. **Verdict : ALLUMER.**
+
+Banc : `src/__tests__/t44-appconfig/app-config-ohne-sitzung.test.js` (EIN : 401 local sans session, 200 avec ; AUS : comme avant).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'netz:app_config_wache' where key = 'read_from';
+```
+
+### 16.4 Clés du périmètre C hors liste : ne pas allumer
+
+| clé(s) | verdict : NE PAS ALLUMER, raison |
+|---|---|
+| `autopilot:selbst_1214` | aucun code de prod ne la lit (seul un banc pglite la pose) : n'allume rien |
+| `autopilot:ln_1214` | aucun exécuteur ne la lit (migration `20261218160000` l. 11 : les pas LN passent par la Vernetzung, B55) ; seul le catalogue du Planspiel la nomme : l'allumer afficherait un domaine actif qui n'agit pas |
+| `autopilot:geld_1214` | **ce qu'elle fait** (avec `zwilling:autopilot_1214`) : carte « Geld-Autopilot » du Kraftstoff-Leitstand ; un Tankbeleg en attente est annoncé 3 jours avant sa Freigabe Lexoffice, Einspruch possible ; job serveur quotidien « Mit Lexoffice abgleichen » (lecture) ; Zuordnung Beleg → Baustelle libérée à la Prüfung. Depuis `20261214160200` l'envoi à Lexoffice n'est **jamais** automatique. C'est de l'argent : décision du Chef (§ B : « à confirmer »), ne pas allumer sans elle |
+| `autopilot:lohn_1214`, `autopilot:paie_1214` | paie : jamais (ordre du Chef) |
+| `fix:ma_suche_ersatz_1218` | clé de **repli** : AN remet l'ancienne recherche `MaSearch` (fiche : « ne s'allume que pour revenir à l'ancienne recherche ») |
+| `perf:tout_neuf` | clé de banc (`perf-porte-1114/porte-rendu.test.js`), aucun code |
+| `tagesbericht:datenschutz`, `tagesbericht:aufbewahrung_loeschen` | **verrouillées par la propriétaire** (`src/lib/gesperrteSchalter.js`, même liste dans l'Edge Function konfig) : l'app refuse de les écrire |
+| `netz:testmodus_1201`, `netz:qe_saisie_1202` | **verrouillées par la propriétaire** (`gesperrteSchalter.js`) |
+| `tagesbericht:ansicht`, `tagesbericht:schrift`, `tagesbericht:schriftgroesse` | pas des clés de `read_from` : réglages de l'appareil (localStorage de `MeinTagesbericht.jsx`, `tagesbericht/schrift.js`) |
+| `zwilling:projekt_vorlage`, `zwilling:sim_absicht`, `zwilling:q1_regelschleife` | pas des clés de `read_from` : tiroirs sessionStorage / localStorage (`q6/weitere.js`, `q6/simAbsicht.js`, `q1Konzept/regelschleife.js`) |
+| `zwilling:netz_reiter` | pas une clé : nom d'un événement du navigateur (`q6/netzReiter.js`) |
+| `netz:erinnerung`, `netz:vertretung`, `netz:leitung`, `netz:gf` | pas des clés : identifiants de Fristen (paliers de relance du Netz, `fristenWirken.js` l. 161-164), réglés par `zwilling:f2b_fristen_1213` |
+| `zwilling:material_klassement_1213` | **retirée** le 13.12 (fiche) : n'allume plus rien ; la ligne 135 vit sous `zwilling:q3_konzept_1213` |
+| `zwilling_zeile_profile:157` | pas une clé : fragment du registre généré du Planspiel (`planspiel.gen.js`) |
+| `tagesbericht:heute`, `tagesbericht:irgendwas`, `tagesbericht:p1`, `tagesbericht:p2`, `netz:0`, `netz:1`, `netz:a1`, `netz:x`, `netz:z`, `netz:unbekannt`, `zwilling:neuer_auftrag`, `zwilling:q2_konzept_1213x` | clés de banc : présentes seulement dans des `__tests__` (aucun code de prod) |
 
 ## La dernière clé (après tout le reste, § 13 à § 15 compris)
 
