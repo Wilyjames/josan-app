@@ -148,7 +148,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
         {chip(s ? s.kette : null, "Ketten-Regler")}
       </div>
       <div className="pp-kacheln">
-        <div className="pp-kachel"><b>{`${sm.amMaximum} / ${sm.ablaeufe}`}</b><span>{tt("Abläufe am Maximum")}</span></div>
+        <div className="pp-kachel"><b>{sm.ablaeufe > 0 && sm.nichtGemessen === sm.ablaeufe ? tt("nicht gemessen") : `${sm.amMaximum} / ${sm.ablaeufe}${sm.nichtGemessen > 0 ? ` · ${sm.nichtGemessen} ${tt("nicht gemessen")}` : ""}`}</b><span>{tt("Abläufe am Maximum")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.wartetJa)}</b><span>{tt("warten auf Ja")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.einspruch)}</b><span>{tt("Einspruchsfrist läuft")}</span></div>
         <div className="pp-kachel"><b>{zahl(sm.ausgefuehrt)}</b><span>{tt("selbst ausgeführt")}</span></div>
@@ -158,7 +158,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
       <div className="pp-reiter" role="group" aria-label={tt("Bereich")}>
         {pult.domaenen.map((d) => (
           <button key={d.id} type="button" aria-pressed={wahl === d.id} data-bereich={d.id} onClick={() => { setWahl(d.id); setOffen(null); setZeigen(SEITE); }}>
-            {tt(d.name)}<em>{`${d.zahl.amMaximum}/${d.zahl.ablaeufe}`}</em>
+            {tt(d.name)}<em>{d.zahl.ablaeufe > 0 && d.zahl.nichtGemessen === d.zahl.ablaeufe ? tt("nicht gemessen") : `${d.zahl.amMaximum}/${d.zahl.ablaeufe}${d.zahl.nichtGemessen > 0 ? ` · ${d.zahl.nichtGemessen} ${tt("nicht gemessen")}` : ""}`}</em>
           </button>
         ))}
         <button type="button" aria-pressed={wahl === "lohn"} data-bereich="lohn" onClick={() => { setWahl("lohn"); setOffen(null); setZeigen(SEITE); }}>{tt("Lohn")}<em>{tt("manuell")}</em></button>

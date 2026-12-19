@@ -51,9 +51,13 @@ Angebote. Aucun montant, aucun motif d'absence, aucune ville.
 
 **Rückweg** : Clé absente ou ≠ « an » → la porte rend `null`. Aucune donnée écrite, rien à défaire. Retrait complet : supprimer
 `kalender.js`, `nachweisDokument.js`, `kalenderTor.js`, `src/modules/v2/ansicht/ressourcen/` et le banc, puis rendre à la ligne du retour de `V2Krise.jsx` sa forme d'avant (`return datenWahl(…).daten;`) et retirer l'import ajouté en fin de la ligne 13.
-L'écran n'est ni rendu ni chargé : app identique à l'octet. En base : aucune migration, rien ne reste.
+L'écran n'est ni rendu ni chargé : app identique à l'octet. En base : aucune migration, rien ne reste. L'app est identique à l'octet ; rien n'est écrit, aucune migration, rien ne reste en base.
 
 ## Preuves
 
 `src/modules/v2/ressourcen/__tests__/c2-ressourcen-1219.test.js` (23 tests, « concept 7.8 » et « concept 7.9 », clé AUS = même
 sortie), `src/modules/v2/ansicht/ressourcen/__tests__/nachweis-ecran-1219.test.jsx` (9 tests, écran) et `r-c-reinheit.test.js` (pureté du lot, nouveaux fichiers compris), verts en UTC et Europe/Berlin.
+
+## Pose N — Empfehlung (V2-RACCORD, 19.12.2026, ordre COORD 08:46Z)
+
+**À allumer avec** : `concept:v2_echte_daten_1217`.
