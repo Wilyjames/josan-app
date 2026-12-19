@@ -75,6 +75,9 @@ describe("clé AN, données réelles : ce qui est lu, sans attribution", () => {
     expect(appels).toEqual(["zwilling_kette_woche_lesen"]);
     const nichts = await ergebnisLesen({ rpc: async () => { throw new Error("x"); }, dossierLesen: async () => ({ lief: false }), messungenLesen: async () => { throw new Error("nie"); } });
     expect(nichts).toEqual({ dossiers: null, je: null, kette: null });
+    const leer = await ergebnisLesen({ rpc: async () => ({ zeilen: [] }), dossierLesen: async () => ({ lief: true, dossiers: [] }), messungenLesen: async (ids) => ({ lief: true, je: {}, n: ids.length }) });
+    expect(leer.je).toEqual({});
+    expect(speicherBeweis(leer.dossiers, leer.je).stufen.antwort_beobachtet.anzeige).toBe("0 Messungen erfasst");
   });
 });
 

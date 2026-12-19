@@ -65,7 +65,7 @@ export async function ergebnisLesen({ rpc, dossierLesen, messungenLesen, karte =
     const d = await dossierLesen(null, { rpc, karte });
     if (d && d.lief && Array.isArray(d.dossiers)) out.dossiers = d.dossiers;
   } catch { /* nicht gelesen */ }
-  if (out.dossiers && out.dossiers.length) {
+  if (out.dossiers) {   // aucun dossier : la clé des mesures décide encore (AUS → « nicht gelesen », AN → 0 Messungen)
     try {
       const m = await messungenLesen(out.dossiers.map((x) => x.id), { rpc, karte });
       if (m && m.lief) out.je = m.je || {};
