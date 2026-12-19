@@ -17,6 +17,7 @@ import { V2_UEBERWACHUNG_DATUM } from "../schalter.js";
 import { V2_UEBERWACHUNG_SERVER, V2_UEBERWACHUNG_SERVER_ANSICHT, ueberwachungServerAnsichtAn, SERVER_JOBS_1219, lueckenBild, lueckenLesen, datumText } from "../server1219.js";
 import { UeberwachungAnsicht, V2Ueberwachung } from "../V2Ueberwachung.jsx";
 import { LueckenAnsicht } from "../V2UeberwachungLuecken.jsx";
+import { essaiDiff, diffFremd, ESSAI_REF } from "./_komplemente.js";
 import { PAIE_NAME } from "../../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
@@ -84,6 +85,16 @@ describe("⓪ le code d'avant sans sha : liste fermée KOMPLEMENTE", () => {
     // aujourd'hui, les deux fichiers portent la trace K-R8 que la liste retire
     expect(lies(`${DIR}/V2Ueberwachung.jsx`)).toMatch(/K-R8/);
     expect(lies(`${DIR}/modell.js`)).toMatch(/K-R8/);
+  });
+  it("réserve A6 : chaque ligne ajoutée/retirée depuis le départ commun avec l'essai est un complément connu ; réf absente = NON PROUVÉ ; contre-épreuve", () => {
+    for (const datei of Object.keys(KOMPLEMENTE)) {
+      const d = essaiDiff(WURZEL, `${DIR}/${datei}`);
+      expect(d, `NON PROUVÉ : réf ${ESSAI_REF} absente (fetch par nom)`).not.toBeNull();
+      expect(diffFremd(d, KOMPLEMENTE[datei]), datei).toEqual([]);
+      // contre-épreuve : une ligne hors liste (ajoutée en fin de fichier) ou une ligne d'avant retouchée → rouge
+      expect(diffFremd(`${d}\n+export const X = 1;`, KOMPLEMENTE[datei])).toEqual(["+ export const X = 1;"]);
+      expect(diffFremd(`${d}\n-import fs from "node:fs";`, KOMPLEMENTE[datei])).toEqual(['- import fs from "node:fs";']);
+    }
   });
 });
 

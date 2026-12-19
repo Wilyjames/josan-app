@@ -12,6 +12,7 @@ import { ausfuehren } from "../ausfuehren.js";
 import { vorAnwendung } from "../vorpruefung.js";
 import { einAusfuehrerAn, nurVernetzung, AUSFUEHRUNGS_WEGE, EIN_AUSFUEHRER_SCHALTER, UEBER_VERNETZUNG } from "../einAusfuehrer.js";
 import { dossierBereit, modulTuer, LAGE, GELESEN, alleRechte } from "./_bank.js";
+import { essaiDiff, diffFremd, ESSAI_REF } from "../../ansicht/ueberwachung/__tests__/_komplemente.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -71,6 +72,12 @@ describe("① clé AUS : la sortie de la base, à l'identique", () => {
     const [k] = KOMPLEMENTE[0];
     expect(() => vorher(neu.replace(k, () => k.slice(0, -3)))).toThrow(/trouvé 0 fois/);
     expect(() => vorher(neu + "\n" + k)).toThrow(/trouvé 2 fois/);
+  });
+  it("réserve A6 : chaque ligne ajoutée/retirée depuis le départ commun avec l'essai est un complément connu ; réf absente = NON PROUVÉ ; contre-épreuve", () => {
+    const d = essaiDiff(WURZEL, QUELLE);
+    expect(d, `NON PROUVÉ : réf ${ESSAI_REF} absente (fetch par nom)`).not.toBeNull();
+    expect(diffFremd(d, KOMPLEMENTE)).toEqual([]);
+    expect(diffFremd(`${d}\n+export const X = 1;`, KOMPLEMENTE)).toEqual(["+ export const X = 1;"]);
   });
 });
 
