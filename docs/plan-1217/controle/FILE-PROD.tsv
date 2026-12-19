@@ -41,3 +41,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:22Z	c3/r48-bestand-1219	cb0bc87c6d	K-R48	C3	CONTROLE-OK	-	concept:v2_bestand_gemeinsam_1219	base e47cec2c41 (3 commits)
 2026-12-19T11:25Z	c3/oublis-outil-1219	7f25f49416	A5	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (1 commits)
 2026-12-19T11:25Z	c3/preuves-lignes-1219	7a30bd8864	A5	C3	CONTROLE-OK	-	-	base e47cec2c41 (1 commits)
+2026-12-19T11:26Z	c3/r9-lernen-1219	cf92b3c0eb	K-R9	C3	CONTROLE-OK	20261219680000_v2_lektion.sql	concept:v2_lernen_1219	base e47cec2c41 (5 commits)
+2026-12-19T11:26Z	reprise/c3-recette60-1219	62ba299812	K-RECETTE60	C3	CONTROLE-OK	-	-	base e47cec2c41 (1 commits)
