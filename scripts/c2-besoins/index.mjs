@@ -42,7 +42,7 @@ export const TETES = [
   { id: "nb", branche: "reprise/pose-1218-n-essai", fixe: "18ee6e1b94", nom: "n @18ee6e1b94 (chaîne I130)" },
   { id: "nd", branche: "reprise/pose-1218-n-essai", fixe: "87de432854", nom: "n @87de432854 (I130 suite)" },
   { id: "nc", branche: "reprise/pose-1218-n-essai", fixe: "492ef8c0d9", nom: "n @492ef8c0d9 (I130c)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "c551ec33fe", nom: "n @c551ec33fe (tête du jour, I130d ; patchs faits sur 39748265ab)" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "ca52029794", nom: "n @ca52029794 (tête du jour, I130d ; patchs faits sur 39748265ab)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
@@ -467,6 +467,8 @@ export const PATCHS = [
     but: "_montagesFremd.js (généré) refait par SON script `node scripts/c2-montages-fremd.mjs` : la paire V2Krise « const werkzeuge » (A61) a changé depuis 229fb3c467. Remplace I150/3/01 (liste nommée, dépassée par le générateur I148c)", bancs: "montages-c2-1219 7/8 → 8/8 (UTC, Berlin)", dep: "à REFAIRE par le script après toute pose qui touche les 6 hôtes, jamais à la main (I130d)", force: { n: "DÉJÀ DEDANS depuis f58f1fbd0e (a040be3819, régénéré par le script, #278)" } },
   { id: "eg-01", force: { n: "DÉJÀ DEDANS depuis 1173fb4080 (C1 b4c4c88306 : même nom ajouté à la liste exacte)" }, chemin: `${B}/index-chaine-d/eg-01-ergebnis-namen-releve-sur-3974.patch`, pose: "n", ordre: 129,
     but: "ergebnis-1218 ① (ZONE v2/ansicht/ergebnis : texte du patch) : la liste exacte des bancs importeurs (A8) reçoit namen-releve-1219 (e4e7df06a9, AUDIT-NOMS) ; l'app garde UN hôte (V2Zwilling.jsx). Remplace I150/4/01 (forme « hors __tests__ », C1 a choisi la liste exacte)", bancs: "ergebnis-1218 4/5 → 5/5 (UTC, Berlin)", dep: "aucune (I130d)" },
+  { id: "eg-02", chemin: `${B}/index-chaine-d/eg-02-ergebnis-kopie-stand-null-sur-ca52.patch`, pose: "n", ordre: 129.5,
+    but: "ergebnis-1218 ① (ZONE v2/ansicht/ergebnis : texte du patch) : la liste exacte des bancs importeurs reçoit kopie-stand-null-1219 (HOTFIX7 3d928b362c) ; l'app garde UN hôte", bancs: "ergebnis-1218 4/5 → 5/5 sur la tête nue ca52029794 ET sur l'arbre final de la chaîne (UTC, Berlin)", dep: "aucune (I130d) ; rouge de la tête nue, pas de la chaîne" },
   { id: "i150-1a", chemin: `${B}/I150/1/01a-kern-porte-vers-src-app-tor.patch`, pose: "n", ordre: 130, but: "I150 : porte A61 vers src/app-tor/", bancs: "kern 20/20 sur la tête nue", dep: "—", force: { n: "SANS OBJET : kern 20/20 sur 39748265ab (C1 926377d969 : appFaul sans react, kern.test à imports exacts)" } },
   { id: "i150-1b", chemin: `${B}/I150/1/01b-montages-chemins-app-tor-apres-3.patch`, pose: "n", ordre: 131, but: "I150 : addendum de 1/01a pour 3/01", bancs: "—", dep: "—", force: { n: "SANS OBJET : suit 1/01a et 3/01, tous deux sans objet" } },
   { id: "i150-1f", chemin: `${B}/I150/1/02-forme-b-exemption-nommee.patch`, pose: "n", ordre: 132, but: "I150 : exemption nommée kern (forme b, déconseillée)", bancs: "kern 20/20 sur la tête nue", dep: "—", force: { n: "SANS OBJET : kern 20/20 sur 39748265ab (926377d969)" } },
