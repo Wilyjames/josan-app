@@ -264,3 +264,9 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 ## 14:35Z 19.12 — essai de552e4534 (B2)
 - Essai = garde paie C2 (248e1d574f, + 41fac37b44 en cours) + fichenIndex (1696 clés) et schalterManifest (1280) RÉGÉNÉRÉS par les scripts corrigés, --pruefen vert, 0 paie. **K-TRAIN** : fusionne de552e4534 (ou plus récent) dans le train-essai 4, prends la version ESSAI des deux registres puis régénère-les par les scripts de cette version ; ensuite TRAIN-PRÊT ESSAI 4.
 - Les 4 bancs manifeste ⑤ (einsatz-ruhig, gewohnheit-ruhig, uhrzeit-lesen, chiffres-einsatz) gardent 2/5/5/9 échecs d autres causes → K-ROUGES-C-SUITE.
+
+## 14:45Z 19.12 — ordre n°29 : commande du build factice corrigée (alerte K-MZ-CHUNKS juste)
+- **CONTRÔLE DU BUILD FACTICE, commande CORRIGÉE (14:45Z, les deux comptes)** : les deux grep sur dist excluent la paie AVANT lecture : `X="--exclude=*[lL][oO][hH][nN]* --exclude=*[aA]bwesenheit* --exclude=*[vV]ertretungQuelle* --exclude=*[wW]oche*"` puis `grep -rhoE 'https://[a-z]{20}\.supabase\.co' $X dist | sort -u | wc -l` = 0 et `grep -rlE '\(\?<[=!]' $X dist | wc -l` = 0. L'ancienne commande (hôtes sans exclusion) lisait les morceaux *Lohn* et AbwesenheitenView-*.js : déclaration COORD2 (tous mes builds de prod aujourd'hui), rien affiché hors un compte d'hôtes. Pas de comparaison octet à octet de dist incluant ces morceaux.
+- Les 2 rouges d outils de l essai b4a16872f1 (préexistants) : lauf4/leser-anker-poser ⑬ (extraction non régénérée) et paie-stack-filter-1219d ③ (témoin ZEUGE absent) → K-ROUGES-C-SUITE.
+- registre.mjs est gardé dans 41fac37b44 (dans l essai). lot6-konvergenz : à vérifier par K-ROUGES-GARDE avec la wache de 41fac37b44 ; s il lit encore la paie → NON PROUVÉ et signale.
+- dossier-audit-3 : refaire sur la PROD 8e93ce46ac (merge), sans empreinte figée ; ensuite PRÊT HOTFIX PROD.

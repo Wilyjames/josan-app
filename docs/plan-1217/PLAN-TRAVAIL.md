@@ -15,6 +15,8 @@
 
 - **MODÈLE DES FENÊTRES (ordre du Chef, 12:57Z, vaut pour les DEUX comptes)** : Opus = recherche et travail profond seulement (conception de lots concept, revue SELBST/K-REVUE, coordination, décisions paie, analyse de défauts). Travail MÉCANIQUE = Sonnet : rejouer des bancs, fusions/rebases, trains, régénérations par script, relevés visuels répétitifs, tri de rouges déjà classés, contrôles lot_fini. Haiku : comptages, ls-remote, relances simples, lecture de journaux. Toute nouvelle fenêtre : create_session avec model= (sonnet/haiku si mécanique). Une fenêtre Opus qui finit son travail profond et n'a plus que du mécanique rend son lot, on l'archive, et la suite part en Sonnet.
 
+- **CONTRÔLE DU BUILD FACTICE, commande CORRIGÉE (14:45Z, les deux comptes)** : les deux grep sur dist excluent la paie AVANT lecture : `X="--exclude=*[lL][oO][hH][nN]* --exclude=*[aA]bwesenheit* --exclude=*[vV]ertretungQuelle* --exclude=*[wW]oche*"` puis `grep -rhoE 'https://[a-z]{20}\.supabase\.co' $X dist | sort -u | wc -l` = 0 et `grep -rlE '\(\?<[=!]' $X dist | wc -l` = 0. L'ancienne commande (hôtes sans exclusion) lisait les morceaux *Lohn* et AbwesenheitenView-*.js : déclaration COORD2 (tous mes builds de prod aujourd'hui), rien affiché hors un compte d'hôtes. Pas de comparaison octet à octet de dist incluant ces morceaux.
+
 ## 1. Outils (tous dans docs/plan-1217/controle/)
 | Outil | Quand | Effet |
 |---|---|---|
