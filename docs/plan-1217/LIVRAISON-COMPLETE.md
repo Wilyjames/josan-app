@@ -684,3 +684,17 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/c2-int-paie-jsx-1219 | 707a32b281 | DOCS → LIVRER P-16 |
 | reprise/c2-seul-rouges-tete-3-1219 | 755c39bcbb | REMPLACÉE par 870995f19e (P-9b) |
 
+### A-oublis-0440 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~04:40Z) — V2-RACCORD, essai 286ad596a3
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/planspiel2-klickzonen-1219 | 8740364df7 | LIVRER → P-17 (candidat HOTFIX ; rebase pour l'essai) |
+| reprise/c2-seul-sicht-ma-tete-1219 | a6581158e4 | LIVRER → P-18 |
+| reprise/c2-int-signalplan-cles-1219-tete-0f | 2e0c1e36ce | LIVRER → P-19 |
+| reprise/selbst-audit-1219 | e20738a7a8 | LIVRER → P-20 |
+| reprise/c2-seul-403-relance-n2-1219b-tete | 735326ab77 | LIVRER → P-21 (texte sans clé à trancher) |
+| reprise/c2-seul-zeit-hotes-1219-tete | 9a4aa7a92e | LIVRER après rebase → P-22 |
+| reprise/recette-r33-import-1219 | e3b00292fc | LIVRER → P-23 |
+| reprise/c2-seul-aus-octet-global-1219-tete | e43327a4f1 | LIVRER → P-24 (complète #205-bis déjà dedans) |
+| reprise/selbst-audit12-garde-1219 | 810169697e | DÉJÀ DEDANS (#246 88e363ee80 dans l'essai ; le commit restant n'est que l'état V2-SELBST, tenu sur le bus) |
+
