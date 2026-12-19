@@ -114,172 +114,173 @@ Ce sont des comparaisons voulues, pas des écrans.
 Colonnes :
 - prop. : propriétaire du premier pas hors v2 ;
 - nb .jsx touchés : écrans .jsx (bancs compris) dont la clôture interne v2 contient cette sortie ;
+- sortie : fichier v2 et numéro de la ligne d'import (« l. N ») sur la tête du tableau ; ces lignes peuvent ne pas exister sur une autre tête ;
 - chaîne : le plus court chemin de la cible jusqu'à un fichier de paie (reconnu par son chemin, non ouvert).
 
 ### pose-1218-m — 82 fichiers .jsx, 72 atteignent la paie ; 45 sorties hors v2 (compte 1 : 45, compte 2 : 0)
 
 | prop. | nb .jsx touchés | sortie (fichier v2:ligne d’import) | chaîne jusqu’à la paie (cible non ouverte) |
 |---|---|---|---|
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:12` | `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:18` | `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:19` | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx:26` | `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx:27` | `src/modules/zwillingRegler/verhalten/AppZwilling.jsx` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-e.test.jsx:21` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx:81` | `src/lib/zwilling/machbarkeit.js` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx:83` | `src/modules/kraftstoff/hooks.js` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx:26` | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/stadt/stadtHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx:168` | `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx:175` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 1 | `src/modules/v2/schutz/__tests__/schutz-16-5-1218.test.jsx:13` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 15 | `src/modules/v2/ansicht/V2Krise.jsx:15` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:15` | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:16` | `src/lib/woche.js` |
-| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:17` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:18` | `src/lib/woche.js` |
-| C1 | 4 | `src/modules/v2/ansicht/V2Selbst.jsx:11` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 4 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx:19` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 4 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx:34` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 4 | `src/modules/v2/ansicht/mz/V2MeinZwilling.jsx:20` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 4 | `src/modules/v2/ansicht/planHost.jsx:6` | `src/lib/woche.js` |
-| C1 | 41 | `src/modules/v2/anschluss/SignalMarken.jsx:22` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/anschluss/__tests__/_rechte.js:5` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:10` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:11` | `src/lib/hotfixAbdeckung1214.js` → `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:12` | `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:13` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:9` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx:13` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx:23` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx:14` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 6 | `src/modules/v2/ansicht/V2LageKopf.jsx:12` | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/lib/woche.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/lib/woche.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/modules/kraftstoff/logic.js` → `src/lib/woche.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:27` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:27` | `src/lib/woche.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 7 | `src/modules/v2/ansicht/zwilling/BueroEcht.jsx:16` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 8 | `src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx:6` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 9 | `src/modules/v2/ansicht/lage/V2LageVoll.jsx:12` | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 12 | `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 18 | `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 19 | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx` l. 27 | `src/modules/zwillingRegler/verhalten/AppZwilling.jsx` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-e.test.jsx` l. 21 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx` l. 81 | `src/lib/zwilling/machbarkeit.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx` l. 83 | `src/modules/kraftstoff/hooks.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx` l. 26 | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/stadt/stadtHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` l. 168 | `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` l. 175 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 1 | `src/modules/v2/schutz/__tests__/schutz-16-5-1218.test.jsx` l. 13 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 15 | `src/modules/v2/ansicht/V2Krise.jsx` l. 15 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 15 | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 16 | `src/lib/woche.js` |
+| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 17 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 2 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 18 | `src/lib/woche.js` |
+| C1 | 4 | `src/modules/v2/ansicht/V2Selbst.jsx` l. 11 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 4 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx` l. 19 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 4 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx` l. 34 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 4 | `src/modules/v2/ansicht/mz/V2MeinZwilling.jsx` l. 20 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 4 | `src/modules/v2/ansicht/planHost.jsx` l. 6 | `src/lib/woche.js` |
+| C1 | 41 | `src/modules/v2/anschluss/SignalMarken.jsx` l. 22 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/anschluss/__tests__/_rechte.js` l. 5 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 10 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 11 | `src/lib/hotfixAbdeckung1214.js` → `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 12 | `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 13 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 9 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx` l. 13 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx` l. 23 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx` l. 14 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 6 | `src/modules/v2/ansicht/V2LageKopf.jsx` l. 12 | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/modules/kraftstoff/logic.js` → `src/lib/woche.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 27 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 27 | `src/lib/woche.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 63 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 7 | `src/modules/v2/ansicht/zwilling/BueroEcht.jsx` l. 16 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 8 | `src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx` l. 6 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 9 | `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l. 12 | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
 
 ### c2-integration-1219 — 126 fichiers .jsx, 113 atteignent la paie ; 50 sorties hors v2 (compte 1 : 38, compte 2 : 12)
 
 | prop. | nb .jsx touchés | sortie (fichier v2:ligne d’import) | chaîne jusqu’à la paie (cible non ouverte) |
 |---|---|---|---|
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:12` | `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:18` | `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx:26` | `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx:27` | `src/modules/zwillingRegler/verhalten/AppZwilling.jsx` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx:81` | `src/lib/zwilling/machbarkeit.js` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx:83` | `src/modules/kraftstoff/hooks.js` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx:26` | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/stadt/stadtHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 10 | `src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx:6` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 11 | `src/modules/v2/anschluss/__tests__/_rechte.js:5` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 12 | `src/modules/v2/ansicht/lage/V2LageVoll.jsx:12` | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
-| C1 | 20 | `src/modules/v2/ansicht/V2Krise.jsx:15` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 4 | `src/modules/v2/ansicht/V2Selbst.jsx:11` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 4 | `src/modules/v2/ansicht/mz/V2MeinZwilling.jsx:20` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 4 | `src/modules/v2/ansicht/planHost.jsx:6` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:10` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:11` | `src/lib/hotfixAbdeckung1214.js` → `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:12` | `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:13` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:9` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx:13` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx:22` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:15` | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:16` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:17` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:18` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx:14` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 51 | `src/modules/v2/anschluss/SignalMarken.jsx:22` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 9 | `src/modules/v2/ansicht/V2LageKopf.jsx:12` | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
-| C1 | 9 | `src/modules/v2/ansicht/zwilling/BueroEcht.jsx:18` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/lib/woche.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/lib/woche.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/modules/kraftstoff/logic.js` → `src/lib/woche.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:27` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:27` | `src/lib/woche.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C2 | 1 | `src/modules/v2/ansicht/inverse/__tests__/strategie-profile-1219.test.jsx:11` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 1 | `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx:304` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx:24` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx:25` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C2 | 10 | `src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js:16` | `src/styles/qualitaet.js` → `src/styles/refonte/index.js` → `src/styles/refonte/lohn.js` |
-| C2 | 10 | `src/modules/v2/ansicht/stammqualitaet/stammHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 10 | `src/modules/v2/ansicht/tafel/tafelHost.jsx:7` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 2 | `src/modules/v2/ansicht/pilot/pilotHost.jsx:6` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 21 | `src/modules/v2/ansicht/fristen/fristenHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 21 | `src/modules/v2/ansicht/ressourcen/nachweisHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 7 | `src/modules/v2/ansicht/pilot/V2Pilot.jsx:11` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 9 | `src/modules/v2/ansicht/zwilling/ReelModi.jsx:31` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 12 | `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 18 | `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx` l. 27 | `src/modules/zwillingRegler/verhalten/AppZwilling.jsx` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx` l. 81 | `src/lib/zwilling/machbarkeit.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx` l. 83 | `src/modules/kraftstoff/hooks.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx` l. 26 | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/stadt/stadtHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 10 | `src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx` l. 6 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 11 | `src/modules/v2/anschluss/__tests__/_rechte.js` l. 5 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 12 | `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l. 12 | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
+| C1 | 20 | `src/modules/v2/ansicht/V2Krise.jsx` l. 15 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 4 | `src/modules/v2/ansicht/V2Selbst.jsx` l. 11 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 4 | `src/modules/v2/ansicht/mz/V2MeinZwilling.jsx` l. 20 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 4 | `src/modules/v2/ansicht/planHost.jsx` l. 6 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 10 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 11 | `src/lib/hotfixAbdeckung1214.js` → `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 12 | `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 13 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 9 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx` l. 13 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx` l. 22 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 15 | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 16 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 17 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 18 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx` l. 14 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 51 | `src/modules/v2/anschluss/SignalMarken.jsx` l. 22 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 9 | `src/modules/v2/ansicht/V2LageKopf.jsx` l. 12 | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
+| C1 | 9 | `src/modules/v2/ansicht/zwilling/BueroEcht.jsx` l. 18 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/modules/kraftstoff/logic.js` → `src/lib/woche.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 27 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 27 | `src/lib/woche.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 96 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C2 | 1 | `src/modules/v2/ansicht/inverse/__tests__/strategie-profile-1219.test.jsx` l. 11 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 1 | `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx` l. 304 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx` l. 24 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx` l. 25 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C2 | 10 | `src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js` l. 16 | `src/styles/qualitaet.js` → `src/styles/refonte/index.js` → `src/styles/refonte/lohn.js` |
+| C2 | 10 | `src/modules/v2/ansicht/stammqualitaet/stammHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 10 | `src/modules/v2/ansicht/tafel/tafelHost.jsx` l. 7 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 2 | `src/modules/v2/ansicht/pilot/pilotHost.jsx` l. 6 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 21 | `src/modules/v2/ansicht/fristen/fristenHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 21 | `src/modules/v2/ansicht/ressourcen/nachweisHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 7 | `src/modules/v2/ansicht/pilot/V2Pilot.jsx` l. 11 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 9 | `src/modules/v2/ansicht/zwilling/ReelModi.jsx` l. 31 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
 
 ### pose-1218-n-essai — 139 fichiers .jsx, 123 atteignent la paie ; 55 sorties hors v2 (compte 1 : 46, compte 2 : 9)
 
 | prop. | nb .jsx touchés | sortie (fichier v2:ligne d’import) | chaîne jusqu’à la paie (cible non ouverte) |
 |---|---|---|---|
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:12` | `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:18` | `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx:19` | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx:26` | `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx:27` | `src/modules/zwillingRegler/verhalten/AppZwilling.jsx` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-e.test.jsx:21` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx:81` | `src/lib/zwilling/machbarkeit.js` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx:83` | `src/modules/kraftstoff/hooks.js` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx:26` | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-e7-1218.test.jsx:22` | `src/modules/material/logic.js` → `src/lib/woche.js` |
-| C1 | 1 | `src/modules/v2/ansicht/stadt/stadtHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx:168` | `src/lib/lohnEntscheide1111.js` |
-| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx:175` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 1 | `src/modules/v2/schutz/__tests__/schutz-16-5-1218.test.jsx:13` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 10 | `src/modules/v2/anschluss/__tests__/_rechte.js:5` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 10 | `src/modules/v2/ansicht/V2LageKopf.jsx:12` | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/lib/woche.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/lib/woche.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:26` | `src/modules/kraftstoff/logic.js` → `src/lib/woche.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:27` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:27` | `src/lib/woche.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx:32` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 17 | `src/modules/v2/ansicht/lage/V2LageVoll.jsx:12` | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
-| C1 | 20 | `src/modules/v2/ansicht/V2Krise.jsx:15` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 4 | `src/modules/v2/ansicht/V2Selbst.jsx:11` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 4 | `src/modules/v2/ansicht/planHost.jsx:6` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx:19` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx:39` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:10` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:11` | `src/lib/hotfixAbdeckung1214.js` → `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:12` | `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:13` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx:9` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx:13` | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx:23` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:15` | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:16` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:17` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx:18` | `src/lib/woche.js` |
-| C1 | 5 | `src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx:14` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 58 | `src/modules/v2/anschluss/SignalMarken.jsx:22` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 7 | `src/modules/v2/ansicht/mz/V2MeinZwilling.jsx:20` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C1 | 8 | `src/modules/v2/ansicht/zwilling/BueroEcht.jsx:16` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C1 | 9 | `src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx:6` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 1 | `src/modules/v2/ansicht/inverse/__tests__/strategie-profile-1219.test.jsx:11` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx:24` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx:25` | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
-| C2 | 10 | `src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js:16` | `src/styles/qualitaet.js` → `src/styles/refonte/index.js` → `src/styles/refonte/lohn.js` |
-| C2 | 11 | `src/modules/v2/ansicht/stammqualitaet/stammHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 11 | `src/modules/v2/ansicht/tafel/tafelHost.jsx:7` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 2 | `src/modules/v2/ansicht/pilot/pilotHost.jsx:6` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 21 | `src/modules/v2/ansicht/ressourcen/nachweisHost.jsx:8` | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
-| C2 | 6 | `src/modules/v2/ansicht/pilot/V2Pilot.jsx:11` | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 12 | `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 18 | `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` l. 19 | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx` l. 27 | `src/modules/zwillingRegler/verhalten/AppZwilling.jsx` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-e.test.jsx` l. 21 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx` l. 81 | `src/lib/zwilling/machbarkeit.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx` l. 83 | `src/modules/kraftstoff/hooks.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx` l. 26 | `src/modules/zwillingZustand/zustand.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/mz/__tests__/mz-e7-1218.test.jsx` l. 22 | `src/modules/material/logic.js` → `src/lib/woche.js` |
+| C1 | 1 | `src/modules/v2/ansicht/stadt/stadtHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` l. 168 | `src/lib/lohnEntscheide1111.js` |
+| C1 | 1 | `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` l. 175 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 1 | `src/modules/v2/schutz/__tests__/schutz-16-5-1218.test.jsx` l. 13 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 10 | `src/modules/v2/anschluss/__tests__/_rechte.js` l. 5 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 10 | `src/modules/v2/ansicht/V2LageKopf.jsx` l. 12 | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/lib/woche.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 26 | `src/modules/kraftstoff/logic.js` → `src/lib/woche.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 27 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 27 | `src/lib/woche.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 100 | `src/modules/v2/anschluss/QuellenBand.jsx` l. 32 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 17 | `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l. 12 | `src/modules/zwillingRegler/stundenKette.js` → `src/lib/woche.js` |
+| C1 | 20 | `src/modules/v2/ansicht/V2Krise.jsx` l. 15 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 4 | `src/modules/v2/ansicht/V2Selbst.jsx` l. 11 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 4 | `src/modules/v2/ansicht/planHost.jsx` l. 6 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx` l. 19 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx` l. 39 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 10 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 11 | `src/lib/hotfixAbdeckung1214.js` → `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 12 | `src/lib/planungsAssistent.js` → `src/lib/lohn.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 13 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx` l. 9 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx` l. 13 | `src/supabase.js` → `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/selbst/SelbstFaelle.jsx` l. 23 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 15 | `src/lib/verlauf.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 16 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 17 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 5 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 18 | `src/lib/woche.js` |
+| C1 | 5 | `src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx` l. 14 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 58 | `src/modules/v2/anschluss/SignalMarken.jsx` l. 22 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 7 | `src/modules/v2/ansicht/mz/V2MeinZwilling.jsx` l. 20 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C1 | 8 | `src/modules/v2/ansicht/zwilling/BueroEcht.jsx` l. 16 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C1 | 9 | `src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx` l. 6 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 1 | `src/modules/v2/ansicht/inverse/__tests__/strategie-profile-1219.test.jsx` l. 11 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx` l. 24 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 1 | `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx` l. 25 | `src/data/backendFlag.js` → `src/lib/lohnEntscheide1111.js` |
+| C2 | 10 | `src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js` l. 16 | `src/styles/qualitaet.js` → `src/styles/refonte/index.js` → `src/styles/refonte/lohn.js` |
+| C2 | 11 | `src/modules/v2/ansicht/stammqualitaet/stammHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 11 | `src/modules/v2/ansicht/tafel/tafelHost.jsx` l. 7 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 2 | `src/modules/v2/ansicht/pilot/pilotHost.jsx` l. 6 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 21 | `src/modules/v2/ansicht/ressourcen/nachweisHost.jsx` l. 8 | `src/lib/fehlerKlartext.js` → `src/lib/rechteKatalog.js` → `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
+| C2 | 6 | `src/modules/v2/ansicht/pilot/V2Pilot.jsx` l. 11 | `src/lib/roles.js` → `src/lib/lohnKontoProfile.js` |
 
 
 ## 7. Contrôles (chaque fichier lancé seul, `--maxWorkers=1`)
