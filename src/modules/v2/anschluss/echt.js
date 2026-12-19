@@ -14,7 +14,7 @@ import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, 
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
-import { gesamtPruefen } from "../szenario/gesamt.js";
+import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken, neuberechnenEinrichten, V2_NEUBERECHNEN } from "../zeit/neuBewertung168.js"; import * as NEUBERECHNEN_MOTOR from "./neuberechnen.js"; import { schalterAn as schalterAn168 } from "../../../lib/schalterKarte.js"; neuberechnenEinrichten({ an: () => schalterAn168(V2_NEUBERECHNEN) === true, motor: NEUBERECHNEN_MOTOR });   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -132,7 +132,7 @@ export function laufAbschliessen(v, g) {
   zaehler += 1;
   const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r, g, pruef, woche, welt, buero: v.buero || bueroVerdikte(s, von, bis), v1: v.v1 || v1Machbarkeit(s, week, W) });   // PERF-LAUF AN : déjà faits par le bandeau
   CACHE.unshift({ k, wert });
-  CACHE.length = Math.min(CACHE.length, 4);
+  CACHE.length = Math.min(CACHE.length, 4); neuBewertungMerken(wert);   // n° 19 : chaque calcul NEUF est comparé au précédent (16.8) ; AUS → null, rien gardé
   return wert;
 }
 // LOT 7 (16.4) : les calculs dérivés (Doppelbelegungen, Vergleich P1) sont faits UNE fois par résultat de `lauf`
