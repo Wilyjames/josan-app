@@ -16,7 +16,7 @@ export function ortKarte(liste) {
   const gruppen = liste && Array.isArray(liste.gruppen) ? liste.gruppen : [];
   const orte = new Map();
   for (const g of gruppen) {
-    const stufe = ZUSTAENDE.includes(g.key) ? g.key : null;   // la clé du groupe de la Lage (blockiert / fragil / bereit)
+    const stufe = ZUSTAENDE.includes(g.key) ? g.key : g.key === "zu_pruefen" ? "fragil" : null;   /* A49 (fix:v2_fermeture_1219) : « zu prüfen » reste une tuile fragile */   // la clé du groupe de la Lage (blockiert / fragil / bereit)
     for (const v of Array.isArray(g.eintraege) ? g.eintraege : []) {
       if (!v || !v.id) continue;
       const ort = String(v.baustelle || "—");

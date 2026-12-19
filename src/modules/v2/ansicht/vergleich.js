@@ -9,7 +9,7 @@ import { mitOptionen, planBild, planeVergleichen } from "../szenario/krise.js";
 import { gesamtPruefen } from "../szenario/gesamt.js";
 import { summe } from "../resilienz/kosten.js";
 import { schlechtester, stundenText as std } from "../kern/index.js";
-import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js"; import { vertraegeEchtAn, kostenAbgleich } from "../anschluss/vertragEcht.js";   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
+import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js"; import { vertraegeEchtAn, kostenAbgleich } from "../anschluss/vertragEcht.js"; import { fermetureAn } from "./schalter.js";   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
 
 const eur = (n) => `${String(Math.round(n * 100) / 100).replace(".", ",")} €`;
 const DOMAENE_WORT = { personal: "Personal", fahrzeug: "Fahrzeug", bett: "Bett", material: "Material", buero: "Büro" };
@@ -32,8 +32,8 @@ export function varianteRechnen(id, welt = kriseWelt()) {
     teams: p.engagements.map((e) => `${e}: ${(bild.teams[e] || []).join(" + ") || "—"}`).join(" · "),
     fahrzeuge: p.engagements.map((e) => `${e}: ${bild.fahrzeuge[e] || "—"}`).join(" · "),
     bett: p.optionen.includes("Bett-C") ? "1 Bett (C)" : "keins",
-    kosten: opts.map((o) => ({ id: o.id, text: o.text, betrag: Number.isFinite(o.kosten.betrag) ? eur(o.kosten.betrag) : null })),
-    total: kosten.vollstaendig ? { gemessen: true, text: eur(kosten.bekannt) } : { gemessen: false, text: "nicht gemessen", hinweis: `${zaehlt - bekannt} von ${zaehlt} Preisen fehlen` }, ...(vertraegeEchtAn() ? { abgleich: kostenAbgleich(kosten, opts.map((o) => o.kosten)) } : {}),
+    kosten: opts.map((o) => ({ id: o.id, text: o.text, betrag: fermetureAn() ? "Preis: nicht gelesen" : Number.isFinite(o.kosten.betrag) ? eur(o.kosten.betrag) : null })),   // A46 (fix:v2_fermeture_1219 AN) : aucune source de prix lue → aucun prix
+    total: fermetureAn() ? { gemessen: false, text: "Preis: nicht gelesen", hinweis: "keine Preisquelle gelesen" } : kosten.vollstaendig ? { gemessen: true, text: eur(kosten.bekannt) } : { gemessen: false, text: "nicht gemessen", hinweis: `${zaehlt - bekannt} von ${zaehlt} Preisen fehlen` }, ...(vertraegeEchtAn() ? { abgleich: kostenAbgleich(kosten, opts.map((o) => o.kosten)) } : {}),
     bild,
   };
 }

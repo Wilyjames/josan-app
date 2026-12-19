@@ -12,7 +12,7 @@
 import { schichtSegment } from "../../kern/index.js";
 import { machbarkeitAnfrage } from "../../szenario/anfrage.js";
 import { zielSuche } from "../../ziel/varianten.js";
-import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js";
+import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js"; import { fermetureAn } from "../schalter.js";   // A46 (fix:v2_fermeture_1219), AUS
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 
 export { VORRANG, VORRANG_STANDARD };
@@ -63,7 +63,7 @@ export function abwaegungsWelt() {
 export function kostenText(k) {
   if (!k) return "nicht gemessen";
   if (!k.posten.length && !k.fehlt.length) return "keine Mehrkosten modelliert";
-  if (!k.vollstaendig) return k.posten.length ? `${k.text}` : `nicht gemessen (${k.fehlt.map((f) => f.id).join(", ")}: kein Preis in der App)`;
+  if (!k.vollstaendig) return k.posten.length ? `${k.text}` : fermetureAn() ? `Preis: nicht gelesen (${k.fehlt.map((f) => f.id).join(", ")})` : `nicht gemessen (${k.fehlt.map((f) => f.id).join(", ")}: kein Preis in der App)`;
   return k.text;
 }
 

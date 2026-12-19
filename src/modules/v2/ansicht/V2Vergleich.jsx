@@ -14,7 +14,7 @@ import { PLAENE } from "./kriseWelt.js"; import { trancheVergleichDazu } from ".
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 
 const ng = (t = "nicht gemessen") => <span className="v2e-ng">{tt(t)}</span>;
-const Total = ({ t }) => (t.gemessen ? <b>{t.text}</b> : <span>{ng()}<br /><small className="v2e-leise">{tt(t.hinweis)}</small></span>);
+const Total = ({ t }) => (t.gemessen ? <b>{t.text}</b> : <span>{t.text === "Preis: nicht gelesen" ? tt(t.text) : ng()}<br /><small className="v2e-leise">{tt(t.hinweis)}</small></span>);
 
 const ZEILEN = [
   ["Verdikt", (v) => <span className="v2e-stapel" style={{ gap: ".25rem" }}><VerdiktChip v={v} /><small className="v2e-leise">{tt(v.grund)}</small></span>],
