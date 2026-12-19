@@ -75,12 +75,14 @@ export const JOB_NAMEN = Object.freeze({
 export const jobName = (id) => (Object.prototype.hasOwnProperty.call(JOB_NAMEN, String(id)) ? JOB_NAMEN[String(id)] : UNBEKANNTER_JOB);
 
 const IDS = [...SERVER_JOBS].sort((a, b) => b.length - a.length);
-const muster = (id) => new RegExp(`(?<![\\w-])${id.replace(/[-]/g, "\\-")}(?![\\w-])`, "g");
+// HOTFIX SELBST 19.12 (COORD2 10:06Z) : sans lookbehind (interdit dans src ; un Safari < 16.4 refuse le motif et le module ne
+// se charge plus, clé AUS comprise) — le caractère qui précède est capturé, puis rendu tel quel. Même résultat, à l'octet.
+const muster = (id) => new RegExp(`(^|[^\\w-])${id.replace(/[-]/g, "\\-")}(?![\\w-])`, "g");
 const MUSTER = IDS.map((id) => [muster(id), id]);
 /** Un texte de l'écran (« durch waechter-uhr », « (vernetzung-tick) ») : chaque id de job connu → son libellé. */
 export function ohneJobIds(text) {
   if (text == null) return text;
   let out = String(text);
-  for (const [re, id] of MUSTER) out = out.replace(re, () => jobName(id));
+  for (const [re, id] of MUSTER) out = out.replace(re, (_, vor) => vor + jobName(id));
   return out;
 }

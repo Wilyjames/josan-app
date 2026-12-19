@@ -18,7 +18,7 @@ import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn, ohneF
 import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { createRoot } from "react-dom/client";
-import Einstellen from "./einstellen/Einstellen.jsx"; import { o5Erhalten, o5Gemerkt } from "./einstellen/erhalten1219.js";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
+import Einstellen from "./einstellen/Einstellen.jsx"; import { o5Erhalten, o5Gemerkt } from "./einstellen/erhalten1219.js"; import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from "./einstellen/lesbar1219.js";   // O5 : l onglet « Einstellen » d une fiche (étape 2) · ROUGES 19.12 lesbar (fix:planspiel_einstellen_lesbar_1219, AUS : rien)
 import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx"; import { listeAn } from "../liste/tor.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // INTÉRIEURS 1218 (AUS : rien) · H6 LISTE 1218 : la clé de la couche Liste
 import { zeitAn } from "./zeit.js";   // ZEIT 1218 (AUS : rien n'est chargé ; l'hôte du Zeitregler arrive par import(), host/zeitHost.jsx)
 import { seitBlickAn } from "../seit/schalter.js";   // E3 1218 « Seit deinem letzten Blick » (AUS : rien n'est chargé ; host/seitHost.jsx arrive par import())
@@ -57,6 +57,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // l'ouverture, à chaque relecture complète et à chaque réveil du pouls (« fil » dans _teil) ; AUS : rien n'est lu, q.fil n'existe pas ;
   // qui : le droit verlauf.alle_lesen (fix:rollen_recht_1219 ; AUS : le bureau, PLANSPIEL_PROFILE, à l'octet)
   if (seitBlickAn() && rechtOderListe1219("verlauf.alle_lesen", profil, PLANSPIEL_PROFILE) && (!teil || teil.has("fil"))) { if (laden && laden.filPorten) app._filPorten = laden.filPorten;   /* les portes de la scène de banc ; l'app : celles de seitHost */ try { const { seitLesen } = await import("./seitHost.jsx"); q.fil = await seitLesen(app, profil); } catch { q.fil = { verlauf: null }; } }
+  if (lesbarAn() && PLANSPIEL_LEITUNG.includes(profil)) q.einstellenStamm = teil && !teil.has("einstellenStamm") ? (app._q && app._q.einstellenStamm) || null : await lesbarStammLesen();   // ROUGES 19.12 (fix:planspiel_einstellen_lesbar_1219, AUS : rien n'est lu)
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
@@ -111,9 +112,9 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
       vertretung: { matrix: q.regler && Array.isArray(q.regler.matrix) ? q.regler.matrix : [] }, netz: { verlauf: q.netzVerlauf || null },
       // REPRISE 16.12. : la lecture zwilling_autonomie_lesen, toujours la DERNIÈRE (après un « Ja », nachher relit tout)
       get autonomie() { return (app._q && app._q.autonomie) || null; } },
-    eingabeAus: (k, v) => eingabeAus(k, v, app._q || q),
+    eingabeAus: (k, v) => eingabeAus(k, v, app._q || q), get einstellenStamm() { return (app._q || q).einstellenStamm || null; },
     // la valeur d'aujourd'hui : relue à chaque rendu (après « Ja », la Stufe lue de nouveau s'affiche)
-    wert: (k) => { const a = autonomieWert(k, app._q && app._q.autonomie); if (a !== undefined) return a; const s = sollGestenAn(q.karte) ? sollGestenWert(k, app._q || q) : undefined; if (s !== undefined) return s; const a3 = autopilotNetzAn(q.karte) ? a3Wert(k, { stufen: (app._q || q).autopilotStufen, verlauf: (app._q || q).netzVerlauf }) : undefined; if (a3 !== undefined) return a3; return app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined; },
+    wert: (k) => { const lw = lesbarWert(k, (app._q || q).einstellenStamm); if (lw !== undefined) return lw; const a = autonomieWert(k, app._q && app._q.autonomie); if (a !== undefined) return a; const s = sollGestenAn(q.karte) ? sollGestenWert(k, app._q || q) : undefined; if (s !== undefined) return s; const a3 = autopilotNetzAn(q.karte) ? a3Wert(k, { stufen: (app._q || q).autopilotStufen, verlauf: (app._q || q).netzVerlauf }) : undefined; if (a3 !== undefined) return a3; return app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined; },
     nachher,
   };
   // REPRISE 16.12. (Chefin) : sur la fiche d'un signal (« sig.<regel> ») ou d'une ligne du catalogue (« kat.<id> »), la ligne
@@ -133,7 +134,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     try { const s = sollZusatz(element, app._q || q, { an: sollGestenAn(q.karte) }); if (s.length) zusatz = [...zusatz, ...s]; } catch { /* rien de plus */ }
     // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : []) : « Autopilot · <Domaine> · Stufe »
     try { const a = autopilotZusatz(element, { stufen: (app._q || q).autopilotStufen, an: autopilotNetzAn(q.karte) }); if (a.length) zusatz = [...zusatz, ...a]; } catch { /* rien de plus */ }
-    const el2 = zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element;
+    const el2 = lesbarElement(zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element, (app._q || q).einstellenStamm);
     try { if (!app._o5) app._o5 = createRoot(el); o5Gemerkt(app, el, element); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
   };
   // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218, AUS : rien n'est lu ni posé) : un clic sur un élément de la ville → son univers.
