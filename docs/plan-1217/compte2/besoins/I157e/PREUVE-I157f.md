@@ -47,6 +47,9 @@ Sur la tête 2b0364e542, les bancs ne lèvent plus au chargement transitif : la 
 | mz-1218-chromium (patch mz/01, arbre jetable) | tombe au chargement, 5 sautés (HÉRITÉ) · [wache] 17921 lectures, 0 paie | idem · [wache] 17920 lectures, 0 paie |
 | planspiel-1215-sicherheit (patch planspiel1215/01, arbre jetable) | 9/9 · [wache] 267 lectures, 0 paie | 9/9 · [wache] 267 lectures, 0 paie |
 
+Fusion finale avec la tête adef2cda20 (sha da9301af67, 0 conflit) : parmi ces 12 bancs, seul aus-octet-global change dans la
+tête (`gardeFsStreng`) → rejoué : 11/11 UTC et Berlin, « [wache] 16779 lectures, 0 paie ». Les 11 autres fichiers sont identiques.
+
 `git grep` de post-pose seul sous le surveillant : « [wache] 3 lectures, 0 paie » ; sans exclusions : refusé (`PAIE`).
 
 ## Rouges HÉRITÉS sur la tête 2b0364e542 (rejoués sur la tête nue, sans mes changements, sous le surveillant)
