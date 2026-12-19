@@ -100,7 +100,7 @@ describe("④ registre des consommateurs et gardes", () => {
   //    (stempel.js : zeit/zeitachse quelleBewerten, kern, anschluss/quellenZeit) ; aucun calcul lu (concept:v2_quellen_1218 AUS : null).
   //  · bestaetigung/hooks.js → v2/quellen/bestaetigungVersion.js (QUELLEN A15, #107) : module PUR, AUCUN import ; il lit le statut de
   //    semaine déjà calculé par l'hôte ; la clé est lue côté hôte (lib/schalterKarte, fix:bestaetigung_version_1219 AUS : rien déposé).
-  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen" });
+  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas
   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
     const fremd = dateien(R).filter((f) => !f.includes("/modules/v2/"))
       .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`))
@@ -109,8 +109,8 @@ describe("④ registre des consommateurs et gardes", () => {
     expect(fremd).toEqual([]);
     // l'exception reste étroite : quartiere.js n'importe de v2 que kern/zeit.js
     expect(readFileSync(join(R, "modules/planspiel1215/lesen/quartiere.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/kern/zeit.js"']);
-    // DOSSIER (19.12) : les deux nouvelles exceptions restent étroites, fichier par fichier
-    expect(readFileSync(join(R, "hooks/useC2Quellen.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../modules/v2/kanal/chatEreignis.js"', 'from "../modules/v2/kanal/einmal.js"']);
+    for (const [f, z] of [["supabase.js", "./modules/v2/kern/appTor.js"], ["components/FaulerBildschirm.jsx", "../modules/v2/kern/appTor.js"], ["lib/rechte.js", "../modules/v2/kern/appTor.js"], ["lib/fixProfileSicht1216.js", "../modules/v2/kern/appTor.js"]]) expect(readFileSync(join(R, f), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g), f).toEqual([`from "${z}"`]); expect(readFileSync(join(R, "modules/v2/kern/appTor.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")).not.toMatch(/^\s*import\b|\bfrom\s+"|\bimport\s*\(|\brequire\s*\(/m);   // A61 #121 / A61 (2) : la porte, et seulement elle ; la porte n'importe rien (ni paie ni modèle V2) · DOSSIER (19.12) : les exceptions restent étroites, fichier par fichier
+    expect(readFileSync(join(R, "hooks/useC2Quellen.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../modules/v2/ansicht/kanal/chatHost.js"']);   // V2 F16 (comme zeit.test) : par le relais ansicht/kanal/chatHost.js, seul importeur de kanal/chatEreignis.js et kanal/einmal.js — une seule ligne v2
     expect(readFileSync(join(R, "modules/planspiel1215/host/innenMotor.jsx"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/quellen/stempel.js"', 'from "../../v2/quellen/QuellStempel.jsx"']);
     expect(readFileSync(join(R, "modules/bestaetigung/hooks.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../v2/quellen/bestaetigungVersion.js"']);
     const bvCode = readFileSync(join(R, "modules/v2/quellen/bestaetigungVersion.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
