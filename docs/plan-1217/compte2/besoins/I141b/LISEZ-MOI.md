@@ -23,3 +23,17 @@ Chaque banc a été joué seul, avec `--maxWorkers=1`, en TZ=UTC et en TZ=Europe
   valeur AUS et chaque mode, comme avant. C'est plus strict qu'une base figée : tout ajout du montage hors de ces 4 chaînes fait rougir le banc.
 - **Contre-épreuve** : `ListeKarte.jsx:49` AUS `knopf: null` → `"x"` : ROUGE (fichier remis).
 - **Bancs** : liste-karte-1219 8/9 → **9/9** en UTC et à Berlin.
+
+## 03-zulaessigkeit-banc-a23-exclu.patch (zone C1, autonomie ; R56, R59)
+- **Cause** : **0fec36947a** (REPRISE, A23) a créé le banc `src/__tests__/a23-1219/selbst-zahlen-gezaehlt.test.js`, qui cite `v2/autonomie`.
+  Le cas « pureté transitive ; aucun écran n'importe le lot » de `autonomie/__tests__/zulaessigkeit.test.js` compte tout fichier hors v2
+  qui cite `v2/autonomie`, y compris les bancs. Or un banc n'est pas un hôte.
+- **Correctif** : seul CE banc est exclu, par son chemin exact (`BAENKE = [join(SRC, "__tests__/a23-1219/selbst-zahlen-gezaehlt.test.js")]`).
+  Aucun motif n'est ajouté, et tout autre fichier hors v2 reste compté.
+- **Contre-épreuve** : un fichier `src/__tests__/a23-1219/zz-contre-epreuve.js` qui importe `v2/autonomie/index.js` (même dossier) rend le banc ROUGE (fichier supprimé ensuite).
+- **Bancs** : zulaessigkeit 17/18 → **18/18** en UTC et à Berlin.
+
+## (d) fiche population : correctif seul, pas un patch
+`reprise/c2-seul-rouges-anciens-3-1219` @ 68a2765af1 (1 commit COMPTE2 sur 813997e1de) : `docs/schalter/concept-v2-population-1219.md`
+n'a plus qu'une ligne « **Profil** : ». La ligne I147 (« Pforte der Hosts ») est fusionnée dans la première, sans perdre de texte. fichenIndex : le script
+`scripts/zwilling-fichen-index.mjs` a été relancé et ne change rien. registre-recette-1218 : 7/8 sur la tête → **8/8** en UTC et à Berlin.
