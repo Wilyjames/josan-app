@@ -25,6 +25,20 @@ const AUSNAHME = {
   text: 'async function importOhnePaie(url) {\n  if (!hooksPoses) { const { register } = await import("node:module"); register("./paie-garde.hooks.mjs", import.meta.url); hooksPoses = true; }\n  return import(url);\n}',
 };
 
+// EXCEPTIONS DE LIGNE (décision COORD3 23:41Z ⑤) — fichier EXACT + texte EXACT de la ligne, trouvé EXACTEMENT 1 fois, sinon ROUGE.
+// Elles couvrent les occurrences sensibles de CETTE ligne seulement (écriture de process.env, ou process.env passé comme valeur).
+//  · vite.config.js : n'écrit que des clés qui COMMENCENT par VITE_ (filtre k.startsWith('VITE_') sur la même ligne), lues dans
+//    build-schalter.json, et seulement si elles sont absentes ; jamais NODE_OPTIONS ni execArgv.
+//  · scripts/lib/banc-ohne-prod.mjs (×3) : umgebungEntschaerfen et buildPruefen n'écrivent que les clés de la constante PAARE
+//    (VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_KEY_PRODUKTION, VITE_SUPABASE_URL, VITE_SUPABASE_KEY, VITE_SUPABASE_URL_STAGING,
+//    VITE_SUPABASE_KEY_STAGING ; PAARE n'est jamais modifiée) et VITE_UMGEBUNG (littéral) ; aucune clé calculée sans borne.
+const ZEILEN_AUSNAHMEN = [
+  { datei: "vite.config.js", text: "    for (const [k, v] of Object.entries(bs)) if (k.startsWith('VITE_') && process.env[k] === undefined) process.env[k] = String(v)" },
+  { datei: "scripts/lib/banc-ohne-prod.mjs", text: "export function umgebungEntschaerfen(env = process.env) {" },
+  { datei: "scripts/lib/banc-ohne-prod.mjs", text: "export function buildPruefen(env, schreiben = process.env) {" },
+  { datei: "scripts/lib/banc-ohne-prod.mjs", text: "      const ersetzt = umgebungEntschaerfen(process.env);" },
+];
+
 // `links` : { chemin relatif NEUTRE du lien : cible (texte) } ; la cible peut porter un nom de paie, elle n'est JAMAIS créée (lien pendant).
 function synthetisch(dateien, f, links = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gardes-t6-r9-"));
@@ -52,8 +66,10 @@ describe("R9 — fermeture locale de vite.config.js", () => {
   it(`fermeture de ${path.basename(ZIEL)}/vite.config.js : 0 paie, 0 import calculé`, () => {
     const einstieg = path.join(ZIEL, "vite.config.js");
     expect(istPaieName(einstieg)).toBe(false);
-    const erg = fermetureLokal(einstieg, { wurzel: ZIEL, ausnahme: AUSNAHME });
+    const erg = fermetureLokal(einstieg, { wurzel: ZIEL, ausnahme: AUSNAHME, zeilenAusnahmen: ZEILEN_AUSNAHMEN });
     const v = verdikt(erg);
+    // chaque exception de ligne est trouvée 1 fois dans la fermeture réelle : 4 exceptions de ligne au rapport
+    expect(erg.ausnahmen.filter((a) => a.zeilenAusnahme).length, v.grund).toBe(ZEILEN_AUSNAHMEN.length);
     console.log(`[R9] racine ${ZIEL} : ${erg.dateien.length} fichiers locaux, ${erg.paie.length} paie, ${erg.berechnet.length} calculé(s), ${erg.unaufgeloest.length} non résolu(s)\n[R9] fichiers : ${erg.dateien.join(", ")}\n[R9] paquets externes (non lus) : ${erg.extern.join(", ")}\n[R9] new URL(…, import.meta.url) (non importés) : ${erg.urls.map((u) => `${u.datei}:${u.zeile} ${u.spez}`).join(", ") || "0 trouvé"}\n[R9] ${v.grund}`);
     if (process.env.FERMETURE_BERICHT && !istPaieName(process.env.FERMETURE_BERICHT)) fs.writeFileSync(process.env.FERMETURE_BERICHT, JSON.stringify({ ziel: ZIEL, verdikt: v.grund, ...erg }, null, 1) + "\n");   // relevé pour la note (chemin choisi par le lanceur)
     expect(v.gruen, v.grund).toBe(true);
@@ -151,6 +167,11 @@ describe("R9 — fermeture locale de vite.config.js", () => {
       "register non littéral": 'import { register } from "node:module";\nconst h = "./h.mjs";\nregister(h, import.meta.url);\n',
       "register sans base import.meta.url": 'import { register } from "node:module";\nregister("./h.mjs");\n',
       "module.register non littéral": 'import m from "node:module";\nm.register(process.env.H, import.meta.url);\n',
+      // liste blanche (23:41Z) : ces formes littérales ne sont PLUS suivies, elles sont « calculé »
+      "createRequire(…)(\"./x\") direct": 'import { createRequire } from "node:module";\ncreateRequire(import.meta.url)("./x.cjs");\n',
+      "alias q = require ; q(\"./x\")": 'const q = require;\nq("./x.cjs");\n',
+      "alias par affectation": 'let q;\nq = require;\nq("./x.cjs");\n',
+      "module.register(\"./x\", import.meta.url)": 'import m from "node:module";\nm.register("./x.mjs", import.meta.url);\n',
     };
     for (const [n, text] of Object.entries(calcules)) {
       const { v } = lauf({ "vite.config.js": text });
@@ -160,14 +181,10 @@ describe("R9 — fermeture locale de vite.config.js", () => {
     // littéraux SUIVIS : la cible neutre entre dans la fermeture ; une cible au nom de paie → ROUGE paie (rien n'est lu)
     const gefolgt = {
       "createRequire puis r(\"./x\")": ['import { createRequire } from "node:module";\nconst r = createRequire(import.meta.url);\nr("./ZIEL");\n', "x.cjs"],
-      "createRequire(…)(\"./x\")": ['import { createRequire } from "node:module";\ncreateRequire(import.meta.url)("./ZIEL");\n', "x.cjs"],
-      "alias q = require ; q(\"./x\")": ['const q = require;\nq("./ZIEL");\n', "x.cjs"],
-      "alias par affectation": ['let q;\nq = require;\nq("./ZIEL");\n', "x.cjs"],
       "register(\"./x\", import.meta.url)": ['import { register } from "node:module";\nregister("./ZIEL", import.meta.url);\n', "x.mjs"],
-      "module.register(\"./x\", import.meta.url)": ['import m from "node:module";\nm.register("./ZIEL", import.meta.url);\n', "x.mjs"],
     };
     for (const [n, [text, ziel]] of Object.entries(gefolgt)) {
-      const gut = lauf({ "vite.config.js": text.replace("./ZIEL", "./" + ziel), [ziel]: "module.exports = 1;\n" });
+      const gut = lauf({ "vite.config.js": text.replace("./ZIEL", "./" + ziel), [ziel]: ziel.endsWith(".cjs") ? "exports.x = 1;\n" : "export {};\n" });
       expect(gut.v.gruen, n + " (neutre) : " + gut.v.grund).toBe(true);
       expect(gut.erg.dateien, n).toContain(ziel);
       const rot = lauf({ "vite.config.js": text.replace("./ZIEL", "./LohnZiel." + ziel.split(".")[1]) });
@@ -224,6 +241,7 @@ describe("R9 — fermeture locale de vite.config.js", () => {
       "vm par require": 'const { runInNewContext } = require("node:vm");\n',
       "compileFunction importé": 'import { compileFunction } from "node:vm";\ncompileFunction("return 1");\n',
       "Worker sans new": 'import { Worker } from "node:worker_threads";\nWorker("./w.js");\n',
+      "new Worker(new URL(littéral)) : import de Worker refusé (23:41Z ①)": 'import { Worker } from "node:worker_threads";\nnew Worker(new URL("./w3.mjs", import.meta.url));\n',
     };
     for (const [n, text] of Object.entries(calcules)) {
       const { v } = lauf({ "vite.config.js": text, "w3.mjs": "export {};\n" });
@@ -234,10 +252,9 @@ describe("R9 — fermeture locale de vite.config.js", () => {
     const gefolgt = {
       "require.main.require(\"./x\")": ['require.main.require("./ZIEL");\n', "x.cjs"],
       "module.require(\"./x\")": ['module.require("./ZIEL");\n', "x.cjs"],
-      "new Worker(new URL(\"./x\", import.meta.url))": ['import { Worker } from "node:worker_threads";\nnew Worker(new URL("./ZIEL", import.meta.url));\n', "x.mjs"],
     };
     for (const [n, [text, ziel]] of Object.entries(gefolgt)) {
-      const gut = lauf({ "vite.config.js": text.replace("./ZIEL", "./" + ziel), [ziel]: ziel.endsWith(".cjs") ? "module.exports = 1;\n" : "export {};\n" });
+      const gut = lauf({ "vite.config.js": text.replace("./ZIEL", "./" + ziel), [ziel]: ziel.endsWith(".cjs") ? "exports.x = 1;\n" : "export {};\n" });
       expect(gut.v.gruen, n + " (neutre) : " + gut.v.grund).toBe(true);
       expect(gut.erg.dateien, n).toContain(ziel);
       const rot = lauf({ "vite.config.js": text.replace("./ZIEL", "./LohnZiel." + ziel.split(".")[1]) });
@@ -246,14 +263,78 @@ describe("R9 — fermeture locale de vite.config.js", () => {
     }
     // TÉMOINS : formes voisines et inoffensives → VERT
     const temoins = {
-      "setTimeout avec une fonction": 'setTimeout(() => 1, 0);\nconst f = () => 2;\nsetInterval(f, 10);\n',
+      "setTimeout / setInterval avec une flèche ou une fonction": 'setTimeout(() => 1, 0);\nsetInterval(function () { return 2; }, 10);\n',
       "lecture d'une autre variable d'env": 'const h = process.env.HOME;\n',
       "méthode load / requireFoo": 'const o = { load() { return 1; }, requireFoo() { return 2; } };\no.load();\no.requireFoo();\n',
-      "Worker de node importé sans usage": 'import { Worker } from "node:worker_threads";\nexport const W = typeof Worker;\n',
+      "threadId et isMainThread de node:worker_threads": 'import { threadId, isMainThread } from "node:worker_threads";\nexport const t = [threadId, isMainThread];\n',
     };
     for (const [n, text] of Object.entries(temoins)) {
       const { v } = lauf({ "vite.config.js": text });
       expect(v.gruen, n + " : " + v.grund).toBe(true);
     }
+  });
+
+  it("D2 (K-REVUE-3) + LISTE BLANCHE : V1–V10 et 3 formes de plus → ROUGE ; admissions bornées et témoins → VERT", () => {
+    const lauf = (d) => synthetisch(d, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })));
+    const rouges = {
+      "V1 const { require: r } = module": 'const { require: r } = module;\nr("./x.cjs");\n',
+      "V2 globalThis[\"req\"+\"uire\"]": 'globalThis["req" + "uire"]("./x.cjs");\n',
+      "V3 Reflect.get(module, \"require\")": 'Reflect.get(module, "require")("./x.cjs");\n',
+      "V4 import { Worker as W }": 'import { Worker as W } from "node:worker_threads";\nnew W("./x.js");\n',
+      "V5 const K = Worker": 'import { Worker } from "node:worker_threads";\nconst K = Worker;\nnew K("./x.js");\n',
+      "V6 setTimeout(c, 0) avec une chaîne liée": 'const c = "import(\'./x\')";\nsetTimeout(c, 0);\n',
+      "V7 process.env[\"NODE_\"+\"OPTIONS\"] = …": 'process.env["NODE_" + "OPTIONS"] = "--import ./n.mjs";\n',
+      "V8 Object.defineProperty(process.env, …)": 'Object.defineProperty(process.env, "NODE_" + "OPTIONS", { value: "--import ./n.mjs" });\n',
+      "V10 module.constructor[\"_lo\"+\"ad\"]": 'module.constructor["_lo" + "ad"]("./x.cjs");\n',
+      "C3-a alias de global": 'const g = global;\ng.require("./x.cjs");\n',
+      "C3-b process.binding": 'process.binding("fs");\n',
+      "C3-c const { env } = process ; env.NODE_PATH = …": 'const { env } = process;\nenv.NODE_PATH = "./x";\n',
+      "import { env } from node:process": 'import { env } from "node:process";\nenv.NODE_PATH = "./x";\n',
+      "process passé comme valeur": 'const p = process;\np.env.NODE_PATH = "./x";\n',
+      "écriture process.env.NOM (sans exception)": 'process.env.NODE_PATH = "./x";\n',
+      "globalThis[X] avec X non Symbol.for": 'const X = "require";\nglobalThis[X]("./x.cjs");\n',
+      "globalThis[X] avec X réaffecté": 'let X = Symbol.for("a");\nX = "require";\nglobalThis[X]("./x.cjs");\n',
+      "« module » hors clé format": 'const t = { type: "module" };\n',
+      "import de node:worker_threads par défaut": 'import wt from "node:worker_threads";\nexport const t = wt.threadId;\n',
+      "import * as de node:worker_threads": 'import * as wt from "node:worker_threads";\nexport const t = wt.threadId;\n',
+      "module.exports (CommonJS)": 'module.exports = 1;\n',
+      "arguments": 'function f() { return arguments[0]; }\nf();\n',
+    };
+    for (const [n, text] of Object.entries(rouges)) {
+      const v = lauf({ "vite.config.js": text, "x.cjs": "exports.x = 1;\n" });
+      expect(v.gruen, n).toBe(false);
+      expect(v.grund, n).toMatch(/NON PROUVÉ \(import calculé\)/);
+    }
+    const temoins = {
+      "lectures pures de process.env": 'const a = !!process.env;\nconst b = typeof process.env;\nconst c = process.env.HOME;\nconst d = process.env.VITE_X === "an";\nconst e = typeof process !== "undefined";\n',
+      "import process from node:process": 'import process from "node:process";\nconst h = process.env.HOME;\n',
+      "globalThis[X] avec const X = Symbol.for(\"…\")": 'const X = Symbol.for("paie-garde.essai");\nglobalThis[X] = true;\nconst v = globalThis[X];\n',
+      "format: \"module\" dans un objet": 'export function load() { return { format: "module", shortCircuit: true }; }\n',
+      "require(\"./x\") nu et module.require littéral": 'require("./x.cjs");\nmodule.require("./x.cjs");\n',
+    };
+    for (const [n, text] of Object.entries(temoins)) {
+      const v = lauf({ "vite.config.js": text, "x.cjs": "exports.x = 1;\n" });
+      expect(v.gruen, n + " : " + v.grund).toBe(true);
+    }
+  });
+
+  it("EXCEPTIONS DE LIGNE : texte exact 1 fois → VERT ; un caractère changé, doublé, ou absent → ROUGE « exception introuvable »", () => {
+    const zeile = ZEILEN_AUSNAHMEN[0];
+    const kopf = 'import process from "node:process";\nconst bs = {};\n';
+    const lauf = (text, liste) => synthetisch({ "vite.config.js": text }, (tmp) => { const erg = fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp, zeilenAusnahmen: liste }); return { erg, v: verdikt(erg) }; });
+    const gut = lauf(`${kopf}${zeile.text}\n`, [zeile]);
+    expect(gut.v.gruen, gut.v.grund).toBe(true);
+    expect(gut.erg.ausnahmen.filter((a) => a.zeilenAusnahme && a.gedeckt > 0)).toHaveLength(1);
+    // sans l'exception : la même ligne écrit process.env → ROUGE
+    expect(lauf(`${kopf}${zeile.text}\n`, []).v.gruen).toBe(false);
+    // un caractère changé → l'exception est introuvable ET la ligne reste calculée
+    const geaendert = lauf(`${kopf}${zeile.text.replace("'VITE_'", "'VITE'")}\n`, [zeile]);
+    expect(geaendert.v.gruen).toBe(false); expect(geaendert.v.grund).toMatch(/exception introuvable/);
+    // ligne en double → ROUGE
+    const doppelt = lauf(`${kopf}${zeile.text}\n${zeile.text}\n`, [zeile]);
+    expect(doppelt.v.gruen).toBe(false); expect(doppelt.v.grund).toMatch(/exception introuvable ou en double \(texte exact trouvé 2 fois/);
+    // exception d'un fichier absent de la fermeture → ROUGE
+    const fehlt = lauf(`${kopf}${zeile.text}\n`, [zeile, ZEILEN_AUSNAHMEN[1]]);
+    expect(fehlt.v.gruen).toBe(false); expect(fehlt.v.grund).toMatch(/exception introuvable/);
   });
 });

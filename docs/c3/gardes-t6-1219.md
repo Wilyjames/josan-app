@@ -239,3 +239,68 @@ synthétiques (« import relatif non résolu »). Corrigé dans le test, et la g
 Journal : 0 refus. Worktrees retirés + prune. Aucun `node -e` hors wache.
 1re passe (23:33:27Z–23:33:35Z) : 7/8 partout. Le témoin neutre de `require.main.require` écrivait `export {}` dans un fichier `.cjs`,
 que le parseur rejette ; c'était donc une faute du test, pas de la garde. Corrigé : le contenu de la cible suit son extension.
+
+## Correction D2 (REFUS LÉGER de K-REVUE-3, 23:37Z) — LISTE BLANCHE (décision C3 23:38Z, bornes COORD3 23:41Z)
+On ne chasse plus les formes une par une. `weisseListe()` (dans `fermeture.mjs`) : un fichier de la fermeture n'est VERT que si
+CHAQUE occurrence d'un nom sensible appartient à une forme suivie connue ; sinon « liste blanche : … » → ROUGE NON PROUVÉ (import calculé).
+- **Noms sensibles** (identifiants, noms de membre, clés, spécifieurs) : require, module, Module, _load, dlopen, Worker, worker_threads,
+  vm, eval, Function, Reflect, globalThis, global, arguments, createRequire, register, NODE_OPTIONS, execArgv, mainModule, binding ;
+  + la même chose en chaîne littérale ; + `process.env` ; + `process` hors membre ou typeof.
+- **Aussi « calculé »** : membre calculé non littéral sur module, process, process.env, globalThis, global, require, Module, Reflect ;
+  déstructuration d'un objet sensible (`const { require: r } = module`, `const { env } = process`) ; tout renommage ou alias ;
+  setTimeout/setInterval/setImmediate dont le 1er argument n'est ni une fonction ni une flèche ; import de node:vm ;
+  import de node:module autre que `{ createRequire }` / `{ register }` sans renommage ; import de node:process autre que `import process from`.
+- **Formes suivies (seules exceptions)** : import/export statiques littéraux ; `import("lit")` ; `require("lit")` nu ;
+  `module.require("lit")` ; `require.main.require("lit")` ; `const r = createRequire(import.meta.url)` puis SEULEMENT `r("lit")` ;
+  `register("lit", import.meta.url)`. Le nom est toujours testé avant la lecture.
+  Ce qui changeait par rapport à la version précédente : `createRequire(…)("lit")` direct, alias de require, `m.register(…)`,
+  `module.exports` et **`new Worker(new URL(…))`** deviennent « calculé ». Pour Worker, c'est la borne ① de COORD3 23:41Z : seuls
+  `threadId` et `isMainThread` s'importent de node:worker_threads ; Worker → calculé.
+- **Admissions bornées (COORD3 23:41Z)**, chacune liste fermée :
+  ① node:worker_threads : imports nommés `threadId`, `isMainThread` seulement.
+  ② `globalThis[X]` : X lié dans le MÊME fichier par `const X = Symbol.for("littéral")`, jamais réaffecté.
+  ③ `"module"` seulement comme valeur de la clé `format` d'un objet littéral.
+  ④ L'exception exacte `importOhnePaie` couvre toutes les occurrences sensibles À L'INTÉRIEUR de son texte exact (figé, 1 occurrence).
+  ⑤ process.env : lectures pures (`!!process.env`, `typeof process.env`, `process.env.NOM` non sensible et non écrit, comparaisons).
+     Écriture ou passage comme valeur : seulement par 4 **exceptions de ligne** (fichier EXACT + texte EXACT, 1 occurrence chacune ;
+     absente ou en double → ROUGE « exception introuvable ») :
+     - `vite.config.js` : `for (const [k, v] of Object.entries(bs)) if (k.startsWith('VITE_') && process.env[k] === undefined) process.env[k] = String(v)`
+       → n'écrit que des clés qui COMMENCENT par `VITE_` (filtre sur la même ligne), lues dans build-schalter.json, et seulement si elles sont absentes.
+     - `scripts/lib/banc-ohne-prod.mjs` : `export function umgebungEntschaerfen(env = process.env) {`,
+       `export function buildPruefen(env, schreiben = process.env) {`, `      const ersetzt = umgebungEntschaerfen(process.env);`.
+       **Lu (l. 54-72, 104-117)** : `umgebungEntschaerfen` écrit `env[u]` et `env[k]` pour `[u, k]` de la constante `PAARE`
+       (VITE_SUPABASE_URL_PRODUKTION / _KEY_PRODUKTION, VITE_SUPABASE_URL / _KEY, VITE_SUPABASE_URL_STAGING / _KEY_STAGING), et
+       `env.VITE_UMGEBUNG` (littéral) ; `buildPruefen` écrit `schreiben[u]`, `schreiben[k]` pour `PAARE.slice(0, 2)`. `PAARE` est une
+       `const`, seulement lue (grep : l. 54 déclaration, l. 64 et 108 lectures). **Aucune clé ne peut être NODE_OPTIONS ni execArgv** ;
+       aucune clé calculée sans borne. Le fichier est identique sur la branche, la prod et le train 6 (même empreinte de contenu).
+- **Mesure avant l'écriture des bornes** (sonde sous la wache stricte, 23:39Z) : branche/prod 9 occurrences ROUGES, train 6 29. Lignes
+  et décisions dans le message BLOQUÉ à COORD3. Après les bornes, il restait 1 faux ROUGE, venu de MA règle « process comme valeur » :
+  `vite.config.js:7` `import process from 'node:process'`. Admis : `import process from "node:process"` seul ; tout autre import de node:process → calculé.
+- **Contre-épreuves** :
+  - test 9, ROUGES : V1, V2, V3, V4, V5, V6, V7, V8, V10 ; + 3 formes à moi (alias de `global`, `process.binding`,
+    `const { env } = process ; env.NODE_PATH = …`) ; + `import { env } from "node:process"`, process passé comme valeur, écriture
+    `process.env.NODE_PATH` sans exception, `globalThis[X]` avec X non Symbol.for ou réaffecté, « module » hors clé format, import
+    par défaut ou `* as` de node:worker_threads, `module.exports`, `arguments` (22 en tout).
+  - test 9, témoins VERTS : lectures pures de process.env, `import process from "node:process"`, `globalThis[Symbol.for]`,
+    `format: "module"`, `require("lit")` nu + `module.require("lit")`.
+  - test 10 : la ligne exacte → VERT, exception comptée ; sans exception → ROUGE ; un caractère changé (`'VITE_'` → `'VITE'`) → ROUGE
+    « exception introuvable » ; ligne en double → ROUGE (trouvée 2 fois) ; exception d'un fichier absent de la fermeture → ROUGE.
+  - tests 6 et 8 mis à jour : les formes qui ne sont plus suivies passent dans les ROUGES ; cibles CommonJS neutres en `exports.x = 1`.
+
+| racine | UTC | Europe/Berlin | fermeture | exceptions utilisées |
+|---|---|---|---|---|
+| branche | 10/10 (23:44:23Z) | 10/10 (23:44:25Z = 00:44:25) | 9, 0 paie, 0 calculé | 4 lignes |
+| prod be0b77c3a3 | 10/10 (23:44:26Z) | 10/10 (23:44:28Z) | 9, 0 paie, 0 calculé | 4 lignes |
+| train 6 @50093c2de2 | 10/10 (23:44:30Z) | 10/10 (23:44:31Z) | 12, 0 paie, 0 calculé | 4 lignes + importOhnePaie |
+| hors-service-1219 | 7/7 | 7/7 | — | — |
+Journal 0 refus ; worktrees retirés + prune. La sonde de mesure (23:39Z, 23:42Z) a tourné sous la wache stricte.
+
+### R1 de K-REVUE-3 — limite écrite
+`spawn` / `fork` / `exec` / `execFile` (child_process), ou un `Worker`, avec `--import` (ou tout autre chargeur) dans les arguments ou
+dans `NODE_OPTIONS` : c'est un AUTRE processus, hors de la fermeture de vite.config.js et hors de ce banc. **NON PROUVÉ** par ce banc.
+(La liste blanche rend déjà ROUGE tout `Worker`, et toute mention de `NODE_OPTIONS` / `execArgv` dans la fermeture, mais elle ne suit pas un
+`spawn("node", ["--import", …])` : les noms `spawn` et `fork` ne sont pas dans la liste des noms sensibles.)
+
+### Déclarations D2
+9. Le travail en cours a été garé hors du dépôt (copie dans le scratchpad, puis `git checkout -- <fichier>`), sans stash, pour ne rien
+   pousser avant la décision de COORD3 (le hook de fin de tour demandait un commit et un push).
