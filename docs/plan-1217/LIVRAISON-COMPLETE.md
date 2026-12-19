@@ -979,4 +979,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-datum-anzeige-1219 | 280afd9b8b | P-85 |
 | reprise/c2-seul-moteurs-1216-prod-1219 | f29f061004 | DOCS-BANC PROD (6 moteurs 1216 : ALLUMER, effet nul) |
 | reprise/c2-seul-pilot-173-174-1219 | 229583a884 | LIVRER (plan.js +1 : clé rechnungen_echt au plan pilote) |
+| reprise/c2-seul-moteurs-1216-tete-1219 | 83d694ba82 | DOCS-BANC TÊTE (6 moteurs ALLUMER ; pose prod exige fix:v2_sans_kopie_1219 AN) |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
