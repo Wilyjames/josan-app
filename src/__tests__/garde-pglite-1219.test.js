@@ -18,13 +18,27 @@ const PAKET = ["@electric-sql", "pglite"].join("/");   // jamais écrit en dur d
 const node = (args, cwd = WURZEL) => { try { return { rc: 0, out: execFileSync(process.execPath, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, NODE_OPTIONS: "" } }) }; } catch (e) { return { rc: e.status, out: String(e.stdout) + String(e.stderr) }; } };
 const REFUS = /garde : PGlite refusé \(n°46\)/;
 // dossiers temporaires créés par CE banc, effacés en fin de banc (garde : basename « garde-pglite-* » et parent = os.tmpdir() ; aucun nom « lohn »)
-const ERSTELLT = [];
-const tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "garde-pglite-")); ERSTELLT.push(d); return d; };
+const ERSTELLT = [];   // { d, dateien: [], ordner: [] } — tout ce que le banc crée est NOTÉ ; l'effacement ne LISTE jamais un dossier
+const tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "garde-pglite-")); ERSTELLT.push({ d, dateien: [], ordner: [] }); return d; };
+const eintrag = (d) => ERSTELLT.find((e) => e.d === d);
+/** Crée rel (et ses dossiers, un par un) sous d, en notant chaque dossier et le fichier créés. */
+const datei = (d, rel, txt) => {
+  const e = eintrag(d); const teile = rel.split("/"); let cur = d;
+  for (const t of teile.slice(0, -1)) { cur = path.join(cur, t); if (!fs.existsSync(cur)) { fs.mkdirSync(cur); e.ordner.push(cur); } }
+  const f = path.join(d, rel); fs.writeFileSync(f, txt); e.dateien.push(f); return f;
+};
+const lienSetzen = (d, ziel, name) => { const f = path.join(d, name); fs.symlinkSync(ziel, f); eintrag(d).dateien.push(f); return f; };
+// K-REVUE-3 D1 : effacement SANS listage (une wache qui refuse readdir/opendir sur un chemin PGlite ne doit rien voir) :
+// unlinkSync des fichiers notés, puis rmdirSync NON récursif des dossiers notés en remontant, puis d. Dossier non vide → erreur (bruyant).
 afterAll(() => {
-  for (const d of ERSTELLT.splice(0)) {
-    if (path.basename(d).startsWith("garde-pglite-") && path.dirname(d) === os.tmpdir() && !/lohn/i.test(d)) fs.rmSync(d, { recursive: true, force: true });
+  for (const { d, dateien, ordner } of ERSTELLT.splice(0)) {
+    if (!(path.basename(d).startsWith("garde-pglite-") && path.dirname(d) === os.tmpdir() && !/lohn/i.test(d))) throw new Error(`effacement refusé (garde) : ${d}`);
+    for (const f of dateien) fs.unlinkSync(f);
+    for (const o of [...ordner].reverse()) fs.rmdirSync(o);
+    fs.rmdirSync(d);
   }
 });
+
 
 describe("n°46 : PGlite refusé par la garde commune", () => {
   it("reconnaissance par le nom : spécifieurs et chemins (rien d'autre n'est pris)", () => {
@@ -85,7 +99,7 @@ describe("n°46 : PGlite refusé par la garde commune", () => {
   it("(2) lecture / ouverture directe sous node_modules/@electric-sql/pglite → refusée AVANT ouverture (fils, wache commune)", () => {
     const echt = path.join(WURZEL, "node_modules", PAKET, "package.json");
     const d = tmp();
-    const fiktiv = path.join(d, "node_modules", PAKET, "dist", "postgres.wasm"); fs.mkdirSync(path.dirname(fiktiv), { recursive: true }); fs.writeFileSync(fiktiv, "FICTIF\n");
+    const fiktiv = datei(d, `node_modules/${PAKET}/dist/postgres.wasm`, "FICTIF\n");
     for (const p of [echt, fiktiv]) {
       for (const code of [`require("node:fs").readFileSync(${JSON.stringify(p)})`, `require("node:fs").openSync(${JSON.stringify(p)}, "r")`,
         `require("node:fs").readFileSync(new URL(${JSON.stringify(pathToFileURL(p).href)}))`]) {
@@ -97,7 +111,7 @@ describe("n°46 : PGlite refusé par la garde commune", () => {
     }
     // durcissement K-REVUE-3 — niveau (2) SEUL (lecture directe, aucun import) : LIEN symbolique vers le paquet, et chemin RELATIF
     // avec cwd = node_modules/@electric-sql ; refusés avant ouverture (pas de ENOENT).
-    const lien = path.join(d, "lien"); fs.symlinkSync(echt, lien);
+    const lien = lienSetzen(d, echt, "lien");
     expect(istPglitePfad(lien)).toBe(true);
     for (const code of [`require("node:fs").readFileSync(${JSON.stringify(lien)})`, `require("node:fs").openSync(${JSON.stringify(lien)}, "r")`]) {
       const r = node(["--import", WACHE, "-e", code]);
@@ -109,7 +123,7 @@ describe("n°46 : PGlite refusé par la garde commune", () => {
       const r = node(["--import", WACHE, "-e", code], nmEs);
       expect(r.rc, code).not.toBe(0); expect(r.out, code).toMatch(REFUS); expect(r.out).not.toMatch(/ENOENT/);
     }
-    const neutre = path.join(d, "neutre.txt"); fs.writeFileSync(neutre, "N\n");
+    const neutre = datei(d, "neutre.txt", "N\n");
     expect(node(["--import", WACHE, "-e", `require("node:fs").readFileSync(${JSON.stringify(neutre)})`]).rc).toBe(0);   // témoin
   });
 });
