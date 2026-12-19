@@ -3,9 +3,14 @@
 // AUDIT-14-15 et AUDIT-18-20 : la référence corrigée figure dans le rapport, le fichier existe, la ligne existe
 // et elle contient le motif qui prouve la règle. Lecture seule : aucun moteur importé.
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import fsRoh from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const fs = { ...fsRoh, readdirSync: (d, o) => fsRoh.readdirSync(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`)) };
 
 const V2 = fileURLToPath(new URL("../../", import.meta.url));
 const ROOT = path.resolve(V2, "../../..");
