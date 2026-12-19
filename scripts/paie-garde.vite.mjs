@@ -1,0 +1,80 @@
+// =============================================================================
+// GARDE DE PAIE DE LA SUITE, CÔTÉ VITE (C, 19.12.2026, décision COORD 07:40Z) — sous vitest seulement, jamais au build.
+// Un module de PAIE (PAIE_REGEL, scripts/paie-garde.mjs) importé par du code NON-paie est remplacé par un BOUCHON, et le
+// fichier de paie n'est jamais lu :
+//   · les noms exportés par le bouchon sont ceux que les fichiers non-paie de src/ (et leurs bancs) importent de ce module,
+//     relevés dans LEUR texte (jamais dans celui de la paie) ;
+//   · valeur : "" pour une feuille de style (src/styles/**, *.css) ; ailleurs une fonction qui lève « paie non chargée ».
+// L'identifiant du bouchon ne dépend que du chemin du module : vi.mock() d'un module de paie reste juste.
+// Un module de paie importé par de la paie (chaîne interne, ou banc de paie) n'est pas touché ici.
+// PAIE_ECHT=1 éteint ce bouchon (aucune session n'y est autorisée aujourd'hui).
+// =============================================================================
+import fs from "node:fs";
+import path from "node:path";
+import { istPaie } from "./paie-garde.mjs";
+
+const PREFIX = "\0paie-bouchon:";
+const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".ts", ".tsx", "/index.js", "/index.jsx"];
+
+function aufloesen(von, spec) {
+  if (!spec.startsWith(".")) return null;
+  const basis = path.resolve(path.dirname(von), spec.split("?")[0]);
+  for (const e of ENDUNGEN) { const p = basis + e; if (istPaie(p)) return p; try { if (fs.statSync(p).isFile()) return p; } catch { /* suivant */ } }
+  return null;
+}
+
+/** Index : module de paie → { noms, defaut } importés par les fichiers non-paie (texte des importeurs seulement). */
+function indexBauen(wurzel) {
+  const idx = new Map();
+  const merke = (ziel, noms, defaut) => { if (!idx.has(ziel)) idx.set(ziel, { noms: new Set(), defaut: false }); const e = idx.get(ziel); for (const n of noms) e.noms.add(n); if (defaut) e.defaut = true; };
+  const lauf = (d) => {
+    let ein = []; try { ein = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
+    for (const x of ein) {
+      const p = path.join(d, x.name);
+      if (istPaie(p)) continue;                                  // jamais lu
+      if (x.isDirectory()) { if (x.name !== "node_modules" && !x.name.startsWith(".")) lauf(p); continue; }
+      if (!/\.(jsx?|mjs|tsx?)$/.test(x.name)) continue;
+      let src; try { src = fs.readFileSync(p, "utf8"); } catch { continue; }
+      if (!/lohn|Abwesenheiten|woche|vertretungQuelle/i.test(src)) continue;   // filtre rapide sur le TEXTE de l'importeur
+      for (const m of src.matchAll(/(?:^|[\s;])(import|export)\s+([^;]*?)\s+from\s+["']([^"']+)["']/g)) {
+        const ziel = aufloesen(p, m[3]); if (!ziel || !istPaie(ziel)) continue;
+        const kl = m[2]; const noms = [];
+        const acc = kl.match(/\{([^}]*)\}/); if (acc) for (const n of acc[1].split(",")) { const nom = n.trim().split(/\s+as\s+/)[0].trim(); if (nom && nom !== "default") noms.push(nom); else if (nom === "default") merke(ziel, [], true); }
+        const defaut = m[1] === "import" && /^\s*[A-Za-z_$][\w$]*\s*(,|$)/.test(kl);
+        merke(ziel, noms, defaut);
+      }
+      for (const m of src.matchAll(/import\(\s*["']([^"']+)["']\s*\)/g)) { const ziel = aufloesen(p, m[1]); if (ziel && istPaie(ziel)) merke(ziel, [], true); }
+    }
+  };
+  lauf(path.join(wurzel, "src"));
+  return idx;
+}
+
+export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
+  let idx = null;
+  return {
+    name: "paie-bouchon",
+    enforce: "pre",
+    apply: () => !!process.env.VITEST && process.env.PAIE_ECHT !== "1",
+    async resolveId(source, importer, options) {
+      if (!importer) return null;
+      const von = importer.split("?")[0];
+      if (von.startsWith(PREFIX) || istPaie(von)) return null;     // la paie entre elle : intacte
+      const r = await this.resolve(source, importer, { ...options, skipSelf: true });
+      if (!r || r.external) return null;
+      const id = r.id.split("?")[0];
+      return istPaie(id) ? PREFIX + id : null;
+    },
+    load(id) {
+      if (!id.startsWith(PREFIX)) return null;
+      const ziel = id.slice(PREFIX.length);
+      if (!idx) idx = indexBauen(wurzel);
+      const e = idx.get(ziel) || { noms: new Set(), defaut: false };
+      const css = /\/src\/styles\//.test(ziel.split(path.sep).join("/")) || /\.css$/.test(ziel);
+      const wert = css ? '""' : `(() => { const f = () => { throw new Error("paie non chargée (garde de paie) : ${path.basename(ziel)}"); }; return f; })()`;
+      const zeilen = [...e.noms].sort().map((n) => `export const ${n} = ${wert};`);
+      zeilen.push(`export default ${wert};`);
+      return zeilen.join("\n") + "\n";
+    },
+  };
+}

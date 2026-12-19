@@ -91,6 +91,20 @@ function vorher({ bin, argv }, input) {
   if (name === "grep" || name === "rg" || name === "egrep") { for (const a of argv) if (pfadartig(a) && vise(a)) throw new PaieKind(`${name} ${a.split("/").pop()}`); }
   return { name, sub: "" };
 }
+// verstecken (garde de la suite, COORD 07:38Z) : la sortie d'un ls-files / ls-tree, ou d'un grep non ciblé, perd ses lignes de paie
+// au lieu de lever ; rend la sortie filtrée (même type), ou undefined si rien n'est changé.
+function verstecken(k, out) {
+  const nurNamen = k.name === "git" && (k.sub === "ls-files" || k.sub === "ls-tree");
+  const greppt = (k.name === "git" && k.sub === "grep") || k.name === "grep" || k.name === "rg" || k.name === "egrep";
+  if (out == null || (!nurNamen && !greppt)) return undefined;
+  const text = Buffer.isBuffer(out) ? out.toString("utf8") : String(out);
+  const zeilen = text.split("\n");
+  const pfadVon = (l) => nurNamen ? (l.includes("\t") ? l.slice(l.indexOf("\t") + 1) : l) : l.split(":").slice(0, 2).find((x) => x && istPaie(x)) || l.split(":")[0];
+  const behalten = zeilen.filter((l) => !l || !istPaie(pfadVon(l)));
+  if (behalten.length === zeilen.length) return undefined;
+  const neu = behalten.join("\n");
+  return Buffer.isBuffer(out) ? Buffer.from(neu) : neu;
+}
 function nachher(k, out) {
   if (out == null) return;
   const text = Buffer.isBuffer(out) ? out.toString("utf8") : String(out);
@@ -106,7 +120,7 @@ function nachher(k, out) {
     if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`);
   }
 }
-export function gardeKind(cp, aktiv = () => true) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
+export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
   const syncs = { execFileSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}],
     execSync: (c, o) => [zerlegen(c), o || {}],
     spawnSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}] };
@@ -115,7 +129,8 @@ export function gardeKind(cp, aktiv = () => true) {   // aktiv() faux → passe 
     cp[n] = function (...r) {
       if (!aktiv()) return orig.apply(this, r);
       const [c, o] = parse(...r); const k = vorher(c, o.input);
-      const res = orig.apply(this, r);
+      let res = orig.apply(this, r);
+      if (versteckt) { const roh = n === "spawnSync" ? res && res.stdout : res; const v = verstecken(k, roh); if (v !== undefined) { if (n === "spawnSync") res = { ...res, stdout: v }; else res = v; } }
       nachher(k, n === "spawnSync" ? res && res.stdout : res);
       return res;
     };
