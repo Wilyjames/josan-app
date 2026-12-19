@@ -18,7 +18,7 @@
 // ============================================================
 import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js"; import { v2A53An } from "../../a53/schalter.js"; import { rueckgabeProtokoll, rueckgabeText, rueckgabeWann } from "../../a53/rueckgabe.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
 import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes)
-import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
+import { passationAnlegen, rueckkehr } from "../../szenario/profile.js"; import { mitKopf } from "../mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : l'en-tête quand la lecture est incomplète (§10.2)
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -219,8 +219,8 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
     umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || (v2A53An() ? "dich" : p)).join(" · ") || n0.profilText || "kein Profil"}.`,
     geteilt: imBlick.length,
   };
-  return {
+  return mitKopf({
     profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || (v2A53An() ? "Du" : p) })),   /* A53-5 : un profil hors bureau (Mitarbeiter) n'affiche jamais son identifiant (AUS : l'identifiant d'hier) */ echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
     prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(n0.eigeneText ? { eigeneText: n0.eigeneText } : {}),
-  };
+  });
 }
