@@ -1,0 +1,173 @@
+diff --git a/scripts/planspiel-1215/ohne-lookbehind.cjs b/scripts/planspiel-1215/ohne-lookbehind.cjs
+index 2643b4e95f..c8a6c90bf7 100644
+--- a/scripts/planspiel-1215/ohne-lookbehind.cjs
++++ b/scripts/planspiel-1215/ohne-lookbehind.cjs
+@@ -5,6 +5,10 @@
+ // à chaque nœud, soit le début du texte (^), soit un caractère hors des fils ([^…]), soit un fils suivi du reste (les X épuisés
+ // sont exclus). Égal pour .test / .search / .exec non global (une recherche non ancrée essaie toutes les positions) ; la
+ // correspondance rendue (m[0]) inclut ce préfixe : seul usage ici, .test. Tout autre lookbehind → erreur (rien de deviné).
++// C2 (19.12.2026, BESOIN lookbehind-gen 01) : le préfixe est mis dans un groupe NOMMÉ « (?<vor>…) » (pas un lookbehind).
++// .test inchangé ; pour REMPLACER, ficheSaeubern.js#verbotenSetzen reconnaît « (?<vor> » et passe par
++// lib/lookbehindErsatz.js#vorErsatz : le préfixe n'est que VÉRIFIÉ à la fin du texte qui précède, jamais consommé
++// (sinon nameSaeubern mangeait le caractère d'avant : « ganz ohne Hebel. » → « gan. »).
+ "use strict";
+ const SPEZIAL = /[\\^$.*+?()[\]{}|/]/g;
+ const esc = (c) => c.replace(SPEZIAL, "\\$&");
+@@ -32,7 +36,7 @@ function vorsatz(rev) {
+ function ohneLookbehindMuster(muster) {
+   const { nicht, rest } = zerlegen(muster);
+   if (!nicht.length) return String(muster);
+-  return `${vorsatz(nicht.map((n) => [...n].reverse().join("")))}${rest}`;
++  return `(?<vor>${vorsatz(nicht.map((n) => [...n].reverse().join("")))})${rest}`;
+ }
+ 
+ module.exports = { ohneLookbehindMuster };
+diff --git a/src/__tests__/hf-ios/lookbehind-gen-gleich-1219.test.js b/src/__tests__/hf-ios/lookbehind-gen-gleich-1219.test.js
+new file mode 100644
+index 0000000000..2686ef7ee2
+--- /dev/null
++++ b/src/__tests__/hf-ios/lookbehind-gen-gleich-1219.test.js
+@@ -0,0 +1,57 @@
++// C2 (19.12.2026, BESOIN lookbehind-gen 01) — banc « même sortie » : fiche.gen.json#verboten (sans lookbehind, préfixe
++// en groupe nommé « (?<vor>…) ») passé à ficheSaeubern rend EXACTEMENT ce que rendent les motifs d'origine à lookbehind
++// (docs/planspiel-1215/audit/verboten-1215.json, Node moderne) : istVerboten, nameSaeubern, satzSaeubern, faktSaeubern.
++// Avant ce correctif, la réécriture consommait le caractère d'avant (« ganz ohne Hebel. » → « gan. »).
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect, afterEach, vi } from "vitest";
++import { vorErsatz } from "../../lib/lookbehindErsatz.js";
++
++const W = process.cwd();
++const GEN = JSON.parse(fs.readFileSync(path.join(W, "src/modules/planspiel1215/lesen/fiche.gen.json"), "utf8")).verboten;
++const QUELLE = JSON.parse(fs.readFileSync(path.join(W, "docs/planspiel-1215/audit/verboten-1215.json"), "utf8")).eintraege.map((e) => e.muster);
++const LB = /\(\?<[!=]/;
++const KORPUS = ["ganz ohne Hebel.", "x ohne Hebel y", "ohne Hebel", "ohne Hebel.", "Start: ohne Hebel", "« ohne Hebel", "»ohne Hebel«", "(ohne Hebel)",
++  "ohne Hebel wird kein Ziel gesetzt", "ohne Hebelohne Hebel", "ohne Hebel ohne Hebel", "« ohne Hebel » und ohne Hebel", "Größe ohne Hebel, Übung", "äöü ohne Hebel ß",
++  "Sakra vor Ort", "Sakra vor Ort.", "x Sakra vor Ort y", "dem Sakra vor Ort", "laut SAKRA vor Ort", "Bericht laut Sakra vor Ort.", "adem Sakra vor Ort", "Xlaut Sakra vor Ort",
++  "Sakra vor Ort, Sakra vor Ort", "SAKRA vor OrtSAKRA vor Ort", "Prüfung: Sakra vor Ort!", "Müller (Sakra vor Ort)", "Sakra vor Orten", "", " ", "nichts verboten hier", "ganz ohne Hebel. Und Sakra vor Ort."];
++
++afterEach(() => { globalThis.RegExp = ECHT; vi.resetModules(); });
++const ECHT = globalThis.RegExp;
++async function lauf(muster, { vieux = false } = {}) {
++  vi.resetModules();
++  if (vieux) globalThis.RegExp = new Proxy(ECHT, { construct(T, a) { if (LB.test(String(a[0] instanceof ECHT ? a[0].source : a[0]))) throw new SyntaxError("Invalid regular expression: invalid group specifier name"); return Reflect.construct(T, a); } });
++  const F = await import("../../modules/planspiel1215/lesen/hilfe/ficheSaeubern.js");
++  F.verbotenSetzen(muster);
++  const r = KORPUS.map((t) => [t, F.istVerboten(t), F.nameSaeubern(t), F.satzSaeubern(t), F.faktSaeubern(["Stand", t])]);
++  globalThis.RegExp = ECHT;
++  return r;
++}
++
++describe("lookbehind-gen-gleich-1219 · gen sans lookbehind = motifs d'origine", () => {
++  it("0 lookbehind dans le gen ; les 2 motifs réécrits portent le groupe nommé « vor »", () => {
++    expect(GEN.filter((m) => LB.test(m))).toEqual([]);
++    expect(GEN.filter((m) => m.startsWith("(?<vor>")).length).toBe(2);
++    expect(QUELLE.filter((m) => LB.test(m)).length).toBe(2);
++  });
++  it("même sortie : istVerboten, nameSaeubern, satzSaeubern, faktSaeubern (Node moderne)", async () => {
++    expect(await lauf(GEN)).toEqual(await lauf(QUELLE));
++  });
++  it("cas nommés : « ganz ohne Hebel. » → « ganz . » ; « x ohne Hebel y » → « x y »", async () => {
++    const r = await lauf(GEN);
++    const name = (t) => r.find((z) => z[0] === t)[2];
++    expect([name("ganz ohne Hebel."), name("x ohne Hebel y"), name("dem Sakra vor Ort")]).toEqual(["ganz .", "x y", "dem Sakra vor Ort"]);
++  });
++  it("vieux Safari simulé (lookbehind refusé) : le gen rend la même sortie", async () => {
++    expect(await lauf(GEN, { vieux: true })).toEqual(await lauf(QUELLE));
++  });
++  it("vorErsatz : test et remplacement global = motif d'origine, sur le corpus", () => {
++    const paare = QUELLE.map((q, i) => [q, GEN[i]]).filter(([q]) => LB.test(q));
++    for (const [q, g] of paare) {
++      const e = vorErsatz(g), a = new RegExp(q), ag = new RegExp(q, "g");
++      for (const t of KORPUS) { expect([t, e.test(t)]).toEqual([t, a.test(t)]); expect([t, e.ersetzen(t, "#")]).toEqual([t, t.replace(ag, "#")]); }
++    }
++    expect(vorErsatz("abc")).toBe(null);
++    expect(vorErsatz("(?<vor>(?:^|[^a])b")).toBe(null);
++  });
++});
+diff --git a/src/lib/lookbehindErsatz.js b/src/lib/lookbehindErsatz.js
+index c1b8fec6af..89db238c25 100644
+--- a/src/lib/lookbehindErsatz.js
++++ b/src/lib/lookbehindErsatz.js
+@@ -45,3 +45,58 @@ export function lookbehindErsatz(muster, flags = "") {
+     },
+   };
+ }
++
++// ── C2 (19.12.2026, BESOIN lookbehind-gen 01) — motif SANS lookbehind « (?<vor>P)R » écrit par
++//    scripts/planspiel-1215/ohne-lookbehind.cjs : P (groupe nommé, compilable partout) décrit « ce qui précède n'est
++//    pas interdit » en CONSOMMANT des caractères. Pour .test c'est égal au lookbehind d'origine ; pour un remplacement,
++//    non (le caractère d'avant partirait). Ici : R est cherché, une trouvaille à l'index i ne compte que si le texte
++//    avant i se TERMINE par P (vérifié, jamais consommé) — même résultat que le motif d'origine « lookbehind négatif X, puis R ».
++//    Un motif d'une autre forme → null.
++const VOR = "(?<vor>";
++/** L'index de la parenthèse qui ferme le groupe ouvert en 0 (échappements et classes [...] sautés), ou -1. */
++function gruppenEnde(m) {
++  let tiefe = 0, klasse = false;
++  for (let i = 0; i < m.length; i++) {
++    const c = m[i];
++    if (c === "\\") { i++; continue; }
++    if (klasse) { if (c === "]") klasse = false; continue; }
++    if (c === "[") { klasse = true; continue; }
++    if (c === "(") tiefe++;
++    else if (c === ")" && --tiefe === 0) return i;
++  }
++  return -1;
++}
++/** Le motif « (?<vor>P)R » → { test(s), ersetzen(s, durch = "") } ou null. */
++export function vorErsatz(muster, flags = "") {
++  const q = String(muster == null ? "" : muster);
++  if (!q.startsWith(VOR)) return null;
++  const e = gruppenEnde(q);
++  if (e < 0) return null;
++  let R, P;
++  try { R = new RegExp(q.slice(e + 1), flags.includes("g") ? flags : `${flags}g`); P = new RegExp(`(?:${q.slice(VOR.length, e)})$`); } catch { return null; }
++  const frei = (s, i) => P.test(s.slice(0, i));
++  function treffer(s, alle) {
++    const out = [];
++    let pos = 0;
++    while (pos <= s.length) {
++      R.lastIndex = pos;
++      const m = R.exec(s);
++      if (!m) break;
++      if (!frei(s, m.index)) { pos = m.index + 1; continue; }
++      out.push(m);
++      if (!alle) break;
++      pos = m[0].length ? m.index + m[0].length : m.index + 1;
++    }
++    return out;
++  }
++  return {
++    source: q, ersatz: true,
++    test: (s) => treffer(String(s), false).length > 0,
++    ersetzen: (s, durch = "") => {
++      const t = String(s);
++      let aus = "", ab = 0;
++      for (const m of treffer(t, true)) { aus += t.slice(ab, m.index) + durch; ab = m.index + m[0].length; }
++      return aus + t.slice(ab);
++    },
++  };
++}
+diff --git a/src/modules/planspiel1215/lesen/hilfe/ficheSaeubern.js b/src/modules/planspiel1215/lesen/hilfe/ficheSaeubern.js
+index c0bffbabc2..f708255f25 100644
+--- a/src/modules/planspiel1215/lesen/hilfe/ficheSaeubern.js
++++ b/src/modules/planspiel1215/lesen/hilfe/ficheSaeubern.js
+@@ -8,7 +8,7 @@
+ //    · seuls restent les numéros qui NOMMENT (Bahnhof 4, Stufe 1, Kap. 11, Etappe 8, Phase 2), jamais ceux qui COMPTENT.
+ //  Module PUR : utilisé par scripts/planspiel-1215/fiche-auszug.cjs (à la génération) et par fiche.js (garde à la lecture).
+ // ============================================================
+-import { lookbehindErsatz } from "../../../../lib/lookbehindErsatz.js"; export const NICHT_GELESEN = "nicht gelesen";   // + repli vieux Safari (QUELLEN 18.12, pur)
++import { lookbehindErsatz, vorErsatz } from "../../../../lib/lookbehindErsatz.js"; export const NICHT_GELESEN = "nicht gelesen";   // + repli vieux Safari (QUELLEN 18.12, pur)
+ export const LOHN_SATZ_EINSTELLEN = "Lohn stellst du im Lohnbereich ein, nicht hier.";
+ 
+ // un numéro qui nomme : précédé d'un mot de rang, un identifiant (E-0701, Z-MON-04, V1, Z1), une heure (05:40),
+@@ -28,7 +28,8 @@ const ZEITSTEMPEL = /\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?,?\s*\d{1,2}:\d{2}|\b\d{1,2
+ let VERBOTEN = [];
+ /** La liste des motifs « maquette ≠ prod » (docs/planspiel-1215/audit/verboten-1215.json, 75 motifs) : jamais affichés. */
+ export function verbotenSetzen(muster) {
+-  VERBOTEN = (muster || []).map((m) => { try { return m instanceof RegExp ? m : new RegExp(m); } catch { return lookbehindErsatz(m); } }).filter(Boolean);   // QUELLEN 18.12 : vieux Safari (lookbehind illisible) → repli JS, même sens ; ailleurs inchangé
++  VERBOTEN = (muster || []).map((m) => { if (typeof m === "string" && m.startsWith("(?<vor>")) return vorErsatz(m);   // C2 19.12 : préfixe vérifié, pas consommé (BESOIN lookbehind-gen 01)
++    try { return m instanceof RegExp ? m : new RegExp(m); } catch { return lookbehindErsatz(m); } }).filter(Boolean);   // QUELLEN 18.12 : vieux Safari (lookbehind illisible) → repli JS, même sens ; ailleurs inchangé
+ }
+ export const istVerboten = (t) => { const s = String(t == null ? "" : t); return VERBOTEN.some((re) => re.test(s)); };
+ const gesperrt = (t) => hatMenge(t) || istUebung(t) || istMessung(t) || istVerboten(t);
