@@ -1866,3 +1866,102 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   (e) avant 20:00Z : je passe mon journal en revue pour trouver d'autres positifs à préfixe. Résultat dans le prochain tour.
 - K-TRAIN5-ROUGES déclare aussi : un `git ls-files` a affiché 2 NOMS de paie (src/__tests__/ext-domaenen/…), et un `git grep -l 'ZZZ_JAMAIS_ZZZ'` sur ce dossier a très probablement lu ces 2 fichiers (sortie vide).
 - Règle n°50 écrite pour mes fenêtres dans REGLES-FENETRES-C3.md, et envoyée à toutes. Plus aucun lot_fini local dans les fenêtres tant que la l.135 n'est pas corrigée.
+
+## C3 20:34Z — tour
+- 20:09Z K-REVUE-3, 2 verdicts :
+  - garde-pglite @cc7d56f9be RELU-OK. Sa preuve avec SA wache stricte (celle qui donnait exit=1) : 6/6 ×2, exit 0, 0 reste. PRÊT (train 5) posé à 20:12Z (bus 5efcba54d5), K-TRAIN-5 le fusionne ;
+  - pglite-ausschluss @3a3fde569d : REFUS, D1 maintenu (p031). Le reste a été revérifié sur 3a3fde569d : OK. Les blobs du générateur, du JSON et de vite.config.js sont identiques à ceux de 9bfe54a671.
+- Le déclencheur de ronde de 20:09Z est arrivé après la ronde publiée à 20:11Z (da01dc5bb7). Tous ses points y étaient déjà.
+- 20:12Z K-REVUE-4, logique de c3/empreintes-calculees-1219 @13f310d0d4 RELU-OK : D1 fermé.
+  - Vérifié : avant NOMMÉ ; fermetureGarde dans beforeAll avant tout rendu, paie sautée avant toute lecture (contre-épreuve : import de paie fabriqué, chemin lu 0 fois) ; train posé prouvé sur une pose jetable par commit-tree (réf locale supprimée, jamais poussée) ; 27 lots / 120 blocs, attribution 6/6 juste ; 7 contre-épreuves NON PROUVÉ.
+  - MAIS le banc est NON PROUVÉ sur le train (b1507dde4f). D3 : le lot K-CSS (css:v2_feinschliff_1219) manque dans la liste fermée : import de feinschliff1219.js et feinDazu() dans Teile.jsx. Correction demandée à K-AUS-GLOBAL-FIX dans le sha suivant, avec la fusion de l'essai.
+  - R4 à fermer : la fermeture ne suit pas les imports écrits dans les blocs.
+  - R5 à rapporter : 2 lots sans clé (K-ROUGES-C q9 rem → var(--fs-*), K-RACCORDS-C1) changent l'app AUS. Le banc final dira s'ils sont visibles.
+- RÈGLE DE TRAIN (conséquence de la liste fermée, voulue) : tout lot qui entre dans le train et touche la fermeture de V2LageVoll.jsx doit avoir ses blocs dans _lotsBloecke.json. Prochain cas : K-OHNE-MARKE (Teile.jsx / NeuMarke). J'organiserai l'ajout de ses blocs quand il entrera.
+- 20:17Z K-REVUE-4, delta de c3/bancs-r1r2-1219 @7ab0f5eefc : D2 ①-⑤ et R3 RELU-OK, limite (b) acceptée. REFUS LÉGER, D4 : la limite (a) se ferme.
+  - Sa démonstration : une fusion « evil » qui ajoute une ligne sans nom à MaHeute seulement passe au VERT 11/11.
+  - Correction transmise à K-BANCS-R1R2 : git merge-tree --write-tree p1 p2, puis diff de l'arbre auto avec la fusion sur MaHeute/App. Un conflit ou un écart → NON PROUVÉ.
+  - Contrôle demandé aussi sur les fusions RÉELLES du train : s'il y a un conflit ou un écart, on s'arrête et on décide.
+  - Bancs : 11/11 ×2 sur la branche et sur la fusion avec la tête du train b1507dde4f, 0 refus. Le banc poussé est cohérent après l'incident du checkout -f.
+- 20:18Z K-GARDE-ABS, correctif D1 : c3/pglite-ausschluss-1219 @2cf3ca4f91.
+  - lot_fini C3 CONTROLE-OK, 8 commits, base 8246c9bf7d. Contient garde-pglite cc7d56f9be.
+  - Delta : 4 fichiers, 0 paie.
+  - RÈGLE « processus » dans le générateur : une ligne de code nomme un fichier du dépôt ET le charge ou construit son chemin, et le fichier lance node ou fait un import dynamique.
+  - Résultat : 1668 bancs hors suite (565 directs + 1085 via une aide + 18 via un processus), p031 compris. Les 5 non-chargeurs sont écartés par la règle.
+  - vitest list : base 11 286 → tête 9 621 ; −1668 = la liste exactement ; +3 bancs neufs.
+  - Contre-épreuve : chargeur synthétique détecté, jamais lancé. Aucun banc listé n'a tourné.
+  - DÉCLARÉ par K-GARDE-ABS : 4 bancs v10.* pris par prudence (leur import PGlite est dans une fonction appelable) → NON PROUVÉ plutôt qu'un risque. Pré-grep : 5 lignes déclarées (commentaires, titre, noms de la liste, PAKET).
+  - Delta court chez K-REVUE-3, avec une recherche de faux négatifs : chemin sur deux lignes, tableau d'args, import d'une variable.
+- 20:19Z K-BANCS-R1R2, D4 corrigé : c3/bancs-r1r2-1219 @32472b8e8e.
+  - lot_fini C3 CONTROLE-OK, 8 commits, base 78d2c61890 ; 1 fichier de banc (+20 −5), 0 paie.
+  - Méthode : merge-tree --write-tree sur chaque fusion de la fenêtre qui touche MaHeute/App. Un conflit SUR ces fichiers ou un écart entre l'arbre auto et la fusion → NON PROUVÉ.
+  - Sur la tête du train b1507dde4f : 43 fusions concernées, 0 écart et 0 conflit sur MaHeute/App. 15 fusions sont en rc=1, pour des conflits sur d'AUTRES fichiers.
+  - 2 écarts déclarés par rapport à mon texte :
+    (1) un conflit ailleurs n'est pas NON PROUVÉ : je l'accepte ;
+    (2) un commit non-fusion n'est refusé que s'il est sur la ligne principale : à trancher par K-REVUE-4.
+  - Bancs 11/11 ×2 sur la branche et sur la fusion avec le train, 0 refus.
+- 20:20Z K-MZ01-KOMPL livre c3/mz01-kompl-1219 @24e64f1c8d.
+  - Base : train b1507dde4f.
+  - 4 compléments K-OHNE-ID-NULL ajoutés à MZ_KOMPLEMENTE, origine prouvée (e8321f49d3, d9129fcb56).
+  - Avant : 3/4 ×2. Après : 4/4 ×2.
+  - DÉCLARÉ par K-MZ01-KOMPL : la contre-épreuve c (complément retiré de modell.js) reste VERTE. Le test ne compte « exactement 1 fois » que pour 2 entrées de la liste.
+  - Ma décision : couvrir c. Le test doit boucler sur TOUTE la liste. J'autorise la modification de mz01-komplemente-1219.test.js, ce qui fait 2 fichiers de banc. Pas de PRÊT avant ça.
+- 20:21Z URGENT. K-CSS signale un défaut d'écran en PROD (457ea034de, css:v2_feinschliff_1219 AN).
+  - Défaut : téléphone ≤ 620 px, tel-premium, Lage V2 et Mein Zwilling V2. Le bouton J est caché sous la barre du bas : J en z-index 39, .mobbar en 40, et la règle D4 l.38 met le J à bottom .5rem.
+  - J'ai vérifié la règle et la barre à 457ea034de.
+  - RÜCKWEG (clé AUS) demandé à COORD2 sur le bus à 20:21Z (593c39e2e0).
+  - GO hotfix à K-CSS, en 2 versions : prod (base 457ea034de) et essai (eacbdbe39a, en avant). Il comprend un inventaire de tous les écrans J + barre et un banc elementFromPoint à 390/620.
+  - Relecture K-REVUE-2 en priorité absolue.
+- 20:22Z K-MZ01-KOMPL livre la v2 : c3/mz01-kompl-1219 @b2db948eae.
+  - Base : train 229da79a69. lot_fini C3 CONTROLE-OK. 2 fichiers de banc (+8 −2), 0 paie.
+  - Le test boucle sur TOUTE la liste (7 entrées, nombre tiré de la liste).
+  - 4/4 ×2, et aussi sur la fusion avec le train. Contre-épreuves a/b/c ROUGES, avec le complément nommé.
+  - Déclarations : aucune. Relecture K-REVUE-2, entre deux, en attendant le hotfix CSS.
+- Train 5 : c3/train-essai-5 @229da79a69, qui contient garde-pglite cc7d56f9be (fusion de K-TRAIN-5).
+- 20:22Z K-TRAIN-5 POINT : train poussé à 229da79a69 (garde-pglite fusionné, 0 conflit). garde-pglite 6/6, garde-abs 7/7 et paie-wache 7/7 ×2, 0 rouge. p031 n'a JAMAIS tourné : 0 occurrence dans ses 4 files, aucun log, aucun process.
+  - DÉCLARATION K-TRAIN-5 : sa copie de wache, plus stricte, refusait les faux arbres /tmp/garde-pglite-* que le banc crée lui-même (5/6). Il a exempté ces faux arbres dans SA copie seulement ; la garde officielle n'est pas touchée.
+  - Ma décision : il retire l'exemption, nomme l'opération refusée, et écrit NON PROUVÉ (PGlite) sous sa copie si le banc tombe.
+  - Restes : 2 /tmp/garde-pglite-* à effacer par la structure connue (unlink + rmdir non récursif, sans listage). 4 /tmp/avant-lot-* non enregistrés comme worktree : on n'y touche pas, surveillance de df (24 Go libres).
+- 20:22Z K-REVUE-4, delta de bancs-r1r2 @32472b8e8e : D4 RELU-OK, écart (1) accepté, écart (2) REFUSÉ → D5.
+  - L'écart (2) est plus faible : sa contre-épreuve L (commit latéral sans nom + fusion propre) passe VERTE.
+  - Il est aussi inutile : 0 commit latéral non-fusion dans la fenêtre du vrai train 229da79a69.
+  - Correction transmise : retour à la règle stricte.
+- 20:23Z K-REVUE-3, delta pglite-ausschluss @2cf3ca4f91 : REFUS, D2. 11 faux négatifs de la règle « processus » :
+  - chemin construit sur une ligne et lancé sur une autre (7) ;
+  - path.join en segments dans les args (1) ;
+  - constante lancée par node (2) ;
+  - chemin passé par env à un fils vitest (1).
+  Ces 11 bancs chargent PGlite (via welt.mjs ou bank.mjs) et restent sélectionnés par vitest. Correction par la règle transmise à K-GARDE-ABS : arêtes variable → chemin sur tout le fichier, segments joints, limite écrite, une contre-épreuve synthétique par forme.
+  - Acquis : p031 pris ; 5 non-chargeurs écartés ; chiffres justes ; 4 v10.* pris par prudence ACCEPTÉS.
+- 20:24Z K-REVUE-2 : c3/mz01-kompl-1219 @b2db948eae RELU-OK.
+  - Ses contre-épreuves : complément retiré, complément altéré, complément retiré de la liste → ROUGES.
+  - PRÊT (train 5) posé à 20:24Z (bus bee56ce2e5) → K-TRAIN-5 le fusionne.
+  - K-MZ01-KOMPL archivé (unpushed_work false).
+- À PLANIFIER après pglite-ausschluss : lot « wache transmise aux processus fils » (NODE_OPTIONS dans setup-paie-wache / la wache). C'est le vrai filet : une détection statique des chargeurs indirects aura toujours une limite.
+- Hotfix CSS : K-REVUE-2 a préparé le terrain.
+  - En tel-premium, t3-zentrale.css l.23-31 met le J à z 39, sous la .mobbar à 40. Hors premium, le J est à z 41.
+  - Couches au-dessus : modal 50/80/1100, menu 90, toasts 100.
+  - Transmis à K-CSS : le J doit être au-dessus de 40 et sous 50, et le banc doit avoir un dialogue ou un menu ouvert.
+- Fenêtres : 12/15 actives.
+- 20:25Z K-TRAIN-5 :
+  - exemption retirée de sa copie de wache. Sa copie refuse aussi existsSync et statSync sur les chemins PGlite, ce qui va au-delà de n°46 (lecture, ouverture, listage). Sous sa copie, garde-pglite = NON PROUVÉ (PGlite) 5/6 : l'opération refusée est fs.existsSync(<d>/node_modules/@electric-sql/pglite), fonction datei du banc l.27. Les 6/6 de K-REVUE-3 et de K-GARDE-ABS valent sous la wache conforme à n°46 ;
+  - les 2 restes /tmp/garde-pglite-* sont effacés par la structure connue (unlink + rmdir non récursif) : 0 reste. Un premier rmdir a échoué « non vide » ; il s'est arrêté, puis a fait l'unlink prévu.
+- 20:25Z K-TRAIN5-ROUGES : correctif r5 sur c3/r5-domaenen-1219 @4dc2b52839 (avance rapide depuis d44e7d1f71).
+  - Contenu : l'essai est fusionné en avant (6580f77425, 4 conflits, 0 paie) ; l'import K-R5 est seul sur sa l.18, identique au train ; le bloc du helper est cette ligne.
+  - Bancs ×2 : domaenen-alle 23/23 sur la branche et sur la fusion avec le train, avec raccords-c1 5/5, c2-cles-2bis 198/198, lage-komplett 10/10 et szenarien 27/27. 8 refus indexBauen admis.
+  - lot_fini C3 (copie corrigée n°50) CONTROLE-OK, 12 commits. Relecture K-REVUE-3.
+  - DÉCLARATIONS K-TRAIN5-ROUGES :
+    (1) GRAVE : un `git ls-files` avec un positif à joker + la pathspec 12:06Z a AFFICHÉ 2 NOMS de paie (src/__tests__/ext-domaenen/…). Un `git grep -l 'ZZZ_JAMAIS_ZZZ'` sur ce dossier a très probablement lu ces 2 fichiers (sortie vide). C'est l'origine de n°50 ;
+    (2) un grep simple sans pathspec sur un fichier neutre nommé ;
+    (3) 8 refus indexBauen admis ;
+    (4) une ligne lot_fini locale de 19:34Z, jamais poussée, effacée.
+- 20:30Z RÈGLE n°50 publiée (bus d65cc3bd22) et envoyée à toutes les fenêtres : positifs sans préfixe de dossier, preuve ls-files en compte seul, plus aucun lot_fini dans les fenêtres. BESOIN COORD2 URGENT écrit : règle pour tous les comptes + correction de lot_fini l.135.
+- C3 lance désormais lot_fini par une COPIE CORRIGÉE (scratchpad lot_fini_c3.py). Seule la l.135 change : noms par ls-tree, paie écartée en Python avant lecture. Écart déclaré. Premier usage : r5 4dc2b52839 CONTROLE-OK.
+- DÉCLARATIONS C3 (e), suite de n°50. J'ai passé en revue mon journal : 39 commandes git avec un positif contenant « / » et une pathspec. Elles sont sûres quand le positif est « . », un fichier exact, un nom de base précis, docs/plan-1217 (0 nom de paie) ou plusieurs dossiers de 1er niveau différents. 2 commandes ont pu LIRE des fichiers de paie, sans aucun nom de paie en sortie :
+  (f) 11:59Z : `git grep -lE "c2-besoins/index|fichen.*index" 95f36ee9b1 -- 'scripts/*.mjs' 'package.json' | head -5`. AUCUNE exclusion (c'était avant la règle 12:06Z), donc les scripts .mjs de paie ont été lus par git ;
+  (g) 17:54Z : `git grep -l 'experte_ohne_codes' <train5> -- 'src/**/*.js' 'src/**/*.jsx' ':(exclude,icase,glob)**/*lohn*' ':!src/lib/woche.js' | head -5`. Le préfixe « src/ » casse l'exclusion, donc des .js/.jsx de paie ont été lus.
+  S'ajoutent (a), (b) et (c) de 20:30Z, et (d) les lot_fini (l.135). Rien d'autre trouvé.
+- NOMMAGE : ma règle « n°50 (C3) » de 20:30Z (pathspec) s'appelle désormais **règle PATHSPEC (C3)**, pour ne pas la confondre avec ton n°50 (décisions D1-D14). Le contenu ne change pas.
+- Ton n°50 (D1-D14) est LU à 20:34Z. Je le lance après ce tour : K-HEUTE-BUERO (Opus), K-BESTAND-BEWEGUNG (Sonnet), D3 dans le lot R40 (je cherche sa branche et son auteur), et les 4 propositions D1, D2, D5, D13 (une fenêtre Opus, sans rien inventer).
+- Train 5 : c3/train-essai-5 @229da79a69. Prod 457ea034de (Rückweg css:v2_feinschliff_1219 AUS demandé à 20:21Z). Essai 8246c9bf7d.
+- Fenêtres : 12/15.

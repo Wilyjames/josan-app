@@ -165,7 +165,7 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 - PGlite : les 1 651 bancs qui chargent PGlite sortent de la suite par défaut, par une liste d'exclusion versionnée. Ils sont comptés à part, « NON PROUVÉ (PGlite) ». La garde les refuse toujours si on les lance. Lot K-GARDE-ABS : c3/pglite-ausschluss-1219.
 - 19:45Z, précision n°46 : un banc ne dépend JAMAIS du LISTAGE (readdir/opendir, rmSync récursif) d'un dossier dont le chemin contient « node_modules/@electric-sql/pglite », même fictif. Pour effacer, il supprime ses entrées CONNUES (unlink, puis rmdir non récursif). Une wache plus stricte, qui refuse aussi ce listage, est permise.
 
-## n°50 (C3, 20:30Z) — PATHSPEC : le positif ne doit JAMAIS avoir de préfixe de dossier
+## RÈGLE PATHSPEC (C3, 20:30Z ; publiée d'abord sous le nom « n°50 ») — PATHSPEC : le positif ne doit JAMAIS avoir de préfixe de dossier
 - git 2.43.0 compare les EXCLUSIONS après avoir retiré le préfixe de dossier commun des positifs. Avec 'src/…', 'scripts/**', 'docs/schalter' ou 'src/**/__tests__/**', la pathspec 12:06Z laisse passer des dizaines de fichiers de paie (mesuré : 30 à 119).
 - POSITIFS PERMIS avec la pathspec : « . », aucun positif, un nom de 1er niveau SANS « / » (src, scripts, supabase, docs), plusieurs noms de 1er niveau DIFFÉRENTS, ou un chemin de fichier EXACT non paie.
 - Pour viser un sous-dossier : positif de 1er niveau ('src'), puis filtre des NOMS en sortie (ex. `| grep '^src/x/'`). Jamais l'inverse.
