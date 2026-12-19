@@ -17,6 +17,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { BEISPIELE, BEISPIEL_NUMMER, beispielModell, istBeispiel } from "../../modules/projektierung/beispiel.js";
+import { datenWahl } from "../../modules/v2/anschluss/schalter.js";
 
 const ROOT = process.cwd();
 const PAIE = /(^|\/)lohn[^/]*$|lohnsaetze|^src\/modules\/lohn\/|AbwesenheitenView\.jsx$|^src\/lib\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$/i;
@@ -239,5 +240,41 @@ describe("AUDIT-FACTICE · décision G2 : modi et szenarien restent absents/« a
     const re = new RegExp(`["']${k}["']\\s*[:,]\\s*["']an["']`);
     expect(re.test(`{"${k}": "an"}`)).toBe(true);
     expect(re.test(`{"${k}": "aus"}`)).toBe(false);
+  });
+});
+
+// ---- G1 (décision COORD 19.12, après HOTFIX7 4827b151a4) : PAS DE REPLI SOUS AN
+describe("AUDIT-FACTICE · G1 : datenWahl ne rend JAMAIS la copie inventée quand echte_daten est AN", () => {
+  const mitZaehler = () => { let n = 0; return { fiktiv: () => { n += 1; return { kopie: true }; }, n: () => n }; };
+  it("AN, lecture réelle null → daten null (« nicht gelesen »), la copie n'est même pas construite", () => {
+    const z = mitZaehler();
+    const r = datenWahl({ fiktiv: z.fiktiv, echt: () => null, an: () => true });
+    expect(r.daten).toBe(null);
+    expect(r.echt).toBe(false);
+    expect(r.grund).toMatch(/nicht gelesen/);
+    expect(z.n()).toBe(0);
+  });
+  it("AN, lecture réelle qui lève → daten null, raison « nicht gelesen », copie jamais construite", () => {
+    const z = mitZaehler();
+    const r = datenWahl({ fiktiv: z.fiktiv, echt: () => { throw new Error("Probe"); }, an: () => true });
+    expect(r.daten).toBe(null);
+    expect(r.grund).toMatch(/nicht gelesen/);
+    expect(z.n()).toBe(0);
+  });
+  it("AN, lecture réelle rendue → les données réelles, echt true", () => {
+    const d = { echt: 1 };
+    expect(datenWahl({ fiktiv: () => ({ kopie: true }), echt: () => d, an: () => true })).toEqual({ daten: d, echt: true, grund: null });
+  });
+  it("AUS (témoin, inchangé) : la copie, lecteur réel jamais appelé", () => {
+    let gelesen = 0;
+    const r = datenWahl({ fiktiv: () => ({ kopie: true }), echt: () => { gelesen += 1; return {}; }, an: () => false });
+    expect(r).toEqual({ daten: { kopie: true }, echt: false, grund: null });
+    expect(gelesen).toBe(0);
+  });
+  it("aucun autre chemin de repli dans schalter.js : `kopie()` n'est appelé que sous clé AUS", () => {
+    const t = lies("src/modules/v2/anschluss/schalter.js");
+    const aufrufe = t.split("\n").filter((z) => /kopie\(\)/.test(z) && !/const kopie = /.test(z));
+    expect(aufrufe).toHaveLength(1);
+    expect(aufrufe[0]).toMatch(/if \(!an\(\) \|\| typeof echt !== "function"\) return \{ daten: kopie\(\)/);
   });
 });
