@@ -13,7 +13,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 
 const sGet = vi.fn();
 const sSet = vi.fn();
-vi.mock("../../../../lib/storage.js", () => ({ sGet: (...a) => sGet(...a), sSet: (...a) => sSet(...a) }));
+vi.mock("../../../../lib/storage.js", async (orig) => ({ ...(await orig()), sGet: (...a) => sGet(...a), sSet: (...a) => sSet(...a) }));   // le reste de la porte tel quel (d'autres modules l'importent) ; lecture et écriture espionnées
 // les modules que zusatzAnstossen charge à la demande : remplacés SANS charger l'original (leur graphe tire la paie)
 vi.mock("../../../fuhrpark/logic.js", () => ({ fahrzeugNutzungssperre: () => null, fuehrerscheinStatus: () => null }));
 vi.mock("../../../fahrgemeinschaft/logic.js", () => ({ sitzplaetze: () => 0 }));
