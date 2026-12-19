@@ -17,7 +17,7 @@
 //  PUR quant aux imports (aucun réseau) : les effets passent tous par les fonctions injectées.
 // ============================================================
 import { antwortEmpfangen, naechsterSchritt, ausfuehrungsStand } from "../dossier/entscheidung.js";
-import { torPruefen, MAX_GESTEN_PRO_LAUF } from "./tore.js";
+import { torPruefen, MAX_GESTEN_PRO_LAUF } from "./tore.js"; import { einAusfuehrerAn, nurVernetzung } from "./einAusfuehrer.js";   /* K-R6 : concept:v2_ein_ausfuehrer_1219 (AUS : rien) */
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
@@ -50,7 +50,7 @@ export async function ausfuehren(dossier, deps = {}) {
     else if (befund === "nicht_da") melde(op, "nicht_vorhanden", "Beim Modul nicht vorhanden: darf mit demselben Schlüssel erneut gehen.");
     else melde(op, "unklar", "Ob die Operation angekommen ist, ist unklar: ein Mensch prüft beim Modul.");
   }
-  if (!v2An) return { lauf: "aus", dossier: d, protokoll, stand: ausfuehrungsStand(d) };
+  if (!v2An) return { lauf: "aus", dossier: d, protokoll, stand: ausfuehrungsStand(d) }; if (einAusfuehrerAn(lage.karte)) return nurVernetzung(d, protokoll, ausfuehrungsStand(d));   /* K-R6 : un seul exécuteur (Vernetzung) */
   if (!pruefung || pruefung.sperre) return { lauf: "gesperrt", dossier: d, protokoll: [...protokoll, ...(pruefung && pruefung.sperre ? [{ op: null, stand: "gesperrt", grund: pruefung.sperre }] : [{ op: null, stand: "gesperrt", grund: "Keine Prüfung direkt vor der Ausführung." }])], stand: ausfuehrungsStand(d) };
   const nichtDa = new Set(protokoll.filter((p) => p.stand === "nicht_vorhanden").map((p) => p.op));
   const ungueltig = new Map((pruefung.ungueltig || []).map((u) => [u.op, u.grund]));
