@@ -41,7 +41,7 @@ Branche `reprise/c2-seul-echt-r-serie-1219` = essai `reprise/pose-1218-n-essai` 
 | R10 | v2/l0/…/sechs-versuche.test.js (+5) | comme E4 | **REPLI KOPIE** |
 | R12 | v2/ziel/…/ziel.test.js | 320/465/545 € : le réel dit « Kosten nicht gemessen » (aucun prix de renfort dans l'app) | **REPLI KOPIE** |
 | R13 | v2/ziel/…/ziel.test.js | idem (S1 retiré, deux renforts, prix) | **REPLI KOPIE** |
-| R14 | v2/dossier/…/dossier.test.js | poste ouvert, renfort non confirmé → Krise « Rückfall: P0 … gilt, solange niemand eine Verstärkung zusagt », Vergleich « 1 Verstärkung auf der Kopie · Kosten: nicht gemessen » | **GETESTET-PRÊT** |
+| R14 | v2/dossier/…/dossier.test.js | poste ouvert, renfort non confirmé → Krise « Rückfall: P0 … gilt, solange niemand eine Verstärkung zusagt », Vergleich « 1 Verstärkung angenommen, nichts gespeichert · Kosten: nicht gemessen » (libellé de la tête ab7e9738b5) | **GETESTET-PRÊT** |
 | R15 | v2/ausfuehrung/…/ausfuehren.test.js (+3) | V-L retiré après prévisualisation : dossiers/exécution, aucun lecteur réel monté | **REPLI KOPIE** |
 | R16 | v2/ansicht/nutzen/…/ecran-nutzen-1219.test.jsx (+3) | deux variantes sur la même unité : idem | **REPLI KOPIE** |
 | R17 | v2/ansicht/nutzen/…/ecran-nutzen-1219.test.jsx (+4) | véhicule obtenu, lit échoue : idem (+ Fahrzeuge/Unterkünfte) | **REPLI KOPIE** |
