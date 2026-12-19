@@ -989,4 +989,6 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-bilan-2-1219 | 34cce52ead (remplace 00c2cba5f2, annexe CSS renvoyée à I154n) | DOCS (BILAN-2 : 3 GETESTET, 103 GETESTET-PRÊT, 22 VERT-SUR-KOPIE, 0 ROUGE, 33 BESOIN C1) |
 | reprise/c2-seul-i161f-1219 | 006b40d5c0 | LIVRER + BESOIN C1 (fix:v2_mz_rechte_ungelesen_1219 AUS ; patch mz) |
 | reprise/c2-seul-i161g-1219 | 2f6fcd3256 | ABANDONNÉE (fusion signée Claude ; remplacée par c2-seul-i161g2-1219) |
+| reprise/c2-seul-constats-repli-1219-c | 4d09c673c0 | LIVRER (remplace -1219 9469863761 et -1219-b 4632651875) |
+| reprise/c2-seul-constats-repli-1219-b | 4632651875 | REMPLACÉE par -1219-c |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
