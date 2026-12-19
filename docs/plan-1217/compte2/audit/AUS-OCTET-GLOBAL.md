@@ -36,6 +36,14 @@ du registre n'est dans `basis`.
 contre-épreuves c2 et prod, contrôle Mitarbeiter verts. Scène B : `concept:v2_echte_daten_1217` à « an » (écrans sur
 echte_daten) ; scène A : aucune clé V2.
 
+### Tête b3be886821 (deuxième fusion, 06:20Z)
+
+Référence de 636e18005b rejouée sur b3be886821 : 5/10, **48 empreintes** (scène B : lage, terrainLeitung, lageVoll,
+stadt × 3 profils × 4). DOM 636e18005b ↔ b3be886821, même référence : seulement des RETRAITS (bouton « Simulation »,
+« Was wäre, wenn? », section `v2.stadt` et ses styles) — **C1** : REPRISE HOTFIX7 2f742e3f78 / 7d1b3c0a52 (« echte_daten
+AN → jamais la Kopie ; Übung masquée »), posés par 4dc69f3a94 / 114ac36be7. Aucun écart c2. Nouvelle clé c2 :
+`concept:v2_ziel_haus_1219` (sortie de `basis`). Réécrite : sha256 `41b037cabbf2…` deux fois ; **UTC 10/10, Berlin 10/10**.
+
 ### Réécrire la référence (C1, après chaque pose, sur la tête nue)
 
 ```
