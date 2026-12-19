@@ -27,7 +27,8 @@ function rpcLesenAus(datei, laden) {
   const src = lies(datei);
   const m = src.match(/async function rpcLesen\(name, args\) \{\n([\s\S]*?)\n\}\n/);
   if (!m) throw new Error(`rpcLesen introuvable dans ${datei}`);
-  const koerper = m[1].replace(/await import\(["'][^"']*supabase\.js["']\)/, "await laden()");
+  const koerper = m[1].replace(/await import\(["'][^"']*supabase\.js["']\)/, "await laden()")
+    .replace(/appSupabase\(\)/, "(await laden()).supabase");   // C2-INT (I136) : ReelModi lit le client par kern/appTor.js (keine-paie A61)
   expect(koerper).toContain("await laden()");
   // eslint-disable-next-line no-new-func
   return new Function("bueroKonto", "nichtBueroFehler", "laden", `return async function rpcLesen(name, args) {\n${koerper}\n};`)(bueroKonto, nichtBueroFehler, laden);
@@ -85,7 +86,9 @@ describe("C2-403-C2 ② le texte réel de rpcLesen : aucun appel hors bureau", (
       const g = src.indexOf("if (!bueroKonto()) throw nichtBueroFehler();");
       expect(g, datei).toBeGreaterThan(0);
       expect(src.indexOf("if (!bueroKonto())", g + 1), datei).toBe(-1);
-      expect(g, datei).toBeLessThan(src.indexOf('await import("../../../../supabase.js")'));
+      const c = Math.max(src.indexOf('await import("../../../../supabase.js")'), src.indexOf("const supabase = appSupabase();"));   // C2-INT (I136) : import() ou porte kern/appTor.js
+      expect(c, datei).toBeGreaterThan(0);
+      expect(g, datei).toBeLessThan(c);
       expect(src.match(/\.rpc\(/g), datei).toHaveLength(1);
     }
   });
