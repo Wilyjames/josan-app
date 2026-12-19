@@ -18,7 +18,7 @@ import process from "node:process";
 import { chromiumOeffnen, einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
 const STRENG = process.env.I161G_STRENG !== "0";   // C3 docs-bancs-oublis-2 : patch I161g heute-zuerst/01 posé → Heute zuerst patché par défaut ; I161G_STRENG=0 = constat (tête sans patch)
-const STRENG_MZ = process.env.I161G_MZ_STRENG === "1";   // C3 : patch mz/01 NON posé (V2MeinZwilling.jsx épinglé, BLOQUÉ, décision COORD2) → MZ en constat ; =1 si mz/01 posé
+const STRENG_MZ = process.env.I161G_MZ_STRENG !== "0";   // A7 c3/mz01-hors-epingle-1219 : mz/01 posé HORS de V2MeinZwilling.jsx (EchtAnsicht useV2Verdikte + mz/modell.js mzModell) → MZ patché par défaut ; I161G_MZ_STRENG=0 = constat
 const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
 const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
 const NEUTRAL = { kontoProfile: "(d) => [String(d == null ? \"\" : d)]", istLohnRecht: "() => false" };

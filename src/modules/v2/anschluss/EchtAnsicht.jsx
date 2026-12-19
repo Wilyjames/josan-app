@@ -16,7 +16,7 @@ import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.js
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise, funktionR2 } from "./echt.js"; import { heuteVerdikte } from "./heuteDatiert.js"; import { appStandZeiten } from "./appStand.js";
 import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
-import { useLeser } from "./leserHook.js";
+import { useLeser } from "./leserHook.js"; import { mitRechten } from "../ansicht/mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », hors V2MeinZwilling (épinglé)
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
 import { MitFortschritt } from "./Fortschritt.jsx";
 import { SignalMarken } from "./SignalMarken.jsx"; import SeitSimulation from "./SeitSimulation.jsx"; import { bestandDazu } from "./bestandHost.jsx";   /* K-R48 : stock commun (concept:v2_bestand_gemeinsam_1219, AUS : null) */   // V2-MZ Lot C·D (concept:v2_warum_1218, AUS : null) ;   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
@@ -26,7 +26,7 @@ export function useV2Verdikte(fiktiv, { heute = null, runde = 0, voll = false, h
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const L = useLeser();
-  return useMemo(() => { void runde; const rechnen = (s) => (L.darf.plan ? verdikteSicht(echteVerdikte(s, { heute: heute || heuteIso() }), L) : []); let hw = null; const w = datenWahl({ an: () => an, fiktiv, echt: () => (heuteWoche ? (hw = heuteVerdikte(stand, heute || heuteIso(), L, rechnen, { am: appStandZeiten().weeks })).daten : rechnen(stand)) }); const w2 = hw && hw.grund && w.echt ? { ...w, grund: hw.grund } : w; return voll ? w2 : w2.daten; }, [an, stand, fiktiv, L, heute, runde, voll, heuteWoche]);   // V2-MZ Lot C·E (E1-396) : `heuteWoche` (Mein Zwilling, clé concept:v2_warum_1218) — jamais la semaine d'un autre écran sous « heute »
+  return useMemo(() => { void runde; const rechnen = (s) => (L.darf.plan ? verdikteSicht(echteVerdikte(s, { heute: heute || heuteIso() }), L) : []); let hw = null; const w = datenWahl({ an: () => an, fiktiv, echt: () => (heuteWoche ? (hw = heuteVerdikte(stand, heute || heuteIso(), L, rechnen, { am: appStandZeiten().weeks })).daten : rechnen(stand)) }); const w2 = hw && hw.grund && w.echt ? { ...w, grund: hw.grund } : w; return voll ? (w2 && w2.daten != null ? mitRechten(w2, L) : w2) : w2.daten; }, [an, stand, fiktiv, L, heute, runde, voll, heuteWoche]);   // V2-MZ Lot C·E (E1-396) : `heuteWoche` (Mein Zwilling, clé concept:v2_warum_1218) — jamais la semaine d'un autre écran sous « heute »
 }
 
 const Leer = ({ text }) => <p className="v2e-leise" data-v2-leer="">{tt(text)}</p>;

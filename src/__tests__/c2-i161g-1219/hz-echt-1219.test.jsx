@@ -46,7 +46,7 @@ import { V2MeinZwilling } from "../../modules/v2/ansicht/mz/V2MeinZwilling.jsx";
 import { V2_MZ_RECHTE, RECHTE_GRUND, KOPF_UNVOLLSTAENDIG, mitKopf, schirmMitKopf } from "../../modules/v2/ansicht/mzRechte/rechteUngelesen.js";
 
 const STRENG = process.env.I161G_STRENG !== "0";   // C3 docs-bancs-oublis-2 : patch I161g heute-zuerst/01 posé → Heute zuerst patché par défaut ; I161G_STRENG=0 = constat (tête sans patch)
-const STRENG_MZ = process.env.I161G_MZ_STRENG === "1";   // C3 : patch mz/01 NON posé (V2MeinZwilling.jsx épinglé, BLOQUÉ, décision COORD2) → MZ en constat ; =1 si mz/01 posé
+const STRENG_MZ = process.env.I161G_MZ_STRENG !== "0";   // A7 c3/mz01-hors-epingle-1219 : mz/01 posé HORS de V2MeinZwilling.jsx (EchtAnsicht useV2Verdikte + mz/modell.js mzModell) → MZ patché par défaut ; I161G_MZ_STRENG=0 = constat
 const STRENG124 = process.env.I169_STRENG === "1";   // I169 : l'arbre patché par besoins/I169/heute-zuerst-124/01-02 (= I161g/01 + la ligne 124)
 const { A61, faulImTor } = a61AusText(path.resolve(__dirname, "../../.."));
 const ECHT = "concept:v2_echte_daten_1217";
