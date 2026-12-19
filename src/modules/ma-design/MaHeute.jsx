@@ -379,19 +379,19 @@ export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, ueberga
 }
 
 export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onPlan = null }) {
-  const n = tage.reduce((s, t) => s + t.schichten.length, 0);
+  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable
   // « BS-014 · Nordring · Gleis 3 » → « 014 » : le code vit dans le premier segment (palette : 014 / 021 / 040).
   const kurz = (b) => { const kopf = String(b || "").split(" · ")[0]; const m = /(\d{3})\D*$/.exec(kopf); return m ? m[1] : (kopf || "—"); };
   return (
     <section className="mx-card" data-anker="start.ma.woche">
       <div className="mx-sec-h"><h3>{tt(frei ? "Ab morgen" : "Diese Woche")}</h3>
-        <small data-anker="start.ma.woche.zahl">{kw ? `${kw} · ` : ""}{n} {tt(n === 1 ? "Schicht" : "Schichten")}</small>
+        <small data-anker="start.ma.woche.zahl">{kw ? `${kw} · ` : ""}{ohneId ? tt("nicht gelesen") : <>{n} {tt(n === 1 ? "Schicht" : "Schichten")}</>}</small>
         {onPlan ? <button type="button" className="mx-r" onClick={onPlan}>{tt("Zum Plan")}</button> : null}</div>
       <div className="mx-week">
         {tage.map((t) => { const s = t.schichten[0] || null; return (
           <button type="button" key={t.tag} className={"mx-day" + (t.heute ? " today" : "") + (s ? "" : " off")} data-anker="start.ma.tag" data-tag={t.tag} title={s && s.baustelle ? String(s.baustelle) : undefined}
             aria-current={t.heute ? "date" : undefined} onClick={() => (s ? onTag && onTag(t, s) : onPlan && onPlan())}>
-            {tt(t.kurz)}<b>{String(t.nr).padStart(2, "0")}</b><i>{s ? kurz(s.baustelle) + (t.schichten.length > 1 ? "+" : "") : tt("frei")}</i>
+            {tt(t.kurz)}<b>{String(t.nr).padStart(2, "0")}</b><i>{s ? kurz(s.baustelle) + (t.schichten.length > 1 ? "+" : "") : ohneId ? "–" : tt("frei")}</i>
           </button>); })}
       </div>
     </section>);

@@ -20,7 +20,7 @@ import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js";
 import { fahrzeugeAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js";
 import { materialAusApp } from "../ressourcen/lesen/materialLesen.js";
 import { werkzeugeNehmen } from "../ressourcen/lesen/werkzeuge.js";
-import { berlinMinuten, istIsoTag, plusTage } from "../kern/index.js";
+import { berlinMinuten, istIsoTag, plusTage } from "../kern/zeit.js";
 import { QUELLEN, pflichtQuellen } from "./quellen.js";
 import { fingerabdruck } from "./fingerabdruck.js";
 

@@ -3,6 +3,8 @@
 **Clé** : `read_from["fix:exklusiv_ressource_1219"]` = "an" (AUS par défaut). Lue **dans la base** par
 `public.exklusiv_a4_an()` (même lecture que `app_state_schalter_an`). L'app ne la lit pas : aucun fichier client modifié.
 
+**Profil** : Kein Bildschirm (Server-Sperre): betrifft alle, die Betten (Unterkunft) oder Fahrzeuge (Fuhrpark) zuordnen — eine doppelte Belegung wird abgelehnt. Rechte unverändert.
+
 **Migration** : `supabase/migrations/20261219510000_exklusiv_ressource_a4.sql`. Inverse :
 `supabase/rollback/20261219510000_exklusiv_ressource_a4_inverse.sql` (retire le déclencheur et les 4 fonctions ; aucune
 donnée touchée). Additive : aucune table, aucune ligne écrite.

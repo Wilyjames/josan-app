@@ -152,7 +152,22 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   Préexistants sur l'essai : ziele-pglite ⑨ Brandmauer ; audit.mjs 2 ✗ corps 590000 (reprise/dossier-r6-zwei-tabs-1218).
 
 ## FUTUR
-- Attente : fusion COORD de d124 puis M2. Suivant : M11 (banc PGlite RLS d'une Vertretung, R30).
+- d124 d45be45cf1 = #294 ; M2 posé avec. M11 PRÊT reprise/selbst-m11-vertretung-rls-1219 49eda7b1b4 (essai b3be886821) :
+  src/__tests__/audit-r-m11-1219/vertretung-rls-pglite.test.js 7/7 UTC+Berlin (pendant / borne Berlin / après / 42501).
+- M2 bis reprise/selbst-a23-imports-1219 e16f0cd29d (essai 47933126e6) : 79de709738 n'avait commis que le renommage ;
+  6 imports relatifs ; 9/9 + zulaessigkeit 18/18 UTC+Berlin sur le commit. Leçon : git status + git show HEAD:… avant PRÊT.
+- Clés à allumer envoyées à COORD (06:15Z) : paquet 1 serveur stopp_deckel + recht (+ eigene), paquet 2 client geld_zeile +
+  ziele_soll ; vertretung_ende_1219 après la porte QUELLEN (sicht.js / vertretungSicht1219 : ne pas toucher en attendant).
+- ziele-pglite ⑨ : fautif f172f69a52 (V2-RACCORD, Ziele via koordination dans tagesbericht/index.js) ; pas mécanique
+  (déplacé en v2 → keine-paie rouge via backendFlag → lohnEntscheide1111) ; renvoyé à COORD, tentative non poussée, supprimée.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
+- M2 bis repoussé ba2240dcb8 (banc identique à e16f0cd29d). R1 Selbstständigkeit VERT (chefin seule Stopp/Rückgängig, autres 42501,
+  aucune fuite ; D1 master / D3 Geld connus ; 400 notifications + 404 admin-accounts = artefacts du banc, confirmés COORD).
+- V2LageVoll (1)+(6) PRÊT reprise/selbst-lage-voll-1219 076aec87bc : fix:lage_voll_datum_1219 + fix:lage_voll_c1_1219, 156 l.,
+  banc lage-voll-c1-1219 8/8 ; référence aus-octet non réécrite (TERRAIN la produit à la fin).
+- I160e R22 PRÊT reprise/selbst-r22-panne-1219 8c553dc91d (essai fd4be69fb7) : clé AUS fix:v2_panne_je_fahrzeug_1219,
+  panneFahrzeug1219.js, ereignisse.js 2 l. complétées (162) ; banc i160d R22 36/36, empreinte AUS 48433eadfe7e530b = essai nu.
+  architektur ⑤ préexistant identique. R09 reste chez V2-RACCORD.
+- Attente : relectures des PRÊT QUELLEN (Vertretung) et RACCORD (Ziele).

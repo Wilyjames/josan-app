@@ -1,5 +1,9 @@
 # `fix:selbst_stopp_deckel_1219` — le Stopp d'un Bereich est un plafond absolu
 
+Empfehlung: an (COORD, 19.12, paquet allumage)
+
+**Profil** : Wer in Zwilling-Steuerung › Selbstständigkeit einen Bereich stoppt (Geschäftsführung `chefin`): der Stopp deckelt auch Expertenzeilen und Netz-Stufen dieses Bereichs. Kein Lohn, Rechte unverändert.
+
 * **Clé SERVEUR** (read_from), lue par `public.zwilling_selbst_stopp_deckel_an()` — entrée dans `docs/schalter/ETAT-CIBLE.json`.
 * **AUS par défaut** = hier : sous un Stopp de la Selbstständigkeit (niveau du Bereich = 1), une ligne réglée en expert
   (`zwilling_autonomie`) garde son niveau, et un niveau Netz posé sur un pas ou un Ablauf (`netz_motor_stufen`) l'emporte.

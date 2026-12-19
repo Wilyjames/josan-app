@@ -36,6 +36,8 @@ import { zentraleAn } from "../../modules/planspiel1215/host/montagen.js";
 import { RECHNUNG_LESER, AUFTRAG_LESER, fuerLeser } from "../../modules/v2/propagation/geldAuftrag.js";
 import { VOLLER_BLICK, gruendeFuer } from "../../modules/v2/ansicht/mz/modell.js";
 import { BETRAEGE_STANDARD, betraegeFuer } from "../../modules/v2/ziel/rahmen.js";
+import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+import { VOLLZUGRIFF_PROFILE } from "../../modules/v2/ansicht/prognose134/prognoseEcht.js";   // I166d (compte 2) : la liste du 23e appel (prognoseEcht, sonder.vollzugriff)   // POSE N (COORD 19.12 07:59) : la paie écartée par son NOM avant toute lecture
 
 const MIG = "20261219610000_rollen_recht_1219.sql";
 const ALLE = [...Object.values(ROLLE_ZU_DROLE)];   // 16 profils (15 du bureau + mitarbeiter)
@@ -155,10 +157,22 @@ describe("④ AN : role_permissions décide ; table pas lue → la liste", () =>
 describe("⑤ chaque appel nomme un droit dont les porteurs = la liste passée", () => {
   const SRC = path.join(process.cwd(), "src");
   const dateien = [];
-  (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== "__tests__") lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) dateien.push(p); } })(SRC);
-  const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD };
+  const relW = (p) => path.relative(process.cwd(), p).split(path.sep).join("/");
+  const paie = [];   // POSE N (COORD 19.12 07:59) : chemin testé AVANT lecture ; un fichier de paie n'est jamais ouvert, un dossier « lohn » jamais parcouru
+  (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); const r = relW(p); if (e.isDirectory()) { if (e.name !== "__tests__" && !PAIE_NAME.test(`${r}/`) && !/(^|\/)lohn/i.test(r)) lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) { if (PAIE_NAME.test(r) || /(^|\/)lohn/i.test(r)) paie.push(r); else dateien.push(p); } } })(SRC);
+  const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD, VOLLZUGRIFF_PROFILE };   // I166d : + VOLLZUGRIFF_PROFILE (prognoseEcht)
   const aufrufe = dateien.flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/rechtOderListe1219\("([a-z0-9_.]+)",\s*[^,]+,\s*([A-Z_]+)\)/g)].map((m) => ({ datei: path.relative(SRC, f), recht: m[1], liste: m[2] })));
-  it("les 21 appels (Planspiel 13 — dont le miroir A5 de #230 et le journal E3 ×2, host/appDaten.jsx —, V2 8 ; rahmen : porte injectée par l’hôte)", () => { expect(aufrufe).toHaveLength(21); });
+  it("les 23 appels (Planspiel 13 — dont le miroir A5 de #230 et le journal E3 ×2, host/appDaten.jsx —, V2 10 ; rahmen : porte injectée par l’hôte)", () => { expect(aufrufe).toHaveLength(23); });
+  // POSE N (COORD 19.12 07:59) : 22e et 23e appels, lecteurs réels du compte 2 sous clé AUS — fea5550e9b (I161 R25, factures) et 183a307568 (I166b §13.4, prévision)
+  it("les 2 appels nommés du compte 2 (rechnungenEcht, prognoseEcht) sont comptés", () => {
+    const d = aufrufe.map((a) => a.datei.split(path.sep).join("/"));
+    expect(d).toContain("modules/v2/ansicht/rechnungen/rechnungenEcht.js");
+    expect(d).toContain("modules/v2/ansicht/prognose134/prognoseEcht.js");
+  });
+  it("paie : aucun fichier de paie dans la liste lue, et la paie existe bien dans l'arbre (écartée par son nom)", () => {
+    expect(dateien.map(relW).filter((r) => PAIE_NAME.test(r) || /(^|\/)lohn/i.test(r))).toEqual([]);
+    expect(PAIE_NAME.test("src/lib/woche.js") && PAIE_NAME.test("src/modules/tagesbericht/vertretungQuelle.js")).toBe(true);
+  });
   it("droit mesuré = liste", () => {
     for (const a of aufrufe) {
       expect(LISTEN[a.liste], `${a.datei} ${a.liste}`).toBeTruthy();

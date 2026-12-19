@@ -1,0 +1,40 @@
+diff --git a/docs/schalter/bestaetigung-homonyme-getrennt.md b/docs/schalter/bestaetigung-homonyme-getrennt.md
+index d35ccb3120..4f26343faf 100644
+--- a/docs/schalter/bestaetigung-homonyme-getrennt.md
++++ b/docs/schalter/bestaetigung-homonyme-getrennt.md
+@@ -47,3 +47,5 @@ select w.woche_tag, w.namens_schluessel, w.mitarbeiter_id, w.bestaetigt_am, w.qu
+  order by w.woche_tag desc, w.namens_schluessel;
+ ```
+ Si la requête 1 rend 0 ligne, le risque est nul aujourd'hui. Il ne devient réel qu'à l'embauche d'un homonyme, et la proposition peut alors attendre un lot client.
++
++**Profil** : ohne Wirkung — Vorschlag, nie gesetzt: kein Leser in `src/`, keine Migration (laut Fiche: Nummer reserviert, nicht benutzt). Vorschlag: Schlüssel aus dem Plan nehmen.
+diff --git a/docs/schalter/dispo-import-alias-aus-daten.md b/docs/schalter/dispo-import-alias-aus-daten.md
+index 4f5959370b..59a7fc3292 100644
+--- a/docs/schalter/dispo-import-alias-aus-daten.md
++++ b/docs/schalter/dispo-import-alias-aus-daten.md
+@@ -62,3 +62,5 @@ Personen und gehören deshalb nicht in den Code, sondern in die Daten.
+ Rückweg : `an` auf `false` setzen oder die Zeile entfernen → AUS → die Konstanten, Wort für Wort.
+ 
+ **Rückweg** : `an` auf `false` setzen oder die Zeile entfernen → AUS → die Konstanten, Wort für Wort.
++
++**Profil** : kein Profil — kein Bildschirm: der Schlüssel wirkt nur im Betriebs-Skript des Wochen-Imports (`scripts/dispo/woche-ersetzen.mjs`, `scripts/dispo/woche-ersetzen-tabellen.mjs` über `namenTabellenAusZeilen`). Beleg: `src/lib/dispo/wocheErsetzenPlan.js:396` (`IMPORT_NAMEN_KEY`).
+diff --git a/docs/schalter/ma-status-ehrlich.md b/docs/schalter/ma-status-ehrlich.md
+index 92d4b17580..5a6b8203a7 100644
+--- a/docs/schalter/ma-status-ehrlich.md
++++ b/docs/schalter/ma-status-ehrlich.md
+@@ -23,3 +23,5 @@
+ ## Retour arrière
+ 
+ Retirer la clé de `read_from` (ou toute valeur autre que `"ein"`) : effet à la relecture de la carte (5 minutes).
++
++**Profil** : ohne Wirkung — der Schlüssel steht nur in einem Kommentar (`src/modules/maDesign2/plan/planGesten.js:91`); kein Code und keine Migration liest ihn. Vorschlag: Leser nachliefern (Konto 1) oder Schlüssel aus dem Plan nehmen.
+diff --git a/docs/schalter/statistik-quartal-sprung.md b/docs/schalter/statistik-quartal-sprung.md
+index 6742c0e830..330575c363 100644
+--- a/docs/schalter/statistik-quartal-sprung.md
++++ b/docs/schalter/statistik-quartal-sprung.md
+@@ -16,3 +16,5 @@ Personne. Sans `rentab`, le bouton n'existe pas, sous AUS comme sous EIN.
+ ## Basculer
+ `… value || '{"statistik.quartal_sprung":"an"}'::jsonb …` ; retour : `value - 'statistik.quartal_sprung'`.
+ Texte neuf (allemand, à traduire) : « Quartalsbilanz ».
++
++**Profil** : ohne Wirkung — der Leser `quartalSprungAn`, den die Fiche in `src/legacy/App.jsx` nennt, ist im Code nicht mehr vorhanden; keine Datei liest den Schlüssel. Vorschlag: Leser wieder einsetzen (Konto 1) oder Schlüssel aus dem Plan nehmen.

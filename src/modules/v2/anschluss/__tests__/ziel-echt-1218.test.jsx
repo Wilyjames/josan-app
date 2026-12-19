@@ -30,7 +30,7 @@ describe("concept 10.6 — quatre angles sur le plan réel", () => {
     expect(s.ziel.gemessen).toBe(true); expect(s.ziel.wert).toMatch(/Std\.$/);
     expect(s.historisch.gemessen).toBe(false); expect(s.historisch.satz).toMatch(/^Nicht gelesen/);
     expect(s.kuenftig.gemessen).toBe(false); expect(s.kuenftig.satz).toMatch(/nicht gemessen\.$/);
-    expect(s.stoerfall.satz).toMatch(/Kopie, nichts geändert/);
+    expect(s.stoerfall.satz).toMatch(/angenommen, nichts geändert/);
     expect(s.stoerfall.gemessen).toBe(true);
     const zahl = (t) => Number(String(t).replace(/\./g, "").replace(",", ".").replace(/[^\d.]/g, ""));
     const bereit = zahl(s.ziel.satz);

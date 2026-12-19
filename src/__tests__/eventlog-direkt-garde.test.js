@@ -24,7 +24,7 @@ import { pathToFileURL } from "node:url";
 import { join, relative, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
-import process from "node:process";
+import process from "node:process"; import { istPaie } from "../../scripts/paie-garde.mjs";   // garde de paie (C 19.12) : un fichier listé de paie est caché, jamais lu
 
 const WURZEL = process.cwd();
 function alle(dir) {
@@ -139,7 +139,7 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
   it("la liste est EXACTE dans les deux sens : chaque fichier qui nomme « eventlog » est fermé ou lecteur, et rien d'autre n'est listé", () => {
     const ohne = nennen.filter((p) => !GESCHLOSSEN.includes(p) && !Object.prototype.hasOwnProperty.call(LESER, p) && !Object.prototype.hasOwnProperty.call(NUR_STAGING, p));
     expect(ohne, `non classés (à fermer, ou à lister comme lecteur avec une raison) : ${ohne.join(", ")}`).toEqual([]);
-    const ueberfluessig = [...GESCHLOSSEN, ...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => !nennen.includes(p));
+    const ueberfluessig = [...GESCHLOSSEN, ...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => !nennen.includes(p) && !istPaie(p));   // paie : cachée au parcours, ni comptée ni lue
     expect(ueberfluessig, `listés mais ne nomment pas le journal (ou n'existent plus) : ${ueberfluessig.join(", ")}`).toEqual([]);
     expect(GESCHLOSSEN.filter((p) => Object.prototype.hasOwnProperty.call(LESER, p))).toEqual([]);
     expect([...GESCHLOSSEN, ...Object.keys(LESER)].filter((p) => Object.prototype.hasOwnProperty.call(NUR_STAGING, p))).toEqual([]);
@@ -161,8 +161,8 @@ describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou le
   });
 
   it("chaque fermé porte un appel RÉEL (pas en commentaire) ; aucun lecteur n'en porte", () => {
-    expect(GESCHLOSSEN.filter((p) => !geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
-    expect([...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
+    expect(GESCHLOSSEN.filter((p) => !istPaie(p) && !geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
+    expect([...Object.keys(LESER), ...Object.keys(NUR_STAGING)].filter((p) => !istPaie(p) && geschlossen(readFileSync(join(WURZEL, p), "utf8")))).toEqual([]);
     expect(geschlossen('// historischGesperrt("x");')).toBe(false);
     expect(geschlossen(' * historischGesperrt("x");')).toBe(false);
     expect(geschlossen('  historischGesperrt("x");')).toBe(true);

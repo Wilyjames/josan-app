@@ -1785,6 +1785,26 @@
   },
   {
    "quelle": "read_from",
+   "cle": "verlauf:kv",
+   "prod": "aus",
+   "staging": null,
+   "valeur_ein": "aus",
+   "fiche": "docs/schalter/verlauf-nur-insert.md",
+   "migration": "20261031161400_u1_eventlog_v2.sql",
+   "bemerkung": "19.12 (C, AUDIT-CLÉS étape 4, ordre COORD 05:31Z) : garde lue par une migration mais absente de ce fichier — l'inventaire T12 ne voyait que la PREMIÈRE clé d'un même SELECT (motif consommant) ; il voit désormais chaque `value ->> '…'` d'une instruction qui lit read_from. Valeur prod = relevé COORD docs/plan-1217/PROD-CLES-0519.tsv (19.12 05:19Z), pas une décision ; staging = monde neuf (absente). ATTENTION sens inverse : la branche serveur s'active sur la valeur « aus » (l'écriture KV du Verlauf arrêtée : eventlog_schreib_zeile_an() 20261031161400, v_kv_still de 20261112402120) — valeur_ein vaut donc « aus ». Prod : « aus »."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "schreib_zeile.eventlog",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/tagesbericht-aufbewahrung-loeschen.md",
+   "migration": "20261031161200_u1_eventlog_schreib_zeile.sql",
+   "bemerkung": "19.12 (C, AUDIT-CLÉS étape 4, ordre COORD 05:31Z) : garde lue par une migration mais absente de ce fichier — l'inventaire T12 ne voyait que la PREMIÈRE clé d'un même SELECT (motif consommant) ; il voit désormais chaque `value ->> '…'` d'une instruction qui lit read_from. Valeur prod = relevé COORD docs/plan-1217/PROD-CLES-0519.tsv (19.12 05:19Z), pas une décision ; staging = monde neuf (absente). Lue par eventlog_schreib_zeile_an() (20261031161200, puis 20261031161400 avec verlauf = 'dual' et verlauf:kv = 'aus'). Prod : absente (= AUS)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "antraege:ohne_maid_name_eindeutig_1122",
    "prod": null,
    "staging": null,
@@ -2772,6 +2792,16 @@
    "fiche": "docs/schalter/zwilling-eskalation-1204.md",
    "migration": "20261204100050_netz_eskalation.sql",
    "bemerkung": "04.12 (M10, lot G2 « paliers d'escalade », ligne ajoutée par M10-A1 à l'intégration 5 — omise par le lot, rouge t12-etat-cible) : clé serveur ET client. AUS (clé absente) = netz_eskalation_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture ; le moteur ne lit pas les chaînes ; le verlauf ne rend pas « eskalation » ; la carte R d'hier. AN = chaîne Erinnerung → Vertretung → Leitung par étape, Übernehmen / Zurücksetzen versionnés (Leitung), plafond 20261204201900 (3 Abläufe avec vertretung / gf)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:eskalation_katalog_1213",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-eskalation-katalog-1213.md",
+   "migration": "20261213696200_n1_eskalation_katalog.sql",
+   "bemerkung": "19.12 (C, AUDIT-CLÉS étape 4, ordre COORD 05:31Z) : garde lue par une migration mais absente de ce fichier — l'inventaire T12 ne voyait que la PREMIÈRE clé d'un même SELECT (motif consommant) ; il voit désormais chaque `value ->> '…'` d'une instruction qui lit read_from. Valeur prod = relevé COORD docs/plan-1217/PROD-CLES-0519.tsv (19.12 05:19Z), pas une décision ; staging = monde neuf (absente). Lue par netz_eskalation_katalog_an() (avec zwilling:katalog_verteilung_1213 et zwilling:eine_verteilung_1213). Prod : « an »."
   },
   {
    "quelle": "read_from",

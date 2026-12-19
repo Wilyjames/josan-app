@@ -3,6 +3,80 @@
 Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js`
 (référence `aus-octet-global-1219.json`, à côté). Ce banc n'ouvre et n'importe aucun fichier de paie.
 
+## I148e — Lage voll sur echte_daten, sans Kopie en prop (19.12)
+
+Branche `reprise/c2-aus-octet-global-1219-tete4` (neuve, 1 commit) sur `reprise/pose-1218-n-essai` @ ad8ba85aea, qui
+contient déjà I148d (bbbcc89a33…134f32f4bd posés). Remplace `-tete3` (aa9eac507e, même contenu sur 4a255863a8 ; en
+conflit avec la pose de `-tete2`).
+
+Règle C1 : « un banc qui ne passe que grâce à la Kopie ne prouve rien ». La scène `lageVoll` ne passe plus de Kopie en
+prop : elle monte l'écran de l'app `V2LageVoll`, qui choisit sa source (`datenWahl`). Lecteur simulé, par les portes de
+l'app : l'état réel inventé `echtStand()` (`_echtWelt.js`) déposé par `appStandMelden` (clé echte_daten lue : AUS → rien
+de déposé), et la table des droits STANDARD (`standardZeilen` → `setRechteZeilen`), vidés pour les autres scènes.
+Scène B (echte_daten AN) : le Büro lit 5 sources, Baustellen Nord/Ost/Süd/West ; le Mitarbeiter (sans droit plan) voit
+« nicht gelesen ». Nouveau cas du banc : en scène B, aucun bandeau ni marque Kopie dans la Lage voll, l'écran est monté,
+et **Kopie forcée en prop → les 12 empreintes Lage voll de B changent (rouge)**. AUS à l'octet : clés c2 absentes,
+« aus », « AUS », « », « false » → même empreinte partout. Contre-épreuve prod : A·lageVoll et P·lageVoll restent dans
+les écarts nommés. Sur ad8ba85aea, les écrans du banc n’ont pas bougé depuis 4a255863a8 : la commande redonne le même sha256 `926f8703f324…` (deux passes).
+
+Bancs sur ad8ba85aea + ce commit : **UTC 11/11, Berlin 11/11** (grep `failed|skipped|:: *$` vide). Build factice : 200 assets, seul hôte faux.supabase.co.
+
+## I148d — référence relevée sur la tête d'essai, réécriture reproductible (19.12)
+
+Branche `reprise/c2-aus-octet-global-1219-tete2` : 1 commit sur 94624ae905, puis fusion de `reprise/pose-1218-n-essai`
+@ 636e18005b (fusion 291b, tête la plus récente au push ; elle contient déjà le banc de l'essai 3e8272d8cf, scène C et
+contre-épreuve prod). Conflit (banc, référence, cette fiche) : version de la tête prise, puis le correctif I148d remis.
+
+**Avant** (référence de e43327a4f1, écrite sur 99059646f0, rejouée sur 94624ae905) : 3/8 UTC, 36 empreintes, scène B
+seulement : lage, terrainLeitung, terrainMa × 3 profils × 2 largeurs × 2 thèmes. DOM normalisé (AUS_OCTET_DUMP)
+99059646f0 ↔ 94624ae905, même banc : **une seule ligne en plus** :
+`<p class="v2e-chip" role="status" data-v2-arbeitsstand="real">Arbeitsstand: Real festgestellt</p>`.
+
+| Écart | Auteur | Clé | Classe |
+|---|---|---|---|
+| puce « Arbeitsstand: Real festgestellt » (V2LageKopf/V2TerrainLeitung, V2TerrainMa) | a5ebd876d5 · **COMPTE2** (C2-AUDIT-RESTE, I8) | `concept:v2_audit_04_05_1219` (AUS par défaut, absente de la liste prod de C1) | **c2 sous clé** |
+
+Vérifié sur 636e18005b : clé à « an » → la puce dans 84 relevés ; clés c2 absentes, « aus », « AUS », « », « false » → 0
+relevé sur 768. Aucun DÉFAUT c2.
+
+Pourquoi le banc l'a vue : la clé n'est pas dans `REGISTRE-C2.md`, elle était donc dans `basis`, allumée en scène B.
+**20 clés c2** étaient dans ce cas (jamais vérifiées à AUS) : abwaegung_rang, audit54, audit_04_05, audit_10_4_suite,
+audit_12, audit_18_20, auftrag_ein_fakt, bildschirme, ecran_krise_voll_1218, ecran_zeit_schnitt, fristen_fragil,
+inverse_reel, liste_karte, neuberechnen, population, ressource_rueckkehr, zeit_audit13, zugang_c1, zwilling_graphe,
+zwilling_reel (toutes `_1219` sauf mention).
+**Garde durcie** : à l'écriture, clés c2 = registre ∪ clés dont le premier commit dans src/ est de COMPTE2
+(`scripts/c2-aus-octet/c2-schluessel.mjs`, un seul `git log`, fichiers de paie exclus par pathspec). Un premier commit
+signé « Claude… » est affiché **ANOMALIE AUTEUR** et compté c2 (jamais C1 en silence) ; sur 636e18005b : l0, personal,
+propagation, ressourcen, szenario, zeit (toutes `_1216`, déjà c2 par le registre). Le banc vérifie en plus qu'aucune clé
+du registre n'est dans `basis`.
+
+**Après, sur 636e18005b + ce correctif** : UTC 10/10, Berlin 10/10 (grep `failed|skipped|:: *$` vide), scène C,
+contre-épreuves c2 et prod, contrôle Mitarbeiter verts. Scène B : `concept:v2_echte_daten_1217` à « an » (écrans sur
+echte_daten) ; scène A : aucune clé V2.
+
+### Tête b3be886821 (deuxième fusion, 06:20Z)
+
+Référence de 636e18005b rejouée sur b3be886821 : 5/10, **48 empreintes** (scène B : lage, terrainLeitung, lageVoll,
+stadt × 3 profils × 4). DOM 636e18005b ↔ b3be886821, même référence : seulement des RETRAITS (bouton « Simulation »,
+« Was wäre, wenn? », section `v2.stadt` et ses styles) — **C1** : REPRISE HOTFIX7 2f742e3f78 / 7d1b3c0a52 (« echte_daten
+AN → jamais la Kopie ; Übung masquée »), posés par 4dc69f3a94 / 114ac36be7. Aucun écart c2. Nouvelle clé c2 :
+`concept:v2_ziel_haus_1219` (sortie de `basis`). Réécrite : sha256 `41b037cabbf2…` deux fois ; **UTC 10/10, Berlin 10/10**.
+
+### Tête 361449359e (troisième fusion, 06:30Z)
+
+Fusion nette. Référence de b3be886821 rejouée telle quelle : **UTC 10/10, Berlin 10/10** ; la commande d'écriture y
+redonne le même sha256 `41b037cabbf2…` (écrans du banc inchangés → référence inchangée, à l'octet).
+
+### Réécrire la référence (C1, après chaque pose, sur la tête nue)
+
+```
+node scripts/c2-aus-octet/referenz-schreiben.mjs
+```
+
+Deux passes (TZ=UTC, --maxWorkers=1) ; les deux écritures doivent être identiques à l'octet, sinon code 1 et la
+passe 1 reste. Sur 636e18005b : sha256 `f55bdf3ef870…` deux fois (≈ 3 min). `AUS_OCTET_SCHREIBEN=1` seul est refusé.
+Une clé ajoutée mais pas encore committée n'a pas d'auteur git : committer avant d'écrire.
+
 ## Verdict sur la tête de l'essai (demande C1 #205-bis, 19.12)
 
 Branche `reprise/c2-seul-aus-octet-global-1219-essai`, 1 commit sur l'essai 229fb3c467. **UTC 10/10, Berlin 10/10.**
@@ -128,7 +202,7 @@ TZ=UTC npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWorkers=1
 TZ=Europe/Berlin npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWorkers=1
 ```
 
-- `AUS_OCTET_SCHREIBEN=1` réécrit la référence — **seulement sur la tête nue de `reprise/pose-1218-n-essai`**.
+- Réécrire la référence : `node scripts/c2-aus-octet/referenz-schreiben.mjs` — **seulement sur la tête nue de `reprise/pose-1218-n-essai`** (`AUS_OCTET_SCHREIBEN=1` seul est refusé).
 - `AUS_OCTET_DUMP=<dossier>` écrit le DOM normalisé de chaque relevé (pour comparer deux branches avec `diff`).
 - `AUS_OCTET_AN=clé,clé` (diagnostic, refusé avec l'écriture) force des clés à « an » pour isoler un écart.
 - Écran absent de la branche (`pilot/pilotHost.jsx` sur la prod) : rendu vide, seul le Pilot y a droit.

@@ -12,7 +12,7 @@
 //  Verdicts dans les trois états du kern : bereit / zu_bestaetigen / nicht_moeglich (une donnée absente n'autorise jamais
 //  « bereit »). Aucun montant en euros, aucune paie. PUR : importe seulement le kern et ./auftrag.js.
 // ============================================================
-import { istSegment, ueberlappt, enthaelt, istIsoTag, ZUSTAENDE } from "../kern/index.js";
+import { istSegment, ueberlappt, enthaelt, istIsoTag } from "../kern/zeit.js"; import { ZUSTAENDE } from "../kern/vertrag.js";
 import { nachPrioritaet } from "./auftrag.js";
 
 const [BEREIT, ZU_BESTAETIGEN, NICHT_MOEGLICH] = ZUSTAENDE;

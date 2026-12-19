@@ -8,8 +8,8 @@
 //  la copie avec renfort fictif, bandeau permanent. Rien n'est écrit, envoyé ni affecté.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
-import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
+import { tt } from "../../../../i18n.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   /* n1-stand 02 : fix:lage_voll_datum_1219 (AUS : la valeur brute, à l'octet) · fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */
+/* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT arrive par la prop `lage` (V2LageKopf la transmet telle quelle) */
 import { lageKopf } from "../lageKopf.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
 import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
@@ -42,7 +42,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const offen = useMemo(() => offeneSchichten(einsaetze, { heute }), [einsaetze, heute]);
   const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
   const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
-  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });
+  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: v2EchteDatenAn() && q.kopie == null ? false : q.kopie, stand: q.stand });   // ERFUNDEN-1219 (règle du Chef « rien d'inventé ») : echte_daten AN, lecture cassée → q sans `kopie` → le défaut d'experte (true) écrivait « Kopie · Referenz 17.2 (erfunden) » ; AUS : à l'octet
   const orte = perimeterListe((quelle && quelle.verdikte) || []);
   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
   return (
@@ -53,7 +53,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <div className="v2l-kopf">
           <div className="v2e-stapel" style={{ gap: ".25rem" }}>
             <p className="v2e-ueber">{tt("Lage")}</p>
-            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {q.stand}</span><span>{tt("Umfang")}: {umfangTextDazu(umf, baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen"))}</span>{wocheDazu(q.jetzt)}{quellenKopfDazu(q.quellen, { kopie: q.kopie })}</div>{widerspruchBandDazu(q.widerspruch)}
+            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {schalterAn("fix:lage_voll_datum_1219") ? anzeigeDatum(q.stand) : q.stand}</span><span>{tt("Umfang")}: {umfangTextDazu(umf, baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen"))}</span>{wocheDazu(q.jetzt)}{quellenKopfDazu(q.quellen, { kopie: q.kopie })}</div>{widerspruchBandDazu(q.widerspruch)}
           </div>
           <div className="v2l-seg" role="group" aria-label={tt("Ansicht")}>
             {MODI.filter((m) => !(m.key === "simulation" && kopieGesperrt())).map((m) => <button key={m.key} type="button" aria-pressed={modus === m.key} data-geste="v2l-modus" data-modus={m.key} onClick={() => { setModus(m.key); setWahl(null); }}>{tt(m.text)}</button>)}
@@ -81,12 +81,12 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         {zeig69 ? (zeig69.length ? <ul className="v2l-offen" data-v2l-liste69={liste69}>{zeig69.map((s) => (
           <li key={s.id}><span>{s.iso} · {tt("Baustelle")} {s.baustelle}</span><span>{s.stunden}{s.ueberfaellig ? <> · <b>{tt("überfällig")}</b></> : null}</span></li>))}</ul>
           : <p className="v2l-leer" data-v2l-liste69={liste69}>{tt(liste69 === "ueberfaellig" ? "Keine überfällige Antwort." : "Keine offene Schicht.")}</p>) : null}
-        {!offen.gelesen ? <p className="v2e-leise">{tt("Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“")}</p> : null}
+        {!offen.gelesen ? <p className="v2e-leise">{tt(schalterAn("fix:lage_voll_c1_1219") ? "Einzelne Schichten nicht gelesen · Stornos stehen in „Schichten prüfen“" : "Einzelne Schichten nicht gelesen · Stornos stehen in « Schichten prüfen »")}</p> : null}
       </div>
 
       <div className="v2l-raster">
         <div className="v2e-karte" data-v2l-einsaetze="">
-          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: !!q.kopie || (q.quellen || {}).Wochenplan === "gelesen" })}<span className="v2e-leise" data-v2l-gesamt="">{lageGelesen ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span>{lk.knopf}</div>
+          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: !!q.kopie || (q.quellen || {}).Wochenplan === "gelesen" })}<span className="v2e-leise" data-v2l-gesamt={schalterAn("fix:lage_voll_c1_1219") ? "" : undefined}>{lageGelesen || !schalterAn("fix:lage_voll_c1_1219") ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span>{lk.knopf}</div>
           {liste.leer ? <p className="v2l-leer">{tt(!lageGelesen ? "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen." : modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
           {lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map((g) => (
             <div key={g.key} className="v2l-gruppe" data-gruppe={g.key}>
@@ -130,7 +130,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <div className="v2l-leiste" role="list">{leiste.map((h) => (
           <div key={h.key} role="listitem" data-key={h.key} data-gelesen={h.gelesen ? "ja" : "nein"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null || !lageGelesen ? tt("nicht gelesen") : `${h.anzahl} ${tt(h.anzahl === 1 ? "Einsatz" : "Einsätze")}`}</b></div>))}</div>
         <details className="v2l-ex" data-v2l-experte=""><summary>{tt("Experte")}</summary>
-          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{ex.stand}</dd></dl>
+          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{schalterAn("fix:lage_voll_datum_1219") ? anzeigeDatum(ex.stand) : ex.stand}</dd></dl>
           <p className="v2e-leise">{tt("Angewandte Regeln")}</p><ul>{ex.regeln.map((r) => <li key={r}>{tt(r)}</li>)}</ul>
           {ex.quellen.length ? <><p className="v2e-leise">{tt("Quellen")}</p><div className="v2e-quellen">{ex.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div></> : null}
           <p className="v2e-leise">{tt("Objekte der Rechnung")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>
@@ -141,8 +141,8 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 }
 
 /** Monté par V2LageKopf (clés AN). Les chiffres de la Lage : leitstandRechnen (kette, einsaetze), comme le haut de Lage. */
-export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
-  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
+export function V2LageVoll({ lage, heute, onGehZu = null }) {
+  const r = lage == null ? null : lage;   // T4 : le résultat déposé par l'hôte ; sans hôte : rien de mesuré
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change

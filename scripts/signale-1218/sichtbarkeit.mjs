@@ -28,7 +28,7 @@ const BUS = "origin/reprise/plan-1217";
 const PLANSPIEL_SCHALTER = "planspiel:innen_signale_1218";
 
 // ---------- fichiers lus (jamais la paie) ----------
-const PAIE_NOM = /^(lohn|lohnsaetze|lohnPruefung)|^AbwesenheitenView\.jsx$|^vertretungQuelle\.js$/i;
+const PAIE_NOM = /^(lohn|lohnsaetze|lohnPruefung)|^AbwesenheitenView\.jsx$|^vertretungQuelle\.js$|^maLohnSicht\.js$/i;   // I154j : maLohnSicht.js manquait
 const paie = (rel) => PAIE_NOM.test(path.basename(rel)) || /^src\/modules\/lohn\//.test(rel) || /^src\/lib\/lohn/.test(rel) || rel === "src/lib/woche.js";
 function dateien(dir, endungen) {
   const out = [];

@@ -8,7 +8,7 @@
 import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js";
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
-import { berlinMinuten, istIsoTag, stundenText } from "../../kern/index.js";
+import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js";
 import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js";   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;

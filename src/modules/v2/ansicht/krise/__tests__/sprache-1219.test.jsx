@@ -73,6 +73,7 @@ describe("② / ③ les écrans (finition AUS : le cas que la pose n laissait en
 describe("① Lage complète : guillemets allemands", () => {
   const echt = { verdikte: [], kopie: false, jetzt: 29923200, bis: null, stand: "Fr 18.12.2026", kopf: null, quellen: {} };
   it("offene Schichten non lues : „Schichten prüfen“", () => {
+    karte({ "fix:lage_voll_c1_1219": "an" });   // 19.12 : la ligne est sous fix:lage_voll_c1_1219 (AUS : l'écran d'avant, banc lage-voll-c1-1219)
     const html = r(h(LageVollAnsicht, { quelle: echt, kette: null }));
     expect(html).toContain("Stornos stehen in „Schichten prüfen“");
     expect(html).not.toMatch(/[«»]/);

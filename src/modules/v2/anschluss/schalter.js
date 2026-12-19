@@ -13,7 +13,7 @@ export const v2EchteDatenAn = () => { try { return schalterAn(V2_ECHTE_DATEN) ==
 /** → { daten, echt: boolean, grund: string|null } */
 export function datenWahl({ fiktiv, echt, an = v2EchteDatenAn } = {}) {
   const kopie = () => (typeof fiktiv === "function" ? fiktiv() : null);
-  if (!an() || typeof echt !== "function") return { daten: kopie(), echt: false, grund: null };
+  if (!an() || typeof echt !== "function") return an() ? { daten: null, echt: false, grund: "Echte Daten nicht gelesen" } : { daten: kopie(), echt: false, grund: null };   // I160b (besoin C1) : clé AN sans lecteur réel → « nicht gelesen », jamais la copie (comme HOTFIX7) ; AUS : la ligne d'avant
   try {
     const d = echt();
     if (d == null) return { daten: null, echt: false, grund: "Echte Daten nicht gelesen" };   // HOTFIX7 : clé AN → JAMAIS la copie ; null = « nicht gelesen »

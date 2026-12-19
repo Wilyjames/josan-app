@@ -1,0 +1,47 @@
+// ============================================================
+//  V2 · ANSICHT · rechnungen/RechnungenEcht.jsx (compte 2, I161, R25) — ce que montre le lecteur réel des factures
+//  (ansicht/rechnungen/rechnungenEcht.js) : par facture le net après avoir, les imputations CONFIRMÉES par Baustelle, les
+//  avoirs, les doubles, et les encaissements du registre Rechnungsausgang (I161c ; sinon « Zahlungen: nicht gelesen »). Source manquante ou vide → « nicht gelesen » ; jamais la Kopie.
+//  Clé concept:v2_rechnungen_echt_1219 (AUS) : `r.aus` → rien rendu. Monté par aucun hôte (pose = choix du compte 1) :
+//  app identique à l'octet. I158g : `r.bezahlt` (2e source, clé concept:v2_rechnungen_bezahlt_echt_1219 AUS) → une ligne de plus.
+//  Profils Geld seulement ; tout autre profil : la phrase « Keine Berechtigung », aucun montant.
+// ============================================================
+import { tt } from "../../../../i18n.js";
+import { V2Stil, NeuMarke } from "../Teile.jsx";
+
+const eur = (x) => (x == null ? tt("nicht gemessen") : `${Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`);
+
+export function RechnungenEcht({ r }) {
+  if (!r || r.aus) return null;
+  return (
+    <section className="v2e" aria-label={tt("Rechnungen · echte Daten")} data-v2-rechnungen-echt="">
+      <V2Stil />
+      <div className="v2e-karte v2e-neu">
+        <NeuMarke />
+        <p className="v2e-ueber">{tt("Rechnungen · echte Daten · nur lesen")}</p>
+        {!r.recht ? <p className="v2e-satz">{tt(r.text)}</p>
+          : !r.gelesen ? <p className="v2e-satz" data-v2-nicht-gelesen="">{tt(r.text)}</p>
+          : (
+            <>
+              <p className="v2e-leise">{Object.entries(r.quellen).map(([k, v]) => `${k}: ${tt(v)}`).join(" · ")}</p>
+              <ul>
+                {r.ergebnis.rechnungen.map((x) => (
+                  <li key={x.rechnungId} data-rechnung={x.rechnungId}>
+                    {tt("Rechnung")} {x.rechnungId}: {tt("berechnet")} {eur(x.brutto)} · {tt("Gutschrift")} {eur(x.gutschrift)} · {tt("netto")} {eur(x.netto)}
+                  </li>
+                ))}
+              </ul>
+              <ul>
+                {r.ergebnis.dienste.map((d) => <li key={d.dienstId} data-zuordnung={d.dienstId}>{d.dienstId}: {tt("netto")} {eur(d.netto)}</li>)}
+              </ul>
+              {r.ergebnis.hinweise.length ? <ul>{r.ergebnis.hinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
+              <p className="v2e-leise" data-v2-zahlungen="">{tt(r.zahlungen)}</p>
+              {(r.zahlungsHinweise || []).length ? <ul>{r.zahlungsHinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
+              {r.bezahlt ? <p className="v2e-leise" data-v2-bezahlt="">{tt(r.bezahlt)}</p> : null}
+              {(r.bezahltHinweise || []).length ? <ul>{r.bezahltHinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
+            </>
+          )}
+      </div>
+    </section>
+  );
+}

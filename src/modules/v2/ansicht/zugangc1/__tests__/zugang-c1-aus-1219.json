@@ -52,5 +52,41 @@
       "sha256": "ed3241c692dfbe326abb8ad4d98a9e1218306c17972cb3216aad2d3f7127c398",
       "laenge": 36102
     }
+  },
+  "essai-ad8ba85aea-terrain-aus-octet": {
+    "lageVoll": {
+      "sha256": "5e3df11c061d60e81a666fb12de21a56ee7712cd7224089459f93e11cd9c845d",
+      "laenge": 24728
+    },
+    "lage": {
+      "sha256": "ea8cdb72afc50cacf8af7b0e03cd03615f2ef8c3a31a3a7886fc9da71438b0c9",
+      "laenge": 19285
+    },
+    "dossier": {
+      "sha256": "bc829ae58158f134fb7a8791d0f70788e28b9cdb8004e99de776566c9611fdae",
+      "laenge": 31874
+    },
+    "krise": {
+      "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
+      "laenge": 35588
+    }
+  },
+  "pose-1218-n+lage-voll-c1@a75a845981": {
+    "lageVoll": {
+      "sha256": "8b8622d0e8ed7f9b98b9cf746e0baa9a20d6c45d4873382633abc6ba02ce7579",
+      "laenge": 24709
+    },
+    "lage": {
+      "sha256": "ea8cdb72afc50cacf8af7b0e03cd03615f2ef8c3a31a3a7886fc9da71438b0c9",
+      "laenge": 19285
+    },
+    "dossier": {
+      "sha256": "bc829ae58158f134fb7a8791d0f70788e28b9cdb8004e99de776566c9611fdae",
+      "laenge": 31874
+    },
+    "krise": {
+      "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
+      "laenge": 35588
+    }
   }
 }

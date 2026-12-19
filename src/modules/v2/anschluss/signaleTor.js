@@ -9,7 +9,7 @@ import { appStand } from "./appStand.js";
 import { v2SignaleAn, v2SignalZustaendeAn } from "./schalter.js";
 import { markenStand } from "./marken.js";   // R4 : les quatre marques (clé AUS : aucune, signaux « neu » comme avant)
 import { v2Signale, meineV2Signale } from "./signale.js";
-import { tagVon } from "../kern/index.js";
+import { tagVon } from "../kern/zeit.js";   // C 19.12 : chemin direct, jamais le barrel kern/index.js (statische Hülle von App.jsx, ma-weg-direkt ①)
 import { l1An, getanAusMarken } from "./l1.js";   // L1 (18.12) : clé concept:v2_terrain_l1_1218, AUS = l'appel d'hier
 import { leserAus, signalZeileSicht } from "./sicht.js";   // LOT 4e : le lieu d'un signal suit le droit plan du profil
 

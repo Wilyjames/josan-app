@@ -13,10 +13,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+vi.mock("../../../../../lib/schalterKarte.js", async (o) => { const m = await o(), K = "concept:v2_echte_daten_1217"; return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), [K]: "aus" }), schalterAn: (d) => d !== K && m.schalterAn(d) }; });   // KOPIE-BANK (V2-RECETTE 19.12, rallumage R0–R2) : ce banc affirme la copie → concept:v2_echte_daten_1217 figée AUS
 import { V2_WARUM, warumAn } from "../schalter.js";
 import { warumBaum, fallLink, fallLinkLesen, fallOeffnen, fallVersion, privatFrei } from "../modell.js";
 import { merken, zurueckholen, anwenden, pileTiefe, _pileLeeren } from "../ruecksprung.js";
@@ -156,7 +157,10 @@ describe("⑥ gardes", () => {
   it("Teile.jsx : aucune ligne ajoutée ; seules la ligne d'import et `{children}` complétées", () => {
     const p = "src/modules/v2/ansicht/Teile.jsx";
     expect(WC(lies(p))).toBe(WC(alt(p)));
-    const zurueck = lies(p).replace('import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js";', 'import { V2E_CSS } from "./stil.js";').replace('<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l\'octet */', "<style>{V2E_CSS}</style>;")   // + V2-VISUEL #160 (44379aae8a, en prod) : 2 lignes existantes complétées (import de stil.js, V2Stil) — défaites mot pour mot
+    // I154p (fix:v2_daumen_ziel_1219, AUS → "") : 2 lignes existantes complétées (import de daumen/stil.js, `+ daumenCss()` dans V2Stil) — défaites mot pour mot
+    const zurueck = lies(p).replace(' import { daumenCss } from "./daumen/stil.js";   /* I154p : fix:v2_daumen_ziel_1219 (AUS : "", la feuille d\'hier à l\'octet) */', "")
+      .replace("<style>{(v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS) + daumenCss()}</style>;", "<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;")
+      .replace('import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js";', 'import { V2E_CSS } from "./stil.js";').replace('<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l\'octet */', "<style>{V2E_CSS}</style>;")   // + V2-VISUEL #160 (44379aae8a, en prod) : 2 lignes existantes complétées (import de stil.js, V2Stil) — défaites mot pour mot
       .replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace(' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', "").replace("{stempelDazu(v.quellen)}{children}", "{children}").replace("{children}{warumDazu(v)}", "{children}");
     expect(zurueck).toBe(alt(p));
   });

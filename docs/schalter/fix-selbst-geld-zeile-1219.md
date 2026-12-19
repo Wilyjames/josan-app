@@ -1,5 +1,9 @@
 # `fix:selbst_geld_zeile_1219` — Geld, une ligne ordinaire de la Selbstständigkeit V2
 
+Empfehlung: an (COORD, 19.12, paquet allumage)
+
+**Profil** : Geschäftsführung (`chefin`) in Zwilling-Steuerung › Selbstständigkeit: eigene Geld-Zeile mit Stopp; stoppen darf nur die Geschäftsführung (Server prüft). Lohn ausgeschlossen. Rechte unverändert.
+
 * **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.
 * **AUS par défaut** = l'écran d'hier : Geld « ausgeschlossen · nie automatisch », sans ligne comptée ni Stopp.
 * AUDIT-SELBST D3 (plan 1217, 19.12.2026, fenêtre V2-SELBST, arbitrage COORD 05:36Z : « tout automatique sauf paie et

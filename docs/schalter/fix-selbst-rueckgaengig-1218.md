@@ -1,8 +1,12 @@
 # fix:selbst_rueckgaengig_1218
 
+Empfehlung: an (COORD, 19.12, paquet allumage)
+
 **Clé** : `read_from["fix:selbst_rueckgaengig_1218"] = "an"` (AUS par défaut). Reprise 19.12.2026, fenêtre RACCORD, lot
 ZWEI-TABS C1 §1 (défaut prouvé par le compte 2, F48 : `docs/plan-1217/audit/ZWEI-TABS-C1.md`). Clé lue côté client
 seulement (`src/lib/zweiTabs1218/schalter.js`).
+
+**Profil** : Geschäftsführung (`chefin`) in Zwilling-Steuerung › Selbstständigkeit: ein veraltetes „Rückgängig“ aus einem zweiten Tab wird abgelehnt. Kein Lohn. Rechte unverändert.
 
 **Le défaut** : Zwilling-Steuerung › Selbstständigkeit (V2, `SelbstFaelle.jsx`). Un onglet B stoppe un Bereich ; son
 « Rückgängig » reste affiché avec la valeur d'avant. Un onglet A relance puis stoppe à nouveau. B clique son vieux

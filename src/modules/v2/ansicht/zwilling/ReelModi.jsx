@@ -7,7 +7,7 @@
 //  kern/appTor.js). Aucune écriture, aucun envoi. La seule mémoire : l'empreinte « seit deinem letzten Besuch » du navigateur.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { datumAnzeigeAn } from "../datumAnzeige.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I163e : fix:datum_anzeige_1219
 import { VerdiktChip } from "../Teile.jsx"; import { appSupabase } from "../../kern/appTor.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
 import { aktuellerLeser } from "../../anschluss/sicht.js";
@@ -21,7 +21,7 @@ import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";   // C2-403-C2 : g
 
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
 const ZUSTAND_WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
-const tagKurz = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return y && m && d ? `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(Date.UTC(+y, m - 1, +d)).getUTCDay()]} ${d}.${m}.` : String(iso || ""); };
+export const tagKurz = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return y && m && d ? `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(Date.UTC(+y, m - 1, +d)).getUTCDay()]} ${datumAnzeigeAn() === true && /^\d{4}$/.test(y) ? anzeigeDatum(`${y}-${m}-${d}`) : `${d}.${m}.`}` : String(iso || ""); };   // I163e : AN → « Fr 18.12.2026 »
 const heuteBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const jetztMinute = () => Math.floor(Date.now() / 60000);
 

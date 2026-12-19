@@ -21,10 +21,16 @@ const WURZEL = process.cwd();
 const ZIEL = path.join(WURZEL, "src/modules/zwillingRegler/messung/schalterManifest.json");
 const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
 
+// GARDE DE PAIE (C2 I154h, 19.12.2026) : un fichier de paie est reconnu par son CHEMIN et n'est JAMAIS lu (liste des règles :
+// lohn*, lohnsaetze*, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, src/lib/woche.js, vertretungQuelle.js,
+// lohnPruefung.js, maLohnSicht.js, docs/schalter/lohn-*).
+export const PAIE_PFAD = /(^|\/)lohn[^/]*$|\/src\/lib\/lohn[^/]*$|\/src\/modules\/lohn\/|(^|\/)AbwesenheitenView\.jsx$|\/src\/lib\/woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|\/docs\/schalter\/lohn-[^/]*$/i;
+
 function dateien(dir, ok) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
+    if (PAIE_PFAD.test(p)) continue;   // paie : jamais lue, jamais parcourue
     if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") out.push(...dateien(p, ok)); }
     else if (ok(e.name)) out.push(p);
   }
@@ -47,7 +53,7 @@ export function schluesselSammeln(wurzel = WURZEL) {
 
 export function manifestBauen(wurzel = WURZEL) {
   const dir = path.join(wurzel, "docs/schalter");
-  const fiches = fs.readdirSync(dir).filter((n) => n.endsWith(".md")).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") }));
+  const fiches = fs.readdirSync(dir).filter((n) => n.endsWith(".md") && !PAIE_PFAD.test(path.join(dir, n))).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") }));
   const nachName = new Map(fiches.map((f) => [f.n, f]));
   const keys = schluesselSammeln(wurzel);
   const ohneFiche = [], ohneRueckweg = [];
@@ -59,10 +65,40 @@ export function manifestBauen(wurzel = WURZEL) {
   }
   const id = (k) => crypto.createHash("sha1").update(k).digest("hex").slice(0, 10);
   if (process.argv.includes("--liste")) console.log(JSON.stringify({ ohneFiche, ohneRueckweg }, null, 1));
+  let schalter = keys.length, oF = ohneFiche.map(id), oR = ohneRueckweg.map(id);
+  if (path.resolve(wurzel) === path.resolve(WURZEL)) ({ schalter, oF, oR } = lohnAnteil(wurzel, { schalter, ohneFiche, ohneRueckweg, id }));
   return {
     methode: "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
-    schalter: keys.length, mitFiche: keys.length - ohneFiche.length, ohneFiche: ohneFiche.map(id), ohneRueckweg: ohneRueckweg.map(id),
+    schalter, mitFiche: schalter - oF.length, ohneFiche: oF, ohneRueckweg: oR,
   };
+}
+
+// La part de la paie, FIGÉE (C2 I154h) : les fichiers de paie ne sont plus lus ; ce qu'ils apportaient au manifeste vient de
+// GESPERRT, tiré UNE fois du manifeste committé (47933126e6) par différence avec la sortie sans paie — aucune paie ouverte pour
+// le faire. Le manifeste reste identique à l'octet. `schalterPlus` : clés lues SEULEMENT dans la paie ; `ohneFicheDazu` : leurs
+// empreintes sans fiche, chacune avec l'empreinte qui la précède (`nach`) pour garder l'ordre ; `ohneFicheWeg` : clés dont la
+// SEULE fiche est une fiche lohn-* (elles ont une fiche) ; idem pour le Rückweg. Si la LISTE des fichiers de paie (noms
+// seulement) change, le script s'arrête : l'instantané est à renouveler par le compte 1.
+const GESPERRT = "scripts/messung-schalter-manifest.gesperrt.json";
+function paieNamen(wurzel) {
+  const out = [];
+  const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (PAIE_PFAD.test(p)) out.push(path.relative(wurzel, p)); else if (e.isDirectory() && e.name !== "node_modules") lauf(p); } };
+  lauf(path.join(wurzel, "src")); lauf(path.join(wurzel, "docs/schalter"));
+  return out.sort();
+}
+// C (19.12) : une entrée figée porte le NOM de sa clé (`schluessel`, retrouvé par empreinte parmi les noms des fichiers NON-paie,
+// aucune paie ouverte) ; elle reprend sa place dans le TRI par nom — l'ordre exact de l'algorithme d'origine (les clés sont
+// triées). L'ancien placement par voisin (`nach`) cassait dès qu'une clé non-paie neuve se glissait entre (vu sur 05c243159a).
+function einfuegen(namen, weg, dazu, id) {
+  const bleibt = namen.filter((k) => !weg.includes(id(k)));
+  for (const d of dazu) if (typeof d.schluessel !== "string" || id(d.schluessel) !== d.id) throw new Error(`${GESPERRT} : entrée ${d.id} sans nom de clé vérifiable`);
+  return [...new Set([...bleibt, ...dazu.map((d) => d.schluessel)])].sort().map(id);
+}
+function lohnAnteil(wurzel, { schalter, ohneFiche, ohneRueckweg, id }) {
+  const g = JSON.parse(fs.readFileSync(path.join(wurzel, GESPERRT), "utf8"));
+  const namen = paieNamen(wurzel);
+  if (JSON.stringify(namen) !== JSON.stringify(g.paieNamen)) throw new Error(`${GESPERRT} : la liste des fichiers de paie a changé (${g.paieNamen.length} → ${namen.length}) — instantané à renouveler par le compte 1 (aucun fichier de paie n'est lu ici)`);
+  return { schalter: schalter + g.schalterPlus, oF: einfuegen(ohneFiche, g.ohneFicheWeg, g.ohneFicheDazu, id), oR: einfuegen(ohneRueckweg, g.ohneRueckwegWeg, g.ohneRueckwegDazu, id) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

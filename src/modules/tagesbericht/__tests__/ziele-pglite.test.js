@@ -27,7 +27,11 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// RACCORD (19.12, COORD) : la garde ⑨ parcourt src/modules/tagesbericht ; les fichiers de PAIE sont écartés par leur NOM avant toute
+// lecture (même liste que PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, concordance vérifiée en ⑨).
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const relPfad = (f) => path.relative(process.cwd(), f).split(path.sep).join("/");
 import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 import { HINDERNIS_ARTEN, wiederkehrend, werktagNr } from "../ziele.js";
@@ -498,11 +502,16 @@ describe("Tagesbericht · E1 · Ziele", () => {
       where not t.tgisinternal and c.relname in ('tagesbericht_ziele', 'tagesbericht_ziel_schritte', 'tagesbericht_ziel_messpunkte')`)).n).toBe(0);
     // le module (code, hors bancs) n'importe ni notation, ni lohn, ni statistik, ni koordination
     const wurzel = path.join(process.cwd(), "src", "modules", "tagesbericht");
-    const dateien = [];
+    const dateien = []; const paie = [];
     const gehen = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (e.isDirectory()) { if (e.name !== "__tests__") gehen(path.join(d, e.name)); } else if (/\.(js|jsx)$/.test(e.name)) dateien.push(path.join(d, e.name));
+      if (e.isDirectory()) { if (e.name !== "__tests__") gehen(path.join(d, e.name)); }
+      else if (/\.(js|jsx)$/.test(e.name)) (PAIE_NAME.test(relPfad(path.join(d, e.name))) ? paie : dateien).push(path.join(d, e.name));   // paie : écartée par le NOM, jamais lue
     } };
     gehen(wurzel);
+    // concordance : la liste ci-dessus est mot pour mot celle de C (d2-alt-spuren.mjs, fichier d'outillage, pas de paie)
+    expect(fs.readFileSync(path.join(process.cwd(), "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
+    expect(dateien.length).toBeGreaterThan(10);
+    const gelesen = vi.spyOn(fs, "readFileSync");   // contre-épreuve : aucun fichier de paie n'est ouvert par cette garde
     // G3 (lernen.js, 20261125230000) importe le détecteur EXISTANT de koordination/logic.js (istWiederkehrend), par
     // décision du lot G3 relue M3 ; il ne touche ni aux Ziele ni à une note : hors de cette Brandmauer, nommé ici.
     // C1-c (WochenVorrat.jsx, 20261125210000, relu M3 en r3) prend « Als Aufgabe » par le chemin EXISTANT de la maison,
@@ -523,6 +532,10 @@ describe("Tagesbericht · E1 · Ziele", () => {
       const code_ = fs.readFileSync(p, "utf8").replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "");
       expect(code_, f).not.toMatch(/notation|lohn|pr(ae|ä)mie|bonus|gehalt|koordination|ranking|\bscore\b/i);
     }
+    const offen = gelesen.mock.calls.map((c) => relPfad(String(c[0]))); gelesen.mockRestore();
+    expect(offen.length).toBeGreaterThan(10);
+    expect(offen.filter((f) => PAIE_NAME.test(f))).toEqual([]);
+    expect(offen.some((f) => /vertretungQuelle\.js$/.test(f))).toBe(false);
   });
 
   it("⑩ refus · tables et internes en direct → 42501 ; EXECUTE ; RLS ; aucun droit neuf ; rien dans event_log ni app_state", async () => {

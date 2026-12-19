@@ -4,6 +4,8 @@
 Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture.
 **Rückweg** : clé AUS → le champ `was` est celui d'hier, à l'octet.
 
+**Profil** : Büro-Profile, die V2-Signale erhalten: „was“ zeigt deutsche Titel statt interner Kennungen. Rechte unverändert.
+
 **Pourquoi** (DOSSIER 12-27) : la notification doit dire ce qui a changé. Le champ `was` d'un signal (`propagation/benachrichtigung.js` l.69) joignait les ids internes des événements (« panne, auftrag_geaendert »).
 
 **Ce que fait la clé** (`src/modules/v2/propagation/audit1219.js#wasText`, pur) :

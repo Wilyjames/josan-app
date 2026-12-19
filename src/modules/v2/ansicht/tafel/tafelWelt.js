@@ -12,7 +12,8 @@
 // ============================================================
 import { kennzahlenTafel } from "../../modell/tafel64.js";
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
-import { FRISCHE_TEXT } from "../../modell/messung.js";
+import { FRISCHE_TEXT, frische } from "../../modell/messung.js";
+import { FELD_JE_QUELLE } from "../../anschluss/quellenZeit.js";   // C2 I148l : le champ du relais de chaque source
 import { gleicherUmfang } from "../../modell/audit54.js";
 import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js";
 
@@ -69,14 +70,24 @@ export function umfangVergleich(verdikte = [], stand = null) {
 }
 
 /** Les sources lues par les verdicts (et celles de l'en-tête réel), avec leur état sur le second axe. */
-export function quellenStand(verdikte = [], kopfQuellen = {}) {
+export function quellenStand(verdikte = [], kopfQuellen = {}, lesung = null) {
   const m = new Map();
   for (const x of Array.isArray(verdikte) ? verdikte : []) for (const [k, s] of quellenVon(x)) if (!m.has(k) || s !== "gelesen") m.set(k, s);
   for (const [k, s] of Object.entries(kopfQuellen || {})) if (!m.has(k) || s !== "gelesen") m.set(k, s);
   return [...m].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, s]) => {
-    const f = s === "gelesen" ? "frisch" : s === "nicht erlaubt" ? "nicht erlaubt" : s === "veraltet" ? "veraltet" : s === "widerspruch" ? "widerspruch" : "nicht gelesen";
+    let f = s === "gelesen" ? "frisch" : s === "nicht erlaubt" ? "nicht erlaubt" : s === "veraltet" ? "veraltet" : s === "widerspruch" ? "widerspruch" : "nicht gelesen";
+    if (lesung && f === "frisch") f = quelleAlter(k, lesung);   // C2 I148l (fix:v2_tafel_quellen_frische_1219) ; sans `lesung` : inchangé
     return { k, frische: f, text: FRISCHE_TEXT[f] };
   });
+}
+
+/** C2 I148l (constat VSK 2, fix:v2_tafel_quellen_frische_1219, concept 6.2 second axe) : l'âge d'une source que le verdict dit
+ *  « gelesen » — l'heure de LECTURE de ses champs du relais (`zeiten` = appStandZeiten, la plus ancienne si plusieurs
+ *  champs), à défaut `gelesenAm` (celle de la Tafel) ; mêmes seuils que les valeurs (STANDARD_FRISCHE). */
+export function quelleAlter(k, { zeiten = {}, gelesenAm = null, jetzt = null } = {}) {
+  const t = (FELD_JE_QUELLE[k] || []).map((x) => (zeiten || {})[x]).filter((x) => Number.isFinite(x));
+  const am = t.length ? Math.min(...t) : Number.isFinite(gelesenAm) ? gelesenAm : null;
+  return frische({ gelesenAm: am, jetzt, frischMin: STANDARD_FRISCHE.frischMin, veraltetMin: STANDARD_FRISCHE.veraltetMin });
 }
 
 /** C2-RELECTURE-ECRANS : les champs de l'état que la Lage lit (anschluss/appStand.js FELDER) — leur heure de LECTURE. */
@@ -95,7 +106,7 @@ const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "
  * Bedarfsdeckung dit aussi la couverture manquante (« fehlende Deckung: 20 Std. »). Absent/false → sortie identique à avant.
  * @returns { kopie, stand, umfang, zeilen (8, ordre du concept), prozente (Dokumentdeckung comprise), achsen, tragfaehig, quellen, gelesen }
  */
-export function tafelBild(quelle = {}, { luecke = false, umfang54 = false } = {}) {
+export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quellenFrische = false } = {}) {
   const verdikte = Array.isArray(quelle.verdikte) ? quelle.verdikte : [];
   const jetzt = Number.isFinite(quelle.jetzt) ? quelle.jetzt : null;
   // C2-RELECTURE-ECRANS : l'heure de LECTURE de la source (réel : appStandZeiten), pas l'horloge de l'écran — sinon une
@@ -109,8 +120,10 @@ export function tafelBild(quelle = {}, { luecke = false, umfang54 = false } = {}
     t.zeilen = t.zeilen.map((z) => (z.key === "bedarf" ? { ...z, fehlendeDeckung: l.fehlendStunden, satz: `${z.satz} · ${text}` } : z));
     t.prozente = t.prozente.map((z) => (z.key === "bedarf" ? t.zeilen.find((x) => x.key === "bedarf") : z));
   }
-  const quellen = quellenStand(verdikte, quelle.quellen);
-  const gelesen = quellen.filter((q) => q.frische === "frisch").map((q) => q.k);
+  const quellenBasis = quellenStand(verdikte, quelle.quellen);
+  // C2 I148l : `quellenFrische` true seulement si fix:v2_tafel_quellen_frische_1219 est « an » ; sinon les puces d'avant.
+  const quellen = quellenFrische === true ? quellenStand(verdikte, quelle.quellen, { zeiten: quelle.zeiten, gelesenAm, jetzt }) : quellenBasis;
+  const gelesen = quellenBasis.filter((q) => q.frische === "frisch").map((q) => q.k);
   const umfang = quelle.kopie ? "Kopie 17.2 · alle Daten erfunden" : `${verdikte.length} ${verdikte.length === 1 ? "Einsatz" : "Einsätze"} dieser Woche (gelesener Umfang)`;
   const stand = quelle.stand ? String(quelle.stand) : null;
   const achsen = t.prozente.map((z) => {

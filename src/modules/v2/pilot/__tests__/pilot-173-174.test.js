@@ -29,8 +29,8 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f)).sort();
     // I107 ④ : les clés « Lohn / Projekte : manuell » ont leur fiche, ne sont pas au plan, et portent un mot de paie ou de projet.
     const manuell = MANUELL.map((m) => fiche(m.key).replace("docs/schalter/", ""));
-    for (const m of MANUELL) { expect(m.key).toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i); expect(fichen, m.key).toContain(fiche(m.key).replace("docs/schalter/", "")); expect(SCHLUESSEL.map((s) => s.key)).not.toContain(m.key); expect(m.warum).toMatch(/manuell/); }
-    expect(MANUELL).toHaveLength(2);
+    for (const m of MANUELL) { expect(m.key).toMatch(/lohn|projekt|auftrag|nachtrag|angebot|rechnung/i); expect(fichen, m.key).toContain(fiche(m.key).replace("docs/schalter/", "")); expect(SCHLUESSEL.map((s) => s.key)).not.toContain(m.key); expect(m.warum).toMatch(/manuell/); }
+    expect(MANUELL).toHaveLength(4);   // + concept:v2_rechnungen_echt_1219 (Geld, R25 ; COORD 19.12 A22) ; I158g : + concept:v2_rechnungen_bezahlt_echt_1219 (Geld, R25)
     expect(SCHLUESSEL.map((s) => fiche(s.key).replace("docs/schalter/", "")).sort()).toEqual(fichen.filter((f) => !manuell.includes(f)));
     for (const s of SCHLUESSEL) {
       const t = lies(fiche(s.key));

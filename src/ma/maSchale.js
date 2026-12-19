@@ -89,3 +89,16 @@ export function heuteKarteLesen({ konto = null, heute = null,
   if (!heuteZeile && !naechste) return null;
   return { heute: heuteZeile, naechste: naechste && naechste.tag ? naechste : null };
 }
+
+// ============================================================
+//  QCM MSK.A (19.12.2026, livraison du bloc) — LA CLÉ DU BLOC « Heute / Nächste Schicht », lue par la coque AVANT toute
+//  carte du serveur. La coque n'importe rien (F4) : elle lit la mémoire de l'appareil que `data/backendFlag.js`
+//  (`schalterMerken`) réécrit à chaque carte lue, pour les seuls interrupteurs de `GEMERKTE_SCHALTER`. Même clé de stockage
+//  que backendFlag (`GEMERKT_KEY`), tenue par le banc mska. AUS (absente, « aus », « AN », mémoire illisible) : false,
+//  et la coque est celle d'hier, à l'octet.
+// ============================================================
+export const MA_HEUTE_BLOCK_SCHALTER = "ma:heute_block_1219";
+export const SCHALTER_GEMERKT_KEY = "v2:schalter_gemerkt";
+export function heuteBlockAn(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) {
+  try { return !!speicher && JSON.parse(speicher.getItem(SCHALTER_GEMERKT_KEY) || "{}")[MA_HEUTE_BLOCK_SCHALTER] === "an"; } catch { return false; }
+}

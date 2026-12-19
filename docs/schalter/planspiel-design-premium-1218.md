@@ -4,6 +4,8 @@
 **Rückweg** : clé absente, illisible ou différente de "an" → `host/design.js` ne pose aucune feuille ; la ville lit `PL.design` = faux, ne pose pas l'attribut data-pl-design et `p9-design.js` ne fait rien ; la porte et la ville d'aujourd'hui, à l'octet.
 N'agit que là où le Planspiel est allumé (concept:planspiel_1215 « an » : onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile mit Planspiel („Mein Zwilling“, Reiter „Planspiel“) — nur die Form der Stadt ändert sich, keine Daten, kein Text. Rechte unverändert.
+
 **Pourquoi** : demande du Chef (18.12.) — « ultra premium, technologique, beau, raffiné. Ce n'est pas encore le cas. Ça ressemble à un voile. Le chemin ne prend pas toute la longueur, la largeur, la potentialité de la fenêtre. » Consigne de la coordination : une clé et sa fiche, la police de l'app seulement (var(--jf), var(--jf-mono)), la FORME seulement (aucun contenu changé), captures avant/après à 390 et 1280, clair et sombre, échelle 2, dans `docs/plan-1217/planspiel-design/`.
 
 **Ce que fait la clé** — forme seulement : aucune donnée, aucun texte, aucun geste neuf.
@@ -39,3 +41,10 @@ N'agit que là où le Planspiel est allumé (concept:planspiel_1215 « an » : o
 Banc : `src/modules/planspiel1215/host/__tests__/seit-browser-1218.test.js` ⑦ ⑧ (titre, Zeitleiste, journal fermé et ouvert,
 outils : aucun recouvrement ; 360 / 390 / 768 / 1280 / 1440 / 1920, normal et plein écran). AUS : rien (règles sous
 `[data-pl-design]`).
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — forme seulement : aucune donnée, aucun texte, aucun geste. Verdict PLANSPIEL VERT (320 vues, 0 erreur, moins de défauts qu'AUS). Demande du Chef (« ultra premium »), hors R3.
+**À allumer avec** : rien ; N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:design_premium_1218' where key = 'read_from';` (la feuille déjà posée reste jusqu'au rechargement).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet.

@@ -3,14 +3,24 @@
 //  Monde FICTIF du ch. 09 (_welt09.js : sites A, B, C ; aucune personne réelle ; prix « Testdaten »).
 //  Cas chiffrés : C (nuit 22:00–06:00, R + SI = 16 Std.) ; A et B protégés (32 Std.) se disputent S1 (seul SI admissible).
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import fs, { statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
 import { join, resolve } from "node:path";
 import { machbarkeitAnfrage, anfragePruefen, gewissheit, optionenUndPaare, ANTWORT, FALL, STANDARD, ANFRAGE_TEILE } from "../anfrage.js";
 import * as tor from "../anfrageTor.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { schichtSegment } from "../../kern/index.js";
 import { welt09, NACHT, OPTIONEN, person, Q } from "./_welt09.js";
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const ohneC = () => { const w = welt09(); const C = w.engagements.find((e) => e.engagementId === "C"); w.engagements = w.engagements.filter((e) => e.engagementId !== "C"); return { w, C }; };
 const P = { von: NACHT.von, bis: NACHT.bis };
@@ -171,9 +181,25 @@ describe("clé concept:v2_faisable_1219 (AUS) — app identique à l'octet", () 
     // I145b (décision COORDINATION 2) : la liste fermée de la PORTE ne compte que le code applicatif ; un fichier de TEST
     // (src/**/__tests__/** ou *.test.js / *.test.jsx) peut citer le chemin (table de lecteurs de c2-cles-2bis). anfrage.js reste interdit partout.
     const TEST_DATEI = (rel) => /(^|\/)__tests__\//.test(rel) || /\.test\.jsx?$/.test(rel);
-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); continue; }
-      if (!/\.(jsx?|mjs)$/.test(n) || p.includes("/v2/szenario/")) continue; const s = readFileSync(p, "utf8"); if (/szenario\/anfrage(\.js)?["']/.test(s)) treffer.push(p); if (/szenario\/anfrageTor(\.js)?["']/.test(s) && !TEST_DATEI(p.slice(src.length + 1))) tor.push(p.slice(src.length + 1)); } };
-    lauf(src);
+    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); const rel = `src/${p.slice(src.length + 1)}`; if (/^lohn/i.test(n) || PAIE_NAME.test(rel) || PAIE_NAME.test(`${rel}/`)) continue;   // PAIE : jamais ouvert
+      if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); continue; }
+      if (!/\.(jsx?|mjs)$/.test(n) || p.includes("/v2/szenario/")) continue; const s = fs.readFileSync(p, "utf8"); if (/szenario\/anfrage(\.js)?["']/.test(s)) treffer.push(p); if (/szenario\/anfrageTor(\.js)?["']/.test(s) && !TEST_DATEI(p.slice(src.length + 1))) tor.push(p.slice(src.length + 1)); } };
+    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    let gelesen;
+    try { lauf(src); gelesen = spion.mock.calls.map(([f]) => `src/${String(f).slice(src.length + 1)}`); } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
     expect(treffer).toEqual([]); expect(tor.sort()).toEqual(["modules/v2/ansicht/choix/Choix.jsx", "modules/v2/ansicht/choix/choixWelt.js"]);   // BESOIN choix-tor (option 1, décidée par C1) : la porte, et seulement par l'écran choix (sous sa propre clé AUS)
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    expect(__readdir(__join(__paieWurzel, "src/components")).filter((n) => /lohn/i.test(n)).length).toBeGreaterThan(0);   // de vrais fichiers sont retirés
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

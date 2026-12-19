@@ -7,9 +7,12 @@
 //  écrans cherchent la personne PAR LE NOM :
 //   · la bande et le tiroir Zwilling du MA (raccord7/MaZwilling.jsx, « Nächste Schicht ») ;
 //   · zwillingMa/quellen.js (« Schicht bestätigen » : les listes de la porte de confirmation reprises telles quelles) ;
-//   · « Dein Stand » (maHeute/components/DeinStand.jsx : Schicht, Unterkunft en repli par le nom, Fahrgemeinschaft).
-//  La règle est celle de M8 (maHeute/logic.js `meineSchicht`, clé maheute:homonym_maid_1121) : quand la ligne ET le compte
-//  portent un id, l'id seul décide ; sans id d'un côté, le nom, comme avant. Une ligne sans id n'est jamais retirée.
+//   · « Dein Stand » (maHeute/components/DeinStand.jsx : Schicht, Unterkunft en repli par le nom, Fahrgemeinschaft) ;
+//   · Tank : la liste des Schichten de la demande (kraftstoff/hooks.js#useMeineSchichten, par le nom seul) et le trajet planifié
+//     (kraftstoff/verbrauchSchaetzung.js#planFahrten, id OU nom) — KraftstoffPlanHinweis chiffrait le trajet de l'homonyme.
+//  Règle (décision C1 19.12 05:18Z/05:24Z, AN) : une ligne n'est au compte que si elle porte un id ET que c'est le sien.
+//  Une ligne SANS id n'est jamais lue par le nom : elle est exclue de la vue MA ; un compte sans id ne se voit rien attribuer.
+//  I157c : le périmètre d'I157 (assistant, maHeute/logic, homonymRestMaId, MaPlan) passe par `meineId` / `eigeneEinsaetze`.
 //  AUS : chaque fonction rend son entrée telle quelle (même référence) — l'écran d'avant à l'octet.
 //  Pur, sans lecture ; aucune paie.
 // ============================================================
@@ -23,30 +26,57 @@ export function nurIchAn() {
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 
-/** La ligne est-elle à quelqu'un d'autre ? Seulement quand la ligne ET le compte portent un id, et qu'ils diffèrent. */
-export function fremdeId(zeileId, meId) {
+/** La ligne est-elle au compte ? Seulement quand la ligne ET le compte portent un id, et qu'ils sont égaux. */
+export function meineId(zeileId, meId) {
   const a = txt(zeileId), b = txt(meId);
-  return !!a && !!b && a !== b;
+  return !!a && !!b && a === b;
 }
 
-/** Des Einsätze (nextShifts, listes de confirmation) : sans ceux d'une autre fiche. AUS ou sans id du compte : tels quels. */
-export function eigeneEinsaetze(liste, meId, an = nurIchAn()) {
-  if (!an || !txt(meId) || !Array.isArray(liste)) return liste;
-  const r = liste.filter((e) => !(e && fremdeId(e.maId, meId)));
+/** La ligne n'est-elle PAS au compte ? (sans id d'un côté : pas au compte — jamais le nom) */
+export function fremdeId(zeileId, meId) {
+  return !meineId(zeileId, meId);
+}
+
+/** Un Einsatz qui n'est pas au compte ? (AN seulement ; case ou compte sans id : pas au compte) */
+export function fremderEinsatz(e, meId, an = nurIchAn()) {
+  return !!an && !!e && fremdeId(e.maId, meId);
+}
+
+/** La fiche d'un Einsatz dans une liste de Mitarbeiter : AN et case avec id → l'id seul ; sinon la règle d'avant (id ou nom). */
+export function ficheDesEinsatzes(mitarbeiter, e, an = nurIchAn()) {
+  const liste = Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  if (an && e && txt(e.maId)) return liste.find((x) => x && txt(x.id) === txt(e.maId)) || null;
+  return liste.find((x) => x && ((e.maId && x.id === e.maId) || gleicherName(x.name, e.name))) || null;
+}
+
+/** Des Einsätze (nextShifts, listes de confirmation, Anträge…) : seulement ceux au compte (`maIdVon` lit l'id de la ligne).
+ *  AUS : la liste telle quelle. AN, compte sans id : aucune. Rien n'est retiré → même référence. */
+export function eigeneEinsaetze(liste, meId, an = nurIchAn(), maIdVon = (e) => e && e.maId) {
+  if (!an || !Array.isArray(liste)) return liste;
+  const r = liste.filter((e) => !!e && meineId(maIdVon(e), meId));
   return r.length === liste.length ? liste : r;
 }
 
 /** Les Unterkünfte, sans les Belegungen d'une autre fiche (maUnterkunftAm cherche aussi par le nom). */
 export function eigeneUnterkuenfte(unterkuenfte, meId, an = nurIchAn()) {
-  if (!an || !txt(meId) || !Array.isArray(unterkuenfte)) return unterkuenfte;
-  return unterkuenfte.map((u) => (u && Array.isArray(u.belegungen) && u.belegungen.some((b) => b && fremdeId(b.maId, meId))
-    ? { ...u, belegungen: u.belegungen.filter((b) => !(b && fremdeId(b.maId, meId))) } : u));
+  if (!an || !Array.isArray(unterkuenfte)) return unterkuenfte;
+  return unterkuenfte.map((u) => (u && Array.isArray(u.belegungen) && u.belegungen.some((b) => !b || fremdeId(b.maId, meId))
+    ? { ...u, belegungen: u.belegungen.filter((b) => !!b && meineId(b.maId, meId)) } : u));
 }
 
-/** Les Fahrgemeinschaften où le compte est vraiment (par l'id ; par le nom seulement pour une place sans id). */
+/** Les Fahrgemeinschaften où le compte est vraiment, par l'id seul (une place sans id n'est à personne ; `name` n'est plus lu). */
 export function eigeneFahrgemeinschaften(fgListe, meId, name, an = nurIchAn()) {
-  if (!an || !txt(meId) || !Array.isArray(fgListe)) return fgListe;
-  const ich = (p) => !!p && (txt(p.maId) ? txt(p.maId) === txt(meId) : !!name && gleicherName(p.name, name));
+  if (!an || !Array.isArray(fgListe)) return fgListe;
+  const ich = (p) => !!p && meineId(p.maId, meId);
   const r = fgListe.filter((f) => f && (ich(f.fahrer) || (Array.isArray(f.mitfahrer) && f.mitfahrer.some(ich))));
   return r.length === fgListe.length ? fgListe : r;
+}
+
+/** I157c — `meinFahrzeug` (fuhrpark/logic.js) : AN, seulement le véhicule attribué à l'id du compte (« zugeordnet ») ou repris par
+ *  un protocole qui porte cet id ; un protocole sans id n'est plus reconnu au nom. AUS : le résultat tel quel. */
+export function eigenesFahrzeug(treffer, meId, an = nurIchAn()) {
+  if (!an || !treffer) return treffer;
+  if (!txt(meId)) return null;
+  if (treffer.grund === "zugeordnet") return treffer;
+  return meineId(treffer.protokoll && treffer.protokoll.maId, meId) ? treffer : null;
 }

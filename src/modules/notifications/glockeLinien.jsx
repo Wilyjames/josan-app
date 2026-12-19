@@ -16,7 +16,7 @@
 //  Rien ne change côté données : mêmes gestes, mêmes ancres (data-anker), mêmes appels.
 // ============================================================
 import { tt } from "../../i18n.js";
-import "./glockePanel.css";
+import { stdEinheit } from "../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import "./glockePanel.css";
 
 const svg = (kinder) => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -45,7 +45,7 @@ export function ErinnernGruppe({ a, n, onAktion, grund }) {
       <button className="nc-akt nc-akt-snooze nc-snooze-24" data-anker="glocke.aktion-snooze-24" data-id={n.id} data-wert={24}
         title={tt("Auf morgen verschieben")}
         onClick={(e) => { e.stopPropagation(); onAktion(n, { ...a, stunden: 24 }, { grund }); }}>
-        {tt("24 h")}
+        {tt("24 " + stdEinheit())}
       </button>
     </span>
   );

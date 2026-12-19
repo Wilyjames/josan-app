@@ -32,7 +32,7 @@ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
-import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand } from "./zielEcht.jsx";
+import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx";
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 
@@ -47,7 +47,7 @@ function UebungBand() {
 }
 
 // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
-function ZielVier() { if (kopieGesperrt()) return null;
+function ZielVier() { if (kopieGesperrt() && !zielEchtAn()) return null;   // echte AN : seulement le plan réel (clé ziel_echt AN), jamais l'exercice
   const z = useZielEcht(useMemo(() => zielVergleich(), []));   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet)
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
@@ -365,7 +365,7 @@ function ModiInhalt() {
   const [modus, setModus] = useState("unternehmen");
   const profil = String((verlaufAkteur() || {}).drole || "");
   const m = MODI.find((x) => x.id === modus);
-  const reel = v2ZwillingReelAn();
+  const reel = v2ZwillingReelAn(); const sichtbar = kopieGesperrt() ? MODI.filter((x) => x.id === "unternehmen" || x.id === "karte") : MODI;   // echte AN : seulement les modes réels (F28 reel.js), jamais la copie
   return (
     <section className="v2e" aria-label={tt("Digitaler Zwilling")} data-anker="v2.modi">
       <Stil />
@@ -373,19 +373,19 @@ function ModiInhalt() {
         <NeuMarke />
         <p className="v2e-ueber">{tt("Digitaler Zwilling")}</p>
         <div className="v2e-wahl" role="group" aria-label={tt("Ansicht")}>
-          {MODI.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
+          {sichtbar.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
         </div>
         <p className="v2e-leise">{tt(m.satz)}</p>
         {modus !== "organisation" && !(reel && (modus === "unternehmen" || modus === "karte")) ? <UebungBand /> : null}
       </div>
       {modus === "unternehmen" ? (reel ? <UnternehmenEcht profil={profil} /> : <Unternehmen profil={profil} />) : null}
       {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
-      {modus === "szenarien" ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
+      {modus === "szenarien" && !kopieGesperrt() ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
     </section>
   );
 }
 
 export function V2Modi() {
-  if (!v2ModiAn()) return null; if (kopieGesperrt()) return null;
+  if (!v2ModiAn()) return null; if (kopieGesperrt() && !v2ZwillingReelAn()) return null;
   return <ModiInhalt />;
 }
