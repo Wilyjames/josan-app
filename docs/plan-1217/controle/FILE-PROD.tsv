@@ -206,3 +206,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T15:03Z	c3/ohne-id-null-1219	46ed547357	K-OHNE-ID-NULL	C3	CONTROLE-OK	-	concept:v2_ohne_id_null_1219	base caf66bc093 (9 commits)
 2026-12-19T15:18Z	c3/dossier-audit-3-1219	e6982d4111	K-DOSSIER-AUDIT-5	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base b4a16872f1 (9 commits)
 2026-12-19T15:18Z	c3/dossier-audit-3-prod-1219	aa7ec81ecd	K-DOSSIER-AUDIT-5	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base 8e93ce46ac (8 commits)
+2026-12-19T15:22Z	c3/entlastung-belegt-1219	685b97f513	A3	C3	CONTROLE-OK	-	concept:v2_entlastung_belegt_1219	base b4a16872f1 (1 commits)
