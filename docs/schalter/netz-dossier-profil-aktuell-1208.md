@@ -1,4 +1,4 @@
-# Schalter `netz:dossier_profil_aktuell_1208` — laufende Abläufe bekommen Profil und Teile der aktuellen Vorlage
+# `netz:dossier_profil_aktuell_1208` — Schalter `netz:dossier_profil_aktuell_1208` — laufende Abläufe bekommen Profil und Teile der aktuellen Vorlage
 
 08.12.2026, M3 (Branche `m3/dossier-profil-1208`, Basis `b27562e58a` = Prod). `read_from`, Server **und** Client lesen ihn.
 Standard **AUS** (Schlüssel fehlt). Migration `20261208023000_netz_dossier_profil_aktuell.sql`, Inverse

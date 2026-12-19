@@ -22,11 +22,11 @@ export function zeitText(iso, neu = null) {
 const zahl = (n) => (Number.isInteger(n) && n >= 0 ? n : 0);
 const STATUS = { succeeded: "erfolgreich", failed: "fehlgeschlagen", running: "läuft", starting: "startet" };
 
-export function ueberwachungBild(stand, neu = null) {   // I163d : `neu` = le format TT.MM.JJJJ sous la clé AN ; null = comme avant
+export function ueberwachungBild(stand, neu = null, dazu = null) {   // I163d : `neu` = le format TT.MM.JJJJ sous la clé AN ; null = comme avant ; K-R8 1219 : `dazu` = jobs de server1219.js sous la clé écran AN ; null = registre d'hier
   const gelesen = !!(stand && Array.isArray(stand.quellen));
   const jobsGelesen = !!(stand && Array.isArray(stand.jobs));
   const jobDaten = new Map(jobsGelesen ? stand.jobs.map((j) => [j.name, j]) : []);
-  const server = SERVER_JOBS.map((name) => {
+  const server = (Array.isArray(dazu) && dazu.length ? [...SERVER_JOBS, ...dazu] : SERVER_JOBS).map((name) => {
     const eigen = jobDaten.get(name);
     const durch = !eigen && DURCH[name] ? DURCH[name].job : null;   // enquête cron 18.12 : sans job propre, mené par un autre job
     const j = eigen || (durch ? jobDaten.get(durch) : undefined);
