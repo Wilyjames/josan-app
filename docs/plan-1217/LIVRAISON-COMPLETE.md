@@ -1021,3 +1021,6 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:08 | c2 I130f | reprise/c2-seul-i161b-1219b @ 225282cb9a | remplace i161b ; BESOIN C1 patch I161b/01 |
 | 08:10 | c2 I160h | reprise/c2-besoins-i160h-1219 @ ca3369b28d | BESOIN C1 : patch R01/R08 (fix:v2_doppelt_posten_1219, fix:v2_fahrzeug_arbitrage_1219, AUS) |
 | 08:11 | c2 I163e | reprise/c2-seul-wochen-ordnung-1219c @ 83237f21c9 | remplace d8bbed3ca8 (tête 7b570cd9c8 fusionnée) ; concept:v2_wochen_ordnung_1219 AUS |
+| 08:17 | c2 I160h | reprise/c2-besoins-i160h-1219 @ c230730208 | remplace ca3369b28d ; BESOIN C1 patchs + 3 clés |
+| 08:17 | c2 I160h | reprise/c2-seul-r33-echt-1219b @ b1497a8b1a | REMPLACÉE (par -1219c, en cours) |
+| 08:17 | c2 I158g | reprise/c2-seul-r25-r44-echt-1219 @ 6dc8e48639 | REMPLACÉE (par -1219b, en correction paie) |
