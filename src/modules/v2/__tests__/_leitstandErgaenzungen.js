@@ -16,6 +16,8 @@ export const LEITSTAND_ERGAENZUNGEN = Object.freeze([
   { lot: "QUELLEN-L4", zeile: 350, neu: ' import { bedingungenLibellDazu } from "../../v2/ansicht/bedingungen/BedingungenLibell.jsx";', alt: "" },
   { lot: "SELBST", zeile: 343, neu: "<BeiSicht>", alt: "" },   // VITESSE 3 (perf:start_schlank_1218) : la vue Planspiel montée à la vue
   { lot: "SELBST", zeile: 343, neu: "</BeiSicht>", alt: "" },
+  { lot: "T4", zeile: 343, neu: " lage={lageWoche(daten, faelle, heute)}", alt: "" },   // T4 (QUELLEN, COORD) : la Lage V2 reçoit le RÉSULTAT de la semaine (leitstandPremium/lageWoche.js), plus de chaîne vers la paie
+  { lot: "T4", zeile: 347, neu: ' import { lageWoche } from "../leitstandPremium/lageWoche.js";', alt: "" },
   { lot: "SELBST", zeile: 346, neu: 'import { BeiSicht } from "../../../lib/startSchlank.jsx";   /* VITESSE 3 (perf:start_schlank_1218 ; AUS : les enfants tels quels) */   ', alt: "" },
 ].map(Object.freeze));
 
