@@ -129,6 +129,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_wahrheit06_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Wahrheit der Kennzahlen in der Tafel" },
   { key: "concept:v2_zeit_audit13_1219", phase: "vorbereitung", sieht: PLAN, was: "Zeitschnitt, Quellenstand, Prognosefehler" },
   { key: "concept:v2_zugang_1219", phase: "vorbereitung", sieht: PLAN, was: "Fingerziele 2.75rem auf allen V2-Bildschirmen" },
+  { key: "concept:v2_banc_croise_1219", phase: "vorbereitung", sieht: PLAN, was: "Kreuzprüfung Ziel-Suche (Fahrer, Welten)" },
   { key: "concept:v2_audit_10_4_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst (Audit 10.4)" },
   { key: "concept:v2_audit_zwilling_1218", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 09/10 (Digitaler Zwilling)" },
   { key: "concept:v2_ecran_modi_1218", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling in vier Modi" },
