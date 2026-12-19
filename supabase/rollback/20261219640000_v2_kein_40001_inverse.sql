@@ -59,12 +59,8 @@ begin
 end;
 $$;
 
-CREATE OR REPLACE FUNCTION public.zwilling_selbststaendigkeit_zuruecknehmen(p_stufe integer, p_domaene text, p_version_erwartet integer)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.zwilling_selbststaendigkeit_zuruecknehmen(p_stufe int, p_domaene text, p_version_erwartet int)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_b text := coalesce(nullif(btrim(coalesce(p_domaene, '')), ''), 'global');
   v_ist int;
@@ -82,7 +78,7 @@ begin
   end if;
   return public.zwilling_selbststaendigkeit_setzen(p_stufe, p_domaene, null);
 end;
-$function$;
+$$;
 
 create or replace function public.zwilling_entscheidung_reservieren(p_id text, p_option text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
