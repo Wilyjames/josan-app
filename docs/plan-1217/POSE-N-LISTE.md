@@ -131,3 +131,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 118 | raccord-rouges-base-n2 (zeit V2_HOSTS + app-kopplung base R7) | 17037b8945 | RACCORD | base e19e77461b ; bancs seuls |
 | 119 | c-fermeture-2 (A49 4 groupes, A50, A46 Preis nicht gelesen, A48 préférences nicht gelesen) | 4c66524113 | C | base 712e099b4b ; clé fix:v2_fermeture_1219 |
 | PROD 02:28 | reprise/pose-1219-wenn = cff1236f3d + PLANSPIEL-2 c9992ec3b3 (« Wenn? » 390) | c9992ec3b3 | COORD | build factice rc 0 (0 vrai hôte), staging puis prod, bundle index-BB3Y_N-V.js servi, smoke |
+| 121 | quellen-a61 porte (kern/appTor.js + appFaul, filler supabase.js:581 / FaulerBildschirm:216, SignalMarken guéri, 6 hôtes faul) | ff1328994c | QUELLEN | sur #111 ; cliquet .jsx 50→49 |
+| 122 | terrain-a59 (V2TerrainMa sans bestaetigung, porte depuis MaHeute ; garde kein-bestaetigung-import) | 5e374b0ee9 | TERRAIN | base 712e099b4b |
+| 123 | raccord-a52 T08 (banc largeur bande premium) | c99ec46e67 | RACCORD | harnais seul (annoncé n°120 à B : même lot) |
+| CLÉS 02:31 | fix:zeit_berlin_ma_1218, fix:planungspanel_1218, netz:app_config_wache → AN staging puis prod (C §16.1–16.3, code en prod) | — | COORD | smoke 8/8, logs 20 min sans erreur |
