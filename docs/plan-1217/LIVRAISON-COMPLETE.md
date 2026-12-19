@@ -934,3 +934,10 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-sicht-ma-nur-ich-prod-1219 | cd0879dc71 | LIVRER (candidat hotfix) → P-70 |
 | reprise/c2-seul-datenwahl-repli-1219b | 9e6d4fd638 | LIVRER → P-71 |
 
+### §A-oublis-0655 (PROD=1ec2cda549, essai ad8ba85aea) — 3 branches sans verdict
+| branche | sha | verdict |
+|---|---|---|
+| reprise/planspiel2-hotfix-final-1219 | 0fb6eacd32 | HOTFIX en cours → P-72 : source de la clé fakezahlen absente |
+| reprise/planspiel-keine-fakezahlen-quelle-1219 | 6e190c571a | HOTFIX sur l'ancienne prod → P-72 (à fusionner dans hotfix-final) |
+| reprise/c2-seul-echt-rouges-1219 | cfe1c7ea32 | LIVRER → P-73 (bancs + patchs besoins) |
+
