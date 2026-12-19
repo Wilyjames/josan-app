@@ -1071,3 +1071,6 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:59 | c2 I146f | reprise/c2-seul-rouges-droits-1219 @ 92b939dfd7 | rechte-matrix périmé (porte non affaiblie), rollen-recht corrigé, katalog1217 à régénérer ; BESOIN C1 patch + générateur |
 | 08:59 | c2 I148m | reprise/c2-seul-tafel-a06-1219 @ ef91d0caab | tafel-a06-6 banc périmé (9f027c75d4) |
 | 09:00 | c2 I161g | reprise/c2-seul-i161g-1219c @ f398f31d08 | MZ droits non lus + en-tête (A') ; conflit fichenIndex seul ; BESOIN C1 2 patchs |
+| 09:01 | c2 I167c | reprise/c2-seul-vsk-r45-r58-1219 @ 871f95b0fd | R45 prêt, R58 fgEcht sous concept:v2_fg_echt_1219 ; BESOIN C1 patch anschluss ; zulaessigkeit sans objet |
+| 09:01 | c2 I163g | reprise/c2-seul-vsk-reste-1219 @ af1365ef17 | R59 niveaux 1–5 GETESTET-PRÊT ; 0 VERT-SUR-KOPIE restant |
+| 09:01 | c2 I161g (maj) | reprise/c2-seul-i161g-1219c @ 0f28f93f8d | sans conflit sur la tête |
