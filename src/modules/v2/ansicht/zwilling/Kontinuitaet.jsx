@@ -65,7 +65,7 @@ export function Fachleute({ id, schluessel = [], jetzt = null, gelesen = null, o
   );
 }
 
-const fristText = (iso) => (iso ? tagText(String(iso).slice(0, 10)) : "ohne Frist");
+const fristText = (iso) => { const t = String(iso || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? `${tagText(t)}${t.slice(0, 4)}` : "ohne Frist"; };   // TT.MM.JJJJ
 
 export function BueroUnterschied({ u }) {
   if (!u) return null;

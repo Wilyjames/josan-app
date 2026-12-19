@@ -18,8 +18,8 @@ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { V2_ECRAN_STEUERUNG, V2_ECRAN_SZENARIEN, V2_ECRAN_MODI, V2_ZWILLING_SUITE, V2_ZWILLING_ECHT, V2_AUDIT_ZWILLING } from "../schalter.js";
 import * as JETZT from "../V2Zwilling.jsx";
 import * as JETZT_BUERO from "../BueroEcht.jsx";
-import { V2_KONTINUITAET, FRAGE_PARAM, MODUS_PARAM, bueroUnterschied, bueroObjekte } from "../kontinuitaet.js";
-import { BueroUnterschied, Fachleute } from "../Kontinuitaet.jsx";
+import { V2_KONTINUITAET, FRAGE_PARAM, MODUS_PARAM, FACH, bueroUnterschied, bueroObjekte, zwillingSchluessel } from "../kontinuitaet.js";
+import { BueroUnterschied, Fachleute, EinstellungenSuche } from "../Kontinuitaet.jsx";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const DIR = "src/modules/v2/ansicht/zwilling";
@@ -115,10 +115,13 @@ describe("③ aucune donnée de paie", () => {
       expect(imp, f).not.toMatch(/lohn|abwesenheit|woche|vertretungQuelle/i);
     }
   });
-  it("rendus AN : aucun mot ni montant de paie", () => {
+  it("pièces Kontinuität rendues AN : aucun mot ni montant de paie", () => {
     schalterLeserSetzen(() => ({ ...BASIS, [V2_KONTINUITAET]: "an" }));
     globalThis.window = fenster(ADR);
-    expect(alle(JETZT, JETZT_BUERO)).not.toMatch(PAIE);
+    const teile = [r(h(EinstellungenSuche, { tabs: TABS, fragen: [{ id: "plaene", titel: "Pläne" }] })),
+      ...Object.keys(FACH).map((id) => r(h(Fachleute, { id, schluessel: zwillingSchluessel(), jetzt: new Date("2026-12-19T09:00:00Z") })))];
+    expect(teile.join("").length).toBeGreaterThan(500);
+    for (const t of teile) expect(t).not.toMatch(PAIE);
   });
 });
 
