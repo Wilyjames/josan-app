@@ -150,3 +150,33 @@ périmètre par noms du §1 (19 211 → 19 209, 0 nom `Lohn…` restant).
    moteurs-1216-tete). C'est à signaler au propriétaire, pas à corriger côté c2.
 4. Copies c2 de PAIE_NAME **sans** concordance et déjà doublées de `/lohn/i` (rien à faire) : echt-r25-rechnungen,
    prognose-echt, allumage-21, moteurs-1216-prod/-tete, pilot-kopie-wort, echt-r33-i160d.
+
+## 6. Rappel PAIE 09:05Z : rejeu sous `paie-garde.wache.mjs` (6389f71fe3)
+
+Le §4 a été rejoué sous l'**espion fs** seul (08:58Z → 09:07Z). Le rappel COORD de 09:05Z (reçu après) exige le surveillant pour
+tout banc qui parcourt src/ ou qui utilise `c2-sans-kopie-1219/schluessel.js`.
+
+Ce que l'espion garantissait déjà :
+- echt-r25 et prognose-echt n'importent de `schluessel.js` que la constante `LOHN`. Ils n'appellent pas `c2Schluessel`.
+- Leur parcours de graphe tourne dans un `it()`, donc dans la pile du banc : l'espion aurait levé sur un `Lohn…`, et il n'a
+  pas levé.
+
+Rejeu complet sous wache (01+02 appliqués, 345b7076f0), en UTC puis en Europe/Berlin, même résultat dans les deux fuseaux.
+`date -u` : 09:10:41Z → 09:12:45Z.
+
+- **Prouvés sous wache** (verts, « [wache] … 0 paie ») :
+  - ziele-pglite 16/16, ohne-kopie-hotfix7-1219 23/23, fahrer-echt-r09 9/9, prognose-host-1219 20/20 ;
+  - schalter-reinheit 8/8, gedaechtnis/reinheit 3/3, audit54 19/19, pilot-1218 17/17 ;
+  - recette 24/24, faisable-1219 19/19, d2-alt-zuordnung 6/6 ;
+  - `d2-alt-spuren.mjs --check` = 0 sous wache.
+- **Prouvés sous wache, avec leur rouge hors paie** :
+  - ergebnis-1218 5/6 : le test A8, « aucun fichier de paie ouvert », est **vert sous wache** ; le rouge restant est la liste
+    épinglée périmée du §4 ;
+  - rollen-recht-1219 37/38 : le même rouge hors paie qu'à la base.
+- **NON PROUVÉ sous wache** : les 12 bancs suivants lèvent tous `lecture refusée (lohnKontoProfile.js)` à `src/lib/roles.js:1:39`.
+  C'est le chargement TRANSITIF de l'app, avant tout test, jamais leur propre parcours. Pour eux, seule la preuve espion du §4
+  existe ; je ne les ai pas relancés hors surveillant.
+  - echt-r25-rechnungen, pilot-kopie-wort, prognose-echt, allumage-21, moteurs-1216-prod, moteurs-1216-tete ;
+  - vertretung-porte, lot6-konvergenz, zielvier-echt, rallumage-echt-r02, echt-r33-i160d, **sicht-1218**.
+
+  En particulier, « sicht-1218 passe au vert » (§4) est prouvé sous espion, **pas sous wache**.
