@@ -119,7 +119,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_population_1219", phase: "vorbereitung", sieht: MOTOR, was: "Aktivierung je Population (Hauptschlüssel ; Population = Bildschirm)" },
   { key: "concept:v2_neuberechnen_1219", phase: "referenz", sieht: MOTOR, was: "Neu rechnen und Freigabe neu prüfen (16.8)" },   // C2-DEFAUTS-ESSAI-N : kein eigener Bildschirm → Referenz
   { key: "concept:v2_audit54_1219", phase: "vorbereitung", sieht: MOTOR, was: "Korrekturen Audit 00–11: ein Wortschatz (Motor)" },   // I107 ④ (compte 2)
-  { key: "concept:v2_perf_1219", phase: "vorbereitung", sieht: MOTOR, was: "Personal schneller rechnen (16.4)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
+  { key: "concept:v2_perf_1219", phase: "referenz", sieht: MOTOR, was: "Personal schneller rechnen (16.4)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
   { key: "concept:v2_zwei_tabs_c2_1219", phase: "referenz", sieht: MOTOR, was: "Schutz: zwei Tabs überschreiben sich nicht still (kein Bildschirm)" },   // QUELLEN #220 final : fiche 953e4d347d (aucune vue, une garde) — à confirmer compte 2
   { key: "concept:v2_buero_listen_1219", phase: "vorbereitung", sieht: MOTOR, was: "Vier Büro-Listen im Lage-Ergebnis (kein Bildschirm)" },   // I107 ④ (compte 1, A52 : à confirmer, besoins)
   { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
@@ -134,7 +134,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
   { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
   { key: "concept:v2_ecran_steuerung_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
-  { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
+  { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   { key: "concept:v2_fristen_fragil_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen und Fragilität (8.3, 8.4)" },   // QUELLEN #220 final : fiche 45c5595f86 (écran sous Krise, comme bestaetigung_verantwortlich) — à confirmer compte 2
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
