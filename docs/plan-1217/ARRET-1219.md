@@ -1,0 +1,1 @@
+V2-SELBST | reprise/selbst-erfunden-c1-1219 @2fd0c8db7e | PRÊT | reste : revue du delta R2 de V2 (non commencée, V2 n'avait pas encore livré de sha corrigé) ; autres PRÊT du jour : selbst-empfehlung-1219@9c87a97b49, hotfix-prod-selbst-1219@9d0a695fed (en prod) | verts : erfunden-experte-1219 3/3, lage-voll-c1-1219 8/8, lage-voll-datum-1219 6/6, UTC+Berlin
