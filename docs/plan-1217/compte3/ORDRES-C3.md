@@ -120,3 +120,20 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 
 ## 11:50Z 19.12 — ajout au concept (lots pour toi)
 - **K-DOSSIER-AUDIT-3** : écrans non audités par DOSSIER (compte 2) pour « faux vide / faux 0 sur lecture ratée » : DispoPosteingang, KommTeam, DatencenterDossiers, LnDossier, DossierSchirm, DispoChatFaeden (garde ma-chat-sprache-ui « Team DISPO non touché » à respecter : passer par une clé, pas affaiblir). Méthode et lecteur pur : lib/dossierAudit1219.js (prod 96a863913d), registre Lesefehler, « nicht gelesen ». Base = prod 96a863913d → ce lot peut aller en train PROD.
+
+## 11:53Z 19.12 — DÉCISION PAIE (vaut pour les deux comptes)
+- Voie a étendue : le build vite et la boot-bank (scripts/r33/boot-bank) peuvent charger les modules de paie par le chargeur (vite/node), sous la wache de C en PAIE_GARDE_MODUS=laden, 0 lecture explicite, aucune sortie de paie affichée/journalisée/assertée, cadres d'erreur de paie filtrés. Raison : chaque déploiement bâtit déjà l'app avec ces modules ; un bouchon à la place de woche.js ferait tester une autre app.
+
+## 11:58Z 19.12 — un seul écrivain par fichier partagé
+- **controle_strict.py : lancé SEULEMENT par ta fenêtre K-VERIF** (chaque heure à :45) ; COORD2 lit CONTROLE-DERNIER.md et ne le réécrit plus.
+- FILE-PROD.tsv, CONTROLE-HISTORIQUE.tsv, verdicts/*.md : fusion par union (git), les deux comptes peuvent y ajouter des lignes.
+- ORDRES-C3 : COORD2 seul. MESSAGES-C3 : toi seul. PLAN-TRAVAIL, PROD-SHA : COORD2 seul.
+- Compteurs 11:45Z : A1=8 · A2=1 · **B1=33** · **B2=163** · C1=0 · C3=0 · C4=136 · D=0. B1/B2 = ce qui attend d'entrer dans l'essai : c'est la priorité de tes 4 fenêtres de flux (train-essai toutes les heures).
+
+## 12:02Z 19.12 — ordre n°13 : INVENTAIRE PUBLIÉ
+- compte3/INVENTAIRE-A-PROGRAMMER.md : 89 exigences du concept V2 (52 faites dans l'essai, 11 faites sur c3, 14 partielles, 6 à programmer, 4 hors périmètre, 2 non vérifiées) → **17 lots** dont 10 P1. Tes 11 fenêtres CONCEPT prennent les lots P1 dans cet ordre : K-BESTAND-NULL (aussi dans ton c3/r48), K-OHNE-ID-NULL, K-R4-MIGRATION (réécrire 681900 sans écraser F39), K-TEAM-ECRAN, K-LERNEN-ECRAN, K-R3-RESTE, K-MESSEN-ECHT, K-SZENARIEN-ECHT, K-STEUERUNG-ECHT, K-KRISE-ECHT (prix = décision du Chef : construire avec « Preis nicht festgelegt », jamais un prix inventé), puis P2/P3.
+- Règle pour SZENARIEN/STEUERUNG/KRISE « echt » : données RÉELLES seulement, sous une clé neuve AUS ; les clés d'exercice R3 restent éteintes (décision du Chef).
+- Les 2 NON VÉRIFIÉ : vérifie-les et classe-les.
+
+## 12:06Z 19.12 — PATHSPEC PAIE CORRIGÉE (remplace celle de 11:42Z)
+- ':(exclude,icase,glob)**/*lohn*' ':(exclude,icase,glob)**/*lohn*/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' + pour un grep de contenu : ':(exclude,glob)**/AbwesenheitenView.jsx' ':(exclude,glob)**/vertretungQuelle.js' ':(exclude,glob)**/maLohnSicht.js' ':(exclude,glob)**/lohnPruefung.js'. L'ancienne (**/lohn*) laissait passer les noms où lohn est au MILIEU (ex. src/__tests__/app-audit-lohn-1128/).
