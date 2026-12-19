@@ -19,7 +19,11 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 // ?pult=1 (PUPITRE 1217) : clé planspiel:pupitre_1217 AN aussi — Steuerpult sous la ville, ville sans les anciens Abläufe (app.ohneAlt)
 // ?live=1 (JUMEAU LIVE 1218 · E2) : clé planspiel:jumeau_live_1218 AN aussi — le pouls et son bandeau
-const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}) } : {};
+// ?prod=1 (HOTFIX 19.12.) : les clés du Planspiel et du Leitstand AN dans la carte de prod (read_from relevé par COORD le 19.12. 00:50Z,
+//   scripts/visuel-v2-1219/ist-prod-1219-0050.json de l'essai) : concept:planspiel_1215, planspiel:autopilot_netz_1217,
+//   planspiel:soll_gesten_1217, zwilling:q6_konzept_1213
+const PROD_KARTE = { "planspiel:autopilot_netz_1217": "an", "planspiel:soll_gesten_1217": "an", "zwilling:q6_konzept_1213": "an" };
+const karte = q.get("an") === "1" ? { "concept:planspiel_1215": "an", ...(q.get("prod") === "1" ? PROD_KARTE : {}), ...(q.get("pult") === "1" ? { "planspiel:pupitre_1217": "an" } : {}), ...(q.get("live") === "1" ? { "planspiel:jumeau_live_1218": "an" } : {}), ...(q.get("bau") === "1" ? { "planspiel:baustellen_1218": "an" } : {}), ...(q.get("design") === "1" ? { "planspiel:design_premium_1218": "an" } : {}), ...(q.get("innen") === "1" ? INNEN_KARTE : {}) } : {};
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 const Gestern = () => <section className="tb-modul tb-mz" data-anker="mein-zwilling"><h2>Mein digitaler Zwilling</h2><p className="tb-hinweis">Was heute über deine Funktionen bei dir liegt.</p></section>;
@@ -44,7 +48,16 @@ const woche = (k) => { const kw = `W${k + 3}`, b = [];
 const LEITSTAND = BAU ? { weeks: [-2, -1, 0, 1].map(woche), projekte: LEITUNG ? [{ id: "p1", titel: "Projekt Nord (erfunden)", baustellen: ["Nordring 12 (erfunden)", "Südtor (erfunden)"] }] : [], lvMeldungen: LEITUNG ? [] : null } : null;
 if (BAU) sSet("app:stammdaten", { baustellenAdr: { "Nordring 12 (erfunden)": "Musterweg 1, 12345 Musterstadt (erfunden)", "Altstadt (erfunden)": "Beispielplatz 2 (erfunden)" }, lohnsaetze: { 150: 99.99 },
   ...(q.get("innen") === "1" ? { mitarbeiter: PERS.map((name, i) => ({ id: `m${i + 1}`, name, stundenlohn: 99.99, adresse: "Geheimweg 9 (erfunden)" })) } : {}) });
-const laden = async () => ({
+// ?fakezahlen=1 (HOTFIX 19.12.) : la carte lue par le Planspiel (quellen.karte, comme quellenLesen en prod) porte
+// fix:planspiel_keine_fakezahlen_1219 AN ; ?fakezahlen=0 : la même carte, clé absente (AUS)
+const FAKE = q.get("fakezahlen"), FAKE_KARTE = FAKE ? { karte: { ...karte, ...(FAKE === "1" ? { "fix:planspiel_keine_fakezahlen_1219": "an" } : {}) } } : {};
+// (fenêtre de chargement, 07:27Z) la clé est AUSSI dans la carte globale, comme en prod où quellen.karte EST cette carte
+// (quellenLesen : karte = readFromKarte) : l'hôte la lit avant les lectures. ?langsam=<ms> : les lectures arrivent <ms> plus tard
+// (une lecture Supabase lente) — la ville est déjà peinte et cliquable pendant ce temps.
+if (FAKE === "1") karte["fix:planspiel_keine_fakezahlen_1219"] = "an";
+const LANGSAM = Math.max(0, Number(q.get("langsam")) || 0);   // ?kaputt=1 : la lecture échoue (appDatenLaden : quellen = null)
+const laden = async () => (LANGSAM ? await new Promise((ok) => setTimeout(ok, LANGSAM)) : null, q.get("kaputt") === "1" ? (() => { throw new Error("Lesen gescheitert (Szene)"); })() : null, {
+  ...FAKE_KARTE,
   ...(BAU ? { leitstand: LEITSTAND } : {}),
   soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },
   regler: { fristen: [], matrix: [], darf_regeln: LEITUNG },

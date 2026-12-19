@@ -96,13 +96,23 @@ window.PlanspielAdapter = (() => {
     lohn: "Lohnbuchhaltung", projektmanager: "Projektmanager", statistiker: "Statistiker", fuhrpark: "Fuhrpark", fahrgemeinschaft: "Fahrgemeinschaft",
     unterkunft: "Unterkunft", material: "Materialwirtschaft", kraftstoff: "Kraftstoff", teamleiter: "Teamleiter", mitarbeiter: "Mitarbeiter", sakra: "Sakra vor Ort", cockpit: "Cockpit" };
   const korrigiert = (n) => ["in Basis", "in Prod"].includes(KORREKTUR[n]);
+  // HOTFIX 19.12. (COORD 05:59Z, le Chef : « rien d'inventé ») · clé fix:planspiel_keine_fakezahlen_1219. Dans l'app, clé AN
+  // (PL_APP.lesen.ohneFakezahlen, posé par host/leser.js), l'adaptateur ne rend AUCUN nombre du monde d'exercice (daten.json,
+  // zahlen-register.json) : welt, goldwert, gewicht et zaehler rendent null ; la chaîne garde ses 7 gares (nr, key, label, profil,
+  // modul : le dessin) sans heures, pertes, goulot, horodatage ni chantiers inventés ; les conditions gardent leurs mots, sans
+  // « offen ». Clé AUS ou hors app : les fichiers tels quels — la ville d'hier, à l'octet.
+  const OHNE = () => { const A = window.PL_APP; return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // PL_APP.ohneFakezahlen : posée AVANT les lectures (fenêtre de chargement)
+  let KETTE_OHNE = null, BED_OHNE = null;
+  const ketteOhne = () => KETTE_OHNE || (KETTE_OHNE = { luecke: null, engpass: null, projekte: [],
+    glieder: D.kette.glieder.map((g) => ({ nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul, gemessen: false, stunden: null, wirksam: null, verlust: null, geschaetzt: false, stand: null, quelle: null, jeProjekt: [] })) });
+  const bedOhne = () => BED_OHNE || (BED_OHNE = D.bedingungen.map((b) => ({ ...b, offen: null, stunden: null, stundenText: "nicht gemessen" })));
 
   return {
     laden,
-    welt: () => D.welt,
+    welt: () => (OHNE() ? null : D.welt),
     stadt: () => ST,
     // Registre des chiffres (reprise/z-1215, docs/zahlen/REGISTER-1215.json) : valeur d'or si « richtig », sinon « wird korrigiert (Korrektur n) ».
-    goldwert: (rid) => { const z = ZR && ZR.zeilen.find((x) => x.id === rid); if (!z) return null; const n = (z.wartet_auf && z.wartet_auf.korrektur) || (z.korrekturen || [])[0];
+    goldwert: (rid) => { if (OHNE()) return null; const z = ZR && ZR.zeilen.find((x) => x.id === rid); if (!z) return null; const n = (z.wartet_auf && z.wartet_auf.korrektur) || (z.korrekturen || [])[0];
       return { id: z.id, schirm: z.schirm, komponente: z.komponente, motor: z.motor, periode: z.periode, welt: z.welt, richtig: z.stand === "richtig", ziel: z.gold.anzeige, korr: n, anzeige: z.stand === "richtig" ? z.gold.anzeige : `wird korrigiert (Korrektur ${n})` }; },
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
@@ -116,7 +126,7 @@ window.PlanspielAdapter = (() => {
     // Poids d'un profil (kette.js#profilSollAusGesamt : soll_h, ist_h, verlust_h, gewicht…) : lu dans daten.json « gewichte »
     // quand zahlen.mjs l'écrit ; sinon null (= « nicht gelesen »). L'adaptateur ne le calcule pas.
     // Le moteur est lu (zahlen.mjs), mais aucune valeur d'or dans le registre Z : on n'affiche jamais le chiffre, seulement « nicht gelesen ».
-    gewicht: (pid) => { const w = D && D.gewichte && D.gewichte.werte && D.gewichte.werte[pid]; return w ? { ...w, gold: !!D.gewichte._gold, anzeige: D.gewichte._gold ? null : "nicht gelesen" } : null; },
+    gewicht: (pid) => { if (OHNE()) return null; const w = D && D.gewichte && D.gewichte.werte && D.gewichte.werte[pid]; return w ? { ...w, gold: !!D.gewichte._gold, anzeige: D.gewichte._gold ? null : "nicht gelesen" } : null; },
     // « Kein Zugriff » (§F) — règle simple, lue dans le champ « rollen » du registre (demain : les droits réels de l'app) :
     //  1. pas de rollen, ou « nach den Rechten der App » → ouvert (la maquette ne sait pas mieux) ;
     //  2. Geschäftsführung et Administrator ouvrent tout (sauf la paie, toujours sans lien, réglée avant) ;
@@ -135,12 +145,12 @@ window.PlanspielAdapter = (() => {
     registerListe: () => ohneAlt(Object.entries(R.elemente), ([k]) => (/^(abl|kette)\./.test(k) ? k : "")),
 
     // Plan A — die Kette (stundenKette.js#ketteSumme, déjà calculée par zahlen.mjs)
-    kette: () => D.kette,
-    glied: (nr) => D.kette.glieder.find((g) => g.nr === nr),
-    bedingungen: () => D.bedingungen,
+    kette: () => (OHNE() ? ketteOhne() : D.kette),
+    glied: (nr) => (OHNE() ? ketteOhne() : D.kette).glieder.find((g) => g.nr === nr),
+    bedingungen: () => (OHNE() ? bedOhne() : D.bedingungen),
 
     // Listen (extraire.mjs)
-    zaehler: () => L().zaehler,
+    zaehler: () => (OHNE() ? null : L().zaehler),
     profile: () => L().profile,
     funktionen: () => L().funktionen,
     ablaeufe: () => ohneAlt(L().ablaeufe, (a) => a && a.id),
@@ -15131,6 +15141,11 @@ window.PL_KORREKTUR = (() => {
     ZUVOR = jetzt; return F;
   };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
+  // HOTFIX 19.12. (clé fix:planspiel_keine_fakezahlen_1219, posée par l'hôte dans PL_APP.lesen.ohneFakezahlen) : dans l'app, le
+  // nombre « offen » d'une Bedingung n'est JAMAIS celui du monde factice (daten.json) : seulement le compte LU par le miroir
+  // A5 (PL.appBruecke, s'il existe), sinon null — aucun nombre (« liefert », « misst », « nicht gemessen »). AUS : b.offen d'hier.
+  PL.ohneFakezahlen = () => { const A = APP(); return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // A.ohneFakezahlen : posée par l'hôte AVANT les lectures
+  PL.bedOffen = (b) => { if (!PL.ohneFakezahlen()) return b.offen; const r = PL.appBruecke ? PL.appBruecke(`bed.${b.key}`) : null; return r && Number.isInteger(r.offen) ? r.offen : null; };
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();
 
@@ -15253,7 +15268,18 @@ window.PL_KORREKTUR = (() => {
     return z;
   }
   const QUELLE_WORT = { leitung: "von dir eingestellt", vertrag: "aus dem Vertrag", fristen: "aus den Fristen", gesamt: "aus dem Gesamt-Ziel abgeleitet", historie: "aus den letzten Wochen", start: "Startwert des Konzepts" };
+  // HOTFIX 19.12. (clé fix:planspiel_keine_fakezahlen_1219 AN, COORD 05:59Z) : la chaîne = celle que l'app a lue (PL.appKette, le
+  // Regelkreis du Leitstand) ; une gare non lue reste « nicht gelesen » (null), jamais une heure de l'Übungswelt ; ni goulot, ni
+  // lücke, ni budget inventés. Le Soll de la Leitung (réglage lu) reste.
+  const ohneFake = () => !!(PL.ohneFakezahlen && PL.ohneFakezahlen());
+  function ketteGelesen() {
+    const ak = PL.appKette ? PL.appKette() : null, a = A.kette();
+    return { echt: false, gelesen: !!ak, luecke: null, engpass: ak && Number.isFinite(ak.engpass) ? ak.engpass : null, engpassZiel: null, unterZiel: null, basis: null, budget: null,
+      glieder: a.glieder.map((g) => { const x = ak && ak.glieder ? ak.glieder[g.nr - 1] : null, m = !!(x && x.gemessen && typeof x.ist === "number"), s = eins(`soll.glied.${g.nr}`), v = s ? wert(s, s.k) : null;
+        return { nr: g.nr, label: g.label, gemessen: m, ist: m ? x.ist : null, verlust: m && typeof x.verlust === "number" ? x.verlust : null, zielAnteil: typeof v === "number" ? v / 100 : null, zielStd: null, quelle: m ? "Leitstand" : null, gedeckelt: null, unterZiel: null }; }) };
+  }
   function kette(probe) {
+    if (ohneFake()) return ketteGelesen();
     const a = A.kette();
     if (!E || !WELT) { return { echt: false, luecke: a.luecke, engpass: a.engpass, engpassZiel: null, unterZiel: null, glieder: a.glieder.map((g) => { const s = eins(`soll.glied.${g.nr}`), v = s ? wert(s, s.k) : null; return { nr: g.nr, label: g.label, gemessen: g.gemessen, ist: g.stunden, zielAnteil: typeof v === "number" ? v / 100 : null, zielStd: null, quelle: null, unterZiel: null }; }) }; }
     const k = E.kette.summe(WELT), soll = E.kette.sollJeGliederVoll(sollZeilen(probe), {}), basis = k.glieder[0].gemessen ? k.glieder[0].wirksam : null, lu = E.kette.sollLuecken(k, soll), eng = E.kette.engpassNachSoll(k, soll);
@@ -15261,9 +15287,9 @@ window.PL_KORREKTUR = (() => {
       glieder: k.glieder.map((g) => { const s = soll[g.nr]; return { nr: g.nr, label: g.label, gemessen: g.gemessen, ist: g.stunden, verlust: g.verlust, zielAnteil: g.nr === 1 ? 1 : s ? s.wert : null, zielStd: g.nr === 1 ? basis : s ? E.kette.sollJeGlied(basis, s.wert) : null,
         quelle: g.nr === 1 ? "aus dem Vertrag" : s ? QUELLE_WORT[s.quelle] || s.label : null, gedeckelt: s ? s.gedeckelt || null : null, unterZiel: lu[g.nr] != null ? lu[g.nr] : g.gemessen && g.nr > 1 ? 0 : null }; }) };
   }
-  let KETTE = null; const ketteJetzt = () => KETTE || (KETTE = kette());
+  let KETTE = null; const ketteJetzt = () => (ohneFake() ? ketteGelesen() : KETTE || (KETTE = kette()));   // HOTFIX 19.12. : clé AN, toujours la dernière lecture de l'app
   // le poids de chaque profil dans l'écart (fonction de l'app : profilSollAusGesamt)
-  function gewichte() { if (!E || !WELT) return null; try { const k = E.kette.summe(WELT); return E.kette.profilGewichte(k, E.kette.sollJeGliederVoll(sollZeilen(), {}), []); } catch (e) { return null; } }
+  function gewichte() { if (ohneFake() || !E || !WELT) return null; try { const k = E.kette.summe(WELT); return E.kette.profilGewichte(k, E.kette.sollJeGliederVoll(sollZeilen(), {}), []); } catch (e) { return null; } }
   // le câblage : ce que le réseau reconnaît (183 liens) et ce qu'il ferait pour un fait — n'écrit rien
   const draht = () => { if (!E) return null; if (!DRAHT) { try { DRAHT = E.netz.verdrahten({ stichtag: "2026-12-14" }); } catch (e) { console.error(e); DRAHT = null; } } return DRAHT; };
   const netz = () => { if (!E) return null; if (!NETZ) { try { NETZ = E.netz.bauen({ stichtag: "2026-12-14" }); } catch (e) { console.error(e); NETZ = null; } } return NETZ; };
@@ -15298,7 +15324,7 @@ window.PL_KORREKTUR = (() => {
   const autopilotAn = (dom) => { const d = domStand(dom || "netz"); return d.an === true; };
   // la boucle de réglage de l'app (regelschleife.schritt / starten) : le levier proposé pour la halte où ça coince — rien n'est écrit
   function schleife(gestartet) {
-    if (!E || !WELT) return null;
+    if (ohneFake() || !E || !WELT) return null;   // HOTFIX 19.12. : clé AN, la boucle ne tourne pas sur l'Übungswelt
     try { const k = E.kette.summe(WELT), soll = E.kette.sollJeGliederVoll(sollZeilen(), {}); let z = E.regelschleife.schritt(null, { kette: E.kette.mitSollEngpass(k, soll), aus: [], jetzt: "2026-12-14T06:00:00.000Z" });
       if (gestartet && z && z.stand === "vorschlag") z = E.regelschleife.starten(z, "2026-12-14T06:10:00.000Z");
       return z ? Object.assign({ messAbstandStd: E.regelschleife.MESS_ABSTAND_MS / 3600000 }, z) : null; } catch (e) { return null; }
@@ -15579,7 +15605,7 @@ window.PL_KORREKTUR = (() => {
     // la Geschäftsführung donne le Ziel au Regler
     { const c = o("prof.chefin"), z = o("zw.tuerme"); ln("prof.chefin", "zw.tuerme", "ln-ziel", `<path d="${bogen({ x: c.x, y: c.y - c.hh }, { x: z.x - 30, y: z.y - 120 }, 90)}" fill="none" stroke="#F4F8FB" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="1 6" stroke-linecap="round"/>`); }
     // une Störung frappe de l'extérieur ; l'avertissement monte à la Vorausschau
-    { const ak = appK(), s = o("rk.stoerung"), e = o(`g${ak ? ak.engpass || 1 : A.kette().engpass || 3}`), v = o("org.voraus"); ln("rk.stoerung", e.id, "ln-stoer", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: e.x, y: e.y - 14 }, 70)}" fill="none" stroke="${BLAU}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 6"/>`); ln("rk.stoerung", "org.voraus", "ln-stoer l-b", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: v.x, y: v.y - v.hh }, 240)}" fill="none" stroke="${BLAU}" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
+    { const ak = appK(), s = o("rk.stoerung"), e = PL.ohneFakezahlen && PL.ohneFakezahlen() && !(ak && ak.engpass) ? null : o(`g${ak ? ak.engpass || 1 : A.kette().engpass || 3}`), v = o("org.voraus"); if (e) ln("rk.stoerung", e.id, "ln-stoer", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: e.x, y: e.y - 14 }, 70)}" fill="none" stroke="${BLAU}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 6"/>`); ln("rk.stoerung", "org.voraus", "ln-stoer l-b", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: v.x, y: v.y - v.hh }, 240)}" fill="none" stroke="${BLAU}" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
     // les noms des lieux écrits sur le sol
     const boden = (s, g, grad, cls) => { const [x, y] = P(g); T.push(`<text class="t-boden ${cls || ""}" font-size="17" transform="translate(${f1(x)} ${f1(y)}) rotate(${grad})">${PL.esc(s)}</text>`); };
     boden("DER WEG DER STUNDE", [4.2, 43.75], 26.57); boden("8 BEDINGUNGEN", [21.95, 47.9], -26.57); boden("8 BEDINGUNGEN", [43.3, 21.95], 26.57); boden("DRAUSSEN: MITARBEITER UND BAUSTELLEN", [23.95, 41.6], -26.57, "l-b"); T.push(`<text class="t-boden" font-size="17" text-anchor="middle" x="${W / 2}" y="${H - 26}">DAS FUNDAMENT · WORAUF ALLES LÄUFT</text>`);
@@ -15691,7 +15717,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const o = ORT[id], i = PL.info(id) || { name: id }, fern = LOD === "0", weit = LOD !== "a" && !fern, zwN = ZWANG.has(id), zw = gewaehlt === id || PZEILE.has(id), Z = []; let marke = { b: "person" }, name = i.name, farbe = o.farbe;
     if (o.art === "bahnhof") { const n = o.n, k = PROBE || (PL.kette ? PL.kette() : null), G = k ? k.glieder[n - 1] : null, g = A.glied(n); marke = { t: String(n) }; name = g.label; farbe = o.zf;
       Z.push([g.gemessen ? `${PL.std(g.stunden)}${o.eng ? " · hier hakt es" : ""}` : "nicht gemessen", o.eng ? "z-rot" : g.gemessen ? "z-wert" : "z-leer"]);
-      if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
+      if (o.eng) { const gw = A.goldwert ? A.goldwert("Z-MON-04") : null; Z.push([`fehlt noch: ${gw ? gw.ziel : A.kette().luecke == null ? "nicht gelesen" : `${PL.zahl(A.kette().luecke)} Std.`}`, "z-rot"]); }
       if ((weit || PROBE || zw) && G && G.zielAnteil != null) Z.push([`Ziel ${PL.zahl(Math.round(G.zielAnteil * 1000) / 10)} %${G.zielStd != null ? ` · ${PL.std(G.zielStd)}` : ""}${PROBE && G.gemessen && G.unterZiel != null ? (G.unterZiel > 0 ? ` · ${PL.zahl(G.unterZiel)} Std. darunter` : " · im Ziel") : ""}`, PROBE ? "z-probe" : "z-leise"]);
       if (n === 6 && weit) Z.push(["Lohn bleibt außen", "z-leer"]); }
     else if (o.art === "profil") { if (o.lohn) { marke = { b: "schloss" }; Z.push(["bleibt außen · ohne Link", "z-leer"]); } else if ((weit || zw) && i.kurz) Z.push([i.kurz, "z-leise"]); }
@@ -16083,13 +16109,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   // la boucle sur l'objet : Ziel · Gemessen · Abstand · Wer handelt (les mêmes quatre mots partout)
   function kreisBlock(n) {
-    const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => PL.pname(A.glied(nr).profil);
+    const k = M.ketteJetzt(), eng = k.engpass, hal = (nr) => { const g = nr == null ? null : A.glied(nr); return g ? PL.pname(g.profil) : "nicht gelesen"; };   // HOTFIX 19.12. : goulot non lu → « nicht gelesen »
     if (n == null) { const e = k.glieder[eng - 1], gw = A.goldwert ? A.goldwert("Z-MON-04") : null;
-      return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : `${PL.zahl(k.luecke)} Std.`)}</b><em>hier hakt es: Bahnhof ${eng}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
+      return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(A.stadt().konzept.sollSatz ? "Jede beauftragte Stunde kommt an" : "")}</b><em>${e && e.zielAnteil != null ? `${PL.zahl(Math.round(e.zielAnteil * 1000) / 10)} % bei „${esc(e.label)}“` : ""}</em></div><div><span>Gemessen</span><b>${esc(PL.std(k.glieder[0].ist))} beauftragt</b><em>${esc(PL.std(e ? e.ist : null))} bei „${esc(e ? e.label : "")}“</em></div><div><span>Abstand</span><b class="hakt">${esc(gw ? gw.ziel : k.luecke == null ? "nicht gelesen" : `${PL.zahl(k.luecke)} Std.`)}</b><em>${eng == null ? "Engpass: nicht gelesen" : `hier hakt es: Bahnhof ${eng}`}</em></div><div><span>Wer handelt</span><b>${esc(hal(eng))}</b><em>der Zwilling schlägt vor</em></div></div>`; }
     const g = k.glieder[n - 1], a = A.glied(n);
     const ziel = g.zielAnteil != null ? `${PL.zahl(Math.round(g.zielAnteil * 1000) / 10)} %` : "nicht gelesen", zielStd = g.zielStd != null ? PL.std(g.zielStd) : k.echt ? "" : "wird in der App gerechnet";
     const abst = !g.gemessen ? ["nicht gemessen", ""] : g.unterZiel == null ? ["nicht gelesen", ""] : g.unterZiel > 0 ? [`${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, "hakt"] : ["im Ziel", "gut"];
-    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? `Stand ${A.welt().stand}` : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;
+    return `<div class="pl-kreis"><div><span>Ziel</span><b>${esc(ziel)}</b><em>${esc([zielStd, g.quelle].filter(Boolean).join(" · "))}</em></div><div><span>Gemessen</span><b class="${g.gemessen ? "" : "grau"}">${esc(g.gemessen ? PL.std(g.ist) : "nicht gemessen")}</b><em>${esc(g.gemessen ? (A.welt() ? `Stand ${A.welt().stand}` : "aus dem Leitstand gelesen") : "keine falsche 0")}</em></div><div><span>Abstand</span><b class="${abst[1]}">${esc(abst[0])}</b><em>${n === eng ? "hier hakt es am stärksten" : ""}</em></div><div><span>Wer handelt</span><b>${esc(hal(n))}</b><em>${n === 6 ? "Lohn bleibt außen" : "hält diesen Bahnhof"}</em></div></div>`;
   }
 
   // ---------- 2 · Was passiert hier? ----------
@@ -16111,7 +16137,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (id === "prof.sakra") { const l = PL.zeilenAn("sakra"); T.push(fach("sk", "Was der Sakra in der App tut", l.length, katListe(l, 22), true)); }
     else if (id === "ort.kanal") T.push(kanal());
     else if (o && o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key);
-      T.push(dl([["Heute", b.offen > 0 ? `${PL.anzahl(b.offen, b.einheit)}` : "in Ordnung"], ["In Stunden", b.stundenText], ["Liefert", PL.pname(b.profil)]]));
+      T.push(dl([["Heute", PL.bedOffen(b) == null ? "nicht gemessen" : PL.bedOffen(b) > 0 ? `${PL.anzahl(PL.bedOffen(b), b.einheit)}` : "in Ordnung"], ["In Stunden", b.stundenText], ["Liefert", PL.pname(b.profil)]]));
       T.push(fach("br", "Woran der Zwilling es erkennt", b.regeln.length, `<div class="pl-liste">${b.regeln.map((r) => `<button class="pl-z" data-spiel="sig:${esc(r)}"><span>${esc(PL.signalName(r))}</span><em>Signal</em></button>`).join("")}</div>`, true));
       T.push(`<div class="pl-liste">${zeile(`prof.${b.profil}`, "liefert diese Bedingung")}</div>`, bewohnerFaecher(id));
     } else if (o && o.typ === "baustelle") { const pr = A.kette().projekte.find((x) => x.projekt.startsWith(i.name)); if (pr) T.push(dl(pr.glieder.map((x) => [`${x.nr} · ${A.glied(x.nr).label}`, x.gemessen ? `${PL.std(x.stunden)}${x.verlust ? ` · es fehlen ${PL.zahl(x.verlust)} Std.` : ""}` : "nicht gemessen"]))); T.push(`<p class="pl-hinweis">Erfundene Baustelle der Übungswelt.</p>`, bewohnerFaecher(id)); }
@@ -16137,7 +16163,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const fristWort = (n) => (n == null ? "" : n === 0 ? "Frist: heute" : `Frist: ${n} ${n === 1 ? "Werktag" : "Werktage"}`);
   function offenBei(p) {
     const pr = PL.profil(p), k = M.ketteJetzt(), out = [];
-    pr.bedingungen.forEach((b) => { if (b.offen > 0) out.push({ id: `bed.${b.key}`, titel: `${b.label}: ${PL.anzahl(b.offen, b.einheit)}`, art: "Bedingung" }); });
+    pr.bedingungen.forEach((b) => { if (PL.bedOffen(b) > 0) out.push({ id: `bed.${b.key}`, titel: `${b.label}: ${PL.anzahl(PL.bedOffen(b), b.einheit)}`, art: "Bedingung" }); });
     pr.bahnhoefe.forEach((n) => { const g = k.glieder[n - 1]; if (g.gemessen && g.unterZiel > 0) out.push({ id: `g${n}`, titel: `Bahnhof ${n} · ${g.label}: ${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, art: "Bahnhof" }); });
     return out;
   }
@@ -16190,7 +16216,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     T.push(fach("ma2", "Mit welchen Profilen er zu tun hat", mit.length, `<p class="pl-satz klein">So viele Zeilen des Katalogs löst der Mitarbeiter aus, die bei einem Profil ankommen:</p>${mit.map(([p, n]) => `<button class="pl-balken" data-geh="prof.${esc(p)}"><span>${esc(PL.pname(p))}</span><i><u style="width:${Math.round((n / mx) * 100)}%"></u></i><em>${n}</em></button>`).join("")}`, true));
     const KG = {}; an.forEach((z) => { const kk = PL.kanalVon(z).name; (KG[kk] = KG[kk] || []).push(z); });
     T.push(fach("ma3", "Was bei ihm ankommt", an.length, Object.entries(KG).sort((a, b) => b[1].length - a[1].length).map(([kn, l]) => `<h5 class="pl-h5">${esc(kn)} · ${l.length}</h5>${katListe(l, 4)}`).join("")));
-    T.push(fach("ma4", "Die 8 Bedingungen betreffen ihn", 8, `<div class="pl-liste">${A.bedingungen().map((b) => zeile(`bed.${b.key}`, b.offen > 0 ? `${b.offen} offen` : "in Ordnung")).join("")}</div>`));
+    T.push(fach("ma4", "Die 8 Bedingungen betreffen ihn", 8, `<div class="pl-liste">${A.bedingungen().map((b) => { const of = PL.bedOffen(b); return zeile(`bed.${b.key}`, of == null ? "nicht gemessen" : of > 0 ? `${of} offen` : "in Ordnung"); }).join("")}</div>`));
     T.push(bewohnerFaecher("prof.mitarbeiter", ["Terrain"]));
     return T.join("");
   }
@@ -16318,7 +16344,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     if (!wurzel) return; if (ZEILE != null) return zeileMalen(); if (!ID) { wurzel.hidden = true; wurzel.innerHTML = ""; GEMERKT = null; return; }
     let i = PL.info(ID); if (!i) { ID = null; return zeichnen(); }
     if (PL.appBaustellen && PL.appBaustellen() !== undefined && PL.app && PL.app.an()) { const ab0 = PL.app.blatt(ID, REITER); if (ab0 && Array.isArray(ab0.reiter) && ab0.reiter.length && !ab0.reiter.includes(REITER)) REITER = ab0.reiter[0]; }   // BAUSTELLEN 1218 : une fiche aux onglets choisis (clé AUS : jamais)
-    let o = PL.ORT.get(ID), nSt = o && !i.lohn ? stListe(ID).length : 0, zk = i.lohn ? "grau" : Z_KLASSE[i.zustand] || ""; let zw = i.lohn ? "Lohn · nur sichtbar" : o && o.typ === "bahnhof" ? (M.ketteJetzt().engpass === o.n ? "hier hakt es" : A.glied(o.n).gemessen ? "läuft" : "nicht gemessen") : i.zustand ? PL.ZUSTAND_WORT[i.zustand] : "";
+    let o = PL.ORT.get(ID), nSt = o && !i.lohn ? stListe(ID).length : 0, zk = i.lohn ? "grau" : Z_KLASSE[i.zustand] || ""; let zw = i.lohn ? "Lohn · nur sichtbar" : o && o.typ === "bahnhof" ? (M.ketteJetzt().engpass === o.n ? "hier hakt es" : (PL.ohneFakezahlen && PL.ohneFakezahlen() ? M.ketteJetzt().glieder[o.n - 1].gemessen : A.glied(o.n).gemessen) ? "läuft" : "nicht gemessen") : i.zustand ? PL.ZUSTAND_WORT[i.zustand] : "";
     const scroll = wurzel.querySelector(".pl-blatt-i"), st = scroll ? scroll.scrollTop : 0, gleich = GEMERKT === `${ID}|${REITER}`; GEMERKT = `${ID}|${REITER}`;
     // dans l'app (REPRISE 16.12., Chefin) : un élément hors du dessin (un signal « sig.* ») reçoit aussi O5 quand l'app y ajoute une ligne
     const ZUS = REITER === "stellen" && !PL.ORT.has(ID) && window.PL_APP && typeof window.PL_APP.einstellenZusatz === "function" ? window.PL_APP.einstellenZusatz(ID) : [];
@@ -16580,39 +16606,39 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 
   // ---------- le Regelkreis, pas à pas, avec la vraie boucle de l'app ----------
   function kreisGeschichte() {
-    const k = M.ketteJetzt(), eng = k.engpassZiel || k.engpass, g = k.glieder[eng - 1], gem = k.glieder.filter((x) => x.gemessen), st = (id) => { const i = info(id); return i ? i.satz : ""; }, sl = M.schleife(), hp = sl && sl.hebel ? sl.hebel.profil : A.glied(eng).profil, hid = hat(hp) ? `prof.${hp}` : "zw.tuerme", gid = `g${eng}`;
+    const k = M.ketteJetzt(), eng = k.engpassZiel || k.engpass, g = k.glieder[eng - 1], gem = k.glieder.filter((x) => x.gemessen), st = (id) => { const i = info(id); return i ? i.satz : ""; }, sl = M.schleife(), hp = sl && sl.hebel ? sl.hebel.profil : eng == null ? null : A.glied(eng).profil, hid = hp && hat(hp) ? `prof.${hp}` : "zw.tuerme", gid = eng == null ? "zw.tuerme" : `g${eng}`, pnh = hp ? pn(hp) : "das Profil am Engpass (nicht gelesen)";   // HOTFIX 19.12. : goulot non lu
     const zielZ = Object.fromEntries(k.glieder.filter((x) => x.nr > 1 && x.zielAnteil != null).map((x) => [`g${x.nr}`, [`Ziel ${zahl(Math.round(x.zielAnteil * 1000) / 10)} %`, "gold"]]));
     const unter = g && g.unterZiel != null ? `${zahl(g.unterZiel)} Std. unter dem Ziel` : "Abstand wird in der App gerechnet", out = [];
     out.push({ titel: "1 · Das Ziel", text: `${A.stadt().konzept.sollSatz} Für jeden Bahnhof gilt ein Ziel in Prozent der beauftragten Stunden. Die Geschäftsführung gibt es vor, der Regler hält es.`, licht: ["prof.chefin", "zw.tuerme", "g1", "g2", "g3", "g4", "g5", "g6", "g7"], zustand: zielZ, fx: () => sig("prof.chefin", "zw.tuerme") });
     out.push({ titel: "2 · Messen", text: `Die Sinne messen jeden Bahnhof: ${gem.map((x) => `${x.label} ${std(x.ist)}`).join(" · ")}. ${7 - gem.length} Bahnhöfe sind noch nicht gemessen: sie bleiben grau, ohne falsche 0.`, licht: ["org.sinne", ...gem.map((x) => `g${x.nr}`)], zustand: Object.fromEntries(gem.map((x) => [`g${x.nr}`, [std(x.ist), "blau"]])), fx: () => gem.forEach((x, n) => sig(`g${x.nr}`, "org.sinne", { spaeter: n * 0.25 })) });
-    out.push({ titel: "3 · Vergleichen", text: `Der Regler legt Ziel und Messung nebeneinander. Bei „${g.label}“ sind ${std(g.ist)} von ${std(k.glieder[0].ist)} angekommen${g.zielStd != null ? `; das Ziel wären ${std(g.zielStd)}` : ""}. Das sind ${unter}: hier hakt es am stärksten.`, licht: ["zw.tuerme", gid, "org.sinne"], ziel: gid, zustand: { [gid]: [unter, "rot"] }, fx: () => { sig("org.sinne", "zw.tuerme"); sig(gid, "zw.tuerme", { spaeter: 0.5 }); } });
-    out.push({ titel: "4 · Vorschlagen", text: sl && sl.hebel ? `Der Zwilling schlägt den Hebel vor, der hier am meisten hilft: „${sl.hebel.text}“. Die Karte geht an ${pn(hp)}: das Profil, das den Bahnhof hält.` : `Der Zwilling schickt eine Karte an ${pn(hp)}: das Profil, das den Bahnhof hält.`, licht: ["zw.tuerme", "org.vorschlag", hid, gid], zustand: { [gid]: [unter, "rot"] }, fx: () => K.fxKarte(hid) });
+    out.push(!g ? { titel: "3 · Vergleichen", text: "Der Regler legt Ziel und Messung nebeneinander. Wo es am stärksten hakt, ist in der App nicht gelesen: keine Stunde wird erfunden.", licht: ["zw.tuerme", "org.sinne"], fx: () => sig("org.sinne", "zw.tuerme") } : { titel: "3 · Vergleichen", text: `Der Regler legt Ziel und Messung nebeneinander. Bei „${g.label}“ sind ${std(g.ist)} von ${std(k.glieder[0].ist)} angekommen${g.zielStd != null ? `; das Ziel wären ${std(g.zielStd)}` : ""}. Das sind ${unter}: hier hakt es am stärksten.`, licht: ["zw.tuerme", gid, "org.sinne"], ziel: gid, zustand: { [gid]: [unter, "rot"] }, fx: () => { sig("org.sinne", "zw.tuerme"); sig(gid, "zw.tuerme", { spaeter: 0.5 }); } });
+    out.push({ titel: "4 · Vorschlagen", text: sl && sl.hebel ? `Der Zwilling schlägt den Hebel vor, der hier am meisten hilft: „${sl.hebel.text}“. Die Karte geht an ${pnh}: das Profil, das den Bahnhof hält.` : `Der Zwilling schickt eine Karte an ${pnh}: das Profil, das den Bahnhof hält.`, licht: ["zw.tuerme", "org.vorschlag", hid, gid], zustand: { [gid]: [unter, "rot"] }, fx: () => K.fxKarte(hid) });
     const idx = out.length;
-    out.push({ titel: "5 · Handeln", text: `Den Hebel startet ein Mensch: ${pn(hp)} öffnet das Fenster der App und führt ihn aus.`, licht: [hid, gid, "org.haende"], ziel: hid, zustand: { [gid]: [unter, "rot"] }, ent: { art: "ja", satz: "Starten muss ein Mensch. Der Zwilling schlägt vor und misst danach.", ja: "Hebel starten", nein: "Nicht starten" }, fx: () => K.fxHand(hid) });
+    out.push({ titel: "5 · Handeln", text: `Den Hebel startet ein Mensch: ${pnh} öffnet das Fenster der App und führt ihn aus.`, licht: [hid, gid, "org.haende"], ziel: hid, zustand: { [gid]: [unter, "rot"] }, ent: { art: "ja", satz: "Starten muss ein Mensch. Der Zwilling schlägt vor und misst danach.", ja: "Hebel starten", nein: "Nicht starten" }, fx: () => K.fxHand(hid) });
     out.push({ titel: "6 · Wirkung messen", nur: idx, text: `Der Hebel läuft. Ob er wirkt, zeigt erst die nächste Messung${sl ? `, frühestens nach ${zahl(sl.messAbstandStd)} Std.` : "."} Wirkt er nicht, schlägt der Zwilling von allein den nächsten Hebel vor. So schließt sich der Kreis.`, licht: [hid, gid, "org.sinne", "zw.tuerme"], zustand: { [gid]: ["wird neu gemessen", "blau"] }, fx: () => { sig(hid, gid); sig(gid, "org.sinne", { spaeter: 0.8 }); } });
     out.push({ titel: "6 · Ohne Start", wennNein: idx, text: "Ohne Start bleibt der Abstand offen. Er steht weiter in der Liste, und der Bahnhof bleibt rot.", licht: [gid, "zw.tuerme"], zustand: { [gid]: [unter, "rot"] }, fx: () => {} });
     out.push({ titel: "Vorwarnen", text: PL.klar(st("rk.vorsteuerung")), licht: ["org.voraus", "bed.gleis", "rk.stoerung", "zw.tuerme"], fx: () => { sig("rk.stoerung", "org.voraus"); sig("bed.gleis", "org.voraus", { spaeter: 0.4 }); } });
     out.push({ titel: "Lernen", text: PL.klar(st("rk.lernen")), licht: ["g7", "org.gedaechtnis", "zw.tuerme", "prof.chefin"], fx: () => { sig("g7", "org.gedaechtnis"); sig("org.gedaechtnis", "zw.tuerme", { spaeter: 0.8 }); } });
-    out.push({ titel: "Du stellst den Kreis ein", text: "Das Ziel, die Fristen und die Selbstständigkeit stellst du selbst ein: tippe den Turm, einen Bahnhof oder die Hände an und wähle „Einstellen“. Erst als Probe, dann mit „Ja“.", licht: ["zw.tuerme", "org.haende", gid], fx: () => {}, folge: [{ geh: "zw.tuerme", reiter: "stellen", name: "Gesamt-Ziel einstellen" }, { geh: gid, reiter: "stellen", name: `Ziel von „${g.label}“ einstellen` }, { geh: "org.haende", reiter: "stellen", name: "Selbstständigkeit einstellen" }] });
+    out.push({ titel: "Du stellst den Kreis ein", text: "Das Ziel, die Fristen und die Selbstständigkeit stellst du selbst ein: tippe den Turm, einen Bahnhof oder die Hände an und wähle „Einstellen“. Erst als Probe, dann mit „Ja“.", licht: ["zw.tuerme", "org.haende", gid], fx: () => {}, folge: [{ geh: "zw.tuerme", reiter: "stellen", name: "Gesamt-Ziel einstellen" }, ...(g ? [{ geh: gid, reiter: "stellen", name: `Ziel von „${g.label}“ einstellen` }] : []), { geh: "org.haende", reiter: "stellen", name: "Selbstständigkeit einstellen" }] });
     return { titel: "Der Regelkreis", art: "Regelkreis", schritte: out };
   }
 
   // ---------- le chemin de l'heure ----------
   function stundeGeschichte() {
-    const k = M.ketteJetzt(), eng = k.engpass, e = A.glied(eng), gw = A.goldwert ? A.goldwert("Z-MON-04") : null, alle = [1, 2, 3, 4, 5, 6, 7].map((n) => `g${n}`), offen = A.bedingungen().filter((b) => b.offen > 0);
+    const k = M.ketteJetzt(), eng = k.engpass, e = eng == null ? null : A.glied(eng), gw = A.goldwert ? A.goldwert("Z-MON-04") : null, alle = [1, 2, 3, 4, 5, 6, 7].map((n) => `g${n}`), offen = A.bedingungen().filter((b) => PL.bedOffen(b) > 0), ungelesen = A.bedingungen().filter((b) => PL.bedOffen(b) == null);
     return { titel: "Der Weg der Stunde", art: "Die Stunde", schritte: [
       { titel: "Jede Stunde fährt durch 7 Bahnhöfe", text: "Ein goldenes Licht ist eine Stunde. Sie fährt die Bahn entlang, in einem großen V um die Insel: beauftragt, geplant, bestätigt, durchgeführt, nachgewiesen, freigegeben, Bilanz. Nur was am Ende ankommt, ist verdient.", licht: alle, fx: () => {} },
       { titel: "Was gemessen ist", text: `${k.glieder.filter((g) => g.gemessen).map((g) => `${g.label}: ${std(g.ist)}`).join(" · ")}. Graue Bahnhöfe sind nicht gemessen: keine falsche 0.`, licht: k.glieder.filter((g) => g.gemessen).map((g) => `g${g.nr}`), zustand: Object.fromEntries(k.glieder.map((g) => [`g${g.nr}`, g.gemessen ? [std(g.ist), "blau"] : ["nicht gemessen", "kommt"]])), fx: () => {} },
-      { titel: `Hier hakt es: ${e.label}`, text: `Vor diesem Bahnhof warten die meisten Stunden: ${gw ? gw.ziel : `${zahl(k.luecke)} Std.`}. Sie sind noch nicht verloren.`, licht: [`g${eng}`, `prof.${e.profil}`], ziel: `g${eng}`, fx: () => sig(`g${eng}`, "org.sinne") },
+      !e ? { titel: "Wo es hakt: nicht gelesen", text: "Den Engpass liest die App im Leitstand; hier ist er nicht gelesen, und keine Stunde wird erfunden.", licht: alle, fx: () => {} } : { titel: `Hier hakt es: ${e.label}`, text: `Vor diesem Bahnhof warten die meisten Stunden: ${gw ? gw.ziel : k.luecke == null ? "nicht gelesen" : `${zahl(k.luecke)} Std.`}. Sie sind noch nicht verloren.`, licht: [`g${eng}`, `prof.${e.profil}`], ziel: `g${eng}`, fx: () => sig(`g${eng}`, "org.sinne") },
       { titel: "Der Mitarbeiter macht die Stunde", text: "Er bestätigt seine Schicht, arbeitet auf der Baustelle, und der Sakra vor Ort meldet das Team und reicht den Leistungsnachweis ein. Ohne ihn fährt keine Stunde weiter.", licht: ["prof.mitarbeiter", "prof.sakra", "g3", "g4", "g5", "bs.A", "bs.B", "bs.C"], fx: () => { sig("prof.mitarbeiter", "g3"); sig("prof.mitarbeiter", "g4", { spaeter: 0.3 }); sig("prof.sakra", "g5", { spaeter: 0.6 }); } },
-      { titel: "Was dafür nötig ist", text: `Für jede geplante Schicht prüft der Zwilling 8 Bedingungen, 28 Tage im Voraus. ${offen.length ? `Heute offen: ${offen.map((b) => `${b.label} (${b.offen})`).join(" · ")}.` : "Heute ist alles in Ordnung."}`, licht: ["bed.gleis", ...A.bedingungen().map((b) => `bed.${b.key}`)], zustand: Object.fromEntries(offen.map((b) => [`bed.${b.key}`, [`${b.offen} offen`, "rot"]])), fx: () => offen.slice(0, 4).forEach((b, n) => sig(`bed.${b.key}`, "org.voraus", { spaeter: n * 0.25 })) },
-      { titel: "Wer den Bahnhof hält", text: `${pn(e.profil)} hält „${e.label}“. Dorthin schickt der Zwilling seinen Vorschlag: wenige Optionen, eine Karte, ein Knopf.`, licht: [`g${eng}`, `prof.${e.profil}`, "org.vorschlag"], ziel: `prof.${e.profil}`, fx: () => K.fxKarte(`prof.${e.profil}`), folge: [{ spiel: "kreis", name: "Den Regelkreis ansehen" }] },
+      { titel: "Was dafür nötig ist", text: `Für jede geplante Schicht prüft der Zwilling 8 Bedingungen, 28 Tage im Voraus. ${offen.length ? `Heute offen: ${offen.map((b) => `${b.label} (${PL.bedOffen(b)})`).join(" · ")}.` : ungelesen.length ? "Was heute offen ist: nicht gemessen." : "Heute ist alles in Ordnung."}`, licht: ["bed.gleis", ...A.bedingungen().map((b) => `bed.${b.key}`)], zustand: Object.fromEntries(offen.map((b) => [`bed.${b.key}`, [`${PL.bedOffen(b)} offen`, "rot"]])), fx: () => offen.slice(0, 4).forEach((b, n) => sig(`bed.${b.key}`, "org.voraus", { spaeter: n * 0.25 })) },
+      !e ? { titel: "Wer den Bahnhof hält", text: "Welcher Bahnhof gerade hakt, ist in der App nicht gelesen.", licht: ["org.vorschlag"], fx: () => {}, folge: [{ spiel: "kreis", name: "Den Regelkreis ansehen" }] } : { titel: "Wer den Bahnhof hält", text: `${pn(e.profil)} hält „${e.label}“. Dorthin schickt der Zwilling seinen Vorschlag: wenige Optionen, eine Karte, ein Knopf.`, licht: [`g${eng}`, `prof.${e.profil}`, "org.vorschlag"], ziel: `prof.${e.profil}`, fx: () => K.fxKarte(`prof.${e.profil}`), folge: [{ spiel: "kreis", name: "Den Regelkreis ansehen" }] },
     ] };
   }
 
   // ---------- « Mein Platz » : un profil, ou le Mitarbeiter ----------
   function maGeschichte() {
-    const st = ausloeser().filter((d) => d.quelle === "glocke" && VOM_MA.test(d.typ) && d.wirkung === "startet" && !(d.schutz || []).includes("paie")), mit = PL.PROFILE.map((p) => [p, PL.austausch(p).vomMa.length]).filter((x) => x[1] > 0 && x[0] !== "lohn").sort((a, b) => b[1] - a[1]), offen = A.bedingungen().filter((b) => b.offen > 0);
+    const st = ausloeser().filter((d) => d.quelle === "glocke" && VOM_MA.test(d.typ) && d.wirkung === "startet" && !(d.schutz || []).includes("paie")), mit = PL.PROFILE.map((p) => [p, PL.austausch(p).vomMa.length]).filter((x) => x[1] > 0 && x[0] !== "lohn").sort((a, b) => b[1] - a[1]), offen = A.bedingungen().filter((b) => PL.bedOffen(b) > 0), ungelesen = A.bedingungen().filter((b) => PL.bedOffen(b) == null);
     return { titel: "Der Mitarbeiter", art: "Mein Platz", schritte: [
       { titel: "Der Mitarbeiter steht in der Mitte", text: "Ohne ihn gibt es keine Stunde. Alles im Betrieb dient dazu, dass er zur richtigen Zeit am richtigen Ort arbeiten kann. Personen werden gezählt, nie genannt.", licht: ["prof.mitarbeiter", "g3", "g4"], fx: () => {} },
       { titel: "Er bekommt seinen Plan", text: "Die Einsatzleitung plant. Josan und die Glocke bringen ihm den Plan in seine App: er sieht nur, was ihn betrifft.", licht: ["prof.einsatzleiter", "g2", "ort.kanal", "org.stimme", "prof.mitarbeiter"], fx: () => { sig("prof.einsatzleiter", "ort.kanal"); K.fxKarte("prof.mitarbeiter", { von: "ort.kanal", spaeter: 0.6 }); } },
@@ -16620,7 +16646,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
       { titel: "Er arbeitet, der Sakra meldet", text: "Auf der Baustelle wird die Stunde geleistet. Der Sakra vor Ort meldet, wer wirklich da war, und reicht den Leistungsnachweis ein.", licht: ["prof.mitarbeiter", "prof.sakra", "g4", "g5", "bs.A", "bs.B", "bs.C"], fx: () => { sig("prof.mitarbeiter", "g4"); sig("prof.sakra", "g5", { spaeter: 0.5 }); } },
       { titel: "Er meldet, was passiert", text: `Meldet er etwas in seiner App, erkennt der Zwilling es und wählt von allein den Ablauf: ${liste(st.map((d) => `${faktName(d)} → „${PL.ablaufName(d.nach)}“`), 5)}.`, licht: ["prof.mitarbeiter", "ort.kanal", "org.sinne", "netz"], fx: () => { sig("prof.mitarbeiter", "ort.kanal"); sig("ort.kanal", "org.sinne", { spaeter: 0.6 }); }, folge: st.slice(0, 4).map((d) => ({ spiel: `dr:${d.id}`, name: faktName(d) })) },
       { titel: "Mit wem er zu tun hat", text: `Seine Meldungen kommen bei den Profilen an, die sie brauchen: ${liste(mit.map(([p, n]) => `${pn(p)} (${n})`), 6)}. Die Zahl sagt, wie viele Zeilen des Katalogs er dort auslöst.`, licht: ["prof.mitarbeiter", "ort.kanal", ...mit.slice(0, 6).map(([p]) => `prof.${p}`)], fx: () => mit.slice(0, 5).forEach(([p], n) => K.fxKarte(`prof.${p}`, { von: "ort.kanal", spaeter: n * 0.25 })) },
-      { titel: "Was er braucht", text: `Damit er arbeiten kann, müssen 8 Bedingungen stimmen: Papiere, Einweisung, Fahrzeug, Fahrt, Unterkunft, Material, Kraftstoff, System. ${offen.length ? `Heute offen: ${offen.map((b) => `${b.label} (${b.offen})`).join(" · ")}.` : ""}`, licht: ["prof.mitarbeiter", "bed.gleis", ...A.bedingungen().map((b) => `bed.${b.key}`)], zustand: Object.fromEntries(offen.map((b) => [`bed.${b.key}`, [`${b.offen} offen`, "rot"]])), fx: () => {} },
+      { titel: "Was er braucht", text: `Damit er arbeiten kann, müssen 8 Bedingungen stimmen: Papiere, Einweisung, Fahrzeug, Fahrt, Unterkunft, Material, Kraftstoff, System. ${offen.length ? `Heute offen: ${offen.map((b) => `${b.label} (${PL.bedOffen(b)})`).join(" · ")}.` : ungelesen.length ? "Was heute offen ist: nicht gemessen." : ""}`, licht: ["prof.mitarbeiter", "bed.gleis", ...A.bedingungen().map((b) => `bed.${b.key}`)], zustand: Object.fromEntries(offen.map((b) => [`bed.${b.key}`, [`${PL.bedOffen(b)} offen`, "rot"]])), fx: () => {} },
     ] };
   }
   function profilGeschichte(p) {
@@ -16628,8 +16654,8 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     if (p === "lohn") return { titel: pr.name, art: "Mein Platz", schritte: [{ titel: pr.name, text: "Die Lohnbuchhaltung bleibt außen. Der Zwilling zeigt ihren Bahnhof grau, spielt dort nichts durch und stellt dort nichts ein.", licht: [id, "g6"], grau: true, fx: () => {} }] };
     const hl = pr.bahnhoefe.map((n) => `g${n}`), bd = pr.bedingungen.map((b) => `bed.${b.key}`), k = M.ketteJetzt(), out = [], aus = PL.austausch(p);
     out.push({ titel: `Ich bin: ${pr.name}`, text: `${pr.rolle}${hl.length ? ` Du hältst ${hl.length === 1 ? "den Bahnhof" : "die Bahnhöfe"} ${pr.bahnhoefe.map((n) => `„${A.glied(n).label}“`).join(" und ")}.` : ""}${bd.length ? ` Du lieferst die Bedingung ${bd.map((x) => `„${nm(x)}“`).join(", ")}.` : ""}`, licht: [id, ...hl, ...bd], zustand: Object.fromEntries([...hl, ...bd].map((x) => [x, ["dein Teil", "blau"]])), fx: () => [...hl, ...bd].forEach((x, n) => sig(id, x, { spaeter: n * 0.2 })) });
-    const zuerst = [...pr.bedingungen.filter((b) => b.offen > 0).map((b) => [`bed.${b.key}`, `${b.label}: ${PL.anzahl(b.offen, b.einheit)}`]), ...pr.bahnhoefe.filter((n) => k.glieder[n - 1].gemessen && k.glieder[n - 1].unterZiel > 0).map((n) => [`g${n}`, `„${A.glied(n).label}“: ${zahl(k.glieder[n - 1].unterZiel)} Std. unter dem Ziel`])];
-    out.push({ titel: "Was du jetzt zuerst ansiehst", text: zuerst.length ? `${zuerst.map((x) => x[1]).join(" · ")}.` : "In der Übungswelt wartet bei dir gerade nichts.", licht: [id, ...zuerst.map((x) => x[0])], zustand: Object.fromEntries(zuerst.map((x) => [x[0], ["braucht dich", "rot"]])), fx: () => zuerst.forEach((x, n) => sig(x[0], id, { spaeter: n * 0.25 })) });
+    const zuerst = [...pr.bedingungen.filter((b) => PL.bedOffen(b) > 0).map((b) => [`bed.${b.key}`, `${b.label}: ${PL.anzahl(PL.bedOffen(b), b.einheit)}`]), ...pr.bahnhoefe.filter((n) => k.glieder[n - 1].gemessen && k.glieder[n - 1].unterZiel > 0).map((n) => [`g${n}`, `„${A.glied(n).label}“: ${zahl(k.glieder[n - 1].unterZiel)} Std. unter dem Ziel`])];
+    out.push({ titel: "Was du jetzt zuerst ansiehst", text: zuerst.length ? `${zuerst.map((x) => x[1]).join(" · ")}.` : PL.ohneFakezahlen && PL.ohneFakezahlen() ? "Was bei dir gerade wartet: nicht gemessen." : "In der Übungswelt wartet bei dir gerade nichts.",   /* HOTFIX 19.12. : clé AN, aucune Übungswelt */ licht: [id, ...zuerst.map((x) => x[0])], zustand: Object.fromEntries(zuerst.map((x) => [x[0], ["braucht dich", "rot"]])), fx: () => zuerst.forEach((x, n) => sig(x[0], id, { spaeter: n * 0.25 })) });
     if (pr.ziele.length) out.push({ titel: `Deine ${pr.ziele.length} Ziele`, text: `${pr.ziele.filter((z) => z.messbar).length} davon misst die App schon. ${liste(pr.ziele.map((z) => z.text), 3)}. Jedes Ziel ist ein Haus in deinem Viertel.`, licht: [id, "zw.tuerme"], fx: () => sig("zw.tuerme", id) });
     const nach = {}; A.ablaeufe().forEach((a) => { const w = PL.ablaufWeg(a); for (let n = 1; n < w.length; n += 1) if (w[n - 1].p === p && w[n].p && w[n].p !== p && w[n].p !== "lohn" && hat(w[n].p)) nach[w[n].p] = (nach[w[n].p] || 0) + 1; }); const nl = Object.entries(nach).sort((a, b) => b[1] - a[1]); // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
     out.push({ titel: "Deine Abläufe", text: pr.ablaeufe.length ? `Du trägst ${pr.schritte.length} Schritte in ${pr.ablaeufe.length} Abläufen.${nl.length ? ` Deine Dossiers gehen weiter an: ${liste(nl.map(([q, n]) => `${pn(q)} (${n})`), 5)}.` : ""}` : "Du trägst keinen Schritt eines Ablaufs.", licht: [id, "netz", ...nl.slice(0, 5).map(([q]) => `prof.${q}`)], fx: () => nl.slice(0, 4).forEach(([q], n) => K.fxZug(id, `prof.${q}`, { spaeter: n * 0.4 })), folge: pr.ablaeufe.slice(0, 3).map((a) => ({ spiel: `abl:${a}`, name: PL.ablaufName(a) })) });
@@ -16651,10 +16677,10 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 
   // ---------- le tour guidé : comment lire le dessin ----------
   function tourGeschichte() {
-    const k = M.ketteJetzt(), eng = k.engpass, e = A.glied(eng), n = K.haeuser ? K.haeuser().length : 0;
+    const k = M.ketteJetzt(), eng = k.engpass, e = eng == null ? null : A.glied(eng), n = K.haeuser ? K.haeuser().length : 0;
     return { titel: "So liest du die Stadt", art: "Rundgang", schritte: [
       { titel: "Die Bahn ist der Weg der Stunde", text: "Jede beauftragte Stunde fährt diese Bahn entlang, in einem großen V um die Insel: durch 7 Bahnhöfe, vom Auftrag bis zur Bilanz. Ein goldenes Licht ist eine Stunde. Wo Lichter warten, hakt es.", licht: ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], fx: () => {} },
-      { titel: `Hier hakt es: ${e.label}`, text: `Der rote Bahnhof pulsiert: vor „${e.label}“ warten gerade die meisten Stunden. Graue Bahnhöfe sind noch nicht gemessen: sie zeigen keine falsche 0.`, licht: [`g${eng}`, `prof.${e.profil}`], ziel: `g${eng}`, fx: () => sig(`g${eng}`, "org.sinne") },
+      !e ? { titel: "Wo es hakt: nicht gelesen", text: "Der Engpass ist in der App nicht gelesen. Graue Bahnhöfe sind noch nicht gemessen: sie zeigen keine falsche 0.", licht: ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], fx: () => {} } : { titel: `Hier hakt es: ${e.label}`, text: `Der rote Bahnhof pulsiert: vor „${e.label}“ warten gerade die meisten Stunden. Graue Bahnhöfe sind noch nicht gemessen: sie zeigen keine falsche 0.`, licht: [`g${eng}`, `prof.${e.profil}`], ziel: `g${eng}`, fx: () => sig(`g${eng}`, "org.sinne") },
       { titel: "Auf der Insel: der Mitarbeiter", text: "Er macht die Stunde: er bestätigt seine Schicht und arbeitet auf der Baustelle. Über die Kommunikation spricht er mit dem Büro und mit dem Zwilling: Glocke, Chat, Josan, Entscheidungen.", licht: ["prof.mitarbeiter", "prof.sakra", "prof.teamleiter", "ort.kanal", "bs.A", "bs.B", "bs.C"], fx: () => sig("prof.mitarbeiter", "ort.kanal") },
       { titel: "Die 8 Brücken sind die 8 Bedingungen", text: "Damit der Mitarbeiter arbeiten kann, müssen 8 Dinge stimmen: Papiere, Einweisung, Fahrzeug, Fahrt, Unterkunft, Material, Kraftstoff, System. Jede ist eine Brücke zur Insel. Grüne Lampe: in Ordnung. Gelbe Lampe und Schranke zu: etwas ist offen.", licht: ["bed.gleis", ...A.bedingungen().map((b) => `bed.${b.key}`), "prof.mitarbeiter"], fx: () => {} },
       { titel: "Am Fluss arbeitet das Büro", text: "Jedes Profil hat ein Gebäude mit seiner Farbe. Es steht neben dem Bahnhof, den es hält, oder vor der Brücke, die es liefert. Die Gleise dazwischen tragen die Dossiers: ein kleiner Zug ist ein Ablauf, der gerade unterwegs ist.", licht: PL.ORTE().filter((o) => o.typ === "profil").map((o) => o.id), fx: () => K.fxZug("org.stimme", "prof.einsatzleiter") },
@@ -16892,7 +16918,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
       if (id === "prof.lohn") { add("g6", id, "bezug", "nur sichtbar", true); return L; }
       if (o.typ === "profil") { const pr = PL.profil(o.p), nach = {};
         pr.bahnhoefe.forEach((n) => add(id, `g${n}`, "haelt", `hält „${A.glied(n).label}“`));
-        pr.bedingungen.forEach((b) => add(id, `bed.${b.key}`, "liefert", b.offen > 0 ? `liefert · ${b.offen} offen` : "liefert"));
+        pr.bedingungen.forEach((b) => { const of = PL.bedOffen(b); add(id, `bed.${b.key}`, "liefert", of > 0 ? `liefert · ${of} offen` : "liefert"); });   // HOTFIX 19.12. : le compte lu, jamais daten.json (clé AN)
         A.ablaeufe().forEach((a) => { const w = PL.ablaufWeg(a); for (let n = 1; n < w.length; n += 1) if (w[n - 1].p === o.p && w[n].p && w[n].p !== o.p && w[n].p !== "lohn" && hat(w[n].p)) nach[w[n].p] = (nach[w[n].p] || 0) + 1; }); // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
         Object.entries(nach).sort((a, b) => b[1] - a[1]).slice(0, 5).forEach(([q, n]) => add(id, `prof.${q}`, "dossier", `gibt weiter · ${n}`));
         const vm = PL.austausch(o.p).vomMa.length; if (vm) add("prof.mitarbeiter", id, "meldung", `${vm} Meldungen`);
@@ -16908,22 +16934,22 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
       } else if (id === "prof.mitarbeiter") {
         add(id, "g3", "haelt", "bestätigt die Schicht"); add(id, "g4", "haelt", "arbeitet"); add(id, "ort.kanal", "meldung", "meldet · fragt");
         maMit().forEach(([p, n]) => add(id, `prof.${p}`, "meldung", `${n}`));
-        A.bedingungen().filter((b) => b.offen > 0).forEach((b) => add(`bed.${b.key}`, id, "liefert", `${b.offen} offen`));
+        A.bedingungen().filter((b) => PL.bedOffen(b) > 0).forEach((b) => add(`bed.${b.key}`, id, "liefert", `${PL.bedOffen(b)} offen`));   // HOTFIX 19.12.
         add("org.stimme", id, "karte", "Josan spricht mit ihm");
       } else if (id === "prof.sakra") { add(id, "g4", "haelt", "meldet das Team"); add(id, "g5", "haelt", "reicht den Nachweis ein"); add(id, "prof.lnb", "dossier", "Nachweis"); add("prof.mitarbeiter", id, "bezug", "sein Team");
       } else if (id === "ort.kanal") { add("prof.mitarbeiter", id, "meldung", "meldet · fragt"); add("org.stimme", id, "karte", "Josan · Glocke"); maMit().forEach(([p, n]) => add(id, `prof.${p}`, "meldung", `${n}`));
       } else if (o.typ === "baustelle") { add("prof.mitarbeiter", id, "bezug", "arbeitet hier"); add("prof.sakra", id, "bezug", "meldet"); add(id, "g4", "haelt", "geleistete Stunden");
-      } else if (o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key); if (b) { add(`prof.${b.profil}`, id, "liefert", "liefert"); add(id, "prof.mitarbeiter", "liefert", b.offen > 0 ? `${b.offen} offen` : "in Ordnung"); add(id, "org.voraus", "misst", "28 Tage voraus"); }
-      } else if (id === "bed.gleis") { A.bedingungen().forEach((b) => add(`bed.${b.key}`, "org.voraus", "misst", b.offen > 0 ? `${b.offen} offen` : "", !(b.offen > 0)));
+      } else if (o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key); if (b) { add(`prof.${b.profil}`, id, "liefert", "liefert"); add(id, "prof.mitarbeiter", "liefert", PL.bedOffen(b) == null ? "liefert" : PL.bedOffen(b) > 0 ? `${PL.bedOffen(b)} offen` : "in Ordnung"); add(id, "org.voraus", "misst", "28 Tage voraus"); }
+      } else if (id === "bed.gleis") { A.bedingungen().forEach((b) => { const of = PL.bedOffen(b); add(`bed.${b.key}`, "org.voraus", "misst", of > 0 ? `${of} offen` : "", !(of > 0)); });   // HOTFIX 19.12.
       } else if (id === "rk.stoerung") { const G = new Set(), Bd = new Set(); A.stadt().konzept.ereignisse.forEach((e) => { (e.glieder || []).forEach((n) => G.add(n)); (e.bed || []).forEach((x) => Bd.add(x)); });
         [...G].sort().forEach((n) => add(id, `g${n}`, "stoerung", "trifft")); [...Bd].forEach((x) => add(id, `bed.${x}`, "stoerung", "", true)); add(id, "org.voraus", "stoerung", "Vorwarnung");
       } else if (id === "zw.tuerme") { add("prof.chefin", id, "ziel", "gibt das Ziel vor"); add("org.sinne", id, "misst", "Messung"); add(id, "org.vorschlag", "karte", "Vorschlag");
         k.glieder.forEach((g) => { if (g.nr > 1 && g.nr !== 6 && g.zielAnteil != null) add(id, `g${g.nr}`, "ziel", `Ziel ${pz(g.zielAnteil)}`, g.nr !== eng); });
       } else if (id === "org.sinne") { k.glieder.filter((g) => g.gemessen).forEach((g) => add(`g${g.nr}`, id, "misst", PL.std(g.ist))); add(id, "zw.tuerme", "kreis", "meldet dem Regler");
-      } else if (id === "org.voraus") { A.bedingungen().filter((b) => b.offen > 0).forEach((b) => add(`bed.${b.key}`, id, "misst", `${b.offen} offen`)); add("rk.stoerung", id, "stoerung", "Vorwarnung"); add(id, "zw.tuerme", "kreis", "warnt vorher");
-      } else if (id === "org.vorschlag") { const hp = A.glied(eng).profil; add("zw.tuerme", id, "kreis", "Abstand zum Ziel"); if (hat(hp)) add(id, `prof.${hp}`, "karte", "Karte"); add(id, "org.haende", "kreis", "dann handeln");
+      } else if (id === "org.voraus") { A.bedingungen().filter((b) => PL.bedOffen(b) > 0).forEach((b) => add(`bed.${b.key}`, id, "misst", `${PL.bedOffen(b)} offen`));   // HOTFIX 19.12. add("rk.stoerung", id, "stoerung", "Vorwarnung"); add(id, "zw.tuerme", "kreis", "warnt vorher");
+      } else if (id === "org.vorschlag") { const hp = eng == null ? null : A.glied(eng).profil; add("zw.tuerme", id, "kreis", "Abstand zum Ziel"); if (hp && hat(hp)) add(id, `prof.${hp}`, "karte", "Karte"); add(id, "org.haende", "kreis", "dann handeln");
       } else if (id === "org.sim") { add("zw.tuerme", id, "kreis", "probiert vorher aus"); add(id, "org.vorschlag", "kreis", "erst dann vorschlagen");
-      } else if (id === "org.haende") { const hp = A.glied(eng).profil; add("org.vorschlag", id, "kreis", "Vorschlag"); if (hat(hp)) add(id, `prof.${hp}`, "handelt", `Stufe ${M.selbstGlobal()} von 5`); add(id, "netz", "handelt", "startet Abläufe");
+      } else if (id === "org.haende") { const hp = eng == null ? null : A.glied(eng).profil; add("org.vorschlag", id, "kreis", "Vorschlag"); if (hp && hat(hp)) add(id, `prof.${hp}`, "handelt", `Stufe ${M.selbstGlobal()} von 5`); add(id, "netz", "handelt", "startet Abläufe");
       } else if (id === "org.stimme") { add(id, "ort.kanal", "karte", "Glocke · Chat · Josan"); add("ort.kanal", "prof.mitarbeiter", "karte", "jeder seinen Teil"); add("org.haende", id, "kreis", "");
       } else if (id === "org.gedaechtnis") { add("g7", id, "misst", "was am Ende ankommt"); add(id, "zw.tuerme", "kreis", "lernt"); add("org.haende", id, "kreis", "was getan wurde", true);
       } else if (id === "netz") { add("org.sinne", id, "misst", "ein Signal startet"); add(id, "org.haende", "handelt", "gibt weiter"); S.dossiers().slice(0, 6).forEach((d) => add(id, d.ort, "dossier", "", true));
@@ -17013,15 +17039,15 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     const dossierZeile = (d) => `<button class="pl-z${d.zustand === "eng" ? " dringend" : ""}" data-geh="${esc(d.id)}"><span>${esc(d.name)}</span><em>${d.startName ? `Ablauf der ${esc(d.startName)} · ` : ""}Schritt ${d.nr} von ${d.von} · ${esc(PL.kurz(d.text, 30))}</em></button>`;
     const spielZeile = (s, t, u) => `<button class="pl-z spiel" data-spiel="${esc(s)}"><span>${esc(t)}</span><em>${esc(u)}</em></button>`;
     function ueberblick() {
-      const k = M.ketteJetzt(), eng = k.engpass, e = k.glieder[eng - 1], sl = M.schleife(), offen = A.bedingungen().filter((b) => b.offen > 0), D = S.dossiers(), w = A.welt(), T = [], n = K.haeuser().length, el = PL.ids().filter((id) => !PL.ORT.has(id)).length;
+      const k = M.ketteJetzt(), eng = k.engpass, e = k.glieder[eng - 1], sl = M.schleife(), offen = A.bedingungen().filter((b) => PL.bedOffen(b) > 0), ungelesen = A.bedingungen().filter((b) => PL.bedOffen(b) == null), D = S.dossiers(), w = A.welt(), T = [], n = K.haeuser().length, el = PL.ids().filter((id) => !PL.ORT.has(id)).length;
       T.push(`<p class="pl-satz">Dein Betrieb als Stadt: jede beauftragte Stunde fährt die Bahn entlang durch 7 Bahnhöfe. Der Zwilling misst, vergleicht mit dem Ziel, schlägt vor und handelt, so weit du es erlaubst.</p>`, B.kreisBlock(null));
-      T.push(F("u1", "Hier hakt es", `Bahnhof ${eng}`, `<div class="pl-liste">${B.zeileKnopf(`g${eng}`, e.unterZiel > 0 ? `${PL.zahl(e.unterZiel)} Std. unter dem Ziel` : "ansehen")}</div>${sl && sl.hebel ? `<p class="pl-satz klein">Der Zwilling schlägt vor: <b>„${esc(sl.hebel.text)}“</b>. Die Karte geht an ${esc(PL.pname(sl.hebel.profil))}.</p>` : ""}<div class="pl-liste">${spielZeile("kreis", "Den Regelkreis ansehen", "Schritt für Schritt")}</div>`, true));
-      T.push(F("u2", "Heute offen", offen.length ? `${offen.length} Bedingungen` : "nichts", offen.length ? `<div class="pl-liste">${offen.map((b) => B.zeileKnopf(`bed.${b.key}`, `${PL.anzahl(b.offen, b.einheit)}`)).join("")}</div>` : `<p class="pl-hinweis">Alle 8 Bedingungen sind in Ordnung.</p>`, true));
+      T.push(!e ? F("u1", "Hier hakt es", "nicht gelesen", `<p class="pl-hinweis">Der Engpass ist in der App nicht gelesen.</p><div class="pl-liste">${spielZeile("kreis", "Den Regelkreis ansehen", "Schritt für Schritt")}</div>`, true) : F("u1", "Hier hakt es", `Bahnhof ${eng}`, `<div class="pl-liste">${B.zeileKnopf(`g${eng}`, e.unterZiel > 0 ? `${PL.zahl(e.unterZiel)} Std. unter dem Ziel` : "ansehen")}</div>${sl && sl.hebel ? `<p class="pl-satz klein">Der Zwilling schlägt vor: <b>„${esc(sl.hebel.text)}“</b>. Die Karte geht an ${esc(PL.pname(sl.hebel.profil))}.</p>` : ""}<div class="pl-liste">${spielZeile("kreis", "Den Regelkreis ansehen", "Schritt für Schritt")}</div>`, true));
+      T.push(F("u2", "Heute offen", offen.length ? `${offen.length} Bedingungen` : ungelesen.length ? "nicht gemessen" : "nichts", offen.length ? `<div class="pl-liste">${offen.map((b) => B.zeileKnopf(`bed.${b.key}`, `${PL.anzahl(PL.bedOffen(b), b.einheit)}`)).join("")}</div>` : ungelesen.length ? `<p class="pl-hinweis">Welche Bedingungen heute offen sind: nicht gemessen.</p>` : `<p class="pl-hinweis">Alle 8 Bedingungen sind in Ordnung.</p>`, true));
       const W = S.werIstDran();
       T.push(F("u3", "Wer ist gerade dran?", `${D.length} Dossiers`, `${W.map((w) => `<div class="pl-wer"><button class="pl-wer-k" ${w.p ? `data-geh="prof.${esc(w.p)}" data-reiter="passiert"` : "disabled"}><b>${esc(w.name)}</b><span class="pl-pille ${w.eng ? "hakt" : "wartet"}">${w.liste.length === 1 ? "1 Dossier" : `${w.liste.length} Dossiers`}${w.eng ? ` · ${w.eng} blockiert` : ""}</span></button><div class="pl-liste">${w.liste.map(dossierZeile).join("")}</div></div>`).join("")}<p class="pl-hinweis">Beispiele der Übungswelt (erfunden). Jeder kleine Zug steht vor dem Gebäude, bei dem das Dossier gerade wartet.</p>`, true));
       T.push(`<h4 class="pl-h4">Die Stadt verstehen</h4><div class="pl-liste">${spielZeile("tour", "So liest du die Stadt", "Rundgang")}${spielZeile("stunde", "Der Weg der Stunde", "die Bahn, Bahnhof für Bahnhof")}${spielZeile("kreis", "Der Regelkreis", "messen, vergleichen, handeln")}${spielZeile("profil:mitarbeiter", "Der Mitarbeiter in der Mitte", "er macht die Stunde")}</div>`);
       T.push(F("u4", "Was alles in der Stadt steht", `${PL.zahl(n)} Häuser`, `${B.dl([["Große Gebäude", `${PL.ORTE().length} Orte: Zwilling, Profile, Bahnhöfe, Brücken, Fundament`], ["Bausteine des Zwillings", `${PL.zahl(el)}, jeder hat ein Haus`], ["Zeilen des Katalogs", `${PL.zahl(PL.kat().length)}, jede hat ein Haus`], ["Einstellungen", `${PL.zahl(M.katalog().length)}, jede am Ort, an dem sie wirkt`], ["Abläufe", `${A.ablaeufe().length}, mit ${M.ausloeser().length} Auslösern`]])}${B.knopf("Alles finden", { auf: "finden" }, "leise")}`));
-      T.push(`<p class="pl-hinweis">${esc(w.name)} · ${esc(w.kw)} · Stand ${esc(w.stand)}. ${M.echt ? "Gerechnet mit den Funktionen der App." : "Die Zahlen rechnet die App."} Schalter: Stand Produktion ${esc(PL.schluesselStand || "nicht gelesen")}. Von hier wird nichts in den Betrieb geschrieben.</p>`);
+      T.push(`<p class="pl-hinweis">${w ? `${esc(w.name)} · ${esc(w.kw)} · Stand ${esc(w.stand)}. ` : "Gelesen in der App. "}${M.echt ? "Gerechnet mit den Funktionen der App." : "Die Zahlen rechnet die App."} Schalter: Stand Produktion ${esc(PL.schluesselStand || "nicht gelesen")}. Von hier wird nichts in den Betrieb geschrieben.</p>`);
       return ["Überblick", "Das Gesamtbild", T.join("")];
     }
     const laeuftF = () => ["Was läuft?", "Der Zwilling bei der Arbeit", `${B.knopf(`${K.bild("spiel", 16)} Zusehen: der Zwilling arbeitet von allein`, { lauf: "1" }, "haupt breit")}<p class="pl-hinweis">Du siehst nacheinander, was im Betrieb passieren kann. Wie weit der Zwilling allein geht, bestimmt die Stufe hier unten.</p>${S.laeuft(F)}`];
