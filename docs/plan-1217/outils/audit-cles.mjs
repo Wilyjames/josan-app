@@ -86,10 +86,12 @@ const etatVon = new Map(etat.map((e) => [e.cle, e]));
 const bancs = dateien("src", istTest).concat(dateien("tests", istTest), dateien("scripts", istTest));
 const bancAus = new Map();   // clé → bancs qui la nomment ET disent AUS / à l'octet
 const bancNennt = new Map();
+const bancDefaut = new Map(); // clé → bancs qui la nomment ET prouvent seulement le DÉFAUT (« éteinte par défaut ») — preuve distincte de AUS = identique
 for (const b of bancs) {
   const s = lies(b);
   const aus = /\bAUS\b|à l'octet|octet|identique|unverändert/.test(s);
-  for (const t of tokens(s)) { bancNennt.set(t, (bancNennt.get(t) || 0) + 1); if (aus) { if (!bancAus.has(t)) bancAus.set(t, []); bancAus.get(t).push(b); } }
+  const defaut = /[ée]teinte? par d[ée]faut|AUS par d[ée]faut|STANDARD AUS|Standard AUS|par d[ée]faut,? [ée]teinte?/.test(s);
+  for (const t of tokens(s)) { bancNennt.set(t, (bancNennt.get(t) || 0) + 1); if (aus) { if (!bancAus.has(t)) bancAus.set(t, []); bancAus.get(t).push(b); } if (defaut) { if (!bancDefaut.has(t)) bancDefaut.set(t, []); bancDefaut.get(t).push(b); } }
 }
 
 // ④ classement
@@ -112,10 +114,11 @@ for (const k of alle) {
   }
   if (f && !RUECK.test(f.s)) fehler.push("sans Rückweg");
   if (!(bancAus.get(k) || []).length) fehler.push("sans banc AUS");
-  zeilen.push({ k, prod: prodVon(k), f: f ? f.n : null, server: serverKeys.has(k), fehler, banc: (bancAus.get(k) || [])[0] || null });
+  zeilen.push({ k, prod: prodVon(k), f: f ? f.n : null, server: serverKeys.has(k), fehler, banc: (bancAus.get(k) || [])[0] || null, defaut: (bancDefaut.get(k) || []).length > 0 });
 }
 const KLASSEN = ["paie (non audité)", "paie (non audité, fiche introuvable par le nom)", "clé morte", "fiche manquante", "sans ETAT-CIBLE", "ETAT-CIBLE incohérent (fiche absente)", "ETAT-CIBLE incohérent (valeur)", "sans Rückweg", "sans banc AUS"];
 const klasse = (z) => KLASSEN.find((c) => z.fehler.includes(c)) || "OK";
+const defZelle = (z) => (z.fehler.includes("sans banc AUS") ? (z.defaut ? "oui" : "non") : "—");
 const zahl = Object.fromEntries(["OK", ...KLASSEN].map((c) => [c, zeilen.filter((z) => klasse(z) === c).length]));
 const flagZahl = Object.fromEntries(KLASSEN.map((c) => [c, zeilen.filter((z) => z.fehler.includes(c)).length]));
 
@@ -131,6 +134,7 @@ L.push("- **Fiche** : la fiche dont le titre nomme la clé, sinon `docs/schalter
 L.push("- **ETAT-CIBLE** : exigé pour les seules clés SERVEUR (lues par une migration) ; entrée de `docs/schalter/ETAT-CIBLE.json`, fiche citée existante, valeurs prod/staging ∈ {null, false, valeur_ein}. Le fichier se dit lui-même « NON TENU » pour prod/staging : ces valeurs ne sont pas l'état réel (COORD le lit en prod).");
 L.push("- **Rückweg** : la fiche nomme le chemin d'arrêt (AUS, Rückweg, retour, inverse, rollback) — même règle que le manifeste.");
 L.push("- **Banc AUS** : au moins un banc (`*.test.*` sous src, tests, scripts) qui NOMME la clé et parle de AUS / « à l'octet » / identique / unverändert. Heuristique : un banc trouvé n'est pas relu ici assertion par assertion.");
+L.push("- **Défaut AUS prouvé** (sous-colonne, n'enlève aucun défaut) : pour une clé « sans banc AUS », un banc qui la nomme prouve-t-il au moins qu'elle DÉMARRE éteinte (« éteinte par défaut », « Standard AUS ») ? Ce n'est pas la preuve « AUS = identique à hier » exigée : la clé reste « sans banc AUS » (arbitrage COORD 19.12 05:38Z).");
 L.push(`- **Prod** : relevé \`${PROD_DATEI}\` (COORD, read_from) — an (« an », « ein », true) · aus · valeur (autre réglage, actif) · absente (= AUS par défaut).`);
 L.push("- **Clé morte** : nommée par une fiche, lue nulle part (ni `src` hors tests, ni migrations).");
 L.push(`- **Paie** : aucun fichier de paie ouvert (filtre par chemin avant lecture). ${ficheAusgelassen.length} fiche(s) au nom de paie non lue(s) ; une clé lue SEULEMENT dans un fichier de paie peut sortir « morte » — à confirmer par qui a le droit de lire.`);
@@ -146,15 +150,18 @@ L.push("|---|---:|---:|");
 L.push(`| OK | ${zahl.OK} | — |`);
 for (const c of KLASSEN) L.push(`| ${c} | ${zahl[c]} | ${flagZahl[c]} |`);
 L.push("");
+const ohneBanc = zeilen.filter((z) => z.fehler.includes("sans banc AUS"));
+L.push(`Parmi les ${ohneBanc.length} clés « sans banc AUS » (toutes classes) : défaut AUS prouvé ${ohneBanc.filter((z) => z.defaut).length} · rien ${ohneBanc.filter((z) => !z.defaut).length}.`);
+L.push("");
 const URGENT = ["fiche manquante", "sans Rückweg", "sans banc AUS"];
 const dringend = zeilen.filter((z) => aktiv(z.prod) && z.fehler.some((x) => URGENT.includes(x)));
 L.push(`## URGENT — actives en prod (${PROD_DATEI}) avec fiche manquante, sans Rückweg ou sans banc AUS (${dringend.length})`);
 L.push("");
 L.push(`Prod : an ${zeilen.filter((z) => z.prod === "an").length} · valeur ${zeilen.filter((z) => z.prod.startsWith("valeur")).length} · aus ${zeilen.filter((z) => z.prod === "aus").length} · absente ${zeilen.filter((z) => z.prod === "absente").length} (sur les ${zeilen.length} clés de l'audit) ; ${[...prodWert.keys()].filter((k) => !alle.includes(k)).length} clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.`);
 L.push("");
-L.push("| Clé | Prod | Fiche | Serveur | Défauts |");
-L.push("|---|---|---|---|---|");
-for (const z of dringend) L.push(`| \`${z.k}\` | ${z.prod} | ${z.f ? `\`${z.f}\`` : "—"} | ${z.server ? "oui" : "non"} | ${z.fehler.join(" · ")} |`);
+L.push("| Clé | Prod | Fiche | Serveur | Défauts | Défaut AUS prouvé |");
+L.push("|---|---|---|---|---|---|");
+for (const z of dringend) L.push(`| \`${z.k}\` | ${z.prod} | ${z.f ? `\`${z.f}\`` : "—"} | ${z.server ? "oui" : "non"} | ${z.fehler.join(" · ")} | ${defZelle(z)} |`);
 L.push("");
 L.push("## Défauts et clés de paie, par classe principale");
 for (const c of KLASSEN) {
@@ -163,10 +170,19 @@ for (const c of KLASSEN) {
   L.push("");
   L.push(`### ${c} (${zs.length})`);
   L.push("");
-  L.push("| Clé | Prod | Fiche | Serveur | Autres défauts |");
-  L.push("|---|---|---|---|---|");
-  for (const z of zs) L.push(`| \`${z.k}\` | ${z.prod} | ${z.f ? `\`${z.f}\`` : "—"} | ${z.server ? "oui" : "non"} | ${z.fehler.filter((x) => x !== c).join(" · ") || "—"} |`);
+  L.push("| Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |");
+  L.push("|---|---|---|---|---|---|");
+  for (const z of zs) L.push(`| \`${z.k}\` | ${z.prod} | ${z.f ? `\`${z.f}\`` : "—"} | ${z.server ? "oui" : "non"} | ${z.fehler.filter((x) => x !== c).join(" · ") || "—"} | ${defZelle(z)} |`);
 }
+L.push("");
+const reliques = [...prodWert.keys()].filter((k) => !alle.includes(k)).sort();
+L.push(`## RELIQUES PROD — clés du relevé prod ni lues par le code ni nommées par une fiche (${reliques.length})`);
+L.push("");
+L.push("Relevé seulement : rien n'est retiré (décision COORD). « Lue » = méthode du manifeste (voir Méthode) ; une clé lue sous un autre nom, par un motif construit, ou seulement dans un fichier de paie (non ouvert) peut figurer ici.");
+L.push("");
+L.push("| Clé | Prod |");
+L.push("|---|---|");
+for (const k of reliques) L.push(`| \`${k}\` | ${prodVon(k)} |`);
 L.push("");
 L.push(`## Fiches sans clé identifiable dans le titre (${ohneSchluessel.length})`);
 L.push("");
