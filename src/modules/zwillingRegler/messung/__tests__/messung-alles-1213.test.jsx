@@ -204,7 +204,7 @@ describe("③ sources de l'écran", () => {
     expect(ausserLvMessen(null, { logik })).toBe(null);
   });
   it("schalter_fiche : le manifeste est à jour et ne montre aucune clé à l'écran", async () => {
-    // C3 (refus A9, règle COORD3 12:00Z) : scripts/messung-schalter-manifest.mjs (manifestBauen) lit les migrations « …lohn… » —
+    // C3 (refus A9, règle COORD3 12:00Z) : le script de manifeste de C lit les migrations « …lohn… » —
     // il n'est plus ni importé ni lancé ici. L'ACTUALITÉ du manifeste reste NON PROUVÉE jusqu'aux scripts de C ; la forme et
     // l'absence de clé en clair restent contrôlées sur le fichier lui-même, ci-dessous.
     const datei = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/messung/schalterManifest.json"), "utf8"));
