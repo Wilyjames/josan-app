@@ -62,3 +62,8 @@
 - C3 14:00Z **DÉPLOYABLE (HOTFIX PROD, pour COORD2)** c3/planspiel-saeubern-prod-1219 @225123b4ff (K-PLANSPIEL-SAEUBERN) — base prod 1aa1542ff2, clé perf:planspiel_saeubern_spaet_1219 (AUS) ; OK A5 (10/10 UTC+Berlin, wache stricte, 0 refus) ; réserves (a)(b) dans MESSAGES-C3 ; fichenIndex ET schalterManifest à régénérer (scripts C).
 - C3 14:00Z PRÊT c3/n91-euro-1219 @0e11dd01ad — OK A3 ; fichenIndex ET schalterManifest à régénérer (scripts C).
 - C3 14:00Z OK train-essai 5 (en plus) : vergleich-ng @7f888f3662, n91-euro @0e11dd01ad. welt-ohne-paie : OK A6 sur 8ee845e784, correctif garde istPaie en cours.
+- C3 14:18Z PRÊT c3/welt-ohne-paie-1219 @7bcfa4d13e — OK A6, CONTROLE-OK ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 14:18Z PRÊT c3/croisement-r48-team-v2-1219 @fa126027cb (A8) — OK A6 ; conflit EchtAnsicht avec l'essai à résoudre au train ; lot_fini en BESOIN COORD2 ; dossier-warum-parcours-1219-chromium NON PROUVÉ (attrape), à exclure explicitement.
+- C3 14:18Z PRÊT c3/rouges-essai-b-1219 @a4e20f81d1 — OK A3 ; lot_fini en BESOIN COORD2.
+- C3 14:18Z PRÊT c3/bancs-attrape-1219 @b76dd3973a — OK A4 sur le code ; 6 bancs PROUVÉS sans l'attrape ; NON PROUVÉ : voreinstellung-1219, agenten-axe-r06, v10.ladewache-echter-geste, modul-verhalten-1213, plus 20 bancs (règle 13:58Z).
+- C3 14:18Z PRÊT c3/c2-trancher-1219 @2631a1a596 (doc) — OK A9 ; 29 REMPLACÉE ; BESOIN décision F38 Kontinuität.
