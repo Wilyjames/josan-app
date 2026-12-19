@@ -13,6 +13,8 @@
 - **Compte 3 = toujours 15 fenêtres actives** sur du travail qui fait avancer le concept ou qui ferme un oubli. Pas de travail futile.
 - **Une fenêtre s'archive seulement quand son lot est EN-PROD** (`lot_fini.py --etat` → « FENÊTRES ARCHIVABLES »).
 
+- **MODÈLE DES FENÊTRES (ordre du Chef, 12:57Z, vaut pour les DEUX comptes)** : Opus = recherche et travail profond seulement (conception de lots concept, revue SELBST/K-REVUE, coordination, décisions paie, analyse de défauts). Travail MÉCANIQUE = Sonnet : rejouer des bancs, fusions/rebases, trains, régénérations par script, relevés visuels répétitifs, tri de rouges déjà classés, contrôles lot_fini. Haiku : comptages, ls-remote, relances simples, lecture de journaux. Toute nouvelle fenêtre : create_session avec model= (sonnet/haiku si mécanique). Une fenêtre Opus qui finit son travail profond et n'a plus que du mécanique rend son lot, on l'archive, et la suite part en Sonnet.
+
 ## 1. Outils (tous dans docs/plan-1217/controle/)
 | Outil | Quand | Effet |
 |---|---|---|
