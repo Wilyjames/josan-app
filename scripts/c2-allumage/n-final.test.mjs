@@ -20,14 +20,23 @@ const lauf = (datei) => {
 };
 
 describe("C2-ALLUMAGE-N-FINAL · clés nées depuis 4131c4860a", () => {
-  it("① alarm_vorrang (n° 53) vient après audit_12 (n° 4), « Dans n » = non ; pilot_p3 (n° 54) après pilot_1218 (liste de C)", () => {
+  it("① décisions COORD 2 : alarm_vorrang hors de l'ordre (« à ne pas allumer », doublon de I94) ; audit_12 (n° 4) seulement avec I94 ; pilot_p3 (n° 53) après pilot_1218", () => {
     const n = dansNLesen(text);
-    expect(ordre.indexOf("concept:v2_alarm_vorrang_1219")).toBeGreaterThan(ordre.indexOf("concept:v2_audit_12_1219"));
-    expect(ordre.indexOf("concept:v2_audit_12_1219")).toBeGreaterThanOrEqual(0);
-    const r53 = rows.find((r) => r.keys.includes("concept:v2_alarm_vorrang_1219"));
-    expect(prereqLesen(r53, rows).alle.flat()).toContain("concept:v2_audit_12_1219");
-    expect([n.get("concept:v2_alarm_vorrang_1219"), n.get("concept:v2_pilot_p3_1219")]).toEqual(["non", "non"]);
+    expect(ordre).not.toContain("concept:v2_alarm_vorrang_1219");
+    expect(aus.get("concept:v2_alarm_vorrang_1219")?.etat).toBe("à ne pas allumer");
+    expect(aus.get("concept:v2_alarm_vorrang_1219").raison).toMatch(/Doublon de I94/);
+    expect(text).toMatch(/^\| 4 \| `concept:v2_audit_12_1219` \|.*allumable SEULEMENT avec I94.*9430a45e28.*\*\*AUS\*\* \|$/m);
+    expect(n.get("concept:v2_pilot_p3_1219")).toBe("non");
     expect(rows.find((r) => r.keys.includes("concept:v2_pilot_p3_1219")).prereqText).toMatch(/concept:v2_pilot_1218/);
+  });
+
+  it("①bis I100 (keine-paie) est la condition préalable de g7_vorpruefung et k1_zweiter (dossier_1218), dans la table et dans les conditions du bloc", () => {
+    for (const k of ["v2audit:g7_vorpruefung_1218", "v2audit:k1_zweiter_1218"]) {
+      const re = new RegExp(`^\\| 5[12] \\| \`${k.replace(/[.:]/g, "\\$&")}\` \\|.*lot I100 posé.*keine-paie`, "m");
+      expect(text, k).toMatch(re);
+      expect(prereqLesen(rows.find((r) => r.keys.includes(k)), rows).alle.flat(), k).toContain("concept:v2_dossier_1218");
+    }
+    expect(text).toMatch(/seulement après le lot I100/);
   });
 
   it("② chat_ereignis (43) et audit_14_15 (5) restent dans l'ordre, une fois chacune, « Dans n » = oui ; neuberechnen est entrée dans n", () => {
@@ -53,18 +62,18 @@ describe("C2-ALLUMAGE-N-FINAL · clés nées depuis 4131c4860a", () => {
     for (const k of ["concept:v2_entscheidung_anlegen_1219", "concept:v2_glossar_1219"]) expect(ordre).not.toContain(k);
   });
 
-  it("⑤ pose-n.json lit la branche de alarm_vorrang ; l'outil sort 0 sur le document ; il REFUSE (c) une clé de projets mise dans l'ordre", () => {
+  it("⑤ pose-n.json lit la branche de pilot_p3 et alarm_vorrang ; l'outil sort 0 sur le document ; il REFUSE (c) une clé de projets mise dans l'ordre", () => {
     const cfg = JSON.parse(fs.readFileSync(path.resolve("scripts/c2-allumage/pose-n.json"), "utf8"));
     expect(cfg.refs[0]).toBe("origin/reprise/pose-1218-n-essai");
     expect(cfg.refs).toContain("origin/reprise/c2-corrige-delta-n-1219");
     const ok = lauf(DOC);
     expect([ok.code, ok.out.split("\n").filter((z) => /^\s+\([a-z]\) /.test(z))]).toEqual([0, []]);
-    // contre-épreuve : events_factures et auftrag_ein_fakt glissées dans l'ordre (lignes 55, 56), retirées de « Pas à poser »
+    // contre-épreuve : events_factures et auftrag_ein_fakt glissées dans l'ordre (lignes 54, 55), retirées de « Pas à poser »
     const ligne = (nr, k) => `| ${nr} | \`${k}\` | Büro | — | an | octet | oui | essai |`;
     const faux = text
       .replace(/^\| `concept:v2_events_factures_1219` \|.*\n/m, "")
       .replace(/^\| `concept:v2_auftrag_ein_fakt_1219` \|.*\n/m, "")
-      .replace(/^(\| 54 \| `concept:v2_pilot_p3_1219` \|.*\n)/m, `$1${ligne(55, "concept:v2_events_factures_1219")}\n${ligne(56, "concept:v2_auftrag_ein_fakt_1219")}\n`);
+      .replace(/^(\| 53 \| `concept:v2_pilot_p3_1219` \|.*\n)/m, `$1${ligne(54, "concept:v2_events_factures_1219")}\n${ligne(55, "concept:v2_auftrag_ein_fakt_1219")}\n`);
     expect(faux).not.toBe(text);
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "c2-n-final-"));
     const datei = path.join(tmp, "faux.md");
