@@ -99,14 +99,19 @@ const ECRANE = [
   ["Warum · Dossier", "dossier", 'section.v2w[data-warum]', [async (p) => { await p.locator("summary", { hasText: "Verdikte im Einzelnen" }).click(); }, klick('[data-geste="v2-warum"]')]],
   ["Dossier · 6 Warum?", "woche", '[data-anker="v2.warum.dossier"]', [klick('[data-anker="v2.wochenplan.band"] tr[data-baustelle="B"] button'), klick('[data-geste="v2-dossier"]')]],
   ["Ausführung", "ausfuehrung", '[data-anker="v2-ausfuehrung"]', [async (p) => { await p.locator('[data-dossier="ent-0000000000000001"]').first().waitFor(); }]],
-  ["Krise (P)", "krise", '[data-anker="v2.krise"]', []],
-  ["Krise 16:40 (P)", "krise", '[data-anker="v2.krise.1640"]', []],
+  ["Krise (P)", "krise", '[data-anker="v2.krise"]', [], "krise"],
+  ["Krise 16:40 (P)", "krise", '[data-anker="v2.krise.1640"]', [], "krise"],
 ];
 
 // Défauts LISTÉS, pas corrigés (voir docs/schalter/concept_v2_zugang_c1_1219.md, « Gelistet ») ; tout AUTRE défaut fait échouer le banc.
 export const GEMELDET = [
   // C2-PATCHS-JS 04 : DossierWarum.jsx:18 corrigé (« 0rem ») — plus rien de listé ; un retour du défaut fait échouer le banc.
 ];
+// C2-ZUGANG-ROUGES (I49) : la feuille n'est plus posée par V2Stil (Teile.jsx : garde warum-1218 ⑥, « aucune ligne ajoutée »),
+// mais par V2LageVoll.jsx et V2Dossier.jsx. L'hôte de la Krise, V2Krise.jsx (compte 1), est figé par la garde
+// warum-fahrten-1218 ③ : ses cibles restent à 2.25rem (36 CSS-px de haut) tant que le compte 1 n'a pas posé le patch
+// docs/plan-1217/compte2/besoins/zugang-rouges/01-V2Krise-ZugangC1Stil.patch. LISTÉ pour la Krise SEULEMENT.
+export const GEMELDET_KRISE = [/^cible < 2\.75rem \(\d+×36\) : /];
 
 let c, skript;
 beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 240000);
@@ -121,7 +126,7 @@ async function zeigen(page, szene, zone, gesten, zugang) {
 }
 
 describe("C2-ZUGANG-C1 · accessibilité des écrans V2 du compte 1 (pose m)", () => {
-  for (const [titel, szene, zone, gesten] of ECRANE) {
+  for (const [titel, szene, zone, gesten, extra] of ECRANE) { const liste = extra === "krise" ? [...GEMELDET, ...GEMELDET_KRISE] : GEMELDET;
     it(`${titel} · clé AN · 390/1440 · clair/sombre : aucun défaut hors liste`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
       const befund = []; let gesehen = 0;
@@ -133,8 +138,8 @@ describe("C2-ZUGANG-C1 · accessibilité des écrans V2 du compte 1 (pose m)", (
         gesehen += 1;
         const z = await page.evaluate((zz) => { const el = document.querySelector(zz); for (const d of el.querySelectorAll("details")) d.open = true; el.setAttribute("data-c2z", "1"); return '[data-c2z="1"]'; }, zone);
         await page.waitForTimeout(100);
-        for (const x of [...await pruefen(page, z, { breite }), ...await zugangPruefen(page, z, { breite })]) if (!GEMELDET.some((r) => r.test(x))) befund.push(`${wo} · ${x}`);
-        for (const x of await tastatur(page, z)) if (!GEMELDET.some((r) => r.test(x))) befund.push(`${wo} · ${x}`);
+        for (const x of [...await pruefen(page, z, { breite }), ...await zugangPruefen(page, z, { breite })]) if (!liste.some((r) => r.test(x))) befund.push(`${wo} · ${x}`);
+        for (const x of await tastatur(page, z)) if (!liste.some((r) => r.test(x))) befund.push(`${wo} · ${x}`);
         for (const x of page.anfragen) befund.push(`${wo} · réseau : ${x}`);
         for (const x of page.fehler) befund.push(`${wo} · erreur : ${x}`);
         await page.context().close();
@@ -147,14 +152,16 @@ describe("C2-ZUGANG-C1 · accessibilité des écrans V2 du compte 1 (pose m)", (
       expect([...new Set(befund)].filter(NUR_04), titel).toEqual([]);
     }, 240000);
   }
-  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, la liste garde son style d'avant, les cibles restent à 2.5rem", async (ctx) => {
+  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, aucune règle ZUGANG-C1, la liste garde le style de la pose", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
     const page = await seite({ browser: c.browser, skript }, { breite: 390, dunkel: false });
     await zeigen(page, "lageVoll", '[data-anker="v2.lage.voll"]', [], false);
     expect(await page.locator("style[data-zugang-c1]").count()).toBe(0);
-    expect(await page.locator("ol.v2l-kette").getAttribute("style")).toBe("list-style: none; margin: 0px; padding: 0px;");
-    const z = await zugangPruefen(page, '[data-anker="v2.lage.voll"]', { breite: 390 });
-    expect(z.some((x) => /^cible < 2\.75rem \(\d+×40\) : button\[geste\] « Festgestellt »$/.test(x))).toBe(true);
+    // pose m : le reset en ligne d'avant ; pose n : plus de style en ligne (la pose l'a retiré) — ① (aus-1219) prouve l'octet.
+    expect([null, "list-style: none; margin: 0px; padding: 0px;"]).toContain(await page.locator("ol.v2l-kette").getAttribute("style"));
+    // aucune règle de la feuille ZUGANG-C1 dans le document (la taille des cibles, elle, est celle de la pose : 2.5rem sur la
+    // pose m, déjà plus grande sur la pose n — C2-ZUGANG-ROUGES I49 ; ① de aus-1219 prouve le rendu AUS à l'octet).
+    expect(await page.evaluate(() => [...document.styleSheets].flatMap((f) => [...f.cssRules].map((r) => r.cssText)).filter((t) => t.includes(":root .v2e")))).toEqual([]);
     expect(page.anfragen).toEqual([]); expect(page.fehler).toEqual([]);
     await page.context().close();
   }, 120000);

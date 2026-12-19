@@ -208,3 +208,16 @@ zugang-c1 **`c6ed9a0a3b`**, rouges-pose-n **`85864e4dd9`** (finale), stil-cle `3
 ### ⑥₂ `c2-kontinuitaet-experte-1219` @ `552a36ae5a` — 3 conflits
 | BueroEcht.jsx, V2Zwilling.jsx | union garde 403 + Fachleute — reprise essai 1 (`610cef91f5`) |
 | fichenIndex.json | script |
+
+### ⑦₂ `c2-zugang-c1-1219` @ `c6ed9a0a3b` (nouvelle tête : ZUGANG-C1 **sans ligne dans Teile.jsx**, `ZugangC1Stil` monté écran par écran) — 7 conflits
+Les deux clés restent : `concept:v2_zugang_1219` (rouges-base, via integ) et `concept:v2_zugang_c1_1219`.
+| fichier | résolution |
+|---|---|
+| `Teile.jsx` | **pas de conflit** : reste la version rouges-base (`V2Stil = () => <style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style>`). La résolution STIL-CLE de l'essai 1 (`<ZugangC1Stil />` dans V2Stil) **ne s'applique plus** : zugang-c1 ne passe plus par Teile. |
+| `V2Dossier.jsx` l.11 | union des imports : n (`ArbeitsstandMarke`) + `import { ZugangC1Stil } …` (le rendu `<V2Stil /><ZugangC1Stil />` arrive sans conflit) |
+| `lage/V2LageVoll.jsx` l.14 | union des imports : n (`ArbeitsstandMarke`) + `import { lageKetteStil, ZugangC1Stil } …` |
+| `lage/V2LageVoll.jsx` l.50 | `<V2Stil /><ZugangC1Stil /><style>{v2ZugangAn() ? V2L_CSS + ZUGANG_LAGE_CSS : V2L_CSS}</style>` (les deux) |
+| `lage/V2LageVoll.jsx` l.127 | `style={v2ZugangAn() ? undefined : lageKetteStil()}` (comme essai 1) |
+| `__tests__/_c2-maquette-gemeinsam.js` (add/add) | n (comme essai 1) |
+| `zugangc1/__tests__/zugang-c1-1219-chromium.test.js`, `zugang-c1-planspiel-1219-chromium.test.js` (add/add) | fusion 3 voies sur `0e97524152`, sans conflit : `it.fails → it` de C2-PATCHS-JS (n) + bancs « pose m et pose n » de ZUGANG-ROUGES |
+| fichenIndex, schalterManifest, REGISTRE | scripts |
