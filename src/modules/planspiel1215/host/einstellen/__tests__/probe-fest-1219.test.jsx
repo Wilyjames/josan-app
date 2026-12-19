@@ -2,10 +2,11 @@
 // Les 4 lignes de org.sinne sans Probe possible (relevé PLANSPIEL-3, 1440) sont fermées au catalogue (planspiel.gen.js) :
 // zu: true (signaux de la paie) ou art « sperre » (règle fixe). Les entrées du banc sont LUES dans le catalogue généré (rien d'inventé).
 // ① AUS (clé absente, « aus », « AN », « true », « », « ein ») : festGeste → null ; zeilenFuer identique à sans clé.
-// ② AN : les 4 lignes deviennent grises (Schloss, bouton désactivé) — paie : phrase de la paie ; sperre : « Feste Regel ».
-// ③ AN : aucune autre ligne du catalogue ne change (toutes les clés ; seules les netz.signal.* fermées sont touchées) ;
-//    une ligne netz.signal.* réglable (tausch_offen) garde son stand.
-// ④ source : steuerung.js — même nombre de lignes que l'essai, 2 lignes complétées (import + la ligne du geste), l'expression d'avant dedans.
+// ② AN : les 4 lignes deviennent grises (Schloss, bouton désactivé) — paie : phrase de la paie ; sperre : « Feste Regel » ;
+//    idem pour les 6 lignes autonomie.* de org.haende (passe app-pruefen 1440, clé AN).
+// ③ AN : sur tout le catalogue, changent exactement les 11 lignes ouvertes comme réglables alors que le catalogue les ferme
+//    (avant : stand « geste » ; après : « grau ») ; une ligne netz.signal.* réglable (tausch_offen) garde son stand.
+// ④ source : steuerung.js — même nombre de lignes que la prod, 2 lignes complétées (import + le retour « geste »), l'expression d'avant dedans.
 // ⑤ gardes : ni paie lue, ni réseau, ni écriture ; fiche.
 import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
@@ -28,6 +29,8 @@ const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
 const ALLE = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true };
+const HAENDE = ["autonomie.grenze.geld", "autonomie.grenze.sonst", "autonomie.grenze.stufe5", "autonomie.verlauf.stufe3", "autonomie.verlauf.stufe4", "autonomie.garde_fous"];
+const ELF = ["netz.signal.abwesenheit_offen.zuordnung", "netz.signal.monat_nicht_abschliessbar.zuordnung", "netz.signal.kanal.eskalation_laeutet_immer", "netz.signal.einmal", ...HAENDE, "autonomie.netz_skala"];
 const ZIEL = ["netz.signal.abwesenheit_offen.zuordnung", "netz.signal.monat_nicht_abschliessbar.zuordnung", "netz.signal.kanal.eskalation_laeutet_immer", "netz.signal.einmal"];
 
 /** Toutes les entrées { "k": … } du catalogue généré (objets JSON équilibrés, chaînes respectées). */
@@ -75,6 +78,11 @@ describe("fix:planspiel_probe_fest_1219", () => {
     const html = renderToStaticMarkup(h(Einstellen, { element: { id: "org.sinne", name: "Sinne", einstellungen: ZIEL.map(eintrag) }, profil: "chefin", rechte: ALLE }));
     for (const k of ZIEL) expect(html, k).toMatch(new RegExp(`data-key="${k.replace(/\./g, "\\.")}" data-stand="grau" disabled=""`));
     expect(html).not.toMatch(/data-stand="geste"/);
+    karte({}); expect(zeilenFuer({ einstellungen: HAENDE.map(eintrag) }, "chefin", ALLE).map((x) => x.stand)).toEqual(HAENDE.map(() => "geste"));
+    karte({ [K]: "an" });
+    const zh = zeilenFuer({ einstellungen: HAENDE.map(eintrag) }, "chefin", ALLE);
+    expect(zh.map((x) => x.stand)).toEqual(HAENDE.map(() => "grau"));
+    expect(zh.map((x) => x.warum)).toEqual(HAENDE.map(() => FEST_GRAU.satz));   // sperre : règle fixe, jamais la phrase de la paie
   });
 
   it("③ AN : aucune autre ligne du catalogue ne change ; une netz.signal.* réglable garde son stand", () => {
@@ -82,9 +90,9 @@ describe("fix:planspiel_probe_fest_1219", () => {
     for (const e of KAT) {
       karte({}); const vor = zeilenFuer({ einstellungen: [e] }, "chefin", ALLE);
       karte({ [K]: "an" }); const nach = zeilenFuer({ einstellungen: [e] }, "chefin", ALLE);
-      if (JSON.stringify(vor) !== JSON.stringify(nach)) geaendert.push(e.k);
+      if (JSON.stringify(vor) !== JSON.stringify(nach)) { geaendert.push(e.k); expect(`${e.k} ${vor[0].stand}→${nach[0].stand}`).toBe(`${e.k} geste→grau`); }
     }
-    expect([...new Set(geaendert)].sort()).toEqual([...ZIEL].sort());
+    expect([...new Set(geaendert)].sort()).toEqual([...ELF].sort());
     const t = eintrag("netz.signal.tausch_offen.zuordnung"); expect(t).toBeTruthy();
     karte({ [K]: "an" }); expect(festGeste([t], t.k)).toBeNull();
   }, 60000);
@@ -95,9 +103,10 @@ describe("fix:planspiel_probe_fest_1219", () => {
     expect(neu.length).toBe(alt.length);
     const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
     expect(g).toHaveLength(2);
-    expect(g[0][0]).toBe(`${g[0][1]}   import { festGeste } from "./festZeilen1219.js";`);
-    expect(g[1][1]).toBe("    const z = gesteFuer(e.key);");
-    expect(g[1][0]).toContain("const z = festGeste(roh, e.key) || gesteFuer(e.key);");
+    const vorher = "{ ...basis, stand: \"geste\", gesteId: g.id, darf: !warum, probeDarf, warum, satz: g.name }";
+    expect(g[0][0]).toBe(`${g[0][1]}   import { festZeile } from "./festZeilen1219.js";`);
+    expect(g[1][1]).toBe(`    return ${vorher};`);
+    expect(g[1][0]).toContain(`    return festZeile(roh, ${vorher});`);
   });
 
   it("⑤ gardes", () => {
