@@ -15,6 +15,9 @@ Lue dans la carte des clés que l'appelant passe déjà aux moteurs (`lage.karte
 | E-L3 `tore.js:129` | « Stufe n: Josan führt den bestehenden Geste aus. » | « Stufe n: Josan führt den bestehenden Schritt aus. » |
 | E-L4 `zulaessigkeit.js` (punkte, point 1) | « Geste und eigene Schutzregel » | « Schritt und eigene Schutzregel » |
 
+**Valeurs par défaut posées** : aucune valeur à régler ; les mots sont ceux de la colonne « proposition » de la source
+`docs/plan-1217/audit/AUDIT-14-15.md` (l. 152-155, E-L1 à E-L4).
+
 **Rückweg** : clé absente ou ≠ "an" (« aus », « AN », « true », vide) → les textes d'avant, à l'octet ; les moteurs `concept:v2_ausfuehrung_1216`
 (« an » en prod) rendent exactement la même sortie qu'avant. En base : rien n'est écrit — après l'arrêt de la clé, rien ne reste.
 
