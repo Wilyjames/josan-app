@@ -37,8 +37,8 @@ export function releve(karte = {}) {
     schalterLeserSetzen(() => karte);
     if (panne) for (const k of PANNE) leseFehlerMelden(k, Object.assign(new Error("banc : 503"), { status: 503 }));
     const p = panne ? "panne" : "ok";
-    out[`dc-leer-${p}`] = R(h(DatencenterDossiers, { dossiers: { gruppen: [], ohneZeiger: [], systemErzeugt: [], deckungGemessen: true, fehlendeQuellen: null }, onFiche: () => {} }));
-    out[`dc-null-${p}`] = R(h(DatencenterDossiers, { dossiers: null, onFiche: () => {} }));
+    out[`dc-leer-${p}`] = R(h(DatencenterDossiers, { dossiers: { gruppen: [], ohneZeiger: [], systemErzeugt: [], deckungGemessen: true, fehlendeQuellen: null }, onFiche: () => {}, nichtGelesen: panne }));   // la prop que pose DatencenterView (ignorée sur la base : même HTML)
+    out[`dc-null-${p}`] = R(h(DatencenterDossiers, { dossiers: null, onFiche: () => {}, nichtGelesen: panne }));
     for (const drole of ["einsatzleiter", "geschaeftsfuehrung", "verwaltung"]) out[`post-${drole}-${p}`] = R(h(DispoPosteingang, { drole, michId: "m-banc", michName: "Banc" }));
     out[`faden-abt-${p}`] = R(h(DispoFaden, { faden: { id: "a_dispo_banc", abteilungId: "dispo" }, me: { id: "m-banc", name: "Banc" }, tt, drole: "einsatzleiter" }));
     out[`faden-bs-${p}`] = R(h(DispoFaden, { faden: { id: "b_banc_1" }, me: { id: "m-banc", name: "Banc" }, tt, drole: "einsatzleiter" }));

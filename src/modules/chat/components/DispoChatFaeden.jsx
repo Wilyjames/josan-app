@@ -56,7 +56,7 @@
 //  la loi de la maison interdit — et c'est ce « P » que Wilfrid a lu à l'écran.
 // ============================================================
 import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js";
+import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js"; import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // fix:dossier_audit_3_1219
 import { chatRepository } from "../repository.js";
 import { fadenGlockenEmpfaenger } from "../pultAntwort.js";
 import { wochenFaeden, darfDispoChatSchreiben,
@@ -279,7 +279,7 @@ function FadenMeta({ faden, tt }) {
 export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, nurLesen, onZurueck }) {
   const michId = (me && me.id) || null;
   const michName = (me && me.name) || "";
-  const konv = useKonversation(faden.id, michId, { michName });
+  const konv = useKonversation(faden.id, michId, { michName }); const fadenGefallen = useLeseFehler(auditQuellen(faden.id ? ["chat:konv:" + faden.id] : null)) || (dossierAudit3An() && !!konv.fehler);   // fix:dossier_audit_3_1219
   const rk = useReaktionen(faden.id, { aus: !faden.id, stand: konv.list.length, ichName: michName });   // étape 4
   const [txt, setTxt] = useState("");
   const [busy, setBusy] = useState(false);
@@ -439,8 +439,8 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
               })}
             </Fragment>
           )) : (
-            <div className="hint">{faden.abteilungId ? tt("Noch keine Nachricht")
-              : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}</div>
+            <div className="hint">{faden.abteilungId ? tt(leerText(fadenGefallen, NICHT_GELESEN.faden, "Noch keine Nachricht"))
+              : tt(leerText(fadenGefallen, NICHT_GELESEN.faden, "Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋"))}</div>
           )}
         </div>
 
