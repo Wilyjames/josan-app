@@ -42,3 +42,5 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A36 | C 01:07 | fiches sans Empfehlung : audit16 (RACCORD), terrain_l1 (TERRAIN), selbst_rueckgaengig (SELBST), vernetzung_rueckgaengig (B) → chaque propriétaire écrit « Empfehlung: an/aus » + raison dans sa fiche ; C les ajoute ensuite à allumage-pose-n | RACCORD, TERRAIN, SELBST, B | donné 01:08 |
 | A37 | C 01:07 | neuberechnen_1219 sans fiche (signalPlan.js l.365) ; zwilling:chat_ereignis_1219 absente d'ETAT-CIBLE.json (= F55) | compte 2 | REPONSES 01:08 |
 | A38 | PLANSPIEL-3 01:09 | rouges de base e1a1bffb40 : pilot-173-174 2/17 (fiches concept-v2-* ↔ plan ; signal d arrêt BESOIN COMPTE 1) + fuhrpark/diag-1119-fuhrpark-pdf (ROUGES 403) | B diag / ROUGES | donné |
+| A39 | TERRAIN 01:28 | Planspiel innen.js:217 : droit aux noms `namen: PLANSPIEL_PROFILE.includes(profil)` (liste à la main schalter.js:10) → doit venir de role_permissions (même résultat attendu : les 15 BUERO), clé AUS | QUELLEN (AVANT A16) | donné 01:18 |
+| A40 | TERRAIN 01:28 | la Liste (planspiel:liste_1218) n'est montée nulle part ; listeSchichtSetzen sans appelant → c'est H6 de P | P (H6) | en file chez P |
