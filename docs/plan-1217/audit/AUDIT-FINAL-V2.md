@@ -318,5 +318,88 @@ rejouer ». Les 3 LANGUE sont 2.2g, l. 707 et la moitié LANGUE de l. 696 ; s'y 
 4. **Trois décisions bloquent des exigences** et ne relèvent pas du code : prix réels (grave n° 7), périmètre par chantier
    (n° 9 et §10.1 n° 9), consignation de la langue (l. 823).
 
+## Fermeture (19.12.2026, 02:00 UTC — ordre COORD 01:46)
+
+Les 61 lignes « ouvertes » (31) et « moteur seul » (30) du bilan, relevées par script
+dans les tableaux ci-dessus (colonne 1 = ligne de ce fichier), croisées avec `CORRECTIONS-AUDIT.md` (A1–A45) et `POSE-N-LISTE.md`
+(n° 1–98), au 19.12 01:50Z. États : **corrigée** (sha), **en cours** (A-id ou attribution COORD), **ORPHELINE** (personne ne l'a ;
+la dernière colonne propose la fenêtre).
+
+| Bilan | corrigée | en cours | orpheline |
+|---|---:|---:|---:|
+| Lignes | 8 | 31 | 22 |
+
+Ce que C a corrigé lui-même (doc et langue ; aucun petit câblage sous clé n’était orphelin et sans décision) : la LANGUE (2.2g, l. 696, l. 707 ; n° 74), le commentaire de
+`kalender.js:11` (`reprise/c-fermeture-1219` 9e12f6dad0). Les autres orphelines sont du code ou des décisions : elles sont
+proposées, une ligne chacune. Les 30 « moteur seul » sont le constat T3 : COORD les a confiées à V2 (00:47) ; **aucune n'a
+d'A-id** — à ouvrir si V2 les prend une par une.
+
+| Ligne | Section | Id | Bilan | État au 19.12 | Porteur / action proposée |
+|---|---|---|---|---|---|
+| 95 | Les 10 manques les | 7 | ouvert | ORPHELINE — décision | Chefin (prix réels, ÉTUDE-1 lot H n° 1) : à porter par COORD, pas de code |
+| 97 | Les 10 manques les | 9 | ouvert | ORPHELINE — décision | Chefin + COORD : périmètre par chantier ; ensuite V2-RACCORD câble `verdiktFuer` |
+| 113 | §01 · La promesse  | 1.1d | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 114 | §01 · La promesse  | 1.2b | ouvert | ORPHELINE | V2-TERRAIN : 4ᵉ groupe « zu prüfen » dans `ansicht/lage/modell.js` GRUPPEN, sous clé AUS (écran Lage) |
+| 115 | §01 · La promesse  | 1.3e | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 116 | §01 · La promesse  | 1.4a | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 117 | §01 · La promesse  | 1.4b | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 126 | §02 · Ce que montr | 2.1c | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 128 | §02 · Ce que montr | 2.2d | ouvert | ORPHELINE | V2-TERRAIN : bannière + 3 gestes (annulations), sous clé AUS |
+| 129 | §02 · Ce que montr | 2.2e | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 130 | §02 · Ce que montr | 2.2f | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 131 | §02 · Ce que montr | 2.2g | ouvert | corrigée | n° 74 `0a0caa03ae` (LANGUE, „Schichten prüfen“) |
+| 132 | §02 · Ce que montr | 2.3b | ouvert | ORPHELINE | V2-RACCORD : `zeit/lage.js:72` ne dit « gemeinsame Besetzung noch offen » que si le contrôle commun n'a pas tourné (clé AUS) |
+| 133 | §02 · Ce que montr | 2.4c | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 134 | §02 · Ce que montr | 2.4d | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 135 | §02 · Ce que montr | 2.5b | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 149 | §04 et §05 · Intég | Planning : accord · inscription · confir… | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 150 | §04 et §05 · Intég | N28 : pièce reçue · association confirmé… | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 152 | §04 et §05 · Intég | LN : transporter objet, version, cas, **… | ouvert | ORPHELINE | V2-MZ : `warum/modell.js` `fallLink` avec échéance et retour attendu |
+| 153 | §04 et §05 · Intég | T08 : bande premium à chaque largeur… | ouvert | ORPHELINE | V2-RACCORD : banc de largeur de la bande premium (T08), bancs seulement |
+| 154 | §04 et §05 · Intég | T12 : rapprocher les alertes d'une même … | ouvert | ORPHELINE | V2-TERRAIN : relier `LvWaechter` au regroupement par cause (T12) |
+| 155 | §04 et §05 · Intég | Tuile → dossier + période + retour, prou… | ouvert | ORPHELINE | V2-MZ : tuile → dossier + période + retour (hôtes épinglés : par un hôte hors épingle) |
+| 156 | §04 et §05 · Intég | 5.3 Un seul vocabulaire de la relation… | ouvert | ORPHELINE | compte 2 : unifier `dossier/beziehung.js:17` et `zeit/vertraege.js:19` (un seul vocabulaire), sous clé AUS |
+| 157 | §04 et §05 · Intég | Argent : aucune promesse d'envoi des piè… | ouvert | ORPHELINE — à rejouer | V2-RECETTE : rejouer la phrase client « 72 h » (AUDIT-04-05 l. 34) ; le serveur est déjà conforme |
+| 165 | §06 · La vérité de | A06-1 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 166 | §06 · La vérité de | A06-2 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 168 | §06 · La vérité de | A06-4 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 169 | §06 · La vérité de | A06-5 | ouvert | ORPHELINE | compte 2 : `zeit/zahlen.js:155` rouge seulement avec date **et** responsable, sous clé AUS |
+| 170 | §06 · La vérité de | A06-6 | ouvert | ORPHELINE | compte 2 : geste 2 même périmètre (`zahlen.js:173`, `l0:104`), sous clé AUS |
+| 171 | §06 · La vérité de | A06-7 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 172 | §06 · La vérité de | A06-8 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 180 | §07 · Le moteur de | 7.4 n° 5 : personne sans réponse jamais … | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 181 | §07 · Le moteur de | 7.5 n° 6 : candidats incertains gardés p… | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 183 | §07 · Le moteur de | n° 7 : bureau, titulaire ou suppléant, a… | ouvert | en cours — T4 confié à V2 par COORD (00:47) | V2 (bureau réel ; source dans un fichier de la liste paie : ne pas l'ouvrir) |
+| 184 | §07 · Le moteur de | n° 9 : préférences véhicule / matériel /… | ouvert | ORPHELINE — donnée | COORD : décider si ces préférences existent ; sans donnée, aucun code |
+| 185 | §07 · Le moteur de | 7.5 n° 2 : **priorité contractuelle** pa… | ouvert | ORPHELINE | compte 2 : champ « priorité contractuelle » dans `kern/vertrag.js`, sous clé AUS |
+| 186 | §07 · Le moteur de | Cohérence documentaire : `ressourcen/kal… | ouvert | corrigée | `reprise/c-fermeture-1219` 9e12f6dad0 (commentaire `kalender.js:11` → `concept-v2-ressourcen-1219.md`) |
+| 195 | §08 · Le jumeau in | ④ Réserve **définie par la direction**… | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 196 | §08 · Le jumeau in | ⑥ Kilomètres, notifications, charge indu… | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 197 | §08 · Le jumeau in | Effet d'une acquisition : heures **et co… | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 210 | §09 · Une crise co | 8.2 via 9.4 : deux plans identiques ≠ de… | ouvert | corrigée (sous clé) | `concept:v2_krise_finition_1218` (P-B, pose n) : `belastungFinition` dit « dieselbe Lösung » |
+| 211 | §09 · Une crise co | l. 681 : « contre 225 € à l'ancienne » n… | ouvert | corrigée (sous clé) | finition P-B : « Vorher lag P2 +225 € über P0 » (`belastungFinition`) |
+| 212 | §09 · Une crise co | l. 694 : responsable de **chaque** confi… | ouvert | corrigée (sous clé) | n° 46 `1a2fe5e05a` (F37, `concept:v2_bestaetigung_verantwortlich_1219`) |
+| 213 | §09 · Une crise co | l. 696 : coût du repli dit à 16:25 ; « V… | ouvert | corrigée | finition P-B (« Rückfall auf A und B jetzt: … ») + n° 74 `0a0caa03ae` (« Mietwagen V-L erhalten. ») |
+| 214 | §09 · Une crise co | l. 707 : « Bett-C » dans le titre (ident… | ouvert | corrigée | n° 74 `0a0caa03ae` (titre « ein Bett ») ; finition P-B aussi |
+| 226 | §10.1, §10.2 et 16 | 6 | ouvert | corrigée (sous clé) | `concept:v2_liste_karte_1219` (c2 c1932b05d8, pose n ; allumage § 2) |
+| 228 | §10.1, §10.2 et 16 | 9 | ouvert | ORPHELINE — décision | même décision que le grave n° 9 (périmètre par chantier) |
+| 229 | §10.1, §10.2 et 16 | 10 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 230 | §10.1, §10.2 et 16 | 11, 12 | ouvert | ORPHELINE — preuve | V2-RECETTE : bancs « fin de suppléance sur les liens » et « historique même périmètre » |
+| 255 | §10.4 Mein digital | E-1 objectif du jour… | moteur | en cours — A1 (V2) | `mitAudit104` à monter ; `HeuteZuerst.jsx` existe déjà sur `a256184cca` (compte 2) |
+| 256 | §10.4 Mein digital | E-2 trois actions = V2 + Schritte + Auft… | moteur | en cours — A1 (V2) | idem E-1 |
+| 260 | §10.4 Mein digital | E-6 une alerte obligatoire urgente garde… | ouvert | ORPHELINE | B : la lecture serveur des alertes porte l'échéance (priorité d'une alerte urgente) |
+| 263 | §10.4 Mein digital | E-9 filtre « für mein Profil » dans la l… | ouvert | ORPHELINE | V2-MZ : filtre « für mein Profil » dans la liste commune, sous clé AUS |
+| 280 | §11 · Le travail d | 2 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 281 | §11 · Le travail d | 8 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 282 | §11 · Le travail d | 10 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 283 | §11 · Le travail d | 16 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 285 | §11 · Le travail d | 22 | moteur | en cours — T3 confié à V2 par COORD (00:47), sans A-id | écran à monter (constat T3) |
+| 286 | §11 · Le travail d | 25 | ouvert | ORPHELINE | compte 1 (BESOIN COMPTE 1) → V2-RACCORD : les quatre listes sur données réelles |
+| 287 | §11 · Le travail d | 28 | ouvert | ORPHELINE | V2-MZ : `ansicht/mz/modell.js:196` résumé des décisions au retour (protocole réel) |
+| 288 | §11 · Le travail d | 29/30 | ouvert | ORPHELINE | V2-SELBST : fin réelle de la suppléance (pas 24 Uhr) ; le relais perd la vue, lien et assistant compris |
+
+Hors compte (écrits en texte, § 10.3 / 10.6 / 10.7) : 9 lignes du concept, non reprises ici ; la plupart relèvent de la finition
+P-B et de F37 (déjà au tableau, l. 210-214).
+
 *Tranche suivante : §12–§20 (concept l. 878–1800, ÉTUDE-2, AUDIT-10-5-12 suite, AUDIT-12, -13, -14-15, -16, -17, -18-20,
 -19, AUDIT-PLANSPIEL).*
