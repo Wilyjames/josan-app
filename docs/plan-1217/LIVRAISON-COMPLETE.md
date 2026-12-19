@@ -495,7 +495,7 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-seul-epingles-1219-tete | cb60fced42 | LIVRER (générateur _montagesFremd ; remplace 63cd7c2ead) |
 | reprise/c2-seul-sur-tete-1219b | 1eb6792378 | DOCS-BANC (tableau I148 / I148b, chaîne V2Ausfuehrung → paie levée) |
 | reprise/c2-seul-sicht-ma-hors-v2-1219 | 4bfd589bbc | EN COURS (I156 : banc Chromium hors V2, preuve indépendante de e9a847e3d3) |
-| reprise/c2-seul-sicht-ma-hors-v2-korrektur-1219 | a274156f9e | REMPLACÉE PAR reprise/c2-seul-ma-nur-id-1219 e9a847e3d3 (une seule clé homonyme ; décision C2 05:03Z) — ne pas poser |
+| reprise/c2-seul-sicht-ma-hors-v2-korrektur-1219 | a274156f9e | DÉJÀ DEDANS (essai : fusion 276 e683b1a197, tête 39748265ab). Décision C2 rectifiée à 05:22Z : la clé ma:sicht_nur_ich_1219 reste (bande raccord7, quellen.js, Dein Stand) ; correctif fiche + LECTEUR par I156 |
 
 Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-banc-kopie-1219, selbst-d1-recht-1219, quellen-t4-lage-1219.
 
