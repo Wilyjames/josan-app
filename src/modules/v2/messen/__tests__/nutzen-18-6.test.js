@@ -157,3 +157,15 @@ describe("clé concept:v2_messen_1219 AUS → app identique", () => {
     expect(t).toMatch(/Lohn\/Projekte : manuell, auf Wunsch des Chefs/);
   });
 });
+
+// C2-MUTATION-BANCS (I44) : Math.round → Math.floor dans std() et pct() restait vert. Cas où l'arrondi compte.
+describe("C2-MUTATION-BANCS · concept 18.6 · arrondis au plus proche", () => {
+  it("2 sur 3 = 66,7 % (pas 66,6 %)", () => {
+    const z = (id, h) => ({ id, bereitAm: 100, pruefbar: true, hindernisse: h ? [{ bekanntSeit: 50 }] : [] });
+    expect(falschBereit([z("a", true), z("b", true), z("c", false)]).text).toContain("(66,7 %)");
+  });
+  it("57 min = 1 Std. (0,95 arrondi au plus proche), 51 min = 0,9 Std.", () => {
+    const t = nichtErbrachteStd([{ id: "s1", fest: true, ausfall: "endgueltig", minuten: 57 }, { id: "s2", fest: true, ausfall: "offen", minuten: 51 }]).text;
+    expect(t).toBe("Endgültig nicht erbracht: 1 Std. · noch offen: 0,9 Std. · getrennt, nie addiert");
+  });
+});

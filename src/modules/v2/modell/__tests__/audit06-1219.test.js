@@ -154,3 +154,12 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
     expect(r.dateien.filter((p) => /lohn|woche\.js$|vertretungQuelle|lohnPruefung/i.test(p))).toEqual([]);
   });
 });
+
+// C2-MUTATION-BANCS (I44) : R1 Math.round → Math.floor restait vert (les cas tombaient juste). Cas où l'arrondi compte.
+describe("C2-MUTATION-BANCS · concept 6.6 · arrondi au dixième le plus proche", () => {
+  it("plan 10 Std., messbar 7,34 Std. : 2,7 Std. ohne Messung (pas 2,6)", () => {
+    const s = messbarkeitSatz({ planStunden: 10, messbarStunden: 7.34, belegtStunden: 7.34 });
+    expect([s.ohneMessung, s.abgleichOffen]).toEqual([2.7, 0]);
+    expect(s.text).toContain("2,7 Std. bleiben ohne Messung.");
+  });
+});
