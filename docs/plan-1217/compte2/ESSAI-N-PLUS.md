@@ -395,3 +395,38 @@ Branche partie de l'essai 1 (`7e0e41d19a`, pose n `d740a110be`) : la plupart des
 | `zugangc1/__tests__/zugang-c1-aus-1219.json` | essai 2 (une entrée par pose, format lu par le banc de I49) |
 | générés | scripts |
 Pris de DEFAUTS sans conflit : fiches kontinuitaet-experte / neuberechnen / ressource-rueckkehr, `pilot/plan.js` (+4 clés), bases de chiffres-einsatz, paie-garde-graphe, montages-c2, zugang-1219, liste-karte (+chromium), inverse-reel, doublon-strategie (+ `_zwillingEchtP.js`), patchs compte 1 dans `besoins/defauts-essai-n/`.
+| `docs/schalter/concept-v2-zugang-c1-1219.md` (après bancs) | union : texte I49 + « App identisch (unverändert). » de DEFAUTS (c2-fichen : 3 → 2 manques) |
+
+### Vérification « build réel » de `init_logic$17` (demande de la COORDINATION 2)
+Sur la pose n du moment `c66236039a` (⊃ `e009364b97`) : `npx vite build`, toutes les `VITE_SUPABASE_*` à faux → OK, 144 js, 0 hôte réel.
+Page servie (`python3 -m http.server` sur `dist/`), ouverte dans Chromium sous un nom d'hôte « staging » redirigé vers 127.0.0.1
+(sur 127.0.0.1, le garde-fou `keinRueckfallAufProduktion` refuse de démarrer : normal). Démarrage : 0 pageerror, 0 erreur console ;
+puis `import()` de **chacun des 143 morceaux JS** de `dist/assets` dans la page : **0 erreur, aucune trace d'`init_`**.
+Même tête : `c2-zugang-1219-chromium` 19/19 rouges. **Verdict : banc cassé (paquet IIFE de la scène), pas l'app.**
+Sonde : `/tmp/claude-0/s/949925453404/scratchpad/probe.cjs` (hors dépôt).
+
+### Contrôles de l'essai 2 après SENS + DEFAUTS (tête `9187f4748c` + fiche zugang-c1)
+- keine-paie 367/367 ; graphe paie 65 chaînes, 0 fautive ; hf-ios vert ; build factice 161 assets, 0 hôte réel.
+- 90 bancs, UTC = Berlin : **75 verts, 15 rouges** (avant SENS/DEFAUTS : 69 / 21).
+- Pose n à cet instant : `f07082ce10` (non prise). `c2-corrige-delta-n-1219` @ `a463b2d3c3` : non prise (pas de feu vert).
+
+### Rouges : 21 → 15
+**Devenus verts (6)** : pilot-p3 (17/17), pilot-1218 (16/16), zugang-1219 (7/7), inverse-reel (20/20), doublon-strategie (15/15), paie-garde-graphe (5/5).
+| # | banc | cause aujourd'hui | propriétaire | qui |
+|---|---|---|---|---|
+| 1 | pilot-173-174 (1/17) | nouvelle fiche `concept-v2-perf-1219.md` (arrivée par l'intégration récente, lot solveur/perf) sans clé dans `pilot/plan.js` ; les 4 clés de DEFAUTS sont bien là | c2 | C2-INTEGRATION ou DEFAUTS |
+| 2 | c2-fichen (1/7) | 2 manques, tous deux fiches du compte 1 : `concept-v2-bestaetigung-verantwortlich-1219.md` (patch `2-fiche-bestaetigung-rueckweg-compte1.patch`), `fix-ereignis-frist-vorwaerts-1219.md` (DB) | compte 1 | BESOIN COMPTE 1 |
+| 3 | sicht-1218 (1/17) | porte unique à poser dans `anschluss/` | compte 1 | patch `3-porte-zwilling-sicht-compte1.patch` |
+| 4 | warum-dossier-aus (3/4) | base livrée en patch `04-warum-dossier-aus-base.patch` (zone compte 1) | compte 1 | BESOIN COMPTE 1 |
+| 5 | montages-c2-1219 (1/8) | correction DEFAUTS faite sur zugang-c1 `0e97524152` ; l'essai 2 a zugang-c1 I49 `c6ed9a0a3b` (montage par écran) → 3 hôtes comptés autrement | c2 | DEFAUTS + ZUGANG-ROUGES (accorder) |
+| 6 | liste-karte-1219 (1/9) | même raison : base attendue de `3f90aad9e1` (I49) non retrouvée | c2 | idem |
+| 7 | zugang-c1-aus-1219 (1/4) | empreintes I49 par pose pure (m, n `d740a110be`) : aucune pour la pose n actuelle | c2 | ZUGANG-ROUGES (`ZC1_AUS_SCHREIBEN` sur la pose n pure du moment) |
+| 8 | liste-karte-1219-chromium (4/4) | `init_logic$17` (paquet de banc, pose n) | compte 1 | BESOIN COMPTE 1 (cycle kraftstoff) |
+| 9 | c2-zugang-1219-chromium (19/19) | idem | compte 1 | idem |
+| 10 | zugang-c1-1219-chromium (9/9) | idem | compte 1 | idem |
+| 11 | c2-recette-an-1219-chromium (no tests) | fiche `fix-ereignis-frist-vorwaerts-1219.md` (préfixe `fix-`) | c2 | C2-RECETTE-AN |
+| 12 | ziel-haus-1219 (1/12) | `ziel/voreinstellung.js` (EINSTELLEN-A, pose n) appelle `zielSuche(` en direct | c2 | C2-EINSTELLEN |
+| 13 | architektur-16-1-2 (1/97) | arêtes `ausfuehrung → autonomie`, `dossier → autonomie, zeit` (voreinstellung.js d'EINSTELLEN-B, pose n) | c2 | C2-EINSTELLEN |
+| 14 | einmal-1219 (1/12) | 73 chemins « lohn » atteints dans le graphe de l'original (rouge aussi sur integ seule) | c2 | C2-EINMAL-PUR |
+| 15 | ergebnis-1218 (1/5) | 2 bancs c2 importent l'écran Ergebnis | compte 1 | BESOIN COMPTE 1 (P) |
+**Totaux : 15 rouges — c2 8, compte 1 7** (dont 3 par la même cause `init_logic$17`).
