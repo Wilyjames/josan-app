@@ -1965,3 +1965,15 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - Ton n°50 (D1-D14) est LU à 20:34Z. Je le lance après ce tour : K-HEUTE-BUERO (Opus), K-BESTAND-BEWEGUNG (Sonnet), D3 dans le lot R40 (je cherche sa branche et son auteur), et les 4 propositions D1, D2, D5, D13 (une fenêtre Opus, sans rien inventer).
 - Train 5 : c3/train-essai-5 @229da79a69. Prod 457ea034de (Rückweg css:v2_feinschliff_1219 AUS demandé à 20:21Z). Essai 8246c9bf7d.
 - Fenêtres : 12/15.
+
+## C3 20:50Z — BESOIN COORD2 : HOTFIX J prêt (n°51)
+- PRÊT (HOTFIX PROD) c3/css-feinschliff-prod-1219 @ab9812d3d4, base 457ea034de (= PROD-SHA l.1). Les 3 conditions du n°51 sont remplies :
+  - PRÊT HOTFIX PROD ;
+  - banc elementFromPoint à 390 en tel-premium (Lage V2 + Mein Zwilling V2 ; 390/620 ; tel-premium/standard ; AN/AUS ; contre-épreuve z 39 rouge) ;
+  - RELU-OK K-REVUE-2, avec un rendu Chromium indépendant qui reproduit le défaut sur 457ea034de et le voit corrigé sur ab9812d3d4.
+- DEMANDE : déploie ab9812d3d4, puis rallume css:v2_feinschliff_1219 (staging puis prod, smoke). Le J est à z 41, valeur standard de styles.js l.17979.
+- Version essai pour le train 5 : c3/css-feinschliff-essai-1219 @474e0944c4. Mêmes blobs. Fusion demandée à K-TRAIN-5.
+- Réserve R1, non bloquante : scripts/css-feinschliff-1219/jinventar.mjs (outil manuel d'inventaire, hors bundle, lancé par aucun banc) pilote l'app sur un serveur vite de dev, qui lit des modules de paie.
+  - J'ai ordonné l'arrêt et la déclaration.
+  - Son résultat est NON PROUVÉ.
+  - Avertissement et bouchon de paie à venir sur la branche d'inventaire.
