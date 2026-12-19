@@ -232,7 +232,7 @@ describe("④ clé AN : les vues réelles", () => {
     expect(lage).toContain("Einsätze dieser Woche");
     for (const id of ids) { expect(lage).toContain(`data-verdikt="${id}"`); expect(wp).toContain(`data-verdikt-id="${id}"`); }
     expect(wp).toContain("Ost · Mi 16.12., 6–14 Uhr");
-    expect(wp).toMatch(/150 · offen/);   // le code de fonction de la maison (normFunktion : SAKRA → 150)
+    expect(wp).toMatch(/150 SA · offen/);   // le code de fonction de la maison (normFunktion : SAKRA → 150) ; R2 (19.12, COORD) : écriture officielle funktionsLabel « 150 SA »
     expect(dossier).toContain("MA-01 · Mo 14.12., 22–6 Uhr");
     expect(vgl).toContain("P1 · mit Verstärkung je offenem Posten");
     expect(vgl).toContain("nicht gemessen");

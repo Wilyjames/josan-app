@@ -27,7 +27,7 @@ import { lageErgebnis, _lageErgebnisVergessen } from "../../modules/zwillingRegl
 import { V2LageKopf } from "../../modules/v2/ansicht/V2LageKopf.jsx";
 import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung, bestaetigungGelesen, V2_BESTAETIGT_UNGELESEN } from "../../modules/v2/ansicht/quote/quoteEcht.js";
 
-const STRENG = process.env.I161B_STRENG === "1";
+const STRENG = process.env.I161B_STRENG !== "0";   // 19.12 (V2 r2-fix, fusion prod) : patch C1 I161b/01 POSÉ → strict par défaut ; I161B_STRENG=0 = ancien constat
 if (typeof TOR.appTorTeil("faul") !== "function") TOR.appTorSetzen({ faul: FAUL.faul });
 const ECHT = "concept:v2_echte_daten_1217";
 const BASIS = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", [ECHT]: "an" };

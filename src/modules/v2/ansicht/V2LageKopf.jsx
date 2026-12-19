@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 /* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT de la semaine arrive par la prop `lage` (hôte Leitstand.jsx, leitstandPremium/lageErgebnis.js) */
-import { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "./schalter.js"; import { stammDazu } from "./stammqualitaet/stammHost.jsx";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */
+import { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "./schalter.js"; import { stammDazu } from "./stammqualitaet/stammHost.jsx";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */   import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from "./quote/quoteEcht.js";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js"; import { wiederDa } from "./warum/ruecksprung.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
@@ -18,8 +18,8 @@ import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } fro
 
 function Inhalt({ lage, onGehZu }) {
   const [dossier, setDossier] = useState(false);
-  const r = lage == null ? null : lage;   // T4 : le résultat déposé par l'hôte (même calcul, même objet) ; sans hôte : rien de mesuré
-  const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);
+  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage]);   // T4 : le résultat déposé par l'hôte (même calcul) ; R2 I161b : sans confirmation non lue (AUS : même objet) ; sans hôte : rien de mesuré
+  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(r ? r.kette : null), r ? r.kette : null), [r]);
   const roh = useV2Verdikte(referenzVerdikte); const verdikte = roh || [];   // HOTFIX7 : clé AN non lue → null (jamais la copie) → « nicht gelesen »
   const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);
   return (
