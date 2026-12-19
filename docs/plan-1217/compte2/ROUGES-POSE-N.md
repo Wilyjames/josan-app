@@ -17,3 +17,25 @@ reprise/c2-rouges-base-1219 (commits cités, ou fusion entière dans un arbre je
 
 BESOIN COMPTE 1 : ligne « **Profil** : » (allemand) dans docs/schalter/concept-v2-parallel-1218.md et concept-v2-vertraege-echt-1218.md (fenêtre V2) :
 absente même sur pose-1218-m @e1543740a3 ; c'est le dernier rouge de pilot-173-174 ① (17/17 dès que les deux lignes sont là, vérifié dans un arbre jetable).
+
+## Suite — rouges vus sur pose n @2dabda9b7e + c2-integration @3fe2e0148c + c2-rouges-base + c2-rouges-pose-n (arbre jetable, conflits selon POSE-N-DELTA-C2)
+
+Preuve finale (UTC et Europe/Berlin, chaque banc seul, --maxWorkers=1, grep vide) : t12 6/6 · lot6 10/10 · maxalter-band 4/4 · montages-c2 8/8 · ma-optionen 11/11 ·
+tafel 15/15 · warum-fahrten 23/23 · architektur-16-1-2 97/97 · signal-eintraege 19/19 · vergleich-r11 10/10 · zeit 33/33 · rueckkehr 15/15 · keine-paie 348/348 ·
+hf-ios 3/3 · sicht-1218 17/17 (AVEC les 2 patchs du compte 1 ci-dessous). Build factice : 161 assets, 0 hôte réel.
+
+| Banc | Cause | Correctif (branche @ sha) | À prendre par B |
+|---|---|---|---|
+| architektur-16-1-2 ⑤ | F30 ressourcen/rueckkehr.js (dans la pose n) importait personal/lesen/planLesen.js → arête ressourcen → personal hors §1b | copie de `personSchluessel` sur la même ligne, égalité prouvée (≈410 cas) ; contre-épreuve : copie altérée → rouge — c2-rouges-pose-n @ dddd250cef (commit isolé, cherry-pickable sur l'intégration) | oui |
+| signal-eintraege-1219 (2) | besoins-c2 (compte 1) a recopié les 4 types dans signalPlan.js ; le banc disait « pas encore » | le banc vérifie la recopie : une fois, sous concept:v2_signal_eintraege_1219, même nom/canal/délai/moment/fin/pas/1er destinataire, destinataires ⊆ les nôtres ; contre-épreuve : délai changé → rouge — c2-rouges-pose-n @ 882827996b | oui |
+| montages-c2-1219 ④ | rouge AUSSI sur c2-rouges-base seule (V2LageVoll : 3 lignes C2-ZUGANG + 2 montages > 4) ; pose n : lignes V2-MZ, QUELLEN, TERRAIN, P-B, warum sur les hôtes ; QuellenBand 106 lignes (R7) contre 89 | 1058-c : `_montagesFremd.js` = 28 paires exactes [ligne d'aujourd'hui, ligne de base] + 1 morceau exact ; QuellenBand comparé à la pose m d25b2dccd9 quand R7 est là ; même règle, limite 4 ; contre-épreuves : espace dans une ligne QUELLEN → rouge, 5e ligne → rouge — c2-rouges-base @ 8a9c38a39d | oui, par c2-rouges-base |
+| ma-optionen-1219 ④ | rouge AUSSI sur c2-rouges-base (C2-AUDIT-RESTE, 2 lignes) ; pose n : QUELLEN standOder (+1 LIGNE : 131/130), RECETTE-AN (2 lignes) ; MaHeute/App changés depuis la pose l par le compte 1 | 6 paires exactes (null = ligne d'un autre lot retirée) ; MaHeute/App : aucune mention de ma-optionen et le lot 30e53ca546 ne les touche pas ; contre-épreuves → rouge — c2-rouges-base @ aaa9e835d5 | oui, par c2-rouges-base |
+| warum-fahrten-1218 ③ (F54 suite) | avec l'intégration, V2Krise porte aussi C2-FRISTEN-FRAGIL (import + enveloppe du retour) | 2 paires exactes de plus — c2-rouges-pose-n @ 85864e4dd9 | oui |
+| tafel-1219 | — | DÉJÀ LÀ : c2-rouges-base 8ee063b7cc (vert ici 15/15) | par c2-rouges-base |
+| sicht-1218 ④ | 2 lecteurs de anschluss/echt.js hors anschluss : ansicht/zwilling/reel.js (c2 F28, lit le calcul brut l.a/l.g/l.welt et filtre lui-même) et ansicht/zwilling/echt.js (compte 1, DOSSIER 3482bb771c, `montagVon`) | aucun correctif c2 seul n'est possible sans toucher anschluss (zone interdite) : reel.js n'a pas d'appelant dans LAUF_LESER (ReelModi ← V2Zwilling), le rendre « pur » déplace le rouge. Patchs prêts : `patchs-rouges-pose-n/01-sicht-reel-anschluss.patch` (reel.js → anschluss/reelEcht.js, inscrit dans LAUF_LESER et AUSGAENGE ; reel.js devient un relais `export *` ; zwilling-reel lit les deux sources) et `02-sicht-zwilling-echt-montagVon.patch` (une ligne, montagVon recopié à l'identique). Avec les deux : sicht 17/17, zwilling-reel 24/24, zwilling-graphe 17/17, wochen-montag 7/7, zwilling-echt 16/16, keine-paie 348/348 | BESOIN COMPTE 1 (V2-RACCORD pour 01, DOSSIER pour 02) ; s'appliquent sur pose n + intégration |
+
+BESOIN COMPTE 1 (à jour) :
+1. sicht-1218 : appliquer les patchs 01 (V2-RACCORD, anschluss) et 02 (DOSSIER, zwilling/echt.js).
+2. pilot-173-174 ① : ligne « **Profil** : » dans concept-v2-parallel-1218.md et concept-v2-vertraege-echt-1218.md (seul rouge restant, 16/17).
+3. chiffres-einsatz-1215 ⑤ : `src/styles.js` diffère de la base 68cdb3a561 (compte 1, hors c2).
+4. lot6-konvergenz : planspiel1215/lesen/quartiere.js → v2/kern (PLANSPIEL-2 E5) — déjà admis dans la pose n @d740a110be.
