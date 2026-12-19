@@ -135,3 +135,9 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 122 | terrain-a59 (V2TerrainMa sans bestaetigung, porte depuis MaHeute ; garde kein-bestaetigung-import) | 5e374b0ee9 | TERRAIN | base 712e099b4b |
 | 123 | raccord-a52 T08 (banc largeur bande premium) | c99ec46e67 | RACCORD | harnais seul (annoncé n°120 à B : même lot) |
 | CLÉS 02:31 | fix:zeit_berlin_ma_1218, fix:planungspanel_1218, netz:app_config_wache → AN staging puis prod (C §16.1–16.3, code en prod) | — | COORD | smoke 8/8, logs 20 min sans erreur |
+| 124 | c-fermeture (commentaire) | 9e12f6dad0 | C | LIVRAISON-COMPLETE A (ROUGES) |
+| 125 | v2-mz-ba1-garde (banc) | 88ff55f7b8 | V2/MZ | banc seul |
+| 126 | c9-v2 (banc kein-freies-identifiant) | d346e47ce4 | C | banc seul |
+| 127 | planspiel3-e8 (1 ligne de banc) | 57c2dc7242 | PLANSPIEL-3 | banc seul |
+| À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 9d2b630041 (altWeg1217, 21 conflits) → C | — | — | sur la tête de l'essai |
+| ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
