@@ -245,8 +245,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   (HeuteZuerst sans fixProfileSicht1216 → akteurKarte ; keine-paie vert pour lui) ; alerte keine-paie zweiterStand (A60, PLANSPIEL-3) ;
   A52 (a) T08 PRÊT c99ec46e67 (banc largeur bande premium 17/17) ; (b) n°25 BLOQUÉ : r33 sans données tagesbericht (0 ligne) — 3 voies proposées.
 
+- 19.12 ~02:40 UTC : A52 (b) n°25 PRÊT reprise/raccord-buero-listen-1219 @a96ee906bb (base 436faa2846, voie 3 validée COORD) :
+  relais hors V2 tagesbericht/v2BueroRelais.js (planLesen + fristen woche, 1 ligne complétée chacun) → appStandTeilMelden ;
+  v2/resilienz/bueroEcht.js (traeger lu dans les cases serveur, sans traegerAm ; « Bearbeitungsdauer nicht gemessen ») ;
+  anschluss/bueroListen.js + lage.js sous concept:v2_buero_listen_1219 AUS ; banc PGlite 4/4 UTC+Berlin (rouge sans relais) ;
+  voisins verts ; préexistants : keine-paie zweiterStand (A60), zeit bestaetigung/hooks.js (QUELLEN 87096688a2).
+
 ## PRÉSENT
-- A52 (b) n°25 : attente du choix COORD (voie 3 par défaut : câblage lecture réelle sous clé AUS).
+- Aucun lot en cours : attente du prochain ordre COORD (vérification staging de n°25 par COORD).
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.

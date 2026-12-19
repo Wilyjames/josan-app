@@ -102,7 +102,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 90 | raccord A44 (garde rückgängig = miroir serveur zwilling_regler_garde) | d2211dd0b6 | RACCORD | |
 | 91 | raccord A36 (fiche audit16 : Empfehlung aus) | 9ffa4fd3f6 | RACCORD | |
 | 92 | dossier A30 (glossaire corrigé + volet Begriffe, clé concept:v2_glossar_1219) | 9855818ce0 | DOSSIER | |
-| 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218) | 1629017257 (WIP, chiffres à venir) | MZ | |
+| 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218 AUS = dist identique ; MZ à froid −3,0 s) — REMPLACE 1629017257 et 0d63f6b580 | 37ccd0b036 | MZ | PRÊT 02:41, bancs UTC+Berlin verts ; après pose en prod : allumer build-schalter.json |
 | 94 | c-lage-null (V2LageVoll.jsx:30 garde null) | 26298b1683 | C | |
 | 95 | c-fichen-2 (6 fiches complétées, docs) | ceb89c8169 | C | |
 | 96 | dossier-lauf-leser (3 lecteurs ajoutés à LAUF_LESER, sicht-1218 vert) | 1105ac10f8 | DOSSIER | |
@@ -131,3 +131,37 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 118 | raccord-rouges-base-n2 (zeit V2_HOSTS + app-kopplung base R7) | 17037b8945 | RACCORD | base e19e77461b ; bancs seuls |
 | 119 | c-fermeture-2 (A49 4 groupes, A50, A46 Preis nicht gelesen, A48 préférences nicht gelesen) | 4c66524113 | C | base 712e099b4b ; clé fix:v2_fermeture_1219 |
 | PROD 02:28 | reprise/pose-1219-wenn = cff1236f3d + PLANSPIEL-2 c9992ec3b3 (« Wenn? » 390) | c9992ec3b3 | COORD | build factice rc 0 (0 vrai hôte), staging puis prod, bundle index-BB3Y_N-V.js servi, smoke |
+| 121 | quellen-a61 porte (kern/appTor.js + appFaul, filler supabase.js:581 / FaulerBildschirm:216, SignalMarken guéri, 6 hôtes faul) | ff1328994c | QUELLEN | sur #111 ; cliquet .jsx 50→49 |
+| 122 | terrain-a59 (V2TerrainMa sans bestaetigung, porte depuis MaHeute ; garde kein-bestaetigung-import) | 5e374b0ee9 | TERRAIN | base 712e099b4b |
+| 123 | raccord-a52 T08 (banc largeur bande premium) | c99ec46e67 | RACCORD | harnais seul (annoncé n°120 à B : même lot) |
+| CLÉS 02:31 | fix:zeit_berlin_ma_1218, fix:planungspanel_1218, netz:app_config_wache → AN staging puis prod (C §16.1–16.3, code en prod) | — | COORD | smoke 8/8, logs 20 min sans erreur |
+| 124 | c-fermeture (commentaire) | 9e12f6dad0 | C | LIVRAISON-COMPLETE A (ROUGES) |
+| 125 | v2-mz-ba1-garde (banc) | 88ff55f7b8 | V2/MZ | banc seul |
+| 126 | c9-v2 (banc kein-freies-identifiant) | d346e47ce4 | C | banc seul |
+| 127 | planspiel3-e8 (1 ligne de banc) | 57c2dc7242 | PLANSPIEL-3 | banc seul |
+| 128 | dossier-a63-garde-1219 (A63 : nichtBuero suit zwillingBuero sous fix:v2_dossier_garde_1219, F50 inchangée AUS) | df327dbc57 | DOSSIER | a63 9/9 + voisins verts |
+| 129 | planspiel-v2-1218 lot ③ (intérieur d'Ablauf, planspiel:ablauf_innen_1218 AUS, lecture seule) | d7ee63beb5 | PLANSPIEL | 30/30 UTC+Berlin, sécu 9/9, build 0 hôte |
+| 130 | quellen-a61-n-1219 (= #121 A61 résolu avec #107 sur SignalMarken:15 + zeit.test V2_HOSTS 4af95a1f8d) — REMPLACE #121 ff1328994c | 1eac85cb73 | QUELLEN | zeit 33/33, app-tor 4/4, keine-paie 422/423 (zweiterStand) |
+| 131 | raccord-buero-listen-1219 n°25 A52(b) (Vertretungsplan + Fristen dans appStand/v2Lage, concept:v2_buero_listen_1219 AUS, sans migration) | a96ee906bb | RACCORD | 4/4 pglite UTC+Berlin, voisins verts, build 0 hôte |
+| 132 | p-liste-1218 (bancs H6 Liste, câblage déjà dans l'essai) | d7b74cd00e | P | banc seul |
+| 133 | motif-mz-bancs-1219 (5 harnais chromium : motif ?worker&url, faux « skipped » → verts) | 89aec5766a | ROUGES | harnais seul, UTC+Berlin verts |
+| 134 | planspiel-vorladen-1219 (perf:planspiel_vorladen_1219 AUS : préchargement du code Planspiel pour BUERO_PROFILE, ville −1,3 s) | 1a8e72b93c | SELBST | 8/8 UTC+Berlin, build 0 hôte ; mz-1218 rouge App.jsx préexistant |
+| 135 | v2-recette-an-c1-1218 (recette AN 33 clés, rapport + scripts ; 0 défaut hors terrain_1217/echte_daten) | 80e623b337 | V2 | docs/scripts seul ; 23 clés concept:v2_* allumées STAGING 02:45Z, prod après verdict CSS V2 |
+| 136 | mz-baenke-basis-1219 (banc mz-1218 ⑥ base App.jsx = R7-FIX, 30/30) | 56f43a687a | MZ | banc seul |
+| 137 | c-quellenband-a61-1219 (A61 : QuellenBand + V2Krise par la porte, keine-paie .jsx 49→17 ; contient #130) | 196bffae7b | C | zufuhr 5/5, zeit 33/33, keine-paie 422/423 (zweiterStand) |
+| 138 | planspiel2-innen-ablauf-titel-1219 (InnenAnsicht : « nicht gelesen » au lieu de 0 ; liens Ablauf nommés) — base PROD, candidat hotfix avec PLANSPIEL-3 visuel | 8067cb0c6d | PLANSPIEL-2 | innen-ansicht 40/40, chromium 2/2 UTC+Berlin |
+| 139 | c2-seul-zyklus-couche-1219 (I105 n°1) | 7d2cd7fc6b | COMPTE 2 | 1 commit sur 88ae62f970 |
+| 140 | c2-seul-lookbehind-banc-1219 (I105 n°3) | 219e2dbe66 | COMPTE 2 | banc |
+| 141 | c2-seul-garde-cycles-1219 (I109) | 7399d46a85 | COMPTE 2 | 1 commit sur 88ae62f970 |
+| 142 | c2-seul-defauts-1219 (I106 n°3) | 3d3b1fbb41 | COMPTE 2 | 2 commits sur f07082ce10 |
+| 143 | c2-seul-r33-1219 (I115, banc seul) | 2492304cde | COMPTE 2 | banc |
+| 144 | c2-seul-a54-appelants-1219 (A54 final, remplace dc1bca2297/aae4a12beb) | ddd6faafd4 | COMPTE 2 | 4 commits + merge 436faa2846 |
+| 145 | c2-seul-audit-10-4-1219 (I112) | bbe613d570 | COMPTE 2 | 1 commit sur 88ae62f970 |
+| 146 | c2-seul-reinheit-paie-1219 (I117 ① : Gegenprobe kern.test ne LIT plus 72 fichiers de paie → 0) | 7ff8148471 | COMPTE 2 | PRIORITAIRE (garde paie) ; + maLohnSicht.js ajouté à PAIE (décision COORD 02:47) |
+| 147 | c2-seul-zyklus-traeger-1219 (I99 ① fix:v2_zyklus_traeger_1219 AUS ; Projekte rien d'automatisé) | 668b3b989c | COMPTE 2 | 2 commits sur 436faa2846 |
+| 148 | c2-seul-nutzen-bilanz-1219 (I99 ② V2Nutzen « Veränderungen im Zeitraum », lecture seule, sans montant) | cf08a6bb0d | COMPTE 2 | 1 commit sur 436faa2846 |
+| 149 | PATCHS compte 2 à appliquer par P : besoins/lookbehind-gen/01 (PRIORITAIRE, régression nameSaeubern du n°78) puis régénérer fiche.gen.json par script ; besoins/choix-tor/01 (option 1 : anfrageTor seule entrée, liste FERMÉE) ; besoins/audit-final-reste/01 (après #147) et 02 | — | P | branches c2-patch-* à venir |
+| 150 | mz-schnell-an-1219 (build-schalter.json VITE_PERF_MZ_SCHNELL_1218 = an ; APRÈS #93) | a5000eea21 | MZ | build AN 161 assets, 0 hôte, Planspiel ouvert |
+| 151 | c24-garde-f-essai-1219 (remplace c24-garde-f-1217 9d2b630041 : bancs ablaeufe-1216 réellement exécutés + dokumente-schirm, 3 listes régénérées par script ; altWeg déjà dans l'essai) | eb71a1a907 | C | bancs/docs seuls, verts UTC+Berlin |
+| À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
+| ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
