@@ -111,6 +111,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_lage_1217", phase: "pilot", sieht: LEITUNG, was: "Lage-Zeile" },
   { key: "concept:v2_ecran_lage_voll_1218", phase: "pilot", sieht: LEITUNG, was: "Lage vollständig" },
   { key: "concept:v2_warum_1218", phase: "pilot", sieht: LEITUNG, was: "Warum? zu einem Verdikt" },
+  { key: "concept:v2_liste_karte_1219", phase: "pilot", sieht: LEITUNG, was: "Liste oder Karte in der Lage" },   // C2-ROUGES-BASE ef0ec17eb0 (partiel, I142) : fiche dans n, seule clé « pilot » du bloc
   // Vorbereitung — alle Profile mit Wochenplan, Signale an die Träger
   { key: "concept:v2_assistent_1218", phase: "vorbereitung", sieht: PLAN, was: "Josan-Assistent liest das Modell" },
   { key: "concept:v2_ecran_mz_1217", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling" },
