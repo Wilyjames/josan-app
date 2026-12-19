@@ -396,4 +396,28 @@ describe("R9 — fermeture locale de vite.config.js", () => {
     const ohne = lauf({ "vite.config.js": "export default {};\n" });
     expect(ohne.gruen, ohne.grund).toBe(true);
   });
+
+  it("D5 (K-REVUE-3 23:55Z) : membre calculé non littéral APPELÉ (ou new) → ROUGE, quel que soit l'objet ; lu sans appel → VERT", () => {
+    const lauf = (d) => synthetisch(d, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })));
+    const rouges = {
+      "D5-1 const k = \"con\"+\"structor\" ; (() => {})[k](…)()": 'const k = "con" + "structor";\n(() => {})[k]("return 1")();\n',
+      "D5-2 p[[\"con\",\"structor\"].join(\"\")](…)()": 'const p = () => {};\np[["con", "structor"].join("")]("1")();\n',
+      "C3-g appel optionnel o[k]?.()": 'const o = {};\nconst k = "a";\no[k]?.();\n',
+      "new (o[k])()": 'const o = {};\nconst k = "a";\nnew o[k]();\n',
+      "globalThis[Symbol.for] APPELÉ": 'const X = Symbol.for("a");\nglobalThis[X]();\n',
+    };
+    for (const [n, text] of Object.entries(rouges)) {
+      const v = lauf({ "vite.config.js": text });
+      expect(v.gruen, n).toBe(false);
+      expect(v.grund, n).toMatch(/NON PROUVÉ \(import calculé\)/);
+    }
+    const temoins = {
+      "membre calculé lu sans appel": 'const o = { a: 1 };\nconst k = "a";\nconst v = o[k];\nexport const w = [v, o[k] + 1];\n',
+      "membre calculé LITTÉRAL appelé": 'const o = { a() { return 1; } };\nexport const v = o["a"]();\n',
+    };
+    for (const [n, text] of Object.entries(temoins)) {
+      const v = lauf({ "vite.config.js": text });
+      expect(v.gruen, n + " : " + v.grund).toBe(true);
+    }
+  });
 });

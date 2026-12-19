@@ -347,3 +347,32 @@ scripts/lib/banc-ohne-prod.mjs:62, :104, :138. Journal 0 refus ; worktrees retir
     0 ligne sur les 3 fichiers, puis passe complète relancée (tableau ci-dessus).
 11. Mon pré-grep de 23:51Z était pipé dans `cut`, ce qui masquait son code de sortie (« 0 trouvé » ne pouvait pas s'afficher). Il a été
     relancé avec un COMPTE de lignes : 0, 0, 0.
+
+## Correction D5 (REFUS LÉGER de K-REVUE-3, 23:55Z, sur 3206f3ae4e)
+- Règle unique ajoutée à la liste blanche : **un membre calculé NON littéral qui est le callee d'un appel, d'un appel optionnel ou d'un
+  `new` → « calculé », quel que soit l'objet** (y compris `globalThis[X]` admis par ②, s'il est APPELÉ).
+- Contre-épreuves (test 13), ROUGES : D5-1 `const k = "con" + "structor"; (() => {})[k](…)()`, D5-2
+  `p[["con","structor"].join("")]("1")()` ; + 1 à moi : appel optionnel `o[k]?.()` ; + `new o[k]()`, `globalThis[Symbol.for]()` appelé.
+  Témoins VERTS : membre calculé lu sans appel (`o[k]`, `o[k] + 1`) ; membre calculé LITTÉRAL appelé (`o["a"]()`).
+- Pré-grep compté d'abord : 13:58Z 0/0/0 ; NATIF 3/2/3. ARRÊT, puis chaque ligne expliquée avant le lancement :
+  `fermeture.mjs:2` et `:4`, `vite-config-fermeture-1219.test.js:1` et `:21` sont des commentaires ;
+  `hors-service-1219.test.js:49`, `:50` et `:52`, `vite-config-fermeture-1219.test.js:85` sont des chaînes écrites dans des fichiers
+  synthétiques, lues par le parseur, jamais chargées.
+
+| racine | UTC | Europe/Berlin | fermeture | exceptions utilisées |
+|---|---|---|---|---|
+| branche | 13/13 (23:58:17Z) | 13/13 (23:58:18Z = 00:58:18) | 9, 0 paie, 0 calculé | 4 lignes |
+| prod be0b77c3a3 | 13/13 (23:58:19Z) | 13/13 (23:58:21Z) | 9, 0 paie, 0 calculé | 4 lignes |
+| train 6 @50093c2de2 | 13/13 (23:58:22Z) | 13/13 (23:58:24Z) | 12, 0 paie, 0 calculé | 5 lignes + importOhnePaie |
+| hors-service-1219 | 7/7 (23:58:25Z) | 7/7 (23:58:26Z) | — | — |
+Journal 0 refus ; worktrees retirés + prune.
+
+## LIMITES (NON PROUVÉ par ce banc) — à garder à jour
+1. **Une valeur calculée d'abord stockée, puis appelée** : `const F = p[k]; F(…)`. La liste blanche voit le membre calculé LU (admis),
+   puis un appel d'identifiant ordinaire ; elle ne suit pas les valeurs. Ce cas n'est PAS prouvé.
+2. **Un autre processus** : `spawn`, `fork`, `exec` ou `execFile` avec `--import` (ou un autre chargeur) dans ses arguments (R1 de
+   K-REVUE-3). C'est hors de la fermeture de vite.config.js ; `spawn` et `fork` ne sont pas des noms sensibles.
+3. **Du contenu de paie sous un nom neutre** : le test de paie se fait par le NOM (chemin, et cible de chaque lien symbolique). Un fichier au
+   nom neutre dont le contenu serait de la paie n'est pas détecté.
+4. (Rappel) Les exceptions admises sont des textes figés : `importOhnePaie` (fonction entière) et 5 lignes exactes (4 exigées partout, la 5e
+   seulement si `scripts/paie-garde.mjs` est dans la fermeture). Ce qu'elles couvrent n'est prouvé que par leur justification écrite.

@@ -217,6 +217,8 @@ function weisseListe(ast) {
   for (const [n] of alle) if ((n.type === "ClassMethod" || n.type === "ClassPrivateMethod") && !n.computed && n.key && n.key.type === "Identifier" && n.key.name === "constructor") ok.add(n.key);
   // contrôle de CHAQUE occurrence sensible
   for (const [n, e, k] of alle) {
+    // D5 (K-REVUE-3 23:55Z) : un membre calculé NON littéral qui est le callee d'un appel ou d'un new → calculé, quel que soit l'objet
+    if ((n.type === "CallExpression" || n.type === "OptionalCallExpression" || n.type === "NewExpression") && n.callee && (n.callee.type === "MemberExpression" || n.callee.type === "OptionalMemberExpression") && n.callee.computed && !istLit(n.callee.property)) { calc("membre calculé non littéral appelé (obj[expr](…) ou new obj[expr](…))", n); continue; }
     if (ok.has(n)) continue;
     const formatModule = n.type === "StringLiteral" && n.value === "module" && e && e.type === "ObjectProperty" && k === "value" && !e.computed && ((e.key.type === "Identifier" && e.key.name === "format") || (e.key.type === "StringLiteral" && e.key.value === "format"));   // ③
     if (n.type === "StringLiteral" && MOD_STRINGS.has(n.value) && !formatModule) { calc(`chaîne « ${n.value} » hors import admis`, n); continue; }
