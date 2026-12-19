@@ -5,7 +5,7 @@
 //  même pas chargé (import à la demande) → hôte identique à l'octet. `buero` : le compte a un profil du bureau (noms
 //  visibles, règle du Chef du 18.12) ; un compte Mitarbeiter seul → seulement des nombres. `onGehZu` : celui de l'hôte.
 // ============================================================
-import { faul } from "../../../../components/FaulerBildschirm.jsx";
+import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
 import { stammQualitaetAn } from "../../stammqualitaet/schalter.js";
 
