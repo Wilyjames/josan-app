@@ -5,7 +5,12 @@
 //  d'un autre jour montrée). Corrigé dans graph.js (clé concept:v2_zwilling_graphe_1219) ; la liste (clé AUS) est inchangée.
 //  Semaine INVENTÉE (anschluss/__tests__/_echtWelt.js).
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+// I175 C2-GRAPH-UK-ID : chargement transitif de la paie sous le surveillant → vi.mock par NOM (recette BUEHNE-KERN.md,
+// noms relevés chez les importeurs, jamais en ouvrant la paie). Un vi.mock avec fabrique ne lit pas le fichier réel.
+vi.mock("../../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));
+vi.mock("../../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));
+vi.mock("../../../../lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { karteEcht, karteFiltern } from "../reel.js";
 import { graphDaten } from "../graph.js";
 import { echtStand, echtWoche, PERSONEN } from "../../../anschluss/__tests__/_echtWelt.js";
