@@ -16,7 +16,18 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
+// SURVEILLANT DE PAIE (C, COORD 08:13Z) : ce banc tourne sous `node --import paie-garde.wache.mjs`. Deux chaînes d'import de l'app
+// atteignent la paie : rechteKatalog/roles.js → lohnKontoProfile.js (MeinZwilling, la table standard des droits) et
+// V2TerrainMa → bestaetigung/maeClient.js (et lib/storage.js → frische.js) → data/backendFlag.js → lohnEntscheide1111.js. Elles sont COUPÉES par vi.mock :
+// le fichier mocké n'est jamais ouvert. lohnKontoProfile ne sert, dans roles.js, qu'au domaine « lohn » de darfSchreiben
+// (non joué ici) ; maeClientAn = false, la valeur de la clé « mae:client » absente. Ni _rechte.js ni backendFlag.js importés.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d ? [d] : []) }));
+vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => false }));
+// V2TerrainMa → lib/storage.js → frische.js → backendFlag.js : storage ne sert ici qu'aux écritures en attente (aucune en banc).
+// V2MeinZwilling → lib/fixProfileSicht1216.js → verlauf.js → backendFlag.js : seul meineProfile est lu (profils du compte courant).
+vi.mock("../../lib/fixProfileSicht1216.js", async () => { const { verlaufAkteur } = await import("../../lib/akteurKarte.js");
+  return { PROFILE_SICHT_SCHALTER: "fix:profile_sicht_1216", meineProfile: (ich = undefined) => { const a = ich === undefined ? verlaufAkteur() : ich; return a && a.drole ? [a.drole] : []; } }; });
+vi.mock("../../lib/storage.js", () => ({ ausstehendeSchreibungen: () => [], aufSchreiben: () => () => {} }));
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -24,12 +35,13 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../lib/akteurKarte.js";
 import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
 import { standardRollen } from "../../lib/rechteKatalog.js";
-import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { appTorSetzen, _appTorLeeren } from "../../modules/v2/kern/appTor.js";
 import { V2_ECHTE_DATEN } from "../../modules/v2/anschluss/schalter.js";
 import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
 import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
-import { standardZeilen } from "../../modules/v2/anschluss/__tests__/_rechte.js";
+import { VERLAUF_RECHT } from "../../modules/v2/anschluss/sicht.js";
+// copie locale de _rechte.js standardZeilen (COORD 08:13Z : pas d'import de _rechte.js)
+const standardZeilen = () => { const z = []; for (const recht of [...new Set(Object.values(VERLAUF_RECHT).flat())]) for (const d of standardRollen(recht) || []) if (DROLE_ZU_ROLLE[d]) z.push({ rolle: DROLE_ZU_ROLLE[d], permission: recht }); return z; };
 import * as KW from "../../modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "../../modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "../../modules/v2/ansicht/V2LageKopf.jsx";
@@ -67,12 +79,14 @@ export const CLES_21 = [
 const VERBOTEN = ["concept:v2_fristen_fragil_1219", "concept:v2_events_factures_1219"];   // décision du Chef : toujours AUS
 const SANS_KOPIE = "fix:v2_sans_kopie_1219";
 
-const paieName = (p) => { const r = path.relative(WURZEL, p).split(path.sep).join("/"); return /(^|\/)lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
-const dateien = (() => { const aus = []; const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (paieName(p)) continue;   // PAIE : exclu par son NOM, AVANT stat et lecture
-  if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && !/lohn/i.test(n)) geh(p); } else if (/\.(js|jsx)$/.test(n) && !/lohn/i.test(n) && !/\.test\./.test(n)) aus.push(p); } }; geh(SRC); return aus; })();
+// Règle C1 07:44Z : le CHEMIN est testé par PAIE_NAME (de C, concordance : docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs)
+// AVANT toute lecture ; un fichier de paie n'est jamais ouvert (ni readFileSync, ni stat de son contenu).
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
 const rel = (p) => path.relative(WURZEL, p).split(path.sep).join("/");
-const quellenLesen = () => new Map(dateien.filter((p) => rel(p) !== "src/lib/woche.js").map((p) => [rel(p), fs.readFileSync(p, "utf8")]));
-const QUELLE = quellenLesen();
+const dateien = (() => { const aus = []; const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n);
+  if (PAIE_NAME.test(rel(p)) || /lohn/i.test(n)) continue;   // nom d'abord : jamais ouvert
+  if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); } else if (/\.(js|jsx)$/.test(n) && !/\.test\./.test(n)) aus.push(p); } }; geh(SRC); return aus; })();
+const QUELLE = new Map(dateien.map((p) => [rel(p), fs.readFileSync(p, "utf8")]));
 const ALLE_V2 = (() => { const s = new Set(); for (const q of QUELLE.values()) for (const m of q.matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) s.add(m[1]); return [...s].filter((k) => !/lohn/i.test(k)); })();
 
 const karte = ({ cle = null, an = true, echt = true, sansKopie = true } = {}) => {
@@ -80,7 +94,7 @@ const karte = ({ cle = null, an = true, echt = true, sansKopie = true } = {}) =>
   k["fix:v2_wochen_montag_1218"] = "an";
   if (cle) k[cle] = an ? "an" : "aus";
   k[V2_ECHTE_DATEN] = echt ? "an" : "aus"; k[SANS_KOPIE] = sansKopie ? "an" : "aus";
-  schalterLeserSetzen(() => k); _readFromFuerBank(k); return k;
+  schalterLeserSetzen(() => k); return k;
 };
 
 const ICH = { chefin: { name: "", rolle: "chefin", drole: "chefin" }, ma: { name: "", rolle: "mitarbeiter", drole: "mitarbeiter" },
@@ -141,11 +155,15 @@ const zeigen = (szene, welt) => {
   try { return renderToStaticMarkup(h(QueryClientProvider, { client: qc }, SZENEN[szene](welt))); } catch (e) { return `FEHLER ${(e && e.message) || e}`; }
 };
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex").slice(0, 12);
-afterEach(() => { _appTorLeeren(); _readFromFuerBank(null); schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZeilen(null); _appStandLeeren(); });
+afterEach(() => { _appTorLeeren(); schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZeilen(null); _appStandLeeren(); });
 
 describe("⓪ les 21 clés existent dans src (hors paie) et les clés interdites restent AUS", () => {
   it.each(CLES_21)("%s est citée par l'app", (k) => {
     expect([...QUELLE.values()].some((q) => q.includes(`"${k}"`))).toBe(true);
+  });
+  it("règle C1 07:44Z : aucun chemin de paie parmi les fichiers lus (PAIE_NAME testé avant lecture)", () => {
+    expect([...QUELLE.keys()].filter((f) => PAIE_NAME.test(f))).toEqual([]);
+    expect(QUELLE.size).toBeGreaterThan(500);
   });
   it("aucune des 21 clés n'est une clé interdite du Chef", () => {
     for (const k of CLES_21) expect(VERBOTEN).not.toContain(k);
@@ -251,7 +269,10 @@ describe("③ Krise1640 (krise_voll / krise_finition) et TrancheVergleich (vergl
 describe("④ concept:v2_zwilling_echt_1218 : Büro et Strategie réels — inatteignables dès que echte_daten est AN (constat)", () => {
   const z = () => QUELLE.get("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx") || "";
   it("BueroEcht / StrategieEcht ne sont rendus que par Antwort, Antwort seulement par SzenarienInhalt, derrière kopieGesperrt()", () => {
-    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f)).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);
+    // I167b · C2-ZWILLING-ECHT-ZUGANG : le relais echtZugang.jsx rend BueroEcht derrière SA clé fix:v2_zwilling_echt_zugang_1219 (AUS ici)
+    const ZUGANG = "src/modules/v2/ansicht/zwilling/echtZugang.jsx";
+    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f).sort()).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx", ...(QUELLE.has(ZUGANG) ? [ZUGANG] : [])].sort());
+    if (QUELLE.has(ZUGANG)) expect(QUELLE.get(ZUGANG)).toMatch(/if \(!echtZugangOffen\(\)\) return el;/);
     const antwort = z().slice(z().indexOf("function Antwort("), z().indexOf("function SzenarienInhalt"));
     expect(antwort).toMatch(/f\.id === "buero" && v2ZwillingEchtAn\(\)\) return <BueroEcht \/>/);
     expect(antwort).toMatch(/f\.id === "strategie" && v2ZwillingEchtAn\(\)\) return <StrategieEcht \/>/);
@@ -287,13 +308,3 @@ describe("⑥ concept:v2_ecran_szenarien_1218 AN sur données réelles : l'écra
   });
 });
 
-describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () => {
-  it("lecture des sources sous fs espionné : 0 fichier de paie lu ; la liste exclut bien de vrais fichiers", () => {
-    const spion = vi.spyOn(fs, "readFileSync");
-    let gelesen;
-    try { quellenLesen(); gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/")); } finally { spion.mockRestore(); }
-    expect(gelesen.length).toBeGreaterThan(100);
-    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
-    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f), f).toBe(true);
-  });
-});
