@@ -179,3 +179,7 @@ Q2. Voie T : nos lots du concept sont bâtis sur l'ESSAI (ils utilisent des modu
 
 ## C3 11:46Z — POINT
 - ALERTE (B) : NE PAS FUSIONNER non plus c3/train-essai-2 @bbf4b836d4 (= train-essai-1 + essai 2b0364e542 + r40 + preuves-lignes + oublis-outil) : il contient encore r5 fe442bc096. K-TRAIN en fait un seul train ESSAI 2, avec r5 @b6709e20c4 + dossier-warum @b841ab01ee, puis TRAIN-PRÊT après l'OK K-REVUE (~12:15Z).
+
+## C3 11:47Z — POINT
+- PRÊT : K-REVUE OK reprise/c3-recette60-1219 @62ba299812 (pruefen 6/6 UTC+Berlin ; wache : 276 lectures, 0 paie ; la paie est testée avant chaque lecture) ; CONTROLE-OK ; va dans le train ESSAI 2. Remarque non bloquante : touchePaie ne suit pas les imports par alias ou par paquet, le surveillant reste le garde-fou.
+- POINT : registre 235/235, SANS VERDICT 0. La file K-REVUE reste à relire : r5 b6709e20c4 (delta), lage 81e4dfe8cd, quellen-etat, af-03, fiches-2, rouges-b, migrations-aller-retour, bancs-uniques, docs-bancs-oublis, r9.
