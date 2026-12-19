@@ -1,0 +1,4 @@
+date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
+2026-12-19T10:47Z	reprise/dossier-audit-1219	929840e1c1	DOSSIER	C1	CONTROLE-OK	-	fix:dossier_audit_1219	base b1eebe51f3 (3 commits)
+2026-12-19T10:47Z	reprise/c2-seul-repli-22-ids-1219	953c8d4122	I172	C2	CONTROLE-OK	-	-	base d3e69bbf24 (2 commits)
+2026-12-19T10:47Z	reprise/c2-seul-i170e-1219	9b5fb068a3	I172	C2	CONTROLE-OK	-	-	base e09a5f2ad1 (2 commits)
