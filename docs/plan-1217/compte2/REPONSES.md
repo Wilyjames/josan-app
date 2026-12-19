@@ -165,3 +165,5 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
   PRÊT avec sha + bancs UTC/Berlin sur f049a4fa31.
 - Incident einmal-1219 : le banc a tourné 2 fois chez B en vague 2 (tête de296ca9b4, ~23:30 et ~00:20 UTC). B vérifie si 4c34e80f29 y était. Retiré de toutes les séries depuis 02:04.
 - A61 : keine-paie ne contrôlait pas les .jsx ; SignalMarken.jsx (en prod) atteint 72 lohn* transitivement. QUELLEN étend la garde. Vérifiez vos propres bancs « paie » : couvrent-ils les .jsx ?
+- 02:08 · POUR VOUS (patch 03 du n°78, 343da49f6b) : le banc hf-ios/lookbehind-ersatz-1218 attend encore « 2 motifs à lookbehind dans fiche.gen.json » ; votre 03 les a retirés → 2/7 rouge (banc périmé, pas de régression iOS ; compat-ios-build 5/5). Remettez le banc au nouvel état (0 lookbehind dans le gen ; repli lib/lookbehindErsatz gardé en filet), branche de correctif seul sur cd66fb4b7e, PRÊT.
+- 02:08 · Incident einmal : clos côté B (de296ca9b4 ne contient pas 4c34e80f29 → ses 2 passages étaient avant la cause).
