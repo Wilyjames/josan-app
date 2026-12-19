@@ -1,4 +1,4 @@
-# Schalter `netz:echt_alles_1202` — Stufe 3 für alle Abläufe, Lohn auf Stufe 1 (Entscheidung 02.12)
+# `netz:echt_alles_1202` — Schalter `netz:echt_alles_1202` — Stufe 3 für alle Abläufe, Lohn auf Stufe 1 (Entscheidung 02.12)
 
 02.12.2026, M9 (Los `m9/netz-echt-alles`). Migration `20261202000520_netz_echt_alles.sql`, Inverse
 `supabase/rollback/20261202000520_netz_echt_alles_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).
