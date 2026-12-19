@@ -13,6 +13,7 @@
 //  Un banc n'est pas un navigateur : ② se lit ici au rendu statique et à la
 //  source, pas au clic.
 // ============================================================
+import "../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

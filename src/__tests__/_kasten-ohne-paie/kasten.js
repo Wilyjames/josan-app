@@ -11,7 +11,15 @@ import NAMEN from "./namen.json" with { type: "json" };
 
 const neutral = () => undefined;
 // Valeurs écrites à la main (fonction de LISTE → liste vide, comme la règle des bouchons). Aucun montant.
+// stammdatenSchreiben : écrit les Stammdaten dans `app:stammdaten` SANS le champ d'argent `loehne` (aucun taux, aucun montant de paie
+// n'est posé dans le monde) ; la vraie porte, qui répartit les champs d'argent dans `state:lohnsaetze`, n'est pas lue.
+const stammdatenOhneArgent = async (sd, opt) => { const { loehne, ...rest } = sd || {}; await opt.schreiben("app:stammdaten", rest); return true; };
+// lohnRepository : porte de paie NON chargée — chaque méthode est un geste vide (async, rend undefined) : le monde ne pose aucune
+// configuration de paie. Ce qui en dépend est NON PROUVÉ.
+const leereLohnTuer = new Proxy({}, { get: (_t, k) => (typeof k === "string" && k !== "then" ? async () => undefined : undefined) });
 const STANDARD = {
+  "src/modules/lohn/repository.js": { lohnRepository: leereLohnTuer },
+  "src/lib/lohnsaetze.js": { stammdatenSchreiben: stammdatenOhneArgent },
   "src/modules/lohn/klaerung.js": { offeneFaelleLesen: async () => [] },
   // emptyBlock : constructeur vide ; forme = celle des semaines que les bancs écrivent eux-mêmes (addr, titles[7], days[7], pers[]).
   // AUCUNE règle de semaine (weekEinsaetze, packWeek, statusWirkung…) n'est inventée : ce qui en dépend est NON PROUVÉ.
