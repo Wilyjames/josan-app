@@ -18,7 +18,7 @@ import path from "node:path";
 import process from "node:process";
 import { css } from "../../../../../styles.js";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
-import { chromiumOeffnen } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 // L'assemblage du banc commun (_chromium.buendeln), avec UNE différence : le pont de la vernetzung (lib/vernetzung/pont.js,
 // chargé par import() depuis pontHoerer.js, que verlauf.js tire depuis la pose k) est remplacé par un module vide ; sa clé
@@ -29,15 +29,16 @@ async function buendeln(quelle) {
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    // D3 (DOSSIER, 19.12) : par einSkript (_chromium.js) — si rolldown laisse un morceau à part (supabase.js charge
+    // v2Zufuhr.js / unterkunft/entscheidung.js en différé pour kern/appTor.js), ces import() deviennent statiques le temps
+    // de l'assemblage ; le différé de l'app n'est pas touché.
+    return await einSkript((zusatz) => rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [{ name: "leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-        resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }],
+        resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false, inlineDynamicImports: true });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 import { ZP_CSS } from "../../../../zwillingRegler/premium/stil.js";
