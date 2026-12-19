@@ -29,7 +29,7 @@ vi.mock("../kettePremium/wahrheit.js", async (importOriginal) => {
 });
 
 const WURZEL = path.resolve(__dirname, "../../../..");
-const PROD = "43a3f1851e";
+const PROD = "9d0a695fed";
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const prod = (p) => execFileSync("git", ["show", `${PROD}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8");
 const KARTE = "src/modules/zwillingRegler/ketteReste1214/KetteResteKarte.jsx";
