@@ -463,3 +463,7 @@ rouges-pose-n `85864e4dd9`, stil-cle `3c916207e1`, sens-essai-n `16a26fc6fb`, co
 
 ### ③₃ `c2-recette-an-1219` @ `a256184cca` — 1 conflit
 | zeit.test.js (bloc useC2Quellen) | comme essais 1 et 2 : ligne chatHost.js de rouges-base, push ReglerSeite retiré (doublon) |
+
+### ④₃ `c2-pilot-p3-1219` @ `cc7e048099` — 2 conflits
+| PilotBranche.jsx | reprise essai 2 (= essai 1 `d85438f145`) |
+| fichenIndex | script |
