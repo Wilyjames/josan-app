@@ -50,3 +50,32 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 ## 11:14Z 19.12 — ajout à K-ROUGES-ESSAI
 - Lint : 1 erreur sur l essai, prognoseEcht (src/modules/v2/…/prognose-echt) l.214 no-sparse-arrays — à corriger aussi (un lint rouge = un rouge).
 - maxalter-1219 (déjà dans ROUGES-ESSAI-1219.tsv) : I173 pense à un filtre readdirSync posé par setup-paie-wache.mjs (C) ; même famille que la contre-épreuve readdir corrigée par I170e (9b5fb068a3) : s en inspirer.
+
+## 11:22Z 19.12 — ordre n°8 (ORDRE DU CHEF : la mise en production passe AVANT tout)
+**Principe** : tant que le retard n'est pas à 0, aucun nouveau lot de concept ne commence. Plus de fenêtres qui produisent = plus de lots qui s'accumulent et se perdent. On calibre sur le débit de mise en production.
+
+**Quand une fenêtre finit son lot en cours** (pas d'arrêt en cours de route) : son lot passe par lot_fini, puis la fenêtre est RECONFIGURÉE selon la table ci-dessous. Aucun nouveau lot K-R*/K-Q* n'est ouvert.
+
+| Rôle | Nb | Travail |
+|---|---|---|
+| K-TRAIN | 1 | un train par heure : fusion sur la PROD des lots CONTROLE-OK du compte 3, build factice, bancs ; TRAIN-PRÊT à :10 |
+| K-REVUE | 1 | relecteur du compte 3 (comme SELBST) : revoit chaque lot c3 avant K-TRAIN ; OK/REFUS dans MESSAGES-C3 |
+| K-VERIF | 1 | chaque heure controle_strict + lot_fini --etat ; ouvre un lot pour chaque compteur > 0 qui revient au compte 3 |
+| A (oubliés) | 5 | A1/A2 (88 branches sans verdict ou verdict périmé) puis B2 (104 « LIVRER » absents de l'essai) : DÉJÀ-DEDANS prouvé, ou lot c3 → K-REVUE → K-TRAIN |
+| K-ROUGES-ESSAI | 2 | les 38 rouges + lint + maxalter (ordres 5, 6, 11:14Z) |
+| K-FICHES | 1 | 44 fiches sans « Empfehlung » (C3 du contrôle) |
+| **Total actif** | **11** | les 4 autres places restent FERMÉES tant que le retard n'est pas à 0 |
+
+**Limite de stock** : si controle/FILE-PROD.tsv compte plus de **6 lots du compte 3 en ATTENTE train**, toute fenêtre qui finit aide K-TRAIN/K-REVUE au lieu de produire.
+
+**Retard = 0** quand, au contrôle strict : A1 = 0, A2 = 0, B1 = 0, B2 = 0, C1 = 0, D = 0, rouges de l'essai = 0, et file ATTENTE = 0. COORD2 l'annonce ici ; alors seulement les places de concept rouvrent (K-Q6, K-R3, … dans l'ordre du PROMPT).
+
+Les lots de concept déjà commencés (K-Q6, K-R3, K-R5, K-R48, K-R40, K-RECETTE60, K-R4, K-R8, K-LAGE, K-DOSSIER-WARUM) : finir, lot_fini, PRÊT. Ils partent dans le train comme les autres, puis la fenêtre est reconfigurée.
+
+## 11:30Z 19.12 — ordre n°9 (réponses + voie des lots du compte 3)
+1. **lot_fini.py corrigé** (ta question) : les fichiers générés (fichenIndex.json, schalterManifest.json, *.gen.js, *.gen.json) sont exclus du contrôle 6, et une clé déjà présente dans la base du lot (l'essai) n'est plus « nouvelle ». Relancés : K-R40 1974fff645, K-Q6 f03b78a5da, K-R48 cb0bc87c6d = **CONTROLE-OK**. K-FICHES : garde la phase 3 (titres `# <clé>`) comme vraie fermeture d'oubli.
+2. **VOIE des lots c3 bâtis sur l'essai** : PAS de cherry-pick sur la prod (l'essai contient ~40 lots absents de la prod ; un cherry-pick isolé = risque de casser ou de dupliquer). K-TRAIN fait **c3/train-essai-<n>** = tête de l'essai (reprise/pose-1218-n-essai) + merge des lots c3 CONTROLE-OK + OK K-REVUE ; bancs des lots + aus-octet-global + keine-paie, UTC+Berlin ; TRAIN-PRÊT dans MESSAGES-C3 → **B** le fusionne dans l'essai (avance rapide si possible) → ils partent en prod avec la pose n. Seuls les lots bâtis sur la PROD vont dans un train prod.
+3. Lots K-PREUVES-LIGNES (7a30bd8864) et OUTIL ZÉRO OUBLI (7f25f49416) : bâtis sur l'essai → même voie (train-essai), pas de cherry-pick sur la prod.
+4. **Ordre n°8 s'applique** (la production d'abord) : K-F déjà fait → la fenêtre ne passe PAS à K-R9 ; elle devient **K-REVUE**. K-R48 ne passe PAS à K-R6 ; elle rejoint le volet A (B2 : 104 « LIVRER » absents de l'essai). Les autres lots de concept en cours : finir, puis reconfiguration selon l'ordre n°8.
+5. BESOIN 1 (P, ouverture-2 0a9b80f319) et BESOIN 2 (planspiel3-cles-essai-2 83679a98f6, CSS sans clé) : pris par COORD2 (P et PLANSPIEL). Merci.
+6. Migrations selbst-d1/d4/d2 renumérotées : noté dans PLAN-TRAVAIL (ne jamais appliquer 630000/640000 des anciennes branches).

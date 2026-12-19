@@ -84,14 +84,18 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
             refus.append(f"épinglé {p[2]} +{p[0]}")
         if len(p) == 3 and p[2] == "src/styles.js":
             refus.append("src/styles.js modifié")
-    diff = git("diff", "-U0", base, full, "--", "src", "supabase", "docs/schalter", *EXCL)
+    GEN = [":(exclude,glob)**/fichenIndex.json", ":(exclude,glob)**/schalterManifest.json", ":(exclude,glob)**/*.gen.js",
+           ":(exclude,glob)**/*.gen.json"]
+    diff = git("diff", "-U0", base, full, "--", "src", "supabase", "docs/schalter", *EXCL, *GEN)
     ajouts = [l[1:] for l in diff.split("\n") if l.startswith("+") and not l.startswith("+++")]
     diff_app = git("diff", "-U0", base, full, "--", "src", *EXCL, ":(exclude,glob)**/*.test.*", ":(exclude,glob)**/tests/**", ":(exclude,glob)**/__tests__/**")
     lb = [l[1:].strip()[:80] for l in diff_app.split("\n") if l.startswith("+") and not l.startswith("+++") and re.search(r"\(\?<[=!]", l)]
     if lb:
         refus.append(f"{len(lb)} lookbehind ajouté(s) : {lb[0]}")
     KRE = r"['\"]((?:fix|perf|concept|planspiel|dossier|netz|kv|v2|selbst):[a-z0-9_.]+)['\"]"
-    dans_prod = set(m.strip("'\"") for m in git("grep", "-h", "-o", "-E", r"['\"][a-z0-9]+:[a-z0-9_.]+['\"]", P, "--", "src", *EXCL).split())
+    dans_prod = set()
+    for ref in (P, base):  # une clé déjà présente dans la prod OU dans la base du lot (essai) n'est pas nouvelle
+        dans_prod |= set(m.strip("'\"") for m in git("grep", "-h", "-o", "-E", r"['\"][a-z0-9]+:[a-z0-9_.]+['\"]", ref, "--", "src", *EXCL).split())
     cles = set(cles_annoncees)
     for l in ajouts:
         for m in re.finditer(KRE, l):
