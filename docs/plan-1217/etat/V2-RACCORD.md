@@ -321,8 +321,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 19.12 09:28Z : SUIVI compte 2 (ordre COORD 09:25Z) écrit : bus reprise/plan-1217 29b37e3499, docs/plan-1217/compte2/SUIVI-1219.md ;
   essai f6a860c6f8 ; 75 branches : INTÉGRÉ 15, REMPLACÉ 2, MANQUE 58 (raison par ligne). Signalé à COORD.
 
+- 19.12 09:50Z (ordre COORD 09:29Z) : REPONSES (6 demandes de rebase réelles ; 4 déjà résolues par le compte 2) et SUIVI
+  avec colonne « tête actuelle » → bus f7209c1bb6. Liste des 27 bancs sans filtre de paie envoyée à C (famille 2).
+
 ## PRÉSENT
-- Veille. Lot BARREL 3eac8bc50c PRÊT ; suite juges/index.js en attente de l'ordre COORD. Je ne lance plus echtzeit-karte.mjs.
+- juges/index.js → juges/richter.js (feu vert COORD) dans wt-p (reprise/raccord-signaletor-barrel-1219) : index.js = réexportation,
+  4 importeurs de la Hülle → richter.js, registre régénéré. Bancs UTC+Berlin en cours ; puis build, commit, ligne REPONSES (cycles-scenes l.49/116).
 
 ## FUTUR
-- Selon COORD / B ; tenir SUIVI-1219 à jour si COORD le demande.
+- PRÊT barrel complété ; SUIVI rejoué à chaque pose de B (script suivi_maj).
