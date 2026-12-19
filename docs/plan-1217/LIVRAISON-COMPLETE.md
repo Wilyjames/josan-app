@@ -977,4 +977,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/terrain-aus-octet-banc-f17-1219 | b6e9605869 | P-83 |
 | reprise/terrain-aus-octet-zugang-1219 | 9f027c75d4 | P-84 |
 | reprise/c2-seul-datum-anzeige-1219 | 280afd9b8b | P-85 |
+| reprise/c2-seul-moteurs-1216-prod-1219 | f29f061004 | DOCS-BANC PROD (6 moteurs 1216 : ALLUMER, effet nul) |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
