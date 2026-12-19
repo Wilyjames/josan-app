@@ -1,4 +1,4 @@
-# Schalter `netz:frist_mindest_1208` — Mindest-Frist für die Übergangszeit
+# `netz:frist_mindest_1208` — Schalter `netz:frist_mindest_1208` — Mindest-Frist für die Übergangszeit
 
 08.12.2026, M3-DF (Branche `m3/fuhrpark-dedup-frist-1208`, Basis `b27562e58a`). `read_from`, nur **Server**. Standard **AUS**.
 Migration `20261208021000_netz_frist_mindest.sql`, Inverse `supabase/rollback/20261208021000_netz_frist_mindest_inverse.sql`.

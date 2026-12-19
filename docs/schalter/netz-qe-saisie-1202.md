@@ -1,4 +1,4 @@
-# Schalter `netz:qe_saisie_1202` (Server) — die Q-E-Erfassung per Code
+# `netz:qe_saisie_1202` — Schalter `netz:qe_saisie_1202` (Server) — die Q-E-Erfassung per Code
 
 02.12.2026, M9, Los „netz-qe-saisie“. Migration `20261202000100_netz_qe_saisie.sql`. Standard **AUS** (Schlüssel fehlt in `read_from`).
 
@@ -141,3 +141,6 @@ E1…E5, X1…X3 an letzter Stelle (neue Version), alles andere unverändert (Au
   Fristen aus; „Bitte prüfen“; Fehlertexte; Dépôt `rpc("netz_qe_saisie_1202", {})`.
 - `src/modules/tagesbericht/__tests__/netz-qe-saisie-320-browser.test.js` — Chromium, 320 px: kein waagrechtes Scrollen (Knopf,
   Bestätigung, Ergebnis mit „Bitte prüfen“).
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus — gesperrt** (verriegelte Clé, Regeln der Fenster: nie einschalten).
