@@ -26,3 +26,13 @@ d) seiten-abdeckung (registre à régénérer, ERZEUGEN=1). NON PROUVÉ (paie) :
 ## HORS LOT (signalé)
 - scripts/lib/paie-pfad.mjs (18 outils, 2 instantanés gesperrt) et scripts/localize-dates.cjs : encore la règle étroite.
 - ~150 bancs dont le NOM contient « lohn » ne se chargent plus sous wache (lecture du fichier refusée) → NON PROUVÉ sous wache.
+
+## SUITE (décisions COORD2 13:50Z / 14:14Z / 14:22Z)
+- (a) 248e1d574f : 9 bancs « …lohn… » remis par `git checkout 5489673dde^` (sans ouverture) ; graphe vert sans exception.
+- NON PROUVÉ (paie), à annoter dans AUDIT-BANCS : sicht-1218 (l.245, préalable readdir), v10.be-sitzung-mitten-im-los ④
+  (rz-be-lohn.schirm.mjs), seiten-abdeckung (ne PAS régénérer : écran Master), l8-v2-austritt…, c50-urlaubsabgeltung….
+- registre.mjs (`lies`, `alleDateien`) : paie sautée avant lecture ; sortie identique à la base sous wache (le registre
+  committé était déjà en retard sur la base).
+- scripts/lib/paie-pfad.mjs (istPaie, PAIE_PFAD) et localize-dates.cjs : règle large. gate-sweep.gesperrt.json régénéré
+  (paieRefusee 272 → 280 ; aucune porte retirée, numéros de ligne seulement — retard déjà présent sur la base) ;
+  lauf4 code-anker/kontrollen.paie-gesperrt : déjà à jour. 60 bancs des outils : 0 rouge nouveau, 3 nouveaux verts.
