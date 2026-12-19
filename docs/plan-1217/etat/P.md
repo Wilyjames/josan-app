@@ -1,3 +1,16 @@
+# MESURE POSE N rendue · OUVERTURE PLANSPIEL PRÊT (base 813997e1de) · H6 garde sans total (19.12.2026, ~08:05 UTC)
+
+## PASSÉ
+- H6 recalé : reprise/p-h6-recale-1219 9b2d0aecfb (caduque), puis reprise/p-h6-garde-1219 6a63c72da4. Garde = 2 lignes d'avant H6 complétées, contre-épreuves ; liste-h6 4/4 et 5/5 en UTC et en Berlin.
+- perf:planspiel_ouverture_1219 : reprise/p-planspiel-ouverture-1219 6604788142. Ville SVG visible 2,3-2,9 s au lieu de 3,5-4,3 s. 26 bancs Planspiel verts en UTC et en Berlin (sicherheit 9/9, environ 18 min). AUS = empreinte de la base, image comprise.
+- MESURE-POSE-N.md : aucune régression > 10 % sur 5 tours. MZ 1280 +9,9 % ; bornes de la bissection sans écart.
+
+## PRÉSENT
+- Attente de la prod du hotfix PLANSPIEL (p3-karte, p1/p2), puis rebase de l'ouverture sur l'essai, nouveau relevé AUS et remesure.
+
+## FUTUR
+- visuel-1219-browser (planspiel3-visuel-1219) sur ma base, avec et sans le lot. Diagnostic chiffré de sicherheit (parcours des fiches, serveur vite en dev).
+
 # H6 PRÊT · #149 / #166 / #174 PRÊTS (19.12.2026, ~03:45 UTC)
 
 ## PASSÉ
