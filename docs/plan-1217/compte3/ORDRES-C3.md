@@ -50,3 +50,24 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 ## 11:14Z 19.12 — ajout à K-ROUGES-ESSAI
 - Lint : 1 erreur sur l essai, prognoseEcht (src/modules/v2/…/prognose-echt) l.214 no-sparse-arrays — à corriger aussi (un lint rouge = un rouge).
 - maxalter-1219 (déjà dans ROUGES-ESSAI-1219.tsv) : I173 pense à un filtre readdirSync posé par setup-paie-wache.mjs (C) ; même famille que la contre-épreuve readdir corrigée par I170e (9b5fb068a3) : s en inspirer.
+
+## 11:22Z 19.12 — ordre n°8 (ORDRE DU CHEF : la mise en production passe AVANT tout)
+**Principe** : tant que le retard n'est pas à 0, aucun nouveau lot de concept ne commence. Plus de fenêtres qui produisent = plus de lots qui s'accumulent et se perdent. On calibre sur le débit de mise en production.
+
+**Quand une fenêtre finit son lot en cours** (pas d'arrêt en cours de route) : son lot passe par lot_fini, puis la fenêtre est RECONFIGURÉE selon la table ci-dessous. Aucun nouveau lot K-R*/K-Q* n'est ouvert.
+
+| Rôle | Nb | Travail |
+|---|---|---|
+| K-TRAIN | 1 | un train par heure : fusion sur la PROD des lots CONTROLE-OK du compte 3, build factice, bancs ; TRAIN-PRÊT à :10 |
+| K-REVUE | 1 | relecteur du compte 3 (comme SELBST) : revoit chaque lot c3 avant K-TRAIN ; OK/REFUS dans MESSAGES-C3 |
+| K-VERIF | 1 | chaque heure controle_strict + lot_fini --etat ; ouvre un lot pour chaque compteur > 0 qui revient au compte 3 |
+| A (oubliés) | 5 | A1/A2 (88 branches sans verdict ou verdict périmé) puis B2 (104 « LIVRER » absents de l'essai) : DÉJÀ-DEDANS prouvé, ou lot c3 → K-REVUE → K-TRAIN |
+| K-ROUGES-ESSAI | 2 | les 38 rouges + lint + maxalter (ordres 5, 6, 11:14Z) |
+| K-FICHES | 1 | 44 fiches sans « Empfehlung » (C3 du contrôle) |
+| **Total actif** | **11** | les 4 autres places restent FERMÉES tant que le retard n'est pas à 0 |
+
+**Limite de stock** : si controle/FILE-PROD.tsv compte plus de **6 lots du compte 3 en ATTENTE train**, toute fenêtre qui finit aide K-TRAIN/K-REVUE au lieu de produire.
+
+**Retard = 0** quand, au contrôle strict : A1 = 0, A2 = 0, B1 = 0, B2 = 0, C1 = 0, D = 0, rouges de l'essai = 0, et file ATTENTE = 0. COORD2 l'annonce ici ; alors seulement les places de concept rouvrent (K-Q6, K-R3, … dans l'ordre du PROMPT).
+
+Les lots de concept déjà commencés (K-Q6, K-R3, K-R5, K-R48, K-R40, K-RECETTE60, K-R4, K-R8, K-LAGE, K-DOSSIER-WARUM) : finir, lot_fini, PRÊT. Ils partent dans le train comme les autres, puis la fenêtre est reconfigurée.
