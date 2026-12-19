@@ -24,9 +24,18 @@ import { kopieVerdikte, KOPIE_JETZT } from "../../lage/kopie.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const HOST = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
-const BASIS = "d5ad28b54b";   // origin/reprise/c2-zugang-1219, départ du lot
+// « Avant » = l'hôte d'aujourd'hui SANS les 4 ajouts du lot (les autres lots changent l'hôte après d5ad28b54b ; un commit figé
+// rougirait à chacun). Chaque ajout doit être trouvé une fois exactement, sinon le banc rougit.
+const AJOUTS = [
+  [' import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */', ""],
+  [" const lk = useListeKarte();", ""],
+  ["{lk.knopf}", ""],
+  ["{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map(", "{liste.gruppen.map("],
+];
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+const BASIS = "d5ad28b54b";   // origin/reprise/c2-zugang-1219, départ du lot : compte des lignes (④ gardes)
+const basisGit = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+const basis = (p) => AJOUTS.reduce((t, [a, b]) => { expect(t.split(a).length - 1, a).toBe(1); return t.replace(a, b); }, lies(p));
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -118,7 +127,7 @@ describe("concept 10.2 « Liste oder Karte » · ③ AN", () => {
 describe("concept 10.2 « Liste oder Karte » · ④ gardes", () => {
   it("V2LageVoll.jsx : aucune ligne ajoutée ; les 4 compléments présents, une fois chacun", () => {
     const s = lies(HOST);
-    expect(s.split("\n").length).toBe(basis(HOST).split("\n").length);
+    expect(s.split("\n").length).toBe(basisGit(HOST).split("\n").length);
     for (const f of ['import { useListeKarte } from "../karte/ListeKarte.jsx";', "const lk = useListeKarte();", "{lk.knopf}</div>", "{lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : liste.gruppen.map("])
       expect(s.split(f).length - 1, f).toBe(1);
   });
