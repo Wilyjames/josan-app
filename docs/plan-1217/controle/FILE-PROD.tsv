@@ -72,3 +72,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:50Z	c3/oublis-outil-1219	75f3497637	K-VERIF	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (3 commits)
 2026-12-19T11:50Z	c3/r55-ancres-1219	c0beb6bd91	K-RECETTE60	C3	CONTROLE-OK	-	-	base 2b0364e542 (1 commits)
 2026-12-19T11:51Z	c3/rouges-essai-b-1219	e3604650b8	K-ROUGES-B	C3	CONTROLE-OK	-	-	base 2b0364e542 (10 commits)
+2026-12-19T12:03Z	reprise/v2-r2-cibles-1219	9e1b71ae4f	V2	C2	CONTROLE-OK	-	fix:v2_r2_cibles_1219	base 96a863913d (4 commits)
