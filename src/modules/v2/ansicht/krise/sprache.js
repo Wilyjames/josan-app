@@ -3,7 +3,8 @@
 //  Les identifiants techniques ne restent pas dans une phrase de l'écran : « Bett-C » dans le titre de 16:40 devient
 //  « ein Bett », « V-L erhalten. » devient « Mietwagen V-L erhalten. » (le nom court de l'option).
 //  Même texte que concept:v2_krise_finition_1218 (kriseFinition.js), qui reste l'identité sur ces deux points.
-//  Clé : celle de l'écran (Krise1640.jsx et KriseChronik.jsx ne sont montés que sous concept:v2_krise_voll_1218 ou
+//  Branché : titre → Krise1640.jsx (ligne existante complétée) ; « erhalten » → uebung.js (le texte de l'exercice).
+//  Clé : celle de l'écran (Krise1640, KriseChronik et uebung.js ne servent que sous concept:v2_krise_voll_1218 ou
 //  l'écran D-2 du Zwilling) — AUS : rien n'est monté, rien ne change. Le moteur (szenario/krise.js) n'est pas touché.
 //  Sans lookbehind (iOS < 16.4).
 // ============================================================
@@ -18,11 +19,4 @@ export const inWorten = (t) => (t == null ? t : String(t).replace(ID, (m, vor, w
 export function titelInWorten(d) {
   if (!d || !d.bild || typeof d.bild.titel !== "string") return d;
   return { ...d, bild: { ...d.bild, titel: inWorten(d.bild.titel) } };
-}
-
-/** La chronologie : « <id> erhalten. » → « <nom de l'option> erhalten. » ; les autres étapes telles quelles. */
-export function chronikInWorten(c) {
-  if (!c || !Array.isArray(c.schritte)) return c;
-  const schritte = c.schritte.map((s) => (s.art === "bestaetigt" && s.option && NAME[s.option] && s.text === `${s.option} erhalten.` ? { ...s, text: `${NAME[s.option]} erhalten.` } : s));
-  return { ...c, schritte };
 }

@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { NeuMarke } from "../Teile.jsx";
 import { OPTIONEN } from "../kriseWelt.js";
-import { chronikBild } from "./uebung.js"; import { chronikInWorten } from "./sprache.js"; import { chronikFinition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */ import { verantwortlichAn } from "../verantwortlich/verantwortlich.js"; import { BedingungenVerantwortlich, TeilstandVier } from "../verantwortlich/KriseVerantwortlich.jsx";   /* F37 compte 2 (P-C), intégré par P : concept:v2_bestaetigung_verantwortlich_1219, AUS → à l'octet */
+import { chronikBild } from "./uebung.js"; import { chronikFinition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */ import { verantwortlichAn } from "../verantwortlich/verantwortlich.js"; import { BedingungenVerantwortlich, TeilstandVier } from "../verantwortlich/KriseVerantwortlich.jsx";   /* F37 compte 2 (P-C), intégré par P : concept:v2_bestaetigung_verantwortlich_1219, AUS → à l'octet */
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
@@ -16,7 +16,7 @@ const TEIL = { offen: "offen", teilweise: "teilweise erreicht", ausgefuehrt: "al
 const Liste = ({ titel, ids, ton }) => (ids.length ? <p className="v2e-leise" data-liste={ton}><b>{tt(titel)}:</b> {ids.map((x) => tt(name(x))).join(", ")}</p> : null);
 
 export function KriseChronik({ start = 0 } = {}) {
-  const c = useMemo(() => chronikFinition(chronikInWorten(chronikBild())), []);   /* fenêtre C lot LANGUE : « Mietwagen V-L erhalten. » (clé de l'écran) */
+  const c = useMemo(() => chronikFinition(chronikBild()), []);
   const [i, setI] = useState(start); const [stellen, setStellen] = useState({}); const vAn = verantwortlichAn();   // F37 : la Stelle choisie par Zusage, sur la copie
   if (!c) return null;
   const n = Math.max(0, Math.min(i, c.schritte.length - 1));

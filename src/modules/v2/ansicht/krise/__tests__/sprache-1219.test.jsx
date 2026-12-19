@@ -3,7 +3,8 @@
 //  ① Lage complète : « Stornos stehen in „Schichten prüfen“ » (guillemets allemands, plus de « ») ; trouvé par ce banc,
 //     la règle du mode Experte (lage/modell.js) : „bereit“ nur, wenn alle Pflichtquellen gelesen sind.
 //  ② Krise 16:40 : le titre dit « ein Bett », plus « Bett-C » (le moteur garde ses ids : zuTun, bereitsErhalten).
-//  ③ Krise chronologie : « Mietwagen V-L erhalten. », plus « V-L erhalten. » ; même texte que la finition P-B.
+//  ③ Krise chronologie (uebung.js, le texte de l'exercice) : « Mietwagen V-L erhalten. », plus « V-L erhalten. » ;
+//     même texte que la finition P-B.
 //  Clé : celle de l'écran (concept:v2_ecran_lage_voll_1218, concept:v2_krise_voll_1218) ; AUS : rien n'est monté.
 //  Gardes : aucune ligne ajoutée aux quatre hôtes ; pas de lookbehind.
 // ============================================================
@@ -14,7 +15,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
-import { inWorten, titelInWorten, chronikInWorten } from "../sprache.js";
+import { inWorten, titelInWorten } from "../sprache.js";
 import { bild1640, chronikBild } from "../uebung.js";
 import { Krise1640 } from "../Krise1640.jsx";
 import { KriseChronik } from "../KriseChronik.jsx";
@@ -44,16 +45,14 @@ describe("② / ③ les fonctions (pures)", () => {
     expect({ ...w.bild, titel: null }).toEqual({ ...d.bild, titel: null });
     expect(w.bild.zuTun).toEqual(["Bett-C"]);
   });
-  it("chronikInWorten : seule l'étape V-L change ; idempotent ; même texte que la finition P-B", () => {
+  it("uebung.js : l'étape V-L dit « Mietwagen V-L erhalten. » ; seule elle change ; même texte que la finition P-B", () => {
     const c = chronikBild();
-    const w = chronikInWorten(c);
-    const geaendert = w.schritte.map((s, i) => (s.text !== c.schritte[i].text ? `${s.option}:${s.text}` : null)).filter(Boolean);
-    expect(geaendert).toEqual(["V-L:Mietwagen V-L erhalten."]);
-    expect(chronikInWorten(w)).toEqual(w);
+    const v = c.schritte.filter((s) => s.art === "bestaetigt").map((s) => `${s.option}:${s.text}`);
+    expect(v[1]).toBe("V-L:Mietwagen V-L erhalten.");
+    expect(c.schritte.map((s) => s.text).join("\n")).not.toMatch(/(^|\n)V-L erhalten\./);
     karte({ [V2_KRISE_FINITION]: "an" });
-    const f = chronikFinition(c, { geld: true });
-    expect(chronikFinition(w, { geld: true })).toEqual(f);   // finition AN : même résultat avec ou sans ce lot
-    expect(bild1640Finition(titelInWorten(bild1640())).bild.titel).toBe(bild1640Finition(bild1640()).bild.titel);
+    expect(chronikFinition(c, { geld: true }).schritte.find((s) => s.option === "V-L" && s.art === "bestaetigt").text).toBe("Mietwagen V-L erhalten.");
+    expect(bild1640Finition(titelInWorten(bild1640())).bild.titel).toBe(bild1640Finition(bild1640()).bild.titel);   // finition AN : même titre avec ou sans ce lot
   });
 });
 
@@ -86,7 +85,7 @@ describe("① Lage complète : guillemets allemands", () => {
 
 describe("gardes", () => {
   it("aucune ligne ajoutée aux quatre hôtes", () => {
-    for (const p of ["src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/ansicht/krise/Krise1640.jsx", "src/modules/v2/ansicht/krise/KriseChronik.jsx"])
+    for (const p of ["src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/ansicht/krise/Krise1640.jsx", "src/modules/v2/ansicht/krise/uebung.js"])
       expect(lies(p).split("\n").length, p).toBe(amBasis(p).split("\n").length);
   });
   it("sprache.js : pur, sans lookbehind, sans px, sans paie", () => {
@@ -94,5 +93,6 @@ describe("gardes", () => {
     expect(s).not.toMatch(/\(\?<[=!]/);
     expect(s).not.toMatch(/supabase|storage|fetch\(|lohn|<select|\d+px\b/);
     expect(s.match(/^import /gm)).toBe(null);
+    expect(lies("src/modules/v2/ansicht/krise/KriseChronik.jsx")).toBe(amBasis("src/modules/v2/ansicht/krise/KriseChronik.jsx"));   // non touché
   });
 });
