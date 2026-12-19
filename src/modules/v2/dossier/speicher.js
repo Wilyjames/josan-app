@@ -87,10 +87,10 @@ export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
 /**
  * Décide : la variante passe par l'exécuteur de la Vernetzung, puis le serveur note le choix et l'ordre.
  * @param gespeichert  le dossier tel que le serveur l'a rendu (dossierSpeichern / dossierLesen)
- * @param deps { handeln: stufeHandeln (Vernetzung, ausfuehren.js), rpc, ctx, karte }
+ * @param deps { handeln: stufeHandeln (Vernetzung, ausfuehren.js), rpc, ctx, karte, relesen (G7), nein (deux onglets) }
  * @returns { lief, wirkung?, auftrag?, dossier?, grund? }
  */
-export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen } = {}) {
+export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen, nein } = {}) {
   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
   if (!gespeichert || !Array.isArray(gespeichert.optionen)) return { lief: false, grund: "ohne_dossier" };
   const o = gespeichert.optionen.find((x) => x && x.id === optionId);
@@ -103,6 +103,17 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
     const v = await vorpruefen(gespeichert, { relesen, rpc, karte });
     if (!v.lief || !v.gueltig) return { lief: false, grund: "neu_pruefen", vorpruefung: v };
   }
+  const zweiTabs = zweiTabsAn(karte);
+  if (zweiTabs) {   // 590000 (clé AN) : relire et réserver le dossier côté serveur AVANT l'ordre de la Vernetzung
+    let res;
+    try { res = await rpc("zwilling_entscheidung_reservieren", { p_id: gespeichert.id, p_option: o.id }); }
+    catch { return { lief: false, grund: "vernetzung" }; }
+    if (serverFehler(res)) {
+      const code = res ? res.code || "" : "";
+      if (code === "40001") return { lief: false, grund: "inzwischen_geaendert", text: INZWISCHEN_TEXT, code };
+      return code ? { lief: false, grund: "server", code } : { lief: false, grund: "vernetzung" };   // sans code = hors ligne : rien créé
+    }
+  }
   let h;
   try { h = await handeln({ geste: o.geste, ablauf: o.ablauf, schritt: o.schritt, ctx, schluessel, ausgeloestVon: "v2_dossier" }); }
   catch { return { lief: false, grund: "vernetzung" }; }
@@ -113,7 +124,16 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
   if (!["nichts", "signal"].includes(wirkung) && (!auftragId || h.auftrag.schluessel !== schluessel)) return { lief: false, grund: "vernetzung" };
   const r = await rpc("zwilling_entscheidung_entscheiden", { p_id: gespeichert.id, p_option: o.id, p_effekt: wirkung,
     p_auftrag_id: ["nichts", "signal"].includes(wirkung) ? null : auftragId });
-  if (serverFehler(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "", wirkung, auftrag: h.auftrag || null };
+  if (serverFehler(r)) {
+    const code = r ? r.code || "" : "";
+    // 590000 (clé AN) : refus NET du serveur (pas une panne réseau) → l'ordre que l'on vient de poser est retiré (« Nein »)
+    if (zweiTabs && code && auftragId && typeof nein === "function") {
+      let weg = false;
+      try { const n = await nein(h.auftrag, "Entscheidung inzwischen geändert"); weg = !!(n && n.lief); } catch { weg = false; }
+      return { lief: false, grund: "inzwischen_geaendert", text: INZWISCHEN_TEXT, code, wirkung, auftrag: h.auftrag || null, auftragZurueckgenommen: weg };
+    }
+    return { lief: false, grund: "server", code, wirkung, auftrag: h.auftrag || null };
+  }
   return { lief: true, wirkung, auftrag: h.auftrag || null, dossier: r };
 }
 
@@ -231,4 +251,14 @@ export function neuPruefenText(v) {
   if (v.geaendert.length) teile.push(`geändert: ${v.geaendert.map((g) => g.quelle).join(", ")}`);
   if (v.nichtGelesen.length) teile.push(`nicht gelesen: ${v.nichtGelesen.join(", ")}`);
   return teile.length ? `Seit der Diagnose ${teile.join("; ")}. Neue Freigabe nötig.` : "Quellen unverändert.";
+}
+
+// ---------- deux onglets (18.12, relecture compte 2 F48 (3), docs/plan-1217/audit/ZWEI-TABS-C1.md ; migration 20261218590000) ----------
+// Clé AN : entscheiden réserve l'option au serveur (« for update », dossier encore « gespeichert », aucune AUTRE option réservée)
+// AVANT l'ordre de la Vernetzung ; si le serveur refuse ensuite, l'ordre posé est retiré par `nein` (neinSagen de la Vernetzung,
+// injecté). L'onglet resté sur l'écran d'avant lit « Inzwischen geändert — bitte neu laden. ». Clé AUS : rien de cela, même sortie.
+export const ZWEI_TABS_SCHALTER = "fix:v2_dossier_zwei_tabs_1218";
+export const INZWISCHEN_TEXT = "Inzwischen geändert — bitte neu laden.";
+export function zweiTabsAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(ZWEI_TABS_SCHALTER) === true; } catch { return false; }
 }
