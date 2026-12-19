@@ -400,6 +400,13 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-pilot-plan-1219 | b271e51f76 | LIVRER → POSE-N 207 (proposé) | tête de chaîne ; remplace #197 ; V2Pilot.jsx à rebaser avec #198 |
 | reprise/c2-int-sens-essai-n-1219 | b6c797dfe7 | DÉJÀ DANS #207 | ancêtre de b271e51f76 |
 | reprise/c2-int-pilot-p3-1219 | 1bc4e599b6 | DÉJÀ DANS #207 | ancêtre de b6c797dfe7 |
+| reprise/c2-int-zwei-tabs-c2-1219 | 953e4d347d | LIVRER → POSE-N 211 (proposé) | méthode deux onglets sur les écritures c2 (F44) ; conflits : générés seuls |
+| reprise/c2-int-zyklus-pur-1219 | 4de29a5164 | LIVRER → POSE-N 212 (proposé) | events-factures VERT sans relâcher la garde (nom en commentaire, pas d'import) ; fusion propre |
+| reprise/c2-int-sicht-ma-c2-1219 | 6621d08f2a | LIVRER → POSE-N 213 (proposé) | banc vue Mitarbeiter sur les ajouts c2, banc seul ; fusion propre |
+| reprise/c2-int-garde-hotes-1219 | 522377e158 | LIVRER → POSE-N 214 (proposé) | banc build factice 0 hôte réel ; fusion propre |
+| reprise/c2-int-relecture-c2-moteurs-1219 | 88fec797d0 | LIVRER → POSE-N 215 (proposé) | 2 bugs corrigés sous concept:v2_audit_18_20_1219 (naechtePreis en centimes, bilanz) + rapport ; fusion propre |
+| reprise/c2-int-relecture-sql-c2-1219 | 59e178f261 | LIVRER → POSE-N 216 (proposé) | relecture adverse du SQL compte 2 + banc (dernière migration de zwilling_ereignis_melden) ; fusion propre |
+| reprise/planspiel2-fil-1219 | 481fcbdc76 | EN COURS (WIP PLANSPIEL-2) | pas encore annoncé ; fusion propre (4 fichiers) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
