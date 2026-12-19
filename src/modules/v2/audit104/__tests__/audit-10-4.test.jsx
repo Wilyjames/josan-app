@@ -5,6 +5,9 @@
 //   E-3 ERREUR « Heute keine eigenen Schritte oder Aufträge offen » compté sur les seules actions V2 ;
 //   E-4 ERREUR « Wo werde ich gebraucht? » vers « Im Blick behalten ».
 //  + clé AUS = app identique (relais), gardes (mz/** et épinglés intouchés, textes, fiche).
+//  SUITE (I28, remarques de la COORDINATION 1, REPONSES.md 18.12 23:00) : R1 pas de doublon avec V2-MZ (rôle, Vertretung,
+//  ligne §10.2 : à V2-MZ seul) ; R2 source non lue → « nicht gelesen », jamais un compte ; R3 Lot C·E : heuteWoche ;
+//  R4 gardes adaptées à la pose n (hôte prévu admis ; mz/** comparé à la tête V2-MZ) — rien retiré.
 //  Données INVENTÉES (copie 17.2 de V2-MZ, Ziele et étapes fictifs). À lancer seul, --maxWorkers=1, TZ=UTC puis Europe/Berlin.
 // ============================================================
 import fs from "node:fs";
@@ -16,9 +19,12 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { V2_AUDIT_104, v2Audit104An } from "../schalter.js";
 import { V2_ECRAN_MZ } from "../../ansicht/mz/schalter.js";
+import { V2_WARUM, warumAn } from "../../ansicht/warum/schalter.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "../../ansicht/mz/modell.js";
 import { tagesziel, ersterSchirm, PRIO_MAX } from "../erster.js";
 import { HeuteZuerstBlock, mitAudit104 } from "../HeuteZuerst.jsx";
+import { profileVon } from "../akteur.js";
+import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -124,13 +130,36 @@ describe("concept 10.2 · E-4 « Wo werde ich gebraucht? » ne mène jamais à �
 });
 
 describe("concept 10.4 · le bloc « Heute zuerst » (rendu)", () => {
-  it("rôle, délégations reçues, objectif du jour, trois actions, « Std. » jamais « h »", () => {
+  const LIGNE_MZ = ["Deine Rolle heute", "Heute in Vertretung", "Punkte in der gemeinsamen Liste", "gemeinsame Liste nicht gelesen", "eigene Schritte heute offen",
+    "eigener Schritt heute offen", "Heute keine eigenen Schritte oder Aufträge offen", "noch nicht vollständig geprüft", "Wo werde ich gebraucht?", "Erneut prüfen", "Meine Aufgaben öffnen"];
+  it("objectif du jour (E-1) et trois en tête (E-2) seulement, « Std. » jamais « h »", () => {
     const mz = MZ(["einsatzleiter"]);
-    const html = r(h(HeuteZuerstBlock, { rolle: ["Einsatzleitung"], vertretung: ["Unterkunft"], ziel: tagesziel({ ziele: ZIELE, drole: "einsatzleiter", heute: HEUTE }),
-      schirm: ersterSchirm({ mz, daten: DATEN, heute: HEUTE, gemeinsam: 356 }) }));
-    for (const t of ["Deine Rolle heute", "Einsatzleitung", "Heute in Vertretung", "Unterkunft", "Ziel heute: KW 51 vollständig bestätigt", "überfällig", "Ergebnis", "356 Punkte in der gemeinsamen Liste"]) expect(html).toContain(t);
+    const html = r(h(HeuteZuerstBlock, { ziel: tagesziel({ ziele: ZIELE, drole: "einsatzleiter", heute: HEUTE }), schirm: ersterSchirm({ mz, daten: DATEN, heute: HEUTE, gemeinsam: 356 }) }));
+    for (const t of ["Heute zuerst", "Ziel heute: KW 51 vollständig bestätigt", "überfällig", "Ergebnis", "Bericht prüfen"]) expect(html).toContain(t);
     expect(html).not.toMatch(/\d\s?h\b(?!\w)/);
     expect(html).not.toContain("<select");
+  });
+  it("R1 pas de doublon : ni rôle, ni Vertretung, ni ligne §10.2 (phrase, liste commune, bouton) — ceux de V2-MZ seuls", () => {
+    const mz = MZ(["einsatzleiter"]);
+    for (const [daten, gemeinsam] of [[DATEN, 356], [{ schritte: [], auftraege: [] }, 356], [{ schritte_gelesen: false, auftraege: [] }, null], [null, null]]) {
+      const html = r(h(HeuteZuerstBlock, { ziel: tagesziel({ ziele: ZIELE, drole: "einsatzleiter", heute: HEUTE }), schirm: ersterSchirm({ mz, daten, heute: HEUTE, gemeinsam }) }));
+      for (const t of LIGNE_MZ) expect(html, t).not.toContain(t);
+      expect(html).not.toContain("<button");
+    }
+  });
+  it("R2 une source non lue → « Eigene Aufgaben: nicht gelesen (Schritte) », jamais « N eigene Schritte heute offen » ni « Weitere: N »", () => {
+    const daten = { schritte_gelesen: false, auftraege: Array.from({ length: 5 }, (_, i) => ({ id: `b${i}`, titel: `Auftrag ${i}`, frist: "2026-12-20" })) };
+    const s = ersterSchirm({ mz: MZ(["qm"]), daten, heute: HEUTE, gemeinsam: null });
+    expect(s.vollstaendig).toBe(false);
+    expect(s.satz).toMatch(/eigene Schritte heute offen$/);   // ce que disait le bloc avant R2 (calcul partagé avec V2-MZ, inchangé)
+    const html = r(h(HeuteZuerstBlock, { ziel: tagesziel({ ziele: null }), schirm: s }));
+    expect(html).toContain("Eigene Aufgaben: nicht gelesen (Schritte)");
+    expect(html).toContain("Weitere: nicht gelesen");
+    expect(html).not.toMatch(/\d+ eigene[r]? Schritte? heute offen/);
+    expect(html).not.toMatch(/Weitere: \d/);
+    const ganz = r(h(HeuteZuerstBlock, { ziel: tagesziel({ ziele: null }), schirm: ersterSchirm({ mz: MZ(["qm"]), daten: { ...daten, schritte_gelesen: true, schritte: [] }, heute: HEUTE, gemeinsam: null }) }));
+    expect(ganz).not.toContain("nicht gelesen (");
+    expect(ganz).toMatch(/Weitere: \d/);   // tout lu : le compte reste
   });
 });
 
@@ -165,34 +194,111 @@ describe("concept 10.4 · clé AUS = app identique (relais mitAudit104)", () => 
     expect(html.indexOf('data-anker="v2.hz"')).toBeGreaterThan(-1);
     expect(html.indexOf('data-anker="v2.hz"')).toBeLessThan(html.indexOf('id="alt"'));
     expect(html).toContain("Tagesziel: nicht gelesen");   // aucune lecture des Ziele au rendu serveur : dit, pas inventé
-    expect(html).toContain("Deine Rolle heute");
+    expect(html).not.toContain("Deine Rolle heute");   // R1 : le rôle est celui de V2-MZ
   });
-  it("RACCORD (19.12) : monté — seul tagesbericht/index.js importe HeuteZuerst.jsx ; mz/** ne lit que la clé et les modèles purs", () => {
-    const treffer = []; const hz = [];
+  it("R3 Lot C·E : les verdicts sont demandés avec heuteWoche = warumAn() (jamais la semaine du Wochenplan sous « heute »)", () => {
+    const vus = [];
+    const useVerdikte = (f, o) => { vus.push(o); return { daten: f(), echt: false, grund: null }; };
+    const W = mitAudit104(Schirm, { useVerdikte });
+    karte({ [V2_AUDIT_104]: "an", [V2_ECRAN_MZ]: "an", [V2_WARUM]: "an" });
+    r(h(W, props));
+    karte({ [V2_AUDIT_104]: "an", [V2_ECRAN_MZ]: "an" });
+    r(h(W, props));
+    expect(vus.map((o) => o.heuteWoche)).toEqual([true, false]);
+    expect(vus.every((o) => o.voll === true && o.heute === HEUTE)).toBe(true);
+    // le même résultat par l'injection de l'hôte demandée (BESOIN COMPTE 1) : (f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() })
+    const echt = [];
+    const useV2Verdikte = (f, o) => { echt.push(o.heuteWoche); return { daten: f(), echt: false, grund: null }; };   // doublure du hook réel
+    const hote = mitAudit104(Schirm, { useVerdikte: (f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() }) });
+    karte({ [V2_AUDIT_104]: "an", [V2_ECRAN_MZ]: "an", [V2_WARUM]: "an" });
+    r(h(hote, props));
+    karte({ [V2_AUDIT_104]: "an", [V2_ECRAN_MZ]: "an", [V2_WARUM]: "aus" });
+    r(h(hote, props));
+    expect(echt).toEqual([true, false]);
+  });
+  it("RACCORD (19.12, sans paie) : sans prop `ich` (App.jsx monte <MeinZwilling/>), les profils de l'acteur — lus par akteurKarte, jamais fixProfileSicht1216", () => {
+    karte({ [V2_AUDIT_104]: "an", [V2_ECRAN_MZ]: "an" });
+    const W = mitAudit104(Schirm);
+    const mitIch = r(h(W, props));
+    try {
+      akteurLeserSetzen(() => ({ drole: "einsatzleiter" }));
+      expect(r(h(W, { start: DATEN }))).toBe(mitIch.replace('data-ich="einsatzleiter"', 'data-ich=""'));   // même bloc que la prop `ich`
+      akteurLeserSetzen(() => null);
+      expect(r(h(W, { start: DATEN }))).not.toBe(mitIch.replace('data-ich="einsatzleiter"', 'data-ich=""'));   // sans acteur : aucun profil inventé
+    } finally { akteurLeserSetzen(null); }
+    expect(profileVon({ droles: ["fuhrpark", "einsatzleiter", "fuhrpark"], drole: "x" })).toEqual(["fuhrpark", "einsatzleiter"]);
+    expect(profileVon({ droles: [], drole: "einsatzleiter" })).toEqual(["einsatzleiter"]);
+    expect([profileVon(null), profileVon(undefined), profileVon({})]).toEqual([[], [], []]);
+    for (const q of [lies("src/modules/v2/audit104/HeuteZuerst.jsx"), lies("src/modules/v2/audit104/akteur.js")]) expect(q).not.toMatch(/from\s*["'][^"']*fixProfileSicht1216/);
+    expect(lies("src/modules/v2/audit104/akteur.js").match(/from\s*["']([^"']+)["']/g)).toEqual(['from "../../../lib/akteurKarte.js"']);   // un seul import, sans import lui-même
+  });
+  // R4 (garde 1, adaptée) : avant, AUCUN fichier hors audit104/ ne devait citer « audit104/ ». À la pose n, deux sortes
+  // d'importeurs arrivent, prévus : l'hôte tagesbericht/index.js (le montage, BESOIN COMPTE 1) et V2-MZ (mz/audit104.js,
+  // mz/host.jsx : E-3/E-4/E-8 sous la même clé, apportés à l'octet, AUDIT-10-4-MZ.md). Admis, et SEULEMENT ainsi :
+  //  · tagesbericht/index.js : le seul nom `mitAudit104`, depuis audit104/HeuteZuerst.jsx ;
+  //  · mz/** : seulement les modules PURS audit104/schalter.js et audit104/erster.js (jamais HeuteZuerst.jsx ni zielPur.js).
+  // Tout autre fichier, tout autre nom, tout import par défaut, `* as` ou dynamique : rouge, comme avant (dans un banc,
+  // seuls les imports sont jugés : il peut lire le chemin d'un fichier, comme le banc à l'octet de V2-MZ).
+  it("R4 · audit104 n'est importé que par l'hôte prévu (tagesbericht/index.js : mitAudit104) et par V2-MZ (schalter.js, erster.js) — rien d'autre", () => {
+    const HOTE = "src/modules/tagesbericht/index.js";
+    const fautes = [];
     const gehen = (d) => { for (const e of fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true })) {
       const p = `${d}/${e.name}`;
-      if (e.isDirectory()) { if (p !== "src/modules/v2/audit104" && e.name !== "__tests__") gehen(p); } else if (/\.(jsx?|mjs)$/.test(e.name)) {
-        const s = fs.readFileSync(path.join(WURZEL, p), "utf8");
-        if (s.includes("audit104/")) treffer.push(p);
-        if (s.includes("audit104/HeuteZuerst")) hz.push(p);
+      if (e.isDirectory()) { if (p !== "src/modules/v2/audit104") gehen(p); continue; }
+      if (!/\.(jsx?|mjs)$/.test(e.name)) continue;
+      const q = fs.readFileSync(path.join(WURZEL, p), "utf8");
+      if (!q.includes("audit104/")) continue;
+      const bank = p.includes("/__tests__/");   // un banc peut citer le chemin (lecture à l'octet) : seuls ses imports comptent
+      // pose n : un banc peut citer la LIGNE d'import de l'hôte dans une chaîne (mz-1218 : `ohneHz`) — dans un banc, seuls
+      // les imports en tête de ligne sont des imports (rien n'est retiré : un vrai import de banc reste jugé)
+      const imps = [...q.matchAll(bank ? /^\s*import\s*\{([^}]*)\}\s*from\s*["']([^"']*audit104\/[^"']*)["']/gm : /import\s*\{([^}]*)\}\s*from\s*["']([^"']*audit104\/[^"']*)["']/g)].map((m) => ({ namen: m[1].split(",").map((x) => x.trim()).filter(Boolean), von: m[2] }));
+      const ueberall = (q.match(/audit104\//g) || []).length;
+      const inImports = imps.length;
+      const kommentare = (q.match(/\/\/[^\n]*audit104\//g) || []).reduce((n, l) => n + (l.match(/audit104\//g) || []).length, 0);
+      if (!bank && ueberall - kommentare !== inImports) { fautes.push(`${p} : audit104/ hors d'un import nommé`); continue; }
+      for (const i of imps) {
+        const datei = i.von.slice(i.von.lastIndexOf("audit104/") + 9);
+        if (p === HOTE) { if (datei !== "HeuteZuerst.jsx" || i.namen.join() !== "mitAudit104") fautes.push(`${p} : ${i.namen.join()} de ${datei}`); }
+        else if (p.startsWith("src/modules/v2/ansicht/mz/")) { if (!["schalter.js", "erster.js"].includes(datei)) fautes.push(`${p} : ${datei}`); }
+        else fautes.push(`${p} : ${datei}`);
       }
     } };
     gehen("src");
-    expect(hz).toEqual(["src/modules/tagesbericht/index.js"]);
-    for (const p of treffer.filter((x) => x !== "src/modules/tagesbericht/index.js")) expect(p, p).toMatch(/^src\/modules\/v2\/ansicht\/mz\//);
+    expect(fautes).toEqual([]);
   });
 });
 
 describe("gardes", () => {
   const BASIS = execFileSync("git", ["merge-base", "HEAD", "origin/reprise/pose-1217-l"], { cwd: WURZEL }).toString().trim();
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
-  // RACCORD (19.12) : le montage (BESOIN COMPTE 1) est posé sur la pose n essai c66236039a : MeinZwilling.jsx (épinglé) à l'octet,
-  // tagesbericht/index.js sans ligne ajoutée (deux lignes existantes complétées), mz/** non touché par ce lot.
-  const POSE = "c66236039a"; const vorPose = (p) => execFileSync("git", ["show", `${POSE}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
-  it("MeinZwilling.jsx (épinglé) identique ; tagesbericht/index.js : aucune ligne ajoutée ; mz/** comme la pose", () => {
+  // R4 (garde 2, adaptée) : avant, mz/** devait être identique à pose-l. V2-MZ le change (Lot C, audit 10.4) et sa tête
+  // entrera dans la pose n. Désormais : mz/** est EN ENTIER soit celui de la base (cette branche), soit celui de la tête
+  // V2-MZ (6d32d6b8d7, ou une tête plus récente de reprise/v2-mz* qui la contient) — jamais un mélange, jamais une ligne
+  // de ce lot. MeinZwilling.jsx (épinglé) : identique à la base, inchangé. tagesbericht/index.js : identique à la base,
+  // ou complété pour le montage SANS ligne ajoutée (même nombre de lignes) ; ses imports d'audit104 : garde 1.
+  const TETE_MZ = "6d32d6b8d7";
+  const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 1 << 26 }).toString().trim();
+  const da = (ref) => { try { git("cat-file", "-e", `${ref}^{commit}`); return true; } catch { return false; } };
+  it("R4 · mz/** = la base ou la tête V2-MZ en entier ; MeinZwilling.jsx = la base ; tagesbericht/index.js sans ligne ajoutée", () => {
+    const MZ_DIR = "src/modules/v2/ansicht/mz";
+    const gleich = (ref) => git("diff", "--name-only", ref, "--", MZ_DIR) === "" && git("ls-files", "--others", "--exclude-standard", "--", MZ_DIR) === "";
+    let ok = gleich(BASIS);
+    const koepfe = [];
+    if (!ok) {
+      if (da(TETE_MZ)) koepfe.push(TETE_MZ);
+      for (const ref of git("for-each-ref", "--format=%(objectname)", "refs/remotes/origin/reprise/").split("\n").filter(Boolean)) {
+        try { if (da(TETE_MZ) && git("merge-base", "--is-ancestor", TETE_MZ, ref) === "" && git("log", "-1", "--format=%H", ref, "--", MZ_DIR)) koepfe.push(ref); } catch { /* pas descendante */ }
+      }
+      ok = koepfe.some(gleich);
+    }
+    expect(ok ? "" : `mz/** ni base ni tête V2-MZ (têtes trouvées : ${koepfe.length}; git fetch origin reprise/v2-mz-audit104-1218)`).toBe("");
+    expect(git("diff", "--name-only", BASIS, "--", "src/modules/tagesbericht/components/MeinZwilling.jsx")).toBe("");
     expect(lies("src/modules/tagesbericht/components/MeinZwilling.jsx")).toBe(alt("src/modules/tagesbericht/components/MeinZwilling.jsx"));
-    expect(lies("src/modules/tagesbericht/index.js").split("\n").length).toBe(vorPose("src/modules/tagesbericht/index.js").split("\n").length);
-    expect(execFileSync("git", ["diff", "--name-only", POSE, "--", "src/modules/v2/ansicht/mz", ":!src/modules/v2/ansicht/mz/__tests__"], { cwd: WURZEL }).toString().trim()).toBe("");
+    expect(lies("src/modules/tagesbericht/index.js").split("\n").length).toBe(alt("src/modules/tagesbericht/index.js").split("\n").length);
+  });
+  it("R4 · aucun commit du compte 2 n'écrit dans mz/** ni dans tagesbericht/index.js (le montage reste au compte 1)", () => {
+    const autres = git("log", "--format=%an", `${BASIS}..HEAD`, "--", "src/modules/v2/ansicht/mz", "src/modules/tagesbericht/index.js").split("\n").filter((x) => x === "COMPTE2");
+    expect(autres).toEqual([]);
   });
   it("audit104/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/audit104");
