@@ -34,6 +34,7 @@ const standardZeilen = () => { const z = []; for (const recht of [...new Set(Obj
 import { OhneKopie } from "../../modules/v2/anschluss/OhneKopie.jsx";
 import { V2Stil } from "../../modules/v2/ansicht/Teile.jsx";
 import { V2Szenarien, StrategieEcht } from "../../modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+import { BueroEcht } from "../../modules/v2/ansicht/zwilling/BueroEcht.jsx";   // I170e : passé par l'hôte, comme StrategieEcht
 import { strategieEcht } from "../../modules/v2/ansicht/zwilling/echt.js";
 import { echtZugangDazu, echtZugangOffen, EchtZugang, V2_ZWILLING_ECHT_ZUGANG } from "../../modules/v2/ansicht/zwilling/echtZugang.jsx";
 
@@ -59,7 +60,7 @@ afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZ
 const hostEl = () => h("section", { className: "v2e", "data-anker": "v2.szenarien" }, h(V2Stil), h(OhneKopie, { was: "Szenarien" }));
 const rendern = (el) => { const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } }); return renderToStaticMarkup(h(QueryClientProvider, { client: qc }, el)); };
 // le rendu de l'écran : l'hôte si le patch est posé, sinon le relais sur l'élément de l'hôte
-const szenarien = () => rendern(GEPATCHT ? h(V2Szenarien, { hier: true }) : echtZugangDazu(hostEl(), { Strategie: StrategieEcht }));
+const szenarien = () => rendern(GEPATCHT ? h(V2Szenarien, { hier: true }) : echtZugangDazu(hostEl(), { Strategie: StrategieEcht, Buero: BueroEcht }));
 const gestern = () => rendern(hostEl());
 const SPUR = /erfunden|Kopie|data-v2-kopie=|Baustellen? [ABC](?![\p{L}\d])|v2·36cd/u;
 const HINWEIS = "Die Übung auf erfundenen Daten wird nicht gezeigt.";
@@ -73,7 +74,7 @@ describe("① AUS = octet : le relais rend l'élément lui-même", () => {
   it.each(FAELLE)("%s : même objet, même rendu qu'hier", (_n, k, wer) => {
     karte(k); welt(wer);
     const el = hostEl();
-    expect(echtZugangDazu(el, { Strategie: StrategieEcht })).toBe(el);
+    expect(echtZugangDazu(el, { Strategie: StrategieEcht, Buero: BueroEcht })).toBe(el);
     expect(echtZugangOffen()).toBe(false);
     if (k.echt !== false) expect(szenarien()).toBe(gestern());
   });
@@ -92,9 +93,9 @@ describe("② AN + echte_daten + bureau : Büro et Strategie réels, jamais la K
   });
   it("Büro ouvert : BueroEcht (lecture serveur, « Wird gelesen … ») ; Strategie ouverte : le plan réel « wie er geladen ist »", () => {
     karte(); welt("chefin");
-    const b = rendern(h(EchtZugang, { Strategie: StrategieEcht, anfang: "buero" }));
+    const b = rendern(h(EchtZugang, { Strategie: StrategieEcht, Buero: BueroEcht, anfang: "buero" }));
     expect(b).toMatch(/data-anker="v2\.szenarien\.buero"/); expect(spur(b)).toBe(false);
-    const s = rendern(h(EchtZugang, { Strategie: StrategieEcht, anfang: "strategie" }));
+    const s = rendern(h(EchtZugang, { Strategie: StrategieEcht, Buero: BueroEcht, anfang: "strategie" }));
     expect(s).toMatch(/data-anker="v2\.szenarien\.strategie"/); expect(s).toMatch(/Auf dem echten Plan, wie er in dieser Sitzung geladen ist/);
     expect(spur(s)).toBe(false);
   });
@@ -126,7 +127,7 @@ describe("③ statique : 0 CSS, 0 lookbehind, 0 paie ; le patch du compte 1", ()
     expect(lesen(HOST)).toContain('<section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>');
   });
   it(GEPATCHT ? "patch posé : l'hôte appelle echtZugangDazu avec StrategieEcht" : "patch non posé : il s'applique proprement sur l'hôte (git apply --check)", () => {
-    if (GEPATCHT) { expect(lesen(HOST)).toMatch(/return echtZugangDazu\(<section className="v2e" data-anker="v2\.szenarien">.*\{ Strategie: StrategieEcht \}\)/); return; }
+    if (GEPATCHT) { expect(lesen(HOST)).toMatch(/return echtZugangDazu\(<section className="v2e" data-anker="v2\.szenarien">.*\{ Strategie: StrategieEcht, Buero: BueroEcht \}\)/); return; }
     expect(() => execFileSync("git", ["apply", "--check", PATCH], { cwd: WURZEL, stdio: "pipe" })).not.toThrow();
   });
   it("le patch ne touche que V2Zwilling.jsx, 2 lignes", () => {
