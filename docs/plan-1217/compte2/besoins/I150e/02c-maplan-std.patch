@@ -1,4 +1,4 @@
-From 56c8e12c21e3da44ffc1f29f8ca3c1146c8809bf Mon Sep 17 00:00:00 2001
+From bb64737df0da9149400ec8c6c396e1b035617520 Mon Sep 17 00:00:00 2001
 From: COMPTE2 <compte2@bus>
 Date: Sat, 19 Dec 2026 07:35:22 +0100
 Subject: [PATCH] =?UTF-8?q?I150e=20(b)=2002b=20:=20fix:ma=5Fplan=5Fstd=5F1?=
@@ -197,23 +197,23 @@ index 78093d14e7..46e1a015a4 100644
        {" "}
        <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /><span className="mx-q-sr">{tt("Nächste Woche")}</span></button>
 diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
-index 5b9285b9e0..e664cce5c7 100644
+index f1d492ffdb..be92b49951 100644
 --- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
 +++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
-@@ -96,6 +96,7 @@ const LECTEUR = {
-   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (besoin compte 2, d95023367a) : clé c2, fiche c2 ; lecteur HORS v2 (assistant)
-   "concept:v2_fristen_echt_1219": "ansicht/fristen/fristenEcht.js",   // I150i (C2-FRISTEN-STADT) : Fristen réelles (zwilling_fakten.frist), fiche c2
+@@ -98,6 +98,7 @@ const LECTEUR = {
    "fix:v2_ueberwachung_datum_1219": "ansicht/ueberwachung/schalter.js",   // I163d : dates TT.MM.JJJJ de la surveillance ; lecteur strict schalterAn(…) === true
-+  "fix:ma_plan_std_1219": "../maDesign2/plan/Plan.jsx",   // I150e/02b (rebasé I130f) : clé c2 hors src/modules/v2 (en-tête de semaine du Plan MA) ; lecteur strict schalterAn(…) === true
+   "fix:v2_fahrer_echt_1219": "anschluss/fahrerEchtSchalter1219.js",   // I160e R09 (RACCORD) : le conducteur quitte le groupe ; lecteur strict schalterAn(…) === true
    "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
++  "fix:ma_plan_std_1219": "../maDesign2/plan/Plan.jsx",   // I150e/02b (rebasé I130f) : clé c2 hors src/modules/v2 (en-tête de semaine du Plan MA) ; lecteur strict schalterAn(…) === true
  };
  const CLES = Object.keys(LECTEUR);
-@@ -164,7 +165,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
+ // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
+@@ -165,7 +166,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
      expect(ohne).toEqual([]);
    });
    it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
--    expect(CLES.length).toBe(71);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219
-+    expect(CLES.length).toBe(72);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I150e/02b : + fix:ma_plan_std_1219
+-    expect(CLES.length).toBe(72);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
++    expect(CLES.length).toBe(73);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219 ; I150e/02b : + fix:ma_plan_std_1219
      const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
      expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
    });

@@ -7,14 +7,14 @@
 
 - **Pourquoi** : 02b n'est PAS dans la tête (ni la fiche ni le banc ; `git apply -R --check` échoue) et ne s'applique plus :
   seul `c2-cles-2bis-1219.test.js` l.91 est en conflit (la liste a grandi). Refait par `git am --exclude` + une ligne LECTEUR,
-  compteur = celui de la tête + 1 (71 → 72 sur 4a74b6a282).
+  compteur = celui de la tête + 1 (72 → 73 sur 7f29601cca ; d’abord 71 → 72 sur 4a74b6a282).
 - **Pose** : `git am 02c-maplan-std.patch` (auteur COMPTE2 gardé : la fiche est c2, la clé est dans LECTEUR → vert), puis
   `node scripts/zwilling-fichen-index.mjs` (sinon c2-cles-2bis ④ « fiche indexée » rouge pour cette clé), puis
   `../I163b/02-stunden-std.patch` (git am, inchangé).
 - **Avec c2-seul-i161b-1219c** : les deux ajoutent une ligne LECTEUR et le compteur → conflit d'une ligne ; prendre les deux
   lignes et compteur = tête + 2.
 
-**Preuve** (arbre jetable 4a74b6a282 + 02c + fichenIndex par script ; puis + I163b/02), chaque banc seul, `--maxWorkers=1`,
-UTC = Berlin : maplan-std chromium 4/4, c2-cles-2bis 160/160, c2-fichen/pruefen 8/8 ; avec I163b/02 : stunden-std chromium 4/4,
-maplan-std 4/4, c2-cles-2bis 160/160, pruefen 8/8. Stunden.jsx importe des modules de paie (cités dans ../I163b/LISEZ-MOI.md) :
+**Preuve** (arbre jetable 7f29601cca + 02c + fichenIndex par script ; puis + I163b/02), chaque banc seul, `--maxWorkers=1`,
+UTC = Berlin : I163b/02 posé ensuite : stunden-std chromium 4/4,
+maplan-std 4/4, c2-cles-2bis 162/162, pruefen 8/8. Stunden.jsx importe des modules de paie (cités dans ../I163b/LISEZ-MOI.md) :
 non ouverts.
