@@ -12,3 +12,10 @@ Lien d'invitation : la forme `?token_hash=…&type=invite` vers l'app, échangé
 AUS : les cellules et gestes d'avant, octet pour octet (branche de repli dans StammdatenSchirm.jsx ; paires de retour t36 `_1218-ma-anlage-stamm.js`).
 Allumage : `value || jsonb_build_object('stammdaten:ma_anlage_1218','an')`. Retour : `'aus'`. Aucune migration. Paie : rien lu, rien touché.
 Banc : `src/modules/stammdaten/__tests__/ma-anlage-1218-browser.test.jsx` (Chromium + règles) ; E1 Stammdaten : `src/__tests__/t36/_1218-ma-anlage-stamm.js`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Korrektur PRIORITÄT 1 (Chefin, 18.12); einschalten nach der Recette Mitarbeiter im Staging (COORD 22:36).
+- **Profil** : Verwaltung (Stammdaten › Mitarbeiter): Name, Geburtstag, Einladen.
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

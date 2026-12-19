@@ -23,3 +23,6 @@
 **Ce que la clé ne fait PAS** : aucune écriture, aucun geste neuf, aucune minuterie, aucune paie, aucun motif d'absence, aucun montant.
 
 **Bancs** : `lesen/innen/__tests__/ablauf-innen.test.js` (les 700, paie, droits, noms, ordres, KW, garde H4), `lesen/innen/ansicht/__tests__/ablauf-ansicht.test.jsx` (vue, boutons, libellés allemands des 700, garde UI).
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

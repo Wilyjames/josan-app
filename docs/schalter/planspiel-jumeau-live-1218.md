@@ -20,3 +20,6 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 **Ce que la clé ne fait PAS** : aucune écriture, aucun fait ni alerte produit (CV:958), jamais la paie, aucune clé interdite lue, aucune table ajoutée au Realtime.
 
 **Bancs** : `src/modules/planspiel1215/host/__tests__/puls-1218.test.js`, `puls-sonnettes-1218.test.js`, `lesen/__tests__/klingel.test.js`, gardes `planspiel-1215-garde/*` (dont `garde-serveur.test.js` et `garde-aus-octet-live.test.jsx`) et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : höchstens eine Neulesung je 2 s nach dem ersten Signal; Zeitgeber 60 s als Netz (siehe oben).
