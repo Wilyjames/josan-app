@@ -1,6 +1,6 @@
 # I154n — Recensement « CSS du compte 2 sans clé » (règle C1 07:11Z)
 
-Tête : `reprise/pose-1218-n-essai` @ `acc4708ade` (contient la correction C1 `9f027c75d4`). Prod de référence : `0cfa530676`
+Tête : `reprise/pose-1218-n-essai` @ `acc4708ade` (contient la correction C1 `9f027c75d4`). Revérifié sur `b11f5dfc1a` : aucun commit COMPTE2 CSS de plus, et le banc de la branche y passe. Le patch C1 est refait pour cette tête. Prod de référence : `0cfa530676`
 (mêmes blobs CSS V2 sur `0cf942c777`, `3da90656fb`, `1ec2cda549`). Point de départ : annexe D du BILAN-2 d'I167
 (`00c2cba5f2`, 14 commits) — vérifiée, pas refaite.
 
@@ -73,14 +73,30 @@ Aucun fichier de `src/` servi n'est modifié : le seul cas ouvert est dans des f
 
 ## Bancs
 
-Voir le PRÊT (comptes exacts). Chaque fichier est lancé seul, avec `--maxWorkers=1`, en UTC et en Europe/Berlin.
-- Sur la branche : `css-sans-cle-aus-octet` est vert.
-- Sur l'arbre patché (tête + patch) : `lage-f12-aus-octet`, `zugang-c1-aus-1219`, `liste-karte-1219`, `erfunden-experte-1219`,
-  `montages-c2-1219` et les bancs qui lisent la Lage voll ou ZugangC1Stil sont verts.
-  Exception : `c2-aus-octet-global-1219` est déjà rouge sur la tête nue (6 sur 10). C1 doit réécrire sa référence après la pose.
+Chaque fichier est lancé seul, avec `--maxWorkers=1`, en UTC et en Europe/Berlin, sous le surveillant de paie quand c'est indiqué
+(`paie-garde.wache.mjs`, origin/reprise/c-paie-scripts-1219 @ 6389f71fe3, copié dans le scratch, non commité).
+- Sur la branche : `css-sans-cle-aus-octet` passe 3/3 en UTC et à Berlin, avec « [wache] 471 lectures, 0 paie ».
+  `lohnKontoProfile.js`, `lohnEntscheide1111.js` et `modules/lohn/lohnGruppeQuelle.js` y sont remplacés par vi.mock et jamais ouverts.
+- Arbre tête b11f5dfc1a + patch : voir `besoins/I154n/lage-f12/LISEZ-MOI.md`. Le banc du patch, `lage-f12-aus-octet`, passe 3/3
+  sous wache (495 lectures, 0 paie) dans les deux fuseaux. Sur le balayage des 31 bancs, 28 sont verts. Les 3 rouges
+  (`erfunden-experte-1219`, `lage-echt-10-2`, `moteurs-1216-prod`) ont les mêmes comptes sur la tête nue.
+  Les bancs d'écran complet lèvent PaieGelesen sous wache sur la tête nue aussi : c'est le constat systémique C1 de 07:57Z.
+- `c2-aus-octet-global-1219` était déjà rouge sur la tête nue acc4708ade (6 cas sur 10). C1 doit réécrire sa référence après la pose.
+
+## Origine de « prod = c21185d428 » et état de concept:v2_zugang_c1_1219
+
+- `c21185d428` est un **blob**, le contenu de `src/modules/v2/ansicht/lage/stil.js`, et non un commit.
+  `git rev-parse <ref>:src/modules/v2/ansicht/lage/stil.js` le donne pour 5ad3b1a410, 1ec2cda549, 3da90656fb, 0cf942c777 et 0cfa530676.
+  Rien n'a été lancé vers la prod.
+- `concept:v2_zugang_c1_1219` (créée par COMPTE2 `00dde100b8`) est AUS partout.
+  - Prod 5ad3b1a410 : `git grep` dans src/ ne trouve aucune occurrence, la clé n'existe pas.
+  - Tête : le lecteur n'accepte que « an ». Aucune graine, migration ni fiche ne l'allume, et elle est absente de PROD-CLES-0602.
+  Aucune clé fix neuve n'est donc nécessaire.
 
 ## BESOIN COMPTE 1
 
-1. Poser `besoins/I154n/lage-f12/01-lage-f12-sous-cle.patch`, puis lancer `node scripts/c2-aus-octet/referenz-schreiben.mjs`.
+1. Poser `besoins/I154n/lage-f12/01-lage-f12-sous-cle.patch` (fait pour b11f5dfc1a), puis lancer
+   `node scripts/c2-aus-octet/referenz-schreiben.mjs`.
 2. Trancher l'état prod de `concept:v2_ecran_lage_voll_1218` : la fiche fix-v2-lage-null dit AN depuis 03:33Z,
    PROD-CLES-0602 dit « aus ».
+3. `erfunden-experte-1219` est rouge sur la tête nue b11f5dfc1a. Les bancs d'écran complet ne passent pas sous wache, pas plus sur la tête nue.

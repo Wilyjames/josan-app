@@ -12,7 +12,12 @@
 //  Rapport : docs/plan-1217/compte2/audit/CSS-SANS-CLE.md. Rejoué en UTC et Europe/Berlin.
 // ============================================================
 import crypto from "node:crypto";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+// Règle C1 07:44Z / COORD2 08:17Z : banc sous paie-garde.wache.mjs. data/backendFlag.js → lib/roles.js importe un module de paie :
+// remplacé ici par un double vide (fabrique vi.mock, le fichier n'est jamais ouvert). Aucun profil de paie n'est en jeu dans ce banc.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [] }));
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheideQuelle: () => {} }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
