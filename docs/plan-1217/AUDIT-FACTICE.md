@@ -23,7 +23,7 @@
 | Module | Vue | Garde | Prod | Note |
 |---|---|---|---|---|
 | `planspiel1215/host/planspiel.gen.js` (généré depuis `docs/planspiel-1215/daten.json`, ≈ 4 Mo) | Onglet Planspiel de « Mein Zwilling » (`PlanspielTor.jsx`, import paresseux), profils bureau | `concept:planspiel_1215` | **an** | C'est le chemin de l'incident (p4, p5, p6). Zone **PLANSPIEL**. |
-| `projektierung/beispiel.js` | Projektierung : plans d'exemple | aucune clé ; choix explicite de l'utilisateur | toujours | Étiqueté « Beispiel · … » à l'écran. `istBeispiel` bloque les écritures (Wochenplan, Melden). À arbitrer par COORD : acceptable ou non. |
+| `projektierung/beispiel.js` — **VISIBLE ACCEPTÉ (étiqueté)**, décision COORD 19.12 | Projektierung : plans d'exemple | aucune clé ; choix explicite de l'utilisateur ; garde surveillée au banc (③ et § décision V2) | toujours | Étiqueté « Beispiel · … » à l'écran. `istBeispiel` bloque les écritures (Wochenplan, Melden). À arbitrer par COORD : acceptable ou non. |
 
 ### GARDÉ PAR UNE CLÉ ÉTEINTE (8 modules), avec un risque latent
 
