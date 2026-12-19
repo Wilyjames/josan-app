@@ -434,6 +434,9 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-seul-population-porte-1219 | cc102efa60 | LIVRER → POSE-N 225 (proposé) | v2SichtbarFuerIch consulte la population ; fusion propre |
 | reprise/c2-seul-choixwelt-repli-1219 | 518f694e9f | LIVRER → POSE-N 226 (proposé) | choixWelt.js au compte de la base (demande C fermeture-1219) ; fusion propre |
 | reprise/c2-seul-recette-an-1219 | b1a5d44730 | LIVRER → POSE-N 227 (proposé, rebase) | À REBASER : base ancienne (porte d6e8e83f61), ~50 conflits contre l'essai ; le compte 2 doit le refaire sur la tête |
+| reprise/mz-a56-bis-1219 | 9778811686 | LIVRER → POSE-N P-1 (proposé) | après #219 ; fusion propre |
+| reprise/c2-int-pilot-liste-1219-f5 | 988456ad9d | LIVRER → POSE-N P-2 (proposé) | remplace #218-bis et #217 |
+| reprise/b-serie-shard-1219 | e36663c9a3 | OUTIL — RIEN À LIVRER DANS L'APP | listes de la série complète c55125635a (shards B / RACCORD) et lanceur s16.sh ; sa place est le bus |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
