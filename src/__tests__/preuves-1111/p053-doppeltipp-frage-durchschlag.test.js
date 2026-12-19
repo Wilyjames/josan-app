@@ -15,6 +15,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "no
 import path from "node:path";
 import process from "node:process";
 import { css } from "../../styles.js";
+import { buendeln } from "../mod-gemeinsam-1111/_chromium.js";
 
 const ROOT = process.cwd();
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell"].find((p) => p && existsSync(p));   // M2 12.11 : CHROME_PATH d abord, sinon le headless-shell ; plus jamais le chrome complet (qui appelle Google)
@@ -31,15 +32,12 @@ beforeAll(async () => {
       window.__frage = frage;
       createRoot(document.getElementById("host")).render(<FrageHost />);
     `);
-    const { build } = await import("vite");
-    const react = (await import("@vitejs/plugin-react")).default;
+    // D3 19.12 (C) : vite 8 lib iife (rolldown 1.1.5) laissait des import() à part → « IIFE not supported for code-splitting builds »
+    // (rouge déjà avant A61). Assemblage du banc commun (_chromium.js buendeln : rolldown + einSkript, un seul morceau, même JSX
+    // react-jsx de production) ; son échec reste un échec d'assemblage (bauFehler), jamais un vert.
     const vorher = process.env.NODE_ENV; process.env.NODE_ENV = "production";   // sinon JSX en runtime de dev
-    try { await build({ configFile: false, root: tmp, mode: "production", logLevel: "error", plugins: [react()],
-      define: { "process.env.NODE_ENV": '"production"' },
-      build: { outDir: path.join(tmp, "out"), emptyOutDir: true, minify: false,
-        lib: { entry, formats: ["iife"], name: "p053", fileName: () => "app.js" } } }); }
-    finally { process.env.NODE_ENV = vorher; }
-    js = readFileSync(path.join(tmp, "out", "app.js"), "utf8");
+    try { js = await buendeln(readFileSync(entry, "utf8")); } finally { process.env.NODE_ENV = vorher; }
+    if (js.startsWith("window.__buendelFehler")) throw new Error(js.slice(0, 300));
   } catch (e) { bauFehler = String((e && e.message) || e).slice(0, 300); return; }
   try {
     const { chromium } = await import("playwright");

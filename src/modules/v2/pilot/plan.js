@@ -29,6 +29,7 @@ const LEITUNG = Object.freeze(["chefin", "master"]);            // Lage, Zwillin
 const GF = Object.freeze(["chefin"]);                           // tagesbericht_ablauf_konto() = 'leitung'
 const PLAN = PROFILE;                                           // Ansicht « plan » : les 15 profils (lib/roles.js, STATS_BASE)
 const MOTOR = Object.freeze([]);                                // kein Bildschirm — reiner Motor
+const MITARBEITER = Object.freeze([]);                          // nur Mitarbeiter-Konten (kein Büroprofil der Liste)
 
 /** Les cinq phases du concept 17.3, dans l'ordre. `weiter` = le critère de poursuite, mot pour mot traduit. */
 export const PHASEN = Object.freeze([
@@ -98,6 +99,16 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_zeit_1216", phase: "referenz", sieht: MOTOR, was: "Motor Zeit" },
   { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
   { key: "concept:v2_neuberechnen_1219", phase: "referenz", sieht: MOTOR, was: "Neu rechnen und Freigabe neu prüfen (16.8)" },   // C2-DEFAUTS-ESSAI-N : kein eigener Bildschirm → Referenz
+  // C2-ROUGES-BASE (19.12) : les clés livrées après la vague 2 (une fiche docs/schalter chacune). Moteurs sans écran → Referenz.
+  { key: "concept:v2_antwort_1219", phase: "referenz", sieht: MOTOR, was: "Motor Antwort" },
+  { key: "concept:v2_audit_14_15_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 14–15 (Motor)" },
+  { key: "concept:v2_audit_18_20_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 18–20 (Motor)" },
+  { key: "concept:v2_audit11_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 11 (Motor)" },
+  { key: "concept:v2_bildschirme_1219", phase: "referenz", sieht: MOTOR, was: "Motor Bildschirme" },
+  { key: "concept:v2_pilot_profil_1219", phase: "referenz", sieht: MOTOR, was: "Pilot je Profil (Hauptschlüssel ; Karte im Pilot-Bildschirm, Population = concept:v2_pilot_1219)" },
+  { key: "concept:v2_vergleich_1219", phase: "referenz", sieht: MOTOR, was: "Motor Vergleich V1 ↔ V2" },
+  { key: "concept:v2_versprechen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Versprechen" },
+  { key: "concept:v2_verstehen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Verstehen" },
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
   { key: "concept:v2_ecran_vergleich_1217", phase: "vergleich", sieht: LEITUNG, was: "Vergleich P0 · P1 · P2" },
@@ -105,6 +116,9 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_nutzen_1219", phase: "vergleich", sieht: LEITUNG, was: "Nutzen und Stufe 4 (Geschäftsführung, Administrator)" },
   { key: "concept:v2_inverse_1219", phase: "vergleich", sieht: LEITUNG, was: "Strategie-Ebene im Vergleich" },
   { key: "concept:v2_inverse_reel_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel suchen und Strategie mit dem echten Plan (angespannteste Nacht als Vorschlag)" },
+  { key: "concept:v2_audit_reste_1219", phase: "vergleich", sieht: LEITUNG, was: "Zeile „Neu berechnet“ im Vergleich" },
+  { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
+  { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },
@@ -128,6 +142,14 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signale_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "V2-Signale" },
   { key: "concept:v2_zeit_genau_1219", phase: "vorbereitung", sieht: PLAN, was: "Bezugszeit und vier Daten" },
   { key: "concept:v2_banc_croise_1219", phase: "vorbereitung", sieht: PLAN, was: "Kreuzprüfung Ziel-Suche (Fahrer, Welten)" },
+  { key: "concept:v2_audit_04_05_1219", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 04–05 (wie die Hosts)" },
+  { key: "concept:v2_ecran_zeit_1219", phase: "vorbereitung", sieht: PLAN, was: "Bildschirm Zeit" },
+  { key: "concept:v2_events_factures_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "statistiker", "projektmanager", "einsatzleiter", "fahrgemeinschaft", "unterkunft", "lnb"]), was: "Ereignisse „Rechnung“ und „Auftrag geändert“" },
+  { key: "concept:v2_ma_optionen_1219", phase: "vorbereitung", sieht: MITARBEITER, was: "Verhinderung melden, Rückfrage (Mitarbeiter-Karte)" },
+  { key: "concept:v2_signal_zyklus_1219", phase: "vorbereitung", sieht: PLAN, was: "Signal-Zyklus in „Meine Signale“" },
+  { key: "concept:v2_stammqualitaet_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter", "verwaltung"]), was: "Vom Büro zu erfassen" },
+  { key: "concept:v2_wahrheit06_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Wahrheit der Kennzahlen in der Tafel" },
+  { key: "concept:v2_zeit_audit13_1219", phase: "vorbereitung", sieht: PLAN, was: "Zeitschnitt, Quellenstand, Prognosefehler" },
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

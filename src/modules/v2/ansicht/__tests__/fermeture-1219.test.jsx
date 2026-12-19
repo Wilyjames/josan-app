@@ -180,10 +180,9 @@ describe("fix:v2_fermeture_1219 · ⑥ gardes", () => {
   it("V2LageVoll.jsx, lage/modell.js, V2Vergleich.jsx, vergleich.js, choixWelt.js, ressourcen.js, zeit/lage.js, karte : aucune ligne ajoutée", () => {
     // le LOT lui-même (BASIS → 4c66524113, ses deux commits) : chaque fichier autant de lignes retirées qu'ajoutées
     for (const d of DATEIEN) { const [plus, minus] = execFileSync("git", ["diff", "--numstat", BASIS, "4c66524113", "--", d], { cwd: WURZEL }).toString("utf8").trim().split(/\s+/).map(Number); expect(plus, `${d} : le lot`).toBe(minus); }
-    // la tête : même nombre que la version d'avant (BASIS + prod #160 + hotfix4 : vergleich.js 65) ; choixWelt.js : + 2 lignes d'un AUTRE lot
-    // (4de90cd5d8, C2-ABWAEGUNG-RANG : un import, une ligne de commentaire), exactement 2, pas plus
-    const AUTRES = { "src/modules/v2/ansicht/choix/choixWelt.js": 2 };
-    for (const d of DATEIEN) expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length + (AUTRES[d] || 0));
+    // la tête : même nombre que la version d'avant (BASIS + prod #160 + hotfix4 : vergleich.js 65) ; choixWelt.js AUSSI, sans exception
+    // (C2-SEUL-CHOIXWELT-REPLI : les 2 lignes de C2-ABWAEGUNG-RANG 4de90cd5d8 repliées sur des lignes existantes, comportement identique)
+    for (const d of DATEIEN) expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length);
     expect(lies("src/modules/v2/ansicht/vergleich.js").split("\n").length).toBe(zeige(PROD_HF4, "src/modules/v2/ansicht/vergleich.js").split("\n").length);
   });
   it("nouveaux fichiers (fermeture.js, lage/gruppen4.js) : pas de <select>, pas de px, pas de paie, aucune écriture ; gruppen4 sans import", () => {
