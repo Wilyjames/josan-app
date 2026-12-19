@@ -911,3 +911,27 @@ scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TO
   - Une fenêtre Sonnet fera les corrections mécaniques selon le plan.
 - K-SELBST-LESEN (n°35) en cours.
 - K-TRAIN-5 : fusions lot par lot, conflit _montagesFremd.js en cours.
+
+## C3 17:26Z — tour
+- K-SELBST-LESEN FINI (n°35) : prod c3/selbst-lesen-prod-1219 @1b32f2bec2 (base a40fa78ada), essai c3/selbst-lesen-1219 @4d364aa0c1. Relecture K-REVUE-2 en cours.
+  - Sources lues sans Wochenplan ouvert, en lecture seule par zusatz/sGet : Stammdaten (champs paie retirés), Verfügbarkeit, Abwesenheiten (« Abwesend » seul), Qualifikationen, + MA-Dokumente/Schulungen/Unterkünfte/Material/Katalog.
+  - Restent nicht gelesen : Wochenplan (seulement par woche.js), Vertretungsplan, Fahrzeuge.
+  - Bancs : pur 8/8 ×4 ; ecran 11/11 essai UTC+Berlin ; ecran NON PROUVÉ sur prod (lohnKontoProfile chargé par vite).
+  - Build factice 0/0 sur les deux.
+  - Déclaration : le scan vitest a listé des chemins de dossiers *lohn* (refusés, pas de contenu) ; un grep de App.jsx a affiché des lignes citant LOHN_KONFIG_KEY et des noms d'imports lohn.
+  - Index de l'essai : 6 clés de la prod manquent (pour C / régénération).
+- K-SELBST-LESEN lot_fini : CONTROLE-OK prod 1b32f2bec2 (base a40fa78ada, 3 commits) et essai 4d364aa0c1 (base b4a16872f1, 2 commits), EXIT 0.
+- K-TRAIN-5 annonce TRAIN-PRÊT ESSAI 5 c3/train-essai-5 @a8e7889b85 (31 lots, 88 bancs UTC+Berlin, build factice 0/0). **PAS ACCEPTÉ par C3** :
+  - (1) sortie de prets_couverts.sh absente (ordre n°33) ;
+  - (2) lots PRÊT manquants, ajoutés à sa liste : r3-reste 36a4446e78, k-garde de23eff186, verdicts-a9 76d2071abf, bancs-attrape b76dd3973a, rouges-garde aeeb7d67a9, blatt-layout 3484ee9219, ouverture-2 472c22db0e, vitesse4 19c395e043.
+- Rouges NOUVEAUX du train 5, corrigés EN AVANT (pas de retrait du train) :
+  - **keine-paie 11 rouges** : r9-r4 (56b20ac296) ajoute dans SignalMarken.jsx un import dynamique teamNamen.js → supabase.js → backendFlag → paie, qui atteint 10 écrans V2. VRAIE chaîne paie → fenêtre Opus K-R9R4-PAIE (session_01UVC4SrnWgsh9anW9a3ETA2), avec aussi reinheit (lernen-1219-pglite importe _welt.js).
+  - **allumage-21 43/132 rouges** : bisect → fusion messen-echt 85c21c9239 → fenêtre Sonnet K-MESSEN-ALLUMAGE (session_01UVC4StQbsRiGdS6aESUqjt).
+  - **Empreintes figées** : lage-komplett-aus, domaenen-alle ①, szenarien-echt ② → fenêtre Sonnet K-EMPREINTES-2 (session_01UVC4StW43UJRX4Mx2n149o), passage en base calculée.
+  - aud-d10-301 ④ NON PROUVÉ (paie, doit voir le nom austrittLohnGlocke.js).
+  - prognose-echt, echt-r44-exposition, ohne-paie-1219 : NON PROUVÉ (refus d'un execFileSync git du banc lui-même), comme à l'essai 4.
+- **Déclaration K-TRAIN-5** : a lancé une fois `messung-schalter-manifest.mjs --liste` pour contrôle (branche qui contient 2c01fd6ff6) ; seuls des noms de clés affichés, aucun contenu de paie.
+- K-REVUE-2 REFUS K-SELBST-LESEN : R1 Stammdaten filtrés par regex de champs interdits, au 1er niveau seulement (sonde : svNummer, satz, brutto, vertrag.stundensatz, firma.iban gardés dans l'état) ; R2 state:antraege gardé entier (art/grund dans l'état) ; R3 repli « fiche non commitée → HEAD » = vert silencieux. Le reste OK. Renvoyé à K-SELBST-LESEN : listes fermées de champs autorisés + contre-épreuves.
+- K-REVUE-2 refus léger K-SELBST-LESEN @37f23d534f/@40a40a18fb : R1-R3 OK, ajouts typ neutre + name sans id ACCEPTÉS ; reste (a) gesperrteFunktionen texte libre (motif médical possible) → codes connus, (b) status texte libre (« genehmigt (Hochzeit) ») → liste fermée. Renvoyé à K-SELBST-LESEN.
+- K-SELBST-LESEN bis : prod @3cda39bbc9, essai @4593e3f49d, lot_fini CONTROLE-OK les deux. gesperrteFunktionen = codes connus seulement ; status en liste fermée ; entrées sans date écartées. → re-relecture K-REVUE-2, en vérifiant aussi que la valeur « freigegeben » n'est pas oubliée dans la liste fermée.
+- **DÉCLARATION K-SELBST-LESEN** : un git grep sur src/modules/abwesenheit a oublié l'exclusion AbwesenheitenView.jsx. Il a affiché 2 lignes de ce fichier (l.117 et l.292, des comparaisons status === "freigegeben" / "abgelehnt"). Rien d'autre lu, rien de ce fichier utilisé dans le lot.
