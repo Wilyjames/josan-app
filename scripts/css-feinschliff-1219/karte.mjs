@@ -10,8 +10,10 @@ export const R2_20 = ["concept:v2_lage_kopf_details_1218", "concept:v2_lage_gest
   "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217", "concept:v2_ecran_mz_1217", "concept:v2_ecran_terrain_1217", "concept:v2_zwilling_echt_1218", "fix:v2_leitung_kennung_1219",
   "fix:v2_bestaetigt_ungelesen_1219", "concept:v2_audit_terrain_1218", "concept:v2_terrain_l1_1218", "fix:v2_r2_cibles_1219", "fix:v2_r2_datum_1219"];
 export const FEIN = "css:v2_feinschliff_1219";
+// Règle 18:37Z : clés de paie et de Projekte ÉTEINTES en local (aucune paie à l'écran des captures).
+export const AUS_PAIE_PROJEKTE = /lohn|gehalt|abrechn|stundenlohn|projekt|nachtr|geld|kosten/i;
 export function karte({ fein = false } = {}) {
-  const k = Object.fromEntries([...PROD, ...R2_20, ...PAKETE.S23.schluessel].map((x) => [x, "an"]));
+  const k = Object.fromEntries([...PROD, ...R2_20, ...PAKETE.S23.schluessel].filter((x) => !AUS_PAIE_PROJEKTE.test(x)).map((x) => [x, "an"]));
   if (fein) k[FEIN] = "an";
   return k;
 }
