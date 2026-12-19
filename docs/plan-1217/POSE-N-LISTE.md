@@ -215,7 +215,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 198 | c2-seul-keine-paie-jsx-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | d5fd5ad957 | compte 2 | rebase : conflit V2Pilot.jsx ; à poser avec la précédente |
 | 199 | c2-seul-rang-delai-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | f1e05aba45 | compte 2 | fusion propre (délai 120 s d'un banc) |
 | 200 | c2-besoins-nicht-lohn-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 3961227111 | compte 2 (patch C1) | fusion propre ; À VÉRIFIER : garde keine-paie, /lohn/i gardé mais 2 chemins exacts exclus (NICHT_LOHN) |
-| 201 | v2-tranche-telefon-1219 (WIP V2 : attendre le PRÊT V2, base 0cf942c777, puis hotfix5 en prod) | dd120b5d5f | V2 | rebase : conflit TrancheVergleich.jsx |
+| 201 | v2-tranche-telefon-1219 — EN PROD 1219 ~03:58Z = reprise/pose-1219-hotfix5 3da90656fb (0cf942c777 + dd120b5d5f), bundle index-Dxk-Nar0.js, smoke 8/8, tranchevgl+geld-kopie 28/28, build 156/0 | dd120b5d5f | V2 | rebase : conflit TrancheVergleich.jsx |
 | 202 | DOUBLON de #189 — c-fermeture-repin-1219 | e63cbda5bb | C | fusion propre (fermeture-1219 réépinglé sur la prod a6dfc5b801) |
 | IGNORER | planspiel-vorladen-2-1219 @20cf838212 (inventaire codeVorladen) | 20cf838212 | SELBST | doublon de RECETTE rollen-recht2 ; poser b20a4ad94d (#187) seulement |
 | 203 | c-fermeture-repin-2-1219 (réépinglé sur la prod hotfix4 0cf942c777 ; vergleich.js 65) | b7c2aaa57c | C | REMPLACE #189 e63cbda5bb ; 12/12 UTC+Berlin ; build 167/0 |
