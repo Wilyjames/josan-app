@@ -14,7 +14,7 @@
 //   (2) clé maître AUS → `sichtbarFuerKontext` = `sichtbarFuer` de profilSchalter.js à l'identique (et, clé pilote AUS
 //       aussi, = `karte[clé] === "an"` = schalterAn) ;
 //   (3) population VIDE = personne : définition absente, illisible, sans aucune liste, sans date de début ET de fin
-//       valides, ou jour hors [von, bis] → faux. Rien n'est complété ;
+//       valides, un profil inconnu (A26), ou jour hors [von, bis] → faux. Rien n'est complété ;
 //   (4) chaque liste donnée doit correspondre (ET entre listes, OU dans une liste) ; un contexte qui ne porte pas la
 //       donnée demandée (« nicht gelesen ») ne correspond pas ;
 //   (5) la population N'ÉLARGIT JAMAIS un droit : le profil doit déjà être dans `sieht` de l'écran (plan.js) ; un compte
@@ -58,6 +58,9 @@ export function populationLesen(def) {
   const alleProfile = liste(roh.profile);
   const profile = Object.freeze(alleProfile.filter((p) => PROFILE.includes(p)));
   const unbekannteProfile = Object.freeze(alleProfile.filter((p) => !PROFILE.includes(p)));
+  // A26 (audit DOSSIER 17.3f, PILOT-COHERENCE E1) : un profil inconnu n'est plus retiré en silence — la population entière
+  // devient INVALIDE (« rien n'est complété », l. 1334) ; avant, « profile=mitarbeiter;konten=x » gardait konten seul = plus large.
+  if (unbekannteProfile.length) gruende.push(`Unbekanntes Profil: ${unbekannteProfile.join(", ")}`);
   const l = { profile, konten: liste(roh.konten), baustellen: liste(roh.baustellen), teams: liste(roh.teams) };
   if (def != null && def !== "" && LISTEN.every((k) => l[k].length === 0)) gruende.push("Population leer: kein Profil, kein Konto, keine Baustelle, kein Team");
   const von = typeof roh.von === "string" ? roh.von.trim() : null;

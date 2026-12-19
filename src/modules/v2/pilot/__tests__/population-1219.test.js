@@ -182,7 +182,8 @@ describe("concept 17.3 · ④ population : comptes, profils, sites, équipes, d�
     expect(sichtbarFuerKontext("lohn:irgendwas", { profil: "lohn", konto: "k-lohn", baustellen: ["B1"], teams: ["T1"] }, k, HEUTE)).toBe(false);
     const st = populationStand(k, HEUTE);
     const lage = st.eintraege.find((e) => e.key === "concept:v2_ecran_lage_1217");
-    expect(lage.laeuft).toBe(true);
+    expect(lage.laeuft).toBe(false);                                   // A26 : VOLL nomme « mitarbeiter » → population invalide
+    expect(lage.population.gruende).toContain("Unbekanntes Profil: mitarbeiter");
     expect(lage.rechtFehlt).toContain("teamleiter");
     expect(lage.population.unbekannteProfile).toEqual(["mitarbeiter"]);
     expect(populationStand(null, HEUTE).gelesen).toBe(false);
