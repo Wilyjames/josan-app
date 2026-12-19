@@ -331,6 +331,30 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 272 | recette-r33-domaenen-1219 (M12 : banc PGlite r33-domaenen, portes serveur plan/terrain/geld/res + ln prouvé sans exécuteur ; REGISTRE régénéré) | 5deb0799fd | RECETTE | base d3a0217aac ; 5/5 UTC+Berlin ; REGISTRE à régénérer par script si conflit ; réserve : cartes « heute » {an:false} quand clé AUS (voulu) |
 | 273 | p-h6-recale-1219 (liste-h6 recalé : appDaten 148 lignes, verrou « exactement 2 lignes portent la Liste » ; garde renforcée) | 9b2d0aecfb | P | base 94624ae905 ; liste-h6-appdaten 4/4, chromium 5/5 UTC+Berlin ; appDaten et PlanspielTor non touchés |
 | 274 | planspiel2-innen-krumel-1219 (intérieurs : fil d'Ariane sans ellipse, flèche « weiter » dans son bouton ; sous planspiel:ablauf_innen_1218) | 3af9ad53c7 | PLANSPIEL-2 | base d3a0217aac ; banc Chromium neuf (rouge sans correctif) + gardes UTC+Berlin |
+| C2-A1 | c2-int-langue-1219 (A-POSER-TETE A1) | 9b2f94d255 | compte 2 | B : posé sans conflit (wt-n5, sur 94624ae905) |
+| C2-A2 | c2-int-paie-garde-1219 (A2) | 8933ca7705 | compte 2 | posé sans conflit ; paie-garde-graphe 4/5 connu = BESOIN C1 woche.js |
+| C2-A3 | c2-int-bancs-paie-coupe-1219 (A3, einmal-pur compris) | ef2659d5cc | compte 2 | posé sans conflit ; einmal-1219 reste hors série |
+| C2-A4 | c2-seul-appelants-a-1219b (A4) + patch besoins/appelants-a/01-assistent-rahmen | e30ef5b986 | compte 2 | posé sans conflit ; patch apply --check OK (assistent.js) |
+| C2-A5 | c2-seul-nach-vollstaendig-1219 (A5) | 7d164d1d18 | compte 2 | posé sans conflit |
+| C2-A6 | c2-int-relecture-c2-ecrans-c-1219 (A6, a→b→c) | 3828a7a653 | compte 2 | posé sans conflit |
+| C2-A7 | c2-int-paie-jsx-1219 (A7) | 707a32b281 | compte 2 | posé sans conflit |
+| C2-A8 | c2-int-solveur-reprise-1219-tete2 (A8) | f6c803fcf1 | compte 2 | posé sans conflit |
+| C2-A9 | c2-int-banc-croise-b-1219-tete (A9, ziel-haus compris) | b9b6b945b1 | compte 2 | posé ; conflit reelWelt.js : union suche (ziel-haus) + darf: betraegeDarf (#254) ; fichenIndex par script |
+| C2-A10 | c2-seul-migrations-aller-retour-1219 (A10) | 9511036936 | compte 2 | posé sans conflit |
+| C2-A11 | c2-seul-sicht-ma-tete-1219 (A11) | a6581158e4 | compte 2 | déjà dedans (#256) |
+| C2-A12 | c2-int-signalplan-cles-1219-tete-0f (A12) + patchs besoins/I145c/00 puis 01 | 2e0c1e36ce | compte 2 | déjà dedans (#257) ; patchs 00 + 01 appliqués (c2-cles-2bis) |
+| ÉCARTÉ | C2-A13 c2-seul-403-relance-n2-1219b-tete (P-21 : texte changé sans clé, « Lektion zur Prüfung » → « Revision ») | 735326ab77 | compte 2 | fusionné puis revert -m 1 avant push (COORD 05:08) |
+| C2-P | patch besoins/integration/maxalter-band/01-tete-5943522338 (maxalter-band 84 → 100, réépinglé par compte 2) | — | compte 2 | appliqué |
+| C2-R1 | c2-int-pilot-liste-1219-tete (remplace 988456ad9d, 6ead50f9bf, 5358a3c7c2) | 7036d07581 | compte 2 | posé ; conflit plan.js + pilot-173-174 : côté I149 ; perf, zwei_tabs, fristen_fragil, bestaetigung = 57ba54048d à l'octet (vérifié) |
+| C2-R2 | c2-seul-aus-octet-global-1219-essai (remplace #259 e43327a4f1, a72ac32d28) | 3e8272d8cf | compte 2 | posé ; banc + référence pris du côté -essai (aucune régénération par B) |
+| C2-R3 | c2-seul-recette-an-1219b | eb0ae112e9 | compte 2 | posé sans conflit |
+| C2-R4 | c2-seul-ma-optionen-1219b | 17e2587fd4 | compte 2 | posé sans conflit |
+| C2-R5 | c2-seul-paie-porte-1219b | 29bc1c7936 | compte 2 | posé sans conflit |
+| C2-R6 | c2-seul-population-porte-1219 | a2a2e4370d | compte 2 | posé sans conflit |
+| C2-R7 | c2-seul-rouges-anciens-1219 (I155) | eff6bcbc22 | compte 2 | posé ; conflit inverse-reel : côté I155 (sur-ensemble, garde l'épingle ac705d02… de #263) |
+| ÉCARTÉ | patch besoins/I151/01-fiches-c1 | — | compte 2 | sans objet depuis #270 (fiches classées par auteur) |
+| ÉCARTÉ | patch besoins/I151b/01-nach-506300-506301 | — | compte 2 | seulement avec les migrations 506300/506301, absentes de la pose |
+| JAMAIS | sqln-01…07, sql-06 (5062xx, 506205), 755c39bcbb, ac84b42b1b | — | compte 2 | non posés (COORD) |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) → 20261219640000 (RECETTE kein-40001 #265) → 2026121965xxxx (SELBST D1 droit, à venir) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
