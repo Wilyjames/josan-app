@@ -22,7 +22,8 @@ const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^sr
 
 // L'ordre de la colonne « ordre de pose sur n », après les remplacements prouvés (I130, I130c) : un id par ligne.
 // Hors chaîne sur 492ef8c0d9 (I130c) : SANS OBJET (banc vert sur la tête nue) rt-01, dc-01, ct-01, lbg-01, af-01, af-02,
-// fc-01/02/03 ; À REBASER par le lot d'origine : lg2-01 (chunk-plan.mjs, après VITESSE 4 MZ 1629017257), kpj-01 et pnl-01 (I135).
+// fc-01/02/03, kpj-01 (remplacé par c2-seul-keine-paie-jsx-492), pnl-01 (refusé, #174) ; ABANDONNÉS sqln-01…07, sql-06 (I151b) ;
+// À REBASER par le lot d'origine : lg2-01 (chunk-plan.mjs, après VITESSE 4 MZ 1629017257).
 export const CHAINE = ["ls-p1", "ls-p1g", "ls-p5nc", "ls-p4n", "ls-p7", "gc-01", "n2-02", "n2-02bc", "rpp-03",
   "fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-03", "rt2-01", "rn-01", "rn-02c", "sm-01", "sm-02",
   "ap-05s", "fr-01c", "fr-03", "ap-05oc", "af-03", "a104-01"];

@@ -52,8 +52,8 @@ UTC et Berlin sur la tête nue.
 | fr-01r | perf-planspiel-vorladen-1219.md | **REFAIT** `fr-01-sur-492e.patch` | la fiche réécrite par C1 reçoit le bloc en fin ; planspiel-liste / ablauf-innen : vraie ligne Profil (ils ont un lecteur). pruefen : fiches -1219 en manque 16 → 5 |
 | ap-05oc | dispo-import-alias (après fp-03) | **REFAIT** : après fr-01c, réduit à 4 fiches (alias, homonyme, quartal-sprung, ma-status) — fr-01c porte les 3 autres | — |
 | lg2-01 | scripts/lib/chunk-plan.mjs | **À REBASER** (lot d'origine, C2-LANGSAM-GETEILT) | VITESSE 4 MZ (1629017257, `perf:mz_schnell_1218`) a changé le fichier ; la preuve « dist identique » est à refaire |
-| kpj-01 | EntscheidungAnlegen.jsx, V2Pilot.jsx, zweiterStand.js, keine-paie(-jsx).test.js | **À REBASER** (I135) | keine-paie-jsx-1219 rouge 3 sur la tête nue (EntscheidungAnlegen attend ce patch) |
-| pnl-01 | `_paieCode.js` | **À REBASER** (I135) | la tête a changé le fichier |
+| kpj-01 | EntscheidungAnlegen.jsx, V2Pilot.jsx, zweiterStand.js, keine-paie(-jsx).test.js | **SANS OBJET** (COORDINATION 2) | remplacé par `reprise/c2-seul-keine-paie-jsx-492` @7077bda172 ; keine-paie 460/460 sur la tête |
+| pnl-01 | `_paieCode.js` | **SANS OBJET** (COORDINATION 2) | refusé par QUELLEN (#200), qui a retenu #174 |
 
 **g6-inverse-gardes-1204-pglite est rouge sur la tête NUE (9/10)** : ② « restées après la chaîne = BLEIBEN » (29 contre 30).
 Préexistant, pas dû à rn-02c. BESOIN COMPTE 1.
@@ -67,3 +67,6 @@ Arbre 2, au-dessus : montages (déjà dans la tête) → rpn-01m ; zyklus-traege
 a54-02 ; a06-6 (déjà) → a54-03 ; **c2-seul-appelants-a-1219b fusionnée** → aa-01 ; **c2-int-fristen-fragil-1219b fusionnée**
 (fichenIndex.json refait par son script ; vertretung-pglite côté chaîne : la branche n'y ajoute que 610000, déjà dans la tête
 par 3ecfe388fe) → ff-01 déjà posé. Fin : `zwilling-fichen-index.mjs` et `messung-schalter-manifest.mjs` relancés.
+
+**ABANDONNÉS** (décision I151b, COORDINATION 2) : sqln-01 … sqln-07 et sql-06 (5062xx / 506205) — leur inverse retirerait la garde
+570000. Hors chaîne.
