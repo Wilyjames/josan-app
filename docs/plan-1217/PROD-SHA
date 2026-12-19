@@ -1,4 +1,5 @@
-be0b77c3a32692168aec4e66c8f14827aa282272
+2fc9b212192da9b929cfc771ff019332cb87d018
+# 2026-12-19T22:52Z prod 2fc9b21219 = hotfix compte 3 K-OHNE-ID-NULL-PROD partie 3 (Warum, TerrainLeitung ; RELU-OK K-REVUE-2 22:40Z) sur prod be0b77c3a3, index-ChPQ0T3w ; clé concept:v2_ohne_id_null_1219 déjà AN
 # 2026-12-19T22:31Z prod be0b77c3a3 = hotfix compte 3 K-OHNE-ID-NULL-PROD partie 2 (Dossier, Krise, WochenplanBand, Teile ; RELU-OK K-REVUE-2 22:13Z) sur prod 2d9b15793c, index-DtfWAJOI ; clé concept:v2_ohne_id_null_1219 déjà AN
 # 2026-12-19T22:03Z prod 2d9b15793c = hotfix compte 3 K-OHNE-ID-NULL-PROD (kennungen v2·xxxx masquées, RELU-OK K-REVUE-2 21:51Z) sur prod b2fa9f7509, index-BzaMkg9I, clé concept:v2_ohne_id_null_1219 AN
 # 2026-12-19T21:42Z prod b2fa9f7509 = hotfix compte 3 K-OHNE-MARKE (RELU-OK K-REVUE-2 21:24Z) sur prod ab9812d3d4, index-D1Cysuc2, clé css:v2_ohne_marke_1219 reste AUS (allumage après la grande mise à jour)
