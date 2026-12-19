@@ -545,6 +545,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-echt-r-serie-1219 | f371384751 | LIVRER (bancs + rapport ; 16 GETESTET-PRÊT ; patch C1 I161/01 R23) |
 | reprise/c2-prod-18-1219 | 352919c37f | DOCS-BANC (PROD-18.md, 17 exigences vertes hors prod, chemin d'allumage) |
 | reprise/c2-besoins-i154f-1219 | 486d1bc59a | DOCS-BANC (patch C1 garde de paie fichenIndex : plus aucune fiche lohn lue) |
+| reprise/c2-seul-faux-vert-a61-1219 | 154bed343d | EN COURS (patch C1 n1-stand 02 avec clé livré ; audit A61 13/97) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
