@@ -78,6 +78,15 @@ export const FAUL_KLEIN = [
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
   "/src/modules/assistent/components/AssistentFrageSpaet.jsx", "/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
   "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
+/** K-MZ-CHUNKS (compte 3, 19.12.2026, ordre COORD2 n°19) : la porte du Tagesbericht (Mein digitaler Zwilling, Mein Tagesbericht,
+ *  Tagesberichte), chargée par import() depuis le menu. Son partagé hors Hülle tombait dans geteilt-spaet (5,9 Mo rendus, dont
+ *  1,6 Mo seulement servent à cette porte) : ouvrir « Mein digitaler Zwilling » évaluait TOUT geteilt-spaet (file principale
+ *  saturée, mesuré). Ce que sa Hülle STATIQUE partage (≥ 2 morceaux), hors Hülle et hors geteilt-ma, va dans `geteilt-tb`,
+ *  fermé sur lui-même : l'ouverture n'évalue plus que ce dont la porte a besoin. Même code au total ; un fichier de plus.
+ *  Banc : src/__tests__/k4-chunk-plan.test.js ⑤, src/__tests__/r35-chunk-gruppen.test.js.
+ *  + planspiel1215/host/spaet.js : le module que PlanspielTor (épinglé) charge par import() DÈS l'ouverture de Mein Zwilling,
+ *  clé concept:planspiel_1215 AN (mesuré : évalué pendant l'ouverture) ; son partagé tirait lui aussi tout geteilt-spaet. */
+export const TB_DAZU = ["/src/modules/tagesbericht/index.js", "/src/modules/planspiel1215/host/spaet.js"];
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
@@ -104,7 +113,7 @@ export function huelleVon(wurzel, info, menge = new Set()) {
 }
 
 /** Rein : aus dem Modulgraphen START und HÜLLE berechnen. `ids` = alle Modul-IDs, `info(id)` = { isEntry, importedIds, dynamicallyImportedIds }. */
-export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN) {
+export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, tbDazu = TB_DAZU) {
   const start = new Set();
   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
@@ -131,20 +140,27 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   // fermé sur ses dépendances statiques : un module tiré à la fois par geteilt-ma et par un écran retomberait sinon
   // dans geteilt-spaet (2 morceaux), et l'écran le tirerait de nouveau.
   for (const id of [...maGeteilt]) for (const x of huelleVon(id, info)) if (!huelle.has(x) && !NM.test(x) && SRC.test(norm(x))) maGeteilt.add(x);
-  return { start, huelle, ma, maGeteilt };
+  // geteilt-tb (K-MZ-CHUNKS) : la Hülle statique de la porte du Tagesbericht, hors Hülle, hors geteilt-ma, src seulement. Fermée :
+  // toute dépendance statique d'un de ses modules est dans la même Hülle (ou plus haut : geteilt, geteilt-ma). Le partage
+  // (≥ 2 morceaux) est compté par le groupe (minShareCount), comme geteilt-spaet.
+  const tbGeteilt = new Set();
+  for (const r of tbDazu) for (const id of ids) if (norm(id).endsWith(r)) for (const x of huelleVon(id, info)) {
+    if (!huelle.has(x) && !maGeteilt.has(x) && !NM.test(x) && SRC.test(norm(x))) tbGeteilt.add(x);
+  }
+  return { start, huelle, ma, maGeteilt, tbGeteilt };
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
-export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
-  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() };
+export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, tbDazu = TB_DAZU } = {}) {
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), tbGeteilt: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), tbGeteilt: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
-      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen);
+      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, tbDazu);
     },
   };
   // FIX-VITESSE 1216 (audit 3 C1 ①, point 3) — interrupteur de BUILD `perf:vendor_export_1216`, AUS par défaut :
@@ -166,6 +182,9 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
+    // K-MZ-CHUNKS : le partagé de la porte du Tagesbericht, AVANT geteilt-spaet (même raison d'ordre que geteilt-ma : fermé sur
+    // lui-même, sinon geteilt-spaet le prendrait avec lui) ; sans graphe, VIDE.
+    { name: "geteilt-tb", test: (id) => plan.tbGeteilt.has(id), priority: 11, minShareCount: 2 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
     ...(exportAn ? [{ name: "vendor-export", test: (id) => VENDOR_EXPORT_MIT.some((k) => norm(id).endsWith(k)), priority: 3 }] : []),   // C3 (17.12) : AN, les modules à la demande des seules bibliothèques d'export, EN DERNIER (ils ne prennent que les restes) : leur morceau propre disparaît

@@ -11,7 +11,9 @@
 //     nur faule Schirme teilen ; es liegt in `geteilt-spaet` ;
 //   ③ react in `vendor-start`, styles.js in `stil` ; beide importieren keinen
 //     App-Chunk und behalten ihren Namen, wenn sich App-Code ändert ;
-//   ④ der Build bricht ab, wenn assets/ mehr Dateien hat als MAX_ASSETS (sw.js).
+//   ④ der Build bricht ab, wenn assets/ mehr Dateien hat als MAX_ASSETS (sw.js) ;
+//   ⑤ K-MZ-CHUNKS (compte 3, 19.12.2026) : la porte du Tagesbericht (faule, depuis App) ne tire PAS geteilt-spaet —
+//     ce qu'elle partage va dans geteilt-tb ; contre-épreuve : sans TB_DAZU, elle tire geteilt-spaet comme avant.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -36,11 +38,16 @@ console.log(React.version, C, sb, rolle); import("./legacy/App.jsx").then((m) =>
   // spaet.js braucht selbst ein Boot-Modul : rolldown zieht Abhängigkeiten in die Gruppe (gemessen 30.10.).
   "src/lib/spaet.js": `import { boot } from "./boot.js"; export const spaet = "spaet" + boot; console.log("spaet");`,
   "src/legacy/App.jsx": `import { CSS } from "../styles.js"; import { boot } from "../lib/boot.js"; import { starteRechte } from "../lib/rechte.js";
-export default function App() { console.log(CSS, boot, starteRechte, "APP-V1"); import("../screens/A.jsx").then((m) => m.a()); import("../screens/B.jsx").then((m) => m.b()); import("../lib/dokument/planFolger.js").then((m) => m.folge()); }`,
+export default function App() { console.log(CSS, boot, starteRechte, "APP-V1"); import("../screens/A.jsx").then((m) => m.a()); import("../screens/B.jsx").then((m) => m.b()); import("../lib/dokument/planFolger.js").then((m) => m.folge()); import("../modules/tagesbericht/index.js").then((m) => m.tb()); import("../screens/C.jsx").then((m) => m.c()); }`,
   // planFolger : faul, aber beim Boot ohne Geste geladen (HUELLE_DAZU) ; teilt `einmal.js` mit Schirm B.
   "src/lib/dokument/planFolger.js": `import { einmal } from "./einmal.js"; export const folge = () => console.log(einmal);`,
   "src/lib/dokument/einmal.js": `export const einmal = "einmal"; console.log("einmal");`,
   "src/screens/A.jsx": `import { spaet } from "../lib/spaet.js"; import { boot } from "../lib/boot.js"; import { CSS } from "../styles.js"; export const a = () => console.log(spaet, boot, CSS);`,
+  // K-MZ-CHUNKS ⑤ : la porte du Tagesbericht partage tbTeil.js (→ tbTief.js) avec l'écran C, qui partage aussi spaet.js avec A et B.
+  "src/modules/tagesbericht/index.js": `import { tbTeil } from "../../lib/tbTeil.js"; import { boot } from "../../lib/boot.js"; export const tb = () => console.log(tbTeil, boot);`,
+  "src/lib/tbTeil.js": `import { tief } from "./tbTief.js"; export const tbTeil = "tb" + tief; console.log("tbTeil");`,
+  "src/lib/tbTief.js": `export const tief = "tief"; console.log("tief");`,
+  "src/screens/C.jsx": `import { tbTeil } from "../lib/tbTeil.js"; import { spaet } from "../lib/spaet.js"; export const c = () => console.log(tbTeil, spaet);`,
   "src/screens/B.jsx": `import { spaet } from "../lib/spaet.js"; import { boot } from "../lib/boot.js"; import { einmal } from "../lib/dokument/einmal.js"; export const b = () => console.log(spaet, boot, einmal);`,
 };
 
@@ -48,9 +55,9 @@ function schreiben(baum) { for (const [f, t] of Object.entries(baum)) { fs.mkdir
 const gruppen = () => config.build.rolldownOptions.output.codeSplitting.groups;
 const plugins = () => (config.plugins || []).flat().filter((p) => p && /^k4-/.test(p.name)).map(({ apply, ...p }) => p);   // eslint-disable-line no-unused-vars
 
-async function bauen() {
-  const r = await build({ input: path.join(tmp, "src/main.jsx"), cwd: tmp, write: false, logLevel: "silent", plugins: plugins(),
-    output: { dir: path.join(tmp, "out"), codeSplitting: { groups: gruppen() } } });
+async function bauen({ mitPlugins = plugins(), mitGruppen = gruppen() } = {}) {
+  const r = await build({ input: path.join(tmp, "src/main.jsx"), cwd: tmp, write: false, logLevel: "silent", plugins: mitPlugins,
+    output: { dir: path.join(tmp, "out"), codeSplitting: { groups: mitGruppen } } });
   const chunks = r.output.filter((c) => c.type === "chunk");
   const wo = (endung) => { const c = chunks.find((x) => Object.keys(x.modules).some((m) => m.split("\\").join("/").endsWith(endung))); return c ? c.fileName : null; };
   const entry = chunks.find((c) => c.isEntry);
@@ -113,5 +120,27 @@ describe("K4 · der Schnitt der Morceaux (rolldown, Gruppen aus vite.config.js)"
     expect(() => g.generateBundle.call(ctx, {}, bundle(max))).not.toThrow();
     expect(() => g.generateBundle.call(ctx, {}, bundle(max + 1))).toThrow(/MAX_ASSETS/);
     expect(() => assetGrenze(3).generateBundle.call(ctx, {}, { "index.html": {}, ...bundle(3) })).not.toThrow();
+  });
+
+  it("⑤ K-MZ-CHUNKS : la porte du Tagesbericht ne tire pas geteilt-spaet (son partagé est dans geteilt-tb) ; sans TB_DAZU, si", async () => {
+    const { TB_DAZU, chunkPlan } = await import("../../scripts/lib/chunk-plan.mjs");
+    expect(TB_DAZU).toEqual(["/src/modules/tagesbericht/index.js", "/src/modules/planspiel1215/host/spaet.js"]);
+    const b = await bauen();
+    const tb = b.wo("/src/modules/tagesbericht/index.js"), c = b.wo("/src/screens/C.jsx");
+    expect(b.wo("/src/lib/tbTeil.js")).toMatch(/^geteilt-tb-/);
+    expect(b.wo("/src/lib/tbTief.js")).toMatch(/^geteilt-tb-/);   // fermé sur ses dépendances
+    expect(b.wo("/src/lib/spaet.js")).toMatch(/^geteilt-spaet-/);   // le partagé des autres écrans reste « spät »
+    const tbHuelle = b.statisch([tb]);
+    expect([...tbHuelle].some((f) => /^geteilt-spaet-/.test(f))).toBe(false);
+    expect(tbHuelle.has(b.wo("/src/lib/tbTeil.js"))).toBe(true);
+    const cHuelle = b.statisch([c]);   // l'écran C charge les deux : même code au total
+    expect(cHuelle.has(b.wo("/src/lib/tbTeil.js")) && cHuelle.has(b.wo("/src/lib/spaet.js"))).toBe(true);
+    const boot = b.statisch([b.entry.fileName, b.wo("/src/legacy/App.jsx")]);
+    expect(boot.has(b.wo("/src/lib/tbTeil.js"))).toBe(false);   // ni au boot
+    // contre-épreuve : le même découpage sans la porte → elle tire geteilt-spaet (l'état d'avant K-MZ-CHUNKS)
+    const alt = chunkPlan({ tbDazu: [] });
+    const a = await bauen({ mitPlugins: [alt.plugin].flat().map(({ apply, ...p }) => p), mitGruppen: alt.gruppen });   // eslint-disable-line no-unused-vars
+    expect(a.wo("/src/lib/tbTeil.js")).toMatch(/^geteilt-spaet-/);
+    expect([...a.statisch([a.wo("/src/modules/tagesbericht/index.js")])].some((f) => /^geteilt-spaet-/.test(f))).toBe(true);
   });
 });
