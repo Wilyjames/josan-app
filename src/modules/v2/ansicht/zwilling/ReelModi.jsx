@@ -114,7 +114,7 @@ function OrtAbhaengig({ o }) {
       <p className="v2e-leise"><b>{tt("Personen")}:</b> {o.personen.length ? o.personen.join(", ") : "—"}</p>
       <p className="v2e-leise"><b>{tt("Fahrzeuge")}:</b> {o.fahrzeuge ? (o.fahrzeuge.length ? o.fahrzeuge.join(", ") : tt("keins zugeordnet")) : tt(o.fahrzeugeText)}</p>
       <div className="v2e-leise"><b>{tt("Startpunkte")}:</b> {o.startpunkte ? (o.startpunkte.length
-        ? o.startpunkte.map((p) => <p key={p.name} data-start="">{p.name}{p.adresse ? ` (${p.adresse})` : ""} → {tt(p.fahrt)}</p>)
+        ? o.startpunkte.map((p, i) => <p key={p.id || `${p.name}|${i}`} data-start="">{p.name}{p.adresse ? ` (${p.adresse})` : ""} → {tt(p.fahrt)}</p>)
         : tt("keine Unterkunft für diese Baustelle erfasst")) : tt(o.startText)}</div>
     </div>
   );

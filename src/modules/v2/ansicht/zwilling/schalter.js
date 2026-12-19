@@ -41,3 +41,8 @@ export const v2ZwillingReelAn = () => an(V2_ZWILLING_REEL);
 export const V2_ZWILLING_GRAPHE_SCHALTER = "concept:v2_zwilling_graphe_1219";   // nom en …_SCHALTER : compté par messung-schalter-manifest
 export const V2_ZWILLING_GRAPHE = V2_ZWILLING_GRAPHE_SCHALTER;
 export const v2ZwillingGrapheAn = () => an(V2_ZWILLING_GRAPHE);
+
+// I175 C2-GRAPH-UK-ID (compte 2, 19.12) — clé livrée AUS : dans le graphe de Karte, une Unterkunft est identifiée par son id
+// (deux maisons de même nom = deux nœuds), plus par son nom (défaut D-2 de RELECTURE-DELTA-N). AUS : le graphe d'hier, à l'octet.
+export const V2_GRAPH_UK_ID_SCHALTER = "fix:v2_graph_uk_id_1219";   // nom en …_SCHALTER : compté par messung-schalter-manifest
+export const v2GraphUkIdAn = () => an(V2_GRAPH_UK_ID_SCHALTER);

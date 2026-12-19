@@ -13,7 +13,12 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+// I175 C2-GRAPH-UK-ID : chargement transitif de la paie sous le surveillant → vi.mock par NOM (recette BUEHNE-KERN.md,
+// noms relevés chez les importeurs, jamais en ouvrant la paie). Un vi.mock avec fabrique ne lit pas le fichier réel.
+vi.mock("../../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));
+vi.mock("../../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "", lohnEntscheideQuelle: () => {} }));
+vi.mock("../../../../lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -148,7 +153,7 @@ describe("③ concept 10.3 · Karte und Abhängigkeiten sur le plan réel", () =
     expect(k.orte.map((o) => [o.ort, o.adresseStatus])).toEqual([["Nord", "vollstaendig"], ["Ost", "fehlt"], ["Süd", "fehlt"], ["West", "fehlt"]]);
     expect(k.ohneAdresse).toEqual(["Ost", "Süd", "West"]);
     const ost = k.orte.find((o) => o.ort === "Ost");
-    expect(ost.startpunkte).toEqual([{ name: "Haus Ost", adresse: "Am Hang 2, 12345 Nordstadt", fahrt: "nicht berechenbar: Adresse der Baustelle fehlt" }]);
+    expect(ost.startpunkte).toEqual([{ name: "Haus Ost", id: "H1", adresse: "Am Hang 2, 12345 Nordstadt", fahrt: "nicht berechenbar: Adresse der Baustelle fehlt" }]);   // I175 C2-GRAPH-UK-ID (D-2) : + l'id de la maison
     expect(k.orte.find((o) => o.ort === "Nord").startpunkte).toEqual([]);   // Haus Alt : beendet
     expect(k.gps).toBe(false);
   });
