@@ -5,7 +5,7 @@ Il remplace la lecture une à une des branches `reprise/c2-*`. Chaque paquet gar
 
 - **Recensement** : `git ls-remote origin 'refs/heads/reprise/c2-*'` (133 têtes), plus le bus `reprise/plan-1217`. On y a lu tous les fichiers sous
   `docs/plan-1217/compte2/{besoins,patchs-*,langue-patches}/`. Quand un même chemin existe dans plusieurs branches, c'est le **dernier commit
-  qui l'a touché** qui fait foi (colonne « source »). Résultat : 82 patchs ou diffs (78 au lot I58, plus 4 variantes du lot I69 dans `besoins/index-trous/`), **0 patch recensé hors index**.
+  qui l'a touché** qui fait foi (colonne « source »). Résultat : 111 patchs ou diffs (78 au lot I58, 4 variantes au lot I69, 29 neufs au lot I79), **0 patch recensé hors index** (ligne « hors index » de la matrice, §6).
 - **Vérification** : `git apply --cached --check` dans un index jetable, sans arbre de travail ni ref touchés. La base de chaque vérification est la tête
   de la pose, plus les branches c2 « avant » fusionnées par `git merge-tree`, plus les patchs « après » déjà posés. Si le patch ne passe pas, on essaie
   `-R` (déjà posé), puis `--3way`. Un patch dont la déclaration (`T("type"`, `export …`) est déjà dans le fichier, ou dont ≥ 80 % des lignes y
@@ -277,6 +277,13 @@ Patchs recensés hors index : `docs/plan-1217/compte2/besoins/168-purete/19-echt
 | **stil-cle/fusion-zugang-c1-resolution.diff** | Résolution de conflit, à utiliser au moment de fusionner `c2-zugang-c1-1219` ou `c2-stil-cle-1219` sur n. |
 | **pj-2** (keine-paie-jsx) | Plus tard : tant que `keine-paie-jsx-1219` garde des `it.fails`, il mettrait 49 bancs au rouge. |
 | **pn-04**, **mv-03** | Patchs d'outils du compte 2 (branches c2), pas des poses. |
+| **sql-07l** contre **sql-07** (et sqln-07) | Même migration 506206 : en l (prod, sans clé, D7) **ou** à la suite de la chaîne m/n. |
+| **f55-01** contre **f55-s** | Même rouge (signale.test, 503600) : f55-01 corrige l'app (EREIGNIS_ALT + chat_problem sous clé), f55-s ne change que le banc. **L'un ou l'autre** ; le compte 2 recommande f55-01 (la liste suit la migration). |
+| **de-3** contre **rp-01 + rp-02** | Même rouge (sicht-1218 ④) : de-3 ouvre une porte `anschluss/zwillingTor.js` ; rp-01/02 font passer echt/reel par anschluss. **L'un ou l'autre.** |
+| **p168** contre **rc-19 (+ p168b)** | p168 = rc-19 version pure ; ou rc-19 puis p168b (même arbre, vérifié par `cmp` dans 168-purete/LISEZ-MOI). |
+| **pj-1 / pj-t4 / pj-m / pj-n** | Le même port `lageRechnenPort.js` en quatre contextes : **une seule version par pose** (m : pj-m ; n : pj-n ; base paie-jsx : pj-t4). pj-9 remplace pj-2. |
+| **sql-01m**, **sqln-01…07** contre **sql-01…07** | Régénérations d'EN-CHAINE-M/N : sur m et n, elles remplacent les originaux (statuts au §2 et au §3). |
+| **ap-01/02** et **de-1** | Complémentaires : de-1 = les 2 Profil de pilot-173-174 ; ap-01 = 22 autres Profil (classe A). Aucune fiche commune. |
 | **zu-02m** contre **zu-01 + zu-02** | L'un **ou** l'autre : zu-02m si la pose ne reçoit pas c2-ziel-haus ; zu-01 + zu-02 avec la fusion c2 (c2-integration). zu-01 seul sur m **casse le build** (import absent). |
 | **ns-4m** contre **ns-4** | ns-4m en m (innen seul) ; ns-4 en n avec ns-3. |
 | **sg-l / sg-m** contre **besoins 00 + 05 + 06** | sg-l/sg-m remplacent la série 00 → 05/06 en l et m (00 ne passe plus sur m). |
@@ -318,4 +325,24 @@ Les fichiers générés ne sont pas livrés : ils se régénèrent par leur scri
 | (e) D1–D12 | Recommandations écrites au §8. | — | — |
 
 La tête de la pose n a avancé pendant le lot (2dabda9b7e → e1a1bffb40) : la matrice est mesurée sur la tête du jour.
+
+## 10. Patchs neufs et « déjà appliqué » vérifié par git (lot I79 C2-INDEX-NEUFS, 19.12.2026)
+
+29 patchs neufs indexés (§1–§4, matrice §6) : 168-purete (2), paie-jsx 1/2/9 (3), paie-jsx-m, paie-jsx-n, annexe-profils (2),
+zugang-rouges, sql-correctifs/pose-l/07l, f55/01, f55-signale/01, langsam P1–P7 (7, dont P3 « ne pas appliquer »),
+defauts-essai-n (3), delta-n/d1, et les régénérations SQL d'EN-CHAINE (sql-correctifs-m 01m, sql-correctifs-n 01–05, 07).
+Le contenu de pose-m-bloquant n'a pas changé : d1805cee7b ne touche que son LISEZ-MOI.
+Les têtes ont avancé pendant le lot : m = 271ee913e1, n = 101168038d ; n est aussi mesurée sur e1a1bffb40 (tête du brief).
+
+**États annoncés (REPONSES 01:26), vérifiés par git :**
+
+| annoncé | vérification | verdict |
+|---|---|---|
+| f55/01 appliqué par B | `git apply --check` passe encore sur n @e1a1bffb40 **et** @101168038d (l'inverse ne passe pas). `git log --all -S NUR_MIT_CHAT_EREIGNIS` ne trouve que les 2 commits COMPTE2 de c2-f55-reste (pose puis retrait). | **NON appliqué** sur origin |
+| pose-m-bloquant 01 appliqué par RECETTE cff1236f3d | `cff1236f3d` n'existe sur **aucune** ref d'origin (fetch complet). Sur m @271ee913e1 et n @101168038d, 01 passe encore `--check`. `git log --all -S 'v2e-knopf[aria-disabled'` ne trouve que 76a0f941e5 (P, la règle d'origine), pas la correction. | **NON appliqué** sur origin (commit peut-être pas encore poussé) |
+| pose-m-bloquant 02–04 → B | 02, 03 et 04 passent `--check` sur m et n. | **à faire** (aucune trace) |
+
+**Statuts notables :** sql-07l passe sur l et sur f2434b4a77. LANGSAM P2→P7 passent tous en chaîne sur m. Sur la nouvelle n,
+ls-p5 est en conflit et ls-p4 aussi (sans ls-p5) : la pose n a bougé depuis la mesure. de-1 et de-2 passent sur n. Sur la nouvelle n,
+pj-n passe et ap-01 aussi. dn-d1 exige sa base c2-essai-n-plus + I64 : sa fusion est en conflit dans l'index jetable (mesuré sur la tête seule).
 
