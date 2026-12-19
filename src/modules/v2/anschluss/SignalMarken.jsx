@@ -7,7 +7,7 @@
 //  Clé concept:v2_signal_zustaende_1218 AUS : rien (le bloc d'hier, à l'octet). Monté seulement sous le droit « plan »
 //  (EchtAnsicht passe par sicht.js). La base est chargée à la demande (client du dépôt) ; une erreur = « nicht gespeichert ».
 // ============================================================
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { lernenDazu } from "./LernenKarte.jsx";   /* K-LERNEN-ECRAN (concept:v2_lernen_ecran_1219 ; AUS : null, le dossier d'avant) */
 import { tt } from "../../../i18n.js";
 import { v2SignalZustaendeAn } from "./schalter.js";
 import { MARKEN, ZUSTAND_WORT, markenStand, markenAbonnieren, markenTorSetzen, markenTorDa, markenLaden, markeSetzen } from "./marken.js";
@@ -73,7 +73,7 @@ export function SignalMarken({ stand, engagementId, profil }) {
       {kl ? <ul className="v2e-stapel" data-v2-kreislauf="" aria-label={tt("Verlauf des Signals")} style={{ gap: ".125rem", margin: 0, paddingLeft: "1rem" }}>{kreislaufSchritte(kreislaufStand()[`${sig.dossierId}|${profil}`], m, { profil, selbstUid: kreislaufSelbst(), tafel: (() => { try { return namenTafel(stand); } catch { return null; } })(), konten: kreislaufKonten(), glockeIds: v1, glocke: v2Glocke() }).map((s) => <li key={s.art} className="v2e-leise" data-v2-schritt={s.art} data-gesetzt={s.gesetzt ? "ja" : "nein"}>{tt(s.text)}</li>)}</ul> : null}
       {v1.length ? <p className="v2e-leise" data-v2-glocke="zugeordnet">{tt("Dieselbe Meldung wie in der Glocke (gleiche Schicht-Kennung).")}</p> : null}
       {zu.ohneKennung ? <p className="v2e-leise" data-v2-glocke="ohne-kennung">{tt(`Glocke: ${zu.ohneKennung} ältere Meldung(en) „Abwesenheit trifft eine Schicht“ ohne Schicht-Kennung — nicht zugeordnet.`)}</p> : null}
-      {fehler ? <p className="v2e-leise" role="status" data-v2-marke-fehler="">{tt(fehler)}</p> : null}
+      {fehler ? <p className="v2e-leise" role="status" data-v2-marke-fehler="">{tt(fehler)}</p> : null}{lernenDazu({ stand, dossierId: sig.dossierId, engagementId, profil, jetzt })}
     </div>
   );
 }
