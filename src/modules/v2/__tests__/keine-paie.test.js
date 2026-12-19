@@ -31,7 +31,6 @@ const ROUGE_JSX_19_12 = [
   "anschluss/EchtAnsicht.jsx",
   "anschluss/Fortschritt.jsx",
   "anschluss/QuellenBand.jsx",
-  "anschluss/SignalMarken.jsx",
   "ansicht/Teile.jsx",
   "ansicht/V2Dossier.jsx",
   "ansicht/V2Krise.jsx",
