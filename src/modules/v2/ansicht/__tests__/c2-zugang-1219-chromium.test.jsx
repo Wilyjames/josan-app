@@ -10,7 +10,9 @@
 //   - clavier seul : chaque élément focalisable est atteint par Tab, chacun avec un anneau de focus visible ;
 //   - aucune requête réseau, aucune erreur de page.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// I177 : sous wache, la feuille de paie ne se charge pas côté vitest (remède I163h/I163i) — la scène Chromium passe par le greffon paieHorsScene.
+vi.mock("../../../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));
 import { BREITEN, vorbereiten, seite, pruefen, tastatur } from "./_c2-maquette-gemeinsam.js";
 import { zugangPruefen } from "./_c2-zugang-gemeinsam.js";
 
