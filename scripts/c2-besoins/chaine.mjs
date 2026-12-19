@@ -77,7 +77,7 @@ const OURS = { "reprise/c2-int-fristen-fragil-1219b": ["src/modules/tagesbericht
 // les ajouts du leur. Tout autre bloc → null (le conflit reste, la fusion est abandonnée et notée).
 const ZWEIBIS = "src/modules/v2/__tests__/c2-cles-2bis-1219.test.js";
 export function zweiBisVereinen(texte) {
-  const CLE = /^\s*"[^"]+": "[^"]+",/;
+  const CLE = /^\s*"[^"]+": "[^"]*",/;   // la valeur peut être vide (clés I145b sans lecteur unique)
   const CPT = /^(\s*expect\(CLES\.length\)\.toBe\()(\d+)(\);\s*\/\/\s*)(.*)$/;
   const blocs = [...texte.matchAll(/^<<<<<<< [^\n]*\n([\s\S]*?)^=======\n([\s\S]*?)^>>>>>>> [^\n]*\n/gm)];
   if (!blocs.length) return null;
@@ -85,7 +85,7 @@ export function zweiBisVereinen(texte) {
   for (const [tout, a, b] of blocs) {
     const la = a.split("\n").filter(Boolean), lb = b.split("\n").filter(Boolean);
     if (la.every((l) => CLE.test(l)) && lb.every((l) => CLE.test(l))) {
-      const cle = (l) => l.trim().split(":")[0];
+      const cle = (l) => l.match(/^\s*("[^"]+")/)[1];   // la clé ENTIÈRE (« "fix:… » contient « : »)
       aus = aus.replace(tout, [...la, ...lb.filter((l) => !la.some((x) => cle(x) === cle(l)))].join("\n") + "\n");
     } else if (la.length === 1 && lb.length === 1 && CPT.test(la[0]) && CPT.test(lb[0])) {
       const [, pre, , mid, ca] = la[0].match(CPT); const cb = lb[0].match(CPT)[4];
@@ -94,7 +94,7 @@ export function zweiBisVereinen(texte) {
       aus = aus.replace(tout, compteur + "\n");
     } else return null;
   }
-  const m = aus.match(/const LECTEUR = \{\n([\s\S]*?)\n\};/);
+  const m = aus.match(/const LECTEUR = \{[^\n]*\n([\s\S]*?)\n\};/);
   if (!m) return null;
   const n = m[1].split("\n").filter((l) => CLE.test(l)).length;
   return aus.replace("@@N@@", String(n));
