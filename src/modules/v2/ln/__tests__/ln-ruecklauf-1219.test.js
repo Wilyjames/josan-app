@@ -23,7 +23,7 @@ const z = (tag, ein, version = 1, status = "eingereicht") => ({ tag, eingereicht
 describe("① clé et lecture", () => {
   it("AUS (absente, autre clé, carte en panne) : aucun appel, « nicht gelesen »", async () => {
     let n = 0; const rpc = async () => { n += 1; return { zeilen: [] }; };
-    for (const k of [() => false, (x) => x === "concept:v2_ln_ruecklauf", () => { throw new Error("x"); }]) {
+    for (const k of [() => false, (x) => x === LN_RUECKLAUF_SCHALTER.slice(0, -5)   /* une clé voisine, sans le suffixe */, () => { throw new Error("x"); }]) {
       expect(lnRuecklaufAn(k)).toBe(false);
       expect(await lnRuecklaufLesen(rpc, { karte: k })).toEqual({ fehler: true, code: "aus", text: "nicht gelesen" });
     }
