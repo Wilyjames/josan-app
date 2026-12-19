@@ -12,7 +12,7 @@
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
-import { istPaie, istPaieEng, istOhneAusnahme } from "./paie-garde.mjs";
+import { istPaie, istPaieEng, istOhneAusnahme, istPgliteSpez, PgliteRefus } from "./paie-garde.mjs";
 // C2 1219e : faux positifs « …lOhne… » (liste fermée de chemins exacts, scripts/paie-garde.mjs#OHNE_AUSNAHMEN) ; le reste du chemin sans « lohn »
 const istPaieAusnahme = (p) => istOhneAusnahme(p);   // K-GARDE-ABS 1219 : chemin EXACT relatif à la racine (WURZEL) ; avant : tout chemin qui FINISSAIT par l'exception (même hors racine)
 
@@ -61,12 +61,14 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
     enforce: "pre",
     apply: () => !!process.env.VITEST && process.env.PAIE_ECHT !== "1",
     async resolveId(source, importer, options) {
+      if (istPgliteSpez(source.split("?")[0])) throw new PgliteRefus(source, "pglite-resolution");   // n°46 : avant tout, même sans importeur, même dans la paie
       if (!importer) return null;
       const von = importer.split("?")[0];
       if (von.startsWith(PREFIX) || istPaieEng(von)) return null;  // la paie entre elle : intacte — C2 1219e : ÉTROITE (un banc « …lohn… » garde ses bouchons ; la règle large l'exempterait = affaiblissement)
       const r = await this.resolve(source, importer, { ...options, skipSelf: true });
       if (!r || r.external) return null;
       const id = r.id.split("?")[0];
+      if (istPgliteSpez(id)) throw new PgliteRefus(id, "pglite-resolution");   // n°46 : une résolution qui aboutit sous node_modules/@electric-sql/pglite
       return istPaie(id) ? PREFIX + id : null;
     },
     load(id) {
