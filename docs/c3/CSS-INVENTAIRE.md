@@ -1,6 +1,6 @@
 # K-CSS-INVENTAIRE — les nouveaux écrans V2 en prod, défaut par défaut, et le plan de correction
 
-Ordre n°36 du COORD2 (« Corrige le CSS de chaque nouvel écran », ordre du Chef). Base : prod **a40fa78ada**, branche
+Ordre n°36 du COORD2 (« Corrige le CSS de chaque nouvel écran », ordre du Chef). Base : prod **a40fa78ada**, puis **3cda39bbc9** fusionnée en avant (ordre n°43), branche
 `c3/css-feinschliff-prod-1219`. Date : 19.12.2026 (`date -u`). Correctif : clé UNIQUE **`css:v2_feinschliff_1219`** (AUS),
 fiche `docs/schalter/css-v2-feinschliff-1219.md`, code `src/modules/v2/ansicht/feinschliff1219.js`.
 
@@ -112,12 +112,35 @@ surclassées par spécificité, sur les seuls écrans qui portent une carte V2.
    la feuille n'est pas là ; le titre reste vide. Correction : le libellé dans App.jsx (point 1).
 3. **D4 sur l'onglet Planspiel** (768) et **D5 sur l'onglet Planspiel** (390, Disponent) : même raison (pas de carte V2,
    `PlanspielTor` épinglé, `.jd-knopf` / `.content` dans `src/styles.js` figé).
-4. **D4 au bureau (768 / 1280)** : J flotte en bas à droite (`src/styles.js` l.17961, figé) au-dessus du contenu défilant ;
-   rien n'est caché en fin de page (`.content` garde 80 unités en bas). Non changé par ce lot (le Chef a vu le téléphone).
+4. ~~D4 au bureau~~ : **corrigé** (ordre du Chef 19.12, « le CSS au niveau ordinateur aussi ») sans toucher `src/styles.js` :
+   sur un écran V2, `@media screen and (min-width:38.8125rem)` réserve une gouttière à droite au bouton J
+   (`body:has(.v2e-karte) .shell .main>.content{padding-right:calc(3.5rem + 2rem)!important}`). Relevé 768/1024/1440/1920 : D4 = 0.
+
+## 5 bis. Contrôle au niveau ordinateur (ordre du Chef)
+
+Relevé et captures aussi à **1440 et 1920** (en plus de 390 / 768 / 1280). Avant correction, au bureau, seul D4 apparaît :
+J flottant au-dessus des boutons du Wochenplan pendant le défilement. Lage et Mein Zwilling : 0 défaut à 1440 et 1920 avec la
+clé AN. D4 bureau corrigé (voir §5, point 4).
+
+## 5 ter. Constat de règle d'écran (contrôle COORD3 18:37Z)
+
+- Écran **Lage**, profil **Admin**, largeur **390**, type **« ville »** : un nom de gare (ligne d'Einsatz de l'écran hôte, hors
+  carte V2) figurait dans le texte d'un relevé `befund-vorher-*.json` déjà poussé. Retiré EN AVANT (c93359dfb98, avec toutes les
+  captures « avant » et les JSON). Depuis : JSON sans aucun texte d'élément (vérifiés avant écriture), texte hors carte rendu
+  transparent dans les captures, et la garde refuse toute capture où un lieu reste visible.
+- Cartes Mein Zwilling (Admin, toutes largeurs) : la ligne « Deine Rolle heute » cite un rôle dont le nom contient « Lohn »
+  (nom de rôle, aucun montant). Masquée dans les captures et signalée (`bericht-*.txt` : « masqué dans la carte : paie(mot) »).
+- Captures refaites avec les clés de paie et de Projekte ÉTEINTES en local (`karte.mjs`, `AUS_PAIE_PROJEKTE`).
+
+## 5 quater. Branches
+
+- Prod : `c3/css-feinschliff-prod-1219`, prod 3cda39bbc9 fusionnée EN AVANT (ordre n°43), lot_fini CONTROLE-OK.
+- Essai : `c3/css-feinschliff-essai-1219` depuis `reprise/pose-1218-n-essai` (8246c9bf7d) + mes seuls commits K-CSS (ordre
+  n°44), lot_fini CONTROLE-OK. L'ancienne `c3/css-feinschliff-1219` est REMPLACÉE (COORD3).
 
 ## 6. Captures
 
-`docs/c3/css-1219/vorher/` (clé AUS) et `docs/c3/css-1219/nachher/` (clé AN), 390 / 768 / 1280, Admin + Disponent + MA,
+`docs/c3/css-1219/vorher/` (clé AUS) et `docs/c3/css-1219/nachher/` (clé AN), 390 / 768 / 1280 / 1440 / 1920, Admin + Disponent + MA,
 `scripts/css-feinschliff-1219/aufnahme.mjs`. Écran entier aux cartes « neu » et en bas de page (Admin, Disponent), et chaque
 carte V2 seule (tous ; seule forme pour le MA). Garde avant chaque capture : texte visible sans montant (€), sans motif
 d'absence, sans UUID ni Kennung, et pour le MA sans nom, adresse ni Planspiel — sinon la capture est REFUSÉE (pas de fichier,
