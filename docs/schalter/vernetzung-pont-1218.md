@@ -55,3 +55,6 @@
 - Quand la fin est une fonction exportée : appel explicite `pontEnde(ablauf, ref, objekt)` dans le module, en bout de ligne existante.
 - **res** : 28 fins à la main (26 en table, 2 appels explicites dans `unterkunft/repository.js` et `unterkunft/planBedarf.js`) ; 17 fins automatiques, non suivies.
 - Bancs : `src/lib/vernetzung/__tests__/pont-res.test.js`, `src/__tests__/b57-pont-res/pont-res-pglite.test.js`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

@@ -17,3 +17,6 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 **Ce que la clé ne fait PAS** : aucune clé du moteur allumée ou éteinte, aucune écriture au lot P1, jamais la paie.
 
 **Bancs** : `src/modules/planspiel1215/lesen/__tests__/pupitre.test.js`, `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*` et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`. Relevé : `node scripts/pupitre-1217/bauen.mjs --check`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

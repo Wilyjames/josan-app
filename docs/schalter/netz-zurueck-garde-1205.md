@@ -1,4 +1,4 @@
-# Schalter `netz:zurueck_garde_1205` — Zurücksetzen senkt Lohn und Grundeinstellung nicht unter die Entscheidung vom 02.12
+# `netz:zurueck_garde_1205` — Schalter `netz:zurueck_garde_1205` — Zurücksetzen senkt Lohn und Grundeinstellung nicht unter die Entscheidung vom 02.12
 
 05.12.2026, M40-NZ (Los 29, Antwort 29 von M3 ; Los 29-bis: `20261205101100`, neue Meldung). Migration `20261205100700_netz_steuerung_zurueck_garde.sql`, Inverse
 `supabase/rollback/20261205100700_netz_steuerung_zurueck_garde_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).
