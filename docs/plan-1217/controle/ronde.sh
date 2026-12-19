@@ -25,6 +25,9 @@ while read b s; do s=${s#@}; git cat-file -e "$s^{commit}" 2>/dev/null || { act 
   [ -n "$T" ] && git merge-base --is-ancestor $s $T && continue
   echo "$EXCLU" | grep -qx "$b" && continue
   grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue
+  # train 6 : un PRÊT (train 6) contenu dans le dernier train 6 annoncé est placé
+  T6=$(grep -P "^c3/train-essai-6\t" docs/plan-1217/controle/destinations.tsv | tail -1 | cut -f2)
+  [ -n "$T6" ] && git merge-base --is-ancestor $s $T6 2>/dev/null && continue
   # (b) hotfix prod : seulement le sha qui suit directement « HOTFIX PROD … <branche> @ »
   if grep -hoE "HOTFIX PROD[^@]{0,120}$b @[0-9a-f]{7,40}" $SRC | grep -q "@${s:0:10}"; then
     git merge-base --is-ancestor $P $s && act "HOTFIX PROD À DÉPLOYER : $b @$s" || act "HOTFIX $b @${s:0:10} NE CONTIENT PAS la prod ${P:0:10} → renvoyer au compte 3 (fusionner la prod en avant)"; continue; fi

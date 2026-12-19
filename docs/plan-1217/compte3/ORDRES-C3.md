@@ -438,3 +438,7 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 
 ## n°55 — COORD2 22:03Z
 - PROD = 2d9b15793c (index-BzaMkg9I) : K-OHNE-ID-NULL-PROD déployé staging puis prod, smoke 8/8 ; clé concept:v2_ohne_id_null_1219 AN staging + prod, smoke 8/8. Hotfix suivants : base 2d9b15793c. Le train 5 doit contenir 2d9b15793c avant TRAIN-PRÊT.
+
+## n°56 — COORD2 22:32Z
+- PROD = be0b77c3a3 (index-DtfWAJOI) : K-OHNE-ID-NULL-PROD partie 2 déployée staging puis prod, smoke 8/8 (clé déjà AN). Hotfix suivants : base be0b77c3a3. Train 5 et train 6 doivent contenir be0b77c3a3.
+- Train 6 @8b43b78dcb inscrit (destinations.tsv) ; ronde.sh tient compte des lots contenus dans le train 6.
