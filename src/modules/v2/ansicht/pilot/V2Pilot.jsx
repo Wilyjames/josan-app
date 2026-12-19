@@ -18,8 +18,9 @@ import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalt
 // registre des différences (par motif), le critère « Kritische Fälle erklärt », la carte V1/V2 et `ProfilPilotTor`
 // reçoivent la comparaison. Les compteurs de suspension n'ont AUCUNE source : « nicht gemessen », dit, jamais 0.
 import { v2VergleichAn } from "../../vergleich/schalter.js";
-import { pilotDaten } from "./pilotDaten.js";
+import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
+import { hatRecht } from "../../../../lib/rechte.js";
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 /** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
@@ -61,15 +62,16 @@ export function V2Pilot(p = {}) { return nutzenDazu(v2VergleichAn() ? <V2PilotEc
 /** A31 : clé concept:v2_vergleich_1219 AN — lit l'état déjà chargé (aucune lecture réseau) ; autre profil : rien calculé. */
 function V2PilotEcht(p) {
   const stand = useAppStand();
-  const darf = meineProfile(p.ich).some((x) => PILOT_SICHT.includes(x));
+  const profile = meineProfile(p.ich);
+  const darf = profile.length > 0 && hatRecht(PILOT_RECHT, profile);
   const tag = p.heute === undefined ? heuteBerlin() : p.heute;
   const st = p.stand === undefined ? stand : p.stand;
   const daten = useMemo(() => (darf ? pilotDaten(st, tag) : null), [darf, st, tag]);
-  return <V2PilotKern {...p} daten={daten} />;
+  return <V2PilotKern {...p} daten={daten} darfRecht={darf} />;
 }
-/* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil : le même élément) */ function V2PilotKern({ ich = undefined, karte = undefined, heute = undefined, daten = undefined } = {}) {
+/* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil : le même élément) */ function V2PilotKern({ ich = undefined, karte = undefined, heute = undefined, daten = undefined, darfRecht = undefined } = {}) {
   const profile = meineProfile(ich);
-  const darf = profile.some((p) => PILOT_SICHT.includes(p));
+  const darf = darfRecht !== undefined ? darfRecht : profile.some((p) => PILOT_SICHT.includes(p));   // A31 : clé AN → role_permissions ; AUS → la liste d'hier, à l'octet
   const k = karte === undefined ? pilotKarte() : karte, tag = heute === undefined ? heuteBerlin() : heute;   // C2-RELECTURE-ECRANS : relues à CHAQUE rendu (avant : figées au montage)
   const m = useMemo(() => pilotModell({ karte: k, heute: tag, ...(daten ? { befunde: daten.befunde, uebergang: daten.uebergang, abweichungen: daten.abweichungen } : {}) }), [k, tag, daten]);   // A31 : sans daten = l'appel d'hier
   if (!darf) return null;

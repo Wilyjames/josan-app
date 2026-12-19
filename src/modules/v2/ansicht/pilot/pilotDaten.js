@@ -6,6 +6,11 @@
 import { vergleichEcht } from "../../vergleich/echt.js";
 import { echteVerdikte } from "../../anschluss/echt.js";
 
+/** A31 : clé AN, le droit de l'écran vient de role_permissions (hatRecht, union des profils du compte), jamais d'un nom
+ *  de rôle écrit dans le code : `sonder.vollzugriff` (standard master + chefin), le droit de la Zwilling-Steuerung
+ *  (zwillingRegler/verhalten/vorhersageRepository.js). */
+export const PILOT_RECHT = "sonder.vollzugriff";
+
 /**
  * A31 — les données réelles du pilote (pur, injectable) : la comparaison V1/V2 de la semaine montrée, les verdicts V2
  * (pour la carte « Pilot je Profil »), le registre comme liste des différences, et le seul point de passage qu'elle

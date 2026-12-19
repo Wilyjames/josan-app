@@ -19,6 +19,7 @@ import { V2_VERGLEICH_SCHALTER } from "../../../vergleich/schalter.js";
 import { v1v2Vergleichen } from "../../../vergleich/vergleich.js";
 import { PROFIL_SCHALTER } from "../../../pilot/profilSchalter.js";
 import { schluesselDerPhase } from "../../../pilot/plan.js";
+import { setRechteZeilen } from "../../../../../lib/rechteSpeicher.js";
 
 const ruf = { n: 0, ersatz: null };
 vi.mock("../pilotDaten.js", async (orig) => {
@@ -26,12 +27,12 @@ vi.mock("../pilotDaten.js", async (orig) => {
   return { ...m, pilotDaten: (...a) => { ruf.n += 1; return ruf.ersatz ? ruf.ersatz(...a) : m.pilotDaten(...a); } };
 });
 const { V2Pilot } = await import("../V2Pilot.jsx");
-const { pilotDaten } = await vi.importActual("../pilotDaten.js");
+const { pilotDaten, PILOT_RECHT } = await vi.importActual("../pilotDaten.js");
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const karte = (k) => schalterLeserSetzen(() => k);
-afterEach(() => { schalterLeserSetzen(null); ruf.n = 0; ruf.ersatz = null; });
+afterEach(() => { schalterLeserSetzen(null); setRechteZeilen([]); ruf.n = 0; ruf.ersatz = null; });
 const GF = { drole: "chefin" };
 const HEUTE = "2026-12-22";
 const REF = Object.fromEntries(schluesselDerPhase("referenz").map((s) => [s.key, "an"]));
@@ -124,6 +125,30 @@ describe("③ clé AN : la Geschäftsführung voit les chiffres", () => {
     ruf.ersatz = GEMESSEN;
     expect(r(h(V2Pilot, { ich: { drole: p }, karte: REF, heute: HEUTE, stand: {} }))).not.toContain("v2e");
     expect(ruf.n).toBe(0);
+  });
+});
+
+describe("③b clé AN : le droit vient de role_permissions (hatRecht), jamais d'un nom de rôle écrit", () => {
+  it("le droit est sonder.vollzugriff ; aucun nom de profil dans le chemin AN", () => {
+    expect(PILOT_RECHT).toBe("sonder.vollzugriff");
+    const s = lies("src/modules/v2/ansicht/pilot/V2Pilot.jsx");
+    const echt = s.slice(s.indexOf("function V2PilotEcht"), s.indexOf("function V2PilotKern"));
+    expect(echt).toContain("hatRecht(PILOT_RECHT, profile)");
+    expect(echt).not.toMatch(/PILOT_SICHT|"chefin"|"master"/);
+  });
+  it("table vivante : teamleiter reçoit le droit → il voit ; la Geschäftsführung le perd → rien", () => {
+    karte({ [V2_VERGLEICH_SCHALTER]: "an" });
+    ruf.ersatz = GEMESSEN;
+    setRechteZeilen([{ rolle: "teamleiter", permission: PILOT_RECHT }, { rolle: "administrator", permission: PILOT_RECHT }]);
+    expect(r(h(V2Pilot, { ich: { drole: "teamleiter" }, karte: REF, heute: HEUTE, stand: {} }))).toContain('data-pilot="vergleich"');
+    expect(r(h(V2Pilot, { ich: GF, karte: REF, heute: HEUTE, stand: {} }))).not.toContain("v2e");
+    expect(r(h(V2Pilot, { ich: { droles: ["chefin", "teamleiter"] }, karte: REF, heute: HEUTE, stand: {} }))).toContain('data-pilot="vergleich"');
+  });
+  it("table non lue : le standard du catalogue (master + chefin)", () => {
+    karte({ [V2_VERGLEICH_SCHALTER]: "an" });
+    ruf.ersatz = GEMESSEN;
+    expect(r(h(V2Pilot, { ich: { drole: "master" }, karte: REF, heute: HEUTE, stand: {} }))).toContain('data-pilot="vergleich"');
+    expect(r(h(V2Pilot, { ich: { drole: "fuhrpark" }, karte: REF, heute: HEUTE, stand: {} }))).toBe("");
   });
 });
 
