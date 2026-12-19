@@ -29,6 +29,30 @@ Aucun interrupteur : aucune variable d'env ne coupe la garde (pas de « modus la
 - `src/__tests__/bank-wache-revue-1219.test.js` (29) : chaque refus, dans le worker ET dans un fils (env hérité et `{}`) ; prédicat ⊇ setup-paie-wache et ⊇ copie stricte ; parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be).
 - Mutants (worktree jetable, jamais poussé) : sans (a) 1 rouge, sans (b) 18, sans (c) 4 — UTC et Europe/Berlin.
 
+## Mesure d'impact (essai 8246c9bf7d, sous bank-wache, UTC et Europe/Berlin)
+170 bancs lancent node / vitest / Worker. Écartés avant lancement : 54 liste PGlite (K-GARDE-ABS), 51 pré-grep 13:58Z, 5 « paie » par nom, 15 serveur / navigateur, 18 staging / déploiement. Lancés : 64, verts : 45. Rouges : 19.
+Aucun banc d'un autre lot n'est corrigé ici ; les corrections iront dans un lot séparé, après relecture.
+
+### 5 vrais trous bouchés (un fils ou le chargeur touchait la paie)
+- `src/__tests__/r355-css-kommentare-build.test.js` : import « ./lohn.js » refusé (pile vite loadAndTransform).
+- `src/__tests__/vt2609/welt/dispo-lauf3-klasseur.test.js` : fils `scripts/dispo/lauf3-woche-klasseur.mjs` importe ./woche.js et ./lohn.js.
+- `src/lib/__tests__/r3637a-sentinelle-ma-schreibt-nicht.test.js` : fils `node -e` importe ./lohnarten.js, ../lib/lohnEntscheide1111.js, ../modules/lohn/lohnGruppeQuelle.js, ./lohnKontoProfile.js.
+- `src/lib/vernetzung/__tests__/stufe-v1.test.js` : git grep sans pathspec de paie (l.71) ; fils `docs/ablaeufe-1217/vernetzung-bauen.mjs` lit docs/ablaeufe-1216/dissection/lohn/DL.json.
+- `src/lib/zwilling/__tests__/jumeau-fonctions-1216.test.js` : fils `scripts/adapt-jumeau-1216/entsprechung.mjs`, fdir liste src/modules/lohn/ (listage refusé, n°41).
+
+### 3 bancs qui lisent eux-mêmes la paie (refus de setup-paie-wache, déjà rouges) — NON PROUVÉ (paie)
+- `src/lib/__tests__/n429-ein-feld-geaendert-zwei-schluessel-geschrieben.test.js` (src/lib/lohnsaetze.js, l.62)
+- `tests/ablaeufe-1216/katalog-banc.test.mjs` (docs/ablaeufe-1216/dissection/lohn/DL.json ; et son fils katalog-bauen.mjs)
+- `tests/ablaeufe-1216/vernetzung-banc.test.mjs` (même fichier)
+
+### 2 bancs-serveurs (serveur vite dans un fils) — NON PROUVÉ, déclarés
+- `src/modules/planspiel1215/__tests__/maquette-sichtbar-1218.test.js`
+- `src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js`
+Lancés vers 21:15Z sous bank-wache ; serveur tombé au démarrage (listage scripts/k3-perf-lohn refusé), 0 écran, 0 capture.
+
+### 9 rouges anciens (0 refus ; « avant » = même wache moins le bloc (b), même résultat)
+c2-langue/pruefen, c2-inventar-outils-1219, lauf4/banc-spielen, lauf4/joubar, lauf4/woche3, w2-datenschicht, planspiel1215/lesen/katalog1217, verwaltung/helfer-standard-meldung-10, tests/ablaeufe-1216/d5bis-autonomie.
+
 ## Limites (déclarées)
 - Un processus lancé par un binding interne (`process.binding('spawn_sync')`, addon natif) ou par un intermédiaire qui retire NODE_OPTIONS (`env -u NODE_OPTIONS node …` sans `--import`) n'est pas gardé.
 - BINAIRES NATIFS (réponse à COORD3 21:06Z, point 3) : esbuild (Go) et rolldown, le bundler de vite 8.1.4 (Rust), lisent les fichiers sources EUX-MÊMES, sans passer par le fs de node. NODE_OPTIONS ne les suit pas, et la wache ne voit pas ces lectures. Un banc peut donc leur faire lire un fichier de paie, si le graphe d'imports de ce qu'il bâtit en contient un. Recensement sur l'essai (noms) : 61 bancs appellent esbuild.build/rolldown/rollup (surtout les bancs *-chromium qui bâtissent un composant de src) ; 34 bancs lancent un build vite (dans le banc ou dans un fils). Correctif proposé (lot à part) : la wache enveloppe esbuild.build/context et vite build avec un plugin onResolve/onLoad (filtre /.*/) qui refuse istGesperrt et PGlite par le chemin résolu, avant la lecture native.
