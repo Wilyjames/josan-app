@@ -26,6 +26,7 @@ import { SzenarienEcht } from "../../modules/v2/ansicht/szenarienEcht/SzenarienE
 import { V2_SZENARIEN_ECHT, v2SzenarienEchtAn } from "../../modules/v2/ansicht/szenarienEcht/schalter.js";
 import * as M from "../../modules/v2/ansicht/szenarienEcht/modell.js";
 import { entfernen as entfernenEcht } from "../../modules/v2/resilienz/fragilitaet.js";
+import { segmentText } from "../../modules/v2/anschluss/echt.js";
 
 const CLE = "concept:v2_szenarien_echt_1219";
 const ECHT = "concept:v2_echte_daten_1217";
@@ -125,7 +126,7 @@ describe("④ le modèle sur l'état réel", () => {
   it("règle des noms : Mitarbeiter = « Du » pour lui seul, « eine Person » pour les autres ; sans profil = « eine Person »", () => {
     const ma = M.wocheLesen(echtStand(), { heute: H, profil: "mitarbeiter", selbst: "e01" });
     expect(M.personenDerWoche(ma).map((p) => p.name).sort()).toEqual(["Du", "eine Person", "eine Person", "eine Person", "eine Person", "eine Person"]);
-    expect(M.ausfall(ma, "e04").fehler).toBe("Im Plan ist jemand doppelt eingeteilt (Du (Mo 14.12.)). Erst wenn das geklärt ist, kann die Simulation hier rechnen.");
+    expect(M.ausfall(ma, "e04").fehler).toBe("Im Plan ist jemand doppelt eingeteilt (Du (Mo 14.12.2026)). Erst wenn das geklärt ist, kann die Simulation hier rechnen.");
     const keiner = M.wocheLesen(echtStand(), { heute: H });
     expect(new Set(M.personenDerWoche(keiner).map((p) => p.name))).toEqual(new Set(["eine Person"]));
   });
@@ -148,7 +149,7 @@ describe("④ le modèle sur l'état réel", () => {
     const w = M.wocheLesen(echtStand(), { heute: H, profil: "chefin" });
     const r = M.ausfall(w, "e01");
     expect(r.name).toBe("Person MA-01");
-    expect(r.zeilen.map((z) => `${z.wo} · ${z.wann}`)).toEqual(["Nord · Mo 14.12., 22–6 Uhr", "Nord · Di 15.12., 22–6 Uhr", "Süd · Mo 14.12., 22–6 Uhr"]);
+    expect(r.zeilen.map((z) => `${z.wo} · ${z.wann}`)).toEqual(["Nord · Mo 14.12.2026, 22–6 Uhr", "Nord · Di 15.12.2026, 22–6 Uhr", "Süd · Mo 14.12.2026, 22–6 Uhr"]);
     for (const z of r.zeilen) {
       expect(z.zustand).toBe("nicht_moeglich");
       expect(z.fehlt).toBe("1 × 100 SI, 1 × 150 SA");
@@ -160,11 +161,11 @@ describe("④ le modèle sur l'état réel", () => {
   });
   it("le plan réel a une double affectation (MA-01, lundi) : le moteur ne peut pas replier → c'est DIT, avec la personne", () => {
     const w = M.wocheLesen(echtStand(), { heute: H, profil: "chefin" });
-    expect(M.doppelt(w)).toEqual(["Person MA-01 (Mo 14.12.)"]);
+    expect(M.doppelt(w)).toEqual(["Person MA-01 (Mo 14.12.2026)"]);
     for (const k of ["e04", "e05", "e06"]) {
       const r = M.ausfall(w, k);
       expect(r.zeilen).toEqual([]);
-      expect(r.fehler).toBe("Im Plan ist jemand doppelt eingeteilt (Person MA-01 (Mo 14.12.)). Erst wenn das geklärt ist, kann die Simulation hier rechnen.");
+      expect(r.fehler).toBe("Im Plan ist jemand doppelt eingeteilt (Person MA-01 (Mo 14.12.2026)). Erst wenn das geklärt ist, kann die Simulation hier rechnen.");
     }
   });
   it("contre-épreuve : sans la double affectation, les six se calculent", () => {
@@ -179,7 +180,7 @@ describe("④ le modèle sur l'état réel", () => {
     const echt = M.ausfall(w, "e01");
     const zeuge = (...a) => ({ ...entfernenEcht(...a), bestehendeDoppelbelegung: [{ person: "MA-01", tag: "Mo 14.12.", text: "Bereits doppelt eingeteilt: MA-01 (Mo 14.12.)" }] });
     const r = M.ausfall(w, "e01", { rechnen: zeuge });
-    expect(r.bestehend).toEqual(["Bereits doppelt eingeteilt: Person MA-01 (Mo 14.12.)"]);   // notre règle des noms, pas le texte du moteur
+    expect(r.bestehend).toEqual(["Bereits doppelt eingeteilt: Person MA-01 (Mo 14.12.2026)"]);   // notre règle des noms, pas le texte du moteur
     expect(r.zeilen).toEqual(echt.zeilen);
     expect(JSON.stringify(r.bestehend)).not.toMatch(TECHNISCH);
   });
@@ -188,9 +189,18 @@ describe("④ le modèle sur l'état réel", () => {
     expect(M.fahrzeugeLesen(st)).toEqual({ gelesen: true, fahrzeuge: [{ schluessel: "F1", name: "XX-1" }] });
     const r = M.fahrzeugWeg(st, "F1", { heute: H });
     expect(r.name).toBe("XX-1");
-    expect(r.zeilen).toEqual([{ wo: "West", wann: "Do 17.12., 8–16:30 Uhr", vorher: "zu bestätigen", nachher: "nicht möglich", zustand: "nicht_moeglich" }]);
+    expect(r.zeilen).toEqual([{ wo: "West", wann: "Do 17.12.2026, 8–16:30 Uhr", vorher: "zu bestätigen", nachher: "nicht möglich", zustand: "nicht_moeglich" }]);
     expect(JSON.stringify(r)).not.toMatch(TECHNISCH);
     expect(M.fahrzeugWeg(st, "F9", { heute: H })).toBeNull();
+  });
+  it("TT.MM.JJJJ (réserve A3, COORD3 12:55Z) : rendu AN, aucune date sans année ; segmentText partagé inchangé", () => {
+    _readFromFuerBank({ [CLE]: "an", [ECHT]: "an" });
+    const st = echtStand({ fuhrpark: FP() });
+    const html = [["ausfall", "e01"], ["ausfall", "e04"], ["fahrzeug", "F1"]]
+      .map(([frage, wahl]) => renderToStaticMarkup(createElement(SzenarienEcht, { stand: st, heute: H, profil: "chefin", start: { frage, wahl } }))).join("\n");
+    expect(html).toMatch(/\b\d{2}\.\d{2}\.\d{4}\b/);                       // des dates sont bien rendues…
+    expect(html).not.toMatch(/\b\d{1,2}\.\d{1,2}\.(?!\d{4})/);              // …et aucune sans l'année (banc : lookahead seulement)
+    expect(segmentText({ von: Date.UTC(2026, 11, 14, 21) / 60000, bis: Date.UTC(2026, 11, 15, 5) / 60000 })).toBe("Mo 14.12., 22–6 Uhr");   // autres écrans : comme hier
   });
   it("Fuhrpark non lu → « nicht gelesen », jamais une liste vide inventée", () => {
     _readFromFuerBank({ [CLE]: "an", [ECHT]: "an" });

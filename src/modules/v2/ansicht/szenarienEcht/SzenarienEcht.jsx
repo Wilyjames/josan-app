@@ -33,8 +33,8 @@ function Wahl({ label, eintraege, gewaehlt, setze, anker }) {
   );
 }
 
-function Ausfall({ w }) {
-  const [wer, setWer] = useState(null);
+function Ausfall({ w, start = null }) {
+  const [wer, setWer] = useState(start);
   const personen = useMemo(() => personenDerWoche(w), [w]);
   const r = useMemo(() => (wer == null ? null : ausfall(w, wer)), [w, wer]);
   if (!personen.length) return <p className="v2e-leise" data-leer="">{tt("In dieser Woche ist niemand eingeplant.")}</p>;
@@ -62,8 +62,8 @@ function Ausfall({ w }) {
   );
 }
 
-function FahrzeugWeg({ stand, heute }) {
-  const [welches, setWelches] = useState(null);
+function FahrzeugWeg({ stand, heute, start = null }) {
+  const [welches, setWelches] = useState(start);
   const fz = useMemo(() => fahrzeugeLesen(stand), [stand]);
   const r = useMemo(() => (welches == null ? null : fahrzeugWeg(stand, welches, { heute })), [stand, welches, heute]);
   if (!fz.gelesen) return <NichtGelesen was="Fuhrpark" />;
@@ -81,9 +81,9 @@ function FahrzeugWeg({ stand, heute }) {
   );
 }
 
-function Antwort({ id, w, stand, heute, zuTab }) {
-  if (id === "ausfall") return <Ausfall w={w} />;
-  if (id === "fahrzeug") return <FahrzeugWeg stand={stand} heute={heute} />;
+function Antwort({ id, w, stand, heute, zuTab, start = null }) {
+  if (id === "ausfall") return <Ausfall w={w} start={start} />;
+  if (id === "fahrzeug") return <FahrzeugWeg stand={stand} heute={heute} start={start} />;
   if (id === "neu") return <p className="v2e-leise" data-offen="neu">{tt("Eine neue Baustelle auf dem echten Plan ist hier noch nicht angeschlossen. Nichts wird angenommen.")}</p>;
   if (id === "ziel") {
     return typeof zuTab === "function"
@@ -93,14 +93,15 @@ function Antwort({ id, w, stand, heute, zuTab }) {
   return null;
 }
 
-/** `stand`/`heute` : pour le banc ; sinon l'état déposé par l'app et le jour de Berlin. */
-export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefined, profil = undefined }) {
+/** `stand`/`heute` : pour le banc ; sinon l'état déposé par l'app et le jour de Berlin. `start` ({ frage, wahl }) : banc seulement
+ *  (rendu statique d'une réponse) ; absent dans l'app → rien de choisi, comme hier. */
+export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefined, profil = undefined, start = null }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   const st = stand === undefined ? appStand() : stand;
   const tag = heute || heuteIsoBerlin();
   const wer = profil === undefined ? ((aktuellerLeser() || {}).profil || null) : profil;   // le profil qui lit : la règle des noms en dépend
   const w = useMemo(() => wocheLesen(st, { heute: tag, profil: wer }), [st, tag, wer]);
-  const [wahl, setWahl] = useState(null);
+  const [wahl, setWahl] = useState(start ? start.frage : null);
   return (
     <section className="v2e" aria-label={tt("Szenarien")} data-anker="v2.szenarien" data-v2-szenarien-echt="">
       <V2Stil />
@@ -113,7 +114,7 @@ export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefin
           {FRAGEN.map((x) => <button key={x.id} type="button" aria-pressed={wahl === x.id} data-frage={x.id} onClick={() => setWahl(wahl === x.id ? null : x.id)}>{tt(x.frage)}</button>)}
         </div>
       </div>
-      {!w.gelesen ? <NichtGelesen was="Wochenplan" /> : wahl ? <Antwort id={wahl} w={w} stand={st} heute={tag} zuTab={zuTab} /> : null}
+      {!w.gelesen ? <NichtGelesen was="Wochenplan" /> : wahl ? <Antwort id={wahl} w={w} stand={st} heute={tag} zuTab={zuTab} start={start && start.frage === wahl ? start.wahl : null} /> : null}
     </section>
   );
 }

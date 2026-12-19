@@ -63,7 +63,11 @@ export function nichtGelesen(w) {
   return Object.keys(q).filter((k) => q[k] !== "gelesen").sort();
 }
 
-const tagVon = (seg) => segmentText(seg).split(",")[0];
+//  Règle d'interface TT.MM.JJJJ (COORD3 12:55Z, réserve A3) : CET écran écrit le jour AVEC l'année (« Mo 14.12.2026, 22–6 Uhr »).
+//  Formateur local au lot : segmentText (anschluss/echt.js), partagé par les autres écrans V2, reste tel quel.
+const mitJahr = (seg) => { const t = segmentText(seg); const y = seg && Number.isFinite(seg.von) ? berlinTeile(seg.von).tag.slice(0, 4) : "";
+  return y ? t.replace(/^(\S+ \d{2}\.\d{2}\.)/, `$1${y}`) : t; };
+const tagVon = (seg) => mitJahr(seg).split(",")[0];
 const inWoche = (w) => (b) => !!(b && b.segment) && segInWoche(b.segment, w);
 function segInWoche(seg, w) {
   const tag = seg && Number.isFinite(seg.von) ? berlinTeile(seg.von).tag : "";
@@ -89,7 +93,7 @@ export function personenDerWoche(w) {
   return ids.map((id) => ({ schluessel: id, name: nameVon(m, id) })).sort((a, b) => a.name.localeCompare(b.name, "de"));
 }
 
-/** Les doubles affectations du plan réel de la semaine (même personne, deux Schichten qui se chevauchent) : « Name (Mo 14.12.) ». */
+/** Les doubles affectations du plan réel de la semaine (même personne, deux Schichten qui se chevauchent) : « Name (Mo 14.12.2026) ». */
 export function doppelt(w) {
   if (!w || !w.gelesen) return [];
   const e = w.l.a.eingabe;
@@ -127,7 +131,7 @@ export function ausfall(w, schluessel, { rechnen = entfernen } = {}) {   // `rec
     const s = bedarf.get(b.engagementId);
     const neu = b.ersatz ? [...new Set(liste(b.ersatz.neu).map((z) => nameVon(m, z.ressourceId)))] : [];
     return {
-      wo: txt(s.baustelle) || "Baustelle ohne Namen", wann: segmentText(s.segment), tag: tagVon(s.segment),
+      wo: txt(s.baustelle) || "Baustelle ohne Namen", wann: mitJahr(s.segment), tag: tagVon(s.segment),
       zustand: b.verdikt ? b.verdikt.zustand : "nicht_moeglich", zustandText: zustandWort(b.verdikt && b.verdikt.zustand),
       stunden: b.stundenBetroffen,
       ersatz: b.ersatz ? (neu.length ? `Ersatz möglich: ${neu.join(", ")}` : "Ersatz möglich, ohne neue Person") : null,
@@ -161,7 +165,7 @@ export function fahrzeugWeg(stand, schluessel, { heute = "" } = {}) {
   for (const v of vorher) {
     const n = nachher.get(v.engagementId);
     if (!n || !(RANG[n.zustand] > RANG[v.zustand])) continue;
-    zeilen.push({ wo: txt(v.baustelle) || "Baustelle ohne Namen", wann: v.segment ? segmentText(v.segment) : NICHT_GELESEN,
+    zeilen.push({ wo: txt(v.baustelle) || "Baustelle ohne Namen", wann: v.segment ? mitJahr(v.segment) : NICHT_GELESEN,
       vorher: zustandWort(v.zustand), nachher: zustandWort(n.zustand), zustand: n.zustand });
   }
   return { zeilen, name: fz.fahrzeuge.find((f) => f.schluessel === schluessel).name, keineWirkung: zeilen.length === 0 };
