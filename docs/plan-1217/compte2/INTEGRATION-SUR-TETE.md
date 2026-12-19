@@ -22,6 +22,18 @@ Clé AUS : prouvée par le banc AUS du lot (rendu/sortie à l'octet), cité par 
 | solveur-schnell (#11) + perf (#6) | c2-int-solveur-schnell-1219 @77b7c5352a | b233e7a9f3, 059a6eb9b8, + partie de 5a385863f5 | — | suchen-schnell-1219 6/6 (égalité AN/AUS à l'octet, 200 mondes), loeser-1218, gesamt-modell-1218, vertraege-16-3, ziel/reinheit 22/22, szenario | perf (WIP sans fiche ni banc) est la base de solveur-schnell : un seul lot. Sans 5a385863f5, ziel/reinheit rouge (suchenSchnell.js) et fiche perf sans **Rückweg** : leurs 2 hunks pris (le reste de 5a385863f5 = I138) ; registres régénérés | 4 |
 | solveur (#18) | c2-int-solveur-1219 @b6513e478f | 3e1f7fa80c, f305dd718c, + partie de 5a385863f5 | solveur-schnell (gesamt.js) | praeferenz-rang-1219 406/406, modell-ressourcen-1219 9/9, loeser, gesamt-modell, ziel/reinheit 23/23, vertraege-16-3, architektur-16-1-2 97/97 | arête §1b ziel → modell (hunk de 5a385863f5, posé à la main : contexte de n différent) | 5 |
 
+### Paquet 2
+
+| lot | branche @ sha | commits (cherry-pick -x) | dépend de | bancs (UTC = Berlin) | conflits / notes | ordre de pose |
+|---|---|---|---|---|---|---|
+| ecran-choix (#7) | c2-int-ecran-choix-1219 @c9a22d4af1 | 7121bcc1ab, a12d5ca8f6 | **c2-int-maquette-1219 @aba8f1ac7f (I138)**, empilée dessus | ecran-choix-1219 15/15, faisable-1219 20/20, c2-maquette-choix 5/5, rang-schalter, abwaegung-rang, rechte-c2-ecrans, audit54(+appelants) verts ; fermeture-1219 : **rouge préexistant de n** (choixWelt.js 87 lignes sur n, attendu 85 ; 89 avec le lot) | union Choix.jsx : garde `v2AbwaegungRangAn` + `anzeige` (n), `STUFE_TEXT` lu par choixWelt (porte anfrageTor), import direct de szenario/anfrage.js retiré (but du commit). Sans maquette : c2-maquette-choix 4/5 rouge | 6 (après maquette) |
+| zwilling-reel (#8) | c2-int-zwilling-reel-1219 @75402d63c0 | ba42524cac + ajustement C2-INT | — | zwilling-reel-1219 24/24 (dont AUS = exercice fictif à l'octet), zwilling-d2-1218 21/21, zwilling-echt-1218-chromium 4/4, app-tor-a61 4/4 ; zeit.test et ergebnis-1218 : rouges **préexistants de n** (mêmes comptes sur n) | **keine-paie** : ReelModi.jsx atteignait la paie (import() de supabase.js → backendFlag → lib/lohn…, cliquet .jsx A61) → client par kern/appTor.js (`appSupabase`, comme SignalMarken dans n) ; fiche : hunk Rückweg de 6f5dac7f27 ; registres régénérés | 7 |
+| zwilling-graphe (#12) | c2-int-zwilling-graphe-1219 @bfc356b510 | 982d547d1b + hunk fiche de 6f5dac7f27 | zwilling-reel (ReelModi, schalter) | zwilling-graphe-1219 17/17, zwilling-graphe-chromium 4/4, zwilling-reel 24/24, zwilling-d2 21/21 | registres régénérés | 8 |
+| 403-c2 (#22) | c2-int-403-c2-1219 @f6f2f9ee3b | 2b5c9fdf2c, 724161ea8f+7d1e2cfca2 (regroupés : 2 commits de docs sur le même fichier), ajustement C2-INT | zwilling-graphe | zwilling-403-c2-1219 8/8, c2-403-c2 7/7, c2-403-scan (PGlite) 11/11, zwilling-reel, zwilling-graphe | `scripts/c2-403/scan.mjs` existait dans n (compte 1, ROUGES 403) : fusion à 3 voies, base F46 62c3588f92 (gardes client du compte 1 + `--branche/--gegen` du compte 2) ; ReelModi : union garde `bueroKonto()` + `appSupabase()` ; banc 403 accepte la porte appTor (garde toujours AVANT le client, rien relâché) | 9 |
+
+Lots rendus à d'autres fenêtres (décision COORDINATION 2) : pilot-branche → I142 ; fristen-fragil, bestaetigung-verantwortlich, zwei-tabs-c2 → I143.
+Rappel : maxalter-band l.40 déjà couvert par besoins/rouges-pose-n/01 (I134).
+
 ## I138 (fenêtre C2-LANGSAM-GETEILT 2 : bancs, gardes, relectures)
 
 ### Paquet 1 (19.12)
