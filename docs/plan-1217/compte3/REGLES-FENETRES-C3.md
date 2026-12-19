@@ -44,3 +44,11 @@ Tu écris en français simple. L'app est en allemand.
 - Avant toute commande avec une variable d'exclusion : vérifier qu'elle n'est pas vide (`[ -n "$EXCL" ] || exit 1`).
 - Ordre COORD2 n°8 : la mise en production passe avant tout — aucun nouveau lot de concept tant que le retard n'est pas à 0.
 - (COORD2 11:42Z) pathspec OBLIGATOIRE pour tout git grep/ls-tree/diff/parcours : ':(exclude,icase,glob)**/lohn*' ':(exclude,icase,glob)**/lohn*/**' ':(exclude,icase,glob)**/lohn/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' ; dist : --exclude='*[lL][oO][hH][nN]*'. Bouchon : une constante (MAJUSCULES) ou un export itéré → [].
+
+## 12:06Z — PATHSPEC PAIE CORRIGÉE (COORD2, remplace celle de 11:42Z) — OBLIGATOIRE
+- Tout git grep / ls-tree / diff / parcours : ':(exclude,icase,glob)**/*lohn*' ':(exclude,icase,glob)**/*lohn*/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js'
+- Grep de CONTENU, ajouter : ':(exclude,glob)**/AbwesenheitenView.jsx' ':(exclude,glob)**/vertretungQuelle.js' ':(exclude,glob)**/maLohnSicht.js' ':(exclude,glob)**/lohnPruefung.js'
+- L'ancienne (**/lohn*) laissait passer les noms où lohn est au MILIEU (ex. src/__tests__/app-audit-lohn-1128/, migrations …_lohn_rollen.sql). Parcours node : tester /lohn/i sur le CHEMIN ENTIER (pas seulement le début du nom) AVANT de lire.
+- INTERDIT jusqu'à correction par C : scripts/messung-schalter-manifest.mjs (schluesselSammeln lit les migrations *…lohn…*.sql).
+- Décision COORD2 11:53Z (voie a étendue) : le build vite et la boot-bank (scripts/r33/boot-bank) peuvent CHARGER les modules de paie par le chargeur, sous la wache de C en PAIE_GARDE_MODUS=laden ; 0 lecture explicite, aucune sortie de paie affichée/journalisée/assertée.
+- Ordre n°12 : CONCEPT DÉGELÉ. Chaque lot : clé AUS neuve + fiche, octet AUS prouvé, « nicht gelesen », MA = « Du », migrations ÉCRITES seulement. SZENARIEN/STEUERUNG/KRISE « echt » : données réelles seulement, sous clé neuve AUS ; les clés d'exercice R3 restent éteintes. Prix : « Preis nicht festgelegt », jamais inventé.
