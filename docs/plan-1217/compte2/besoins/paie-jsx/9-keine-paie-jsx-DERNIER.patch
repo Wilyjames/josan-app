@@ -1,0 +1,28 @@
+diff --git a/src/modules/v2/__tests__/keine-paie.test.js b/src/modules/v2/__tests__/keine-paie.test.js
+index 3fbbc5d..7e6da1b 100644
+--- a/src/modules/v2/__tests__/keine-paie.test.js
++++ b/src/modules/v2/__tests__/keine-paie.test.js
+@@ -3,19 +3,21 @@ import { describe, it, expect } from "vitest";
+ import { readdirSync, statSync } from "node:fs";
+ import { join, resolve } from "node:path";
+ import { reinheit } from "../kern/__tests__/reinheit.js";
++import { paieKette } from "./_reinheitJsx.js";   // C2-PAIE-JSX (I40) : les écrans .jsx, paie reconnue par son chemin, jamais ouverte
+ 
+ const V2 = resolve(__dirname, "..");
+ const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
+ const alle = (d) => readdirSync(d).flatMap((n) => {
+   const p = join(d, n);
+   if (statSync(p).isDirectory()) return n === "__tests__" ? [] : alle(p);
+-  return /\.m?js$/.test(n) ? [p] : [];
++  return /\.m?jsx?$/.test(n) ? [p] : [];   // C2-PAIE-JSX (LANGSAM-C1 P6) : les écrans aussi
+ });
+ 
+ describe("V2 sans paie, même transitivement", () => {
+   for (const f of alle(V2)) {
+     it(f.slice(V2.length + 1), () => {
+-      expect(reinheit(f).dateien.filter((x) => PAIE.test(x))).toEqual([]);
++      if (/\.jsx$/.test(f)) expect(paieKette(f)).toBe(null);   // un écran : clôture complète, la paie jamais ouverte
++      else expect(reinheit(f).dateien.filter((x) => PAIE.test(x))).toEqual([]);
+     });
+   }
+ });
