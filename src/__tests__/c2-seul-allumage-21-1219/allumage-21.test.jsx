@@ -66,10 +66,14 @@ export const CLES_21 = [
 const VERBOTEN = ["concept:v2_fristen_fragil_1219", "concept:v2_events_factures_1219"];   // décision du Chef : toujours AUS
 const SANS_KOPIE = "fix:v2_sans_kopie_1219";
 
-const dateien = (() => { const aus = []; const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n);
-  if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && !/lohn/i.test(n)) geh(p); } else if (/\.(js|jsx)$/.test(n) && !/lohn/i.test(n) && !/\.test\./.test(n)) aus.push(p); } }; geh(SRC); return aus; })();
+// Règle C1 07:44Z : le CHEMIN est testé par PAIE_NAME (de C, concordance : docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs)
+// AVANT toute lecture ; un fichier de paie n'est jamais ouvert (ni readFileSync, ni stat de son contenu).
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
 const rel = (p) => path.relative(WURZEL, p).split(path.sep).join("/");
-const QUELLE = new Map(dateien.filter((p) => rel(p) !== "src/lib/woche.js").map((p) => [rel(p), fs.readFileSync(p, "utf8")]));
+const dateien = (() => { const aus = []; const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n);
+  if (PAIE_NAME.test(rel(p)) || /lohn/i.test(n)) continue;   // nom d'abord : jamais ouvert
+  if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); } else if (/\.(js|jsx)$/.test(n) && !/\.test\./.test(n)) aus.push(p); } }; geh(SRC); return aus; })();
+const QUELLE = new Map(dateien.map((p) => [rel(p), fs.readFileSync(p, "utf8")]));
 const ALLE_V2 = (() => { const s = new Set(); for (const q of QUELLE.values()) for (const m of q.matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) s.add(m[1]); return [...s].filter((k) => !/lohn/i.test(k)); })();
 
 const karte = ({ cle = null, an = true, echt = true, sansKopie = true } = {}) => {
@@ -143,6 +147,10 @@ afterEach(() => { _appTorLeeren(); _readFromFuerBank(null); schalterLeserSetzen(
 describe("⓪ les 21 clés existent dans src (hors paie) et les clés interdites restent AUS", () => {
   it.each(CLES_21)("%s est citée par l'app", (k) => {
     expect([...QUELLE.values()].some((q) => q.includes(`"${k}"`))).toBe(true);
+  });
+  it("règle C1 07:44Z : aucun chemin de paie parmi les fichiers lus (PAIE_NAME testé avant lecture)", () => {
+    expect([...QUELLE.keys()].filter((f) => PAIE_NAME.test(f))).toEqual([]);
+    expect(QUELLE.size).toBeGreaterThan(500);
   });
   it("aucune des 21 clés n'est une clé interdite du Chef", () => {
     for (const k of CLES_21) expect(VERBOTEN).not.toContain(k);
@@ -248,7 +256,10 @@ describe("③ Krise1640 (krise_voll / krise_finition) et TrancheVergleich (vergl
 describe("④ concept:v2_zwilling_echt_1218 : Büro et Strategie réels — inatteignables dès que echte_daten est AN (constat)", () => {
   const z = () => QUELLE.get("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx") || "";
   it("BueroEcht / StrategieEcht ne sont rendus que par Antwort, Antwort seulement par SzenarienInhalt, derrière kopieGesperrt()", () => {
-    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f)).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);
+    // I167b · C2-ZWILLING-ECHT-ZUGANG : le relais echtZugang.jsx rend BueroEcht derrière SA clé fix:v2_zwilling_echt_zugang_1219 (AUS ici)
+    const ZUGANG = "src/modules/v2/ansicht/zwilling/echtZugang.jsx";
+    expect([...QUELLE].filter(([, t]) => /<BueroEcht\b|<StrategieEcht\b/.test(t)).map(([f]) => f).sort()).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx", ...(QUELLE.has(ZUGANG) ? [ZUGANG] : [])].sort());
+    if (QUELLE.has(ZUGANG)) expect(QUELLE.get(ZUGANG)).toMatch(/if \(!echtZugangOffen\(\)\) return el;/);
     const antwort = z().slice(z().indexOf("function Antwort("), z().indexOf("function SzenarienInhalt"));
     expect(antwort).toMatch(/f\.id === "buero" && v2ZwillingEchtAn\(\)\) return <BueroEcht \/>/);
     expect(antwort).toMatch(/f\.id === "strategie" && v2ZwillingEchtAn\(\)\) return <StrategieEcht \/>/);
