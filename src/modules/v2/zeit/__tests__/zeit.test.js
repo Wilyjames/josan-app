@@ -2,7 +2,7 @@
 //  V2 · ZEIT (R-A, vague 2) — banc des sections 02, 06.1/06.3–06.7, 13.1–13.6, 16.3, 16.8, 19.1–19.2.
 //  Données fictives, aucun nom réel, aucune écriture. TZ=UTC et TZ=Europe/Berlin donnent le même résultat.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
 import { readFileSync, statSync } from "node:fs"; import { istPaie, istPaieMigration } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD) ; readdirSync = __ohnePaie (RECETTE) plus bas
@@ -14,6 +14,7 @@ import { schichtSegment, segment, berlinMinuten } from "../../kern/zeit.js";
 import { postenEinmal } from "../../l0/regeln.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js"; import * as autonomie from "../../autonomie/index.js";   // V2-SELBST LOT 4 : glossaire « Selbstständigkeit » → effektiveStufe
 import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
 import { join as __join, relative as __relativ } from "node:path";
 import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
 const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
@@ -396,7 +397,14 @@ describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voie
   it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
     const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
     expect(vus.filter((f) => __istPaie(f))).toEqual([]);
-    expect(__readdir(__join(__paieWurzel, "src/components")).filter((n) => /lohn/i.test(n)).length).toBeGreaterThan(0);   // de vrais fichiers sont retirés
+    // I170e (COORD2 10:41Z) : la PREUVE devient prouvable sous le surveillant (qui cache les vrais noms de paie) — des NOMS
+    // fabriqués passés au même prédicat que __ohnePaie (__istPaie), AVANT toute lecture : fs espionné, 0 appel. La garde reste.
+    { const __spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+      try {
+        const __namen = ["LohnX.jsx", "lohnY.js", "AbwesenheitenView.jsx", "Normal.jsx"];
+        expect(__namen.filter((n) => !__istPaie(__join(__paieWurzel, "src/components", n)))).toEqual(["Normal.jsx"]);
+        expect(__spione.map((s) => s.mock.calls.length)).toEqual([0, 0, 0, 0]);
+      } finally { __spione.forEach((s) => s.mockRestore()); } }
     expect(vus.length).toBeGreaterThan(50);
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
