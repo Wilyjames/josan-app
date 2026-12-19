@@ -81,6 +81,7 @@ async function thema(t) { // l'app lit app:ui (applyUi : theme « dunkel » → 
 const SCHIRME_BUERO = [
   { id: "lage", pfad: "/lage" }, { id: "plan", pfad: "/plan" }, { id: "cockpit", pfad: "/cockpit" }, { id: "fuel", pfad: "/fuel" },
   { id: "tagesberichte_team", pfad: "/tagesberichte_team" },
+  { id: "lage>Simulation", pfad: "/lage", geste: '[data-geste="v2l-modus"][data-modus="simulation"]' },   // HOTFIX7 D1 : le mode Simulation de la Lage
   ...["Vergleich", "Szenarien", "Selbstständigkeit", "Ziele"].map((t) => ({ id: "zwilling_regler>" + t, pfad: "/zwilling_regler", reiter: t })),
   { id: "zwilling_regler>Ziele>Ergebniskontrolle", pfad: "/zwilling_regler", reiter: "Ziele", geste: "v2-steuerung-ergebnis" },
   { id: "mein_zwilling", pfad: "/mein_zwilling" }, { id: "mein_zwilling>Planspiel", pfad: "/mein_zwilling", geste: "planspiel-reiter-planspiel" },
@@ -185,7 +186,7 @@ async function sitzung(drole, breite, th, { messen = true } = {}) {
     await page.waitForTimeout(300); await ruhig();
     if (s.reiter) griff = await page.evaluate((t) => { const el = [...document.querySelectorAll("[role=tab]"), ...document.querySelectorAll("button, a")].find((x) => (x.innerText || "").trim().split("\n")[0].trim() === t); if (el) { el.click(); return "ok"; } return "Reiter fehlt"; }, s.reiter).catch(() => "Reiter fehlt");
     if (s.reiter) { await page.waitForTimeout(300); await ruhig(); }
-    if (s.geste && (!griff || griff === "ok")) { griff = await page.evaluate((g) => { const el = document.querySelector(`[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt"); await page.waitForTimeout(300); await ruhig(); }
+    if (s.geste && (!griff || griff === "ok")) { griff = await page.evaluate((g) => { const el = document.querySelector(g.startsWith("[") ? g : `[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt"); await page.waitForTimeout(300); await ruhig(); }
     const ziel = s.pfad ? "/" + s.id.split(">")[0] : null;
     const pfadJetzt = await page.evaluate(() => location.pathname).catch(() => "?");
     const erreicht = (!ziel || pfadJetzt.startsWith(ziel)) && (!griff || griff === "ok");
