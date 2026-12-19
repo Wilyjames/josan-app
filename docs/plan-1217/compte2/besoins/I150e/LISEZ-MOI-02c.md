@@ -1,5 +1,8 @@
 # I150e/02c — 02b rebasé (lot I130f, compte 2, 19.12.2026)
 
+> **REFUSÉ par C1 (07:45Z)** : `MaPlan.jsx` importe la paie. 02, 02b, 02c et 02d ne sont PAS à poser ; I163b/02 est BLOQUÉ
+> (sa fiche vient de 02b). Les patchs restent ici pour mémoire.
+
 `02c-maplan-std.patch` **remplace 02b** (et 02). Même contenu qu'02b : fiche `docs/schalter/fix-ma-plan-std-1219.md`, banc
 `scripts/c2-maplan-std/maplan-std.chromium.test.mjs`, `src/modules/maDesign2/plan/Plan.jsx` l.177 (« Std. » sous
 `schalterAn("fix:ma_plan_std_1219") === true`, AUS = page identique à l'octet), et la clé dans `LECTEUR` de

@@ -21,18 +21,16 @@ TZ=UTC et TZ=Europe/Berlin, grep `failed|skipped|:: *$` vide sur les verts. Aucu
 | I161b/01 | **À POSER APRÈS** `c2-seul-i161b-1219d` | STRENG 7/7 ; recette 24, lot6 10, zeit 33, montages-c2 8, keine-paie-jsx 88 + 4 xfail (comme sans patch), lage-ergebnis-t4 17, sans-kopie 7. Sans patch : STRENG 6/7 (l'écran AN garde le faux vert) |
 | I163b/01 | **DÉJÀ DEDANS** (équivalent C1 ea2ea6ad5d, RACCORD I158c, `fix:ausfuehrung_anzeige_1219`) | i158c-anzeige-1219 10/10 ; le patch entre en conflit avec ces lignes : ne pas le poser |
 | n1-stand/02 | **DÉJÀ DEDANS** (SELBST côté C1) — cité, pas posé | V2LageVoll l.56 sous `fix:lage_voll_datum_1219` ; prouvé par regles-ecran (AUS → date ISO revient) |
-| I150e/02b | **REMPLACÉ par 02c / 02d** | pas dans la tête (ni fiche ni banc ; `apply -R --check` échoue) ; conflit c2-cles-2bis l.91 seulement |
-| I150e/02c | **À POSER** (git am, puis fichenIndex par son script) si i161b-1219d n'est pas fusionnée | 7f29601cca + 02c : maplan-std 4/4, c2-cles-2bis 162/162, pruefen 8/8 |
-| I150e/02d | **À POSER APRÈS** `c2-seul-i161b-1219d` (compteur 74) | 7f29601cca + i161b-1219c + 02d + I163b/02 : c2-cles-2bis 164/164, pruefen 8/8, maplan-std 4/4, stunden-std 4/4 |
-| I163b/02 | **À POSER** après 02c ou 02d | stunden-std 4/4 |
+| I150e/02, 02b, 02c, 02d | **REFUSÉ par C1 (07:45Z)** : `MaPlan.jsx` importe la paie | 02c/02d faits par I130f avant de recevoir la décision ; gardés pour mémoire, à ne pas poser |
+| I163b/02 | **BLOQUÉ** : sa fiche vient d'I150e/02b (refusé) ; Stunden.jsx importe la paie | — |
 | ap-01 → **ap-01b** | **À POSER** (remplace ap-01) | conflit sur `docs/schalter/konto-name-leer-hinweis.md` seul (la tête a retiré la ligne Rückweg doublée) ; 01b : pruefen --alle --check --offen 71 fiches / 0 Mängel, pruefen 8/8 |
 | I162 | **DÉJÀ DEDANS** (C1 42096e8a0b RACCORD I162) | ecran-regeln-1219 4/4 tête nue |
 
-## 3. Chaîne sur ed033a29a9 (`node scripts/c2-besoins/chaine.mjs <wt> ed033a29a9`) — 0 conflit
+## 3. Chaîne sur ed033a29a9 puis **f6a860c6f8** (`node scripts/c2-besoins/chaine.mjs <wt> <tête>`) — 0 conflit sur les deux
 
 Arbre 1 : 21 patchs posés (ls-p1, ls-p1g, ls-p5nc, ls-p4n 3way, ls-p7, lg2-01d, gc-01, rpp-03 3way, fp-00e, fp-01, fp-02,
 fp-02p, **ap-01b**, ap-03, rn-02e, sm-01, sm-02, af-03, a104-01, fr-04d, i161-01). Arbre 2 : a54-01 (3way), a54-02 ;
-fusions `c2-seul-regles-ecran-1219b` et `c2-seul-i161b-1219d` ; puis **i161b-01, i150e-02d, i163b-02** posés. Fin : fichenIndex,
+fusions `c2-seul-regles-ecran-1219b` et `c2-seul-i161b-1219d` ; puis **i161b-01** posé (i150e-02d et i163b-02 retirés de la chaîne après le refus C1). Fin : fichenIndex,
 schalterManifest, `_montagesFremd.js` refaits par leurs scripts. (Même résultat sur 7f29601cca avec -1219c.)
 
 ## 4. Bancs sur l'arbre final (ed033a29a9 + chaîne), UTC = Berlin
@@ -40,7 +38,7 @@ schalterManifest, `_montagesFremd.js` refaits par leurs scripts. (Même résulta
 Verts : I161b STRENG 7/7, keine-paie, keine-paie-jsx, c2-fichen/pruefen 8/8, vertretung-pglite, wortlaut-532-stammdaten-fiche,
 audit12, zeit-audit13, erinnerung-506301, messung-alles-1213, ecran-regeln-1219 4/4, anschluss-lesen, kern, montages-c2 8/8,
 huelle-ohne-pont, geteilt-mz, sans-kopie 7/7, lot6-konvergenz 10/10, maxalter-band, recette 24/24, zeit 33/33,
-regles-ecran 10/10, maplan-std 4/4, stunden-std 4/4.
+regles-ecran 10/10.
 
 Deux rouges, **aucun dû au lot** :
 - `ergebnis-1218` 5/6 (« aucun fichier hors de ergebnis/ n'importe l'écran », 10 au lieu de 6) : **rouge aussi sur la tête nue
@@ -53,3 +51,52 @@ Deux rouges, **aucun dû au lot** :
   « une seule référence, TERRAIN à la fin »). Les branches de ce lot ne changent aucun code d'app → rien régénéré.
 - c2-cles-2bis et fichenIndex conflictent à chaque nouvelle clé de la tête (une ligne de compteur ; un fichier généré) :
   compteur = tête + clés du lot ; fichenIndex = son script.
+
+## 6. Surveillant de paie (COORD 08:08Z / 09:05Z) — bancs rejoués sous `node --import paie-garde.wache.mjs`
+
+Les bancs des §3-4 avaient d'abord tourné SANS surveillant (consigne lue en fin de lot). Rejoués sur l'arbre final, sous
+`paie-garde.wache.mjs` (copié de `origin/reprise/c-paie-scripts-1219`), UTC = Berlin :
+- **verts** : c2-fichen/pruefen 8/8, recette 24/24, montages-c2 8/8, keine-paie-jsx 88 + 4 xfail ; c2-cles-2bis 163/164
+  (l'artefact perf-huelle-ohne-pont du §4) ; « [wache] … 0 paie ».
+- **NON PROUVÉ** (le surveillant lève en chargeant l'app : exécution transitive de la paie) : bestaetigt-ungelesen-1219 (I161b,
+  `lohnKontoProfile.js`), regles-ecran-1219 (`lohn.js`, bundle Chromium), lot6-konvergenz-1218 (`lohnKontoProfile.js`),
+  sans-kopie-1219 (`lohn.js`). Pas relancés sans surveillant.
+- **zeit.test.js 32/33 sous surveillant** : « AUS = l'app identique : hors src/modules/v2… » LIT `LohnAusgleichHinweis.jsx`
+  (lecture directe par le parcours de src) → **BESOIN C1** (banc de la tête : PAIE_NAME avant lecture).
+
+## 7. Ordre de pose du jour (tête f6a860c6f8, `git ls-remote` 09:3xZ ; merge-tree par branche)
+
+Ordre proposé : d'abord les branches sans conflit, puis celles qui ne conflictent que sur `fichenIndex.json` (généré : son
+script), puis celles qui touchent la ligne de compteur de `c2-cles-2bis` (union des lignes LECTEUR, compteur = tête + clés
+ajoutées). Plusieurs branches ont avancé depuis les shas donnés par COORD (vsk-a 9c786ef9f6 → 6868796b28,
+wochen-ordnung-1219c 83237f21c9 → 6a7d672e26, constats-repli-1219-d d41a73ecbd → 875a9075fe, prevision-glossaire-1219b
+a2fd8eddbf → bbafdb85fb) : le tableau donne le sha `ls-remote`.
+
+| branche | sha | statut sur f6a860c6f8 |
+|---|---|---|
+| `reprise/c2-seul-pilot-kopie-wort-1219-c` | c824bdb87d | à poser |
+| `reprise/c2-seul-moteurs-1216-prod-1219-c` | 40bb5275f8 | à poser |
+| `reprise/c2-seul-zwilling-echt-zugang-1219` | e039ae6e3a | à poser (conflit : fichenIndex.json ) |
+| `reprise/c2-seul-vsk-a-1219` | 6868796b28 | à poser |
+| `reprise/c2-seul-vsk-b-1219` | 6250b803a7 | à poser |
+| `reprise/c2-seul-r25-r44-echt-1219b` | 761d4f3d81 | à poser (conflit : c2-cles-2bis-1219.test.js fichenIndex.json ) |
+| `reprise/c2-seul-buehne-kern-1219` | 20f62b28ad | à poser |
+| `reprise/c2-seul-paie-bancs-1219` | a0e9754af6 | à poser |
+| `reprise/c2-seul-r33-echt-1219c` | de6cee301c | à poser |
+| `reprise/c2-besoins-i160h-1219` | b538bce972 | à poser |
+| `reprise/c2-besoins-i164c-1219` | 19e2461c4a | à poser (conflit : fichenIndex.json ) |
+| `reprise/c2-seul-repli-22-1219b` | 8a435fb521 | à poser (conflit : c2-cles-2bis-1219.test.js fichenIndex.json ) |
+| `reprise/c2-seul-wochen-ordnung-1219c` | 6a7d672e26 | à poser (conflit : c2-cles-2bis-1219.test.js fichenIndex.json ) |
+| `reprise/c2-seul-constats-repli-1219-d` | 875a9075fe | à poser |
+| `reprise/c2-seul-datenwahl-repli-1219c` | 59db07c5ae | à poser |
+| `reprise/c2-seul-prevision-glossaire-1219b` | bbafdb85fb | à poser |
+| `reprise/c2-besoins-i148j-1219` | d0e191c1c4 | à poser |
+| `reprise/c2-besoins-i166c-1219` | c30181c0bb | à poser |
+| `reprise/c2-seul-i161b-1219d` | 2fc3c7d024 | à poser |
+| `reprise/c2-seul-regles-ecran-1219b` | 4c1aa2803e | à poser |
+| `reprise/c2-index-besoins-1219g` | b829537a7d | à poser |
+
+**Caduques (ne pas poser)** : `c2-seul-allumage-21-paie-1219`, les `-b` d'I148, `c2-seul-i161f-1219` (006b40d5c0),
+`c2-seul-i161g2-1219` ; `c2-seul-i161b-1219` / `-1219b` / `-1219c` (remplacées par `-1219d`) ; `c2-seul-regles-ecran-1219`
+(remplacée par `-1219b`) ; `c2-index-besoins-1219f` (remplacé par `-1219g`). Refusés : I146d 229583a884 (doublon réglé par
+V2-RACCORD b3ccc7f817), I150e/02 · 02b · 02c · 02d. Non refaits ici (I163/I164b) : wochen-ordnung, constats-repli, repli-22.
