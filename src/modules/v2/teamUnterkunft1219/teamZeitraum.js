@@ -76,7 +76,7 @@ export function teamZeitraum(e = {}) {
     }
     const imProjekt = !projekt || projekt.has(iso);
     const alleFrei = team.length > 0 && frei === team.length;
-    return { iso, tag: tagDe(iso), frei, imProjekt, alleFrei, gemeinsam: alleFrei && imProjekt, konflikte,
+    return { iso, tag: tagDe(iso), frei: abwGelesen ? frei : null, imProjekt, alleFrei, gemeinsam: alleFrei && imProjekt, konflikte,
       ersterMangel: !imProjekt ? ZEITRAUM_TEXT.AUSSERHALB : konflikte.length ? `${konflikte[0].wer}: ${konflikte[0].was}` : "" };
   });
 
@@ -87,7 +87,7 @@ export function teamZeitraum(e = {}) {
     if (stueck.every((z) => z.gemeinsam)) fenster.push({ von: stueck[0].iso, bis: stueck[noetig - 1].iso,
       text: noetig === 1 ? tagDe(stueck[0].iso) : `${tagDe(stueck[0].iso)} – ${tagDe(stueck[noetig - 1].iso)}` });
   }
-  const personentage = zeilen.reduce((s, z) => s + z.frei, 0);
+  const personentage = abwGelesen ? zeilen.reduce((s, z) => s + z.frei, 0) : null;   // non lu : null, jamais 0
   const stundenGefragt = R1(team.length * noetig * stdTag);
   const zustand = !team.length || !tage.length ? "keine_eingabe" : !abwGelesen ? "nicht gelesen" : fenster.length ? "moeglich" : "keine_loesung";
   const texte = [];
@@ -97,11 +97,16 @@ export function teamZeitraum(e = {}) {
   else if (zustand === "moeglich") texte.push(`Gemeinsame Termine für das ganze Team (${team.length} ${team.length === 1 ? "Person" : "Personen"}): ${fenster.map((f) => f.text).join(" · ")}`);
   else texte.push(`Kein gemeinsamer Termin für das ganze Team (${team.length} ${team.length === 1 ? "Person" : "Personen"}) im Zeitraum ${zeitraum}.`);
   if (zustand !== "keine_eingabe") {
-    texte.push(`${personentage} Personentage frei — getrennte Angabe, keine Teamaussage.`);
-    texte.push(`${zustand === "moeglich" ? stundenGefragt : 0} von ${stundenGefragt} Std. bereit.`);
+    if (abwGelesen) {
+      texte.push(`${personentage} Personentage frei — getrennte Angabe, keine Teamaussage.`);
+      texte.push(`${zustand === "moeglich" ? stundenGefragt : 0} von ${stundenGefragt} Std. bereit.`);
+    } else {
+      texte.push("Personentage frei: nicht gelesen.");
+      texte.push(`Std. bereit: nicht gelesen (${stundenGefragt} Std. angefragt).`);
+    }
     if (!planGelesen) texte.push(`Wochenplan nicht gelesen — schon eingeplante Tage nicht geprüft.`);
     for (const z of zeilen) if (!z.gemeinsam && z.ersterMangel) texte.push(`${z.tag}: ${z.ersterMangel}`);
   }
   return Object.freeze({ zustand, quellen, personen: team.length, tage: zeilen, fenster, personentage, stundenGefragt,
-    stundenBereit: zustand === "moeglich" ? stundenGefragt : 0, texte });
+    stundenBereit: !abwGelesen ? null : zustand === "moeglich" ? stundenGefragt : 0, texte });
 }

@@ -92,20 +92,20 @@ export function naechteJePerson(e = {}) {
         return { iso: n, stand: NACHT_TEXT.DOPPELT, warum: "Bett doppelt belegt" };
       return { iso: n, stand: NACHT_TEXT.NACHGEWIESEN, bett: bett || NACHT_TEXT.BETT_NICHT_GELESEN };
     });
-    const zahl = (s) => zellen.filter((z) => z.stand === s).length;
+    const zahl = (s) => (gelesen ? zellen.filter((z) => z.stand === s).length : null);   // non lu : null, jamais 0
     const offen = zellen.filter((z) => z.stand !== NACHT_TEXT.NACHGEWIESEN).map((z) => z.iso);
     return { wer: nennen(p, akteur), soll: naechte.length, nachgewiesen: zahl(NACHT_TEXT.NACHGEWIESEN), doppelt: zahl(NACHT_TEXT.DOPPELT),
-      fehlt: zahl(NACHT_TEXT.FEHLT), nichtGelesen: zahl(NACHT_TEXT.NICHT_GELESEN), offen: offen.length,
+      fehlt: zahl(NACHT_TEXT.FEHLT), nichtGelesen: gelesen ? 0 : naechte.length, offen: gelesen ? offen.length : null,
       offeneLaeufe: laeufe(offen).map(laufText), zellen };
   });
 
   const soll = naechte.length * team.length;
-  const nachgewiesen = personen.reduce((s, x) => s + x.nachgewiesen, 0);
-  const doppelt = personen.reduce((s, x) => s + x.doppelt, 0);
+  const nachgewiesen = gelesen ? personen.reduce((s, x) => s + x.nachgewiesen, 0) : null;
+  const doppelt = gelesen ? personen.reduce((s, x) => s + x.doppelt, 0) : null;
   const preis = Number(e.nachtPreis);
   const preisEntschieden = Number.isFinite(preis) && preis > 0;
   const kosten = !preisEntschieden ? { gemessen: false, text: NACHT_TEXT.PREIS_NICHT_GEMESSEN }
-    : { gemessen: true, jeNacht: preis, offen: Math.round((soll - nachgewiesen) * preis * 100) / 100, gesamt: Math.round(soll * preis * 100) / 100 };
+    : { gemessen: true, jeNacht: preis, offen: gelesen ? Math.round((soll - nachgewiesen) * preis * 100) / 100 : null, gesamt: Math.round(soll * preis * 100) / 100 };
 
   const zustand = !soll ? "keine_eingabe" : !gelesen ? "nicht gelesen" : nachgewiesen === soll ? "alle_nachgewiesen" : "offen";
   const texte = [];
@@ -120,6 +120,6 @@ export function naechteJePerson(e = {}) {
     if (storniert) texte.push(`${storniert} stornierte Belegungen nicht gezählt.`);
   }
   texte.push(kosten.gemessen ? `Kosten offen (simuliert): ${kosten.offen} € bei ${kosten.jeNacht} € je Nacht.` : NACHT_TEXT.PREIS_NICHT_GEMESSEN);
-  return Object.freeze({ zustand, quelle: gelesen ? "gelesen" : "nicht gelesen", naechte, soll, nachgewiesen, offen: soll - nachgewiesen,
+  return Object.freeze({ zustand, quelle: gelesen ? "gelesen" : "nicht gelesen", naechte, soll, nachgewiesen, offen: gelesen ? soll - nachgewiesen : null,
     doppelt, storniert, kapazitaet, personen, kosten, texte });
 }

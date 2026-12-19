@@ -66,7 +66,12 @@ describe("R41 · lundi commun, projet limité au mardi", () => {
   });
   it("absences non lues → « nicht gelesen », jamais un jour libre", () => {
     const r = teamZeitraum({ team, von: "2026-12-14", bis: "2026-12-15", antraege: null, abwesenheitAm: () => false, eingeplant: null, akteur: BUERO_AKT });
-    expect(r.zustand).toBe("nicht gelesen"); expect(r.fenster).toEqual([]); expect(r.stundenBereit).toBe(0);
+    expect(r.zustand).toBe("nicht gelesen"); expect(r.fenster).toEqual([]);
+    expect(r.stundenBereit).toBe(null); expect(r.personentage).toBe(null);   // jamais 0 quand la source n'est pas lue
+    expect(r.tage.every((t) => t.frei === null)).toBe(true);
+    expect(r.texte).toContain("Personentage frei: nicht gelesen.");
+    expect(r.texte).toContain("Std. bereit: nicht gelesen (16 Std. angefragt).");
+    expect(r.texte.some((t) => /(^|\D)0 (Personentage|von)/.test(t))).toBe(false);
     expect(r.tage.every((t) => t.konflikte.every((k) => k.was === "nicht gelesen"))).toBe(true);
     expect(r.texte).toContain("Wochenplan nicht gelesen — schon eingeplante Tage nicht geprüft.");
   });
@@ -99,6 +104,10 @@ describe("R42 · nuits par personne", () => {
     expect(r.zustand).toBe("nicht gelesen");
     expect(r.personen.flatMap((p) => p.zellen).every((z) => z.stand === "nicht gelesen")).toBe(true);
     expect(r.texte[0]).toBe("Unterkünfte nicht gelesen — 4 Personennächte nicht geprüft.");
+    expect([r.nachgewiesen, r.offen, r.doppelt]).toEqual([null, null, null]);   // jamais 0 ni « offen = soll » sans lecture
+    expect(r.personen.every((p) => p.nachgewiesen === null && p.offen === null && p.fehlt === null && p.nichtGelesen === 2)).toBe(true);
+    const mitPreis = naechteJePerson({ team, anreise: "2026-12-14", abreise: "2026-12-16", unterkuenfte: null, nachtPreis: 50, akteur: BUERO_AKT });
+    expect(mitPreis.kosten.offen).toBe(null);
   });
   it("Belegung sans lit nommé → nachgewiesen, lit « Bett nicht gelesen »", () => {
     const r = naechteJePerson({ team: [team[0]], naechte: ["2026-12-14"], akteur: BUERO_AKT, unterkuenfte: haus([{ id: "b", maId: "x", von: "2026-12-14", bis: "2026-12-14" }]) });
