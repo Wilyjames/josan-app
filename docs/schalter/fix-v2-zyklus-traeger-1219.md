@@ -19,6 +19,9 @@ Projekte (`anfrage`, `auftrag_geaendert`, `lv_knapp`, `baustellenende`).
 **Empfehlung: an** (avec `concept:v2_signal_zyklus_1219`, après `fix:v2_eskalation_katalog_1219`). Aucune valeur à régler.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Projekte : aucune marque déduite sous AN ; Geld : déjà exclu hier. Aucune paie lue.
+Rien n'est automatisé : `zyklus.js` ne décide rien et n'écrit rien (pur, `zyklus.js:14`) ; il calcule seulement à quel profil revient
+une marque d'**affichage** (« ausgeführt » / « Ergebnis geprüft »). Pour Projekte, la clé AN **retire** même cette marque déduite
+(`zyklus.js:41-42` `ZYKLUS_MANUELL`, `:76` `traegerAn && istManuell(d)` → `continue`) : le geste reste manuel.
 
 **BESOIN COMPTE 1** (zone `v2/anschluss/**`, déjà demandé par la fiche `concept-v2-signal-zyklus-1219.md`) : l'appelant passe
 `{ karte, signale: signaleBilden(dossiers, …) }` en quatrième argument de `markenAusSpuren`.
