@@ -471,6 +471,22 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-relecture-c2-ecrans-b-1219 | f0742cb453 | **LIVRER** — I138b, empilée sur a |
 | reprise/c2-int-relecture-c2-ecrans-c-1219 | 3828a7a653 | **LIVRER** — I138b, empilée sur b (rapport) |
 
+### A-decies. Verdicts COMPTE 2 — c2-* SANS-VERDICT de `PROD=0cfa530676 oublis.sh` — 2026-12-19 04:55Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-rouges-anciens-1219 | e97db33eff | **EN COURS** — I155 (inverse ①, praefixliste verts ; zugang-chromium en cours) |
+| reprise/c2-seul-prod-maecht-1219 | ce11361ca6 | **DOCS-BANC** — banc reproducteur ; BESOIN C1 URGENT = hotfix 37181e7807 |
+| reprise/c2-seul-recette-an-1219b | 72d1016072 | **LIVRER** — I149 (#228), recette-an 23/23 |
+| reprise/c2-seul-assistent-ma-1219 | f083af401d | **LIVRER** — I151c, fuite assistant MA corrigée sous fix:assistent_ma_abwesend_1219 → ALLUMER |
+| reprise/c2-besoins-rouges-tete-4-1219 | fb0bca13fe | **LIVRER (patchs C1)** — I150 : kern forme (a), montages, ergebnis, tafel |
+| reprise/c2-int-pilot-liste-1219-tete | 6ead50f9bf | **EN COURS** — I149 (rebase #217 + phases), remplace pilot-liste-f5 988456ad9d |
+| reprise/c2-seul-aus-octet-global-1219-essai | a72ac32d28 | **LIVRER** — I132 #205-bis, 10/10 sur l'essai, 21 écarts nommés, 0 écart c2 |
+| reprise/c2-int-solveur-reprise-1219-tete2 | f6c803fcf1 | **LIVRER** — P-14, remplace 587b637081 |
+| reprise/c2-seul-paie-porte-1219b | 2fcbeb26f3 | **LIVRER** — I149, remplace 842f15494e |
+| reprise/c2-seul-ma-optionen-1219b | 0c15e1e4ba | **LIVRER** — I149, remplace ac14b73ca9 |
+| reprise/c2-seul-warum-liste-karte-1219-tete | d0101de91a | **EN COURS** — I148 (liste-karte sans toucher à la feuille ZUGANG) |
+| reprise/c2-seul-epingles-1219 | 63cd7c2ead | **REMPLACÉE PAR** besoins/I150/03 (montages 10/10 sur la tête) — conflit, ne pas poser |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
