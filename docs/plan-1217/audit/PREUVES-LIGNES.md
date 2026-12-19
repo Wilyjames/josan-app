@@ -87,4 +87,15 @@ Méthode : le script relève chaque référence `fichier.ext:N`, `:N-M` et `, :N
 | AUDIT-13:54, AUDIT-18-20:102 | `zeit.test.js:201` | `:202` | « 13.5 / R55 » |
 | AUDIT-14-15:99 | `ausfuehrung/wirkung.js:56-67` | `:41-52` | `export function tauschStand` (NIVEAUX et aktionUndErgebnis partis dans `kern/vertrag.js`, 7d2cd7fc6b) |
 
+## Recalage sur l'essai @e47cec2c41 (A5 compte 3, K-PREUVES-LIGNES, 19.12 — après la fusion prod→essai de PLANSPIEL-3)
+
+Lignes vérifiées une à une sur l'essai réel avant écriture (l'ordre donnait 176/181/211/222 ; l'essai réel dit 177/182/212/223).
+
+| rapport:ligne | avant (tête n) | essai e47cec2c41 | motif contrôlé |
+|---|---|---|---|
+| AUDIT-13:11 | `zeit.test.js:167-213` | `:177-223` | `it("13.1` … `it("13.6` |
+| AUDIT-13:34 | `zeit.test.js:172` | `:182` | `it("13.2` |
+| AUDIT-13:54, AUDIT-18-20:102 | `zeit.test.js:202` | `:212` | « 13.5 / R55 » |
+| SICHT-MA:95 | `v2/anschluss/juges/index.js:87` | `v2/anschluss/juges/richter.js:87` | `norm(a.name) === n` (index.js = réexportation depuis RACCORD 33fa27ea16 / e6bbf65603) |
+
 Hors balayage, ajoutés : `COMPAT-IOS.md` et `COMPAT-IOS-ROH.md` (QUELLEN, 8c114b5dda, compte 1). Leurs renvois pointent dans `node_modules/`, hors du dépôt : c'est un faux positif nommé.
