@@ -1,7 +1,7 @@
 // 07.11.2026 · T2-k — le Takt de l'auto-relance (Entscheid A, 23pv) : un seul job,
 // */15, le bon nom, idempotent (unschedule avant schedule), la fonction de 203000.
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 

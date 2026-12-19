@@ -25,6 +25,7 @@
 //     → re-aller (les signaux se relisent)
 //   ⑪ (wortlaut-532 ⑪, règle 20261021225500) : après D1 et C, aucune fonction de public ne contient 40001
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -45,7 +46,7 @@ const STD = "20261126250000_tagesbericht_vorrat_standard_reell.sql";
 const STD_PFAD = path.join(process.cwd(), "supabase", "migrations", STD);
 const STD_INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261126250000_tagesbericht_vorrat_standard_reell_inverse.sql");
 const std210 = () => JSON.parse(/function public\.tagesbericht_vorrat_standard\(\)[\s\S]*?select '(\[[\s\S]*?\])'::jsonb/
-  .exec(fs.readFileSync(MIG_PFAD, "utf8").replace(/--[^\n]*/g, ""))[1]);
+  .exec(__anwenden(() => fs.readFileSync(MIG_PFAD, "utf8")).replace(/--[^\n]*/g, ""))[1]);
 // le module, dans l'ordre de pose, joué après les droits de table de Supabase (comme en prod) ; puis D1, puis C
 const DAVOR = ["20261124210000_tagesbericht_basis.sql", "20261124220000_tagesbericht_import.sql",
   "20261124230000_tagesbericht_erinnerung.sql", "20261125000000_tagesbericht_thema_garde.sql",
@@ -60,7 +61,7 @@ const OHNE_D1 = "D1 (20261125200000) doit être posée avant";
 const D1 = "20261125200000_tagesbericht_vertretung.sql";
 const D1_FIXTURE = path.join(process.cwd(), "supabase", "migrations", D1);
 const D1_MD5 = "9cb200f70358";
-const d1Spielen = () => db.exec(ohneSupabaseExtension(fs.readFileSync(D1_FIXTURE, "utf8")));
+const d1Spielen = () => db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(D1_FIXTURE, "utf8"))));
 
 const uid = (i) => `00000000-0000-4000-8000-0000112521${String(i).padStart(2, "0")}`;
 const K = Object.freeze({
@@ -450,12 +451,12 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     const vorher = await form();
     // ⓪ garde : sans la fonction d'origine, P0001 et rien posé (dans une transaction annulée)
     await db.exec("begin; alter function public.tagesbericht_vorrat_standard() rename to tagesbericht_vorrat_standard_banc;");
-    expect(await meldung(db.exec(ohneSupabaseExtension(fs.readFileSync(STD_PFAD, "utf8"))))).toContain("doit être posée avant 20261126250000");
+    expect(await meldung(db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(STD_PFAD, "utf8")))))).toContain("doit être posée avant 20261126250000");
     await db.exec("rollback;");
     expect(await lesen()).toEqual(std210());
     // ① posée, puis rejouée : la jumelle exacte du client, 38 lignes, aucune règle de paie
     for (let k = 0; k < 2; k++) {
-      await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_PFAD, "utf8")));
+      await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(STD_PFAD, "utf8"))));
       const std = await lesen();
       expect(std).toEqual(VORRAT_STANDARD.map((x) => ({ ...x })));
       expect(std).toHaveLength(38);
@@ -471,13 +472,13 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     // inverse : la constante de 210000, à l'octet ; rejouable ; on repose 250000 ensuite (ordre de pose)
     expect(koerperAus(STD_INVERSE, "tagesbericht_vorrat_standard")).toBe(koerperAus(MIG_PFAD, "tagesbericht_vorrat_standard"));
     for (let k = 0; k < 2; k++) {
-      await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_INVERSE, "utf8")));
+      await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(STD_INVERSE, "utf8"))));
       expect(await lesen()).toEqual(std210());
       expect(await form()).toEqual(vorher);
     }
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_PFAD, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(STD_PFAD, "utf8"))));
     expect(await lesen()).toHaveLength(38);
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(STD_INVERSE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(STD_INVERSE, "utf8"))));
   });
 
   it("⑦ droits : RPC (authenticated, SECURITY DEFINER, search_path '') ; internes service_role seul ; table directe 42501", async () => {
@@ -544,7 +545,7 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     const zeilen = await signale();
     const lesenVorher = await vorratLesen("bea");
     const d1 = await prosrc("tagesbericht_traeger_am(text,date)");
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     expect(await code(vorratLesen("bea"))).toBe("42883");
     expect(await meldung(stammSchreiben("gf", [sig("beleg_fehlt")]))).toContain("Signale kommen erst mit Stufe C");
@@ -552,7 +553,7 @@ describe("Tagesbericht · C1-a · Wochenvorrat", () => {
     expect(await signale(), "les lignes restent").toEqual(zeilen);
     expect(await prosrc("tagesbericht_traeger_am(text,date)"), "D1 n'est pas touchée").toBe(d1);
     expect(await code(rpc("bea", "select public.tagesbericht_lesen(null, '2026-11-01', '2026-11-25') r")), "la base marche").toBe("ok");
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));   // l'inverse se rejoue
     await spielen(db, MIG);
     expect(await vorratLesen("bea")).toEqual(lesenVorher);
     expect((await q(RECHTE)).map(schl).sort()).toEqual(rechteErwartet());

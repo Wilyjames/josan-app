@@ -3,7 +3,7 @@
 // présent en prod (waechter-uhr ou netz-vorschlaege). Un cron de rattrapage les ferait tourner DEUX fois.
 // Lecture seule des migrations et des sources ; aucune base, aucun réseau.
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 
 const RACINE = path.resolve(__dirname, "../../../..");

@@ -6,6 +6,7 @@
 //  un profil sans config.write ne passe pas ; ③ sous config.write rien ne change ; ④ les autres champs
 //  (datevPersonalnr dans `weitere`) s'écrivent ; ⑤ l'inverse remet le corps d'avant. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -35,7 +36,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe().filter((x) => x < "20261124150000")) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   for (const [id, d] of [[VERW, "verwaltung"], [MASTER, "master"]]) {
     await q("insert into auth.users (id, email) values ($1, $2)", [id, d + "@pin.test"]);
@@ -52,7 +53,7 @@ describe("20261124150000 · la PIN ne se change que sous config.write", () => {
     expect((await lesen("pin-a")).pin).toBeNull();
   });
   it("② après : la PIN reste ; une PIN envoyée par la Verwaltung ne passe pas", async () => {
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     await schreiben(VERW, FICHE("pin-b", { datevPersonalnr: "4712" }));
     expect((await lesen("pin-b")).pin).toBe("1234");
     await schreiben(VERW, FICHE("pin-b", { datevPersonalnr: "4712", pin: "9999" }));
@@ -66,9 +67,9 @@ describe("20261124150000 · la PIN ne se change que sous config.write", () => {
     expect((await lesen("pin-b")).weitere).toMatchObject({ datevPersonalnr: "4712" });
   });
   it("⑤ l'inverse remet le corps d'avant (la PIN de la fiche s'écrit telle quelle)", async () => {
-    await db.exec(fs.readFileSync(INV, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(INV, "utf8")));
     await schreiben(VERW, FICHE("pin-c", { datevPersonalnr: "1" }));
     expect((await lesen("pin-c")).pin).toBeNull();
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
   });
 });

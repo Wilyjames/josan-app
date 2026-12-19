@@ -6,6 +6,7 @@
 //  read_from["notation:note_korrigieren_server"] = "an". AUS : la prod
 //  d'aujourd'hui (lohn efface un point). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -66,7 +67,7 @@ async function messen() {
 beforeAll(async () => {
   db = await weltAufbauen();
   await db.query("insert into public.app_state (key, value) values ('state:notation', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify(BASIS)]);
-  await db.exec(fs.readFileSync(MIG, "utf8"));   // pose x2 (la 1re vient de la liste des migrations)
+  await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));   // pose x2 (la 1re vient de la liste des migrations)
   // le chemin par lignes allumé pour la notation (schreib_zeile.notation = ein), comme une prod qui l'aurait basculé
   await db.query(`insert into public.app_config (key, value) values ('read_from', '{"schreib_zeile.notation":"ein"}')
     on conflict (key) do update set value = public.app_config.value || excluded.value`);

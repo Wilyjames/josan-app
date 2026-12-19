@@ -6,6 +6,7 @@
 //  Les bancs propres de ces fonctions (sicherung, arbzg, tankbeleg, kv_zeilen, waisen…) tournent sous le réglage vide.
 //  ERFUNDENE DATEN.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { q7Welt } from "./_q7.js";
@@ -43,11 +44,11 @@ describe("Q7w — search_path vide pour le reste du 13.12", () => {
   });
   it("③ l'inverse rend « public, pg_temp » aux mêmes, corps et droits identiques ; puis la migration réappliquée", async () => {
     const vor = await stand();
-    await db.exec(fs.readFileSync(`supabase/rollback/${NEU.replace(".sql", "_inverse.sql")}`, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(`supabase/rollback/${NEU.replace(".sql", "_inverse.sql")}`, "utf8")));
     const zurueck = await stand();
     for (const x of zurueck) expect(x.cfg, x.sig).toBe("search_path=public, pg_temp");
     expect(zurueck.map(({ sig, k, a, n }) => ({ sig, k, a, n }))).toEqual(vor.map(({ sig, k, a, n }) => ({ sig, k, a, n })));
-    await db.exec(fs.readFileSync(`${MIG}/${NEU}`, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(`${MIG}/${NEU}`, "utf8")));
     expect((await stand()).map((x) => x.cfg)).toEqual(vor.map((x) => x.cfg));
   });
 });
