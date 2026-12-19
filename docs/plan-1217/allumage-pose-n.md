@@ -2118,6 +2118,8 @@ remplacée par les bancs AUS/AN (règle du § B pour C).
 
 ### 16.1 `fix:zeit_berlin_ma_1218` (client seulement)
 
+**fait 02:31Z prod** — allumée en staging puis en prod par COORD (smoke 8/8, logs propres) ; reportée dans `docs/v2-1216/registre/read_from.json` (branche `reprise/c-registre-read-from-1219`).
+
 **Prérequis** : — (aucune migration, aucune autre clé) ; dans la prod `cff1236f3d`.
 
 **Ce qui change** : la Durchführung (`istFaellig` → `istFaelligBerlin`) et « Heute » du Mitarbeiter (`uhr`, `kurzTag`, « Ab morgen », « Diese Woche ») comptent l'heure et le jour de **Berlin**, quel que soit le fuseau de l'appareil. Paie : rien lu. Fiche `docs/schalter/fix-zeit-berlin-ma-1218.md`.
@@ -2144,6 +2146,8 @@ update public.app_config set value = value - 'fix:zeit_berlin_ma_1218' where key
 
 ### 16.2 `fix:planungspanel_1218` (client seulement)
 
+**fait 02:31Z prod** — allumée en staging puis en prod par COORD (smoke 8/8, logs propres) ; reportée dans `docs/v2-1216/registre/read_from.json` (branche `reprise/c-registre-read-from-1219`).
+
 **Prérequis** : — (aucune migration) ; dans la prod `cff1236f3d`.
 
 **Ce qui change** : Planungsassistent : « Alle übernehmen » s'arrête au **premier refus** (mois clos, porte de la cellule) et le dit sous le bouton ; la porte du Zwilling est enregistrée une fois au montage (plus à chaque rendu) ; la phrase du Josan-Assistent est lue aussi quand le panneau est déjà monté. Fiche `docs/schalter/fix-planungspanel-1218.md`. Paie : rien.
@@ -2169,6 +2173,8 @@ update public.app_config set value = value - 'fix:planungspanel_1218' where key 
 ```
 
 ### 16.3 `netz:app_config_wache` (client seulement)
+
+**fait 02:31Z prod** — allumée en staging puis en prod par COORD (smoke 8/8, logs propres) ; reportée dans `docs/v2-1216/registre/read_from.json` (branche `reprise/c-registre-read-from-1219`).
 
 **Prérequis** : — (aucune migration) ; dans la prod `cff1236f3d`. La clé est lue dans la mémoire des clés de l'appareil (`v2:schalter_gemerkt`) : elle agit sur un appareil **après** sa prochaine lecture de la carte.
 
