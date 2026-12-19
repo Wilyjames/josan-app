@@ -205,3 +205,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T14:41Z	c3/montages-c2-durci-1219	77b2b62868	A7	3	CONTROLE-OK	-	-	base adef2cda20 (3 commits)
 2026-12-19T14:41Z	c3/mz01-hors-epingle-1219	a112185a77	A7	3	CONTROLE-OK	-	fix:v2_mz_rechte_ungelesen_1219	base adef2cda20 (6 commits)
 2026-12-19T14:43Z	c3/docs-bancs-oublis-1219	ad469bf587	A3	C3	CONTROLE-OK	-	-	base e47cec2c41 (10 commits)
+2026-12-19T14:51Z	c3/croisement-r48-mz01-1219	630eb37410	A9	C3	CONTROLE-OK	-	concept:v2_bestand_gemeinsam_1219,concept:v2_dossier_warum_1219,fix:v2_mz_rechte_ungelesen_1219	base b4a16872f1 (32 commits)
