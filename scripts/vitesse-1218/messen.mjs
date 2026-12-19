@@ -82,11 +82,12 @@ if (fs.existsSync(PROD)) {
   const neu = { ...((rf && rf.value) || {}), ...prodSchluessel };
   await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
 }
-for (const k of String(arg("an", "")).split(",").filter(Boolean)) prodSchluessel[k] = "an";   // VITESSE 3 : --an perf:start_schlank_1218
-if (arg("an", "")) { const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0]; await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...((rf && rf.value) || {}), ...prodSchluessel })]); }
+for (const k of String(arg("an", "")).split(",").filter(Boolean)) prodSchluessel[k] = "an"; for (const k of String(arg("aus", "")).split(",").filter(Boolean)) prodSchluessel[k] = "aus";   // START-RPC : --aus <clés>   // VITESSE 3 : --an perf:start_schlank_1218
+if (arg("an", "") || arg("aus", "")) { const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0]; await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...((rf && rf.value) || {}), ...prodSchluessel })]); }
 console.error(`[welt] clés de prod posées : ${Object.keys(prodSchluessel).length}`);
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const rest = new PgRest(db, nutzer);
+const RPC_LOG = [];   // START-RPC 1218
 const supa = http.createServer(async (req, res) => {
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,HEAD,OPTIONS", "access-control-expose-headers": "*" };
   if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
@@ -94,6 +95,7 @@ const supa = http.createServer(async (req, res) => {
   const body = teile.length ? Buffer.concat(teile).toString("utf8") : undefined;
   let a; try { a = await rest.behandeln({ method: req.method, url: SUPA + req.url, headers: req.headers, body }); }
   catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+  try { const u = new URL(SUPA + req.url); const name = u.pathname.replace(/^\/rest\/v1\//, ""); if (/^rpc\/|^(zwilling|autopilot|netz|vernetzung)/.test(name)) { let code = null; if (a.status >= 400) { try { code = JSON.parse(a.body || "{}").code || null; } catch { code = null; } } RPC_LOG.push({ ms: Date.now(), m: req.method, name, status: a.status, code, body: (body || "").slice(0, 8000) }); } } catch { /* journal du banc seulement */ }   // START-RPC : chaque RPC, statut + code PostgREST
   res.writeHead(a.status, { "content-type": "application/json", ...cors, ...(a.headers || {}) });
   res.end(a.body || "");
 });
@@ -172,7 +174,7 @@ await page.fill("input[type=password]", PASSWORT);
 const sZeit0 = await seitenZeit();
 if (arg("abdeckung")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.startPreciseCoverage", { callCount: false, detailed: false }); }
 if (arg("profil")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 1000 }); await cdp.send("Profiler.start"); }
-const t0 = T();
+const t0 = T(); const t0Wand = Date.now();   // START-RPC
 await page.evaluate(() => document.querySelector("form button[type=submit]").click());
 let menue = null;
 const bisMenue = T() + 240000;
@@ -181,7 +183,7 @@ while (T() < bisMenue) {
   if (s && !s.boot && s.nav && !(await page.locator("input[type=password]").count())) { menue = T(); break; }
   await new Promise((r) => setTimeout(r, 50));
 }
-const tRuhe = await ruhe(3000);
+const tRuhe = flag("frueh") ? T() : await ruhe(3000);   // VITESSE 4 : --frueh = les écrans s'ouvrent dès le menu (pendant la vague de démarrage) const tRuheWand = Date.now();   // START-RPC
 // --profil <fichier> : profil CPU de la connexion au calme, temps PROPRE par fichier source (sourcemaps du build --sourcemap)
 if (arg("profil")) {
   const { profile } = await cdp.send("Profiler.stop");
@@ -211,6 +213,7 @@ aus.start = { menue_ms: menue ? Math.round(menue - t0) : null, ruhe_ms: Math.rou
   js_kb_bis_menue: kb(bis.filter(istJs)), js_n_bis_menue: bis.filter(istJs).length, req_n_bis_menue: bis.length,
   js_kb_bis_ruhe: kb(fenster(t0, tRuhe).filter(istJs)), req_n_bis_ruhe: fenster(t0, tRuhe).length,
   lange: await lange(sZeit0) };
+aus.start.rpc = RPC_LOG.filter((x) => x.ms >= t0Wand && x.ms <= tRuheWand).map((x) => ({ ...x, ms: x.ms - t0Wand }));   // START-RPC : les RPC du démarrage (connexion → calme), statut et code
 { // fin de la vague de démarrage : le dernier départ de requête avant le premier trou de 5 s (après le menu) — ne dépend
   // pas d'une requête lente restée ouverte (une relecture périodique de 30 s, sous Fast 3G, ne se termine pas toujours)
   const starts = [...netz.values()].map((x) => x.s).filter((x) => x >= (menue ?? t0)).sort((a, b) => a - b);
@@ -255,26 +258,36 @@ if (arg("abdeckung")) {
 // ---------- ③ écrans ----------
 const NAV = "nav button, nav a, .side-nav button, .side-nav a, [role=tab], .ma-nav button";
 const punkte = () => page.evaluate((sel) => [...document.querySelectorAll(sel)].map((x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0]).filter(Boolean), NAV);
-if (flag("erkunden")) { console.log(JSON.stringify((await punkte()).filter((t) => t.length > 2))); }
+if (flag("erkunden")) { console.log(JSON.stringify((await punkte()).filter((t) => t.length > 2))); console.log("VIEWS " + JSON.stringify(await page.evaluate(() => [...new Set([...document.querySelectorAll("[data-view]")].map((x) => x.dataset.view))]))); }
 aus.schirme = [];
 for (const name of String(arg("schirme", "")).split("|").filter(Boolean)) {
-  const [label, ...weiter] = name.split(">");
+  // VITESSE 4 : chaque étape « clic@<css> » ; avec <css>, l'étape est prête quand <css> est visible (temps depuis SON clic),
+  // sans attendre le calme du réseau (jamais atteint sous Fast 3G). bereit_ms = la dernière étape ; schritte = toutes.
+  const stufen = name.split(">").map((x) => { const i = x.lastIndexOf("@"); return i > 0 ? { t: x.slice(0, i), sel: x.slice(i + 1) } : { t: x, sel: null }; });
+  const bereitSel = stufen[stufen.length - 1].sel; const label = stufen[0].t; const weiter = stufen.slice(1);
   const sZ = await seitenZeit(); const tk = T();
   const klick = async (t) => page.evaluate(({ sel, t }) => { const pm = /^(view|anker|geste):(.+)$/.exec(t.trim());   // view:<id> = [data-view], anker:<x> = [data-anker], geste:<x> = [data-geste]
     if (pm) { const el = document.querySelector(`[data-${pm[1]}="${pm[2]}"]`); if (el) { (el.querySelector("button, summary") && pm[1] === "anker" ? el.querySelector("button, summary") : el).click(); return true; } return false; }
     const z = t.trim().toLowerCase(); const norm = (x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0].replace(/[›»]/g, "").trim().toLowerCase();
     const el = [...document.querySelectorAll(sel)].find((x) => norm(x) === z) || [...document.querySelectorAll("button, a, [role=tab]")].find((x) => norm(x) === z);
     if (el) { el.click(); return true; } return false; }, { sel: NAV, t });
-  let ok = await klick(label);
-  for (const w of weiter) { await page.waitForTimeout(300); await ruhe(1500, 60000); ok = ok && await klick(w); }
-  let te = await ruhe(2000, 90000);
+  const warte = async (sel, t0s) => { try { await page.locator(sel).first().waitFor({ state: "visible", timeout: Number(arg("warte-max", "60000")) }); return Math.round(T() - t0s); } catch { return null; } };
+  const schritte = []; let bereitMs = null;
+  let tS = T(); let ok = await klick(label);
+  if (stufen[0].sel) { bereitMs = await warte(stufen[0].sel, tS); schritte.push({ t: label, ms: bereitMs }); }
+  for (const w of weiter) {
+    if (!stufen[stufen.indexOf(w) - 1].sel) { await page.waitForTimeout(300); await ruhe(1500, 60000); }
+    if (w.t !== "-") { tS = T(); ok = ok && await klick(w.t); }   // « -@<css> » : pas de clic, on attend <css> depuis l'étape précédente
+    if (w.sel) { bereitMs = await warte(w.sel, tS); schritte.push({ t: w.t, ms: bereitMs }); }
+  }
+  let te = flag("frueh") ? T() : await ruhe(2000, 90000);   // VITESSE 4 : --frueh, pas d'attente du calme après l'écran
   // rendu : jusqu'à 1 s sans mutation du DOM (horloge de la page), au plus 60 s
-  for (let i = 0; i < 600; i++) { const m = await page.evaluate(() => [window.__mut, performance.now()]); if (m[1] - m[0] > 1000) break; await new Promise((r) => setTimeout(r, 100)); }
+  if (!flag("frueh")) for (let i = 0; i < 600; i++) { const m = await page.evaluate(() => [window.__mut, performance.now()]); if (m[1] - m[0] > 1000) break; await new Promise((r) => setTimeout(r, 100)); }
   const mutMs = Math.round((await page.evaluate(() => window.__mut)) - sZ);
   const l = fenster(tk, te);
   const h = await page.evaluate(() => ((document.querySelector("main h1, main h2, h1, h2") || {}).innerText || "").slice(0, 60)).catch(() => "");
   const nn = {}; for (const x of l) if (x.url.startsWith(SUPA)) { const u = new URL(x.url); const k = (u.pathname.replace(/^\/(rest|auth|storage|functions)\/v1\//, "") + (/key=eq\.([^&]+)/.exec(u.search) ? "[" + decodeURIComponent(/key=eq\.([^&]+)/.exec(u.search)[1]) + "]" : "")).slice(0, 80); nn[k] = (nn[k] || 0) + 1; }
-  aus.schirme.push({ supabase_top: Object.entries(nn).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, c]) => c + "× " + k), schirm: name, gefunden: ok, ms: Math.max(Math.round(te - tk), mutMs), netz_ms: Math.max(0, Math.round(te - tk)), js_kb: kb(l.filter(istJs)), js_n: l.filter(istJs).length, req_n: l.length, lange: await lange(sZ), titel: h });
+  aus.schirme.push({ bereit_ms: bereitMs, bereit_sel: bereitSel, schritte, supabase_top: Object.entries(nn).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, c]) => c + "× " + k), schirm: name, gefunden: ok, ms: Math.max(Math.round(te - tk), mutMs), netz_ms: Math.max(0, Math.round(te - tk)), js_kb: kb(l.filter(istJs)), js_n: l.filter(istJs).length, req_n: l.length, lange: await lange(sZ), titel: h });
   if (!ok) aus.schirme[aus.schirme.length - 1].menu = await punkte();
   if (flag("erkunden")) console.log(name, JSON.stringify(await page.evaluate(() => ({ anker: [...new Set([...document.querySelectorAll("main [data-anker]")].map((x) => x.dataset.anker))].filter((a) => !/^(menue|nav\.|schale|mobbar)/.test(a)).slice(0, 60), geste: [...new Set([...document.querySelectorAll("main [data-geste]")].map((x) => x.dataset.geste))].slice(0, 40) }))));
 }
