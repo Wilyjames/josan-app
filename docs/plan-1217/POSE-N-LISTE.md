@@ -156,8 +156,8 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 142 | c2-seul-defauts-1219 (I106 n°3) | 3d3b1fbb41 | COMPTE 2 | 2 commits sur f07082ce10 |
 | 143 | c2-seul-r33-1219 (I115, banc seul) | 2492304cde | COMPTE 2 | banc |
 | 144 | c2-seul-a54-appelants-1219 (A54 final, remplace dc1bca2297/aae4a12beb) | ddd6faafd4 | COMPTE 2 | 4 commits + merge 436faa2846 |
-| 145 | c2-seul-audit-10-4-1219 (I112) | bbe613d570 | COMPTE 2 | 1 commit sur 88ae62f970 |
-| 146 | c2-seul-reinheit-paie-1219 (I117 ① : Gegenprobe kern.test ne LIT plus 72 fichiers de paie → 0) | 7ff8148471 | COMPTE 2 | PRIORITAIRE (garde paie) ; + maLohnSicht.js ajouté à PAIE (décision COORD 02:47) |
+| 145 | c2-seul-audit-10-4-1219 (I112) | bbe613d570 → **REMPLACÉE par 4cf7d4cb31** (compte 2 02:45 : NE PAS POSER bbe6, déjà posée vague 17 → B la REVERT puis pose 4cf7d4cb31) | COMPTE 2 | |
+| 146 | c2-seul-reinheit-paie-1219 (I117 ① : Gegenprobe kern.test ne LIT plus 72 fichiers de paie → 0) | 7ff8148471 + **ff3983e6c1** (maLohnSicht, sur 5b7489ad20) | COMPTE 2 | PRIORITAIRE (garde paie) ; + maLohnSicht.js ajouté à PAIE (décision COORD 02:47) |
 | 147 | c2-seul-zyklus-traeger-1219 (I99 ① fix:v2_zyklus_traeger_1219 AUS ; Projekte rien d'automatisé) | 668b3b989c | COMPTE 2 | 2 commits sur 436faa2846 |
 | 148 | c2-seul-nutzen-bilanz-1219 (I99 ② V2Nutzen « Veränderungen im Zeitraum », lecture seule, sans montant) | cf08a6bb0d | COMPTE 2 | 1 commit sur 436faa2846 |
 | 149 | PATCHS compte 2 à appliquer par P : besoins/lookbehind-gen/01 (PRIORITAIRE, régression nameSaeubern du n°78) puis régénérer fiche.gen.json par script ; besoins/choix-tor/01 (option 1 : anfrageTor seule entrée, liste FERMÉE) ; besoins/audit-final-reste/01 (après #147) et 02 | — | P | branches c2-patch-* à venir |
@@ -172,5 +172,11 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | RÉSERVÉ 158 | planspiel-korrektur-1216 A5 10b1daca95 (PRÊT ~03:40) | — | PLANSPIEL | |
 | 159 | raccord-zeit-doublon-1219 (zeit.test doublon useC2Quellen l.324 retiré ; revue #145 OK) | 357d51b842 | RACCORD | zeit 33/33, audit-10-4 26/26 |
 | RÉSERVÉ 160 | v2-visuel-1219 (CSS des 23 clés V2 : vergleich_tranche 390, ecran_vergleich 1280, selbst_faelle 390 ; V2E_ECHT_CSS) — hotfix prod puis allumage prod des 23 | WIP 65c72b49e9 | V2 | passe S23 en cours |
+| 161 | c2-seul-a06-6-1219 (A06-6 dans V2Tafel, = a54 + 1 commit) | 502ebd7a4f | COMPTE 2 | |
+| 162 | c2-seul-zeitband-1219 (audit 13.1 Bezugszeit) | 940368998b | COMPTE 2 | sur d48aa44d08 |
+| 163 | c2-seul-rang-1219 (6 cherry-pick : inverse-reel, abwaegung-rang, banc rang-schalter…) | 7b4ab60d2a | COMPTE 2 | sur 1127c6eda2 |
+| 164 | c2-seul-signal-eintraege-1219 (banc speicher-r6/audit) | 983c63cddf | COMPTE 2 | banc |
+| 165 | c2-seul-fiches-reste-1219 (3 fiches COMPTE2-1219 corrigées) | 43dace724e | COMPTE 2 | docs, sur 5b7489ad20 |
+| 166 | PATCHS compte 2 (2e lot) : besoins/rouges-tete/01 (P) ; besoins/defauts-c1/01-paie-code-casse (QUELLEN, examen : ne JAMAIS affaiblir la garde paie) ; besoins/saut-m-n 01-02 (COORD, SQL) | — | P / QUELLEN / COORD | |
 | À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
