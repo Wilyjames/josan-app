@@ -25,7 +25,7 @@ import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { IC } from "../../ma-design/icons.jsx";
 import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
-import { nurMeine } from "../../../lib/maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
+import { nurMeine, maNurIdAn, nurMitId } from "../../../lib/maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
@@ -128,12 +128,16 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const fahrt = !schicht ? null : fgListe === undefined ? undefined
     : fgS ? { binFahrer: !!fgS.binFahrer, abgesagt: !!fgS.abgesagt, fahrer: (fgS.fg && fgS.fg.fahrer && fgS.fg.fahrer.name) || "" } : null;
   const fpGelesen = !!(fp && fp.geladen && !fp.lesefehler);
-  const fz = fpGelesen ? (meinFahrzeug(fp, meId ? { id: meId, name } : name) || {}).fahrzeug || null : undefined;
+  // I157 (retour I156) : AN — le véhicule et l'Unterkunft par le maId seul (procès-verbaux et belegungen sans maId écartés, aucun repli au nom).
+  const nurId = maNurIdAn();
+  const fz = fpGelesen ? (nurId ? (meId ? meinFahrzeug({ ...fp, protokolle: ((fp && fp.protokolle) || []).filter((p) => p && nurMitId(p.maId, meId)) }, { id: meId, name }) : null) || {} : meinFahrzeug(fp, meId ? { id: meId, name } : name) || {}).fahrzeug || null : undefined;
   const fahrzeug = fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null;
   const fsRoh = fpGelesen && fp.fuehrerscheine ? fp.fuehrerscheine[meId] : null;
   const fuehrerschein = fpGelesen ? fuehrerscheinStatus(fsRoh, schicht ? new Date(`${datum}T12:00:00`) : zeit) : undefined;
   const ukGelesen = ukQ.isSuccess && Array.isArray(ukQ.data);
-  const uh = ukGelesen ? (maUnterkunftAm(ukQ.data, meId || name, datum) || maUnterkunftAm(ukQ.data, name, datum)) : undefined;
+  const uh = !ukGelesen ? undefined : nurId
+    ? maUnterkunftAm(ukQ.data.map((u) => ({ ...u, belegungen: ((u && u.belegungen) || []).filter((b) => b && nurMitId(b.maId, meId)) })), meId, datum)
+    : (maUnterkunftAm(ukQ.data, meId || name, datum) || maUnterkunftAm(ukQ.data, name, datum));
   const unterkunft = uh === undefined ? undefined : uh ? { name: (uh.unterkunft && uh.unterkunft.name) || "", bis: uh.belegung && uh.belegung.bis } : null;
   // Le matériel : la Mappe du jour s'il s'agit de la Schicht d'aujourd'hui (attendu à recevoir), sinon la carte du Plan.
   const ms = e && q && q.mappe ? mappeSchichtVon(q.mappe, e) : null;

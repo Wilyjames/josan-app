@@ -25,6 +25,9 @@ aucune migration : rien ne reste en base.
   « nächste Schicht ») : idem.
 - bande Zwilling MA (raccord7, AN en prod) et « Mein Zwilling » MA : `src/modules/zwillingMa/quellen.js` (`ichVon`, vue MA) —
   Schichten bestätigt, Zeiten ohne Ist, Anträge, Material-Verluste : le maId seul (plus le repli au nom d'`istPerson`, kette.js).
+  Le tiroir aussi : les listes « zu bestätigen / geändert / abgelehnt » de useBestaetigung passent par le même filtre.
+- Dein Stand (retour I156) : la Fahrgemeinschaft (`maHeute/logic.js` `fgDerSchicht`), l'Unterkunft et le véhicule par le maId
+  seul (belegungen et procès-verbaux sans maId écartés, aucun repli au nom).
 - Zones interdites, en patch (`docs/plan-1217/compte2/besoins/I157/`, LISEZ-MOI) : `einsatzsteuerung/meineSchicht.js`
   (`istMeineSchicht`) et `bestaetigung/logic.js` (`alleSchichtenVon`, la confirmation « Ganze Woche »).
 

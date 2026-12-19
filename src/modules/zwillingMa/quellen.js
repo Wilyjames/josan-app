@@ -108,6 +108,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
   const buero = sicht === "buero";
   // I157 (fix:ma_nur_id_1219, AUS = istPerson tel quel) : vue MA, AN — une case / un Antrag sans maId n'est jamais à moi (plus de repli au nom).
   const ich = ichVon({ buero, maId, name });
+  const nurIch = (l) => (!buero && maNurIdAn() ? l.filter((e) => e && ich(e.maId, e.name)) : l);
   const weeks = daten && Array.isArray(daten.weeks) ? daten.weeks : null;
   const woche = useMemo(() => wocheVon(weeks, heute), [weeks, heute]);
 
@@ -165,7 +166,8 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       const zuE = (e) => ({ id: e.id, datum: isoDay(dayDate(woche.monday, e.tag)), baustelle: e.baustelle });
       const eigene = weekEinsaetze(woche).filter((e) => ich(e.maId, e.name));
       q.schichten = { ok: true, daten: {
-        faellige: (best.faellige || []).map(zuE), geaenderte: (best.geaenderte || []).map(zuE), abgelehnte: (best.abgelehnte || []).map(zuE),
+        // I157 (retour I156) : AN, vue MA — les listes de useBestaetigung (au nom) passent aussi par `ich` ; AUS : telles quelles.
+        faellige: nurIch(best.faellige || []).map(zuE), geaenderte: nurIch(best.geaenderte || []).map(zuE), abgelehnte: nurIch(best.abgelehnte || []).map(zuE),
         bestaetigt: eigene.filter((e) => (best.statusVon(e) || {}).st === "bestaetigt").length } };
     }
     // ---- Anträge (anciens : Urlaub, Krank, Gespräch, Nachmeldung… ; sonstige : Tausch, Vorschuss)
