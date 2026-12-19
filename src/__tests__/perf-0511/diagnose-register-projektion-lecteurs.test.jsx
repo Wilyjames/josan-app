@@ -286,6 +286,7 @@ import process from "node:process";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
 import * as BT from "@babel/types";
+import { istPaieName } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 import {
   registerProjektionPlugin,
   GATE_WURZEL_WEG, GATE_TOR_WEG, ZELLE_WEG, ABDECKUNG_WURZEL_WEG, ZEILE_WEG, FOLGE_ZELLE_WEG, QUELLE_WEG,
@@ -1780,6 +1781,7 @@ function srcQuellen() {
     besucht.add(wirklich);
     for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
       const rel = `${dir}/${e.name}`;
+      if (istPaieName(rel)) continue;   // C3 K-BANCS-ATTRAPE 19.12 : paie (« lohn » n’importe où) écartée par le NOM, ni parcourue ni lue
       const st = e.isSymbolicLink() ? statSync(join(ROOT, rel)) : e;
       if (st.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(rel); continue; }
       if (st.isFile() && CODE.test(e.name)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");
@@ -1904,6 +1906,7 @@ function recensement(quellen, zusatz = {}) {
       const ziel = aufloesen(rel, s, extra);
       if (!ziel) { c.unaufgeloest.push(`${rel} : ${s}`); continue; }
       if (ZIELE[ziel]) t.add(ZIELE[ziel]);
+      if (istPaieName(ziel)) continue;   // C3 K-BANCS-ATTRAPE 19.12 : un module de PAIE (par son NOM) n’est ni lu ni suivi — son sous-graphe : NON PROUVÉ
       if (CODE.test(ziel) && !alle.has(ziel) && !ziel.split("/").includes("node_modules")) { alle.set(ziel, zusatz[ziel] ?? lies(ziel)); c.ausserhalb.push(ziel); offen.push(ziel); }
     }
     if (t.size) c.bezug[rel] = [...t].sort();

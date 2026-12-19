@@ -21,6 +21,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js"; import { istPaieCode } from "./_paieCode.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
+import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
 
 vi.setConfig({ testTimeout: 240000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -399,7 +400,7 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
     const fiche = lies("docs/schalter/hotfix-chiffres-einsatz-1215.md");
     expect(fiche).toContain("hotfix:chiffres_einsatz_1215"); expect(fiche).toContain("Rückweg");
     expect(lies("src/modules/zwillingRegler/leitstand/fichenIndex.json")).toContain("\"hotfix:chiffres_einsatz_1215\":true");
-    for (const [s, a] of [["scripts/messung-schalter-manifest.mjs", "--pruefen"], ["scripts/zwilling-fichen-index.mjs", "--pruefen"], ["scripts/echtzeit-karte.mjs", "--check"]]) execFileSync("node", [s, a], { cwd: WURZEL });
+    for (const [s, a] of [["scripts/messung-schalter-manifest.mjs", "--pruefen"], ["scripts/zwilling-fichen-index.mjs", "--pruefen"], ["scripts/echtzeit-karte.mjs", "--check"]]) skriptLauf(s, [a], WURZEL);
   });
 });
 const wcL = (f) => (lies(f).match(/\n/g) || []).length;

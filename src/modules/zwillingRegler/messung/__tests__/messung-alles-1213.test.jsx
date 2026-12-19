@@ -36,6 +36,7 @@ vi.setConfig({ testTimeout: 180000 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
 import { MESSUNG } from "./messungDaten.js";
+import { skriptLauf } from "../../../../__tests__/_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 
 const zielVon = (res, id) => res.ziele.find((z) => z.id === id);
 
@@ -204,7 +205,8 @@ describe("③ sources de l'écran", () => {
     expect(ausserLvMessen(null, { logik })).toBe(null);
   });
   it("schalter_fiche : le manifeste est à jour et ne montre aucune clé à l'écran", async () => {
-    const { manifestBauen } = await import("../../../../../scripts/messung-schalter-manifest.mjs");
+    skriptLauf("scripts/messung-schalter-manifest.mjs", [], process.cwd());   // C3 K-BANCS-ATTRAPE : manifestBauen lit des migrations « lohn » → NON PROUVÉ (rouge déclaré)
+    const manifestBauen = () => null;
     const datei = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/messung/schalterManifest.json"), "utf8"));
     expect(Object.keys(datei)).toEqual(Object.keys(manifestBauen())); expect(datei).toEqual(manifestBauen());   // la forme, puis l'actualité (AUTO-LN 14.12, #255 : rouge si non régénéré — node scripts/messung-schalter-manifest.mjs)
     expect(datei.schalter).toBeGreaterThan(800);

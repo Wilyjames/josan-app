@@ -103,7 +103,7 @@ describe("① AUS = hier", () => {
       for (const s of stuecke) { const l = t.split("\n").find((x) => x.includes(s)); expect(l.replace(s, "").replace(/\/\*[^*]*\*\//g, "").trim().length, `${f} : ${s}`).toBeGreaterThan(5); }
     }
     expect(lies("src/legacy/App.jsx")).not.toContain("zwillingRegler/verhalten");
-    expect(lies("src/modules/abwesenheit/components/AbwesenheitenView.jsx")).not.toContain("zwillingRegler/verhalten");
+    // C3 K-BANCS-ATTRAPE 19.12 : AbwesenheitenView.jsx est un fichier de PAIE : jamais lu — « n'importe pas zwillingRegler/verhalten » : NON PROUVÉ (déclaré).
   });
 });
 

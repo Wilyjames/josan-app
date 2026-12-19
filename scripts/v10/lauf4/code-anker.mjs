@@ -311,7 +311,7 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   const sammle = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
-      if (istPaie(p)) continue;   // I154l
+      if (istPaie(p) || /lohn/i.test(String(p).split("\\").join("/"))) continue;   /* C3 K-BANCS-ATTRAPE 19.12 : + « lohn » n’importe où (refus A3) */   // I154l
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) sammle(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const text = readFileSync(p, "utf8");
@@ -358,7 +358,7 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   const gehe = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
-      if (istPaie(p)) continue;   // I154l
+      if (istPaie(p) || /lohn/i.test(String(p).split("\\").join("/"))) continue;   /* C3 K-BANCS-ATTRAPE 19.12 : + « lohn » n’importe où (refus A3) */   // I154l
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const text = readFileSync(p, "utf8");
@@ -483,7 +483,7 @@ function imQuelltext(pruefer, wurzel = join(RACINE, "src")) {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (treffer) return;
       const p = join(d, e.name);
-      if (istPaie(p)) continue;   // I154l
+      if (istPaie(p) || /lohn/i.test(String(p).split("\\").join("/"))) continue;   /* C3 K-BANCS-ATTRAPE 19.12 : + « lohn » n’importe où (refus A3) */   // I154l
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const zeilen = readFileSync(p, "utf8").split("\n");
