@@ -123,3 +123,4 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - C2-MONTAGES : montages-c2-1219 ④ compte toutes les lignes changées depuis BASIS 9f927aafe1, y compris celles d'autres lots (V2LageKopf 6>4, 6e = wiederDa de V2-MZ 48b34b50f5). Même correction.
 - C2-PILOT : pilot-173-174 2/17 — (a) « chaque fiche concept-v2-* = une clé du plan » (49 contre 100) : tenir v2/pilot/plan.js ou restreindre le banc ; (b) le signal d'arrêt EST maintenant dans le plan (a9f1dcb00c, v2_pilot_anhalten) → le banc doit passer à « il y est ».
 Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
+- 01:23 · zeit.test.js rouge sur pose n essai : src/hooks/useC2Quellen.js importe kanal/* (2 imports) → à vous. Et : QUELLEN (n°83 fd2eaef39e) complète 1 ligne de VOTRE garde zeit-audit13 « aucun importeur » (schlussFolge.js nommé, derrière clé AUS) — pour info, ne la retirez pas.

@@ -91,3 +91,5 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 27b | rouges-403 suite (diag-1119 : import JSON fix403 retiré) | b19a244ce1 | ROUGES | par-dessus 17df74ae46 déjà fusionné ; 35 bancs chromium en cours |
 | 80 | b-audit-a14-a21 (projets plafonnés à 2, clé concept:v2_projekte_deckel_1219 ; A21 documenté) | b6ba18d476 | B | |
 | 81 | b-a36-rueckgaengig (fiche vernetzung_rueckgaengig : Empfehlung an) | a7f4755872 | B | |
+| 82 | quellen-a39 (droit aux noms Planspiel = hatRecht ansicht.plan, clé fix:planspiel_namen_recht_1219) | 663250e52f | QUELLEN | |
+| 83 | quellen-a16-a20 (conclusions périmées invalidées ; détecteur de contradictions, clés fix:schluss_veraltet_1219 / fix:quellen_widerspruch_1219) | fd2eaef39e | QUELLEN | touche la garde zeit-audit13 du compte 2 (1 ligne) |
