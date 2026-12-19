@@ -1,0 +1,70 @@
+diff --git a/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx b/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+index a4061b6cc1b304258c89ed6f4def62b5e036d47c..bf3b22e83110a28342432e091525f7cd12f4af9c 100644
+--- a/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
++++ b/src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx
+@@ -11,6 +11,15 @@ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+ import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
+ import { mitPlanspiel } from "../../PlanspielTor.jsx";
+ import { INNEN_SCHALTER } from "../../innen.js";
++// I157e (A61) : la porte kern/appTor.js remplie comme dans l'app — « import * as » des trois modules qui s'y déposent, puis
++// dépôt explicite (alerte I149) ; le banc lit window.__porteA61() (faul, hatRecht, meineProfile : des fonctions).
++import { createElement as __torH } from "react";
++import * as __faulModul from "../../../../../components/FaulerBildschirm.jsx";
++import * as __rechteModul from "../../../../../lib/rechte.js";
++import * as __sichtModul from "../../../../../lib/fixProfileSicht1216.js";
++import { appTorSetzen as __torSetzen, appTorTeil as __torTeil } from "../../../../v2/kern/appTor.js";
++__torSetzen({ faul: __faulModul.faul, h: __torH, hatRecht: __rechteModul.hatRecht, meineProfile: __sichtModul.meineProfile });
++window.__porteA61 = () => ["faul", "hatRecht", "meineProfile"].map((k) => typeof __torTeil(k));
+ 
+ const q = new URLSearchParams(location.search);
+ // ?innen=1 (INTÉRIEURS 1218) : la clé du moteur (planspiel:innen_ansicht_1218) et les 18 clés de domaine AN ; le carnet des
+diff --git a/src/modules/planspiel1215/host/__tests__/planspiel-1215-sicherheit.test.js b/src/modules/planspiel1215/host/__tests__/planspiel-1215-sicherheit.test.js
+index e2984226f0920fbdadcdf7c76865f40178747bb1..850cb754f38549e68ed0c0bbea2aa59a108fb299 100644
+--- a/src/modules/planspiel1215/host/__tests__/planspiel-1215-sicherheit.test.js
++++ b/src/modules/planspiel1215/host/__tests__/planspiel-1215-sicherheit.test.js
+@@ -36,6 +36,7 @@ async function alleTexte(p, zusatz = "") {
+   await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
+   await page.goto(`${basis}${SEITE}?p=${p}&an=1${zusatz}`, { timeout: 120000 });
+   await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
++  const porte = await page.evaluate(() => (window.__porteA61 ? window.__porteA61() : null));   // I157e (A61)
+   await page.click('[data-geste="planspiel-reiter-planspiel"]');
+   await page.waitForFunction(() => window.PL_BEREIT === true && window.PL_APP && window.PL_APP.lesen, null, { timeout: 90000 });
+   await page.waitForTimeout(800);
+@@ -59,13 +60,15 @@ async function alleTexte(p, zusatz = "") {
+     return T;
+   }, !!zusatz);
+   await page.close();
+-  return { texte, fehler };
++  return { texte, fehler, porte };
+ }
+ 
+ describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App", () => {
+   for (const p of ["chefin", "einsatzleiter", "lohn", "master", "projektmanager", "kraftstoff", "teamleiter"]) {
+     it(`${p} : aucun motif interdit, aucune erreur`, async () => {
+-      const { texte, fehler } = await alleTexte(p);
++      const { texte, fehler, porte } = await alleTexte(p);
++      expect(porte, "I157e · porte A61 : faul est une fonction (et hatRecht, meineProfile)").toEqual(["function", "function", "function"]);
++      expect(texte[0][1].trim().length, "I157e · écran monté, non vide").toBeGreaterThan(0);
+       expect(texte.length).toBeGreaterThan(400);   // le parcours a bien couvert toute la ville
+       const treffer = [];
+       for (const v of [...VERBOTEN, ...IMMER]) {
+@@ -80,7 +83,9 @@ describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App
+   }
+   // PUPITRE 1217 (clé planspiel:pupitre_1217 AN) : la ville sans les anciens Modelle v1 (app.ohneAlt) — même parcours entier
+   it("chefin · pupitre AN : aucun motif interdit, aucune erreur (console comprise), aucun ancien Ablauf dans la ville", async () => {
+-    const { texte, fehler } = await alleTexte("chefin", "&pult=1");
++    const { texte, fehler, porte } = await alleTexte("chefin", "&pult=1");
++    expect(porte, "I157e · porte A61 : faul est une fonction (et hatRecht, meineProfile)").toEqual(["function", "function", "function"]);
++    expect(texte[0][1].trim().length, "I157e · écran monté, non vide").toBeGreaterThan(0);
+     expect(texte.length).toBeGreaterThan(400);
+     const treffer = [];
+     for (const v of [...VERBOTEN, ...IMMER]) {
+@@ -100,6 +105,8 @@ describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App
+     await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
+     await page.goto(`${basis}${SEITE}?p=mitarbeiter&an=1`, { timeout: 120000 });
+     await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
++    expect(await page.evaluate(() => (window.__porteA61 ? window.__porteA61() : null)), "I157e · porte A61").toEqual(["function", "function", "function"]);
++    expect((await page.locator('[data-anker="mein-zwilling"]').innerText()).trim().length, "I157e · écran monté, non vide").toBeGreaterThan(0);
+     expect(await page.locator('[data-geste="planspiel-reiter-planspiel"]').count()).toBe(0);
+     expect(await page.evaluate(() => !!document.querySelector(".ps1215") || !!window.PL_APP)).toBe(false);
+     await page.close();
