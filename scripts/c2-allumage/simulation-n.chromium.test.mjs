@@ -15,6 +15,10 @@ import { ORDRE_JSON, SZENEN, verbotenFinden, PAIE_NOM, JAMAIS } from "./simulati
 
 const O = JSON.parse(fs.readFileSync(ORDRE_JSON, "utf8"));
 const BREITEN = [390, 1280];
+// C3 (A1, ordre COORD3 12:54Z) — liste FERMÉE des écrans qui ne se montent pas sur la carte complète PAR CONCEPTION de l'app.
+// Une entrée ne vaut que pour un rendu VIDE (html === "") : si l'écran rend quoi que ce soit, le contrôle redevient le même.
+// Preuve et contre-épreuve : scripts/c2-allumage/stadt-ausnahme.test.mjs (vitest, sous le surveillant de paie).
+const NICHT_MONTIERBAR = Object.freeze({stadt: "HOTFIX7, V2StadtSchicht.jsx:80 : kopieGesperrt() → null ; la base porte concept:v2_echte_daten_1217, donc Krise A · B · C (copie seulement) ne s'affiche pas ; stadt reste AUS en vrai (décision du Chef)"});
 const UHR = "2026-12-18T09:00:00Z";
 
 // La scène du banc C2-ZUGANG (src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx), carte passée en argument.
@@ -146,7 +150,7 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
           const rot = je.get(c.cle)[breite];
           for (const x of [...an.fehler, ...aus.fehler]) { ERG.pageerror++; rot.push(`${szene} : pageerror ${x.slice(0, 80)}`); }
           for (const x of [...an.anfragen, ...aus.anfragen]) { ERG.anfragen++; rot.push(`${szene} : réseau ${x}`); }
-          if (c.szenen.includes(szene) && !an.monte) rot.push(`${szene} : écran non monté`);
+          if (c.szenen.includes(szene) && !an.monte && !(NICHT_MONTIERBAR[szene] && an.html === "")) rot.push(`${szene} : écran non monté`);
           const alt = new Set(verbotenFinden(vor.text).map(([n]) => n));
           for (const [name, extrait] of verbotenFinden(an.text)) if (!alt.has(name)) rot.push(`${szene} : ${name} « ${extrait} »`);
           if (aus.html !== vor.html) rot.push(`${szene} : Rückweg ≠ octet`);
@@ -155,7 +159,7 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
           vor = an;
         }
         // I153 : « écran monté », chaque écran, sur la carte complète (base + toute la liste c2 : Pilot n'existe qu'avec n° 38)
-        if (!vor.monte) ERG.nonMonte.push(`${szene}@${breite}`);
+        if (!vor.monte && !(NICHT_MONTIERBAR[szene] && vor.html === "")) ERG.nonMonte.push(`${szene}@${breite}`);
         // I153 (règle C1) : echte_daten AN → aucun bandeau Kopie ; lageEcht → « nicht gelesen », sans Kopie
         if (vor.kopie) ERG.kopie.sichtbar.push(`${szene}@${breite}`);
         if (szene === "lageEcht") ERG.kopie.lageEcht = ERG.kopie.lageEcht && !ERG.kopie.lageEcht.startsWith("OK") ? ERG.kopie.lageEcht
