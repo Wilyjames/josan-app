@@ -89,6 +89,7 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | liste à venir de C | C | COORD 06:56Z |
 | ~~ziele-pglite ⑨~~ : RÉGLÉ — 9a1cec7170 posé (B 07:31Z), 16/16 UTC+Berlin, paie écartée par le nom avant lecture | V2-RACCORD | B 07:31Z |
 | ~~pilot-1218~~ : RÉGLÉ — 643d9432fd posé (B 07:32Z), 17/17 UTC+Berlin, git grep avec PAIE_AUSSCHLUSS (aveu RACCORD : 2 lancements avant correctif) | V2-RACCORD | B 07:32Z |
+| ueberwachung-r8.test.js (lit toutes les migrations .sql) et ueberwachung-r8-pglite (applique les migrations) | ? (signalé RACCORD 08:10Z) | RACCORD |
 | zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
@@ -101,4 +102,6 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **PRÊT c1-i162-i158c f9dc3b92f2** : transmis à B par COORD (07:25Z).
 - **I162+I158c f9dc3b92f2** : POSÉ (B 07:27Z, essai cccac14518) — ecran-regeln 4/4, i158c 10/10, c2-cles-2bis 148/148, keine-paie 479/479 UTC+Berlin.
 - **A22 pilot-manuell b3ccc7f817** : POSÉ (B 07:30Z, essai f5f6772766), 7 bancs pilot + c2-cles-2bis verts UTC+Berlin.
+- **I163d** (Überwachung TT.MM.JJJJ, fix:v2_ueberwachung_datum_1219 AUS) : PRÊT RACCORD 0be600e355 → B (08:10Z).
+- **Besoins C1 distribués (08:00Z)** : C ← I154m, I154l, I154j ; MZ ← I157d, I161f mz-kopie/01 ; SELBST ← I160e R22 ; RACCORD ← I163d (fait), I166b, I160e R09.
 
