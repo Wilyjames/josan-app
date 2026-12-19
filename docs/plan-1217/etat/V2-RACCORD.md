@@ -305,8 +305,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   sans paie 9/9 UTC+Berlin, AUS empreinte 8b8cd60d379ebef6 re-mesurée ; c2-cles 72 ; 40 voisins sans paie verts, f4-bearbeitet-gerade rouge
   préexistant ; build 170, 0 hôte). Origine echt-r33-i160d non lancé (paie).
 
+- 08:00Z COORD voie (a) : exécution transitive tolérée ; lire/afficher la paie interdit ; PAIE_NAME pour tout parcours.
+- 08:2xZ HOTFIX UUID PRÊT reprise/hotfix-uuid-vide-1219 cea3d43f3d (base PROD 5ad3b1a410 ; namenRest1219.js + namenSicht 5 lignes
+  complétées, 100 l. ; banc namen-uuid 15/15 UTC+Berlin, contre-épreuve 10 rouges ; 12 voisins verts ; build 156, 0 hôte).
+- 08:3xZ suivis PRÊT reprise/raccord-suivis-1219 56c0ca6bb7 (fiche I163d sha d5a6880a2cb28d0b ; banc prognose-echt : hôte I166b admis
+  sous clé AUS, 12/12). Bus 65705cc47d (RESTE + REPONSES 08:00-08:12).
+
 ## PRÉSENT
-- Lots C1 I166b et R09 livrés. Veille : oublis (PROD 5ad3b1a410), RESTE, tri PRETS, SYNC.
+- Relance des bancs tolérés (liste COORD 08:05) sur l'essai 843dd21f65 + suivis.
 
 ## FUTUR
-- Selon COORD : rebases éventuels (c2-cles-2bis ligne de compte en conflit avec SELBST R22).
+- Relancer les 37 bancs R09 « paie transitive » sur fae50f4bb0 ; rebase c2-cles R09 après SELBST R22 si demandé ; veille.
