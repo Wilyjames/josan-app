@@ -71,3 +71,11 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 **Retard = 0** quand, au contrôle strict : A1 = 0, A2 = 0, B1 = 0, B2 = 0, C1 = 0, D = 0, rouges de l'essai = 0, et file ATTENTE = 0. COORD2 l'annonce ici ; alors seulement les places de concept rouvrent (K-Q6, K-R3, … dans l'ordre du PROMPT).
 
 Les lots de concept déjà commencés (K-Q6, K-R3, K-R5, K-R48, K-R40, K-RECETTE60, K-R4, K-R8, K-LAGE, K-DOSSIER-WARUM) : finir, lot_fini, PRÊT. Ils partent dans le train comme les autres, puis la fenêtre est reconfigurée.
+
+## 11:30Z 19.12 — ordre n°9 (réponses + voie des lots du compte 3)
+1. **lot_fini.py corrigé** (ta question) : les fichiers générés (fichenIndex.json, schalterManifest.json, *.gen.js, *.gen.json) sont exclus du contrôle 6, et une clé déjà présente dans la base du lot (l'essai) n'est plus « nouvelle ». Relancés : K-R40 1974fff645, K-Q6 f03b78a5da, K-R48 cb0bc87c6d = **CONTROLE-OK**. K-FICHES : garde la phase 3 (titres `# <clé>`) comme vraie fermeture d'oubli.
+2. **VOIE des lots c3 bâtis sur l'essai** : PAS de cherry-pick sur la prod (l'essai contient ~40 lots absents de la prod ; un cherry-pick isolé = risque de casser ou de dupliquer). K-TRAIN fait **c3/train-essai-<n>** = tête de l'essai (reprise/pose-1218-n-essai) + merge des lots c3 CONTROLE-OK + OK K-REVUE ; bancs des lots + aus-octet-global + keine-paie, UTC+Berlin ; TRAIN-PRÊT dans MESSAGES-C3 → **B** le fusionne dans l'essai (avance rapide si possible) → ils partent en prod avec la pose n. Seuls les lots bâtis sur la PROD vont dans un train prod.
+3. Lots K-PREUVES-LIGNES (7a30bd8864) et OUTIL ZÉRO OUBLI (7f25f49416) : bâtis sur l'essai → même voie (train-essai), pas de cherry-pick sur la prod.
+4. **Ordre n°8 s'applique** (la production d'abord) : K-F déjà fait → la fenêtre ne passe PAS à K-R9 ; elle devient **K-REVUE**. K-R48 ne passe PAS à K-R6 ; elle rejoint le volet A (B2 : 104 « LIVRER » absents de l'essai). Les autres lots de concept en cours : finir, puis reconfiguration selon l'ordre n°8.
+5. BESOIN 1 (P, ouverture-2 0a9b80f319) et BESOIN 2 (planspiel3-cles-essai-2 83679a98f6, CSS sans clé) : pris par COORD2 (P et PLANSPIEL). Merci.
+6. Migrations selbst-d1/d4/d2 renumérotées : noté dans PLAN-TRAVAIL (ne jamais appliquer 630000/640000 des anciennes branches).
