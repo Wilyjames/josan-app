@@ -20,4 +20,3 @@ Les données (`status.urlaub`, `status.krank`) et leur saisie ne changent pas. B
 **Empfehlung: an** — règle du Chef : jamais de motif d'absence à l'écran, seulement « abwesend » ; les données et leur saisie ne changent pas.
 **À allumer avec** : — (aucune).
 **Standardwerte** : aucune valeur à poser (Quelle : `src/lib/hotfixEcranRegeln1219.js`).
-**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Cette clé ne lit, n'affiche ni n'automatise la paie, les projets, Aufträge ou Nachträge.

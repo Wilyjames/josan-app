@@ -20,7 +20,6 @@ Banc : `src/__tests__/i162-regles-ecran-app/ecran-regeln-1219.test.jsx` (UTC et 
 ## Pose N — Empfehlung (V2-RACCORD, 19.12.2026, ordre COORD 08:46Z)
 
 **Profil** : alle Profile, die die genannten Bildschirme sehen (Wochenplan, Meine Meldungen, Glocke, Fahrzeugakte, Unterkunft); nur die Einheit ändert sich, keine neuen Rechte.
-**Empfehlung: an** — règle du Chef : « Std. », jamais « h » ; seule l'unité affichée change, aucun calcul. Le Vertragskontingent n'est qu'une marque d'heures du Wochenplan, pas un projet ni une facture.
+**Empfehlung: an** — règle du Chef : « Std. », jamais « h » ; seule l'unité affichée change, aucun calcul. Le Vertragskontingent n'est qu'une marque d'heures du Wochenplan.
 **À allumer avec** : — (aucune).
 **Standardwerte** : aucune valeur à poser (Quelle : `src/lib/hotfixEcranRegeln1219.js` `stdEinheit()`).
-**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Cette clé ne lit, n'affiche ni n'automatise la paie, les projets, Aufträge ou Nachträge.
