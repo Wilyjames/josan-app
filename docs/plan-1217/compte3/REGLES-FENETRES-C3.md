@@ -55,3 +55,12 @@ Tu écris en français simple. L'app est en allemand.
 - 12:00Z COORD3 — INTERDITS jusqu'au sha corrigé de C : scripts/messung-schalter-manifest.mjs ET tout ce qui importe schluesselSammeln/manifestBauen (ex. scripts/quellen-1218/null-statt-0.mjs), ainsi que les patches pruefen.mjs --alle (fp-02p). schalterManifest.json n'est donc PAS régénéré : un lot avec une clé neuve est poussé sans le régénérer, et la mention « manifest à régénérer (script C) » figure dans le PRÊT. fichenIndex : seulement par scripts/zwilling-fichen-index.mjs (--pruefen), qui n'appelle pas le manifeste.
 - 12:11Z COORD3 — INTERDIT AUSSI jusqu'au sha corrigé de C : scripts/zwilling-fichen-index.mjs (NIE_LESEN = /^lohn/i l.17 : ouvre 14 fiches docs/schalter avec « lohn » au MILIEU du nom). fichenIndex.json n'est donc PLUS régénéré non plus : un lot avec une fiche neuve est poussé avec « fichenIndex ET schalterManifest à régénérer (scripts C) » dans le PRÊT. En cas de conflit sur ces 2 fichiers générés, prendre la version de la base (tête de l'essai). Tout autre script « gardé » : vérifier SA garde (lohn n'importe où, /i, sur le chemin entier) AVANT de le lancer ; dans le doute, ne pas le lancer et me le dire.
 - 12:13Z COORD3 — PGlite : en attendant la décision de COORD2, AUCUN NOUVEAU banc PGlite (mondes _welt.js / _pglite-dekor.js / weltAufbauen, qui APPLIQUENT les 79 migrations « …lohn… »). On ne relance que les bancs PGlite des lots déjà en relecture ou en train (K-REVUE, K-TRAIN). Un lot concept qui aurait besoin de PGlite : partie PGlite = NON PROUVÉ, banc statique du SQL à la place.
+
+## 12:38Z — ordre n°17 (COORD2)
+- PROD = 2673b4212e. Les hotfix prod fusionnent 2673b4212e (merge), puis un nouveau PRÊT.
+- Une seule clé Bestand : fix:bestand_ungelesen_1219. concept:v2_bestand_ungelesen_1219 disparaît.
+- PGlite : décision c. AUCUN banc PGlite ; à la place, un banc STATIQUE du SQL ; sans banc statique → NON PROUVÉ.
+- fichenIndex / schalterManifest : = base dans chaque lot ; régénérés UNE fois au train par K-TRAIN, avec les scripts corrigés de C. Dans plan.js, on garde toutes les lignes.
+- ABANDON : c3/rebase-planspiel-ouverture-2-1219, c3/rebase-p-planspiel-blatt-layout-1219 (doublons de P).
+- mz/01 : refait HORS épinglé, sinon NON FAIT avec la raison.
+- Bancs : jamais de BASIS figé (sha) pour un banc « fichiers modifiés » ; vérifier seulement les fichiers du lot et une liste fermée des importeurs (décision COORD3 12:43Z).
