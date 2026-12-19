@@ -4,3 +4,9 @@ export function gemeinsamFiltern(alle, nurMeins) {
   const filter = Array.isArray(alle) && alle.some((e) => typeof e.fuerMich === "boolean"); const meine = filter ? alle.filter((e) => e.fuerMich === true) : alle || [];
   return { filter, meine, liste: filter && nurMeins ? meine : alle || [] };
 }
+/** A53-4 — le CHIFFRE de la liste commune, compté comme la liste s'ouvre (« für mein Profil » quand le serveur le dit) ;
+ *  champ absent (clé éteinte, serveur d'hier) → toute la liste, comme hier. Liste non lue → null. */
+export const gemeinsamZahlMeine = (l) => (Array.isArray(l) ? gemeinsamFiltern(l, true).liste.length : null);
+/** A53-4 — la liste que les COMPTEURS lisent (libellule, « Heute zuerst ») : « für mein Profil » quand le serveur le dit ;
+ *  champ absent → la liste elle-même (même référence). */
+export const gemeinsamMeine = (l) => (Array.isArray(l) ? gemeinsamFiltern(l, true).liste : l);
