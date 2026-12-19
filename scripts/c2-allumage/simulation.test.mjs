@@ -2,7 +2,7 @@
 // carte de base, conditions COORD 2, textes interdits, et le fichier simulation-ordre.json livré.
 import fs from "node:fs";
 import { describe, it, expect } from "vitest";
-import { ordreLesen, ausschlussLesen, blocsLesen, basisKarte, verbotenFinden, ordreBauen, ORDRE_JSON, PAIE_NOM, JAMAIS, SZENEN, SZENEN_JE_CLE,
+import { endVerdikt, ordreLesen, ausschlussLesen, blocsLesen, basisKarte, verbotenFinden, ordreBauen, ORDRE_JSON, PAIE_NOM, JAMAIS, SZENEN, SZENEN_JE_CLE,
   maVerboten, betragFinden, auditSchluessel, zusammenfuehren, profilZusammen, verdikt, mdSchreiben, FICHEN_URTEIL, WIRKUNG_AUSSERHALB, SZENEN_NUR } from "./simulation.mjs";
 
 const DOC = [
@@ -107,6 +107,11 @@ describe("C2-ALLUMAGE-SIMULATION · simulation.mjs (pur)", () => {
     const o = { kopf: "k", quellen: { ordre: "x" }, basis: [], basisAusgelassen: [], nieAn: [], ausschluss: [] };
     const md = mdSchreiben(o, { ...zusammenfuehren([{ tz: "UTC", pageerror: 0, anfragen: 0, instabil: [], vorher: [], breiten: [390, 1280], uhr: "u", cles: [c("OK")] }]), build: "b" }, prof);
     expect(md).toMatch(/\| \*\*ALLUMER après hotfix7\*\* \|/);
+    // I153 : écart CSS effacé par le patch BESOIN C1 → ALLUMER après le patch ; écart restant → CORRIGER, avec l'état du patch
+    const css = { rot: new Set(), css: new Set(["chefin@360/hell lage : date AAAA-MM-JJ à l'écran (UTC)"]) };
+    const patch = (pcss) => ({ name: "n1-stand", r: { cles: [c("OK")] }, prof: [{ ...prof[0], cles: { "concept:v2_a_1219": { nr: "1", rot: [], css: pcss, wirkung: {} } } }] });
+    expect(endVerdikt(c("OK"), css, patch([]))).toBe("ALLUMER après hotfix7 et après le patch n1-stand (BESOIN C1)");
+    expect(endVerdikt(c("OK"), css, patch(["chefin@360/hell pilot : date AAAA-MM-JJ à l'écran (UTC)"]))).toMatch(/^CORRIGER \(CSS : .* ; avec le patch n1-stand : 0 rouge\(s\), 1 écart\(s\) CSS/);
     expect(md).toMatch(/## Profils, tailles, thèmes/);
     expect(md).toMatch(/effet : lage \(chefin\)/);
   });

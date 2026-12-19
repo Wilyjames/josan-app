@@ -356,6 +356,23 @@ function profilAbschnitt(p, o, r, prof, P) {
 }
 
 /** Section « Rejeu sur le train » : les clés absentes de la tête de la pose, simulées sur la tête du train. */
+function patchAbschnitt(p, o, r, prof, patch) {
+  const P = profilZusammen(prof), Q = profilZusammen(patch.prof);
+  p(`## Rejeu avec le patch ${patch.name} (I153)`);
+  p();
+  p(`Même tête, même ordre, mêmes bancs, avec le patch appliqué par \`git apply\` dans un worktree jetable (rien de poussé dans src). Principal : ${patch.r.zonen ? patch.r.zonen.map((z) => `${z.tz} ${z.ok} OK / ${z.rouge} rouge(s), pageerror ${z.pageerror}, réseau ${z.anfragen}`).join(" ; ") : "—"}. Profils : ${patch.prof.map((x) => `${x.tz} ${x.konfigurationen} configurations, ${x.renders} rendus, pageerror ${x.pageerror}, réseau ${x.anfragen}`).join(" ; ") || "non joué"}.`);
+  p();
+  p("| # | Clé | Sans le patch | Avec le patch | Verdict |");
+  p("|---|---|---|---|---|");
+  for (const c of r.cles) {
+    const a = P[c.cle], b = Q[c.cle];
+    if (!a || (!a.rot.size && !a.css.size && (!b || (!b.rot.size && !b.css.size)))) continue;
+    const z = (x) => (x ? `${x.rot.size} rouge(s), ${x.css.size} écart(s) CSS${x.css.size ? ` (${[...x.css][0].replace(/\s*\(.*$/, "")})` : ""}` : "—");
+    p(`| ${c.nr} | \`${c.cle}\` | ${z(a)} | ${z(b)} | **${endVerdikt(c, a, patch)}** |`);
+  }
+  p();
+}
+
 function zugAbschnitt(p, o, r, zug) {
   const neu = zug.r.cles.filter((c) => { const a = r.cles.find((x) => x.cle === c.cle); return a && a.ergebnis === "non simulée" && c.ergebnis !== "non simulée"; });
   const P = profilZusammen(zug.prof);
@@ -399,7 +416,26 @@ export const KORRIGIEREN = {
   "concept:v2_ecran_tafel_1219": "I146 (date « Stand » ISO ; correctif non poussé)",
 };
 
-export function mdSchreiben(o, r, prof = [], zug = null) {
+/** I153 : verdict final — un écart CSS que le patch BESOIN C1 fait disparaître (profils propres, principal OK avec le patch)
+ *  devient « ALLUMER après hotfix7 et après le patch … (BESOIN C1) ». */
+export function endVerdikt(c, pp, patch = null) {
+  const v = verdikt(c, pp);
+  if (!patch || !/^CORRIGER \(CSS/.test(v)) return v;
+  const q = profilZusammen(patch.prof)[c.cle], rc = patch.r.cles.find((x) => x.cle === c.cle);
+  if (q && !q.rot.size && !q.css.size && rc && rc.ergebnis === "OK") return `ALLUMER après hotfix7 et après le patch ${patch.name} (BESOIN C1)`;
+  return `${v} ; avec le patch ${patch.name} : ${q ? `${q.rot.size} rouge(s), ${q.css.size} écart(s) CSS` : "non rejouée"}${q && q.css.size ? ` (${[...q.css][0].replace(/\s*\(.*$/, "")})` : ""}`;
+}
+/** I153 : verdicts §B (LIVRAISON-COMPLETE) de toutes les clés c2, dans l'ordre. */
+export function verdikteB(o, r, prof = [], patch = null) {
+  const oc = new Map((o.cles || []).map((c) => [c.cle, c]));
+  const P = profilZusammen(prof);
+  return r.cles.map((c) => {
+    const x = oc.has(c.cle) && c.ergebnis === "non simulée" ? { ...c, statut: oc.get(c.cle).statut, warum: oc.get(c.cle).warum } : c;
+    return { nr: x.nr, cle: x.cle, szenen: x.szenen, verdikt: endVerdikt(x, P[x.cle], patch) };
+  });
+}
+
+export function mdSchreiben(o, r, prof = [], zug = null, patch = null) {
   // I153 : le statut et sa raison viennent de l'ordre (--ordre, régénérable sans rejouer le banc)
   const oc = new Map((o.cles || []).map((c) => [c.cle, c]));
   r = { ...r, cles: r.cles.map((c) => (oc.has(c.cle) && c.ergebnis === "non simulée" ? { ...c, statut: oc.get(c.cle).statut, warum: oc.get(c.cle).warum } : c)) };
@@ -450,7 +486,7 @@ export function mdSchreiben(o, r, prof = [], zug = null) {
     const eff = c.ergebnis === "non simulée" ? "—" : (c.wirkung && c.wirkung[1280].length ? c.wirkung[1280].join(", ") : "aucun");
     const pp = P[c.cle];
     const pz = c.ergebnis === "non simulée" ? "—" : !prof.length ? "non joué" : !pp ? "—" : (pp.rot.size || pp.css.size ? `${pp.rot.size} rouge(s), ${pp.css.size} écart(s) CSS` : "OK") + (Object.keys(pp.wirkung).length ? ` ; effet : ${Object.entries(pp.wirkung).map(([sz, d]) => `${sz} (${[...d].join(", ")})`).join(" ; ")}` : "");
-    p(`| ${c.bloc ?? "—"} | ${c.nr} | \`${c.cle}\` | ${ecr} | ${zelle(390)} | ${zelle(1280)} | ${eff} | ${c.ergebnis === "non simulée" ? `non simulée : ${c.warum}` : c.ergebnis + (c.warum ? ` (${c.warum})` : "")} | ${pz} | **${verdikt(c, pp)}** |`);
+    p(`| ${c.bloc ?? "—"} | ${c.nr} | \`${c.cle}\` | ${ecr} | ${zelle(390)} | ${zelle(1280)} | ${eff} | ${c.ergebnis === "non simulée" ? `non simulée : ${c.warum}` : c.ergebnis + (c.warum ? ` (${c.warum})` : "")} | ${pz} | **${endVerdikt(c, pp, patch)}** |`);
   }
   p();
   p("## Observations (pas des rouges)");
@@ -471,6 +507,7 @@ export function mdSchreiben(o, r, prof = [], zug = null) {
   p("- `init_logic$17` (cycle d'imports) : non rencontré ; le patch garde-cycles/01 n'a pas été appliqué.");
   p();
   if (zug) zugAbschnitt(p, o, r, zug);
+  if (patch) patchAbschnitt(p, o, r, prof, patch);
   p("## Pas à poser, Lohn/Projekte : restées AUS");
   p();
   p("| Clé | État dans l'ordre | Simulation |");
@@ -516,7 +553,10 @@ function main(argv) {
     // rejeu sur le train (I129) : l'ordre lu sur sa tête, ses résultats ; seules les clés absentes de la tête de la pose comptent
     const zo = nach("--zug-ordre"), zr = nach("--zug-md"), zp = nach("--zug-profil");
     const zug = zo.length && zr.length ? { o: lies(zo[0]), r: zusammenfuehren(zr.map(lies)), prof: zp.map(lies) } : null;
-    fs.writeFileSync(MD, mdSchreiben(o, r, prof, zug));
+    const pm = nach("--patch-md"), pp = nach("--patch-profil"), pn = nach("--patch-name");
+    const patch = pm.length ? { name: pn.join(" ") || "?", r: zusammenfuehren(pm.map(lies)), prof: pp.map(lies) } : null;
+    if (argv.includes("--b")) { for (const v of verdikteB(o, r, prof, patch)) console.log(`${v.nr}\t${v.cle}\t${(v.szenen || []).join(", ") || "moteur"}\t${v.verdikt}`); return 0; }
+    fs.writeFileSync(MD, mdSchreiben(o, r, prof, zug, patch));
     console.log(`${MD} écrit`);
     return 0;
   }
