@@ -5,7 +5,6 @@
 // Données INVENTÉES. TZ=UTC et TZ=Europe/Berlin, sous surveillant. AUCUN PGlite.
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect } from "vitest";
 import { entwurfAnlegen, entwurfSerialisieren, entwurfLesen, entwurfNeuBerechnen, grundlageVergleich, veroeffentlichungText, arbeitsStandText,
   entwurf, entwurfRelesen, veroeffentlichung, arbeitsStand, entwurfAn, V2_ENTWURF_1219, ENTWURF_TEXT } from "../entwurf.js";
@@ -14,7 +13,10 @@ import { reinheit } from "../../../kern/__tests__/reinheit.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const BASIS = "06bea5e1ad";
+/** La ligne exacte du lot dans la liste pilote (plan.js, SCHLUESSEL). */
+const PLAN_LIGNE = "  { key: \"concept:v2_entwurf_1219\", phase: \"vorbereitung\", sieht: MOTOR, was: \"Entwurf mit Annahmen, geplante Veröffentlichung (Motor)\" },   // compte 3 (pilot-173-174 ①)";
+/** Liste FERMÉE des fichiers de l'app qui ont le droit d'importer le moteur du lot : aucun. */
+const IMPORTEURE_ERLAUBT = [];
 const PAIE = /lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|(^|\/)woche\.js$/i;
 const T = berlinMinuten("2026-12-14", "16:00");
 const ANNAHMEN = { ausfall: { funktion: "SA", tage: ["2026-12-15", "2026-12-16"] }, verstaerkung: 2, quelle: "Szenario Ausfall" };
@@ -34,25 +36,19 @@ describe("① clé AUS : rien", () => {
     expect(entwurf(AN, { titel: "Ausfall SA Mittwoch", annahmen: ANNAHMEN, ergebnis: { offen: 2 }, basis: BASIS_LESUNG, am: T })).toEqual(neu());
     expect(arbeitsStand(AN, "hypothese")).toBe("Hypothese auf Kopie — keine Änderung am Einsatzplan");
   });
-  it("octet : aucun fichier existant de src modifié par rapport à la base ; aucun importeur du moteur", () => {
-    const geaendert = execFileSync("git", ["diff", "--name-only", "--diff-filter=M", BASIS], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter((f) => f && !PAIE.test(f) && f.startsWith("src/"));
-    // seule exception : la liste pilote reçoit exactement +1 ligne (la clé du lot), 0 ligne retirée
+  it("fichiers du lot seulement (sans sha figé) : dossier fermé, une ligne exacte dans plan.js ; aucun importeur du moteur", () => {
+    // REFUS A9 (12:41Z) : plus AUCUN diff contre un sha figé (l'essai avance : un fichier neuf de l'essai faisait rougir ①).
+    // On vérifie les SEULS fichiers du lot : le dossier du lot = liste fermée ; plan.js = exactement UNE ligne portant la clé, à l'identique.
     const PLAN_JS = "src/modules/v2/pilot/plan.js";
-    if (geaendert.includes(PLAN_JS)) {
-      const d = execFileSync("git", ["diff", "-U0", BASIS, "--", PLAN_JS], { cwd: WURZEL, encoding: "utf8" }).split("\n");
-      const plus = d.filter((l) => l.startsWith("+") && !l.startsWith("+++"));
-      const moins = d.filter((l) => l.startsWith("-") && !l.startsWith("---"));
-      expect(moins).toEqual([]);
-      expect(plus.length).toBe(1);
-      expect(plus[0]).toContain(`"${V2_ENTWURF_1219}"`);
-    }
-    expect(geaendert.filter((f) => f !== PLAN_JS)).toEqual([]);
+    expect(lies(PLAN_JS).split("\n").filter((l) => l.includes(`"${V2_ENTWURF_1219}"`))).toEqual([PLAN_LIGNE]);
+    const dossier = (d) => fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? dossier(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+    expect(dossier("src/modules/v2/szenario/entwurf1219").sort()).toEqual(["src/modules/v2/szenario/entwurf1219/__tests__/entwurf-1219.test.js", "src/modules/v2/szenario/entwurf1219/entwurf.js"]);
     const alle = (d) => fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true }).flatMap((e) => {
       const r = `${d}/${e.name}`;
       if (PAIE.test(r) || r === "src/modules/v2/szenario/entwurf1219") return [];
       return e.isDirectory() ? alle(r) : (/\.(js|jsx|mjs)$/.test(e.name) ? [r] : []);
     });
-    expect(alle("src").filter((f) => lies(f).includes("entwurf1219/"))).toEqual([]);
+    expect(alle("src").filter((f) => lies(f).includes("entwurf1219/"))).toEqual(IMPORTEURE_ERLAUBT);
   });
 });
 
