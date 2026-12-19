@@ -5,7 +5,7 @@
 // est gardée, la référence reste derrière ; ④ interface (pas de <select>, pas de px, « Std. », « nicht gemessen »).
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -14,6 +14,7 @@ import { V2_ECRAN_VERGLEICH } from "../../schalter.js";
 import { V2Vergleich } from "../../V2Vergleich.jsx";
 import { V2_INVERSE } from "../../inverse/schalter.js";
 import { V2_ECRAN_CHOIX, v2ChoixAn } from "../schalter.js";
+const V2_FAISABLE_SCHALTER = "concept:v2_faisable_1219";   // en clair : ce banc n'importe pas la porte (exception nommée du banc faisable-1219 = choixWelt.js seul)
 import { mitChoix, Inhalt } from "../Choix.jsx";
 import { gewissheitTafel, abwaegungTafel, abwaegungsWelt, kostenText, lesbar } from "../choixWelt.js";
 
@@ -63,6 +64,17 @@ describe("concept 7.5 + 8.2 · ① clé AUS = hôte identique", () => {
 });
 
 describe("concept 7.5 · degré de certitude affiché sur trois niveaux", () => {
+  // La carte 7.5 rappelle le moteur de la demande PAR SA PORTE (szenario/anfrageTor.js) : sa clé doit être « an » aussi.
+  beforeEach(() => karte({ [V2_FAISABLE_SCHALTER]: "an" }));
+  it("concept:v2_faisable_1219 AUS : la carte 7.5 n'est pas montrée, rien n'est calculé ; la carte 8.2 reste", () => {
+    karte({});
+    expect(gewissheitTafel()).toBeNull();
+    expect(gewissheitTafel({ fuhrparkGelesen: false })).toBeNull();
+    const html = r(h(Inhalt));
+    expect(html).not.toMatch(/data-choix="gewissheit"/);
+    expect(html).toMatch(/data-v2-choix/);
+    expect(html).toContain("Kosten oder Reserve zuerst?");
+  });
   it("Fuhrpark gelesen : solution conditionnelle, niveau 2, conditions et dates dites, jamais « optimal »", () => {
     const t = gewissheitTafel();
     expect(t.antwort).toBe("plaene");
