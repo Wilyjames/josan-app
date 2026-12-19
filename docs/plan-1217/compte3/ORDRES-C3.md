@@ -463,3 +463,7 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 - Les 7967 fichiers non lancés : pas d'exigence de tout lancer cette nuit ; échantillon par module V2 touché par le train (au moins 1 banc par écran allumé en prod).
 - BESOIN (2) suite complète : RÈGLE ÉTENDUE À TOUS LES COMPTES : aucune suite complète (vitest sans fichier) sans exclusion PAR LES NOMS des classes A-D (serveur), PGlite et natif ; sinon fichiers nommés seulement.
 - BESOIN (4) destinations : r40, natif-garde, natif-bouchon, serveur-bouchon a0afd19205, gardes-t6 → train 6 (noté).
+
+## n°61 — COORD2 23:35Z — TRAIN 5 SUR STAGING
+- Staging = c3/train-essai-5 @437ee538df : 32 migrations appliquées sur staging seulement (20261218540200 → 20261219693000, aucune n'allume de clé, aucune destruction), build factice 0/0, pose staging, smoke 8/8. PROD INCHANGÉE (2fc9b21219, migrations prod 20261218540100).
+- La prod attend le classement n°60 (383 rouges → PRÉEXISTANT / NOUVEAU) avant 00:30Z. 0 NOUVEAU (ou NOUVEAU jugé sans effet par COORD2) → pose prod dans la nuit.
