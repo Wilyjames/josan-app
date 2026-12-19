@@ -3,6 +3,7 @@
 //  la MÊME population, et le registre des différences. ① cas chiffrés (pur) ; ② semaine réelle inventée (_echtWelt.js) avec
 //  la vraie réponse V1 (wochePruefen) ; ③ clé AUS = octet, pureté.
 // ============================================================
+import "../../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 // I163j (C2-WACHE-TRANSITIF, recette docs/plan-1217/compte2/audit/BUEHNE-KERN.md) : la paie n'est jamais chargée — les modules
 // de paie atteints (rechteKatalog → roles.js…) sont remplacés ; noms d'export relevés chez les importeurs.

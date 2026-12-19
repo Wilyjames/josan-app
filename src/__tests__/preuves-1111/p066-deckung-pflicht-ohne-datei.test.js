@@ -23,6 +23,8 @@
 //
 //  DONNÉES INVENTÉES (« … Muster », « Musterstadt »).
 // ============================================================
+import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie } from "../_kasten-ohne-paie/kasten.js";
 import { describe, it, expect } from "vitest";
 import { personenDeckungsLage, pflichtVorEinsatzFuerSchale } from "../../modules/datencenter/deckungLage.js";
 import { nichtPlanbar } from "../../modules/verwaltung/logic.js";
@@ -63,18 +65,18 @@ describe("Parcours 066 · la couverture lit la pièce que le formulaire Dokument
     expect(nichtPlanbar(MITARBEITER, VERWALTUNG.maDokumente, VERWALTUNG.dokumentTypen, VERWALTUNG.maFunktionen, JETZT, SD)).toEqual([]);
   });
 
-  it("la lage de couverture ne lève AUCUN cas « kein zulässiger Nachweis » pour lui", () => {
+  itMitPaie("la lage de couverture ne lève AUCUN cas « kein zulässiger Nachweis » pour lui", () => {
     const l = personenDeckungsLage({ verwaltung: VERWALTUNG, mitarbeiter: MITARBEITER, weeks: WEEKS, stammdaten: SD, jetzt: JETZT });
     expect(l.stand.fehlendeQuellen).toEqual([]);
     expect(l.stand.einsaetze, "les trois vacations sont lues").toBe(3);
     expect((l.faelle || []).map((f) => f.bezeichnung + " · " + f.ergebnis)).toEqual([]);
   });
 
-  it("la source de la Lage / des Entscheidungen de la GF (`pflichtVorEinsatz`) est vide, pas trois alarmes critiques", () => {
+  itMitPaie("la source de la Lage / des Entscheidungen de la GF (`pflichtVorEinsatz`) est vide, pas trois alarmes critiques", () => {
     expect(pflichtVorEinsatzFuerSchale({ verwaltung: VERWALTUNG, stammdaten: SD, weeks: WEEKS, jetzt: JETZT })).toEqual([]);
   });
 
-  it("garde-fou : une pièce ÉCHUE sans fichier reste un cas, dit « abgelaufen » (pas « kein Nachweis »)", () => {
+  itMitPaie("garde-fou : une pièce ÉCHUE sans fichier reste un cas, dit « abgelaufen » (pas « kein Nachweis »)", () => {
     const vw = { ...VERWALTUNG, maDokumente: VERWALTUNG.maDokumente.map((d) => (d.id === "d-auf" ? { ...d, ablaufAm: "2026-11-08" } : d)) };
     const l = personenDeckungsLage({ verwaltung: vw, mitarbeiter: MITARBEITER, weeks: WEEKS, stammdaten: SD, jetzt: JETZT });
     expect((l.faelle || []).map((f) => f.code.includes("t-auf") ? f.ergebnis : null).filter(Boolean)).toEqual(["abgelaufen"]);
