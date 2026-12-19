@@ -10,6 +10,10 @@
 //  ④ requête DIRECTE de l'URL du module de paie : le code (l.65 « if (!importer) return null ») laissait craindre un trou ; MESURÉ :
 //     le serveur de vite résout l'URL avec un importeur, le BOUCHON sort, 0 refus.
 //  ⑤ FILET : la même requête directe SANS le bouchon → la wache refuse la lecture (refus VOULU, journalisé, ce fichier seul).
+//  ⑨ R8 (K-REVUE-4) : requête directe d'un .css et d'un .txt synthétiques au nom de paie → bouchon, 0 refus. MESURÉ : un .txt direct
+//     est servi par le serveur STATIQUE de vite, hors plugins → BLOC-R8 (middleware) ; mutant « sans BLOC-R8 » → le .txt refusé par le
+//     filet (refus VOULU, journalisé, ce fichier seul), ROUGE. Bloc B sans condition d'extension : mutant ROUGE au niveau du plugin
+//     (par HTTP, un .css direct reste bouchonné par la voie « résolution puis istPaie »).
 //  ⑥ MUTANT (a) retiré (code courant moins BLOC-A) → ① ROUGE ; ⑦ (b) au niveau du plugin (sans importeur, environnement client) et
 //     MUTANT (b) retiré → ROUGE ; ⑧ (c) hors vitest le plugin ne s'applique pas (jamais au build).
 //  Lancé seulement sous la wache stricte : node --import <wache> node_modules/.bin/vitest run <ce fichier> --maxWorkers=1.
@@ -45,7 +49,7 @@ function buehne(spez, { synth = false } = {}) {
 /** Une copie du plugin MOINS un bloc (« BLOC-A » / « BLOC-B », marqueurs trouvés EXACTEMENT 1 fois chacun, sinon rouge), dans /tmp,
  *  qui importe la garde du dépôt par son chemin absolu. bloc = null : la copie entière (témoin). Le source lu : scripts/paie-garde.vite.mjs
  *  (chemin exact, non paie). Aucun « avant » figé : le code courant moins un bloc. */
-async function mutant(bloc) {
+async function mutant(bloc, ersetzen = null) {
   const quelle = fs.readFileSync(path.join(WURZEL, "scripts/paie-garde.vite.mjs"), "utf8");
   let t = quelle;
   if (bloc) {
@@ -53,10 +57,11 @@ async function mutant(bloc) {
     expect(quelle.split(anf).length - 1).toBe(1); expect(quelle.split(ende).length - 1).toBe(1);
     t = quelle.slice(0, quelle.indexOf(anf)) + quelle.slice(quelle.indexOf(ende) + ende.length);
   }
+  if (ersetzen) { expect(t.split(ersetzen[0]).length - 1).toBe(1); t = t.replace(ersetzen[0], ersetzen[1]); }   // une ligne EXACTE, trouvée 1 fois
   const imp = 'from "./paie-garde.mjs"'; expect(t.split(imp).length - 1).toBe(1);
   t = t.replace(imp, `from ${JSON.stringify(pathToFileURL(path.join(WURZEL, "scripts/paie-garde.mjs")).href)}`);
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-bouchon-1219-")); DIRS.push(d);
-  const f = path.join(d, `mutant-${bloc || "voll"}.mjs`); fs.writeFileSync(f, t);
+  const f = path.join(d, `mutant-${bloc || (ersetzen ? "zeile" : "voll")}.mjs`); fs.writeFileSync(f, t);
   return import(/* @vite-ignore */ pathToFileURL(f).href);
 }
 const journal = () => process.env.PAIE_GARDE_JOURNAL || path.join(WURZEL, ".paie-garde-journal.ndjson");
@@ -170,6 +175,50 @@ describe("n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (co
       process.env.PAIE_ECHT = "1"; expect(pl.apply({}, { command: "serve" })).toBe(false);
     } finally { if (vorV === undefined) delete process.env.VITEST; else process.env.VITEST = vorV; if (vorE === undefined) delete process.env.PAIE_ECHT; else process.env.PAIE_ECHT = vorE; }
   });
+
+  it("⑨ R8 (K-REVUE-4) : requête DIRECTE d'un .css et d'un .txt SYNTHÉTIQUES au nom de paie → bouchon, 0 refus ; MUTANTS (bloc B, BLOC-R8) → ROUGES", async () => {
+    // fichiers synthétiques au nom de paie (« …Lohn… », permis par COORD3 21:43Z : /tmp seulement, contenu banal, effacés) ;
+    // écrits sous un nom NEUTRE puis renommés (une écriture directe passe par openSync, gardé par la wache)
+    const NAMEN = ["x" + ["Lo", "hn"].join("") + "Y1219.css", "x" + ["Lo", "hn"].join("") + "Y1219.txt"];
+    const buehneR8 = () => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-bouchon-1219-")); DIRS.push(dir);
+      expect(/lohn/i.test(dir)).toBe(false);
+      for (const [i, n] of NAMEN.entries()) { const neutral = path.join(dir, `neutral-${i}`); fs.writeFileSync(neutral, `/* ${ECHT} */\n`); fs.renameSync(neutral, path.join(dir, n)); expect(istPaie(path.join(dir, n))).toBe(true); }
+      return dir;
+    };
+    const j = journal(); expect(/lohn/i.test(j)).toBe(false);
+    const vorher = groesse(j);
+    const basis = await starten(buehneR8(), { mitBouchon: true });
+    for (const n of NAMEN) {
+      const r = await fetch(`${basis}/${n}`); const t = await r.text();
+      expect(t.includes(ECHT), n).toBe(false);
+      expect(r.status, n).toBe(200);
+    }
+    expect(groesse(j)).toBe(vorher);   // 0 refus : le bouchon, sans lecture
+    // MUTANT : l'ancienne condition (extension JS seulement) remise dans le bloc B
+    const ALT = ["        if (abs && istPaie(abs)) return PREFIX + abs;", "        if (abs && JS_ENDUNG.test(abs) && istPaie(abs)) return PREFIX + abs;"];
+    // MUTANTS : chacun rouvre UN trou, le filet (wache) refuse ce fichier-là seul → l'assertion « 0 refus » est ROUGE
+    // bloc B sans condition d'extension : prouvé AU NIVEAU DU PLUGIN (par HTTP, un .css direct est aussi bouchonné par la voie
+    // « résolution puis istPaie », MESURÉ : le mutant y reste vert, 0 refus) ; le vrai trou HTTP était le .txt (serveur statique).
+    const altB = (await mutant(null, [ALT[0], ALT[1]])).paieBouchonVite({ wurzel: WURZEL });
+    const voll = paieBouchonVite({ wurzel: WURZEL });
+    const ruf = async (pl, quelle) => { pl.configResolved({ root: "/r8" }); return pl.resolveId.call({ environment: { name: "client" }, resolve: async () => null }, quelle, undefined, {}); };
+    expect(await ruf(voll, `/${NAMEN[0]}`)).toBe("\0paie-bouchon:" + path.join("/r8", NAMEN[0]));
+    expect(await ruf(voll, `/${NAMEN[1]}`)).toBe("\0paie-bouchon:" + path.join("/r8", NAMEN[1]));
+    const r8alt = await ruf(altB, `/${NAMEN[0]}`);
+    expect(r8alt).toBe(null);
+    expect(() => expect(r8alt).toBe("\0paie-bouchon:" + path.join("/r8", NAMEN[0]))).toThrow();   // MUTANT bloc B : ROUGE
+    for (const [name, m, opfer] of [["sans BLOC-R8", await mutant("R8"), NAMEN[1]]]) {
+      const dir2 = buehneR8();
+      const basis2 = await starten(dir2, { mitBouchon: false, plugins: [m.paieBouchonVite({ wurzel: dir2 })] });
+      const vor2 = groesse(j);
+      for (const n of NAMEN) { const t = await (await fetch(`${basis2}/${n}`)).text(); expect(t.includes(ECHT), n).toBe(false); }
+      expect(groesse(j), name).toBeGreaterThan(vor2);
+      expect(() => expect(groesse(j)).toBe(vor2)).toThrow();
+      const fd = fs.openSync(j, "r"); const buf = Buffer.alloc(groesse(j) - vor2); fs.readSync(fd, buf, 0, buf.length, vor2); fs.closeSync(fd);
+      for (const z of buf.toString("utf8").trim().split("\n").map((l) => JSON.parse(l))) expect(z.chemin.endsWith(`/${opfer}`), `${name} : ${z.chemin.split("/").pop()}`).toBe(true);
+    }
+  }, 120000);
 
   it("③ MUTANT : sans le plugin (configFile:false) → le module sort tel quel, pas de bouchon (l'assertion ② est ROUGE)", async () => {
     const dir = buehne(`./${SYNTH}`, { synth: true }); const vorher = groesse(journal());

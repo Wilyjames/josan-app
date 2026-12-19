@@ -60,7 +60,7 @@ function indexBauen(wurzel) {
 //       nu bouchonnerait ces 2 faux positifs). Identifiant = le chemin joint (comme aujourd'hui pour un import avec extension). Un
 //       spécifieur SANS extension (1 seul dans src au 19.12) garde l'ancienne voie (résolution) pour garder le même identifiant.
 //   (b) requête DIRECTE, sans importeur, dans l'environnement « client » du serveur de vite (URL « /x.js », « /@fs/… » ou chemin
-//       absolu) : bouchon par le nom. Hors « client » (fichiers de banc chargés par vitest), rien ne change.
+//       absolu) : bouchon par le nom, quelle que soit l'extension (K-REVUE-4 R8 : .css, .txt ; load rend "" pour eux). Hors « client » (fichiers de banc chargés par vitest), rien ne change.
 //   (c) apply inchangé : sous vitest seulement, jamais au build.
 const JS_ENDUNG = /\.(m?js|jsx|cjs|tsx?)$/;
 export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
@@ -70,6 +70,18 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
     enforce: "pre",
     apply: () => !!process.env.VITEST && process.env.PAIE_ECHT !== "1",
     configResolved(c) { wurzelServer = c && c.root ? c.root : null; },
+    // BLOC-R8 début (K-REVUE-4 R8) : une requête DIRECTE d'un fichier de paie que vite ne transforme pas (.txt, .md, .json…) est servie
+    // par le serveur de fichiers statiques, HORS des plugins : ce middleware, posé avant ceux de vite, répond "" par le NOM, sans lecture.
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        let url; try { url = decodeURIComponent(String(req.url || "").split("?")[0].split("#")[0]); } catch { return next(); }
+        const basis = wurzelServer || wurzel;
+        const abs = url.startsWith("/@fs/") ? url.slice(4) : (url.startsWith("/") ? path.join(basis, url) : null);
+        if (!abs || !istPaie(abs) || JS_ENDUNG.test(abs) || /\.css$/.test(abs)) return next();   // JS et CSS : bouchon par resolveId/load
+        res.statusCode = 200; res.setHeader("content-type", "text/plain; charset=utf-8"); res.end("");
+      });
+    },
+    // BLOC-R8 fin
     async resolveId(source, importer, options) {
       if (istPgliteSpez(source.split("?")[0])) throw new PgliteRefus(source, "pglite-resolution");   // n°46 : avant tout, même sans importeur, même dans la paie
       // BLOC-B début (b) : requête directe sans importeur, environnement client du serveur
@@ -77,7 +89,7 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
         const url = source.split("?")[0].split("#")[0];
         const basis = wurzelServer || wurzel;
         const abs = url.startsWith("/@fs/") ? url.slice(4) : (url.startsWith(basis + "/") ? url : (url.startsWith("/") ? path.join(basis, url) : null));
-        if (abs && JS_ENDUNG.test(abs) && istPaie(abs)) return PREFIX + abs;
+        if (abs && istPaie(abs)) return PREFIX + abs;   // K-REVUE-4 R8 : toute extension (un .css ou un .txt de paie servi en direct aussi)
       }
       // BLOC-B fin
       if (!importer) return null;
@@ -105,7 +117,7 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
       const ziel = id.slice(PREFIX.length);
       if (!idx) idx = indexBauen(wurzel);
       const e = idx.get(ziel) || { noms: new Set(), defaut: false };
-      const css = /\/src\/styles\//.test(ziel.split(path.sep).join("/")) || /\.css$/.test(ziel);
+      const css = /\/src\/styles\//.test(ziel.split(path.sep).join("/")) || /\.css$/.test(ziel) || /\.txt$/.test(ziel);   // K-REVUE-4 R8 : un .txt de paie rend "" aussi (aucune lecture)
       // Code : une fonction NEUTRE (rend undefined), pas une qui lève : l'app appelle des setters de paie AU CHARGEMENT
       // (src/data/backendFlag.js:413, lohnEntscheideQuelle(schalterAn)…) ; un bouchon qui lève casserait tout banc qui charge l'app.
       // PAIE_BOUCHON=streng rend la version qui lève (pour prouver qu'un banc n'appelle pas la paie).
