@@ -9,3 +9,5 @@
 
 Rien de médical n'entre dans la Schadenmeldung (elle se lit au Fuhrpark) : la blessure se déclare par la voie du
 Verbandbuch (`lesen.verbandbuch`). **Banc** : `src/__tests__/audit-l6/l6-unfall-verletzt-und-stand.test.js`.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).

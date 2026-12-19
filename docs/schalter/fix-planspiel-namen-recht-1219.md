@@ -3,6 +3,7 @@
 **Clé** : `read_from["fix:planspiel_namen_recht_1219"]` = "an". Livrée AUS.
 **Profil** : jedes Profil mit Planspiel — „Mein Zwilling“, Reiter „Planspiel“ (Innere der Elemente, Baustellen der Stadt). Namen sieht, wer das Recht `ansicht.plan` (Menü: Wochenplan) in role_permissions hat.
 **Rückweg** : clé absente, illisible ou différente de "an" → `host/namenRecht.js#namenNachRecht` rend null et l'appelant garde son expression d'avant (`PLANSPIEL_PROFILE.includes(profil)`), à l'octet (banc ①).
+**Valeurs par défaut posées** : le droit `ansicht.plan` (source : `lib/rechte.js`, table role_permissions vivante, sinon le standard du catalogue = les 15 profils du bureau).
 
 **Pourquoi** : CORRECTIONS-AUDIT A39 — `host/innen.js` (et `host/appDaten.jsx`, les noms des Baustellen) ouvraient les noms des Mitarbeiter par une liste écrite à la main (`schalter.js#PLANSPIEL_PROFILE`) : une ouverture de données personnelles hors de role_permissions.
 

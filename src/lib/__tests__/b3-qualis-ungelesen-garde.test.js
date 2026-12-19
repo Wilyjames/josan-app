@@ -32,7 +32,7 @@
 //  tombe pas quand on casse ce qu'il surveille ne prouve rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { quelle, appAllein } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)

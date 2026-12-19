@@ -8,6 +8,7 @@
 //  puis AVEC. Sous AUS, les deux mondes écrivent les mêmes lignes et rendent les mêmes comptes.
 //  G4FIX_OHNE=1 : la migration n'est pas posée (le banc doit être rouge). Comptes, textes INVENTÉS.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
@@ -100,7 +101,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   const alle = migrationsListe();
   for (const f of alle) if (f !== FIX) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   await q("insert into auth.users (id, email) values ($1, 'g4f-ma@g4f.test'), ($2, 'g4f-el@g4f.test')", [MA_KONTO, EL_KONTO]);
   await q("insert into public.profiles (id, email, role, drole, name, aktiv, mitarbeiter_id) values ($1, 'g4f-ma@g4f.test', 'mitarbeiter', 'mitarbeiter', 'Ge Vier', true, $2)", [MA_KONTO, MA]);
@@ -169,7 +170,7 @@ describe("G4-fix · réserve 1 — un renvoi rend l'Erinnerung d'étage 1, un si
     for (const n of NAMEN) { expect(gruen.md5[n]).not.toBe(VORHER[n]); expect(kopf).toContain(gruen.md5[n]); }
   });
   it("⑦ l'inverse rend l'état de 198000 (les trois corps de production)", async () => {
-    await db.exec(fs.readFileSync(new URL("../../../supabase/rollback/" + INVERSE, import.meta.url), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(new URL("../../../supabase/rollback/" + INVERSE, import.meta.url), "utf8")));
     expect(await md5()).toEqual(VORHER);
     expect(await attribute()).toEqual(rot.attr);
   });

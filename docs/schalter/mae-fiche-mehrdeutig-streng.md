@@ -26,3 +26,5 @@ Aucun texte neuf : l'écran emploie ses phrases « ohne Akte » existantes.
 
 ## À contrôler avant d'allumer
 Deux fiches au même nom en base, une session sans `mitarbeiter_id` : MA Plan ne montre plus les Schichten de l'homonyme. Et le cas courant (nom unique) reste inchangé.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19580` (`meineFiche`).

@@ -8,6 +8,7 @@
 //  ③ « Beleg verloren » : le MA déclare ; le Belegverlust (règle bureau) lui reste fermé ; le bureau écrit comme avant ;
 //  ④ rejouable, ROLLBACK.   DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -164,7 +165,7 @@ describe("T04 · serveur : corriger, retirer, « Beleg verloren » (règle MA de
     expect(r1.teile.anfragen.form).toBe("schalter");
     const avant = (await ohne.query("select regel from public.app_state_ma_schreibregel where muster = 'state:fuelreq'")).rows[0].regel;
     expect(r1.teile.anfragen.aus, "AUS = la partie d'aujourd'hui").toEqual(avant.teile.anfragen);
-    await mit.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+    await mit.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
     expect(await lire()).toEqual(r1);
     await mit.exec("update public.app_state_ma_schreibregel set regel = jsonb_set(regel, '{teile,anfragen}', regel #> '{teile,anfragen,aus}') where muster = 'state:fuelreq' and regel #>> '{teile,anfragen,schalter}' = 'kraftstoff:ma_nachtraeglich'");
     expect(await lire()).toEqual(avant);

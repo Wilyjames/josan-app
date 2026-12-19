@@ -20,7 +20,7 @@
 //  Contre-épreuves : chaque règle est mutée (ligne de source ou nœud injecté dans la page) → le contrôle doit rougir.
 //  REGELN_SONDE=<fichier> : écrit les constats au lieu d'échouer (pour le rapport).
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { execFileSync } from "node:child_process";

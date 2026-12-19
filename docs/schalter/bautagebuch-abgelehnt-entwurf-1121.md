@@ -25,3 +25,5 @@ Le serveur rejuge tout (`bautagebuch_schreiben`) ; le rejeu ; « Verstanden » ;
 
 ## Retour arrière
 Retirer la valeur.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19961` (`LageMitarbeiter`).

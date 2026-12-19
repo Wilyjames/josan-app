@@ -21,6 +21,7 @@
 // scénarios, et entre avant/après sur la même machine.
 //   node scripts/r33/spiegel-dokumente-bank.mjs [--n 982] [--tours 5] [--m 3] [--json f]
 // =============================================================================
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -35,7 +36,7 @@ const MIG = path.join(process.cwd(), "supabase", "migrations");
 
 const db = new PGlite({ extensions: { pgcrypto } });
 await db.exec(SUPABASE_DEKOR);
-for (const f of await migrationsReihenfolge(MIG)) await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8")));
+for (const f of await migrationsReihenfolge(MIG)) await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8"))));
 
 // Un document de la forme de dokumentAblage (≈ 8,7 Ko, comme Staging).
 const fueller = (n) => "x".repeat(n);

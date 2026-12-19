@@ -17,6 +17,7 @@
 //
 //   node scripts/w2-kv/trigger-messung.mjs            (TOURS=9 par défaut)
 // =============================================================================
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -30,7 +31,7 @@ const TOURS = Number(process.env.TOURS || 9);
 const db = new PGlite({ extensions: { pgcrypto } });
 await db.exec(SUPABASE_DEKOR);
 for (const f of await migrationsReihenfolge(MIG)) {
-  await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8")));
+  await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8"))));
 }
 const trg = (await db.query(
   `select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname like 'trg_95_%'`)).rows.map((r) => r.tgname);

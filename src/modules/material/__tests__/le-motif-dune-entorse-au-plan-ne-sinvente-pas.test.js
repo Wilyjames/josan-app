@@ -21,7 +21,7 @@
 //  défaut ; et la porte, laissée seule, refuse bien et n'écrit rien.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";

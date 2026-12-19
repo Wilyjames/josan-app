@@ -8,7 +8,7 @@
 //    qui lisent ces tables est épinglée, et src/ ne les cite que dans le registre des sources.
 //  Aucune migration. DONNÉES INVENTÉES, PGlite locale.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen } from "../droits-fuites/_basis.js";

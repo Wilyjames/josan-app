@@ -19,6 +19,7 @@
 //  ⑥ Frist 30 jours (constante) ; ⑦ rejouable.
 //  ROUGE SANS LE FIX : EXT21_OHNE=1 (la base sans la migration).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { r32Base } from "../w4/_r32.js";
@@ -315,7 +316,7 @@ describe("⑥ la Frist (30 jours, constante)", () => {
 describe("⑦ rejouable", () => {
   it("la migration jouée deux fois : un seul déclencheur, le Papierkorb garde ses lignes et marche", async () => {
     const n0 = (await q("select count(*)::int n from public.papierkorb"))[0].n;
-    await db.exec(readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
+    await db.exec(__anwenden(() => readFileSync("supabase/migrations/" + MIGRATION, "utf8")));
     // 28.10.2026 (EXT-21 Stufe 2, 20261030300000) : un second trg_93 (trg_93_app_state_listen_papierkorb) existe
     // désormais ; la zusicherung reste « un seul déclencheur de la Stufe 1 », par son nom.
     expect((await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_93_dokumente_papierkorb'"))[0].n).toBe(1);

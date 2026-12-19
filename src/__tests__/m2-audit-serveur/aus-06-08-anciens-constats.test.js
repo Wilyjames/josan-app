@@ -20,6 +20,7 @@
 //  AUS-08 : werksreset_tabellen jugé sur config.write (20260912370000 l.54).
 //    Correction 20261111429520 sous read_from["werksreset.nur_sonderrecht"].
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code, DROLES } from "../droits-fuites/_basis.js";
 import { wKey } from "../../modules/bestaetigung/logic.js";
@@ -103,7 +104,7 @@ describe("AUS-06 — le « true » final d'app_state_lesbar", () => {
     const def = (await db.query("select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure) d")).rows[0].d;
     expect(def.split("/* 20261111429500 AUS-06 */").length).toBe(2);
     const fs = await import("node:fs");
-    await db.exec(fs.readFileSync("supabase/migrations/20261111429500_aus06_lesbar_ohne_else.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/20261111429500_aus06_lesbar_ohne_else.sql", "utf8")));
     const def2 = (await db.query("select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure) d")).rows[0].d;
     expect(def2).toBe(def);
     const r = await als(db, "fahrgemeinschaft", () => code(db.query("select public.app_state_lese_rest_urteil('x')")));
@@ -164,7 +165,7 @@ describe("AUS-08 — Werksreset : sonder.werksreset sous interrupteur", () => {
     const def = (await db.query(q)).rows[0].d;
     expect(def.split("/* 20261111429520 AUS-08 */").length).toBe(2);
     const fs = await import("node:fs");
-    await db.exec(fs.readFileSync("supabase/migrations/20261111429520_aus08_werksreset_nur_sonderrecht.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/20261111429520_aus08_werksreset_nur_sonderrecht.sql", "utf8")));
     expect((await db.query(q)).rows[0].d).toBe(def);
   }, 120000);
 });

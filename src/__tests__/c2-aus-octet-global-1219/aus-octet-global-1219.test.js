@@ -18,9 +18,11 @@
 //   3. instants ISO (« 2026-12-18T10:00:00.000Z ») → « ISO ».
 //   Rien d'autre n'est touché (texte, classes, styles, attributs : à l'octet). L'horloge de la page est de plus figée
 //   (2026-12-18T10:00:00Z, fuseau Europe/Berlin, de-DE) : les heures masquées ne sont qu'une ceinture.
-//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai par CE fichier, au moyen
-//  de la SEULE commande `node scripts/c2-aus-octet/referenz-schreiben.mjs` (C1, après chaque pose ; deux passes, octet
-//  identique exigé) ; ailleurs (train c2) le banc rejoue et attend la même empreinte partout.
+//  RÉFÉRENCE (K-EMPREINTES, 19.12) : AUCUNE empreinte enregistrée. Le « avant » est CALCULÉ au moment du banc : le même relevé est
+//  rendu avec le code de la base (worktree détaché de `git merge-base HEAD origin/reprise/pose-1218-n-essai`, le NOM de la branche ;
+//  _basisWurzel.js) et le code d'aujourd'hui, clés c2 absentes ou à « aus » ; les deux doivent être identiques à l'octet. Base
+//  introuvable → Error « NON PROUVÉ » (rouge). aus-octet-global-1219.json ne porte plus que deux LISTES DE NOMS DE CLÉS (basis, c2).
+//  Contre-épreuve de la base : un écart injecté dans le code d'avant (worktree) → ROUGE ; base absente → ROUGE « NON PROUVÉ ».
 //  Clés c2 (écriture) = registre c2 ∪ clés dont le premier commit dans src/ est de COMPTE2 (scripts/c2-aus-octet/c2-schluessel.mjs).
 //  LAGE VOLL (I148e) : la scène monte l'écran de l'app `V2LageVoll` (datenWahl), SANS Kopie en prop. Clé
 //  concept:v2_echte_daten_1217 AN (scène B) : un état réel inventé (_echtWelt.js `echtStand`) est déposé comme le relais
@@ -33,13 +35,17 @@
 //  rend vide (`buehneFuerZweig`) ; seul le Pilot y a droit, et la référence l'attend vide (clé c2 pilot_1219 éteinte).
 //  Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
+import os from "node:os";
+import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { css } from "../../styles.js";
 import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
+import { execFileSync } from "node:child_process";
+import { essaiBasis, prodBasis, posieren } from "./_basisWurzel.js";
 
 const DATEI = new URL("./aus-octet-global-1219.json", import.meta.url);
 const WURZEL = process.cwd();
@@ -60,15 +66,16 @@ const ZUGANG_ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", 
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
 
 // Fichiers de paie : JAMAIS lus, même pour y chercher une clé.
-const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/;
+const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn|(^|\/)lohn/i;   // I173 : /i (LohnAusgleichHinweis.jsx était OUVERT : « lohn » ratait « Lohn »)
 
 /** Toutes les clés c2 lues par src/ (hors tests, hors paie), triées. */
-export function c2Schluessel() {
+export function c2Schluessel(WURZEL = process.cwd()) {
   const s = new Set(ZUGANG_ALLE.map((k) => `concept:v2_${k}`));
   const gehen = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       const rel = path.relative(WURZEL, p).split(path.sep).join("/");
+      if (LOHN.test(rel) || /lohn/i.test(e.name)) continue;   // I173 : paie écartée par son NOM, AVANT stat et lecture
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
       if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel)) continue;
       for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]);
@@ -105,6 +112,7 @@ window.__geladen = [FAUL, RECHTE, FIXSICHT].map((m) => Object.keys(m).length);
 // et, vide, remplie explicitement avec le même \`faul\` (comme FaulerBildschirm.jsx:216). Branche sans appTor.js (prod) : ligne ôtée.
 import * as TOR from "src/modules/v2/kern/appTor.js";   // TOR-PORTE
 window.__faulVorher = typeof TOR.appTorTeil("faul"); if (typeof TOR.appTorTeil("faul") !== "function") TOR.appTorSetzen({ faul: FAUL.faul }); window.__faul = typeof TOR.appTorTeil("faul");   // TOR-PORTE
+TOR.appTorSetzen({ hatRecht: RECHTE.hatRecht, meineProfile: FIXSICHT.meineProfile }); window.__porteA61 = ["faul", "hatRecht", "meineProfile"].map((k) => typeof TOR.appTorTeil(k));   // TOR-PORTE · I157e : hatRecht et meineProfile aussi, remplis à la main et relus
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -182,7 +190,7 @@ window.__zeigen = (szene, karte, akteur) => {
 
 /** Un écran absent de la branche (ex. pilot/pilotHost.jsx sur la prod 3da90656fb) n'est pas dans l'app : il ne montre
  *  rien. Son import devient un composant vide (« () => null ») ; la liste est rendue pour le rapport. */
-export function buehneFuerZweig() {
+export function buehneFuerZweig(WURZEL = process.cwd()) {
   const fehlt = [];
   const quelle = BUEHNE.replace(/^import \{ ([A-Za-z0-9_]+) \} from "(src\/modules\/v2\/[^"]+)";$/gm, (zeile, name, datei) => {
     if (fs.existsSync(path.join(WURZEL, datei))) return zeile;
@@ -216,9 +224,10 @@ async function szeneC() {
   }
   const geladen = await page.evaluate(() => window.__geladen);
   const faul = await page.evaluate(() => [window.__faulVorher, window.__faul]);
+  const porte = await page.evaluate(() => window.__porteA61 || null);   // I157e
   const stoer = [...page.anfragen.map((x) => `réseau : ${x}`), ...page.fehler.map((x) => `erreur : ${x}`)];
   await page.context().close();
-  return { out, geladen, faul, stoer };
+  return { out, geladen, faul, porte, stoer };
 }
 
 // Les scènes, dans l'ordre (lu dans la page pour que la liste soit celle du banc, pas une copie).
@@ -277,7 +286,7 @@ async function releve(k, nom = "x", { kopieZwingen = false } = {}) {
 const ecarts = (ist, soll) => Object.keys({ ...soll, ...ist }).filter((n) => JSON.stringify(ist[n]) !== JSON.stringify(soll[n]));
 
 /** Les clés c2 du registre du compte 2 (docs/plan-1217/compte2/REGISTRE-C2.md), s'il est là. */
-function registerSchluessel() {
+function registerSchluessel(WURZEL = process.cwd()) {
   const p = path.join(WURZEL, "docs/plan-1217/compte2/REGISTRE-C2.md");
   if (!fs.existsSync(p)) return [];
   return [...new Set([...fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)].map((m) => m[0]))].sort();
@@ -296,44 +305,49 @@ const karteA = (wert, extra = {}) => ({ ...(wert === undefined ? {} : Object.fro
 const karteB = (wert, extra = {}) => ({ ...Object.fromEntries(BASIS.map((k) => [k, "an"])), ...(wert === undefined ? {} : Object.fromEntries(C2.map((k) => [k, wert]))), ...DIAG_AN, ...extra });
 
 // ── CONTRE-ÉPREUVE PROD (#205-bis) ────────────────────────────────────────────────────────────────────────────────────
-// aus-octet-prod-3da9.json : écrit sur la prod 3da90656fb (AUS_OCTET_PROD_SCHREIBEN=1, dans une copie de la prod où ce
+// K-EMPREINTES : la prod n'est plus un json figé sur 3da90656fb ; elle est rendue au moment du banc (worktree de PROD-SHA). Avant : « écrit sur la prod 3da90656fb, dans une copie de la prod où ce
 // banc et aus-octet-global-1219.json sont posés). Scène A = tout éteint ; scène P = « clés de prod » : les clés V2 lues
 // par la prod hors clés c2 (liste c2 de la référence + registre), à « an » ; tout le reste absent. Rejouée ici avec
 // TOUTES les clés c2 (et toute clé inconnue de la prod) absentes.
 // Chaque écart restant est NOMMÉ ci-dessous (écran, classe, commit, propriétaire) : un écart de plus, ou un de moins,
 // fait échouer le banc. Classes : (a) clé non c2 allumée ; (b) C2-ZUGANG sans clé, voulu par C1 (règle F17) ;
 // (c) changement de contenu C1 ; (d) autre = vrai écart.
-const PROD_DATEI = new URL("./aus-octet-prod-3da9.json", import.meta.url);
-// Relevé du 19.12 (essai 229fb3c467 contre prod 3da90656fb) : aucune classe (d).
+// Relevé du 19.12 (essai contre la prod PROD-SHA, rendue au moment du banc) : aucune classe (d). K-EMPREINTES : contre la prod d'aujourd'hui
+// « P · stadt » et « P · terrainMa » ne sont plus des écarts (constat du banc) : ils sortent de la liste.
 export const PROD_ABWEICHUNGEN = {
   "A · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · stadt": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
   "P · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
   "P · lage": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
   "P · terrainLeitung": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
-  "P · terrainMa": { klasse: "a", commit: "37181e7807", wer: "REPRISE", grund: "concept:v2_echte_daten_1217 AN : MaEcht plante sur la prod (q null, « reading length »), corrigé après la prod" },
 };
 let PROD = null;
 let PROD_BASIS = [];
 const karteP = () => Object.fromEntries(PROD_BASIS.map((k) => [k, "an"]));
 
+/** K-EMPREINTES : le script de la scène, assemblé avec LE code de la racine `dir` (un worktree de la base) par un enfant node. */
+async function skriptVon(dir, name) {
+  const { quelle, fehlt } = buehneFuerZweig(dir);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `aus-szene-${name}-`));
+  try {
+    const sz = path.join(tmp, "szene.jsx"); const aus = path.join(tmp, "szene.js");
+    fs.writeFileSync(sz, quelle);
+    try { execFileSync("node", [fileURLToPath(new URL("./_basisBuendel.mjs", import.meta.url)), dir, sz, aus], { cwd: dir, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 }); }
+    catch (e) { throw new Error(`NON PROUVÉ : assemblage de la base ${name} impossible — ${String((e && e.stderr) || e.message).split("\n").filter(Boolean).slice(0, 3).join(" ")}`); }
+    const skript = fs.readFileSync(aus, "utf8");
+    if (/^window\.__buendelFehler/.test(skript)) throw new Error(`NON PROUVÉ : assemblage de la base ${name} impossible — ${skript.slice(0, 200)}`);
+    return { skript, fehlt };
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+const BASISSTAND = {};   // le « avant » CALCULÉ : l'essai (merge-base) et la prod (PROD-SHA), rendus au moment du banc
+
 beforeAll(async () => {
   SCHLUESSEL = c2Schluessel();
-  if (process.env.AUS_OCTET_PROD_SCHREIBEN === "1") {
-    const c2 = new Set([...JSON.parse(fs.readFileSync(DATEI, "utf8")).c2, ...registerSchluessel()]);
-    PROD_BASIS = SCHLUESSEL.filter((k) => !c2.has(k));
-    const c = await chromiumOeffnen();
-    B = { browser: c.browser, skript: await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig())) };
-    const a = await releve(karteA(undefined), "PA"); const pp = await releve(karteP(), "PP");
-    fs.writeFileSync(PROD_DATEI, `${JSON.stringify({ quelle: "prod 3da90656fb", fehlt: FEHLT, basis: PROD_BASIS, stoer: [...a.stoer, ...pp.stoer], a: a.out, p: pp.out }, null, 1)}\n`);
-    return;
-  }
-  if (fs.existsSync(PROD_DATEI)) { PROD = JSON.parse(fs.readFileSync(PROD_DATEI, "utf8")); PROD_BASIS = PROD.basis; }
   if (process.env.AUS_OCTET_SCHREIBEN === "1" && process.env.AUS_OCTET_AN) throw new Error("AUS_OCTET_AN est un diagnostic : jamais avec AUS_OCTET_SCHREIBEN");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
     // I148d : la liste c2 = registre ∪ clés dont le premier commit dans src/ est de COMPTE2 (git ; « Claude… » = ANOMALIE
     // AUTEUR, comptée c2), calculée par scripts/c2-aus-octet/referenz-schreiben.mjs et passée ici ; sans elle, pas
     // d'écriture (une clé c2 hors registre finissait dans `basis`, « an » en scène B, jamais vérifiée à AUS).
+    // K-EMPREINTES : ce qui s'écrit ici n'est qu'une LISTE DE NOMS DE CLÉS (basis, c2), jamais une empreinte de rendu.
     if (!process.env.AUS_OCTET_C2_DATEI) throw new Error("AUS_OCTET_SCHREIBEN : passer par node scripts/c2-aus-octet/referenz-schreiben.mjs");
     const reg = new Set([...registerSchluessel(), ...JSON.parse(fs.readFileSync(process.env.AUS_OCTET_C2_DATEI, "utf8")).c2]);
     BASIS = SCHLUESSEL.filter((k) => !reg.has(k));
@@ -341,16 +355,35 @@ beforeAll(async () => {
   C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
   const c = await chromiumOeffnen();
   if (!c.browser) { B = { grund: c.grund }; return; }
-  B = { browser: c.browser, skript: await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig())) };
+  const heute = await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig()));
+  B = { browser: c.browser, skript: heute };
+  // ── le « avant », CALCULÉ au moment du banc (aucune empreinte enregistrée, aucun sha dans ce fichier) ──────────────────
+  // Une base introuvable lève « NON PROUVÉ » : le banc est ROUGE, jamais vert.
+  const essai = posieren(WURZEL, essaiBasis(WURZEL), "essai");
+  try {
+    B.skript = (await skriptVon(essai.dir, "essai")).skript;
+    BASISSTAND.essai = { sha: essai.sha, a: await releve(karteA(undefined), "EA"), b: await releve(karteB(undefined), "EB") };
+  } finally { B.skript = heute; essai.ent(); }
+  const prod = posieren(WURZEL, prodBasis(WURZEL), "prod");
+  try {
+    const sk = await skriptVon(prod.dir, "prod");
+    // clés « prod » = les clés V2 lues par la prod, hors clés c2 (liste c2 + registre de la branche)
+    const c2Set = new Set([...JSON.parse(fs.readFileSync(DATEI, "utf8")).c2, ...registerSchluessel()]);
+    PROD_BASIS = c2Schluessel(prod.dir).filter((k) => !c2Set.has(k));
+    B.skript = sk.skript;
+    const pa = await releve(karteA(undefined), "PA"); const pp = await releve(karteP(), "PP");
+    PROD = { quelle: `prod ${prod.sha.slice(0, 10)} (PROD-SHA)`, fehlt: sk.fehlt, basis: PROD_BASIS, stoer: [...pa.stoer, ...pp.stoer], a: pa.out, p: pp.out };
+  } finally { B.skript = heute; prod.ent(); }
   STAND.c = await szeneC();
   STAND.a = await releve(karteA(undefined), "A");
   STAND.b = await releve(karteB(undefined), "B");
-  if (PROD) STAND.p = await releve(karteP(), "P");
+  STAND.p = await releve(karteP(), "P");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
-    fs.writeFileSync(DATEI, `${JSON.stringify({ quelle: "reprise/pose-1218-n-essai (tête nue)", basis: BASIS, c2: C2, a: STAND.a.out, b: STAND.b.out }, null, 1)}\n`);
+    fs.writeFileSync(DATEI, `${JSON.stringify({ quelle: "listes de clés seulement (aucune empreinte de rendu)", basis: BASIS, c2: C2 }, null, 1)}\n`);
   }
-  REF = JSON.parse(fs.readFileSync(DATEI, "utf8"));
-}, 900000);
+  // la référence des tests = le rendu de la base calculée (essai : merge-base avec origin/reprise/pose-1218-n-essai)
+  REF = { basis: BASIS, a: BASISSTAND.essai.a.out, b: BASISSTAND.essai.b.out };
+}, 1800000);
 afterAll(async () => { if (B && B.browser) await B.browser.close(); });
 
 describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, à l'octet (Chromium, sans réseau)", () => {
@@ -376,6 +409,8 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     // porte appTor remplie : faul est une fonction (sauf branche sans appTor.js, la prod)
     if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE FAUL : ${STAND.c.faul.join(" → ")}\n`);
     expect(STAND.c.faul[1]).toBe(FEHLT.includes("src/modules/v2/kern/appTor.js") ? "ohne-tor" : "function");
+    // I157e : faul, hatRecht, meineProfile sont tous trois des fonctions dans la porte (branche sans appTor.js : ligne ôtée → null)
+    expect(STAND.c.porte).toEqual(FEHLT.includes("src/modules/v2/kern/appTor.js") ? null : ["function", "function", "function"]);
     const pilotFehlt = FEHLT.includes("src/modules/v2/ansicht/pilot/pilotHost.jsx");
     const befund = [];
     for (const [szene, { knoten, fehlt }] of Object.entries(STAND.c.out)) {
@@ -412,8 +447,8 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     }
   }, 900000);
 
-  it("contre-épreuve prod 3da90656fb : seuls les écarts nommés (PROD_ABWEICHUNGEN), clés c2 absentes", () => {
-    expect(PROD, "aus-octet-prod-3da9.json absent").not.toBeNull();
+  it("contre-épreuve prod (PROD-SHA, rendue au moment du banc) : seuls les écarts nommés (PROD_ABWEICHUNGEN), clés c2 absentes", () => {
+    expect(PROD, "prod non rendue").not.toBeNull();
     // erreurs de page SUR LA PROD (relevé) : seulement Terrain · Mitarbeiter en scène P (MaEcht, echte_daten_1217 AN, q null),
     // plantage corrigé après la prod par 37181e7807 (C1, « terrain + echte_daten AN ne fait plus planter Heute »)
     expect(PROD.stoer.filter((x) => !/^[A-Za-zü]+ · terrainMa · \d+ · [a-z]+ · erreur : Cannot read properties of undefined \(reading 'length'\)$/.test(x))).toEqual([]);
@@ -434,6 +469,28 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE KOPIE : ${rot.length}/12\n`);
     else expect(rot, "Kopie forcée en scène B : la Lage voll doit changer partout").toHaveLength(12);
   }, 900000);
+
+  it("contre-épreuve du « avant » : un écart injecté dans le code de la base (worktree) → la comparaison est ROUGE", async () => {
+    const w = posieren(WURZEL, essaiBasis(WURZEL), "mutation");
+    const heute = B.skript;
+    try {
+      const datei = path.join(w.dir, "src/modules/v2/ansicht/lage/V2LageVoll.jsx");
+      const alt = fs.readFileSync(datei, "utf8"); const marke = 'data-anker="v2.lage.voll"';
+      expect(alt.split(marke).length - 1, "ancre de la Lage voll dans la base").toBe(1);
+      fs.writeFileSync(datei, alt.replace(marke, `${marke} data-mutation="1"`));
+      B.skript = (await skriptVon(w.dir, "mutation")).skript;
+      const r = await releve(karteB(undefined), "M");
+      const d = ecarts(r.out, STAND.b.out);
+      expect(d.length, "l'écart injecté dans la base doit rougir la comparaison").toBeGreaterThan(0);
+      expect(d.some((k) => k.split(" · ")[1] === "lageVoll"), "la scène Lage voll doit rougir").toBe(true);
+    } finally { B.skript = heute; w.ent(); }
+  }, 900000);
+
+  it("base introuvable → Error « NON PROUVÉ » (jamais un vert) : référence de l'essai absente, PROD-SHA absent", () => {
+    expect(() => essaiBasis(WURZEL, "origin/reprise/gibt-es-nicht-1219")).toThrow(/^NON PROUVÉ/);
+    expect(() => prodBasis(WURZEL, "origin/reprise/gibt-es-nicht-1219")).toThrow(/^NON PROUVÉ/);
+    expect(() => posieren(WURZEL, "0".repeat(40), "nirgends")).toThrow(/^NON PROUVÉ/);
+  });
 
   it("Mitarbeiter (scènes A et B) : ni montant de paie, ni motif d'absence, ni ville, ni autre personne que lui", () => {
     const befund = [];

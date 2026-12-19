@@ -6,6 +6,7 @@
 //  l'Administrator, « eigene » à 4, Stopp = plafond) ; ④ la chaîne des inverses 670000 → 660000 → 650000 rend les corps de
 //  l'état 640000 à l'octet. Monde PGlite, comptes inventés ; aucune paie.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { serverBauen } from "../zwei-tabs-c1/_zwei-tabs.js";
@@ -23,7 +24,7 @@ beforeAll(async () => {
   await S.schalter({ "zwilling:regler_1213": "an", "zwilling:autopilot_1214": "an", "autopilot:plan_1214": "an", "concept:vernetzung_1217": "an" });
   // le monde remet role_permissions à la ligne de base de prod après les migrations : la saat de 650000 rejouée telle qu'en prod
   await S.q("delete from public.rechte_katalog where recht = $1", [R]);
-  await S.db.exec(fs.readFileSync(`supabase/migrations/${D124[0]}`, "utf8"));
+  await S.db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${D124[0]}`, "utf8")));
 }, 900_000);
 afterAll(async () => { if (S) await S.db.close(); });
 
@@ -113,7 +114,7 @@ describe("③bis la forme de la prod (relevé COORD 05:21Z) : toutes les actions
 
 describe("④ la chaîne des inverses rend l'état 640000", () => {
   it("670000⁻¹ → 660000⁻¹ → 650000⁻¹ : chaque corps = celui d'avant 650000, à l'octet ; fonctions neuves retirées", async () => {
-    for (const f of [...D124].reverse()) await S.db.exec(fs.readFileSync(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`, "utf8"));
+    for (const f of [...D124].reverse()) await S.db.exec(__anwenden(() => fs.readFileSync(`supabase/rollback/${f.replace(".sql", "_inverse.sql")}`, "utf8")));
     const src = ["20261214120200_autopilot_autonomie.sql", "20261219640000_v2_kein_40001.sql", "20261218160000_v2_selbst_faelle_2.sql", "20261213090000_zwilling_regler.sql",
       "20261214120800_regler_schnell.sql", "20261218450000_bereich_stopp.sql"].map((f) => fs.readFileSync(`supabase/migrations/${f}`, "utf8")).join("\n");
     for (const n of NAMEN) {

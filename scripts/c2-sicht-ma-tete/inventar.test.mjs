@@ -35,6 +35,7 @@ export const MA_V2_SCHIRME = Object.freeze({
   "src/modules/v2/quellen/montage.jsx": "tampon « Stand … » de la carte terrain — banc Chromium ①",
   "src/modules/v2/quellen/QuellStempel.jsx": "idem",
   "src/modules/v2/anschluss/QuellenBand.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre) — banc Chromium ①",
+  "src/modules/v2/anschluss/QuellenZeitVoll.jsx": "K-R3 : importé par QuellenBand.jsx, rendu seulement avec le droit plan (Mitarbeiter : refus avant) et la clé concept:v2_quellen_zeit_voll_1219 — non rendu",
   // K-R5 (19.12, décision COORD3 (A)) : les lignes par domaine du Büro. Ne peut PAS s'afficher pour un MA : importé par QuellenBand.jsx
   // seulement, que la carte terrain MA ne rend pas (aucune ancre — banc Chromium ①) ; clé concept:v2_domaenen_alle_1219 AUS → jamais monté ;
   // AN, chaque ligne passe le filtre des droits du Verlauf : sans droit, « nicht freigegeben » (ni chiffre ni V1). Couper l'import demandait

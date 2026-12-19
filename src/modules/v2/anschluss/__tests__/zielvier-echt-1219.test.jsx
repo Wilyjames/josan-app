@@ -31,7 +31,9 @@ const ALLE_V2 = (() => {
   geh(path.join(WURZEL, "src"));
   return [...aus].filter((k) => !/lohn/i.test(k));
 })();
-const karte = ({ echt, ziel }) => { const k = {}; for (const s of ALLE_V2) k[s] = "an"; k["concept:v2_echte_daten_1217"] = echt ? "an" : "aus"; k[V2_ZIEL_ECHT_SCHALTER] = ziel ? "an" : "aus"; schalterLeserSetzen(() => k); };
+// K-STEUERUNG-ECHT (c3) : concept:v2_steuerung_echt_1219 montre AUSSI le bloc réel (jamais l'exercice) ; « ziel AUS » = les DEUX clés
+// réelles AUS, sauf `steuerungEcht` explicite (③bis).
+const karte = ({ echt, ziel, steuerungEcht = ziel }) => { const k = {}; for (const s of ALLE_V2) k[s] = "an"; k["concept:v2_echte_daten_1217"] = echt ? "an" : "aus"; k[V2_ZIEL_ECHT_SCHALTER] = ziel ? "an" : "aus"; k["concept:v2_steuerung_echt_1219"] = steuerungEcht ? "an" : "aus"; schalterLeserSetzen(() => k); };
 afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _laufLeeren(); rechteLeeren(); });
 
 const ANKER = 'data-anker="v2.steuerung.ziel"';
@@ -84,6 +86,15 @@ describe("③ echte AN + ziel_echt AUS : pas de bloc", () => {
     appStandMelden(echtStand(), { an: () => true });
     const html = steuerung();
     expect(html).not.toContain(ANKER);
+    expect(html).not.toMatch(SPUR);
+  });
+  it("③bis K-STEUERUNG-ECHT : ziel_echt AUS mais steuerung_echt AN → le bloc RÉEL seul, 0 trace d'exercice", () => {
+    alsProfil("chefin"); karte({ echt: true, ziel: false, steuerungEcht: true });
+    appStandMelden(echtStand(), { an: () => true });
+    const html = steuerung();
+    const b = block(html);
+    expect(b).not.toBe(null);
+    expect(b).toContain("data-v2-ziel-echt");
     expect(html).not.toMatch(SPUR);
   });
 });

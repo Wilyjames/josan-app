@@ -20,7 +20,7 @@ import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEc
 import { UnternehmenEcht, KarteEcht } from "./ReelModi.jsx";   // F28 C2-ZWILLING-REEL : Unternehmen et Karte sur le plan réel (clé concept:v2_zwilling_reel_1219)
 import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
 import { appStand } from "../../anschluss/appStand.js";
-import { BueroEcht } from "./BueroEcht.jsx";
+import { BueroEcht } from "./BueroEcht.jsx"; import { echtZugangDazu } from "./echtZugang.jsx";   /* C2-ZWILLING-ECHT-ZUGANG (I167b) */
 import { stundenText } from "../../kern/index.js";
 import { kriseVollAn } from "../krise/schalter.js";
 import { Krise1640 } from "../krise/Krise1640.jsx";
@@ -32,7 +32,7 @@ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
-import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx";
+import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx"; import { steuerungEchtAn } from "./steuerungEcht.jsx";   // K-STEUERUNG-ECHT (c3, concept:v2_steuerung_echt_1219 AUS)
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 
@@ -47,8 +47,8 @@ function UebungBand() {
 }
 
 // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
-function ZielVier() { if (kopieGesperrt() && !zielEchtAn()) return null;   // echte AN : seulement le plan réel (clé ziel_echt AN), jamais l'exercice
-  const z = useZielEcht(useMemo(() => zielVergleich(), []));   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet)
+function ZielVier() { if (kopieGesperrt() && !zielEchtAn() && !steuerungEchtAn()) return null;   // echte AN : seulement le plan réel (clé ziel_echt ou steuerung_echt AN), jamais l'exercice
+  const z = useZielEcht(useMemo(() => zielVergleich(), []), { steuerung: true });   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet) ; K-STEUERUNG-ECHT : + la Steuerung réelle et la chaîne lue
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
       <NeuMarke />
@@ -106,7 +106,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
 
 /** `tabs` : [[clé, libellé], …] de l'hôte ; `zuTab(clé)` : ouvre l'onglet ; `onGehZu` : la navigation de l'app (facultative). */
 export function V2Steuerung({ tabs = [], zuTab = null, onGehZu = null }) {
-  if (!v2SteuerungAn()) return null;
+  if (!v2SteuerungAn() && !steuerungEchtAn()) return null;   // K-STEUERUNG-ECHT : l'accueil réel sans l'écran d'exercice
   return <SteuerungInhalt tabs={tabs} zuTab={zuTab} onGehZu={onGehZu} />;
 }
 
@@ -297,7 +297,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
 
 /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
 export function V2Szenarien({ zuTab = null, hier = false }) {
-  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return <section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>;
+  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return echtZugangDazu(<section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>, { Strategie: StrategieEcht, Buero: BueroEcht });   /* C2-ZWILLING-ECHT-ZUGANG (I167b) : fix:v2_zwilling_echt_zugang_1219 ; AUS : l'élément lui-même */
   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
 }
 

@@ -34,3 +34,5 @@ update public.app_config set value = value - 'komm:anfragen_nur_mit_recht' where
 ## Beweis
 Als Teamleiter (oder QM) Kommunikation › Anfragen öffnen : vorher Zeilen « LN prüfen » / « Bewerten » (wenn offen),
 nachher keine ; als LN-Büro (lnb) die LN-Zeilen weiterhin da, als Einsatzleitung die Bewertungen weiterhin da.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5810` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

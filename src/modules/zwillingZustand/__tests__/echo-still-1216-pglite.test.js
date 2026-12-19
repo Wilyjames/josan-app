@@ -8,6 +8,7 @@
 //   ⑤ même file servie, clé AUS ou AN ; l'inverse remet les corps d'hier
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -129,7 +130,7 @@ describe("⑤ même file servie ; l'inverse", () => {
     expect(an.fakten ?? an).toEqual(aus.fakten ?? aus);
   });
   it("l'inverse remet les corps d'hier et retire les déclencheurs", async () => {
-    await W.exec(fs.readFileSync("supabase/rollback/20261216100000_zwilling_echo_still_inverse.sql", "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261216100000_zwilling_echo_still_inverse.sql", "utf8")));
     expect((await q("select count(*)::int n from pg_trigger where tgname like 'trg_98_zwilling_echo_%'"))[0].n).toBe(0);
     expect((await q("select count(*)::int n from pg_proc where proname in ('zwilling_echo_melden', 'zwilling_echo_still_an')"))[0].n).toBe(0);
     for (const f of ["zwilling_netz_spiegeln", "zwilling_ereignisse_spiegeln", "zwilling_mz_auftraege_spiegeln", "zwilling_echtzeit_melden"]) {

@@ -48,3 +48,5 @@ boutons), `hotfix-digzw-1213-browser.test.js` (scène `__tests__/browser/hotfix-
 390/1440 × clair/sombre, aucun débordement, actions exécutées). Rapport : `docs/z1-rapports/hotfix-digzw-1213.md`.
 
 **Retour arrière** : retirer la valeur (aucune migration, rien d'écrit).
+
+**Profil** : Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

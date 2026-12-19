@@ -32,6 +32,13 @@ const SCHIRME = [
 ];
 const ausKarte = () => { const k = {}; for (const s of KARTE) k[s] = "an"; k["concept:v2_echte_daten_1217"] = "aus"; schalterLeserSetzen(() => k); };
 const datei = (name) => path.join(SCHREIBEN || DOSSIER, `${name}.${TZ}.html`);
+// Voie 2 (19.12, bissection COORD) : l'écart avec la prod 0cfa530676 est le SEUL nommé par c2-aus-octet-global (PROD_ABWEICHUNGEN,
+// d5ad28b54b C2-ZUGANG + ed9d8ce895 C2-LANGSAM : 2 règles @media 2.75rem dans V2Stil, sans clé, « voulu par C1, règle F17 »). Elles
+// sont retirées du rendu ACTUEL (une fois chacune, vérifié) ; tout le reste est comparé à l'octet. Une 3e différence → rouge.
+const F17 = ["@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}\n",
+  "@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}\n"];
+// Un écran sans feuille V2Stil (ZielSuchen, PläneNebeneinander) n'a aucune des deux : 0 ou 1 fois, la même pour les deux, jamais plus.
+const ohneF17 = (html) => { const n = F17.map((r) => html.split(r).length - 1); expect([0, 1]).toContain(n[0]); expect(n[1]).toBe(n[0]); return F17.reduce((t, r) => t.replace(r, ""), html); };
 
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT); try { globalThis.localStorage && globalThis.localStorage.clear(); } catch { /* sans stockage */ } });
 afterEach(() => { schalterLeserSetzen(null); vi.useRealTimers(); });
@@ -50,8 +57,9 @@ describe("② echte_daten AUS : chaque écran == base prod 0cfa530676, à l'octe
     if (SCHREIBEN) { fs.writeFileSync(datei(name), html); return; }
     const prod = fs.readFileSync(datei(name), "utf8");
     expect(prod.length).toBeGreaterThan(0);
-    expect(html === prod).toBe(true);
-    expect(Buffer.compare(Buffer.from(html, "utf8"), Buffer.from(prod, "utf8"))).toBe(0);
+    const ohne = ohneF17(html);
+    expect(ohne === prod).toBe(true);
+    expect(Buffer.compare(Buffer.from(ohne, "utf8"), Buffer.from(prod, "utf8"))).toBe(0);
   });
 });
 
@@ -62,7 +70,7 @@ describe("③ le rendu est stable (deux rendus, même octet) — sinon ② ne pr
 describe("④ contre-épreuve : un octet changé → la comparaison de ② est rouge", () => {
   it.skipIf(!!SCHREIBEN).each(SCHIRME)("%s", (name, el) => {
     ausKarte();
-    const html = r(el());
+    const html = ohneF17(r(el()));
     const prod = fs.readFileSync(datei(name), "utf8");
     const i = Math.floor(prod.length / 2);
     const faux = prod.slice(0, i) + String.fromCharCode(prod.charCodeAt(i) ^ 1) + prod.slice(i + 1);

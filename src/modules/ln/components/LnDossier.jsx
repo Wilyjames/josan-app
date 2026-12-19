@@ -47,7 +47,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnInKorrekturGlockeAn, einreicherVon } from "../inKorrekturGlocke.js";   // L3 v2 (C10) : ln:in_korrektur_glocke_1130 (AUS)
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { auditQuellen, leerText, dossierAudit3An, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // fix:dossier_audit_3_1219
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { pdfAnsehen } from "../../../lib/dokument/geraet.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_DOSSIER_KEY } from "../dossierRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
@@ -104,7 +104,7 @@ export default function LnDossier({
   const [pdfFehler, setPdfFehler] = useState("");
   const [grund, setGrund] = useState("");
   const [phaseWahl, setPhaseWahl] = useState("entwurf"); const [frist, setFrist] = useState("");   // L3 v2 : la Korrekturfrist (AN seulement)
-  const [vergleich, setVergleich] = useState(false);
+  const [vergleich, setVergleich] = useState(false); const lnGefallen = useLeseFehler(auditQuellen([LN_DOSSIER_KEY]));   // fix:dossier_audit_3_1219 : Nachweise nicht gelesen ≠ « keine »
 
   // `null` n'est pas `[]` : tant que l'hôte n'a rien passé, la lecture n'a
   // PAS eu lieu — l'écran le dit et ne montre pas une file vide.
@@ -391,7 +391,7 @@ export default function LnDossier({
               <div className="lnd-check" data-anker="lnd-checkliste">
                 <h4>{tt("Fehler-Checkliste")}</h4>
                 {!dossier.checkliste.length ? (
-                  <p className="lnd-ok">{tt("Nichts hält dieses Dossier auf.")}</p>
+                  <p className={leerText(lnGefallen, "lnd-offen", "lnd-ok")}>{tt(leerText(lnGefallen, NICHT_GELESEN.checkliste, "Nichts hält dieses Dossier auf."))}</p>
                 ) : (
                   <ul>
                     {dossier.checkliste.map((c) => (
@@ -455,7 +455,7 @@ export default function LnDossier({
               <div className="lnd-versionen" data-anker="lnd-versionen">
                 <h4>{tt("Fassungen")}</h4>
                 {!dossier.versionen.length ? (
-                  <p className="lnd-offen">{tt("Keine Fassung eingetragen.")}</p>
+                  <p className="lnd-offen">{tt(leerText(lnGefallen, NICHT_GELESEN.fassungen, "Keine Fassung eingetragen."))}</p>
                 ) : (
                   <ol>
                     {dossier.versionen.map((v, i) => (

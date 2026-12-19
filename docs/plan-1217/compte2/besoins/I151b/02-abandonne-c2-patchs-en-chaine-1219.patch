@@ -1,0 +1,11 @@
+diff --git a/docs/plan-1217/compte2/besoins/sql-correctifs-n/LISEZ-MOI.md b/docs/plan-1217/compte2/besoins/sql-correctifs-n/LISEZ-MOI.md
+index c526b20..ebbef9c 100644
+--- a/docs/plan-1217/compte2/besoins/sql-correctifs-n/LISEZ-MOI.md
++++ b/docs/plan-1217/compte2/besoins/sql-correctifs-n/LISEZ-MOI.md
+@@ -1,3 +1,6 @@
++ABANDONNÉ (I151b) : double emploi avec 595xxx ; l'inverse de 506205 retirerait la garde 570000 — NE PAS POSER
++Portée ici : sqln-01…05 et sqln-07 (20261219506200–506204, 506206), remplacés sur n par 20261218595000–595400 et 595600 (décision COORDINATION 2, 19.12). Rapport : docs/plan-1217/compte2/besoins/I151b/LISEZ-MOI.md §2 (branche reprise/c2-seul-migrations-aller-retour-1219).
++
+ # SQL-CORRECTIFS pour la pose n (C2-PATCHS-EN-CHAINE-N, lot I48, 19.12.2026)
+ 
+ Régénérés par la fenêtre C2-PATCHS-EN-CHAINE-N (COORDINATION 2) depuis `reprise/c2-patchs-sql-1219` @ 9e19230f4c

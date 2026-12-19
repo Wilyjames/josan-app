@@ -6,6 +6,7 @@
 //   ③ l'inverse remet le corps de 20261216100200 (au caractère) et retire la fonction de clé.
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,7 +64,7 @@ describe("einheitlich ensembliste", () => {
     const src = fs.readFileSync("supabase/migrations/20261216100200_zwilling_regler_schnell.sql", "utf8");
     const i = src.indexOf("create or replace function public.zwilling_autonomie_einheitlich()");
     const a = src.indexOf("$$", i) + 2; const korpus = src.slice(a, src.indexOf("$$", a));
-    await W.exec(fs.readFileSync("supabase/rollback/20261217100000_zwilling_einheitlich_ensemble_inverse.sql", "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261217100000_zwilling_einheitlich_ensemble_inverse.sql", "utf8")));
     const p = (await q("select prosrc from pg_proc where proname = 'zwilling_autonomie_einheitlich'"))[0].prosrc;
     expect(p).toBe(korpus);
     expect((await q("select count(*)::int n from pg_proc where proname = 'zwilling_einheitlich_ensemble_an'"))[0].n).toBe(0);
