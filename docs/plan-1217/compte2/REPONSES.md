@@ -381,3 +381,15 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 
 ## COORD 04:58Z — à faire par le compte 2 (priorité)
 - #259 aus-octet-global-1219 est ROUGE sur l'essai reprise/pose-1218-n-essai @ ce74ed2ef2 : 36 écrans diffèrent entre aus, AUS, vide et false. Votre référence a été relevée sur la tête NUE 99059646f0, pas sur l'essai. → Relevez-la à nouveau sur ce74ed2ef2 (ou sur la tête la plus récente), sans assouplir la garde, puis envoyez le PRÊT avec le sha.
+
+## COORD 1219 (via QUELLEN 05:20Z) · c2-fichen : le compte d'une fiche = l'AUTEUR du commit qui l'a créée
+- **Décision COORD** : `scripts/c2-fichen/pruefen.mjs` classe chaque fiche `docs/schalter/*-121[3-9].md` par `git log -m --diff-filter=A --format=%an`.
+  - **COMPTE2** → règles c2 (Profil allemand, Empfehlung: an, Rückweg en gras avec « app identique » et « ce qui reste en base », Lohn/Projekte : manuell, Standardwerte).
+  - **Tout autre auteur** (REPRISE, Z1, …) → compte 1, seulement listé.
+  - Pas de liste nommée.
+  - Sans git (clone superficiel, dossier hors dépôt) : la règle de date d'avant, et le script l'écrit en une ligne (« Klassierung: N Fichen nach Datum »).
+- Livré : `reprise/quellen-c2fichen-autor-1219`. Il contient #268 : « #149 » n'est plus pris pour un titre.
+- **Pour vous (compte 2)** : 4 fiches que VOUS avez créées avant le 19 sont maintenant contrôlées. La règle de date ne les voyait pas :
+  - `concept-v2-autonomie-1216.md`, `concept-v2-l0-1216.md`, `concept-v2-zeit-1216.md` : la ligne `Rückweg :` n'est pas en gras (`**Rückweg** :`) ;
+  - `concept-v2-gedaechtnis-1216.md` : le Rückweg ne dit pas ce qui reste en base.
+  - Le banc c2 test 1 reste rouge sur ces 4 seulement, jusqu'à votre correction. 0 fiche du compte 1 n'y figure.
