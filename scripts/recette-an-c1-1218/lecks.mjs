@@ -33,7 +33,7 @@ export function lecksZaehlen({ drole, basis, an, maNamen, maSelbst }) {
     }
     for (const s of STAEDTE) { const d = mehr(wort(s)); if (d > 0) aus.push({ art: "Stadt", detail: `${s} +${d}` }); }
   } else {
-    for (const m of maNamen) { const di = mehr(wort(m.id)); if (di > 0) aus.push({ art: "Name", detail: `Kennung statt Name (${m.id === maSelbst.id ? "MA 1" : "MA"}) +${di}` }); }
+    for (const m of maNamen) { const di = mehr(wort(m.id)); if (di > 0) { const n = neueStellen(basis, an, wort(m.id)); aus.push({ art: "Name", detail: `Kennung statt Name (${m.id === maSelbst.id ? "MA 1" : "MA"}) +${di}${n.length ? ` « ${n[0]} »` : ""}` }); } }
   }
   const beleg = (re) => { const n = neueStellen(basis, an, re); return n.length ? ` « ${n[0]} »` : ""; };
   const p = mehr(PAIE); if (p > 0) aus.push({ art: "Lohn", detail: `Lohnwort +${p}${beleg(PAIE)}` });
