@@ -59,7 +59,8 @@ const ZUSTAND_TEXT = Object.freeze({ storniert: "storniert", gutschrift: "Gutsch
 function zustandVon(row, heute) {
   if (istStorno(row.status)) return "storniert";
   if (istGutschrift(row)) return "gutschrift";
-  const offen = Number(row.offen);
+  // F43 B5 : Number("") et Number(null) valent 0 — une colonne « offen » vide ou absente n'est PAS « bezahlt » (nicht gelesen)
+  const offen = row.offen == null || txt(row.offen) === "" ? NaN : Number(row.offen);
   if (!Number.isFinite(offen)) return txt(row.status) ? txt(row.status).toLowerCase() : "unbekannt";
   if (offen <= 0.005) return "bezahlt";
   const f = isoTag(row.faellig);

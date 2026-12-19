@@ -29,7 +29,7 @@ import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
 import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 // BUERO = leserRpc.js#BUERO_LISTE (comparées au banc ; leserRpc.js tire Supabase, il n'est pas importé).
 import { BUERO } from "../signale.js";
-import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel, katalogAblaeufe, ablaeufeBauen, gestenBauen, istAbwesenheitsAblauf, ABWESENHEIT_TITEL, bueroSicht } from "./_innen.js";   // LA règle des noms, la garde d'absence F43 B3 et bueroSicht (PLANSPIEL-2)
 
 // Abläufe du catalogue qui vivent sur une Baustelle (LOT 11b, COORD : « une Baustelle avec des Schichten a des Abläufe »).
 // Les objets d'un Ablauf sont des ids « schicht:<datum>-<kasten> » de cette KW ; une source non lue → « nicht gelesen ».
@@ -86,7 +86,8 @@ function baustellenUebersicht(Q, { b, h, g, selbst, nein, roh = null }) {
     objekte.push({ id: oid, art: "baustelle", titel: name.get(bid) || "Baustelle", zustand: luecken ? "luecken" : "ok",
       zustandText: luecken ? `${luecken} ${luecken === 1 ? "Lücke" : "Lücken"}` : "besetzt", stand: NICHT_GELESEN,
       // pas de « innen » : il ouvrirait l'aperçu lui-même (boucle) ; le lien vers la Baustelle est dans links (PLANSPIEL)
-      werte: { schichten: schicht.size, mitarbeiter: new Set(z.map((x) => txt(x.ma)).filter(Boolean)).size, luecken }, innen: null });
+      // F43 B2 : un Mitarbeiter ne compte pas ses collègues (lui seul)
+      werte: { schichten: schicht.size, mitarbeiter: new Set(z.map((x) => txt(x.ma)).filter((m) => m && (buero || m === s))).size, luecken }, innen: null });
     links.push({ von: oid, nach: oid, art: "baustelle" });
   }
   const imAblauf = new Map([
@@ -129,6 +130,10 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
     if (!hat) return nein;
   }
 
+  // F43 B2 : un Mitarbeiter (selbst) ne voit sur SA Baustelle que lui-même — ni ses collègues, ni leur absence, ni leur nombre,
+  //  ni leurs Abläufe ; ses Schichten seulement (une Schicht des autres n'est pas une « Lücke » à lui montrer)
+  const nurIch = bueroSicht(b) ? null : txt(selbst);   // la même décision bureau / selbst que nurSelbst (_innen.js)
+  const meinMa = (z) => !nurIch || txt(z.ma) === nurIch;
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche: das heutige Datum fehlt." });
   for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: `${k}: nicht gelesen.` });
@@ -139,9 +144,9 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   // les Mitarbeiter : numérotés dans l'ordre des ids (jamais un rang)
   const nameVon = new Map((Q.mitarbeiter || []).map((m) => [txt(m.id), txt(m.name)]));
   const sch = meine("schichten");
-  const schW = Array.isArray(sch) && g ? sch.filter(inW) : null;
+  const schW = Array.isArray(sch) && g ? sch.filter((z) => inW(z) && meinMa(z)) : null;
   const maIds = schW ? [...new Set(schW.map((z) => txt(z.ma)).filter(Boolean))].sort() : [];
-  const untIds = (meine("unterkunft") || []).map((z) => txt(z.ma)).filter((m) => m && !maIds.includes(m));
+  const untIds = (meine("unterkunft") || []).filter(meinMa).map((z) => txt(z.ma)).filter((m) => m && !maIds.includes(m));
   const alleMa = [...maIds, ...[...new Set(untIds)].sort()];
   const nr = new Map(alleMa.map((m, i) => [m, i + 1]));
   const NR = namenRegel(b, { selbst, mitarbeiter: Q.mitarbeiter });
@@ -182,7 +187,7 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
   }
 
   const unt = meine("unterkunft");
-  const unterkunft = Array.isArray(unt) && g ? unt.filter((z) => ueberlapptKw(tag(z.von), tag(z.bis), g))
+  const unterkunft = Array.isArray(unt) && g ? unt.filter((z) => meinMa(z) && ueberlapptKw(tag(z.von), tag(z.bis), g))
     .map((z) => ({ anzeige: txt(z.ma) ? anzeige(txt(z.ma)) : null, von: tag(z.von), bis: tag(z.bis), belegt: true }))
     .sort((x, y) => txt(x.von).localeCompare(txt(y.von))) : NICHT_GELESEN;
   const doku = (k) => { const l = meine(k); return Array.isArray(l) && g ? l.filter(inW).map((z) => ({ datum: tag(z.datum), status: txt(z.status) || null })).sort((x, y) => x.datum.localeCompare(y.datum)) : NICHT_GELESEN; };
@@ -198,13 +203,17 @@ export function lesenInnenBaustelle(quellen = {}, { profil = null, heute = null,
     for (const e of Q.dossiers) {
       const k = e && e.kette;
       if (!istObj(k) || k.abgebrochen || txt(k.kontext && k.kontext.baustelle) !== id) continue;
+      const kma = txt(k.kontext && (k.kontext.ma || k.kontext.ma_id));
+      if (nurIch && kma && kma !== nurIch) continue;   // F43 B2 : jamais l'Ablauf d'un collègue pour un Mitarbeiter
       const folge = k.kontext.folge || {};
       const mid = txt(folge.modell && folge.modell.id);
       const lage = Array.isArray(e.lage) ? e.lage.filter(istObj) : [];
       const jetzt = lage.find((z) => z.stand === "offen" || z.stand === "wartet") || null;
       const frist = jetzt && jetzt.aufgabe ? tag(jetzt.aufgabe.deadline) : null;
       if (!(frist ? inKw(frist, g) : hk === g.kw)) continue;
-      ketten.push({ ketteId: txt(k.id), modellId: /lohn/i.test(mid) ? null : mid || null, name: txt(folge.modell && folge.modell.name) || "Ablauf", schritt: jetzt && !/lohn/i.test(mid) ? txt(jetzt.titel) : null,
+      // F43 B3 : un Ablauf d'absence ne dit pas son motif (ni modèle, ni nom, ni pas) — « Abwesenheit »
+      const abw = istAbwesenheitsAblauf(mid, folge.modell && folge.modell.name, jetzt && jetzt.titel);
+      ketten.push({ ketteId: txt(k.id), modellId: /lohn/i.test(mid) || abw ? null : mid || null, name: abw ? ABWESENHEIT_TITEL : txt(folge.modell && folge.modell.name) || "Ablauf", schritt: jetzt && !/lohn/i.test(mid) && !abw ? txt(jetzt.titel) : null,
         frist, fertig: lage.filter((z) => z.stand === "erledigt").length, gesamt: lage.length });
     }
   }

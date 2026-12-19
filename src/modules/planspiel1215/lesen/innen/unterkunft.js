@@ -14,7 +14,7 @@
 //  Une Belegung : période (von, bis) + « belegt » ; jamais un lieu.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, ueberlapptKw } from "./kw.js";
@@ -61,6 +61,7 @@ export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null
   if (!Array.isArray(q.signale)) nichtGelesen.push(nichtGelesenEintrag("signale"));
   if (!g) nichtGelesen.push(nichtGelesenEintrag("kw"));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M3 : un Mitarbeiter ne voit que SES Belegungen
 
   const objekte = [], links = [];
   const belegungIds = U && g ? [] : null;
@@ -70,11 +71,11 @@ export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null
     const imKw = g ? liste(u.belegungen).filter((b) => istObj(b) && ueberlapptKw(isoTag(b.von), isoTag(b.bis) || null, g)) : [];
     const plaetze = typeof u.plaetze === "number" && Number.isFinite(u.plaetze) && u.plaetze > 0 ? u.plaetze : NICHT_GELESEN;
     objekte.push({ id: hid, art: "haus", titel: txt(u.name) || "Unterkunft", zustand: txt(u.status) || NICHT_GELESEN, zustandText: txt(u.status) || NICHT_GELESEN,
-      stand: NICHT_GELESEN, werte: { plaetze, belegtInKw: g ? imKw.length : NICHT_GELESEN }, innen: null });
+      stand: NICHT_GELESEN, werte: { plaetze, belegtInKw: g && team ? imKw.length : NICHT_GELESEN }, innen: null });
     const bs = txt(u.baustelle);
     if (bs) { const id = bauId ? bauId(bs) : null; if (id) links.push({ von: hid, nach: `baustelle:${id}`, art: "fuer_baustelle" }); }
     for (const b of imKw) {
-      if (!txt(b.id)) continue;
+      if (!txt(b.id) || !sicht(b.maId)) continue;
       const bid = `belegung:${txt(b.id)}`, z = belegungZustand(b, g);
       objekte.push({ id: bid, art: "belegung", titel: "Belegung", zustand: z, zustandText: ZUSTAND_TEXT[z],
         stand: NICHT_GELESEN, werte: { von: isoTag(b.von) || NICHT_GELESEN, bis: isoTag(b.bis) || "offen", belegt: true }, innen: null });

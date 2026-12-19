@@ -17,10 +17,11 @@
 //  Couverture : une Schicht (un jour actif d'un Kasten) sans personne = « Lücke ». Aucune absence ni motif ne sort d'ici.
 // ============================================================
 import {
-  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, innenSchluessel,
+  NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw } from "./kw.js";
+import { idVonNameEindeutig } from "./_schichten.js";
 
 export const DOMAENE = "wochenplan";
 export const INNEN_WOCHENPLAN_SCHALTER = "planspiel:innen_wochenplan_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -66,7 +67,8 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
   if (!Array.isArray(q.signale)) nichtGelesen.push(nichtGelesenEintrag("signale"));
   if (!g) nichtGelesen.push(nichtGelesenEintrag("kw"));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
-  const idVonName = new Map(liste(q.mitarbeiter).filter((m) => istObj(m) && txt(m.id) && txt(m.name)).map((m) => [norm(m.name), txt(m.id)]));
+  const sicht = nurSelbst(profil, selbst), team = bueroSicht(profil);   // M2 : un Mitarbeiter ne voit ni les Sperren ni les comptes des autres
+  const idVonName = idVonNameEindeutig(q.mitarbeiter);   // F43 B4 : un homonyme n'a pas d'id (jamais deviné)
 
   const woche = W && g ? W.find((w) => inKw(isoTag(w.monday), g)) || null : null;
   const objekte = [], links = [];
@@ -97,9 +99,9 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
       if (!st) { schichten++; if (luecke) { luecken++; kLuecken++; } else besetzteSchichten++; }
       objekte.push({ id: sid, art: "schicht", titel: `${titel}${spur ? ` · ${spur}` : ""}`,
         zustand: st ? "storniert" : luecke ? "luecke" : "besetzt", zustandText: st ? "storniert" : luecke ? "Lücke: niemand eingeteilt" : "besetzt",
-        stand: NICHT_GELESEN, werte: { tag: datum, uhrzeit: txt(day.uhrzeit) || NICHT_GELESEN, personen: leute.length, gesperrt: SP ? ges : NICHT_GELESEN }, innen: "baustelle" });
+        stand: NICHT_GELESEN, werte: { tag: datum, uhrzeit: txt(day.uhrzeit) || NICHT_GELESEN, personen: team ? leute.length : NICHT_GELESEN, gesperrt: SP && team ? ges : NICHT_GELESEN }, innen: "baustelle" });
       links.push({ von: sid, nach: kid, art: "im_kasten" });
-      for (const l of leute) if (l.maId) {
+      for (const l of leute) if (l.maId && sicht(l.maId)) {
         links.push({ von: sid, nach: `mitarbeiter:${l.maId}`, art: gesperrt.has(`${l.maId}|${datum}`) ? "eingeteilt_gesperrt" : "eingeteilt" });
         N.add(l.maId, l.name);
       }
@@ -111,7 +113,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
     if (bid) links.push({ von: kid, nach: `baustelle:${bid}`, art: "baustelle" });
   });
   for (const s of liste(SP)) {
-    if (!g || !inKw(isoTag(s.datum), g) || !txt(s.maId)) continue;
+    if (!g || !inKw(isoTag(s.datum), g) || !txt(s.maId) || !sicht(s.maId)) continue;
     const id = `sperre:${txt(s.maId)}-${isoTag(s.datum)}`;
     objekte.push({ id, art: "sperre", titel: `Gesperrt am ${isoTag(s.datum).slice(8, 10)}.${isoTag(s.datum).slice(5, 7)}.`, zustand: "gesperrt", zustandText: "gesperrt", stand: NICHT_GELESEN, werte: { tag: isoTag(s.datum) }, innen: null });
     links.push({ von: id, nach: `mitarbeiter:${txt(s.maId)}`, art: "gesperrt" });

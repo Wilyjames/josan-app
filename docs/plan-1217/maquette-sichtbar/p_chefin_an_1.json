@@ -1,0 +1,18 @@
+{
+ "query": "p=chefin&an=1",
+ "am": "2026-12-18T22:34:44.872Z",
+ "canvas": [],
+ "dom": {
+  "stadt": []
+ },
+ "fiche": {},
+ "frage": {},
+ "anzahl": {
+  "canvas": 0,
+  "stadt": 0,
+  "fichen": 0,
+  "fragen": 0,
+  "maquette": 0
+ },
+ "maquette": []
+}

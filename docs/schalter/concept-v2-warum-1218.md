@@ -68,3 +68,34 @@ Rien n'est écrit ni envoyé. Paie : rien lu. Aucune migration.
   annoncée (`aria-live`). Hôte `ansicht/V2Krise.jsx` : l.13 (import) et l.82 (rangée « Fahrzeuge ») complétées, aucune ligne
   ajoutée. AUS : null, l'écran Krise est celui d'avant.
 - Banc : `src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx`.
+
+## Lot C · E (18.12, concept 10.7 « Chargement », E1-396) — la dernière valeur datée, jamais une autre semaine sous « heute »
+- Constat (AUS, inchangé) : Mein Zwilling (« Meine Aufgaben heute ») prend les verdicts de la semaine que MONTRE le Wochenplan ;
+  le plan sur la semaine suivante, ses verdicts apparaissent sous « heute ».
+- `anschluss/heuteDatiert.js` : la semaine montrée contient heute → rien ne change ; sinon, la semaine de heute chargée par
+  l'app → le calcul se fait sur elle ; pas chargée → la dernière valeur datée SI le contexte est identique (même jour, même
+  lecteur donc mêmes droits), avec « Letzter gelesener Stand von heute (Mi 16.12., 21:00) » et « Erneut prüfen » ; sinon
+  « Die Woche von heute ist gerade nicht geladen » et aucun verdict. Mémoire de l'onglet seulement (aucun stockage).
+  Lit echt.js : inscrit dans `sicht.js` LAUF_LESER ; sa sortie passe par `EchtAnsicht.jsx`.
+- Montage : `useV2Verdikte` prend l'option `heuteWoche` (EchtAnsicht.jsx, lignes existantes complétées) ; `V2MeinZwilling.jsx`
+  l.113 la passe à `warumAn()` (import sur la l.18). AUS : l'appel d'avant, à l'identique.
+- Banc : `src/modules/v2/anschluss/__tests__/heute-woche-1218.test.jsx`.
+
+## Lot C · F (18.12, E1-374 avec E1-179 et E1-239) — le parcours entier : manque → contrôle commun → dossier → retour
+- Banc Chromium `src/modules/v2/ansicht/warum/__tests__/warum-parcours-1218-chromium.test.js` (vrais composants, une coque
+  qui relit l'adresse au popstate comme celle de l'app, 390 clair et 1280 sombre) : la Lage montre B « nicht möglich » →
+  « Warum? » (Besetzung offen, lien du cas) → le cas ouvert par son lien dans le Wochenplan (`/plan/kw51-2026?v2fall=…`,
+  « aktuell », même id) → « Im Dossier ansehen » (Dossier 17.2 de la même Schicht ; « Was hängt davon ab? » : les mêmes ids)
+  → « Dossier schließen » (focus sur la ligne B) → Retour du navigateur : la Lage, « Warum? » de B rouvert (focus sur
+  « Zurück zum Verdikt ») → « Zurück zum Verdikt » (focus sur le geste de départ). Aucune requête, aucune erreur.
+- Deux défauts d'assemblage trouvés par ce parcours, corrigés :
+  · arrivé par le lien, le « Warum? » de B s'ouvrait AUSSI dans le Dossier et empilait son point ; « Dossier schließen »
+    dépilait ce point et fermait la ligne B → `useWochenplanRueck` dépile jusqu'à son propre point (`wochenplan:`) :
+    ce qui a été ouvert dans le dossier se ferme avec lui ;
+  · au Retour, la Lage remontait avec « Warum? » fermé et la liste repliée (E1-179) → `ruecksprung.js` retient l'adresse
+    où « Warum? » était ouvert quand l'écran disparaît par une navigation (`offenVerlassen`) ; à cette adresse, le cas se
+    rouvre une fois (`wiederOffen`, dans les 30 min) et la Lage déplie sa liste (`wiederDa`, V2LageKopf.jsx : import l.16 et
+    ligne de la liste complétés, 0 ligne ajoutée) ; « Zurück zum Verdikt » l'oublie. Mémoire de l'onglet, aucun écouteur,
+    aucun stockage.
+- Banc node : `src/modules/v2/ansicht/warum/__tests__/warum-parcours-1218.test.jsx`. AUS : « Warum? » n'est pas rendu, rien
+  n'est retenu, la Lage est celle d'avant.

@@ -1,0 +1,94 @@
+// V2 · C2-AUDIT-07 — concept 7.4 (5e point) et 7.6 : une personne sans réponse n'est jamais sûre ; l'effet de son
+// acceptation et celui de son refus sont calculés sur copie. Clé concept:v2_antwort_1219 (AUS).
+import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { personalPruefen } from "../motor.js";
+import { antwortWirkung, MAX_PERSONEN } from "../antwortWirkung.js";
+import { antwortPruefen, V2_ANTWORT_SCHALTER } from "../antwortTor.js";
+import * as personalTor from "../index.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { NACHT, GELESEN, IMMER, person, bedarf } from "./_welt.js";
+
+const eingabe = (x) => ({ quellen: GELESEN, ...x });
+afterEach(() => schalterLeserSetzen(null));
+
+// A : une équipe indivisible SI + SA, 8 Std. (nuit 22:00 → 06:00). X (SI) sûr ; Y (SA) n'a pas déclaré sa disponibilité.
+const welt = () => eingabe({
+  bedarfe: [bedarf("A", [["SI"], ["SA"]])],
+  ressourcen: [person("X", ["SI"]), person("Y", ["SA"], { unsicher: IMMER })],
+});
+
+describe("concept 7.4 · une personne sans réponse n'est pas disponible avec certitude", () => {
+  it("l'état lu : Y reste « zu bestätigen », 0 Std. prête sur 16 Std.", () => {
+    const r = antwortWirkung(welt());
+    expect(r.basis).toMatchObject({ minutenBereit: 0, minutenGefordert: 960, zustand: { A: "zu_bestaetigen" } });
+    expect(r.kopie).toBe(true); expect(r.schreibt).toBe(false);
+  });
+  it("Zusage : 16 Std. prêtes, A devient « bereit » ; Absage : 0 Std., 1 poste manque, A devient « nicht möglich »", () => {
+    const [y] = antwortWirkung(welt()).personen;
+    expect(y.ressourceId).toBe("Y");
+    expect(y.zusage).toMatchObject({ minutenBereit: 960, postenFehlend: 0, wechsel: [{ engagementId: "A", vorher: "zu_bestaetigen", nachher: "bereit" }] });
+    expect(y.absage).toMatchObject({ minutenBereit: 0, postenFehlend: 1, wechsel: [{ engagementId: "A", vorher: "zu_bestaetigen", nachher: "nicht_moeglich" }] });
+    expect(y.text).toBe("Y · Antwort offen (nicht als sicher verfügbar gezählt). "
+      + "Bei Zusage: 16 Std. von 16 Std. bereit (jetzt 0 Std.), 0 Posten fehlen; A wird bereit. "
+      + "Bei Absage: 0 Std. von 16 Std. bereit (jetzt 0 Std.), 1 Posten fehlt; A wird nicht möglich.");
+  });
+  it("7.6 · un renfort simulé est une seconde simulation conditionnelle : Absage = il disparaît", () => {
+    const e = eingabe({ bedarfe: [bedarf("A", [["SI"], ["SA"]])], ressourcen: [person("X", ["SI"]), person("V", ["SA"], { fiktiv: true })] });
+    const [v] = antwortWirkung(e).personen;
+    expect(v.ressourceId).toBe("V");
+    expect(v.zusage.zustand.A).toBe("bereit");
+    expect(v.absage.zustand.A).toBe("nicht_moeglich");
+  });
+  it("une personne sûre n'est jamais traitée ; un titre « offen » n'est pas une réponse de la personne", () => {
+    const z = person("Z", [], { funktionen: { SA: { gueltig: [], offen: IMMER } } });
+    const r = antwortWirkung(eingabe({ bedarfe: [bedarf("A", [["SI"], ["SA"]])], ressourcen: [person("X", ["SI"]), z] }));
+    expect(r.personen).toEqual([]);
+    expect(r.text).toBe("Keine Person mit offener Antwort unter den zulässigen Kandidaten.");
+  });
+  it(`au-delà de ${MAX_PERSONEN} personnes : les autres sont nommées « nicht gerechnet », jamais devinées`, () => {
+    const ressourcen = [person("X", ["SI"]), ...["P1", "P2", "P3", "P4", "P5", "P6", "P7"].map((id) => person(id, ["SA"], { unsicher: IMMER }))];
+    const r = antwortWirkung(eingabe({ bedarfe: [bedarf("A", [["SI"], ["SA"]])], ressourcen }));
+    expect(MAX_PERSONEN).toBe(6);
+    expect(r.personen.map((p) => p.ressourceId)).toEqual(["P1", "P2", "P3", "P4", "P5", "P6"]);
+    expect(r.nichtGerechnet).toEqual(["P7"]);
+    expect(r.text).toContain("Nicht gerechnet (Grenze 6 Personen): P7.");
+    expect(antwortWirkung(eingabe({ bedarfe: [bedarf("A", [["SI"], ["SA"]])], ressourcen }), { ressourceId: "P3" }).personen.map((p) => p.ressourceId)).toEqual(["P3"]);
+  });
+  it("aucun texte en « h », aucun motif d'absence", () => {
+    const e = welt();
+    e.ressourcen.push(person("W", ["SA"], { sperren: IMMER }));
+    const t = JSON.stringify(antwortWirkung(e));
+    expect(t).not.toMatch(/\d ?h\b/);
+    expect(t).not.toMatch(/Urlaub|Krank|Schulung|Grund/);
+  });
+});
+
+describe("clé concept:v2_antwort_1219 (AUS) — app identique à l'octet, moteur aktiviert inchangé", () => {
+  it("AUS (sans carte, « aus ») : null, rien n'est calculé ; AN : le calcul", () => {
+    expect(V2_ANTWORT_SCHALTER).toBe("concept:v2_antwort_1219");
+    expect(antwortPruefen(welt())).toBeNull();
+    schalterLeserSetzen(() => ({ [V2_ANTWORT_SCHALTER]: "aus" }));
+    expect(antwortPruefen(welt())).toBeNull();
+    schalterLeserSetzen(() => ({ [V2_ANTWORT_SCHALTER]: "an" }));
+    expect(antwortPruefen(welt()).personen).toHaveLength(1);
+  });
+  it("personalPruefen rend la même sortie avant et après ; l'entrée n'est pas modifiée ; la porte aktiviert est intacte", () => {
+    const e = welt();
+    const gel = JSON.stringify(e);
+    const vorher = JSON.stringify(personalPruefen(JSON.parse(gel)));
+    antwortWirkung(e);
+    expect(JSON.stringify(e)).toBe(gel);
+    expect(JSON.stringify(personalPruefen(JSON.parse(gel)))).toBe(vorher);
+    expect(Object.keys(personalTor).sort()).toEqual(["FRAGE_TEILEN", "V2_PERSONAL_SCHALTER", "neueBaustelleTesten", "personalLage", "teilenPruefen", "verstaerkungTesten"]);
+  });
+  it("aucun fichier hors de v2/personal n'importe antwortWirkung.js ni antwortTor.js", () => {
+    const fichiers = [];
+    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(js|jsx)$/.test(n)) fichiers.push(p); } };
+    lauf("src");
+    const importeurs = fichiers.filter((f) => !f.includes(join("v2", "personal")) && /antwort(Wirkung|Tor)\.js/.test(readFileSync(f, "utf8")));
+    expect(importeurs).toEqual([]);
+  });
+});
+void NACHT;

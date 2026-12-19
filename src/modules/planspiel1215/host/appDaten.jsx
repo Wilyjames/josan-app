@@ -17,7 +17,7 @@ import { tor } from "../../zwillingRegler/leitstand/laden.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
-import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx";   // INTÉRIEURS 1218 (AUS : rien)
+import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx"; import { listeAn } from "../liste/tor.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // INTÉRIEURS 1218 (AUS : rien) · H6 LISTE 1218 : la clé de la couche Liste
 // les vues des intérieurs (PLANSPIEL-2 / PLANSPIEL-3) : un morceau à part, chargé à la première ouverture d'un intérieur
 const innenAnsichtLaden = (domaene) => import("./innenAnsichten.js").then((m) => m.ansichtFuer(domaene));
 
@@ -126,6 +126,6 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
     app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
     if (app._innenSchicht) app.innen.neu();
-  }
+  }  if (listeAn(schalterAn) && typeof document !== "undefined") { const s = document.querySelector(".ps1215"); if (app._liste && !app._liste.el.isConnected) { app._liste.abbauen(); app._liste = null; } if (s && s.parentNode && !app._liste) import("../liste/schicht.js").then((m) => { if (!app._liste && s.isConnected) app._liste = m.listeSchichtSetzen(s.parentNode, { profil, stadt: s }); }, () => {}); }   // H6 LISTE 1218 (planspiel:liste_1218, AUS : rien n'est chargé ni posé) : la bascule Karte | Liste devant la ville ; un onglet refermé démonte l'ancienne couche
   return app;
 }

@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["concept:v2_pilot_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/pilot/pilot1218.js`).
 
+**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (`src/modules/v2/pilot/pilot1218.js`, von keiner Ansicht importiert).
+
 **Rückweg** : clé ≠ "an" → `pilotStand` rend `null`. Aucun écran ni module ne l'importe (banc : liste vide) : l'app est identique à l'octet.
 Aucun serveur, aucune écriture, aucune paie.
 

@@ -21,10 +21,23 @@ const storniert = (d) => /storn|abgesagt|entf/i.test(txt(d && d.status));
 const ZEIT = /^(\d{1,2}):(\d{2})/;
 const zeit = (v) => { const m = ZEIT.exec(txt(v)); return m ? `${m[1].padStart(2, "0")}:${m[2]}` : null; };
 
+/** Nom → id des Mitarbeiter, seulement pour un nom PORTÉ PAR UN SEUL (F43 B4) : deux homonymes (à la casse et aux espaces
+ *  près) → aucun id, jamais deviné. La clé reste maId ; le nom n'est qu'un repli quand il est sans ambiguïté. */
+export function idVonNameEindeutig(mitarbeiter) {
+  const zahl = new Map(), id = new Map();
+  for (const m of liste(mitarbeiter)) {
+    if (!istObj(m) || !txt(m.id) || !txt(m.name)) continue;
+    const n = norm(m.name);
+    zahl.set(n, (zahl.get(n) || 0) + 1);   // garde:null-ok compteur d'homonymes, pas un affichage
+    id.set(n, txt(m.id));
+  }
+  return new Map([...id].filter(([n]) => zahl.get(n) === 1));
+}
+
 export function schichtenAusWeeks(weeks, { sperren = null, baustellen = null, mitarbeiter = null } = {}) {
   if (!Array.isArray(weeks)) return null;
   const bauId = baustellenIndex(baustellen) || (() => null);
-  const idVonName = new Map(liste(mitarbeiter).filter((m) => istObj(m) && txt(m.id) && txt(m.name)).map((m) => [norm(m.name), txt(m.id)]));
+  const idVonName = idVonNameEindeutig(mitarbeiter);
   const SP = Array.isArray(sperren);
   const gesperrt = new Set(liste(sperren).filter((s) => istObj(s) && txt(s.maId) && isoTag(s.datum)).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`));
   const aus = [];

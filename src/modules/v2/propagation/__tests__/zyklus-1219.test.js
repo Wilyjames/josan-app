@@ -1,0 +1,84 @@
+// V2 · C2-SIGNALE-CYCLE (lot F3, compte 2) · concept 12.3 r. 3 et 14.7 : la trace d'exécution du dossier complète le cycle
+// du signal (exécuté, vérifié) ; lu et pris en charge restent humains ; vers l'avant seulement ; clé AUS = app identique.
+import { describe, it, expect } from "vitest";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { berlinMinuten } from "../../kern/zeit.js";
+import { dossiersBilden } from "../dossier.js";
+import { signaleBilden } from "../benachrichtigung.js";
+import { markenAusSpuren, zyklusAn, ZYKLUS_SCHALTER } from "../zyklus.js";
+
+const T0 = berlinMinuten("2026-12-14", "06:00");
+const { dossiers } = dossiersBilden({ ereignisse: [
+  { typ: "panne", objektRef: "fz1", zeit: T0, frist: T0 + 240, engagementIds: ["e1"] },
+  { typ: "rechnung", objektRef: "p9", zeit: T0, frist: T0 + 240 },
+] });
+const panne = dossiers.find((d) => d.quelle.startsWith("fahrzeug"));
+const rechnung = dossiers.find((d) => d.geld);
+const HANDELN = panne.reagieren[0];
+const op = (status, gesendet = true) => ({ status, antworten: gesendet ? [{ status: "gesendet" }, ...(status === "bestaetigt" ? [{ status: "bestaetigt" }] : [])] : [] });
+
+describe("concept 12.3 · cycle du signal alimenté par la trace (14.7 action ≠ résultat)", () => {
+  it("demande envoyée seulement (angefragt) : aucune marque déduite", () => {
+    const r = markenAusSpuren({}, dossiers, [{ dossierId: panne.id, op: op("gesendet") }]);
+    expect(r.abgeleitet).toEqual([]);
+    expect(r.marken).toEqual({});
+  });
+  it("exécution confirmée par le module (attestiert) → « ausgefuehrt » au profil qui agit, rien d'autre", () => {
+    const r = markenAusSpuren({}, dossiers, [{ dossierId: panne.id, op: op("bestaetigt") }]);
+    expect(r.marken).toEqual({ [`${panne.id}|${HANDELN}`]: { ausgefuehrt: true } });
+    expect(r.abgeleitet).toEqual([{ schluessel: `${panne.id}|${HANDELN}`, art: "ausgefuehrt", niveau: "attestiert" }]);
+  });
+  it("résultat relu (ergebnis_geprueft) → « ausgefuehrt » + « ergebnisGeprueft » : le signal se ferme et l'escalade tombe", () => {
+    const spuren = [{ dossierId: panne.id, op: op("bestaetigt"), relesen: { antwort: true, ergebnis: true } }];
+    const vorher = signaleBilden(dossiers, { jetzt: T0 + 300 }).find((s) => s.an.profil === HANDELN && s.dossierId === panne.id);
+    expect(vorher.eskalation).not.toBeNull();
+    const { marken } = markenAusSpuren({}, dossiers, spuren);
+    const nachher = signaleBilden(dossiers, { jetzt: T0 + 300, marken }).find((s) => s.an.profil === HANDELN && s.dossierId === panne.id);
+    expect(nachher.zustand).toBe("ergebnis_geprueft");
+    expect(nachher.eskalation).toBeNull();
+  });
+  it("réponse sans résultat vérifié (antwort) : exécuté, pas vérifié", () => {
+    const { marken } = markenAusSpuren({}, dossiers, [{ dossierId: panne.id, op: op("bestaetigt"), relesen: { antwort: true, ergebnis: null } }]);
+    expect(marken[`${panne.id}|${HANDELN}`]).toEqual({ ausgefuehrt: true });
+  });
+  it("« gelesen » et « übernommen » jamais déduits ; marques humaines gardées ; vers l'avant seulement ; entrée non modifiée", () => {
+    const k = `${panne.id}|${HANDELN}`;
+    const ein = { [k]: { gelesen: true, uebernommen: true, ausgefuehrt: true, ergebnisGeprueft: true } };
+    const r = markenAusSpuren(ein, dossiers, [{ dossierId: panne.id, op: op("gesendet") }]);
+    expect(r.marken[k]).toEqual(ein[k]);
+    expect(r.abgeleitet).toEqual([]);
+    expect(r.marken).not.toBe(ein);
+  });
+  it("plusieurs opérations : le meilleur niveau du dossier compte ; dossier inconnu ignoré", () => {
+    const r = markenAusSpuren({}, dossiers, [
+      { dossierId: panne.id, op: op("gesendet") },
+      { dossierId: panne.id, op: op("bestaetigt"), relesen: { antwort: true, ergebnis: true } },
+      { dossierId: "dossier:unbekannt", op: op("bestaetigt") },
+    ]);
+    expect(r.abgeleitet.map((a) => a.art)).toEqual(["ausgefuehrt", "ergebnisGeprueft"]);
+  });
+  it("Lohn/Projekte : un dossier Geld (rechnung) ne reçoit aucune marque déduite (manuell)", () => {
+    const r = markenAusSpuren({}, dossiers, [{ dossierId: rechnung.id, op: op("bestaetigt"), relesen: { antwort: true, ergebnis: true } }]);
+    expect(r.abgeleitet).toEqual([]);
+  });
+});
+
+describe("concept 16.6 · clé concept:v2_signal_zyklus_1219 AUS = app identique", () => {
+  it("la clé n'allume que sur « an »", () => {
+    expect(ZYKLUS_SCHALTER).toBe("concept:v2_signal_zyklus_1219");
+    expect([zyklusAn(), zyklusAn({}), zyklusAn({ [ZYKLUS_SCHALTER]: "aus" }), zyklusAn({ [ZYKLUS_SCHALTER]: "an" })]).toEqual([false, false, false, true]);
+  });
+  it("pur, sans paie", () => {
+    const f = new URL("../zyklus.js", import.meta.url).pathname;
+    const r = reinheit(f, { erlaubtUnter: new URL("../../", import.meta.url).pathname });
+    expect(r.verboten).toEqual([]);
+    expect(r.dateien.filter((x) => /lohn|AbwesenheitenView|feiertag/i.test(x))).toEqual([]);
+  });
+  it("aucun fichier hors de src/modules/v2 n'importe zyklus.js", () => {
+    const SRC = new URL("../../../../", import.meta.url).pathname;
+    const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : /\.(js|jsx)$/.test(n) ? [p] : []; });
+    expect(alle(SRC).filter((p) => !p.includes("/modules/v2/") && /propagation\/zyklus/.test(readFileSync(p, "utf8")))).toEqual([]);
+  });
+});

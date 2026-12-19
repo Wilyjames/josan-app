@@ -1,0 +1,128 @@
+{
+ "query": "p=chefin&an=1&bau=1&design=1&innen=1",
+ "am": "2026-12-18T22:35:13.501Z",
+ "canvas": [],
+ "dom": {
+  "stadt": [
+   "Baustelle 16 (erfunden)",
+   "Baustelle 17 (erfunden)",
+   "Südtor (erfunden)",
+   "Baustelle 08 (erfunden)",
+   "Baustelle 09 (erfunden)",
+   "Baustelle 02 (erfunden)",
+   "Baustelle 03 (erfunden)",
+   "Baustelle 14 (erfunden)",
+   "Baustelle 15 (erfunden)",
+   "Baustelle 04 (erfunden)",
+   "Baustelle 05 (erfunden)",
+   "Ostbrücke (erfunden)",
+   "Altstadt (erfunden)",
+   "Baustelle 12 (erfunden)",
+   "Baustelle 13 (erfunden)",
+   "Nordring 12 (erfunden)",
+   "Baustelle 01 (erfunden)",
+   "Baustelle 06 (erfunden)",
+   "Baustelle 07 (erfunden)",
+   "Baustelle 10 (erfunden)",
+   "Baustelle 11 (erfunden)",
+   "Baustelle 18 (erfunden)",
+   "Westhafen (erfunden)",
+   "@aria-label: Baustelle Baustelle 16 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 17 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Südtor (erfunden) · KW 51 · keine Schicht · Projekt: Projekt Nord (erfunden)",
+   "@aria-label: Baustelle Baustelle 08 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 09 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 02 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 03 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 14 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 15 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 04 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 05 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Ostbrücke (erfunden) · KW 51 · keine Schicht · zuletzt KW 49 · wieder KW 52 · ohne Projekt",
+   "@aria-label: Baustelle Altstadt (erfunden) · KW 51 · keine Schicht · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 12 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 13 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Nordring 12 (erfunden) · KW 51 · 6 Schichten · 48 Std. geplant · alle Schichten bestätigt · Projekt: Projekt Nord (erfunden)",
+   "@aria-label: Baustelle Baustelle 01 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 06 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 07 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 10 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 11 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Baustelle 18 (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Baustelle Westhafen (erfunden) · KW 51 · 1 Schicht · 8 Std. geplant · alle Schichten bestätigt · ohne Projekt",
+   "@aria-label: Projekt der Woche: Projekt Nord (erfunden)",
+   "@aria-label: Projekt der Woche: Baustelle 01 (erfunden)",
+   "@aria-label: Projekt der Woche: Westhafen (erfunden)"
+  ]
+ },
+ "fiche": {
+  "bau.1c36798f#was": [
+   "Projekt Nord (erfunden)"
+  ],
+  "bau.1c36798f#wenn": [
+   "Projekt Nord (erfunden)"
+  ],
+  "bau.3e651a5d#was": [
+   "Projekt Nord (erfunden)"
+  ],
+  "bau.3e651a5d#wenn": [
+   "Projekt Nord (erfunden)"
+  ],
+  "g1#passiert": [
+   "Projekt Nord (erfunden)"
+  ],
+  "prof.mitarbeiter#passiert": [
+   "Projekt Nord (erfunden)"
+  ],
+  "bs.A#was": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.A#passiert": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.A#wenn": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.C#was": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.C#passiert": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.C#wenn": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.B#was": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.B#passiert": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ],
+  "bs.B#wenn": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ]
+ },
+ "frage": {
+  "baustellen": [
+   "6 Schichten · 48 Std. · Mo Di Mi · 2 Mitarbeiter · Projekt: Projekt Nord (erfunden)",
+   "Projekt: Projekt Nord (erfunden)"
+  ]
+ },
+ "anzahl": {
+  "canvas": 0,
+  "stadt": 49,
+  "fichen": 15,
+  "fragen": 1,
+  "maquette": 0
+ },
+ "maquette": []
+}
