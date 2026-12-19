@@ -40,6 +40,8 @@ done < /tmp/ronde_prets.$$; rm -f /tmp/ronde_prets.$$
 for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/c3/); do b=${r#origin/}; s=$(git rev-parse $r)
   git merge-base --is-ancestor $s $P || git merge-base --is-ancestor $s $E || { [ -n "$T" ] && git merge-base --is-ancestor $s $T; } && continue
   grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue   # destination inscrite pour CE sha
+  # n°47-7 : lot du train 5 dont C3 a lui-même fait le lot_fini OK sur CE sha → placé (pas de double contrôle)
+  grep -qE "PR[ÊE]T \(train 5[^)]*\) $b @" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
   grep -qE "$b.*(REMPLAC|ABANDON|EXCLU|NON PROUV|ÉCART)" $SRC docs/plan-1217/compte3/ORDRES-C3.md && continue   # verdict définitif écrit
   act "branche sans destination : $b ${s:0:10} (lot_fini puis ligne dans controle/destinations.tsv)"
 done
