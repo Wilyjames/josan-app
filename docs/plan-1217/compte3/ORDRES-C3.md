@@ -256,3 +256,7 @@ Essai 662168f863 (B2). Ces bancs ne se chargeaient pas (« not iterable ») et t
 - dossier-audit-1219 ④ (MaHeute.jsx : ligne `const n = tage.reduce… ohneId` attendue dans le diff AUS — sans doute la fusion de la prod) ;
 - wortlaut-374 (2 : reading titles/days undefined) ; t04-porte-kraftstoff (1) ; t33-ein-kapitel (2).
 Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen, wortlaut-477-migrationen, w4-kv-eigen-adapter, st12b-schalter-schluessel, s01-quellen-register → K-ROUGES-GARDE (filtre par nom ou NON PROUVÉ).
+
+## 14:28Z 19.12 — complément ordre n°27
+- Tête FINALE de la garde paie : reprise/c-paie-scripts-1219e @41fac37b44 (+ registre.mjs, scripts/lib/paie-pfad.mjs, localize-dates.cjs en règle large ; gate-sweep renouvelé ; 9 bancs lohn remis à l état d origine par git). Les scripts AUTORISÉS le sont depuis CETTE version. paie-pfad.mjs et localize-dates.cjs ne sont plus interdits dans cette version. welt.mjs reste refusé (NON PROUVÉ).
+- C2 a fini (archivée). Liste NON PROUVÉ complète : docs/plan-1217/etat/C2-ETAT-1219e.md sur cette branche.
