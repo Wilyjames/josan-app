@@ -14,7 +14,16 @@ import { v2MzAn } from "../ansicht/mz/schalter.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT, PROFIL_NAME } from "../ansicht/mz/modell.js";
 import { tagVon } from "../kern/index.js";
 import { tagesziel, ersterSchirm } from "./erster.js";
-import { meineProfile } from "../../../lib/fixProfileSicht1216.js";   // RACCORD (19.12) : sans prop `ich` (App.jsx monte <MeinZwilling/>), les profils de l'acteur, comme V2MeinZwilling
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";   // RACCORD (19.12) : sans prop `ich` (App.jsx monte <MeinZwilling/>), les profils de l'acteur — lus par akteurKarte (aucun import), PAS fixProfileSicht1216 (→ roles → paie ; cliquet keine-paie #111), comme fix403.js
+/** Les profils de l'acteur (droles, sinon drole), même règle que fixProfileSicht1216.meineProfile, sans son graphe. */
+const akteurProfile = (ich = undefined) => {
+  try {
+    const a = ich !== undefined ? ich : verlaufAkteur();
+    if (!a) return [];
+    const l = Array.isArray(a.droles) && a.droles.length ? a.droles : a.drole ? [a.drole] : [];
+    return [...new Set(l.map(String).filter(Boolean))];
+  } catch { return []; }
+};
 
 export const HZ_CSS = `
 .v2hz{display:flex;flex-direction:column;gap:.5rem;padding:.875rem 1rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
@@ -67,7 +76,7 @@ function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, g
   const [daten, setDaten] = useState(start);
   const [ziele, setZiele] = useState(null);
   const [runde, setRunde] = useState(0);
-  const profile = ich && ich.drole ? [String(ich.drole)] : meineProfile(ich || undefined);
+  const profile = ich && ich.drole ? [String(ich.drole)] : akteurProfile(ich || undefined);
   const drole = profile[0] || "";
   useEffect(() => {
     let lebt = true;
