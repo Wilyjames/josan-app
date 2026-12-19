@@ -213,7 +213,7 @@ const maeng = [];
 /** La clé que vise un débordement (repère du data-anker / de la classe) ; « * » sinon. */
 const cssSchluessel = (d) => (/@v2\.terrain\.leitung/.test(d) ? "concept:v2_ecran_terrain_1217 · fix:v2_leitung_kennung_1219" : /@v2\.terrain/.test(d) || /\.v2t/.test(d) ? "concept:v2_ecran_terrain_1217" : /v2e-chip|v2e-kopie/.test(d) ? "concept:v2_echte_daten_1217" : "*");
 /** HOTFIX7 (19.12) : les traces de la Kopie de démonstration — « erfunden », « Kopie », « Baustelle A/B/C », un id v2·xxxx. */
-const KOPIE_SPUR = /erfunden|Kopie|Baustellen? [ABC](?![\p{L}\d])|(?<![\p{L}])Übung|v2·36cd/gu;
+const KOPIE_SPUR = /[Ee][Rr][Ff][Uu][Nn][Dd][Ee][Nn]|(?<![\p{L}])(?:Kopie|KOPIE)(?![\p{L}])|(?:Baustellen?|BAUSTELLEN?) [ABC](?![\p{L}\d])|v2·36cd/gu;   // insensible à la casse : « (ERFUNDEN) » en capitales (text-transform) ; « Übung » légitime retiré (COORD 05:17Z)
 const kopieSpuren = (t) => [...String(t || "").matchAll(KOPIE_SPUR)].map((m) => String(t).slice(Math.max(0, m.index - 50), m.index + m[0].length + 50).replace(/\s+/g, " "));
 const mangel = (schluessel, profil, schirm, art, detail) => maeng.push({ schluessel, profil, schirm, art, detail: String(detail).slice(0, 240) });
 for (const drole of ROLLEN) for (const breite of BREITEN) for (const schema of SCHEMEN) {
