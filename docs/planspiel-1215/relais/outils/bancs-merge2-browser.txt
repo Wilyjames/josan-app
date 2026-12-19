@@ -1,0 +1,3 @@
+src/modules/planspiel1215/host/__tests__/fakezahlen-1219-browser.test.js
+src/modules/planspiel1215/host/__tests__/planspiel-1215-browser.test.js
+src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js
