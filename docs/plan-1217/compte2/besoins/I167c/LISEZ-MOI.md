@@ -36,3 +36,17 @@ BESOIN C1 : `PAIE_NAME` (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18) est
   À poser APRÈS 01 (sans 01, le bloc dit « Fahrgemeinschaft: nicht gelesen »). Ce fichier hôte importe src/lib/woche.js :
   le banc ne le monte pas (il monte FgEcht seul) ; C1 vérifie l'hôte avec ses propres bancs (règles d'architecture
   modules/ → v2/ansicht comprises).
+
+## I167e — l'hôte (patch 03) et l'architecture : AUTORISÉ, pas de patch 04
+- §1b (ARCHITEKTUR-16, banc architektur-16-1-2) ne règle que l'INTÉRIEUR de V2 (kern, moteurs, ansicht/anschluss) ; il ne dit
+  rien d'une arête app → v2/ansicht. Précédent sur la tête : material/components/FallEinheiten.jsx et
+  unterkunft/components/FallNacht.jsx importent déjà v2/ansicht/mz/fallOrt.js ; tagesbericht, zwillingRegler, ma-design aussi.
+- Banc `src/__tests__/c2-seul-vsk-r45-r58-1219/r58-hote-architektur.test.js` (parcours d'imports, PAIE_NAME + /lohn/i AVANT
+  lecture) : depuis FgEcht.jsx et fgEcht.js on n'atteint NI l'hôte NI src/modules/fahrgemeinschaft/ → la nouvelle arête ne
+  ferme aucun cycle ; aucun écran hors v2, aucune paie ; l'hôte patché n'importe de v2 que ces deux fichiers.
+- Worktree jetable, patchs 01 + 03 posés, sous surveillant, UTC et Berlin : r58-hote-architektur 5/5 ; vertraege-16-3 15/15 ;
+  architektur-16-1-2 96/97 — le rouge (règle 5, `gedaechtnis` n'a plus l'arête → propagation) est AUSSI rouge sur la tête
+  f6a860c6f8 sans aucun patch : préexistant, sans lien avec l'hôte (BESOIN C1 : retirer "propagation" de gedaechtnis dans le
+  banc et au §1b.5 — l'arête venait de gedaechtnis/lesen/rechnungenEcht.js, déplacé en ansicht/rechnungen/ par I161e).
+- `src/__tests__/architektur.befehle.test.js` : lève sous le surveillant (lohnKontoProfile.js, puis lohn.js avec la recette
+  BUEHNE-KERN) → **NON PROUVÉ** (non relancé sans surveillant).
