@@ -76,3 +76,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:54Z	c3/z1-josan-1219	612a7a0460	A1	C3	CONTROLE-OK	-	josan:auftraege_katalog_1219	base 2b0364e542 (1 commits)
 2026-12-19T11:55Z	c3/rebase-v2-einstellung-1218-1219	da5c399534	K-RECETTE60	C3	CONTROLE-OK	-	-	base 2b0364e542 (14 commits)
 2026-12-19T11:56Z	c3/rebase-planspiel-ouverture-2-1219	4f3671fce4	A5	C3	CONTROLE-OK	-	perf:planspiel_ouverture_1219	base 95f36ee9b1 (1 commits)
+2026-12-19T11:57Z	c3/rebase-nachprod-r2-1219	c24904d6e1	A7	C3	CONTROLE-OK	-	-	base 8e293b7b21 (1 commits)

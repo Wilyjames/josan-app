@@ -209,3 +209,25 @@ Q2. Voie T : nos lots du concept sont bâtis sur l'ESSAI (ils utilisent des modu
 - PRÊT : c3/z1-josan-1219 @612a7a0460 (Z1 point 2, Josan Aufträge ; clé AUS neuve josan:auftraege_katalog_1219 + fiche ; 58 phrases du catalogue SMART aiguillées vers leur ordre existant ou « Öffnen und zeigen » ; ferme 48 sur 55 « noch nicht » + 10 mauvais aiguillages ; Projekte restent manuels ; paie = ouvrir l'écran seulement ; 0 épinglé ; auftraege-katalog 19/19 UTC+Berlin, contre-épreuve rouge) ; CONTROLE-OK ; relecture K-REVUE. QUESTION D9 (Chef) : « Heute » proactif côté bureau, sans spec → DECISIONS-A-PRENDRE.md.
 - ⚠ ALERTE PAIE (vu par K-RECETTE60, confirmé par COORD3 à la lecture du script) : scripts/messung-schalter-manifest.mjs, avec PAIE_PFAD `(^|\/)lohn[^/]*$`, n'attrape que les NOMS qui commencent par lohn. schluesselSammeln() lit donc toutes les supabase/migrations/*.sql, y compris les ~79 dont le nom CONTIENT « lohn ». Toute exécution (manifestBauen, --pruefen, la suite messung-alles-1213…) lit de la paie, et la wache ne le voit pas (trou istPaie déjà signalé). Incident du compte 3 : K-ROUGES-B PRÊT 3 @e3604650b8 l'a lancé (--pruefen) → PRÊT 3 SUSPENDU, fenêtre arrêtée sur ce script. → C : corriger PAIE_PFAD (nom qui CONTIENT lohn, /i) et l'exclusion par le nom AVANT de lire. Personne du compte 3 ne lance ce script d'ici là.
 - PRÊT : c3/rebase-v2-einstellung-1218-1219 @da5c399534 (RÉCUPÉRÉ d'un ABANDON). Garde de paie AJOUTÉE avant tout lancement (sicherLesen : PAIE_NAME /i || lohn avant chaque lecture ; migrations *lohn* exclues par le nom ; liste non vide vérifiée). einstellung-1218-pglite 9/9 + paie-garde 7/7 UTC+Berlin ; 73565 lectures, 0 paie. Lecture de paie retirée de inventaire.mjs (190 clés figées depuis le rapport du 18.12 ; une clé nouvelle lue seulement par la paie = NON PROUVÉ). EINSTELLUNG-1218.md non régénéré : il faudrait les états prod/staging, donc COORD2.
+
+## C3 11:57Z — POINT (ordres n°12 + n°13 appliqués : 15 fenêtres)
+| # | fenêtre | type | lot |
+|---|---|---|---|
+| 1 | K-TRAIN | flux | c3/train-essai-3 (10 lots, sans r5/r8/dw/r4) → TRAIN-PRÊT ; puis train-essai chaque heure |
+| 2 | K-REVUE | flux | r4 64aced8c88, croisement-r48-dw 5c3f42fab5, z1-josan 612a7a0460, v2-einstellung da5c399534, r55, oublis-outil 75f3497637, delta recette60, lage 81e4dfe8cd… |
+| 3 | K-VERIF | flux | controle_strict à :45 (seule à le lancer), ABANDON n-z, B2 (moitié) |
+| 4 | A7 | flux A | ABANDON a-m (13:00Z), RÉCUPÉRER planspiel-relais + terrain-app-reelle, blatt-layout 12:30Z, B2 |
+| 5 | A6 | concept P1 | K-BESTAND-NULL → c3/bestand-null-1219 |
+| 6 | K-ROUGES-B | concept P1 | K-OHNE-ID-NULL → c3/ohne-id-null-1219 (ids v2·xxxx + faux 0) |
+| 7 | K-RECETTE60 | concept P1 | K-TEAM-ECRAN → c3/team-ecran-1219 |
+| 8 | A1 | concept P1 | K-SZENARIEN-ECHT → c3/szenarien-echt-1219 |
+| 9 | A8 | concept | croisement r5×MA, puis K-KRISE-ECHT → c3/krise-echt-1219 |
+| 10 | K-ROUGES-A | concept | fin ROUGES-A (13:00Z), puis K-STEUERUNG-ECHT → c3/steuerung-echt-1219 |
+| 11 | A9 | concept P1 | K-R4-MIGRATION (= r4 64aced8c88, en relecture), croisement r9-r4, puis K-LERNEN-ECRAN → c3/lernen-ecran-1219 |
+| 12 | A3 | concept P1 | fin docs-bancs-oublis-2, puis K-R3-RESTE → c3/r3-reste-1219 |
+| 13 | K-LAGE | concept P1 | K-MESSEN-ECHT → c3/messen-echt-1219 |
+| 14 | K-DOSSIER-WARUM | concept | K-DOSSIER-AUDIT-3 → c3/dossier-audit-3-1219 (base PROD 96a863913d → train PROD) |
+| 15 | K-R8 | concept | croisement r6-r8, puis les 2 NON VÉRIFIÉ de l'inventaire (classement + preuve) |
+- P2 et P3 (K-LN-RUECKLAUF, K-RECETTE-ROUGES, K-WELT-OHNE-PAIE, K-R30-R33-PGLITE, K-RELEVES, K-VEROEFF-ENTWURF, K-INFO-WERT, K-TERRAIN-BANCS) : donnés au premier P1 rendu. K-WELT-OHNE-PAIE attend toujours ta réponse (paie).
+- POINT : règles des fenêtres mises à jour (pathspec 12:06Z, décision paie 11:53Z, script manifeste interdit) dans REGLES-FENETRES-C3.md.
+- PRÊT : c3/rebase-nachprod-r2-1219 @c24904d6e1 sort de l'attente grâce à ta décision 11:53Z (boot-bank en PAIE_GARDE_MODUS=laden) ; contrôle lancé, résultat dans FILE-PROD.tsv.
