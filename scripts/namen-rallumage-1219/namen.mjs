@@ -14,6 +14,7 @@
 //    · le Mitarbeiter (U1) : 0 nom d'un autre, 0 uuid, 0 Kennung ; « Du » relevé. L'homonyme porte le même nom : une 2e passe
 //      le renomme « Zora Kontroll » — toute fuite de U2 devient lisible (0 attendu). Sa page entière est lue, pas seulement V2.
 //    node scripts/namen-rallumage-1219/namen.mjs [--profile chefin,…] [--breite 1280] [--json <f>] [--md <f>] [--neu-bauen]
+//    [--ohne-namen] : contre-épreuve, clés des noms éteintes → le banc doit relever les uuid d'hier (sortie 1).
 //  Données ERFUNDEN. Rien n'est écrit hors du double. Sortie 0 si VERT (aucun relevé), 1 sinon.
 // ============================================================
 import fs from "node:fs";
@@ -37,7 +38,7 @@ const FAKE = "https://bank.supabase.co";
 const log = (s) => console.error(s);
 const UHR = new Date(arg("uhr", new Date().toISOString().slice(0, 10) + "T09:00:00Z"));
 
-// ---- la carte : prod + R0+R1+R2 (+ ergebnis et A8) + les écrans qui les portent + les clés des noms -------------------------
+// ---- la carte : prod + R0+R1+R2 + les écrans qui les portent + les clés des noms -------------------------
 const ECRANS = ["concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217",
   "concept:v2_ecran_krise_1217", "concept:v2_ecran_mz_1217", "concept:v2_ecran_steuerung_1218"];
 const NAMEN_KEYS = ["fix:v2_namen_verdikt_1219", "fix:namen_ohne_id_1219"];
@@ -188,16 +189,19 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
     const k = { ...welt0, ...Object.fromEntries(Object.entries(IST).filter(([x, v]) => (v === "an" || v === "ein") && !OHNE.test(x))) };
     delete k["vernetzung:wirkung_lohn_1217"];
     for (const s of SCHLUESSEL) k[s] = "an";
+    if (flag("ohne-namen")) for (const s of NAMEN_KEYS) delete k[s];   // CONTRE-ÉPREUVE : sans les clés des noms, le banc doit rougir (uuid)
     await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]);
     for (const drole of profile) {
       const schirme = await sitzung(db, nutzer, drole);
       const namen = { [SELBST]: 0, [DRITTER]: 0 }; let du = 0;
       for (const s of schirme) {
         if (s.griff !== "ok" && s.ohne) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : ${s.ohne}` });
-        else if (s.griff !== "ok") lauf.befunde.push({ profil: drole, variante, schirm: s.id, art: "écran non atteint", detail: s.griff });
+        else if (s.griff !== "ok") (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : écran non offert à ce profil (droits)` });
         for (const b of urteil({ drole, v2: s.v2, seite: s.seite, alt: um.alt, homonymMarke: variante === "marque" })) lauf.befunde.push({ profil: drole, variante, schirm: s.id, ...b });
         namen[SELBST] += zaehl(s.v2, wort(SELBST)); namen[DRITTER] += zaehl(s.v2, wort(DRITTER)); du += zaehl(drole === "mitarbeiter" ? s.seite : s.v2, /\bDu\b/g);
       }
+      // Un profil du bureau doit lire au moins un écran qui nomme une personne : sinon le banc n'a rien prouvé pour lui.
+      if (drole !== "mitarbeiter" && !(namen[SELBST] + namen[DRITTER])) lauf.befunde.push({ profil: drole, variante, schirm: "—", art: "aucun nom lu", detail: "aucun écran atteint ne nomme une personne" });
       lauf.zeilen.push({ profil: drole, variante, schirme: schirme.map((s) => ({ id: s.id, griff: s.griff, zonen: s.zonen })), namen, du });
       log(`[${variante}] ${drole} : ${lauf.befunde.filter((b) => b.profil === drole && b.variante === variante).length} relevé(s) · noms V2 ${JSON.stringify(namen)} · « Du » ${du}`);
     }
