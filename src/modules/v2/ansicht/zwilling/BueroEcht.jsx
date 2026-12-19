@@ -10,9 +10,11 @@ import { tt } from "../../../../i18n.js";
 import { tagText } from "./modell.js";
 import { bueroPorten, bueroFehlerText, bueroKonten, bueroBild } from "./echt.js";
 import { v2AuditZwillingAn } from "./schalter.js";
+import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";   // C2-403-C2 : garde client (AUDIT-403-C2)
 
 async function rpcLesen(name, args) {
   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
+  if (!bueroKonto()) throw nichtBueroFehler();   // C2-403-C2 : 403 pour MA / sans profil (AUDIT-403-C2) → aucun appel, « nicht gelesen »
   const { supabase } = await import("../../../../supabase.js");
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw error;

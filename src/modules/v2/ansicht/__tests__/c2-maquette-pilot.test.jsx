@@ -5,7 +5,7 @@
 //  « nicht gemessen », volets « Schalter je Profil » au clavier, contrastes, pas de px, pas de <select>, pas de défilement
 //  en largeur, tableaux en cartes empilées au téléphone, aucun réseau. Profil Disposition : rien. Lecture seule : aucun bouton d'action.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
 import { BREITEN, vorbereiten, seite, pruefen, tastatur, quellePruefen } from "./_c2-maquette-gemeinsam.js";
 
 const BUEHNE = `
@@ -14,7 +14,7 @@ import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
+import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";   import * as __torRechte from "src/lib/rechte.js"; import * as __torProfile from "src/lib/fixProfileSicht1216.js"; import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // A61 : la scène remplit la porte appTor comme l'app (forme « from », seule réécrite par buendeln)
 window.__zeigen = (drole) => {
   const karte = { "concept:v2_pilot_1219": "an", "concept:v2_pilot_profil_1219": "an" };   // + carte « Pilot je Profil » (ProfilPilot, F10)
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole }));

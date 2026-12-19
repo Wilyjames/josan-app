@@ -1,7 +1,7 @@
 // ============================================================
 //  V2 · C2-FAISABLE — LA PORTE du moteur de la demande (concept 7.1, 7.2, 7.5). Clé `concept:v2_faisable_1219`, livrée
-//  AUS : éteinte, chaque entrée rend `null` et rien n'est calculé. Aucun écran de l'app n'importe ce fichier ni anfrage.js :
-//  clé AUS = l'app identique, à l'octet. Tout est calculé sur copie : rien n'est écrit, envoyé ni réservé.
+//  AUS : éteinte, chaque entrée rend `null` et rien n'est calculé. Aucun écran n'importe anfrage.js ; seul l'écran choix
+//  (ansicht/choix, clé concept:v2_ecran_choix_1219) passe par CETTE porte : clé AUS = l'app identique, à l'octet. Tout est calculé sur copie : rien n'est écrit, envoyé ni réservé.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { machbarkeitAnfrage, gewissheit, anfragePruefen } from "./anfrage.js";
@@ -21,4 +21,4 @@ function mitPrioritaet(r, a) {
 }
 export const anfrage = tor((a) => mitPrioritaet(machbarkeitAnfrage(a), a));
 export const anfrageGewissheit = tor(gewissheit);
-export const anfrageKontrolle = tor(anfragePruefen);
+export const anfrageKontrolle = tor(anfragePruefen); export { STUFE_TEXT } from "./anfrage.js";   // BESOIN choix-tor (option 1, décidée par C1) : le libellé des niveaux, une constante (rien n'est calculé), pour l'écran choix

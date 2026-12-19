@@ -4,4 +4,4 @@
 //  verrait les lecteurs partagés par deux morceaux et les hisserait dans « geteilt », chargé par tous, clé AUS comprise.
 // ============================================================
 export { appDatenLaden, quellenLesen, schritteAusLesen } from "./appDaten.jsx";
-export { PlanspielAusnahmen, PlanspielEinstellen } from "./vues/VuesInnen.jsx";
+export { PlanspielAusnahmen, PlanspielEinstellen } from "./vues/VuesInnen.jsx"; export { quellenVorziehen } from "./quellen.js";   // VITESSE 4 (perf:planspiel_vorladen_1219 ; AUS : jamais appelée)

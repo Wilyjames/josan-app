@@ -39,6 +39,7 @@
 // ============================================================
 import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText, verdikt, datenFehlen, ZUSTAENDE } from "../kern/index.js";
 import { durchsuchen } from "../ziel/loeser.js";   // Lot F2 : le parcours est le solveur commun (même que ziel/suche, resilienz/ersatz)
+import { suchenSchnell } from "./suchenSchnell.js";   // C2-PERF (16.4) : même parcours, coût par nœud réduit — seulement `schnell` (clé concept:v2_perf_1219)
 
 /** Les trois états du contrat (kern/vertrag.js `ZUSTAENDE`), nommés. */
 export const ZUSTAND = Object.freeze({ BEREIT: ZUSTAENDE[0], ZU_BESTAETIGEN: ZUSTAENDE[1], NICHT_MOEGLICH: ZUSTAENDE[2] });
@@ -203,6 +204,29 @@ function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
   return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
 }
 
+/**
+ * F13 (compte 2, 19.12, clé concept:v2_perf_1219 seulement) — `kandidatPruefen` MIS EN MÉMOIRE.
+ * Le juge ne lit du poste que sa fonction, son segment et — pour un seul motif — sa Baustelle ; de la personne, tout
+ * (qualifications, jours, Verfügbarkeit, plan hors demande). Deux postes de même fonction sur le même segment donnent
+ * donc le même jugement pour une personne, au motif Baustelle près : la clé de mémoire est (personne, fonction,
+ * segment, « Baustelle refusée oui/non »). Chaque appel rend une COPIE (tableaux neufs) : aucune référence partagée.
+ * La sortie est celle de `kandidatPruefen`, motif pour motif et dans le même ordre (banc : suchen-schnell-1219.test.js).
+ */
+function urteilGedaechtnis(ruhe) {
+  const proPerson = new Map();   // person → Map(funktion|von|bis → [jugement Baustelle admise, jugement Baustelle refusée])
+  return (person, slot, beschaeftigt) => {
+    const e = person.eigenschaften || {};
+    const raus = istArr(e.baustellen) && slot.baustelle && !e.baustellen.includes(slot.baustelle) ? 1 : 0;
+    let m = proPerson.get(person);
+    if (!m) { m = new Map(); proPerson.set(person, m); }
+    const k = `${slot.funktion}|${slot.segment.von}|${slot.segment.bis}`;
+    let paar = m.get(k);
+    if (!paar) { paar = [null, null]; m.set(k, paar); }
+    const u = paar[raus] || (paar[raus] = kandidatPruefen(person, slot, beschaeftigt, ruhe));
+    return { ok: u.ok, sicher: u.sicher, nein: [...u.nein], vorbehalt: [...u.vorbehalt] };
+  };
+}
+
 // ------------------------------------------------------------
 //  ③ LA RECHERCHE COMMUNE : séparation et évaluation, avec retour sur les choix.
 //  Objectif, dans l'ordre (ch. 8.2) : équipes protégées complètes, équipes complètes, postes tenus, postes sûrs.
@@ -277,7 +301,7 @@ function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
 // ------------------------------------------------------------
 export function personalPruefen({
   bedarfe = [], ressourcen = [], zuteilungen = [], quellen = {}, pflichtQuellen = null,
-  regeln = {}, grenzeKnoten = GRENZE_KNOTEN,
+  regeln = {}, grenzeKnoten = GRENZE_KNOTEN, schnell = false,
 } = {}) {
   const ruhe = Number.isFinite(regeln && regeln.ruheMinuten) ? regeln.ruheMinuten : RUHE_STANDARD;
   const n = normalisieren({ bedarfe, ressourcen, zuteilungen });
@@ -320,9 +344,10 @@ export function personalPruefen({
   // Le juge, poste par poste ; chaque refus garde son motif.
   const urteil = new Map();   // slot.key → Map(rid → urteil)
   const kandidaten = new Map();
+  const gemerkt = schnell === true ? urteilGedaechtnis(ruhe) : null;   // F13 (clé concept:v2_perf_1219) : même juge, une fois par personne × fonction × segment
   for (const s of slots) {
     const m = new Map();
-    for (const p of personenSortiert) m.set(p.id, kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
+    for (const p of personenSortiert) m.set(p.id, gemerkt ? gemerkt(p, s, beschaeftigt.get(p.id)) : kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
     urteil.set(s.key, m);
     const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => ({ rid: p.id, sicher: m.get(p.id).sicher }));
     ok.sort((a, b) => (a.sicher === b.sicher ? vergleiche(a.rid, b.rid) : a.sicher ? -1 : 1));
@@ -350,7 +375,9 @@ export function personalPruefen({
     if (!z.zweitfunktion) { fruehere.push(frei); festProPerson.set(z.ressourceId, fruehere); }
   }
 
-  const { belegung, vollstaendig, knoten } = suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });
+  const { belegung, vollstaendig, knoten } = schnell === true
+    ? suchenSchnell({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten, konflikt, vergleiche })
+    : suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });
 
   // ⑤ LES VERDICTS, un par engagement.
   const zuteilungenAus = [];
@@ -358,7 +385,9 @@ export function personalPruefen({
     const b = belegung.get(s.key);
     if (b) zuteilungenAus.push({ ressourceId: b.rid, engagementId: s.engagementId, segment: { ...s.segment }, rolle: s.funktion, fest: !!fest.get(s.key), sicher: b.sicher });
   }
-  const engagementVon = (rid) => zuteilungenAus.filter((z) => z.ressourceId === rid);
+  // C2-PERF (`schnell`) : les affectations rangées une fois par personne (même contenu, même ordre que le filtre ; lues seulement)
+  const proPerson = schnell === true ? zuteilungenAus.reduce((m, z) => m.set(z.ressourceId, [...(m.get(z.ressourceId) || []), z]), new Map()) : null;
+  const engagementVon = proPerson ? (rid) => proPerson.get(rid) || [] : (rid) => zuteilungenAus.filter((z) => z.ressourceId === rid);
   const verdikte = [];
   let stundenGefordert = 0, stundenBesetzbar = 0, stundenBereit = 0;
   const betroffen = new Map();   // slot.key → segment : chaque poste une fois (union, jamais la somme des causes)

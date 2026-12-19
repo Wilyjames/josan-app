@@ -20,7 +20,7 @@
 //  PUR : importe seulement innen/_innen.js et v2/kern/zeit.js (berlinTeile), tous deux purs.
 // ============================================================
 import { NICHT_GELESEN, LEITUNG, txt, liste, istObj, darfInnen, namenRegel, baustellenIndex, nachId, nachLink, isoTag } from "./innen/_innen.js";
-import { kwVon } from "./innen/kw.js";
+import { kwVon } from "./innen/kw.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : LEITUNG.includes) */
 import { berlinTeile } from "../../v2/kern/zeit.js";
 
 export const DOMAENE = "quartiere";
@@ -224,7 +224,7 @@ export function lesenQuartiere(quellen = {}, { profil = null, heute = null, rech
   const N = namenRegel(profil, { selbst, mitarbeiter: qn.mitarbeiter });
   const maNamen = new Map(liste(qn.mitarbeiter).filter((m) => istObj(m) && txt(m.id)).map((m) => [txt(m.id), txt(m.name)]));
   const ctx = { N, bauId: baustellenIndex(qn.baustellen), maName: (id) => maNamen.get(txt(id)) || "" };
-  const leitung = LEITUNG.includes(txt(profil));
+  const leitung = rechtOderListe1219("sonder.vollzugriff", txt(profil), LEITUNG);
   const quartiere = QUARTIERE.map((Q) => {
     const darf = Q.ansichten ? darfInnen(rechte, Q.ansichten) : leitung;
     const basis = { id: Q.id, schluessel: Q.k, titel: Q.titel, darf };

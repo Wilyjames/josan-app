@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { ficheMaengel, pruefen } from "../pruefen.mjs";
+import { ficheMaengel, pruefen, autorenVon } from "../pruefen.mjs";
 
 const SKRIPT = resolve(__dirname, "../pruefen.mjs");
 const WURZEL = resolve(__dirname, "../../..");
@@ -35,11 +35,17 @@ describe("C2-FICHEN · pruefen.mjs", () => {
     expect(r.status).toBe(0);
   });
 
-  it("les fiches du compte 2 sont bien lues (au moins 34) et le compte 1 n'est que listé", () => {
-    const { konto2, konto1 } = pruefen(join(WURZEL, "docs/schalter"));
+  it("les fiches du compte 2 sont bien lues (au moins 34) et le compte 1 n'est que listé — compte = AUTEUR du commit de création (décision COORD 19.12)", () => {
+    const D = join(WURZEL, "docs/schalter");
+    const { konto2, konto1, klassierung } = pruefen(D);
+    const autoren = autorenVon(D);
+    expect(klassierung).toBe("Klassierung: Autor des Erstellungs-Commits");   // dans le dépôt : aucune fiche classée par la date
     expect(konto2.length).toBeGreaterThanOrEqual(34);
-    expect(konto2.every((x) => /-1219\.md$/.test(x.fiche))).toBe(true);
-    expect(konto1.every((x) => /-121[3-8]\.md$/.test(x.fiche))).toBe(true);
+    expect(konto2.every((x) => autoren.get(x.fiche) === "COMPTE2")).toBe(true);
+    expect(konto1.every((x) => autoren.get(x.fiche) !== "COMPTE2")).toBe(true);
+    // témoins : une fiche -1219 du compte 1 (REPRISE) n'est que listée ; une fiche -1219 du compte 2 reste soumise aux règles c2
+    expect(konto1.map((x) => x.fiche)).toContain("fix-quellen-widerspruch-1219.md");
+    expect(konto2.map((x) => x.fiche)).toContain("concept-v2-faisable-1219.md");
   });
 
   it("une fiche complète : aucun manque", () => {
@@ -56,6 +62,13 @@ describe("C2-FICHEN · pruefen.mjs", () => {
     expect(ficheMaengel(ohneBasis)).toEqual(["Rückweg: was in der Datenbank bleibt"]);
     const ohneIdent = VOLL.replace(", app identique à l'octet", "");
     expect(ficheMaengel(ohneIdent)).toEqual(["Rückweg: App identisch"]);
+  });
+
+  it("une ligne qui commence par « #149 » (numéro de lot, pas un titre Markdown) reste dans le paragraphe du Rückweg ; un vrai titre « ## » le ferme", () => {
+    const mitNummer = VOLL.replace("En base : rien n'est écrit, aucune migration.", "#149 choix-tor/01 : app identique à l'octet. Aucune donnée, aucune migration.").replace(", app identique à l'octet", "");
+    expect(ficheMaengel(mitNummer)).toEqual([]);
+    const mitTitel = VOLL.replace("En base : rien n'est écrit, aucune migration.", "## Suite\nEn base : rien n'est écrit, aucune migration.");
+    expect(ficheMaengel(mitTitel)).toEqual(["Rückweg: was in der Datenbank bleibt"]);
   });
 
   it("Profil manquant ou en français, Empfehlung, Lohn/Projekte, valeurs par défaut : chacun signalé", () => {
@@ -77,5 +90,6 @@ describe("C2-FICHEN · pruefen.mjs", () => {
     expect(r.status).toBe(1);
     expect(r.stdout).toMatch(/concept-v2-schlecht-1219\.md — \*\*Rückweg\*\*/);
     expect(r.stdout).toMatch(/Konto 1 \(nur gelistet\) : 1 Fichen/);
+    expect(r.stdout).toMatch(/^Klassierung: 3 Fichen nach Datum \(kein git-Autor\)$/m);   // hors dépôt : la règle de date, dite en une ligne
   });
 });

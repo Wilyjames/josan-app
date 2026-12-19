@@ -14,6 +14,7 @@
 //   --konto1 : liste aussi les manques des fiches du compte 1.
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 export const KONTO2 = /-1219\.md$/;
 export const KONTO1 = /-121[3-8]\.md$/;
@@ -27,7 +28,7 @@ function absatz(t, re) {
   const i = z.findIndex((l) => re.test(l));
   if (i < 0) return null;
   const out = [z[i]];
-  for (let j = i + 1; j < z.length && z[j].trim() && !/^(\*\*[^*]+\*\*\s*:|#)/.test(z[j]); j++) out.push(z[j]);
+  for (let j = i + 1; j < z.length && z[j].trim() && !/^(\*\*[^*]+\*\*\s*:|#{1,6}\s)/.test(z[j]); j++) out.push(z[j]);
   return out.join(" ");
 }
 
@@ -54,20 +55,39 @@ export function ficheMaengel(text) {
   return m;
 }
 
+// Décision COORD (19.12, compte2/REPONSES.md) : le compte d'une fiche = l'AUTEUR du commit qui l'a créée
+// (`git log --diff-filter=A --format=%an`) : COMPTE2 → règles c2 ; tout autre auteur (REPRISE, Z1, …) → compte 1, listé seulement.
+// Le compte 1 crée aussi des fiches -1219 : la date seule ne dit plus le compte. Sans git (clone superficiel, dossier hors dépôt,
+// fiche pas encore commitée) : la règle de date (KONTO2/KONTO1), et le script le dit en une ligne (`klassierung`).
+export function autorenVon(dir) {
+  try {
+    const out = execFileSync("git", ["log", "-m", "--diff-filter=A", "--format=@%an", "--name-only", "--", "."], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
+    const m = new Map(); let wer = null;
+    for (const z of out.split("\n")) { if (z.startsWith("@")) wer = z.slice(1); else if (z.trim() && wer) m.set(path.basename(z.trim()), wer); }   // du plus récent au plus ancien : la création la plus ancienne gagne
+    return m.size ? m : null;
+  } catch { return null; }
+}
+
 export function pruefen(dir = "docs/schalter") {
   const k2 = [], k1 = [];
+  const autoren = autorenVon(dir);
+  let datum = 0;
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
-    const ziel = KONTO2.test(f) ? k2 : KONTO1.test(f) ? k1 : null;
+    if (!KONTO2.test(f) && !KONTO1.test(f)) continue;
+    const wer = autoren ? autoren.get(f) : undefined;
+    if (!wer) datum++;
+    const ziel = wer ? (wer === "COMPTE2" ? k2 : k1) : (KONTO2.test(f) ? k2 : k1);
     if (!ziel) continue;
     ziel.push({ fiche: f, maengel: ficheMaengel(fs.readFileSync(path.join(dir, f), "utf8")) });
   }
-  return { konto2: k2, konto1: k1 };
+  return { konto2: k2, konto1: k1, klassierung: datum ? `Klassierung: ${datum} Fichen nach Datum (kein git-Autor)` : "Klassierung: Autor des Erstellungs-Commits" };
 }
 
 if (process.argv[1] && process.argv[1].endsWith("pruefen.mjs")) {
   const a = process.argv;
   const di = a.indexOf("--dir");
-  const { konto2, konto1 } = pruefen(di > 0 ? a[di + 1] : "docs/schalter");
+  const { konto2, konto1, klassierung } = pruefen(di > 0 ? a[di + 1] : "docs/schalter");
+  console.log(klassierung);
   const offen2 = konto2.filter((x) => x.maengel.length);
   console.log(`Konto 2 : ${konto2.length} Fichen geprüft, ${offen2.length} mit Mängeln`);
   for (const x of offen2) console.log(`  ${x.fiche} — ${x.maengel.join(" · ")}`);

@@ -13,7 +13,7 @@ import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
-import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";   import * as __torRechte from "src/lib/rechte.js"; import * as __torProfile from "src/lib/fixProfileSicht1216.js"; import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // A61 : la scène remplit la porte appTor comme l'app (forme « from », seule réécrite par buendeln)
 window.__zeigen = () => {
   const karte = { "concept:v2_ecran_krise_1217": "an", "concept:v2_ressourcen_1219": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);

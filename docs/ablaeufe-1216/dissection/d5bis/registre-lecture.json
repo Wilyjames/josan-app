@@ -1530,12 +1530,12 @@
    ]
   },
   "src/modules/planspiel1215/host/appDaten.jsx": {
-   "lignes": 138,
+   "lignes": 148,
    "tranches": [
     [
      1,
-     138,
-     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle."
+     148,
+     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : autopilot_stufen_lesen et le miroir seulement si rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : PLANSPIEL_LEITUNG.includes) ; PLANSPIEL A5 (planspiel:spiegel_1217, AUS : rien posé) : imports spiegel.js + zustandStand, app.bruecken (getter) et app.spiegelZeilen en lecture seule, Leitung seulement, aucune lecture neuve. Lesen nur."
     ]
    ]
   },
@@ -1600,12 +1600,12 @@
    ]
   },
   "src/modules/planspiel1215/host/quellen.js": {
-   "lignes": 77,
+   "lignes": 94,
    "tranches": [
     [
      1,
-     77,
-     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen."
+     94,
+     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : LESER autonomie/modelle et rechteAus.netzLeitung par rechtOderListe1219(\"sonder.vollzugriff\", …) ; VITESSE 4 · 2 (perf:planspiel_vorladen_1219, AUS : jamais appelée) : quellenVorziehen part au clic, la première lecture par défaut (même profil, même jour, < VORGEZOGEN_MS 30 s) reprend la promesse, une fois ; _vorgezogenVergessen pour les bancs. Mêmes lectures, aucune écriture."
     ]
    ]
   },
@@ -1615,12 +1615,12 @@
     [
      1,
      76,
-     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben."
+     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : import rechtOderListe1219, l'ansicht cockpit lit !rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : !PLANSPIEL_LEITUNG.includes). Rein."
     ],
     [
      77,
      192,
-     "quellenFuer baut je Leser die Quellen: ablaeufe (Katalog V2 oder V2_1216 je Schalter), signale, regelkreis, wasWaere, fiche (soll ohne glied:6, geschuetzt ZWILLING_GESCHUETZT, Vertretung gesetzt), laeuft mit autopilot { an: autopilotAn('netz'), stufe: autopilotStufe('netz') } (Zeile 145) — nur die Domaene netz wird gelesen —, stufe5An aus Schalter zwilling:stufe5_1213, geschichten. modelleFuerFiche nur bei netz:profil_verteilung_1207 und netz:profil_empfang_1206. Rein lesend. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben."
+     "quellenFuer baut je Leser die Quellen: ablaeufe (Katalog V2 oder V2_1216 je Schalter), signale, regelkreis, wasWaere, fiche (soll ohne glied:6, geschuetzt ZWILLING_GESCHUETZT, Vertretung gesetzt), laeuft mit autopilot { an: autopilotAn('netz'), stufe: autopilotStufe('netz') } (Zeile 145) — nur die Domaene netz wird gelesen —, stufe5An aus Schalter zwilling:stufe5_1213, geschichten. modelleFuerFiche nur bei netz:profil_verteilung_1207 und netz:profil_empfang_1206. Rein lesend. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : import rechtOderListe1219, l'ansicht cockpit lit !rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : !PLANSPIEL_LEITUNG.includes). Rein."
     ]
    ]
   },
@@ -1640,7 +1640,7 @@
     [
      1,
      7,
-     "Spaet geladenes Modul: re-exportiert appDatenLaden, quellenLesen, schritteAusLesen und die Vues PlanspielAusnahmen/PlanspielEinstellen als einziger import()-Punkt (Chunk-Plan). Keine Logik."
+     "Spaet geladenes Modul: re-exportiert appDatenLaden, quellenLesen, schritteAusLesen und die Vues PlanspielAusnahmen/PlanspielEinstellen als einziger import()-Punkt (Chunk-Plan). Keine Logik. · Nachgelesen 19.12c (Diff seit 93edc60ba5): VITESSE 4 : réexporte quellenVorziehen de quellen.js (perf:planspiel_vorladen_1219 ; AUS : jamais appelée). Rien d'autre."
     ]
    ]
   },
@@ -1785,7 +1785,7 @@
     [
      1,
      87,
-     "Reinigung des Maquette-Relevees: hatMenge (zaehlende Zahlen ausser NENNT), istUebung, istMessung, verbotenSetzen/istVerboten (75 Muster), satzSaeubern entfernt Saetze mit Mengen/Uebungswelt, faktSaeubern setzt nicht gelesen, nameSaeubern entfernt Codes und Zahlen, elementSaeubern (Lohn behaelt LOHN_SATZ_EINSTELLEN). Rein textuell, keine Ablauf- oder Stufenwirkung."
+     "Reinigung des Maquette-Relevees: hatMenge (zaehlende Zahlen ausser NENNT), istUebung, istMessung, verbotenSetzen/istVerboten (75 Muster), satzSaeubern entfernt Saetze mit Mengen/Uebungswelt, faktSaeubern setzt nicht gelesen, nameSaeubern entfernt Codes und Zahlen, elementSaeubern (Lohn behaelt LOHN_SATZ_EINSTELLEN). Rein textuell, keine Ablauf- oder Stufenwirkung. · Nachgelesen 19.12c (Diff seit 93edc60ba5): #149 (1) lookbehind-gen : un motif chaîne commençant par « (?<vor> » passe par vorErsatz (lib/vorErsatz.js) au lieu de new RegExp ; sinon inchangé (RegExp, repli lookbehindErsatz). Pur."
     ]
    ]
   },
@@ -2235,17 +2235,17 @@
    ]
   },
   "src/modules/zwillingRegler/conceptReste/EinZustand.jsx": {
-   "lignes": 98,
+   "lignes": 102,
    "tranches": [
     [
      1,
      37,
-     "Ein-Zustand-Anbindung (Schlüssel concept_reste + zwilling:ein_zustand_1213): gemeinsamOffen filtert offene Fakten der einheitlichen Datei außer Netz, sortiert nach Schwere/Frist; useGemeinsam abonniert zustand.js. Lohnfakten filtert der Server. Nur Lesen."
+     "Ein-Zustand-Anbindung (Schlüssel concept_reste + zwilling:ein_zustand_1213): gemeinsamOffen filtert offene Fakten der einheitlichen Datei außer Netz, sortiert nach Schwere/Frist; useGemeinsam abonniert zustand.js. Lohnfakten filtert der Server. Nur Lesen. · Nachgelesen 19.12 (Diff seit 93edc60ba5): A53-2 · E-9 (fix:v2_a53_rueckweg_1219, Leser v2A53An lokal seit A53-3 (c0b0b26225) : schalterAn(\"fix:v2_a53_rueckweg_1219\") aus lib/schalterKarte.js, try/catch → false (vorher Import aus v2/a53/schalter.js)) : gemeinsamOffen trägt fuerMich nur wenn AN und f.fuer_mich boolesch ; GemeinsameListe filtert über gemeinsamFiltern (conceptReste/gemeinsamFilter.js) mit useState nurMeins=true : zwei Knöpfe « Für mein Profil · n » / « Alle · n » (aria-pressed, kein <select>), leere Profilliste sagt « Für dein Profil ist nichts offen — n Punkte aus Vertretungen » ; ohne Filter (AUS) dieselbe Liste wie vorher. CSS .zgl-filter nur rem und 1px. Nur Ansicht, kein Schreiben, keine Paie."
     ],
     [
      38,
-     98,
-     "GemeinsameListe 'Auch in deiner Liste' (max. 9 Einträge) unter Mein digitaler Zwilling, mitGemeinsamerListe-HOC, NetzLeerWahr ersetzt 'Nichts wartet auf dich' wenn Liste nicht leer oder Netz nicht alles erledigt. Reine Anzeige, keine Stufe."
+     102,
+     "GemeinsameListe 'Auch in deiner Liste' (max. 9 Einträge) unter Mein digitaler Zwilling, mitGemeinsamerListe-HOC, NetzLeerWahr ersetzt 'Nichts wartet auf dich' wenn Liste nicht leer oder Netz nicht alles erledigt. Reine Anzeige, keine Stufe. · Nachgelesen 19.12 (Diff seit 93edc60ba5): A53-2 · E-9 (fix:v2_a53_rueckweg_1219, Leser v2A53An lokal seit A53-3 (c0b0b26225) : schalterAn(\"fix:v2_a53_rueckweg_1219\") aus lib/schalterKarte.js, try/catch → false (vorher Import aus v2/a53/schalter.js)) : gemeinsamOffen trägt fuerMich nur wenn AN und f.fuer_mich boolesch ; GemeinsameListe filtert über gemeinsamFiltern (conceptReste/gemeinsamFilter.js) mit useState nurMeins=true : zwei Knöpfe « Für mein Profil · n » / « Alle · n » (aria-pressed, kein <select>), leere Profilliste sagt « Für dein Profil ist nichts offen — n Punkte aus Vertretungen » ; ohne Filter (AUS) dieselbe Liste wie vorher. CSS .zgl-filter nur rem und 1px. Nur Ansicht, kein Schreiben, keine Paie."
     ]
    ]
   },
@@ -2340,12 +2340,12 @@
    ]
   },
   "src/modules/zwillingRegler/conceptReste/TitulareZiele.jsx": {
-   "lignes": 41,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     41,
-     "Titulare: zeigt wer ein Profil trägt (Name, abwesend) aus useTitulare, sonst Kontenzahl; ZieleJeProfil listet ReglerMatrixZiele je Profil (Startwerte bis Leitung festlegt). Nur Anzeige."
+     45,
+     "Titulare: zeigt wer ein Profil trägt (Name, abwesend) aus useTitulare, sonst Kontenzahl; ZieleJeProfil listet ReglerMatrixZiele je Profil (Startwerte bis Leitung festlegt). Nur Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R (zwilling:farbe_premium_1213 via farbeAn, AUS : le nom tel que le serveur l'écrit) : ohneNamen (« Ohne Namen » ou vide) → « Konto ohne Namen » + data-zp-ohne-name. Ansicht nur."
     ]
    ]
   },
@@ -2965,7 +2965,7 @@
     [
      1,
      133,
-     "Kopf des Reglers (Schlüssel zwilling:regler_1213): Tabs Ziele/Szenarien/Selbstständigkeit/Übersicht/Verlauf; Importe reglerPorten, STUFEN, KettenZiele, Premium-Tabs; Formatierer wt/zahl/zeit, HERKUNFT des Soll; CSS des Panels. Keine Logik mit Wirkung."
+     "Kopf des Reglers (Schlüssel zwilling:regler_1213): Tabs Ziele/Szenarien/Selbstständigkeit/Übersicht/Verlauf; Importe reglerPorten, STUFEN, KettenZiele, Premium-Tabs; Formatierer wt/zahl/zeit, HERKUNFT des Soll; CSS des Panels. Keine Logik mit Wirkung. · Nachgelesen 19.12c (Diff seit 93edc60ba5): AUDIT-SELBST D5 (fix:ziele_soll_1219, AUS : à l'octet) : le Soll de la liste par listeSoll1219 / listeSollText1219 (serveur, sinon « nicht gelesen » au lieu de 90 « abgeleitet ») et la tuile sans Soll par kachelOhneSoll1219 (au lieu de « – »). Ansicht nur."
     ],
     [
      134,
@@ -2975,7 +2975,7 @@
     [
      211,
      332,
-     "Ziele: je Ablauf-Modell Ist-Quote fristgerecht (4 Wochen), Soll (Standard 90 wenn null), Erreichbar; Ziel-Detail: Soll setzen über P.sollSetzen (nur bei darf_regeln vom Server), Frist-Varianten mit Rejeu, Durchspielen über P.vorschau('frist'), Speichern als Übung/Entwurf über P.speichern, Übernehmen = speichern+P.annehmen (Leitung). Ändert Fristen der Abläufe nach menschlichem Klick, keine Autonomie."
+     "Ziele: je Ablauf-Modell Ist-Quote fristgerecht (4 Wochen), Soll (Standard 90 wenn null), Erreichbar; Ziel-Detail: Soll setzen über P.sollSetzen (nur bei darf_regeln vom Server), Frist-Varianten mit Rejeu, Durchspielen über P.vorschau('frist'), Speichern als Übung/Entwurf über P.speichern, Übernehmen = speichern+P.annehmen (Leitung). Ändert Fristen der Abläufe nach menschlichem Klick, keine Autonomie. · Nachgelesen 19.12c (Diff seit 93edc60ba5): AUDIT-SELBST D5 (fix:ziele_soll_1219, AUS : à l'octet) : le Soll de la liste par listeSoll1219 / listeSollText1219 (serveur, sinon « nicht gelesen » au lieu de 90 « abgeleitet ») et la tuile sans Soll par kachelOhneSoll1219 (au lieu de « – »). Ansicht nur."
     ],
     [
      333,
@@ -5525,32 +5525,32 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx": {
-   "lignes": 248,
+   "lignes": 249,
    "tranches": [
     [
      1,
-     68,
-     "Kopf, Importe und Ergebnisanzeigen: ErsatzErgebnis vergleicht Katalogzeilen ohne Empfänger und Profillast vorher/nachher (ersatzVergleich), FristErgebnis vergleicht verspätete Schritte (fristVergleich); reine Anzeige."
+     69,
+     "Kopf, Importe und Ergebnisanzeigen: ErsatzErgebnis vergleicht Katalogzeilen ohne Empfänger und Profillast vorher/nachher (ersatzVergleich), FristErgebnis vergleicht verspätete Schritte (fristVergleich); reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : import farbeAn ; data-zp-ab sur le scénario choisi seulement si farbeAn() (AUS : rien). Ansicht nur."
     ],
     [
-     69,
-     150,
+     70,
+     151,
      "SzenarienPremium Logik: planFragen ruft P.uebernehmen(id,false) für Rückfrage, planUebernehmen ruft P.uebernehmen(id,true), bei neue_baustelle projektVorlageSetzen und Navigation zu Projekte, sonst aktionenAnwenden schreibt Wochenplan (writeWeekZusammengefuehrt) und P.angewendet; Ersatz-Simulation P.vorschau vertretung, speichern als Übung oder Entwurf (Entwurf nur darf); A/B-Nachspielen; Kopfkarte."
     ],
     [
-     151,
-     248,
-     "Anzeige der Ersatz-Simulation mit Profilwahl und Vertretungswahl, Durchspielen/Speichern-Knöpfe, gespeicherte Szenarien mit A/B-Markierung, Verwerfen (eigene oder darf), Im Plan übernehmen bzw. Als Projekt anlegen und Übernehmen (P.annehmen) nur für darf_regeln und Entwurf, Rückfrage-Dialog; alles menschliche Gesten ohne Stufenabfrage."
+     152,
+     249,
+     "Anzeige der Ersatz-Simulation mit Profilwahl und Vertretungswahl, Durchspielen/Speichern-Knöpfe, gespeicherte Szenarien mit A/B-Markierung, Verwerfen (eigene oder darf), Im Plan übernehmen bzw. Als Projekt anlegen und Übernehmen (P.annehmen) nur für darf_regeln und Entwurf, Rückfrage-Dialog; alles menschliche Gesten ohne Stufenabfrage. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : import farbeAn ; data-zp-ab sur le scénario choisi seulement si farbeAn() (AUS : rien). Ansicht nur."
     ]
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx": {
-   "lignes": 109,
+   "lignes": 112,
    "tranches": [
     [
      1,
-     109,
-     "UebersichtPremium zeigt Matrix der Profile (Konten oder Titulare, Vertretung, Fristen, Zeilen je Stufe 1-4, Abwesende) mit Filtern; VerlaufPremium gruppiert zwilling_regler_verlauf nach Berliner Tag mit vorher/nachher, Profil und Grund, Filter Fristen/Soll/Selbstständigkeit/Szenarien; nur Anzeige."
+     112,
+     "UebersichtPremium zeigt Matrix der Profile (Konten oder Titulare, Vertretung, Fristen, Zeilen je Stufe 1-4, Abwesende) mit Filtern; VerlaufPremium gruppiert zwilling_regler_verlauf nach Berliner Tag mit vorher/nachher, Profil und Grund, Filter Fristen/Soll/Selbstständigkeit/Szenarien; nur Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : farbeAn() lu une fois ; AN : « Vertretung: » + nom ou « Keine Vertretung » (zr-mit/zr-ohne-vertretung) ; AUS : le span d'hier. Ansicht nur."
     ]
    ]
   },
@@ -5595,21 +5595,21 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx": {
-   "lignes": 141,
+   "lignes": 144,
    "tranches": [
     [
      1,
-     50,
-     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige."
+     53,
+     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : ReglerHuelle pose data-zp-farbe et la feuille ZP_FARBE_TOKENS + REGLER_FARBE_CSS (farbeStil.js) seulement si farbeAn() ; AUS : ni attribut ni feuille. Ansicht nur."
     ],
     [
-     51,
-     90,
+     54,
+     93,
      "ZielePremium: liest Kettendaten (useStundenKetteDaten, nur wenn stundenKetteAn), berechnet ketteZiele, lädt P.ziel für bis zu 12 aktive Ablauf-Ziele parallel; Detailansicht über ZielDetailPremium mit darf=daten.darf_regeln; Gesamtziel, Engpass, nicht erfasste Glieder werden zusammengestellt."
     ],
     [
-     91,
-     141,
+     94,
+     144,
      "Render: Held Gesamtziel (Kette oder Ablauf-Fristquote), Karte Kette der Stunde mit KettenZielBand und Soll-Setzen (echtesSollSetzen, darf aus kd.soll.darf_regeln), Liste der Abläufe nach Gap sortiert, ruhige Abläufe einklappbar. Schreibt selbst nichts außer über Soll-Setzer der Kette."
     ]
    ]
@@ -5770,7 +5770,7 @@
     [
      1,
      52,
-     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau. · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer."
+     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau. · Nachgelesen 19.12 (Diff seit dc158d345f): RACCORD C1 (fix:selbst_rueckgaengig_1218) : neue Tür `zuruecknehmen` (zwilling_selbststaendigkeit_zuruecknehmen mit p_version_erwartet, 40001 wenn die Version sich bewegt hat) ; AUS : keine Tür mehr ; `setzen` unverändert, eine Zeile tiefer. · Nachgelesen 19.12c (Diff seit 93edc60ba5): A23 : commentaires seuls — vorschauSatz : N, M, K, X comptés par le serveur (zwilling_selbst_vorschau, count(*) zwilling_katalog ; netz_automatik_heute), plus de nombres d'exemple 661/104/765. Code inchangé."
     ],
     [
      53,
@@ -5785,7 +5785,7 @@
     [
      1,
      50,
-     "Kopf: Katalog als einzige Verteiltabelle (Schalter zwilling:katalog_verteilung_1213); BUERO_PROFILE (15 Profile), TERRAIN_PROFILE, cockpit; verteilungAn, eineVerteilungAn (zwilling:eine_verteilung_1213); profileDerZeile entfaltet cockpit in alle Büroprofile."
+     "Kopf: Katalog als einzige Verteiltabelle (Schalter zwilling:katalog_verteilung_1213); BUERO_PROFILE (15 Profile), TERRAIN_PROFILE, cockpit; verteilungAn, eineVerteilungAn (zwilling:eine_verteilung_1213); profileDerZeile entfaltet cockpit in alle Büroprofile. · Nachgelesen 19.12c (Diff seit 93edc60ba5): A61 (DOSSIER) : schalterAn importé de lib/schalterKarte.js (lecteur pur de la même carte read_from) au lieu de data/backendFlag.js. Même lecture."
     ],
     [
      51,

@@ -186,16 +186,25 @@ describe("concept 10.4 · clé AUS = app identique (relais mitAudit104)", () => 
 describe("gardes", () => {
   const BASIS = execFileSync("git", ["merge-base", "HEAD", "origin/reprise/pose-1217-l"], { cwd: WURZEL }).toString().trim();
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
-  // RACCORD (19.12) : le montage (BESOIN COMPTE 1) est posé sur la pose n essai c66236039a : MeinZwilling.jsx (épinglé) à l'octet,
-  // tagesbericht/index.js sans ligne ajoutée (deux lignes existantes complétées), mz/** non touché par ce lot.
-  const POSE = "c66236039a"; const vorPose = (p) => execFileSync("git", ["show", `${POSE}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
-  it("MeinZwilling.jsx (épinglé) identique ; tagesbericht/index.js : aucune ligne ajoutée ; mz/** comme la pose", () => {
+  // RACCORD (19.12) : la garde porte sur les COMMITS DU LOT (f172f69a52 montage, fab3d265e3 sans paie), pas sur un sha de pose figé :
+  // index.js et mz/** sont depuis complétés légitimement par d'autres lots (A53, V2MeinZwilling…). Ce qui est prouvé : le diff exact
+  // de nos commits (deux lignes existantes de index.js complétées, aucune ligne ajoutée, aucun fichier mz/** hors bancs), et nos
+  // compléments toujours présents, une fois chacun. MeinZwilling.jsx reste épinglé à la base, à l'octet.
+  const LOT = ["f172f69a52", "fab3d265e3"];
+  const am = (c, p) => execFileSync("git", ["show", `${c}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+  const dateien = (c) => execFileSync("git", ["show", "--name-only", "--format=", c], { cwd: WURZEL, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+  it("MeinZwilling.jsx (épinglé) identique ; tagesbericht/index.js : le lot complète deux lignes, n'en ajoute aucune ; le lot ne touche pas mz/**", () => {
     expect(lies("src/modules/tagesbericht/components/MeinZwilling.jsx")).toBe(alt("src/modules/tagesbericht/components/MeinZwilling.jsx"));
-    expect(lies("src/modules/tagesbericht/index.js").split("\n").length).toBe(vorPose("src/modules/tagesbericht/index.js").split("\n").length);
-    // mz/** est la zone de V2-MZ (ses bancs la gardent) : ce lot ne l'a pas touchée — prouvé par l'historique de HeuteZuerst, pas par un sha figé
-    expect(execFileSync("git", ["log", "--format=%H", "--", "src/modules/v2/audit104/HeuteZuerst.jsx"], { cwd: WURZEL }).toString().trim().split("\n").filter(Boolean)
-      .flatMap((c) => execFileSync("git", ["show", "--name-only", "--format=", c], { cwd: WURZEL }).toString().trim().split("\n"))
-      .filter((f) => f.startsWith("src/modules/v2/ansicht/mz/") && !f.includes("/__tests__/"))).toEqual([]);
+    const p = "src/modules/tagesbericht/index.js";
+    const vor = am("f172f69a52^", p).split("\n"), nach = am("f172f69a52", p).split("\n");
+    expect(nach.length).toBe(vor.length);
+    expect(nach.map((z, i) => (z === vor[i] ? null : i + 1)).filter(Boolean)).toEqual([15, 19]);
+    for (const [v, n] of [[vor[14], nach[14]], [vor[18], nach[18]]]) expect(n.length).toBeGreaterThan(v.length);
+    expect(dateien("fab3d265e3")).not.toContain(p);
+    const K = [' import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx";', "mitAudit104(mitV2Mz(", "useVerdikte: useV2Verdikte })"];
+    const jetzt = lies(p);
+    for (const k of K) { expect(nach.join("\n").split(k).length - 1, k).toBe(1); expect(jetzt.split(k).length - 1, k).toBe(1); }
+    expect(LOT.flatMap(dateien).filter((f) => f.startsWith("src/modules/v2/ansicht/mz/") && !f.includes("/__tests__/"))).toEqual([]);
   });
   it("audit104/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/audit104");

@@ -8,17 +8,29 @@
 //     → null = « nicht gelesen », aucune liste devinée.
 // ============================================================
 import { zweiterText, zweiterAn } from "../../dossier/zweiter.js";
-import { hatRecht } from "../../../../lib/rechte.js";
-import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
+import { verlaufAkteur } from "../../../../lib/akteurKarte.js";   // A60 : le même acteur que verlauf.js (qui y pose son lecteur), sans rechte.js ni fixProfileSicht1216 (ils tirent la paie par roles.js)
 import { dossierZeile } from "../ausfuehrung/stand.js";
 
 export const ZWEITER_RECHT = "ansicht.entscheidungen";
+/** Tous les profils du compte : l'union `droles`, à défaut `drole` — la règle de fixProfileSicht1216.meineProfile, sans son
+ *  import. `ich` : banc ; absent → l'acteur courant. */
+export function meineProfile(ich = undefined) {
+  try {
+    const a = ich !== undefined ? ich : verlaufAkteur();
+    if (!a) return [];
+    const l = Array.isArray(a.droles) && a.droles.length ? a.droles : a.drole ? [a.drole] : [];
+    return [...new Set(l.map(String).filter(Boolean))];
+  } catch { return []; }
+}
+
 /** La porte de l'écran : clé (avec le dossier stocké) ET le droit role_permissions d'un des profils du compte.
- *  Clé AUS → faux sans rien lire d'autre ; aucun profil → faux. */
-export function zweiterSichtbar({ karte = undefined, ich = undefined } = {}) {
+ *  A60 : le lecteur du droit est INJECTÉ par l'hôte (`recht(name, profile)` = lib/rechte.js hatRecht, puis la porte appTor) ;
+ *  ce fichier ne tire plus la paie. Clé AUS → faux sans rien lire d'autre ; aucun profil, ou pas de lecteur → faux. */
+export function zweiterSichtbar({ karte = undefined, ich = undefined, recht = undefined } = {}) {
   if (!zweiterAn(karte)) return false;
   const profile = meineProfile(ich);
-  return profile.length > 0 && hatRecht(ZWEITER_RECHT, profile);
+  if (!profile.length || typeof recht !== "function") return false;
+  try { return recht(ZWEITER_RECHT, profile) === true; } catch { return false; }
 }
 
 const txt = (v) => (v == null ? "" : String(v)).trim();

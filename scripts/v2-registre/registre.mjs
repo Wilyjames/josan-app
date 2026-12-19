@@ -150,7 +150,7 @@ function funktion({ id, dateien, tests, schluessel, dir = null }) {
   ];
   let stand = "—";
   for (const [n, ok] of stufen) { if (!ok) break; stand = n; }
-  const revision = git("log", "-1", "--format=%h %cs", "--", ...code) || "—";
+  const revision = (code.length ? git("log", "-1", "--format=%h %cs", "--", ...code) : fiches.length ? git("log", "-1", "--format=%h %cs", "--", ...fiches.map(fiche)) : "") || "—";   // 19.12 (C) : sans fichier de code, jamais « git log -1 » nu (= HEAD, --check jamais vert) ; la fiche, sinon « — »
   // les cas de recette (katalog.js) : le moteur du cas est dans le code de la fonction, ou son test est un banc de la fonction
   const faelle = RECETTE_FAELLE.filter((c) => (dir && c.motor.modul === rel(dir)) || (c.test && bank.includes(c.test))).map((c) => ({ id: c.id, g: geprueft(c.id) }));
   const sektionen = new Set();

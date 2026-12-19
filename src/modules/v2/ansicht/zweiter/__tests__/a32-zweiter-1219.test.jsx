@@ -20,6 +20,9 @@ import { AUSFUEHRUNG_SCHALTER } from "../../ausfuehrung/schalter.js";
 import { V2Ausfuehrung, ausfuehrungDazu } from "../../ausfuehrung/V2Ausfuehrung.jsx";
 import { V2Zweiter } from "../V2Zweiter.jsx";
 import { ZWEITER_RECHT, zweiterSichtbar, kandidaten, zweiterZeile, fehlerText } from "../zweiterStand.js";
+import { hatRecht } from "../../../../../lib/rechte.js";
+// A60 : le lecteur du droit est injecté par l'hôte (V2Ausfuehrung passe hatRecht) ; le banc fait de même.
+const sichtbar = (o) => zweiterSichtbar({ recht: hatRecht, ...o });
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -46,10 +49,12 @@ describe("① clé AUS : l'élément d'hier", () => {
   it("clé AN (k1 + dossier) et droit : la carte s'ajoute après l'élément d'hier", () => {
     setRechteZeilen([{ rolle: "geschaeftsfuehrung", permission: ZWEITER_RECHT }]);
     // zweiterSichtbar lit l'acteur courant : sans acteur dans un banc, aucun profil → faux (rien de plus)
-    expect(zweiterSichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER) })).toBe(false);
-    expect(zweiterSichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER), ich: GF })).toBe(true);
+    expect(sichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER) })).toBe(false);
+    expect(sichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER), ich: GF })).toBe(true);
     const s = lies("src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx");
-    expect(s).toContain("const z = zweiterSichtbar({ karte }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;");
+    expect(s).toContain("const z = zweiterSichtbar({ karte, recht: appHatRecht }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;");
+    // A60 : sans lecteur du droit injecté, la porte reste fermée (rien de deviné)
+    expect(zweiterSichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER), ich: GF })).toBe(false);
     expect(s).toContain("return z ? <>{a}{z}</> : a;");
   });
 });
@@ -58,18 +63,18 @@ describe("② droit : role_permissions, jamais un nom de rôle", () => {
   const K = mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER);
   it("droit standard (table non lue) : master, chefin, qm ; les autres non ; Mitarbeiter jamais", () => {
     expect(ZWEITER_RECHT).toBe("ansicht.entscheidungen");
-    for (const p of ["master", "chefin", "qm"]) expect(zweiterSichtbar({ karte: K, ich: { drole: p } }), p).toBe(true);
-    for (const p of ["teamleiter", "einsatzleiter", "lohn", "fuhrpark", "mitarbeiter", ""]) expect(zweiterSichtbar({ karte: K, ich: { drole: p } }), p).toBe(false);
+    for (const p of ["master", "chefin", "qm"]) expect(sichtbar({ karte: K, ich: { drole: p } }), p).toBe(true);
+    for (const p of ["teamleiter", "einsatzleiter", "lohn", "fuhrpark", "mitarbeiter", ""]) expect(sichtbar({ karte: K, ich: { drole: p } }), p).toBe(false);
   });
   it("table vivante : le droit donné à l'Einsatzleitung l'ouvre, retiré à la Geschäftsführung il la ferme ; union des profils", () => {
     setRechteZeilen([{ rolle: "einsatzleiter", permission: ZWEITER_RECHT }]);
-    expect(zweiterSichtbar({ karte: K, ich: { drole: "einsatzleiter" } })).toBe(true);
-    expect(zweiterSichtbar({ karte: K, ich: GF })).toBe(false);
-    expect(zweiterSichtbar({ karte: K, ich: { droles: ["chefin", "einsatzleiter"] } })).toBe(true);
+    expect(sichtbar({ karte: K, ich: { drole: "einsatzleiter" } })).toBe(true);
+    expect(sichtbar({ karte: K, ich: GF })).toBe(false);
+    expect(sichtbar({ karte: K, ich: { droles: ["chefin", "einsatzleiter"] } })).toBe(true);
   });
   it("clé seule, dossier seul : faux, même avec le droit", () => {
-    expect(zweiterSichtbar({ karte: mit(ZWEITER_SCHALTER), ich: GF })).toBe(false);
-    expect(zweiterSichtbar({ karte: mit(SPEICHER_SCHALTER), ich: GF })).toBe(false);
+    expect(sichtbar({ karte: mit(ZWEITER_SCHALTER), ich: GF })).toBe(false);
+    expect(sichtbar({ karte: mit(SPEICHER_SCHALTER), ich: GF })).toBe(false);
   });
   it("aucun nom de rôle dans les fichiers A32", () => {
     for (const f of ["src/modules/v2/ansicht/zweiter/zweiterStand.js", "src/modules/v2/ansicht/zweiter/V2Zweiter.jsx"]) {

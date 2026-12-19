@@ -23440,25 +23440,25 @@
     {
      "geste": "regler.szenarioUebernehmen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:231",
-     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92"
+     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:232",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93"
     },
     {
      "geste": "q6.aktionenAnwenden",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103",
+     "ecran": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
      "beleg": "src/modules/zwillingRegler/q6/planUebernehmen.js:35"
     },
     {
      "geste": "regler.szenarioAngewendet",
      "profil": "chefin",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
     }
    ],
    "endSignal": {
     "was": "Meldung „Im Plan übernommen: n Schichten“",
-    "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:106"
+    "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:107"
    },
    "weiter": [],
    "suite_hors": [],

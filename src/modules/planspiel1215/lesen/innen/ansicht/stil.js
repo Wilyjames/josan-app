@@ -70,10 +70,12 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
   background:var(--pi-fl);color:var(--pi-tinte);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.375rem;text-decoration:none}
 .pi-innen .pi-knopf:hover{border-color:var(--pi-akzent)}
 .pi-innen .pi-knopf:disabled{opacity:.55;cursor:default}
+.pi-innen .pi-zeile .pi-knopf{max-width:100%;overflow-wrap:anywhere;text-align:start}   /* KRUMEL 1219 : un titre long d'Ablauf (« weiter ») se replie, la flèche reste dans le bouton */
+.pi-innen .pi-knopf>span[aria-hidden]{flex:none}
 .pi-innen :is(.pi-knopf,.pi-krumel,.pi-link,summary,a):focus-visible{outline:.1875rem solid var(--pi-akzent);outline-offset:.125rem}
 .pi-innen .pi-pfad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.125rem;flex:1 1 12rem;min-width:0}
 .pi-innen .pi-krumel{min-height:2.75rem;min-width:2.75rem;padding:0 .5rem;border:0;background:none;color:var(--pi-leise);font:inherit;cursor:pointer;border-radius:${J.r};
-  max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  max-width:100%;overflow-wrap:anywhere;text-align:start}   /* KRUMEL 1219 (relevé PLANSPIEL, registre §B : 0 texte tronqué) : le nom passe à la ligne, jamais d'ellipse */
 .pi-innen .pi-krumel:hover{color:var(--pi-tinte)}
 .pi-innen .pi-krumel[aria-current]{color:var(--pi-tinte);font-weight:700;cursor:default}
 .pi-innen .pi-sep{color:var(--pi-leise);opacity:.6}
@@ -122,7 +124,7 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
 .pi-innen .pi-auswahl{margin:0;padding:.625rem 1rem;border-radius:${J.r2};border:1px solid var(--pi-akzent);color:var(--pi-tinte);background:var(--pi-fl);font-weight:600}
 .pi-innen .pi-treffer{outline:.125rem solid var(--pi-akzent);outline-offset:.125rem}
 .pi-innen .pi-treffer-block{border-left:.25rem solid var(--pi-akzent);padding-left:.5rem;margin-bottom:.5rem}
-@media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:var(--fs-3xl,1.375rem)}.pi-innen .pi-krumel{max-width:8rem}}
+@media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:var(--fs-3xl,1.375rem)}}
 @media (prefers-reduced-motion:reduce){.pi-innen *{transition:none!important}}
 `;
 }

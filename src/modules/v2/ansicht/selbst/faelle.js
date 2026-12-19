@@ -14,6 +14,7 @@ import { NIVEAU_TEXT } from "../../ausfuehrung/wirkung.js";
 import { NAME, AUSGESCHLOSSEN, STOPP_STUFE } from "../selbst.js";
 import { katalogStand } from "../../autonomie/katalog.js";
 import { selbstLibell } from "../libellen/modell.js";
+import { selbstGeldZeileAn, GELD_NAME, GELD_HINWEIS, GELD_NACH } from "./geldZeile1219.js";   // AUDIT-SELBST D3 (fix:selbst_geld_zeile_1219 ; AUS : à l'octet)
 
 /** L'ordre de la maquette (#selbst) et de la mission : les sept domaines, puis ce que la page lit en plus. */
 export const REIHE = Object.freeze(["planung", "terrain", "leistung", "ressourcen", "konformitaet", "kommunikation", "ablaeufe", "projekte", "zentral"]);
@@ -67,18 +68,21 @@ export function faelleLesen(roh) {
 export function faelleZeilen(seite, faelle) {
   if (!seite || typeof seite !== "object" || seite.fehler) return null;
   const f = faelle && faelle.je ? faelle : { gelesen: false, je: {} };
-  const roh = (Array.isArray(seite.bereiche) ? seite.bereiche : []).filter((b) => b && NAME[b.bereich]);
-  roh.sort((a, b) => REIHE.indexOf(a.bereich) - REIHE.indexOf(b.bereich));
+  const geld = selbstGeldZeileAn();   // D3 : AN → Geld est une ligne ordinaire
+  const nameVon = (k) => NAME[k] || (geld && k === "geld" ? GELD_NAME : undefined);
+  const rang = (k) => (geld && k === "geld" ? REIHE.indexOf(GELD_NACH) + 0.5 : REIHE.indexOf(k));
+  const roh = (Array.isArray(seite.bereiche) ? seite.bereiche : []).filter((b) => b && nameVon(b.bereich));
+  roh.sort((a, b) => rang(a.bereich) - rang(b.bereich));
   const zeilen = roh.map((b) => {
     const wirksam = Number.isInteger(b.wirksam) ? b.wirksam : Number.isInteger(b.stufe) ? b.stufe : Number.isInteger(seite.global) ? seite.global : null;
     const modus = vertragsModus(wirksam);
     const z = f.je[b.bereich] || { losgeschickt: null, beantwortet: null, geschlossen: null, versuche: null, stimmig: true };
     return {
-      bereich: b.bereich, name: NAME[b.bereich], wirksam, eigene: Number.isInteger(b.stufe) ? b.stufe : null,
+      bereich: b.bereich, name: nameVon(b.bereich), wirksam, eigene: Number.isInteger(b.stufe) ? b.stufe : null,
       gestoppt: wirksam === STOPP_STUFE, modus, modusText: modus ? MODUS_TEXT[modus] : null,
       losgeschickt: z.losgeschickt, beantwortet: z.beantwortet, geschlossen: z.geschlossen, versuche: z.versuche, stimmig: z.stimmig,
       gemessen: z.losgeschickt != null,
-      hinweis: HINWEIS[b.bereich] || null,
+      hinweis: HINWEIS[b.bereich] || (geld && b.bereich === "geld" ? GELD_HINWEIS : null),
     };
   });
   const gemessen = zeilen.filter((z) => z.gemessen);
@@ -89,7 +93,7 @@ export function faelleZeilen(seite, faelle) {
     summe: { losgeschickt: summe("losgeschickt"), beantwortet: summe("beantwortet"), geschlossen: summe("geschlossen"), versuche: summe("versuche"), bereiche: gemessen.length,
       // « von N » : seulement les dossiers des domaines où la colonne est mesurée (jamais 6 von 24 quand 12 seulement sont suivis)
       von: { beantwortet: basis("beantwortet"), geschlossen: basis("geschlossen") } },
-    ausgeschlossen: AUSGESCHLOSSEN.map((x) => ({ ...x })),
+    ausgeschlossen: AUSGESCHLOSSEN.filter((x) => !(geld && x.key === "geld")).map((x) => ({ ...x })),
   };
 }
 
@@ -113,6 +117,16 @@ export function anteil(n, von) {
 }
 
 /** Le geste Stopp → niveau 1 ; Rückgängig / Wieder starten → la valeur d'avant (null = « wie für alle Bereiche »). */
+// A44 (19.12.2026, scan 403 du compte 2) : zwilling_selbststaendigkeit_zuruecknehmen (migration 20261218580000) refuse
+// comme _setzen pour tout compte hors Geschäftsführung (42501). Le client garde la même règle : pas de bouton sans le droit
+// lu (darf), aucun appel sans lui, et un refus dit en allemand — jamais un code. Chemin de fix:selbst_rueckgaengig_1218 seul.
+export const RUECK_NUR_GF = "Nur die Geschäftsführung kann einen Stopp zurücknehmen.";
+/** Le texte d'un « Rückgängig » refusé : PT409 (version bougée ; 40001 avant 20261219640000) → `inzwischen`, 42501 → RUECK_NUR_GF, sinon « Nicht gespeichert ». */
+export function rueckFehlerText(a, inzwischen) {
+  const c = a && a.code;
+  return c === "40001" || c === "PT409" ? inzwischen : c === "42501" ? RUECK_NUR_GF : "Nicht gespeichert — bitte erneut versuchen.";
+}
+
 export function stoppPlan(z) {
   if (!z) return null;
   return z.gestoppt ? { stufe: null, bereich: z.bereich, art: "starten" } : { stufe: STOPP_STUFE, bereich: z.bereich, art: "stopp", vorher: z.eigene };

@@ -75,8 +75,14 @@ describe("③ hôte V2LageKopf.jsx", () => {
     const p = "src/modules/v2/ansicht/V2LageKopf.jsx";
     const neu = lies(p), alt = amBasis(p);
     expect(neu.split("\n").length).toBe(alt.split("\n").length);
-    const ohne = neu.replace(' import { wiederDa } from "./warum/ruecksprung.js";', "").replace(" || wiederDa(verdikte.map((x) => x.id))", "");
-    expect(ohne === alt ? "" : "V2LageKopf.jsx diffère au-delà du complément").toBe("");
+    // C 19.12 : V2LageKopf a depuis été complété par d'autres lots (C2-MONTAGES F33 7c62bc90a8, audit-04-05 eb93563eca, tafel
+    // 49c83d489b), lignes complétées elles aussi. Le contrôle porte donc sur le commit du lot (48b34b50f5) : son diff sur ce
+    // fichier = exactement les deux compléments ; et les deux sont toujours là, une fois chacun (nombre de lignes : base ci-dessus).
+    const K = [' import { wiederDa } from "./warum/ruecksprung.js";', " || wiederDa(verdikte.map((x) => x.id))"];
+    const vor = execFileSync("git", ["show", `48b34b50f5^:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+    const lot = execFileSync("git", ["show", `48b34b50f5:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+    expect(K.reduce((t, k) => t.replace(k, ""), lot) === vor ? "" : "48b34b50f5 change V2LageKopf.jsx au-delà du complément").toBe("");
+    for (const k of K) expect(neu.split(k).length - 1, k).toBe(1);
   });
   it.each([[undefined], ["aus"], ["an"]])("clé warum %s, rien retenu : la Lage est rendue comme avant (liste repliée)", (v) => {
     schalterLeserSetzen(() => ({ [V2_ECRAN_LAGE]: "an", ...(v === undefined ? {} : { [V2_WARUM]: v }) }));

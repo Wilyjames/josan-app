@@ -97,8 +97,45 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   puis lectures — ordre fixé dans PlanspielTor (épinglé).
 - A36 : ligne Empfehlung envoyée à COORD pour allumage-pose-n §15.
 
+- planspiel-vorladen-1219 1a8e72b93c — POSE-N #134 (chez B).
+- planspiel-vorladen-2-1219 (décision COORD 02:38) PRÊT 3454f80f3f : PlanspielTor INTOUCHÉ (garde puls-1218 = exactement
+  2 lignes, déjà prises) ; lectures au premier geste sur l'onglet (survol/appui/focus/clic, 1×/10 s) → quellenVorziehen
+  (quellen.js), reprises 1× par quellenLesen (< 30 s, même profil/jour) ; ville −3,0 à −4,3 s (≈ 3,7 s au lieu de ≈ 7,8 s).
+  Banc messen hover: sur vitesse4-1218 0bf5ad77a2 (banc seul).
+
+- planspiel-vorladen-2 b20a4ad94d — #187. Commit 20cf838212 (inventaire) = doublon de RECETTE, à ignorer.
+- A44 PRÊT reprise/selbst-zurueck-recht-1219 f56f5c1241 (base pose-1218-n-essai f5b5566928 : la base convenue
+  c2-zwei-tabs-c1-1219 n'a ni zuruecknehmen ni 580000) : SelbstFaelle.jsx aucun appel sans darf, 42501 → « Nur die
+  Geschäftsführung kann einen Stopp zurücknehmen. » (faelle.js rueckFehlerText) ; banc 9/9 UTC+Berlin (PGlite : 42501 hors GF).
+
+- A23 PRÊT reprise/selbst-zahlen-a23-1219 (base pose-1218-n-essai) : 661/104/765 = exemples dans 2 commentaires de selbst.js
+  (corrigés) ; aucun chiffre figé affiché (phrases = lecture ; serveur count(*) ; INVENTAR_1214 témoin d'archive) ; banc 9/9.
+
+- A23 0fec36947a = #210.
+- A56 (a) PRÊT reprise/selbst-vertretung-ende-a56-1219 ed6c93d741 (base pose-1218-n-essai) : migration 20261219620000
+  zwilling_vertretung_bis_lesen() lecture seule (Büro = zwilling_konto_profile non vide, sinon 42501) → [{profil, durch,
+  datum, bis}] (bis = 1er jour Berlin non absent de profil sur 62 j, null sinon) + inverse ; NACH de vertretung-pglite
+  (reste rouge 530/529 : 610000 rollen_recht non déclaré, préexistant) ; g6 SANS_AUCH 10/10 ; banc a56 6/6 UTC+Berlin.
+
+- A56 (a) = #219. (b) modell.js fait par V2-MZ (reprise/mz-a56-bis-1219 9778811686).
+- A56 n°29 PRÊT reprise/selbst-vertretung-ende-a56-1219 4f711b8206 (tête essai 492ef8c0d9 fusionnée) : clé
+  fix:vertretung_ende_1219 AUS ; anschluss/vertretungSicht1219.js (zugriff enfin appelé ; droits du profil remplacé par
+  leserAus/role_permissions jusqu'à 00:00 Berlin du jour du retour) ; sicht.js 3 lignes complétées (accord COORD) ;
+  sicht-1218 l.80 complétée (graphe pur) ; banc 10/10 UTC+Berlin ; fiche ; build 168 assets, 0 hôte.
+  Préexistants sur l'essai : g6 BLEIBEN 29/30, sicht-1218 « LAUF_LESER », registre-1217 planungspanel. Limite : src/lib/assistent.
+
+- A56 n°29 = #234.
+- Garde audit12-1219 PRÊT reprise/selbst-audit12-garde-1219 88e363ee80 (tête essai f6dfbfac68) : « personne n'importe
+  audit12.js » → seul l'importeur exact src/modules/v2/anschluss/signale.js (#149(3)) ; 2 lignes complétées ; 16/16 UTC+Berlin.
+
+- Garde audit12 = #246.
+- AUDIT-SELBST PRÊT reprise/selbst-audit-1219 8301499ca3 (essai f6dfbfac68) : docs/plan-1217/AUDIT-SELBST.md + banc
+  src/__tests__/audit-selbst-1219/audit-selbst-pglite.test.js 10/10 UTC+Berlin. D1 droit d'écrire jugé sur le nom chefin
+  (master refusé ; Fälle/Ziele = chefin+master) ; D2 Stopp non absolu (ligne expert, niveau Netz d'Ablauf) ; D3 Geld à 4
+  mais dit « ausgeschlossen » sans Stopp ; D4 lignes « eigene » à 2 (à trancher) ; D5 Ziele : Soll 90 écrit par le client.
+
 ## FUTUR
-- A44 (zuruecknehmen : pas de bouton sans le droit, message allemand au refus, banc), puis A23 (selbst.js 661/104/765 calculés du catalogue, clé AUS).
+- Attente des arbitrages COORD sur D1–D5.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).

@@ -5,14 +5,14 @@
 //   ② les fonctions pures du banc (couverture, DOM normalisé, verdict) — données INVENTÉES ;
 //   ③ si l'app porte le module (ce dépôt, ou PLANSPIEL_APP=<dossier>) : couverture lue dans les sources (chaque lieu, ligne
 //      et réglage de la maquette est dans la ville générée ; la clé ; la porte autour de « Mein Zwilling ») ;
-//   ④ PRUEFUNG_BROWSER=1 (et une app avec node_modules) : la tournée Playwright complète (--schnell), aucun réseau.
+//   ④ PRUEFUNG_BROWSER=1 (et une app avec node_modules) : la tournée Playwright complète (--schnell), aucun réseau. Sauté par défaut : VOULU (12 min de Chromium, hors série courte). 19.12 (C, décision COORD : l'app a raison) : une ligne « geste » sans valeur libre peut être sans Probe SEULEMENT si elle est dans la liste fermée OHNE_PROBE_ERLAUBT avec la raison lue dans la page (schloss / daten) ; toute autre reste rouge, pas de seuil.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { abdeckung, normalisieren, unterschiede, richter, argumente, fehlerOrt, fremd, domVergleich, urteilen, bericht, REITER, SCHALTER, KARTE_GRUND, SOLL_DATEI, GROESSEN } from "../../../../../scripts/planspiel-1215/app-pruefen.mjs";
+import { abdeckung, normalisieren, unterschiede, richter, argumente, fehlerOrt, fremd, domVergleich, urteilen, bericht, REITER, SCHALTER, KARTE_GRUND, SOLL_DATEI, GROESSEN, ohneProbeOffen, OHNE_PROBE_ERLAUBT, OHNE_PROBE_GRUENDE } from "../../../../../scripts/planspiel-1215/app-pruefen.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../../../../..");
@@ -85,6 +85,15 @@ describe("② les fonctions pures du banc", () => {
     expect(rot).toContain("390 · Couverture contre la maquette");
     const md = bericht(R, J);
     expect(md).toMatch(/^# Planspiel 1215/); expect(md).toContain("**ROUGE"); expect(md).not.toMatch(/\| undefined/);
+  });
+  it("ohneProbeOffen : seule une ligne de la liste fermée, avec la MÊME raison lue (schloss / daten), est excusée ; rien d'autre (données inventées)", () => {
+    const liste = { "a.x@ort.eins": "schloss", "b.y@ort.zwei": "daten", "c.z@ort.drei": "frei" };
+    const st = { ohneProbe: ["a.x@ort.eins", "b.y@ort.zwei", "c.z@ort.drei", "d.w@ort.vier", "a.x@ort.fuenf"], ohneProbeWarum: { "a.x@ort.eins": "schloss", "b.y@ort.zwei": "schloss", "c.z@ort.drei": "frei", "d.w@ort.vier": "daten", "a.x@ort.fuenf": "schloss" } };
+    expect(ohneProbeOffen(st, liste)).toEqual(["b.y@ort.zwei", "c.z@ort.drei", "d.w@ort.vier", "a.x@ort.fuenf"]);   // raison différente · raison hors liste fermée · ligne hors liste · autre lieu
+    expect(ohneProbeOffen({ ohneProbe: ["a.x@ort.eins"] }, liste)).toEqual(["a.x@ort.eins"]);                             // raison non lue → rouge
+    expect(ohneProbeOffen({}, liste)).toEqual([]);
+    expect(OHNE_PROBE_GRUENDE).toEqual(["schloss", "daten"]);
+    for (const [k, g] of Object.entries(OHNE_PROBE_ERLAUBT)) { expect(k).toMatch(/^[a-z0-9_.]+@[a-z0-9_.]+$/); expect(OHNE_PROBE_GRUENDE).toContain(g); }
   });
 });
 

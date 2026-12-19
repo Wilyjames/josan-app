@@ -29,11 +29,11 @@ function anwenden(mandat, zustand, s) {
  * @param stoerungen [{ id, label, art: "ressource_weg"|"engagement_weg"|"aenderung", ids?, patch? }]
  * @param o.gebunden [{ id, betrag, storno }] dépenses déjà engagées (pour « engagement_weg »)
  */
-export function belastungsprobe(mandat = {}, zustand = {}, stoerungen = [], { gebunden = [] } = {}) {
-  const basis = zielSuche(mandat, zustand, { analyse: false });
+export function belastungsprobe(mandat = {}, zustand = {}, stoerungen = [], { gebunden = [], suche = zielSuche } = {}) {
+  const basis = suche(mandat, zustand, { analyse: false });
   const proben = stoerungen.map((s) => {
     const [m2, z2] = anwenden(mandat, zustand, s);
-    const r = zielSuche(m2, z2, { analyse: false });
+    const r = suche(m2, z2, { analyse: false });
     const ids = new Set((s.ids || []).map(txt));
     const veraltet = s.art === "ressource_weg" ? basis.varianten.filter((v) => v.zuteilungen.some((z) => ids.has(z.ressourceId))).map((v) => v.key)
       : s.art === "aenderung" ? basis.varianten.filter((v) => v.zuteilungen.some((z) => (s.patch || {})[z.ressourceId])).map((v) => v.key) : [];

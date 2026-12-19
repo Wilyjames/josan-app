@@ -4,7 +4,7 @@
 //  sur des états RÉALISTES et INVENTÉS (src/modules/v2/anschluss/mess/grosseWelt.js), par le chemin des écrans
 //  (rechnen.js `rechnenSchrittweise` : premier résultat, puis Doppelbelegungen, Vergleich, Krise).
 //  Écrit docs/v2-1217/perf/MESSUNG-16-4.md (GÉNÉRÉ : ne pas éditer à la main).
-//  Usage : node scripts/v2-mess/messen.mjs [--n 20] [--aus <fichier>]
+//  Usage : node scripts/v2-mess/messen.mjs [--n 20] [--aus <fichier>] [--an <clé>[,<clé>…]]
 //  Mesuré dans Node (le conteneur), pas dans un navigateur : ordre de grandeur, à confirmer sur l'appareil.
 // ============================================================
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -13,11 +13,15 @@ import { fileURLToPath } from "node:url";
 import { grosseWelt } from "../../src/modules/v2/anschluss/mess/grosseWelt.js";
 import { _laufLeeren, echteVerdikte } from "../../src/modules/v2/anschluss/echt.js";
 import { rechnenSchrittweise } from "../../src/modules/v2/anschluss/rechnen.js";
+import { schalterLeserSetzen } from "../../src/lib/schalterKarte.js";
 
 const R = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const N = Number(arg("--n", 20));
 const AUS = arg("--aus", join(R, "docs/v2-1217/perf/MESSUNG-16-4.md"));
+// C2-PERF (lot 28) : `--an <clé>[,<clé>…]` mesure avec ces clés « an » (carte posée pour la mesure seulement) ; sans : carte vide = tout AUS, comme avant.
+const AN = String(arg("--an", "") || "").split(",").map((x) => x.trim()).filter(Boolean);
+if (AN.length) schalterLeserSetzen(() => Object.fromEntries(AN.map((k) => [k, "an"])));
 const HEUTE = "2026-12-15";
 const GROESSEN = [
   { id: "klein", name: "klein (Übung Kap. 09)", kaesten: 4, personen: 12 },
@@ -59,6 +63,7 @@ const md = [
   "> GÉNÉRÉ par `node scripts/v2-mess/messen.mjs` — ne pas éditer à la main.",
   `> Gemessen: ${new Date().toISOString()} · Node ${process.version} · ${N} Läufe je Größe (+1 Aufwärmlauf, nicht gezählt) · erfundene Zustände (grosseWelt.js, Saat 1217…).`,
   "> Gemessen im Container (Node), nicht im Browser: Größenordnung, auf dem Gerät zu bestätigen.",
+  ...(AN.length ? [`> Schalter für die Messung auf „an“: ${AN.map((k) => `\`${k}\``).join(", ")} (sonst alle AUS).`] : []),
   "",
   "Weg der Bildschirme: `rechnenSchrittweise` — (1) Plan lesen und prüfen = erstes nutzbares Ergebnis (Lage), (2) jede Doppelbelegung einzeln, (3) Vergleich P0/P1, (4) Krise. Zwischen zwei Schritten wird die Hand zurückgegeben; „Abbrechen“ greift zwischen zwei Schritten.",
   "",

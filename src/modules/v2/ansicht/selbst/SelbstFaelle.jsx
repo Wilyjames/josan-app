@@ -13,7 +13,7 @@ import { tt } from "../../../../i18n.js";
 import { selbstPorten } from "../../../zwillingRegler/selbst/selbst.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { faellePorten } from "./porten.js";
-import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN, selbstKatalogLibell } from "./faelle.js";
+import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN, selbstKatalogLibell, RUECK_NUR_GF, rueckFehlerText } from "./faelle.js";
 import { libellDazu } from "../libellen/LibellZeile.jsx";   // LOT 5 : libellé §10.2 (concept:v2_libellen_1218 ; AUS : l'élément tel quel, le même objet)
 import { V2S_CSS } from "./stil.js";
 import { selbstRueckVersionAn, INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
@@ -83,10 +83,11 @@ function Inhalt({ porten, nurLesen }) {
   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218) : le retour envoie la version que le Stopp a écrite ; un autre réglage
   // depuis (autre onglet) → 40001 → « Inzwischen geändert — bitte neu laden. », rien d'écrit, la page relue. AUS : comme hier.
   const zuruecknehmen = async (r) => {
+    if (!m.darf) { setMeldung({ fehler: true, text: RUECK_NUR_GF }); return; }   // A44 : sans le droit lu, aucun appel (le bouton n'est d'ailleurs pas montré)
     setLaeuft(r.bereich); setMeldung(null);
     try {
       const a = await P.zuruecknehmen({ stufe: r.stufe, bereich: r.bereich, version: r.version });
-      if (!a || a.fehler) setMeldung({ fehler: true, text: a && a.code === "40001" ? INZWISCHEN_GEAENDERT : a && a.code === "42501" ? "Nur die Geschäftsführung kann einen Bereich stoppen." : "Nicht gespeichert — bitte erneut versuchen." });
+      if (!a || a.fehler) setMeldung({ fehler: true, text: rueckFehlerText(a, INZWISCHEN_GEAENDERT) });   // A44 : 42501 → « Nur die Geschäftsführung kann einen Stopp zurücknehmen. »
       else setMeldung({ text: `${r.name}: zurückgenommen, wieder wie vorher.` });
       await seiteLesen();
     } finally { setLaeuft(null); }
