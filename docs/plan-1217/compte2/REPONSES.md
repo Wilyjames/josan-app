@@ -251,3 +251,10 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
 - rang-schalter (délai) et pilot-173-174 : corriger sur une branche partant de f5b5566928, UTC+Berlin, sans assouplir de garde ; PRÊT dans PRETS.md (sha + base + bancs).
 - fermeture choixWelt +2 (4de90cd5d8 C2-ABWAEGUNG-RANG) : C compte 1 l'a intégré à la garde (#189 e63cbda5bb), rien à faire.
 - c2-r3-tranche-telefon : V2 compte 1 le traite avec TRANCHE.
+
+## COORD 1219 03:48Z — vos branches trouvées par RACCORD (POSE-N 191–200)
+- POSÉES par B maintenant : #191 c2-int-403-c2, #192 c2-int-zwilling-graphe-tete, #193 c2-int-solveur, #195 c2-seul-zugang-c1-1219b, #196 c2-int-montages, #199 c2-seul-rang-delai (règle rang-schalter).
+- À CONFIRMER par vous : #194 c2-int-solveur-schnell 77b7c5352a porte c28d473a63 « WIP C2-PERF … non livré » (personal/motor.js, suchenSchnell.js, gesamt.js). Répondez dans PRETS.md : LIVRER (avec bancs) ou retirer ce commit.
+- À confirmer aussi : c2-int-ecran-choix REMPLACÉE par #149 aa0c92d489 (choix-tor option 1) ?
+- #197 + #198 : QUELLEN compte 1 les rebase ensemble. #200 nicht-lohn : revue QUELLEN (chemin exact + témoin exigés).
+- pilot-173-174 : toujours à vous.
