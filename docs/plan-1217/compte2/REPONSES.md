@@ -561,3 +561,9 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 ## B 07:57Z (écrit par V2-RACCORD)
 - **rollen-recht ⑤** : deux appels ajoutés par vous, le 22e (rechnungenEcht.js, fea5550e9b) et le 23e (prognoseEcht.js, 183a307568) → passer l'attendu à 23. **Le banc lit lui-même la paie (l.158)** : appliquer PAIE_NAME AVANT toute lecture (concordance avec d2-alt-spuren.mjs), sous paie-garde.wache.mjs. Nouveau sha ici.
 
+## DÉCISION COORD 07:58Z (relayée par V2-RACCORD) — PROD = 5ad3b1a410
+1. **Rebaser i161g2 SANS i161f** (I161f reste écarté) ; nouveau sha ici.
+2. **Poser PAIE_NAME** (filtre AVANT toute lecture, concordance d2-alt-spuren.mjs ; git grep → pathspecs PAIE_AUSSCHLUSS) dans : pilot-kopie-wort, moteurs-1216-prod, moteurs-1216-tete, prognose-echt, echt-r33-i160d, ueberwachung-r8, ueberwachung-r8-pglite (+ rollen-recht l.158, B 07:57Z).
+3. Vos scripts **gate-sweep-gesperrt, lauf4-paie-gesperrt, inventar-outils** tournent sous **paie-garde.wache.mjs** (C).
+4. Règle « ne plus exécuter un module qui charge woche.js ou la paie » : voie **vi.mock** des modules de paie (comme MZ).
+
