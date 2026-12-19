@@ -61,8 +61,8 @@ describe("① clé AUS : le calcul d'avant", () => {
   it("source : chaque ligne changée de modell.js garde l'expression de la prod à l'octet derrière lageNullAn()", () => {
     const alt = prod("src/modules/v2/ansicht/lage/modell.js").split("\n"), neu = lies("src/modules/v2/ansicht/lage/modell.js").split("\n");
     const weg = alt.filter((l) => !neu.includes(l)), dazu = neu.filter((l) => !alt.includes(l));
-    expect(weg.length).toBe(5); expect(dazu.length).toBe(6);   // + R2 R-6 (19.12) : 2 lignes de prod complétées derrière planPostenAn() (kette7 maillon 2, Bedarfsdeckung)
-    expect(dazu.filter((l) => /planPostenAn\(\)/.test(l))).toHaveLength(2);
+    expect(weg.length).toBe(7); expect(dazu.length).toBe(8);   // + R2 R-8 (19.12) : signature et « version » d'experte() complétées (echte AN : « Stand … », l'id en donnée)   // + R2 R-6 (19.12) : 2 lignes de prod complétées derrière planPostenAn() (kette7 maillon 2, Bedarfsdeckung)
+    expect(dazu.filter((l) => /planPostenAn\(\)/.test(l))).toHaveLength(3);   // R-6 ×2 + R-8 « version »
     expect(dazu.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
     expect(neu.join("\n")).toContain('wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis:');
     expect(neu.join("\n")).toContain(': (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);');
@@ -72,8 +72,8 @@ describe("① clé AUS : le calcul d'avant", () => {
     const vAlt = prod("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n"), vNeu = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n");
     expect(vAlt.length).toBe(vNeu.length);
     const anders = vNeu.filter((l, i) => l !== vAlt[i]);
-    expect(anders).toHaveLength(13); expect(anders.filter((l) => /UngeleseneBestaetigung/.test(l))).toHaveLength(3);   // + 3 lignes I161b (19.12, fix:v2_bestaetigt_ungelesen_1219)
-    expect(anders.filter((l) => !/kopieGesperrt|UngeleseneBestaetigung/.test(l) && /NULL-STATT-0|lageGelesen|quelle && quelle\.verdikte|h\.anzahl == null \|\|/.test(l))).toHaveLength(7);
+    expect(anders).toHaveLength(15); expect(anders.filter((l) => /UngeleseneBestaetigung/.test(l))).toHaveLength(3); expect(anders.filter((l) => /rechnungAm|data-v2-rechnung/.test(l))).toHaveLength(2);   // + 2 lignes R2 R-8   // + 3 lignes I161b (19.12, fix:v2_bestaetigt_ungelesen_1219)
+    expect(anders.filter((l) => !/kopieGesperrt|UngeleseneBestaetigung|rechnungAm|data-v2-rechnung/.test(l) && /NULL-STATT-0|lageGelesen|quelle && quelle\.verdikte|h\.anzahl == null \|\|/.test(l))).toHaveLength(7);
     expect(anders.filter((l) => /kopieGesperrt/.test(l))).toHaveLength(3);
   });
 });

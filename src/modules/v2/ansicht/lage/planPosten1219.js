@@ -10,6 +10,7 @@
 //  PUR : aucune I/O ; import : le lecteur de clés seulement.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { berlinTeile } from "../../kern/index.js";
 
 export const planPostenAn = () => { try { return schalterAn("concept:v2_echte_daten_1217") === true; } catch { return false; } };
 
@@ -33,4 +34,12 @@ export function planZugeteilt(mitZeit, std) {
   const je = mitZeit.map(planPosten);
   if (je.some((x) => x == null)) return null;
   return mitZeit.reduce((s, v, i) => s + (je[i].voll ? std(v) : 0), 0);
+}
+
+// R2 R-8 (19.12, COORD) : aucun id technique visible, volet Experte compris. Sous echte AN, « Version » dit l'heure du calcul
+// (Berlin) : « Stand TT.MM.JJJJ, hh:mm » ; l'id de la Rechnung reste dans un data-attribut. Heure inconnue → « Stand nicht gelesen ».
+export function rechnungStand(minute) {
+  if (!Number.isInteger(minute)) return "Stand nicht gelesen";
+  const t = berlinTeile(minute); const [j, m, d] = t.tag.split("-");
+  return `Stand ${d}.${m}.${j}, ${t.uhr}`;
 }

@@ -53,3 +53,37 @@ describe("R-6 · AUS : le calcul d'avant", () => {
     expect(zus([OHNE])).toBe("Posten offen: 0 · Teams vollständig: 1 von 1");
   });
 });
+
+// ---- R2 R-8 (19.12) : volet Experte, aucun id technique visible sous echte AN ----
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { experte } from "../modell.js";
+import { rechnungStand } from "../planPosten1219.js";
+import { LageVollAnsicht } from "../V2LageVoll.jsx";
+
+const MIN = Math.floor(Date.UTC(2026, 11, 19, 7, 40) / 60000);   // 07:40 UTC = 08:40 Berlin
+const KOPF = { rechnungsId: "rechnung-0eadecafeb2271a1", von: "2026-12-14", bis: "2026-12-20", datum: "2026-12-19" };
+describe("R-8 · Experte : « Stand TT.MM.JJJJ, hh:mm » au lieu de l'id", () => {
+  it("echte AN : l'heure du calcul (Berlin), l'id seulement en donnée", () => {
+    karte(ECHT);
+    expect(rechnungStand(MIN)).toBe("Stand 19.12.2026, 08:40");
+    expect(rechnungStand(null)).toBe("Stand nicht gelesen");
+    const ex = experte({ kopf: KOPF, kopie: false, rechnungAm: MIN });
+    expect(ex.version).toBe("Stand 19.12.2026, 08:40");
+    expect(ex.rechnungId).toBe("rechnung-0eadecafeb2271a1");
+    expect(experte({ kopie: true }).version).toBe("Kopie · Referenz 17.2 (erfunden)");
+  });
+  it("écran : AN → id dans data-v2-rechnung, jamais dans le texte ; AUS → comme avant, sans attribut", () => {
+    const quelle = { verdikte: [], kopie: false, jetzt: MIN, stand: "19.12.2026", kopf: KOPF, quellen: { Wochenplan: "gelesen" } };
+    karte(ECHT);
+    const an = renderToStaticMarkup(h(LageVollAnsicht, { quelle, kette: null, heute: "2026-12-19" }));
+    expect(an).toContain('data-v2-rechnung="rechnung-0eadecafeb2271a1"');
+    expect(an.replace(/data-v2-rechnung="[^"]*"/g, "")).not.toMatch(/rechnung-[0-9a-f]/);
+    expect(an).toMatch(/Stand \d\d\.\d\d\.\d{4}, \d\d:\d\d/);
+    karte({});
+    const aus = renderToStaticMarkup(h(LageVollAnsicht, { quelle, kette: null, heute: "2026-12-19" }));
+    expect(aus).not.toContain("data-v2-rechnung");
+    expect(aus).toContain("Rechnung rechnung-0eadecafeb2271a1");
+    expect(experte({ kopf: KOPF, kopie: false })).toEqual(experte({ kopf: KOPF, kopie: false, rechnungAm: MIN }));
+  });
+});
