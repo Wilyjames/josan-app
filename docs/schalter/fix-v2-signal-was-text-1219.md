@@ -15,3 +15,8 @@ Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écr
 
 **Lignes complétées, aucune ajoutée** : `benachrichtigung.js` l.28 (import), l.69.
 **Banc** : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ③ (UTC et Europe/Berlin).
+
+## Valeurs par défaut
+Aucune valeur à régler : les titres viennent du catalogue §12.1 (`EREIGNISSE.titel`, `propagation/ereignisse.js`) ; le mot de repli « Weitere Meldung » est fixe (`audit1219.js#wasText`).
+
+**Empfehlung: an** — texte seul, aucun droit ni écriture : la notification dit ce qui a changé en allemand au lieu d'identifiants internes (concept §12.3, audit A18). Complété le 19.12.2026 par K-FICHES (compte 3, contrôle B-21).
