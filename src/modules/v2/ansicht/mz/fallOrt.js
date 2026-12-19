@@ -7,6 +7,7 @@
 // ============================================================
 import { v2Audit104An } from "../../audit104/schalter.js";
 import { fallAusSuche } from "../warum/adresse.js";
+import { berlinTeile } from "../../kern/index.js";
 
 export const TAG_PARAM = "v2tag";
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -26,7 +27,16 @@ export function fallOrt(search = "", an = v2Audit104An) {
   if (!l || !l.baustelle) return null;
   let tag = null;
   try { const t = new URLSearchParams(String(search || "").replace(/^\?/, "")).get(TAG_PARAM); tag = ISO.test(String(t || "")) ? t : null; } catch { tag = null; }
-  return { id: l.id, baustelle: l.baustelle, schicht: l.schicht || "", tag };
+  const o = { id: l.id, baustelle: l.baustelle, schicht: l.schicht || "", tag };
+  return "ergebnis" in l ? { ...o, frist: l.frist, ergebnis: l.ergebnis } : o;   // A53 (lien v2fall:2) : l'échéance et le retour attendu
+}
+
+/** A53 · la ligne « Frist … · Erwartet … » d'un cas venu par un lien v2fall:2 ; "" sinon (lien d'hier). */
+export function fristZeile(ort) {
+  if (!ort || !("ergebnis" in ort)) return "";
+  const t = Number.isInteger(ort.frist) ? berlinTeile(ort.frist) : null;
+  const frist = t ? `Frist bis ${tagText(t.tag)} ${t.uhr} Uhr` : "Frist: nicht gemessen";
+  return `${frist} · Erwartet: ${ort.ergebnis || "nicht gemessen"}`;
 }
 
 /** L'adresse actuelle (navigateur) → fallOrt, ou null. Ne lève jamais. */
