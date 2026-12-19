@@ -760,3 +760,9 @@ update public.tagesbericht_netz_uhr u
 | state:statistik_wirtschaftregeln | défauts | 12/5/70/keine/0/30 | marges | non |
 | state:notation.regeln | défauts | DELTA_STANDARD | lu par la paie | NE PAS RÉGLER |
 | ln_mail_einstellungen | ligne `*` sans adresse | — | Projets | NE PAS RÉGLER |
+
+## COORD 19.12 01:55 — lu en prod (lecture seule)
+- U1/U2/U3 : netz déjà en réel depuis le 02.12 (version 5, testmodus=false, standard_frei=true), les 17 clés « an », lignes id=1 présentes, netz_schutz_klassen 490. **Rien à faire (A).**
+- B : zwilling_selbststaendigkeit = global 4 + projekte 2 (présent) ; zwilling_autonomie 1483 lignes, zwilling_ablauf_stufe 168 (auto-max posé). **Rien à semer (B).**
+- C : tagesbericht_fristen 5 actives, edge_url présente. **Rien à faire (C).**
+- **B4 = OUI** : l'auto-max a monté 89 lignes Projekte du catalogue (88 à 4, 1 à 5, effectif identique) et 11 Abläufe Projekte/Nachtrag (3–4). Contraire à l'ordre du Chef « tout automatique SAUF paie et projets » et à la ligne projekte=2. Décision COORD : ramener à 2 (proposer seulement), journal zwilling_regler_verlauf von_profil='voreinstellung_1219'. Écriture prod en attente de l'accord du Chef (garde d'écriture).
