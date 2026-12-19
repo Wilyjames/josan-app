@@ -31,7 +31,7 @@ export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/lib
 export const estPaie = (p) => PAIE_NAME.test(String(p)) || /(^|\/)lohn/i.test(String(p));
 
 export const EXCLUSIONS = [
-  ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
+  ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
   ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js",
   ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/LohnAusgleichHinweis.jsx",
   ":(exclude,icase,glob)**/LohnkostenAblage.jsx", ":(exclude,icase,glob)docs/schalter/lohn-*", ":(exclude,icase,glob)dist/*lohn*",
