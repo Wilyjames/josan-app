@@ -1,6 +1,6 @@
 // V2-TERRAIN · fiktiv.js — la copie du Mitarbeiter (concept 17.3, données inventées, datées à partir d'aujourd'hui pour
 // rester « à venir »). Aucun nom réel : « Baustelle A », « Baustelle B ». PUR.
-import { plusTage, berlinMinuten, istIsoTag } from "../../kern/index.js";
+import { plusTage, berlinMinuten, istIsoTag } from "../../kern/zeit.js";
 
 const ms = (iso, uhr) => berlinMinuten(iso, uhr) * 60000;
 

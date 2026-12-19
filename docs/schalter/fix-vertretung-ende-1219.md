@@ -1,5 +1,7 @@
 # `fix:vertretung_ende_1219` — la vue V2 d'une suppléance s'arrête à sa fin réelle
 
+Empfehlung: an (COORD, 19.12, paquet allumage)
+
 **Profil** : Büro-Konto als Vertretung eines abwesenden Profils: V2-Ansicht mit dessen Rechten nur bis zum Ende der Vertretung, ohne Beträge. Server-Rechte unverändert.
 
 * **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.

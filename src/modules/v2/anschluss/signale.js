@@ -17,7 +17,7 @@ import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
 import { ZUSTAND_WORT } from "./marken.js";   // R4
 import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
-import { berlinMinuten } from "../kern/index.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand } from "../propagation/audit12.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
+import { berlinMinuten } from "../kern/zeit.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand } from "../propagation/audit12.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 

@@ -8,7 +8,7 @@ import { tt } from "../../../i18n.js";
 import { appStand, appStandAbonnieren, appStandZeiten } from "./appStand.js";
 import { echtLesen, echtLesenVorabSchritte, laufBereit } from "./echt.js"; import { laufWorkerAn } from "./laufHintergrund.js";   // PERF-LAUF (clé perf:lauf_worker_1218, AUS)
 import { pflichtQuellen } from "./quellen.js";
-import { tagVon } from "../kern/index.js";
+import { tagVon } from "../kern/zeit.js";
 import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
 import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
 import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)

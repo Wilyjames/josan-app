@@ -10,7 +10,7 @@
 //  · Deux incidents distincts qui touchent la même vacation gardent deux causes ; les heures concernées sont
 //    calculées sur l'UNION des segments (kern.minutenEinmal), jamais sur la somme.
 // ============================================================
-import { minutenEinmal, vereinigung, stundenText } from "../kern/index.js";
+import { minutenEinmal, vereinigung, stundenText } from "../kern/zeit.js";
 import { ereignisNormalisieren, ereignisDef } from "./ereignisse.js";
 import { auditTerrainAn, dossierZusatz } from "./audit1218.js";   // AUDIT 18.12 : clé concept:v2_audit_terrain_1218, AUS = rien ajouté
 
