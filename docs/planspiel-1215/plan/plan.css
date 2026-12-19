@@ -528,3 +528,15 @@ button.pl-ich-k:hover{background:#16303F;border-color:#2F5068}
 .pl-wer-k:hover b{text-decoration:underline}
 .pl-wer-k[disabled]{cursor:default}
 .pl-wer-k[disabled]:hover b{text-decoration:none}
+/* CORRECTIF 19.12 « Was wäre, wenn? » (PLANSPIEL-2) : nouvelles classes seulement, les autres listes (.pl-sp-k, .pl-z) ne changent pas */
+.pl-wenn-k{display:block;padding:.75rem 0 .875rem;border-top:1px solid #1C3345;min-width:0}
+.pl-wenn-k:first-child{border-top:0;padding-top:.25rem}
+.pl-wenn-k>b{display:block;font-size:var(--fs-lg,.9375rem);font-weight:650;line-height:1.35;color:#E8F0F6;overflow-wrap:anywhere}
+.pl-wenn-k>p:not(.pl-schutz){margin:.25rem 0 .5rem;font-size:var(--fs-md,.8125rem);line-height:1.5;color:#B9CEDC;overflow-wrap:anywhere}
+.pl-wenn-k .pl-liste{grid-template-columns:minmax(0,1fr);min-width:0}
+.pl-z.pl-wenn-z{display:block;min-width:0;max-width:100%}
+.pl-z.pl-wenn-z>span{display:block;line-height:1.35;overflow-wrap:anywhere}
+.pl-wenn-z .pl-wenn-w{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;row-gap:.125rem;width:100%;margin:.375rem 0 0;padding:.375rem .625rem;border-radius:.5rem;background:#0B1822;border:1px solid #1C3345;font-size:var(--fs-sm,.75rem);line-height:1.4;min-width:0}
+.pl-wenn-z .pl-wenn-w s{color:#8FA9BC;text-decoration-color:#5E7A8F;overflow-wrap:anywhere}
+.pl-wenn-z .pl-wenn-w i{font-style:normal;color:#9FEAFF;flex:none}
+.pl-wenn-z .pl-wenn-w b{font-weight:700;color:#F2F7FA;overflow-wrap:anywhere}
