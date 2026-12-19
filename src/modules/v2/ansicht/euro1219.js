@@ -4,7 +4,7 @@
 //  comme séparateur de milliers). Prix absent : « Preis nicht festgelegt », jamais un chiffre inventé.
 //  AUS : euroAn() = false → chaque écran garde SON ancienne mise en forme, à l'octet. Aucune paie (aucun montant de paie ici).
 //  Formateur PROPRE : aucun import du formateur commun de lib ; arithmétique en centimes entiers (même résultat en UTC et Europe/Berlin,
-//  indépendant de l'ICU). Fiche : docs/schalter/fix:n91_euro_1219.md.
+//  indépendant de l'ICU). Fiche : docs/schalter/fix-n91-euro-1219.md.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 

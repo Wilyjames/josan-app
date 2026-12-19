@@ -4,13 +4,37 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, afterEach } from "vitest";
+import os from "node:os";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect, afterEach, beforeAll } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { EURO_SCHALTER, PREIS_FEHLT, euroAn, euroText, euroSigniert, preisText, euroImText } from "../euro1219.js";
 import { ausgabe } from "./n91-euro/_ausgabe.jsx";
-import GOLD from "./n91-euro/aus-gold.json";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
+// Or CALCULÉ À L'EXÉCUTION (aucun fichier figé) : le rendu du code d'AVANT le lot (merge-base avec l'essai, worktree temporaire).
+// Référence absente ou rendu impossible → le banc est ROUGE (NON PROUVÉ), jamais vert par défaut.
+let GOLD = null;
+function goldBerechnen() {
+  const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }).trim();
+  let basis;
+  try { basis = git("merge-base", "HEAD", "origin/reprise/pose-1218-n-essai"); } catch { throw new Error("NON PROUVÉ : origin/reprise/pose-1218-n-essai absent (git fetch origin reprise/pose-1218-n-essai)"); }
+  const wt = fs.mkdtempSync(path.join(os.tmpdir(), "n91-basis-"));
+  try {
+    git("worktree", "add", "-q", "--detach", wt, basis);
+    fs.symlinkSync(path.join(WURZEL, "node_modules"), path.join(wt, "node_modules"));
+    const dir = path.join(wt, "src/modules/v2/ansicht/__tests__/n91-euro");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(path.join(WURZEL, "src/modules/v2/ansicht/__tests__/n91-euro/_ausgabe.jsx"), path.join(dir, "_ausgabe.jsx"));
+    fs.writeFileSync(path.join(dir, "_dump.test.jsx"), 'import { it } from "vitest"; import fs from "node:fs"; import { ausgabe } from "./_ausgabe.jsx";\nit("dump", () => { fs.writeFileSync(process.env.DUMP_OUT, JSON.stringify(ausgabe())); });\n');
+    const out = path.join(wt, "gold.json");
+    execFileSync("node", ["node_modules/.bin/vitest", "run", "src/modules/v2/ansicht/__tests__/n91-euro/_dump.test.jsx", "--maxWorkers=1"], { cwd: wt, env: { ...process.env, DUMP_OUT: out }, stdio: "pipe", timeout: 240000 });
+    return JSON.parse(fs.readFileSync(out, "utf8"));
+  } finally {
+    try { git("worktree", "remove", "--force", wt); } catch { /* dossier temporaire */ }
+  }
+}
+beforeAll(() => { GOLD = goldBerechnen(); }, 300000);
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const NB = "\u00a0";
 afterEach(() => schalterLeserSetzen(null));
@@ -144,7 +168,7 @@ describe("⑤ sources : liste fermée du lot", () => {
 });
 
 describe("⑥ la fiche", () => {
-  const fiche = lies("docs/schalter/fix:n91_euro_1219.md");
+  const fiche = lies("docs/schalter/fix-n91-euro-1219.md");
   it("titre, Profil, Rückweg, Empfehlung: an, Lohn/Projekte, Standardwerte", () => {
     expect(fiche.split("\n")[0]).toMatch(/^# `fix:n91_euro_1219` — /);
     for (const m of ["Profil", "Rückweg", "Empfehlung: an", "Lohn/Projekte : manuell, auf Wunsch des Chefs", "Standardwerte", "Preis nicht festgelegt"]) expect(fiche).toContain(m);

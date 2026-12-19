@@ -4,7 +4,7 @@
 
 **Profil** : jedes Profil, das heute schon die V2-Krise (Krise 16:40, Belastungsprobe, Chronik), die Plan-Nebeneinander-Ansicht des Zwillings, den Vergleich oder die echten Rechnungen sieht (Profile Geld; wer heute „Betrag nicht freigegeben“ sieht, sieht weiter keinen Betrag). Der Schlüssel ändert nicht, wer diese Bildschirme sieht.
 
-**Rückweg** : clé remise à « aus » (ou retirée). Absente, illisible, « AN », vide ou lecteur qui lève → chaque écran garde sa mise en forme d'avant, **à l'octet** (banc ②, or tiré de l'état d'avant le lot). Rien n'est écrit en base : aucune donnée ne reste.
+**Rückweg** : clé remise à « aus » (ou retirée). Absente, illisible, « AN », vide ou lecteur qui lève → chaque écran garde sa mise en forme d'avant : app identique à l'octet (banc ②, or CALCULÉ à l'exécution sur le code d'avant le lot, worktree temporaire). Rien n'est écrit en base : aucune donnée ne reste.
 
 **Empfehlung: an** — pur affichage, aucune valeur à régler.
 
