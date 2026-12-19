@@ -33,7 +33,7 @@ describe("clé AUS = app identique", () => {
       for (const n of readdirSync(d)) {
         const p = join(d, n);
         if (p.startsWith(DIR)) continue;
-        if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); continue; }
+        if (statSync(p).isDirectory()) { if (n !== "node_modules" && n !== "__tests__") lauf(p); continue; }   // DOSSIER (19.12) : les bancs ne sont pas l'app (même règle que dossier/reinheit, validée COORD)
         if (!/\.(jsx?|mjs)$/.test(n)) continue;
         if (/v2\/resilienz/.test(readFileSync(p, "utf8"))) treffer.push(p);
       }
