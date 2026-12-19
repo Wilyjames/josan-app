@@ -105,3 +105,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218) | 1629017257 (WIP, chiffres à venir) | MZ | |
 | 94 | c-lage-null (V2LageVoll.jsx:30 garde null) | 26298b1683 | C | |
 | 95 | c-fichen-2 (6 fiches complétées, docs) | ceb89c8169 | C | |
+| 96 | dossier-lauf-leser (3 lecteurs ajoutés à LAUF_LESER, sicht-1218 vert) | 1105ac10f8 | DOSSIER | |
