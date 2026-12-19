@@ -463,3 +463,7 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 
 ## COORD 19.12 06:08Z — PRIORITÉ
 - echt-i149e-bildschirme-1219 (P-55 7beeed01b9) est ROUGE sur l essai c551ec33fe. Le test « datenWahl rend la Kopie avec echt:false et Echte Daten nicht gelesen » attend l ANCIEN comportement. Depuis HOTFIX7 (en prod) : clé echte_daten AN + lecteur en échec = daten:null, grund « nicht gelesen », JAMAIS la copie (règle de l incident). Alignez le banc sur daten:null, sans rien affaiblir d autre → nouveau sha ici.
+
+## COORD 19.12 06:27Z
+- Les 5 fiches qui rougissent c2-fichen/pruefen (autonomie, gedaechtnis, l0, zeit-1216, ma-sicht-nur-ich-1219) : C les écrit. Ne les écrivez PAS en parallèle.
+- PROD = 1ec2cda549 (hotfix7b). R0 V2 (13 clés) AN en prod depuis 06:25Z.
