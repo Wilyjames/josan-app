@@ -43,3 +43,25 @@ Kontinuitaet.jsx n'ont pas été touchés ici.
 ## BESOIN COMPTE 1
 Patchs 1, 2, 3 de ce dossier (`git apply --check` OK sur la branche). Le patch 3 touche `anschluss/` (zone compte 1) et
 `zwilling/echt.js` (fenêtre P) ; il contient aussi la ligne c2 de `zwilling/reel.js`, qui ne peut pas partir seule.
+
+## Complément — diagnostic du compte 1 (REPONSES 01:22, bissection B sur pose n `e1a1bffb40`)
+Preuve faite sur `e1a1bffb40` + cette branche (fusion locale jetable, jamais poussée ; 9 conflits hors de ces bancs, pris côté pose n).
+Chaque banc seul, UTC = Berlin.
+
+| banc | pose n seule | pose n + branche | correction (déjà sur la branche, non refaite) |
+|---|---|---|---|
+| liste-karte-1219 ② | 8/9 | 9/9 | la même que celle demandée : l'hôte actuel privé des seules lignes de liste-karte (cb5839e187), voir n°9 |
+| montages-c2-1219 ④ | 7/8 | 8/8 | ne compter que NOS lignes : le montage 7c62bc90a8 mesuré seul (wiederDa de 48b34b50f5 n'est plus compté), voir n°8 |
+| pilot-173-174 | 15/17 | 16/17 | (a) clés du plan : C2-ROUGES-POSE-N 293dc7cde2 (⊂ 1b0bcb74f4, PRÊT) + les 4 clés de I72 ; (b) le banc dit « il y est » (même commit, signal a9f1dcb00c ⊂ e1a1bffb40). Reste : 2 fiches REPRISE sans **Profil** → patch 1 |
+| zeit.test | 32/33 | 33/33 | C2-ROUGES-BASE (d) 99c5fc88e2 (⊂ ad4ec5687a, PRÊT) : useC2Quellen passe par UN hôte v2/ansicht (`ansicht/kanal/chatHost.js`), seule cible permise ; la garde ne s'élargit pas |
+| zeit-audit13-1219 | — | 10/10 | ligne QUELLEN n°83 (fd2eaef39e) gardée telle quelle |
+
+**Nouveau, trouvé en route : liste-karte-1219-chromium est rouge 4/4 sur la pose n SEULE** (pas causé par la branche ; sur la
+branche sans pose n : 4/4 vert). Erreur de page : `init_logic$17 is not a function`. Le paquet de banc (rolldown, IIFE) entre dans le
+cycle `kraftstoff/logic.js ↔ kraftstoff/plausibilitaet.js` par `plausibilitaet`, depuis le nouvel import de la pose n
+`fuhrpark/repository.js → lib/fix403.js` (ROUGES 403, compte 1) → `lib/verlauf.js → lib/vernetzung/pontHoerer.js → pont.js →
+pont.gen.js → dokumentation/repository.js → kraftstoff/repository.js → plausibilitaet.js`. La Lage le tire par
+`V2LageVoll → anschluss/QuellenBand.jsx → fuhrpark/logic.js → kraftstoff/logic.js`. Tous ces fichiers sont du compte 1, ou en zone
+interdite (`lib/vernetzung`) : **BESOIN COMPTE 1**, sans patch (en ESM natif le cycle est sans effet, car `plausibilitaet` ne sert
+qu'à l'intérieur des fonctions ; le build réel, qui passe aussi par rolldown, est à vérifier par le compte 1). Pistes : import paresseux de
+`fix403.js` dans `fuhrpark/repository.js`, ou casser le cycle kraftstoff.
