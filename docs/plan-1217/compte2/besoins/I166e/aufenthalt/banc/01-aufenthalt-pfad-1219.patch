@@ -1,6 +1,6 @@
 diff --git a/src/modules/v2/ressourcen/aufenthalt1219/__tests__/aufenthalt-pfad-1219.test.jsx b/src/modules/v2/ressourcen/aufenthalt1219/__tests__/aufenthalt-pfad-1219.test.jsx
 new file mode 100644
-index 0000000000..ced58506be
+index 0000000000..20709ea44d
 --- /dev/null
 +++ b/src/modules/v2/ressourcen/aufenthalt1219/__tests__/aufenthalt-pfad-1219.test.jsx
 @@ -0,0 +1,85 @@
@@ -19,7 +19,7 @@ index 0000000000..ced58506be
 +import { lauf, _laufLeeren, echteVerdikte } from "../../../anschluss/echt.js";
 +import { _werkzeugeLeeren } from "../../../anschluss/werkzeugTor.js";
 +import { EchtWochenplan } from "../../../anschluss/EchtAnsicht.jsx";
-+import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js";
++import { alsProfil, rechteLeeren } from "./_rechteLokal1219.js";   // sans paie (I160h) : _rechte.js charge lohnKontoProfile.js
 +
 +const ECHT = "concept:v2_echte_daten_1217";
 +const KLEMME = "fix:v2_aufenthalt_grenze_1219";

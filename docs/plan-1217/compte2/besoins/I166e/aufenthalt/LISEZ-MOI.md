@@ -27,9 +27,13 @@ Sans le patch, personne n'importe `aufenthalt1219` : l'app est identique à l'oc
   - AN : 5 Schichten d'Ost → `pruef.bett = { geprueft: true, grenze }`, dernier Grund « … Aufenthalt über die gelesene Woche hinaus —
     90 Personennächte erfasst, 7 in der gelesenen Woche 14.12.2026–20.12.2026 geprüft, 83 nicht geprüft. Kein Preis berechnet. »,
     écran : ligne résumé visible ; 0 data-v2-kopie ; ni €, ni nom, ni maison, ni « miete » ;
-  - contre-épreuve : la tête sans patch, clé AN → ROUGE (3 rouges mesurés).
-- Régression avec le patch : tous les bancs v2 qui importent `echt.js` / `gesamtEcht.js` (hors Chromium), UTC + Berlin : voir
-  `audit/BESOINS-SANS-PATCH.md` (seul rouge : `ansicht/zwilling/modi-echt-1219` 2/13, IDENTIQUE sur la tête sans patch → hérité).
+  - contre-épreuve : la tête sans patch → 2 rouges (AN, contre-épreuve) ; AUS reste vert (même empreinte).
+  - **Sous surveillant** (`scripts/paie-garde.wache.mjs` de 323b38a40c, PAIE_GARDE_MODUS=laden) : 4/4 UTC, 4/4 Berlin, « [wache] 402 lectures,
+    0 paie ; 0 fichier de paie chargé ». Le banc n'importe PAS `anschluss/__tests__/_rechte.js` (qui atteint lohnKontoProfile.js et LÈVE
+    sous surveillant) mais la copie sans paie `ressourcen/aufenthalt1219/__tests__/_rechteLokal1219.js` (I160h, à l'octet sauf les chemins).
+- Régression avec le patch, SOUS SURVEILLANT : 19 bancs verts (251 tests) UTC et Berlin ; 24 NON PROUVÉ (la garde lève, cause
+  hors patch : _rechte.js → lohnKontoProfile.js, woche.js, lecture directe de LohnAusgleichHinweis.jsx). Détail et déclaration
+  d'incident : `audit/BESOINS-SANS-PATCH.md`.
 
 ## Ce que le patch NE fait PAS (reste BESOIN C1)
 - R07 / R60 : aucun prix de lit, aucun plafond, aucune annulation (le loyer peut être retenu sur la paie : `unterkunft:miete_anteilig`).

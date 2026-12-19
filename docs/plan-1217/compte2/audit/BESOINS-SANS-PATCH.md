@@ -62,10 +62,21 @@ Lignes PAIE (11) : E4, E5, R10, R12, R13, R27, R29, R53, R54 + R19 et R60 (prix 
   - `aufenthalt-pfad-1219` 4/4 UTC, 4/4 Europe/Berlin — AUS : empreinte `bd78ee2c841cf265` = tête SANS patch ; AN : « Aufenthalt über die
     gelesene Woche hinaus — 90 Personennächte erfasst, 7 in der gelesenen Woche 14.12.2026–20.12.2026 geprüft, 83 nicht geprüft. Kein Preis
     berechnet. » dans le Grund des 5 Schichten et la ligne résumé de l'écran ; 0 data-v2-kopie ; ni €, ni nom, ni maison.
-  - Contre-épreuve : tête sans patch, clé AN → 3 rouges.
-  - Régression : 45 fichiers de bancs v2 qui importent echt.js / gesamtEcht.js (hors Chromium) : 41 verts (575 tests) en UTC et 41 verts
-    (575 tests) en Berlin ; 3 fichiers d'aide sans test ; 1 rouge `ansicht/zwilling/modi-echt-1219` (2/13 : reel-an, reel-aus),
-    **IDENTIQUE sur la tête sans patch** → hérité, pas causé.
+  - Contre-épreuve : tête sans patch → 2 rouges (AN) ; AUS vert (même empreinte).
+  - Sous surveillant de paie (paie-garde.wache.mjs, modus laden) : 4/4 UTC + 4/4 Berlin, « 402 lectures, 0 paie ». Correctif après le
+    rappel COORD 09:05Z : la 1re version du banc importait `_rechte.js` (→ lohnKontoProfile.js, LÈVE sous surveillant) ; remplacé par la
+    copie sans paie `_rechteLokal1219.js` (I160h).
+  - Régression SOUS SURVEILLANT (paie-garde.wache.mjs de 323b38a40c, PAIE_GARDE_MODUS=laden ; arbre jetable HEAD + patch 01 + banc 01) :
+    les 43 bancs v2 (*.test.js[x], hors Chromium) qui importent echt.js / gesamtEcht.js, chaque fichier seul :
+    **19 VERTS en UTC et 19 en Berlin (251 tests chacun, 0 paie)** : anschluss/__tests__/fahrer-echt-r09-1219.test.js, anschluss/__tests__/lot7-rechnen-1218.test.js, anschluss/__tests__/perf-lauf-worker-1218.test.js, anschluss/__tests__/zusatz-relais-1218.test.js, anschluss/juges/__tests__/abdeckung-1218.test.js, anschluss/juges/__tests__/dokumente-ohne-paie-1218.test.js, anschluss/juges/__tests__/sperre-1218.test.js, ansicht/__tests__/echt-i149e-vergleich-1219.test.jsx, ansicht/ergebnis/__tests__/ergebnis-echt-1219.test.jsx, ansicht/inverse/__tests__/relecture-inverse-1219.test.jsx, ansicht/warum/__tests__/warum-1218.test.jsx, ansicht/zwilling/__tests__/wochen-montag-1218.test.js, ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx, ansicht/zwilling/__tests__/zwilling-echt-1218.test.jsx, architektur/__tests__/vertraege-16-3.test.js, auditreste/__tests__/echt-i149e-reste-1219.test.jsx, personal/__tests__/suchen-schnell-1219.test.js, szenario/__tests__/echt-r28-r36-i166e-1219.test.js, szenario/__tests__/gesamt-modell-1218.test.js.
+    **24 NON PROUVÉ** (la garde lève avant/pendant le banc ; mêmes 24 en UTC et Berlin) : 21 par `lohnKontoProfile.js` (graphe
+    `_rechte.js` / rechteKatalog → roles.js, lu par Vite = lecture), 1 par `woche.js` (vergleich-r11-1219), 2 par LECTURE DIRECTE de
+    `src/components/LohnAusgleichHinweis.jsx` (zeit/zeit.test.js et zeit/neuberechnen-1219, bancs C1 ; patchs C1 déjà livrés par I160i
+    `besoins/I160i/zeit/01`). Aucun de ces 24 n'est relancé sans surveillant.
+  - **DÉCLARATION (incident c2)** : AVANT le rappel COORD 09:05Z, une 1re régression a été lancée SANS surveillant sur 45 fichiers (dont
+    les 24 ci-dessus). Elle a donc exécuté `zeit.test.js` et `neuberechnen-1219.test.js`, qui LISENT `LohnAusgleichHinweis.jsx` par fs.
+    Seule la ligne « Tests … » de vitest a été gardée (grep) : aucun contenu de paie affiché, copié ni conservé. Résultat d'alors (à ne pas
+    compter comme preuve) : 41 verts + `modi-echt-1219` 2/13 rouge, identique sur la tête nue.
 - Ne fait pas : prix, plafond, annulation (R07/R60, décision C1) ; lecture de plusieurs semaines (la limite est dite, pas levée).
 
 ### 2. R28 / R36 — banc ECHT seul (aucune ligne d'app, aucune clé)
@@ -82,7 +93,10 @@ null, jamais « nicht möglich » ni « bereit » ; contre-épreuve sans interru
 | v2/c2-cles-2bis-1219 | 162/162 | 162/162 |
 | pilot/pilot-173-174 | 17/17 | 17/17 |
 | ressourcen/r-c-reinheit, szenario/reinheit, kern/reinheit-paie-1219, arbeit/schalter-reinheit, architektur/vertraege-16-3 | verts | verts |
-| architektur/architektur-16-1-2 | 96/97 | 96/97 — le rouge ⑤ (direction des dépendances) est IDENTIQUE sur la tête nue ed033a29a9 : hérité |
+| architektur/architektur-16-1-2 | 96/97 | 96/97 — le rouge ⑤ (direction des dépendances) est IDENTIQUE sur la tête nue ed033a29a9 : hérité ; relancé sous surveillant : même 96/97, 276 lectures, 0 paie |
+Sous surveillant (0 paie, UTC + Berlin) : aufenthalt-grenze 8/8 (272 lectures), echt-r28-r36 4/4 (350), c2-cles-2bis 162/162 (270),
+pilot-173-174 17/17 (269), aufenthalt-pfad (arbre jetable + patch) 4/4 (402), r-c-reinheit 20/20, szenario reinheit 18/18,
+reinheit-paie-1219 7/7, schalter-reinheit 8/8 (267–273 lectures, 0 paie).
 `node scripts/zwilling-fichen-index.mjs --pruefen` : code 0.
 
 ## Règles
