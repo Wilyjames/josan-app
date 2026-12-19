@@ -166,3 +166,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T13:01Z	c3/montages-c2-durci-1219	da62442921	A7	C3	CONTROLE-OK	-	-	base adef2cda20 (1 commits)
 2026-12-19T12:49Z	c3/oublis-outil-1219	a3207f19bd	A5	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (5 commits)
 2026-12-19T12:57Z	reprise/c2-seul-a61-reste-1219	c7499e04a5	I157f	C2	CONTROLE-OK	-	-	base adef2cda20 (13 commits)
+2026-12-19T13:02Z	c3/szenarien-echt-1219	1e65ffdb75	A1	C3	CONTROLE-OK	-	concept:v2_szenarien_echt_1219	base 95f36ee9b1 (7 commits)
+2026-12-19T13:02Z	c3/r5-domaenen-1219	505eca3ef8	A8	C3	CONTROLE-OK	-	concept:v2_domaenen_alle_1219	base e47cec2c41 (10 commits)
