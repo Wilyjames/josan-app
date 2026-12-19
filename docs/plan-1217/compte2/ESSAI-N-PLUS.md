@@ -472,3 +472,12 @@ rouges-pose-n `85864e4dd9`, stil-cle `3c916207e1`, sens-essai-n `16a26fc6fb`, co
 | BueroEcht.jsx, V2Zwilling.jsx | reprise essais 1 et 2 (`610cef91f5`) |
 | fichenIndex | script |
 (⑤ 168-appelant : déjà dans la pose n.)
+
+### ⑦₃ `c2-zugang-c1-1219` @ `c6ed9a0a3b` — 7 conflits
+| fichier | résolution |
+|---|---|
+| V2Dossier.jsx, zugang-c1-planspiel-1219-chromium.test.js | reprise essai 2 (`a671304855`) |
+| lage/V2LageVoll.jsx | n (imports `ArbeitsstandMarke`, `glossarDazu` A30, `v2SichtbarFuerIch`) + `import { lageKetteStil, ZugangC1Stil }` ; `<V2Stil /><ZugangC1Stil /><style>{v2ZugangAn() ? … : V2L_CSS}</style>` ; `style={v2ZugangAn() ? undefined : lageKetteStil()}` (comme essai 2) |
+| `_c2-maquette-gemeinsam.js` | n (la règle « h » réécrite SANS lookbehind par le compte 1, contrôle de date) |
+| `zugangc1/__tests__/zugang-c1-1219-chromium.test.js` | 3 voies sur `0e97524152` : 2 conflits → n (RACCORD : style CALCULÉ de la liste, assembleur adapté) |
+| fichenIndex, schalterManifest, REGISTRE | scripts |

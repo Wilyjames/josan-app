@@ -1,0 +1,38 @@
+{
+  "pose-1218-m@e1543740a3": {
+    "lageVoll": {
+      "sha256": "ea84e117c6f0a5affe5c6bf6a27aeaa2249540c199950be1db0cd21653abc2ef",
+      "laenge": 24749
+    },
+    "lage": {
+      "sha256": "5ca3e8ed35c825f793b2d365be8678ef3424be1919d8777ec1d870e3efd2e45a",
+      "laenge": 19318
+    },
+    "dossier": {
+      "sha256": "97f630cfd01933666f75850cb3b7eff491ddb69de8a0cfdb1904734d78dddade",
+      "laenge": 31901
+    },
+    "krise": {
+      "sha256": "86f3c272ce095881cdeccaaf680eafa952a712220e7cc9ad66291a55d561c840",
+      "laenge": 35654
+    }
+  },
+  "pose-1218-n@d740a110be": {
+    "lageVoll": {
+      "sha256": "943fb28c4be4c55db9b7d49e1cb816c0473044ee48da601bf128d4d358c2c6e7",
+      "laenge": 25020
+    },
+    "lage": {
+      "sha256": "03bbb9631799519b468d465bc9717e67add95f1ec7e0bfc8d99f3bcc48d4e831",
+      "laenge": 19575
+    },
+    "dossier": {
+      "sha256": "681042ce5876e4772a49038d427478e5c02061a7ca8357c3352fe541b12cebf3",
+      "laenge": 32158
+    },
+    "krise": {
+      "sha256": "09df62a4e1622006017faa2f40c773879994bfc1da976a87f4340b55b55e9d8a",
+      "laenge": 36168
+    }
+  }
+}
