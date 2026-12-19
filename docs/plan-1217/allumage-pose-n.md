@@ -79,6 +79,7 @@ change au serveur. L'effet se constate à l'écran.
 | 14.14 | `fix:v2_dossier_zwei_tabs_1218` | **client + serveur** (migration `20261218590000`) | `concept:v2_dossier_1218` ; migration posée |
 | 14.15 | `zwilling:chat_ereignis_1219` | **client + serveur** (migration `20261219503600`) | migration posée ; clé ajoutée à ETAT-CIBLE.json (manque dans la pose n ; confié au compte 2) |
 | 14.16 | `perf:lauf_worker_1218` | client | **en tout dernier** (après 13.5–13.10), après les logs edge ; fiche sans Empfehlung, décision COORD 01:07 |
+| 14.17 | `fix:v2_sprache_1219` | client | 0a0caa03ae dans la pose (n° 74) ; à allumer **avant** 14.16 (qui reste la dernière) |
 
 Pourquoi cet ordre :
 - **1 à 3** complètent la Lage, qui doit déjà être allumée (pose l reste, B.2/B.3). Ce sont des affichages en lecture seule.
@@ -1123,8 +1124,8 @@ attendent, avec leur raison, au § E (fin du tableau). Aucune ne touche la paie 
 
 **Ordre** : 14.1 à 14.11a (client seulement ; chaque écran après ses moteurs : 14.1 → 14.2, 14.4 et 14.5 → 14.6 ; 14.11a
 seulement quand 2dec4196a6 est dans la pose), puis 14.12 à 14.15 (client + serveur : la migration d'abord, par COORD ; 14.15
-après la correction d'ETAT-CIBLE, confiée au compte 2). Ensuite 13.5 à 13.10, et **14.16 en tout dernier** (décision COORD
-01:07). Les moteurs sans effet visible (14.3, 14.8, 14.9, 14.10, 14.11a) se vérifient par leur banc seulement.
+après la correction d'ETAT-CIBLE, confiée au compte 2). Ensuite 13.5 à 13.10 et 14.17, et **14.16 en tout dernier** (décision
+COORD 01:07). Les moteurs sans effet visible (14.3, 14.8, 14.9, 14.10, 14.11a) se vérifient par leur banc seulement.
 
 ### 14.1 `concept:v2_zeit_genau_1219` (client seulement ; moteur)
 
@@ -1598,6 +1599,32 @@ Banc : `src/modules/v2/anschluss/__tests__/perf-lauf-worker-1218.test.js` ; navi
 
 ```sql
 update public.app_config set value = value - 'perf:lauf_worker_1218' where key = 'read_from';
+```
+
+### 14.17 `fix:v2_sprache_1219` (client seulement ; avant 14.16, qui reste la toute dernière)
+
+**Prérequis** : `reprise/c-sprache-n-1218` 0a0caa03ae **dans la pose** (POSE-N n° 74) ; aucune autre clé. Fiche `docs/schalter/fix-v2-sprache-1219.md` (« Empfehlung: an »).
+
+**Ce qui change** : les textes des moteurs ausfuehrung et autonomie (« an » en prod) en allemand correct (AUDIT-14-15 E-L1 à E-L4) : « Keine Schnittstelle des Moduls angeschlossen. », « Kein bestehender Autopilot-Schritt … », « … den bestehenden Schritt aus. », point 1 « Schritt und eigene Schutzregel ». Seul le texte change (modus, protocole, niveaux identiques). Clé lue dans `lage.karte`, aucune migration.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_sprache_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_sprache_1219 absente ; après : « an »
+```
+
+**À constater** : là où l'exécution d'un dossier ou la prüfung d'un Autopilot-Schritt est montrée : « Schritt » au lieu de « Geste », « Schnittstelle » au lieu de « Tür ».
+
+Banc : `src/modules/v2/ausfuehrung/__tests__/sprache-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:v2_sprache_1219' where key = 'read_from';
 ```
 
 ---
