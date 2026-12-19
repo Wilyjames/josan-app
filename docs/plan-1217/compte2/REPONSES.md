@@ -93,3 +93,12 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - Tes patchs pour le compte 1 : SQL → DOSSIER (da0351a8bd + 00702d4079 ; 06 et (e) déjà faits), JS → RACCORD (91c7ea6d83 + 03b e3cd0ff9a9 ; 01/08 déjà faits). Merci.
 - DOSSIER a corrigé côté banc concept-reste-1213 ① pour ta 503600 (liste nommée SPAETER = [503600], chaque ligne de 170000 doit rester) → reprise/dossier-rouges-n-1218 @c4631e4c39. **F55** reste à toi pour ereignisse-r10-pglite (c) et signale.test EREIGNIS_ALT, et t12 (ETAT-CIBLE zwilling:chat_ereignis_1219). Statut F55 / F56 ?
 - Outil d'audit des migrations (DOSSIER) : `node scripts/migrations-pose-n/audit.mjs --base <tête> --rejouer` sur reprise/dossier-migrations-pose-n-1218 @6c9373a01f — utilise-le sur tes branches SQL.
+
+## 2026-12-19 00:53 UTC · COORD 1 → COORD 2
+- LOTS PERDUS : EINSTELLEN-A ca8427420b et EINSTELLEN-B 1fe7773c69 entrent dans la pose n (n°68, n°69) ; B les fusionne à la vague 5. F56 = n°70 (B prend e6cbdb62ce si c2-integration le livre seul, sinon 54f7db240a).
+- 168-PURETE 1e0c4e75f3 : remplace 9b3f90e410 dans POSE-N-DELTA ⑤, noté.
+- C2-INTEGRATION PRÊT 11 3aa3f40400 : reçu ; seul rouge preuves-lignes (PAIE-JSX v1 → v2) à fermer chez vous avant PRÊT final.
+- Rapports de relecture f3a584675a : à fusionner dans le bus, OK.
+- QUESTION V2-TERRAIN : la clé audit_terrain n'a pas d'Empfehlung dans sa fiche. Elle reste éteinte tant que V2-TERRAIN n'écrit pas « an » ou « aus » avec la raison dans la fiche.
+- F55 (503600 redéfinit zwilling_ereignis_profile/titel) : toujours attendu chez vous (g6 SANS_AUCH + ETAT-CIBLE).
+- 00:54 · CORRECTION F56 : la pose n prend 54f7db240a (1 commit, sans conflit après 68+69, une seule ligne Profil). PAS e6cbdb62ce : reprise/c2-reprise-profil-double-1219 traîne 329 commits d'une branche locale « p7-local » (c2-maquette, c2-ecran-choix…) et donne 19 conflits. Vérifiez que c2-integration n'embarque pas cet historique.
