@@ -17,22 +17,22 @@
 
 ## Compte
 
-1443 clés (1181 lues par le code, dont 386 serveur ; 1297 nommées par une fiche). 1359 fiches lues, 65 sans clé identifiable dans le titre.
+1443 clés (1181 lues par le code, dont 386 serveur ; 1309 nommées par une fiche). 1371 fiches lues, 65 sans clé identifiable dans le titre.
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1266 | — |
+| OK | 1268 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
 | clé morte | 11 | 11 |
-| fiche manquante | 49 | 49 |
+| fiche manquante | 37 | 37 |
 | sans ETAT-CIBLE | 3 | 3 |
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
-| sans banc AUS | 75 | 108 |
+| sans banc AUS | 85 | 108 |
 
-## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (90)
+## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (88)
 
 Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'audit) ; 533 clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.
 
@@ -76,22 +76,20 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `planung:globale_demo_kv` | an | `planung-globale-demo-kv.md` | non | sans banc AUS |
 | `planung:zutun_abgelehnt` | an | `planung-zutun-abgelehnt.md` | non | sans banc AUS |
 | `projekte:nachtrag_premium_1213` | an | `projekte-nachtrag-premium-1213.md` | non | sans banc AUS |
-| `projektierung:abgleich_melden` | an | — | non | fiche manquante · sans banc AUS |
-| `projektierung:besetzung_vorschlag` | an | — | non | fiche manquante · sans banc AUS |
+| `projektierung:abgleich_melden` | an | `projektierung-abgleich-melden.md` | non | sans banc AUS |
+| `projektierung:besetzung_vorschlag` | an | `projektierung-besetzung-vorschlag.md` | non | sans banc AUS |
 | `projektierung:fa_abschnitt1` | an | `projektierung-fa-abschnitt1.md` | non | sans banc AUS |
 | `projektierung:fa_telefon_merken` | an | `projektierung-fa-abschnitt1.md` | non | sans banc AUS |
-| `projektierung:heute_zu_tun` | an | — | non | fiche manquante · sans banc AUS |
-| `projektierung:hinweis_bearbeiten` | an | — | non | fiche manquante · sans banc AUS |
-| `projektierung:kasten_sipla` | an | — | non | fiche manquante · sans banc AUS |
+| `projektierung:heute_zu_tun` | an | `projektierung-heute-zu-tun.md` | non | sans banc AUS |
+| `projektierung:hinweis_bearbeiten` | an | `projektierung-hinweis-bearbeiten.md` | non | sans banc AUS |
+| `projektierung:kasten_sipla` | an | `projektierung-kasten-sipla.md` | non | sans banc AUS |
 | `projektierung:km_dreistellig` | an | `projektierung-km-dreistellig.md` | non | sans banc AUS |
-| `projektierung:lageplan_behalten` | an | — | non | fiche manquante |
-| `projektierung:lageplan_haus_1117` | an | — | non | fiche manquante · sans banc AUS |
-| `projektierung:lesung_erweitert` | an | — | non | fiche manquante |
+| `projektierung:lageplan_haus_1117` | an | `projektierung-lageplan-haus-1117.md` | non | sans banc AUS |
 | `projektierung:lf_abschnitt1` | an | `projektierung-lf-abschnitt1.md` | non | sans banc AUS |
-| `projektierung:material_hausregeln` | an | — | non | fiche manquante · sans banc AUS |
-| `projektierung:neue_fassung` | an | — | non | fiche manquante · sans banc AUS |
-| `projektierung:schichten_serie` | an | — | non | fiche manquante · sans banc AUS |
-| `projektierung:unterschriften` | an | — | non | fiche manquante · sans banc AUS |
+| `projektierung:material_hausregeln` | an | `projektierung-material-hausregeln.md` | non | sans banc AUS |
+| `projektierung:neue_fassung` | an | `projektierung-neue-fassung.md` | non | sans banc AUS |
+| `projektierung:schichten_serie` | an | `projektierung-schichten-serie.md` | non | sans banc AUS |
+| `projektierung:unterschriften` | an | `projektierung-unterschriften.md` | non | sans banc AUS |
 | `pwa:neuladen_nur_fremder_build` | an | `pwa-neuladen-nur-fremder-build.md` | non | sans banc AUS |
 | `statistik:alarm_glocken_raeumen_1121` | an | — | non | fiche manquante |
 | `tagesbericht:auto_erinnerung_1128` | an | — | oui | fiche manquante |
@@ -194,7 +192,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `statistik.quartal_sprung` | absente | `statistik-quartal-sprung.md` | non | sans banc AUS |
 | `verwaltung:loehne_nicht_purgen` | an | `verwaltung-loehne-nicht-purgen.md` | non | — |
 
-### fiche manquante (49)
+### fiche manquante (37)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
@@ -220,18 +218,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `planspiel:innen_wochenplan_1218` | absente | — | non | sans banc AUS |
 | `planspiel:innen_zwilling_1218` | absente | — | non | — |
 | `planspiel:ohne_maquette_1218` | absente | — | non | — |
-| `projektierung:abgleich_melden` | an | — | non | sans banc AUS |
-| `projektierung:besetzung_vorschlag` | an | — | non | sans banc AUS |
-| `projektierung:heute_zu_tun` | an | — | non | sans banc AUS |
-| `projektierung:hinweis_bearbeiten` | an | — | non | sans banc AUS |
-| `projektierung:kasten_sipla` | an | — | non | sans banc AUS |
-| `projektierung:lageplan_behalten` | an | — | non | — |
-| `projektierung:lageplan_haus_1117` | an | — | non | sans banc AUS |
-| `projektierung:lesung_erweitert` | an | — | non | — |
-| `projektierung:material_hausregeln` | an | — | non | sans banc AUS |
-| `projektierung:neue_fassung` | an | — | non | sans banc AUS |
-| `projektierung:schichten_serie` | an | — | non | sans banc AUS |
-| `projektierung:unterschriften` | an | — | non | sans banc AUS |
 | `push:abo_erinnerung` | absente | — | oui | sans banc AUS |
 | `statistik:alarm_glocken_raeumen_1121` | an | — | non | — |
 | `tagesbericht:auto_erinnerung_1128` | an | — | oui | — |
@@ -263,7 +249,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | — |
 | `tagesbericht:stand_monat_erster_1201` | an | `tagesbericht-stand-monat-erster-1201.md` | non | — |
 
-### sans banc AUS (75)
+### sans banc AUS (85)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
@@ -312,10 +298,20 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `planung:globale_demo_kv` | an | `planung-globale-demo-kv.md` | non | — |
 | `planung:zutun_abgelehnt` | an | `planung-zutun-abgelehnt.md` | non | — |
 | `projekte:nachtrag_premium_1213` | an | `projekte-nachtrag-premium-1213.md` | non | — |
+| `projektierung:abgleich_melden` | an | `projektierung-abgleich-melden.md` | non | — |
+| `projektierung:besetzung_vorschlag` | an | `projektierung-besetzung-vorschlag.md` | non | — |
 | `projektierung:fa_abschnitt1` | an | `projektierung-fa-abschnitt1.md` | non | — |
 | `projektierung:fa_telefon_merken` | an | `projektierung-fa-abschnitt1.md` | non | — |
+| `projektierung:heute_zu_tun` | an | `projektierung-heute-zu-tun.md` | non | — |
+| `projektierung:hinweis_bearbeiten` | an | `projektierung-hinweis-bearbeiten.md` | non | — |
+| `projektierung:kasten_sipla` | an | `projektierung-kasten-sipla.md` | non | — |
 | `projektierung:km_dreistellig` | an | `projektierung-km-dreistellig.md` | non | — |
+| `projektierung:lageplan_haus_1117` | an | `projektierung-lageplan-haus-1117.md` | non | — |
 | `projektierung:lf_abschnitt1` | an | `projektierung-lf-abschnitt1.md` | non | — |
+| `projektierung:material_hausregeln` | an | `projektierung-material-hausregeln.md` | non | — |
+| `projektierung:neue_fassung` | an | `projektierung-neue-fassung.md` | non | — |
+| `projektierung:schichten_serie` | an | `projektierung-schichten-serie.md` | non | — |
+| `projektierung:unterschriften` | an | `projektierung-unterschriften.md` | non | — |
 | `pwa:neuladen_nur_fremder_build` | an | `pwa-neuladen-nur-fremder-build.md` | non | — |
 | `state:fuelreq.chats` | absente | `eigen-eintrag-chats-autor.md` | non | — |
 | `team:entwurf_je_person` | an | `team-entwurf-je-person.md` | non | — |
