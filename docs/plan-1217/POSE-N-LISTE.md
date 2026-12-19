@@ -127,3 +127,6 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 114 | c2-audit12-gf (Arbeitsunfall/gesundheit → GF toujours, tout de suite ; terrain_alarm/nicht_verfuegbar avec chefin) | 9430a45e28 | compte 2 | base e19e77461b ; clé concept:v2_audit_12_1219 allumable après fusion ; alarm_vorrang a463b2d3c3 = DOUBLON, NE PAS fusionner |
 | 115 | quellen-rollen-a35ter (wache 13/13 : rueckRecht classé tor via zwilling_buero_profile, audit12 LEITUNG_OBEN/MANUELL reclassés après GF) | 4eba6d959b | QUELLEN | APRÈS #114 9430a45e28 ; contient rollen-rueck 12efe52691 ; d83bebe6a0 (a35bis) REMPLACÉE, ne pas poser |
 | 116 | dossier-lot6-bestaetigung (PUR_NAMENTLICH + hooks.js → quellen/bestaetigungVersion.js, contrôles étroits) | 663f9fb9b4 | DOSSIER | base 453bb89053 ; banc seul |
+| 117 | raccord-heute-zuerst-paie (HeuteZuerst lit les profils par lib/akteurKarte, plus de fixProfileSicht1216) | fab3d265e3 | RACCORD | base f07082ce10 ; DÉBLOQUE #104 |
+| 118 | raccord-rouges-base-n2 (zeit V2_HOSTS + app-kopplung base R7) | 17037b8945 | RACCORD | base e19e77461b ; bancs seuls |
+| 119 | c-fermeture-2 (A49 4 groupes, A50, A46 Preis nicht gelesen, A48 préférences nicht gelesen) | 4c66524113 | C | base 712e099b4b ; clé fix:v2_fermeture_1219 |
