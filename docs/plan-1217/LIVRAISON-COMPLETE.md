@@ -863,3 +863,14 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 - P-61 c2-seul-sicht-1218 6a4fac93ea : RENVOYÉE — clé AUS exigée (change ce qu'un lecteur voit).
 - Nouveaux numéros COORD : #293 (MZ 09c132ff2f), #294 (SELBST d45be45cf1).
 
+### A-oublis-0615 · SANS-VERDICT de `PROD=4827b151a4 oublis.sh` (19.12 ~06:15Z) — V2-RACCORD, essai ca52029794
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/recette-echt-bancs2-1219 | 4f17863d3c | LIVRER → P-62 |
+| reprise/dossier-m590-corps-1219 | 7daccad7d1 | LIVRER → P-63 |
+| reprise/p-planspiel-ouverture-1219 | 6604788142 | LIVRER → P-64 |
+| reprise/recette-echt-bancs-1219 | 55c3f014de | LIVRER → P-65 |
+| reprise/selbst-m11-vertretung-rls-1219 | 49eda7b1b4 | LIVRER → P-66 |
+| reprise/planspiel-keine-fakezahlen-1219 | 831948eac6 | LIVRER (candidat HOTFIX Planspiel) → P-67 |
+

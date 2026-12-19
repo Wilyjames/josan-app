@@ -431,6 +431,12 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-58 | c2 referenzen20-cause 9cc2db3e06 | — | LIVRER avec P-52 | ; COORD : LIVRER avec P-52 |
 | P-59 | QUELLEN factice-g1 51ed7787b2 | reprise/quellen-factice-g1-1219 | POSE N (après hotfix7 dans l'essai) | banc seul, pas de hotfix8 ; COORD : POSE N après hotfix7 (banc seul, pas de hotfix8) |
 | P-61 | c2 sicht-1218 reel.js 6a4fac93ea | — | RENVOYÉ | change la vue d'un lecteur sans clé → clé AUS exigée ; **RENVOYÉE** (COORD) : clé AUS exigée |
+| P-62 | recette-echt-bancs2-1219 (PROPOSÉ par V2-RACCORD, oublis ~06:15Z PROD 4827b151a4, essai ca52029794) | 4f17863d3c | RECETTE | KOPIE-BANK : bancs qui affirment la copie figent concept:v2_echte_daten_1217 AUS + registre ; conflit REGISTRE-LIVRAISON.md seul (généré → régénérer) |
+| P-63 | dossier-m590-corps-1219 (PROPOSÉ par V2-RACCORD) | 7daccad7d1 | DOSSIER | inverse de 20261219640000_v2_kein_40001 : rend les deux RPC avec leur corps exact (audit.mjs ✗ corps) ; rollback seul ; fusion propre |
+| P-64 | p-planspiel-ouverture-1219 (PROPOSÉ par V2-RACCORD) | 6604788142 | P | perf:planspiel_ouverture_1219 AUS (ville SVG avant l'image, codeVorladen1219.js) ; conflits : générés seuls ; planspiel.gen.js à régénérer par app-bauen.mjs |
+| P-65 | recette-echt-bancs-1219 (PROPOSÉ par V2-RACCORD) | 55c3f014de | RECETTE | banc rallumage R0–R2 (AN + lecteur réel, aucun €) sur hotfix7 ; banc seul ; fusion propre |
+| P-66 | selbst-m11-vertretung-rls-1219 (PROPOSÉ par V2-RACCORD) | 49eda7b1b4 | SELBST | banc PGlite droits serveur d'une Vertretung (M11, R30/E-5) ; banc seul ; fusion propre |
+| P-67 | planspiel-keine-fakezahlen-1219 (PROPOSÉ par V2-RACCORD) | 831948eac6 | PLANSPIEL | candidat HOTFIX Planspiel fix:planspiel_keine_fakezahlen_1219 AUS (base prod 0cfa530676) ; dans l'essai : conflits planspiel.jsx, leser.js + générés → rebase ; à rebaser aussi sur 4827b151a4 avec P-60 |
 | 295 | TERRAIN punkt (libellen/modell.js:70 Einzahl, sous concept:v2_libellen_1218) | reprise/terrain-punkt-1219 | 62b848f27e | base 9cceb27ef3 ; punkt-einzahl 8/8 ; AUS = octet |
 | 296 | DOSSIER lage-aus (liste-karte-1219 : 2 écarts C1 nommés avec sha) | reprise/dossier-lage-aus-1219 | 3860bdfab2 | banc seul ; écarts 0f091c6ddc (C LANGUE) et a131179421 (NULL-STATT-0) ; contre-épreuve rouge |
 | 297 | SELBST M11 banc RLS Vertretung (PGlite) | reprise/selbst-m11-vertretung-rls-1219 | e948cc9f4a | 7/7 UTC+Berlin |
