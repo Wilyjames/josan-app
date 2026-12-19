@@ -1,0 +1,53 @@
+// ============================================================
+//  K-NATIF-GARDE — CONTRE-ÉPREUVES (mutants) de la garde native et de son outil, écrites dans la branche (R2, K-REVUE-3).
+//  À lancer SEULEMENT dans un worktree JETABLE, jamais dans le dépôt de travail :
+//    git worktree add --detach <W> HEAD && ln -s "$PWD/node_modules" <W>/node_modules
+//    node scripts/natif-mutanten-1219.mjs <W>/scripts/bank-wache.mjs <A|B|C|D|R>      (ou <W>/scripts/natif-ausschluss-1219.mjs T)
+//    (cd <W> && BANK_AUSSCHLUSS='…' PAIE_GARDE_JOURNAL=<j> TZ=<UTC|Europe/Berlin> [NATIF_PAKETE=<esbuild+rollup>] \
+//       node --import ./scripts/bank-wache.mjs node_modules/.bin/vitest run src/__tests__/natif-garde-1219.test.js --maxWorkers=1)
+//    git worktree remove --force <W> && git worktree prune
+//  Chaque bloc doit être trouvé EXACTEMENT 1 fois, sinon : « NON PROUVÉ », rc 2, rien n'est écrit. Attendu : banc ROUGE.
+//    A : sans le détournement du hook resolve (aucune enveloppe)        → natif-garde rouge (la paie passe)
+//    B : sans les greffons (rolldown, esbuild, vite)                     → rouge (l'entrée « paie » passe)
+//    C : sans « nach » (lecture par Node)                                → rouge (journal natif-lecture vide)
+//    D : sans « vor » chez esbuild seulement                             → rouge (R2 : le greffon de l'appelant sert la paie)
+//    R : sans les refus R1 (CLI, binding, experimental, fils natifs)     → rouge (R1)
+//    T : outil sans le test du NOM avant lecture                         → natif-ausschluss rouge
+// ============================================================
+import fs from "node:fs";
+
+const BLOECKE = {
+  A: [['      if (w) return { url: `${NATIF_PRAEFIX}${w}?ziel=${encodeURIComponent(u)}`, format: "module", shortCircuit: true };\n', ""]],
+  B: [
+    ["const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });", "const rollMit = (o) => o;"],
+    ["const esbMit = (o) => ({ ...(o || {}), plugins: [esbVor(), ...((o && o.plugins) || []), esbNach(o && o.loader)] });", "const esbMit = (o) => o;"],
+    ['    else if (w === "vite") api[n] = (c, ...r) => f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);', '    else if (w === "vite") api[n] = f;'],
+  ],
+  C: [
+    ["  if (i < 0) l.push(rollNach()); else l.splice(i, 0, rollNach());\n", ""],
+    ["...((o && o.plugins) || []), esbNach(o && o.loader)]", "...((o && o.plugins) || [])]"],
+  ],
+  D: [["const esbMit = (o) => ({ ...(o || {}), plugins: [esbVor(), ", "const esbMit = (o) => ({ ...(o || {}), plugins: ["]],
+  R: [
+    ["      if (u && !vonHuelle) natifModulPruefen(u, ctx.parentURL);   // R1\n", ""],
+    ["natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null]); ", ""],
+    ["natifKindPruefen([r[0]]); ", ""],
+    ['    if (w === "rolldown-experimental") { api[n] = function () { throw new NatifRefus(`rolldown/experimental.${n}`, "natif-experimental", "scan / dev non enveloppés"); }; continue; }\n', ""],
+  ],
+  T: [
+    ["  if (PAIE_NAME(basis)) return { paie: basis };\n", "  "],
+    ["const k = basis + e; if (PAIE_NAME(k)) return { paie: basis }; if", "const k = basis + e; if"],
+  ],
+};
+
+const [ziel, art] = process.argv.slice(2);
+if (!ziel || !Object.hasOwn(BLOECKE, art || "")) { process.stderr.write(`usage : node scripts/natif-mutanten-1219.mjs <fichier> <${Object.keys(BLOECKE).join("|")}>\n`); process.exit(2); }
+if (!/\/(?:bank-wache|natif-ausschluss-1219)\.mjs$/.test(ziel) || ziel.startsWith(process.cwd() + "/scripts/")) { process.stderr.write("refus : seulement une copie dans un worktree jetable\n"); process.exit(2); }
+let s = fs.readFileSync(ziel, "utf8");
+for (const [alt, neu] of BLOECKE[art]) {
+  const n = s.split(alt).length - 1;
+  if (n !== 1) { process.stdout.write(`NON PROUVÉ : bloc trouvé ${n} fois (mutant ${art})\n`); process.exit(2); }
+  s = s.replace(alt, () => neu);
+}
+fs.writeFileSync(ziel, s);
+process.stdout.write(`mutant ${art} : ${BLOECKE[art].length} bloc(s), chacun trouvé 1 fois\n`);

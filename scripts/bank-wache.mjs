@@ -147,10 +147,54 @@ if (typeof fs.promises.glob === "function") fs.promises.glob = ((o) => function 
 
 // ---------- GARDE NATIVE (K-NATIF-GARDE) : esbuild, rolldown, rollup, vite build ----------
 export class NatifRefus extends Error {
-  constructor(was) { super(`garde native : ${was} refusé (aucun greffon possible en synchrone)`); this.code = "NATIF"; refusJournal("natif-sync", was, this); }
+  constructor(was, art = "natif-sync", grund = "aucun greffon possible en synchrone") { super(`garde native : ${was} refusé (${grund})`); this.code = "NATIF"; refusJournal(art, was, this); }
+}
+// ---------- R1 (K-REVUE-3) : formes natives que l'enveloppe ne peut pas garder → REFUS ----------
+//  · module : CLI rolldown (bin/cli.mjs, dist/cli.mjs) et CLI rollup (dist/bin/rollup) ; @rolldown/binding-* et @esbuild/* chargés hors
+//    de leur propre paquet ; rolldown/experimental : scan et dev REFUSÉS (le reste — greffons natifs de vite, minify… — passe) ;
+//  · processus fils : un fichier ou une commande qui nomme le binaire esbuild (esbuild/bin/esbuild, @esbuild/…/bin/esbuild,
+//    .bin/esbuild, npx esbuild) ou le CLI rolldown / rollup. Seule exception : esbuild/lib (le service d'esbuild lancé par son API,
+//    gardée par l'enveloppe), reconnue par l'appelant immédiat dans la pile.
+const reEscW = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const CLI_MODUL = /\/node_modules\/(?:rolldown\/(?:bin\/cli\.mjs|dist\/cli\.mjs)|rollup\/dist\/bin\/rollup)$/;
+const BINDING = /\/node_modules\/(@rolldown\/binding-[^/]+|@esbuild\/[^/]+)\//;
+const BINDING_EIGEN = { "@rolldown": /\/node_modules\/rolldown\//, "@esbuild": /\/node_modules\/esbuild\// };
+function natifModulPruefen(u, parentURL) {
+  let p; try { p = fileURLToPath(u).split("\\").join("/"); } catch { return; }
+  if (CLI_MODUL.test(p)) throw new NatifRefus(p.slice(p.lastIndexOf("/node_modules/") + 14), "natif-cli", "CLI natif non enveloppé");
+  const b = BINDING.exec(p);
+  if (b) {
+    const von = String(parentURL || ""); const eigen = BINDING_EIGEN[b[1].split("/")[0]];
+    if (!(eigen && eigen.test(von)) && !BINDING.test(von)) throw new NatifRefus(b[1], "natif-binding", "binding natif chargé hors de son paquet");
+  }
+}
+const NATIF_KOMMANDO = [
+  [/(?:^|[\s/"'=])(?:esbuild\/bin\/esbuild|@esbuild\/[^\s"']+\/bin\/esbuild|\.bin\/esbuild)(?=$|[\s"';&|])|(?:^|[\s"';&|])npx\s+(?:-\S+\s+)*esbuild(?=$|[\s"'@;&|])|^esbuild$/, "binaire esbuild"],
+  [/(?:rolldown\/bin\/cli\.mjs|rolldown\/dist\/cli\.mjs|\.bin\/rolldown)(?=$|[\s"';&|])|(?:^|[\s"';&|])npx\s+(?:-\S+\s+)*rolldown(?=$|[\s"'@;&|])|^rolldown$/, "CLI rolldown"],
+  [/(?:rollup\/dist\/bin\/rollup|\.bin\/rollup)(?=$|[\s"';&|])|(?:^|[\s"';&|])npx\s+(?:-\S+\s+)*rollup(?=$|[\s"'@;&|])|^rollup$/, "CLI rollup"],
+];
+const GARDE_RAHMEN = new RegExp(`^${reEscW(path.dirname(path.dirname(SELBST)))}/(?:scripts/paie-garde[^/]*\\.mjs|src/__tests__/setup-paie-wache\\.mjs)$`);
+/** Premier appelant hors de ce fichier et hors de node:internal (chemin), d'après la pile. */
+function aufrufer() {
+  for (const z of String(new Error().stack || "").split("\n").slice(1)) {
+    const m = /\(?((?:file:\/\/)?\/[^():]+):\d+:\d+\)?\s*$/.exec(z); if (!m) continue;
+    const f = m[1].replace(/^file:\/\//, "");
+    if (f === SELBST || GARDE_RAHMEN.test(f)) continue;   // couches de garde connues (elles enveloppent aussi child_process)
+    return f;
+  }
+  return "";
+}
+function natifKindPruefen(teile) {
+  const roh = teile.filter((x) => x != null).map((x) => (typeof x === "string" ? x : Array.isArray(x) ? x.join(" ") : "")).join(" ").trim();
+  const namen = teile.filter((x) => typeof x === "string").map((x) => path.basename(x));
+  for (const [re, was] of NATIF_KOMMANDO) {
+    if (!re.test(roh) && !namen.some((n) => re.test(n))) continue;
+    if (was === "binaire esbuild" && /\/node_modules\/esbuild\/lib\//.test(aufrufer())) return;   // le service d'esbuild, lancé par son API enveloppée
+    throw new NatifRefus(was, "natif-kind", "processus natif non enveloppé");
+  }
 }
 const NATIF_PRAEFIX = `${pathToFileURL(SELBST).href}.natif/`;   // URL des enveloppes générées (aucun fichier sur disque)
-const NATIF_NAMEN = { esbuild: ["build", "context", "buildSync"], rolldown: ["rolldown", "build", "watch"], rollup: ["rollup", "watch"], vite: ["build"] };
+const NATIF_NAMEN = { esbuild: ["build", "context", "buildSync"], rolldown: ["rolldown", "build", "watch"], rollup: ["rollup", "watch"], vite: ["build"], "rolldown-experimental": ["scan", "dev"] };
 const eintraege = new Map();
 const blaetter = (x, out) => { if (typeof x === "string") out.push(x); else if (x && typeof x === "object") for (const v of Object.values(x)) blaetter(v, out); return out; };
 /** Fichiers d'ENTRÉE d'un paquet (exports["."] — toutes conditions —, main, module). Illisible → arrêt (jamais d'enveloppe manquée en silence). */
@@ -170,6 +214,7 @@ function natifWerkzeug(url) {
   let p; try { p = fileURLToPath(url).split("\\").join("/"); } catch { return null; }
   const i = p.lastIndexOf("/node_modules/"); if (i < 0) return null;
   const name = p.slice(i + 14).split("/")[0];
+  if (name === "rolldown" && p.endsWith("/node_modules/rolldown/dist/experimental-index.mjs")) return "rolldown-experimental";
   if (!Object.hasOwn(NATIF_NAMEN, name)) return null;
   return paketEintraege(p.slice(0, i + 14 + name.length)).has(p) ? name : null;
 }
@@ -284,6 +329,7 @@ export function natifHuelle(w, echt) {
   for (const n of NATIF_NAMEN[w]) {
     const f = orig(n);
     if (w === "esbuild" && n === "buildSync") { api[n] = function buildSync() { throw new NatifRefus("esbuild.buildSync"); }; continue; }
+    if (w === "rolldown-experimental") { api[n] = function () { throw new NatifRefus(`rolldown/experimental.${n}`, "natif-experimental", "scan / dev non enveloppés"); }; continue; }
     if (!f) { api[n] = undefined; continue; }
     if (w === "esbuild") api[n] = (o, ...r) => f(esbMit(o), ...r);
     else if (w === "vite") api[n] = (c, ...r) => f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);
@@ -309,6 +355,7 @@ export function natifHuelle(w, echt) {
       const u = r && urlPfad(r.url);
       if (u && istPglitePfad(u)) throw new PgliteRefus(u, "pglite-resolution");
       if (u && istGesperrt(u)) throw new PaieGelesen(fileURLToPath(u));
+      if (u && !vonHuelle) natifModulPruefen(u, ctx.parentURL);   // R1
       const w = u && !vonHuelle ? natifWerkzeug(u) : null;   // K-NATIF-GARDE : l'entrée d'esbuild / rolldown / rollup / vite → son enveloppe
       if (w) return { url: `${NATIF_PRAEFIX}${w}?ziel=${encodeURIComponent(u)}`, format: "module", shortCircuit: true };
       return r;
@@ -360,14 +407,14 @@ const datei = (r) => {   // (file, args?, options?, cb?) → l'index des options
   return istOpt(r[1]) ? 1 : 2;
 };
 for (const n of ["spawn", "spawnSync", "execFile", "execFileSync", "fork"]) {
-  const orig = cp[n]; cp[n] = function (...r) { return orig.apply(this, optionen(r, datei(r))); };
+  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0], Array.isArray(r[1]) ? r[1] : null]); return orig.apply(this, optionen(r, datei(r))); };
 }
 for (const n of ["exec", "execSync"]) {
-  const orig = cp[n]; cp[n] = function (...r) { return orig.apply(this, optionen(r, 1)); };
+  const orig = cp[n]; cp[n] = function (...r) { natifKindPruefen([r[0]]); return orig.apply(this, optionen(r, 1)); };
 }
 if (typeof process.execve === "function") {
   const orig = process.execve;
-  process.execve = function (file, args, env) { if (env != null) return orig.call(this, file, args, envMit(env)); erbeSichern(); return orig.call(this, file, args, process.env); };
+  process.execve = function (file, args, env) { natifKindPruefen([file, Array.isArray(args) ? args : null]); if (env != null) return orig.call(this, file, args, envMit(env)); erbeSichern(); return orig.call(this, file, args, process.env); };
 }
 
 // ---------- (c) worker_threads ----------
