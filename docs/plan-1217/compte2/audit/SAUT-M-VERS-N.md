@@ -1,4 +1,4 @@
-# SAUT-M-VERS-N — le saut SQL réel prod m → pose n, prouvé dans PGlite (C2, lot I114, 19.12.2026)
+# SAUT-M-VERS-N — le saut SQL réel prod m → pose n, prouvé dans PGlite (C2, lots I114 et I118, 19.12.2026)
 
 Écrit par la fenêtre C2-ESSAI-M-SQL (reprise pour le lot I114 « C2-SAUT-M-VERS-N »), pour la COORDINATION 2.
 - **Prod** = pose m `cff1236f3d` (dernière migration `20261218540100`). **Cible** = `reprise/pose-1218-n-essai` @ `f07082ce10`.
@@ -16,6 +16,10 @@
   - 3 tables restent (« nie löschen »), avec leurs 3 lignes `tabellen_klassen` ;
   - la fonction-clé `zwilling_chat_ereignis_an()` reste (inerte, service_role seul).
   - Tout le reste revient à l'octet : fonctions, ACL, déclencheurs, policies, colonnes, contraintes, index, enums, et le **contenu** de toutes les autres tables.
+- **I118 (§5), avec de vraies lignes** :
+  - **RISQUE** sur l'inverse de 581000 : un ordre `rueckgaengig_laeuft` redevient `ausgefuehrt` sans trace. Patch `besoins/saut-m-n/01`, prouvée.
+  - 600000, seule réécriture à l'aller, tient ses cas limites (NULL, 29.03 et 25.10 à Berlin, umlauts) : aller → inverse → aller = n.
+  - L'ALTER de 581000 dure environ 19 ms pour 100k lignes, sous ACCESS EXCLUSIVE.
 - Défauts « propriétaire » : **aucun**. `audit.mjs --base m --mit n` signale 34 « à unir à la fusion ». Ce sont les lignes `NACH`, `SANS_AUCH` et `ETAT-CIBLE`, absentes de m et présentes dans n : attendu, et 0 défaut sur n seule (lot I102).
 
 ## 1. Les 16 migrations de n absentes de m, dans l'ordre d'application
@@ -100,7 +104,7 @@ Après l'inverse, le contenu de `zwilling_ablauf_deckel` est **identique à m, �
 | Porte de droits (grant/policy) redéfinie | — | **aucune** : 0 ACL changée sur un objet existant, 0 policy touchée | — |
 | DROP de donnée à l'aller | — | **aucun** : ni `drop table`, ni `drop column`, ni `delete`, ni `truncate`. Seul effet sur des données existantes : 600000 réécrit `zwilling_ablauf_deckel`, après en avoir sauvé l'état d'avant. | voulu |
 | DROP de donnée à l'inverse | inverse `600000` | remet `zwilling_ablauf_deckel` et `zwilling_ablauf_stufe` depuis la sauvegarde, **puis** `drop table zwilling_projekte_deckel_vorher` (la sauvegarde elle-même). Prouvé : le contenu de `zwilling_ablauf_deckel` revient à m à l'octet. | voulu ; ordre à tenir : l'en-tête dit « à jouer AVANT l'inverse de 202200 » |
-| Donnée modifiée à l'inverse | inverse `581000` | `update zwilling_auftraege set status = 'ausgefuehrt' where status = 'rueckgaengig_laeuft'`, puis le `CHECK` de m revient. Documenté (« un retour interrompu redevient défaisable »). **Non exercé par le banc** : le monde ne contient aucune ligne à ce statut. Lu dans le texte seulement. | voulu, à savoir |
+| Donnée modifiée à l'inverse | inverse `581000` | `update zwilling_auftraege set status = 'ausgefuehrt' where status = 'rueckgaengig_laeuft'`, puis le `CHECK` de m revient. Documenté (« un retour interrompu redevient défaisable »). **Exercé par I118 (§5)** : 4 lignes `laeuft` → `ausgefuehrt`, indiscernables d'un ordre jamais défait ; le re-aller ne les rend pas. | **RISQUE** (I118) : patch `besoins/saut-m-n/01` |
 
 ## 4. audit.mjs (compte 1)
 
@@ -111,6 +115,75 @@ Après l'inverse, le contenu de `zwilling_ablauf_deckel` est **identique à m, �
   - La seule cellule non vide est la ligne `SANS_AUCH` de 560000 (9 fonctions redéfinies), elle aussi « à unir à la fusion ».
 - Sur n seule (`--base f07082ce10`, lot I102, `reprise/c2-union-nach-n-1219`) : **0 défaut**.
 - Rapport complet : `bancs-saut-m-n/audit-saut-m-n.md`.
+
+## 5. Exercice du saut avec de vraies lignes (lot I118 « C2-SAUT-EXERCE », 19.12.2026)
+
+Banc jetable : `bancs-saut-m-n/saut-exerce-pglite.test.js.txt`, à copier sous `src/__tests__/c2-saut/` d'un arbre n.
+- Même monde m qu'I114, **peuplé de cas limites avant le saut**.
+- Scénarios `EXERCE_SZENARIO=A|V|P2`.
+- Relevés : `bancs-saut-m-n/saut-exerce-releves.txt` et `bancs-saut-m-n/saut-exerce-grep.txt`.
+- Chaque banc seul, `--maxWorkers=1`, en `TZ=UTC` et en `TZ=Europe/Berlin`. **Tous en code 0** : 13 passages (A 9, V 2, P2 2).
+- **Fuseau** : PGlite reçoit `TZ=Europe/Berlin` du processus comme `Etc/GMT-1`, un décalage fixe sans heure d'été. C'était aussi le cas des relevés « Berlin » d'I114.
+  - Le scénario A est donc rejoué une 3e fois avec `set timezone to 'Europe/Berlin'` en session (`EXERCE_PG_TZ`).
+  - Là, les deux 02:30 du 25.10 (+02 et +01) restent distincts à l'aller, à l'inverse et au re-aller.
+
+### 5.1 Inverse 581000 avec de vraies lignes — RISQUE
+- **Monde m** : 9 ordres `zwilling_auftraege`.
+  - Statuts : 6 `ausgefuehrt`, 1 `rueckgaengig`, 1 `fehler`, 1 `einspruch_frist`.
+  - NULL dans `grund`, `ergebnis`, `erstellt_von`, `ausgefuehrt_am`, `einspruch_bis` ; `grund` vide ; umlauts (« Übergabe Größe – Prüfung ÄÖÜäöüß »).
+  - Instants : `2026-03-29 00:59:59.999999Z`, `01:00Z`, `01:30Z`, `02:00Z` ; `2026-10-25 00:30Z`, `01:00Z`, `01:30Z`, `01:59:59Z`.
+- **Après l'aller** : 4 des 6 `ausgefuehrt` passent à `rueckgaengig_laeuft`, comme le fait `zwilling_auftrag_rueckgaengig_reservieren`. `vernetzung_auftrag_schritt` ne change alors que `status`.
+- **Après l'inverse complet** :
+  - les 4 lignes sont `ausgefuehrt`, toutes leurs autres colonnes inchangées ;
+  - `zwilling_auftraege` est **à l'octet celle de m** (même md5) ;
+  - les 5 autres ordres ne bougent pas.
+- **Après le re-aller** : les 4 restent `ausgefuehrt`, donc `zwilling_auftraege` ≠ l'état d'avant l'inverse. Toutes les autres tables = n, hors colonnes `now()`.
+- **Verdict : perte d'information.** Un retour interrompu (le geste métier a pu s'écrire) devient un ordre « jamais défait ». Dans m, « Rückgängig » redevient possible : double retour métier (défaut F48).
+  - → **RISQUE**, patch `besoins/saut-m-n/01` : trace dans la table gardée `zwilling_auftraege_laeuft_vorher` avant de rabattre le statut.
+  - **Prouvé** (A + `EXERCE_INVERSE_581000`, trois fuseaux, code 0) : 4 lignes tracées, tout le reste comme sans la patch (`tabellen_klassen` +1), inverse ×2 = ×1.
+  - Choix `fehler` contre `ausgefuehrt` : laissé à C1 (`besoins/saut-m-n/LISEZ-MOI.md`).
+
+### 5.2 Migrations qui réécrivent des lignes à l'aller (grep hors corps de fonction)
+- Méthode : `$tag$…$tag$` remplacés, commentaires retirés, découpage par `;`.
+- **Aucun `update`, `delete`, `insert … select` ni `truncate` au niveau du fichier** dans les 16 allers. Tout passe par des blocs `do`, lus un à un :
+
+| Migration | Bloc `do` | Écrit |
+|---|---|---|
+| 540200, 550000, 590000 | `$kl$` | `insert … values … on conflict do nothing` dans `tabellen_klassen` (1 ligne, table neuve) |
+| 560000 | `$do$` | **aucune ligne** : `execute` de `create or replace function` (greffe dans 9 lectures) |
+| 600000 | `$kl$` | `insert … select … from (values …)` dans `tabellen_klassen` (1 ligne) |
+| 600000 | `$pd$` | **les seules réécritures** : 2 × `insert … select` dans `zwilling_projekte_deckel_vorher` (sauvegarde) ; `insert … on conflict do update` dans `zwilling_ablauf_deckel` ; `update zwilling_ablauf_stufe … where stufe > deckel` |
+
+- Inverses : 581000 (`update` au niveau du fichier, §5.1) ; 600000 (2 blocs `do` : `delete`, `insert … on conflict do update`, puis `drop table` de la sauvegarde) ; 560000 (`execute`, fonctions seulement).
+- **Paie** : aucune des 16 ne touche une table de paie. 600000 exclut `zwilling_ablauf_kette.paie`, et les 9 Abläufe sont `paie = false` dans le monde. Aucun fichier de paie ouvert.
+- **Cas limites de 600000** (monde m, avant le saut), sur les 9 Abläufe :
+  - `zwilling_ablauf_stufe` : 4 (eigen, `gesetzt_am` 29.03 01:30Z = 03:30+02, umlauts) ; 3 (kette, `gesetzt_von` NULL, `grund` NULL, 25.10 00:30Z = 02:30+02) ; 5 (25.10 01:30Z = 02:30+01) ; 1 (sous le plafond, 29.03 00:59:59.999999Z) ; 2 (`grund` vide) ; 4 Abläufe sans ligne ;
+  - `zwilling_ablauf_deckel` : la ligne de `D2.projektierung.pruefung` est **effacée** (vorher = null) et `domaene` = NULL pour `tafelAufgaben`.
+- **Aller** : les niveaux passent de 4, 3, 5, 1, 2 à 2, 2, 2, 1, 2 (1 n'est pas relevé) ; `gesetzt_*` et `grund` intacts. Plafond 2 pour les 9 : la ligne effacée est recréée, `domaene` remise.
+- **Inverse** : de nouveau 4, 3, 5, 1, 2, avec les mêmes instants et textes ; la ligne `pruefung` est effacée de nouveau ; `domaene` NULL revient. `zwilling_ablauf_deckel` et `zwilling_ablauf_stufe` = m **à l'octet**.
+- **aller → inverse → aller = n** pour toutes les tables, en empreinte sans les colonnes `now()`, dans les trois fuseaux.
+  - Les 2 seules colonnes concernées : `tabellen_klassen.geaendert_am` (la ligne de 600000, retirée puis remise) et `zwilling_projekte_deckel_vorher.gesichert_am`.
+  - Un 2e tour est stable : inverse₂ = inverse₁ à l'octet ; re-aller₂ = re-aller₁ hors `now()`.
+- **Variante clé `vernetzung:auto_max_1217` AN** pendant tout le saut, déclencheur de 202000 actif : mêmes résultats.
+  - Une seule différence : dans m déjà, le déclencheur avait rabattu le 5 de `nachtragAbrechnen` à son plafond de m (3). L'inverse rend ce 3, donc = m.
+
+### 5.3 Verrous et durée de l'ALTER de 581000
+- Seul `ALTER` sur une table existante : `drop` + `add constraint zwilling_auftraege_status_check`.
+  - Verrou lu dans `pg_locks` : **AccessExclusiveLock**, gardé jusqu'au commit de la migration.
+  - `add` parcourt la table.
+- PGlite, médiane de 3 (UTC = Berlin à 1 ms près) : environ 0,2 ms pour 1 000 lignes.
+
+| Lignes | ALTER du dépôt | `add … not valid` | `validate` (ShareUpdateExclusiveLock) | Inverse (10 % `laeuft`) |
+|---|---|---|---|---|
+| 10 000 | 3 ms | 1 ms | 2 ms | 13 ms |
+| 100 000 | 19 ms | 1 ms | 18 ms | 134 ms |
+
+- Saut entier sur le monde peuplé : 37 à 48 ms (581000 : 2 à 3 ms ; 600000 : 5 à 6 ms).
+- **Proposition** `besoins/saut-m-n/02` (facultative, non appliquée) :
+  - `lock_timeout` et `not valid` dans 581000 ;
+  - `VALIDATE` dans une migration neuve **581001**, car dans la même transaction le verrou de l'`add` est gardé jusqu'au commit.
+  - **Prouvée** (P2, UTC et Berlin, code 0) : même définition, validée, que n du dépôt.
+- **Avis** : le parcours est négligeable aux volumes attendus. Le vrai risque en prod est **l'attente du verrou** derrière une longue transaction ; `lock_timeout` suffit.
 
 ## Règles tenues
 
