@@ -132,3 +132,18 @@ Aucun rouge ne touche la paie ; aucun ne change l'app clé AUS hors des bancs «
 ## Pour B (compte 1)
 Reprendre `reprise/c2-essai-n-plus-1219` (tête poussée), ou rejouer l'ordre ① → ⑧ ci-dessus sur la pose n avec les mêmes résolutions.
 Points à regarder en premier : V2Krise/V2Vergleich/Teile/V2LageVoll (une ligne d'imports chacune, 0 ligne ajoutée), zyklus.js = ①, deux clés zugang gardées.
+
+## Reprise 2 (têtes à jour envoyées par la COORDINATION 2)
+Fusionnées sur `7e0e41d19a`, dans cet ordre :
+- ⑤' `c2-168-appelant-1219` @ `1e0c4e75f3` (neuBewertung168 pur) — 0 conflit.
+- ②' `c2-rouges-base-1219` @ `aaa9e835d5` — 0 conflit.
+- ⑧' `c2-rouges-pose-n-1219` @ `85864e4dd9` — 0 conflit.
+- ⑨ `c2-r10-503600-1219` @ `e5598fdc15` (F55 ; la branche s'appelle `…-1219`, pas `…-n-1219`) — 6 conflits :
+  | fichier | résolution |
+  |---|---|
+  | `docs/schalter/ETAT-CIBLE.json` | union par (quelle, cle) : n ⊇ F55 → version de l'essai |
+  | `vertretung-pglite.test.js` (NACH) | union triée : 447 ∪ 446 = 447 → version de l'essai |
+  | `src/lib/zwilling/__tests__/g6-inverse-gardes-1204-pglite.test.js` (SANS_AUCH) | union triée : + `20261219503600_v2_chat_ereignis.sql` (F55) |
+  | `src/__tests__/design.klassen-existieren.test.js` | version de l'essai (les `lesen()` de F55 ⊆ ceux de l'essai) |
+  | fichenIndex.json, schalterManifest.json (+ REGISTRE) | scripts |
+- `c2-recette-an` 8ac46e10ac : déjà dans l'essai (via ③) ; ligne chatHost.js de rouges-base gardée.
