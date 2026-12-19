@@ -45,6 +45,7 @@ describe("① ce qu'un clic ouvre", () => {
 });
 
 function Ansicht() { return null; }
+function AblaufVue() { return null; }
 const ROH = { karte: {}, ablaufStufen: [{ ablauf_id: ID, stufe: 1 }], autopilot: null, auftraege: [{ id: "auf-1 (erfunden)", ablauf: ID, status: "offen", erstellt: "2026-12-16T09:00:00Z" }], netzVerlauf: [] };
 function bauen({ zeit = undefined, roh = async () => ROH, extra = {} } = {}) {
   SK.schalterLeserSetzen(() => karte(extra));
@@ -52,7 +53,7 @@ function bauen({ zeit = undefined, roh = async () => ROH, extra = {} } = {}) {
   const wurzelBauen = (el) => { const w = { el, render: vi.fn(), unmount: vi.fn() }; wurzeln.push(w); return w; };
   const app = { baustellen: null, _innenQ: { karte: {}, profilNamen: { chefin: "Chefin" } }, ...(zeit ? { zeit } : {}) };
   const pult = vi.fn(async () => ({ roh: vi.fn(roh) }));
-  const ansicht = vi.fn(async () => Ansicht);
+  const ansicht = vi.fn(async (d) => (d === "ablauf" ? AblaufVue : Ansicht));
   const I = innenMotorBauen({ app, profil: "chefin", heute: "2026-12-17", ansichtLaden: ansicht, wurzelBauen, montageLeser: { pult } });
   return { app, I, wurzeln, pult, ansicht };
 }
@@ -104,15 +105,34 @@ describe("③ la vue : l'Ablauf suivant, la semaine de la ville, lecture seule",
     const z = vi.fn();
     return { W, z, el: W({ onZiel: z, innen: { domaene: "ablauf" } }), gerendert };
   };
-  it("onAblauf(id) → « ablauf:<id> » dans la pile ; les autres vues telles quelles", async () => {
+  it("onAblauf(id) → « ablauf:<id> » dans la pile ; la vue de l'Ablauf n'a pas ablaufZiel (« Danach » y suffit)", async () => {
     const b = bauen();
     const { el, z, gerendert } = await vue(b);
     el.props.onAblauf("D1.abwesenheit.auMahnung");
     expect(z).toHaveBeenCalledWith("ablauf:D1.abwesenheit.auMahnung");
-    expect(await gerendert.props.ansichtLaden("fuhrpark")).toBe(Ansicht);   // une autre vue : le composant chargé, sans enveloppe
+    expect(el.props.ablaufZiel).toBeUndefined();
     const W = await gerendert.props.ansichtLaden("ablauf");
-    expect(W).not.toBe(Ansicht);
+    expect(W).not.toBe(AblaufVue);
     expect(await gerendert.props.ansichtLaden("ablauf")).toBe(W);   // la même enveloppe d'un rendu à l'autre (React ne remonte pas la vue)
+  });
+  it("clé AN : les autres vues reçoivent ablaufZiel (PLANSPIEL-2 : « Ablauf öffnen » → « ablauf:<id 1217> ») ; clé AUS : la vue telle quelle", async () => {
+    const b = bauen();
+    const { gerendert } = await vue(b);
+    const W = await gerendert.props.ansichtLaden("fuhrpark");
+    expect(W).not.toBe(Ansicht);
+    expect(await gerendert.props.ansichtLaden("fuhrpark")).toBe(W);
+    const e = W({ onZiel: () => {}, innen: { domaene: "fuhrpark" } });
+    expect(e.type).toBe(Ansicht);
+    expect(e.props.ablaufZiel("kraftstoff.ablauf.leitstandPruefung")).toBe("ablauf:kraftstoff.ablauf.leitstandPruefung");
+    expect(e.props.ablaufZiel("gibt.es.nicht")).toBeNull();
+    // clé AUS (moteur et Fuhrpark AN) : un élément du Fuhrpark s'ouvre, sa vue arrive telle quelle, sans ablaufZiel
+    const ZU = (await import("../../lesen/innen/zuordnung.gen.json")).default;
+    const id = Object.keys(ZU.elemente).find((k) => ZU.elemente[k].domaene === "fuhrpark");
+    SK.schalterLeserSetzen(() => ({ [INNEN_MOTOR_SCHALTER]: "an", "planspiel:innen_fuhrpark_1218": "an" }));
+    const w = [];
+    const I = innenMotorBauen({ app: { _innenQ: {} }, profil: "chefin", heute: "2026-12-17", ansichtLaden: async () => Ansicht, wurzelBauen: () => { const x = { render: vi.fn(), unmount: vi.fn() }; w.push(x); return x; } });
+    expect(I.oeffnen({}, id)).toBe(true);
+    expect(await w[0].render.mock.calls.at(-1)[0].props.ansichtLaden("fuhrpark")).toBe(Ansicht);
   });
   it("ZEIT AUS : onKw → le curseur de la ville (PL.bauWoche, le lundi), puis la couche se relit au même niveau", async () => {
     const b = bauen();
