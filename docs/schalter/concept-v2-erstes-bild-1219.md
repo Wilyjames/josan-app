@@ -22,7 +22,19 @@ Einsatzleitung, Lohnbuchhaltung: unverändert. Mitarbeiter: unverändert (die Ap
 - Seulement au démarrage, et seulement si l'écran n'a pas encore été quitté à la main (règle de l'hôte App.jsx l.4036).
 
 ## Valeurs par défaut posées
-- Groupe « sachbearbeitung » : NON DÉFINI dans le code → proposition (profils à écran de métier). À confirmer.
+- Groupe « sachbearbeitung » : NON DÉFINI dans le code. **Vorschlag, à confirmer par COORD2**, rôle par rôle
+  (écran visé « todos » ; s'il manque au menu vivant du rôle → inchangé) :
+  - statistiker (Statistiker) — Vorschlag, à confirmer par COORD2
+  - kraftstoff (Kraftstoff) — Vorschlag, à confirmer par COORD2
+  - fuhrpark (Fuhrpark) — Vorschlag, à confirmer par COORD2
+  - verwaltung (Verwaltung) — Vorschlag, à confirmer par COORD2
+  - material (Materialwirtschaft) — Vorschlag, à confirmer par COORD2
+  - lnb (LN-Management) — Vorschlag, à confirmer par COORD2
+  - projektmanager (Projektmanager) — Vorschlag, à confirmer par COORD2 (Projekte restent OFF ; seul l'écran « todos » est visé)
+  - unterkunft (Unterkunft) — Vorschlag, à confirmer par COORD2
+  - fahrgemeinschaft (Fahrgemeinschaft) — Vorschlag, à confirmer par COORD2
+  - qm (Qualitätsmanagement) — Vorschlag, à confirmer par COORD2
+- Clé AUS : rien ne change pour aucun de ces rôles.
 - Teamleiter et Einsatzleitung : non définis → inchangés.
 
 ## Ce que la clé ne fait PAS
@@ -32,4 +44,5 @@ Einsatzleitung, Lohnbuchhaltung: unverändert. Mitarbeiter: unverändert (die Ap
 ## Bancs (UTC et Europe/Berlin, sous la wache stricte)
 - `src/modules/schale/__tests__/erstes-bild-f10-1219.test.js` : AUS = enveloppe identique (source = base moins 3 blocs
   nommés ; réponses pour les 15 profils, KEIN_PROFIL, inconnu) ; AN sans données réelles = AUS ; AN : Leitung →
-  entscheidungen, Sachbearbeitung → todos, menu vivant respecté, coche Plan prioritaire ; contre-épreuves.
+  entscheidungen, Sachbearbeitung → todos, coche Plan prioritaire ; menu vivant : « ansicht.todos » retiré à
+  verwaltung et « ansicht.entscheidungen » retiré à chefin → inchangés (témoin avant) ; contre-épreuves.

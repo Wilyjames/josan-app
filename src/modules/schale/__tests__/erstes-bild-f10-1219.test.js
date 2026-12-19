@@ -8,7 +8,7 @@
 //  ④ contre-épreuves : une source modifiée est vue ; AN ≠ AUS pour la Geschäftsführung.
 //  Aucune donnée, aucun réseau, aucune écriture. Les modules de paie importés par roles.js : bouchon vitest (vite.config).
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -143,6 +143,41 @@ describe("③ AN (les deux clés)", () => {
     expect(host("verwaltung", null, startAnsicht("verwaltung"))).toBe("todos");
     expect(host("einsatzleiter", null, startAnsicht("einsatzleiter"))).toBe(startAnsicht("einsatzleiter"));
   });
+});
+
+describe("③b menu vivant (COORD3 21:29Z) : l'écran visé retiré des droits → le rôle reste inchangé", () => {
+  async function frisch() {
+    vi.resetModules();
+    const sp = await import("../../../lib/rechteSpeicher.js");
+    const kat = await import("../../../lib/rechteKatalog.js");
+    const roles = await import("../../../lib/roles.js");
+    const karte = await import("../../../lib/schalterKarte.js");
+    const wahl = await import("../startWahl.js");
+    const qcm = await import("../qcmP1Schirm.js");
+    const eb = await import("../erstesBild.js");
+    const zeilen = [];
+    for (const e of kat.rechteKatalog()) for (const d of e.standard) if (sp.DROLE_ZU_ROLLE[d]) zeilen.push({ rolle: sp.DROLE_ZU_ROLLE[d], permission: e.recht });
+    karte.schalterLeserSetzen(() => ({ [ERSTES_BILD_SCHALTER]: "an", [ECHTE_DATEN_SCHALTER]: "an" }));
+    qcm.qcmP1SchirmSetzen(true);
+    return { sp, roles, wahl, eb, zeilen, karte, qcm };
+  }
+  const ohne = (zeilen, drole, sp, ...rechte) => zeilen.filter((z) => !(z.rolle === sp.DROLE_ZU_ROLLE[drole] && rechte.includes(z.permission)));
+  for (const [drole, ziel] of [["verwaltung", "todos"], ["chefin", "entscheidungen"]]) {
+    it(`${drole} : témoin (table complète) → ${ziel} ; « ${ziel} » retiré → inchangé`, async () => {
+      const { sp, roles, wahl, eb, zeilen, karte, qcm } = await frisch();
+      try {
+        sp.setRechteZeilen(zeilen);
+        expect(roles.ansichtenVon(drole)).toContain(ziel);
+        expect(eb.erstesBildAnsicht(drole)).toBe(ziel);
+        expect(zeilen.some((z) => z.rolle === sp.DROLE_ZU_ROLLE[drole] && z.permission === `ansicht.${ziel}`), `ansicht.${ziel} semé`).toBe(true);
+        sp.setRechteZeilen(ohne(zeilen, drole, sp, `ansicht.${ziel}`));   // le droit de menu de la vue (rechteSpeicher.ansichtOffen)
+        expect(roles.ansichtenVon(drole)).not.toContain(ziel);
+        expect(eb.erstesBildAnsicht(drole)).toBeNull();
+        expect(wahl.startWahlAnsicht(null, EMAIL, drole)).toBeNull();
+        expect(wahl.startAnsichtMitWahl(drole, ziel)).toBe(roles.startAnsicht(drole));
+      } finally { karte.schalterLeserSetzen(null); qcm.qcmP1SchirmSetzen(null); }
+    });
+  }
 });
 
 describe("④ contre-épreuves", () => {
