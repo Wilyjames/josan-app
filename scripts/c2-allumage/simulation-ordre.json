@@ -1,6 +1,6 @@
 {
  "quelle": "C2-ALLUMAGE-SIMULATION (I113) — généré par `node scripts/c2-allumage/simulation.mjs --ordre`. Ne pas éditer.",
- "kopf": "436faa2846",
+ "kopf": "940486de62",
  "quellen": {
   "ordre": "origin/reprise/c2-allumage-n-final-1219:docs/plan-1217/compte2/ALLUMAGE-POSE-N-C2.md",
   "avant": [
@@ -105,6 +105,7 @@
   "fix:nur_hauptprofil_1213",
   "fix:planspiel_namen_recht_1219",
   "fix:planspiel_null_1218",
+  "fix:planungspanel_1218",
   "fix:profile_alle_1217",
   "fix:profile_sicht_1216",
   "fix:quellen_widerspruch_1219",
@@ -114,12 +115,18 @@
   "fix:stundenkette_wahrheit_1213",
   "fix:traeger_profil_1217",
   "fix:unterkunft_lesen_1217",
+  "fix:v2_dossier_garde_1219",
   "fix:v2_dossier_zwei_tabs_1218",
+  "fix:v2_eskalation_katalog_1219",
+  "fix:v2_fermeture_1219",
   "fix:v2_geld_sicht_1218",
+  "fix:v2_signal_domaenen_1219",
+  "fix:v2_signal_was_text_1219",
   "fix:v2_sprache_1219",
   "fix:vernetzung_rueckgaengig_1218",
   "fix:vertretung_recht_1217",
   "fix:vertretung_vorschlag_1217",
+  "fix:zeit_berlin_ma_1218",
   "hotfix:abdeckung_1214",
   "hotfix:abdeckung_nenner_1215",
   "hotfix:alt_weg_1217",
@@ -172,6 +179,7 @@
   "hotfix:wirkung_datum_1215",
   "hotfix:wochenplan_karten_1215",
   "hotfix:zahlen_1215",
+  "netz:app_config_wache",
   "perf:lauf_worker_1218",
   "perf:start_schlank_1218",
   "planspiel:autopilot_netz_1217",
@@ -312,6 +320,7 @@
   "concept:v2_audit11_1219",
   "concept:v2_audit_04_05_1219",
   "concept:v2_audit_10_4_1219",
+  "concept:v2_audit_12_1219",
   "concept:v2_audit_14_15_1219",
   "concept:v2_auftrag_ein_fakt_1219",
   "concept:v2_bildschirme_1219",
@@ -740,18 +749,22 @@
    "cle": "concept:v2_inverse_reel_1219",
    "bloc": 1,
    "dansN": "non",
-   "statut": "absente",
-   "warum": "fiche ou lecteur absents de la tête : branche pas encore posée",
-   "szenen": []
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "vergleich"
+   ]
   },
   {
    "nr": "34",
    "cle": "concept:v2_abwaegung_rang_1219",
    "bloc": 1,
    "dansN": "non",
-   "statut": "absente",
-   "warum": "fiche ou lecteur absents de la tête : branche pas encore posée",
-   "szenen": []
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "vergleich"
+   ]
   },
   {
    "nr": "35",

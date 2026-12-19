@@ -138,7 +138,10 @@ describe("C2-ALLUMAGE-REJEU · profils × tailles × thèmes (aucun hôte réel)
         ERG.renders++;
         return r;
       };
-      const audit = async () => (await pruefen(page, "#wurzel", { breite }));
+      // les <details> sont OUVERTS avant l'audit (ce que l'utilisateur voit en dépliant) : fermés, Chromium garde leur boîte
+      // mais leur texte n'est pas rendu (innerText vide, absent de l'arbre d'accessibilité) → faux « bouton sans nom »
+      const audit = async () => { await page.evaluate(() => new Promise((ok) => { for (const d of document.querySelectorAll("#wurzel details")) d.open = true; requestAnimationFrame(() => setTimeout(ok, 30)); }));
+        return pruefen(page, "#wurzel", { breite }); };
       const textPruef = (szene, text) => {
         const l = verbotenFinden(text).map(([n, x]) => `${n} « ${x} »`);
         if (drole === "mitarbeiter") for (const [n, x] of maVerboten(text, { eigen: MA_SZENEN.includes(szene) })) l.push(`MA : ${n} « ${x} »`);

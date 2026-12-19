@@ -341,6 +341,31 @@ function profilAbschnitt(p, o, r, prof, P) {
   p("Les écrans du bureau montés de force pour le MA ne sont pas dans son app (menu par droits) : on y vérifie seulement qu'aucun montant, motif ou ville n'apparaît **à l'allumage** d'une clé.");
 }
 
+/** Section « Rejeu sur le train » : les clés absentes de la tête de la pose, simulées sur la tête du train. */
+function zugAbschnitt(p, o, r, zug) {
+  const neu = zug.r.cles.filter((c) => { const a = r.cles.find((x) => x.cle === c.cle); return a && a.ergebnis === "non simulée" && c.ergebnis !== "non simulée"; });
+  const P = profilZusammen(zug.prof);
+  p(`## Rejeu sur le train (I129) : \`reprise/c2-train-essai-1219\` @ \`${zug.o.kopf}\``);
+  p();
+  p(`Même ordre, même carte de base, mêmes bancs, sur la tête du train ; ${zug.r.zonen ? zug.r.zonen.map((z) => `${z.tz} ${z.ok} OK / ${z.rouge} rouge(s)`).join(" ; ") : ""} (toutes les clés du train, cumulativement). Les clés ci-dessous étaient absentes de la tête de la pose.`);
+  if (zug.prof.length) p(`Banc profils : ${zug.prof.map((x) => `${x.tz} ${x.konfigurationen} configurations, ${x.renders} rendus, pageerror ${x.pageerror}, réseau ${x.anfragen}`).join(" ; ")}.`);
+  p();
+  p("| # | Clé | Écran(s) | Résultat | Profils × tailles × thèmes | Verdict |");
+  p("|---|---|---|---|---|---|");
+  for (const c of neu) {
+    const pp = P[c.cle];
+    const pz = !zug.prof.length ? "non joué" : !pp ? "—" : (pp.rot.size || pp.css.size ? `${pp.rot.size} rouge(s), ${pp.css.size} écart(s) CSS` : "OK") + (Object.keys(pp.wirkung).length ? ` ; effet : ${Object.entries(pp.wirkung).map(([sz, d]) => `${sz} (${[...d].join(", ")})`).join(" ; ")}` : "");
+    const v = verdikt(c, pp);
+    p(`| ${c.nr} | \`${c.cle}\` | ${c.szenen.join(", ") || "moteur"} | ${c.ergebnis}${c.ergebnis === "rouge" ? " : " + [...c.je[390], ...c.je[1280]].slice(0, 2).join(" ; ") : ""} | ${pz} | **${v === "ALLUMER" ? "ALLUMER (après la pose du train)" : v}** |`);
+  }
+  const rest = zug.r.cles.filter((c) => c.ergebnis === "non simulée");
+  p();
+  p(`Toujours absentes du train : ${rest.map((c) => `n° ${c.nr} \`${c.cle}\``).join(", ") || "aucune"} → **EN ATTENTE** (train I129, integration).`);
+  const rot = zug.r.cles.filter((c) => c.ergebnis === "rouge" && !neu.includes(c));
+  if (rot.length) p(`Rouges du train sur des clés déjà simulées sur la pose : ${rot.map((c) => `n° ${c.nr} \`${c.cle}\``).join(", ")}.`);
+  p();
+}
+
 /** Verdict ZÉRO OUBLI (LIVRAISON-COMPLETE §B) d'une clé c2 : ALLUMER, CORRIGER (motif), EN ATTENTE (raison). */
 export function verdikt(c, p) {
   if (c.ergebnis === "non simulée") return /RACCORD/.test(c.warum || "") ? "EN ATTENTE (correctif C1 RACCORD)" : "EN ATTENTE (train I129)";
@@ -355,7 +380,7 @@ export const KORRIGIEREN = {
   "concept:v2_population_1219": "reprise/c2-population-1219 : `pilot/populationTor.js` lu par aucun hôte, la valeur « population » n'agit pas",
 };
 
-export function mdSchreiben(o, r, prof = []) {
+export function mdSchreiben(o, r, prof = [], zug = null) {
   const P = profilZusammen(prof);
   const L = [];
   const p = (s = "") => L.push(s);
@@ -420,6 +445,7 @@ export function mdSchreiben(o, r, prof = []) {
   if (prof.length) profilAbschnitt(p, o, r, prof, P);
   p("- `init_logic$17` (cycle d'imports) : non rencontré ; le patch garde-cycles/01 n'a pas été appliqué.");
   p();
+  if (zug) zugAbschnitt(p, o, r, zug);
   p("## Pas à poser, Lohn/Projekte : restées AUS");
   p();
   p("| Clé | État dans l'ordre | Simulation |");
@@ -458,7 +484,10 @@ function main(argv) {
     const r = zusammenfuehren(nach("--md").map(lies));
     const b = argv.indexOf("--build"); if (b >= 0 && argv[b + 1]) r.build = argv[b + 1];
     const prof = nach("--profil").map(lies);
-    fs.writeFileSync(MD, mdSchreiben(o, r, prof));
+    // rejeu sur le train (I129) : l'ordre lu sur sa tête, ses résultats ; seules les clés absentes de la tête de la pose comptent
+    const zo = nach("--zug-ordre"), zr = nach("--zug-md"), zp = nach("--zug-profil");
+    const zug = zo.length && zr.length ? { o: lies(zo[0]), r: zusammenfuehren(zr.map(lies)), prof: zp.map(lies) } : null;
+    fs.writeFileSync(MD, mdSchreiben(o, r, prof, zug));
     console.log(`${MD} écrit`);
     return 0;
   }
