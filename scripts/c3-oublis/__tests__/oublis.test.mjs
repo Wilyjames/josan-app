@@ -1,7 +1,7 @@
 // ============================================================
 //  A5 (COMPTE 3) — banc de scripts/c3-oublis/oublis.mjs sur un dépôt git TEMPORAIRE (branches factices, refs
 //  refs/remotes/origin/* posées à la main, dates de commit fixées). Aucun fichier de l'app n'est lu.
-//   ① classement : DEDANS-ESSAI, SANS-VERDICT, VERDICT (VERDICTS-OUBLIES / LOTS-OUBLIES INTÉGRÉ / PRETS / LIVRAISON §A),
+//   ① classement : DEDANS-ESSAI, SANS-VERDICT, VERDICT (VERDICTS-OUBLIES / LOTS-OUBLIES INTÉGRÉ / PRETS / LIVRAISON §A / FILE-PROD.tsv),
 //      PÉRIMÉ (verdict sur l'ancien sha), branche trop vieille ignorée ;
 //   ② ce qui n'est PAS un verdict : colonne verdict vide, LOTS-OUBLIES « À VÉRIFIER », une ligne de LIVRAISON §B ;
 //   ③ cherry et « fichiers ≠ essai » ; un fichier de paie de la branche n'est ni compté ni nommé ;
@@ -46,6 +46,7 @@ function bus({ verdictOubli = "", shaBouge = null } = {}) {
       "## B. Clés", "| clé | écran |", "|---|---|", "| fix:connue_1219 | x |",
       `| reprise/seulementb-1219 | ${court(S.seulementb)} | **LIVRER** |`].join("\n"),
     [`${D}/PRETS.md`]: `## COORD2\n- PRÊT X reprise/prete-1219 ${court(S.prete)} (bancs 3/3)\n`,
+    [`${D}/controle/FILE-PROD.tsv`]: `date\tbranche\tsha\tfenetre\tcompte\tstatut\n2026-12-19T10:50Z\tc3/fichee-1219\t${court(S.fichee)}\tA9\tC3\tCONTROLE-OK\t-\n`,
     [`${D}/coord-compte1/LOTS-OUBLIES.md`]: ["# LOTS", "## À VÉRIFIER (oubli possible) — COMPTE 1 — 1", "| branche | sha | d | a | f | s |", "|---|---|---|---|---|---|",
       `| averifier-1219 | ${court(S.averifier)} | x | x | 1/1 | sujet |`,
       "## INTÉGRÉ autrement — 1", "| branche | sha | d | a | f | s |", "|---|---|---|---|---|---|",
@@ -79,6 +80,7 @@ beforeAll(() => {
   S.prete = branche("prete-1219", { "src/prete.js": "1\n" });
   S.integree = branche("integree-1219", { "src/integree.js": "1\n" });
   S.averifier = branche("averifier-1219", { "src/averifier.js": "1\n" });
+  S.fichee = (g(["checkout", "-q", "-B", "w-fichee", base]), commit({ "src/fichee.js": "1\n" }, "fichee")); pose("c3/fichee-1219", S.fichee);   // lot_fini → FILE-PROD.tsv
   S.seulementb = branche("seulementb-1219", { "src/b.js": "1\n" });
   S.vieille = branche("vieille-1210", { "src/vieille.js": "1\n" }, "2026-12-10");
   // une branche dont le contenu est déjà dans l'essai par un autre sha (cherry -)
@@ -102,6 +104,7 @@ describe("A5 · oublis.mjs", () => {
     expect(etat(res, "livree-1219").etat).toBe("VERDICT");
     expect(etat(res, "prete-1219").etat).toBe("VERDICT");
     expect(etat(res, "integree-1219").etat).toBe("VERDICT");
+    expect(res.lignes.find((l) => l.nom === "c3/fichee-1219").etat).toBe("VERDICT");   // FILE-PROD.tsv (sortie de lot_fini)
     expect(etat(res, "bouge-1219")).toMatchObject({ etat: "PERIME", shaVerdict: court(S.bougeAvant) });
     expect(etat(res, "vieille-1210")).toBeUndefined();
     expect(res.lignes.find((l) => l.nom === "reprise/plan-1217" || l.nom === "reprise/pose-1218-n-essai")).toBeUndefined();
