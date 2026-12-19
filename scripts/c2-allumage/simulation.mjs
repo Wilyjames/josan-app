@@ -240,6 +240,7 @@ export function mdSchreiben(o, r) {
   p();
   const rot = r.cles.filter((c) => c.ergebnis === "rouge");
   p(`**${r.cles.filter((c) => c.ergebnis === "OK").length} OK, ${rot.length} rouge(s)**, ${r.cles.filter((c) => c.ergebnis === "non simulée").length} non simulées (absentes de la tête, ou AUS par condition / Lohn-Projekte).`);
+  if (r.zonen) p(`Fuseaux joués : ${r.zonen.map((z) => `${z.tz} ${z.ok} OK / ${z.rouge} rouge(s), pageerror ${z.pageerror}, réseau ${z.anfragen}`).join(" ; ")}.`);
   p(`pageerror total : ${r.pageerror} ; requêtes réseau : ${r.anfragen} ; scènes instables (deux rendus identiques différents) : ${r.instabil.length ? r.instabil.join(", ") : "aucune"}.`);
   if (r.vorher.length) p(`Textes déjà présents **avant** la liste c2 (non comptés comme rouges) : ${r.vorher.map((v) => `${v.szene}@${v.breite} ${v.name} « ${v.extrait} »`).join(" ; ")}.`);
   p();
@@ -253,6 +254,16 @@ export function mdSchreiben(o, r) {
     const eff = c.ergebnis === "non simulée" ? "—" : (c.wirkung && c.wirkung[1280].length ? c.wirkung[1280].join(", ") : "aucun");
     p(`| ${c.bloc ?? "—"} | ${c.nr} | \`${c.cle}\` | ${ecr} | ${zelle(390)} | ${zelle(1280)} | ${eff} | ${c.ergebnis === "non simulée" ? `non simulée : ${c.warum}` : c.ergebnis + (c.warum ? ` (${c.warum})` : "")} |`);
   }
+  p();
+  p("## Observations (pas des rouges)");
+  p();
+  const sim = r.cles.filter((c) => c.ergebnis !== "non simulée" && c.wirkung);
+  const ohne = sim.filter((c) => c.szenen.length && !c.szenen.some((s) => c.wirkung[1280].includes(s)));
+  const anders = sim.filter((c) => c.wirkung[1280].some((s) => !c.szenen.includes(s)) && c.szenen.length);
+  p(`- Écran nommé par la fiche, mais DOM inchangé à l'allumage (effet attendu ailleurs, profil, données réelles ou relais du compte 1) : ${ohne.map((c) => `n° ${c.nr} \`${c.cle}\` (${c.szenen.join(", ")})`).join(" ; ") || "aucune"}.`);
+  p(`- Effet visible sur un écran que la fiche ne nomme pas : ${anders.map((c) => `n° ${c.nr} \`${c.cle}\` → ${c.wirkung[1280].filter((s) => !c.szenen.includes(s)).join(", ")}`).join(" ; ") || "aucune"}.`);
+  p("- Les scènes sont jouées avec le profil `chefin` (comme le banc C2-ZUGANG) ; l'écran du Mitarbeiter (n° 41) n'est donc pas vu avec un compte MA.");
+  p("- `init_logic$17` (cycle d'imports) : non rencontré ; le patch garde-cycles/01 n'a pas été appliqué.");
   p();
   p("## Pas à poser, Lohn/Projekte : restées AUS");
   p();
