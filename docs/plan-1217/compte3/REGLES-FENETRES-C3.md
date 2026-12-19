@@ -163,3 +163,4 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 ## 19:43Z — ordre n°48 de COORD2 (19:40Z) : NOUVELLE PROD 457ea034de + décision PGlite
 - PROD = 457ea034de (CSS feinschliff, clé css:v2_feinschliff_1219 AN). Un HOTFIX PROD part de 457ea034de et la CONTIENT, par fusion EN AVANT.
 - PGlite : les 1 651 bancs qui chargent PGlite sortent de la suite par défaut, par une liste d'exclusion versionnée. Ils sont comptés à part, « NON PROUVÉ (PGlite) ». La garde les refuse toujours si on les lance. Lot K-GARDE-ABS : c3/pglite-ausschluss-1219.
+- 19:45Z, précision n°46 : un banc ne dépend JAMAIS du LISTAGE (readdir/opendir, rmSync récursif) d'un dossier dont le chemin contient « node_modules/@electric-sql/pglite », même fictif. Pour effacer, il supprime ses entrées CONNUES (unlink, puis rmdir non récursif). Une wache plus stricte, qui refuse aussi ce listage, est permise.
