@@ -43,7 +43,9 @@ for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/c3/)
   # n°47-7 : lot du train 5 dont C3 a lui-même fait le lot_fini OK sur CE sha → placé (pas de double contrôle)
   grep -qE "PR[ÊE]T \(train 5[^)]*\) $b @" docs/plan-1217/PRETS.md && grep -P "\t$b\t${s:0:10}" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK && continue
   grep -qE "$b.*(REMPLAC|ABANDON|EXCLU|NON PROUV|ÉCART)" $SRC docs/plan-1217/compte3/ORDRES-C3.md && continue   # verdict définitif écrit
-  act "branche sans destination : $b ${s:0:10} (lot_fini puis ligne dans controle/destinations.tsv)"
+  age=$(( ( $(date +%s) - $(git log -1 --format=%ct $s) ) / 60 ))
+  if [ $age -lt 90 ]; then info "en cours (${age} min) : $b ${s:0:10}"; continue; fi   # travail actif : pas oublié
+  act "branche OUBLIÉE (sans destination, immobile depuis ${age} min) : $b ${s:0:10} (lot_fini puis ligne dans controle/destinations.tsv)"
 done
 # 4b. ancienneté : un TRAIN-PRÊT doit contenir l'essai ET la prod actuels
 grep -hoE 'TRAIN-PR[ÊE]T[^@]{0,80}@[0-9a-f]{7,40}' docs/plan-1217/PRETS.md | tail -1 | grep -oE '[0-9a-f]{7,40}$' | while read t; do
