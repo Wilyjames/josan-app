@@ -6,7 +6,7 @@
   "tor": 153,
   "admin_fest": 65,
   "empfaenger": 101,
-  "kein_recht": 75,
+  "kein_recht": 76,
   "standardliste": 34,
   "zuordnung": 60
  },
@@ -5560,6 +5560,15 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : « manuell » (Lohn/Projekte, ordre du Chef) : un libellé et l'absence de délai par défaut — aucune donnée ouverte ni fermée (voreinstellung.js : ids d'événements, pas des rôles). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/audit12.js#verwendung#MANUELL.includes(u.typ)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/audit12.js:62",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "A35-bis (QUELLEN, 19.12) : MANUELL = types d'événement Projekte/Geld (anfrage, auftrag_geaendert, lv_knapp, rechnung, baustellenende), pas des rôles ; décide seulement « pas d'escalade automatique », ne filtre aucune personne ni aucun destinataire."
   }
  ],
  "nachtraege": [
