@@ -26,3 +26,9 @@
 ## C3 11:17Z
 - K-PREUVES-LIGNES · reprise/c3-preuves-lignes-1219 @ 7a30bd8864 · base essai e47cec2c41 · CONTROLE-OK · 45/45 UTC+Berlin.
 - OUTIL ZÉRO OUBLI · reprise/c3-oublis-outil-1219 @ 7f25f49416 · CONTROLE-OK · 6/6 UTC+Berlin.
+
+## C3 11:26Z
+- K-R5a · c3/r5-domaenen-1219 @ 89fa5d608a · CONTROLE-OK · clé AUS concept:v2_domaenen_alle_1219 · 14/14 UTC+Berlin.
+- K-LAGE · c3/lage-1219 @ dedfd5fa3c · CONTROLE-OK · clé AUS concept:v2_lage_komplett_1219 · 13/13 + 6/6 + Chromium 3/3 UTC+Berlin.
+- K-R40 · c3/r40-team-unterkunft-1219 @ 04aadbd07e · CONTROLE-OK (correctif de banc).
+(en attente K-REVUE puis train-essai)
