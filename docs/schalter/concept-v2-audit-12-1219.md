@@ -3,7 +3,7 @@
 **Clé** : `read_from["concept:v2_audit_12_1219"] = "an"` — AUS par défaut (absente). **Empfehlung: an**.
 Lue par `src/modules/v2/propagation/audit12.js` (`audit12An(readFrom)`). Aucune migration, aucune écriture, aucun envoi.
 
-**Profil** : Jedes Büro-Profil, das V2-Signale in „Mein Zwilling“ bekommt; der Träger eines Signals ist das Profil des gleichen V2-Signaltyps (z. B. Einsatzleitung bei „Schicht ohne Besetzung“), die Geschäftsführung bekommt erst bei Fristablauf die Eskalation. Ein Mitarbeiter-Konto bekommt nichts Neues.
+**Profil** : Jedes Büro-Profil, das V2-Signale in „Mein Zwilling“ bekommt; der Träger eines Signals ist das Profil des gleichen V2-Signaltyps (z. B. Einsatzleitung bei „Schicht ohne Besetzung“), die Geschäftsführung bekommt erst bei Fristablauf die Eskalation. Ein Mitarbeiter-Konto bekommt nichts Neues. Ausnahme (DÉCISION COORD 1, lot I94): bei Arbeitsunfall und jedem Gesundheitsfall (Schicht ohne Besetzung) bekommt die Geschäftsführung die Meldung sofort, zusätzlich zur Einsatzleitung.
 
 **Concept** : ch. 12.1, 12.2, 12.3 — écarts du rapport `docs/plan-1217/audit/AUDIT-12.md`. Ajoute au moteur propagation
 (aktiviert) sans le modifier : `index.js`, `ereignisse.js`, `dossier.js`, `benachrichtigung.js` inchangés.
@@ -11,6 +11,9 @@ Lue par `src/modules/v2/propagation/audit12.js` (`audit12An(readFrom)`). Aucune 
 **AN** (fonctions pures, prêtes à être montées par `anschluss/signale.js`, compte 1) :
 - 12.3 `signaleNachAudit12` : porteur = `an` du type de signal V2 du même fait (`signale1216/signalPlan.js`) ; la direction
   (chefin, master) n'est plus destinataire au départ, elle reçoit l'escalade à l'échéance ; `was` = titre allemand + « geändert: … ».
+  **Sauf Arbeitsunfall et santé** (`gfSofort` : `art: "arbeitsunfall"` ou `gesundheit: true` du catalogue, ou dossier
+  `gesundheit`) : la direction de `reagieren` reste destinataire IMMÉDIATE, après la voie métier (DÉCISION COORD 1, REPONSES 01:42,
+  lot I94 C2-AUDIT12-GF). Banc `audit12-gf-1219.test.js` (mutation : garde retirée → rouge).
 - 12.2 `ereignisseRejeu` : un envoi identique rejoué ne fait plus « 2 Meldungen » ; l'id suit l'art du serveur (`serverId`).
 - 12.2 `dossierAkte` : version de chaque objet atteint (sinon « nicht gelesen ») et actions déjà faites.
 - 12.1 `abschlussStand` : « offen » jusqu'au résultat vérifié du porteur, avec le critère de fin du catalogue.
@@ -30,4 +33,4 @@ escalade automatique. Aucun montant n'entre ni ne sort ; aucun motif d'absence (
 **Rückweg** : clé absente ou ≠ "an" → `signaleNachAudit12` rend exactement `signaleBilden` ; aucun fichier de l'app n'importe
 `audit12.js` (prouvé par le banc). Retrait complet : supprimer `src/modules/v2/propagation/audit12.js` et son banc.
 
-**Banc** : `src/modules/v2/propagation/__tests__/audit12-1219.test.js` (UTC + Europe/Berlin).
+**Banc** : `src/modules/v2/propagation/__tests__/audit12-1219.test.js` et `audit12-gf-1219.test.js` (UTC + Europe/Berlin).

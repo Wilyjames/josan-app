@@ -48,22 +48,28 @@ describe("concept 12.3 r. 1 · qui doit agir : le porteur du type de signal V2, 
   it("aucun événement du catalogue n'a la direction comme porteur", () => {
     for (const e of EREIGNISSE) expect(["chefin", "master"], e.id).not.toContain(handelnFuer(e.id));
   });
-  it("Schicht ohne Besetzung : avant, la GF agissait et l'escalade ne partait jamais ; AN : Einsatzleitung agit, GF à l'échéance", () => {
+  it("Schicht ohne Besetzung : avant, la GF agissait et l'escalade ne partait jamais ; AN : Einsatzleitung agit, GF informée tout de suite (santé, I94)", () => {
     const d = bilden([ausfall]);
     const vorher = signaleBilden(d, { jetzt: 200 });
     expect(vorher.find((s) => s.handeln === "du").an.profil).toBe("chefin");          // écart constaté
     expect(vorher.some((s) => s.eskalation)).toBe(false);
     const nachher = signaleNachAudit12(d, { jetzt: 200 }, AN);
-    expect(nachher.map((s) => [s.an.profil, s.handeln])).toEqual([["einsatzleiter", "du"]]);
-    expect(nachher[0].eskalation).toEqual({ an: { profil: "chefin" }, ab: 100, grund: "Frist erreicht, Ergebnis nicht geprüft", ohneInhalt: true });
-    expect(signaleNachAudit12(d, { jetzt: 99 }, AN)[0].eskalation).toBeNull();        // jamais avant l'échéance
+    // DÉCISION COORD 1 (REPONSES 01:42) : fait de santé → la GF reçoit tout de suite ; la Einsatzleitung agit.
+    expect(nachher.map((s) => [s.an.profil, s.handeln])).toEqual([["einsatzleiter", "du"], ["chefin", "einsatzleiter"]]);
+    expect(nachher.every((s) => s.eskalation === null)).toBe(true);                    // déjà prévenue : rien à escalader
+  });
+  it("fait ordinaire (Funktion ungedeckt, GF dans `reagieren`) : la GF reste à l'échéance seulement", () => {
+    const d = bilden([{ typ: "verantwortlich_fehlt", objektRef: "funktion|F", engagementIds: ["F"], frist: 100, kanal: "v2" }]);
+    expect(d[0].reagieren).toContain("chefin");
+    expect(empfaengerFuer(d[0])).not.toContain("chefin");
   });
   it("alerte grave du terrain : Einsatzleitung agit, voie prioritaire gardée, aucun contenu", () => {
     const d = bilden([{ typ: "terrain_alarm", objektRef: "schicht|Z", engagementIds: ["Z"], frist: 10, kanal: "chat" }]);
     const s = signaleNachAudit12(d, { jetzt: 20 }, AN);
     expect(s[0].an.profil).toBe("einsatzleiter");
     expect(s.every((x) => x.kanal === "vorrang" && x.was === "Schicht ohne Besetzung")).toBe(true);
-    expect(empfaengerFuer(d[0])).not.toContain("chefin");
+    expect(empfaengerFuer(d[0])[0]).toBe("einsatzleiter");
+    expect(empfaengerFuer(d[0])).toContain("chefin");                                  // Arbeitsunfall : GF tout de suite (I94)
   });
 });
 
