@@ -22,10 +22,11 @@ Tête 843dd21f65 au départ, branches basées sur 7f29601cca (aucun des fichiers
 1. **`_rechte.js` / `_buehne.jsx` → rechteKatalog → roles.js → paie** : les trois `vi.mock` de la recette, insérés en tête du banc,
    chemins relatifs au banc : `lohnKontoProfile` {kontoProfile, istLohnRecht}, `lohnEntscheide1111` {lohnEntscheidAn,
    LOHN_ENTSCHEIDE_SCHALTER, lohnEntscheideQuelle}, `modules/lohn/lohnGruppeQuelle` {lohnGruppeQuelleSetzen}.
-2. **La regex `LOHN` de `c2-sans-kopie-1219/schluessel.js` était sensible à la casse.** `c2Schluessel()` (appelée par
+2. **La regex `LOHN` de `c2-sans-kopie-1219/schluessel.js` tient compte de la casse.** `c2Schluessel()` (appelée par
    `_buehne.jsx karte()`) LISAIT donc `src/components/LohnAusgleichHinweis.jsx` (trouvé par un journal des lectures : lecture
-   alphabétique de src/components). Correction : `LOHN` prend le drapeau `/i`, comme `PAIE_REGEL` de `scripts/paie-garde.mjs:15`.
-   Le changement est le même dans les lots -a et -b, donc la fusion est propre.
+   alphabétique de src/components). Correction, selon COORD 08:41Z : `LOHN` reste intacte, aucune ligne de garde n'est retirée ;
+   le filtre de `c2Schluessel` ajoute `|| /(^|\/)lohn/i.test(rel)` AVANT la lecture. Le changement est le même dans les lots -a et
+   -b, donc la fusion est propre.
 3. **Parcours de src/ sans filtre** (16 bancs, plus 4 sans lecture de paie mesurée, lot -e) : `readdirSync` est remplacé, en tête
    du banc, par une version qui ne rend jamais une entrée de paie (`PAIE_REGEL` en copie exacte de paie-garde.mjs:15, `/i`). C'est
    le même principe que `gardeFs` (l.29) : le parcours ne voit pas le fichier, donc ne le lit pas.
@@ -90,12 +91,17 @@ Colonnes : lot · banc · compte « avant » (tête, sans wache, UTC) · compte 
 - `banc-croise-8-1` et `kreuz-8-1` : leur compte « avant » a été mesuré après l'ajout des pathspecs. Ces pathspecs n'excluent
   que des fichiers de paie, aucun fichier attendu par ces bancs.
 
+## Décision C1 08:00Z (voie a)
+
+Les imports de `_rechte.js` / `_buehne.jsx` sont TOLÉRÉS. Les `vi.mock` des lots -a et -b ne sont donc pas exigés : ils sont
+gardés parce qu'ils rendent ces bancs vérifiables sous wache, sans changer aucun compte.
+
 ## Non corrigés
 
 | Banc | Pourquoi | Où |
 |---|---|---|
-| `c2-sans-kopie-1219/sans-kopie-1219.test.js` | assemble les écrans par rolldown (`mod-gemeinsam-1111/_chromium.js buendeln`) pour Chromium : rolldown lit `lib/lohn.js`, `vi.mock` ne s'applique pas | besoins/I158i/LISEZ-MOI.md |
-| `c2-aus-octet-global-1219/aus-octet-global-1219.test.js` | idem (rolldown) ; sa référence d'empreintes est écrite par le compte 1 (`referenz-schreiben.mjs`) ; il était déjà rouge à la tête (72 empreintes) | besoins/I158i/LISEZ-MOI.md |
+| `c2-sans-kopie-1219/sans-kopie-1219.test.js` | BESOIN — assemble les écrans par rolldown (`mod-gemeinsam-1111/_chromium.js buendeln`) pour Chromium : rolldown lit `lib/lohn.js`, `vi.mock` ne s'applique pas | besoins/I158i/LISEZ-MOI.md |
+| `c2-aus-octet-global-1219/aus-octet-global-1219.test.js` | BESOIN — idem (rolldown) ; traité par la fenêtre I164e, non touché ici ; sa référence d'empreintes est écrite par le compte 1 (`referenz-schreiben.mjs`) ; il était déjà rouge à la tête (72 empreintes) | besoins/I158i/LISEZ-MOI.md |
 | `c2-migrations-aller-retour-1219`, `kanal/relecture-sql-c2-1219-pglite` | lisent `supabase/migrations` pour bâtir le schéma, y compris les migrations `lohn*`. C'est voulu : paie-garde.mjs:55 laisse `MIGRATION_PAIE` hors de `istPaie`. 0 paie sous wache. | aucun |
 | `maxalter-heiss-1219-browser` (marqué a) | 1/1 sous wache, 0 paie : son import de `_rechte.js` ne charge pas la paie dans ce contexte | aucun |
 | `src/__tests__/c2-echt-r-serie-1219/_buehne.jsx`, `referenzen/knotenIo.js` | aide de banc (corrigée par ses importeurs et par `schluessel.js`) ; lister n'est pas lire (garde dans referenzen20.js) | aucun |
