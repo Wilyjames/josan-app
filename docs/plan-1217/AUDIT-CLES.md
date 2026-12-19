@@ -17,22 +17,22 @@
 
 ## Compte
 
-1443 clés (1181 lues par le code, dont 386 serveur ; 1289 nommées par une fiche). 1351 fiches lues, 65 sans clé identifiable dans le titre.
+1443 clés (1181 lues par le code, dont 386 serveur ; 1297 nommées par une fiche). 1359 fiches lues, 65 sans clé identifiable dans le titre.
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1259 | — |
+| OK | 1266 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
 | clé morte | 11 | 11 |
-| fiche manquante | 58 | 58 |
+| fiche manquante | 49 | 49 |
 | sans ETAT-CIBLE | 3 | 3 |
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
-| sans banc AUS | 73 | 108 |
+| sans banc AUS | 75 | 108 |
 
-## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (96)
+## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (90)
 
 Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'audit) ; 533 clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.
 
@@ -67,20 +67,15 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `ma:lohn_neu_marke_1121` | an | `ma-lohn-neu-marke-1121.md` | non | sans banc AUS |
 | `ma:nav_grossziel` | an | `ma-nav-grossziel.md` | non | sans banc AUS |
 | `ma:status_ehrlich` | an | `ma-status-ehrlich.md` | non | sans banc AUS |
-| `notation:dispo_ohne_stellungnahme` | an | — | oui | fiche manquante |
 | `notation:objektiv_mit_punkten` | an | `notation-objektiv-mit-punkten.md` | non | sans banc AUS |
-| `notation:vorschlag_null_weglassen` | an | — | oui | fiche manquante |
 | `notifications:rueckzug_warteschlange_1121` | an | `notifications-rueckzug-warteschlange-1121.md` | non | sans banc AUS |
 | `plan:schicht_entfernt_maid_1122` | an | `plan-schicht-entfernt-maid-1122.md` | non | sans banc AUS |
-| `planung:archivierte_woche_gesperrt` | an | — | oui | fiche manquante · sans banc AUS |
+| `planung:archivierte_woche_gesperrt` | an | `planung-archivierte-woche-gesperrt.md` | oui | sans banc AUS |
 | `planung:fahrer_kandidaten` | an | `planung-fahrer-kandidaten.md` | non | sans banc AUS |
 | `planung:fond_lesen_ohne_cas_1204` | an | `planung-fond-lesen-ohne-cas-1204.md` | non | sans banc AUS |
 | `planung:globale_demo_kv` | an | `planung-globale-demo-kv.md` | non | sans banc AUS |
-| `planung:nur_schreiben_plan` | an | — | oui | fiche manquante |
 | `planung:zutun_abgelehnt` | an | `planung-zutun-abgelehnt.md` | non | sans banc AUS |
-| `projekte:ist_korrektur_perioden` | an | — | non | fiche manquante |
 | `projekte:nachtrag_premium_1213` | an | `projekte-nachtrag-premium-1213.md` | non | sans banc AUS |
-| `projekte:nachtrag_storno` | an | — | non | fiche manquante |
 | `projektierung:abgleich_melden` | an | — | non | fiche manquante · sans banc AUS |
 | `projektierung:besetzung_vorschlag` | an | — | non | fiche manquante · sans banc AUS |
 | `projektierung:fa_abschnitt1` | an | `projektierung-fa-abschnitt1.md` | non | sans banc AUS |
@@ -97,8 +92,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `projektierung:neue_fassung` | an | — | non | fiche manquante · sans banc AUS |
 | `projektierung:schichten_serie` | an | — | non | fiche manquante · sans banc AUS |
 | `projektierung:unterschriften` | an | — | non | fiche manquante · sans banc AUS |
-| `pwa:neuladen_nur_fremder_build` | an | — | non | fiche manquante · sans banc AUS |
-| `schicht:nach_versand_streng` | an | — | oui | fiche manquante |
+| `pwa:neuladen_nur_fremder_build` | an | `pwa-neuladen-nur-fremder-build.md` | non | sans banc AUS |
 | `statistik:alarm_glocken_raeumen_1121` | an | — | non | fiche manquante |
 | `tagesbericht:auto_erinnerung_1128` | an | — | oui | fiche manquante |
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | sans Rückweg |
@@ -200,15 +194,13 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `statistik.quartal_sprung` | absente | `statistik-quartal-sprung.md` | non | sans banc AUS |
 | `verwaltung:loehne_nicht_purgen` | an | `verwaltung-loehne-nicht-purgen.md` | non | — |
 
-### fiche manquante (58)
+### fiche manquante (49)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
 | `bestaetigung:erinnerung_ep_server` | absente | — | oui | sans banc AUS |
 | `dokumente:fristen_server` | absente | — | oui | sans banc AUS |
 | `ln:unterschrift_server` | absente | — | oui | sans banc AUS |
-| `notation:dispo_ohne_stellungnahme` | an | — | oui | — |
-| `notation:vorschlag_null_weglassen` | an | — | oui | — |
 | `planspiel:audit_1218` | absente | — | non | — |
 | `planspiel:innen_antraege_1218` | absente | — | non | sans banc AUS |
 | `planspiel:innen_baustelle_1218` | absente | — | non | — |
@@ -228,11 +220,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `planspiel:innen_wochenplan_1218` | absente | — | non | sans banc AUS |
 | `planspiel:innen_zwilling_1218` | absente | — | non | — |
 | `planspiel:ohne_maquette_1218` | absente | — | non | — |
-| `planung:archivierte_woche_gesperrt` | an | — | oui | sans banc AUS |
-| `planung:nur_schreiben_plan` | an | — | oui | — |
-| `planung:woche_archivieren` | aus | — | oui | — |
-| `projekte:ist_korrektur_perioden` | an | — | non | — |
-| `projekte:nachtrag_storno` | an | — | non | — |
 | `projektierung:abgleich_melden` | an | — | non | sans banc AUS |
 | `projektierung:besetzung_vorschlag` | an | — | non | sans banc AUS |
 | `projektierung:heute_zu_tun` | an | — | non | sans banc AUS |
@@ -246,8 +233,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `projektierung:schichten_serie` | an | — | non | sans banc AUS |
 | `projektierung:unterschriften` | an | — | non | sans banc AUS |
 | `push:abo_erinnerung` | absente | — | oui | sans banc AUS |
-| `pwa:neuladen_nur_fremder_build` | an | — | non | sans banc AUS |
-| `schicht:nach_versand_streng` | an | — | oui | — |
 | `statistik:alarm_glocken_raeumen_1121` | an | — | non | — |
 | `tagesbericht:auto_erinnerung_1128` | an | — | oui | — |
 | `tagesbericht:status_allein_1128` | an | — | non | — |
@@ -278,7 +263,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | — |
 | `tagesbericht:stand_monat_erster_1201` | an | `tagesbericht-stand-monat-erster-1201.md` | non | — |
 
-### sans banc AUS (73)
+### sans banc AUS (75)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
@@ -321,6 +306,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `notation:objektiv_mit_punkten` | an | `notation-objektiv-mit-punkten.md` | non | — |
 | `notifications:rueckzug_warteschlange_1121` | an | `notifications-rueckzug-warteschlange-1121.md` | non | — |
 | `plan:schicht_entfernt_maid_1122` | an | `plan-schicht-entfernt-maid-1122.md` | non | — |
+| `planung:archivierte_woche_gesperrt` | an | `planung-archivierte-woche-gesperrt.md` | oui | — |
 | `planung:fahrer_kandidaten` | an | `planung-fahrer-kandidaten.md` | non | — |
 | `planung:fond_lesen_ohne_cas_1204` | an | `planung-fond-lesen-ohne-cas-1204.md` | non | — |
 | `planung:globale_demo_kv` | an | `planung-globale-demo-kv.md` | non | — |
@@ -330,6 +316,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `projektierung:fa_telefon_merken` | an | `projektierung-fa-abschnitt1.md` | non | — |
 | `projektierung:km_dreistellig` | an | `projektierung-km-dreistellig.md` | non | — |
 | `projektierung:lf_abschnitt1` | an | `projektierung-lf-abschnitt1.md` | non | — |
+| `pwa:neuladen_nur_fremder_build` | an | `pwa-neuladen-nur-fremder-build.md` | non | — |
 | `state:fuelreq.chats` | absente | `eigen-eintrag-chats-autor.md` | non | — |
 | `team:entwurf_je_person` | an | `team-entwurf-je-person.md` | non | — |
 | `team:machat_glocke_gelesen_1121` | an | `team-machat-glocke-gelesen-1121.md` | non | — |
