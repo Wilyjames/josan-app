@@ -126,6 +126,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_buero_listen_1219", phase: "vorbereitung", sieht: MOTOR, was: "Vier Büro-Listen im Lage-Ergebnis (kein Bildschirm)" },   // I107 ④ (compte 1, A52 : à confirmer, besoins)
   { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
   { key: "concept:v2_wochen_ordnung_1219", phase: "referenz", sieht: MOTOR, was: "Personal: Wochen in der Reihenfolge des Kalenders" },   // I170 : fiche concept-v2-wochen-ordnung-1219 (« kein eigener Bildschirm »)
+  { key: "concept:v2_lektion_revision_1219", phase: "referenz", sieht: MOTOR, was: "Gedächtnis: Lektion zur Revision fällig" },   // I170 : fiche concept-v2-lektion-revision-1219 (« kein eigener Bildschirm, reiner Text des Signals »)
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
   { key: "concept:v2_ecran_vergleich_1217", phase: "vergleich", sieht: LEITUNG, was: "Vergleich P0 · P1 · P2" },
