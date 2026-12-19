@@ -89,6 +89,10 @@ describe("C2-403-C2 ② le texte réel de rpcLesen : aucun appel hors bureau", (
       const c = Math.max(src.indexOf('await import("../../../../supabase.js")'), src.indexOf("const supabase = appSupabase();"));   // C2-INT (I136) : import() ou porte kern/appTor.js
       expect(c, datei).toBeGreaterThan(0);
       expect(g, datei).toBeLessThan(c);
+      // I149 (porté d'I107 842f15494e) : UN SEUL chargement du client par fichier (import() OU porte, jamais les deux, jamais deux fois) —
+      // sinon un second chemin vers le client pourrait passer avant la garde sans que Math.max le voie.
+      const laden = ['await import("../../../../supabase.js")', "appSupabase()"].map((x) => src.split(x).length - 1);
+      expect(laden[0] + laden[1], datei).toBe(1);
       expect(src.match(/\.rpc\(/g), datei).toHaveLength(1);
     }
   });
