@@ -1,0 +1,308 @@
+# LIVRAISON COMPLÈTE — ordre du Chef 19.12 02:20 : « tout ce qui a été programmé (compte 1 ET compte 2) va en prod ; aucune branche oubliée ; toutes les clés allumées après vérification du CSS »
+
+## A. Branches (≥ 2026-12-17) dont un commit n'est NI en prod (cff1236f3d) NI dans l'essai pose n (f07082ce10) — 157
+Chaque ligne doit recevoir UN verdict, écrit ici par son propriétaire :
+- **LIVRER** → n° POSE-N (sha à fusionner) ;
+- **DÉJÀ DEDANS** (contenu identique, autre sha : prouver par `git diff <essai> <branche> -- <fichiers du lot>` vide) ;
+- **REMPLACÉE PAR** <branche/sha> ;
+- **DOCS/BANC SEUL** (aucun fichier src/ ni supabase/ : livrer aussi s'il s'agit d'un banc ou d'une fiche utile) ;
+- **ABANDONNÉE** (raison).
+Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes les `c2-` (REPONSES 02:20).
+
+| branche | sha | date | commits hors essai | verdict | par |
+|---|---|---|---|---|---|
+| reprise/c24-garde-f-1217 | 9d2b630041 | 2026-12-19 | +87 | | |
+| reprise/c2-annexe-profils-1219 | 62cfa0e3a4 | 2026-12-19 | +2 | | |
+| reprise/dossier-lot6-bestaetigung-1219 | 663f9fb9b4 | 2026-12-19 | +1 | | |
+| reprise/raccord-rouges-base-n2-1219 | 17037b8945 | 2026-12-19 | +1 | | |
+| reprise/rollen-a35ter-1219 | 4eba6d959b | 2026-12-19 | +4 | | |
+| reprise/c2-essai-n-plus-2-1219 | 5efb4134d7 | 2026-12-19 | +225 | | |
+| reprise/c2-garde-cycles-1219 | f6aa71ae57 | 2026-12-19 | +1 | | |
+| reprise/c2-index-besoins-1219 | c1c97f0d2a | 2026-12-19 | +690 | | |
+| reprise/rollen-rueck-1219 | 12efe52691 | 2026-12-19 | +1 | | |
+| reprise/c2-allumage-n-final-1219 | fc1acfec47 | 2026-12-19 | +6 | | |
+| reprise/c2-patchs-langsam-1219 | 2afa5af7ce | 2026-12-19 | +7 | | |
+| reprise/p-liste-1218 | d7b74cd00e | 2026-12-19 | +3 | | |
+| reprise/planspiel-vorladen-1219 | a6188109a7 | 2026-12-19 | +2 | | |
+| reprise/c2-patchs-en-chaine-1219 | d22dca66a7 | 2026-12-19 | +2 | | |
+| reprise/terrain-namen-1219 | fcff095a6b | 2026-12-19 | +1 | | |
+| reprise/c2-sicht-ma-pglite-1219 | 77aec727b6 | 2026-12-19 | +2 | | |
+| reprise/c2-preuves-registre-n-1219 | 0b50836aed | 2026-12-19 | +160 | | |
+| reprise/c-fermeture-2-1219 | f8f5873a46 | 2026-12-19 | +1 | | |
+| reprise/c2-essai-m-sql-1219 | 07534f63b8 | 2026-12-19 | +1 | | |
+| reprise/c2-patchs-en-chaine-m-1219 | 3ab7c0b25e | 2026-12-19 | +2 | | |
+| reprise/c2-audit12-gf-1219 | 9430a45e28 | 2026-12-19 | +1 | | |
+| reprise/vitesse4-1218 | f88185738d | 2026-12-19 | +6 | | |
+| reprise/raccord-c2-patchs-js-1218 | d106956b1c | 2026-12-19 | +4 | | |
+| reprise/planspiel3-visuel-1219 | 5b0091f716 | 2026-12-19 | +1 | | |
+| reprise/c2-rouges-poses-pures-1219 | 2d4293adfa | 2026-12-19 | +2 | | |
+| reprise/c2-zugang-cle-n-1219 | c269a4e2a3 | 2026-12-19 | +1 | | |
+| reprise/c2-bancs-uniques-1219 | d6e8e83f61 | 2026-12-19 | +159 | | |
+| reprise/c2-sicht-ma-n-1219 | b781c1299d | 2026-12-19 | +1 | | |
+| reprise/planspiel2-wenn-390-1219 | c9992ec3b3 | 2026-12-19 | +1 | | |
+| reprise/c2-rouges-essai-2-1219 | e13d190143 | 2026-12-19 | +205 | | |
+| reprise/c2-relecture-vague6-1219 | e319c59dc6 | 2026-12-19 | +168 | | |
+| reprise/c2-rueckweg-fiches-1219 | 642784811d | 2026-12-19 | +2 | | |
+| reprise/c-fermeture-1219 | 9e12f6dad0 | 2026-12-19 | +1 | | |
+| reprise/c2-appelants-a-1219 | 9534a7b60c | 2026-12-19 | +1 | | |
+| reprise/c2-codiert-getestet-1219 | 51d65fb3bb | 2026-12-19 | +5 | | |
+| reprise/c-fichen-2-1219 | ceb89c8169 | 2026-12-19 | +1 | | |
+| reprise/c2-recette-pose-n-1219 | 4985ee2517 | 2026-12-19 | +4 | | |
+| reprise/c2-sens-essai-n-1219 | 16a26fc6fb | 2026-12-19 | +149 | | |
+| reprise/c2-corrige-delta-n-1219 | a463b2d3c3 | 2026-12-19 | +142 | | |
+| reprise/c2-a-partiels-1219 | 3d62f89aca | 2026-12-19 | +4 | | |
+| reprise/rollen-a35bis-1218 | d83bebe6a0 | 2026-12-19 | +1 | | |
+| reprise/mz-schnell-n-1219 | 1629017257 | 2026-12-19 | +2 | | |
+| reprise/c-maquette-zeit-1219 | ab454ab2a9 | 2026-12-19 | +1 | | |
+| reprise/c2-f44-variante-l-1219 | cb26896356 | 2026-12-19 | +6 | | |
+| reprise/c2-recette-n-plus-1219 | 40b1b73db8 | 2026-12-19 | +140 | | |
+| reprise/c2-integration-1219 | 16d58517dd | 2026-12-19 | +165 | | |
+| reprise/c2-a-ids-1219 | e8cab19fcc | 2026-12-19 | +766 | | |
+| reprise/c2-403-relance-n2-1219 | 258c99bea4 | 2026-12-19 | +161 | | |
+| reprise/c2-patch-bloquant-m-1219 | d1805cee7b | 2026-12-19 | +3 | | |
+| reprise/v2-modell-1218 | 2e0c67c347 | 2026-12-19 | +24 | | |
+| reprise/v2-recette-an-c1-1218 | ccae6f0f9f | 2026-12-19 | +5 | | |
+| reprise/c2-signalplan-cles-1219 | 1ef4e0853e | 2026-12-19 | +157 | | |
+| reprise/c2-essai-n-plus-1219 | 830bb310fd | 2026-12-19 | +155 | | |
+| reprise/c2-relecture-delta-n-1219 | 2e03e0c140 | 2026-12-19 | +140 | | |
+| reprise/c2-zugang-c1-1219 | c6ed9a0a3b | 2026-12-19 | +7 | | |
+| reprise/mz-schnell-1218 | 0d63f6b580 | 2026-12-19 | +3 | | |
+| reprise/c2-paie-jsx-1219 | 907ad3d40c | 2026-12-19 | +100 | | |
+| reprise/c2-bancs-paie-coupe-1219 | 0124fb722e | 2026-12-19 | +123 | | |
+| reprise/c2-lots-perdus-1219 | f3a584675a | 2026-12-19 | +688 | | |
+| reprise/terrain-app-reelle-1218 | 9d80f12be3 | 2026-12-19 | +1 | | |
+| reprise/c2-reprise-profil-double-1219 | e6cbdb62ce | 2026-12-19 | +128 | | |
+| reprise/c2-einmal-pur-1219 | fc5adecbc5 | 2026-12-19 | +122 | | |
+| reprise/c2-reprise-mutation-bancs-1219 | c66cbd69e7 | 2026-12-19 | +129 | | |
+| reprise/v2-mz-ba1-garde-1218 | 88ff55f7b8 | 2026-12-19 | +1 | | |
+| reprise/planspiel2-abdeckung-haeuser-1218 | d64fed23ef | 2026-12-19 | +1 | | |
+| reprise/c2-garde-hotes-1219 | 86f64c17fd | 2026-12-19 | +121 | | |
+| reprise/rouges-1218 | 6ecd55ec88 | 2026-12-19 | +21 | | |
+| reprise/c2-prod-l-chaine-1219 | f6f35ce866 | 2026-12-19 | +1 | | |
+| reprise/c2-preuves-lignes-1219 | 7e1f4c007c | 2026-12-19 | +117 | | |
+| reprise/c2-fiches-pose-n-1219 | b447f18723 | 2026-12-19 | +3 | | |
+| reprise/c2-zwei-tabs-c1-1219 | cf6c788c13 | 2026-12-19 | +2 | | |
+| reprise/c2-solveur-reprise-1219 | 5a385863f5 | 2026-12-19 | +126 | | |
+| reprise/c2-mutation-bancs-1219 | 09c96b00c3 | 2026-12-19 | +96 | | |
+| reprise/c2-maquette-1219 | e0241b4161 | 2026-12-19 | +1 | | |
+| reprise/c2-ecran-choix-1219 | a12d5ca8f6 | 2026-12-19 | +2 | | |
+| reprise/c2-rouges-pose-n-1219 | 85864e4dd9 | 2026-12-19 | +12 | | |
+| reprise/c2-rouges-base-1219 | aaa9e835d5 | 2026-12-19 | +84 | | |
+| reprise/c2-raccords-c1-1219 | 9c68d4e0bc | 2026-12-19 | +1 | | |
+| reprise/c2-stil-cle-1219 | 3c916207e1 | 2026-12-19 | +2 | | |
+| reprise/c2-audit-revue-1219 | 3d5b0e770f | 2026-12-19 | +96 | | |
+| reprise/c2-patchs-sql-1219 | 9e19230f4c | 2026-12-19 | +3 | | |
+| reprise/c2-patchs-pose-n-1219 | e038b136e6 | 2026-12-19 | +1 | | |
+| reprise/c2-r10-503600-1219 | e5598fdc15 | 2026-12-19 | +90 | | |
+| reprise/c2-patchs-js-1219 | 9822f93cfb | 2026-12-19 | +5 | | |
+| reprise/c2-banc-croise-1219 | 43cd2fc7c9 | 2026-12-19 | +95 | | |
+| reprise/c2-allumage-pose-n-1219 | 4131c4860a | 2026-12-19 | +2 | | |
+| reprise/c2-controle-pose-n-1219 | ef7fd5e623 | 2026-12-19 | +564 | | |
+| reprise/c2-patch-nurselbst-1219 | a69aaedfac | 2026-12-19 | +3 | | |
+| reprise/pose-m-rollen-1218 | c7874cccb6 | 2026-12-19 | +1 | | |
+| reprise/c2-relecture-pose-m-final-1219 | f43681aa06 | 2026-12-19 | +1 | | |
+| reprise/c2-relecture-sql-c2-1219 | c7795625ac | 2026-12-19 | +88 | | |
+| reprise/c2-manifeste-v2-1219 | 2cbe0c2900 | 2026-12-19 | +2 | | |
+| reprise/c2-langue-patches-1219 | d032535807 | 2026-12-19 | +2 | | |
+| reprise/pose-m-rollen-mz-1218 | 45481e7282 | 2026-12-19 | +1 | | |
+| reprise/c2-langsam-c1-1219 | a585afb311 | 2026-12-19 | +4 | | |
+| reprise/c2-zyklus-pur-1219 | 3e786ffbc1 | 2026-12-19 | +60 | | |
+| reprise/c2-403-c2-1219 | 7d1e2cfca2 | 2026-12-19 | +41 | | |
+| reprise/c2-relecture-c2-ecrans-1219 | cb443739d7 | 2026-12-19 | +52 | | |
+| reprise/c2-relecture-c2-ecrans-ba1-1219 | 80dcd56a6f | 2026-12-19 | +5 | | |
+| reprise/c2-audit-10-4-1219 | 4ba33dd918 | 2026-12-19 | +4 | | |
+| reprise/c2-sicht-ma-c2-1219 | 6360975adf | 2026-12-19 | +39 | | |
+| reprise/c2-relecture-c2-moteurs-1219 | 2714651643 | 2026-12-19 | +45 | | |
+| reprise/c2-petits-correctifs-1219 | b7684880d0 | 2026-12-19 | +43 | | |
+| reprise/c2-fristen-fragil-1219 | a6f77b358c | 2026-12-19 | +5 | | |
+| reprise/c2-zwei-tabs-c2-1219 | 3ad87d1cc7 | 2026-12-19 | +33 | | |
+| reprise/c2-montages-1219 | b64f7bc5ef | 2026-12-19 | +1 | | |
+| reprise/c2-allumage-ordre-1219 | a1276853ce | 2026-12-19 | +1 | | |
+| reprise/c2-pilot-p3-1219 | cc7e048099 | 2026-12-18 | +41 | | |
+| reprise/quellen-null-2-1218 | fcea52f8a2 | 2026-12-18 | +1 | | |
+| reprise/c2-relecture-pose-n-1219 | 0697a99276 | 2026-12-18 | +1 | | |
+| reprise/c2-relecture-migrations-m-1219 | 92e63d7935 | 2026-12-18 | +1 | | |
+| reprise/c2-abwaegung-rang-1219 | 77bbaba382 | 2026-12-18 | +6 | | |
+| reprise/c2-bestaetigung-verantwortlich-1219 | ed3e45d052 | 2026-12-18 | +3 | | |
+| reprise/c2-recette-an-1219 | a256184cca | 2026-12-18 | +39 | | |
+| reprise/c2-relecture-c1-pose-m-1219 | 339e7515dd | 2026-12-18 | +1 | | |
+| reprise/c2-kontinuitaet-experte-1219 | 552a36ae5a | 2026-12-18 | +3 | | |
+| reprise/c2-ziel-haus-1219 | 596e2e2bd6 | 2026-12-18 | +11 | | |
+| reprise/c2-pilot-validierung-1219 | e70ee156d4 | 2026-12-18 | +4 | | |
+| reprise/c2-relecture-c1-pose-l-1219 | 5bc46b40ed | 2026-12-18 | +1 | | |
+| reprise/c2-livraison-1219 | 6d358f42dd | 2026-12-18 | +3 | | |
+| reprise/c2-pilot-branche-1219 | 00d2f3c3b2 | 2026-12-18 | +3 | | |
+| reprise/c2-zwilling-graphe-1219 | 982d547d1b | 2026-12-18 | +3 | | |
+| reprise/c2-inverse-reel-1219 | 221143c4ed | 2026-12-18 | +4 | | |
+| reprise/c2-besoins-1219 | 6416bc0060 | 2026-12-18 | +2 | | |
+| reprise/c2-audit-reste-1219 | 6fc8265c8a | 2026-12-18 | +1 | | |
+| reprise/c2-paie-garde-1219 | 855d623a5d | 2026-12-18 | +1 | | |
+| reprise/c2-langue-1219 | 6697356a37 | 2026-12-18 | +1 | | |
+| reprise/planspiel3-e8-1218 | 57c2dc7242 | 2026-12-18 | +1 | | |
+| reprise/c2-zwilling-reel-1219 | ba42524cac | 2026-12-18 | +2 | | |
+| reprise/c2-getestet-1219 | 2bd66f277b | 2026-12-18 | +2 | | |
+| reprise/c2-solveur-schnell-1219 | 059a6eb9b8 | 2026-12-18 | +3 | | |
+| reprise/c2-solveur-1219 | fb0329a48d | 2026-12-18 | +6 | | |
+| reprise/c2-perf-1219 | b233e7a9f3 | 2026-12-18 | +1 | | |
+| reprise/v2-raccord-ma-recette-1218 | 70b925367d | 2026-12-18 | +3 | | |
+| reprise/v2-einstellung-1218 | 1d5cce59b4 | 2026-12-18 | +12 | | |
+| reprise/v2-mz-d1-1218 | 04a67f68d9 | 2026-12-18 | +5 | | |
+| reprise/b-garde-paie-k-1218 | a4703a3771 | 2026-12-18 | +1 | | |
+| reprise/b-garde-paie-1218 | e27ce30743 | 2026-12-18 | +1 | | |
+| reprise/b59-pont-netz-1218 | 78f8a7c2f6 | 2026-12-18 | +12 | | |
+| reprise/b58-pont-plan-1218 | ef63301812 | 2026-12-18 | +10 | | |
+| reprise/v2-warum-1218 | 16b3b8ec31 | 2026-12-18 | +6 | | |
+| reprise/planspiel-live-1218 | 5e22ba214a | 2026-12-18 | +9 | | |
+| reprise/b57-pont-res-1218 | 71a7763f27 | 2026-12-18 | +5 | | |
+| reprise/etude-v2-3-1218 | d52687b809 | 2026-12-18 | +168 | | |
+| reprise/etude-v2-2-1218 | ea861c1ee8 | 2026-12-18 | +170 | | |
+| reprise/etude-v2-1-1218 | 71cf612f39 | 2026-12-18 | +168 | | |
+| reprise/c8-k7-trous-1217 | ac83da2c3f | 2026-12-18 | +11 | | |
+| reprise/v2-raccord-l7-1218 | b4d6821fb0 | 2026-12-18 | +3 | | |
+| reprise/v2-raccord-l6-1218 | ee056bbba6 | 2026-12-18 | +1 | | |
+| reprise/b53-auto-max-nachzug-1217 | edbfe25f8d | 2026-12-18 | +1 | | |
+| reprise/c25-hotfix-antraege-css-1217 | e6cc2de1ff | 2026-12-17 | +2 | | |
+| reprise/c8-k6-signale-katalog-1217 | 788825034c | 2026-12-17 | +5 | | |
+| reprise/c8-k5-tb-lohn-1217 | 9bccc1724d | 2026-12-17 | +2 | | |
+| reprise/hotfix-mein-zwilling-1217 | 2a76e1a9ce | 2026-12-17 | +1 | | |
+| reprise/c9-v2-1217 | d346e47ce4 | 2026-12-17 | +2 | | |
+| reprise/planspiel-korrektur-1216 | de39631b80 | 2026-12-17 | +2 | | |
+| reprise/recup-historique-1217 | b2c1fb1b57 | 2026-12-17 | +5 | | |
+
+## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
+Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
+(360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
+0 texte tronqué, 0 chevauchement, contraste ≥ 4,5, cibles ≥ 2,75rem, 0 erreur de page, aucun montant de paie, aucun motif d'absence,
+aucune ville pour un MA) — script de PLANSPIEL-3 `scripts/planspiel-1219/visuel-390.mjs` étendu à la clé.
+JAMAIS allumées (ordre du Chef / règles) : autopilot:lohn_1214, autopilot:paie_1214, autopilot:geld_1214 (à confirmer : argent), autopilot_terrain_1214:meldung_gf (« non pour l'instant »), toute clé de paie ou de Projekte, clés de banc (innen:quatsch, innen:gibtsnicht, v2:s1, v2fall:1, perf:tout_neuf…).
+Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*), C (fix:/perf:/tagesbericht/netz/zwilling : effet moteur, pas d'écran → bancs AUS/AN).
+
+| clé | écran / effet | vérif CSS (qui, sha du rapport) | staging | prod |
+|---|---|---|---|---|
+| autopilot:geld_1214 | | | | |
+| autopilot:ln_1214 | | | | |
+| autopilot:lohn_1214 | | | | |
+| autopilot:paie_1214 | | | | |
+| autopilot:selbst_1214 | | | | |
+| autopilot_terrain_1214:meldung_gf | | | | |
+| concept:v2_assistent_1218 | | | | |
+| concept:v2_audit16_1218 | | | | |
+| concept:v2_audit_terrain_1218 | | | | |
+| concept:v2_audit_zwilling_1218 | | | | |
+| concept:v2_befund_l2_1218 | | | | |
+| concept:v2_echte_daten_1217 | | | | |
+| concept:v2_ecran_dossier_1217 | | | | |
+| concept:v2_ecran_krise_1217 | | | | |
+| concept:v2_ecran_lage_1217 | | | | |
+| concept:v2_ecran_lage_voll_1218 | | | | |
+| concept:v2_ecran_modi_1218 | | | | |
+| concept:v2_ecran_mz_1217 | | | | |
+| concept:v2_ecran_selbst_1217 | | | | |
+| concept:v2_ecran_stadt_1217 | | | | |
+| concept:v2_ecran_steuerung_1218 | | | | |
+| concept:v2_ecran_szenarien_1218 | | | | |
+| concept:v2_ecran_terrain_1217 | | | | |
+| concept:v2_ecran_vergleich_1217 | | | | |
+| concept:v2_ecran_wochenplan_1217 | | | | |
+| concept:v2_ereignisse_r10_1218 | | | | |
+| concept:v2_ergebnis_1218 | | | | |
+| concept:v2_erinnerung_sofort_1218 | | | | |
+| concept:v2_krise_finition_1218 | | | | |
+| concept:v2_krise_voll_1218 | | | | |
+| concept:v2_lage_gesten_1218 | | | | |
+| concept:v2_lage_kopf_details_1218 | | | | |
+| concept:v2_libellen_1218 | | | | |
+| concept:v2_modell_1218 | | | | |
+| concept:v2_pilot_1218 | | | | |
+| concept:v2_quellen_zeit_1218 | | | | |
+| concept:v2_selbst_faelle_1217 | | | | |
+| concept:v2_signale_1218 | | | | |
+| concept:v2_terrain_l1_1218 | | | | |
+| concept:v2_vergleich_tranche_1218 | | | | |
+| concept:v2_warum_1218 | | | | |
+| concept:v2_zwilling_echt_1218 | | | | |
+| concept:v2_zwilling_suite_1218 | | | | |
+| fix:ma_suche_ersatz_1218 | | | | |
+| fix:planungspanel_1218 | | | | |
+| fix:zeit_berlin_ma_1218 | | | | |
+| innen:baustelle | | | | |
+| innen:fuhrpark | | | | |
+| innen:gibtsnicht | | | | |
+| innen:material | | | | |
+| innen:quatsch | | | | |
+| innen:zwilling | | | | |
+| netz:0 | | | | |
+| netz:1 | | | | |
+| netz:a1 | | | | |
+| netz:app_config_wache | | | | |
+| netz:erinnerung | | | | |
+| netz:gf | | | | |
+| netz:leitung | | | | |
+| netz:qe_saisie_1202 | | | | |
+| netz:testmodus_1201 | | | | |
+| netz:unbekannt | | | | |
+| netz:vertretung | | | | |
+| netz:x | | | | |
+| netz:z | | | | |
+| perf:lauf_worker_1218 | | | | |
+| perf:tout_neuf | | | | |
+| planspiel:audit_1218 | | | | |
+| planspiel:baustellen_1218 | | | | |
+| planspiel:design_premium_1218 | | | | |
+| planspiel:innen_ansicht_1218 | | | | |
+| planspiel:innen_antraege_1218 | | | | |
+| planspiel:innen_baustelle_1218 | | | | |
+| planspiel:innen_berichte_1218 | | | | |
+| planspiel:innen_fahrgemeinschaft_1218 | | | | |
+| planspiel:innen_finanzen_1218 | | | | |
+| planspiel:innen_fuhrpark_1218 | | | | |
+| planspiel:innen_kommunikation_1218 | | | | |
+| planspiel:innen_kraftstoff_1218 | | | | |
+| planspiel:innen_material_1218 | | | | |
+| planspiel:innen_mitarbeiter_1218 | | | | |
+| planspiel:innen_profile_1218 | | | | |
+| planspiel:innen_projekte_1218 | | | | |
+| planspiel:innen_qm_1218 | | | | |
+| planspiel:innen_signale_1218 | | | | |
+| planspiel:innen_unterkunft_1218 | | | | |
+| planspiel:innen_verwaltung_1218 | | | | |
+| planspiel:innen_wochenplan_1218 | | | | |
+| planspiel:innen_zwilling_1218 | | | | |
+| planspiel:jumeau_live_1218 | | | | |
+| planspiel:katalog_1217_1218 | | | | |
+| planspiel:ohne_maquette_1218 | | | | |
+| planspiel:pupitre_1217 | | | | |
+| planspiel:pupitre_motor_1217 | | | | |
+| planspiel:pupitre_regeln_1217 | | | | |
+| planspiel:pupitre_stopp_1217 | | | | |
+| planspiel:quartier_autopilot_1218 | | | | |
+| planspiel:quartiere_echt_1218 | | | | |
+| tagesbericht:ansicht | | | | |
+| tagesbericht:aufbewahrung_loeschen | | | | |
+| tagesbericht:datenschutz | | | | |
+| tagesbericht:heute | | | | |
+| tagesbericht:irgendwas | | | | |
+| tagesbericht:p1 | | | | |
+| tagesbericht:p2 | | | | |
+| tagesbericht:schrift | | | | |
+| tagesbericht:schriftgroesse | | | | |
+| v2:befund_glocke_ohne_betrag | | | | |
+| v2:boot_auto_neu_laden | | | | |
+| v2:lohn_seg | | | | |
+| v2:ma_schlank | | | | |
+| v2:outbox_idb | | | | |
+| v2:read_from | | | | |
+| v2:read_from_lokal | | | | |
+| v2:s1 | | | | |
+| v2:schalter_gemerkt | | | | |
+| v2:schreib_quittung | | | | |
+| v2:write_to | | | | |
+| v2fall:1 | | | | |
+| zwilling:material_klassement_1213 | | | | |
+| zwilling:netz_reiter | | | | |
+| zwilling:neuer_auftrag | | | | |
+| zwilling:projekt_vorlage | | | | |
+| zwilling:q1_regelschleife | | | | |
+| zwilling:q2_konzept_1213x | | | | |
+| zwilling:sim_absicht | | | | |
+| zwilling_zeile_profile:157 | | | | |
