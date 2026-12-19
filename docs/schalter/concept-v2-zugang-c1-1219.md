@@ -11,7 +11,7 @@ Am Schreibtisch ändert sich nichts. Ein Mitarbeiter-Konto sieht diese Bildschir
 **Rückweg** : clé absente ou ≠ "an" → `ZugangC1Stil` rend `null` (V2Stil = une seule `<style>`, la feuille V2E, à l'octet)
 et `lageKetteStil()` rend l'objet d'avant `{ listStyle: "none", margin: 0, padding: 0 }`. Banc
 `zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` : empreintes sha256 de Lage voll, Lage, Dossier et Krise (P) clé AUS =
-celles de la pose m (origin/reprise/pose-1218-m @ 2a5c88e806). Aucune migration, aucune donnée.
+celles de la pose m (origin/reprise/pose-1218-m @ 2a5c88e806). App identisch (unverändert). Aucune migration, aucune donnée.
 
 ## Ce que fait la clé
 - Feuille voisine `zugangc1/ZugangC1Stil.jsx`, posée par `V2Stil` (Teile.jsx) après la feuille V2E :

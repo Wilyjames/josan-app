@@ -43,7 +43,7 @@ facultative (son bouton « Erneut lesen » est réutilisé).
 
 **Rückweg** : clé absente ou ≠ "an" (« aus », « AN », « true », « », « ein ») → Steuerung, Szenarien, Modi, Strategie et Büro
 rendent exactement la même chose qu'avant, à l'octet, même si l'adresse porte `v2zfrage`/`v2zmodus` : l'adresse n'est ni lue
-ni écrite (banc ①).
+ni écrite (banc ①). App identisch (unverändert).
 
 **Paie** : rien. Aucun fichier de paie importé (banc `src/modules/v2/__tests__/keine-paie.test.js`).
 
