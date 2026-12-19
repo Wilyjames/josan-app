@@ -62,3 +62,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:42Z	c3/rouges-essai-b-1219	7a326d0950	K-ROUGES-B	C3	CONTROLE-OK	-	-	base 2b0364e542 (7 commits)
 2026-12-19T11:46Z	c3/r5-domaenen-1219	b6709e20c4	K-R5	C3	CONTROLE-OK	-	concept:v2_domaenen_alle_1219	base e47cec2c41 (7 commits)
 2026-12-19T11:46Z	reprise/c3-dossier-warum-1219	b841ab01ee	K-DOSSIER-WARUM	C3	CONTROLE-OK	-	concept:v2_dossier_warum_1219	base e47cec2c41 (4 commits)
+2026-12-19T11:47Z	c3/recette60-1219	1fbb84469f	K-RECETTE60	C3	CONTROLE-OK	-	-	base 8e293b7b21 (7 commits)
+2026-12-19T11:47Z	c3/rouges-essai-b-1219	41f9e4dd48	K-ROUGES-B	C3	CONTROLE-OK	-	-	base 2b0364e542 (9 commits)
+2026-12-19T11:48Z	c3/r4-signale-1219	64aced8c88	K-R4	C3	REFUS	20261219681900_v2_signal_kreislauf_1219.sql	concept:v2_signal_kreislauf_1219,v2:s1b	clé(s) sans fiche docs/schalter ; base e47cec2c41 (7 commits) ; sans fiche: v2:s1b
