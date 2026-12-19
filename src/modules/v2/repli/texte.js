@@ -34,6 +34,31 @@ export function aenderungOhneQuelle(r, welt) {
   return { ...r, moeglicheTermine: [], spalten, nichtGelesen: q };
 }
 
+/** §7.7 · aenderung.js:101 — `annahmenAB(welt, a, b)` : jamais « 0 Std. bereit » ni « dieselbe Deckung » sans source personnel.
+ *  Les deux welt sont celles des variantes (welt + a, welt + b) : leurs sources, lues dans `r.a/r.b.ergebnis.personal.quellen`.
+ *  Les hypothèses (annahmen) restent ; les heures, les différences et les états protégés d'une variante non lue → « nicht gemessen ». */
+export function annahmenOhneQuelle(r) {
+  const qv = (v) => nichtGelesen(v && v.ergebnis && v.ergebnis.personal && v.ergebnis.personal.quellen);
+  const qa = r ? qv(r.a) : [], qb = r ? qv(r.b) : [];
+  if (!qa.length && !qb.length) return r;
+  const q = [...new Set([...qa, ...qb])].sort();
+  const ng = nichtGelesenText(q);
+  const ohne = (v, qx) => {
+    if (!qx.length) return v;
+    const t = `nicht gemessen – ${nichtGelesenText(qx)}`;
+    const summe = (s) => ({ ...s, minutenBereit: null, minutenBedingt: null, minutenExponiert: null, minutenBetroffen: null, text: t });
+    return { ...v, nichtGelesen: qx, kurz: { ...v.kurz, summe: summe(v.kurz.summe) }, ergebnis: { ...v.ergebnis, summe: summe(v.ergebnis.summe) } };
+  };
+  const a = ohne(r.a, qa), b = ohne(r.b, qb);
+  const an = r.annahmen;
+  const teil = (v, l) => `${v.name}: ${l.length ? l.join("; ") : "keine Annahme geändert"}.`;
+  const geschuetzt = r.geschuetzt.map((g) => ({ ...g, a: qa.length ? null : g.a, b: qb.length ? null : g.b, basis: null }));
+  const text = `${teil(a, an.a)} ${teil(b, an.b)} `
+    + (r.geschuetzt.length ? `Geschützte Einsätze: nicht gemessen – ${ng}.` : "Keine geschützten Einsätze.")
+    + ` ${a.name}: ${a.kurz.summe.text}. ${b.name}: ${b.kurz.summe.text}.`;
+  return { ...r, a, b, gleich: null, unterschiede: [], geschuetzt, nichtGelesen: q, text };
+}
+
 /** §7.7 · teamNachweis.js:150 — ni « 0 Std. … bereit », ni « alle Posten sind gemeinsam besetzbar » ; aucun poste lu → « nicht gelesen ». */
 export function teamOhneQuelle(o, eingabe) {
   const q = o ? nichtGelesen(o.quellen, Array.isArray(eingabe && eingabe.pflichtQuellen) ? eingabe.pflichtQuellen : null) : [];

@@ -21,7 +21,8 @@ import { V2_CONSTATS_REPLI, repliAn } from "../../modules/v2/repli/schalter.js";
 import { nichtGelesen } from "../../modules/v2/repli/texte.js";
 import { V2TerrainLeitung } from "../../modules/v2/ansicht/terrain/V2TerrainLeitung.jsx";
 import { termineAusFenster } from "../../modules/v2/szenario/index.js";
-import { aenderungBeziffern } from "../../modules/v2/szenario/equipe.js";
+import { aenderungBeziffern, annahmenAB } from "../../modules/v2/szenario/equipe.js";
+import { annahmenAB as annahmenMotor } from "../../modules/v2/szenario/aenderung.js";
 import { teamPruefen } from "../../modules/v2/personal/equipe.js";
 import { personalEingabeAusApp } from "../../modules/v2/personal/lesen/quellen.js";
 import { antwortPruefen } from "../../modules/v2/personal/antwortTor.js";
@@ -176,6 +177,54 @@ describe("§7.7 · aenderung.js — la modification chiffrée ne dit jamais « m
     expect(k.spalten.map((s) => s.text)).not.toEqual(reel.spalten.map((s) => s.text));
     for (const x of [...IDS, "KB1", "Q5", "Q6"]) expect(json(k)).not.toContain(x);
     AUS(); expect(json(aenderungBeziffern(welt09(), VORLAGE, termine()))).toBe(json(k));
+  });
+});
+
+//  I164b · aenderung.js:101 — annahmenAB : l'A/B ne dit jamais « 0 Std. bereit » sans source (porte szenario/equipe.js)
+describe("§7.7 · annahmenAB — jamais « 0 Std. bereit » ni « dieselbe Deckung » sans source", () => {
+  const nbAm = (seg, id) => ({ engagementId: id, baustelle: "NB-5850", segment: seg, posten: VORLAGE.posten });
+  const ab = () => { const [di, mi] = termine(); return [{ name: "Dienstag", plusEngagements: [nbAm(di, "NB-5850@DI")] }, { name: "Mittwoch", plusEngagements: [nbAm(mi, "NB-5850@MI")] }]; };
+  const NG = "nicht gemessen – Daten nicht gelesen: ";
+  it("① réel : les vraies heures des deux variantes, identiques au moteur et à l'octet de la clé AUS", () => {
+    relais77();
+    const an = annahmenAB(lesen77().welt, ...ab());
+    expect(an.text).toContain("Dienstag: 19 Std. bereit, 0 Std. unter Bedingungen, 19 Std. nicht möglich (von 38 Std.). Mittwoch: 38 Std. bereit");
+    expect(an.text).not.toContain("nicht gelesen");
+    expect(json(an)).toBe(json(annahmenMotor(lesen77().welt, ...ab())));
+    AUS(); expect(json(annahmenAB(lesen77().welt, ...ab()))).toBe(json(an));
+  });
+  it("② source manquante : « nicht gemessen – Daten nicht gelesen: … », aucun « bereit » ni heure chiffrée ; les hypothèses restent", () => {
+    const r0 = annahmenAB(lesen77().welt, ...ab());
+    expect(r0.text).toBe("Dienstag: + Einsatz NB-5850@DI am 2026-12-22. Mittwoch: + Einsatz NB-5850@MI am 2026-12-23. Keine geschützten Einsätze. "
+      + `Dienstag: ${NG}Abwesenheiten, Qualifikationen, Stammdaten, Wochenplan. Mittwoch: ${NG}Abwesenheiten, Qualifikationen, Stammdaten, Wochenplan.`);
+    expect(r0.text).not.toMatch(/bereit|möglich|dieselbe Deckung|Unterschiede/);
+    expect(r0.text).not.toMatch(ZAHL_STD);
+    expect(r0.a.kurz.summe.minutenBereit).toBeNull(); expect(r0.b.ergebnis.summe.minutenBereit).toBeNull();
+    expect(r0.gleich).toBeNull(); expect(r0.unterschiede).toEqual([]);
+    expect(r0.nichtGelesen).toContain("Wochenplan");
+    for (const x of [...IDS, "KB1", '"R-A"', "Testdaten"]) expect(json(r0)).not.toContain(x);
+    AUS();
+    const k = annahmenAB(lesen77().welt, ...ab());
+    expect(k.text).toContain("Dienstag: 0 Std. bereit");   // le constat d'origine sous la clé AUS
+    expect(json(k)).toBe(json(annahmenMotor(lesen77().welt, ...ab())));   // AUS = le moteur, à l'octet
+  });
+  it("② une seule variante sans source (welt de B ≠ welt de A) : A garde ses heures, B « nicht gemessen »", () => {
+    relais77();
+    const [a, b] = ab();
+    const bOhne = { ...b, aendern: (w) => { w.personal.quellen = { ...w.personal.quellen, Wochenplan: "nicht gelesen" }; } };
+    const r1 = annahmenAB(lesen77().welt, a, bOhne);
+    expect(r1.text).toContain("Dienstag: 19 Std. bereit");
+    expect(r1.text).toContain(`Mittwoch: ${NG}Wochenplan.`);
+    expect(r1.a.nichtGelesen).toBeUndefined(); expect(r1.b.nichtGelesen).toEqual(["Wochenplan"]);
+    AUS(); expect(annahmenAB(lesen77().welt, a, bOhne).text).not.toContain("nicht gemessen");
+  });
+  it("③ Kopie forcée (monde fictif ch. 09) : ≠ réel, rien du réel ; la clé n'y change rien (à l'octet)", () => {
+    relais77();
+    const reel = annahmenAB(lesen77().welt, ...ab());
+    const k = annahmenAB(welt09(), ...ab());
+    expect(k.text).not.toBe(reel.text);
+    for (const x of [...IDS, "KB1", "Q5", "Q6"]) expect(json(k)).not.toContain(x);
+    AUS(); expect(json(annahmenAB(welt09(), ...ab()))).toBe(json(k));
   });
 });
 
