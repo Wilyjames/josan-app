@@ -73,7 +73,8 @@ describe("① clé AUS : le calcul d'avant", () => {
     const vAlt = prod("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n"), vNeu = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n");
     expect(vAlt.length).toBe(vNeu.length);
     const anders = vNeu.filter((l, i) => l !== vAlt[i]);
-    expect(anders).toHaveLength(15); expect(anders.filter((l) => /UngeleseneBestaetigung/.test(l))).toHaveLength(3); expect(anders.filter((l) => /rechnungAm|data-v2-rechnung/.test(l))).toHaveLength(2);   // + 2 lignes R2 R-8   // + 3 lignes I161b (19.12, fix:v2_bestaetigt_ungelesen_1219)
+    expect(anders).toHaveLength(17); expect(anders.filter((l) => /datumDe|datum1219/.test(l))).toHaveLength(3);   // + 2 lignes fix:v2_r2_datum_1219 (import, « Stand ») ; la 3e (Experte) est la ligne R-8 déjà comptée
+    expect(anders.filter((l) => /UngeleseneBestaetigung/.test(l))).toHaveLength(3); expect(anders.filter((l) => /rechnungAm|data-v2-rechnung/.test(l))).toHaveLength(2);   // + 2 lignes R2 R-8   // + 3 lignes I161b (19.12, fix:v2_bestaetigt_ungelesen_1219)
     expect(anders.filter((l) => !/kopieGesperrt|UngeleseneBestaetigung|rechnungAm|data-v2-rechnung/.test(l) && /NULL-STATT-0|lageGelesen|quelle && quelle\.verdikte|h\.anzahl == null \|\|/.test(l))).toHaveLength(7);
     expect(anders.filter((l) => /kopieGesperrt/.test(l))).toHaveLength(3);
   });
