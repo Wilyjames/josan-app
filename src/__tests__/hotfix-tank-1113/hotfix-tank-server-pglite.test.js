@@ -9,6 +9,7 @@
 //  ④ anon : la garde ne s'exécute pas (42501) ; rejouée : identique ; AUS = la règle d'avant, mot pour mot ; ROLLBACK.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -222,7 +223,7 @@ describe("HOTFIX TANK · serveur : une Schicht = une demande vivante ; corriger 
     expect(r1.teile.anfragen.ein.regeln[0]).toEqual(avant.teile.anfragen);
     const nTrg = async () => +(await mit.query("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal")).rows[0].n;
     const n1 = await nTrg();
-    await mit.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+    await mit.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
     expect(await lire(mit)).toEqual(r1);
     expect(await nTrg()).toBe(n1);
     await mit.exec("update public.app_state_ma_schreibregel set regel = jsonb_set(regel, '{teile,anfragen}', regel #> '{teile,anfragen,aus}') where muster = 'state:fuelreq' and regel #>> '{teile,anfragen,schalter}' = 'kraftstoff:anfrage_korrektur'");

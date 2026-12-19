@@ -14,6 +14,7 @@
 //     un message vide ou « netz » n'envoie rien ; la carte joint les messages (mitMeldung), tolérante sans serveur.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
@@ -127,7 +128,7 @@ describe("N1 · le compteur des refus garde leur message", () => {
 
   it("⑤ l'inverse : l'ancien corps (« m » ignoré), la colonne et ses messages restent", async () => {
     await db.exec("begin");
-    await db.exec(fs.readFileSync("supabase/rollback/20261213600400_n1_client_fehler_meldung_inverse.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261213600400_n1_client_fehler_meldung_inverse.sql", "utf8")));
     await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.ma.sub, role: "authenticated" })]);
     await db.exec("set local role authenticated");
     await q("select public.client_fehler_zaehlen($1::jsonb)", [J([{ ziel: "kv:state:fuelreq", sqlstate: "23514", k: 1, m: "neu" }])]);

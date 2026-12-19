@@ -11,6 +11,7 @@
 //  decor finissent par differer, et alors deux bancs ne mesurent plus la meme
 //  base.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -33,7 +34,7 @@ export function migrationsListe() {
 
 /** Joue un fichier de migration, et NOMME celui qui tombe. */
 export async function spielen(db, f) {
-  try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+  try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
   catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
 }
 

@@ -9,6 +9,7 @@
 //   ③ anon refusé ; sans lecteur 0 ; bornes ; STABLE, invoker ; rien d'écrit ; rejouable.
 //  ROUGE SANS LA MIGRATION (EXT38_OHNE=1). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
@@ -106,7 +107,7 @@ describe("EXT-38 P11 tables — chat_ungelesen_tabellen", () => {
     const vorher = (await q("select count(*)::int n, max(letzte_lesung_am)::text m from public.konversation_teilnehmer"))[0];
     await als(SUB[ROLLEN[1]], () => rpc(KONVS));
     expect((await q("select count(*)::int n, max(letzte_lesung_am)::text m from public.konversation_teilnehmer"))[0]).toEqual(vorher);
-    await db.exec(readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     expect((await q("select count(*)::int n from pg_proc where proname = 'chat_ungelesen_tabellen'"))[0].n).toBe(1);
   });
 });

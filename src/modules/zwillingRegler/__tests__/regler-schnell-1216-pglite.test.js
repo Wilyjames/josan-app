@@ -5,6 +5,7 @@
 //   ② clé AN : moins de temps (mesuré, chiffres dans la sortie du banc) ; l'inverse remet les corps de 20261213140000
 //  DONNÉES INVENTÉES (comptes de banc _welt.js).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -80,7 +81,7 @@ describe("② moins de temps ; l'inverse", () => {
     expect(an).toBeLessThan(aus);
   });
   it("l'inverse remet les corps d'hier", async () => {
-    await W.exec(fs.readFileSync("supabase/rollback/20261216100200_zwilling_regler_schnell_inverse.sql", "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261216100200_zwilling_regler_schnell_inverse.sql", "utf8")));
     for (const f of ["zwilling_netz_stufe", "zwilling_autonomie_einheitlich"]) {
       expect((await q("select pg_get_functiondef(p.oid) d from pg_proc p where p.proname = $1", [f]))[0].d).not.toContain("regler_schnell");
     }

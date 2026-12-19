@@ -9,6 +9,7 @@
 //   ③ la fonction n'est exécutable par personne ; rejouable.
 //  ROUGE SANS LA MIGRATION (EXT32_STAND_OHNE=1). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
@@ -96,7 +97,7 @@ describe("EXT-32 P15 (a) — le compteur tenu au serveur", () => {
     for (const r of ["anon", "authenticated"])
       for (const f of ["eventlog_stand_nachfuehren()", "eventlog_stand_setzen()"])
         expect((await q("select has_function_privilege($1, $2, 'execute') d", [r, "public." + f]))[0].d, `${r} ${f}`).toBe(false);
-    await db.exec(readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     // 28.10.2026 : triggers PAR INSTRUCTION (insert, update, delete — une insertion en masse ne recompte plus N fois) : 2 → 3.
     expect((await q("select tgname from pg_trigger where tgname like 'trg_39_eventlog_stand%' order by 1")).map((r) => r.tgname))
       .toEqual(["trg_39_eventlog_stand_neu", "trg_39_eventlog_stand_upd", "trg_39_eventlog_stand_weg"]);

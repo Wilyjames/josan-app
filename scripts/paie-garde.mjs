@@ -75,12 +75,38 @@ function zerlegen(cmd, args) {
   if (args === undefined || !Array.isArray(args)) { const teile = String(cmd).trim().split(/\s+/); return { bin: teile[0], argv: teile.slice(1) }; }
   return { bin: String(cmd), argv: args.map(String) };
 }
-function vorher({ bin, argv }, input) {
+// C 1219d (rappel COORD2 11:39Z, incident QUELLEN) — sous le SURVEILLANT (gardeKind(cp, …, { pathspecStreng: true })) un `git grep`
+// n'est permis que si ses pathspecs EXCLUENT la paie (« :(exclude,icase,glob)**/lohn* », tout dossier *lohn*
+// « :(exclude,icase,glob)**/*lohn*/** » — src/__tests__/app-audit-lohn-*/ compris —, et « :!src/lib/woche.js »), ou s'il ne vise QUE des chemins dont aucun nom
+// de fichier n'est de la paie (git ls-files : des NOMS, jamais un contenu). Sinon : refusé avant de partir.
+const AUSSCHLUSS = (a) => /^:(\([^)]*exclude[^)]*\)|!|\^)/.test(a);
+function grepPathspecsOk(argv, lsFiles) {
+  const i = argv.indexOf("grep"); const rest = argv.slice(i + 1);
+  const dd = rest.indexOf("--");
+  let specs;
+  if (dd >= 0) specs = rest.slice(dd + 1);
+  else {
+    const mitE = rest.some((a) => a === "-e" || a === "-f" || /^--(regexp|file)(=|$)/.test(a));
+    const pos = []; for (let k = 0; k < rest.length; k++) { const a = rest[k]; if (a === "-e" || a === "-f" || a === "--and" || a === "--or") { if (a === "-e" || a === "-f") k++; continue; } if (a.startsWith("-")) continue; pos.push(a); }
+    specs = (mitE ? pos : pos.slice(1)).filter((a) => AUSSCHLUSS(a) || a.includes("/") || a.includes("*") || a.includes("."));   // un rev (HEAD, sha) n'est pas un chemin
+  }
+  const aus = specs.filter(AUSSCHLUSS), ein = specs.filter((a) => !AUSSCHLUSS(a));
+  const hat = (re) => aus.some((a) => re.test(a));
+  const voll = hat(/icase[^)]*\)\*\*\/lohn\*$|^:\([^)]*icase[^)]*glob[^)]*\)\*\*\/lohn\*$|^:\([^)]*glob[^)]*icase[^)]*\)\*\*\/lohn\*$/)
+    && hat(/icase[^)]*\)\*\*\/\*lohn\*\/\*\*$|^:\([^)]*glob[^)]*icase[^)]*\)\*\*\/\*lohn\*\/\*\*$/)   // tout DOSSIER *lohn* (src/modules/lohn, src/__tests__/app-audit-lohn-*/…)
+    && hat(/src\/lib\/woche\.js$/);
+  if (voll) return true;
+  if (!ein.length) return false;                                   // tout l'arbre sans exclusion complète
+  if (ein.some((a) => istPaieStreng(a))) return false;
+  const namen = lsFiles(ein); return !namen.some((n) => istPaieStreng(n));
+}
+function vorher({ bin, argv }, input, streng = null) {
   const name = bin.split("/").pop();
   if (name === "git") {
     const sub = argv.find((a) => !a.startsWith("-")) || "";
     if (!INHALT_GIT.has(sub) || (sub === "log" && !argv.some((a) => /^(-p|-u|--patch|-L.*|--word-diff.*|--full-diff)$/.test(a)))) return { name, sub: sub === "log" ? "log-meta" : sub };   // log sans patch : métadonnées seules
     const erlaubt = globalThis[ANWENDEN] === true;
+    if (streng && sub === "grep" && !grepPathspecsOk(argv, streng)) throw new PaieKind("git grep sans exclusion de la paie (pathspec :(exclude,icase,glob)**/lohn* …)");
     for (const a of argv) if (pfadartig(a) && vise(a) && !(erlaubt && !istPaie(a.slice(a.indexOf(":") + 1)))) throw new PaieKind(`git ${sub} ${a.split("/").pop()}`);
     if (sub === "cat-file" && input != null) for (const z of String(input).split("\n").filter(Boolean)) {
       const code = istPaie(z.slice(z.indexOf(":") + 1)) || paieBlobs.has(z.trim() + "#code");
@@ -120,7 +146,8 @@ function nachher(k, out) {
     if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`);
   }
 }
-export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
+export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false, pathspecStreng = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
+  const lsRoh = cp.execFileSync; const streng = pathspecStreng ? (specs) => String(lsRoh.call(cp, "git", ["ls-files", "-z", "--", ...specs], { encoding: "utf8", maxBuffer: 1 << 28 })).split("\0").filter(Boolean) : null;
   const syncs = { execFileSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}],
     execSync: (c, o) => [zerlegen(c), o || {}],
     spawnSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}] };
@@ -128,7 +155,7 @@ export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = fals
     const orig = cp[n];
     cp[n] = function (...r) {
       if (!aktiv()) return orig.apply(this, r);
-      const [c, o] = parse(...r); const k = vorher(c, o.input);
+      const [c, o] = parse(...r); const k = vorher(c, o.input, streng);
       let res = orig.apply(this, r);
       if (versteckt) { const roh = n === "spawnSync" ? res && res.stdout : res; const v = verstecken(k, roh); if (v !== undefined) { if (n === "spawnSync") res = { ...res, stdout: v }; else res = v; } }
       nachher(k, n === "spawnSync" ? res && res.stdout : res);
@@ -137,7 +164,7 @@ export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = fals
   }
   for (const n of ["execFile", "exec", "spawn"]) {
     const orig = cp[n];
-    cp[n] = function (f, a, ...r) { if (aktiv()) vorher(n === "exec" ? zerlegen(f) : zerlegen(f, Array.isArray(a) ? a : [])); return orig.call(this, f, a, ...r); };
+    cp[n] = function (f, a, ...r) { if (aktiv()) vorher(n === "exec" ? zerlegen(f) : zerlegen(f, Array.isArray(a) ? a : []), undefined, streng); return orig.call(this, f, a, ...r); };
   }
   return cp;
 }
@@ -169,3 +196,8 @@ export function gardeFsStreng(fs) {
     promises: { ...fs.promises, readFile: lesen(fs.promises.readFile), readdir: async (d, ...r) => ohne(d, await fs.promises.readdir(d, ...r)) },
   };
 }
+
+// ---------- cadres d'erreur (C 1219d, incident RECETTE / COORD2 11:35Z) ----------
+/** Filtre vitest `test.onStackTrace` : un cadre de pile dont le fichier est de la paie (istPaieStreng) est RETIRÉ ; vitest n'en imprime
+ *  donc ni la ligne ni le cadre de code (5 lignes du fichier). Rend false pour retirer. */
+export const paieStackFilter = (_err, frame) => !istPaieStreng(String((frame && frame.file) || "").replace(/^file:\/\//, ""));

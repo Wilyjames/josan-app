@@ -12,6 +12,7 @@
 //  lecteur du niveau, exécuteurs communs, gestes et exécuteurs des domaines, fonctions serveur.
 //  Données inventées. Rejoué en UTC et Europe/Berlin. Rapport : docs/plan-1217/B55-bout-en-bout.md.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
@@ -107,7 +108,7 @@ const stufenNeu = () => ablaufStufenLaden((name, args) => rpc(name, args));
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: ["20261217202400_vernetzung_paie_setzen.sql"] });
   await karteSchreiben();
-  await db.exec(fs.readFileSync(path.join(W, MIGRATION), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(W, MIGRATION), "utf8")));
   wirkungKarteSetzen(lies); vernetzungLeserKarteSetzen(lies); vernetzungRpcSetzen((n, a) => rpc(n, a));
   _bancGestenLeeren(); _bancLaufLeeren();
   expect((await wirkungLaden()).sort()).toEqual([...DOMAENEN].sort());

@@ -5,6 +5,7 @@
 //  version incomplète → 22P02 ; anon → 42501 ; MUTANT (monde sans la migration) : la garde n'existe pas.
 //  À placer dans src/__tests__/p49-lohneinstellungen/ à la pose. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -29,7 +30,7 @@ const schreiben = (db, wer, wert) => als(db, wer, async () => {
 const recht = async (db) => (await db.query("select rolle::text r from public.role_permissions where permission = 'lohn.einstellungen_pflegen' order by 1")).rows.map((x) => x.r);
 const posieren = async (db) => {
   await db.exec("set session_replication_role = replica"); await db.exec("delete from public.rechte_katalog where recht = 'lohn.einstellungen_pflegen'"); await db.exec("set session_replication_role = origin");
-  await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
 };
 const ZUKUNFT = "2027-03", ZUKUNFT2 = "2027-04";
 beforeAll(async () => { alt = await basisAufbauen({ ohne: [MIG] }); neu = await basisAufbauen(); await posieren(neu); }, 300000);
