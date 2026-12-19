@@ -18,6 +18,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { vergleichEcht } from "../../vergleich/echt.js";
 import { v2VergleichAn } from "../../vergleich/schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
+import { p3An, p3Messung, quelleText } from "../../pilot/p3Messung.js";   /* C2-PILOT-P3 : concept:v2_pilot_p3_1219 ; AUS : null */
 
 /** Téléphone : cartes empilées (aucun tableau à défilement latéral) ; repli des détails ≥ 2.75rem. */
 const BRANCHE_CSS = `.v2e [data-pilot^=branche] summary{min-height:2.75rem;display:flex;align-items:center}.v2e [data-pop-zeile]{border-top:1px solid var(--linie-weich);padding:.625rem 0}@container v2e (max-width:40rem){.v2e [data-pop-zeile] dl{display:block}.v2e [data-pop-zeile] dd{margin:0 0 .25rem}}`;
@@ -72,6 +73,7 @@ export function PilotBrancheInhalt({ m }) {
         <h4>{tt("Ausweitung aussetzen?")}</h4>
         <p data-p3={m.p3.urteil}><b>{tt({ aussetzen: "aussetzen", weiter: "weiter", unklar: "unklar" }[m.p3.urteil])}</b></p>
         <ul>{[...m.p3.gruende, ...m.p3.nichtGemessen].map((g) => <li key={g}>{tt(g)}</li>)}</ul>
+        {m.p3Quellen ? <p className="v2e-leise" data-p3-quellen="">{tt("Gemessen an")}: {m.p3Quellen.map((q) => tt(quelleText(q))).join(" · ")} · {tt(m.p3Quellen[0] ? m.p3Quellen[0].umgebung : "")}</p> : null}
       </section>
 
       <section data-pilot="branche-passage" aria-label={tt("Nächster Schritt")}>
@@ -90,7 +92,9 @@ function PilotBranche({ karte = null, heute = null, ich = undefined }) {
   const echt = v2EchteDatenAn() && v2VergleichAn() && !!(L && L.darf && L.darf.plan);   // les trois : données réelles, comparaison V1/V2, droit « plan »
   const tag = heute || heuteIso();   // I24 (B-P1) : le MÊME jour que la population, et la comparaison suit minuit (jour dans les dépendances)
   const vergleich = useMemo(() => { if (!echt) return null; try { return vergleichEcht(stand, { heute: tag }); } catch { return null; } }, [echt, stand, tag]);
-  const m = useMemo(() => brancheModell({ karte, heute, ich: wer, vergleich }), [karte, heute, wer, vergleich]);
+  const p3Schalter = p3An();
+  const p3 = useMemo(() => p3Messung({ an: () => p3Schalter }), [p3Schalter]);   // clé AUS → null : befunde et p3Quellen absents, sortie inchangée
+  const m = useMemo(() => brancheModell({ karte, heute, ich: wer, vergleich, ...(p3 ? { befunde: p3.befunde, p3Quellen: p3.quellen } : {}) }), [karte, heute, wer, vergleich, p3]);
   return <PilotBrancheInhalt m={m} />;
 }
 

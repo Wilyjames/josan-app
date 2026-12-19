@@ -42,3 +42,13 @@ Aucun fichier de paie ouvert. Générés régénérés par leur script :
 | fichier | résolution |
 |---|---|
 | `src/modules/v2/zeit/__tests__/zeit.test.js` (bloc useC2Quellen) | ligne de ② (`"src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"]`, règle de convergence) ; le reste de ③ gardé (table `module`, etc.). La ligne `V2_HOSTS[ReglerSeite].push("ansicht/zwilling/V2Zwilling.jsx")` de ③ est retirée : n la déclare déjà dans la liste (doublon). zeit.test : 33/33 UTC. |
+
+### ④ `reprise/c2-pilot-p3-1219` @ `cc7e048099` — 2 conflits
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx` (corps de `PilotBranche`) | union : jour `tag` et dépendance `[echt, stand, tag]` de B-P1 (relecture-c2-ecrans, via ①) + `p3Schalter`/`p3` et `brancheModell({…, befunde, p3Quellen})` de ④ (+2 lignes, fichier c2). Bancs pilot-branche-1219 13/13, relecture-pilot-branche-1219 2/2 (UTC). |
+| fichenIndex.json | script |
+
+**Conflit de sens (sans marqueur)** : `pilot/__tests__/pilot-p3-1219.test.jsx` est vert sur sa branche (16/16) mais **rouge après fusion (8/16)** :
+la pose n contient `50749f54ae` (B, « PILOT cohérence ») qui ajoute un 5e motif de suspension `pilotErzeugtAkt` à `pilot1218.js AUSSETZ_GRUENDE`.
+`p3Messung.js` ne mesure que 4 motifs → `nichtGemessen` = 5 au lieu de 4, et 2 « nicht gemessen » au lieu de 1. Correctif c2 (voir tableau des rouges).
