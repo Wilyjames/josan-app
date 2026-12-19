@@ -13,6 +13,14 @@ import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, ueber
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
 import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
 import { ProfilPilotTor } from "../pilotprofil/ProfilPilot.jsx"; import { schalterLesbar } from "./schalterLesbar.js";   /* C2-MAQUETTE */   /* C2-PILOT-PROFIL (F10) : concept:v2_pilot_profil_1219 ; AUS : null */
+// A31 (audit DOSSIER 17.3b/17.3g/17.4e-f) : sous concept:v2_vergleich_1219 (AUS : l'écran d'hier, à l'octet — même
+// composant, mêmes props), la semaine RÉELLE déjà chargée (appStand, lecture seule) passe par `vergleichEcht` : le
+// registre des différences (par motif), le critère « Kritische Fälle erklärt », la carte V1/V2 et `ProfilPilotTor`
+// reçoivent la comparaison. Les compteurs de suspension n'ont AUCUNE source : « nicht gemessen », dit, jamais 0.
+import { v2VergleichAn } from "../../vergleich/schalter.js";
+import { pilotDaten, PILOT_RECHT } from "./pilotDaten.js";
+import { useAppStand } from "../../anschluss/QuellenBand.jsx";
+import { hatRecht } from "../../../../lib/rechte.js";
 
 export const PILOT_SICHT = Object.freeze(["chefin", "master"]);
 /** C2-MAQUETTE (lot 29) : au téléphone, les deux tableaux deviennent des cartes empilées (maquette : jamais de tableau à
@@ -35,11 +43,37 @@ export function pilotModell({ karte = null, heute = null, befunde = undefined, u
   };
 }
 
-export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ich); }   /* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil : le même élément) */ function V2PilotKern({ ich = undefined, karte = undefined, heute = undefined } = {}) {
+/** A31 : la carte « Vergleich V1 / V2 » — totaux seulement (aucun nom, aucun lieu) ; rien lu → « nicht gemessen » + raison. */
+function VergleichKarte({ v }) {
+  const su = v.summe, kr = v.kriterium;
+  return (
+    <div className="v2e-karte" data-pilot="vergleich">
+      <h3>{tt("Vergleich V1 / V2 · gezeigte Woche")}</h3>
+      {v.stand === "gemessen" ? (<>
+        <p className="v2e-satz" data-vergleich-stand="gemessen">{`${su.verglichen} ${tt("Schichten verglichen")} · ${su.gleich} ${tt("gleich")} · ${su.abweichend} ${tt("abweichend")} (${su.wichtig} ${tt("wichtig")})`}</p>
+        {v.population ? <p className="v2e-leise">{tt(v.population.text)}</p> : null}
+        <p>{tt(kr.text)} · <b>{kr.erfuellt ? tt("ja") : `${tt("nein")} · ${tt("wichtig offen")}: ${kr.offen}`}</b></p>
+      </>) : <p data-vergleich-stand="nicht-gemessen"><NG /> · <span className="v2e-leise">{tt(v.grund || "")}</span></p>}
+    </div>
+  );
+}
+
+export function V2Pilot(p = {}) { return nutzenDazu(v2VergleichAn() ? <V2PilotEcht {...p} /> : <V2PilotKern {...p} />, p.ich); }
+/** A31 : clé concept:v2_vergleich_1219 AN — lit l'état déjà chargé (aucune lecture réseau) ; autre profil : rien calculé. */
+function V2PilotEcht(p) {
+  const stand = useAppStand();
+  const profile = meineProfile(p.ich);
+  const darf = profile.length > 0 && hatRecht(PILOT_RECHT, profile);
+  const tag = p.heute === undefined ? heuteBerlin() : p.heute;
+  const st = p.stand === undefined ? stand : p.stand;
+  const daten = useMemo(() => (darf ? pilotDaten(st, tag) : null), [darf, st, tag]);
+  return <V2PilotKern {...p} daten={daten} darfRecht={darf} />;
+}
+/* C2-ECRAN-NUTZEN : concept 18.6 + 14.5, concept:v2_ecran_nutzen_1219 (AUS ou autre profil : le même élément) */ function V2PilotKern({ ich = undefined, karte = undefined, heute = undefined, daten = undefined, darfRecht = undefined } = {}) {
   const profile = meineProfile(ich);
-  const darf = profile.some((p) => PILOT_SICHT.includes(p));
+  const darf = darfRecht !== undefined ? darfRecht : profile.some((p) => PILOT_SICHT.includes(p));   // A31 : clé AN → role_permissions ; AUS → la liste d'hier, à l'octet
   const k = karte === undefined ? pilotKarte() : karte, tag = heute === undefined ? heuteBerlin() : heute;   // C2-RELECTURE-ECRANS : relues à CHAQUE rendu (avant : figées au montage)
-  const m = useMemo(() => pilotModell({ karte: k, heute: tag }), [k, tag]);
+  const m = useMemo(() => pilotModell({ karte: k, heute: tag, ...(daten ? { befunde: daten.befunde, uebergang: daten.uebergang, abweichungen: daten.abweichungen } : {}) }), [k, tag, daten]);   // A31 : sans daten = l'appel d'hier
   if (!darf) return null;
   const { stand } = m;
   const aktuell = stand.aktuell ? PHASEN.find((p) => p.key === stand.aktuell) : null;
@@ -77,6 +111,7 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
         <h3>{tt("Sofort anhalten, wenn")}</h3>
         <ul>{m.anhalten.gruende.map((g) => <li key={g.key} data-grund={g.key}>{tt(g.text)} · {g.wert == null ? <NG /> : <b>{g.wert}</b>}</li>)}</ul>
         <p className="v2e-leise">{tt("Jeden Tag geprüft. Ein Treffer: Pilot anhalten, die Geschäftsführung wird sofort benachrichtigt. Die gewohnten Bildschirme laufen weiter.")}</p>
+        {daten ? <p className="v2e-leise" data-pilot-zaehler="">{tt("Zähler: keine Quelle angeschlossen")} · <NG /></p> : null}
       </div>
 
       <div className="v2e-karte" data-pilot="umfang">
@@ -101,9 +136,12 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
         </table></div>
       </div>
 
+      {daten ? <VergleichKarte v={daten.vergleich} /> : null}
+
       <div className="v2e-karte" data-pilot="abweichungen">
         <h3>{tt("Abweichungen je Motiv")}</h3>
         <ul>{MOTIVE.map((mo) => <li key={mo.key} data-motiv={mo.key}>{tt(mo.text)} · {m.motive[mo.key] == null ? <NG /> : <b>{m.motive[mo.key]}</b>}</li>)}</ul>
+        {daten && daten.vergleich.stand === "gemessen" ? <p data-motiv-offen="">{tt("Ohne Motiv, vom Verantwortlichen einzuordnen")} · <b>{daten.vergleich.summe.motivOffen}</b></p> : null}
         <p className="v2e-leise">{tt("Je Abweichung: Vorschlag heute, Variante V2, gelesene Versionen und die begründete Entscheidung. Jede Korrektur wird mit ihrem Fall nachgespielt.")}</p>
       </div>
 
@@ -123,7 +161,7 @@ export function V2Pilot(p = {}) { return nutzenDazu(<V2PilotKern {...p} />, p.ic
           </details>
         ))}
       </div>
-      <ProfilPilotTor karte={m.karte} />
+      <ProfilPilotTor karte={m.karte} {...(daten ? { vergleich: daten.vergleich, v2: daten.v2 } : {})} />
     </section>
   );
 }
