@@ -1,16 +1,19 @@
 // ============================================================
 //  K-DOSSIER-WARUM (compte 3, 19.12) — clé concept:v2_dossier_warum_1219 AUS = le Wochenplan réel d'avant, À L'OCTET.
-//  Relevé pris sur e47cec2c41 (tête de reprise/pose-1218-n-essai, AVANT le lot) par CE fichier (DOSSIER_WARUM_AUS_DUMP=1),
-//  fixture `dossier-warum-aus-1219.json` : le Wochenplan réel (clés echte_daten + wochenplan AN), quatre profils, avec et
-//  sans lien `?v2fall=` (la ligne ouverte, son bloc de verdict) et `?v2dossier=` (l'adresse du dossier, qu'AUS ne lit pas),
-//  clé warum AUS puis AN. Puis la clé du lot absente, « aus », « AN », « ja » : chaque rendu a la même empreinte.
-//  Contre-épreuve : clé « an » → au moins un rendu change (sinon le banc ne prouverait rien). DONNÉES INVENTÉES.
+//  C3 (19.12, décision A6/COORD3 13:35Z, option i) : AUCUNE fixture, aucun sha. Le code d'AVANT d'EchtAnsicht.jsx est CALCULÉ
+//  (vorher : aujourd'hui moins la liste fermée _echtKomplemente.js, outil K-R8 _komplemente.js, et le diff depuis le point de départ
+//  commun avec l'essai ne porte que ces compléments), posé à côté de l'original le temps du banc, importé, puis effacé.
+//  Le Wochenplan réel (clés echte_daten + wochenplan AN), quatre profils, avec et sans lien `?v2fall=` (la ligne ouverte, son bloc
+//  de verdict) et `?v2dossier=` (l'adresse du dossier, qu'AUS ne lit pas), clé warum AUS puis AN : le code d'aujourd'hui, clé du lot
+//  absente, « aus », « AN », « ja », « true », rend le MÊME HTML que le code d'avant. Contre-épreuves : clé « an » → la ligne ouverte
+//  change ; un écart de rendu injecté dans le code d'avant → ROUGE. DONNÉES INVENTÉES.
 // ============================================================
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, beforeAll, afterAll, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { EchtWochenplan } from "../../../anschluss/EchtAnsicht.jsx";
 import { appStandMelden, _appStandLeeren } from "../../../anschluss/appStand.js";
@@ -18,17 +21,18 @@ import { echterPlan } from "../../../anschluss/echt.js";
 import { fallLink } from "../../warum/modell.js";
 import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
 import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js";
+import { vorher, essaiDiff, diffFremd, ESSAI_REF } from "../../ueberwachung/__tests__/_komplemente.js";   // outil K-R8 (copie à l'octet)
+import { ECHT_DATEI, ECHT_KOMPLEMENTE } from "../../../anschluss/__tests__/_echtKomplemente.js";
 
-const FIX = new URL("./dossier-warum-aus-1219.json", import.meta.url);
+const WURZEL = path.resolve(__dirname, "../../../../../..");
 const KEY = "concept:v2_dossier_warum_1219";
 const BASIS = { "concept:v2_echte_daten_1217": "an", "concept:v2_ecran_wochenplan_1217": "an" };
 const T = Date.UTC(2026, 11, 15, 7, 30);   // Di 15.12.2026 08:30 Berlin
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(T); });
 afterEach(() => { schalterLeserSetzen(null); vi.unstubAllGlobals(); vi.useRealTimers(); _appStandLeeren(); rechteLeeren(); });
-const abdruck = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [createHash("sha256").update(v).digest("hex"), v.length]]));
 const fenster = (search) => ({ location: { search, origin: "https://app.invalid", pathname: "/plan", href: `https://app.invalid/plan${search}` }, history: { state: null, replaceState: () => {} }, scrollY: 0 });
 
-export function releve(schluessel) {
+export function releve(schluessel, Wochenplan = EchtWochenplan) {
   const out = {};
   for (const warum of ["aus", "an"]) {
     for (const profil of ["einsatzleiter", "geschaeftsfuehrung", "disponent", "mitarbeiter"]) {
@@ -41,7 +45,7 @@ export function releve(schluessel) {
       const link = z && z.verdikt ? encodeURIComponent(fallLink(z.verdikt)) : "";
       for (const [n, s] of [["ohne", ""], ["fall", `?v2fall=${link}`], ["dossier", `?v2dossier=${encodeURIComponent(z ? z.id : "")}`], ["beide", `?v2fall=${link}&v2dossier=${encodeURIComponent(z ? z.id : "")}`]]) {
         vi.stubGlobal("window", fenster(s));
-        out[`${warum}-${profil}-${n}`] = renderToStaticMarkup(h(EchtWochenplan));
+        out[`${warum}-${profil}-${n}`] = renderToStaticMarkup(h(Wochenplan));
         vi.unstubAllGlobals();
       }
     }
@@ -49,10 +53,25 @@ export function releve(schluessel) {
   return out;
 }
 
-if (process.env.DOSSIER_WARUM_AUS_DUMP) { writeFileSync(FIX, `${JSON.stringify(abdruck(releve(BASIS)), null, 1)}\n`); }
+// Le code d'avant, CALCULÉ, posé à côté de l'original (mêmes imports relatifs), importé puis effacé.
+const gesetzt = [];
+async function vorherLaden(text, name) {
+  const datei = path.join(WURZEL, path.dirname(ECHT_DATEI), `EchtAnsicht.vorher-${name}-${process.pid}.jsx`);
+  writeFileSync(datei, text); gesetzt.push(datei);
+  try { return (await import(/* @vite-ignore */ pathToFileURL(datei).href)).EchtWochenplan; } finally { rmSync(datei, { force: true }); }
+}
+afterAll(() => { for (const d of gesetzt) rmSync(d, { force: true }); });
 
-describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel comme sur e47cec2c41, à l'octet", () => {
-  const REF = JSON.parse(readFileSync(FIX, "utf8"));
+describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel rend comme le code d'avant (calculé), à l'octet", () => {
+  let Vorher, REF;
+  beforeAll(async () => {
+    const neu = readFileSync(path.join(WURZEL, ECHT_DATEI), "utf8");
+    const d = essaiDiff(WURZEL, ECHT_DATEI);
+    if (d === null) throw new Error(`NON PROUVÉ : ${ESSAI_REF} absente`);
+    if (diffFremd(d, ECHT_KOMPLEMENTE).length) throw new Error("EchtAnsicht.jsx porte un écart hors de la liste fermée : le code d'avant ne peut pas être calculé");
+    Vorher = await vorherLaden(vorher(neu, ECHT_KOMPLEMENTE, "EchtAnsicht.jsx"), "alt");
+    REF = releve(BASIS, Vorher);
+  });
   it("le relevé couvre 2 × 4 profils × 4 adresses, et la ligne du lien est bien ouverte (bloc de verdict)", () => {
     expect(Object.keys(REF)).toHaveLength(32);
     const r = releve(BASIS);
@@ -60,11 +79,19 @@ describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel comme sur e47c
     expect(r["an-einsatzleiter-ohne"]).not.toContain("Dieselbe Kennung wie in der Lage");
   });
   for (const [name, k] of [["absente", BASIS], ["aus", { ...BASIS, [KEY]: "aus" }], ["AN", { ...BASIS, [KEY]: "AN" }], ["ja", { ...BASIS, [KEY]: "ja" }], ["true", { ...BASIS, [KEY]: "true" }]]) {
-    it(`clé ${name} → empreintes identiques`, () => { expect(abdruck(releve(k))).toEqual(REF); });
+    it(`clé ${name} → le même HTML que le code d'avant`, () => { expect(releve(k)).toEqual(releve(k, Vorher)); });
   }
   it("contre-épreuve : clé « an » → le rendu de la ligne ouverte change (le banc voit le lot)", () => {
-    const an = abdruck(releve({ ...BASIS, [KEY]: "an" }));
+    const an = releve({ ...BASIS, [KEY]: "an" });
     expect(an["an-einsatzleiter-fall"]).not.toEqual(REF["an-einsatzleiter-fall"]);
     expect(an["an-einsatzleiter-ohne"]).toEqual(REF["an-einsatzleiter-ohne"]);   // rien d'ouvert : rien de plus
+  });
+  it("contre-épreuve : un écart de rendu injecté dans le code d'avant → la comparaison est ROUGE", async () => {
+    const neu = readFileSync(path.join(WURZEL, ECHT_DATEI), "utf8");
+    const alt = vorher(neu, ECHT_KOMPLEMENTE, "EchtAnsicht.jsx");
+    const satz = "Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.";
+    expect(alt.split(satz).length - 1).toBe(1);
+    const Falsch = await vorherLaden(alt.replace(satz, `${satz} X`), "falsch");
+    expect(releve(BASIS, Falsch)).not.toEqual(releve(BASIS));
   });
 });
