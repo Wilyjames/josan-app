@@ -81,7 +81,7 @@ const MUSS = [
   /Zahlungseingang \(Zuordnung\): 4 Rechnungen bezahlt \(RE-1001 am 12\.12\.2026, RE-1004 am 19\.12\.2026, RE-1006 am 15\.12\.2026, RE-1007 am 01\.12\.2026\) · 1 ohne Zahlungsdatum · 1 davon auch im Rechnungsausgang eingegangen: einmal gezählt · 2 Hinweise/,
   /Rechnung RE-1007: 2 verschiedene Zahlungsdaten \(01\.12\.2026, 03\.12\.2026\): zu prüfen; einmal gezählt\./,
   /Rechnung RE-1006: laut Zuordnung am 15\.12\.2026 bezahlt, im Rechnungsausgang offen: zu klären\./,
-  /state:rechnungzuordnung: gelesen/,
+  /Zahlungszuordnung: gelesen/,   // I172e : sources en allemand (avant : state:rechnungzuordnung)
 ];
 const fehlt = (t) => MUSS.filter((m) => !m.test(t)).map(String);
 
@@ -139,7 +139,8 @@ describe("R25 · 2e source — AN + lecteur en échec : « nicht gelesen », jam
       if (w !== undefined) app_state["state:rechnungzuordnung"] = w;
       const s = await szene({ ...TABELLEN, app_state });
       expect(s.text).toMatch(/Zahlungseingang \(Zuordnung\): nicht gelesen \(keine bestätigte Zuordnung gelesen\)/);
-      expect(s.text).toMatch(/state:rechnungzuordnung: nicht gelesen/);
+      expect(s.text).toMatch(/Zahlungszuordnung: nicht gelesen/);   // I172e (avant : state:rechnungzuordnung)
+      expect(s.text).not.toMatch(/state:rechnungzuordnung/);
       expect(s.r.bezahltHinweise).toEqual([]);
       expect(s.html.includes("data-v2-kopie")).toBe(false);
       expect(fehlt(s.text).length).toBe(MUSS.length);

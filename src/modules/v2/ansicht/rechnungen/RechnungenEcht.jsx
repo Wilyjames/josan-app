@@ -9,6 +9,9 @@
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 
+// I172e (réserve r25-r44) : les sources nommées en allemand, jamais le nom de table ni la clé app_state.
+const QUELLE_DE = Object.freeze({ rechnungen: "Rechnungen", rechnung_zuordnungen: "Zuordnungen der Rechnungen", "state:rechnreg": "Rechnungsausgang", "state:rechnungzuordnung": "Zahlungszuordnung" });
+const quelleDe = (k) => QUELLE_DE[k] || "weitere Quelle";
 const eur = (x) => (x == null ? tt("nicht gemessen") : `${Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`);
 
 export function RechnungenEcht({ r }) {
@@ -23,7 +26,7 @@ export function RechnungenEcht({ r }) {
           : !r.gelesen ? <p className="v2e-satz" data-v2-nicht-gelesen="">{tt(r.text)}</p>
           : (
             <>
-              <p className="v2e-leise">{Object.entries(r.quellen).map(([k, v]) => `${k}: ${tt(v)}`).join(" · ")}</p>
+              <p className="v2e-leise">{Object.entries(r.quellen).map(([k, v]) => `${tt(quelleDe(k))}: ${tt(v)}`).join(" · ")}</p>
               <ul>
                 {r.ergebnis.rechnungen.map((x) => (
                   <li key={x.rechnungId} data-rechnung={x.rechnungId}>

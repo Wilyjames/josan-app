@@ -59,7 +59,7 @@ const UNTERKUNFT = { unterkuenfte: [
     { id: "b3", maId: "ma3", name: "Cem Probe", bett: "", von: "2026-12-10", bis: "2026-12-15" },     // passé : Cem sans lit
   ] },
 ] };
-const UHR = { aktiv: true, uebernommen: ["fuhrpark_tuev", "dokumente"], letzter_tick_alter_s: 180, letzter_lauf_alter_s: 240, letzter_lauf_ok: true, letzter_grund: null, letzte_zahlen: { n: 3 } };
+const UHR = { aktiv: true, uebernommen: ["uk-bedarf", "ks-beleg-mahnung"], letzter_tick_alter_s: 180, letzter_lauf_alter_s: 240, letzter_lauf_ok: true, letzter_grund: null, letzte_zahlen: { n: 3 } };
 
 /** Le client de l'hôte, simulé. `kv[key]` = valeur | "fehler" ; `rpc[name]` = valeur | "fehler". Compte les appels. */
 function client({ kv = {}, rpc = {} } = {}) {
@@ -98,7 +98,7 @@ const FAELLE = {
     fehltText: /Fahrzeug und Bett: nicht gelesen/ },
   R35: { key: V2_SERVER_UHR_ECHT, lesen: serverUhrEchtLesen, titel: "R35 · Server-Kontrollen",
     MUSS: [/Serverseitige Kontrollen: laufen weiter, auch ohne Browser \(letzter Takt vor 3 Min\., letzter Lauf vor 4 Min\.\)/,
-      /2 Familie\(n\) serverseitig: fuhrpark_tuev, dokumente/, /Doppelte Meldung nach Wiederverbindung: nicht gemessen/],
+      /2 Familie\(n\) serverseitig: Unterkunftsbedarf, Mahnung fehlender Tankbelege/, /Doppelte Meldung nach Wiederverbindung: nicht gemessen/],
     NICHT: [/unterbrochen/],
     FEHLT: [{}, { rpc: { waechter_uhr_stand: "fehler" } }, { rpc: { waechter_uhr_stand: { kaputt: 1 } } }],
     fehltText: /Serverseitige Kontrollen: nicht gelesen/ },
