@@ -20,4 +20,4 @@ Lohn/Projekte : manuell, auf Wunsch des Chefs (aucune paie lue, aucun projet).
 
 **Fichiers** : `src/modules/v2/quellen/bestaetigungVersion.js` (nouveau). Aucun hôte touché.
 
-**Banc** : `src/modules/v2/quellen/__tests__/bestaetigung-version-a15-1219.test.js` (①–⑤, dont ④ la chaîne réelle schichtBestaetigen → wochenStatus → « älter · geändert: Baustelle »).
+**Bancs** : `src/modules/v2/quellen/__tests__/bestaetigung-version-a15-1219.test.js` (①②③⑤, sans aucun import hors du module) ; `src/__tests__/quellen-a15/bestaetigung-version-kette-1219.test.js` (④ la chaîne réelle schichtBestaetigen → wochenStatus → « älter · geändert: Baustelle », HORS de v2/** : règle COORD, rien sous v2 n'importe bestaetigung/logic.js).
