@@ -734,3 +734,17 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/mz-namen-hotfix-1219 | f6f69172af | LIVRER (HOTFIX COORD) → P-26 ; rebase pour la pose n |
 | reprise/planspiel3-cles-1219 | 8a4cc6e2a3 | LIVRER après rebase sur P-17 → P-27 (9/10 commits déjà dans P-17) |
 
+### A-oublis-0515 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~05:15Z) — V2-RACCORD, essai 94624ae905
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/c2-seul-sicht-ma-hors-v2-korrektur-1219 | a274156f9e | LIVRER → P-28 |
+| reprise/c2-seul-sicht-ma-hors-v2-1219 | 4bfd589bbc | REMPLACÉE par a274156f9e (ancêtre, P-28) |
+| reprise/selbst-d1-recht-1219 | a295d2a157 | LIVRER après rebase → P-29 (migration 630000) |
+| reprise/selbst-d4-eigene-1219 | 6dc5a6266f | LIVRER après rebase → P-30 (migration 640000, après P-29) |
+| reprise/v2-banc-kopie-1219 | 3f83bf39ad | LIVRER → P-31 |
+| reprise/c2-seul-ma-nur-id-1219 | e9a847e3d3 | LIVRER → P-32 |
+| reprise/c2-seul-epingles-1219-tete | cb60fced42 | LIVRER → P-33 |
+| reprise/c2-seul-sur-tete-1219b | 1eb6792378 | DOCS → LIVRER P-34 |
+| reprise/quellen-t4-lage-1219 | 148ef6673c | WIP (QUELLEN, commit « T4 (WIP) ») — pas de numéro ; à reclasser à son PRÊT |
+
