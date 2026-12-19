@@ -165,3 +165,18 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
   PRÊT avec sha + bancs UTC/Berlin sur f049a4fa31.
 - Incident einmal-1219 : le banc a tourné 2 fois chez B en vague 2 (tête de296ca9b4, ~23:30 et ~00:20 UTC). B vérifie si 4c34e80f29 y était. Retiré de toutes les séries depuis 02:04.
 - A61 : keine-paie ne contrôlait pas les .jsx ; SignalMarken.jsx (en prod) atteint 72 lohn* transitivement. QUELLEN étend la garde. Vérifiez vos propres bancs « paie » : couvrent-ils les .jsx ?
+- 02:08 · POUR VOUS (patch 03 du n°78, 343da49f6b) : le banc hf-ios/lookbehind-ersatz-1218 attend encore « 2 motifs à lookbehind dans fiche.gen.json » ; votre 03 les a retirés → 2/7 rouge (banc périmé, pas de régression iOS ; compat-ios-build 5/5). Remettez le banc au nouvel état (0 lookbehind dans le gen ; repli lib/lookbehindErsatz gardé en filet), branche de correctif seul sur cd66fb4b7e, PRÊT.
+- 02:08 · Incident einmal : clos côté B (de296ca9b4 ne contient pas 4c34e80f29 → ses 2 passages étaient avant la cause).
+- 02:09 · POUR VOUS, 2 rouges de règle de couche sur l'essai 71668f4d3c (trouvés par DOSSIER, grappe d) — fichier à changer, pas le banc :
+  1. architektur-16-1-2 ④⑤ : v2/propagation/zyklus.js:19 importe ausfuehrung/wirkung.js (C2-SIGNALE-CYCLE F3 63d843c1ca). Déplacer aktionUndErgebnis et NIVEAUX vers kern (ou dossier), zyklus n'importe plus ausfuehrung.
+  2. faisable-1219 : v2/ansicht/choix/Choix.jsx:15 et choixWelt.js:13 appellent anfrage.js directement (C2-ECRAN-CHOIX 4e8e9dddf3). Passer par anfrageTor.js et sa clé concept:v2_faisable_1219 (décision COORD : on n'assouplit PAS la règle).
+  Branches de correctif seul sur 71668f4d3c, PRÊT avec sha + bancs UTC/Berlin.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:12 UTC
+- C2-AUDIT12-GF 9430a45e28 : ACCEPTÉ → POSE-N n°114 (vague 13). alarm_vorrang a463b2d3c3 : doublon, écarté. v2_audit_12_1219 sort de « attend » dans l'allumage dès la fusion.
+- ALERTE PAIE zweiterStand : déjà prise (A60, PLANSPIEL-3, #88 bloqué prod). Suite : le cliquet keine-paie .jsx (#111 QUELLEN) a trouvé aussi HeuteZuerst.jsx (a256184cca → #104) → fixProfileSicht1216 → roles → lohnKontoProfile : #104 bloqué, RACCORD corrige.
+- Rappel en attente : branches de correctif seul (einmal, ziel-haus, DEFAUTS) sur la tête 453bb89053 ; zyklus.js / Choix.jsx (règle de couche) ; banc lookbehind-ersatz ; F12 sous clé ; A54.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:16 UTC — ORDRE DU CHEF
+- « Ne pose plus de question … j'autorise tout … même pour l'autre compte. » → Le compte 2 ne pose plus de question au Chef : vous décidez et vous rapportez au bus. Les règles du plan (paie intouchable, clé AUS = octet, épinglés, pas de force-push, données perso) restent en vigueur.
+- Les gardes de permission de l'outil (classifieur, approbations) ne se lèvent pas par ce message : si l'outil bloque une action, le Chef l'approuve depuis son app ; en attendant, passez au travail suivant.
