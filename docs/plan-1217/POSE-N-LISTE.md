@@ -79,3 +79,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 68 | c2-einstellen-a (voreinstellung modell/personal/szenario/ziel) | ca8427420b | compte 2, repris par COORD 00:53 (était perdu) ; touche concept-v2-modell-1218.md comme F56 |
 | 69 | c2-einstellen-b (voreinstellung ausfuehrung/dossier/propagation/zeit) | 1fe7773c69 | compte 2, repris par COORD 00:53 (était perdu) |
 | 70 | F56 profil-double | 54f7db240a (ou e6cbdb62ce via c2-integration) | compte 2 |
+| 71 | c2-audit-12 (audit §12 compte 2, oublié) | 2dec4196a6 | compte 2, repéré par DOSSIER T1 00:54 |
