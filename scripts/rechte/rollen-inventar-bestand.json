@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 153,
+  "tor": 154,
   "admin_fest": 65,
   "empfaenger": 101,
   "kein_recht": 75,
@@ -3119,6 +3119,15 @@
    "einordnung": "zuordnung",
    "recht": "—",
    "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : BUERO_PROFILE de tutorial/kapitel/domaenen.js (homonyme de zwillingRegler/stand.js) : quels profils reçoivent des chapitres de tutoriel — aucun droit. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/codeVorladen1219.js#verwendung#BUERO_PROFILE.includes(profil()#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/codeVorladen1219.js:39",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: public.zwilling_buero_profile() (BUERO_PROFILE de zwillingRegler/stand.js, le droit de l'onglet Planspiel — PLANSPIEL_PROFILE = BUERO_PROFILE)",
+   "notiz": "19.12.2026 · VITESSE 4 (perf:planspiel_vorladen_1219, AUS : rien) : le code de la ville n'est préchargé que pour un profil qui voit l'onglet Planspiel — même règle que l'onglet, aucun droit changé, rien d'élargi."
   },
   {
    "sig": "src/modules/zwillingRegler/stand.js#verwendung#BUERO_PROFILE.includes(x.profil)#1",
