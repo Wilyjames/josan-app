@@ -80,9 +80,9 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 69 | c2-einstellen-b (voreinstellung ausfuehrung/dossier/propagation/zeit) | 1fe7773c69 | compte 2, repris par COORD 00:53 (était perdu) |
 | 70 | F56 profil-double | 54f7db240a (ou e6cbdb62ce via c2-integration) | compte 2 |
 | 71 | c2-audit-12 (audit §12 compte 2, oublié) | 2dec4196a6 | compte 2, repéré par DOSSIER T1 00:54 |
-| 72 | LANGUE R05 « (Europe/Berlin) » V2ZeitBand.jsx:95 | (C le refait dans LANGUE) | a256184cca du compte 2 traîne 122 fichiers : NE PAS fusionner |
+| 72 | LANGUE R05 « (Berliner Zeit) » | dans 0a0caa03ae (n°74) | C | fait |
 | 73 | dossier-rueckweg-16-6 (A3, banc seul) | 81487c2748 | DOSSIER |
-| 74 | c-sprache-n (LANGUE-1) | aedd9d4430 | C | modifie 2 attentes de krise-voll-1218 (Bett-C → ein Bett) : prévenir P |
+| 74 | c-sprache-n (LANGUE-1+2, A24, A29, n°72) | 0a0caa03ae | C | modifie 2 attentes de krise-voll-1218 (Bett-C → ein Bett) : prévenir P |
 | 75 | rollen-a35 (31 Stellen classées, wache 13/13) | bd80407ab4 | QUELLEN | seul rollen-inventar-bestand.json |
 | 76 | planspiel3-a26 (pilote : profil inconnu → invalide, clé concept:v2_population_1219) | 490baa21b3 (A26+A27+A31) | PLANSPIEL-3 | |
 | 77 | dossier-a2-entscheidung (écran créer/prüfen/décider un dossier, clé concept:v2_entscheidung_anlegen_1219) | 0bc4298ac0 | DOSSIER | base 50213c418f (n°49) |
