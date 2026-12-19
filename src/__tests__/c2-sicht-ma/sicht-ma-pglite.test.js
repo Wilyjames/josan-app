@@ -17,7 +17,7 @@ const q = async (sql, p) => (await W.query(sql, p)).rows;
 const SCHLUESSEL = {
   "zwilling:regler_1213": "an", "zwilling:ein_zustand_1213": "an", "concept:v2_dossier_1218": "an", "fix:v2_dossier_zwei_tabs_1218": "an",
   "v2audit:g7_vorpruefung_1218": "an", "v2audit:k1_zweiter_1218": "an", "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an",
-  "concept:v2_ueberwachung_1218": "an", "tagesbericht:ablauf": "an", "tagesbericht:modul": "an", "zwilling:autopilot_1214": "an",
+  "concept:v2_ueberwachung_1218": "an", "tagesbericht:ablauf": "an", "tagesbericht:modul": "an", "zwilling:autopilot_1214": "an", "concept:v2_zwilling_echt_1218": "an", "zwilling:katalog_verteilung_1213": "an",
 };
 const AUFTRAG = "00000000-0000-4000-8000-00000000a001";
 /** Les RPC des migrations ajoutées dans n, ouvertes à authenticated (même liste que le banc statique sicht-ma-n). */
@@ -133,5 +133,29 @@ describe("C2-SICHT-MA-PGLITE · ③ mutation : sans la garde, le Mitarbeiter pas
     const r = await rufe([[null, mutant], ["ma", RPC[3][1]]], { nurCode: true });
     expect(r).toBe("ok");   // le banc ① aurait donc rougi
     expect(await code("ma", RPC[3][1])).toBe("42501");   // l'original est intact (rollback)
+  });
+});
+
+// ── C2-SICHT-MA-DELTA (I103) : la tête 453bb89053 — l'écran A32 « Zweite Verantwortung » (ansicht/zweiter/) ──────────────────
+describe("C2-SICHT-MA-DELTA · A32 sous JWT : ce que lit l'écran « Zweite Verantwortung »", () => {
+  it("droits de PRODUCTION : ansicht.entscheidungen n'est porté par aucun Mitarbeiter", async () => {
+    const r = (await q("select rolle::text r from public.role_permissions where permission = 'ansicht.entscheidungen'")).map((z) => z.r);
+    expect(r).not.toContain("mitarbeiter");
+  });
+  it("zwilling_buero_offen_lesen (les candidats de l'écran) : Mitarbeiter → 42501, chefin → lit", async () => {
+    expect(await code("ma", "select public.zwilling_buero_offen_lesen()")).toBe("42501");
+    expect(await code("chefin", "select public.zwilling_buero_offen_lesen()")).toBe("ok");
+  });
+  it("…et pour la chefin : seulement des comptes du bureau, jamais un Mitarbeiter (Anna Arndt, Bernd Baum)", async () => {
+    const r = (await rufe([["chefin", "select public.zwilling_buero_offen_lesen() r"]]))[0].r;
+    const ids = (r.profile || []).flatMap((p) => (p.konten || []).map((k) => k.id));
+    expect(ids).not.toContain(KONTEN.ma.sub);
+    expect(ids).not.toContain(KONTEN.ma2.sub);
+    expect(J(r)).not.toMatch(VERBOTEN);
+    expect(ids.length).toBeGreaterThan(0);   // contre-épreuve : la liste n'est pas vide
+  });
+  it("zwilling_entscheidung_zweiter_setzen / zweite_lesen : le Mitarbeiter est refusé, même nommé en second", async () => {
+    expect(await code("ma", `select public.zwilling_entscheidung_zweiter_setzen('d-x', '${KONTEN.ma.sub}')`)).toBe("42501");
+    expect(await code("ma", "select public.zwilling_entscheidung_zweite_lesen(array['d-x'])")).toBe("42501");
   });
 });

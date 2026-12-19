@@ -27,3 +27,14 @@ jamais de ville pour un Mitarbeiter ; noms seulement pour les profils du bureau.
   (11 RPC appelées sous JWT Mitarbeiter → 42501 « Nur für das Büro » ; chefin passe la garde ; SELECT des 3 tables nées dans n,
   de profiles et de zwilling_fakten ; mutation de la garde en mémoire → le Mitarbeiter passerait).
 - Les écrans du bureau (Leitstand, Lage…) pour un profil bureau autre que la Leitung ne sont pas dans ce lot.
+
+## DELTA (C2-SICHT-MA-DELTA, I103) — pose n essai c66236039a → **453bb89053** (fusion 112)
+
+| Périmètre | Résultat |
+|---|---|
+| Migrations | 0 nouvelle ; 20261218595600 : 1 ligne de commentaire changée. Les 11 RPC ouvertes à authenticated : inchangées, rejouées sous JWT (sicht-ma-pglite 25/25) |
+| pruefen.mjs c66236039a → 453bb89053 | 43 fichiers, 17 MA-erreichbar / lecteur selbst, `--check` = 0 (et 0 contre pose m) |
+| A25 `terrain/kennungNamen.js` (Kennung → nom) | banc `sicht-ma-delta` : MA (selbst) « Du » / « eine Person » ; MA sans selbst, profil inconnu, règle non chargée : aucun nom ni id ; bureau : le nom, jamais la ville |
+| A32 `ansicht/zweiter/` « Zweite Verantwortung » | porte = clé + `hatRecht("ansicht.entscheidungen")` : MA, compte sans profil, einsatzleiter, lohn → non ; chefin → oui. Sous JWT : droits de production sans mitarbeiter ; `zwilling_buero_offen_lesen` (candidats) MA → 42501, chefin → comptes du bureau seulement ; `zweiter_setzen` / `zweite_lesen` MA → 42501 même nommé en second |
+| Correctif paie I100 (`reprise/c2-paie-zweiter-1219`) | **pas livré** à l'heure du lot (ls-remote) ; `sicht-ma-delta` fige le droit : il rougira si I100 le change |
+| `keine-paie` sur 453bb89053 | **2 rouges PRÉEXISTANTS** (sans mes fichiers) : `ansicht/zweiter/zweiterStand.js → lib/rechte.js → lib/lohnKontoProfile.js` ; `audit104/HeuteZuerst.jsx → lib/fixProfileSicht1216.js → lib/roles.js → lib/lohnKontoProfile.js` (chemins seulement) — sujet de I100 |
