@@ -49,6 +49,17 @@ change au serveur. L'effet se constate à l'écran.
 | 11.6 | `concept:v2_audit_zwilling_1218` | client | 11.3 et 11.4 ; 11.1 |
 | 11.7 | `concept:v2_zwilling_echt_1218` | **client + serveur** (migration `20261218510000_v2_buero_offen.sql`) | 11.3 et 11.4 ; migration posée ; Strategie 30/90 : `concept:v2_echte_daten_1217` (B.1, **décision**) · **EN ATTENTE** (décision) |
 | 12 | `perf:start_schlank_1218` | client | aucun pour s'allumer ; son volet Kraftstoff ne joue que si `perf:start_nach_laden` est **AUS** (en prod : « an » d'après `einstellung/ist-prod.json`) |
+| 13.1 | `concept:v2_audit_04_05_1219` | client | au moins un écran V2 allumé (Lage, Wochenplan, Dossier, Vergleich, Krise, Stadt) ; sinon sans effet visible |
+| 13.2 | `concept:v2_ressourcen_1219` | client | `concept:v2_ecran_krise_1217` (pose l reste B.8 a), sur la copie |
+| 13.3 | `concept:v2_audit_10_4_1219` | client | `concept:v2_ecran_mz_1217` (pose l reste B.9) |
+| 13.4 | `concept:v2_wahrheit06_1219` | client | `concept:v2_ecran_tafel_1219` **et** `concept:v2_chiffres_1219` — **dans aucun document d'allumage** : sans eux, sans effet visible |
+| 13.5 | `concept:v2_versprechen_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 13.6 | `concept:v2_bildschirme_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 13.7 | `concept:v2_antwort_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 13.8 | `concept:v2_ziel_rahmen_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 13.9 | `concept:v2_audit11_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 13.10 | `concept:v2_arbeit_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 13.11 | `concept:v2_audit_terrain_1218` | client | — · **Ne PAS allumer** : sa fiche ne recommande pas l'allumage |
 
 Pourquoi cet ordre :
 - **1 à 3** complètent la Lage, qui doit déjà être allumée (pose l reste, B.2/B.3). Ce sont des affichages en lecture seule.
@@ -66,6 +77,9 @@ Pourquoi cet ordre :
 
 - **12** (`perf:start_schlank_1218`, VITESSE 3) : sans lien avec les autres ; elle ne fait que retarder ce qui n'est pas à
   l'écran au démarrage.
+
+- **13** : les 11 clés des audits du compte 2 (AUDIT-FINAL-V2, constat T6). D'abord les 4 qui ont un écran, puis les 6 moteurs
+  sans écran, qu'on peut allumer sans risque mais sans preuve visible (comme 6 et 7). La 13.11 n'est pas allumée.
 
 **Une seule clé avec serveur : 11.7** (`concept:v2_zwilling_echt_1218`, EN ATTENTE). Aucune clé de paie ni de projet : la seule
 qui touche des prix et des projets est exclue (§ E). Les € de 11.5 et 11.6 sont les prix d'exemple « Testdaten » de l'exercice,
@@ -737,6 +751,293 @@ update public.app_config set value = value - 'perf:start_schlank_1218' where key
 ```
 
 Chaque fonction reprend le chemin d'hier au prochain rendu ou au prochain démarrage.
+
+---
+
+## 13. Les clés des audits du compte 2 (AUDIT-FINAL-V2, constat T6 ; client seulement)
+
+**Source** : ordre COORD (00:47). Fiches lues sur `reprise/pose-1218-n-essai` @2dabda9b7e (`docs/schalter/concept-v2-*.md`). Toutes
+sont **client seulement** : aucune migration, rien n'est écrit, aucune paie. Avec la clé AUS, l'app est identique à l'octet ; chaque
+fiche nomme son banc.
+
+**Ordre** : 13.1 à 13.4 (avec écran, chacune après son écran hôte), puis 13.5 à 13.10 (moteurs sans écran, dans n'importe quel
+ordre). La 13.11 n'est pas allumée.
+
+### 13.1 `concept:v2_audit_04_05_1219` (client seulement)
+
+**Prérequis** : au moins un écran V2 allumé (Lage, Wochenplan, Dossier, Vergleich, Krise, Stadt) ; sinon sans effet visible.
+
+**Ce qui change** : `ansicht/ArbeitsstandMarke.jsx` : chaque écran V2 affiche en permanence son état de travail (« Arbeitsstand: Real festgestellt » · « Kopie » …), concept 5.5. Les deux moteurs `tauschVerlauf` (4 étapes d'un échange) et `belegStand` (4 états d'une pièce) n'ont aucun appelant : sans effet.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_audit_04_05_1219', 'concept:v2_ecran_lage_1217',
+                   'concept:v2_ecran_wochenplan_1217', 'concept:v2_ecran_dossier_1217',
+                   'concept:v2_ecran_krise_1217']) as k
+where c.key = 'read_from';
+-- attendu : les écrans hôtes « an » ; avant : v2_audit_04_05_1219 absente ; après : « an »
+```
+
+**À constater à l'écran** : à côté du bandeau d'un écran V2 allumé, le mot de l'état de travail. Écran éteint : rien.
+
+Banc : `src/modules/v2/ansicht/__tests__/audit-04-05-1219.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit_04_05_1219' where key = 'read_from';
+```
+
+### 13.2 `concept:v2_ressourcen_1219` (client seulement)
+
+**Prérequis** : `concept:v2_ecran_krise_1217` (pose l reste B.8 a), sur la copie.
+
+**Ce qui change** : `ansicht/ressourcen/V2Nachweis.jsx`, sous l'écran Krise (même copie du ch. 09), chargé à la demande : une carte par engagement (résultat, preuves). Calendrier des ressources (`ressourcen/kalender.js`). Rien n'est écrit.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ressourcen_1219', 'concept:v2_ecran_krise_1217', 'concept:v2_krise_finition_1218']) as k
+where c.key = 'read_from';
+-- attendu : les écrans hôtes « an » ; avant : v2_ressourcen_1219 absente ; après : « an »
+```
+
+**À constater à l'écran** : dans Krise, sous l'exercice, les cartes « Nachweis » par engagement. Krise éteinte : rien.
+
+Banc : `src/modules/v2/ansicht/ressourcen/__tests__/nachweis-ecran-1219.test.jsx`, `r-c-reinheit.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ressourcen_1219' where key = 'read_from';
+```
+
+### 13.3 `concept:v2_audit_10_4_1219` (client seulement)
+
+**Prérequis** : `concept:v2_ecran_mz_1217` (pose l reste B.9).
+
+**Ce qui change** : dans Mein digitaler Zwilling : la ligne « Heute keine eigenen … » compte aussi les Schritte et Aufträge (E-3) ; « Wo werde ich gebraucht? » ne mène plus à « Im Blick » (E-4) ; « Bestätigung nachfassen » (E-5) ; « Erneut prüfen » pour la Vertretung (E-8) ; « Bett prüfen » / « Material bereitstellen » ouvrent la nuit et les unités (E-7, `FallNacht.jsx`, `FallEinheiten.jsx`). **Pas encore** : le bloc « Heute zuerst » (objectif du jour E-1, trois actions E-2) — son relais `mitAudit104` n'est monté nulle part (AUDIT-FINAL-V2 §10.4).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_audit_10_4_1219', 'concept:v2_ecran_mz_1217', 'zwilling:mein_zwilling_1205']) as k
+where c.key = 'read_from';
+-- attendu : les écrans hôtes « an » ; avant : v2_audit_10_4_1219 absente ; après : « an »
+```
+
+**À constater à l'écran** : dans Mein digitaler Zwilling, avec une Schicht « zu bestätigen » : le geste dit « Bestätigung nachfassen ». Dans Unterkunft, arrivé par « Bett prüfen » : la nuit du cas est choisie.
+
+Banc : `src/modules/v2/ansicht/mz/__tests__/mz-audit104-1218.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit_10_4_1219' where key = 'read_from';
+```
+
+### 13.4 `concept:v2_wahrheit06_1219` (client seulement)
+
+**Prérequis** : `concept:v2_ecran_tafel_1219` **et** `concept:v2_chiffres_1219` — **dans aucun document d'allumage** : sans eux, sans effet visible.
+
+**Ce qui change** : dans la table des chiffres (`V2Tafel.jsx`) : la ligne Bedarfsdeckung ajoute « fehlende Deckung: N Std. » (A06-3). Les autres corrections du chapitre 06 (`messwertVoll62`, `gewinnMarginalVoll`, `verlustMitKorrekturen`) n'ont aucun appelant.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_wahrheit06_1219', 'concept:v2_ecran_tafel_1219', 'concept:v2_chiffres_1219']) as k
+where c.key = 'read_from';
+-- attendu : les écrans hôtes « an » ; avant : v2_wahrheit06_1219 absente ; après : « an »
+```
+
+**À constater à l'écran** : seulement si la Tafel est allumée : « fehlende Deckung: N Std. » sur la ligne Bedarfsdeckung.
+
+Banc : `src/modules/v2/modell/__tests__/audit06-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_wahrheit06_1219' where key = 'read_from';
+```
+
+### 13.5 `concept:v2_versprechen_1219` (client seulement ; moteur sans écran)
+
+**Ce qui change** : rien de visible. La fiche le dit : « kein Bildschirm — reiner Motor », sans appelant. Moteur : `fuenfFragen`, `dienstStand`, `belegteEntlastung`, `verbessertOderVerlagert` (§01). L'allumer
+prépare le jour où un écran l'appellera (AUDIT-FINAL-V2, constat T3) ; avant ce jour, l'allumage ne se prouve que par le bloc de
+contrôle.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_versprechen_1219']) as k
+where c.key = 'read_from';
+-- attendu : avant : absente ; après : « an » ; rien d'autre ne change
+```
+
+Banc : `src/modules/v2/versprechen/__tests__/versprechen-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_versprechen_1219' where key = 'read_from';
+```
+
+### 13.6 `concept:v2_bildschirme_1219` (client seulement ; moteur sans écran)
+
+**Ce qui change** : rien de visible. La fiche le dit : « kein Bildschirm — reiner Motor », sans appelant. Moteur : `ablaeufeNachDossier`, `prognoseGegenIst`, `katalogeVergleichen` (§02). L'allumer
+prépare le jour où un écran l'appellera (AUDIT-FINAL-V2, constat T3) ; avant ce jour, l'allumage ne se prouve que par le bloc de
+contrôle.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_bildschirme_1219']) as k
+where c.key = 'read_from';
+-- attendu : avant : absente ; après : « an » ; rien d'autre ne change
+```
+
+Banc : `src/modules/v2/bildschirme/__tests__/bildschirme-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_bildschirme_1219' where key = 'read_from';
+```
+
+### 13.7 `concept:v2_antwort_1219` (client seulement ; moteur sans écran)
+
+**Ce qui change** : rien de visible. La fiche le dit : « kein Bildschirm — reiner Motor », sans appelant. Moteur : `antwortWirkung` (§07 : effet du oui et du non d'une personne sans réponse). L'allumer
+prépare le jour où un écran l'appellera (AUDIT-FINAL-V2, constat T3) ; avant ce jour, l'allumage ne se prouve que par le bloc de
+contrôle.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_antwort_1219']) as k
+where c.key = 'read_from';
+-- attendu : avant : absente ; après : « an » ; rien d'autre ne change
+```
+
+Banc : `src/modules/v2/personal/__tests__/antwort-wirkung-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_antwort_1219' where key = 'read_from';
+```
+
+### 13.8 `concept:v2_ziel_rahmen_1219` (client seulement ; moteur sans écran)
+
+**Ce qui change** : rien de visible. La fiche le dit : « kein Bildschirm — reiner Motor », sans appelant. Moteur : `betraegeFuer`, `reserveSollPruefen`, `aenderungsLast`, `erwerbWirkung` (§08). L'allumer
+prépare le jour où un écran l'appellera (AUDIT-FINAL-V2, constat T3) ; avant ce jour, l'allumage ne se prouve que par le bloc de
+contrôle.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ziel_rahmen_1219']) as k
+where c.key = 'read_from';
+-- attendu : avant : absente ; après : « an » ; rien d'autre ne change
+```
+
+Banc : `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ziel_rahmen_1219' where key = 'read_from';
+```
+
+### 13.9 `concept:v2_audit11_1219` (client seulement ; moteur sans écran)
+
+**Ce qui change** : rien de visible. La fiche le dit : « kein Bildschirm — reiner Motor », sans appelant. Moteur : `szenario/arbeit11Tor.js` (§11 : droits réels, délais du pilote, une personne plusieurs comptes, capacité). L'allumer
+prépare le jour où un écran l'appellera (AUDIT-FINAL-V2, constat T3) ; avant ce jour, l'allumage ne se prouve que par le bloc de
+contrôle.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_audit11_1219']) as k
+where c.key = 'read_from';
+-- attendu : avant : absente ; après : « an » ; rien d'autre ne change
+```
+
+Banc : `src/modules/v2/szenario/__tests__/arbeit11.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit11_1219' where key = 'read_from';
+```
+
+### 13.10 `concept:v2_arbeit_1219` (client seulement ; moteur sans écran)
+
+**Ce qui change** : rien de visible. La fiche le dit : « kein Bildschirm — reiner Motor », sans appelant. Moteur : `arbeit/index.js` (§11 : tableau des 15 profils). L'allumer
+prépare le jour où un écran l'appellera (AUDIT-FINAL-V2, constat T3) ; avant ce jour, l'allumage ne se prouve que par le bloc de
+contrôle.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_arbeit_1219']) as k
+where c.key = 'read_from';
+-- attendu : avant : absente ; après : « an » ; rien d'autre ne change
+```
+
+Banc : `src/modules/v2/arbeit/__tests__/profil-<id>.test.js` (un par profil, voir la fiche).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_arbeit_1219' where key = 'read_from';
+```
+
+### 13.11 `concept:v2_audit_terrain_1218` — **Ne PAS allumer** (pour l'instant)
+
+**Raison, lue dans la fiche** (`docs/schalter/concept-v2-audit-terrain-1218.md`) : elle ne porte **aucune « Empfehlung »**. Ce
+document n'allume que ce que la fiche recommande, comme les poses m et l.
+
+Ce qu'elle fait :
+- A1, critère de fin des dossiers ;
+- A2, `stand` et `getan`, mais l'appelant ne les fournit pas (« nicht gelesen ») ;
+- A3, faits « ereignis » du serveur : « aucun appelant ne les fournit encore (lot L1) ».
+
+Elle change donc les champs des dossiers V2 dès qu'elle est « an ». À demander à V2-TERRAIN : recommandation, et quel écran
+montre A1.
+
+**Contrôle** (rien à allumer) :
+
+```sql
+select coalesce(c.value ->> 'concept:v2_audit_terrain_1218', '(absente = AUS)') as wert from public.app_config c where c.key = 'read_from';
+-- attendu : absente
+```
+
+**Retour** (seulement si elle a été allumée par erreur) :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit_terrain_1218' where key = 'read_from';
+```
 
 ---
 
