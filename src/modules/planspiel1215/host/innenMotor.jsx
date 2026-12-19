@@ -10,7 +10,7 @@
 // ============================================================
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { INNEN_SCHALTER, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
+import { INNEN_SCHALTER, INNEN_MODULE, innenWas, innenLesen, innenMotorAn, innenDomaeneAn } from "./innen.js";
 import { InnenSchicht } from "./innenSchicht.jsx";
 import { ansichtenVon } from "../../../lib/roles.js";
 // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
@@ -179,16 +179,24 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     try { if (PL && typeof PL.bauWoche === "function") PL.bauWoche(g.von); } catch { /* ville quittée */ }
     app._innenKw = g.von; neu();
   };
-  // ABLÄUFE 1218 : la vue d'un Ablauf reçoit de l'hôte onKw (le curseur de la ville) et onAblauf (l'Ablauf suivant, un niveau de plus
-  // dans la pile : « ablauf:<id> ») ; les autres vues telles quelles
-  const MIT_KW = new WeakMap();
+  // ABLÄUFE 1218 (clé AN seulement ; AUS : la vue chargée, telle quelle) : la vue d'un Ablauf reçoit onKw (le curseur de la ville) et
+  // onAblauf (l'Ablauf suivant, un niveau de plus dans la pile : « ablauf:<id> ») ; les autres vues reçoivent ablaufZiel (PLANSPIEL-2 :
+  // la ligne d'un Ablauf qui a un intérieur porte « Ablauf öffnen » → onZiel("ablauf:<id>")) — pas la vue de l'Ablauf ouvert (« Danach »)
+  const MIT = { ablauf: new WeakMap(), andere: new WeakMap() };   // une enveloppe par vue et par sorte (React ne remonte pas la vue)
   const ansichtMit = async (domaene) => {
     const A = await ansichtLaden(domaene);
-    if (domaene !== "ablauf" || typeof A !== "function") return A;
-    if (!MIT_KW.has(A)) MIT_KW.set(A, function AblaufMitWoche(p) {
-      return <A {...p} onKw={kwSetzen} onAblauf={(id) => { if (typeof p.onZiel === "function" && txt(id)) p.onZiel(`ablauf:${txt(id)}`); }} />;
-    });
-    return MIT_KW.get(A);
+    if (typeof A !== "function" || !innenDomaeneAn("ablauf", an)) return A;
+    const je = domaene === "ablauf" ? MIT.ablauf : MIT.andere;
+    if (je.has(A)) return je.get(A);
+    let W = A;
+    if (domaene === "ablauf") {
+      W = function AblaufMitWoche(p) { return <A {...p} onKw={kwSetzen} onAblauf={(id) => { if (typeof p.onZiel === "function" && txt(id)) p.onZiel(`ablauf:${txt(id)}`); }} />; };
+    } else {
+      let ziel = null; try { ziel = (await INNEN_MODULE.ablauf()).ablaufZiel; } catch { ziel = null; }
+      if (typeof ziel === "function") W = function MitAblaufZiel(p) { return <A {...p} ablaufZiel={ziel} />; };
+    }
+    je.set(A, W);
+    return W;
   };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;

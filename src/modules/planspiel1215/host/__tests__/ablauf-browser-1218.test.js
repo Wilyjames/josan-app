@@ -8,7 +8,9 @@
 //   ④ avec ZEIT (?zeit=1) : « ← KW » déplace le Zeitregler (Vergangenheit), la ligne de la semaine reste dans la couche, rien de ce
 //      qui n'est lu que pour maintenant n'est montré (« nicht gelesen ») ; « Jetzt » revient ;
 //   ⑤ 390 / 768 / 1440 / 1920, clair et sombre : la couche couvre la ville, aucun défilement horizontal ; RELEVES=<dossier> : les
-//      captures. Aucune erreur de console.
+//      captures. Aucune erreur de console ;
+//   ⑥ depuis l'intérieur d'un domaine (Anträge, abl.auslagen) : « Ablauf öffnen » d'une ligne « Abläufe » (PLANSPIEL-2, ablaufZiel)
+//      ouvre l'intérieur de CET Ablauf un niveau plus haut ; Échap revient ; clé AUS : aucun bouton « Ablauf öffnen ».
 //  DONNÉES INVENTÉES (« (erfunden) ») ; l'Ablauf est celui du catalogue 1217 (lesen/ablaeufeKatalog1217.gen.json).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -153,6 +155,30 @@ describe("ABLÄUFE 1218 · Chromium", () => {
       expect(fehler).toEqual([]);
     } finally { await context.close(); }
   }, 300000);
+
+  it("⑥ depuis l'intérieur d'un domaine : « Ablauf öffnen » ouvre l'Ablauf un niveau plus haut ; clé AUS : aucun bouton", async () => {
+    for (const ablauf of [true, false]) {
+      const { context, page, fehler } = await oeffnen({ ablauf });
+      try {
+        expect(await page.evaluate(() => window.PL_SEITE.innen("abl.auslagen"))).toBe(true);
+        await geladen(page);
+        await page.evaluate(() => { const t = [...document.querySelectorAll(".ps1215 .pl-innen .pli details, .ps1215 .pl-innen .pli summary")]; for (const e of t) if (e.tagName === "DETAILS") e.open = true; });
+        const vorher = await zustand(page);
+        const knoepfe = await page.evaluate(() => [...document.querySelectorAll('.ps1215 .pl-innen .pli button[aria-label^="Ablauf öffnen: "]')].map((b) => b.getAttribute("aria-label").replace("Ablauf öffnen: ", "")));
+        if (!ablauf) { expect(knoepfe).toEqual([]); expect(fehler).toEqual([]); continue; }
+        expect(knoepfe.length).toBeGreaterThan(0);
+        await page.evaluate(() => document.querySelector('.ps1215 .pl-innen .pli button[aria-label^="Ablauf öffnen: "]').click());
+        await page.waitForSelector('.ps1215 .pl-innen .pli nav[aria-label="Woche"]', { timeout: 30000 });
+        const n = await zustand(page);
+        expect(n.h1).toBe(knoepfe[0]);
+        expect(n.pfad.length).toBeGreaterThan(vorher.pfad.length);
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => !document.querySelector('.ps1215 .pl-innen .pli nav[aria-label="Woche"]'), null, { timeout: 15000 });
+        expect((await zustand(page)).h1).toBe(vorher.h1);
+        expect(fehler).toEqual([]);
+      } finally { await context.close(); }
+    }
+  }, 600000);
 
   it("⑤ 390 / 768 / 1440 / 1920, clair et sombre : la couche couvre la ville, aucun défilement horizontal", async () => {
     if (RELEVES) fs.mkdirSync(RELEVES, { recursive: true });
