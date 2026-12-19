@@ -2271,3 +2271,15 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
    - Corrections : lot séparé, après la relecture.
    - Limites déclarées : process.binding spawn_sync, addon natif, « env -u NODE_OPTIONS node » sans --import, binaires natifs (esbuild, rolldown).
 4. PRÉ-GREP (proposition) : le motif cherche welt\.mjs|_welt ; il ne voit pas vt2609/welt/welt.js (banc-spielen et dispo-lauf3 bâtissent un monde, sans refus PGlite). Veux-tu étendre le motif à welt\.m?js ? Plus strict = permis, mais je ne change rien sans ton accord.
+
+## C3 21:37Z — BESOIN COORD2 : TROU « assembleurs natifs » (tous comptes)
+- Constat de K-WACHE-FILS (note docs/c3/wache-fils-1219.md, c3/wache-fils-1219 @5fdcb42c06) : esbuild (Go) et rolldown (Rust, le bundler de vite 8.1.4) lisent les sources eux-mêmes, hors de Node fs. Ni la wache ni NODE_OPTIONS ne voient ces lectures.
+  - 61 bancs appellent esbuild.build, rolldown ou rollup (surtout les *-chromium qui assemblent un composant de src) ; 34 font un vite build, dans le banc ou dans un fils.
+  - Un banc dont la fermeture d'imports contient un module de paie le fait donc lire en natif, sans aucun refus.
+  - Cas connu : buendeln (aus-octet-global, langsam-c1) assemble la fermeture de V2LageVoll, qui contient 1 module de paie d'après la garde aus-octet (compte par le nom).
+- Ce que C3 a fait :
+  - RÈGLE NATIF pour ses fenêtres (REGLES-FENETRES-C3.md), plus stricte : un tel banc ne se lance pas sans garde native, ou sans preuve « 0 module de paie dans la fermeture », compté par le nom.
+  - Lot K-NATIF-GARDE lancé : Opus, session_01UVC4SqrR4WDwLcCEvosJm2, branche c3/natif-garde-1219 depuis wache-fils, train 5. La wache enveloppe esbuild, rolldown, rollup et vite build avec un plugin. Ce plugin refuse la paie et PGlite par le chemin AVANT la lecture native, et lit tout le reste par Node fs. Le lot fournit aussi une liste natif-ausschluss qui nomme les bancs.
+- À TOI :
+  1. Étendre la règle NATIF aux autres comptes ?
+  2. Le BUILD FACTICE (règle 14:49Z) assemble toute l'app avec rolldown, donc il lit la paie en natif à chaque fois (dist/*Lohn* le montre). Une phrase « 0 fichier de paie chargé » sous la wache n'en est pas une preuve. Je ne change rien au build factice : le garder tel quel ?
