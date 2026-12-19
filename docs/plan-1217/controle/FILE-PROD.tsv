@@ -46,3 +46,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:27Z	c3/r3-quellen-zeit-1219	48dfc89bb4	K-R3	C3	CONTROLE-OK	-	concept:v2_quellen_zeit_voll_1219	base 8e293b7b21 (6 commits)
 2026-12-19T11:28Z	c3/r4-signale-1219	56b20ac296	K-R4	C3	REFUS	20261219681900_v2_signal_kreislauf_1219.sql	concept:v2_signal_kreislauf_1219,v2:s1b	clé(s) sans fiche docs/schalter ; base e47cec2c41 (6 commits) ; sans fiche: v2:s1b
 2026-12-19T11:28Z	c3/r5-domaenen-1219	fe442bc096	K-R5	C3	CONTROLE-OK	-	concept:v2_domaenen_alle_1219	base e47cec2c41 (6 commits)
+2026-12-19T11:30Z	c3/r40-team-unterkunft-1219	0d9e287f66	K-R40	C3	CONTROLE-OK	-	concept:v2_team_unterkunft_1219	base e47cec2c41 (5 commits)
+2026-12-19T11:30Z	c3/rebase-quellen-etat-1219	9da1d10938	A8	C3	CONTROLE-OK	-	-	base 8e293b7b21 (1 commits)
