@@ -9,7 +9,7 @@
 //  n°266 — et elle sait SORTIR : une TÜV renouvelée (ou un véhicule mis hors
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef, useState } from "react";
-import { useFuhrpark } from "../hooks.js";
+import { useFuhrpark } from "../hooks.js"; import { fuhrparkWaechterAktiv, quelleNurMitRecht } from "../../../lib/waechterGate.js"; import { schreibRechteAktuell } from "../../../lib/roles.js"; import { useAkteurDrole } from "../../../lib/akteurDrole.js";   // fix:lesen_ohne_schreiben_1219
 import { fuhrparkGlockeEmpfaenger } from "../logic.js"; import { useVorratRuhe, useMitRuhe, ruheEmpfaenger } from "../../tagesbericht/vorratRuhe.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js"; import { lotOhne60, server60SchalterAn, TUEV_60_SERVER_SCHALTER } from "../server60.js"; import { reglerLot } from "../reglerSeuils.js"; import { tuevBezeichnung } from "../glockeLot2.js";   // M10 T4a (04.12) : le palier 60 au serveur sous sa clé (AUS : hier)   // M40-T6AB (04.12) lot T6a-bis : import { reglerLot } ajouté sur cette ligne (fichier zeilenneutral : 107 lignes, k3-fuhrpark-mittel-09)   // M9 int7 : + M12 lot 2 · D8 (prod) : « Fahrzeug » sans Kennzeichen sous fuhrpark:glocke_lot2_1205 (AUS : `${f.kennzeichen}`)
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js"; import { tuevGlockeStufen, TUEV_STUFE_HEUTE } from "../tuevGlocke.js"; import { useBerlinTag } from "../tagesTakt.js"; import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx"; import { useOhneUebergabeGlocke } from "../ohneUebergabeGlocke.js";   // n°1065f ③ : cloche « ohne Übergabe » (AUS fuhrpark:glocke_ohne_uebergabe_1124 : aucun appel)   // BA-05 F-03 : les paliers TÜV se recalculent à minuit (ligne collée : fichier zeilenneutral, k3-fuhrpark-mittel-09) · FZ-02 (09-K6)
@@ -17,7 +17,7 @@ import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
 export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {}) {   // HOTFIX-FLOTTE F-BEDARF : le plan (props, App.jsx) nourrit la cloche du besoin véhicule
-  const ruhe = useVorratRuhe(); const fp = useMitRuhe(useFuhrpark(), ruhe); const ruheRef = useRef(ruhe);   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
+  const ruhe = useVorratRuhe(); const darf = fuhrparkWaechterAktiv(useAkteurDrole(), schreibRechteAktuell()); const fp = quelleNurMitRecht(useMitRuhe(useFuhrpark(), ruhe), darf); const ruheRef = useRef(ruhe);   /* O1 fix:lesen_ohne_schreiben_1219 : sans le droit `fuhrpark`, la flotte est « nicht gelesen » pour la sentinelle — rien ne s'écrit (AUS : même objet) */   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
   // (mesuré : `raeumeAuf` relisait `state:notifv2` à chaque relecture du parc).
