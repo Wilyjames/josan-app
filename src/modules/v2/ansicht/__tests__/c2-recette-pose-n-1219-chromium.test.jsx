@@ -59,6 +59,12 @@ import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
+// A7 (compte 3) : porte A61 remplie comme l'app la remplit au démarrage (écrite après ce banc) — faul RÉEL (FaulerBildschirm,
+// sans chaîne vers la paie) ; hatRecht / meineProfile en ATTRAPES déclarées (lib/rechte.js tire la paie : non chargé) :
+// le profil de l'acteur, et tout profil sauf « mitarbeiter » a le droit demandé.
+import * as FAUL from "src/components/FaulerBildschirm.jsx";
+import { appTorSetzen } from "src/modules/v2/kern/appTor.js";
+appTorSetzen({ faul: FAUL.faul, hatRecht: (n, profile) => Array.isArray(profile) && profile.some((x) => x && x !== "mitarbeiter"), meineProfile: (ich) => (ich && ich.drole ? [ich.drole] : []) });
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
 import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
@@ -173,10 +179,7 @@ const BEFUNDE = {};
 export const BEKANNT = [
   // R1 (« (Europe/Berlin) » dans ansicht/zeit) : corrigé par c2-recette-an-1219 @ 8d813bc928 (« (Berliner Zeit) »), vu absent
   // sur la pose n enrichie (c2-essai-n-plus-1219 @ d0fb2150d5, C2-RECETTE-N-PLUS 19.12) : ligne retirée (lot I82).
-  { id: "R2", szene: "lage", muster: /« 0 Std\. » affiché sans dénominateur .*Nachweise 0 Std\./,
-    wo: "lagekopf/LageKopfDetails.jsx:17 + lagekopf/modell.js:31 (folgeText)", branche: "pose m (concept:v2_lage_kopf_details_1218)" },
-  { id: "R3", szene: "vergleich", muster: /^390-\w+ · plus large que l'écran : table \d+ \(« (Baustelle\tKennung|ohne Verstärkung)/,
-    wo: "tranchevgl/TrancheVergleich.jsx:20,30", branche: "pose m (QUELLEN K4 9b206245ab, concept:v2_vergleich_tranche_1218)" },
+  // R2 et R3 : vus absents sur l'essai 897a8647e2 (A7, compte 3, 19.12) — défauts corrigés, lignes retirées.
 ];
 const ROUGE = process.env.C2_ROUGE === "1";
 const GESEHEN_BEKANNT = new Set();
