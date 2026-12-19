@@ -1,23 +1,23 @@
 // K-R3-RESTE (compte 3) — clé concept:v2_quellen_lesung_1219 (AUS) : concept 13.3 l.949-958 (relecture horodatée, source
 // contradictoire, échec de lecture) et 13.6 l.984-986 (une source contradictoire suspend les conclusions qui en dépendent :
 // constat affiché, « Abgleich nötig »).
-//  ① AUS = la base à l'octet (empreinte enregistrée sur c3/r3-reste-1219 avant le lot, ad8c042c47) + contre-épreuve.
+//  ① AUS = la base à l'octet, CALCULÉE (K-EMPREINTES : merge-base avec c3/r3-quellen-zeit-1219, rendue au moment du banc ; aucune empreinte figée) + contre-épreuves.
 //  ② relecture sans changement ; ③ échec de lecture ; ④ « widerspruch » sur constat ; ⑤ gardes.
-// Enregistrement (sur la base seulement) : KR3L_AUFNAHME=1 KR3L_BASIS=<sha> vitest run <ce fichier>.
 // Données INVENTÉES ; aucune paie ; aucun motif d'absence à l'écran.
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import process from "node:process";
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, beforeAll, vi } from "vitest";
+import { basisAbdruck } from "./_basisAbdruck.js";
 import { zeigen, SZENEN } from "./_kr3LesungSzenen.jsx";
 import { standardZeilen } from "./_rechte.js";
-// lesung.js n'existe pas sur la base : chargé seulement hors enregistrement
-const AUFNAHME = process.env.KR3L_AUFNAHME === "1";
-const LZ = AUFNAHME ? null : await import("../lesung.js");
+const LZ = await import("../lesung.js");
+// K-EMPREINTES : lesung.js n'existe pas sur la base ; le « avant » est rendu dans le worktree de la base (_basisAbdruck.js), où il reste absent
 
 const WURZEL = process.cwd();
-const FIXTURE = path.join(WURZEL, "src/modules/v2/anschluss/__tests__/__fixtures__/kr3-lesung-aus-octet-ad8c042c47.json");
+// le « avant » = le code de la branche du lot PARENT (c3/r3-quellen-zeit-1219 : le bandeau complet, sans la relecture), calculé par merge-base sur le NOM de la branche
+const PARENT = "origin/c3/r3-quellen-zeit-1219";
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const LESUNG = "concept:v2_quellen_lesung_1219";
 const stellen = (ms) => vi.setSystemTime(new Date(ms));
@@ -29,42 +29,48 @@ const z = (c, q) => c.find((r) => r.quelle === q);
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); });
 afterEach(() => { vi.useRealTimers(); if (LZ) LZ._lesungLeeren(); });
 
-describe("① clé AUS = la base à l'octet ; contre-épreuve", () => {
-  if (AUFNAHME) {
-    it("AUFNAHME (sur la base seulement) : empreinte des scènes", async () => {
-      const k = {};
-      for (const n of Object.keys(SZENEN)) { const x = await bild(n); k[n] = { sha256: sha(x), laenge: x.length, html: x }; }
-      fs.mkdirSync(path.dirname(FIXTURE), { recursive: true });
-      fs.writeFileSync(FIXTURE, JSON.stringify({ basis: process.env.KR3L_BASIS || "", tz: process.env.TZ || "", szenen: k }, null, 1) + "\n");
-      expect(Object.keys(k).length).toBe(9);
-    });
-    return;
-  }
-  const F = JSON.parse(fs.readFileSync(FIXTURE, "utf8"));
-  it("l'empreinte vient de la base ad8c042c47 (essai 95f36ee9b1 + c3/r3-quellen-zeit-1219)", () => {
-    expect(F.basis).toMatch(/^ad8c042c47/);
-    expect(Object.keys(F.szenen).sort()).toEqual(Object.keys(SZENEN).sort());
+describe("① clé AUS = la base (CALCULÉE) à l'octet ; contre-épreuves", () => {
+  let F;
+  beforeAll(() => { F = basisAbdruck({ wurzel: WURZEL, ref: PARENT, szenen: "_kr3LesungSzenen.jsx" }); }, 900000);   // base introuvable → NON PROUVÉ (rouge)
+  it("la base est CALCULÉE (merge-base avec le NOM de la branche du lot parent, aucun sha dans le banc) et rend les 9 scènes", () => {
+    expect(F.sha).toMatch(/^[0-9a-f]{40}$/);
+    expect(Object.keys(F.html).sort()).toEqual(Object.keys(SZENEN).sort());
   });
   for (const n of Object.keys(SZENEN)) {
     it(`scène ${n} : clé absente, "aus", "AN", "1", true → octet identique à la base`, async () => {
       for (const extra of [{}, { [LESUNG]: "aus" }, { [LESUNG]: "AN" }, { [LESUNG]: "1" }, { [LESUNG]: true }]) {
         const x = await bild(n, extra);
-        expect(sha(x), `${n} ${JSON.stringify(extra)}`).toBe(F.szenen[n].sha256);
-        expect(x).toBe(F.szenen[n].html);
+        expect(sha(x), `${n} ${JSON.stringify(extra)}`).toBe(sha(F.html[n]));
+        expect(x).toBe(F.html[n]);
       }
     });
   }
   it("CONTRE-ÉPREUVE : clé AN → le bandeau change là où il y a quelque chose à dire (widerspruch, relecture, échec), pas ailleurs", async () => {
     for (const n of ["widerspruch", "widerspruchEinsatz", "lesungGleich", "lesungFehler"]) {
       const x = await bild(n, { [LESUNG]: "an" });
-      expect(sha(x), n).not.toBe(F.szenen[n].sha256);
+      expect(sha(x), n).not.toBe(sha(F.html[n]));
     }
     // rien à dire (une seule lecture, aucune contradiction) ou bandeau complet AUS ou sans droit plan : identique même AN
-    for (const n of ["voll", "voll48", "mitarbeiter", "vollAus", "lesungEinmal"]) expect(sha(await bild(n, { [LESUNG]: "an" })), n).toBe(F.szenen[n].sha256);
+    for (const n of ["voll", "voll48", "mitarbeiter", "vollAus", "lesungEinmal"]) expect(sha(await bild(n, { [LESUNG]: "an" })), n).toBe(sha(F.html[n]));
+  });
+  it("CONTRE-ÉPREUVE : un écart injecté dans le code de la base (QuellenBand.jsx du worktree) → la comparaison est ROUGE", async () => {
+    const M = basisAbdruck({ wurzel: WURZEL, ref: PARENT, szenen: "_kr3LesungSzenen.jsx", mutation: (dir) => {
+      const f = path.join(dir, "src/modules/v2/anschluss/QuellenBand.jsx"); const alt = fs.readFileSync(f, "utf8");
+      const satz = 'tt("Echte Daten · nur lesen")';
+      if (alt.split(satz).length - 1 !== 1) throw new Error("NON PROUVÉ : phrase de repère absente de la base");
+      fs.writeFileSync(f, alt.replace(satz, 'tt("Echte Daten · nur lesen") + " X"'));
+    } });
+    const mitBand = Object.keys(SZENEN).filter((n) => F.html[n].includes("Echte Daten · nur lesen"));
+    expect(mitBand.length).toBeGreaterThanOrEqual(8);
+    for (const n of mitBand) expect(await bild(n), n).not.toBe(M.html[n]);
+    for (const n of Object.keys(SZENEN)) if (!mitBand.includes(n)) expect(await bild(n), n).toBe(M.html[n]);
+  }, 900000);
+  it("base introuvable → Error « NON PROUVÉ » (jamais un vert)", () => {
+    expect(() => basisAbdruck({ wurzel: WURZEL, ref: "origin/reprise/gibt-es-nicht-1219", szenen: "_kr3LesungSzenen.jsx" })).toThrow(/^NON PROUVÉ/);
   });
 });
 
-if (!AUFNAHME) {
+{
   const { lesungMelden, lesungZeiten, lesungErgebnis, zeitenVereinen, _lesungLeeren, quellenLesungAn } = LZ;
   const AN = { [LESUNG]: "an" };
 
