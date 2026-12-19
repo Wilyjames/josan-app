@@ -59,12 +59,10 @@ describe("① la clé", () => {
 describe("② AUS à l'octet", () => {
   it("clé absente / « aus » / « AN » / sans szenarien_echt : même rendu, aucun bouton, aucun calcul", () => {
     const st = welt();
-    const rechnen = vi.spyOn(I, "auskunftBeiAusfall");
     _readFromFuerBank({ [SZ]: "an", [ECHT]: "an" }); const ref = zeige(st, "e05", true);
     expect(ref).not.toContain("Welche Auskunft entscheidet");
     expect(ref).toContain("West · Do 17.12.2026");   // la réponse Ausfall est bien là
     for (const v of ["aus", "AN"]) { _readFromFuerBank({ [SZ]: "an", [ECHT]: "an", [CLE]: v }); expect(zeige(st, "e05", true), v).toBe(ref); }
-    rechnen.mockRestore();
   });
   it("AN : la carte « auskunft » retirée, le rendu EST celui d'AUS (rien d'autre ne bouge)", () => {
     const st = welt();
