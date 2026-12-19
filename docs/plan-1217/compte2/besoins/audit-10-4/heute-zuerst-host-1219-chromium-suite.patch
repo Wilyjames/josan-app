@@ -1,0 +1,77 @@
+diff --git a/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js b/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js
+index 72245c121d..c5038bcf39 100644
+--- a/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js
++++ b/src/modules/v2/audit104/__tests__/heute-zuerst-host-1219-chromium.test.js
+@@ -7,6 +7,8 @@
+ //   ② Chromium, 390 et 1280, clair et sombre : sans prop `ich` (App.jsx monte <MeinZwilling/>), le rôle vient de l'acteur
+ //      courant ; objectif du jour, trois actions au plus, l'urgente marquée, le geste marche ; pas de défilement en largeur,
+ //      aucune requête réseau, aucune erreur, focus visible.
++//   ③ (compte 2, lot I112) clé suite concept:v2_audit_10_4_suite_1219 : AUS (absente, « aus ») → même HTML que ① ;
++//      AN → objectif et trois en tête seuls, rôle et Vertretung par V2-MZ (R1) ; en Chromium, aucun 2e bouton.
+ //  DONNÉES INVENTÉES. Aucune paie.
+ // ============================================================
+ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+@@ -66,8 +68,8 @@ import { mitAudit104 } from "src/modules/v2/audit104/HeuteZuerst.jsx";
+ const DATEN = ${JSON.stringify(DATEN)};
+ const ZIELE = { ziele: [{ id: "z1", periode: "tag", datum: "2026-12-14T07:00:00Z", rolle: "einsatzleiter", titel: "KW 51 vollständig bestätigt", status: "offen" }] };
+ const Schirm = () => h("section", { "data-anker": "mein-zwilling" }, h("h2", { "data-anker": "meine-aufgaben" }, "Meine Aufgaben"), h("p", null, "das Bild von heute"));
+-window.__zeigen = (an, akteur) => {
+-  const karte = { "concept:v2_ecran_mz_1217": "an", ...(an ? { "concept:v2_audit_10_4_1219": "an" } : {}) };
++window.__zeigen = (an, akteur, suite = false) => {
++  const karte = { "concept:v2_ecran_mz_1217": "an", ...(an ? { "concept:v2_audit_10_4_1219": "an" } : {}), ...(suite ? { "concept:v2_audit_10_4_suite_1219": "an" } : {}) };
+   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); setVerlaufAkteur(akteur);
+   const W = mitAudit104(Schirm, { zieleLesen: async () => ZIELE });
+   if (window.__root) window.__root.unmount();
+@@ -82,6 +84,8 @@ beforeAll(async () => {
+   HOST.ohne = await hostHtml({}, "fuhrpark"); HOST.aus = await hostHtml({ "concept:v2_audit_10_4_1219": "aus" }, "fuhrpark");
+   HOST.AN_gross = await hostHtml({ "concept:v2_audit_10_4_1219": "AN" }, "fuhrpark");
+   for (const p of BUERO_PROFILE) HOST[`an:${p}`] = await hostHtml({ "concept:v2_audit_10_4_1219": "an" }, p);
++  for (const p of BUERO_PROFILE) HOST[`suite:${p}`] = await hostHtml({ "concept:v2_audit_10_4_1219": "an", "concept:v2_audit_10_4_suite_1219": "an" }, p);
++  for (const w of ["aus", "AN", ""]) HOST[`suiteAus:${w}`] = await hostHtml({ "concept:v2_audit_10_4_1219": "an", "concept:v2_audit_10_4_suite_1219": w }, "einsatzleiter");
+   HOST.anOhneProfil = await hostHtml({ "concept:v2_audit_10_4_1219": "an" }, undefined);
+   HOST.anOhneMz = await hostHtml({ "concept:v2_audit_10_4_1219": "an", "concept:v2_ecran_mz_1217": "aus" }, "fuhrpark");
+   HOST.ausOhneMz = await hostHtml({ "concept:v2_ecran_mz_1217": "aus" }, "fuhrpark");
+@@ -117,6 +121,26 @@ describe("① l'hôte réel (tagesbericht/index.js) · clé AUS = app d'hier, AN
+   });
+ });
+ 
++describe("③ (compte 2) clé suite concept:v2_audit_10_4_suite_1219 sur l'hôte réel", () => {
++  it("AUS (« aus », « AN », vide) : même HTML que la clé 10.4 seule", () => {
++    for (const w of ["aus", "AN", ""]) expect(HOST[`suiteAus:${w}`], w).toBe(HOST["an:einsatzleiter"]);
++  });
++  it("AN : pour chaque profil de bureau, le bloc en tête sans rôle, Vertretung ni bouton ; rôle et Vertretung restent ceux de V2-MZ", () => {
++    for (const p of BUERO_PROFILE) {
++      const html = HOST[`suite:${p}`];
++      const i = html.indexOf('data-anker="v2.hz"');
++      expect(i, p).toBeGreaterThan(-1);
++      expect(i, p).toBeLessThan(html.indexOf('data-anker="v2.mz"'));
++      const block = html.slice(i, html.indexOf("</section>", i));
++      expect(block, p).not.toMatch(/Deine Rolle heute|Heute in Vertretung|<button/);
++      expect(block, p).not.toMatch(/\d\s?h\b(?!\w)/);
++      expect(html, p).toContain(`<b>${PROFIL_NAME[p] || p}</b>`);
++      expect(html, p).toContain("Unterkunft");
++      expect(html.split("Deine Rolle heute").length - 1, `${p} : le rôle une seule fois`).toBe(1);
++    }
++  });
++});
++
+ describe("② Chromium · 390 / 1280 · clair / sombre", () => {
+   async function seite({ breite, dunkel }) {
+     const ctx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: 1 });
+@@ -163,6 +187,16 @@ describe("② Chromium · 390 / 1280 · clair / sombre", () => {
+       await page.evaluate(() => window.__zeigen(true, { maId: "m-1" }));
+       await page.locator('[data-anker="v2.hz"]').waitFor();
+       expect((await page.locator('[data-anker="v2.hz"]').innerText()).replace(/\s+/g, " ")).toMatch(/Deine Rolle heute: nicht gemessen/);
++      // ③ (compte 2) clé suite AN : le même acteur, objectif et trois en tête seuls, aucun 2e bouton (R1)
++      await page.evaluate(() => window.__zeigen(true, { drole: "einsatzleiter" }, true));
++      await page.locator('[data-v2hz-suite] [data-v2hz="ziel"]', { hasText: "KW 51 vollständig bestätigt" }).waitFor();
++      const sText = (await page.locator('[data-anker="v2.hz"]').innerText()).replace(/\s+/g, " ");
++      expect(sText).not.toMatch(/Deine Rolle heute|Heute in Vertretung/);
++      expect(await page.locator('[data-geste="v2-hz-aktion"]').count(), `${wo} : suite, aucun 2e bouton`).toBe(0);
++      expect(await page.locator('[data-v2hz="prio"] > li').count()).toBeLessThanOrEqual(3);
++      expect(await page.locator('[data-v2hz="prio"] > li[data-dringend]').count()).toBeGreaterThan(0);
++      expect(sText).not.toMatch(/\d\s?h\b(?!\w)/);
++      expect(await page.evaluate(breitOk), `${wo} : suite, pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
+       expect(page.anfragen, wo).toEqual([]);
+       expect(page.fehler, wo).toEqual([]);
+       await page.context().close();

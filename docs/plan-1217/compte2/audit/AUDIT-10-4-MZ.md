@@ -1,5 +1,47 @@
 # AUDIT-10-4-MZ (lot I112, COORDINATION 2) — HeuteZuerst.jsx : version C1 (pose n, #104) contre version c2 (I28)
 
+## 0. BIS (19.12, ordre COORD 2) — CE QUI FAIT FOI : `reprise/c2-seul-audit-10-4-1219b` @ 4cf7d4cb31
+
+1 commit sur la tête de la pose n **3d15ef81e8**. **L'ancienne branche `reprise/c2-seul-audit-10-4-1219` (bbe613d570) est obsolète : ne pas la poser.** Elle remplaçait la version C1 ; l'historique n'a pas été réécrit.
+- La correction paie du compte 1 (fab3d265e3 : `akteurProfile` par `lib/akteurKarte.js`) est **gardée telle quelle**.
+- La suite R1, R2, R3 et B-A1 est posée par-dessus, derrière la clé **`concept:v2_audit_10_4_suite_1219`, AUS** (fiche `docs/schalter/concept-v2-audit-10-4-suite-1219.md`). Code : `audit104/suite.js` (pur : la clé et `mitFristTag`) et dans HeuteZuerst.jsx 31 lignes ajoutées, 1 modifiée (le bloc `HeuteZuerstSuiteBlock`, l'appel des verdicts et un `return` gardés par la clé).
+- **AUS = version C1 à l'octet.** Le banc `audit-10-4-suite.test.jsx` ① tire la version C1 de l'historique (le parent du commit qui crée suite.js) et compare le HTML et les options de verdicts. Il couvre 7 valeurs de clé (dont une carte illisible) et 6 cas : `ich`, acteur sans `ich` (un ou plusieurs profils), aucun acteur, source non lue, écran tombé.
+- Hôte `tagesbericht/index.js`, mz/**, fichiers épinglés : 0 ligne. Pas de `<select>`, pas de px hors 1px, pas de lookbehind, pas de migration.
+
+### Ce qui diffère entre la version C1 et la nôtre, clé suite AN (liste exacte)
+1. La ligne « Deine Rolle heute: … · Heute in Vertretung: … » n'est plus dans le bloc (R1 : V2-MZ la montre).
+2. La phrase §10.2 (`h4` `data-v2hz="satz"`) et la ligne liste commune / incomplet (`data-v2hz="liste"`) ne sont plus dans le bloc. À leur place, un titre `h4` « Heute zuerst » (R1).
+3. Plus de bouton `data-geste="v2-hz-aktion"` (« Meine Aufgaben öffnen », « Erneut prüfen », « Wo werde ich gebraucht? ») : celui de V2-MZ suffit (R1). Le bloc n'a aucun élément focalisable.
+4. Source non lue : une ligne `data-v2hz="nicht-gelesen"` « Eigene Aufgaben: nicht gelesen (Schritte, …) » s'ajoute, et « Weitere: nicht gelesen » remplace « Weitere: N » (R2). Si tout est lu, « Weitere: N » reste.
+5. Les verdicts sont demandés avec `heuteWoche: warumAn()` en plus de `{ heute, runde, voll: true }` (R3).
+6. `ersterSchirm` reçoit `mitFristTag(mz)` : `datum` = jour de Berlin de `frist` pour les actions V2. L'ordre et la sélection des trois en tête peuvent donc changer (B-A1).
+7. `ersterSchirm` reçoit `gemeinsam: null` : `gemeinsamQuelle` n'est pas lue, la liste commune étant affichée par V2-MZ.
+8. La `section` porte l'attribut `data-v2hz-suite=""`.
+
+Inchangé avec la clé AN : l'objectif du jour (E-1), les trois en tête avec l'urgente (E-2) et leurs libellés, les profils de l'acteur (RACCORD C1), la lecture des Ziele et de l'écran, le CSS.
+
+### Bancs (chaque fichier seul, --maxWorkers=1, UTC et Europe/Berlin)
+| Banc | UTC | Berlin |
+|---|---|---|
+| `audit104/__tests__/audit-10-4-suite.test.jsx` (neuf) | 13/13 | 13/13 |
+| `audit104/__tests__/audit-10-4.test.jsx` (version de la tête, non touchée) | 21/21 | 21/21 |
+| `heute-zuerst-host-1219-chromium.test.js` (C1, non touché) | 7/7 | 7/7 |
+| le même + patch `besoins/audit-10-4/` (non commité) | 9/9 | 9/9 |
+| `mz/__tests__/mz-audit104-1218.test.jsx` | 20/20 | 20/20 |
+| `v2/__tests__/keine-paie.test.js`, partie cliquet .jsx (`-t cliquet`) | 68/68 | 68/68 |
+| `keine-paie`, audit104 (`-t audit104`, suite.js compris) | 6/6 | 6/6 |
+| `keine-paie` en entier | 421/422 | 421/422 |
+
+Le seul rouge de keine-paie en entier est `ansicht/zweiter/zweiterStand.js → lib/rechte.js → paie` (.js, règle dure). Il est **identique sur la tête nue 3d15ef81e8** (420/421, même test, UTC et Berlin) : il existait déjà et ce lot n'y touche pas.
+
+### Déjà là (non refait) / Ajouté / BESOIN COMPTE 1
+- **Déjà là (non refait)** : correction paie de HeuteZuerst (C1 fab3d265e3) ; erster/schalter/zielPur ; E-3/E-4/E-5/E-8 dans V2-MZ ; montage index.js.
+- **Ajouté** : clé suite AUS et sa fiche, `audit104/suite.js`, la suite dans HeuteZuerst.jsx, le banc `audit-10-4-suite`, le patch `besoins/audit-10-4/` (Chromium, prouvé 9/9).
+- **BESOIN COMPTE 1** : (1) poser `reprise/c2-seul-audit-10-4-1219b` @ 4cf7d4cb31, et non bbe613d570 ; (2) appliquer le patch du banc Chromium (facultatif : sans lui, le banc reste vert) ; (3) zweiterStand.js reste au RACCORD.
+
+---
+## Historique : première analyse (bbe613d570, remplacée par le BIS ci-dessus)
+
 Date : 19.12.2026. Fenêtre Opus du compte 2. Lot ANALYSE + PROPOSITION : aucune fusion.
 Tête lue : `reprise/pose-1218-n-essai` @ 88ae62f970. Version c2 : `c2-integration` 16d58517dd (I28 4ba33dd918 + B-A1 80dcd56a6f).
 Correctif proposé : **`reprise/c2-seul-audit-10-4-1219` @ bbe613d570** (1 commit sur 88ae62f970).
