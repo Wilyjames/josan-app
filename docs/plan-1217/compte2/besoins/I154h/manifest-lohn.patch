@@ -1,0 +1,334 @@
+diff --git a/scripts/messung-schalter-manifest.gesperrt.json b/scripts/messung-schalter-manifest.gesperrt.json
+new file mode 100644
+index 0000000000..38f4a034ac
+--- /dev/null
++++ b/scripts/messung-schalter-manifest.gesperrt.json
+@@ -0,0 +1,256 @@
++{
++ "warum": "C2 I154h (19.12.2026) : part de la paie dans schalterManifest.json, tirée du manifeste committé (47933126e6) par différence avec la sortie sans paie ; aucun fichier de paie n a été ouvert. Renouvelé par le compte 1 si la liste des fichiers de paie change.",
++ "paieNamen": [
++  "docs/schalter/lohn-abrechnung-fenster-nur-ok-1117.md",
++  "docs/schalter/lohn-abrechnung-gilt-bestaetigt-1117.md",
++  "docs/schalter/lohn-abrechnung-loeschen-glocke-1121.md",
++  "docs/schalter/lohn-abrechnung-nur-lohn.md",
++  "docs/schalter/lohn-abrechnungen-gruppen.md",
++  "docs/schalter/lohn-abschluss-journal-nur-anfuegen.md",
++  "docs/schalter/lohn-abzug-folgemonat.md",
++  "docs/schalter/lohn-abzug-verfuegbar-alles-1117.md",
++  "docs/schalter/lohn-abzug-vorschuss-monat.md",
++  "docs/schalter/lohn-algo-okt-1114.md",
++  "docs/schalter/lohn-audit-fix-1208.md",
++  "docs/schalter/lohn-aussendienst-monatssperre.md",
++  "docs/schalter/lohn-austritt-urlaubsabgeltung-1130.md",
++  "docs/schalter/lohn-azk-journal-berlintag-1117.md",
++  "docs/schalter/lohn-azk-kette-befund-1117.md",
++  "docs/schalter/lohn-ba03-l04.md",
++  "docs/schalter/lohn-ba03-l11.md",
++  "docs/schalter/lohn-ba03-l14-l15.md",
++  "docs/schalter/lohn-ba03-l17.md",
++  "docs/schalter/lohn-bestaetigt-ein-richter.md",
++  "docs/schalter/lohn-brutto-hinweis.md",
++  "docs/schalter/lohn-buero-arbeit-vor-urlaub-1117.md",
++  "docs/schalter/lohn-buero-einsatz-rueckfrage-1114.md",
++  "docs/schalter/lohn-buero-fixgehalt-unbezahlt.md",
++  "docs/schalter/lohn-buero-satz-ein-ort.md",
++  "docs/schalter/lohn-buero-ueberlappung-server.md",
++  "docs/schalter/lohn-bulletin-bis-heute.md",
++  "docs/schalter/lohn-c-lohn1-1111.md",
++  "docs/schalter/lohn-doppelzeile-einmal-1117.md",
++  "docs/schalter/lohn-einstellungen.md",
++  "docs/schalter/lohn-entscheide-1111.md",
++  "docs/schalter/lohn-export-gesamt-csv.md",
++  "docs/schalter/lohn-feiertag-alteditor-kalender-1117.md",
++  "docs/schalter/lohn-feiertag-arbeitsort.md",
++  "docs/schalter/lohn-feiertag-im-urlaub-1117.md",
++  "docs/schalter/lohn-feiertag-stundengenau.md",
++  "docs/schalter/lohn-feiertag-zusatz-behaelt-kalender-1117.md",
++  "docs/schalter/lohn-freigabe-monat-garde.md",
++  "docs/schalter/lohn-freigabe-sperre-401-1122.md",
++  "docs/schalter/lohn-fuhrpark-abzug-glocke-1121.md",
++  "docs/schalter/lohn-fz-beginn-plantag-1117.md",
++  "docs/schalter/lohn-fz-ganze-schicht-okt-1117.md",
++  "docs/schalter/lohn-gilt-case-nach-plan-1119.md",
++  "docs/schalter/lohn-glocken-nur-lohn.md",
++  "docs/schalter/lohn-grundlage-ausgleich.md",
++  "docs/schalter/lohn-grundlohn-je-satz.md",
++  "docs/schalter/lohn-gruppe-maid-1122-releve-noms.md",
++  "docs/schalter/lohn-gruppe-maid-1122.md",
++  "docs/schalter/lohn-gutschrift-personentage.md",
++  "docs/schalter/lohn-ist-durchfuehrung-schreiben-1118.md",
++  "docs/schalter/lohn-ist-gilt-bestaetigt-1117.md",
++  "docs/schalter/lohn-ist-schritte-schreiben-1117.md",
++  "docs/schalter/lohn-klaerung-monat-real.md",
++  "docs/schalter/lohn-krank-kette-feiertag-1117.md",
++  "docs/schalter/lohn-ln-versionen-marke-1117.md",
++  "docs/schalter/lohn-ln-versionen-uez-schutz-1117.md",
++  "docs/schalter/lohn-lnw-bis-2400.md",
++  "docs/schalter/lohn-lnw-zuschlaege-wie-paie.md",
++  "docs/schalter/lohn-ma-uuid-eindeutig.md",
++  "docs/schalter/lohn-minijob-baustelle-mindest.md",
++  "docs/schalter/lohn-minuten-seit-basis-berlin.md",
++  "docs/schalter/lohn-monat-export-geldspalten-1117.md",
++  "docs/schalter/lohn-monat-geschlossen-serveur.md",
++  "docs/schalter/lohn-monat-geteilt.md",
++  "docs/schalter/lohn-monat-liste-lueckenlos-1118.md",
++  "docs/schalter/lohn-monat-schluessel-zuerst.md",
++  "docs/schalter/lohn-monat-zu-antraege-1118.md",
++  "docs/schalter/lohn-monat-zu-conf2-durchfuehrung-1118.md",
++  "docs/schalter/lohn-monatsabschluss-garde.md",
++  "docs/schalter/lohn-nachtschicht-gestern-1117.md",
++  "docs/schalter/lohn-nachweis-eigene-zeilen-1114.md",
++  "docs/schalter/lohn-nachweis-festsatz-zeile.md",
++  "docs/schalter/lohn-nachweis-pause-abrechnung-1117.md",
++  "docs/schalter/lohn-netminutes-24h-null.md",
++  "docs/schalter/lohn-nz-ohne-pause-1117.md",
++  "docs/schalter/lohn-ohne-pause-schicht.md",
++  "docs/schalter/lohn-pruef-vorschuss-faellig.md",
++  "docs/schalter/lohn-pruefassistent-mineurs.md",
++  "docs/schalter/lohn-rentabilitaet-wie-paie.md",
++  "docs/schalter/lohn-revue-lib.md",
++  "docs/schalter/lohn-sakra-abrechnung-knapp-1118.md",
++  "docs/schalter/lohn-sakra-zeitbefunde-server-1118.md",
++  "docs/schalter/lohn-segment-merken.md",
++  "docs/schalter/lohn-sperre-failclosed.md",
++  "docs/schalter/lohn-teamleiter-lesen.md",
++  "docs/schalter/lohn-toggleab-garde-1119.md",
++  "docs/schalter/lohn-uez-editor-sperre-1118.md",
++  "docs/schalter/lohn-uez-je-tag.md",
++  "docs/schalter/lohn-uez-wochentag-sperre-1118.md",
++  "docs/schalter/lohn-urlaub-arbeit-mit-ist-1117.md",
++  "docs/schalter/lohn-urlaub-feiertage-einstellungen-1128.md",
++  "docs/schalter/lohn-urlaub-kuerzung-ausblenden.md",
++  "docs/schalter/lohn-urlaub-kuerzung-entscheidung.md",
++  "docs/schalter/lohn-urlaub-mois-clos-fige-1128.md",
++  "docs/schalter/lohn-urlaub-ohne-vertrag-unbezahlt.md",
++  "docs/schalter/lohn-urlaub-regel-tage.md",
++  "docs/schalter/lohn-urlaub-regel.md",
++  "docs/schalter/lohn-verlauf-jahr-monatssumme-1117.md",
++  "docs/schalter/lohn-vertrag-verlauf-nachtrag.md",
++  "docs/schalter/lohn-vertragwechsel-rueckwirkend.md",
++  "docs/schalter/lohn-vws-zeile-eingabe-1121.md",
++  "docs/schalter/lohn-wartezeit-krank-baustelle.md",
++  "docs/schalter/lohn-zb-fremd-schreiben-1118.md",
++  "docs/schalter/lohn-zb-ma-id-1118.md",
++  "docs/schalter/lohn-zb-team-nur-sakra-1119.md",
++  "src/__tests__/audit-ba17-1112/lohn-01-mindestgrund-feld-andere-minuten.rouge.test.js",
++  "src/__tests__/audit-ba17-1112/lohn-03-verlauf-mitarbeiter-entfernt-stundenlohn.rouge.test.js",
++  "src/__tests__/audit-ba17-1112/lohn-05-zeitbefund-abrechnung-ohne-lohnrecht-pglite.test.js",
++  "src/__tests__/audit-e1-20261105/lohnmonat-ausgleich-sichtbar.test.js",
++  "src/__tests__/chef-uniques-1111/lohnmonat-krank-unbezahlt-sichtbar.test.js",
++  "src/__tests__/fix-gros1-1208/lohn-schirm.test.jsx",
++  "src/__tests__/hotfix-0311/lohn-spiegel-angleichen-pglite.test.js",
++  "src/__tests__/kollision/lohnsaetze-schreiblast-pglite.test.js",
++  "src/__tests__/kollision/lohnsaetze-tabellenmodus-elision.test.js",
++  "src/__tests__/l-revue-c-1111/lohn-revue-lib-aus-gleich.test.js",
++  "src/__tests__/l-revue-c-1111/lohn-schalter-g1-g6.test.js",
++  "src/__tests__/l-revue-c-1111/lohn-schalter-minute.test.js",
++  "src/__tests__/l-woche-1111/lohn-l-monde.js",
++  "src/__tests__/lohn-1117",
++  "src/__tests__/lohn-1118",
++  "src/__tests__/lohn-1119",
++  "src/__tests__/lohn-buero",
++  "src/__tests__/lohnkosten-ohnegeste-netzfehler.test.js",
++  "src/__tests__/m2-audit-lib-1112/lohn-02-planung-satz-garde.test.js",
++  "src/__tests__/m2-audit-lib-1112/lohn-04-qm-loehne-schalter.test.js",
++  "src/__tests__/m2-s-chantier/lohn-freigabe-monat-garde-pglite.test.js",
++  "src/__tests__/m2-s-paie/lohn-05-abrechnung-nur-lohn-pglite.test.js",
++  "src/__tests__/m3-w10-1122/lohn-gruppe-maid-lohnbereich-reste.test.js",
++  "src/__tests__/m3-w11-1122/lohn-gruppe-maid-lohnbereich-b.test.js",
++  "src/__tests__/m3-w11b-1122/lohn-gruppe-maid-verlauf.test.js",
++  "src/__tests__/m3-w11c-1122/lohn-gruppe-maid-verlauf-pdf.test.js",
++  "src/__tests__/m3-w11d-1122/lohn-ungeklaert-signal.test.jsx",
++  "src/__tests__/m3-w13b-1122/lohn-gruppe-maid-sonderfall-stkl.test.js",
++  "src/__tests__/m3-w13c-1122/lohn-gruppe-maid-sonderfall-an.test.js",
++  "src/__tests__/m3-w13d-1122/lohn-gruppe-maid-synthese-legacy.test.js",
++  "src/__tests__/m3-w8-1122/lohn-gruppe-maid-portes.test.js",
++  "src/__tests__/m3-w9-1122/lohn-gruppe-maid-buero.test.js",
++  "src/__tests__/m3-w9-1122/lohn-gruppe-maid-kategorien.test.js",
++  "src/__tests__/m3-w9-1122/lohn-gruppe-maid-lohnbereich.test.js",
++  "src/__tests__/m8-1124/lohn-konto-profile.test.jsx",
++  "src/__tests__/m8-nuit-1121/lohnabrechnung-glocken-tabellen-pglite.test.js",
++  "src/__tests__/m8-nuit-1121/lohnabrechnung-loeschen-glocke.test.js",
++  "src/__tests__/m8-nuit-1121/lohnabrechnung-neu-marke.test.jsx",
++  "src/__tests__/m8-nuit-1122/lohn-gruppe-maid.test.js",
++  "src/__tests__/m8-nuit-1122/lohn-pause-deklariert-an.test.js",
++  "src/__tests__/m8-nuit-1122/lohn-pause-deklariert-cmp.test.js",
++  "src/__tests__/m8-nuit-1122/lohn-pause-deklariert-kohaerenz.test.js",
++  "src/__tests__/m8-nuit-1122/lohn-pause-retenue-calcul.test.js",
++  "src/__tests__/m8-nuit-css-d-1121/lohn-monat-survol-kontrast-1280.test.js",
++  "src/__tests__/m8-nuit-css-d-1121/lohnmonat-feiertage-kontrast-1280.test.js",
++  "src/__tests__/mod-datencenter-1111/lohnexport-kein-qualitaetsmangel.test.jsx",
++  "src/__tests__/paie-1011/lohn-klaerung-nummer-pglite.test.js",
++  "src/__tests__/parcours-030-1111/lohn-blick-in-fremder-file.test.js",
++  "src/__tests__/parcours-098-1111/lohnabrechnung-nur-pdf-foto.test.js",
++  "src/__tests__/profils-1111/lohn-c-vorschuss-schon-abgezogen.rouge.test.js",
++  "src/__tests__/profils-1111/lohn-l-01-alleinsaetze-doppelt.rouge.test.js",
++  "src/__tests__/profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js",
++  "src/__tests__/profils-1111/lohn-l-monde.js",
++  "src/__tests__/r3638/lohnmaske-tief.test.js",
++  "src/__tests__/umzug-u3/lohnsaetze-low-r3637-pglite.test.js",
++  "src/__tests__/umzug-u3/lohnsaetze-schreib-zeile-pglite.test.js",
++  "src/__tests__/umzug-u3/lohnsaetze-tabelle-kv-pglite.test.js",
++  "src/__tests__/vt-lns/lohn",
++  "src/__tests__/w4/lohn-betraege-pglite.test.js",
++  "src/components/LohnAusgleichHinweis.jsx",
++  "src/components/lohnAusgleichSaetze.js",
++  "src/lib/__tests__/lohn-buero-vertrag-verlauf.test.js",
++  "src/lib/__tests__/lohn.test.js",
++  "src/lib/lohn.js",
++  "src/lib/lohnEinstellungenWirkung.js",
++  "src/lib/lohnEntscheide1111.js",
++  "src/lib/lohnKontoProfile.js",
++  "src/lib/lohnMineurs.js",
++  "src/lib/lohnPauseDeklariert.js",
++  "src/lib/lohnSchalter1114.js",
++  "src/lib/lohnSchalter1117.js",
++  "src/lib/lohnSchalter1117b1.js",
++  "src/lib/lohnSchalter1117b1e.js",
++  "src/lib/lohnWocheSchaetzung.js",
++  "src/lib/lohnarten.js",
++  "src/lib/lohnsaetze.js",
++  "src/lib/tutorial/kapitel/lohn.js",
++  "src/lib/vorschau/lohn.js",
++  "src/lib/woche.js",
++  "src/lib/zwilling/__tests__/fixtures/lohnwort-000530-v1-nachtarbeit-referenz.sql",
++  "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
++  "src/modules/antraege/lohnAuditFix1208.js",
++  "src/modules/dateien/lohnexport.js",
++  "src/modules/dokumentation/buecher/lohn.js",
++  "src/modules/fuhrpark/lohnEntscheidung.js",
++  "src/modules/kraftstoff/__tests__/lohnabzug.test.js",
++  "src/modules/lohn",
++  "src/modules/ma-profil/lohnNeuMarke.js",
++  "src/modules/statistik/components/LohnkostenAblage.jsx",
++  "src/modules/statistik/lohnPforte.js",
++  "src/modules/statistik/lohnSichtbarkeit.js",
++  "src/modules/statistik/lohnkosten.js",
++  "src/modules/tagesbericht/vertretungQuelle.js",
++  "src/modules/verlauf/__tests__/lohn-03-mitarbeiter-entfernt-maske-aus-gleich.test.js",
++  "src/modules/verlauf/lohnMaske.js",
++  "src/modules/zeitbefund/maLohnSicht.js",
++  "src/modules/zwillingZustand/lohnPruefung.js",
++  "src/styles/refonte/lohn.js"
++ ],
++ "schalterPlus": 68,
++ "ohneFicheWeg": [
++  "e29311137e",
++  "e5fbc3b8ff",
++  "127a9c15f4",
++  "8115d14740",
++  "3b365fd66b",
++  "0d1f4f4c8d",
++  "746b47e891",
++  "c2e4e9b79f",
++  "c708740d5a",
++  "6906a78a36",
++  "9ade8e2460",
++  "4c8df2f781",
++  "a5326ab154",
++  "13eb2c4006",
++  "33109770d0",
++  "48d18dc287",
++  "df6ed94cc2",
++  "76104b4fb1",
++  "c72507dbaf",
++  "70d2d7b241",
++  "2a2e4a0baa",
++  "810cb97290",
++  "204e20d1a1",
++  "ab326c1601",
++  "7d9a75731b",
++  "0208d2c673",
++  "d140219ac5",
++  "838e6e7a5b",
++  "ef80f8bbdd"
++ ],
++ "ohneFicheDazu": [
++  {
++   "id": "85961929bc",
++   "nach": "cb5b6e20a0"
++  },
++  {
++   "id": "e184357418",
++   "nach": "4403788eb4"
++  },
++  {
++   "id": "e1f5d77838",
++   "nach": "e184357418"
++  }
++ ],
++ "ohneRueckwegWeg": [],
++ "ohneRueckwegDazu": []
++}
+diff --git a/scripts/messung-schalter-manifest.mjs b/scripts/messung-schalter-manifest.mjs
+index 83e0a0fb47..40bd3f2cf9 100644
+--- a/scripts/messung-schalter-manifest.mjs
++++ b/scripts/messung-schalter-manifest.mjs
+@@ -21,10 +21,16 @@ const WURZEL = process.cwd();
+ const ZIEL = path.join(WURZEL, "src/modules/zwillingRegler/messung/schalterManifest.json");
+ const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
+ 
++// GARDE DE PAIE (C2 I154h, 19.12.2026) : un fichier de paie est reconnu par son CHEMIN et n'est JAMAIS lu (liste des règles :
++// lohn*, lohnsaetze*, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, src/lib/woche.js, vertretungQuelle.js,
++// lohnPruefung.js, maLohnSicht.js, docs/schalter/lohn-*).
++export const PAIE_PFAD = /(^|\/)lohn[^/]*$|\/src\/lib\/lohn[^/]*$|\/src\/modules\/lohn\/|(^|\/)AbwesenheitenView\.jsx$|\/src\/lib\/woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|\/docs\/schalter\/lohn-[^/]*$/i;
++
+ function dateien(dir, ok) {
+   const out = [];
+   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+     const p = path.join(dir, e.name);
++    if (PAIE_PFAD.test(p)) continue;   // paie : jamais lue, jamais parcourue
+     if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") out.push(...dateien(p, ok)); }
+     else if (ok(e.name)) out.push(p);
+   }
+@@ -47,7 +53,7 @@ export function schluesselSammeln(wurzel = WURZEL) {
+ 
+ export function manifestBauen(wurzel = WURZEL) {
+   const dir = path.join(wurzel, "docs/schalter");
+-  const fiches = fs.readdirSync(dir).filter((n) => n.endsWith(".md")).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") }));
++  const fiches = fs.readdirSync(dir).filter((n) => n.endsWith(".md") && !PAIE_PFAD.test(path.join(dir, n))).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") }));
+   const nachName = new Map(fiches.map((f) => [f.n, f]));
+   const keys = schluesselSammeln(wurzel);
+   const ohneFiche = [], ohneRueckweg = [];
+@@ -59,12 +65,40 @@ export function manifestBauen(wurzel = WURZEL) {
+   }
+   const id = (k) => crypto.createHash("sha1").update(k).digest("hex").slice(0, 10);
+   if (process.argv.includes("--liste")) console.log(JSON.stringify({ ohneFiche, ohneRueckweg }, null, 1));
++  let schalter = keys.length, oF = ohneFiche.map(id), oR = ohneRueckweg.map(id);
++  if (path.resolve(wurzel) === path.resolve(WURZEL)) ({ schalter, oF, oR } = lohnAnteil(wurzel, { schalter, oF, oR }));
+   return {
+     methode: "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
+-    schalter: keys.length, mitFiche: keys.length - ohneFiche.length, ohneFiche: ohneFiche.map(id), ohneRueckweg: ohneRueckweg.map(id),
++    schalter, mitFiche: schalter - oF.length, ohneFiche: oF, ohneRueckweg: oR,
+   };
+ }
+ 
++// La part de la paie, FIGÉE (C2 I154h) : les fichiers de paie ne sont plus lus ; ce qu'ils apportaient au manifeste vient de
++// GESPERRT, tiré UNE fois du manifeste committé (47933126e6) par différence avec la sortie sans paie — aucune paie ouverte pour
++// le faire. Le manifeste reste identique à l'octet. `schalterPlus` : clés lues SEULEMENT dans la paie ; `ohneFicheDazu` : leurs
++// empreintes sans fiche, chacune avec l'empreinte qui la précède (`nach`) pour garder l'ordre ; `ohneFicheWeg` : clés dont la
++// SEULE fiche est une fiche lohn-* (elles ont une fiche) ; idem pour le Rückweg. Si la LISTE des fichiers de paie (noms
++// seulement) change, le script s'arrête : l'instantané est à renouveler par le compte 1.
++const GESPERRT = "scripts/messung-schalter-manifest.gesperrt.json";
++function paieNamen(wurzel) {
++  const out = [];
++  const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (PAIE_PFAD.test(p)) out.push(path.relative(wurzel, p)); else if (e.isDirectory() && e.name !== "node_modules") lauf(p); } };
++  lauf(path.join(wurzel, "src")); lauf(path.join(wurzel, "docs/schalter"));
++  return out.sort();
++}
++function einfuegen(liste, dazu) {
++  const r = [...liste];
++  for (const { id, nach } of dazu) { if (r.includes(id)) continue; const i = nach == null ? -1 : r.indexOf(nach); if (nach != null && i < 0) r.push(id); else r.splice(i + 1, 0, id); }
++  return r;
++}
++function lohnAnteil(wurzel, { schalter, oF, oR }) {
++  const g = JSON.parse(fs.readFileSync(path.join(wurzel, GESPERRT), "utf8"));
++  const namen = paieNamen(wurzel);
++  if (JSON.stringify(namen) !== JSON.stringify(g.paieNamen)) throw new Error(`${GESPERRT} : la liste des fichiers de paie a changé (${g.paieNamen.length} → ${namen.length}) — instantané à renouveler par le compte 1 (aucun fichier de paie n'est lu ici)`);
++  const weg = (l, w) => l.filter((x) => !w.includes(x));
++  return { schalter: schalter + g.schalterPlus, oF: einfuegen(weg(oF, g.ohneFicheWeg), g.ohneFicheDazu), oR: einfuegen(weg(oR, g.ohneRueckwegWeg), g.ohneRueckwegDazu) };
++}
++
+ if (import.meta.url === `file://${process.argv[1]}`) {
+   const neu = `${JSON.stringify(manifestBauen(), null, 1)}\n`;
+   if (process.argv.includes("--pruefen")) {
