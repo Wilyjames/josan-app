@@ -1002,4 +1002,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | selbst-lage-voll-1219 | 99c851dbe1 | P-90 |
 | c2-seul-i161g2-1219 | 6929cb0770 | P-91 |
 | reprise/c2-seul-constats-repli-1219-b | 4632651875 | compte 2 : rebase (REPONSES 07:45Z) |
+| reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | LIVRER (concept:v2_prognose_echt_1219 AUS ; §19.2 = fix:v2_glossar_leer_1219) |
 | reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | (a) B 07:45Z |
