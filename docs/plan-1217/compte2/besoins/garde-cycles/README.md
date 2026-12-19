@@ -50,3 +50,23 @@ Mon diagnostic du lot I72 nommait `fuhrpark/repository.js → fix403.js`. La mes
 | 14 bancs qui lisent stammdatenTabellen (pglite et purs ; les 2 bancs du dossier stundenlohn sont écartés, par prudence pour la paie) | — | verts, sauf wortlaut-532-stammdaten-fiche-pglite 16/17, **déjà rouge sans le patch** sur la pose n (non causé) |
 
 L'idée de départ (import paresseux de fix403 dans `fuhrpark/repository.js`) n'est pas livrée : la mesure montre qu'elle ne répare rien.
+
+## Revérification I109 (C2-SEUL-GARDE-CYCLES) — base : pose-1218-n-essai @ `88ae62f970`
+La tête demandée (f07082ce10) avait déjà bougé : la mesure est faite sur la tête du moment, **88ae62f970**.
+- La garde seule est livrée sur `reprise/c2-seul-garde-cycles-1219` @ `7399d46a85` (= 88ae62f970 + 1 commit : les 3 fichiers de la
+  garde, rien d'autre).
+- **Le compte 1 a levé la cause lui-même** : b19a244ce1 (« fix403.js sans import JSON » : fix403 lit l'acteur par akteurKarte.js
+  et ne tire plus `verlauf.js`, ni le pont, ni kraftstoff). La cascade d'origine demandait DEUX arêtes statiques
+  (stammdatenTabellen.js → fix403.js → verlauf.js) : la 2e n'existe plus.
+- La contre-épreuve ③ suit cette cascade réelle : 9/9 sur 88ae62f970 (cas absent, comme attendu), 9/9 sur c66236039a et sur
+  e1a1bffb40 (cas retrouvé). Le cas reste nommé dans la liste, pour les têtes plus anciennes.
+- Patch 01 : `git apply --check` OK sur 88ae62f970, mais **il n'est plus nécessaire**. Sans lui, les bancs sont déjà verts :
+
+| banc Chromium (chaque banc seul) | 88ae62f970 sans patch (UTC, Berlin) | 88ae62f970 + patch 01 (UTC, Berlin) |
+|---|---|---|
+| liste-karte-1219-chromium | 4/4, 4/4 | 4/4, 4/4 |
+| c2-zugang-1219-chromium | 19/19, 19/19 | 19/19, 19/19 |
+| zugang-c1-1219-chromium | 9/9, 9/9 | 9/9, 9/9 |
+| ausfuehrung-audit19-1218-chromium | 2/2, 2/2 | 2/2, 2/2 |
+
+`recette-an-chromium` (cité par ESSAI-N-PLUS) n'existe pas sur la pose n : c'est un lot c2, qui n'est pas posé. Il n'est pas mesuré ici.
