@@ -34,3 +34,8 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 - Un banc NON PROUVÉ parce que la wache refuse la paie au chargement doit être rejoué avec cette attrape. Pour un banc qui lance son propre serveur vite (createServer), lui passer le plugin vite-plugin.mjs.
 
 ## 10:59Z 19.12 — HOTFIX · a4592778f0 · nouvelle PROD (fix:sget_ehrlich_1219 an). K-TRAIN : tout train part de cette prod.
+
+## 11:02Z 19.12 — ordre n°6 : les 38 rouges de l'essai (extension de K-ROUGES-ESSAI)
+- Liste complète : docs/plan-1217/controle/ROUGES-ESSAI-1219.tsv (RACCORD, 38 lignes, UTC = Berlin). Familles : 14 « no tests » au chargement (function is not iterable, probablement le Proxy de src/__tests__/setup-paie-wache.mjs) ; 7 filtres de paie sensibles à la casse ; keine-paie (déjà corrigé par I170e dans l'essai e47cec2c41) ; divers (pilot-kopie-wort — corrigé par I173b, q3-konzept, r2-kreuz-chromium, ba11-e1, sicht-1218, vergleich-r11…).
+- Base = tête de l'essai (e47cec2c41 ou plus récente). D'abord rejouer les 38 sur la tête actuelle (certains sont déjà verts), puis corriger les restants, famille par famille, 2 fenêtres volet A. Attrape commune reprise/paie-attrappe-1219 ; wache en mode laden (C 1219c) accepté pour les bancs qui chargent l'app (décision COORD 08:00Z).
+- Prod actuelle = a4592778f0.
