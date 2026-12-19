@@ -1,0 +1,26 @@
+diff --git a/src/modules/v2/__tests__/keine-paie.test.js b/src/modules/v2/__tests__/keine-paie.test.js
+index 3fbbc5dd86..a00f2d4dae 100644
+--- a/src/modules/v2/__tests__/keine-paie.test.js
++++ b/src/modules/v2/__tests__/keine-paie.test.js
+@@ -1,4 +1,5 @@
+ // V2 · REPRISE · Aucune chaîne d'import d'un moteur V2 n'atteint la paie (règle dure : on ne la lit même pas).
++// C2-PAIE-JSX (I40) · LANGSAM-C1 P6 : les écrans .jsx aussi (le trou de la ligne `/\.m?js$/`) ; un fichier de paie est reconnu par son chemin, jamais ouvert (`halt`).
+ import { describe, it, expect } from "vitest";
+ import { readdirSync, statSync } from "node:fs";
+ import { join, resolve } from "node:path";
+@@ -9,13 +10,13 @@ const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/sr
+ const alle = (d) => readdirSync(d).flatMap((n) => {
+   const p = join(d, n);
+   if (statSync(p).isDirectory()) return n === "__tests__" ? [] : alle(p);
+-  return /\.m?js$/.test(n) ? [p] : [];
++  return /\.m?jsx?$/.test(n) ? [p] : [];
+ });
+ 
+ describe("V2 sans paie, même transitivement", () => {
+   for (const f of alle(V2)) {
+     it(f.slice(V2.length + 1), () => {
+-      expect(reinheit(f).dateien.filter((x) => PAIE.test(x))).toEqual([]);
++      expect(reinheit(f, { halt: (x) => PAIE.test(x) || /\/lohn[^/]*$/.test(x), jsx: true }).dateien.filter((x) => PAIE.test(x))).toEqual([]);
+     });
+   }
+ });
