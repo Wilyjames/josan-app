@@ -63,7 +63,7 @@ import { LageVollAnsicht } from "../V2LageVoll.jsx";
 
 const MIN = Math.floor(Date.UTC(2026, 11, 19, 7, 40) / 60000);   // 07:40 UTC = 08:40 Berlin
 const KOPF = { rechnungsId: "rechnung-0eadecafeb2271a1", von: "2026-12-14", bis: "2026-12-20", datum: "2026-12-19" };
-describe("R-8 · Experte : « Stand TT.MM.JJJJ, hh:mm » au lieu de l'id", () => {
+describe("R-8 · Experte : « angezeigt TT.MM.JJJJ, hh:mm » au lieu de l'id", () => {
   it("echte AN : l'heure du calcul (Berlin), l'id seulement en donnée", () => {
     karte(ECHT);
     expect(rechnungStand(MIN)).toBe("angezeigt 19.12.2026, 08:40");
@@ -79,7 +79,7 @@ describe("R-8 · Experte : « Stand TT.MM.JJJJ, hh:mm » au lieu de l'id", () =>
     const an = renderToStaticMarkup(h(LageVollAnsicht, { quelle, kette: null, heute: "2026-12-19" }));
     expect(an).toContain('data-v2-rechnung="rechnung-0eadecafeb2271a1"');
     expect(an.replace(/data-v2-rechnung="[^"]*"/g, "")).not.toMatch(/rechnung-[0-9a-f]/);
-    expect(an).toMatch(/Stand \d\d\.\d\d\.\d{4}, \d\d:\d\d/);
+    expect(an).toMatch(/angezeigt \d\d\.\d\d\.\d{4}, \d\d:\d\d/);
     karte({});
     const aus = renderToStaticMarkup(h(LageVollAnsicht, { quelle, kette: null, heute: "2026-12-19" }));
     expect(aus).not.toContain("data-v2-rechnung");
