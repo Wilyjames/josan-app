@@ -1,8 +1,7 @@
 // K-SERVEUR-BOUCHON (ordre n°52 de COORD2, 21:15Z) — CONTRE-ÉPREUVE du bouchon de paie dans un serveur vite créé DANS le banc.
 //  Serveur vite avec la config du dépôt (vite.config.js l.51 : paieBouchonVite), racine = dossier jetable sous os.tmpdir().
-//  ① module de paie SYNTHÉTIQUE qui N'EXISTE PAS (nom « …lohn… », jamais créé) : MESURÉ, le bouchon ne décide PAS par le nom avant
-//     la résolution (scripts/paie-garde.vite.mjs l.68-72 : this.resolve d'abord, puis istPaie). Le module inexistant n'est donc pas
-//     bouchonné : erreur de résolution (500), rien lu, rien créé, journal de la wache inchangé. Ce cas FIXE ce constat (s'il change, rouge).
+//  ① module de paie SYNTHÉTIQUE qui N'EXISTE PAS (nom « …lohn… », jamais créé) : depuis le correctif (a) de ce lot, le bouchon décide
+//     par le NOM avant this.resolve → BOUCHON, sans stat ni lecture (avant le correctif : 500 « Failed to resolve import »).
 //  ② module SYNTHÉTIQUE au nom de paie SANS « lohn » (vertretungQuelle.js, contenu neutre écrit ici) : une requête HTTP du fichier non
 //     paie, puis de l'URL du module de paie → le BOUCHON (marqueur), jamais le fichier ; le journal de la wache n'a grandi d'aucun
 //     octet (0 refus : une lecture du fichier aurait été REFUSÉE et journalisée, istPaie(vertretungQuelle.js)).
@@ -11,15 +10,18 @@
 //  ④ requête DIRECTE de l'URL du module de paie : le code (l.65 « if (!importer) return null ») laissait craindre un trou ; MESURÉ :
 //     le serveur de vite résout l'URL avec un importeur, le BOUCHON sort, 0 refus.
 //  ⑤ FILET : la même requête directe SANS le bouchon → la wache refuse la lecture (refus VOULU, journalisé, ce fichier seul).
+//  ⑥ MUTANT (a) retiré (code courant moins BLOC-A) → ① ROUGE ; ⑦ (b) au niveau du plugin (sans importeur, environnement client) et
+//     MUTANT (b) retiré → ROUGE ; ⑧ (c) hors vitest le plugin ne s'applique pas (jamais au build).
 //  Lancé seulement sous la wache stricte : node --import <wache> node_modules/.bin/vitest run <ce fichier> --maxWorkers=1.
 //  Aucun navigateur : une requête HTTP suffit. Le journal n'est jamais lu (taille seulement).
 import { describe, it, expect, afterAll } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createServer } from "vite";
 import { istPaie } from "../../scripts/paie-garde.mjs";
+import { paieBouchonVite } from "../../scripts/paie-garde.vite.mjs";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const INEXISTANT = "./paieSynth/" + ["lo", "hn"].join("") + "Synthese1219.js";   // nom de paie, fichier JAMAIS créé
@@ -39,6 +41,23 @@ function buehne(spez, { synth = false } = {}) {
   fs.writeFileSync(path.join(dir, "neutre.js"), `import paie from ${JSON.stringify(spez)};\nexport const art = typeof paie;\n`);
   if (synth) fs.writeFileSync(path.join(dir, SYNTH), `export default ${JSON.stringify(ECHT)};\n`);
   return dir;
+}
+/** Une copie du plugin MOINS un bloc (« BLOC-A » / « BLOC-B », marqueurs trouvés EXACTEMENT 1 fois chacun, sinon rouge), dans /tmp,
+ *  qui importe la garde du dépôt par son chemin absolu. bloc = null : la copie entière (témoin). Le source lu : scripts/paie-garde.vite.mjs
+ *  (chemin exact, non paie). Aucun « avant » figé : le code courant moins un bloc. */
+async function mutant(bloc) {
+  const quelle = fs.readFileSync(path.join(WURZEL, "scripts/paie-garde.vite.mjs"), "utf8");
+  let t = quelle;
+  if (bloc) {
+    const anf = `// BLOC-${bloc} début`, ende = `// BLOC-${bloc} fin`;
+    expect(quelle.split(anf).length - 1).toBe(1); expect(quelle.split(ende).length - 1).toBe(1);
+    t = quelle.slice(0, quelle.indexOf(anf)) + quelle.slice(quelle.indexOf(ende) + ende.length);
+  }
+  const imp = 'from "./paie-garde.mjs"'; expect(t.split(imp).length - 1).toBe(1);
+  t = t.replace(imp, `from ${JSON.stringify(pathToFileURL(path.join(WURZEL, "scripts/paie-garde.mjs")).href)}`);
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-bouchon-1219-")); DIRS.push(d);
+  const f = path.join(d, `mutant-${bloc || "voll"}.mjs`); fs.writeFileSync(f, t);
+  return import(/* @vite-ignore */ pathToFileURL(f).href);
 }
 const journal = () => process.env.PAIE_GARDE_JOURNAL || path.join(WURZEL, ".paie-garde-journal.ndjson");
 const groesse = (p) => { try { return fs.statSync(p).size; } catch { return 0; } };   // TAILLE seulement : le journal n'est jamais lu
@@ -72,10 +91,11 @@ describe("n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (co
     expect(istPaie(`/x/${INEXISTANT.slice(2)}`)).toBe(true);
   });
 
-  it("① module de paie INEXISTANT : pas de bouchon (résolution d'abord), erreur de résolution, rien lu ni créé, journal inchangé", async () => {
+  it("① module de paie INEXISTANT (nom « …lohn… », jamais créé) : BOUCHON par le nom (a), sans stat ni lecture ; journal inchangé", async () => {
     const dir = buehne(INEXISTANT); const vorher = groesse(journal());
     const p = await probe(await starten(dir, { mitBouchon: true }));
-    expect(p).toMatchObject({ status1: 500, fehler: "Failed to resolve import", bouchon: false });
+    expect(p).toMatchObject({ status1: 200, fehler: null, bouchon: true });
+    expect(p.url.endsWith(INEXISTANT.slice(1))).toBe(true);
     expect(groesse(journal())).toBe(vorher);
     expect(fs.existsSync(path.join(dir, INEXISTANT))).toBe(false);
   }, 120000);
@@ -114,6 +134,42 @@ describe("n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (co
     expect(neu.length).toBeGreaterThanOrEqual(1);
     for (const z of neu) expect(z.chemin.endsWith(`/${SYNTH}`), z.chemin.split("/").pop()).toBe(true);
   }, 120000);
+
+  it("⑥ MUTANT (a) retiré (paie-garde.vite.mjs moins BLOC-A) : le module inexistant n'est plus bouchonné → ① ROUGE", async () => {
+    const { paieBouchonVite: ohneA } = await mutant("A");
+    const dir = buehne(INEXISTANT);
+    const p = await probe(await starten(dir, { mitBouchon: false, plugins: [ohneA({ wurzel: dir })] }));
+    expect(p.bouchon).toBe(false);
+    expect(p.status1).toBe(500);
+    expect(() => expect(p.bouchon).toBe(true)).toThrow();
+    const { paieBouchonVite: voll } = await mutant(null);   // témoin : la même copie, sans bloc retiré → bouchon
+    const p2 = await probe(await starten(buehne(INEXISTANT), { mitBouchon: false, plugins: [voll({ wurzel: dir })] }));
+    expect(p2.bouchon).toBe(true);
+  }, 120000);
+
+  it("⑦ (b) au niveau du plugin : requête sans importeur, environnement client → bouchon ; hors client → rien ne change ; MUTANT (b) retiré → ROUGE", async () => {
+    const abs = path.join(os.tmpdir(), "serveur-bouchon-1219-x", SYNTH);
+    const ruf = async (pl, env, quelle) => { pl.configResolved({ root: path.dirname(abs) }); return pl.resolveId.call({ environment: { name: env }, resolve: async () => null }, quelle, undefined, {}); };
+    const voll = paieBouchonVite({ wurzel: WURZEL });
+    expect(await ruf(voll, "client", `/${SYNTH}`)).toBe("\0paie-bouchon:" + abs);
+    expect(await ruf(voll, "client", `/@fs${abs}`)).toBe("\0paie-bouchon:" + abs);
+    expect(await ruf(voll, "client", "/neutre.js")).toBe(null);   // témoin
+    expect(await ruf(voll, "ssr", `/${SYNTH}`)).toBe(null);        // fichiers de banc (vitest) : inchangé
+    const { paieBouchonVite: ohneB } = await mutant("B");
+    const r = await ruf(ohneB({ wurzel: WURZEL }), "client", `/${SYNTH}`);
+    expect(r).toBe(null);
+    expect(() => expect(r).toBe("\0paie-bouchon:" + abs)).toThrow();
+  });
+
+  it("⑧ (c) hors vitest : le plugin ne s'applique pas (jamais au build) ; PAIE_ECHT=1 l'éteint", () => {
+    const pl = paieBouchonVite();
+    const vorV = process.env.VITEST, vorE = process.env.PAIE_ECHT;
+    try {
+      delete process.env.VITEST; expect(pl.apply({}, { command: "build" })).toBe(false); expect(pl.apply({}, { command: "serve" })).toBe(false);
+      process.env.VITEST = "true"; expect(pl.apply({}, { command: "serve" })).toBe(true);
+      process.env.PAIE_ECHT = "1"; expect(pl.apply({}, { command: "serve" })).toBe(false);
+    } finally { if (vorV === undefined) delete process.env.VITEST; else process.env.VITEST = vorV; if (vorE === undefined) delete process.env.PAIE_ECHT; else process.env.PAIE_ECHT = vorE; }
+  });
 
   it("③ MUTANT : sans le plugin (configFile:false) → le module sort tel quel, pas de bouchon (l'assertion ② est ROUGE)", async () => {
     const dir = buehne(`./${SYNTH}`, { synth: true }); const vorher = groesse(journal());

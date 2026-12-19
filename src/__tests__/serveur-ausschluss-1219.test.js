@@ -10,6 +10,7 @@
 //     via une aide), C (fils vite), D (http qui sert dist), N (http neutre) ; un banc-serveur nouveau sans bouchon → NON PROUVÉ.
 // Ce banc ne lance aucun serveur ni aucun autre banc. Les noms de paie sont écartés par le nom avant lecture (script, pathspec n°47).
 import { describe, it, expect, afterAll } from "vitest";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -28,6 +29,29 @@ const k = () => (K ??= klassieren(WURZEL));
 const CS = ["create", "Server"].join("");   // jamais « createServer( » ni « spawn( » écrits en clair dans ce banc (le générateur les lirait comme des appels)
 const SP = ["sp", "awn"].join("");
 const RD = ["roll", "down"].join("");   // idem pour le pré-grep natif : ce nom n'est écrit que dans un fichier jetable, jamais importé ici
+
+const BANK = "**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*";
+const ohneVitestEnv = () => Object.fromEntries(Object.entries(process.env).filter(([x]) => !/^(VITEST|__VITEST|TEST$|NODE_ENV$)/.test(x)));
+/** Les fichiers que vitest sélectionne par défaut (`vitest list --filesOnly`, rien n'est lancé ; le fils hérite de la wache par NODE_OPTIONS). */
+function auswahl() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-ausschluss-1219-")); DIRS.push(d);
+  const j = path.join(d, "liste.json");
+  try { execFileSync(process.execPath, ["node_modules/.bin/vitest", "list", "--filesOnly", `--json=${j}`], { cwd: WURZEL, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 28, env: { ...ohneVitestEnv(), BANK_AUSSCHLUSS: BANK } }); }
+  catch (e) { throw new Error(`vitest list : rc ${e.status} ${String(e.stderr).slice(-300)}`); }
+  return new Set(JSON.parse(fs.readFileSync(j, "utf8")).map((x) => path.relative(WURZEL, x.file).split(path.sep).join("/")));
+}
+
+describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anzahl} bancs hors suite (classes B et D)`, () => {
+  it("④ vitest ne les sélectionne pas par défaut (vite.config.js lit la liste) ; les bancs (A) et les témoins, si", () => {
+    const cfg = fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8");
+    expect(cfg).toContain("...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,");
+    const a = auswahl(); const pfade = JSON.parse(JSON_ROH).pfade;
+    expect(pfade.length).toBeGreaterThan(0);
+    expect(pfade.filter((f) => a.has(f))).toEqual([]);
+    for (const f of ["src/__tests__/serveur-bouchon-1219.test.js", "src/__tests__/serveur-ausschluss-1219.test.js"]) expect(a.has(f), f).toBe(true);
+    for (const f of GELISTET.A.filter((x) => x.startsWith("src/__tests__/serveur-"))) expect(a.has(f), f).toBe(true);   // les (A) de ce lot restent dans la suite
+  }, 600000);
+});
 
 describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun banc-serveur non prouvé caché", () => {
   it("① pas de dérive : la liste versionnée = le classement recalculé ; la liste d'exclusion = B + D", () => {
