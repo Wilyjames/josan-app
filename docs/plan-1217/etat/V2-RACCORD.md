@@ -315,8 +315,11 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 08:5xZ relances tolérées : 12/13 bancs COORD 08:05 verts (c2-zugang 8 rouges préexistants → compte 2, non bloquant) ;
   18/18 voisins R09/UUID verts UTC+Berlin. Bus 28faa70422.
 
+- 09:1xZ fiches DOSSIER PRÊT reprise/raccord-fiches-dossier-1219 4879b592dc (16 clés V2/anschluss : 15 AN, rollen_recht AUS) → B.
+  AVEU à COORD : scripts/echtzeit-karte.mjs lit tout src sans PAIE_NAME (lancé aux lots I163d, I166b, R09) ; périmé sur l'essai, non régénéré.
+
 ## PRÉSENT
-- Aucun lot ouvert. Veille : oublis (PROD 43a3f1851e), RESTE, tri PRETS, SYNC.
+- Veille. Je ne lance plus echtzeit-karte.mjs (attente de C / COORD).
 
 ## FUTUR
 - Selon COORD / B.
