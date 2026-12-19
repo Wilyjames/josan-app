@@ -89,5 +89,8 @@ for (const breite of BREITEN) {
   await ctx.close();
 }
 await b.close();
+// Règle 18:37Z : aucun texte d'élément dans les JSON (ni paie, ni lieu, ni nom) : chaque « … » est vidé, puis vérifié.
+for (const v of Object.values(alle)) if (v && typeof v === "object") for (const d of Object.keys(v)) v[d] = v[d].map((x) => x.replace(/«[^»]*»/g, "«·»").replace(/^[^«:]* : /, d === "d3" ? "pastille : " : "carte « neu » : "));
+{ const roh = JSON.stringify(alle); if (/lohn|€|\bEUR\b|Bf\b|\d{5}|[0-9a-f]{8}-[0-9a-f]{4}/i.test(roh)) { console.error("befund : texte interdit dans le JSON, rien n'est écrit"); process.exit(3); } }
 if (arg("json")) { fs.mkdirSync(path.dirname(arg("json")), { recursive: true }); } if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(alle, null, 1));
 for (const [w, B] of Object.entries(alle)) console.log(w, typeof B === "string" ? B : Object.entries(B).map(([k, l]) => `${k}=${l.length}`).join(" "));
