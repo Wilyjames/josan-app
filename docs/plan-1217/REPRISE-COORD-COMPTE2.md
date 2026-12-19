@@ -234,3 +234,15 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
   - À trancher : 4d09c673c0 (constats-repli-1219-c) est entré comme ancêtre de -d 875a9075fe. Ma recommandation : l'accepter, car -d le contient et le remplace.
   - Les 57 bancs touchés n'ont PAS de résultat, B étant arrêté.
 - **ROUGES reprise/rouges-demo-netzverlauf-1219 @baaa381171 : REFUSÉ par COORD (09:02Z), ne PAS poser ni allumer.** Ce lot donne un Verlauf INVENTÉ, marqué « Demo-Daten — erfunden », quand demoAktiv est vrai. Cela viole l'ordre du Chef « rien d'inventé ». Ce qui était demandé à la place : « kein Verlauf gelesen · Probe nicht möglich », sans aucune donnée inventée, sous fix:planspiel_netzverlauf_ehrlich_1219.
+- **P, démarrage à froid** (prod caa573cb95, CPU ×4, Fast 3G, chefin) :
+  - Mesures :
+    - formulaire de connexion à 3,76 s ;
+    - menu à 4,5–4,7 s ;
+    - calme à environ 24 s (345 requêtes) ;
+    - **Mein Zwilling ouvert dès le menu : 9,4–9,6 s** (211 ms une fois l'app au calme).
+  - Cause n°1 : la vague de démarrage. Les lectures du jumeau font la queue derrière elle (160 requêtes en vol). C'est le levier pour l'ordre « Zwilling ultra rapide ».
+  - Propositions, toutes sous clé AUS :
+    - a. `perf:zwilling_vorrang_1219` : les lectures de l'écran du jumeau ouvert passent devant la vague de fond (file à 2 niveaux dans src/data). Cible : < 2 s. **Lot prioritaire à attribuer.**
+    - b. `perf:planspiel_saeubern_spaet_1219` : ficheSaeubern et geschichten ne tournent plus au démarrage (environ 0,45 s de CPU en moins).
+    - c. Profiler dates.js et useAppStil (environ 0,7 s).
+  - À confirmer en prod : la prod sert en HTTP/2, alors que le banc tourne en HTTP/1.1.
