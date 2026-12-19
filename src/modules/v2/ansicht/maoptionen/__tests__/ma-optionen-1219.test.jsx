@@ -132,7 +132,8 @@ describe("concept 10.5 · ④ gardes", () => {
     // Ce que le banc prouve (et ce qu'il ne prouve pas) :
     //  ① histoire complète exigée : clone superficiel → NON PROUVÉ ;
     //  ② aucune modification non commitée de ces fichiers : une ligne non commitée ne s'attribue pas → NON PROUVÉ ;
-    //  ③ LOT = commits non-fusion qui touchent maoptionen/ : pour chacun, MaHeute.jsx et App.jsx sont inchangés (parent → commit) ;
+    //  ③ LOT = commits non-fusion qui touchent maoptionen/ : pour chacun, MaHeute.jsx et App.jsx sont inchangés (parent → commit) et l'hôte
+    //    V2TerrainMa.jsx garde autant de lignes (ajoutées = retirées) ;
     //  ④ FENÊTRE M..HEAD, M = merge-base avec la référence NOMMÉE origin/reprise/pose-1218-n-essai (absente → NON PROUVÉ). Tout commit
     //    de la fenêtre qui touche ces fichiers est examiné, FUSIONS COMPRISES (git log -m, diff contre chaque parent) : un commit
     //    non-fusion y est inattribuable (NON PROUVÉ) ; une fusion qui touche aussi maoptionen/ dans le MÊME diff contre un parent PORTEUR du lot l'est aussi ;
@@ -144,13 +145,15 @@ describe("concept 10.5 · ④ gardes", () => {
     const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
     const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
     if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
-    expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES).trim(), "MaHeute.jsx / App.jsx non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
+    expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES, p).trim(), "MaHeute.jsx / App.jsx / hôte non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
     const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR).split("\n").filter(Boolean);
     if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire");
     for (const c of lot) {
       let eltern;
       try { eltern = git("rev-parse", `${c}^`).trim(); } catch { throw new Error(`NON PROUVÉ : le commit ${c} du lot n'a pas de parent lisible`); }
       expect(git("diff", "--name-only", eltern, c, "--", ...EPINGLES).trim(), `commit ${c} du lot : MaHeute.jsx / App.jsx inchangés`).toBe("");
+      // R3 : le lot n'ajoute aucune LIGNE à l'hôte (il en complète 2 : autant d'ajoutées que de retirées), calculé commit par commit
+      for (const z of git("diff", "--numstat", eltern, c, "--", p).split("\n").filter(Boolean)) { const [plus, minus] = z.split("\t"); expect(plus, `commit ${c} du lot : lignes ajoutées à l'hôte = lignes retirées`).toBe(minus); }
     }
     const REF = "origin/reprise/pose-1218-n-essai";
     let M;
