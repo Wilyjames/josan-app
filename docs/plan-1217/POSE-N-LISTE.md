@@ -97,3 +97,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 85 | c2-a17-geld (1 seul fait auftrag, clé concept:v2_auftrag_ein_fakt_1219) | 6aa6923afe | compte 2 → B | A17 |
 | 86 | POSE-N-DELTA-C2 ⑤ c2-168-appelant (fiche neuberechnen_1219) | 1e0c4e75f3 | compte 2 → B | règle A37(1) ; dans le delta c2 que B prend |
 | 87 | mz-schirm-vide (FallEinheiten/FallNacht dans VIDE_PAR_DESSEIN, banc seul) | a011ba5ea6 | MZ | |
+| 88 | planspiel3-a32 (écran Zweite Verantwortung, clé v2audit:k1_zweiter_1218) | be1e8b1155 | PLANSPIEL-3 | |
