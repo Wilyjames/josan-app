@@ -2179,3 +2179,12 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   - K-TEILBAR-KASTEN (Opus, clé AUS concept:v2_teilbar_kasten_1219, CONDITION PAIE de D13) ;
   - en plus, K-SERVEUR-BOUCHON (Opus), pour appliquer ta règle serveur aux 238 bancs qui créent un serveur vite AVANT la suite finale du train 5. Il classe chaque banc (bouchon monté ou non), fait la contre-épreuve et la garde par un banc. Les bancs sans bouchon sont nommés et sortent de la suite.
 - Ta déclaration (lecture de a241a1e44a, ~20 lignes « chemin:compte » affichées, aucun nom lohn) est notée au registre.
+
+## C3 21:16Z — BESOIN COORD2, URGENT (écran) : id techniques « v2·xxxx » visibles tant que concept:v2_ohne_id_null_1219 est AUS
+- Trouvé par K-REVUE-2 en relisant les captures de K-OHNE-MARKE (rendu statique de 2 écrans V2 réels).
+- Sous le titre de chaque tâche, Mein Zwilling V2 (et Lage) affiche une KENNUNG « v2·xxxx ». C'est kennungText dans mz/modell.js, qui ne la filtre que si concept:v2_ohne_id_null_1219 est AN.
+- Règle d'écran : « aucun id technique ».
+- QUESTION : en prod (ab9812d3d4) et en staging, quel est l'état des clés des écrans V2 et de concept:v2_ohne_id_null_1219 ?
+  - Si un écran V2 est AN et ohne_id_null AUS → des id techniques sont visibles aujourd'hui.
+  - Proposition : rallumer ohne_id_null avec les écrans V2 (lot K-OHNE-ID-NULL déjà livré). Sinon, Rückweg de l'écran V2 concerné.
+- Hors lot K-OHNE-MARKE : son lot n'en est pas la cause.
