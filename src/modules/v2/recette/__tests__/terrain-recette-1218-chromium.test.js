@@ -240,7 +240,7 @@ describe("Terrain · bancs de recette (clés AN)", () => {
     const erste = page.locator(`${B} [data-engagement]`).first();
     const id51 = await erste.getAttribute("data-engagement");
     await erste.locator("button").first().click();
-    await page.waitForFunction(() => /Dieselbe Kennung/.test(document.querySelector('[data-anker="v2.wochenplan.band"]').innerText));
+    await page.waitForFunction(() => !!document.querySelector('[data-anker="v2.wochenplan.band"] [data-v2-kennung]'));   // R2 R-3 (19.12) : la Kennung reste dans le DOM, cachée
     await page.evaluate(() => window.__woche(52));
     await page.locator(`${B} h3`, { hasText: "2026-12-21" }).waitFor();
     await page.evaluate(() => window.__hinUndHer());
@@ -266,7 +266,7 @@ describe("Terrain · bancs de recette (clés AN)", () => {
     const unter52 = etats.filter((e) => /2026-12-21/.test(e.kopf));
     expect(unter52.length).toBeGreaterThan(0);
     for (const e of unter52) expect(e.offen.filter((d) => /^(1[4-9]|20)\.12\.$/.test(d)), "date de KW51 sous KW52").toEqual([]);
-    expect(await page.locator(B).innerText()).not.toMatch(/Dieselbe Kennung/);
+    expect(await page.locator(`${B} [data-v2-kennung]`).count()).toBe(0);   // R2 R-3 (19.12)
     expect(page.anfragen).toEqual([]);
     expect(page.fehler).toEqual([]);
     await page.ctx.close();

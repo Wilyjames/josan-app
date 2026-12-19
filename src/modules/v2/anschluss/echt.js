@@ -161,7 +161,7 @@ export function nichtGeprueftText(l) {
     const ja = ids.filter((id) => l.pruef[id] && l.pruef[id][d] && l.pruef[id][d].geprueft).length;
     if (ja === ids.length) continue;
     const gruende = [...new Set(ids.map((id) => l.pruef[id] && l.pruef[id][d] && !l.pruef[id][d].geprueft ? l.pruef[id][d].grund : null).filter(Boolean))];
-    teile.push(`${DOMAENE_NAME[d]}: ${ja} von ${ids.length} Schichten geprüft (${gruende.join("; ")})`);
+    teile.push(ja === 0 && gruende.length && gruende.every((g) => / nicht gelesen$/.test(g)) ? `${DOMAENE_NAME[d]}: nicht gelesen` : `${DOMAENE_NAME[d]}: ${ja} von ${ids.length} Schichten geprüft (${gruende.join("; ")})`);   // R2 R-2 (19.12) : rien de lu → « nicht gelesen » seul, jamais « 0 von n » (le vrai 0, jugé, reste)
   }
   if (!l.buero || !l.buero.gelesen) teile.push(`${DOMAENE_NAME.buero}: nicht geprüft (${l.buero ? l.buero.grund : "Vertretungsplan nicht gelesen"})`);
   teile.push("Katalog: in den Verdikten nicht geprüft");

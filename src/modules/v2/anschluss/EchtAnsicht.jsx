@@ -65,7 +65,7 @@ export function EchtWochenplan() {
         ) : <Leer text="In dieser Woche ist keine Schicht mit Uhrzeit geplant." />}
         {z && z.verdikt ? (
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
-            <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{z.verdikt.kurz}</span></p>
+            <span className="v2e-id" data-v2-kennung={z.verdikt.id}>{z.verdikt.kurz}</span>{/* R2 R-3 (19.12) : plus de « Dieselbe Kennung wie in der Lage » à l'écran ; l'id reste pour les liens, masquée par V2E_ECHT_CSS */}
             {z.verdikt.v1 ? <p className="v2e-leise" data-v2-v1="">{tt(z.verdikt.v1)}</p> : null}
             <SignalMarken stand={stand} engagementId={z.id} profil={L.profil} />
           </VerdiktBlock>
