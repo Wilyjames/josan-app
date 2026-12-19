@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 22b7d070c6** (19.12 08:44Z, B : PROD 43a3f1851e (lot D) fusionnée ; erloes 4/4, projekte 8/8 UTC+Berlin ; avant : caa573cb95 hotfix UUID, R09, suivis, RECETTE f4, QUELLEN r2-kreuz/vertretung-paie) — rejeux seuls RACCORD
+**Tête de l'essai : 345b7076f0** (19.12 08:55Z, B : fiches DOSSIER RACCORD 4879b592dc, r2-kreuz seul 78e397584f (10/10 en KREUZ_BERICHT=1), sicht-paie 3a017686e3 ; PROD 43a3f1851e fusionnée) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -117,5 +117,5 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **AVEU RACCORD 08:4xZ** : sicht-1218 (anschluss) lisait la paie sans filtre (parcours de tout src + migrations « lohn ») ; lancé 2× vers 08:25Z (voisins hotfix). Corrigé : reprise/raccord-sicht-paie-1219 3a017686e3 (PAIE_NAME avant lecture, 18/18 UTC+Berlin) → B. Ne pas lancer l'ancienne version.
 - PROD = **43a3f1851e** (lot D, B 08:44Z) ; fix:projekte_kein_falsches_gruen_1219 reste AUS (POSE-N-PLAN, bus 1f1d2b150e). A28 c2-zugang : NON bloquant tant que la clé CSS I154n reste AUS (COORD 08:44Z) ; transmis au compte 2 (REPONSES). Aveu sicht-1218 : correction validée par COORD.
 - **echtzeit-karte (COORD 08:51Z)** : scripts/echtzeit-karte.mjs (et son banc echtzeit-karte-vollstaendig) lit TOUT src sans PAIE_NAME → **NE PLUS LANCER** (ni --check ni régénération) ; → C, lignes lohn:* GELÉES ; attendre la version de C. Périmé sur l'essai 5dbbb3f378 (10 lignes lohn:*), non régénéré. Aveu RACCORD (lancé aux lots I163d, I166b, R09).
-- **Fiches DOSSIER (RACCORD)** : reprise/raccord-fiches-dossier-1219 4879b592dc → B ; 16 clés V2/anschluss, 15 AN + fix:rollen_recht_1219 AUS (Geld/Projekte, validé COORD 08:51Z). Les 25 autres : DOSSIER.
+- ~~Fiches DOSSIER (RACCORD)~~ : POSÉES 4879b592dc (pruefen 8/8, c2-cles-2bis 160/160 UTC+Berlin) ; POSE-N-PLAN (bus 60e2d088a0) : 15 clés « ALLUMER (Chef, sous vérif CSS) », fix:rollen_recht_1219 RESTE AUS.
 
