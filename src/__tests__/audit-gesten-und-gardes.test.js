@@ -47,10 +47,14 @@ const RACINE = join(ICI, "..", "..");
 const SRC = join(RACINE, "src");
 const EDGE = join(RACINE, "supabase", "functions");
 
+// Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ou stat — seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const lohnEcarte = (p) => { const r = String(p).replace(RACINE, "").replace(/\\/g, "/").replace(/^\//, ""); return /lohn/i.test(r) && !LOHN_EXAKT.has(r); };
 function arbre(d, filtre, acc = []) {
   if (!existsSync(d)) return acc;
   for (const f of readdirSync(d)) {
     const p = join(d, f);
+    if (lohnEcarte(p)) continue;
     if (statSync(p).isDirectory()) { if (/^(__tests__|node_modules)$/.test(f)) continue; arbre(p, filtre, acc); }
     else if (filtre.test(f)) acc.push(p);
   }
@@ -222,7 +226,7 @@ const PAIE_ECRITS = new Map([
 ]);
 function preuvePaie(champ) {
   const p = PAIE_ECRITS.get(champ);
-  if (!p || /lohn/i.test(p[0])) return false;
+  if (!p || lohnEcarte(p[0])) return false;
   const chemin = join(RACINE, p[0]);
   if (!existsSync(chemin)) return false;
   const ligne = readFileSync(chemin, "utf8").split("\n")[p[1] - 1] || "";

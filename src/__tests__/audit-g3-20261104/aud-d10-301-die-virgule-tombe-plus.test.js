@@ -96,11 +96,14 @@ describe("③ le champ", () => {
 // ------------------------------------------------------------
 const RACINE = join(__dirname, "..", "..");
 const STRIKT_ECARTES = new Set();
+// Règle 13:18Z : « digita·lOhne » et « signa·lOhne » ne sont PAS de la paie — chemin EXACT, casse comprise, rien d'autre.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
 function fichiers(d, out = []) {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
     if (n === "__tests__" || n === "node_modules") continue;
-    if (/lohn/i.test(p.slice(RACINE.length))) { STRIKT_ECARTES.add(p.slice(RACINE.length).replace(/\\/g, "/").replace(/^\//, "")); continue; }   // STRICT (ordre n°18) : /lohn/i sur le chemin entier, écarté AVANT lecture
+    const dep = "src" + p.slice(RACINE.length).replace(/\\/g, "/");   // chemin relatif au dépôt (jamais le préfixe absolu)
+    if (/lohn/i.test(dep) && !LOHN_EXAKT.has(dep)) { STRIKT_ECARTES.add(dep.replace(/^src\//, "")); continue; }   // STRICT (ordre n°18) : /lohn/i sur le chemin ENTIER, écarté AVANT toute lecture ou stat ; seules les 2 exceptions exactes (13:18Z) sont lues et jugées
     if (statSync(p).isDirectory()) fichiers(p, out);
     else if (/\.jsx?$/.test(n)) out.push(p);
   }
@@ -126,15 +129,14 @@ describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
     expect(fautifs).toEqual([]);
   });
 
-  it("règle stricte : hors paie nommée, seuls ces fichiers sont écartés par /lohn/i — un nouveau venu doit être nommé ici", () => {
+  it("règle stricte : hors paie nommée, seul austrittLohnGlocke.js est écarté par /lohn/i (les 2 exceptions exactes sont lues) — un nouveau venu doit être nommé ici", () => {
     fichiers(RACINE);
     const PAIE_NOMMEE = /(^|\/)lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|lohnPruefung|LohnAusgleichHinweis|LohnkostenAblage/i;
     const nurStrikt = [...STRIKT_ECARTES].filter((x) => /\.jsx?$/.test(x) && !PAIE_NOMMEE.test(x)).sort();
-    expect(nurStrikt).toEqual([
-      "modules/ln/digitalOhneDokument.js",                    // « digita·lOhne » : faux positif de /lohn/i, non lu
-      "modules/planspiel1215/lesen/innen/signalOhneAblauf.js", // « signa·lOhne » : idem
-      "modules/stammdaten/austrittLohnGlocke.js",              // « …Lohn… » : écarté par la règle stricte, non lu
-    ]);
+    expect(nurStrikt).toEqual(["modules/stammdaten/austrittLohnGlocke.js"]);   // « …Lohn… » : écarté par la règle stricte, non lu
+    // les 2 exceptions exactes ne sont PAS écartées : elles sont dans le parcours, donc lues et jugées comme les autres
+    const parcourus = fichiers(RACINE).map((f) => "src" + f.slice(RACINE.length).replace(/\\/g, "/"));
+    for (const x of LOHN_EXAKT) expect(parcourus, x).toContain(x);
   });
 
   it("Fuhrpark : les huit champs de l'audit passent par ZahlFeld", () => {
