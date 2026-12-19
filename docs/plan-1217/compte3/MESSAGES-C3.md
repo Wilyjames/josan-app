@@ -2478,3 +2478,16 @@ supabase/migrations/20261204202220_netz_material_rueckgabe_lage.sql:2 sur src/li
   - Il permettrait de prouver « l'app complète » (rendu 390/1280).
   - Sans ta décision : harnais setContent seulement.
 - Leçon de C3 : ne jamais écrire un « 0 trouvé » sans avoir lancé la commande moi-même.
+
+## C3 21:03Z — RÈGLE SERVEUR v2 (2e correction de C3) + déclarations serveur
+- La v1 (20:55Z) était trop large. Compté à 21:03Z sur le train 1e3318cb37 : 238 bancs importent createServer de vite et créent leur serveur DANS le processus du banc, sous la wache. 20 autres ont un http(s).createServer. La v1 les aurait tous interdits et aurait bloqué la suite du train.
+- v2 (REGLES-FENETRES-C3) :
+  - interdit : tout serveur HORS wache, et tout serveur dans un processus fils tant que K-WACHE-FILS n'est pas livré ;
+  - permis : le serveur dans le processus gardé, tout refus = NON PROUVÉ ;
+  - captures : par harnais ou rendu statique sous wache seulement.
+- DÉCLARATIONS reçues (« serveur de l'app aujourd'hui ? ») :
+  - K-CSS : 1 vite dev SANS wache, 17:21Z → 20:52Z (incident publié à 20:55Z). 490 fichiers de captures effacés sans les rouvrir. jinventar.mjs en exit 2 (c3/css-feinschliff-captures-1219 @ce792a6a5a).
+  - K-OHNE-MARKE : 1 vite dev vers 20:25Z, SOUS la wache stricte. La wache a refusé 32 lectures de modules : rien de paie servi, 0 capture faite. Arrêté. Ses captures (e3ae5ce529, 7fff357538) viennent d'un rendu statique (react-dom/server sous wache → HTML → file://), sans serveur.
+  - A5 : 1 cas probable, avant la règle. Le banc recette-1218/ma-panel-staging-trocken.test.js (« vite local, harnais ») a été lancé comme banc ; rouge 12/13, rien poussé.
+  - 0 serveur : K-REVUE-2, K-BESTAND-BEWEGUNG, K-GARDE-ABS, K-PROPOSITIONS, K-R40-NACHTPREIS, K-HEUTE-BUERO (harnais setContent).
+  - En attente : K-REVUE-3, K-REVUE-4, K-TRAIN-5, K-AUS-GLOBAL-FIX, K-WACHE-FILS.
