@@ -270,3 +270,32 @@ describe("Vue d'un intérieur", () => {
     for (const m of innenCss().matchAll(/(-?\d*\.?\d+)px\b/g)) expect(Number(m[1])).toBe(1);
   });
 });
+
+// 19.12 (PLANSPIEL, captures ; COORD 02:32) : ① jamais « 0 Abläufe laufen » quand leur compte n'est pas lu ; ② un lien vers un Ablauf dit son nom.
+describe("Abläufe : « nicht gelesen » au lieu de 0, et le nom de l'Ablauf sur ses liens", () => {
+  const zahl = (s) => (s.match(/<b>([^<]*)<\/b><span>Abläufe laufen<\/span>/) || [])[1];
+  it("① compte non lu → « nicht gelesen » ; compte lu à 0 → 0 ; des Abläufe qui courent → leur nombre", () => {
+    const basis = { titel: "T", stand: {}, objekte: [] };
+    expect(zahl(html({ ...basis, ablaeufe: [{ ablaufId: "a", name: "A", laufend: "nicht gelesen" }] }))).toBe("nicht gelesen");
+    expect(zahl(html({ ...basis, ablaeufe: [{ ablaufId: "a", name: "A", laufend: 0 }] }))).toBe("0");
+    expect(zahl(html({ ...basis, ablaeufe: [{ ablaufId: "a", name: "A", laufend: 2 }, { ablaufId: "b", name: "B", laufend: "nicht gelesen" }] }))).toBe("1");   // le compteur compte les Abläufe qui courent
+    expect(zahl(html({ ...basis, ablaeufe: [] }))).toBe("0");
+  });
+  it("② le lien « ablauf:<id> » prend le nom lu dans les Abläufe du modèle, ou le titre porté par le lien ; sinon « Ablauf » comme avant", () => {
+    const innen = { titel: "T", stand: {}, objekte: [{ id: "signaltyp:x", art: "signaltyp", titel: "X" }],
+      ablaeufe: [{ ablaufId: "kraftstoff_ablauf_leitstand_pruefung", name: "Tankanfrage pruefen", laufend: 0 }],
+      links: [{ von: "signaltyp:x", nach: "ablauf:kraftstoff_ablauf_leitstand_pruefung", art: "gehoert_zu" }, { von: "signaltyp:x", nach: "ablauf:fremd", art: "weiter", titel: "Fahrzeug nehmen" }, { von: "signaltyp:x", nach: "ablauf:unbekannt", art: "weiter" }] };
+    expect(zielName(innen, "ablauf:kraftstoff_ablauf_leitstand_pruefung")).toBe("Tankanfrage prüfen");
+    const s = html(innen);
+    expect(s).toContain("Tankanfrage prüfen");
+    expect(s).toContain("Fahrzeug nehmen");
+    expect(s).toMatch(/>Ablauf</);   // sans nom connu : comme avant
+  });
+  it("② avec le vrai lecteur Signale : aucun lien « gehoert_zu » ne s'appelle « Ablauf »", async () => {
+    const { lesenInnenSignale } = await import("../../signale.js");
+    const r = lesenInnenSignale({ karte: {}, meldungen: [] }, { profil: "chefin", heute: "2026-12-18", rechte: ["lage", "msgs"] });
+    const L = r.links.filter((l) => l.art === "gehoert_zu");
+    expect(L.length).toBeGreaterThan(5);
+    for (const l of L) expect(zielName(r, l.nach), l.nach).not.toBe("Ablauf");
+  });
+});
