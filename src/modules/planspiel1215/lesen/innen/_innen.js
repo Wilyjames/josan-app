@@ -28,6 +28,25 @@ export const LEITUNG = Object.freeze(["chefin", "master"]);
 export { BUERO };
 
 export const txt = (v) => (v == null ? "" : String(v).trim());
+
+// AUSLÖSER 1219 (PLANSPIEL, vérif CSS de planspiel:ablauf_innen_1218) : dans le catalogue 1216 enrichi, le déclencheur d'un PAS est un
+// objet { art, von? } — l'écran montrait « [object Object] ». L'art s'écrit en allemand ; « von » est l'id d'une geste : il s'écrit par
+// le TITRE de ce pas dans le catalogue, jamais par l'id (une geste sans titre connu n'est pas nommée). Une chaîne (niveau Ablauf) reste
+// telle quelle. Vide, ou art inconnu → « nicht gelesen ».
+export const AUSLOESER_ART = Object.freeze({ klick: "Klick", ereignis: "Ereignis", laden: "Laden", folge: "Folge", zeitplan: "Zeitplan" });
+let GESTE_TITEL = null;
+const gesteTitel = (id) => {
+  if (!GESTE_TITEL) { GESTE_TITEL = new Map(); for (const a of liste(KATALOG.ablaeufe)) for (const s of liste(a && a.schritte)) { const g = txt(s && s.gesteId), t = txt(s && s.titel); if (g && t && !GESTE_TITEL.has(g)) GESTE_TITEL.set(g, t); } }
+  return GESTE_TITEL.get(id) || "";
+};
+export function ausloeserText(x) {
+  if (x == null) return NICHT_GELESEN;
+  if (typeof x !== "object") return txt(x) || NICHT_GELESEN;
+  const art = Object.prototype.hasOwnProperty.call(AUSLOESER_ART, txt(x.art)) ? AUSLOESER_ART[txt(x.art)] : "";
+  if (!art) return NICHT_GELESEN;
+  const t = gesteTitel(txt(x.von));
+  return t ? `${art} von „${t}“` : art;
+}
 export const liste = (v) => (Array.isArray(v) ? v : []);
 export const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 export const istFehler = (v) => istObj(v) && typeof v.fehler === "string";
