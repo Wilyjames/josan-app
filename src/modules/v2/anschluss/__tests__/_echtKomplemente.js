@@ -7,17 +7,7 @@
 // ============================================================
 export const ECHT_DATEI = "src/modules/v2/anschluss/EchtAnsicht.jsx";
 export const ECHT_KOMPLEMENTE = Object.freeze([
-  // c3 mz01 (c3/mz01-hors-epingle-1219, fix:v2_mz_rechte_ungelesen_1219 ; AUS : mitRechten rend son entrée) — croisement X1 c3/croisement-r48-mz01-1219.
-  // La 2e paire n'est PAS un ajout : la ligne d'avant est rendue (« voll ? w2 : w2.daten »).
-  [' import { mitRechten } from "../ansicht/mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : droits non lus → « nicht gelesen », hors V2MeinZwilling (épinglé)', ""],
-  ["voll ? (w2 && w2.daten != null ? mitRechten(w2, L) : w2) : w2.daten", "voll ? w2 : w2.daten"],
-  [' import { bestandDazu } from "./bestandHost.jsx";   /* K-R48 : stock commun (concept:v2_bestand_gemeinsam_1219, AUS : null) */', ""],
-  ["{bestandDazu()}", ""],
-  [' import { useDossierWarum } from "../ansicht/dossierwarum/useDossierWarum.jsx";   // K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null, le Wochenplan d\'avant)', ""],
-  [" const D = useDossierWarum({ zeilen: d.zeilen || [], auf, setAuf, von: d.von, bis: d.bis });", ""],
-  [" ; K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null)", ""],
-  ["{D ? D.knopf(z) : null}", ""],
-  ["{D ? D.ansicht : null}", ""],
+  // 19.12 train 5 (base essai 8246c9bf7d) : mz01/X1, K-R48 (bestand) et K-DOSSIER-WARUM sont DANS l'essai : leurs compléments ne sont plus des compléments.
   // K-EXPERTE (c3/experte-1219, concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé) — 2 lignes complétées, 0 ajoutée.
   [' import { v2ExperteAn } from "../ansicht/experte/schalter.js"; import { Experte } from "../ansicht/experte/Experte.jsx"; import { lauf } from "./echt.js";', ""],
   ["   // K-EXPERTE (concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé)", ""],
