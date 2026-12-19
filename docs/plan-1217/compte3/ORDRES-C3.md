@@ -28,3 +28,7 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 ## 10:58Z 19.12 — ordre n°5 : lot K-ROUGES-ESSAI (volet A, priorité haute)
 - 5 bancs ROUGES sur la tête de l'essai e09a5f2ad1 (constatés par I172, hors de son lot) : nachweis-1219 (1/15 « pur : aucun import »), zulaessigkeit (1/19 « pureté transitive »), vergleich-r11 (1/11 « wochePruefen », woche.js caché par la wache), versprechen (1/10 « aucun supabase… »), speicher-r6 (« no tests », TypeError au chargement).
 - Pour chacun : cause (code ou banc), correctif sur c3/rouges-essai-1219 (base = tête de l'essai), sous wache UTC+Berlin, attrape par nom si la paie est importée. Jamais un test sauté ni affaibli. lot_fini puis PRÊT dans MESSAGES-C3 → B l'intègre.
+
+## 11:00Z 19.12 — outil commun « attrape de paie » (à utiliser par toutes tes fenêtres)
+- reprise/paie-attrappe-1219 @ 6aa36fe2cf : scripts/paie-attrappe/ (noms.mjs, setup.mjs, vitest.config.mjs, vite-plugin.mjs). Les modules de paie importés sont remplacés par des bouchons construits à partir des NOMS vus chez leurs importeurs ; aucune lecture de paie (banc 16/0 sous wache, contre-épreuve incluse).
+- Un banc NON PROUVÉ parce que la wache refuse la paie au chargement doit être rejoué avec cette attrape. Pour un banc qui lance son propre serveur vite (createServer), lui passer le plugin vite-plugin.mjs.
