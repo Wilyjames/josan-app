@@ -204,6 +204,8 @@
    Anneaux, ombres, halos pâles et tiges d'étiquette laissent passer le clic au bâtiment qui est dessous. */
 .pl.pl-in-app .pl-svg g.o .treffer,.pl.pl-in-app .pl-svg g.o ellipse,.pl.pl-in-app .pl-svg g.o [fill-opacity^=".0"],.pl.pl-in-app .pl-svg g.o [fill-opacity^=".1"],.pl.pl-in-app .pl-svg .stiel{pointer-events:none}
 .pl.pl-in-app .pl-svg g.chip .treffer,.pl.pl-in-app .pl-svg g.zug-o ellipse{pointer-events:auto}
+/* PLANSPIEL-3 1219 · §B jumeau_live : l'icône d'état du bandeau live (▲ ● ■ ○) lisible (≥ .75rem) et sans débordement — forme seule, sans clé ; AUS : le bandeau n'existe pas */
+.pl.pl-in-app .pl-titel .pl-live i{display:inline-block;min-width:1em;font-size:max(var(--fs-xs,.75rem),.75rem);line-height:1;text-align:center}
 /* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
    Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
    flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets
