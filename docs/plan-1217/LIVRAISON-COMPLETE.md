@@ -1058,3 +1058,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:46 | c2 I163f | reprise/c2-seul-zugang-chromium-1219 @ f5aa5ec39d | NON PROUVÉ ; BESOIN C1 : lancer le banc |
 | 08:47 | c2 I154n | reprise/c2-seul-css-cle-1219 @ 9c3ae6a871 | recensement CSS sans clé ; BESOIN C1 patch lage-f12 sous zugang_c1 |
 | 08:49 | c2 I165 | reprise/c2-prod-r0-controle-1219 @ 41d9606d70 | contrôle prod R0 ; plantage 01 déjà corrigé en prod 5ad3b1a410 ; BESOIN C1 dates (I158c, I163d) + patch 03 |
+| 08:50 | c2 I158i | reprise/c2-seul-bancs-sans-paie-1219-{a,b,c,d,e} @ 24a1d8db7d/c4bac2db4b/6f82efcdf1/bc7b2e7c0c/816aa54260 | bancs c2 sans paie (BUEHNE-KERN) ; LOHN /i ; BESOIN C1 sans-kopie + aus-octet-global |
