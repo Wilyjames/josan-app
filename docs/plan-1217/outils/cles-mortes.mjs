@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ============================================================
 //  CLÉS MORTES — leur dernier lecteur connu (C, AUDIT-CLÉS 19.12.2026, étape 3 de COORD 05:31Z).
-//  Entrée : la section « ### clé morte » de docs/plan-1217/AUDIT-CLES.md (générée par audit-cles.mjs).
+//  Entrée : la section « ### clé morte » de docs/plan-1217/AUDIT-CLES-C.md (générée par audit-cles.mjs).
 //  Pour chaque clé : le dernier commit où son nombre d'occurrences a changé dans le CODE (src hors tests + migrations + supabase/functions),
 //  index JSON générés exclus (fichenIndex.json, schalterManifest.json : listes de clés, pas des lecteurs),
 //  paie exclue par pathspec AVANT toute lecture (git ne lit pas les chemins exclus), puis les fichiers qui la
@@ -14,7 +14,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const W = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
-const AUDIT = path.join(W, "docs/plan-1217/AUDIT-CLES.md");
+const AUDIT = path.join(W, "docs/plan-1217/AUDIT-CLES-C.md");
 const ZIEL = path.join(W, "docs/plan-1217/CLES-MORTES.md");
 const git = (...a) => execFileSync("git", ["-C", W, ...a], { encoding: "utf8", maxBuffer: 64 << 20 });
 
@@ -49,7 +49,7 @@ L.push("# CLÉS MORTES — dernier lecteur connu (C, 19.12.2026)");
 L.push("");
 L.push("> Généré par `node docs/plan-1217/outils/cles-mortes.mjs` (lecture seule ; `--check` vérifie que ce fichier est à jour). Ne pas modifier à la main. Historique git complet exigé.");
 L.push("");
-L.push("Source : section « clé morte » de `docs/plan-1217/AUDIT-CLES.md`. Méthode : `git log -S<clé>` restreint au code (src hors tests et hors index JSON générés, migrations, fonctions edge ; chemins de paie exclus par pathspec, jamais lus) ; le commit le plus récent qui change son nombre d'occurrences est celui qui a retiré le dernier lecteur ; les fichiers qui la contenaient à son parent sont listés. **Rien n'est retiré : COORD décide.** Une clé lue seulement dans un fichier de paie apparaît ici comme morte : à confirmer par qui a le droit de lire la paie.");
+L.push("Source : section « clé morte » de `docs/plan-1217/AUDIT-CLES-C.md`. Méthode : `git log -S<clé>` restreint au code (src hors tests et hors index JSON générés, migrations, fonctions edge ; chemins de paie exclus par pathspec, jamais lus) ; le commit le plus récent qui change son nombre d'occurrences est celui qui a retiré le dernier lecteur ; les fichiers qui la contenaient à son parent sont listés. **Rien n'est retiré : COORD décide.** Une clé lue seulement dans un fichier de paie apparaît ici comme morte : à confirmer par qui a le droit de lire la paie.");
 L.push("");
 L.push(`| Clé | Prod | Fiche | Retrait du dernier lecteur | Date | Dernier lecteur connu |`);
 L.push("|---|---|---|---|---|---|");

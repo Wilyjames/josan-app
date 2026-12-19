@@ -6,14 +6,14 @@
 //  Classe principale (première qui s'applique) : clé morte → fiche manquante → sans ETAT-CIBLE → sans Rückweg → sans banc AUS → OK.
 //  PAIE : aucun fichier de paie n'est OUVERT (filtre par chemin AVANT lecture, même expression que le banc keine-paie + lohn* partout,
 //  fiches comprises). Une clé lue seulement dans un fichier de paie peut donc apparaître « morte » : c'est dit dans le rapport.
-//  Usage (racine du dépôt) : node docs/plan-1217/outils/audit-cles.mjs [--check]  → écrit docs/plan-1217/AUDIT-CLES.md
+//  Usage (racine du dépôt) : node docs/plan-1217/outils/audit-cles.mjs [--check]  → écrit docs/plan-1217/AUDIT-CLES-C.md
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
 const W = process.cwd();
-const ZIEL = path.join(W, "docs/plan-1217/AUDIT-CLES.md");
+const ZIEL = path.join(W, "docs/plan-1217/AUDIT-CLES-C.md");
 const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
 const TOKEN = /[a-z][a-z0-9_]*[:.][a-z0-9_.:]*[a-z0-9_]/g;
 const PAIE = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$/;
@@ -197,8 +197,8 @@ L.push("");
 const neu = L.join("\n");
 if (process.argv.includes("--check")) {
   const alt = fs.existsSync(ZIEL) ? fs.readFileSync(ZIEL, "utf8") : "";
-  if (alt !== neu) { console.error("AUDIT-CLES.md n'est pas à jour : node docs/plan-1217/outils/audit-cles.mjs"); process.exit(1); }
-  console.log("AUDIT-CLES.md à jour");
+  if (alt !== neu) { console.error("AUDIT-CLES-C.md n'est pas à jour : node docs/plan-1217/outils/audit-cles.mjs"); process.exit(1); }
+  console.log("AUDIT-CLES-C.md à jour");
 } else {
   fs.writeFileSync(ZIEL, neu);
   console.log(`${alle.length} clés · ` + ["OK", ...KLASSEN].map((c) => `${c} ${zahl[c]}`).join(" · "));
