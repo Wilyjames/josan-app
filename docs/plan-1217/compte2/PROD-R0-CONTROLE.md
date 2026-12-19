@@ -256,3 +256,22 @@ cartes, UTC et Europe/Berlin : **7/7**, grep `failed|skipped` vide.
   `styles.js → styles/refonte/lohn.js` (CSS) : « [wache] 324 lectures, 0 paie », aucune lecture faite. Cette exécution
   transitive est TOLÉRÉE (décision C1 08:00Z, voie a) ; le verdict ci-dessus vient du rejeu sans surveillant.
 - CSS : 0 ligne `*.css` / `stil.js` sur la branche.
+
+## Prod 21309d3a82 (I150p, COORD2 09:09Z) — HOTFIX PLANSPIEL + 4 clés planspiel AN
+Relevé : Sat Dec 19 09:26:52 UTC 2026 (date -u). PROD-SHA : `21309d3a82` (09:10Z, index-DjCNgtly.js) = 43a3f1851e + HOTFIX PLANSPIEL ; clés AN : `fix:planspiel_null_1218`, `fix:planspiel_laufend_null_1219`, `fix:planspiel_probe_fest_1219`, `fix:planspiel_keine_fakezahlen_1219`.
+Contenu vérifié par `git merge-base --is-ancestor` : HOTFIX I165 `a103c886b1`, lots B/C/D faux verts (`55817bfd2a`, `42dc6dfa54`, `f49eb18f42`) et hotfix UUID `cea3d43f3d` sont DANS la prod ; RACCORD I163d `87669877e8` et I158c `ea2ea6ad5d` n'y sont PAS.
+
+**Tout tourne sous le surveillant** `node --import scripts/paie-garde.wache.mjs` (copie de `reprise/c-paie-scripts-1219` @ `6389f71fe3`, posée hors dépôt), worktree jetable de 21309d3a82 + ce dossier de bancs, `--maxWorkers=1`.
+
+| Banc | UTC | Europe/Berlin | wache |
+|---|---|---|---|
+| prod-r0-1219 (carte R0 + R0+R1, 1 248 rendus) | 7/7 | 7/7 | « 340 lectures, 0 paie » |
+| planspiel-cles-ma-1219 (neuf, I150p) | 7/7 | 7/7 | « 365 lectures, 0 paie » |
+
+- **Carte R0+R1 : même verdict que sur 5ad3b1a410.** 01 VERT (Ausführung kaputt → « Entscheidungen nicht gelesen », 0 plantage). Seuls écarts : **02 et 02b** (dates sans année, Überwachung et Ausführung, état echt), exactement le `BESOIN_C1` du banc. Correctifs I163d et I158c, sous leurs clés, toujours hors prod. 0 Kopie, 0 requête, 0 erreur de page ; MA : aucun motif, aucune ville, aucune autre personne ; aucun montant hors profil Geld.
+- **Pour passer sous wache**, le banc prod-r0 importe maintenant en premier `_ohnePaie.js` (copie exacte de I150k `6868796b28` : les 37 modules de paie du graphe deviennent des attrappes qui ne sont jamais ouvertes) et `_ohneLohnCss.js` (`styles/refonte/lohn.js`, la CSS de l'écran de paie, devient un module de chaînes vides). Sans ces deux lignes, le surveillant arrête l'import (`styles.js → refonte/lohn.js`, puis `lohnKontoProfile.js`) : « 0 test, 0 paie ». Rien d'autre n'est changé dans le banc ni dans la carte.
+- **Les 4 clés planspiel.** Statique : elles ne sont lues que dans `planspiel1215/**` (`fixPlanspielNull1218.js`, `fixPlanspielLaufendNull1219.js`, `einstellen/festZeilen1219.js`, `host/appDaten.jsx`, `leser.js`, `schalter.js`, `planspiel.gen.js`), c'est-à-dire derrière la porte `PlanspielTor` : `buero = PLANSPIEL_PROFILE.includes(drole)`, sinon `<Inner/>` seul. `PLANSPIEL_PROFILE` ne contient pas « mitarbeiter ». Banc neuf `planspiel-cles-ma-1219` (vrai `mitPlanspiel`) :
+  - Mitarbeiter et compte sans profil, clés AN comme AUS : seulement Mein Zwilling, aucun onglet ni scène Planspiel, aucun « Planspiel » dans le rendu ;
+  - contre-épreuve chefin : l'onglet Planspiel est bien là.
+  Ces clés ne peuvent donc montrer au MA ni montant de paie, ni motif d'absence, ni ville, ni Planspiel. Pour le bureau, leurs effets (« nicht gelesen » au lieu de 0, pas de chiffres inventés) sont couverts par les bancs de C1 ci-dessous.
+- **NON PROUVÉ sous wache (bancs de C1, non modifiés)** : `fix-planspiel-null-1218`, `fix-planspiel-laufend-null-1219` et `probe-fest-1219` s'arrêtent à l'import transitif de `lohnKontoProfile.js` ; `fakezahlen-1219-browser` s'arrête à `lohnEntscheide1111.js` (UTC ; le rejeu Berlin a dépassé 10 min et a été arrêté). Aucun n'a été relancé hors surveillant. Pour les prouver : même voie (`_ohnePaie.js` importé en premier), à faire par leur auteur (C1 / QUELLEN / ROUGES).
