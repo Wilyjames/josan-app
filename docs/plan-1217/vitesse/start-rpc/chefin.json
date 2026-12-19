@@ -1,0 +1,397 @@
+{
+ "rolle": "chefin",
+ "prod_schluessel": 283,
+ "menue_ms": 1014,
+ "rpc": [
+  {
+   "ms": 219,
+   "name": "rpc/autopilot_stufen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 585,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 593,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 931,
+   "name": "rpc/zwilling_ablauf_stufen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 949,
+   "name": "rpc/zwilling_schutz_regler_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 997,
+   "name": "rpc/zwilling_fristen_wirksam",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1023,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1043,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1210,
+   "name": "rpc/netz_signal_regler_waechter_tage",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1230,
+   "name": "rpc/dispo_gruppe_seit_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1238,
+   "name": "rpc/zwilling_katalog_stand",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1249,
+   "name": "rpc/zwilling_fakten_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1262,
+   "name": "rpc/zwilling_ablauf_kontrolle",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1275,
+   "name": "rpc/zwilling_fakten_melden",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1410,
+   "name": "rpc/zwilling_kette_woche_spanne",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1415,
+   "name": "rpc/zwilling_soll_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1421,
+   "name": "rpc/zwilling_vorwarnung_melden",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1425,
+   "name": "rpc/zwilling_fristen_wirksam",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1430,
+   "name": "rpc/zwilling_ersatz_offene",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1435,
+   "name": "rpc/client_fehler_uebersicht",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1441,
+   "name": "rpc/push_erreichbarkeit",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1450,
+   "name": "rpc/zwilling_vorausblick_fakten",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1649,
+   "name": "rpc/dokumente_koepfe_stand_seit",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1770,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1774,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1813,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1984,
+   "name": "rpc/zwilling_fakten_melden",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2003,
+   "name": "rpc/app_state_schreibbar",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2008,
+   "name": "rpc/zwilling_fakten_melden",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2013,
+   "name": "rpc/zwilling_fakten_melden",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2030,
+   "name": "rpc/zwilling_fakten_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2121,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2196,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2216,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2227,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2244,
+   "name": "rpc/zwilling_fakten_melden",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2316,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2374,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2383,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2397,
+   "name": "rpc/app_state_eigen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2409,
+   "name": "rpc/zwilling_messung_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2413,
+   "name": "rpc/app_state_praefix_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2480,
+   "name": "rpc/zwilling_messung_stunden_setzen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2486,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2933,
+   "name": "rpc/zwilling_kette_woche_schreiben",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2949,
+   "name": "rpc/zwilling_soll_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 2975,
+   "name": "rpc/zwilling_kette_woche_schreiben",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 3005,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 3016,
+   "name": "rpc/zwilling_kette_woche_schreiben",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 3071,
+   "name": "rpc/zwilling_prognose_schreiben",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 3411,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 3840,
+   "name": "rpc/dokument_setzen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 3989,
+   "name": "rpc/dokumente_kopf_stand_fiche",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4169,
+   "name": "rpc/dokument_setzen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4178,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4367,
+   "name": "rpc/dokumente_kopf_stand_fiche",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4382,
+   "name": "rpc/zwilling_glocke_ziele",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4558,
+   "name": "rpc/dokument_setzen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4568,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4690,
+   "name": "rpc/dokumente_kopf_stand_fiche",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4871,
+   "name": "rpc/dokument_setzen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4888,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4890,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 4898,
+   "name": "rpc/push_kette_bereit",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 5086,
+   "name": "rpc/dokumente_kopf_stand_fiche",
+   "status": 200,
+   "code": null
+  }
+ ]
+}

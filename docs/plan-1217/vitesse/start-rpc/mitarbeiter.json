@@ -1,0 +1,73 @@
+{
+ "rolle": "mitarbeiter",
+ "prod_schluessel": 283,
+ "menue_ms": 873,
+ "rpc": [
+  {
+   "ms": 196,
+   "name": "rpc/autopilot_stufen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 354,
+   "name": "rpc/dokumente_wahlkoepfe_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 422,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 504,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 510,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 620,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 885,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 901,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 906,
+   "name": "rpc/nicht_stoeren_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 915,
+   "name": "rpc/netz_signal_regler_waechter_tage",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1169,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  }
+ ]
+}
