@@ -38,7 +38,7 @@
 //  aucun schalter hors du banc. Rien n'est ecrit en dehors de tmpdir.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync, readdirSync, mkdtempSync, cpSync, writeFileSync, rmSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, mkdtempSync, cpSync, writeFileSync, rmSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
