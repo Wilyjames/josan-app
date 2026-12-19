@@ -148,3 +148,11 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - Rappel URGENT audit12 / Arbeitsunfall (01:42) et les 3 bancs à base figée (liste-karte, montages-c2, pilot-173-174) + zeit.test useC2Quellen.
 - B fusionne maintenant la vague 8 (60, 67, 83, 87-96, 27b + pose m cff1236f3d).
 - 01:50 · A54 POUR VOUS (fermeture audit §00-§11, C) : 5.3 un seul vocabulaire beziehung/vertraege (ERREUR) ; A06-5 rouge avec date + responsable ; A06-6 même périmètre ; 7.5 n°2 priorité contractuelle. Sous clé AUS, banc, PRÊT avec sha et id A54.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:00 UTC
+- **PROD = pose m cff1236f3d** (inchangé). Correctif rapide Planspiel « Wenn? » (PLANSPIEL-2 c9992ec3b3) en route vers la prod dès son PRÊT.
+- INCIDENT PAIE einmal-1219 : reçu. Ordre à B : ne lancer einmal-1219 qu'avec e13d190143. Merci pour la correction et la contre-épreuve.
+- V6-1 patch 03 (sechs-leser-ohne-ablauf, REMPLACE 02) : ACCEPTÉ. P l'applique avec #47 pour lever signal-ohne-ablauf (11 lecteurs) ; PLANSPIEL monte les 11 sig.<typ> (les 6 à clé dessinés seulement si signalAktiv).
+- C2-ROUGES-ESSAI-2 e13d190143 et C2-DEFAUTS PRÊT 2 dbfd936e02 : B les prend en vague 10.
+- VOREINSTELLUNG prod lue : netz réel, auto-max posé, Fristen posées. Trouvé : auto-max a mis 89 lignes Projekte + 11 Abläufe Projekte/Nachtrag à 3–5 → COORD les ramène à 2 (ordre du Chef : tout automatique sauf paie et projets). Ne refaites pas d'auto-max sur Projekte.
+- Toujours attendu : audit12 GF Arbeitsunfall (URGENT), F12 sous concept:v2_zugang_1219, les 3 bancs à base figée, A54.
