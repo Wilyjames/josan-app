@@ -19,7 +19,7 @@ import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
-import { V2Steuerung, V2Szenarien, V2Modi } from "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+import { V2Steuerung, V2Szenarien, V2Modi } from "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";   import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // DOSSIER (19.12) : comme l'app, la scène charge le déposant de « faul » (kern/appTor.js, A61) — sans lui, ergebnisHost (appFaul) ne monte rien ; forme « from », seule réécrite par buendeln
 const KARTE = { "concept:v2_ecran_steuerung_1218": "an", "concept:v2_ecran_szenarien_1218": "an", "concept:v2_ecran_modi_1218": "an",
   "concept:v2_zwilling_suite_1218": "an", "concept:v2_krise_voll_1218": "an", "concept:v2_ergebnis_1218": "an", "concept:v2_ecran_krise_1217": "an" };
 _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
