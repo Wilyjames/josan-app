@@ -1,0 +1,16 @@
+{
+ "quelle": "C2-ALLUMAGE-POSE-N (lot I39, compte 2, 19.12.2026) : sources de la pose n pour pruefen.mjs --pose=n. La PREMIÈRE ref est la pose n à blanc (colonne « Dans n ») ; les suivantes portent les clés c2 qui n'y sont pas encore, dans cet ordre de recherche.",
+ "refs": [
+  "origin/reprise/pose-1218-n-essai",
+  "origin/reprise/c2-integration-1219",
+  "origin/reprise/c2-zugang-c1-1219",
+  "origin/reprise/c2-kontinuitaet-experte-1219",
+  "origin/reprise/c2-168-appelant-1219"
+ ],
+ "apres": [
+  "docs/plan-1217/audit/ALLUMAGE-ORDRE.md",
+  "origin/reprise/plan-1217:docs/plan-1217/allumage-pose-n.md"
+ ],
+ "prod": "prod-an-extrait-n.json",
+ "coord": "allumages-coord-n.json"
+}

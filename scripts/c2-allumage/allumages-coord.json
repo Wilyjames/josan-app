@@ -1,0 +1,14 @@
+{
+ "quelle": "Allumages de la COORDINATION 1 après le relevé ist-prod.json (20:30Z), tels que REPONSES.md (22:01, 22:38) et allumage-pose-l-reste.md (en-tête) les donnent, 18.12.2026",
+ "an": [
+  { "cle": "hotfix:chiffres_c5_1217", "um": "20:40Z" },
+  { "cle": "hotfix:signal_trous_1217", "um": "20:40Z" },
+  { "cle": "fix:leser_akteur_1218", "um": "21:59:42Z" },
+  { "cle": "fix:material_gsmr_1218", "um": "21:59:42Z" },
+  { "cle": "concept:v2_ueberwachung_1218", "um": "21:59:42Z" },
+  { "cle": "concept:v2_signal_zustaende_1218", "um": "21:59:42Z" },
+  { "cle": "fix:v2_geld_sicht_1218", "um": "22:19:22Z" },
+  { "cle": "fix:abwesenheit_fremd_maid_1218", "um": "22:26:03Z" }
+ ],
+ "aus": []
+}
