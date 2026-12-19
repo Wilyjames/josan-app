@@ -63,3 +63,5 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A57 | C fermeture | rejouer la phrase « 72 h » ; bancs §10.1 n°11/12 (fin de suppléance, historique) | RECETTE (après A33) | file |
 | A58 | C fermeture | 30 lignes « moteur seul » §00-§11 (= T3) : à câbler écran par écran | V2 (après A8/A9/A47) | file |
 | A59 | QUELLEN 01:50 | V2TerrainMa.jsx:16/18 importe bestaetigung/hooks.js + bestaetigung/logic.js (règle : jamais logic.js dans v2/**) — déjà en prod (04754feca4), écran derrière concept:v2_ecran_terrain (AUS en prod) → passer alleSchichtenVon/selbstAntwortErlaubt/useBestaetigung par l hôte hors V2 (MaHeute) | TERRAIN (après NAMEN, AVANT allumage de v2_ecran_terrain) | donné 01:51 |
+| A60 | QUELLEN 01:53 | keine-paie ROUGE pose n : v2/ansicht/zweiter/zweiterStand.js tire 72 fichiers lohn* (be1e8b1155, #88 a32) | PLANSPIEL-3 (urgent après audit visuel) ; #88 bloqué pour la prod | donné 01:56 |
+| A15③-bureau | QUELLEN 01:54 | ligne « Version der Bestätigung » au bureau : seul hôte bureau hors V2 = App.jsx (épinglé) → non fait en pose n, côté MA seulement | reporté à la levée des épingles | décidé 01:56 |
