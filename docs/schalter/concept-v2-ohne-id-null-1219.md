@@ -30,3 +30,10 @@ Lue par `src/modules/v2/ansicht/ohneIdNull.js` (`ohneIdNullAn`). Aucune migratio
 
 **Signale** : aucun signal créé.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — ce lot ne touche ni la paie ni les projets ; aucun montant de paie, aucun motif d'absence.
+
+## Historique prod (hotfix K-OHNE-ID-NULL-PROD, ordre n°53/n°55 de COORD2)
+
+- La partie « Kennung » de cette clé a été déployée en production par le hotfix K-OHNE-ID-NULL-PROD (2d9b15793c, n°55) : la clé `concept:v2_ohne_id_null_1219` est AN en staging et en production depuis 22:03Z (19.12.2026). Ce hotfix ne contenait que `kennungText` et `ortStattKennung` (Mein Zwilling : champ `kurz` ; Lage voll : `span.v2e-id` et « Objekte der Rechnung »).
+- Avec ce train, la clé déjà AN allume AUSSI le reste du lot (`kennungTitel`, la partie N « nicht gelesen » à la place de 0, « kein Posten offen ») sans nouvelle décision : à signaler à COORD2 dans la ligne TRAIN-PRÊT.
+- Dépendance : aucune clé `concept:v2_*` AN sans `concept:v2_echte_daten_1217` AN. Techniquement le filtre « Kennung » ne dépend que de cette clé (il agit aussi avec 1217 AUS).
+- Bancs : `ohne-id-null-1219.test.jsx` (lot complet) et `ohne-id-null-prod-1219.test.jsx` (hotfix prod ; son « avant » est l'arbre moins une liste fermée de 8 blocs, chacun exactement 1 fois, sinon NON PROUVÉ).
