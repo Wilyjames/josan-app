@@ -40,6 +40,12 @@ const BREITEN = String(arg("breiten", "390,1280")).split(",").map(Number);
 const log = (s) => console.error(s);
 // --nur k1,k2 : pour isoler un défaut, seules ces clés passent AN (le reste de la recette est identique).
 const NUR = arg("nur") ? String(arg("nur")).split(",").filter(Boolean) : null;
+// TERRAIN 19.12 (verdict CSS des clés terrain) : --plus = clés AN EN PLUS de la liste ; --schemen hell,dunkel (le thème de
+// l'appareil, josan:anzeige.theme, + prefers-color-scheme) ; --nur-an = passage CSS seul (une session AN par profil, pas de
+// base : console/HTTP/fuites/AUS restent au passage complet).
+const PLUS = arg("plus") ? String(arg("plus")).split(",").filter(Boolean) : [];
+const SCHEMEN = String(arg("schemen", "hell")).split(",").filter(Boolean);
+const NUR_AN = flag("nur-an");
 
 // --- build (faux hôtes ; jamais une clé réelle) ---
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
@@ -81,7 +87,7 @@ const welt0 = (await db.query("select value from public.app_config where key = '
 const BASIS = { ...welt0, ...BASIS_AN };
 async function karteSetzen(an) {
   const k = { ...BASIS };
-  if (an) for (const s of NUR || SCHLUESSEL_AN) k[s] = "an";
+  if (an) for (const s of [...(NUR || SCHLUESSEL_AN), ...PLUS]) k[s] = "an";
   await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]);
 }
 
@@ -100,13 +106,14 @@ const SCHIRME_MA = [{ id: "ma/heute", tab: "heute" }, { id: "ma/plan", tab: "pla
 // L'heure du navigateur est FIGÉE (même instant pour les trois passages) : « Stand hh:mm Uhr » ne doit pas faire une différence.
 const UHR = new Date(arg("uhr", new Date().toISOString().slice(0, 10) + "T09:00:00Z"));
 
-async function sitzung(drole, breite) {
+async function sitzung(drole, breite, schema = "hell") {
   const konto = KONTEN.find((k) => k.drole === drole);
   if (!konto) throw new Error("Rolle unbekannt: " + drole);
   const istMa = drole === "mitarbeiter";
   const rest = new PgRest(db, nutzer);
   const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
-  const ctx = await browser.newContext({ viewport: { width: breite, height: breite < 600 ? 844 : 900 }, serviceWorkers: "block" });
+  const ctx = await browser.newContext({ viewport: { width: breite, height: breite < 600 ? 844 : 900 }, serviceWorkers: "block", colorScheme: schema === "dunkel" ? "dark" : "light" });
+  await ctx.addInitScript((t) => { try { const k = "josan:anzeige"; const v = JSON.parse(localStorage.getItem(k) || "{}"); v.theme = t; localStorage.setItem(k, JSON.stringify(v)); } catch { /* sans stockage */ } }, schema === "dunkel" ? "dunkel" : "hell");
   const page = await ctx.newPage();
   await page.clock.setFixedTime(UHR);
   const fehler = []; const konsole = []; const fremd = []; const schreib = [];
@@ -172,7 +179,25 @@ async function sitzung(drole, breite) {
       // Les attributs de temps de vie (style d'animation, horodatage de rendu) ne sont pas retirés : on compare le DOM tel quel.
       // Seule neutralisation : les identifiants React useId (« _r_7_ ») dépendent de l'ordre de montage entre deux sessions,
       // pas du contenu ; ils sont ramenés à « _r_ » (et rien d'autre n'est touché).
-      return { pfad: location.pathname, text: (wurzel.innerText || ""), html: wurzel.innerHTML.replace(/_r_[0-9a-z]+_/g, "_r_"), verweigert: /Diese Seite gibt es nicht|keinen Zugriff|nicht freigegeben/i.test(document.body.innerText || "") };
+      // TERRAIN 19.12 · débordements : un élément V2 qui sort de l'écran, ou dont le contenu sort de sa boîte (overflow visible),
+      // hors d'un cadre qui défile/coupe. Repère : le data-anker le plus proche. Plus le débordement de la page entière.
+      const W = window.innerWidth; const css = []; const vu = new Set();
+      const rahmen = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== "visible") return { p, rollt: o === "auto" || o === "scroll" }; } return null; };
+      const name = (el) => el.tagName.toLowerCase() + [...el.classList].slice(0, 2).map((c) => "." + c).join("");
+      let chips = 0;
+      for (const el of document.querySelectorAll(".v2e, .v2e *, .v2t, .v2t *, [data-anker^='v2'], [data-anker^='v2'] *")) {
+        if (!el.getClientRects().length) continue; const r = el.getBoundingClientRect(); if (!r.width) continue;
+        if (el.classList.contains("v2e-chip")) chips++;
+        const f = rahmen(el); if (f && f.rollt) continue;   // un cadre qui défile : voulu
+        const box = f ? f.p.getBoundingClientRect() : { left: 0, right: W };
+        const raus = Math.max(r.right - Math.min(box.right, W), Math.max(box.left, 0) - r.left);
+        const innen = getComputedStyle(el).overflowX === "visible" && el.clientWidth > 0 ? el.scrollWidth - el.clientWidth : 0;
+        const px = Math.round(Math.max(raus, innen)); if (px <= 1) continue;
+        const a = el.closest("[data-anker]"); const d = name(el) + " @" + (a ? a.getAttribute("data-anker") : "?") + (raus > 1 ? (f ? " (abgeschnitten)" : " (aus dem Bild)") : " (Inhalt > Kasten)");
+        if (!vu.has(d)) { vu.add(d); css.push({ d, px }); }
+      }
+      const seite = document.documentElement.scrollWidth - W; if (seite > 1) css.push({ d: "Seite (waagrechtes Scrollen)", px: seite });
+      return { chips, thema: document.documentElement.dataset.theme || "", css: css.slice(0, 30), pfad: location.pathname, text: (wurzel.innerText || ""), html: wurzel.innerHTML.replace(/_r_[0-9a-z]+_/g, "_r_"), verweigert: /Diese Seite gibt es nicht|keinen Zugriff|nicht freigegeben/i.test(document.body.innerText || "") };
     }).catch((e) => ({ pfad: "?", text: "", html: "", fehler: String(e).slice(0, 120) }));
     schirme.push({ id: s.id, griff, stabil, ...z, konsole: konsole.slice(k0), http: fehler.slice(f0), schreib: schreib.slice(s0) });
   }
@@ -181,18 +206,24 @@ async function sitzung(drole, breite) {
 }
 
 // --- les trois passages ---
-const lauf = { beginn: new Date().toISOString(), tz: process.env.TZ || "(lokal)", schluessel: NUR || SCHLUESSEL_AN, rollen: ROLLEN, breiten: BREITEN, ergebnisse: [] };
+const lauf = { beginn: new Date().toISOString(), tz: process.env.TZ || "(lokal)", schluessel: [...(NUR || SCHLUESSEL_AN), ...PLUS], schemen: SCHEMEN, nur_an: NUR_AN, rollen: ROLLEN, breiten: BREITEN, ergebnisse: [] };
 const maSelbst = MA_NAMEN[0];   // le compte MA = premier Mitarbeiter (welt.mjs)
 const maeng = [];
+/** La clé que vise un débordement (repère du data-anker / de la classe) ; « * » sinon. */
+const cssSchluessel = (d) => (/@v2\.terrain\.leitung/.test(d) ? "concept:v2_ecran_terrain_1217 · fix:v2_leitung_kennung_1219" : /@v2\.terrain/.test(d) || /\.v2t/.test(d) ? "concept:v2_ecran_terrain_1217" : /v2e-chip|v2e-kopie/.test(d) ? "concept:v2_echte_daten_1217" : "*");
 const mangel = (schluessel, profil, schirm, art, detail) => maeng.push({ schluessel, profil, schirm, art, detail: String(detail).slice(0, 240) });
-for (const drole of ROLLEN) for (const breite of BREITEN) {
+for (const drole of ROLLEN) for (const breite of BREITEN) for (const schema of SCHEMEN) {
   const t0 = performance.now();
   // Aufwärmen : un premier passage jeté (premier démarrage du compte : toasts « une fois », annuaire) — la base est le 2e.
-  await karteSetzen(false); const w = await sitzung(drole, breite);   // Aufwärmen = aussi une 2e base : un écran qui diffère entre
-  const a = await sitzung(drole, breite);                              // les deux bases est INSTABLE (rendu tardif), pas un défaut de clé.
-  await karteSetzen(true); const b = await sitzung(drole, breite);
-  await karteSetzen(false); const c = await sitzung(drole, breite);
-  const profil = `${drole}@${breite}`;
+  if (NUR_AN) { await karteSetzen(true); const b = await sitzung(drole, breite, schema); const profil = `${drole}@${breite}${schema === "dunkel" ? "·dunkel" : ""}`;
+    for (const B of b.schirme) { for (const c of B.css || []) mangel(cssSchluessel(c.d), profil, B.id, "CSS", `${c.d} +${c.px}px`); }
+    lauf.ergebnisse.push({ profil, ms: Math.round(performance.now() - t0), schirme: b.schirme.map((x) => ({ id: x.id, pfad: x.pfad, griff: x.griff, stabil: x.stabil, thema: x.thema, chips: x.chips, css: x.css })) });
+    log(`${profil} : ${Math.round(performance.now() - t0)} ms, ${maeng.filter((m) => m.profil === profil).length} Mängel`); continue; }
+  await karteSetzen(false); const w = await sitzung(drole, breite, schema);   // Aufwärmen = aussi une 2e base : un écran qui diffère entre
+  const a = await sitzung(drole, breite, schema);                              // les deux bases est INSTABLE (rendu tardif), pas un défaut de clé.
+  await karteSetzen(true); const b = await sitzung(drole, breite, schema);
+  await karteSetzen(false); const c = await sitzung(drole, breite, schema);
+  const profil = `${drole}@${breite}${schema === "dunkel" ? "·dunkel" : ""}`;
   for (let i = 0; i < b.schirme.length; i++) {
     const A = a.schirme[i], B = b.schirme[i], C = c.schirme[i];
     if (B.griff && B.griff !== "ok" && (!A.griff || A.griff === "ok")) mangel("*", profil, B.id, "öffnet nicht", B.griff);
@@ -201,6 +232,7 @@ for (const drole of ROLLEN) for (const breite of BREITEN) {
     const neuH = B.http.filter((x) => !A.http.includes(x));
     for (const x of neuH) mangel("*", profil, B.id, "HTTP", x);
     for (const l of lecksZaehlen({ drole, basis: A.text, an: B.text, maNamen: MA_NAMEN, maSelbst })) mangel("*", profil, B.id, "Leck " + l.art, l.detail);
+    const cssA = new Set((A.css || []).map((c) => c.d)); for (const c of B.css || []) if (!cssA.has(c.d)) mangel(cssSchluessel(c.d), profil, B.id, "CSS", `${c.d} +${c.px}px`);
     const instabil = w.schirme[i].html !== A.html;
     if (A.html !== C.html && instabil) mangel("—", profil, B.id, "Basis instabil", `les deux bases diffèrent déjà (rendu tardif) : comparaison AUS non probante · ruhig ${[w.schirme[i], A, C].map((x) => (x.stabil ? "ja" : "nein")).join("/")}`);
     else if (A.html !== C.html) {
