@@ -81,7 +81,17 @@ describe("② toutes les clés V2 AN + echte_daten AN : 0 trace de la copie", ()
   });
   it("Szenarien : la page dit « nicht gelesen » (rien d'autre ne reste)", () => {
     karte(true);
-    expect(text(() => h(V2Szenarien, {}))).toMatch(/Szenarien · nicht gelesen/);
+    // c3 K-SZENARIEN-ECHT (commit déclaré, ordre COORD3 12:36Z) : concept:v2_szenarien_echt_1219 est dans ALLE_V2 → l'entrée RÉELLE.
+    // Était « toMatch(/Szenarien · nicht gelesen/) » : affirmé ci-dessous clé ignorée (contre-épreuve).
+    const t = text(() => h(V2Szenarien, {}));
+    expect(t).toMatch(/data-v2-szenarien-echt=/);
+    expect(t).toContain("Was willst du wissen?");
+    expect(t).toContain("Simulation · keine Änderungen am Einsatzplan");
+    expect(t).not.toMatch(SPUR);
+    expect(t).not.toMatch(/data-v2-ohne-kopie=|data-v2-simulation=|data-v2-erfunden=|Übung|v2·|€/);
+    const k = { ...ALLE_V2.reduce((o, s) => ({ ...o, [s]: "an" }), {}), [V2_ECHTE_DATEN]: "an", "concept:v2_szenarien_echt_1219": "aus" };
+    schalterLeserSetzen(() => k);
+    expect(text(() => h(V2Szenarien, {}))).toMatch(/Szenarien · nicht gelesen/);   // clé ignorée : le constat d'hier
   });
 });
 
