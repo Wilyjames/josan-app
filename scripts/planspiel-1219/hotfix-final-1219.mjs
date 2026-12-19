@@ -9,7 +9,8 @@
 //      des intérieurs (lesen/innen/**, hors bancs).
 //  Usage : node scripts/planspiel-1219/hotfix-final-1219.mjs [--an=clé1,clé2] [--breiten=390,1280] [--profile=chefin,einsatzleiter]
 //  Sortie 0 si tout est vert, 1 sinon. Défaut --an : les clés des intérieurs + fix:planspiel_null_1218,
-//  fix:planspiel_laufend_null_1219, fix:planspiel_texte_1219, fix:planspiel_gesten_null_1219.
+//  fix:planspiel_laufend_null_1219, fix:planspiel_texte_1219, fix:planspiel_gesten_null_1219, fix:planspiel_keine_fakezahlen_1219
+//  (COORD 06:47 : avec keine_fakezahlen AN, « (erfunden) » ne doit apparaître NULLE PART, intérieurs compris → ROUGE).
 // ============================================================
 import { createServer } from "vite";
 import { chromium } from "playwright";
@@ -22,7 +23,7 @@ const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--
 const W = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const BREITEN = (typeof ARG.breiten === "string" ? ARG.breiten : "390,1280").split(",").map(Number);
 const PROFILE = (typeof ARG.profile === "string" ? ARG.profile : "chefin,einsatzleiter").split(",");
-const AN = (typeof ARG.an === "string" ? ARG.an : "fix:planspiel_null_1218,fix:planspiel_laufend_null_1219,fix:planspiel_texte_1219,fix:planspiel_gesten_null_1219").split(",").filter(Boolean);
+const AN = (typeof ARG.an === "string" ? ARG.an : "fix:planspiel_null_1218,fix:planspiel_laufend_null_1219,fix:planspiel_texte_1219,fix:planspiel_gesten_null_1219,fix:planspiel_keine_fakezahlen_1219").split(",").filter(Boolean);
 const DEMO = /\bKopie\b|\bBaustelle [AB]\b/;
 const OBJ = /\[object Object\]/;
 const NULL_LAUFEND = /(^|[^\d])0\s*(laufend|Abläufe laufen)/i;
@@ -91,7 +92,8 @@ try {
     sag(befund.DEMO.length === 0, `③ intérieurs ${breite} ${p} : Kopie / Baustelle A/B ${befund.DEMO.length}${befund.DEMO.length ? " — " + befund.DEMO.slice(0, 3).join(" | ") : ""}`);
     sag(befund.OBJ.length === 0, `③ intérieurs ${breite} ${p} : [object Object] ${befund.OBJ.length}${befund.OBJ.length ? " — " + befund.OBJ.slice(0, 3).join(" | ") : ""}`);
     sag(befund.NULL.length === 0, `③ intérieurs ${breite} ${p} : « 0 laufend » ${befund.NULL.length}${befund.NULL.length ? " — " + [...new Set(befund.NULL)].slice(0, 4).join(" | ") : ""}`);
-    console.log(`INFO ③ intérieurs ${breite} ${p} : « (erfunden) » ${befund.ERF} ligne(s) — noms INVENTÉS des données de la scène, pas du code (preuve statique ci-dessus)`);
+    if (AN.includes("fix:planspiel_keine_fakezahlen_1219")) sag(befund.ERF === 0, `③ intérieurs ${breite} ${p} : « (erfunden) » ${befund.ERF} (keine_fakezahlen AN : 0 attendu)`);
+    else console.log(`INFO ③ intérieurs ${breite} ${p} : « (erfunden) » ${befund.ERF} ligne(s) — noms inventés des données de la scène (keine_fakezahlen AUS)`);
     await page.context().close();
   }
 } finally { await browser.close(); await server.close(); }
