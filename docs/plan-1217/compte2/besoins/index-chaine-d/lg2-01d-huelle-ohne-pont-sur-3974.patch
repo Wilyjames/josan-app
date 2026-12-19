@@ -1,15 +1,17 @@
 diff --git a/docs/schalter/perf-huelle-ohne-pont-1219.md b/docs/schalter/perf-huelle-ohne-pont-1219.md
 new file mode 100644
-index 0000000000..6cbe1b14c8
+index 0000000000..3b82a9b44c
 --- /dev/null
 +++ b/docs/schalter/perf-huelle-ohne-pont-1219.md
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,60 @@
 +# `perf:huelle_ohne_pont_1219` — pont.js et sa fermeture hors de `geteilt` (interrupteur de BUILD)
 +
 +I104b C2-LANGSAM-GETEILT, 19.12.2026 (compte 2). Interrupteur de **build** lu par `scripts/lib/chunk-plan.mjs` (donc par
 +`vite.config.js`) : aucune lecture d'`app_config`, aucune ligne d'écran, aucune migration, aucune donnée.
 +
 +**Profil** : kein Bildschirm, kein Profil sieht etwas anderes — nur die Aufteilung der Dateien beim Build ändert sich (welcher Morceau welches Modul trägt). Lohn/Projekte : manuell, auf Wunsch des Chefs.
++
++Valeurs par défaut : aucune valeur à régler — la liste `HUELLE_OHNE` (`scripts/lib/chunk-plan.mjs`) ne contient que `/src/lib/vernetzung/pont.js` ; la clé de build est lue par `chunkPlan()` (« an » seul).
 +
 +**Clé** : variable de build `VITE_PERF_HUELLE_OHNE_PONT_1219` = `an` (environnement du build, ou la ligne `"VITE_PERF_HUELLE_OHNE_PONT_1219": "an"` dans `build-schalter.json`). AUS par défaut.
 +

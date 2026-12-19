@@ -42,7 +42,7 @@ export const TETES = [
   { id: "nb", branche: "reprise/pose-1218-n-essai", fixe: "18ee6e1b94", nom: "n @18ee6e1b94 (chaîne I130)" },
   { id: "nd", branche: "reprise/pose-1218-n-essai", fixe: "87de432854", nom: "n @87de432854 (I130 suite)" },
   { id: "nc", branche: "reprise/pose-1218-n-essai", fixe: "492ef8c0d9", nom: "n @492ef8c0d9 (I130c)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "39748265ab", nom: "n @39748265ab (tête du jour, I130d)" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "f58f1fbd0e", nom: "n @f58f1fbd0e (tête du jour, I130d ; patchs faits sur 39748265ab)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
@@ -453,8 +453,10 @@ export const PATCHS = [
     but: "fr-04 réduit à concept-v2-zugang-c1-1219 (« app identique » dans le Rückweg) ; ecran-zeit-schnitt-1219 porte déjà « App identique » dans la tête", bancs: "c2-fichen/pruefen (chaîne)", dep: "remplace fr-04 (I130d)" },
   { id: "lg2-01d", poseN: "6.5 (sur 3974, remplace lg2-01)", chemin: `${B}/index-chaine-d/lg2-01d-huelle-ohne-pont-sur-3974.patch`, pose: "n", ordre: 127,
     but: "lg2-01 rebasé sur VITESSE 4 MZ (1629017257) : bootPlan(…, mzWurzeln, huelleOhne) — huelleOhne passe en 8e argument ; fiche perf-huelle-ohne-pont-1219 et banc huelle-ohne-pont de c2-langsam-geteilt-1219 (7e → 8e argument), clé perf:huelle_ohne_pont_1219 AUS", bancs: "huelle-ohne-pont 9/9, geteilt-mz-1219 5/5, huelle-leitstand 6/6 (UTC, Berlin) ; build factice AUS = dist de la tête nue à l'octet (199 fichiers, diff -r vide)", dep: "remplace lg2-01 (I130d)" },
+  { id: "fr-05", poseN: "27.9 (après fr-04d)", chemin: `${B}/index-chaine-d/fr-05-fiches-c2-sur-3974.patch`, pose: "n", ordre: 128.5,
+    but: "deux fiches du compte 2 complétées : concept-v2-gedaechtnis-1216 (Rückweg : rien n'est écrit en base) ; ma-sicht-nur-ich-1219 (I156, entrée dans la tête : Profil allemand, Empfehlung: an, Rückweg, Lohn/Projekte, valeurs par défaut sourcées)", bancs: "c2-fichen/pruefen 7/8 → 8/8 sur la chaîne (UTC, Berlin)", dep: "aucune (I130d)" },
   { id: "mf-01", chemin: `${B}/index-chaine-d/mf-01-montages-fremd-regeneres-sur-3974.patch`, pose: "n", ordre: 128,
-    but: "_montagesFremd.js (généré) refait par SON script `node scripts/c2-montages-fremd.mjs` : la paire V2Krise « const werkzeuge » (A61) a changé depuis 229fb3c467. Remplace I150/3/01 (liste nommée, dépassée par le générateur I148c)", bancs: "montages-c2-1219 7/8 → 8/8 (UTC, Berlin)", dep: "à REFAIRE par le script après toute pose qui touche les 6 hôtes, jamais à la main (I130d)" },
+    but: "_montagesFremd.js (généré) refait par SON script `node scripts/c2-montages-fremd.mjs` : la paire V2Krise « const werkzeuge » (A61) a changé depuis 229fb3c467. Remplace I150/3/01 (liste nommée, dépassée par le générateur I148c)", bancs: "montages-c2-1219 7/8 → 8/8 (UTC, Berlin)", dep: "à REFAIRE par le script après toute pose qui touche les 6 hôtes, jamais à la main (I130d)", force: { n: "DÉJÀ DEDANS sur f58f1fbd0e (a040be3819, régénéré par le script, #278)" } },
   { id: "eg-01", chemin: `${B}/index-chaine-d/eg-01-ergebnis-namen-releve-sur-3974.patch`, pose: "n", ordre: 129,
     but: "ergebnis-1218 ① (ZONE v2/ansicht/ergebnis : texte du patch) : la liste exacte des bancs importeurs (A8) reçoit namen-releve-1219 (e4e7df06a9, AUDIT-NOMS) ; l'app garde UN hôte (V2Zwilling.jsx). Remplace I150/4/01 (forme « hors __tests__ », C1 a choisi la liste exacte)", bancs: "ergebnis-1218 4/5 → 5/5 (UTC, Berlin)", dep: "aucune (I130d)" },
   { id: "i150-1a", chemin: `${B}/I150/1/01a-kern-porte-vers-src-app-tor.patch`, pose: "n", ordre: 130, but: "I150 : porte A61 vers src/app-tor/", bancs: "kern 20/20 sur la tête nue", dep: "—", force: { n: "SANS OBJET : kern 20/20 sur 39748265ab (C1 926377d969 : appFaul sans react, kern.test à imports exacts)" } },

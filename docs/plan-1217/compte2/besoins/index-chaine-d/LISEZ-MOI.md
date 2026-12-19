@@ -1,0 +1,57 @@
+# index-chaine-d — lot I130d C2-INDEX-BESOINS-4 (compte 2, 19.12.2026)
+
+Têtes : patchs faits sur `reprise/pose-1218-n-essai` @ **39748265ab** ; chaîne rejouée ensuite sur la tête la plus récente
+@ **f58f1fbd0e** (`git ls-remote` à 05:34Z). Arbres jetables (worktrees détachés du scratchpad), jamais poussés.
+Chaque banc lancé seul, `--maxWorkers=1`, en TZ=UTC et en TZ=Europe/Berlin ; grep `failed|skipped|:: *$` vide sur les verts.
+Paie jamais ouverte (les patchs ne visent aucun fichier de paie : `chaine.mjs` refuse par le chemin).
+
+## 1. Les 9 patchs hors index (et i151b-01)
+
+| patch | décision | preuve |
+|---|---|---|
+| I150/1/01a (porte A61 → src/app-tor) | **SANS OBJET** | kern 20/20 sur 39748265ab nue : C1 926377d969 (QUELLEN #262) garde appTor/appFaul dans kern, appFaul sans react, kern.test à imports exacts. `git apply --check` et `-R --check` échouent tous deux (le fichier a changé). |
+| I150/1/01b (addendum montages) | **SANS OBJET** | ne sert qu'avec 1/01a et 3/01, tous deux sans objet. |
+| I150/1/02 (exemption nommée kern) | **SANS OBJET** | même preuve que 1/01a (kern 20/20). |
+| I150/3/01 (montages, liste nommée) | **SANS OBJET → remplacé par mf-01** | le banc lit désormais `_montagesFremd.js`, généré par `scripts/c2-montages-fremd.mjs` (I148c cb60fced42). Sur 39748265ab : `--pruefen` = « NICHT aktuell » (paire V2Krise `const werkzeuge`, commentaire A61) ; le script relancé → montages-c2-1219 **7/8 → 8/8**. Sur f58f1fbd0e : **déjà dedans** (a040be3819, régénéré par le script, #278). |
+| I150/4/01 (ergebnis hors __tests__) | **SANS OBJET → remplacé par eg-01** | C1 (A8) a réépinglé ① en liste EXACTE des bancs importeurs (3). Un 4ᵉ est arrivé : `namen-releve-1219.test.jsx` (e4e7df06a9, AUDIT-NOMS). `eg-01` l'ajoute à la liste ; l'app garde UN hôte (V2Zwilling.jsx). ZONE ergebnis : texte du patch, prouvé dans l'arbre jetable : ergebnis-1218 **4/5 → 5/5**. |
+| I150/5/01 (tafel = 8ee063b7cc) | **DÉJÀ DEDANS** | `git apply -R --check` passe sur 39748265ab. |
+| I151c/01 (sicht-ma-delta, `recht: hatRecht`) | **AJOUTÉ** (hors pose, `sur` c2-sicht-ma-delta-1219) | le banc `src/__tests__/c2-sicht-ma/sicht-ma-delta.test.js` n'existe que sur `reprise/c2-sicht-ma-delta-1219` (35f811d2b2), hors tête. Tête 39748265ab + fusion de cette branche : **7/8** ; + I151c/01 : **8/8** (UTC, Berlin). À poser seulement si la branche est fusionnée. |
+| I145c/00 (c2-cles-2bis, un git log) | **DÉJÀ DEDANS** | e6de13c931 « patchs compte 2 besoins/I145c/00 puis 01 » ; `-R --check` passe. |
+| I145c/01 (ziel_haus dans la liste) | **DÉJÀ DEDANS** | idem. |
+| **i151b-01** | **DOUBLON — non posé** | il ajoute 506300 et 506301 à NACH. 506300 est lui-même doublon de 20261219640000_v2_kein_40001 (C1 5f1e18144c : les MÊMES trois fonctions `zwilling_entscheidung_entscheiden`, `_reservieren`, `zwilling_selbststaendigkeit_zuruecknehmen`, 40001 → PT409). La ligne NACH de 506301 est portée par **rn-02d**. |
+
+## 2. lg2-01 — REBASÉ : `lg2-01d-huelle-ohne-pont-sur-3974.patch`
+
+Conflit dans `scripts/lib/chunk-plan.mjs` avec VITESSE 4 MZ (1629017257) : les deux lots ajoutent un 7ᵉ argument à `bootPlan`.
+Fusion : `bootPlan(…, maEigen, mzWurzeln = [], huelleOhne = [])` ; `chunkPlan` garde `mzGeteilt`/`mzAn` et ajoute `ohnePontAn`/`ohneListe` ;
+`buildEnd` passe les deux. Le patch porte aussi la fiche `docs/schalter/perf-huelle-ohne-pont-1219.md` et le banc
+`src/__tests__/c2-langsam-geteilt-1219/` de `reprise/c2-langsam-geteilt-1219` (404da9405a, hors tête) : une seule ligne du banc change
+(HUELLE_OHNE passe en 8ᵉ argument). Clé `perf:huelle_ohne_pont_1219` AUS.
+Bancs (UTC, Berlin) : huelle-ohne-pont **9/9**, geteilt-mz-1219 **5/5**, huelle-leitstand **6/6**.
+**Preuve « dist identique » refaite** : build factice (toutes les `VITE_SUPABASE_*` = https://faux.supabase.co) de 39748265ab nue
+et de 39748265ab + lg2-01d : code 0 tous deux, 199 fichiers, `diff -r` **vide** (sha256 de l'arbre dist 765b343c20…).
+
+## 3. Conflits de la chaîne sur 39748265ab, triés
+
+| patch | conflit | décision | preuve |
+|---|---|---|---|
+| rt2-01 | appFaul.js, kern.test.js | **SANS OBJET** | C1 926377d969 : appFaul reste dans kern (sans react) ; kern 20/20 sur la tête nue |
+| ff-rt2 | (fristenHost → ../appFaul.js) | **SANS OBJET** | fristenHost importe `../../kern/appFaul.js` ; fristen-8-3-8-4 11/11 sur la tête nue |
+| rn-02c | dossier-r6, g6, vertretung-pglite (+ faelle.js, speicher.js) | **REFAIT : `rn-02d-506301-seul-sur-3974.patch`** | 506300 = DOUBLON de 640000 (C1), déjà dans la tête avec speicher.js / faelle.js / dossier-r6 en PT409. Reste 506301 (migration + inverse + banc) et UNE ligne NACH (506301 après 503600). erinnerung-506301 11/11, vertretung 24/24, dossier-r6 6/6, wortlaut-532-stammdaten-fiche 17/17 |
+| fp-02 | scripts/c2-fichen/pruefen.mjs | **fp-02 avec `--exclude pruefen.mjs` + `fp-02p-pruefen-sur-3974.patch`** | fusion avec 92274a9a74 (classement par auteur du commit de création, décision COORD) : `autorenVon` gardé, `formMaengel`/`--alle` de fp-02 ajoutés, fiches `lohn*` jamais ouvertes |
+| fr-04 | ecran-zeit-schnitt, zugang-c1 | **REFAIT : `fr-04d-zugang-c1-sur-3974.patch`** | ecran-zeit-schnitt porte déjà « App identique » (tête) ; reste zugang-c1 |
+| rpn-01m | maxalter-band-1219.test.js | **SANS OBJET** | mb-01 posé par C1 (374d95f630) ; maxalter-band 4/4 sur la tête nue |
+| ae-01b | audit12-1219.test.js | **SANS OBJET** | C1 88e363ee80 ; audit12-1219 16/16 sur la tête nue |
+| fusion c2-int-fristen-fragil-1219b | vertretung, kreuz-8-1, fichenIndex | **déjà dans la tête (contenu)** | `git diff 39748265ab origin/reprise/c2-int-fristen-fragil-1219b` sur ses fichiers : seul kreuz-8-1 diffère (la tête l'a fait évoluer, 5d99cf18a1) ; kreuz-8-1 7/7, fristen 11/11 sur la tête nue ; ff-01 sans objet (V2Krise porte fristenDazu) |
+| aa-01 | — | **DÉJÀ DEDANS** | 14a34cc7dc |
+
+## 4. Chaîne finale (`node scripts/c2-besoins/chaine.mjs <worktree> f58f1fbd0e`) — 0 conflit
+
+Arbre 1 : ls-p1, ls-p1g, ls-p5nc, ls-p4n (3way), ls-p7, **lg2-01d**, gc-01, n2-02 (3way), n2-02bc, rpp-03 (3way), fp-00, fp-01,
+fp-02 (`--exclude` 5 fiches + pruefen.mjs), **fp-02p**, fp-03, ap-01, ap-03, rn-01, **rn-02d**, sm-01, sm-02, ap-05s, i151-01 (3way),
+fr-01c, ap-05oc, af-03, a104-01, **fr-04d**, **eg-01**.
+Arbre 2 : a54-appelants (déjà) → a54-01, a54-02 ; a06-6 (déjà) → a54-03.
+Fin : fichenIndex, schalterManifest et `_montagesFremd.js` refaits par LEURS scripts.
+Même résultat (0 conflit) sur 39748265ab.
+
+Les bancs de l'arbre final et le build factice : voir §5 (ajoutés à la fin du lot).
