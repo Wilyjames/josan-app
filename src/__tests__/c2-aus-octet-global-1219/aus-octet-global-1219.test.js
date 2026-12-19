@@ -374,6 +374,8 @@ afterAll(async () => { if (B && B.browser) await B.browser.close(); });
 describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, à l'octet (Chromium, sans réseau)", () => {
   it("le relevé couvre 3 profils × 16 scènes × 2 largeurs × 2 thèmes, deux scènes, ≥ 100 clés V2 dont ≥ 40 c2", () => {
     if (!B.browser) throw new Error(`Chromium absent : ${B.grund}`);
+    // I164e : la scène tire la paie (woche.js, lohn.js…) — chaque module de paie y est un BOUCHON, jamais lu par le bundler
+    expect(BOUCHONS, "modules de paie remplacés par un bouchon").toContain("src/lib/woche.js");
     const n = 3 * SZENEN.length * BREITEN.length * THEMEN.length;
     // écrans absents de la branche (rendus vides) : seulement le Pilot, et seulement là où il n'existe pas encore
     expect(FEHLT.every((d) => d === "src/modules/v2/ansicht/pilot/pilotHost.jsx" || d === "src/modules/v2/kern/appTor.js"), FEHLT.join(", ")).toBe(true);
