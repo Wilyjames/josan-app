@@ -128,3 +128,16 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - 00:41Z ABDECKUNG PRÊT reprise/planspiel2-abdeckung-haeuser-1218 d64fed23ef — innen-abdeckung compte les maisons du canevas + clic réel ; 1304 dessinés, 1217 clic → lui, 1181/1181 Innen au clic ; 87 maisons masquées (PLANSPIEL, p3-karte).
 - 02:20Z WENN PRÊT reprise/planspiel2-wenn-390-1219 c9992ec3b3 (base prod cff1236f3d) — « Was wäre, wenn? » à 390 : pastille sous la ligne, phrase = effet, 0 défilement ; pl-wenn-* seulement (autres écrans à l octet prouvé) ; wenn-browser 16/16 UTC+Berlin, sécurité Berlin 9/9, gardes 11/11, build 187.
 - 02:20Z KLICKZONEN (wt-abd, reprise/planspiel2-klickzonen-1219, non poussé) : 1304/1304 atteints au clic ; reste audit-gesten 1 échec à analyser + sécurité.
+
+## 19.12 matin
+- 02:5xZ INNEN-ABLAUF reprise/planspiel2-innen-ablauf-titel-1219 8067cb0c6d + 199e8e25b0 : en prod (hotfix).
+- 03:38Z QUELLE-WORT PRÊT reprise/planspiel2-quelle-wort-1219 056ae1ff0f (base prod c9992ec3b3 ; essai 5b7489ad20 introuvable) — lesen/innen/quelleWort.js, sources non lues en mots allemands ; #188.
+- 04:26Z QUELLE-WORT-2 PRÊT reprise/planspiel2-quelle-wort-2-1219 c52c81a218 (base essai B 9a6aa98285) — ablaufStufen, auftraege, plan ; #238.
+- 04:26Z INNEN-BROWSER-SKIP PRÊT reprise/planspiel2-innen-browser-skip-1219 00b83b59ad (base essai d1aefc2cd5) — ⑪ « Südtor » ne saute plus ; 11/11 ; #249.
+- 04:00Z FIL PRÊT reprise/planspiel2-fil-1219 481fcbdc76 (base e454bb7716) — rolleText (DROLE_LABEL), aktionText (mots du Verlauf de l'app) ; #250.
+- 05:10Z KRUMEL PRÊT reprise/planspiel2-innen-krumel-1219 3af9ad53c7 (base essai d3a0217aac) — fil d'Ariane sans ellipse, flèche « weiter » dans son bouton ; banc Chromium neuf.
+- 05:15Z SIGNALE-§2d PRÊT reprise/planspiel2-signale-szene-1218 6daa38939e — refait sur P ae2f463136 ; table identique ; banc §2d.
+- 05:45Z GESTEN reprise/planspiel2-ablauf-gesten-1219 c004a40634 (base essai d3a0217aac) — l'intérieur d'un Ablauf montre ses gestes (plus « 0 Gesten ») ; à annoncer.
+- KLICKZONEN PRÊT unique en cours : reprise/planspiel2-klickzonen-1219 dac7bbed79 = Klickzonen + A62 PLANSPIEL-3 14a187a933 + quelle-wort (+3 mots) + prod 0cfa530676 + Auslöser ([object Object] → art allemand). AUS = ordre A62 à l'octet ; AN = forme exacte puis repli .treffer puis zelleBei. klick 48/48 voisin 0 volées 0 ; démo 0 ; 1304/1304 & 1303/1303.
+- ABANDONNÉS : wt-ablauf (titres « weiter », couvert par 199e8e25b0) ; ROLLEN (QUELLEN).
+- Relevé CSS des intérieurs : 1er passage dépassé (rien écrit) → relancé par domaine (--dazu), puis VERDICTS-CLES-PLANSPIEL2.md.
