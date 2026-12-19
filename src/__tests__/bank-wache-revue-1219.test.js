@@ -223,3 +223,44 @@ try { await (0, eval)("(fs, P) => " + OPS[process.argv[2]])(fs, process.argv[3])
     for (const f of ["n.txt"]) fs.unlinkSync(path.join(z, f)); fs.rmdirSync(path.join(z, "sub")); fs.rmdirSync(z);
   });
 });
+
+describe("6. liens symboliques à nom NEUTRE vers un nom « lohn » SYNTHÉTIQUE (K-REVUE-3 R4) → REFUS par le chemin réel", () => {
+  const L = {
+    lienFichier: "fs.readFileSync(P + '/sl/neutre.txt').length", lienDossier: "fs.readdirSync(P + '/sl/neutreDir')",
+    rekursivUeberLien: "fs.readdirSync(P + '/sl', { recursive: true })", cpDereference: "fs.cpSync(P + '/sl', P + '/kopie-' + process.pid, { recursive: true, dereference: true })",
+  };
+  const L_SONDE = `import fs from "node:fs";
+const OPS = ${JSON.stringify(L)};
+try { await (0, eval)("(fs, P) => " + OPS[process.argv[2]])(fs, process.argv[3]); process.stdout.write("PASSE\\n"); } catch (e) { process.stdout.write("CODE " + e.code + "\\n"); }
+`;
+  let B; const kopien = [];
+  beforeAll(() => {
+    B = path.join(T, "sl6"); fs.mkdirSync(path.join(B, "eltern", "xLohnDir"), { recursive: true }); fs.mkdirSync(path.join(B, "sl"));
+    fs.writeFileSync(path.join(B, "eltern", "xLohnDir", "a.txt"), "S\n"); fs.writeFileSync(path.join(B, "eltern", "n.txt"), "n\n");   // synthétiques, jamais lus
+    fs.symlinkSync(path.join(B, "eltern", "xLohnDir", "a.txt"), path.join(B, "sl", "neutre.txt"));
+    fs.symlinkSync(path.join(B, "eltern", "xLohnDir"), path.join(B, "sl", "neutreDir"));
+    fs.symlinkSync(path.join(B, "eltern", "n.txt"), path.join(B, "nlink.txt"));
+    fs.writeFileSync(path.join(B, "l-sonde.mjs"), L_SONDE);
+  });
+  afterAll(() => {
+    // effacement SANS listage : noms connus (liens, fichiers, copies possibles), puis rmdir non récursif
+    for (const k of kopien) { for (const f of ["neutre.txt", "neutreDir/a.txt"]) { try { fs.unlinkSync(path.join(k, f)); } catch { /* */ } } for (const d of ["neutreDir", ""]) { try { fs.rmdirSync(path.join(k, d)); } catch { /* */ } } }
+    for (const f of ["sl/neutre.txt", "sl/neutreDir", "nlink.txt", "eltern/xLohnDir/a.txt", "eltern/n.txt", "l-sonde.mjs"]) { try { fs.unlinkSync(path.join(B, f)); } catch { /* */ } }
+    for (const d of ["sl", "eltern/xLohnDir", "eltern", ""]) { try { fs.rmdirSync(path.join(B, d)); } catch { /* */ } }
+  });
+  for (const [op, code] of Object.entries(L)) {
+    it(`${op} → REFUS (worker ET fils), rien de copié`, async () => {
+      kopien.push(path.join(B, `kopie-${process.pid}`));
+      expect(await hier(code, B), `${op} (worker)`).toBe("CODE PAIE");
+      const r = cp.spawnSync(NODE, [path.join(B, "l-sonde.mjs"), op, B], { encoding: "utf8" });
+      kopien.push(path.join(B, `kopie-${r.pid}`));
+      expect(String(r.stdout).trim(), `${op} (fils)`).toBe("CODE PAIE");
+      for (const k of kopien) expect(fs.existsSync(path.join(k, "neutre.txt")) || fs.existsSync(path.join(k, "neutreDir", "a.txt")), k).toBe(false);
+    });
+  }
+  it("témoin : un lien à nom neutre vers un fichier NEUTRE se lit (worker et fils)", async () => {
+    expect(await hier("fs.readFileSync(P + '/nlink.txt').length", B)).toBe("PASSE");
+    const r = cp.spawnSync(NODE, ["-e", `require("fs").readFileSync(${JSON.stringify(path.join(B, "nlink.txt"))})`], { encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+  });
+});
