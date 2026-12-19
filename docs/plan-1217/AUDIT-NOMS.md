@@ -56,3 +56,21 @@ Avec la table de droits standard du banc, le profil `master` (Administrator) voi
 - **Écrans V2 non rendus** : Lage voll, Warum, Tafel, Pilot, Zwilling/Steuerung, Selbst, Stadt, Ausführung, Entscheidung. Il faudrait un montage propre à chacun (adresse, dossier). Ils sont classés par la lecture du code sous N1.
 - **Planspiel** : jugé par ses bancs existants, verts, dont deux bancs Chromium de la liste. Pas de relevé neuf profil par profil.
 - **Données** : banc inventé uniquement. Aucune donnée de prod n'a été lue.
+
+## V1 en prod (Leitstand, Planspiel, Mein Zwilling) — relevé du 19.12., ordre COORD
+
+Méthode : lecture du code de la prod 0cfa530676 (lecture seule), aucune donnée de prod lue, pas de rendu.
+
+| Écran V1 | Bureau (15 profils) | Mitarbeiter |
+|---|---|---|
+| Mein Zwilling (`tagesbericht_mein_zwilling_lesen`, `MeinZwilling.jsx`) | OUI : `profiles.name`. Si le nom est vide, repli sur « Vertretung » ou « Inhaber », jamais l'uuid. | Pas d'accès : le serveur refuse avec 42501 (`tagesbericht_konto` : rôle `disposition` ou `sonder.vollzugriff`). Le Mitarbeiter n'a donc pas de « Du » ici. |
+| Mitarbeiter-Zwilling (`zwillingMa/kette.js`, `MaZwillingPremium.jsx`) | — | OUI : « Du bist dran » ou « Am Zug: Du ». Les autres sont nommés par leur rôle (« Einsatzleitung (Dispo) », « Lohnbuchhaltung »…), jamais par un nom de collègue. |
+| Leitstand (`zwillingRegler/verhalten/*`, premium) | OUI : `name` des données (Stammdaten, Anträge, Verlauf : `akteur.name`). Une règle par profil n'est pas nécessaire : tout profil qui voit l'écran voit les noms. | Écran du bureau. |
+| Planspiel | OUI (voir plus haut : `namenRegel`, bancs verts) | OUI : « Du » |
+
+Écarts : aucun bloquant. Trois cas mineurs où l'écran affiche un identifiant à la place d'un nom manquant :
+- **E1** `zwillingRegler/q2/NotationFakten.jsx:39` : `name || id`. Si le Mitarbeiter n'est plus dans les Stammdaten (supprimé), l'écran montre son uuid.
+- **E2** `zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:21` : `p.name || p.maId`. Le fahrer est montré par sa maId s'il n'a pas de nom.
+- **E3** `tagesbericht/components/StammEditor.jsx:128` : un profil introuvable devient « Konto » suivi des 8 premiers caractères de son uuid.
+
+Correctif proposé pour les trois : « eine Person » (ou « Konto ohne Namen ») à la place de l'id, sous une clé AUS. Propriétaires : Leitstand (E1, E2) et Tagesbericht (E3). Non fait ici : relevé en lecture seule.
