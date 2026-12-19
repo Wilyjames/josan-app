@@ -192,3 +192,8 @@ zugang-c1 **`c6ed9a0a3b`**, rouges-pose-n **`85864e4dd9`** (finale), stil-cle `3
 | **nouveau** `scripts/c2-403/__tests__/c2-403-scan.test.mjs` (add/add) | fusion 3 voies sur `62c3588f92`, sans conflit : monde sans `fix_403_rest` (n) + mutations C2-MUTATION-BANCS (integ) |
 | **nouveau** `v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js` (add/add) | fusion 3 voies sur `3ad87d1cc7` : = n (patch C2-PATCHS-SQL 07 appliqué par DOSSIER, `it`/`it.fails` inversés ; integ n'a rien changé depuis) |
 | fichenIndex, schalterManifest, REGISTRE | scripts |
+
+### ②₂ `c2-rouges-base-1219` @ `aaa9e835d5` — déjà dans integ `ca2878e495` (« Already up to date »).
+
+### ③₂ `c2-recette-an-1219` @ `a256184cca` — 1 conflit (comme essai 1)
+| zeit.test.js (bloc useC2Quellen) | ligne de rouges-base (`ansicht/kanal/chatHost.js`) ; reste de ③ ; `V2_HOSTS[ReglerSeite].push(V2Zwilling)` de ③ retiré (doublon) |

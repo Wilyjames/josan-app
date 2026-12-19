@@ -92,7 +92,7 @@ export function ZeitAnsicht({ jetzt, kopie = true, startSicht = "jetzt" }) {
           </div>
         ) : null}
         <div data-v2z-fakten="">
-          <p className="v2e-ueber">{tt("Vier Daten je Fakt (Europe/Berlin)")}</p>
+          <p className="v2e-ueber">{tt("Vier Daten je Fakt (Berliner Zeit)")}</p>
           {m.fakten.length ? m.fakten.map((f) => (
             <div className="v2e-block" key={f.id} data-fakt={f.id}>
               <b>{tt(f.titel)}</b> <span className="v2e-leise">· {tt(f.wert)}</span>
