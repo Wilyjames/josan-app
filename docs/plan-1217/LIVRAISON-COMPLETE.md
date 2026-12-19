@@ -538,6 +538,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-echt-13-19-1219 | cca9e0d3b4 | LIVRER (bancs + rapport seuls ; §13.1 14.3 16.3 16.6 17.1 19.1 19.3 GETESTET-PRÊT ; BESOIN C1 §13.4 §19.2) |
 | reprise/c2-seul-i150e-1219 | 7bde9f88ac | DOCS-BANC (patchs C1 besoins/I150e : assistant bureau sous fix:assistent_ma_abwesend_1219 ; Plan.jsx « Std. » sous fix:ma_plan_std_1219) |
 | reprise/c2-seul-5-fiches-1219 | 83688946a1 | LIVRER (5 fiches c2 + 62 clés ; remplace c2-seul-fichen-auteur-sur268-1219 69dd20ad12) |
+| reprise/c2-seul-referenzen20-cause-1219 | 9cc2db3e06 | LIVRER (sur 9cceb27ef3 ; remplace la partie referenzen de 5007ac108d P-52) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
