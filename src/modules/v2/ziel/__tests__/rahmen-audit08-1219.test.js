@@ -95,6 +95,11 @@ describe("clé AUS : rien n'importe rahmen.js hors de ses bancs", () => {
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? (n === "node_modules" ? [] : alle(f)) : /\.(m?jsx?)$/.test(n) ? [f] : []; });
     const importeure = alle(SRC).filter((f) => !f.includes("__tests__") && !f.endsWith("/ziel/rahmen.js") && /ziel\/rahmen(\.js)?["']|\.\/rahmen(\.js)?["']/.test(readFileSync(f, "utf8")));
-    expect(importeure).toEqual([]);
+    // C2 InverseEcht réel (fusion 163, 7b4ab60d2a) : deux lecteurs NOMMÉS, qui ne prennent que le masque des montants
+    // (betraegeFuer, BETRAEGE_STANDARD : chefin et master seulement) ; aucun autre importeur, aucune autre fonction de rahmen.
+    const NAMENTLICH = { "modules/v2/ansicht/inverse/reelSchalter.js": ['import { BETRAEGE_STANDARD } from "../../ziel/rahmen.js";'],
+      "modules/v2/ansicht/inverse/reelWelt.js": ['import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js";'] };
+    expect(importeure.map((f) => f.slice(SRC.length + 1)).filter((f) => !(f in NAMENTLICH))).toEqual([]);
+    for (const [f, zeilen] of Object.entries(NAMENTLICH)) expect(readFileSync(join(SRC, f), "utf8").match(/^import [^\n]*rahmen(\.js)?["'];?$/gm), f).toEqual(zeilen);
   });
 });
