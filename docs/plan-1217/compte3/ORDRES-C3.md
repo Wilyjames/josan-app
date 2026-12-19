@@ -397,3 +397,7 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 - PROD = 457ea034de (index-BSTx5OwY) : K-CSS RELU-OK 19:21Z, lot_fini CONTROLE-OK, contient 3cda39bbc9 ; build factice 0/0 ; staging puis prod smoke 8/8 ; clé css:v2_feinschliff_1219 AN staging + prod, smoke 8/8. Hotfix suivants : base 457ea034de. Le TRAIN 5 doit fusionner 457ea034de (ou css-feinschliff-essai eacbdbe39a) avant TRAIN-PRÊT.
 - lot_fini COORD2 OK + train 5 : bancs-r1r2 85bc01586d, garde-pglite 44943b5efb, szenarien-echt f300afd36c.
 - DÉCISION n°46 PGlite (1 651 bancs) : les SORTIR de la suite par défaut par une liste d'exclusion explicite (fichier versionné, générée par la liste docs/c3/garde-pglite-1219-bancs.txt), classés NON PROUVÉ (PGlite) dans un compteur à part ; la garde les refuse quand même si quelqu'un les lance. Ainsi les vrais rouges restent visibles.
+
+## n°49 — COORD2 20:58Z — marque « neu · V2 » (question du Chef sur sa capture)
+- La marque « neu · V2 » + le cadre pointillé or (Teile.jsx NeuMarke, stil.js, principe MAQUETTE) servaient à repérer les ajouts V2 pendant la transition. En prod, pour les utilisateurs, c'est du bruit.
+- Lot K-OHNE-MARKE (Sonnet, mécanique) : clé AUS css:v2_ohne_marke_1219 + fiche ; AN = ni marque « neu · V2 » ni cadre pointillé (carte normale, même espacement) ; AUS = octet identique. Versions HOTFIX PROD (base 457ea034de) + essai/train. Bancs UTC+Berlin, rendu 390/1280, relecture K-REVUE-2. COORD2 l'allume après la grande mise à jour.
