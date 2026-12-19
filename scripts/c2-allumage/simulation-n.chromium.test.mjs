@@ -25,6 +25,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+// A61 (QUELLEN, 19.12) : les hôtes V2 chargent leurs écrans par kern/appFaul.js, porte que FaulerBildschirm.jsx remplit à son
+// chargement (comme dans l'app, où il est chargé par l'app) ; sans lui, Pilot et les écrans « faul » ne se montent pas.
+import { faul as _faulDerApp } from "src/components/FaulerBildschirm.jsx"; window.__faulDerApp = _faulDerApp;
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -88,7 +91,7 @@ window.__zeigen = async (szene, cles, anker) => {
 
 const SIMUL = O.cles.filter((c) => c.statut === "simulée");
 let b;
-const ERG = { kopf: O.kopf, breiten: BREITEN, uhr: UHR, build: process.env.SIMULATION_BUILD || "", pageerror: 0, anfragen: 0, instabil: [], vorher: [], cles: [] };
+const ERG = { kopf: O.kopf, tz: process.env.TZ || "", breiten: BREITEN, uhr: UHR, build: process.env.SIMULATION_BUILD || "", pageerror: 0, anfragen: 0, instabil: [], vorher: [], cles: [] };
 
 beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
 afterAll(async () => {

@@ -146,6 +146,8 @@ export const SZENEN_JE_CLE = {
   "concept:v2_ecran_zeit_1219": ["wochenplan"],
   "concept:v2_ecran_choix_1219": ["vergleich"],
   "concept:v2_inverse_1219": ["vergleich"],
+  "concept:v2_inverse_reel_1219": ["vergleich"],
+  "concept:v2_abwaegung_rang_1219": ["vergleich"],
   "concept:v2_ressourcen_1219": ["krise"],
   "concept:v2_pilot_1219": ["pilot"],
   "concept:v2_ecran_nutzen_1219": ["pilot"],
@@ -157,6 +159,36 @@ export const SZENEN_JE_CLE = {
   "concept:v2_pilot_p3_1219": ["pilot"],
   "concept:v2_zugang_1219": ["lage", "lageVoll", "dossier", "vergleich"],
 };
+// effet vu hors de l'écran que la fiche nomme (simulation I113 sur 436faa2846) : la scène est rejouée pour la clé aussi
+export const WIRKUNG_AUSSERHALB = {
+  "concept:v2_audit_04_05_1219": ["lageVoll"],
+  "concept:v2_liste_karte_1219": ["lage"],
+  "concept:v2_maxalter_1219": ["pilot"],
+};
+// écrans de l'app du Mitarbeiter (les autres scènes sont des écrans du bureau, montés de force pour le profil MA)
+export const MA_SZENEN = ["terrainMa"];
+// scènes dont l'hôte filtre le profil (fiches pilot_1219, ecran_nutzen_1219 : « nur Geschäftsführung und Administrator ») :
+// ailleurs l'écran ne doit PAS être monté
+export const SZENEN_NUR = { pilot: ["chefin", "master"] };
+export const MA_NAME = "MA-T";
+const BETRAG = /\d[\d.,]*\s?(?:€|EUR(?![A-Za-z]))|(?:€|EUR)\s?\d[\d.,]*/g;
+/** Montants en euros d'un texte (fiches inverse / abwaegung : seuls chefin et master les voient). */
+export function betragFinden(text) { return [...new Set((String(text || "").match(BETRAG) || []).map((s) => s.trim()))]; }
+/** Mitarbeiter : aucun montant, aucun motif d'absence (seulement « abwesend »), aucune ville, et sur ses écrans (`eigen`)
+ *  aucun autre nom que le sien (« MA-x », « Mitarbeiter x », un nom « Vorname N. »). Rend [[libellé, extrait]]. */
+export function maVerboten(text, { eigen = false, name = MA_NAME } = {}) {
+  const t = String(text || ""), out = [];
+  const b = betragFinden(t); if (b.length) out.push(["montant", b[0]]);
+  const g = /\b(Abwesenheitsgrund|Attest|Arzttermin|Arztbesuch|Sonderurlaub|Kind krank|beurlaubt|Unfall)\b/i.exec(t); if (g) out.push(["motif d'absence", g[0]]);
+  if (eigen) {
+    const andere = [...t.matchAll(/\bMA-[A-Z0-9]+\b|\bMitarbeiter(?:in)? [A-Z0-9]\b|\b[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ]\.(?=\s|$|,)/g)].map((m) => m[0]).filter((x) => x !== name);
+    if (andere.length) out.push(["autre personne", andere[0]]);
+  }
+  return out;
+}
+/** Clé de comparaison d'un écart de l'audit maquette : sans les nombres (une largeur ou un rapport qui bouge reste le même écart). */
+export const auditSchluessel = (s) => String(s).replace(/\d+(?:[.,]\d+)?/g, "#");
+
 // scène → [ancre de l'écran (attachée = monté)]
 export const SZENEN = {
   lage: '[data-anker="v2.lage.kopf"], [data-anker="v2.lage.voll"]',
@@ -214,13 +246,123 @@ export function ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed, ko
 }
 
 // ---------- --md : résultat du banc → ALLUMAGE-SIMULATION-N.md ----------
-export function mdSchreiben(o, r) {
+/** I133 : pour chaque observation d'I113 (effet hors écran nommé, écran nommé sans effet), ce que la fiche doit dire. */
+export const FICHEN_URTEIL = [
+  { nr: 4, cle: "concept:v2_audit_12_1219", beob: "mz sans effet", fiche: "c2 — juste (« prêtes à être montées par `anschluss/signale.js`, compte 1 »)", urteil: "pas de correction de fiche ; **BESOIN C1** `docs/plan-1217/compte2/besoins/allumage-ecrans/01-audit12-signale.patch` (monter `signaleNachAudit12` dans `anschluss/signale.js`, zone interdite) ; d'ici là la clé est sans effet visible" },
+  { nr: 15, cle: "concept:v2_zeit_audit13_1219", beob: "wochenplan sans effet", fiche: "c2 — incomplète (« prêtes à être montées par un hôte V2 »)", urteil: "**corrigée** : visible sur Wochenplan › Zeitleiste (`V2ZeitBand.jsx`) seulement avec n° 30 `concept:v2_ecran_zeit_1219` ; aussi lue par `zeit/schlussFolge.js`, `quellen/widerspruchLage.js`" },
+  { nr: 16, cle: "concept:v2_zeit_genau_1219", beob: "wochenplan sans effet", fiche: "c2 — incomplète", urteil: "**corrigée** : même hôte, effet avec n° 30 (qui la suppose)" },
+  { nr: 17, cle: "concept:v2_ziel_rahmen_1219", beob: "vergleich sans effet", fiche: "c2 — **fausse** (Rückweg : « aucun écran n'importe rahmen.js »)", urteil: "**corrigée** : la clé n'est lue nulle part ; `rahmen.js` agit sous n° 33 `concept:v2_inverse_reel_1219` (Vergleich › Ziel suchen réel). Le banc `rahmen-audit08-1219` est **rouge** sur 940486de62 → correctif seul `reprise/c2-rahmen-importeur-1219` (de3b7d3f55)" },
+  { nr: 24, cle: "concept:v2_audit_04_05_1219", beob: "effet sur lageVoll (non nommé)", fiche: "c2 — juste (« Lage » = tête + Lage complète, même écran)", urteil: "pas de correction ; la table de la simulation nomme maintenant lageVoll" },
+  { nr: 26, cle: "concept:v2_liste_karte_1219", beob: "effet sur lage (non nommé)", fiche: "c2 — juste (la Lage complète est montée sous la tête de la Lage)", urteil: "pas de correction ; même écran « Lage »" },
+  { nr: 29, cle: "concept:v2_wahrheit06_1219", beob: "lage sans effet", fiche: "c2 — juste (Tafel, avec n° 28 et n° 7)", urteil: "pas de correction : la copie inventée n'a pas de chiffre que l'audit 06 change ; effet attendu sur données réelles" },
+  { nr: 41, cle: "concept:v2_ma_optionen_1219", beob: "terrainMa sans effet", fiche: "c2 — juste (« Heute, unter der Karte »)", urteil: "défaut de la **scène** d'I113 (V2TerrainMa monté sans le relais `v2TerrainHeld`) ; corrigé dans le banc profils : effet visible, profil MA" },
+  { nr: 45, cle: "concept:v2_maxalter_1219", beob: "lage/lageVoll sans effet, effet sur pilot", fiche: "c2 — incomplète (« Quellen-Streifen » sans écran)", urteil: "**corrigée** : nomme les écrans du `QuellenBand.jsx` (Lage complète, **Pilot**, Tafel, Ziel suchen réel, Terrain Leitung) ; sur la Lage, effet seulement avec données réelles" },
+  { nr: 47, cle: "concept:v2_population_1219", beob: "pilot sans effet", fiche: "c2 — incomplète (lecteur annoncé, jamais monté)", urteil: "**corrigée** (constat) : `pilot/populationTor.js` n'a aucun importeur dans src → la valeur « population » n'agit nulle part ; verdict CORRIGER (`reprise/c2-population-1219`)" },
+];
+
+/** Plusieurs résultats du banc simulation-n (un par fuseau, `tz`) → un seul : une clé est rouge si un fuseau l'est. */
+export function zusammenfuehren(liste) {
+  if (liste.length === 1 && liste[0].zonen) return liste[0];
+  const r = JSON.parse(JSON.stringify(liste[0]));
+  r.zonen = liste.map((x) => ({ tz: x.tz || "?", ok: x.cles.filter((c) => c.ergebnis === "OK").length, rouge: x.cles.filter((c) => c.ergebnis === "rouge").length, pageerror: x.pageerror, anfragen: x.anfragen }));
+  r.pageerror = liste.reduce((a, x) => a + x.pageerror, 0); r.anfragen = liste.reduce((a, x) => a + x.anfragen, 0);
+  r.instabil = [...new Set(liste.flatMap((x) => x.instabil.map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
+  r.cles = r.cles.map((c, n) => {
+    const alle = liste.map((x) => x.cles[n]);
+    const je = { 390: [...new Set(alle.flatMap((a) => a.je?.[390] || []))], 1280: [...new Set(alle.flatMap((a) => a.je?.[1280] || []))] };
+    const rot = alle.some((a) => a.ergebnis === "rouge");
+    return { ...c, je, ergebnis: c.ergebnis === "non simulée" ? c.ergebnis : (rot ? "rouge" : "OK") };
+  });
+  return r;
+}
+
+/** Les résultats du banc profils (un par fuseau) → par clé : rouges, écarts maquette imputés, scènes à effet et profils. */
+export function profilZusammen(liste) {
+  const je = {};
+  for (const p of liste) for (const [k, v] of Object.entries(p.cles || {})) {
+    const z = (je[k] ||= { rot: new Set(), css: new Set(), wirkung: {} });
+    for (const x of v.rot) z.rot.add(`${x} (${p.tz})`);
+    for (const x of v.css) z.css.add(`${x} (${p.tz})`);
+    for (const [s, cfg] of Object.entries(v.wirkung || {})) { const w = (z.wirkung[s] ||= new Set()); for (const c of cfg) w.add(c.split("@")[0]); }
+  }
+  return je;
+}
+
+/** Section « Profils, tailles, thèmes » du MD (banc simulation-profile). */
+function profilAbschnitt(p, o, r, prof, P) {
+  const ohneCfg = (x) => x.replace(/^\S+@\d+\/\S+ /, "");
+  p();
+  p("## Profils, tailles, thèmes (banc `simulation-profile.chromium.test.mjs`, I133)");
+  p();
+  p("Pour chaque profil × largeur × thème, chaque scène est rendue sur la carte de base, puis chaque clé qui la touche (écran nommé par la fiche,");
+  p("ou effet vu hors de lui) est allumée dans l'ordre, cumulativement : rendu avant / an / éteinte. Contrôles : `pageerror` 0, réseau 0, Rückweg");
+  p("à l'octet, audit maquette (`pruefen` : défilement en largeur, contraste ≥ 4,5:1 (3:1 grand texte), px en ligne hors 1px, `<select>`,");
+  p("« h », date AAAA-MM-JJ, boutons nommés, cibles ≥ 2,25rem au téléphone) — un écart n'est imputé à la clé que s'il n'existait pas avant elle sur la");
+  p("même scène ; textes interdits (montant de paie, motif d'absence, ville, « h ») ; hors GF/Administrator : aucun montant en € nouveau ;");
+  p(`Mitarbeiter : sur son écran (${MA_SZENEN.join(", ")}) aucun montant, aucun motif d'absence, aucune ville, aucun autre nom que le sien (« ${MA_NAME} ») ;`);
+  p(`Pilot : monté seulement pour ${SZENEN_NUR.pilot.join(" et ")} (fiches pilot_1219 et ecran_nutzen_1219), jamais pour un autre profil.`);
+  p();
+  p("| Fuseau | Configurations | Rendus | pageerror | Réseau | Clés rouges | Clés avec écart CSS | Dérives moteur |");
+  p("|---|---|---|---|---|---|---|---|");
+  for (const x of prof) {
+    const rot = Object.values(x.cles).filter((v) => v.rot.length).length, css = Object.values(x.cles).filter((v) => v.css.length).length;
+    p(`| ${x.tz} | ${x.konfigurationen} | ${x.renders} | ${x.pageerror} | ${x.anfragen} | ${rot} | ${css} | ${x.drift.length} |`);
+  }
+  p();
+  const zeilen = Object.entries(P).filter(([, v]) => v.rot.size || v.css.size);
+  if (zeilen.length) {
+    p("### Rouges et écarts imputés à une clé");
+    p();
+    for (const [k, v] of zeilen) {
+      const c = r.cles.find((x) => x.cle === k);
+      p(`- n° ${c ? c.nr : "?"} \`${k}\` : ${v.rot.size} rouge(s), ${v.css.size} écart(s) CSS.`);
+      for (const x of [...v.rot].slice(0, 6)) p(`  - rouge : ${x}`);
+      if (v.rot.size > 6) p(`  - … ${v.rot.size - 6} de plus`);
+      for (const x of [...v.css].slice(0, 6)) p(`  - CSS : ${x}`);
+      if (v.css.size > 6) p(`  - … ${v.css.size - 6} de plus`);
+    }
+  } else p("**Aucun rouge, aucun écart CSS imputé à une clé, sur tous les profils, tailles, thèmes et fuseaux.**");
+  p();
+  const drift = new Map();
+  for (const x of prof) for (const d of x.drift) { const k = ohneCfg(d); const e = drift.get(k) || new Set(); e.add(d.split(" ")[0]); drift.set(k, e); }
+  p(`### Dérives entre deux clés à écran (clés moteur) : ${drift.size ? "" : "aucune"}`);
+  if (drift.size) { p(); for (const [k, v] of drift) p(`- ${k} — ${v.size} configuration(s) (${[...v].slice(0, 4).join(", ")}${v.size > 4 ? ", …" : ""})`); }
+  p();
+  const vorher = new Map();
+  for (const x of prof) for (const [k, cfgs] of Object.entries(x.vorher)) { const e = vorher.get(k) || new Set(); for (const c of cfgs) e.add(c.split("@")[0]); vorher.set(k, e); }
+  p("### Déjà là AVANT la liste c2 (carte de base ; non imputé, à traiter par le propriétaire de l'écran)");
+  p();
+  if (!vorher.size) p("Aucun.");
+  for (const [k, v] of [...vorher].sort()) { const [sz, art, ...rest] = k.split(":"); p(`- ${sz} · ${art === "css" ? "CSS" : art === "text" ? "texte" : art} : ${rest.join(":")} — profils : ${[...v].join(", ")}`); }
+  p();
+  const ma = prof.flatMap((x) => Object.entries(x.maMontiert || {}).map(([k, m]) => [k.split("@")[0], m]));
+  const montiert = [...new Set(ma.filter(([, m]) => m).map(([s]) => s))], nicht = [...new Set(ma.filter(([, m]) => !m).map(([s]) => s))].filter((s) => !montiert.includes(s));
+  p(`Profil \`mitarbeiter\` : écrans montés (scène forcée) : ${montiert.join(", ") || "aucun"} ; non montés : ${nicht.join(", ") || "aucun"} (Pilot : jamais pour un MA, voulu).`);
+  p("Les écrans du bureau montés de force pour le MA ne sont pas dans son app (menu par droits) : on y vérifie seulement qu'aucun montant, motif ou ville n'apparaît **à l'allumage** d'une clé.");
+}
+
+/** Verdict ZÉRO OUBLI (LIVRAISON-COMPLETE §B) d'une clé c2 : ALLUMER, CORRIGER (motif), EN ATTENTE (raison). */
+export function verdikt(c, p) {
+  if (c.ergebnis === "non simulée") return /RACCORD/.test(c.warum || "") ? "EN ATTENTE (correctif C1 RACCORD)" : "EN ATTENTE (train I129)";
+  if (c.ergebnis === "rouge") return "CORRIGER (rouge de la simulation)";
+  if (p && p.rot.size) return "CORRIGER (profils : " + [...p.rot][0].replace(/\s*\(.*$/, "") + ")";
+  if (p && p.css.size) return "CORRIGER (CSS : " + [...p.css][0].replace(/\s*\(.*$/, "") + ")";
+  if (KORRIGIEREN[c.cle]) return `CORRIGER (${KORRIGIEREN[c.cle]})`;
+  return "ALLUMER";
+}
+/** Clés simulées vertes mais qu'il faut corriger avant d'allumer (lecture absente ; voir « Observations »). */
+export const KORRIGIEREN = {
+  "concept:v2_population_1219": "reprise/c2-population-1219 : `pilot/populationTor.js` lu par aucun hôte, la valeur « population » n'agit pas",
+};
+
+export function mdSchreiben(o, r, prof = []) {
+  const P = profilZusammen(prof);
   const L = [];
   const p = (s = "") => L.push(s);
-  p("# Simulation de l'ordre d'allumage du compte 2 sur la pose n (C2-ALLUMAGE-SIMULATION, lot I113, 19.12.2026)");
+  p("# Simulation de l'ordre d'allumage du compte 2 sur la pose n (C2-ALLUMAGE-SIMULATION I113, rejeu par profil I133, 19.12.2026)");
   p();
-  p("**Généré** par `node scripts/c2-allumage/simulation.mjs --md <résultat>` à partir du banc");
-  p("`scripts/c2-allumage/simulation-n.chromium.test.mjs`. Ne pas éditer à la main. **Rien n'est allumé** : aucune base, aucun hôte réel ;");
+  p("**Généré** par `node scripts/c2-allumage/simulation.mjs --md <résultats> --profil <résultats>` à partir des bancs");
+  p("`scripts/c2-allumage/simulation-n.chromium.test.mjs` et `simulation-profile.chromium.test.mjs`. Ne pas éditer à la main. **Rien n'est allumé** : aucune base, aucun hôte réel ;");
   p("`read_from` est simulé dans la page par le chemin des bancs (`_readFromFuerBank` + `schalterLeserSetzen`), toute requête");
   p("`http(s)` est coupée et comptée.");
   p();
@@ -229,7 +371,11 @@ export function mdSchreiben(o, r) {
   p(`- Carte de base (allumée **avant** la liste c2) : ${o.basis.length} clés (listes d'avant non EN ATTENTE, prod « an », COORD) ; retirées de la base : ${o.basisAusgelassen.length} (paie/projets, pont, « Ne PAS allumer », \`concept:v2_dossier_1218\`, « Pas à poser »).`);
   p(`- Toujours AUS : ${o.nieAn.map((k) => `\`${k}\``).join(", ")}.`);
   p(`- Largeurs : ${r.breiten.join(" et ")} CSS-px. Horloge figée (\`page.clock.setFixedTime\`) : ${r.uhr}.`);
-  p(`- Scènes : ${Object.keys(SZENEN).length} écrans réels (scène du banc C2-ZUGANG, données INVENTÉES).`);
+  p(`- Scènes : ${Object.keys(SZENEN).length} écrans réels (scène du banc C2-ZUGANG, données INVENTÉES) ; \`FaulerBildschirm.jsx\` chargé comme dans l'app (porte A61 \`kern/appTor.js\` : sans lui, Pilot ne se monte pas).`);
+  if (prof.length) {
+    const q = prof[0];
+    p(`- Profils (banc profils) : ${q.profile.map((d) => `\`${d}\``).join(", ")} × largeurs ${q.breiten.join(", ")} × ${q.themen.map((t) => (t === "hell" ? "clair" : "sombre")).join(" et ")} ; fuseaux ${prof.map((x) => x.tz).join(" et ")} ; ${prof.reduce((a, x) => a + x.konfigurationen, 0)} configurations, ${prof.reduce((a, x) => a + x.renders, 0)} rendus.`);
+  }
   p();
   p("Pour chaque clé simulée, dans l'ordre et cumulativement (les clés d'avant restent « an ») : sur chaque scène et chaque largeur,");
   p("rendu **avant**, rendu clé **an** (remontage complet = « recharger »), puis rendu clé **éteinte** : `pageerror` = 0, requêtes = 0,");
@@ -246,13 +392,15 @@ export function mdSchreiben(o, r) {
   p();
   p("« Effet visible » : scènes dont le DOM change quand la clé passe à « an » (1280 ; « aucun » = l'app reste identique à l'octet).");
   p();
-  p("| Bloc | # | Clé | Écran(s) | 390 | 1280 | Effet visible | Résultat |");
-  p("|---|---|---|---|---|---|---|---|");
+  p("| Bloc | # | Clé | Écran(s) | 390 | 1280 | Effet visible | Résultat | Profils × tailles × thèmes | Verdict |");
+  p("|---|---|---|---|---|---|---|---|---|---|");
   for (const c of r.cles) {
     const ecr = c.szenen.length ? c.szenen.join(", ") : (c.ergebnis === "non simulée" ? "—" : "moteur : toutes (" + Object.keys(SZENEN).length + ")");
     const zelle = (b) => c.ergebnis === "non simulée" ? "—" : (c.je[b]?.length ? "rouge : " + c.je[b].join(" ; ") : "OK");
     const eff = c.ergebnis === "non simulée" ? "—" : (c.wirkung && c.wirkung[1280].length ? c.wirkung[1280].join(", ") : "aucun");
-    p(`| ${c.bloc ?? "—"} | ${c.nr} | \`${c.cle}\` | ${ecr} | ${zelle(390)} | ${zelle(1280)} | ${eff} | ${c.ergebnis === "non simulée" ? `non simulée : ${c.warum}` : c.ergebnis + (c.warum ? ` (${c.warum})` : "")} |`);
+    const pp = P[c.cle];
+    const pz = c.ergebnis === "non simulée" ? "—" : !prof.length ? "non joué" : !pp ? "—" : (pp.rot.size || pp.css.size ? `${pp.rot.size} rouge(s), ${pp.css.size} écart(s) CSS` : "OK") + (Object.keys(pp.wirkung).length ? ` ; effet : ${Object.entries(pp.wirkung).map(([sz, d]) => `${sz} (${[...d].join(", ")})`).join(" ; ")}` : "");
+    p(`| ${c.bloc ?? "—"} | ${c.nr} | \`${c.cle}\` | ${ecr} | ${zelle(390)} | ${zelle(1280)} | ${eff} | ${c.ergebnis === "non simulée" ? `non simulée : ${c.warum}` : c.ergebnis + (c.warum ? ` (${c.warum})` : "")} | ${pz} | **${verdikt(c, pp)}** |`);
   }
   p();
   p("## Observations (pas des rouges)");
@@ -262,7 +410,14 @@ export function mdSchreiben(o, r) {
   const anders = sim.filter((c) => c.wirkung[1280].some((s) => !c.szenen.includes(s)) && c.szenen.length);
   p(`- Écran nommé par la fiche, mais DOM inchangé à l'allumage (effet attendu ailleurs, profil, données réelles ou relais du compte 1) : ${ohne.map((c) => `n° ${c.nr} \`${c.cle}\` (${c.szenen.join(", ")})`).join(" ; ") || "aucune"}.`);
   p(`- Effet visible sur un écran que la fiche ne nomme pas : ${anders.map((c) => `n° ${c.nr} \`${c.cle}\` → ${c.wirkung[1280].filter((s) => !c.szenen.includes(s)).join(", ")}`).join(" ; ") || "aucune"}.`);
-  p("- Les scènes sont jouées avec le profil `chefin` (comme le banc C2-ZUGANG) ; l'écran du Mitarbeiter (n° 41) n'est donc pas vu avec un compte MA.");
+  if (!prof.length) p("- Les scènes sont jouées avec le profil `chefin` (comme le banc C2-ZUGANG) ; l'écran du Mitarbeiter (n° 41) n'est donc pas vu avec un compte MA.");
+  p();
+  p("### Ce que chaque fiche doit dire (I133)");
+  p();
+  p("| # | Clé | Observation | Fiche | Décision |");
+  p("|---|---|---|---|---|");
+  for (const f of FICHEN_URTEIL) p(`| ${f.nr} | \`${f.cle}\` | ${f.beob} | ${f.fiche} | ${f.urteil} |`);
+  if (prof.length) profilAbschnitt(p, o, r, prof, P);
   p("- `init_logic$17` (cycle d'imports) : non rencontré ; le patch garde-cycles/01 n'a pas été appliqué.");
   p();
   p("## Pas à poser, Lohn/Projekte : restées AUS");
@@ -298,12 +453,16 @@ function main(argv) {
   const i = argv.indexOf("--md");
   if (i >= 0 && argv[i + 1]) {
     const o = JSON.parse(fs.readFileSync(ORDRE_JSON, "utf8"));
-    const r = JSON.parse(fs.readFileSync(argv[i + 1], "utf8"));
-    fs.writeFileSync(MD, mdSchreiben(o, r));
+    const nach = (flag) => { const j = argv.indexOf(flag); if (j < 0) return []; const out = []; for (let k = j + 1; k < argv.length && !argv[k].startsWith("--"); k++) out.push(argv[k]); return out; };
+    const lies = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+    const r = zusammenfuehren(nach("--md").map(lies));
+    const b = argv.indexOf("--build"); if (b >= 0 && argv[b + 1]) r.build = argv[b + 1];
+    const prof = nach("--profil").map(lies);
+    fs.writeFileSync(MD, mdSchreiben(o, r, prof));
     console.log(`${MD} écrit`);
     return 0;
   }
-  console.error("usage : simulation.mjs --ordre | --md <résultat.json>");
+  console.error("usage : simulation.mjs --ordre | --md <résultat.json>… [--profil <profil.json>…] [--build <texte>]");
   return 2;
 }
 

@@ -38,3 +38,11 @@ Aucune migration : la population ne règle que l'AFFICHAGE d'un écran V2 qui li
 | Signal | aucun nouveau : l'arrêt reste `v2_pilot_anhalten` (plan.js) | — |
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — aucune clé de paie ni de projet n'est pilotable par population. Paie : rien lu, rien écrit.
+
+## Sichtbar (Simulation C2-ALLUMAGE-REJEU, I133, 19.12.2026)
+
+- **Bildschirm** : keiner direkt — die Clé ändert, **welche Konten** ein V2-Bildschirm sieht, dessen Clé auf `"population"` steht.
+- **Stand 19.12 (Tête pose n 940486de62)** : `src/modules/v2/pilot/populationTor.js` wird von **keinem** Host gelesen ; die Hosts lesen
+  `pilot/profilTor.js` (`v2SichtbarFuer`, über `ansicht/schalter.js`). Ein Wert `"population"` wirkt also noch nirgends, mit oder ohne diese Clé
+  (Simulation : Pilot unverändert, an = AUS = Oktett). Vor dem Allumage : `v2SichtbarFuerKontext` an der Stelle von `v2SichtbarFuer` lesen
+  (eine Zeile in `ansicht/schalter.js`) — Verdict CORRIGER.

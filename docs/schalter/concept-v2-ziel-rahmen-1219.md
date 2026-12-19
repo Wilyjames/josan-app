@@ -3,8 +3,8 @@
 **Profil** : Geschäftsführung (drole `chefin`) und Administrator (`master`) sehen die Beträge; Disposition und alle anderen Büro-Profile sehen dieselben Varianten ohne Beträge. Kein Mitarbeiter-Profil.
 
 **Clé** : `read_from["concept:v2_ziel_rahmen_1219"]` = "an" (AUS par défaut), client seulement. **Empfehlung: an** (après la pose, par la COORDINATION 1).
-**Rückweg** : clé absente ou ≠ "an" → rien n'appelle `src/modules/v2/ziel/rahmen.js` ; aucun écran ne l'importe, l'app est identique à l'octet
-(banc `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js`, « aucun importeur dans src »). Aucune donnée, aucun stockage, aucune migration.
+**Rückweg** : clé absente ou ≠ "an" → l'app est identique à l'octet : la clé n'est lue par aucun fichier de src. `src/modules/v2/ziel/rahmen.js` est importé
+seulement par Ziel suchen auf dem echten Plan (`inverse/reelSchalter.js`, `inverse/reelWelt.js`, sous la clé inverse_reel du n° 33 de l’ordre) (banc `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js`). Aucune donnée, aucun stockage, aucune migration.
 
 **Ce que fait la clé** (lot C2-AUDIT-08, rapport `docs/plan-1217/audit/AUDIT-08.md`) — moteur seulement, à côté de `zielSuche` qui ne change pas :
 - **8.1 · Empfänger** : `betraegeFuer` — wer laut Auftrag die Beträge sehen darf, sieht sie; alle anderen bekommen eine Kopie ohne jeden Betrag (« Betrag verborgen »).
@@ -22,3 +22,11 @@
 
 **Signale** : aucun signal créé (calcul à la demande, pas d'événement).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — ce lot ne touche ni la paie ni les projets ; aucun montant de paie, aucun nom, aucune ville.
+
+## Sichtbar (Simulation C2-ALLUMAGE-REJEU, I133, 19.12.2026)
+
+- **Bildschirm** : Zwilling-Steuerung › Vergleich › „Ziel suchen auf dem echten Plan“ — **über `concept:v2_inverse_reel_1219`**, nicht über diese Clé.
+  Die Funktionen dieser Fiche (`betraegeFuer`, Reserve, Belastung) wirken dort, sobald `concept:v2_inverse_reel_1219` an ist; diese Clé allein ändert
+  nichts (Simulation: Vergleich unverändert, an = AUS = Oktett, alle 7 Profile).
+- **Beträge** : nur Geschäftsführung (`chefin`) und Administrator (`master`); die Simulation prüft, dass kein anderes Profil einen Betrag in € neu sieht.
+- Korrektur des Bancs (Importeure) : `reprise/c2-rahmen-importeur-1219` (de3b7d3f55).

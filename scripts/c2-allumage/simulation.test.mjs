@@ -2,7 +2,8 @@
 // carte de base, conditions COORD 2, textes interdits, et le fichier simulation-ordre.json livré.
 import fs from "node:fs";
 import { describe, it, expect } from "vitest";
-import { ordreLesen, ausschlussLesen, blocsLesen, basisKarte, verbotenFinden, ordreBauen, ORDRE_JSON, PAIE_NOM, JAMAIS, SZENEN, SZENEN_JE_CLE } from "./simulation.mjs";
+import { ordreLesen, ausschlussLesen, blocsLesen, basisKarte, verbotenFinden, ordreBauen, ORDRE_JSON, PAIE_NOM, JAMAIS, SZENEN, SZENEN_JE_CLE,
+  maVerboten, betragFinden, auditSchluessel, zusammenfuehren, profilZusammen, verdikt, mdSchreiben, FICHEN_URTEIL, WIRKUNG_AUSSERHALB, SZENEN_NUR } from "./simulation.mjs";
 
 const DOC = [
   "| # | Clé | Prérequis | Dans n |", "|---|---|---|---|",
@@ -64,4 +65,44 @@ describe("C2-ALLUMAGE-SIMULATION · simulation.mjs (pur)", () => {
     for (const k of [...JAMAIS, "concept:v2_dossier_1218", "concept:v2_alarm_vorrang_1219", "concept:v2_auftrag_ein_fakt_1219", "concept:v2_events_factures_1219"]) expect(karte, k).not.toContain(k);
     for (const c of o.cles) for (const s of SZENEN_JE_CLE[c.cle] || []) expect(SZENEN, s).toHaveProperty(s);
   });
+
+  it("⑥ I133 : Mitarbeiter (lui seul, sans montant ni motif), montants hors GF, clé d'écart CSS sans nombres", () => {
+    expect(maVerboten("Was sich für dich geändert hat · MA-T · Baustelle A", { eigen: true })).toEqual([]);
+    expect(maVerboten("MA-T und MA-K · Baustelle A", { eigen: true }).map((x) => x[0])).toEqual(["autre personne"]);
+    expect(maVerboten("Anna B. arbeitet", { eigen: true }).map((x) => x[0])).toEqual(["autre personne"]);
+    expect(maVerboten("Anna B. arbeitet", { eigen: false })).toEqual([]);
+    expect(maVerboten("Attest fehlt · 12 €").map((x) => x[0])).toEqual(["montant", "motif d'absence"]);
+    expect(maVerboten("Tippe ein Verdikt an: Grund, Quellen · abwesend")).toEqual([]);
+    expect(betragFinden("Variante A 1.200 € · B EUR 300 · EUROPA")).toEqual(["1.200 €", "EUR 300"]);
+    expect(betragFinden("16 Std. · Betrag verborgen")).toEqual([]);
+    expect(auditSchluessel("contraste 3.10:1 : span « A »")).toBe(auditSchluessel("contraste 2.95:1 : span « A »"));
+  });
+
+  it("⑦ I133 : deux fuseaux fusionnés (rouge si l'un l'est), verdicts ALLUMER / CORRIGER / EN ATTENTE, MD avec profils", () => {
+    const c = (ergebnis, warum = "") => ({ nr: "1", cle: "concept:v2_a_1219", bloc: 1, szenen: ["lage"], statut: ergebnis === "non simulée" ? "absente" : "simulée", warum, ergebnis, je: { 390: [], 1280: [] }, wirkung: { 390: [], 1280: ["lage"] } });
+    const r = zusammenfuehren([{ tz: "UTC", pageerror: 0, anfragen: 0, instabil: [], vorher: [], breiten: [390, 1280], uhr: "u", cles: [c("OK")] },
+      { tz: "Europe/Berlin", pageerror: 0, anfragen: 0, instabil: [], vorher: [], breiten: [390, 1280], uhr: "u", cles: [{ ...c("rouge"), je: { 390: ["x"], 1280: [] } }] }]);
+    expect([r.cles[0].ergebnis, r.zonen.map((z) => z.rouge)]).toEqual(["rouge", [0, 1]]);
+    expect(verdikt(c("non simulée", "fiche ou lecteur absents de la tête"))).toBe("EN ATTENTE (train I129)");
+    expect(verdikt(c("non simulée", "correctif C1 RACCORD pas posé"))).toBe("EN ATTENTE (correctif C1 RACCORD)");
+    expect(verdikt(c("OK"), { rot: new Set(), css: new Set() })).toBe("ALLUMER");
+    expect(verdikt(c("OK"), { rot: new Set(), css: new Set(["chefin@390/hell lage : contraste 3.1:1 (UTC)"]) })).toMatch(/^CORRIGER \(CSS : chefin@390\/hell lage : contraste/);
+    expect(verdikt({ ...c("OK"), cle: "concept:v2_population_1219" }, { rot: new Set(), css: new Set() })).toMatch(/^CORRIGER \(reprise\/c2-population-1219/);
+    const prof = [{ tz: "UTC", profile: ["chefin", "mitarbeiter"], breiten: [360], themen: ["hell", "dunkel"], konfigurationen: 4, renders: 99, pageerror: 0, anfragen: 0, drift: [], vorher: {}, maMontiert: { "terrainMa@360/hell": true },
+      cles: { "concept:v2_a_1219": { nr: "1", rot: [], css: [], wirkung: { lage: ["chefin@360/hell"] } } } }];
+    expect(profilZusammen(prof)["concept:v2_a_1219"].wirkung.lage).toEqual(new Set(["chefin"]));
+    const o = { kopf: "k", quellen: { ordre: "x" }, basis: [], basisAusgelassen: [], nieAn: [], ausschluss: [] };
+    const md = mdSchreiben(o, { ...zusammenfuehren([{ tz: "UTC", pageerror: 0, anfragen: 0, instabil: [], vorher: [], breiten: [390, 1280], uhr: "u", cles: [c("OK")] }]), build: "b" }, prof);
+    expect(md).toMatch(/\| \*\*ALLUMER\*\* \|/);
+    expect(md).toMatch(/## Profils, tailles, thèmes/);
+    expect(md).toMatch(/effet : lage \(chefin\)/);
+  });
+
+  it("⑧ I133 : tables des écrans — chaque scène existe ; observations I113 toutes tranchées ; Pilot réservé à GF/Administrator", () => {
+    for (const [k, l] of Object.entries(WIRKUNG_AUSSERHALB)) for (const s of l) expect(SZENEN, `${k} → ${s}`).toHaveProperty(s);
+    expect(SZENEN_JE_CLE["concept:v2_inverse_reel_1219"]).toEqual(["vergleich"]);
+    expect(SZENEN_NUR.pilot).toEqual(["chefin", "master"]);
+    expect(FICHEN_URTEIL.map((f) => f.nr)).toEqual([4, 15, 16, 17, 24, 26, 29, 41, 45, 47]);
+  });
 });
+
