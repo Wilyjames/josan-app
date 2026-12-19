@@ -94,6 +94,7 @@ change au serveur. L'effet se constate à l'écran.
 | 15.15 | `fix:v2_signal_domaenen_1219` | client | signaux V2 ; n° 100 fusionné |
 | 15.16 | `fix:v2_fermeture_1219` | client | Lage complète, Vergleich ; lot 4c66524113 **pas encore fusionné** |
 | 15.17 | `fix:v2_dossier_garde_1219` | client | `concept:v2_dossier_1218` ; n° 105 fusionné |
+| 15.18 | `concept:v2_audit_12_1219` | client | signaux V2 ; après la fusion de n° 114 (9430a45e28, fusionné) |
 | 14.16 | `perf:lauf_worker_1218` | client | **en tout dernier** (après 13.5–13.10), après les logs edge ; fiche sans Empfehlung, décision COORD 01:07 |
 | 14.17 | `fix:v2_sprache_1219` | client | 0a0caa03ae dans la pose (n° 74) ; à allumer **avant** 14.16 (qui reste la dernière) |
 
@@ -1600,11 +1601,11 @@ projets (plafond Stufe 2), elle n'en automatise aucun.
 
 Déjà dans ce document, complétées sans nouvelle section : `concept:v2_population_1219` (§ 9) et `concept:v2_vergleich_1219` (14.7),
 étendues par n° 76 (84f6d80e52 : profil inconnu → invalide, droit pilote par role_permissions) ; `v2audit:k1_zweiter_1218` (14.13),
-qui a maintenant son écran (n° 88). `concept:v2_audit_12_1219` passe en « attend » (§ E). Les clés de P (A13, A18, A22), livrées
+qui a maintenant son écran (n° 88). `concept:v2_audit_12_1219` est 15.18 (après n° 114). Les clés de P (A13, A18, A22), livrées
 en n° 100 (82b9389adb), sont 15.13 à 15.15 ; 15.16 ferme les orphelines A46/A48/A49/A50 ;
 15.17 est la garde du bureau de DOSSIER (n° 105).
 
-**Ordre** : 15.1 à 15.10 et 15.13 à 15.17 (client ; 15.16 après sa fusion), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
+**Ordre** : 15.1 à 15.10 et 15.13 à 15.18 (client ; 15.16 après sa fusion), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
 reste la toute dernière**.
 
 ### 15.1 `concept:v2_entscheidung_anlegen_1219` (client seulement)
@@ -2074,6 +2075,32 @@ Banc : `src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-garde-a44.tes
 update public.app_config set value = value - 'fix:v2_dossier_garde_1219' where key = 'read_from';
 ```
 
+### 15.18 `concept:v2_audit_12_1219` (client seulement)
+
+**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` (les signaux V2) ; « an » **après la fusion de n° 114** (9430a45e28) — **dans** la tête `88ae62f970` (COORD 02:10).
+
+**Ce qui change** : le porteur d'un signal V2 est le profil du même type de signal (p. ex. Einsatzleitung pour « Schicht ohne Besetzung ») ; la Geschäftsführung reçoit l'escalade à l'échéance. Avec n° 114 : un Arbeitsunfall ou un fait de santé prévient **toujours** la Geschäftsführung tout de suite (après la voie métier). Aucune écriture, aucun envoi neuf. **Ne jamais allumer `concept:v2_alarm_vorrang_1219`** (a463b2d3c3) : doublon (COORD 02:10).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_audit_12_1219', 'concept:v2_propagation_1216', 'concept:signale_v2_1216']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_audit_12_1219 absente ; après : « an »
+```
+
+**À constater** : sur « Schwere Meldung » (Arbeitsunfall), la Geschäftsführung est parmi les destinataires dès le premier instant ; sur « Schicht ohne Besetzung », la Einsatzleitung porte le signal. Signaux V2 éteints : rien.
+
+Banc : `src/modules/v2/propagation/__tests__/audit12-1219.test.js`, `audit12-gf-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit_12_1219' where key = 'read_from';
+```
+
 ## La dernière clé (après tout le reste, § 13 à § 15 compris)
 
 ### 14.16 `perf:lauf_worker_1218` (client seulement ; en TOUT DERNIER)
@@ -2116,7 +2143,7 @@ update public.app_config set value = value - 'perf:lauf_worker_1218' where key =
 | `concept:v2_ereignisse_r10_1218` (R10), `concept:v2_befund_l2_1218` (L2), `concept:v2_erinnerung_sofort_1218` (L3) | **attend** : la raison d'`allumage-pose-m.md` l. 24 tient toujours — aucune des trois fiches n'a d'« Empfehlung » à e1a1bffb40. S'y ajoutent : L3 retire le rappel même quand la réponse porte sur une version dépassée (AUDIT-FINAL-V2-12-20, ERREUR 12-33) ; R10 et L2 ne voient aucun verdict véhicule/matériel, le flux réel forçant `domaene: "personal"` (12-07, 12-09). Serveur : migrations `20261218500000`, `20261218525000`, `20261218520000`. |
 | `concept:v2_nutzen_1219` (nom de la liste T6) | **sans clé** : aucune clé de ce nom dans la pose n ; l'écran « Nutzen » est `concept:v2_ecran_nutzen_1219` (14.6). |
 | `concept:v2_audit_terrain_1218` | voir 13.11 : reste éteinte (COORD 00:51, question posée au compte 2). |
-| `concept:v2_audit_12_1219` | **attend** (COORD 01:42) : elle retire la Geschäftsführung de l'alerte Arbeitsunfall ; le compte 2 la corrige. Fiche (2dec4196a6) « Empfehlung: an », banc `audit12-1219`. |
+| `concept:v2_alarm_vorrang_1219` | **jamais** (COORD 02:10) : doublon de 15.18 `concept:v2_audit_12_1219` (a463b2d3c3) ; ni allumer ni fusionner. |
 
 Deux demandes n'ont pas donné de clé :
 - **DOSSIER G1–G6 (e7277e3c01)** : ce commit ajoute un banc de cohérence pour G1, G2, G4 et G5 (« aucun moteur recâblé ») et 3

@@ -43,12 +43,12 @@ test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 60 c
     "concept:v2_signal_zyklus_1219", "concept:v2_events_factures_1219", "concept:v2_signal_eintraege_1219",
     "v2audit:g7_vorpruefung_1218", "v2audit:k1_zweiter_1218", "fix:v2_dossier_zwei_tabs_1218",
     "zwilling:chat_ereignis_1219", "fix:v2_sprache_1219",
-    // § 15 : vagues 6 à 8 (COORD 01:42) ; audit_12 attend (§ E) ; clés de P (n° 100) et fermeture C en 15.13–15.16 ; perf:lauf_worker en tout dernier
+    // § 15 : vagues 6 à 8 (COORD 01:42) ; clés de P (n° 100), fermeture C, dossier_garde, audit_12 (après n° 114) en 15.13–15.18 ; perf:lauf_worker en tout dernier
     "concept:v2_entscheidung_anlegen_1219", "concept:v2_glossar_1219", "concept:v2_auftrag_ein_fakt_1219",
     "concept:v2_projekte_deckel_1219", "fix:planspiel_namen_recht_1219", "fix:schluss_veraltet_1219", "fix:quellen_widerspruch_1219",
     "planspiel:zeit_1218", "planspiel:innen_quellen_1218", "fix:planspiel_null_1218", "fix:vernetzung_rueckgaengig_1218",
     "fix:selbst_rueckgaengig_1218",
-    "fix:v2_eskalation_katalog_1219", "fix:v2_signal_was_text_1219", "fix:v2_signal_domaenen_1219", "fix:v2_fermeture_1219", "fix:v2_dossier_garde_1219",
+    "fix:v2_eskalation_katalog_1219", "fix:v2_signal_was_text_1219", "fix:v2_signal_domaenen_1219", "fix:v2_fermeture_1219", "fix:v2_dossier_garde_1219", "concept:v2_audit_12_1219",
     "perf:lauf_worker_1218"]);
   for (const x of ["fix:v2_geld_sicht_1218", "concept:v2_quellen_1218", "concept:v2_bedingungen_libell_1218", "concept:v2_lage_kopf_details_1218",
     "concept:v2_lage_gesten_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_dossier_1218", "v2audit:g6_wohnort_1218",
