@@ -17,6 +17,14 @@ import path from "node:path";
 
 export const KONTO2 = /-1219\.md$/;
 export const KONTO1 = /-121[3-8]\.md$/;
+// I107 ④ (19.12) : fiches « -1219 » écrites par le COMPTE 1 (commits REPRISE, lots A2…A52, P, VITESSE 4) — contrôlées avec les
+// mêmes règles mais seulement LISTÉES, comme KONTO1 (le compte 2 n'y touche pas). Leurs manques sont dans
+// docs/plan-1217/compte2/besoins/I107-fiches-compte1.md (BESOIN COMPTE 1). Liste fermée : une fiche nouvelle en -1219 reste au compte 2.
+export const KONTO1_1219 = Object.freeze([
+  "concept-v2-buero-listen-1219.md", "fix-planspiel-namen-recht-1219.md", "fix-quellen-widerspruch-1219.md", "fix-schluss-veraltet-1219.md",
+  "fix-v2-dossier-garde-1219.md", "fix-v2-eskalation-katalog-1219.md", "fix-v2-leitung-kennung-1219.md", "fix-v2-signal-domaenen-1219.md",
+  "fix-v2-signal-was-text-1219.md", "perf-planspiel-vorladen-1219.md",
+]);
 
 // mots français courants : une ligne **Profil** qui en contient n'est pas en allemand (le texte entre ` ` est ignoré)
 const FRANZ = /\b(le|la|les|du|une|et|pour|qui|sont|aucun|aucune|seulement|écran|profils?\s+du)\b/i;
@@ -57,7 +65,7 @@ export function ficheMaengel(text) {
 export function pruefen(dir = "docs/schalter") {
   const k2 = [], k1 = [];
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
-    const ziel = KONTO2.test(f) ? k2 : KONTO1.test(f) ? k1 : null;
+    const ziel = KONTO1_1219.includes(f) ? k1 : KONTO2.test(f) ? k2 : KONTO1.test(f) ? k1 : null;
     if (!ziel) continue;
     ziel.push({ fiche: f, maengel: ficheMaengel(fs.readFileSync(path.join(dir, f), "utf8")) });
   }

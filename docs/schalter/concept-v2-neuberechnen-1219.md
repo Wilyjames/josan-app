@@ -6,7 +6,7 @@
 
 **Profil** : kein eigener Bildschirm. Das Ergebnis (neu rechnen / Freigabe neu prüfen) steht allen Büro-Profilen zur Verfügung, die das V2-Dossier sehen, über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`). Mitarbeiter-Konten: nichts.
 
-**Rückweg** : clé absente, « aus » ou tout sauf « an » → `neuBewerten168` rend exactement l'objet de `zeit/vertraege.js#neuBewerten` (moteur aktiviert, fichier non modifié : empreinte vérifiée par le banc) ; `neuBewertungLauf`, `neuBewertungMerken` et `letzteNeuBewertung` rendent `null` et ne gardent rien. Aucun serveur, aucune écriture, aucune migration.
+**Rückweg** : clé absente, « aus » ou tout sauf « an » → `neuBewerten168` rend exactement l'objet de `zeit/vertraege.js#neuBewerten` (moteur aktiviert, fichier non modifié : empreinte vérifiée par le banc) ; `neuBewertungLauf`, `neuBewertungMerken` et `letzteNeuBewertung` rendent `null` et ne gardent rien. Aucun serveur, aucune écriture, aucune migration. App identisch (unverändert).
 
 ## Ce que l'audit a trouvé (docs/plan-1217/audit/AUDIT-16.md §16.8, branche reprise/audit-16-1218)
 - Le moteur complet `anschluss/neuberechnen.js` (ZEILEN_168, `aenderungenErkennen`, `invalidierung`, `freigabePruefen`) n'avait **aucun appelant**.

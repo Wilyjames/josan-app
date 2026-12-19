@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { ficheMaengel, pruefen } from "../pruefen.mjs";
+import { ficheMaengel, pruefen, KONTO1_1219 } from "../pruefen.mjs";
 
 const SKRIPT = resolve(__dirname, "../pruefen.mjs");
 const WURZEL = resolve(__dirname, "../../..");
@@ -39,7 +39,10 @@ describe("C2-FICHEN · pruefen.mjs", () => {
     const { konto2, konto1 } = pruefen(join(WURZEL, "docs/schalter"));
     expect(konto2.length).toBeGreaterThanOrEqual(34);
     expect(konto2.every((x) => /-1219\.md$/.test(x.fiche))).toBe(true);
-    expect(konto1.every((x) => /-121[3-8]\.md$/.test(x.fiche))).toBe(true);
+    expect(konto1.every((x) => /-121[3-8]\.md$/.test(x.fiche) || KONTO1_1219.includes(x.fiche))).toBe(true);
+    // I107 ④ : la liste nommée des fiches -1219 du compte 1 — chacune existe, est listée au compte 1, jamais au compte 2
+    expect(KONTO1_1219).toHaveLength(10);
+    for (const f of KONTO1_1219) { expect(konto1.map((x) => x.fiche), f).toContain(f); expect(konto2.map((x) => x.fiche), f).not.toContain(f); }
   });
 
   it("une fiche complète : aucun manque", () => {
