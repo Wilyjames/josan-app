@@ -234,9 +234,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 19.12 01:38 UTC : A44 PRÊT reprise/raccord-zwei-tabs-c1-1218 @d2211dd0b6 — garde client rueckRecht.js (règle zwilling_regler_garde :
   profils de bureau), « Nur für das Büro … » sans code, 42501 → kein_recht ; banc rueck-recht-a44 9/9 (3 rouges sans) UTC+Berlin, voisins verts,
   build 156 assets 0 hôte. F12 (question COORD) : répondu, classé par COORD.
+- 19.12 ~02:00 UTC : ROUGES-BASE-N PRÊT reprise/raccord-rouges-base-n-1219 @276014a48f (depuis essai c66236039a) : ecrans-172 App.jsx = R7-FIX
+  (3 lignes complétées, 0 ajoutée, AUS inchangé) → base 7c9d345f77 + preuve ; Profil parallel + vertraege-echt (depuis le code), modell remonté
+  (rueckweg-16-6) ; bancs verts UTC+Berlin.
 
 ## PRÉSENT
-- C2-PATCHS-JS (eb79ee2b76), A36 (9ffa4fd3f6), A44 (d2211dd0b6) PRÊTS ; en attente d'ordre.
+- ROUGES-BASE-N PRÊT (276014a48f) ; en attente d'ordre.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
