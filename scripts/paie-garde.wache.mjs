@@ -5,12 +5,24 @@ import fs from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
 import { istPaie, PaieGelesen, gardeKind } from "./paie-garde.mjs";
-let n = 0;
-const garde = (orig) => function (p, ...r) { if (istPaie(p)) throw new PaieGelesen(p); n++; return orig.call(this, p, ...r); };
+let n = 0; const geladen = new Set();
+// MODUS « laden » (PAIE_GARDE_MODUS=laden, décision COORD 08:00Z / 08:05Z) : un fichier de paie que le CHARGEUR de modules de node
+// ouvre (pile node:internal/modules/esm|cjs, au-dessus de tout code utilisateur) est toléré et compté (« paie chargée ») ; toute
+// lecture explicite depuis du code utilisateur (readFileSync…, git grep/show) reste refusée. Par défaut : rien n'est toléré.
+const LADEN = process.env.PAIE_GARDE_MODUS === "laden";
+const vomLader = () => {
+  const rahmen = String(new Error().stack).split("\n").slice(1).map((l) => l.trim()).filter((l) => l.startsWith("at "));
+  const erster = rahmen.find((l) => !l.includes("paie-garde.wache.mjs") && !/[( ]node:(fs|internal\/fs\/)/.test(l));   // readFileSync → openSync : même lecture
+  return !!erster && /node:internal\/modules\/(esm|cjs)\//.test(erster);
+};
+const garde = (orig) => function (p, ...r) {
+  if (istPaie(p)) { if (LADEN && vomLader()) { geladen.add(String(p && p.href ? p.href : p)); return orig.call(this, p, ...r); } throw new PaieGelesen(p); }
+  n++; return orig.call(this, p, ...r);
+};
 for (const f of ["readFileSync", "readFile", "openSync", "createReadStream"]) fs[f] = garde(fs[f]);
 fs.promises.readFile = garde(fs.promises.readFile);
 gardeKind(cp);
 // les processus fils node (npx vitest, node script) héritent du surveillant (COORD 07:27Z) : NODE_OPTIONS reçoit --import <ce fichier>
 { const selbst = new URL(import.meta.url).pathname; const no = process.env.NODE_OPTIONS || ""; if (!no.includes(selbst)) process.env.NODE_OPTIONS = `${no} --import ${selbst}`.trim(); }   // processus fils : git cat-file/show/grep… et grep/rg visant la paie refusés (07:14Z)
 syncBuiltinESMExports();
-process.on("exit", () => process.stderr.write(`[wache] ${n} lectures, 0 paie\n`));
+process.on("exit", () => process.stderr.write(`[wache] ${n} lectures, 0 paie${LADEN ? ` ; modus laden : ${geladen.size} fichier(s) de paie chargé(s) par le chargeur de modules` : ""}\n`));
