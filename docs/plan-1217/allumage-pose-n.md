@@ -73,10 +73,12 @@ change au serveur. L'effet se constate à l'écran.
 | 14.9 | `concept:v2_signal_zyklus_1219` | client | `concept:v2_signal_zustaende_1218` ; BESOIN COMPTE 1 non posé : **aucun effet visible** |
 | 14.10 | `concept:v2_events_factures_1219` | client | — · sans importeur : **aucun effet visible** |
 | 14.11 | `concept:v2_signal_eintraege_1219` | client | — |
+| 14.11a | `concept:v2_audit_12_1219` | client | 2dec4196a6 **dans la pose** (vague 6 ; absent de e1a1bffb40) · moteur sans écran : **aucun effet visible** |
 | 14.12 | `v2audit:g7_vorpruefung_1218` | **client + serveur** (migration `20261218540200`) | `concept:v2_dossier_1218` ; migration posée |
 | 14.13 | `v2audit:k1_zweiter_1218` | **client + serveur** (migration `20261218550000`) | `concept:v2_dossier_1218` ; migration posée |
 | 14.14 | `fix:v2_dossier_zwei_tabs_1218` | **client + serveur** (migration `20261218590000`) | `concept:v2_dossier_1218` ; migration posée |
-| 14.15 | `zwilling:chat_ereignis_1219` | **client + serveur** (migration `20261219503600`) | migration posée ; clé ajoutée à ETAT-CIBLE.json (manque dans la pose n) |
+| 14.15 | `zwilling:chat_ereignis_1219` | **client + serveur** (migration `20261219503600`) | migration posée ; clé ajoutée à ETAT-CIBLE.json (manque dans la pose n ; confié au compte 2) |
+| 14.16 | `perf:lauf_worker_1218` | client | **en tout dernier** (après 13.5–13.10), après les logs edge ; fiche sans Empfehlung, décision COORD 01:07 |
 
 Pourquoi cet ordre :
 - **1 à 3** complètent la Lage, qui doit déjà être allumée (pose l reste, B.2/B.3). Ce sont des affichages en lecture seule.
@@ -100,7 +102,8 @@ Pourquoi cet ordre :
   (décision COORD 00:51 : tout doit être réglé pour marcher seul, sauf la paie et les projets). La 13.11 n'est pas allumée.
 
 - **14** : les corrections que DOSSIER a trouvées hors de tout allumage (A12, A19, A28). Client d'abord (14.1 à 14.11), puis
-  les quatre avec migration (14.12 à 14.15). Celles sans « Empfehlung » ou hors de la pose n attendent (§ E).
+  les quatre avec migration (14.12 à 14.15). `perf:lauf_worker_1218` (14.16) en tout dernier, après 13.5–13.10 (COORD 01:07).
+  Celles sans « Empfehlung » attendent (§ E ; COORD a demandé l'Empfehlung aux propriétaires, A36).
 
 **Clés avec serveur : 11.7** (`concept:v2_zwilling_echt_1218`, EN ATTENTE) **et 14.12 à 14.15** (migration posée d'abord par COORD). Aucune clé de paie ni de projet : la seule
 qui touche des prix et des projets est exclue (§ E). Les € de 11.5 et 11.6 sont les prix d'exemple « Testdaten » de l'exercice,
@@ -1118,9 +1121,10 @@ update public.app_config set value = value - 'concept:v2_audit_terrain_1218' whe
 @e1a1bffb40. Retenues : celles qui sont dans la pose n **et** dont la fiche dit « Empfehlung: an » (14.1 à 14.15). Les autres
 attendent, avec leur raison, au § E (fin du tableau). Aucune ne touche la paie ni les projets.
 
-**Ordre** : 14.1 à 14.11 (client seulement ; chaque écran après ses moteurs : 14.1 → 14.2, 14.4 et 14.5 → 14.6), puis 14.12 à
-14.15 (client + serveur : la migration d'abord, par COORD ; 14.15 après la correction d'ETAT-CIBLE). Les moteurs sans effet
-visible (14.3, 14.8, 14.9, 14.10) se vérifient par leur banc seulement.
+**Ordre** : 14.1 à 14.11a (client seulement ; chaque écran après ses moteurs : 14.1 → 14.2, 14.4 et 14.5 → 14.6 ; 14.11a
+seulement quand 2dec4196a6 est dans la pose), puis 14.12 à 14.15 (client + serveur : la migration d'abord, par COORD ; 14.15
+après la correction d'ETAT-CIBLE, confiée au compte 2). Ensuite 13.5 à 13.10, et **14.16 en tout dernier** (décision COORD
+01:07). Les moteurs sans effet visible (14.3, 14.8, 14.9, 14.10, 14.11a) se vérifient par leur banc seulement.
 
 ### 14.1 `concept:v2_zeit_genau_1219` (client seulement ; moteur)
 
@@ -1408,6 +1412,32 @@ Banc : `src/modules/v2/propagation/__tests__/signal-eintraege-1219.test.js`.
 update public.app_config set value = value - 'concept:v2_signal_eintraege_1219' where key = 'read_from';
 ```
 
+### 14.11a `concept:v2_audit_12_1219` (client seulement ; moteur sans écran ; seulement une fois `2dec4196a6` dans la pose)
+
+**Prérequis** : `reprise/c2-audit-12-1219` 2dec4196a6 **dans la pose n** (POSE-N n° 71, vague 6) : il n'est **pas** encore dans la tête `e1a1bffb40` (`merge-base --is-ancestor`, 01:20Z). Avant : ne pas allumer, la clé n'aurait aucun lecteur.
+
+**Ce qui change** : `propagation/audit12.js` (fiche lue à 2dec4196a6, « Empfehlung: an ») : porteur du signal = profil du type de signal V2 (12.3), la direction seulement à l'échéance ; un envoi rejoué ne fait plus « 2 Meldungen » (12.2) ; version de chaque objet atteint ; « offen » jusqu'au résultat vérifié (12.1). Fonctions pures ; `anschluss/signale.js` (compte 1) doit les monter : sans lui, **aucun effet visible**.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_audit_12_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_audit_12_1219 absente ; après : « an »
+```
+
+**À constater** : rien tant que `anschluss/signale.js` ne monte pas `signaleNachAudit12`.
+
+Banc : `src/modules/v2/propagation/__tests__/audit12-1219.test.js` (dans 2dec4196a6).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit_12_1219' where key = 'read_from';
+```
+
 ### 14.12 `v2audit:g7_vorpruefung_1218` (client + serveur)
 
 **Prérequis** : `concept:v2_dossier_1218` (pose m) ; migration posée (ci-dessous).
@@ -1544,6 +1574,32 @@ update public.app_config set value = value - 'zwilling:chat_ereignis_1219' where
 
 Les faits déjà écrits restent (rien n'est effacé).
 
+### 14.16 `perf:lauf_worker_1218` (client seulement ; en TOUT DERNIER)
+
+**Prérequis** : tout le reste de ce document allumé, 13.5 à 13.10 compris, **et** les logs edge relevés (décision COORD 01:07).
+
+**Ce qui change** : « Plan prüfen » ne bloque plus l'écran : le gros calcul de la semaine V2 (`lauf` → `gesamtPruefen`) part dans un Worker (`laufWorker.js`, via `laufHintergrund.js`) ; `Fortschritt.jsx` affiche tout de suite « Die Woche wird gerechnet … » ; `QuellenBand.jsx` lit en deux tranches. Même résultat qu'AUS (empreinte identique, mesures de la fiche : plus longue tâche voll 893 → 0 ms). Sans Worker ou Worker en panne : le calcul dans la page, comme AUS. Fiche sans « Empfehlung » ; allumée sur décision COORD (01:07), avec l'allumage et le retour que donne la fiche.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['perf:lauf_worker_1218']) as k
+where c.key = 'read_from';
+-- attendu : avant : perf:lauf_worker_1218 absente ; après : « an »
+```
+
+**À constater** : sur un grand Wochenplan V2, après « Plan prüfen », la bande « Die Woche wird gerechnet … » tout de suite et l'écran qui répond pendant le calcul ; le résultat identique.
+
+Banc : `src/modules/v2/anschluss/__tests__/perf-lauf-worker-1218.test.js` ; navigateur : `node scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs --trocken --cpu 1 --worker an`.
+
+**Retour** (la clé retirée = AUS ; la fiche écrit « aus », ce qui revient au même : tout autre chose que « an » est AUS) :
+
+```sql
+update public.app_config set value = value - 'perf:lauf_worker_1218' where key = 'read_from';
+```
+
 ---
 
 ## E. Clés exclues ou sans clé
@@ -1553,12 +1609,10 @@ Les faits déjà écrits restent (rien n'est effacé).
 | `concept:v2_audit_18_20_1219` (c2 54ec806598) | **Prix et projets**. Elle ouvre le total simulé d'un séjour (nuits × personnes × prix par nuit, en €) et compte le périmètre des projets dans le bilan. La règle de ce lot est « aucune clé paie/projets ». Elle n'a de toute façon aucun écran et aucun lecteur réel (« nicht gemessen » partout). À décider par la Geschäftsführung avec le Geld. |
 | `vernetzung:wirkung_lohn_1217` (rappel) | paie : reste AUS (`allumage-pose-l-reste.md`) |
 | `concept:v2_audit16_1218` | **attend** : fiche sans « Empfehlung » (client seulement, `anschluss/audit16.js`). |
-| `perf:lauf_worker_1218` | **attend** : fiche sans « Empfehlung » ; elle donne pourtant l'allumage et le retour (`'an'` / `'aus'`, aucune migration). À trancher par COORD. |
 | `concept:v2_neuberechnen_1219` | **attend** : aucune fiche dans `docs/schalter` ; la clé n'existe que dans une entrée de `signale1216/signalPlan.js` (l. 365). |
 | `concept:v2_terrain_l1_1218` | **attend** : fiche sans « Empfehlung » (V2-TERRAIN, client). |
 | `concept:v2_ereignisse_r10_1218` (R10), `concept:v2_befund_l2_1218` (L2), `concept:v2_erinnerung_sofort_1218` (L3) | **attend** : la raison d'`allumage-pose-m.md` l. 24 tient toujours — aucune des trois fiches n'a d'« Empfehlung » à e1a1bffb40. S'y ajoutent : L3 retire le rappel même quand la réponse porte sur une version dépassée (AUDIT-FINAL-V2-12-20, ERREUR 12-33) ; R10 et L2 ne voient aucun verdict véhicule/matériel, le flux réel forçant `domaene: "personal"` (12-07, 12-09). Serveur : migrations `20261218500000`, `20261218525000`, `20261218520000`. |
 | `fix:selbst_rueckgaengig_1218`, `fix:vernetzung_rueckgaengig_1218` | **attend** : fiches sans « Empfehlung » (RACCORD) ; avec migration (`zwilling_selbststaendigkeit_zuruecknehmen`, `20261218581000`). |
-| `concept:v2_audit_12_1219` | **attend** : pas dans la pose n (`reprise/c2-audit-12-1219` 2dec4196a6, constat T7). |
 | `concept:v2_nutzen_1219` (nom de la liste T6) | **sans clé** : aucune clé de ce nom dans la pose n ; l'écran « Nutzen » est `concept:v2_ecran_nutzen_1219` (14.6). |
 | `concept:v2_audit_terrain_1218` | voir 13.11 : reste éteinte (COORD 00:51, question posée au compte 2). |
 
