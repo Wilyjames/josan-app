@@ -13,7 +13,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const PAIE = /(^|\/)lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|\/)woche\.js$|LohnAusgleich|Lohnkosten/i;
+const PAIE = /lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|\/)woche\.js$|LohnAusgleich|Lohnkosten/i;
 const WURZEL = resolve(new URL("../..", import.meta.url).pathname);
 const IDS = Array.from({ length: 60 }, (_, i) => `R${String(i + 1).padStart(2, "0")}`);
 const TESTRUF = /\b(it|test|describe)(\.[A-Za-z]+)*\s*\(/;

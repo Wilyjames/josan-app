@@ -15,7 +15,7 @@ import { join, resolve } from "node:path";
 import { FAELLE } from "../../src/modules/v2/recette/katalog.js";
 import { EXTRA, VORBEHALT } from "../../src/modules/v2/recette/beweise.js";
 
-const PAIE = /(^|\/)lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|\/)woche\.js$|LohnAusgleich|Lohnkosten/i;
+const PAIE = /lohn|AbwesenheitenView|vertretungQuelle|lohnPruefung|maLohnSicht|(^|\/)woche\.js$|LohnAusgleich|Lohnkosten/i;
 const WURZEL = resolve(new URL("../..", import.meta.url).pathname);
 const args = process.argv.slice(2);
 const opt = (k, d = null) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
