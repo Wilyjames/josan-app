@@ -1,0 +1,24 @@
+{
+ "390": {
+  "einzeln": {
+   "texte": "b5bf872e0bdf8bf809062c0d543f3ecbe120cee34831e14ceba824af9d3b4eac",
+   "abdruck": {
+    "bild": "fbc6aa29ec59230a36bfee9bf2b129ee3d55a08a5d671fb8ec598f47138878c4",
+    "svg": "49dcd37e67e6a529f9b51360dee47541c7d29ac50e892b545a5004a710b2607e",
+    "ganz": "cf9fcfa8815179db2ce618a75a2a940430e1fda2be327fdb166916a671f7b10d"
+   }
+  },
+  "stapel_texte": "c5375cb4d1e163b32944a1802b891d3be7b3527114763de2b498fd8acf3f6ade"
+ },
+ "1280": {
+  "einzeln": {
+   "texte": "b5bf872e0bdf8bf809062c0d543f3ecbe120cee34831e14ceba824af9d3b4eac",
+   "abdruck": {
+    "bild": "88ea31d01813b42eda6c2a3e9ead08afac346d32409ade30e1d77a7d6f3494ee",
+    "svg": "fc49ad253cfd988ce955dcdf71d3aa3a71e17ffe3713ec1df98584aa216e420a",
+    "ganz": "2301f4ad0ba85770814dfc9f01f8056c110a097db5efaf4a00c73a1fd9d48eb1"
+   }
+  },
+  "stapel_texte": "c5375cb4d1e163b32944a1802b891d3be7b3527114763de2b498fd8acf3f6ade"
+ }
+}
