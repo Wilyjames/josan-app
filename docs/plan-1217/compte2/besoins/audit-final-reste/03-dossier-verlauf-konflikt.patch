@@ -1,0 +1,357 @@
+diff --git a/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx b/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
+index fc9d448696..0cbbd30ff1 100644
+--- a/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
++++ b/src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx
+@@ -22,6 +22,7 @@ import { AUFTRAG_PORTEN, stufeHandeln, neinSagen } from "../../../../lib/vernetz
+ import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn, neuPruefenText } from "../../dossier/speicher.js";
+ import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
+ import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
++import { dossierVerlauf } from "./dossierVerlauf.js";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219
+ 
+ // La feuille de l'écran, posée en <style> avec lui seulement (clé AUS : rien de plus dans le DOM). rem seulement.
+ const CSS = ".v2a-form{display:flex;flex-direction:column;gap:.5rem;min-width:0}.v2a-form label{display:flex;flex-direction:column;gap:.25rem;min-width:0}"
+@@ -70,6 +71,15 @@ export function entscheidungDazu(karte = undefined, recht = hatRecht, buero = zw
+   return darf ? <EntscheidungAnlegen karte={karte} /> : null;
+ }
+ 
++/** I120b n° 03 : le bloc de lecture d'un dossier (versions, conflit) ; clé AUS → null (la ligne est identique). */
++function verlaufBlock(d, pruefung, karte) {
++  const v = dossierVerlauf(d, pruefung, karte);
++  if (!v) return null;
++  const zeilen = [...(v.varianten ? v.varianten.map((x) => x.text) : [v.variantenText]), v.konflikt.text,
++    ...v.konflikt.zeilen.map((k) => `${k.text} ${tt("Alternative")}: ${k.alternative}`)];
++  return <div data-v2a="verlauf">{zeilen.map((t, i) => <p key={i} className="zp-zeile-meta">{t}</p>)}</div>;
++}
++
+ const leer = () => ({ objekt: "", optionen: [{ name: "", geste: null }, { name: "", geste: null }] });
+ 
+ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined }) {
+@@ -78,6 +88,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
+   const [meldung, setMeldung] = useState(null);
+   const [pruefung, setPruefung] = useState({});   // id → phrase de la pré-vérification
+   const [laeuft, setLaeuft] = useState(false);
++  const [befund, setBefund] = useState({});   // id → rendu brut de la pré-vérification (I120b, lu seulement par verlaufBlock)
+   const wahl = gestenWahl(dienste.gesten());
+   const g7 = vorpruefungAn(karte);
+   const lesen = async () => {
+@@ -102,6 +113,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
+   const neuPruefen = (d) => tun(async () => {
+     const v = await vorpruefen(d, { relesen, rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
+     setPruefung((p) => ({ ...p, [d.id]: v.lief && v.gueltig ? "Quellen unverändert." : neuPruefenText(v) }));
++    setBefund((b) => ({ ...b, [d.id]: v }));
+   });
+   const waehlen = (d, o) => tun(async () => {
+     const r = await entscheiden(d, o.id, { handeln: dienste.handeln, rpc: dienste.rpc, karte, relesen, nein: dienste.nein, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
+@@ -142,7 +154,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
+         {!liste ? <ZpLeer titel={tt("Wird geladen …")} neutral /> : liste.fehler ? <ZpFehler titel={tt("Dossiers nicht gelesen")} onErneut={lesen} /> : !liste.length ? <ZpLeer titel={tt("Kein offenes Dossier")} neutral /> : (
+           <ZpListe>
+             {liste.map((d) => (
+-              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id}
++              <ZpZeile key={d.id} titel={d.objekt} data-dossier={d.id} mehr={verlaufBlock(d, befund[d.id], karte)}
+                 meta={[pruefung[d.id] ? tt(pruefung[d.id]) : "", ...(d.optionen || []).map((o) => `${o.name} (${gesteText(o.geste)})`)].filter(Boolean).join(" · ")}
+                 rechts={(
+                   <>
+diff --git a/src/modules/v2/ansicht/entscheidung/__tests__/besoin-i120b-dossier-verlauf-1219.test.jsx b/src/modules/v2/ansicht/entscheidung/__tests__/besoin-i120b-dossier-verlauf-1219.test.jsx
+new file mode 100644
+index 0000000000..cf26b0804c
+--- /dev/null
++++ b/src/modules/v2/ansicht/entscheidung/__tests__/besoin-i120b-dossier-verlauf-1219.test.jsx
+@@ -0,0 +1,155 @@
++// ============================================================
++//  BESOIN I120b n° 03 (compte 2, 19.12.2026) — DOSSIER : konfliktAlternative et variantenVerlauf montés à l'écran A2
++//  (audit 14-13, 14-18), lecture seule, clé concept:v2_audit_14_15_1219.
++//   ① clé AUS : l'écran est identique à l'OCTET (empreintes sha256 de l'arbre rendu, calculées sur la tête AVANT le patch :
++//      liste vide, dossier enregistré, après « Quellen neu prüfen ») ; clé AN sans le reste : même chose hors bloc
++//   ② clé AN : chaque dossier ouvert montre « Version n » par option et « Konflikt: nicht gemessen » (le dossier stocké ne
++//      porte pas ses opérations) ; aucun montant, aucun nom, rien d'écrit (aucun appel en plus)
++//   ③ module pur : versions chaînées (« Version 2 (frühere Versionen unverändert) »), conflit + alternative quand la mesure
++//      existe, « nicht gemessen » sinon, carte en panne → null
++//   ④ règles : ni <select>, ni px (sauf 1px), ni « h », ni lookbehind, ni import de paie
++//  Données inventées. Rejoué en UTC et Europe/Berlin.
++// ============================================================
++import fs from "node:fs";
++import crypto from "node:crypto";
++import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
++vi.mock("react", async (orig) => (await import("../../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
++import { createElement } from "react";
++import { zeichnen, abbauen, ruhe } from "../../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
++import { VERNETZUNG_SCHALTER } from "../../../../../lib/vernetzung/stufe.js";
++import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../../../../../lib/vernetzung/leser.js";
++import { gesteRegistrieren, gestenAlle, _bancGestenLeeren } from "../../../../../lib/vernetzung/gesten.js";
++import { stufeHandeln, neinSagen } from "../../../../../lib/vernetzung/ausfuehren.js";
++import { SPEICHER_SCHALTER, VORPRUEFUNG_SCHALTER, ZWEI_TABS_SCHALTER } from "../../../dossier/speicher.js";
++import { ANLEGEN_SCHALTER } from "../schalter.js";
++import { EntscheidungAnlegen } from "../EntscheidungAnlegen.jsx";
++
++const DIR = "src/modules/v2/ansicht/entscheidung";
++const AUDIT = "concept:v2_audit_14_15_1219";
++const BASIS = [ANLEGEN_SCHALTER, SPEICHER_SCHALTER, VORPRUEFUNG_SCHALTER, ZWEI_TABS_SCHALTER];
++const karte = (an) => (k) => an.includes(k);
++const LESUNG = { stand: [{ quelle: "Wochenplan", stand: "gelesen", version: "v1" }] };
++const modul = () => import("../dossierVerlauf.js");
++
++function server() {
++  const dossiers = new Map();
++  const rpc = vi.fn(async (name, a) => {
++    if (name === "zwilling_entscheidung_speichern") {
++      if (!dossiers.has(a.p_id)) dossiers.set(a.p_id, { id: a.p_id, objekt: a.p_objekt, diagnose: a.p_diagnose, mandat: a.p_mandat, optionen: a.p_optionen, phase: "gespeichert" });
++      return { ...dossiers.get(a.p_id) };
++    }
++    if (name === "zwilling_entscheidungen_lesen") return [...dossiers.values()].map((d) => ({ ...d, optionen: d.optionen.map((o) => ({ ...o })) }));
++    if (name === "zwilling_entscheidung_vorpruefen") return { gueltig: true, geaendert: [], nicht_gelesen: [], ohne_quellen: false };
++    return { fehler: true, code: "42883" };
++  });
++  return { dossiers, rpc };
++}
++let S;
++const porten = { anlegen: async () => ({ id: "a1" }), nein: async () => ({}) };
++const dienste = () => ({ rpc: S.rpc, gesten: () => gestenAlle(), lesung: async () => LESUNG,
++  handeln: (a) => stufeHandeln(a, { ablauf: { "D9.e.zeuge": 3 } }, porten), nein: (a, g) => neinSagen(a, g, porten),
++  jetzt: () => Date.UTC(2026, 11, 19, 9, 30), buero: () => true, bueroProfile: ["master"] });
++beforeEach(() => {
++  S = server(); _bancGestenLeeren();
++  gesteRegistrieren({ id: "e.erinnern", ablauf: "D9.e.zeuge", text: "Erinnerung senden", entwurf: () => ({ tage: 3 }), ausfuehren: async () => ({}) });
++  vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
++});
++afterEach(() => { abbauen(); vernetzungLeserKarteSetzen(null); _bancGestenLeeren(); });
++
++/** L'empreinte de l'arbre rendu : balise, attributs simples (triés), texte. Les fonctions et objets sont ignorés. */
++function abdruck(z) {
++  const zeilen = z.alle.map((k) => [k.tag, Object.entries(k.props || {}).filter(([n, v]) => n !== "children" && ["string", "number", "boolean"].includes(typeof v)).sort(([a], [b]) => (a < b ? -1 : 1)), z.text(k)]);
++  return crypto.createHash("sha256").update(JSON.stringify(zeilen)).digest("hex").slice(0, 16);
++}
++/** Le parcours : liste vide → un dossier (deux options) → « Quellen neu prüfen ». Rend les trois empreintes et l'écran. */
++async function parcours(k) {
++  const el = createElement(EntscheidungAnlegen, { dienste: dienste(), karte: k });
++  zeichnen(el); await ruhe(); await ruhe();
++  let z = zeichnen(el); const a = [abdruck(z)];
++  const neu = () => { z = zeichnen(el); return z; };
++  const feld = (n) => z.finde((x) => x.tag === "input" && x.props["data-feld"] === n)[0];
++  feld("objekt").props.onChange({ target: { value: "Baustelle B-7: Fahrer fehlt" } }); neu();
++  feld("option-0").props.onChange({ target: { value: "Erinnern" } }); neu();
++  z.finde((x) => x.tag === "button" && x.props["data-geste-wahl"] === "e.erinnern")[0].props.onClick(); neu();
++  feld("option-1").props.onChange({ target: { value: "Abwarten" } }); neu();
++  await z.finde((x) => x.tag === "button" && x.props["data-v2a"] === "speichern")[0].props.onClick(); await ruhe(); await ruhe(); neu();
++  a.push(abdruck(z));
++  await z.finde((x) => x.tag === "button" && x.props["data-v2a"] === "pruefen")[0].props.onClick(); await ruhe(); await ruhe(); neu();
++  a.push(abdruck(z));
++  return { a, z };
++}
++
++// Empreintes de la tête reprise/pose-1218-n-essai AVANT le patch (même parcours, même fuseau-indépendant).
++const KOPF = ["4c55358b578dffe7", "6a73c150b4d3fbe8", "3558df209997d533"];
++
++describe("I120b · ① clé AUS : l'écran A2 identique à l'octet", () => {
++  it("sans la clé d'audit : 3 empreintes = la tête", async () => {
++    const { a } = await parcours(karte(BASIS));
++    expect(a).toEqual(KOPF);
++  });
++  it("carte en panne pour la clé d'audit seulement : identique aussi", async () => {
++    const k = (n) => { if (n === AUDIT) throw new Error("x"); return BASIS.includes(n); };
++    const { a } = await parcours(k);
++    expect(a).toEqual(KOPF);
++  });
++});
++
++describe("I120b · ② clé AN : versions et conflit, lecture seule", () => {
++  it("Version 1 par option, « Konflikt: nicht gemessen », aucun montant, aucun appel en plus", async () => {
++    const aus = await parcours(karte(BASIS)); const rufeAus = S.rpc.mock.calls.map((c) => c[0]);
++    abbauen(); S = server();
++    const { z } = await parcours(karte([...BASIS, AUDIT]));
++    const bloc = z.finde((x) => x.props["data-v2a"] === "verlauf");
++    expect(bloc.length).toBe(1);
++    const t = z.text(bloc[0]);
++    expect(t).toContain("Erinnern: Version 1");
++    expect(t).toContain("Abwarten: Version 1");
++    expect(t).toContain("Konflikt: nicht gemessen");
++    expect(t).not.toMatch(/€|\d+[.,]\d{2}\b|Kein Konflikt/);
++    expect(S.rpc.mock.calls.map((c) => c[0])).toEqual(rufeAus);
++    expect(aus.z.finde((x) => x.props["data-v2a"] === "verlauf").length).toBe(0);
++  });
++});
++
++describe("I120b · ③ module pur", () => {
++  const AN = (k) => k === AUDIT;
++  it("clé AUS ou carte en panne → null", async () => {
++    const { dossierVerlauf, verlaufAn } = await modul();
++    expect(dossierVerlauf({ optionen: [{ id: "v1", name: "A" }] }, null, () => false)).toBe(null);
++    expect(dossierVerlauf({ optionen: [{ id: "v1", name: "A" }] }, null, () => { throw new Error("x"); })).toBe(null);
++    expect(verlaufAn(AN)).toBe(true);
++  });
++  it("versions chaînées ; options absentes → « Varianten: nicht gemessen »", async () => {
++    const { dossierVerlauf } = await modul();
++    const d = { optionen: [{ id: "v1", name: "Umplanen" }, { id: "v2", name: "Umplanen", parent: "v1" }, { id: "v3", name: "Abwarten" }] };
++    const r = dossierVerlauf(d, null, AN);
++    expect(r.varianten.map((v) => v.text)).toEqual(["Umplanen: Version 2 (frühere Versionen unverändert)", "Abwarten: Version 1"]);
++    expect(r.konflikt).toEqual({ gemessen: false, text: "Konflikt: nicht gemessen", zeilen: [] });
++    expect(dossierVerlauf({}, null, AN).variantenText).toBe("Varianten: nicht gemessen");
++  });
++  it("conflit mesuré : la réservation compte, une alternative préparée, rien envoyé", async () => {
++    const { dossierVerlauf } = await modul();
++    const { dossierOeffnen, operationPlanen } = await import("../../../dossier/entscheidung.js");
++    let d = dossierOeffnen({ mandat: { objekt: "B-7", verantwortlich: "Büro" }, ausgang: { stichtag: 1, versionen: {}, quellen: {} } });
++    d = operationPlanen(d, { schritt: "bett", modul: "unterkunft", geste: "aufgabe", art: "vorbereitend", ziel: "Zimmer 3", extern: true }).dossier;
++    const op = d.operationen[0];
++    const r = dossierVerlauf({ ...d, optionen: [] }, { konflikt: [{ op: op.id, objekt: "Zimmer 3", durch: "ent-anderes" }] }, AN);
++    expect(r.konflikt.gemessen).toBe(true);
++    expect(r.konflikt.text).toBe("1 Konflikt · je eine Alternative vorbereitet, nichts gesendet");
++    expect(r.konflikt.zeilen[0].text).toBe("Zimmer 3: schon von einer anderen Entscheidung belegt (die Reservierung im Modul zählt).");
++    expect(r.konflikt.zeilen[0].alternative).toMatch(/^Anderes Bett suchen/);
++    expect(dossierVerlauf({ ...d, optionen: [] }, { konflikt: [] }, AN).konflikt.text).toBe("Kein Konflikt");
++  });
++});
++
++describe("I120b · ④ règles", () => {
++  it("ni <select>, ni px, ni « h », ni lookbehind, ni paie", () => {
++    for (const f of ["dossierVerlauf.js", "EntscheidungAnlegen.jsx"]) {
++      const src = fs.readFileSync(`${DIR}/${f}`, "utf8").replace(/\/\/.*$/gm, "");
++      expect(/<select\b/.test(src)).toBe(false); expect(/\b(?!1px)\d+px\b/.test(src)).toBe(false); expect(/\d\s?h\b/.test(src)).toBe(false);
++      expect(/\(\?<[=!]/.test(src)).toBe(false);
++      expect(/from\s+["'][^"']*(lohn|woche\.js|vertretungQuelle|maLohnSicht|AbwesenheitenView)/i.test(src)).toBe(false);
++      expect(/gehalt|stundensatz|betrag/i.test(src)).toBe(false);
++    }
++  });
++});
+diff --git a/src/modules/v2/ansicht/entscheidung/__tests__/besoin-i120b-dossier-verlauf-chromium.test.js b/src/modules/v2/ansicht/entscheidung/__tests__/besoin-i120b-dossier-verlauf-chromium.test.js
+new file mode 100644
+index 0000000000..a5962410cd
+--- /dev/null
++++ b/src/modules/v2/ansicht/entscheidung/__tests__/besoin-i120b-dossier-verlauf-chromium.test.js
+@@ -0,0 +1,80 @@
++// BESOIN I120b n° 03 (compte 2, 19.12.2026) dans Chromium — l'écran A2 avec la clé concept:v2_audit_14_15_1219 AN : après
++// « Quellen neu prüfen », le dossier ouvert montre ses versions (« Erinnern: Version 1 ») et « Konflikt: nicht gemessen »,
++// lecture seule (aucun ordre posé). 390 et 1280 ; fuseau du banc ; réseau coupé : 0 requête, 0 erreur, pas de défilement en
++// largeur, pas de <select>, aucun montant. Serveur simulé dans la page. DONNÉES INVENTÉES.
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { css } from "../../../../../styles.js";
++import { chromiumOeffnen, buendeln } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
++
++const BUEHNE = `
++import { createElement as h } from "react";
++import { createRoot } from "react-dom/client";
++import { _readFromFuerBank } from "src/data/backendFlag.js";
++import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
++import { VERNETZUNG_SCHALTER } from "src/lib/vernetzung/stufe.js";
++import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "src/lib/vernetzung/leser.js";
++import { gesteRegistrieren, gestenAlle } from "src/lib/vernetzung/gesten.js";
++import { stufeHandeln, neinSagen } from "src/lib/vernetzung/ausfuehren.js";
++import { EntscheidungAnlegen } from "src/modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";
++const K = { "concept:v2_entscheidung_anlegen_1219": "an", "concept:v2_dossier_1218": "an", "v2audit:g7_vorpruefung_1218": "an", "fix:v2_dossier_zwei_tabs_1218": "an", "concept:v2_audit_14_15_1219": "an" };
++_readFromFuerBank(K); schalterLeserSetzen(() => K);
++const karte = (k) => K[k] === "an";
++vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
++gesteRegistrieren({ id: "e.erinnern", ablauf: "D9.e.zeuge", text: "Erinnerung an die Baustelle senden", entwurf: () => ({ tage: 3 }), ausfuehren: async () => ({}) });
++const auftraege = []; const dossiers = new Map(); window.__auftraege = auftraege;
++const porten = {
++  anlegen: async (a) => { const z = { id: "auftrag-" + (auftraege.length + 1), schluessel: a.p_schluessel, geste: a.p_geste, stufe: a.p_stufe, status: "wartet_ja" }; auftraege.push(z); return z; },
++  nein: async ({ p_id }) => ({ id: p_id, status: "abgelehnt" }),
++};
++const rpc = async (name, a) => {
++  if (name === "zwilling_entscheidung_speichern") { if (!dossiers.has(a.p_id)) dossiers.set(a.p_id, { id: a.p_id, objekt: a.p_objekt, diagnose: a.p_diagnose, optionen: a.p_optionen, phase: "gespeichert" }); return dossiers.get(a.p_id); }
++  if (name === "zwilling_entscheidungen_lesen") return [...dossiers.values()];
++  const d = dossiers.get(a.p_id);
++  if (name === "zwilling_entscheidung_vorpruefen") return { gueltig: true, geaendert: [], nicht_gelesen: [], ohne_quellen: false };
++  if (name === "zwilling_entscheidung_reservieren") return d.phase === "gespeichert" ? { id: d.id } : { fehler: true, code: "40001" };
++  if (name === "zwilling_entscheidung_entscheiden") { d.phase = "entschieden"; return d; }
++  return { fehler: true, code: "42883" };
++};
++const dienste = { rpc, gesten: () => gestenAlle(), lesung: async () => ({ stand: [{ quelle: "Wochenplan", stand: "gelesen", version: "v1" }] }),
++  handeln: (x) => stufeHandeln(x, { ablauf: { "D9.e.zeuge": 3 } }, porten), nein: (x, g) => neinSagen(x, g, porten), jetzt: () => Date.UTC(2026, 11, 19, 9, 30) };
++createRoot(document.getElementById("wurzel")).render(h(EntscheidungAnlegen, { dienste, karte }));
++`;
++let c, skript;
++beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 180000);
++afterAll(async () => { if (c && c.browser) await c.browser.close(); });
++
++describe("I120b · A2 + Verlauf/Konflikt (Chromium)", () => {
++  for (const breite of [390, 1280]) it(`${breite}`, async (ctx) => {
++    if (!c.browser) return ctx.skip(c.grund);
++    const kx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, hasTouch: breite < 600, isMobile: breite < 600, timezoneId: process.env.TZ || "UTC" });
++    const anfragen = []; await kx.route(/^https?:\/\//, (q) => { anfragen.push(q.request().url()); return q.abort(); });
++    const page = await kx.newPage(); const fehler = [];
++    page.on("pageerror", (e) => { const t = String(e && e.message); if (!/^Failed to resolve module specifier /.test(t)) fehler.push(t); });
++    await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="wurzel"></div></body></html>`);
++    await page.addScriptTag({ content: skript });
++    const A = '[data-anker="v2-entscheidung-anlegen"]';
++    await page.locator(`${A} [data-feld="objekt"]`).waitFor();
++    expect(await page.locator(`${A} select`).count()).toBe(0);
++    await page.locator(`${A} [data-feld="objekt"]`).fill("Baustelle B-7: Fahrer fehlt am Montag");
++    await page.locator(`${A} [data-feld="option-0"]`).fill("Erinnern");
++    await page.locator(`${A} [data-option="0"] [data-geste-wahl="e.erinnern"]`).click();
++    expect(await page.locator(`${A} [data-option="0"] [data-geste-wahl="e.erinnern"]`).getAttribute("aria-pressed")).toBe("true");
++    await page.locator(`${A} [data-feld="option-1"]`).fill("Abwarten");
++    await page.locator(`${A} [data-v2a="speichern"]`).click();
++    await page.getByText("Dossier gespeichert.").waitFor();
++    expect(await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth])).toSatisfy(([a, b]) => a <= b);
++    await page.locator(`${A} [data-v2a="pruefen"]`).click();
++    await page.getByText("Quellen unverändert.").waitFor();
++    const V = page.locator(`${A} [data-v2a="verlauf"]`);
++    expect(await V.count()).toBe(1);
++    const t = await V.innerText();
++    expect(t).toContain("Erinnern: Version 1"); expect(t).toContain("Abwarten: Version 1"); expect(t).toContain("Konflikt: nicht gemessen");
++    expect(t).not.toMatch(/€|Kein Konflikt/);
++    expect(await V.isVisible()).toBe(true);
++    const box = await V.boundingBox(); expect(box.x + box.width).toBeLessThanOrEqual(breite);
++    expect(await page.evaluate(() => window.__auftraege.length)).toBe(0);
++    expect(await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth])).toSatisfy(([a, b]) => a <= b);
++    expect(anfragen).toEqual([]); expect(fehler).toEqual([]);
++    await kx.close();
++  }, 60000);
++});
+diff --git a/src/modules/v2/ansicht/entscheidung/dossierVerlauf.js b/src/modules/v2/ansicht/entscheidung/dossierVerlauf.js
+new file mode 100644
+index 0000000000..e376a9853c
+--- /dev/null
++++ b/src/modules/v2/ansicht/entscheidung/dossierVerlauf.js
+@@ -0,0 +1,51 @@
++// ============================================================
++//  V2 · ENTSCHEIDUNG ANLEGEN · dossierVerlauf.js (compte 2, besoin I120b n° 03, 19.12.2026) — PUR : le RACCORD de l'audit
++//  §14 (lignes 14-13 et 14-18) à l'écran A2. Montre, en LECTURE SEULE, pour un dossier stocké :
++//  · 14.2 — les versions de chaque option (dossier/variantenVerlauf.js variantenVersionen) : « Version n », l'histoire reste ;
++//  · 14.3 point 4 — les conflits de réservation et l'alternative préparée (ausfuehrung/konfliktAlternative.js
++//    konfliktMitAlternative), SEULEMENT si le dossier porte ses opérations ET la pré-vérification ses conflits ; sinon
++//    « Konflikt: nicht gemessen » (jamais « kein Konflikt » sans mesure).
++//  Clé concept:v2_audit_14_15_1219 (fiche existante, « sobald das Raccord gesetzt ist »). AUS → null : l'écran est identique.
++//  Rien n'est écrit, rien n'est envoyé ; aucun montant (le coût d'une option n'est pas montré), aucun nom, aucun motif.
++// ============================================================
++import { AUDIT_14_15_SCHALTER, audit1415An, variantenVersionen } from "../../dossier/variantenVerlauf.js";
++import { konfliktMitAlternative } from "../../ausfuehrung/konfliktAlternative.js";
++import { schalterAn } from "../../../../lib/schalterKarte.js";
++
++const txt = (v) => (v == null ? "" : String(v)).trim();
++export const NICHT_GEMESSEN = "nicht gemessen";
++
++/** La clé lue par le lecteur de l'écran (karte(k) → true/false), traduite pour le moteur (objet { clé: "an" }). */
++export function verlaufAn(karte = schalterAn) {
++  try { return audit1415An({ [AUDIT_14_15_SCHALTER]: karte(AUDIT_14_15_SCHALTER) === true ? "an" : "aus" }); } catch { return false; }
++}
++
++/** Les versions de chaque option (nom), dans l'ordre d'apparition. → [{ name, versionen, text }] ou null (rien à lire). */
++export function versionenZeilen(d) {
++  const opt = d && Array.isArray(d.optionen) ? d.optionen.filter((o) => o && txt(o.id) && txt(o.name)) : [];
++  if (!opt.length) return null;
++  const varianten = opt.map((o) => ({ id: txt(o.id), name: txt(o.name), parent: txt(o.parent) || null }));
++  const namen = [...new Set(varianten.map((v) => v.name))];
++  return namen.map((name) => {
++    const n = variantenVersionen({ varianten }, name).length;
++    if (!n) return { name, versionen: null, text: `${name}: Version ${NICHT_GEMESSEN}` };
++    return { name, versionen: n, text: n > 1 ? `${name}: Version ${n} (frühere Versionen unverändert)` : `${name}: Version 1` };
++  });
++}
++
++/**
++ * Le bloc de lecture d'un dossier stocké. `pruefung` = ce que la pré-vérification a rendu (peut manquer).
++ * @returns null (clé AUS) | { varianten: [{ name, text }] | null, variantenText, konflikt: { gemessen, text, zeilen: [{ objekt, text, alternative }] } }
++ */
++export function dossierVerlauf(d, pruefung = null, karte = schalterAn) {
++  if (!verlaufAn(karte)) return null;
++  const varianten = versionenZeilen(d);
++  const variantenText = varianten ? null : `Varianten: ${NICHT_GEMESSEN}`;
++  const gemessen = !!d && Array.isArray(d.operationen) && !!pruefung && Array.isArray(pruefung.konflikt);
++  if (!gemessen) return { varianten, variantenText, konflikt: { gemessen: false, text: `Konflikt: ${NICHT_GEMESSEN}`, zeilen: [] } };
++  let r;
++  try { r = konfliktMitAlternative(d, pruefung, { [AUDIT_14_15_SCHALTER]: "an" }); } catch { r = null; }
++  if (!r || !r.aktiv) return { varianten, variantenText, konflikt: { gemessen: false, text: `Konflikt: ${NICHT_GEMESSEN}`, zeilen: [] } };
++  const zeilen = (r.konflikte || []).map((k) => ({ objekt: k.objekt, text: k.text, alternative: k.alternative.text }));
++  return { varianten, variantenText, konflikt: { gemessen: true, text: r.text, zeilen } };
++}
