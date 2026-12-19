@@ -1,6 +1,6 @@
 # POSE-N-PLAN — préparation de la pose n (lecture seule, rien en base)
 
-Fenêtre B, 19.12.2026, sur ordre de COORD (08:34Z). Essai `reprise/pose-1218-n-essai` @ 345b7076f0 ; prod `caa573cb95`.
+Fenêtre B, 19.12.2026, sur ordre de COORD (08:34Z). Essai `reprise/pose-1218-n-essai` @ 345b7076f0 ; prod `43a3f1851e` (les lots C et D n'ont pas de migration : l'arbre des migrations de la prod est celui de caa573cb95).
 Aucune base touchée, aucune migration appliquée. Outils : `scripts/migrations-pose-n/audit.mjs` (lecture git) et `--rejouer` (PGlite en mémoire, chaîne entière, 1639 migrations), plus des contrôles `git ls-tree`.
 
 ## ① Migrations de l'essai absentes de la prod (après 20261218540100), dans l'ordre de pose
@@ -52,7 +52,7 @@ Point réglé (décision 4) : **20261218595400_v2_signal_marken_serverzeit.sql**
 ## ② CLES-APRES-POSE-N consolidé
 
 Ordre : staging → prod → smoke ; valeur = la chaîne "an". **Projekte reste AUS** (le Chef l'allume) : `concept:v2_projekte_deckel_1219`, `planspiel:innen_projekte_1218`, et toute clé « projekte ».
-Les décisions de COORD (CLES-APRES-POSE-N.md, lu sur le bus @ 1f1d2b150e) priment. La colonne « fiche » donne l'**Empfehlung** de la fiche `docs/schalter/*.md` de l'essai. Les clés déjà "an" en prod (CLES-AN-PROD.txt, 08:07Z) sont exclues.
+Les décisions de COORD (CLES-APRES-POSE-N.md, lu sur le bus @ 0e8d0b8830) priment. La colonne « fiche » donne l'**Empfehlung** de la fiche `docs/schalter/*.md` de l'essai. Les clés déjà "an" en prod (CLES-AN-PROD.txt, 08:07Z) sont exclues.
 
 ### Paquets imposés par COORD (inchangés, dans l'ordre)
 
