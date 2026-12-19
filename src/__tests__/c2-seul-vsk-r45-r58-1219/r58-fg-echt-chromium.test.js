@@ -116,7 +116,8 @@ describe("I167d · R58 à l'écran (FgEcht, Chromium, 390)", () => {
     expect(r.porte).toEqual({ faul: "function", leer: [] });
     expect(r.text.trim().length).toBeGreaterThan(0);
     expect(r.fehler).toEqual([]); expect(r.anfragen).toEqual([]);
-    console.log(`[I167d] bouchons=${paket.bouchons.join(",")} mitPatch=${r.mitPatch}`);
+    // I167D_PATCH=1 (worktree + patch 01) / =0 (branche seule) : l'arbre attendu est vérifié, pas deviné
+    if (process.env.I167D_PATCH) expect(r.mitPatch, "arbre").toBe(process.env.I167D_PATCH === "1");
   }, 120000);
 
   it("clés AN, chefin/einsatzleiter/fuhrpark/fahrgemeinschaft : avec le patch « Letzte Analyse: 16.12.2026 15:30 Uhr » + « Auslöser: nicht gespeichert » ; sans, « nicht gelesen » ; jamais nom ni km", async (ctx) => {
