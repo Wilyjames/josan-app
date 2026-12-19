@@ -15,14 +15,17 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { reinheit } from "../../modules/v2/kern/__tests__/reinheit.js";
 
 const ROOT = process.cwd();
-const lies = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+// PAIE_NAME de C (copie exacte, concordance vérifiée par le banc ⑤) : un fichier de paie est écarté par son NOM, avant toute lecture.
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const GELESEN = [];
+const lies = (p) => { if (PAIE_NAME.test(p)) throw new Error(`banc : fichier de paie refusé (${p})`); GELESEN.push(p); return fs.readFileSync(path.join(ROOT, p), "utf8"); };
 const da = (p) => { try { return fs.statSync(path.join(ROOT, p)).isFile(); } catch { return false; } };
 function statischErreichbar(von, nach) {
   const seen = new Set(); const st = [von];
   while (st.length) {
     const m = st.pop(); if (seen.has(m)) continue; seen.add(m);
     if (m === nach) return true;
-    if (!/\.(jsx?|mjs)$/.test(m) || /(^|\/)lohn[^/]*$|^src\/modules\/lohn\/|^src\/lib\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|AbwesenheitenView\.jsx$/i.test(m)) continue;
+    if (!/\.(jsx?|mjs)$/.test(m) || PAIE_NAME.test(m)) continue;   // la paie : écartée par son NOM, jamais lue
     for (const x of lies(m).matchAll(/(?:import|export)\s[^'"`;]*?from\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|;\s*import\s*["']([^"']+)["']/gm)) {
       const s = x[1] || x[2] || x[3]; if (!s || !s.startsWith(".")) continue;
       const b = path.posix.normalize(path.posix.join(path.posix.dirname(m), s));
@@ -99,5 +102,70 @@ describe("③ clé AUS, porte posée : le lecteur d'hier", () => {
     expect(sicht.aktuellerLeser()).toBe(L);
     expect(typeof rechteStand()).toBe("number");
     await warte(); expect(c.n).toBe(0);
+  });
+});
+
+// ④ DOSSIER/COORD 19.12 : supabase.js l.581 charge vertretungSicht1219.js SANS condition (la carte des clés n'est pas encore lue
+//    au démarrage : une pose conditionnelle rendrait la clé AN inopérante). Preuve que, clé AUS, la porte posée est INERTE :
+//    pour une suite de profils et de changements de droits, le lecteur est identique (valeur, identité du mémo, clé de mémo)
+//    à celui d'un monde où la porte n'est JAMAIS posée (sans src/supabase.js) ; aucune lecture, aucun fetch.
+//    Contre-épreuve : une porte NON inerte posée dans le même monde est vue par la même comparaison.
+async function spur(sicht, rechteStand) {
+  const { akteurLeserSetzen } = await import("../../lib/akteurKarte.js");
+  const { setRechteZeilen } = await import("../../lib/rechteSpeicher.js");
+  const out = [];
+  for (const [drole, zeilen] of [
+    ["einsatzleiter", null], ["fuhrpark", null], ["chefin", [{ rolle: "geschaeftsfuehrung", permission: "ansicht.plan" }]],
+    ["mitarbeiter", null], ["", null], ["einsatzleiter", [{ rolle: "einsatzleiter", permission: "ansicht.antr" }]]]) {
+    if (zeilen) setRechteZeilen(zeilen);
+    akteurLeserSetzen(() => ({ name: "Probe", drole }));
+    const a = sicht.aktuellerLeser(); const b = sicht.aktuellerLeser();
+    out.push({ drole, L: JSON.parse(JSON.stringify(a)), memo: a === b, schluesselTyp: typeof rechteStand(), hatVertretung: "vertretung" in a });
+  }
+  return out;
+}
+describe("④ clé AUS : la porte posée au démarrage est inerte (= jamais posée)", () => {
+  it("même suite de lecteurs qu'un monde SANS porte ; aucune lecture ; aucun fetch", async () => {
+    const fetchSpy = vi.fn(); vi.stubGlobal("fetch", fetchSpy);
+    const ohne = await welt({ mitHost: false, an: false });
+    const a = await spur(ohne.sicht, ohne.rechteStand);
+    vi.unstubAllGlobals(); vi.stubGlobal("fetch", fetchSpy);
+    const mit = await welt({ mitHost: true, an: false });
+    await import("../../modules/v2/anschluss/vertretungSicht1219.js");   // le module chargé par supabase.js est évalué : la porte EST posée
+    await warte(); await warte();
+    const b = await spur(mit.sicht, mit.rechteStand);
+    await warte(); await warte();
+    expect(b).toEqual(a);
+    expect(mit.c.n + ohne.c.n).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    // preuve que la porte était bien posée dans ce monde : la même clé passée AN → la lecture part
+    const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
+    const { akteurLeserSetzen } = await import("../../lib/akteurKarte.js");
+    schalterLeserSetzen(() => ({ "fix:vertretung_ende_1219": "an" })); akteurLeserSetzen(() => ({ name: "Probe", drole: "einsatzleiter" }));
+    await vi.waitFor(() => { mit.sicht.aktuellerLeser(); expect(mit.c.n).toBe(1); }, { timeout: 5000, interval: 5 });
+  });
+  it("contre-épreuve : une porte NON inerte (clé ignorée) dans le même monde → la comparaison la voit", async () => {
+    const ohne = await welt({ mitHost: false, an: false });
+    const a = await spur(ohne.sicht, ohne.rechteStand);
+    const mit = await welt({ mitHost: true, an: false });
+    await import("../../modules/v2/anschluss/vertretungSicht1219.js");
+    mit.sicht.vertretungPorteSetzen({ mit: (L) => (L && L.profil ? { ...L, vertretung: [{ profil: "fuhrpark", bis: null }] } : L), stand: () => 1 });
+    const b = await spur(mit.sicht, mit.rechteStand);
+    expect(b).not.toEqual(a);
+  });
+});
+
+describe("⑤ paie : PAIE_NAME de C, aucun fichier de paie lu par ce banc", () => {
+  it("PAIE_NAME est la copie exacte de celle de C (ergebnis-1218, d2-alt-spuren.mjs) et couvre maLohnSicht.js", () => {
+    const quelle = fs.readFileSync(path.join(ROOT, "src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx"), "utf8");
+    expect(quelle).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
+    for (const p of ["src/lib/lohnPruefung.js", "src/modules/lohn/x.js", "src/x/maLohnSicht.js", "src/lib/woche.js", "src/AbwesenheitenView.jsx", "src/lib/vertretungQuelle.js"]) expect(PAIE_NAME.test(p), p).toBe(true);
+  });
+  it("contre-épreuve : après le parcours ① (main.jsx → …), 0 fichier de paie lu ; une lecture de paie est refusée", () => {
+    GELESEN.length = 0;
+    statischErreichbar("src/main.jsx", "src/modules/v2/anschluss/vertretungSicht1219.js");
+    expect(GELESEN.length).toBeGreaterThan(50);   // le parcours a bien lu l'app
+    expect(GELESEN.filter((p) => PAIE_NAME.test(p))).toEqual([]);
+    expect(() => lies("src/lib/woche.js")).toThrow(/paie refusé/);
   });
 });

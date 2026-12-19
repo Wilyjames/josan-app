@@ -31,10 +31,9 @@ const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZE
 // src/__tests__/c2-aus-octet-global-1219 (« A/P · lageVoll ») : 0f091c6ddc C LANGUE (« » → „ “, banc krise/sprache-1219)
 // et a131179421 NULL-STATT-0 (data-v2l-gesamt, banc lage/lage-null-1218). Ils sont reportés dans la BASE, littéralement,
 // chacun une seule fois et présent tel quel dans l'hôte d'aujourd'hui : tout le reste du rendu reste comparé à l'octet.
-const C1_NACH_BASIS = [
-  ["0f091c6ddc", "Stornos stehen in « Schichten prüfen »", "Stornos stehen in „Schichten prüfen“"],
-  ["a131179421", '<span className="v2e-leise">{liste.gesamt} · ', '<span className="v2e-leise" data-v2l-gesamt="">{liste.gesamt} · '],
-];
+// 19.12 (V2-SELBST, ordre COORD) : ces deux écarts sont désormais sous fix:lage_voll_c1_1219 ; clé AUS (la carte de ce banc) = la base telle
+// quelle, plus rien à y reporter.
+const C1_NACH_BASIS = [];
 const basisMitC1 = (src) => C1_NACH_BASIS.reduce((s, [sha, alt, neu]) => {
   if (s.split(alt).length !== 2) throw new Error(`${sha} : « ${alt} » absent ou multiple dans la base`);
   if (!lies(HOST).includes(neu.split("{")[0])) throw new Error(`${sha} : « ${neu} » absent de l'hôte`);
