@@ -10,8 +10,8 @@ Elle n'agit que si quatre conditions sont réunies :
 
 **Empfehlung: an**, en même temps que `concept:v2_zwilling_echt_1218`. Sans elle, Büro et Strategie réels sont inatteignables (constat I167b, banc allumage-21 ④).
 
-**Profil** : Geschäftsführung, Büro, Disposition, Einsatzleitung — tout compte avec un profil du bureau.
-Le Mitarbeiter, ou un compte sans profil, voit l'écran d'hier (« Szenarien · nicht gelesen ») et rien d'autre.
+**Profil** : Geschäftsführung, Büro, Disposition, Einsatzleitung — jedes Konto mit einem Büro-Profil. Mitarbeiter
+(oder ein Konto ohne Profil) sieht das Bild von gestern („Szenarien · nicht gelesen“) und sonst nichts.
 
 **Rückweg** : clé absente ou ≠ "an" → `echtZugangDazu(el)` rend `el` lui-même (même objet). L'App est identique à l'octet (banc `src/__tests__/c2-seul-zwilling-echt-zugang-1219`, ①). Rien n'est écrit en base, aucune migration.
 
