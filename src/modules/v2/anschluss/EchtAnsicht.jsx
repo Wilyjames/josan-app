@@ -10,7 +10,7 @@
 //  Données : l'état déposé par le relais du Wochenplan (appStand.js) ; calculs : echt.js (moteurs V2 en prod).
 //  Lecture seule : aucun bouton n'écrit, n'envoie, ne réserve ni n'affecte.
 // ============================================================
-import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js";
+import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js"; import { useDossierWarum } from "../ansicht/dossierwarum/useDossierWarum.jsx";   // K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null, le Wochenplan d'avant)
 import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
@@ -35,7 +35,7 @@ export function EchtWochenplan() {
   const stand = useAppStand();
   const L = useLeser();
   const d = useMemo(() => planSicht(L.darf.plan ? echterPlan(stand, { heute: heuteIso() }) : null, L), [stand, L]);
-  const [auf, setAuf] = useState(() => fallStart((d.zeilen || []).map((x) => [x.id, x.verdikt && x.verdikt.id])));   // V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : null)
+  const [auf, setAuf] = useState(() => fallStart((d.zeilen || []).map((x) => [x.id, x.verdikt && x.verdikt.id]))); const D = useDossierWarum({ zeilen: d.zeilen || [], auf, setAuf, von: d.von, bis: d.bis });   // V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : null) ; K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null)
   const z = auf ? d.zeilen.find((x) => x.id === auf) : null;
   return (
     <section className="v2e" aria-label={tt("Wochenplan · Verdikte")} data-anker="v2.wochenplan.band" data-echt="">
@@ -67,9 +67,9 @@ export function EchtWochenplan() {
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
             <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{z.verdikt.kurz}</span></p>
             {z.verdikt.v1 ? <p className="v2e-leise" data-v2-v1="">{tt(z.verdikt.v1)}</p> : null}
-            <SignalMarken stand={stand} engagementId={z.id} profil={L.profil} />
+            <SignalMarken stand={stand} engagementId={z.id} profil={L.profil} />{D ? D.knopf(z) : null}
           </VerdiktBlock>
-        ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
+        ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}{D ? D.ansicht : null}
         {d.buero && d.buero.verdikte && d.buero.verdikte.length ? (
           <details data-v2-buero="">
             <summary>{tt("Büro · Funktion je Tag")}</summary>
