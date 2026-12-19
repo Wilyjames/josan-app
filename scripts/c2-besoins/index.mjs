@@ -42,7 +42,7 @@ export const TETES = [
   { id: "nb", branche: "reprise/pose-1218-n-essai", fixe: "18ee6e1b94", nom: "n @18ee6e1b94 (chaîne I130)" },
   { id: "nd", branche: "reprise/pose-1218-n-essai", fixe: "87de432854", nom: "n @87de432854 (I130 suite)" },
   { id: "nc", branche: "reprise/pose-1218-n-essai", fixe: "492ef8c0d9", nom: "n @492ef8c0d9 (I130c)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "3d0981f0ad", nom: "n @3d0981f0ad (tête du jour, I130e)" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "a75a845981", nom: "n @a75a845981 (tête du jour, I130e)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
@@ -538,6 +538,8 @@ export const PATCHS = [
 // I130e (tête 3d0981f0ad) : patchs de la chaîne devenus SANS OBJET — pruefen 8/8 sur la tête nue (C1 a complété les fiches),
 // eg-02 déjà dans la tête (kopie-stand-null-1219 dans la liste exacte).
 const I130E_N = Object.fromEntries(["fp-03", "ap-05s", "i151-01", "fr-01c", "ap-05oc", "fr-05"].map((id) => [id, "SANS OBJET sur 3d0981f0ad : c2-fichen/pruefen 8/8 sur la tête nue (fiches complétées par C1) ; le patch conflit sur les fiches"]));
+I130E_N["n2-02"] = "SANS OBJET sur a75a845981 : C1 T4 (148ef6673c…c5af0e6114) donne à la Lage le RÉSULTAT de la semaine (leitstandPremium/lageWoche.js, lageErgebnis.js) ; le port lageRechnenPort conflit sur V2LageKopf/V2LageVoll";
+I130E_N["n2-02bc"] = "DÉJÀ DEDANS sur a75a845981 (C1 dfb92faa45 : V2LageKopf/V2LageVoll sortis de ROUGE_JSX)";
 I130E_N["fp-00"] = "REMPLACÉ par fp-00e sur bb612c980c (conflit sur messung-schalter-manifest.mjs avec la variante C1 50dd612fee d'I154h)";
 I130E_N["a54-03"] = "SANS OBJET sur bb612c980c : audit54 18/18 sur la tête nue (C1 70d19e6f12 : le garde cherche l'import d'audit54Tor, pas le mot)";
 I130E_N["eg-02"] = "DÉJÀ DEDANS sur 3d0981f0ad (kopie-stand-null-1219 dans la liste exacte d'ergebnis-1218 ①)";
