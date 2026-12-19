@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B) — mis à jour toutes les 10 min
 
-**Mise à jour** : 18.12.2026, 22:38 UTC (K4 déjà fait par QUELLEN ; PILOT-COHÉRENCE PRÊT a67f20eaa8)
+**Mise à jour** : 18.12.2026, 23:06 UTC (POSE N À BLANC en cours : reprise/pose-1218-n-essai acbc9565d5 ; série UTC + Berlin en cours ; besoins-c2 en attente du sha final)
 **Branches** :
 - `reprise/ablaeufe-katalog-1217` : B1 à LOT 52 (3293bf48d9) ;
 - `reprise/b51-auto-max-1217` : LOT 51 et 51b, partie de pose-1217-i (202000 et 202100 POSÉES en prod, clé auto_max AN) ;
@@ -109,3 +109,9 @@ Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT
 - Build factice seulement. Tests avec `NODE_OPTIONS=--max-old-space-size=4096`, un fichier à la fois, --maxWorkers=1, UTC et Berlin.
 - Aucun sous-agent ni workflow.
 - Toutes les 10 min : (1) WIP poussé sur la branche ; (2) ce fichier sur `reprise/plan-1217` (worktree séparé, ce seul fichier).
+- `reprise/pose-1218-n-essai` : POSE N À BLANC depuis pose m 0c73d7f661 (+ tête 2a5c88e806) — 14 fusions faites (journal des conflits dans docs/plan-1217/POSE-N-ESSAI.md à venir) ; besoins-c2 en attente du PRÊT QUELLEN ;
+
+## 19.12 00:35 UTC — LOT projekte-deckel PRÊT
+- reprise/b-projekte-deckel-1218 @ 48e8da908d : client pj ≤ 2 (paie ≤ 1, déjà existant), ln.nachtragAbrechnen ≤ 2 ; migration 20261218600000_projekte_deckel + inverse exact (sauvegarde), 202200 figée (autoMax.202200.json).
+- Audit DOSSIER --rejouer : 0 défaut. Série ciblée 89 fichiers UTC+Berlin : 87/89 verts dans chaque fuseau. Rouges déjà sur la base (b6bis 520000, registre-recette audit-terrain), corrigés dans la pose m. Build factice 156 assets, 0 hôte.
+- Ensuite : pose n essai, fin de la série vague 2 (284/440 UTC), puis Berlin limité, vague 4.

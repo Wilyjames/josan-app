@@ -15,16 +15,16 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 7 | reprise/dossier-g7-1218 | 35762a32ed | DOSSIER | migration 540200 |
 | 8 | reprise/dossier-540300-1218 | db527c919e | DOSSIER | migration 540300 (après 540200 ; son banc c2 remplace la version it.fails) |
 | 9 | reprise/besoins-c2-1218 | af7f886ac3 | QUELLEN+DOSSIER | |
-| 10 | reprise/v2-raccord-audit16-1218 | aba672498a | RACCORD | |
+| 10 | reprise/v2-raccord-audit16-1218 | 0e38f41661 | RACCORD | |
 | 11 | reprise/v2-g3-parallel-1218 | 5b38f54e1f | V2 | contient G5 |
 | 12 | reprise/planspiel3-e8b-1218 | 67b698fb5f | PLANSPIEL-3 | |
 | 13 | reprise/planspiel2-d1-1218 | e454bb7716 | PLANSPIEL-2 | APRÈS e8b ; contient E3 |
-| 14 | reprise/planspiel2-ablauf-innen-1218 | 3250f1c3e0 | PLANSPIEL-2 | 700 intérieurs |
+| 14 | reprise/planspiel2-ablauf-innen-1218 | 69fbf7081e | PLANSPIEL-2 | 700 intérieurs |
 | 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
-| 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | AVANT planspiel3-f43 |
-| 17 | reprise/planspiel3-f43-1218 | (nouveau sha à venir) | PLANSPIEL-3 | garde commune _innen.js |
-| 18 | reprise/planspiel3-abdeckung-1218 | 12f3fdad8d | PLANSPIEL-3 | |
-| 19 | reprise/p-liste-1218 | 4c6e7dec13 (+ suite) | P | liste suit KW + couche |
+| 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | contenu dans 17 (ne pas fusionner seul) |
+| 17 | reprise/planspiel3-f43-1218 | e862459bef | PLANSPIEL-3 | garde commune _innen.js |
+| 18 | reprise/planspiel3-abdeckung-1218 | 385b40850d | PLANSPIEL-3 | contient 15 (KW) + 16/17 (f43) ; ort.kanal ouvre Signale |
+| 19 | reprise/p-liste-1218 | 3637b76e14 | P | liste suit KW + couche |
 | 20 | reprise/v2-mz-lotc-1218 | 48b34b50f5 | MZ | |
 | 21 | reprise/v2-mz-audit104-1218 | 6d32d6b8d7 | MZ | |
 | 22 | reprise/terrain-ma-echt-1218 | a131179421 | TERRAIN | crash Heute MA + Lage 0 |
@@ -33,12 +33,37 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 25 | reprise/wochenplan-gleichzeitig-1218 | cb1335c8dc | ROUGES | |
 | 26 | reprise/rouges-chunk-1218 | 0746dbb384 | ROUGES | |
 | 27 | reprise/rouges-403-1218 | (à venir) | ROUGES | migration 560000 |
-| 28 | reprise/c-couverture-1218 | d063044788 (+ suite) | C | bancs seulement |
+| 28 | reprise/c-couverture-1218 | cf7c38990f | C | bancs seulement |
 | 29 | reprise/fuhrpark-gleichzeitig-1218 | (à venir) | TERRAIN | |
-| 30 | reprise/b-projekte-deckel-1218 | (à venir) | B | avant tout pont_1218 |
-| 31 | reprise/v2-mz-e7-1218 | (à venir) | MZ | |
+| 30 | reprise/b-projekte-deckel-1218 | 73ac59f6cd (série en attente) | B | avant tout pont_1218 |
+| 31 | reprise/v2-mz-e7-1218 | 26ad4b7318 | MZ | |
 | 32 | reprise/dossier-signale-sicht-1218 | 92745bcddb | DOSSIER | |
 | 33 | reprise/b-k4 — sans objet (K4 déjà dans pose m) | — | — | |
+| 34 | reprise/quellen-verboten-1218 | 76659753e6 | QUELLEN | lookbehindErsatz.js + ficheSaeubern.js |
+| 35 | reprise/dossier-signale-alle-1218 | 22ea1e50d6 | DOSSIER | contient 9593aed09e ; KOORD_ENTSCHEIDUNG_1219 (11 types) |
+| 36 | reprise/vitesse3-1218 | 967427600f | SELBST | perf:start_schlank_1218 ; Leitstand via LEITSTAND_ERGAENZUNGEN |
+| 37 | reprise/dossier-wochen-montag-1218 | 3482bb771c | DOSSIER | bug prod zwilling/echt.js:97 lundi UTC |
+| 38 | reprise/planspiel3-sicht-ma-1218 | (à venir) | PLANSPIEL-3 | après 17 ; fuites MA F52 |
+| 39 | reprise/dossier-k1-zweiter-fix-1218 | 212ce1471f | DOSSIER | migration 570000, après 1 (F49-2) |
+| 40 | reprise/dossier-lage-umfang-fix-1218 | c2ef09a5d2 | DOSSIER | après 4 (F49-3) |
+| 41 | reprise/dossier-g5-number-1218 | 74f573379e | DOSSIER | après 11 (F49-4) |
+| 42 | reprise/c-probe-fix-1218 | (à venir) | C | après P-A 0e7fefbfbd (F49-1) |
+| 43 | reprise/quellen-compat-ios-1218 | 8c114b5dda | QUELLEN | garde compat-ios-build |
+| 44 | reprise/mz-ios-pdf-1218 | (à venir) | MZ | pdf.js worker + BroadcastChannel (peut-être pose m) |
+| 45 | reprise/planspiel2-nurselbst-1218 | 9f6a7ec25c | PLANSPIEL-2 | M1–M9 |
+| 46 | reprise/p-f37-1218 | 1a2fe5e05a | P | concept:v2_bestaetigung_verantwortlich_1219 ; KriseChronik 6 lignes complétées |
+| 47 | reprise/p-signal-innen-1218 | (à venir) | P | intérieurs des 5 signaux sans intérieur |
+| 48 | reprise/raccord-zwei-tabs-c1-1218 | (à venir) | RACCORD | F48 a/b/c, migrations 580000+ |
+| 49 | reprise/dossier-r6-zwei-tabs-1218 | 50213c418f (contient g7 35762a32ed) | DOSSIER | F48-3, migration 590000 |
+| 50 | reprise/planspiel2-signale-szene-1218 | 32efa4d44d | PLANSPIEL-2 | 47 sig.* reliés à l'intérieur Signale (+5 de P à venir) |
+| 51 | reprise/start-rpc-1218 | b70495d079 | SELBST | banc start-rpc 273 appels |
+| 52 | reprise/planspiel3-sicht-ma-1218 | ec232e78a3 (PRÊT à venir, sur nurSelbst) | PLANSPIEL-3 | F52 P1/L1/B1 |
+| 53 | reprise/c-probe-fix-1218 | 4aa7b552bd (sécurité en cours) | C | remplace la ligne 42 |
+| 54 | reprise/raccord-zwei-tabs-c1-1218 | 3f245fef9b | RACCORD | remplace la ligne 48 |
+| 55 | reprise/dossier-migrations-pose-n-1218 | 6c9373a01f | DOSSIER | outil d'audit (pas d'app) |
+| 56 | reprise/dossier-c2-patchs-1218 | da0351a8bd | DOSSIER | patchs c2 SQL 01-05 (595000-595400) + R2/R3 + JS 01 ; après 540300 ; conflits speicher.js à unir avec 590000/G7 |
+| 57 | reprise/dossier-c2-patchs-n-1218 | 00702d4079 | DOSSIER | SQL 07 (595600, fix:ereignis_frist_vorwaerts_1219) + F50 garde bureau ; après 503600 |
+| 58 | reprise/b-projekte-deckel-1218 (migration) | (à venir) | B | migration 20261218600000 projekte_deckel |
 
 ## Compte 2
-Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
+Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).

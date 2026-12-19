@@ -7,9 +7,10 @@
 import { neuMalen } from "./neuMalen.js";
 export { quellenLesen } from "./quellen.js";
 import { werteAus } from "./werte.js";
-import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
+import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
-import { einstellenBauen, eingabeAus } from "./gestenBruecke.js";
+import { projekteDerWoche } from "./quellenLeser.js";
+import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert } from "./gestenBruecke.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -35,6 +36,8 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
   app.werte = Object.keys(w).length ? w : null;
   app.meineSchritte = schritteAusLesen(lesen.ablaeufe, q.meinZwilling);
+  // HOTFIX 16.12 : les vrais projets de la semaine (au plus 3) à la place des chantiers inventés ; null = pas lu
+  try { app.projekte = projekteDerWoche(q.leitstand || null, heute); } catch { app.projekte = null; }
   app.lesen = lesen;
   // O7 : un chunk à part (fiche.js + son relevé, ≈ 140 ko gz), attendu à l'ouverture de l'onglet. KORREKTUR 16.12 (lot 3) : le
   // chargement « à la demande » du lot 1 est retiré — tant que la fiche n'était pas là, la ville retombait sur le nom de la
@@ -42,6 +45,18 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   let lesenFiche = null; try { ({ lesenFiche } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }
   app.fiche = ficheLeser(lesenFiche, q, { profil, heute });
   app.rechte = rechte;
+  // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement
+  // quand la ville est à l'écran et l'onglet visible ; elle s'arrête d'elle-même quand la ville n'existe plus. Aucun canal neuf.
+  app._q = q; app._profil = profil; app._heute = heute;
+  if (!app._relesen && typeof window !== "undefined") {
+    const tick = async () => {
+      if (!document.querySelector(".ps1215")) { app._relesen = null; return; }
+      app._relesen = setTimeout(tick, 60000);
+      if (document.hidden || !document.querySelector(".ps1215 .pl-svg")) return;
+      try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); } } catch { /* lecture tombée : rien ne bouge */ }
+    };
+    app._relesen = setTimeout(tick, 60000);
+  }
   const nachher = () => appDatenLaden(app, profil, laden).then(neuMalen);
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });
   // O5 : la ville pose un conteneur dans l'onglet « Einstellen » d'une fiche ; l'hôte y monte <Einstellen/> (un seul à la fois)
@@ -49,15 +64,23 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const porten = {
     quellen: { soll: { soll: q.soll && Array.isArray(q.soll.soll) ? q.soll.soll : [], historie: d && d.historie && Array.isArray(d.historie.zeilen) ? d.historie.zeilen : [], gemessen: null },
       selbst: { lesen: q.selbst || null }, fristen: { fristen: q.regler && Array.isArray(q.regler.fristen) ? q.regler.fristen : [] },
-      vertretung: { matrix: q.regler && Array.isArray(q.regler.matrix) ? q.regler.matrix : [] }, netz: { verlauf: q.netzVerlauf || null } },
-    eingabeAus: (k, v) => eingabeAus(k, v, q),
-    wert: (k) => (app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined),
+      vertretung: { matrix: q.regler && Array.isArray(q.regler.matrix) ? q.regler.matrix : [] }, netz: { verlauf: q.netzVerlauf || null },
+      // REPRISE 16.12. : la lecture zwilling_autonomie_lesen, toujours la DERNIÈRE (après un « Ja », nachher relit tout)
+      get autonomie() { return (app._q && app._q.autonomie) || null; } },
+    eingabeAus: (k, v) => eingabeAus(k, v, app._q || q),
+    // la valeur d'aujourd'hui : relue à chaque rendu (après « Ja », la Stufe lue de nouveau s'affiche)
+    wert: (k) => { const a = autonomieWert(k, app._q && app._q.autonomie); if (a !== undefined) return a; return app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined; },
     nachher,
   };
+  // REPRISE 16.12. (Chefin) : sur la fiche d'un signal (« sig.<regel> ») ou d'une ligne du catalogue (« kat.<id> »), la ligne
+  // « Wie selbstständig bei diesem Signal » (geste autonomie). Les autres éléments : rien de plus.
+  app.einstellenZusatz = (id, o = {}) => { try { return einstellenZusatz(id, { lesen: app.lesen, autonomie: app._q && app._q.autonomie, lohn: !!(o && o.lohn) }); } catch { return []; } };
   app.einstellenMontieren = (el, element) => {
     try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }
     if (!el) return;
-    try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={element} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
+    const zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
+    const el2 = zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element;
+    try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
   };
   return app;
 }

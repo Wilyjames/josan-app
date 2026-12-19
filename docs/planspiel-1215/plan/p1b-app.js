@@ -13,7 +13,8 @@
   // Dans l'app, la ville parle comme la maquette validée : ni « Soll », ni « Glied », ni « Regelkreis », « Engpass », « Lücke »,
   // « Totzeit », « Quelle », « Median », « Beobachter » ; et jamais un identifiant (clé, RPC, fichier) : il disparaît, et un
   // texte qui n'était qu'identifiant devient « nicht gelesen ». Appliqué à CHAQUE texte peint dans la ville (observateur plus bas).
-  const VOKAB = [[/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
+  const VOKAB = [[/\bViertel Baustellen? [ABC]\b/g, "Viertel der Baustellen"], [/\bBaustellen A · B · C\b/g, "Projekte der Woche"], [/\bBaustellen? [ABC]\b/g, "Baustelle"],   // HOTFIX 16.12 : aucun chantier inventé nommé dans l'app
+    [/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
     [/\b[Ee]in Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inen Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inem Engpass\b/g, "einer knappen Stelle"],
     [/\b([Dd])as Glied\b/g, "$1er Bahnhof"], [/\b([Jj])edes Glied\b/g, "$1eder Bahnhof"], [/\b([Ee])in Glied\b/g, "$1in Bahnhof"], [/\bBeobachtern?\b/g, "Zuschauer"],
     [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
@@ -66,7 +67,9 @@
   // ce qui manque : jamais un identifiant à l'écran (O11, REPRISE) — seulement les mots lisibles, sinon « nicht gelesen »
   const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = [...new Set(n.map((x) => (typeof x === "string" ? x : x && (x.was || x.text || ""))).map((t) => wortSauber(String(t || ""))).filter((t) => t && t !== NG && /\s/.test(t)))]; return `<p class="pl-hinweis">${w.length ? `Nicht gelesen: ${esc(w.slice(0, 4).join(" · "))}${w.length > 4 ? " …" : ""}` : "Ein Teil davon: nicht gelesen."}</p>`; };
   const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t = esc(txt(e && (e.text || e.titel || e.name))); const x = e && (e.extra || e.satz || e.grund); return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
-  const liste = (l) => (l && l.length ? `<div class="pl-liste">${l.map((e) => zeile(e)).join("")}</div>` : "");
+  // HOTFIX 16.12 : un renvoi vers un chantier inventé (bs.A/B/C) devient le vrai projet de la semaine, ou disparaît
+  const bsEcht = (e) => { const m = e && typeof e.ziel === "string" ? /^bs\.([ABC])$/.exec(e.ziel) : null; if (!m && !(e && /\bBaustellen? [ABC]\b/.test(String(e.text || "")))) return e; const P = PL.appProjekte ? PL.appProjekte() : null, pr = m && P ? P["ABC".indexOf(m[1])] : null; return pr ? { ...e, text: pr.name } : null; };
+  const liste = (l) => { const L = (l || []).map(bsEcht).filter(Boolean); return L.length ? `<div class="pl-liste">${L.map((e) => zeile(e)).join("")}</div>` : ""; };
   // Un texte de la MAQUETTE (relevé, visite, étiquette) : ses quantités ne sont pas lues dans l'app → « nicht gelesen ».
   // Restent : les numéros de structure (Bahnhof 3, Glied 3, Stufe 2, Schritt 2 von 5 d'une visite), les noms.
   const MENGE = /(?:[~≈±+−-]\s*)?\d[\d.,]*\s*(?:%|Std\.?|Stunden|h\b|Fälle|Fall|Werktage?n?|Tage?n?|Wochen?|Schichten|Schicht|Abläufe|Ablauf|Schritte|Signale|Zeilen|Einstellungen|Personen|Mitarbeiter(?:innen)?|Hebel|Ziele|offen|Uhr|€|Euro|Belege|Fahrzeuge|Baustellen|Profile|Regeln|Drähte|Mal)\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b\d{1,2}:\d{2}\b/g;
@@ -141,6 +144,13 @@
   }
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
+    const bs = /^bs\.([ABC])$/.exec(id);
+    if (bs) {   // HOTFIX 16.12 : un chantier = un vrai projet de la semaine (Leitstand) ; jamais « Baustelle A/B/C »
+      const P = PL.appProjekte(), pr = P ? P["ABC".indexOf(bs[1])] : null;
+      if (!pr) return { familie: "Projekt der Woche", name: P ? "Kein Projekt" : "Projekte der Woche", kurz: "", pille: null, inhalt: leer(P ? "Diese Woche ist hier kein Projekt geplant." : undefined), keine: true };
+      const zeile = (g) => [(PL.A && PL.A.glied && PL.A.glied(g.nr) ? PL.A.glied(g.nr).label : `Bahnhof ${g.nr}`), g.nr === 6 ? "Lohn · nur sichtbar" : g.gemessen && g.wirksam != null ? `${PL.zahl(g.wirksam)} Std.${g.verlust ? ` · es fehlen ${PL.zahl(g.verlust)} Std.` : ""}` : "nicht gemessen"];
+      return { familie: "Projekt der Woche", name: pr.name, kurz: "aus dem Leitstand", pille: null, inhalt: reiter === "was" ? `<div class="pl-echt">${dl(pr.glieder.map(zeile))}</div>` : leer(), keine: reiter !== "was" };
+    }
     const f = fiche(id);
     if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
     const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
@@ -206,14 +216,32 @@
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
   // (« nicht gelesen » dans « Was läuft? »), jamais les dossiers inventés de l'Übungswelt.
+  // HOTFIX 16.12 (Chefin) : plus aucun chantier inventé — les vrais projets de la semaine (Leitstand), null = pas lu
+  PL.appProjekte = () => { const A = APP(); return A ? (Array.isArray(A.projekte) ? A.projekte : null) : undefined; };
   PL.appLeben = () => {
     const A = APP(); if (!A || !A.lesen) return null;
     const L = A.lesen.laeuft, st = L && L.stand, hat = (p) => !!p && PL.ORT.has(`prof.${p}`);
     const erstes = (s) => (s && Array.isArray(s.profile) ? s.profile.find((p) => p !== "lohn" && hat(p)) || null : null);
     const zuege = (L && Array.isArray(L.laeuft) ? L.laeuft : []).filter((d) => d && !d.lohn && d.jetzt && erstes(d.jetzt)).slice(0, 24)
-      .map((d) => ({ id: `prof.${erstes(d.jetzt)}`, name: sauber(String(d.name || "Ablauf")), von: erstes(d.jetzt), nach: erstes(d.naechster), zustand: d.zustand === "ueberfaellig" ? "eng" : d.zustand === "wartet" ? "zb" : "ok",
+      .map((d) => ({ key: String(d.key || ""), nr: d.jetzt.nr, seit: d.seit || null, id: `prof.${erstes(d.jetzt)}`, name: sauber(String(d.name || "Ablauf")), von: erstes(d.jetzt), nach: erstes(d.naechster), zustand: d.zustand === "ueberfaellig" ? "eng" : d.zustand === "wartet" ? "zb" : "ok",
         text: d.zustand === "ueberfaellig" ? "überfällig" : d.zustand === "wartet" ? "wartet" : "läuft", ort: `prof.${erstes(d.jetzt)}` }));
     return { gelesen: !!(st && st.gelesen && st.gelesen.liste), zuege, autopilot: st && typeof st.autopilot === "boolean" ? st.autopilot : null };
+  };
+  // FIDÉLITÉ 16.12 : la ville ne bouge que sur un FAIT observé entre deux lectures (un dossier passe au pas suivant, démarre ou
+  // se termine), avec son heure ; jamais en boucle. L'heure : celle du dernier pas fait (tâche lue), sinon l'heure à laquelle
+  // la relecture l'a vu, dite « erkannt ».
+  let ZUVOR = null;
+  const uhr = (iso) => { try { const d = new Date(iso); return Number.isFinite(d.getTime()) ? new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }).format(d) : null; } catch { return null; } };
+  PL.appFakten = () => {
+    const L = PL.appLeben ? PL.appLeben() : null; if (!L || !L.gelesen) return [];
+    const jetzt = new Map(L.zuege.map((z) => [z.key, z])), F = [];
+    if (ZUVOR) {
+      for (const [k, z] of jetzt) { const v = ZUVOR.get(k), zeit = z.seit ? `um ${uhr(z.seit)}` : `erkannt um ${uhr(new Date().toISOString())}`;
+        if (!v) F.push({ art: "start", von: null, nach: z.von, z, text: `${z.name} · Schritt ${z.nr} · ${zeit}` });
+        else if (v.nr !== z.nr || v.von !== z.von) F.push({ art: "weiter", von: v.von, nach: z.von, z, text: `${z.name} · Schritt ${z.nr} · ${zeit}` }); }
+      for (const [k, v] of ZUVOR) if (!jetzt.has(k)) F.push({ art: "ende", von: v.von, nach: null, z: v, text: `${v.name} · nicht mehr unterwegs · erkannt um ${uhr(new Date().toISOString())}` });
+    }
+    ZUVOR = jetzt; return F;
   };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };

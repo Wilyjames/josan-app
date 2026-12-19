@@ -82,7 +82,7 @@ describe("① droits serveur figés ↔ supabase/migrations", () => {
   });
 
   it("chaque geste : la fonction serveur appelée, sa garde (fichier:ligne), la lecture du droit", () => {
-    expect(SERVER.gesten.map((g) => g.id)).toEqual(["soll", "selbst", "fristen", "vertretung", "netz"]);
+    expect(SERVER.gesten.map((g) => g.id)).toEqual(["soll", "selbst", "fristen", "vertretung", "netz", "autonomie"]);
     for (const g of SERVER.gesten) {
       for (const r of g.rpc) {
         stelleStimmt(r.datei, r.zeile, r.text);
@@ -111,8 +111,8 @@ describe("① droits serveur figés ↔ supabase/migrations", () => {
 
 describe("② la matrice attendue et RECHTE-MATRIX.md", () => {
   const z = matrix();
-  it("15 profils × (5 gestes + 3 gris) ; chacun voit tout", () => {
-    expect(z).toHaveLength(15 * 8);
+  it("15 profils × (6 gestes + 3 gris) ; chacun voit tout", () => {
+    expect(z).toHaveLength(15 * 9);
     expect(z.every((r) => r.sieht === true)).toBe(true);
     expect(new Set(z.map((r) => r.profil)).size).toBe(15);
   });
@@ -125,7 +125,8 @@ describe("② la matrice attendue et RECHTE-MATRIX.md", () => {
     }
     expect(z.filter((r) => r.einstellung === "selbst" && r.darf).map((r) => r.profil)).toEqual(["chefin"]);
     expect(z.filter((r) => ["lohn", "machbarkeit", "lexoffice"].includes(r.einstellung)).every((r) => !r.darf && /^Grau/.test(r.grund))).toBe(true);
-    expect(z.filter((r) => r.darf)).toHaveLength(9);
+    expect(z.filter((r) => r.darf)).toHaveLength(10);
+    expect(z.filter((r) => r.einstellung === "autonomie" && r.darf).map((r) => r.profil)).toEqual(["chefin"]);
   });
   it("RECHTE-MATRIX.md est à jour (régénérer : node …/rechte-matrix/generieren.mjs)", () => {
     expect(existsSync(DOC)).toBe(true);
@@ -159,14 +160,16 @@ describe.runIf(DA)("③ les modules réels donnent la matrice", { timeout: 12000
     soll: { soll: [], darf_regeln: g("soll").serverProfile.includes(p) },
     regler: { fristen: [], matrix: [], darf_regeln: g("fristen").serverProfile.includes(p) },
     selbst: { global: 1, bereiche: [], darf: g("selbst").serverProfile.includes(p) },
+    autonomie: { zeilen: [], darf_autonomie: g("autonomie").serverProfile.includes(p) },
   });
-  const ALLE_RECHTE = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true };
+  const ALLE_RECHTE = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true, autonomieDarf: true };
   const SCHLUESSEL = {
     soll: ["soll.gesamt", "soll.glied.2", "soll.glied.7"],
     selbst: ["selbst.global", "selbst.bereich.planung"],
     fristen: ["frist.objektiv.ln_3t", "frist.relance.nachtrag"],
     vertretung: ["profil.einsatzleiter.vertretung"],
     netz: ["netz.steuerung.simulieren", "netz.steuerung.uebernehmen"],
+    autonomie: ["autonomie.banc_zeile_1"],
   };
   const LOHN = ["soll.glied.6", "frist.objektiv.vorschuss_2t", "profil.lohn.vertretung", "selbst.bereich.lohn", "selbst.bereich.paie", "autonomie.grenze.modul_lohn", "autopilot.kein_lohn", "lohn.satz", "paie.anker"];
   const GRAU_SONST = ["machbarkeit.pruefen", "lexoffice.export", "autopilot.domaene.geld"];
@@ -213,7 +216,7 @@ describe.runIf(DA)("③ les modules réels donnent la matrice", { timeout: 12000
     for (const k of [...SCHLUESSEL.soll, ...SCHLUESSEL.selbst, ...SCHLUESSEL.vertretung]) expect(ref.art(k), k).toBe("geste");
   });
 
-  it("darf : rechteAus(réponse serveur) puis geste.darf = la matrice, pour 15 profils × 5 gestes", () => {
+  it("darf : rechteAus(réponse serveur) puis geste.darf = la matrice, pour 15 profils × 6 gestes", () => {
     for (const p of PROFILE) {
       const rechte = Q.rechteAus(quellenFuer(p), p);
       expect(rechte, p).toEqual(rechteFuer(p));
@@ -221,7 +224,7 @@ describe.runIf(DA)("③ les modules réels donnent la matrice", { timeout: 12000
     }
   });
 
-  it("darf : Leitung ET droit serveur — toutes les combinaisons de droits (16) × 15 profils × 5 gestes", () => {
+  it("darf : Leitung ET droit serveur — toutes les combinaisons de droits (32) × 15 profils × 6 gestes", () => {
     const namen = Object.keys(ALLE_RECHTE);
     for (let m = 0; m < 1 << namen.length; m += 1) {
       const rechte = Object.fromEntries(namen.map((n, i) => [n, !!(m & (1 << i))]));

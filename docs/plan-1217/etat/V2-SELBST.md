@@ -67,9 +67,16 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   LIMITE CONNUE : geteilt-spaet (614 Ko) reste tiré par App.jsx:1626 (lohn:einstellungen, paie) — accepté par COORD.
   (b) sources des lectures en double (piles + sourcemaps, scripts/vitesse-1218/stapel-karte.mjs) : journal/cloches = écritures
   (laissées) ; gleicheLesung (lecture en vol partagée) essayé puis RETIRÉ (aucun gain mesuré).
-- Rapport docs/plan-1217/vitesse/MESURE-VITESSE3.md. Bancs : vitesse3-1218/start-schlank (UTC+Berlin), c1b, r355, l1b.
-  Rouge hérité : design.klassen-existieren (MaNameFeld.jsx, V2Ergebniskontrolle.jsx).
+- Rapport docs/plan-1217/vitesse/MESURE-VITESSE3.md. Pose m cea0b203ea fusionnée (89cbbcb48e) : 56 bancs touchés
+  112/112 verts UTC + Berlin (design.klassen-existieren compris) ; build factice 156 fichiers, 0 hôte.
+- URGENT pose m : reprise/pose-m-selbst-zeit-1218 2ba599541c — bancs v2_selbst_faelle semés à midi Berlin (rouges 23-24 h UTC).
+
+- VITESSE 3 PRÊT 967427600f — ACCEPTÉE (COORD 23:31), pose n #36.
+- START-RPC (ordre COORD 23:31) sur reprise/start-rpc-1218 : démarrage réel des 16 profils (clés de prod du 18.12 au soir),
+  19 RPC zwilling_*/autopilot_*/netz_*, 273 appels, 0 refus ; le 403 MA (ablauf_stufen/schutz_regler) n'existe que
+  fix:leser_akteur_1218 AUS. Tableau docs/plan-1217/vitesse/START-RPC.md ; banc start-rpc-1218/start-rpc-pglite (4/4
+  UTC+Berlin, contre-épreuves 55000 et 42501) ; rien ne manque face à ROUGES (AUDIT-403) ; aucun correctif.
 
 ## FUTUR
-- PRÊT VITESSE 3 à la coordination ; ouvert : vérifier RPC par RPC la clé des zwilling_* du démarrage ; fusion du journal /
+- START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).

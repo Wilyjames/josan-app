@@ -86,6 +86,7 @@ export function eingabeAus(key, wert, { einheit = null, grund = "" } = {}) {
     return { id: "fristen", eingabe: { art: m[1], element: m[2], portee: "firma", ref: "", wert: zahl(wert), einheit: EINHEIT[String(einheit || "").toLowerCase()] || "werktage" } };
   }
   if (/^netz\.steuerung\./.test(k)) return { id: "netz", eingabe: { entwurf: wert, grund: String(grund || "") } };
+  if ((m = /^autonomie\.([A-Za-z0-9_:.-]{1,120})$/.exec(k))) return { id: "autonomie", eingabe: { id: m[1], stufe: zahl(wert) } };   // REPRISE 16.12. : Stufe d'une ligne du catalogue
   return null;
 }
 
@@ -101,7 +102,7 @@ export function zuruecknehmenEingabe(id, eingabe = {}, vorher = undefined) {
   }
   if (id === "fristen") return { ...eingabe, wert: null };
   if (id === "vertretung") return vorher === undefined ? null : { profil: eingabe.profil, vertretung: vorher == null ? "keine" : vorher };
-  if (id === "selbst") return typeof vorher === "number" ? { ...eingabe, stufe: vorher } : null;
+  if (id === "selbst" || id === "autonomie") return typeof vorher === "number" ? { ...eingabe, stufe: vorher } : null;
   return null;
 }
 
@@ -178,6 +179,7 @@ function jaOptionen(id, { profil, rechte, porten = {}, probe = null }) {
   const extra = (porten.jaOptionen && typeof porten.jaOptionen === "object" && porten.jaOptionen[id]) || {};
   const o = { profil, rechte, ...extra };
   if (id === "selbst" && o.lesen == null) o.lesen = quellenFuer(porten, "selbst").lesen ?? null;
+  if (id === "autonomie" && o.lesen == null) { const a = quellenFuer(porten, "autonomie"); o.lesen = a && Array.isArray(a.zeilen) ? a : (a && a.lesen) ?? null; }
   if (id === "netz") { o.probe = probe; if (o.verlauf == null) o.verlauf = quellenFuer(porten, "netz").verlauf ?? null; }
   return o;
 }

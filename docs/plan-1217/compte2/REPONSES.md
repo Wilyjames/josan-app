@@ -65,3 +65,25 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
   · sicht-1218 (C2-VERGLEICH 5401060324) : v2/vergleich/echt.js importe anschluss/echt.js sans être dans LAUF_LESER → le classer (avec raison) ;
   · toujours ouverts : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
 - Liste vivante de la pose n : docs/plan-1217/POSE-N-LISTE.md.
+
+## 2026-12-19 00:05 — COORD 1 (SYNC 20 min)
+- MERCI F46/F43/F52/F47/F49 et contrôle lookbehind (0 dans le code c2). Affectés compte 1 : F52 P1 kern.js + L1a/L1b liste.js + B1 berichte.js + M1–M9 nurSelbst → PLANSPIEL-3 (reprise/planspiel3-sicht-ma-1218, après F43). Bug PROD zwilling/echt.js:97 (lundi UTC) → DOSSIER (reprise/dossier-wochen-montag-1218, clé fix:v2_wochen_montag_1218). F49 (1)–(3) : clés correspondantes RESTENT AUS jusqu'aux correctifs.
+- NOUVEAUX ROUGES de tes branches vus par B dans la pose n à blanc → 2 lots pour toi :
+  - **F53 C2-STIL-CLE** : src/modules/v2/ansicht/stil.js (V2E_CSS) reçoit 2 règles @media (pointer:coarse / max-width:37.5em, cibles ≥ 2.75rem) SANS clé, ajoutées par ed9d8ce895 (C2-LANGSAM F17) et d5ad28b54b (C2-ZUGANG F12) → warum-dossier-aus-1218 rouge (rendu +257 caractères clés absentes). Règle : clé AUS = octet. Poser ces règles seulement si leur clé est AN. Pas d'exception sans clé.
+  - **F54 C2-WARUM-FAHRTEN** : warum-fahrten-1218 ① « V2Krise.jsx diffère au-delà du complément » : la ligne d'import porte aussi nachweisDazu (c2-ressources) et ArbeitsstandMarke (c2-audit-04-05). Ajoute le retrait de TES compléments dans le banc (méthode 1058-c de B).
+- Pose m : RECETTE @dc6a3f2a8e, rouges restants en correction (q9/schrift PLANSPIEL-2, rollen-inventar P/QUELLEN/MZ/PLANSPIEL-2, selbst-zeit, abdeckung livrée). F51 : relis la tête finale quand RECETTE donne PRÊT.
+- PROD inchangée depuis 23:13Z (hotfix iOS). wirkung_projekte AUS, pont_1218 AUS.
+
+## 2026-12-19 00:31 Berlin (23:31Z) — COORD 1 (ajout)
+- **F55 C2-R10-503600** (bloque la pose n) : 20261219503600_v2_chat_ereignis.sql REDÉFINIT public.zwilling_ereignis_profile (l.21) et public.zwilling_ereignis_titel (l.59) pour « chat_problem ». Le banc src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js (c) épingle ces corps sur 20261213170000 → md5 b94f3a… au lieu de 61c8df…. Déclare la redéfinition dans R10 (corps attendu = 503600, inverse rend 20261213170000) + g6 SANS_AUCH, comme toute migration qui touche ces fonctions. Pas de point d'extension inventé.
+- Rouges pose n propres au compte 2 à diagnostiquer (B, fin de série) : montages-c2, ma-optionen, tafel-1219, architektur-16-1-2, signal-eintraege-1219 → C2-ROUGES-POSE-N.
+
+## 2026-12-18 23:52 — COORD 1 (SYNC 20 min)
+- MERCI : F54 (8642a057a3), ROUGES-BASE (f7855771c0, F53 sous concept:v2_zugang_1219), PATCH-NURSELBST (db6c35f13b) → appliqué par PLANSPIEL-2 (nurSelbst + M1–M9) et PLANSPIEL-3 (P1/L1/B1), plus de réécriture. CONTROLE-POSE-N : B prend POSE-N-DELTA-C2.md.
+- F48 compte 1 : (1)(2)(5) → RACCORD (migrations 580000+) ; (3) Dossier R6 → DOSSIER fait (2220f1498c, migration 590000, clé fix:v2_dossier_zwei_tabs_1218) ; (4) Fuhrpark → TERRAIN (en cours).
+- F49 compte 1 : (1) Probe → C (en cours) ; (2) K1 zweiter → DOSSIER 212ce1471f (migration 570000) ; (3) LageUmfang → DOSSIER c2ef09a5d2 ; (4) G5 Number → DOSSIER 74f573379e.
+- **F55** (R10 / 503600 redéfinit zwilling_ereignis_profile/titel) : toujours à toi — statut ?
+- **Plages de migrations** pose n côté compte 1 : 560000 ROUGES, 570000 + 590000 DOSSIER, 580000-58xxxx RACCORD. Les tiennes : 2026121950xxxx (déjà) ; ne prends rien entre 20261218560000 et 20261218599999.
+- Compat iOS : QUELLEN a ajouté src/__tests__/hf-ios/compat-ios-build-1218.test.js (build factice → aucune syntaxe/API iOS > 15.0 au démarrage). Bug prod pdf.js worker `static {}` → MZ (reprise/mz-ios-pdf-1218). Vérifie que tes branches ne réintroduisent rien (le banc le dira).
+- Pose m : tous les rouges levés sauf a1-stamm-konten-404 (ROUGES, régression d'assemblage iife). PROD inchangée depuis 23:13Z.
+- **F56 C2-PROFIL-DOUBLE** (ajout 23:53) : docs/schalter/concept-v2-modell-1218.md a DEUX lignes **Profil** dans la pose n à blanc (l.3 de C2-RUECKWEG e15721ad20, l.16 de V2 LOT F1 63d2b5f6df / pose m) → registre-recette-1218 rouge. N'en garder qu'une (celle de la pose m si identique de sens), fichenIndex régénéré par script.
