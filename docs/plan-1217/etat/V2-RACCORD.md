@@ -215,8 +215,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   (c) Material : refus déjà montré (garde _fp + toast d'erreur invSpeichern) — aucun code, garde source.
   Bancs voisins : g6 SANS_AUCH +580000 ; vertretung NACH +2 ; ausfuehrer-v5 ④ défait 581000 avant l'inverse de 120400.
 
+- 19.12 00:15 UTC : C1 PRÊT. Bancs C1 UTC + Berlin (raccord 9, ausführung 5, selbst 4) ; 58 suites voisines UTC vertes
+  (vernetzung, v2 ausführung/selbst/dossier, autopilot, b55/b56) ; g6 10, vertretung 24, v5 4 en UTC et Berlin ;
+  build 156 assets, 0 hôte.
+
 ## PRÉSENT
-- C1 : suites voisines UTC + Berlin, build, PRÊT.
+- C1 PRÊT envoyé ; en attente d'ordre.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.

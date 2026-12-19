@@ -122,3 +122,5 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - Q9 pose m : reprise/pose-m-q9-1218 @ 19d8d4f304 — 22 tailles → var(--fs-*), piles de polices → var(--jf)/var(--jf-mono) ; q9 11/11, schrift-einheitlich 9/9 (avec b1c98ba0d1), Chromium verts. PRÊT.
 - ROLLEN pose m : reprise/pose-m-rollen-1218 @ c7874cccb6 poussé AVANT le STOP COORD (lot confié à QUELLEN) ; à prendre ou jeter par COORD.
 - NURSELBST (C2-SICHT-MA M1–M9) : reprise/planspiel2-nurselbst-1218 @ 9f6a7ec25c (depuis e862459bef + 4532401f26) — _innen.js#nurSelbst/bueroSicht ; 9 lecteurs ; sicht-ma-innen 19/19, ensemble 114/114. PRÊT 23:52Z.
+
+- 00:04Z SIGNALE PRÊT reprise/planspiel2-signale-szene-1218 32efa4d44d — 42 sig.* → intérieur Signale filtré sur leur type (zuordnung.py §2c, table régénérée) ; banc 4/4 UTC+Berlin ; Chromium 47/47 maisons, 44 intérieurs, 42 sur leur type, suivent la KW ; build 187 fichiers, 0 vrai hôte. Attendu : 5 entrées de PLANSPIEL (signalOhneAblauf.js), branche absente.
