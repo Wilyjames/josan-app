@@ -1,9 +1,10 @@
 {
  "regel": "n°52 — NON PROUVÉ (serveur sans bouchon, n°52) : hors suite par défaut",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 49,
+ "anzahl": 50,
  "pfade": [
   "src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js",
+  "src/__tests__/c2-langsam-c1-1219/langsam-c1-1219-chromium.test.js",
   "src/__tests__/corr-g3-divers-1111/p003-tank-hinweis-interne-nummer.test.js",
   "src/__tests__/corr-g3-divers-1111/p003-tank-neu-weiter-nach-fehler.test.js",
   "src/__tests__/corr-g3-divers-1111/p094-03-transfer-komma-browser.test.js",
