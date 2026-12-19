@@ -44,7 +44,11 @@ const woche = (k) => { const kw = `W${k + 3}`, b = [];
 const LEITSTAND = BAU ? { weeks: [-2, -1, 0, 1].map(woche), projekte: LEITUNG ? [{ id: "p1", titel: "Projekt Nord (erfunden)", baustellen: ["Nordring 12 (erfunden)", "Südtor (erfunden)"] }] : [], lvMeldungen: LEITUNG ? [] : null } : null;
 if (BAU) sSet("app:stammdaten", { baustellenAdr: { "Nordring 12 (erfunden)": "Musterweg 1, 12345 Musterstadt (erfunden)", "Altstadt (erfunden)": "Beispielplatz 2 (erfunden)" }, lohnsaetze: { 150: 99.99 },
   ...(q.get("innen") === "1" ? { mitarbeiter: PERS.map((name, i) => ({ id: `m${i + 1}`, name, stundenlohn: 99.99, adresse: "Geheimweg 9 (erfunden)" })) } : {}) });
+// ?fakezahlen=1 (HOTFIX 19.12.) : la carte lue par le Planspiel (quellen.karte, comme quellenLesen en prod) porte
+// fix:planspiel_keine_fakezahlen_1219 AN ; ?fakezahlen=0 : la même carte, clé absente (AUS)
+const FAKE = q.get("fakezahlen"), FAKE_KARTE = FAKE ? { karte: { ...karte, ...(FAKE === "1" ? { "fix:planspiel_keine_fakezahlen_1219": "an" } : {}) } } : {};
 const laden = async () => ({
+  ...FAKE_KARTE,
   ...(BAU ? { leitstand: LEITSTAND } : {}),
   soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },
   regler: { fristen: [], matrix: [], darf_regeln: LEITUNG },
