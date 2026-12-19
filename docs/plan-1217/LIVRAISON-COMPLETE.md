@@ -1077,3 +1077,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:03 | c2 I148n | reprise/c2-seul-audit-fiches-1219 @ ca6530bccf | audit des fiches c2 : 72/72 ; 4 fiches de branches à corriger (I170) |
 | 09:06 | c2 I146g | reprise/c2-seul-von-profil-1219 @ cbe8f6a071 | von_profil 'chefin' en dur : patch migration 506322 (trace seulement) ; avant fix:selbst_recht_1219 AN |
 | 09:07 | c2 I163h | reprise/c2-seul-sans-kopie-wache-1219 @ b8a533f9ab | 4 bancs vérifiables sous wache ; INCIDENT paie déclaré (lecture possible par c2Schluessel de la tête) → poser bancs-sans-paie -a/-b en priorité |
+| 09:08 | c2 I166e | reprise/c2-besoins-i166e-1219 @ cb8cd599b1 | 33 BESOIN classés ; aufenthalt sous fix:v2_aufenthalt_grenze_1219 ; R28 R36 prêts |
