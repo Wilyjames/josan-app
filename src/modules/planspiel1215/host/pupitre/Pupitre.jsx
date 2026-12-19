@@ -18,9 +18,9 @@ export const PULT_CSS = `.ps-pult{margin-top:.75rem;background:var(--ps-nacht2,#
 .ps-pult h3{margin:0;font-size:var(--fs-lg,1.125rem);letter-spacing:.01em}
 .ps-pult .pp-unter{margin:.25rem 0 .75rem;color:var(--tx-body,#B9CEDC);font-size:var(--fs-sm,.875rem)}
 .ps-pult .pp-chips{display:flex;flex-wrap:wrap;gap:.375rem;margin:0 0 .75rem}
-.ps-pult .pp-chip{white-space:nowrap;flex:0 0 auto;width:auto;max-width:none;display:inline-flex;align-items:center;gap:.375rem;border:1px solid #25435A;background:var(--ps-kn,#13283A);color:#E8F0F6;border-radius:999rem;padding:.25rem .625rem;font-size:var(--fs-xs,.75rem);line-height:1.4}
-.ps-pult .pp-chip[data-an="ja"]{border-color:rgba(61,220,151,.5);color:var(--st-ok,#3DDC97)}
-.ps-pult .pp-chip[data-an="nein"]{color:var(--tx-muted,#8FA6B8)}
+.ps-pult .pp-motorchip{white-space:nowrap;flex:0 0 auto;width:auto;max-width:none;display:inline-flex;align-items:center;gap:.375rem;border:1px solid #25435A;background:var(--ps-kn,#13283A);color:#E8F0F6;border-radius:999rem;padding:.25rem .625rem;font-size:var(--fs-xs,.75rem);line-height:1.4}
+.ps-pult .pp-motorchip[data-an="ja"]{border-color:rgba(61,220,151,.5);color:var(--st-ok,#3DDC97)}
+.ps-pult .pp-motorchip[data-an="nein"]{color:var(--tx-muted,#8FA6B8)}
 .ps-pult .pp-kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin-bottom:.875rem}
 .ps-pult .pp-kachel{background:var(--ps-kn,#13283A);border:1px solid #1D3549;border-radius:.75rem;padding:.625rem .75rem}
 .ps-pult .pp-kachel b{display:block;font-size:var(--fs-xl,1.25rem);color:var(--ps-gold,#FFD27A)}
@@ -135,7 +135,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
   if (fehler) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="alert">{tt("Das Steuerpult lädt gerade nicht. Öffne den Reiter noch einmal.")}</p></section>;
   if (!pult) return <section className="ps-pult" data-anker="planspiel-pupitre"><p className="pp-unter" role="status">{tt("Das Steuerpult wird geladen …")}</p></section>;
   const s = pult.schluessel;
-  const chip = (an, text) => <span key={text} className="pp-chip" data-an={an == null ? "" : an ? "ja" : "nein"}>{`${tt(text)}: ${an == null ? tt("nicht gemessen") : an ? tt("an") : tt("aus")}`}</span>;
+  const chip = (an, text) => <span key={text} className="pp-motorchip" data-an={an == null ? "" : an ? "ja" : "nein"}>{`${tt(text)}: ${an == null ? tt("nicht gemessen") : an ? tt("an") : tt("aus")}`}</span>;
   const sm = pult.summe;
   return (
     <section className="ps-pult" data-anker="planspiel-pupitre" aria-label={tt("Steuerpult des Zwillings")}>
@@ -167,7 +167,7 @@ export default function Pupitre({ profil = null, lesen = null, start = null, ber
         <div className="pp-chips" role="group" aria-label={tt(gruppe.name)}>
           {chip(gruppe.wirkungAn, "Ausführer im Bereich")}
           {chip(gruppe.lueckenAn, "Lücken geschlossen")}
-          <span className="pp-chip">{`${tt("Selbstständigkeit des Bereichs")}: ${gruppe.autopilot == null ? tt("nicht gemessen") : `${tt("Stufe")} ${gruppe.autopilot}`}`}</span>
+          <span className="pp-motorchip">{`${tt("Selbstständigkeit des Bereichs")}: ${gruppe.autopilot == null ? tt("nicht gemessen") : `${tt("Stufe")} ${gruppe.autopilot}`}`}</span>
         </div>
       ) : null}
       {regeln ? <ReglerLeiste r={r} gruppe={wahl === "lohn" ? null : gruppe} /> : null}
