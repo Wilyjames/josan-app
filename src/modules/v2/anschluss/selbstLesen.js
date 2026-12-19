@@ -17,6 +17,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { appStand, appStandSelbstMelden } from "./appStand.js";
 import { v2EchteDatenAn } from "./schalter.js";
+import { funktionsCode } from "../../../lib/funktionen.js";   // K-REVUE-2 (a) : le CODE d'une fonction connue (déjà lu par juges/index.js)
 
 export const V2_SELBST_LESEN = "fix:v2_selbst_lesen_1219";
 export const v2SelbstLesenAn = () => { try { return schalterAn(V2_SELBST_LESEN) === true; } catch { return false; } };
@@ -37,12 +38,18 @@ const objekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const text = (v) => (typeof v === "string" || typeof v === "number" ? String(v) : "");
 
 // K-REVUE-2 (R1, R2) : des LISTES FERMÉES de champs AUTORISÉS, l'objet reconstruit champ par champ, RIEN d'imbriqué recopié.
-/** Mitarbeiter : ce que lisent anschlussLesen / personenLesen / juges / namenSicht — id, name, kuerzel, gesperrteFunktionen (textes). */
+/** Mitarbeiter : ce que lisent anschlussLesen / personenLesen / juges / namenSicht — id, name, kuerzel, gesperrteFunktionen (codes connus). */
 export const MA_FELDER = Object.freeze(["id", "name", "kuerzel", "gesperrteFunktionen"]);
 /** Antrag : la personne, la période, le statut. Ni art, ni grund, ni typ, ni notiz : `typ` devient la constante neutre « abwesend »
  *  (le juge abwesendAm ne lit que « absent ou non »). Les Anträge qui ne sont pas des absences, ou effacés, ne sont pas gardés. */
 export const ANTRAG_FELDER = Object.freeze(["maId", "von", "bis", "status"]);
 const ABWESEND_TYPEN = new Set(["urlaub", "krank", "abwesend"]);
+/** K-REVUE-2 (b) : les statuts réels d'un Antrag dans l'app (modules/abwesenheit : offen, eingereicht, rueckfrage, genehmigt,
+ *  abgelehnt, storniert). Toute autre valeur → "". */
+export const ANTRAG_STATUS = Object.freeze(["offen", "eingereicht", "rueckfrage", "genehmigt", "abgelehnt", "storniert"]);
+const ISO_TAG = /^\d{4}-\d{2}-\d{2}/;
+/** K-REVUE-2 (a) : gesperrteFunktionen (texte libre côté serveur) → les CODES connus seulement (funktionsCode), jamais le texte. */
+const codes = (l) => [...new Set(l.map((x) => { try { return typeof x === "string" ? funktionsCode(x) : null; } catch { return null; } }).filter((c) => typeof c === "string" && /^\d{3}$/.test(c)))];
 
 function maOhnePaie(m) {
   if (!objekt(m)) return null;
@@ -50,7 +57,7 @@ function maOhnePaie(m) {
   if (text(m.id)) o.id = text(m.id);
   if (text(m.name)) o.name = text(m.name);
   if (text(m.kuerzel)) o.kuerzel = text(m.kuerzel);
-  if (Array.isArray(m.gesperrteFunktionen)) o.gesperrteFunktionen = m.gesperrteFunktionen.filter((f) => typeof f === "string");
+  if (Array.isArray(m.gesperrteFunktionen)) o.gesperrteFunktionen = codes(m.gesperrteFunktionen);
   return o.id || o.name ? o : null;
 }
 /** Les Stammdaten réduites à `mitarbeiter` (liste fermée de champs par personne). Illisibles → null. */
@@ -64,7 +71,9 @@ export function antraegeOhneMotiv(l) {
   const aus = [];
   for (const a of l) {
     if (!objekt(a) || a.deletedAt || !ABWESEND_TYPEN.has(a.typ)) continue;
-    const o = { maId: text(a.mitarbeiterId || a.maId), von: text(a.von), bis: text(a.bis || a.von), status: text(a.status), typ: "abwesend" };
+    const von = text(a.von), bis = text(a.bis || a.von);
+    if (!ISO_TAG.test(von) || !ISO_TAG.test(bis)) continue;   // K-REVUE-2 (c) : sans date valide, rien
+    const o = { maId: text(a.mitarbeiterId || a.maId), von: von.slice(0, 10), bis: bis.slice(0, 10), status: ANTRAG_STATUS.includes(a.status) ? a.status : "", typ: "abwesend" };
     if (!o.maId) { if (!text(a.name)) continue; o.name = text(a.name); }
     aus.push(o);
   }
