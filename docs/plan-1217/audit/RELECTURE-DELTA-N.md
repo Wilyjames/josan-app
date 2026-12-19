@@ -134,10 +134,11 @@ Branche `reprise/c2-corrige-delta-n-1219`, partie de 2e03e0c140.
 |---|---|---|
 | D-2 | **corrigé** | `reel.js` : `startpunkte[].id` = l'id de l'Unterkunft. `graph.js` : nœud identifié par cet id (sans id : la maison de CE lieu, à sa place). Un nom porté par une seule maison garde `uk:<nom>`, plusieurs maisons de même nom donnent `uk:<nom>#<id>`. `ReelModi.jsx` : clé de la liste = id. Banc D-2 retourné en `it`, plus « MÊME SORTIE » : sans homonyme, `graphDaten` et `graphLayout` = graph.js de 2e03e0c140 (référence figée `__tests__/_graph-alt-2e03e0c140.js`). `zwilling-reel-1219` : + `id: "H1"` dans l'objet attendu (champ ajouté). |
 | D-3 | **corrigé** | `kontinuitaet.js` : `frist[].id` = l'id du fait. `Kontinuitaet.jsx` : `key` = cet id. Banc D-3 retourné en `it`, plus « MÊME DOM » : le balisage = celui du composant d'avant (copie dans le banc), sur 5 cas. `kontinuitaet-experte-1219` : + `id: "f1"` dans l'objet attendu. |
-| D-1 | **patch + BESOIN COMPTE 1** | `docs/plan-1217/compte2/besoins/delta-n/` (`README.md` + `d1-pilot-vergleich-tag.patch`) : nouveau lecteur `anschluss/vergleichTag.js` (LAUF_LESER), appelé par PilotBranche. Preuve rouge → vert dans le README. Sur cette branche, le banc D-1 reste `it.fails`, puisque le bug y est toujours. |
+| D-1 | **patch v2 + BESOIN COMPTE 1** | `docs/plan-1217/compte2/besoins/delta-n/` (`README.md` + `d1-pilot-vergleich-tag.patch` + sonde). v2 (PRÊT 2) : `vergleichEcht` **garde la signature `(stand, { heute })`** de PLANSPIEL-3 (`pilotDaten.js`, 84f6d80e52) et lit par le nouveau lecteur LAUF_LESER `anschluss/vergleichTag.js`. PilotBranche et pilotDaten ne changent pas. Sur la fusion ESSAI-N-PLUS ⊕ 84f6d80e52, `pilotDaten` (compte 1) recevait lui aussi « nicht gemessen » sans le patch (sonde rouge), et « gemessen » avec (sonde verte). Sur cette branche, le banc D-1 reste `it.fails`. |
 | audit12 / GF | **corrigé derrière une clé AUS** | voir ci-dessous |
 
-**audit12, la GF et l'alerte grave.** Le concept ne nomme pas la GF, mais il renvoie au circuit de Josan :
+**audit12, la GF et l'alerte grave.** DÉCISION COORD 1 (`docs/plan-1217/compte2/REPONSES.md` l. 133, REPONSES 01:26) :
+« Un Arbeitsunfall reste immédiat pour la Geschäftsführung. Corrigez audit12 sous sa clé. » Elle est citée dans la fiche. Analyse : Le concept ne nomme pas la GF, mais il renvoie au circuit de Josan :
 - l. 901 : « Alerte grave du terrain | **Circuit prioritaire prévu par Josan**, destinataires habilités et suivi | Accusé et traitement dans la voie métier prévue » ;
 - l. 918 : « Les voies d'alerte prioritaires **déjà définies par Josan** restent distinctes ».
 

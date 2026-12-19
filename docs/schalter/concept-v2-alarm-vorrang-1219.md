@@ -1,6 +1,12 @@
 # concept:v2_alarm_vorrang_1219 — V2 · Propagation: schwere Meldung vom Einsatzort bleibt im Vorrangweg von Josan, die Geschäftsführung bekommt sie sofort (compte 2, C2-CORRIGE-DELTA-N, lot I70)
 
 **Clé** : `read_from["concept:v2_alarm_vorrang_1219"] = "an"` — AUS par défaut (absente). **Empfehlung: an**.
+
+**Décision** : COORDINATION 1, `docs/plan-1217/compte2/REPONSES.md` l. 133 (REPONSES 01:26, commit b5bbd76b96) : « À trancher
+(audit12 retire la GF des destinataires immédiats de l'alerte grave arbeitsunfall) : DÉCISION COORD 1 = NON. Un Arbeitsunfall
+reste immédiat pour la Geschäftsführung. Corrigez audit12 sous sa clé. » D'où **Empfehlung: an**, à allumer avec
+`concept:v2_audit_12_1219` (cette clé n'agit que sous elle).
+
 Lue par `src/modules/v2/propagation/audit12.js` (`alarmVorrangAn(readFrom)`), seulement quand `concept:v2_audit_12_1219` est AN.
 Aucune migration, aucune écriture, aucun envoi.
 
