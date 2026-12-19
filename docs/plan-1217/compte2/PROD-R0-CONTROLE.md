@@ -243,3 +243,16 @@ Le banc connaît les deux têtes : sur 1ec2cda549 il attend 01, 02, 02b ; sur la
 | `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+
+## Rejeu sur la prod actuelle 5ad3b1a410 (COORD2 08:49Z)
+La prod n'est plus 1ec2cda549 mais `5ad3b1a410` (contient le HOTFIX I165 `a103c886b1` ; ni I158c ni I163d). Même banc, mêmes
+cartes, UTC et Europe/Berlin : **7/7**, grep `failed|skipped` vide.
+- **01 VERT** : Ausführung, état kaputt → « Entscheidungen nicht gelesen », 0 erreur de page, 0 plantage, 0 requête (4 relevés).
+- **Seuls rouges : 02 et 02b** (dates sans année, état echt, 4 profils × 390/1280) : Überwachung (cartes R0 et R0+R1) et
+  Ausführung (R0+R1) — correctifs I163d et I158c, sous leurs clés, pas encore en prod.
+- 0 Kopie, 0 fuite, MA conforme sur les 1 248 rendus.
+- Paie : le banc ne lit directement aucun fichier de paie (il lit karte-prod-r0-1219.json, namenSicht.js, existsSync d'un
+  fichier v2). Sous `paie-garde.wache.mjs` (c-paie-scripts-1219 @ 6389f71fe3), il s'arrête à l'import TRANSITIF
+  `styles.js → styles/refonte/lohn.js` (CSS) : « [wache] 324 lectures, 0 paie », aucune lecture faite. Cette exécution
+  transitive est TOLÉRÉE (décision C1 08:00Z, voie a) ; le verdict ci-dessus vient du rejeu sans surveillant.
+- CSS : 0 ligne `*.css` / `stil.js` sur la branche.
