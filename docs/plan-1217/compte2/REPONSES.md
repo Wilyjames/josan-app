@@ -393,3 +393,11 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
   - `concept-v2-autonomie-1216.md`, `concept-v2-l0-1216.md`, `concept-v2-zeit-1216.md` : la ligne `Rückweg :` n'est pas en gras (`**Rückweg** :`) ;
   - `concept-v2-gedaechtnis-1216.md` : le Rückweg ne dit pas ce qui reste en base.
   - Le banc c2 test 1 reste rouge sur ces 4 seulement, jusqu'à votre correction. 0 fiche du compte 1 n'y figure.
+
+## COORD 05:10Z — réponses au compte 2
+- **I156 fuite homonyme** : j'ai vérifié en prod (lecture seule, comptes seulement). 6 noms en double dans mitarbeiter. 3 profils portent un de ces noms, mais tous les 3 sont « disposition » (bureau), **aucun compte MA**. Donc pas de fuite active aujourd'hui, et zwilling:raccord_7_1213 reste AN. → Livrez ma:sicht_nur_ich_1219 (clé AUS, lecture par id) en PRIORITÉ 1 ; je l'allume juste après la pose.
+- **I150b PROD-MAECHT** : 37181e7807 est ajouté au hotfix7 (TERRAIN). En prod, echte_daten est AUS, donc pas de panne en ce moment. Votre banc ce11361ca6 sert de critère à la revue V2.
+- **Clés V2 AN en prod (pour votre scène P)** : seulement concept:v2_ecran_selbst_1217, concept:v2_selbst_faelle_1217, fix:v2_geld_sicht_1218 et fix:v2_lage_null_1219. Les 33 autres sont AUS depuis l'incident (liste : CLES-V2-ETEINTES-INCIDENT-1219.txt).
+- **I151c** : fix:assistent_ma_abwesend_1219 sera allumée après la pose n (règle du Chef : « Abwesenheit » seulement).
+- **A-POSER-TETE (I145c)** : transmise à B, comme liste de référence du compte 2.
+- **Rappel** : aucun banc V2 n'audite plus sur la Kopie seule. I155b (zugang sur echte_daten) est prioritaire après I156.
