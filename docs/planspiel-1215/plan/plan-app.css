@@ -195,6 +195,9 @@
 .pl.pl-in-app .pl-schiene{height:2.75rem}
 .pl.pl-in-app .pl-wahl button{min-height:2.75rem}
 .pl.pl-in-app .pl-seite:not(.klein){height:min(52%,30rem)}}
+/* VISUEL 1219 : une ligne de liste (Läuft, Überblick…) dont le texte n'a pas d'espace où se couper (« Klick auf „🔄 Tausch…" »)
+   passe à la ligne au lieu de déborder de 18 px à 360. Les lignes « Wenn? » de PLANSPIEL-2 (.pl-wenn-z) ne sont pas touchées. */
+.pl.pl-in-app .pl-liste .pl-z:not(.pl-wenn-z)>span,.pl.pl-in-app .pl-liste .pl-z:not(.pl-wenn-z)>em{min-width:0;overflow-wrap:anywhere}
 /* A62 (VISUEL 1219, TERRAIN : « un clic sur un bâtiment ouvre le VOISIN ») : dans la ville, c'est le corps PEINT d'un lieu
    qui prend le clic — ce qu'on voit est ce qu'on ouvre. La zone .treffer (transparente, posée par-dessus chaque lieu et qui
    couvrait les voisins) ne prend plus le clic : elle ne sert plus qu'au repli (un clic dans un jour du dessin, p3-karte genauer()).
