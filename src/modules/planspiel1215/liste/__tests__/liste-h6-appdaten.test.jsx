@@ -92,8 +92,8 @@ describe("③ onglet refermé puis rouvert", () => {
 
 describe("④ les fichiers", () => {
   const src = (p) => fs.readFileSync(path.resolve(__dirname, p), "utf8");
-  it("appDaten.jsx : 148 lignes (2 complétées par H6), PlanspielTor.jsx sans trace de la Liste", () => {
-    expect(src("../../host/appDaten.jsx").split("\n")).toHaveLength(149);   expect(src("../../host/appDaten.jsx").split("\n").filter((l) => /listeAn|_liste|liste\/schicht\.js/.test(l))).toHaveLength(2);   // 148 lignes + la fin de fichier, comme la tête de l'essai 286ad596a3 (#158 spiegel A5, #230 rôles) ; H6 n'ajoute aucune ligne : ses 2 lignes complétées (import, montage) sont les seules à porter la Liste
+  it("appDaten.jsx : 155 lignes (2 complétées par H6), PlanspielTor.jsx sans trace de la Liste", () => {
+    expect(src("../../host/appDaten.jsx").split("\n")).toHaveLength(156);   expect(src("../../host/appDaten.jsx").split("\n").filter((l) => /listeAn|_liste|liste\/schicht\.js/.test(l))).toHaveLength(2);   // 155 lignes + la fin de fichier, comme la tête de l'essai 4fc617b767 (148 de #158 spiegel A5 / #230 rôles, + 7 du journal E3 « Seit deinem letzten Blick », FIL #284) ; H6 n'ajoute aucune ligne : ses 2 lignes complétées (import, montage) sont les seules à porter la Liste
     expect(src("../../host/PlanspielTor.jsx")).not.toMatch(/schicht\.js|listeAn|_liste|ps-liste/);
   });
 });
