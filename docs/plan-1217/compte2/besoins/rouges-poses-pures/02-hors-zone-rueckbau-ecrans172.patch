@@ -1,0 +1,43 @@
+diff --git a/src/__tests__/hotfix-wochenplan-1215/rueckbau.js b/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
+index f7ef9c8b25..fb599a9bf5 100644
+--- a/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
++++ b/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
+@@ -4,6 +4,7 @@
+ //  8483d8f83e. Les bancs plus anciens qui exigent « App.jsx = leur base, à l'octet » comparent App.jsx SANS ces trois
+ //  compléments : ce qu'ils gardent (rien d'autre n'a bougé) reste vérifié, octet pour octet.
+ // ============================================================
++import { appOhneErgaenzungen } from "../../modules/v2/__tests__/_appErgaenzungen.js";   // C2-ROUGES-POSES-PURES (I68)
+ export const RUECKBAU_APP = [
+   ['import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */',
+     'import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";'],
+@@ -16,7 +17,7 @@ export const RUECKBAU_APP = [
+ /** Le texte d'un fichier, sans les compléments de ce lot (seul App.jsx en porte qu'un banc ancien compare). */
+ export function ohneWochenplan1215(rel, text) {
+   if (!/src\/legacy\/App\.jsx$/.test(String(rel))) return text;
+-  let t = String(text);
++  let t = appOhneErgaenzungen(String(text));   // C2-ROUGES-POSES-PURES (I68) : et sans les compléments nommés de R7-FIX (pose n)
+   for (const [neu, alt] of RUECKBAU_APP) if (t.split(neu).length === 2) t = t.replace(neu, alt);
+   return t;
+ }
+diff --git a/src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx b/src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx
+index 858470c7b3..c3d7c18071 100644
+--- a/src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/ecrans-172-1217.test.jsx
+@@ -12,7 +12,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { execFileSync } from "node:child_process";
+-import { describe, it, expect, afterEach } from "vitest";
++import { describe, it, expect, afterEach } from "vitest"; import { APP, appOhneErgaenzungen } from "../../__tests__/_appErgaenzungen.js";   // C2-ROUGES-POSES-PURES (I68) : compléments nommés de App.jsx (R7-FIX)
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+@@ -186,7 +186,7 @@ describe("⑤ gardes", () => {
+   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
+     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
+-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === basis(p) ? "" : `${p} modifié`).toBe("");
++      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect((p === APP ? appOhneErgaenzungen(lies(p)) : lies(p)) === basis(p) ? "" : `${p} modifié`).toBe("");
+   });
+   it("Leitstand.jsx et f5bAppHosts.js : aucune ligne ajoutée (une ligne existante complétée)", () => {
+     for (const p of ["src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect(WC(lies(p))).toBe(WC(basis(p)));

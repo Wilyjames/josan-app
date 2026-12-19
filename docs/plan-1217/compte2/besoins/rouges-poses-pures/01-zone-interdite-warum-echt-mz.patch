@@ -1,0 +1,63 @@
+diff --git a/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx b/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
+--- a/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
++++ b/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
+@@ -27,7 +27,7 @@
+ import { V2LageKopf } from "../../V2LageKopf.jsx";
+ import { V2Dossier } from "../../V2Dossier.jsx";
+ import { echteVerdikte } from "../../../anschluss/echt.js";
+-import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
++import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js"; import { APP, appOhneErgaenzungen } from "../../../__tests__/_appErgaenzungen.js";   // C2-ROUGES-POSES-PURES (I68) : compléments nommés de App.jsx (R7-FIX), 0 ligne ajoutée
+ 
+ const WURZEL = path.resolve(__dirname, "../../../../../..");
+ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+@@ -156,7 +156,7 @@
+   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
+     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
+-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
++      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect((p === APP ? appOhneErgaenzungen(lies(p)) : lies(p)) === alt(p) ? "" : `${p} modifié`).toBe("");
+   });
+   it("warum/ : aucun import supabase, zustand ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
+     const dir = path.join(WURZEL, "src/modules/v2/ansicht/warum");
+diff --git a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+--- a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
++++ b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+@@ -197,7 +197,7 @@
+ 
+ const BASIS = "6ac04942a6";   // reprise/pose-1217-k au départ du LOT 4
+ const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+-import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
++import { APP, appOhneErgaenzungen } from "../../__tests__/_appErgaenzungen.js";   /* C2-ROUGES-POSES-PURES (I68) : compléments nommés de App.jsx (R7-FIX) */ import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
+ const WC = (s) => (s.match(/\n/g) || []).length;
+ describe("⑤ gardes", () => {
+   it("écrans de v2/ansicht : aucune ligne ajoutée (lignes existantes complétées)", () => {
+@@ -209,7 +209,7 @@
+   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
+     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
+-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : lies(p)) === basis(p) ? "" : `${p} modifié`).toBe("");
++      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : p === APP ? appOhneErgaenzungen(lies(p)) : lies(p)) === basis(p) ? "" : `${p} modifié`).toBe("");
+   });
+   it("anschluss : textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie ni supabase", () => {
+     for (const f of ["EchtAnsicht.jsx", "QuellenBand.jsx", "echt.js", "appStand.js"]) {
+diff --git a/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx b/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
+--- a/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
++++ b/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
+@@ -15,7 +15,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { execFileSync } from "node:child_process";
+-import { describe, it, expect, afterEach, beforeEach } from "vitest";
++import { describe, it, expect, afterEach, beforeEach } from "vitest"; import { APP, appOhneErgaenzungen } from "../../../__tests__/_appErgaenzungen.js";   // C2-ROUGES-POSES-PURES (I68) : compléments nommés de App.jsx (R7-FIX)
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+@@ -279,7 +279,7 @@
+   });
+   it("App.jsx, AssistentFrage.jsx et les autres fichiers épinglés : identiques à la base", () => {
+     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+-      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
++      "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect((p === APP ? appOhneErgaenzungen(lies(p)) : lies(p)) === alt(p) ? "" : `${p} modifié`).toBe("");
+   });
+   it("mz/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
+     const dir = path.join(WURZEL, "src/modules/v2/ansicht/mz");
