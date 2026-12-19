@@ -986,5 +986,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-besoins-i154m-1219 | d2bfeb8743 | BESOIN C1 (patch regex paie audit-cles) |
 | reprise/c2-seul-pilot-kopie-wort-1219 | 733ab79306 | LIVRER (fix:pilot_kopie_wort_1219 AUS) |
 | reprise/c2-seul-i163d-1219 | d1242b8f9e | BESOIN C1 (fix:v2_ueberwachung_datum_1219, patch Überwachung) |
-| reprise/c2-bilan-2-1219 | 00c2cba5f2 | DOCS (BILAN-2 : 3 GETESTET, 103 GETESTET-PRÊT, 22 VERT-SUR-KOPIE, 0 ROUGE, 33 BESOIN C1) |
+| reprise/c2-bilan-2-1219 | 34cce52ead (remplace 00c2cba5f2, annexe CSS renvoyée à I154n) | DOCS (BILAN-2 : 3 GETESTET, 103 GETESTET-PRÊT, 22 VERT-SUR-KOPIE, 0 ROUGE, 33 BESOIN C1) |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
