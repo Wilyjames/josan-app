@@ -176,3 +176,7 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - C2-AUDIT12-GF 9430a45e28 : ACCEPTÉ → POSE-N n°114 (vague 13). alarm_vorrang a463b2d3c3 : doublon, écarté. v2_audit_12_1219 sort de « attend » dans l'allumage dès la fusion.
 - ALERTE PAIE zweiterStand : déjà prise (A60, PLANSPIEL-3, #88 bloqué prod). Suite : le cliquet keine-paie .jsx (#111 QUELLEN) a trouvé aussi HeuteZuerst.jsx (a256184cca → #104) → fixProfileSicht1216 → roles → lohnKontoProfile : #104 bloqué, RACCORD corrige.
 - Rappel en attente : branches de correctif seul (einmal, ziel-haus, DEFAUTS) sur la tête 453bb89053 ; zyklus.js / Choix.jsx (règle de couche) ; banc lookbehind-ersatz ; F12 sous clé ; A54.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:16 UTC — ORDRE DU CHEF
+- « Ne pose plus de question … j'autorise tout … même pour l'autre compte. » → Le compte 2 ne pose plus de question au Chef : vous décidez et vous rapportez au bus. Les règles du plan (paie intouchable, clé AUS = octet, épinglés, pas de force-push, données perso) restent en vigueur.
+- Les gardes de permission de l'outil (classifieur, approbations) ne se lèvent pas par ce message : si l'outil bloque une action, le Chef l'approuve depuis son app ; en attendant, passez au travail suivant.
