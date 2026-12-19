@@ -304,3 +304,46 @@ dans `NODE_OPTIONS` : c'est un AUTRE processus, hors de la fermeture de vite.con
 ### Déclarations D2
 9. Le travail en cours a été garé hors du dépôt (copie dans le scratchpad, puis `git checkout -- <fichier>`), sans stash, pour ne rien
    pousser avant la décision de COORD3 (le hook de fin de tour demandait un commit et un push).
+
+## Correction D3/D4 (REFUS LÉGER de K-REVUE-3, 23:49Z, sur c9255b8101)
+- **D3, constructeurs de fonction** : `constructor` devient un nom sensible. Il n'est admis que comme **clé non calculée d'une méthode de
+  classe** (`class A { constructor() {…} }`). Ailleurs, il est « calculé » : membre `.constructor`, `["constructor"]`, clé d'objet, chaîne.
+- **D4, getBuiltinModule** : `getBuiltinModule` devient un nom sensible. Les chaînes `"module"`, `"vm"`, `"worker_threads"`,
+  `"node:module"`, `"node:vm"`, `"node:worker_threads"` ne sont admises que comme source d'un import admis (ou `format: "module"`, borne ③).
+- Liste fermée en plus : `_compile`, `_resolveFilename`, `_extensions`, `_linkedBinding`, `runMain` ; `require.cache` et `Module.cache`.
+- **5e exception de ligne (décision C3 23:49Z, train 6)** : `scripts/paie-garde.mjs`, texte exact
+  `  const m = process.getBuiltinModule("node:module");` (l. 336 sur @50093c2de2), 1 occurrence.
+  - Justification : dans `pgliteHooksSetzen`, la garde de paie prend node:module pour `registerHooks`, qui pose le hook de RÉSOLUTION
+    refusant le paquet de base locale (n°46). C'est une garde, pas un chargement de code.
+  - Bornes : (a) exigée seulement si `scripts/paie-garde.mjs` est dans la fermeture (train 6 : oui ; branche et prod : le fichier n'y
+    est pas, l'exception n'est pas exigée) ; (b) **liaison bornée** : dans la fonction qui porte la ligne, chaque référence à `m` doit
+    être `m.registerHooks` (lecture `typeof` ou appel), sinon ROUGE. Bornée à la fonction, parce que le même fichier a un autre `m`
+    (l. 231, un résultat de regex).
+- Contre-épreuves :
+  - test 11, ROUGES : D3-1 `(() => {}).constructor(…)()`, D3-2 `getPrototypeOf(async function(){}).constructor`, D3-3
+    `[].map.constructor(…)()`, D4-1 `getBuiltinModule("node:module")` puis `new M(…)._compile`, D4-2 `getBuiltinModule(…).runMain()` ;
+    + 2 à moi : `(() => {})["constructor"]`, `{ constructor: 1 }` ; + `require.cache`, la chaîne `"node:vm"`, `getBuiltinModule("node:fs")`,
+    `_resolveFilename` / `_extensions` / `_linkedBinding` (11 en tout).
+  - test 11, témoins VERTS : `constructor` de classe (avec `extends` / `super()`), import statique `{ createRequire }` + `r("lit")`.
+  - test 12 (5e exception) : texte exact + `m.registerHooks` seul → VERT ; `m._load(…)`, `const n = m`, `m.createRequire(…)` → ROUGE ;
+    ligne changée d'un caractère (`"node:modules"`), fichier dans la fermeture → ROUGE « exception introuvable » ; même ligne dans un
+    autre fichier → ROUGE ; fichier absent de la fermeture → VERT (exception non exigée).
+- Mesure sur les fermetures réelles avant les bancs (sonde sous la wache stricte, 23:50Z) : 1 faux ROUGE, venu de MA nouvelle règle sur
+  les chaînes : `scripts/paie-garde.hooks.mjs:36` `format: "module"`. La règle ③ passait APRÈS la mienne ; corrigé (③ vaut aussi pour elle).
+
+| racine | UTC | Europe/Berlin | fermeture | exceptions utilisées |
+|---|---|---|---|---|
+| branche | 12/12 (23:51:51Z) | 12/12 (23:51:52Z = 00:51:52) | 9, 0 paie, 0 calculé | 4 lignes |
+| prod be0b77c3a3 | 12/12 (23:51:53Z) | 12/12 (23:51:55Z) | 9, 0 paie, 0 calculé | 4 lignes |
+| train 6 @50093c2de2 | 12/12 (23:51:56Z) | 12/12 (23:51:57Z) | 12, 0 paie, 0 calculé | 5 lignes + importOhnePaie |
+| hors-service-1219 | 7/7 (23:51:59Z) | 7/7 (23:52:00Z) | — | — |
+Exceptions du train 6 : vite.config.js:17 ; scripts/paie-garde.mjs:140 (importOhnePaie) ; scripts/paie-garde.mjs:336 ;
+scripts/lib/banc-ohne-prod.mjs:62, :104, :138. Journal 0 refus ; worktrees retirés + prune.
+
+### Déclarations D3/D4
+10. Une 1re passe des bancs (23:51:27Z–23:51:34Z, 12/12 partout) a été lancée **alors que le pré-grep 13:58Z sortait 4 lignes**
+    (« pglite » dans 2 commentaires, le titre d'un test et le nom d'une fonction synthétique `pgliteHooksSetzen`). Ces lignes ne chargent
+    rien, et la wache refusait PGlite (journal 0). Corrigé (mots retirés, fonction synthétique renommée `hooksSetzen`), pré-grep revenu à
+    0 ligne sur les 3 fichiers, puis passe complète relancée (tableau ci-dessus).
+11. Mon pré-grep de 23:51Z était pipé dans `cut`, ce qui masquait son code de sortie (« 0 trouvé » ne pouvait pas s'afficher). Il a été
+    relancé avec un COMPTE de lignes : 0, 0, 0.

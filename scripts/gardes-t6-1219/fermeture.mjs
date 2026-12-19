@@ -76,7 +76,7 @@ const nurName = (n, eltern, schl) => !!eltern && (
  */
 export function spezifizierer(text, datei) {
   const ast = parsen(text, datei);
-  const raus = { statisch: [], dynamisch: [], berechnet: [], urls: [], funktionen: [] };
+  const raus = { statisch: [], dynamisch: [], berechnet: [], urls: [], funktionen: [], refs: [] };
   // Passe 1 : noms liés à require (alias) ou à un createRequire(…), jusqu'au point fixe.
   const rq = new Set(["require"]);
   const bindungen = [];
@@ -88,7 +88,8 @@ export function spezifizierer(text, datei) {
   const berechnet = (art, n) => raus.berechnet.push({ art, zeile: zeile(n), pos: n.start });
   const folgen = (arg, n, art) => { const s = literal(arg); if (s === null) berechnet(`${art} non littéral`, n); else raus.dynamisch.push({ spez: s, zeile: zeile(n) }); };
   besuchen(ast.program, (n, eltern, schl) => {
-    if (n.type === "FunctionDeclaration" && n.id) raus.funktionen.push({ name: n.id.name, start: n.start, end: n.end, params: n.params.map((x) => (x.type === "Identifier" ? x.name : null)) });
+    if (n.type === "FunctionDeclaration" && n.id) raus.funktionen.push({ name: n.id.name, start: n.start, end: n.end, zeileVon: zeile(n), zeileBis: n.loc ? n.loc.end.line : 0, params: n.params.map((x) => (x.type === "Identifier" ? x.name : null)) });
+    if (n.type === "Identifier" && !nurName(n, eltern, schl)) raus.refs.push({ name: n.name, zeile: zeile(n), decl: !!(eltern && eltern.type === "VariableDeclarator" && schl === "id"), member: eltern && (eltern.type === "MemberExpression" || eltern.type === "OptionalMemberExpression") && schl === "object" ? eigenschaft(eltern) : null });
     if (n.type === "ImportDeclaration" || n.type === "ExportAllDeclaration" || (n.type === "ExportNamedDeclaration" && n.source)) raus.statisch.push({ spez: n.source.value, zeile: zeile(n) });
     else if (n.type === "TSImportEqualsDeclaration" && n.moduleReference && n.moduleReference.type === "TSExternalModuleReference") raus.statisch.push({ spez: n.moduleReference.expression.value, zeile: zeile(n) });
     else if (n.type === "ImportExpression" || (n.type === "CallExpression" && n.callee && n.callee.type === "Import")) {
@@ -155,7 +156,10 @@ export function spezifizierer(text, datei) {
 //   "node:worker_threads" SANS renommage (leurs références sont alors contrôlées une par une par la même règle).
 // Tout le reste (alias, déstructuration, renommage, membre calculé non littéral sur un objet sensible, chaîne littérale égale à un nom
 // sensible, minuterie dont le 1er argument n'est pas une fonction, process.env écrit ou passé comme valeur) → « calculé ».
-export const SENSIBEL = new Set(["require", "module", "Module", "_load", "dlopen", "Worker", "worker_threads", "vm", "eval", "Function", "Reflect", "globalThis", "global", "arguments", "createRequire", "register", "NODE_OPTIONS", "execArgv", "mainModule", "binding"]);
+export const SENSIBEL = new Set(["require", "module", "Module", "_load", "dlopen", "Worker", "worker_threads", "vm", "eval", "Function", "Reflect", "globalThis", "global", "arguments", "createRequire", "register", "NODE_OPTIONS", "execArgv", "mainModule", "binding",
+  // D3/D4 (K-REVUE-3 23:49Z) : constructeurs de fonction et chargeurs internes de node:module
+  "constructor", "getBuiltinModule", "_compile", "_resolveFilename", "_extensions", "_linkedBinding", "runMain"]);
+const MOD_STRINGS = new Set(["module", "vm", "worker_threads", "node:module", "node:vm", "node:worker_threads"]);
 const OBJ_SENSIBEL = new Set(["module", "process", "globalThis", "global", "require", "Module", "Reflect"]);
 const MOD_SENSIBEL = (spez) => { const n = String(spez).replace(/^node:/, ""); return n === "module" || n === "vm" || n === "worker_threads" ? n : null; };
 const istLit = (n) => literal(n) !== null;
@@ -209,9 +213,14 @@ function weisseListe(ast) {
   for (const [n, e] of alle) if (n.type === "VariableDeclarator" && e && e.type === "VariableDeclaration" && e.kind === "const" && n.id.type === "Identifier" && n.init && n.init.type === "CallExpression" && n.init.callee.type === "MemberExpression" && !n.init.callee.computed && n.init.callee.object.type === "Identifier" && n.init.callee.object.name === "Symbol" && eigenschaft(n.init.callee) === "for" && n.init.arguments.length === 1 && istLit(n.init.arguments[0])) symbole.add(n.id.name);
   for (const [n] of alle) if ((n.type === "AssignmentExpression" && n.left.type === "Identifier" && symbole.has(n.left.name)) || (n.type === "UpdateExpression" && n.argument.type === "Identifier" && symbole.has(n.argument.name))) symbole.delete(n.left ? n.left.name : n.argument.name);
   for (const [n] of alle) if ((n.type === "MemberExpression" || n.type === "OptionalMemberExpression") && n.computed && n.object.type === "Identifier" && n.object.name === "globalThis" && n.property.type === "Identifier" && symbole.has(n.property.name)) { ok.add(n); ok.add(n.object); }
+  // « constructor » admis SEULEMENT comme clé (non calculée) d'une méthode de classe
+  for (const [n] of alle) if ((n.type === "ClassMethod" || n.type === "ClassPrivateMethod") && !n.computed && n.key && n.key.type === "Identifier" && n.key.name === "constructor") ok.add(n.key);
   // contrôle de CHAQUE occurrence sensible
   for (const [n, e, k] of alle) {
     if (ok.has(n)) continue;
+    const formatModule = n.type === "StringLiteral" && n.value === "module" && e && e.type === "ObjectProperty" && k === "value" && !e.computed && ((e.key.type === "Identifier" && e.key.name === "format") || (e.key.type === "StringLiteral" && e.key.value === "format"));   // ③
+    if (n.type === "StringLiteral" && MOD_STRINGS.has(n.value) && !formatModule) { calc(`chaîne « ${n.value} » hors import admis`, n); continue; }
+    if ((n.type === "MemberExpression" || n.type === "OptionalMemberExpression") && eigenschaft(n) === "cache" && n.object.type === "Identifier" && (n.object.name === "require" || n.object.name === "Module")) { calc(`${n.object.name}.cache`, n); continue; }
     // déstructuration d'un objet sensible (const { env } = process ; const { require: r } = module …) → calculé
     if (n.type === "VariableDeclarator" && n.id && (n.id.type === "ObjectPattern" || n.id.type === "ArrayPattern") && n.init && ((n.init.type === "Identifier" && (OBJ_SENSIBEL.has(n.init.name) || n.init.name === "process")) || istProcessEnv(n.init))) { calc("déstructuration d'un objet sensible", n); continue; }
     // process : seulement comme objet d'un membre, ou sous typeof
@@ -298,6 +307,11 @@ export function fermetureLokal(einstieg, { wurzel = path.dirname(einstieg), ausn
       if (nr.length !== 1) continue;
       const vorher = offen.length; offen = offen.filter((b) => b.zeile !== nr[0]);
       erg.ausnahmen.push({ datei: za.datei, zeile: nr[0], zeilenAusnahme: true, gedeckt: vorher - offen.length });
+      if (za.bindung) {   // la liaison posée par la ligne admise : dans la fonction qui la porte, chaque référence = membre admis
+        const fn = s.funktionen.filter((f) => f.zeileVon <= nr[0] && nr[0] <= f.zeileBis).sort((a, b) => (a.zeileBis - a.zeileVon) - (b.zeileBis - b.zeileVon))[0];
+        const von = fn ? fn.zeileVon : 1; const bis = fn ? fn.zeileBis : zeilen.length;
+        for (const r of s.refs) if (r.name === za.bindung.name && r.zeile >= von && r.zeile <= bis && !(r.decl && r.zeile === nr[0]) && !za.bindung.nurMember.includes(r.member)) offen.push({ art: `exception de ligne : la liaison « ${r.name} » est utilisée autrement que ${za.bindung.nurMember.map((m) => `${r.name}.${m}`).join(" / ")}`, zeile: r.zeile });
+      }
     }
     for (const b of offen) erg.berechnet.push({ datei: rel(datei), ...b });
     for (const u of s.urls) { if (u.spez !== "(non littéral)" && relativ(u.spez) && istPaieName(path.resolve(path.dirname(datei), u.spez))) erg.paie.push({ von: rel(datei), nach: "(URL : nom de paie, non lu)", zeile: u.zeile }); erg.urls.push({ datei: rel(datei), ...u }); }
@@ -314,7 +328,7 @@ export function fermetureLokal(einstieg, { wurzel = path.dirname(einstieg), ausn
     }
   }
   // chaque exception de ligne doit être trouvée EXACTEMENT 1 fois (fichier de la fermeture + texte exact), sinon ROUGE
-  for (const za of zeilenAusnahmen) if ((zGefunden.get(za) || 0) !== 1) erg.berechnet.push({ datei: za.datei, art: `exception introuvable ou en double (texte exact trouvé ${zGefunden.get(za) || 0} fois, 1 exigée)`, zeile: 0 });
+  for (const za of zeilenAusnahmen) if (!(za.nurWennInFermeture && !erg.dateien.includes(za.datei)) && (zGefunden.get(za) || 0) !== 1) erg.berechnet.push({ datei: za.datei, art: `exception introuvable ou en double (texte exact trouvé ${zGefunden.get(za) || 0} fois, 1 exigée)`, zeile: 0 });
   return fertig(erg);
 }
 /**

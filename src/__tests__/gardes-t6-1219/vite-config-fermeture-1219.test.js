@@ -37,6 +37,10 @@ const ZEILEN_AUSNAHMEN = [
   { datei: "scripts/lib/banc-ohne-prod.mjs", text: "export function umgebungEntschaerfen(env = process.env) {" },
   { datei: "scripts/lib/banc-ohne-prod.mjs", text: "export function buildPruefen(env, schreiben = process.env) {" },
   { datei: "scripts/lib/banc-ohne-prod.mjs", text: "      const ersetzt = umgebungEntschaerfen(process.env);" },
+  //  · scripts/paie-garde.mjs (train 6 ; décision C3 23:49Z) : dans la fonction qui pose les hooks de la garde de base locale, la garde
+  //    prend node:module pour registerHooks (refus de résolution du paquet de base locale). Exigée seulement si le fichier est dans la fermeture (absent de la
+  //    prod). La liaison « m » est bornée : dans cette fonction, chaque référence doit être m.registerHooks, sinon ROUGE.
+  { datei: "scripts/paie-garde.mjs", text: '  const m = process.getBuiltinModule("node:module");', nurWennInFermeture: true, bindung: { name: "m", nurMember: ["registerHooks"] } },
 ];
 
 // `links` : { chemin relatif NEUTRE du lien : cible (texte) } ; la cible peut porter un nom de paie, elle n'est JAMAIS créée (lien pendant).
@@ -68,8 +72,8 @@ describe("R9 — fermeture locale de vite.config.js", () => {
     expect(istPaieName(einstieg)).toBe(false);
     const erg = fermetureLokal(einstieg, { wurzel: ZIEL, ausnahme: AUSNAHME, zeilenAusnahmen: ZEILEN_AUSNAHMEN });
     const v = verdikt(erg);
-    // chaque exception de ligne est trouvée 1 fois dans la fermeture réelle : 4 exceptions de ligne au rapport
-    expect(erg.ausnahmen.filter((a) => a.zeilenAusnahme).length, v.grund).toBe(ZEILEN_AUSNAHMEN.length);
+    // chaque exception de ligne exigée est trouvée 1 fois : 4 (branche, prod) ou 5 (train 6, où scripts/paie-garde.mjs est dans la fermeture)
+    expect(erg.ausnahmen.filter((a) => a.zeilenAusnahme).length, v.grund).toBe(ZEILEN_AUSNAHMEN.filter((z) => !z.nurWennInFermeture || erg.dateien.includes(z.datei)).length);
     console.log(`[R9] racine ${ZIEL} : ${erg.dateien.length} fichiers locaux, ${erg.paie.length} paie, ${erg.berechnet.length} calculé(s), ${erg.unaufgeloest.length} non résolu(s)\n[R9] fichiers : ${erg.dateien.join(", ")}\n[R9] paquets externes (non lus) : ${erg.extern.join(", ")}\n[R9] new URL(…, import.meta.url) (non importés) : ${erg.urls.map((u) => `${u.datei}:${u.zeile} ${u.spez}`).join(", ") || "0 trouvé"}\n[R9] ${v.grund}`);
     if (process.env.FERMETURE_BERICHT && !istPaieName(process.env.FERMETURE_BERICHT)) fs.writeFileSync(process.env.FERMETURE_BERICHT, JSON.stringify({ ziel: ZIEL, verdikt: v.grund, ...erg }, null, 1) + "\n");   // relevé pour la note (chemin choisi par le lanceur)
     expect(v.gruen, v.grund).toBe(true);
@@ -336,5 +340,60 @@ describe("R9 — fermeture locale de vite.config.js", () => {
     // exception d'un fichier absent de la fermeture → ROUGE
     const fehlt = lauf(`${kopf}${zeile.text}\n`, [zeile, ZEILEN_AUSNAHMEN[1]]);
     expect(fehlt.v.gruen).toBe(false); expect(fehlt.v.grund).toMatch(/exception introuvable/);
+  });
+
+  it("D3/D4 (K-REVUE-3 23:49Z) : constructeurs de fonction, getBuiltinModule, internes de Module → ROUGE ; constructor de classe → VERT", () => {
+    const lauf = (d) => synthetisch(d, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })));
+    const rouges = {
+      "D3-1 (() => {}).constructor(…)()": '(() => {}).constructor("return import(\'./x.mjs\')")();\n',
+      "D3-2 getPrototypeOf(async function(){}).constructor": 'const AF = Object.getPrototypeOf(async function () {}).constructor;\n',
+      "D3-3 [].map.constructor(…)()": '[].map.constructor("return 1")();\n',
+      "D4-1 getBuiltinModule + new M(…)._compile": 'const M = process.getBuiltinModule("node:module");\nnew M("x")._compile("1", "x.js");\n',
+      "D4-2 getBuiltinModule(…).runMain()": 'process.getBuiltinModule("node:module").runMain();\n',
+      "C3-d \"constructor\" en membre calculé littéral": 'const F = (() => {})["constructor"];\n',
+      "C3-e constructor en clé d'objet": 'const o = { constructor: 1 };\n',
+      "C3-f require.cache": 'const c = require.cache;\n',
+      "chaîne \"node:vm\" seule": 'const n = "node:vm";\n',
+      "getBuiltinModule de node:fs (nom sensible, toujours)": 'const f = process.getBuiltinModule("node:fs");\n',
+      "_resolveFilename / _extensions / _linkedBinding": 'const a = x._resolveFilename;\nconst b = x._extensions;\nconst c = x._linkedBinding;\n',
+    };
+    for (const [n, text] of Object.entries(rouges)) {
+      const v = lauf({ "vite.config.js": text });
+      expect(v.gruen, n).toBe(false);
+      expect(v.grund, n).toMatch(/NON PROUVÉ \(import calculé\)/);
+    }
+    const temoins = {
+      "constructor de classe": 'class A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { super(); } }\nexport const b = new B();\n',
+      "import statique de node:module admis": 'import { createRequire } from "node:module";\nconst r = createRequire(import.meta.url);\nr("./x.cjs");\n',
+    };
+    for (const [n, text] of Object.entries(temoins)) {
+      const v = lauf({ "vite.config.js": text, "x.cjs": "exports.x = 1;\n" });
+      expect(v.gruen, n + " : " + v.grund).toBe(true);
+    }
+  });
+
+  it("5e EXCEPTION DE LIGNE (train 6) : getBuiltinModule de la pose des hooks, liaison m bornée à m.registerHooks", () => {
+    const zeile = ZEILEN_AUSNAHMEN[4];
+    const cfg = 'import { p } from "./scripts/paie-garde.mjs";\nexport default {};\n';
+    const datei = (innen) => `export const p = 1;\nexport function hooksSetzen() {\n${innen}\n  return true;\n}\n`;
+    const gutInnen = `${zeile.text}\n  if (typeof m.registerHooks !== "function") return false;\n  m.registerHooks({ resolve(s, c, n) { return n(s, c); } });`;
+    const lauf = (d) => synthetisch(d, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp, zeilenAusnahmen: [zeile] })));
+    // texte exact, m seulement en m.registerHooks → VERT
+    const gut = lauf({ "vite.config.js": cfg, "scripts/paie-garde.mjs": datei(gutInnen) });
+    expect(gut.gruen, gut.grund).toBe(true);
+    // m utilisé autrement (m._load, m passé comme valeur) → ROUGE
+    for (const extra of ['  m._load("./x.cjs");', "  const n = m;", "  m.createRequire(import.meta.url);"]) {
+      const v = lauf({ "vite.config.js": cfg, "scripts/paie-garde.mjs": datei(`${gutInnen}\n${extra}`) });
+      expect(v.gruen, extra).toBe(false); expect(v.grund, extra).toMatch(/NON PROUVÉ \(import calculé\)/);
+    }
+    // ligne modifiée d'un caractère, fichier dans la fermeture → ROUGE « exception introuvable »
+    const geaendert = lauf({ "vite.config.js": cfg, "scripts/paie-garde.mjs": datei(gutInnen.replace('"node:module"', '"node:modules"')) });
+    expect(geaendert.gruen).toBe(false); expect(geaendert.grund).toMatch(/exception introuvable/);
+    // même ligne dans un AUTRE fichier → ROUGE (l'exception ne vaut que pour scripts/paie-garde.mjs)
+    const anders = lauf({ "vite.config.js": 'import { p } from "./scripts/autre.mjs";\n', "scripts/autre.mjs": datei(gutInnen) });
+    expect(anders.gruen).toBe(false);
+    // fichier ABSENT de la fermeture (branche, prod) : l'exception n'est pas exigée → la fermeture reste VERTE
+    const ohne = lauf({ "vite.config.js": "export default {};\n" });
+    expect(ohne.gruen, ohne.grund).toBe(true);
   });
 });
