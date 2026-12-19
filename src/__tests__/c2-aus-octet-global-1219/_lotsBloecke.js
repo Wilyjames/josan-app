@@ -10,6 +10,7 @@
 //  leurs lignes d'import retirées).
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const E = "src/modules/v2/anschluss/EchtAnsicht.jsx", Q = "src/modules/v2/anschluss/QuellenBand.jsx", Z = "src/modules/v2/anschluss/zusatz.js";
 export const LOTS = [
@@ -36,25 +37,23 @@ export const LOTS = [
     { datei: Z, nachher: ' import { lesungMelden } from "./lesung.js";', vorher: "" },
     { datei: Z, nachher: "lesungMelden(teil); return teil; }, () => { lesungMelden(null); return null; }", vorher: "return teil; }, () => null" },
   ] },
+  // K-AUS-GLOBAL-FIX : les lots du train 5 (origin/c3/train-essai-5) sur la fermeture de V2LageVoll.jsx, hors de l'essai — selbst-lesen,
+  // ohne-id-null, lage-komplett, team-ecran, experte, domaenen-alle (exigés par K-REVUE-4) et tous les autres que la garde a trouvés.
+  // Un bloc par changement (contexte minimal qui le rend unique), attribué au lot par le commit qui l'a écrit ; marqueur = la fiche de
+  // la clé (docs/schalter/<clé>.md), ou un fichier neuf du lot s'il n'a pas de clé. Liste dans _lotsBloecke.json (chaînes exactes).
+  ...JSON.parse(fs.readFileSync(new URL("./_lotsBloecke.json", import.meta.url), "utf8")),
 ];
 
 const nonProuve = (was) => new Error(`NON PROUVÉ : ${was}`);
 const zaehlen = (text, teil) => (teil ? text.split(teil).length - 1 : 0);
 
-/** Retire les blocs des lots dans la racine `dir` (une copie de l'arbre testé). Rend le journal [{ lot, da, bloecke }]. Lève « NON PROUVÉ ». */
-export function ohneLots(dir, lots = LOTS) {
+/** Cœur commun : retire les blocs des lots `da` dans les textes rendus par `lesen(rel)`. Rend { dateien: Map(rel → texte), journal }. Lève « NON PROUVÉ ». */
+export function bloeckeEntfernen(lesen0, lots, istDa) {
   const journal = [];
-  const dateien = new Map();   // chemin → texte courant (écrit à la fin, seulement si tout est prouvé)
-  const lesen = (rel) => {
-    if (!dateien.has(rel)) {
-      const p = path.join(dir, rel);
-      if (!fs.existsSync(p)) throw nonProuve(`fichier de bloc absent : ${rel}`);
-      dateien.set(rel, fs.readFileSync(p, "utf8"));
-    }
-    return dateien.get(rel);
-  };
+  const dateien = new Map();
+  const lesen = (rel) => { if (!dateien.has(rel)) dateien.set(rel, lesen0(rel)); return dateien.get(rel); };
   for (const lot of lots) {
-    const da = fs.existsSync(path.join(dir, lot.marker));
+    const da = istDa(lot);
     let n = 0;
     for (const b of lot.bloecke) {
       const text = lesen(b.datei);
@@ -65,6 +64,97 @@ export function ohneLots(dir, lots = LOTS) {
     }
     journal.push({ lot: lot.lot, da, bloecke: n });
   }
+  return { dateien, journal };
+}
+
+/** Retire les blocs des lots dans la racine `dir` (une copie de l'arbre testé). Rend le journal [{ lot, da, bloecke }]. Lève « NON PROUVÉ ». */
+export function ohneLots(dir, lots = LOTS) {
+  const lesen = (rel) => {
+    const p = path.join(dir, rel);
+    if (!fs.existsSync(p)) throw nonProuve(`fichier de bloc absent : ${rel}`);
+    return fs.readFileSync(p, "utf8");
+  };
+  const { dateien, journal } = bloeckeEntfernen(lesen, lots, (lot) => fs.existsSync(path.join(dir, lot.marker)));
   for (const [rel, text] of dateien) fs.writeFileSync(path.join(dir, rel), text);
   return journal;
+}
+
+// ── K-AUS-GLOBAL-FIX (compte 3, 19.12.2026) — GARDE DE FERMETURE (défaut D1 de K-REVUE-4) ────────────────────────────────────────
+//  La référence de la Lage voll est de nouveau le « avant » NOMMÉ (merge-base avec l'essai, ou 1er parent de la fusion du train ;
+//  _basisWurzel.js vorherBasis). La liste LOTS ne sert plus à fabriquer un « avant » : elle INVENTORIE les écarts. Sur la fermeture
+//  d'import de V2LageVoll.jsx, CALCULÉE en suivant les imports (jamais listée à la main), l'arbre de travail MOINS les blocs des lots
+//  doit égaler l'« avant » OCTET POUR OCTET. Un écart hors des blocs (lot hors liste, ajout à la main, fichier neuf importé) →
+//  « NON PROUVÉ ». Un lot est « neuf » si son marqueur est dans l'arbre de travail et absent de l'« avant » ; ses blocs sont retirés
+//  (1 fois chacun, sinon NON PROUVÉ) ; un lot absent des deux doit avoir 0 bloc ; un lot déjà dans l'« avant » n'est pas retiré.
+//  PAIE : chaque chemin est testé (istPaie || /lohn/i sur le chemin ENTIER, hors 2 exceptions exactes) AVANT toute lecture, côté
+//  arbre comme côté git ; un module de paie n'est ni lu ni comparé (même par blob) : il est sauté par son nom et compté.
+export const START = "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
+const AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+export const paieName = (rel, istPaie) => !AUSNAHMEN.has(rel) && (/lohn/i.test(rel) || istPaie(rel));
+// spécifieurs : import … from "x" ; import "x" ; export … from "x" ; import("x")
+const IMPORT = /\bimport\s*(?:[\w$*{},\s]*?\s*\bfrom\s*)?["']([^"']+)["']|\bexport\s+(?:[\w$*{},\s]|\bas\b)*?\bfrom\s*["']([^"']+)["']|\bimport\s*\(\s*["']([^"']+)["']\s*\)/g;
+export function spezifizierer(text) { return [...text.matchAll(IMPORT)].map((m) => m[1] || m[2] || m[3]); }
+const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".json", "/index.js", "/index.jsx"];
+
+/**
+ * @param {{ wurzel: string, basis: string, lots?: any[], istPaie: (p: string) => boolean, start?: string,
+ *           baum?: (rel: string) => (string|null), git?: (args: string[]) => Buffer }} o
+ *   baum(rel) : le texte de l'arbre de travail (null si absent) ; git(args) : sortie binaire de git. Par défaut : le disque et git.
+ * @returns {{ dateien: string[], paieSautes: number, lots: any[] }} — lève « NON PROUVÉ » au premier défaut, avec TOUS les écarts.
+ */
+export function fermetureGarde(o) {
+  const { wurzel, basis, lots = LOTS, istPaie, start = START } = o;
+  if (!/^[0-9a-f]{40}$/.test(String(basis))) throw nonProuve(`« avant » de la garde illisible (${basis})`);
+  const git = o.git || ((args) => execFileSync("git", args, { cwd: wurzel, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 28 }));
+  const baum = o.baum || ((rel) => { const p = path.join(wurzel, rel); return fs.existsSync(p) && fs.statSync(p).isFile() ? fs.readFileSync(p, "utf8") : null; });
+  const paie = (rel) => paieName(rel, istPaie) || paieName(path.join(wurzel, rel).split(path.sep).join("/"), istPaie);
+  const inBasis = (rel) => { if (paie(rel)) throw nonProuve(`chemin de paie demandé à git : ${rel}`); try { git(["cat-file", "-e", `${basis}:${rel}`]); return true; } catch { return false; } };
+  // 1. les blocs des lots NEUFS (marqueur ici, pas dans l'« avant »)
+  for (const lot of lots) for (const p of [...[].concat(lot.marker), ...lot.bloecke.map((b) => b.datei)]) if (paie(p)) throw nonProuve(`bloc ou marqueur dans un fichier de paie (${lot.lot}) : non lu, à signaler`);
+  const status = new Map(lots.map((l) => {
+    const st = [].concat(l.marker).map((m) => (baum(m) === null ? "absent" : (inBasis(m) ? "basis" : "neu")));
+    if (new Set(st).size !== 1) throw nonProuve(`${l.lot} : lot à moitié présent (marqueurs ${[].concat(l.marker).map((m, i) => `${m}=${st[i]}`).join(", ")})`);
+    return [l, st[0]];
+  }));
+  const lesenBlock = (rel) => { const t = baum(rel); if (t === null) throw nonProuve(`fichier de bloc absent : ${rel}`); return t; };
+  const { dateien: ohne, journal } = bloeckeEntfernen(lesenBlock, lots.filter((l) => status.get(l) !== "basis"), (l) => status.get(l) === "neu");
+  const jetzt = (rel) => (ohne.has(rel) ? ohne.get(rel) : baum(rel));
+  // 2. la fermeture, en suivant les imports du texte SANS les blocs
+  const gesehen = new Set(); const reihe = [start]; let paieSautes = 0; const ecarts = [];
+  const aufloesen = (von, spec) => {
+    const s = spec.split("?")[0];
+    let basisRel;
+    if (s.startsWith("./") || s.startsWith("../")) basisRel = path.posix.normalize(path.posix.join(path.posix.dirname(von), s));
+    else if (s.startsWith("src/") || s.startsWith("/src/")) basisRel = s.replace(/^\//, "");
+    else return null;   // paquet (node_modules) : hors fermeture
+    for (const e of ENDUNGEN) { const k = basisRel + e; if (paie(k)) return { paie: k }; if (baum(k) !== null) return { rel: k }; }
+    // introuvable dans l'arbre : écart (fichier attendu absent) — nommé, jamais ignoré
+    return { fehlt: basisRel };
+  };
+  while (reihe.length) {
+    const rel = reihe.shift();
+    if (gesehen.has(rel)) continue;
+    gesehen.add(rel);
+    if (paie(rel)) { paieSautes += 1; continue; }
+    const text = jetzt(rel);
+    if (text === null) { ecarts.push(`${rel} : absent de l'arbre de travail`); continue; }
+    let alt = null;
+    if (inBasis(rel)) alt = git(["cat-file", "blob", `${basis}:${rel}`]);
+    if (alt === null) ecarts.push(`${rel} : fichier NEUF hors des blocs (absent de l'« avant »)`);
+    else if (!Buffer.from(text, "utf8").equals(alt)) {
+      const a = alt.toString("utf8").split("\n"), n = text.split("\n"); let z = 0; while (z < a.length && z < n.length && a[z] === n[z]) z += 1;
+      ecarts.push(`${rel} : écart hors des blocs dès la ligne ${z + 1}`);
+    }
+    if (!/\.(m?js|jsx)$/.test(rel)) continue;
+    for (const spec of spezifizierer(text)) {
+      const r = aufloesen(rel, spec);
+      if (!r) continue;
+      if (r.paie) { if (!gesehen.has(r.paie)) { gesehen.add(r.paie); paieSautes += 1; } continue; }
+      if (r.fehlt) { ecarts.push(`${rel} : import « ${spec} » introuvable`); continue; }
+      if (!gesehen.has(r.rel)) reihe.push(r.rel);
+    }
+  }
+  if (ecarts.length) throw nonProuve(`fermeture de ${start} ≠ « avant » ${basis.slice(0, 10)} hors des blocs des lots (${ecarts.length}) : ${ecarts.join(" ; ")}`);
+  const lotJournal = lots.map((l) => (status.get(l) === "basis" ? { lot: l.lot, da: true, bloecke: 0, status: "basis" } : { ...journal.find((j) => j.lot === l.lot), status: status.get(l) }));
+  return { dateien: [...gesehen].filter((r) => !paie(r)).sort(), paieSautes, lots: lotJournal };
 }
