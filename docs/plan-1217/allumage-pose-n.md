@@ -73,11 +73,22 @@ change au serveur. L'effet se constate à l'écran.
 | 14.9 | `concept:v2_signal_zyklus_1219` | client | `concept:v2_signal_zustaende_1218` ; BESOIN COMPTE 1 non posé : **aucun effet visible** |
 | 14.10 | `concept:v2_events_factures_1219` | client | — · sans importeur : **aucun effet visible** |
 | 14.11 | `concept:v2_signal_eintraege_1219` | client | — |
-| 14.11a | `concept:v2_audit_12_1219` | client | 2dec4196a6 **dans la pose** (vague 6 ; absent de e1a1bffb40) · moteur sans écran : **aucun effet visible** |
 | 14.12 | `v2audit:g7_vorpruefung_1218` | **client + serveur** (migration `20261218540200`) | `concept:v2_dossier_1218` ; migration posée |
 | 14.13 | `v2audit:k1_zweiter_1218` | **client + serveur** (migration `20261218550000`) | `concept:v2_dossier_1218` ; migration posée |
 | 14.14 | `fix:v2_dossier_zwei_tabs_1218` | **client + serveur** (migration `20261218590000`) | `concept:v2_dossier_1218` ; migration posée |
 | 14.15 | `zwilling:chat_ereignis_1219` | **client + serveur** (migration `20261219503600`) | migration posée ; clé ajoutée à ETAT-CIBLE.json (manque dans la pose n ; confié au compte 2) |
+| 15.1 | `concept:v2_entscheidung_anlegen_1219` | client | `concept:v2_dossier_1218` ; Vernetzung |
+| 15.2 | `concept:v2_glossar_1219` | client | `concept:v2_ecran_lage_voll_1218` ; n° 92 fusionné |
+| 15.3 | `concept:v2_auftrag_ein_fakt_1219` | client | — · sans importeur : **aucun effet visible** |
+| 15.4 | `concept:v2_projekte_deckel_1219` | **client + serveur** (migration `20261218600000`) | migration posée |
+| 15.5 | `fix:planspiel_namen_recht_1219` | client | `concept:planspiel_1215` |
+| 15.6 | `fix:schluss_veraltet_1219` | client | — ; n° 83 fusionné · **aucun effet visible** |
+| 15.7 | `fix:quellen_widerspruch_1219` | client | `concept:v2_ecran_lage_1217` ; n° 83 fusionné |
+| 15.8 | `planspiel:zeit_1218` | client | `zwilling:q6_konzept_1213`, `concept:planspiel_1215` ; n° 89 fusionné |
+| 15.9 | `planspiel:innen_quellen_1218` | client | `concept:planspiel_1215` ; n° 67 fusionné |
+| 15.10 | `fix:planspiel_null_1218` | client | `concept:planspiel_1215` ; n° 67 fusionné |
+| 15.11 | `fix:vernetzung_rueckgaengig_1218` | **client + serveur** (migration `20261218581000`) | migration posée |
+| 15.12 | `fix:selbst_rueckgaengig_1218` | **client + serveur** (migration `20261218580000`) | migration posée |
 | 14.16 | `perf:lauf_worker_1218` | client | **en tout dernier** (après 13.5–13.10), après les logs edge ; fiche sans Empfehlung, décision COORD 01:07 |
 | 14.17 | `fix:v2_sprache_1219` | client | 0a0caa03ae dans la pose (n° 74) ; à allumer **avant** 14.16 (qui reste la dernière) |
 
@@ -1413,32 +1424,6 @@ Banc : `src/modules/v2/propagation/__tests__/signal-eintraege-1219.test.js`.
 update public.app_config set value = value - 'concept:v2_signal_eintraege_1219' where key = 'read_from';
 ```
 
-### 14.11a `concept:v2_audit_12_1219` (client seulement ; moteur sans écran ; seulement une fois `2dec4196a6` dans la pose)
-
-**Prérequis** : `reprise/c2-audit-12-1219` 2dec4196a6 **dans la pose n** (POSE-N n° 71, vague 6) : il n'est **pas** encore dans la tête `e1a1bffb40` (`merge-base --is-ancestor`, 01:20Z). Avant : ne pas allumer, la clé n'aurait aucun lecteur.
-
-**Ce qui change** : `propagation/audit12.js` (fiche lue à 2dec4196a6, « Empfehlung: an ») : porteur du signal = profil du type de signal V2 (12.3), la direction seulement à l'échéance ; un envoi rejoué ne fait plus « 2 Meldungen » (12.2) ; version de chaque objet atteint ; « offen » jusqu'au résultat vérifié (12.1). Fonctions pures ; `anschluss/signale.js` (compte 1) doit les monter : sans lui, **aucun effet visible**.
-
-**Contrôle avant / après** :
-
-```sql
-select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
-from public.app_config c,
-     unnest(array['concept:v2_audit_12_1219']) as k
-where c.key = 'read_from';
--- attendu : rien d'autre à vérifier ; avant : v2_audit_12_1219 absente ; après : « an »
-```
-
-**À constater** : rien tant que `anschluss/signale.js` ne monte pas `signaleNachAudit12`.
-
-Banc : `src/modules/v2/propagation/__tests__/audit12-1219.test.js` (dans 2dec4196a6).
-
-**Retour** :
-
-```sql
-update public.app_config set value = value - 'concept:v2_audit_12_1219' where key = 'read_from';
-```
-
 ### 14.12 `v2audit:g7_vorpruefung_1218` (client + serveur)
 
 **Prérequis** : `concept:v2_dossier_1218` (pose m) ; migration posée (ci-dessous).
@@ -1478,7 +1463,7 @@ L'inverse SQL n'est utile que pour retirer la migration ; la table `zwilling_ent
 
 **Prérequis** : `concept:v2_dossier_1218` (pose m) ; migration posée (ci-dessous).
 
-**Ce qui change** : une seconde personne responsable par dossier de décision (AUDIT §17 K1) : `zwilling_entscheidungen_meine()` rend aussi les dossiers dont je suis le second. **Aucun écran** (le bouton viendra avec l'écran des dossiers).
+**Ce qui change** : une seconde personne responsable par dossier de décision (AUDIT §17 K1) : `zwilling_entscheidungen_meine()` rend aussi les dossiers dont je suis le second. **Écran** « Zweite Verantwortung » apporté par n° 88 (`planspiel3-a32` be1e8b1155, pas encore dans la tête `c66236039a`) ; avant sa fusion, aucun écran.
 
 **Serveur** : migration `supabase/migrations/20261218550000_v2_dossier_zweiter.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261218550000_v2_dossier_zweiter_inverse.sql`. Contrôle :
 
@@ -1575,32 +1560,6 @@ update public.app_config set value = value - 'zwilling:chat_ereignis_1219' where
 
 Les faits déjà écrits restent (rien n'est effacé).
 
-### 14.16 `perf:lauf_worker_1218` (client seulement ; en TOUT DERNIER)
-
-**Prérequis** : tout le reste de ce document allumé, 13.5 à 13.10 compris, **et** les logs edge relevés (décision COORD 01:07).
-
-**Ce qui change** : « Plan prüfen » ne bloque plus l'écran : le gros calcul de la semaine V2 (`lauf` → `gesamtPruefen`) part dans un Worker (`laufWorker.js`, via `laufHintergrund.js`) ; `Fortschritt.jsx` affiche tout de suite « Die Woche wird gerechnet … » ; `QuellenBand.jsx` lit en deux tranches. Même résultat qu'AUS (empreinte identique, mesures de la fiche : plus longue tâche voll 893 → 0 ms). Sans Worker ou Worker en panne : le calcul dans la page, comme AUS. Fiche sans « Empfehlung » ; allumée sur décision COORD (01:07), avec l'allumage et le retour que donne la fiche.
-
-**Contrôle avant / après** :
-
-```sql
-select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
-from public.app_config c,
-     unnest(array['perf:lauf_worker_1218']) as k
-where c.key = 'read_from';
--- attendu : avant : perf:lauf_worker_1218 absente ; après : « an »
-```
-
-**À constater** : sur un grand Wochenplan V2, après « Plan prüfen », la bande « Die Woche wird gerechnet … » tout de suite et l'écran qui répond pendant le calcul ; le résultat identique.
-
-Banc : `src/modules/v2/anschluss/__tests__/perf-lauf-worker-1218.test.js` ; navigateur : `node scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs --trocken --cpu 1 --worker an`.
-
-**Retour** (la clé retirée = AUS ; la fiche écrit « aus », ce qui revient au même : tout autre chose que « an » est AUS) :
-
-```sql
-update public.app_config set value = value - 'perf:lauf_worker_1218' where key = 'read_from';
-```
-
 ### 14.17 `fix:v2_sprache_1219` (client seulement ; avant 14.16, qui reste la toute dernière)
 
 **Prérequis** : `reprise/c-sprache-n-1218` 0a0caa03ae **dans la pose** (POSE-N n° 74) ; aucune autre clé. Fiche `docs/schalter/fix-v2-sprache-1219.md` (« Empfehlung: an »).
@@ -1627,6 +1586,386 @@ Banc : `src/modules/v2/ausfuehrung/__tests__/sprache-1219.test.js`.
 update public.app_config set value = value - 'fix:v2_sprache_1219' where key = 'read_from';
 ```
 
+
+## 15. Les nouvelles clés des vagues 6 à 8 (POSE-N-LISTE n° 67 à 92 ; ordre COORD 01:42)
+
+**Source** : fiches lues au sha de chaque PRÊT (POSE-N-LISTE). La tête de la pose n lue est `c66236039a` : pour chaque clé, la
+section dit si son lot y est déjà ; **sinon, ne pas l'allumer avant sa fusion**. Aucune ne touche la paie ; 15.4 **restreint** les
+projets (plafond Stufe 2), elle n'en automatise aucun.
+
+Déjà dans ce document, complétées sans nouvelle section : `concept:v2_population_1219` (§ 9) et `concept:v2_vergleich_1219` (14.7),
+étendues par n° 76 (84f6d80e52 : profil inconnu → invalide, droit pilote par role_permissions) ; `v2audit:k1_zweiter_1218` (14.13),
+qui a maintenant son écran (n° 88). `concept:v2_audit_12_1219` passe en « attend » (§ E). Les clés de P (A13, A18, A22) attendent
+leur livraison (§ E).
+
+**Ordre** : 15.1 à 15.10 (client), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
+reste la toute dernière**.
+
+### 15.1 `concept:v2_entscheidung_anlegen_1219` (client seulement)
+
+**Prérequis** : `concept:v2_dossier_1218` (R6, pose m) et la Vernetzung allumée ; n° 77 (0bc4298ac0) — **dans** la tête `c66236039a`.
+
+**Ce qui change** : dans « Mein Zwilling », la carte « Entscheidung anlegen » (`EntscheidungAnlegen.jsx`) : créer, prüfen et décider un dossier ; « Wählen: <Option> » passe par l'exécuteur unique de la Vernetzung (`stufeHandeln`) ; le responsable du mandat est « Büro », QUI et QUAND sont posés par le serveur. Profils avec le droit `ansicht.entscheidungen` (role_permissions).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_entscheidung_anlegen_1219', 'concept:v2_dossier_1218']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_entscheidung_anlegen_1219 absente ; après : « an »
+```
+
+**À constater** : pour un profil avec « Menü: Entscheidungen », la carte « Entscheidung anlegen ». Sans le droit : rien.
+
+Banc : `src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-anlegen-a2.test.jsx`, `entscheidung-anlegen-a2-chromium.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_entscheidung_anlegen_1219' where key = 'read_from';
+```
+
+### 15.2 `concept:v2_glossar_1219` (client seulement)
+
+**Prérequis** : `concept:v2_ecran_lage_voll_1218` (la Lage complète, hôte) ; n° 92 (9855818ce0) — **pas encore** dans la tête `c66236039a` : ne pas allumer avant sa fusion.
+
+**Ce qui change** : sous « Experte » de la Lage complète, un volet repliable « Begriffe » (`V2Glossar.jsx`) : les 26 termes du glossaire (23 du concept 19.2, 3 du kern) avec leur sens ; pointeurs corrigés (A30).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_glossar_1219', 'concept:v2_ecran_lage_voll_1218']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_glossar_1219 absente ; après : « an »
+```
+
+**À constater** : dans la Lage complète, le volet « Begriffe ». Lage complète éteinte : rien.
+
+Banc : `src/modules/v2/ansicht/glossar/__tests__/glossar-a30.test.jsx`, `glossar-a30-chromium.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_glossar_1219' where key = 'read_from';
+```
+
+### 15.3 `concept:v2_auftrag_ein_fakt_1219` (client seulement ; moteur sans importeur)
+
+**Prérequis** : — ; n° 85 (6aa6923afe) — **dans** la tête `c66236039a`.
+
+**Ce qui change** : « Auftrag geändert » : un seul fait avec l'événement du serveur (id `ereignis:sperrpause:projekt:<id>`, A17) au lieu de deux. `geldAuftrag.js` n'a aucun importeur : **aucun effet visible**.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_auftrag_ein_fakt_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_auftrag_ein_fakt_1219 absente ; après : « an »
+```
+
+**À constater** : rien.
+
+Banc : `src/modules/v2/propagation/__tests__/a17-auftrag-ein-fakt-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_auftrag_ein_fakt_1219' where key = 'read_from';
+```
+
+### 15.4 `concept:v2_projekte_deckel_1219` (client + serveur)
+
+**Prérequis** : migration posée (ci-dessous) ; n° 80 (b6ba18d476) — **dans** la tête `c66236039a`.
+
+**Ce qui change** : le contrôle de la Selbstständigkeit plafonne le domaine Projekte à la Stufe 2 (jamais « könnte von allein ») ; même plafond au serveur. Aucun autre domaine ne bouge ; Lohn reste Stufe 1, humain. Rien n'est écrit. **Restreint** les projets, n'en automatise aucun.
+
+**Serveur** : migration `supabase/migrations/20261218600000_projekte_deckel.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261218600000_projekte_deckel_inverse.sql`. Contrôle :
+
+```sql
+select version from supabase_migrations.schema_migrations where version = '20261218600000';
+-- attendu : 1 ligne (migration posée) ; sinon NE PAS allumer
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_projekte_deckel_1219']) as k
+where c.key = 'read_from';
+-- attendu : migration posée ; avant : v2_projekte_deckel_1219 absente ; après : « an »
+```
+
+**À constater** : dans le contrôle d'admissibilité, une action Projekte au-delà de Stufe 2 dit qu'elle reste humaine.
+
+Banc : `src/modules/v2/autonomie/__tests__/a14-a21-projekte-stufe-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_projekte_deckel_1219' where key = 'read_from';
+```
+
+### 15.5 `fix:planspiel_namen_recht_1219` (client seulement)
+
+**Prérequis** : `concept:planspiel_1215` ; n° 82 (663250e52f) — **dans** la tête `c66236039a` ; Empfehlung écrite par n° 95 (ceb89c8169).
+
+**Ce qui change** : dans le Planspiel, les noms des Mitarbeiter (intérieurs, Baustellen de la ville) ne s'ouvrent plus par une liste écrite à la main mais par le droit `ansicht.plan` (role_permissions, A39). Avec la table standard : le même résultat qu'AUS.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:planspiel_namen_recht_1219', 'concept:planspiel_1215']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : planspiel_namen_recht_1219 absente ; après : « an »
+```
+
+**À constater** : un rôle sans `ansicht.plan` ne voit plus de noms dans le Planspiel ; les 15 profils du bureau : inchangé.
+
+Banc : `src/modules/planspiel1215/host/__tests__/namen-recht-a39-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:planspiel_namen_recht_1219' where key = 'read_from';
+```
+
+### 15.6 `fix:schluss_veraltet_1219` (client seulement ; moteur sans appelant)
+
+**Prérequis** : — ; n° 83 (40ade67b36) — **pas encore** dans la tête `c66236039a` : ne pas allumer avant sa fusion ; Empfehlung écrite par n° 95.
+
+**Ce qui change** : une source périmée invalide une conclusion à condition ferme (« ungültig ») au lieu de la mettre en attente (A16, concept 13.3, `zeit/schlussFolge.js`). Aucun écran n'appelle `abhaengigeSchluesse` : **aucun effet visible**.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:schluss_veraltet_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : schluss_veraltet_1219 absente ; après : « an »
+```
+
+**À constater** : rien.
+
+Banc : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:schluss_veraltet_1219' where key = 'read_from';
+```
+
+### 15.7 `fix:quellen_widerspruch_1219` (client seulement)
+
+**Prérequis** : `concept:v2_ecran_lage_1217` pour le bandeau (A42) ; n° 83 (40ade67b36) — **pas encore** dans la tête `c66236039a` : ne pas allumer avant sa fusion ; Empfehlung écrite par n° 95.
+
+**Ce qui change** : détecteur de sources contradictoires (A20, `zeit/widerspruch.js`) ; branché dans la Lage par A42 (`quellen/widerspruchLage.js`) : « telle personne, tel jour » comparé entre deux sources déjà chargées, aujourd'hui et 13 jours ; bandeau « Widerspruch · … · Abgleich nötig ». Aucune requête.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:quellen_widerspruch_1219', 'concept:v2_ecran_lage_1217']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : quellen_widerspruch_1219 absente ; après : « an »
+```
+
+**À constater** : dans la Lage, le bandeau Widerspruch quand deux sources se contredisent ; sinon rien.
+
+Banc : `src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js`, `src/modules/v2/quellen/__tests__/widerspruch-lage-a42-1219.test.jsx` (+ chromium).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:quellen_widerspruch_1219' where key = 'read_from';
+```
+
+### 15.8 `planspiel:zeit_1218` (client seulement)
+
+**Prérequis** : `zwilling:q6_konzept_1213` (les semaines du curseur, Q6) et `concept:planspiel_1215` ; n° 89 (dc0931a134) — **pas encore** dans la tête `c66236039a` : ne pas allumer avant sa fusion. Fiche **sans « Empfehlung »** : retenue sur ordre COORD 01:42 (clé AUS, bancs, ni paie ni projets).
+
+**Ce qui change** : dans la ville du Planspiel, le Zeitregler du Leitstand : passé et Vorschau, avec bandeau permanent « Vergangenheit / Vorschau · KW nn » ; hors « Jetzt », lecture seule (aucun droit, aucun Einstellen).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['planspiel:zeit_1218', 'zwilling:q6_konzept_1213', 'concept:planspiel_1215']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : zeit_1218 absente ; après : « an »
+```
+
+**À constater** : la barre du temps dans le Planspiel ; une autre semaine se lit en lecture seule.
+
+Banc : `src/modules/planspiel1215/host/__tests__/zeit-1218.test.jsx`, `zeit-browser-1218.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'planspiel:zeit_1218' where key = 'read_from';
+```
+
+### 15.9 `planspiel:innen_quellen_1218` (client seulement)
+
+**Prérequis** : `concept:planspiel_1215` ; n° 67 (0638a43359) — **pas encore** dans la tête `c66236039a` : ne pas allumer avant sa fusion. Fiche **sans « Empfehlung »** : retenue sur ordre COORD 01:42.
+
+**Ce qui change** : à l'ouverture d'un intérieur, pour ce domaine et si le profil a la vue du lecteur, l'hôte passe la lecture de l'écran de l'app (sources jusque-là jamais reçues), avec son heure ; échec → « nicht gelesen ». Aucune écriture, aucune paie.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['planspiel:innen_quellen_1218', 'concept:planspiel_1215']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : innen_quellen_1218 absente ; après : « an »
+```
+
+**À constater** : dans un intérieur du Planspiel, des sources « gelesen » avec leur heure là où il y avait un trou.
+
+Banc : `src/modules/planspiel1215/host/__tests__/innen-quellen-je-1218.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'planspiel:innen_quellen_1218' where key = 'read_from';
+```
+
+### 15.10 `fix:planspiel_null_1218` (client seulement)
+
+**Prérequis** : `concept:planspiel_1215` ; n° 67 (0638a43359) — **pas encore** dans la tête `c66236039a` : ne pas allumer avant sa fusion. Fiche **sans « Empfehlung »** : retenue sur ordre COORD 01:42.
+
+**Ce qui change** : dans les intérieurs du Planspiel, une liste vide dont la source n'a pas été lue dit « nicht gelesen » (Objekte, Abläufe, Signale, Sperren) au lieu de 0.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:planspiel_null_1218', 'concept:planspiel_1215']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : planspiel_null_1218 absente ; après : « an »
+```
+
+**À constater** : « nicht gelesen » au lieu d'un 0 quand la source manque.
+
+Banc : `src/lib/__tests__/fix-planspiel-null-1218.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:planspiel_null_1218' where key = 'read_from';
+```
+
+### 15.11 `fix:vernetzung_rueckgaengig_1218` (client + serveur)
+
+**Prérequis** : migration posée (ci-dessous) ; n° 81 (a7f4755872) — **dans** la tête `c66236039a` (Empfehlung an écrite par B, A36).
+
+**Ce qui change** : « Rückgängig » d'un ordre de la Vernetzung : réserver d'abord, défaire ensuite (deux onglets ne défont pas deux fois).
+
+**Serveur** : migration `supabase/migrations/20261218581000_vernetzung_rueckgaengig_reservieren.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261218581000_vernetzung_rueckgaengig_reservieren_inverse.sql`. Contrôle :
+
+```sql
+select proname from pg_proc where proname in ('zwilling_auftrag_rueckgaengig_reservieren', 'zwilling_auftrag_rueckgaengig_abschliessen');
+-- attendu : 2 ligne(s)
+select version from supabase_migrations.schema_migrations where version = '20261218581000';
+-- attendu : 1 ligne (migration posée) ; sinon NE PAS allumer
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:vernetzung_rueckgaengig_1218']) as k
+where c.key = 'read_from';
+-- attendu : migration posée ; avant : vernetzung_rueckgaengig_1218 absente ; après : « an »
+```
+
+**À constater** : rien tant qu'un seul onglet défait.
+
+Banc : `src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js`, `raccord-c1-aus-1218.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:vernetzung_rueckgaengig_1218' where key = 'read_from';
+```
+
+### 15.12 `fix:selbst_rueckgaengig_1218` (client + serveur)
+
+**Prérequis** : migration posée (ci-dessous) ; n° 81 (a7f4755872) — **dans** la tête `c66236039a`. Fiche **sans « Empfehlung »** à a7f4755872 : retenue sur ordre COORD 01:42.
+
+**Ce qui change** : « Rückgängig » d'une Stufe de Selbstständigkeit passe la version attendue (`zwilling_selbststaendigkeit_zuruecknehmen(p_stufe, p_domaene, p_version_erwartet)`) : un second onglet ne défait pas un changement plus récent.
+
+**Serveur** : migration `supabase/migrations/20261218580000_selbst_rueckgaengig_version.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261218580000_selbst_rueckgaengig_version_inverse.sql`. Contrôle :
+
+```sql
+select proname from pg_proc where proname in ('zwilling_selbststaendigkeit_zuruecknehmen');
+-- attendu : 1 ligne(s)
+select version from supabase_migrations.schema_migrations where version = '20261218580000';
+-- attendu : 1 ligne (migration posée) ; sinon NE PAS allumer
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:selbst_rueckgaengig_1218']) as k
+where c.key = 'read_from';
+-- attendu : migration posée ; avant : selbst_rueckgaengig_1218 absente ; après : « an »
+```
+
+**À constater** : rien tant qu'un seul onglet défait.
+
+Banc : `src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js`, `raccord-c1-aus-1218.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:selbst_rueckgaengig_1218' where key = 'read_from';
+```
+
+## La dernière clé (après tout le reste, § 13 à § 15 compris)
+
+### 14.16 `perf:lauf_worker_1218` (client seulement ; en TOUT DERNIER)
+
+**Prérequis** : tout le reste de ce document allumé, 13.5 à 13.10 compris, **et** les logs edge relevés (décision COORD 01:07).
+
+**Ce qui change** : « Plan prüfen » ne bloque plus l'écran : le gros calcul de la semaine V2 (`lauf` → `gesamtPruefen`) part dans un Worker (`laufWorker.js`, via `laufHintergrund.js`) ; `Fortschritt.jsx` affiche tout de suite « Die Woche wird gerechnet … » ; `QuellenBand.jsx` lit en deux tranches. Même résultat qu'AUS (empreinte identique, mesures de la fiche : plus longue tâche voll 893 → 0 ms). Sans Worker ou Worker en panne : le calcul dans la page, comme AUS. Fiche sans « Empfehlung » ; allumée sur décision COORD (01:07), avec l'allumage et le retour que donne la fiche.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['perf:lauf_worker_1218']) as k
+where c.key = 'read_from';
+-- attendu : avant : perf:lauf_worker_1218 absente ; après : « an »
+```
+
+**À constater** : sur un grand Wochenplan V2, après « Plan prüfen », la bande « Die Woche wird gerechnet … » tout de suite et l'écran qui répond pendant le calcul ; le résultat identique.
+
+Banc : `src/modules/v2/anschluss/__tests__/perf-lauf-worker-1218.test.js` ; navigateur : `node scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs --trocken --cpu 1 --worker an`.
+
+**Retour** (la clé retirée = AUS ; la fiche écrit « aus », ce qui revient au même : tout autre chose que « an » est AUS) :
+
+```sql
+update public.app_config set value = value - 'perf:lauf_worker_1218' where key = 'read_from';
+```
+
 ---
 
 ## E. Clés exclues ou sans clé
@@ -1639,9 +1978,10 @@ update public.app_config set value = value - 'fix:v2_sprache_1219' where key = '
 | `concept:v2_neuberechnen_1219` | **attend** : aucune fiche dans `docs/schalter` ; la clé n'existe que dans une entrée de `signale1216/signalPlan.js` (l. 365). |
 | `concept:v2_terrain_l1_1218` | **attend** : fiche sans « Empfehlung » (V2-TERRAIN, client). |
 | `concept:v2_ereignisse_r10_1218` (R10), `concept:v2_befund_l2_1218` (L2), `concept:v2_erinnerung_sofort_1218` (L3) | **attend** : la raison d'`allumage-pose-m.md` l. 24 tient toujours — aucune des trois fiches n'a d'« Empfehlung » à e1a1bffb40. S'y ajoutent : L3 retire le rappel même quand la réponse porte sur une version dépassée (AUDIT-FINAL-V2-12-20, ERREUR 12-33) ; R10 et L2 ne voient aucun verdict véhicule/matériel, le flux réel forçant `domaene: "personal"` (12-07, 12-09). Serveur : migrations `20261218500000`, `20261218525000`, `20261218520000`. |
-| `fix:selbst_rueckgaengig_1218`, `fix:vernetzung_rueckgaengig_1218` | **attend** : fiches sans « Empfehlung » (RACCORD) ; avec migration (`zwilling_selbststaendigkeit_zuruecknehmen`, `20261218581000`). |
 | `concept:v2_nutzen_1219` (nom de la liste T6) | **sans clé** : aucune clé de ce nom dans la pose n ; l'écran « Nutzen » est `concept:v2_ecran_nutzen_1219` (14.6). |
 | `concept:v2_audit_terrain_1218` | voir 13.11 : reste éteinte (COORD 00:51, question posée au compte 2). |
+| `concept:v2_audit_12_1219` | **attend** (COORD 01:42) : elle retire la Geschäftsführung de l'alerte Arbeitsunfall ; le compte 2 la corrige. Fiche (2dec4196a6) « Empfehlung: an », banc `audit12-1219`. |
+| `fix:v2_eskalation_katalog_1219` (A13), `fix:v2_signal_was_text_1219` (A18), `fix:v2_signal_domaenen_1219` (A22) | **attend** : clés de P, pas encore livrées (aucune trace dans le dépôt à 01:45Z). À ajouter au § 15 avec leur fiche. |
 
 Deux demandes n'ont pas donné de clé :
 - **DOSSIER G1–G6 (e7277e3c01)** : ce commit ajoute un banc de cohérence pour G1, G2, G4 et G5 (« aucun moteur recâblé ») et 3

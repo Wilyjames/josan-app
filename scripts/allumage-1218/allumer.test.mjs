@@ -20,7 +20,7 @@ test("les quatre documents sont lus", () => {
   for (const d of ["allumage-pose-l.md", "allumage-pose-m.md", "allumage-pose-l-reste.md", "allumage-pose-n.md"]) assert.ok(DOCS.includes(d), d);
 });
 
-test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 49 clés ; pose m : au moins les 11 clés « Empfehlung: an »", () => {
+test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 60 clés ; pose m : au moins les 11 clés « Empfehlung: an »", () => {
   const k = (d) => [...dokumentLesen(lies(d)).keys.keys()];
   assert.deepEqual(k("allumage-pose-l.md"), ["fix:leser_akteur_1218", "fix:material_gsmr_1218", "concept:v2_ueberwachung_1218", "concept:v2_signal_zustaende_1218"]);
   assert.equal(k("allumage-pose-l-reste.md").length, 28);
@@ -41,8 +41,13 @@ test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 49 c
     "concept:v2_zeit_genau_1219", "concept:v2_ecran_zeit_1219", "concept:v2_zeit_audit13_1219", "concept:v2_messen_1219",
     "concept:v2_niveau4_1219", "concept:v2_ecran_nutzen_1219", "concept:v2_vergleich_1219", "concept:v2_audit_14_15_1219",
     "concept:v2_signal_zyklus_1219", "concept:v2_events_factures_1219", "concept:v2_signal_eintraege_1219",
-    "concept:v2_audit_12_1219", "v2audit:g7_vorpruefung_1218", "v2audit:k1_zweiter_1218", "fix:v2_dossier_zwei_tabs_1218",
-    "zwilling:chat_ereignis_1219", "perf:lauf_worker_1218", "fix:v2_sprache_1219"]);
+    "v2audit:g7_vorpruefung_1218", "v2audit:k1_zweiter_1218", "fix:v2_dossier_zwei_tabs_1218",
+    "zwilling:chat_ereignis_1219", "fix:v2_sprache_1219",
+    // § 15 : vagues 6 à 8 (COORD 01:42) ; audit_12 et les clés de P attendent (§ E) ; perf:lauf_worker en tout dernier
+    "concept:v2_entscheidung_anlegen_1219", "concept:v2_glossar_1219", "concept:v2_auftrag_ein_fakt_1219",
+    "concept:v2_projekte_deckel_1219", "fix:planspiel_namen_recht_1219", "fix:schluss_veraltet_1219", "fix:quellen_widerspruch_1219",
+    "planspiel:zeit_1218", "planspiel:innen_quellen_1218", "fix:planspiel_null_1218", "fix:vernetzung_rueckgaengig_1218",
+    "fix:selbst_rueckgaengig_1218", "perf:lauf_worker_1218"]);
   for (const x of ["fix:v2_geld_sicht_1218", "concept:v2_quellen_1218", "concept:v2_bedingungen_libell_1218", "concept:v2_lage_kopf_details_1218",
     "concept:v2_lage_gesten_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_dossier_1218", "v2audit:g6_wohnort_1218",
     "concept:v2_ausfuehrung_1218", "concept:v2_audit_19_1218", "v2audit:g3_messung_1218"]) assert.ok(k("allumage-pose-m.md").includes(x), x);
@@ -65,7 +70,7 @@ test("chaque clé de chaque document produit ses cinq blocs, prêts à coller", 
       n++;
     }
   }
-  assert.ok(n >= 4 + 11 + 28 + 49, `${n} clés`);
+  assert.ok(n >= 4 + 11 + 28 + 60, `${n} clés`);
 });
 
 test("les clés exclues (paie, build, sans clé) ne sont jamais proposées", () => {
