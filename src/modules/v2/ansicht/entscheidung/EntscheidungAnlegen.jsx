@@ -15,10 +15,10 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
-import { hatRecht } from "../../../../lib/rechte.js";
+import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js";   // A61 (DOSSIER) : la base, le droit et les gestes par la porte commune (plus supabase.js, rechte.js ni ausfuehren.js)
 import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA) ; A63 : la liste du bureau, injectée dans speicher.js (pur)
 import { gestenAlle } from "../../../../lib/vernetzung/gesten.js";
-import { AUFTRAG_PORTEN, stufeHandeln, neinSagen } from "../../../../lib/vernetzung/ausfuehren.js";
+const torGesten = () => appTorTeil("vernetzungGesten");   // déposés par lib/vernetzung/ausfuehren.js (chargé par l'hôte MeinZwillingD1 → ZwillingAuftraege) ; porte vide → { lief: false }
 import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn, neuPruefenText } from "../../dossier/speicher.js";
 import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
@@ -33,8 +33,8 @@ const CSS = ".v2a-form{display:flex;flex-direction:column;gap:.5rem;min-width:0}
 /** Le client serveur de l'app, chargé au premier appel (comme SelbstFaelle.jsx). */
 async function echtesRpc(name, args) {
   try {
-    const { supabase } = await import("../../../../supabase.js");
-    const { data, error } = await supabase.rpc(name, args);
+    const supabase = appSupabase();
+    const { data, error } = supabase ? await supabase.rpc(name, args) : { data: null, error: { code: "" } };
     if (error) return { fehler: true, code: String(error.code || "") };
     return data == null ? { fehler: true, code: "" } : data;
   } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
@@ -54,8 +54,8 @@ async function echteLesung() {
 export const ECHTE_DIENSTE = Object.freeze({
   rpc: echtesRpc,
   gesten: () => gestenAlle(),
-  handeln: (a) => stufeHandeln(a),
-  nein: (a, grund) => neinSagen(a, grund, AUFTRAG_PORTEN),
+  handeln: async (a) => { const g = torGesten(); return g ? g.stufeHandeln(a) : { lief: false }; },
+  nein: async (a, grund) => { const g = torGesten(); return g ? g.neinSagen(a, grund) : { lief: false }; },
   lesung: echteLesung,
   jetzt: () => Date.now(),
   buero: zwillingBuero, bueroProfile: BUERO_PROFILE,
@@ -63,7 +63,7 @@ export const ECHTE_DIENSTE = Object.freeze({
 
 /** Le branchement de l'hôte : rien quand la clé est AUS, que le profil n'a pas le droit « ansicht.entscheidungen », ou
  *  (A44) que le compte n'a pas de profil du bureau (Mitarbeiter, profil absent ou inconnu : la garde du serveur). */
-export function entscheidungDazu(karte = undefined, recht = hatRecht, buero = zwillingBuero) {
+export function entscheidungDazu(karte = undefined, recht = appHatRecht, buero = zwillingBuero) {
   if (!anlegenAn(karte)) return null;
   let darf = false;
   try { darf = recht(ANLEGEN_RECHT) === true && buero() === true; } catch { darf = false; }
