@@ -273,6 +273,9 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 
 - 05:26Z : série shard 2/2 FINIE (UTC 333/333, Berlin 204/204), rouges confirmés seuls sur l'essai et attribués ; oublis classés jusqu'à P-34 (bus 3060e6a05b) ; reste : relance seule planspiel-1215-sicherheit (45 min), ergebnis/tafel sur essai.
 
+
+- 05:42Z : rejeu des rouges seuls sur 05c243159a → 8 résiduels attribués ; #287 vérifié (speicher-r6 10/10, ergebnis 5/5) ; listes de fiches envoyées à C ; oublis 05:45Z classés P-35..P-48 (bus c96af885d2) ; sicherheit seul en cours.
+
 ## PRÉSENT
 - Aucun lot en cours : attente COORD ; relecture de 4cf7d4cb31 sur la tête de pose quand B l'annonce posée.
 
