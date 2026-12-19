@@ -371,7 +371,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
           <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
-          <ol className="pi-pfad" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <ol className="pi-pfad">
             {pfadVoll.map((p, i) => {
               const letzt = i === pfadVoll.length - 1;
               return (

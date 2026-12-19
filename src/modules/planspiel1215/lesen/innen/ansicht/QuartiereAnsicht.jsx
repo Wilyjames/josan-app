@@ -72,7 +72,7 @@ export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl,
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
           <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
-          <ol className="pi-pfad" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <ol className="pi-pfad">
             {basisPfad.map((p, i) => (
               <li key={`${i}${p.titel}`} style={{ display: "contents" }}>
                 {i > 0 && <span className="pi-sep" aria-hidden="true">›</span>}
