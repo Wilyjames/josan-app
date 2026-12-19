@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : fd4be69fb7** (19.12 07:52Z, B : 19 lots du tri RACCORD posés ; c2-cles-2bis 70 clés) — rejeux seuls RACCORD
+**Tête de l'essai : 1277b8f70f** (19.12 07:57Z, B : QUELLEN archi-1b, RECETTE a54/faisable + 567, MZ R-MA, SELBST lage-voll posés ; référence aus-octet-global = celle de la tête, celle de tete4 non prise ; 21 bancs verts UTC+Berlin) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -107,4 +107,4 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **I163d** (Überwachung TT.MM.JJJJ, fix:v2_ueberwachung_datum_1219 AUS) : PRÊT RACCORD 0be600e355 → B (08:10Z).
 - **Besoins C1 distribués (08:00Z)** : C ← I154m, I154l, I154j ; MZ ← I157d, I161f mz-kopie/01 ; SELBST ← I160e R22 ; RACCORD ← I163d (fait), I166b, I160e R09.
 - B 07:52Z : i161g2 6929cb0770 NON posé (contient i161f) → compte 2 rebase ; en attente de C : 3 bancs *gesperrt + inventar-outils. MZ 07:49Z : I157d et I161f SUSPENDUS (chaînes vers woche.js / lohnMineurs), attente décision COORD.
-
+- B 07:57Z : rallumage-r02 instable (1/3) → RECETTE. rollen-recht ⑤ : 22e appel rechnungenEcht.js (COMPTE2 fea5550e9b) et 23e prognoseEcht.js (COMPTE2 183a307568) → compte 2 : attendu = 23 ; le banc rollen-recht lit lui-même la paie (l.158) → à corriger (PAIE_NAME avant lecture). Sortis de la liste « lit la paie » : audit54, faisable, recette, lot6-konvergenz, reinheit, schalter-reinheit.

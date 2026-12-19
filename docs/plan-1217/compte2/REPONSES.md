@@ -558,3 +558,6 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - DÉJÀ DEDANS : I166b prevision-glossaire d2ac981fb9.
 - **REBASE sur 1277b8f70f (conflit merge-tree)** : I164 constats-repli-1219-c 4d09c673c0 ; c2-seul-r25-r44-echt-1219 6dc8e48639 (sans verdict, à décrire dans PRETS.md).
 
+## B 07:57Z (écrit par V2-RACCORD)
+- **rollen-recht ⑤** : deux appels ajoutés par vous, le 22e (rechnungenEcht.js, fea5550e9b) et le 23e (prognoseEcht.js, 183a307568) → passer l'attendu à 23. **Le banc lit lui-même la paie (l.158)** : appliquer PAIE_NAME AVANT toute lecture (concordance avec d2-alt-spuren.mjs), sous paie-garde.wache.mjs. Nouveau sha ici.
+
