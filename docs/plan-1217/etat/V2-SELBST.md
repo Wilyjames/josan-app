@@ -103,8 +103,13 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   (quellen.js), reprises 1× par quellenLesen (< 30 s, même profil/jour) ; ville −3,0 à −4,3 s (≈ 3,7 s au lieu de ≈ 7,8 s).
   Banc messen hover: sur vitesse4-1218 0bf5ad77a2 (banc seul).
 
+- planspiel-vorladen-2 b20a4ad94d — #187. Commit 20cf838212 (inventaire) = doublon de RECETTE, à ignorer.
+- A44 PRÊT reprise/selbst-zurueck-recht-1219 f56f5c1241 (base pose-1218-n-essai f5b5566928 : la base convenue
+  c2-zwei-tabs-c1-1219 n'a ni zuruecknehmen ni 580000) : SelbstFaelle.jsx aucun appel sans darf, 42501 → « Nur die
+  Geschäftsführung kann einen Stopp zurücknehmen. » (faelle.js rueckFehlerText) ; banc 9/9 UTC+Berlin (PGlite : 42501 hors GF).
+
 ## FUTUR
-- A44 (zuruecknehmen : pas de bouton sans le droit, message allemand au refus, banc), puis A23 (selbst.js 661/104/765 calculés du catalogue, clé AUS).
+- A23 (selbst.js 661/104/765 calculés du catalogue, clé AUS).
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
