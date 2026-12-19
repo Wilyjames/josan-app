@@ -20,7 +20,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */ import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → pas de Simulation sur la copie */
-import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { V2L_CSS } from "./stil.js"; import { komplettStilDazu, komplettZeileDazu, komplettVoletDazu } from "../lagekomplett/LageKomplett.jsx";   /* K-LAGE (concept:v2_lage_komplett_1219 ; AUS : rien, à l'octet) */ import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
 
@@ -47,7 +47,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
   return (
     <section className="v2e v2l" aria-label={tt("Lage")} data-anker="v2.lage.voll" data-modus={modus}>
-      <V2Stil /><ZugangC1Stil /><style>{V2L_CSS}</style>
+      <V2Stil /><ZugangC1Stil /><style>{V2L_CSS}</style>{komplettStilDazu()}
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <div className="v2l-kopf">
@@ -94,7 +94,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
               {g.eintraege.map((v) => (
                 <button key={v.id} type="button" className="v2l-zeile" aria-pressed={!!gewaehlt && gewaehlt.id === v.id} data-geste="v2l-einsatz" data-verdikt={v.id} onClick={() => setWahl(v.id)}>
                   <VerdiktChip v={v} />
-                  <span><b>{tt("Baustelle")} {v.baustelle}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small></span>
+                  <span><b>{tt("Baustelle")} {v.baustelle}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small>{komplettZeileDazu(v, { einsaetze, jetzt: q.jetzt })}</span>
                   <span className="v2e-id">{v.kurz}</span>
                 </button>
               ))}
@@ -113,7 +113,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
               <dt>{tt("Reihenfolge")}</dt><dd>{tt(e.regel || "—")}</dd>
             </dl>
             {e.gruende.length ? <details><summary>{tt("Warum?")} ({e.gruende.length})</summary><ul>{e.gruende.map((x) => <li key={x}>{tt(x)}</li>)}</ul></details> : null}
-            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>{stempelDazu(e.quellen, { kopie: q.kopie })}
+            <div className="v2e-quellen">{e.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>{stempelDazu(e.quellen, { kopie: q.kopie })}{komplettVoletDazu({ v: gewaehlt, einsaetze, jetzt: q.jetzt, dossierAn, setDossier, onGehZu })}
             {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" aria-expanded={dossier} data-geste="v2l-varianten" onClick={() => setDossier(!dossier)}>{tt(dossier ? "Varianten schließen" : "Varianten öffnen")}</button></div> : null}
           </> : <p className="v2l-leer">{tt("Kein Einsatz ausgewählt.")}</p>}
         </aside>
