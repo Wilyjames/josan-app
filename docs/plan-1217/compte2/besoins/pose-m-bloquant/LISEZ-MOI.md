@@ -70,7 +70,7 @@ Si la branche F51 `reprise/c2-relecture-pose-m-final-1219` a déjà été fusion
   - fuzz ;
   - cas nommés ;
   - erreurs sur un lookbehind non convertible.
-- Autres bancs : fiche 25/25 et fiche-ohne-maquette 3/3, en UTC et en Berlin. Les résultats de planspiel-1215-sicherheit (Chromium, ~18 min par fuseau), garde-lecteurs, zwilling-innen et paie-ohne-innen figurent sous « Bancs 03, suite ».
+- Autres bancs : fiche 25/25 et fiche-ohne-maquette 3/3, en UTC et en Berlin. Le reste est sous « Bancs 03, suite ».
 
 ## 04 : garde hf-ios étendue (R1)
 
@@ -90,4 +90,11 @@ Si la branche F51 `reprise/c2-relecture-pose-m-final-1219` a déjà été fusion
 
 ## Bancs 03, suite
 
-- planspiel-1215-sicherheit, garde-lecteurs, zwilling-innen, paie-ohne-innen : en cours (voir le commit suivant).
+Sur 01 à 03, chaque fichier lancé seul, `--maxWorkers=1`, `grep -E 'failed|skipped|:: *$'` vide :
+- planspiel-1215-sicherheit (Chromium, texte rendu de chaque profil, sans aucun motif « maquette ≠ prod ») : UTC 9/9 (1 102 s), Berlin 9/9 (1 130 s) ;
+- garde-lecteurs 6/6, zwilling-innen 8/8 et paie-ohne-innen 3/3, en UTC et en Berlin.
+
+## BESOIN COMPTE 1
+
+1. Appliquer **01 avant la prod** de la pose m (`git am`). Puis jouer warum-dossier-aus-1218 et stil-ohne-schluessel.
+2. Puis 02, 03, 04, dans cet ordre (04 après 03).
