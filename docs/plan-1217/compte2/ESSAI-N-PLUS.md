@@ -197,3 +197,7 @@ zugang-c1 **`c6ed9a0a3b`**, rouges-pose-n **`85864e4dd9`** (finale), stil-cle `3
 
 ### ③₂ `c2-recette-an-1219` @ `a256184cca` — 1 conflit (comme essai 1)
 | zeit.test.js (bloc useC2Quellen) | ligne de rouges-base (`ansicht/kanal/chatHost.js`) ; reste de ③ ; `V2_HOSTS[ReglerSeite].push(V2Zwilling)` de ③ retiré (doublon) |
+
+### ④₂ `c2-pilot-p3-1219` @ `cc7e048099` — 2 conflits
+| PilotBranche.jsx | union B-P1 (jour `tag`) + P3 — reprise essai 1 (`d85438f145`) |
+| fichenIndex.json | script |
