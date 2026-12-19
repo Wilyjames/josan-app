@@ -56,3 +56,11 @@ Attente de la coordination.
 ## 19.12 05:12Z
 - Hotfix v2-lage-null EN PROD (0cfa530676), clé AN ; contrôle sources coupées après allumage : VERT.
 - Planspiel « 0 vs nicht gelesen » (essai f6dfbfac68, 40 planspiel:* + fix:planspiel_null_1218 AN, 5 profils × 390/1280) : 1 défaut P1 (« 0 laufend » par Ablauf dans 7 intérieurs) ; sans fix:planspiel_null_1218 ~290 zéros d'en-tête (clé à poser avant les innen) ; « Krank gemeldet » = titre de Kette (faux positif probable). Rapport envoyé, P1 proposé.
+
+## 19.12 05:52Z
+- PRÊT banc lage-null borné : reprise/lage-null-banc-borne-1219 @ 0f1fd1275f (14/14 UTC+Berlin sur essai 50e7fd7b83 et prod 0cfa530676).
+- Relevé traces démo (prod, carte 05:58) : VERT — ni Kopie, ni Baustelle A/B, ni Team R, ni v2·, ni erfunden ; « 14.12. » = données V1 du monde du banc.
+- c2-zugang-1219-chromium et fiches I151 : RETIRÉS de la file (COORD 05:18Z).
+- HOTFIX Planspiel PRÊT : reprise/rouges-planspiel-null-hotfix-1219 @ e07bc4deec (prod 0cfa530676 + cherry-pick 6675ca8379 + P1 fix:planspiel_laufend_null_1219) ; banc 6/6, passe Chromium « 0 laufend » = 0.
+  P2 « Signale 0 » = FAUX POSITIF de ma regex (en-tête valeur puis libellé : « nicht gelesen | Signale », « 0 | Gesten ») ; h1 : « 0 Signale » = 0. Aucun commit P2. Question « 0 Gesten » (zwilling.js gesten: [] en dur) posée à COORD.
+- Probe ④ : reprise/rouges-probe-fest-1219 @ 76c580d24f (essai 4fc617b767), fix:planspiel_probe_fest_1219 AUS : les 4 lignes netz.signal.* de org.sinne sont fermées au catalogue (2 signaux de paie zu:true, 2 sperre) → grises. Banc 6/6 UTC+Berlin (seules ces 4 clés changent sur 1166 lignes), 16 voisins verts, build factice rc 0 / 169 / 0 hôte. app-pruefen 1440 clé AN en cours.
