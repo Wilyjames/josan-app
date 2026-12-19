@@ -17,7 +17,7 @@ reste interdit de lire, afficher ou asserter un fichier de paie, ou de lancer un
 ## Méthode
 1. Chaque banc tourne d'abord sous le VRAI surveillant (`paie-garde.wache.mjs` de `origin/reprise/c-paie-scripts-1219`,
    copié dans le scratchpad, non commité), en `TZ=UTC` puis `TZ=Europe/Berlin`, `--maxWorkers=1`.
-2. Tous lèvent au **chargement transitif** de l'app (vite lit `styles/refonte/lohn.js` ou `lib/lohnKontoProfile.js` en
+2. Sur la tête 7f29601cca seulement, tous levaient au **chargement transitif** de l'app (vite lit `styles/refonte/lohn.js` ou `lib/lohnKontoProfile.js` en
    suivant les imports) : « transitif, toléré voie a ».
 3. Contre-épreuve : le même banc sous `espion.mjs` (texte : `espion.mjs.txt`). Il reprend `istPaie` du vrai surveillant.
    Une lecture de paie demandée depuis un fichier de banc (`*.test.*`, `__tests__/`, `scripts/`) est **refusée avant
@@ -29,33 +29,47 @@ reste interdit de lire, afficher ou asserter un fichier de paie, ou de lancer un
    - `git grep` de post-pose seul, sous le vrai surveillant : passe, « [wache] 3 lectures, 0 paie » ; le même grep sans
      exclusions (`-i lohn -- src`) est refusé (`PAIE`).
 
-## Résultats (sha fusionné 74b746ef67 ; post-pose sur 73daaf74f3)
-| Banc | Surveillant (UTC = Berlin ; deux processus) | Espion UTC | Espion Berlin |
-|---|---|---|---|
-| namen-releve-1219 | lève : lohnKontoProfile.js (roles.js) · [wache] 332 + 355 lectures, 0 paie | 1/1 · 673 lectures, 4 paie transitif, 0 paie banc | 1/1 · idem |
-| c2-recette-an-1219-chromium | lève : lohn.js (styles/refonte) · [wache] 247 + 324 lectures, 0 paie | 24/24 · 340, 1 transitif, 0 banc | 24/24 · idem |
-| post-pose.chromium | lève : lohn.js · [wache] 248 + 325 lectures, 0 paie | 10/11 (1 HÉRITÉ) · 350, 1 transitif, 0 banc | 10/11 (1 HÉRITÉ) · idem |
-| sicht-ma-hors-v2.chromium | lève : lohn.js · [wache] 248 + 325 lectures, 0 paie | 24/24 · 341, 1 transitif, 0 banc | 24/24 · idem |
-| sicht-ma-tete.chromium | lève : lohn.js · [wache] 248 + 325 lectures, 0 paie | 11/11 · 341, 1 transitif, 0 banc | 11/11 · idem |
-| c2-maquette-nachweis | lève : lohn.js · [wache] 248 + 325 lectures, 0 paie | 5/5 · 340, 1 transitif, 0 banc | 5/5 · idem |
-| c2-maquette-nutzen | lève : lohnKontoProfile.js · [wache] 208 + 287 lectures, 0 paie | 10/10 · 417, 4 transitif, 0 banc | 10/10 · idem |
-| c2-maquette-pilot | lève : lohnKontoProfile.js · [wache] 208 + 287 lectures, 0 paie | 6/6 · 417, 4 transitif, 0 banc | 6/6 · idem |
-| c2-maquette-tafel | lève : lohn.js · [wache] 248 + 325 lectures, 0 paie | 5/5 · 340, 1 transitif, 0 banc | 5/5 · idem |
-| aus-octet-global-1219 | lève : lohn.js · [wache] 247 + 324 lectures, 0 paie | 5/11 (6 HÉRITÉS) · 374, 1 transitif, 0 banc ; parcours de src : 4713 lectures, 0 paie | idem |
-| mz-1218-chromium (patch mz/01, arbre jetable) | lève : lohn.js · [wache] 256 + 328 lectures, 0 paie | 5/5 · 1888, 48 transitif, 0 banc | 5/5 · idem |
-| planspiel-1215-sicherheit (patch planspiel1215/01, arbre jetable) | lève (serveur vite) : 7 fichiers de paie, noms seuls · [wache] 320 lectures, 0 paie | 9/9 · 265, 0 transitif (fil principal), 0 banc | 9/9 · 265, 0 transitif (fil principal), 0 banc |
+## Résultats définitifs — sha 33d5c1707c (fusion de la tête 2b0364e542), VRAI surveillant, aucun refus
+Sur la tête 2b0364e542, les bancs ne lèvent plus au chargement transitif : la preuve est directement le surveillant.
 
-Une seule ligne `[espion]` par processus : les fils de travail ne l'écrivent pas. Leur preuve est le test lui-même : une
-lecture du banc y lèverait `PaieGelesen` et ferait tomber le fichier (comme sur la base, ci-dessus).
+| Banc | UTC | Berlin |
+|---|---|---|
+| namen-releve-1219 | 1/1 · [wache] 17111 lectures, 0 paie | 1/1 · [wache] 17111 lectures, 0 paie |
+| c2-recette-an-1219-chromium | 24/24 · [wache] 16779 lectures, 0 paie | 24/24 · [wache] 16779 lectures, 0 paie |
+| post-pose.chromium | 6/11 (5 HÉRITÉS) · [wache] 317 lectures, 0 paie | 6/11 (5 HÉRITÉS) · [wache] 317 lectures, 0 paie |
+| sicht-ma-hors-v2.chromium | 24/24 · [wache] 16780 lectures, 0 paie | 24/24 · [wache] 16780 lectures, 0 paie |
+| sicht-ma-tete.chromium | 11/11 · [wache] 273 lectures, 0 paie | 11/11 · [wache] 273 lectures, 0 paie |
+| c2-maquette-nachweis | 5/5 · [wache] 16779 lectures, 0 paie | 5/5 · [wache] 16779 lectures, 0 paie |
+| c2-maquette-nutzen | 10/10 · [wache] 16852 lectures, 0 paie | 10/10 · [wache] 16852 lectures, 0 paie |
+| c2-maquette-pilot | 6/6 · [wache] 16852 lectures, 0 paie | 6/6 · [wache] 16852 lectures, 0 paie |
+| c2-maquette-tafel | 5/5 · [wache] 16779 lectures, 0 paie | 5/5 · [wache] 16779 lectures, 0 paie |
+| aus-octet-global-1219 | 11/11 · [wache] 16778 lectures, 0 paie | 11/11 · [wache] 16778 lectures, 0 paie |
+| mz-1218-chromium (patch mz/01, arbre jetable) | tombe au chargement, 5 sautés (HÉRITÉ) · [wache] 17921 lectures, 0 paie | idem · [wache] 17920 lectures, 0 paie |
+| planspiel-1215-sicherheit (patch planspiel1215/01, arbre jetable) | 9/9 · [wache] 267 lectures, 0 paie | 9/9 · [wache] 267 lectures, 0 paie |
 
-## Rouges HÉRITÉS (sans rapport avec la porte)
-- post-pose : « Disposition et GF : chaque clé AN = la page AUS, à l'octet (la règle ne touche que le compte Mitarbeiter) »
-  → même rouge sur la base 7f29601cca non modifiée (UTC et Berlin), comme sur f5f6772766 (I157e).
-- aus-octet-global : les 6 « clés c2 absentes / à « aus » / à « AUS » / à « » / à « false » : même empreinte… (scènes A et B) »
-  et « contre-épreuve prod 3da90656fb : seuls les écarts nommés (PROD_ABWEICHUNGEN), clés c2 absentes ». Mêmes 6 sur la base 7f29601cca avec
-  le seul correctif paie (`/i` et dossier non parcouru), **sans** la porte (UTC et Berlin) ; mêmes 6 sur f5f6772766 (I157e).
-- sicht-ma-tete : le rouge hérité de I157e (« écrans Büro vides : stadt ») a disparu avec la tête 7f29601cca : 11/11.
+`git grep` de post-pose seul sous le surveillant : « [wache] 3 lectures, 0 paie » ; sans exclusions : refusé (`PAIE`).
+
+## Rouges HÉRITÉS sur la tête 2b0364e542 (rejoués sur la tête nue, sans mes changements, sous le surveillant)
+- **post-pose** (5, UTC et Berlin, mêmes noms sur la tête nue) : « aucune requête réseau, aucune erreur de page, aucun rendu en
+  échec », « écran monté et NON vide… », « AUS = l'octet de la tête nue (referenz-basis.json…) », « Disposition et GF : chaque
+  clé AN = la page AUS, à l'octet (nur_id… ; abwesend…) », « MA · l'homonyme ne voit jamais l'autre fiche sous nur_id… ».
+  Cause visible : 72 erreurs de page « weekEinsaetze is not a function or its return value is not iterable » — le greffon
+  `paieBouchon` (I164e, `src/__tests__/c2-rouges-tete-1219/_buendelnBouchon.js`) remplace un module de paie sans cette
+  fonction ; les écrans MA restent vides. Pas touché ici (outil I164e).
+- **mz-1218-chromium** (tête nue : 4 sautés ; avec patch mz/01 : 5 sautés ; aussi SANS surveillant) : chargement cassé,
+  `TypeError: function is not iterable` à `src/lib/sentinelle.js:253` (`new Set(ABZUG_LOHNARTEN)`), via
+  `src/data/repositories/planung.js:1734`. Zone interdite : le patch mz/01 reste valable mais n'est pas prouvable sur cette tête.
+- Les rouges hérités de I157e (aus-octet-global 6, sicht-ma-tete 1) ont disparu sur cette tête.
+
+## Passe intermédiaire (sha 74b746ef67, tête 7f29601cca) — voie a
+Sur 7f29601cca, tous les bancs levaient au chargement transitif (`styles/refonte/lohn.js`, `lib/lohnKontoProfile.js`) ;
+contre-épreuve espion : 0 lecture de paie par le banc pour les 12, UTC et Berlin (namen 1/1, recette-an 24/24, post-pose
+10/11, sicht-ma-hors-v2 24/24, sicht-ma-tete 11/11, maquettes 5+10+6+5, aus-octet 5/11, mz 5/5, planspiel 9/9).
+Contre-épreuve réelle de l'espion : sur la base sans `/i`, aus-octet-global tente de lire `LohnAusgleichHinweis.jsx`
+(l. 334) → refusé avant lecture, 11 sautés.
 
 ## BESOIN C1
 - Appliquer les deux patchs de zone interdite (`mz/01`, `planspiel1215/01`) : voir `LISEZ-MOI.md`. Ils s'appliquent sur
-  74b746ef67 sans reste.
+  33d5c1707c sans reste. planspiel prouvé (9/9) ; mz non prouvable tant que le chargement est cassé (ci-dessus).
+- mz-1218 : chargement cassé sur la tête (`sentinelle.js:253`, `ABZUG_LOHNARTEN` reçu comme fonction).
+- post-pose : `paieBouchon` (I164e) doit fournir `weekEinsaetze`, ou le banc revenir à la voie a (sans bouchon).
