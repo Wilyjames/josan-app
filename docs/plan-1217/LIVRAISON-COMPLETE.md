@@ -400,6 +400,40 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-pilot-plan-1219 | b271e51f76 | LIVRER → POSE-N 207 (proposé) | tête de chaîne ; remplace #197 ; V2Pilot.jsx à rebaser avec #198 |
 | reprise/c2-int-sens-essai-n-1219 | b6c797dfe7 | DÉJÀ DANS #207 | ancêtre de b271e51f76 |
 | reprise/c2-int-pilot-p3-1219 | 1bc4e599b6 | DÉJÀ DANS #207 | ancêtre de b6c797dfe7 |
+| reprise/c2-int-zwei-tabs-c2-1219 | 953e4d347d | LIVRER → POSE-N 211 (proposé) | méthode deux onglets sur les écritures c2 (F44) ; conflits : générés seuls |
+| reprise/c2-int-zyklus-pur-1219 | 4de29a5164 | LIVRER → POSE-N 212 (proposé) | events-factures VERT sans relâcher la garde (nom en commentaire, pas d'import) ; fusion propre |
+| reprise/c2-int-sicht-ma-c2-1219 | 6621d08f2a | LIVRER → POSE-N 213 (proposé) | banc vue Mitarbeiter sur les ajouts c2, banc seul ; fusion propre |
+| reprise/c2-int-garde-hotes-1219 | 522377e158 | LIVRER → POSE-N 214 (proposé) | banc build factice 0 hôte réel ; fusion propre |
+| reprise/c2-int-relecture-c2-moteurs-1219 | 88fec797d0 | LIVRER → POSE-N 215 (proposé) | 2 bugs corrigés sous concept:v2_audit_18_20_1219 (naechtePreis en centimes, bilanz) + rapport ; fusion propre |
+| reprise/c2-int-relecture-sql-c2-1219 | 59e178f261 | LIVRER → POSE-N 216 (proposé) | relecture adverse du SQL compte 2 + banc (dernière migration de zwilling_ereignis_melden) ; fusion propre |
+| reprise/planspiel2-fil-1219 | 481fcbdc76 | EN COURS (WIP PLANSPIEL-2) | pas encore annoncé ; fusion propre (4 fichiers) |
+| reprise/c2-seul-pilot-fiches-1219 | 65008aeed5 | LIVRER → POSE-N 217 (proposé, rebase) | fiches §2bis (audit-12, auftrag-ein-fakt, neuberechnen) + pilot/plan.js liste unifiée ; REBASE : conflits plan.js, 3 fiches, REGISTRE (généré) — plan.js aussi touché par #207 (chaîne pilot-plan) : poser après #207 |
+
+### A-septies. Verdicts COMPTE 2 — c2-* SANS-VERDICT de `PROD=3da90656fb oublis.sh` — 2026-12-19 04:00Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-pilot-fiches-1219 | 65008aeed5 | **REMPLACÉE PAR** reprise/c2-int-pilot-plan-1219 b271e51f76 (#207) — I107 ④ arrêté (doublon de la chaîne pilot I142) ; ne pas poser |
+| reprise/c2-int-zwei-tabs-c2-1219 | 953e4d347d | **LIVRER** — I143, keine-paie 441/441 ; POSE-N candidat (PRETS I143) |
+| reprise/c2-int-zyklus-pur-1219 | 4de29a5164 | **LIVRER** — I138b paquet B, 3 commits ; POSE-N candidat |
+| reprise/c2-int-sicht-ma-c2-1219 | 6621d08f2a | **LIVRER** — I138b, 1 commit ; POSE-N candidat |
+| reprise/c2-int-garde-hotes-1219 | 522377e158 | **LIVRER** — I138b, 3 commits ; POSE-N candidat |
+| reprise/c2-int-relecture-c2-moteurs-1219 | 88fec797d0 | **LIVRER** — I138b, 3 commits ; POSE-N candidat |
+| reprise/c2-int-relecture-sql-c2-1219 | 59e178f261 | **LIVRER** — I138b, 2 commits, relecture QUELLEN conseillée (SQL) ; POSE-N candidat |
+| reprise/c2-rouges-tete-2-1219 | f413f54134 | **LIVRER après recoupe** avec #149 choix-tor/01 (I145 mesure) — PRETS I128 |
+(reprise/planspiel2-fil-1219 481fcbdc76 : pas une branche c2, verdict au compte 1.)
+| reprise/c2-int-pilot-plan-1219-f5 | ae5ba1f405 | LIVRER → POSE-N 218-bis (proposé) | chaîne pilot-branche-f5 ⊂ pilot-p3-f5 ⊂ sens-essai-n-f5 ⊂ pilot-plan-f5, rebasée : seul conflit fichenIndex (généré) ; REMPLACE #207 |
+| reprise/selbst-vertretung-ende-a56-1219 | bde3c24e5a | LIVRER = POSE-N #219 (inscrit par SELBST) | A56 (a) migration 620000 zwilling_vertretung_bis_lesen (lecture seule) + inverse + NACH ; conflits : liste NACH de vertretung-pglite, état V2-SELBST.md |
+| reprise/v2-a8-ergebnis-echt-1219 | 85fa90b5cb | LIVRER → POSE-N 220-bis (proposé) | Ergebniskontrolle sur données réelles (concept:v2_ergebnis_echt_1219 AUS) ; seul conflit fichenIndex |
+| reprise/c2-int-sens-essai-n-1219-f5 | fb8b7a4244 | DÉJÀ DANS #218-bis | ancêtre de ae5ba1f405 |
+| reprise/c2-int-pilot-p3-1219-f5 | 781a050f80 | DÉJÀ DANS #218-bis | ancêtre |
+| reprise/c2-int-pilot-branche-1219-f5 | 679c417636 | DÉJÀ DANS #218-bis | ancêtre |
+| reprise/c2-int-fristen-fragil-1219-b5 | 36ef889534 | LIVRER → POSE-N 221 (proposé) | version b5 (fusion propre) ; REMPLACE #206 |
+| reprise/c2-int-zwei-tabs-c2-1219-b5 | 3a768c2466 | LIVRER → POSE-N 222 (proposé) | version b5 ; seul conflit fichenIndex ; REMPLACE #211 |
+| reprise/c2-int-ecran-choix-1219-b5 | 08656f3e77 | LIVRER → POSE-N 223 (proposé) | version b5 : fiches Rückweg faisable/ecran-choix, fusion propre (l'ancienne c2-int-ecran-choix restait REMPLACÉE par #149) |
+| reprise/c2-int-audit-reste-1219-b5 | a5ebd876d5 | LIVRER → POSE-N 224 (proposé) | 9 écarts d'audit corrigés sous concept:v2_audit_reste_1219 AUS ; seul conflit fichenIndex |
+| reprise/c2-seul-population-porte-1219 | cc102efa60 | LIVRER → POSE-N 225 (proposé) | v2SichtbarFuerIch consulte la population ; fusion propre |
+| reprise/c2-seul-choixwelt-repli-1219 | 518f694e9f | LIVRER → POSE-N 226 (proposé) | choixWelt.js au compte de la base (demande C fermeture-1219) ; fusion propre |
+| reprise/c2-seul-recette-an-1219 | b1a5d44730 | LIVRER → POSE-N 227 (proposé, rebase) | À REBASER : base ancienne (porte d6e8e83f61), ~50 conflits contre l'essai ; le compte 2 doit le refaire sur la tête |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
