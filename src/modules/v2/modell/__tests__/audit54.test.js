@@ -144,8 +144,9 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     lauf("src");
     // C2-A54-APPELANTS : seule la porte c2 anfrageTor appelle la porte A54 (les moteurs purs ne lisent aucune clé) ; AUS = sortie identique
     // (chemin coupé en deux : le banc faisable-1219 cherche ce nom dans tout src)
-    expect(treffer.sort()).toEqual([["src/modules/v2/szenario", "anfrageTor.js"].join("/")]);
-    for (const f of treffer) expect(fs.readFileSync(f, "utf8")).toMatch(/from "\.\.\/modell\/audit54Tor\.js"/);
+    // C2-SEUL-A06-6 : + l'écran V2Tafel (porte) et son monde pur tafelWelt (le module nu, option passée par l'écran)
+    expect(treffer.sort()).toEqual(["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", ["src/modules/v2/szenario", "anfrageTor.js"].join("/")]);
+    for (const f of treffer) expect(fs.readFileSync(f, "utf8")).toMatch(/tafelWelt/.test(f) ? /from "\.\.\/\.\.\/modell\/audit54\.js"/ : /from "(\.\.\/)+modell\/audit54Tor\.js"/);
     const fiche = fs.readFileSync("docs/schalter/concept-v2-audit54-1219.md", "utf8");
     expect(fiche).toMatch(/\*\*Profil\*\* :/);
     expect(fiche).toMatch(/Empfehlung: an/);

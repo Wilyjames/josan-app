@@ -13,6 +13,7 @@
 import { kennzahlenTafel } from "../../modell/tafel64.js";
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT } from "../../modell/messung.js";
+import { gleicherUmfang } from "../../modell/audit54.js";
 import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -49,6 +50,24 @@ export function tafelEingabe(verdikte = []) {
   return e;
 }
 
+/**
+ * C2-SEUL-A06-6 (concept 6.6, geste 2 « même périmètre ») : les deux pourcentages de Schicht mis côte à côte —
+ * Bedarfsdeckung (équipe complète) et Einsatzbereitschaft (toutes les conditions vérifiées) — recalculés sur le MÊME
+ * périmètre : dates communes, mêmes sites, mêmes états d'annulation, même version du plan (le Stand lu), dernier maillon
+ * commun (« Geplant »). Une source absente → « nicht vergleichbar: <Grund> », jamais 0.
+ */
+export function umfangVergleich(verdikte = [], stand = null) {
+  const mitZeit = (Array.isArray(verdikte) ? verdikte : []).filter(Boolean).filter((x) => std(x) > 0);
+  if (!mitZeit.length) return { vergleichbar: false, text: "nicht vergleichbar: keine datierten Einsätze gelesen" };
+  const fenster = { von: Math.min(...mitZeit.map((x) => x.segment.von)), bis: Math.max(...mitZeit.map((x) => x.segment.bis)) };
+  const seite = (name, glied, zaehlt) => ({ name, fenster, planVersion: stand, letztesGlied: glied,
+    schichten: mitZeit.map((x) => ({ id: x.id, segment: x.segment, ort: x.baustelle, storniert: x.storniert === true, stunden: R1(std(x)), zaehlt: zaehlt(x) })) });
+  const r = gleicherUmfang(seite("Bedarfsdeckung", "geplant", (x) => !fehlt(x)), seite("Einsatzbereitschaft", "bestaetigt", (x) => x.zustand === "bereit"));
+  if (!r.vergleichbar) return { vergleichbar: false, text: `nicht vergleichbar: ${r.fehlt.join(" · ")}` };
+  const n = r.umfang.schichten.length;
+  return { vergleichbar: true, schichten: n, text: `Gleicher Umfang (${n} ${n === 1 ? "Einsatz" : "Einsätze"}, ${r.umfang.orte.length} ${r.umfang.orte.length === 1 ? "Baustelle" : "Baustellen"}, Stand ${stand}, bis Glied „Geplant“): Bedarfsdeckung ${r.quote.Bedarfsdeckung.text} · Einsatzbereitschaft ${r.quote.Einsatzbereitschaft.text}` };
+}
+
 /** Les sources lues par les verdicts (et celles de l'en-tête réel), avec leur état sur le second axe. */
 export function quellenStand(verdikte = [], kopfQuellen = {}) {
   const m = new Map();
@@ -76,7 +95,7 @@ const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "
  * Bedarfsdeckung dit aussi la couverture manquante (« fehlende Deckung: 20 Std. »). Absent/false → sortie identique à avant.
  * @returns { kopie, stand, umfang, zeilen (8, ordre du concept), prozente (Dokumentdeckung comprise), achsen, tragfaehig, quellen, gelesen }
  */
-export function tafelBild(quelle = {}, { luecke = false } = {}) {
+export function tafelBild(quelle = {}, { luecke = false, umfang54 = false } = {}) {
   const verdikte = Array.isArray(quelle.verdikte) ? quelle.verdikte : [];
   const jetzt = Number.isFinite(quelle.jetzt) ? quelle.jetzt : null;
   // C2-RELECTURE-ECRANS : l'heure de LECTURE de la source (réel : appStandZeiten), pas l'horloge de l'écran — sinon une
@@ -105,5 +124,7 @@ export function tafelBild(quelle = {}, { luecke = false } = {}) {
     return { key: z.key, name: z.name, text: qualifizierenText(q), frische: q.frische, frischeText: q.frischeText, traegt: q.traegtEntscheidung, grund: q.grund, art: q.art };
   });
   const tragfaehig = gemeinsamTragfaehig(achsen.map((a, i) => ({ name: a.name, q: { traegtEntscheidung: a.traegt, grund: a.grund, frischeText: achsen[i].frischeText } })));
-  return { kopie: !!quelle.kopie, stand: stand || "nicht gelesen", umfang, zeilen: t.zeilen, prozente: t.prozente, achsen, tragfaehig, quellen, schwellen: { frischMin: STANDARD_FRISCHE.frischMin, veraltetMin: STANDARD_FRISCHE.veraltetMin } };
+  // C2-SEUL-A06-6 : `umfang54` true seulement si la clé concept:v2_audit54_1219 est « an » ; sinon aucun champ ajouté.
+  const extra54 = umfang54 === true ? { gleicherUmfang: umfangVergleich(verdikte, stand) } : {};
+  return { ...extra54, kopie: !!quelle.kopie, stand: stand || "nicht gelesen", umfang, zeilen: t.zeilen, prozente: t.prozente, achsen, tragfaehig, quellen, schwellen: { frischMin: STANDARD_FRISCHE.frischMin, veraltetMin: STANDARD_FRISCHE.veraltetMin } };
 }
