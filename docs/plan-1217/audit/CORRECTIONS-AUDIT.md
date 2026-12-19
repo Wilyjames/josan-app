@@ -30,7 +30,7 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A24 | DOSSIER | 4 LANGUE d'AUDIT-14-15 (« Tür », « Geste ») | C (avec LANGUE) | donné 00:56 |
 | A25 | V2 défaut 2 | Begründung Plan@390 : Kennung au lieu du nom pour BUERO (v2/personal/motor.js:102, personenLesen.js:100 hors namenRegel) — règle « le bureau voit tous les noms » | V2 (trouve la clé) puis RACCORD | en cours V2 |
 | A26 | DOSSIER 17.3f | population pilote à profil inconnu reste valide et s'élargit (pilot/population.js:58-60,70) | PLANSPIEL-3 | FAIT d08329d8d9 (pose n 76) |
-| A27 | DOSSIER 17.4d | abweichungAnlegen (plan.js:233-243) accepte une correction sans rejeu | PLANSPIEL-3 (avec A26) | file |
+| A27 | DOSSIER 17.4d | abweichungAnlegen (plan.js:233-243) accepte une correction sans rejeu | PLANSPIEL-3 | FAIT 1fcba352ae (pose n 76) |
 | A28 | DOSSIER T3-2 | 7 clés hors allumage : vergleich_1219, messen_1219, ecran_nutzen_1219, niveau4_1219, ecran_zeit_1219, k1_zweiter_1218, g7_vorpruefung_1218 | C (avec A19) | donné 00:57 |
 | A29 | DOSSIER 19.1d | « indivisible par défaut » (kern/vertrag.js:10) : TRANCHÉ COORD — la décision R-A (ADAPTATION ch.19) vaut ; pas une erreur ; ajouter le renvoi R-A dans le concept §19.1 | C (LANGUE) | donné 00:57 |
 | A30 | DOSSIER 19.2 | glossaire : Projektierung et Netz pointent faux ; glossaire affiché nulle part | RACCORD | file |
@@ -41,3 +41,4 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A35 | PLANSPIEL-3 01:02 | rollen-inventar-wache sur pose n : 24 Stellen restantes, toutes src/modules/v2/** (inverse/schalter, nutzen/schalter, pilot, propagation/geldAuftrag, szenario/arbeit11, vergleich/jeProfil, ziel/rahmen) → classer ou passer par role_permissions ; wache 13/13 obligatoire pour la pose n | QUELLEN | FAIT bd80407ab4 (pose n 75) |
 | A36 | C 01:07 | fiches sans Empfehlung : audit16 (RACCORD), terrain_l1 (TERRAIN), selbst_rueckgaengig (SELBST), vernetzung_rueckgaengig (B) → chaque propriétaire écrit « Empfehlung: an/aus » + raison dans sa fiche ; C les ajoute ensuite à allumage-pose-n | RACCORD, TERRAIN, SELBST, B | donné 01:08 |
 | A37 | C 01:07 | neuberechnen_1219 sans fiche (signalPlan.js l.365) ; zwilling:chat_ereignis_1219 absente d'ETAT-CIBLE.json (= F55) | compte 2 | REPONSES 01:08 |
+| A38 | PLANSPIEL-3 01:09 | rouges de base e1a1bffb40 : pilot-173-174 2/17 (fiches concept-v2-* ↔ plan ; signal d arrêt BESOIN COMPTE 1) + fuhrpark/diag-1119-fuhrpark-pdf (ROUGES 403) | B diag / ROUGES | donné |
