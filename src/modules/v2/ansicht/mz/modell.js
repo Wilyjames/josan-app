@@ -18,6 +18,7 @@
 // ============================================================
 import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
 import { meinZwillingStand } from "../../propagation/benachrichtigung.js";
+import { planPostenAn } from "../lage/planPosten1219.js";   // SELBST (19.12) : sous concept:v2_echte_daten_1217 AN, un profil inconnu → « ein Profil », jamais son code ; AUS : comme avant, à l'octet
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
 
@@ -29,6 +30,7 @@ export const PROFIL_NAME = Object.freeze({
   kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", lohn: "Lohnbuchhaltung", material: "Materialwirtschaft",
   lnb: "LN-Management", projektmanager: "Projektmanager", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", qm: "Qualitätsmanagement",
 });
+const profilName = (p) => PROFIL_NAME[p] || (planPostenAn() ? "ein Profil" : p);
 /** Les profils qui voient les raisons de personnel (planification et direction) ; les autres : leurs raisons seulement. */
 export const VOLLER_BLICK = Object.freeze(["chefin", "master", "einsatzleiter", "teamleiter", "projektmanager"]);
 export const PFLICHT = Object.freeze(["Wochenplan", "Qualifikationen", "Abwesenheiten"]);
@@ -174,7 +176,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
     for (const r of REGELN) {
       if (!meine.includes(r.profil) || !r.wenn(v)) continue;
       if (r.art === "handeln") { const a = aufgabeBauen(v, r, r.profil, jetzt); if (!gesehen.has(a.key)) { gesehen.add(a.key); aufgaben.push(a); } }
-      else blick.push({ key: `${v.id}|${r.profil}|blick|${r.wer}`, verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", was: r.was(v), wer: PROFIL_NAME[r.wer] || r.wer, profil: r.profil });
+      else blick.push({ key: `${v.id}|${r.profil}|blick|${r.wer}`, verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", was: r.was(v), wer: profilName(r.wer), profil: r.profil });
     }
   }
   // un verdict où j'agis n'est pas aussi « im Blick » pour moi
@@ -186,7 +188,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const tagStart = /^\d{4}-\d{2}-\d{2}$/.test(heute) ? schichtSegment(heute, "00:00", "23:59").von : null;
   const vertretungen = liste(v0.ich_vertrete).filter((x) => !heute || x.datum === heute).map((x) => {
     const p = profilVonFunktion(x);
-    const fuerTxt = txt(x.funktion) || (p ? PROFIL_NAME[p] : "Funktion");
+    const fuerTxt = txt(x.funktion) || (p ? PROFIL_NAME[p] || (planPostenAn() ? "ein Profil" : undefined) : "Funktion");
     const auf = p && !meine.includes(p) ? vs.flatMap((v) => REGELN.filter((r) => r.profil === p && r.art === "handeln" && r.wenn(v)).map((r) => aufgabeBauen(v, r, p, jetzt, fuerTxt))) : [];
     let rueck = null;
     if (tagStart != null) {
@@ -215,12 +217,12 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const stand = meinZwillingStand(signale, "ich", { vollstaendigGelesen: !unvollstaendig || alleAufgaben.length > 0 });
   const nurLohn = meine.length > 0 && meine.every((p) => p === "lohn");
   const leer = alleAufgaben.length ? null : {
-    text: "Keine eigene Aufgabe offen",
-    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || p).join(" · ") || "kein Profil"}.`,
+    text: !gelesen ? "Eigene Aufgaben: nicht gelesen" : "Keine eigene Aufgabe offen",   // R2 (QUELLEN ③, 19.12) : lecture en échec → jamais « keine »
+    umfang: !gelesen ? "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen." : nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map(profilName).join(" · ") || "kein Profil"}.`,
     geteilt: imBlick.length,
   };
   return {
-    profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || p })), echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
-    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false,
+    profile: meine.map((p) => ({ id: p, name: profilName(p) })), echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
+    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(gelesen ? {} : { gelesen: false }),
   };
 }
