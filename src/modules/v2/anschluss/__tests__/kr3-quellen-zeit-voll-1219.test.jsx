@@ -1,7 +1,7 @@
 // K-R3 (compte 3, LISTE-RESTE-V2-1218 §B R3 ; concept 13.3 l.949-958 ; étude-2 E2-519) — les sources et le temps à
 // l'écran, complétés sous la clé concept:v2_quellen_zeit_voll_1219 (AUS).
-//  ① AUS = bandeau identique À L'OCTET à la base (empreinte enregistrée sur e47cec2c41 par ce même banc, KR3_AUFNAHME=1),
-//     pour 5 scènes ; « aus », valeur inconnue = AUS. Contre-épreuve : AN → différent.
+//  ① AUS = bandeau identique À L'OCTET à la base CALCULÉE (K-EMPREINTES : merge-base avec origin/reprise/pose-1218-n-essai, rendue au
+//     moment du banc par _basisAbdruck.js ; aucune empreinte figée, aucun sha), pour 5 scènes ; « aus », valeur inconnue = AUS. Contre-épreuve : AN → différent.
 //  ② constat de la base : clé maxAlter AN, source lue il y a 48 Std. → AUCUN « veraltet » (jetzt manquant). AN : « veraltet ».
 //  ③ 6 états, dates TT.MM.JJJJ hh:mm, S−1/S+1 datées avec l'année, « gültig bis », « Neu lesen », aucun id technique.
 // TZ=UTC et TZ=Europe/Berlin (l'heure affichée est celle de Berlin dans les deux).
@@ -9,11 +9,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import process from "node:process";
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, beforeAll, vi } from "vitest";
+import { basisAbdruck } from "./_basisAbdruck.js";
 import { zeigen, SZENEN, T0, vorwoche, folgewoche } from "./_kr3Szenen.jsx";
 
 const WURZEL = process.cwd();
-const FIXTURE = path.join(WURZEL, "src/modules/v2/anschluss/__tests__/__fixtures__/kr3-aus-octet-e47cec2c41.json");
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const VOLL = "concept:v2_quellen_zeit_voll_1219";
 const stellen = (ms) => vi.setSystemTime(new Date(ms));
@@ -24,43 +24,50 @@ const chips = (html) => [...html.matchAll(/data-quelle="([^"]+)"[^>]*data-zustan
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); });
 afterEach(() => { vi.useRealTimers(); });
 
-describe("① clé AUS = la base à l'octet ; contre-épreuve", () => {
-  if (process.env.KR3_AUFNAHME === "1") {
-    it("AUFNAHME (sur la base seulement) : empreinte des 5 scènes", () => {
-      const k = Object.fromEntries(Object.keys(SZENEN).map((n) => { const x = bild(n); return [n, { sha256: sha(x), laenge: x.length, html: x }]; }));
-      fs.mkdirSync(path.dirname(FIXTURE), { recursive: true });
-      fs.writeFileSync(FIXTURE, JSON.stringify({ basis: process.env.KR3_BASIS || "", tz: process.env.TZ || "", szenen: k }, null, 1) + "\n");
-      expect(Object.keys(k).length).toBe(5);
-    });
-    return;
-  }
-  const F = JSON.parse(fs.readFileSync(FIXTURE, "utf8"));
-  it("l'empreinte vient de la base e47cec2c41", () => {
-    expect(F.basis).toMatch(/^e47cec2c41/);
-    expect(Object.keys(F.szenen).sort()).toEqual(Object.keys(SZENEN).sort());
+describe("① clé AUS = la base à l'octet (CALCULÉE) ; contre-épreuves", () => {
+  let F;
+  beforeAll(() => { F = basisAbdruck({ wurzel: WURZEL, szenen: "_kr3Szenen.jsx" }); }, 900000);   // base introuvable → NON PROUVÉ (rouge)
+  it("la base est CALCULÉE (merge-base avec la branche de l'essai, aucun sha dans le banc) et rend les 5 scènes", () => {
+    expect(F.sha).toMatch(/^[0-9a-f]{40}$/);
+    expect(Object.keys(F.html).sort()).toEqual(Object.keys(SZENEN).sort());
   });
   for (const n of Object.keys(SZENEN)) {
     it(`scène ${n} : clé absente, "aus", "AN", "1" → octet identique à la base`, () => {
       for (const extra of [{}, { [VOLL]: "aus" }, { [VOLL]: "AN" }, { [VOLL]: "1" }, { [VOLL]: true }]) {
         const x = bild(n, extra);
-        expect(sha(x), `${n} ${JSON.stringify(extra)}`).toBe(F.szenen[n].sha256);
-        expect(x).toBe(F.szenen[n].html);
+        expect(sha(x), `${n} ${JSON.stringify(extra)}`).toBe(sha(F.html[n]));
+        expect(x).toBe(F.html[n]);
       }
     });
   }
   it("CONTRE-ÉPREUVE : clé AN → le bandeau change là où il existe (zeit, zeitMaxalter48, zeitAlles), pas ailleurs", () => {
     for (const n of ["zeit", "zeitMaxalter48", "zeitAlles"]) {
       const x = bild(n, { [VOLL]: "an" });
-      expect(sha(x), n).not.toBe(F.szenen[n].sha256);
+      expect(sha(x), n).not.toBe(sha(F.html[n]));
       expect(x).toContain("data-v2-quellen-zeit-voll");
     }
     // sans concept:v2_quellen_zeit_1218 ou sans droit plan : rien à compléter → identique même AN
-    expect(sha(bild("nurEcht", { [VOLL]: "an" }))).toBe(F.szenen.nurEcht.sha256);
-    expect(sha(bild("mitarbeiter", { [VOLL]: "an" }))).toBe(F.szenen.mitarbeiter.sha256);
+    expect(sha(bild("nurEcht", { [VOLL]: "an" }))).toBe(sha(F.html.nurEcht));
+    expect(sha(bild("mitarbeiter", { [VOLL]: "an" }))).toBe(sha(F.html.mitarbeiter));
+  });
+  it("CONTRE-ÉPREUVE : un écart injecté dans le code de la base (QuellenBand.jsx du worktree) → la comparaison est ROUGE", () => {
+    const M = basisAbdruck({ wurzel: WURZEL, szenen: "_kr3Szenen.jsx", mutation: (dir) => {
+      const f = path.join(dir, "src/modules/v2/anschluss/QuellenBand.jsx"); const alt = fs.readFileSync(f, "utf8");
+      const satz = 'tt("Echte Daten · nur lesen")';
+      if (alt.split(satz).length - 1 !== 1) throw new Error("NON PROUVÉ : phrase de repère absente de la base");
+      fs.writeFileSync(f, alt.replace(satz, 'tt("Echte Daten · nur lesen") + " X"'));
+    } });
+    const mitBand = Object.keys(SZENEN).filter((n) => F.html[n].includes("Echte Daten · nur lesen"));
+    expect(mitBand.length).toBeGreaterThanOrEqual(4);   // les scènes qui montrent le bandeau doivent toutes rougir ; « mitarbeiter » (sans droit plan) n'en montre pas
+    for (const n of mitBand) expect(bild(n), n).not.toBe(M.html[n]);
+    for (const n of Object.keys(SZENEN)) if (!mitBand.includes(n)) expect(bild(n), n).toBe(M.html[n]);
+  }, 900000);
+  it("base introuvable → Error « NON PROUVÉ » (jamais un vert)", () => {
+    expect(() => basisAbdruck({ wurzel: WURZEL, ref: "origin/reprise/gibt-es-nicht-1219", szenen: "_kr3Szenen.jsx" })).toThrow(/^NON PROUVÉ/);
   });
 });
 
-if (process.env.KR3_AUFNAHME !== "1") {
+{
   describe("② « veraltet » enfin déclenché (étude-2 E2-519)", () => {
     it("constat AUS : maxAlter AN, Wochenplan lu il y a 48 Std. (maxAlter 24 Std.) → aucun « veraltet »", () => {
       expect(chips(bild("zeitMaxalter48")).filter((c) => c.zustand === "veraltet")).toEqual([]);

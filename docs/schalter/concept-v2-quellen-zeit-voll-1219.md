@@ -27,8 +27,7 @@ Sources : LISTE-RESTE-V2-1218 §B (R3) ; concept-v2 13.3 (l.949-958, les 6 état
 - « Neu lesen » : la même relecture dédiée qu'avant (`zusatz.js`, `sGet`), « letzter Versuch TT.MM.JJJJ hh:mm ».
 - « widerspruch » : aucun détecteur n'existe → jamais affirmé. Aucun verdict n'est changé (l'affichage seulement).
 
-**Rückweg** : clé absente ou ≠ "an" → le bandeau R3 d'avant, **à l'octet** (5 scènes, empreinte enregistrée sur la base
-e47cec2c41 : `src/modules/v2/anschluss/__tests__/__fixtures__/kr3-aus-octet-e47cec2c41.json`). Aucune migration, aucune écriture,
+**Rückweg** : clé absente ou ≠ "an" → le bandeau R3 d'avant, **à l'octet** (5 scènes ; le « avant » est CALCULÉ au moment du banc, merge-base avec la branche de l'essai rendu dans un worktree : aucune empreinte figée, aucun sha). Aucune migration, aucune écriture,
 aucun appel réseau nouveau.
 
 **Banc** : `src/modules/v2/anschluss/__tests__/kr3-quellen-zeit-voll-1219.test.jsx` (AUS octet + contre-épreuve, veraltet déclenché,
