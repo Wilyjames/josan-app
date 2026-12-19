@@ -289,8 +289,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 
 - 19.12 07:48–08:10Z : HOTFIX I165 PRÊT reprise/hotfix-i165-1219 a103c886b1 (base prod e4371fd176). I163d PRÊT reprise/raccord-i163d-1219 0be600e355. Besoins C1 distribués (C, MZ, SELBST).
 
+- 19.12 07:56Z : HOTFIX I165 a103c886b1 EN PROD (COORD 07:53Z). I163d PRÊT 0be600e355 (à B).
+  Règle COORD « ne plus exécuter un module qui charge woche.js ou la paie » : parcours statique des imports (noms seuls) →
+  backendFlag.js l.413 charge lohnEntscheide1111.js + lohn/lohnGruppeQuelle.js ; supabase.js → … → lib/woche.js.
+  Bancs touchés : namen-hotfix-i165, ecran-regeln-1219 (37 modules de paie), ueberwachung-datum.chromium (styles/refonte/lohn.js).
+  Propres : i158c-anzeige, ziele-pglite, pilot-1218. Constat + aveu envoyés à COORD ; bus 7381b83a2e (RESTE + REPONSES).
+
 ## PRÉSENT
-- Suivant : I166b (montage du lecteur réel §13.4, clé concept:v2_prognose_echt_1219), puis I160e R09.
+- AUCUN banc relancé : j'attends la décision de COORD (voie a/b/c).
 
 ## FUTUR
-- Série verte → build factice → PRÊT c1-i162-i158c à COORD (§13.4 : aucune source de prévision, rendu). Oublis PROD=1ec2cda549 /15 min ; RESTE-POSE-N /15 min ; SYNC.
+- I166b (§13.4, clé concept:v2_prognose_echt_1219), puis I160e R09, si leurs bancs évitent la paie ou selon la décision de COORD. Oublis /15 min ; RESTE ; SYNC.
