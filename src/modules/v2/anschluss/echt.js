@@ -7,7 +7,7 @@
 //  Les verdicts gardent l'id du kern : le MÊME dans Lage, Wochenplan, Dossier et Vergleich.
 //  PUR : aucune horloge (le jour « heute » est passé par l'écran).
 // ============================================================
-import { anschlussLesen } from "./lesen.js";
+import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7b : clé echte_daten AN → aucun mot « Kopie » */   // HOTFIX N1 (AUDIT-NOMS) : pose la porte des noms de sicht.js (fix:v2_namen_verdikt_1219 ; AUS : rien)
 import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/index.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js";
@@ -257,7 +257,7 @@ function verstaerkungen(verdikte) {
   const plus = [];
   for (const v of verdikte) v.fehlend.forEach((f, i) => {
     for (let k = 0; k < f.anzahl; k += 1) plus.push({ typ: "person", id: `verstaerkung:${v.engagementId}:${f.funktion}:${i}:${k}`, verfuegbar: [],
-      eigenschaften: { funktionen: { [f.funktion]: { gueltig: [{ ...f.segment }] } }, sperren: [], nein: [], unsicher: [], baustellen: [v.baustelle], anzeige: "Verstärkung (Kopie)", fiktiv: true } });
+      eigenschaften: { funktionen: { [f.funktion]: { gueltig: [{ ...f.segment }] } }, sperren: [], nein: [], unsicher: [], baustellen: [v.baustelle], anzeige: ohneKopieWort() ? "Verstärkung (angenommen)" : "Verstärkung (Kopie)", fiktiv: true } });
   });
   return plus;
 }
@@ -308,7 +308,7 @@ function vergleichRechnen(l, g1fertig = null) {
     von, bis, quellen: { ...a.quellen }, fehlend: fehlendeQuellen(a, DOMAENEN), nichtGeprueft: nichtGeprueftText(l), v1: l.v1.text,
     varianten: [
       varianteZeile("P0", "P0 · Plan wie gelesen", l, "keine Änderung"),
-      varianteZeile("P1", "P1 · mit Verstärkung je offenem Posten", l1, n ? `${n} Verstärkung${n === 1 ? "" : "en"} auf der Kopie · Kosten: nicht gemessen` : "kein offener Posten: nichts hinzugefügt"),
+      varianteZeile("P1", "P1 · mit Verstärkung je offenem Posten", l1, n ? `${n} Verstärkung${n === 1 ? "" : "en"} angenommen, nichts gespeichert · Kosten: nicht gemessen` : "kein offener Posten: nichts hinzugefügt"),
     ],
     kopie: true, schreibt: false,
   };

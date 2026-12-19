@@ -77,6 +77,9 @@ export function zeitBauen(app, { profil, heute, lesenFiche = null, wurzelBauen =
     // H5 (un seul curseur de KW) : l'intérieur ouvert suit la semaine — sa KW devient celle de la ville et il se relit au MÊME niveau
     // (app.innen.neu : la pile reste, la réponse d'avant est ignorée par la couche si elle arrive après)
     if (app._innenSchicht && app.innen && typeof app.innen.neu === "function") { if (app.zeit && app.zeit.montag) app._innenKw = app.zeit.montag; try { app.innen.neu(); } catch { /* couche fermée */ } }
+    // FIL 1218 · E3 : le journal « Seit deinem letzten Blick » suit la semaine — hors « Jetzt », le Verlauf (lu pour maintenant) n'est
+    // pas passé : « Verlauf nicht gelesen » (CV:937) ; en « Jetzt », le journal revient (clé AUS : app._seitZeigen n'existe pas)
+    if (app._seit && typeof app._seitZeigen === "function") { try { app._seitZeigen(); } catch { /* ville quittée */ } }
     malen();
     return app.zeit;
   };

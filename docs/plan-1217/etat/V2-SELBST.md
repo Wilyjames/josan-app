@@ -134,8 +134,32 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   (master refusé ; Fälle/Ziele = chefin+master) ; D2 Stopp non absolu (ligne expert, niveau Netz d'Ablauf) ; D3 Geld à 4
   mais dit « ausgeschlossen » sans Stopp ; D4 lignes « eigene » à 2 (à trancher) ; D5 Ziele : Soll 90 écrit par le client.
 
+- AUDIT-SELBST : arbitrages COORD 05:36Z (tout automatique sauf paie et Projekte ; master a tout ; droit jamais par nom).
+  Lots PRÊTS, tous sous clé AUS, base essai 0f3c864504 :
+  · D5 reprise/selbst-d5-ziele-soll-1219 66a1debb2b — fix:ziele_soll_1219 (Ziele : Soll du serveur sinon « nicht gelesen »).
+  · D3 reprise/selbst-d3-geld-zeile-1219 a1cfa18c07 — fix:selbst_geld_zeile_1219 (Geld ligne ordinaire + Stopp ; Lexoffice en
+    sous-texte ; autopilot:geld_1214 non touchée).
+  · D1+D4+D2 = UNE branche (ordre COORD 05:20Z, collision 640000 RECETTE) : reprise/selbst-d124-1219 19a84efded (tête essai
+    9cceb27ef3 fusionnée ; pas de rebase, pas de force) — 20261219650000 D1 fix:selbst_recht_1219 (droit
+    sonder.zwilling_selbst_einstellen ; zuruecknehmen sur le corps 640000 PT409), 660000 D4 fix:selbst_eigene_1219,
+    670000 D2 fix:selbst_stopp_deckel_1219 (sur 660000 ; Katalogzeile sans domaine → Bereich de sa ligne). Inverses à l'octet,
+    NACH/SANS_AUCH/ETAT unis une fois, wirkung-paie l.48 → 670000. Bancs UTC+Berlin : d1 5/5, d4 4/4, d2 5/5, ordre 5/5 (monde
+    « forme prod » : Stopp Geld ≤ 1, Rückgängig, geld_1214 aus = rien ne part), vertretung 24/24, g6 30/30, wirkung-paie 4/4 ;
+    115 voisins UTC verts sauf ziele-pglite ⑨ (rouge sur l'essai seul) ; selbst-faelle-1217 : monde complété (ohne 650000-670000).
+    ABANDONNÉES (remplacées) : a295d2a157 (630000), 6dc5a6266f (640000), be8eb7807d (650000).
+  · M2 (R33) reprise/selbst-a23-garde-1219 79de709738 : banc A23 déplacé sous src/modules/v2/autonomie/__tests__/ (garde
+    zulaessigkeit intacte) ; 9/9, zulaessigkeit 18/18 UTC+Berlin.
+  Préexistants sur l'essai : ziele-pglite ⑨ Brandmauer ; audit.mjs 2 ✗ corps 590000 (reprise/dossier-r6-zwei-tabs-1218).
+
 ## FUTUR
-- Attente des arbitrages COORD sur D1–D5.
+- d124 d45be45cf1 = #294 ; M2 posé avec. M11 PRÊT reprise/selbst-m11-vertretung-rls-1219 49eda7b1b4 (essai b3be886821) :
+  src/__tests__/audit-r-m11-1219/vertretung-rls-pglite.test.js 7/7 UTC+Berlin (pendant / borne Berlin / après / 42501).
+- M2 bis reprise/selbst-a23-imports-1219 e16f0cd29d (essai 47933126e6) : 79de709738 n'avait commis que le renommage ;
+  6 imports relatifs ; 9/9 + zulaessigkeit 18/18 UTC+Berlin sur le commit. Leçon : git status + git show HEAD:… avant PRÊT.
+- Clés à allumer envoyées à COORD (06:15Z) : paquet 1 serveur stopp_deckel + recht (+ eigene), paquet 2 client geld_zeile +
+  ziele_soll ; vertretung_ende_1219 après la porte QUELLEN (sicht.js / vertretungSicht1219 : ne pas toucher en attendant).
+- ziele-pglite ⑨ : fautif f172f69a52 (V2-RACCORD, Ziele via koordination dans tagesbericht/index.js) ; pas mécanique
+  (déplacé en v2 → keine-paie rouge via backendFlag → lohnEntscheide1111) ; renvoyé à COORD, tentative non poussée, supprimée.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).

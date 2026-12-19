@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["vernetzung:schutz_regler_1217"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` = "an". La clé est AUS par défaut. Lot V3 de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ③).
 
+**Profil** : Zwilling-Regler, Reiter Autonomie, Bildschirm „Schutz als Regler“: einstellen nur Geschäftsführung (`chefin`), lesen das Büro. Rechte unverändert.
+
 **Ce que fait la clé** : chaque Schutz devient un Regler.
 
 **Serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120200_vernetzung_schutz_regler.sql`, avec son inverse. Script : `scripts/vernetzung/schutz-regler-bauen.mjs`, avec `--check`.

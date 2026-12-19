@@ -1,5 +1,7 @@
 # Planspiel · ZEIT 1218 — le Zeitregler du Leitstand pour toute la ville (passé, Vorschau, lecture seule)
 
+**Profil** : Büro-Profile mit Planspiel — Zeitleiste der Stadt; außerhalb von „Jetzt“ für alle nur lesen, eingestellt wird nur in „Jetzt“. Rechte unverändert.
+
 **Clés** (AUS par défaut, lues comme les autres `read_from[…] = "an"`) : `planspiel:zeit_1218`, et `zwilling:q6_konzept_1213`
 (les semaines du curseur du Leitstand, Q6). Les deux AN, sinon AUS. N'agit que dans la ville (`concept:planspiel_1215`, profils
 du bureau). Question du Chef (18.12.) : « dans la simulation, peut-on aller dans le passé ou dans le futur ? » ; décision de la
@@ -46,3 +48,6 @@ montrée ; aucun nom hors de la règle des noms.
 intérieur hors « Jetzt »).
 
 **Retour** (Rückweg) : remettre la clé à AUS (aucun état serveur ; la semaine choisie ne vit que dans l'onglet ouvert).
+
+**Au téléphone avec les Quartiere** (correction du 19.12., voir `planspiel-design-premium-1218.md`) : la Zeitleiste passe sous
+le bouton « Quartiere » au lieu d'en couvrir le bas.

@@ -9,7 +9,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { V2Stil, NeuMarke } from "../Teile.jsx";
+import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → « nicht gelesen » au lieu de l'Übung ; AUS : à l'octet */
 import { v2ChoixAn } from "./schalter.js";
 import { v2AbwaegungRangAn } from "../rang/schalter.js";
 import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige } from "./choixWelt.js";
@@ -97,6 +97,6 @@ export function Inhalt() {
 
 /** Le raccord dans l'hôte V2Vergleich, par-dessus mitStrategie : clé AUS → l'élément de l'hôte, inchangé (même objet). */
 export function mitChoix(element) {
-  if (!v2ChoixAn()) return element;
+  if (!v2ChoixAn()) return element; if (ohneKopieAn()) return <>{element}<NichtGelesen titel="Gewissheit und Abwägung" anker="v2.choix" /></>;
   return <>{element}<Inhalt /></>;
 }

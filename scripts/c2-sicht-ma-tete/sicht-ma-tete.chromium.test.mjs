@@ -40,6 +40,7 @@ import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 import * as _faulModul from "src/components/FaulerBildschirm.jsx";
 import * as _rechteDerApp from "src/lib/rechte.js"; import * as _sichtDerApp from "src/lib/fixProfileSicht1216.js";
 window.__appTor = [_faulModul, _rechteDerApp, _sichtDerApp];
+import { appTorSetzen as __torSetzen, appTorTeil as __torTeil } from "src/modules/v2/kern/appTor.js"; import { createElement as __torH } from "react"; __torSetzen({ faul: _faulModul.default, h: __torH, hatRecht: _rechteDerApp.hatRecht, meineProfile: _sichtDerApp.meineProfile }); window.__porteLeer = () => ["faul", "h", "hatRecht", "meineProfile"].filter((k) => typeof __torTeil(k) !== "function");   // I146b : porte A61 remplie EXPLICITEMENT (le dépôt en effet de bord peut ne pas s'exécuter dans l'iife)
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -87,7 +88,7 @@ window.__zeigen = async (szene, cles, anker, drole) => {
   for (const d of w.querySelectorAll("details")) d.open = true;            // ce que l'utilisateur voit en dépliant
   await ruhe();
   const a = anker ? w.querySelector(anker) : null;
-  return { html: w.innerHTML, text: w.innerText, monte: !!a, ankerText: a ? a.innerText.trim() : "", anker: [...new Set([...w.querySelectorAll("[data-anker]")].map((x) => x.getAttribute("data-anker")))] };
+  return { porteLeer: window.__porteLeer(), html: w.innerHTML, text: w.innerText, monte: !!a, ankerText: a ? a.innerText.trim() : "", anker: [...new Set([...w.querySelectorAll("[data-anker]")].map((x) => x.getAttribute("data-anker")))] };
 };
 `;
 
@@ -119,6 +120,7 @@ async function mitSeite(breite, f) {
     const a0 = page.anfragen.length, f0 = page.fehler.length;
     const r = await page.evaluate(([s, k, a, d]) => window.__zeigen(s, k, a, d), [szene, cles, anker, drole]);
     r.anfragen = page.anfragen.slice(a0); r.fehler = page.fehler.slice(f0);
+    expect(r.porteLeer, `${szene}/${drole}@${breite} : porte A61 — faul, h, hatRecht, meineProfile sont des fonctions`).toEqual([]);   // I146b
     ERG.anfragen += r.anfragen.length;
     for (const x of r.fehler) ERG.pageerror.push(`${szene}/${drole}@${breite} : ${x.slice(0, 120)}`);
     return r;

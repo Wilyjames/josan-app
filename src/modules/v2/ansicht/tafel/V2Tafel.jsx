@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
-import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { ohneKopieAn } from "../ohnekopie/schalter.js";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → lecture cassée = rien lu, jamais la copie ; AUS : à l'octet */
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
@@ -99,7 +99,7 @@ export function V2Tafel() {
   }, [an]);
   const basis = useMemo(() => datenWahl({
     an: () => an,
-    fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} }),
+    fiktiv: () => (an && ohneKopieAn() ? { verdikte: [], kopie: false, stand: null, quellen: {}, gelesenAm: null } : { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, quellen: {} }),
     echt: () => { const l = v2LageFuerLeser(stand, { heute: heuteIso(), leser });
       return { verdikte: l.verdikte, kopie: false, stand: l.kopf ? l.kopf.datum : null, quellen: l.quellen || {}, gelesenAm: lageGelesenAm(appStandZeiten()) }; },
   }).daten, [an, stand, leser]);
