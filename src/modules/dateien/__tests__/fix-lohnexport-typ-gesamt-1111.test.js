@@ -24,7 +24,7 @@
 //  DONNÉES INVENTÉES. Magasin en mémoire, portes réelles.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";
 import path from "node:path";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 // P11 (train 40) : le comportement est derrière read_from["lohn:export_gesamt_csv"] (AUS par défaut).

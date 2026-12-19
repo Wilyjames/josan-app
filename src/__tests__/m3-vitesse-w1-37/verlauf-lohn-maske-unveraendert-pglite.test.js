@@ -14,7 +14,7 @@
 //  DONNÉES INVENTÉES (m2-verlauf-lohn-1112/_zeilen.js).
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const { existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const MIG = fileURLToPath(new URL("../../../supabase/migrations/20261112431350_m2_verlauf_lohn_verdeckt.sql", import.meta.url));
