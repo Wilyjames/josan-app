@@ -134,6 +134,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T12:28Z	c3/rebase-v2-einstellung-1218-1219	9003fde0a3	K-RECETTE60	C3	CONTROLE-OK	-	-	base 2b0364e542 (15 commits)
 2026-12-19T12:28Z	c3/recette60-1219	11786f911d	K-RECETTE60	C3	CONTROLE-OK	-	-	base 8e293b7b21 (9 commits)
 2026-12-19T12:31Z	c3/hotfix-bestand-null-1219	ad8143e7b4	A6	C3	CONTROLE-OK	-	fix:bestand_ungelesen_1219	base eaab7a5d4b (1 commits)
+2026-12-19T12:34Z	reprise/hotfix-planspiel-draehte-1219	2fbc763cc9	PLANSPIEL	C2	CONTROLE-OK	-	fix:planspiel_draehte_katalog_1219	base 96a863913d (1 commits)
 2026-12-19T12:33Z	c3/z1-josan-1219	37b58d685f	A1	C3	CONTROLE-OK	-	josan:auftraege_katalog_1219	base 2b0364e542 (2 commits)
 2026-12-19T12:33Z	c3/veroeff-entwurf-1219	7bd6a82896	A6	C3	CONTROLE-OK	-	concept:v2_entwurf_1219	base 06bea5e1ad (3 commits)
 2026-12-19T12:35Z	c3/r3-reste-1219	4f72742d33	A3	C3	REFUS	-	concept:v2_quellen_lesung_1219,concept:v2_quellen_lesung_1219,concept:v2_quellen_zeit_voll_1219,concept:v2_quellen_zeit_voll_1219	clé(s) sans fiche docs/schalter ; base 95f36ee9b1 (12 commits) ; sans fiche: concept:v2_quellen_lesung_1219,concept:v2_quellen_zeit_voll_1219
@@ -163,3 +164,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T13:00Z	c3/croisement-r9-r4-1219	7a01562647	A9	C3	REFUS	20261219680000_v2_lektion.sql,20261219681900_v2_signal_kreislauf_1219.sql	concept:v2_lernen_1219,concept:v2_signal_kreislauf_1219,v2:s1b	clé(s) sans fiche docs/schalter ; base 95f36ee9b1 (12 commits) ; sans fiche: v2:s1b
 2026-12-19T13:00Z	c3/croisement-r9-r4-1219	7a01562647	A9	C3	REFUS	20261219680000_v2_lektion.sql,20261219681900_v2_signal_kreislauf_1219.sql	concept:v2_lernen_1219,concept:v2_signal_kreislauf_1219,v2:s1b	clé(s) sans fiche docs/schalter ; base 95f36ee9b1 (12 commits) ; sans fiche: v2:s1b
 2026-12-19T13:01Z	c3/montages-c2-durci-1219	da62442921	A7	C3	CONTROLE-OK	-	-	base adef2cda20 (1 commits)
+2026-12-19T12:49Z	c3/oublis-outil-1219	a3207f19bd	A5	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (5 commits)
+2026-12-19T12:57Z	reprise/c2-seul-a61-reste-1219	c7499e04a5	I157f	C2	CONTROLE-OK	-	-	base adef2cda20 (13 commits)
