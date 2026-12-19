@@ -19,6 +19,7 @@ import { alleLoesungen, blockade, serviceMinuten, slotsVon, engpass, slotText, k
 import { kostenVon, mehrkosten, mandatPruefen } from "./kosten.js";
 import { mandatLesen } from "./mandat.js";
 import { HEBEL, PRUEFER_LIMIT } from "./schnittstelle.js";
+import { praeferenzRang, PRAEFERENZ_REGEL } from "./praeferenzRang.js";   // C2-SOLVEUR : préférences F4, seulement si mandat.praeferenz (clé modell AN)
 
 export const DOMAENE = "ziel";
 export const MAX_EXAKT = 8;          // au-delà, une composante est calculée pas à pas (recherche bornée, 16.4)
@@ -191,16 +192,17 @@ function komponenteSuchen(ids, globalCtx) {
     if (!r.vollstaendig) vollstaendig = false;
     for (const l of r.loesungen) alle.push(bewerten(l, ctx));
   }
-  alle.sort(rang);
+  const R = globalCtx.rang || rang;
+  alle.sort(R);
   let refBw = gIds.length ? alle.find((bw) => istGenau(bw, sortiert(gIds))) || null : bewerten({ zuteilungen: [] }, ctx);
-  if (!refBw && gIds.length) refBw = alle.filter((bw) => bw.abgedeckt.every((x) => gIds.includes(x))).sort((a, b) => b.minuten - a.minuten || rang(a, b))[0] || null;
+  if (!refBw && gIds.length) refBw = alle.filter((bw) => bw.abgedeckt.every((x) => gIds.includes(x))).sort((a, b) => b.minuten - a.minuten || R(a, b))[0] || null;
   const gueltig = alle.filter((bw) => gIds.every((g) => bw.jeEng.has(g)));
   const maxMin = gueltig.length ? Math.max(...gueltig.map((x) => x.minuten)) : 0;
   const refMin = refBw ? refBw.minuten : 0;
   const top = gueltig.filter((bw) => bw.minuten === maxMin);
   const sparBw = maxMin > refMin ? top[0] : null;
   let robBw = null;
-  if (sparBw && M.robustheit.length) robBw = [...top].sort((a, b) => M.robustheit.filter((s) => uebersteht(b, s)).length - M.robustheit.filter((s) => uebersteht(a, s)).length || rang(a, b))[0];
+  if (sparBw && M.robustheit.length) robBw = [...top].sort((a, b) => M.robustheit.filter((s) => uebersteht(b, s)).length - M.robustheit.filter((s) => uebersteht(a, s)).length || R(a, b))[0];
   return { ids, gIds, alle, refBw, sparBw, robBw, top, gueltig, refMin, vollstaendig, gierig: false };
 }
 
@@ -257,6 +259,8 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
     for (const s of slotsVon(e, opt.festVon ? opt.festVon(g) : null)) for (const c of kandidatenVon(s, e, ressourcen, opt)) reservePool.add(c.r.id);
   }
   const ctx = { M, eng, rid, ressourcen, quellen, pruefer, opt, reservePool, bestehend, gSet, limitJeTeilmenge, verdiktCache: new Map(), neueSet: new Set(M.neue) };
+  const mitPraeferenz = !!mandatRoh.praeferenz && typeof mandatRoh.praeferenz === "object";
+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang);
 
   // 16.4 · découpe en composantes indépendantes, puis recherche par composante
   const teile = komponenten(suchIds.map((id) => eng.get(id)), ressourcen, opt).map((g) => komponenteSuchen(g.map((e) => e.engagementId), ctx));
@@ -405,6 +409,7 @@ export function zielSuche(mandatRoh = {}, zustand = {}, { analyse = true, limitJ
   return Object.freeze({
     mandat: { id: M.id, annahmen: M.annahmen, fragen: M.fragen, geschuetzt: M.geschuetzt, neue: M.neue, obergrenze: M.obergrenze },
     rangfolge: RANGFOLGE,
+    ...(mitPraeferenz ? { praeferenzRegel: PRAEFERENZ_REGEL } : {}),
     referenz, sparsam, robust, varianten,
     abgelehnt, offenePosten, maximum, suchAuftraege,
     entscheidendeAnnahmen: entscheidend,
