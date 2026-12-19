@@ -23,7 +23,7 @@ const CSS = `.v2f-wahl{display:flex;flex-wrap:wrap;gap:.5rem}
 .v2f-wahl button:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
 .v2f-zeit{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin:.5rem 0}
 .v2f-zeit>div{border:1px solid var(--linie);border-radius:.5rem;padding:.5rem .75rem}
-.v2f-zeit b{display:block;font-size:1.125rem}`;
+.v2f-zeit b{display:block;font-size:var(--fs-xl)}`;
 
 export function V2Fristen() {
   const echt = v2EchteDatenAn();

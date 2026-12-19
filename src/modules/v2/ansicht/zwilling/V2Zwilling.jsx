@@ -11,6 +11,7 @@
 // ============================================================
 import { useMemo, useState, useEffect } from "react"; import { kopieGesperrt, OhneKopie } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → aucun bloc Übung */
 import { tt } from "../../../../i18n.js";
+import { kostenAusText } from "./kostenText.js";   /* K-ROUGES-C (aud-d10-301) : le champ € en texte décimal (« 1.200,50 » lu 1200.5), plus en type=number ; illisible → "" */
 import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
 import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
@@ -201,7 +202,7 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
           {funktionen.length ? <div className="v2e-wahl" role="group" aria-label={tt("Funktion")}>
             {funktionen.map((fn) => <button key={fn} type="button" aria-pressed={(o.funktion || funktionen[0]) === fn} data-funktion={fn} onClick={() => setze(i, "funktion", fn)}>{fn}</button>)}
           </div> : null}
-          {betragVerborgen() ? null : <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="number" min="0" inputMode="numeric" data-kosten={o.art} value={o.kosten} onChange={(e) => setze(i, "kosten", e.target.value)} /></label>}
+          {betragVerborgen() ? null : <label className="v2e-leise">{tt("Kosten in €, wenn bekannt")} <input type="text" inputMode="decimal" data-kosten={o.art} value={o.kostenText ?? o.kosten} aria-invalid={o.kostenText != null && o.kostenText.trim() !== "" && kostenAusText(o.kostenText) === "" ? true : undefined} onChange={(e) => { const t = e.target.value; setOpt(opt.map((x, j) => (j === i ? { ...x, kostenText: t, kosten: kostenAusText(t) } : x))); setR(null); }} /></label>}
         </div>
       ))}
       <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-strategie-rechnen" onClick={rechnen}>{tt("Auf dem Plan rechnen")}</button></div>

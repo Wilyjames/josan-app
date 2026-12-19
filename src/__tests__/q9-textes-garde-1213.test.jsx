@@ -24,9 +24,13 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 const SRC = path.resolve(process.cwd(), "src");
 const rel = (f) => path.relative(SRC, f).replace(/\\/g, "/");
 const PAIE = (x) => x.startsWith("modules/lohn/") || /^lib\/lohn[^/]*\.js$/.test(x);
+// Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ou stat — seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const lohnEcarte = (p) => { const r = path.relative(process.cwd(), p).replace(/\\/g, "/"); return /lohn/i.test(r) && !LOHN_EXAKT.has(r); };
 function dateien(dir, re) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
+    if (lohnEcarte(f)) return [];
     if (e.isDirectory()) return e.name === "__tests__" || e.name === "node_modules" ? [] : dateien(f, re);
     return re.test(e.name) ? [f] : [];
   }).filter((f) => !PAIE(rel(f)));
