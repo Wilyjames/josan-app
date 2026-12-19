@@ -154,7 +154,7 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
 import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js"; import { nachDemLaden } from "./lib/imLeerlauf.js"; import { perfStartAn } from "./lib/imLeerlauf.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
-import { nachDerEingabe } from "./lib/updateOhneKlick.js";
+import { nachDerEingabe } from "./lib/updateOhneKlick.js"; import { vorrangInstallieren } from "./lib/vorrang1219.js"; vorrangInstallieren();   /* perf:zwilling_vorrang_1219 (AUS : chaque fetch va à l’original, tel quel) */
 import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
 // 16.10.2026 (ordre de Proprietaire) : la main qui travaille retient le
 // rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
