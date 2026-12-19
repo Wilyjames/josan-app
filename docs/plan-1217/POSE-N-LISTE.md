@@ -205,6 +205,18 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | NOTE P1 V2 | a131179421 (lage-null) + 3d28389c20 (A25 Kennung) sont DANS l'essai → arrivent avec la pose n ; clé P1 V2 reste AUS jusque-là | — | COORD | 03:58 |
 | 189 | c-fermeture-repin-1219 (fermeture-1219 comparé à la prod a6dfc5b801 ; choixWelt +2 exactement) | e63cbda5bb | C | 12/12 UTC+Berlin, build 167/0 |
 | 190 | p-liste-1218 H6 (couche Liste dans appDaten, 2 lignes complétées) | d7e363f706 | P | = #132 d7b74cd00e + P.md ; sécurité 9/9 ; montagen-1218 1 rouge réglé par #110 cdf3928281 |
+| 191 | c2-int-403-c2-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | f6f2f9ee3b | compte 2 | conflits : générés seuls (fichenIndex, schalterManifest) |
+| 192 | c2-int-zwilling-graphe-1219-tete (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | b71e1b07a4 | compte 2 | sur la tête n ; contient c2-int-zwilling-reel-1219-tete e691ecef34 ; générés seuls |
+| 193 | c2-int-solveur-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | b6513e478f | compte 2 | générés seuls |
+| 194 | c2-int-solveur-schnell-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 77b7c5352a | compte 2 | À CONFIRMER : porte c28d473a63 « WIP C2-PERF — pour le lot vitesse du compte 1, non livré » (personal/motor.js, suchenSchnell.js, szenario/gesamt.js) ; générés seuls |
+| 195 | c2-seul-zugang-c1-1219b (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 00dde100b8 | compte 2 | générés seuls |
+| 196 | c2-int-montages-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 7cd71a8bd9 | compte 2 | fusion propre |
+| 197 | c2-int-pilot-branche-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | b109e9b51e | compte 2 | rebase : conflit V2Pilot.jsx (même ligne que la suivante) |
+| 198 | c2-seul-keine-paie-jsx-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | d5fd5ad957 | compte 2 | rebase : conflit V2Pilot.jsx ; à poser avec la précédente |
+| 199 | c2-seul-rang-delai-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | f1e05aba45 | compte 2 | fusion propre (délai 120 s d'un banc) |
+| 200 | c2-besoins-nicht-lohn-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 3961227111 | compte 2 (patch C1) | fusion propre ; À VÉRIFIER : garde keine-paie, /lohn/i gardé mais 2 chemins exacts exclus (NICHT_LOHN) |
+| 201 | v2-tranche-telefon-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | dd120b5d5f | V2 | rebase : conflit TrancheVergleich.jsx |
+| 202 | c-fermeture-repin-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | e63cbda5bb | C | fusion propre (fermeture-1219 réépinglé sur la prod a6dfc5b801) |
 | IGNORER | planspiel-vorladen-2-1219 @20cf838212 (inventaire codeVorladen) | 20cf838212 | SELBST | doublon de RECETTE rollen-recht2 ; poser b20a4ad94d (#187) seulement |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |

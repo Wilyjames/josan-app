@@ -368,29 +368,33 @@ Livraison des restes (docs et outils, 0 fichier produit) : **reprise/raccord-anc
 | reprise/c2-seul-keine-paie-jsx-1219 | d5fd5ad957 | **EN COURS (I135)** |
 | reprise/c2-seul-paie-porte-1219 | 842f15494e | **EN COURS (I107, 5 écrans → paie par la porte A61)** |
 
-### A-oublis-0355 · SANS-VERDICT de `PROD=0cf942c777 oublis.sh` (19.12 ~03:45Z) — V2-RACCORD, essai f15064f31c
-Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherchées dans l'essai, historique lu. Aucun banc lancé pour les LIVRER (les propriétaires livrent leurs bancs) ; zeit 33/33 vérifié sur l'essai.
+### A-oublis-0355 · SANS-VERDICT de `PROD=0cf942c777 oublis.sh` (19.12 ~03:45–04:05Z) — V2-RACCORD, essai f15064f31c
+Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherchées dans l'essai, historique lu. Bancs des LIVRER : à leurs propriétaires ; zeit 33/33 vérifié sur l'essai.
 
 | branche | sha | verdict | preuve |
 |---|---|---|---|
-| reprise/c2-int-403-c2-1219 | f6f2f9ee3b | LIVRER → POSE-N 186 (proposé) | conflits : générés seuls (fichenIndex, schalterManifest) |
-| reprise/c2-int-zwilling-graphe-1219 | bfc356b510 | LIVRER → POSE-N 187 (proposé) | contient c2-int-zwilling-reel 75402d63c0 ; générés seuls |
-| reprise/c2-int-zwilling-reel-1219 | 75402d63c0 | DÉJÀ DANS #187 | ancêtre de bfc356b510 |
-| reprise/c2-int-solveur-1219 | b6513e478f | LIVRER → POSE-N 188 (proposé) | générés seuls |
-| reprise/c2-int-solveur-schnell-1219 | 77b7c5352a | LIVRER → POSE-N 189 (proposé, à confirmer compte 2) | porte c28d473a63 « WIP C2-PERF — pour le lot vitesse du compte 1, non livré » (personal/motor.js, suchenSchnell.js, gesamt.js) : le compte 2 dit s'il fait partie du lot ; générés seuls |
-| reprise/c2-seul-zugang-c1-1219b | 00dde100b8 | LIVRER → POSE-N 190 (proposé) | générés seuls |
-| reprise/c2-int-montages-1219 | 7cd71a8bd9 | LIVRER → POSE-N 191 (proposé) | fusion propre |
-| reprise/c2-int-pilot-branche-1219 | b109e9b51e | LIVRER → POSE-N 192 (proposé, rebase) | conflit V2Pilot.jsx (même ligne que #193) |
-| reprise/c2-seul-keine-paie-jsx-1219 | d5fd5ad957 | LIVRER → POSE-N 193 (proposé, rebase) | conflit V2Pilot.jsx (V2Pilot coupé de fixProfileSicht1216 → meineProfileRein) ; à poser avec #192 |
-| reprise/c2-seul-rang-delai-1219 | f1e05aba45 | LIVRER → POSE-N 194 (proposé) | fusion propre (délai 120 s d'un banc) |
-| reprise/v2-tranche-telefon-1219 | dd120b5d5f | LIVRER → POSE-N 195 (proposé, rebase) | conflit TrancheVergleich.jsx |
-| reprise/planspiel2-quelle-wort-1219 | 056ae1ff0f | LIVRER → POSE-N 196 (proposé, rebase PLANSPIEL-2) | conflits InnenAnsicht.jsx, innen/baustelle.js, innen/mitarbeiter.js |
-| reprise/c-registre-revision-1219 | a11159605b | LIVRER → POSE-N 197 (proposé) | registre.mjs --check enfin vert ; seul conflit : REGISTRE-LIVRAISON.md (régénérer) |
+| reprise/c2-int-403-c2-1219 | f6f2f9ee3b | LIVRER → POSE-N 191 (proposé) | conflits : générés seuls (fichenIndex, schalterManifest) |
+| reprise/c2-int-zwilling-graphe-1219-tete | b71e1b07a4 | LIVRER → POSE-N 192 (proposé) | sur la tête n ; contient c2-int-zwilling-reel-1219-tete e691ecef34 ; générés seuls |
+| reprise/c2-int-solveur-1219 | b6513e478f | LIVRER → POSE-N 193 (proposé) | générés seuls |
+| reprise/c2-int-solveur-schnell-1219 | 77b7c5352a | LIVRER → POSE-N 194 (proposé) | À CONFIRMER : porte c28d473a63 « WIP C2-PERF — pour le lot vitesse du compte 1, non livré » (personal/motor.js, suchenSchnell.js, szenario/gesamt.js) ; générés seuls |
+| reprise/c2-seul-zugang-c1-1219b | 00dde100b8 | LIVRER → POSE-N 195 (proposé) | générés seuls |
+| reprise/c2-int-montages-1219 | 7cd71a8bd9 | LIVRER → POSE-N 196 (proposé) | fusion propre |
+| reprise/c2-int-pilot-branche-1219 | b109e9b51e | LIVRER → POSE-N 197 (proposé) | rebase : conflit V2Pilot.jsx (même ligne que la suivante) |
+| reprise/c2-seul-keine-paie-jsx-1219 | d5fd5ad957 | LIVRER → POSE-N 198 (proposé) | rebase : conflit V2Pilot.jsx ; à poser avec la précédente |
+| reprise/c2-seul-rang-delai-1219 | f1e05aba45 | LIVRER → POSE-N 199 (proposé) | fusion propre (délai 120 s d'un banc) |
+| reprise/c2-besoins-nicht-lohn-1219 | 3961227111 | LIVRER → POSE-N 200 (proposé) | fusion propre ; À VÉRIFIER : garde keine-paie, /lohn/i gardé mais 2 chemins exacts exclus (NICHT_LOHN) |
+| reprise/v2-tranche-telefon-1219 | dd120b5d5f | LIVRER → POSE-N 201 (proposé) | rebase : conflit TrancheVergleich.jsx |
+| reprise/c-fermeture-repin-1219 | e63cbda5bb | LIVRER → POSE-N 202 (proposé) | fusion propre (fermeture-1219 réépinglé sur la prod a6dfc5b801) |
+| reprise/c-registre-revision-1219 | a11159605b | LIVRER = POSE-N #186 (déjà inscrit par C) |  |
+| reprise/planspiel2-quelle-wort-1219 | 056ae1ff0f | LIVRER = POSE-N #188 (déjà inscrit par PLANSPIEL-2) |  |
+| reprise/c2-int-zwilling-graphe-1219 | bfc356b510 | REMPLACÉE PAR c2-int-zwilling-graphe-1219-tete b71e1b07a4 | même lot refait sur la tête n |
+| reprise/c2-int-zwilling-reel-1219 | 75402d63c0 | REMPLACÉE PAR c2-int-zwilling-reel-1219-tete e691ecef34 | même lot refait sur la tête n |
+| reprise/c2-int-zwilling-reel-1219-tete | e691ecef34 | DÉJÀ DANS #192 | ancêtre de b71e1b07a4 |
 | reprise/c2-int-ecran-choix-1219 | c9a22d4af1 | REMPLACÉE PAR aa0c92d489 (#149, à confirmer compte 2) | l'essai porte « choix-tor/01 option 1 » (anfrageTor seule entrée, Choix.jsx/choixWelt.js) : 6 conflits sur les mêmes fichiers |
 | reprise/c2-seul-zeit-hotes-1219 | b9a65e5d69 | REMPLACÉE PAR c0b0b26225 | A53-3 : EinZustand.jsx n'importe plus a53/ ; zeit 33/33 sur l'essai f15064f31c sans cette ligne |
-| reprise/c2-seul-paie-porte-1219 | 842f15494e | REMPLACÉE PAR #187 | ReelModi par kern/appTor.js dans bfc356b510 ; fristenHost.jsx n'est pas dans l'essai : la porte A61 suit son lot (V2Fristen) quand il sera posé ; 160 commits sur une base ancienne |
-| reprise/c2-index-besoins-1219b | a84fbb740d | DOCS — RIEN À LIVRER DANS L'APP | index des patchs du compte 2 et copies de docs du bus (REPRISE-PROMPT, einstellung, mesures) ; leur place est le bus |
-| reprise/terrain-verdict-cles-1219 | d0525ba85e | EN COURS (WIP V2-TERRAIN) | commits « WIP » : à annoncer par TERRAIN dans sa SYNC ou en PRÊT |
+| reprise/c2-seul-paie-porte-1219 | 842f15494e | REMPLACÉE PAR #192 | ReelModi par kern/appTor.js dans la version tête ; fristenHost.jsx n'est pas dans l'essai : la porte A61 suit son lot (V2Fristen) ; 160 commits sur base ancienne |
+| reprise/c2-index-besoins-1219b | a84fbb740d | DOCS — RIEN À LIVRER DANS L'APP | index des patchs du compte 2 et copies de docs du bus ; leur place est le bus |
+| reprise/terrain-verdict-cles-1219 | d0525ba85e | EN COURS (WIP V2-TERRAIN) | commits « WIP » : à annoncer par TERRAIN (SYNC ou PRÊT) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
