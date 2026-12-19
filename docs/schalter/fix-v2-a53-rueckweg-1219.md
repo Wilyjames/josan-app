@@ -33,8 +33,9 @@ Material — l'Unterkunft lit le jour) et que le Retour rend Mein Zwilling avec 
 | « Auch in deiner Liste » d'hier (le champ n'est pas lu) | s'ouvre sur « Für mein Profil · n » ; bouton « Alle · m » ; rien pour moi → « Für dein Profil ist nichts offen — m Punkte aus Vertretungen » |
 Migration non posée (champ absent) → aucun filtre proposé, la liste d'hier, même sous la clé. Le geste de la libellule
 (« Wo werde ich gebraucht? ») mène à la liste, qui s'ouvre filtrée.
-**OUVERT** : le chiffre de la libellule et de MeinZwillingFokus (`gemeinsamOffen(...).length`) compte encore TOUTE la liste
-(Vertretungen comprises), pas « für mein Profil ».
+**Chiffre (A53-4)** : la libellule de Mein Zwilling, « Heute zuerst » et la vue Fokus comptent la liste COMME ELLE S'OUVRE
+(`conceptReste/gemeinsamFilter.js` : `gemeinsamMeine` à la source dans `tagesbericht/index.js`, `gemeinsamZahlMeine` dans
+`MeinZwillingFokus.jsx` — lignes existantes complétées). Clé éteinte ou champ absent : toute la liste, le chiffre d'hier.
 **Gardes de la migration** : liste NACH de `tagesbericht/__tests__/vertretung-pglite.test.js` et `SANS_AUCH` de
 `lib/zwilling/__tests__/g6-inverse-gardes-1204-pglite.test.js` (elle redéfinit zwilling_fakten_lesen) complétées ; pas d'entrée
 ETAT-CIBLE : la migration ne lit pas `read_from`.
@@ -54,6 +55,7 @@ prise pendant la fenêtre pour mon propre profil compte aussi ; d'où « währen
 (« Bei deiner Rückkehr bekommst du … zusammengefasst ») reste le texte d'hier : la lecture de la veille n'existe pas côté serveur.
 
 ## Banc
+`src/modules/v2/ansicht/mz/__tests__/mz-a53-zahl-1219.test.jsx` (A53-4 : AUS = toute la liste ; AN sans champ = toute la liste ; AN = mon profil ; non lue = null).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-rueckgabe-1219.test.jsx` (n° 28 : AUS = hier même avec dossiers ; AN : mes décisions de la fenêtre, pas celles d'un autre, d'hier ni ouvertes ; « nicht gelesen » ; lecture AUS = aucun appel).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-e9-1219.test.jsx` (E-9 : AUS = hier même avec le champ ; AN sans champ = hier ; AN : filtre, « Alle », vide honnête ; migration = hier + un champ, inverse = hier).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-1219.test.jsx` (AUS : liens d'hier ; AN : v2fall:2 lu, ligne affichée ; parcours tuile → dossier + période + retour pour Bett prüfen, Material bereitstellen, Posten besetzen).
