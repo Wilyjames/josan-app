@@ -20,10 +20,14 @@ import { ERGEBNIS_ANKER, v2ErgebnisEchtAn } from "./schalter.js";
 import { ergebnisEchtInhalt, ergebnisLesen } from "./echt.js";
 import { dossierLesen, messungenLesen } from "../../dossier/speicher.js";
 
-/** A8 (clé concept:v2_ergebnis_echt_1219) : le client serveur de l'app, chargé au premier appel (comme V2Ausfuehrung). */
+import { appSupabase } from "../../kern/appTor.js";
+
+/** A8 (clé concept:v2_ergebnis_echt_1219) : le client serveur de l'app par la porte commune (A61 : aucun import de
+ *  src/supabase.js, qui atteint la paie) ; porte vide → « nicht gelesen ». */
 async function echtesRpc(name, args) {
   try {
-    const { supabase } = await import("../../../../supabase.js");
+    const supabase = appSupabase();
+    if (!supabase) return { fehler: true, code: "ohne_client" };
     const { data, error } = await supabase.rpc(name, args);
     if (error) return { fehler: true, code: String(error.code || "") };
     return data == null ? { fehler: true, code: "" } : data;
