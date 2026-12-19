@@ -267,6 +267,9 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 
 - 04:25Z : oublis 04:20Z classés (17 : 10 LIVRER P-3..P-12, 6 DÉJÀ DEDANS, 1 = #208-final), bus 3d8ee8dc4d ; série 2/2 à ~71 fichiers par TZ, rouges attribués (TERRAIN, compte 2, RECETTE/QUELLEN, MZ, P).
 
+
+- 04:40Z : oublis PROD 0cfa530676 : 5 (P-9b, P-13..P-16) puis 9 (P-17..P-24, 1 DÉJÀ DEDANS) classés, bus 05aedbac0b ; série 2/2 UTC 151, Berlin 136, rouges re-vérifiés seuls sur l'essai.
+
 ## PRÉSENT
 - Aucun lot en cours : attente COORD ; relecture de 4cf7d4cb31 sur la tête de pose quand B l'annonce posée.
 
