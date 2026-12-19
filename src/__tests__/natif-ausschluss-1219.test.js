@@ -52,9 +52,9 @@ describe("(2) dépôt synthétique : compte par le NOM, verdicts", () => {
     const vor = journalVorher();
     const r = berechnen(T);
     const by = Object.fromEntries(r.baenke.map((b) => [b.banc, b]));
-    expect(by["src/__tests__/a.test.js"]).toMatchObject({ paieStatisch: 1, paieGesamt: 1, geschuetzt: true, urteil: "i-garde" });
-    expect(by["src/__tests__/b.test.js"]).toMatchObject({ paieGesamt: 0, urteil: "ii-0" });
-    expect(by["src/__tests__/c.test.js"]).toMatchObject({ paieGesamt: 1, geschuetzt: false, urteil: "SORTI" });
+    expect(by["src/__tests__/a.test.js"]).toMatchObject({ paieStatisch: 1, paieGesamt: 1, geschuetzt: true, urteil: "i-garde", bouchonMoeglich: true });
+    expect(by["src/__tests__/b.test.js"]).toMatchObject({ paieGesamt: 0, urteil: "ii-0", bouchonMoeglich: false });
+    expect(by["src/__tests__/c.test.js"]).toMatchObject({ paieGesamt: 1, geschuetzt: false, urteil: "SORTI", bouchonMoeglich: false });
     expect(by["src/__tests__/d.test.js"]).toBe(undefined);
     expect(r.sorti).toEqual(["src/__tests__/c.test.js"]);
     expect(JSON.stringify(r)).not.toMatch(/lohn/i);   // le NOM du module de paie n'est jamais écrit

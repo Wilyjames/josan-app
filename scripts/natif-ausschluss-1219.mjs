@@ -45,6 +45,7 @@ const UNGESCHUETZT = [
 ];
 /** Liste FERMÉE, par chemin EXACT : bancs dont les littéraux « src/… » désignent un dossier JETABLE hors dépôt (pas d'entrée du dépôt). */
 export const AUSNAHMEN = { "src/__tests__/natif-garde-1219.test.js": "banc de la garde native : fichiers synthétiques dans os.tmpdir(), aucune entrée du dépôt ; buildSync y est éprouvé REFUSÉ",
+  "src/__tests__/natif-bouchon-1219.test.js": "banc du mode bouchon : fichiers synthétiques dans os.tmpdir(), aucune entrée du dépôt",
   "src/__tests__/natif-ausschluss-1219.test.js": "banc de cet outil : dépôt git synthétique dans os.tmpdir(), aucune entrée du dépôt ; n'assemble rien" };
 /** Liste FERMÉE, par chemin EXACT : fichiers qui NOMMENT les assembleurs sans assembler (la garde elle-même). */
 export const KEIN_ORT = new Set(["scripts/bank-wache.mjs"]);
@@ -162,12 +163,15 @@ export function berechnen(wurzel = WURZEL) {
       const t = lesen(wurzel, o);
       for (const [re, g] of UNGESCHUETZT) if (re.test(t)) gruende.add(g);
     }
-    if (Object.hasOwn(AUSNAHMEN, b)) { liste.push({ banc: b, sites: orte, eintraege: 0, module: 0, paieStatisch: 0, paieGesamt: 0, geschuetzt: true, gruende: [], urteil: "i-garde", ausnahme: AUSNAHMEN[b] }); continue; }
+    if (Object.hasOwn(AUSNAHMEN, b)) { liste.push({ banc: b, sites: orte, eintraege: 0, module: 0, paieStatisch: 0, paieGesamt: 0, geschuetzt: true, gruende: [], urteil: "i-garde", bouchonMoeglich: false, ausnahme: AUSNAHMEN[b] }); continue; }
     const ein = [...eintraege];
     const stat = huelle(wurzel, ein, { dyn: false }); const ges = huelle(wurzel, ein, { dyn: true });
     const geschuetzt = gruende.size === 0;
     const urteil = ein.length && ges.paie === 0 ? "ii-0" : geschuetzt ? "i-garde" : "SORTI";
-    liste.push({ banc: b, sites: orte, eintraege: ein.length, module: ges.module, paieStatisch: stat.paie, paieGesamt: ges.paie, geschuetzt, gruende: [...gruende].sort(), urteil });
+    // « bouchon possible » (étape 2, NATIF_MODUS=bouchon) : passe par l'API enveloppée ET chaque module de paie est atteint par un
+    // spécifieur relatif / absolu / « src/… » dont le NOM décide (c'est ainsi que l'outil les compte) — jamais par lecture de la paie.
+    const bouchonMoeglich = geschuetzt && ges.paie > 0;
+    liste.push({ banc: b, sites: orte, eintraege: ein.length, module: ges.module, paieStatisch: stat.paie, paieGesamt: ges.paie, geschuetzt, gruende: [...gruende].sort(), urteil, bouchonMoeglich });
   }
   const sorti = liste.filter((x) => x.urteil === "SORTI").map((x) => x.banc);
   const refus = liste.filter((x) => x.urteil === "i-garde" && x.paieGesamt > 0).map((x) => x.banc);
@@ -175,7 +179,7 @@ export function berechnen(wurzel = WURZEL) {
     regel: "RÈGLE NATIF (C3 21:37Z) / K-NATIF-GARDE — SORTI = compte de paie > 0 (ou entrées introuvables) ET non protégé par la garde native : NOMMÉ, hors suite",
     werkzeug: "scripts/natif-ausschluss-1219.mjs",
     anzahl: liste.length,
-    zaehlung: { "ii-0": liste.filter((x) => x.urteil === "ii-0").length, "i-garde": liste.filter((x) => x.urteil === "i-garde").length, SORTI: sorti.length, "i-garde-mit-paie (la garde REFUSERA)": refus.length },
+    zaehlung: { "bouchon possible (NATIF_MODUS=bouchon ; paie bouchonnée : écrans sans paie seulement)": liste.filter((x) => x.bouchonMoeglich).length, "ii-0": liste.filter((x) => x.urteil === "ii-0").length, "i-garde": liste.filter((x) => x.urteil === "i-garde").length, SORTI: sorti.length, "i-garde-mit-paie (la garde REFUSERA)": refus.length },
     sorti,
     gardeRefusErwartet: refus,
     baenke: liste,

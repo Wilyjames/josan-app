@@ -46,3 +46,25 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 ## Bancs
 - `src/__tests__/natif-garde-1219.test.js` (17) : rolldown, vite build (configFile:false), esbuild (build, context, buildSync, require) et rollup, sur des fichiers SYNTHÉTIQUES de os.tmpdir(). Résultats : neutre → passe et lu par Node ; src/lib/lohn.js (existe) → REFUS ; « lohn » au milieu → REFUS ; PGlite (spécifieur, chemin) → REFUS.
 - `src/__tests__/natif-ausschluss-1219.test.js` (3) : le .json est égal au calcul ; un dépôt git synthétique donne les verdicts attendus, et aucune lecture de paie n'est tentée.
+
+## ÉTAPE 2 — mode BOUCHON (c3/natif-bouchon-1219, depuis 6ea29a60e8 + fusion en avant de 8ed1bf9e50)
+- Choix EXPLICITE seulement : `NATIF_MODUS=bouchon`, lu à chaque appel. Sans cette variable, la garde refuse, comme à l'étape 1 (natif-garde-1219 : 17/17 inchangé).
+- La décision se fait par le NOM, AVANT toute résolution native, sans aucun appel fs sur le chemin de paie :
+  - `bouchonNachName` : relatif résolu sur le dossier de l'importeur, absolu, ou nom nu ;
+  - `istGesperrt` / `istPaie` ne touchent pas le disque ;
+  - le test PGlite (qui fait un realpath) n'est pas appelé dans ce cas.
+- PGlite reste REFUSÉ (n°46). Un chemin de paie atteint seulement APRÈS la résolution (alias) reste REFUSÉ.
+- Module servi : virtuel, unique, déterministe, sans donnée.
+  - rolldown, rollup, vite : `\0bank-wache-natif-bouchon` (« export {} »), avec `shimMissingExports: true` forcé = exports synthétiques ;
+  - esbuild : namespace `bank-wache-natif-bouchon`, « module.exports = {} » : CommonJS, tout nom importé y est permis.
+- Journal : 1 ligne « natif-bouchon » par module de paie et par build, avec le nom de base seulement (format PaieGelesen).
+- Marque : stderr « paie bouchonnée — résultat valable pour les écrans sans paie seulement », une fois par processus. La sortie du bundle n'est pas modifiée.
+- La ligne de journal passe par refusJournal : le compte « N REFUS » de fin de processus l'inclut.
+- Banc `src/__tests__/natif-bouchon-1219.test.js` (8) :
+  - un faux lohn.js et un faux bLohnC.js portent un TÉMOIN tiré au hasard ;
+  - en mode bouchon, rolldown, vite build configFile:false, esbuild (build, context) et rollup construisent le bundle ;
+  - le témoin et les chemins de paie sont absents de la sortie ;
+  - l'espion fs (stat, lstat, realpath(.native), exists, access, open, lecture, promises) voit 0 accès ;
+  - le journal porte lohn.js et bLohnC.js ; la sortie est déterministe ;
+  - par défaut : REFUS ; PGlite : REFUS.
+- Outil : champ `bouchonMoeglich` (protégé par la garde ET compte de paie > 0, décidé par le nom). Aucun banc natif réel n'est lancé en mode bouchon avant le RELU-OK de l'étape 2.
