@@ -124,6 +124,9 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
 .pi-innen .pi-auswahl{margin:0;padding:.625rem 1rem;border-radius:${J.r2};border:1px solid var(--pi-akzent);color:var(--pi-tinte);background:var(--pi-fl);font-weight:600}
 .pi-innen .pi-treffer{outline:.125rem solid var(--pi-akzent);outline-offset:.125rem}
 .pi-innen .pi-treffer-block{border-left:.25rem solid var(--pi-akzent);padding-left:.5rem;margin-bottom:.5rem}
+.pi-innen .pi-zeile>:is(.pi-t,.pi-k){display:inline-block;max-width:100%;vertical-align:baseline}   /* PLANSPIEL-3 §B 1219 : une ligne posée en bloc (display:block en ligne) — titre et « nicht gelesen » restent chacun d'un seul tenant, sans se recouvrir */
+.pi-innen .pi-zeile>.pi-k{margin-inline-start:.5rem}
+@media (max-width:47.99em){.p3a .p3a-gitter{table-layout:fixed;font-size:max(var(--fs-md,.8125rem),.75rem)}.p3a .p3a-gitter :is(th,td){padding:.25rem;overflow-wrap:anywhere;hyphens:auto}.p3a .p3a-gitter thead th:first-child{width:38%}}   /* PLANSPIEL-3 §B 1219 : la grille tient dans la largeur du téléphone (rien hors écran) */
 @media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:var(--fs-3xl,1.375rem)}}
 @media (prefers-reduced-motion:reduce){.pi-innen *{transition:none!important}}
 `;
