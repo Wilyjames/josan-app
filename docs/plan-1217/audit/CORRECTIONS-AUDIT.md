@@ -49,3 +49,16 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A43 | QUELLEN 01:22 | rouges de base e1a1bffb40 : zeit.test.js (2 imports src/hooks/useC2Quellen.js → kanal/*) ; sicht-1218 (ansicht/zwilling/echt.js et vergleich/echt.js hors LAUF_LESER) | compte 2 (useC2Quellen) / B diag (sicht) | donné 01:23 |
 | A44 | compte 2 403-RELANCE-N2 258c99bea4 | 4 refus serveur latents (clés AUS) : zwilling_auftrag_rueckgaengig_reservieren/_abschliessen (ausfuehren.js:32-33, 581000 : sans profil + MA) → RACCORD ; zwilling_entscheidung_reservieren (dossier/speicher.js:141, 590000) → DOSSIER ; zwilling_selbststaendigkeit_zuruecknehmen (selbst.js:69, 580000 : tous sauf chefin) → SELBST. Client : même garde que le RPC frère AVANT allumage | RACCORD, DOSSIER, SELBST | RACCORD FAIT d2211dd0b6 ; DOSSIER, SELBST en file |
 | A45 | compte 2 RELECTURE-DELTA-N | D-1 PilotBranche.jsx:94 vergleichEcht(stand,{heute}) ancienne signature → V1/V2 « nicht gemessen » ; D-2 graph.js uk:${name} homonymes ; D-3 Kontinuitaet key double | compte 2 I70 (D-2/D-3) ; D-1 patch c2 à venir, à vérifier contre A31 PLANSPIEL-3 | suivi |
+| A46 | C fermeture | DÉCISION COORD : prix réels (grave 7) — aucun prix inventé ; tant qu'aucune source de prix n'est lue, afficher « Preis: nicht gelesen » | C (texte) | donné 01:50 |
+| A47 | C fermeture | DÉCISION COORD : périmètre par chantier (grave 9, §10.1 n°9) — défaut = toute l'entreprise, filtre par Baustelle proposé à l'écran, jamais imposé | V2 (après A8/A9) | file |
+| A48 | C fermeture | DÉCISION COORD : préférences véhicule/matériel/projet/bureau — donnée absente → non utilisée, « nicht gelesen », jamais devinée | C (texte) | donné 01:50 |
+| A49 | C fermeture | 1.2b : 4ᵉ groupe « zu prüfen » manquant dans lage/modell.js GRUPPEN (ERREUR à l'écran) | C | donné 01:50 |
+| A50 | C fermeture | 2.3b : zeit/lage.js:72 condition erronée | C | donné 01:50 |
+| A51 | C fermeture | 2.2d bannière + 3 gestes ; T12 LvWaechter relié | TERRAIN (après NAMEN) | file |
+| A52 | C fermeture | T08 banc de largeur de la bande premium ; §11 n°25 les quatre listes sur données réelles | RACCORD (après E-1/E-2) | file |
+| A53 | C fermeture | LN fallLink échéance+retour ; tuile → dossier + période + retour ; E-9 filtre « für mein Profil » ; §11 n°28 résumé des décisions au retour | MZ (après mz-schnell) | file |
+| A54 | C fermeture | 5.3 un seul vocabulaire beziehung/vertraege (ERREUR) ; A06-5 rouge avec date + responsable ; A06-6 même périmètre ; 7.5 n°2 priorité contractuelle | compte 2 | REPONSES 01:50 |
+| A55 | C fermeture | E-6 échéance portée par la lecture serveur des alertes | B (après vague 8) | file |
+| A56 | C fermeture | §11 n°29/30 fin réelle de la suppléance | SELBST (après A44/A23) | file |
+| A57 | C fermeture | rejouer la phrase « 72 h » ; bancs §10.1 n°11/12 (fin de suppléance, historique) | RECETTE (après A33) | file |
+| A58 | C fermeture | 30 lignes « moteur seul » §00-§11 (= T3) : à câbler écran par écran | V2 (après A8/A9/A47) | file |
