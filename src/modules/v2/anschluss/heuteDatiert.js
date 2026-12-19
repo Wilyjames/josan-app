@@ -14,7 +14,7 @@
 //  Clé concept:v2_warum_1218 (lue par l'appelant). PUR hors de la mémoire d'onglet.
 // ============================================================
 import { wocheWaehlen, montagVon } from "./echt.js";
-import { berlinTeile } from "../kern/index.js";
+import { berlinTeile } from "../kern/zeit.js";
 
 const istTag = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
 const plus6 = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + 6)).toISOString().slice(0, 10); };

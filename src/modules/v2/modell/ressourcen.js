@@ -11,7 +11,7 @@
 //  Une donnée absente reste « nicht gemessen » / « nicht gelesen » ; jamais 0, jamais « possible ».
 //  PUR : importe seulement le kern.
 // ============================================================
-import { istSegment, ueberlappt, aufenthaltNaechte, istIsoTag, ZUSTAENDE, stundenText } from "../kern/index.js";
+import { istSegment, ueberlappt, aufenthaltNaechte, istIsoTag, stundenText } from "../kern/zeit.js"; import { ZUSTAENDE } from "../kern/vertrag.js";
 
 const [BEREIT, ZU_BESTAETIGEN, NICHT_MOEGLICH] = ZUSTAENDE;
 const txt = (v) => (v == null ? "" : String(v)).trim();
