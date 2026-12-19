@@ -63,3 +63,35 @@ Arbre 2 : a54-appelants (déjà dans la tête) → a54-01, a54-02 ; a06-6 (déj�
 Fin : fichenIndex, schalterManifest et `_montagesFremd.js` refaits par LEURS scripts (la chaîne touche V2LageKopf/V2LageVoll par
 n2-02 et a54-01 : le générateur I148c les range en paires « autres lots », comme prévu par son en-tête).
 0 conflit aussi sur 39748265ab, f58f1fbd0e et 813997e1de (avec eg-01 tant qu'il n'était pas dedans).
+
+## 6. Bancs sur l'arbre final (tête 1173fb4080 + chaîne = arbre 2 @ 34ed9dde30), chacun seul, `--maxWorkers=1`
+
+| banc | UTC | Berlin |
+|---|---|---|
+| keine-paie | 472/472 | 472/472 |
+| vertretung-pglite | 24/24 | 24/24 |
+| wortlaut-532-stammdaten-fiche-pglite | 17/17 | 17/17 |
+| audit12-1219 | 16/16 | 16/16 |
+| zeit-audit13-1219 | 10/10 | 10/10 |
+| c2-fichen/pruefen | 8/8 | 8/8 |
+| fristen-8-3-8-4-1219 | 11/11 | 11/11 |
+| erinnerung-version-506301-pglite | 11/11 | 11/11 |
+| dossier-r6-zwei-tabs-pglite | 6/6 | 6/6 |
+| montages-c2-1219 | 8/8 | 8/8 |
+| ergebnis-1218 | 5/5 | 5/5 |
+| maxalter-band-1219 | 4/4 | 4/4 |
+| kern | 20/20 | 20/20 |
+| g6-inverse-gardes-1204-pglite | 10/10 | 10/10 (aussi 10/10 sur la tête nue : réglé hors de ce lot) |
+| kreuz-8-1-1219 | 7/7 | 7/7 |
+| huelle-ohne-pont / geteilt-mz-1219 | 9/9 / 5/5 | 9/9 / 5/5 |
+
+Grep `failed|skipped|:: *$` vide pour chacun. **Build factice** (toutes les `VITE_SUPABASE_*` = https://faux.supabase.co,
+TZ=Europe/Berlin) : code 0, 200 fichiers, **169 assets** (≤ 400), hôtes supabase : faux.supabase.co et bank.supabase.co (le faux
+de banc déjà présent sur la tête), 0 hôte réel.
+
+## 7. Arrivés pendant le lot (inscrits, non rejoués)
+
+- I157/01 et I157/02 (`reprise/c2-seul-ma-nur-id-1219`, 410c7b9d89) : zones einsatzsteuerung et bestaetigung ; ils EXIGENT
+  `src/lib/maNurId1219.js` de leur branche, hors tête → `avant: c2-seul-ma-nur-id-1219` dans l'index.
+- I145c/02 (bus, bc9cdfc353) : vide GEMELDET_KRISE ; seulement avec la feuille `<ZugangC1Stil />` de V2Krise (zr-01), absente de
+  la tête (grep = 0).
