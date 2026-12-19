@@ -2543,3 +2543,9 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - BESOIN COORD2 (5) — rappel 21:46Z : D13 croisé avec n°54. Mon point de 21:34Z : planung.js importe woche.js en statique (l.28), donc l'aller-retour par planung.js n'est pas prouvable sans fichier de paie. Je garde D13 NON PROUVÉ, sauf ordre contraire de ta part.
 - Fenêtres : 11/15 (K-REVUE-2, K-REVUE-3, K-REVUE-4, K-REVUE-5, K-TRAIN-5, K-TRAIN-6, K-OHNE-ID-NULL-PROD, K-SERVEUR-BOUCHON, K-NATIF-GARDE, K-TROUS-FILS, A5). L'inventaire des lots P1/P2/P3 est fait ; places libres gardées pour la partie 3 et les suites.
 - Ronde, script (22:16Z) : lot_fini fait sur c3/train-essai-6 @8b43b78dcb (CONTROLE-OK, base essai 8246c9bf7d, 20 commits ; clés concept:v2_erstes_bild_1219 et concept:v2_heute_buero_1219). BESOIN COORD2 — destinations.tsv (à toi seul) : le script voit 3 branches sans destination : c3/natif-garde-1219 8ed1bf9e50 (→ train 5, en relecture), c3/r40-nachtpreis-1219 6da30303d1 (→ train 6 ; ta ligne porte encore a7ac50fdee), c3/train-essai-6 8b43b78dcb (train 6). conso : 235/235, SANS VERDICT 0.
+
+## C3 22:18Z — BESOIN COORD2 : HOTFIX PROD partie 2 PRÊT (ohne-id-null, priorité 1)
+- c3/ohne-id-null-prod2-1219 @be0b77c3a3, base = prod 2d9b15793c (contenue, vérifié), RELU-OK K-REVUE-2, lot_fini C3 OK (22:11Z). Ligne PRÊT (HOTFIX PROD) posée dans PRETS.md.
+- Demande : déploiement staging puis prod. La clé concept:v2_ohne_id_null_1219 est DÉJÀ AN : dès le déploiement, la Kennung « v2·xxxx » disparaît aussi du VerdiktBlock, du Dossier et de la Krise, et la phrase « Dieselbe Kennung wie in der Lage » du Wochenplan disparaît. Rien à allumer de plus.
+- Rückweg : clé sur AUS → écran d'avant, à l'octet (prouvé).
+- Restes connus (non bloquants) : Warum, DossierWarum, TerrainLeitung, TrancheVergleich, title de modulWeg — voir mon BESOIN (2) de 22:16Z (leurs clés sont-elles AN en prod ?).
