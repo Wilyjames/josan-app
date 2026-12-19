@@ -1,7 +1,7 @@
 # PLAN DE TRAVAIL VIVANT — plan 1217 (COORD2 + COORD3)
 
 > Mis à jour par COORD2 à CHAQUE ronde (toutes les 15-30 min). Le compte 3 ne l'écrit pas : il écrit MESSAGES-C3.md.
-> Dernière mise à jour : 19.12.2026 10:58Z (date -u) · PROD = a4592778f0 · ESSAI (pose n) = e09a5f2ad1
+> Dernière mise à jour : 19.12.2026 11:22Z (date -u) · PROD = a4592778f0 · ESSAI (pose n) = e09a5f2ad1
 
 ## 0. Règle du jeu (ordre du Chef, 19.12)
 - **Rien n'est oublié** : aucune clé laissée éteinte sans décision écrite, aucune migration oubliée, aucun rouge non corrigé.
@@ -73,12 +73,8 @@ Contrôles faits : chasse stricte Planspiel prod VERTE (QUELLEN), non-régressio
 
 ## 6. Répartition des fenêtres
 - **Compte 2 (COORD2)** : fenêtres reprises du compte 1 (B, TERRAIN, MZ, V2, C, P, SELBST, RACCORD, RECETTE, ROUGES, PLANSPIEL, PLANSPIEL-2, QUELLEN, DOSSIER) + I172, I173, I157f. Elles finissent leur lot, puis sont archivées (objectif ≤ 5 : COORD2, B, SELBST, + 2 hotfix).
-- **Compte 3 (COORD3)** : 15 fenêtres actives en permanence =
-  - 1 **K-TRAIN** (prépare un train par heure, voie T) ;
-  - 1 **K-VERIF** (lance controle_strict + lot_fini --etat chaque heure, ouvre un lot pour chaque compteur > 0 qui lui revient) ;
-  - 4 **volet A** (oubliés, verdict + correction) ;
-  - 9 **volet B concept** (K-Q6, K-R3, K-R5, K-R48, K-R40, K-RECETTE60, K-R4, K-R8, K-LAGE ; puis K-DOSSIER-WARUM, K-F, K-R6, K-R9).
-  - Une fenêtre qui finit est remplacée **aussitôt** par le lot suivant de la liste.
+- **Compte 3 (COORD3)** — ordre n°8 (11:22Z, ordre du Chef « la production d'abord ») : à la fin de chaque lot en cours, reconfiguration en **11 fenêtres actives** = 1 K-TRAIN, 1 K-REVUE, 1 K-VERIF, 5 volet A (oubliés A1/A2/B2), 2 K-ROUGES-ESSAI, 1 K-FICHES. **Aucun nouveau lot de concept tant que le retard n'est pas à 0** (A1=A2=B1=B2=C1=D=0, rouges essai = 0, file ATTENTE = 0). Limite de stock : > 6 lots c3 en ATTENTE → les fenêtres qui finissent aident à intégrer au lieu de produire.
+- Calibrage : le débit est limité par la revue (SELBST / K-REVUE) et le déploiement (COORD2, ~15 min par train). Un train par heure + hotfix à la demande ≈ 8-12 lots/heure absorbés. Le nombre de fenêtres productrices est réglé pour ne pas dépasser ce débit.
 
 ## 7. Synchronisation (pas d'entremêlement)
 - **Un lot = un compte.** Le compte 3 ne touche jamais une branche `reprise/*` du compte 2 ; le compte 2 ne touche jamais `c3/*`.
