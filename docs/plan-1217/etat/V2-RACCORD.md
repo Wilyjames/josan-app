@@ -285,8 +285,18 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 19.12 06:52–07:00Z : contrôle paie I162/I158c (0 import paie) ; tri compte 2 (I161c, I160b patch, P-73, I158f 01 → B ; 02/03 → COORD) ; REPONSES et RESTE-POSE-N poussés ; A2 et A9 réglés ; oublis P-74…P-80 (bus 128fe121cb).
 - 19.12 07:25Z : LOT c1-i162-i158c PRÊT @ f9dc3b92f2 (essai a75a845981 fusionné, générés par script) ; série 154 fichiers seuls UTC+Berlin, rejeux seuls verts, build 170 assets 0 hôte. Oublis P-81…P-86, A22 pilot-173-174 (préexistant). Bus 289ba4abda.
 
+- 19.12 07:25–07:47Z : I162+I158c f9dc3b92f2 POSÉ ; A22 pilot-manuell b3ccc7f817 POSÉ ; ziele-paie 9a1cec7170 + pilot-1218 643d9432fd POSÉS (aveu : pilot-1218 lancé 2× avant correctif). Tri compte 2 06:50→07:37 (20 en (a) à B, 2 refus, 3 rebases, patchs C1 + I165 à COORD). Oublis P-87…P-91. Bus ebfb7e03a1.
+
+- 19.12 07:48–08:10Z : HOTFIX I165 PRÊT reprise/hotfix-i165-1219 a103c886b1 (base prod e4371fd176). I163d PRÊT reprise/raccord-i163d-1219 0be600e355. Besoins C1 distribués (C, MZ, SELBST).
+
+- 19.12 07:56Z : HOTFIX I165 a103c886b1 EN PROD (COORD 07:53Z). I163d PRÊT 0be600e355 (à B).
+  Règle COORD « ne plus exécuter un module qui charge woche.js ou la paie » : parcours statique des imports (noms seuls) →
+  backendFlag.js l.413 charge lohnEntscheide1111.js + lohn/lohnGruppeQuelle.js ; supabase.js → … → lib/woche.js.
+  Bancs touchés : namen-hotfix-i165, ecran-regeln-1219 (37 modules de paie), ueberwachung-datum.chromium (styles/refonte/lohn.js).
+  Propres : i158c-anzeige, ziele-pglite, pilot-1218. Constat + aveu envoyés à COORD ; bus 7381b83a2e (RESTE + REPONSES).
+
 ## PRÉSENT
-- En attente du verdict COORD sur le PRÊT c1-i162-i158c ; veille oublis / RESTE-POSE-N / PRETS compte 2.
+- AUCUN banc relancé : j'attends la décision de COORD (voie a/b/c).
 
 ## FUTUR
-- Série verte → build factice → PRÊT c1-i162-i158c à COORD (§13.4 : aucune source de prévision, rendu). Oublis PROD=1ec2cda549 /15 min ; RESTE-POSE-N /15 min ; SYNC.
+- I166b (§13.4, clé concept:v2_prognose_echt_1219), puis I160e R09, si leurs bancs évitent la paie ou selon la décision de COORD. Oublis /15 min ; RESTE ; SYNC.

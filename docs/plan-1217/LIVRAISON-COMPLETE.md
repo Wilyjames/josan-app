@@ -555,7 +555,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219 | c289c74294 | DÉJÀ DEDANS (dbafd239ef, garde c2-cles-2bis rétablie par C1) — ancien : LIVRER EN TÊTE (homonyme, clé unique ma:sicht_nur_ich_1219 ; contient P-44) |
 | reprise/c2-seul-sicht-ma-nur-ich-prod-1219b | 93fc1e247c | LIVRER EN PROD (variante sur HOTFIX7 4827b151a4) |
 | reprise/c2-seul-sicht-ma-nur-ich-prod-1219 | cd0879dc71 | REMPLACÉE PAR -prod-1219b (base 0cfa530676 dépassée) |
-| reprise/c2-index-besoins-1219e | f05c2425d3 | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
+| reprise/c2-index-besoins-1219e | f05c2425d3 (REMPLACÉE par -1219f 94a7872c7b) | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
 | reprise/c2-seul-echt-2-7-hotfix7-1219 | eeb9ef0d40 | LIVRER (P-55 aligné HOTFIX7, à poser par-dessus 7beeed01b9) |
 | reprise/c2-aus-octet-global-1219-tete2 | 4be5efdd35 | LIVRER (P-57 refait sur 361449359e, 0 conflit ; remplace bbbcc89a33) |
 | reprise/c2-seul-i163b-1219 | df8bed01f6 | DOCS-BANC (patchs C1 ausfuehrung-datum + Stunden Std.) |
@@ -978,6 +978,36 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/terrain-aus-octet-zugang-1219 | 9f027c75d4 | P-84 |
 | reprise/c2-seul-datum-anzeige-1219 | 280afd9b8b | P-85 |
 | reprise/c2-seul-moteurs-1216-prod-1219 | f29f061004 | DOCS-BANC PROD (6 moteurs 1216 : ALLUMER, effet nul) |
-| reprise/c2-seul-pilot-173-174-1219 | 229583a884 | LIVRER (plan.js +1 : clé rechnungen_echt au plan pilote) |
+| reprise/c2-seul-pilot-173-174-1219 | 229583a884 | REFUSÉE C1 07:45Z (doublon b3ccc7f817) — était : LIVRER (plan.js +1 : clé rechnungen_echt au plan pilote) |
 | reprise/c2-seul-moteurs-1216-tete-1219 | 83d694ba82 | DOCS-BANC TÊTE (6 moteurs ALLUMER ; pose prod exige fix:v2_sans_kopie_1219 AN) |
+| reprise/c2-seul-r22-r09-1219 | 1b6d1aced3 | BESOINS C1 (patchs R22 panne_je_fahrzeug + R09 fahrer_echt, clés AUS) |
+| reprise/c2-besoins-i160g-1219 | 2bf103cb5c | BESOIN C1 (banc Chromium 02 des patchs R22/R09 ; puis ALLUMER panne_je_fahrzeug + fahrer_echt) |
+| reprise/c2-index-besoins-1219f | 94a7872c7b | LIVRER (index + chaîne ; ordre : fp-00e → I161/01 → I150e/02 → I163b/02) |
+| reprise/c2-seul-reinheit-r25-1219 | 912973fd03 | LIVRER URGENT (rouge RECETTE 07:33Z n°5, gedaechtnis/reinheit) |
+| reprise/c2-seul-datenwahl-repli-1219c | eb13d838c7 | LIVRER (banc réancré sur I160b ; remplace -1219b 3dbc90b3c7) |
+| reprise/c2-seul-allumage-21-1219 | c2aa7682ce | DOCS-BANC (21 clés : 16 ALLUMER, 5 BLEIBT AUS) |
+| reprise/c2-seul-vsk-a-1219 | a5f889b827 | DOCS-BANC (§1.1 §1.2 §1.4 §2.3 §4.2 → GETESTET-PRÊT) |
+| reprise/c2-seul-constats-repli-1219-d | 7f0f7bb1a7 | LIVRER (+ annahmenAB sans faux « 0 Std. bereit ») |
+| reprise/c2-besoins-i157d-1219 | 014d6f0493 | BESOINS C1 (I157d/01-02 remplacent I157/01-02 ; homonyme sous ma:sicht_nur_ich_1219) |
+| reprise/c2-seul-fristen-echt-1219 | aec40b7ccc (remplace 13b8598e52) | LIVRER (concept:v2_fristen_echt_1219 AUS ; fristen_fragil reste AUS, décision Chef) |
+| reprise/c2-besoins-i154m-1219 | d2bfeb8743 | BESOIN C1 (patch regex paie audit-cles) |
+| reprise/c2-seul-pilot-kopie-wort-1219 | 733ab79306 | LIVRER (fix:pilot_kopie_wort_1219 AUS) |
+| reprise/c2-seul-i163d-1219 | d1242b8f9e | BESOIN C1 (fix:v2_ueberwachung_datum_1219, patch Überwachung) |
+| reprise/c2-bilan-2-1219 | 34cce52ead (remplace 00c2cba5f2, annexe CSS renvoyée à I154n) | DOCS (BILAN-2 : 3 GETESTET, 103 GETESTET-PRÊT, 22 VERT-SUR-KOPIE, 0 ROUGE, 33 BESOIN C1) |
+| reprise/c2-seul-i161f-1219 | 006b40d5c0 | LIVRER + BESOIN C1 (fix:v2_mz_rechte_ungelesen_1219 AUS ; patch mz) |
+| reprise/c2-seul-i161g-1219 | 2f6fcd3256 | ABANDONNÉE (fusion signée Claude ; remplacée par c2-seul-i161g2-1219) |
+| reprise/c2-seul-constats-repli-1219-c | 4d09c673c0 | REMPLACÉE par -1219-d 7f0f7bb1a7 — était : LIVRER (remplace -1219 9469863761 et -1219-b 4632651875) |
+| reprise/c2-seul-constats-repli-1219-b | 4632651875 | REMPLACÉE par -1219-c |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
+
+### §A-oublis-0745 (PROD=1ec2cda549, essai acc4708ade)
+| branche | sha | verdict |
+|---|---|---|
+| planspiel3-cles-essai-2-1219 | 9a442e6c0d | P-87 |
+| c2/i150i-fristen-echt | 1dde3dd61e | P-88 |
+| mz-kette-bestaetigt-1219 | b4614f2e9c | P-89 |
+| selbst-lage-voll-1219 | 99c851dbe1 | P-90 |
+| c2-seul-i161g2-1219 | 6929cb0770 | P-91 |
+| reprise/c2-seul-constats-repli-1219-b | 4632651875 | compte 2 : rebase (REPONSES 07:45Z) |
+| reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | LIVRER (concept:v2_prognose_echt_1219 AUS ; §19.2 = fix:v2_glossar_leer_1219) |
+| reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | (a) B 07:45Z |

@@ -196,3 +196,54 @@ Conforme par construction : forcer AN fait tomber l'assertion « clé AUS = comm
 - Les bancs R0–R2 « AN + lecteur réel » et « aucun € » (`rallumage-echt-r02-1219`) et les KOPIE-BANK ne sont pas encore dans l'essai
   (bancs2 `645eac526f`) ; hotfix7b n'y est pas non plus.
 - Données de banc inventées ; aucune lecture de la prod.
+
+---
+
+# Sortie 1872d2782d (grille 68/68) puis les 9 points hors grille, rejoués sur la tête 643d9432fd · 19.12 ~08:00Z
+
+Rejeu fait sur la branche `reprise/paie-garde-a54-faisable-1219` @ `e615768fb0`, c'est-à-dire 643d9432fd plus 2 commits de **tests seuls**.
+Aucun forçage ; TZ=UTC et Europe/Berlin donnent les mêmes résultats.
+
+## PAIE : bancs corrigés (ordre COORD 06:55)
+
+Les bancs `audit54`, `szenario/faisable-1219`, `recette.test` R33 et `rallumage-echt-r02` R0 appliquent maintenant `PAIE_NAME`
+(d2-alt-spuren) avant toute lecture. Chacun a une contre-épreuve : `fs.readFileSync` est espionné pendant le parcours, et aucun fichier de paie
+n'est lu. Résultats : 19/19, 19/19, 24/24 et 49/49.
+
+**Aveu** : les anciennes formes de ces bancs ont tourné dans les grilles précédentes. Elles ont lu des fichiers de paie (lecture seule, rien
+d'écrit ni d'affiché).
+
+## Les 9 points
+
+| # | banc | résultat | état / qui |
+|---|------|----------|-----------|
+| 1 | ergebnis-1218 | 6/6 vert | audité : PAIE exclu avant lecture (MZ abc41f0566) |
+| 2 | audit54 | 19/19 vert | corrigé ici (e615768fb0) |
+| 3 | c2-cles-2bis | 148/148 vert | audité : parcours limité à v2 et docs |
+| 4 | pilot-173-174 | 17/17 vert | audité : docs et plan.js (RACCORD b3ccc7f817) |
+| 5 | gedaechtnis/reinheit | **non lancé** | `alleDateien(SRC)` + `readFileSync` sur tout `src/` : lit la paie. Le banc doit d'abord recevoir PAIE_NAME (compte 2, via RACCORD) |
+| 6 | arbeit/schalter-reinheit | **6/7 rouge** | voir ci-dessous |
+| 7 | lot6-konvergenz | **non lancé** | ④ `dateien(src)` + `readFileSync` sur tout fichier hors v2 : lit la paie (QUELLEN be2272f81e) |
+| 8 | architektur-16-1-2 | **96/97 rouge** | voir ci-dessous |
+| 9 | aus-octet-hotfix7 | 19/19 vert | audité : lit seulement ses fixtures |
+
+**Point 6, schalter-reinheit.**
+- Le rouge vient du test « niemand in src importiert v2/arbeit ». `git grep v2/arbeit -- src` trouve
+  `src/__tests__/c2-regles-ecran-app-1219/regles-ecran-app-1219.test.js:127`, qui contient une chaîne de banc `"src/modules/v2/arbeit/x.js"`
+  et non un import. Ce fichier vient de COMPTE2 `ead9b54180` (I162).
+- C'est une garde trop large : elle devrait exclure les fichiers de test, comme I145b.
+- Faute d'audit de ma part : ce banc passe par `git grep`, que la recherche de `readFileSync` n'a pas vu. Il lit donc aussi le contenu des
+  fichiers de paie. Il a tourné 2 fois ; seuls des noms de fichiers ont été affichés.
+- Correction à faire : exclure la paie dans le pathspec (`:!` pour chaque motif de PAIE_NAME) et ne pas compter les fichiers de test.
+
+**Point 8, architektur §1b.**
+- Nouvelle arête gedaechtnis → propagation : `src/modules/v2/gedaechtnis/lesen/rechnungenEcht.js:30` importe `GELD_PROFILE` de
+  `propagation/sichtbarkeit.js` (COMPTE2 `fea5550e9b`, I161 R25).
+- Correction à choisir : mettre à jour le document §1b et l'attente du test, ou importer `GELD_PROFILE` depuis `anschluss/sicht.js`.
+- Ce point est chez QUELLEN.
+
+## Ce que ce rejeu ne prouve pas
+
+- Les points 5 et 7 ne sont pas mesurés : ces bancs lisent la paie, et ils ne seront pas lancés avant d'être corrigés.
+- Le point 6 n'a pas d'autre rouge que celui décrit.
+- Le contrôle « fs espionné » ne voit pas les lectures faites par `git grep` ou `execSync`.

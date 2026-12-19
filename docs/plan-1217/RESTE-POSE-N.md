@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 52a47037cd** (19.12 07:25Z, B : TERRAIN paie-scan posé) — rejeux seuls RACCORD : A4–A8 sur a2b2f83018, pilot-173-174 sur a75a845981
+**Tête de l'essai : 1277b8f70f** (19.12 07:57Z, B : QUELLEN archi-1b, RECETTE a54/faisable + 567, MZ R-MA, SELBST lage-voll posés ; référence aus-octet-global = celle de la tête, celle de tete4 non prise ; 21 bancs verts UTC+Berlin) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -17,7 +17,7 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A5 | c2-recette-an-1219-chromium | RÉGLÉ : 24/24 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | — | fait |
 | A6 | echt-i149e-bildschirme-1219 | RÉGLÉ : 17/17 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | eeb9ef0d40 | fait |
 | A7 | registre-recette-1218 | RÉGLÉ : 8/8 UTC et Berlin (rejeu seul RACCORD, a2b2f83018) | — | compte 2 | 68a2765af1 | fait |
-| A8 | aus-octet-global-1219 | ROUGE ATTENDU sur a75a845981 (B 07:22Z) après TERRAIN voie 1 9f027c75d4 (F12/F17 sortis de V2E_CSS) ; 10/10 sur a2b2f83018 (rejeu seul RACCORD) | référence à réécrire par referenz-schreiben.mjs | C1 (COORD désigne) | — | — |
+| A8 | aus-octet-global-1219 | ROUGE ATTENDU après TERRAIN voie 1 ; RÉPONSE : compte 2 tete4 7cfe0a5415 (référence par referenz-schreiben.mjs, 11/11 UTC+Berlin) → (a) B 07:45Z | référence | compte 2 | 7cfe0a5415 | à poser |
 | A9 | ziele-pglite ⑨ | RÉGLÉ (B : 16/16 UTC et Berlin sur 1872d2782d) | import koordination dans tagesbericht | V2-RACCORD | 01c42051d0 posé | fait |
 | A10 | anschluss-lesen-1217 | RÉGLÉ (B UTC 19/19 ; Berlin en file) | porte Vertretung dans sicht.js | QUELLEN | cf79b2922d posé, essai 3eec42a3da | fait |
 | A11 | fiche de fix:planspiel_innen_form_1219 | RÉGLÉ : innen-form b0889ea2f1 dans l'essai (B 07:07Z) | — | PLANSPIEL-3 | fait | fait |
@@ -31,8 +31,11 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A19 | LIENS-LAUF-4.json | pris tel que livré | liens.mjs lit la paie (interdit d'ici là) | C (l'exclut) — COORD 06:56Z | — | — |
 | A20 | c2-cles-2bis-1219 | RÉGLÉ : 148/148 UTC et Berlin (B, essai abc41f0566) | clé fix:assistent_ma_abwesend ajoutée à LECTEUR | MZ | abc41f0566 | fait |
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
-| A22 | src/modules/v2/pilot/__tests__/pilot-173-174.test.js « liste exacte » | ROUGE 16/17 UTC et Berlin (rejeu seul RACCORD, essai a75a845981) | fiche docs/schalter/concept-v2-rechnungen-echt-1219.md (I161 fea5550e9b) sans clé au plan du pilote (pilot/plan.js SCHLUESSEL / MANUELL) | compte 2 (I161 / C2-PILOT) — COORD : clé au plan (phase ?) ou MANUELL (« Projekte et argent », mais MANUELL exige lohn/projekt… et en compte 2) | — | — |
-| A23 | scripts/c2-sicht-ma-tete/sicht-ma-tete.chromium.test.mjs ③ | ROUGE (B 07:13Z, essai 9acce88c86) | « écrans Büro vides : ['stadt'] » : V2StadtSchicht null sous kopieGesperrt, VOULU (Stadt R3) | compte 2 : réancrer sur HOTFIX7 (REPONSES 07:13Z) | — | — |
+| A22 | pilot-173-174 « liste exacte » | PRÊT RACCORD b3ccc7f817 (envoyé à B 07:33Z) : concept:v2_rechnungen_echt_1219 en MANUELL (COORD 07:25Z) ; 17/17 UTC et Berlin | fiche sans clé au plan du pilote | V2-RACCORD | b3ccc7f817 | à poser |
+| A23 | sicht-ma-tete ③ | RÉGLÉ : 8cff3aea24 posé, vert UTC+Berlin (B 07:52Z) | — | compte 2 | 8cff3aea24 | fait |
+| A24 | gedaechtnis/reinheit | RECETTE corrige chez nous (COORD 07:44Z) — l'ancien banc lisait la paie (parcours src + git grep sans filtre) | — | RECETTE | — | avant pose n |
+| A25 | arbeit/schalter-reinheit | RECETTE corrige chez nous (COORD 07:44Z) — l'ancien banc lisait la paie | — | RECETTE | — | avant pose n |
+| A26 | I165 Ausführung | RÉGLÉ EN PROD : a103c886b1 (bundle index-Con1lC3T.js, smoke 8/8 staging+prod, COORD 07:53Z ; PROD-SHA bus a7fb9515be) | — | V2-RACCORD | a103c886b1 | fait |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
@@ -84,6 +87,11 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | faisable-1219 | RECETTE / COORD | B 06:55Z |
 | scripts liens.mjs (→ LIENS-LAUF-4.json) | C (l'exclut) | COORD 06:56Z |
 | liste à venir de C | C | COORD 06:56Z |
+| ~~ziele-pglite ⑨~~ : RÉGLÉ — 9a1cec7170 posé (B 07:31Z), 16/16 UTC+Berlin, paie écartée par le nom avant lecture | V2-RACCORD | B 07:31Z |
+| ~~pilot-1218~~ : RÉGLÉ — 643d9432fd posé (B 07:32Z), 17/17 UTC+Berlin, git grep avec PAIE_AUSSCHLUSS (aveu RACCORD : 2 lancements avant correctif) | V2-RACCORD | B 07:32Z |
+| ueberwachung-r8.test.js (lit toutes les migrations .sql) et ueberwachung-r8-pglite (applique les migrations) | ? (signalé RACCORD 08:10Z) | RACCORD |
+| pilot-kopie-wort, moteurs-1216 prod et tete, prognose-echt, echt-r33 | compte 2 (B 07:52Z) | B |
+| ⚠ SYSTÉMIQUE (RACCORD 07:56Z) : backendFlag.js l.413 charge lohnEntscheide1111.js + lohn/lohnGruppeQuelle.js ; supabase.js → v2Zufuhr → … → lib/woche.js ; bestaetigung/monatSperre → abschluss → dokumentation → ~30 lohn/* : tout banc qui charge backendFlag/supabase EXÉCUTE de la paie | COORD (voie a/b/c) | RACCORD |
 | zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
@@ -93,3 +101,10 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **PLANSPIEL-3 cles 1d431e5943 (P-27)** : NON posé (B 07:07Z) — 4 conflits de fond, deux designs : p4-blatt (NL5 contre textFix), plan-app.css (quartiere contre VISUEL 1219), Einstellen.jsx (palette compte 2 c9334e8903 contre palette PLANSPIEL-3), planspiel.gen.js (généré → app-bauen.mjs). → PLANSPIEL-3 rebase sur 98a0ca6b22 ; choix de design à arbitrer par COORD si PLANSPIEL-3 ne tranche pas.
 - **I158f/02 et 03** : REFUSÉS définitivement (COORD 07:14Z) — doublons de TERRAIN (ZielVier, banc 816b9fdffe ; modi-echt ① + klick-r2).
 - QUELLEN T4 c5af0e6114 + complément porte be2272f81e posés (B 07:13Z) ; keine-paie-jsx 4 expected fail.
+- **PRÊT c1-i162-i158c f9dc3b92f2** : transmis à B par COORD (07:25Z).
+- **I162+I158c f9dc3b92f2** : POSÉ (B 07:27Z, essai cccac14518) — ecran-regeln 4/4, i158c 10/10, c2-cles-2bis 148/148, keine-paie 479/479 UTC+Berlin.
+- **A22 pilot-manuell b3ccc7f817** : POSÉ (B 07:30Z, essai f5f6772766), 7 bancs pilot + c2-cles-2bis verts UTC+Berlin.
+- **I163d** (Überwachung TT.MM.JJJJ, fix:v2_ueberwachung_datum_1219 AUS) : PRÊT RACCORD 0be600e355 → B (08:10Z).
+- **Besoins C1 distribués (08:00Z)** : C ← I154m, I154l, I154j ; MZ ← I157d, I161f mz-kopie/01 ; SELBST ← I160e R22 ; RACCORD ← I163d (fait), I166b, I160e R09.
+- B 07:52Z : i161g2 6929cb0770 NON posé (contient i161f) → compte 2 rebase ; en attente de C : 3 bancs *gesperrt + inventar-outils. MZ 07:49Z : I157d et I161f SUSPENDUS (chaînes vers woche.js / lohnMineurs), attente décision COORD.
+- B 07:57Z : rallumage-r02 instable (1/3) → RECETTE. rollen-recht ⑤ : 22e appel rechnungenEcht.js (COMPTE2 fea5550e9b) et 23e prognoseEcht.js (COMPTE2 183a307568) → compte 2 : attendu = 23 ; le banc rollen-recht lit lui-même la paie (l.158) → à corriger (PAIE_NAME avant lecture). Sortis de la liste « lit la paie » : audit54, faisable, recette, lot6-konvergenz, reinheit, schalter-reinheit.
