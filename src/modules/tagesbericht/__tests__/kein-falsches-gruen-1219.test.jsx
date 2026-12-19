@@ -7,7 +7,10 @@
 //   ④ Mitteilungen : une source non lue → « nicht gelesen » / « mind. n », jamais « 0 warten ».
 //   ⑤ clé AUS (absente, « aus », « AN », « true », vide) : digzwLage.js = celui de 1ec2cda549 sur les mêmes entrées ;
 //      chaque ligne complétée garde l'expression d'hier derrière keinFalschesGruenAn().
-//   ⑥ chaque fichier touché : même nombre de lignes que 1ec2cda549, chaque ligne changée porte la clé ou sa valeur.
+//   ⑥ lot B : Kraftstoff Rückzahlungen (Durchführung non lue ≠ « alles sauber »), Meine Woche (semaine sautée ≠
+//      « Keine Woche im Plan »), Heute « Neu in Team » (fil non lu ≠ « Noch keine Nachrichten »), Plan-Wirkung LV
+//      (projets non lus ≠ « nicht berührt »), Fahrzeug-Bedarf (Kraftstoff non lu ≠ 0,00 €), Fahrzeug-Akte (Journal (—)).
+//   ⑦ chaque fichier touché : même nombre de lignes que 1ec2cda549, chaque ligne changée porte la clé ou sa valeur.
 //  Données inventées. Aucun fichier de paie ouvert ni importé (DigZwLage.jsx, qui importe la paie, n'est pas importé).
 // ============================================================
 import fs from "node:fs";
@@ -20,6 +23,7 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { keinFalschesGruenAn, KEIN_FALSCHES_GRUEN_SCHALTER } from "../../../lib/keinFalschesGruen1219.js";
 import { zieleLage, kalenderLage, berichteLage } from "../digzwLage.js";
 import { LernVorschlaegeAnsicht } from "../components/LernVorschlaege.jsx";
+import { NeuInTeam } from "../../maHeute/components/HeuteKarten.jsx";
 
 const WURZEL = path.resolve(__dirname, "../../../..");
 const PROD = "1ec2cda549";
@@ -124,14 +128,54 @@ describe("⑤ clé AUS : digzwLage.js = la prod 1ec2cda549 sur les mêmes entré
   });
 });
 
-describe("⑥ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda549", () => {
+describe("⑥ lot B · écrans", () => {
+  it("Neu in Team : fil non lu → « Nachrichten nicht gelesen. » ; sans le drapeau, la phrase d'hier", () => {
+    const an = r(h(NeuInTeam, { eintraege: [], nichtGelesen: true }));
+    expect(an).toContain("Nachrichten nicht gelesen.");
+    expect(an).not.toContain("Noch keine Nachrichten.");
+    expect(r(h(NeuInTeam, { eintraege: [] }))).toContain("Noch keine Nachrichten.");
+    const q = lies("src/modules/maHeute/components/NeuInTeamQuellen.jsx");
+    expect(q).toContain("{...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;");
+  });
+  it("Rückzahlungen : Durchführung non lue → plus de « alles sauber » (sous la clé) ; le Leitstand épinglé n'est pas touché", () => {
+    expect(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+    const z = lies("src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx");
+    expect(z).toContain("const durchUngelesen = keinFalschesGruenAn() && ((st) => ");
+    expect(z).not.toMatch(/useQuery\(/);
+    expect(z).toContain('{durchUngelesen && !faelle.length && <div className="hint" data-anker="kraftstoff.rueck-nicht-gelesen"');
+    expect(z).toContain('{!durchUngelesen && !faelle.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein offener Fall — alles sauber.")}</span></div>}');
+  });
+  it("Meine Woche : une semaine sautée et rien trouvé → erreur (« konnte nicht geladen werden »), sous la clé", () => {
+    const s = lies("src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx");
+    expect(s).toContain("let gelesen; versucht += 1;");
+    expect(s).toContain("gelesenZahl += 1; if (gelesen && wochenTage(gelesen).includes(heute)) return gelesen;");
+    expect(s).toContain('if (versucht > gelesenZahl && keinFalschesGruenAn()) throw new Error("Woche nicht lesbar"); return null;');
+  });
+  it("Plan-Wirkung : projets non lus → LV « nicht gelesen », jamais « nicht berührt »", async () => {
+    const m = await import("../../einsatzsteuerung/planWirkung/PlanWirkungBand.jsx");
+    expect(Array.isArray(m.PROJEKTE_NICHT_GELESEN) && m.PROJEKTE_NICHT_GELESEN.length === 0 && Object.isFrozen(m.PROJEKTE_NICHT_GELESEN)).toBe(true);
+    const s = lies("src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx");
+    expect(s).toContain("if (q.isError) return keinFalschesGruenAn() ? PROJEKTE_NICHT_GELESEN : [];");
+    expect(s).toContain('lv: projekte === PROJEKTE_NICHT_GELESEN ? tt("nicht gelesen") : !w.lv.gelesen ? tt("wird gelesen")');
+  });
+  it("Fuhrpark : Kraftstoff non lu ≠ 0,00 € ; Journal illisible ≠ (0)", () => {
+    expect(lies("src/modules/fuhrpark/components/FahrzeugBedarf.jsx")).toContain('<b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : geld(r.kosten.kraftstoff)}</b>');
+    expect(lies("src/modules/fuhrpark/components/FahrzeugAkte.jsx")).toContain('({q.isError && keinFalschesGruenAn() ? "—" : liste.length})');
+  });
+});
+
+describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda549", () => {
   const DATEIEN = [
     "src/modules/tagesbericht/components/ZieleTeam.jsx", "src/modules/tagesbericht/components/LernVorschlaege.jsx",
     "src/modules/tagesbericht/components/TagesberichteTeam.jsx", "src/modules/tagesbericht/digzwLage.js",
     "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx", "src/modules/maHeute/components/NeuInTeamQuellen.jsx",
+    "src/modules/maHeute/components/HeuteKarten.jsx", "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx",
+    "src/modules/fuhrpark/components/FahrzeugBedarf.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   ];
   // une ligne changée porte la clé, ou la valeur que seule la clé allume (false / null / [] sous AUS).
-  const TRAEGER = /keinFalschesGruen|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler/;
+  const TRAEGER = /keinFalschesGruen|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler/;
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
     const neu = lies(d).split("\n");
