@@ -35,7 +35,7 @@ Audit : `docs/plan-1217/audit/AUDIT-09-10.md`, §10.3, lot P-E (l. 779 et 781 du
 - Seuil d'un point unique : tout passage à un état pire (bereit → zu bestätigen → nicht möglich), sans seuil réglable.
 - Aucun signal créé, aucun destinataire : lecture seule. Lohn/Projekte : manuell, auf Wunsch des Chefs (rien ici n'y touche).
 
-**Rückweg** : clé absente ou ≠ "an" → les modes Unternehmen et Karte rendent exactement l'exercice d'hier (banc à l'octet,
+**Rückweg** : clé absente ou ≠ "an" → les modes Unternehmen et Karte rendent exactement l'exercice d'hier, identique (banc à l'octet,
 `src/modules/v2/ansicht/zwilling/__tests__/zwilling-reel-1219.test.jsx` ①). Aucune donnée écrite à défaire.
 
 **Paie** : rien. Rien n'est écrit, réservé ni envoyé ; une seule lecture serveur (la même que Büro).
