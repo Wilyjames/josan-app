@@ -12,7 +12,9 @@
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
-import { istPaie } from "./paie-garde.mjs";
+import { istPaie, istPaieEng, OHNE_AUSNAHMEN } from "./paie-garde.mjs";
+// C2 1219e : faux positifs « …lOhne… » (liste fermée de chemins exacts, scripts/paie-garde.mjs#OHNE_AUSNAHMEN) ; le reste du chemin sans « lohn »
+const istPaieAusnahme = (p) => { const r = p.split(path.sep).join("/"); const n = path.posix.normalize(r); return OHNE_AUSNAHMEN.some((a) => n.endsWith("/" + a) && !/lohn/i.test(n.slice(0, n.length - a.length)) && !/lohn/i.test(r.slice(0, r.lastIndexOf("/") + 1))); };
 
 const PREFIX = "\0paie-bouchon:";
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".ts", ".tsx", "/index.js", "/index.jsx"];
@@ -32,7 +34,7 @@ function indexBauen(wurzel) {
     let ein = []; try { ein = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
     for (const x of ein) {
       const p = path.join(d, x.name);
-      if (istPaie(p)) continue;                                  // jamais lu
+      if (istPaie(p) || (/lohn/i.test(p) && !istPaieAusnahme(p))) continue;   // jamais lu — C2 1219e : « lohn » n'importe où dans le chemin, AVANT toute lecture (double sûreté : istPaie est déjà large)
       if (x.isDirectory()) { if (x.name !== "node_modules" && !x.name.startsWith(".")) lauf(p); continue; }
       if (!/\.(jsx?|mjs|tsx?)$/.test(x.name)) continue;
       let src; try { src = fs.readFileSync(p, "utf8"); } catch { continue; }
@@ -61,7 +63,7 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
     async resolveId(source, importer, options) {
       if (!importer) return null;
       const von = importer.split("?")[0];
-      if (von.startsWith(PREFIX) || istPaie(von)) return null;     // la paie entre elle : intacte
+      if (von.startsWith(PREFIX) || istPaieEng(von)) return null;  // la paie entre elle : intacte — C2 1219e : ÉTROITE (un banc « …lohn… » garde ses bouchons ; la règle large l'exempterait = affaiblissement)
       const r = await this.resolve(source, importer, { ...options, skipSelf: true });
       if (!r || r.external) return null;
       const id = r.id.split("?")[0];

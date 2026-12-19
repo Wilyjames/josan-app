@@ -63,9 +63,13 @@ describe("garde de paie de la suite", () => {
       expect(istPaie(f), f).toBe(true);
       expect(PAIE_NAME.test(f), f).toBe(true);
     }
-    for (const f of ["src/lib/roles.js", "src/lib/wochenplan.js", "src/__tests__/zeit/zeit.test.js", "docs/schalter/statistik-lohnkosten-server.md"]) {
+    for (const f of ["src/lib/roles.js", "src/lib/wochenplan.js", "src/__tests__/zeit/zeit.test.js"]) {
       expect(istPaie(f), f).toBe(false);
       expect(PAIE_NAME.test(f), f).toBe(false);
     }
+    // C2 1219e (durcissement, ordre COORD2 13:30Z) : « lohn » au milieu du nom = paie pour la garde de LECTURE (istPaie) ;
+    // PAIE_NAME (copie de d2-alt-spuren) ne change pas : istPaieStreng = istPaie || PAIE_NAME || …
+    expect(istPaie("docs/schalter/statistik-lohnkosten-server.md")).toBe(true);
+    expect(PAIE_NAME.test("docs/schalter/statistik-lohnkosten-server.md")).toBe(false);
   });
 });

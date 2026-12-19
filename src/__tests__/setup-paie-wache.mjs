@@ -10,10 +10,10 @@ import cp from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
 import path from "node:path";
 import { afterAll } from "vitest";
-import { istPaie, istPaieMigration, PaieGelesen, gardeKind } from "../../scripts/paie-garde.mjs";
+import { istPaie, istPaieEng, istPaieMigration, PaieGelesen, gardeKind } from "../../scripts/paie-garde.mjs";
 
 const datei = () => String(globalThis.__vitest_worker__?.filepath || "");
-const aktiv = () => !istPaie(datei());
+const aktiv = () => !istPaieEng(datei());   // C2 1219e : exemption « banc de paie » sur l'ANCIENNE règle étroite (la règle large l'étendrait à tout banc *lohn* = affaiblissement) ; les refus de lecture, eux, suivent istPaie (large)
 // la garde vaut pour les fichiers DU DÉPÔT : un faux arbre de banc (mkdtemp, noms de paie factices) n'est pas de la paie
 const WURZEL = process.cwd();
 const imRepo = (p) => { try { const r = path.resolve(String(p && p.href ? new URL(p.href).pathname : Buffer.isBuffer(p) ? p.toString() : p)); return r === WURZEL || r.startsWith(WURZEL + path.sep); } catch { return true; } };

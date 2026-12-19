@@ -17,7 +17,7 @@
 // DONNÉES : aucune. Aucun réseau.
 // =============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { r32Base } from "../w4/_r32.js";
