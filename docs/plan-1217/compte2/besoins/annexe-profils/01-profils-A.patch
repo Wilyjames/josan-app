@@ -1,0 +1,264 @@
+diff --git a/docs/schalter/bautagebuch-abgelehnt-entwurf-1121.md b/docs/schalter/bautagebuch-abgelehnt-entwurf-1121.md
+index 214c635a52..cf376fcdd3 100644
+--- a/docs/schalter/bautagebuch-abgelehnt-entwurf-1121.md
++++ b/docs/schalter/bautagebuch-abgelehnt-entwurf-1121.md
+@@ -1,5 +1,7 @@
+ # bautagebuch:abgelehnt_entwurf_1121
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19961` (`LageMitarbeiter`).
++
+ - **Clé** : `app_config.read_from["bautagebuch:abgelehnt_entwurf_1121"]` — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : AUS.
+ - **Lecteur** : `src/modules/bautagebuch/abgelehntEntwurf.js` (`abgelehnterEntwurf`), appelé par `components/BautagebuchEintrag.jsx`.
+ - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-bautagebuch-entwurf-1121`). Aucune migration.
+diff --git a/docs/schalter/konto-name-leer-hinweis.md b/docs/schalter/konto-name-leer-hinweis.md
+index 6140694143..434d596739 100644
+--- a/docs/schalter/konto-name-leer-hinweis.md
++++ b/docs/schalter/konto-name-leer-hinweis.md
+@@ -1,5 +1,7 @@
+ # `konto:name_leer_hinweis` — « Mein Konto » : Name vide, un message qui reste
+ 
++**Profil** : jedes Büro-Profil — Ansicht „konto“ (Mein Konto), die die Rechte-Matrix keinem Profil nimmt; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:6132` (`view==="konto"`), `src/lib/roles.js:570` (`v === "konto"`).
++
+ **AUS par défaut.** Éteint, l'écran d'hier à l'octet.
+ 
+ **Rückweg** : AUS par défaut. Éteint, l'écran d'hier à l'octet.
+diff --git a/docs/schalter/ma-anforderung-karte-bis-dokument-1121.md b/docs/schalter/ma-anforderung-karte-bis-dokument-1121.md
+index 87ca2628ec..344f4a0833 100644
+--- a/docs/schalter/ma-anforderung-karte-bis-dokument-1121.md
++++ b/docs/schalter/ma-anforderung-karte-bis-dokument-1121.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `ma:anforderung_karte_bis_dokument_1121` — die Karte « Dokument angefordert » bleibt, bis das Dokument da ist
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ 21.11.2026, M8.personal (Nacht 20→21.11, Kreis Verwaltung → Mitarbeiter). Nur Client, keine Migration. Standard AUS.
+ 
+ Befund : Profil des Mitarbeiters › MEINE NACHWEISE. Fordert die Verwaltung ein Dokument an, steht dort die rote Karte « Dokument angefordert … · von der Verwaltung ». Seit P006-F4 (11.11.) verschwindet sie, sobald der Mitarbeiter seine Glocke gelesen hat — auch mit « Alle als gelesen markieren », ohne dass ein Dokument eingetragen wurde.
+diff --git a/docs/schalter/ma-meine-meldungen.md b/docs/schalter/ma-meine-meldungen.md
+index 05bb38a0d4..c2ed17fa89 100644
+--- a/docs/schalter/ma-meine-meldungen.md
++++ b/docs/schalter/ma-meine-meldungen.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `ma:meine_meldungen` — der MA liest seine eigenen Meldungen wieder
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20057` (`MaFahrgemeinschaftPanel`).
++
+ 14.11.2026 (FZ-08, Zug 41, C6b ; Quellen a95340ab13, acc7f63d90, 3b8e8380f0, 88f77daa3e). Client:
+ `src/modules/fuhrpark/meineMeldungen.js` (`meineMeldungen`), `src/modules/fahrgemeinschaft/meineMeldungen.js`
+ (`meineFgMeldungen`), Anzeige in `src/legacy/App.jsx` (`MaFahrzeugPanel`, `MaFahrgemeinschaftPanel`).
+diff --git a/docs/schalter/ma-nachreichen-unklar-1130.md b/docs/schalter/ma-nachreichen-unklar-1130.md
+index beb45f157a..624864049a 100644
+--- a/docs/schalter/ma-nachreichen-unklar-1130.md
++++ b/docs/schalter/ma-nachreichen-unklar-1130.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `ma:nachreichen_unklar_1130` — « Datei nachreichen » auch bei einem Nachweis « unklar » / « ungültig »
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ 30.11.2026, M9 (Los L5-v2, Kreis C40 « Personal-Dokumente »). Nur Client, keine Migration. Neuer Schlüssel, Standard AUS.
+ 
+ Befund : Die Verwaltung prüft einen Nachweis (`dokumentPruefen` : geprüft / unklar / ungültig, mit Grund). Seit ba-04 liest der Mitarbeiter in « Meine Nachweise » den Befund und den Grund — aber er hatte keinen Knopf, um eine bessere Datei zu schicken. « Datei nachreichen » gab es nur für eine Zeile, die ohne Netz ohne Datei gegangen war.
+diff --git a/docs/schalter/ma-nav-grossziel.md b/docs/schalter/ma-nav-grossziel.md
+index a020853f52..40d209b20b 100644
+--- a/docs/schalter/ma-nav-grossziel.md
++++ b/docs/schalter/ma-nav-grossziel.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["ma:nav_grossziel"]` — la cible tactile des sept boutons de la navigation MA
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19917` (`MaNav`).
++
+ **AUS par défaut.** Éteint, aucun attribut n'est posé et aucune règle ne
+ s'applique : la navigation d'aujourd'hui, **à l'octet**.
+ 
+diff --git a/docs/schalter/ma-plan-pastille-n1-1121.md b/docs/schalter/ma-plan-pastille-n1-1121.md
+index d55b568071..6e0895f7b1 100644
+--- a/docs/schalter/ma-plan-pastille-n1-1121.md
++++ b/docs/schalter/ma-plan-pastille-n1-1121.md
+@@ -1,5 +1,7 @@
+ # Schalter `read_from["ma:plan_pastille_n1_1121"]` — die Plan-Pastille zählt die veröffentlichte Woche N+1 mit
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19915` (`PlanPastille`).
++
+ M8, Nacht 21.11.2026 (n°150). Bank: `src/__tests__/m8-nuit-1121/tabbadges-maid.test.jsx`. Code: `src/modules/maHeute/planPastilleN1.js` ; Leser: `src/modules/maHeute/components/TabBadges.jsx` (PlanPastille).
+ 
+ ## Was der Schalter tut
+diff --git a/docs/schalter/ma-profil-pw-hinweis-1119.md b/docs/schalter/ma-profil-pw-hinweis-1119.md
+index af1da9e33f..11ee56715f 100644
+--- a/docs/schalter/ma-profil-pw-hinweis-1119.md
++++ b/docs/schalter/ma-profil-pw-hinweis-1119.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `ma:profil_pw_hinweis_1119` (T44.9, écran vivant du profil MA)
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ Vu au rendu local de l'écran VIVANT (`ProfilMaquette.jsx`, carte « PASSWORT ÄNDERN », 390 et 1280 px, code e27d61b295) : l'aide sous le bouton dit « Mindestens 6 Zeichen », alors que le même écran refuse tout mot de passe de moins de 10 caractères (`savePassword` : « Passwort: mindestens 10 Zeichen »), comme `AuthGate.jsx` et `rechte/neuesPasswort.js` (`MINDESTLAENGE = 10`). Le texte venait de l'écran mort (`App.jsx`, `MaProfil`), jamais monté depuis `MQ_PROFIL=true`.
+ 
+ - Où : `app_config.read_from["ma:profil_pw_hinweis_1119"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.
+diff --git a/docs/schalter/ma-psa-unterschrift-streng.md b/docs/schalter/ma-psa-unterschrift-streng.md
+index 7f64323d8a..9891ba91d7 100644
+--- a/docs/schalter/ma-psa-unterschrift-streng.md
++++ b/docs/schalter/ma-psa-unterschrift-streng.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["ma.psa_unterschrift_streng"]` — FAUTE-A2-partiels-34 (M2.a2-durch, 13.11.2026)
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`MeineUnterschriften`).
++
+ Code : `src/modules/ma/meineUnterschriften.js` (`meineUnterschriften`, option `psaStreng` ; `PSA_STRENG_SCHALTER` en fin de fichier) ; `MeineUnterschriften.jsx` (lit l'interrupteur).
+ Banc : `src/__tests__/m2-a2-durch-1113/mineure-34-psa-streng.test.js`.
+ Aucune migration. Côté client seulement.
+diff --git a/docs/schalter/ma-refus-glocke-msgs-1121.md b/docs/schalter/ma-refus-glocke-msgs-1121.md
+index eccd4aba86..72416cb259 100644
+--- a/docs/schalter/ma-refus-glocke-msgs-1121.md
++++ b/docs/schalter/ma-refus-glocke-msgs-1121.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `ma:refus_glocke_msgs_1121` — die Absage aus der Glocke schreibt dieselbe Zeile « ✕ ABGELEHNT » in den Faden wie die Plankarte
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19887` (`refusGlockeMsgsAn`).
++
+ 21.11.2026, M8.material (Nacht 20→21.11, n°234, von lnw übernommen — M6 ojns ; Befund ukqc, Projektierung). Nur Client, keine Migration, kein Recht geändert. Standard AUS.
+ 
+ Befund : Die Plankarte (MaPlan.jsx, `antworte`) hängt bei einer Absage die Zeile « ✕ ABGELEHNT · <Baustelle> · <Tag> <Datum>: <Grund> » an den Dispo-Faden des Mitarbeiters. Die Absage aus der Glocke (App.jsx, Komponente MA, `onEntscheidung`) schrieb die Bestätigung, aber KEINE Zeile — auch online nicht.
+diff --git a/docs/schalter/ma.heute_karte.md b/docs/schalter/ma.heute_karte.md
+index 7ccafbfd6d..fe18a81ec1 100644
+--- a/docs/schalter/ma.heute_karte.md
++++ b/docs/schalter/ma.heute_karte.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["ma:heute_karte"]` — carte « Heute » du démarrage allégé (M3.ma-a, 14.11.2026)
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19591` (`heuteKarteSchalterLesen`).
++
+ Item : P3 P59 (train 41), couloir C-MA-a. Source `feat/qcm-m2 @f7c48f8e4c` (QCM MSK.A), réécrit sur le gel 39.
+ Clé **client** : lue par `src/legacy/App.jsx` (`readFromKarte`), posée par personne au serveur — **aucune migration**.
+ Code : `src/modules/einsatzsteuerung/maHeuteKarte.js` (écriture, porte `heuteKarteSchreiben`), `src/ma/maSchale.js` (lecture).
+diff --git a/docs/schalter/ma.startpunkt_meldung.md b/docs/schalter/ma.startpunkt_meldung.md
+index 83f64aed2c..d2cf6eecf2 100644
+--- a/docs/schalter/ma.startpunkt_meldung.md
++++ b/docs/schalter/ma.startpunkt_meldung.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["ma:startpunkt_meldung"]` — le point de départ changé se dit (M3.ma-a, 14.11.2026)
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ Item : P3 P60 (= P1 P45), train 41, couloir C-MA-a. Source `feat/qcm-m1 @42657836eb` (QCM B9), réécrit sur le gel 39.
+ Clé **client** : lue par `src/legacy/App.jsx` (`readFromKarte`) — **aucune migration**.
+ Code : `src/modules/notifications/startpunktMeldung.js`. Banc : `src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js`.
+diff --git a/docs/schalter/mae-fiche-mehrdeutig-streng.md b/docs/schalter/mae-fiche-mehrdeutig-streng.md
+index e1fa09b233..32bb87ba25 100644
+--- a/docs/schalter/mae-fiche-mehrdeutig-streng.md
++++ b/docs/schalter/mae-fiche-mehrdeutig-streng.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["mae:fiche_mehrdeutig_streng"]` — P3 P90 · mi-6 (M3.plan-b, 14.11.2026, train 42)
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19580` (`meineFiche`).
++
+ Code : `src/modules/einsatzsteuerung/meineSchicht.js` (`ficheMehrdeutig`, repli de `meineFiche` ; `FICHE_MEHRDEUTIG_STRENG` en tête de fichier).
+ Banc : `src/__tests__/t42-d5-restes/p90-mi6-zwei-akten-ein-name.test.js` (id qui tranche, ambiguïté mesurée, AUS, AN).
+ Aucune migration. Côté client seulement.
+diff --git a/docs/schalter/notifications-ma-ziel-unterkunft-anker-1121.md b/docs/schalter/notifications-ma-ziel-unterkunft-anker-1121.md
+index 3ed81a5532..17d938ee1a 100644
+--- a/docs/schalter/notifications-ma-ziel-unterkunft-anker-1121.md
++++ b/docs/schalter/notifications-ma-ziel-unterkunft-anker-1121.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["notifications:ma_ziel_unterkunft_anker_1121"]` — n°159 (nuit 21.11.2026, M8.projektierung)
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19892` (`maZielAnker`).
++
+ Code : `src/modules/notifications/maZiel.js` (`maZielAnker`, `maAnkerSpringen`), appelé au clic d'une cloche du Mitarbeiter (`src/legacy/App.jsx`, `onOpen` de la cloche MA).
+ Banc : `src/__tests__/m8-nuit-1121/unterkunft-glocke-anker.test.js`.
+ 
+diff --git a/docs/schalter/perf-profil-merken-5min.md b/docs/schalter/perf-profil-merken-5min.md
+index dfd3197260..3066070326 100644
+--- a/docs/schalter/perf-profil-merken-5min.md
++++ b/docs/schalter/perf-profil-merken-5min.md
+@@ -1,5 +1,7 @@
+ # `perf:profil_merken_5min` — le Profil du salarié garde ses deux listes 5 min
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ * **Clé CLIENT.** Fiche seule : elle ne va PAS dans `docs/schalter/ETAT-CIBLE.json`
+   (décision M4, 14.11 11:46Z — seules les clés serveur y entrent).
+ * **AUS par défaut**, et AUS veut dire : le comportement d'aujourd'hui, au bit près.
+diff --git a/docs/schalter/tagesbericht-datenschutz_angaben.md b/docs/schalter/tagesbericht-datenschutz_angaben.md
+index eb07e7413a..5043e0543f 100644
+--- a/docs/schalter/tagesbericht-datenschutz_angaben.md
++++ b/docs/schalter/tagesbericht-datenschutz_angaben.md
+@@ -1,5 +1,7 @@
+ # tagesbericht:datenschutz_angaben
+ 
++**Profil** : Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
++
+ **Schlüssel:** `app_config.read_from["tagesbericht:datenschutz_angaben"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`).
+ **Leser (nur Client, A+2b r5 — Urteil TB.2, Konzept v7):** `src/modules/tagesbericht/schalter.js` (`tagesberichtDatenschutzAngabenAn()` = `tagesberichtAn()` und `schalterAn("tagesbericht:datenschutz_angaben")`, unter try/catch → sonst falsch). Gelesen von `HinweisAngaben.jsx` (Reiter **Stamm** von „Tagesberichte Team“, nur die Leitung).
+ **Server:** keiner. Keine Migration liest ihn, keine RPC, kein Recht, keine Ansicht, kein Menüeintrag. Die RPC der Angaben (`tagesbericht_hinweis_angaben_lesen` / `_schreiben`, Migration `20261125330000`) verlangen weiterhin nur `tagesbericht:modul` (Schreiben: die Leitung).
+diff --git a/docs/schalter/team-machat-glocke-gelesen-1121.md b/docs/schalter/team-machat-glocke-gelesen-1121.md
+index ffa48e3354..41506b4421 100644
+--- a/docs/schalter/team-machat-glocke-gelesen-1121.md
++++ b/docs/schalter/team-machat-glocke-gelesen-1121.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `team:machat_glocke_gelesen_1121` — das alte MaChat (ma.team = alt) liest « Neue Mitteilung » mit, wenn der Dispo-Faden gelesen ist
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaChat`).
++
+ 21.11.2026, M8.material (Nacht 20→21.11, n°147, von lnw übernommen — M6 ojns ; Befund gi8f). Nur Client, keine Migration, kein Recht geändert. Standard AUS.
+ 
+ Befund : Der neue Team-Faden (DispoFaden.jsx) setzt unter `team:dispofaden_glocke_gelesen_1121` (Produktion : an) die Glocke `mitteilung:<msgId>:ma:<maId>` jeder gelesenen Dispo-Nachricht auf gelesen (n°36). Das alte MaChat (Rückfall `ma.team = alt`, App.jsx `function MaChat`) setzte nur die Lesequittung (`rm:true`) ; die Glocke blieb in « Für dich » ungelesen und gezählt.
+diff --git a/docs/schalter/ui-ma-ln-suivi-v2.md b/docs/schalter/ui-ma-ln-suivi-v2.md
+index 1a2131b6b2..fbfdfc706e 100644
+--- a/docs/schalter/ui-ma-ln-suivi-v2.md
++++ b/docs/schalter/ui-ma-ln-suivi-v2.md
+@@ -1,5 +1,7 @@
+ # ui:ma_ln_suivi_v2
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
++
+ - **Clé** : `app_config.read_from["ui:ma_ln_suivi_v2"]` — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : AUS.
+ - **Lecteur** : `src/modules/ln/sakraLnSuivi.js` (`lnSuiviV2An`) ; écran `src/modules/ln/components/SakraLnSuivi.jsx`,
+   monté par `SakraLnBereich.jsx` (app Mitarbeiter, Team › Anträge › Leistungsnachweise).
+diff --git a/docs/schalter/ui-material-woche-verbrauch-1119.md b/docs/schalter/ui-material-woche-verbrauch-1119.md
+index c1c7155493..7422ebbe22 100644
+--- a/docs/schalter/ui-material-woche-verbrauch-1119.md
++++ b/docs/schalter/ui-material-woche-verbrauch-1119.md
+@@ -1,5 +1,7 @@
+ # `ui:material_woche_verbrauch_1119` — Material : bandeau de la semaine, une ligne par article et Baustelle, consommation lue dans `mat.verbrauch`
+ 
++**Profil** : jedes Profil mit der Ansicht „material“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Materialwirtschaft, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:5735` (`view==="material"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ **État livré : AUS.** Interrupteur CLIENT d'écran (lu par `kastenKarte()` dans `MaterialView`, `src/legacy/App.jsx`), aucune
+ migration, aucune écriture, hors paie. Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée
+ `"ui:material_woche_verbrauch_1119"`. Seule la valeur `"an"` allume ; absente ou autre = AUS (le comportement de
+diff --git a/docs/schalter/unterweisung-nur-eigene.md b/docs/schalter/unterweisung-nur-eigene.md
+index 51a745fe72..d6b5046cdf 100644
+--- a/docs/schalter/unterweisung-nur-eigene.md
++++ b/docs/schalter/unterweisung-nur-eigene.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `unterweisung:nur_eigene` — « Meine Unterweisungen » ne montre que les lignes du dossier (A3-lib-03)
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ 13.11.2026 · audit métier 3e tour, faute A3-lib-03 (docs/AUDIT3-1113/M1.a3-lib.md). Client seul : `src/lib/unterweisungSchalter.js` (la clé), `src/lib/eigene-unterweisungen.js`
+ (`UW_NUR_EIGENE_SCHALTER`, `nurEigeneAn`), `src/lib/unterweisung-zeilen.js` (`tabellenZeilenErgaenzen`, option `nurEigene`). Aucune migration.
+ 
+diff --git a/docs/schalter/verwaltung-nachweis-eingang-glocke-1130.md b/docs/schalter/verwaltung-nachweis-eingang-glocke-1130.md
+index d7ba184077..cfb9803e77 100644
+--- a/docs/schalter/verwaltung-nachweis-eingang-glocke-1130.md
++++ b/docs/schalter/verwaltung-nachweis-eingang-glocke-1130.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `verwaltung:nachweis_eingang_glocke_1130` — der eingereichte Nachweis läutet bei der Verwaltung
+ 
++**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ 30.11.2026, M9 (Los L5, Kreis C40 « Personal-Dokumente », Schritt 2). Nur Client, keine Migration. Neuer Schlüssel, Standard AUS.
+ 
+ Befund : Der Mitarbeiter hinterlegt im Profil einen Nachweis (« Meine Nachweise », `addQuali` in `src/modules/ma-profil/ProfilMaquette.jsx`). Die Zeile landet in `state:qualis` ; die Verwaltung übernimmt sie in der Personalakte (« Eingereichte Nachweise », `src/modules/verwaltung/BefaehigungFelder.jsx`, `nachweisUebernehmen`). Dazwischen läutete NICHTS : keine Glocke im Client, keine Tür auf dem Server (`dokument_ma_setzen`, 20261105060000, schreibt keine Benachrichtigung). Die Verwaltung sah den Nachweis nur, wenn sie zufällig die richtige Akte öffnete.
+diff --git a/docs/schalter/zwilling-digzw-premium-1213.md b/docs/schalter/zwilling-digzw-premium-1213.md
+index 4204e4017b..21a088edf2 100644
+--- a/docs/schalter/zwilling-digzw-premium-1213.md
++++ b/docs/schalter/zwilling-digzw-premium-1213.md
+@@ -1,5 +1,7 @@
+ # zwilling:digzw_premium_1213
+ 
++**Profil** : Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
++
+ **Clé** : `read_from["zwilling:digzw_premium_1213"] = "an"` (AUS par défaut). Z1, HOTFIX 4 (13.12.2026), demande de la
+ propriétaire : « tous les écrans de ces 3 modules doivent être rendus 1000 fois premium » — ici le module
+ « Digitaler Zwilling » (vue `tagesberichte_team`). Lue par `digzwPremiumAn()` (`src/modules/zwillingRegler/premium/schalter.js`,
