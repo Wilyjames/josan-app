@@ -2384,7 +2384,7 @@
    "domaene": "fuhrpark",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (netz)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -4478,7 +4478,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (rk.ziel)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -4534,7 +4534,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat.regel.2)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -6729,7 +6729,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -7367,7 +7367,7 @@
    "domaene": "berichte",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.geist.kw50)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -7873,7 +7873,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -8668,7 +8668,7 @@
    "domaene": "wochenplan",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ring.stell)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -9789,7 +9789,7 @@
    "domaene": "projekte",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.geist.kw49)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -9957,7 +9957,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -10298,7 +10298,7 @@
    "domaene": "finanzen",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ring.soll)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -11609,7 +11609,7 @@
    "domaene": "unterkunft",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ring.stell)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -12684,7 +12684,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kachel.ausnahmen)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -13190,7 +13190,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (sim.ereignisse)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -15246,7 +15246,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (org.vorschlag)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -16249,7 +16249,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -17016,7 +17016,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -17134,7 +17134,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -17429,7 +17429,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (org.vorschlag)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -18314,7 +18314,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -18609,7 +18609,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -18904,7 +18904,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -19199,7 +19199,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -19317,7 +19317,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -20311,8 +20311,8 @@
    "oeffnet": "rien",
    "kein": null,
    "je": {},
-   "klick": "anderes (bau.18ce024b)",
-   "innenBeimKlick": true
+   "klick": "trifft",
+   "innenBeimKlick": false
   },
   {
    "id": "bau.1d5487db",
@@ -20968,7 +20968,7 @@
    "domaene": "baustelle",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (bau.3e651a5d)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -21878,7 +21878,7 @@
    "domaene": "wochenplan",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.kanal)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -22475,7 +22475,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -22879,7 +22879,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -24293,7 +24293,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -25847,7 +25847,7 @@
    "domaene": "finanzen",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (netz)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -25903,7 +25903,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (netz)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -26145,7 +26145,7 @@
    "domaene": "material",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (netz)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -26401,7 +26401,7 @@
    "domaene": "finanzen",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (netz)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -26825,7 +26825,7 @@
    "domaene": "wochenplan",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (g3)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -27762,7 +27762,7 @@
    "domaene": "berichte",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (g5)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -29626,7 +29626,7 @@
    "domaene": "material",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kette.sollfaden)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -32814,7 +32814,7 @@
    "domaene": "profil",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (luecke)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -33790,7 +33790,7 @@
    "domaene": "profil",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (schicht)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -35110,7 +35110,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -35166,7 +35166,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ber.6)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -35726,7 +35726,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat.regel.1)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -35899,7 +35899,7 @@
    "domaene": "wochenplan",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (org.haende)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -38958,7 +38958,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat.regel.1)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -39555,7 +39555,7 @@
    "domaene": "mitarbeiter",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (prof.mitarbeiter)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -40788,7 +40788,7 @@
    "domaene": "berichte",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.fenster)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -41381,7 +41381,7 @@
    "domaene": "fahrgemeinschaft",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.fenster)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -41500,7 +41500,7 @@
    "domaene": "kraftstoff",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.fenster)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -42351,7 +42351,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.fenster)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -42419,7 +42419,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.fenster)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -44251,7 +44251,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.ph.ph054)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -44533,7 +44533,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (netz)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -46663,7 +46663,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -46848,7 +46848,7 @@
    "domaene": "qm",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -47520,7 +47520,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.achse)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -51395,7 +51395,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -51625,7 +51625,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (sig.licht)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -52439,7 +52439,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ev.baustellenende)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -52813,7 +52813,7 @@
    "domaene": "qm",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (prof.mitarbeiter)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -52871,7 +52871,7 @@
    "domaene": "antraege",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (prof.mitarbeiter)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -53072,7 +53072,7 @@
    "domaene": "fahrgemeinschaft",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (prof.mitarbeiter)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -53203,7 +53203,7 @@
    "domaene": "mitarbeiter",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (prof.mitarbeiter)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -53264,7 +53264,7 @@
    "domaene": "kraftstoff",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (prof.mitarbeiter)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -54908,8 +54908,8 @@
    "domaene": "profil",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (Zeile)",
-   "innenBeimKlick": false
+   "klick": "trifft",
+   "innenBeimKlick": true
   },
   {
    "id": "ver.unterkunft.fahrgemeinschaft",
@@ -59401,8 +59401,8 @@
    "oeffnet": "kein",
    "kein": "kein Inneres (Lohn)",
    "je": {},
-   "klick": "anderes (sig.pflicht_vor_einsatz)",
-   "innenBeimKlick": true
+   "klick": "trifft",
+   "innenBeimKlick": false
   },
   {
    "id": "weiche.projekt_altlasten_steuer",
@@ -60185,7 +60185,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -60299,7 +60299,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (rk.stoerung)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -62127,7 +62127,7 @@
    "domaene": "finanzen",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ber.5)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -62593,7 +62593,7 @@
    "domaene": "finanzen",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (g7)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -63199,7 +63199,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -64213,7 +64213,7 @@
    "domaene": "wochenplan",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.ph.ph054)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -64444,7 +64444,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ring.ist)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -65864,7 +65864,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (soll.rang.6)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -66381,7 +66381,7 @@
    "domaene": "finanzen",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (g7)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -66910,7 +66910,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (kat)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -67190,7 +67190,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.zeit)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -67249,7 +67249,7 @@
    "domaene": "signale",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.ph.ph021)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -67977,7 +67977,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.ph.ph062)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -68257,7 +68257,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (org.gedaechtnis)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -68313,7 +68313,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (org.gedaechtnis)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -69659,7 +69659,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zeit.ph.ph062)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -69883,7 +69883,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.zeit)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -70163,7 +70163,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.zeit)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -70275,7 +70275,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (ort.zeit)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -71815,7 +71815,7 @@
    "domaene": "profil",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (g3)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -73939,7 +73939,7 @@
    "domaene": "profil",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (prof.mitarbeiter)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -74401,7 +74401,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {
@@ -74457,7 +74457,7 @@
    "domaene": "zwilling",
    "folgtKw": true,
    "daten": "echt",
-   "klick": "anderes (zw.tuerme)",
+   "klick": "trifft",
    "innenBeimKlick": true
   },
   {

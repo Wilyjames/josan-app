@@ -131,7 +131,10 @@ async function profilMessen(browser, basis, profil) {
     // le pas du quadrillage (écart en x de deux maisons voisines), pour poser les points d'essai sur la face visible
     const Z = K.haeuser(), M = new Map(Z.map((c) => [`${c.i}:${c.j}`, c]));
     let pas = 0; for (const c of Z) { const n = M.get(`${c.i}:${c.j + 1}`); if (n) { pas = Math.abs(n.x - c.x); break; } }
-    const punkte = (z) => { const a = pas || 20, P = []; for (const fy of [0.5, 0.15, 0.85, 1.05, 0]) for (const fx of [0, -0.45, 0.45]) P.push([z.x + fx * a, z.y - z.h * fy - (fy > 1 ? a * 0.2 : 0)]); return P; };
+    const punkte = (z) => { const a = pas || 20, P = []; for (const fy of [0.5, 0.15, 0.85, 1.05, 0]) for (const fx of [0, -0.45, 0.45]) P.push([z.x + fx * a, z.y - z.h * fy - (fy > 1 ? a * 0.2 : 0)]);
+      // puis une grille serrée sur tout l'hexagone (une maison de derrière ne montre parfois qu'un coin de toit)
+      for (let gy = 0; gy <= 16; gy += 1) for (let gx = -8; gx <= 8; gx += 1) { const x = z.x + (gx / 8) * a * 0.8, y = z.y + a * 0.35 - (gy / 16) * (z.h + a * 0.7); P.push([x, y]); }
+      return P; };
     const esc = (el) => el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
     const zu = async () => {
       for (let n = 0; n < 3 && wurzel.hasAttribute("data-innen"); n += 1) { const e = wurzel.querySelector(".pl-innen *"); if (e) esc(e); await bild(); }
@@ -154,7 +157,10 @@ async function profilMessen(browser, basis, profil) {
         const w = K.ORT[id] || K.pos(id) || (z ? { x: z.x, y: z.y - z.h / 2 } : null);   // bau.* : une place posée sur sa maison
         if (w) { K.fliegen({ x: w.x, y: w.y, k: 1.6 }, 0); await bild(); }
         const b = platz.querySelector(".treffer") || platz, q = b.getBoundingClientRect();
-        r = geste(q.left + q.width / 2, q.top + q.height / 2);
+        // le centre d'abord, puis une grille sur le rectangle de clic (une place peut être en partie sous une autre)
+        let p = [q.left + q.width / 2, q.top + q.height / 2];
+        if (schwebt(p[0], p[1]) !== id) for (let gy = 1; gy < 12; gy += 1) { let f = false; for (let gx = 1; gx < 12; gx += 1) { const c = [q.left + (q.width * gx) / 12, q.top + (q.height * gy) / 12]; if (schwebt(c[0], c[1]) === id) { p = c; f = true; break; } } if (f) break; }
+        r = geste(p[0], p[1]);
       } else if (z) {
         K.fliegen({ x: z.x, y: z.y - z.h / 2, k: 2.4 }, 0); await bild();
         let p = null;
