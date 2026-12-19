@@ -4055,6 +4055,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fix:403_rest_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-403-rest-1218.md",
+   "migration": "20261218560000_fix_403_rest.sql",
+   "bemerkung": "18.12 (ROUGES, lot 403) : garde lue par les neuf greffes de 20261218560000 (lecture refusée → forme vide au lieu de 42501) et côté client par src/lib/fix403.js (stammdaten_fichen_lesen, wiederherstellung_pruefen, réglages Verbrauch Fuhrpark : pas d'appel sans le droit, même erreur). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "concept:v2_zwilling_echt_1218",
    "prod": null,
    "staging": null,

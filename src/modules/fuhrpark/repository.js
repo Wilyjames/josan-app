@@ -1720,7 +1720,7 @@ async function tAktuellerMa(fahrzeugId, maId) {
 const tabellenHand = () => dualSchreiben() && !d5EinSchreiber("fuhrpark");
 
 async function tEinstellungen(e) {
-  const supabase = await sb();
+  fix403Tor.fuhrparkEinstellungen(e); const supabase = await sb();   // ROUGES 403 (18.12) : clé fix:403_rest_1218, garde client (src/lib/fix403.js)
   for (const [key, wert] of [
     ["kraftstoff_verbrauch_auto_l100", e.verbrauchAuto],
     ["kraftstoff_verbrauch_bus_l100", e.verbrauchBus],
@@ -2210,3 +2210,4 @@ function fzGegenteilWeg(fahrzeug, neuMaId, altMaId, bis) {
   catch (e) { console.warn("[fuhrpark] Gegenteil-Glocke", e); }
 }
 import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
+import { fix403Tor } from "../../lib/fix403.js";   // ROUGES 403 (18.12) — import en bas (aucune ligne citée ne bouge)
