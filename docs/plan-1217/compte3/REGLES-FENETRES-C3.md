@@ -218,8 +218,9 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
   Sinon : NON PROUVÉ, déclaré.
 - Pré-grep en plus avant chaque banc : git grep -nE 'esbuild|rolldown|rollup|vite build|npm run build|buendeln' -- <fichier de banc EXACT> <pathspec>. Une ligne qui sort : vérifie (i) ou (ii) avant de lancer.
 - ÉLARGI à 22:18Z (C3, trous trouvés par K-NATIF-GARDE : « import { build } from "vite" » puis build(...) ; le CLI node_modules/vite/bin/vite.js lancé avec « build ») : le pré-grep NATIF devient
-  git grep -nE 'esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite.|require\(.vite.\)|vite/bin|vite\.js' -- <fichier de banc EXACT> <pathspec>
-  (le point remplace le guillemet, simple ou double). Une ligne qui sort : vérifie (i) ou (ii) avant de lancer.
+  git grep -nE 'esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite/bin|vite\.js' -- <fichier de banc EXACT> <pathspec>
+  (le point remplace le guillemet ouvrant ; « [^a-z] » exige un non-lettre juste après « vite », donc « vitest » NE sort PAS). Une ligne qui sort : vérifie (i) ou (ii) avant de lancer.
+  CORRIGÉ à 22:23Z : le motif publié à 22:18Z (« from .vite. » et « require\(.vite.\) ») prenait aussi « from "vitest" », donc TOUT banc vitest sortait (faux positif, relevé par K-REVUE-5). Testé : vitest → 0 ; import ou require de vite, sous-chemin vite/…, CLI vite/bin/vite.js → 1 ; vite.config.js → 0.
 - Le pré-grep ne voit que le fichier du banc. Les aides qu'il importe ou lance (fichier voisin, chemin écrit en texte) passent AUSSI au pré-grep, par leur chemin EXACT, après le test du nom (aucune aide de paie). Un chemin calculé qu'on ne peut pas suivre : le banc ne tourne que sous la garde native (i), sinon NON PROUVÉ.
 - Quand la garde native sera fusionnée : un banc qui atteint la paie par le NOM est refusé par elle → NON PROUVÉ (paie). Le mode « bouchon » (NATIF_MODUS=bouchon, lot c3/natif-bouchon-1219) ne s'emploie qu'après son RELU-OK et la décision de COORD2.
 - Le build factice de la règle 14:49Z n'est pas touché par cette règle (question posée à COORD2).
