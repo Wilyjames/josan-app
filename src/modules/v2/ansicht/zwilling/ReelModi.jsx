@@ -3,12 +3,12 @@
 //  Abhängigkeiten » du Digitaler Zwilling sur le plan RÉEL déjà chargé (concept 10.3, l. 779 et 781). Montés par
 //  V2Zwilling.jsx (ModiInhalt) SEULEMENT sous concept:v2_zwilling_reel_1219 ; AUS : l'exercice fictif d'hier, à l'octet.
 //  Lecture : appStand() (abonné), calcul : anschluss/echt.js lauf (via reel.js), droits : anschluss/sicht.js.
-//  Les échéances : la SEULE lecture serveur, zwilling_buero_offen_lesen (même porte que Büro, supabase chargé à la
-//  demande). Aucune écriture, aucun envoi. La seule mémoire : l'empreinte « seit deinem letzten Besuch » du navigateur.
+//  Les échéances : la SEULE lecture serveur, zwilling_buero_offen_lesen (même porte que Büro, client lu par
+//  kern/appTor.js). Aucune écriture, aucun envoi. La seule mémoire : l'empreinte « seit deinem letzten Besuch » du navigateur.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { VerdiktChip } from "../Teile.jsx";
+import { VerdiktChip } from "../Teile.jsx"; import { appSupabase } from "../../kern/appTor.js";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
 import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { bueroPorten, bueroFehlerText } from "./echt.js";
@@ -23,7 +23,7 @@ const jetztMinute = () => Math.floor(Date.now() / 60000);
 
 async function rpcLesen(name, args) {
   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
-  const { supabase } = await import("../../../../supabase.js");
+  const supabase = appSupabase(); if (!supabase) throw new Error("nicht geladen");   // C2-INT (A61) : le client par la porte kern/appTor.js, plus d'import de supabase.js (keine-paie) ; porte vide → « Nicht gelesen. »
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw error;
   return data;
