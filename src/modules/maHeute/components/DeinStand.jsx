@@ -35,6 +35,7 @@ import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { maUnterkunftAm } from "../../unterkunft/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
+import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, meinZwillingOeffnen } from "../../zwillingMa/schalter.js";   // DOK 14.12 (ma:mein_zwilling_sichtbar_1214)
 
 export const MA_EINFACH_SCHALTER = "ma:zwilling_einfach_1213";
@@ -112,7 +113,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   let schicht, e = null;
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
-    e = (nextShifts(daten, name, zeit) || []).find((x) => x && x.start instanceof Date && isoDay(x.start) >= heute) || null;
+    e = (eigeneEinsaetze(nextShifts(daten, name, zeit) || [], meId) || []).find((x) => x && x.start instanceof Date && isoDay(x.start) >= heute) || null;
     // La carte du Plan (schichtModell) : qui conduit (« du », ou le collègue) et le matériel de la Schicht ce jour-là.
     const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
     let sm = null;
@@ -123,16 +124,17 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
       material: sm ? (sm.material || []).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : undefined } : null;
   }
   const datum = schicht ? schicht.datum : heute;
-  const fgS = schicht && Array.isArray(fgListe) ? fgDerSchicht(fgListe, { maId: meId, name, datum, baustelle: e && e.baustelle }) : null;
+  const fgS = schicht && Array.isArray(fgListe) ? fgDerSchicht(eigeneFahrgemeinschaften(fgListe, meId, name), { maId: meId, name, datum, baustelle: e && e.baustelle }) : null;
   const fahrt = !schicht ? null : fgListe === undefined ? undefined
     : fgS ? { binFahrer: !!fgS.binFahrer, abgesagt: !!fgS.abgesagt, fahrer: (fgS.fg && fgS.fg.fahrer && fgS.fg.fahrer.name) || "" } : null;
   const fpGelesen = !!(fp && fp.geladen && !fp.lesefehler);
-  const fz = fpGelesen ? (meinFahrzeug(fp, meId ? { id: meId, name } : name) || {}).fahrzeug || null : undefined;
+  const fz = fpGelesen ? (eigenesFahrzeug(meinFahrzeug(fp, meId ? { id: meId, name } : name), meId) || {}).fahrzeug || null : undefined;   // I157c : AN, un véhicule repris par un protocole sans id (ou à l'id d'un autre) n'est pas le mien
   const fahrzeug = fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null;
   const fsRoh = fpGelesen && fp.fuehrerscheine ? fp.fuehrerscheine[meId] : null;
   const fuehrerschein = fpGelesen ? fuehrerscheinStatus(fsRoh, schicht ? new Date(`${datum}T12:00:00`) : zeit) : undefined;
   const ukGelesen = ukQ.isSuccess && Array.isArray(ukQ.data);
-  const uh = ukGelesen ? (maUnterkunftAm(ukQ.data, meId || name, datum) || maUnterkunftAm(ukQ.data, name, datum)) : undefined;
+  const ukDaten = ukGelesen ? eigeneUnterkuenfte(ukQ.data, meId) : null;
+  const uh = ukGelesen ? (maUnterkunftAm(ukDaten, meId || name, datum) || maUnterkunftAm(ukDaten, name, datum)) : undefined;
   const unterkunft = uh === undefined ? undefined : uh ? { name: (uh.unterkunft && uh.unterkunft.name) || "", bis: uh.belegung && uh.belegung.bis } : null;
   // Le matériel : la Mappe du jour s'il s'agit de la Schicht d'aujourd'hui (attendu à recevoir), sinon la carte du Plan.
   const ms = e && q && q.mappe ? mappeSchichtVon(q.mappe, e) : null;

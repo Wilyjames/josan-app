@@ -18,6 +18,7 @@ import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
 import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
+import { fremderEinsatz } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { wochenStatus, selbstAntwortErlaubt } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
 // distances, le lit du soir et le seuil ; chacun par la porte de son module.
@@ -317,7 +318,7 @@ export function zielAdresseVon(week, e, sd) {
 //  qui perdrait ses Schichten au Stepper) est devenu la loi commune.
 // ============================================================
 
-export function useMeineSchichten(name, sd) {
+export function useMeineSchichten(name, sd, meId = null) {   // I156 : `meId` (ma:sicht_nur_ich_1219) — AUS : ignoré
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
     enabled: !!name,
@@ -373,6 +374,7 @@ export function useMeineSchichten(name, sd) {
           // La règle vit désormais sous un nom, dans `logic.js` — un seul point
           // de passage, lisible par un banc sans monter React.
           if (!gleicherName(e.name, name) || !schichtWaehlbar(e)) continue;
+          if (fremderEinsatz(e, meId)) continue;   // I156 : AN, la Schicht d'un homonyme (même nom, autre fiche) n'est pas proposée
           const datum = dayDate(week.monday, e.tag);
           if (!datum || datum < ab) continue;
           const bst = (bstMap.get(e.id) || { st: "offen" }).st;

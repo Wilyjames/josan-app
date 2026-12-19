@@ -35,6 +35,7 @@ import { dayDate, berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName, euro } from "../../lib/format.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
+import { ficheDesEinsatzes } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : la règle d'avant, id ou nom)
 import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar, betragVorschlag } from "./logic.js";
 
 /** D ou vient la consommation d une estimation. `keine` : rien ne la dit. */
@@ -158,7 +159,7 @@ export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}
   const out = [];
   for (const e of weekEinsaetze(week)) {
     if (!e || !e.auto || !schichtWaehlbar(e)) continue;
-    const m = (mitarbeiter || []).find((x) => x && ((e.maId && x.id === e.maId) || gleicherName(x.name, e.name))) || null;
+    const m = ficheDesEinsatzes(mitarbeiter, e);
     const datum = dayDate(week.monday, e.tag);
     const datumIso = datum ? berlinTag(datum) : "";
     const b = (week.blocks || [])[e.block] || {};
