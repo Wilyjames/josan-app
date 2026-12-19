@@ -9,7 +9,8 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { css } from "../../styles.js";
 import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
-import { c2Schluessel } from "../c2-sans-kopie-1219/schluessel.js";   // lu côté node (il lit src/), passé à la page en JSON
+import { c2Schluessel } from "../c2-sans-kopie-1219/schluessel.js";
+const FIXES = { "fix:v2_inverse_sicht_1219": "an" };   // = _serie.jsx FIXES (sans React côté node)   // lu côté node (il lit src/), passé à la page en JSON
 
 const BUEHNE = (faelle, schluessel) => `
 import { createElement as h } from "react";
@@ -26,18 +27,20 @@ import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
 import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 import { V2Krise } from "src/modules/v2/ansicht/V2Krise.jsx";
+import { V2Tafel } from "src/modules/v2/ansicht/tafel/V2Tafel.jsx";
 import { FAELLE } from "${faelle}";
 appTorSetzen({ faul: _faul.default, hatRecht: _rechte.hatRecht, meineProfile: _profile.meineProfile });   // A61 : la porte, comme l'app
 window.__faulTyp = () => typeof appTorTeil("faul");
 const SCHIRME = { lageVoll: (heute) => h(V2LageVoll, { daten: null, faelle: [], heute, onGehZu: () => {} }),
-  wochenplan: () => h(V2WochenplanBand), dossier: () => h(V2Dossier), vergleich: () => h(V2Vergleich), krise: () => h(V2Krise) };
-const ALLE = { ...Object.fromEntries(${JSON.stringify(schluessel)}.map((k) => [k, "an"])), "concept:v2_echte_daten_1217": "an", "fix:v2_sans_kopie_1219": "an" };
+  wochenplan: () => h(V2WochenplanBand), dossier: () => h(V2Dossier), vergleich: () => h(V2Vergleich), krise: () => h(V2Krise), tafel: () => h(V2Tafel) };
+const ALLE = { ...Object.fromEntries(${JSON.stringify(schluessel)}.map((k) => [k, "an"])), "concept:v2_echte_daten_1217": "an", "fix:v2_sans_kopie_1219": "an", ...${JSON.stringify(FIXES)} };
 window.__zeigen = (id, art, i, profil, an) => {
   const f = FAELLE.find((x) => x.id === id); const s = f[art][i];
   const k = an ? ALLE : Object.fromEntries(Object.entries(ALLE).filter(([x]) => x !== "concept:v2_echte_daten_1217"));
   _readFromFuerBank(k); schalterLeserSetzen(() => k); alsProfil(profil); _appStandLeeren();
   const stand = typeof s.stand === "function" ? s.stand() : s.stand;
-  if (stand) appStandMelden(stand, { an: () => true });
+  const jetzt = s.alter == null ? {} : { jetzt: () => Date.now() / 60000 - s.alter };
+  if (stand) appStandMelden(stand, { an: () => true, ...jetzt });
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
   window.__root.render(h(QueryClientProvider, { client: new QueryClient({ defaultOptions: { queries: { retry: false } } }) },
@@ -82,8 +85,8 @@ export function chromiumSerie(titel, faellePfad, FAELLE) {
   describe(`${titel} · Chromium A61`, () => {
     it("A61 : faul est une fonction ; chaque écran monté non vide ; aucun réseau, aucune erreur de page", async () => {
       expect(c.browser, c.grund).toBeTruthy();
-      for (const f of FAELLE) {
-        const b = await zeigen(f, "echt", 0);
+      for (const f of FAELLE) for (let i = 0; i < f.echt.length; i += 1) {
+        const b = await zeigen(f, "echt", i);
         expect(b.faul, f.id).toBe("function");
         expect(b.leer, f.id).toBe(0);
         expect(b.text.trim().length, f.id).toBeGreaterThan(100);
@@ -94,16 +97,18 @@ export function chromiumSerie(titel, faellePfad, FAELLE) {
     for (const f of FAELLE) {
       it(`${f.id} : ECHT vraie valeur dans l'écran monté, 0 [data-v2-kopie] · FEHLT « nicht gelesen » · MA rien d'autrui · KOPIE → ROUGE`, async () => {
         const s = f.echt[0];
-        const e = await zeigen(f, "echt", 0);
-        expect(sichtbar(s).filter((m) => !m.test(e.text)).map(String), `${f.id} · ${e.text.slice(0, 1500)}`).toEqual([]);
-        expect(e.kopie, f.id).toBe(0);
-        expect(KOPIE.filter((k) => e.text.includes(k)), f.id).toEqual([]);
+        for (let i = 0; i < f.echt.length; i += 1) {
+          const e = await zeigen(f, "echt", i);
+          expect(sichtbar(f.echt[i]).filter((m) => !m.test(e.text)).map(String), `${f.id} · ${e.text.slice(0, 1500)}`).toEqual([]);
+          expect(e.kopie, f.id).toBe(0);
+          expect(KOPIE.filter((k) => e.text.includes(k)), f.id).toEqual([]);
+        }
         const l = await zeigen(f, "fehlt", 0);
         expect(l.text, f.id).toContain("nicht gelesen");
         expect(l.kopie, f.id).toBe(0);
         expect(sichtbar(s).filter((m) => m.test(l.text)).map(String), f.id).toEqual([]);
         const m = await zeigen(f, "echt", 0, { profil: "mitarbeiter" });
-        expect(m.text, f.id).not.toMatch(/\bMA-0\d\b|Baustelle (Nord|Süd|Ost|West)\b/);
+        expect(m.text, f.id).not.toMatch(/\bMA-0\d\b|Baustelle (Nord|Süd|Ost|West)\b|Ziel suchen|KW\d\d-\d{4}\||\d+(,\d)? Std\. möglich/);
         expect(sichtbar(s).filter((x) => x.test(m.text)).map(String), f.id).toEqual([]);
         expect(m.kopie, f.id).toBe(0);
         const k = await zeigen(f, "echt", 0, { an: false });
