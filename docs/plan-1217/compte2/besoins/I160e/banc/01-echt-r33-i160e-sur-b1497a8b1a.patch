@@ -17,8 +17,8 @@
 +import { meinZwillingStand, ereignisseAusVerdikten } from "../../propagation/index.js";
  import { berlinMinuten } from "../../kern/index.js";
  
- const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "../../../../..");
-@@ -398,3 +398,103 @@
+ // RÈGLE C1 07:44Z — la paie n'est pas CHARGÉE non plus : la table standard des droits (anschluss/__tests__/_rechte.js → lib/rechteKatalog.js →
+@@ -409,3 +409,103 @@
      expect(anon).toMatch(/revoke all on all tables in schema public from anon;/);
    });
  });

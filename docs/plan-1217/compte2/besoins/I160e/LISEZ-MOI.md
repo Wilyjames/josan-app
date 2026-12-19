@@ -20,8 +20,8 @@ Base : `reprise/pose-1218-n-essai` @ abc41f0566. Constat d'origine : `reprise/c2
 3. `generes/01-fichenIndex.patch` — `node scripts/zwilling-fichen-index.mjs` (les 2 fiches). `messung-schalter-manifest.mjs` : aucun changement.
    Sur la pose dbef794cf1 (plus récente) ce patch ne s'applique plus (index d'une ligne régénéré entre-temps) : relancer le script.
    Les patchs 1, 2 et 4 s'y appliquent tels quels ; banc 40/40 UTC et Berlin, empreintes AUS identiques.
-4. `banc/01-echt-r33-i160e-sur-67bac470d0.patch` — sur le banc `szenario/__tests__/echt-r33-i160d-1219.test.js` de 67bac470d0
-   (fusionner d'abord cette branche, ou poser le fichier de 67bac470d0) : +8 tests.
+4. `banc/01-echt-r33-i160e-sur-b1497a8b1a.patch` — sur le banc `szenario/__tests__/echt-r33-i160d-1219.test.js` de **b1497a8b1a** (`reprise/c2-seul-r33-echt-1219b`, le banc 67bac470d0 sans lecture de paie)
+   (fusionner d'abord cette branche, ou poser le fichier de b1497a8b1a) : +8 tests.
 
 ## Ce que prouve le banc (patchs appliqués sur abc41f0566 propre : 40/40, UTC et Europe/Berlin)
 - **R22, clé AN** : F1 en panne lun. et mar. → **1 dossier** (les 2 Schichten, 2 meldungen), **1 signal** fuhrpark, « 1 eigene Aufgabe offen » ;
@@ -66,3 +66,15 @@ assertions « faul est une fonction » et « écran monté non vide ». Chaque v
   clés AN, l'empreinte change.
 - Résultats (fichier seul, --maxWorkers=1) : banc 02 5/5 et echt-r33 40/40, en TZ=UTC et en TZ=Europe/Berlin ; grep
   `failed|skipped|:: *$` vide. 0 erreur de page, 0 requête réseau.
+
+## Mise à jour I160H (19.12.2026) — RÈGLE C1 07:44Z : aucun banc ne lit ni ne charge la paie
+- `banc/01` est refait sur `b1497a8b1a` (`reprise/c2-seul-r33-echt-1219b`) : la base y teste le nom (PAIE_NAME, et tout nom en « lohn »)
+  AVANT chaque `readFileSync` de migration, et remplace `lib/lohnKontoProfile.js` par une factory `vi.mock` (chaîne
+  `_rechte.js → rechteKatalog.js → roles.js → lohnKontoProfile.js`) : le fichier n'est jamais ouvert. echt-r33 + I160e : 40/40 en UTC
+  et en Berlin ; sous la sonde de lecture (`../I160h/banc/paie-wache.mjs.txt`) : **0 fichier de paie lu**. L'ancien banc 67bac470d0
+  en lisait 80, dont `src/lib/lohnKontoProfile.js` et 79 migrations `…lohn…`.
+- `banc/02` (Chromium) : n'importe plus `styles.js`, qui tire `styles/refonte/lohn.js`. Il assemble lui-même la scène avec le greffon
+  `paieHorsScene` : les 10 modules de paie que l'app tire (`woche.js`, `lib/lohn*.js`, `modules/lohn/*`, `statistik/lohnSichtbarkeit.js` ;
+  T1, T2, T3/T8, T7) sont remplacés d'après leur nom résolu, avant tout chargement, par un module neutre. Les noms exportés viennent de
+  l'importeur, et `shimMissingExports` couvre le reste. Résultat : 6/6 en UTC et en Berlin, 0 fichier de paie lu. Les empreintes AUS (d)
+  sont inchangées et identiques sur la pose pure assemblée de la même façon.
