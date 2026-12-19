@@ -44,6 +44,11 @@ stadt × 3 profils × 4). DOM 636e18005b ↔ b3be886821, même référence : seu
 AN → jamais la Kopie ; Übung masquée »), posés par 4dc69f3a94 / 114ac36be7. Aucun écart c2. Nouvelle clé c2 :
 `concept:v2_ziel_haus_1219` (sortie de `basis`). Réécrite : sha256 `41b037cabbf2…` deux fois ; **UTC 10/10, Berlin 10/10**.
 
+### Tête 361449359e (troisième fusion, 06:30Z)
+
+Fusion nette. Référence de b3be886821 rejouée telle quelle : **UTC 10/10, Berlin 10/10** ; la commande d'écriture y
+redonne le même sha256 `41b037cabbf2…` (écrans du banc inchangés → référence inchangée, à l'octet).
+
 ### Réécrire la référence (C1, après chaque pose, sur la tête nue)
 
 ```
