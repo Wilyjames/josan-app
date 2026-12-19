@@ -1028,3 +1028,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:20 | c2 I160h | reprise/c2-seul-r33-echt-1219c @ de6cee301c | banc r33 = tête + _rechteLokal1219.js ; wache 0 paie |
 | 08:20 | c2 I160h | reprise/c2-besoins-i160h-1219 @ b538bce972 | remplace c230730208 ; BESOIN C1 r09 + I160h + 3 clés |
 | 08:22 | c2 I158h | reprise/c2-seul-buehne-kern-1219 @ 20f62b28ad | outil de banc commun sans paie (_buehneKern.js) + recette |
+| 08:24 | c2 I166d | reprise/c2-seul-paie-bancs-1219 @ a0e9754af6 | rollen-recht ⑤ vert (VOLLZUGRIFF_PROFILE) ; patch r8 optionnel |
