@@ -36,7 +36,17 @@ describe("① clé AUS : rien", () => {
   it("octet : par rapport à la base, seuls des fichiers neufs + l'index des fiches ; aucun fichier de l'app n'importe le moteur", () => {
     const PAIE = /lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|(^|\/)woche\.js$/i;   // par le NOM, avant toute lecture
     const geaendert = execFileSync("git", ["diff", "--name-only", "--diff-filter=M", BASIS], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter((f) => f && !PAIE.test(f) && f.startsWith("src/"));
-    expect(geaendert.filter((f) => f !== "src/modules/zwillingRegler/leitstand/fichenIndex.json")).toEqual([]);
+    // seule exception de src (hors fichenIndex) : la liste pilote reçoit exactement +1 ligne (la clé du lot), 0 ligne retirée
+    const PLAN_JS = "src/modules/v2/pilot/plan.js";
+    if (geaendert.includes(PLAN_JS)) {
+      const d = execFileSync("git", ["diff", "-U0", BASIS, "--", PLAN_JS], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+      const plus = d.filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+      const moins = d.filter((l) => l.startsWith("-") && !l.startsWith("---"));
+      expect(moins).toEqual([]);
+      expect(plus.length).toBe(1);
+      expect(plus[0]).toContain(`"${V2_ABLESUNG_DIFF_1219}"`);
+    }
+    expect(geaendert.filter((f) => f !== "src/modules/zwillingRegler/leitstand/fichenIndex.json" && f !== PLAN_JS)).toEqual([]);
     const alle = (d) => fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true }).flatMap((e) => {
       const r = `${d}/${e.name}`;
       if (PAIE.test(r) || r === "src/modules/v2/zeit/ablesung1219") return [];
