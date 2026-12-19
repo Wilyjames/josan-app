@@ -24,11 +24,11 @@ import { alsProfil, rechteLeeren } from "../../../anschluss/__tests__/_rechte.js
 import { engagementDossier, warumKlar, quelleZeile, datumZeit, tagDatum, NICHT_GELESEN } from "../modell.js";
 import { kontextMerken, kontextZurueck, filterAus, dossierAusSuche, dossierUrl, dossierAdresseVergessen, _kontextLeeren } from "../kontext.js";
 import { V2_DOSSIER_WARUM, dossierWarumAn } from "../schalter.js";
+import { vorher, essaiDiff, diffFremd, ESSAI_REF } from "../../ueberwachung/__tests__/_komplemente.js";   // outil K-R8 (copie à l'octet)
+import { ECHT_DATEI, ECHT_KOMPLEMENTE } from "../../../anschluss/__tests__/_echtKomplemente.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const BASIS = "e47cec2c41";
-const amBasis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
 const KARTE = { "concept:v2_echte_daten_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", [V2_DOSSIER_WARUM]: "an" };
 const T = Date.UTC(2026, 11, 15, 7, 30);   // Di 15.12.2026 08:30 Berlin
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(T); });
@@ -144,13 +144,26 @@ describe("③ le Wochenplan réel, clé AN", () => {
 
 describe("④ gardes", () => {
   const LOT = ["schalter.js", "modell.js", "kontext.js", "stil.js", "DossierWarum.jsx", "useDossierWarum.jsx"].map((f) => `src/modules/v2/ansicht/dossierwarum/${f}`);
-  it("EchtAnsicht.jsx : même nombre de lignes que la base (lignes complétées, aucune ajoutée)", () => {
-    const p = "src/modules/v2/anschluss/EchtAnsicht.jsx";
-    expect(lies(p).split("\n").length).toBe(amBasis(p).split("\n").length);
+  // C3 (19.12, remarque K-VERIF) : AUCUN sha — outil K-R8 (_komplemente.js) et liste fermée partagée (_echtKomplemente.js) ;
+  // le diff vient du point de départ commun avec l'essai (réf calculée par son NOM), réf absente → NON PROUVÉ (rouge).
+  it("EchtAnsicht.jsx : même nombre de lignes que le code d'avant (lignes complétées, aucune ajoutée), aucun écart hors liste", () => {
+    const neu = lies(ECHT_DATEI);
+    expect(vorher(neu, ECHT_KOMPLEMENTE, "EchtAnsicht.jsx").split("\n").length).toBe(neu.split("\n").length);
+    const d = essaiDiff(WURZEL, ECHT_DATEI);
+    expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
+    expect(diffFremd(d, ECHT_KOMPLEMENTE)).toEqual([]);
   });
-  it("fichiers épinglés et styles.js identiques à la base", () => {
-    const out = execFileSync("git", ["diff", "--name-only", BASIS, "--", "src/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*"], { cwd: WURZEL, encoding: "utf8" });
-    expect(out.trim()).toBe("");
+  it("fichiers épinglés et styles.js identiques au point de départ commun avec l'essai (0 ligne +/-, aucun sha)", () => {
+    const EPINGLES = [":(glob)src/**/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*", ":(glob)src/**/V2MeinZwilling.jsx"];
+    const dateien = execFileSync("git", ["ls-files", "--", ...EPINGLES], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter((f) => f && !/lohn/i.test(f));
+    expect(dateien.length).toBeGreaterThanOrEqual(10);
+    expect(dateien.some((f) => f.endsWith("/App.jsx")) && dateien.includes("src/styles.js")).toBe(true);   // App.jsx (src/legacy/) et styles.js bien couverts
+    for (const f of dateien) {
+      const d = essaiDiff(WURZEL, f);
+      expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
+      expect(diffFremd(d, []), f).toEqual([]);   // liste vide : aucune ligne ajoutée ni retirée
+    }
+    expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });
   it("le lot : aucun lookbehind, aucun px (sauf 1px), aucun <select>, aucune taille hors var(--fs-*), aucun import de paie", () => {
     for (const p of LOT) {

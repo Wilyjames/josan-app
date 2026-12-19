@@ -5,7 +5,6 @@
 // ④ clé AUS : null partout, l'écran réel identique à l'octet (contre-épreuve AN : la carte apparaît) ; ⑤ règles d'écran.
 // Données INVENTÉES. À lancer sous TZ=UTC ET TZ=Europe/Berlin, sous le surveillant de paie.
 import fs from "node:fs";
-import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
@@ -16,6 +15,8 @@ import { bestand, wiederverwenden, bestandGemeinsamAn, V2_BESTAND_GEMEINSAM_1219
 import { bestandDazu, bestandSichtbar } from "../../../anschluss/bestandHost.jsx";
 import { BestandGemeinsam, BestandKarte, bestandAusLauf } from "../../../anschluss/BestandGemeinsam.jsx";
 import { schichtSegment } from "../../../kern/index.js";
+import { vorher, essaiDiff, diffFremd, ESSAI_REF } from "../../../ansicht/ueberwachung/__tests__/_komplemente.js";   // outil K-R8 (copie à l'octet)
+import { ECHT_DATEI, ECHT_KOMPLEMENTE } from "../../../anschluss/__tests__/_echtKomplemente.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -175,42 +176,35 @@ describe("④ clé AUS : rien ; contre-épreuve AN", () => {
     expect(r(h(EchtWochenplan))).toBe(aus);
     expect(aus).not.toContain("v2.bestand.gemeinsam");
   });
-  // Les compléments de ligne CONNUS d'EchtAnsicht.jsx (lignes complétées, aucune ajoutée) : K-R48 (ce lot) et K-DOSSIER-WARUM
-  // (c3/dossier-warum-1219, croisement trouvé au train 19.12, c3/croisement-r48-dw-1219). Chacun doit être présent AU PLUS une
-  // fois ; tout autre écart avec la base reste ROUGE (contre-épreuve ci-dessous).
-  const KOMPLEMENTE = Object.freeze([
-    ' import { bestandDazu } from "./bestandHost.jsx";   /* K-R48 : stock commun (concept:v2_bestand_gemeinsam_1219, AUS : null) */',
-    "{bestandDazu()}",
-    ' import { useDossierWarum } from "../ansicht/dossierwarum/useDossierWarum.jsx";   // K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null, le Wochenplan d\'avant)',
-    " const D = useDossierWarum({ zeilen: d.zeilen || [], auf, setAuf, von: d.von, bis: d.bis });",
-    " ; K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null)",
-    "{D ? D.knopf(z) : null}",
-    "{D ? D.ansicht : null}",
-    // K-TEAM-ECRAN (c3/team-ecran-1219, croisement c3/croisement-r48-team-v2-1219) : un import complété, un enfant complété (AUS → null)
-    ' import NeueBaustelleKarte from "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu',
-    "<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}",
-  ]);
-  const ohneKomplemente = (text) => KOMPLEMENTE.reduce((t, k) => { const n = t.split(k).length - 1; if (n > 1) throw new Error(`Complément en double : ${k}`); return t.replace(k, ""); }, text);
-  it("AUS octet : EchtAnsicht = la base + les compléments de ligne connus (K-R48, K-DOSSIER-WARUM), rien d'autre ; un enfant null n'écrit rien", () => {
-    const BASIS = "e47cec2c41";   // tête de reprise/pose-1218-n-essai au départ de K-R48
-    const alt = execFileSync("git", ["show", `${BASIS}:src/modules/v2/anschluss/EchtAnsicht.jsx`], { cwd: WURZEL, encoding: "utf8" });
-    const neu = lies("src/modules/v2/anschluss/EchtAnsicht.jsx");
+  // Les compléments de ligne CONNUS d'EchtAnsicht.jsx (lignes complétées, aucune ajoutée) : K-R48 (ce lot) et K-DOSSIER-WARUM.
+  // C3 (19.12, remarque K-VERIF) : AUCUN sha. Liste fermée partagée (anschluss/__tests__/_echtKomplemente.js) et outil K-R8
+  // (_komplemente.js, copie à l'octet de c3/croisement-r6-r8-1219) : le code d'avant est calculé, le diff vient du point de départ
+  // commun avec l'essai (réf calculée par son NOM) ; chaque ligne +/- doit être un complément connu ; réf absente → NON PROUVÉ (rouge).
+  it("AUS octet : EchtAnsicht = le code d'avant + les compléments connus (K-R48, K-DOSSIER-WARUM), rien d'autre ; un enfant null n'écrit rien", () => {
+    const neu = lies(ECHT_DATEI);
     expect(neu).toContain("{bestandDazu()}");   // le complément de CE lot est bien là
-    expect(ohneKomplemente(neu)).toBe(alt);
-    expect(neu.split("\n")).toHaveLength(alt.split("\n").length);
+    const alt = vorher(neu, ECHT_KOMPLEMENTE, "EchtAnsicht.jsx");   // chaque complément EXACTEMENT une fois
+    expect(alt.split("\n")).toHaveLength(neu.split("\n").length);   // lignes complétées, aucune ajoutée
+    const d = essaiDiff(WURZEL, ECHT_DATEI);
+    expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
+    expect(diffFremd(d, ECHT_KOMPLEMENTE)).toEqual([]);
     expect(r(h("div", null, h("p", null, "x"), null))).toBe(r(h("div", null, h("p", null, "x"))));
   });
-  it("contre-épreuve : un ajout inconnu (dans une ligne ou en ligne neuve) ou un complément en double rend la comparaison ROUGE", () => {
-    const BASIS = "e47cec2c41";
-    const alt = execFileSync("git", ["show", `${BASIS}:src/modules/v2/anschluss/EchtAnsicht.jsx`], { cwd: WURZEL, encoding: "utf8" });
-    const neu = lies("src/modules/v2/anschluss/EchtAnsicht.jsx");
-    expect(ohneKomplemente(neu.replace("{bestandDazu()}", "{bestandDazu()}{fremd()}"))).not.toBe(alt);
-    expect(ohneKomplemente(neu.replace("import { tt }", "import { fremd } from \"./x.js\"; import { tt }"))).not.toBe(alt);
-    expect(ohneKomplemente(`${neu}\n// neu`)).not.toBe(alt);
-    expect(() => ohneKomplemente(neu.replace("{bestandDazu()}", "{bestandDazu()}{bestandDazu()}"))).toThrow(/en double/);
+  it("contre-épreuve : un ajout inconnu (dans une ligne ou en ligne neuve), une ligne retirée ou un complément en double rend ROUGE", () => {
+    const neu = lies(ECHT_DATEI);
+    const zeile = neu.split("\n").find((l) => l.includes("{bestandDazu()}"));
+    const vor = zeile.replace("{bestandDazu()}", "").replace("<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}", "");   // la ligne porte aussi le complément K-TEAM-ECRAN
+    const diff = (plus, minus) => `--- a/x\n+++ b/x\n${minus.map((m) => `-${m}`).join("\n")}\n${plus.map((p) => `+${p}`).join("\n")}\n`;
+    expect(diffFremd(diff([zeile], [vor]), ECHT_KOMPLEMENTE)).toEqual([]);   // témoin : le complément seul passe
+    expect(diffFremd(diff([zeile.replace("{bestandDazu()}", "{bestandDazu()}{fremd()}")], [vor]), ECHT_KOMPLEMENTE)).not.toEqual([]);
+    expect(diffFremd(diff([zeile, "// neu"], [vor]), ECHT_KOMPLEMENTE)).toEqual(["+ // neu"]);
+    expect(diffFremd(diff([], ["import { fremd } from \"./x.js\";"]), ECHT_KOMPLEMENTE)).not.toEqual([]);
+    expect(diffFremd(diff([zeile], []), ECHT_KOMPLEMENTE)).not.toEqual([]);   // ligne d'avant absente
+    expect(() => vorher(neu.replace("{bestandDazu()}", "{bestandDazu()}{bestandDazu()}"), ECHT_KOMPLEMENTE, "x")).toThrow(/2 fois/);
+    expect(() => vorher(neu.replace("{bestandDazu()}", ""), ECHT_KOMPLEMENTE, "x")).toThrow(/0 fois/);
     // K-TEAM-ECRAN : la carte connue passe, un voisin inconnu à côté d'elle reste ROUGE
-    expect(neu).toContain("<NeueBaustelleKarte stand={stand} L={L} />");
-    expect(ohneKomplemente(neu.replace("<NeueBaustelleKarte stand={stand} L={L} />", "<NeueBaustelleKarte stand={stand} L={L} /><TeamFremd />"))).not.toBe(alt);
+    expect(zeile).toContain("<NeueBaustelleKarte stand={stand} L={L} />");
+    expect(diffFremd(diff([zeile.replace("<NeueBaustelleKarte stand={stand} L={L} />", "<NeueBaustelleKarte stand={stand} L={L} /><TeamFremd />")], [vor]), ECHT_KOMPLEMENTE)).not.toEqual([]);
   });
   it("AN sans droit « plan » lu : rien (jamais une carte vide inventée)", () => {
     karte({ [ECHT]: "an", [V2_BESTAND_GEMEINSAM_1219]: "an" });
