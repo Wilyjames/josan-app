@@ -4,7 +4,11 @@
 import fs from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
-import { istPaie, istPaieMigration, PaieGelesen, gardeKind } from "./paie-garde.mjs";
+import wt from "node:worker_threads";
+import { istPaie, istPaieMigration, PaieGelesen, gardeKind, journalPfad, refusZahl } from "./paie-garde.mjs";
+// K-GARDE 1219 : JOURNAL DES REFUS. Chaque refus écrit sur-le-champ (synchrone) chemin + pile dans journalPfad() ; le chemin est posé
+// dans process.env.PAIE_GARDE_JOURNAL (absolu) pour que workers et processus fils écrivent dans le MÊME journal.
+process.env.PAIE_GARDE_JOURNAL = journalPfad();
 let n = 0; const geladen = new Set();
 // MODUS « laden » (PAIE_GARDE_MODUS=laden, décision COORD 08:00Z / 08:05Z) : un fichier de paie que le CHARGEUR de modules de node
 // ouvre (pile node:internal/modules/esm|cjs, au-dessus de tout code utilisateur) est toléré et compté (« paie chargée ») ; toute
@@ -24,5 +28,25 @@ fs.promises.readFile = garde(fs.promises.readFile);
 gardeKind(cp, () => true, { pathspecStreng: true });   // C 1219d : git grep sans exclusion de la paie refusé (COORD2 11:39Z)
 // les processus fils node (npx vitest, node script) héritent du surveillant (COORD 07:27Z) : NODE_OPTIONS reçoit --import <ce fichier>
 { const selbst = new URL(import.meta.url).pathname; const no = process.env.NODE_OPTIONS || ""; if (!no.includes(selbst)) process.env.NODE_OPTIONS = `${no} --import ${selbst}`.trim(); }   // processus fils : git cat-file/show/grep… et grep/rg visant la paie refusés (07:14Z)
+// K-GARDE 1219 : les WORKERS (worker_threads). Mesuré (node 22) : un worker « eval: true » NE reçoit PAS le --import (il lisait un fichier
+// de paie fictif sans refus) ; un worker fichier avec execArgv explicite le perd aussi. Chaque Worker créé ici est donc gardé :
+// le code eval commence par require(<ce fichier>) ; execArgv reçoit --import <ce fichier> s'il ne l'a pas.
+{
+  const selbst = new URL(import.meta.url).pathname; const Orig = wt.Worker;
+  const GardeWorker = class Worker extends Orig {
+    constructor(f, o) {
+      const opt = o ? { ...o } : {};
+      if (Array.isArray(opt.execArgv) && !opt.execArgv.some((a, i) => a.includes(selbst) && (opt.execArgv[i - 1] === "--import" || a.startsWith("--import")))) opt.execArgv = ["--import", selbst, ...opt.execArgv];
+      if (opt.eval === true && typeof f === "string") {
+        const args = Array.isArray(opt.execArgv) ? opt.execArgv : process.execArgv;
+        const esm = args.some((a, i) => a === "--input-type=module" || (a === "--input-type" && args[i + 1] === "module")) || /^\s*(import\s*[\w{*"']|export\s)/m.test(f);
+        // ESM : un import en TÊTE (les imports s'évaluent dans l'ordre : le surveillant avant tout autre) ; sinon un require valable partout.
+        f = esm ? `import ${JSON.stringify(import.meta.url)};${f}` : `process.getBuiltinModule("node:module").createRequire(${JSON.stringify(selbst)})(${JSON.stringify(selbst)});${f}`;
+      }
+      super(f, opt);
+    }
+  };
+  wt.Worker = GardeWorker;
+}
 syncBuiltinESMExports();
-process.on("exit", () => process.stderr.write(`[wache] ${n} lectures, 0 paie${LADEN ? ` ; modus laden : ${geladen.size} fichier(s) de paie chargé(s) par le chargeur de modules` : ""}\n`));
+process.on("exit", () => process.stderr.write(`[wache] ${n} lectures, ${refusZahl() ? `${refusZahl()} REFUS DE PAIE (journal : ${journalPfad()})` : "0 paie"}${LADEN ? ` ; modus laden : ${geladen.size} fichier(s) de paie chargé(s) par le chargeur de modules` : ""}\n`));

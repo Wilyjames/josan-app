@@ -11,6 +11,12 @@
 //  Contrôle : scripts/paie-garde.wache.mjs (node --import) lève sur toute lecture de paie, quel que soit le module.
 // ============================================================
 import path from "node:path";
+import fsRoh from "node:fs";
+import { fileURLToPath } from "node:url";
+import { threadId } from "node:worker_threads";
+
+/** Racine du dépôt (le dossier qui contient scripts/). L'exception « …lOhne… » se compare au chemin EXACT relatif à elle. */
+export const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
 /** C2 1219e : l'ANCIENNE règle étroite, gardée SEULEMENT pour l'exemption « ce banc EST de la paie » du setup
@@ -33,17 +39,52 @@ const lohnBreit = (n) => {
   if (!LOHN_BREIT.test(n)) return false;
   const mig = MIG_DATEI.exec(n);
   if (mig && !LOHN_BREIT.test(n.slice(0, mig.index + mig[1].length))) return false;   // migration : istPaieMigration
-  const k = path.posix.normalize(n);   // « src//modules/… », « a/../b » : la forme canonique (pour l'exception seulement)
-  for (const a of OHNE_AUSNAHMEN) if ((k === a || k.endsWith("/" + a)) && !LOHN_BREIT.test(k.slice(0, k.length - a.length)) && !LOHN_BREIT.test(n.slice(0, n.lastIndexOf("/") + 1))) return false;   // ni dans la forme canonique ni dans le chemin brut (« lohn/../ » reste de la paie)
-  return true;
+  return !istOhneAusnahme(n);
+};
+// K-GARDE 1219 (ordre n°30 COORD2) : l'exception compare le chemin EXACT relatif à la racine du dépôt (WURZEL). Avant : tout chemin qui
+// FINISSAIT par l'exception passait (x/src/modules/ln/digitalOhneDokument.js, /tmp/…/src/modules/ln/…). Maintenant :
+//   · aucun segment « . » ou « .. » dans le chemin brut (« a/../b » est refusé, même s'il désigne le bon fichier) ;
+//   · seules les barres doublées sont fondues (« src//modules/… ») ;
+//   · un chemin relatif se résout contre process.cwd() ; le résultat, relatif à WURZEL, doit ÉGALER une entrée de OHNE_AUSNAHMEN ;
+//   · aucun « lohn » dans les dossiers du chemin brut.
+export const istOhneAusnahme = (n) => {
+  const roh = String(n);
+  if (roh.split("/").some((s) => s === "." || s === "..")) return false;
+  if (LOHN_BREIT.test(roh.slice(0, roh.lastIndexOf("/") + 1))) return false;
+  const z = roh.replace(/\/{2,}/g, "/");
+  const abs = path.resolve(z);
+  const rel = path.relative(WURZEL, abs).split(path.sep).join("/");
+  return OHNE_AUSNAHMEN.includes(rel);
 };
 /** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul : ancienne règle OU « lohn » n'importe où (règle large). */
 export const istPaie = (p) => { const n = norm(p); return PAIE_REGEL.test(n) || lohnBreit(n); };
 /** L'ancienne règle étroite seule (exemption « banc de paie » du setup ; jamais pour un refus de lecture). */
 export const istPaieEng = (p) => PAIE_REGEL_ENG.test(norm(p));
 
+// ---------- JOURNAL DES REFUS (K-GARDE 1219, ordre n°30 COORD2) ----------
+// Chaque refus (lecture : PaieGelesen ; processus fils : PaieKind) écrit SUR-LE-CHAMP (appendFileSync, synchrone, avant le throw)
+// une ligne JSON : { t, pid, threadId, art, chemin, message, pile } dans le journal. Tous les processus l'écrivent : le fil principal,
+// les workers (worker_threads, même process.env) et les processus fils (le surveillant pose PAIE_GARDE_JOURNAL dans process.env,
+// hérité). Le chemin est un NOM (jamais un contenu). Si le journal ne peut être écrit, le refus a lieu quand même et stderr le dit.
+export const JOURNAL_STANDARD = path.join(WURZEL, ".paie-garde-journal.ndjson");
+export const journalPfad = () => process.env.PAIE_GARDE_JOURNAL || JOURNAL_STANDARD;
+const appendRoh = fsRoh.appendFileSync;   // pris AVANT que le surveillant n'enveloppe fs (appendFileSync n'est jamais enveloppé)
+let refusHier = 0; let imJournal = false;
+/** Nombre de refus de ce fil (thread) depuis son début. */
+export const refusZahl = () => refusHier;
+export function refusJournal(art, chemin, err) {
+  refusHier++;
+  if (imJournal) return; imJournal = true;
+  try {
+    const ziel = journalPfad();
+    if (/lohn/i.test(ziel)) throw new Error("chemin de journal refusé (« lohn » dans le nom)");
+    const zeile = JSON.stringify({ t: new Date().toISOString(), pid: process.pid, threadId, art, chemin: String(chemin), message: err.message, pile: String(err.stack) });
+    appendRoh(ziel, zeile + "\n");
+  } catch (e) { try { process.stderr.write(`[paie-garde] journal des refus NON écrit (${e && e.message}) ; refus : ${String(chemin)}\n`); } catch { /* rien */ } }
+  finally { imJournal = false; }
+}
 export class PaieGelesen extends Error {
-  constructor(p) { super(`garde de paie : lecture refusée (${norm(p).split("/").pop()})`); this.code = "PAIE"; }
+  constructor(p) { super(`garde de paie : lecture refusée (${norm(p).split("/").pop()})`); this.code = "PAIE"; refusJournal("lecture", norm(p), this); }
 }
 
 export function gardeFs(fs) {
@@ -89,7 +130,7 @@ export function anwendenOhneLesen(f) { const vor = globalThis[ANWENDEN]; globalT
 // la sortie d'un git grep / grep / show / diff / log est relue : une ligne qui vient d'un fichier de paie lève. Un blob de
 // cat-file --batch est reconnu par les ls-tree vus passer dans le même processus.
 export class PaieKind extends Error {
-  constructor(was) { super(`garde de paie : processus fils refusé (${was})`); this.code = "PAIE"; }
+  constructor(was, chemin = was) { super(`garde de paie : processus fils refusé (${was})`); this.code = "PAIE"; refusJournal("processus", chemin, this); }
 }
 const vise = (s) => { const t = String(s); const p = t.includes(":") && !/^[a-z]+:\/\//i.test(t) ? t.slice(t.indexOf(":") + 1) : t; return istPaie(p) || istPaieMigration(p) || istPaie(t) || istPaieMigration(t); };
 const pfadartig = (a) => !a.startsWith("-") && !/^:(\([^)]*exclude[^)]*\)|!|\^)/.test(a) && (a.includes("/") || /\.[A-Za-z]\w*$/.test(a));   // un MOTIF (« lohnKonto ») n'est pas un chemin
@@ -130,15 +171,15 @@ function vorher({ bin, argv }, input, streng = null) {
     const sub = argv.find((a) => !a.startsWith("-")) || "";
     if (!INHALT_GIT.has(sub) || (sub === "log" && !argv.some((a) => /^(-p|-u|--patch|-L.*|--word-diff.*|--full-diff)$/.test(a)))) return { name, sub: sub === "log" ? "log-meta" : sub };   // log sans patch : métadonnées seules
     const erlaubt = globalThis[ANWENDEN] === true;
-    if (streng && sub === "grep" && !grepPathspecsOk(argv, streng)) throw new PaieKind("git grep sans exclusion de la paie (pathspec :(exclude,icase,glob)**/lohn* …)");
-    for (const a of argv) if (pfadartig(a) && vise(a) && !(erlaubt && !istPaie(a.slice(a.indexOf(":") + 1)))) throw new PaieKind(`git ${sub} ${a.split("/").pop()}`);
+    if (streng && sub === "grep" && !grepPathspecsOk(argv, streng)) throw new PaieKind("git grep sans exclusion de la paie (pathspec :(exclude,icase,glob)**/lohn* …)", `git ${argv.join(" ")}`);
+    for (const a of argv) if (pfadartig(a) && vise(a) && !(erlaubt && !istPaie(a.slice(a.indexOf(":") + 1)))) throw new PaieKind(`git ${sub} ${a.split("/").pop()}`, `git ${sub} ${a}`);
     if (sub === "cat-file" && input != null) for (const z of String(input).split("\n").filter(Boolean)) {
       const code = istPaie(z.slice(z.indexOf(":") + 1)) || paieBlobs.has(z.trim() + "#code");
-      if ((vise(z) || paieBlobs.has(z.trim())) && !(erlaubt && !code)) throw new PaieKind("git cat-file (blob de paie)");
+      if ((vise(z) || paieBlobs.has(z.trim())) && !(erlaubt && !code)) throw new PaieKind("git cat-file (blob de paie)", `git cat-file ${z.trim()}`);
     }
     return { name, sub };
   }
-  if (name === "grep" || name === "rg" || name === "egrep") { for (const a of argv) if (pfadartig(a) && vise(a)) throw new PaieKind(`${name} ${a.split("/").pop()}`); }
+  if (name === "grep" || name === "rg" || name === "egrep") { for (const a of argv) if (pfadartig(a) && vise(a)) throw new PaieKind(`${name} ${a.split("/").pop()}`, `${name} ${a}`); }
   return { name, sub: "" };
 }
 // verstecken (garde de la suite, COORD 07:38Z) : la sortie d'un ls-files / ls-tree, ou d'un grep non ciblé, perd ses lignes de paie
@@ -167,7 +208,7 @@ function nachher(k, out) {
   for (const l of text.split("\n")) {
     const d = /^(?:diff --git a\/|\+\+\+ b\/|--- a\/)(\S+)/.exec(l); const greppt = k.sub === "grep" || k.name !== "git"; const felder = d ? [d[1]] : greppt ? l.split(":").slice(0, 2) : [];   // « pfad:… » ou « ref:pfad:… »
     const f = felder.find((x) => x && (istPaie(x) || istPaieMigration(x)));
-    if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`);
+    if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`, f);
   }
 }
 export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false, pathspecStreng = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)

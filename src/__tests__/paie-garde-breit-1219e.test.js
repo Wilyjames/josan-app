@@ -45,8 +45,12 @@ describe("règle large : « lohn » n'importe où dans le chemin", () => {
   it("faux positifs « …lOhne… » : liste FERMÉE de chemins exacts, et seulement sans autre « lohn » dans le chemin", () => {
     expect([...OHNE_AUSNAHMEN]).toEqual(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
     for (const a of OHNE_AUSNAHMEN) { expect(istPaie(a), a).toBe(false); expect(istPaie(path.join(WURZEL, a)), a).toBe(false); }
-    expect(istPaie("/r/src//modules/ln/digitalOhneDokument.js")).toBe(false);   // double barre (n124 construit ainsi ses chemins)
-    expect(istPaie("/r/src/x/../modules/ln/digitalOhneDokument.js")).toBe(false);
+    expect(istPaie(`${WURZEL}/src//modules/ln/digitalOhneDokument.js`)).toBe(false);   // double barre (n124 construit ainsi ses chemins)
+    // K-GARDE 1219 : chemin EXACT relatif à la racine — un préfixe, une autre racine ou un « .. » ne passent plus
+    expect(istPaie("/r/src//modules/ln/digitalOhneDokument.js")).toBe(true);
+    expect(istPaie("/r/src/x/../modules/ln/digitalOhneDokument.js")).toBe(true);
+    expect(istPaie(`${WURZEL}/src/x/../modules/ln/digitalOhneDokument.js`)).toBe(true);
+    expect(istPaie("x/src/modules/ln/digitalOhneDokument.js")).toBe(true);
     expect(istPaie("/r/lohn/../src/modules/ln/digitalOhneDokument.js")).toBe(true);   // un « lohn » dans le chemin, même effacé par « .. » : paie
     expect(istPaie("/r/lohnapp/src/modules/ln/digitalOhneDokument.js")).toBe(true);
     expect(istPaie("src/modules/ln/digitalOhneDokument2.js")).toBe(true);
@@ -71,7 +75,7 @@ describe("règle large : « lohn » n'importe où dans le chemin", () => {
     expect(g.readdirSync(path.join(d, "src/x"))).toEqual([]);
     expect(g.existsSync(path.join(d, "src/x/bLohnC.js"))).toBe(false);
     expect(() => g.readFileSync(path.join(d, "src/x/bLohnC.js"), "utf8")).toThrow(/garde de paie/);
-    expect(g.readFileSync(path.join(d, "src/modules/ln/digitalOhneDokument.js"), "utf8")).toMatch(/bLohnC/);
+    expect(() => g.readFileSync(path.join(d, "src/modules/ln/digitalOhneDokument.js"), "utf8")).toThrow(/garde de paie/);   // K-GARDE 1219 : hors racine = refusé
   });
 });
 
@@ -85,9 +89,10 @@ describe("paie-garde.vite.mjs : indexBauen ne lit aucun « …lohn… » ; le mo
     expect(code).toMatch(/export const glocke = /);
     expect(code).toMatch(/export const ABZUG = Object\.freeze\(\[\]\);/);
     const b = pl.load("\0paie-bouchon:" + path.join(d, "src/x/bLohnC.js"));
-    expect(b).toMatch(/export const ok = /);   // nom tiré de digitalOhneDokument.js (faux positif LU, il n'est pas de la paie)
-    expect(lu.filter((p) => /lohn/i.test(path.relative(d, p))).map((p) => path.relative(d, p))).toEqual(["src/modules/ln/digitalOhneDokument.js"]);   // seul le faux positif (liste fermée)
-    expect(lu.some((p) => p.endsWith("digitalOhneDokument.js"))).toBe(true);
+    expect(b).not.toMatch(/export const ok = /);   // K-GARDE 1219 : digitalOhneDokument.js HORS racine n'est plus l'exception : jamais lu
+    expect(b).toMatch(/export default /);          // le nom vient de src/a.js
+    expect(lu.filter((p) => /lohn/i.test(path.relative(d, p))).map((p) => path.relative(d, p))).toEqual([]);
+    expect(lu.some((p) => p.endsWith("digitalOhneDokument.js"))).toBe(false);
     expect(lu.some((p) => p.endsWith(path.join("src", "a.js")))).toBe(true);
   });
   it("resolveId : un import vers « …lohn… » part au bouchon (contre-épreuve : un module ordinaire non)", async () => {
@@ -115,14 +120,14 @@ describe("paie-attrappe/noms.mjs : paieNamen ne lit aucun « …lohn… »", () 
 describe("processus séparé : surveillant et hooks de chargement", () => {
   const node = (args, env = {}) => { try { return { rc: 0, out: execFileSync(process.execPath, args, { cwd: WURZEL, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, NODE_OPTIONS: "", ...env } }) }; } catch (e) { return { rc: e.status, out: String(e.stdout) + String(e.stderr) }; } };
   const WACHE = path.join(WURZEL, "scripts/paie-garde.wache.mjs");
-  it("wache : lire x-lohn-y.md / bLohnC.js lève ; le faux positif digitalOhneDokument.js se lit", () => {
+  it("wache : lire x-lohn-y.md / bLohnC.js lève ; digitalOhneDokument.js HORS racine lève aussi (K-GARDE 1219)", () => {
     const d = baum(); fs.writeFileSync(path.join(d, "x-lohn-y.md"), "PAIE");
     for (const f of ["x-lohn-y.md", "src/x/bLohnC.js", "src/modules/stammdaten/austrittLohnGlocke.js"]) {
       const r = node(["--import", WACHE, "-e", `require("node:fs").readFileSync(${JSON.stringify(path.join(d, f))})`]);
       expect(r.rc, f).not.toBe(0); expect(r.out, f).toMatch(/garde de paie : lecture refusée/); expect(r.out, f).not.toMatch(/PAIE LUE/);
     }
     const ok = node(["--import", WACHE, "-e", `require("node:fs").readFileSync(${JSON.stringify(path.join(d, "src/modules/ln/digitalOhneDokument.js"))})`]);
-    expect(ok.rc).toBe(0); expect(ok.out).toBe("");
+    expect(ok.rc).not.toBe(0); expect(ok.out).toMatch(/garde de paie : lecture refusée \(digitalOhneDokument\.js\)/);
   });
   it("hooks (importOhnePaie) : un import vers austrittLohnGlocke.js est bouchonné, jamais exécuté", () => {
     const d = baum();
