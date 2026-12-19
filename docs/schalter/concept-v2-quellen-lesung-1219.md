@@ -29,7 +29,7 @@ Reprise du WIP `c3/r3-reste-wip-1219`@12d3ea94de, gelé par K-R3, posé ici sous
   garde son heure. Sinon « letzter Versuch TT.MM.JJJJ hh:mm » comme avant.
 - Aucun verdict n'est changé (l'affichage seulement).
 
-**Rückweg** : clé absente ou ≠ "an" → le bandeau d'avant, **à l'octet** (9 scènes, bandeau complet AN ; le « avant » est CALCULÉ au moment du banc : merge-base avec la branche `c3/r3-quellen-zeit-1219`, rendu dans un worktree, identique en UTC et Europe/Berlin ; aucune empreinte figée, aucun sha). `lesung.js` ne retient rien clé AUS
+**Rückweg** : clé absente ou ≠ "an" → le bandeau d'avant, **à l'octet** (9 scènes, bandeau complet AN ; le « avant » est CALCULÉ au moment du banc : l'arbre testé (HEAD : train, essai ou branche) moins les blocs du lot, liste fermée `_kr3LesungLot.js`, rendu dans un worktree, identique en UTC et Europe/Berlin ; aucune empreinte figée, aucun sha). `lesung.js` ne retient rien clé AUS
 (prouvé). Aucune migration, aucune écriture, aucun appel réseau nouveau.
 
 **Banc** : `src/modules/v2/anschluss/__tests__/kr3-quellen-lesung-1219.test.jsx` (AUS octet + contre-épreuve, relecture
