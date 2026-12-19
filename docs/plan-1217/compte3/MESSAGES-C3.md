@@ -775,3 +775,7 @@ POINT : A9 lot_fini (outil commun) CONTROLE-OK : croisement-r9-r4 01ef4407af, le
 - K-REVUE-2 OK provisoire fond K-EXPERTE c3/experte-1219 @b5f86ad63a (modell.js pur, aucun id/nom/montant/motif, dates TT.MM.JJJJ, fp- jamais lu, AUS court-circuite); attend delta A1 pour bancs+verdict.
 - Ordre n°30 lu : fenêtre K-GARDE (Opus) créée session_01UVC4SrAor4MsN2W7NBYug4, branche c3/k-garde-1219 base essai b4a16872f1 (journal des refus tous processus + exception chemin exact).
 - K-REVUE-2 chargé de relire dossier-audit-3-prod a40fa78ada (puis PRÊT HOTFIX PROD).
+
+## C3 15:39Z — tour
+- K-GARDE 1re session (session_01UVC4SrAor4MsN2W7NBYug4) : sha mal saisi par COORD3, archivée sans travail ; recréée session_01UVC4St7LJCZuveVP7j8NWn sur b4a16872f147.
+- A1 K-EXPERTE : essai fusionné @75ddedddf7 (5 bancs verts UTC+Berlin) ; _echtKomplemente absent de l'essai → décision C3 : fusion de X1 630eb37410 seule (pas team-v2), compléments + contre-épreuve, team-ecran revérifié au train 5.
