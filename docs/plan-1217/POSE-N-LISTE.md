@@ -76,3 +76,6 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 
 ## Compte 2
 Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
+| 68 | c2-einstellen-a (voreinstellung modell/personal/szenario/ziel) | ca8427420b | compte 2, repris par COORD 00:53 (était perdu) ; touche concept-v2-modell-1218.md comme F56 |
+| 69 | c2-einstellen-b (voreinstellung ausfuehrung/dossier/propagation/zeit) | 1fe7773c69 | compte 2, repris par COORD 00:53 (était perdu) |
+| 70 | F56 profil-double | 54f7db240a (ou e6cbdb62ce via c2-integration) | compte 2 |
