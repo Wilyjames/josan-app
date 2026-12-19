@@ -2,15 +2,19 @@
 //  C3 · A7 · ordre n°17 — I161g mz/01 HORS du fichier épinglé V2MeinZwilling.jsx (branche c3/mz01-hors-epingle-1219).
 //  Le correctif de la clé fix:v2_mz_rechte_ungelesen_1219 passe par les modules que V2MeinZwilling appelle déjà :
 //  anschluss/EchtAnsicht.jsx (useV2Verdikte, mode voll → mitRechten) et ansicht/mz/modell.js (mzModell → mitKopf).
-//  Ce banc prouve : clé AUS (absente, « aus », « AN », true) → HTML de « Mein Zwilling » et de « Heute zuerst » IDENTIQUE À L'OCTET
-//  à la tête de l'essai adef2cda20 (empreintes sha256 relevées sur cette tête : __fixtures__/mz01-aus-adef2cda20.json,
-//  MZ01_AUFNEHMEN=1 pour relever). Contre-test : clé « an » → les scènes sensibles changent (le banc voit la clé).
+//  Ce banc prouve : clé AUS (absente, « aus », « AN », true, "") → HTML de « Mein Zwilling » et de « Heute zuerst » IDENTIQUE À L'OCTET
+//  au rendu « AVANT », CALCULÉ au moment du test (pas de relevé figé, refus R1 d'A9) : chaque scène est rendue deux fois, une fois
+//  avec le vrai code et une fois avec rechteUngelesen.js remplacé par l'identité (vi.mock : mitRechten, mitKopf → leur entrée = le code
+//  d'avant mz01). Contre-test : clé « an » → les scènes sensibles changent (le banc voit la clé).
 //  Sans paie : mêmes remplacements que src/__tests__/c2-i161g-1219 (vi.mock par nom, _rechteLokal.js, _kern.js). Sous la wache.
 // ============================================================
-import fs from "node:fs";
-import path from "node:path";
-import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
+// « AVANT » calculé : un interrupteur ; IDENT = true → mitRechten / mitKopf rendent leur entrée (le code sans mz01).
+const ETAT = vi.hoisted(() => ({ ident: false }));
+vi.mock("../../modules/v2/ansicht/mzRechte/rechteUngelesen.js", async (importOriginal) => {
+  const o = await importOriginal();
+  return { ...o, mitRechten: (w, L) => (ETAT.ident ? w : o.mitRechten(w, L)), mitKopf: (m) => (ETAT.ident ? m : o.mitKopf(m)) };
+});
 vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));
 vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheideQuelle: () => undefined, lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "" }));
 vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => undefined }));
@@ -30,15 +34,14 @@ import { V2MeinZwilling } from "../../modules/v2/ansicht/mz/V2MeinZwilling.jsx";
 
 const KEY = "fix:v2_mz_rechte_ungelesen_1219";
 const ECHT = "concept:v2_echte_daten_1217";
-const FIX = path.resolve(__dirname, "__fixtures__/mz01-aus-adef2cda20.json");
 const HEUTE = "2026-12-16";
 const LEER = { heute: HEUTE, schritte: [], auftraege: [] };
 const ZWEI = { heute: HEUTE, schritte: [{ aufgabe_id: "s1", titel: "Bericht prüfen", funktion: "Einsatzleitung", frist: "2026-12-17" }],
   auftraege: [{ id: "a1", titel: "Ersatz für Baustelle 4", funktion: "Einsatzleitung", frist: "2026-12-18" }] };
 const Schirm = () => h("p", { id: "alt" }, "hier");
 const GEMEINSAM = { liste: () => [] };
-const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
-afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); _appStandLeeren(); rechteLeeren(); });
+const vorher = (s, k) => { ETAT.ident = true; try { return s.run(k); } finally { ETAT.ident = false; } };   // le rendu « avant », calculé
+afterEach(() => { ETAT.ident = false; schalterLeserSetzen(null); akteurLeserSetzen(null); _appStandLeeren(); rechteLeeren(); });
 
 function welt({ karte, stand, rechte, profil }) {
   _appStandLeeren(); schalterLeserSetzen(() => karte);
@@ -61,29 +64,21 @@ for (const echt of ["an", null]) for (const suite of [false, true]) for (const r
 const ohne = (b) => b;
 const mitWert = (w) => (b) => ({ ...b, [KEY]: w });
 
-describe("c3 mz01 hors épinglé · clé AUS = la tête adef2cda20 à l'octet", () => {
-  const aufnehmen = process.env.MZ01_AUFNEHMEN === "1";
-  it(`${SZENEN.length} scènes ; clé absente : empreintes = la tête${aufnehmen ? " (RELEVÉ)" : ""}`, () => {
-    const ist = Object.fromEntries(SZENEN.map((s) => [s.id, sha(s.run(ohne))]));
-    for (const [id, v] of Object.entries(ist)) expect(v.length, id).toBe(64);
-    if (aufnehmen) { fs.mkdirSync(path.dirname(FIX), { recursive: true }); fs.writeFileSync(FIX, JSON.stringify(ist, null, 1) + "\n"); }
-    const soll = JSON.parse(fs.readFileSync(FIX, "utf8"));
-    expect(Object.keys(soll).length).toBe(SZENEN.length);
-    for (const s of SZENEN) expect(ist[s.id], s.id).toBe(soll[s.id]);
+describe("c3 mz01 hors épinglé · clé AUS = le rendu « avant » calculé, à l'octet", () => {
+  it(`${SZENEN.length} scènes ; clé absente : vrai code = avant (identité), à l'octet`, () => {
+    expect(SZENEN.length).toBe(144);
+    for (const s of SZENEN) { const a = vorher(s, ohne); expect(a.length, s.id).toBeGreaterThan(0); expect(s.run(ohne), s.id).toBe(a); }
   });
   for (const w of ["aus", "AN", "true", ""]) {
-    it(`clé « ${w} » (pas « an » strict) → mêmes empreintes que la tête`, () => {
-      const soll = JSON.parse(fs.readFileSync(FIX, "utf8"));
-      for (const s of SZENEN) expect(sha(s.run(mitWert(w))), s.id).toBe(soll[s.id]);
+    it(`clé « ${w} » (pas « an » strict) → vrai code = avant, à l'octet`, () => {
+      for (const s of SZENEN) expect(s.run(mitWert(w)), s.id).toBe(vorher(s, mitWert(w)));
     });
   }
-  it("contre-test : clé « an » → des scènes MZ et HZ (echte_daten AN, droits non lus ou lecture incomplète) changent", () => {
-    const soll = JSON.parse(fs.readFileSync(FIX, "utf8"));
-    const anders = SZENEN.filter((s) => sha(s.run(mitWert("an"))) !== soll[s.id]).map((s) => s.id);
+  it("contre-test : clé « an » → des scènes MZ et HZ (echte_daten AN, droits non lus ou lecture incomplète) diffèrent de l'avant", () => {
+    const anders = SZENEN.filter((s) => s.run(mitWert("an")) !== vorher(s, mitWert("an"))).map((s) => s.id);
     expect(anders.some((id) => id.startsWith("mz|echt=an") && id.includes("rechte=0"))).toBe(true);
     expect(anders.some((id) => id.startsWith("mz|echt=an") && id.includes("stand=ohneQualis"))).toBe(true);
     expect(anders.some((id) => id.startsWith("hz|echt=an") && id.includes("rechte=0"))).toBe(true);
-    // echte_daten absente : la clé ne mord jamais
-    expect(anders.filter((id) => id.includes("echt=-"))).toEqual([]);
+    expect(anders.filter((id) => id.includes("echt=-"))).toEqual([]);   // echte_daten absente : la clé ne mord jamais
   });
 });
