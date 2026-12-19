@@ -125,3 +125,60 @@ en-tête rappelle la chaîne de paie.
 
 Contre-épreuve : avec chaque `it.fails` retourné en `it`, l'échec vient bien de l'assertion du bug
 (`'nicht gemessen'` ≠ `'gemessen'`, `1` ≠ `2`, clés en double), jamais d'une erreur de montage.
+
+## Suite — C2-CORRIGE-DELTA-N (lot I70, 19.12.2026)
+
+Branche `reprise/c2-corrige-delta-n-1219`, partie de 2e03e0c140.
+
+| # | État | Où |
+|---|---|---|
+| D-2 | **corrigé** | `reel.js` : `startpunkte[].id` = l'id de l'Unterkunft. `graph.js` : nœud identifié par cet id (sans id : la maison de CE lieu, à sa place). Un nom porté par une seule maison garde `uk:<nom>`, plusieurs maisons de même nom donnent `uk:<nom>#<id>`. `ReelModi.jsx` : clé de la liste = id. Banc D-2 retourné en `it`, plus « MÊME SORTIE » : sans homonyme, `graphDaten` et `graphLayout` = graph.js de 2e03e0c140 (référence figée `__tests__/_graph-alt-2e03e0c140.js`). `zwilling-reel-1219` : + `id: "H1"` dans l'objet attendu (champ ajouté). |
+| D-3 | **corrigé** | `kontinuitaet.js` : `frist[].id` = l'id du fait. `Kontinuitaet.jsx` : `key` = cet id. Banc D-3 retourné en `it`, plus « MÊME DOM » : le balisage = celui du composant d'avant (copie dans le banc), sur 5 cas. `kontinuitaet-experte-1219` : + `id: "f1"` dans l'objet attendu. |
+| D-1 | **patch + BESOIN COMPTE 1** | `docs/plan-1217/compte2/besoins/delta-n/` (`README.md` + `d1-pilot-vergleich-tag.patch`) : nouveau lecteur `anschluss/vergleichTag.js` (LAUF_LESER), appelé par PilotBranche. Preuve rouge → vert dans le README. Sur cette branche, le banc D-1 reste `it.fails`, puisque le bug y est toujours. |
+| audit12 / GF | **corrigé derrière une clé AUS** | voir ci-dessous |
+
+**audit12, la GF et l'alerte grave.** Le concept ne nomme pas la GF, mais il renvoie au circuit de Josan :
+- l. 901 : « Alerte grave du terrain | **Circuit prioritaire prévu par Josan**, destinataires habilités et suivi | Accusé et traitement dans la voie métier prévue » ;
+- l. 918 : « Les voies d'alerte prioritaires **déjà définies par Josan** restent distinctes ».
+
+Ce circuit est la liste serveur d'`arbeitsunfall` : chefin, fuhrpark, verwaltung, einsatzleiter, qm (`20261213110500:45`).
+Le serveur ne la réduit jamais. Retirer la GF n'était donc pas juste.
+
+Correctif sous la clé `concept:v2_alarm_vorrang_1219` (AUS, fiche `docs/schalter/concept-v2-alarm-vorrang-1219.md`,
+Empfehlung: an). Clé AN, pour un dossier d'alerte grave (`prioritaet: true`) :
+- la voie métier agit toujours en premier (Einsatzleitung, « du ») ;
+- la GF est remise parmi les destinataires immédiats : même ensemble de profils que le serveur ;
+- les autres dossiers ne changent pas.
+
+Clé AUS : la sortie d'audit12 d'avant, à l'octet. Banc : `propagation/__tests__/alarm-vorrang-1219.test.js`. La clé
+est rangée dans `pilot/plan.js` ; `schalterManifest.json` et `fichenIndex.json` ont été régénérés par leurs scripts.
+
+**Rouges trouvés en passant (avant ce lot, non corrigés, à confier) :**
+- **D-4 (mineur, règle).** `sicht-1218` ④ est rouge sur ESSAI-N-PLUS : `ansicht/zwilling/echt.js` (déjà sur la pose n)
+  et `ansicht/zwilling/reel.js` (c2, F28) importent `anschluss/echt.js` hors de l'anschluss.
+- `pilot-173-174` : 3 fiches c2 ne sont pas dans le plan pilote (`concept-v2-kontinuitaet-experte-1219`,
+  `concept-v2-neuberechnen-1219`, `concept-v2-pilot-p3-1219`). Même rouge avant et après ce lot : la nouvelle clé y est rangée.
+- `pilot-1218`, `pilot-p3-1219` (8, « rouge de sens » déjà noté à ④ d'ESSAI-N-PLUS), `heute-woche-1218`,
+  `paie-garde-graphe-1219` : mêmes rouges avant et après ce lot.
+
+**Bancs de ce lot.** Chaque fichier seul, `--maxWorkers=1`, en UTC et à Berlin, mêmes comptes dans les deux fuseaux :
+
+| Banc | Résultat |
+|---|---|
+| `zwilling/relecture-delta-n-1219` | 8/8 |
+| `zwilling-graphe-1219` | 17/17 |
+| `zwilling-reel-1219` | 24/24 |
+| `kontinuitaet-experte-1219` | 28/28 |
+| `relecture-graphe-1219` | 4/4 |
+| `zwilling-403-c2-1219` | 8/8 |
+| `scripts/c2-403` | 7/7 |
+| `alarm-vorrang-1219` | 7/7 |
+| `audit12-1219` | 15/15 |
+| `pilot-profil-1219` | 27/27 |
+| `population-1219` | 46/46 |
+| `pilot-branche-1219` | 13/13 |
+| `pilotbranche/relecture-delta-n-1219` | 2 verts + 1 expected fail |
+| `keine-paie` | 351/351 |
+
+Manifeste et index des fiches : `--pruefen` à 0. Build factice (6 `VITE_SUPABASE_*` à faux) : OK, 0 hôte réel.
+Paie : aucun fichier ouvert. Fichiers épinglés : 0 ligne.

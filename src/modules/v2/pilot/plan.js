@@ -164,6 +164,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_zwilling_suite_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien und Steuerung auf den vier Modi" },
   { key: "concept:v2_abwaegung_rang_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter"]), was: "Eine Reihenfolge der Varianten (Abwägung und Rang)" },
   { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
+  { key: "concept:v2_alarm_vorrang_1219", phase: "vorbereitung", sieht: PLAN, was: "Schwere Meldung: Vorrangweg, Geschäftsführung sofort" },   // C2-CORRIGE-DELTA-N (I70)
   { key: "concept:v2_zwei_tabs_c2_1219", phase: "vorbereitung", sieht: PLAN, was: "Schutz gegen stilles Überschreiben zwischen zwei Tabs" },
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },

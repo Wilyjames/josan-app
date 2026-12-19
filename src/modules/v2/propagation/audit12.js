@@ -71,6 +71,30 @@ export function empfaengerFuer(d) {
   return liste.length ? liste : [...((d && d.reagieren) || [])];
 }
 
+// ------------------------------------------------------------------------------------------------------------------------
+//  C2-CORRIGE-DELTA-N (lot I70, 19.12.2026) — L'ALERTE GRAVE DU TERRAIN GARDE LE CIRCUIT PRIORITAIRE DE JOSAN.
+//  Concept 12.1 (JOSAN-Jumeau-numerique-V2.md l. 901) : « Alerte grave du terrain | Circuit prioritaire prévu par Josan,
+//  destinataires habilités et suivi | Accusé et traitement dans la voie métier prévue » ; 12.3 (l. 918) : « Les voies
+//  d'alerte prioritaires déjà définies par Josan restent distinctes ». Le circuit de Josan pour arbeitsunfall est la liste
+//  serveur `zwilling_ereignis_profile('arbeitsunfall')` = chefin, fuhrpark, verwaltung, einsatzleiter, qm (20261213110500:45),
+//  que le serveur ne réduit JAMAIS (exclue de l'extension par catalogue, 20261219503600). `empfaengerFuer` en retirait la GF
+//  (relecture RELECTURE-DELTA-N). Clé concept:v2_alarm_vorrang_1219 (AUS) : AN, pour un dossier d'alerte grave
+//  (`prioritaet: true` au catalogue), la voie métier agit toujours en premier (Einsatzleitung) et la direction du circuit
+//  serveur est REMISE parmi les destinataires immédiats ; AUS : `empfaengerFuer`, à l'octet.
+// ------------------------------------------------------------------------------------------------------------------------
+export const V2_ALARM_VORRANG_SCHALTER = "concept:v2_alarm_vorrang_1219";
+export function alarmVorrangAn(karte) {
+  try { return !!karte && typeof karte === "object" && karte[V2_ALARM_VORRANG_SCHALTER] === "an"; } catch { return false; }
+}
+/** Un dossier d'alerte grave (une cause au catalogue avec `prioritaet: true` : terrain_alarm). */
+export const vorrangAlarm = (d) => !!d && (d.ursachen || []).some((u) => (ereignisDef(u.typ) || {}).prioritaet === true);
+/** Les destinataires d'une alerte grave : ceux d'`empfaengerFuer` (voie métier en tête), puis la direction du circuit serveur. */
+export function empfaengerVorrang(d) {
+  const basis = empfaengerFuer(d);
+  const oben = ((d && d.reagieren) || []).filter((p) => LEITUNG_OBEN.includes(p) && !basis.includes(p));
+  return [...basis, ...oben];
+}
+
 /** Vocabulaire allemand de ce qui a changé (benachrichtigung.js WICHTIGE_AENDERUNGEN + NACHTRAG_AENDERUNG du fichier voisin des événements factures, C2-EVENTS-FACTURES ; non importé). */
 export const AENDERUNG_WORT = Object.freeze({
   anweisung: "Anweisung", datum: "Datum", empfaenger: "Empfänger", mengen: "Mengen", posten: "Posten", versionen: "Version",
@@ -144,7 +168,8 @@ export function abschlussStand(d, marken = {}) {
 export function signaleNachAudit12(dossiers = [], opts = {}, karte = null) {
   if (!audit12An(karte)) return signaleBilden(dossiers, opts);
   const liste = Array.isArray(dossiers) ? dossiers : [];
-  const umgestellt = liste.map((d) => ({ ...d, reagieren: empfaengerFuer(d) }));
+  const vorrang = alarmVorrangAn(karte);   // C2-CORRIGE-DELTA-N : AUS → empfaengerFuer pour tous, comme avant
+  const umgestellt = liste.map((d) => ({ ...d, reagieren: vorrang && vorrangAlarm(d) ? empfaengerVorrang(d) : empfaengerFuer(d) }));
   const jeId = new Map(umgestellt.map((d) => [d.id, d]));
   return signaleBilden(umgestellt, opts).map((s) => {
     const d = jeId.get(s.dossierId);

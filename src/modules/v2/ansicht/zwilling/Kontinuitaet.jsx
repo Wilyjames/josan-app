@@ -75,7 +75,7 @@ export function BueroUnterschied({ u }) {
       {u.leer ? <p className="v2e-leise" data-unterschied="gleich">{tt("Nichts hat sich geändert.")}</p> : <>
         {u.neu.length ? <p data-unterschied="neu"><b>{tt("Neu")} · {u.neu.length}</b> · {u.neu.join(", ")}</p> : null}
         {u.erledigt.length ? <p data-unterschied="erledigt"><b>{tt("Nicht mehr offen")} · {u.erledigt.length}</b> · {u.erledigt.join(", ")}</p> : null}
-        {u.frist.map((f) => <p key={f.titel} className="v2e-leise" data-unterschied="frist">{f.titel}: {tt(fristText(f.vorher))} → {tt(fristText(f.jetzt))}</p>)}
+        {u.frist.map((f, i) => <p key={f.id != null ? `id:${f.id}` : `n:${i}`} className="v2e-leise" data-unterschied="frist">{f.titel}: {tt(fristText(f.vorher))} → {tt(fristText(f.jetzt))}</p>)}
       </>}
       <p className="v2e-leise">{tt("Unverändert offen")}: {u.gleich}</p>
       {u.gueltig ? <p className="v2e-leise" data-gueltig="">{tt("Für die gewählte Abwesenheit")}: {u.gueltig.bleibt} {tt("gelten weiter")} · {u.gueltig.geaendert} {tt("anders eingeordnet")}</p> : null}
