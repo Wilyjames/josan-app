@@ -5,7 +5,7 @@
 //  vrai Chromium (Playwright, comme hotfix4-signatur-pad-layout) et l'on y
 //  joue les vrais gestes. Sans Chromium : le banc le dit et se tait.
 // ============================================================
-import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
@@ -67,10 +67,13 @@ async function zusammensetzen(quelle) {
     return await einSkript((zusatz) => rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : /\.json$/.test(id) && !id.includes("/node_modules/") ? { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" } : null; },
         // Les imports d'actifs Vite (`?url`, `?raw`, `?worker`, ex. le worker de pdf.js, src/lib/pdfjsLaden.js) ne se
         // chargent pas hors de Vite (UNLOADABLE_DEPENDENCY) : ils rendent un module vide, comme dans le harnais a2-ma-0607.
         // Un tel import faisait déjà échouer l'assemblage : aucune scène qui s'assemblait ne change.
+        // C (19.12, banc c2-maquette-zeit) : un import JSON (src/lib/fix403-gardes.json, fusion n°27) était émis HORS des
+        // enveloppes paresseuses de l'iife, avec 38 init_*() au niveau haut, AVANT la définition de init_logic$17
+        // (« init_logic$17 is not a function »). Rendu comme module JS (même contenu), il reste paresseux : bundle valide.
         resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
     }));
