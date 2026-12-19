@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { VerdiktChip } from "../Teile.jsx";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
-import { aktuellerLeser } from "../../anschluss/sicht.js";
+import { aktuellerLeser } from "../../anschluss/sicht.js"; import { appSupabase } from "../../kern/appTor.js";   // I107 : le client par la porte (A61), plus d'import de supabase.js (→ backendFlag → paie)
 import { bueroPorten, bueroFehlerText } from "./echt.js";
 import { seitBesuch, NICHT_GEMESSEN } from "./modell.js";
 import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, ECHT_SATZ } from "./reel.js";
@@ -28,7 +28,7 @@ const jetztMinute = () => Math.floor(Date.now() / 60000);
 async function rpcLesen(name, args) {
   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
   if (!bueroKonto()) throw nichtBueroFehler();   // C2-403-C2 : 403 pour MA / sans profil (AUDIT-403-C2) → aucun appel, « nicht gelesen »
-  const { supabase } = await import("../../../../supabase.js");
+  const supabase = appSupabase(); if (!supabase) throw Object.assign(new Error("nicht gelesen"), { code: "porte" });   // porte vide (banc, app pas chargée) : « nicht gelesen »
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw error;
   return data;

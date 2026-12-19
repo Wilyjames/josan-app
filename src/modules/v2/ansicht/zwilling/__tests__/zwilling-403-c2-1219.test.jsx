@@ -27,7 +27,8 @@ function rpcLesenAus(datei, laden) {
   const src = lies(datei);
   const m = src.match(/async function rpcLesen\(name, args\) \{\n([\s\S]*?)\n\}\n/);
   if (!m) throw new Error(`rpcLesen introuvable dans ${datei}`);
-  const koerper = m[1].replace(/await import\(["'][^"']*supabase\.js["']\)/, "await laden()");
+  const koerper = m[1].replace(/await import\(["'][^"']*supabase\.js["']\)/, "await laden()")
+    .replace(/const supabase = appSupabase\(\);/, "const { supabase } = await laden();");   // I107 : ReelModi lit le client par la porte (A61)
   expect(koerper).toContain("await laden()");
   // eslint-disable-next-line no-new-func
   return new Function("bueroKonto", "nichtBueroFehler", "laden", `return async function rpcLesen(name, args) {\n${koerper}\n};`)(bueroKonto, nichtBueroFehler, laden);
@@ -85,7 +86,9 @@ describe("C2-403-C2 ② le texte réel de rpcLesen : aucun appel hors bureau", (
       const g = src.indexOf("if (!bueroKonto()) throw nichtBueroFehler();");
       expect(g, datei).toBeGreaterThan(0);
       expect(src.indexOf("if (!bueroKonto())", g + 1), datei).toBe(-1);
-      expect(g, datei).toBeLessThan(src.indexOf('await import("../../../../supabase.js")'));
+      const laden = ['await import("../../../../supabase.js")', "appSupabase()"].map((x) => src.indexOf(x)).filter((i) => i >= 0);   // I107 : ReelModi lit le client par la porte (A61)
+      expect(laden, datei).toHaveLength(1);
+      expect(g, datei).toBeLessThan(laden[0]);
       expect(src.match(/\.rpc\(/g), datei).toHaveLength(1);
     }
   });
