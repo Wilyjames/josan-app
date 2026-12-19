@@ -117,4 +117,4 @@ progress : 2026-12-18T21:10:23Z ARRÊT sur ordre de la coordination (pose k déj
 4. « C LOT 24 PRÊT reprise/c24-garde-f-1217 <sha> » à session_016ocQJatBBaZirdExaWcnyL : UTC, Berlin, build, tableau des rouges restants.
 5. C26 LIVRÉ (b3d060a6f5, message envoyé). Ne pas coder les trous sans accord de la coordination.
 
-_Mis à jour : 2026-12-19T00:43:57Z UTC — 01:43 Berlin_
+_Mis à jour : 2026-12-19T00:54:05Z UTC — 01:54 Berlin_
