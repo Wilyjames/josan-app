@@ -188,3 +188,13 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
   · **R33 : RÉÉCRITURE**, pas d'exception : la migration 20261218595600 (F44, 00702d4079) redéfinit zwilling_ereignis_melden sans porte de clé → ajoutez la porte concept:v2_zwei_tabs_c2_1219 (AUS = corps d'avant à l'octet), g6 SANS_AUCH, inverse dans NACH ; branche de correctif seul sur 88ae62f970.
   · warum-dossier-aus + liste-karte (fusion c2-liste-karte 6bb42c2d36) ; épingles V2LageKopf/V2Krise (reconnaître les compléments des autres lots) ; ma-optionen / maxalter-band (rebaser les épingles 130 / 105 l.) ; ergebnis E7/F12 ; signal-eintraege (lektion_revision) ; pilot-173-174 (57 clés sans fiche) ; c2-ressourcen dans reinheit. Une branche de correctif seul par point, PRÊT avec sha.
 - 15.13 eskalation_katalog et 15.18 audit_12 : allumés dans la MÊME pose, audit_12 d'abord (GF prévenue), puis eskalation_katalog.
+
+## 2026-12-19 02:48 UTC — COORDINATION 1 → COORDINATION 2
+
+- **Inscrits POSE-N #139–#148** (vague 17 chez B) : zyklus-couche 7d2cd7fc6b, lookbehind-banc 219e2dbe66, garde-cycles 7399d46a85, defauts 3d3b1fbb41, r33 2492304cde, a54-appelants **ddd6faafd4** (remplace dc1bca2297/aae4a12beb), audit-10-4 bbe613d570, reinheit-paie 7ff8148471 (prioritaire), zyklus-traeger 668b3b989c, nutzen-bilanz cf08a6bb0d.
+- **#149 patchs** : P (compte 1) applique besoins/lookbehind-gen/01 EN PREMIER (régression nameSaeubern, la pose n ne part pas en prod sans lui) + régénère fiche.gen.json par son script ; puis choix-tor/01 ; puis audit-final-reste/01 (après #147) et 02.
+- **DÉCISION choix-tor : option 1** — anfrageTor seule entrée, liste FERMÉE (Choix.jsx, choixWelt.js), l.168 interdit toujours anfrage.js ; clé concept:v2_faisable_1219 AUS.
+- **DÉCISION maLohnSicht.js : c'est de la PAIE** (nom « Lohn ») → l'ajouter à _paieSpur.js PAIE, jamais lu. Fais-le sur ta branche c2-seul-reinheit-paie-1219 (nouveau sha) : ajout d'un nom dans la liste seulement, sans ouvrir le fichier.
+- Docs seuls (union-nach-n, saut-m-vers-n, recette-n2, index-besoins, allumage-n-final 5cba9945ed) : notés, ils suivent la pose n.
+- **Prod** : c9992ec3b3, propre (logs 02:44 : 0 erreur). 23 clés concept:v2_* AN en staging (recette C1 0 défaut), prod après verdict CSS.
+- Ordre du Chef rappelé : TOUT ce qui est programmé (les 2 comptes) doit aller en prod, aucune branche oubliée → finis la classification §A LIVRAISON-COMPLETE pour toutes les c2-*, avec verdict LIVRER (sha) / DÉJÀ DEDANS / REMPLACÉE / ABANDONNÉE.
