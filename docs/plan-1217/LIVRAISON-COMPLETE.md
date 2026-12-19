@@ -421,6 +421,12 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-relecture-sql-c2-1219 | 59e178f261 | **LIVRER** — I138b, 2 commits, relecture QUELLEN conseillée (SQL) ; POSE-N candidat |
 | reprise/c2-rouges-tete-2-1219 | f413f54134 | **LIVRER après recoupe** avec #149 choix-tor/01 (I145 mesure) — PRETS I128 |
 (reprise/planspiel2-fil-1219 481fcbdc76 : pas une branche c2, verdict au compte 1.)
+| reprise/c2-int-pilot-plan-1219-f5 | ae5ba1f405 | LIVRER → POSE-N 218 (proposé) | chaîne pilot-branche-f5 ⊂ pilot-p3-f5 ⊂ sens-essai-n-f5 ⊂ pilot-plan-f5, rebasée : seul conflit fichenIndex (généré) ; REMPLACE #207 |
+| reprise/selbst-vertretung-ende-a56-1219 | bde3c24e5a | LIVRER → POSE-N 219 (proposé) | A56 (a) migration 620000 zwilling_vertretung_bis_lesen (lecture seule) + inverse + NACH ; conflits : liste NACH de vertretung-pglite, état V2-SELBST.md |
+| reprise/v2-a8-ergebnis-echt-1219 | 85fa90b5cb | LIVRER → POSE-N 220 (proposé) | Ergebniskontrolle sur données réelles (concept:v2_ergebnis_echt_1219 AUS) ; seul conflit fichenIndex |
+| reprise/c2-int-sens-essai-n-1219-f5 | fb8b7a4244 | DÉJÀ DANS #218 | ancêtre de ae5ba1f405 |
+| reprise/c2-int-pilot-p3-1219-f5 | 781a050f80 | DÉJÀ DANS #218 | ancêtre |
+| reprise/c2-int-pilot-branche-1219-f5 | 679c417636 | DÉJÀ DANS #218 | ancêtre |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
