@@ -46,3 +46,24 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 ## Bancs
 - `src/__tests__/natif-garde-1219.test.js` (17) : rolldown, vite build (configFile:false), esbuild (build, context, buildSync, require) et rollup, sur des fichiers SYNTHÉTIQUES de os.tmpdir(). Résultats : neutre → passe et lu par Node ; src/lib/lohn.js (existe) → REFUS ; « lohn » au milieu → REFUS ; PGlite (spécifieur, chemin) → REFUS.
 - `src/__tests__/natif-ausschluss-1219.test.js` (3) : le .json est égal au calcul ; un dépôt git synthétique donne les verdicts attendus, et aucune lecture de paie n'est tentée.
+
+## Corrections après relecture (K-REVUE-3, refus léger 22:26Z)
+- D1 (outil) : un site dont une entrée n'est pas littérale est marqué « dyn », et un banc « dyn » n'est jamais ii-0. Sont « dyn » :
+  - `input` / `entryPoints` / `entry` / `stdin` avec une valeur non littérale ;
+  - un build natif lancé dans un processus fils ;
+  - un appel `buendeln*(…)`.
+  Cas ajouté au banc synthétique (e.test.js).
+- D2 (outil) :
+  - `deno bundle|compile` et `bun build|run` sont dans le pré-grep et dans les formes NON protégées ;
+  - « protégé » exige que le CODE, hors commentaires, appelle un outil que la garde enveloppe : import d'esbuild, rolldown, rollup ou vite, `buendeln*()`, `vite build`, `npm run build`, CLI `vite.js build` ;
+  - netz-1c-deno → SORTI. Cas f.test.js.
+- Pré-grep de l'outil = celui de la règle NATIF (COORD3 22:22Z + 22:26Z).
+- R1 (wache), REFUS + journal :
+  - à la résolution : CLI rolldown (bin/cli.mjs, dist/cli.mjs) et CLI rollup (dist/bin/rollup) ; `@rolldown/binding-*` et `@esbuild/*` chargés hors de leur propre paquet ; `rolldown/experimental` scan et dev (le reste du module passe, vite en a besoin) ;
+  - dans child_process (spawn, spawnSync, execFile, execFileSync, fork, exec, execSync, process.execve) : une commande ou un fichier qui nomme le binaire esbuild (esbuild/bin/esbuild, @esbuild/…/bin/esbuild, .bin/esbuild, npx esbuild), le CLI rolldown ou le CLI rollup ;
+  - seule exception : le service d'esbuild lancé par sa propre API (enveloppée). Il est reconnu par l'appelant immédiat dans la pile, en sautant les couches de garde connues par chemin exact (bank-wache, scripts/paie-garde*.mjs, src/__tests__/setup-paie-wache.mjs).
+- R2 : les contre-épreuves sont écrites dans `scripts/natif-mutanten-1219.mjs`, à lancer seulement dans un worktree jetable.
+  - Mutants : A (pas d'enveloppe), B (pas de greffons), C (pas de « nach »), D (pas de « vor » chez esbuild), R (pas de refus R1), T (outil sans test du nom).
+  - Le cas R2 est ajouté : un greffon esbuild de l'appelant rend un contenu pour un chemin « lohn » sans rien lire ; seul « vor » le refuse (mutant D → rouge).
+- R4 : asset `new URL("./a/xLohnY.svg", import.meta.url)` dans vite build. Le banc exige l'échec du build OU le refus au journal, et vérifie que le marqueur ne sort jamais (en pratique : refus avalé par vite, présent au journal).
+- R3 (limite commune, comme toutes les gardes) : un contenu de paie sous un nom NEUTRE n'est pas vu. La détection se fait par le nom.
