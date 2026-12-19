@@ -1,0 +1,637 @@
+{
+  "name": "pose-n-390",
+  "prod": "ist-prod.json",
+  "prodSchluessel": 1734,
+  "dazu": [
+    "concept:planspiel_1215",
+    "planspiel:liste_1218",
+    "planspiel:innen_ansicht_1218",
+    "planspiel:innen_wochenplan_1218",
+    "concept:v2_ecran_terrain_1217",
+    "concept:v2_echte_daten_1217",
+    "fix:v2_leitung_kennung_1219"
+  ],
+  "rollenAusRolePermissions": [
+    "administrator",
+    "geschaeftsfuehrung",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "materialwirtschaft",
+    "ln_manager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "projektmanager",
+    "qualitaetsmanagement"
+  ],
+  "buero": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "projektmanager",
+    "qm"
+  ],
+  "ohneKonto": [],
+  "personen": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "selbst": "P1",
+  "faelle": [
+    {
+      "id": "mitarbeiter-390",
+      "profil": "mitarbeiter",
+      "selbst": "P1",
+      "tabs": [
+        "ma-tab-heute",
+        "ma-tab-plan",
+        "ma-tab-stunden",
+        "ma-tab-chat",
+        "ma-tab-tank",
+        "ma-tab-material"
+      ],
+      "planspiel": false,
+      "schritte": [
+        {
+          "tab": "ma-tab-heute",
+          "offen": true,
+          "wo": "ma-tab-heute",
+          "du": true,
+          "andere": [],
+          "sakraNamen": [],
+          "sakraOrt": [],
+          "sakraMotiv": [],
+          "andereZeilen": [],
+          "motiv": [],
+          "abwesenheitWort": false
+        },
+        {
+          "tab": "ma-tab-plan",
+          "offen": true,
+          "wo": "ma-tab-plan",
+          "du": true,
+          "andere": [],
+          "sakraNamen": [
+            "P3"
+          ],
+          "sakraOrt": [],
+          "sakraMotiv": [],
+          "andereZeilen": [
+            "Sakra: P3 ⭐"
+          ],
+          "motiv": [],
+          "abwesenheitWort": false
+        }
+      ],
+      "planspielNachTabs": false,
+      "leitungKarte": false,
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-master-390",
+      "profil": "master",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-chefin-390",
+      "profil": "chefin",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-teamleiter-390",
+      "profil": "teamleiter",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-einsatzleiter-390",
+      "profil": "einsatzleiter",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-statistiker-390",
+      "profil": "statistiker",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-kraftstoff-390",
+      "profil": "kraftstoff",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-fuhrpark-390",
+      "profil": "fuhrpark",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-verwaltung-390",
+      "profil": "verwaltung",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-lohn-390",
+      "profil": "lohn",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-material-390",
+      "profil": "material",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-lnb-390",
+      "profil": "lnb",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-unterkunft-390",
+      "profil": "unterkunft",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-fahrgemeinschaft-390",
+      "profil": "fahrgemeinschaft",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-projektmanager-390",
+      "profil": "projektmanager",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-qm-390",
+      "profil": "qm",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": false,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": true,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": "neu · V2 Heute auf den Baustellen 1 zu bestätigen zu bestätigen v2·91c6 Baustelle BÜ Wiesloch Sa 19.12., 14–22 Uhr · Team 300 + 100 Team besetzbar, aber noch zu bestätigen: P5 (300: Nachweis für 300 noch nicht geprüft, Verfügbarkeit nicht erklärt); P1 (100: Nachweis für 100 noch nicht geprüft, Verfügbarkeit nicht erklärt). · 3 weitere Gründe Mitarbeiter-Dokumente: nicht gelesen Schulungen: nicht g",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    }
+  ],
+  "pageerror": [],
+  "fremd": [],
+  "gruen": true
+}
