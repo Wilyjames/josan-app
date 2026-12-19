@@ -1,7 +1,7 @@
 # V2 · Registre de livraison (concept 4.4) — GÉNÉRÉ
 
 > Généré par `node scripts/v2-registre/registre.mjs` — ne pas modifier à la main. `--check` vérifie qu'il est à jour.
-> Production (code) : `origin/reprise/pose-1217-k` @ 84201a787f · Intégration : `origin/reprise/pose-1217-l` @ bc08d40506.
+> Production (code) : `origin/reprise/pose-1217-k` @ 84201a787f · Intégration : `origin/reprise/pose-1217-l` @ 975579de5c.
 > read_from : `docs/v2-1216/registre/read_from.json` (lu le 2026-12-18T15:40+01:00, prod et staging, lecture seule).
 > Tests : Lauf nicht gelesen (seule la présence des bancs dans la production est démontrée) · C26 : nicht gelesen.
 
@@ -13,7 +13,7 @@ aktiviert = la clé principale vaut « an » dans read_from de prod ; beobachtet
 
 | Fonction | Stand | Revision | Module · Écran (hôte) | Clé principale | Clés dépendantes | Profil (Fiche) | Migration | Bancs (dans prod / total) | Staging | Prod (Aktivierung) | Intégration | Rückweg | Cas de recette (sha testé, UTC · Berlin) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| anschluss | **codiert** | 798234ff09 2026-12-18 | 32 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_ecran_selbst_1217`, `concept:v2_quellen_zeit_1218`, `concept:v2_signal_zustaende_1218`, `concept:v2_signale_1218`, `hotfix:abdeckung_1214`, `perf:lauf_worker_1218` | wie die V2-Bildschirme, die rechnen (Lage, Wochenplan, Dossier, Vergleich, Krise), nur lesend. | keine | 16/21 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) | kein Fall im Katalog |
+| anschluss | **codiert** | 35dbb8c547 2026-12-18 | 32 Dateien · `src/lib/assistent/wissen/stellen.js`, `src/modules/signale1216/anbindung.js` | `concept:v2_echte_daten_1217` | `concept:v2_assistent_1218`, `concept:v2_ecran_selbst_1217`, `concept:v2_quellen_zeit_1218`, `concept:v2_signal_zustaende_1218`, `concept:v2_signale_1218`, `hotfix:abdeckung_1214`, `perf:lauf_worker_1218` | wie die V2-Bildschirme, die rechnen (Lage, Wochenplan, Dossier, Vergleich, Krise), nur lesend. | keine | 16/21 | AUS | AUS | nein | Schlüssel AUS (Fiche: Rückweg) | kein Fall im Katalog |
 | ansicht · lage | **getestet** | b2c5524e49 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_lage_1217` | — | Geschäftsführung und Administrator — der Leitstand, über dem die Zeile steht, erscheint nur für die Profile chefin und master (`src/modules/smart/components/Lage.jsx:432`). | keine | 6/9 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) | vert @84201a787f : R34 20/20·20/20 |
 | ansicht · wochenplan | **getestet** | ad7037a608 2026-12-18 | 4 Dateien · `src/modules/zwillingRegler/f5bAppHosts.js` | `concept:v2_ecran_wochenplan_1217` | — | Profile mit der Ansicht „plan“ (Wochenplan, `src/legacy/App.jsx:5724` über `PlanZwilling`) — die Profilliste des Menüs (NAVG) ist hier nicht ausgewertet. | keine | 4/8 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) | vert @84201a787f : R34 20/20·20/20 |
 | ansicht · dossier | **getestet** | 46892ad945 2026-12-18 | 6 Dateien · `src/modules/zwillingRegler/leitstand/Leitstand.jsx` | `concept:v2_ecran_dossier_1217` | — | wie seine Hosts: Lage (Geschäftsführung, Administrator) und Wochenplan (Profile mit der Ansicht „plan“) — nur auf der Kopie, schreibt nichts. | keine | 7/12 | AUS | AUS | ja | Schlüssel AUS (Fiche: Rückweg) | vert @84201a787f : R34 20/20·20/20 |
