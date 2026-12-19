@@ -39,3 +39,9 @@ Bancs : `src/__tests__/entlasten-1215/entlasten-1215.test.jsx` (UTC et Europe/Be
 `entlasten-1215-browser.test.js` (Chromium, app réelle, carte de prod, 390 / 1440 / 2560 : accueil, blocs repliés avec
 leur ligne, déplier / replier au clavier, défilement effectif, aucun débordement horizontal). Captures :
 docs/captures/entlasten-1215/. Données inventées (« (erfunden) »). Aucune donnée de paie.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — In der Ziel-Karte ausdrücklich « aus » gesetzt; Wiedereinschalten ist eine Entscheidung des Chefs.
+- **Profil** : jedes Profil: Lage und Wochenplan falten Blöcke ein; der Mitarbeiter sieht die Begrüßung in seiner Zeile.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
