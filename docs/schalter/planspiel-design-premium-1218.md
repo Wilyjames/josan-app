@@ -28,3 +28,14 @@ N'agit que là où le Planspiel est allumé (concept:planspiel_1215 « an » : o
 **Bancs** : `src/modules/planspiel1215/host/__tests__/design-1218.test.js` (la clé ; la feuille : chaque règle vise la porte, police de l'app, pas de px, aucun texte ni hôte, un seul !important ; la feuille posée avant le pouls ; les règles de la ville sous [data-pl-design]), `src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-aus-octet-design.test.jsx` (AUS : la scène et la porte à l'octet ; AN : le rendu ne change pas), `src/modules/planspiel1215/host/__tests__/design-browser-1218.test.js` (Chromium : AUS ; AN à 1280 — de bord à bord, îlots sans chevauchement, onglets cliquables, aucune étiquette sous le verre ; 390 / 768 / 1024 / 1280 / 1440 / 1920, clair et sombre, fiche ouverte ; plein écran ; captures).
 
 **Captures** : `docs/plan-1217/planspiel-design/avant/` (le Planspiel actuel) et `docs/plan-1217/planspiel-design/apres/` (clé AN), même scène (?p=chefin&an=1&pult=1&live=1), 390 et 1280, clair et sombre, échelle 2, la fenêtre (comme « avant »). Les autres largeurs de la règle (768, 1440, 1920, clair et sombre, échelle 1) : `docs/plan-1217/planspiel-design/apres/largeurs/`.
+
+**Correction 19.12. (PLANSPIEL, lot FIL E3 ; mesurée dans Chromium)** — l'en-tête en bloc (≤ 72rem) se recouvrait ;
+`plan-app.css` (règle MONTAGES E5) :
+- au téléphone (≤ 47.5rem), avec le bouton « Quartiere » au bout de la rangée du titre : le titre prend au moins la hauteur du
+  bouton (2,75rem, texte centré), ce qui suit (Zeitleiste, journal E3) passe dessous — avant : le bas du bouton (11 px) était
+  couvert à 360 / 390 / 414 ;
+- en plein écran (≤ 72rem) : le titre descend sous la rangée des outils, comme hors plein écran — avant : il recouvrait
+  « Alles finden » et −/+ dès 48rem (768 : 1 425 et 947 px²) et « Quartiere » (3 345 px²).
+Banc : `src/modules/planspiel1215/host/__tests__/seit-browser-1218.test.js` ⑦ ⑧ (titre, Zeitleiste, journal fermé et ouvert,
+outils : aucun recouvrement ; 360 / 390 / 768 / 1280 / 1440 / 1920, normal et plein écran). AUS : rien (règles sous
+`[data-pl-design]`).

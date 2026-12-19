@@ -20,6 +20,17 @@
     el.setAttribute("data-art", art);
     el.innerHTML = `<i aria-hidden="true">${ZEICHEN[art]}</i><span>${PL.esc(String(st.text))}</span>`;
   };
+  // JUMEAU LIVE 1218 · E3 (planspiel:seit_blick_1218) : la place du journal « Seit deinem letzten Blick » dans l'en-tête, entre le titre
+  // et les outils ; posée à la demande de l'hôte (host/seitHost.jsx, clé AN) qui y monte <SeitBlick/>. AUS : personne ne l'appelle.
+  PL.seitPlatz = () => {
+    const w = window.PL_WURZEL, kopf = w && w.querySelector ? w.querySelector(".pl-kopf") : null;
+    if (!kopf) return null;
+    let el = kopf.querySelector(".pl-seit-platz");
+    // en dernier dans l'en-tête : sous le titre et la Zeitleiste quand l'en-tête est en bloc ; après les outils quand il est en
+    // rangée — ouvert, le journal descend sur la ville sans jamais couvrir un outil
+    if (!el) { el = document.createElement("div"); el.className = "pl-seit-platz"; kopf.appendChild(el); }
+    return el;
+  };
   // le pouls a pu démarrer avant la ville : il se montre dès qu'elle est là
   try { if (window.PL_PULS && typeof window.PL_PULS.stand === "function") PL.liveZeigen(window.PL_PULS.stand()); } catch (e) { /* sans pouls */ }
 })();
