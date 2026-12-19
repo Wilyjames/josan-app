@@ -1,4 +1,5 @@
-42dc6dfa54357a3c6e4ecd1aac1d1a20debccd01
+caa573cb955a94a3bd3237e928d4f5bf01574806
+# 2026-12-19T08:27Z caa573cb95 = 42dc6dfa54 + RACCORD hotfix UUID cea3d43f3d (clé namen_verdikt déjà AN), smoke 8/8 staging+prod
 # 2026-12-19T08:17Z 42dc6dfa54 = 5ad3b1a410 + DOSSIER lot C Zeitbefund (clé kein_falsches_gruen déjà AN), smoke 8/8 staging+prod
 # 2026-12-19T07:57Z 5ad3b1a410 = a103c886b1 + DOSSIER lot B 55817bfd2a (faux verts, clé kein_falsches_gruen déjà AN), smoke 8/8 staging+prod
 # 2026-12-19T07:53Z a103c886b1 HOTFIX I165 namenSicht (RACCORD), sur e4371fd176, bundle index-Con1lC3T.js, smoke 8/8 staging+prod, aucune clé
