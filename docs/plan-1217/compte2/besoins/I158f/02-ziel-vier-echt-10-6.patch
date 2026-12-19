@@ -1,0 +1,134 @@
+diff --git a/src/__tests__/c2-echt-rouges-1219/steuerung-ziel-echt-10-6.test.jsx b/src/__tests__/c2-echt-rouges-1219/steuerung-ziel-echt-10-6.test.jsx
+new file mode 100644
+index 0000000000..1902e95705
+--- /dev/null
++++ b/src/__tests__/c2-echt-rouges-1219/steuerung-ziel-echt-10-6.test.jsx
+@@ -0,0 +1,69 @@
++// ============================================================
++//  C2-ECHT-ROUGES (I158f, patch besoins/I158f/02) · §10.6 l.814 « même objectif côte à côte » (Gleiches Ziel, vier
++//  Blickwinkel) sur VRAIES données. Clé concept:v2_echte_daten_1217 = "an" (chaîne) + concept:v2_ecran_steuerung_1218 +
++//  concept:v2_ziel_echt_1218. L'écran joué est celui de l'app, V2Steuerung (ansicht/zwilling/V2Zwilling.jsx), avec son VRAI
++//  lecteur : useZielEcht → echtesZiel(appStand) (anschluss/zielEcht.js). État de l'app simulé (_echtWelt.js, inventé),
++//  déposé par le vrai relais appStandMelden ; profil einsatzleiter.
++//  ROUGE sur 2357025d7f : HOTFIX7 (2f742e3f78) rend ZielVier null dès que echte_daten est AN — la version RÉELLE disparaît
++//  avec l'exercice (ziel-echt-1218 « AN : l'écran Steuerung montre le plan réel » est rouge). VERT avec le patch.
++//   ① echte_daten « an » : le bloc réel (data-v2-ziel-echt), Angestrebt en Std., « Bei Störung · die Person mit den meisten
++//      Std. », aucune trace de l'exercice (erfunden, Kopie, Baustellen A/B/C), 0 [data-v2-kopie] ;
++//   ② source manquante : « nicht gelesen », aucun chiffre ;
++//   ③ contre-épreuve : echte_daten AUS → l'exercice revient, le juge ROUGIT.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import { V2Steuerung } from "../../modules/v2/ansicht/zwilling/V2Zwilling.jsx";
++import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
++import { _laufLeeren } from "../../modules/v2/anschluss/echt.js";
++import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
++import { alsProfil, rechteLeeren } from "../../modules/v2/anschluss/__tests__/_rechte.js";
++import { ECHTE_DATEN, echtPruefen, kopieImHtml, htmlText } from "./_echt.js";
++
++const ECRAN = { "concept:v2_ecran_steuerung_1218": "an", "concept:v2_ziel_echt_1218": "an" };
++const KOPIE = ["Übung auf erfundenen Daten", "A, B und C vollständig besetzen", "S1 fällt aus", "48 Std."];
++const block = () => { const html = r(h(V2Steuerung, { tabs: [] })); const i = html.indexOf('data-anker="v2.steuerung.ziel"'); const b = i < 0 ? "" : html.slice(i); return { html: b, text: htmlText(b), kopie: kopieImHtml(html) }; };
++
++beforeEach(() => {
++  vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-15T09:30:00Z"));
++  _appStandLeeren(); _laufLeeren(); alsProfil("einsatzleiter");
++  schalterLeserSetzen(() => ({ ...ECRAN, [ECHTE_DATEN]: "an" }));
++});
++afterEach(() => { _appStandLeeren(); _laufLeeren(); rechteLeeren(); schalterLeserSetzen(null); vi.useRealTimers(); });
++
++describe("§10.6 — echte_daten « an » : quatre angles sur le plan réel", () => {
++  it("écran monté non vide : le bloc « Gleiches Ziel, vier Blickwinkel » est là, en version réelle", () => {
++    expect(appStandMelden(echtStand())).toBe(true);
++    const b = block();
++    expect(b.text).toContain("Gleiches Ziel, vier Blickwinkel");
++    expect(b.html).toContain("data-v2-ziel-echt");
++  });
++  it("valeurs réelles, aucune trace de l'exercice, 0 [data-v2-kopie], aucun nom", () => {
++    appStandMelden(echtStand());
++    const b = block();
++    expect(echtPruefen(b, { zeigt: ["Angestrebt", "Bei Störung · die Person mit den meisten Std. fällt aus", "Beste vergleichbare Woche"], nie: KOPIE })).toEqual([]);
++    expect(b.text).not.toMatch(/erfunden|Kopie|Baustellen? [ABC]\b|Person MA-0\d/);
++  });
++});
++
++describe("§10.6 — source manquante : « nicht gelesen », aucun chiffre", () => {
++  it("relais vide : le bloc réel dit « nicht gelesen », aucune valeur de l'exercice", () => {
++    const b = block();
++    expect(echtPruefen(b, { leer: "nicht gelesen", nie: KOPIE })).toEqual([]);
++    expect(b.html).toContain("data-v2-ziel-echt");
++    expect(b.text).not.toMatch(/\d+ Std\./);
++  });
++});
++
++describe("contre-épreuve — Kopie forcée (echte_daten AUS) → le juge rougit", () => {
++  for (const [name, w] of [["absente", undefined], ["« AN »", "AN"], ["vide", ""]]) {
++    it(`echte_daten ${name} : l'exercice revient`, () => {
++      schalterLeserSetzen(() => ({ ...ECRAN, ...(w === undefined ? {} : { [ECHTE_DATEN]: w }) }));
++      appStandMelden(echtStand(), { an: () => true });
++      const f = echtPruefen(block(), { zeigt: ["Bei Störung · die Person mit den meisten Std. fällt aus"], nie: KOPIE });
++      expect(f.some((x) => /valeur de la Kopie/.test(x))).toBe(true);
++    });
++  }
++});
+diff --git a/src/modules/v2/anschluss/__tests__/ziel-echt-1218.test.jsx b/src/modules/v2/anschluss/__tests__/ziel-echt-1218.test.jsx
+index 3f157207b7..3bf41820ff 100644
+--- a/src/modules/v2/anschluss/__tests__/ziel-echt-1218.test.jsx
++++ b/src/modules/v2/anschluss/__tests__/ziel-echt-1218.test.jsx
+@@ -30,7 +30,7 @@ describe("concept 10.6 — quatre angles sur le plan réel", () => {
+     expect(s.ziel.gemessen).toBe(true); expect(s.ziel.wert).toMatch(/Std\.$/);
+     expect(s.historisch.gemessen).toBe(false); expect(s.historisch.satz).toMatch(/^Nicht gelesen/);
+     expect(s.kuenftig.gemessen).toBe(false); expect(s.kuenftig.satz).toMatch(/nicht gemessen\.$/);
+-    expect(s.stoerfall.satz).toMatch(/Kopie, nichts geändert/);
++    expect(s.stoerfall.satz).toMatch(/nur durchgerechnet, nichts geändert/);   // I158f : HOTFIX7, jamais « Kopie » avec les données réelles
+     expect(s.stoerfall.gemessen).toBe(true);
+     const zahl = (t) => Number(String(t).replace(/\./g, "").replace(",", ".").replace(/[^\d.]/g, ""));
+     const bereit = zahl(s.ziel.satz);
+diff --git a/src/modules/v2/anschluss/zielEcht.js b/src/modules/v2/anschluss/zielEcht.js
+index d67a0e8161..f194771d4f 100644
+--- a/src/modules/v2/anschluss/zielEcht.js
++++ b/src/modules/v2/anschluss/zielEcht.js
+@@ -66,7 +66,7 @@ export function echtesZiel(stand, { heute = "", L = null } = {}) {
+       { id: "ziel", titel: "Angestrebt", wert: std(gefordert), gemessen: true, satz: `Heute bereit: ${std(bereit)}.` },
+       NG_WOCHE, NG_KUENFTIG,
+       k ? { id: "stoerfall", titel: "Bei Störung · die Person mit den meisten Std. fällt aus", wert: std(stoer), gemessen: true,
+-        satz: `Statt ${std(bereit)} bereit; sie trägt ${std(k.minuten)} dieser Woche (Kopie, nichts geändert).` }
++        satz: `Statt ${std(bereit)} bereit; sie trägt ${std(k.minuten)} dieser Woche (nur durchgerechnet, nichts geändert).` }
+         : { id: "stoerfall", titel: "Bei Störung", wert: null, gemessen: false, satz: "Niemand ist in dieser Woche eingeteilt: nicht gemessen." },
+     ],
+   };
+diff --git a/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx b/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
+index 06d0738356..a0c6c6b2e2 100644
+--- a/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
++++ b/src/modules/v2/ansicht/zwilling/V2Zwilling.jsx
+@@ -32,7 +32,7 @@ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
+ import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
+ import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
+ import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
+-import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand } from "./zielEcht.jsx";
++import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx";
+ import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
+   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
+ 
+@@ -47,7 +47,7 @@ function UebungBand() {
+ }
+ 
+ // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
+-function ZielVier() { if (kopieGesperrt()) return null;
++function ZielVier() { if (kopieGesperrt() && !zielEchtAn()) return null;   /* I158f : la version RÉELLE (concept:v2_ziel_echt_1218) reste ; l'exercice seul est masqué */
+   const z = useZielEcht(useMemo(() => zielVergleich(), []));   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet)
+   return (
+     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
+diff --git a/src/modules/v2/ansicht/zwilling/zielEcht.jsx b/src/modules/v2/ansicht/zwilling/zielEcht.jsx
+index b0bf99b14e..9c2bfe1ba1 100644
+--- a/src/modules/v2/ansicht/zwilling/zielEcht.jsx
++++ b/src/modules/v2/ansicht/zwilling/zielEcht.jsx
+@@ -32,5 +32,5 @@ export function useZielEcht(z, { an = zielEchtAn } = {}) {
+ /** À la place du bandeau « Übung » : données réelles → le bandeau de la copie réelle ; sinon `alt` (le bandeau d'hier). */
+ export function zielBand(z, alt) {
+   if (!z || !z.echt) return alt;
+-  return <p className="v2e-leise" data-v2-ziel-echt="">{tt(z.verweigert ? "Keine Berechtigung für den Wochenplan." : "Echte Daten · nur lesen · Störung nur auf der Kopie gerechnet, nichts wird geändert.")}</p>;
++  return <p className="v2e-leise" data-v2-ziel-echt="">{tt(z.verweigert ? "Keine Berechtigung für den Wochenplan." : "Echte Daten · nur lesen · Störung nur durchgerechnet, nichts wird geändert.")}</p>;
+ }

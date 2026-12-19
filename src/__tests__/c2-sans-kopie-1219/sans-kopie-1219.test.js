@@ -37,11 +37,11 @@ const OHNE_FIX = process.env.SANS_KOPIE_OHNE_FIX === "1";
 
 /** Les écarts qui restent sur la branche c2 : code C1 ou zone interdite, corrigés par un patch de besoin (relevé du 19.12).
  *  « scène · écran » → patch. Un écart de plus, ou de moins, fait échouer le banc (la liste se tient à jour). */
-export const BESOIN_C1 = {
-  "D · stadt": "01-stadt", "E · stadt": "01-stadt", "F · stadt": "01-stadt",
-  "D · szenarien": "02-szenarien", "E · szenarien": "02-szenarien", "F · szenarien": "02-szenarien",
-  "F · lage": "03-lage-verdikte", "F · lageVoll": "04-lage-voll", "F · mz": "03-lage-verdikte",
-};
+// 19.12 (DOSSIER, ERFUNDEN-1219) : liste vidée — stadt / szenarien / mz déjà sans marque dans l'essai 65399fc859 ; F · lage et
+// F · lageVoll venaient du défaut `kopie = true` d'experte() (lage/modell.js) quand la lecture cassée rend q sans `kopie`,
+// corrigé dans V2LageVoll.jsx l.45 (echte_daten AN). Les patchs 03/04/05 ne sont plus nécessaires : depuis HOTFIX7,
+// datenWahl n'appelle plus `fiktiv` quand la clé est AN.
+export const BESOIN_C1 = {};
 
 export const KOPIE_SPUR = [
   "data-v2-kopie", "alle Daten erfunden",
