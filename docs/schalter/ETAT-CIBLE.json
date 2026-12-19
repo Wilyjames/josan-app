@@ -4182,6 +4182,16 @@
    "fiche": "docs/schalter/zwilling-chat-ereignis-1219.md",
    "migration": "20261219503600_v2_chat_ereignis.sql",
    "bemerkung": "19.12 (C2-F55-RESTE, compte 2) : garde lue par 20261219503600_v2_chat_ereignis.sql (public.zwilling_chat_ereignis_an ; bras chat_problem de zwilling_ereignis_profile/titel) : un problème signalé au chat devient un événement. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:exklusiv_ressource_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-exklusiv-ressource-1219.md",
+   "migration": "20261219510000_exklusiv_ressource_a4.sql",
+   "bemerkung": "19.12 (V2-RECETTE, signalé par SELBST, ordre COORD) : garde lue par 20261219510000_exklusiv_ressource_a4.sql (public.exklusiv_a4_an ; déclencheur trg_42_exklusiv_a4 sur app_state, state:unterkunft et state:fuhrpark) : un lit ou un véhicule déjà pris par une autre personne n'est plus enregistré (P0001). Valeur voulue AVANT la pose = absente (null = AUS) en prod et sur le staging. APRÈS la pose, selon la fiche (Empfehlung: an) : « an » d'abord sur le staging, puis en prod, une fois recettées une Belegung et une Zuordnung réelles, et après l'annonce à l'Unterkunft ; cette bascule par la coordination = une ligne changée ici avec sa preuve. Non vérifié en prod (aucun accès)."
   }
  ]
 }
