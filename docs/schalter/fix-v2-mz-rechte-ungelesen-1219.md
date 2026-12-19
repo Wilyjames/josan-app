@@ -1,4 +1,4 @@
-# fix:v2_mz_rechte_ungelesen_1219 — « Mein Zwilling » et « Heute zuerst » : droits non lus → jamais « rien à faire » ; lecture incomplète → l'en-tête le dit (compte 2, I161f + I161g)
+# `fix:v2_mz_rechte_ungelesen_1219` — « Mein Zwilling » et « Heute zuerst » : droits non lus → jamais « rien à faire » ; lecture incomplète → l'en-tête le dit (compte 2, I161f + I161g)
 
 **Clé** : `read_from["fix:v2_mz_rechte_ungelesen_1219"] = "an"` — livrée **AUS**. Agit seulement avec `concept:v2_echte_daten_1217` AN.
 Lue par le client seulement (`src/modules/v2/ansicht/mzRechte/rechteUngelesen.js`, `mzRechteAn`). Montée par les patchs C1
@@ -7,6 +7,13 @@ Lue par le client seulement (`src/modules/v2/ansicht/mzRechte/rechteUngelesen.js
 (V2MeinZwilling.jsx, zone mz). Les deux s'appliquent sur la tête nue, chacun seul.
 **I169** : `docs/plan-1217/compte2/besoins/I169/heute-zuerst-124/01-02-hz-rechte-und-kopf.patch` (sur la tête nue, À LA PLACE de
 `I161g/heute-zuerst/01`) ou `02-hz-kopf-nach-i161g-01.patch` (après lui) : « Heute zuerst » hors suite, ligne 124 (`schirmMitKopf`).
+**Montage hors fichier épinglé (compte 3, A7, ordre n°17, c3/mz01-hors-epingle-1219)** : `mz/01` n'est PAS posé sur
+V2MeinZwilling.jsx (épinglé, 0 ligne). Le même effet passe par les deux modules que V2MeinZwilling appelle déjà :
+`anschluss/EchtAnsicht.jsx` `useV2Verdikte` (mode `voll`, quand `daten` n'est pas null : `mitRechten(w2, L)`, le lecteur du hook) et
+`ansicht/mz/modell.js` `mzModell` (le retour passe par `mitKopf`). Pour « Mein Zwilling », c'est le calcul de `mz/01`, à l'identique.
+« Heute zuerst » appelle les mêmes modules : sous la clé, il reçoit lui aussi `mitRechten` (le cas ① de `heute-zuerst/01`) ; `mitKopf`
+ne change que `satz` et `leer`, que « Heute zuerst » (erster.js) ne lit pas. AUS : les deux fonctions rendent leur entrée (même objet).
+Pas de ligne dans `pilot/plan.js` : le plan ne liste que les fiches `concept-v2-*` (banc pilot-173-174, liste exacte).
 **Origine** : I161f et I161g réunis, sans l'historique d'I161f. Le compte 1 a écarté le COMMIT 006b40d5c0, pas la clé.
 
 **Profil** : jedes Büro-Profil mit „Heute zuerst“ / „Mein Zwilling“. Solange seine Rechte nicht gelesen sind, sagt „Mein Zwilling“ „Noch nicht vollständig geprüft · Rechte nicht gelesen“ statt „Keine eigene Aufgabe offen“, und „Heute zuerst“ „Eigene Aufgaben noch nicht vollständig geprüft · Nicht gelesen: Dossiers“ statt „Heute keine eigenen Schritte oder Aufträge offen“. Ist die Lesung unvollständig und wurden Aufgaben gefunden, beginnen „Mein Zwilling“ und „Heute zuerst“ mit „Eigene Aufgaben noch nicht vollständig geprüft“; die gefundenen Aufgaben bleiben sichtbar.
@@ -30,7 +37,7 @@ fichier de paie ; bancs sous scripts/paie-garde.wache.mjs : 0 paie).
 | droits lus, lecture complète | inchangé | inchangé (même objet) |
 | echte_daten AUS (la copie) | inchangé | inchangé |
 
-## Valeurs par défaut
+## Standardwerte
 Aucune valeur à régler : un interrupteur (la clé ET `concept:v2_echte_daten_1217`).
 
 ## Rückweg
