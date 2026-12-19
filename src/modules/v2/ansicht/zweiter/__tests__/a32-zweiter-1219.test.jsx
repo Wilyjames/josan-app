@@ -52,7 +52,7 @@ describe("① clé AUS : l'élément d'hier", () => {
     expect(sichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER) })).toBe(false);
     expect(sichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER), ich: GF })).toBe(true);
     const s = lies("src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx");
-    expect(s).toContain("const z = zweiterSichtbar({ karte, recht: hatRecht }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;");
+    expect(s).toContain("const z = zweiterSichtbar({ karte, recht: appHatRecht }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;");
     // A60 : sans lecteur du droit injecté, la porte reste fermée (rien de deviné)
     expect(zweiterSichtbar({ karte: mit(ZWEITER_SCHALTER, SPEICHER_SCHALTER), ich: GF })).toBe(false);
     expect(s).toContain("return z ? <>{a}{z}</> : a;");

@@ -100,17 +100,25 @@ describe("④ registre des consommateurs et gardes", () => {
   //    (stempel.js : zeit/zeitachse quelleBewerten, kern, anschluss/quellenZeit) ; aucun calcul lu (concept:v2_quellen_1218 AUS : null).
   //  · bestaetigung/hooks.js → v2/quellen/bestaetigungVersion.js (QUELLEN A15, #107) : module PUR, AUCUN import ; il lit le statut de
   //    semaine déjà calculé par l'hôte ; la clé est lue côté hôte (lib/schalterKarte, fix:bestaetigung_version_1219 AUS : rien déposé).
-  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen" });
+  const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de kern/appTor.js
+  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen" });
   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
     const fremd = dateien(R).filter((f) => !f.includes("/modules/v2/"))
       .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`))
       .filter((m) => !/\/v2\/(anschluss|ansicht)\//.test(m))
-      .filter((m) => !Object.entries(PUR_NAMENTLICH).some(([datei, ziel]) => m.startsWith(`${datei} `) && m.endsWith(`/v2/${ziel}/`)));
+      .filter((m) => !Object.entries(PUR_NAMENTLICH).some(([datei, ziel]) => m.startsWith(`${datei} `) && m.endsWith(`/v2/${ziel}/`)))
+      .filter((m) => !(DEPOSANTS.includes(m.split(" ")[0]) && m.endsWith("/v2/kern/")));
     expect(fremd).toEqual([]);
+    // A61 (DOSSIER, 19.12) : les DÉPOSANTS de la porte commune kern/appTor.js — ils n'importent de v2 QUE `{ appTorSetzen }` de
+    // kern/appTor.js (aucun modèle V2 lu : ils déposent, la V2 lit). Exception étroite, fichier par fichier.
+    for (const d of DEPOSANTS) {
+      const v2 = readFileSync(join(R, d.slice(1)), "utf8").match(/import\s*\{[^}]*\}\s*from\s+"[^"]*\/v2\/[^"]*"|import\(\s*"[^"]*\/v2\/[^"]*"/g) || [];
+      expect(v2.map((m) => m.replace(/\s+/g, " ").replace(/"[^"]*\/v2\//, '"v2/')), d).toEqual(['import { appTorSetzen } from "v2/kern/appTor.js"']);
+    }
     // l'exception reste étroite : quartiere.js n'importe de v2 que kern/zeit.js
     expect(readFileSync(join(R, "modules/planspiel1215/lesen/quartiere.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/kern/zeit.js"']);
     // DOSSIER (19.12) : les deux nouvelles exceptions restent étroites, fichier par fichier
-    expect(readFileSync(join(R, "hooks/useC2Quellen.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../modules/v2/kanal/chatEreignis.js"', 'from "../modules/v2/kanal/einmal.js"']);
+    expect(readFileSync(join(R, "hooks/useC2Quellen.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../modules/v2/ansicht/kanal/chatHost.js"']);   // fe9b5fb296 : par un hôte v2/ansicht, plus v2/kanal en direct
     expect(readFileSync(join(R, "modules/planspiel1215/host/innenMotor.jsx"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/quellen/stempel.js"', 'from "../../v2/quellen/QuellStempel.jsx"']);
     expect(readFileSync(join(R, "modules/bestaetigung/hooks.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../v2/quellen/bestaetigungVersion.js"']);
     const bvCode = readFileSync(join(R, "modules/v2/quellen/bestaetigungVersion.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");

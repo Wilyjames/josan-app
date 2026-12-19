@@ -16,12 +16,12 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
 import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
-import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
+import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js"; const torGesten = () => appTorTeil("vernetzungGesten");   // A61 (DOSSIER) : la base, le droit et les gestes de l'exécuteur unique par la porte (déposés par supabase.js, rechte.js, lib/vernetzung/ausfuehren.js) ; porte vide → l'échec
 import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeAn } from "../../dossier/speicher.js"; import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js"; const gardeBuero = (karte) => (dossierGardeAn(karte) ? zwillingBuero : undefined);   // A44-E (19.12) : clé fix:v2_dossier_garde_1219 — AN : sans profil du bureau, aucun appel ; AUS : undefined, l'appel d'avant
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
 import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
-import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js"; import { hatRecht } from "../../../../lib/rechte.js";   /* A60 : le droit, injecté dans zweiterStand (pur) */   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
+import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   /* A60 : le droit (appHatRecht), injecté dans zweiterStand (pur) */   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
 
 /** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
 const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
@@ -38,8 +38,8 @@ const STAND = { erfolgreich: "ok", abgelehnt: "warn", wartet: "ungemessen", ruec
 /** Le client serveur de l'app, chargé au premier appel (comme SelbstFaelle.jsx). */
 async function echtesRpc(name, args) {
   try {
-    const { supabase } = await import("../../../../supabase.js");
-    const { data, error } = await supabase.rpc(name, args);
+    const supabase = appSupabase();
+    const { data, error } = supabase ? await supabase.rpc(name, args) : { data: null, error: { code: "" } };
     if (error) return { fehler: true, code: String(error.code || "") };
     return data == null ? { fehler: true, code: "" } : data;
   } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
@@ -48,17 +48,17 @@ async function echtesRpc(name, args) {
 export const ECHTE_DIENSTE = Object.freeze({
   rpc: echtesRpc,
   gesteVon,
-  ja: (a) => jaSagen(a, {}, AUFTRAG_PORTEN),
-  nein: (a) => neinSagen(a, "", AUFTRAG_PORTEN),
-  rueckgaengig: (a) => rueckgaengigMachen(a, {}, AUFTRAG_PORTEN),
-  auftragLesen: async (id) => { const l = await AUFTRAG_PORTEN.lesen({ p_status: ["ausgefuehrt"] }); return Array.isArray(l) ? l.find((x) => x && x.id === id) || null : null; },
+  ja: async (a) => { const g = torGesten(); return g ? g.jaSagen(a, {}) : { lief: false }; },
+  nein: async (a) => { const g = torGesten(); return g ? g.neinSagen(a, "") : { lief: false }; },
+  rueckgaengig: async (a) => { const g = torGesten(); return g ? g.rueckgaengigMachen(a, {}) : { lief: false }; },
+  auftragLesen: async (id) => { const g = torGesten(); const l = g ? await g.auftraegeLesen({ p_status: ["ausgefuehrt"] }) : null; return Array.isArray(l) ? l.find((x) => x && x.id === id) || null : null; },
 });
 
 /** Le branchement de l'hôte : rien quand la clé est AUS. A32 : la carte « Zweite Verantwortung » (zweiter/V2Zweiter.jsx,
  *  clé v2audit:k1_zweiter_1218 + concept:v2_dossier_1218, droit ansicht.entscheidungen) suit ; AUS → exactement l'élément d'hier. */
 export function ausfuehrungDazu(karte = undefined) {
   const a = v2AusfuehrungAn(karte) ? <V2Ausfuehrung /> : null;
-  const z = zweiterSichtbar({ karte, recht: hatRecht }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;
+  const z = zweiterSichtbar({ karte, recht: appHatRecht }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;
   return z ? <>{a}{z}</> : a;
 }
 
