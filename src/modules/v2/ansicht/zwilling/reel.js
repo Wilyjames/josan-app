@@ -17,7 +17,8 @@
 //  PUR : aucune horloge (`jetzt`, minute epoch, et `heute` sont passés par l'écran).
 // ============================================================
 import { lauf, anzeigeEcht, segmentText, montagVon } from "../../anschluss/echt.js";
-import { verdiktFuerLeser, verweigertText } from "../../anschluss/sicht.js";
+import { verdiktFuerLeser, verweigertText } from "../../anschluss/sicht.js"; import { schalterAn } from "../../../../lib/schalterKarte.js";   // I160b : fix:sicht_reel_leser_1219 (AUS : la Karte d'avant, à l'octet)
+export const SICHT_REEL_LESER = "fix:sicht_reel_leser_1219"; export const sichtReelLeserAn = () => { try { return schalterAn(SICHT_REEL_LESER) === true; } catch { return false; } };
 import { gesamtPruefen, variante } from "../../szenario/gesamt.js";
 import { hausAktiv } from "../../ressourcen/betten.js";
 import { berlinTeile, plusTage, istIsoTag } from "../../kern/index.js";
@@ -136,7 +137,7 @@ export function karteEcht(stand, { heute, leser = null } = {}) {
   const l = laufHeute(stand, heute);
   const anzeige = new Map(liste(l.a.eingabe.ressourcen).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
   // le même état que partout (anzeigeEcht : une source obligatoire non lue → « zu bestätigen », jamais « bereit »)
-  const zustand = new Map(l.r.verdikte.map((v) => [v.engagementId, anzeigeEcht(v, l.a, null, l).zustand]));
+  const zustand = new Map(l.r.verdikte.map((v) => [v.engagementId, sichtReelLeserAn() ? (verdiktFuerLeser(anzeigeEcht(v, l.a, null, l), leser) || {}).zustand : anzeigeEcht(v, l.a, null, l).zustand]));   // I160b (sicht-1218 ④) : clé AN → la Karte passe le MÊME filtre que les Dienste (verdiktFuerLeser), refusé → « zu_bestaetigen »
   const fzVerdikte = l.g.fahrzeug && Array.isArray(l.g.fahrzeug.verdikte) ? l.g.fahrzeug.verdikte : [];
   const fzName = (id) => { const f = liste(l.welt.fahrzeug && l.welt.fahrzeug.fahrzeuge).find((x) => x.id === id); return txt(f && (f.kennzeichen || f.name)) || id; };
   const haeuser = Array.isArray(stand.unterkuenfte) ? stand.unterkuenfte : null;

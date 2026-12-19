@@ -70,3 +70,14 @@ gruppe-betrieb, maHeute/logic, homonymRestMaId, MaPlan).
 * `src/__tests__/c2-ma-nur-id-1219/ma-nur-id-1219.test.js` (10) : assistant, Heute, Lage, FG ; bureau AN = AUS à l'octet.
 * `src/__tests__/t36/e1-maplan-gleicher-text.test.js` : les 3 lignes de MaPlan déclarées (`_i157-maplan.js`).
 * `src/modules/v2/__tests__/c2-cles-2bis-1219.test.js` : lecteur strict, fiche, index.
+
+## Règle §2bis du compte 2 (complément I154d, 19.12.2026)
+**Profil** : nur der Mitarbeiter, in seiner eigenen Ansicht (Mein Zwilling, Dein Stand); er sieht nur sich selbst. Disponent, Geschäftsführung und Administrator sehen keinen Unterschied.
+
+**Rückweg** : Schlüssel auf AUS setzen (oder aus `app_config.read_from` entfernen) — die App ist beim nächsten Rendern wieder identisch (unverändert, wie vorher). Rien n'est écrit : keine Daten, keine Tabelle, keine Migration.
+
+**Empfehlung: an** — sans elle, un compte voit la Schicht, l'Unterkunft et la Fahrgemeinschaft d'un homonyme (voir le tableau ci-dessus) ; AN, un Mitarbeiter ne voit que lui-même (règle M8).
+
+**Standardwerte** : aucune valeur à régler. Source : `src/modules/maHeute/nurIch1219.js` (lecteur, `schalterAn(NUR_ICH_SCHALTER) === true`) et la règle M8 de `src/modules/maHeute/logic.js#meineSchicht`.
+
+Lohn/Projekte : manuell, auf Wunsch des Chefs — cette clé ne lit ni n'écrit rien de la paie ni des projets.

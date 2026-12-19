@@ -1,0 +1,21 @@
+diff --git a/src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx b/src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx
+index 965340dd52..8e8b45f03d 100644
+--- a/src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx
++++ b/src/modules/v2/ansicht/stadt/V2StadtSchicht.jsx
+@@ -14,7 +14,7 @@ import { referenzVerdikte } from "../tranche172.js";
+ import { kriseBild } from "../krise.js";
+ import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+ import { V2Dossier } from "../V2Dossier.jsx";
+-import { V2Krise } from "../V2Krise.jsx";
++import { V2Krise } from "../V2Krise.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js";   /* C2-SANS-KOPIE (I159, besoin C1) : la couche est TOUJOURS sur copie → fix:v2_sans_kopie_1219 + echte_daten AN : retirée, comme sous ohne_maquette ; AUS : à l'octet */
+ 
+ function Inhalt() {
+   const [an, setAn] = useState(true);
+@@ -77,6 +77,6 @@ const ohneMaquette = () => { try { return schalterAn(OHNE_MAQUETTE_SCHALTER) ===
+ 
+ /** Posée par l'hôte au-dessus de la ville. Clé AUS : null, rien n'est calculé. */
+ export function V2StadtSchicht() {
+-  if (!v2StadtAn() || ohneMaquette()) return null;
++  if (!v2StadtAn() || ohneMaquette() || ohneKopieAn()) return null;
+   return <Inhalt />;
+ }

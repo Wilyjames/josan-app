@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → le Steuerpult n'est pas rendu, son morceau n'est pas téléchargé, aucune lecture de plus : l'onglet Planspiel d'hier, à l'octet (rendu).
 N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile mit Planspiel — Steuerpult unter der Stadt, nur lesend; Autopilot-Stufen nur für die Leitung (Geschäftsführung `chefin`, Administrator `master`). Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel, et depuis le Planspiel régler tout le système, tout le moteur. »
 
 **Ce que fait la clé** (lot P1, VOIR) : sous la ville, le panneau « Steuerpult des Zwillings ».

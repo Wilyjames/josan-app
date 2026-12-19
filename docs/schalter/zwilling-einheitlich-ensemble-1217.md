@@ -1,5 +1,7 @@
 # `zwilling:einheitlich_ensemble_1217` — l'autonomie unifiée lit la Stufe de tout le catalogue en une requête (clé serveur)
 
+**Profil** : Kein Bildschirm: schnellere Server-Lesung der Autonomie (gleiche Ausgabe, Leistung). Rechte unverändert.
+
 C6, 17.12.2026 (FIX-SERVEUR ②). Clé serveur `read_from["zwilling:einheitlich_ensemble_1217"]`, lue par
 `public.zwilling_einheitlich_ensemble_an()`. Seul « an » allume ; toute autre valeur = AUS.
 Migration `supabase/migrations/20261217100000_zwilling_einheitlich_ensemble.sql`, **écrite seulement**.

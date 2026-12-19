@@ -5,6 +5,8 @@
 Rückweg : clé AUS → le formulaire n'envoie pas la valeur ouverte des Einstellungen, le repository ne compare rien,
 la question n'est jamais montée : l'app fait ce qu'elle faisait avant, à l'octet près pour le magasin (banc « AUS »).
 
+**Profil** : Fuhrpark (Fahrzeug, Einstellungen Verbrauch) und Unterkunft (Häuser „Ändern“): wer gleichzeitig in zwei Tabs speichert, sieht „Gleichzeitig geändert“. Rechte unverändert.
+
 **Le défaut** (vu à sec par RACCORD, recette r7, 18.12.2026) : deux onglets ouvrent le même réglage du Fuhrpark, par
 exemple « Auto l/100 km » ou un champ d'un Fahrzeug. A enregistre, puis B enregistre : la valeur de B écrase celle de A,
 sans aucun message. La reprise CAS de `storage.js` relisait bien l'état frais, mais la mutation rejouée recopiait la

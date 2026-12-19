@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["statistik:alarm_glocken_raeumen_1121"]` = « an ». Absente = AUS (nuit 21.11.2026). Client seul : `src/modules/statistik/alarmGlocken.js` (`ALARM_RAEUMEN_SCHALTER`, balai `raeumeAuf` sous le préfixe `stat-alarm:`).
 
-**Profil** : Statistiker und Chefin (Empfänger der Glocken `stat-alarm:<profil>:<typ>:<baustelle>`).
+**Profil** : Profile `statistiker` und `chefin` (Kennungen des Codes ; Empfänger der Glocken `stat-alarm:<profil>:<typ>:<baustelle>`).
 
 **Ce que fait la clé** : AN : au geste « Rentabilität », une cloche d'alarme dont le fait a disparu (décision close, coût affecté, Erlös gesichert) est retirée en tâche de fond. Gardes : rien tant qu'une lecture manque, tant que le lot bouge, au-delà de 12 alarmes ; `statistik_lohn_vorlaeufig` n'est jamais balayé. AUS : rien de ce bloc n'agit.
 

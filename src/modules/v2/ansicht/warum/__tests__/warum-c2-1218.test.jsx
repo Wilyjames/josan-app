@@ -73,7 +73,7 @@ describe("① l'adresse ?v2fall=", () => {
 describe("② l'écran qui porte le verdict ouvre le cas", () => {
   it("Wochenplan (copie) : la ligne B ouverte, « Warum? » ouvert, « aktuell »", () => {
     setzen(fenster(`?${FALL_PARAM}=${encodeURIComponent(fallLink(B))}`));
-    karte({ ...AN, [V2_ECRAN_WOCHENPLAN]: "an" });
+    karte({ ...AN, [V2_ECRAN_WOCHENPLAN]: "an", [V2_ECHTE_DATEN]: "aus" });   // KOPIE-BANK (V2-RECETTE 19.12) : ce test affirme la copie → echte_daten figée AUS
     const html = r(h(V2WochenplanBand));
     expect(html).toContain(`data-warum="${B.id}"`);
     expect(html).toContain('data-status="aktuell"');
@@ -83,7 +83,7 @@ describe("② l'écran qui porte le verdict ouvre le cas", () => {
   it("lien d'une ancienne version : la version courante + le résumé des changements", () => {
     const alt = { ...B, zustand: "zu_bestaetigen", quellen: { ...B.quellen, Betten: "gelesen" } };
     setzen(fenster(`?${FALL_PARAM}=${encodeURIComponent(fallLink(alt))}`));
-    karte({ ...AN, [V2_ECRAN_WOCHENPLAN]: "an" });
+    karte({ ...AN, [V2_ECRAN_WOCHENPLAN]: "an", [V2_ECHTE_DATEN]: "aus" });   // KOPIE-BANK (V2-RECETTE 19.12) : ce test affirme la copie → echte_daten figée AUS
     const html = r(h(V2WochenplanBand));
     expect(html).toContain('data-status="veraltet"');
     expect(html).toContain("Verdikt: zu bestätigen → nicht möglich");
@@ -91,7 +91,7 @@ describe("② l'écran qui porte le verdict ouvre le cas", () => {
   });
   it("Lage : les verdicts dépliés au départ, le cas ouvert ; cas invisible : une phrase, aucun libellé", () => {
     setzen(fenster(`?${FALL_PARAM}=${encodeURIComponent(fallLink(A))}`));
-    karte({ ...AN, [V2_ECRAN_LAGE]: "an" });
+    karte({ ...AN, [V2_ECRAN_LAGE]: "an", [V2_ECHTE_DATEN]: "aus" });   // KOPIE-BANK (V2-RECETTE 19.12) : ce test affirme la copie → echte_daten figée AUS
     const html = r(h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-14" }));
     expect(html).toMatch(/<details data-v2-verdikte="" open="">/);
     expect(html).toContain(`data-warum="${A.id}"`);

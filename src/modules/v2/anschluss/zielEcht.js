@@ -66,7 +66,7 @@ export function echtesZiel(stand, { heute = "", L = null } = {}) {
       { id: "ziel", titel: "Angestrebt", wert: std(gefordert), gemessen: true, satz: `Heute bereit: ${std(bereit)}.` },
       NG_WOCHE, NG_KUENFTIG,
       k ? { id: "stoerfall", titel: "Bei Störung · die Person mit den meisten Std. fällt aus", wert: std(stoer), gemessen: true,
-        satz: `Statt ${std(bereit)} bereit; sie trägt ${std(k.minuten)} dieser Woche (Kopie, nichts geändert).` }
+        satz: `Statt ${std(bereit)} bereit; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).` }
         : { id: "stoerfall", titel: "Bei Störung", wert: null, gemessen: false, satz: "Niemand ist in dieser Woche eingeteilt: nicht gemessen." },
     ],
   };

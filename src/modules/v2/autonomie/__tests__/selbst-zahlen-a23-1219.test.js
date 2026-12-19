@@ -10,12 +10,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
-import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { vorschauSatz } from "../../modules/zwillingRegler/selbst/selbst.js";
-import { katalogSatz } from "../../lib/lesbarZahlen1215.js";
-import { katalogSatzKlar } from "../../lib/hotfixChiffresRegler1215.js";
-import { katalogStand } from "../../modules/v2/autonomie/katalog.js";
-import { serverBauen } from "../zwei-tabs-c1/_zwei-tabs.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { vorschauSatz } from "../../../zwillingRegler/selbst/selbst.js";
+import { katalogSatz } from "../../../../lib/lesbarZahlen1215.js";
+import { katalogSatzKlar } from "../../../../lib/hotfixChiffresRegler1215.js";
+import { katalogStand } from "../katalog.js";
+import { serverBauen } from "../../../../__tests__/zwei-tabs-c1/_zwei-tabs.js";
 
 afterEach(() => schalterLeserSetzen(null));
 const V = (allein, bleiben, nach = 0) => ({ stufe: 3, aktionen: allein + bleiben + nach, allein, nach_ja: nach, bleiben, warum: { lohn: 3, projekte: bleiben - 3 } });

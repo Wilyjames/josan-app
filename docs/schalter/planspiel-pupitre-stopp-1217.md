@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu) ; au serveur, `vernetzung_stufe` rend exactement ce qu'elle rendait (même si une ligne de Stopp existe) et les gestes refusent (55000).
 Côté écran, n'agit que là où `planspiel:pupitre_1217` est « an ».
 
+**Profil** : Stopp und „Wieder starten“ je Bereich nur Geschäftsführung (`chefin`); andere Büro-Profile mit Steuerpult sehen den Zustand ohne Knopf. Neue Gesten nur für die Geschäftsführung, sonst Rechte unverändert.
+
 **Pourquoi** : manque relevé par la fenêtre B (aucun Stopp par Bereich dans le pupitre) ; maquette V2 « Selbstständigkeit » (« ein Stopp je Bereich ») ; décisions de la Chefin relayées par la coordination : le Stopp par domaine = Geschäftsführung seule ; « un Stopp doit tout arrêter » ; « Wieder starten » rend exactement l'état d'avant, gardé côté serveur.
 
 **Ce que fait la clé** (lots P4 puis P5, Stopp DUR) :

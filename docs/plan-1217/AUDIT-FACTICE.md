@@ -88,3 +88,23 @@ Modules : `lib/demoData.js`, `demoSchichtenDev.js`, `demoWeltOktober.js`, `demoW
   - que `V2Zwilling.jsx` n'a toujours aucune lecture réelle ;
   - qu'aucune migration et aucune source de l'app (hors tests) n'allume ces clés.
 - **Déclaration paie :** notée par COORD, le filtre est en place. Clos.
+
+## Mise à jour 19.12 — essai B (tête 636e18005b)
+
+Le banc a été mesuré sur la prod. Sur l'essai, il était à 58/63. Il est maintenant **vert sur la prod (63/63) et sur la tête de l'essai (69/69)**, en UTC et en Europe/Berlin.
+
+- **(1) Krise :** la garde de `V2Krise.jsx` a été renommée sur l'essai.
+  - Avant : `v2KriseAn()`.
+  - Après : `v2SichtbarFuerIch(V2_ECRAN_KRISE)`, même clé `concept:v2_ecran_krise_1217`, plus un filtre par profil.
+  - Le banc accepte l'une ou l'autre forme, sans en affaiblir aucune.
+- **(2) `planspiel.gen.js`, 2ᵉ importeur sur l'essai : `host/codeVorladen1219.js`** (VITESSE 4, `perf:planspiel_vorladen_1219`, **absente en prod**).
+  - L'import est **paresseux** : `import("./planspiel.gen.js")`.
+  - Il n'est planifié que si `perf:planspiel_vorladen_1219` est AN, **et** `planspielAn()`, **et** le profil est du bureau. Il précharge le **code**, rien n'est dessiné : la ville reste rendue par PlanspielTor.
+  - **Pas un défaut.** Il est déclaré dans la liste fermée des importeurs, avec sa garde.
+  - Un import statique, ou un importeur non déclaré, fait passer le banc au rouge (mutant vérifié).
+- **(3) Deux nouveaux modules sur la copie inventée, classés SCHLUESSEL :**
+  - `v2/ansicht/fristen/fristenBild.js` : sous V2Krise **et** `concept:v2_fristen_fragil_1219` (absente en prod) ;
+  - `v2/ansicht/ressourcen/V2Nachweis.jsx` : sous V2Krise **et** `concept:v2_ressourcen_1219` (absente en prod).
+  - Avec `echte_daten` AN, aucun des deux ne montre la copie : `echt ? null : …`, soit « nicht gelesen ». C'est vérifié au motif.
+- **Règle ② précisée :** une entrée dont le fichier n'existe pas encore sur la base (entrée posée pour l'essai, lue sur la prod) est ignorée. Un fichier présent mais qui n'est plus atteignable ou plus factice fait toujours passer le banc au rouge.
+- **Témoin Beispiel :** il est rendu indépendant du registre courant. Il prouve qu'un module synthétique non classé est vu.
