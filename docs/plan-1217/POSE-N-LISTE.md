@@ -169,7 +169,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 153 | terrain-am-datum-1219 (maEcht lit schichtKey/snap de la vraie porte : jour + statut justes ; « (Datum nicht gelesen) » jamais « am — ») — base PROD, hotfix avec #138 + visuel P3 ; requis avant concept:v2_ecran_terrain_1217 | ffc01dad39 — **EN PROD 03:20Z (d6362d262f)** | TERRAIN | am-datum 9/9 chaîne réelle UTC+Berlin, voisins verts |
 | 154 | c-d5-rouges-1219 (D5/D5bis ré-ancrés par script, docs générées ; après #151 : relancer katalog-bauen + vernetzung-bauen) | 93edc60ba5 + **780e346a5d** (c-d2-registre-1219 : d2 registre + d5bis ré-ancré après A53-2) | C | d2 10/10, d5 5/5, d5bis 11/11 |
 | 155 | planspiel-v2-1218 lot ④ Südtor (planspiel:innen_ansicht_1218 + innen_baustelle_1218 AUS ; contient ③ #129) | f486560ad0 | PLANSPIEL | 24/24 UTC+Berlin, sécu 9/9, build 0 hôte |
-| 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 → **c0b0b26225** (A53 complet ; A53-2 E-9 + migration 20261219540000 zwilling_fakten_lesen +fuer_mich, à appliquer par COORD) | MZ | 7/7 + e9 6/6 UTC+Berlin |
+| 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 → **426ab5a061** (A53 complet + NACH/SANS_AUCH/ohne ; c0b0b26225 ; A53-2 E-9 + migration 20261219540000 zwilling_fakten_lesen +fuer_mich, à appliquer par COORD) | MZ | 7/7 + e9 6/6 UTC+Berlin |
 | 157 | v2-warum-essai-1219 (bancs warum remis au vert ; Lot C déjà dans l'essai via 46892ad945 → v2-warum-1218 16b3b8ec31 REMPLACÉE) | 3813b71b64 | C | bancs seuls, warum ×9 verts UTC+Berlin |
 | RÉSERVÉ 158 | planspiel-korrektur-1216 A5 10b1daca95 (PRÊT ~03:40) | — | PLANSPIEL | |
 | 159 | raccord-zeit-doublon-1219 (zeit.test doublon useC2Quellen l.324 retiré ; revue #145 OK) | 357d51b842 | RACCORD | zeit 33/33, audit-10-4 26/26 |
@@ -189,6 +189,13 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 173 | DOCS/BANCS du jour : raccord-verdicts-cles-1219 95265d8b45 (banc) + dossier-a61-analyse-1219 9b47774aa8 (doc) + recette-pose-n-1219 41ebcaa173 (doc) | 3 shas | RACCORD/DOSSIER/RECETTE | docs/bancs seuls |
 | 174 | p-garde-chiffres-1219 (faux positif /lohn/i sur signalOhneAblauf.js : exception d'UN chemin exact KEIN_LOHN, motif inchangé, témoin signalOhneAblaufLohn.js reste rouge) — vérif QUELLEN requise | 4a92fcc8c1 | P | chiffres-einsatz 20/20, témoin 2/2 |
 | 175 | terrain-recette-ruhig-1219 (recette AN attend un DOM stable avant capture ; faux Mängel animation levés) | 72d7c5fe06 | TERRAIN | scripts ; teamleiter+fuhrpark@1280 0 Mangel UTC+Berlin |
+| 176 | z1-farbe-regler-1219 (seul LIVRER des 40 z1 ; zwilling:farbe_premium_1213 AUS) | c769b68155 | ROUGES | farbe 5/5, AUS octet |
+| 177 | zeit-audit13-widerspruch-1219 (banc #162 : widerspruchLage.js importeur nommé) | 575491ec67 | ROUGES | zeit-audit13 10/10 |
+| 178 | rollen-recht-1219 (droits par role_permissions, fix:rollen_recht_1219 AUS ; migration 20261219610000 + inverse, COORD) | b2872c8f52 | RECETTE | rollen-recht 28/28, 292 fichiers |
+| 179 | raccord-anciens-docs-1219 (11 anciennes branches docs/outils ; outils offenbach : JAMAIS exécutés sans ordre du Chef) | 765d260e4b | RACCORD | 0 fichier produit |
+| 180 | quellen-cliquet-pilot-1219 (V2Pilot + pilotHost retirés de ROUGE_JSX_19_12) | 576d7a2adf | QUELLEN | keine-paie |
+| 181 | c2-patch-audit-final-01-1219 3f95ea3634 + c2-patch-audit-final-02-1219 7836f988ac (signale→audit12 ; QuellenBand Zuständig, fix:v2_quellen_zustaendig_1219 AUS) | 2 shas | P | verts UTC+Berlin |
+| 182 | c-skips-1219 (design-browser ⑤ sans skip ; app-pruefung ④ constat) | dc2e6a4069 | C | 6/6 |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
