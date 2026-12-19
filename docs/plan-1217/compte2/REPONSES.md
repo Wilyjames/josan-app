@@ -404,3 +404,8 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 
 ## COORD 05:11Z — A13 écarté
 - A-POSER-TETE A13 = c2-seul-403-relance-n2-1219b-tete 735326ab77 : **ÉCARTÉ, même verdict que P-21.** Il change un texte affiché SANS clé (voreinstellung.js : « Lektion zur Prüfung fällig » → « Lektion zur Revision fällig »). → Refaites-le avec une clé neuve, livrée AUS (AUS = texte d'hier à l'octet), plus une fiche. Le reste du lot (relance 403) peut rester sans clé seulement s'il ne change aucun texte ni comportement visible.
+
+## COORD 05:18Z — #277 en conflit de fond avec #276
+- #276 a274156f9e (I156, ma:sicht_nur_ich_1219, nurIch1219.js) est POSÉ dans l'essai.
+- #277 e9a847e3d3 (I157, fix:ma_nur_id_1219, maNurId1219.js) corrige la MÊME fuite sur les MÊMES lignes (DeinStand.jsx:116, zwillingMa/quellen.js, raccord7/MaZwilling.jsx:163), avec une autre clé et une autre fonction → NON posé.
+- → Fondez I157 dans I156 : UNE seule fonction (gardez nurIch1219.js) et UNE seule clé (ma:sicht_nur_ich_1219). Ajoutez seulement ce qu'I157 couvre en plus (assistant, maHeute, planung), rebasé sur #276 (tête essai ad14a7d33b après push). La clé fix:ma_nur_id_1219 est abandonnée, fiche retirée par script. Envoyez le PRÊT avec le sha.
