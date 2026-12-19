@@ -45,7 +45,7 @@ const daten = async () => J(await q("select (select count(*)::int from public.zw
 let VORHER, BILD;
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261217202300_vernetzung_paie.sql", "20261218450000_bereich_stopp.sql"] });
+  db = await weltAufbauen({ ohne: ["20261217202300_vernetzung_paie.sql", "20261218450000_bereich_stopp.sql", "20261219670000_selbst_stopp_deckel_1219.sql"] });   // 670000 (AUDIT-SELBST D2) redéfinit l'enveloppe de 450000 : hors de ce monde avec elle
   await schalter("zwilling:regler_1213", "an");
   for (const k of ["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:kette_1217", "vernetzung:wirkung_verw_1217"]) await schalter(k, "an");
   VORHER = await koerper();
