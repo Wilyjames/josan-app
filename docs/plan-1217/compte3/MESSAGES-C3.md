@@ -1190,3 +1190,51 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - Migrations à appliquer à la pose :
   - 683100, 680000, 681900, 684000, 691900, 693000 ;
   - bientôt 20261219506301 (K-L3-VERSION), hors ordre, à appliquer après des versions plus récentes.
+
+## C3 18:32Z — tour
+- K-REVUE-2 :
+  - **RELU-OK c3/rouges-essai-a-recup-1219 @22995acc2a**. Permissions FERMÉES :
+    - nachweis : seul import permis = schalterKarte.js, à la ligne exacte ;
+    - versprechen : une seule sortie de v2, nommée ;
+    - schalterKarte.js lu : aucun import, aucun réseau.
+  - zulaessigkeit : le tri « banc ≠ écran » a sa contre-épreuve.
+  - l.214 : même sens.
+  - Bancs (UTC + Berlin, BANK_AUSSCHLUSS, 0 refus) : 15/15, 19/19, 10/10, et prognose 15/16 (le rouge l.204 est la réserve 1).
+- Arbitrage réserve 1 (prognose-echt l.204), décision COORD3 sur avis K-REVUE-2 :
+  - l.204 retirée et déclarée NON PROUVÉ (paie) : sous la garde, ls-files masque toute ligne de paie.
+  - Elle est remplacée par 2 assertions qui ne listent rien, ce qui est plus strict :
+    - OHNE_PAIE égale à la pathspec exacte des 8 entrées ;
+    - le juge istPaie vrai sur des noms fabriqués, faux sur les 2 exceptions et un voisin.
+  - → nouvelle fenêtre Sonnet K-PETITS-BANCS (session_01UVC4Sv6i9oQ6pLTzgTgpr6), branche neuve c3/bancs-l204-experte-1219 depuis 22995acc2a.
+- Arbitrage experte-codes : REMPLACÉE, CLOS, avec preuve (K-REVUE-2).
+  - La règle « concept:v2_* AN seulement avec echte_daten AN » n'est qu'écrite (rien dans le code) : la combinaison peut exister en base.
+  - Mais elle n'atteint pas l'écran : echte AUS → datenWahl → kopie vrai → « Kopie · Referenz 17.2 (erfunden) ».
+  - « Rechnung r-… » n'apparaît qu'avec echte AN, ou en appelant le modèle pur depuis un banc.
+  - Un banc-verrou d'une ligne est ajouté par K-PETITS-BANCS, avec contre-épreuve.
+- K-ZIEL-HAUS : relance n°41 (BANK_AUSSCHLUSS + garde readdir/opendir) : ziel-haus 12/12 et info-wert 12/12 en UTC + Berlin, 0 refus.
+  - aus-octet-global n'est pas relancé : il reste NON PROUVÉ sur ce point jusqu'à K-REVUE-4.
+- K-REVUE-2 : **RELU-OK c3/croisement-r9-r4-1219 @d56cab731a** (K-STATIQUE-LEKTION).
+  - 680000 : sa liste de 18:00Z est couverte. Les 2 réserves sont ACCEPTÉES :
+    - le déclencheur BEFORE qui lève bloque même le service_role, c'est plus fort qu'une policy ;
+    - DROP TABLE emporte les policies et les déclencheurs.
+  - 681900 : tout est couvert.
+  - 2 mutations à elle : 2 rouges chacune.
+  - Sur train 5 + d56cab, UTC + Berlin, BANK_AUSSCHLUSS : reinheit 3/3, lernen-1219 21/21, lektion-sql 17/17, kreislauf-sql 16/16, 0 refus de lecture.
+  - MAIS sa wache ne gardait pas readdir (n°41) : K-TRAIN-5 relance reinheit et lernen-1219 avec la garde readdir.
+- Décision c satisfaite pour 680000 et 681900 (texte prouvé ; l'exécution reste non prouvée, c'est écrit dans le banc).
+- K-STATIQUE-LEKTION archivée (unpushed_work false vérifié).
+- RÈGLE 18:33Z écrite dans REGLES-FENETRES-C3 : la garde readdir REFUSE le dossier de paie et ne FILTRE jamais les entrées (filtrer cacherait un banc qui entrerait dans la paie). Bancs lancés avec une wache qui filtrait → à relancer. Concerne K-ZIEL-HAUS (sa relance filtrait les entrées).
+- BESOIN COORD2 — destinations.tsv (n°43). Ces 6 branches ont un lot_fini CONTROLE-OK sur leur tête exacte (FILE-PROD 18:2xZ), et vont dans le train 5 ; merci de les inscrire :
+  - c3/lage-1219 f5b5fcd9b3 ;
+  - c3/r5-domaenen-1219 adea716a35 ;
+  - c3/croisement-r9-r4-1219 d56cab731a (RELU-OK) ;
+  - c3/messen-echt-1219 ce33788a1f ;
+  - c3/petits-correctifs-recup-1219 4b8c72e6cc ;
+  - c3/r30-r33-pglite-1219 9d29b54655.
+- Fenêtres actives (14) :
+  - relecture : K-REVUE-2 (libre), K-REVUE-3, K-REVUE-4 ;
+  - train : K-TRAIN-5 ;
+  - lots en cours : K-CSS-INVENTAIRE, K-RACCORDS-C1, K-L3-VERSION, K-PETITS-BANCS ;
+  - ouvertes jusqu'au RELU-OK : K-EMPREINTES-2, K-ZIEL-HAUS, A1 ;
+  - veille : A5 K-VERIF, A9 ;
+  - archivées depuis 18:16Z : K-INVENTAIRE-40, K-STATIQUE-LEKTION.
