@@ -67,6 +67,10 @@ export const GEPRUEFT = Object.freeze({
   "src/modules/unterkunft/repository.js": "grund d'une Belegung / erreur d'écriture, écran Unterkunft (Büro) ; aucune ligne lue par l'app MA",
   "src/modules/v2/anschluss/echt.js": "grund = « nicht geprüft » d'une source (Vertretungsplan nicht gelesen), aucun motif",
   "src/modules/v2/anschluss/sicht.js": "grund d'une variante (textFuer, ohneGeld), Büro ; aucun motif d'absence",
+  // pose n (contrôlés le 19.12 par C2-SICHT-MA-N, diff pose m → n lu ligne à ligne) : aucune ligne ajoutée ne lit un motif
+  "src/lib/backup.js": "grund = raison d'une remise à zéro Admin (Protokolle, Leitung) ; n n'ajoute que la garde fix403 (wiederherstellungPruefen)",
+  "src/lib/vernetzung/ausfuehren.js": "grund = code d'un ordre du Zwilling (vergeben, fehler, server) ; n ajoute la réservation rueckgaengig (garde bureau au serveur)",
+  "src/modules/fuhrpark/repository.js": "grund = « Grund ist Pflicht » d'un geste Fuhrpark (Büro) ; n ajoute gleichzeitig + garde fix403, aucun motif d'absence",
 });
 
 // ── Lecture (git show, jamais un fichier de paie) ────────────────────────────────────────────────────────────────
