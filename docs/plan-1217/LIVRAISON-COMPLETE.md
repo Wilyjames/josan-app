@@ -553,7 +553,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-sicht-1218 | 6a4fac93ea | REMPLACÉE PAR reprise/c2-seul-sicht-1218-1219b |
 | reprise/c2-seul-rouges-8-1219 | 736f1d94b5 | LIVRER (bancs + rapport ; patch C1 I158e/01 ergebnis-1218) |
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219 | c289c74294 | LIVRER EN TÊTE (homonyme, clé unique ma:sicht_nur_ich_1219 ; contient P-44) |
-| reprise/c2-index-besoins-1219e | e16bda726e | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
+| reprise/c2-index-besoins-1219e | f05c2425d3 | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
 | reprise/c2-seul-echt-2-7-hotfix7-1219 | eeb9ef0d40 | LIVRER (P-55 aligné HOTFIX7, à poser par-dessus 7beeed01b9) |
 | reprise/c2-aus-octet-global-1219-tete2 | 4be5efdd35 | LIVRER (P-57 refait sur 361449359e, 0 conflit ; remplace bbbcc89a33) |
 | reprise/c2-seul-i163b-1219 | adc6dc7378 | DOCS-BANC (patchs C1 ausfuehrung-datum + Stunden Std.) |
