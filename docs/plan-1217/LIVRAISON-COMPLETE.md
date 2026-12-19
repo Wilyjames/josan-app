@@ -660,3 +660,14 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/c2-int-pilot-plan-1219-99 | 9d1bb88e56 | DÉJÀ DEDANS (tête de chaîne ; seuls diffèrent fichenIndex.json et un commentaire de pilot-p3-1219.test.jsx ; #220/#231) |
 | reprise/c2-int-pilot-p3-1219-99 · sens-essai-n-1219-99 · pilot-branche-1219-99 | ba9fa3e098 · 7498401325 · ddd7bb0fca | DÉJÀ DEDANS (ancêtres de 9d1bb88e56) |
 
+### A-oublis-0425 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~04:25Z) — V2-RACCORD, essai 50e7fd7b83
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/c2-seul-rouges-tete-3-1219b | 870995f19e | LIVRER → P-9b (REMPLACE P-9 755c39bcbb, qui passe REMPLACÉE) |
+| reprise/c2-int-audit-revue-1219-59 | a28a7b3fdb | LIVRER → P-13 |
+| reprise/c2-int-solveur-reprise-1219 | ac84b42b1b | LIVRER après rebase sur P-13 → P-14 |
+| reprise/c2-seul-fiches-pruefen-1219 | 43cda2aee6 | LIVRER → P-15 |
+| reprise/c2-int-paie-jsx-1219 | 707a32b281 | DOCS → LIVRER P-16 |
+| reprise/c2-seul-rouges-tete-3-1219 | 755c39bcbb | REMPLACÉE par 870995f19e (P-9b) |
+

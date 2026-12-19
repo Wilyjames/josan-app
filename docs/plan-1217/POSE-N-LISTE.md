@@ -260,11 +260,32 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-6 | planspiel2-quelle-wort-2-1219 (PROPOSÉ par V2-RACCORD) | c52c81a218 | PLANSPIEL-2 | 3 mots de source (ablaufStufen, auftraege, plan) ; corrige le rouge quelle-wort-1219 de la série ; fusion propre |
 | P-7 | c-einzustand-a53-3-1219 (PROPOSÉ par V2-RACCORD) | 28243336d5 | C | DOCS d5bis (constat EinZustand après A53-3) ; fusion propre ; registre --check à refaire après pose |
 | P-8 | c2-int-banc-croise-1219 (PROPOSÉ par V2-RACCORD) | 27a623fbb8 | compte 2 | banc croisé 8.1 + règle conducteur (suche.js fahrerDa, seulement si opt.fahrerRegel) sous concept:v2_banc_croise_1219 AUS ; conflit : fichenIndex.json seul (générer) |
-| P-9 | c2-seul-rouges-tete-3-1219 (PROPOSÉ par V2-RACCORD) | 755c39bcbb | compte 2 | À REBASER : conflit choixWelt.js avec #227 (518f694e9f, déjà dans l'essai) ; gardes d'importeurs étroites |
+| P-9 | c2-seul-rouges-tete-3-1219 (PROPOSÉ par V2-RACCORD) | 755c39bcbb | compte 2 | À REBASER : conflit choixWelt.js avec #227 (518f694e9f, déjà dans l'essai) ; gardes d'importeurs étroites ; **REMPLACÉ par P-9b** (870995f19e) |
 | P-10 | v2-baenke-essai-1219 (PROPOSÉ par V2-RACCORD) | 7945fd0c6c | V2 | rahmen-audit08 + inverse-reel réépinglés sur prod 3da90656fb / essai 99059646f0, sans assouplir ; corrige rouge rahmen (RECETTE) ; fusion propre |
 | P-11 | c2-int-rouges-base-b-1219 (PROPOSÉ par V2-RACCORD) | 9ef58bdac2 | compte 2 | bancs seuls (montages, ma-optionen, tafel) ; fusion propre |
 | P-12 | c2-int-rouges-base-a-1219 (PROPOSÉ par V2-RACCORD) | 89098e31c3 | compte 2 | pilot/plan.js : 21 clés C2 ajoutées à SCHLUESSEL ; fusion propre |
+| P-9b | c2-seul-rouges-tete-3-1219b (PROPOSÉ par V2-RACCORD, oublis ~04:25Z PROD 0cfa530676, essai 50e7fd7b83) | 870995f19e | compte 2 | REMPLACE P-9 : mêmes gardes d'importeurs sans toucher choixWelt.js ; fusion propre dans l'essai ; MAIS conflit rahmen-audit08-1219.test.js avec P-10 (v2-baenke-essai) → poser l'un puis rebaser l'autre |
+| P-13 | c2-int-audit-revue-1219-59 (PROPOSÉ par V2-RACCORD) | a28a7b3fdb | compte 2 | DOCS + banc audit-revue (2e passe ; 6 it.fails refermés par la tête 5943522338, .fails retiré) ; fusion propre |
+| P-14 | c2-int-solveur-reprise-1219 (PROPOSÉ par V2-RACCORD) | ac84b42b1b | compte 2 | À REBASER sur P-13 : conflit audit-revue-1219.test.js (version antérieure, encore en .fails) ; seul apport propre = docs/plan-1217/compte2/audit/SOLVEUR-REPRISE.md |
+| P-15 | c2-seul-fiches-pruefen-1219 (PROPOSÉ par V2-RACCORD) | 43cda2aee6 | compte 2 | 2 fiches c2 (Rückweg « App identique ») + patch besoins I151 (14 fiches compte 1, examen REPRISE) ; fusion propre ; fichenIndex inchangé |
+| P-16 | c2-int-paie-jsx-1219 (PROPOSÉ par V2-RACCORD) | 707a32b281 | compte 2 | DOCS seuls : PAIE-JSX.md + patchs besoins compte 1 (non appliqués ; examen QUELLEN, paie intouchable) ; fusion propre |
 | VERDICT MZ pose n | concept:v2_ecran_mz_1217 AN + fix:v2_a53_rueckweg_1219 AN si #204 + e138064bbd + #221 92fc31f05c + #232 posés ; relevé 64 rendus 0 défaut sans faux supabase | — | MZ | migrations 540000/620000 non bloquantes |
+| 235 | v2-lage-null-1219 (ROUGES D1/D2 : Lage « nicht gemessen »/« nicht gelesen » au lieu de 0) | 0cfa530676 | ROUGES | EN PROD 1219 ~05:10Z = reprise/pose-1219-hotfix6 (sur 3da90656fb), bundle index-BSky24Qy.js ; lage 52/52, build 156/0 ; fix:v2_lage_null_1219 = "an" staging + prod, smoke 8/8 ×2 |
+| 236 | (P-3) c2-seul-keine-paie-jsx-492 | 7077bda172 | compte 2 | fusion propre |
+| 237 | (P-5) c2-int-preuves-lignes | 567d5a5245 | compte 2 | fusion propre |
+| 238 | (P-6) planspiel2-quelle-wort-2 (3 mots ablaufStufen/auftraege/plan) | c52c81a218 | PLANSPIEL-2 | corrige quelle-wort 5/6 |
+| 239 | (P-7) c-einzustand-a53-3 | 28243336d5 | C | fusion propre |
+| 240 | (P-8) c2-int-banc-croise (fahrerDa sous concept:v2_banc_croise_1219 AUS) | 27a623fbb8 | compte 2 | fichenIndex seul |
+| 241 | (P-10) v2-baenke-essai (rahmen-audit08 + inverse-reel réépinglés, 3 mutants rouges) | 7945fd0c6c | V2 | base 99059646f0 |
+| 242 | (P-11) c2-int-rouges-base-b | 9ef58bdac2 | compte 2 | fusion propre |
+| 243 | (P-12) c2-int-rouges-base-a (corrige probablement pilot-173-174) | 89098e31c3 | compte 2 | fusion propre |
+| 244 | (P-4) c2-besoins-keine-paie-jsx | 9216dfda83 | compte 2 → QUELLEN | À REBASER après #236 (conflit V2Pilot.jsx) ; patch rechteKarte : revue QUELLEN |
+| 245 | (P-9) c2-seul-rouges-tete-3 | 755c39bcbb | compte 2 | À REBASER (choixWelt.js vs #227) |
+| 246 | selbst-audit12-garde-1219 (audit12 : seul importeur exact anschluss/signale.js) | 88e363ee80 | SELBST | base f6dfbfac68 ; 16/16 UTC+Berlin |
+| 245b | (P-9b) c2-seul-rouges-tete-3-1219b (REMPLACE #245, ne touche plus choixWelt) | 870995f19e | compte 2 | conflit rahmen-audit08 avec #241 : à REBASER après #241 |
+| 247 | (P-13) c2-int-audit-revue-1219-59 (docs + banc) | a28a7b3fdb | compte 2 | propre |
+| 248 | (P-15) c2-seul-fiches-pruefen (2 fiches c2 + patch I151) | 43cda2aee6 | compte 2 | propre ; le patch 01-fiches-c1 est appliqué aux fiches compte 1 par ROUGES |
+| ATTENTE | (P-14) c2-int-solveur-reprise ac84b42b1b → rebase sur #247 (compte 2) ; (P-16) c2-int-paie-jsx 707a32b281 docs → revue QUELLEN | — | — | — |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |

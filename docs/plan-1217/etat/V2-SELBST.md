@@ -124,6 +124,10 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   sicht-1218 l.80 complétée (graphe pur) ; banc 10/10 UTC+Berlin ; fiche ; build 168 assets, 0 hôte.
   Préexistants sur l'essai : g6 BLEIBEN 29/30, sicht-1218 « LAUF_LESER », registre-1217 planungspanel. Limite : src/lib/assistent.
 
+- A56 n°29 = #234.
+- Garde audit12-1219 PRÊT reprise/selbst-audit12-garde-1219 88e363ee80 (tête essai f6dfbfac68) : « personne n'importe
+  audit12.js » → seul l'importeur exact src/modules/v2/anschluss/signale.js (#149(3)) ; 2 lignes complétées ; 16/16 UTC+Berlin.
+
 ## FUTUR
 - Attente du prochain lot de COORD.
 

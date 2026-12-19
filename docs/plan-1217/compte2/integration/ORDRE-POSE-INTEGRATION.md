@@ -102,3 +102,16 @@ bancs-paie-coupe (mutation-bancs + einmal-pur compris : `5943522338..ef2659d5cc`
 - `src/modules/v2/pilot/__tests__/pilot-173-174.test.js` « liste exacte : chaque fiche concept-v2-* est une clé du plan » : ROUGE
   sur 99059646f0 et 492ef8c0d9 (les fiches concept-v2-* posées après 940486de62 n'ont pas de clé dans pilot/plan.js). Ajouter
   ces clés au plan pilote, c'est décider de leur phase et de leur profil : la décision revient au propriétaire du plan.
+
+### I145 (2) — rejeu des 5 lots restants sur 5943522338 (cherry-pick, bancs du lot, keine-paie, build factice)
+
+| lot | application | bancs du lot UTC + Berlin | keine-paie | build | à poser |
+|---|---|---|---|---|---|
+| langue 9b2f94d255 | propre | pruefen 12/12 | 463 | 0 hôte | **c2-int-langue-1219** |
+| paie-garde 8933ca7705 | propre | paie-garde-graphe **4/5** : 4 tests de la tête importent `src/lib/woche.js` en direct (daten-offenbach/kunde-infrago-fusion-pglite, quellen-a15/bestaetigung-version-kette-1219, vitesse-1218/week-einsaetze-gemerkt, ansicht/terrain/am-datum-1219) | 463 | 0 hôte | BESOIN C1 (ces 4 tests sont du compte 1 : passer par la porte, ou les inscrire comme cas connus) ; la garde n'est PAS assouplie |
+| audit-revue bc1a56ab21 — **REMPLACÉE PAR** c2-int-audit-revue-1219-59 @a28a7b3fdb | propre | 11/11 (6 `it.fails` refermés par la tête → `it`, comme le demande l'en-tête du banc) | 463 | 0 hôte | **-59** |
+| bancs-paie-coupe ef2659d5cc (+ mutation, einmal) | propre | 13 fichiers verts ; audit06-1219 **15/16, déjà rouge sur 5943 sans le lot** (« seul V2Tafel importe wahrheit06 ») | 463 | 0 hôte | **c2-int-bancs-paie-coupe-1219** ; audit06 : BESOIN, préexistant |
+| signalplan-cles f56f15ce98 | propre | c2-cles-2bis **107/116** : liste de 51 clés contre 79 fiches *-1219 sur la tête ; `ansicht/zugang.js` et `ansicht/haus/hausSchalter.js` absents (les c2-seul zugang/ziel-haus ont un autre chemin, ziel-haus 51f661bda0 pas encore posé) | 463 | 0 hôte | NE PAS POSER en l'état : liste §2bis à re-mesurer sur la tête (prochaine fenêtre) |
+
+maxalter-band-1219 (PRIORITÉ 1) : rouge 3/4 sur 5943 → patch `besoins/integration/maxalter-band/01-tete-5943522338.patch` (zone v2/anschluss).
+d0d755fc59 (c2-rouges-tete-2) : INUTILE — #149 couvre le même but ; 5 fichiers en conflit sur la tête ; il remettrait +2 lignes dans choixWelt.
