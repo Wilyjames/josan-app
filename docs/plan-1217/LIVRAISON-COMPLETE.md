@@ -1057,3 +1057,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:44 | c2 I161f/g | i161f 006b40d5c0, i161g2 6929cb0770, 4eb3e4ba3c | REMPLACÉES par i161g-1219c |
 | 08:46 | c2 I163f | reprise/c2-seul-zugang-chromium-1219 @ f5aa5ec39d | NON PROUVÉ ; BESOIN C1 : lancer le banc |
 | 08:47 | c2 I154n | reprise/c2-seul-css-cle-1219 @ 9c3ae6a871 | recensement CSS sans clé ; BESOIN C1 patch lage-f12 sous zugang_c1 |
+| 08:49 | c2 I165 | reprise/c2-prod-r0-controle-1219 @ 41d9606d70 | contrôle prod R0 ; plantage 01 déjà corrigé en prod 5ad3b1a410 ; BESOIN C1 dates (I158c, I163d) + patch 03 |
