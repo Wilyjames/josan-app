@@ -1,0 +1,176 @@
+diff --git a/src/modules/bestaetigung/repository.js b/src/modules/bestaetigung/repository.js
+index 8cfe53295d..4801391b04 100644
+--- a/src/modules/bestaetigung/repository.js
++++ b/src/modules/bestaetigung/repository.js
+@@ -30,7 +30,7 @@ const SCHICHT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+ const schichtDatumText = (weekTag, tag) => { const d = dayDate(montagVonWeekTag(weekTag), tag);
+   return d ? `${SCHICHT_TAGE[Number(tag)] || ""} ${dateLabel(d)}`.trim() : ""; };
+ import { clean, gleicherName, schluesselKarteNormalisieren } from "../../lib/format.js";
+-import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
++import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js"; import { appTorSetzen } from "../../modules/v2/kern/appTor.js";   /* C2 I161b (besoin C1) : la porte chargée, déposée comme RÉSULTAT pour la V2 */
+ import { queryClient } from "../../data/queryClient.js";
+ import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
+ import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
+@@ -160,7 +160,7 @@ const kv = {
+     // La porte de confirmation (lib/woche.js) lit ces deux cartes : chaque
+     // list() — donc chaque invalidation après une réponse, un retour WhatsApp
+     // ou un événement temps réel — la rafraîchit. Un seul point de passage.
+-    try { setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) }); } catch { /* hors app */ }   // P002-1 (revue 11.11) : la MÊME normalisation que le chargement de l'App — une clé à l'ancienne graphie ne sort plus la Schicht de Stunden et de la paie
++    try { setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) }); appTorSetzen({ bestaetigungsTorGeladen: true }); } catch { /* hors app */ }   // P002-1 (revue 11.11) : la MÊME normalisation que le chargement de l'App — une clé à l'ancienne graphie ne sort plus la Schicht de Stunden et de la paie
+     return { conf: nurWoche(conf, tag), conf2: nurWoche(conf2, tag) };
+   },
+ 
+diff --git a/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js b/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js
+index 07ba8a1477..7addf0a204 100644
+--- a/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js
++++ b/src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js
+@@ -100,7 +100,7 @@ describe("④ registre des consommateurs et gardes", () => {
+   //    (stempel.js : zeit/zeitachse quelleBewerten, kern, anschluss/quellenZeit) ; aucun calcul lu (concept:v2_quellen_1218 AUS : null).
+   //  · bestaetigung/hooks.js → v2/quellen/bestaetigungVersion.js (QUELLEN A15, #107) : module PUR, AUCUN import ; il lit le statut de
+   //    semaine déjà calculé par l'hôte ; la clé est lue côté hôte (lib/schalterKarte, fix:bestaetigung_version_1219 AUS : rien déposé).
+-  const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de kern/appTor.js
++  const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js", "/modules/bestaetigung/repository.js"]);   // A61 : déposants de kern/appTor.js ; I161b : bestaetigung/repository.js dépose `bestaetigungsTorGeladen`
+   const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas
+   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
+     const fremd = dateien(R).filter((f) => !f.includes("/modules/v2/"))
+diff --git a/src/modules/v2/ansicht/V2LageKopf.jsx b/src/modules/v2/ansicht/V2LageKopf.jsx
+index ab905da818..09ea87292e 100644
+--- a/src/modules/v2/ansicht/V2LageKopf.jsx
++++ b/src/modules/v2/ansicht/V2LageKopf.jsx
+@@ -11,15 +11,15 @@ import { useMemo, useState } from "react";
+ import { tt } from "../../../i18n.js";
+ import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";
+ import { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "./schalter.js"; import { stammDazu } from "./stammqualitaet/stammHost.jsx";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */
+-import { lageKopf } from "./lageKopf.js";
++import { lageKopf } from "./lageKopf.js"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from "./quote/quoteEcht.js";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */
+ import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
+ import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js"; import { wiederDa } from "./warum/ruecksprung.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+ import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */
+ 
+ function Inhalt({ daten, faelle, heute, onGehZu }) {
+   const [dossier, setDossier] = useState(false);
+-  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
+-  const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);
++  const r = useMemo(() => { try { return ohneUngeleseneBestaetigung(leitstandRechnen(daten, faelle || [], heute, "woche")); } catch { return null; } }, [daten, faelle, heute]);
++  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(r ? r.kette : null), r ? r.kette : null), [r]);
+   const roh = useV2Verdikte(referenzVerdikte); const verdikte = roh || [];   // HOTFIX7 : clé AN non lue → null (jamais la copie) → « nicht gelesen »
+   const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);
+   return (
+diff --git a/src/modules/v2/ansicht/__tests__/_montagesFremd.js b/src/modules/v2/ansicht/__tests__/_montagesFremd.js
+index 4b0e35dc02..8b0b9a5b9f 100644
+--- a/src/modules/v2/ansicht/__tests__/_montagesFremd.js
++++ b/src/modules/v2/ansicht/__tests__/_montagesFremd.js
+@@ -5,10 +5,12 @@
+ export const FREMD_ZEILEN = Object.freeze({});
+ export const FREMD_STUECKE = Object.freeze({
+   "src/modules/v2/ansicht/V2LageKopf.jsx": [
++    ["import { leitstandRechnen } from \"../../zwillingRegler/leitstandPremium/modell.js\";\nimport { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from \"./schalter.js\"; import { stammDazu } from \"./stammqualitaet/stammHost.jsx\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */\nimport { lageKopf } from \"./lageKopf.js\"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from \"./quote/quoteEcht.js\";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */",
++     "import { leitstandRechnen } from \"../../zwillingRegler/leitstandPremium/modell.js\";\nimport { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from \"./schalter.js\"; import { stammDazu } from \"./stammqualitaet/stammHost.jsx\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */\nimport { lageKopf } from \"./lageKopf.js\";"],
+     ["import { referenzVerdikte, verdikteZaehlen } from \"./tranche172.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from \"./Teile.jsx\"; import { FallHinweis } from \"./warum/Warum.jsx\"; import { fallStart } from \"./warum/adresse.js\"; import { wiederDa } from \"./warum/ruecksprung.js\";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from \"./ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */",
+      "import { referenzVerdikte, verdikteZaehlen } from \"./tranche172.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from \"./Teile.jsx\"; import { FallHinweis } from \"./warum/Warum.jsx\"; import { fallStart } from \"./warum/adresse.js\";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from \"./ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */"],
+-    ["  const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);\n  const roh = useV2Verdikte(referenzVerdikte); const verdikte = roh || [];   // HOTFIX7 : clé AN non lue → null (jamais la copie) → « nicht gelesen »\n  const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);",
+-     "  const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);\n  const verdikte = useV2Verdikte(referenzVerdikte);\n  const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);"],
++    ["  const [dossier, setDossier] = useState(false);\n  const r = useMemo(() => { try { return ohneUngeleseneBestaetigung(leitstandRechnen(daten, faelle || [], heute, \"woche\")); } catch { return null; } }, [daten, faelle, heute]);\n  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(r ? r.kette : null), r ? r.kette : null), [r]);\n  const roh = useV2Verdikte(referenzVerdikte); const verdikte = roh || [];   // HOTFIX7 : clé AN non lue → null (jamais la copie) → « nicht gelesen »\n  const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);",
++     "  const [dossier, setDossier] = useState(false);\n  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, \"woche\"); } catch { return null; } }, [daten, faelle, heute]);\n  const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);\n  const verdikte = useV2Verdikte(referenzVerdikte);\n  const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);"],
+     ["        </div>\n        <details data-v2-verdikte=\"\" {...(fallStart(verdikte.map((x) => [x.id, x.id])) || wiederDa(verdikte.map((x) => x.id)) ? { open: true } : {})}>\n          <summary>{tt(v2EchteDatenAn() ? \"Einsätze dieser Woche\" : \"Einsätze auf der Kopie\")}: {tt(roh ? verdikteZaehlen(verdikte) : \"nicht gelesen\")}</summary>",
+      "        </div>\n        <details data-v2-verdikte=\"\" {...(fallStart(verdikte.map((x) => [x.id, x.id])) ? { open: true } : {})}>\n          <summary>{tt(v2EchteDatenAn() ? \"Einsätze dieser Woche\" : \"Einsätze auf der Kopie\")}: {tt(verdikteZaehlen(verdikte))}</summary>"],
+   ],
+@@ -47,8 +49,8 @@ export const FREMD_STUECKE = Object.freeze({
+      "\nexport function V2Krise() {\n  if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;"],
+   ],
+   "src/modules/v2/ansicht/lage/V2LageVoll.jsx": [
+-    ["import { lageKopf } from \"../lageKopf.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktChip } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from \"../zugangc1/ZugangC1Stil.jsx\";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */\nimport { V2Dossier } from \"../V2Dossier.jsx\"; import { glossarDazu } from \"../glossar/V2Glossar.jsx\";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */\nimport { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from \"../schalter.js\"; import { fermetureAn } from \"../fermeture.js\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */",
+-     "import { lageKopf } from \"../lageKopf.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktChip } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */\nimport { V2Dossier } from \"../V2Dossier.jsx\";\nimport { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from \"../schalter.js\"; import { fermetureAn } from \"../fermeture.js\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */"],
++    ["import { leitstandRechnen } from \"../../../zwillingRegler/leitstandPremium/modell.js\";\nimport { lageKopf } from \"../lageKopf.js\"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from \"../quote/quoteEcht.js\";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */\nimport { V2Stil, NeuMarke, KopieBand, VerdiktChip } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from \"../zugangc1/ZugangC1Stil.jsx\";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */\nimport { V2Dossier } from \"../V2Dossier.jsx\"; import { glossarDazu } from \"../glossar/V2Glossar.jsx\";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */\nimport { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from \"../schalter.js\"; import { fermetureAn } from \"../fermeture.js\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */",
++     "import { leitstandRechnen } from \"../../../zwillingRegler/leitstandPremium/modell.js\";\nimport { lageKopf } from \"../lageKopf.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktChip } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */\nimport { V2Dossier } from \"../V2Dossier.jsx\";\nimport { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from \"../schalter.js\"; import { fermetureAn } from \"../fermeture.js\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */"],
+     ["import { useLeser } from \"../../anschluss/leserHook.js\";\nimport { useAppStand, heuteIso } from \"../../anschluss/QuellenBand.jsx\";   import { appStandZeiten } from \"../../anschluss/appStand.js\"; import { lageWidersprueche } from \"../../quellen/widerspruchLage.js\"; import { widerspruchBandDazu } from \"../../quellen/WiderspruchBand.jsx\";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */",
+      "import { useLeser } from \"../../anschluss/leserHook.js\";\nimport { useAppStand, heuteIso } from \"../../anschluss/QuellenBand.jsx\";"],
+     ["import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from \"./modell.js\";\nimport { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from \"./kopie.js\"; import { useListeKarte } from \"../karte/ListeKarte.jsx\";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */ import { kopieGesperrt } from \"../../anschluss/OhneKopie.jsx\";   /* HOTFIX7 : clé echte_daten AN → pas de Simulation sur la copie */\nimport { V2L_CSS } from \"./stil.js\"; import { stempelDazu, quellenKopfDazu } from \"../../quellen/montage.jsx\"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from \"../lagekopf/LageKopfDetails.jsx\"; import { lageGestenDazu } from \"../lagegesten/LageGesten.jsx\"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from \"../umfang/LageUmfang.jsx\";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */",
+@@ -57,10 +59,8 @@ export const FREMD_STUECKE = Object.freeze({
+      "/** La vue (pure pour les tests : tout arrive par props). */\nexport function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = \"\", onGehZu = null, dossierAn = false, startModus = \"prognose\" }) {"],
+     ["  const [modus, setModus] = useState(startModus);\n  const [baustelle, setBaustelle] = useState(\"\"); const umf = useLageUmfang(profil, perimeterListe((quelle && quelle.verdikte) || []));   // QUELLEN H (concept:v2_lage_umfang_1218 ; AUS : { an: false })",
+      "  const [modus, setModus] = useState(startModus);\n  const [baustelle, setBaustelle] = useState(\"\");"],
+-    ["  const [liste69, setListe69] = useState(null);\n  const [dossier, setDossier] = useState(false); const lk = useListeKarte();\n  const sim = modus === \"simulation\" && !kopieGesperrt();\n  const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : umfangQuelleDazu(quelle && Array.isArray(quelle.verdikte) ? quelle : { ...(quelle || {}), verdikte: [], ungelesen: true }, umf);   // NULL-STATT-0 (TERRAIN) : sans liste de verdicts, « nicht gelesen » et non un plantage",
+-     "  const [liste69, setListe69] = useState(null);\n  const [dossier, setDossier] = useState(false);\n  const sim = modus === \"simulation\";\n  const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : quelle;"],
+-    ["  const k = useMemo(() => lageKopf(kette), [kette]);\n  const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle, fermeture: fermetureAn() }), [q, modus, baustelle]);\n  const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === \"gelesen\");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu",
+-     "  const k = useMemo(() => lageKopf(kette), [kette]);\n  const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle }), [q, modus, baustelle]);\n  const alle = liste.gruppen.flatMap((g) => g.eintraege);"],
++    ["  const [liste69, setListe69] = useState(null);\n  const [dossier, setDossier] = useState(false); const lk = useListeKarte();\n  const sim = modus === \"simulation\" && !kopieGesperrt();\n  const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : umfangQuelleDazu(quelle && Array.isArray(quelle.verdikte) ? quelle : { ...(quelle || {}), verdikte: [], ungelesen: true }, umf);   // NULL-STATT-0 (TERRAIN) : sans liste de verdicts, « nicht gelesen » et non un plantage\n  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(kette), kette), [kette]);\n  const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle, fermeture: fermetureAn() }), [q, modus, baustelle]);\n  const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === \"gelesen\");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu",
++     "  const [liste69, setListe69] = useState(null);\n  const [dossier, setDossier] = useState(false);\n  const sim = modus === \"simulation\";\n  const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : quelle;\n  const k = useMemo(() => lageKopf(kette), [kette]);\n  const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle }), [q, modus, baustelle]);\n  const alle = liste.gruppen.flatMap((g) => g.eintraege);"],
+     ["  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });\n  const orte = perimeterListe((quelle && quelle.verdikte) || []);",
+      "  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });\n  const orte = perimeterListe(quelle.verdikte);"],
+     ["    <section className=\"v2e v2l\" aria-label={tt(\"Lage\")} data-anker=\"v2.lage.voll\" data-modus={modus}>\n      <V2Stil /><ZugangC1Stil /><style>{V2L_CSS}</style>",
+@@ -91,6 +91,8 @@ export const FREMD_STUECKE = Object.freeze({
+      "        <div className=\"v2l-leiste\" role=\"list\">{leiste.map((h) => (\n          <div key={h.key} role=\"listitem\" data-key={h.key} data-gelesen={h.gelesen ? \"ja\" : \"nein\"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null ? tt(\"nicht gelesen\") : `${h.anzahl} ${tt(h.anzahl === 1 ? \"Einsatz\" : \"Einsätze\")}`}</b></div>))}</div>"],
+     ["          <p className=\"v2e-leise\">{tt(\"Objekte der Rechnung\")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>\n        </details>{glossarDazu()}",
+      "          <p className=\"v2e-leise\">{tt(\"Objekte der Rechnung\")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>\n        </details>"],
++    ["export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {\n  const r = useMemo(() => { try { return ohneUngeleseneBestaetigung(leitstandRechnen(daten, faelle || [], heute, \"woche\")); } catch { return null; } }, [daten, faelle, heute]);",
++     "export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {\n  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, \"woche\"); } catch { return null; } }, [daten, faelle, heute]);"],
+     ["    echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);\n      const w = lageWidersprueche({ stand, zeiten: appStandZeiten(), leser, jetzt }); return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {}, ...(w ? { widerspruch: w } : {}) }; },",
+      "    echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);\n      return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {} }; },"],
+   ],
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index 571e798705..8fbcbe09c1 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -10,7 +10,7 @@
+ import { useMemo, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
+-import { lageKopf } from "../lageKopf.js";
++import { lageKopf } from "../lageKopf.js"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from "../quote/quoteEcht.js";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */
+ import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
+ import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
+ import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { fermetureAn } from "../fermeture.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
+@@ -33,7 +33,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+   const [dossier, setDossier] = useState(false); const lk = useListeKarte();
+   const sim = modus === "simulation" && !kopieGesperrt();
+   const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : umfangQuelleDazu(quelle && Array.isArray(quelle.verdikte) ? quelle : { ...(quelle || {}), verdikte: [], ungelesen: true }, umf);   // NULL-STATT-0 (TERRAIN) : sans liste de verdicts, « nicht gelesen » et non un plantage
+-  const k = useMemo(() => lageKopf(kette), [kette]);
++  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(kette), kette), [kette]);
+   const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle, fermeture: fermetureAn() }), [q, modus, baustelle]);
+   const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === "gelesen");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu
+   const gewaehlt = alle.find((v) => v.id === wahl) || alle[0] || null;
+@@ -142,7 +142,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+ 
+ /** Monté par V2LageKopf (clés AN). Les chiffres de la Lage : leitstandRechnen (kette, einsaetze), comme le haut de Lage. */
+ export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
+-  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
++  const r = useMemo(() => { try { return ohneUngeleseneBestaetigung(leitstandRechnen(daten, faelle || [], heute, "woche")); } catch { return null; } }, [daten, faelle, heute]);
+   const stand = useAppStand();
+   const an = v2EchteDatenAn();
+   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
+diff --git a/src/modules/v2/recette/__tests__/recette.test.js b/src/modules/v2/recette/__tests__/recette.test.js
+index 7b9a537cd5..ae08004d9d 100644
+--- a/src/modules/v2/recette/__tests__/recette.test.js
++++ b/src/modules/v2/recette/__tests__/recette.test.js
+@@ -29,7 +29,7 @@ const funk = (imLager, jeBaustelle = {}) => [{ id: "F", name: "Funkgerät", imLa
+ // A61 (QUELLEN, 19.12) · R33 : les modules de l'app qui se DÉPOSENT dans la porte V2 (kern/appTor.js, aucun import, aucun calcul).
+ // Exception NOMMÉE, chemins exacts ; leur SEUL import V2 doit être exactement « { appTorSetzen } » de kern/appTor.js (même règle que
+ // DEPOSANTS de lot6-konvergenz, DOSSIER). Clés AUS : le dépôt écrit une entrée dans un objet que personne ne lit → aucun geste V2.
+-const R33_DEPOSANTS = ["src/supabase.js", "src/components/FaulerBildschirm.jsx", "src/lib/rechte.js", "src/lib/fixProfileSicht1216.js", "src/lib/vernetzung/ausfuehren.js"];   // ausfuehren.js : DOSSIER (#218, vernetzungGesten)
++const R33_DEPOSANTS = ["src/supabase.js", "src/components/FaulerBildschirm.jsx", "src/lib/rechte.js", "src/lib/fixProfileSicht1216.js", "src/lib/vernetzung/ausfuehren.js", "src/modules/bestaetigung/repository.js"];   // ausfuehren.js : DOSSIER (#218, vernetzungGesten) ; repository.js : I161b (bestaetigungsTorGeladen)
+ const r33NurTor = (t, zeilen) => { const z = zeilen(t); const alle = t.match(/from\s+["'][^"']*\/v2\/[^"']*["']/g) || [];
+   return z.length === 1 && alle.length === 1 && /^import\s*\{\s*appTorSetzen\s*\}\s*from\s+["'](\.\/|(\.\.\/)+)modules\/v2\/kern\/appTor\.js["']$/.test(z[0]); };
+ const r33Deposant = (p) => R33_DEPOSANTS.some((d) => p === join(WURZEL, d)) &&
+@@ -158,7 +158,7 @@ describe("§18.3 · expérience et droits", () => {
+     // A61 (QUELLEN/DOSSIER, 19.12) : la PORTE kern/appTor.js (aucun import, 35 lignes) est remplie par l'app. Ces hôtes n'en
+     //  importent QUE `appTorSetzen` (ils déposent ; seule la V2 lit) : liste EXACTE, mot pour mot — un hôte de plus, un autre
+     //  symbole, un autre fichier de kern/ressourcen/propagation/recette → rouge (vérité établie par V2-RECETTE, COORD 05:52Z).
+-    const APP_TOR = ["src/components/FaulerBildschirm.jsx", "src/lib/fixProfileSicht1216.js", "src/lib/rechte.js", "src/lib/vernetzung/ausfuehren.js", "src/supabase.js"];
++    const APP_TOR = ["src/components/FaulerBildschirm.jsx", "src/lib/fixProfileSicht1216.js", "src/lib/rechte.js", "src/lib/vernetzung/ausfuehren.js", "src/modules/bestaetigung/repository.js", "src/supabase.js"];   // I161b : + repository.js
+     const v2Von = (p) => (readFileSync(p, "utf8").match(/import\s*(?:\{[^}]*\}|[\w$*\s,]+)\s*from\s+["'][^"']*\/v2\/(?:kern|ressourcen|propagation|recette)[^"']*["']/g) || []).map((x) => x.replace(/\s+/g, " ").replace(/from "[^"]*\/v2\//, 'from "…/v2/'));
+     const rel = (p) => p.slice(join(WURZEL, "src").length - "src".length);
+     const torHost = (p) => APP_TOR.includes(rel(p)) && JSON.stringify(v2Von(p)) === JSON.stringify(['import { appTorSetzen } from "…/v2/kern/appTor.js"']);
+diff --git a/src/modules/v2/zeit/__tests__/zeit.test.js b/src/modules/v2/zeit/__tests__/zeit.test.js
+index 61c7506736..db08fc4293 100644
+--- a/src/modules/v2/zeit/__tests__/zeit.test.js
++++ b/src/modules/v2/zeit/__tests__/zeit.test.js
+@@ -334,7 +334,7 @@ describe("pureté, paie, AUS", () => {
+     // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
+     // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).
+     "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
+-    "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"],   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
++    "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"], "src/modules/bestaetigung/repository.js": ["kern/appTor.js"],   /* I161b : la porte de confirmation chargée, déposée comme résultat */   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+   };
+   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
+     const treffer = [];

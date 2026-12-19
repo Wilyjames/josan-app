@@ -23,7 +23,7 @@
 //   ou « innen:<domaine> » quand l'objet porte son propre intérieur (o.innen, ex. maisons du Zwilling).
 // ============================================================
 import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
-import { nichtGelesenAnzeige } from "../quelleWort.js";   // une clé de source → son mot allemand (19.12)
+import { nichtGelesenAnzeige } from "../quelleWort.js";   import { innenTexteAn, zustandKlar, nichtGelesenKlar } from "../../../../../lib/fixPlanspielInnenTexte1219.js";   // une clé de source → son mot allemand (19.12) ; TEXTE 1219 : fix:planspiel_texte_1219 (AUS = hier)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -182,7 +182,7 @@ const farbe = (z) => TON_FARBE[tonVon(z)];
 /** État = icône + mot + couleur (jamais la couleur seule). */
 function Zustand({ z, text }) {
   const t = tonVon(z);
-  return <span className="pi-zustand" data-ton={t}><span aria-hidden="true">{TON_ICON[t]} </span>{umlautText(text || z || NG)}</span>;
+  return <span className="pi-zustand" data-ton={t}><span aria-hidden="true">{TON_ICON[t]} </span>{umlautText(zustandKlar(text) || z || NG)}</span>;
 }
 
 /** Le nom à montrer pour un objet lié : titre de l'objet s'il est dans l'intérieur, sinon le nom de la règle des noms. */
@@ -195,7 +195,7 @@ export function zielName(innen, id) {
   if (art === "mitarbeiter") return "Mitarbeiter";
   if (art === "element") return id.slice(8);
   if (art === "profil") return `Profil ${DOMAENE_TEXT[id.slice(7)] || id.slice(7)}`;
-  if (art === "innen") return `${DOMAENE_TEXT[id.slice(6)] || id.slice(6)} (Innen)`;
+  if (art === "innen") return innenTexteAn() ? DOMAENE_TEXT[id.slice(6)] || "" : `${DOMAENE_TEXT[id.slice(6)] || id.slice(6)} (Innen)`;   // TEXTE 1219 : le nom du domaine, sinon rien
   if (art === "kunde" || art === "auftrag") return `${ART_TEXT[art]} ${id.slice(art.length + 1)}`;
   // 19.12 (PLANSPIEL, captures) : un lien vers un Ablauf dit SON nom, lu dans les Abläufe du modèle — jamais « Ablauf » seul
   if (art === "ablauf") { const a = (Array.isArray(innen.ablaeufe) ? innen.ablaeufe : []).find((x) => x && x.ablaufId === id.slice(7)); if (a && a.name) return umlautText(a.name); }
@@ -212,7 +212,7 @@ function Teil({ titel, anzahl, offen = true, kinder, leer, id }) {
 }
 
 function LinkKnopf({ innen, nach, art, onZiel, titel }) {
-  const name = typeof titel === "string" && titel.trim() ? umlautText(titel) : zielName(innen, nach);   // un lien peut porter le titre de sa cible
+  const name = typeof titel === "string" && titel.trim() ? umlautText(titel) : zielName(innen, nach); if (!name && innenTexteAn()) return null;   // un lien peut porter le titre de sa cible ; TEXTE 1219 : pas de nom lu → pas de lien (SELBST 10:33Z : l'if AVANT le commentaire)
   if (typeof onZiel !== "function" || !zielDomaene(nach)) return <span className="pi-link" aria-disabled="true" title="Kein eigenes Inneres">{name}</span>;
   return (
     <button type="button" className="pi-link" onClick={() => onZiel(nach)} title={`${DOMAENE_TEXT[zielDomaene(nach)]} öffnen`} data-art={art}>
@@ -470,7 +470,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               <Mehr n={gesten.length} gezeigt={kappen(gesten, "gesten", alle).length} schluessel="gesten" onAlle={onAlle} /></>
             ) : null} />
 
-            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{nichtGelesenAnzeige(n)}</p>)}</div>}
+            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{nichtGelesenKlar(nichtGelesenAnzeige(n), n && n.id)}</p>)}</div>}
           </>
         )}
       </div>

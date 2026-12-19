@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
-import { lageKopf } from "../lageKopf.js";
+import { lageKopf } from "../lageKopf.js"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from "../quote/quoteEcht.js";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
 import { V2Dossier } from "../V2Dossier.jsx";
 import { v2DossierAn } from "../schalter.js";
@@ -33,7 +33,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const [dossier, setDossier] = useState(false);
   const sim = modus === "simulation" && !kopieGesperrt();
   const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : (quelle && Array.isArray(quelle.verdikte) ? quelle : { ...(quelle || {}), verdikte: [], ungelesen: true });   // NULL-STATT-0 : sans liste de verdicts, « nicht gelesen » et non un plantage
-  const k = useMemo(() => lageKopf(kette), [kette]);
+  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(kette), kette), [kette]);
   const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle }), [q, modus, baustelle]);
   const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === "gelesen");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu
   const gewaehlt = alle.find((v) => v.id === wahl) || alle[0] || null;
@@ -42,7 +42,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const offen = useMemo(() => offeneSchichten(einsaetze, { heute }), [einsaetze, heute]);
   const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
   const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
-  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });
+  const rechnungAm = useMemo(() => Math.floor(Date.now() / 60000), [q.kopf]); const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand, rechnungAm });   // R2 R-8 : l'heure où le calcul arrive (echte AN seulement lue)
   const orte = perimeterListe((quelle && quelle.verdikte) || []);
   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
   return (
@@ -86,7 +86,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 
       <div className="v2l-raster">
         <div className="v2e-karte" data-v2l-einsaetze="">
-          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl)}<span className="v2e-leise" data-v2l-gesamt="">{lageGelesen ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span></div>
+          <div className="v2l-kopf"><h3>{tt("Einsätze")}</h3>{quellenPruefenDazu(alle, setWahl, { gelesen: lageGelesen })}<span className="v2e-leise" data-v2l-gesamt="">{lageGelesen ? liste.gesamt : tt("nicht gelesen")} · {tt(MODI.find((m) => m.key === modus).text)}</span></div>
           {liste.leer ? <p className="v2l-leer">{tt(!lageGelesen ? "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen." : modus === "festgestellt" ? "Noch kein Einsatz begonnen in diesem Umfang." : "Kein Einsatz in diesem Umfang.")}</p> : null}
           {liste.gruppen.map((g) => (
             <div key={g.key} className="v2l-gruppe" data-gruppe={g.key}>
@@ -130,7 +130,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <div className="v2l-leiste" role="list">{leiste.map((h) => (
           <div key={h.key} role="listitem" data-key={h.key} data-gelesen={h.gelesen ? "ja" : "nein"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null || !lageGelesen ? tt("nicht gelesen") : `${h.anzahl} ${tt(h.anzahl === 1 ? "Einsatz" : "Einsätze")}`}</b></div>))}</div>
         <details className="v2l-ex" data-v2l-experte=""><summary>{tt("Experte")}</summary>
-          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{ex.stand}</dd></dl>
+          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd data-v2-rechnung={ex.rechnungId}>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{ex.stand}</dd></dl>
           <p className="v2e-leise">{tt("Angewandte Regeln")}</p><ul>{ex.regeln.map((r) => <li key={r}>{tt(r)}</li>)}</ul>
           {ex.quellen.length ? <><p className="v2e-leise">{tt("Quellen")}</p><div className="v2e-quellen">{ex.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div></> : null}
           <p className="v2e-leise">{tt("Objekte der Rechnung")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>
@@ -142,7 +142,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 
 /** Monté par V2LageKopf (clés AN). Les chiffres de la Lage : leitstandRechnen (kette, einsaetze), comme le haut de Lage. */
 export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
-  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
+  const r = useMemo(() => { try { return ohneUngeleseneBestaetigung(leitstandRechnen(daten, faelle || [], heute, "woche")); } catch { return null; } }, [daten, faelle, heute]);
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change

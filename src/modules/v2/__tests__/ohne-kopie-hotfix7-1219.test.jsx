@@ -23,7 +23,10 @@ import { V2StadtSchicht } from "../ansicht/stadt/V2StadtSchicht.jsx";
 const WURZEL = process.cwd();
 const ALLE_V2 = (() => {
   const aus = new Set();
-  const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); } else if (/\.(js|jsx)$/.test(n)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) aus.add(m[1]); } };
+  // PAIE (consigne COORD2, 19.12) : le nom de paie écarté AVANT toute lecture (PAIE_NAME /i || /(^|\/)lohn/i)
+  const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+  const paie = (p) => PAIE_NAME.test(p) || /(^|\/)lohn/i.test(p);
+  const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (paie(p)) continue; if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); } else if (/\.(js|jsx)$/.test(n)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) aus.add(m[1]); } };
   geh(path.join(WURZEL, "src"));
   return [...aus].filter((k) => !/lohn/i.test(k));
 })();

@@ -12,11 +12,11 @@ import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIk
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { useLeitstand } from "../hooks.js";
-import { freigabeAbweichungen } from "../logic.js";
+import { freigabeAbweichungen } from "../logic.js"; import { sgetEhrlichAn, sgetGefallen } from "../../../lib/sgetEhrlich1219.js"; import { FUELREQ_KEY } from "../repository.js";   // fix:sget_ehrlich_1219 (AUS : rien)
 
 export default function KraftstoffAbweichungen() {
   const lt = useLeitstand({ enabled: true });
-  const abw = useMemo(() => freigabeAbweichungen(lt.anfragen), [lt.anfragen]);
+  const abw = useMemo(() => freigabeAbweichungen(lt.anfragen), [lt.anfragen]); const ungelesen = !lt.laedt && !abw.length && sgetEhrlichAn() && (!!lt.fehler || sgetGefallen(FUELREQ_KEY));   // fix:sget_ehrlich_1219 : Anfragen nicht gelesen ≠ « keine Abweichungen »
 
   const summe = useMemo(() => abw.reduce((s, x) => s + x.differenz, 0), [abw]);
   const ohneNotiz = abw.filter((x) => !clean(x.notiz)).length;
@@ -24,7 +24,7 @@ export default function KraftstoffAbweichungen() {
   return (
     <section className="sec" data-anker="kraftstoff-abweichungen">
       <div className="sec-h"><span className="sec-n">{secIkone("⚖️")}</span>
-        <span className="sec-t">{tt("KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet)")} ({abw.length})</span></div>
+        <span className="sec-t">{tt("KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet)")} ({ungelesen ? "—" : abw.length})</span></div>
       <div className="sec-b">
         <div className="hint">
           {tt("Der in die Kosten fließende Betrag ist immer der GESENDETE (freigegebene), nie der Vorschlag. Weicht er ab, begründet der Kraftstoff-Manager dies per Notiz — hier für Teamleitung, Geschäftsführung & Administrator einsehbar.")}
@@ -35,7 +35,7 @@ export default function KraftstoffAbweichungen() {
           <span className="kf-laden-t">{tt("Wird geladen …")}</span>
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
-        {!lt.laedt && !abw.length && (
+        {ungelesen && <div className="hint" role="status" data-anker="kraftstoff-abweichungen.nicht-gelesen">{tt("Kraftstoff-Anfragen nicht gelesen — keine Abweichung geprüft.")}</div>}{!lt.laedt && !abw.length && !ungelesen && (
           <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Abweichungen — jeder gesendete Betrag entspricht dem Vorschlag.")}</span></div>
         )}
         {abw.length > 0 && (

@@ -11,15 +11,15 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";
 import { v2LageAn, v2DossierAn } from "./schalter.js";
-import { lageKopf } from "./lageKopf.js";
+import { lageKopf } from "./lageKopf.js"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from "./quote/quoteEcht.js";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */
 import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt({ daten, faelle, heute, onGehZu }) {
   const [dossier, setDossier] = useState(false);
-  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
-  const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);
+  const r = useMemo(() => { try { return ohneUngeleseneBestaetigung(leitstandRechnen(daten, faelle || [], heute, "woche")); } catch { return null; } }, [daten, faelle, heute]);
+  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(r ? r.kette : null), r ? r.kette : null), [r]);
   const roh = useV2Verdikte(referenzVerdikte); const verdikte = roh || [];   // HOTFIX7 : clé AN non lue → null (jamais la copie) → « nicht gelesen »
   const dossierAn = v2DossierAn();
   return (
