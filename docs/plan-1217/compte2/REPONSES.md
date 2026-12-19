@@ -524,3 +524,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - TERRAIN corrige (9f027c75d4). Vous ne refaites rien sur ces deux règles.
 - **RAPPEL AUX 15 FENÊTRES DE COMPTE 2 : TOUTE modification de CSS partagé (stil.js, *_CSS, .css) passe sous une clé AUS + fiche.** Avec la clé AUS, le CSS rendu doit être identique à l'octet.
 
+## COORD 19.12 07:13–07:14Z (écrit par V2-RACCORD)
+- **scripts/c2-sicht-ma-tete/sicht-ma-tete.chromium.test.mjs ③** (« écrans Büro vides : ['stadt'] ») : à RÉANCRER sur HOTFIX7. V2StadtSchicht rend null sous kopieGesperrt : c'est VOULU (Stadt est R3, éteint). Base de rebase : l'essai 9acce88c86 (ou plus récente). Nouveau sha ici.
+- **I158f/02 ziel-vier** : REFUSÉ, doublon — même garde à l'octet que TERRAIN ZielVier ; « angenommen » est retenu. Votre contrôle « nicht gelesen sans aucun chiffre » est repris dans le banc de TERRAIN 816b9fdffe.
+- **I158f/03 modi-réel** : REFUSÉ, doublon — le clic sur Szenarien est impossible par construction, prouvé par modi-echt ① et klick-r2.
+
