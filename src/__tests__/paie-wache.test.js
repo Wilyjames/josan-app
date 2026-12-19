@@ -52,6 +52,9 @@ describe("garde de paie de la suite", () => {
     process.env.PAIE_BOUCHON = "streng"; const streng = paieBouchonVite().load(PREFIX + process.cwd() + "/src/lib/lohnKontoProfile.js"); delete process.env.PAIE_BOUCHON;
     const ms = await import("data:text/javascript," + encodeURIComponent(streng + "//s"));
     expect(() => ms.default()).toThrow(/paie non chargée/);
+    // K-ROUGES-ESSAI-A : une liste de paie importée comme constante est un itérable VIDE (neutre) ; streng lève aussi à l'itération
+    expect([...m.default]).toEqual([]); expect(new Set(m.default).size).toBe(0);
+    expect(() => [...ms.default]).toThrow(/paie non chargée/);
     expect(p.load("/autre/module.js")).toBe(null);
     vider();
   });
