@@ -551,6 +551,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-besoins-i154h-1219 | c3e6bf1711 | DOCS-BANC (patch C1 garde de paie schalter-manifest) |
 | reprise/c2-seul-sicht-1218-1219b | 725526cc66 | LIVRER (P-61 sous clé AUS fix:sicht_reel_leser_1219) |
 | reprise/c2-seul-sicht-1218 | 6a4fac93ea | REMPLACÉE PAR reprise/c2-seul-sicht-1218-1219b |
+| reprise/c2-seul-rouges-8-1219 | 736f1d94b5 | LIVRER (bancs + rapport ; patch C1 I158e/01 ergebnis-1218) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
