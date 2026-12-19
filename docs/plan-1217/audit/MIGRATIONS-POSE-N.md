@@ -1,13 +1,10 @@
 # Chaîne des migrations de la pose n — audit (fenêtre DOSSIER, 19.12.2026)
 
-Généré par `node scripts/migrations-pose-n/audit.mjs --base HEAD --mit origin/reprise/rouges-403-1218 --mit origin/reprise/raccord-zwei-tabs-c1-1218 --mit origin/reprise/dossier-r6-zwei-tabs-1218 --rejouer` (lecture git seule, aucune base, aucun réseau).
+Généré par `node scripts/migrations-pose-n/audit.mjs --base HEAD --rejouer` (lecture git seule, aucune base, aucun réseau).
 
-- Base : `HEAD` @ 6c9373a01f
-- + branche `origin/reprise/rouges-403-1218` @ 17df74ae46
-- + branche `origin/reprise/raccord-zwei-tabs-c1-1218` @ 776343a956
-- + branche `origin/reprise/dossier-r6-zwei-tabs-1218` @ 50213c418f
+- Base : `HEAD` @ 1f6a711e1c
 - Prod : registre `supabase/baseline/manifest-produktion.json` (à la base) — 1600 versions, dernière **20261218160000**.
-- Nouvelles (hors registre de prod), dans l'ordre de pose : **23**
+- Nouvelles (hors registre de prod), dans l'ordre de pose : **30**
 
 | # | Migration | Origine | Défauts |
 |---|---|---|---|
@@ -28,16 +25,23 @@ Généré par `node scripts/migrations-pose-n/audit.mjs --base HEAD --mit origin
 | 15 | `20261218540200_v2_dossier_vorpruefung.sql` | base | — |
 | 16 | `20261218540300_v2_ticks_datum_sicher.sql` | base | — |
 | 17 | `20261218550000_v2_dossier_zweiter.sql` | base | — |
-| 18 | `20261218560000_fix_403_rest.sql` | reprise/rouges-403-1218 | 2 |
+| 18 | `20261218560000_fix_403_rest.sql` | base | — |
 | 19 | `20261218570000_v2_dossier_zweiter_entscheider.sql` | base | — |
-| 20 | `20261218580000_selbst_rueckgaengig_version.sql` | reprise/raccord-zwei-tabs-c1-1218 | 1 |
-| 21 | `20261218581000_vernetzung_rueckgaengig_reservieren.sql` | reprise/raccord-zwei-tabs-c1-1218 | 1 |
-| 22 | `20261218590000_v2_dossier_zwei_tabs.sql` | reprise/dossier-r6-zwei-tabs-1218 | 3 |
-| 23 | `20261219503600_v2_chat_ereignis.sql` | base | 1 |
+| 20 | `20261218580000_selbst_rueckgaengig_version.sql` | base | — |
+| 21 | `20261218581000_vernetzung_rueckgaengig_reservieren.sql` | base | — |
+| 22 | `20261218590000_v2_dossier_zwei_tabs.sql` | base | — |
+| 23 | `20261218595000_v2_dossier_grund.sql` | base | — |
+| 24 | `20261218595100_v2_r10_schicht_offen_schliessen.sql` | base | — |
+| 25 | `20261218595200_v2_l2_konflikt_gedeckt.sql` | base | — |
+| 26 | `20261218595300_v2_ueberwachung_puls_gruppen.sql` | base | — |
+| 27 | `20261218595400_v2_signal_marken_serverzeit.sql` | base | — |
+| 28 | `20261218595600_zwilling_ereignis_frist_vorwaerts.sql` | base | — |
+| 29 | `20261218600000_projekte_deckel.sql` | base | — |
+| 30 | `20261219503600_v2_chat_ereignis.sql` | base | 1 |
 
 ## Rejeu PGlite (inverse de chaque nouvelle migration, dans une transaction annulée)
 
-Chaîne entière jouée (1623 migrations).
+Chaîne entière jouée (1630 migrations).
 
 | Migration | Fonctions changées par la migration | Défauts au rejeu |
 |---|---|---|
@@ -58,11 +62,18 @@ Chaîne entière jouée (1623 migrations).
 | `20261218540200_v2_dossier_vorpruefung.sql` | 4 | — |
 | `20261218540300_v2_ticks_datum_sicher.sql` | 4 | — |
 | `20261218550000_v2_dossier_zweiter.sql` | 5 | — |
-| `20261218560000_fix_403_rest.sql` | 9 | 1 |
+| `20261218560000_fix_403_rest.sql` | 9 | — |
 | `20261218570000_v2_dossier_zweiter_entscheider.sql` | 1 | — |
 | `20261218580000_selbst_rueckgaengig_version.sql` | 1 | — |
 | `20261218581000_vernetzung_rueckgaengig_reservieren.sql` | 2 | — |
 | `20261218590000_v2_dossier_zwei_tabs.sql` | 3 | — |
+| `20261218595000_v2_dossier_grund.sql` | 1 | — |
+| `20261218595100_v2_r10_schicht_offen_schliessen.sql` | 1 | — |
+| `20261218595200_v2_l2_konflikt_gedeckt.sql` | 1 | — |
+| `20261218595300_v2_ueberwachung_puls_gruppen.sql` | 1 | — |
+| `20261218595400_v2_signal_marken_serverzeit.sql` | 1 | — |
+| `20261218595600_zwilling_ereignis_frist_vorwaerts.sql` | 1 | — |
+| `20261218600000_projekte_deckel.sql` | 0 | — |
 | `20261219503600_v2_chat_ereignis.sql` | 3 | — |
 
 ## Défauts (propriétaire)
@@ -71,15 +82,7 @@ Chaîne entière jouée (1623 migrations).
 
 | Migration | Point | Défaut | À faire par |
 |---|---|---|---|
-| `20261218560000_fix_403_rest.sql` | NACH | dans NACH de sa branche, pas à la base (à unir à la fusion) | fusion (COORD) |
-| `20261218560000_fix_403_rest.sql` | ETAT | fix:403_rest_1218 : entrée sur sa branche, pas à la base (à unir à la fusion) | fusion (COORD) |
-| `20261218580000_selbst_rueckgaengig_version.sql` | NACH | dans NACH de sa branche, pas à la base (à unir à la fusion) | fusion (COORD) |
-| `20261218581000_vernetzung_rueckgaengig_reservieren.sql` | NACH | dans NACH de sa branche, pas à la base (à unir à la fusion) | fusion (COORD) |
-| `20261218590000_v2_dossier_zwei_tabs.sql` | SANS_AUCH | dans la liste de sa branche, pas encore à la base (à unir à la fusion) | fusion (COORD) |
-| `20261218590000_v2_dossier_zwei_tabs.sql` | NACH | dans NACH de sa branche, pas à la base (à unir à la fusion) | fusion (COORD) |
-| `20261218590000_v2_dossier_zwei_tabs.sql` | ETAT | fix:v2_dossier_zwei_tabs_1218 : entrée sur sa branche, pas à la base (à unir à la fusion) | fusion (COORD) |
 | `20261219503600_v2_chat_ereignis.sql` | ETAT | zwilling:chat_ereignis_1219 lue par la migration, sans entrée ETAT-CIBLE | COMPTE2 @cc0e8ad3db (base) |
-| `20261218560000_fix_403_rest.sql` | SANS_AUCH | redéfinit (rejeu) 9 fonction(s) ; dans la liste de sa branche, pas à la base (à unir à la fusion) | fusion (COORD) |
 
 ## À trancher (pas comptés comme défauts)
 
@@ -255,8 +258,8 @@ Chaîne entière jouée (1623 migrations).
 ### 20261218560000_fix_403_rest.sql
 
 - ✓ ordre : après 20261218160000 (prod)
-- ✗ NACH : dans NACH de sa branche, pas à la base (à unir à la fusion)
-- ✗ ETAT : fix:403_rest_1218 : entrée sur sa branche, pas à la base (à unir à la fusion)
+- ✓ NACH
+- ✓ ETAT : fix:403_rest_1218
 
 ### 20261218570000_v2_dossier_zweiter_entscheider.sql
 
@@ -269,14 +272,14 @@ Chaîne entière jouée (1623 migrations).
 
 - ✓ ordre : après 20261218160000 (prod)
 - ✓ corps : zwilling_selbststaendigkeit_zuruecknehmen(int,text,int) née ici, retirée par l'inverse
-- ✗ NACH : dans NACH de sa branche, pas à la base (à unir à la fusion)
+- ✓ NACH
 
 ### 20261218581000_vernetzung_rueckgaengig_reservieren.sql
 
 - ✓ ordre : après 20261218160000 (prod)
 - ✓ corps : zwilling_auftrag_rueckgaengig_reservieren(uuid) née ici, retirée par l'inverse
 - ✓ corps : zwilling_auftrag_rueckgaengig_abschliessen(uuid,boolean,text) née ici, retirée par l'inverse
-- ✗ NACH : dans NACH de sa branche, pas à la base (à unir à la fusion)
+- ✓ NACH
 
 ### 20261218590000_v2_dossier_zwei_tabs.sql
 
@@ -284,10 +287,60 @@ Chaîne entière jouée (1623 migrations).
 - ✓ corps : v2_dossier_zwei_tabs_an() née ici, retirée par l'inverse
 - ✓ corps : zwilling_entscheidung_reservieren(text,text) née ici, retirée par l'inverse
 - ✓ corps : zwilling_entscheidung_entscheiden(text,text,text,uuid) ← 20261218540200_v2_dossier_vorpruefung.sql
-- ✗ SANS_AUCH : dans la liste de sa branche, pas encore à la base (à unir à la fusion)
-- ✗ NACH : dans NACH de sa branche, pas à la base (à unir à la fusion)
-- ✗ ETAT : fix:v2_dossier_zwei_tabs_1218 : entrée sur sa branche, pas à la base (à unir à la fusion)
+- ✓ SANS_AUCH : redéfinit zwilling_entscheidung_entscheiden
+- ✓ NACH
+- ✓ ETAT : fix:v2_dossier_zwei_tabs_1218
 - ✓ KLASSE : zwilling_entscheidung_reservierung
+
+### 20261218595000_v2_dossier_grund.sql
+
+- ✓ ordre : après 20261218160000 (prod)
+- ✓ corps : v2_dossier_verbotene_schluessel(jsonb) ← 20261218540000_v2_dossier_wohnort.sql
+- ✓ SANS_AUCH : redéfinit v2_dossier_verbotene_schluessel
+- ✓ NACH
+- ✓ ETAT : v2audit:g6_wohnort_1218
+
+### 20261218595100_v2_r10_schicht_offen_schliessen.sql
+
+- ✓ ordre : après 20261218160000 (prod)
+- ✓ corps : v2_ereignisse_r10_ticken(timestamptz) ← 20261218540300_v2_ticks_datum_sicher.sql
+- ✓ SANS_AUCH : redéfinit v2_ereignisse_r10_ticken
+- ✓ NACH
+
+### 20261218595200_v2_l2_konflikt_gedeckt.sql
+
+- ✓ ordre : après 20261218160000 (prod)
+- ✓ corps : v2_befund_l2_ticken(timestamptz) ← 20261218540300_v2_ticks_datum_sicher.sql
+- ✓ SANS_AUCH : redéfinit v2_befund_l2_ticken
+- ✓ NACH
+
+### 20261218595300_v2_ueberwachung_puls_gruppen.sql
+
+- ✓ ordre : après 20261218160000 (prod)
+- ✓ corps : zwilling_ueberwachung_stand() ← 20261218200000_v2_ueberwachung.sql
+- ✓ SANS_AUCH : redéfinit zwilling_ueberwachung_stand
+- ✓ NACH
+
+### 20261218595400_v2_signal_marken_serverzeit.sql
+
+- ✓ ordre : après 20261218160000 (prod)
+- ✓ corps : v2_signal_marken_vorwaerts() ← 20261218170000_v2_signal_marken.sql
+- · SANS_AUCH : absente (redéfinit v2_signal_marken_vorwaerts) — indice seulement, g6-inverse tranche
+- ✓ NACH
+
+### 20261218595600_zwilling_ereignis_frist_vorwaerts.sql
+
+- ✓ ordre : après 20261218160000 (prod)
+- ✓ corps : zwilling_ereignis_melden(text,text,text,text,date) ← 20261213730700_n4_zwilling_ereignis_n3_material.sql
+- ✓ SANS_AUCH : redéfinit zwilling_ereignis_melden
+- ✓ NACH
+- ✓ ETAT : fix:ereignis_frist_vorwaerts_1219
+
+### 20261218600000_projekte_deckel.sql
+
+- ✓ ordre : après 20261218160000 (prod)
+- ✓ NACH
+- ✓ KLASSE : zwilling_projekte_deckel_vorher
 
 ### 20261219503600_v2_chat_ereignis.sql
 
