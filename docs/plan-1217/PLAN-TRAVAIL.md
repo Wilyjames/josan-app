@@ -62,7 +62,8 @@ Contrôles faits : chasse stricte Planspiel prod VERTE (QUELLEN), non-régressio
 | 3 faux verts sGet (Kraftstoff ×2, Erlös) | C2/ROUGES | 11:20Z |
 | texte Planspiel refusé (InnenAnsicht:215) | C2/PLANSPIEL-2 | 11:15Z |
 | contre-épreuve readdir (37 bancs) | FAIT I170e 9b5fb068a3 | — |
-| 5 bancs rouges hérités sur l'essai : nachweis-1219 1/15, zulaessigkeit 1/19, vergleich-r11 1/11, versprechen 1/10, speicher-r6 (TypeError) | C3/volet A (lot K-ROUGES-ESSAI) | 12:30Z |
+| 38 bancs rouges préexistants de l'essai (controle/ROUGES-ESSAI-1219.tsv) + allumage-21 (I170e) | C3 K-ROUGES-ESSAI (ordres 5-6) ; allumage-21 → C2/I172 | 13:00Z |
+| fusion prod → essai (18 conflits de fond) | C2/SELBST + QUELLEN + PLANSPIEL | 12:30Z |
 | 213 bancs NON PROUVÉ sur la prod (refus wache woche.js/lohn.js) | C2/RECETTE avec attrape par nom | 12:30Z |
 | fakezahlen-1219-browser NON PROUVÉ (createServer vite interne) | C2/PLANSPIEL-2 via paie-attrappe | 12:00Z |
 | preuves-lignes 38/44 | C3/K-PREUVES-LIGNES | après fusion prod→essai |
