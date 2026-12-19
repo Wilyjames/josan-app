@@ -57,3 +57,12 @@ la pose n contient `50749f54ae` (B, « PILOT cohérence ») qui ajoute un 5e mot
 | fichier | résolution |
 |---|---|
 | fichenIndex.json | script |
+
+### ⑥ `reprise/c2-kontinuitaet-experte-1219` @ `552a36ae5a` — 3 conflits
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/zwilling/BueroEcht.jsx` (imports) | union : `bueroTor.js` (garde 403, via ①) + `kontinuitaet.js` / `Kontinuitaet.jsx` (⑥) |
+| `src/modules/v2/ansicht/zwilling/V2Zwilling.jsx` (modes unternehmen / karte) | union : les deux lignes de n/① (`reel ? <UnternehmenEcht/> : …`, `reel ? <KarteEcht/> : …`) + la ligne `<Fachleute …/>` de ⑥ |
+| fichenIndex.json | script |
+
+Bancs zwilling (UTC) après ⑥ : d2 21/21, 403-c2 8/8, finition 15/15, audit 14/14, suite 14/14, reel 24/24, graphe 17/17, kontinuitaet-experte 28/28, echt 16/16.
