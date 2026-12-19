@@ -39,8 +39,9 @@ const STRENG = process.env.KREUZ_BERICHT !== "1";
 const ERLAUBT = [
   { k: "NULL0", welt: "echt", re: /^V1 \(Machbarkeit\): \d+ offene Posten · 0 Lücken/, warum: "V1 calculée sur le Wochenplan lu" },
   { k: "NULL0", welt: "echt", re: /^0 Einsätze?$/, warum: "horizon de la Lage : plan lu, aucun Einsatz dans la fenêtre (V2LageVoll.jsx l.131, « nicht gelesen » sinon)" },
+  { k: "NULL0", welt: "echt", re: /^0 %$/, ctx: /Dokumentdeckung 0 % 0 von [1-9]\d* Einsätzen bestimmbar/, warum: "Dokumentdeckung : Einsätze LUS, aucun bestimmbar = vrai compte (ordre n°20 COORD2 ; lecture échouée → « nicht gelesen », clé ohne_id_null)" },
 ];
-const erlaubt = (f, welt) => ERLAUBT.some((e) => e.k === f.k && e.welt === welt && e.re.test(f.t));
+const erlaubt = (f, welt) => ERLAUBT.some((e) => e.k === f.k && e.welt === welt && e.re.test(f.t) && (!e.ctx || e.ctx.test(f.ctx || "")));
 const PROFILE = (process.env.KREUZ_PROFILE || "chefin,master,teamleiter,einsatzleiter,verwaltung").split(",");
 const BREITEN = (process.env.KREUZ_BREITEN || "1280,390").split(",").map(Number);
 const SCHIRME = (process.env.KREUZ_SCHIRME || "lage,wochenplan,dossier,selbst,mz,terrainLeitung,ausfuehrung,ueberwachung").split(",");   // écrans allumés en R2 (lage = Lage voll, clé ecran_lage_voll AN)

@@ -9,7 +9,7 @@ import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumen
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js";
-import { ortStattKennung, deckungOhneBestimmbar, postenOffenText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js";   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
+import { ortStattKennung, dokumentUngelesen, postenOffenText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js";   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const de = (x) => R1(x).toLocaleString("de-DE", { maximumFractionDigits: 1 });
@@ -109,14 +109,14 @@ export function offeneSchichten(einsaetze, { heute = "" } = {}) {
 }
 
 /** Les indicateurs (6.4) à côté des taux : Bedarfsdeckung « Basis Plan », Einsatzbereitschaft, Dokumentdeckung. */
-export function kennzahlen(verdikte = []) {
+export function kennzahlen(verdikte = [], { ungelesen = false } = {}) {
   const std = (v) => (v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) ? (v.segment.bis - v.segment.von) / 60 : 0);
   const mitZeit = verdikte.filter((v) => std(v) > 0);
   const nichtGelesen = (v) => Object.values(v.quellen || {}).some((s) => s !== "gelesen");
   if (!mitZeit.length) return [
     { key: "bedarf", name: "Bedarfsdeckung", wert: "nicht gemessen", basis: "Basis Plan" },
     { key: "bereitschaft", name: "Einsatzbereitschaft", wert: "nicht gemessen", basis: "" },
-    { key: "dokument", name: "Dokumentdeckung", wert: "nicht gemessen", basis: "" }];
+    { key: "dokument", name: "Dokumentdeckung", ...dokumentUngelesen(ungelesen, { wert: "nicht gemessen", basis: "" }) }];
   const gesamt = mitZeit.reduce((s, v) => s + std(v), 0);
   const zugeteilt = mitZeit.filter((v) => !(Array.isArray(v.fehlend) && v.fehlend.length)).reduce((s, v) => s + std(v), 0);
   const bd = bedarfsDeckung({ zugeteiltZulaessig: zugeteilt, festBestellt: gesamt, quelleUnabhaengig: false });
@@ -125,7 +125,7 @@ export function kennzahlen(verdikte = []) {
   return [
     { key: "bedarf", name: "Bedarfsdeckung", wert: quoteText(bd), basis: bd.basis },
     { key: "bereitschaft", name: "Einsatzbereitschaft", wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis: `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },
-    { key: "dokument", name: "Dokumentdeckung", ...deckungOhneBestimmbar(dd.zaehler.wert, dd.nenner.wert, { wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` }) },
+    { key: "dokument", name: "Dokumentdeckung", wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },
   ];
 }
 

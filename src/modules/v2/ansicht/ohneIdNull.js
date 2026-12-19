@@ -7,7 +7,7 @@
 //       tranche172.js) n'est plus écrite à l'écran ni dans un title ; la ligne « Dieselbe Kennung wie in der Lage »
 //       disparaît ; là où la Kennung servait de nom, on écrit la Baustelle et la Schicht (« Baustelle Nord · Mo 14.12. »).
 //   N · inconnu ≠ 0 : « 0 von 5 Schichten geprüft (… nicht gelesen) » → « nicht geprüft (… nicht gelesen) » ;
-//       Dokumentdeckung « 0 % » sans aucun Einsatz bestimmbar → « nicht gelesen » ; « Posten offen: 0 » → « kein Posten
+//       Dokumentdeckung, lecture des Einsätze échouée → « nicht gelesen » (Einsätze lus : « 0 von N bestimmbar » reste, ordre n°20) ; « Posten offen: 0 » → « kein Posten
 //       offen » ; le total des Einsätze de la Lage non lue → « nicht gelesen » ; Mein Zwilling sans source lue →
 //       « nicht gelesen » (le calcul « null statt 0 » de l'audit 10.4, mz/audit104.js, sous cette clé aussi).
 //  PUR, aucune écriture, aucun réseau, aucune paie.
@@ -27,9 +27,10 @@ export const ortStattKennung = ({ baustelle, tag } = {}, alt, an = ohneIdNullAn)
 
 /** N : « Domaine: x von n Schichten geprüft » quand x = 0 → « nicht geprüft » (AUS : `alt`). */
 export const geprueftZahl = (ja, alt, an = ohneIdNullAn) => (ja === 0 && an() ? "nicht geprüft" : alt);
-/** N : Dokumentdeckung sans aucun Einsatz bestimmbar (AUS : `alt`). */
-export const deckungOhneBestimmbar = (zaehler, nenner, alt, an = ohneIdNullAn) =>
-  (zaehler === 0 && nenner > 0 && an() ? { wert: "nicht gelesen", basis: `kein Einsatz bestimmbar (Quellen nicht gelesen), ${nenner} Einsätze` } : alt);
+/** N : Dokumentdeckung quand la LECTURE des Einsätze a échoué (ordre n°20 de COORD2 : « 0 von 2 bestimmbar » sur des Einsätze
+ *  lus est un vrai compte et reste) ; AUS ou lecture réussie : `alt`. */
+export const dokumentUngelesen = (ungelesen, alt, an = ohneIdNullAn) =>
+  (ungelesen === true && an() ? { wert: "nicht gelesen", basis: "Einsätze nicht gelesen" } : alt);
 /** N : « Posten offen: 0 » → « kein Posten offen » (AUS : `alt`). */
 export const postenOffenText = (offen, alt, an = ohneIdNullAn) => (offen === 0 && an() ? "kein Posten offen" : alt);
 /** N : Mein Zwilling, profil non lu et aucune tâche → le nombre de tâches propres n'est pas connu : « nicht gelesen »

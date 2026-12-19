@@ -15,7 +15,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { V2_OHNE_ID_NULL, ohneIdNullAn, kennungText, kennungTitel, ortStattKennung, geprueftZahl, deckungOhneBestimmbar, postenOffenText, eigeneOhneProfil } from "../ohneIdNull.js";
+import { V2_OHNE_ID_NULL, ohneIdNullAn, kennungText, kennungTitel, ortStattKennung, geprueftZahl, dokumentUngelesen, postenOffenText, eigeneOhneProfil } from "../ohneIdNull.js";
 import { nichtGeprueftText } from "../../anschluss/echt.js";
 import { kette7, kennzahlen, experte } from "../lage/modell.js";
 import { modulTitel } from "../mz/modulWeg.js";
@@ -54,7 +54,8 @@ describe("① AUS — la valeur d'avant", () => {
       expect(kennungTitel("v2-a1b2c3")).toBe("v2-a1b2c3");
       expect(ortStattKennung(V[0], "v2·a1b2")).toBe("v2·a1b2");
       expect(geprueftZahl(0, "0 von 2 Schichten geprüft")).toBe("0 von 2 Schichten geprüft");
-      expect(deckungOhneBestimmbar(0, 2, alt)).toBe(alt);
+      expect(dokumentUngelesen(true, alt)).toBe(alt);
+      expect(kennzahlen([], { ungelesen: true }).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gemessen", basis: "" });
       expect(postenOffenText(0, "Posten offen: 0")).toBe("Posten offen: 0");
       expect(eigeneOhneProfil(n0, { meine: [], aufgaben: 0 })).toBe(n0);
       expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: 0 von 2 Schichten geprüft (Fahrzeuge nicht gelesen) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
@@ -69,7 +70,8 @@ describe("① AUS — la valeur d'avant", () => {
   it("source : chaque ligne changée passe l'expression d'avant en argument (AUS = elle)", () => {
     const m = lies("src/modules/v2/ansicht/lage/modell.js");
     expect(m).toContain("postenOffenText(offen, `Posten offen: ${offen}`)");
-    expect(m).toContain("deckungOhneBestimmbar(dd.zaehler.wert, dd.nenner.wert, { wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` })");
+    expect(m).toContain("dokumentUngelesen(ungelesen, { wert: \"nicht gemessen\", basis: \"\" })");
+    expect(m).toContain("{ key: \"dokument\", name: \"Dokumentdeckung\", wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },");   // ordre n°20 : Einsätze lus → l'expression de la base, telle quelle
     expect(m).toContain("ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || \"\"}`.trim())");
     expect(lies("src/modules/v2/anschluss/echt.js")).toContain("geprueftZahl(ja, `${ja} von ${ids.length} Schichten geprüft`)");
     expect(lies("src/modules/v2/ansicht/mz/modell.js")).toContain("nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn())");
@@ -84,7 +86,7 @@ describe("② AN — aucune Kennung, « nicht gelesen » au lieu de 0", () => {
     expect(kennungTitel("v2-a1b2c3")).toBeUndefined();
     expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
     expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toBe("kein Posten offen · Teams vollständig: 2 von 2");
-    expect(kennzahlen(V).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gelesen", basis: "kein Einsatz bestimmbar (Quellen nicht gelesen), 2 Einsätze" });
+    expect(kennzahlen([], { ungelesen: true }).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gelesen", basis: "Einsätze nicht gelesen" });   // lecture échouée
     expect(experte({ verdikte: V }).objekte).toEqual(["Baustelle Nord · Mo 14.12.", "Baustelle Süd · Di 15.12."]);
     expect(modulTitel(V[0], { name: "Fahrzeuge" })).not.toMatch(ID);
     expect(eigeneOhneProfil({}, { meine: [], aufgaben: 0 })).toEqual({ eigeneText: "nicht gelesen" });
@@ -100,7 +102,12 @@ describe("③ contre-épreuve — un nombre lu reste écrit", () => {
     expect(geprueftZahl(2, "2 von 2 Schichten geprüft")).toBe("2 von 2 Schichten geprüft");
     expect(postenOffenText(3, "Posten offen: 3")).toBe("Posten offen: 3");
     const alt = { wert: "50 %" };
-    expect(deckungOhneBestimmbar(1, 2, alt)).toBe(alt);
+    expect(dokumentUngelesen(false, alt)).toBe(alt);
+    // ordre n°20 (COORD2) : Einsätze LUS, aucun bestimmbar → vrai compte, gardé sous la clé AN
+    expect(kennzahlen(V).find((k) => k.key === "dokument")).toMatchObject({ wert: "0 %", basis: "0 von 2 Einsätzen bestimmbar" });
+    expect(kennzahlen(V, { ungelesen: false }).find((k) => k.key === "dokument").basis).toBe("0 von 2 Einsätzen bestimmbar");
+    // lus, 0 Einsatz dans la semaine : pas de dénominateur → « nicht gemessen » (pas « nicht gelesen »)
+    expect(kennzahlen([]).find((k) => k.key === "dokument").wert).toBe("nicht gemessen");
     const n0 = {};
     expect(eigeneOhneProfil(n0, { meine: ["chefin"], aufgaben: 0 })).toBe(n0);
     expect(eigeneOhneProfil(n0, { meine: [], aufgaben: 2 })).toBe(n0);
@@ -109,6 +116,7 @@ describe("③ contre-épreuve — un nombre lu reste écrit", () => {
   });
   it("la même entrée, clé AUS : le 0 d'avant revient", () => {
     karte({});
+    expect(kennzahlen([], { ungelesen: true }).find((k) => k.key === "dokument").wert).toBe("nicht gemessen");
     expect(nichtGeprueftText(LAUF)).toMatch(/Fahrzeug: 0 von 2/);
     expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toMatch(/Posten offen: 0/);
   });
