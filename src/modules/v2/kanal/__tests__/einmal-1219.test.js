@@ -2,11 +2,31 @@
 // `ereignisMelden`), MÊME SORTIE : sur des suites d'événements tirées au hasard (graine fixe), avec refus, erreurs,
 // clé AN/AUS et doublons, les deux portes rendent les mêmes valeurs et font les mêmes appels, dans le même ordre.
 // Et chatEreignis.js n'atteint plus la paie (le banc keine-paie le contrôle aussi). UTC ET Europe/Berlin.
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 import { ereignisEinmal as original, _bruckeZuruecksetzen } from "../../../zwillingZustand/assistenten.js";
 import { ereignisEinmal as kopie, _einmalZuruecksetzen } from "../einmal.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { erreichbar } from "../../__tests__/_reinheitJsx.js";   // C2-ROUGES-ESSAI-2 (I86) : clôture coupée, paie jamais ouverte
 import { resolve } from "node:path";
+
+// C2-EINMAL-PUR (I56, 19.12.2026) — LE BANC NE CHARGE PLUS LA PAIE. L'original assistenten.js tirait, à l'exécution :
+//   assistenten.js → data/backendFlag.js → lib/lohn* (et d'autres fichiers lohn* par backendFlag,
+//   laden.js → echtzeit.js → data/broadcast.js → lib/storage.js → …, laden.js → ausfall.js → bestaetigung/repository.js → …).
+// Coupe CÔTÉ BANC, sur les trois maillons qui précèdent la paie (jamais un fichier de paie) ; ereignisEinmal et
+// laden.js ereignisMelden restent les VRAIS (comparés à la copie). supabase.js (import dynamique de laden.js, jamais
+// atteint ici : rpc toujours fourni) LÈVE s'il est chargé. Garde en fin de fichier : aucun module « lohn » chargé.
+vi.mock("../../../../data/backendFlag.js", () => ({ schalterAn: () => undefined }));   // seul symbole lu par le graphe restant ; clés absentes = AUS
+vi.mock("../../../zwillingZustand/echtzeit.js", () => ({ ZWILLING_THEMA: "zwilling", zwillingEchtzeit: () => () => {} }));   // abonné du crochet, hors ereignisEinmal
+vi.mock("../../../zwillingZustand/ausfall.js", () => ({ ausfallBrueckeLaden: async () => {} }));   // pont du crochet, hors ereignisEinmal
+vi.mock("../../../../supabase.js", () => { throw new Error("C2-EINMAL-PUR : supabase.js (et la paie derrière) chargé par le banc"); });
+
+/** Modules chargés par vitest dans ce fichier (registre du moteur ; vide = garde aveugle, donc refusée). */
+function geladen() {
+  const em = globalThis.__vitest_worker__ && globalThis.__vitest_worker__.evaluatedModules;
+  const m = em && em.fileToModulesMap;
+  return m && typeof m.keys === "function" ? [...m.keys()].map(String) : [];
+}
+afterAll(() => { const l = geladen(); expect(l.length).toBeGreaterThan(3); expect(l.filter((f) => /lohn/i.test(f))).toEqual([]); });
 
 const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
 
@@ -53,5 +73,24 @@ describe("C2-RELECTURE · einmal.js = ereignisEinmal (même sortie, mêmes appel
   });
   it("chatEreignis.js et einmal.js n'atteignent pas la paie", () => {
     for (const f of ["../chatEreignis.js", "../einmal.js"]) expect(reinheit(resolve(__dirname, f)).dateien.filter((x) => PAIE.test(x))).toEqual([]);
+  });
+});
+
+// C2-EINMAL-PUR (I56) : garde — pendant ce banc, aucun module dont le chemin contient « lohn » n'est chargé ; et le graphe
+// statique de l'original, coupé aux trois maillons ci-dessus, n'atteint plus la paie (jamais ouverte : `erreichbar`, I86).
+describe("C2-EINMAL-PUR · le banc ne charge pas la paie", () => {
+  it("registre des modules chargés : l'original et la copie sont là, aucun chemin « lohn »", () => {
+    const l = geladen();
+    expect(l.some((f) => f.endsWith("/zwillingZustand/assistenten.js"))).toBe(true);
+    expect(l.some((f) => f.endsWith("/zwillingZustand/laden.js"))).toBe(true);
+    expect(l.some((f) => f.endsWith("/v2/kanal/einmal.js"))).toBe(true);
+    expect(l.filter((f) => /lohn/i.test(f))).toEqual([]);
+  });
+  it("graphe statique de l'original, coupé aux maillons mockés : zéro fichier « lohn »", () => {
+    const coupe = ["../../../../data/backendFlag.js", "../../../zwillingZustand/echtzeit.js", "../../../zwillingZustand/ausfall.js", "../../../../supabase.js"].map((f) => resolve(__dirname, f));
+    // reinheit.js (kern) n'a ni `halt` ni `jsx` : il OUVRIRAIT les fichiers lohn* atteints. `erreichbar` (_reinheitJsx.js) coupe et n'ouvre jamais la paie.
+    const dateien = erreichbar(resolve(__dirname, "../../../zwillingZustand/assistenten.js"), { halt: (f) => coupe.includes(f) || /lohn/i.test(f) });
+    expect(dateien.filter((f) => /lohn/i.test(f))).toEqual([]);
+    expect(dateien.length).toBeGreaterThan(10);
   });
 });
