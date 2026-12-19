@@ -183,11 +183,12 @@ async function sitzung(drole, breite, an) {
 
 const ERG = [];
 // clé AUS : une session (le premier profil à la première largeur) suffit à prouver que la lecture voit les nombres ; --aus-alle : partout
-for (const drole of PROFILE) for (const breite of BREITEN) for (const an of (flag("aus-alle") || (drole === PROFILE[0] && breite === BREITEN[0]) ? [false, true] : [true])) {
+for (const drole of PROFILE) for (const breite of BREITEN) for (const an of (flag("nur-an") ? [true] : flag("aus-alle") || (drole === PROFILE[0] && breite === BREITEN[0]) ? [false, true] : [true])) {
   await karte(an); const t0 = Date.now();
   const r = await sitzung(drole, breite, an).catch((e) => ({ griff: "erreur : " + String(e).slice(0, 160) }));
   const daten = (r.treffer || []).filter((x) => /^daten\./.test(x)).length;
   ERG.push({ drole, breite, schalter: an ? "AN" : "AUS", ...r });
+  if (an) for (const x of [...(r.treffer || []), ...(r.konsole || []).map((k) => "console : " + k)]) log("   ↳ " + x.slice(0, 260));
   log(`${drole} · ${breite} · ${an ? "AN " : "AUS"} : ${r.griff} · ohneFakezahlen=${r.ohne} · ids ${r.ids} · histoires ${r.histoires} · treffer ${(r.treffer || []).length} (daten ${daten}) · FEHLER ${(r.fehlerTexte || []).length} · console ${(r.konsole || []).length} · canvas ${r.canvasZeichen} car. · ${Math.round((Date.now() - t0) / 1000)} s`);
 }
 const aus = arg("json", ""); if (aus) fs.writeFileSync(aus, JSON.stringify({ karte: KARTE_TSV, schalter: SCHALTER, erg: ERG }, null, 1));
