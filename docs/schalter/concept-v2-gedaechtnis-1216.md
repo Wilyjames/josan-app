@@ -29,5 +29,5 @@ Lohn/Projekte : manuell, auf Wunsch des Chefs. Aucun réglage de ce moteur ne li
 | Responsable | einsatzleiter | `gedaechtnis/lesen/register.js:22` STANDARD_PROFIL |
 
 ## Signal
-`lektion_revision` « Lektion zur Prüfung fällig » → einsatzleiter, statistiker ; digest ; Frist 5 Werktage (`signalPlan.js:368`, dernière marche).
+`lektion_revision` « Lektion zur Revision fällig » → einsatzleiter, statistiker ; digest ; Frist 5 Werktage (`signalPlan.js:368`, dernière marche).
 Entrée à ajouter dans `src/modules/signale1216/signalPlan.js` par le compte 1 (forme : `LEKTION_SIGNAL` de `voreinstellung.js`).
