@@ -154,7 +154,7 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
     const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !/\/modell\/wahrheit06(Schalter)?\.js$/.test(p));
     expect(code.filter((p) => /from\s+["'][^"']*wahrheit06/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p)).sort())
       .toEqual(["modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js"]);
-    expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, umfang54 ? { luecke, umfang54 } : { luecke })");   // C2-SEUL-A06-6 (502ebd7a4f) : luecke toujours passé, umfang54 en plus
+    expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) })");   // C2-SEUL-A06-6 (502ebd7a4f) : luecke toujours passé, umfang54 en plus ; I170e : + quellenFrische seulement clé fix:v2_tafel_quellen_frische_1219 AN (bbe301aa81)
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("const luecke = v2Wahrheit06An();");
   });
   it("pur : aucun réseau, stockage, supabase ; aucun fichier de paie atteint", () => {
