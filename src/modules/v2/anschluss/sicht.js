@@ -22,7 +22,7 @@
 //  Sans profil, ou table des droits pas encore lue : RIEN (« Rechte nicht gelesen ») — jamais le standard du code.
 //  PUR : aucune horloge, aucun stockage ; les deux lecteurs sont injectables (bancs).
 // ============================================================
-import { verlaufAkteur } from "../../../lib/akteurKarte.js"; import { mitVertretung1219, vertretungStand1219 } from "./vertretungSicht1219.js";   // A56 n°29 (fix:vertretung_ende_1219, AUS = même lecteur)
+import { verlaufAkteur } from "../../../lib/akteurKarte.js"; let VERTR = null; /** A56 n°29 (fix:vertretung_ende_1219) : la PORTE de la suppléance — vertretungSicht1219.js s'y pose (chargé au démarrage par src/supabase.js) ; porte vide ou clé AUS : même lecteur. QUELLEN 19.12 (anschluss-lesen 16.7) : sicht.js reste une feuille, sans client. */ export function vertretungPorteSetzen(p) { VERTR = p && typeof p.mit === "function" && typeof p.stand === "function" ? p : null; }   // A56 n°29 (fix:vertretung_ende_1219, AUS = même lecteur)
 import { liveRollen, rechteStand, rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { schalterAn } from "../../../lib/schalterKarte.js"; const rechtOderListe1219 = (r, p, l) => (schalterAn("fix:rollen_recht_1219") ? rechtOderStandard(r, p, l) : l.includes(p));   // = lib/rollenRecht1219.js, recopié : sicht.js reste une feuille (sicht-1218 ①) ; AUS : GELD_PROFILE.includes
 
@@ -72,9 +72,9 @@ export function leserAus({ profil, rollen = liveRollen } = {}) {
 let zuletzt = null;
 export function aktuellerLeser() {
   const p = txt((verlaufAkteur() || {}).drole);
-  const n = rechteStand() + vertretungStand1219();   // AUS : + 0
+  const n = rechteStand() + (VERTR ? VERTR.stand() : 0);   // AUS : + 0
   const nv = NAMEN ? NAMEN.version() : -1; if (zuletzt && zuletzt.p === p && zuletzt.n === n && zuletzt.nv === nv) return zuletzt.L;
-  const L = ((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(mitVertretung1219(leserAus({ profil: p }), leserAus));   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
+  const L = ((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(VERTR ? VERTR.mit(leserAus({ profil: p }), leserAus) : leserAus({ profil: p }));   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
   zuletzt = { p, n, L, nv };
   return L;
 }
