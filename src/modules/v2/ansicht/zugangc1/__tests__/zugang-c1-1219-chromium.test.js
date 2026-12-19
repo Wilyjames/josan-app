@@ -154,7 +154,8 @@ describe("C2-ZUGANG-C1 · accessibilité des écrans V2 du compte 1 (pose m)", (
     const page = await seite({ browser: c.browser, skript }, { breite: 390, dunkel: false });
     await zeigen(page, "lageVoll", '[data-anker="v2.lage.voll"]', [], false);
     expect(await page.locator("style[data-zugang-c1]").count()).toBe(0);
-    expect(await page.locator("ol.v2l-kette").getAttribute("style")).toBe("list-style: none; margin: 0px; padding: 0px;");
+    // pose m : le reset en ligne d'avant ; pose n : plus de style en ligne (la pose l'a retiré) — ① (aus-1219) prouve l'octet.
+    expect([null, "list-style: none; margin: 0px; padding: 0px;"]).toContain(await page.locator("ol.v2l-kette").getAttribute("style"));
     const z = await zugangPruefen(page, '[data-anker="v2.lage.voll"]', { breite: 390 });
     expect(z.some((x) => /^cible < 2\.75rem \(\d+×40\) : button\[geste\] « Festgestellt »$/.test(x))).toBe(true);
     expect(page.anfragen).toEqual([]); expect(page.fehler).toEqual([]);

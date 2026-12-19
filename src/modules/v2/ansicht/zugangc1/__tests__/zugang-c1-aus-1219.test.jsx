@@ -28,7 +28,7 @@ import { LageVollAnsicht } from "../../lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../../lage/kopie.js";
 import { V2Dossier } from "../../V2Dossier.jsx";
 import { V2Krise } from "../../V2Krise.jsx";
-import { ZugangC1Stil } from "../ZugangC1Stil.jsx";
+import { ZugangC1Stil, lageKetteStil, LAGE_KETTE_ALT } from "../ZugangC1Stil.jsx";
 
 const ALLE = ["ecran_dossier_1217", "ecran_krise_1217", "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_wochenplan_1217", "krise_voll_1218", "krise_finition_1218",
   "warum_1218", "ausfuehrung_1218", "dossier_1218", "audit_19_1218", "libellen_1218", "bedingungen_libell_1218", "lage_gesten_1218", "lage_kopf_details_1218"];
@@ -70,8 +70,8 @@ describe("C2-ZUGANG-C1 · concept:v2_zugang_c1_1219", () => {
     expect(r(h(V2Stil))).toBe(r(h("style", null, V2E_CSS)));
     expect(r(h(ZugangC1Stil))).toBe("");
     expect(r(h(V2Dossier, null))).not.toContain("data-zugang-c1");
-    setzen({ ohne: [] });
-    expect(r(SZENEN.lageVoll[0]())).toContain('<ol class="v2l-kette" style="list-style:none;margin:0;padding:0">');
+    expect(lageKetteStil()).toBe(LAGE_KETTE_ALT);   // le style d'avant (pose m) ; sur une pose qui n'a plus ce style, la fusion
+    // garde la ligne de la pose — ① prouve dans les deux cas que le rendu AUS est celui de la pose, à l'octet.
   });
   it("③ clé AN : la feuille des cibles 2.75rem s'ajoute (Lage voll, Dossier) ; plus de style en ligne sur la Kette", () => {
     setzen({ zugang: true });
