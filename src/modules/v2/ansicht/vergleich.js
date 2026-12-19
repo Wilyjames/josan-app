@@ -10,9 +10,9 @@ import { gesamtPruefen } from "../szenario/gesamt.js";
 import { summe } from "../resilienz/kosten.js";
 import { schlechtester, stundenText as std } from "../kern/index.js";
 import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js"; import { vertraegeEchtAn, kostenAbgleich } from "../anschluss/vertragEcht.js"; import { fermetureAn } from "./fermeture.js";   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
-import { vergleichKopie } from "./geldKopie.js";
+import { vergleichKopie } from "./geldKopie.js"; import { euroAn, euroText } from "./euro1219.js";
 
-const eur = (n) => `${String(Math.round(n * 100) / 100).replace(".", ",")} €`;
+const eur = (n) => (euroAn() ? euroText(n) : `${String(Math.round(n * 100) / 100).replace(".", ",")} €`);   // fix:n91_euro_1219 : AN « 480,00 € », AUS comme avant
 const DOMAENE_WORT = { personal: "Personal", fahrzeug: "Fahrzeug", bett: "Bett", material: "Material", buero: "Büro" };
 
 /** Une variante calculée : { id, name, anwendbar, zustand, verdikte[], grund, stunden, teams, fahrzeuge, bett, kosten[], total }. */
