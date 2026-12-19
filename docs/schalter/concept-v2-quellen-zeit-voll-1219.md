@@ -25,11 +25,21 @@ Sources : LISTE-RESTE-V2-1218 §B (R3) ; concept-v2 13.3 (l.949-958, les 6 état
 - Source veraltet : « Veraltet: … Entscheidungen, die fest darauf bauen, sind ungültig, bis neu gelesen ist. » (concept 13.3).
 - Vorwoche (S−1) / Folgewoche (S+1) datées avec l'année ; en-tête de la semaine en TT.MM.JJJJ (plus de date ISO).
 - « Neu lesen » : la même relecture dédiée qu'avant (`zusatz.js`, `sGet`), « letzter Versuch TT.MM.JJJJ hh:mm ».
-- « widerspruch » : aucun détecteur n'existe → jamais affirmé. Aucun verdict n'est changé (l'affichage seulement).
+- **Relecture sans changement** (suite K-R3) : l'heure de lecture d'une source est la plus récente de (réception d'une nouvelle
+  référence par le relais, dernière lecture dédiée RÉUSSIE — `anschluss/lesung.js`, rempli par `zusatz.js`, ligne existante
+  complétée). Une relecture qui rend les mêmes données remet donc la source à « gelesen am … » (Unterkünfte, Katalog, Schulungen,
+  Dokumente : mêmes références). Le Wochenplan reste relu par l'app à l'ouverture de la semaine.
+- **« widerspruch »** : affirmé seulement sur un CONSTAT du détecteur existant A42 (`quellen/widerspruchLage.js`) : la même
+  personne le même jour « eingeteilt » au Wochenplan et « abwesend » (absence accordée) aux Abwesenheiten → ces deux sources
+  passent en « widerspruch » et le constat est affiché (deux sources, leur heure, « Abgleich nötig »). Jamais de motif ; sans
+  droit `antraege` la source protégée n'est jamais comparée ; aucun constat → jamais affiché.
+- **Échec de lecture** : « Lesen fehlgeschlagen, TT.MM.JJJJ hh:mm » (rejet, ou aucune source lue) ; la dernière lecture réussie
+  garde son heure. Sinon « letzter Versuch TT.MM.JJJJ hh:mm ».
+- Aucun verdict n'est changé (l'affichage seulement).
 
-**Rückweg** : clé absente ou ≠ "an" → le bandeau R3 d'avant, **à l'octet** (5 scènes, empreinte enregistrée sur la base
+**Rückweg** : clé absente ou ≠ "an" → le bandeau R3 d'avant, **à l'octet** (9 scènes, empreinte enregistrée sur la base
 e47cec2c41 : `src/modules/v2/anschluss/__tests__/__fixtures__/kr3-aus-octet-e47cec2c41.json`). Aucune migration, aucune écriture,
-aucun appel réseau nouveau.
+aucun appel réseau nouveau. `lesung.js` ne retient rien clé AUS (prouvé).
 
 **Banc** : `src/modules/v2/anschluss/__tests__/kr3-quellen-zeit-voll-1219.test.jsx` (AUS octet + contre-épreuve, veraltet déclenché,
 6 états, dates, S−1/S+1, aucun id technique) ; `kr3-quellen-minute-1219-browser.test.jsx` (Chromium : « veraltet » apparaît
@@ -48,7 +58,6 @@ Cette clé n'invente aucune durée : elle lit la table déjà livrée (F6 C2-MAX
 | Wochenplan, Abwesenheiten, Verfügbarkeit, Fahrzeug-Zuordnungen, Unterkünfte, Material-Bewegungen, Vertretungsplan | 24 Std. |
 | Stammdaten, Qualifikationen, Mitarbeiter-Dokumente, Schulungen, Fahrzeuge, Führerscheine, Material | 7 Tage |
 
-Limite connue : l'heure de lecture est celle où le relais reçoit une NOUVELLE référence ; une relecture sans changement ne la remet
-pas à zéro (MAXALTER.md point 2). Le Wochenplan n'est relu que par l'app à l'ouverture de la semaine.
+Limite connue : le Wochenplan n'est relu que par l'app à l'ouverture de la semaine (« Neu lesen » ne le relit pas).
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — aucune source de paie ni de projet dans le registre ; rien n'est allumé ici.

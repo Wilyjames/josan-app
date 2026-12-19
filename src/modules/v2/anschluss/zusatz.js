@@ -12,7 +12,7 @@
 //  Une erreur = la source reste « nicht gelesen », jamais une donnée inventée.
 // ============================================================
 import { appStandTeilMelden } from "./appStand.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { fuehrerscheineSicht } from "../../../lib/befaehigungen.js";   // I160e R09 (fix:v2_fahrer_echt_1219 ; AUS : rien lu de plus)
-import { v2EchteDatenAn } from "./schalter.js";
+import { v2EchteDatenAn } from "./schalter.js"; import { lesungMelden } from "./lesung.js";   // K-R3 C3 : heure de la lecture réussie (concept:v2_quellen_zeit_voll_1219 AUS : rien)
 import { schalterAn as fgSchalterAn } from "../../../lib/schalterKarte.js";   // I167c R58 : concept:v2_fg_echt_1219 (AUS) — lue ici sans importer ansicht/
 const fgEchtAn = () => { try { return fgSchalterAn("concept:v2_fg_echt_1219") === true; } catch { return false; } };
 export const FG_VORSCHLAG_SCHLUESSEL = "state:fahrgemeinschaft_vorschlaege";   // = fahrgemeinschaft/repository.js:589 (cité, non importé)
@@ -62,7 +62,7 @@ export function v2ZusatzMelden(lesen, { katalog = null, dossierSichtbar = () => 
     if (laeuft || (!sofort && t - zuletzt < NEU_LESEN_MS)) return laeuft || false;   // R3 : « neu lesen » (sofort) passe la limite des 5 min
     zuletzt = t;
     laeuft = zusatzLesen({ lesen, katalog, dossierSichtbar })
-      .then((teil) => { appStandTeilMelden(teil, { an }); return teil; }, () => null)
+      .then((teil) => { appStandTeilMelden(teil, { an }); lesungMelden(teil); return teil; }, () => { lesungMelden(null); return null; })
       .finally(() => { laeuft = null; });
     return laeuft;
   } catch { return false; }
