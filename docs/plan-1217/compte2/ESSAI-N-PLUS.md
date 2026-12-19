@@ -516,3 +516,6 @@ Pris : D-2 / D-3 (`zwilling/graph.js`, `Kontinuitaet.jsx`, `kontinuitaet.js`, `R
 | `maoptionen/__tests__/ma-optionen-1219.test.jsx` | BANCS-UNIQUES (preuve I77 : nos deux compléments, sans base figée) — c'est le banc retenu par I90 → 11/11 |
 | `vergleich/__tests__/vergleich-r11-1219.test.js` | motif d'import de I77 (+ import nu et dynamique) ; liste attendue de l'essai (V2Pilot.jsx, pilotDaten.js, PilotBranche.jsx) → 10/10 |
 | générés | scripts |
+
+### Correctif de résolution (après bancs)
+| architektur-16-1-2.test.js, ARCHITEKTUR-16.md §5 | `ressourcen → kern` seul : rouges-pose-n (`dddd250cef`) a retiré l’import de personal dans `rueckkehr.js` ; la ligne de n (avec personal) prise en ① était devenue fausse → 97/97 UTC et Berlin |
