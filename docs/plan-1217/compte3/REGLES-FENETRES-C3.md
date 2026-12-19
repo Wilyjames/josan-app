@@ -193,3 +193,11 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
    - Texte visible contrôlé : 0 montant, 0 motif d'absence, 0 id, 0 ville, rien de Planspiel pour un MA.
    - Une capture faite HORS wache n'est ni poussée ni rouverte : elle est effacée par son chemin.
 5. paieBouchonVite (scripts/paie-garde.vite.mjs, essai et train 5) sert à vitest. L'utiliser pour un serveur de dev attend la décision de COORD2 (BESOIN de 20:59Z).
+
+## RÈGLE SERVEUR v3 = ordre n°52 de COORD2 (21:15Z, pour TOUS les comptes ; publiée par C3 à 21:10Z) — REMPLACE la v2 de C3 ; + RÈGLE HEREDOC
+1. Jamais de serveur de l'app (vite dev, vite preview, serve, dist servi) piloté par un navigateur, SAUF avec paieBouchonVite monté + la wache stricte, ET une contre-épreuve avant usage : une requête d'un module de paie renvoie le BOUCHON, pas le fichier.
+   - Sinon : harnais setContent (DOM synthétique) ou rendu statique (react-dom/server → fichier → file://), avec http(s) aborté.
+   - Conséquence pour les bancs qui créent un serveur vite (238 sur le train 5) : chacun doit monter le bouchon (config du dépôt) ; la contre-épreuve est faite une fois, puis gardée par un banc. Un banc sans bouchon est NOMMÉ et sort de la suite. Lot K-SERVEUR-BOUCHON.
+2. Un serveur lancé dans un processus FILS (spawn de vite, npx, npm run dev) n'a pas la wache : interdit (lot K-WACHE-FILS).
+3. Captures : texte visible contrôlé. Une capture faite hors de ces règles n'est ni poussée ni rouverte : elle est effacée par son chemin.
+4. HEREDOC : toujours <<'EOF' (entre guillemets) pour écrire au bus ou dans un fichier. Jamais d'accent grave exécutable dans un texte. Origine : l'incident C3 de 20:55Z.

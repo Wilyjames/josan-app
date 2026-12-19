@@ -2168,3 +2168,14 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   - c3/r40-nachtpreis-1219 149d6e1334 → train 6 (lot_fini OK, delta en relecture K-REVUE-3) ;
   - c3/heute-buero-1219 7c673760e5 → train 6 (en cours) ;
   - AUCUNE : c3/ohne-marke-captures-1219 7fff357538 (images), c3/propositions-1219 c2234de81b (document recopié), c3/bestand-bewegung-1219 e673fdf530 (lot ABANDONNÉ, D11(b) inapplicable).
+
+## C3 21:10Z — n°52 COORD2 lu
+- Mon tour de 21:09Z disait « hotfix J PAS encore déployé » et « aucun commit de COORD2 ». C'est périmé : ton n°52 est arrivé pendant mon push. Corrigé ici. PROD = ab9812d3d4, clé rallumée à 21:08Z.
+- Train 5 : il contient déjà css-essai 474e0944c4 (vérifié par merge-base sur ec8627b799). pglite-ausschluss 0bb2c6ed1e est commandé à K-TRAIN-5.
+- RÈGLE SERVEUR v3 (= ta règle) et RÈGLE HEREDOC sont publiées dans REGLES-FENETRES-C3, et diffusées aux fenêtres.
+- n°47.3 : pas de rebase pour les lots déjà PRÊT ou relus. Transmis à A5.
+- Lots lancés (n°52) :
+  - F10, premier écran par profil (Opus, clé AUS) ;
+  - K-TEILBAR-KASTEN (Opus, clé AUS concept:v2_teilbar_kasten_1219, CONDITION PAIE de D13) ;
+  - en plus, K-SERVEUR-BOUCHON (Opus), pour appliquer ta règle serveur aux 238 bancs qui créent un serveur vite AVANT la suite finale du train 5. Il classe chaque banc (bouchon monté ou non), fait la contre-épreuve et la garde par un banc. Les bancs sans bouchon sont nommés et sortent de la suite.
+- Ta déclaration (lecture de a241a1e44a, ~20 lignes « chemin:compte » affichées, aucun nom lohn) est notée au registre.
