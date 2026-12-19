@@ -39,7 +39,7 @@ prévisions enregistrées avec leur Ist.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Rien ici ne calcule ni n'affiche de paie ; aucun montant, aucun motif
 d'absence, aucune ville.
 
-**Rückweg** : clé absente ou ≠ « an » (ou moteur audit13 AUS) → l'écran zeit rend exactement le même HTML qu'avant, sans
+**Rückweg** : clé absente ou ≠ « an » (ou moteur audit13 AUS) → l'écran zeit rend exactement le même HTML qu'avant (identique à l'octet), sans
 nœud ni calcul (prouvé par le banc). En base : rien n'est écrit, aucune migration ni table. Après l'arrêt de la clé, rien
 ne reste et rien n'est à défaire.
 

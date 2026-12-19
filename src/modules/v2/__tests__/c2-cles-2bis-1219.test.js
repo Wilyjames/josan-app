@@ -13,6 +13,7 @@
 //  Paie : jamais ouverte (aucun fichier lohn*, aucune fiche lohn-*).
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import { SIGNALE } from "../../signale1216/signalPlan.js";
 import { ficheMaengel } from "../../../../scripts/c2-fichen/pruefen.mjs";
@@ -35,7 +36,6 @@ const LECTEUR = {
   "concept:v2_audit_14_15_1219": "dossier/variantenVerlauf.js",
   "concept:v2_audit_18_20_1219": "audit1820/schalter.js",
   "concept:v2_audit_reste_1219": "auditreste/schalter.js",
-  "concept:v2_banc_croise_1219": "ansicht/haus/hausSchalter.js",
   "concept:v2_bestaetigung_verantwortlich_1219": "ansicht/verantwortlich/verantwortlich.js",
   "concept:v2_bildschirme_1219": "bildschirme/schalter.js",
   "concept:v2_chiffres_1219": "modell/chiffresSchalter.js",
@@ -69,16 +69,45 @@ const LECTEUR = {
   "concept:v2_wahrheit06_1219": "modell/wahrheit06Schalter.js",
   "concept:v2_zeit_audit13_1219": "zeit/audit13.js",
   "concept:v2_zeit_genau_1219": "zeit/genau.js",
-  "concept:v2_ziel_haus_1219": "ansicht/haus/hausSchalter.js",
   "concept:v2_ziel_rahmen_1219": "",
-  "concept:v2_zugang_1219": "ansicht/zugang.js",
   "concept:v2_zwei_tabs_c2_1219": "kanal/zweiTabs.js",
   "concept:v2_zwilling_graphe_1219": "ansicht/zwilling/schalter.js",
   "concept:v2_zwilling_reel_1219": "ansicht/zwilling/schalter.js",
   "zwilling:chat_ereignis_1219": "kanal/chatEreignis.js",
+  "concept:v2_audit_10_4_suite_1219": "audit104/suite.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "concept:v2_audit54_1219": "modell/audit54Tor.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "concept:v2_auftrag_ein_fakt_1219": "propagation/geldAuftrag.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "concept:v2_ecran_zeit_schnitt_1219": "ansicht/zeit/V2ZeitBand.jsx",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "concept:v2_neuberechnen_1219": "",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "concept:v2_pilot_p3_1219": "pilot/p3Messung.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "concept:v2_ressource_rueckkehr_1219": "ressourcen/rueckkehr.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "concept:v2_zugang_c1_1219": "ansicht/zugangc1/schalter.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "fix:ereignis_frist_vorwaerts_1219": "sql:supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "fix:v2_nutzen_bilanz_1219": "ansicht/nutzen/schalter.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "fix:v2_zyklus_traeger_1219": "propagation/zyklus.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
 };
 const CLES = Object.keys(LECTEUR);
-const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219" };
+// I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
+// AJOUTÉE (git log --diff-filter=A) est d'auteur COMPTE2, ou si son titre dit « compte 2 » ET la fiche porte la mention c2 ③
+// « Lohn/Projekte : manuell, auf Wunsch des Chefs ». Toute autre fiche *-1219 est au compte 1 et sort de l'inventaire c2.
+const MENTION = /Lohn\/Projekte\s*:?\s*manuell,?\s*auf Wunsch des Chefs/;
+const C2_CACHE = new Map();
+function c2Fiche(n) {
+  if (C2_CACHE.has(n)) return C2_CACHE.get(n);
+  const z = execFileSync("git", ["log", "--diff-filter=A", "--format=%an%x09%s", "--", `docs/schalter/${n}`], { cwd: W }).toString("utf8").trim().split("\n").pop() || "";
+  const [autor, titel = ""] = z.split("\t");
+  const ja = autor === "COMPTE2" || (/compte 2/i.test(titel) && MENTION.test(readFileSync(resolve(W, "docs/schalter", n), "utf8")));
+  C2_CACHE.set(n, ja); return ja;
+}
+// Clés c2 dont le LOT n'est pas encore dans la tête : hors liste, ni fiche ni lecteur exigés ; le banc rougit dès que la fiche
+// ou un lecteur « an » arrive (alors : les remettre dans LECTEUR).
+const ATTEND = {
+  "concept:v2_ziel_haus_1219": "attend ziel-haus (c2-seul-ziel-haus-1219 @51f661bda0, ansicht/haus/hausSchalter.js)",
+  "concept:v2_banc_croise_1219": "attend banc-croise (ansicht/haus/hausSchalter.js ; seul pilot/plan.js la nomme)",
+  "concept:v2_zugang_1219": "attend zugang (ansicht/zugang.js) ; la tête porte ZUGANG-C1 sous concept:v2_zugang_c1_1219",
+};
+const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219",
+  "concept:v2_neuberechnen_1219": "zeit/neuBewertung168.js : lecteur posé par neuberechnenEinrichten, que personne n'appelle (raccord anschluss/echt.js n° 19 non posé) ; neuberechnenAn = anLeser() === true, sinon false" };
 
 // Les signaux des clés c2 : type → clé qui le garde dans signalPlan.js, clé c2 qui le porte, et ses lignes BESOIN (PRETS.md, bus
 // reprise/plan-1217 @ lu le 19.12 ; patchs de reprise/c2-besoins-1219 @ 6416bc0060, docs/plan-1217/compte2/besoins/BESOINS.md).
@@ -102,15 +131,24 @@ const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return
 const QUELLEN = alle(resolve(W, MOD, "v2"));
 
 describe("§2bis · inventaire fermé des clés c2", () => {
-  it("51 clés ; chaque fiche c2 de docs/schalter (*-1219.md) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(51);
-    const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n)).sort();
+  it("59 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+    expect(CLES.length).toBe(59);
+    const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
   it("aucune clé *_1219 lue dans src/modules/v2 hors de la liste", () => {
     const vu = new Set();
     for (const f of QUELLEN) for (const m of readFileSync(f, "utf8").matchAll(/["'`]((?:concept|zwilling|fix):[a-z0-9_]+_1219)["'`]/g)) vu.add(m[1]);
-    expect([...vu].filter((k) => !CLES.includes(k))).toEqual([]);
+    // une clé lue est c2 si sa fiche est c2 (règle) ou si elle n'a pas de fiche du tout ; les clés ATTEND n'y sont pas permises
+    const c2 = (k) => !existsSync(resolve(W, fiche(k))) || c2Fiche(fiche(k).slice("docs/schalter/".length));
+    expect([...vu].filter((k) => c2(k) && !CLES.includes(k) && !ATTEND[k])).toEqual([]);
+  });
+  it("clés en attente de leur lot : ni fiche, ni lecteur « an » dans src/modules/v2", () => {
+    for (const [k, warum] of Object.entries(ATTEND)) {
+      expect(warum).toMatch(/^attend /);
+      expect(existsSync(resolve(W, fiche(k))), k).toBe(false);
+      for (const f of QUELLEN) expect(readFileSync(f, "utf8"), `${k} : ${f}`).not.toMatch(new RegExp(`schalterAn\\(\\s*["']${k}|\\[\\s*["']${k}["']\\s*\\]\\s*===\\s*"an"`));
+    }
   });
 });
 
@@ -124,9 +162,16 @@ describe("§2bis ① · défaut AUS prouvé dans le lecteur", () => {
         for (const f of lecteurs) expect(readFileSync(f, "utf8")).not.toMatch(new RegExp(`\\[\\s*["']${k}["']\\s*\\]|schalterAn\\(\\s*["']${k}`));
         return;
       }
+      if (LECTEUR[k].startsWith("sql:")) {   // lecteur serveur (migration) : read_from ->> 'clé' comparé à 'an'
+        const sql = lies(LECTEUR[k].slice(4));
+        expect(sql).toMatch(new RegExp(`->>\\s*'${k}'[^;]*=\\s*'an'`));
+        expect(sql).not.toMatch(/<>\s*'aus'|!=\s*'aus'/);
+        return;
+      }
       const src = lies(`${MOD}/v2/${LECTEUR[k]}`);
       expect(src).toContain(`"${k}"`);
-      expect(src).toMatch(/===\s*"an"|schalterAn\(/);
+      // lecture stricte : === "an", schalterAn(…), ou la carte injectée dont le défaut est schalterAn, comparée à === true
+      expect(src).toMatch(/===\s*"an"|schalterAn\(|=\s*schalterAn\)[^\n]*===\s*true/);
       expect(src).not.toMatch(/!==?\s*"aus"|\?\?\s*"an"|\|\|\s*"an"/);
     });
   }

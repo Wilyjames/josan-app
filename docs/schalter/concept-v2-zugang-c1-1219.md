@@ -9,7 +9,7 @@ dès la pose qui contient ce lot ; elle ne change que la taille des cibles au t�
 Am Schreibtisch ändert sich nichts. Ein Mitarbeiter-Konto sieht diese Bildschirme nicht.
 
 **Rückweg** : clé absente ou ≠ "an" → `ZugangC1Stil` rend `null` (aucun nœud ; V2Stil et Teile.jsx ne sont pas touchés)
-et `lageKetteStil()` rend l'objet d'avant `{ listStyle: "none", margin: 0, padding: 0 }`. Banc
+et `lageKetteStil()` rend l'objet d'avant, identique, `{ listStyle: "none", margin: 0, padding: 0 }`. Banc
 `zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` : empreintes sha256 de Lage voll, Lage, Dossier et Krise (P) clé AUS =
 celles d'une pose PURE, une entrée par pose (pose-1218-m @ e1543740a3, pose-1218-n @ d740a110be), chacune écrite sur la
 pose seule par `ZC1_AUS_SCHREIBEN=<pose>` (C2-ZUGANG-ROUGES I49). Aucune migration, aucune donnée.
