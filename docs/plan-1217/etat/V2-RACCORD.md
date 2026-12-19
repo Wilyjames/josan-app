@@ -295,8 +295,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Bancs touchés : namen-hotfix-i165, ecran-regeln-1219 (37 modules de paie), ueberwachung-datum.chromium (styles/refonte/lohn.js).
   Propres : i158c-anzeige, ziele-pglite, pilot-1218. Constat + aveu envoyés à COORD ; bus 7381b83a2e (RESTE + REPONSES).
 
+- 19.12 07:58Z : COORD valide la répartition (moi : I166b puis R09 ; MZ voie vi.mock) ; PROD = 5ad3b1a410. REPONSES : rebase i161g2, PAIE_NAME
+  dans 7 bancs c2, scripts sous paie-garde.wache. Tri PRÊTS c2 07:37→07:55 envoyé à B (6 à poser, 2 rebase).
+- 08:2xZ : I166b PRÊT reprise/raccord-i166b-1219 69f71ea64d (sur I161g 912973fd03) : hôte §13.4 dans l'écran Zeit
+  (prognose134/dazu.js, PrognoseEchtHost.jsx, hostLesen.js ; V2ZeitBand 2 lignes complétées, 188 l.). Banc 20/20 UTC+Berlin, graphe 0 paie ;
+  voisins sans paie verts ; bancs atteignant la paie NON lancés (liste à COORD). Build 170 assets, 0 hôte.
+
 ## PRÉSENT
-- AUCUN banc relancé : j'attends la décision de COORD (voie a/b/c).
+- I160e R09 (patch compte 2 besoins/I160e, clé fix:v2_fahrer_echt_1219) : vérifier que ses bancs évitent la paie avant tout lancement.
 
 ## FUTUR
-- I166b (§13.4, clé concept:v2_prognose_echt_1219), puis I160e R09, si leurs bancs évitent la paie ou selon la décision de COORD. Oublis /15 min ; RESTE ; SYNC.
+- Oublis /15 min (PROD 5ad3b1a410) ; RESTE ; tri PRETS ; SYNC.
