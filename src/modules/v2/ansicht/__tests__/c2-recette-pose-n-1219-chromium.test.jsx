@@ -170,8 +170,8 @@ const BEFUNDE = {};
 // qu'il est encore là (il devient rouge le jour où le défaut est corrigé : retirer alors la ligne). Avec C2_ROUGE=1, le
 // filtre est coupé et chaque hôte touché redevient rouge.
 export const BEKANNT = [
-  { id: "R1", szene: "wochenplan", muster: /ville « Berlin » : .*\(Europe\/Berlin\)/,
-    wo: "ansicht/zeit (identifiant « (Europe/Berlin) » à l'écran)", branche: "manque c2-recette-an-1219 @ 8d813bc928 (« (Berliner Zeit) »)" },
+  // R1 (« (Europe/Berlin) » dans ansicht/zeit) : corrigé par c2-recette-an-1219 @ 8d813bc928 (« (Berliner Zeit) »), vu absent
+  // sur la pose n enrichie (c2-essai-n-plus-1219 @ d0fb2150d5, C2-RECETTE-N-PLUS 19.12) : ligne retirée (lot I82).
   { id: "R2", szene: "lage", muster: /« 0 Std\. » affiché sans dénominateur .*Nachweise 0 Std\./,
     wo: "lagekopf/LageKopfDetails.jsx:17 + lagekopf/modell.js:31 (folgeText)", branche: "pose m (concept:v2_lage_kopf_details_1218)" },
   { id: "R3", szene: "vergleich", muster: /^390-\w+ · plus large que l'écran : table \d+ \(« (Baustelle\tKennung|ohne Verstärkung)/,
