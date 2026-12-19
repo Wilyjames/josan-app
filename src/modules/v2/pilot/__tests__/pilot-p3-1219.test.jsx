@@ -9,7 +9,7 @@
 //  ④ source toujours dite : « Recette (Testumgebung), im Betrieb nicht gemessen » ;
 //  ⑤ aucun <select>, pas de px sauf 1px ; module pur (aucun réseau, aucune base, aucune paie).
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans la porte kern/appTor.js (hatRecht, meineProfile)
 import fs from "node:fs";
 import path from "node:path";
 import { createElement as h } from "react";
