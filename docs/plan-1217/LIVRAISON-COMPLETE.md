@@ -530,6 +530,16 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-int-banc-croise-b-1219-tete2 | 4675f9a9c0 | DÉJÀ DEDANS (813997e1de : a8e50ef16a, même union reelWelt.js) |
 | reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | REMPLACÉE PAR la branche fondue reprise/c2-seul-sicht-ma-nur-ich-tete-1219 (I157c) |
 
+## A-quattuordecies. Verdicts c2 — ronde 06:00Z (oublis.sh PROD=0cfa530676)
+
+| Branche | sha | Verdict |
+|---|---|---|
+| reprise/c2-seul-bancs-froids-1219 | c480842cd4 | LIVRER à la place de 826b06371e (P-49) : la suite retire l'ajout ma-sicht-nur-ich de la liste et de la fiche (propriétaires I157c / I163) ; c2-cles-2bis 137/138 = même rouge que la tête nue |
+| reprise/c2-seul-echt-13-19-1219 | cca9e0d3b4 | LIVRER (bancs + rapport seuls ; §13.1 14.3 16.3 16.6 17.1 19.1 19.3 GETESTET-PRÊT ; BESOIN C1 §13.4 §19.2) |
+| reprise/c2-seul-i150e-1219 | 7bde9f88ac | DOCS-BANC (patchs C1 besoins/I150e : assistant bureau sous fix:assistent_ma_abwesend_1219 ; Plan.jsx « Std. » sous fix:ma_plan_std_1219) |
+| reprise/c2-seul-5-fiches-1219 | 83688946a1 | LIVRER (5 fiches c2 + 62 clés ; remplace c2-seul-fichen-auteur-sur268-1219 69dd20ad12) |
+| reprise/c2-seul-referenzen20-cause-1219 | 9cc2db3e06 | LIVRER (sur 9cceb27ef3 ; remplace la partie referenzen de 5007ac108d P-52) |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
@@ -808,4 +818,25 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 - P-48 c004a40634 : REFUSÉE telle quelle — PLANSPIEL-2 la remet sous fix:planspiel_gesten_null_1219 AUS (nouvelle branche à classer).
 - REBASE : P-39 → compte 2 ; P-43 → DOSSIER ; P-44 → après la fusion I157→I156.
 - reprise/selbst-d2-stopp-deckel-1219 d9b3d27627 : PÉRIMÉE, remplacée par la branche unique SELBST d124.
+
+### A-oublis-0558 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~05:58Z) — V2-RACCORD, essai 9cceb27ef3
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/c2-seul-bancs-froids-1219 | 826b06371e | LIVRER → P-49 |
+| reprise/recette-echt-r02-1219 | 4b2f336b28 | LIVRER → P-50 |
+| reprise/selbst-a23-garde-1219 | 79de709738 | LIVRER → P-51 |
+| reprise/c2-seul-referenzen20-1219 | 5007ac108d | LIVRER → P-52 |
+| reprise/planspiel3-innen-form-1219 | e6c90d0126 | LIVRER → P-53 |
+| reprise/rouges-probe-fest-1219 | 76c580d24f | LIVRER → P-54 |
+| reprise/c2-seul-echt-2-7-1219 | 7beeed01b9 | LIVRER → P-55 |
+| reprise/c2-seul-signale-anker-1219 | 49f9aa4f70 | DOCS → LIVRER P-56 |
+| reprise/c2-aus-octet-global-1219-tete2 | bbbcc89a33 | LIVRER après rebase → P-57 |
+| reprise/mz-namen-rallumage-1219 | 47c887900e | WIP MZ (tête « WIP banc noms sur données réelles ») — pas de numéro |
+
+#### Arbitrage COORD ~05:59Z sur A-oublis-0558
+- LIVRER : P-49, P-50, P-52, P-53 (sans clé neuve : l'intérieur est sous planspiel:innen_ansicht_1218 éteinte), P-55 ; P-51 après d124 (même passe).
+- P-54 : PRÊT de ROUGES attendu. P-56 : DOSSIER applique. P-57 : rebase par le compte 2.
+- reprise/mz-namen-rallumage-1219 47c887900e : WIP, PRÊT de MZ attendu.
+- HOTFIX7 EN PROD (4827b151a4) → reprise/pose-1219-hotfix7 = LIVRÉE (prod) ; oublis.sh passe à PROD=4827b151a4.
 
