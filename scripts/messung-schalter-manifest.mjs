@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import crypto from "node:crypto";
+import { istPaie, istPaieMigration, OHNE_AUSNAHMEN } from "./paie-garde.mjs";
 
 const WURZEL = process.cwd();
 const ZIEL = path.join(WURZEL, "src/modules/zwillingRegler/messung/schalterManifest.json");
@@ -24,7 +25,13 @@ const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
 // GARDE DE PAIE (C2 I154h, 19.12.2026) : un fichier de paie est reconnu par son CHEMIN et n'est JAMAIS lu (liste des règles :
 // lohn*, lohnsaetze*, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, src/lib/woche.js, vertretungQuelle.js,
 // lohnPruefung.js, maLohnSicht.js, docs/schalter/lohn-*).
-export const PAIE_PFAD = /(^|\/)lohn[^/]*$|\/src\/lib\/lohn[^/]*$|\/src\/modules\/lohn\/|(^|\/)AbwesenheitenView\.jsx$|\/src\/lib\/woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|\/docs\/schalter\/lohn-[^/]*$/i;
+export const PAIE_PFAD_ALT = /(^|\/)lohn[^/]*$|\/src\/lib\/lohn[^/]*$|\/src\/modules\/lohn\/|(^|\/)AbwesenheitenView\.jsx$|\/src\/lib\/woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|\/docs\/schalter\/lohn-[^/]*$/i;
+// C2 1219e (ordre COORD2 13:30Z) : règle LARGE, testée AVANT toute lecture ou descente — « lohn » n'importe où dans le chemin
+// (relatif à la racine : x-lohn-y.md, austrittLohnGlocke.js, docs/schalter/statistik-lohnkosten-server.md…), la règle commune
+// istPaie (chemin entier) et TOUTE migration *lohn* (istPaieMigration : son texte n'est jamais lu ici, même ses clés).
+// Faux positifs « …lOhne… » : seuls les chemins exacts de OHNE_AUSNAHMEN (scripts/paie-garde.mjs) restent lisibles.
+const relPfad = (p) => { const r = path.relative(WURZEL, path.resolve(p)).split(path.sep).join("/"); return r.startsWith("..") ? String(p).split(path.sep).join("/") : r; };
+export const PAIE_PFAD = { test: (p) => PAIE_PFAD_ALT.test(p) || istPaie(p) || istPaieMigration(p) || (/lohn/i.test(relPfad(p)) && !OHNE_AUSNAHMEN.includes(relPfad(p))) };
 
 function dateien(dir, ok) {
   const out = [];
@@ -51,7 +58,7 @@ export function schluesselSammeln(wurzel = WURZEL) {
   return [...keys].sort();
 }
 
-export function manifestBauen(wurzel = WURZEL) {
+export function manifestBauen(wurzel = WURZEL, { ohneSperre = false } = {}) {
   const dir = path.join(wurzel, "docs/schalter");
   const fiches = fs.readdirSync(dir).filter((n) => n.endsWith(".md") && !PAIE_PFAD.test(path.join(dir, n))).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") }));
   const nachName = new Map(fiches.map((f) => [f.n, f]));
@@ -66,10 +73,11 @@ export function manifestBauen(wurzel = WURZEL) {
   const id = (k) => crypto.createHash("sha1").update(k).digest("hex").slice(0, 10);
   if (process.argv.includes("--liste")) console.log(JSON.stringify({ ohneFiche, ohneRueckweg }, null, 1));
   let schalter = keys.length, oF = ohneFiche.map(id), oR = ohneRueckweg.map(id);
-  if (path.resolve(wurzel) === path.resolve(WURZEL)) ({ schalter, oF, oR } = lohnAnteil(wurzel, { schalter, ohneFiche, ohneRueckweg, id }));
+  if (!ohneSperre && path.resolve(wurzel) === path.resolve(WURZEL)) ({ schalter, oF, oR } = lohnAnteil(wurzel, { schalter, ohneFiche, ohneRueckweg, id }));
   return {
     methode: "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
     schalter, mitFiche: schalter - oF.length, ohneFiche: oF, ohneRueckweg: oR,
+    ...(ohneSperre ? { _namen: { keys, ohneFiche, ohneRueckweg } } : {}),   // C2 1219e : pour renouveler l'instantané (jamais écrit au manifeste)
   };
 }
 
@@ -80,10 +88,13 @@ export function manifestBauen(wurzel = WURZEL) {
 // SEULE fiche est une fiche lohn-* (elles ont une fiche) ; idem pour le Rückweg. Si la LISTE des fichiers de paie (noms
 // seulement) change, le script s'arrête : l'instantané est à renouveler par le compte 1.
 const GESPERRT = "scripts/messung-schalter-manifest.gesperrt.json";
-function paieNamen(wurzel) {
+export function paieNamen(wurzel) {
   const out = [];
-  const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (PAIE_PFAD.test(p)) out.push(path.relative(wurzel, p)); else if (e.isDirectory() && e.name !== "node_modules") lauf(p); } };
-  lauf(path.join(wurzel, "src")); lauf(path.join(wurzel, "docs/schalter"));
+  // C2 1219e : seuls les NOMS qui pourraient apporter au manifeste (ce que dateien()/manifestBauen() liraient s'ils n'étaient pas
+  // de la paie) : src hors __tests__ et hors *.test.*, fiches .md de docs/schalter, .sql de supabase/migrations. Un banc *lohn*
+  // neuf n'arrête donc plus le script (il n'a jamais rien apporté : les bancs ne sont pas lus).
+  const lauf = (d, ok) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory() && (e.name === "__tests__" || e.name === "node_modules")) continue; if (PAIE_PFAD.test(p)) { if (e.isDirectory() || ok(e.name)) out.push(path.relative(wurzel, p)); } else if (e.isDirectory()) lauf(p, ok); } };
+  lauf(path.join(wurzel, "src"), (n) => /\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n)); lauf(path.join(wurzel, "docs/schalter"), (n) => n.endsWith(".md")); lauf(path.join(wurzel, "supabase/migrations"), (n) => n.endsWith(".sql"));
   return out.sort();
 }
 // C (19.12) : une entrée figée porte le NOM de sa clé (`schluessel`, retrouvé par empreinte parmi les noms des fichiers NON-paie,
@@ -94,7 +105,7 @@ function einfuegen(namen, weg, dazu, id) {
   for (const d of dazu) if (typeof d.schluessel !== "string" || id(d.schluessel) !== d.id) throw new Error(`${GESPERRT} : entrée ${d.id} sans nom de clé vérifiable`);
   return [...new Set([...bleibt, ...dazu.map((d) => d.schluessel)])].sort().map(id);
 }
-function lohnAnteil(wurzel, { schalter, ohneFiche, ohneRueckweg, id }) {
+export function lohnAnteil(wurzel, { schalter, ohneFiche, ohneRueckweg, id }) {
   const g = JSON.parse(fs.readFileSync(path.join(wurzel, GESPERRT), "utf8"));
   const namen = paieNamen(wurzel);
   if (JSON.stringify(namen) !== JSON.stringify(g.paieNamen)) throw new Error(`${GESPERRT} : la liste des fichiers de paie a changé (${g.paieNamen.length} → ${namen.length}) — instantané à renouveler par le compte 1 (aucun fichier de paie n'est lu ici)`);

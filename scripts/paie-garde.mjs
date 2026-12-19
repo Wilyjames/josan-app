@@ -1,6 +1,6 @@
 // ============================================================
 //  GARDE DE PAIE COMMUNE DES SCRIPTS (C, 19.12.2026, ordre COORD 06:52Z) — aucun outil ne lit la paie.
-//  Un chemin de paie est reconnu par son NOM (jamais par son contenu) : lohn*, lohnsaetze*, src/lib/lohn*,
+//  Un chemin de paie est reconnu par son NOM (jamais par son contenu) : « lohn » N'IMPORTE OÙ dans le chemin (C2 1219e), lohn*, lohnsaetze*, src/lib/lohn*,
 //  src/modules/lohn/**, AbwesenheitenView.jsx, woche.js, vertretungQuelle.js, lohnPruefung.js, maLohnSicht.js
 //  (docs/schalter/lohn-* compris, par lohn*).
 //  `gardeFs(fs)` rend un objet fs où :
@@ -13,10 +13,34 @@
 import path from "node:path";
 
 export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+/** C2 1219e : l'ANCIENNE règle étroite, gardée SEULEMENT pour l'exemption « ce banc EST de la paie » du setup
+ *  (src/__tests__/setup-paie-wache.mjs) : avec la règle large, tout banc dont le nom contient « lohn » serait exempté = affaiblissement. */
+export const PAIE_REGEL_ENG = PAIE_REGEL;
 
 const norm = (p) => String(p && p.href ? new URL(p.href).pathname : p).split(path.sep).join("/");
-/** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul. */
-export const istPaie = (p) => PAIE_REGEL.test(norm(p));
+
+// ---------- C2 1219e (ordre COORD2 13:30Z/13:38Z) : « lohn » N'IMPORTE OÙ dans le chemin = paie (refus de lecture) ----------
+// L'ancienne règle ne prenait qu'un nom qui COMMENCE par lohn (bLohnC.js, x-lohn-y.md, austrittLohnGlocke.js passaient).
+// Règle large : /lohn/i sur le chemin ENTIER, sauf
+//   · une migration ou son inverse (supabase/migrations|rollback/<fichier>) : elle reste à istPaieMigration + anwendenOhneLesen
+//     (sinon gardeFs la cacherait aux mondes PGlite, qui perdraient leur schéma) ;
+//   · faux positifs « …lOhne… » : LISTE FERMÉE de chemins EXACTS (règle COORD2 13:18Z), et seulement si le reste du chemin
+//     n'a pas de « lohn ».
+export const LOHN_BREIT = /lohn/i;
+export const OHNE_AUSNAHMEN = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const MIG_DATEI = /(^|\/)supabase\/(migrations|rollback)\/[^/]+$/;
+const lohnBreit = (n) => {
+  if (!LOHN_BREIT.test(n)) return false;
+  const mig = MIG_DATEI.exec(n);
+  if (mig && !LOHN_BREIT.test(n.slice(0, mig.index + mig[1].length))) return false;   // migration : istPaieMigration
+  const k = path.posix.normalize(n);   // « src//modules/… », « a/../b » : la forme canonique (pour l'exception seulement)
+  for (const a of OHNE_AUSNAHMEN) if ((k === a || k.endsWith("/" + a)) && !LOHN_BREIT.test(k.slice(0, k.length - a.length)) && !LOHN_BREIT.test(n.slice(0, n.lastIndexOf("/") + 1))) return false;   // ni dans la forme canonique ni dans le chemin brut (« lohn/../ » reste de la paie)
+  return true;
+};
+/** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul : ancienne règle OU « lohn » n'importe où (règle large). */
+export const istPaie = (p) => { const n = norm(p); return PAIE_REGEL.test(n) || lohnBreit(n); };
+/** L'ancienne règle étroite seule (exemption « banc de paie » du setup ; jamais pour un refus de lecture). */
+export const istPaieEng = (p) => PAIE_REGEL_ENG.test(norm(p));
 
 export class PaieGelesen extends Error {
   constructor(p) { super(`garde de paie : lecture refusée (${norm(p).split("/").pop()})`); this.code = "PAIE"; }

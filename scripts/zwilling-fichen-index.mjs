@@ -4,6 +4,7 @@
 // Usage : node scripts/zwilling-fichen-index.mjs [--pruefen]  (--pruefen : code 1 si l'index committé n'est plus à jour)
 import fs from "node:fs";
 import path from "node:path";
+import { istPaie } from "./paie-garde.mjs";
 
 const DIR = "docs/schalter";
 const ZIEL = "src/modules/zwillingRegler/leitstand/fichenIndex.json";
@@ -14,14 +15,18 @@ const SCHLUESSEL = /^(?!.*\.(js|jsx|md|sql|json|mjs)$)[a-z][a-z0-9_]*([.:][a-z0-
 // (fichenIndex.json, 9cceb27ef3) par différence avec les fiches non-lohn — aucune fiche lohn ouverte pour le faire. L'index
 // reste identique à l'octet (le Leitstand, laden.js « schalter_fiche », ne voit aucune différence). Si la LISTE des fiches
 // lohn* change (noms seulement), le script s'arrête : l'instantané est à renouveler par le compte 1.
-export const NIE_LESEN = /^lohn/i;
+// C2 1219e (ordre COORD2 13:30Z) : « lohn » N'IMPORTE OÙ dans le nom (x-lohn-y.md, statistik-lohnkosten-server.md…), plus la
+// règle commune (scripts/paie-garde.mjs#istPaie) sur le chemin entier — testé AVANT toute lecture. L'instantané GESPERRT a été
+// renouvelé SANS ouvrir de fiche : index committé moins la sortie des fiches non-paie (scripts/c2-paie/fichen-sperre-erneuern.mjs).
+export const NIE_LESEN = /lohn/i;
+const nieLesen = (dir, f) => NIE_LESEN.test(f) || istPaie(path.join(dir, f));
 const GESPERRT = "scripts/zwilling-fichen-index.gesperrt.json";
 
-export function fichenIndex(dir = DIR) {
+export function fichenIndex(dir = DIR, { ohneSperre = false } = {}) {
   const keys = {};
   const md = fs.readdirSync(dir).filter((x) => x.endsWith(".md")).sort();
   for (const f of md) {
-    if (NIE_LESEN.test(f)) continue;   // paie : jamais lue
+    if (nieLesen(dir, f)) continue;   // paie : jamais lue
     const t = fs.readFileSync(path.join(dir, f), "utf8");
     const kopf = t.split("\n").slice(0, 8).join("\n");
     const rueck = /(^|\n)\s*(\*\*|#+\s*)?(retour|rückweg|rueckweg|inverse|zurück)/i.test(t) || /\b(retour|rückweg|inverse)\b/i.test(t);
@@ -30,9 +35,9 @@ export function fichenIndex(dir = DIR) {
     for (const m of kopf.matchAll(/read_from\[\\?["']([^"'\\]+)\\?["']\]/g)) if (SCHLUESSEL.test(m[1])) gefunden.add(m[1]);
     for (const k of gefunden) keys[k] = keys[k] === true || rueck;
   }
-  if (dir === DIR) {
+  if (dir === DIR && !ohneSperre) {
     const sperre = JSON.parse(fs.readFileSync(GESPERRT, "utf8"));
-    const lohnFichen = md.filter((f) => NIE_LESEN.test(f));
+    const lohnFichen = md.filter((f) => nieLesen(dir, f));
     if (JSON.stringify(lohnFichen) !== JSON.stringify(sperre.fichen)) {
       throw new Error(`${GESPERRT} : la liste des fiches lohn* a changé (${sperre.fichen.length} → ${lohnFichen.length}) — instantané à renouveler par le compte 1 (aucune fiche lohn n'est lue ici)`);
     }
