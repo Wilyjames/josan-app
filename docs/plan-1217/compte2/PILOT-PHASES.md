@@ -24,10 +24,10 @@ vorbereitung. Aucune assertion retirée ; seul le décompte de la phase pilot (`
 | `audit_10_4_1219` | ALLUMER (n° 40) | PLAN (15 profils) | **vorbereitung** | ALLUMER → pilot, mais population = Ansicht « plan » (15 profils, dont Einsatzleitung et Lohn) : hors direction → vorbereitung (même règle 17.3) |
 | `audit_12_1219` | ALLUMER (n° 4) | PLAN | **vorbereitung** | ALLUMER → pilot, population PLAN → vorbereitung (même règle 17.3) |
 | `population_1219` | CORRIGER (n° 47) | MOTOR | **vorbereitung** | CORRIGER (populationTor.js lu par aucun hôte) |
-| `fristen_fragil_1219` | EN ATTENTE (n° 36, train I129) | PLAN | **vorbereitung** | EN ATTENTE ; ligne ajoutée (Profil : jedes Büro-Profil mit Ansicht „plan“) |
+| `fristen_fragil_1219` | EN ATTENTE (n° 36, train I129) | LEITUNG | **vergleich** | placement QUELLEN #220-final 57ba54048d (écran sous Krise, comme bestaetigung_verantwortlich), CONFIRMÉ par la COORDINATION 2 à C1 ; ligne reprise à l'octet |
 | `perf_1219` | EN ATTENTE (n° 50, train I129) | MOTOR | **vorbereitung** | EN ATTENTE |
 | `zugang_c1_1219` | EN ATTENTE (n° 23, train I129) | PLAN | **vorbereitung** | EN ATTENTE |
-| `zwei_tabs_c2_1219` | EN ATTENTE (n° 44, train I129) | MOTOR | **vorbereitung** | EN ATTENTE ; ligne ajoutée (Profil : keine neue Ansicht → MOTOR) |
+| `zwei_tabs_c2_1219` | EN ATTENTE (n° 44, train I129) | MOTOR | **referenz** | placement QUELLEN #220-final 57ba54048d (aucune vue, une garde), CONFIRMÉ par la COORDINATION 2 à C1 ; ligne reprise à l'octet |
 | `audit_zwilling_1218` | ligne §B sans verdict (lue par la prod, AUS) | PLAN | **vorbereitung** | AUS en prod, aucun ALLUMER → EN ATTENTE |
 | `pilot_1218` | ligne §B sans verdict (lue par la prod, AUS) | LEITUNG | **vorbereitung** | AUS en prod, aucun ALLUMER → EN ATTENTE |
 | `ecran_modi_1218` | ligne §B vide (lue par la prod, AUS) | PLAN | **vorbereitung** | AUS en prod, aucun verdict → EN ATTENTE |
@@ -47,8 +47,13 @@ vorbereitung. Aucune assertion retirée ; seul le décompte de la phase pilot (`
 | `auftrag_ein_fakt_1219` | — | — | **MANUELL** | Projekte/Auftrag : manuell, voulu par le Chef — fiche gardée, hors plan (liste MANUELL, banc ①) |
 | `projekte_deckel_1219` | — | — | **MANUELL** | Projekte : manuell, voulu par le Chef — fiche gardée, hors plan (liste MANUELL, banc ①) |
 
-Résultat : 119 clés au plan + 2 MANUELL = 121 fiches (referenz 39, vergleich 11, pilot 10, vorbereitung 56, erweiterung 3).
+Résultat : 119 clés au plan + 2 MANUELL = 121 fiches (referenz 40, vergleich 12, pilot 10, vorbereitung 54, erweiterung 3).
 Bancs (UTC et Europe/Berlin, chacun seul, `--maxWorkers=1`) : pilot-173-174 17/17 ; pilot-1218 16/16, pilot-profil 27/27, population 46/46,
 a26 4/4, a27 6/6, pilot-ecran 21/21, a31 20/20, c2-maquette-pilot 6/6, strategie-profile 4/4, pilot-p3 17/17. population-porte-1219 :
 11/12 rouge À L'IDENTIQUE sur la tête seule (« la population restreint… », non lié au plan) → déjà rouge avant ce lot.
 Le BESOIN d'I107 (`besoins/I107-fiches-compte1.md`, 988456ad9d) est remplacé par ce tableau.
+
+**Alignement QUELLEN #220-final** (`reprise/quellen-pilot-final-1219` @ 57ba54048d) : fristen_fragil et zwei_tabs suivent son placement
+(confirmé par la COORDINATION 2). Pour les autres clés, 57ba54048d diffère de la règle de ce tableau (par ex. perf en referenz,
+bestaetigung_verantwortlich en vergleich). Le choix est à trancher à la fusion des deux branches : ce tableau applique la règle
+§B donnée, sans exemption.
