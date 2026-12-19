@@ -1,4 +1,4 @@
-# PLANSPIEL-3 — état (03:35 UTC, 19.12.2026)
+# PLANSPIEL-3 — état (05:30 UTC, 19.12.2026)
 - Branche reprise/planspiel3-profile-1218 (depuis pose-1217-k ; fusionne reprise/planspiel2-innen-1218 @ 8b2c4df3fe pour _innen.js).
 - LOT 1 180fba0e6e : intérieur des 16 profils (lesen/innen/profil/**, kw.js).
 - LOT 2 887cfbde8f : intérieur Mitarbeiter (lesen/innen/mitarbeiter.js).
@@ -50,3 +50,5 @@
   · En cours : bancs UTC+Berlin, PRUEFUNG_BROWSER=1 (④ d'app-pruefung, plus de skip), audit complet après, build factice → PRÊT.
 - Ensuite : clés planspiel:* / innen:* (LIVRAISON-COMPLETE §B), intérieurs et jumeau_live d'abord.
 - Bloqué : non.
+- 05:30 VISUEL+A62 PRÊT : reprise/planspiel3-visuel-1219 14a187a933 (prod 3da90656fb fusionnée) ; fusionné par PLANSPIEL-2 dans reprise/planspiel2-klickzonen-1219 (PRÊT unique de son côté). Bancs UTC+Berlin verts ; app-pruefung ④ rouge identique à la prod (4 netz.signal sans Probe, à attribuer).
+- WIP §B : reprise/planspiel3-cles-1219 8a4cc6e2a3 (visuel-390 --an= --innen). Partage avec PLANSPIEL (innen_ansicht, innen_baustelle, ablauf_innen, spiegel = lui).
