@@ -36,3 +36,6 @@ d'hier, aucun tampon, aucun lecteur de montage chargé, la ville lit le catalogu
 captures : `docs/plan-1217/planspiel-montagen/` (Zentrale et Quartiere, 390 / 768 / 1440 / 1920, clair et sombre).
 
 **Retour** (Rückweg) : remettre les clés à AUS (aucun état serveur ; rien à défaire).
+
+**Au téléphone** (correction du 19.12., voir `planspiel-design-premium-1218.md`) : le titre prend au moins la hauteur du bouton
+« Quartiere » ; rien de ce qui suit le titre (Zeitleiste, journal E3) ne passe sous le bouton.

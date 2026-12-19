@@ -17,22 +17,25 @@ const brauchbar = (r) => r != null && !(typeof r === "object" && r.fehler);
  * @param leser      host/quellen.js LESER
  * @param voll       () => Promise : la relecture complète d'aujourd'hui (nachher)
  * @param teil       (quellen) => Promise : appDatenLaden sur des lectures déjà là (recalcul + repeinture, aucune lecture de plus)
+ * @param fil        E3 (planspiel:seit_blick_1218, host/seitHost.jsx) : true = à CHAQUE réveil, le Verlauf est relu depuis la
+ *                   dernière heure lue (« fil » dans _teil) ; AUS : false, rien ne change
  */
-export function pulsRelesenBauen({ app, leser, voll, teil }) {
+export function pulsRelesenBauen({ app, leser, voll, teil, fil = false }) {
   return async (klingeln) => {
     const profil = app._profil, heute = app._heute;
     const k = lesenKlingel({ klingeln }, { profil, heute });
     if (k.alles) { await voll(); return true; }
     const namen = k.leser.filter((n) => typeof leser[n] === "function");
     const autopilot = k.leser.includes("autopilotStufen");
-    if (!namen.length && !autopilot) return false;
+    if (!namen.length && !autopilot && !fil) return false;
     const frisch = {};
     await Promise.all(namen.map(async (n) => {
       try { const r = await leser[n]({ profil, heute }); if (brauchbar(r)) frisch[n] = r; } catch { /* lecture tombée : la dernière valeur reste */ }
     }));
-    if (!Object.keys(frisch).length && !autopilot) return false;   // rien de neuf n'a pu être lu : le « Stand » ne bouge pas
+    if (!Object.keys(frisch).length && !autopilot && !fil) return false;   // rien de neuf n'a pu être lu : le « Stand » ne bouge pas
     const basis = app._q || {};
-    await teil({ ...basis, ...frisch, _teil: new Set(autopilot ? [...namen, "autopilotStufen"] : namen) });
-    return true;
+    const t = new Set(autopilot ? [...namen, "autopilotStufen"] : namen); if (fil) t.add("fil");
+    await teil({ ...basis, ...frisch, _teil: t });
+    return Object.keys(frisch).length > 0 || autopilot || !!(app._seit && app._seit.ok);   // E3 seul : vrai si le Verlauf vient d'être lu
   };
 }

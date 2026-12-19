@@ -1,0 +1,26 @@
+diff --git a/src/modules/v2/ansicht/krise/__tests__/sprache-1219.test.jsx b/src/modules/v2/ansicht/krise/__tests__/sprache-1219.test.jsx
+index 586e33f37f..e0c9aa44c7 100644
+--- a/src/modules/v2/ansicht/krise/__tests__/sprache-1219.test.jsx
++++ b/src/modules/v2/ansicht/krise/__tests__/sprache-1219.test.jsx
+@@ -84,9 +84,19 @@ describe("① Lage complète : guillemets allemands", () => {
+ });
+ 
+ describe("gardes", () => {
+-  it("aucune ligne ajoutée aux quatre hôtes", () => {
++  // I158b (19.12) : une seule ligne nette venue d'ailleurs, nommée — le hotfix de prod 0cfa530676 (REPRISE,
++  // fix:v2_lage_null_1219) ajoute à lage/modell.js l'import de lageNull1219.js (+4 −3 = +1). Rien d'autre n'est admis.
++  const GENEHMIGT = { "src/modules/v2/ansicht/lage/modell.js": { commit: "0cfa530676", netto: 1 } };
++  const netto = (c, p) => { const [plus, minus] = execFileSync("git", ["diff", "--numstat", `${c}^`, c, "--", p], { cwd: WURZEL, encoding: "utf8" }).trim().split(/\s+/).map(Number); return plus - minus; };
++  const erwartet = (p) => amBasis(p).split("\n").length + (GENEHMIGT[p] ? GENEHMIGT[p].netto : 0);
++  it("aucune ligne ajoutée aux quatre hôtes (sauf la ligne nommée du hotfix 0cfa530676)", () => {
++    for (const [p, g] of Object.entries(GENEHMIGT)) expect(netto(g.commit, p), `${g.commit} : ${p}`).toBe(g.netto);
+     for (const p of ["src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/ansicht/krise/Krise1640.jsx", "src/modules/v2/ansicht/krise/uebung.js"])
+-      expect(lies(p).split("\n").length, p).toBe(amBasis(p).split("\n").length);
++      expect(lies(p).split("\n").length, p).toBe(erwartet(p));
++  });
++  it("contre-épreuve : une ligne de plus dans un hôte (modell.js compris) est vue", () => {
++    for (const p of ["src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/ansicht/krise/uebung.js"])
++      expect(`${lies(p)}\n// x`.split("\n").length, p).not.toBe(erwartet(p));
+   });
+   it("sprache.js : pur, sans lookbehind, sans px, sans paie", () => {
+     const s = lies("src/modules/v2/ansicht/krise/sprache.js");
