@@ -64,3 +64,9 @@ Tu écris en français simple. L'app est en allemand.
 - ABANDON : c3/rebase-planspiel-ouverture-2-1219, c3/rebase-p-planspiel-blatt-layout-1219 (doublons de P).
 - mz/01 : refait HORS épinglé, sinon NON FAIT avec la raison.
 - Bancs : jamais de BASIS figé (sha) pour un banc « fichiers modifiés » ; vérifier seulement les fichiers du lot et une liste fermée des importeurs (décision COORD3 12:43Z).
+
+## 13:08Z — WACHE STRICTE OBLIGATOIRE (décision COORD3, en attendant le correctif de C)
+- scripts/paie-garde.mjs (LOHN_SEGMENT /(^|\/)lohn/i, gardeFsStreng, PAIE_NAME) ne voit « lohn » qu'en DÉBUT de segment. 3 fichiers d'app sous src ont « lohn » au milieu de leur chemin.
+- Tout banc se lance sous une COPIE LOCALE (scratchpad, jamais commitée) de scripts/paie-garde.wache.mjs, dont la seule différence est le refus `istPaie(p) || /lohn/i.test(p)` sur le chemin ENTIER normalisé, AVANT toute lecture. Avant usage : preuve qu'elle refuse le nom fabriqué src/a/bLohnC.js.
+- Banc VERT sous la wache stricte = prouvé. Banc refusé par elle = NON PROUVÉ (garde ancrée).
+- Tout « 0 paie » obtenu sous la wache ancrée seule ne vaut que pour les noms qui COMMENCENT par lohn.
