@@ -11,7 +11,7 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 
 | branche | sha | date | commits hors essai | verdict | par |
 |---|---|---|---|---|---|
-| reprise/c24-garde-f-1217 | 9d2b630041 | 2026-12-19 | +87 | **LIVRER** 9d2b630041 — à REBASER par C (merge-tree : 21 conflits) ; code déjà dans l'essai (migration 20261218100000, K8) sauf altWeg1217.js « ma_zu sans repli » + bancs dokumente-schirm-browser, d2-alt-zuordnung ; reste = états C | ROUGES (essai 88ae62f970) |
+| reprise/c24-garde-f-1217 | 9d2b630041 | 2026-12-19 | +87 | **LIVRER** 9d2b630041 — à REBASER par C (merge-tree : 21 conflits) ; → **FAIT #151** (c24-garde-f-essai-1219 eb71a1a907) ; code déjà dans l'essai (migration 20261218100000, K8) sauf altWeg1217.js « ma_zu sans repli » + bancs dokumente-schirm-browser, d2-alt-zuordnung ; reste = états C | ROUGES (essai 88ae62f970) |
 | reprise/c2-annexe-profils-1219 | 62cfa0e3a4 | 2026-12-19 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 16 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/dossier-lot6-bestaetigung-1219 | 663f9fb9b4 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (livrer) 663f9fb9b4 — banc lot6-konvergenz-1218 seul, absent de l'essai | ROUGES (essai 88ae62f970) |
 | reprise/raccord-rouges-base-n2-1219 | 17037b8945 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (livrer) 17037b8945 — bancs _patchStand.js + zeit.test.js | ROUGES (essai 88ae62f970) |
@@ -39,7 +39,7 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 | reprise/c2-zugang-cle-n-1219 | c269a4e2a3 | 2026-12-19 | +1 | **LIVRER** c269a4e2a3 — correctif seul sur n : cibles 2.75rem derrière concept:v2_zugang_1219 (8 fichiers src v2, 1 absent de n : zugang.js) ; remplace c2-stil-cle 7a572aadc0 | C2 I116 |
 | reprise/c2-bancs-uniques-1219 | d6e8e83f61 | 2026-12-19 | +159 | **DOCS/BANC SEUL** (10 commit(s) propres hors n : 5 banc(s), 8 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/c2-sicht-ma-n-1219 | b781c1299d | 2026-12-19 | +1 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 1 banc(s), 2 doc(s)/patch(s)/outil(s)) | C2 I116 |
-| reprise/planspiel2-wenn-390-1219 | c9992ec3b3 | 2026-12-19 | +1 | **LIVRER** c9992ec3b3 — lesen/wasWaere.js + banc wenn-browser (capture du Chef 390) ; planspiel.gen.js à refaire | ROUGES (essai 88ae62f970) |
+| reprise/planspiel2-wenn-390-1219 | c9992ec3b3 | 2026-12-19 | +1 | **LIVRER** c9992ec3b3 — lesen/wasWaere.js + banc wenn-browser (capture du Chef 390) ; planspiel.gen.js à refaire → **FAIT** : PROD 02:28 (pose-1219-wenn, POSE-N-LISTE ligne PROD 02:28) | ROUGES (essai 88ae62f970) |
 | reprise/c2-rouges-essai-2-1219 | e13d190143 | 2026-12-19 | +205 | **LIVRER** e13d190143 seul — ziel/voreinstellung.js (s'applique sur n) ; le reste de la branche = essai arrêté | C2 I116 |
 | reprise/c2-relecture-vague6-1219 | e319c59dc6 | 2026-12-19 | +168 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 5 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/c2-rueckweg-fiches-1219 | 642784811d | 2026-12-19 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 16 doc(s)/patch(s)/outil(s)) | C2 I116 |
@@ -151,7 +151,7 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 | reprise/b-garde-paie-1218 | e27ce30743 | 2026-12-18 | +1 | **REMPLACÉE PAR** 5eab72425d (correctif gardes paie, fusionné pose k 84201a787f) | ROUGES (essai 88ae62f970) |
 | reprise/b59-pont-netz-1218 | 78f8a7c2f6 | 2026-12-18 | +12 | **REMPLACÉE PAR** 0a800931b5 (LOT 57-59 rebasés, en prod cff1236f3d) | ROUGES (essai 88ae62f970) |
 | reprise/b58-pont-plan-1218 | ef63301812 | 2026-12-18 | +10 | **REMPLACÉE PAR** 0a800931b5 (LOT 57-59 rebasés, en prod) | ROUGES (essai 88ae62f970) |
-| reprise/v2-warum-1218 | 16b3b8ec31 | 2026-12-18 | +6 | **LIVRER** 16b3b8ec31 — Lot C « Warum? » (concept:v2_ecran_warum_1218 AUS) : warum/hooks.jsx et sa fiche absents de l'essai ; à REBASER par V2 (merge-tree : 20 conflits) | ROUGES (essai 88ae62f970) |
+| reprise/v2-warum-1218 | 16b3b8ec31 | 2026-12-18 | +6 | **LIVRER** 16b3b8ec31 — Lot C « Warum? » (concept:v2_ecran_warum_1218 AUS) : warum/hooks.jsx et sa fiche absents de l'essai ; à REBASER par V2 (merge-tree : 20 conflits) → **TROU** : pas de n° POSE-N (seulement ligne « À REBASER ») | ROUGES (essai 88ae62f970) |
 | reprise/planspiel-live-1218 | 5e22ba214a | 2026-12-18 | +9 | **REMPLACÉE PAR** 83edf66206 (essai : « deux idées reprises de l'E2 de la fenêtre V2, 9b5543aced non fusionné ») ; puls.js et sa fiche sont dans l'essai | ROUGES (essai 88ae62f970) |
 | reprise/b57-pont-res-1218 | 71a7763f27 | 2026-12-18 | +5 | **REMPLACÉE PAR** 0a800931b5 (LOT 57-59 rebasés, en prod) | ROUGES (essai 88ae62f970) |
 | reprise/etude-v2-3-1218 | d52687b809 | 2026-12-18 | +168 | **DOCS/BANC SEUL** d52687b809 — étude (docs/plan-1217/etude-v2) ; ⚠ porte des copies anciennes de PLAN/INVENTAIRE/états : ne prendre que etude-v2/ | ROUGES (essai 88ae62f970) |
@@ -166,8 +166,38 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 | reprise/c8-k5-tb-lohn-1217 | 9bccc1724d | 2026-12-17 | +2 | **ABANDONNÉE** — décision COORD (état V2.md l.21 : « variante Lohn par delta 201700 — NON fusionnée ») ; migration 20261217201700 ni en prod ni dans l'essai ⚠ à reconfirmer vu l'ordre « tout en prod » | ROUGES (essai 88ae62f970) |
 | reprise/hotfix-mein-zwilling-1217 | 2a76e1a9ce | 2026-12-17 | +1 | **DÉJÀ DEDANS** — patch présent dans l'essai (git apply -R propre) | ROUGES (essai 88ae62f970) |
 | reprise/c9-v2-1217 | d346e47ce4 | 2026-12-17 | +2 | **DOCS/BANC SEUL** (livrer) d346e47ce4 — le correctif est dans l'essai ; restent C8.md + banc kein-freies-identifiant | ROUGES (essai 88ae62f970) |
-| reprise/planspiel-korrektur-1216 | de39631b80 | 2026-12-17 | +2 | **LIVRER** 10b1daca95 (A5 planspiel:spiegel_1217, AUS) — absent de l'essai (SESSION-A.md : « A5 attend B4 ») ; à REBASER par PLANSPIEL (merge-tree : 9 conflits) | ROUGES (essai 88ae62f970) |
+| reprise/planspiel-korrektur-1216 | de39631b80 | 2026-12-17 | +2 | **LIVRER** 10b1daca95 (A5 planspiel:spiegel_1217, AUS) — absent de l'essai (SESSION-A.md : « A5 attend B4 ») ; à REBASER par PLANSPIEL (merge-tree : 9 conflits) → **TROU** : pas de n° POSE-N (seulement ligne « À REBASER ») | ROUGES (essai 88ae62f970) |
 | reprise/recup-historique-1217 | b2c1fb1b57 | 2026-12-17 | +5 | **DOCS/BANC SEUL** b2c1fb1b57 — extraction d'historique (docs) | ROUGES (essai 88ae62f970) |
+
+### A-bis. Croisement §A (ROUGES) × POSE-N-LISTE — 19.12 02:53Z
+Verdicts LIVRER / DOCS-BANC (livrer) de ROUGES → n° : c-fermeture #124 · c-fermeture-2 #119 · mz-schnell-n #93 · planspiel-vorladen #134 · planspiel2-wenn-390 FAIT (prod 02:28) · rollen-a35ter #115 · c24-garde-f FAIT #151 · dossier-lot6 #116 · raccord-rouges-base-n2 #118 · p-liste #19/#132 · v2-mz-ba1-garde #66/#125 · c9-v2 #126 · c-fichen-2 #95 · planspiel3-e8 #127.
+**TROUS** : v2-warum-1218 16b3b8ec31 (V2, à rebaser) ; planspiel-korrektur-1216 10b1daca95 (PLANSPIEL, à rebaser) — aucun n°.
+
+### A-ter. Branches reprise/* poussées depuis 02:20Z absentes de §A (for-each-ref, essai 5b7489ad20)
+| Branche | sha | Dans l'essai ? | Verdict |
+|---|---|---|---|
+| reprise/c-d5-rouges-1219 | 93edc60ba5 | non (1 commit) | **DOCS SEUL (livrer)** — docs/ablaeufe d5/d5bis + KATALOG/VERNETZUNG régénérés par script ; **TROU** (pas de n°) |
+| reprise/v2-visuel-1219 | 44379aae8a | non (2 commits, WIP) | **EN COURS (V2)** — CSS .v2e-chip/.v2e-kopie sous concept:v2_echte_daten_1217 ; banc v2stil-echt 6/6 ; **TROU** (pas de n°, à numéroter quand PRÊT) |
+| reprise/planspiel-vorladen-2-1219 | 508a056517 | non (1 commit sur #134 1a8e72b93c) | **LIVRER après #134** — perf:planspiel_vorladen_1219 (AUS), banc 17/17 ; **TROU** (pas de n°) |
+| reprise/terrain-a4-exklusiv-1219 | f704c70f91 | non (1 commit, WIP) | **EN COURS (TERRAIN)** — migration delta 20261219510000 + inverse, fix:exklusiv_ressource_1219 AUS, NACH, PGlite 9/9 ; **TROU** (pas de n°) |
+| reprise/terrain-am-datum-1219 | ffc01dad39 | non | LIVRER — **#153** |
+| reprise/planspiel2-innen-ablauf-titel-1219 | 8067cb0c6d | non | LIVRER — **#138** |
+| reprise/pose-1219-hotfix2 | f22cf06dc2 | non | INFRA COORD (prod c9992ec3b3 + #138 + #153) |
+| reprise/c24-garde-f-essai-1219 | eb71a1a907 | oui | FAIT #151 |
+| reprise/mz-schnell-an-1219 | a5000eea21 | oui | FAIT #150 |
+| reprise/c-registre-read-from-1219 | dd4ff9a32e | oui | FAIT #152 |
+| reprise/mz-baenke-basis-1219 | 56f43a687a | oui | FAIT #136 |
+| reprise/c-quellenband-a61-1219 | 196bffae7b | oui | FAIT #137 |
+| reprise/motif-mz-bancs-1219 | 89aec5766a | oui | FAIT #133 |
+| reprise/raccord-buero-listen-1219 | a96ee906bb | oui | FAIT #131 |
+| reprise/quellen-a61-n-1219, quellen-a15-hosts-1219 | 1eac85cb73, 4af95a1f8d | oui | FAIT #130 |
+| reprise/planspiel-v2-1218 | d7ee63beb5 | oui | FAIT #129 |
+| reprise/dossier-a63-garde-1219 | df327dbc57 | oui | FAIT #128 |
+| reprise/terrain-a59-bestaetigung-1219 | 5e374b0ee9 | oui | FAIT #122 |
+| reprise/quellen-a61-1219 | ff1328994c | oui | REMPLACÉE par #130 (contenue) |
+| reprise/plan-1217, pose-1218-n-essai | — | — | INFRA (bus / essai) |
+
+c2-* (compte 2) sans verdict ni n° (ni compte2/*, ni POSE-N-LISTE) : **c2-langsam-geteilt-1219 724f9fd7c7**, **c2-seul-signal-eintraege-1219 983c63cddf**.
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
@@ -188,11 +218,11 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | concept:v2_assistent_1218 | | | | |
 | concept:v2_audit16_1218 | | | | |
 | concept:v2_audit_terrain_1218 | | | | |
-| concept:v2_audit_zwilling_1218 | | | | |
+| concept:v2_audit_zwilling_1218 | **c2 (fiche corrigée seulement, clé née chez C1)** — ordre : allumage-pose-n **11.6**, après 11.3, 11.4 et 11.1 (`concept:v2_krise_finition_1218`) ; c2 : C2-ROUGES-BASE 8ee063b7cc | V2 (concept:v2_*) ; simulation c2 I113 `reprise/c2-seul-allumage-simulation-1219` @ 841918e607 : clé dans la carte de base, 13 écrans V2 390/1280 sans pageerror ni réseau — pas encore le rapport CSS de la clé | | |
 | concept:v2_befund_l2_1218 | | | | |
 | concept:v2_echte_daten_1217 | | | | |
 | concept:v2_ecran_dossier_1217 | | | | |
-| concept:v2_ecran_krise_1217 | | | | |
+| concept:v2_ecran_krise_1217 | **c2 (fiches Krise §2bis, C2-KRISE 72fe69ad81)** — écran Krise (onglet Szenarien) ; ordre : allumage-pose-n « pose l reste B.8 a », **avant** 13.2 `concept:v2_ressourcen_1219` ; prérequis : aucun | V2 ; simulation c2 I113 `reprise/c2-seul-allumage-simulation-1219` @ 841918e607 : clé dans la carte de base, 13 écrans V2 390/1280 sans pageerror ni réseau — pas encore le rapport CSS de la clé | | |
 | concept:v2_ecran_lage_1217 | | | | |
 | concept:v2_ecran_lage_voll_1218 | | | | |
 | concept:v2_ecran_modi_1218 | | | | |
@@ -208,12 +238,12 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | concept:v2_ergebnis_1218 | | | | |
 | concept:v2_erinnerung_sofort_1218 | | | | |
 | concept:v2_krise_finition_1218 | | | | |
-| concept:v2_krise_voll_1218 | | | | |
+| concept:v2_krise_voll_1218 | **c2 (C2-KRISE 72fe69ad81)** — crise complète ; **à ne pas allumer avec `concept:v2_echte_daten_1217`** (E8 d'ALLUMAGE-ORDRE : sans effet sur données réelles ; copie ou réel = décision GF) ; si allumée : après `concept:v2_ecran_krise_1217` et 11.1 `concept:v2_krise_finition_1218` | V2 (non simulée : hors carte) | | |
 | concept:v2_lage_gesten_1218 | | | | |
 | concept:v2_lage_kopf_details_1218 | | | | |
 | concept:v2_libellen_1218 | | | | |
-| concept:v2_modell_1218 | | | | |
-| concept:v2_pilot_1218 | | | | |
+| concept:v2_modell_1218 | **à ne pas allumer** — fiche « ⚠ Ne PAS allumer » (E4 : domaine projekt ; Lohn/Projekte : manuell, auf Wunsch des Chefs) ; c2 : C2-RUECKWEG e15721ad20 (inventaire), C2-PROFIL-DOUBLE F56 | — (jamais allumée) | | |
+| concept:v2_pilot_1218 | **c2 (C2-PILOT-BRANCHE 00d2f3c3b2)** — ordre : allumage-pose-n **7**, sans prérequis, sans effet visible seule ; **avant** `concept:v2_pilot_1219` / `concept:v2_pilot_p3_1219` (ALLUMAGE-POSE-N-C2 n° 38 / 53) | V2 ; simulation c2 I113 `reprise/c2-seul-allumage-simulation-1219` @ 841918e607 : clé dans la carte de base, 13 écrans V2 390/1280 sans pageerror ni réseau — pas encore le rapport CSS de la clé | | |
 | concept:v2_quellen_zeit_1218 | | | | |
 | concept:v2_selbst_faelle_1217 | | | | |
 | concept:v2_signale_1218 | | | | |
@@ -306,3 +336,14 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | zwilling:q2_konzept_1213x | | | | |
 | zwilling:sim_absicht | | | | |
 | zwilling_zeile_profile:157 | | | | |
+
+**Compte 2 (I113-A, 19.12) :** aucune des 127 clés n'est née au compte 2 (`git log --remotes --author=COMPTE2 --diff-filter=A -- docs/schalter/` :
+0 fiche) ; le compte 2 a seulement corrigé les fiches de 5 clés (lignes remplies ci-dessus : `concept:v2_audit_zwilling_1218`,
+`concept:v2_ecran_krise_1217`, `concept:v2_krise_voll_1218`, `concept:v2_modell_1218`, `concept:v2_pilot_1218`). Les clés du compte 2
+(`*_1219`) ne sont pas lues par le code de prod cff1236f3d : leur ordre, leurs prérequis (branches et patchs avec sha) et les « à ne pas
+allumer » sont dans `docs/plan-1217/compte2/ALLUMAGE-POSE-N-C2.md` (`reprise/c2-allumage-n-final-1219` @ 5cba9945ed, 53 clés, 10 à ne
+pas poser dont `concept:v2_auftrag_ein_fakt_1219` et `concept:v2_projekte_deckel_1219` = Projekte, manuell ; `concept:v2_alarm_vorrang_1219`
+= doublon de I94). Vérif CSS : V2 pour `concept:v2_*`, C pour les moteurs (n° 1–22 de cette liste).
+**Décision C1 (notée par le compte 2) :** 15.13 `fix:v2_eskalation_katalog_1219` et 15.18 `concept:v2_audit_12_1219` dans la **même** pose,
+**`concept:v2_audit_12_1219` d'abord** (la GF reste prévenue tout de suite pour Arbeitsunfall / Gesundheit : I94, 9430a45e28), **puis**
+`fix:v2_eskalation_katalog_1219`.

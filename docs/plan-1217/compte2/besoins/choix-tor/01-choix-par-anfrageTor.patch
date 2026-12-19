@@ -1,0 +1,140 @@
+diff --git a/src/modules/v2/ansicht/__tests__/c2-maquette-choix.test.jsx b/src/modules/v2/ansicht/__tests__/c2-maquette-choix.test.jsx
+index 64c4114264..c3758fdb45 100644
+--- a/src/modules/v2/ansicht/__tests__/c2-maquette-choix.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/c2-maquette-choix.test.jsx
+@@ -16,7 +16,7 @@ import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
+ import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+ import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
+ window.__zeigen = (drole) => {
+-  const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_inverse_1219": "an", "concept:v2_ecran_choix_1219": "an" };
++  const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_inverse_1219": "an", "concept:v2_ecran_choix_1219": "an", "concept:v2_faisable_1219": "an" };   // BESOIN choix-tor : la carte Gewissheit passe par la porte anfrageTor.js
+   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole }));
+   if (window.__root) window.__root.unmount();
+   window.__root = createRoot(document.getElementById("wurzel"));
+diff --git a/src/modules/v2/ansicht/choix/Choix.jsx b/src/modules/v2/ansicht/choix/Choix.jsx
+index f3f5c3634c..cd72ce885b 100644
+--- a/src/modules/v2/ansicht/choix/Choix.jsx
++++ b/src/modules/v2/ansicht/choix/Choix.jsx
+@@ -12,7 +12,7 @@ import { tt } from "../../../../i18n.js";
+ import { V2Stil, NeuMarke } from "../Teile.jsx";
+ import { v2ChoixAn } from "./schalter.js";
+ import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige } from "./choixWelt.js";
+-import { STUFE_TEXT } from "../../szenario/anfrage.js";
++import { STUFE_TEXT } from "../../szenario/anfrageTor.js";
+ 
+ const STUFEN = [3, 2, 1];
+ /** C2-MAQUETTE : au bureau, les variantes côte à côte (maquette, Vergleich) — libellé et valeur restent proches. */
+@@ -21,6 +21,7 @@ const CHOIX_CSS = "@container v2e (min-width:46rem){.v2e .v2c-reihe{display:grid
+ export function Gewissheit() {
+   const [fuhrpark, setFuhrpark] = useState(true);
+   const t = useMemo(() => gewissheitTafel({ fuhrparkGelesen: fuhrpark }), [fuhrpark]);
++  if (!t) return null;   // concept:v2_faisable_1219 AUS : la carte n'est pas rendue
+   const g = t.gewissheit;
+   return (
+     <div className="v2e-karte v2e-neu" data-choix="gewissheit" data-fall={g.fall} data-stufe={g.stufe}>
+diff --git a/src/modules/v2/ansicht/choix/__tests__/ecran-choix-1219.test.jsx b/src/modules/v2/ansicht/choix/__tests__/ecran-choix-1219.test.jsx
+index 5a28aadae6..aede5796c6 100644
+--- a/src/modules/v2/ansicht/choix/__tests__/ecran-choix-1219.test.jsx
++++ b/src/modules/v2/ansicht/choix/__tests__/ecran-choix-1219.test.jsx
+@@ -5,7 +5,7 @@
+ // est gardée, la référence reste derrière ; ④ interface (pas de <select>, pas de px, « Std. », « nicht gemessen »).
+ import fs from "node:fs";
+ import path from "node:path";
+-import { describe, it, expect, afterEach } from "vitest";
++import { describe, it, expect, afterEach, beforeEach } from "vitest";
+ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+@@ -63,6 +63,14 @@ describe("concept 7.5 + 8.2 · ① clé AUS = hôte identique", () => {
+ });
+ 
+ describe("concept 7.5 · degré de certitude affiché sur trois niveaux", () => {
++  beforeEach(() => karte({ "concept:v2_faisable_1219": "an" }));   // BESOIN choix-tor : le calcul passe par la porte anfrageTor.js
++  it("clé concept:v2_faisable_1219 AUS : rien n'est calculé, la carte « Gewissheit » n'est pas rendue (l'Abwägung reste)", () => {
++    karte({});
++    expect(gewissheitTafel()).toBe(null);
++    const html = r(h(Inhalt));
++    expect(html).not.toContain('data-choix="gewissheit"');
++    expect(html).toContain('data-choix="abwaegung"');
++  });
+   it("Fuhrpark gelesen : solution conditionnelle, niveau 2, conditions et dates dites, jamais « optimal »", () => {
+     const t = gewissheitTafel();
+     expect(t.antwort).toBe("plaene");
+diff --git a/src/modules/v2/ansicht/choix/choixWelt.js b/src/modules/v2/ansicht/choix/choixWelt.js
+index d756015624..7dce628c0f 100644
+--- a/src/modules/v2/ansicht/choix/choixWelt.js
++++ b/src/modules/v2/ansicht/choix/choixWelt.js
+@@ -1,7 +1,7 @@
+ // ============================================================
+ //  V2 · ÉCRANS · choix/choixWelt.js (C2-ECRAN-CHOIX, lot 26, 19.12.2026) — les deux calculs de l'écran, sur COPIE FICTIVE.
+ //  ① concept 7.5 — degré de certitude : la demande « C annehmen, A und B halten » (ch. 09) passée au moteur
+-//     szenario/anfrage.js `machbarkeitAnfrage` sur l'état de référence fictif kriseWelt.js ; un bouton retire le
++//     szenario/anfrage.js `machbarkeitAnfrage` (par sa porte anfrageTor.js, clé concept:v2_faisable_1219) sur l'état de référence fictif kriseWelt.js ; un bouton retire le
+ //     Fuhrpark de la copie pour montrer le cas « Quellen fehlen » (aucun verdict complet).
+ //  ② concept 8.2 — choix « Kosten vor Reserve » : moteur ziel/varianten.js `zielSuche` puis ziel/abwaegung.js `abwaegen`
+ //     sur une Übungswelt minimale (A ferme, C nouveau ; V-R véhicule interne, V-L location sans prix dans l'app).
+@@ -10,7 +10,7 @@
+ //  Codes A, B, C, R-x, S-x, V-x : aucune personne réelle. PUR : rien n'est lu, écrit, envoyé ni réservé.
+ // ============================================================
+ import { schichtSegment } from "../../kern/index.js";
+-import { machbarkeitAnfrage } from "../../szenario/anfrage.js";
++import { anfrage } from "../../szenario/anfrageTor.js";   // la porte : clé concept:v2_faisable_1219 AUS → null, rien n'est calculé
+ import { zielSuche } from "../../ziel/varianten.js";
+ import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js";
+ import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
+@@ -32,8 +32,9 @@ export function gewissheitTafel({ fuhrparkGelesen = true } = {}) {
+   const C = w.engagements.find((e) => e.engagementId === "C");
+   w.engagements = w.engagements.filter((e) => e.engagementId !== "C");
+   if (!fuhrparkGelesen) delete w.fahrzeug;
+-  const r = machbarkeitAnfrage({ referenz: w, geschuetzt: ["A", "B"], neu: [C], periode: { von: C.segment.von, bis: C.segment.bis },
++  const r = anfrage({ referenz: w, geschuetzt: ["A", "B"], neu: [C], periode: { von: C.segment.von, bis: C.segment.bis },
+     optionen: OPTIONEN, regeln: { domaenen: ["fahrzeug", "betten"] } });
++  if (!r) return null;   // concept:v2_faisable_1219 AUS : pas de calcul, pas de carte
+   const bester = r.plaene[0] || r.alle[0] || null;
+   return { antwort: r.antwort, gewissheit: { ...r.gewissheit, text: lesbar(r.gewissheit.text) }, geltung: lesbar(r.geltung.text), bester: bester ? { name: bester.name, abdeckung: bester.abdeckung.text } : null,
+     geprueft: r.alle.length, kopie: r.kopie, schreibt: r.schreibt };
+diff --git a/src/modules/v2/szenario/__tests__/faisable-1219.test.js b/src/modules/v2/szenario/__tests__/faisable-1219.test.js
+index a9c7ee5060..dabee95e18 100644
+--- a/src/modules/v2/szenario/__tests__/faisable-1219.test.js
++++ b/src/modules/v2/szenario/__tests__/faisable-1219.test.js
+@@ -165,12 +165,17 @@ describe("clé concept:v2_faisable_1219 (AUS) — app identique à l'octet", ()
+     schalterLeserSetzen(() => ({ "concept:v2_faisable_1219": "an" }));
+     expect(tor.anfrage({ referenz: einfach(), neu: [N], periode: P }).antwort).toBe(ANTWORT.PLAENE);
+   });
+-  it("aucun fichier hors de v2/szenario n'importe anfrage.js ni anfrageTor.js", () => {
++  it("aucun fichier hors de v2/szenario n'importe anfrage.js ; anfrageTor.js (la porte) seulement par l'écran choix", () => {
+     const src = resolve(__dirname, "../../../..");
+-    const treffer = [];
++    const treffer = [], tor = [];
+     const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); continue; }
+-      if (/\.(jsx?|mjs)$/.test(n) && !p.includes("/v2/szenario/") && /szenario\/anfrage(Tor)?(\.js)?["']/.test(readFileSync(p, "utf8"))) treffer.push(p); } };
++      if (!/\.(jsx?|mjs)$/.test(n) || p.includes("/v2/szenario/")) continue;
++      const s = readFileSync(p, "utf8");
++      if (/szenario\/anfrage(\.js)?["']/.test(s)) treffer.push(p);
++      if (/szenario\/anfrageTor(\.js)?["']/.test(s)) tor.push(p.slice(src.length + 1)); } };
+     lauf(src);
+     expect(treffer).toEqual([]);
++    // BESOIN choix-tor (option 1, à décider par C1) : la porte, et seulement par l'écran choix (sous sa propre clé AUS).
++    expect(tor.sort()).toEqual(["modules/v2/ansicht/choix/Choix.jsx", "modules/v2/ansicht/choix/choixWelt.js"]);
+   });
+ });
+diff --git a/src/modules/v2/szenario/anfrageTor.js b/src/modules/v2/szenario/anfrageTor.js
+index fe5483fb2a..7ae78e46cd 100644
+--- a/src/modules/v2/szenario/anfrageTor.js
++++ b/src/modules/v2/szenario/anfrageTor.js
+@@ -1,7 +1,7 @@
+ // ============================================================
+ //  V2 · C2-FAISABLE — LA PORTE du moteur de la demande (concept 7.1, 7.2, 7.5). Clé `concept:v2_faisable_1219`, livrée
+-//  AUS : éteinte, chaque entrée rend `null` et rien n'est calculé. Aucun écran de l'app n'importe ce fichier ni anfrage.js :
+-//  clé AUS = l'app identique, à l'octet. Tout est calculé sur copie : rien n'est écrit, envoyé ni réservé.
++//  AUS : éteinte, chaque entrée rend `null` et rien n'est calculé. Aucun écran n'importe anfrage.js ; seul l'écran choix
++//  (ansicht/choix, clé concept:v2_ecran_choix_1219) passe par CETTE porte : clé AUS = l'app identique, à l'octet. Tout est calculé sur copie : rien n'est écrit, envoyé ni réservé.
+ // ============================================================
+ import { schalterAn } from "../../../lib/schalterKarte.js";
+ import { machbarkeitAnfrage, gewissheit, anfragePruefen } from "./anfrage.js";
+@@ -14,3 +14,5 @@ const tor = (f) => (...a) => (v2FaisableAn() ? f(...a) : null);
+ export const anfrage = tor(machbarkeitAnfrage);
+ export const anfrageGewissheit = tor(gewissheit);
+ export const anfrageKontrolle = tor(anfragePruefen);
++// BESOIN choix-tor (option 1, à décider par C1) : le libellé des niveaux, une constante (rien n'est calculé), pour l'écran choix.
++export { STUFE_TEXT } from "./anfrage.js";
