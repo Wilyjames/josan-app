@@ -1,0 +1,45 @@
+diff --git a/src/modules/planspiel1215/host/appDaten.jsx b/src/modules/planspiel1215/host/appDaten.jsx
+index 99738af0ce..3675cae1f3 100644
+--- a/src/modules/planspiel1215/host/appDaten.jsx
++++ b/src/modules/planspiel1215/host/appDaten.jsx
+@@ -17,7 +17,14 @@ import { tor } from "../../zwillingRegler/leitstand/laden.js";
+ import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { pulsRelesenBauen } from "./pulsLesen.js";   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+ import { createRoot } from "react-dom/client";
+ import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
+-import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx";   // INTÉRIEURS 1218 (AUS : rien)
++import { schalterAn } from "../../../lib/schalterKarte.js";   // INTÉRIEURS 1218 (AUS : rien)
++// C2-PATCHS-LANGSAM P3 (19.12) : le branchement des intérieurs (innen.js : la table zuordnung.gen.json, les lecteurs _innen.js et le
++// catalogue ; innenMotor.jsx : la couche) n'est plus importé en statique : chargé par import() SEULEMENT clé planspiel:innen_ansicht_1218
++// AN — la même lecture que host/innen.js#innenMotorAn. Clé AUS : rien de chargé. Un seul import() ; un échec = la ville sans intérieurs.
++const innenAn = () => { try { return schalterAn("planspiel:innen_ansicht_1218") === true; } catch { return false; } };
++let INNEN = null;
++const innenLaden = () => (INNEN = INNEN || Promise.all([import("./innen.js"), import("./innenMotor.jsx")]).then(([a, b]) => ({ ...a, ...b })).catch((e) => { INNEN = null; throw e; }));
++if (innenAn()) innenLaden().catch(() => { /* redemandé à la lecture */ });   // clé AN : le morceau part dès que ce module (spaet.js) est là
+ // les vues des intérieurs (PLANSPIEL-2 / PLANSPIEL-3) : un morceau à part, chargé à la première ouverture d'un intérieur
+ const innenAnsichtLaden = (domaene) => import("./innenAnsichten.js").then((m) => m.ansichtFuer(domaene));
+ 
+@@ -36,6 +43,7 @@ const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
+ /** Tout ce que la ville reçoit, depuis les lectures existantes (pur sauf l'appel de `laden`). */
+ export async function appDatenLaden(app, profil, laden = quellenLesen) {
+   const heute = chiffresC1217An() ? heuteBerlin() || heuteIso() : heuteIso();   // C8 17.12 C7 (hotfix:chiffres_c_1217) : « heute » à Berlin ; AUS : l'heure de l'appareil
++  const innenP = innenAn() ? innenLaden().catch(() => null) : null;   // C2-PATCHS-LANGSAM P3 : le morceau des intérieurs part avec les lectures
+   let quellen = null; try { quellen = await laden({ profil, heute }); } catch { quellen = null; }
+   const q = quellen || {};
+   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
+@@ -120,11 +128,12 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
+   // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218, AUS : rien n'est lu ni posé) : un clic sur un élément de la ville → son univers.
+   // Une lecture de plus, le carnet des Stammdaten (noms des Baustellen, [{ id, name }] des Mitarbeiter ; la même que la ville),
+   // gardée lors d'une relecture ciblée ; les autres sources sont celles déjà lues (q). Une couche ouverte se relit (E2).
+-  if (innenMotorAn()) {
+-    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = await innenStammdatenLesen();
++  const I = innenP ? await innenP : null;
++  if (I && I.innenMotorAn()) {
++    if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = await I.innenStammdatenLesen();
+     const st = q.innenStamm || {};
+-    app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
+-    app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
++    app._innenQ = I.innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
++    app.innen = I.innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
+     if (app._innenSchicht) app.innen.neu();
+   }
+   return app;

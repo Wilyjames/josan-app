@@ -1,0 +1,402 @@
+[
+ {
+  "ecran": "Planspiel innen AUS (ohne innen.js-Import)",
+  "froid": {
+   "fcp_ms": 7172,
+   "angezeigt_ms": 6853,
+   "interaktiv_ms": 6853,
+   "lange_aufgaben": 2,
+   "lange_ms": 259,
+   "js_ko": 266.8,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-C-y8Y5Wd.js",
+     76.1
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-DQ6hdvwN.js",
+     49.8
+    ],
+    [
+     "/verlauf-CcVEuMYt.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 983.1
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3559,
+   "interaktiv_ms": 3559,
+   "lange_aufgaben": 1,
+   "lange_ms": 106,
+   "js_ko": 266.8,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-C-y8Y5Wd.js",
+     76.1
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-DQ6hdvwN.js",
+     49.8
+    ],
+    [
+     "/verlauf-CcVEuMYt.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 266.8
+  },
+  "js_ko_assemble": 3283.1,
+  "js_morceaux": 292,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Stadt",
+    "ms": 13750,
+    "js_ko": 857.7,
+    "js_dateien": 69,
+    "js_groesste": [
+     [
+      "/fiche-B3sfHcJQ.js",
+      144.4
+     ],
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/_innen-BvBukyRH.js",
+      82.8
+     ],
+     [
+      "/spaet-C-y8Y5Wd.js",
+      76.1
+     ],
+     [
+      "/logic-B0jZ4cOE.js",
+      55.6
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "cf6caac3:694",
+  "dom_ende": "2bfc028d:220566"
+ },
+ {
+  "ecran": "Planspiel innen AN (ohne innen.js-Import)",
+  "froid": {
+   "fcp_ms": 7208,
+   "angezeigt_ms": 6904,
+   "interaktiv_ms": 6904,
+   "lange_aufgaben": 2,
+   "lange_ms": 302,
+   "js_ko": 266.8,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-C-y8Y5Wd.js",
+     76.1
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-DQ6hdvwN.js",
+     49.8
+    ],
+    [
+     "/verlauf-CcVEuMYt.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 983.1
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3579,
+   "interaktiv_ms": 3579,
+   "lange_aufgaben": 1,
+   "lange_ms": 95,
+   "js_ko": 266.8,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-C-y8Y5Wd.js",
+     76.1
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-DQ6hdvwN.js",
+     49.8
+    ],
+    [
+     "/verlauf-CcVEuMYt.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 266.8
+  },
+  "js_ko_assemble": 3283.1,
+  "js_morceaux": 292,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Stadt",
+    "ms": 14041,
+    "js_ko": 857.7,
+    "js_dateien": 69,
+    "js_groesste": [
+     [
+      "/fiche-B3sfHcJQ.js",
+      144.4
+     ],
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/_innen-BvBukyRH.js",
+      82.8
+     ],
+     [
+      "/spaet-C-y8Y5Wd.js",
+      76.1
+     ],
+     [
+      "/logic-B0jZ4cOE.js",
+      55.6
+     ]
+    ]
+   },
+   {
+    "name": "Baustelle öffnen (innen)",
+    "ms": 2908,
+    "js_ko": 19.1,
+    "js_dateien": 5,
+    "js_groesste": [
+     [
+      "/InnenAnsicht-Cp1KDPxT.js",
+      10.6
+     ],
+     [
+      "/baustelle-CB8D1tfe.js",
+      3.8
+     ],
+     [
+      "/_spezial-BmTDeEsy.js",
+      2.5
+     ],
+     [
+      "/baustelle-CYB5zSB8.js",
+      1.5
+     ],
+     [
+      "/innenAnsichten-plJDSZKB.js",
+      0.6
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "cf6caac3:694",
+  "dom_ende": "aab8d34b:251025"
+ },
+ {
+  "ecran": "Planspiel innen AN, Reiter nach 25 s",
+  "froid": {
+   "fcp_ms": 7220,
+   "angezeigt_ms": 6911,
+   "interaktiv_ms": 6911,
+   "lange_aufgaben": 2,
+   "lange_ms": 307,
+   "js_ko": 266.8,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-C-y8Y5Wd.js",
+     76.1
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-DQ6hdvwN.js",
+     49.8
+    ],
+    [
+     "/verlauf-CcVEuMYt.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 983.1
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3584,
+   "interaktiv_ms": 3584,
+   "lange_aufgaben": 1,
+   "lange_ms": 124,
+   "js_ko": 266.8,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-C-y8Y5Wd.js",
+     76.1
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-DQ6hdvwN.js",
+     49.8
+    ],
+    [
+     "/verlauf-CcVEuMYt.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 266.8
+  },
+  "js_ko_assemble": 3283.1,
+  "js_morceaux": 292,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Stadt, nach 25 s auf Mein Zwilling",
+    "ms": 5964,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "cf6caac3:694",
+  "dom_ende": "2bfc028d:220566"
+ }
+]

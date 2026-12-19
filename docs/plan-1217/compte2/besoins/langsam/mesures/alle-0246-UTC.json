@@ -1,0 +1,536 @@
+[
+ {
+  "ecran": "Ausführung (Dienste paresseux)",
+  "froid": {
+   "fcp_ms": 6600,
+   "angezeigt_ms": 6590,
+   "interaktiv_ms": 6590,
+   "lange_aufgaben": 2,
+   "lange_ms": 248,
+   "js_ko": 310.6,
+   "js_dateien": 19,
+   "js_groesste": [
+    [
+     "/ausfuehren-Cg__qRSS.js",
+     160.4
+    ],
+    [
+     "/app.js",
+     63.2
+    ],
+    [
+     "/backendFlag-DShWujIO.js",
+     48.5
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-aMs3FEyg.js",
+     6.5
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ]
+   ],
+   "ko_gesamt": 1026.8
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 2417,
+   "interaktiv_ms": 2417,
+   "lange_aufgaben": 1,
+   "lange_ms": 83,
+   "js_ko": 310.6,
+   "js_dateien": 19,
+   "js_groesste": [
+    [
+     "/ausfuehren-Cg__qRSS.js",
+     160.4
+    ],
+    [
+     "/app.js",
+     63.2
+    ],
+    [
+     "/backendFlag-DShWujIO.js",
+     48.5
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-aMs3FEyg.js",
+     6.5
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ]
+   ],
+   "ko_gesamt": 310.6
+  },
+  "js_ko_assemble": 1988.2,
+  "js_morceaux": 218,
+  "vorgeladen": 16,
+  "gesten": [
+   {
+    "name": "Ja, ausführen (nach 20 s)",
+    "ms": 104,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": [
+    "zwilling_entscheidungen_lesen {\"p_id\":null} ×2",
+    "zwilling_entscheidung_messungen_lesen {\"p_ids\":[\"ent-0000000000000001\",\"ent-0000000000000002\"]} ×2"
+   ]
+  },
+  "fehler": [],
+  "dom_angezeigt": "abb182cc:2049",
+  "dom_ende": "bbe83cf5:2245"
+ },
+ {
+  "ecran": "Krise",
+  "froid": {
+   "fcp_ms": 7356,
+   "angezeigt_ms": 7349,
+   "interaktiv_ms": 7349,
+   "lange_aufgaben": 4,
+   "lange_ms": 652,
+   "js_ko": 223.4,
+   "js_dateien": 16,
+   "js_groesste": [
+    [
+     "/app.js",
+     138.5
+    ],
+    [
+     "/backendFlag-C4YB2p-l.js",
+     49.9
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-Buu8OMsw.js",
+     5.2
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ],
+    [
+     "/format-CJS1Xw76.js",
+     3.2
+    ]
+   ],
+   "ko_gesamt": 939.6
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3118,
+   "interaktiv_ms": 3118,
+   "lange_aufgaben": 3,
+   "lange_ms": 486,
+   "js_ko": 223.4,
+   "js_dateien": 16,
+   "js_groesste": [
+    [
+     "/app.js",
+     138.5
+    ],
+    [
+     "/backendFlag-C4YB2p-l.js",
+     49.9
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-Buu8OMsw.js",
+     5.2
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ],
+    [
+     "/format-CJS1Xw76.js",
+     3.2
+    ]
+   ],
+   "ko_gesamt": 223.4
+  },
+  "js_ko_assemble": 2094.9,
+  "js_morceaux": 224,
+  "vorgeladen": 15,
+  "gesten": [
+   {
+    "name": "Storno « fällig »",
+    "ms": 138,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   },
+   {
+    "name": "Befehl Kosten",
+    "ms": 63,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   },
+   {
+    "name": "Chronik « Weiter »",
+    "ms": 43,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   },
+   {
+    "name": "Belastungsprobe",
+    "ms": 82,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "6649202c:31612",
+  "dom_ende": "47f31e95:32109"
+ },
+ {
+  "ecran": "Planspiel innen AN (ohne innen.js-Import)",
+  "froid": {
+   "fcp_ms": 7204,
+   "angezeigt_ms": 6898,
+   "interaktiv_ms": 6898,
+   "lange_aufgaben": 2,
+   "lange_ms": 285,
+   "js_ko": 266.9,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-Bc-KPA2A.js",
+     76.2
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-B4VEJbKb.js",
+     49.8
+    ],
+    [
+     "/verlauf-BOHfJeL-.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 983.2
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3564,
+   "interaktiv_ms": 3564,
+   "lange_aufgaben": 1,
+   "lange_ms": 99,
+   "js_ko": 266.9,
+   "js_dateien": 29,
+   "js_groesste": [
+    [
+     "/spaet-Bc-KPA2A.js",
+     76.2
+    ],
+    [
+     "/app.js",
+     72.8
+    ],
+    [
+     "/storage-B4VEJbKb.js",
+     49.8
+    ],
+    [
+     "/verlauf-BOHfJeL-.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ]
+   ],
+   "ko_gesamt": 266.9
+  },
+  "js_ko_assemble": 3283.1,
+  "js_morceaux": 293,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Stadt",
+    "ms": 13606,
+    "js_ko": 857.7,
+    "js_dateien": 69,
+    "js_groesste": [
+     [
+      "/fiche-B3sfHcJQ.js",
+      144.4
+     ],
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/_innen-BvBukyRH.js",
+      82.8
+     ],
+     [
+      "/spaet-Bc-KPA2A.js",
+      76.2
+     ],
+     [
+      "/logic-BZshpcnH.js",
+      55.6
+     ]
+    ]
+   },
+   {
+    "name": "Baustelle öffnen (innen)",
+    "ms": 1670,
+    "js_ko": 19.1,
+    "js_dateien": 5,
+    "js_groesste": [
+     [
+      "/InnenAnsicht-Cp1KDPxT.js",
+      10.6
+     ],
+     [
+      "/baustelle-CB8D1tfe.js",
+      3.8
+     ],
+     [
+      "/_spezial-BmTDeEsy.js",
+      2.5
+     ],
+     [
+      "/baustelle-CYB5zSB8.js",
+      1.5
+     ],
+     [
+      "/innenAnsichten-IMy5sKuC.js",
+      0.6
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "cf6caac3:694",
+  "dom_ende": "aab8d34b:251025"
+ },
+ {
+  "ecran": "Steuerpult (Weg der App)",
+  "froid": {
+   "fcp_ms": 7152,
+   "angezeigt_ms": 6850,
+   "interaktiv_ms": 6850,
+   "lange_aufgaben": 2,
+   "lange_ms": 277,
+   "js_ko": 190,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72.1
+    ],
+    [
+     "/storage-B4VEJbKb.js",
+     49.8
+    ],
+    [
+     "/verlauf-BOHfJeL-.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 906.3
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3555,
+   "interaktiv_ms": 3555,
+   "lange_aufgaben": 1,
+   "lange_ms": 95,
+   "js_ko": 190,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72.1
+    ],
+    [
+     "/storage-B4VEJbKb.js",
+     49.8
+    ],
+    [
+     "/verlauf-BOHfJeL-.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 190
+  },
+  "js_ko_assemble": 3282.9,
+  "js_morceaux": 294,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Pult",
+    "ms": 10816,
+    "js_ko": 794.8,
+    "js_dateien": 71,
+    "js_groesste": [
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/_innen-BvBukyRH.js",
+      82.8
+     ],
+     [
+      "/spaet-Bc-KPA2A.js",
+      76.2
+     ],
+     [
+      "/logic-BZshpcnH.js",
+      55.6
+     ],
+     [
+      "/pupitre.gen-DIjKuxiC.js",
+      46.7
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "5dc0eba2:622",
+  "dom_ende": "f938d8a8:46042"
+ }
+]

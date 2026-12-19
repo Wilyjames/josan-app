@@ -1,0 +1,225 @@
+[
+ {
+  "ecran": "Ausführung (Dienste paresseux)",
+  "froid": {
+   "fcp_ms": 6628,
+   "angezeigt_ms": 6620,
+   "interaktiv_ms": 6620,
+   "lange_aufgaben": 2,
+   "lange_ms": 262,
+   "js_ko": 309.5,
+   "js_dateien": 18,
+   "js_groesste": [
+    [
+     "/ausfuehren-Cg__qRSS.js",
+     160.4
+    ],
+    [
+     "/app.js",
+     63.2
+    ],
+    [
+     "/backendFlag-DShWujIO.js",
+     48.5
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-aMs3FEyg.js",
+     6.5
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ]
+   ],
+   "ko_gesamt": 1025.7
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 2415,
+   "interaktiv_ms": 2415,
+   "lange_aufgaben": 1,
+   "lange_ms": 86,
+   "js_ko": 310.6,
+   "js_dateien": 19,
+   "js_groesste": [
+    [
+     "/ausfuehren-Cg__qRSS.js",
+     160.4
+    ],
+    [
+     "/app.js",
+     63.2
+    ],
+    [
+     "/backendFlag-DShWujIO.js",
+     48.5
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-aMs3FEyg.js",
+     6.5
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ]
+   ],
+   "ko_gesamt": 310.6
+  },
+  "js_ko_assemble": 1988.2,
+  "js_morceaux": 218,
+  "vorgeladen": 16,
+  "gesten": [
+   {
+    "name": "Ja, ausführen (nach 20 s)",
+    "ms": 109,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": [
+    "zwilling_entscheidungen_lesen {\"p_id\":null} ×2",
+    "zwilling_entscheidung_messungen_lesen {\"p_ids\":[\"ent-0000000000000001\",\"ent-0000000000000002\"]} ×2"
+   ]
+  },
+  "fehler": [],
+  "dom_angezeigt": "abb182cc:2049",
+  "dom_ende": "bbe83cf5:2245"
+ },
+ {
+  "ecran": "Ausführung mit ausgeführtem Dossier",
+  "froid": {
+   "fcp_ms": 6540,
+   "angezeigt_ms": 22532,
+   "interaktiv_ms": 22532,
+   "lange_aufgaben": 3,
+   "lange_ms": 377,
+   "js_ko": 1247.2,
+   "js_dateien": 156,
+   "js_groesste": [
+    [
+     "/ausfuehren-Cg__qRSS.js",
+     160.4
+    ],
+    [
+     "/supabase-BUJIn5A0.js",
+     69.8
+    ],
+    [
+     "/app.js",
+     63.2
+    ],
+    [
+     "/repository-Bi99KM3X.js",
+     56.1
+    ],
+    [
+     "/logic-DjBKKJ6m.js",
+     55.8
+    ],
+    [
+     "/backendFlag-DShWujIO.js",
+     48.5
+    ],
+    [
+     "/repository-DFMsajo4.js",
+     40.4
+    ],
+    [
+     "/repository-yyv2VnKE.js",
+     39.5
+    ]
+   ],
+   "ko_gesamt": 1963.4
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 18379,
+   "interaktiv_ms": 18379,
+   "lange_aufgaben": 2,
+   "lange_ms": 213,
+   "js_ko": 1247.2,
+   "js_dateien": 156,
+   "js_groesste": [
+    [
+     "/ausfuehren-Cg__qRSS.js",
+     160.4
+    ],
+    [
+     "/supabase-BUJIn5A0.js",
+     69.8
+    ],
+    [
+     "/app.js",
+     63.2
+    ],
+    [
+     "/repository-Bi99KM3X.js",
+     56.1
+    ],
+    [
+     "/logic-DjBKKJ6m.js",
+     55.8
+    ],
+    [
+     "/backendFlag-DShWujIO.js",
+     48.5
+    ],
+    [
+     "/repository-DFMsajo4.js",
+     40.4
+    ],
+    [
+     "/repository-yyv2VnKE.js",
+     39.5
+    ]
+   ],
+   "ko_gesamt": 1247.2
+  },
+  "js_ko_assemble": 1988.2,
+  "js_morceaux": 218,
+  "vorgeladen": 16,
+  "gesten": [
+   {
+    "name": "Rückgängig … (Frage)",
+    "ms": 103,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "1befc40f:3053",
+  "dom_ende": "e968bd9a:3189"
+ }
+]

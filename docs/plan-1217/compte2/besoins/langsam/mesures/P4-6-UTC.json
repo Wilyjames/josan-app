@@ -1,0 +1,133 @@
+[
+ {
+  "ecran": "Steuerpult (Weg der App)",
+  "froid": {
+   "fcp_ms": 7148,
+   "angezeigt_ms": 6842,
+   "interaktiv_ms": 6842,
+   "lange_aufgaben": 2,
+   "lange_ms": 261,
+   "js_ko": 189.8,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72
+    ],
+    [
+     "/storage-B4VEJbKb.js",
+     49.8
+    ],
+    [
+     "/verlauf-BOHfJeL-.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 906.2
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3555,
+   "interaktiv_ms": 3555,
+   "lange_aufgaben": 1,
+   "lange_ms": 97,
+   "js_ko": 189.8,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72
+    ],
+    [
+     "/storage-B4VEJbKb.js",
+     49.8
+    ],
+    [
+     "/verlauf-BOHfJeL-.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 189.8
+  },
+  "js_ko_assemble": 3282.6,
+  "js_morceaux": 294,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Pult",
+    "ms": 10815,
+    "js_ko": 794.8,
+    "js_dateien": 71,
+    "js_groesste": [
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/_innen-BvBukyRH.js",
+      82.8
+     ],
+     [
+      "/spaet-DG9Rv4NG.js",
+      76.1
+     ],
+     [
+      "/logic-BZshpcnH.js",
+      55.6
+     ],
+     [
+      "/pupitre.gen-DIjKuxiC.js",
+      46.7
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "5dc0eba2:622",
+  "dom_ende": "f938d8a8:46042"
+ }
+]

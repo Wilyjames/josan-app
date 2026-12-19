@@ -1,0 +1,292 @@
+[
+ {
+  "ecran": "Planspiel innen AUS (ohne innen.js-Import)",
+  "froid": {
+   "fcp_ms": 7224,
+   "angezeigt_ms": 6917,
+   "interaktiv_ms": 6917,
+   "lange_aufgaben": 2,
+   "lange_ms": 298,
+   "js_ko": 190.5,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72.6
+    ],
+    [
+     "/storage-YoW8p71b.js",
+     49.8
+    ],
+    [
+     "/verlauf-DFLO8tZE.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 906.9
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3571,
+   "interaktiv_ms": 3571,
+   "lange_aufgaben": 1,
+   "lange_ms": 96,
+   "js_ko": 190.5,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72.6
+    ],
+    [
+     "/storage-YoW8p71b.js",
+     49.8
+    ],
+    [
+     "/verlauf-DFLO8tZE.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 190.5
+  },
+  "js_ko_assemble": 3286.6,
+  "js_morceaux": 300,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Stadt",
+    "ms": 21013,
+    "js_ko": 1365.3,
+    "js_dateien": 73,
+    "js_groesste": [
+     [
+      "/planspiel.gen-Dgh5lBMi.js",
+      589.1
+     ],
+     [
+      "/fiche-B3sfHcJQ.js",
+      144.4
+     ],
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/spaet-CifHgXhm.js",
+      68.5
+     ],
+     [
+      "/logic-BEcLNLq7.js",
+      55.6
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "cf6caac3:694",
+  "dom_ende": "2bfc028d:220566"
+ },
+ {
+  "ecran": "Planspiel innen AN (ohne innen.js-Import)",
+  "froid": {
+   "fcp_ms": 7180,
+   "angezeigt_ms": 6856,
+   "interaktiv_ms": 6856,
+   "lange_aufgaben": 2,
+   "lange_ms": 284,
+   "js_ko": 190.5,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72.6
+    ],
+    [
+     "/storage-YoW8p71b.js",
+     49.8
+    ],
+    [
+     "/verlauf-DFLO8tZE.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 906.9
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3564,
+   "interaktiv_ms": 3564,
+   "lange_aufgaben": 1,
+   "lange_ms": 98,
+   "js_ko": 190.5,
+   "js_dateien": 28,
+   "js_groesste": [
+    [
+     "/app.js",
+     72.6
+    ],
+    [
+     "/storage-YoW8p71b.js",
+     49.8
+    ],
+    [
+     "/verlauf-DFLO8tZE.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 190.5
+  },
+  "js_ko_assemble": 3286.6,
+  "js_morceaux": 300,
+  "vorgeladen": 27,
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Stadt",
+    "ms": 21544,
+    "js_ko": 1452.8,
+    "js_dateien": 78,
+    "js_groesste": [
+     [
+      "/planspiel.gen-Dgh5lBMi.js",
+      589.1
+     ],
+     [
+      "/fiche-B3sfHcJQ.js",
+      144.4
+     ],
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/_innen-DFNJbsQF.js",
+      78.4
+     ],
+     [
+      "/spaet-CifHgXhm.js",
+      68.5
+     ]
+    ]
+   },
+   {
+    "name": "Baustelle öffnen (innen)",
+    "ms": 2837,
+    "js_ko": 19.1,
+    "js_dateien": 5,
+    "js_groesste": [
+     [
+      "/InnenAnsicht-Cp1KDPxT.js",
+      10.6
+     ],
+     [
+      "/baustelle-hAguDKp3.js",
+      3.9
+     ],
+     [
+      "/_spezial-BmTDeEsy.js",
+      2.5
+     ],
+     [
+      "/baustelle-CYB5zSB8.js",
+      1.5
+     ],
+     [
+      "/innenAnsichten-plJDSZKB.js",
+      0.6
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "cf6caac3:694",
+  "dom_ende": "aab8d34b:251025"
+ }
+]

@@ -1,0 +1,18 @@
+diff --git a/src/modules/planspiel1215/host/__tests__/puls-1218.test.js b/src/modules/planspiel1215/host/__tests__/puls-1218.test.js
+index 82f633558e..42b1807864 100644
+--- a/src/modules/planspiel1215/host/__tests__/puls-1218.test.js
++++ b/src/modules/planspiel1215/host/__tests__/puls-1218.test.js
+@@ -98,7 +98,12 @@ describe("④ le texte et le montage", () => {
+     const p = "src/modules/planspiel1215/host/PlanspielTor.jsx";
+     const jetzt = lies(p).split("\n"), vorher = basis(p).split("\n");
+     expect(jetzt.length).toBe(vorher.length);
+-    const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
++    // C2-PATCHS-LANGSAM P1 (19.12, à valider par le compte 1) : UNE ligne existante de plus, complétée à l'identique (le préchargement
++    // au repos, host/vorladen.js) ; elle seule est retirée du compte — toute autre ligne changée reste rouge. L'import de vorladen.js
++    // complète la ligne de l'import du pouls (vérifiée ci-dessous : la ligne d'hier en tête, l'import du pouls dedans).
++    const P1 = ['  useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]);',
++      ' useEffect(() => (buero && !starten ? stadtVorladen() : undefined), [buero, starten]);   // C2-PATCHS-LANGSAM P1 : ville, données et fiche préchargées au repos'];
++    const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v && !(v === P1[0] && z === P1[0] + P1[1]));
+     expect(anders).toHaveLength(2);
+     for (const [z, v] of anders) expect(z.startsWith(v), z).toBe(true);
+     expect(anders[0][0]).toContain('import { pulsStarten } from "./puls.js";');

@@ -1,0 +1,36 @@
+diff --git a/src/modules/planspiel1215/host/appDaten.jsx b/src/modules/planspiel1215/host/appDaten.jsx
+index 99738af0ce..c35273bdbb 100644
+--- a/src/modules/planspiel1215/host/appDaten.jsx
++++ b/src/modules/planspiel1215/host/appDaten.jsx
+@@ -125,6 +125,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
+     const st = q.innenStamm || {};
+     app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
+     app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
++    import("./innenAnsichten.js").catch(() => { /* C2-PATCHS-LANGSAM P5 : la table des vues (≈ 1 Ko) prête avant le premier clic */ });
+     if (app._innenSchicht) app.innen.neu();
+   }
+   return app;
+diff --git a/src/modules/planspiel1215/host/innenMotor.jsx b/src/modules/planspiel1215/host/innenMotor.jsx
+index c463c664f9..fdac7675b8 100644
+--- a/src/modules/planspiel1215/host/innenMotor.jsx
++++ b/src/modules/planspiel1215/host/innenMotor.jsx
+@@ -10,7 +10,7 @@
+ // ============================================================
+ import React from "react";
+ import { createRoot } from "react-dom/client";
+-import { INNEN_SCHALTER, innenWas, innenLesen } from "./innen.js";
++import { INNEN_SCHALTER, innenWas, innenLesen, innenEintrag, innenDomaeneAn } from "./innen.js";
+ import { InnenSchicht } from "./innenSchicht.jsx";
+ 
+ // la table « sorte de lien → domaine » de la vue (PLANSPIEL-2, lesen/innen/ansicht/InnenAnsicht.jsx#zielDomaene), chargée avec elle
+@@ -50,6 +50,10 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
+     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
+     let r = refAus(ref, zd);
+     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
++    // C2-PATCHS-LANGSAM P5 (19.12) : la vue du domaine part EN MÊME TEMPS que son lecteur (avant : lecteur, puis vue — un aller-retour de
++    // plus) ; seulement un domaine dont la clé est AN (AUS : rien de chargé, comme avant). La couche la reprend du cache des modules.
++    let d = null; try { d = r && typeof r === "object" ? r.domaene : typeof r === "string" ? (innenEintrag(r) || {}).domaene : null; } catch { d = null; }
++    if (d && typeof ansichtLaden === "function" && innenDomaeneAn(d, an || undefined)) { try { Promise.resolve(ansichtLaden(d)).catch(() => {}); } catch { /* chargée par la couche */ } }
+     return innenLesen(r, { profil, heute, quellen: app._innenQ || {}, kw: app._innenKw || null, an });
+   };
+   const malen = () => {

@@ -1,0 +1,56 @@
+diff --git a/src/modules/planspiel1215/host/PlanspielTor.jsx b/src/modules/planspiel1215/host/PlanspielTor.jsx
+index 568d0d373a..e7293fa777 100644
+--- a/src/modules/planspiel1215/host/PlanspielTor.jsx
++++ b/src/modules/planspiel1215/host/PlanspielTor.jsx
+@@ -9,7 +9,7 @@
+ import { useEffect, useRef, useState } from "react";
+ import { tt } from "../../../i18n.js";
+ import { verlaufAkteur } from "../../../lib/verlauf.js";
+-import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */
++import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */ import { stadtVorladen } from "./vorladen.js";   /* C2-PATCHS-LANGSAM P1 : la ville au repos (clé AN, bureau ; AUS : rien) */
+ // La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
+ // (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
+ // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
+@@ -166,7 +166,7 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn })
+   const [zurueck] = useState(() => () => setReiter("zwilling"));
+   const profil = akteur && akteur.drole;
+   const buero = PLANSPIEL_PROFILE.includes(profil);
+-  useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]);
++  useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]); useEffect(() => (buero && !starten ? stadtVorladen() : undefined), [buero, starten]);   // C2-PATCHS-LANGSAM P1 : ville, données et fiche préchargées au repos
+   if (!buero) return <Inner {...props} />;
+   return (
+     <div className="ps1215-tor" data-anker="planspiel-1215.tor" data-ps-tor={reiter}>
+diff --git a/src/modules/planspiel1215/host/vorladen.js b/src/modules/planspiel1215/host/vorladen.js
+new file mode 100644
+index 0000000000..6e83dee577
+--- /dev/null
++++ b/src/modules/planspiel1215/host/vorladen.js
+@@ -0,0 +1,28 @@
++// ============================================================
++//  C2-PATCHS-LANGSAM P1 (compte 2, 19.12.2026) — la ville préchargée AU REPOS (voisin de PlanspielTor.jsx, voie C22).
++//  Mesuré (docs/plan-1217/compte2/besoins/langsam/, Fast 3G + CPU ×4, 390) : « Reiter → Stadt » coûtait 20 s, dont la ville
++//  (planspiel.gen.js, ≈ 589 Ko gz), ses données (spaet.js et ses lecteurs) et la fiche (lesen/fiche.js, ≈ 144 Ko gz) chargées
++//  au clic, l'une après l'autre. Ici, les mêmes import() (mêmes modules : le cache des modules les rend à PlanspielTor.jsx et
++//  à appDaten.jsx) partent dès que les onglets du Planspiel sont affichés, au repos (requestIdleCallback ; sinon après 2 s).
++//  Appelé par PlanspielTor.jsx SEULEMENT clé concept:planspiel_1215 AN et profil du bureau (le seul cas où les onglets
++//  existent) ; clé AUS : jamais appelé, rien de chargé. Une erreur de chargement ne dit rien : le clic recharge, comme avant.
++// ============================================================
++let FAIT = false;
++const laden = () => {
++  if (FAIT) return;
++  FAIT = true;
++  for (const f of [() => import("./planspiel.gen.js"), () => import("./spaet.js"), () => import("../lesen/fiche.js")]) {
++    try { f().catch(() => { FAIT = false; }); } catch { FAIT = false; }
++  }
++};
++
++/** Pose le préchargement au repos ; → la fonction qui l'annule (démontage avant qu'il parte). */
++export function stadtVorladen(w = typeof window !== "undefined" ? window : null) {
++  if (!w || FAIT) return () => {};
++  if (typeof w.requestIdleCallback === "function") {
++    const id = w.requestIdleCallback(laden, { timeout: 5000 });
++    return () => { try { w.cancelIdleCallback(id); } catch { /* déjà parti */ } };
++  }
++  const t = setTimeout(laden, 2000);
++  return () => clearTimeout(t);
++}

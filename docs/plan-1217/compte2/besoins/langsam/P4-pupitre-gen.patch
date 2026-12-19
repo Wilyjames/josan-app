@@ -1,0 +1,51 @@
+diff --git a/src/modules/planspiel1215/host/pupitre/pupitreDaten.js b/src/modules/planspiel1215/host/pupitre/pupitreDaten.js
+index 1596111e53..d9b518c710 100644
+--- a/src/modules/planspiel1215/host/pupitre/pupitreDaten.js
++++ b/src/modules/planspiel1215/host/pupitre/pupitreDaten.js
+@@ -9,13 +9,17 @@
+ //   · steuerungRepository.verlauf(28) : la lecture de la Netz-Steuerung (tagesbericht/netzVorschlaege.js).
+ // ============================================================
+ import { tor } from "../../../zwillingRegler/leitstand/laden.js";
+-import { AUFTRAG_PORTEN } from "../../../../lib/vernetzung/ausfuehren.js";
+ import { steuerungRepository } from "../../../tagesbericht/netzVorschlaege.js";
+ import { readFromKarte } from "../../../../lib/schalterKarte.js";
+ import { DROLE_LABEL } from "../../../../lib/roles.js";
+ import { PLANSPIEL_LEITUNG } from "../schalter.js";
+ import { pupitreLesen, schluesselAus } from "../../lesen/pupitre.js";
+-import GEN from "../../lesen/pupitre.gen.json";
++// C2-PATCHS-LANGSAM P4 (19.12) : le releve généré (pupitre.gen.json, ≈ 270 Ko brut) et l'exécuteur de la Vernetzung (ausfuehren.js,
++// pour la lecture des ordres) ne sont plus dans le morceau du Steuerpult : chargés par import() pendant la lecture, EN MÊME TEMPS que
++// les lectures du serveur (Promise.all) ; l'exécuteur seulement clé des exécuteurs AN (comme sa lecture). Un échec : « nicht gelesen ».
++let GEN_P = null;
++export const genLaden = () => (GEN_P = GEN_P || import("../../lesen/pupitre.gen.json").then((m) => m.default || m).catch((e) => { GEN_P = null; throw e; }));
++const auftraegeLesen = () => import("../../../../lib/vernetzung/ausfuehren.js").then((m) => m.AUFTRAG_PORTEN.lesen({}));
+ 
+ /** Les RPC que le Steuerpult appelle par `tor` (toutes existent dans supabase/migrations et servent déjà un écran). */
+ export const PULT_RPC = Object.freeze({
+@@ -30,21 +34,22 @@ export const PULT_LESER = Object.freeze({
+   karte: () => readFromKarte(),
+   stufen: () => tor(PULT_RPC.stufenLesen, {}),
+   autopilot: () => tor(PULT_RPC.autopilotLesen, {}),
+-  auftraege: () => AUFTRAG_PORTEN.lesen({}),
++  auftraege: () => auftraegeLesen(),
+   netzVerlauf: () => steuerungRepository.verlauf(28),
+ });
+ 
+ /** Tout lire, puis le lecteur pur. → le Steuerpult (voir lesen/pupitre.js). */
+-export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN } = {}) {
++export async function pultLesen({ profil = null, leser = PULT_LESER, gen = undefined } = {}) {
+   let karte = null; try { karte = leser.karte(); } catch { karte = null; }
+   const s = schluesselAus(karte);
+   const leitung = PLANSPIEL_LEITUNG.includes(profil);
+-  const [ablaufStufen, autopilot, auftraege, netzVerlauf] = await Promise.all([
++  const [ablaufStufen, autopilot, auftraege, netzVerlauf, releve] = await Promise.all([
+     s && s.kette ? sicher(leser.stufen) : null,
+     leitung ? sicher(leser.autopilot) : null,
+     s && s.ausfuehrer ? sicher(leser.auftraege).then((r) => (Array.isArray(r) ? r : null)) : null,
+     sicher(leser.netzVerlauf),
++    gen === undefined ? genLaden().catch(() => null) : gen,
+   ]);
+   // P3 (moteur) : la lecture brute de la Netz-Steuerung jointe (le brouillon du Netz-Motor part d'elle) ; P1 ne la lit pas
+-  return { ...pupitreLesen({ gen, karte, ablaufStufen, autopilot, auftraege, netzVerlauf, namen: DROLE_LABEL }), netzVerlauf };
++  return { ...pupitreLesen({ gen: releve, karte, ablaufStufen, autopilot, auftraege, netzVerlauf, namen: DROLE_LABEL }), netzVerlauf };
+ }

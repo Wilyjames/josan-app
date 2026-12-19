@@ -1,0 +1,225 @@
+[
+ {
+  "ecran": "Ausführung (Dienste paresseux)",
+  "froid": {
+   "fcp_ms": 19784,
+   "angezeigt_ms": 19779,
+   "interaktiv_ms": 19779,
+   "lange_aufgaben": 2,
+   "lange_ms": 365,
+   "js_ko": 1244.4,
+   "js_dateien": 153,
+   "js_groesste": [
+    [
+     "/app.js",
+     239
+    ],
+    [
+     "/supabase-CQNwdQBm.js",
+     69.8
+    ],
+    [
+     "/repository-B9VVCay4.js",
+     56.1
+    ],
+    [
+     "/logic-CtZoH-JK.js",
+     55.8
+    ],
+    [
+     "/backendFlag-BRRqEHGu.js",
+     48.5
+    ],
+    [
+     "/repository-NuubtnHm.js",
+     40.4
+    ],
+    [
+     "/repository-C_QZrpMb.js",
+     39.5
+    ],
+    [
+     "/repository-3kw0XXfk.js",
+     30.1
+    ]
+   ],
+   "ko_gesamt": 1962.3
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 17764,
+   "interaktiv_ms": 17764,
+   "lange_aufgaben": 1,
+   "lange_ms": 209,
+   "js_ko": 1244.4,
+   "js_dateien": 153,
+   "js_groesste": [
+    [
+     "/app.js",
+     239
+    ],
+    [
+     "/supabase-CQNwdQBm.js",
+     69.8
+    ],
+    [
+     "/repository-B9VVCay4.js",
+     56.1
+    ],
+    [
+     "/logic-CtZoH-JK.js",
+     55.8
+    ],
+    [
+     "/backendFlag-BRRqEHGu.js",
+     48.5
+    ],
+    [
+     "/repository-NuubtnHm.js",
+     40.4
+    ],
+    [
+     "/repository-C_QZrpMb.js",
+     39.5
+    ],
+    [
+     "/repository-3kw0XXfk.js",
+     30.1
+    ]
+   ],
+   "ko_gesamt": 1244.4
+  },
+  "js_ko_assemble": 1986.2,
+  "js_morceaux": 215,
+  "vorgeladen": 149,
+  "gesten": [
+   {
+    "name": "Ja, ausführen (nach 20 s)",
+    "ms": 102,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": [
+    "zwilling_entscheidungen_lesen {\"p_id\":null} ×2",
+    "zwilling_entscheidung_messungen_lesen {\"p_ids\":[\"ent-0000000000000001\",\"ent-0000000000000002\"]} ×2"
+   ]
+  },
+  "fehler": [],
+  "dom_angezeigt": "abb182cc:2049",
+  "dom_ende": "bbe83cf5:2245"
+ },
+ {
+  "ecran": "Ausführung mit ausgeführtem Dossier",
+  "froid": {
+   "fcp_ms": 19780,
+   "angezeigt_ms": 19809,
+   "interaktiv_ms": 19809,
+   "lange_aufgaben": 2,
+   "lange_ms": 349,
+   "js_ko": 1244.4,
+   "js_dateien": 153,
+   "js_groesste": [
+    [
+     "/app.js",
+     239
+    ],
+    [
+     "/supabase-CQNwdQBm.js",
+     69.8
+    ],
+    [
+     "/repository-B9VVCay4.js",
+     56.1
+    ],
+    [
+     "/logic-CtZoH-JK.js",
+     55.8
+    ],
+    [
+     "/backendFlag-BRRqEHGu.js",
+     48.5
+    ],
+    [
+     "/repository-NuubtnHm.js",
+     40.4
+    ],
+    [
+     "/repository-C_QZrpMb.js",
+     39.5
+    ],
+    [
+     "/repository-3kw0XXfk.js",
+     30.1
+    ]
+   ],
+   "ko_gesamt": 1962.3
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 17702,
+   "interaktiv_ms": 17702,
+   "lange_aufgaben": 1,
+   "lange_ms": 195,
+   "js_ko": 1244.4,
+   "js_dateien": 153,
+   "js_groesste": [
+    [
+     "/app.js",
+     239
+    ],
+    [
+     "/supabase-CQNwdQBm.js",
+     69.8
+    ],
+    [
+     "/repository-B9VVCay4.js",
+     56.1
+    ],
+    [
+     "/logic-CtZoH-JK.js",
+     55.8
+    ],
+    [
+     "/backendFlag-BRRqEHGu.js",
+     48.5
+    ],
+    [
+     "/repository-NuubtnHm.js",
+     40.4
+    ],
+    [
+     "/repository-C_QZrpMb.js",
+     39.5
+    ],
+    [
+     "/repository-3kw0XXfk.js",
+     30.1
+    ]
+   ],
+   "ko_gesamt": 1244.4
+  },
+  "js_ko_assemble": 1986.2,
+  "js_morceaux": 215,
+  "vorgeladen": 149,
+  "gesten": [
+   {
+    "name": "Rückgängig … (Frage)",
+    "ms": 93,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "1befc40f:3053",
+  "dom_ende": "e968bd9a:3189"
+ }
+]

@@ -1,0 +1,133 @@
+[
+ {
+  "ecran": "Krise",
+  "froid": {
+   "fcp_ms": 7472,
+   "angezeigt_ms": 7466,
+   "interaktiv_ms": 7466,
+   "lange_aufgaben": 4,
+   "lange_ms": 783,
+   "js_ko": 223.3,
+   "js_dateien": 16,
+   "js_groesste": [
+    [
+     "/app.js",
+     138.5
+    ],
+    [
+     "/backendFlag-C4YB2p-l.js",
+     49.9
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-Buu8OMsw.js",
+     5.2
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ],
+    [
+     "/format-CJS1Xw76.js",
+     3.2
+    ]
+   ],
+   "ko_gesamt": 939.5
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3256,
+   "interaktiv_ms": 3256,
+   "lange_aufgaben": 3,
+   "lange_ms": 638,
+   "js_ko": 223.3,
+   "js_dateien": 16,
+   "js_groesste": [
+    [
+     "/app.js",
+     138.5
+    ],
+    [
+     "/backendFlag-C4YB2p-l.js",
+     49.9
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/roles-Buu8OMsw.js",
+     5.2
+    ],
+    [
+     "/dates-CF4-WJDl.js",
+     4.4
+    ],
+    [
+     "/kvEigen-BSf3W3EA.js",
+     3.6
+    ],
+    [
+     "/react-DhntIWOA.js",
+     3.3
+    ],
+    [
+     "/format-CJS1Xw76.js",
+     3.2
+    ]
+   ],
+   "ko_gesamt": 223.3
+  },
+  "js_ko_assemble": 2094.8,
+  "js_morceaux": 224,
+  "vorgeladen": 15,
+  "gesten": [
+   {
+    "name": "Storno « fällig »",
+    "ms": 187,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   },
+   {
+    "name": "Befehl Kosten",
+    "ms": 63,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   },
+   {
+    "name": "Chronik « Weiter »",
+    "ms": 28,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   },
+   {
+    "name": "Belastungsprobe",
+    "ms": 147,
+    "js_ko": 0,
+    "js_dateien": 0,
+    "js_groesste": []
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "6649202c:31612",
+  "dom_ende": "47f31e95:32109"
+ }
+]

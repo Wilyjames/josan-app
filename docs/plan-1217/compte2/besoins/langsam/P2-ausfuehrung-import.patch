@@ -1,0 +1,70 @@
+diff --git a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+index 15f04c0131..25ff024204 100644
+--- a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
++++ b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
+@@ -5,7 +5,7 @@
+ //  · Lit les dossiers stockés (R6, speicher.js dossierLesen) : objet, option choisie, quand (heure de Berlin), sources non lues,
+ //    et l'état de l'ORDRE de la Vernetzung lu par jointure : ausgeführt / nicht ausgeführt / wartet (stand.js).
+ //  · Gestes : ceux de l'exécuteur UNIQUE de la Vernetzung (src/lib/vernetzung/ausfuehren.js : jaSagen, neinSagen,
+-//    rueckgaengigMachen) — aucun second chemin d'écriture. « Rückgängig » dit d'abord ce qu'il restaure et ce qui demeure
++//    rueckgaengigMachen, chargé par import() au premier geste — C2-PATCHS-LANGSAM P2) — aucun second chemin d'écriture. « Rückgängig » dit d'abord ce qu'il restaure et ce qui demeure
+ //    (« nicht gelesen » si le geste ne le dit pas), puis demande une confirmation. L'ordre complet (entwurf, ergebnis) est relu
+ //    par le lecteur de la Vernetzung avant de défaire.
+ //  · Reprise : un ordre en échec ne se rejoue pas (un schluessel = un ordre) → « Neu entscheiden » (nouveau dossier).
+@@ -16,7 +16,6 @@ import { useEffect, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
+ import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
+-import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
+ import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
+ import { v2AusfuehrungAn, audit19An } from "./schalter.js";
+ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
+@@ -37,14 +36,20 @@ async function echtesRpc(name, args) {
+     return data == null ? { fehler: true, code: "" } : data;
+   } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+ }
+-/** Les services de l'écran ; les bancs passent les leurs (même forme). */
++// C2-PATCHS-LANGSAM P2 (19.12) : l'exécuteur de la Vernetzung (lib/vernetzung/ausfuehren.js et ses domaines Wirkung, ≈ 1 Mo
++// hors de l'app) n'est plus importé en statique : chargé par import() au premier geste, ou avant l'affichage quand un dossier
++// « ausgeführt » demande son geste (Rückgängig). Un seul import() ; une erreur de chargement → « Nicht ausgeführt » (tun).
++let AUSF = null;
++const ausfuehrerLaden = () => (AUSF = AUSF || import("../../../../lib/vernetzung/ausfuehren.js").catch((e) => { AUSF = null; throw e; }));
++/** Les services de l'écran ; les bancs passent les leurs (même forme ; `vorbereiten` facultatif). */
+ export const ECHTE_DIENSTE = Object.freeze({
+   rpc: echtesRpc,
+   gesteVon,
+-  ja: (a) => jaSagen(a, {}, AUFTRAG_PORTEN),
+-  nein: (a) => neinSagen(a, "", AUFTRAG_PORTEN),
+-  rueckgaengig: (a) => rueckgaengigMachen(a, {}, AUFTRAG_PORTEN),
+-  auftragLesen: async (id) => { const l = await AUFTRAG_PORTEN.lesen({ p_status: ["ausgefuehrt"] }); return Array.isArray(l) ? l.find((x) => x && x.id === id) || null : null; },
++  vorbereiten: () => ausfuehrerLaden(),
++  ja: async (a) => { const M = await ausfuehrerLaden(); return M.jaSagen(a, {}, M.AUFTRAG_PORTEN); },
++  nein: async (a) => { const M = await ausfuehrerLaden(); return M.neinSagen(a, "", M.AUFTRAG_PORTEN); },
++  rueckgaengig: async (a) => { const M = await ausfuehrerLaden(); return M.rueckgaengigMachen(a, {}, M.AUFTRAG_PORTEN); },
++  auftragLesen: async (id) => { const { AUFTRAG_PORTEN } = await ausfuehrerLaden(); const l = await AUFTRAG_PORTEN.lesen({ p_status: ["ausgefuehrt"] }); return Array.isArray(l) ? l.find((x) => x && x.id === id) || null : null; },
+ });
+ 
+ /** Le branchement de l'hôte : rien quand la clé est AUS. */
+@@ -71,11 +76,22 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
+       const f = await dossierLesen(fokus, { rpc: dienste.rpc, karte });
+       if (f.lief) l = [...f.dossiers, ...l];
+     }
++    // P2 : un dossier « ausgeführt » montre « Rückgängig » selon son geste (registre rempli par l'exécuteur) : l'exécuteur est
++    // chargé AVANT l'affichage, seulement dans ce cas — le rendu final est celui d'hier ; sinon, rien de chargé.
++    if (dienste.vorbereiten && l.some((d) => d && d.auftrag && d.auftrag.status === "ausgefuehrt")) { try { await dienste.vorbereiten(); } catch { /* registre vide : pas de Rückgängig */ } }
+     setListe(fokus ? [...l.filter((d) => d.id === fokus), ...l.filter((d) => d.id !== fokus)] : l);
+     if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte }); setJe(m.lief ? m.je : {}); }
+   };
+   const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
+   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
++  // P2 : la liste affichée, l'exécuteur se charge AU REPOS s'il reste un geste à faire — le premier « Ja » ne l'attend plus.
++  useEffect(() => {
++    if (!Array.isArray(liste) || !dienste.vorbereiten || !liste.some((d) => erlaubteAktionen(d, null).length)) return undefined;
++    const w = typeof window !== "undefined" ? window : null;
++    const f = () => { Promise.resolve().then(() => dienste.vorbereiten()).catch(() => { /* rechargé au geste */ }); };
++    if (w && typeof w.requestIdleCallback === "function") { const id = w.requestIdleCallback(f, { timeout: 3000 }); return () => w.cancelIdleCallback(id); }
++    const t = setTimeout(f, 1500); return () => clearTimeout(t);
++  }, [liste]);   // eslint-disable-line react-hooks/exhaustive-deps
+   const tun = async (f, gut) => {
+     setLaeuft(true);
+     try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }

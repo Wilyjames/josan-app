@@ -1,0 +1,37 @@
+diff --git a/src/modules/v2/ansicht/krise/uebung.js b/src/modules/v2/ansicht/krise/uebung.js
+index 0640ba9566..d3a1ce4c6c 100644
+--- a/src/modules/v2/ansicht/krise/uebung.js
++++ b/src/modules/v2/ansicht/krise/uebung.js
+@@ -22,11 +22,22 @@ export const SUCHE = Object.freeze({
+   P2: { engagements: ["A", "B", "C"], ohne: ["E-A"] },
+ });
+ 
+-export function plaeneRechnen(welt = kriseWelt()) {
++function plaeneAus(welt) {
+   const opt = uebungOptionen();
+   const plaene = Object.entries(SUCHE).map(([id, p]) => planBild(id, guenstigsterPlan(welt, { ...p, optionen: opt }), p.engagements));
+   return planeVergleichen(plaene, { referenz: "P0" });
+ }
++// C2-PATCHS-LANGSAM P7 (19.12) : sur la copie (kriseWelt(), données fixes), le comparatif des trois plans est le même à chaque appel ;
++// l'écran Krise le demandait 6 à 8 fois au montage (bild1640, chronikBild, belastung, kostenZelle ×3, chronikFinition,
++// belastungFinition : ≈ 290 ms sous CPU ×4). Calculé une fois par session, rendu en COPIE (structuredClone, ≈ 1 Ko) : aucun
++// appelant ne partage l'objet. Avec un `welt` passé (variantes, bancs) : recalculé comme avant.
++let VERGLEICH = null;
++const kopie = (x) => (typeof structuredClone === "function" ? structuredClone(x) : JSON.parse(JSON.stringify(x)));
++export function plaeneRechnen(welt = undefined) {
++  if (welt !== undefined) return plaeneAus(welt);
++  if (!VERGLEICH) VERGLEICH = plaeneAus(kriseWelt());
++  return kopie(VERGLEICH);
++}
+ 
+ export const MANDAT = Object.freeze({ betrag: 470, quelle: "Testdaten" });
+ export const ANGEBOT = Object.freeze({ option: "Bett-C", vorher: PREIS["Bett-C"], jetzt: 70 });
+@@ -155,7 +166,7 @@ export function belastung(id) {
+   if (!st) return null;
+   const welt = kriseWelt();
+   const opt = uebungOptionen();
+-  const vorher = plaeneRechnen(welt);
++  const vorher = plaeneRechnen();   // P7 : la même copie que `welt` (kriseWelt(), données fixes), calculée une fois
+   if (id === "bett-material") {
+     const basis = mitOptionen(welt, opt.filter((o) => ["E-A", "V-L"].includes(o.id)));
+     basis.engagements = basis.engagements.map((e) => (e.engagementId === "C" ? { ...e, material: [{ name: "Funkgerät", menge: 1 }] } : e));
