@@ -48,7 +48,8 @@ export const BUERO = Object.freeze(["master", "chefin", "teamleiter", "einsatzle
 /** entscheidungen.js ZWILLING_GESCHUETZT : paie et absence, jamais hors de l'écran d'origine. */
 export const GESCHUETZT = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen"]);
 
-/** zwilling_ereignis_profile, liste « d'hier » (v_alt), 20261213170000:90-102. sperrpause et panne : clé concept_reste. */
+/** zwilling_ereignis_profile, liste « d'hier » (v_alt), 20261213170000:90-102. sperrpause et panne : clé concept_reste.
+ *  chat_problem : 20261219503600 (F55, compte 2), même corps + ce bras, clé zwilling:chat_ereignis_1219 (AUS : rien). */
 export const EREIGNIS_ALT = Object.freeze({
   krankmeldung: Object.freeze(["einsatzleiter", "lohn", "fahrgemeinschaft", "unterkunft"]),
   planaenderung: Object.freeze(["unterkunft", "material", "fahrgemeinschaft", "fuhrpark", "projektmanager"]),
@@ -61,10 +62,12 @@ export const EREIGNIS_ALT = Object.freeze({
   ausfall: Object.freeze(["chefin", "einsatzleiter"]),
   sperrpause: Object.freeze(["einsatzleiter", "projektmanager", "fahrgemeinschaft", "unterkunft", "lnb"]),
   panne: Object.freeze(["fuhrpark", "einsatzleiter", "fahrgemeinschaft"]),
+  chat_problem: Object.freeze(["einsatzleiter", "projektmanager"]),
 });
 /** entscheidungen.js ZWILLING_HEIM (= roles.js LAGE_ANSICHT) : où arrive un fait du catalogue hors du menu. */
 export const LAGE = "lage";
 const NUR_MIT_CONCEPT_RESTE = new Set(["sperrpause", "panne"]);
+const NUR_MIT_CHAT_EREIGNIS = new Set(["chat_problem"]);   // F55 : public.zwilling_chat_ereignis_an()
 /** Le premier test de zwilling_ereignis_profile : ces trois-là gardent la liste d'hier, toujours. */
 const EREIGNIS_IMMER_ALT = new Set(["krankmeldung", "arbeitsunfall", "ausfall"]);
 
@@ -98,6 +101,7 @@ export const SCHALTER = Object.freeze({
   rueckbau: "zwilling:alt_rueckbau_1213",
   ueberall: "zwilling:katalog_ueberall_1213",
   conceptReste: "zwilling:concept_reste_1213",
+  chatEreignis: "zwilling:chat_ereignis_1219",
   ereignisStart: "n3:q2_reste_1213",
   nurRecht: "entscheidungen:nur_recht",
 });
@@ -230,6 +234,7 @@ function signalEintrag(regel, q, profil) {
 /** public.zwilling_ereignis_profile(p_art), recopié. → { an, weg } ; an null = pas lisible. */
 function ereignisProfile(art, q) {
   if (NUR_MIT_CONCEPT_RESTE.has(art) && !q.conceptResteEin) return { an: undefined, weg: "aus" };
+  if (NUR_MIT_CHAT_EREIGNIS.has(art) && !q.chatEreignisEin) return { an: undefined, weg: "aus" };
   const alt = EREIGNIS_ALT[art] ? [...EREIGNIS_ALT[art]] : undefined;
   if (!alt) return { an: undefined, weg: "unbekannt" };
   if (EREIGNIS_IMMER_ALT.has(art)) return { an: alt, weg: "geschuetzt" };
@@ -379,6 +384,7 @@ export function lesenSignale(quellen, { profil, heute } = {}) {
     rueckbauEin: an(karte, SCHALTER.rueckbau),
     ueberallEin: an(karte, SCHALTER.ueberall),
     conceptResteEin: an(karte, SCHALTER.conceptReste),
+    chatEreignisEin: an(karte, SCHALTER.chatEreignis),
     ereignisStartEin: an(karte, SCHALTER.ereignisStart),
     nurRechtEin: an(karte, SCHALTER.nurRecht),
     regelVon: fn(qs.regelVon),
