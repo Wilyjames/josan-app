@@ -441,6 +441,8 @@ export const PATCHS = [
   { id: "i151b-04", chemin: `${B}/I151b/04-abandonne-c2-patchs-sql-1219.patch`, pose: "x", ordre: 121, but: "contre-épreuve I151b (patchs abandonnés)", bancs: "gegenprobe I151b", dep: "—", force: { n: "ABANDONNÉ (contre-épreuve I151b) : ne pas poser" } },
   { id: "ff-rt2", chemin: `${B}/index-chaine-c/ff-rt2-fristenhost-appfaul.patch`, pose: "n", ordre: 122, apres: ["rt2-01"], avant: ["reprise/c2-int-fristen-fragil-1219b"],
     but: "raccord rt2-01 × c2-int-fristen-fragil : fristenHost.jsx importe ../appFaul.js (rt2-01 sort appFaul de kern)", bancs: "fristen-8-3-8-4-1219 « no tests » (module introuvable) → 11/11 (UTC, Berlin)", dep: "APRÈS rt2-01 ET la fusion de c2-int-fristen-fragil-1219b (I130c)" },
+  { id: "fr-04", poseN: "27.8", chemin: `${B}/index-chaine-c/fr-04-rueckweg-identisch.patch`, pose: "n", ordre: 123,
+    but: "Rückweg « app identique » dit en clair dans concept-v2-ecran-zeit-schnitt-1219 et concept-v2-zugang-c1-1219 (1 ligne complétée chacune)", bancs: "c2-fichen/pruefen 6/7 → 7/7 sur la chaîne (UTC, Berlin)", dep: "aucune (I130c)" },
   // ── hors pose : outils et branches du compte 2 ──
   { id: "mv-03", chemin: `${B}/manifeste-v2/03-c2-allumage-pruefen.patch`, pose: "x", ordre: 1, sur: "reprise/c2-allumage-ordre-1219",
     but: "Outil ALLUMAGE : compte les clés comme le collecteur patché", bancs: "—", dep: "branche outil c2-allumage-ordre-1219" },

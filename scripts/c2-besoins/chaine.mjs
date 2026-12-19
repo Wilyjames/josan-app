@@ -26,7 +26,7 @@ const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^sr
 // À REBASER par le lot d'origine : lg2-01 (chunk-plan.mjs, après VITESSE 4 MZ 1629017257).
 export const CHAINE = ["ls-p1", "ls-p1g", "ls-p5nc", "ls-p4n", "ls-p7", "gc-01", "n2-02", "n2-02bc", "rpp-03",
   "fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-03", "rt2-01", "rn-01", "rn-02c", "sm-01", "sm-02",
-  "ap-05s", "i151-01", "fr-01c", "ap-05oc", "af-03", "a104-01"];
+  "ap-05s", "i151-01", "fr-01c", "ap-05oc", "af-03", "a104-01", "fr-04"];
 // fp-02 : --exclude des 5 fiches que C1 a déjà complétées (I130 §2).
 const FR01_1219 = ["concept-v2-buero-listen-1219.md", "fix-planspiel-namen-recht-1219.md", "fix-quellen-widerspruch-1219.md", "fix-schluss-veraltet-1219.md",
   "fix-v2-dossier-garde-1219.md", "fix-v2-eskalation-katalog-1219.md", "fix-v2-leitung-kennung-1219.md", "fix-v2-signal-domaenen-1219.md",

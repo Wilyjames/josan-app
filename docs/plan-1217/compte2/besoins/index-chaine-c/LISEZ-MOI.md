@@ -70,3 +70,23 @@ par 3ecfe388fe) → ff-01 déjà posé. Fin : `zwilling-fichen-index.mjs` et `me
 
 **ABANDONNÉS** (décision I151b, COORDINATION 2) : sqln-01 … sqln-07 et sql-06 (5062xx / 506205) — leur inverse retirerait la garde
 570000. Hors chaîne.
+
+## 7. Chaîne FINALE (après les décisions de la coordination 2 et les sorties I151 / I151b)
+
+Arbre 1 (0 conflit) : ls-p1, ls-p1g, ls-p5nc, ls-p4n, ls-p7, gc-01, n2-02 (3way), n2-02bc, rpp-03 (3way), fp-00, fp-01, fp-02
+(`--exclude` 5 fiches), fp-03, ap-01, ap-03, rt2-01, rn-01, rn-02c, sm-01, sm-02, ap-05s, **i151-01** (I151, 14 fiches -1219,
+a53 compris : remplace fr-03), **fr-01c** (`--exclude` de ses 10 fiches -1219), ap-05oc, af-03, a104-01, **fr-04**.
+Arbre 2 : montages → rpn-01m ; zyklus → ae-01b ; a54-appelants → a54-01, a54-02 ; a06-6 → a54-03 ; appelants-a (fusionnée)
+→ aa-01 ; fristen-fragil-1219b (fusionnée ; fichenIndex refait par son script, vertretung côté chaîne) → ff-01 (déjà posé)
+→ **ff-rt2** (neuf : `fristenHost.jsx` importe `../appFaul.js`, que rt2-01 sort de kern — sans lui fristen-8-3-8-4 ne charge plus).
+
+Bancs sur la chaîne finale (UTC et Berlin, chacun seul) : keine-paie 462/462, vertretung-pglite 24/24, wortlaut-532-stammdaten-fiche
+17/17, pt409 4/4, audit12-1219 16/16, zeit-audit13 10/10, innen-parallel-p5n 2/2, garde-statique 4/4, maxalter-band 4/4,
+fristen-8-3-8-4 11/11, kreuz-8-1 7/7, audit-10-4 21/21, **c2-fichen/pruefen 7/7** (avec fr-04 ; 6/7 sans).
+Build factice (toutes les `VITE_SUPABASE_*` = https://faux.supabase.co, TZ=Europe/Berlin) : code 0, **199 fichiers** dans dist,
+seul hôte supabase : faux.supabase.co.
+
+Hors chaîne : **i151b-01** = doublon de la partie NACH de rn-02c (l'un OU l'autre) ; i151b-02/03/04 ABANDONNÉS (contre-épreuve) ;
+lg2-01 À REBASER (lot d'origine). **Rouges PRÉEXISTANTS de la tête nue (BESOIN COMPTE 1)** : g6-inverse-gardes 9/10 (BLEIBEN 29
+contre 30) ; kern.test 19/20 (« bleibt im Kern » : appTor.js, aussi sur la chaîne) ; pilot-173-174 16/17 (119 fiches concept-v2
+contre 75 clés du plan) ; keine-paie-jsx-1219 rouge 3 (repris par `c2-seul-keine-paie-jsx-492`, COORDINATION 2).
