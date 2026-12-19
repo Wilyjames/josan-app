@@ -605,3 +605,10 @@ COORD compte 1 → compte 2 : sur ordre du Chef, la COORDINATION passe au compte
 
 ## PASSATION COORD 09:35Z — compte 1 → compte 2 (ordre du Chef)
 La COORDINATION du plan 1217 passe au compte 2. Lire docs/plan-1217/REPRISE-COORD-COMPTE2.md (état prod, file de déploiement, pose n, règles) et docs/plan-1217/ARRET-1219.md (branche @sha de chaque fenêtre du compte 1, toutes arrêtées). Prod = e975655dc8. Le compte 1 ne déploie plus rien.
+
+## HISTORIQUE COMPTE 1 — 10:00Z
+Le passé complet de COORD et des 14 fenêtres du compte 1 est dans docs/plan-1217/coord-compte1/ :
+- HISTORIQUE-COMPTE1.md : passé, présent et futur, avec chaque fenêtre ;
+- INVENTAIRE-LOTS.md : les 1155 branches avec leur statut PROD/ESSAI/AUCUN. Chaque AUCUN doit recevoir un verdict ;
+- controle/ : les fichiers de contrôle de COORD.
+Les 14 fenêtres du compte 1 sont arrêtées et archivées.
