@@ -246,3 +246,12 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
     - b. `perf:planspiel_saeubern_spaet_1219` : ficheSaeubern et geschichten ne tournent plus au démarrage (environ 0,45 s de CPU en moins).
     - c. Profiler dates.js et useAppStil (environ 0,7 s).
   - À confirmer en prod : la prod sert en HTTP/2, alors que le banc tourne en HTTP/1.1.
+
+## 8. ÉTAT FINAL DE COORD COMPTE 1 (09:45Z)
+
+- COORD est arrêté. Ses worktrees sont propres, rien n'est en attente de commit. Ses rappels de synchro sont supprimés. Il n'a plus de déploiement en cours.
+- Les outils de COORD sont copiés dans `docs/plan-1217/outils/coord/` :
+  - `qfull.mjs <ref> "<sql>"` : le jeton est lu depuis l'env SUPABASE_ACCESS_TOKEN, jamais affiché ;
+  - `smoke.sql` et `smoke3.sql` : 4 `"ok":true` chacun, 8 en tout attendus.
+- Fenêtres arrêtées, avec leur ligne dans ARRET-1219.md : C, SELBST, RECETTE, MZ, PLANSPIEL-2, RACCORD, TERRAIN, COORD.
+- Fenêtres qui ont reçu l'ordre d'arrêt exigé (09:40Z) mais n'avaient pas encore écrit leur ligne : B (essai 3bacf4b2ad), V2, P, ROUGES, PLANSPIEL (tor2 4f30bcb1cd), PLANSPIEL-3 (415b8120f9), QUELLEN, DOSSIER. Leur dernier état connu est décrit au §7.
