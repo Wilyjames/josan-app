@@ -1,4 +1,4 @@
-# bancs qui importent @electric-sql/pglite (noms seulement) — direct : 565, via une aide : 1085
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 565, via une aide : 1085, via un processus ou un import calculé : 18
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
 src/__tests__/a-mig-1115/aufbewahrung-7-12-pglite.test.js
@@ -1651,3 +1651,22 @@ src/modules/zwillingZustand/__tests__/ein-zustand-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/hf1-zeile11-echtzeit-1213.test.js
 src/modules/zwillingZustand/__tests__/material-objekt-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/material-objekt-730700-pglite.test.js
+## via un processus ou un import calculé
+src/__tests__/corr-g3-divers-1111/p094-03-transfer-komma-browser.test.js
+src/__tests__/corr-g3-divers-1111/p094-05-rueckgabe-baustelle-komma-browser.test.js
+src/__tests__/mod-mab3-1111/p004-ma-material-browser.test.js
+src/__tests__/parcours-084-1111/p084-01-doppeltipp-frage-browser.test.js
+src/__tests__/parcours-084-1111/p084-05-offline-miete-browser.test.js
+src/__tests__/parcours-094-1111/p094-03-transfer-komma-browser.test.js
+src/__tests__/parcours-094-1111/p094-05-rueckgabe-baustelle-komma-browser.test.js
+src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.test.js
+src/__tests__/rev-components-1111/p084-01-doppeltipp-frage-browser.test.js
+src/__tests__/rouges-403-1218/fix-403-client.test.js
+src/__tests__/v10.das-register-ist-kein-beweis.test.js
+src/__tests__/v10.die-schuld-ist-kein-mangel.test.js
+src/__tests__/v10.die-wache-liest-auch-die-stummen-wirkungen.test.js
+src/__tests__/v10.die-wache-rief-den-wolf.test.js
+src/__tests__/v10.moteur.test.js
+src/__tests__/zero-ouv-1111/p031-welt-wochen-winterzeit.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-01-ist-feld-veraltet.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-02-03-praesenz-zeit.test.js

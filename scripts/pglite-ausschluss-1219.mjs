@@ -32,9 +32,55 @@ export function dateien(wurzel = WURZEL) {
   return out.split("\0").filter((f) => f && CODE.test(f) && !PAIE_NAME(f));
 }
 
-/** Graphe : { direkt, indirekt } — bancs (triés) qui chargent PGlite directement / via une aide relative. */
+// K-REVUE-3 (D1, 20:12Z) — CHARGEUR PAR PROCESSUS : un fichier qui, dans une ligne de CODE (hors commentaire), NOMME le chemin d'un
+// fichier du dépôt (chaîne « ./… », « ../… » relative à lui — import.meta.url —, ou « src/… », « scripts/… » relative à la racine ;
+// dans une URL calculée, un new URL(...), une chaîne de script ou un argument de processus) ET qui lance un processus node
+// (execFileSync / spawnSync / execSync / execFile / spawn / fork avec process.execPath ou "node") ou fait un import dynamique,
+// reçoit une arête vers ce fichier. Si ce fichier est dans la fermeture PGlite, le banc l'est aussi (fermeture calculée sur toutes
+// les arêtes). Un fichier qui ne lance rien, ou qui ne nomme aucun fichier de la fermeture en code, n'est pas pris.
+const LANCE_NODE = /\b(?:execFileSync|spawnSync|execSync|execFile|spawn|fork)\s*\(/;
+const NODE_BIN = /process\.execPath|["'`]node["'`]/;
+const IMPORT_DYN = /\bimport\s*\(/;
+const PFAD_LIT = /["'`]((?:\.{1,2}\/|(?:src|scripts|tests|docs)\/)[^"'`\s$]+?\.(?:m?js|cjs|jsx|tsx?))["'`]/g;
+/** Le code sans commentaires (lignes « // », « * », « /* » ; fin de ligne « // … » hors chaîne). Approché, mais jamais plus large. */
+export const codeZeilen = (src) => {
+  const out = []; let block = false;
+  for (const roh of String(src).split("\n")) {
+    let l = roh;
+    if (block) { const e = l.indexOf("*/"); if (e < 0) continue; l = l.slice(e + 2); block = false; }
+    l = l.replace(/\/\*.*?\*\//g, "");
+    const b = l.indexOf("/*"); if (b >= 0) { l = l.slice(0, b); block = true; }
+    const t = l.trim(); if (!t || t.startsWith("//") || t.startsWith("*")) continue;
+    const m = /(^|[\s;,)}])\/\/(?!\/)/.exec(l); if (m) { const vor = l.slice(0, m.index); if ((vor.match(/["'`]/g) || []).length % 2 === 0) l = vor; }
+    out.push(l);
+  }
+  return out;
+};
+const LADE_ZEILE = /\bimport\s*\(|\bnew\s+URL\s*\(|\b(?:execFileSync|spawnSync|execSync|execFile|spawn|fork)\s*\(|process\.execPath|\brequire\s*\(/;
+const PFAD_BAU = /\bpath\.(?:join|resolve)\s*\(|\bnew\s+URL\s*\(|\bpathToFileURL\s*\(/;
+/** Arêtes « processus / import calculé » de f. modus "zeile" : le chemin est nommé dans une ligne de code qui charge elle-même
+ *  (import(), new URL(), exec…/spawn/fork, process.execPath, require) ; modus "bau" (en plus) : le chemin est construit
+ *  (path.join/resolve, new URL, pathToFileURL) dans une ligne de code et le fichier lance node ou fait un import dynamique. */
+export function prozessZiele(f, src, set, { bau = true } = {}) {
+  const code = codeZeilen(src); const text = code.join("\n");
+  const lance = (LANCE_NODE.test(text) && NODE_BIN.test(text)) || IMPORT_DYN.test(text);
+  if (!lance) return [];
+  const z = new Set();
+  for (const l of code) {
+    const zeile = LADE_ZEILE.test(l), gebaut = bau && PFAD_BAU.test(l);
+    if (!zeile && !gebaut) continue;
+    for (const m of l.matchAll(PFAD_LIT)) {
+      const s = m[1]; const b = s.startsWith(".") ? path.posix.normalize(path.posix.join(path.posix.dirname(f), s)) : path.posix.normalize(s);
+      if (set.has(b) && b !== f && !PAIE_NAME(b)) z.add(b);
+    }
+  }
+  return [...z];
+}
+
+/** Graphe : { direkt, indirekt, prozess, alle } — bancs (triés) qui chargent PGlite directement / via une aide (import relatif) /
+ *  via un processus ou un import calculé (règle K-REVUE-3). */
 export function graphe(wurzel = WURZEL, liste = dateien(wurzel)) {
-  const set = new Set(liste); const deps = new Map(); const direkt = new Set();
+  const set = new Set(liste); const deps = new Map(); const pdeps = new Map(); const direkt = new Set();
   const aufloesen = (von, s) => {
     if (!s.startsWith(".")) return null;
     const b = path.posix.normalize(path.posix.join(path.posix.dirname(von), s.split("?")[0]));
@@ -50,18 +96,23 @@ export function graphe(wurzel = WURZEL, liste = dateien(wurzel)) {
       if (PGLITE.test(s)) direkt.add(f);
       const z = aufloesen(f, s); if (z && !PAIE_NAME(z)) d.push(z);
     }
-    deps.set(f, d);
+    deps.set(f, d); pdeps.set(f, prozessZiele(f, src, set));
   }
-  const rueck = new Map();
-  for (const [f, d] of deps) for (const z of d) { if (!rueck.has(z)) rueck.set(z, []); rueck.get(z).push(f); }
-  const ok = new Set(direkt); const q = [...direkt];
-  while (q.length) { const z = q.pop(); for (const f of rueck.get(z) || []) if (!ok.has(f)) { ok.add(f); q.push(f); } }
-  const baenke = [...ok].filter((f) => BANC.test(f)).sort();
-  return { direkt: baenke.filter((f) => direkt.has(f)), indirekt: baenke.filter((f) => !direkt.has(f)), alle: baenke };
+  const huelle = (kanten) => {
+    const rueck = new Map();
+    for (const k of kanten) for (const [f, d] of k) for (const z of d) { if (!rueck.has(z)) rueck.set(z, []); rueck.get(z).push(f); }
+    const ok = new Set(direkt); const q = [...direkt];
+    while (q.length) { const z = q.pop(); for (const f of rueck.get(z) || []) if (!ok.has(f)) { ok.add(f); q.push(f); } }
+    return ok;
+  };
+  const nurImport = huelle([deps]); const alleKanten = huelle([deps, pdeps]);
+  const baenke = [...alleKanten].filter((f) => BANC.test(f)).sort();
+  return { direkt: baenke.filter((f) => direkt.has(f)), indirekt: baenke.filter((f) => !direkt.has(f) && nurImport.has(f)),
+    prozess: baenke.filter((f) => !nurImport.has(f)), alle: baenke, huelle: alleKanten, pdeps };
 }
 
-export const txtAus = ({ direkt, indirekt }) =>
-  `# bancs qui importent @electric-sql/pglite (noms seulement) — direct : ${direkt.length}, via une aide : ${indirekt.length}\n## direct\n${direkt.join("\n")}\n## via une aide\n${indirekt.join("\n")}\n`;
+export const txtAus = ({ direkt, indirekt, prozess }) =>
+  `# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : ${direkt.length}, via une aide : ${indirekt.length}, via un processus ou un import calculé : ${prozess.length}\n## direct\n${direkt.join("\n")}\n## via une aide\n${indirekt.join("\n")}\n## via un processus ou un import calculé\n${prozess.join("\n")}\n`;
 /** Les chemins d'un .txt de liste : triés, sans doublon, sans ligne de titre. */
 export const ausTxt = (txt) => [...new Set(String(txt).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")))].sort();
 export const jsonAus = (pfade) => `${JSON.stringify({ regel: "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance", quelle: LISTE_TXT, anzahl: pfade.length, pfade }, null, 1)}\n`;

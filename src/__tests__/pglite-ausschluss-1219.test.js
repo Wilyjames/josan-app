@@ -72,12 +72,31 @@ describe(`NON PROUVÉ (PGlite, n°46) : ${N} bancs hors suite`, () => {
     const r = lauf(process.execPath, ["node_modules/.bin/vitest", "run", opfer, "--maxWorkers=1"], { env: { BANK_AUSSCHLUSS: BANK } });
     expect(r.rc).not.toBe(0);
     expect(r.out).toMatch(/No test files found/);
-    // l'aide commune des bancs PGlite : import statique du paquet → refusé avant toute évaluation (liaison ESM), PGlite jamais exécuté
-    const hilfe = path.join(WURZEL, "src/__tests__/_pglite-modell.js");
-    const h = lauf(process.execPath, ["--import", WACHE, "--input-type=module", "-e", `await import(${JSON.stringify(new URL(`file://${hilfe}`).href)});`], { env: { NODE_OPTIONS: "" } });
-    expect(h.rc).not.toBe(0); expect(h.out).toMatch(REFUS);
+    // une aide FICTIVE (sous /tmp, comme l'aide commune des bancs PGlite) : import statique du paquet, par son nom puis par le chemin
+    // node_modules du dépôt → refusée avant toute évaluation (liaison ESM), PGlite jamais exécuté. Aucun fichier PGlite du dépôt n'est
+    // nommé dans ce banc (sinon la règle « chargeur par processus » le prendrait, à raison).
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), "ausschluss-1219-")); ERSTELLT.push(d);
+    const paketDatei = new URL(`file://${path.join(WURZEL, "node_modules", PAKET, "dist", "index.js")}`).href;
+    for (const [name, spez] of [["hilfe-name.mjs", PAKET], ["hilfe-pfad.mjs", paketDatei]]) {
+      const hilfe = path.join(d, name); fs.writeFileSync(hilfe, `import { PGlite } from ${JSON.stringify(spez)};\nexport default PGlite;\n`);
+      const h = lauf(process.execPath, ["--import", WACHE, "--input-type=module", "-e", `await import(${JSON.stringify(new URL(`file://${hilfe}`).href)});`], { env: { NODE_OPTIONS: "" } });
+      expect(h.rc, name).not.toBe(0); expect(h.out, name).toMatch(REFUS);
+    }
     const p = lauf(process.execPath, ["--import", WACHE, "--input-type=module", "-e", `await import(${JSON.stringify(PAKET)});`], { env: { NODE_OPTIONS: "" } });
     expect(p.rc).not.toBe(0); expect(p.out).toMatch(REFUS);
+  }, 180000);
+
+  it("chargeur par PROCESSUS (K-REVUE-3) : p031 est listé ; les 5 non-chargeurs relevés ne le sont pas", () => {
+    const alle = new Set(g().alle);
+    expect(PFADE).toContain("src/__tests__/zero-ouv-1111/p031-welt-wochen-winterzeit.test.js");
+    expect(g().prozess).toContain("src/__tests__/zero-ouv-1111/p031-welt-wochen-winterzeit.test.js");
+    // non-chargeurs : ils nomment des scripts comme DONNÉES (listes, motifs) ou en commentaire, sans les charger par cette ligne
+    for (const f of ["src/__tests__/eventlog-direkt-garde.test.js", "src/__tests__/r35-geburtstagsgruss-ohne-schleife.test.js",
+      "scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs", "src/modules/v2/ansicht/inverse/__tests__/inverse-reel-1219.test.jsx",
+      "src/lib/__tests__/p15-verlauf-tabelle.test.js"]) {
+      expect(fs.existsSync(path.join(WURZEL, f)), f).toBe(true);
+      expect(alle.has(f), f).toBe(false);
+    }
   }, 180000);
 
   it("contre-épreuves (dépôt jetable) : entrée retirée → ROUGE ; entrée en trop → ROUGE ; banc PGlite fictif non listé → ROUGE", () => {
@@ -101,5 +120,23 @@ describe(`NON PROUVÉ (PGlite, n°46) : ${N} bancs hors suite`, () => {
     expect(abgleich([...gj.alle, "src/a/neutre.test.js"], gj.alle).zuviel).toEqual(["src/a/neutre.test.js"]);   // entrée en trop → ROUGE
     w("src/b/neu.test.js", `const m = await import("${PAKET}");\nexport default m;\n`); execFileSync("git", ["add", "src"], { cwd: d });
     expect(abgleich(gj.alle, graphe(d).alle).fehlt).toEqual(["src/b/neu.test.js"]);   // apparu, non listé → ROUGE
+    // chargeur INDIRECT SYNTHÉTIQUE par processus (jamais lancé) : le script nommé dans une URL calculée, dans une chaîne de script
+    // passée à node -e ; un banc qui nomme le même script en DONNÉE (liste) ou en commentaire, sans le charger, n'est pas pris.
+    w("scripts/w/welt-x.mjs", `import { PGlite } from "${PAKET}";\nexport const weltBauen = () => new PGlite();\n`);
+    const Q = "`";
+    w("src/c/prozess.test.js", [
+      `import { execFileSync } from "node:child_process";`,
+      `const script = ${Q}const m = await import(\${JSON.stringify(new URL("../../scripts/w/welt-x.mjs", import.meta.url).href)}); await m.weltBauen();${Q};`,
+      `export const lauf = () => execFileSync(process.execPath, ["--input-type=module", "-e", script], { env: { ...process.env } });`, ""].join("\n"));
+    w("src/c/daten.test.js", [
+      `import { execFileSync } from "node:child_process";`,
+      `export const LISTE = ["scripts/w/welt-x.mjs"];   // une donnée, pas un chargement`,
+      `// await import(new URL("../../scripts/w/welt-x.mjs", import.meta.url).href)`,
+      `export const lauf = () => execFileSync(process.execPath, ["-e", "1"]);`, ""].join("\n"));
+    execFileSync("git", ["add", "src", "scripts"], { cwd: d });
+    const gp = graphe(d);
+    expect(gp.prozess).toEqual(["src/c/prozess.test.js"]);   // détecté
+    expect(gp.alle).not.toContain("src/c/daten.test.js");     // donnée / commentaire : écarté
+    expect(abgleich(gj.alle, gp.alle).fehlt).toEqual(["src/b/neu.test.js", "src/c/prozess.test.js"]);   // non listé → ROUGE
   }, 180000);
 });
