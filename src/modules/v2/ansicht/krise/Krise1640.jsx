@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { OPTIONEN } from "../kriseWelt.js";
-import { bild1640, STORNO } from "./uebung.js";
+import { bild1640, STORNO } from "./uebung.js"; import { titelInWorten } from "./sprache.js";   /* fenêtre C lot LANGUE : le titre en mots (clé de l'écran) */
 import { kriseVollAn } from "./schalter.js";
 import { V2K_CSS, V2K_ZEIT_CSS } from "./stil.js";
 import { KriseChronik } from "./KriseChronik.jsx";
@@ -67,7 +67,7 @@ function Befehl({ id, d }) {
 export function Krise1640({ start = "unbekannt" } = {}) {
   const [hyp, setHyp] = useState(start);
   const [befehl, setBefehl] = useState(null);
-  const d = useMemo(() => bild1640Finition(bild1640({ hypothese: hyp })), [hyp]);
+  const d = useMemo(() => bild1640Finition(titelInWorten(bild1640({ hypothese: hyp }))), [hyp]);
   if (!d) return null;
   const b = d.bild;
   const v = d.varianten.find((x) => x.id === d.hypothese);
