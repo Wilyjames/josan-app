@@ -127,3 +127,8 @@ grep -rhoE 'https://[a-z]{20}\.supabase\.co' $X dist | sort -u | wc -l   # = 0
 grep -rlE '\(\?<[=!]' $X dist | wc -l                                  # = 0
 ```
 Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pour eux, on compare seulement le nom et la taille.
+
+## 18:16Z — ordre n°41 de COORD2 (18:15Z) : BANK_AUSSCHLUSS et garde readdir OBLIGATOIRES
+- Tout lancement vitest porte `BANK_AUSSCHLUSS='**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*'` (exclusion du scan, déjà lue par vite.config.js). Un banc lancé sans elle ne vaut rien : à relancer.
+- La wache stricte locale refuse `istPaie(p) || /lohn/i` sur le chemin ENTIER aussi pour readdir et opendir (sync, callback, promises), pas seulement readFile/open. Preuve avant usage : elle refuse src/a/bLohnC.js ET un readdir sur un dossier fabriqué dont le nom contient « lohn ».
+- PROD = 3cda39bbc9 (selbst-lesen). Base de tout hotfix suivant : 3cda39bbc9, par fusion EN AVANT (jamais de rebase).

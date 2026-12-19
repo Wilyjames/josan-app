@@ -1032,3 +1032,68 @@ Méthode : ancêtres vérifiés à 17:56Z sur essai 8246c9bf7d et train-essai-5 
 | c3/remise-k-train-1219 | **ABANDON (périmé)** | 19cfb732bd : docs/c3/REMISE-K-TRAIN.md, passation de fenêtre pour le train 5, pas du produit |
 | c3/train-essai-1 | REMPLACÉE | a376d982b7 : 0 fichier propre hors essai/train 5 (4 commits de merge seulement) |
 | c3/train-essai-2 | REMPLACÉE | db75b365b9 : 0 fichier propre hors essai/train 5 (15 commits de merge seulement) |
+
+## C3 18:16Z — tour
+- n°40 répondu (tableau ci-dessus) :
+  - 13 train 5 (dont 6 déjà dans 691574c033) ;
+  - 1 hotfix prod ;
+  - 8 REMPLACÉE ;
+  - 1 NON PROUVÉ paie ;
+  - 2 ABANDON ;
+  - 2 EXCLU ;
+  - 2 EN COURS (rouges-essai-a, experte-codes) → fenêtre Opus K-INVENTAIRE-40 session_01UVC4SsDEim7inQYPfVVmZ6.
+- K-R9R4-PAIE FINI : c3/croisement-r9-r4-1219 @6854d156e1.
+  - Chaîne paie coupée : SignalMarken ne passe plus par teamNamen.js → supabase.js → backendFlag ; il appelle la RPC team_namen_lesen par la porte V2 (appTor), avec repli « eine Person ».
+  - lernen-1219-pglite.test.js retiré (NON PROUVÉ/EXCLU, raison écrite dans la fiche).
+  - Bancs sur train 5 + correctif, en UTC+Berlin, 0 refus : keine-paie 585/585, reinheit 3/3, kreislauf 17/17, lernen 21/21, lernen-ecran 12/12, aus-octet-global 13/13. Contre-épreuve sans correctif : 11+1 rouges reproduits.
+  - → relecture K-REVUE-2 (graphe d'imports, RPC existante ou pas, ce que voit un MA, faut-il un banc statique, décision c).
+- K-REVUE-2 RELU-OK K-R9R4-PAIE @6854d156e1 :
+  - graphe d'imports depuis SignalMarken : 39 cibles paie → 0 ;
+  - RPC team_namen_lesen existante (migrations komm12), pas de migration neuve ;
+  - un MA ne l'appelle jamais ;
+  - transmis à K-TRAIN-5, lot_fini demandé.
+- **CONDITION (décision c)** : la suppression de lernen-1219-pglite est acceptée pour le train, mais la migration 20261219680000_v2_lektion.sql reste NON PROUVÉ tant qu'il n'y a pas de banc STATIQUE du SQL (RLS, policies sous v2_lernen_an(), insert profil plan, update chefin/master sur « offen », pas de delete, pas de grant anon, inverse complet). 681900 pareil si kreislauf-pglite tombe aussi → nouvelle fenêtre.
+- Hors lot (info K-REVUE-2) : d'autres chemins d'import vers des noms de paie existent dans src/modules/v2, avant comme après (PlanAbdeckung → AppZwilling…, V2MeinZwilling → fixProfileSicht1216 → roles.js) ; keine-paie les admet (585/585).
+- Fenêtre Sonnet K-STATIQUE-LEKTION session_01UVC4SqbJxVz9iAUpvrGeF6 : banc statique du SQL de 680000 (et 681900 si kreislauf-pglite est dans le même cas), contre-épreuves par mutation, en avant sur c3/croisement-r9-r4-1219.
+- K-R9R4-PAIE lot_fini CONTROLE-OK 6854d156e1 → PRÊT posé. Note : lot_fini.py prend une clé par argument (séparées par des espaces) ; ma commande avec virgule était fausse, corrigée dans mes consignes.
+- K-R9R4-PAIE archivée (unpushed_work false vérifié).
+- n°41 lu (18:15Z) : PROD 3cda39bbc9 ; ligne FILE-PROD de croisement-bestand-r48 36e0608add inscrite (retirée de mes BESOIN) ; règle readdir + BANK_AUSSCHLUSS obligatoire → écrite dans REGLES-FENETRES-C3 (18:16Z) et envoyée à toutes les fenêtres actives.
+- K-INVENTAIRE-40 FINI (essai 8246c9bf7d, wache stricte + BANK_AUSSCHLUSS, UTC + Berlin, 0 refus) :
+  - (A) c3/rouges-essai-a-1219 @5bb8f167b0 :
+    - 2 fichiers REMPLACÉE par 5489673dde (déjà dans l'essai) :
+      - scripts/paie-garde.vite.mjs : l'essai bouche par FORME, une CONSTANTE devient Object.freeze([]) ; paie-bouchon-formen-1219d 2/2 ;
+      - src/__tests__/paie-wache.test.js : 7/7 sur l'essai.
+    - 4 bancs RÉCUPÉRÉS sur c3/rouges-essai-a-recup-1219 @22995acc2a (1 commit sur l'essai, aucune ligne d'app, lot_fini CONTROLE-OK) :
+      - prognose-echt-1219 l.214 (eslint no-sparse-arrays → 0) ;
+      - nachweis-1219 15/15 ;
+      - zulaessigkeit 19/19 ;
+      - versprechen-1219 10/10.
+    - → relecture K-REVUE-2. Point d'attention : nachweis/versprechen passent de « aucun import » à « un seul import permis, schalterKarte.js ».
+    - Réserve 1 : autre rouge de l'essai, prognose-echt-1219 l.204. Le banc attend « git ls-files src | lohn » > 0, mais la garde de la suite (verstecken) masque ces lignes. On n'affaiblit pas la garde → arbitrage K-REVUE-2 : NON PROUVÉ (paie) ou réécriture plus stricte sans liste de paie.
+  - (B) c3/experte-codes-1219 @530547d56f → REMPLACÉE :
+    - lignes et en-tête par ohne-id-null 46ed547357 (dans le train 5 via 83f9269051) ;
+    - Experte par R2 R-8 320835c3a2 + 97862c5632 (dans l'essai).
+    - Preuve : banc local non commité sur le train 5. AUS : des codes (contre-épreuve). ohne_id_null + echte_daten : 0 code. lage_komplett + echte_daten : 0 code.
+    - Réserve : avec concept:v2_ohne_id_null_1219 AN SEULE (echte_daten AUS), l'Experte écrit encore 1 code. La règle « aucune concept:v2_* AN sans echte_daten AN » interdit cette combinaison → K-REVUE-2 vérifie si le code la tient. Si oui : clos. Sinon : petit lot d'une ligne.
+  - K-INVENTAIRE-40 archivée (unpushed_work false vérifié).
+- K-EMPREINTES-2 FINI : 3 bancs « AUS octet pour octet » passent d'une base figée à un AVANT CALCULÉ (HEAD moins une liste fermée de blocs, chacun trouvé 1 fois exactement, sinon NON PROUVÉ). Aucun sha ni fixture figés. Résultats en UTC + Berlin :
+  - c3/lage-1219 @f5b5fcd9b3 (lage-komplett-aus) : 10/10 ;
+  - c3/r5-domaenen-1219 @adea716a35 (domaenen-alle ①) : 23/23 ;
+  - c3/szenarien-echt-1219 @6f507374f6 (szenarien-echt ②) : 27/27 ;
+  - aus-octet-global : 13/13.
+  - Refus : 0 sur le train. Sur szenarien seule : 150 refus, tous d'indexBauen (admis, règle 13:20Z).
+  - → relecture par une nouvelle fenêtre Opus, K-REVUE-3 (session_01UVC4Sr3Y3isjzA8TLgKrrq). K-EMPREINTES-2 reste ouverte pour les correctifs.
+- K-TRAIN-5 : bancs en cours (124 lignes).
+  - Consignes n°41 envoyées : fusion EN AVANT de la prod 3cda39bbc9 en dernier ; dans les conflits, garder la version essai 4593e3f49d (même correctif, relu).
+  - Sa question « rebâtir sur b3f62591a8 ? » → NON : fusion en avant de 8246c9bf7d, et les lots du n°38 entrent dans le train 5.
+- K-CSS-INVENTAIRE : consigne n°41 → fusion EN AVANT de 3cda39bbc9 dans c3/css-feinschliff-prod-1219 (pas de rebase), puis bancs, build factice et lot_fini.
+- En cours :
+  - A1 (recup-oublis-2) : (a) et (c) verts, (d) les 5 patchs besoins ;
+  - K-ZIEL-HAUS : aus-octet-global, puis push des 2 branches ;
+  - K-STATIQUE-LEKTION : banc statique SQL de 680000.
+- BESOIN COORD2 (reste à jour) :
+  - migrations à appliquer à la pose : 683100, 680000, 681900, 684000, 691900, 693000 ;
+  - 680000 reste NON PROUVÉ jusqu'au banc statique (K-STATIQUE-LEKTION) ;
+  - 2 bancs de garde NON PROUVÉ : paie-garde-breit-1219e, mig-grep-1219d ;
+  - point : allumer « vergleich » en bloc allumerait des clés interdites.
+  - Faits (retirés de la liste) : FILE-PROD 36e0608add ; hotfix selbst-lesen-prod 3cda39bbc9 déployé.
