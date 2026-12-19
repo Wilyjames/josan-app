@@ -70,3 +70,9 @@ Tu écris en français simple. L'app est en allemand.
 - Tout banc se lance sous une COPIE LOCALE (scratchpad, jamais commitée) de scripts/paie-garde.wache.mjs, dont la seule différence est le refus `istPaie(p) || /lohn/i.test(p)` sur le chemin ENTIER normalisé, AVANT toute lecture. Avant usage : preuve qu'elle refuse le nom fabriqué src/a/bLohnC.js.
 - Banc VERT sous la wache stricte = prouvé. Banc refusé par elle = NON PROUVÉ (garde ancrée).
 - Tout « 0 paie » obtenu sous la wache ancrée seule ne vaut que pour les noms qui COMMENCENT par lohn.
+
+## 13:13Z — ATTRAPE DE PAIE INTERDITE (suite de la wache stricte)
+- `scripts/paie-attrappe/noms.mjs` (paieNamen, chargée par `--config scripts/paie-attrappe/vitest.config.mjs`) lit le contenu des fichiers src qui ont « lohn » au MILIEU du nom (son istPaie est ancré au début).
+- INTERDIT de lancer un banc avec cette config. Bancs = wache stricte locale, sans config attrape.
+- Un banc qui exige l'attrape = NON PROUVÉ. Les passes faites avec elle sont à déclarer à COORD3.
+- BESOIN à COORD2/C : corriger istPaie dans noms.mjs (/lohn/i sur le chemin entier).
