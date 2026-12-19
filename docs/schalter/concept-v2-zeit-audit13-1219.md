@@ -31,3 +31,10 @@ inchangé (prouvé par le banc).
 En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Banc** : `src/modules/v2/zeit/__tests__/zeit-audit13-1219.test.js` (UTC + Europe/Berlin).
+
+## Sichtbar (Simulation C2-ALLUMAGE-REJEU, I133, 19.12.2026)
+
+- **Bildschirm** : Wochenplan V2 › Zeitleiste (`src/modules/v2/ansicht/zeit/V2ZeitBand.jsx`), **erst mit `concept:v2_ecran_zeit_1219`** (n° 30 der Reihenfolge).
+  Allein (n° 15, vor n° 30) : keine sichtbare Änderung — das ist erwartet. Außerdem gelesen von `src/modules/v2/zeit/schlussFolge.js` und
+  `src/modules/v2/quellen/widerspruchLage.js` (Lage, Widersprüche der Quellen).
+- Profile : wie „plan“ ; Mitarbeiter : nur er selbst (Simulation mit Profil `mitarbeiter` : kein Betrag, kein Abwesenheitsgrund, keine Stadt, kein anderer Name).

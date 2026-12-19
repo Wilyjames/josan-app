@@ -75,12 +75,39 @@ export const jsonAlsModul = {
   name: "json-als-modul",
   load: (id) => (/\.json$/.test(id) && !id.startsWith("\0") && !id.includes("/node_modules/") ? { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" } : null),
 };
+/** I146b (compte 2, 19.12) — GARDE A61. Depuis A61, les écrans V2 montés par `kern/appFaul.js` lisent `faul` et `h` dans
+ *  kern/appTor.js, et les droits `hatRecht` / `meineProfile` ; c'est l'app (FaulerBildschirm.jsx, rechte.js,
+ *  fixProfileSicht1216.js) qui les dépose. Une scène qui ne les charge pas laisse la porte vide : l'écran rend null et le
+ *  banc reste VERT À TORT (Tafel, Stammqualität, Pilot, Nachweis, zwilling-suite). Ce greffon instrumente appTor.js DANS
+ *  le script assemblé seulement (l'app n'est pas touchée) : la première lecture vide de chacune de ces quatre clés écrit
+ *  « [A61] porte vide : <clé> » en console.error et dans window.__a61Leer. chromiumOeffnen() le relève sur chaque page :
+ *  la page reçoit l'erreur dans page.fehler, et ctx.close() / browser.close() échouent — le banc rougit sans rien
+ *  changer à son texte. Une scène qui VEUT la porte vide (contre-épreuve) pose window.__a61LeerErlaubt = true avant.
+ *  Remède dans la scène : import * as … from "src/components/FaulerBildschirm.jsx" (+ rechte.js, fixProfileSicht1216.js)
+ *  et la porte remplie explicitement (appTorSetzen({ faul, h, hatRecht, meineProfile })). Banc : a61-garde-1219.test.js. */
+export const A61_TEILE = Object.freeze(["faul", "h", "hatRecht", "meineProfile"]);
+export const a61Wache = {
+  name: "a61-wache",
+  transform(code, id) {
+    if (!/[\\/]src[\\/]modules[\\/]v2[\\/]kern[\\/]appTor\.js$/.test(id)) return null;
+    const alt = "export const appTorTeil = (name) => (Object.prototype.hasOwnProperty.call(TOR, name) ? TOR[name] : null);";
+    if (!code.includes(alt)) throw new Error("[a61-wache] appTor.js a changé : appTorTeil introuvable, garde à mettre à jour");
+    return { code: code.replace(alt, `const __a61Gemeldet = new Set();
+export const appTorTeil = (name) => {
+  const da = Object.prototype.hasOwnProperty.call(TOR, name);
+  if (!da && ${JSON.stringify(A61_TEILE)}.includes(name) && !__a61Gemeldet.has(name) && typeof window !== "undefined" && !window.__a61LeerErlaubt) {
+    __a61Gemeldet.add(name); (window.__a61Leer = window.__a61Leer || []).push(name); try { console.error("[A61] porte vide : " + name); } catch { /* */ }
+  }
+  return da ? TOR[name] : null;
+};`) };
+  },
+};
 export async function einSkript(bauen) {
-  const b = await bauen([pontHorsScene, jsonAlsModul]);
+  const b = await bauen([pontHorsScene, jsonAlsModul, a61Wache]);
   const probe = await b.generate({ format: "esm", codeSplitting: false });
   const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
   if (!extra.size) return (await b.generate({ format: "iife", codeSplitting: false })).output[0].code;
-  const b2 = await bauen([pontHorsScene, jsonAlsModul, dynStatischFuer(extra)]);
+  const b2 = await bauen([pontHorsScene, jsonAlsModul, a61Wache, dynStatischFuer(extra)]);
   return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
 }
 
@@ -103,11 +130,26 @@ async function zusammensetzen(quelle) {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
+/** I146b — GARDE A61, côté Node : chaque page de ce navigateur est écoutée ; « [A61] porte vide : … » va dans page.fehler
+ *  (quand la page en a un) et fait échouer ctx.close() et browser.close() avec la liste. Rien d'autre ne change. */
+export function a61Bewachen(browser) {
+  const leer = [];
+  const hoer = (p) => p.on("console", (m) => { const t = m.text(); if (m.type() === "error" && t.startsWith("[A61] porte vide : ")) {
+    leer.push(t); if (Array.isArray(p.fehler)) p.fehler.push(t); if (Array.isArray(p.__a61Fehler) && p.__a61Fehler !== p.fehler) p.__a61Fehler.push(t); } });
+  const pruefe = (wo) => { if (leer.length) { const t = [...new Set(leer)].join(" ; "); leer.length = 0; throw new Error(`[A61] ${wo} : porte A61 vide dans la scène (écran monté vide, faux vert) — ${t}`); } };
+  const ctxW = (ctx) => { ctx.on("page", hoer); const zu = ctx.close.bind(ctx); ctx.close = async (...a) => { await zu(...a); pruefe("ctx.close"); }; return ctx; };
+  const nc = browser.newContext.bind(browser); browser.newContext = async (...a) => ctxW(await nc(...a));
+  const np = browser.newPage.bind(browser); browser.newPage = async (...a) => { const p = await np(...a); hoer(p); return p; };
+  const bz = browser.close.bind(browser); browser.close = async (...a) => { await bz(...a); pruefe("browser.close"); };
+  browser.a61Leer = () => [...new Set(leer)];
+  return browser;
+}
 /** Ouvre Chromium ; rend { browser, seite(skript, {breite, hoehe, css}) } ou { grund }. */
 export async function chromiumOeffnen() {
   try {
     const { chromium } = await import("playwright");
     const browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+    a61Bewachen(browser);
     const seite = async (skript, { breite = 1280, hoehe = 900, css = "", touch = false } = {}) => {
       const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, hasTouch: touch });
       if (UHR) await ctx.clock.setFixedTime(UHR);
@@ -117,7 +159,7 @@ export async function chromiumOeffnen() {
       page.on("pageerror", (e) => fehler.push(String(e && e.message)));
       await page.setContent(`<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="wurzel"></div></body></html>`);
       await page.addScriptTag({ content: skript });
-      page.fehler = fehler;
+      page.fehler = fehler; page.__a61Fehler = fehler;
       return page;
     };
     return { browser, seite };
