@@ -19,3 +19,5 @@ La note « gesamt » et les événements stockés ne changent pas.
 update public.app_config set value = value || '{"notation:objektiv_mit_punkten": "an"}'::jsonb where key = 'read_from';
 update public.app_config set value = value - 'notation:objektiv_mit_punkten' where key = 'read_from';   -- retour
 ```
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „notation“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6130` (`view==="notation"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

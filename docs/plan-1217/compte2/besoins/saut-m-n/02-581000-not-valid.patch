@@ -1,0 +1,20 @@
+diff --git a/supabase/migrations/20261218581000_vernetzung_rueckgaengig_reservieren.sql b/supabase/migrations/20261218581000_vernetzung_rueckgaengig_reservieren.sql
+--- a/supabase/migrations/20261218581000_vernetzung_rueckgaengig_reservieren.sql
++++ b/supabase/migrations/20261218581000_vernetzung_rueckgaengig_reservieren.sql
+@@ -16,10 +16,15 @@
+ -- Paie : aucune. Inverse : supabase/rollback/20261218581000_vernetzung_rueckgaengig_reservieren_inverse.sql.
+ -- =============================================================================
+ 
++-- BESOIN compte 2 (saut-m-n/02, I118) : ACCESS EXCLUSIVE le plus court possible — ajout NOT VALID (sans parcours de la table) ;
++-- le parcours (VALIDATE, sous SHARE UPDATE EXCLUSIVE : lectures et écritures passent) est dans 20261218581001, une AUTRE
++-- transaction (dans celle-ci, le verrou de l'ADD serait gardé jusqu'au commit). lock_timeout : échouer au lieu d'attendre
++-- derrière une longue transaction en bloquant toute la file. La liste élargit l'ancienne : VALIDATE ne peut pas échouer.
++set local lock_timeout = '5s';
+ alter table public.zwilling_auftraege drop constraint if exists zwilling_auftraege_status_check;
+ alter table public.zwilling_auftraege add constraint zwilling_auftraege_status_check
+   check (status in ('vorschlag', 'wartet_ja', 'einspruch_frist', 'faellig', 'ausgefuehrt', 'fehler',
+-                    'abgelehnt', 'einspruch', 'rueckgaengig', 'verworfen', 'rueckgaengig_laeuft'));
++                    'abgelehnt', 'einspruch', 'rueckgaengig', 'verworfen', 'rueckgaengig_laeuft')) not valid;
+ 
+ create or replace function public.zwilling_auftrag_rueckgaengig_reservieren(p_id uuid)
+ returns jsonb language sql volatile security definer set search_path = '' as $$

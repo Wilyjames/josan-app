@@ -28,3 +28,5 @@ Immédiat : retirer la clé de `read_from`.
 - `src/__tests__/t44-mq-profil/p57a-c2-vorlage.test.jsx` — ⑥ mesuré à l'ouverture du formulaire, dans les deux positions.
 
 Les clauses d'origine qui lisent `App.jsx` ne sont NI retirées NI désarmées : elles restent le contrôle d'assemblage de la zone morte, à re-pointer au lot de retrait (décision M6).
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20066` (`MaC2Antrag`).

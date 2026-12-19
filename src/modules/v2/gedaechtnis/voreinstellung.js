@@ -78,6 +78,11 @@ export function nachtAbfahrtLektionEingestellt(abfahrten = null, { fruehMin = nu
  * Le signal que ce lot crée (§2bis) : une leçon dont la date de révision est passée. Rien n'est envoyé ici ; la forme
  * est celle d'une entrée de signale1216/signalPlan.js, à y ajouter par le compte 1 (zone interdite au compte 2).
  */
+/** I155c (concept:v2_lektion_revision_1219, livrée AUS) : le mot du libellé. `an` injecté par ./lektionSchalter.js (ce fichier reste
+ *  pur) ; absent, ou autre chose que `true` → « Prüfung », le texte d'hier ; `true` → « Revision » (concept 15.2, signalEintraege.js). */
+export const lektionWort = (an = null) => { try { return typeof an === "function" && an() === true ? "Revision" : "Prüfung"; } catch { return "Prüfung"; } };
+export const lektionSignalName = (an = null) => `Lektion zur ${lektionWort(an)} fällig`;
+
 export const LEKTION_SIGNAL = Object.freeze({
   typ: "lektion_revision", name: "Lektion zur Prüfung fällig", an: Object.freeze([STANDARD_PROFIL, "statistiker"]),
   kanal: "digest", wann: "Am Revisionstag der Lektion, einmal am Tag gesammelt", frist: Object.freeze({ wt: 5 }),
@@ -85,7 +90,7 @@ export const LEKTION_SIGNAL = Object.freeze({
 });
 
 /** Les leçons dont la révision est due à `jetzt` (révision ≤ jetzt). Sans date → listée à part, jamais « fällig » inventé. */
-export function lektionenFaellig(lektionen = [], jetzt) {
+export function lektionenFaellig(lektionen = [], jetzt, an = null) {
   const faellig = [], ohneDatum = [];
   if (!Number.isInteger(jetzt)) return { faellig, ohneDatum, text: "Zeitpunkt nicht gelesen" };
   for (const l of Array.isArray(lektionen) ? lektionen : []) {
@@ -93,5 +98,5 @@ export function lektionenFaellig(lektionen = [], jetzt) {
     if (!Number.isInteger(l.revisionAm)) ohneDatum.push(l);
     else if (l.revisionAm <= jetzt) faellig.push(l);
   }
-  return { faellig, ohneDatum, text: `${faellig.length} ${faellig.length === 1 ? "Lektion" : "Lektionen"} zur Prüfung fällig` };
+  return { faellig, ohneDatum, text: `${faellig.length} ${faellig.length === 1 ? "Lektion" : "Lektionen"} zur ${lektionWort(an)} fällig` };
 }

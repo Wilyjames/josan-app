@@ -19,3 +19,5 @@ La Disposition ne voit plus les salariés déjà sortis dans la liste « An ». 
 ## Basculer
 `… value || '{"anforderungen.austritt_filter":"an"}'::jsonb …` ; retour : `value - 'anforderungen.austritt_filter'`.
 Aucun texte neuf.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

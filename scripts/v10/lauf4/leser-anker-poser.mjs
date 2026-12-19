@@ -114,7 +114,7 @@ export function quellenBaum(wurzel = join(RACINE, "src")) {
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehe(p); continue; }
       if (!/\.(jsx|js)$/.test(e.name)) continue;
       const rel = p.slice(RACINE.length + 1).split("\\").join("/");
-      if (PAIE_NAME.test(rel) || /(^|\/)lohn/i.test(rel)) continue;
+      if (PAIE_NAME.test(rel) || /lohn/i.test(rel)) continue;
       baum.set(p.slice(RACINE.length + 1).split("\\").join("/"), readFileSync(p, "utf8"));
     }
   };

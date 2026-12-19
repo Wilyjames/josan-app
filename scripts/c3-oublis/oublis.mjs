@@ -10,7 +10,8 @@
 //    · croisement avec les registres du bus (lus par `git show <bus>:<fichier>`) :
 //        compte3/VERDICTS-OUBLIES.md + compte3/verdicts/*.md (colonne verdict non vide)
 //        LIVRAISON-COMPLETE.md §A (toute section sauf « ## B. »)
-//        PRETS.md + compte2/PRETS.md (lignes PRÊT / REFUS / REMPLAC / ARCHIV)
+//        PRETS.md + compte2/PRETS.md + compte3/MESSAGES-C3.md (lignes PRÊT / REFUS / REMPLAC / ARCHIV)
+//        controle/FILE-PROD.tsv (sortie de lot_fini) + REGISTRE-ZERO-OUBLI.tsv (toute ligne)
 //        coord-compte1/LOTS-OUBLIES.md (sections INTÉGRÉ / REMPLACÉ / ARCHIVE / REFUSÉ seulement)
 //  Sortie : SANS VERDICT (ni dedans, ni verdict) ; PÉRIMÉ (verdict posé sur un autre sha que la pointe = branche bougée
 //  après son verdict) ; total.  --md : tableaux Markdown.  --cles : clés lues par src/ (hors paie, hors bancs) absentes
@@ -27,10 +28,11 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|(^|\/)LohnAusgleichHinweis\.jsx$|(^|\/)LohnkostenAblage\.jsx$|(^|\/)docs\/schalter\/lohn-|(^|\/)src\/styles\/refonte\/lohn\.js$|(^|\/)dist\/.*lohn/i;
-export const estPaie = (p) => PAIE_NAME.test(String(p)) || /(^|\/)lohn/i.test(String(p));
+// 12:06Z (COORD2) : /lohn/i sur le CHEMIN ENTIER (lohn au milieu du nom compris : austrittLohnGlocke.js, *-lohn-*.md, …_lohn_rollen.sql)
+export const estPaie = (p) => PAIE_NAME.test(String(p)) || /lohn/i.test(String(p));
 
 export const EXCLUSIONS = [
-  ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
+  ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
   ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js",
   ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/LohnAusgleichHinweis.jsx",
   ":(exclude,icase,glob)**/LohnkostenAblage.jsx", ":(exclude,icase,glob)docs/schalter/lohn-*", ":(exclude,icase,glob)dist/*lohn*",
@@ -95,11 +97,14 @@ export function lireRegistres(git, bus) {
   }
   // 3) LOTS-OUBLIES : seulement les catégories qui valent verdict
   table(lire("coord-compte1/LOTS-OUBLIES.md"), "LOTS-OUBLIES", { garder: (s) => /INT[ÉE]GR|REMPLAC|ARCHIVE|REFUS/i.test(s) && !/V[ÉE]RIFIER|EN COURS/i.test(s) });
-  // 4) PRETS : lignes libres ; chaque nom de branche cité reçoit le premier sha qui le suit
-  for (const f of ["PRETS.md", "compte2/PRETS.md"]) {
+  // 4) PRETS / MESSAGES-C3 (lignes PRÊT…) et registres TSV de COORD2 (FILE-PROD = sortie de lot_fini, REGISTRE-ZERO-OUBLI :
+  //    toute ligne vaut verdict) — mêmes registres que controle_strict.py ; chaque nom de branche cité reçoit le 1er sha qui le suit
+  for (const f of ["PRETS.md", "compte2/PRETS.md", "compte3/MESSAGES-C3.md", "controle/FILE-PROD.tsv", "REGISTRE-ZERO-OUBLI.tsv"]) {
+    const tsv = f.endsWith(".tsv");
     for (const l of lire(f).split("\n")) {
-      if (!/PR[ÊE]T|REFUS|REMPLAC|ARCHIV/i.test(l)) continue;
-      const re = /[`*]?((?:origin\/)?(?:reprise\/)?[a-z0-9][a-z0-9._+-]*(?:\/[a-z0-9._+-]+)*-1[0-9]{3}[a-z]?)\b/gi;
+      if (!tsv && !/PR[ÊE]T|REFUS|REMPLAC|ARCHIV/i.test(l)) continue;
+      const re = tsv ? /(?:^|\t)((?:origin\/)?[a-z0-9][a-z0-9._+-]*(?:\/[a-z0-9._+-]+)*)(?=\t)/gi
+        : /[`*]?((?:origin\/)?(?:reprise\/)?[a-z0-9][a-z0-9._+-]*(?:\/[a-z0-9._+-]+)*-1[0-9]{3}[a-z]?)\b/gi;
       let m; const vus = new Set();
       while ((m = re.exec(l))) {
         const nom = normNom(m[1]); if (vus.has(nom)) continue; vus.add(nom);

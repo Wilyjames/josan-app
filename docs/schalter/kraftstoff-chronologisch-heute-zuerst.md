@@ -22,3 +22,5 @@ Ordre du propriétaire : « par ordre chronologique, du jour d'aujourd'hui aux j
 
 ## Retour arrière
 Retirer la clé de `read_from` : effet à la relecture de la carte (5 minutes).
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

@@ -16,7 +16,8 @@ Pour chaque branche `origin/*` (dernier commit ≥ depuis ; bus et essai exclus)
 Verdicts reconnus (lus par `git show <bus>:docs/plan-1217/<fichier>`) :
 - `compte3/VERDICTS-OUBLIES.md` et `compte3/verdicts/*.md` : ligne `| branche | sha | verdict | …` avec verdict non vide ;
 - `LIVRAISON-COMPLETE.md` §A (toutes les sections sauf « ## B. ») : ligne de tableau dont la 1re cellule est la branche et qui porte un mot de verdict ;
-- `PRETS.md` et `compte2/PRETS.md` : ligne PRÊT/REFUS/REMPLAC/ARCHIV qui cite la branche (sha = 1er sha qui suit le nom) ou le sha de sa pointe ;
+- `PRETS.md`, `compte2/PRETS.md`, `compte3/MESSAGES-C3.md` : ligne PRÊT/REFUS/REMPLAC/ARCHIV qui cite la branche (sha = 1er sha qui suit le nom) ou le sha de sa pointe ;
+- `controle/FILE-PROD.tsv` (sortie de `lot_fini.py`) et `REGISTRE-ZERO-OUBLI.tsv` : toute ligne qui cite la branche (mêmes registres que `controle_strict.py`) ;
 - `coord-compte1/LOTS-OUBLIES.md` : sections INTÉGRÉ / REMPLACÉ / ARCHIVE / REFUSÉ seulement (« À VÉRIFIER » et « EN COURS » ne valent pas verdict).
 
 États : `DEDANS-ESSAI`, `DEDANS-PROD`, `VERDICT`, **`PERIME`** (tous les verdicts portent un autre sha que la pointe actuelle = branche bougée après son verdict), **`SANS-VERDICT`**. La ligne `TOTAL` donne les compteurs ; le nombre SANS VERDICT va dans le POINT.

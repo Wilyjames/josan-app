@@ -16,3 +16,5 @@ Staging zuerst. Probe : eine vergebene Aufgabe mit `createdAt` älter als 24 h, 
 
 ## Rücksprung
 Eintrag entfernen. Der Browser übernimmt beim nächsten Rendern wieder ; die vom Server gelegten Glocken tragen dieselben Kennungen und werden von ihm weitergeführt.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).

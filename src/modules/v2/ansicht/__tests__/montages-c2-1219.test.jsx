@@ -119,6 +119,13 @@ describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", (
       const geaendert = a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i !== null);
       expect(geaendert.length, p).toBeLessThanOrEqual(4);
       for (const i of geaendert) expect(b[i], p).toMatch(/^import |v2SichtbarFuerIch|stammDazu|maxAlterFuer/);
+      // C2-BANCS-UNIQUES (I90), refait sur _montagesFremd (A8, compte 3) : le mot seul restait dans l'import si l'APPEL était retiré
+      // (mutation montages-stamm-retire VERTE) → chaque appel posé par le montage 7c62bc90a8 (« w( ») est encore appelé, au moins autant de fois.
+      for (const w of ["v2SichtbarFuerIch", "stammDazu", "maxAlterFuer"]) {
+        const n = (t) => t.split(`${w}(`).length - 1, am = (c) => { try { return execFileSync("git", ["show", `${c}:${p}`], { cwd: WURZEL, encoding: "utf8" }); } catch { return ""; } };
+        const gesetzt = n(am("7c62bc90a8")) - n(am("7c62bc90a8^"));
+        if (gesetzt > 0) expect(n(lies(p)) - n(am("7c62bc90a8^")), `${p} ${w}( appelé`).toBeGreaterThanOrEqual(gesetzt);
+      }
     }
   });
   it("pas de <select>, pas de px hors 1px dans les fichiers nouveaux", () => {

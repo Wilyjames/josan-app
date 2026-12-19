@@ -51,3 +51,5 @@ Die Karte von gestern, Byte für Byte (md5 auf der Basis 05c911c11: SSR, reine A
 - `src/lib/zwilling/__tests__/zwilling-was-waere-komplett-1204-tempo.test.js`
 - `src/modules/tagesbericht/__tests__/zwilling-was-waere-komplett-1204-browser.test.js` (Chromium 390 / 1280 × hell / dunkel ×
   vier Szenarien × zwei Dauern: kein Überlauf, Ziele ≥ 44 px, Kontrast AA, nur die eine Lesung)
+
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

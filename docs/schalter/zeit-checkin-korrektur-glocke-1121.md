@@ -30,3 +30,5 @@ Lokal zuerst, dann Staging, dann Produktion (M6, nach dem Ja von M3).
 
 ## Rücksprung
 Eintrag entfernen (oder ein anderer Wert als `"an"`). Nichts ist zu reparieren : schon gesendete Glocken bleiben beim Mitarbeiter lesbar.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

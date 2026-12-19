@@ -31,3 +31,5 @@ Sous chaque contrat (Unterkunft › Verträge & Zahlungen) :
 
 ## Bancs
 - `src/modules/unterkunft/__tests__/ba01-t10-kaution-schluessel.test.jsx` (8) : retenue avec motif obligatoire, historique des clés, proposition Lohn sans retenue, droits, protocole, écran allumé, AUS.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „unterkunft“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Verwaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6038` (`view==="unterkunft"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

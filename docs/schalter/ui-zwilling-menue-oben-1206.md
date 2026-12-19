@@ -25,3 +25,5 @@ Aucun intouchable touché (App.jsx, styles.js, roles.js, AuthGate.jsx, CSS commu
 
 **Banc.** `src/__tests__/m40w3-menu-zwilling-oben-1206/menu-zwilling-oben.test.js` (paires AUS, ordre AN, avec et sans
 « Nach Nutzung ordnen », Leitung et Büro sans Leitung ; paires MOBBAR AN = AUS avec et sans usage mesuré).
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:4227` (`gruppenOrdnen`).

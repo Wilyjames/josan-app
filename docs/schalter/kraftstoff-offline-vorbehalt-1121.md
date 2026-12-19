@@ -30,3 +30,5 @@ Zurück : `update public.app_config set value = value - 'kraftstoff:offline_vorb
 
 - `src/__tests__/m8-nuit-1121/fuelreq-ecart-vorbehalt-pglite.test.js` (22, Welt der Messung) : die 7 ÉCART, AUS Text unverändert / AN Vorbehalt, jedes Mal der Befund der Messung unverändert (rend, Schlange, Server, Rückkehr) ; 6 Zeugen online : Text unverändert ; Karte 7 Werte. Ohne die Änderung : 8 rot.
 - `src/__tests__/m8-nuit-1121/fuelreq-ecart-vorbehalt-ecrans.test.js` (6) : die fünf Erfolgstexte laufen über `mitVorbehalt`. Ohne die Änderung : 6 rot.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).

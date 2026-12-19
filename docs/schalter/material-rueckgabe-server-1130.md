@@ -42,3 +42,5 @@ sentinelle n'a peut-être pas tourné depuis le dernier fait). Un écart → ne 
 `update public.waechter_uhr set uebernommen = uebernommen || array['material-rueckgabe'] where id = 1 and not ('material-rueckgabe' = any (uebernommen));`
 **Éteindre** : la clé retirée suffit (le serveur rend {lauf:"aus"}, le navigateur reprend) ; `uebernommen` peut rester.
 **Banc** : `src/__tests__/audit-l6/v3-f2-material-rueckgabe-server-pglite.test.js`.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5554` (`MaterialWaechter`).

@@ -76,3 +76,5 @@ update public.app_config set value = value - 'kraftstoff:alarm_server' where key
 - `t40-regel-graph-rein` : le graphe de l'edge est pur.
 
 Mutants tués : 5 sur 5 (porte AN « ≠ aus », bereit ignoré, listeFuerAnfrage retirée, leitstandAus retiré, garde planung=tables retirée).
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

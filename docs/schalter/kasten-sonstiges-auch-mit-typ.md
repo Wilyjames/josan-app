@@ -19,3 +19,5 @@ ignoré : impossible de saisir un autre client.
 
 ## Retour arrière
 Retirer la clé de `read_from` : effet à la relecture de la carte (5 minutes).
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

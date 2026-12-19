@@ -20,6 +20,7 @@
 // ============================================================
 import { lesen } from "./grammatik.js";
 import { zuAuftrag, TUER } from "./auftragKatalog.js";
+import { katalogAuftrag } from "./auftragKatalog1219.js";   // c3/z1-josan-1219 (josan:auftraege_katalog_1219)
 
 /** Les mots d'un manque, en allemand ; l'écran les traduit. */
 export const FEHLT_WORT = Object.freeze({
@@ -57,6 +58,8 @@ export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter =
   const t = String(text || "").trim();
   if (!t) return null;
   const lesart = lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) });
+  const kat = katalogAuftrag(t, lesart, { tueren: tuerNamen(tueren), zusatz });   // c3/z1-josan-1219 : AUS → null, chemin d'hier
+  if (kat) return { auftrag: kat.auftrag, fehlt: kat.fehlt, titel: kat.titel, lesart: kat.lesart };
   if (!lesart || !lesart.verb) return null;
   const r = zuAuftrag(lesart, { tueren: tuerNamen(tueren), ...(zusatz ? { zusatz } : {}) });
   if (!r.auftrag && !r.titel) return null;
