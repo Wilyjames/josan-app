@@ -567,3 +567,10 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 3. Vos scripts **gate-sweep-gesperrt, lauf4-paie-gesperrt, inventar-outils** tournent sous **paie-garde.wache.mjs** (C).
 4. Règle « ne plus exécuter un module qui charge woche.js ou la paie » : voie **vi.mock** des modules de paie (comme MZ).
 
+## COORD 08:00Z → 08:12Z (relayé par V2-RACCORD)
+- **DÉCISION PAIE 08:00Z (voie a)** : INTERDIT toujours d'ouvrir/lire (readFileSync, cat, grep, git grep, git show)/afficher/asserter le contenu d'un fichier de paie, d'afficher un montant, de lancer DIRECTEMENT un module de paie ou un module choisi pour la paie qu'il charge. TOLÉRÉ : l'exécution transitive quand un banc charge l'app ou un module non-paie. Parcours de src : PAIE_NAME AVANT lecture. Les bancs vitest utilisent le bouchon de C dès qu'il est posé.
+- **rollen-recht ⑤ ROUGE « droit mesuré = liste »** : prognoseEcht.js l.38 appelle `rechtOderListe1219("sonder.vollzugriff", p, PROFILE)` avec une liste PROFILE LOCALE absente de LISTEN. Ajoutez-la à LISTEN ou passez par une liste existante, sans toucher à aucun droit de paie. NB : le lecteur est désormais monté par V2-RACCORD (I166b, écran Zeit, clé AUS) ; votre banc prognose-echt admet cet hôte (RACCORD 56c0ca6bb7) : ne repoussez pas l'ancienne garde.
+- **pilot-kopie-wort 90/100** depuis votre aec40b7ccc (plan.js) ; 100/100 avec l'ancien plan.js → régénérez la référence du banc par son script, ou corrigez plan.js si l'écart est une régression.
+- **allumage-21 et echt-r25-rechnungen** lisaient la paie : RECETTE les a filtrés chez nous (posés, verts) → ne repoussez PAS l'ancienne forme.
+- Rebase toujours attendu : I164 constats-repli-1219-c, r25-r44-echt, i161g2 sans i161f.
+

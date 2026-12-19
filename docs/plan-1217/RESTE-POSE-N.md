@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 1277b8f70f** (19.12 07:57Z, B : QUELLEN archi-1b, RECETTE a54/faisable + 567, MZ R-MA, SELBST lage-voll posés ; référence aus-octet-global = celle de la tête, celle de tete4 non prise ; 21 bancs verts UTC+Berlin) — rejeux seuls RACCORD
+**Tête de l'essai : 843dd21f65** (19.12 ~08:15Z, B : prod 5ad3b1a410 fusionnée (9deee3f0dd), I163d, SELBST R22 + 69a486331e, tri RACCORD 1-6, I166b 69f71ea64d, ROUGES einstellen-tempo + probe-streng, RALLUMAGE de468edd55, RECETTE paie-bancs 6e0e867136 + c2b 8fdffe5641, vertretung-porte 921c3eeb29, f4-fichen) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -89,10 +89,10 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | liste à venir de C | C | COORD 06:56Z |
 | ~~ziele-pglite ⑨~~ : RÉGLÉ — 9a1cec7170 posé (B 07:31Z), 16/16 UTC+Berlin, paie écartée par le nom avant lecture | V2-RACCORD | B 07:31Z |
 | ~~pilot-1218~~ : RÉGLÉ — 643d9432fd posé (B 07:32Z), 17/17 UTC+Berlin, git grep avec PAIE_AUSSCHLUSS (aveu RACCORD : 2 lancements avant correctif) | V2-RACCORD | B 07:32Z |
-| ueberwachung-r8.test.js (lit toutes les migrations .sql) et ueberwachung-r8-pglite (applique les migrations) | ? (signalé RACCORD 08:10Z) | RACCORD |
-| pilot-kopie-wort, moteurs-1216 prod et tete, prognose-echt, echt-r33 | compte 2 (B 07:52Z) | B |
-| ⚠ SYSTÉMIQUE (RACCORD 07:56Z) : backendFlag.js l.413 charge lohnEntscheide1111.js + lohn/lohnGruppeQuelle.js ; supabase.js → v2Zufuhr → … → lib/woche.js ; bestaetigung/monatSperre → abschluss → dokumentation → ~30 lohn/* : tout banc qui charge backendFlag/supabase EXÉCUTE de la paie | COORD (voie a/b/c) | RACCORD |
-| zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
+| ~~ueberwachung-r8-pglite~~ : RÉGLÉ (RECETTE paie-bancs-c2b 8fdffe5641, 7/7 UTC+Berlin, B 08:11Z) ; ueberwachung-r8.test.js | RECETTE (COORD 08:02Z) | RACCORD / B |
+| pilot-kopie-wort (90/100 : référence à régénérer par le compte 2), moteurs-1216-tete, moteurs-1216-prod (**sur la prod seulement**), prognose-echt (RÉGLÉ : PAIE_NAME RECETTE + hôte I166b admis, RACCORD 56c0ca6bb7 12/12) ; ~~echt-r33-i160d~~, ~~allumage-21~~ (132/132), ~~echt-r25~~ (11/11) : RÉGLÉS (B 08:11Z) | RECETTE (COORD 08:02Z) | B |
+| ~~⚠ SYSTÉMIQUE backendFlag/supabase → paie~~ : TRANCHÉ COORD 08:00Z voie (a) : exécution TRANSITIVE tolérée (app telle qu'en prod, rien affiché) ; interdit = ouvrir/lire/afficher/asserter un fichier de paie ou lancer un module de paie directement ; parcours de src : PAIE_NAME avant lecture ; bouchon vite/vitest de C reprise/c-paie-scripts-1219b 8b12d31f24 | COORD | COORD 08:00Z |
+| zeit.test (l.343 et l.358), garde-serveur, liens.mjs + les 12 scripts : corrigés sur la branche de C → PRÊT attendu de C | C (COORD 08:02Z) | B 08:02Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
 | ~~zielvier-echt-1219~~ : filtre la paie par le chemin avant de lire depuis TERRAIN 52a47037cd ; 12/12 UTC+Berlin (ohne-kopie-hotfix7 23/23 idem) | TERRAIN | B 07:25Z |
@@ -108,3 +108,7 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **Besoins C1 distribués (08:00Z)** : C ← I154m, I154l, I154j ; MZ ← I157d, I161f mz-kopie/01 ; SELBST ← I160e R22 ; RACCORD ← I163d (fait), I166b, I160e R09.
 - B 07:52Z : i161g2 6929cb0770 NON posé (contient i161f) → compte 2 rebase ; en attente de C : 3 bancs *gesperrt + inventar-outils. MZ 07:49Z : I157d et I161f SUSPENDUS (chaînes vers woche.js / lohnMineurs), attente décision COORD.
 - B 07:57Z : rallumage-r02 instable (1/3) → RECETTE. rollen-recht ⑤ : 22e appel rechnungenEcht.js (COMPTE2 fea5550e9b) et 23e prognoseEcht.js (COMPTE2 183a307568) → compte 2 : attendu = 23 ; le banc rollen-recht lit lui-même la paie (l.158) → à corriger (PAIE_NAME avant lecture). Sortis de la liste « lit la paie » : audit54, faisable, recette, lot6-konvergenz, reinheit, schalter-reinheit.
+- **08:00Z → 08:15Z** : prod 5ad3b1a410 posée sur l'essai (B 9deee3f0dd). ~~rallumage-r02~~ stabilisé (RALLUMAGE de468edd55, 49/49). rollen-recht ⑤ : attendu 23 + PAIE_NAME → 37/38, ROUGE restant : prognoseEcht.js l.38 PROFILE local hors LISTEN → compte 2 (REPONSES). c2-gate-sweep-gesperrt, lauf4-paie-gesperrt, inventar-outils : attendent la wache de C. r2-kreuz f489f5e9f1 NON posé (embarque la correction V2 R2) → QUELLEN, banc seul attendu ; vertretung-porte non lancé (parcours sans maLohnSicht) → QUELLEN. app-pruefen ④ (monde démo) ROUGE ATTENDU jusqu'à netzVerlauf (ROUGES). Non posés : I164 constats-repli-c, r25-r44-echt (rebase compte 2).
+- **PRÊTS RACCORD** : HOTFIX UUID reprise/hotfix-uuid-vide-1219 cea3d43f3d (base PROD 5ad3b1a410, COORD) ; R09 reprise/raccord-r09-fahrer-1219 fae50f4bb0 (COORD ; c2-cles ligne de compte à rebaser après SELBST R22) ; suivis reprise/raccord-suivis-1219 56c0ca6bb7 (fiche I163d sha + banc prognose-echt, B).
+- **A27 (ROUGE préexistant)** : f4-bearbeitet-gerade-fichen « 2 éléments dans App.jsx » sur 69f71ea64d et fae50f4bb0 ; l'essai 843dd21f65 fusionne f4-fichen-attendu-1219 a12fcaef1a → à rejouer.
+
