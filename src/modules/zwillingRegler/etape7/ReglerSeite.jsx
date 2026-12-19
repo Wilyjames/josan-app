@@ -19,7 +19,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";   // LE PORTAIL (n°301) : le panneau plein écran du Regler va au corps, après un clic — sur place, un parent à container-type/backdrop-filter recadrerait le voile.
 import { tt } from "../../../i18n.js";
-import { BUERO_PROFILE } from "../stand.js";
+import { BUERO_PROFILE } from "../stand.js"; import { listeSoll1219, listeSollText1219, kachelOhneSoll1219 } from "./zieleSoll1219.js";   // AUDIT-SELBST D5 (fix:ziele_soll_1219 ; AUS : à l'octet)
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
 import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { Titulare, DossierWahl, ReglerBreit } from "../conceptReste/ReglerReste.jsx";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
@@ -221,13 +221,13 @@ function Ziele({ daten, P, melden, neu, zielStart, kette = null }) {
       <ul className="zrg-raster">
         {ziele.map((z) => {
           const q = z.ist && z.ist.quote;
-          const soll = z.soll != null ? Number(z.soll) : 90;
+          const soll = listeSoll1219(z);
           return (
             <li key={z.modell}>
               <button type="button" className="zrg-ziel" data-ziel={z.modell} onClick={() => setModell(z.modell)}>
                 <b>{z.name}</b>
                 <div className="zrg-balken" {...(ton(q, soll) ? { "data-ton": ton(q, soll) } : {})}><i style={{ width: `${Math.max(0, Math.min(100, q || 0))}%` }} /></div>
-                <span>{q == null ? tt("Keine Schritte in den letzten 4 Wochen") : `${tt("Ist")} ${zahl(q)} % · ${tt("Soll")} ${zahl(soll)} %${z.soll == null ? ` (${tt("abgeleitet")})` : ""}`}</span>
+                <span>{q == null ? tt("Keine Schritte in den letzten 4 Wochen") : `${tt("Ist")} ${zahl(q)} % · ${listeSollText1219(z, soll, zahl, tt)}`}</span>
               </button>
             </li>
           );
@@ -276,7 +276,7 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
       <div className="zrg-block-kopf"><h3 style={{ margin: 0, fontSize: "var(--tbd-t-lg)" }}>{z.name}</h3><span className="zrg-meta">{tt("Schritte fristgerecht · letzte 4 Wochen")}</span></div>
       <ul className="zrg-kacheln" aria-label={tt("Ziel")}>
         <li className="zrg-kachel" data-kachel="ist"><strong>{z.ist && z.ist.quote != null ? `${zahl(z.ist.quote)} %` : "–"}</strong><span>{tt("Ist")}</span><small>{z.ist && z.ist.anzahl ? `${z.ist.spaet} ${tt("von")} ${z.ist.anzahl} ${tt("zu spät")}` : tt("Keine Messung")}</small></li>
-        <li className="zrg-kachel" data-kachel="soll"><strong>{sollWert != null ? `${zahl(sollWert)} %` : "–"}</strong><span>{tt("Soll")}</span><small>{tt(HERKUNFT[z.soll && z.soll.herkunft] || "")}</small></li>
+        <li className="zrg-kachel" data-kachel="soll"><strong>{sollWert != null ? `${zahl(sollWert)} %` : kachelOhneSoll1219(tt)}</strong><span>{tt("Soll")}</span><small>{tt(HERKUNFT[z.soll && z.soll.herkunft] || "")}</small></li>
         <li className="zrg-kachel" data-kachel="erreichbar"><strong>{z.erreichbar != null ? `${zahl(z.erreichbar)} %` : "–"}</strong><span>{tt("Erreichbar")}</span><small>{tt(z.erreichbar != null ? "Mittel der 4 besten Wochen" : "Zu wenig Verlauf")}</small></li>
         <li className="zrg-kachel" data-kachel="schritte"><strong>{(z.parameter || []).length}</strong><span>{tt("Stellschrauben")}</span><small>{tt("Fristen der Schritte")}</small></li>
       </ul>
