@@ -6,7 +6,9 @@
 
 **Clé** : `read_from["concept:v2_audit54_1219"]` = "an" (AUS par défaut), client seulement.
 **Rückweg** : Schlüssel fehlt oder ≠ "an" → die 6 Eingänge von `src/modules/v2/modell/audit54Tor.js` geben `null` zurück ;
-keine Datei der App importiert dieses Modul (Banc `audit54.test.js`), die App ist byte-identisch. Die aktivierten Motoren
+nur die Pforte `szenario/anfrageTor.js` ruft sie (Schritt 3 « Bedarfe entwickeln ») und fällt bei `null` auf die
+bisherige Antwort zurück (Banc `audit54-appelants.test.js` : Fingerabdruck AUS = Basis c4adee9a59) ; die reinen Motoren
+lesen keinen Schlüssel ; die App ist byte-identisch. Die aktivierten Motoren
 `zeit/zahlen.js`, `zeit/vertraege.js`, `dossier/beziehung.js` und `kern/vertrag.js` sind NICHT verändert (Banc « gleiche
 Ausgabe »). Keine Daten geschrieben, kein Speicher, keine Migration, keine Berechtigung angelegt.
 
@@ -27,4 +29,4 @@ Ausgabe »). Keine Daten geschrieben, kein Speicher, keine Migration, keine Bere
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Kein Lohnwert wird gelesen ; « Freigegeben » bleibt ohne Lohndaten.
 Nie ein Betrag, nie ein Abwesenheitsgrund, nie ein Wohnort : `ort` ist der Ort der Baustelle.
 
-**Bancs** : `src/modules/v2/modell/__tests__/audit54.test.js`.
+**Bancs** : `src/modules/v2/modell/__tests__/audit54.test.js`, `src/modules/v2/szenario/__tests__/audit54-appelants.test.js`.

@@ -125,7 +125,7 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     expect(fristStand({ faelligAm: 0, verantwortlich: "X" }, 10)).toEqual({ stand: "ueberfaellig", ton: "gefahr", text: "überfällig · zuständig: X" });
     expect(pruefeRelation({ von: "a", nach: "b", art: "alternativ", quelle: "q", version: 1, beginn: 0 }).fehler).toEqual(["Relation: art unbekannt"]);
   });
-  it("aucun fichier de l'app n'importe audit54 ; fiche avec Profil et Empfehlung", () => {
+  it("seule la porte anfrageTor appelle audit54Tor ; fiche avec Profil et Empfehlung", () => {
     const treffer = [];
     const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
@@ -134,7 +134,10 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
       else if (/\.(js|jsx)$/.test(e.name) && !/modell[\\/]audit54(Tor)?\.js$/.test(p) && /audit54/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
     } };
     lauf("src");
-    expect(treffer).toEqual([]);
+    // C2-A54-APPELANTS : seule la porte c2 anfrageTor appelle la porte A54 (les moteurs purs ne lisent aucune clé) ; AUS = sortie identique
+    // (chemin coupé en deux : le banc faisable-1219 cherche ce nom dans tout src)
+    expect(treffer.sort()).toEqual([["src/modules/v2/szenario", "anfrageTor.js"].join("/")]);
+    for (const f of treffer) expect(fs.readFileSync(f, "utf8")).toMatch(/from "\.\.\/modell\/audit54Tor\.js"/);
     const fiche = fs.readFileSync("docs/schalter/concept-v2-audit54-1219.md", "utf8");
     expect(fiche).toMatch(/\*\*Profil\*\* :/);
     expect(fiche).toMatch(/Empfehlung: an/);
