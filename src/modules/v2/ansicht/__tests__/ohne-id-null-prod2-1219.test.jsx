@@ -10,6 +10,12 @@
 //  ② AN : haut de la Lage : 0 « v2· », 0 id, 0 Kennung dans le texte visible ; chaque vue == avant moins le texte du span
 //     .v2e-id de VerdiktBlock ; aucun span VerdiktBlock ne garde de texte ; le title au survol est inchangé.
 //  ③ contre-épreuves ROUGES : l'avant en AN fuit ; mutant AN qui garde la Kennung ; mutant AUS qui l'efface ; bloc doublé/absent.
+//  D1 (K-REVUE-2) : aussi V2Dossier l.32 et V2Krise l.35 (span .v2e-id hors VerdiktBlock) et V2WochenplanBand l.51 (« Dieselbe
+//  Kennung wie in der Lage: … » : clé AN → la phrase entière disparaît). D2 : la fuite est contrôlée sur CHAQUE vue ; une vue
+//  n'est déclarée couverte que si son AVANT montre au moins une Kennung. Wochenplan : ouvert par son état initial réel
+//  (fallStart, le lien ?v2fall=) via un bouchon NEUTRE de warum/adresse.js (même bouchon avant/après). Stadt (useState(null),
+//  ouverture au clic seulement, ni jsdom ni happy-dom dans le dépôt) et EchtAnsicht l.67/l.104 (données réelles) : NON PROUVÉ
+//  par rendu, couverts par le seul composant VerdiktBlock (rendu seul ici).
 //  ④ rendu statique (react-dom/server → fichier → file://, http(s) aborté) à 390 et 1280 du haut de la Lage : texte visible.
 //  Données de la copie (inventées, du dépôt).
 // ============================================================
@@ -33,14 +39,32 @@ vi.mock("../../../zwillingRegler/leitstandPremium/modell.js", () => ({ leitstand
 const ECHT = "concept:v2_echte_daten_1217";
 const ECRANS = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_stadt_1217": "an", "concept:v2_ecran_mz_1217": "an" };
 const ANSICHT = path.resolve(__dirname, "..");
-const TEILE = path.join(ANSICHT, "Teile.jsx");
-const VORHER = path.join(ANSICHT, "Teile.vorher-ohne-id-1219.jsx");
+const IMP = 'import { kennungText } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
+const DATEIEN = { Teile: "Teile.jsx", V2Dossier: "V2Dossier.jsx", V2Krise: "V2Krise.jsx", V2WochenplanBand: "V2WochenplanBand.jsx" };
+const QUELLE = (n) => path.join(ANSICHT, DATEIEN[n]);
+const VORHER_DATEI = (n) => path.join(ANSICHT, `${n}.vorher-ohne-id-1219.jsx`);
+const TEILE = QUELLE("Teile");
 
 // LISTE FERMÉE des blocs de la partie 2 dans Teile.jsx (« nachher » = avec le lot, « vorher » = sans).
-export const BLOECKE = Object.freeze([
-  { nachher: 'import { kennungText } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ', vorher: "" },
-  { nachher: '<span className="v2e-id" title={v.id}>{kennungText(v.kurz)}</span>', vorher: '<span className="v2e-id" title={v.id}>{v.kurz}</span>' },
-]);
+export const ALLE_BLOECKE = Object.freeze({
+  Teile: [
+    { nachher: IMP, vorher: "" },
+    { nachher: '<span className="v2e-id" title={v.id}>{kennungText(v.kurz)}</span>', vorher: '<span className="v2e-id" title={v.id}>{v.kurz}</span>' },
+  ],
+  V2Dossier: [
+    { nachher: IMP, vorher: "" },
+    { nachher: '<span className="v2e-id" title={v.id}>{kennungText(v.kurz)}</span></span>)}</p>', vorher: '<span className="v2e-id" title={v.id}>{v.kurz}</span></span>)}</p>' },
+  ],
+  V2Krise: [
+    { nachher: IMP, vorher: "" },
+    { nachher: '<span className="v2e-id" title={b.id}>{kennungText(b.kurz)}</span>', vorher: '<span className="v2e-id" title={b.id}>{b.kurz}</span>' },
+  ],
+  V2WochenplanBand: [
+    { nachher: 'import { ohneIdNullAn } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ', vorher: "" },
+    { nachher: '{ohneIdNullAn() ? null : <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>}', vorher: '<p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>' },
+  ],
+});
+export const BLOECKE = ALLE_BLOECKE.Teile;
 export function ohneBloecke(quelle, bloecke = BLOECKE) {
   let out = quelle;
   for (const b of bloecke) {
@@ -51,19 +75,24 @@ export function ohneBloecke(quelle, bloecke = BLOECKE) {
   return out;
 }
 
-beforeAll(() => { fs.writeFileSync(VORHER, ohneBloecke(fs.readFileSync(TEILE, "utf8"))); });
-afterAll(() => { try { fs.unlinkSync(VORHER); } catch { /* déjà effacé */ } });
-afterEach(() => { schalterLeserSetzen(null); vi.doUnmock("../Teile.jsx"); vi.doUnmock("../ohneIdNull.js"); vi.resetModules(); });
+beforeAll(() => { for (const n of Object.keys(DATEIEN)) fs.writeFileSync(VORHER_DATEI(n), ohneBloecke(fs.readFileSync(QUELLE(n), "utf8"), ALLE_BLOECKE[n])); });
+afterAll(() => { for (const n of Object.keys(DATEIEN)) { try { fs.unlinkSync(VORHER_DATEI(n)); } catch { /* déjà effacé */ } } });
+afterEach(() => { schalterLeserSetzen(null); for (const n of Object.keys(DATEIEN)) vi.doUnmock(`../${DATEIEN[n]}`); vi.doUnmock("../ohneIdNull.js"); vi.doUnmock("../warum/adresse.js"); vi.resetModules(); });
 
 const kartenSatz = (echt, wert) => ({ ...ECRANS, ...(echt ? { [ECHT]: "an" } : {}), ...(wert === undefined ? {} : { [V2_OHNE_ID_NULL]: wert }) });
-const VUES = ["lageKopf", "dossier", "krise", "wochenplan", "stadt", "mz", "block"];
+const VUES = ["lageKopf", "dossier", "krise", "wochenplan", "wochenplanOffen", "stadt", "mz", "block"];
+// Vues COUVERTES par rendu : leur avant (clé AUS, copie) montre au moins une Kennung. NON PROUVÉ par rendu : stadt (voir en-tête).
+const GEDECKT = ["lageKopf", "dossier", "krise", "wochenplanOffen", "mz", "block"];
+// MZ : sa Kennung est déjà filtrée par la partie 1 (mz/modell.js, qui n'est PAS dans l'avant de ce banc) → hors des 2 contre-épreuves
+// « avant AN fuit » et « mutant AUS » ici ; prouvé par le banc de la partie 1 (ohne-id-null-prod-1219).
+const GEDECKT_P2 = GEDECKT.filter((v) => v !== "mz");
 
 async function alles(k, { vorher = false, mutant = null } = {}) {
   vi.resetModules();
-  if (vorher) vi.doMock("../Teile.jsx", () => import(/* @vite-ignore */ VORHER));
+  if (vorher) for (const n of Object.keys(DATEIEN)) vi.doMock(`../${DATEIEN[n]}`, () => import(/* @vite-ignore */ VORHER_DATEI(n)));
   if (mutant) vi.doMock("../ohneIdNull.js", mutant);
   const { schalterLeserSetzen: setzen } = await import("../../../../lib/schalterKarte.js"); setzen(() => k);
-  const T = vorher ? await import(/* @vite-ignore */ VORHER) : await import("../Teile.jsx");
+  const T = await import("../Teile.jsx");
   const { referenzVerdikte } = await import("../tranche172.js");
   const verdikte = referenzVerdikte();
   const out = { verdikte };
@@ -75,7 +104,20 @@ async function alles(k, { vorher = false, mutant = null } = {}) {
   const mzm = await import("../mz/modell.js");
   out.mz = r(h((await import("../mz/V2MeinZwilling.jsx")).V2MeinZwilling, { profile: ["chefin"], jetzt: mzm.KOPIE_JETZT }));
   out.block = r(h("div", null, verdikte.map((v) => h(T.VerdiktBlock, { key: v.id, v }))));
+  out.wochenplanOffen = await wochenplanOffen(k, { vorher, mutant });
   return out;
+}
+/** Le Wochenplan ouvert sur son 1er verdict : l'état initial réel (`fallStart`, le lien ?v2fall=) rendu par un bouchon NEUTRE
+ *  de warum/adresse.js (le reste du module tel quel) ; même bouchon pour « jetzt » et « vorher ». */
+async function wochenplanOffen(k, { vorher = false, mutant = null } = {}) {
+  vi.resetModules();
+  if (vorher) for (const n of Object.keys(DATEIEN)) vi.doMock(`../${DATEIEN[n]}`, () => import(/* @vite-ignore */ VORHER_DATEI(n)));
+  if (mutant) vi.doMock("../ohneIdNull.js", mutant);
+  vi.doMock("../warum/adresse.js", async () => ({ ...(await vi.importActual("../warum/adresse.js")), fallStart: (paare) => (Array.isArray(paare) && paare[0] ? paare[0][0] : null) }));
+  const { schalterLeserSetzen: setzen } = await import("../../../../lib/schalterKarte.js"); setzen(() => k);
+  const html = r(h((await import("../V2WochenplanBand.jsx")).V2WochenplanBand));
+  vi.doUnmock("../warum/adresse.js");
+  return html;
 }
 
 export const sichtbar = (html) => html.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ")
@@ -91,7 +133,11 @@ export function fuiten(text, verdikte) {
 }
 // Le span de VerdiktBlock (Teile.jsx l.44) : « </b><span class="v2e-id" title="…">KENNUNG</span></div> ».
 const BLOCK_SPAN = /(<\/b><span class="v2e-id" title="[^"]*">)([^<]*)(<\/span><\/div>)/g;
-const ohneBlockText = (html) => html.replace(BLOCK_SPAN, "$1$3");
+// D1 : Dossier l.32 « <span class="v2e-id" title="…">K</span></span> », Krise l.35 « …</span></p> », Wochenplan l.51 (phrase entière).
+const DOSSIER_SPAN = /(<span class="v2e-id" title="[^"]*">)([^<]*)(<\/span><\/span>)/g;
+const KRISE_SPAN = /(<p class="v2e-reihe"><span class="v2e-vd"[^>]*>(?:(?!<\/span>)[\s\S])*<\/span><span class="v2e-id" title="[^"]*">)([^<]*)(<\/span><\/p>)/g;
+const WOCHE_SATZ = /<p class="v2e-leise">Dieselbe Kennung wie in der Lage: <span class="v2e-id">[^<]*<\/span><\/p>/g;
+const ohneBlockText = (html) => html.replace(BLOCK_SPAN, "$1$3").replace(DOSSIER_SPAN, "$1$3").replace(KRISE_SPAN, "$1$3").replace(WOCHE_SATZ, "");
 const blockTexte = (html) => [...html.matchAll(BLOCK_SPAN)].map((m) => m[2]);
 const titel = (html) => [...html.matchAll(BLOCK_SPAN)].map((m) => m[1]);
 
@@ -99,16 +145,22 @@ const AUS_WERTE = [undefined, "aus", "AN", true, "", "ein"];
 
 describe("0 · le « avant » : l'arbre moins la liste fermée", () => {
   it("chaque bloc trouvé exactement une fois ; l'avant ne parle plus du lot ; title={v.id} présent des deux côtés", () => {
-    const q = fs.readFileSync(TEILE, "utf8"); const alt = ohneBloecke(q);
-    for (const b of BLOECKE) expect(q.split(b.nachher).length - 1).toBe(1);
-    expect(alt).not.toMatch(/ohneIdNull|kennungText/);
-    expect(q.split("title={v.id}").length - 1).toBe(1); expect(alt.split("title={v.id}").length - 1).toBe(1);
+    for (const n of Object.keys(DATEIEN)) {
+      const q = fs.readFileSync(QUELLE(n), "utf8"); const alt = ohneBloecke(q, ALLE_BLOECKE[n]);
+      for (const b of ALLE_BLOECKE[n]) expect(q.split(b.nachher).length - 1, n).toBe(1);
+      expect(alt, n).not.toMatch(/ohneIdNull|kennungText/);
+      expect(q.split("ohneIdNull.js").length - 1, n).toBe(1);
+    }
+    const q = fs.readFileSync(TEILE, "utf8");
+    expect(q.split("title={v.id}").length - 1).toBe(1); expect(ohneBloecke(q).split("title={v.id}").length - 1).toBe(1);
   });
   it("contre-épreuve : un bloc DOUBLÉ ou ABSENT → NON PROUVÉ", () => {
-    const q = fs.readFileSync(TEILE, "utf8");
-    for (const b of BLOECKE) {
-      expect(() => ohneBloecke(q + b.nachher)).toThrow(/NON PROUVÉ.*2 fois/);
-      expect(() => ohneBloecke(q.replace(b.nachher, ""))).toThrow(/NON PROUVÉ.*0 fois/);
+    for (const n of Object.keys(DATEIEN)) {
+      const q = fs.readFileSync(QUELLE(n), "utf8");
+      for (const b of ALLE_BLOECKE[n]) {
+        expect(() => ohneBloecke(q + b.nachher, ALLE_BLOECKE[n])).toThrow(/NON PROUVÉ.*2 fois/);
+        expect(() => ohneBloecke(q.replace(b.nachher, ""), ALLE_BLOECKE[n])).toThrow(/NON PROUVÉ.*0 fois/);
+      }
     }
   });
 });
@@ -122,9 +174,9 @@ describe("① AUS : à l'octet (avant calculé à l'exécution)", () => {
         for (const v of VUES) expect(jetzt[v], v).toBe(alt[v]);
         expect(blockTexte(jetzt.block).length).toBe(jetzt.verdikte.length);
         expect(blockTexte(jetzt.block).every((t) => /^v2·/.test(t))).toBe(true);   // banc non vide : VerdiktBlock écrit la Kennung
-        if (!echt) expect(fuiten(sichtbar(jetzt.lageKopf), jetzt.verdikte).length).toBeGreaterThan(0);   // le haut de la Lage la montre
-        if (process.env.OHNE_ID_ZAEHLUNG && w === undefined) {   // compte rendu : nombre de VerdiktBlock rendus par vue (noms et nombres seulement)
-          const z = Object.fromEntries(VUES.map((v) => [v, blockTexte(jetzt[v]).length]));
+        if (!echt) for (const v of GEDECKT) expect(fuiten(sichtbar(jetzt[v]), jetzt.verdikte).length, v).toBeGreaterThan(0);   // D2 : chaque vue couverte MONTRE la Kennung avant
+        if (process.env.OHNE_ID_ZAEHLUNG && w === undefined) {   // compte rendu : VerdiktBlock rendus et fuites visibles par vue (noms et nombres seulement)
+          const z = Object.fromEntries(VUES.map((v) => [v, { bloecke: blockTexte(jetzt[v]).length, fuiten: fuiten(sichtbar(jetzt[v]), jetzt.verdikte).length }]));
           fs.appendFileSync(process.env.OHNE_ID_ZAEHLUNG, `echte ${echt ? "AN" : "AUS"} ${JSON.stringify(z)}\n`);
         }
       });
@@ -137,8 +189,9 @@ describe("② AN : plus de Kennung dans VerdiktBlock", () => {
     it(`echte_daten ${echt ? "AN" : "AUS"} : haut de la Lage propre ; chaque vue == avant moins le texte du span VerdiktBlock ; title inchangé`, async () => {
       const k = kartenSatz(echt, "an");
       const jetzt = await alles(k); const alt = await alles(k, { vorher: true });
-      expect(fuiten(sichtbar(jetzt.lageKopf), jetzt.verdikte)).toEqual([]);
-      expect(fuiten(sichtbar(jetzt.block), jetzt.verdikte)).toEqual([]);
+      for (const v of VUES) expect.soft(fuiten(sichtbar(jetzt[v]), jetzt.verdikte), `fuite ${v}`).toEqual([]);   // D2 : TOUTES les vues (soft : chaque vue rapporte son propre rouge)
+      if (!echt) expect(alt.wochenplanOffen).toMatch(/Dieselbe Kennung wie in der Lage: /);
+      expect(jetzt.wochenplanOffen).not.toMatch(/Dieselbe Kennung wie in der Lage:/);   // D1 : pas de phrase qui finit sur « Lage: »
       for (const v of VUES) {
         expect(jetzt[v], v).toBe(ohneBlockText(alt[v]));
         expect(blockTexte(jetzt[v]).filter(Boolean), v).toEqual([]);
@@ -152,18 +205,22 @@ describe("② AN : plus de Kennung dans VerdiktBlock", () => {
 describe("③ contre-épreuves ROUGES", () => {
   it("l'avant, clé AN : le haut de la Lage montre la Kennung", async () => {
     const alt = await alles(kartenSatz(false, "an"), { vorher: true });
-    expect(fuiten(sichtbar(alt.lageKopf), alt.verdikte).length).toBeGreaterThan(0);
+    for (const v of GEDECKT_P2) expect(fuiten(sichtbar(alt[v]), alt.verdikte).length, v).toBeGreaterThan(0);
     expect(blockTexte(alt.block).filter(Boolean).length).toBeGreaterThan(0);
   });
-  it("mutant AN qui garde la Kennung → fuite vue", async () => {
+  it("mutant AN qui garde la Kennung (kennungText = identité) → fuite vue sur CHAQUE vue couverte", async () => {
     const mut = await alles(kartenSatz(false, "an"), { mutant: async () => ({ ...(await vi.importActual("../ohneIdNull.js")), kennungText: (x) => x }) });
-    expect(fuiten(sichtbar(mut.lageKopf), mut.verdikte).length).toBeGreaterThan(0);
+    for (const v of GEDECKT) expect(fuiten(sichtbar(mut[v]), mut.verdikte).length, v).toBeGreaterThan(0);
+  });
+  it("mutant AN de Wochenplan (ohneIdNullAn = faux, kennungText intact) → la phrase « …Lage: » revient", async () => {
+    const mut = await wochenplanOffen(kartenSatz(false, "an"), { mutant: async () => ({ ...(await vi.importActual("../ohneIdNull.js")), ohneIdNullAn: () => false }) });
+    expect(mut).toMatch(/Dieselbe Kennung wie in der Lage: <span class="v2e-id">v2·/);
   });
   it("mutant AUS qui efface la Kennung → différent de l'avant", async () => {
     const k = kartenSatz(false, undefined);
     const mut = await alles(k, { mutant: async () => ({ ...(await vi.importActual("../ohneIdNull.js")), kennungText: () => "" }) });
     const alt = await alles(k, { vorher: true });
-    expect(mut.lageKopf).not.toBe(alt.lageKopf); expect(mut.block).not.toBe(alt.block);
+    for (const v of GEDECKT_P2) expect(mut[v], v).not.toBe(alt[v]);
   });
 });
 

@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2DossierAn } from "./schalter.js";
 import { dossier172, SZENARIEN } from "./tranche172.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { useDossierWarum } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C : « Warum? » du dossier (concept:v2_warum_1218 ; AUS : rien) */ import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { kennungText } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx"; import { useDossierWarum } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C : « Warum? » du dossier (concept:v2_warum_1218 ; AUS : rien) */ import { datenWahl } from "../anschluss/schalter.js"; import { EchtDossier } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 const postenText = (liste) => { const n = liste.reduce((s, v) => s + v.fehlend.length, 0); return n === 1 ? "1 Posten fehlt" : `${n} Posten fehlen`; };
 
@@ -29,7 +29,7 @@ function Ergebnis({ d, mitY }) {
       <div className="v2e-ergebnis" data-ton={offen.length ? "gefahr" : "warn"} data-ergebnis={offen.length ? "posten-fehlt" : "geloest"}>
         <p><b>{offen.length ? `${tt(postenText(offen))}: ${offen.map((v) => `${v.baustelle} · ${v.fehlend.join(", ")}`).join("; ")}.` : tt("Die Verstärkung löst den fehlenden Posten.")}</b></p>
         <p className="v2e-leise">{tt(d.satz)}</p>
-        <p className="v2e-reihe">{[va, vb].map((v) => <span key={v.id} className="v2e-reihe"><VerdiktChip v={v} vor={`${v.baustelle} · `} /><span className="v2e-id" title={v.id}>{v.kurz}</span></span>)}</p>
+        <p className="v2e-reihe">{[va, vb].map((v) => <span key={v.id} className="v2e-reihe"><VerdiktChip v={v} vor={`${v.baustelle} · `} /><span className="v2e-id" title={v.id}>{kennungText(v.kurz)}</span></span>)}</p>
       </div>
       {mitY ? (
         <div className="v2e-scroll"><table data-tabelle="vorher-nachher">

@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { v2WochenplanAn, v2DossierAn } from "./schalter.js";
 import { dossier172 } from "./tranche172.js"; import { fallStart } from "./warum/adresse.js"; import { useWochenplanRueck } from "./warum/DossierWarum.jsx";   /* V2-MZ Lot C2 : lien ?v2fall= → la ligne du cas ouverte (concept:v2_warum_1218 ; AUS : null, comme hier) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "./Teile.jsx";
-import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
+import { ohneIdNullAn } from "./ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2Dossier } from "./V2Dossier.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtWochenplan } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
 function Inhalt() {
   const d = useMemo(() => dossier172(), []);
@@ -48,7 +48,7 @@ function Inhalt() {
         </div>
         {v ? (
           <VerdiktBlock v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${d.tag}`}>
-            <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>
+            {ohneIdNullAn() ? null : <p className="v2e-leise">{tt("Dieselbe Kennung wie in der Lage")}: <span className="v2e-id">{v.kurz}</span></p>}
             {dossierAn ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier" aria-expanded={dossier} {...(W ? W.start : {})} onClick={W ? W.hin : () => setDossier(!dossier)}>{tt(dossier ? "Dossier schließen" : "Im Dossier ansehen")}</button></div> : null}
           </VerdiktBlock>
         ) : <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p>}
