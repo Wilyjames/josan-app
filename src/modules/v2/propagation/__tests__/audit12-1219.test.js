@@ -29,10 +29,10 @@ describe("clé concept:v2_audit_12_1219 · AUS = identique", () => {
     ];
     for (const [d, o] of fall) for (const k of [null, {}, { [V2_AUDIT_12_SCHALTER]: "aus" }]) expect(signaleNachAudit12(d, o, k)).toEqual(signaleBilden(d, o));
   });
-  it("personne n'importe audit12.js ; index.js du moteur ne l'exporte pas", () => {
+  it("seul anschluss/signale.js importe audit12.js (#149(3) 3f95ea3634) ; index.js du moteur ne l'exporte pas", () => {
     const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : alle(p)) : (/\.(m?jsx?)$/.test(n) ? [p] : []); });
     const importeure = alle(join(SRC, "src")).filter((f) => !f.endsWith("audit12.js") && /audit12(\.js)?["']/.test(readFileSync(f, "utf8")));
-    expect(importeure).toEqual([]);
+    expect(importeure.map((f) => f.slice(SRC.length).replace(/^\/+/, ""))).toEqual(["src/modules/v2/anschluss/signale.js"]);   // A12-garde (19.12) : l'importeur exact, pas plus
     expect(readFileSync(join(SRC, "src/modules/v2/propagation/index.js"), "utf8")).not.toMatch(/audit12/);
   });
 });

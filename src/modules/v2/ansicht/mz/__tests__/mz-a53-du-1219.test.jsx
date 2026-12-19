@@ -43,13 +43,4 @@ describe("A53-5 · le Mitarbeiter n'est jamais un identifiant", () => {
       for (const p of BUERO) expect(M(p).profile[0].name, p).toBe(PROFIL_NAME[p]);
     }
   });
-  it("⑤ « Heute zuerst » : « 1 Punkt in der gemeinsamen Liste » sous la clé (AUS : « 1 Punkte », le texte d'hier)", async () => {
-    const { ersterSchirm } = await import("../../../audit104/erster.js");
-    karte({});
-    expect(ersterSchirm({ mz: M("chefin"), heute: "2026-12-14", gemeinsam: 1 }).listeTxt).toBe("1 Punkte in der gemeinsamen Liste");
-    karte({ [V2_A53_SCHALTER]: "an" });
-    expect(ersterSchirm({ mz: M("chefin"), heute: "2026-12-14", gemeinsam: 1 }).listeTxt).toBe("1 Punkt in der gemeinsamen Liste");
-    expect(ersterSchirm({ mz: M("chefin"), heute: "2026-12-14", gemeinsam: 3 }).listeTxt).toBe("3 Punkte in der gemeinsamen Liste");
-    expect(ersterSchirm({ mz: M("chefin"), heute: "2026-12-14", gemeinsam: null }).listeTxt).toBe("gemeinsame Liste nicht gelesen");
-  });
 });

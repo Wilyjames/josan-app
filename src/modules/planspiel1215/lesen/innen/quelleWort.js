@@ -8,8 +8,10 @@
 //  qui ne sont pas importables ici : autres clés, et appZwilling tire la semaine.)
 // ============================================================
 export const QUELLE_WORT = Object.freeze({
+  ablaufStufen: "Stufen der Abläufe",
   antraege: "Anträge",
   auditmappen: "Auditmappen",
+  auftraege: "Aufträge",
   baustellen: "Baustellen",
   dossiers: "Dossiers",
   einweisungen: "Einweisungen",
@@ -31,6 +33,7 @@ export const QUELLE_WORT = Object.freeze({
   nachrichten: "Nachrichten",
   nachtraege: "Nachträge",
   nichtkonformitaeten: "Nichtkonformitäten",
+  plan: "Plan",
   probleme: "Probleme",
   profilNamen: "Profilnamen",
   projekte: "Projekte",

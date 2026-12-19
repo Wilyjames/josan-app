@@ -77,7 +77,7 @@ describe("① la règle est celle du Verlauf, sur des lecteurs sans paie", () =>
   });
   it("sicht.js ne tire ni la paie ni un écran : deux feuilles de lib (acteur, table des droits)", () => {
     const d = reinheit(resolve(ANSCHLUSS, "sicht.js")).dateien.map((x) => x.slice(SRC.length + 1)).sort();
-    expect(d).toEqual(["lib/akteurKarte.js", "lib/rechteModulKarte.js", "lib/rechteSpeicher.js", "lib/schalterKarte.js", "modules/v2/anschluss/sicht.js"]);   // + schalterKarte (feuille sans import) : clé fix:v2_geld_sicht_1218
+    expect(d).toEqual(["lib/akteurKarte.js", "lib/rechteModulKarte.js", "lib/rechteSpeicher.js", "lib/schalterKarte.js", "modules/v2/anschluss/sicht.js", "modules/v2/anschluss/vertretungSicht1219.js", "modules/v2/kern/appTor.js", "modules/v2/kern/index.js", "modules/v2/kern/verdikt.js", "modules/v2/kern/vertrag.js", "modules/v2/kern/zeit.js", "modules/v2/propagation/sichtbarkeit.js"]);   // + schalterKarte (feuille sans import) : clé fix:v2_geld_sicht_1218   // A56 n°29 (19.12) : + vertretungSicht1219 → zugriff (propagation/sichtbarkeit, kern pur) et kern/appTor (sans import) — ni paie ni écran
   });
   it("sans profil, ou table des droits pas lue : rien n'est ouvert (jamais le standard du code)", () => {
     rechteLeeren();
