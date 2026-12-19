@@ -1,3 +1,15 @@
+# LOT signal-innen PRÊT · puis AUDIT A13/A18/A22/A17 · puis H6 (19.12.2026, ~01:20 UTC)
+
+## PASSÉ
+- reprise/p-signal-innen-1218 @ 970820391b : la garde kv_spiegel_fehler suit les destinataires du catalogue (signalPlan `an`), aucun nom de rôle ; fusion QUELLEN 069ceafdd9 puis 39742937cf ; rollen-inventar --neu = 0.
+- Bancs UTC+Berlin verts : signal-ohne-ablauf 13, signale-innen 9, paie-ohne-innen 3, profil-innen 13, innen-1218 13, rechte-matrix 16, gardes ×11, keine-paie 224, rollen-inventar-wache 13/13. Build 157, 0 hôte. Sécurité Planspiel 9/9 UTC+Berlin (avant fusion) ; relance après fusion en cours.
+
+## PRÉSENT
+- H6 préparé (worktree, non poussé) : wip-h6 def606e0e8 sur p-liste-1218 + planspiel3-sicht-ma-1218 ; appDaten.jsx 2 lignes complétées ; banc liste-h6-appdaten à lancer.
+
+## FUTUR
+- Corrections d'audit A13, A18, A22, A17 (AVANT H6), chacune derrière une clé AUS avec banc ; puis H6 PRÊT.
+
 # LOT « les 5 signaux sans Ablauf ont un intérieur » (19.12.2026, ~00:45 UTC)
 
 Branche : reprise/p-signal-innen-1218 (sur planspiel3-abdeckung b89a76fbd4) @ f76fea00b4.
