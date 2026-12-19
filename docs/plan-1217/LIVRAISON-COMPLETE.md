@@ -547,7 +547,8 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-besoins-i154f-1219 | 486d1bc59a | DOCS-BANC (patch C1 garde de paie fichenIndex : plus aucune fiche lohn lue) |
 | reprise/c2-seul-faux-vert-a61-1219 | 154bed343d | EN COURS (patch C1 n1-stand 02 avec clé livré ; audit A61 13/97) |
 | reprise/c2-seul-regles-ecran-app-1219 | ead9b54180 | LIVRER (banc + rapport ; patch C1 I162 2 clés AUS) |
-| reprise/c2-seul-wochen-ordnung-1219 | bbc803e0fd | LIVRER (clé AUS concept:v2_wochen_ordnung_1219 ; schalterManifest à régénérer par C1) |
+| reprise/c2-seul-wochen-ordnung-1219 | 281ec5546c | LIVRER (clé AUS concept:v2_wochen_ordnung_1219 ; manifeste par script patché I154h) |
+| reprise/c2-besoins-i154h-1219 | c3e6bf1711 | DOCS-BANC (patch C1 garde de paie schalter-manifest) |
 | reprise/c2-seul-sicht-1218-1219b | 725526cc66 | LIVRER (P-61 sous clé AUS fix:sicht_reel_leser_1219) |
 | reprise/c2-seul-sicht-1218 | 6a4fac93ea | REMPLACÉE PAR reprise/c2-seul-sicht-1218-1219b |
 
