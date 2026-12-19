@@ -69,3 +69,48 @@ export function aelterZahl(versionen) {
   for (const v of versionen.values()) if (v && v.stand === "aelter") n += 1;
   return n;
 }
+
+// ── A15 ② (19.12) — LA PORTE. Le juge de la Bestätigung (bestaetigung/logic.js) tire lib/woche.js (PAIE) : rien sous
+//  src/modules/v2 ne l'importe (règle COORD, banc keine-paie). Un hôte HORS de V2, qui calcule déjà le statut de la semaine,
+//  dépose ici des entrées { weekTag, block, tag, eintrag } ; la V2 ne lit que ce dépôt. Non posée → rien.
+let TOR = null;
+export function bestaetigungVersionTorSetzen(f) { TOR = typeof f === "function" ? f : null; }
+export function _bestaetigungVersionTorLeeren() { TOR = null; }
+
+/** engagementId V2 d'une Schicht du Wochenplan (personal/lesen/wocheLesen.js : `${tag}|${bloc}|${jour}`). */
+export const engagementIdVon = (x) => (x && x.weekTag != null && Number.isInteger(x.block) && Number.isInteger(x.tag) ? `${x.weekTag}|${x.block}|${x.tag}` : null);
+
+/**
+ * Regroupe par Schicht (plusieurs personnes peuvent répondre pour la même) → Map engagementId → { stand, aelter, felder, text }.
+ * Jamais un nom, un motif ni une valeur : seulement le nombre de réponses dépassées et les mots des champs.
+ */
+export function jeEngagement(liste = []) {
+  const je = new Map();
+  for (const x of Array.isArray(liste) ? liste : []) {
+    const id = engagementIdVon(x);
+    if (!id) continue;
+    const v = versionStand(x.eintrag);
+    const g = je.get(id) || { aelter: 0, aktuell: 0, nichtGelesen: 0, felder: new Set() };
+    if (v.stand === "aelter") { g.aelter += 1; v.felder.forEach((f) => g.felder.add(f)); }
+    else if (v.stand === "aktuell") g.aktuell += 1;
+    else if (v.stand === NICHT_GELESEN) g.nichtGelesen += 1;
+    je.set(id, g);
+  }
+  const out = new Map();
+  for (const [id, g] of je) {
+    const felder = [...g.felder];
+    if (g.aelter) out.set(id, { stand: "aelter", aelter: g.aelter, felder,
+      text: `Version der Bestätigung: ${g.aelter} ${g.aelter === 1 ? "Antwort" : "Antworten"} auf eine frühere Fassung${felder.length ? ` · geändert: ${felder.join(", ")}` : ""} · die aktuelle Anfrage bleibt offen` });
+    else if (g.nichtGelesen) out.set(id, { stand: NICHT_GELESEN, aelter: 0, felder: [], text: `Version der Bestätigung: ${NICHT_GELESEN}` });
+    else if (g.aktuell) out.set(id, { stand: "aktuell", aelter: 0, felder: [], text: "Version der Bestätigung: aktuell" });
+  }
+  return out;
+}
+
+/** La ligne d'une Schicht, lue par l'écran V2. Clé AUS, porte non posée, Schicht inconnue ou erreur → null (rien). */
+export function versionFuerEngagement(engagementId, { readFrom = null } = {}) {
+  try {
+    if (!bestaetigungVersionAn(readFrom) || !TOR || !engagementId) return null;
+    return jeEngagement(TOR()).get(engagementId) || null;
+  } catch { return null; }
+}

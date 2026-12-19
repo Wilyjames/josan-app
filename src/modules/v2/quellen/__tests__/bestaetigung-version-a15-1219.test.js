@@ -43,3 +43,29 @@ describe("A15 · Version der Bestätigung (client)", () => {
     expect(bestaetigungVersionen(null, { readFrom: AN }).size).toBe(0);
   });
 });
+
+import { bestaetigungVersionTorSetzen, _bestaetigungVersionTorLeeren, jeEngagement, versionFuerEngagement, engagementIdVon } from "../bestaetigungVersion.js";
+
+describe("A15 ② · la porte et la Schicht", () => {
+  const G = { st: "geaendert", v: "a", snap: {}, aenderungen: [{ feld: "Baustelle", alt: "Kaiserslautern", neu: "Worms" }] };
+  const A = { st: "bestaetigt", v: "a", snap: { u: "07:00-15:00" } };
+  it("⑥ engagementId = tag|bloc|jour (format de wocheLesen.js) ; plusieurs personnes → une ligne, sans nom ni valeur", () => {
+    expect(engagementIdVon({ weekTag: "21.12-27.12.26", block: 0, tag: 1 })).toBe("21.12-27.12.26|0|1");
+    expect(engagementIdVon({ weekTag: "x", block: "0", tag: 1 })).toBe(null);
+    const m = jeEngagement([{ weekTag: "W", block: 0, tag: 1, eintrag: G }, { weekTag: "W", block: 0, tag: 1, eintrag: A }, { weekTag: "W", block: 1, tag: 2, eintrag: A }]);
+    expect(m.get("W|0|1").text).toBe("Version der Bestätigung: 1 Antwort auf eine frühere Fassung · geändert: Baustelle · die aktuelle Anfrage bleibt offen");
+    expect(m.get("W|1|2").text).toBe("Version der Bestätigung: aktuell");
+    expect(JSON.stringify([...m])).not.toMatch(/Kaiserslautern|Worms/);
+  });
+  it("⑦ porte : AUS, non posée, inconnue ou qui lève → null", () => {
+    _bestaetigungVersionTorLeeren();
+    expect(versionFuerEngagement("W|0|1", { readFrom: AN })).toBe(null);
+    bestaetigungVersionTorSetzen(() => [{ weekTag: "W", block: 0, tag: 1, eintrag: G }]);
+    expect(versionFuerEngagement("W|0|1")).toBe(null);
+    expect(versionFuerEngagement("W|0|1", { readFrom: AN }).stand).toBe("aelter");
+    expect(versionFuerEngagement("W|9|9", { readFrom: AN })).toBe(null);
+    bestaetigungVersionTorSetzen(() => { throw new Error("x"); });
+    expect(versionFuerEngagement("W|0|1", { readFrom: AN })).toBe(null);
+    _bestaetigungVersionTorLeeren();
+  });
+});
