@@ -1,0 +1,297 @@
+From 16ed63e5b0167b0e7e0ff24efaf9c67deef7488f Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Fri, 18 Dec 2026 23:52:27 +0100
+Subject: [PATCH 1/2] =?UTF-8?q?C2-ROUGES-BASE=20(e)=20warum-dossier-aus=20?=
+ =?UTF-8?q?:=20les=20cibles=202.75rem=20de=20C2-ZUGANG=20/=20C2-LANGSAM=20?=
+ =?UTF-8?q?derri=C3=A8re=20une=20cl=C3=A9=20AUS=20(concept:v2=5Fzugang=5F1?=
+ =?UTF-8?q?219)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Cause : d5ad28b54b (C2-ZUGANG F12) et ed9d8ce895 (C2-LANGSAM F17) ont ajouté SANS clé deux règles @media dans
+src/modules/v2/ansicht/stil.js:95-96 et changé lage/stil.js + V2LageVoll.jsx (ol en classe) : toutes clés AUS, le
+Dossier V2 faisait 257 octets de plus que sur d6d256a42d (banc warum-dossier-aus-1218, zone compte 1, non touché).
+Correction du code : stil.js et lage/stil.js = pose-1217-l à l'octet ; src/modules/v2/ansicht/zugang.js porte la clé
+et les règles ; Teile.jsx (V2Stil) et V2LageVoll.jsx les ajoutent seulement si « an » (lignes complétées, aucune
+ajoutée). Fiche docs/schalter/concept-v2-zugang-1219.md (Empfehlung: an) ; clé ajoutée au plan pilote ;
+schalterManifest régénéré par son script ; bancs chromium c2-zugang et langsam-daumen allument la clé.
+Nouveau banc zugang-1219 : AUS = feuilles de 975579de5c, AN = règles 2.75rem.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLHYo3hsVUGwNAa1Rb3
+(cherry picked from commit 7e1546c4366598ce975e86d11063a1c429352920)
+---
+ docs/schalter/concept-v2-zugang-1219.md       | 25 ++++++++++
+ .../langsam-daumen-1219-chromium.test.js      |  2 +-
+ src/modules/v2/ansicht/Teile.jsx              |  4 +-
+ .../c2-zugang-1219-chromium.test.jsx          |  2 +-
+ .../v2/ansicht/__tests__/zugang-1219.test.jsx | 49 +++++++++++++++++++
+ src/modules/v2/ansicht/lage/V2LageVoll.jsx    |  6 +--
+ src/modules/v2/ansicht/lage/stil.js           |  8 +--
+ src/modules/v2/ansicht/stil.js                |  4 --
+ src/modules/v2/ansicht/zugang.js              | 20 ++++++++
+ src/modules/v2/pilot/plan.js                  |  1 +
+ .../messung/schalterManifest.json             |  4 +-
+ 11 files changed, 108 insertions(+), 17 deletions(-)
+ create mode 100644 docs/schalter/concept-v2-zugang-1219.md
+ create mode 100644 src/modules/v2/ansicht/__tests__/zugang-1219.test.jsx
+ create mode 100644 src/modules/v2/ansicht/zugang.js
+
+diff --git a/docs/schalter/concept-v2-zugang-1219.md b/docs/schalter/concept-v2-zugang-1219.md
+new file mode 100644
+index 0000000000..5e9db4c94b
+--- /dev/null
++++ b/docs/schalter/concept-v2-zugang-1219.md
+@@ -0,0 +1,25 @@
++# concept:v2_zugang_1219 — V2 · Fingerziele ≥ 2.75rem auf allen V2-Bildschirmen (compte 2 ; C2-ZUGANG F12, C2-LANGSAM F17 ; clé posée par C2-ROUGES-BASE)
++
++**Clé** : `read_from["concept:v2_zugang_1219"] = "an"` — AUS par défaut (absente). **Empfehlung: an.**
++Lue par `src/modules/v2/ansicht/zugang.js` (`v2ZugangAn`) ; appliquée par `V2Stil` (`src/modules/v2/ansicht/Teile.jsx`, ligne existante
++complétée) et par la feuille de la Lage (`src/modules/v2/ansicht/lage/V2LageVoll.jsx`, lignes existantes complétées).
++
++**Profil** : alle Profile, die schon einen V2-Bildschirm sehen (dieselben Rechte wie der jeweilige Bildschirm); kein eigenes Recht, keine Namen, keine Beträge.
++
++**Rückweg** : clé absente ou ≠ "an" → `ansicht/stil.js` et `ansicht/lage/stil.js` sont ceux de la base, la chaîne de la Lage garde son
++style en ligne : app identique à l'octet (bancs `src/modules/v2/ansicht/__tests__/zugang-1219.test.jsx` et
++`src/modules/v2/ansicht/warum/__tests__/warum-dossier-aus-1218.test.jsx`). Rien en base : aucune donnée, aucun stockage, aucune migration.
++
++## Ce que fait la clé
++- Au téléphone (≤ 37.5em) ou au doigt (pointeur grossier) : boutons, `summary` et rôles bouton des écrans `.v2e` mesurent au moins 2.75rem.
++- Au doigt : petits boutons (`v2e-knopf[data-klein]`, pastilles de verdict, choix, heure de la crise) à 2.75rem de haut.
++- Lage : segments, « Umfang », chips à 2.75rem (au lieu de 2.5rem) ; la liste de la chaîne passe en classe (plus de style en ligne).
++- À la souris sur grand écran : rien ne change.
++
++## Valeurs par défaut posées (sources)
++| Valeur | Défaut | Source |
++|---|---|---|
++| Hauteur minimale d'une cible | 2.75rem (44 px CSS) | WCAG 2.5.5 ; bancs `c2-zugang-1219-chromium`, `langsam-daumen-1219-chromium` |
++| Seuil téléphone | 37.5em de large, ou `pointer:coarse` | C2-ZUGANG (d5ad28b54b) |
++
++Lohn/Projekte : manuell, auf Wunsch des Chefs — cette clé ne touche ni la paie ni les projets. Paie : rien lu, rien écrit.
+diff --git a/src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js b/src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js
+index c2f7b95fac..9a031637e0 100644
+--- a/src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js
++++ b/src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js
+@@ -39,7 +39,7 @@ const MA_CSS = [css, MA_APP_CSS, MQ2_CSS, ...["src/modules/ma-design/ma-shell.cs
+ const V2_KARTE = `{ "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
+   "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
+   "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an",
+-  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_stadt_1217": "an" }`;
++  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_stadt_1217": "an", "concept:v2_zugang_1219": "an" }`;   // zugang : cibles 2.75rem derrière leur clé (C2-ROUGES-BASE)
+ const V2_KOPF = `import { createElement as h, Fragment } from "react";
+ import { createRoot } from "react-dom/client";
+ import { _readFromFuerBank } from "src/data/backendFlag.js";
+diff --git a/src/modules/v2/ansicht/Teile.jsx b/src/modules/v2/ansicht/Teile.jsx
+index 59a9bcea0e..fe02095b59 100644
+--- a/src/modules/v2/ansicht/Teile.jsx
++++ b/src/modules/v2/ansicht/Teile.jsx
+@@ -3,10 +3,10 @@
+ //  « Kopie », la pastille de verdict (icône + mot + id, jamais la couleur seule) et le bloc de verdict.
+ // ============================================================
+ import { tt } from "../../../i18n.js";
+-import { V2E_CSS } from "./stil.js"; import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
++import { V2E_CSS } from "./stil.js"; import { v2ZugangAn, ZUGANG_CSS } from "./zugang.js"; import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+ import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */
+ 
+-export const V2Stil = () => <style>{V2E_CSS}</style>;
++export const V2Stil = () => <style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style>;   /* concept:v2_zugang_1219 (AUS : la feuille d'avant, à l'octet) */
+ export const NeuMarke = () => <span className="v2e-marke" data-v2-neu="">{tt("neu · V2")}</span>;
+ 
+ const WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
+diff --git a/src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx b/src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx
+index e9baa1eaf2..7d2258de55 100644
+--- a/src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx
+@@ -38,7 +38,7 @@ import { V2MeinZwilling } from "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx";
+ import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
+ const ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_mz_1217", "ecran_nutzen_1219",
+   "ecran_selbst_1217", "ecran_stadt_1217", "ecran_tafel_1219", "ecran_terrain_1217", "ecran_vergleich_1217", "ecran_wochenplan_1217", "ergebnis_1218",
+-  "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
++  "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218", "zugang_1219"];   // zugang_1219 : les cibles 2.75rem sont derrière leur clé (C2-ROUGES-BASE)
+ const KARTE = Object.fromEntries(ALLE.map((k) => ["concept:v2_" + k, "an"]));
+ const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: true, wirksam: 280.5 }, { nr: 3, gemessen: true, wirksam: 211.5 },
+   { nr: 4, gemessen: true, geschaetzt: true, wirksam: 96 }, { nr: 5, gemessen: false }, { nr: 6, gemessen: false }, { nr: 7, gemessen: false }] };
+diff --git a/src/modules/v2/ansicht/__tests__/zugang-1219.test.jsx b/src/modules/v2/ansicht/__tests__/zugang-1219.test.jsx
+new file mode 100644
+index 0000000000..539949825e
+--- /dev/null
++++ b/src/modules/v2/ansicht/__tests__/zugang-1219.test.jsx
+@@ -0,0 +1,49 @@
++// ============================================================
++//  V2 · concept:v2_zugang_1219 (C2-ROUGES-BASE, 19.12) — les cibles au doigt de C2-ZUGANG / C2-LANGSAM, derrière leur clé.
++//  ① clé AUS (absente, « aus », « AN », « ja ») : les feuilles sont CELLES DE LA BASE pose-1217-l (975579de5c), à l'octet ;
++//    V2Stil rend exactement <style>{V2E_CSS de la base}</style>.
++//  ② clé AN : les deux règles 2.75rem s'ajoutent à la feuille V2 et celles de la Lage à la feuille Lage.
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { execFileSync } from "node:child_process";
++import path from "node:path";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { V2Stil } from "../Teile.jsx";
++import { V2E_CSS } from "../stil.js";
++import { V2L_CSS } from "../lage/stil.js";
++import { V2_ZUGANG_SCHALTER, v2ZugangAn, ZUGANG_CSS, ZUGANG_LAGE_CSS } from "../zugang.js";
++
++const WURZEL = path.resolve(__dirname, "../../../../..");
++const BASIS = "975579de5c";
++const basis = (rel) => execFileSync("git", ["show", `${BASIS}:${rel}`], { cwd: WURZEL, maxBuffer: 16 * 1024 * 1024 }).toString("utf8");
++const aus = (rel) => { const t = basis(rel); return t.slice(t.indexOf("`") + 1, t.lastIndexOf("`")); };
++afterEach(() => schalterLeserSetzen(null));
++
++describe("① concept:v2_zugang_1219 AUS = la feuille de la base, à l'octet", () => {
++  it("stil.js et lage/stil.js sont ceux de pose-1217-l", () => {
++    expect(V2E_CSS).toBe(aus("src/modules/v2/ansicht/stil.js"));
++    expect(V2L_CSS).toBe(aus("src/modules/v2/ansicht/lage/stil.js"));
++    expect(V2E_CSS).not.toContain(ZUGANG_CSS.split("\n")[0]);
++  });
++  for (const v of [undefined, "aus", "AN", "ja", ""]) {
++    it(`clé ${JSON.stringify(v)} : V2Stil = <style>{V2E_CSS}</style>`, () => {
++      schalterLeserSetzen(() => (v === undefined ? {} : { [V2_ZUGANG_SCHALTER]: v }));
++      expect(v2ZugangAn()).toBe(false);
++      expect(r(h(V2Stil))).toBe(r(h("style", null, V2E_CSS)));
++    });
++  }
++});
++
++describe("② clé AN : les cibles 2.75rem", () => {
++  it("V2Stil ajoute les deux règles ; la Lage a ses règles", () => {
++    schalterLeserSetzen(() => ({ [V2_ZUGANG_SCHALTER]: "an" }));
++    expect(v2ZugangAn()).toBe(true);
++    const s = r(h(V2Stil));
++    expect(s).toBe(r(h("style", null, V2E_CSS + ZUGANG_CSS)));
++    expect(s).toContain(".v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}");
++    expect(ZUGANG_LAGE_CSS).toContain(".v2l-seg button,.v2l-umfang summary,.v2l-chip{min-height:2.75rem}");
++    expect((ZUGANG_CSS + ZUGANG_LAGE_CSS).replace(/\b1px\b/g, "")).not.toMatch(/\d(\.\d+)?px\b/);
++  });
++});
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index 6d5395559e..0615a89264 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -20,7 +20,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
+ import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
+ import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
+ import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */
+-import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
++import { V2L_CSS } from "./stil.js"; import { v2ZugangAn, ZUGANG_LAGE_CSS } from "../zugang.js";   /* concept:v2_zugang_1219 (AUS : rien) */ import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+ 
+ const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
+ 
+@@ -47,7 +47,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
+   return (
+     <section className="v2e v2l" aria-label={tt("Lage")} data-anker="v2.lage.voll" data-modus={modus}>
+-      <V2Stil /><style>{V2L_CSS}</style>
++      <V2Stil /><style>{v2ZugangAn() ? V2L_CSS + ZUGANG_LAGE_CSS : V2L_CSS}</style>
+       <div className="v2e-karte v2e-neu" data-held="">
+         <NeuMarke />
+         <div className="v2l-kopf">
+@@ -124,7 +124,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+         <h3>{tt("Kennzahlen")}</h3>{stempelDazu({ Wochenplan: (q.quellen || {}).Wochenplan || "nicht gelesen" }, { kopie: q.kopie })}
+         <div className="v2l-kz">{kz.map((x) => <div key={x.key} data-v2l-kz={x.key}><span className="v2e-leise">{tt(x.name)}</span><b>{tt(x.wert)}</b>{x.basis ? <small>{tt(x.basis)}</small> : null}</div>)}</div>
+         <h3>{tt("Kette der Stunde")}</h3>
+-        <ol className="v2l-kette">{glieder.map((g) => (
++        <ol className="v2l-kette" style={v2ZugangAn() ? undefined : { listStyle: "none", margin: 0, padding: 0 }}>{glieder.map((g) => (
+           <li key={g.nr} className="v2l-glied" data-glied={g.nr} data-gemessen={g.gemessen ? "ja" : "nein"}><span>{g.nr} · {tt(g.label)}</span><b>{tt(g.wert)}</b>{g.zusatz ? <span>{tt(g.zusatz)}</span> : null}</li>))}</ol>
+         <h3>{tt("Zeitleiste")}</h3>
+         <div className="v2l-leiste" role="list">{leiste.map((h) => (
+diff --git a/src/modules/v2/ansicht/lage/stil.js b/src/modules/v2/ansicht/lage/stil.js
+index 9d56e299a7..c21185d428 100644
+--- a/src/modules/v2/ansicht/lage/stil.js
++++ b/src/modules/v2/ansicht/lage/stil.js
+@@ -7,12 +7,12 @@ export const V2L_CSS = `
+ .v2l-kopf h2{font-size:var(--fs-xl)}
+ .v2l-meta{display:flex;flex-wrap:wrap;gap:.375rem .75rem;align-items:center;font-size:var(--fs-sm);color:var(--tx-muted)}
+ .v2l-seg{display:inline-flex;padding:.1875rem;border:1px solid var(--linie-weich);border-radius:62.5rem;background:var(--grund);gap:.125rem}
+-.v2l-seg button{min-height:2.75rem;padding:0 .875rem;border:0;border-radius:62.5rem;background:none;color:var(--tx-body,var(--tinte));font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
++.v2l-seg button{min-height:2.5rem;padding:0 .875rem;border:0;border-radius:62.5rem;background:none;color:var(--tx-body,var(--tinte));font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+ .v2l-seg button[aria-pressed=true]{background:var(--flaeche);color:var(--akzent-tx);font-weight:750;box-shadow:0 .0625rem .25rem color-mix(in srgb,var(--tinte) 14%,transparent)}
+ .v2l-seg button:focus-visible,.v2l-zeile:focus-visible,.v2l-chip:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
+-.v2l-umfang summary{min-height:2.75rem;font-size:var(--fs-sm)}
++.v2l-umfang summary{min-height:2.5rem;font-size:var(--fs-sm)}
+ .v2l-chips{display:flex;flex-wrap:wrap;gap:.375rem;padding:.25rem 0}
+-.v2l-chip{min-height:2.75rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);cursor:pointer}
++.v2l-chip{min-height:2.5rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+ .v2l-chip[aria-pressed=true]{border-color:var(--akzent);background:color-mix(in oklab,var(--akzent) 16%,var(--flaeche));color:var(--akzent-tx);font-weight:700}
+ .v2l-sim{display:flex;align-items:center;gap:.5rem;padding:.625rem .875rem;border-radius:.75rem;border:1px dashed var(--akzent-tx);background:color-mix(in oklab,var(--akzent) 12%,var(--flaeche));color:var(--akzent-tx);font-weight:700;font-size:var(--fs-sm)}
+ .v2l-sim svg{flex:none;width:1.125rem;height:1.125rem}
+@@ -35,7 +35,7 @@ export const V2L_CSS = `
+ .v2l-kz>div{display:flex;flex-direction:column;gap:.125rem;padding:.75rem .875rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
+ .v2l-kz b{font-size:var(--fs-lg,1.125rem);font-variant-numeric:tabular-nums}
+ .v2l-kz small{font-size:var(--fs-xs);color:var(--tx-muted)}
+-.v2l-kette{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;counter-reset:gl}
++.v2l-kette{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;counter-reset:gl}
+ .v2l-glied{position:relative;display:flex;flex-direction:column;gap:.125rem;padding:.625rem .75rem;border:1px solid var(--linie-weich);border-radius:.75rem;background:var(--grund);font-size:var(--fs-sm)}
+ .v2l-glied[data-gemessen=nein]{border-style:dashed}
+ .v2l-glied span{font-size:var(--fs-xs);color:var(--tx-muted)}
+diff --git a/src/modules/v2/ansicht/stil.js b/src/modules/v2/ansicht/stil.js
+index b555feac01..6551e8dd5d 100644
+--- a/src/modules/v2/ansicht/stil.js
++++ b/src/modules/v2/ansicht/stil.js
+@@ -92,8 +92,4 @@ button.v2e-vd{cursor:pointer}
+ .v2e-vgl-zeile .v2e-stapel{align-items:flex-end}
+ .v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-end}
+ .v2e table th[scope=row]{font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap}
+-@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}
+-@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}
+ `;
+-// C2-LANGSAM (F17, 19.12) : au doigt (pointer:coarse), une main, chaque cible V2 mesure ≥ 2.75rem de haut — banc
+-// src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js. À la souris : rien ne change.
+diff --git a/src/modules/v2/ansicht/zugang.js b/src/modules/v2/ansicht/zugang.js
+new file mode 100644
+index 0000000000..21cd008653
+--- /dev/null
++++ b/src/modules/v2/ansicht/zugang.js
+@@ -0,0 +1,20 @@
++// ============================================================
++//  V2 · ÉCRANS · zugang.js — la clé concept:v2_zugang_1219 : cibles au doigt ≥ 2.75rem sur les écrans V2
++//  (C2-ZUGANG F12, d5ad28b54b ; C2-LANGSAM F17, ed9d8ce895). Ces règles étaient posées SANS clé dans ansicht/stil.js et
++//  lage/stil.js : clés AUS, le Dossier et la Lage n'étaient plus identiques à l'octet (banc warum-dossier-aus-1218).
++//  C2-ROUGES-BASE (19.12) : stil.js et lage/stil.js reviennent à la base ; ces règles ne s'ajoutent que si la clé est « an ».
++//  Fiche : docs/schalter/concept-v2-zugang-1219.md. Lecteur pur de la carte. À la souris, sur grand écran : rien ne change.
++// ============================================================
++import { schalterAn } from "../../../lib/schalterKarte.js";
++
++export const V2_ZUGANG_SCHALTER = "concept:v2_zugang_1219";
++export const v2ZugangAn = () => { try { return schalterAn(V2_ZUGANG_SCHALTER) === true; } catch { return false; } };
++
++/** Ajout à V2E_CSS (ansicht/stil.js) : au téléphone ou au doigt, boutons et summary des écrans .v2e ≥ 2.75rem. */
++export const ZUGANG_CSS = `@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}
++@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}
++`;
++/** Ajout à V2L_CSS (lage/stil.js) : segments, Umfang, chips à 2.75rem ; la chaîne en classe (sans style en ligne). */
++export const ZUGANG_LAGE_CSS = `.v2l-seg button,.v2l-umfang summary,.v2l-chip{min-height:2.75rem}
++.v2l-kette{list-style:none;margin:0;padding:0}
++`;
+diff --git a/src/modules/v2/pilot/plan.js b/src/modules/v2/pilot/plan.js
+index bb83c0994f..f9082272c0 100644
+--- a/src/modules/v2/pilot/plan.js
++++ b/src/modules/v2/pilot/plan.js
+@@ -124,6 +124,7 @@ export const SCHLUESSEL = Object.freeze([
+   { key: "concept:v2_stammqualitaet_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter", "verwaltung"]), was: "Vom Büro zu erfassen" },
+   { key: "concept:v2_wahrheit06_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Wahrheit der Kennzahlen in der Tafel" },
+   { key: "concept:v2_zeit_audit13_1219", phase: "vorbereitung", sieht: PLAN, was: "Zeitschnitt, Quellenstand, Prognosefehler" },
++  { key: "concept:v2_zugang_1219", phase: "vorbereitung", sieht: PLAN, was: "Fingerziele 2.75rem auf allen V2-Bildschirmen" },
+   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
+   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
+   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
+diff --git a/src/modules/zwillingRegler/messung/schalterManifest.json b/src/modules/zwillingRegler/messung/schalterManifest.json
+index 8a41841a98..a9e955cb91 100644
+--- a/src/modules/zwillingRegler/messung/schalterManifest.json
++++ b/src/modules/zwillingRegler/messung/schalterManifest.json
+@@ -1,7 +1,7 @@
+ {
+  "methode": "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
+- "schalter": 1237,
+- "mitFiche": 1158,
++ "schalter": 1238,
++ "mitFiche": 1159,
+  "ohneFiche": [
+   "389a7c2d06",
+   "ddc5fc5d51",
+-- 
+2.43.0
+

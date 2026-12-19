@@ -83,6 +83,36 @@ Contrôles sur l'union locale des 5 branches (non poussée), avec les mêmes ré
 - ③ `audit-18-20` (« aucun fichier de l'app hors audit1820/ n'importe ces calculs ») : `ansicht/nutzen/V2Nutzen.jsx` les importe dans n. Le rouge est identique sans le lot, et le lot ne touche pas V2Nutzen. → **BESOIN** : propriétaire d'audit1820 / nutzen.
 - **BESOIN COMPTE 1** : `keine-paie` → retirer `ansicht/pilot/V2Pilot.jsx` et `pilotHost.jsx` de `ROUGE_JSX_19_12`. C'est un cliquet qui se resserre, pas une garde affaiblie.
 
+### Paquet 3 (19.12, I138b) — tête `reprise/pose-1218-n-essai` @492ef8c0d9 (vague 23)
+
+Les 5 branches du paquet 2 sont **dans n** (ancêtres de 492ef8c0d9). Ce paquet repart de cette tête, `git cherry` refait.
+Contrôles sur chaque branche, identiques sur l'union :
+- **keine-paie** : 460/460, ou 462/462 avec banc-croise ;
+- registres comme la tête : `c2-fichen/pruefen --check` 16 en défaut, `zwilling-fichen-index --pruefen` = 0, `messung-schalter-manifest --pruefen` = 0 ;
+- **build factice** : rc 0, 199 fichiers, 0 hôte réel ;
+- paie, épinglés, zones interdites, lookbehind, `<select>`, px : 0 ;
+- `git merge-tree` deux à deux entre les 9 branches : **0 conflit**.
+
+| lot | branche @ sha (base) | commits pris | déjà dans n / non pris (raison) | conflits / ajustements | bancs (UTC = Berlin) |
+|---|---|---|---|---|---|
+| rouges-base (#26) a | c2-int-rouges-base-a-1219 @89098e31c3 (n) | ef0ec17eb0 | — | **union** `pilot/plan.js` : n en avait déjà une partie (I142, C2-DEFAUTS-ESSAI-N). Le lot n'ajoute que les clés absentes, 0 doublon. Résultat : 95 clés, 26 fiches sans clé. 2 clés sans fiche (`audit_reste`, `banc_croise`) : leurs fiches viennent avec c2-int-audit-reste et banc-croise. Le test pilot-173 de n est gardé (von: 10). | pilot-ecran 21/21, a31 20/20, a27 6/6 ; pilot-173 16/17 = **n** (liste exacte) |
+| rouges-base (#26) b | c2-int-rouges-base-b-1219 @9ef58bdac2 (n) | 8ee063b7cc (sans zeit.test : n est un sur-ensemble), 8a9c38a39d, aaa9e835d5 | **Déjà dans n** : ab2b40aafe (A31 exclut déjà les bancs), 7d5b2b27c1 + 99c5fc88e2 (= fe9b5fb296), e6ac2b4ef4 (fiches déjà au format). **Net nul** : 27a295e3e5 + 930e1dbdaa (zyklus-1219.test identique à n). **Non pris** : ab13ac3856, car n nomme `../vergleich/echt.js` dans LAUF_LESER (DOSSIER 19.12) ; le prendre rougit sicht-1218 ④ et change la signature appelée par pilotDaten.js. **Zone interdite** : 7e1546c436 + 21d98087b7 → `besoins/integration/rouges-base/` (LISEZ-MOI) | 8a9c38a39d : ligne du commit prise (contient 8cb343238d, désormais dans n) | tafel-1219 **15/15** (n : 14/15), zeit 33/33, warum-dossier-aus 4/4 ; montages-c2 7/8 et ma-optionen 10/11 = **n** (retraits « autres lots » calés sur une pose n plus ancienne) |
+| banc-croise (#28) | c2-int-banc-croise-1219 @27a623fbb8 (n) | 0e63348f06 + ajustement 5d99cf18a1 + fb60f911a4 (venu de preuves-lignes) | 43cd2fc7c9 **dépend de** c2-int-ziel-haus (`ansicht/haus/hausSchalter.js` absent de n) | fichenIndex régénéré. kreuz-8-1 : `kreuzRichter.js` admis comme lecteur de hausregeln.js (même ajustement que l'intégration, sans hausSchalter). Fiche : format `**Rückweg** :` de fb60f911a4, texte sans hausSchalter (fiches en défaut : 17 → 16) | banc-croise-8-1 15 + 4 expected fail, kreuz-8-1 7/7, ziel 38/38, loeser 6/6, praeferenz-rang 406/406, abwaegung 5/5, vague2 15/15 ; ziel/reinheit 24/25 = **n** (`ziel/rahmen.js`) |
+| preuves-lignes (#32) | c2-int-preuves-lignes-1219 @567d5a5245 (n) | c62acfac2c, 7e1f4c007c + recalage 567d5a5245 | fb60f911a4 → banc-croise. 930e1dbdaa : net nul (voir rouges-base). 350bbf54a9 : base 7e1546c436, en besoins (zone interdite) | **Recalage sur n** : zeit.test +1 ligne (4 refs), `wirkung.js:56-67` → `41-52` (7d2cd7fc6b) ; COMPAT-IOS(-ROH).md hors balayage (renvois dans node_modules, rapport QUELLEN : faux positif nommé). Tableau dans PREUVES-LIGNES.md | preuves-lignes 44/44 (aussi avec paie-jsx) |
+| relecture-c2-ecrans (#24) a | c2-int-relecture-c2-ecrans-a-1219 @3574b35f5f (n) | 73b0812c6d, e382b6833b | **9c44dfa2fa déjà dans n** (b48f5e2d5d, banc compris) | **union** PilotBranche.jsx : `tag` (B-P1) + lignes p3 de n | relecture-graphe 4/4, zwilling-graphe 17/17, zwilling-reel 24/24, relecture-pilot-branche 2/2, pilot-branche 13/13 |
+| relecture-c2-ecrans (#24) b | c2-int-relecture-c2-ecrans-b-1219 @f0742cb453 (sur a) | 8c80448061, a3aadfe4dc, a855db0d46 | — | propre | relecture-stammqualitaet 4/4, stammqualitaet 18/18, relecture-verantwortlich-fokus-chromium 2/2, bestaetigung-verantwortlich 14/14 + chromium 4/4, relecture-graphe-fokus-chromium 2/2, zwilling-graphe-chromium 4/4 |
+| relecture-c2-ecrans (#24) c | c2-int-relecture-c2-ecrans-c-1219 @3828a7a653 (sur b) | 8b4bae084a, cb443739d7 (**rapport seul**) | **Net nul** sur audit104/ : b1322a9c36 + 388ddb76b5 (erster.js remis à l'octet). Le banc B-A1 suit la voie relais ba1 (lot #16, I136) | — | (rapport) |
+| paie-jsx (#31) | c2-int-paie-jsx-1219 @707a32b281 (n) | 69fdb2e0c1, ccaea04456, 907ad3d40c (docs : PAIE-JSX.md + besoins/paie-jsx) | **Non pris, n est plus avancé** : 7d58ed45e4 et 20c064e1ea. Dans n : `_reinheitJsx.js`, `meineProfileRein.js` et son banc à l'octet ; `kern/__tests__/reinheit.js` (C2-SEUL-REINHEIT I117, NIE_OEFFNEN) ; keine-paie-jsx recalé (#207/#198) ; V2Pilot par la porte A61. Reprendre leurs versions **affaiblirait** la garde. | En-têtes des patchs besoins : aucun chemin de paie (lu sur les lignes `+++` seulement). Aucun fichier de paie ouvert | preuves-lignes 44/44 avec PAIE-JSX.md (renvois « l. N ») |
+| solveur-reprise (#36) | c2-int-solveur-reprise-1219 @ac84b42b1b (n) | 3d5b0e770f (audit-revue), puis 5a385863f5 **partiel** (SOLVEUR-REPRISE.md + hunk audit-revue : 6 it.fails → it) | **Déjà dans n** (I136 solveur/solveur-schnell) : fiche perf, ziel/reinheit.test, arête ziel → modell (architektur-16-1-2 97/97), ARCHITEKTUR-16 §5 | Empilé sur audit-revue : sans le hunk, audit-revue posé sur n rougirait 6 fois (solveur déjà dans n). **→ remplace c2-int-audit-revue-1219** (paquet 1, @bc1a56ab21, ancienne tête) | audit-revue-1219 11/11, architektur-16-1-2 97/97 |
+
+**Ordre de pose** : rouges-base-a, rouges-base-b, banc-croise, preuves-lignes, relecture-c2-ecrans a → b → c, paie-jsx, solveur-reprise. Chacune passe seule ; a → b → c sont empilées.
+
+**Reste en attente** : 43cd2fc7c9 (banc-croise I37b) et 32089d5fb4 (sicht-ma) **dépendent de** c2-int-ziel-haus (I136). 7e1546c436 + 21d98087b7 attendent la **décision C1** (besoins/integration/rouges-base/LISEZ-MOI.md).
+
+**BESOIN COMPTE 1**
+- Zugang/F17 : choisir (a) ou (b) dans le LISEZ-MOI rouges-base.
+- Rouges de n inchangés par les lots : pilot-173 « liste exacte », montages-c2 ④, ma-optionen ④, lot6-konvergenz (`lib/rechte.js`, `supabase.js`, `FaulerBildschirm.jsx`, `fixProfileSicht1216.js` importent v2/kern), ziel/reinheit `rahmen.js`, audit06, audit-18-20 (V2Nutzen).
+
 ## I143 (fenêtre C2-INTEGRATION-ZWILLING)
 
 ### Paquet 1 — zwilling-reel, zwilling-graphe (lot retiré par la COORDINATION 2 : messages croisés avec I136)
