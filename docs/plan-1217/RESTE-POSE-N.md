@@ -4,14 +4,14 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 1872d2782d** (19.12 06:52Z, B) — rouges mesurés sur ca52029794, mis à jour par les messages de B et de COORD jusqu'à 06:52Z
+**Tête de l'essai : a2b2f83018** (19.12 06:55Z, B : P-73, audit54-garde, I158f/01 posés) — mis à jour par B et COORD jusqu'à 06:56Z
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
 | # | banc | état sur ca52029794 | cause | propriétaire | sha attendu | heure annoncée |
 |---|---|---|---|---|---|---|
 | A1 | ergebnis-1218 | RÉGLÉ (COORD 06:28Z) | 5e importeur = kopie-stand-null-1219 (TERRAIN), nommé | MZ | 84d141ed6d | fait |
-| A2 | scripts/c2-fichen pruefen 7/8 | ROUGE (B) | 4 fiches -1216 + ma-sicht-nur-ich | compte 2 | I163 83688946a1 (envoyé à B par COORD) | — |
+| A2 | scripts/c2-fichen pruefen | RÉGLÉ : 8/8 UTC et Berlin sur a2b2f83018 (rejeu seul RACCORD), 67 fiches 0 défaut | — | compte 2 | I163 | fait |
 | A3 | tests/ablaeufe-1216/d5-abdeckung.test.mjs | ROUGE 4/5 | appels d'écriture absents de D5.json | C (ré-ancrage final unique) | — | fin des vagues |
 | A4 | src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js | SKIP 1 (10 passed) = ROUGE | ④ Probe ; même cause en prod | ROUGES | P-60 c61f517826 (hotfix Planspiel, à rebaser sur 4827b151a4) puis P-54 76c580d24f dans l'essai | — |
 | A5 | c2-recette-an-1219-chromium (0 test) | ROUGE (B) | préfixe ma: | compte 2 | I157c c289c74294 (envoyé à B) | — |
@@ -23,12 +23,12 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A11 | fiche docs/schalter de fix:planspiel_innen_form_1219 absente | ROUGE (B) | P-53 sans fiche | PLANSPIEL-3 | — | — |
 | A12 | d5bis | ROUGE (B) | ré-ancrage | C | — | fin des vagues |
 | A13 | echt-r-serie-1219 R14 | ROUGE UTC (B 06:42Z) | attend « Verstärkung auf der Kopie », retiré par hotfix7 | compte 2 (I161) : réancrer sur hotfix7 (REPONSES 06:50Z) | nouveau sha | — |
-| A14 | sans-kopie-1219 D/E/F | ROUGE UTC (B 06:42Z) | liste figée de marques Kopie : l'essai en a MOINS (un mieux) | compte 2 (I159/I161) : réancrer sur hotfix7 ; « (erfunden) » F·lage/F·lageVoll → contrôle DOSSIER (COORD 06:42Z) | nouveau sha | — |
+| A14 | sans-kopie-1219 D/E/F | RÉGLÉ par DOSSIER b46fab2caa (P-74, pose n) : « (erfunden) » F·lage/lageVoll + BESOIN_C1 = {} (COORD 06:54Z) | — | DOSSIER | b46fab2caa (chez B) | — |
 | A15 | ergebnis-1218 (2e fois) | ROUGE UTC (B 06:42Z) | sans-kopie-1219.test.js importe l'écran, absent de la liste | MZ (COORD 06:42Z) | nouveau sha | — |
 | A16 | aus-octet-hotfix7-1219 4/19 | ROUGE UTC (B 06:42Z) | à bissecter | TERRAIN | — | — |
 | A17 | fiche docs/schalter de fix:planspiel_gesten_null_1219 absente | ROUGE (B 06:40Z, après pose 278f189417) | P-48 posé sans fiche | PLANSPIEL-2 | — | — |
-| A18 | noms-3g ③ | SKIP structurel (B 06:52Z) = ROUGE par règle | dossier privat/ absent du cloud | MZ (décision : banc hors cloud ou exemption écrite COORD) | — | — |
-| A19 | LIENS-LAUF-4.json | pris tel que livré (B 06:52Z) | liens.mjs lit la paie : non régénérable ici | MZ | — | — |
+| A18 | noms-3g ③ | ACCEPTÉ structurel (COORD 06:56Z) : PAS un rouge | dossier privat/ absent du cloud | — | — | fait |
+| A19 | LIENS-LAUF-4.json | pris tel que livré | liens.mjs lit la paie (interdit d'ici là) | C (l'exclut) — COORD 06:56Z | — | — |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
@@ -70,4 +70,14 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | constat | propriétaire | source |
 |---|---|---|
 | Vergleich réel (anschluss/echt.js vergleichRechnen) écrit « Alle Schichten bereit. » quand il n'y a AUCUNE Schicht (doit dire « nicht gelesen » / rien) ; vergleich éteint en prod | V2 | compte 2 I158f, COORD 06:52Z |
+- Arbitrages COORD 06:56Z : P-74 → pose n (chez B) ; P-75, P-76, P-77 → B ; P-78 → compte 2 (rebase sur a2b2f83018, REPONSES) ; P-79 : PRÊT de V2 attendu ; P-80 : script de banc → B quand TERRAIN le déclare.
+
+## BANCS QUI LISENT LA PAIE (non lancés ici, ne pas lancer)
+
+| banc / outil | propriétaire | source |
+|---|---|---|
+| audit54 (banc d'audit54-garde) | RECETTE / COORD | B 06:55Z |
+| faisable-1219 | RECETTE / COORD | B 06:55Z |
+| scripts liens.mjs (→ LIENS-LAUF-4.json) | C (l'exclut) | COORD 06:56Z |
+| liste à venir de C | C | COORD 06:56Z |
 

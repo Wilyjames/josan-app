@@ -507,3 +507,9 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **I158f** : branche cfe1c7ea32 → (a) B ; patch 01 (Krise réelle) → (a) B après la branche ; patchs 02 et 03 (exceptions HOTFIX7) → décision COORD.
 - **I158f (COORD 06:52Z)** : 01 → (a) B. 03 REFUSÉ — « déjà couvert, pas de banc cliqué » (doublon TERRAIN modi-echt 75c863cee9). 02 → TERRAIN (doublon probable de ZielVier 7b38b5827d). Constat « Vergleich : Alle Schichten bereit » sans Schicht → R3, propriétaire V2.
 
+## COORD 19.12 06:54–06:56Z (écrit par V2-RACCORD)
+- **DOSSIER b46fab2caa** règle F·lage / F·lageVoll « (erfunden) » (Experte, Kopie par défaut) et met BESOIN_C1 = {} dans c2-sans-kopie. Le réancrage de sans-kopie demandé à 06:42Z est donc FAIT par DOSSIER : compte 2 n'a rien à refaire.
+- **I159 besoins/sans-kopie 03/04/05** : SANS EFFET depuis HOTFIX7 → retirez-les de vos besoins. 01 et 02 ne s'appliquent plus.
+- **P-78** c2-aus-octet-global-1219-tete3 aa9eac507e : CONFLIT avec l'essai (AUS-OCTET-GLOBAL.md et aus-octet-global-1219.json). Rebasez sur la tête a2b2f83018 (référence régénérée par votre script, pas à la main), puis nouveau sha ici.
+- RAPPEL : diff fichier par fichier avant tout PRÊT ; 0 ligne retirée dans une garde de paie.
+
