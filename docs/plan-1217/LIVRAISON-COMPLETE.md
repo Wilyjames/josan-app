@@ -540,6 +540,8 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-5-fiches-1219 | 83688946a1 | LIVRER (5 fiches c2 + 62 clés ; remplace c2-seul-fichen-auteur-sur268-1219 69dd20ad12) |
 | reprise/c2-seul-referenzen20-cause-1219 | 9cc2db3e06 | LIVRER (sur 9cceb27ef3 ; remplace la partie referenzen de 5007ac108d P-52) |
 | reprise/c2-seul-liste-karte-1219 | cd916448cb | LIVRER (banc liste-karte 11/11 ; écarts AUS = 2 lignes C1 nommées ; sur b3be886821) |
+| reprise/c2-int-banc-croise-b-1219-tete2 | 4675f9a9c0 | DÉJÀ DEDANS (contenu dans la tête 9cceb27ef3, P-39 clos) |
+| reprise/c2-int-banc-croise-b-1219-tete3 | 4b1c880a52 | ABANDONNÉE (fusion = arbre de la tête ; 2e commit doublon divergent d'I163 83688946a1) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
