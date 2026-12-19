@@ -427,6 +427,13 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-sens-essai-n-1219-f5 | fb8b7a4244 | DÉJÀ DANS #218-bis | ancêtre de ae5ba1f405 |
 | reprise/c2-int-pilot-p3-1219-f5 | 781a050f80 | DÉJÀ DANS #218-bis | ancêtre |
 | reprise/c2-int-pilot-branche-1219-f5 | 679c417636 | DÉJÀ DANS #218-bis | ancêtre |
+| reprise/c2-int-fristen-fragil-1219-b5 | 36ef889534 | LIVRER → POSE-N 221 (proposé) | version b5 (fusion propre) ; REMPLACE #206 |
+| reprise/c2-int-zwei-tabs-c2-1219-b5 | 3a768c2466 | LIVRER → POSE-N 222 (proposé) | version b5 ; seul conflit fichenIndex ; REMPLACE #211 |
+| reprise/c2-int-ecran-choix-1219-b5 | 08656f3e77 | LIVRER → POSE-N 223 (proposé) | version b5 : fiches Rückweg faisable/ecran-choix, fusion propre (l'ancienne c2-int-ecran-choix restait REMPLACÉE par #149) |
+| reprise/c2-int-audit-reste-1219-b5 | a5ebd876d5 | LIVRER → POSE-N 224 (proposé) | 9 écarts d'audit corrigés sous concept:v2_audit_reste_1219 AUS ; seul conflit fichenIndex |
+| reprise/c2-seul-population-porte-1219 | cc102efa60 | LIVRER → POSE-N 225 (proposé) | v2SichtbarFuerIch consulte la population ; fusion propre |
+| reprise/c2-seul-choixwelt-repli-1219 | 518f694e9f | LIVRER → POSE-N 226 (proposé) | choixWelt.js au compte de la base (demande C fermeture-1219) ; fusion propre |
+| reprise/c2-seul-recette-an-1219 | b1a5d44730 | LIVRER → POSE-N 227 (proposé, rebase) | À REBASER : base ancienne (porte d6e8e83f61), ~50 conflits contre l'essai ; le compte 2 doit le refaire sur la tête |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
