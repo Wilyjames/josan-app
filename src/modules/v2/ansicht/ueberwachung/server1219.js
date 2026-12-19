@@ -2,7 +2,7 @@
 //  V2 · ÜBERWACHUNG · server1219.js (compte 3, K-R8, 19.12.2026) — la surveillance qui tourne AU SERVEUR même sans navigateur ouvert
 //  (concept 13.3 « annoncer honnêtement la période non surveillée », recette R35). Deux clés, livrées AUS :
 //   · concept:v2_ueberwachung_server_1219 — serveur (20261219691900 : job pg_cron v2-ueberwachung-waechter, lecture
-//     zwilling_ueberwachung_luecken) ; lue au serveur seulement ;
+//     zwilling_ueberwachung_luecken_lesen) ; lue au serveur seulement ;
 //   · concept:v2_ueberwachung_server_ansicht_1219 — écran : la carte « Ohne Messung » et la ligne du job serveur.
 //  La clé serveur est lue aussi par zwillingZustand/zustand.js (pouls : une mesure inchangée republiée au plus toutes les 30 min).
 //  Trois états jamais confondus : « nicht mehr gemeldet » (un navigateur a mesuré et ne redit plus), « geschlossen » (fermé par une
@@ -68,7 +68,7 @@ const FEHLT = new Set(["42883", "PGRST202"]);
 /** La porte de lecture (rpc injecté par l'écran). Refus / absence → { fehler, code, text }. */
 export async function lueckenLesen(rpc) {
   if (typeof rpc !== "function") return { fehler: true, code: "", text: "nicht gelesen" };
-  try { const d = await rpc("zwilling_ueberwachung_luecken", {}); return d && Array.isArray(d.luecken) ? d : { fehler: true, code: "", text: "nicht gelesen" }; }
+  try { const d = await rpc("zwilling_ueberwachung_luecken_lesen", {}); return d && Array.isArray(d.luecken) ? d : { fehler: true, code: "", text: "nicht gelesen" }; }
   catch (e) {
     const code = String((e && e.code) || "");
     return { fehler: true, code, text: code === "55000" ? "Die Server-Überwachung ist am Server aus." : code === "42501" ? "Nur die Geschäftsführung sieht die Überwachung."

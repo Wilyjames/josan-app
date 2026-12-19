@@ -13,7 +13,7 @@ begin
 end
 $job$;
 
-drop function if exists public.zwilling_ueberwachung_luecken();
+drop function if exists public.zwilling_ueberwachung_luecken_lesen();
 drop function if exists public.zwilling_ueberwachung_waechter(timestamptz);
 drop table if exists public.zwilling_ueberwachung_luecke;
 drop function if exists public.v2_ueberwachung_server_an();

@@ -70,7 +70,7 @@ describe("① le fichier", () => {
   it("additif : aucune porte existante redéfinie, aucune suppression, RLS ; job = SERVER_JOBS_1219 ; limite = GRENZE_MINUTEN ; aucune paie", () => {
     const code = MIG.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
     expect([...code.matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1]).sort())
-      .toEqual(["v2_ueberwachung_server_an", "zwilling_ueberwachung_luecken", "zwilling_ueberwachung_waechter"]);
+      .toEqual(["v2_ueberwachung_server_an", "zwilling_ueberwachung_luecken_lesen", "zwilling_ueberwachung_waechter"]);
     expect(code).not.toMatch(/\b(delete\s+from|drop\s+(table|column|function|policy|trigger)|truncate|alter\s+table\s+public\.zwilling_fakten)\b/i);
     expect(code).not.toMatch(/update public\.zwilling_fakten|\bende\s*=/i);   // le gardien ne ferme aucun fait
     expect(code).toContain("alter table public.zwilling_ueberwachung_luecke enable row level security");
@@ -94,7 +94,7 @@ describe("② clé AUS", () => {
     expect((await H.cron()).r).toEqual({ aus: true });
     for (const v of ["aus", "AUS", "", "true"]) { await H.schalter({ [CLE]: v }); expect((await H.cron()).r, v).toEqual({ aus: true }); }
     expect(await luecken(H)).toEqual([]);
-    expect(await H.als("chefin", "select public.zwilling_ueberwachung_luecken() r")).toBe("55000");
+    expect(await H.als("chefin", "select public.zwilling_ueberwachung_luecken_lesen() r")).toBe("55000");
   });
   it("clé serveur AN mais concept:v2_ueberwachung_1218 AUS (pouls non tenu) : {aus:true}, rien écrit", async () => {
     const H = helfer(W);
@@ -150,8 +150,8 @@ describe("④ lecture", () => {
   it("Geschäftsführung seule ; ouvertes d'abord ; faits protégés exclus du compte ; table et gardien fermés aux clients", async () => {
     const H = helfer(W);
     await H.q("insert into public.zwilling_fakten (id, quelle, herkunft, titel, offen, geschuetzt) values ('kompass:k8geheim', 'kompass', 'banc_k8', 'x', true, true)");
-    for (const k of ["einsatzleiter", "ma", "ohne"]) expect(await H.als(k, "select public.zwilling_ueberwachung_luecken() r"), k).toBe("42501");
-    const s = await H.als("chefin", "select public.zwilling_ueberwachung_luecken() r");
+    for (const k of ["einsatzleiter", "ma", "ohne"]) expect(await H.als(k, "select public.zwilling_ueberwachung_luecken_lesen() r"), k).toBe("42501");
+    const s = await H.als("chefin", "select public.zwilling_ueberwachung_luecken_lesen() r");
     expect(s.grenze_minuten).toBe(120);
     const k8 = s.luecken.filter((x) => x.herkunft === "banc_k8");
     expect(k8.map((x) => x.bis === null)).toEqual([true, false]);
@@ -169,7 +169,7 @@ describe("⑤ l'inverse", () => {
     const puls = (await H.q("select count(*)::int n from public.zwilling_melde_puls"))[0].n;
     await W.exec(INV);
     expect((await H.q("select to_regclass('public.zwilling_ueberwachung_luecke') r"))[0].r).toBe(null);
-    for (const f of ["public.zwilling_ueberwachung_waechter(timestamptz)", "public.zwilling_ueberwachung_luecken()", "public.v2_ueberwachung_server_an()"])
+    for (const f of ["public.zwilling_ueberwachung_waechter(timestamptz)", "public.zwilling_ueberwachung_luecken_lesen()", "public.v2_ueberwachung_server_an()"])
       expect((await H.q("select to_regprocedure($1) r", [f]))[0].r, f).toBe(null);
     expect((await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n).toBe(fakten);
     expect((await H.q("select count(*)::int n from public.zwilling_melde_puls"))[0].n).toBe(puls);

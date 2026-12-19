@@ -19,7 +19,7 @@ die App offen hat. Lesen darf nur die Geschäftsführung (`tagesbericht_ablauf_k
 - Client : le Kompass ne publiait que si la mesure changeait (un navigateur ouvert sur une situation stable aurait paru muet). Sous AN, une
   mesure inchangée est republiée au plus toutes les 30 min (même contenu ; `zustand.js#PULS_MS`). Limite dite : le pouls part quand l'app
   recalcule la file ; sans recalcul, il n'y a pas de mesure — « ohne Messung » reste exact.
-- Lecture `zwilling_ueberwachung_luecken()` (Geschäftsführung) : périodes ouvertes d'abord, et le nombre de faits NON protégés encore ouverts.
+- Lecture `zwilling_ueberwachung_luecken_lesen()` (Geschäftsführung) : périodes ouvertes d'abord, et le nombre de faits NON protégés encore ouverts.
 
 **Empfehlung: an** (avec `concept:v2_ueberwachung_1218` AN, après application de la migration par COORD2) : sans elle, une absence de
 navigateur ne laisse aucune trace — on ne sait pas quand rien n'a été mesuré (concept 13.3, recette R35).

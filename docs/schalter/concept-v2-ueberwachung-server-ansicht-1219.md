@@ -15,7 +15,7 @@ Fenster nicht.
 - La phrase « „Ohne Messung“ heißt weder „nicht mehr gemeldet“ noch „geschlossen“ … ».
 - Le registre « am Server » gagne la ligne du job `v2-ueberwachung-waechter` (Bereich « Zwilling und Vernetzung »).
 - Non lu, refus (55000 : clé serveur AUS ; 42501), fonction absente (migration non posée), hors ligne : dits tels quels, jamais un 0.
-- Une seule lecture (`zwilling_ueberwachung_luecken`), aucune écriture.
+- Une seule lecture (`zwilling_ueberwachung_luecken_lesen`), aucune écriture.
 
 **Empfehlung: an** — en même temps que `concept:v2_ueberwachung_server_1219`, une fois la migration 20261219691900 appliquée.
 

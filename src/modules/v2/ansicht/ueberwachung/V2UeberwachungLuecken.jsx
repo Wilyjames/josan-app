@@ -1,7 +1,7 @@
 // ============================================================
 //  V2 · ÜBERWACHUNG · V2UeberwachungLuecken.jsx (compte 3, K-R8, 19.12.2026) — la carte « Ohne Messung » : les périodes où AUCUN
 //  navigateur n'a mesuré un groupe, calculées au serveur par le job pg_cron v2-ueberwachung-waechter (20261219691900), même quand
-//  personne n'a l'app ouverte. LECTURE seule (zwilling_ueberwachung_luecken, Geschäftsführung) ; rien n'est écrit ni envoyé.
+//  personne n'a l'app ouverte. LECTURE seule (zwilling_ueberwachung_luecken_lesen, Geschäftsführung) ; rien n'est écrit ni envoyé.
 //  Montée par V2Ueberwachung.jsx SEULEMENT sous concept:v2_ueberwachung_server_ansicht_1219 AN (AUS : aucun rendu, aucune lecture).
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";

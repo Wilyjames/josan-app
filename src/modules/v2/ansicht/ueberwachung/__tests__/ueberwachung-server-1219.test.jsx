@@ -105,7 +105,7 @@ describe("② l'image", () => {
     expect((await lueckenLesen(async () => ({ x: 1 }))).text).toBe("nicht gelesen");
     let gerufen = null;
     expect(await lueckenLesen(async (n, a) => { gerufen = [n, a]; return LUECKEN; })).toBe(LUECKEN);
-    expect(gerufen).toEqual(["zwilling_ueberwachung_luecken", {}]);
+    expect(gerufen).toEqual(["zwilling_ueberwachung_luecken_lesen", {}]);
   });
 });
 
@@ -120,9 +120,9 @@ describe("③ la carte et le code", () => {
     expect(r(h(LueckenAnsicht, { roh: { fehler: true, text: "Die Server-Überwachung ist am Server aus." } }))).toContain("Die Server-Überwachung ist am Server aus.");
     expect(html).not.toMatch(/<select|\d+px|https?:\/\/|fristen_x/);
   });
-  it("code : une porte (zwilling_ueberwachung_luecken), aucune écriture, aucune paie, aucun lookbehind, pas de px ; registre = migration", () => {
+  it("code : une porte (zwilling_ueberwachung_luecken_lesen), aucune écriture, aucune paie, aucun lookbehind, pas de px ; registre = migration", () => {
     const s = lies(`${DIR}/server1219.js`) + lies(`${DIR}/V2UeberwachungLuecken.jsx`);
-    expect([...s.matchAll(/rpc\("([a-z_]+)"/g)].map((m) => m[1])).toEqual(["zwilling_ueberwachung_luecken"]);
+    expect([...s.matchAll(/rpc\("([a-z_]+)"/g)].map((m) => m[1])).toEqual(["zwilling_ueberwachung_luecken_lesen"]);
     expect(s).not.toMatch(/\.insert\(|\.update\(|\.delete\(|\.upsert\(|notifications|lohn|\(\?<[!=]|\d+px|<select/i);
     const mig = lies("supabase/migrations/20261219691900_v2_ueberwachung_server.sql");
     expect([...mig.matchAll(/cron\.schedule\('([^']+)'/g)].map((m) => m[1])).toEqual([...SERVER_JOBS_1219]);

@@ -10,7 +10,7 @@
 --    devenu muet, ferme la période d'un groupe dont le pouls est revenu. Il NE FERME AUCUN FAIT et n'écrit jamais `ende` :
 --    un groupe muet n'est ni « nicht_mehr_gemeldet » (un navigateur a mesuré et ne redit plus) ni « geschlossen » (une personne a
 --    fermé) — ses faits restent « offen », leur état est simplement NON VÉRIFIÉ depuis « seit ». Clé AUS : {aus:true}, rien écrit.
---  ③ zwilling_ueberwachung_luecken() : lecture pour la Geschäftsführung (tagesbericht_ablauf_konto() = 'leitung') — les périodes
+--  ③ zwilling_ueberwachung_luecken_lesen() : lecture pour la Geschäftsführung (tagesbericht_ablauf_konto() = 'leitung') — les périodes
 --    (ouvertes d'abord), et pour chacune le nombre de faits NON PROTÉGÉS encore ouverts du groupe. Clé AUS : 55000.
 --  ④ le job pg_cron « v2-ueberwachung-waechter » (*/15), posé seulement si pg_cron existe (comme 20261218525000).
 -- Aucune porte existante redéfinie (zwilling_fakten_melden, zwilling_ueberwachung_stand, zwilling_fakt_schliessen intactes), aucune
@@ -75,7 +75,7 @@ revoke all on function public.zwilling_ueberwachung_waechter(timestamptz) from p
 grant execute on function public.zwilling_ueberwachung_waechter(timestamptz) to service_role;
 
 -- ③ la lecture, pour la Geschäftsführung -------------------------------------------------------------------------------------------
-create or replace function public.zwilling_ueberwachung_luecken()
+create or replace function public.zwilling_ueberwachung_luecken_lesen()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
   v jsonb;
@@ -96,8 +96,8 @@ begin
   return jsonb_build_object('luecken', v, 'grenze_minuten', 120, 'stand', now());
 end;
 $$;
-revoke all on function public.zwilling_ueberwachung_luecken() from public, anon;
-grant execute on function public.zwilling_ueberwachung_luecken() to authenticated, service_role;
+revoke all on function public.zwilling_ueberwachung_luecken_lesen() from public, anon;
+grant execute on function public.zwilling_ueberwachung_luecken_lesen() to authenticated, service_role;
 
 comment on function public.zwilling_ueberwachung_waechter(timestamptz) is
   'K-R8 (19.12.2026) : périodes non surveillées (aucun navigateur ne publie un groupe depuis plus de 120 minutes), calculées au serveur. Ne ferme aucun fait. Clé concept:v2_ueberwachung_server_1219 ; AUS : {aus:true}, rien écrit. Job pg_cron v2-ueberwachung-waechter.';
