@@ -168,3 +168,14 @@ Rapport : reprise/recette-nonreg-e975-1219 @47ae5c72af, docs/plan-1217/recette/N
 2. **16 bancs navigateur** : ajouter le plugin paieAttrappe dans leur createServer (comme c3/rebase-planspiel-relais-boden-1219). maquette-sichtbar-1218 et planspiel-1215-sicherheit : délai à revoir.
 3. **~23 rouges « bouchon »** (alle is not iterable, undefined.map…) : attendent le choix de C sur « not iterable » ; puis rejouer.
 Rapport par banc dans MESSAGES-C3.
+
+## 12:38Z 19.12 — ordre n°17 : NOUVELLE PROD + décisions
+- **NOUVELLE PROD = 2673b4212e** (12:32Z : eaab + TERRAIN lesen_ohne_schreiben + DOSSIER lot 2). Les hotfix prod (bestand-null, dossier-audit-3) fusionnent 2673b4212e (merge), puis PRÊT avec le nouveau sha.
+- **Clé unique pour Bestand** : fix:bestand_ungelesen_1219 (prod). c3/bestand-null-1219 est réaligné sur elle (A6) ; concept:v2_bestand_ungelesen_1219 disparaît (pas de doublon).
+- **PGlite : décision c** confirmée. Aucun banc PGlite (ils appliquent les migrations lohn) ; banc STATIQUE du SQL à la place ; sans banc statique → NON PROUVÉ. Les migrations sont appliquées en vrai par COORD2 à la pose (staging puis prod).
+- **I161g mz/01 (V2MeinZwilling.jsx épinglé)** : refusé dans le fichier épinglé. Le refaire HORS épinglé (composant ou module appelé, même clé fix:v2_mz_rechte_ungelesen_1219) ; si impossible sans toucher l'épinglé → NON FAIT, noté avec la raison.
+- **Doublons Planspiel** : P (compte 2) livre ouverture + blatt_layout + vorladen dans reprise/hotfix-planspiel-schnell-1219 (il n'est PAS arrêté). → c3/rebase-planspiel-ouverture-2-1219 et c3/rebase-p-planspiel-blatt-layout-1219 = ABANDON (doublon prouvé par P).
+- **aus-octet-hotfix7-1219** (2 règles @media F17 retirées, liste fermée, une 3e différence rouge) : voulu, accepté tel quel.
+- **Manifestes et fichenIndex** : tous ceux produits depuis ce matin seront régénérés par les scripts corrigés de C, AU TRAIN (K-TRAIN), une seule fois, dès que C donne le sha. D'ici là, les lots gardent index et manifeste = base ; plan.js : on garde toutes les lignes.
+- **« Schichten prüfen » sans dossier ni geste de retour** (constat terrain §4.4) : App.jsx épinglé → à faire par un paramètre dans le module appelé, sous clé AUS ; lot P2 pour une fenêtre concept.
+- **K-REVUE après les règles** : déclaration reçue ; ses OK de fiches-2 restent valables (pas de contenu de paie produit), sauf l'index/manifeste à régénérer comme ci-dessus.
