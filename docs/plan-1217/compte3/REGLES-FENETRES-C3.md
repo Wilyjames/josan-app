@@ -159,3 +159,7 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 - La wache de chaque lancement refuse readdir/opendir « lohn » ET PGlite (n°41, 18:33Z, n°46). L'objectif est ZÉRO déclaration ; une déclaration reste obligatoire si un écart arrive.
 - Un outil ou un banc qui ne trouve rien l'ÉCRIT (« 0 trouvé ») au lieu de se taire.
 - lot_fini : la fenêtre peut le lancer en local pour se contrôler, mais NE POUSSE JAMAIS la ligne. COORD3 le relance sur le sha du PRÊT et écrit la ligne au FILE-PROD.
+
+## 19:43Z — ordre n°48 de COORD2 (19:40Z) : NOUVELLE PROD 457ea034de + décision PGlite
+- PROD = 457ea034de (CSS feinschliff, clé css:v2_feinschliff_1219 AN). Un HOTFIX PROD part de 457ea034de et la CONTIENT, par fusion EN AVANT.
+- PGlite : les 1 651 bancs qui chargent PGlite sortent de la suite par défaut, par une liste d'exclusion versionnée. Ils sont comptés à part, « NON PROUVÉ (PGlite) ». La garde les refuse toujours si on les lance. Lot K-GARDE-ABS : c3/pglite-ausschluss-1219.
