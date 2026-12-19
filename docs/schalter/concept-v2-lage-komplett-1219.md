@@ -27,8 +27,8 @@ Effet seulement dans la Lage complète (`concept:v2_ecran_lage_1217` + `concept:
 
 **Valeurs par défaut posées (Standardwerte)** : aucune. Lohn/Projekte : manuell, auf Wunsch des Chefs.
 
-**Rückweg** : clé absente ou ≠ "an" → rien rendu, la Lage complète est identique à l'octet (fixtures écrites sur la base
-e47cec2c41 avant le lot, UTC et Berlin).
+**Rückweg** : clé absente ou ≠ "an" → rien rendu, la Lage complète est identique à l'octet de l'avant, CALCULÉ au moment du banc
+(l'arbre testé moins les blocs du lot, liste fermée `_lageKomplettLot.js` ; aucun sha ni fixture figée ; UTC et Berlin).
 
 **Bancs** : `src/modules/v2/ansicht/lagekomplett/__tests__/lage-komplett-1219.test.jsx` (les trois sous-lots),
 `src/modules/v2/ansicht/lagekomplett/__tests__/lage-komplett-aus-1219.test.jsx` (AUS = octet + contre-épreuve),
