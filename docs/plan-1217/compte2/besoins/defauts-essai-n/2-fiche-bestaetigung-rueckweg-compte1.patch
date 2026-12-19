@@ -1,0 +1,13 @@
+diff --git a/docs/schalter/concept-v2-bestaetigung-verantwortlich-1219.md b/docs/schalter/concept-v2-bestaetigung-verantwortlich-1219.md
+index d386c6783d..cbb740d1d0 100644
+--- a/docs/schalter/concept-v2-bestaetigung-verantwortlich-1219.md
++++ b/docs/schalter/concept-v2-bestaetigung-verantwortlich-1219.md
+@@ -9,7 +9,7 @@ fenêtre P (zone ansicht/krise/**, ordre COORD 18.12) en 6 lignes complétées,
+ **Profil** : wie der Verlauf des Dossiers (Bildschirm Krise, Zwilling-Steuerung, Reiter Szenarien) ; nur Stellen und Rollen, keine Personennamen, keine Beträge der Lohnabrechnung.
+ 
+ **Rückweg** : clé absente ou ≠ "an" (« aus », « AN », « true », « », « ein ») → `KriseChronik` rend ses blocs d'avant, **à l'octet**
+-(banc ① : KriseChronik, rendu comparé au fichier de la base `cea0b203ea`, pas 0 à 9, pour chaque valeur AUS). Rien n'est écrit : éteindre la clé ne laisse aucune trace. Aucune migration.
++(banc ① : KriseChronik, rendu comparé au fichier de la base `cea0b203ea`, pas 0 à 9, pour chaque valeur AUS). App identisch (unverändert). Rien n'est écrit : éteindre la clé ne laisse aucune trace. Aucune migration.
+ 
+ ## Ce que fait la clé (concept 9.5, l. 694 et l. 821)
+ - **16:12 « le responsable de chaque confirmation »** : chaque Zusage (E-A, V-L, Bett-C) montre sa Stelle, marquée « vorgeschlagen »

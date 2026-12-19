@@ -7,8 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { welt4Wochen } from "../../../ziel/__tests__/_welt4wochen.js";
-import { strategieReal, ECHT_OPTIONEN } from "../reelWelt.js";
-import { strategieEcht } from "./_zwillingEchtP.js";
+import { strategieReal, ECHT_OPTIONEN, wochenGelesen } from "../reelWelt.js";
+import { strategieEcht, wochenAbdeckung } from "./_zwillingEchtP.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const standVon = (w) => ({ weeks: w.wochen, sd: w.stammdaten, verf: null });
@@ -64,5 +64,19 @@ describe("concept 8.5 · doublon Strategie réelle : c2 (strategieReal) ↔ comp
     expect(mitPreis.ergebnis.optionen[0].kosten).toMatchObject({ betrag: 4000, quelle: "Eingabe" });
     const ohnePlan = [strategieReal(null, { heute: w.von }), strategieEcht(null, { heute: w.von })];
     expect(ohnePlan.map((x) => x.gelesen)).toEqual([false, false]);
+  });
+});
+
+describe("C2-DEFAUTS-ESSAI-N · même lundi de semaine (fix:v2_wochen_montag_1218 du compte 1 = lecture Berlin du c2)", () => {
+  // `monday` rangé à minuit de Berlin (hiver et été) : le c2 (wochenGelesen) le lit en heure de Berlin depuis 9c44dfa2fa ;
+  // le compte 1 aussi, clé du fix AN. Clé AUS : la lecture d'hier du compte 1 (dimanche UTC) dit la semaine absente.
+  const FAELLE_M = [["2026-12-16", [{ monday: "2026-12-13T23:00:00.000Z" }]], ["2026-07-08", [{ monday: "2026-07-05T22:00:00.000Z" }]],
+    ["2026-12-16", [{ monday: new Date("2026-12-13T23:00:00.000Z") }]], ["2026-12-16", [{ monday: "2026-12-14" }]]];
+  for (const [heute, weeks] of FAELLE_M) it(`${heute} · ${String(weeks[0].monday)} : mêmes semaines manquantes`, () => {
+    const c2 = wochenGelesen(weeks, heute, 30);
+    const c1 = wochenAbdeckung(weeks, heute, 30, () => true);
+    expect(c1.soll).toEqual(c2.soll);
+    expect(c1.fehlt).toEqual(c2.fehlt);
+    expect(c2.fehlt).not.toContain(c2.soll[0]);
   });
 });

@@ -23,7 +23,11 @@ afterEach(() => schalterLeserSetzen(null));
 
 describe("① concept:v2_zugang_1219 AUS = la feuille de la base, à l'octet", () => {
   it("stil.js et lage/stil.js sont ceux de pose-1217-l", () => {
-    expect(V2E_CSS).toBe(aus("src/modules/v2/ansicht/stil.js"));
+    // C2-DEFAUTS-ESSAI-N (I72) : la pose m (76a0f941e5, compte 1, ⊂ pose n d740a110be) a complété UNE règle de stil.js
+    // (« Ergebniskontrolle non disponible = <span aria-disabled> »). On retire EXACTEMENT ce complément ; le reste = la base, à l'octet.
+    const P_POSE_M = [".v2e-knopf:disabled,.v2e-knopf[aria-disabled=\"true\"]{opacity:.55;cursor:not-allowed}", ".v2e-knopf:disabled{opacity:.55;cursor:not-allowed}"];
+    expect(V2E_CSS.split(P_POSE_M[0]).length <= 2).toBe(true);
+    expect(V2E_CSS.replace(P_POSE_M[0], P_POSE_M[1])).toBe(aus("src/modules/v2/ansicht/stil.js"));
     expect(V2L_CSS).toBe(aus("src/modules/v2/ansicht/lage/stil.js"));
     expect(V2E_CSS).not.toContain(ZUGANG_CSS.split("\n")[0]);
   });

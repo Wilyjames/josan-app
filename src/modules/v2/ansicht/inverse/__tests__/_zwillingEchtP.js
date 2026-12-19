@@ -1,9 +1,20 @@
-// COPIE VERBATIM (pour le banc doublon-strategie-1219 seulement) de src/modules/v2/ansicht/zwilling/echt.js, commit d07f096c67
-// (fenêtre P du compte 1, branches reprise/p-*-1218) : la partie « Strategie 30/90 sur le plan réel ». Chemins d'import
-// ajustés d'un niveau ; aucune autre modification. Le banc vérifie que l'original, s'il est présent, n'a pas divergé.
+// COPIE VERBATIM (pour le banc doublon-strategie-1219 seulement) de src/modules/v2/ansicht/zwilling/echt.js, recopiée le 19.12
+// (C2-DEFAUTS-ESSAI-N, I72) sur la pose n, après 3482bb771c (fix:v2_wochen_montag_1218, fenêtre DOSSIER du compte 1) : la partie
+// « Strategie 30/90 sur le plan réel » et la clé du fix qu'elle lit. Chemins d'import ajustés d'un niveau ; aucune autre
+// modification. Le banc vérifie que l'original, s'il est présent, n'a pas divergé.
 import { realZustand } from "../../../ziel/lesen/realZustand.js";
 import { strategieVergleich } from "../../../ziel/strategie.js";
 import { plusTage } from "../../../kern/index.js";
+import { montagVon } from "../../../anschluss/echt.js";
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
+
+// fix:v2_wochen_montag_1218 (fenêtre DOSSIER, 18.12 ; bug réel trouvé par le compte 2, C2-RELECTURE-C2-ECRANS B-I1) : l'app range
+// `monday` à MINUIT DE BERLIN (« 2026-12-13T23:00:00.000Z » en hiver, ou une Date) ; slice(0, 10) lisait le jour UTC (dimanche)
+// → la semaine chargée était dite « nicht gelesen ». Clé AN : le lundi est lu en heure de Berlin (anschluss/echt.js montagVon,
+// la lecture du moteur). AUS : la lecture d'hier, à l'octet. Fiche : docs/schalter/fix-v2-wochen-montag-1218.md.
+export const WOCHEN_MONTAG_FIX = "fix:v2_wochen_montag_1218";
+export function wochenMontagFixAn(an = schalterAn) { try { return an(WOCHEN_MONTAG_FIX) === true; } catch { return false; } }
+
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
 
@@ -15,12 +26,14 @@ export const OPTION_WAHL = Object.freeze([
 export const AB_WAHL = Object.freeze([7, 14, 30]);
 
 /** Les semaines (lundi) de l'horizon et celles que l'app a chargées. */
-export function wochenAbdeckung(weeks, heute, horizontTage) {
+export function wochenAbdeckung(weeks, heute, horizontTage, an = schalterAn) {
   const bis = plusTage(heute, horizontTage);
   const montag = (iso) => { const [y, m, d] = iso.split("-").map(Number); const t = new Date(Date.UTC(y, m - 1, d)); const w = (t.getUTCDay() + 6) % 7; return plusTage(iso, -w); };
   const soll = [];
   for (let d = montag(heute); d < bis; d = plusTage(d, 7)) soll.push(d);
-  const geladen = new Set(liste(weeks).map((w) => txt(w && (w.monday || w.tag))).filter(Boolean).map((x) => (x.length >= 10 ? montag(x.slice(0, 10)) : x)));
+  const berlin = wochenMontagFixAn(an);
+  const roh = (w) => (berlin && w && w.monday ? montagVon(w) : txt(w && (w.monday || w.tag)));
+  const geladen = new Set(liste(weeks).map(roh).filter(Boolean).map((x) => (x.length >= 10 ? montag(x.slice(0, 10)) : x)));
   return { soll, gelesen: soll.filter((d) => geladen.has(d)), fehlt: soll.filter((d) => !geladen.has(d)) };
 }
 

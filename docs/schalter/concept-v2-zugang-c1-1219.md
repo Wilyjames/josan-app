@@ -12,7 +12,7 @@ Am Schreibtisch ändert sich nichts. Ein Mitarbeiter-Konto sieht diese Bildschir
 et `lageKetteStil()` rend l'objet d'avant `{ listStyle: "none", margin: 0, padding: 0 }`. Banc
 `zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` : empreintes sha256 de Lage voll, Lage, Dossier et Krise (P) clé AUS =
 celles d'une pose PURE, une entrée par pose (pose-1218-m @ e1543740a3, pose-1218-n @ d740a110be), chacune écrite sur la
-pose seule par `ZC1_AUS_SCHREIBEN=<pose>` (C2-ZUGANG-ROUGES I49). Aucune migration, aucune donnée.
+pose seule par `ZC1_AUS_SCHREIBEN=<pose>` (C2-ZUGANG-ROUGES I49). App identisch (unverändert). Aucune migration, aucune donnée.
 
 ## Ce que fait la clé
 - Feuille voisine `zugangc1/ZugangC1Stil.jsx`, posée juste après `<V2Stil />` par `V2LageVoll.jsx` et `V2Dossier.jsx`

@@ -18,7 +18,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { V2Pilot } from "../../ansicht/pilot/V2Pilot.jsx";
 import { PilotBrancheTor, PilotBrancheInhalt } from "../../ansicht/pilotbranche/PilotBranche.jsx";
 import { brancheModell } from "../branche.js";
-import { aussetzenPruefen } from "../pilot1218.js";
+import { aussetzenPruefen, AUSSETZ_GRUENDE } from "../pilot1218.js";
 import { p3Messung, p3AusRecette, P3_FAELLE, V2_PILOT_P3, UMGEBUNG, fallStand, quelleText } from "../p3Messung.js";
 import { GEPRUEFT } from "../../recette/geprueft.gen.js";
 
@@ -38,7 +38,7 @@ describe("concept 17.3 — ① clé concept:v2_pilot_p3_1219 AUS : sortie P3 ide
       const vorher = brancheModell({ karte: PROPS.karte, heute: PROPS.heute, ich: PROPS.ich, vergleich: null });
       expect(vorher).not.toHaveProperty("p3Quellen");
       expect(vorher.p3.urteil).toBe("unklar");
-      expect(vorher.p3.nichtGemessen).toHaveLength(4);
+      expect(vorher.p3.nichtGemessen).toHaveLength(5);   // C2-SENS-ESSAI-N : 4 motifs du 17.3 + le 5e de B (17.4 l. 1342)
       const html = renderToStaticMarkup(h(PilotBrancheTor, PROPS));
       expect(html).toBe(renderToStaticMarkup(h(PilotBrancheInhalt, { m: vorher })));
       expect(html).not.toContain("data-p3-quellen");
@@ -62,14 +62,17 @@ describe("concept 17.3 — ② clé AN, verdicts réels de la recette", () => {
       for (const id of P3_FAELLE[k]) expect(GEPRUEFT[id], id).toBeTruthy();
     }
     expect(P3_FAELLE.geschuetztVerschoben).toEqual([]);
+    expect(P3_FAELLE.pilotErzeugtAkt).toEqual([]);   // C2-SENS-ESSAI-N : aucun cas de recette ne mesure un acte du pilote
   });
   it("compteurs = cas rouges ; « geschützt verschoben » non mesuré → urteil « unklar », jamais « weiter »", () => {
     const r = p3Messung({ an: () => true });
     const erwartet = (k) => P3_FAELLE[k].filter((id) => fallStand(GEPRUEFT[id]) === "rot").length;
     for (const k of ["doppelteWirkung", "vertraulichSichtbar", "simulationSchreibt"]) expect(r.befunde[k]).toBe(erwartet(k));
     expect(r.befunde).not.toHaveProperty("geschuetztVerschoben");
+    expect(r.befunde).not.toHaveProperty("pilotErzeugtAkt");
     const p3 = aussetzenPruefen(r.befunde);
-    expect(p3.nichtGemessen).toEqual(["Eine Variante hat eine geschützte Zuteilung still verschoben: nicht gemessen"]);
+    expect(p3.nichtGemessen).toEqual(["Eine Variante hat eine geschützte Zuteilung still verschoben: nicht gemessen",
+      "Der Pilot hat eine Zuteilung, Buchung oder Nachricht erzeugt: nicht gemessen"]);   // C2-SENS-ESSAI-N : 5e motif (B)
     expect(p3.urteil).toBe(p3.aussetzen ? "aussetzen" : "unklar");
   });
   it("carte AN : P3 alimenté, sources affichées avec la révision testée et l'environnement", () => {
@@ -84,7 +87,7 @@ describe("concept 17.3 — ② clé AN, verdicts réels de la recette", () => {
     expect(html).toContain(UMGEBUNG);
     expect(html).not.toContain('data-p3="weiter"');
     const sektion = html.slice(html.indexOf('data-pilot="branche-aussetzen"'), html.indexOf('data-pilot="branche-passage"'));
-    expect(sektion.match(/nicht gemessen<\/li>/g) || []).toHaveLength(1);
+    expect(sektion.match(/nicht gemessen<\/li>/g) || []).toHaveLength(2);   // C2-SENS-ESSAI-N : geschützt verschoben + Pilot erzeugt Akt
   });
 });
 
@@ -118,7 +121,7 @@ describe("concept 17.3 — ③ rouge, absent, incomplet", () => {
   it("lecture qui échoue → tout « nicht gemessen »", () => {
     const r = p3AusRecette(() => { throw new Error("x"); });
     expect(r.befunde).toEqual({});
-    expect(aussetzenPruefen(r.befunde).nichtGemessen).toHaveLength(4);
+    expect(aussetzenPruefen(r.befunde).nichtGemessen).toHaveLength(5);   // C2-SENS-ESSAI-N : 5 motifs
   });
 });
 
@@ -134,5 +137,11 @@ describe("concept 17.3 — ⑤ interface et pureté", () => {
     const imports = [...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1]);
     expect(imports).toEqual(["../../../lib/schalterKarte.js", "../recette/katalog.js"]);
     expect(src).not.toMatch(/fetch\(|supabase|localStorage|Date\.now|new Date|lohn/i);
+  });
+});
+
+describe("concept 17.3 · 17.4 — ⑥ cohérence avec le pilote du compte 1 (C2-SENS-ESSAI-N)", () => {
+  it("P3_FAELLE a exactement les motifs de AUSSETZ_GRUENDE, dans le même ordre (un motif ajouté par B doit être mesuré ou dit « nicht gemessen »)", () => {
+    expect(Object.keys(P3_FAELLE)).toEqual(AUSSETZ_GRUENDE.map((g) => g.key));
   });
 });

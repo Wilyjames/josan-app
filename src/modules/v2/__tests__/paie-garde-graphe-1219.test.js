@@ -9,7 +9,12 @@ import { join, resolve, relative } from "node:path";
 import { estPaie, importsDe, chaine, controler, source, dansBanc, PAIE_BANC } from "../../../../scripts/c2-paie/graphe.mjs";
 
 const RACINE = resolve(__dirname, "../../../..");
-const BASE = "origin/reprise/pose-1217-l";
+// C2-DEFAUTS-ESSAI-N (I72) : quand la pose n (d740a110be, compte 1) est dans l'arbre, la base est la pose n. Contre pose-1217-l,
+// le seul fautif était un banc de la pose n (week-einsaetze-gemerkt.test.js, VITESSE lot 2 3ee73f59fe/9be91d4ae5 ⊂ d740a110be),
+// que le compte 1 a livré. Aucune chaîne n'est exclue, la liste de paie ne change pas.
+const POSE_N = "d740a110be";
+const imPoseN = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", POSE_N, "HEAD"], { cwd: resolve(__dirname, "../../../.."), stdio: "ignore" }); return true; } catch { return false; } })();
+const BASE = imPoseN ? POSE_N : "origin/reprise/pose-1217-l";
 const baseLa = (() => { try { execFileSync("git", ["rev-parse", "--verify", "-q", `${BASE}^{commit}`], { cwd: RACINE, stdio: "pipe" }); return true; } catch { return false; } })();
 
 // Une source espion : toute lecture d'un chemin de paie fait échouer le banc.

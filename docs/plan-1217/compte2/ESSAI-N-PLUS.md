@@ -489,3 +489,16 @@ rouges-pose-n `85864e4dd9`, stil-cle `3c916207e1`, sens-essai-n `16a26fc6fb`, co
 ### ⑨₃ `c2-stil-cle-1219` @ `3c916207e1` — 4 conflits
 | V2LageVoll.jsx (2), plan.js | essai (⊇ stil-cle), comme essai 2 |
 | générés | scripts |
+
+### ⑩₃ `c2-sens-essai-n-1219` @ `16a26fc6fb` (SENS `5bfcb903e3` + DEFAUTS I72) — 18 conflits
+| fichier | résolution |
+|---|---|
+| neubewertung/neuBewertung168.js + son banc (renommage) | **comme essai 2 et décision COORD** : version pure dans `zeit/` (celle de la pose n, 168 `1e0c4e75f3`) ; `neubewertung/` supprimé |
+| concept-v2-neuberechnen-1219.md | n (chemins `zeit/`) + ligne **Rückweg** de DEFAUTS (« App identisch ») |
+| concept-v2-zugang-c1-1219.md | reprise essai 2 (I49 + « App identisch ») |
+| zugang-c1-aus-1219.json | essai (I49) |
+| concept-v2-audit-10-4-1219.md, concept-v2-ressource-rueckkehr-1219.md | n (montage RACCORD ; phrase « En base : rien n'est écrit… rien ne reste » déjà posée par le compte 1) |
+| ETAT-CIBLE (n ⊇), NACH (union 458) | union |
+| Teile.jsx, V2LageVoll.jsx, `_c2-maquette-gemeinsam.js`, ARCHITEKTUR-16.md, architektur-16-1-2.test.js, zeit.test.js, ESSAI-N-PLUS.md | essai (SENS/DEFAUTS ne les changent pas : versions de l'essai 1) |
+| générés | scripts |
+Pris de SENS/DEFAUTS sans conflit : p3Messung + pilot-p3 (5e motif), plan.js (+4 clés), bases de bancs (chiffres-einsatz, paie-garde-graphe, montages, zugang-1219, liste-karte, inverse-reel, doublon-strategie), patchs `besoins/defauts-essai-n/`.
