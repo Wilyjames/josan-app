@@ -11,3 +11,7 @@ Ordre : staging → prod → smoke. Valeur = la chaîne "an".
 - Plus tard : fix:vertretung_ende_1219, après la porte QUELLEN et la relecture SELBST.
 - Absentes en prod, avec la pose n : fix:selbst_rueckgaengig_1218 (580000), perf:start_schlank_1218, perf:planspiel_vorladen_1219.
 - Déjà "an" : concept:v2_ecran_selbst_1217, concept:v2_selbst_faelle_1217, fix:leser_akteur_1218.
+
+## PLANSPIEL intérieurs (PLANSPIEL-3, 06:15Z)
+- Ordre : planspiel:innen_ansicht_1218 + innen_<domaine>, puis fix:planspiel_null_1218, puis fix:planspiel_innen_form_1219.
+- Condition : HOTFIX PLANSPIEL (keine_fakezahlen, à la source) en prod et AN AVANT tout intérieur.
