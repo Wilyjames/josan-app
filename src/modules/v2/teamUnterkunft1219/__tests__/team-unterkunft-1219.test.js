@@ -181,6 +181,18 @@ describe("prix de la nuit : décision D3 (55 € « simuliert », alerte à 70 �
     expect(ab(69).texte.some((t) => /Achtung/.test(t))).toBe(false);
     expect(ab(70).kosten.jeNacht).toBe(55);   // le prix affiché reste la décision, jamais celui de l'appelant
   });
+  it("rien lu / aucune entrée → aucun montant inventé (gesamt et offen = null)", () => {
+    const nl = teamUnterkunftPruefen({ ...un(), unterkuenfte: null }, { an: () => true }).unterkunft;
+    expect(nl.zustand).toBe("nicht gelesen"); expect(nl.kosten.gesamt).toBe(null); expect(nl.kosten.offen).toBe(null);
+    const ke = teamUnterkunftPruefen({ team: [team[0]], unterkuenfte: [], akteur: BUERO_AKT }, { an: () => true }).unterkunft;
+    expect(ke.zustand).toBe("keine_eingabe"); expect(ke.kosten.gesamt).toBe(null);
+  });
+  it("prix observé invalide (Infinity, « abc ») → pas d'alerte ; le prix affiché reste 55 « simuliert »", () => {
+    for (const x of [Infinity, "abc"]) {
+      const k = teamUnterkunftPruefen(un({ nachtPreis: x }), { an: () => true }).unterkunft.kosten;
+      expect(k.alarm).toBe(false); expect(k.jeNacht).toBe(55); expect(k.text).toBe("Preis je Nacht: 55 € (simuliert)");
+    }
+  });
   it("aucun montant de paie, aucun mot Lohn à l'écran", () => {
     const p = teamUnterkunftPruefen(un({ nachtPreis: 70 }), { an: () => true }).unterkunft;
     expect(alle(p)).not.toMatch(/lohn|gehalt|gutschrift/i);
