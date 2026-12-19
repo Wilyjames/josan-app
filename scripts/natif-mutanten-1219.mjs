@@ -13,6 +13,7 @@
 //    D : sans « vor » chez esbuild seulement                             → rouge (R2 : le greffon de l'appelant sert la paie)
 //    R : sans les refus R1 (CLI, binding, experimental, fils natifs)     → rouge (R1)
 //    T : outil sans le test du NOM avant lecture                         → natif-ausschluss rouge
+//    K : throw synchrone remis dans readdir / opendir à callback          → wache-rueckruf rouge (fdir / tinyglobby)
 // ============================================================
 import fs from "node:fs";
 
@@ -34,6 +35,8 @@ const BLOECKE = {
     ["natifKindPruefen([r[0]]); ", ""],
     ['    if (w === "rolldown-experimental") { api[n] = function () { throw new NatifRefus(`rolldown/experimental.${n}`, "natif-experimental", "scan / dev non enveloppés"); }; continue; }\n', ""],
   ],
+  // K-TRAIN-5 22:40Z, banc src/__tests__/wache-rueckruf-1219.test.js : throw SYNCHRONE remis dans readdir / opendir à callback
+  K: [['for (const f of ["readdir", "opendir"]) fs[f] = mitRueckruf(fs[f], (d, opt) => pruefeListe(d, opt));', 'for (const f of ["readdir", "opendir"]) { const o = fs[f]; fs[f] = function (d, opt, ...r) { pruefeListe(d, opt); return o.call(this, d, opt, ...r); }; }']],
   T: [
     ["  if (PAIE_NAME(basis)) return { paie: basis };\n", "  "],
     ["const k = basis + e; if (PAIE_NAME(k)) return { paie: basis }; if", "const k = basis + e; if"],
