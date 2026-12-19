@@ -1099,3 +1099,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:27 | c2 I150p | reprise/c2-prod-r0-controle-1219 @ a32219d730 | prod 21309d3a82 : R0+R1 7/7, Planspiel invisible au MA |
 | 09:30 | c2 I172c | r25-r44-echt-1219b @ 06ecfa6582 ; repli-22-1219b @ ee7e566eda | sans conflit sur la tête ; pose A puis B (compteurs) |
 | 09:30 | c2 | c2-seul-pilot-kopie-wort-1219-b, c2-seul-moteurs-1216-tete-1219-b, c2-seul-moteurs-1216-prod-1219-b | REMPLACÉES par -c — ne pas poser |
+
+| 09:32Z | c2 | I154p 05f065336b PRÊT (patch C1 daumen ; chromium NON PROUVÉ sans paie) · I164e 0d5d3a05b4 PRÊT (post-pose NON PROUVÉ, besoin woche.js) · déclaration paie I154n |
