@@ -239,3 +239,7 @@ Rapport par banc dans MESSAGES-C3.
 
 ## 13:46Z 19.12 — complément ordre n°22 (K-PLANSPIEL-SAEUBERN)
 - Reprendre le WIP de P : reprise/p-saeubern-spaet-1219 @1cf5968ca9 (base prod 1aa1542ff2), relais docs/plan-1217/relais/P-SAEUBERN-SPAET-1219.md. Cause prouvée : lesen/fiche.js l.64/l.405 → ficheSaeubern 550 ms CPU au boot (×4). Reste : mesure d ouverture Planspiel AUS/AN, banc AUS=octet / AN=deep-equal, fiche, fichenIndex = union À LA MAIN (pas de script), bancs sous wache stricte UTC+Berlin, build factice, PRÊT. Base PROD → hotfix prod.
+
+## 14:16Z 19.12 — lot_fini refait par COORD2 (BESOIN 14:00Z)
+- team-ecran 0a26dc30e9 : CONTROLE-OK. croisement-r6-r8 1f42ff187d : CONTROLE-OK (migrations 683100, 691900). rouges-essai-b f6554d4474 : CONTROLE-OK (13:46Z). croisement-r48-team-v2 25ea481bd2 : REFUS = sha périmé (branche avancée, fa126027cb) → A8 relance lot_fini sur son nouveau sha.
+- Hotfix prod c3/planspiel-saeubern-prod-1219 @225123b4ff : reçu ; déployé APRÈS le hotfix vitesse de P (même zone Planspiel), je fusionne moi-même.
