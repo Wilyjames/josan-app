@@ -82,8 +82,13 @@ export class PgliteRefus extends Error {
 export class PaieVerzeichnis extends Error {
   constructor(d) { super(`garde de paie : listage refusé (${formen(d)[0].split("/").filter(Boolean).pop()})`); this.code = "PAIE"; refusJournal("listage", formen(d)[0], this); }
 }
-const pruefeLesen = (p) => { if (typeof p === "number") return; if (istPglitePfad(p)) throw new PgliteRefus(p, "pglite-lecture"); if (istGesperrt(p)) throw new PaieGelesen(formen(p)[0]); };
-const pruefeDir = (d) => { if (typeof d === "number") return; if (istPglitePfad(d) || istPglitePfad(path.join(brut(d), "x"))) throw new PgliteRefus(d, "pglite-listage"); if (istGesperrt(d)) throw new PaieVerzeichnis(d); };
+// K-REVUE-3 R4 : un LIEN symbolique à nom neutre peut mener à la paie. Après le test du NOM, le chemin RÉEL (realpathSync.native :
+// résolution de nom, jamais de contenu) est jugé aussi, quand le chemin existe. Jamais de realpath sur un nom déjà refusé.
+const ROH_REALPATH = fs.realpathSync.native;
+const echt = (p) => { try { return ROH_REALPATH(p); } catch { return null; } };   // R4
+const echtGesperrt = (p) => { const r = echt(p); return r != null && r !== formen(p)[formen(p).length - 1] && istGesperrt(r) ? r : null; };   // R4
+const pruefeLesen = (p) => { if (typeof p === "number") return; if (istPglitePfad(p)) throw new PgliteRefus(p, "pglite-lecture"); if (istGesperrt(p)) throw new PaieGelesen(formen(p)[0]); const r = echtGesperrt(p); if (r) throw new PaieGelesen(r); };
+const pruefeDir = (d) => { if (typeof d === "number") return; if (istPglitePfad(d) || istPglitePfad(path.join(brut(d), "x"))) throw new PgliteRefus(d, "pglite-listage"); if (istGesperrt(d)) throw new PaieVerzeichnis(d); const r = echtGesperrt(d); if (r) throw new PaieVerzeichnis(r); };
 const sync = (orig, pruefe) => function (p, ...r) { pruefe(p); return orig.call(this, p, ...r); };
 const prom = (orig, pruefe) => function (p, ...r) { try { pruefe(p); } catch (e) { return Promise.reject(e); } return orig.call(this, p, ...r); };
 // lectures et ouvertures (et copies d'un fichier : la source est lue)
@@ -96,10 +101,15 @@ for (const f of ["readFile", "open", "copyFile"]) if (typeof fs.promises[f] === 
 const ROH_READDIR_SYNC = fs.readdirSync;
 const rekursiv = (o) => !!(o && typeof o === "object" && o.recursive);
 const pfadVon = (d) => { const b = brut(d); return /^file:/i.test(b) ? fileURLToPath(b) : b; };
-function abstieg(d) {   // D1
+function abstieg(d, gesehen = new Set()) {   // D1
   pruefeDir(d);
+  const r = echt(d) || formen(d)[formen(d).length - 1]; if (gesehen.has(r)) return; gesehen.add(r);   // R4 : une boucle de liens ne tourne pas
   let ein; try { ein = ROH_READDIR_SYNC.call(fs, d, { withFileTypes: true }); } catch (e) { if (e && (e.code === "ENOENT" || e.code === "ENOTDIR")) return; throw e; }
-  for (const e of ein) if (e.isDirectory()) abstieg(path.join(pfadVon(d), e.name));
+  for (const e of ein) {
+    const kind = path.join(pfadVon(d), e.name);
+    if (e.isDirectory()) abstieg(kind, gesehen);
+    else if (e.isSymbolicLink()) { let st = null; try { st = fs.statSync(kind); } catch { /* lien cassé */ } if (st && st.isDirectory()) abstieg(kind, gesehen); else pruefeLesen(kind); }   // R4 : un lien vers un dossier est descendu, un lien vers un fichier est jugé
+  }
 }
 const pruefeListe = (d, opt) => { pruefeDir(d); if (rekursiv(opt)) abstieg(d); };
 for (const f of ["readdirSync", "readdir", "opendirSync", "opendir"]) { const o = fs[f]; fs[f] = function (d, opt, ...r) { pruefeListe(d, opt); return o.call(this, d, opt, ...r); }; }
@@ -111,7 +121,7 @@ fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) abst
 // ---------- copie d'arbre (cpSync, cp, promises.cp) ----------
 // K-REVUE-3 D2 : la racine seule ne suffit pas. Une fonction filter est injectée : elle LÈVE (PaieGelesen / PgliteRefus /
 // PaieVerzeichnis) pour chaque source refusée, AVANT que l'élément soit lu ou listé, puis chaîne le filter déjà fourni.
-const pruefeQuelle = (q) => { if (istPglitePfad(q)) throw new PgliteRefus(q, "pglite-lecture"); if (istGesperrt(q)) throw new PaieGelesen(formen(q)[0]); };
+const pruefeQuelle = (q) => { if (istPglitePfad(q)) throw new PgliteRefus(q, "pglite-lecture"); if (istGesperrt(q)) throw new PaieGelesen(formen(q)[0]); const r = echtGesperrt(q); if (r) throw new PaieGelesen(r); };
 const mitFilter = (opt) => { const o = opt && typeof opt === "object" ? opt : {}; const vor = typeof o.filter === "function" ? o.filter : null; return { ...o, filter: (q, z) => { pruefeQuelle(q); return vor ? vor(q, z) : true; } }; };   // D2
 fs.cpSync = ((o) => function (q, z, opt) { pruefeQuelle(q); return o.call(this, q, z, mitFilter(opt)); })(fs.cpSync);
 fs.cp = ((o) => function (q, z, opt, cb) { if (typeof opt === "function") { cb = opt; opt = undefined; } pruefeQuelle(q); return o.call(this, q, z, mitFilter(opt), cb); })(fs.cp);
