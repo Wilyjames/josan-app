@@ -11,7 +11,7 @@ import { tt } from "../../../../i18n.js";
 import { VerdiktChip } from "../Teile.jsx";
 import { listeKarteAn } from "./schalter.js";
 import { ortKarte, ortZeile, KARTE_HINWEIS, DARSTELLUNGEN } from "./modell.js";
-import { V2K_CSS } from "./stil.js";
+import { ortStattKennung } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2K_CSS } from "./stil.js";
 
 const KARTE_IKON = <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5l4.5-1.5 5 1.5L17 3.5v11.5l-4.5 1.5-5-1.5L3 16.5z M7.5 3.5v11.5 M12.5 5v11.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>;
 
@@ -38,7 +38,7 @@ export function OrtKarte({ liste, gewaehlt = null, waehle = () => {} }) {
           {t.eintraege.map((v) => (
             <button key={v.id} type="button" className="v2l-zeile" aria-pressed={!!gewaehlt && gewaehlt.id === v.id} data-geste="v2k-einsatz" data-verdikt={v.id} onClick={() => waehle(v.id)}>
               <VerdiktChip v={v} />
-              <span><b>{v.kurz || v.id}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small></span>
+              <span><b>{ortStattKennung(v, v.kurz || v.id)}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small></span>
             </button>
           ))}
         </li>))}</ul> : null}

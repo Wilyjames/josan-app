@@ -220,6 +220,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_fg_echt_1219", phase: "vorbereitung", sieht: ["fuhrpark", "fahrgemeinschaft", "einsatzleiter", "chefin"], was: "Fahrgemeinschaft: letzte Analyse und Fahrerwechsel (echte Daten)" },   // I167c (R58, compte 2) : lecteur réel state:fahrgemeinschaft_vorschlaege
   { key: "concept:v2_info_wert_1219", phase: "vorbereitung", sieht: MOTOR, was: "Welche fehlende Auskunft entscheidet zwischen den Varianten" },   // K-INFO-WERT (C3, 19.12) : calcul, aucun écran
   { key: "concept:v2_ln_ruecklauf_1219", phase: "vorbereitung", sieht: MOTOR, was: "Rücklauf der Leistungsnachweise: Leistungswoche, Eingang, Median je Horizont" },   // K-LN-RUECKLAUF (C3, 19.12) : lecteur + calcul, aucun écran
+  { key: "concept:v2_ohne_id_null_1219", phase: "vorbereitung", sieht: PLAN, was: "Keine technische Kennung, „nicht gelesen“ statt 0 (V2-Schirme)" },   // K-OHNE-ID-NULL (ORDRE N°12, compte 3) : Profil de la fiche (Büro-Profile der V2-Schirme)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

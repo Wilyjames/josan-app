@@ -11,7 +11,7 @@ import { tt } from "../../../../i18n.js";
 import { warumAn } from "./schalter.js";
 import { warumBaum, fallLink, fallOeffnen, ZUSTAND_TEXT } from "./modell.js";
 import { fallAusAdresse, fallUrl, fallAdresseVergessen } from "./adresse.js";
-import { merken, zurueckholen, anwenden, offenVerlassen, wiederOffen, stelleHier, verlassenVergessen } from "./ruecksprung.js";
+import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { merken, zurueckholen, anwenden, offenVerlassen, wiederOffen, stelleHier, verlassenVergessen } from "./ruecksprung.js";
 
 export const WARUM_CSS = `
 .v2w-wurzel{display:contents}
@@ -76,7 +76,7 @@ export function Warum({ v }) {
           <div className="v2w-kopf">
             <b>{tt("Baustelle")} {baum.kopf.baustelle}</b>{baum.kopf.team ? <span>· {tt(baum.kopf.team)}</span> : null}
             {baum.kopf.schicht ? <span>── {tt("Schicht")} {baum.kopf.schicht}</span> : null}
-            <span className="v2e-id" title={v.id}>{baum.kurz}</span>
+            <span className="v2e-id" title={kennungTitel(v.id)}>{kennungText(baum.kurz)}</span>
           </div>
           <p className="v2e-leise" data-warum-summe="">{tt(baum.zusammen)}</p>
           <ul className="v2w-ast" aria-label={tt("Bedingungen")}>

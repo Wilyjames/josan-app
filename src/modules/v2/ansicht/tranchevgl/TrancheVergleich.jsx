@@ -9,7 +9,7 @@ import { tt } from "../../../../i18n.js";
 import { VerdiktChip } from "../Teile.jsx";
 import { trancheVergleich } from "./modell.js";
 import { vergleichTrancheAn } from "./schalter.js";
-import { TV_CSS } from "./stil.js";
+import { ohneIdNullAn, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { TV_CSS } from "./stil.js";
 
 export function TrancheVergleich() {
   const t = useMemo(() => trancheVergleich(), []);
@@ -23,7 +23,7 @@ export function TrancheVergleich() {
         <tbody>{t.zeilen.map((z) => (
           <tr key={z.baustelle} data-baustelle={z.baustelle} data-verdikt-id={z.verdiktId || ""}>
             <th scope="row">{tt("Baustelle")} {z.baustelle} · {z.funktion}</th>
-            <td data-label={tt("Kennung")}>{z.zustand ? <VerdiktChip v={{ id: z.verdiktId, zustand: z.zustand }} /> : null} <span className="v2e-id" title={z.verdiktId || ""}>{z.kurz || tt("nicht gelesen")}</span></td>
+            <td data-label={tt("Kennung")}>{z.zustand ? <VerdiktChip v={{ id: z.verdiktId, zustand: z.zustand }} /> : null} <span className="v2e-id" title={kennungTitel(z.verdiktId || "")}>{ohneIdNullAn() ? "" : z.kurz || tt("nicht gelesen")}</span></td>
             <td data-label={tt("heute (einzeln)")}>{tt(z.einzeln)}</td><td data-label={tt("zusammen (V2)")}>{tt(z.zusammen)}</td>
           </tr>
         ))}</tbody>
