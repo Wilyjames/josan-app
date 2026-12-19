@@ -23,3 +23,13 @@ Résiduel relevé au passage : avec `state:fuelreq` coupé, le Wochenrückblick 
 Profil BUERO (`verwaltung`) : aucun des écrans ci-dessus n'est dans son menu (lage assistent monat plan quartal bilanz postfach
 datencenter showroom antr abwesenheiten todos unterkunft fzversicherung fzkosten dokumente schulungen urlaubverw
 bestaetigungen kosten psakleidung medizinisch stamm abweichungen dokumentation konto).
+
+## Suite 19.12. (ordre COORD 09:29Z : Fahrzeugakte, Neu in Team, Plan-Wirkung) — build dist 43a3f1851e, mode laden
+
+| Cas | Profil | Monde / lecture coupée | Clé AUS | Clé AN | Verdict |
+|---|---|---|---|---|---|
+| Heute · Neu in Team (vue bureau 1366, MaHeuteTor → `ma-design/neuInTeamDaten.js` → `NeuInTeamKarte` de `ma-design/MaHeute.jsx`) | mitarbeiter | `chat:konv:b_` coupé | « Noch keine Nachrichten. » | « Noch keine Nachrichten. » | **ROUGE** : le correctif du lot B est dans `maHeute/NeuInTeamQuellen.jsx` (ancienne vue), pas dans `useNeuInTeamDaten` (aucun `isError`) que l'app monte. Au téléphone (390) la carte n'est pas montée. |
+| Fuhrpark · Fahrzeugakte Journal | chefin | un véhicule inventé posé dans `state:fuhrpark` (PGlite du banc seulement) ; vue `fzprotokoll` → `fp.akte-verlauf` → `fp.akte-reiter-journal` ; `eventlog|verlauf` coupé ; clés prod `fuhrpark:fahrzeug_akte`, `akte_*_1124` = an | « JOURNAL (0) » + « Keine Einträge » + « Journal unvollständig — Quelle nur teilweise gelesen. » | identique | **VERT avec réserve** : la source rend « partiel » au lieu d'une erreur (q.isError jamais vrai) ; l'avertissement est affiché, le « (0) » reste à côté. |
+| Plan-Wirkung · LV | chefin / einsatzleiter | demande un geste dans le Wochenplan (planWirkungMerken, appelé depuis un fichier exclu par le filtre) | — | — | **EN COURS, non conclu** : la vue `plan` du chefin ouvre « Baustellen-Postfach | Disposition » (onglets LN-Postfach), aucun champ du plan trouvé ; essai einsatzleiter interrompu (arrêt demandé). Script `fv-pw1.mjs` (ROLLE=, SCHNITT=1 coupe toute écriture). |
+
+Écarts de règle signalés à COORD : lectures de lignes de `fuhrpark/repository.js` (importe `./lohnEntscheidung.js`, cible non ouverte), `ma-design/MaHeute.jsx` et `fuhrpark/akteLot2.js` (importent `src/lib/woche.js`, cible non ouverte) — fichiers non-paie par PAIE_NAME ; le filtre `erlaubt2.sh` ne rendait pas de code d'échec (corrigé dans le scratchpad).
