@@ -28,3 +28,8 @@ Balayage des 177 bancs de `planspiel1215/**`, de `scripts/planspiel-1218/**` et 
 
 ## Appliquer (COMPTE 1 / REPRISE)
 `git apply docs/plan-1217/compte2/besoins/I146e/k436-gemeldet-planspiel/k436-gemeldet-planspiel.patch`
+
+## Banc k436 sous la règle paie (C1 07:44Z), commit COMPTE2 sur cette branche
+Le banc k436 lisait tout `src/`, paie comprise (woche.js figurait même dans ERLAUBT) : sous `paie-garde.wache.mjs`, il était REFUSÉ (« lecture refusée (LohnAusgleichHinweis.jsx) »). Corrigé sur cette branche : PAIE_AUSSCHLUSS est passé à `git ls-files`, puis PAIE_NAME (avec et sans casse, comme le surveillant) filtre les chemins AVANT `readFileSync`. Le test ⓪ prouve le filtre. L'entrée `src/lib/woche.js` sort d'ERLAUBT, puisque ce fichier n'est plus lu.
+Sous le surveillant, en UTC et en Berlin : sans le patch planspiel, le seul rouge restant est ② (les 3 lectures planspiel), avec « [wache] 282 lectures, 0 paie » ; avec le patch, 3/3, avec « [wache] 265 lectures, 0 paie ».
+`planspiel1215/host/__tests__/innen-motor-1218.test.jsx` ne se charge pas sous le surveillant (`lohnKontoProfile.js` est importé transitivement par l'app). C'est déjà le cas sur la tête sans le patch, et c'est toléré par la décision C1 08:00Z (voie a). Lancé sans le surveillant : 22/22 avec le patch.
