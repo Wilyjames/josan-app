@@ -11,7 +11,7 @@
 //    ArbZG refusera (le score ne lit que les avertissements déjà posés).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { emptyBlock } from "../../lib/woche.js";
 import * as T37 from "../../lib/arbzgSchreiben.js";
