@@ -2,7 +2,12 @@
 // moment à l'ouverture de « Mein digitaler Zwilling » (écran, bloc V2, ville du Planspiel), part UNE fois. AUS : l'appel
 // d'hier, autant de fois qu'on le demande. Chacun reçoit sa copie ; rien n'est gardé après la réponse ; jamais d'une
 // personne à l'autre.
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+// surveillant de paie : les trois modules de paie remplacés par nom, jamais lus (consigne COORD2)
+vi.mock("../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [], istLohnRecht: () => false }));
+vi.mock("../../../lib/lohnEntscheide1111.js", () => ({ LOHN_ENTSCHEIDE_SCHALTER: "lohn:entscheide_1111", lohnEntscheidAn: () => false, lohnEntscheidSetzen: () => {}, lohnEntscheideQuelle: () => {} }));
+vi.mock("../../lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
+vi.mock("../demo.js", () => ({ demoTagesbericht: () => null, demoStoerung: () => null }));   // la démo (non lue par ce banc) tire woche.js et la paie en transitif : remplacée
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../../lib/akteurKarte.js";
 import { tagesberichtRepository, _bancClientSetzen } from "../repository.js";

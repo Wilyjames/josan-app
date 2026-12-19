@@ -1,4 +1,4 @@
-# Schalter `netz:testmodus_1201` — Netz-Motor erzwungen im Testmodus
+# `netz:testmodus_1201` — Schalter `netz:testmodus_1201` — Netz-Motor erzwungen im Testmodus
 
 01.12.2026, M9. Migration `20261201001000_netz_motor_grund.sql` (`netz_motor_testmodus`). Standard AUS.
 
@@ -48,3 +48,6 @@ gültig (netz-motor-3 B). Eine bloße Unterbrechung (Schlüssel aus/an, Ausfall 
 Le réglage `testmodus: false` exige désormais la clé `netz:echtbetrieb_freigabe` = « an » (décision écrite de la
 propriétaire ; sinon 55000, `20261201003900`). Fiche `netz-echtbetrieb-freigabe-1201.md`. Retour arrière du moteur :
 moteur ET testmodus éteints avant les inverses 003500 / 003600 / 004000 (`netz-motor-1201.md`, « Nachbesserung 6 » (5)).
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus — gesperrt** (verriegelte Clé, Regeln der Fenster: nie einschalten).

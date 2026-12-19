@@ -28,3 +28,5 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la 
 **À allumer avec** : `planspiel:pupitre_1217` (obligatoire) et `planspiel:pupitre_probe_1218`.
 **Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_regeln_1217' where key = 'read_from';` (les réglages déjà posés restent ; « Rückgängig » les défait).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** « Alles auf Maximum (außer Lohn) » ; les Abläufe projekte restent plafonnés à 2 par le serveur (migration 600000 de la pose n).
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

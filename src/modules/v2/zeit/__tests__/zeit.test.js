@@ -322,6 +322,7 @@ describe("pureté, paie, AUS", () => {
     "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"], "src/lib/v2Zufuhr.js": ["anschluss/werkzeugTor.js", "anschluss/zusatz.js"],   // concept:v2_ecran_wochenplan_1217 ; A61 (C) : la Zufuhr de QuellenBand, hors V2
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
+    "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": ["ansicht/fahrgemeinschaft/FgEcht.jsx", "ansicht/fahrgemeinschaft/fgEcht.js"],   // I167c/03 (R58, concept:v2_fg_echt_1219 AUS : fgEchtLesen rend { aus: true }, FgEcht rend null) ; hôte autorisé I167e
     "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
     "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
     "src/modules/tagesbericht/v2BueroRelais.js": ["anschluss/appStand.js"],   /* RACCORD A52 (b) : concept:v2_buero_listen_1219 (AUS : import() jamais exécuté, rien de déposé) */
@@ -332,7 +333,7 @@ describe("pureté, paie, AUS", () => {
     "src/modules/tagesbericht/components/TeamCockpit.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Tagesberichte (cockpitDaten().gesamt)
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
     "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx"],   // A2 (19.12) : concept:v2_entscheidung_anlegen_1219, entscheidungDazu() AUS = null (banc entscheidung-anlegen-a2 ①) ; LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
-    "src/modules/planspiel1215/host/innenMotor.jsx": ["quellen/stempel.js", "quellen/QuellStempel.jsx", "anschluss/appStand.js", "anschluss/echt.js"],   /* RACCORD (19.12) : MONTAGES 1218 — tampon QUELLEN (montagen.js quellenStempelAn) ; Quartiere E5 (quartiereAn, import() au premier affichage) ; AUS : rien ; keine-paie vert (stempel, appStand, echt) ; QuellStempel.jsx n'importe que i18n et stempel.js */
+    "src/modules/planspiel1215/host/innenMotor.jsx": ["quellen/stempel.js", "quellen/QuellStempel.jsx", "anschluss/appStand.js", "anschluss/echt.js"],   /* RACCORD (19.12) : MONTAGES 1218 — tampon QUELLEN (montagen.js quellenStempelAn) ; Quartiere E5 (quartiereAn, import() au premier affichage) ; AUS : rien ; keine-paie vert (stempel, appStand, echt) ; QuellStempel.jsx n'importe que i18n et stempel.js */   "src/modules/bestaetigung/repository.js": ["kern/appTor.js"],   /* fusion prod (SELBST 19.12), même ligne pour garder les numéros de ligne des preuves : */ // I161b (19.12, fix:v2_bestaetigt_ungelesen_1219) : dépôt du RÉSULTAT « porte de confirmation chargée » (porte sans import)
     "src/modules/planspiel1215/lesen/quartiere.js": ["kern/zeit.js"],   // PLANSPIEL-2 E5 (clé planspiel:quartiere_echt_1218 AUS) : lecteur pur des quartiers, berlinTeile seulement (pur, aucune lecture)
     // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
     "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas
@@ -350,7 +351,7 @@ describe("pureté, paie, AUS", () => {
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
     const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (istPaie(p)) continue; if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (istPaie(p) || /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(p) || /(^|\/)lohn/i.test(p)) continue; /* PAIE : union des deux gardes (fusion prod, COORD2 19.12) */ if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
       if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f)) continue;
       for (const m of readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)) {

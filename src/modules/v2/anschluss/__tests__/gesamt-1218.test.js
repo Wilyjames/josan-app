@@ -80,7 +80,7 @@ describe("① sans autre source : exactement le verdict personnel d'avant, et ce
       expect(v.gruende.at(-1)).toBe("Geprüft: Personal · nicht geprüft: Fahrzeug (Fahrzeuge nicht gelesen), Unterkunft (Unterkünfte nicht gelesen), Material (Material nicht gelesen).");
       expect(v.domaenen).toEqual({ personal: v.zustand });
     }
-    expect(nichtGeprueftText(l)).toBe("Fahrzeug: 0 von 5 Schichten geprüft (Fahrzeuge nicht gelesen) · Unterkunft: 0 von 5 Schichten geprüft (Unterkünfte nicht gelesen) · Material: 0 von 5 Schichten geprüft (Material nicht gelesen) · Büro: nicht geprüft (Vertretungsplan nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
+    expect(nichtGeprueftText(l)).toBe("Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) · Unterkunft: nicht geprüft (Unterkünfte nicht gelesen) · Material: nicht geprüft (Material nicht gelesen) · Büro: nicht geprüft (Vertretungsplan nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
   });
 });
 
@@ -244,7 +244,7 @@ describe("⑦ à l'écran (clé AN)", () => {
     alsProfil("verwaltung");
     let html = renderToStaticMarkup(h(EchtWochenplan, null));
     expect(html).toContain("data-v2-nicht-geprueft");
-    expect(html).toContain("Fahrzeug: 0 von 5 Schichten geprüft (Fahrzeuge nicht gelesen)");
+    expect(html).toContain("Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen)"); expect(html).not.toMatch(/0 von \d+ Schichten geprüft \([^)]*nicht gelesen\)/);   // R2 R-2 (19.12)
     expect(html).toContain("V1 (Machbarkeit): nicht gelesen");
     expect(html).toContain("Büro · Funktion je Tag");
     expect(html).toContain("Di 15.12. · Büro · Disposition");
