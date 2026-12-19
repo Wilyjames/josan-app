@@ -786,3 +786,11 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/pose-1219-hotfix7 | 4827b151a4 | WIP HOTFIX7 de TERRAIN (commits « WIP HOTFIX7 ») — pas de numéro, c'est le hotfix en cours |
 | reprise/selbst-d2-stopp-deckel-1219 | d9b3d27627 | WIP SELBST — contient encore 640000 (refusé) ; la branche unique 650000–670000 annoncée par COORD la remplacera |
 
+#### Arbitrage COORD ~05:45Z sur A-oublis-0545
+- POSÉS par B : P-35, P-37, P-40, P-41, P-45, P-47 ; P-42 (patchs déplacés sous docs/plan-1217/compte2/besoins/I158b) ; P-38 en contenu seul.
+- P-46 : en attente du VERDICT de C.
+- P-36 : HOTFIX prod d'abord, puis fusion dans l'essai.
+- P-48 c004a40634 : REFUSÉE telle quelle — PLANSPIEL-2 la remet sous fix:planspiel_gesten_null_1219 AUS (nouvelle branche à classer).
+- REBASE : P-39 → compte 2 ; P-43 → DOSSIER ; P-44 → après la fusion I157→I156.
+- reprise/selbst-d2-stopp-deckel-1219 d9b3d27627 : PÉRIMÉE, remplacée par la branche unique SELBST d124.
+
