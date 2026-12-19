@@ -1,0 +1,54 @@
+diff --git a/src/__tests__/chiffres-einsatz-1215/_paieCode.js b/src/__tests__/chiffres-einsatz-1215/_paieCode.js
+index a5497bccf5..5c70344b10 100644
+--- a/src/__tests__/chiffres-einsatz-1215/_paieCode.js
++++ b/src/__tests__/chiffres-einsatz-1215/_paieCode.js
+@@ -4,4 +4,9 @@
+ //  bancs de la dissection (docs/ablaeufe-1216/dissection/lohn/**, docs/stand-1216/, tests/ablaeufe-1216/) ne sont pas du
+ //  code de paie. Témoin : paie-code-temoin.test.js.
+ // ============================================================
+-export const istPaieCode = (f) => /^(src|supabase|scripts)\//.test(String(f)) && /lohn/i.test(String(f));
++// I135 (patch paie-code-nicht-lohn/01, compte 2 → compte 1) : /lohn/i reste TEL QUEL (lOhn, LoHn, lOHN… sont attrapés) ; seuls
++// deux CHEMINS EXACTS en sont exclus — « lOhne » camelCase (« …digitalOhne… », « …signalOhne… »), pas de la paie. Toute autre
++// orthographe, tout autre chemin, même voisin (autre extension, autre dossier), reste de la paie. Banc : paie-code-nicht-lohn.test.js
++// (chaque entrée existe ; « ohn » n'y apparaît qu'en « lOhne » camelCase).
++export const NICHT_LOHN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
++export const istPaieCode = (f) => /^(src|supabase|scripts)\//.test(String(f)) && /lohn/i.test(String(f)) && !NICHT_LOHN.has(String(f));
+diff --git a/src/__tests__/chiffres-einsatz-1215/paie-code-nicht-lohn.test.js b/src/__tests__/chiffres-einsatz-1215/paie-code-nicht-lohn.test.js
+new file mode 100644
+index 0000000000..4036a04605
+--- /dev/null
++++ b/src/__tests__/chiffres-einsatz-1215/paie-code-nicht-lohn.test.js
+@@ -0,0 +1,33 @@
++// I135 (patch paie-code-nicht-lohn/01) — la liste NICHT_LOHN de _paieCode.js : deux chemins exacts, et rien d'autre ne sort de /lohn/i.
++// Les fichiers listés ne sont JAMAIS ouverts : on lit leur NOM (et leur existence), pas leur contenu.
++import { describe, it, expect } from "vitest";
++import { existsSync, statSync } from "node:fs";
++import { join, resolve } from "node:path";
++import { istPaieCode, NICHT_LOHN } from "./_paieCode.js";
++
++const WURZEL = resolve(__dirname, "../../..");
++
++describe("chiffres-einsatz ⑤ · NICHT_LOHN (exclusions par chemin exact)", () => {
++  it("deux entrées exactement ; chacune existe (fichier) dans le dépôt", () => {
++    expect([...NICHT_LOHN].sort()).toEqual(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
++    for (const f of NICHT_LOHN) { const p = join(WURZEL, f); expect(existsSync(p) && statSync(p).isFile(), f).toBe(true); }
++  });
++  it("« ohn » n'apparaît dans chaque entrée qu'en « lOhne » camelCase (minuscule, puis « Ohne »)", () => {
++    for (const f of NICHT_LOHN) {
++      const treffer = [...f.matchAll(/ohn/gi)];
++      expect(treffer.length, f).toBeGreaterThan(0);
++      for (const m of treffer) {
++        const i = m.index;
++        expect(f.slice(i - 1, i + 4), f).toMatch(/^lOhne$/);
++        expect(f.slice(i - 2, i - 1), f).toMatch(/^[a-z]$/);
++      }
++    }
++  });
++  it("contre-épreuve : /lohn/i reste entier — toute autre casse, tout voisin d'une entrée est de la paie", () => {
++    for (const f of ["src/lib/lOhn.js", "src/lib/LoHn.js", "src/lib/lOHN.js", "src/lib/LOHN.js", "src/modules/x/lOhnBlatt.jsx", "scripts/a/LoHn-x.mjs", "supabase/migrations/20990101000000_lOhN.sql",
++      "src/modules/ln/digitalOhneDokument.jsx", "src/modules/ln/digitalOhneDokument.js.bak", "src/modules/ln/x/digitalOhneDokument.js", "src/modules/ln/DigitalOhneDokument.js",
++      "src/modules/planspiel1215/lesen/signalOhneAblauf.js", "src/modules/planspiel1215/lesen/innen/signalohneAblauf.js"])
++      expect(istPaieCode(f), f).toBe(true);
++    for (const f of NICHT_LOHN) expect(istPaieCode(f), f).toBe(false);
++  });
++});
