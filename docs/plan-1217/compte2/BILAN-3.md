@@ -4,6 +4,20 @@
 > Sources lues (lecture seule, `origin/reprise/plan-1217` @ `1c20d54fe4`) : `compte2/PRETS.md` jusqu'à 08:42 UTC, `compte2/REPONSES.md` jusqu'à COORD 08:12Z, `LIVRAISON-COMPLETE.md` jusqu'à 08:42, `PROD-SHA`. Ancêtres vérifiés par `git merge-base --is-ancestor <sha> 7f29601cca`.
 > Relevé : Sat Dec 19 08:51:38 UTC 2026 (date -u).
 
+## Contrôle 09:04 UTC (lot I150n C2-GARDE-PRET) — les 23 GETESTET-PRÊT contre la tête 345b7076f0
+
+Méthode : pour chaque branche, `git merge-tree --write-tree <tête> <sha>` ; puis worktree jetable = tête + `git merge --no-commit` de la branche ; conflits de compteurs résolus côté tête (`c2-cles-2bis` : version de la tête ; `fichenIndex.json` : régénéré par `scripts/zwilling-fichen-index.mjs`, qui ne lit aucune fiche lohn*) ; bancs = fichiers de tests changés par la branche (paie exclue, 2bis non lancé car son compteur est à ajuster à la pose), chacun seul, `--maxWorkers=1`, UTC puis Europe/Berlin. Voie a (exécution transitive tolérée) ; `paie-garde.wache.mjs` n'est pas dans la tête 345b7076f0, donc pas de passage sous wache ici. Les 5 sha sont toujours la pointe de leur branche ; aucun n'est encore ancêtre de la tête.
+
+| Lignes | Branche @ sha | Fusion dans 345b7076f0 | Bancs sur (tête + branche), UTC = Berlin |
+|---|---|---|---|
+| §6.2, §6.4, §6.6, §6.7, §7.1, §9.1 (+ §1.1, §1.4, §6.3 BESOIN C1 sécurité) | reprise/c2-seul-vsk-a-1219 @ 9c786ef9f6 | conflit **fichenIndex.json seul** (nouveau depuis 7f29601cca : tête f49eb18f42 lot D faux verts + 22b7d070c6 fusion prod-43a3f1851e, index régénéré) | inverse-sicht 13/13, ohne-paie 6/6, vsk-a 22/22, vsk-b 22/22, vsk-c 10/10, vsk-b-chromium 6/6, vsk-c-chromium 3/3 — VERT |
+| §12.2, §14.1, §14.2, §14.4, §14.6, R05, R34 | reprise/c2-seul-vsk-b-1219 @ 6250b803a7 | **0 conflit** | vsk-b-echt 20/20, r34-echt-chromium 11/11 — VERT |
+| R44, R46, R47, R57 (+ 2e source R25) | reprise/c2-seul-r25-r44-echt-1219b @ 761d4f3d81 | conflit compteur **c2-cles-2bis + fichenIndex.json** (déjà déclaré 08:19) | echt-r46-r47 11/11, echt-r57 8/8, echt-r25-bezahlt 10/10, echt-r44 8/8, architektur-16-1-2 97/97, pilot-173-174 17/17 — VERT |
+| R15, R16, R17, R35 | reprise/c2-seul-repli-22-1219b @ 8a435fb521 | conflit compteur **c2-cles-2bis + fichenIndex.json** (déjà déclaré 08:31) | repli-22-echt 24/24 — VERT |
+| §5.5, §7.7 | reprise/c2-seul-constats-repli-1219-d @ d41a73ecbd | conflit compteur **c2-cles-2bis + fichenIndex.json** (déjà déclaré 08:08) | constats-repli 21/21, echt-i149e-vergleich 13/13 — VERT |
+
+Résultat : **0 branche rouge, 0 conflit hors compteurs.** Les 4 conflits sont le cas accepté par C1 à 07:45Z (« B ajuste le compte » ; fichenIndex régénéré par son script à la pose). Aucune fenêtre c2 n'a besoin de refaire sa branche. Une seule nouveauté : vsk-a 9c786ef9f6, MERGE_OK sur 7f29601cca, est maintenant en conflit sur fichenIndex.json, à cause de f49eb18f42 / 22b7d070c6. Si B préfère une branche sans conflit, c'est I150k (vsk-a) qui la refait en fusionnant la tête ; c'est la priorité 1 (sécurité inverse_sicht).
+
 ## Statuts (définitions de ce bilan)
 
 - **GETESTET** : le banc sur vraies données de l'exigence est POSÉ dans la tête de l'essai et vert. La colonne « Reste » dit ce qui manque encore pour la prod (en général : allumer la clé).
