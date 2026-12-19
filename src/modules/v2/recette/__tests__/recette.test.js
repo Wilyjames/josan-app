@@ -1,8 +1,9 @@
 // V2 · R-C vague 2 — LE BANC DE RECETTE COMMUN. Rejoue sur les vrais moteurs V2 les cas dont R-C est responsable
 // (et ceux de propagation/droits), puis dresse l'état de TOUS les cas du concept (§3.3, §3.4, §18.1–18.5).
 // Données fictives (sites A/B/C, personnes P-…, profils). À lancer en TZ=UTC ET TZ=Europe/Berlin.
-import { describe, it, expect, afterAll } from "vitest";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { describe, it, expect, afterAll, vi } from "vitest";
+import fs, { existsSync, readdirSync, readFileSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ALLE, FAELLE, SECHS_VERSUCHE, HISTORISCH, LIEFERUNG, stand, lieferNachweis } from "../katalog.js";
@@ -150,11 +151,17 @@ describe("§18.3 · expérience et droits", () => {
     expect(v2PropagationAn()).toBe(false);
     const treffer = [];
     const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) {
-      const p = join(d, e.name);
+      const p = join(d, e.name), relp = p.slice(WURZEL.length + 1).split("\\").join("/");
+      if (/^lohn/i.test(e.name) || PAIE_NAME.test(relp) || PAIE_NAME.test(`${relp}/`)) continue;   // PAIE : jamais ouvert (exclu AVANT toute lecture)
       if (e.isDirectory()) { if (!["node_modules", "v2", "__tests__"].includes(e.name)) lauf(p); }
-      else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(readFileSync(p, "utf8"))) treffer.push(p);
+      else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
     } };
-    lauf(join(WURZEL, "src"));
+    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    let gelesen;
+    try { lauf(join(WURZEL, "src")); gelesen = spion.mock.calls.map(([f]) => String(f).slice(WURZEL.length + 1)); } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
     // A61 (QUELLEN/DOSSIER, 19.12) : la PORTE kern/appTor.js (aucun import, 35 lignes) est remplie par l'app. Ces hôtes n'en
     //  importent QUE `appTorSetzen` (ils déposent ; seule la V2 lit) : liste EXACTE, mot pour mot — un hôte de plus, un autre
     //  symbole, un autre fichier de kern/ressourcen/propagation/recette → rouge (vérité établie par V2-RECETTE, COORD 05:52Z).
