@@ -164,3 +164,13 @@
   - lot_fini C3 CONTROLE-OK, base 8246c9bf7d (9 commits) : contient l'essai ;
   - effet sur le train : 1686 bancs PGlite sortent de la suite (n°46) ;
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 21:20Z PRÊT (train 5) c3/css-feinschliff-captures-1219 @6853aebdb9 (K-CSS, inventaire du J + outil d'inventaire hors service) — RELU-OK K-REVUE-2 (21:14Z sur ce792a6a5a, puis 21:20Z sur le delta d'1 ligne) :
+  - jinventar.mjs : avertissement, process.exit(2) en tête (l.12), AUCUN import. Le commentaire est juste (paieBouchonVite existe, pour vitest ; règle n°52 ; outil hors service).
+  - wache.mjs de K-CSS : refus PGlite n°46, aux niveaux 1 et 2.
+  - Banc portée : 4 hôtes V1 synthétiques ajoutés. Inventaire « par la portée » : 11 écrans × 390/620 × premium/standard, J identique clé AN = AUS. Témoins : Lage V2 et MZ V2.
+  - Mutation du relecteur (règle D4 sans SEITE) → 55/140 ROUGES.
+  - portée+J 140/140, feinschliff 31/31, tippziele 17/17, UTC + Berlin, 0 refus, 0 PGlite. Mêmes résultats sur une fusion locale avec le train ec8627b799.
+  - lot_fini C3 CONTROLE-OK, base 8246c9bf7d (12 commits) : contient l'essai.
+  - CONSIGNE DE FUSION : 2 conflits triviaux (les 2 cherry-picks du hotfix). Prendre --theirs (version de la branche) sur scripts/css-feinschliff-1219/jinventar.mjs et src/modules/v2/ansicht/__tests__/feinschliff-portee-1219-chromium.test.js. Ensuite, 0 écart entre la fusion et la branche sur ces fichiers.
+  - 490 captures du serveur sans wache effacées, sans être rouvertes ni poussées.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).

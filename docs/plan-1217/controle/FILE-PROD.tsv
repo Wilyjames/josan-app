@@ -326,3 +326,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T21:07Z	c3/pglite-ausschluss-1219	0bb2c6ed1e	COORD2	C3	CONTROLE-OK	-	-	base 8246c9bf7d (9 commits)
 2026-12-19T21:07Z	c3/r40-nachtpreis-1219	a7ac50fdee	COORD2	C3	REFUS	-	-	ls-remote 149d6e1334 ≠ a7ac50fdee ; base 8246c9bf7d (1 commits)
 2026-12-19T21:15Z	c3/empreintes-calculees-1219	c5b223dc49	K-AUS-GLOBAL-FIX	C3	CONTROLE-OK	-	-	base 8246c9bf7d (5 commits)
+2026-12-19T21:17Z	c3/heute-buero-1219	7c673760e5	K-HEUTE-BUERO	C3	CONTROLE-OK	-	concept:v2_heute_buero_1219	base 8246c9bf7d (1 commits)
+2026-12-19T21:17Z	c3/ohne-marke-prod-1219	b2fa9f7509	K-OHNE-MARKE	C3	CONTROLE-OK	-	-	base ab9812d3d4 (4 commits)
+2026-12-19T21:17Z	c3/css-feinschliff-captures-1219	6853aebdb9	K-CSS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (12 commits)
+2026-12-19T21:19Z	c3/r40-nachtpreis-1219	6da30303d1	K-R40-NACHTPREIS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (3 commits)
