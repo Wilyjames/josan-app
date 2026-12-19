@@ -684,5 +684,26 @@
     "vorher": ""
    }
   ]
+ },
+ {
+  "lot": "K-OHNE-MARKE (css:v2_ohne_marke_1219)",
+  "marker": "docs/schalter/css-v2-ohne-marke-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": "import { ohneDazu, ohneMarkeAn } from \"./ohneMarke1219.js\";   /* css:v2_ohne_marke_1219 (AUS : rien) */\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": " + ohneDazu()",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": "ohneMarkeAn() ? null : ",
+    "vorher": ""
+   }
+  ]
  }
 ]
