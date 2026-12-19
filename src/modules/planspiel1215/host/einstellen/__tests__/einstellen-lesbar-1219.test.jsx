@@ -50,7 +50,8 @@ const STAMM_ROH = {
 const repo = (x) => ({ stammLesen: async () => x });
 const element = (keys) => ({ id: "org.sinne", name: "Sinne", einstellungen: keys.map(eintrag) });
 // ⑥ : les fragments ajoutés aux lignes existantes (retirés, la ligne d'avant revient à l'octet)
-const FRAGMENTE = [' import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from "./einstellen/lesbar1219.js";', " get einstellenStamm() { return (app._q || q).einstellenStamm || null; },",
+const FRAGMENTE = [' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh;',   // voisin : fix:planspiel_netzverlauf_ehrlich_1219 (ROUGES 19.12)
+  ' import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from "./einstellen/lesbar1219.js";', " get einstellenStamm() { return (app._q || q).einstellenStamm || null; },",
   "const lw = lesbarWert(k, (app._q || q).einstellenStamm); if (lw !== undefined) return lw; ", " import { lesbarProbe } from \"./lesbar1219.js\";",
   "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; "];
 const ohneLesbar = (l) => { let x = l; for (const f of FRAGMENTE) x = x.split(f).join("");
