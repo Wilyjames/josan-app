@@ -982,4 +982,6 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-moteurs-1216-tete-1219 | 83d694ba82 | DOCS-BANC TÊTE (6 moteurs ALLUMER ; pose prod exige fix:v2_sans_kopie_1219 AN) |
 | reprise/c2-seul-r22-r09-1219 | 1b6d1aced3 | BESOINS C1 (patchs R22 panne_je_fahrzeug + R09 fahrer_echt, clés AUS) |
 | reprise/c2-besoins-i157d-1219 | 014d6f0493 | BESOINS C1 (I157d/01-02 remplacent I157/01-02 ; homonyme sous ma:sicht_nur_ich_1219) |
+| reprise/c2-seul-fristen-echt-1219 | 13b8598e52 | LIVRER (concept:v2_fristen_echt_1219 AUS ; fristen_fragil reste AUS, décision Chef) |
+| reprise/c2-besoins-i154m-1219 | d2bfeb8743 | BESOIN C1 (patch regex paie audit-cles) |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
