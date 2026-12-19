@@ -3,7 +3,7 @@
 // export est une fonction qui lève « paie non chargée » si on l'appelle. Le fichier de paie n'est jamais ouvert.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-const PAIE = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const PAIE = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
 const echappe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function namenDesImporteurs(parentURL, spec) {
   let src = ""; try { if (parentURL && parentURL.startsWith("file:") && !PAIE.test(fileURLToPath(parentURL))) src = readFileSync(fileURLToPath(parentURL), "utf8"); } catch { src = ""; }

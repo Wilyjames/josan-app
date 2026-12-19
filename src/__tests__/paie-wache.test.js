@@ -55,4 +55,17 @@ describe("garde de paie de la suite", () => {
     expect(p.load("/autre/module.js")).toBe(null);
     vider();
   });
+  it("la règle reconnaît la paie quelle que soit la casse, et les dossiers de bancs de paie (RECETTE / COORD 09:09Z)", async () => {
+    const { istPaie } = await import("../../scripts/paie-garde.mjs");
+    const { PAIE_NAME } = await import("../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs");
+    for (const f of ["src/components/LohnAusgleichHinweis.jsx", "src/modules/statistik/components/LohnkostenAblage.jsx", "src/modules/zeitbefund/maLohnSicht.js",
+      "src/__tests__/app-audit-lohn-1128/umbenennen-mois-clos-pglite.test.js", "src/__tests__/lohnkosten-ohnegeste-netzfehler.test.js"]) {
+      expect(istPaie(f), f).toBe(true);
+      expect(PAIE_NAME.test(f), f).toBe(true);
+    }
+    for (const f of ["src/lib/roles.js", "src/lib/wochenplan.js", "src/__tests__/zeit/zeit.test.js", "docs/schalter/statistik-lohnkosten-server.md"]) {
+      expect(istPaie(f), f).toBe(false);
+      expect(PAIE_NAME.test(f), f).toBe(false);
+    }
+  });
 });
