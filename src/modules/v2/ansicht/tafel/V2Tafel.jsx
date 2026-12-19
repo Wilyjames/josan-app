@@ -52,7 +52,7 @@ export function TafelAnsicht({ bild }) {
       <div className="v2e-karte v2e-neu">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Kennzahlen · Zähler und Nenner")}</p>
-        <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {tt(b.stand)} · {tt("Umfang")}: {tt(b.umfang)}</p>
+        <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {/^\d{4}-\d\d-\d\d$/.test(String(b.stand || "")) ? String(b.stand).split("-").reverse().join(".") : tt(b.stand) /* C2-RECETTE-N-TETE : AAAA-MM-JJ → TT.MM.JJJJ */} · {tt("Umfang")}: {tt(b.umfang)}</p>
         {b.kopie ? <KopieBand /> : null}
         <details data-v2t-detail="">{/* C2-MAQUETTE : Lage = une phrase, une valeur, une action ; le détail REPLIÉ sous le chiffre */}
         <summary>{tt("Alle acht Kennzahlen mit Zähler und Nenner")}</summary>
