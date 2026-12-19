@@ -282,6 +282,10 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 244 | (P-4) c2-besoins-keine-paie-jsx | 9216dfda83 | compte 2 → QUELLEN | À REBASER après #236 (conflit V2Pilot.jsx) ; patch rechteKarte : revue QUELLEN |
 | 245 | (P-9) c2-seul-rouges-tete-3 | 755c39bcbb | compte 2 | À REBASER (choixWelt.js vs #227) |
 | 246 | selbst-audit12-garde-1219 (audit12 : seul importeur exact anschluss/signale.js) | 88e363ee80 | SELBST | base f6dfbfac68 ; 16/16 UTC+Berlin |
+| 245b | (P-9b) c2-seul-rouges-tete-3-1219b (REMPLACE #245, ne touche plus choixWelt) | 870995f19e | compte 2 | conflit rahmen-audit08 avec #241 : à REBASER après #241 |
+| 247 | (P-13) c2-int-audit-revue-1219-59 (docs + banc) | a28a7b3fdb | compte 2 | propre |
+| 248 | (P-15) c2-seul-fiches-pruefen (2 fiches c2 + patch I151) | 43cda2aee6 | compte 2 | propre ; le patch 01-fiches-c1 est appliqué aux fiches compte 1 par ROUGES |
+| ATTENTE | (P-14) c2-int-solveur-reprise ac84b42b1b → rebase sur #247 (compte 2) ; (P-16) c2-int-paie-jsx 707a32b281 docs → revue QUELLEN | — | — | — |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
