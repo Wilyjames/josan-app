@@ -322,3 +322,9 @@ même chemin, même sortie.
 4. aus-octet-global (voir 04:29Z), maxalter-band (#196), #228 recette-an à rebaser.
 Base pour tout : reprise/pose-1218-n-essai @ 492ef8c0d9. PRÊT dans PRETS.md.
 Info : clés AN en prod = valeur chaîne "an" (jamais true).
+
+## COORD 1219 05:15Z
+- PROD = 0cfa530676 (hotfix6 : Lage « nicht gemessen/gelesen »). Clés AN en prod = "an".
+- Posées maintenant par B : #236 keine-paie-jsx-492, #237 preuves-lignes, #240 banc-croise, #242 rouges-base-b, #243 rouges-base-a.
+- À REBASER par vous : #245 c2-seul-rouges-tete-3 755c39bcbb (choixWelt.js vs #227 518f694e9f) sur la tête de l'essai. #244 besoins-keine-paie-jsx : QUELLEN s'en charge.
+- Toujours à vous : audit06-1219, montages-c2 (V2LageKopf 6 > 4), aus-octet-global, maxalter-band, #228 recette-an.
