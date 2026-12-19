@@ -183,9 +183,12 @@ describe("④ une seule porte : nul ne lit le calcul sans le filtre", () => {
   it("les lecteurs de echt.js / lage.js sont la liste LAUF_LESER (anschluss), aucun autre", () => {
     const leser = alle.filter((p) => /from\s+"[^"]*(anschluss\/|\.\/)(echt|lage)\.js"/.test(readFileSync(p, "utf8")) && p.startsWith(ANSCHLUSS));
     // dehors : ni echt.js / lage.js, ni la porte index.js qui les ré-exporte
+    // DOSSIER (19.12) : un lecteur HORS anschluss n'est admis que nommé dans LAUF_LESER par son chemin relatif à anschluss/ (« ../… »)
+    const benannt = new Set(LAUF_LESER.filter((n) => n.startsWith("../")).map((n) => resolve(ANSCHLUSS, n)));
     const draussen = alle.filter((p) => !p.startsWith(ANSCHLUSS) && /from\s+"[^"]*anschluss(\/(echt|lage|index)\.js)?"/.test(readFileSync(p, "utf8")));
-    expect(draussen).toEqual([]);
-    expect(leser.map((p) => basename(p)).sort()).toEqual([...LAUF_LESER].filter((n) => n !== "echt.js").sort());
+    expect(draussen.filter((p) => !benannt.has(p))).toEqual([]);
+    expect([...benannt].filter((p) => !draussen.includes(p))).toEqual([]);   // aucun nom périmé : chaque « ../ » nommé lit vraiment
+    expect(leser.map((p) => basename(p)).sort()).toEqual([...LAUF_LESER].filter((n) => n !== "echt.js" && !n.startsWith("../")).sort());
   });
   it("chaque sortie vers un humain (écrans, Josan, Meine Signale) importe le filtre", () => {
     for (const n of AUSGAENGE) expect(readFileSync(join(ANSCHLUSS, n), "utf8")).toMatch(/from "\.\/sicht\.js"/);
