@@ -4172,6 +4172,16 @@
    "fiche": "docs/schalter/fix-ereignis-frist-vorwaerts-1219.md",
    "migration": "20261218595600_zwilling_ereignis_frist_vorwaerts.sql",
    "bemerkung": "19.12 (fenêtre DOSSIER, patch C2-PATCHS-SQL 07, F44) : garde lue par 20261218595600_zwilling_ereignis_frist_vorwaerts.sql (porte zwilling_ereignis_melden) : la frist ne recule plus, un fait fermé ne se rouvre que si elle avance. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:chat_ereignis_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-chat-ereignis-1219.md",
+   "migration": "20261219503600_v2_chat_ereignis.sql",
+   "bemerkung": "19.12 (C2-F55-RESTE, compte 2) : garde lue par 20261219503600_v2_chat_ereignis.sql (public.zwilling_chat_ereignis_an ; bras chat_problem de zwilling_ereignis_profile/titel) : un problème signalé au chat devient un événement. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }
