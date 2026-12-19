@@ -112,6 +112,9 @@ const httpSertDateien = (arg, text) => {
   if (/^[A-Za-z_$][\w$.]*$/.test(innen)) return true;   // gestionnaire nommé ailleurs : indécidable
   return SERT_APP.test(arg) || LIT_DATEI.test(arg) || BUNDLER.test(text);
 };
+// RÈGLE NATIF (C3 21:37Z) : marque, dans la classe D seulement, les bancs dont la fermeture d'imports assemble en NATIF (rolldown,
+// esbuild, rollup, vite build, buendeln). Marque par le NOM, sans traitement (lot K-NATIF-GARDE).
+const NATIF = /\bfrom\s*["'](?:rolldown|esbuild|rollup)["']|\bimport\(\s*["'](?:rolldown|esbuild|rollup)["']\s*\)|\brequire\(\s*["'](?:rolldown|esbuild|rollup)["']\s*\)|\bbuendeln\s*\(|vite\s+build|npm\s+run\s+build|\{[^}]*\bbuild\b[^}]*\}\s*from\s*["']vite["']|\{[^}]*\bbuild\b[^}]*\}\s*=\s*(?:await\s+)?(?:import|require)\(\s*["']vite["']|\bvite\.build\s*\(/;
 const FILS = /\b(?:execFileSync|spawnSync|execSync|execFile|exec|spawn|fork)\s*\(/g;
 const FILS_SERVEUR = /["'`](?:[^"'`]*\/)?(?:vite|npx)(?:\.js|\.cmd)?["'`]|["'`]npm["'`]|npm\s+run\s+(?:dev|preview|serve)|\bvite\s+(?:dev|preview|serve)\b|node_modules\/\.bin\/vite\b|vite\/bin\/vite/;
 
@@ -140,7 +143,7 @@ export function serveurAufrufe(src, f = "") {
 
 /** Classement : { A, B, C, D, N, alle } — bancs triés par classe (priorité B > D > C > A ; N = http neutre, hors classes). */
 export function klassieren(wurzel = WURZEL, liste = dateien(wurzel)) {
-  const set = new Set(liste); const deps = new Map(); const pdeps = new Map(); const eigen = new Map();
+  const set = new Set(liste); const deps = new Map(); const pdeps = new Map(); const eigen = new Map(); const natifDatei = new Set();
   const aufloesen = (von, s) => {
     if (!s.startsWith(".")) return null;
     const b = path.posix.normalize(path.posix.join(path.posix.dirname(von), s.split("?")[0]));
@@ -153,6 +156,7 @@ export function klassieren(wurzel = WURZEL, liste = dateien(wurzel)) {
     const d = []; for (const m of src.matchAll(SPEZ)) { const z = aufloesen(f, m[1]); if (z && !PAIE_NAME(z)) d.push(z); }
     deps.set(f, d);
     if (/createServer|spawn|exec|fork/.test(src)) { eigen.set(f, serveurAufrufe(src, f)); pdeps.set(f, prozessZiele(f, src, set)); }
+    if (NATIF.test(codeZeilen(src).join("\n"))) natifDatei.add(f);
   }
   // fermeture d'imports (mémo) : l'ensemble des fichiers atteints par imports relatifs
   const memo = new Map();
@@ -170,26 +174,27 @@ export function klassieren(wurzel = WURZEL, liste = dateien(wurzel)) {
     }
     return false;
   };
-  const K = { A: [], B: [], C: [], D: [], N: [] };
+  const K = { A: [], B: [], C: [], D: [], N: [], Dnatif: [] };
   for (const f of liste) {
     if (!BANC.test(f) || PAIE_NAME(f)) continue;
     const s = arten(f); const c = fils(f);
     const k = s.has("B") ? "B" : s.has("D") ? "D" : c ? "C" : s.has("A") ? "A" : s.has("N") ? "N" : null;
     if (k) K[k].push(f);
+    if (k === "D" && [...huelle(f)].some((x) => natifDatei.has(x))) K.Dnatif.push(f);
   }
   for (const k of Object.keys(K)) K[k].sort();
   return { ...K, alle: [...K.A, ...K.B, ...K.C, ...K.D].sort() };
 }
 
 export const txtAus = (K) =>
-  `# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : ${K.A.length}, B : ${K.B.length}, C : ${K.C.length}, D : ${K.D.length} ; http neutre (hors classes) : ${K.N.length}\n` +
-  `# A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ)\n` +
+  `# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : ${K.A.length}, B : ${K.B.length}, C : ${K.C.length}, D : ${K.D.length} (dont assemblage natif : ${K.Dnatif.length}) ; http neutre (hors classes) : ${K.N.length}\n` +
+  `# A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms)\n` +
   `# LIMITE : détection statique ; une racine calculée à l'exécution est classée B (indécidable)\n` +
-  ["A", "B", "C", "D", "N"].map((k) => `## ${k}\n${K[k].join("\n")}`).join("\n") + "\n";
+  ["A", "B", "C", "D", "N", "Dnatif"].map((k) => `## ${k}\n${K[k].join("\n")}`).join("\n") + "\n";
 /** Les classes d'un .txt de classement. */
 export const ausTxt = (txt) => {
-  const K = { A: [], B: [], C: [], D: [], N: [] }; let k = null;
-  for (const l of String(txt).split("\n").map((x) => x.trim())) { const h = /^## ([ABCDN])$/.exec(l); if (h) { k = h[1]; continue; } if (l && !l.startsWith("#") && k) K[k].push(l); }
+  const K = { A: [], B: [], C: [], D: [], N: [], Dnatif: [] }; let k = null;
+  for (const l of String(txt).split("\n").map((x) => x.trim())) { const h = /^## ([ABCDN]|Dnatif)$/.exec(l); if (h) { k = h[1]; continue; } if (l && !l.startsWith("#") && k) K[k].push(l); }
   return K;
 };
 /** La liste d'exclusion : B + D (triée, sans doublon). */
@@ -202,7 +207,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const txtPfad = path.join(wurzel, LISTE_TXT), jsonPfad = path.join(wurzel, LISTE_JSON);
   if (a.includes("--zaehlen")) {
     const K = klassieren(wurzel);
-    for (const k of ["A", "B", "C", "D", "N"]) console.log(`${k} ${K[k].length}${K[k].length ? "" : " (0 trouvé)"}`);
+    for (const k of ["A", "B", "C", "D", "N", "Dnatif"]) console.log(`${k} ${K[k].length}${K[k].length ? "" : " (0 trouvé)"}`);
   } else if (a.includes("--graphe")) { fs.writeFileSync(txtPfad, txtAus(klassieren(wurzel))); console.log(`${LISTE_TXT} écrit`); }
   else if (a.includes("--pruefen")) {
     const g = txtAus(klassieren(wurzel)); const t = fs.readFileSync(txtPfad, "utf8"); const j = fs.readFileSync(jsonPfad, "utf8");

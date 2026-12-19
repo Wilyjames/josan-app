@@ -8,8 +8,9 @@
 //     octet (0 refus : une lecture du fichier aurait été REFUSÉE et journalisée, istPaie(vertretungQuelle.js)).
 //  ③ MUTANT : même serveur SANS le plugin (configFile:false) ; un plugin témoin sert le module par son id (aucune lecture disque) →
 //     pas de bouchon, le contenu « ECHT » sort : l'assertion ② est ROUGE.
-//  LIMITE lue dans le code (l.65 « if (!importer) return null ») : une requête DIRECTE de l'URL d'un module de paie, sans importeur,
-//  n'est pas bouchonnée ; seule la wache l'arrête. Ce banc ne la fait pas (elle lirait le fichier).
+//  ④ requête DIRECTE de l'URL du module de paie : le code (l.65 « if (!importer) return null ») laissait craindre un trou ; MESURÉ :
+//     le serveur de vite résout l'URL avec un importeur, le BOUCHON sort, 0 refus.
+//  ⑤ FILET : la même requête directe SANS le bouchon → la wache refuse la lecture (refus VOULU, journalisé, ce fichier seul).
 //  Lancé seulement sous la wache stricte : node --import <wache> node_modules/.bin/vitest run <ce fichier> --maxWorkers=1.
 //  Aucun navigateur : une requête HTTP suffit. Le journal n'est jamais lu (taille seulement).
 import { describe, it, expect, afterAll } from "vitest";
@@ -88,6 +89,30 @@ describe("n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (co
     expect(p.echt).toBe(false);
     expect(p.bouchon).toBe(true);
     expect(groesse(journal())).toBe(vorher);   // une lecture du fichier aurait été refusée ET journalisée
+  }, 120000);
+
+  it("④ requête DIRECTE de l'URL du module de paie (sans importeur dans la page) : MESURÉ, le BOUCHON aussi, 0 refus", async () => {
+    const dir = buehne(`./${SYNTH}`, { synth: true }); const vorher = groesse(journal());
+    const r = await fetch(`${await starten(dir, { mitBouchon: true })}/${SYNTH}`); const t = await r.text();
+    expect(r.status).toBe(200);
+    expect(t.includes(ECHT)).toBe(false);
+    expect(BOUCHON_DEFAUT.test(t)).toBe(true);
+    expect(groesse(journal())).toBe(vorher);
+  }, 120000);
+
+  it("⑤ FILET : la même requête directe SANS le bouchon (configFile:false) → la WACHE refuse la lecture (refus voulu, au journal, ce fichier seul)", async () => {
+    const dir = buehne(`./${SYNTH}`, { synth: true });
+    const j = journal(); expect(/lohn/i.test(j)).toBe(false);
+    const vorher = groesse(j);
+    const r = await fetch(`${await starten(dir, { mitBouchon: false })}/${SYNTH}`); const t = await r.text();
+    expect(t.includes(ECHT)).toBe(false);   // le fichier n'est pas servi
+    expect(r.status).not.toBe(200);
+    expect(groesse(j)).toBeGreaterThan(vorher);   // la wache a refusé ET journalisé
+    // seules les lignes AJOUTÉES sont lues (noms de chemins, jamais de contenu) ; toutes visent ce fichier synthétique
+    const fd = fs.openSync(j, "r"); const buf = Buffer.alloc(groesse(j) - vorher); fs.readSync(fd, buf, 0, buf.length, vorher); fs.closeSync(fd);
+    const neu = buf.toString("utf8").trim().split("\n").map((l) => JSON.parse(l));
+    expect(neu.length).toBeGreaterThanOrEqual(1);
+    for (const z of neu) expect(z.chemin.endsWith(`/${SYNTH}`), z.chemin.split("/").pop()).toBe(true);
   }, 120000);
 
   it("③ MUTANT : sans le plugin (configFile:false) → le module sort tel quel, pas de bouchon (l'assertion ② est ROUGE)", async () => {

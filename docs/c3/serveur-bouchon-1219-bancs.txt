@@ -1,5 +1,5 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 2, C : 29, D : 47 ; http neutre (hors classes) : 2
-# A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ)
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 2, C : 29, D : 47 (dont assemblage natif : 44) ; http neutre (hors classes) : 2
+# A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms)
 # LIMITE : détection statique ; une racine calculée à l'exécution est classée B (indécidable)
 ## A
 scripts/m3-css/sticky-peinture.test.js
@@ -338,3 +338,48 @@ src/modules/maB3/__tests__/rev-mab3-1111-null-euro.test.js
 ## N
 src/__tests__/k4/duplikat-staging-skript.test.js
 src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js
+## Dnatif
+src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js
+src/__tests__/corr-g3-divers-1111/p003-tank-hinweis-interne-nummer.test.js
+src/__tests__/corr-g3-divers-1111/p003-tank-neu-weiter-nach-fehler.test.js
+src/__tests__/corr-g3-divers-1111/p094-03-transfer-komma-browser.test.js
+src/__tests__/corr-g3-divers-1111/p094-05-rueckgabe-baustelle-komma-browser.test.js
+src/__tests__/fp-audit-1208/motif-buehne.test.js
+src/__tests__/h-mat-verlust/a7-und-verlust-browser.test.js
+src/__tests__/hf-ios/pdf-worker-ios-1218.test.js
+src/__tests__/hotfix-arbzg-regelung-1113/regelung-rendu-browser.test.js
+src/__tests__/hotfix-ausgabe-art-1113/ausgabe-art-rendu-browser.test.js
+src/__tests__/hotfix-tank-1113/tank-rendu-browser.test.js
+src/__tests__/lauf4/ecran-liste.test.js
+src/__tests__/lauf4/ecran-netz.test.js
+src/__tests__/lauf4/ecran-probe.test.js
+src/__tests__/lauf4/ecran-rezepte.test.js
+src/__tests__/lauf4/ecran-sitzung-neu.test.js
+src/__tests__/lauf4/ecran-spieler.test.js
+src/__tests__/m2-link-kopieren-1111/link-kopieren-recht-browser.test.js
+src/__tests__/m8-nuit-css-d-1121/ckl-wer-kontrast-1280.test.js
+src/__tests__/mod-mab3-1111/p003-f2-tank-beleg-ungueltiger-betrag.test.js
+src/__tests__/mod-mab3-1111/p004-ma-material-browser.test.js
+src/__tests__/n2-ecrans-1213/schirme-browser.test.js
+src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js
+src/__tests__/parcours-075-1111/antraege-qm-browser.test.js
+src/__tests__/parcours-076-1111/qm-lage-und-vorschau-browser.test.js
+src/__tests__/parcours-084-1111/p084-01-doppeltipp-frage-browser.test.js
+src/__tests__/parcours-084-1111/p084-05-offline-miete-browser.test.js
+src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.test.js
+src/__tests__/parcours-088-1111/doku-ohne-netz-belegt-nichts.rouge.test.js
+src/__tests__/parcours-088-1111/doku-ohne-netz-belegt-nichts.test.js
+src/__tests__/parcours-094-1111/p094-03-transfer-komma-browser.test.js
+src/__tests__/parcours-094-1111/p094-05-rueckgabe-baustelle-komma-browser.test.js
+src/__tests__/preuves-1111/p003-tank-beleg-ungueltiger-betrag.test.js
+src/__tests__/preuves-1111/p024-material-blatt-escape.test.js
+src/__tests__/preuves-1111/p024-material-schicht-bilanz.test.js
+src/__tests__/preuves-1111/p024-material-zwei-fenster.test.js
+src/__tests__/preuves-1111/p028-einsatzleitung-assistent-doku-browser.test.js
+src/__tests__/rev-components-1111/p084-01-doppeltipp-frage-browser.test.js
+src/__tests__/rev-dispoteam-1111/parcours/p067-gf-team-browser.test.js
+src/__tests__/rouges-chunk-1218/chunk-nach-pose-chromium.test.js
+src/modules/gemeinsam/__tests__/josanwahl-ref-1203-chromium.test.js
+src/modules/maB3/__tests__/b5-rueck-taste-1204-browser.test.js
+src/modules/maB3/__tests__/rev-mab3-1111-beleg-blur.test.js
+src/modules/maB3/__tests__/rev-mab3-1111-null-euro.test.js

@@ -27,6 +27,7 @@ let K = null;
 const k = () => (K ??= klassieren(WURZEL));
 const CS = ["create", "Server"].join("");   // jamais « createServer( » ni « spawn( » écrits en clair dans ce banc (le générateur les lirait comme des appels)
 const SP = ["sp", "awn"].join("");
+const RD = ["roll", "down"].join("");   // idem pour le pré-grep natif : ce nom n'est écrit que dans un fichier jetable, jamais importé ici
 
 describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun banc-serveur non prouvé caché", () => {
   it("① pas de dérive : la liste versionnée = le classement recalculé ; la liste d'exclusion = B + D", () => {
@@ -59,7 +60,7 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     expect(process.env.VITEST).toBeTruthy();
     expect(process.env.PAIE_ECHT).not.toBe("1");
     const ce = fs.readFileSync(path.join(WURZEL, "src/__tests__/serveur-bouchon-1219.test.js"), "utf8");
-    for (const t of ["② module de paie SYNTHÉTIQUE : la requête renvoie le BOUCHON", "③ MUTANT : sans le plugin", "expect(groesse(journal())).toBe(vorher)"]) expect(ce).toContain(t);
+    for (const t of ["② module de paie SYNTHÉTIQUE : la requête renvoie le BOUCHON", "③ MUTANT : sans le plugin", "④ requête DIRECTE", "⑤ FILET", "expect(groesse(journal())).toBe(vorher)"]) expect(ce).toContain(t);
   });
 
   it("④ classement de bancs synthétiques ; un banc-serveur nouveau sans bouchon → NON PROUVÉ (B), jamais (A)", () => {
@@ -77,6 +78,7 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
       "t/b-hilfe.test.js": 'import { starte } from "./_hilfe.js";\nawait starte();\n',
       "t/c-fils.test.js": `import { ${SP} } from "node:child_process";\n${SP}("npx", ["vite", "--port", "0"]);\n`,
       "t/d-dist.test.js": 'import http from "node:http"; import fs from "node:fs";\n' + `http.${CS}((q, r) => r.end(fs.readFileSync("dist" + q.url)));\n`,
+      "t/d-natif.test.js": 'import http from "node:http"; import fs from "node:fs";\n' + `const { ${RD} } = await import("${RD}");\nhttp.${CS}((q, r) => r.end(fs.readFileSync("dist" + q.url)));\n`,
       "t/n-neutre.test.js": 'import http from "node:http";\n' + `http.${CS}((q, r) => { r.writeHead(200); r.end("ok"); });\n`,
       "t/rien.test.js": 'export const x = 1;\n',
     };
@@ -85,11 +87,12 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     expect(r.A).toEqual(["t/a-inline.test.js", "t/a-repo.test.js", "t/a-standard.test.js"]);
     expect(r.B).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js"]);
     expect(r.C).toEqual(["t/c-fils.test.js"]);
-    expect(r.D).toEqual(["t/d-dist.test.js"]);
+    expect(r.D).toEqual(["t/d-dist.test.js", "t/d-natif.test.js"]);
+    expect(r.Dnatif).toEqual(["t/d-natif.test.js"]);   // RÈGLE NATIF : marqué par le nom, sans traitement (K-NATIF-GARDE)
     expect(r.N).toEqual(["t/n-neutre.test.js"]);
     // un banc-serveur NOUVEAU sans bouchon, absent d'une liste « figée » d'hier → nommé NON PROUVÉ par l'écart, jamais accepté
     const gestern = { ...r, B: r.B.filter((f) => f !== "t/b-false.test.js") };
     expect(r.B.filter((f) => !gestern.B.includes(f))).toEqual(["t/b-false.test.js"]);
-    expect(ausschluss(r)).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js", "t/d-dist.test.js"]);
+    expect(ausschluss(r)).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js", "t/d-dist.test.js", "t/d-natif.test.js"]);
   });
 });
