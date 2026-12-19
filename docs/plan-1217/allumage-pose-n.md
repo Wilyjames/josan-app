@@ -48,6 +48,7 @@ change au serveur. L'effet se constate à l'écran.
 | 11.5 | `concept:v2_zwilling_suite_1218` | client | au moins une clé D-2 (11.2 à 11.4) ; 11.1 ; Ergebniskontrolle : aussi `concept:v2_ergebnis_1218` (pose l reste B.13) ; les deux questions Krise : aussi `concept:v2_krise_voll_1218` (B.8 b) |
 | 11.6 | `concept:v2_audit_zwilling_1218` | client | 11.3 et 11.4 ; 11.1 |
 | 11.7 | `concept:v2_zwilling_echt_1218` | **client + serveur** (migration `20261218510000_v2_buero_offen.sql`) | 11.3 et 11.4 ; migration posée ; Strategie 30/90 : `concept:v2_echte_daten_1217` (B.1, **décision**) · **EN ATTENTE** (décision) |
+| 12 | `perf:start_schlank_1218` | client | aucun pour s'allumer ; son volet Kraftstoff ne joue que si `perf:start_nach_laden` est **AUS** (en prod : « an » d'après `einstellung/ist-prod.json`) |
 
 Pourquoi cet ordre :
 - **1 à 3** complètent la Lage, qui doit déjà être allumée (pose l reste, B.2/B.3). Ce sont des affichages en lecture seule.
@@ -62,6 +63,9 @@ Pourquoi cet ordre :
 
 - **11.1 à 11.7** : le bloc Zwilling D-2 de la fenêtre P (§ 11). **11.1 d'abord** : sans elle, la suite, les Drei Pläne et la
   Krise complète montrent des € d'exemple aussi aux profils sans Geld.
+
+- **12** (`perf:start_schlank_1218`, VITESSE 3) : sans lien avec les autres ; elle ne fait que retarder ce qui n'est pas à
+  l'écran au démarrage.
 
 **Une seule clé avec serveur : 11.7** (`concept:v2_zwilling_echt_1218`, EN ATTENTE). Aucune clé de paie ni de projet : la seule
 qui touche des prix et des projets est exclue (§ E). Les € de 11.5 et 11.6 sont les prix d'exemple « Testdaten » de l'exercice,
@@ -691,6 +695,48 @@ where c.key = 'read_from';
 ```sql
 update public.app_config set value = value - 'concept:v2_zwilling_echt_1218' where key = 'read_from';
 ```
+
+---
+
+## 12. `perf:start_schlank_1218` (client seulement ; VITESSE 3)
+
+**Source** : `reprise/vitesse3-1218` @967427600f (SELBST VITESSE 3), fiche `docs/schalter/perf-start-schlank-1218.md` ; ajout
+demandé par COORD (23:31). Clé lue par `perfSchalterAn()` (`src/lib/imLeerlauf.js`) via `startSchlankAn()`
+(`src/lib/startSchlank.jsx`). Aucune donnée, aucune migration, rien au serveur.
+
+**Ce qui change** (AN) : le démarrage ne tire plus ce qui n'est pas à l'écran.
+- La vue Planspiel « Ausnahmen » en bas de la Lage (`BeiSicht`, `Leitstand.jsx`) n'est montée que quand sa place entre dans
+  la fenêtre. Mesure : environ 790 Ko de moins à +5 s, avant toute action (`docs/plan-1217/vitesse/MESURE-VITESSE3.md`).
+- `faulVorladen` (fichiers hors-ligne de 15 écrans) attend encore 30 s après les 8 s d'hier.
+- Le préchargement du Kraftstoff-Leitstand attend la fin de la vague de démarrage (`nachDerWelle`).
+
+**Dépendance** : ce troisième volet ne joue que si `perf:start_nach_laden` est **AUS** (`kraftstoffVorladen.js` :
+`if (!perfStartAn() && startSchlankAn())`). Si elle est « an », c'est elle qui décale déjà ce préchargement, et start_schlank
+n'y change rien. **En prod, `perf:start_nach_laden` vaut « an »** (`docs/plan-1217/einstellung/ist-prod.json`, relevé du
+18.12) : seuls les deux premiers volets joueront. Ne pas éteindre start_nach_laden pour cela.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['perf:start_schlank_1218', 'perf:start_nach_laden', 'concept:planspiel_1215']) as k
+where c.key = 'read_from';
+-- attendu : avant, start_schlank absente ; après, « an ». start_nach_laden noté tel quel (« an » : volet Kraftstoff sans effet)
+```
+
+**À constater à l'écran** (Chefin, la Lage) : la page s'affiche comme avant. La vue Planspiel du bas apparaît quand on fait
+défiler jusqu'à elle. Rien ne manque.
+
+Banc : `src/__tests__/vitesse3-1218/start-schlank.test.jsx` (AUS identique ; AN différé).
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'perf:start_schlank_1218' where key = 'read_from';
+```
+
+Chaque fonction reprend le chemin d'hier au prochain rendu ou au prochain démarrage.
 
 ---
 

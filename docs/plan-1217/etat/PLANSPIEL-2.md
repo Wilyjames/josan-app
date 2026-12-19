@@ -116,3 +116,9 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 
 ## F43 (relecture compte 2) — reprise/planspiel2-f43-1218 @ 596332e33f (depuis cea0b203ea + 8d21596ce2) — PRÊT 23:10Z
 - B5 finanzen : « offen » vide/null ≠ bezahlt ; `.fails` retiré. B3 : garde commune _innen.js (istAbwesenheitsAblauf, ablaufTitelSicher, ablaufSicher, ABWESENHEIT_TITEL), API à PLANSPIEL-3 (branche mitarbeiter.js / baustelle.js). Banc abwesenheit-garde 3/3 ; ensemble 112/112.
+
+## 18.12 nuit (suite)
+- KW 6 lecteurs : ddaa7e6a87 (stand.kw porte le curseur, relevé de couverture PLANSPIEL-3).
+- Q9 pose m : reprise/pose-m-q9-1218 @ 19d8d4f304 — 22 tailles → var(--fs-*), piles de polices → var(--jf)/var(--jf-mono) ; q9 11/11, schrift-einheitlich 9/9 (avec b1c98ba0d1), Chromium verts. PRÊT.
+- ROLLEN pose m : reprise/pose-m-rollen-1218 @ c7874cccb6 poussé AVANT le STOP COORD (lot confié à QUELLEN) ; à prendre ou jeter par COORD.
+- NURSELBST (C2-SICHT-MA M1–M9) : reprise/planspiel2-nurselbst-1218 @ 9f6a7ec25c (depuis e862459bef + 4532401f26) — _innen.js#nurSelbst/bueroSicht ; 9 lecteurs ; sicht-ma-innen 19/19, ensemble 114/114. PRÊT 23:52Z.
