@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/szenario/neueBaustelle.js b/src/modules/v2/szenario/neueBaustelle.js
+index 548a729123..61739b8ab9 100644
+--- a/src/modules/v2/szenario/neueBaustelle.js
++++ b/src/modules/v2/szenario/neueBaustelle.js
+@@ -49,6 +49,7 @@ export function neueBaustellePruefen(welt, vorlage, termine = []) {
+   const basis = gesamtPruefen(welt);
+   const vorher = new Map(basis.jeEngagement.map((x) => [x.engagementId, x]));
+   const tage = Math.max(1, Math.trunc(Number(vorlage.tage) || 1));
++  const p0 = (welt && welt.personal) || {}, ng = p0.repli === true ? Object.entries(p0.quellen || {}).filter(([, s]) => s !== "gelesen").map(([k]) => k).sort() : [];   // BESOIN I164 : posé par anschlussLesen sous fix:v2_repli_c1_1219 ; absent = hier
+   const spalten = liste(termine).map((start) => {
+     const segmente = tage > 1 && vorlage.uhr ? aufenthalt(start, tage, vorlage.uhr) : [start];
+     const neue = segmente.map((seg, i) => {
+@@ -83,7 +84,8 @@ export function neueBaustellePruefen(welt, vorlage, termine = []) {
+       minuten: { gefordert, individuell, bedingt, bereit },
+       personenTageTheoretisch: theoretisch.size,
+       ersterMangel, verletzt, aenderung,
+-      text: !alleMoeglich
++      text: ng.length ? `${tagVon(start.von)}: nicht gemessen – Daten nicht gelesen: ${ng.join(", ")} (verlangt ${stundenText(gefordert)}).`
++        : !alleMoeglich
+         ? `${tagVon(start.von)}: kein vollständiger Einsatz – ${stundenText(0)} von ${stundenText(gefordert)} möglich${ersterMangel ? `; zuerst fehlt ${ersterMangel.funktion ? `${ersterMangel.anzahl} × ${ersterMangel.funktion}` : ersterMangel.typ}` : ""}.`
+         : `${tagVon(start.von)}: ${stundenText(bereit)} bereit, ${stundenText(bedingt)} unter Bedingungen, von ${stundenText(gefordert)}${verletzt.length ? `; schlechter wird: ${verletzt.map((v) => v.engagementId).join(", ")}` : ""}.`,
+       ergebnis: r,
