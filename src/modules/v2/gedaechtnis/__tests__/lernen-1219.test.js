@@ -91,17 +91,34 @@ describe("⑤ ligne de table v2_lektion", () => {
   });
 });
 
-const PAIE = /(^|\/)lohn|woche\.js$|AbwesenheitenView\.jsx$|vertretungQuelle\.js$|lohnPruefung\.js$|maLohnSicht\.js$/i;
+const PAIE = /lohn|woche\.js$|AbwesenheitenView\.jsx$|vertretungQuelle\.js$|lohnPruefung\.js$|maLohnSicht\.js$/i;   // « lohn » N'IMPORTE OÙ dans le chemin, sans casse (relecture A6/A9 19.12)
+// plan.js est admis pour SA SEULE ligne exacte (pilot-173-174 ① : chaque fiche concept-v2 a sa ligne du plan) : une seule ligne y porte
+// la clé ou le moteur, et elle est égale à PLAN_LIGNE (copie à l'octet). Toute autre mention dans plan.js le rend importeur.
+const PLAN = "src/modules/v2/pilot/plan.js";
+const PLAN_LIGNE = "  { key: \"concept:v2_lernen_1219\", phase: \"vorbereitung\", sieht: MOTOR, was: \"Lektionen aus geprüften Fällen (r9), Motor und Tabelle\" },   // K-LERNEN-ECRAN : fiche r9 (merge cf92b3c0eb) absente du plan → pilot-173-174 ① rouge sur essai+r9";
+const MOTOR = /lernen1219|v2_lernen_1219/;
+const planNurZeile = (s) => { const z = s.split("\n").filter((l) => MOTOR.test(l)); return z.length === 1 && z[0] === PLAN_LIGNE; };
 /** Les fichiers de l'app (hors bancs, hors paie PAR NOM avant lecture) qui importent le moteur ou lisent la clé. */
-function nutzer(wurzel = "src") {
+const lesen = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
+function nutzer(wurzel = "src", lies = lesen) {
   const dateien = execFileSync("git", ["ls-files", wurzel], { encoding: "utf8" }).split("\n")
     .filter((f) => /\.(m?js|jsx)$/.test(f) && !/__tests__|\.test\./.test(f) && !PAIE.test(f) && f !== "src/modules/v2/gedaechtnis/lernen1219.js");
-  return dateien.filter((f) => { const s = fs.readFileSync(path.join(process.cwd(), f), "utf8"); return /lernen1219|v2_lernen_1219/.test(s); });
+  return dateien.filter((f) => { const s = lies(f); if (!MOTOR.test(s)) return false; return !(f === PLAN && planNurZeile(s)); });
 }
 
 describe("⑥ clé AUS : l'app ne change pas", () => {
-  it("aucun fichier de l'app n'importe lernen1219.js ni ne lit concept:v2_lernen_1219", () => {
+  it("aucun fichier de l'app n'importe lernen1219.js ni ne lit concept:v2_lernen_1219 (liste fermée : plan.js admis pour sa seule ligne)", () => {
     expect(nutzer()).toEqual([]);
+    expect(planNurZeile(lesen(PLAN))).toBe(true);   // la ligne du plan est là, exacte et seule
+  });
+  it("contre-épreuve plan.js : une 2e mention, une ligne altérée ou un import dans plan.js le rendent importeur", () => {
+    const echt = lesen(PLAN);
+    const mit = (neu) => nutzer("src", (f) => (f === PLAN ? neu : lesen(f)));
+    expect(mit(`${echt}\nimport { lektionAusEngagement } from "../gedaechtnis/lernen1219.js";\n`)).toEqual([PLAN]);
+    expect(mit(`${echt}\n// concept:v2_lernen_1219\n`)).toEqual([PLAN]);
+    expect(mit(echt.replace(PLAN_LIGNE, PLAN_LIGNE.replace("vorbereitung", "pilot")))).toEqual([PLAN]);
+    expect(mit(echt.replace(`${PLAN_LIGNE}\n`, ""))).toEqual([]);   // sans la ligne : aucun importeur (pilot-173-174 ① la réclame, pas ce banc)
+    expect(PAIE.test("src/modules/x/app-audit-lohn-1.js") && PAIE.test("src/a/LohnAusgleichHinweis.jsx") && !PAIE.test("src/modules/v2/pilot/plan.js")).toBe(true);
   });
   it("contre-épreuve : le détecteur trouve bien un importeur quand il y en a un (le banc lui-même, compté à part)", () => {
     const s = fs.readFileSync("src/modules/v2/gedaechtnis/__tests__/lernen-1219.test.js", "utf8");

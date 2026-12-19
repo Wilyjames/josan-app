@@ -1,4 +1,4 @@
-# concept:v2_signal_kreislauf_1219 — V2 · Signal-Kreislauf: wer und wann je Zustand, „nicht gelesen“, eine Meldung = eine Zeile (plan 1217, compte 3, fenêtre K-R4)
+# `concept:v2_signal_kreislauf_1219` — V2 · Signal-Kreislauf: wer und wann je Zustand, „nicht gelesen“, eine Meldung = eine Zeile (plan 1217, compte 3, fenêtre K-R4)
 
 **Profil** : jedes Profil mit der Ansicht „plan“, das ein V2-Signal bekommt; Büro-Profile sehen den echten Namen, wer gelesen / übernommen / ausgeführt / geprüft hat, ein Mitarbeiter sieht nur „Du“, sonst „eine Person“.
 
@@ -40,7 +40,7 @@ Sans la migration, la clé AN lit les colonnes de R4 (repli) et dit « nicht gel
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — aucune donnée de paie lue ni montrée ; aucun dossier Geld touché.
 
-## Valeurs par défaut
+## Standardwerte (valeurs par défaut)
 Rien à régler par l'utilisateur. Valeurs posées : format « TT.MM.JJJJ hh:mm » heure de Berlin (`kern/zeit.js` `berlinTeile`) ;
 profils du bureau = liste BUERO de `namenSicht.js` (15 profils) ; mots « nicht gelesen », « offen », « in der Glocke », « eine Person »
 (concept §12.3, règles d'écran du plan 1217).
