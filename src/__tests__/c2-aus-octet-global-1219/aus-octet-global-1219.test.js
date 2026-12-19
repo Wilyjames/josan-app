@@ -38,8 +38,11 @@ import path from "node:path";
 import crypto from "node:crypto";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { css } from "../../styles.js";
-import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen } from "../mod-gemeinsam-1111/_chromium.js";
+// I164e (C1 08:00Z, voie a) : la scène est assemblée AVEC bouchon de paie (aucun module de paie lu par le bundler).
+import { buendelnBouchon } from "../c2-rouges-tete-1219/_buendelnBouchon.js";
+let BOUCHONS = [];
+const buendeln = async (q) => { const r = await buendelnBouchon(q); BOUCHONS = r.bouchons; return r.skript; };
 
 const DATEI = new URL("./aus-octet-global-1219.json", import.meta.url);
 const WURZEL = process.cwd();
@@ -60,7 +63,7 @@ const ZUGANG_ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", 
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
 
 // Fichiers de paie : JAMAIS lus, même pour y chercher une clé.
-const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/;
+const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/i;   // I157e : /i — comme PAIE_REGEL (LohnAusgleichHinweis.jsx était lu)
 
 /** Toutes les clés c2 lues par src/ (hors tests, hors paie), triées. */
 export function c2Schluessel() {
@@ -69,7 +72,7 @@ export function c2Schluessel() {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       const rel = path.relative(WURZEL, p).split(path.sep).join("/");
-      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
+      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules" && !LOHN.test(rel + "/")) gehen(p); continue; }   // I157e (PAIE_NAME) : un dossier de paie (src/modules/lohn) n'est pas même parcouru
       if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel)) continue;
       for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]);
     }
@@ -88,6 +91,7 @@ export function normalisieren(html) {
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 
 const BUEHNE = `
+import { css as __stilCss } from "src/styles.js"; window.__stilCss = __stilCss;   // I164e : la feuille de l'app, assemblée AVEC bouchon (styles/refonte/lohn.js jamais lu)
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
@@ -241,8 +245,9 @@ async function seite({ breite, dunkel }) {
   const page = await ctx.newPage();
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e && e.message)));
-  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
+  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style id="c2-stil"></style><style>${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
   await page.addScriptTag({ content: B.skript });
+  await page.evaluate(() => { document.getElementById("c2-stil").textContent = window.__stilCss; });   // I164e : même feuille, avant tout rendu
   page.fehler = fehler; page.anfragen = anfragen;
   return page;
 }
