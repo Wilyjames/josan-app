@@ -32,3 +32,10 @@
 - K-LAGE · c3/lage-1219 @ dedfd5fa3c · CONTROLE-OK · clé AUS concept:v2_lage_komplett_1219 · 13/13 + 6/6 + Chromium 3/3 UTC+Berlin.
 - K-R40 · c3/r40-team-unterkunft-1219 @ 04aadbd07e · CONTROLE-OK (correctif de banc).
 (en attente K-REVUE puis train-essai)
+
+## C3 11:29Z
+- K-R3 · c3/r3-quellen-zeit-1219 @ 48dfc89bb4 · CONTROLE-OK · 19/19 + Chromium 3/3.
+- K-R4 · c3/r4-signale-1219 @ 56b20ac296 · CONTROLE-OK · migration 20261219681900 (pose n).
+- K-R5 · c3/r5-domaenen-1219 @ fe442bc096 · CONTROLE-OK · lot entier.
+- K-R9 · c3/r9-lernen-1219 @ cf92b3c0eb · CONTROLE-OK · migration 20261219680000 = décision du Chef.
+- K-RECETTE60 · reprise/c3-recette60-1219 @ 62ba299812 · CONTROLE-OK.
