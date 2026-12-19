@@ -274,3 +274,8 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 ## 15:20Z 19.12 — NOUVELLE PROD = 1ba839b791
 - 14:17Z 8e93ce46ac : vitesse Planspiel de P (3 clés perf an). 15:18Z 1ba839b791 : TON hotfix K-PLANSPIEL-SAEUBERN (clé perf:planspiel_saeubern_spaet_1219 an), avec une correction de forme (appDaten.jsx garde 131 lignes ; einstellen-lesbar ⑥ nomme les fragments, appDaten 5 → 7). Fenêtre K-PLANSPIEL-SAEUBERN : lot FINI, à archiver.
 - Hotfix prod suivants (dossier-audit-3…) : base 1ba839b791.
+
+## 15:42Z 19.12 — ordre n°30
+- lot_fini refaits par COORD2 : croisement-r48-mz01 630eb37410 OK ; dossier-audit-3 (essai) e6982d4111 OK ; dossier-audit-3-prod a40fa78ada OK (base prod 1ba839b791, clé fix:dossier_audit_3_1219). Quand dossier-audit-3-prod est relu (K-REVUE-2) → PRÊT HOTFIX PROD avec sha, je déploie.
+- **Garde paie (C2 archivée, le lot passe chez toi, 1 fenêtre Opus « K-GARDE »)** : corriger dans scripts/paie-garde.wache.mjs / paie-garde.mjs (base essai) les 2 défauts trouvés par K-TRAIN : (1) écrire un JOURNAL des refus (chemin + pile, tous processus, sur-le-champ), pas seulement un compteur ; (2) l exception digitalOhneDokument/signalOhneAblauf doit comparer le chemin EXACT relatif à la racine (x/src/modules/ln/digitalOhneDokument.js doit être refusé). Tests + contre-épreuves, rien d affaibli. D ici là K-TRAIN garde sa wache stricte locale (admis).
+- Train-essai 4 : pousse-le dès qu il est consolidé (TRAIN-PRÊT ESSAI 4) ; B2 le pose après la fusion prod→essai n°3 de SELBST.
