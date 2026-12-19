@@ -1,0 +1,17 @@
+diff --git a/src/modules/v2/propagation/__tests__/audit12-1219.test.js b/src/modules/v2/propagation/__tests__/audit12-1219.test.js
+index 96ea7a2d93..3164424c3e 100644
+--- a/src/modules/v2/propagation/__tests__/audit12-1219.test.js
++++ b/src/modules/v2/propagation/__tests__/audit12-1219.test.js
+@@ -29,10 +29,10 @@ describe("clé concept:v2_audit_12_1219 · AUS = identique", () => {
+     ];
+     for (const [d, o] of fall) for (const k of [null, {}, { [V2_AUDIT_12_SCHALTER]: "aus" }]) expect(signaleNachAudit12(d, o, k)).toEqual(signaleBilden(d, o));
+   });
+-  it("personne n'importe audit12.js ; index.js du moteur ne l'exporte pas", () => {
++  it("seul anschluss/signale.js importe audit12.js (BESOIN allumage-ecrans) ; index.js du moteur ne l'exporte pas", () => {
+     const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : alle(p)) : (/\.(m?jsx?)$/.test(n) ? [p] : []); });
+     const importeure = alle(join(SRC, "src")).filter((f) => !f.endsWith("audit12.js") && /audit12(\.js)?["']/.test(readFileSync(f, "utf8")));
+-    expect(importeure).toEqual([]);
++    expect(importeure.map((f) => f.slice(join(SRC, "src").length + 1).split("\\").join("/"))).toEqual(["modules/v2/anschluss/signale.js"]);
+     expect(readFileSync(join(SRC, "src/modules/v2/propagation/index.js"), "utf8")).not.toMatch(/audit12/);
+   });
+ });

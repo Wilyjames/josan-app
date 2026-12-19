@@ -1,0 +1,14 @@
+diff --git a/docs/schalter/fix-v2-a53-rueckweg-1219.md b/docs/schalter/fix-v2-a53-rueckweg-1219.md
+index 5f4dd48817..5dd64fef88 100644
+--- a/docs/schalter/fix-v2-a53-rueckweg-1219.md
++++ b/docs/schalter/fix-v2-a53-rueckweg-1219.md
+@@ -22,6 +22,9 @@ dossier (le même cas, échéance et retour attendu compris), la période (jour
+ Material — l'Unterkunft lit le jour) et que le Retour rend Mein Zwilling avec ce cas ouvert et le focus sur le bouton.
+ 
+ **Rückweg** : clé absente ou ≠ "an" → les liens `v2fall:1` d'hier, aucune ligne « Frist … Erwartet … ».
++(app identique ; client seulement : rien n'est écrit, aucune donnée ne reste en base.)
+ 
+ ## Banc
+ `src/modules/v2/ansicht/mz/__tests__/mz-a53-1219.test.jsx` (AUS : liens d'hier ; AN : v2fall:2 lu, ligne affichée ; parcours tuile → dossier + période + retour pour Bett prüfen, Material bereitstellen, Posten besetzen).
++
++**Valeurs par défaut** : aucune valeur à régler — la clé seule (source : `src/modules/v2/a53/schalter.js`).
