@@ -25,6 +25,7 @@ import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { IC } from "../../ma-design/icons.jsx";
 import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
+import { nurMeine } from "../../../lib/maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
@@ -112,7 +113,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   let schicht, e = null;
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
-    e = (nextShifts(daten, name, zeit) || []).find((x) => x && x.start instanceof Date && isoDay(x.start) >= heute) || null;
+    e = (nurMeine(nextShifts(daten, name, zeit) || [], meId) || []).find((x) => x && x.start instanceof Date && isoDay(x.start) >= heute) || null;
     // La carte du Plan (schichtModell) : qui conduit (« du », ou le collègue) et le matériel de la Schicht ce jour-là.
     const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
     let sm = null;

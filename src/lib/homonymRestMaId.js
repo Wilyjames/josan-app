@@ -13,6 +13,7 @@ import { clean } from "./format.js";
 import { allEinsaetze, nextShifts, schichtenVonQuelleSetzen } from "./woche.js";
 import { istMeineSchicht } from "../modules/einsatzsteuerung/meineSchicht.js";
 import { istSakra, traegtLn } from "../modules/ln/logic.js";
+import { maNurIdAn, nurMeine } from "./maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
 
 export const HOMONYM_REST_MAID = "ma:homonym_rest_maid_1121";
 export function homonymRestMaIdAn() {
@@ -23,13 +24,14 @@ export function homonymRestMaIdAn() {
  *  Sous la clé : les Schichten au nom ET celles des cases à son maId (fiche renommée), puis la règle du Plan. */
 export function naechsteSchichtenVon(data, name, maId, now = new Date(), mitAbgesagten = false) {
   const id = clean(maId || "");
+  if (maNurIdAn() && (!id || !homonymRestMaIdAn())) return nurMeine(nextShifts(data, name, now, mitAbgesagten), id);   // I157 : AN, une case sans maId n'est jamais la sienne
   if (!id || !homonymRestMaIdAn()) return nextShifts(data, name, now, mitAbgesagten);
   const namen = new Set([name]);
   for (const e of allEinsaetze(data)) if (e && clean(e.maId || "") === id && clean(e.name || "")) namen.add(e.name);
   const gesehen = new Set(), out = [];
   for (const n of namen) for (const e of nextShifts(data, n, now, mitAbgesagten)) {
     const k = `${e.weekTag}|${e.block}|${e.tag}|${e.id}`;
-    if (gesehen.has(k) || !istMeineSchicht(e, { id }, name)) continue;
+    if (gesehen.has(k) || !istMeineSchicht(e, { id }, name) || (maNurIdAn() && !nurMeine([e], id).length)) continue;
     gesehen.add(k); out.push(e);
   }
   return out.sort((a, b) => a.start - b.start);
