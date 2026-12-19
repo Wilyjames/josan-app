@@ -1,9 +1,9 @@
 diff --git a/scripts/c2-fichen/offen-pose-n.json b/scripts/c2-fichen/offen-pose-n.json
 new file mode 100644
-index 0000000000..9a321526c3
+index 0000000000..9de3b1656d
 --- /dev/null
 +++ b/scripts/c2-fichen/offen-pose-n.json
-@@ -0,0 +1,5164 @@
+@@ -0,0 +1,5400 @@
 +{
 + "quelle": "node scripts/c2-fichen/pruefen.mjs --alle --offen-schreiben scripts/c2-fichen/offen-pose-n.json",
 + "fiches": {
@@ -19,19 +19,23 @@ index 0000000000..9a321526c3
 +  ],
 +  "abschluss-durchfuehrung-pflicht.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "abschluss-erzwungen-mit-notiz.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "abschluss-laufender-monat-zu.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "abschluss-lohnkosten-beim-abschluss.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "abschluss-monat-veraendert-hinweis.md": [
 +   "Profil",
@@ -97,11 +101,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "anforderungen-antwort-vor-ort.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "anforderungen-austritt-filter.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "anmeldung-speicher_voll_raeumen.md": [
 +   "Profil",
@@ -168,7 +174,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "antraege-sonstige-tabelle-garde.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "antraege-tausch-nur-entscheider.md": [
 +   "Profil",
@@ -177,7 +184,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "antraege-vorschuss-storno-gleicher-monat.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "antraege.vorschuss_nicht_selbst.md": [
 +   "Profil",
@@ -186,19 +194,23 @@ index 0000000000..9a321526c3
 +  ],
 +  "app-fix-tranche1-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "app-fix-tranche3-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "app-fix-tranche4-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "app-state-datei-waise-eng.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "app-state-fileindex-dispo-eng.md": [
 +   "Profil",
@@ -264,7 +276,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "assistent-verfuegbarkeit-antwort-glocke-1130.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "assistent-verfuegbarkeit-fenster-1130.md": [
 +   "Profil",
@@ -280,7 +293,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "audit-parcours-gefuehrt.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "auth-konto-ohne-akte-hinweis.md": [
 +   "Profil",
@@ -288,7 +302,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "auth-ma-sitzung-id.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "auth-passwort-zehn.md": [
 +   "Profil",
@@ -296,11 +311,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "autopilot-geld-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "autopilot-komm-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "autopilot-planung-1214.md": [
 +   "Profil",
@@ -308,11 +325,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "autopilot-res-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "autopilot-verw-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "bautagebuch-abgelehnt-entwurf-1121.md": [
 +   "Profil",
@@ -337,19 +356,23 @@ index 0000000000..9a321526c3
 +  ],
 +  "bestaetigung-gehalten-chatzeile-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "bestaetigung-gehalten-glocke-erledigt-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "bestaetigung-gehalten-verlauf-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "bestaetigung-gehalten-woche-glocke-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "bestaetigung-homonyme-getrennt.md": [
 +   "Profil",
@@ -358,7 +381,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "bestaetigung-kollision-gehalten-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "bestaetigung-plan-tor-1121.md": [
 +   "Profil",
@@ -391,7 +415,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "bestaetigung-woche-nur-gezeigt-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "bestaetigung-zellname-fiche-1121.md": [
 +   "Profil",
@@ -413,11 +438,13 @@ index 0000000000..9a321526c3
 +  "buero-datev-vermerk-monat.md": [
 +   "Profil",
 +   "Empfehlung",
++   "**Rückweg**",
 +   "Schlüssel nicht im Code"
 +  ],
 +  "buero-monat-uebernehmen-sammel.md": [
 +   "Profil",
 +   "Empfehlung",
++   "**Rückweg**",
 +   "Schlüssel nicht im Code"
 +  ],
 +  "business-bg-unfallanzeige-frist-1213.md": [
@@ -434,7 +461,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "business-ln-kw-fehlt-alle-modi-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "business-lv-alarm-server-1213.md": [
 +   "Profil",
@@ -442,11 +470,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "business-lv-verbrauch-alarm-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "business-nachweis-abgelaufen-sperre-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "business-rechnung-fehlt-alle-wochen-1213.md": [
 +   "Profil",
@@ -458,7 +488,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "business-stunden-ohne-lv-position-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "c15-e19-01-chat-abteilung-schreiben.md": [
 +   "Profil",
@@ -492,7 +523,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "chantier-spiegel-lesen-wie-kv.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "chat-abteilung-gesten-eigene.md": [
 +   "Profil",
@@ -500,7 +532,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "chat-alle-entfernen-leitung.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "chat-bearbeitung-glocke-1121.md": [
 +   "Profil",
@@ -574,7 +607,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "concept-lv-waechter-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "concept-plan-unterkunft-1214.md": [
 +   "Profil",
@@ -598,13 +632,15 @@ index 0000000000..9a321526c3
 +   "Empfehlung"
 +  ],
 +  "concept-v2-ausfuehrung-1216.md": [
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "concept-v2-befund-l2-1218.md": [
 +   "Empfehlung"
 +  ],
 +  "concept-v2-dossier-1216.md": [
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "concept-v2-ecran-modi-1218.md": [
 +   "Profil nicht deutsch",
@@ -625,6 +661,9 @@ index 0000000000..9a321526c3
 +   "Empfehlung"
 +  ],
 +  "concept-v2-krise-finition-1218.md": [
++   "Empfehlung"
++  ],
++  "concept-v2-modell-1218.md": [
 +   "Empfehlung"
 +  ],
 +  "concept-v2-parallel-1218.md": [
@@ -785,7 +824,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "dispo-g-projektnr-1211.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "dispo-import-alias-aus-daten.md": [
 +   "Profil",
@@ -871,15 +911,18 @@ index 0000000000..9a321526c3
 +  ],
 +  "durchfuehrung-abschluss-pruefung.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "durchfuehrung-befehl-ueberschreibungen.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "durchfuehrung-haken-mit-grund.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "durchfuehrung-kontrolle-cadenas.md": [
 +   "Profil",
@@ -891,7 +934,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "durchfuehrung-masse-gesehen.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "durchfuehrung-plan-tor-1121.md": [
 +   "Profil",
@@ -899,7 +943,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "durchfuehrung-wiederoeffnen-mit-grund.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ecrire-direkt-part.md": [
 +   "Profil",
@@ -993,11 +1038,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "f2-gruppe8-lohn-buero.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "f2.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fahrgemeinschaft-adresse-gilt-ab.md": [
 +   "Profil",
@@ -1046,7 +1093,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fahrzeug-notiz-eng.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fautes-serveur-1112.md": [
 +   "Profil",
@@ -1068,7 +1116,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fix-glocke-prioritaet-zusage-au-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-kein-falscher-null-1213.md": [
 +   "Profil",
@@ -1076,7 +1125,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fix-ks-glocken-badge-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-leser-akteur-1218.md": [
 +   "Profil",
@@ -1084,11 +1134,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "fix-ma-suche-ersatz-1218.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-material-gsmr-1218.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-netz-lesen-ohne-stamm-1213.md": [
 +   "Profil",
@@ -1100,7 +1152,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fix-planungspanel-1218.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-profile-alle-1217.md": [
 +   "Profil",
@@ -1112,11 +1165,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "fix-rechnung-bezahlt-eine-quelle-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-refus-vorab-1218.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-stundenkette-wahrheit-1213.md": [
 +   "Profil",
@@ -1124,7 +1179,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fix-traeger-profil-1217.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fix-unterkunft-lesen-1217.md": [
 +   "Profil",
@@ -1189,7 +1245,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fuhrpark-audit-fix-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fuhrpark-bedarf-glocke-nur-voll.md": [
 +   "Profil",
@@ -1198,7 +1255,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fuhrpark-bussgeld-abzug.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fuhrpark-d3-16-1123.md": [
 +   "Profil",
@@ -1226,7 +1284,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fuhrpark-fiche-fassung.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fuhrpark-fs-sperre-server-1130.md": [
 +   "Profil",
@@ -1247,7 +1306,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "fuhrpark-fuehrerschein-tl-el.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "fuhrpark-fz02-fristen-glocken.md": [
 +   "Profil",
@@ -1371,7 +1431,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "gf-abteilung-steuerung-unten-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "gf-cockpit-periode.md": [
 +   "Profil",
@@ -1421,7 +1482,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "glocke-keine-auferstehung-1064.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "glocke-keine-auferstehung-upsert-1124.md": [
 +   "Profil",
@@ -1471,7 +1533,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "glocke-union-nur-offen-1210.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "heute-fg-abgefahren-weg.md": [
 +   "Profil",
@@ -1600,7 +1663,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "hotfix-lesbar-1215.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "hotfix-lexoffice-vorschau-1214.md": [
 +   "Profil",
@@ -1624,7 +1688,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "hotfix-neue-baustelle-paar-1215.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "hotfix-periode-jeton-1215.md": [
 +   "Profil",
@@ -1637,7 +1702,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "hotfix-projekte-lv-zuordnung-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "hotfix-pruefen-statt-verlust-1215.md": [
 +   "Profil",
@@ -1722,7 +1788,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "josan-arbzg-tor.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "josan-assistent-premium-1213.md": [
 +   "Profil",
@@ -1743,7 +1810,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "josan-eine-skala-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "josan-frage-lesbar-1121.md": [
 +   "Profil",
@@ -1757,11 +1825,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "josan-handeln.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "josan-katalog-ziel-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "josan-lernen.md": [
 +   "Profil",
@@ -1799,7 +1869,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "josan-voll-handeln-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "josan-vorwarnen.md": [
 +   "Profil",
@@ -1812,7 +1883,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "josan-wissen-voll-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "josan-wochentag-frage-1121.md": [
 +   "Profil",
@@ -1861,7 +1933,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ketten-ja-an-ersatz.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ketten-spaete-lesung-verworfen-1121.md": [
 +   "Profil",
@@ -1869,7 +1942,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ketten-vorbereitet-nicht-laeuft.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "komm-abwesenheit-maske.md": [
 +   "Profil",
@@ -1901,7 +1975,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "komm-tl-ohne-dispo-faden.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "komm-zuruecknehmen.md": [
 +   "Profil",
@@ -1951,11 +2026,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "koordination-frist-pflicht-auftrag.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "koordination-loeschen-nur-poseur.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "koordination-uebergabe-am-garde-1130.md": [
 +   "Profil",
@@ -1988,7 +2065,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "kraftstoff-beleg-stellvertretend.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "kraftstoff-beleg-verlust-warnung-1121.md": [
 +   "Profil",
@@ -2014,7 +2092,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "kraftstoff-design-1211.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "kraftstoff-geld-einsatzleitung-maske.md": [
 +   "Profil",
@@ -2030,7 +2109,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "kraftstoff-lexoffice-schon-da-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "kraftstoff-lexoffice-status-frisch-1206.md": [
 +   "Profil",
@@ -2047,7 +2127,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "kraftstoff-lexoffice-tab-1212.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "kraftstoff-lexoffice-testlauf-rueckzug-1206.md": [
 +   "Profil",
@@ -2112,7 +2193,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "kraftstoff-start-abweichung-grund-1210.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "kraftstoff-tag-absage-grund.md": [
 +   "Profil",
@@ -2133,7 +2215,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "kv-still-ergaenzt-sagen.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "kvs-dispomsgs.md": [
 +   "Profil",
@@ -2141,7 +2224,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "l2-fristen-glocken-server-1130.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "leerstand-eine-regel-statistik.md": [
 +   "Profil",
@@ -2216,7 +2300,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ln-audit-fix-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ln-auf-kommando.md": [
 +   "Profil",
@@ -2233,7 +2318,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ln-design-1211.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ln-digital-hinweis.md": [
 +   "Profil",
@@ -2319,7 +2405,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ln-mail-ms-1203.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ln-mail-nummer-pflicht-1204.md": [
 +   "Profil",
@@ -2424,7 +2511,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ln-postfach-design-1212.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ln-postfach-tafel.md": [
 +   "Profil",
@@ -2433,7 +2521,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ln-projekt-buero-1203.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ln-rechnung-aufheben-nr-1206.md": [
 +   "Profil",
@@ -2459,7 +2548,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ln-struktur-1203.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ln-versand-spur-1204.md": [
 +   "Profil",
@@ -2473,7 +2563,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ln-versand-vorschau-voll-1212.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ln-vorbereitet-nur-auf-wunsch.md": [
 +   "Profil",
@@ -2496,7 +2587,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "lo-setzen-nur-schreiber.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "lot-l-antraege-eigen-strikt.md": [
 +   "Profil",
@@ -2536,7 +2628,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ma-lohn-neu-marke-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ma-mein-zwilling-sichtbar-1214.md": [
 +   "Profil",
@@ -2567,7 +2660,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ma-plan-nur-echter-storno.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ma-plan-pastille-n1-1121.md": [
 +   "Profil",
@@ -2585,7 +2679,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ma-psa-unterschrift-streng.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ma-refus-glocke-msgs-1121.md": [
 +   "Profil",
@@ -2639,7 +2734,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "mae-fiche-mehrdeutig-streng.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "maheute-homonym-maid-1121.md": [
 +   "Profil",
@@ -2651,7 +2747,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "material-ausgabe-lot.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "material-bestand-niedrig-server-1204.md": [
 +   "Profil",
@@ -2675,7 +2772,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "material-fiche-fassung.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "material-inventarfeld-recht.md": [
 +   "Profil",
@@ -2728,7 +2826,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "material-rueckgabe-runbook.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "material-rueckgabe-server-1130.md": [
 +   "Profil",
@@ -2744,7 +2843,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "material-teilannahme-fehlt.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "material-transfer-grau-mit-grund.md": [
 +   "Profil",
@@ -2782,7 +2882,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "n3-q2-reste-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "nav-ordnung-premium-1214.md": [
 +   "Profil",
@@ -2798,7 +2899,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-app-config-wache.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-audit-bild-1205.md": [
 +   "Profil",
@@ -2812,7 +2914,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-cockpit-1202.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-cockpit-alle-1204.md": [
 +   "Profil",
@@ -2820,7 +2923,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-dossier-profil-aktuell-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-draht-qe-1202.md": [
 +   "Profil",
@@ -2849,7 +2953,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-geld-stufe1-1204.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-kette-start-d2-1204.md": [
 +   "Profil",
@@ -2874,11 +2979,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-motor-1201.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-paie-schritt-1204.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-pause-fragt-1204.md": [
 +   "Profil",
@@ -2895,11 +3002,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-profil-teile-1206.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-profil-verteilung-1207.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-qe-saisie-1202.md": [
 +   "Profil",
@@ -2924,7 +3033,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-schritt-profil-1207.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-schutz-erweitert-1202.md": [
 +   "Profil",
@@ -2945,15 +3055,18 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-signale-server-plan-1204.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-steuerung-1201.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-stufe3-vorschlag-1204.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-stufen-1201.md": [
 +   "Profil",
@@ -2965,7 +3078,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-urlaub-storno-ende-1204.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-verteilung-1204.md": [
 +   "Profil",
@@ -2977,7 +3091,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "netz-vorschlaege-folgen-1202.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "netz-vorschlag-eindeutig-1208.md": [
 +   "Profil",
@@ -3014,7 +3129,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "notation-dispo-zusammenfassung.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "notation-hilfe-objektiv.md": [
 +   "Profil",
@@ -3022,7 +3138,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "notation-note-korrigieren-server.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "notation-objektiv-mit-punkten.md": [
 +   "Profil",
@@ -3100,7 +3217,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "papierkorb-zeitbefund-monat-zu-1130.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "perf-akte-nur-mit-recht.md": [
 +   "Profil",
@@ -3124,11 +3242,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "perf-lauf-worker-1218.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "perf-ma-heute-wartet.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "perf-ma-katalog-marke-sofort.md": [
 +   "Profil",
@@ -3140,7 +3260,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "perf-sicherung-nur-kopf-1119.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "perf-sichtbar-ruhe.md": [
 +   "Profil",
@@ -3156,7 +3277,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "perf-start-nach-laden.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "perf-vendor-export-1216.md": [
 +   "Profil",
@@ -3185,23 +3307,28 @@ index 0000000000..9a321526c3
 +  ],
 +  "pflichten-medizin-unbewertet.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "pflichten-umfang0-ohne-plakette.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "plan-ersatzliste-ausblenden-1212.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "plan-kandidat_lohn_nur_recht.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "plan-kopie-nur-eigene.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "plan-krank-offen-hinweis-1130.md": [
 +   "Profil",
@@ -3226,7 +3353,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "plan-schreiben-eine-lesung.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "plan-senden-hinweis.md": [
 +   "Profil",
@@ -3234,7 +3362,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "plan-sicht-pro-zelle.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "plan-sperre-serveur.md": [
 +   "Profil",
@@ -3243,7 +3372,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "plan-storno-grund-pflicht.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "plan-treffpunkt-nur-uk-kraft.md": [
 +   "Profil",
@@ -3302,17 +3432,22 @@ index 0000000000..9a321526c3
 +   "Profil"
 +  ],
 +  "planspiel-pupitre-motor-1217.md": [
-+   "Profil"
++   "Profil",
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "planspiel-pupitre-regeln-1217.md": [
-+   "Profil"
++   "Profil",
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "planspiel-pupitre-stopp-1217.md": [
 +   "Profil"
 +  ],
 +  "planspiel-seit-blick-1218.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "planspiel-soll-gesten-1217.md": [
 +   "Profil",
@@ -3449,11 +3584,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "postfach-lohn.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "postfach-unterkunft.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "praesenz-checkin-abgleich-1130.md": [
 +   "Profil",
@@ -3467,11 +3604,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "projekte-dokumentation-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-fix-gros3-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-ln-abruf-vorschlag-1204.md": [
 +   "Profil",
@@ -3485,7 +3624,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "projekte-ln-stand-massgeblich-1211.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-ln-zeile-korrigieren-1204.md": [
 +   "Profil",
@@ -3504,7 +3644,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "projekte-lv-summe-tracker-1204.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-nachtrag-autor-glocke-1130.md": [
 +   "Profil",
@@ -3528,11 +3669,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "projekte-nachtrag-motiv-server-1203.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-nachtrag-premium-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-nachtrag-teilbetrag-1204.md": [
 +   "Profil",
@@ -3541,11 +3684,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "projekte-nachtrag-terrain-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-nachtrag-tracker.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projekte-premium-1208.md": [
 +   "Profil",
@@ -3564,31 +3709,38 @@ index 0000000000..9a321526c3
 +  ],
 +  "projekte-soll-lv-gruppen-1212.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projektierung-abschnitt1-offen.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projektierung-fa-abschnitt1.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projektierung-km-dreistellig.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projektierung-lf-abschnitt1.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projektierung-pruefer-person-glocke-1130.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "projektierung-vier-augen-server-1130.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "psa-ausgabe-signatur-1130.md": [
 +   "Profil",
@@ -3632,7 +3784,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "rechnung-register-v5.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "rechte-gesundheit-lesen-katalog-1122.md": [
 +   "Profil",
@@ -3652,7 +3805,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "rechte-menue-erst-nach-tabelle.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "rechte-modul-kein-gemeinsam.md": [
 +   "Profil",
@@ -3677,7 +3831,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "rollen-loehne_nur_saetze_lesen.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "rouges-1202.md": [
 +   "Profil",
@@ -3691,7 +3846,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "sakra-conf2-team-projektion-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "sakra-empfaenger-nur.md": [
 +   "Profil",
@@ -3703,7 +3859,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "sakra-ist-projektion-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "sakra-schreiben-fest.md": [
 +   "Profil",
@@ -3746,7 +3903,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "smart-auftragsbuch-server.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "smart-band-sieben.md": [
 +   "Profil",
@@ -3780,7 +3938,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "smart-kette-kompass.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "smart-ki-knopf.md": [
 +   "Profil",
@@ -3796,7 +3955,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "smart-radar-lage.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "smart-radar-oeffnen-recht.md": [
 +   "Profil",
@@ -3821,7 +3981,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "smart-zwilling-woche.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "spiegel-nur-trigger.md": [
 +   "Profil",
@@ -3830,15 +3991,18 @@ index 0000000000..9a321526c3
 +  ],
 +  "staging-pruefung-of2-of3.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "stamm-faul.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "stamm-fix_gros1_1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "stamm-rechte-zu.md": [
 +   "Profil",
@@ -3850,14 +4014,18 @@ index 0000000000..9a321526c3
 +  ],
 +  "stammdaten-eintritt-fix-1211.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "stammdaten-loehne-entfernen-lohn.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "stammdaten-ma-anlage-1218.md": [
-+   "Profil"
++   "Profil",
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "stammdaten-schreiben-ohne-plan.md": [
 +   "Profil",
@@ -3884,11 +4052,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "statistik-aktion-wartet-relesen.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-befund-abschluss-besitzer-1130.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-befund-nach-abschluss.md": [
 +   "Profil",
@@ -3905,47 +4075,58 @@ index 0000000000..9a321526c3
 +  ],
 +  "statistik-entscheidung-frist-pflicht.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-ergebnis-gemerkt.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-fix-nur-bezahlte-monate.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-korrektur-nur-geaendert.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-lohn-unbekannt-export.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-lohnkosten-server.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-monat-ist-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-nachtrag-periode.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-perioden-berlin-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-perioden-berlin-tag.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "statistik-quartal-sprung.md": [
 +   "Profil",
 +   "Empfehlung",
++   "**Rückweg**",
 +   "Schlüssel nicht im Code"
 +  ],
 +  "statistik-regeln-lesen.md": [
@@ -3954,7 +4135,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "statistik-teil-ablage-ehrlich-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "storage-mem-version-geparkt-1121.md": [
 +   "Profil",
@@ -3967,7 +4149,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "suche-antraege-recht.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "suche-antraege_nur_antr.md": [
 +   "Profil",
@@ -3975,7 +4158,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "suche-ma_privat_nur_stamm.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "suche-rechnungen_nur_recht.md": [
 +   "Profil",
@@ -3988,7 +4172,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "tagesbericht-ablauf-sicht-1207.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "tagesbericht-ablauf.md": [
 +   "Profil",
@@ -4000,11 +4185,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "tagesbericht-aufbewahrung-loeschen.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "tagesbericht-auftrag.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "tagesbericht-datenschutz.md": [
 +   "Profil",
@@ -4026,7 +4213,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "tagesbericht-diktat-online.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "tagesbericht-diktat.md": [
 +   "Profil",
@@ -4114,7 +4302,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "tagesbericht-zielgespraech.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "tagesbericht-zielgespraech_termin.md": [
 +   "Profil",
@@ -4127,7 +4316,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "team-antwort-im-thema-1130.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "team-dispofaden-glocke-gelesen-1121.md": [
 +   "Profil",
@@ -4184,7 +4374,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ueberwachung-kosten-abteilung-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ueberwachung-kosten-material-1123.md": [
 +   "Profil",
@@ -4225,7 +4416,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ui-fuenf-maengel-1201.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ui-fzteam-leer-klartext-1119.md": [
 +   "Profil",
@@ -4259,7 +4451,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ui-monat-zu-klartext-1119.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ui-plan-leer-neu-laden.md": [
 +   "Profil",
@@ -4285,7 +4478,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ui-toast-ohne-doppel-1210.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ui-ze-team-desktop.md": [
 +   "Profil",
@@ -4302,7 +4496,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ui-zentrale-kopf.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "ui-zwilling-menue-oben-1206.md": [
 +   "Profil",
@@ -4361,11 +4556,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "unterkunft-monat-garde.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "unterkunft-plan-kreis-1208.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "unterkunft-problem-keine-dublette.md": [
 +   "Profil",
@@ -4406,7 +4603,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "urlaub-op-gedaechtnis-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "urlaub-op-id-einmal.md": [
 +   "Profil",
@@ -4427,7 +4625,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "verlauf-antraege-wie-bildschirm.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "verlauf-archiv-tabelle.md": [
 +   "Profil",
@@ -4445,7 +4644,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "verlauf-lohn-verdeckt-kv-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "verlauf-lohn-verdeckt.md": [
 +   "Profil",
@@ -4454,7 +4654,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "verlauf-lohnsatz-maske.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "verlauf-nur-insert.md": [
 +   "Profil",
@@ -4479,7 +4680,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "vernetzung-ereignis-1217.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "vernetzung-ich-1217.md": [
 +   "Profil",
@@ -4496,10 +4698,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "vernetzung-luecken-1217.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "vernetzung-pont-1218.md": [
-+   "Profil"
++   "Profil",
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "vernetzung-schutz-regler-1217.md": [
 +   "Profil",
@@ -4507,7 +4712,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "vernetzung-wirkung-1217.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "vertrag-komma.md": [
 +   "Profil",
@@ -4553,6 +4759,7 @@ index 0000000000..9a321526c3
 +  "verwaltung-loehne-nicht-purgen.md": [
 +   "Profil",
 +   "Empfehlung",
++   "**Rückweg**",
 +   "Schlüssel nicht im Code"
 +  ],
 +  "verwaltung-medizin-name-bewahren.md": [
@@ -4634,7 +4841,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "ze-sakra-rolle-knoepfe.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeile-lesen.md": [
 +   "Profil",
@@ -4651,7 +4859,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zeit-ist-hinweis-strikt.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeit-ist-person-zuordnen.md": [
 +   "Profil",
@@ -4660,11 +4869,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "zeit-lnw-pause-deklariert-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeit-lohn-pause-deklariert-1122.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeit-meldung-folge-1130.md": [
 +   "Profil",
@@ -4678,27 +4889,33 @@ index 0000000000..9a321526c3
 +  ],
 +  "zeit-schicht-fahrt-nachtrag.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeit-zf-mineurs.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeitbefund-anwesen-folgt-person-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeitbefund-ba03-abzb1.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeitbefund-ba03-l25.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeitbefund-durchfuehrung-erwartet-pflicht-1121.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zeitbefund-ist-abweichung-glocke-1121.md": [
 +   "Profil",
@@ -4736,23 +4953,28 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-admin-voll-1205.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-alle-sinne-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-alt-rueckbau-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-autopilot-1214.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-bilanz-gemessen-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-cockpit-fuenf-offen-1214.md": [
 +   "Profil",
@@ -4772,7 +4994,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-ein-zustand-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-eine-seite-rueckbau-1213.md": [
 +   "Profil",
@@ -4804,7 +5027,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-freigabe-vorab-1216.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-fristen-portee-1213.md": [
 +   "Profil",
@@ -4842,7 +5066,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-katalog-verteilung-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-kette-fusion-1204.md": [
 +   "Profil",
@@ -4863,7 +5088,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-leitstand-voll-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-lernen-1203.md": [
 +   "Profil",
@@ -4907,7 +5133,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-mein-zwilling-1205.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-mein-zwilling-ma-1205.md": [
 +   "Profil",
@@ -4915,11 +5142,13 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-messung-1203.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-messung-alles-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-modul-band-1213.md": [
 +   "Profil",
@@ -4944,7 +5173,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-plan-wirkung-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-premium-ueberall-1213.md": [
 +   "Profil",
@@ -4953,7 +5183,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-profil-regelkreis-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-q1-konzept-1213.md": [
 +   "Profil",
@@ -4982,7 +5213,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-raccord-36-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-raccord-7-1213.md": [
 +   "Profil",
@@ -4995,7 +5227,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-regler-eine-seite-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-regler-premium-1213.md": [
 +   "Profil",
@@ -5007,7 +5240,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-rejeu-global-1204.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-rejeu-reglage-1203.md": [
 +   "Profil",
@@ -5015,7 +5249,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-schliessen-katalog-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-schritt-steuerung-1204.md": [
 +   "Profil",
@@ -5066,7 +5301,8 @@ index 0000000000..9a321526c3
 +  ],
 +  "zwilling-vorwoche-uebung-1213.md": [
 +   "Profil",
-+   "Empfehlung"
++   "Empfehlung",
++   "**Rückweg**"
 +  ],
 +  "zwilling-warum-erstes-1213.md": [
 +   "Profil",
@@ -5169,12 +5405,12 @@ index 0000000000..9a321526c3
 + ]
 +}
 diff --git a/src/modules/zwillingRegler/leitstand/fichenIndex.json b/src/modules/zwillingRegler/leitstand/fichenIndex.json
-index d00b84f4e5..47c07cc0aa 100644
+index d00b84f4e5..c333c2dd3e 100644
 --- a/src/modules/zwillingRegler/leitstand/fichenIndex.json
 +++ b/src/modules/zwillingRegler/leitstand/fichenIndex.json
 @@ -1 +1 @@
 -{"quelle":"docs/schalter","keys":{"abschluss.durchfuehrung_pflicht":true,"abschluss.erzwungen_mit_notiz":true,"abschluss.laufender_monat_zu":true,"abschluss:lohnkosten_beim_abschluss":true,"abschluss:monat_veraendert_hinweis":true,"abwesenheit:aenderung_nach_genehmigung":true,"abwesenheit:au_fehlt_server_1130":false,"abwesenheit:auswirkungen_urlaub":true,"abwesenheit:entscheid_glocke_weg_1130":false,"abwesenheit:kollision_zukunft_abgelehnt":true,"abwesenheit:krank_df_zuruecknehmen":true,"abwesenheit:resturlaub_spalte":true,"abwesenheit:rueckzug_glocke_1130":false,"abwesenheit:selbstrueckzug":true,"abwesenheit:waechter_nicht_beim_lesen_1121":true,"abwesenheit:zurueck_ehrlich":true,"abwesenheit:zurueckziehen_maid_1122":true,"admin.passwort_nur_rechte":true,"anforderungen.antwort_vor_ort":true,"anforderungen.austritt_filter":true,"anmeldung:speicher_voll_raeumen":false,"anschlaege:anforderung_aus_aushang_1130":false,"anschlaege:anforderung_schliessen_1130":false,"anschlaege:erstellt_spur_1123":false,"anschlaege:nur_besetzte_rollen":true,"anschlaege:version_signiert_1121":false,"antraege.form_check":true,"antraege.sonstige_tabelle_garde":true,"antraege.tausch_nur_entscheider":true,"antraege.vorschuss_entscheiden":true,"antraege.vorschuss_nicht_selbst":false,"antraege:gespraech_glocke":true,"antraege:gespraech_teamleiter":true,"antraege:gespraech_termin_1130":true,"antraege:gespraech_termin_2_1201":true,"antraege:gespraech_termin_ma_1130":true,"antraege:ma_antrag_maid_1122":false,"antraege:motiv_nur_entscheider":true,"antraege:ohne_maid_name_eindeutig_1122":true,"antraege:vorschuss_storno_gleicher_monat":false,"app:fix_tranche1_1208":true,"app:fix_tranche3_1208":true,"app:fix_tranche4_1208":true,"app:stammdaten":true,"app_config.read_from":true,"app_state.datei_waise_eng":true,"app_state.fileindex_dispo_eng":true,"app_state.key_unveraenderlich":true,"app_state.lesbar_ohne_else":false,"app_state.ma_schreiben_nur_regel":true,"app_state:stempel":true,"app_state:version_halten":true,"arbeitsunfall:bearbeitung_1130":false,"arbeitsunfall:foto":true,"arbeitsunfall:foto_nur_verbandbuch":true,"arbeitsunfall:nk_auto_1130":false,"arbeitsunfall:unfall_ohne_fileindex":true,"archiv.eventlog_kv_tage":true,"assistent:handbuch_deutsch_titel_1121":true,"assistent:verfuegbarkeit_antwort_glocke_1130":true,"assistent:verfuegbarkeit_fenster_1130":true,"audit:kennzahlen_schirm":false,"audit:nk_abschluss_ma":false,"audit:parcours_gefuehrt":true,"auth.storage":false,"auth:einladung_ms_1203":true,"auth:konto_ohne_akte_hinweis":true,"auth:ma_sitzung_id":true,"auth:passwort_zehn":true,"autopilot:geld_1214":true,"autopilot:komm_1214":true,"autopilot:kommunikation_1214":true,"autopilot:planung_1214":true,"autopilot:res_1214":true,"autopilot:verw_1214":true,"b.mat":true,"basis.css":true,"baustellen.adresse_bearbeiten":false,"bautagebuch:abgelehnt_entwurf_1121":true,"bestaetigung.homonyme_getrennt":false,"bestaetigung.stellvertretend_nur_app":true,"bestaetigung:abgelehnt_ohne_ersatz_1130":true,"bestaetigung:erfassen_nach_conf2_1118":true,"bestaetigung:erinnern_glocke_1121":true,"bestaetigung:gehalten_chatzeile_1121":true,"bestaetigung:gehalten_glocke_erledigt_1121":true,"bestaetigung:gehalten_verlauf_1121":true,"bestaetigung:gehalten_woche_glocke_1121":true,"bestaetigung:kollision_gehalten_1121":true,"bestaetigung:plan_tor_1121":true,"bestaetigung:planungsfaelle_alle_1130":false,"bestaetigung:planungsfall_erinnerung_1130":true,"bestaetigung:woche_ablehnung_kommend":false,"bestaetigung:woche_nur_gezeigt_1213":false,"bestaetigung:zellname_fiche_1121":true,"bestaetigung:zuruecknehmen_refus_bleibt_1121":false,"block.mat":true,"block.nachweis.vorbereitet":true,"buero:alter_monat_sperre":true,"buero:datev_vermerk_monat":true,"buero:monat_uebernehmen_sammel":true,"business:lv_verbrauch_alarm_1213":true,"business:rechnung_fehlt_fenster_tage":true,"chantier:doku_linie_einmal":true,"chantier:foto_eigen":true,"chantier:ln_anfrage_empfaenger":true,"chantier:ln_gf_pruefen":true,"chantier:spiegel_fest":true,"chantier:spiegel_lesen_wie_kv":true,"chat:abteilung_gesten_eigene":false,"chat:alle_entfernen_leitung":true,"chat:bearbeitung_glocke_1121":true,"chat:glueckwunsch_selbst_1119":true,"chat:nach_abschluss":true,"chat:nach_abschluss_tage":true,"chat:ruecknahme_glocke_1121":false,"chat:tabellen_schutz":false,"chat:teamchat_id_drossel":false,"cockpit:metier":false,"concept:ablaeufe_v2_1216":true,"concept:band_premium_reste_1214":false,"concept:dispo_nach_stunden_1214":true,"concept:faden_premium_1214":false,"concept:geplant_im_band_1214":false,"concept:impakt_vor_speichern_1214":true,"concept:jumeau_ablaeufe_1216":true,"concept:kette_im_leitstand_1214":true,"concept:konto_ohne_akte_1214":true,"concept:leitstand_kette_reste_1214":true,"concept:lv_waechter_1214":true,"concept:plan_unterkunft_1214":true,"concept:planspiel_1215":true,"concept:signale_v2_1216":true,"concept:v2_antwort_1219":true,"concept:v2_arbeit_1219":true,"concept:v2_assistent_1218":true,"concept:v2_audit11_1219":true,"concept:v2_audit16_1218":true,"concept:v2_audit_04_05_1219":true,"concept:v2_audit_10_4_1219":true,"concept:v2_audit_14_15_1219":true,"concept:v2_audit_18_20_1219":true,"concept:v2_audit_19_1218":true,"concept:v2_audit_terrain_1218":true,"concept:v2_audit_zwilling_1218":true,"concept:v2_ausfuehrung_1216":true,"concept:v2_ausfuehrung_1218":true,"concept:v2_autonomie_1216":true,"concept:v2_bedingungen_libell_1218":true,"concept:v2_befund_l2_1218":true,"concept:v2_bildschirme_1219":true,"concept:v2_chiffres_1219":true,"concept:v2_dossier_1216":true,"concept:v2_dossier_1218":true,"concept:v2_echte_daten_1217":true,"concept:v2_ecran_choix_1219":true,"concept:v2_ecran_dossier_1217":true,"concept:v2_ecran_krise_1217":true,"concept:v2_ecran_lage_1217":true,"concept:v2_ecran_lage_voll_1218":true,"concept:v2_ecran_modi_1218":true,"concept:v2_ecran_mz_1217":true,"concept:v2_ecran_nutzen_1219":true,"concept:v2_ecran_selbst_1217":true,"concept:v2_ecran_stadt_1217":true,"concept:v2_ecran_steuerung_1218":true,"concept:v2_ecran_szenarien_1218":true,"concept:v2_ecran_tafel_1219":true,"concept:v2_ecran_terrain_1217":true,"concept:v2_ecran_vergleich_1217":true,"concept:v2_ecran_wochenplan_1217":true,"concept:v2_ecran_zeit_1219":true,"concept:v2_equipe_1219":true,"concept:v2_ereignisse_r10_1218":true,"concept:v2_ergebnis_1218":true,"concept:v2_erinnerung_sofort_1218":true,"concept:v2_events_factures_1219":true,"concept:v2_faisable_1219":true,"concept:v2_gedaechtnis_1216":true,"concept:v2_inverse_1219":true,"concept:v2_krise_finition_1218":true,"concept:v2_krise_voll_1218":true,"concept:v2_l0_1216":true,"concept:v2_lage_gesten_1218":true,"concept:v2_lage_kopf_details_1218":true,"concept:v2_lage_umfang_1218":true,"concept:v2_libellen_1218":true,"concept:v2_liste_karte_1219":true,"concept:v2_ma_optionen_1219":true,"concept:v2_maxalter_1219":true,"concept:v2_messen_1219":true,"concept:v2_modell_1218":true,"concept:v2_modell_ebenen_1219":true,"concept:v2_niveau4_1219":true,"concept:v2_parallel_1218":true,"concept:v2_personal_1216":true,"concept:v2_pilot_1218":true,"concept:v2_pilot_1219":true,"concept:v2_pilot_profil_1219":true,"concept:v2_pilot_profil_1219:chefin":true,"concept:v2_pilot_profil_1219:einsatzleiter":true,"concept:v2_pilot_profil_1219:fahrgemeinschaft":true,"concept:v2_pilot_profil_1219:fuhrpark":true,"concept:v2_pilot_profil_1219:kraftstoff":true,"concept:v2_pilot_profil_1219:lnb":true,"concept:v2_pilot_profil_1219:lohn":true,"concept:v2_pilot_profil_1219:master":true,"concept:v2_pilot_profil_1219:material":true,"concept:v2_pilot_profil_1219:projektmanager":true,"concept:v2_pilot_profil_1219:qm":true,"concept:v2_pilot_profil_1219:statistiker":true,"concept:v2_pilot_profil_1219:teamleiter":true,"concept:v2_pilot_profil_1219:unterkunft":true,"concept:v2_pilot_profil_1219:verwaltung":true,"concept:v2_population_1219":true,"concept:v2_propagation_1216":true,"concept:v2_quellen_1218":true,"concept:v2_quellen_zeit_1218":true,"concept:v2_resilienz_1216":true,"concept:v2_ressource_rueckkehr_1219":true,"concept:v2_ressourcen_1216":true,"concept:v2_ressourcen_1219":true,"concept:v2_selbst_faelle_1217":true,"concept:v2_signal_eintraege_1219":true,"concept:v2_signal_zustaende_1218":true,"concept:v2_signal_zyklus_1219":true,"concept:v2_signale_1218":true,"concept:v2_signale_alle_1218":true,"concept:v2_stammqualitaet_1219":true,"concept:v2_szenario_1216":true,"concept:v2_terrain_l1_1218":true,"concept:v2_ueberwachung_1218":true,"concept:v2_vergleich_1219":true,"concept:v2_vergleich_tranche_1218":true,"concept:v2_versprechen_1219":true,"concept:v2_verstehen_1219":true,"concept:v2_vertraege_echt_1218":true,"concept:v2_wahrheit06_1219":true,"concept:v2_warum_1218":true,"concept:v2_zeit_1216":true,"concept:v2_zeit_audit13_1219":true,"concept:v2_zeit_genau_1219":true,"concept:v2_ziel_1216":true,"concept:v2_ziel_echt_1218":true,"concept:v2_ziel_rahmen_1219":true,"concept:v2_zwilling_echt_1218":true,"concept:v2_zwilling_suite_1218":true,"concept:verhalten_rest_1214":true,"concept:vernetzung_1217":true,"concept:zeitbefund_ln_1214":true,"concept:ziel_hebel_klick_1214":true,"d8:arbzg_zeilen":false,"d8:buero_zeilen":false,"d8:ohne_zuweisungen":false,"d8:zuweisungen_zu":false,"data.weeks":true,"datei:groesse_4mb":true,"dateien:postfach_eingang_baustelle_name":true,"datencenter.vorschlag.bestaetigen":false,"datencenter:fakt_ohne_ids":true,"datencenter:nur_sichtbare_quellen":true,"datencenter:plan_erledigt_bleibt":true,"datencenter:unterlage_glocke_erledigt_1121":true,"datencenter:zeiger_zeile_1123":false,"datum:klartext_gespeicherte_texte_1121":false,"db:pflichten":false,"demo:state:nachtraege":true,"demo:werksreset_uk_probleme_1122":true,"details.bezug.nachricht":false,"details.felder":true,"details.stundenlohn":false,"diag:fehler_zaehler":true,"diagnose:fehlerlog_maske":true,"dispo:chefin":true,"dispo:einsatzleiter":true,"dispo:fuhrpark":true,"dispo:g_projektnr_1211":true,"dispo:lnb":true,"dispo:lohn":false,"dispo:material":false,"dispo:nachricht_grenze":true,"dispo:projektmanager":true,"dispo:verwaltung":true,"dispoteam:glocke_hintergrund_1121":true,"div.k2-detail":true,"doku:bautagebuch":true,"doku:fix_gros2_1208":true,"dokument:akte_mit_checkliste":true,"dokument:freigabe_je_fassung":true,"dokument:nachfuehren_auf_kommando":true,"dokument:unterschrift_nach_freigabe":true,"dokumente.medizinisch.select":true,"dokumente:archiv":true,"dokumente:archiv_nachholen":true,"dokumente:archiv_ohne_warten":true,"dokumente:cas":false,"dokumente:ketten_filter_vorher":false,"dokumente:korrektur_feld_recht":false,"dokumente:ma_beteiligt_schluessel":true,"dokumente:schon_unterwegs_streng":true,"dokumente:umlauf_natur":true,"durchfuehrung.abschluss_pruefung":true,"durchfuehrung.befehl_ueberschreibungen":true,"durchfuehrung.haken_mit_grund":true,"durchfuehrung.kontrolle_cadenas":true,"durchfuehrung.masse_gesehen":true,"durchfuehrung.wiederoeffnen_mit_grund":true,"durchfuehrung:krank_zurueck_melden":false,"durchfuehrung:plan_tor_1121":true,"e.persisted":true,"ecrire:direkt_part":true,"eigen_eintrag.chats_autor":true,"einreichen:krank_datum_de_1121":false,"einsatzsteuerung:avis_eine_pro_woche_1204":true,"einsatzsteuerung:avis_nur_offen_1128":true,"einsatzsteuerung:entfernt_wieder_senden_1121":true,"entscheidungen:anforderung_ueberfaellig":true,"entscheidungen:bestand_niedrig":true,"entscheidungen:fahrzeug_bedarf":true,"entscheidungen:lv_alarm":true,"entscheidungen:nur_recht":true,"entscheidungen:quelle_label":false,"entscheidungen:rechnung_fehlt":true,"entscheidungen:tausch_offen":true,"erzwungen:true":true,"fahrgemeinschaft:adresse_gilt_ab":false,"fahrgemeinschaft:fahrer_nicht_selbst_1123":false,"fahrgemeinschaft:geklaert_id_1123":false,"fahrgemeinschaft:handfahrten_glocken_1121":true,"fahrgemeinschaft:handfahrten_ma":true,"fahrgemeinschaft:keine_schreibung_ohne_lesung_1122":true,"fahrgemeinschaft:plaetze_deckel":false,"fahrgemeinschaft:retraits_1121":true,"fahrgemeinschaft:vorschlag_glocke_weg_1121":false,"fix:abwesenheit_fremd_maid_1218":true,"fix:eine_abwesenheit_1217":true,"fix:kein_falscher_null_1213":true,"fix:leser_akteur_1218":false,"fix:ma_suche_ersatz_1218":true,"fix:material_gsmr_1218":true,"fix:netz_lesen_ohne_stamm_1213":true,"fix:null_statt_0_1218":true,"fix:nur_hauptprofil_1213":true,"fix:planungspanel_1218":true,"fix:profile_alle_1217":true,"fix:profile_sicht_1216":true,"fix:refus_vorab_1218":true,"fix:stundenkette_wahrheit_1213":true,"fix:traeger_profil_1217":true,"fix:unterkunft_lesen_1217":true,"fix:v2_geld_sicht_1218":true,"fix:v2_wochen_montag_1218":true,"fix:vertretung_recht_1217":true,"fix:vertretung_vorschlag_1217":true,"fix:wochenplan_gleichzeitig_1218":true,"fix:zeit_berlin_ma_1218":true,"flotte:fuelwk_treffpunkt":false,"fuhrpark.fiche_fassung":true,"fuhrpark.rf2_archiv":false,"fuhrpark:abzug_glocke_zurueck_1121":false,"fuhrpark:adac_frist_1204":true,"fuhrpark:akte_journal_1124":true,"fuhrpark:akte_unterkunft_1124":true,"fuhrpark:akte_wochenplan_1124":true,"fuhrpark:aktueller_ma_schreiben":false,"fuhrpark:an_leitung_erinnerung_1130":false,"fuhrpark:anfrage_glocke_weg_1121":true,"fuhrpark:audit_fix_1208":true,"fuhrpark:bedarf_glocke":true,"fuhrpark:bedarf_glocke_nur_voll":true,"fuhrpark:bussgeld_abzug":false,"fuhrpark:d3_16_1123":true,"fuhrpark:emoji_lot4_1205":true,"fuhrpark:ereignis_idempotent":false,"fuhrpark:fahrzeug_akte":true,"fuhrpark:fahrzeug_notiz_eng":true,"fuhrpark:fs_sperre_server_1130":false,"fuhrpark:fuehrerschein_60_server_1204":true,"fuhrpark:fuehrerschein_d2_1204":true,"fuhrpark:fuehrerschein_nur_lesen":false,"fuhrpark:fuehrerschein_tl_el":true,"fuhrpark:fz02_fristen_glocken":true,"fuhrpark:fz04_tuev_grenzen":false,"fuhrpark:gf11_reparatur_freigabe":false,"fuhrpark:glocke_gegenteil_zurueck":true,"fuhrpark:glocke_gegenteil_zurueck_1121":true,"fuhrpark:glocke_lot2_1205":true,"fuhrpark:glocke_lot3_1205":true,"fuhrpark:glocke_ohne_uebergabe_1124":true,"fuhrpark:protokoll_datum":true,"fuhrpark:protokoll_josan_formular":true,"fuhrpark:schaden_handfahrt_zaehlt_1121":false,"fuhrpark:schaden_jedes_fahrzeug":false,"fuhrpark:schaden_monat_zu_warnung_1121":false,"fuhrpark:schaden_nur_eigenes_fahrzeug":false,"fuhrpark:team_sicht":true,"fuhrpark:tuev_60_server_1204":true,"fuhrpark:tuev_periode_server_1130":true,"fuhrpark:tuev_sperre_server_1130":true,"fuhrpark:unfall_verletzt_hinweis_1130":false,"fuhrpark:versicherung_frist_glocke_1130":false,"funktion.code_normalisieren":true,"funktion.sipo_425":true,"funktion:sas_infrago_1213":true,"geraet:berechtigungen":false,"gf:abteilung_steuerung_1119":true,"gf:cockpit_periode":true,"gf:kachel_nicht_gemessen":true,"gf:profil_v2":true,"glocke:absage_zurueckziehen_1124":true,"glocke:antrag_entfallen":false,"glocke:dm_zurueckziehen":false,"glocke:eigene_zeile_ersetzbar_1121":true,"glocke:empfaenger_schutz":false,"glocke:erinnerung_homonym_refus":false,"glocke:erledigt_raeumt_1123":false,"glocke:frisch_1123":false,"glocke:keine_auferstehung_1064":true,"glocke:kraftstoff_geld_buero":false,"glocke:meneurs_keine_auferstehung_1130":true,"glocke:noetig_1208":true,"glocke:panel_v2":false,"glocke:push_noetig_1208":true,"glocke:retrait_attend_envoi_1121":false,"glocke:stichtag_accuse_knopf":false,"glocke:team_alle":false,"glocke:team_gruppe":false,"glocke:urlaub_storniert":true,"heute:fg_abgefahren_weg":true,"hotfix:abdeckung_1214":true,"hotfix:abdeckung_nenner_1215":true,"hotfix:alt_weg_1217":true,"hotfix:antraege_css_1217":true,"hotfix:automatik_alle_1216":true,"hotfix:chiffres_1216":true,"hotfix:chiffres_c5_1217":true,"hotfix:chiffres_c_1217":true,"hotfix:chiffres_einsatz_1215":true,"hotfix:chiffres_lage_1215":true,"hotfix:chiffres_regler_1215":true,"hotfix:chiffres_ressourcen_1215":true,"hotfix:chiffres_zwilling_1215":true,"hotfix:du_std_1216":true,"hotfix:eine_quelle_1216":true,"hotfix:einsatz_ruhig_1215":true,"hotfix:entlasten_1215":true,"hotfix:fenster_soll_1216":true,"hotfix:frist_eine_1216":true,"hotfix:gewohnheit_ruhig_1215":true,"hotfix:glossar_1216":true,"hotfix:guten_tag_1215":true,"hotfix:hebel_beleg_1215":true,"hotfix:heute_fenster_1216":true,"hotfix:kette_historie_1216":true,"hotfix:kette_kopf_1215":true,"hotfix:lager_zuordnen_1215":true,"hotfix:leitstand_schnell_1214":true,"hotfix:lesbar_1215":true,"hotfix:lv_huelle_gemessen_1215":true,"hotfix:ma_mindestens_1216":true,"hotfix:machbarkeit_paar_1215":true,"hotfix:meine_schritte_v2_1215":true,"hotfix:neue_baustelle_paar_1215":true,"hotfix:periode_jeton_1215":true,"hotfix:prognose_klar_1216":true,"hotfix:projekte_lv_zuordnung_1214":true,"hotfix:pruefen_statt_verlust_1215":true,"hotfix:regler_messung_1215":false,"hotfix:rest_1215":true,"hotfix:ruhe_wochengrenze_1215":true,"hotfix:rund_um_die_uhr_1215":true,"hotfix:signal_trous_1217":true,"hotfix:stunden_einmal_1215":true,"hotfix:tank_ma_premium_1214":false,"hotfix:telefon_premium_1215":true,"hotfix:uhrzeit_lesen_1215":true,"hotfix:wahre_worte_1216":true,"hotfix:wirkung_datum_1215":true,"hotfix:wochenplan_karten_1215":true,"hotfix:zahlen_1215":true,"ics:alt_uid_bereinigung_1122":true,"index.ts":true,"ist_zeiten.mitarbeiter_id":true,"it.fails":false,"josan.antrag_arten":false,"josan.arbzg_tor":false,"josan.deutsch_zuerst":false,"josan.dimensionen":false,"josan.gedaechtnis":true,"josan.handeln":true,"josan.lernen":false,"josan.ma_heute":false,"josan.vorwarnen":false,"josan.woher":false,"josan.zustaendig":false,"josan:antwort_breit_1213":true,"josan:antwort_premium_1213":true,"josan:assistent_premium_1213":true,"josan:buero_auftraege_1121":true,"josan:eine_skala_1213":false,"josan:frage_lesbar_1121":true,"josan:katalog_ziel_1214":true,"josan:nachricht_vorab_1121":true,"josan:ort_teilname_1121":true,"josan:plan_bestaetigt_1122":true,"josan:plan_updater_warten_1122":true,"josan:plan_vorab_1121":true,"josan:sitzung-tot":true,"josan:wissen_kette_1213":true,"josan:wissen_voll_1213":true,"josan:wochentag_frage_1121":true,"josan:zeit_wort_1121":true,"josan:ziel_antrag_1121":true,"kasten.title":true,"kasten:sonstiges_auch_mit_typ":true,"kette:aufnahme":true,"kette:erneuerung_nachweis":true,"ketten.ja_an_ersatz":true,"ketten.vorbereitet_nicht_laeuft":true,"ketten:bestaetigung_nach_senden_1130":true,"ketten:ersatz_abgelehnt_1130":true,"ketten:spaete_lesung_verworfen_1121":false,"komm:abwesenheit_maske":false,"komm:alle_sehen":true,"komm:anfragen_nur_mit_recht":false,"komm:antraege_ansicht":false,"komm:konto_inaktiv_zu":false,"komm:nur_eigene_nachrichten":false,"komm:quittung_einmal_1130":false,"komm:tl_ohne_dispo_faden":false,"komm:zuruecknehmen":true,"komponenten.css":true,"kontext.baustelle":false,"konto.eine_fiche_ein_konto":true,"konto:name_leer_hinweis":true,"koordination:anhang_glocke_wie_bericht":false,"koordination:befund_wiederkehr":true,"koordination:bericht_kennzahlen":true,"koordination:eskalation_ab_uebergabe_1130":true,"koordination:eskalation_episode_1130":true,"koordination:eskalation_server_1130":false,"koordination:frist_pflicht_auftrag":true,"koordination:loeschen_nur_poseur":false,"koordination:uebergabe_am_garde_1130":true,"kraftstoff.beleg_geldfelder_fest":false,"kraftstoff.daten_lesen":true,"kraftstoff.ma_doppel_lesen":false,"kraftstoff:alarm_server":true,"kraftstoff:anforderung_schliessen":true,"kraftstoff:anfrage_glocke_weg_1121":false,"kraftstoff:anfrage_korrektur":true,"kraftstoff:beleg_ablehnen":true,"kraftstoff:beleg_stellvertretend":true,"kraftstoff:beleg_verlust_warnung_1121":true,"kraftstoff:beleg_zuschneiden_1208":true,"kraftstoff:chat_zuruecknehmen":true,"kraftstoff:chat_zuruecknehmen_knopf_1121":true,"kraftstoff:chronologisch_heute_zuerst":true,"kraftstoff:design_1211":true,"kraftstoff:geld_einsatzleitung_maske":true,"kraftstoff:konto_verwaist_1119":true,"kraftstoff:lexoffice_1201":true,"kraftstoff:lexoffice_ersetzt_pruefen_1206":true,"kraftstoff:lexoffice_schon_da_1208":true,"kraftstoff:lexoffice_status_1201":true,"kraftstoff:lexoffice_status_frisch_1206":false,"kraftstoff:lexoffice_status_frisch_1208":true,"kraftstoff:lexoffice_streng_1208":true,"kraftstoff:lexoffice_testlauf_rueckzug_1206":false,"kraftstoff:lexoffice_tick_trocken_1206":true,"kraftstoff:lohnabzug_recht_streng":false,"kraftstoff:ma_nachtraeglich":true,"kraftstoff:mehrere_belege_1201":true,"kraftstoff:motiv_pflicht":false,"kraftstoff:notfall_beleg_uebernehmen":true,"kraftstoff:offline_vorbehalt_1121":true,"kraftstoff:offline_wartet_netz":false,"kraftstoff:pruefung_glocke_immer":false,"kraftstoff:rueckzahlung_ausnahme":true,"kraftstoff:rueckzahlung_nur_genehmigt":true,"kraftstoff:server_eingang":true,"kraftstoff:tag_absage_grund_1119":true,"kraftstoff:tage_vor_annehmen":true,"kraftstoff:wochen_archiv":false,"kv.antwort":true,"kv.still_ergaenzt_sagen":true,"kv_spiegel.azkeinstellungen":true,"kvs:dispomsgs":false,"kvs:dokumente":true,"leerstand:eine_regel":true,"lesen.verbandbuch":false,"lesen:fehler_gnade":true,"lesen:frische_15s":true,"lesen:spiegel_konto_marke":true,"lesen:team_buendel":true,"lexoffice:schluessel_app_1202":true,"lies_zeile:zeile_fehlt_1122":false,"ln.als_erhalten_p062":true,"ln.box_manuell_nur_ln":true,"ln.sakra_aendern":true,"ln:abgelehnt_schliesst_1121":true,"ln:abrechenbar_glocke_1130":false,"ln:anforderung_schliessen":false,"ln:anfrage_ma_erfuellt_1121":true,"ln:anmahnen_bestaetigen_1122":true,"ln:annehmen_nach_zuordnung":true,"ln:anschreiben_sperre":true,"ln:audit_fix_1208":true,"ln:auf_kommando":true,"ln:bestellung_gebiert":true,"ln:buero_kopf_1212":true,"ln:design_1211":true,"ln:digital_hinweis":true,"ln:digital_ohne_dokument_zaehlt_nicht_1208":true,"ln:dossier_monatssperre":false,"ln:drehen":true,"ln:entfernen_reihenfolge_1121":true,"ln:erinnern_nur_offen_1121":true,"ln:folge_ln":true,"ln:foto_pdf":true,"ln:freigabe_buero_lnprojekt_1204":true,"ln:gesten_ehrlich_1121":true,"ln:glocken_nach_entscheidung_1121":true,"ln:in_korrektur_glocke_1130":false,"ln:klaerung_frist_1130":true,"ln:kompass_nur_gelesen":true,"ln:ma_eingang_glocke_1128":true,"ln:mail_baustelle_1204":true,"ln:mail_ms_1203":true,"ln:mail_nummer_pflicht_1204":true,"ln:mail_regeln_1204":true,"ln:mail_signatur_pflicht_1204":true,"ln:mail_verlauf_1204":true,"ln:menage":true,"ln:menage_panel":true,"ln:nummer_geburt_rolle_1204":true,"ln:nummer_kopf_1204":true,"ln:offenbach_signal_1208":true,"ln:ordre_css":true,"ln:ordre_entscheid_ln":true,"ln:ordre_kopf":true,"ln:ordre_profil":true,"ln:ordre_reiter":true,"ln:ordre_unterschrift":true,"ln:ordre_zutun":true,"ln:papier_haken_ln_1128":true,"ln:papier_pruefen":true,"ln:pflicht_liste":true,"ln:pflicht_liste_typ":true,"ln:planx_zu_pruefen_1130":false,"ln:postfach_tafel":true,"ln:projekt_buero_1203":true,"ln:rechnung_aufheben_nr_1206":false,"ln:rechnung_rueckweg":true,"ln:sakra_aendern":true,"ln:signatur_konto":true,"ln:struktur_1203":true,"ln:versand_spur_1204":true,"ln:versand_text_1204":true,"ln:versand_vorschau_voll_1212":true,"ln:vorbereitet_nur_auf_wunsch":true,"ln:zeitraum_baustelle":true,"logic.js:696":true,"lohn.abschluss_journal_nur_anfuegen":true,"lohn.abzug_folgemonat":false,"lohn.abzug_vorschuss_monat":true,"lohn.aussendienst_monatssperre":false,"lohn.betraege_lesen":true,"lohn.ma_uuid_eindeutig":true,"lohn.monat-zeile":true,"lohn.monat_geschlossen_serveur":true,"lohn.monat_schluessel_zuerst":true,"lohn.monatsabschluss_garde":true,"lohn.saetze_lesen":true,"lohn.urlaubkuerzung_entscheiden":false,"lohn:abrechnung_fenster_nur_ok_1117":true,"lohn:abrechnung_gilt_bestaetigt_1117":true,"lohn:abrechnung_loeschen_glocke_1121":false,"lohn:abrechnung_nur_lohn":true,"lohn:abrechnungen_gruppen":true,"lohn:abzug_verfuegbar_alles_1117":true,"lohn:abzug_verfuegbar_altformat":false,"lohn:algo_okt_1114":true,"lohn:audit_fix_1208":true,"lohn:austritt_urlaubsabgeltung_1130":false,"lohn:azk_journal_berlintag_1117":true,"lohn:azk_kette_befund_1117":true,"lohn:bestaetigt_ein_richter":true,"lohn:brutto_hinweis":true,"lohn:buero_arbeit_vor_urlaub_1117":true,"lohn:buero_einsatz_rueckfrage_1114":false,"lohn:buero_fixgehalt_unbezahlt":true,"lohn:buero_kondition_datiert":false,"lohn:buero_satz_ein_ort":true,"lohn:buero_ueberlappung_server":true,"lohn:bulletin_bis_heute":false,"lohn:doppelzeile_einmal_1117":true,"lohn:einstellungen":true,"lohn:export_gesamt_csv":true,"lohn:feiertag_alteditor_kalender_1117":true,"lohn:feiertag_arbeitsort":true,"lohn:feiertag_im_urlaub_1117":true,"lohn:feiertag_stundengenau":true,"lohn:feiertag_zusatz_behaelt_kalender_1117":true,"lohn:freigabe_monat_garde":true,"lohn:freigabe_sperre_401_1122":true,"lohn:freigabe_sperre_lesefehler":true,"lohn:fuhrpark_abzug_glocke_1121":true,"lohn:fz_beginn_plantag_1117":true,"lohn:fz_ganze_schicht_okt_1117":true,"lohn:gilt_case_nach_plan_1119":true,"lohn:glocken_nur_lohn":true,"lohn:grundlohn_je_satz":true,"lohn:gruppe_maid_1122":true,"lohn:gutschrift_personentage":false,"lohn:ist_durchfuehrung_schreiben_1118":true,"lohn:ist_gilt_bestaetigt_1117":true,"lohn:ist_schritte_schreiben_1117":true,"lohn:klaerung_monat_real":false,"lohn:krank_kette_feiertag_1117":true,"lohn:ln_versionen_marke_1117":true,"lohn:ln_versionen_uez_schutz_1117":true,"lohn:lnw_bis_2400":false,"lohn:lnw_zuschlaege_wie_paie":false,"lohn:minijob_baustelle_mindest":true,"lohn:minuten_seit_basis_berlin":false,"lohn:monat_export_geldspalten_1117":true,"lohn:monat_geteilt":true,"lohn:monat_liste_lueckenlos_1118":true,"lohn:monat_zu_antraege_1118":true,"lohn:monat_zu_conf2_durchfuehrung_1118":true,"lohn:nachtschicht_gestern_1117":true,"lohn:nachweis_eigene_zeilen_1114":true,"lohn:nachweis_pause_abrechnung_1117":true,"lohn:netminutes_24h_null":false,"lohn:nz_ohne_pause_1117":true,"lohn:ohne_pause_schicht":true,"lohn:pruef_vorschuss_faellig":false,"lohn:pruefassistent_mineurs":true,"lohn:rentabilitaet_wie_paie":false,"lohn:sakra_abrechnung_knapp_1118":true,"lohn:sakra_zeitbefunde_server_1118":true,"lohn:segment_merken":true,"lohn:sperre_failclosed":true,"lohn:teamleiter_lesen":false,"lohn:toggleab_garde_1119":false,"lohn:uez_editor_sperre_1118":true,"lohn:uez_je_tag":true,"lohn:uez_wochentag_sperre_1118":true,"lohn:urlaub_arbeit_mit_ist_1117":true,"lohn:urlaub_feiertage_einstellungen_1128":true,"lohn:urlaub_kuerzung_ausblenden":true,"lohn:urlaub_kuerzung_entscheidung":false,"lohn:urlaub_mois_clos_fige_1128":true,"lohn:urlaub_ohne_vertrag_unbezahlt":true,"lohn:urlaub_regel":true,"lohn:urlaub_regel_tage":true,"lohn:urlaubsentgelt_nur_bezahlt":false,"lohn:verlauf_jahr_monatssumme_1117":true,"lohn:vertrag_verlauf_nachtrag":true,"lohn:vertragwechsel_rueckwirkend":false,"lohn:vws_zeile_eingabe_1121":true,"lohn:wartezeit_krank_baustelle":true,"lohn:zb_fremd_schreiben_1118":true,"lohn:zb_ma_id_1118":true,"lohn:zb_team_nur_sakra_1119":true,"los.abrufe":true,"ma.psa_unterschrift_streng":true,"ma:anforderung_karte_bis_dokument_1121":false,"ma:antraege_per_id":false,"ma:arbeitsunfall":true,"ma:audit_fix_1208":true,"ma:buerotage_anzeige":true,"ma:heute_karte":false,"ma:homonym_kein_namensrueckfall":true,"ma:homonym_rest_maid_1121":true,"ma:lohn_neu_marke_1121":false,"ma:mein_zwilling_sichtbar_1214":false,"ma:meine_dokumente":true,"ma:meine_meldungen":false,"ma:nachreichen_unklar_1130":false,"ma:nav_grossziel":false,"ma:nur_ansicht_ohne_tuer":true,"ma:plan_nur_echter_storno":false,"ma:plan_pastille_n1_1121":true,"ma:profil_p57a":true,"ma:profil_pw_hinweis_1119":false,"ma:refus_glocke_msgs_1121":false,"ma:sakra_aushang_maid_1122":true,"ma:sakra_maid_1121":true,"ma:schutz_kontoart":true,"ma:startpunkt_meldung":true,"ma:status_ehrlich":true,"ma:stunden_nach_fiche_1121":true,"ma:wochenplan_knopf_ehrlich_1121":true,"ma:zwilling_einfach_1213":true,"mae:fiche_mehrdeutig_streng":true,"maheute:homonym_maid_1121":true,"master:konto_akte":true,"mat.verbrauch":true,"material.ausgabe_lot":true,"material.fiche_fassung":true,"material.ma_bewegungen_eng":true,"material.ma_nicht_erhalten":true,"material.ma_verlust_melden":true,"material.rueckgabe_ganze_stueck":true,"material:ausgabe_ablage_foto":true,"material:bestand_niedrig_server_1204":true,"material:bestand_streng":true,"material:charge_glocke_1121":false,"material:entwurf_veraltet_pruefen":false,"material:fehlschlag_wache_nur_schreiber":false,"material:miete_ende_projekt_abschluss":false,"material:miete_ende_server_1204":true,"material:miete_formular_zeigen":true,"material:miete_glocke_server_1130":true,"material:miete_menge_spalte":true,"material:miete_zeilen":true,"material:rueckgabe_nachholen":true,"material:rueckgabe_pruefung_glocke_1121":false,"material:rueckgabe_server_1130":false,"material:stueck_familien":true,"material:transfer_grau_mit_grund":false,"material:uebergabe_nur_empfaenger":false,"material:uebergabe_tuer":false,"material:verlust_entscheid_glocke_1121":false,"material:verlust_nachtraeglich":true,"material:verlust_verschuldet_1130":true,"me.start":true,"mitarbeiter.delete_zu":true,"mitteilungen.write":false,"mitteilungen:ma_schutz":false,"netz:antrag_art_1204":true,"netz:app_config_wache":true,"netz:audit_bild_1205":true,"netz:audit_fix_1208":false,"netz:cockpit_1202":true,"netz:cockpit_alle_1204":true,"netz:dossier_profil_aktuell_1208":true,"netz:draht_qe_1202":true,"netz:echt_alles_1202":true,"netz:echt_anwenden_1202":true,"netz:echt_fortsetzen_1202":true,"netz:echtbetrieb_freigabe":true,"netz:ende_fakten_1208":true,"netz:frist_mindest_1208":true,"netz:geld_stufe1_1204":true,"netz:kette_start_d2_1204":true,"netz:kunde_stufe3_1204":true,"netz:leitstand_1201":true,"netz:leitung_bildschirm_1201":true,"netz:leitung_entscheid_1201":true,"netz:lese_reprise_einmal_1123":true,"netz:material_lage_1204":true,"netz:motor_1201":true,"netz:paie_schritt_1204":true,"netz:pause_fragt_1204":true,"netz:perf_1202":false,"netz:profil_empfang_1206":true,"netz:profil_teile_1206":true,"netz:profil_verteilung_1207":true,"netz:qe_saisie_1202":true,"netz:qv_vorschlaege_1203":true,"netz:regel_server_1204":true,"netz:schritt_ende_1204":true,"netz:schritt_profil_1207":true,"netz:schutz_erweitert_1202":true,"netz:schutz_liste_1202":true,"netz:signal_einmal_1204":true,"netz:signal_einmal_kanaele_1204":true,"netz:signal_kanal_1204":true,"netz:signale_server_plan_1204":true,"netz:steuerung_1201":true,"netz:stufe3_vorschlag_1204":true,"netz:stufen_1201":true,"netz:testmodus_1201":true,"netz:urlaub_storno_ende_1204":true,"netz:verteilung_1204":true,"netz:vorgang_eindeutig_1208":true,"netz:vorschlaege_folgen_1202":true,"netz:vorschlag_eindeutig_1208":true,"netz:zurueck_garde_1205":true,"netz:zwilling_verlauf_1201":true,"nk:keine_doppel_massnahme":false,"nk:zweite_meldung":true,"notation:abzug_nach_grund":false,"notation:bewertet_schliesst":true,"notation:bitte_zur_karte":true,"notation:dispo_zusammenfassung":true,"notation:hilfe_objektiv":false,"notation:note_korrigieren_server":true,"notation:objektiv_mit_punkten":true,"notation:relecture_attendue":false,"notation:stellungnahme_erinnerung_1130":true,"notifications:kv":true,"notifications:ma_ziel_unterkunft_1121":false,"notifications:ma_ziel_unterkunft_anker_1121":false,"notifications:postfach_ohne_ziel_kein_plan":true,"notifications:purge_gelesen_1216":false,"notifications:rueckzug_warteschlange_1121":true,"notifications:schicht_ziel_teil_1122":true,"notify:auto_taeglich":true,"notify:auto_taeglich_aushang_1130":false,"notify:auto_taeglich_vertagung_1130":false,"notify:id_stabil":true,"offline:ausstand_verfall":false,"offline_leiste:halt_online":true,"papierkorb:zeitbefund_monat_zu_1130":true,"perf:akte_nur_mit_recht":false,"perf:datei_ansicht_merken":true,"perf:dokumente_archiv_hinten_1216":true,"perf:huelle_leitstand_1123":false,"perf:koepfe_ganz_geraet":true,"perf:ma_heute_wartet":true,"perf:ma_katalog_marke_sofort":true,"perf:profil_merken_5min":true,"perf:sicherung_nur_kopf_1119":true,"perf:sichtbar_ruhe":true,"perf:smart_ruhe_lesen_1119":true,"perf:stamm_ma_zeilen":true,"perf:start_nach_laden":true,"perf:vendor_export_1216":true,"perf:wochenplan_impakt_1216":true,"perf:zwilling_schnell_1216":true,"personal.gesundheit_lesen":false,"personal:lese_reprise_1122":true,"personal:medizin_dokument_maske":true,"personalkosten.select":true,"pflichten:medizin_unbewertet":true,"pflichten:umfang0_ohne_plakette":true,"plan.nachweis_abgelaufen_freigegeben":true,"plan.senden-zeile":false,"plan.sperre_serveur":true,"plan.woche_archivieren":true,"plan:index":true,"plan:kandidat_lohn_nur_recht":true,"plan:kopie_nur_eigene":true,"plan:krank_offen_hinweis_1130":false,"plan:material_veraltet":true,"plan:nicht_gesendet_hinweis":false,"plan:sakra_gsmr_auto_1203":false,"plan:schicht_entfernt_maid_1122":true,"plan:schreiben_eine_lesung":true,"plan:senden_hinweis":true,"plan:sicht_pro_zelle":false,"plan:storno_grund_pflicht":true,"plan:treffpunkt_nur_uk_kraft":false,"plan:woche_jahr_garde":true,"plan:wochenplan_ohne_griff":true,"plan_wochen.deleted_at":true,"plansperre.je_funktion":true,"planspiel:ablauf_innen_1218":true,"planspiel:autopilot_netz_1217":true,"planspiel:baustellen_1218":true,"planspiel:design_premium_1218":true,"planspiel:innen_ansicht_1218":true,"planspiel:jumeau_live_1218":true,"planspiel:liste_1218":true,"planspiel:pupitre_1217":true,"planspiel:pupitre_motor_1217":true,"planspiel:pupitre_regeln_1217":true,"planspiel:pupitre_stopp_1217":true,"planspiel:seit_blick_1218":true,"planspiel:soll_gesten_1217":true,"planung:arbzg_nacht":true,"planung:arbzg_streng":true,"planung:audit_fix_1208":true,"planung:bestaetigte_schicht_schutz_1119":true,"planung:duplikat_neu_zuordnen":true,"planung:edit_monat_zu":false,"planung:ersetzt_hinweis_1121":true,"planung:fahrer_fuehrerschein_warnung_1130":false,"planung:fahrer_kandidaten":true,"planung:fahrzeug_tuev_warnung_1130":false,"planung:fond_lesen_ohne_cas_1204":true,"planung:globale_demo_kv":true,"planung:index_vereinigen_1206":true,"planung:kaskade_foto_h3":false,"planung:kasten_fluss_1121":true,"planung:lokaler_flag_nur_ohne_team":true,"planung:monat_zu_server":true,"planung:rt_lesefehler_behalten_1206":true,"planung:schreiben_eine_in_flug_1122":true,"planung:senden_nur_gespeichert_1122":false,"planung:tag_mit_personen_sichtbar_1119":true,"planung:uebertragen_ersetzt_melden_1122":false,"planung:uebertragen_material_index_1206":true,"planung:vertrag_kontingent_1119":false,"planung:vertrag_kontingent_durchgehend_1120":false,"planung:vertrag_kontingent_monat_1122":false,"planung:vertrag_kontingent_sperre_1119":false,"planung:zutun_abgelehnt":true,"postfach:domaenen":true,"postfach:lohn":false,"postfach:unterkunft":false,"praesenz:checkin_abgleich_1130":true,"profiles.mitarbeiter_id":false,"projekt.vertrag":false,"projekte:budget_bestellt_referenz_1204":true,"projekte:dokumentation_1214":true,"projekte:fix_gros3_1208":true,"projekte:ln_abruf_vorschlag_1204":true,"projekte:ln_menge_ab_null_1204":true,"projekte:ln_zeile_korrigieren_1204":true,"projekte:loeschen-nur-mit-nachtrag":true,"projekte:lv_db_1208":false,"projekte:lv_summe_tracker_1204":true,"projekte:marge-ohne-erloes":true,"projekte:nachtrag_autor_glocke_1130":true,"projekte:nachtrag_g24_1122":false,"projekte:nachtrag_glocken_1121":false,"projekte:nachtrag_modell_1203":true,"projekte:nachtrag_motiv_server_1203":true,"projekte:nachtrag_premium_1213":true,"projekte:nachtrag_teilbetrag_1204":true,"projekte:nachtrag_terrain_1208":true,"projekte:nachtrag_tracker":true,"projekte:premium_1208":false,"projekte:rechnung_mehrere_ln_1204":true,"projekte:soll_lv_gruppen_1212":true,"projektierung:abschnitt1_unterschrift":true,"projektierung:fa_nur_abschnitt1":true,"projektierung:fa_telefon_merken":true,"projektierung:modul":true,"projektierung:pruefer_person_glocke_1130":false,"projektierung:vier_augen_server_1130":true,"psa:ausgabe_signatur_1130":true,"psa:ausgabe_storno_bestand_1201":true,"public.app_config":true,"public.app_state":true,"public.app_state_ma_dokumente":true,"public.dispo_chat_termin_anlegen":true,"public.monatsabschluesse":true,"public.n3_lv_verbrauch_ticken":true,"public.role_permissions":true,"public.schicht_sicht_fuer_ma":false,"public.sonstige_antraege":true,"public.tagesbericht_aufbewahrung_purgen":true,"public.team_gruppen_nachrichten":false,"public.v2_dossier_verbotene_schluessel":true,"public.v2_signal_marken":true,"pwa:update_pruefung_bfcache_1206":true,"qm:erklaerung_glocke_faellt_1121":false,"qm:kontrolle_je_besuch":false,"qm:massnahme_ma_glocke_1130":false,"qm:nk_bewertung_offen":false,"qm:nk_eigene_glocke":false,"r.ok":true,"rd:false":true,"read_from.paie_spiegel_nur_server":false,"rechnung.register_v5":true,"rechnung:ausgang_ueberfaellig":true,"rechnung:bezahlt_1130":true,"rechte.je_konto":false,"rechte.write":true,"rechte:gesundheit_lesen_katalog_1122":false,"rechte:matrix_sicher_1122":false,"rechte:menue_erst_nach_tabelle":true,"rechte:modul_kein_gemeinsam":false,"rechte:rt_wieder_lesen_1204":true,"rechte:verdienst_eigen_leer":true,"regel:tausch_offen":false,"regeln.js:32":false,"repository.js:1437":true,"repository.js:629":false,"repository.js:783":false,"rm:true":true,"rollen:loehne_nur_saetze_lesen":true,"rpc:tagesbericht_stamm_lesen":true,"rueck:sperre_alle_schichten":true,"sakra:conf2_team_projektion_1122":true,"sakra:empfaenger_nur":true,"sakra:grund_neutral_1122":true,"sakra:ist_projektion_1122":true,"sakra:schreiben_fest":true,"schale:qcm_p1_schirm":false,"schicht_zeilen.gemeldet_mitarbeiter_id":false,"schreib_zeile.fuhrpark":false,"schreib_zeile.plan_index":true,"schreib_zeile.plan_week":true,"schreiben.chat_gruppen":true,"schreiben.ln":true,"schulung:zuweisung_glocke_1121":true,"sicherheit:eine_hand_beweis_1217":true,"sicherheit:f2b_nur_service_1217":true,"sicherheit:krank_datum_1217":true,"sicherheit:sperre_folgt_1217":true,"smart.auftragsbuch_server":false,"smart.band_sieben":false,"smart.bilanz_lesen_recht":true,"smart.dauerauftrag_server":true,"smart.erfahrung_verbunden":true,"smart.kein_modell":true,"smart.kette_kompass":true,"smart.ki_knopf":true,"smart.ma_pastille":true,"smart.morgen_abend":true,"smart.radar_lage":true,"smart.staffelstab_lage":false,"smart.verbunden_alle":false,"smart.vorschau_kette":true,"smart.ziele_44":true,"smart.zwilling_woche":true,"smart:bilanz_luecke":true,"smart:dossier_link_sicht":true,"smart:radar_oeffnen_recht":true,"sonder.alle_postfaecher":true,"sonder.antraege_alle_sehen":true,"sonder.antrag_krank":true,"sonder.antrag_sonstige":true,"sonder.antrag_tausch":true,"sonder.antrag_urlaub":true,"sonder.fuehrerschein_pflegen":false,"sonder.gf_abteilung_steuerung":true,"sonder.josan_bilanz":true,"sonder.josan_ki":true,"sonder.note_korrigieren":true,"sonder.reparatur_freigeben":false,"sonder.smart_radar":true,"sonder.verdienst_eigen":true,"sonder.verdienst_je_person":true,"sonder.vollzugriff":true,"sonder.woche_abrechnen":true,"stamm:faul":true,"stamm:fix_gros1_1208":true,"stamm:rechte_zu":true,"stammdaten.adresse_nur_recht":false,"stammdaten.loehne_entfernen_lohn":false,"stammdaten.schreiben_ohne_plan":true,"stammdaten:start_suche":true,"stammdaten:umbenennen_plan_melden_1123":true,"stammdaten:umbenennen_plan_nachziehen":true,"state:abschluss":true,"state:antraege":true,"state:anwesen":true,"state:azkeinstellungen":true,"state:azkkorrektur":true,"state:buero":true,"state:conf":true,"state:conf2":true,"state:dokumente":true,"state:durchfuehrung":true,"state:elkontrolle":true,"state:eventlog":true,"state:fahrgemeinschaft_probleme":true,"state:fileindex":true,"state:fuelreq":true,"state:fuelreq.belege":false,"state:fuelreq.chats":true,"state:fuelreq.lohnabzuege":false,"state:fuhrpark":true,"state:fuhrpark.fuehrerscheine":true,"state:ist":true,"state:ketten":true,"state:koordination":true,"state:ln":true,"state:lohnklaerung":false,"state:lohnsaetze":false,"state:lohnsaetze.zuschlaege.feiertage":true,"state:material":true,"state:monatsabschluss":true,"state:msgs":true,"state:nachtraege":true,"state:notation":true,"state:notifstatus":true,"state:notifv2":true,"state:personalakte":true,"state:planungsfaelle":false,"state:projekte":true,"state:psaq":true,"state:qualis":false,"state:rechnungzuordnung":false,"state:sakrakanal":true,"state:smart-bilanz":true,"state:sonstige_antraege.antraege":false,"state:unterkunft_probleme":true,"state:verwaltung":false,"state:wa":false,"state:warueck":true,"state:zeitbefunde":true,"statistik.aktion_wartet_relesen":true,"statistik.befund_nach_abschluss":true,"statistik.entscheidung_frist_pflicht":true,"statistik.ergebnis_gemerkt":true,"statistik.korrektur_nur_geaendert":true,"statistik.lohn_unbekannt_export":true,"statistik.lohnkosten_server":true,"statistik.perioden_berlin_tag":true,"statistik.quartal_sprung":true,"statistik:befund_abschluss_besitzer_1130":true,"statistik:datum_klartext":false,"statistik:eingang_gedeckelt":false,"statistik:fix_nur_bezahlte_monate":true,"statistik:lohnkosten_server":true,"statistik:monat_ist_1121":true,"statistik:nachtrag_periode":true,"statistik:perioden_berlin_1122":true,"statistik:regeln_lesen":false,"statistik:teil_ablage_ehrlich_1122":true,"storage:mem_version_geparkt_1121":true,"stunden:konto_erklaerung_1202":false,"suche:antraege_nur_antr":true,"suche:antraege_recht":true,"suche:ma_privat_nur_stamm":true,"suche:rechnungen_nur_recht":true,"supabase.functions.invoke":true,"supabase.rest.fetch":true,"t24:rejeu":true,"tagesbericht:ablauf":true,"tagesbericht:anhang":true,"tagesbericht:aufbewahrung_loeschen":true,"tagesbericht:auftrag":true,"tagesbericht:datenschutz":true,"tagesbericht:datenschutz_angaben":false,"tagesbericht:design":true,"tagesbericht:dialog":true,"tagesbericht:diktat":true,"tagesbericht:diktat_online":true,"tagesbericht:erinnerung":true,"tagesbericht:fristen":true,"tagesbericht:josan":true,"tagesbericht:kompakt":true,"tagesbericht:lernen":true,"tagesbericht:modul":true,"tagesbericht:netz":true,"tagesbericht:rueckgabe":true,"tagesbericht:schnell":true,"tagesbericht:signale":true,"tagesbericht:stand_letzte_7_tage_1201":true,"tagesbericht:uebergabe":true,"tagesbericht:uebergabe_quittung":true,"tagesbericht:ungedeckt":true,"tagesbericht:vertretung":true,"tagesbericht:vorrat":true,"tagesbericht:vorrat_ruhe":true,"tagesbericht:vorschlag":true,"tagesbericht:ziele":true,"tagesbericht:zielgespraech":true,"tagesbericht:zielgespraech_termin":true,"team:alle_testkonto_hinweis":true,"team:antwort_im_thema_1130":false,"team:dispofaden_glocke_gelesen_1121":true,"team:entwurf_je_person":true,"team:gesendet_zurueckziehen_1121":true,"team:machat_glocke_gelesen_1121":false,"team:pastille_vollstaendig_1121":true,"team:tausch_403_text_1121":true,"team:verwalter_wirksam":true,"todo:fremde_abteilung_sperre":true,"todo:frist_erinnerung":false,"todo:team_person_allein":true,"tracker.alarm":true,"uebernahme:rueckgabe_gesperrt":true,"ueberwachung:kosten_abteilung_1122":true,"ueberwachung:kosten_material_1123":true,"ui:abgelehnt_grund_server_1119":true,"ui:barrierefrei":true,"ui:bereich_pastille_ziel":false,"ui:chat_avatar_proportion_1119":true,"ui:emoji_gemeinsam_1205":true,"ui:entete_alle_1123":true,"ui:entete_modell_1123":true,"ui:fzteam_leer_klartext_1119":true,"ui:geraet_rechte_raster_1123":true,"ui:kaskade_leiste_kompakt":true,"ui:ma_ln_suivi_v2":true,"ui:material_woche_verbrauch_1119":true,"ui:monat_zu_klartext_1119":true,"ui:plan_leer_neu_laden":true,"ui:qm_freigabe_sperre":true,"ui:responsive_gesamt":true,"ui:responsive_gesamt_fein":false,"ui:toast_rueckgaengig":false,"ui:ze_team_desktop":true,"ui:zentrale_kopf":true,"ui:zentrale_kopf_kompakt":false,"unterkunft.select":true,"unterkunft:bett_glocke_ein_traeger_1121":false,"unterkunft:kaution_lohn_entscheid_1130":false,"unterkunft:kaution_schluessel":true,"unterkunft:leere_eingabe_1123":false,"unterkunft:melden_nur_mit_haus_1122":false,"unterkunft:monat_garde":true,"unterkunft:plan_kreis_1208":true,"unterkunft:problem_fall":true,"unterkunft:problem_keine_dublette":true,"unterkunft:tag_haus_fehlt_1123":false,"unterkunft:zahlung_klaerung_1130":false,"unterkunft:zwei_klicks_ein_eintrag_1123":false,"unterweisung:nur_eigene":true,"urlaub:jahreswechsel_18h":true,"urlaub:kontojahr_anzeige":true,"urlaub:op_id_einmal":true,"urlaub:uebertrag_verfall_waechter":true,"v2.ergebnis":true,"v2:entlasten_1215:falten":true,"v2:lohn_seg":true,"v2audit:g3_messung_1218":true,"v2audit:g6_wohnort_1218":true,"v2audit:g7_vorpruefung_1218":true,"v2audit:k1_zweiter_1218":true,"verlauf.ein_lesen":true,"verlauf.eskalation":true,"verlauf:akteur_ma_id":true,"verlauf:antraege_wie_bildschirm":true,"verlauf:archiv_tabelle":true,"verlauf:austritt_satz_maske":false,"verlauf:kv":true,"verlauf:lohn_verdeckt":true,"verlauf:lohn_verdeckt_kv_1122":true,"verlauf:lohnsatz_maske":true,"vernetzung:admin_tuer_1217":true,"vernetzung:ausfuehrer_1217":true,"vernetzung:auto_max_1217":true,"vernetzung:entwurf_objekt_1217":true,"vernetzung:ereignis_1217":true,"vernetzung:ich_1217":true,"vernetzung:kette_1217":true,"vernetzung:leser_1217":true,"vernetzung:luecken_geld_1217":true,"vernetzung:luecken_komm_1217":true,"vernetzung:luecken_ln_1217":true,"vernetzung:luecken_netz_1217":true,"vernetzung:luecken_notation_1217":true,"vernetzung:luecken_plan_1217":true,"vernetzung:luecken_projekte_1217":true,"vernetzung:luecken_res_1217":true,"vernetzung:luecken_terrain_1217":true,"vernetzung:luecken_verw_1217":true,"vernetzung:pont_1218":true,"vernetzung:schutz_regler_1217":true,"vernetzung:wirkung_geld_1217":true,"vernetzung:wirkung_komm_1217":true,"vernetzung:wirkung_ln_1217":true,"vernetzung:wirkung_lohn_1217":true,"vernetzung:wirkung_netz_1217":true,"vernetzung:wirkung_notation_1217":true,"vernetzung:wirkung_plan_1217":true,"vernetzung:wirkung_projekte_1217":true,"vernetzung:wirkung_res_1217":true,"vernetzung:wirkung_terrain_1217":true,"vernetzung:wirkung_verw_1217":true,"verrou.gesten":false,"verwaltung:ablauf_j7_hoch":true,"verwaltung:anforderung_erledigt_1121":true,"verwaltung:av02_bestandsschutz_erneuerung":false,"verwaltung:av17_schulung_monat_zu":false,"verwaltung:einsatzfreigabe_glocke_1121":false,"verwaltung:konten_hotfix_1213":true,"verwaltung:konto_fix_1208":true,"verwaltung:kosten_archiviert":true,"verwaltung:lesefehler_nicht_planbar":true,"verwaltung:loehne_nicht_purgen":true,"verwaltung:medizin_name_bewahren":true,"verwaltung:nachweis_eingang_glocke_1130":false,"verwaltung:nicht_planbar_rueckzug_1204":false,"verwaltung:onboarding_checkliste_1130":false,"verwaltung:papierkorb_spur":true,"verwaltung:pflicht_freigabe_glocke":true,"verwaltung:plansperre_zelle_auf_stand_1119":true,"verwaltung:pruefung_glocke_erledigt_1121":false,"verwaltung:pruefung_nach_aenderung":true,"verwaltung:psa_zweite_lieferung":true,"verwaltung:schulung_datum_pflicht":true,"verwaltung:stammdaten":true,"verwaltung:uk11_betten_gesperrt_1119":true,"verwaltung:urlaub_saisie_fest":true,"verwaltung:urlaub_unter_minimum":true,"verwaltung:wiederhergestellt_glocke_1121":false,"waechter:glocke_nur_mit_recht":true,"waechter_uhr.aktiv":true,"waechter_uhr.uebernommen":false,"welt.modell":true,"werksreset.nur_sonderrecht":false,"window.open":true,"wirk.pending":false,"wirk.zaehlt":false,"wirtschaft:marge_rechnung":true,"wrangler.jsonc":false,"wrangler.staging.jsonc":false,"zb.fahrt":false,"ze:sakra_rolle_knoepfe_aus":false,"zeit:checkin_korrektur_glocke_1121":false,"zeit:ist_bestreiten_1121":true,"zeit:ist_hinweis_strikt":false,"zeit:ist_person_zuordnen":true,"zeit:lnw_pause_deklariert_1122":false,"zeit:lohn_pause_deklariert_1122":false,"zeit:meldung_folge_1130":true,"zeit:nachmeldung_reklamation":true,"zeit:schicht_fahrt_nachtrag":false,"zeit:zf_mineurs":false,"zeitbefund:abrechnung_ohne_sid":false,"zeitbefund:anwesen_folgt_person_1121":true,"zeitbefund:durchfuehrung_erwartet_pflicht_1121":false,"zeitbefund:ist_abweichung_glocke_1121":false,"zeitbefund:ist_abweichung_ok_refus_1121":false,"zeitbefund:ist_folgt_person":true,"zeitbefund:ist_glocke_rueckwirkend_sammeln":true,"zeitbefund:qualifiziert_glocke_1121":false,"zeitbefund:zf06_restrisiken":true,"zeiten:ist_offen_bis_antwort":true,"ziel.title":true,"zwilling:ablauf_kontrolle_1213":true,"zwilling:admin_voll_1205":true,"zwilling:alle_sinne_1213":true,"zwilling:autopilot_1214":true,"zwilling:bilanz_gemessen_1213":false,"zwilling:chat_ereignis_1219":true,"zwilling:concept_reste_1213":true,"zwilling:digzw_premium_1213":true,"zwilling:echo_still_1216":false,"zwilling:ein_zustand_1213":true,"zwilling:eine_verteilung_1213":true,"zwilling:einheitlich_ensemble_1217":true,"zwilling:eskalation_1204":true,"zwilling:eskalation_verantwortung_1204":true,"zwilling:f2b_fristen_1213":true,"zwilling:fokus_premium_1213":true,"zwilling:freigabe_vorab_1216":false,"zwilling:fristen_portee_1213":false,"zwilling:fristen_wirken_1213":true,"zwilling:funktion_regler_1204":true,"zwilling:gleichlauf_signal_weg_1204":true,"zwilling:grenzen_l7_1213":false,"zwilling:impakt_mehr_1213":false,"zwilling:katalog_1204":true,"zwilling:katalog_ueberall_1213":true,"zwilling:katalog_verteilung_1213":true,"zwilling:kette_fusion_1204":true,"zwilling:kette_premium_1213":true,"zwilling:leitstand_1201":true,"zwilling:leitstand_premium_1213":true,"zwilling:leitstand_reste_1214":true,"zwilling:leitstand_voll_1213":true,"zwilling:lernen_1203":true,"zwilling:lernen_komplett_1204":true,"zwilling:material_klassement_1213":true,"zwilling:material_lehren_1213":true,"zwilling:material_objekt_1213":true,"zwilling:material_warum_1213":true,"zwilling:mein_fokus_1208":true,"zwilling:mein_profil_schritte_1208":true,"zwilling:mein_zwilling_1205":true,"zwilling:messung_1203":true,"zwilling:modul_band_1213":true,"zwilling:modul_verhalten_1213":true,"zwilling:notation_im_rang_1213":true,"zwilling:objekt_unterkunft_1213":false,"zwilling:ort_im_rang_1213":true,"zwilling:plan_wirkung_1213":true,"zwilling:premium_ueberall_1213":true,"zwilling:profil_regelkreis_1213":true,"zwilling:q1_konzept_1213":true,"zwilling:q2_konzept_1213":true,"zwilling:q3_konzept_1213":true,"zwilling:q5_t7_1213":true,"zwilling:q6_konzept_1213":true,"zwilling:qv2_entlastung_1203":true,"zwilling:raccord_36_1213":true,"zwilling:raccord_7_1213":true,"zwilling:regler_1213":true,"zwilling:regler_eine_seite_1213":true,"zwilling:regler_premium_1213":true,"zwilling:regler_schnell_1216":false,"zwilling:rejeu_global_1204":true,"zwilling:rejeu_reglage_1203":true,"zwilling:schliessen_katalog_1213":true,"zwilling:schritt_ende_1204":true,"zwilling:schritt_steuerung_1204":true,"zwilling:signal_regler_1204":true,"zwilling:signal_schwelle_1204":true,"zwilling:steuerung_1201":true,"zwilling:steuerung_tempo_1204":true,"zwilling:stufe5_1213":true,"zwilling:stundenkette_1213":true,"zwilling:uploads_verbunden_1214":true,"zwilling:verlauf_ehrlich_1213":false,"zwilling:verteilung_1204":true,"zwilling:verteilung_sofort_1213":true,"zwilling:vorwoche_uebung_1213":false,"zwilling:warum_erstes_1213":true,"zwilling:was_waere_1203":false,"zwilling:was_waere_komplett_1204":false,"zwilling:zustand_1213":false,"zwilling_fakten.objekt_art":true}}
-+{"quelle":"docs/schalter","keys":{"abschluss.durchfuehrung_pflicht":true,"abschluss.erzwungen_mit_notiz":true,"abschluss.laufender_monat_zu":true,"abschluss:lohnkosten_beim_abschluss":true,"abschluss:monat_veraendert_hinweis":true,"abwesenheit:aenderung_nach_genehmigung":true,"abwesenheit:au_fehlt_server_1130":true,"abwesenheit:auswirkungen_urlaub":true,"abwesenheit:entscheid_glocke_weg_1130":true,"abwesenheit:kollision_zukunft_abgelehnt":true,"abwesenheit:krank_df_zuruecknehmen":true,"abwesenheit:resturlaub_spalte":true,"abwesenheit:rueckzug_glocke_1130":true,"abwesenheit:selbstrueckzug":true,"abwesenheit:waechter_nicht_beim_lesen_1121":true,"abwesenheit:zurueck_ehrlich":true,"abwesenheit:zurueckziehen_maid_1122":true,"admin.passwort_nur_rechte":true,"anforderungen.antwort_vor_ort":true,"anforderungen.austritt_filter":true,"anmeldung:speicher_voll_raeumen":true,"anschlaege:anforderung_aus_aushang_1130":true,"anschlaege:anforderung_schliessen_1130":true,"anschlaege:erstellt_spur_1123":false,"anschlaege:nur_besetzte_rollen":true,"anschlaege:version_signiert_1121":true,"antraege.form_check":true,"antraege.sonstige_tabelle_garde":true,"antraege.tausch_nur_entscheider":true,"antraege.vorschuss_entscheiden":true,"antraege.vorschuss_nicht_selbst":false,"antraege:gespraech_glocke":true,"antraege:gespraech_teamleiter":true,"antraege:gespraech_termin_1130":true,"antraege:gespraech_termin_2_1201":true,"antraege:gespraech_termin_ma_1130":true,"antraege:ma_antrag_maid_1122":false,"antraege:motiv_nur_entscheider":true,"antraege:ohne_maid_name_eindeutig_1122":true,"antraege:vorschuss_storno_gleicher_monat":true,"app:fix_tranche1_1208":true,"app:fix_tranche3_1208":true,"app:fix_tranche4_1208":true,"app:stammdaten":true,"app_config.read_from":true,"app_state.datei_waise_eng":true,"app_state.fileindex_dispo_eng":true,"app_state.key_unveraenderlich":true,"app_state.lesbar_ohne_else":false,"app_state.ma_schreiben_nur_regel":true,"app_state:stempel":true,"app_state:version_halten":true,"arbeitsunfall:bearbeitung_1130":false,"arbeitsunfall:foto":true,"arbeitsunfall:foto_nur_verbandbuch":true,"arbeitsunfall:nk_auto_1130":false,"arbeitsunfall:unfall_ohne_fileindex":true,"archiv.eventlog_kv_tage":true,"assistent:handbuch_deutsch_titel_1121":true,"assistent:verfuegbarkeit_antwort_glocke_1130":true,"assistent:verfuegbarkeit_fenster_1130":true,"audit:kennzahlen_schirm":true,"audit:nk_abschluss_ma":true,"audit:parcours_gefuehrt":true,"auth.storage":true,"auth:einladung_ms_1203":true,"auth:konto_ohne_akte_hinweis":true,"auth:ma_sitzung_id":true,"auth:passwort_zehn":true,"autopilot:geld_1214":true,"autopilot:komm_1214":true,"autopilot:kommunikation_1214":true,"autopilot:planung_1214":true,"autopilot:res_1214":true,"autopilot:verw_1214":true,"b.mat":true,"basis.css":true,"baustellen.adresse_bearbeiten":true,"bautagebuch:abgelehnt_entwurf_1121":true,"bestaetigung.homonyme_getrennt":false,"bestaetigung.stellvertretend_nur_app":true,"bestaetigung:abgelehnt_ohne_ersatz_1130":true,"bestaetigung:erfassen_nach_conf2_1118":true,"bestaetigung:erinnern_glocke_1121":true,"bestaetigung:gehalten_chatzeile_1121":true,"bestaetigung:gehalten_glocke_erledigt_1121":true,"bestaetigung:gehalten_verlauf_1121":true,"bestaetigung:gehalten_woche_glocke_1121":true,"bestaetigung:kollision_gehalten_1121":true,"bestaetigung:plan_tor_1121":true,"bestaetigung:planungsfaelle_alle_1130":true,"bestaetigung:planungsfall_erinnerung_1130":true,"bestaetigung:woche_ablehnung_kommend":true,"bestaetigung:woche_nur_gezeigt_1213":true,"bestaetigung:zellname_fiche_1121":true,"bestaetigung:zuruecknehmen_refus_bleibt_1121":true,"block.mat":true,"block.nachweis.vorbereitet":true,"buero:alter_monat_sperre":true,"buero:datev_vermerk_monat":true,"buero:monat_uebernehmen_sammel":true,"business:lv_verbrauch_alarm_1213":true,"business:rechnung_fehlt_fenster_tage":true,"chantier:doku_linie_einmal":true,"chantier:foto_eigen":true,"chantier:ln_anfrage_empfaenger":true,"chantier:ln_gf_pruefen":true,"chantier:spiegel_fest":true,"chantier:spiegel_lesen_wie_kv":true,"chat:abteilung_gesten_eigene":true,"chat:alle_entfernen_leitung":true,"chat:bearbeitung_glocke_1121":true,"chat:glueckwunsch_selbst_1119":true,"chat:nach_abschluss":true,"chat:nach_abschluss_tage":true,"chat:ruecknahme_glocke_1121":true,"chat:tabellen_schutz":true,"chat:teamchat_id_drossel":true,"cockpit:metier":true,"concept:ablaeufe_v2_1216":true,"concept:band_premium_reste_1214":true,"concept:dispo_nach_stunden_1214":true,"concept:faden_premium_1214":false,"concept:geplant_im_band_1214":true,"concept:impakt_vor_speichern_1214":true,"concept:jumeau_ablaeufe_1216":true,"concept:kette_im_leitstand_1214":true,"concept:konto_ohne_akte_1214":true,"concept:leitstand_kette_reste_1214":true,"concept:lv_waechter_1214":true,"concept:plan_unterkunft_1214":true,"concept:planspiel_1215":true,"concept:signale_v2_1216":true,"concept:v2_antwort_1219":true,"concept:v2_arbeit_1219":true,"concept:v2_assistent_1218":true,"concept:v2_audit11_1219":true,"concept:v2_audit16_1218":true,"concept:v2_audit_04_05_1219":true,"concept:v2_audit_10_4_1219":true,"concept:v2_audit_14_15_1219":true,"concept:v2_audit_18_20_1219":true,"concept:v2_audit_19_1218":true,"concept:v2_audit_terrain_1218":true,"concept:v2_audit_zwilling_1218":true,"concept:v2_ausfuehrung_1216":true,"concept:v2_ausfuehrung_1218":true,"concept:v2_autonomie_1216":true,"concept:v2_bedingungen_libell_1218":true,"concept:v2_befund_l2_1218":true,"concept:v2_bildschirme_1219":true,"concept:v2_chiffres_1219":true,"concept:v2_dossier_1216":true,"concept:v2_dossier_1218":true,"concept:v2_echte_daten_1217":true,"concept:v2_ecran_choix_1219":true,"concept:v2_ecran_dossier_1217":true,"concept:v2_ecran_krise_1217":true,"concept:v2_ecran_lage_1217":true,"concept:v2_ecran_lage_voll_1218":true,"concept:v2_ecran_modi_1218":true,"concept:v2_ecran_mz_1217":true,"concept:v2_ecran_nutzen_1219":true,"concept:v2_ecran_selbst_1217":true,"concept:v2_ecran_stadt_1217":true,"concept:v2_ecran_steuerung_1218":true,"concept:v2_ecran_szenarien_1218":true,"concept:v2_ecran_tafel_1219":true,"concept:v2_ecran_terrain_1217":true,"concept:v2_ecran_vergleich_1217":true,"concept:v2_ecran_wochenplan_1217":true,"concept:v2_ecran_zeit_1219":true,"concept:v2_equipe_1219":true,"concept:v2_ereignisse_r10_1218":true,"concept:v2_ergebnis_1218":true,"concept:v2_erinnerung_sofort_1218":true,"concept:v2_events_factures_1219":true,"concept:v2_faisable_1219":true,"concept:v2_gedaechtnis_1216":true,"concept:v2_inverse_1219":true,"concept:v2_krise_finition_1218":true,"concept:v2_krise_voll_1218":true,"concept:v2_l0_1216":true,"concept:v2_lage_gesten_1218":true,"concept:v2_lage_kopf_details_1218":true,"concept:v2_lage_umfang_1218":true,"concept:v2_libellen_1218":true,"concept:v2_liste_karte_1219":true,"concept:v2_ma_optionen_1219":true,"concept:v2_maxalter_1219":true,"concept:v2_messen_1219":true,"concept:v2_modell_1218":true,"concept:v2_modell_ebenen_1219":true,"concept:v2_niveau4_1219":true,"concept:v2_parallel_1218":true,"concept:v2_personal_1216":true,"concept:v2_pilot_1218":true,"concept:v2_pilot_1219":true,"concept:v2_pilot_profil_1219":true,"concept:v2_pilot_profil_1219:chefin":true,"concept:v2_pilot_profil_1219:einsatzleiter":true,"concept:v2_pilot_profil_1219:fahrgemeinschaft":true,"concept:v2_pilot_profil_1219:fuhrpark":true,"concept:v2_pilot_profil_1219:kraftstoff":true,"concept:v2_pilot_profil_1219:lnb":true,"concept:v2_pilot_profil_1219:lohn":true,"concept:v2_pilot_profil_1219:master":true,"concept:v2_pilot_profil_1219:material":true,"concept:v2_pilot_profil_1219:projektmanager":true,"concept:v2_pilot_profil_1219:qm":true,"concept:v2_pilot_profil_1219:statistiker":true,"concept:v2_pilot_profil_1219:teamleiter":true,"concept:v2_pilot_profil_1219:unterkunft":true,"concept:v2_pilot_profil_1219:verwaltung":true,"concept:v2_population_1219":true,"concept:v2_propagation_1216":true,"concept:v2_quellen_1218":true,"concept:v2_quellen_zeit_1218":true,"concept:v2_resilienz_1216":true,"concept:v2_ressource_rueckkehr_1219":true,"concept:v2_ressourcen_1216":true,"concept:v2_ressourcen_1219":true,"concept:v2_selbst_faelle_1217":true,"concept:v2_signal_eintraege_1219":true,"concept:v2_signal_zustaende_1218":true,"concept:v2_signal_zyklus_1219":true,"concept:v2_signale_1218":true,"concept:v2_signale_alle_1218":true,"concept:v2_stammqualitaet_1219":true,"concept:v2_szenario_1216":true,"concept:v2_terrain_l1_1218":true,"concept:v2_ueberwachung_1218":true,"concept:v2_vergleich_1219":true,"concept:v2_vergleich_tranche_1218":true,"concept:v2_versprechen_1219":true,"concept:v2_verstehen_1219":true,"concept:v2_vertraege_echt_1218":true,"concept:v2_wahrheit06_1219":true,"concept:v2_warum_1218":true,"concept:v2_zeit_1216":true,"concept:v2_zeit_audit13_1219":true,"concept:v2_zeit_genau_1219":true,"concept:v2_ziel_1216":true,"concept:v2_ziel_echt_1218":true,"concept:v2_ziel_rahmen_1219":true,"concept:v2_zwilling_echt_1218":true,"concept:v2_zwilling_suite_1218":true,"concept:verhalten_rest_1214":true,"concept:vernetzung_1217":true,"concept:zeitbefund_ln_1214":true,"concept:ziel_hebel_klick_1214":true,"d8:arbzg_zeilen":false,"d8:buero_zeilen":false,"d8:ohne_zuweisungen":false,"d8:zuweisungen_zu":false,"data.weeks":true,"datei:groesse_4mb":true,"dateien:postfach_eingang_baustelle_name":true,"datencenter.vorschlag.bestaetigen":false,"datencenter:fakt_ohne_ids":true,"datencenter:nur_sichtbare_quellen":true,"datencenter:plan_erledigt_bleibt":true,"datencenter:unterlage_glocke_erledigt_1121":true,"datencenter:zeiger_zeile_1123":false,"datum:klartext_gespeicherte_texte_1121":false,"db:pflichten":true,"demo:werksreset_uk_probleme_1122":true,"details.bezug.nachricht":true,"details.felder":true,"details.stundenlohn":false,"diag:fehler_zaehler":true,"diagnose:fehlerlog_maske":true,"diagnose:nicht_gelesen_magazine":true,"dispo:chefin":true,"dispo:einsatzleiter":true,"dispo:fuhrpark":true,"dispo:g_projektnr_1211":true,"dispo:lnb":true,"dispo:lohn":false,"dispo:material":true,"dispo:nachricht_grenze":true,"dispo:projektmanager":true,"dispo:verwaltung":true,"dispoteam:glocke_hintergrund_1121":true,"div.k2-detail":true,"doku:bautagebuch":true,"doku:fix_gros2_1208":true,"dokument:akte_mit_checkliste":true,"dokument:freigabe_je_fassung":true,"dokument:nachfuehren_auf_kommando":true,"dokument:unterschrift_nach_freigabe":true,"dokumente.medizinisch.select":true,"dokumente:archiv":true,"dokumente:archiv_nachholen":true,"dokumente:archiv_ohne_warten":true,"dokumente:cas":false,"dokumente:ketten_filter_vorher":true,"dokumente:korrektur_feld_recht":false,"dokumente:ma_beteiligt_schluessel":true,"dokumente:schon_unterwegs_streng":true,"dokumente:umlauf_natur":true,"durchfuehrung.abschluss_pruefung":true,"durchfuehrung.befehl_ueberschreibungen":true,"durchfuehrung.haken_mit_grund":true,"durchfuehrung.kontrolle_cadenas":true,"durchfuehrung.masse_gesehen":true,"durchfuehrung.wiederoeffnen_mit_grund":true,"durchfuehrung:krank_zurueck_melden":true,"durchfuehrung:plan_tor_1121":true,"e.persisted":true,"ecrire:direkt_part":true,"eigen_eintrag.chats_autor":true,"einreichen:krank_datum_de_1121":true,"einsatzsteuerung:avis_eine_pro_woche_1204":true,"einsatzsteuerung:avis_nur_offen_1128":true,"einsatzsteuerung:entfernt_wieder_senden_1121":true,"entscheidungen:anforderung_ueberfaellig":true,"entscheidungen:bestand_niedrig":true,"entscheidungen:fahrzeug_bedarf":true,"entscheidungen:lv_alarm":true,"entscheidungen:nur_recht":true,"entscheidungen:quelle_label":true,"entscheidungen:rechnung_fehlt":true,"entscheidungen:tausch_offen":true,"erzwungen:true":true,"fahrgemeinschaft:adresse_gilt_ab":true,"fahrgemeinschaft:fahrer_nicht_selbst_1123":false,"fahrgemeinschaft:geklaert_id_1123":false,"fahrgemeinschaft:handfahrten_glocken_1121":true,"fahrgemeinschaft:handfahrten_ma":true,"fahrgemeinschaft:keine_schreibung_ohne_lesung_1122":true,"fahrgemeinschaft:plaetze_deckel":true,"fahrgemeinschaft:retraits_1121":true,"fahrgemeinschaft:vorschlag_glocke_weg_1121":true,"fehler:lesefehler_kanal":true,"fix:abwesenheit_fremd_maid_1218":true,"fix:eine_abwesenheit_1217":true,"fix:kein_falscher_null_1213":true,"fix:leser_akteur_1218":true,"fix:ma_suche_ersatz_1218":true,"fix:material_gsmr_1218":true,"fix:netz_lesen_ohne_stamm_1213":true,"fix:null_statt_0_1218":true,"fix:nur_hauptprofil_1213":true,"fix:planungspanel_1218":true,"fix:profile_alle_1217":true,"fix:profile_sicht_1216":true,"fix:refus_vorab_1218":true,"fix:stundenkette_wahrheit_1213":true,"fix:traeger_profil_1217":true,"fix:unterkunft_lesen_1217":true,"fix:v2_geld_sicht_1218":true,"fix:v2_wochen_montag_1218":true,"fix:vertretung_recht_1217":true,"fix:vertretung_vorschlag_1217":true,"fix:wochenplan_gleichzeitig_1218":true,"fix:zeit_berlin_ma_1218":true,"flotte:fuelwk_treffpunkt":true,"fuhrpark.fiche_fassung":true,"fuhrpark.rf2_archiv":true,"fuhrpark:abzug_glocke_zurueck_1121":true,"fuhrpark:adac_frist_1204":true,"fuhrpark:akte_journal_1124":true,"fuhrpark:akte_unterkunft_1124":true,"fuhrpark:akte_wochenplan_1124":true,"fuhrpark:aktueller_ma_schreiben":false,"fuhrpark:an_leitung_erinnerung_1130":false,"fuhrpark:anfrage_glocke_weg_1121":true,"fuhrpark:audit_fix_1208":true,"fuhrpark:bedarf_glocke":true,"fuhrpark:bedarf_glocke_nur_voll":true,"fuhrpark:bussgeld_abzug":true,"fuhrpark:d3_16_1123":true,"fuhrpark:emoji_lot4_1205":true,"fuhrpark:ereignis_idempotent":false,"fuhrpark:fahrzeug_akte":true,"fuhrpark:fahrzeug_notiz_eng":true,"fuhrpark:fs_sperre_server_1130":false,"fuhrpark:fuehrerschein_60_server_1204":true,"fuhrpark:fuehrerschein_d2_1204":true,"fuhrpark:fuehrerschein_nur_lesen":true,"fuhrpark:fuehrerschein_tl_el":true,"fuhrpark:fz02_fristen_glocken":true,"fuhrpark:fz04_tuev_grenzen":true,"fuhrpark:gf11_reparatur_freigabe":true,"fuhrpark:glocke_gegenteil_zurueck":true,"fuhrpark:glocke_gegenteil_zurueck_1121":true,"fuhrpark:glocke_lot2_1205":true,"fuhrpark:glocke_lot3_1205":true,"fuhrpark:glocke_ohne_uebergabe_1124":true,"fuhrpark:protokoll_datum":true,"fuhrpark:protokoll_josan_formular":true,"fuhrpark:schaden_handfahrt_zaehlt_1121":true,"fuhrpark:schaden_jedes_fahrzeug":false,"fuhrpark:schaden_monat_zu_warnung_1121":true,"fuhrpark:schaden_nur_eigenes_fahrzeug":true,"fuhrpark:team_sicht":true,"fuhrpark:tuev_60_server_1204":true,"fuhrpark:tuev_periode_server_1130":true,"fuhrpark:tuev_sperre_server_1130":true,"fuhrpark:unfall_verletzt_hinweis_1130":false,"fuhrpark:versicherung_frist_glocke_1130":false,"funktion.code_normalisieren":true,"funktion.sipo_425":true,"funktion:sas_infrago_1213":true,"geraet:berechtigungen":true,"gf:abteilung_steuerung_1119":true,"gf:cockpit_periode":true,"gf:kachel_nicht_gemessen":true,"gf:profil_v2":true,"glocke:absage_zurueckziehen_1124":true,"glocke:antrag_entfallen":true,"glocke:dm_zurueckziehen":true,"glocke:eigene_zeile_ersetzbar_1121":true,"glocke:empfaenger_schutz":true,"glocke:erinnerung_homonym_refus":true,"glocke:erledigt_raeumt_1123":false,"glocke:frisch_1123":true,"glocke:keine_auferstehung_1064":true,"glocke:kraftstoff_geld_buero":false,"glocke:meneurs_keine_auferstehung_1130":true,"glocke:noetig_1208":true,"glocke:panel_v2":true,"glocke:push_noetig_1208":true,"glocke:retrait_attend_envoi_1121":true,"glocke:stichtag_accuse_knopf":true,"glocke:team_alle":true,"glocke:team_gruppe":true,"glocke:urlaub_storniert":true,"heute:fg_abgefahren_weg":true,"hotfix:abdeckung_1214":true,"hotfix:abdeckung_nenner_1215":true,"hotfix:alt_weg_1217":true,"hotfix:antraege_css_1217":true,"hotfix:automatik_alle_1216":true,"hotfix:chiffres_1216":true,"hotfix:chiffres_c5_1217":true,"hotfix:chiffres_c_1217":true,"hotfix:chiffres_einsatz_1215":true,"hotfix:chiffres_lage_1215":true,"hotfix:chiffres_regler_1215":true,"hotfix:chiffres_ressourcen_1215":true,"hotfix:chiffres_zwilling_1215":true,"hotfix:du_std_1216":true,"hotfix:eine_quelle_1216":true,"hotfix:einsatz_ruhig_1215":true,"hotfix:entlasten_1215":true,"hotfix:fenster_soll_1216":true,"hotfix:frist_eine_1216":true,"hotfix:gewohnheit_ruhig_1215":true,"hotfix:glossar_1216":true,"hotfix:guten_tag_1215":true,"hotfix:hebel_beleg_1215":true,"hotfix:heute_fenster_1216":true,"hotfix:kette_historie_1216":true,"hotfix:kette_kopf_1215":true,"hotfix:lager_zuordnen_1215":true,"hotfix:leitstand_schnell_1214":true,"hotfix:lesbar_1215":true,"hotfix:lv_huelle_gemessen_1215":true,"hotfix:ma_mindestens_1216":true,"hotfix:machbarkeit_paar_1215":true,"hotfix:meine_schritte_v2_1215":true,"hotfix:neue_baustelle_paar_1215":true,"hotfix:periode_jeton_1215":true,"hotfix:prognose_klar_1216":true,"hotfix:projekte_lv_zuordnung_1214":true,"hotfix:pruefen_statt_verlust_1215":true,"hotfix:regler_messung_1215":false,"hotfix:rest_1215":true,"hotfix:ruhe_wochengrenze_1215":true,"hotfix:rund_um_die_uhr_1215":true,"hotfix:signal_trous_1217":true,"hotfix:stunden_einmal_1215":true,"hotfix:tank_ma_premium_1214":true,"hotfix:telefon_premium_1215":true,"hotfix:uhrzeit_lesen_1215":true,"hotfix:wahre_worte_1216":true,"hotfix:wirkung_datum_1215":true,"hotfix:wochenplan_karten_1215":true,"hotfix:zahlen_1215":true,"ics:alt_uid_bereinigung_1122":true,"index.ts":true,"ist_zeiten.mitarbeiter_id":true,"it.fails":false,"josan.antrag_arten":true,"josan.arbzg_tor":true,"josan.deutsch_zuerst":true,"josan.dimensionen":true,"josan.gedaechtnis":true,"josan.handeln":true,"josan.lernen":false,"josan.ma_heute":true,"josan.vorwarnen":true,"josan.woher":false,"josan.zustaendig":true,"josan:antwort_breit_1213":true,"josan:antwort_premium_1213":true,"josan:assistent_premium_1213":true,"josan:buero_auftraege_1121":true,"josan:eine_skala_1213":true,"josan:frage_lesbar_1121":true,"josan:katalog_ziel_1214":true,"josan:nachricht_vorab_1121":true,"josan:ort_teilname_1121":true,"josan:plan_bestaetigt_1122":true,"josan:plan_updater_warten_1122":true,"josan:plan_vorab_1121":true,"josan:sitzung-tot":true,"josan:wissen_kette_1213":true,"josan:wissen_voll_1213":true,"josan:wochentag_frage_1121":true,"josan:zeit_wort_1121":true,"josan:ziel_antrag_1121":true,"kasten.title":true,"kasten:sonstiges_auch_mit_typ":true,"ketten.ja_an_ersatz":true,"ketten.vorbereitet_nicht_laeuft":true,"ketten:bestaetigung_nach_senden_1130":true,"ketten:ersatz_abgelehnt_1130":true,"ketten:spaete_lesung_verworfen_1121":true,"komm:abwesenheit_maske":true,"komm:alle_sehen":true,"komm:anfragen_nur_mit_recht":true,"komm:antraege_ansicht":true,"komm:konto_inaktiv_zu":true,"komm:nur_eigene_nachrichten":true,"komm:quittung_einmal_1130":true,"komm:tl_ohne_dispo_faden":true,"komm:zuruecknehmen":true,"komponenten.css":true,"kontext.baustelle":false,"konto.eine_fiche_ein_konto":true,"konto:name_leer_hinweis":true,"koordination:anhang_glocke_wie_bericht":true,"koordination:befund_wiederkehr":true,"koordination:bericht_kennzahlen":true,"koordination:eskalation_ab_uebergabe_1130":true,"koordination:eskalation_episode_1130":true,"koordination:eskalation_server_1130":true,"koordination:frist_pflicht_auftrag":true,"koordination:loeschen_nur_poseur":true,"koordination:uebergabe_am_garde_1130":true,"kraftstoff.beleg_geldfelder_fest":true,"kraftstoff.daten_lesen":true,"kraftstoff.ma_doppel_lesen":true,"kraftstoff:alarm_server":true,"kraftstoff:anforderung_schliessen":true,"kraftstoff:anfrage_glocke_weg_1121":true,"kraftstoff:anfrage_korrektur":true,"kraftstoff:beleg_ablehnen":true,"kraftstoff:beleg_stellvertretend":true,"kraftstoff:beleg_verlust_warnung_1121":true,"kraftstoff:beleg_zuschneiden_1208":true,"kraftstoff:chat_zuruecknehmen":true,"kraftstoff:chat_zuruecknehmen_knopf_1121":true,"kraftstoff:chronologisch_heute_zuerst":true,"kraftstoff:design_1211":true,"kraftstoff:geld_einsatzleitung_maske":true,"kraftstoff:konto_verwaist_1119":true,"kraftstoff:lexoffice_1201":true,"kraftstoff:lexoffice_ersetzt_pruefen_1206":true,"kraftstoff:lexoffice_schon_da_1208":true,"kraftstoff:lexoffice_status_1201":true,"kraftstoff:lexoffice_status_frisch_1206":true,"kraftstoff:lexoffice_status_frisch_1208":true,"kraftstoff:lexoffice_streng_1208":true,"kraftstoff:lexoffice_testlauf_rueckzug_1206":true,"kraftstoff:lexoffice_tick_trocken_1206":true,"kraftstoff:lohnabzug_recht_streng":false,"kraftstoff:ma_nachtraeglich":true,"kraftstoff:mehrere_belege_1201":true,"kraftstoff:motiv_pflicht":true,"kraftstoff:notfall_beleg_uebernehmen":true,"kraftstoff:offline_vorbehalt_1121":true,"kraftstoff:offline_wartet_netz":false,"kraftstoff:pruefung_glocke_immer":false,"kraftstoff:rueckzahlung_ausnahme":true,"kraftstoff:rueckzahlung_nur_genehmigt":true,"kraftstoff:server_eingang":true,"kraftstoff:tag_absage_grund_1119":true,"kraftstoff:tage_vor_annehmen":true,"kraftstoff:wochen_archiv":false,"kv.antwort":true,"kv.still_ergaenzt_sagen":true,"kv_spiegel.azkeinstellungen":true,"kvs:dispomsgs":true,"kvs:dokumente":true,"leerstand:eine_regel":true,"lesen.verbandbuch":false,"lesen:fehler_gnade":true,"lesen:frische_15s":true,"lesen:spiegel_konto_marke":true,"lesen:team_buendel":true,"lexoffice:schluessel_app_1202":true,"lies_zeile:zeile_fehlt_1122":false,"ln.als_erhalten_p062":true,"ln.box_manuell_nur_ln":true,"ln.sakra_aendern":true,"ln:abgelehnt_schliesst_1121":true,"ln:abrechenbar_glocke_1130":false,"ln:anforderung_schliessen":true,"ln:anfrage_ma_erfuellt_1121":true,"ln:anmahnen_bestaetigen_1122":true,"ln:annehmen_nach_zuordnung":true,"ln:anschreiben_sperre":true,"ln:audit_fix_1208":true,"ln:auf_kommando":true,"ln:bestellung_gebiert":true,"ln:buero_kopf_1212":true,"ln:design_1211":true,"ln:digital_hinweis":true,"ln:digital_ohne_dokument_zaehlt_nicht_1208":true,"ln:dossier_monatssperre":true,"ln:drehen":true,"ln:entfernen_reihenfolge_1121":true,"ln:erinnern_nur_offen_1121":true,"ln:folge_ln":true,"ln:foto_pdf":true,"ln:freigabe_buero_lnprojekt_1204":true,"ln:gesten_ehrlich_1121":true,"ln:glocken_nach_entscheidung_1121":true,"ln:in_korrektur_glocke_1130":true,"ln:klaerung_frist_1130":true,"ln:kompass_nur_gelesen":true,"ln:ma_eingang_glocke_1128":true,"ln:mail_baustelle_1204":true,"ln:mail_ms_1203":true,"ln:mail_nummer_pflicht_1204":true,"ln:mail_regeln_1204":true,"ln:mail_signatur_pflicht_1204":true,"ln:mail_verlauf_1204":true,"ln:menage":true,"ln:menage_panel":true,"ln:nummer_geburt_rolle_1204":true,"ln:nummer_kopf_1204":true,"ln:offenbach_signal_1208":true,"ln:ordre_css":true,"ln:ordre_entscheid_ln":true,"ln:ordre_kopf":true,"ln:ordre_profil":true,"ln:ordre_reiter":true,"ln:ordre_unterschrift":true,"ln:ordre_zutun":true,"ln:papier_haken_ln_1128":true,"ln:papier_pruefen":true,"ln:pflicht_liste":true,"ln:pflicht_liste_typ":true,"ln:planx_zu_pruefen_1130":false,"ln:postfach_tafel":true,"ln:projekt_buero_1203":true,"ln:rechnung_aufheben_nr_1206":true,"ln:rechnung_rueckweg":true,"ln:sakra_aendern":true,"ln:signatur_konto":true,"ln:struktur_1203":true,"ln:versand_spur_1204":true,"ln:versand_text_1204":true,"ln:versand_vorschau_voll_1212":true,"ln:vorbereitet_nur_auf_wunsch":true,"ln:zeitraum_baustelle":true,"logic.js:696":true,"lohn.abschluss_journal_nur_anfuegen":true,"lohn.abzug_folgemonat":false,"lohn.abzug_vorschuss_monat":true,"lohn.aussendienst_monatssperre":false,"lohn.betraege_lesen":true,"lohn.ma_uuid_eindeutig":true,"lohn.monat-zeile":true,"lohn.monat_geschlossen_serveur":true,"lohn.monat_schluessel_zuerst":true,"lohn.monatsabschluss_garde":true,"lohn.saetze_lesen":true,"lohn.urlaubkuerzung_entscheiden":false,"lohn:abrechnung_fenster_nur_ok_1117":true,"lohn:abrechnung_gilt_bestaetigt_1117":true,"lohn:abrechnung_loeschen_glocke_1121":false,"lohn:abrechnung_nur_lohn":true,"lohn:abrechnungen_gruppen":true,"lohn:abzug_verfuegbar_alles_1117":true,"lohn:abzug_verfuegbar_altformat":false,"lohn:algo_okt_1114":true,"lohn:audit_fix_1208":true,"lohn:austritt_urlaubsabgeltung_1130":false,"lohn:azk_journal_berlintag_1117":true,"lohn:azk_kette_befund_1117":true,"lohn:bestaetigt_ein_richter":true,"lohn:brutto_hinweis":true,"lohn:buero_arbeit_vor_urlaub_1117":true,"lohn:buero_einsatz_rueckfrage_1114":false,"lohn:buero_fixgehalt_unbezahlt":true,"lohn:buero_kondition_datiert":false,"lohn:buero_satz_ein_ort":true,"lohn:buero_ueberlappung_server":true,"lohn:bulletin_bis_heute":false,"lohn:doppelzeile_einmal_1117":true,"lohn:einstellungen":true,"lohn:export_gesamt_csv":true,"lohn:feiertag_alteditor_kalender_1117":true,"lohn:feiertag_arbeitsort":true,"lohn:feiertag_im_urlaub_1117":true,"lohn:feiertag_stundengenau":true,"lohn:feiertag_zusatz_behaelt_kalender_1117":true,"lohn:freigabe_monat_garde":true,"lohn:freigabe_sperre_401_1122":true,"lohn:freigabe_sperre_lesefehler":true,"lohn:fuhrpark_abzug_glocke_1121":true,"lohn:fz_beginn_plantag_1117":true,"lohn:fz_ganze_schicht_okt_1117":true,"lohn:gilt_case_nach_plan_1119":true,"lohn:glocken_nur_lohn":true,"lohn:grundlohn_je_satz":true,"lohn:gruppe_maid_1122":true,"lohn:gutschrift_personentage":false,"lohn:ist_durchfuehrung_schreiben_1118":true,"lohn:ist_gilt_bestaetigt_1117":true,"lohn:ist_schritte_schreiben_1117":true,"lohn:klaerung_monat_real":false,"lohn:krank_kette_feiertag_1117":true,"lohn:ln_versionen_marke_1117":true,"lohn:ln_versionen_uez_schutz_1117":true,"lohn:lnw_bis_2400":true,"lohn:lnw_zuschlaege_wie_paie":false,"lohn:minijob_baustelle_mindest":true,"lohn:minuten_seit_basis_berlin":false,"lohn:monat_export_geldspalten_1117":true,"lohn:monat_geteilt":true,"lohn:monat_liste_lueckenlos_1118":true,"lohn:monat_zu_antraege_1118":true,"lohn:monat_zu_conf2_durchfuehrung_1118":true,"lohn:nachtschicht_gestern_1117":true,"lohn:nachweis_eigene_zeilen_1114":true,"lohn:nachweis_pause_abrechnung_1117":true,"lohn:netminutes_24h_null":false,"lohn:nz_ohne_pause_1117":true,"lohn:ohne_pause_schicht":true,"lohn:pruef_vorschuss_faellig":false,"lohn:pruefassistent_mineurs":true,"lohn:rentabilitaet_wie_paie":false,"lohn:sakra_abrechnung_knapp_1118":true,"lohn:sakra_zeitbefunde_server_1118":true,"lohn:segment_merken":true,"lohn:sperre_failclosed":true,"lohn:teamleiter_lesen":false,"lohn:toggleab_garde_1119":false,"lohn:uez_editor_sperre_1118":true,"lohn:uez_je_tag":true,"lohn:uez_wochentag_sperre_1118":true,"lohn:urlaub_arbeit_mit_ist_1117":true,"lohn:urlaub_feiertage_einstellungen_1128":true,"lohn:urlaub_kuerzung_ausblenden":true,"lohn:urlaub_kuerzung_entscheidung":false,"lohn:urlaub_mois_clos_fige_1128":true,"lohn:urlaub_ohne_vertrag_unbezahlt":true,"lohn:urlaub_regel":true,"lohn:urlaub_regel_tage":true,"lohn:urlaubsentgelt_nur_bezahlt":false,"lohn:verlauf_jahr_monatssumme_1117":true,"lohn:vertrag_verlauf_nachtrag":true,"lohn:vertragwechsel_rueckwirkend":false,"lohn:vws_zeile_eingabe_1121":true,"lohn:wartezeit_krank_baustelle":true,"lohn:zb_fremd_schreiben_1118":true,"lohn:zb_ma_id_1118":true,"lohn:zb_team_nur_sakra_1119":true,"los.abrufe":true,"ma.psa_unterschrift_streng":true,"ma:anforderung_karte_bis_dokument_1121":true,"ma:antraege_per_id":true,"ma:arbeitsunfall":true,"ma:audit_fix_1208":true,"ma:buerotage_anzeige":true,"ma:heute_karte":false,"ma:homonym_kein_namensrueckfall":true,"ma:homonym_rest_maid_1121":true,"ma:lohn_neu_marke_1121":true,"ma:mein_zwilling_sichtbar_1214":false,"ma:meine_dokumente":true,"ma:meine_meldungen":true,"ma:nachreichen_unklar_1130":true,"ma:nav_grossziel":false,"ma:nur_ansicht_ohne_tuer":true,"ma:plan_nur_echter_storno":true,"ma:plan_pastille_n1_1121":true,"ma:profil_p57a":true,"ma:profil_pw_hinweis_1119":false,"ma:refus_glocke_msgs_1121":true,"ma:sakra_aushang_maid_1122":true,"ma:sakra_maid_1121":true,"ma:schutz_kontoart":true,"ma:startpunkt_meldung":true,"ma:status_ehrlich":true,"ma:stunden_nach_fiche_1121":true,"ma:wochenplan_knopf_ehrlich_1121":true,"ma:zwilling_einfach_1213":true,"mae:fiche_mehrdeutig_streng":true,"maheute:homonym_maid_1121":true,"master:konto_akte":true,"mat.verbrauch":true,"material.ausgabe_lot":true,"material.fiche_fassung":true,"material.ma_bewegungen_eng":true,"material.ma_nicht_erhalten":true,"material.ma_verlust_melden":true,"material.rueckgabe_ganze_stueck":true,"material:ausgabe_ablage_foto":true,"material:bestand_niedrig_server_1204":true,"material:bestand_streng":true,"material:charge_glocke_1121":true,"material:entwurf_veraltet_pruefen":true,"material:fehlschlag_wache_nur_schreiber":true,"material:miete_ende_projekt_abschluss":false,"material:miete_ende_server_1204":true,"material:miete_formular_zeigen":true,"material:miete_glocke_server_1130":true,"material:miete_menge_spalte":true,"material:miete_zeilen":true,"material:rueckgabe_nachholen":true,"material:rueckgabe_pruefung_glocke_1121":true,"material:rueckgabe_server_1130":true,"material:stueck_familien":true,"material:transfer_grau_mit_grund":true,"material:uebergabe_nur_empfaenger":true,"material:uebergabe_tuer":true,"material:verlust_entscheid_glocke_1121":true,"material:verlust_nachtraeglich":true,"material:verlust_verschuldet_1130":true,"me.start":true,"mitarbeiter.delete_zu":true,"mitteilungen.write":true,"mitteilungen:ma_schutz":true,"netz:antrag_art_1204":true,"netz:app_config_wache":true,"netz:audit_bild_1205":true,"netz:audit_fix_1208":false,"netz:cockpit_1202":true,"netz:cockpit_alle_1204":true,"netz:dossier_profil_aktuell_1208":true,"netz:draht_qe_1202":true,"netz:echt_alles_1202":true,"netz:echt_anwenden_1202":true,"netz:echt_fortsetzen_1202":true,"netz:echtbetrieb_freigabe":true,"netz:ende_fakten_1208":true,"netz:frist_mindest_1208":true,"netz:geld_stufe1_1204":true,"netz:kette_start_d2_1204":true,"netz:kunde_stufe3_1204":true,"netz:leitstand_1201":true,"netz:leitung_bildschirm_1201":true,"netz:leitung_entscheid_1201":true,"netz:lese_reprise_einmal_1123":true,"netz:material_lage_1204":true,"netz:motor_1201":true,"netz:paie_schritt_1204":true,"netz:pause_fragt_1204":true,"netz:perf_1202":false,"netz:profil_empfang_1206":true,"netz:profil_teile_1206":true,"netz:profil_verteilung_1207":true,"netz:qe_saisie_1202":true,"netz:qv_vorschlaege_1203":true,"netz:regel_server_1204":true,"netz:schritt_ende_1204":true,"netz:schritt_profil_1207":true,"netz:schutz_erweitert_1202":true,"netz:schutz_liste_1202":true,"netz:signal_einmal_1204":true,"netz:signal_einmal_kanaele_1204":true,"netz:signal_kanal_1204":true,"netz:signale_server_plan_1204":true,"netz:steuerung_1201":true,"netz:stufe3_vorschlag_1204":true,"netz:stufen_1201":true,"netz:testmodus_1201":true,"netz:urlaub_storno_ende_1204":true,"netz:verteilung_1204":true,"netz:vorgang_eindeutig_1208":true,"netz:vorschlaege_folgen_1202":true,"netz:vorschlag_eindeutig_1208":true,"netz:zurueck_garde_1205":true,"netz:zwilling_verlauf_1201":true,"nk:keine_doppel_massnahme":true,"nk:zweite_meldung":true,"notation:abzug_nach_grund":true,"notation:bewertet_schliesst":true,"notation:bitte_zur_karte":true,"notation:dispo_zusammenfassung":true,"notation:hilfe_objektiv":true,"notation:note_korrigieren_server":true,"notation:objektiv_mit_punkten":true,"notation:relecture_attendue":true,"notation:stellungnahme_erinnerung_1130":true,"notifications:kv":true,"notifications:ma_ziel_unterkunft_1121":false,"notifications:ma_ziel_unterkunft_anker_1121":false,"notifications:postfach_ohne_ziel_kein_plan":true,"notifications:purge_gelesen_1216":true,"notifications:rueckzug_warteschlange_1121":true,"notifications:schicht_ziel_teil_1122":true,"notify:auto_taeglich":true,"notify:auto_taeglich_aushang_1130":true,"notify:auto_taeglich_vertagung_1130":true,"notify:id_stabil":true,"offline:ausstand_verfall":true,"offline_leiste:halt_online":true,"papierkorb:zeitbefund_monat_zu_1130":true,"perf:akte_nur_mit_recht":true,"perf:datei_ansicht_merken":true,"perf:dokumente_archiv_hinten_1216":true,"perf:huelle_leitstand_1123":true,"perf:koepfe_ganz_geraet":true,"perf:ma_heute_wartet":true,"perf:ma_katalog_marke_sofort":true,"perf:profil_merken_5min":true,"perf:sicherung_nur_kopf_1119":true,"perf:sichtbar_ruhe":true,"perf:smart_ruhe_lesen_1119":true,"perf:stamm_ma_zeilen":true,"perf:start_nach_laden":true,"perf:vendor_export_1216":true,"perf:wochenplan_impakt_1216":true,"perf:zwilling_schnell_1216":true,"personal.gesundheit_lesen":true,"personal:lese_reprise_1122":true,"personal:medizin_dokument_maske":true,"personalkosten.select":true,"pflichten:medizin_unbewertet":true,"pflichten:umfang0_ohne_plakette":true,"plan.nachweis_abgelaufen_freigegeben":true,"plan.senden-zeile":true,"plan.sperre_serveur":true,"plan.woche_archivieren":true,"plan:index":true,"plan:kandidat_lohn_nur_recht":true,"plan:kopie_nur_eigene":true,"plan:krank_offen_hinweis_1130":true,"plan:material_veraltet":true,"plan:nicht_gesendet_hinweis":true,"plan:sakra_gsmr_auto_1203":true,"plan:schicht_entfernt_maid_1122":true,"plan:schreiben_eine_lesung":true,"plan:senden_hinweis":true,"plan:sicht_pro_zelle":true,"plan:storno_grund_pflicht":true,"plan:treffpunkt_nur_uk_kraft":true,"plan:woche_jahr_garde":true,"plan:wochenplan_ohne_griff":true,"plan_wochen.deleted_at":true,"plansperre.je_funktion":true,"planspiel:ablauf_innen_1218":true,"planspiel:autopilot_netz_1217":true,"planspiel:baustellen_1218":true,"planspiel:design_premium_1218":true,"planspiel:innen_ansicht_1218":true,"planspiel:jumeau_live_1218":true,"planspiel:liste_1218":true,"planspiel:pupitre_1217":true,"planspiel:pupitre_motor_1217":true,"planspiel:pupitre_regeln_1217":true,"planspiel:pupitre_stopp_1217":true,"planspiel:seit_blick_1218":true,"planspiel:soll_gesten_1217":true,"planung:arbzg_ausnahme_gf":true,"planung:arbzg_nacht":true,"planung:arbzg_streng":true,"planung:audit_fix_1208":true,"planung:bestaetigte_schicht_schutz_1119":true,"planung:duplikat_neu_zuordnen":true,"planung:edit_monat_zu":true,"planung:ersetzt_hinweis_1121":true,"planung:fahrer_fuehrerschein_warnung_1130":false,"planung:fahrer_kandidaten":true,"planung:fahrzeug_tuev_warnung_1130":false,"planung:fond_lesen_ohne_cas_1204":true,"planung:globale_demo_kv":true,"planung:index_vereinigen_1206":true,"planung:kaskade_foto_h3":false,"planung:kasten_fluss_1121":true,"planung:lokaler_flag_nur_ohne_team":true,"planung:monat_zu_server":true,"planung:rt_lesefehler_behalten_1206":true,"planung:schreiben_eine_in_flug_1122":true,"planung:senden_nur_gespeichert_1122":false,"planung:tag_mit_personen_sichtbar_1119":true,"planung:uebertragen_ersetzt_melden_1122":false,"planung:uebertragen_material_index_1206":true,"planung:vertrag_kontingent_1119":false,"planung:vertrag_kontingent_durchgehend_1120":false,"planung:vertrag_kontingent_monat_1122":false,"planung:vertrag_kontingent_sperre_1119":false,"planung:zutun_abgelehnt":true,"postfach:domaenen":true,"postfach:lohn":true,"postfach:unterkunft":true,"praesenz:checkin_abgleich_1130":true,"profiles.mitarbeiter_id":false,"projekt.vertrag":false,"projekte:budget_bestellt_referenz_1204":true,"projekte:dokumentation_1214":true,"projekte:fix_gros3_1208":true,"projekte:ln_abruf_vorschlag_1204":true,"projekte:ln_menge_ab_null_1204":true,"projekte:ln_zeile_korrigieren_1204":true,"projekte:loeschen-nur-mit-nachtrag":true,"projekte:lv_db_1208":false,"projekte:lv_summe_tracker_1204":true,"projekte:marge-ohne-erloes":true,"projekte:nachtrag_autor_glocke_1130":true,"projekte:nachtrag_g24_1122":false,"projekte:nachtrag_glocken_1121":false,"projekte:nachtrag_modell_1203":true,"projekte:nachtrag_motiv_server_1203":true,"projekte:nachtrag_premium_1213":true,"projekte:nachtrag_teilbetrag_1204":true,"projekte:nachtrag_terrain_1208":true,"projekte:nachtrag_tracker":true,"projekte:premium_1208":false,"projekte:rechnung_mehrere_ln_1204":true,"projekte:soll_lv_gruppen_1212":true,"projektierung:abschnitt1_unterschrift":true,"projektierung:fa_nur_abschnitt1":true,"projektierung:fa_telefon_merken":true,"projektierung:modul":true,"projektierung:pruefer_person_glocke_1130":true,"projektierung:vier_augen_server_1130":true,"psa:ausgabe_signatur_1130":true,"psa:ausgabe_storno_bestand_1201":true,"public.app_config":true,"public.app_state":true,"public.app_state_ma_dokumente":true,"public.dispo_chat_termin_anlegen":true,"public.monatsabschluesse":true,"public.n3_lv_verbrauch_ticken":true,"public.role_permissions":true,"public.schicht_sicht_fuer_ma":true,"public.sonstige_antraege":true,"public.tagesbericht_aufbewahrung_purgen":true,"public.team_gruppen_nachrichten":true,"public.v2_dossier_verbotene_schluessel":true,"public.v2_signal_marken":true,"pwa:update_pruefung_bfcache_1206":true,"qm:erklaerung_glocke_faellt_1121":true,"qm:kontrolle_je_besuch":true,"qm:massnahme_ma_glocke_1130":true,"qm:nk_bewertung_offen":true,"qm:nk_eigene_glocke":true,"r.ok":true,"rd:false":true,"read_from.paie_spiegel_nur_server":false,"rechnung.register_v5":true,"rechnung:ausgang_ueberfaellig":true,"rechnung:bezahlt_1130":true,"rechte.je_konto":true,"rechte.write":true,"rechte:gesundheit_lesen_katalog_1122":true,"rechte:matrix_sicher_1122":true,"rechte:menue_erst_nach_tabelle":true,"rechte:modul_kein_gemeinsam":true,"rechte:rt_wieder_lesen_1204":true,"rechte:verdienst_eigen_leer":true,"regel:tausch_offen":false,"regeln.js:32":true,"repository.js:1437":true,"repository.js:629":false,"repository.js:783":false,"rm:true":true,"rollen:loehne_nur_saetze_lesen":true,"rpc:tagesbericht_stamm_lesen":true,"rueck:sperre_alle_schichten":true,"sakra:conf2_team_projektion_1122":true,"sakra:empfaenger_nur":true,"sakra:grund_neutral_1122":true,"sakra:ist_projektion_1122":true,"sakra:schreiben_fest":true,"schale:qcm_p1_schirm":false,"schicht_zeilen.gemeldet_mitarbeiter_id":false,"schreib_zeile.fuhrpark":true,"schreib_zeile.plan_index":true,"schreib_zeile.plan_week":true,"schreiben.chat_gruppen":true,"schreiben.ln":true,"schreiben.plan":true,"schulung:zuweisung_glocke_1121":true,"sicherheit:eine_hand_beweis_1217":true,"sicherheit:f2b_nur_service_1217":true,"sicherheit:krank_datum_1217":true,"sicherheit:sperre_folgt_1217":true,"smart.auftragsbuch_server":true,"smart.band_sieben":true,"smart.bilanz_lesen_recht":true,"smart.dauerauftrag_server":true,"smart.erfahrung_verbunden":true,"smart.kein_modell":true,"smart.kette_kompass":true,"smart.ki_knopf":true,"smart.ma_pastille":true,"smart.morgen_abend":true,"smart.radar_lage":true,"smart.staffelstab_lage":true,"smart.verbunden_alle":true,"smart.vorschau_kette":true,"smart.ziele_44":true,"smart.zwilling_woche":true,"smart:bilanz_luecke":true,"smart:dossier_link_sicht":true,"smart:radar_oeffnen_recht":true,"sonder.alle_postfaecher":true,"sonder.antraege_alle_sehen":true,"sonder.antrag_krank":true,"sonder.antrag_sonstige":true,"sonder.antrag_tausch":true,"sonder.antrag_urlaub":true,"sonder.arbzg_ausnahme":true,"sonder.fuehrerschein_pflegen":true,"sonder.gf_abteilung_steuerung":true,"sonder.josan_bilanz":true,"sonder.josan_ki":true,"sonder.note_korrigieren":true,"sonder.reparatur_freigeben":true,"sonder.smart_radar":true,"sonder.verdienst_eigen":true,"sonder.verdienst_je_person":true,"sonder.vollzugriff":true,"sonder.woche_abrechnen":true,"stamm:faul":true,"stamm:fix_gros1_1208":true,"stamm:rechte_zu":true,"stammdaten.adresse_nur_recht":true,"stammdaten.loehne_entfernen_lohn":true,"stammdaten.schreiben_ohne_plan":true,"stammdaten:start_suche":true,"stammdaten:umbenennen_plan_melden_1123":true,"stammdaten:umbenennen_plan_nachziehen":true,"state:abschluss":true,"state:antraege":true,"state:anwesen":true,"state:azkeinstellungen":true,"state:azkkorrektur":true,"state:buero":true,"state:conf":true,"state:conf2":true,"state:dokumente":true,"state:durchfuehrung":true,"state:elkontrolle":true,"state:eventlog":true,"state:fahrgemeinschaft_probleme":true,"state:fileindex":true,"state:fuelreq":true,"state:fuelreq.belege":true,"state:fuelreq.chats":true,"state:fuelreq.lohnabzuege":false,"state:fuhrpark":true,"state:fuhrpark.fuehrerscheine":true,"state:ist":true,"state:ketten":true,"state:koordination":true,"state:ln":true,"state:lohnklaerung":false,"state:lohnsaetze":true,"state:lohnsaetze.zuschlaege.feiertage":true,"state:material":true,"state:monatsabschluss":true,"state:msgs":true,"state:nachtraege":true,"state:notation":true,"state:notifstatus":true,"state:notifv2":true,"state:personalakte":true,"state:planungsfaelle":true,"state:projekte":true,"state:psaq":true,"state:qualis":true,"state:rechnungzuordnung":true,"state:sakrakanal":true,"state:smart-bilanz":true,"state:sonstige_antraege.antraege":false,"state:unterkunft_probleme":true,"state:verwaltung":true,"state:wa":true,"state:warueck":true,"state:zeitbefunde":true,"statistik.aktion_wartet_relesen":true,"statistik.befund_nach_abschluss":true,"statistik.entscheidung_frist_pflicht":true,"statistik.ergebnis_gemerkt":true,"statistik.korrektur_nur_geaendert":true,"statistik.lohn_unbekannt_export":true,"statistik.lohnkosten_server":true,"statistik.perioden_berlin_tag":true,"statistik.quartal_sprung":true,"statistik:befund_abschluss_besitzer_1130":true,"statistik:datum_klartext":false,"statistik:eingang_gedeckelt":true,"statistik:fix_nur_bezahlte_monate":true,"statistik:lohnkosten_server":true,"statistik:monat_ist_1121":true,"statistik:nachtrag_periode":true,"statistik:perioden_berlin_1122":true,"statistik:regeln_lesen":true,"statistik:teil_ablage_ehrlich_1122":true,"storage:mem_version_geparkt_1121":true,"stunden:konto_erklaerung_1202":false,"suche:antraege_nur_antr":true,"suche:antraege_recht":true,"suche:ma_privat_nur_stamm":true,"suche:rechnungen_nur_recht":true,"supabase.functions.invoke":true,"supabase.rest.fetch":true,"t24:rejeu":true,"tagesbericht:ablauf":true,"tagesbericht:anhang":true,"tagesbericht:aufbewahrung_loeschen":true,"tagesbericht:auftrag":true,"tagesbericht:datenschutz":true,"tagesbericht:datenschutz_angaben":false,"tagesbericht:design":true,"tagesbericht:dialog":true,"tagesbericht:diktat":true,"tagesbericht:diktat_online":true,"tagesbericht:erinnerung":true,"tagesbericht:fristen":true,"tagesbericht:josan":true,"tagesbericht:kompakt":true,"tagesbericht:lernen":true,"tagesbericht:modul":true,"tagesbericht:netz":true,"tagesbericht:rueckgabe":true,"tagesbericht:schnell":true,"tagesbericht:signale":true,"tagesbericht:stand_letzte_7_tage_1201":true,"tagesbericht:uebergabe":true,"tagesbericht:uebergabe_quittung":true,"tagesbericht:ungedeckt":true,"tagesbericht:vertretung":true,"tagesbericht:vorrat":true,"tagesbericht:vorrat_ruhe":true,"tagesbericht:vorschlag":true,"tagesbericht:ziele":true,"tagesbericht:zielgespraech":true,"tagesbericht:zielgespraech_termin":true,"team:alle_testkonto_hinweis":true,"team:antwort_im_thema_1130":true,"team:dispofaden_glocke_gelesen_1121":true,"team:entwurf_je_person":true,"team:gesendet_zurueckziehen_1121":true,"team:machat_glocke_gelesen_1121":true,"team:pastille_vollstaendig_1121":true,"team:tausch_403_text_1121":true,"team:verwalter_wirksam":true,"todo:fremde_abteilung_sperre":true,"todo:frist_erinnerung":false,"todo:team_person_allein":true,"tracker.alarm":true,"uebernahme:rueckgabe_gesperrt":true,"ueberwachung:kosten_abteilung_1122":true,"ueberwachung:kosten_material_1123":true,"ui:abgelehnt_grund_server_1119":true,"ui:barrierefrei":true,"ui:bereich_pastille_ziel":true,"ui:chat_avatar_proportion_1119":true,"ui:emoji_gemeinsam_1205":true,"ui:entete_alle_1123":true,"ui:entete_modell_1123":true,"ui:fzteam_leer_klartext_1119":true,"ui:geraet_rechte_raster_1123":true,"ui:kaskade_leiste_kompakt":true,"ui:ln_zentrale_premium":true,"ui:ma_ln_suivi_v2":true,"ui:material_woche_verbrauch_1119":true,"ui:monat_zu_klartext_1119":true,"ui:plan_leer_neu_laden":true,"ui:qm_freigabe_sperre":true,"ui:responsive_gesamt":true,"ui:responsive_gesamt_fein":false,"ui:toast_rueckgaengig":false,"ui:ze_team_desktop":true,"ui:zentrale_kopf":true,"ui:zentrale_kopf_kompakt":false,"unterkunft:bett_glocke_ein_traeger_1121":false,"unterkunft:kaution_lohn_entscheid_1130":false,"unterkunft:kaution_schluessel":true,"unterkunft:leere_eingabe_1123":false,"unterkunft:melden_nur_mit_haus_1122":false,"unterkunft:monat_garde":true,"unterkunft:plan_kreis_1208":true,"unterkunft:problem_fall":true,"unterkunft:problem_keine_dublette":true,"unterkunft:tag_haus_fehlt_1123":false,"unterkunft:zahlung_klaerung_1130":false,"unterkunft:zwei_klicks_ein_eintrag_1123":false,"unterweisung:nur_eigene":true,"urlaub:jahreswechsel_18h":true,"urlaub:kontojahr_anzeige":true,"urlaub:op_id_einmal":true,"urlaub:uebertrag_verfall_waechter":true,"v2.ergebnis":true,"v2:entlasten_1215:falten":true,"v2:lohn_seg":true,"v2audit:g3_messung_1218":true,"v2audit:g6_wohnort_1218":true,"v2audit:g7_vorpruefung_1218":true,"v2audit:k1_zweiter_1218":true,"verlauf.ein_lesen":true,"verlauf.eskalation":true,"verlauf:akteur_ma_id":true,"verlauf:antraege_wie_bildschirm":true,"verlauf:archiv_tabelle":true,"verlauf:austritt_satz_maske":false,"verlauf:kv":true,"verlauf:lohn_verdeckt":true,"verlauf:lohn_verdeckt_kv_1122":true,"verlauf:lohnsatz_maske":true,"vernetzung:admin_tuer_1217":true,"vernetzung:ausfuehrer_1217":true,"vernetzung:auto_max_1217":true,"vernetzung:entwurf_objekt_1217":true,"vernetzung:ereignis_1217":true,"vernetzung:ich_1217":true,"vernetzung:kette_1217":true,"vernetzung:leser_1217":true,"vernetzung:luecken_geld_1217":true,"vernetzung:luecken_komm_1217":true,"vernetzung:luecken_ln_1217":true,"vernetzung:luecken_netz_1217":true,"vernetzung:luecken_notation_1217":true,"vernetzung:luecken_plan_1217":true,"vernetzung:luecken_projekte_1217":true,"vernetzung:luecken_res_1217":true,"vernetzung:luecken_terrain_1217":true,"vernetzung:luecken_verw_1217":true,"vernetzung:pont_1218":true,"vernetzung:schutz_regler_1217":true,"vernetzung:wirkung_geld_1217":true,"vernetzung:wirkung_komm_1217":true,"vernetzung:wirkung_ln_1217":true,"vernetzung:wirkung_lohn_1217":true,"vernetzung:wirkung_netz_1217":true,"vernetzung:wirkung_notation_1217":true,"vernetzung:wirkung_plan_1217":true,"vernetzung:wirkung_projekte_1217":true,"vernetzung:wirkung_res_1217":true,"vernetzung:wirkung_terrain_1217":true,"vernetzung:wirkung_verw_1217":true,"verrou.gesten":true,"verwaltung:ablauf_j7_hoch":true,"verwaltung:anforderung_erledigt_1121":true,"verwaltung:av02_bestandsschutz_erneuerung":true,"verwaltung:av17_schulung_monat_zu":true,"verwaltung:einsatzfreigabe_glocke_1121":true,"verwaltung:konten_hotfix_1213":true,"verwaltung:konto_fix_1208":true,"verwaltung:kosten_archiviert":true,"verwaltung:lesefehler_nicht_planbar":true,"verwaltung:loehne_nicht_purgen":true,"verwaltung:medizin_name_bewahren":true,"verwaltung:nachweis_eingang_glocke_1130":true,"verwaltung:nicht_planbar_rueckzug_1204":true,"verwaltung:onboarding_checkliste_1130":false,"verwaltung:papierkorb_spur":true,"verwaltung:pflicht_freigabe_glocke":true,"verwaltung:plansperre_zelle_auf_stand_1119":true,"verwaltung:pruefung_glocke_erledigt_1121":true,"verwaltung:pruefung_nach_aenderung":true,"verwaltung:psa_zweite_lieferung":true,"verwaltung:schulung_datum_pflicht":true,"verwaltung:uk11_betten_gesperrt_1119":true,"verwaltung:urlaub_saisie_fest":true,"verwaltung:urlaub_unter_minimum":true,"verwaltung:wiederhergestellt_glocke_1121":true,"waechter:glocke_nur_mit_recht":true,"waechter_uhr.aktiv":true,"waechter_uhr.uebernommen":true,"welt.modell":true,"werksreset.nur_sonderrecht":false,"window.open":true,"wirk.zaehlt":false,"wirtschaft:marge_rechnung":true,"wrangler.jsonc":true,"wrangler.staging.jsonc":true,"zb.fahrt":true,"ze:sakra_rolle_knoepfe_aus":true,"zeit:checkin_korrektur_glocke_1121":true,"zeit:ist_bestreiten_1121":true,"zeit:ist_hinweis_strikt":true,"zeit:ist_person_zuordnen":true,"zeit:lnw_pause_deklariert_1122":true,"zeit:lohn_pause_deklariert_1122":true,"zeit:meldung_folge_1130":true,"zeit:nachmeldung_reklamation":true,"zeit:schicht_fahrt_nachtrag":true,"zeit:zf_mineurs":true,"zeitbefund:abrechnung_ohne_sid":true,"zeitbefund:anwesen_folgt_person_1121":true,"zeitbefund:durchfuehrung_erwartet_pflicht_1121":true,"zeitbefund:ist_abweichung_glocke_1121":true,"zeitbefund:ist_abweichung_ok_refus_1121":false,"zeitbefund:ist_folgt_person":true,"zeitbefund:ist_glocke_rueckwirkend_sammeln":true,"zeitbefund:qualifiziert_glocke_1121":true,"zeitbefund:zf06_restrisiken":true,"zeiten:ist_offen_bis_antwort":true,"ziel.title":true,"zwilling:ablauf_kontrolle_1213":true,"zwilling:admin_voll_1205":true,"zwilling:alle_sinne_1213":true,"zwilling:autopilot_1214":true,"zwilling:bilanz_gemessen_1213":true,"zwilling:chat_ereignis_1219":true,"zwilling:concept_reste_1213":true,"zwilling:digzw_premium_1213":true,"zwilling:echo_still_1216":true,"zwilling:ein_zustand_1213":true,"zwilling:eine_verteilung_1213":true,"zwilling:einheitlich_ensemble_1217":true,"zwilling:eskalation_1204":true,"zwilling:eskalation_verantwortung_1204":true,"zwilling:f2b_fristen_1213":true,"zwilling:fokus_premium_1213":true,"zwilling:freigabe_vorab_1216":true,"zwilling:fristen_portee_1213":false,"zwilling:fristen_wirken_1213":true,"zwilling:funktion_regler_1204":true,"zwilling:gleichlauf_signal_weg_1204":true,"zwilling:grenzen_l7_1213":true,"zwilling:impakt_mehr_1213":true,"zwilling:katalog_1204":true,"zwilling:katalog_ueberall_1213":true,"zwilling:katalog_verteilung_1213":true,"zwilling:kette_fusion_1204":true,"zwilling:kette_premium_1213":true,"zwilling:leitstand_1201":true,"zwilling:leitstand_premium_1213":true,"zwilling:leitstand_reste_1214":true,"zwilling:leitstand_voll_1213":true,"zwilling:lernen_1203":true,"zwilling:lernen_komplett_1204":true,"zwilling:material_klassement_1213":true,"zwilling:material_lehren_1213":true,"zwilling:material_objekt_1213":true,"zwilling:material_warum_1213":true,"zwilling:mein_fokus_1208":true,"zwilling:mein_profil_schritte_1208":true,"zwilling:mein_zwilling_1205":true,"zwilling:messung_1203":true,"zwilling:modul_band_1213":true,"zwilling:modul_verhalten_1213":true,"zwilling:notation_im_rang_1213":true,"zwilling:objekt_unterkunft_1213":false,"zwilling:ort_im_rang_1213":true,"zwilling:plan_wirkung_1213":true,"zwilling:premium_ueberall_1213":true,"zwilling:profil_regelkreis_1213":true,"zwilling:q1_konzept_1213":true,"zwilling:q2_konzept_1213":true,"zwilling:q3_konzept_1213":true,"zwilling:q5_t7_1213":true,"zwilling:q6_konzept_1213":true,"zwilling:qv2_entlastung_1203":true,"zwilling:raccord_36_1213":true,"zwilling:raccord_7_1213":true,"zwilling:regler_1213":true,"zwilling:regler_eine_seite_1213":true,"zwilling:regler_premium_1213":true,"zwilling:regler_schnell_1216":true,"zwilling:rejeu_global_1204":true,"zwilling:rejeu_reglage_1203":true,"zwilling:schliessen_katalog_1213":true,"zwilling:schritt_ende_1204":true,"zwilling:schritt_steuerung_1204":true,"zwilling:signal_regler_1204":true,"zwilling:signal_schwelle_1204":true,"zwilling:steuerung_1201":true,"zwilling:steuerung_tempo_1204":true,"zwilling:stufe5_1213":true,"zwilling:stundenkette_1213":true,"zwilling:uploads_verbunden_1214":true,"zwilling:verlauf_ehrlich_1213":true,"zwilling:verteilung_1204":true,"zwilling:verteilung_sofort_1213":true,"zwilling:vorwoche_uebung_1213":true,"zwilling:warum_erstes_1213":true,"zwilling:was_waere_1203":false,"zwilling:was_waere_komplett_1204":false,"zwilling:zustand_1213":false,"zwilling_fakten.objekt_art":true}}
++{"quelle":"docs/schalter","keys":{"abschluss.durchfuehrung_pflicht":true,"abschluss.erzwungen_mit_notiz":true,"abschluss.laufender_monat_zu":true,"abschluss:lohnkosten_beim_abschluss":true,"abschluss:monat_veraendert_hinweis":true,"abwesenheit:aenderung_nach_genehmigung":true,"abwesenheit:au_fehlt_server_1130":true,"abwesenheit:auswirkungen_urlaub":true,"abwesenheit:entscheid_glocke_weg_1130":true,"abwesenheit:kollision_zukunft_abgelehnt":true,"abwesenheit:krank_df_zuruecknehmen":true,"abwesenheit:resturlaub_spalte":true,"abwesenheit:rueckzug_glocke_1130":true,"abwesenheit:selbstrueckzug":true,"abwesenheit:waechter_nicht_beim_lesen_1121":true,"abwesenheit:zurueck_ehrlich":true,"abwesenheit:zurueckziehen_maid_1122":true,"admin.passwort_nur_rechte":true,"anforderungen.antwort_vor_ort":true,"anforderungen.austritt_filter":true,"anmeldung:speicher_voll_raeumen":true,"anschlaege:anforderung_aus_aushang_1130":true,"anschlaege:anforderung_schliessen_1130":true,"anschlaege:erstellt_spur_1123":false,"anschlaege:nur_besetzte_rollen":true,"anschlaege:version_signiert_1121":true,"antraege.form_check":true,"antraege.sonstige_tabelle_garde":true,"antraege.tausch_nur_entscheider":true,"antraege.vorschuss_entscheiden":true,"antraege.vorschuss_nicht_selbst":false,"antraege:gespraech_glocke":true,"antraege:gespraech_teamleiter":true,"antraege:gespraech_termin_1130":true,"antraege:gespraech_termin_2_1201":true,"antraege:gespraech_termin_ma_1130":true,"antraege:ma_antrag_maid_1122":false,"antraege:motiv_nur_entscheider":true,"antraege:ohne_maid_name_eindeutig_1122":true,"antraege:vorschuss_storno_gleicher_monat":false,"app:fix_tranche1_1208":true,"app:fix_tranche3_1208":true,"app:fix_tranche4_1208":true,"app:stammdaten":true,"app_config.read_from":true,"app_state.datei_waise_eng":true,"app_state.fileindex_dispo_eng":true,"app_state.key_unveraenderlich":true,"app_state.lesbar_ohne_else":false,"app_state.ma_schreiben_nur_regel":true,"app_state:stempel":true,"app_state:version_halten":true,"arbeitsunfall:bearbeitung_1130":false,"arbeitsunfall:foto":true,"arbeitsunfall:foto_nur_verbandbuch":true,"arbeitsunfall:nk_auto_1130":false,"arbeitsunfall:unfall_ohne_fileindex":true,"archiv.eventlog_kv_tage":true,"assistent:handbuch_deutsch_titel_1121":true,"assistent:verfuegbarkeit_antwort_glocke_1130":true,"assistent:verfuegbarkeit_fenster_1130":true,"audit:kennzahlen_schirm":true,"audit:nk_abschluss_ma":true,"audit:parcours_gefuehrt":true,"auth.storage":true,"auth:einladung_ms_1203":true,"auth:konto_ohne_akte_hinweis":true,"auth:ma_sitzung_id":true,"auth:passwort_zehn":true,"autopilot:geld_1214":true,"autopilot:komm_1214":true,"autopilot:kommunikation_1214":true,"autopilot:planung_1214":true,"autopilot:res_1214":true,"autopilot:verw_1214":true,"b.mat":true,"basis.css":true,"baustellen.adresse_bearbeiten":true,"bautagebuch:abgelehnt_entwurf_1121":true,"bestaetigung.homonyme_getrennt":false,"bestaetigung.stellvertretend_nur_app":true,"bestaetigung:abgelehnt_ohne_ersatz_1130":true,"bestaetigung:erfassen_nach_conf2_1118":true,"bestaetigung:erinnern_glocke_1121":true,"bestaetigung:gehalten_chatzeile_1121":true,"bestaetigung:gehalten_glocke_erledigt_1121":true,"bestaetigung:gehalten_verlauf_1121":true,"bestaetigung:gehalten_woche_glocke_1121":true,"bestaetigung:kollision_gehalten_1121":true,"bestaetigung:plan_tor_1121":true,"bestaetigung:planungsfaelle_alle_1130":true,"bestaetigung:planungsfall_erinnerung_1130":true,"bestaetigung:woche_ablehnung_kommend":true,"bestaetigung:woche_nur_gezeigt_1213":false,"bestaetigung:zellname_fiche_1121":true,"bestaetigung:zuruecknehmen_refus_bleibt_1121":true,"block.mat":true,"block.nachweis.vorbereitet":true,"buero:alter_monat_sperre":true,"buero:datev_vermerk_monat":true,"buero:monat_uebernehmen_sammel":true,"business:lv_verbrauch_alarm_1213":true,"business:rechnung_fehlt_fenster_tage":true,"chantier:doku_linie_einmal":true,"chantier:foto_eigen":true,"chantier:ln_anfrage_empfaenger":true,"chantier:ln_gf_pruefen":true,"chantier:spiegel_fest":true,"chantier:spiegel_lesen_wie_kv":true,"chat:abteilung_gesten_eigene":true,"chat:alle_entfernen_leitung":true,"chat:bearbeitung_glocke_1121":true,"chat:glueckwunsch_selbst_1119":true,"chat:nach_abschluss":true,"chat:nach_abschluss_tage":true,"chat:ruecknahme_glocke_1121":true,"chat:tabellen_schutz":true,"chat:teamchat_id_drossel":true,"cockpit:metier":true,"concept:ablaeufe_v2_1216":true,"concept:band_premium_reste_1214":true,"concept:dispo_nach_stunden_1214":true,"concept:faden_premium_1214":false,"concept:geplant_im_band_1214":true,"concept:impakt_vor_speichern_1214":true,"concept:jumeau_ablaeufe_1216":true,"concept:kette_im_leitstand_1214":true,"concept:konto_ohne_akte_1214":true,"concept:leitstand_kette_reste_1214":true,"concept:lv_waechter_1214":true,"concept:plan_unterkunft_1214":true,"concept:planspiel_1215":true,"concept:signale_v2_1216":true,"concept:v2_antwort_1219":true,"concept:v2_arbeit_1219":true,"concept:v2_assistent_1218":true,"concept:v2_audit11_1219":true,"concept:v2_audit16_1218":true,"concept:v2_audit_04_05_1219":true,"concept:v2_audit_10_4_1219":true,"concept:v2_audit_14_15_1219":true,"concept:v2_audit_18_20_1219":true,"concept:v2_audit_19_1218":true,"concept:v2_audit_terrain_1218":true,"concept:v2_audit_zwilling_1218":true,"concept:v2_ausfuehrung_1216":true,"concept:v2_ausfuehrung_1218":true,"concept:v2_autonomie_1216":true,"concept:v2_bedingungen_libell_1218":true,"concept:v2_befund_l2_1218":true,"concept:v2_bildschirme_1219":true,"concept:v2_chiffres_1219":true,"concept:v2_dossier_1216":true,"concept:v2_dossier_1218":true,"concept:v2_echte_daten_1217":true,"concept:v2_ecran_choix_1219":true,"concept:v2_ecran_dossier_1217":true,"concept:v2_ecran_krise_1217":true,"concept:v2_ecran_lage_1217":true,"concept:v2_ecran_lage_voll_1218":true,"concept:v2_ecran_modi_1218":true,"concept:v2_ecran_mz_1217":true,"concept:v2_ecran_nutzen_1219":true,"concept:v2_ecran_selbst_1217":true,"concept:v2_ecran_stadt_1217":true,"concept:v2_ecran_steuerung_1218":true,"concept:v2_ecran_szenarien_1218":true,"concept:v2_ecran_tafel_1219":true,"concept:v2_ecran_terrain_1217":true,"concept:v2_ecran_vergleich_1217":true,"concept:v2_ecran_wochenplan_1217":true,"concept:v2_ecran_zeit_1219":true,"concept:v2_equipe_1219":true,"concept:v2_ereignisse_r10_1218":true,"concept:v2_ergebnis_1218":true,"concept:v2_erinnerung_sofort_1218":true,"concept:v2_events_factures_1219":true,"concept:v2_faisable_1219":true,"concept:v2_gedaechtnis_1216":true,"concept:v2_inverse_1219":true,"concept:v2_krise_finition_1218":true,"concept:v2_krise_voll_1218":true,"concept:v2_l0_1216":true,"concept:v2_lage_gesten_1218":true,"concept:v2_lage_kopf_details_1218":true,"concept:v2_lage_umfang_1218":true,"concept:v2_libellen_1218":true,"concept:v2_liste_karte_1219":true,"concept:v2_ma_optionen_1219":true,"concept:v2_maxalter_1219":true,"concept:v2_messen_1219":true,"concept:v2_modell_1218":true,"concept:v2_modell_ebenen_1219":true,"concept:v2_niveau4_1219":true,"concept:v2_parallel_1218":true,"concept:v2_personal_1216":true,"concept:v2_pilot_1218":true,"concept:v2_pilot_1219":true,"concept:v2_pilot_profil_1219":true,"concept:v2_pilot_profil_1219:chefin":true,"concept:v2_pilot_profil_1219:einsatzleiter":true,"concept:v2_pilot_profil_1219:fahrgemeinschaft":true,"concept:v2_pilot_profil_1219:fuhrpark":true,"concept:v2_pilot_profil_1219:kraftstoff":true,"concept:v2_pilot_profil_1219:lnb":true,"concept:v2_pilot_profil_1219:lohn":true,"concept:v2_pilot_profil_1219:master":true,"concept:v2_pilot_profil_1219:material":true,"concept:v2_pilot_profil_1219:projektmanager":true,"concept:v2_pilot_profil_1219:qm":true,"concept:v2_pilot_profil_1219:statistiker":true,"concept:v2_pilot_profil_1219:teamleiter":true,"concept:v2_pilot_profil_1219:unterkunft":true,"concept:v2_pilot_profil_1219:verwaltung":true,"concept:v2_population_1219":true,"concept:v2_propagation_1216":true,"concept:v2_quellen_1218":true,"concept:v2_quellen_zeit_1218":true,"concept:v2_resilienz_1216":true,"concept:v2_ressource_rueckkehr_1219":true,"concept:v2_ressourcen_1216":true,"concept:v2_ressourcen_1219":true,"concept:v2_selbst_faelle_1217":true,"concept:v2_signal_eintraege_1219":true,"concept:v2_signal_zustaende_1218":true,"concept:v2_signal_zyklus_1219":true,"concept:v2_signale_1218":true,"concept:v2_signale_alle_1218":true,"concept:v2_stammqualitaet_1219":true,"concept:v2_szenario_1216":true,"concept:v2_terrain_l1_1218":true,"concept:v2_ueberwachung_1218":true,"concept:v2_vergleich_1219":true,"concept:v2_vergleich_tranche_1218":true,"concept:v2_versprechen_1219":true,"concept:v2_verstehen_1219":true,"concept:v2_vertraege_echt_1218":true,"concept:v2_wahrheit06_1219":true,"concept:v2_warum_1218":true,"concept:v2_zeit_1216":true,"concept:v2_zeit_audit13_1219":true,"concept:v2_zeit_genau_1219":true,"concept:v2_ziel_1216":true,"concept:v2_ziel_echt_1218":true,"concept:v2_ziel_rahmen_1219":true,"concept:v2_zwilling_echt_1218":true,"concept:v2_zwilling_suite_1218":true,"concept:verhalten_rest_1214":true,"concept:vernetzung_1217":true,"concept:zeitbefund_ln_1214":true,"concept:ziel_hebel_klick_1214":true,"d8:arbzg_zeilen":false,"d8:buero_zeilen":false,"d8:ohne_zuweisungen":false,"d8:zuweisungen_zu":false,"data.weeks":true,"datei:groesse_4mb":true,"dateien:postfach_eingang_baustelle_name":true,"datencenter.vorschlag.bestaetigen":false,"datencenter:fakt_ohne_ids":true,"datencenter:nur_sichtbare_quellen":true,"datencenter:plan_erledigt_bleibt":true,"datencenter:unterlage_glocke_erledigt_1121":true,"datencenter:zeiger_zeile_1123":false,"datum:klartext_gespeicherte_texte_1121":false,"db:pflichten":true,"demo:state:nachtraege":true,"demo:werksreset_uk_probleme_1122":true,"details.bezug.nachricht":true,"details.felder":true,"details.stundenlohn":false,"diag:fehler_zaehler":true,"diagnose:fehlerlog_maske":true,"diagnose:nicht_gelesen_magazine":true,"dispo:chefin":true,"dispo:einsatzleiter":true,"dispo:fuhrpark":true,"dispo:g_projektnr_1211":true,"dispo:lnb":true,"dispo:lohn":false,"dispo:material":true,"dispo:nachricht_grenze":true,"dispo:projektmanager":true,"dispo:verwaltung":true,"dispoteam:glocke_hintergrund_1121":true,"div.k2-detail":true,"doku:bautagebuch":true,"doku:fix_gros2_1208":true,"dokument:akte_mit_checkliste":true,"dokument:freigabe_je_fassung":true,"dokument:nachfuehren_auf_kommando":true,"dokument:unterschrift_nach_freigabe":true,"dokumente.medizinisch.select":true,"dokumente:archiv":true,"dokumente:archiv_nachholen":true,"dokumente:archiv_ohne_warten":true,"dokumente:cas":false,"dokumente:ketten_filter_vorher":true,"dokumente:korrektur_feld_recht":false,"dokumente:ma_beteiligt_schluessel":true,"dokumente:schon_unterwegs_streng":true,"dokumente:umlauf_natur":true,"durchfuehrung.abschluss_pruefung":true,"durchfuehrung.befehl_ueberschreibungen":true,"durchfuehrung.haken_mit_grund":true,"durchfuehrung.kontrolle_cadenas":true,"durchfuehrung.masse_gesehen":true,"durchfuehrung.wiederoeffnen_mit_grund":true,"durchfuehrung:krank_zurueck_melden":true,"durchfuehrung:plan_tor_1121":true,"e.persisted":true,"ecrire:direkt_part":true,"eigen_eintrag.chats_autor":true,"einreichen:krank_datum_de_1121":true,"einsatzsteuerung:avis_eine_pro_woche_1204":true,"einsatzsteuerung:avis_nur_offen_1128":true,"einsatzsteuerung:entfernt_wieder_senden_1121":true,"entscheidungen:anforderung_ueberfaellig":true,"entscheidungen:bestand_niedrig":true,"entscheidungen:fahrzeug_bedarf":true,"entscheidungen:lv_alarm":true,"entscheidungen:nur_recht":true,"entscheidungen:quelle_label":true,"entscheidungen:rechnung_fehlt":true,"entscheidungen:tausch_offen":true,"erzwungen:true":true,"fahrgemeinschaft:adresse_gilt_ab":true,"fahrgemeinschaft:fahrer_nicht_selbst_1123":false,"fahrgemeinschaft:geklaert_id_1123":false,"fahrgemeinschaft:handfahrten_glocken_1121":true,"fahrgemeinschaft:handfahrten_ma":true,"fahrgemeinschaft:keine_schreibung_ohne_lesung_1122":true,"fahrgemeinschaft:plaetze_deckel":true,"fahrgemeinschaft:retraits_1121":true,"fahrgemeinschaft:vorschlag_glocke_weg_1121":true,"fehler:lesefehler_kanal":true,"fix:abwesenheit_fremd_maid_1218":true,"fix:eine_abwesenheit_1217":true,"fix:kein_falscher_null_1213":true,"fix:leser_akteur_1218":true,"fix:ma_suche_ersatz_1218":true,"fix:material_gsmr_1218":true,"fix:netz_lesen_ohne_stamm_1213":true,"fix:null_statt_0_1218":true,"fix:nur_hauptprofil_1213":true,"fix:planungspanel_1218":true,"fix:profile_alle_1217":true,"fix:profile_sicht_1216":true,"fix:refus_vorab_1218":true,"fix:stundenkette_wahrheit_1213":true,"fix:traeger_profil_1217":true,"fix:unterkunft_lesen_1217":true,"fix:v2_geld_sicht_1218":true,"fix:v2_wochen_montag_1218":true,"fix:vertretung_recht_1217":true,"fix:vertretung_vorschlag_1217":true,"fix:wochenplan_gleichzeitig_1218":true,"fix:zeit_berlin_ma_1218":true,"flotte:fuelwk_treffpunkt":true,"fuhrpark.fiche_fassung":true,"fuhrpark.rf2_archiv":true,"fuhrpark:abzug_glocke_zurueck_1121":true,"fuhrpark:adac_frist_1204":true,"fuhrpark:akte_journal_1124":true,"fuhrpark:akte_unterkunft_1124":true,"fuhrpark:akte_wochenplan_1124":true,"fuhrpark:aktueller_ma_schreiben":false,"fuhrpark:an_leitung_erinnerung_1130":false,"fuhrpark:anfrage_glocke_weg_1121":true,"fuhrpark:audit_fix_1208":true,"fuhrpark:bedarf_glocke":true,"fuhrpark:bedarf_glocke_nur_voll":true,"fuhrpark:bussgeld_abzug":false,"fuhrpark:d3_16_1123":true,"fuhrpark:emoji_lot4_1205":true,"fuhrpark:ereignis_idempotent":false,"fuhrpark:fahrzeug_akte":true,"fuhrpark:fahrzeug_notiz_eng":true,"fuhrpark:fs_sperre_server_1130":false,"fuhrpark:fuehrerschein_60_server_1204":true,"fuhrpark:fuehrerschein_d2_1204":true,"fuhrpark:fuehrerschein_nur_lesen":true,"fuhrpark:fuehrerschein_tl_el":true,"fuhrpark:fz02_fristen_glocken":true,"fuhrpark:fz04_tuev_grenzen":true,"fuhrpark:gf11_reparatur_freigabe":true,"fuhrpark:glocke_gegenteil_zurueck":true,"fuhrpark:glocke_gegenteil_zurueck_1121":true,"fuhrpark:glocke_lot2_1205":true,"fuhrpark:glocke_lot3_1205":true,"fuhrpark:glocke_ohne_uebergabe_1124":true,"fuhrpark:protokoll_datum":true,"fuhrpark:protokoll_josan_formular":true,"fuhrpark:schaden_handfahrt_zaehlt_1121":true,"fuhrpark:schaden_jedes_fahrzeug":false,"fuhrpark:schaden_monat_zu_warnung_1121":true,"fuhrpark:schaden_nur_eigenes_fahrzeug":true,"fuhrpark:team_sicht":true,"fuhrpark:tuev_60_server_1204":true,"fuhrpark:tuev_periode_server_1130":true,"fuhrpark:tuev_sperre_server_1130":true,"fuhrpark:unfall_verletzt_hinweis_1130":false,"fuhrpark:versicherung_frist_glocke_1130":false,"funktion.code_normalisieren":true,"funktion.sipo_425":true,"funktion:sas_infrago_1213":true,"geraet:berechtigungen":true,"gf:abteilung_steuerung_1119":true,"gf:cockpit_periode":true,"gf:kachel_nicht_gemessen":true,"gf:profil_v2":true,"glocke:absage_zurueckziehen_1124":true,"glocke:antrag_entfallen":true,"glocke:dm_zurueckziehen":true,"glocke:eigene_zeile_ersetzbar_1121":true,"glocke:empfaenger_schutz":true,"glocke:erinnerung_homonym_refus":true,"glocke:erledigt_raeumt_1123":false,"glocke:frisch_1123":true,"glocke:keine_auferstehung_1064":true,"glocke:kraftstoff_geld_buero":false,"glocke:meneurs_keine_auferstehung_1130":true,"glocke:noetig_1208":true,"glocke:panel_v2":true,"glocke:push_noetig_1208":true,"glocke:retrait_attend_envoi_1121":true,"glocke:stichtag_accuse_knopf":true,"glocke:team_alle":true,"glocke:team_gruppe":true,"glocke:urlaub_storniert":true,"heute:fg_abgefahren_weg":true,"hotfix:abdeckung_1214":true,"hotfix:abdeckung_nenner_1215":true,"hotfix:alt_weg_1217":true,"hotfix:antraege_css_1217":true,"hotfix:automatik_alle_1216":true,"hotfix:chiffres_1216":true,"hotfix:chiffres_c5_1217":true,"hotfix:chiffres_c_1217":true,"hotfix:chiffres_einsatz_1215":true,"hotfix:chiffres_lage_1215":true,"hotfix:chiffres_regler_1215":true,"hotfix:chiffres_ressourcen_1215":true,"hotfix:chiffres_zwilling_1215":true,"hotfix:du_std_1216":true,"hotfix:eine_quelle_1216":true,"hotfix:einsatz_ruhig_1215":true,"hotfix:entlasten_1215":true,"hotfix:fenster_soll_1216":true,"hotfix:frist_eine_1216":true,"hotfix:gewohnheit_ruhig_1215":true,"hotfix:glossar_1216":true,"hotfix:guten_tag_1215":true,"hotfix:hebel_beleg_1215":true,"hotfix:heute_fenster_1216":true,"hotfix:kette_historie_1216":true,"hotfix:kette_kopf_1215":true,"hotfix:lager_zuordnen_1215":true,"hotfix:leitstand_schnell_1214":true,"hotfix:lesbar_1215":true,"hotfix:lv_huelle_gemessen_1215":true,"hotfix:ma_mindestens_1216":true,"hotfix:machbarkeit_paar_1215":true,"hotfix:meine_schritte_v2_1215":true,"hotfix:neue_baustelle_paar_1215":true,"hotfix:periode_jeton_1215":true,"hotfix:prognose_klar_1216":true,"hotfix:projekte_lv_zuordnung_1214":true,"hotfix:pruefen_statt_verlust_1215":true,"hotfix:regler_messung_1215":false,"hotfix:rest_1215":true,"hotfix:ruhe_wochengrenze_1215":true,"hotfix:rund_um_die_uhr_1215":true,"hotfix:signal_trous_1217":true,"hotfix:stunden_einmal_1215":true,"hotfix:tank_ma_premium_1214":true,"hotfix:telefon_premium_1215":true,"hotfix:uhrzeit_lesen_1215":true,"hotfix:wahre_worte_1216":true,"hotfix:wirkung_datum_1215":true,"hotfix:wochenplan_karten_1215":true,"hotfix:zahlen_1215":true,"ics:alt_uid_bereinigung_1122":true,"index.ts":true,"ist_zeiten.mitarbeiter_id":true,"it.fails":false,"josan.antrag_arten":true,"josan.arbzg_tor":false,"josan.deutsch_zuerst":true,"josan.dimensionen":true,"josan.gedaechtnis":true,"josan.handeln":true,"josan.lernen":false,"josan.ma_heute":true,"josan.vorwarnen":true,"josan.woher":false,"josan.zustaendig":true,"josan:antwort_breit_1213":true,"josan:antwort_premium_1213":true,"josan:assistent_premium_1213":true,"josan:buero_auftraege_1121":true,"josan:eine_skala_1213":false,"josan:frage_lesbar_1121":true,"josan:katalog_ziel_1214":true,"josan:nachricht_vorab_1121":true,"josan:ort_teilname_1121":true,"josan:plan_bestaetigt_1122":true,"josan:plan_updater_warten_1122":true,"josan:plan_vorab_1121":true,"josan:sitzung-tot":true,"josan:wissen_kette_1213":true,"josan:wissen_voll_1213":true,"josan:wochentag_frage_1121":true,"josan:zeit_wort_1121":true,"josan:ziel_antrag_1121":true,"kasten.title":true,"kasten:sonstiges_auch_mit_typ":true,"ketten.ja_an_ersatz":true,"ketten.vorbereitet_nicht_laeuft":true,"ketten:bestaetigung_nach_senden_1130":true,"ketten:ersatz_abgelehnt_1130":true,"ketten:spaete_lesung_verworfen_1121":true,"komm:abwesenheit_maske":true,"komm:alle_sehen":true,"komm:anfragen_nur_mit_recht":true,"komm:antraege_ansicht":true,"komm:konto_inaktiv_zu":true,"komm:nur_eigene_nachrichten":true,"komm:quittung_einmal_1130":true,"komm:tl_ohne_dispo_faden":false,"komm:zuruecknehmen":true,"komponenten.css":true,"kontext.baustelle":false,"konto.eine_fiche_ein_konto":true,"konto:name_leer_hinweis":true,"koordination:anhang_glocke_wie_bericht":true,"koordination:befund_wiederkehr":true,"koordination:bericht_kennzahlen":true,"koordination:eskalation_ab_uebergabe_1130":true,"koordination:eskalation_episode_1130":true,"koordination:eskalation_server_1130":true,"koordination:frist_pflicht_auftrag":true,"koordination:loeschen_nur_poseur":false,"koordination:uebergabe_am_garde_1130":true,"kraftstoff.beleg_geldfelder_fest":true,"kraftstoff.daten_lesen":true,"kraftstoff.ma_doppel_lesen":true,"kraftstoff:alarm_server":true,"kraftstoff:anforderung_schliessen":true,"kraftstoff:anfrage_glocke_weg_1121":true,"kraftstoff:anfrage_korrektur":true,"kraftstoff:beleg_ablehnen":true,"kraftstoff:beleg_stellvertretend":true,"kraftstoff:beleg_verlust_warnung_1121":true,"kraftstoff:beleg_zuschneiden_1208":true,"kraftstoff:chat_zuruecknehmen":true,"kraftstoff:chat_zuruecknehmen_knopf_1121":true,"kraftstoff:chronologisch_heute_zuerst":true,"kraftstoff:design_1211":true,"kraftstoff:geld_einsatzleitung_maske":true,"kraftstoff:konto_verwaist_1119":true,"kraftstoff:lexoffice_1201":true,"kraftstoff:lexoffice_ersetzt_pruefen_1206":true,"kraftstoff:lexoffice_schon_da_1208":true,"kraftstoff:lexoffice_status_1201":true,"kraftstoff:lexoffice_status_frisch_1206":true,"kraftstoff:lexoffice_status_frisch_1208":true,"kraftstoff:lexoffice_streng_1208":true,"kraftstoff:lexoffice_testlauf_rueckzug_1206":true,"kraftstoff:lexoffice_tick_trocken_1206":true,"kraftstoff:lohnabzug_recht_streng":false,"kraftstoff:ma_nachtraeglich":true,"kraftstoff:mehrere_belege_1201":true,"kraftstoff:motiv_pflicht":true,"kraftstoff:notfall_beleg_uebernehmen":true,"kraftstoff:offline_vorbehalt_1121":true,"kraftstoff:offline_wartet_netz":false,"kraftstoff:pruefung_glocke_immer":false,"kraftstoff:rueckzahlung_ausnahme":true,"kraftstoff:rueckzahlung_nur_genehmigt":true,"kraftstoff:server_eingang":true,"kraftstoff:tag_absage_grund_1119":true,"kraftstoff:tage_vor_annehmen":true,"kraftstoff:wochen_archiv":false,"kv.antwort":true,"kv.still_ergaenzt_sagen":true,"kv_spiegel.azkeinstellungen":true,"kvs:dispomsgs":true,"kvs:dokumente":true,"leerstand:eine_regel":true,"lesen.verbandbuch":false,"lesen:fehler_gnade":true,"lesen:frische_15s":true,"lesen:spiegel_konto_marke":true,"lesen:team_buendel":true,"lexoffice:schluessel_app_1202":true,"lies_zeile:zeile_fehlt_1122":false,"ln.als_erhalten_p062":true,"ln.box_manuell_nur_ln":true,"ln.sakra_aendern":true,"ln:abgelehnt_schliesst_1121":true,"ln:abrechenbar_glocke_1130":false,"ln:anforderung_schliessen":true,"ln:anfrage_ma_erfuellt_1121":true,"ln:anmahnen_bestaetigen_1122":true,"ln:annehmen_nach_zuordnung":true,"ln:anschreiben_sperre":true,"ln:audit_fix_1208":true,"ln:auf_kommando":true,"ln:bestellung_gebiert":true,"ln:buero_kopf_1212":true,"ln:design_1211":true,"ln:digital_hinweis":true,"ln:digital_ohne_dokument_zaehlt_nicht_1208":true,"ln:dossier_monatssperre":true,"ln:drehen":true,"ln:entfernen_reihenfolge_1121":true,"ln:erinnern_nur_offen_1121":true,"ln:folge_ln":true,"ln:foto_pdf":true,"ln:freigabe_buero_lnprojekt_1204":true,"ln:gesten_ehrlich_1121":true,"ln:glocken_nach_entscheidung_1121":true,"ln:in_korrektur_glocke_1130":true,"ln:klaerung_frist_1130":true,"ln:kompass_nur_gelesen":true,"ln:ma_eingang_glocke_1128":true,"ln:mail_baustelle_1204":true,"ln:mail_ms_1203":true,"ln:mail_nummer_pflicht_1204":true,"ln:mail_regeln_1204":true,"ln:mail_signatur_pflicht_1204":true,"ln:mail_verlauf_1204":true,"ln:menage":true,"ln:menage_panel":true,"ln:nummer_geburt_rolle_1204":true,"ln:nummer_kopf_1204":true,"ln:offenbach_signal_1208":true,"ln:ordre_css":true,"ln:ordre_entscheid_ln":true,"ln:ordre_kopf":true,"ln:ordre_profil":true,"ln:ordre_reiter":true,"ln:ordre_unterschrift":true,"ln:ordre_zutun":true,"ln:papier_haken_ln_1128":true,"ln:papier_pruefen":true,"ln:pflicht_liste":true,"ln:pflicht_liste_typ":true,"ln:planx_zu_pruefen_1130":false,"ln:postfach_tafel":true,"ln:projekt_buero_1203":true,"ln:rechnung_aufheben_nr_1206":true,"ln:rechnung_rueckweg":true,"ln:sakra_aendern":true,"ln:signatur_konto":true,"ln:struktur_1203":true,"ln:versand_spur_1204":true,"ln:versand_text_1204":true,"ln:versand_vorschau_voll_1212":true,"ln:vorbereitet_nur_auf_wunsch":true,"ln:zeitraum_baustelle":true,"logic.js:696":true,"lohn.abschluss_journal_nur_anfuegen":true,"lohn.abzug_folgemonat":false,"lohn.abzug_vorschuss_monat":true,"lohn.aussendienst_monatssperre":false,"lohn.betraege_lesen":true,"lohn.ma_uuid_eindeutig":true,"lohn.monat-zeile":true,"lohn.monat_geschlossen_serveur":true,"lohn.monat_schluessel_zuerst":true,"lohn.monatsabschluss_garde":true,"lohn.saetze_lesen":true,"lohn.urlaubkuerzung_entscheiden":false,"lohn:abrechnung_fenster_nur_ok_1117":true,"lohn:abrechnung_gilt_bestaetigt_1117":true,"lohn:abrechnung_loeschen_glocke_1121":false,"lohn:abrechnung_nur_lohn":true,"lohn:abrechnungen_gruppen":true,"lohn:abzug_verfuegbar_alles_1117":true,"lohn:abzug_verfuegbar_altformat":false,"lohn:algo_okt_1114":true,"lohn:audit_fix_1208":true,"lohn:austritt_urlaubsabgeltung_1130":false,"lohn:azk_journal_berlintag_1117":true,"lohn:azk_kette_befund_1117":true,"lohn:bestaetigt_ein_richter":true,"lohn:brutto_hinweis":true,"lohn:buero_arbeit_vor_urlaub_1117":true,"lohn:buero_einsatz_rueckfrage_1114":false,"lohn:buero_fixgehalt_unbezahlt":true,"lohn:buero_kondition_datiert":false,"lohn:buero_satz_ein_ort":true,"lohn:buero_ueberlappung_server":true,"lohn:bulletin_bis_heute":false,"lohn:doppelzeile_einmal_1117":true,"lohn:einstellungen":true,"lohn:export_gesamt_csv":true,"lohn:feiertag_alteditor_kalender_1117":true,"lohn:feiertag_arbeitsort":true,"lohn:feiertag_im_urlaub_1117":true,"lohn:feiertag_stundengenau":true,"lohn:feiertag_zusatz_behaelt_kalender_1117":true,"lohn:freigabe_monat_garde":true,"lohn:freigabe_sperre_401_1122":true,"lohn:freigabe_sperre_lesefehler":true,"lohn:fuhrpark_abzug_glocke_1121":true,"lohn:fz_beginn_plantag_1117":true,"lohn:fz_ganze_schicht_okt_1117":true,"lohn:gilt_case_nach_plan_1119":true,"lohn:glocken_nur_lohn":true,"lohn:grundlohn_je_satz":true,"lohn:gruppe_maid_1122":true,"lohn:gutschrift_personentage":false,"lohn:ist_durchfuehrung_schreiben_1118":true,"lohn:ist_gilt_bestaetigt_1117":true,"lohn:ist_schritte_schreiben_1117":true,"lohn:klaerung_monat_real":false,"lohn:krank_kette_feiertag_1117":true,"lohn:ln_versionen_marke_1117":true,"lohn:ln_versionen_uez_schutz_1117":true,"lohn:lnw_bis_2400":false,"lohn:lnw_zuschlaege_wie_paie":false,"lohn:minijob_baustelle_mindest":true,"lohn:minuten_seit_basis_berlin":false,"lohn:monat_export_geldspalten_1117":true,"lohn:monat_geteilt":true,"lohn:monat_liste_lueckenlos_1118":true,"lohn:monat_zu_antraege_1118":true,"lohn:monat_zu_conf2_durchfuehrung_1118":true,"lohn:nachtschicht_gestern_1117":true,"lohn:nachweis_eigene_zeilen_1114":true,"lohn:nachweis_pause_abrechnung_1117":true,"lohn:netminutes_24h_null":false,"lohn:nz_ohne_pause_1117":true,"lohn:ohne_pause_schicht":true,"lohn:pruef_vorschuss_faellig":false,"lohn:pruefassistent_mineurs":true,"lohn:rentabilitaet_wie_paie":false,"lohn:sakra_abrechnung_knapp_1118":true,"lohn:sakra_zeitbefunde_server_1118":true,"lohn:segment_merken":true,"lohn:sperre_failclosed":true,"lohn:teamleiter_lesen":false,"lohn:toggleab_garde_1119":false,"lohn:uez_editor_sperre_1118":true,"lohn:uez_je_tag":true,"lohn:uez_wochentag_sperre_1118":true,"lohn:urlaub_arbeit_mit_ist_1117":true,"lohn:urlaub_feiertage_einstellungen_1128":true,"lohn:urlaub_kuerzung_ausblenden":true,"lohn:urlaub_kuerzung_entscheidung":false,"lohn:urlaub_mois_clos_fige_1128":true,"lohn:urlaub_ohne_vertrag_unbezahlt":true,"lohn:urlaub_regel":true,"lohn:urlaub_regel_tage":true,"lohn:urlaubsentgelt_nur_bezahlt":false,"lohn:verlauf_jahr_monatssumme_1117":true,"lohn:vertrag_verlauf_nachtrag":true,"lohn:vertragwechsel_rueckwirkend":false,"lohn:vws_zeile_eingabe_1121":true,"lohn:wartezeit_krank_baustelle":true,"lohn:zb_fremd_schreiben_1118":true,"lohn:zb_ma_id_1118":true,"lohn:zb_team_nur_sakra_1119":true,"los.abrufe":true,"ma.psa_unterschrift_streng":true,"ma:anforderung_karte_bis_dokument_1121":true,"ma:antraege_per_id":true,"ma:arbeitsunfall":true,"ma:audit_fix_1208":true,"ma:buerotage_anzeige":true,"ma:heute_karte":false,"ma:homonym_kein_namensrueckfall":true,"ma:homonym_rest_maid_1121":true,"ma:lohn_neu_marke_1121":false,"ma:mein_zwilling_sichtbar_1214":false,"ma:meine_dokumente":true,"ma:meine_meldungen":true,"ma:nachreichen_unklar_1130":true,"ma:nav_grossziel":false,"ma:nur_ansicht_ohne_tuer":true,"ma:plan_nur_echter_storno":false,"ma:plan_pastille_n1_1121":true,"ma:profil_p57a":true,"ma:profil_pw_hinweis_1119":false,"ma:refus_glocke_msgs_1121":true,"ma:sakra_aushang_maid_1122":true,"ma:sakra_maid_1121":true,"ma:schutz_kontoart":true,"ma:startpunkt_meldung":true,"ma:status_ehrlich":true,"ma:stunden_nach_fiche_1121":true,"ma:wochenplan_knopf_ehrlich_1121":true,"ma:zwilling_einfach_1213":true,"mae:fiche_mehrdeutig_streng":true,"maheute:homonym_maid_1121":true,"master:konto_akte":true,"mat.verbrauch":true,"material.ausgabe_lot":true,"material.fiche_fassung":true,"material.ma_bewegungen_eng":true,"material.ma_nicht_erhalten":true,"material.ma_verlust_melden":true,"material.rueckgabe_ganze_stueck":true,"material:ausgabe_ablage_foto":true,"material:bestand_niedrig_server_1204":true,"material:bestand_streng":true,"material:charge_glocke_1121":true,"material:entwurf_veraltet_pruefen":true,"material:fehlschlag_wache_nur_schreiber":true,"material:miete_ende_projekt_abschluss":false,"material:miete_ende_server_1204":true,"material:miete_formular_zeigen":true,"material:miete_glocke_server_1130":true,"material:miete_menge_spalte":true,"material:miete_zeilen":true,"material:rueckgabe_nachholen":true,"material:rueckgabe_pruefung_glocke_1121":true,"material:rueckgabe_server_1130":true,"material:stueck_familien":true,"material:transfer_grau_mit_grund":true,"material:uebergabe_nur_empfaenger":true,"material:uebergabe_tuer":true,"material:verlust_entscheid_glocke_1121":true,"material:verlust_nachtraeglich":true,"material:verlust_verschuldet_1130":true,"me.start":true,"mitarbeiter.delete_zu":true,"mitteilungen.write":true,"mitteilungen:ma_schutz":true,"netz:antrag_art_1204":true,"netz:app_config_wache":true,"netz:audit_bild_1205":true,"netz:audit_fix_1208":false,"netz:cockpit_1202":true,"netz:cockpit_alle_1204":true,"netz:dossier_profil_aktuell_1208":true,"netz:draht_qe_1202":true,"netz:echt_alles_1202":true,"netz:echt_anwenden_1202":true,"netz:echt_fortsetzen_1202":true,"netz:echtbetrieb_freigabe":true,"netz:ende_fakten_1208":true,"netz:frist_mindest_1208":true,"netz:geld_stufe1_1204":true,"netz:kette_start_d2_1204":true,"netz:kunde_stufe3_1204":true,"netz:leitstand_1201":true,"netz:leitung_bildschirm_1201":true,"netz:leitung_entscheid_1201":true,"netz:lese_reprise_einmal_1123":true,"netz:material_lage_1204":true,"netz:motor_1201":true,"netz:paie_schritt_1204":true,"netz:pause_fragt_1204":true,"netz:perf_1202":false,"netz:profil_empfang_1206":true,"netz:profil_teile_1206":true,"netz:profil_verteilung_1207":true,"netz:qe_saisie_1202":true,"netz:qv_vorschlaege_1203":true,"netz:regel_server_1204":true,"netz:schritt_ende_1204":true,"netz:schritt_profil_1207":true,"netz:schutz_erweitert_1202":true,"netz:schutz_liste_1202":true,"netz:signal_einmal_1204":true,"netz:signal_einmal_kanaele_1204":true,"netz:signal_kanal_1204":true,"netz:signale_server_plan_1204":true,"netz:steuerung_1201":true,"netz:stufe3_vorschlag_1204":true,"netz:stufen_1201":true,"netz:testmodus_1201":true,"netz:urlaub_storno_ende_1204":true,"netz:verteilung_1204":true,"netz:vorgang_eindeutig_1208":true,"netz:vorschlaege_folgen_1202":true,"netz:vorschlag_eindeutig_1208":true,"netz:zurueck_garde_1205":true,"netz:zwilling_verlauf_1201":true,"nk:keine_doppel_massnahme":true,"nk:zweite_meldung":true,"notation:abzug_nach_grund":true,"notation:bewertet_schliesst":true,"notation:bitte_zur_karte":true,"notation:dispo_zusammenfassung":true,"notation:hilfe_objektiv":true,"notation:note_korrigieren_server":true,"notation:objektiv_mit_punkten":true,"notation:relecture_attendue":true,"notation:stellungnahme_erinnerung_1130":true,"notifications:kv":true,"notifications:ma_ziel_unterkunft_1121":false,"notifications:ma_ziel_unterkunft_anker_1121":false,"notifications:postfach_ohne_ziel_kein_plan":true,"notifications:purge_gelesen_1216":true,"notifications:rueckzug_warteschlange_1121":true,"notifications:schicht_ziel_teil_1122":true,"notify:auto_taeglich":true,"notify:auto_taeglich_aushang_1130":true,"notify:auto_taeglich_vertagung_1130":true,"notify:id_stabil":true,"offline:ausstand_verfall":true,"offline_leiste:halt_online":true,"papierkorb:zeitbefund_monat_zu_1130":true,"perf:akte_nur_mit_recht":true,"perf:datei_ansicht_merken":true,"perf:dokumente_archiv_hinten_1216":true,"perf:huelle_leitstand_1123":true,"perf:koepfe_ganz_geraet":true,"perf:ma_heute_wartet":true,"perf:ma_katalog_marke_sofort":true,"perf:profil_merken_5min":true,"perf:sicherung_nur_kopf_1119":true,"perf:sichtbar_ruhe":true,"perf:smart_ruhe_lesen_1119":true,"perf:stamm_ma_zeilen":true,"perf:start_nach_laden":true,"perf:vendor_export_1216":true,"perf:wochenplan_impakt_1216":true,"perf:zwilling_schnell_1216":true,"personal.gesundheit_lesen":true,"personal:lese_reprise_1122":true,"personal:medizin_dokument_maske":true,"personalkosten.select":true,"pflichten:medizin_unbewertet":true,"pflichten:umfang0_ohne_plakette":true,"plan.nachweis_abgelaufen_freigegeben":true,"plan.senden-zeile":true,"plan.sperre_serveur":true,"plan.woche_archivieren":true,"plan:index":true,"plan:kandidat_lohn_nur_recht":true,"plan:kopie_nur_eigene":true,"plan:krank_offen_hinweis_1130":true,"plan:material_veraltet":true,"plan:nicht_gesendet_hinweis":true,"plan:sakra_gsmr_auto_1203":true,"plan:schicht_entfernt_maid_1122":true,"plan:schreiben_eine_lesung":true,"plan:senden_hinweis":true,"plan:sicht_pro_zelle":false,"plan:storno_grund_pflicht":true,"plan:treffpunkt_nur_uk_kraft":true,"plan:woche_jahr_garde":true,"plan:wochenplan_ohne_griff":true,"plan_wochen.deleted_at":true,"plansperre.je_funktion":true,"planspiel:ablauf_innen_1218":true,"planspiel:autopilot_netz_1217":true,"planspiel:baustellen_1218":true,"planspiel:design_premium_1218":true,"planspiel:innen_ansicht_1218":true,"planspiel:jumeau_live_1218":true,"planspiel:liste_1218":true,"planspiel:pupitre_1217":true,"planspiel:pupitre_motor_1217":true,"planspiel:pupitre_regeln_1217":true,"planspiel:pupitre_stopp_1217":true,"planspiel:seit_blick_1218":true,"planspiel:soll_gesten_1217":true,"planung:arbzg_ausnahme_gf":true,"planung:arbzg_nacht":true,"planung:arbzg_streng":true,"planung:audit_fix_1208":true,"planung:bestaetigte_schicht_schutz_1119":true,"planung:duplikat_neu_zuordnen":true,"planung:edit_monat_zu":true,"planung:ersetzt_hinweis_1121":true,"planung:fahrer_fuehrerschein_warnung_1130":false,"planung:fahrer_kandidaten":true,"planung:fahrzeug_tuev_warnung_1130":false,"planung:fond_lesen_ohne_cas_1204":true,"planung:globale_demo_kv":true,"planung:index_vereinigen_1206":true,"planung:kaskade_foto_h3":false,"planung:kasten_fluss_1121":true,"planung:lokaler_flag_nur_ohne_team":true,"planung:monat_zu_server":true,"planung:rt_lesefehler_behalten_1206":true,"planung:schreiben_eine_in_flug_1122":true,"planung:senden_nur_gespeichert_1122":false,"planung:tag_mit_personen_sichtbar_1119":true,"planung:uebertragen_ersetzt_melden_1122":false,"planung:uebertragen_material_index_1206":true,"planung:vertrag_kontingent_1119":false,"planung:vertrag_kontingent_durchgehend_1120":false,"planung:vertrag_kontingent_monat_1122":false,"planung:vertrag_kontingent_sperre_1119":false,"planung:zutun_abgelehnt":true,"postfach:domaenen":true,"postfach:lohn":false,"postfach:unterkunft":false,"praesenz:checkin_abgleich_1130":true,"profiles.mitarbeiter_id":false,"projekt.vertrag":false,"projekte:budget_bestellt_referenz_1204":true,"projekte:dokumentation_1214":true,"projekte:fix_gros3_1208":true,"projekte:ln_abruf_vorschlag_1204":true,"projekte:ln_menge_ab_null_1204":true,"projekte:ln_zeile_korrigieren_1204":true,"projekte:loeschen-nur-mit-nachtrag":true,"projekte:lv_db_1208":false,"projekte:lv_summe_tracker_1204":true,"projekte:marge-ohne-erloes":true,"projekte:nachtrag_autor_glocke_1130":true,"projekte:nachtrag_g24_1122":false,"projekte:nachtrag_glocken_1121":false,"projekte:nachtrag_modell_1203":true,"projekte:nachtrag_motiv_server_1203":true,"projekte:nachtrag_premium_1213":true,"projekte:nachtrag_teilbetrag_1204":true,"projekte:nachtrag_terrain_1208":true,"projekte:nachtrag_tracker":true,"projekte:premium_1208":false,"projekte:rechnung_mehrere_ln_1204":true,"projekte:soll_lv_gruppen_1212":true,"projektierung:abschnitt1_unterschrift":true,"projektierung:fa_nur_abschnitt1":true,"projektierung:fa_telefon_merken":true,"projektierung:modul":true,"projektierung:pruefer_person_glocke_1130":false,"projektierung:vier_augen_server_1130":true,"psa:ausgabe_signatur_1130":true,"psa:ausgabe_storno_bestand_1201":true,"public.app_config":true,"public.app_state":true,"public.app_state_ma_dokumente":true,"public.dispo_chat_termin_anlegen":true,"public.monatsabschluesse":true,"public.n3_lv_verbrauch_ticken":true,"public.role_permissions":true,"public.schicht_sicht_fuer_ma":false,"public.sonstige_antraege":true,"public.tagesbericht_aufbewahrung_purgen":true,"public.team_gruppen_nachrichten":true,"public.v2_dossier_verbotene_schluessel":true,"public.v2_signal_marken":true,"pwa:update_pruefung_bfcache_1206":true,"qm:erklaerung_glocke_faellt_1121":true,"qm:kontrolle_je_besuch":true,"qm:massnahme_ma_glocke_1130":true,"qm:nk_bewertung_offen":true,"qm:nk_eigene_glocke":true,"r.ok":true,"rd:false":true,"read_from.paie_spiegel_nur_server":false,"rechnung.register_v5":true,"rechnung:ausgang_ueberfaellig":true,"rechnung:bezahlt_1130":true,"rechte.je_konto":true,"rechte.write":true,"rechte:gesundheit_lesen_katalog_1122":true,"rechte:matrix_sicher_1122":true,"rechte:menue_erst_nach_tabelle":true,"rechte:modul_kein_gemeinsam":true,"rechte:rt_wieder_lesen_1204":true,"rechte:verdienst_eigen_leer":true,"regel:tausch_offen":false,"regeln.js:32":true,"repository.js:1437":true,"repository.js:629":false,"repository.js:783":false,"rm:true":true,"rollen:loehne_nur_saetze_lesen":true,"rpc:tagesbericht_stamm_lesen":true,"rueck:sperre_alle_schichten":true,"sakra:conf2_team_projektion_1122":true,"sakra:empfaenger_nur":true,"sakra:grund_neutral_1122":true,"sakra:ist_projektion_1122":true,"sakra:schreiben_fest":true,"schale:qcm_p1_schirm":false,"schicht_zeilen.gemeldet_mitarbeiter_id":false,"schreib_zeile.fuhrpark":true,"schreib_zeile.plan_index":true,"schreib_zeile.plan_week":true,"schreiben.chat_gruppen":true,"schreiben.ln":true,"schreiben.plan":true,"schulung:zuweisung_glocke_1121":true,"sicherheit:eine_hand_beweis_1217":true,"sicherheit:f2b_nur_service_1217":true,"sicherheit:krank_datum_1217":true,"sicherheit:sperre_folgt_1217":true,"smart.auftragsbuch_server":false,"smart.band_sieben":true,"smart.bilanz_lesen_recht":true,"smart.dauerauftrag_server":true,"smart.erfahrung_verbunden":true,"smart.kein_modell":true,"smart.kette_kompass":true,"smart.ki_knopf":true,"smart.ma_pastille":true,"smart.morgen_abend":true,"smart.radar_lage":true,"smart.staffelstab_lage":true,"smart.verbunden_alle":true,"smart.vorschau_kette":true,"smart.ziele_44":true,"smart.zwilling_woche":true,"smart:bilanz_luecke":true,"smart:dossier_link_sicht":true,"smart:radar_oeffnen_recht":true,"sonder.alle_postfaecher":true,"sonder.antraege_alle_sehen":true,"sonder.antrag_krank":true,"sonder.antrag_sonstige":true,"sonder.antrag_tausch":true,"sonder.antrag_urlaub":true,"sonder.arbzg_ausnahme":true,"sonder.fuehrerschein_pflegen":true,"sonder.gf_abteilung_steuerung":true,"sonder.josan_bilanz":true,"sonder.josan_ki":true,"sonder.note_korrigieren":true,"sonder.reparatur_freigeben":true,"sonder.smart_radar":true,"sonder.verdienst_eigen":true,"sonder.verdienst_je_person":true,"sonder.vollzugriff":true,"sonder.woche_abrechnen":true,"stamm:faul":true,"stamm:fix_gros1_1208":true,"stamm:rechte_zu":true,"stammdaten.adresse_nur_recht":true,"stammdaten.loehne_entfernen_lohn":false,"stammdaten.schreiben_ohne_plan":true,"stammdaten:start_suche":true,"stammdaten:umbenennen_plan_melden_1123":true,"stammdaten:umbenennen_plan_nachziehen":true,"state:abschluss":true,"state:antraege":true,"state:anwesen":true,"state:azkeinstellungen":true,"state:azkkorrektur":true,"state:buero":true,"state:conf":true,"state:conf2":true,"state:dokumente":true,"state:durchfuehrung":true,"state:elkontrolle":true,"state:eventlog":true,"state:fahrgemeinschaft_probleme":true,"state:fileindex":true,"state:fuelreq":true,"state:fuelreq.belege":true,"state:fuelreq.chats":true,"state:fuelreq.lohnabzuege":false,"state:fuhrpark":true,"state:fuhrpark.fuehrerscheine":true,"state:ist":true,"state:ketten":true,"state:koordination":true,"state:ln":true,"state:lohnklaerung":false,"state:lohnsaetze":false,"state:lohnsaetze.zuschlaege.feiertage":true,"state:material":true,"state:monatsabschluss":true,"state:msgs":true,"state:nachtraege":true,"state:notation":true,"state:notifstatus":true,"state:notifv2":true,"state:personalakte":true,"state:planungsfaelle":true,"state:projekte":true,"state:psaq":true,"state:qualis":true,"state:rechnungzuordnung":true,"state:sakrakanal":true,"state:smart-bilanz":true,"state:sonstige_antraege.antraege":false,"state:unterkunft_probleme":true,"state:verwaltung":true,"state:wa":false,"state:warueck":true,"state:zeitbefunde":true,"statistik.aktion_wartet_relesen":true,"statistik.befund_nach_abschluss":true,"statistik.entscheidung_frist_pflicht":true,"statistik.ergebnis_gemerkt":true,"statistik.korrektur_nur_geaendert":true,"statistik.lohn_unbekannt_export":true,"statistik.lohnkosten_server":true,"statistik.perioden_berlin_tag":true,"statistik.quartal_sprung":true,"statistik:befund_abschluss_besitzer_1130":true,"statistik:datum_klartext":false,"statistik:eingang_gedeckelt":true,"statistik:fix_nur_bezahlte_monate":true,"statistik:lohnkosten_server":true,"statistik:monat_ist_1121":true,"statistik:nachtrag_periode":true,"statistik:perioden_berlin_1122":true,"statistik:regeln_lesen":true,"statistik:teil_ablage_ehrlich_1122":true,"storage:mem_version_geparkt_1121":true,"stunden:konto_erklaerung_1202":false,"suche:antraege_nur_antr":true,"suche:antraege_recht":true,"suche:ma_privat_nur_stamm":true,"suche:rechnungen_nur_recht":true,"supabase.functions.invoke":true,"supabase.rest.fetch":true,"t24:rejeu":true,"tagesbericht:ablauf":true,"tagesbericht:anhang":true,"tagesbericht:aufbewahrung_loeschen":true,"tagesbericht:auftrag":true,"tagesbericht:datenschutz":true,"tagesbericht:datenschutz_angaben":false,"tagesbericht:design":true,"tagesbericht:dialog":true,"tagesbericht:diktat":true,"tagesbericht:diktat_online":true,"tagesbericht:erinnerung":true,"tagesbericht:fristen":true,"tagesbericht:josan":true,"tagesbericht:kompakt":true,"tagesbericht:lernen":true,"tagesbericht:modul":true,"tagesbericht:netz":true,"tagesbericht:rueckgabe":true,"tagesbericht:schnell":true,"tagesbericht:signale":true,"tagesbericht:stand_letzte_7_tage_1201":true,"tagesbericht:uebergabe":true,"tagesbericht:uebergabe_quittung":true,"tagesbericht:ungedeckt":true,"tagesbericht:vertretung":true,"tagesbericht:vorrat":true,"tagesbericht:vorrat_ruhe":true,"tagesbericht:vorschlag":true,"tagesbericht:ziele":true,"tagesbericht:zielgespraech":true,"tagesbericht:zielgespraech_termin":true,"team:alle_testkonto_hinweis":true,"team:antwort_im_thema_1130":false,"team:dispofaden_glocke_gelesen_1121":true,"team:entwurf_je_person":true,"team:gesendet_zurueckziehen_1121":true,"team:machat_glocke_gelesen_1121":true,"team:pastille_vollstaendig_1121":true,"team:tausch_403_text_1121":true,"team:verwalter_wirksam":true,"todo:fremde_abteilung_sperre":true,"todo:frist_erinnerung":false,"todo:team_person_allein":true,"tracker.alarm":true,"uebernahme:rueckgabe_gesperrt":true,"ueberwachung:kosten_abteilung_1122":true,"ueberwachung:kosten_material_1123":true,"ui:abgelehnt_grund_server_1119":true,"ui:barrierefrei":true,"ui:bereich_pastille_ziel":true,"ui:chat_avatar_proportion_1119":true,"ui:emoji_gemeinsam_1205":true,"ui:entete_alle_1123":true,"ui:entete_modell_1123":true,"ui:fzteam_leer_klartext_1119":true,"ui:geraet_rechte_raster_1123":true,"ui:kaskade_leiste_kompakt":true,"ui:ln_zentrale_premium":true,"ui:ma_ln_suivi_v2":true,"ui:material_woche_verbrauch_1119":true,"ui:monat_zu_klartext_1119":true,"ui:plan_leer_neu_laden":true,"ui:qm_freigabe_sperre":true,"ui:responsive_gesamt":true,"ui:responsive_gesamt_fein":false,"ui:toast_rueckgaengig":false,"ui:ze_team_desktop":true,"ui:zentrale_kopf":true,"ui:zentrale_kopf_kompakt":false,"unterkunft:bett_glocke_ein_traeger_1121":false,"unterkunft:kaution_lohn_entscheid_1130":false,"unterkunft:kaution_schluessel":true,"unterkunft:leere_eingabe_1123":false,"unterkunft:melden_nur_mit_haus_1122":false,"unterkunft:monat_garde":true,"unterkunft:plan_kreis_1208":true,"unterkunft:problem_fall":true,"unterkunft:problem_keine_dublette":true,"unterkunft:tag_haus_fehlt_1123":false,"unterkunft:zahlung_klaerung_1130":false,"unterkunft:zwei_klicks_ein_eintrag_1123":false,"unterweisung:nur_eigene":true,"urlaub:jahreswechsel_18h":true,"urlaub:kontojahr_anzeige":true,"urlaub:op_id_einmal":true,"urlaub:uebertrag_verfall_waechter":true,"v2.ergebnis":true,"v2:entlasten_1215:falten":true,"v2:lohn_seg":true,"v2audit:g3_messung_1218":true,"v2audit:g6_wohnort_1218":true,"v2audit:g7_vorpruefung_1218":true,"v2audit:k1_zweiter_1218":true,"verlauf.ein_lesen":true,"verlauf.eskalation":true,"verlauf:akteur_ma_id":true,"verlauf:antraege_wie_bildschirm":true,"verlauf:archiv_tabelle":true,"verlauf:austritt_satz_maske":false,"verlauf:kv":true,"verlauf:lohn_verdeckt":true,"verlauf:lohn_verdeckt_kv_1122":true,"verlauf:lohnsatz_maske":true,"vernetzung:admin_tuer_1217":true,"vernetzung:ausfuehrer_1217":true,"vernetzung:auto_max_1217":true,"vernetzung:entwurf_objekt_1217":true,"vernetzung:ereignis_1217":true,"vernetzung:ich_1217":true,"vernetzung:kette_1217":true,"vernetzung:leser_1217":true,"vernetzung:luecken_geld_1217":true,"vernetzung:luecken_komm_1217":true,"vernetzung:luecken_ln_1217":true,"vernetzung:luecken_netz_1217":true,"vernetzung:luecken_notation_1217":true,"vernetzung:luecken_plan_1217":true,"vernetzung:luecken_projekte_1217":true,"vernetzung:luecken_res_1217":true,"vernetzung:luecken_terrain_1217":true,"vernetzung:luecken_verw_1217":true,"vernetzung:pont_1218":true,"vernetzung:schutz_regler_1217":true,"vernetzung:wirkung_geld_1217":true,"vernetzung:wirkung_komm_1217":true,"vernetzung:wirkung_ln_1217":true,"vernetzung:wirkung_lohn_1217":true,"vernetzung:wirkung_netz_1217":true,"vernetzung:wirkung_notation_1217":true,"vernetzung:wirkung_plan_1217":true,"vernetzung:wirkung_projekte_1217":true,"vernetzung:wirkung_res_1217":true,"vernetzung:wirkung_terrain_1217":true,"vernetzung:wirkung_verw_1217":true,"verrou.gesten":true,"verwaltung:ablauf_j7_hoch":true,"verwaltung:anforderung_erledigt_1121":true,"verwaltung:av02_bestandsschutz_erneuerung":true,"verwaltung:av17_schulung_monat_zu":true,"verwaltung:einsatzfreigabe_glocke_1121":true,"verwaltung:konten_hotfix_1213":true,"verwaltung:konto_fix_1208":true,"verwaltung:kosten_archiviert":true,"verwaltung:lesefehler_nicht_planbar":true,"verwaltung:loehne_nicht_purgen":true,"verwaltung:medizin_name_bewahren":true,"verwaltung:nachweis_eingang_glocke_1130":true,"verwaltung:nicht_planbar_rueckzug_1204":true,"verwaltung:onboarding_checkliste_1130":false,"verwaltung:papierkorb_spur":true,"verwaltung:pflicht_freigabe_glocke":true,"verwaltung:plansperre_zelle_auf_stand_1119":true,"verwaltung:pruefung_glocke_erledigt_1121":true,"verwaltung:pruefung_nach_aenderung":true,"verwaltung:psa_zweite_lieferung":true,"verwaltung:schulung_datum_pflicht":true,"verwaltung:uk11_betten_gesperrt_1119":true,"verwaltung:urlaub_saisie_fest":true,"verwaltung:urlaub_unter_minimum":true,"verwaltung:wiederhergestellt_glocke_1121":true,"waechter:glocke_nur_mit_recht":true,"waechter_uhr.aktiv":true,"waechter_uhr.uebernommen":true,"welt.modell":true,"werksreset.nur_sonderrecht":false,"window.open":true,"wirk.pending":false,"wirk.zaehlt":false,"wirtschaft:marge_rechnung":true,"wrangler.jsonc":true,"wrangler.staging.jsonc":true,"zb.fahrt":false,"ze:sakra_rolle_knoepfe_aus":false,"zeit:checkin_korrektur_glocke_1121":true,"zeit:ist_bestreiten_1121":true,"zeit:ist_hinweis_strikt":false,"zeit:ist_person_zuordnen":true,"zeit:lnw_pause_deklariert_1122":false,"zeit:lohn_pause_deklariert_1122":false,"zeit:meldung_folge_1130":true,"zeit:nachmeldung_reklamation":true,"zeit:schicht_fahrt_nachtrag":false,"zeit:zf_mineurs":false,"zeitbefund:abrechnung_ohne_sid":false,"zeitbefund:anwesen_folgt_person_1121":true,"zeitbefund:durchfuehrung_erwartet_pflicht_1121":false,"zeitbefund:ist_abweichung_glocke_1121":true,"zeitbefund:ist_abweichung_ok_refus_1121":false,"zeitbefund:ist_folgt_person":true,"zeitbefund:ist_glocke_rueckwirkend_sammeln":true,"zeitbefund:qualifiziert_glocke_1121":true,"zeitbefund:zf06_restrisiken":true,"zeiten:ist_offen_bis_antwort":true,"ziel.title":true,"zwilling:ablauf_kontrolle_1213":true,"zwilling:admin_voll_1205":true,"zwilling:alle_sinne_1213":true,"zwilling:autopilot_1214":true,"zwilling:bilanz_gemessen_1213":false,"zwilling:chat_ereignis_1219":true,"zwilling:concept_reste_1213":true,"zwilling:digzw_premium_1213":true,"zwilling:echo_still_1216":true,"zwilling:ein_zustand_1213":true,"zwilling:eine_verteilung_1213":true,"zwilling:einheitlich_ensemble_1217":true,"zwilling:eskalation_1204":true,"zwilling:eskalation_verantwortung_1204":true,"zwilling:f2b_fristen_1213":true,"zwilling:fokus_premium_1213":true,"zwilling:freigabe_vorab_1216":true,"zwilling:fristen_portee_1213":false,"zwilling:fristen_wirken_1213":true,"zwilling:funktion_regler_1204":true,"zwilling:gleichlauf_signal_weg_1204":true,"zwilling:grenzen_l7_1213":true,"zwilling:impakt_mehr_1213":true,"zwilling:katalog_1204":true,"zwilling:katalog_ueberall_1213":true,"zwilling:katalog_verteilung_1213":true,"zwilling:kette_fusion_1204":true,"zwilling:kette_premium_1213":true,"zwilling:leitstand_1201":true,"zwilling:leitstand_premium_1213":true,"zwilling:leitstand_reste_1214":true,"zwilling:leitstand_voll_1213":true,"zwilling:lernen_1203":true,"zwilling:lernen_komplett_1204":true,"zwilling:material_klassement_1213":true,"zwilling:material_lehren_1213":true,"zwilling:material_objekt_1213":true,"zwilling:material_warum_1213":true,"zwilling:mein_fokus_1208":true,"zwilling:mein_profil_schritte_1208":true,"zwilling:mein_zwilling_1205":true,"zwilling:messung_1203":true,"zwilling:modul_band_1213":true,"zwilling:modul_verhalten_1213":true,"zwilling:notation_im_rang_1213":true,"zwilling:objekt_unterkunft_1213":false,"zwilling:ort_im_rang_1213":true,"zwilling:plan_wirkung_1213":false,"zwilling:premium_ueberall_1213":true,"zwilling:profil_regelkreis_1213":true,"zwilling:q1_konzept_1213":true,"zwilling:q2_konzept_1213":true,"zwilling:q3_konzept_1213":true,"zwilling:q5_t7_1213":true,"zwilling:q6_konzept_1213":true,"zwilling:qv2_entlastung_1203":true,"zwilling:raccord_36_1213":true,"zwilling:raccord_7_1213":true,"zwilling:regler_1213":true,"zwilling:regler_eine_seite_1213":true,"zwilling:regler_premium_1213":true,"zwilling:regler_schnell_1216":true,"zwilling:rejeu_global_1204":true,"zwilling:rejeu_reglage_1203":true,"zwilling:schliessen_katalog_1213":true,"zwilling:schritt_ende_1204":true,"zwilling:schritt_steuerung_1204":true,"zwilling:signal_regler_1204":true,"zwilling:signal_schwelle_1204":true,"zwilling:steuerung_1201":true,"zwilling:steuerung_tempo_1204":true,"zwilling:stufe5_1213":true,"zwilling:stundenkette_1213":true,"zwilling:uploads_verbunden_1214":true,"zwilling:verlauf_ehrlich_1213":true,"zwilling:verteilung_1204":true,"zwilling:verteilung_sofort_1213":true,"zwilling:vorwoche_uebung_1213":false,"zwilling:warum_erstes_1213":true,"zwilling:was_waere_1203":false,"zwilling:was_waere_komplett_1204":false,"zwilling:zustand_1213":false,"zwilling_fakten.objekt_art":true}}
 diff --git a/src/modules/zwillingRegler/messung/schalterManifest.json b/src/modules/zwillingRegler/messung/schalterManifest.json
 index e4888b5652..6b0cf25837 100644
 --- a/src/modules/zwillingRegler/messung/schalterManifest.json

@@ -128,16 +128,6 @@ index 63044f23a0..87e6bc3bdc 100644
  Aucun envoi, aucune écriture, aucune migration. Paie : rien lu.
 +
 +**Empfehlung: an** — aucun prérequis. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 14.
-diff --git a/docs/schalter/concept-v2-modell-1218.md b/docs/schalter/concept-v2-modell-1218.md
-index 71cecbd5df..7b6d6dafd7 100644
---- a/docs/schalter/concept-v2-modell-1218.md
-+++ b/docs/schalter/concept-v2-modell-1218.md
-@@ -83,3 +83,5 @@ Non repris de §3.F : « résultat attendu » et « conditions » de l'unité de
- maillon 5 (E1-203/204, lecteurs), le choix « économie ou réserve » du décideur (E1-305, écran).
- 
- Rien n'est écrit, envoyé ni affecté. Aucune migration. Paie : rien lu.
-+
-+**Empfehlung: aus** — ⚠ Ne PAS allumer tant que les lecteurs réels du projet et des LV n'existent pas : clé AN sans eux → domaine `projekt` « zu bestätigen » partout → plus aucune Schicht « bereit » (ordre COORD 18:36 ; ALLUMAGE-ORDRE E4). Lohn/Projekte : manuell, auf Wunsch des Chefs.
 diff --git a/docs/schalter/concept-v2-quellen-zeit-1218.md b/docs/schalter/concept-v2-quellen-zeit-1218.md
 index 0bf54fe1be..9991f8af25 100644
 --- a/docs/schalter/concept-v2-quellen-zeit-1218.md
@@ -223,46 +213,6 @@ index bc48e7771d..e3d3971281 100644
  **Bancs** : `src/modules/planspiel1215/lesen/__tests__/pupitre.test.js`, `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*` et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`. Relevé : `node scripts/pupitre-1217/bauen.mjs --check`.
 +
 +**Empfehlung: an** — avec `concept:planspiel_1215` (déjà « an » en prod) ; le Steuerpult n'écrit rien par cette clé. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 28.
-diff --git a/docs/schalter/planspiel-pupitre-motor-1217.md b/docs/schalter/planspiel-pupitre-motor-1217.md
-index 059ad4f017..83512fad91 100644
---- a/docs/schalter/planspiel-pupitre-motor-1217.md
-+++ b/docs/schalter/planspiel-pupitre-motor-1217.md
-@@ -2,6 +2,9 @@
- 
- **Clé** : `read_from["planspiel:pupitre_motor_1217"]` = "an". AUS par défaut, côté client seulement (aucune fonction serveur neuve, aucune migration).
- Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu), aucune écriture.
-+
-+**Rückweg** : clé absente ou différente de "an" → le Steuerpult tel quel, identique à l'octet, aucune écriture. Aucune migration ; un réglage déjà fait se remet par « Rückgängig » (Netz : `netz_steuerung_zurueck`, version d'avant ; Ketten : valeur commune d'avant).
-+
- N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
- 
- **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P3) — « Sur le Planspiel, on doit pouvoir régler tout le système, tout le moteur également. C'est ça le but du jumeau numérique. » Seule la Geschäftsführung règle.
-@@ -17,3 +20,5 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la
- **Fichiers** : `src/modules/planspiel1215/host/pupitre/{motor.js, MotorPult.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js` (porte `kette`), `host/pupitre/pupitreDaten.js` (lecture brute `netzVerlauf` jointe), `host/schalter.js` (`pupitreMotorAn`).
- 
- **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-motor-1217.test.jsx`, `pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
-+
-+**Empfehlung: aus** — « Alle Ketten auf Maximum » monte aussi les chaînes du Bereich Projekte : la clé touche les projets (ALLUMAGE-ORDRE E6). Lohn/Projekte : manuell, auf Wunsch des Chefs. À revoir par le compte 1 si ce geste exclut Projekte.
-diff --git a/docs/schalter/planspiel-pupitre-regeln-1217.md b/docs/schalter/planspiel-pupitre-regeln-1217.md
-index ffb6b9cda8..f2c6438db9 100644
---- a/docs/schalter/planspiel-pupitre-regeln-1217.md
-+++ b/docs/schalter/planspiel-pupitre-regeln-1217.md
-@@ -2,6 +2,9 @@
- 
- **Clé** : `read_from["planspiel:pupitre_regeln_1217"]` = "an". AUS par défaut, côté client seulement (aucune fonction serveur neuve, aucune migration).
- Retour : clé absente ou différente de "an" → le Steuerpult de `planspiel:pupitre_1217` tel quel, à l'octet (rendu), aucune feuille de style de plus, aucune écriture.
-+
-+**Rückweg** : clé absente ou différente de "an" → le Steuerpult de `planspiel:pupitre_1217` tel quel, identique à l'octet, aucune feuille de style de plus, aucune écriture. Aucune migration ; un réglage déjà fait se remet par « Rückgängig » (valeurs d'avant, ordre inverse).
-+
- N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
- 
- **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P2) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel. Sur le Planspiel, on doit pouvoir régler tout le système. » Seule la Geschäftsführung règle.
-@@ -19,3 +22,5 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la
- **Fichiers** : `src/modules/planspiel1215/host/pupitre/{regeln.js, PultRegler.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js`, `host/schalter.js` (`pupitreRegelnAn`).
- 
- **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
-+
-+**Empfehlung: aus** — « Bereich auf Maximum » et « Alles auf Maximum (außer Lohn) » montent aussi le Bereich Projekte à 4 : la clé touche les projets (ALLUMAGE-ORDRE E6). Lohn/Projekte : manuell, auf Wunsch des Chefs. À revoir par le compte 1 si ces gestes excluent Projekte.
 diff --git a/docs/schalter/planspiel-pupitre-stopp-1217.md b/docs/schalter/planspiel-pupitre-stopp-1217.md
 index 48a9400a4f..c81ceeb408 100644
 --- a/docs/schalter/planspiel-pupitre-stopp-1217.md
@@ -283,39 +233,6 @@ index 48a9400a4f..c81ceeb408 100644
  **Bancs** : `src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js` (serveur), `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-stopp-1217.test.jsx` (écran), `vertretung-pglite` (NACH), `m2-t12`, vernetzung, gardes Planspiel, `planspiel-1215-sicherheit`, en `TZ=UTC` et `TZ=Europe/Berlin`.
 +
 +**Empfehlung: an** — après la migration 20261218450000 (posée) et `planspiel:pupitre_1217` ; le Stopp ne fait que freiner. Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 29.
-diff --git a/docs/schalter/stammdaten-ma-anlage-1218.md b/docs/schalter/stammdaten-ma-anlage-1218.md
-index 6406a3a486..12426dc76a 100644
---- a/docs/schalter/stammdaten-ma-anlage-1218.md
-+++ b/docs/schalter/stammdaten-ma-anlage-1218.md
-@@ -11,4 +11,9 @@ AN :
- Lien d'invitation : la forme `?token_hash=…&type=invite` vers l'app, échangée au clic (lib/ankunft.js, AuthGate verifyOtp) est déjà dans le code (hotfix 18.12) ; mailer_otp_exp prod = 86400 (COORD). Rien de changé ici côté serveur.
- AUS : les cellules et gestes d'avant, octet pour octet (branche de repli dans StammdatenSchirm.jsx ; paires de retour t36 `_1218-ma-anlage-stamm.js`).
- Allumage : `value || jsonb_build_object('stammdaten:ma_anlage_1218','an')`. Retour : `'aus'`. Aucune migration. Paie : rien lu, rien touché.
-+
-+**Rückweg** : clé à `'aus'` → les cellules et gestes d'avant, identiques à l'octet (branche de repli dans StammdatenSchirm.jsx ; paires de retour t36 `_1218-ma-anlage-stamm.js`). Aucune migration ; paie : rien lu, rien touché.
-+
- Banc : `src/modules/stammdaten/__tests__/ma-anlage-1218-browser.test.jsx` (Chromium + règles) ; E1 Stammdaten : `src/__tests__/t36/_1218-ma-anlage-stamm.js`.
-+
-+**Empfehlung: an** — correctif PRIORITÄT 1 (COORD 18.12) ; seulement après la recette MA au staging (COORD 22:36). Ordre : `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` §2, n° 1.
-diff --git a/docs/schalter/vernetzung-pont-1218.md b/docs/schalter/vernetzung-pont-1218.md
-index 9f2b689542..fe1b0049d8 100644
---- a/docs/schalter/vernetzung-pont-1218.md
-+++ b/docs/schalter/vernetzung-pont-1218.md
-@@ -43,6 +43,8 @@
- - clé jamais AN → `pont.js` n'est jamais chargé, l'app est la même.
- - Aucune migration.
- 
-+**Rückweg** : clé AUS → l'oreille est vidée à la carte suivante, les enveloppes posées restent, muettes ; clé jamais AN → `pont.js` n'est jamais chargé, l'app est identique. Aucune migration.
-+
- **Bancs** (UTC et Europe/Berlin) :
- - `src/lib/vernetzung/__tests__/pont.test.js` ;
- - `src/__tests__/b56-pont/pont-pglite.test.js` (un Ablauf fini à la main → la suite au niveau réglé, dans le monde de la pose k).
-@@ -55,3 +57,5 @@
- - Quand la fin est une fonction exportée : appel explicite `pontEnde(ablauf, ref, objekt)` dans le module, en bout de ligne existante.
- - **res** : 28 fins à la main (26 en table, 2 appels explicites dans `unterkunft/repository.js` et `unterkunft/planBedarf.js`) ; 17 fins automatiques, non suivies.
- - Bancs : `src/lib/vernetzung/__tests__/pont-res.test.js`, `src/__tests__/b57-pont-res/pont-res-pglite.test.js`.
-+
-+**Empfehlung: aus** — le pont lance aussi les suites Projekte, et `vernetzung:wirkung_projekte_1217` vaut « an » en prod (relevé 20:30Z) : l'allumer automatiserait les projets (ALLUMAGE-ORDRE E1–E3). Lohn/Projekte : manuell, auf Wunsch des Chefs. À allumer seulement avec `vernetzung:wirkung_projekte_1217` AUS (décision du compte 1).
 diff --git a/scripts/messung-schalter-manifest.mjs b/scripts/messung-schalter-manifest.mjs
 index 83e0a0fb47..0bd5d1f33a 100644
 --- a/scripts/messung-schalter-manifest.mjs
