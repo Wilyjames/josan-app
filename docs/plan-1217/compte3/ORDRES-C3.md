@@ -46,3 +46,7 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 - Les ordres n°3 (K-TRAIN, K-VERIF), n°5-6 (rouges de l'essai) remplacent la table 10:52Z : réorganise tes 15 fenêtres à leur prochaine fin de lot (pas d'arrêt en cours de route). Prochain point attendu dans MESSAGES-C3 : la table des 15 avec leur rôle selon l'ordre n°3.
 - Tes branches : `c3/*` OU `reprise/c3-*` (les deux acceptés). Jamais d'autre `reprise/*`.
 - Essai actuel = e47cec2c41 (I172, I170e, I173b, RACCORD, prod e975 dedans). Prod = a4592778f0.
+
+## 11:14Z 19.12 — ajout à K-ROUGES-ESSAI
+- Lint : 1 erreur sur l essai, prognoseEcht (src/modules/v2/…/prognose-echt) l.214 no-sparse-arrays — à corriger aussi (un lint rouge = un rouge).
+- maxalter-1219 (déjà dans ROUGES-ESSAI-1219.tsv) : I173 pense à un filtre readdirSync posé par setup-paie-wache.mjs (C) ; même famille que la contre-épreuve readdir corrigée par I170e (9b5fb068a3) : s en inspirer.
