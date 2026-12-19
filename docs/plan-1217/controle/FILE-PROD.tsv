@@ -216,3 +216,10 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T15:36Z	c3/dossier-audit-3-prod-1219	8af06f105b	K-DOSSIER-AUDIT-4	fix:dossier_audit_3_1219	REFUS	-	C3,fix:dossier_audit_3_1219	ls-remote a40fa78ada ≠ 8af06f105b ; base 8e93ce46ac (7 commits) ; sans fiche: C3
 2026-12-19T15:37Z	c3/dossier-audit-3-1219	e6982d4111	K-DOSSIER-AUDIT-4	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base b4a16872f1 (9 commits)
 2026-12-19T15:37Z	c3/dossier-audit-3-prod-1219	a40fa78ada	K-DOSSIER-AUDIT-4	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base 1ba839b791 (10 commits)
+2026-12-19T16:09Z	c3/train-essai-4	78d2c61890	K-TRAIN	C3	CONTROLE-OK	20261219683100_v2_ein_ausfuehrer_1219.sql	concept:v2_ablesung_diff_1219,concept:v2_bestand_gemeinsam_1219,concept:v2_dossier_warum_1219,concept:v2_ein_ausfuehrer_1219,concept:v2_entwurf_1219,concept:v2_info_wert_1219,concept:v2_lektion_revision_1219,concept:v2_quellen_lesung_1219,concept:v2_quellen_zeit_voll_1219,concept:v2_steuerung_echt_1219,concept:v2_team_unterkunft_1219,fix:v2_q6_korrelation_1219	base b4a16872f1 (180 commits)
+2026-12-19T16:09Z	c3/k-garde-1219	de23eff186	K-GARDE	C3	CONTROLE-OK	-	-	base b4a16872f1 (3 commits)
+2026-12-19T16:09Z	c3/lernen-ecran-1219	e3aba14c0c	LERNEN	C3	CONTROLE-OK	20261219680000_v2_lektion.sql	concept:v2_lernen_1219,concept:v2_lernen_ecran_1219	base caf66bc093 (17 commits)
+2026-12-19T16:09Z	c3/croisement-r9-r4-1219	01ef4407af	R9R4	C3	CONTROLE-OK	20261219680000_v2_lektion.sql,20261219681900_v2_signal_kreislauf_1219.sql	concept:v2_lernen_1219,concept:v2_signal_kreislauf_1219	base caf66bc093 (18 commits)
+2026-12-19T16:09Z	c3/r3-quellen-zeit-1219	2410fdb56d	R3QZ	C3	CONTROLE-OK	-	concept:v2_quellen_zeit_voll_1219	base 8e293b7b21 (9 commits)
+2026-12-19T16:09Z	c3/r3-reste-1219	f98187fbf0	R3R	C3	CONTROLE-OK	-	concept:v2_quellen_lesung_1219,concept:v2_quellen_zeit_voll_1219	base 95f36ee9b1 (13 commits)
+2026-12-19T16:09Z	c3/empreintes-calculees-1219	d05987f844	EMPR	C3	CONTROLE-OK	-	-	base caf66bc093 (1 commits)

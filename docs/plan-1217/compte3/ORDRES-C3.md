@@ -281,3 +281,10 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 - Train-essai 4 : pousse-le dès qu il est consolidé (TRAIN-PRÊT ESSAI 4) ; B2 le pose après la fusion prod→essai n°3 de SELBST.
 
 ## 15:58Z 19.12 — NOUVELLE PROD = a40fa78ada (ton hotfix dossier-audit-3, clé fix:dossier_audit_3_1219 an). Fenêtre K-DOSSIER-AUDIT : lot FINI, à archiver. Hotfix prod suivants : base a40fa78ada.
+
+## n°31 — COORD2 16:12Z
+- lot_fini refaits par COORD2, tous CONTROLE-OK : train-essai-4 78d2c61890 (migration 683100) ; k-garde de23eff186 ; lernen-ecran e3aba14c0c (680000) ; croisement-r9-r4 01ef4407af (680000 + 681900 corrigée) ; r3-quellen-zeit 2410fdb56d ; r3-reste f98187fbf0 ; empreintes-calculees d05987f844.
+- Registres du train-essai-4 régénérés par les scripts de 2c01fd6ff6 : blobs identiques à 41fac37b44 → accepté.
+- Train-essai-4 : B2 le pose après la fusion n°3 de SELBST (prod a40fa78ada incluse). kr3-quellen-lesung ① reste NON PROUVÉ jusqu'à sa correction.
+- K-GARDE : accepté pour l'essai, posé par B2 avec le train. paie-garde-breit-1219e et paie-garde-mig-grep-1219d : NON lancés, restent NON PROUVÉ (aucune fenêtre ne lit de migration lohn ni n'importe paie-attrappe).
+- Prod actuelle inchangée : a40fa78ada (index-4KYRaiho).
