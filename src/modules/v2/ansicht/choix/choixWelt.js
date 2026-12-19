@@ -12,8 +12,7 @@
 import { schichtSegment } from "../../kern/index.js";
 import { anfrage } from "../../szenario/anfrageTor.js";   // la porte : clé concept:v2_faisable_1219 AUS → null, rien n'est calculé
 import { zielSuche } from "../../ziel/varianten.js";
-import { VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js"; import { fermetureAn } from "../fermeture.js";   // A46 (fix:v2_fermeture_1219), AUS
-import { abwaegenMitSchalter } from "../../ziel/abwaegungRang.js";
+import { VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js"; import { fermetureAn } from "../fermeture.js"; import { abwaegenMitSchalter } from "../../ziel/abwaegungRang.js";   // A46 (fix:v2_fermeture_1219), AUS ; C2-ABWAEGUNG-RANG
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 
 export { VORRANG, VORRANG_STANDARD };
@@ -68,8 +67,7 @@ export function kostenText(k) {
   return k.text;
 }
 
-/** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle.
- *  `rang` (C2-ABWAEGUNG-RANG, clé concept:v2_abwaegung_rang_1219) : false = `abwaegen` inchangé ; true = ordre 8.2 complet `rang82`. */
+/** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle. `rang` (C2-ABWAEGUNG-RANG, clé concept:v2_abwaegung_rang_1219) : false = `abwaegen` inchangé ; true = ordre 8.2 complet `rang82`. */
 export function abwaegungTafel({ vorrang = VORRANG_STANDARD, rang = false } = {}) {
   const { mandat, zustand } = abwaegungsWelt();
   const ergebnis = zielSuche(mandat, zustand);
