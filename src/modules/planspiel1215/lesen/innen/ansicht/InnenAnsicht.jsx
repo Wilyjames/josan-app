@@ -21,6 +21,9 @@
 //   objet sans art/titel (Mitarbeiter) → objektRender d'abord, sinon carte « Objekt ».
 //   onZiel reçoit l'id liée (« baustelle:<id> », « mitarbeiter:<id> », « fahrzeug:<id> »…), l'étape du fil (pfad[i].ziel),
 //   ou « innen:<domaine> » quand l'objet porte son propre intérieur (o.innen, ex. maisons du Zwilling).
+//   ablaufZiel(ablaufId) → « ablauf:<id> » | null (19.12, PLANSPIEL-2) : l'hôte le passe quand la clé
+//   planspiel:ablauf_innen_1218 est AN (lesen/innen/ablauf.js#ablaufZiel) ; chaque ligne « Abläufe » porte alors
+//   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
 import { innenCss } from "./stil.js";
 
@@ -267,12 +270,18 @@ function Mehr({ n, gezeigt, schluessel, onAlle }) {
     : <p className="pi-leer">+{zahlText(n - gezeigt)} weitere</p>;
 }
 
-function AblaufListe({ liste }) {
+function AblaufListe({ liste, onZiel, ablaufZiel }) {
+  const zielVon = (a) => {
+    if (typeof onZiel !== "function" || typeof ablaufZiel !== "function") return null;
+    try { const z = ablaufZiel(a.ablaufId || a.id); return typeof z === "string" && z.startsWith("ablauf:") ? z : null; } catch { return null; }
+  };
   return (
-    <ul className="pi-liste">{liste.map((a, i) => (
+    <ul className="pi-liste">{liste.map((a, i) => { const ziel = zielVon(a); return (
       <li key={`${a.ablaufId || a.id || "ablauf"}-${i}`} className="pi-zeile" style={{ display: "block" }}>
         <span className="pi-t">{umlautText(a.name || a.ablaufId)}</span>{" "}
         <span className="pi-k">{istZahl(a.laufend) ? `${zahlText(a.laufend)} laufend` : NG}</span>
+        {ziel && <>{" "}<button type="button" className="pi-link" onClick={() => onZiel(ziel)} data-art="ablauf"
+          aria-label={`Ablauf öffnen: ${umlautText(a.name || a.ablaufId)}`}>Ablauf öffnen<span aria-hidden="true"> ↗</span></button></>}
         {Array.isArray(a.schritte) && a.schritte.length > 0 && (
           <ol className="pi-schritte">{a.schritte.map((s, i) => (
             <li key={`${s.nr}-${i}`} className="pi-schritt" data-offen={istZahl(s.offen) && s.offen > 0 ? "" : undefined}>
@@ -281,7 +290,7 @@ function AblaufListe({ liste }) {
           ))}</ol>
         )}
       </li>
-    ))}</ul>
+    ); })}</ul>
   );
 }
 
@@ -324,7 +333,7 @@ export function trifft(filter, was, x) {
 export const ANKER = Object.freeze(["stand", "objekte", "ablaeufe", "signale", "gesten"]);
 
 export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, thema, nacht = false, objektRender, vorObjekten, nachObjekten, titelZusatz,
-  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null }) {
+  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null, ablaufZiel = null }) {
   const I = innen && typeof innen === "object" ? innen : { verweigert: true };
   const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
   const titel = I.titel || (pfad.length ? pfad[pfad.length - 1].titel : "Innen");
@@ -436,10 +445,10 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || "Keine Abläufe."} kinder={ablaeufe.length ? (
               <>
-                {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} /></div>}
-                {laufend.length > 0 ? <AblaufListe liste={laufend} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
+                {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} onZiel={onZiel} ablaufZiel={ablaufZiel} /></div>}
+                {laufend.length > 0 ? <AblaufListe liste={laufend} onZiel={onZiel} ablaufZiel={ablaufZiel} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
                 {ruhend.length > 0 && <Teil titel="Ruhend oder nicht gelesen" anzahl={ruhend.length} offen={false} kinder={<>
-                  <AblaufListe liste={kappen(ruhend, "ablaeufe", alle)} />
+                  <AblaufListe liste={kappen(ruhend, "ablaeufe", alle)} onZiel={onZiel} ablaufZiel={ablaufZiel} />
                   <Mehr n={ruhend.length} gezeigt={kappen(ruhend, "ablaeufe", alle).length} schluessel="ablaeufe" onAlle={onAlle} /></>} />}
               </>
             ) : null} />

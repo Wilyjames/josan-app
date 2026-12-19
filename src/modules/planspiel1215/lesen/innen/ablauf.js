@@ -56,6 +56,12 @@ export function ablaufInnen(id) {
   return ablaufInnenId(id) != null;
 }
 
+/** Ce qu'un clic « Ablauf öffnen » passe à l'hôte (InnenAnsicht, prop ablaufZiel) : « ablauf:<id 1217> », ou null sans intérieur. */
+export function ablaufZiel(id) {
+  const n = ablaufInnenId(id);
+  return n ? `ablauf:${n}` : null;
+}
+
 /** Le droit : `rechte` lisible ET (Leitung ou bureau : tous les Abläufe ; un autre profil : ceux qui portent son profil ou « jedes »). */
 export function darfAblauf(a, profil, rechte) {
   if (!Array.isArray(rechte) || !a) return false;
