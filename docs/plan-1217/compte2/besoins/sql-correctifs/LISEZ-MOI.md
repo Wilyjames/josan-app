@@ -22,6 +22,7 @@ Règles tenues :
 | 5 | `05-F39-B2-marken-serverzeit.patch` | F39 B2 : les quatre marques V2 gardent l'heure de l'appareil (2000, 2099…) | RELECTURE-C1-POSE-L B2 | `20261219506204_v2_signal_marken_serverzeit` | **l** | après 4 · variante prod : `pose-l/05l-…` après `04l` | `v2_signal_marken` (déclencheur) · betrieb (531000) | `f39-b2-marken-pglite` 3 |
 | 6 | `06-F49-BK1-zweiter-nicht-entscheider.patch` | F49 B K1 : la personne qui a décidé peut être nommée « second responsable » | RELECTURE-POSE-N §2 (`b-k1-zweiter-entscheider-pglite`) | `20261219506205_v2_dossier_zweiter_nicht_entscheider` | **n** | `pose-1218-n-essai` (58cd803f58), qui contient 550000 | `zwilling_entscheidung_zweite` (rien de neuf écrit) · betrieb (550000) | `f49-bk1-zweiter-pglite` 3 |
 | 7 | `07-F44-ereignis-frist-vorwaerts.patch` | F44 (compte 2) : deux appareils — la frist d'un événement recule, et un fait fermé se rouvre | C2-ZWEI-TABS-C2 (`zwei-tabs-c2-server-1219-pglite`, 2 it.fails) | `20261219506206_zwilling_ereignis_frist_vorwaerts` | **n** (porte en prod depuis 730700) | après 6 | `zwilling_fakten` · classe inchangée | `f44-ereignis-frist-pglite` 4 |
+| 7l | `pose-l/07l-F44-ereignis-frist-vorwaerts-sur-pose-l.patch` | F44 sur la **prod** : même bug, même correctif | idem 7 (banc rejoué sur `planaenderung`, copie `pose-l/bancs/zwei-tabs-c2-server-1219-pglite-sur-pose-l.test.js.txt`) | `20261219506206_zwilling_ereignis_frist_vorwaerts` — **à l'octet** celle de 07 (migration et inverse, même sha256) | **l** (prod) — **décision du compte 1** : changement SANS CLÉ en prod (`pose-l/07l-DECISION-COMPTE-1.md`) | `f2434b4a77` après `04l` et `05l` (aussi prouvé sur `975579de5c`) | `zwilling_fakten` · classe inchangée | `f44-ereignis-frist-pglite` 5 (dont la chaîne aller → inverse → aller à l'octet) |
 
 F45 B1/B2 (une date impossible fait tomber le tick R10/L2) ne sont **pas traités ici**, sur ordre de la COORDINATION 2 : le compte 1
 les a confiés à DOSSIER (`20261218540300_v2_ticks_datum_sicher`, branche `reprise/dossier-540300-1218`).
@@ -30,6 +31,25 @@ les a confiés à DOSSIER (`20261218540300_v2_ticks_datum_sicher`, branche `repr
 2026121x existante. C'est déjà fait dans chaque patch.
 
 **Classes wache1** : aucune table n'est créée, donc la garde ne demande rien. Chaque table touchée a déjà sa classe (colonne du tableau).
+
+## 07l — F44 sur la pose l (C2-F44-VARIANTE-L, lot I62, 19.12.2026) — **décision du compte 1**
+
+- **Même migration à l'octet** que 07 : `20261219506206` et son inverse ont le même sha256 dans les deux patchs. Seules changent les lignes de liste, réécrites pour l'arbre l (prod + `04l` + `05l`) :
+  - `NACH` de `vertretung-pglite` (après 506204) ;
+  - `SANS_AUCH` de `g6-inverse-gardes-1204-pglite` (après 506203) ;
+  - `spaeter` de `material-objekt-1213-pglite` ;
+  - `NACH_661000` de `n3-q2-1213/7-ereignis-start-pglite` : + `20261218200000_v2_ueberwachung` et `20261219506203_v2_ueberwachung_puls_gruppen` avant 506206.
+    - Ce banc est **rouge en prod nue** (`f2434b4a77`, `975579de5c`) : ⑥ « refusé sous la clé AN… », 55000.
+    - La cause : 200000 redéfinit `zwilling_fakten_melden`, née en 730000, et la liste ne le savait pas. 506203 (04l) redéfinit `zwilling_ueberwachung_stand`, née en 200000.
+    - Avec 07l : 16 sur 16.
+  - `chat-ereignis-503600-pglite` n'existe pas en l : pas de ligne.
+- **Banc** : la sorte `chat_problem` (503600) n'existe pas en l. `f44-ereignis-frist-pglite` y joue `planaenderung`, la seule sorte datée de la pose l (titre « KW nn »).
+  - Plus un 5e test : la chaîne aller → inverse → aller à l'octet (functiondef, ACL, `security definer` et `search_path`, déclencheurs de `zwilling_fakten`) ;
+  - et l'inverse égal au texte de 730700, `revoke` et `grant` compris.
+- **Changement sans clé en prod** : les appelants (clés `zwilling:ein_zustand_1213`, `n3:q2_reste_1213`, `zwilling:concept_reste_1213`) sont « an » en prod.
+  - Le seul effet visible au quotidien : la carte « Nachweis läuft ab » garde l'échéance la plus tardive, même si `gültig bis` est corrigé vers le passé ou effacé.
+  - Les 7 appelants, l'effet pour l'utilisateur et l'option d'un garde-fou par clé (texte et coût, **non appliqué**) sont dans `pose-l/07l-DECISION-COMPTE-1.md`.
+  - **BESOIN COMPTE 1** : décider.
 
 ## À savoir avant d'appliquer
 
@@ -112,7 +132,7 @@ les a confiés à DOSSIER (`20261218540300_v2_ticks_datum_sicher`, branche `repr
 
 Appliquer les patchs dans l'ordre du tableau :
 - 01 → 05 sur `pose-1218-m` + 540300 ;
-- ou bien `pose-l/04l-05l` seuls, sur la prod (`pose-1217-l`) ;
+- ou bien `pose-l/04l-05l` seuls, sur la prod (`f2434b4a77`, c'est-à-dire `pose-1217-l` + le hotfix iOS) ; puis `pose-l/07l` **sur décision du compte 1** (changement sans clé) ;
 - 06 → 07 sur la pose n.
 
 Ensuite, passer en `it` les attendus des bancs de relecture, et retirer les constats.
