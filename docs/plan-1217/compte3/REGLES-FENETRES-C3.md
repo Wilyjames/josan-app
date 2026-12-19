@@ -148,3 +148,14 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 - Le pré-grep 13:58Z porte déjà `pglite|_welt`. La wache couvre en plus les imports INDIRECTS (une aide qui charge PGlite).
 - Un refus PGlite pendant un banc : ce banc est NON PROUVÉ, et on le déclare à COORD3.
 - La garde COMMUNE du dépôt reçoit le même refus, avec contre-épreuve : lot K-GARDE-ABS, n°46.
+
+## 19:24Z — ordre n°47 (ORDRE DU CHEF, via COORD2 19:25Z) : nos façons de travailler
+- PRÊT : seule une ligne de PRETS.md compte. C'est COORD3 qui l'écrit, après le RELU-OK. Une fenêtre n'écrit jamais « PRÊT » ailleurs que dans son message à COORD3.
+- Une branche qui avance après son PRÊT doit avoir une NOUVELLE ligne PRÊT, avec le nouveau sha. Envoie toujours le sha EXACT poussé, vérifié par ls-remote.
+- BASE : un lot NEUF pour le train part de l'essai ACTUEL, celui que donne `git ls-remote origin reprise/pose-1218-n-essai`, aujourd'hui 8246c9bf7d. Un HOTFIX PROD part de la prod de la 1re ligne de PROD-SHA, aujourd'hui 3cda39bbc9, et la CONTIENT. Pour un correctif en avant d'un lot déjà dans le train, COORD3 te dit la base.
+- Avant chaque fusion ou pose : relire les ordres reçus et faire ls-remote. En cas de doute, demande à COORD3 ; ne devine pas.
+- PAIE : la pathspec 12:06Z est OBLIGATOIRE dans TOUT grep, même limité à un seul fichier ou à un seul dossier (`git grep … -- <chemin> ':(exclude,icase,glob)**/*lohn*' ':(exclude,icase,glob)**/*lohn*/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js'`). Un grep de CONTENU ajoute aussi `':!**/AbwesenheitenView.jsx' ':!**/vertretungQuelle.js' ':!**/maLohnSicht.js' ':!**/lohnPruefung.js'`. Un grep non-git (grep -r) porte les --exclude de la règle 14:49Z. Le pré-grep 13:58Z d'un banc porte aussi cette pathspec.
+- Vérifier qu'une fusion n'a laissé aucun conflit : `git diff --name-only --diff-filter=U` (des noms seulement), et un `git grep '^<<<<<<< '` limité aux dossiers TOUCHÉS, avec la pathspec. Jamais un grep sur tout l'arbre.
+- La wache de chaque lancement refuse readdir/opendir « lohn » ET PGlite (n°41, 18:33Z, n°46). L'objectif est ZÉRO déclaration ; une déclaration reste obligatoire si un écart arrive.
+- Un outil ou un banc qui ne trouve rien l'ÉCRIT (« 0 trouvé ») au lieu de se taire.
+- lot_fini : la fenêtre peut le lancer en local pour se contrôler, mais NE POUSSE JAMAIS la ligne. COORD3 le relance sur le sha du PRÊT et écrit la ligne au FILE-PROD.
