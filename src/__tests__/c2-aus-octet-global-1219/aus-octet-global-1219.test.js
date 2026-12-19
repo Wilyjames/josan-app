@@ -33,6 +33,10 @@
 //  autre nom que le sien (« MA-T »).
 //  Branche où un écran n'existe pas encore (prod 3da90656fb : pilot/pilotHost.jsx) : il n'est pas dans l'app, sa scène
 //  rend vide (`buehneFuerZweig`) ; seul le Pilot y a droit, et la référence l'attend vide (clé c2 pilot_1219 éteinte).
+//  LAGE VOLL, « avant » SANS LOTS (K-ZIEL-HAUS) : la référence des 12 entrées lageVoll n'est PLUS le merge-base (qui vaut HEAD une fois le train
+//  posé dans l'essai) : c'est l'arbre testé (worktree détaché de HEAD) MOINS les blocs des lots, par LISTE FERMÉE (_lotsBloecke.js). Chaque bloc doit
+//  être trouvé exactement 1 fois (lot présent) ou 0 fois (lot absent), sinon Error « NON PROUVÉ ». Aucun sha, aucune empreinte enregistrée.
+//  Contre-épreuves : bloc absent / en double → NON PROUVÉ ; écart injecté dans l'« avant » sans lots → ROUGE.
 //  Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
 import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
@@ -45,7 +49,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { css } from "../../styles.js";
 import { chromiumOeffnen, buendeln } from "../mod-gemeinsam-1111/_chromium.js";
 import { execFileSync } from "node:child_process";
-import { essaiBasis, prodBasis, posieren } from "./_basisWurzel.js";
+import { essaiBasis, prodBasis, posieren, kopfSha } from "./_basisWurzel.js";
+import { ohneLots, LOTS } from "./_lotsBloecke.js";
 
 const DATEI = new URL("./aus-octet-global-1219.json", import.meta.url);
 const WURZEL = process.cwd();
@@ -258,12 +263,12 @@ async function seite({ breite, dunkel }) {
 
 
 /** Le relevé complet : { "profil · scène · largeur · thème": [sha256, longueur] } + le texte Mitarbeiter + les écarts réseau/erreur. */
-async function releve(k, nom = "x", { kopieZwingen = false } = {}) {
+async function releve(k, nom = "x", { kopieZwingen = false, szenen = SZENEN } = {}) {
   const out = {}; const maText = {}; const stoer = []; const kopie = []; const leerLv = [];
   for (const breite of BREITEN) for (const thema of THEMEN) {
     const page = await seite({ breite, dunkel: thema === "dunkel" });
     await page.evaluate((z) => { window.__kopieZwingen = z; }, kopieZwingen);
-    for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of SZENEN) {
+    for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of szenen) {
       const wo = `${profil} · ${szene} · ${breite} · ${thema}`;
       const f0 = page.fehler.length;
       await page.evaluate(([s, kk, a]) => window.__zeigen(s, kk, a), [szene, k, akteur]);
@@ -364,6 +369,13 @@ beforeAll(async () => {
     B.skript = (await skriptVon(essai.dir, "essai")).skript;
     BASISSTAND.essai = { sha: essai.sha, a: await releve(karteA(undefined), "EA"), b: await releve(karteB(undefined), "EB") };
   } finally { B.skript = heute; essai.ent(); }
+  // ── l'« avant » de la Lage voll : l'arbre testé MOINS les blocs des lots (liste fermée) — NON PROUVÉ si un bloc n'est pas trouvé comme attendu ──
+  const kopf = posieren(WURZEL, kopfSha(WURZEL), "ohne-lots");
+  try {
+    BASISSTAND.lots = ohneLots(kopf.dir);
+    B.skript = (await skriptVon(kopf.dir, "ohne-lots")).skript;
+    BASISSTAND.ohneLots = { a: await releve(karteA(undefined), "LA", { szenen: ["lageVoll"] }), b: await releve(karteB(undefined), "LB", { szenen: ["lageVoll"] }) };
+  } finally { B.skript = heute; kopf.ent(); }
   const prod = posieren(WURZEL, prodBasis(WURZEL), "prod");
   try {
     const sk = await skriptVon(prod.dir, "prod");
@@ -382,7 +394,9 @@ beforeAll(async () => {
     fs.writeFileSync(DATEI, `${JSON.stringify({ quelle: "listes de clés seulement (aucune empreinte de rendu)", basis: BASIS, c2: C2 }, null, 1)}\n`);
   }
   // la référence des tests = le rendu de la base calculée (essai : merge-base avec origin/reprise/pose-1218-n-essai)
-  REF = { basis: BASIS, a: BASISSTAND.essai.a.out, b: BASISSTAND.essai.b.out };
+  // (les 12 entrées lageVoll viennent de l'arbre testé SANS les blocs des lots, les autres du merge-base)
+  const lvRef = (essai, lots) => ({ ...essai, ...lots });
+  REF = { basis: BASIS, a: lvRef(BASISSTAND.essai.a.out, BASISSTAND.ohneLots.a.out), b: lvRef(BASISSTAND.essai.b.out, BASISSTAND.ohneLots.b.out) };
 }, 1800000);
 afterAll(async () => { if (B && B.browser) await B.browser.close(); });
 
@@ -483,6 +497,41 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
       const d = ecarts(r.out, STAND.b.out);
       expect(d.length, "l'écart injecté dans la base doit rougir la comparaison").toBeGreaterThan(0);
       expect(d.some((k) => k.split(" · ")[1] === "lageVoll"), "la scène Lage voll doit rougir").toBe(true);
+    } finally { B.skript = heute; w.ent(); }
+  }, 900000);
+
+  it("lage voll, « avant » sans lots : liste fermée, chaque bloc trouvé comme attendu (lot présent 1 fois, absent 0 fois) ; le journal nomme chaque lot", () => {
+    expect(BASISSTAND.lots.map((l) => l.lot)).toEqual(LOTS.map((l) => l.lot));
+    for (const l of BASISSTAND.lots) expect(l.bloecke, l.lot).toBe(l.da ? LOTS.find((x) => x.lot === l.lot).bloecke.length : 0);
+    expect(Object.keys(BASISSTAND.ohneLots.b.out)).toHaveLength(3 * BREITEN.length * THEMEN.length);
+    if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE LOTS : ${BASISSTAND.lots.map((l) => `${l.lot}=${l.da ? l.bloecke : "absent"}`).join(" ; ")}\n`);
+  });
+
+  it("contre-épreuve « sans lots » : un bloc introuvable ou en double → NON PROUVÉ ; lot à moitié présent → NON PROUVÉ ; un écart injecté dans l'avant sans lots → ROUGE", async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "aus-lots-"));
+    try {
+      const lot = (nachher, marker = "m.js") => [{ lot: "TEST", marker, bloecke: [{ datei: "f.js", nachher, vorher: "" }] }];
+      fs.writeFileSync(path.join(tmp, "f.js"), "a;BLOC;b;BLOC;c;EINMAL;d");
+      fs.writeFileSync(path.join(tmp, "m.js"), "");
+      expect(() => ohneLots(tmp, lot("BLOC"))).toThrow(/^NON PROUVÉ.*2 fois/);          // en double
+      expect(() => ohneLots(tmp, lot("NIRGENDS"))).toThrow(/^NON PROUVÉ.*0 fois/);      // introuvable
+      expect(() => ohneLots(tmp, [{ lot: "TEST", marker: "m.js", bloecke: [{ datei: "g.js", nachher: "x", vorher: "" }] }])).toThrow(/^NON PROUVÉ.*absent/);   // fichier absent
+      expect(() => ohneLots(tmp, lot("EINMAL", "nicht-da.js"))).toThrow(/^NON PROUVÉ.*lot absent/);   // lot absent mais bloc là : à moitié
+      expect(fs.readFileSync(path.join(tmp, "f.js"), "utf8")).toBe("a;BLOC;b;BLOC;c;EINMAL;d");   // rien n'est écrit tant que tout n'est pas prouvé
+      expect(ohneLots(tmp, lot("EINMAL"))).toEqual([{ lot: "TEST", da: true, bloecke: 1 }]);
+      expect(fs.readFileSync(path.join(tmp, "f.js"), "utf8")).toBe("a;BLOC;b;BLOC;c;;d");
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+    const w = posieren(WURZEL, kopfSha(WURZEL), "ohne-lots-mutation");
+    const heute = B.skript;
+    try {
+      ohneLots(w.dir);
+      const datei = path.join(w.dir, "src/modules/v2/ansicht/lage/V2LageVoll.jsx");
+      const alt = fs.readFileSync(datei, "utf8"); const marke = 'data-anker="v2.lage.voll"';
+      expect(alt.split(marke).length - 1, "ancre de la Lage voll").toBe(1);
+      fs.writeFileSync(datei, alt.replace(marke, `${marke} data-mutation="1"`));
+      B.skript = (await skriptVon(w.dir, "ohne-lots-mutation")).skript;
+      const r = await releve(karteB(undefined), "LM", { szenen: ["lageVoll"] });
+      expect(ecarts(r.out, REF.b).filter((k) => k.split(" · ")[1] === "lageVoll"), "l'écart injecté doit rougir la Lage voll partout").toHaveLength(12);
     } finally { B.skript = heute; w.ent(); }
   }, 900000);
 

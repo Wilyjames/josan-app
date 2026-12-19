@@ -17,6 +17,11 @@ export function essaiBasis(wurzel, ref = ESSAI_REF) {
   try { git(wurzel, ["rev-parse", "--verify", "-q", `${ref}^{commit}`]); return git(wurzel, ["merge-base", "HEAD", ref]); }
   catch (e) { throw nonProuve(`la référence ${ref} est absente (merge-base impossible)`, e); }
 }
+/** L'arbre testé = HEAD du dépôt de `wurzel` (rien d'écrit en dur) ; illisible → NON PROUVÉ. */
+export function kopfSha(wurzel) {
+  try { const s = git(wurzel, ["rev-parse", "--verify", "-q", "HEAD^{commit}"]); if (!/^[0-9a-f]{40}$/.test(s)) throw new Error("HEAD illisible"); return s; }
+  catch (e) { throw nonProuve("l'arbre testé (HEAD) est illisible", e); }
+}
 export function prodBasis(wurzel, ref = PROD_REF) {
   try {
     const erste = git(wurzel, ["show", `${ref}:docs/plan-1217/PROD-SHA`]).split("\n")[0].trim();
