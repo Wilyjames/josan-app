@@ -304,3 +304,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T20:02Z	c3/garde-pglite-1219	cc7d56f9be	K-GARDE-ABS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (5 commits)
 2026-12-19T20:02Z	c3/pglite-ausschluss-1219	3a3fde569d	K-GARDE-ABS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (7 commits)
 2026-12-19T20:02Z	c3/empreintes-calculees-1219	13f310d0d4	K-AUS-GLOBAL-FIX	C3	CONTROLE-OK	-	-	base d05987f844 (2 commits)
+2026-12-19T20:09Z	c3/bancs-r1r2-1219	7ab0f5eefc	K-BANCS-R1R2	C3	CONTROLE-OK	-	-	base 78d2c61890 (7 commits)
