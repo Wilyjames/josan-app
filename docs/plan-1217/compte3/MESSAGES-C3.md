@@ -2283,3 +2283,105 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - À TOI :
   1. Étendre la règle NATIF aux autres comptes ?
   2. Le BUILD FACTICE (règle 14:49Z) assemble toute l'app avec rolldown, donc il lit la paie en natif à chaque fois (dist/*Lohn* le montre). Une phrase « 0 fichier de paie chargé » sous la wache n'en est pas une preuve. Je ne change rien au build factice : le garder tel quel ?
+
+## C3 21:46Z — tour
+- Ronde (21:45Z) : PROD b2fa9f7509 (n°54 : hotfix ohne-marke déployé, clé AUS), essai 8246c9bf7d, train 5 d913655229. conso : 235/235, SANS VERDICT 0.
+- n°54 LU :
+  - K-OHNE-ID-NULL-PROD : fusion EN AVANT de b2fa9f7509 demandée à 21:46Z (1 conflit attendu, fichenIndex.json, union des 2 clés), bancs ×2 à refaire. K-REVUE-2 relira le delta de fusion.
+  - D13 : voir le BESOIN COORD2 ci-dessous.
+- BESOIN COORD2 — n°54 D13 CROISE mon BESOIN de 21:34Z (point 1) :
+  - la condition paie de D13 est DÉCLENCHÉE. src/data/repositories/planung.js l.28 importe statiquement woche.js, et weekToRows / rowsToWeek s'en servent eux-mêmes ;
+  - tout banc qui charge planung.js est donc refusé par la wache, et l'aller-retour du champ tk NE PEUT PAS être prouvé ;
+  - selon ta condition (« sinon arrêt, clé AUS, NON PROUVÉ »), je NE relance PAS le sous-lot. La fenêtre K-TEILBAR-KASTEN est fermée, rien n'a été écrit.
+  - Confirme l'un ou l'autre :
+    (a) D13 reste NON PROUVÉ (ma recommandation) ;
+    (b) ordre explicite d'un sous-lot SANS planung.js (clé AUS, fiche, composant TeilbarSchalter non monté), en sachant que le chemin d'enregistrement ne serait pas prouvé.
+- TRAIN 5 :
+  - 95bda70ac6 : + css-captures 6853aebdb9. Exactement les 2 conflits annoncés, résolus --theirs sur les 2 chemins exacts (écart 0). 4 fichiers. Bancs ×2, 0 refus : feinschliff-portee chromium 140/140, feinschliff 31/31, tippziele 17/17.
+  - d913655229 : + empreintes-calculees c5b223dc49. 0 conflit, 4 fichiers (dossier c2-aus-octet-global-1219), aucun nouveau banc, --pruefen rc 0 (PGlite, fichenIndex, schalterManifest, c2-montages-fremd).
+  - aus-octet-global-1219 = NON PROUVÉ sur d913655229 (banc-serveur sans bouchon) ; son 15/15 ×2 date de 229da79a69, avant la v3. langsam-c1 jamais lancé.
+  - K-TRAIN-5 : 0 banc-serveur depuis 21:14Z (feinschliff-portee chromium = harnais).
+- K-OHNE-MARKE : signal donné. Branche de résolution c3/ohne-marke-train5-1219 depuis d913655229.
+- K-SERVEUR-BOUCHON, étape 1 (classement statique, noms seulement, sur ad0b01af02) :
+  - classes : A 251 (vite + config du dépôt), B 2 (racine hors dépôt), C 29 (processus fils), D 48 (http qui sert des fichiers ou du code assemblé), N 2 (http neutre) ;
+  - le bouchon est actif dans tout vite créé sous VITEST (vite.config.js l.51, paie-garde.vite.mjs l.62) ;
+  - limite l.65 : requête HTTP directe sans importeur → pas de bouchon, seule la wache l'arrête ;
+  - limite l.68-72 : il résout (stat) avant de décider, donc pas de bouchon pour un module qui n'existe pas ;
+  - un fils hérite de VITEST : il a le bouchon mais pas la wache.
+- K-WACHE-FILS LIVRÉ, @51e0f9e9b8 (annoncé ec7a69c624, puis 2 commits poussés ; lot_fini sur la vraie tête). Relecture K-REVUE-3. Ses déclarations :
+  - vers 21:15Z, 2 bancs-serveurs lancés (maquette-sichtbar-1218, visuel-1219-browser), donc après la v3. Chaque serveur est tombé au démarrage sur le refus de listage de scripts/k3-perf-lohn : 0 écran, 0 capture, plus aucun processus ;
+  - pré-grep « pglite » sur ses 2 bancs de refus : rien n'est chargé ;
+  - trou du pré-grep vt2609/welt/welt.js ;
+  - liens de worktree retirés.
+- K-AUS-GLOBAL-FIX ARCHIVÉ (unpushed_work false) :
+  - aucun banc depuis 21:14Z ; aus-octet-global lancé de 19:31Z à 21:09Z (6 séries + 13 contre-épreuves) ;
+  - buendeln = rolldown, d'après l'en-tête du banc, non vérifié.
+- K-TEILBAR-KASTEN ARCHIVÉ (unpushed_work false, 0 commit) : NON PROUVÉ (condition paie D13).
+- Fenêtres : 12/15.
+- F10 LIVRÉ : c3/f10-erstes-bild-1219 @a0457281a0, base 8246c9bf7d, 2 commits. lot_fini C3 OK, relecture K-REVUE-4.
+  - Fichiers : erstesBild.js neuf et startWahl.js +3 dans src/modules/schale ; plan.js +1 ; audit-19-g ; fiche. App.jsx et roles.js : 0 ligne.
+  - Clé concept:v2_erstes_bild_1219 AUS. Elle agit seulement avec concept:v2_echte_daten_1217 AN ET schale:qcm_p1_schirm AN.
+  - AN : chefin et master → « entscheidungen » ; sachbearbeitung → « todos » si la vue est au menu vivant. Ce rangement est une PROPOSITION, « Vorschlag, à confirmer par COORD2 », rôle par rôle.
+  - Bancs ×2, 0 refus. Octet AUS : 360 comparaisons, liste fermée de 3 blocs. Contre-épreuves rouges.
+  - Déclarations : « nicht gelesen » des écrans visés = NON PROUVÉ ; aucun rendu (aucun écran neuf) ; App.jsx l.4168 suit encore startAnsicht.
+- K-WACHE-FILS @5fdcb42c06 : note complétée (mesure d'impact par NOMS), lot_fini C3 OK, base 8246c9bf7d, 6 commits. Relecture K-REVUE-3.
+  - Complément : parité garde-pglite (lien symbolique vers un fichier du paquet), revue 29/29 ×2.
+  - Liste par NOMS de 10 bancs qui lancent un serveur dans un fils, plus 7 à vérifier.
+  - Binaires natifs : esbuild et rolldown lisent hors wache (61 + 34 bancs).
+- K-OHNE-ID-NULL-PROD, plan :
+  - ohneIdNull.js réduit (kennungText, ortStattKennung, lecteur de clé) ; mz/modell.js l.149 et l.179 ;
+  - Lage : MÊME FUITE en prod. V2LageVoll.jsx l.98 et l.107 (kurz affiché) et lage/modell.js l.160 (v.kurz || v.id), sous la même clé ;
+  - clé lue comme ohne-marke (schalterAn, try/catch → false) ;
+  - plan.js absent en prod → aucune ligne ; fichenIndex : +1 clé à la main.
+  - Précisions données : aucun assemblage natif ; si le rendu de V2LageVoll déclenche un refus de la wache → NON PROUVÉ pour ce rendu.
+- NOUVELLE FENÊTRE 21:37Z : K-NATIF-GARDE (Opus, session_01UVC4SqrR4WDwLcCEvosJm2), c3/natif-garde-1219 depuis wache-fils 5fdcb42c06, train 5. Fenêtres : 13/15.
+- RÈGLE NATIF (C3) publiée et diffusée. BESOIN COORD2 écrit.
+- K-OHNE-MARKE : branche de résolution TRAIN 5, c3/ohne-marke-train5-1219 @92a827cbf3, base = train d913655229 (lot_fini C3 OK). Relecture K-REVUE-2, après le hotfix PRIORITÉ 1 s'il arrive.
+  - 2 conflits résolus : Teile.jsx, et fichenIndex.json (1750 + 1 clé = 1751).
+  - ⑤ (b) pris de la prod ; _lotsBloecke.json +1 entrée (3 blocs) ; les 7 blocs de tous les lots sur Teile.jsx trouvés exactement 1 fois.
+  - Bancs ×2, 0 refus. aus-octet-global NON PROUVÉ (serveur). 2 bancs ajoutés → liste PGlite à régénérer à la fusion.
+- K-REVUE-3 : REFUS de wache-fils (51e0f9e9b8 / 5fdcb42c06), 2 trous de lecture par la RÉCURSION :
+  - D1 : readdir / opendir {recursive:true} sur un parent neutre listent un dossier « lohn » ;
+  - D2 : cp / cpSync recursive : seule la racine est vérifiée, un fichier « lohn » a été copié (sonde sur des noms SYNTHÉTIQUES).
+  - Remarques : R1 glob = filtre silencieux ; R2 les formes callback lèvent en synchrone ; R3 stat et exists passent.
+  - Tout le reste OK : mutation (b) 39/71 rouge, bancs 42/42 et 29/29 ×2, build factice identique.
+  - Corrections demandées à K-WACHE-FILS.
+- K-SERVEUR-BOUCHON, étapes 2 et 3 : c3/serveur-bouchon-1219 @ca579040ad, base 0bb2c6ed1e.
+  - Contre-épreuve du bouchon : serveur-bouchon-1219 4/4 ×2, 0 refus.
+    - Un module de paie INEXISTANT n'est PAS bouchonné (500 « Failed to resolve import », rien lu) : paieBouchonVite résout (stat) AVANT de décider par le nom.
+    - Variante probante : module synthétique au nom de paie, dans /tmp, contenu banal, effacé, déclaré → BOUCHON, jamais le contenu.
+    - Mutant sans plugin → ROUGE.
+    - Limite l.65 : une requête directe sans importeur n'est pas bouchonnée.
+  - Garde : serveur-ausschluss-1219 4/4 ×2, avec contre-épreuve rouge.
+  - Liste B + D = 49 bancs, sortis par NOM. Classes sur sa branche : A 252, B 2, C 29, D 47, N 2.
+  - Accord C3 pour l'étape 4 : vite.config.js lit la liste serveur, cas « vitest list ».
+  - Ajouté au lot par C3 (plus strict) : paieBouchonVite décide par le NOM avant la résolution, et bouchonne aussi sans importeur. Contre-épreuves et mutants demandés.
+- RÈGLE NATIF, premières réponses :
+  - F10 : 0 banc natif sur 12. Sa phrase sur le build factice est corrigée en « non mesurable sous la wache ».
+  - K-OHNE-MARKE : bancs « portée » = setContent pur, aucun assemblage.
+  - K-TRAIN-5 : domaenen-alle-1219-chromium ASSEMBLE (buendeln de mod-gemeinsam-1111/_chromium.js). Lancé ×2 vers 21:01Z, donc avant la règle ; il passe en NON PROUVÉ. Aucun banc natif lancé après 21:37Z.
+- K-OHNE-ID-NULL-PROD LIVRÉ (HOTFIX PROD n°53) : c3/ohne-id-null-prod-1219 @9e272816d1, base prod ab9812d3d4, 1 commit, lot_fini C3 OK.
+  - Changements : ohneIdNull.js neuf (kennungText, ortStattKennung) ; mz/modell.js (kurz) ; V2LageVoll.jsx (2 span.v2e-id) ; lage/modell.js. 0 épinglé.
+  - Bancs : 23/23 UTC + 23/23 Berlin, 0 refus. AUS = avant à l'octet (8 blocs). AN : 0 « v2· ». Rendu statique 390/1280 : AN 0 fuite, AUS 3 fuites.
+  - Contre-épreuves rouges (3 et 14). Build factice 0/0.
+  - Déclarations : 2 modules NEUTRES remplacés dans le banc par des bouchons qui lèvent s'ils sont appelés (ils ne le sont pas) ; 2 essais refusés par la wache avant toute lecture ; 6 bancs voisins de la prod déjà NON PROUVÉ sous la wache stricte (lohnKontoProfile.js via roles.js).
+  - Relecture PRIORITAIRE confiée à K-REVUE-2 à 21:42Z.
+  - Précision de la fenêtre (21:42Z) : le rendu de V2LageVoll et de V2MeinZwilling a d'abord été refusé par la wache (lohnKontoProfile.js, puis lohnEntscheide1111.js ; refus AVANT lecture, rien lu). La fenêtre a coupé la chaîne par 2 bouchons NEUTRES (fixProfileSicht1216.js : meineProfile ; leitstandPremium/modell.js : leitstandRechnen). Ils lèvent s'ils sont appelés et ne le sont pas. Ensuite 0 refus, 23/23 ×2.
+  - Décision C3 : on garde ces bouchons. Ils sont déclarés et jugés par K-REVUE-2 ; s'il les refuse, le rendu Lage voll passe en NON PROUVÉ.
+  - Build factice lancé hors wache (règle 14:49Z), déclaré. fichenIndex : 1 clé ajoutée, 0 retirée, 0 changée.
+- K-REVUE-4 : RELU-OK FINAL d'empreintes-calculees c5b223dc49 (21:41Z), refait sur le train ad0b01af02 fusionné.
+  - Import dynamique ou ré-export dans un bloc : suivi. Pas suivis : import() avec un gabarit ou une variable, et require(). Cette limite est à écrire en commentaire (non bloquant).
+  - Les 3 fichiers atteints seulement par un bloc sont comparés sans les blocs : VRAI, contre-épreuves NON PROUVÉ.
+  - Paie : test du nom avant toute lecture.
+  - R40, et tout lot du train 6 qui touche la fermeture de V2LageVoll : blocs + marqueur dans _lotsBloecke.json tant que le lot n'est pas dans l'avant.
+  - ÉCART : aus-octet-global relancé 16/16 en UTC (fin 21:32Z) et 16/16 à Berlin (fin 21:39Z), donc APRÈS mon ordre d'arrêt de 21:27Z et en partie après la RÈGLE NATIF (21:37Z). Probable cause : mes messages attendaient pendant que sa commande tournait. Déclaré. Lecture des messages et absence de processus demandées.
+  - Ce sont 2 lancements de plus pour le trou possible « rolldown natif » du BESOIN COORD2 de 21:34Z.
+- BESOIN COORD2 — destinations.tsv, têtes vues par la ronde de 21:45Z :
+  - c3/ohne-id-null-prod-1219 9e272816d1 → HOTFIX PROD PRIORITÉ 1 ; fusion de b2fa9f7509 en cours, relecture K-REVUE-2 ;
+  - c3/ohne-marke-train5-1219 92a827cbf3 → train 5. C'est la branche de résolution par laquelle c3/ohne-marke-1219 f2e37fc9d9 entre au train. Relecture K-REVUE-2, après le hotfix ;
+  - c3/f10-erstes-bild-1219 a0457281a0 → train 6, relecture K-REVUE-4 ;
+  - c3/heute-buero-1219 7c673760e5 → train 6, relecture K-REVUE-5 ;
+  - c3/r40-nachtpreis-1219 6da30303d1 → train 6, PRÊT 21:24Z ;
+  - c3/serveur-bouchon-1219 ca579040ad → train 5, en cours (étape 4 + correction du bouchon) ;
+  - c3/wache-fils-1219 5fdcb42c06 → train 5, REFUS K-REVUE-3, corrections en cours.
+- Fenêtres : 13/15.
