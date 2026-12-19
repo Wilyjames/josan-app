@@ -187,3 +187,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T14:00Z	c3/planspiel-saeubern-prod-1219	225123b4ff	K-PLANSPIEL-SAEUBERN	C3	CONTROLE-OK	-	perf:planspiel_saeubern_spaet_1219	base 1aa1542ff2 (2 commits)
 2026-12-19T14:01Z	c3/bancs-attrape-1219	b76dd3973a	K-ROUGES-C-SUITE	C3	CONTROLE-OK	-	-	base 06bea5e1ad (2 commits)
 2026-12-19T14:07Z	c3/c2-trancher-1219	2631a1a596	K-C2-TRANCHER	C3	CONTROLE-OK	-	-	base caf66bc093 (1 commits)
+2026-12-19T14:11Z	c3/team-ecran-1219	0a26dc30e9	A8	C3	CONTROLE-OK	-	concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219	base 95f36ee9b1 (11 commits)
+2026-12-19T14:11Z	c3/croisement-r48-team-v2-1219	25ea481bd2	A8	C3	REFUS	-	concept:v2_bestand_gemeinsam_1219,concept:v2_dossier_warum_1219,concept:v2_team_ecran_1219,concept:v2_team_unterkunft_1219	ls-remote fa126027cb ≠ 25ea481bd2 ; base 95f36ee9b1 (24 commits)
+2026-12-19T14:11Z	c3/croisement-r6-r8-1219	1f42ff187d	K-R8	C3	CONTROLE-OK	20261219683100_v2_ein_ausfuehrer_1219.sql,20261219691900_v2_ueberwachung_server.sql	concept:v2_ein_ausfuehrer_1219,concept:v2_ueberwachung_server_1219,concept:v2_ueberwachung_server_ansicht_1219	base 06bea5e1ad (17 commits)
