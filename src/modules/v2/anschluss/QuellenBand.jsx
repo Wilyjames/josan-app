@@ -83,7 +83,7 @@ export function QuellenBand() {
 function QuellenZeit({ q, stand, L }) {
   const [liest, setLiest] = useState(false);
   const [versuch, setVersuch] = useState(() => zusatzZuletzt());
-  const z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: maxAlterFuer() }), [q, stand, L]);
+  const mA = maxAlterFuer(), z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: mA }), [q, stand, L, mA]);   // I22 : maxAlterFuer() hors du useMemo, dans ses dépendances (bascule à chaud)
   const neuLesen = () => {
     setLiest(true);
     Promise.resolve(zusatzAnstossen({ sofort: true })).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });

@@ -1,0 +1,22 @@
+# BESOIN COMPTE 1 — zwilling_ereignis_melden (20261213730700, porte du compte 1) : objekt_art NUL → 23502 au lieu de 22023
+# Trouvé par C2-RELECTURE-SQL-C2 (19.12.2026). Banc : src/modules/v2/kanal/__tests__/relecture-sql-c2-1219-pglite.test.js
+#   (it.fails « PORTE C1 · objekt_art NUL → 22023 attendu »).
+# Cause : `p_objekt_art not in (...)` vaut NULL quand p_objekt_art est NUL ; le `if` ne lève rien ; v_id devient NULL ;
+#   `v_id !~ ...` vaut NULL aussi ; l'insert tombe sur la clé primaire (23502, « null value in column id »).
+#   Rien n'est écrit (pas de fuite, pas de ligne) : seul le CODE et le message sont faux (le client voit une erreur
+#   technique au lieu de « Ungültiges Ereignis »).
+# Correctif (2 mots) : coalesce sur objekt_art, et refuser un v_id nul. À FONDRE dans la MÊME migration corrective que
+#   le `frist = greatest(z.frist, excluded.frist)` préparé par C2-PATCHS-SQL (une seule redéfinition de la porte, corps
+#   de 730700 au caractère près + ces deux changements). Le jour de la pose : passer le it.fails en it, et supprimer le
+#   « constat … 23502 » juste en dessous.
+--- a/supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql (corps de la porte)
++++ b/<migration corrective du compte 1>
+@@
+   if coalesce(p_objekt_ref, '') !~ '^[A-Za-z0-9_:.#|-]{1,120}$'
+-     or (p_objekt_art not in ('person', 'schicht', 'baustelle', 'lv_position', 'fahrzeug', 'unterkunft', 'ln', 'dokument', 'projekt')
++     or (coalesce(p_objekt_art, '') not in ('person', 'schicht', 'baustelle', 'lv_position', 'fahrzeug', 'unterkunft', 'ln', 'dokument', 'projekt')
+          and not (p_objekt_art = 'material' and public.zwilling_material_objekt_an())) then
+@@
+   v_id := lower('ereignis:' || p_art || ':' || p_objekt_art || ':' || p_objekt_ref);
+-  if v_id !~ '^[a-z0-9_:.#|-]{3,200}$' then raise exception 'Ungültiges Ereignis' using errcode = '22023'; end if;
++  if v_id is null or v_id !~ '^[a-z0-9_:.#|-]{3,200}$' then raise exception 'Ungültiges Ereignis' using errcode = '22023'; end if;

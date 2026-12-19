@@ -1,6 +1,7 @@
 // ============================================================
 //  C2-MAQUETTE (lot 29) · écran Choix (c2-ecran-choix, concept 7.5 + 8.2) contre la maquette (MAQUETTE.md, Vergleich).
 //  Le VRAI hôte V2Vergleich (copie), clés concept:v2_ecran_vergleich_1217 + concept:v2_inverse_1219 + concept:v2_ecran_choix_1219
+//  + concept:v2_faisable_1219 (la carte 7.5 passe par la porte du moteur, I51)
 //  AN, profil chefin (mitChoix par-dessus mitStrategie), 390 et 1440, clair et sombre : cadres « neu · V2 », choix par boutons
 //  (aria-pressed, jamais <select>), trois niveaux de certitude, coûts « nicht gemessen », clavier, contrastes, pas de px,
 //  pas de défilement en largeur, aucun réseau. Données INVENTÉES (Übung).
@@ -16,7 +17,8 @@ import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 import { V2Vergleich } from "src/modules/v2/ansicht/V2Vergleich.jsx";
 window.__zeigen = (drole) => {
-  const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_inverse_1219": "an", "concept:v2_ecran_choix_1219": "an" };
+  // C2-FAISABLE-ROUGE (I51) : la carte 7.5 rappelle le moteur de la demande par sa porte → sa clé « an » aussi.
+  const karte = { "concept:v2_ecran_vergleich_1217": "an", "concept:v2_inverse_1219": "an", "concept:v2_ecran_choix_1219": "an", "concept:v2_faisable_1219": "an" };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole }));
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));

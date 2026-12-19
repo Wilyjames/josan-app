@@ -143,7 +143,7 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
   });
   it("seul l'écran V2Tafel (déjà derrière ses deux clés) importe wahrheit06, et seulement via v2Wahrheit06An()", () => {
     const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !/\/modell\/wahrheit06(Schalter)?\.js$/.test(p));
-    expect(code.filter((p) => readFileSync(p, "utf8").includes("wahrheit06")).map((p) => relative(SRC, p)).sort())
+    expect(code.filter((p) => /from\s+["'][^"']*wahrheit06/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p)).sort())
       .toEqual(["modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js"]);
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, { luecke })");
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("const luecke = v2Wahrheit06An();");
@@ -152,5 +152,14 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
     const r = reinheit(join(MODELL, "wahrheit06.js"), { erlaubtUnter: V2 });
     expect(r.verboten).toEqual([]);
     expect(r.dateien.filter((p) => /lohn|woche\.js$|vertretungQuelle|lohnPruefung/i.test(p))).toEqual([]);
+  });
+});
+
+// C2-MUTATION-BANCS (I44) : R1 Math.round → Math.floor restait vert (les cas tombaient juste). Cas où l'arrondi compte.
+describe("C2-MUTATION-BANCS · concept 6.6 · arrondi au dixième le plus proche", () => {
+  it("plan 10 Std., messbar 7,34 Std. : 2,7 Std. ohne Messung (pas 2,6)", () => {
+    const s = messbarkeitSatz({ planStunden: 10, messbarStunden: 7.34, belegtStunden: 7.34 });
+    expect([s.ohneMessung, s.abgleichOffen]).toEqual([2.7, 0]);
+    expect(s.text).toContain("2,7 Std. bleiben ohne Messung.");
   });
 });

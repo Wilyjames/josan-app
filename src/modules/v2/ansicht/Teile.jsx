@@ -3,10 +3,10 @@
 //  « Kopie », la pastille de verdict (icône + mot + id, jamais la couleur seule) et le bloc de verdict.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { V2E_CSS } from "./stil.js"; import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { V2E_CSS } from "./stil.js"; import { v2ZugangAn, ZUGANG_CSS } from "./zugang.js"; import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */
 
-export const V2Stil = () => <style>{V2E_CSS}</style>;
+export const V2Stil = () => <style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style>;   /* concept:v2_zugang_1219 (AUS : la feuille d'avant, à l'octet) */
 export const NeuMarke = () => <span className="v2e-marke" data-v2-neu="">{tt("neu · V2")}</span>;
 
 const WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };

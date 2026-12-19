@@ -11,8 +11,8 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { v2ChoixAn } from "./schalter.js";
-import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige } from "./choixWelt.js";
-import { STUFE_TEXT } from "../../szenario/anfrage.js";
+import { v2AbwaegungRangAn } from "../rang/schalter.js";
+import { gewissheitTafel, abwaegungTafel, VORRANG, VORRANG_STANDARD, anzeige, STUFE_TEXT } from "./choixWelt.js";
 
 const STUFEN = [3, 2, 1];
 /** C2-MAQUETTE : au bureau, les variantes côte à côte (maquette, Vergleich) — libellé et valeur restent proches. */
@@ -21,6 +21,7 @@ const CHOIX_CSS = "@container v2e (min-width:46rem){.v2e .v2c-reihe{display:grid
 export function Gewissheit() {
   const [fuhrpark, setFuhrpark] = useState(true);
   const t = useMemo(() => gewissheitTafel({ fuhrparkGelesen: fuhrpark }), [fuhrpark]);
+  if (!t) return null;   // concept:v2_faisable_1219 AUS : le moteur de la demande est éteint, la carte 7.5 n'est pas montrée
   const g = t.gewissheit;
   return (
     <div className="v2e-karte v2e-neu" data-choix="gewissheit" data-fall={g.fall} data-stufe={g.stufe}>
@@ -53,7 +54,8 @@ export function Gewissheit() {
 
 export function Abwaegung() {
   const [vorrang, setVorrang] = useState(VORRANG_STANDARD);
-  const t = useMemo(() => abwaegungTafel({ vorrang }), [vorrang]);
+  const rangAn = v2AbwaegungRangAn();   // C2-ABWAEGUNG-RANG : AUS → même calcul qu'avant
+  const t = useMemo(() => abwaegungTafel({ vorrang, rang: rangAn }), [vorrang, rangAn]);
   return (
     <div className="v2e-karte v2e-neu" data-choix="abwaegung" data-vorrang={t.vorrang}>
       <NeuMarke />

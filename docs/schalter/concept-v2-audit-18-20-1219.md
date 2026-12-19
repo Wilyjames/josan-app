@@ -5,7 +5,7 @@
 Les calculs de `src/modules/v2/audit1820/` sont PURS et ne lisent aucune clé. Aucun fichier hors `audit1820/` ne les importe :
 clé AUS → app identique à l'octet (banc `src/modules/v2/audit1820/__tests__/audit-18-20.test.js`).
 
-**Rückweg** : clé absente ou ≠ "an" → personne n'appelle `audit1820/` ; `ressourcen/betten.js`, `gedaechtnis/nutzen.js` et `messen/` restent seuls, non modifiés.
+**Rückweg** : clé absente ou ≠ "an" → personne n'appelle `audit1820/` ; `ressourcen/betten.js`, `gedaechtnis/nutzen.js` et `messen/` restent seuls, non modifiés. L'app est identique à l'octet (banc `src/modules/v2/audit1820/__tests__/audit-18-20.test.js`, « clé AUS → app identique à l'octet »).
 
 **Profil** : Geschäftsführung (chefin), Administrator (master) und Disposition (einsatzleiter) lesen den simulierten Unterkunftspreis und den Kontext der Bilanz; kein Bildschirm in diesem Lot.
 

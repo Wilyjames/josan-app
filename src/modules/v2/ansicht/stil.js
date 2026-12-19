@@ -92,8 +92,4 @@ button.v2e-vd{cursor:pointer}
 .v2e-vgl-zeile .v2e-stapel{align-items:flex-end}
 .v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-end}
 .v2e table th[scope=row]{font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap}
-@media (max-width:37.5em),(pointer:coarse){.v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}}
-@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}
 `;
-// C2-LANGSAM (F17, 19.12) : au doigt (pointer:coarse), une main, chaque cible V2 mesure ≥ 2.75rem de haut — banc
-// src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js. À la souris : rien ne change.

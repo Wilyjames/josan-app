@@ -16,6 +16,8 @@ import { bettenPruefen } from "../ressourcen/betten.js";
 import { materialPruefen } from "../ressourcen/material.js";
 import { schlechtester, stundenText } from "../kern/index.js";
 import { modellVorbereiten, projektDomaene } from "./modellTeil.js";   // F-branchement : seulement si welt.modell (clé concept:v2_modell_1218)
+import { inventarDomaene, anfahrtDomaene } from "./modellRessourcen.js";   // C2-SOLVEUR (F4) : idem, et seulement pour un engagement qui le demande
+import { v2PerfAn } from "../personal/perfSchalter.js";   // C2-PERF (16.4) : clé concept:v2_perf_1219 ; AUS → `suchen` d'avant, sortie identique à l'octet
 
 export { ZUSTAND };
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -39,7 +41,7 @@ export function gesamtPruefen(welt = {}) {
   const M = welt.modell && typeof welt.modell === "object" ? modellVorbereiten(roh, welt.modell) : null;   // absent = comme avant
   const engagements = M ? M.engagements : roh;
   const p = welt.personal || {};
-  const personal = personalPruefen({ ...p, bedarfe: engagements.map(personalBedarf) });
+  const personal = personalPruefen({ ...p, bedarfe: engagements.map(personalBedarf), ...(v2PerfAn() ? { schnell: true } : {}) });
   const team = (id) => personal.zuteilungen.filter((z) => z.engagementId === id && !z.zweitfunktion);
   const person = new Map(liste(p.ressourcen).map((r) => [r.id, r]));
 
@@ -68,6 +70,7 @@ export function gesamtPruefen(welt = {}) {
   }
 
   const projekt = M ? projektDomaene(engagements, welt.modell) : null;
+  const inventar = M ? inventarDomaene(engagements, welt.modell) : null, anfahrt = M ? anfahrtDomaene(engagements, welt.modell) : null;
   const jeEngagement = engagements.map((e) => {
     const d = {
       personal: personal.verdikte.find((v) => v.engagementId === e.engagementId) || null,
@@ -75,6 +78,8 @@ export function gesamtPruefen(welt = {}) {
       bett: betten ? betten.verdikte.find((v) => v.engagementId === e.engagementId) || null : null,
       material: material ? material.verdikte.find((v) => v.engagementId === e.engagementId) || null : null,
       ...(projekt ? { projekt: projekt.get(e.engagementId) || null } : {}),
+      ...(inventar && inventar.has(e.engagementId) ? { inventar: inventar.get(e.engagementId) } : {}),
+      ...(anfahrt && anfahrt.has(e.engagementId) ? { anfahrt: anfahrt.get(e.engagementId) } : {}),
     };
     const zustaende = Object.values(d).filter(Boolean).map((v) => v.zustand);
     const zustand = schlechtester(zustaende);

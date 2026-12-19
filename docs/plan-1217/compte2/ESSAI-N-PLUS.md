@@ -1,0 +1,194 @@
+# ESSAI-N-PLUS — fusion à blanc des branches c2 sur la pose n (lot interne I45, COORDINATION 2)
+
+19.12.2026. Fenêtre C2-ESSAI-N-PLUS. Branche : `reprise/c2-essai-n-plus-1219`. **C'est un essai, pas une pose.**
+Pour : B (compte 1). B peut reprendre cette branche telle quelle, ou rejouer l'ordre ci-dessous.
+
+Départ : `origin/reprise/pose-1218-n-essai` @ `d740a110be` (contient `de296ca9b4`).
+Aucun fichier de paie ouvert. Générés régénérés par leur script :
+`node scripts/zwilling-fichen-index.mjs` (fichenIndex.json), `node scripts/messung-schalter-manifest.mjs` (schalterManifest.json),
+`node scripts/v2-registre/registre.mjs` (REGISTRE-LIVRAISON.md).
+
+## Fusions, conflits et résolutions
+
+### ① `reprise/c2-integration-1219` @ `3fe2e0148c` — 13 conflits
+| fichier | résolution |
+|---|---|
+| `docs/schalter/ETAT-CIBLE.json` | union par (quelle, cle) : n contient déjà les 435 entrées d'integ (443 ⊃ 435), en-tête identique → version n à l'octet |
+| `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js` (NACH) | union triée : 447 (n) ∪ 436 (integ) = 447 → version n à l'octet |
+| `src/__tests__/design.klassen-existieren.test.js` | n (sa ligne contient celle d'integ + les feuilles Planspiel `innen/ansicht`, `_spezial`, `liste/stil`) |
+| `src/modules/v2/ansicht/V2Krise.jsx` l.13 | une seule ligne d'imports : n + `import { fristenDazu } …` d'integ (union, 0 ligne ajoutée) |
+| `src/modules/v2/ansicht/V2Vergleich.jsx` l.13 | une seule ligne d'imports : n (`trancheVergleichDazu`) + `import { mitBerichtZeile } …` d'integ (union, 0 ligne ajoutée) |
+| `docs/schalter/concept-v2-audit-10-4-1219.md` (add/add) | integ (suite I28) |
+| `docs/schalter/concept-v2-pilot-1218.md` | integ : Profil (écran Pilot monté par integ) et Rückweg (PilotBrancheTor) sont ceux de l'arbre fusionné ; le Rückweg de n (« aucun importeur ») n'est plus vrai après ① |
+| `docs/schalter/concept-v2-bestaetigung-verantwortlich-1219.md` (add/add) | n (F37 intégré par la fenêtre P dans KriseChronik, plus de patch) |
+| `ansicht/verantwortlich/KriseVerantwortlich.jsx` (add/add) | code d'integ (correctif B-V1 : focus rendu au bouton, `useRef`) + en-tête de n (l.3 et l.8 : « branché par la fenêtre P ») |
+| `ansicht/verantwortlich/__tests__/bestaetigung-verantwortlich-1219.test.jsx` (add/add) | n (banc sur le vrai KriseChronik intégré, base `cea0b203ea`) |
+| `ansicht/verantwortlich/__tests__/bestaetigung-verantwortlich-1219-chromium.test.js` (add/add) | n (vrai KriseChronik) |
+| `zwillingRegler/leitstand/fichenIndex.json` | script |
+| `zwillingRegler/messung/schalterManifest.json` | script |
+| `docs/v2-1216/REGISTRE-LIVRAISON.md` (pas en conflit, mais périmé après fusion) | script |
+
+### ② `reprise/c2-rouges-base-1219` @ `ad4ec5687a` (⊃ `f7855771c0`) — 6 conflits
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/Teile.jsx` l.6 | union des imports : ligne de n + `import { v2ZugangAn, ZUGANG_CSS } from "./zugang.js";` (0 ligne ajoutée) |
+| `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l.23 | union des imports : ligne de n + `import { v2ZugangAn, ZUGANG_LAGE_CSS } from "../zugang.js";` (0 ligne ajoutée) |
+| `src/modules/v2/propagation/zyklus.js` | version ① (zyklus-pur : `./wirkungRegeln.js`) ; **et** `propagation/__tests__/zyklus-1219.test.js` remis à ① aussi (fusionné sans conflit, mais il testait le correctif de ②, `spur.niveau`, qui n'est plus là) |
+| `src/modules/v2/zeit/__tests__/zeit.test.js` hunk 1 (Leitstand, ReglerSeite) | n (mêmes cibles + `warum/kachelWeg.js`, `BedingungenLibell.jsx`) |
+| `src/modules/v2/zeit/__tests__/zeit.test.js` hunk 2 | union : lignes de n (MeinZwillingD1, quartiere, FallNacht, FallEinheiten) + `"src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"]` de ② |
+| fichenIndex.json, schalterManifest.json, REGISTRE | scripts |
+
+### ③ `reprise/c2-recette-an-1219` @ `a256184cca` — 1 conflit
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/zeit/__tests__/zeit.test.js` (bloc useC2Quellen) | ligne de ② (`"src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"]`, règle de convergence) ; le reste de ③ gardé (table `module`, etc.). La ligne `V2_HOSTS[ReglerSeite].push("ansicht/zwilling/V2Zwilling.jsx")` de ③ est retirée : n la déclare déjà dans la liste (doublon). zeit.test : 33/33 UTC. |
+
+### ④ `reprise/c2-pilot-p3-1219` @ `cc7e048099` — 2 conflits
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx` (corps de `PilotBranche`) | union : jour `tag` et dépendance `[echt, stand, tag]` de B-P1 (relecture-c2-ecrans, via ①) + `p3Schalter`/`p3` et `brancheModell({…, befunde, p3Quellen})` de ④ (+2 lignes, fichier c2). Bancs pilot-branche-1219 13/13, relecture-pilot-branche-1219 2/2 (UTC). |
+| fichenIndex.json | script |
+
+**Conflit de sens (sans marqueur)** : `pilot/__tests__/pilot-p3-1219.test.jsx` est vert sur sa branche (16/16) mais **rouge après fusion (8/16)** :
+la pose n contient `50749f54ae` (B, « PILOT cohérence ») qui ajoute un 5e motif de suspension `pilotErzeugtAkt` à `pilot1218.js AUSSETZ_GRUENDE`.
+`p3Messung.js` ne mesure que 4 motifs → `nichtGemessen` = 5 au lieu de 4, et 2 « nicht gemessen » au lieu de 1. Correctif c2 (voir tableau des rouges).
+
+### ⑤ `reprise/c2-168-appelant-1219` @ `9b3f90e410` — 1 conflit
+| fichier | résolution |
+|---|---|
+| fichenIndex.json | script |
+
+### ⑥ `reprise/c2-kontinuitaet-experte-1219` @ `552a36ae5a` — 3 conflits
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/zwilling/BueroEcht.jsx` (imports) | union : `bueroTor.js` (garde 403, via ①) + `kontinuitaet.js` / `Kontinuitaet.jsx` (⑥) |
+| `src/modules/v2/ansicht/zwilling/V2Zwilling.jsx` (modes unternehmen / karte) | union : les deux lignes de n/① (`reel ? <UnternehmenEcht/> : …`, `reel ? <KarteEcht/> : …`) + la ligne `<Fachleute …/>` de ⑥ |
+| fichenIndex.json | script |
+
+Bancs zwilling (UTC) après ⑥ : d2 21/21, 403-c2 8/8, finition 15/15, audit 14/14, suite 14/14, reel 24/24, graphe 17/17, kontinuitaet-experte 28/28, echt 16/16.
+
+### ⑦ `reprise/c2-zugang-c1-1219` @ `0e97524152` — 5 conflits
+Deux clés d'accessibilité se croisent : `concept:v2_zugang_1219` (②, rouges-base) et `concept:v2_zugang_c1_1219` (⑦). Les deux sont gardées.
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/Teile.jsx` l.6–9 | union des imports (`zugang.js` de ② ; `ZugangC1Stil` de ⑦ sur la ligne 7) ; `V2Stil = () => <><style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style><ZugangC1Stil /></>` (les deux clés AUS : même `<style>`, `ZugangC1Stil` rend null) |
+| `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l.14 | union des imports : `ArbeitsstandMarke` (n) + `lageKetteStil` (⑦) |
+| `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l.127 | `style={v2ZugangAn() ? undefined : lageKetteStil()}` (② AN → la feuille ZUGANG ; sinon ⑦ : AN → feuille c1, AUS → `LAGE_KETTE_ALT`, le style d'avant à l'octet) |
+| `src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js` (add/add) | version de n/① (contrôle de date AAAA-MM-JJ en plus ; règle « h » qui ignore `key: "24h"`) |
+| fichenIndex.json, schalterManifest.json, REGISTRE | scripts |
+
+### ⑧ (en plus) `reprise/c2-rouges-pose-n-1219` @ `1b0bcb74f4` (F54 `8642a057a3` + t12 + pilot-173-174) — 1 conflit
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/pilot/__tests__/pilot-173-174.test.js` (phase pilot) | ⑧ : `von: 10` (6 clés C2 + 4 Lage du compte 1 ajoutées au plan par ⑧) |
+
+Après ⑧ : pilot-173-174 16/17 — 4 fiches arrivées par ④⑤⑥⑦ n'ont pas de clé dans `pilot/plan.js` : `concept-v2-pilot-p3-1219`, `concept-v2-neuberechnen-1219`,
+`concept-v2-kontinuitaet-experte-1219`, `concept-v2-zugang-c1-1219` (voir rouges).
+
+### ⑨ (en plus) `reprise/c2-r10-503600-n-1219` (F55) — **pas poussée** au moment de l'essai (ls-remote vide) : non fusionnée.
+
+## Bilan des fusions
+8 fusions (① → ⑦ + ⑧ rouges-pose-n) ; **30 conflits, 30 résolus** (① 13, ② 6, ③ 1, ④ 2, ⑤ 1, ⑥ 3, ⑦ 5, ⑧ 1). F55 (`c2-r10-503600-n-1219`) pas encore poussée.
+Conflits de sens sans marqueur, trouvés aux bancs : `pilot-p3-1219` (5e motif de B), `pilot-1218` (p3Messung importe pilot1218), `zeit.test` et `architektur-16-1-2` (neuBewertung168 de ⑤).
+
+## Contrôles sur la tête de l'essai (`d0fb2150d5` + ce document)
+- **keine-paie** : 351/351 UTC, 351/351 Europe/Berlin ; grep `failed|skipped|:: *$` vide.
+- **Graphe paie** (`node scripts/c2-paie/graphe.mjs --check --base origin/reprise/pose-1218-n-essai`) : 53 chaînes, **0 fautive**. Aucun fichier de paie ouvert.
+- **hf-ios** : garde-statique 3/3, regex-ohne-lookbehind 16/16, kompat-polyfills 9/9, UTC et Berlin.
+- **Bancs**, chaque fichier seul, `--maxWorkers=1`, UTC puis Europe/Berlin (mêmes résultats dans les deux fuseaux) :
+  - les 45 bancs de CONTROLE-POSE-N : la liste n'est pas écrite dans le rapport ; reconstituée = 37 bancs du delta déjà sur n + les 7 nommés au § 4a
+    (lot6-konvergenz, warum-dossier-aus, architektur-16-1-2, sicht-1218, t12-etat-cible-pglite, keine-paie, c2-fichen pruefen) = **44 fichiers : 33 verts, 11 rouges** ;
+  - les 42 bancs nouveaux du delta : **36 verts, 6 rouges** ;
+  - en plus, trouvé en vérifiant les écrans zwilling : `ergebnis-1218` rouge.
+  - Rouges déjà rouges sur la pose n pure (`d740a110be`, UTC) : c2-fichen, chiffres-einsatz, sicht-1218, montages-c2, liste-karte, warum-dossier-aus, architektur-16-1-2, pilot-173-174, zeit.test.
+- **Build factice** (11 variables `VITE_SUPABASE_*` = `https://faux.supabase.co`, `npx vite build`) : OK, **161 assets** (≤ 400), hôtes supabase dans dist : `faux.supabase.co` seul
+  (+ `bank.supabase.co`, sentinelle de test dans une liste d'hôtes refusés, pas un hôte réel) → **0 hôte réel**.
+
+## Rouges qui restent (18)
+| # | banc | cause | propriétaire | fenêtre qui le corrige |
+|---|---|---|---|---|
+| 1 | `pilot/__tests__/pilot-p3-1219.test.jsx` (8/16) | pose n (`50749f54ae`, B) ajoute le 5e motif `pilotErzeugtAkt` à `pilot1218.js` ; `p3Messung.js` n'en mesure que 4 → 5 « nicht gemessen » au lieu de 4 | c2 | C2-PILOT-P3 (mesurer `pilot_erzeugt_akt`, ou le dire « nicht gemessen » et ajuster le banc) |
+| 2 | `pilot/__tests__/pilot-1218.test.js` (1/16) | `pilot/p3Messung.js` (④) importe `pilot1218.js` ; la liste des importeurs autorisés n'a que PilotBranche.jsx et branche.js | c2 | C2-PILOT-P3 (ajouter p3Messung.js à la liste, avec sa raison) |
+| 3 | `pilot/__tests__/pilot-173-174.test.js` (1/17) | 4 fiches sans clé dans `pilot/plan.js` SCHLUESSEL : pilot-p3, neuberechnen, kontinuitaet-experte, zugang-c1 (arrivées par ④⑤⑥⑦ après ⑧) | c2 | C2-ROUGES-POSE-N (4 clés au plan ; revoir `von: 10`) |
+| 4 | `scripts/c2-fichen/__tests__/pruefen.test.js` (1/7) | 5 fiches avec manque : « Rückweg : App identisch » (bestaetigung-verantwortlich, kontinuitaet-experte, neuberechnen, zugang-c1) ; « was in der Datenbank bleibt » (ressource-rueckkehr) | c2 | C2-ROUGES-POSE-N (compléter les 5 fiches) |
+| 5 | `v2/zeit/__tests__/zeit.test.js` (1/33) | `zeit/neuBewertung168.js` (⑤) importe `src/lib/schalterKarte.js` et `anschluss/neuberechnen.js` (→ dossier → autopilotRessourcen) : le module zeit doit rester pur | c2 | C2-168-APPELANT (sortir neuBewertung168 de zeit/, ou injecter la clé et le calcul) |
+| 6 | `v2/architektur/__tests__/architektur-16-1-2.test.js` (2/97) | (a) arête `zeit/neuBewertung168.js → anschluss/neuberechnen.js` (⑤) ; (b) arête `ressourcen → personal` (`ressourcen/rueckkehr.js` F30, déjà sur n) non écrite au §1b | c2 | (a) C2-168-APPELANT ; (b) C2-RESSOURCE-RETOUR (porte ou §1b à jour) |
+| 7 | `anschluss/__tests__/sicht-1218.test.js` (1/17) | `ansicht/zwilling/echt.js` et `ansicht/zwilling/reel.js` lisent echt/lage hors LAUF_LESER (rouge aussi sur n, integ, rouges-base) | c2 (liste dans `anschluss/sicht.js` = zone compte 1) | C2-ROUGES-POSE-N : passer par la porte unique ; sinon BESOIN COMPTE 1 (V2-RACCORD) : les 2 fichiers dans LAUF_LESER avec raison |
+| 8 | `ansicht/__tests__/montages-c2-1219.test.jsx` (1/8) | `V2LageKopf.jsx` : 6 lignes changées > 4 contre la base `9f927aafe1` (lignes complétées par V2-MZ lot C du compte 1 dans n) ; vert sur integ seule | c2 | C2-ROUGES-POSE-N (base du banc = pose n, ou compter les lignes compte 1 à part) |
+| 9 | `karte/__tests__/liste-karte-1219.test.jsx` (1/9) | rendu Lage clé AUS ≠ V2LageVoll « d'avant » (la base du banc ne connaît pas les ajouts de n) ; vert sur integ seule | c2 | C2-LISTE-KARTE (base = pose n) |
+| 10 | `karte/__tests__/liste-karte-1219-chromium.test.js` (2/4) | même cause que 9, dans Chromium | c2 | C2-LISTE-KARTE |
+| 11 | `warum/__tests__/warum-dossier-aus-1218.test.jsx` (3/4) | empreinte sha256 du rendu AUS figée sur rouges-base seule (15915 o) ; arbre fusionné : 15948 o (ajouts de n et integ dans la Lage) ; vert sur rouges-base seule | c2 | C2-ROUGES-BASE (refiger l'empreinte sur la tête fusionnée, après revue du diff de rendu) |
+| 12 | `chiffres-einsatz-1215.test.jsx` (1/20) | `src/legacy/App.jsx` ≠ la base du banc (App.jsx changé dans n par le compte 1) ; sur n : 2 rouges, ② en règle 1 | c2 | C2-ROUGES-BASE (base du banc = pose n ; styles.js, § 4b n°5) |
+| 13 | `v2/__tests__/paie-garde-graphe-1219.test.js` (1/5) | contre `pose-1217-l` : `src/__tests__/vitesse-1218/week-einsaetze-gemerkt.test.js` (banc du compte 1) importe `src/lib/woche.js` en direct. Contre pose n : 0 fautive | c2 | C2-PAIE-GARDE (base du banc = pose n ; la chaîne est un banc du compte 1, pas une modification de paie — **ne pas** l'exclure) |
+| 14 | `ansicht/__tests__/zugang-1219.test.jsx` (1/7) | `ansicht/stil.js` et `lage/stil.js` ≠ ceux de pose-1217-l (changés par pose m P `76a0f941e5`, pose n) | c2 | C2-ZUGANG (base = pose n) |
+| 15 | `zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` (1/4) | empreintes AUS figées sur pose m ; lageVoll a changé (ajouts de n, ②, ⑦) | c2 | C2-ZUGANG-C1 (refiger sur la tête fusionnée) |
+| 16 | `inverse/__tests__/inverse-reel-1219.test.jsx` (1/20) | « V2Vergleich.jsx inchangé » : n (`trancheVergleichDazu`) et integ (`mitBerichtZeile`) ont complété sa ligne d'imports | c2 | C2-INVERSE-REEL (base = pose n) |
+| 17 | `inverse/__tests__/doublon-strategie-1219.test.js` (1/11) | la copie de comparaison de `zwilling/echt.js` (partie Strategie) a divergé : `3482bb771c` (fix:v2_wochen_montag_1218) dans n | c2 | C2-INVERSE-REEL (reprendre la copie de n) |
+| 18 | `ergebnis/__tests__/ergebnis-1218.test.jsx` (1/5) | « aucun fichier hors ergebnis/ n'importe l'écran » : 2 bancs c2 l'importent (`rechte-v2-weitere-1219.test.jsx`, `c2-zugang-1219-chromium.test.jsx`) | compte 1 (banc) | BESOIN COMPTE 1 (P) : ignorer les `__tests__` dans ce compte ; sinon c2 : les 2 bancs passent par V2Zwilling |
+
+Totaux : **18 rouges — c2 17, compte 1 1** (le 7 a une ligne possible en zone compte 1, compté c2).
+Aucun rouge ne touche la paie ; aucun ne change l'app clé AUS hors des bancs « à l'octet » dont la base est ancienne (9, 10, 11, 14, 15, 16, 17).
+
+## Pour B (compte 1)
+Reprendre `reprise/c2-essai-n-plus-1219` (tête poussée), ou rejouer l'ordre ① → ⑧ ci-dessus sur la pose n avec les mêmes résolutions.
+Points à regarder en premier : V2Krise/V2Vergleich/Teile/V2LageVoll (une ligne d'imports chacune, 0 ligne ajoutée), zyklus.js = ①, deux clés zugang gardées.
+
+## Reprise 2 (têtes à jour envoyées par la COORDINATION 2)
+Fusionnées sur `7e0e41d19a`, dans cet ordre :
+- ⑤' `c2-168-appelant-1219` @ `1e0c4e75f3` (neuBewertung168 pur) — 0 conflit.
+- ②' `c2-rouges-base-1219` @ `aaa9e835d5` — 0 conflit.
+- ⑧' `c2-rouges-pose-n-1219` @ `85864e4dd9` — 0 conflit.
+- ⑨ `c2-r10-503600-1219` @ `e5598fdc15` (F55 ; la branche s'appelle `…-1219`, pas `…-n-1219`) — 6 conflits :
+  | fichier | résolution |
+  |---|---|
+  | `docs/schalter/ETAT-CIBLE.json` | union par (quelle, cle) : n ⊇ F55 → version de l'essai |
+  | `vertretung-pglite.test.js` (NACH) | union triée : 447 ∪ 446 = 447 → version de l'essai |
+  | `src/lib/zwilling/__tests__/g6-inverse-gardes-1204-pglite.test.js` (SANS_AUCH) | union triée : + `20261219503600_v2_chat_ereignis.sql` (F55) |
+  | `src/__tests__/design.klassen-existieren.test.js` | version de l'essai (les `lesen()` de F55 ⊆ ceux de l'essai) |
+  | fichenIndex.json, schalterManifest.json (+ REGISTRE) | scripts |
+- `c2-recette-an` 8ac46e10ac : déjà dans l'essai (via ③) ; ligne chatHost.js de rouges-base gardée.
+- ⑩ `c2-stil-cle-1219` @ `3c916207e1` (F53) — 5 conflits, résolution de STIL-CLE (= déjà celle de ⑦ dans l'essai) :
+  | fichier | résolution |
+  |---|---|
+  | `ansicht/Teile.jsx` | essai : `V2Stil = () => <><style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style><ZugangC1Stil /></>` + les 2 imports |
+  | `ansicht/lage/V2LageVoll.jsx` | essai : `style={v2ZugangAn() ? undefined : lageKetteStil()}` + les 2 imports |
+  | `pilot/plan.js` | essai (les clés de F53 ⊆ celles de l'essai) |
+  | fichenIndex.json, schalterManifest.json (+ REGISTRE) | scripts |
+
+### Contrôles après la reprise 2 (tête `00328b401a` + ce paragraphe)
+- keine-paie 351/351 UTC + Berlin ; graphe paie contre pose n (`e1a1bffb40` à ce moment) : 54 chaînes, **0 fautive** ; hf-ios garde-statique 3/3 et lookbehind 16/16 ;
+  t12-etat-cible 6/6, g6-inverse-gardes 10/10, vertretung-pglite 24/24 ; build factice 161 assets, 0 hôte réel.
+- **Devenus verts** : `zeit.test` 33/33, `architektur-16-1-2` 97/97 (les deux arêtes ont disparu, y compris ressourcen → personal), `neuberechnen-1219` 13/13, `purete-168-1219` 17/17.
+  → les rouges **5** et **6** du tableau sont réglés.
+- **Restent 16 rouges**, mêmes causes qu'au tableau (n° 1–4, 7–18), UTC et Berlin identiques. pilot-173-174 : toujours les 4 fiches sans clé ; c2-fichen : toujours les 5 fiches.
+  Totaux : **16 rouges — c2 15, compte 1 1** (ergebnis-1218).
+- La pose n a avancé à `e1a1bffb40` pendant l'essai : **non fusionnée** ici (l'essai part de `d740a110be`).
+
+---
+
+# ESSAI-N-PLUS 2 — recalage sur la pose n `e1a1bffb40` (branche `reprise/c2-essai-n-plus-2-1219`)
+
+Demandé par la COORDINATION 2 le 19.12 vers 01:00 UTC. Pose n vérifiée par ls-remote : **`e1a1bffb40`** (101 commits de plus que `d740a110be`).
+Têtes du moment : integration **`ca2878e495`** (⊃ rouges-base `aaa9e835d5`, paie-jsx, bancs-paie-coupe, einmal-pur, garde-hotes, preuves-lignes, solveur-reprise, faisable-rouge…),
+rouges-base `aaa9e835d5`, recette-an `a256184cca`, pilot-p3 `cc7e048099`, 168-appelant **`1e0c4e75f3`** (remplace `9b3f90e410`), kontinuitaet `552a36ae5a`,
+zugang-c1 **`c6ed9a0a3b`**, rouges-pose-n **`85864e4dd9`** (finale), stil-cle `3c916207e1`. F55 : non prise (fenêtre F55-RESTE en cours).
+« reprise essai 1 » = résolution recopiée du commit de l'essai 1, après contrôle que ni n ni la branche n'ont changé ce fichier depuis.
+
+### ①₂ `c2-integration-1219` @ `ca2878e495` — 19 conflits
+| fichier | résolution |
+|---|---|
+| ETAT-CIBLE.json | union par (quelle, cle) : n (458 entrées… en-tête n) ⊇ integ → n |
+| vertretung-pglite.test.js (NACH) | union triée 458 ∪ 436 = 458 → n |
+| design.klassen-existieren.test.js | n (lesen() d'integ ⊆ n) |
+| V2Krise.jsx l.13 | n + `import { fristenDazu } …` (union, 0 ligne ajoutée) — comme essai 1 |
+| V2Vergleich.jsx l.13 | n + `import { mitBerichtZeile } …` — comme essai 1 |
+| Teile.jsx l.6 | n + `import { v2ZugangAn, ZUGANG_CSS } from "./zugang.js";` (rouges-base est maintenant dans integ) — comme ② de l'essai 1 |
+| lage/V2LageVoll.jsx l.23 | n + `import { v2ZugangAn, ZUGANG_LAGE_CSS } …` — comme ② de l'essai 1 |
+| zeit.test.js (2 hunks) | hunk 1 : n ; hunk 2 : union (lignes de n + ligne `useC2Quellen.js → ansicht/kanal/chatHost.js`) — comme ② de l'essai 1 |
+| concept-v2-audit-10-4-1219.md, concept-v2-pilot-1218.md | integ — reprise essai 1 |
+| concept-v2-bestaetigung-verantwortlich-1219.md, bestaetigung-verantwortlich-1219(.test.jsx, -chromium.test.js) | n — reprise essai 1 |
+| verantwortlich/KriseVerantwortlich.jsx | code integ (B-V1) + en-tête n — reprise essai 1 |
+| **nouveau** `scripts/c2-403/scan.mjs` (add/add) | fusion 3 voies sur la base F46 `62c3588f92` : gardes client de n (ROUGES 403 : `clientGarden`, `istClientGarde`) + options `branche`/`gegen` et `tabNamen` d'integ (C2-403-C2) ; seule ligne en conflit : la signature de `scannen`, prise d'integ (⊇) |
+| **nouveau** `scripts/c2-403/__tests__/c2-403-scan.test.mjs` (add/add) | fusion 3 voies sur `62c3588f92`, sans conflit : monde sans `fix_403_rest` (n) + mutations C2-MUTATION-BANCS (integ) |
+| **nouveau** `v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js` (add/add) | fusion 3 voies sur `3ad87d1cc7` : = n (patch C2-PATCHS-SQL 07 appliqué par DOSSIER, `it`/`it.fails` inversés ; integ n'a rien changé depuis) |
+| fichenIndex, schalterManifest, REGISTRE | scripts |

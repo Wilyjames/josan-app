@@ -6,8 +6,9 @@
 **Empfehlung: an** (moteur pur, calcul sur copie, rien n'est écrit ; prêt à allumer après la pose du compte 1).
 
 **Rückweg** : clé absente ou ≠ "an" → les 3 entrées de `src/modules/v2/szenario/anfrageTor.js` rendent `null` ;
-aucun écran n'importe `anfrage.js` ni `anfrageTor.js` (banc `szenario/__tests__/faisable-1219.test.js`), l'app est
-identique à l'octet. Aucune donnée, aucun stockage, aucune migration, aucun signal.
+aucun écran n'importe `anfrage.js` ; un seul écran passe par la porte `anfrageTor.js` — `ansicht/choix/choixWelt.js`
+(C2-ECRAN-CHOIX, concept 7.5, exception nommée du banc `szenario/__tests__/faisable-1219.test.js`) : clé AUS → sa carte
+« Wie sicher ist die Antwort? » n'est pas montrée. L'app est identique à l'octet. Aucune donnée, aucun stockage, aucune migration, aucun signal.
 
 **Ce que fait la clé** (concept 7.1, 7.2, 7.5 ; lot C2-FAISABLE du compte 2) :
 - 7.1 — une demande en six parties (engagements protégés, besoins nouveaux, période, état de référence, contraintes,
