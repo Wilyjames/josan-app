@@ -88,3 +88,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 77 | dossier-a2-entscheidung (écran créer/prüfen/décider un dossier, clé concept:v2_entscheidung_anlegen_1219) | 0bc4298ac0 | DOSSIER | base 50213c418f (n°49) |
 | 78 | c2 patchs pose-m-bloquant 02-gefahr, 03-gen-lookbehind, 04-garde-json (git am, ordre) | 4932e2de99 (docs) | compte 2 → B | 01 va dans la pose m (RECETTE) |
 | 79 | c-fichen (7 Rückweg des fiches compte 2, docs) | 723d616907 | C | |
+| 27b | rouges-403 suite (diag-1119 : import JSON fix403 retiré) | b19a244ce1 | ROUGES | par-dessus 17df74ae46 déjà fusionné ; 35 bancs chromium en cours |
