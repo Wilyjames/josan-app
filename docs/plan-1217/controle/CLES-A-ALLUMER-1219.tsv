@@ -1,0 +1,77 @@
+cle	etat_prod	proprietaire	controle_avant_allumage	statut
+autopilot:geld_1214	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+concept:v2_assistent_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_audit16_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_audit_terrain_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_audit_zwilling_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_bedingungen_libell_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_befund_l2_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ecran_dossier_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ecran_lage_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ecran_lage_voll_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ecran_mz_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ecran_terrain_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ecran_wochenplan_1217	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_ereignisse_r10_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_lage_gesten_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_lage_kopf_details_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_libellen_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_quellen_zeit_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_signal_zustaende_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_signale_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_terrain_l1_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_warum_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+concept:v2_zwilling_echt_1218	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+dossier:entscheidung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+fix:v2_bestaetigt_ungelesen_1219	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+fix:v2_leitung_kennung_1219	aus/absente	C2/V2	correctif cibles 2.75rem + visuel --paket R0+R1+R2 (6 profils, 390/1280, clair/sombre) = 0 relevé ; cross QUELLEN 11:23Z VERT	A CONTROLER
+innen:baustelle	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+lauf:abgebrochen	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+netz:erinnerung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+netz:gf	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+netz:leitung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+netz:vertretung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+perf:lauf_worker_1218	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+planspiel:ablauf_innen_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:audit_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:baustellen_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:design_premium_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_ansicht_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_antraege_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_baustelle_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_berichte_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_fahrgemeinschaft_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_finanzen_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_fuhrpark_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_kommunikation_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_kraftstoff_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_material_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_mitarbeiter_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_profile_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_qm_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_signale_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_unterkunft_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_verwaltung_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_wochenplan_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:innen_zwilling_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:jumeau_live_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:katalog_1217_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:ohne_maquette_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:pupitre_1217	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:pupitre_motor_1217	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:pupitre_regeln_1217	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:pupitre_stopp_1217	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:quartier_autopilot_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+planspiel:quartiere_echt_1218	aus/absente	C2/PLANSPIEL	visuel Planspiel + planspiel-kreuz clé AN + réserve D3 (A·B·C ERFUNDEN masqué)	A CONTROLER
+tagesbericht:ansicht	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+tagesbericht:schrift	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+tagesbericht:schriftgroesse	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:befund_glocke_ohne_betrag	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:boot_auto_neu_laden	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:ma_schlank	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:outbox_idb	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:read_from	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:schalter_gemerkt	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:schreib_quittung	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+v2:write_to	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER
+zeit:zf_mineurs	aus/absente	C2/QUELLEN	tri : vraie clé ? fiche ? recommandation ? contrôle à faire	A CONTROLER

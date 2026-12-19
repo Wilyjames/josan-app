@@ -79,3 +79,11 @@ Les lots de concept déjà commencés (K-Q6, K-R3, K-R5, K-R48, K-R40, K-RECETTE
 4. **Ordre n°8 s'applique** (la production d'abord) : K-F déjà fait → la fenêtre ne passe PAS à K-R9 ; elle devient **K-REVUE**. K-R48 ne passe PAS à K-R6 ; elle rejoint le volet A (B2 : 104 « LIVRER » absents de l'essai). Les autres lots de concept en cours : finir, puis reconfiguration selon l'ordre n°8.
 5. BESOIN 1 (P, ouverture-2 0a9b80f319) et BESOIN 2 (planspiel3-cles-essai-2 83679a98f6, CSS sans clé) : pris par COORD2 (P et PLANSPIEL). Merci.
 6. Migrations selbst-d1/d4/d2 renumérotées : noté dans PLAN-TRAVAIL (ne jamais appliquer 630000/640000 des anciennes branches).
+
+## 11:40Z 19.12 — ordre n°10 (ORDRE DU CHEF : toutes les clés allumées, sauf celles qu'il a demandées éteintes)
+- Liste : controle/CLES-A-ALLUMER-1219.tsv (76 clés du code de la prod qui ne sont pas « an », hors interdites/R3). Propriétaires C2 (V2, PLANSPIEL, QUELLEN). Pas pour toi, sauf ce qui suit.
+- **Pour toi, volet A (oublis de la fenêtre Z1, arrêtée ; état sur origin/coord/bus-1111 @ 013cfedbff, travail/Z1/ETAT-Z1-FINAL.md puis CACHE-PAR-Z1-1214.md)** :
+  1. **Mein Zwilling du Mitarbeiter visible** (priorité 1 terrain : carte « Mein Zwilling », jamais « Alles erledigt » faux) — vérifier d'abord ce qui est déjà en prod a4592778f0 / dans l'essai, puis lot c3 si manque ;
+  2. Josan : Aufträge (63 phrases non reconnues → 18 actions existantes) et onglet « Heute » proactif — vérifier puis lot c3 ;
+  3. clés Z1 hotfix:anzeige_1214 et hotfix:texte_1214 : état en prod (SELECT via COORD2 seulement : tu me les signales) ;
+  4. « Selbstständigkeit à régler (751 actions niveau 2) » et « Freigabe Lexoffice automatique » = décisions du Chef → DECISIONS-A-PRENDRE.md, pas de code.
