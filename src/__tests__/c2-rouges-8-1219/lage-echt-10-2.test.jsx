@@ -23,6 +23,9 @@ import { alsProfil, rechteLeeren } from "../../modules/v2/anschluss/__tests__/_r
 import { ECHTE_DATEN, echtPruefen, kopieImHtml, htmlText } from "./_echt.js";
 
 const LAGE_VOLL = "concept:v2_ecran_lage_voll_1218";
+// 19.12 (I150m) : depuis 49c6f42301 (V2-SELBST), la ligne du total (V2LageVoll l.89, NULL-STATT-0 a131179421) est sous
+// fix:lage_voll_c1_1219 ; AUS = l'écran d'avant, sans « nicht gelesen ». §10.2 exige donc cette clé AN (même réglage que lage-null-1218).
+const LAGE_C1 = "fix:lage_voll_c1_1219";
 const ECHT_ORTE = ["Nord", "Süd", "Ost", "West"];
 // la Kopie se reconnaît à ses ids de verdict (data-verdikt-id), jamais portés par la semaine réelle
 const KOPIE_BAUSTELLEN = kopieVerdikte().map((v) => `data-verdikt-id="${v.id}"`);
@@ -31,7 +34,7 @@ const bild = () => { const html = r(h(V2LageVoll, { daten: null, faelle: [], heu
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-16T09:30:00Z"));
   _appStandLeeren(); _laufLeeren(); alsProfil("chefin");
-  schalterLeserSetzen(() => ({ [ECHTE_DATEN]: "an", [LAGE_VOLL]: "an" }));
+  schalterLeserSetzen(() => ({ [ECHTE_DATEN]: "an", [LAGE_VOLL]: "an", [LAGE_C1]: "an" }));
 });
 afterEach(() => { _appStandLeeren(); _laufLeeren(); rechteLeeren(); schalterLeserSetzen(null); vi.useRealTimers(); });
 
@@ -51,12 +54,18 @@ describe("§10.2 — source manquante : « nicht gelesen », 0 [data-v2-kopie]",
     expect(echtPruefen(b, { leer: "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen.", nie: KOPIE_BAUSTELLEN })).toEqual([]);
     expect(b.html).toMatch(/data-v2l-gesamt="">nicht gelesen/);
   });
+  it(`clé ${LAGE_C1} AUS : l'écran d'avant (pas de data-v2l-gesamt, pas de « nicht gelesen » au total) — d'où l'allumage requis pour §10.2`, () => {
+    schalterLeserSetzen(() => ({ [ECHTE_DATEN]: "an", [LAGE_VOLL]: "an" }));
+    const b = bild();
+    expect(b.html).not.toMatch(/data-v2l-gesamt/);
+    expect(b.kopie).toBe(0);
+  });
 });
 
 describe("contre-épreuve — Kopie forcée (echte_daten AUS) → le juge rougit", () => {
   for (const [name, w] of [["absente", undefined], ["« AN »", "AN"], ["« true »", "true"], ["vide", ""]]) {
     it(`echte_daten ${name} : la copie revient, le juge la voit`, () => {
-      schalterLeserSetzen(() => ({ [LAGE_VOLL]: "an", ...(w === undefined ? {} : { [ECHTE_DATEN]: w }) }));
+      schalterLeserSetzen(() => ({ [LAGE_VOLL]: "an", [LAGE_C1]: "an", ...(w === undefined ? {} : { [ECHTE_DATEN]: w }) }));
       appStandMelden(echtStand(), { an: () => true });
       const f = echtPruefen(bild(), { zeigt: ["Einsätze nicht gelesen"], nie: KOPIE_BAUSTELLEN });
       expect(f.some((x) => /valeur de la Kopie/.test(x))).toBe(true);
