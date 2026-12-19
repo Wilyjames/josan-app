@@ -1,4 +1,4 @@
-# concept:v2_quellen_zeit_voll_1219 — V2 · Quellen und Zeit am Bildschirm, vervollständigt (compte 3, K-R3)
+# `concept:v2_quellen_zeit_voll_1219` — V2 · Quellen und Zeit am Bildschirm, vervollständigt (compte 3, K-R3)
 
 **Clé** : `read_from["concept:v2_quellen_zeit_voll_1219"] = "an"` — livrée AUS (absente). Seule la valeur `"an"` allume ;
 absente, `"aus"`, `"AN"`, `"1"`, `true` = AUS.

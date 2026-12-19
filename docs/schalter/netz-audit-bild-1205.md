@@ -1,4 +1,4 @@
-# Schalter `netz:audit_bild_1205` — Netz-Audit 05.12: Linien-Icons statt Emoji, zwei Schriftstärken
+# `netz:audit_bild_1205` — Schalter `netz:audit_bild_1205` — Netz-Audit 05.12: Linien-Icons statt Emoji, zwei Schriftstärken
 
 05.12.2026, M9 (Los `m9/audit-netz-1205`, Lot E des Netz-Audits, Entscheidung M3 05.12). **Nur Client-Schlüssel**, keine
 Migration, daher keine Zeile in `ETAT-CIBLE.json`. Standard AUS (Schlüssel fehlt). Wirkt nur zusammen mit `tagesbericht:netz`.
