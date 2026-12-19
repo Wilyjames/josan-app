@@ -108,3 +108,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 96 | dossier-lauf-leser (3 lecteurs ajoutés à LAUF_LESER, sicht-1218 vert) | 1105ac10f8 | DOSSIER | |
 | 97 | terrain-a25-kennung (carte Leitung : Kennung → nom via namenRegel, clé fix:v2_leitung_kennung_1219) + A36 fiche terrain_l1 | 3d28389c20 | TERRAIN | |
 | 98 | raccord-rouges-base-n (ecrans-172 base App.jsx 7c9d345f77 ; Profil parallel/vertraege-echt ; Profil modell remonté) | 276014a48f | RACCORD | docs + banc |
+| 99 | quellen-a15 ① (version de la Bestätigung lue côté client, module pur, clé fix:bestaetigung_version_1219) | b77d58951f | QUELLEN | ②③ avec TERRAIN ; jamais bestaetigung/logic.js dans v2/** |
