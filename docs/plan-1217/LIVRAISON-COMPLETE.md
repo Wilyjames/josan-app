@@ -1012,3 +1012,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | LIVRER (concept:v2_prognose_echt_1219 AUS ; §19.2 = fix:v2_glossar_leer_1219) |
 | reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | (a) B 07:45Z |
 | 08:02 | c2 I166c | reprise/c2-besoins-i166c-1219 @ 0fd430e59a | BESOIN C1 : poser migration 20261219506321 + patch glossaire fix:v2_glossar_funktionen_1219 (AUS) ; lecteur prognoseEcht sous concept:v2_prognose_echt_1219 AUS |
+| 08:05 | c2 I163e | reprise/c2-seul-wochen-ordnung-1219c @ d8bbed3ca8 | remplace wochen-ordnung-1219b ; rebasé sur 9deee3f0dd ; concept:v2_wochen_ordnung_1219 AUS |
