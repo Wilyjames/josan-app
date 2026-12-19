@@ -16,7 +16,10 @@ export const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 // Règle de C (paie-garde.mjs, 19.12) — insensible à la casse ; à garder ALIGNÉE avec elle (C : gardeFsStreng).
 export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
 const norm = (p) => String(p && p.href ? new URL(p.href).pathname : p).split(path.sep).join("/");
-export const istPaie = (p) => PAIE_REGEL.test(norm(p)) || /lohn/i.test(norm(p));   // C3 19.12 (refus A3) : « lohn » n’importe où dans le chemin, milieu de nom compris
+// Règle 13:18Z : « digita·lOhne » et « signa·lOhne » ne sont PAS de la paie. Liste fermée par chemin EXACT (relatif au dépôt, casse comprise) : ni regex, ni préfixe, ni dossier.
+export const NICHT_PAIE_EXAKT = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const relWurzel = (n) => (n.startsWith(WURZEL + "/") ? n.slice(WURZEL.length + 1) : n.replace(/^\.\//, ""));
+export const istPaie = (p) => { const n = norm(p); if (NICHT_PAIE_EXAKT.includes(relWurzel(n))) return false; return PAIE_REGEL.test(n) || /lohn/i.test(n); };   // C3 19.12 (refus A3) : « lohn » n’importe où dans le chemin, milieu de nom compris
 
 const ENDUNG = /\.(m?js|jsx)$/;
 const KANDIDATEN = ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx"];

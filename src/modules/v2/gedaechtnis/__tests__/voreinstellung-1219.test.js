@@ -14,7 +14,8 @@ import { berlinMinuten, berlinTeile } from "../../kern/zeit.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 // PAIE (V2-RECETTE 19.12, ordre COORD) : git grep n'ouvre JAMAIS un fichier de paie — tout chemin contenant « lohn » (casse ignorée :
 // LohnAusgleichHinweis.jsx, app-audit-lohn-*) et les noms de PAIE_NAME sont exclus par pathspec, AVANT toute lecture.
-import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+// C3 K-BANCS-ATTRAPE : copie EN LIGNE de PAIE_NAME (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs) — règle vague 2 : les tests du lot n'importent que v2 (reinheit.test.js).
+const __PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 import { execFileSync as __execFile } from "node:child_process";
 const __OHNE_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"];
 

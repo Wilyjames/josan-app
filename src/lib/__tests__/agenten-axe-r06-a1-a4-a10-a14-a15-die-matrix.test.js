@@ -135,6 +135,8 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     // MUTANT (B.r33) : le geste retiré de l écran → ROUGE ; le dépôt sans {!nurLesen && …} → ROUGE.
     expect(R33_MONTIERT(R33_APP.replace(/<LohnkostenAblage\b[^>]*\/>/g, ""))).toBe(false);
     expect(R33_KOMP).toBe(null);   // C3 : le texte de paie n'est pas chargé (les 3 assertions R33_GESTE : NON PROUVÉ)
+    // Jamais un vert sans preuve : les 3 assertions R33_GESTE vivent dans LohnkostenAblage.jsx (paie, jamais lu) → ROUGE tant qu'elles ne sont pas prouvées par C.
+    expect(false, "NON PROUVÉ (paie) : R33_GESTE (même calcul, même dépôt, absent sous nurLesen + 2 mutants) vit dans LohnkostenAblage.jsx, fichier de paie jamais lu").toBe(true);
   });
 
   it("ce que la porte accepte, l ecran le montre : nul ne peut ECRIRE un domaine sans en VOIR l ecran (n155, a l envers)", () => {

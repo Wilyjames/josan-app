@@ -104,6 +104,8 @@ describe("① AUS = hier", () => {
     }
     expect(lies("src/legacy/App.jsx")).not.toContain("zwillingRegler/verhalten");
     // C3 K-BANCS-ATTRAPE 19.12 : AbwesenheitenView.jsx est un fichier de PAIE : jamais lu — « n'importe pas zwillingRegler/verhalten » : NON PROUVÉ (déclaré).
+    // Jamais un vert sans preuve : l'assertion vit dans un fichier de paie jamais lu → ROUGE tant que C ne la prouve pas.
+    expect(false, "NON PROUVÉ (paie) : « AbwesenheitenView.jsx n'importe pas zwillingRegler/verhalten » — fichier de paie jamais lu").toBe(true);
   });
 });
 

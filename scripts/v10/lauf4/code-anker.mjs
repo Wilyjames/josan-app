@@ -556,7 +556,7 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
     const genannt = [...n.matchAll(/\[data-anker="([^"]+)"\]/g)].map((m) => m[1]);
     const litteral = (k, wort) => {
       const datei = String(C.get(k) || "").split(":")[0];
-      if (istPaie(datei)) return false;   // I154l
+      if (istPaie(datei) || /lohn/i.test(datei.split("\\").join("/"))) return false;   // I154l + C3 : « lohn » n'importe où, AVANT toute lecture
       try { return new RegExp(`["'\`]${wort}["'\`]`).test(readFileSync(join(RACINE, datei), "utf8")); } catch { return false; }
     };
     const praefix = (x) => [...C.keys()].find((k) => k.endsWith("-") && x.startsWith(k) && /^[a-z0-9]+$/.test(x.slice(k.length)) && litteral(k, x.slice(k.length)));

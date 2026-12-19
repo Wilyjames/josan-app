@@ -3,7 +3,7 @@
 //   · istPaieName : un chemin de paie reconnu par son NOM, AVANT toute lecture : « lohn » n'importe où dans le chemin,
 //     casse ignorée (refus A3 12:24Z : le milieu du nom compte), plus AbwesenheitenView.jsx, woche.js, vertretungQuelle.js.
 //     Un tel fichier n'est jamais ouvert : ni fs, ni `git show`.
-//   · geaendertSeit : les fichiers changés depuis une base, par leur seul NOM (`git diff --name-only <base>`, sans
+//   · geaendertSeit : les fichiers changés depuis une base, par leur seul NOM (`git diff --name-only <base> HEAD`, arbre contre arbre, sans
 //     chemin de paie en argument). « Ce fichier de paie n'a pas changé » se prouve ainsi, sans lire son texte
 //     (même méthode que chiffres-einsatz-1215, C8 K3 17.12).
 //   · skriptLauf : lance un script de contrôle, SAUF un script interdit (il lit la paie : COORD3 12:00Z, 12:11Z,
@@ -11,13 +11,15 @@
 // ============================================================
 import { execFileSync } from "node:child_process";
 
+export const LOHN_EXAKT = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);   // règle 13:18Z : chemin EXACT, rien d'autre
 export const istPaieName = (p) => {
   const r = String(p).split("\\").join("/");
+  if (LOHN_EXAKT.includes(r)) return false;
   return /lohn/i.test(r) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(r);
 };
 
 export function geaendertSeit(basisSha, cwd) {
-  const out = execFileSync("git", ["diff", "--name-only", basisSha], { cwd, maxBuffer: 64 * 1024 * 1024 }).toString();
+  const out = execFileSync("git", ["diff", "--name-only", basisSha, "HEAD"], { cwd, maxBuffer: 64 * 1024 * 1024 }).toString();
   return new Set(out.split("\n").filter(Boolean));
 }
 
