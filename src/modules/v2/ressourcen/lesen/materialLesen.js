@@ -6,7 +6,7 @@
 // ============================================================
 import { tagSegment } from "../kernBruecke.js";
 import { quelleLesen } from "./quelle.js";
-import { werkzeugeNehmen } from "./werkzeuge.js";
+import { werkzeugeNehmen } from "./werkzeuge.js"; import { ungelesenAn, gelesenZahl } from "../bestand1219/ungelesen.js";   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
 
 const text = (s) => String(s == null ? "" : s).trim();
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
@@ -16,7 +16,7 @@ const ANNULLIERT = /storn|abgesagt|annull|ausgefallen/i;
 export function materialAusApp({ inventar = [], bewegungen = [], weeks = [], ohneBaustelle = null } = {}, w = {}) {
   const artikel = (inventar || []).filter((a) => a && a.id).map((a) => {
     const st = typeof w.artikelStand === "function" ? w.artikelStand(a, bewegungen) : null;
-    return { id: a.id, name: text(a.name), imLager: st ? st.imLager : zahl(a.bestand) || 0,
+    return { id: a.id, name: text(a.name), imLager: (ungelesenAn() && gelesenZahl(a.bestand) == null) ? null : (st ? st.imLager : (ungelesenAn() ? gelesenZahl(a.bestand) : zahl(a.bestand) || 0)),
       jeBaustelle: st ? { ...(st.jeBaustelle || {}) } : {}, defekt: st ? st.defekt : null, bestand: st ? st.bestand : zahl(a.bestand) };
   });
   const verlauf = typeof w.materialVerlauf === "function" ? w.materialVerlauf(weeks, { inventar, bewegungen }) : [];
