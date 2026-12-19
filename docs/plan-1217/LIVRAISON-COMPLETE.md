@@ -222,6 +222,52 @@ c2-* (compte 2) sans verdict ni n° (ni compte2/*, ni POSE-N-LISTE) : **c2-langs
 | reprise/c2-seul-allumage-simulation-1219 | 812a569584 | **DOCS-BANC (livrer)** — outil + banc d'allumage (39/39) ; EN COURS (I133 ajoute le profil MA) |
 | reprise/c2-seul-zeitband-1219, a06-6, rang, signal-eintraege, fiches-reste | 940368998b, 502ebd7a4f, 7b4ab60d2a, 983c63cddf, 43dace724e | **LIVRER #162, #161, #163, #164, #165** |
 
+### A-z1. z1/* SANS-VERDICT (40, relevé oublis-1219-0305) — ROUGES, essai 5b7489ad20
+Méthode : contenu, pas sha. « x % » = part des lignes de code ajoutées (src/, supabase/, scripts/, ≥ 4 caractères) entre la base commune et la pointe qui sont présentes dans le fichier de même chemin de l'essai ; le reste est vérifié à la main (fichiers réécrits plus tard, renommés, régénérés). Toutes les migrations et tous les inverses ajoutés par ces 40 branches sont dans l'essai. Fichiers de paie : jamais ouverts.
+
+| Branche | sha | cherry | Verdict |
+|---|---|---|---|
+| z1/fusion-fixes-1213 | d165ea7a2c | 0 | **DÉJÀ DEDANS** (patch identique) |
+| z1/zwilling-regler-1213 | d8c913aa18 | 0 | **DÉJÀ DEDANS** (patch identique) |
+| z1/farbe-regler-1213 | d57cd0d68d | 1 | **LIVRER** → reprise/z1-farbe-regler-1219 (bancs en cours, PRÊT à suivre) (zwilling:farbe_premium_1213 AUS ; seule branche z1 dont le code manque dans l'essai) |
+| z1/hotfix-profil-1213 | ec988eae09 | 1 | **DÉJÀ DEDANS** (99 % ; migration 20261213740200 présente) |
+| z1/rouge-t4-1213 | 8a3073f603 | 1 | **REMPLACÉE** : le seul commit régénère les empreintes et fixtures du 13.12 ; elles ont été régénérées depuis dans l'essai (bancs verts) |
+| z1/670100-skomm-1213 | 140e8825ee | 2 | **REMPLACÉE par 8da42b476e** (N1 : l'inverse de 670100 rend le corps de 423130) ; migration 670100 identique dans l'essai |
+| z1/auto-verw-1214 | 7a79dfa53c | 2 | **DÉJÀ DEDANS** : le patch travail/AUTO-VERW/konto-ohne-akte-1214 est appliqué (kontoOhneAkte1214.js, bancs, fiche) ; le reste est une passation |
+| z1/d1-premium-zwilling-1213 | 1a9750644d | 2 | **DÉJÀ DEDANS** (85 % ; LeitstandPremium et modell réécrits depuis, fichier épinglé) |
+| z1/j3-josan-1213 | 332dbdfa57 | 2 | **DÉJÀ DEDANS** (99 %) |
+| z1/porte2-1213 | cf7c52ae07 | 2 | **ABANDONNÉE** : rapport de porte du 13.12 seul, aucun code |
+| z1/porte3-1213 | 0680c280b0 | 2 | **DÉJÀ DEDANS** (93 % ; HOTFIX PROD 19:05 présent ; « Josan ne lit plus » est suivi de son revert, effet nul) ; le rapport n'est pas livré |
+| z1/rouge-t2-1213 | 3099c31255 | 2 | **DÉJÀ DEDANS** (95 %) |
+| z1/auto-ln-1214 | 172712fb05 | 3 | **ABANDONNÉE** : passation seule (travail/), aucun code |
+| z1/q10-sombre-1213 | 3dfdb4655d | 3 | **DÉJÀ DEDANS** (98 %) |
+| z1/auto-plan-1214 | 3f9c4faae0 | 4 | **ABANDONNÉE** : captures seules, 0 ligne de code |
+| z1/porte4-1213 | 433f0ab683 | 4 | **ABANDONNÉE** : rapport seul |
+| z1/auto-komm-1214 | 2fb598d7c2 | 5 | **DÉJÀ DEDANS** : lesbarErledigt1215.js (version plus récente) et ses 2 bancs sont dans l'essai ; le reste est passation et captures |
+| z1/auto-terrain-1214 | a8ca4d1a9f | 5 | **DÉJÀ DEDANS** : les 5 patches travail/AUTO-TERRAIN (faden-premium, regler-messung, verhalten-rest, wirkung-datum, wirkung-worte) sont appliqués, tous leurs fichiers sont dans l'essai |
+| z1/porte-1213 | 8a9e76e097 | 5 | **ABANDONNÉE** : 5 rapports de porte, aucun code |
+| z1/rouge-t7-1213 | 0f9a68cd2d | 5 | **DÉJÀ DEDANS** (98 % ; migration 20261213731000) |
+| z1/auto-res-1214 | f112004615 | 6 | **ABANDONNÉE** : passation seule |
+| z1/hf-texte-1214 | 98ac09877c | 6 | **ABANDONNÉE** : textes de comparaison (travail/HF-TEXTE/cache) et captures, aucun code |
+| z1/f2b-leitstand-1213 | 47474d41f8 | 7 | **DÉJÀ DEDANS** (93 % ; migration 20261213700000 ; simulator réécrit par HF3/Q10) |
+| z1/f5b-module-1213 | 998e962042 | 7 | **DÉJÀ DEDANS** (98 % du code ; les docs LAUF-4 générées ont été régénérées depuis) |
+| z1/n2-ecrans-1213 | 8388635a6d | 13 | **DÉJÀ DEDANS** (99 %) |
+| z1/zwilling-fusion-1213 | de9d4201ee | 14 | **DÉJÀ DEDANS** (92 % ; AUTO-GELD 08e54cc163 est un ancêtre de l'essai, la carte a été retravaillée depuis ; hotfixes 120800/120900 et Abdeckung présents) ; le cache HF-TEXTE n'est pas livré |
+| z1/rouge-t1-1213 | 9624a01aaa | 18 | **DÉJÀ DEDANS** (89 % ; bancs n1 renommés reseau-n1-* ; ancres et kontrolle régénérées depuis) |
+| z1/autopilot-1214 | 222fdc730b | 19 | **DÉJÀ DEDANS** pour le code (migrations 20261214120800/120900/121000/121100 et inverses) ; le reste est **ABANDONNÉ** : banc de capture autopilot-echt et scripts lenteur/1214 de mesure en lecture seule = outillage du 14.12, pas de code de l'app |
+| z1/n4-730000-hauptprofil-1213 | 28b545d0c4 | 19 | **DÉJÀ DEDANS** (98 %) |
+| z1/n4-modules-1213 | 39f406be68 | 19 | **DÉJÀ DEDANS** (98 %) |
+| z1/dok-fix-1214 | 512d848162 | 24 | **DÉJÀ DEDANS** (95 % ; migration 20261214100000 présente) |
+| z1/rouge-t3-1213 | 7ab5e05102 | 25 | **DÉJÀ DEDANS** (97 %) |
+| z1/n3-circuits-1213 | 2aa179978e | 37 | **DÉJÀ DEDANS** (99 %) |
+| z1/hf1-searchpath-1213 | 5913c07b92 | 39 | **DÉJÀ DEDANS** (96 % hors fichiers de paie, non ouverts) |
+| z1/hotfix-kette-1213 | 22bb0a23ff | 42 | **DÉJÀ DEDANS** (96 % hors fichiers de paie, non ouverts) |
+| z1/lohn-pruefung-155-1213 | 0ba64d75d7 | 42 | **ABANDONNÉE** : paie (INTERDIT CHEF), non ouverte |
+| z1/mesure-1213 | fdb377ca99 | 50 | **DÉJÀ DEDANS** (97 %) |
+| z1/rouge-t6-1213 | 65687028f7 | 63 | **DÉJÀ DEDANS** (99 %) |
+| z1/hotfix-regler-1213 | ae8ecc5887 | 66 | **DÉJÀ DEDANS** (98 %) |
+| z1/c-reste-1213 | 7da7a0a6fd | 209 | **REMPLACÉE** : la seule différence de code corrige une assertion R1 de concept-reste-1213-rest, mais le texte attendu (« Noch keine Stellschraube… ») n'existe plus (Glieder rebâtis, F2b) ; le banc de l'essai est vert 14/14 en UTC et Berlin |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
