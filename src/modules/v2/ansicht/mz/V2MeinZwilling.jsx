@@ -20,7 +20,7 @@ import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
 import { mzLibell } from "../libellen/modell.js"; import { mzErster } from "./audit104.js";   // audit 10.4 E-3 / E-4 (concept:v2_audit_10_4_1219 ; AUS : null)
-import { libellDazu } from "../libellen/LibellZeile.jsx"; import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { libellDazu } from "../libellen/LibellZeile.jsx"; import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 export const MZ_CSS = `
 .v2mz-kopf{display:flex;flex-direction:column;gap:.25rem}
@@ -66,7 +66,7 @@ function Aufgabe({ a }) {
         <span className="v2mz-rest" {...(a.ueberschritten || a.dringend ? { "data-ton": "gefahr" } : {})}>{tt(a.restText)}</span>
       </div>
       <div className="v2mz-mitte">
-        <div className="v2e-reihe"><VerdiktChip v={v} /><b>{tt("Baustelle")} {a.baustelle}{a.tag ? ` · ${a.tag}` : ""}</b><span className="v2e-id" title={a.verdiktId}>{a.kurz}</span></div>
+        <div className="v2e-reihe"><VerdiktChip v={v} /><b>{tt("Baustelle")} {a.baustelle}{a.tag ? ` · ${a.tag}` : ""}</b><span className="v2e-id" title={kennungTitel(a.verdiktId)}>{kennungText(a.kurz)}</span></div>
         <p className="v2mz-was">{tt(a.was)}</p>
         <p className="v2e-leise">{tt("Ergebnis")}: {tt(a.ergebnis)}</p>
         {a.unsicher ? <span className="v2mz-unsicher" data-v2mz="unsicher">{tt(a.unsicher)}</span> : null}
@@ -189,7 +189,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
                   <b>{tt("Baustelle")} {b.baustelle}</b>
                   <span>{tt(b.was)}</span>
                   <span className="v2e-leise">· {tt("handelt")}: {tt(b.wer)}</span>
-                  <span className="v2e-id" title={b.verdiktId}>{b.kurz}</span>
+                  <span className="v2e-id" title={kennungTitel(b.verdiktId)}>{kennungText(b.kurz)}</span>
                 </div>
               ))}
             </div>

@@ -1,0 +1,127 @@
+// ============================================================
+//  K-OHNE-ID-NULL (ORDRE N°12, 19.12.2026) — clé concept:v2_ohne_id_null_1219, livrée AUS.
+//  ① AUS (clé absente, « aus », « AN », « true », « », « ein ») : chaque fonction de ohneIdNull.js rend la valeur
+//    d'avant (même référence) ; les modèles écrivent les textes d'avant (« 0 von 2 Schichten geprüft », « Posten offen: 0 »,
+//    « 0 % », « v2·a1b2 · Nord ») ; chaque ligne changée garde l'expression du head de l'essai (95f36ee9b1) en argument.
+//    Preuve d'écran entière : r2-kreuz-chromium KREUZ_VOLL=1, clé absente = essai, 170 scènes, 0 bloc différent.
+//  ② AN : plus de Kennung ni de title d'id ; « nicht geprüft », « nicht gelesen », « kein Posten offen ».
+//  ③ contre-épreuve : un nombre LU reste écrit (2 von 2 geprüft, 3 Posten, 1 von 2 bestimmbar) ; la clé AUS rend le 0.
+//  ④ gardes : ohneIdNull.js n'importe que schalterKarte ; aucune paie, aucune écriture.
+//  Données INVENTÉES.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it, expect, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { V2_OHNE_ID_NULL, ohneIdNullAn, kennungText, kennungTitel, ortStattKennung, geprueftZahl, deckungOhneBestimmbar, postenOffenText, eigeneOhneProfil } from "../ohneIdNull.js";
+import { nichtGeprueftText } from "../../anschluss/echt.js";
+import { kette7, kennzahlen, experte } from "../lage/modell.js";
+import { modulTitel } from "../mz/modulWeg.js";
+import { VerdiktBlock } from "../Teile.jsx";
+
+const WURZEL = path.resolve(__dirname, "../../../../..");
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const karte = (k) => schalterLeserSetzen(() => k);
+afterEach(() => schalterLeserSetzen(null));
+const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
+const AN = { [V2_OHNE_ID_NULL]: "an" };
+
+const seg = (von) => ({ von, bis: von + 480 });
+const V = [
+  { id: "v2-a1b2c3", kurz: "v2·a1b2", baustelle: "Nord", tag: "Mo 14.12.", zustand: "fragil", segment: seg(600), fehlend: [], quellen: { wochenplan: "gelesen", fahrzeuge: "nicht gelesen" } },
+  { id: "v2-d4e5f6", kurz: "v2·d4e5", baustelle: "Süd", tag: "Di 15.12.", zustand: "bereit", segment: seg(2040), fehlend: [], quellen: { wochenplan: "gelesen", fahrzeuge: "nicht gelesen" } },
+];
+const LAUF = {
+  woche: ["s1", "s2"],
+  pruef: {
+    s1: { fahrzeug: { geprueft: false, grund: "Fahrzeuge nicht gelesen" }, bett: { geprueft: true }, material: { geprueft: true } },
+    s2: { fahrzeug: { geprueft: false, grund: "Fahrzeuge nicht gelesen" }, bett: { geprueft: true }, material: { geprueft: false, grund: "Material nicht gelesen" } },
+  },
+  buero: { gelesen: true },
+};
+const KETTE = { glieder: [{ nr: 2, gemessen: true, wirksam: 16 }] };
+const ID = /\bv2[·.:][\w.-]+/;
+
+describe("① AUS — la valeur d'avant", () => {
+  for (const w of AUS_WERTE) {
+    it(`read_from = ${JSON.stringify(w)}`, () => {
+      karte(w === undefined ? {} : { [V2_OHNE_ID_NULL]: w });
+      expect(ohneIdNullAn()).toBe(false);
+      const alt = { wert: "0 %", basis: "0 von 2 Einsätzen bestimmbar" }, n0 = {};
+      expect(kennungText("v2·a1b2")).toBe("v2·a1b2");
+      expect(kennungTitel("v2-a1b2c3")).toBe("v2-a1b2c3");
+      expect(ortStattKennung(V[0], "v2·a1b2")).toBe("v2·a1b2");
+      expect(geprueftZahl(0, "0 von 2 Schichten geprüft")).toBe("0 von 2 Schichten geprüft");
+      expect(deckungOhneBestimmbar(0, 2, alt)).toBe(alt);
+      expect(postenOffenText(0, "Posten offen: 0")).toBe("Posten offen: 0");
+      expect(eigeneOhneProfil(n0, { meine: [], aufgaben: 0 })).toBe(n0);
+      expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: 0 von 2 Schichten geprüft (Fahrzeuge nicht gelesen) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
+      expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toBe("Posten offen: 0 · Teams vollständig: 2 von 2");
+      expect(kennzahlen(V).find((k) => k.key === "dokument")).toMatchObject({ wert: "0 %", basis: "0 von 2 Einsätzen bestimmbar" });
+      expect(experte({ verdikte: V }).objekte).toEqual(["v2·a1b2 · Nord · Mo 14.12.", "v2·d4e5 · Süd · Di 15.12."]);
+      expect(modulTitel(V[0], { name: "Fahrzeuge" })).toContain("· v2·a1b2");
+      const html = r(h(VerdiktBlock, { v: { ...V[0], gruende: [] } }));
+      expect(html).toContain('title="v2-a1b2c3">v2·a1b2</span>');
+    });
+  }
+  it("source : chaque ligne changée passe l'expression d'avant en argument (AUS = elle)", () => {
+    const m = lies("src/modules/v2/ansicht/lage/modell.js");
+    expect(m).toContain("postenOffenText(offen, `Posten offen: ${offen}`)");
+    expect(m).toContain("deckungOhneBestimmbar(dd.zaehler.wert, dd.nenner.wert, { wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` })");
+    expect(m).toContain("ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || \"\"}`.trim())");
+    expect(lies("src/modules/v2/anschluss/echt.js")).toContain("geprueftZahl(ja, `${ja} von ${ids.length} Schichten geprüft`)");
+    expect(lies("src/modules/v2/ansicht/mz/modell.js")).toContain("nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn())");
+  });
+});
+
+describe("② AN — aucune Kennung, « nicht gelesen » au lieu de 0", () => {
+  it("textes", () => {
+    karte(AN);
+    expect(ohneIdNullAn()).toBe(true);
+    expect(kennungText("v2·a1b2")).toBe("");
+    expect(kennungTitel("v2-a1b2c3")).toBeUndefined();
+    expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
+    expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toBe("kein Posten offen · Teams vollständig: 2 von 2");
+    expect(kennzahlen(V).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gelesen", basis: "kein Einsatz bestimmbar (Quellen nicht gelesen), 2 Einsätze" });
+    expect(experte({ verdikte: V }).objekte).toEqual(["Baustelle Nord · Mo 14.12.", "Baustelle Süd · Di 15.12."]);
+    expect(modulTitel(V[0], { name: "Fahrzeuge" })).not.toMatch(ID);
+    expect(eigeneOhneProfil({}, { meine: [], aufgaben: 0 })).toEqual({ eigeneText: "nicht gelesen" });
+    const html = r(h(VerdiktBlock, { v: { ...V[0], gruende: [] } }));
+    expect(html).not.toMatch(ID);
+    expect(html).not.toContain('title="v2-a1b2c3"');   // data-* (gestes, non visibles) gardent l'id
+  });
+});
+
+describe("③ contre-épreuve — un nombre lu reste écrit", () => {
+  it("AN : 2 von 2, 3 Posten, 1 von 2 bestimmbar, profil lu", () => {
+    karte(AN);
+    expect(geprueftZahl(2, "2 von 2 Schichten geprüft")).toBe("2 von 2 Schichten geprüft");
+    expect(postenOffenText(3, "Posten offen: 3")).toBe("Posten offen: 3");
+    const alt = { wert: "50 %" };
+    expect(deckungOhneBestimmbar(1, 2, alt)).toBe(alt);
+    const n0 = {};
+    expect(eigeneOhneProfil(n0, { meine: ["chefin"], aufgaben: 0 })).toBe(n0);
+    expect(eigeneOhneProfil(n0, { meine: [], aufgaben: 2 })).toBe(n0);
+    const gelesen = [{ ...V[0], quellen: { wochenplan: "gelesen" } }, V[1]];
+    expect(kennzahlen(gelesen).find((k) => k.key === "dokument").basis).toBe("1 von 2 Einsätzen bestimmbar");
+  });
+  it("la même entrée, clé AUS : le 0 d'avant revient", () => {
+    karte({});
+    expect(nichtGeprueftText(LAUF)).toMatch(/Fahrzeug: 0 von 2/);
+    expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toMatch(/Posten offen: 0/);
+  });
+});
+
+describe("④ gardes", () => {
+  it("ohneIdNull.js : un seul import (schalterKarte), aucune paie, aucune écriture", () => {
+    const s = lies("src/modules/v2/ansicht/ohneIdNull.js");
+    expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "../../../lib/schalterKarte.js";']);
+    expect(s).not.toMatch(/lohn|supabase|localStorage|fetch\(/i);
+  });
+  it("fiche présente, avec Empfehlung, Rückweg, Profil", () => {
+    const f = lies("docs/schalter/concept-v2-ohne-id-null-1219.md");
+    for (const x of ["**Profil**", "**Rückweg**", "**Empfehlung: an**", "Lohn/Projekte : manuell, auf Wunsch des Chefs", "Valeurs par défaut"]) expect(f).toContain(x);
+  });
+});

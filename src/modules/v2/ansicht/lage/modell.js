@@ -9,7 +9,7 @@ import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumen
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js";
-import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js";   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
+import { ortStattKennung, deckungOhneBestimmbar, postenOffenText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js";   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const de = (x) => R1(x).toLocaleString("de-DE", { maximumFractionDigits: 1 });
@@ -84,7 +84,7 @@ export function kette7(kette, verdikte = []) {
     if (g.nr === 6) return { nr: 6, label: g.label, wert: "nicht gelesen", zusatz: "kein Lohn im Zwilling", gemessen: false };
     const x = finde(g.nr);
     const gem = !!(x && x.gemessen === true && Number.isFinite(Number(x.wirksam)));
-    const zus = g.nr === 2 && verdikte.length ? `Posten offen: ${offen} · Teams vollständig: ${voll} von ${verdikte.length}` : "";
+    const zus = g.nr === 2 && verdikte.length ? `${postenOffenText(offen, `Posten offen: ${offen}`)} · Teams vollständig: ${voll} von ${verdikte.length}` : "";
     return { nr: g.nr, label: g.label, wert: gem ? `${de(Number(x.wirksam))} Std.` : "nicht gemessen", zusatz: zus, gemessen: gem, geschaetzt: !!(x && x.geschaetzt) };
   });
 }
@@ -125,7 +125,7 @@ export function kennzahlen(verdikte = []) {
   return [
     { key: "bedarf", name: "Bedarfsdeckung", wert: quoteText(bd), basis: bd.basis },
     { key: "bereitschaft", name: "Einsatzbereitschaft", wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis: `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },
-    { key: "dokument", name: "Dokumentdeckung", wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },
+    { key: "dokument", name: "Dokumentdeckung", ...deckungOhneBestimmbar(dd.zaehler.wert, dd.nenner.wert, { wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` }) },
   ];
 }
 
@@ -157,7 +157,7 @@ export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true
     stand: stand || (kopf && kopf.datum) || "nicht gelesen",
     regeln,
     quellen: Object.entries(quellen || {}).map(([k, s]) => ({ k, s: s === "gelesen" ? "gelesen" : "nicht gelesen" })),
-    objekte: verdikte.map((v) => `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim()),
+    objekte: verdikte.map((v) => ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim())),
   };
 }
 

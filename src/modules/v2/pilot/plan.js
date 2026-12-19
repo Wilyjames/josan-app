@@ -196,6 +196,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_teil_dossier_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter"]), was: "Fahrzeug gehalten, Bett offen: Teil-Dossier (echte Daten)" },   // I166 R17 : Profil de la fiche (fuhrpark + unterkunft)
   { key: "concept:v2_server_uhr_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Serverseitige Kontrollen ohne Browser (echte Daten)" },   // I166 R35 : Profil de la fiche (sonder.vollzugriff)
   { key: "concept:v2_fg_echt_1219", phase: "vorbereitung", sieht: ["fuhrpark", "fahrgemeinschaft", "einsatzleiter", "chefin"], was: "Fahrgemeinschaft: letzte Analyse und Fahrerwechsel (echte Daten)" },   // I167c (R58, compte 2) : lecteur réel state:fahrgemeinschaft_vorschlaege
+  { key: "concept:v2_ohne_id_null_1219", phase: "pilot", sieht: PLAN, was: "Keine technische Kennung, „nicht gelesen“ statt 0 (V2-Schirme)" },   // K-OHNE-ID-NULL (ORDRE N°12, compte 3) : Profil de la fiche (Büro-Profile der V2-Schirme)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

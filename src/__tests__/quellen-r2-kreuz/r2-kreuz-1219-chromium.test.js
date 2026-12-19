@@ -13,6 +13,7 @@
 //  Carte : R2 de V2 (19.12, 07:46 UTC : 21 clés AN sur la prod, R0+R1, hôtes ; vergleich/krise/stadt/modi/szenarien/steuerung et R3
 //  AUS) + les deux clés V2 de la prod qui touchent ces écrans (lage_null, geld_sicht). KREUZ_KARTE (JSON) remplace la carte.
 //  Données INVENTÉES (anschluss/__tests__/_echtWelt.js). Aucune paie ouverte. Relevé JSON dans $KREUZ_OUT (jamais versé).
+//  KREUZ_VOLL=1 : le relevé garde chaque bloc (texte, title, aria-label) — preuve « AUS à l'octet » d'une clé par comparaison.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -27,7 +28,8 @@ const R2_AN = ["echte_daten_1217", "dossier_1216", "gedaechtnis_1216", "l0_1216"
   "assistent_1218", "quellen_zeit_1218", "warum_1218",                                                                            // R2
   "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_wochenplan_1217", "ecran_dossier_1217", "ecran_mz_1217", "ecran_terrain_1217",
   "zwilling_echt_1218", "audit_terrain_1218", "terrain_l1_1218"].map(C)                                                           // hôtes + avec R2
-  .concat(["fix:v2_leitung_kennung_1219", "fix:v2_bestaetigt_ungelesen_1219", "fix:v2_namen_verdikt_1219", "fix:v2_lage_null_1219", "fix:v2_geld_sicht_1218"]);
+  .concat(["fix:v2_leitung_kennung_1219", "fix:v2_bestaetigt_ungelesen_1219", "fix:v2_namen_verdikt_1219", "fix:v2_lage_null_1219", "fix:v2_geld_sicht_1218"])
+  .concat([C("ohne_id_null_1219")]);   // K-OHNE-ID-NULL (ORDRE N°12) : aucune Kennung, « nicht gelesen » au lieu de 0 ; contre-épreuve = KREUZ_KARTE sans elle
 const R2_AUS = ["ecran_vergleich_1217", "ecran_krise_1217", "ecran_stadt_1217", "ecran_modi_1218", "ecran_szenarien_1218", "ecran_steuerung_1218",
   "zwilling_suite_1218", "ergebnis_1218", "ergebnis_echt_1219", "krise_voll_1218", "vergleich_tranche_1218"].map(C);
 const KARTE = process.env.KREUZ_KARTE ? JSON.parse(process.env.KREUZ_KARTE)
@@ -154,7 +156,7 @@ describe("QUELLEN · croisement V2 R2 « rien d'inventé »", () => {
         await page.waitForTimeout(150);
         const r = await page.evaluate(() => window.__lesen());
         const funde = klassieren(r, welt);
-        ERG.push({ profil, breite, schirm, welt, leer: r.leer, band: r.band, bloecke: r.bloecke.length, funde, fehler: [...page.fehler] });
+        ERG.push({ profil, breite, schirm, welt, leer: r.leer, band: r.band, bloecke: process.env.KREUZ_VOLL === "1" ? r.bloecke : r.bloecke.length, funde, fehler: [...page.fehler] });
         page.fehler.length = 0;
       }
       ERG.push({ profil, breite, anfragen });
