@@ -89,7 +89,151 @@ Chaque étape : `git -c user.name=… am` ou `git apply --index` puis commit. 26
 Conditions : chaque fichier lancé seul, `--maxWorkers=1`, en `TZ=UTC` puis `TZ=Europe/Berlin` ; on relève le code de
 sortie nu et `grep -cE 'failed|skipped|:: *$'`.
 
-RÉSULTATS_ICI
+**137 fichiers × 2 fuseaux = 274 exécutions : 137/137 fichiers au code 0 dans les deux fuseaux.** Le `grep` est vide partout, sauf `app-pruefung-1215` (1 `skipped`, `it.skip` du fichier, préexistant).
+
+Absents de m, donc non joués : les bancs de relecture (`it.fails` des branches de relecture), `montages-c2-1219` (c2), `planspiel-1215-sicherheit` (Chromium, ~18 min par fuseau ; non rejoué ici, aucun fichier planspiel nouveau par rapport aux preuves de A).
+
+| Banc | Tests | UTC | Berlin |
+|---|---|---|---|
+| **Bancs demandés et gardes en conflit** | | | |
+| `src/__tests__/hf-ios/garde-statique.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/hf-ios/regex-ohne-lookbehind.test.js` | 16 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/lib/zwilling/__tests__/g6-inverse-gardes-1204-pglite.test.js` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js` | 24 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/__tests__/keine-paie.test.js` | 225 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx` | 21 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/lage/__tests__/lage-rechnen-gleich-1219.test.jsx` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx` | 24 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx` | 14 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/warum/__tests__/warum-dossier-aus-1218.test.jsx` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ausfuehrung/__tests__/reinheit.test.js` | 8 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/reinheit.test.js` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/gedaechtnis/__tests__/reinheit.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/personal/__tests__/reinheit.test.js` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/resilienz/__tests__/reinheit.test.js` | 15 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/szenario/__tests__/reinheit.test.js` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ziel/__tests__/reinheit.test.js` | 17 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/zz-i60-chaine/chaine-aller-inverse-aller-pglite.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/hf-ios/compat-ios-build-1218.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| **Bancs des LISEZ-MOI et voisins** | | | |
+| `src/__tests__/audit-gesten-und-gardes.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-patchs-sql/f39-b1-ueberwachung-pglite.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-patchs-sql/f39-b2-marken-pglite.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-patchs-sql/f40-s2-r10-pglite.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-patchs-sql/f40-s3-l2-pglite.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js` | 8 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-relecture-pose-m-final-1219/gefahr-gleich-angeklebt.test.js` | 2 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-relecture-pose-m-final-1219/gen-ohne-lookbehind.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/c2-relecture-pose-m-final-1219/stil-ohne-schluessel.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx` | 20 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/design.klassen-existieren.test.js` | 8 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/einsatz-ruhig-1215/einsatz-ruhig-1215.test.jsx` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/gewohnheit-ruhig-1215/gewohnheit-ruhig-1215.test.jsx` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/hf-ios/lookbehind-gleich-1218.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/hf-texte-1214/hf-texte.test.js` | 30 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/hotfix-arbzg-regelung-1113/regelung-rendu-browser.test.js` | 22 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/hotfix-wochenplan-1215/hotfix-wochenplan-1215.test.jsx` | 15 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/lager-zuordnen-1215/lager-zuordnen-1215.test.jsx` | 26 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/mobil-b/paie-octets.test.js` | 11 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/parcours-031-1111/plan-fusion-kasten-felder.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/uhrzeit-lesen-1215/uhrzeit-lesen-1215.test.jsx` | 13 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/__tests__/w4/migrationen-versionen-eindeutig.test.js` | 1 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/lib/vernetzung/__tests__/ausfuehrer-v5.test.jsx` | 11 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/autopilotRessourcen/__tests__/autopilot-ressourcen-1214-ausfuehren.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-epingles.test.js` | 11 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js` | 9 passed | 1 skipped | 0 (grep 1) | 0 (grep 1) |
+| `src/modules/planspiel1215/host/__tests__/design-1218.test.js` | 13 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/host/__tests__/innen-1218.test.js` | 13 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/host/__tests__/innen-motor-1218.test.jsx` | 21 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/host/einstellen/__tests__/einstellen-1215.test.jsx` | 25 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/host/einstellen/__tests__/einstellen-autopilot-netz-a3-1217.test.jsx` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/host/einstellen/__tests__/einstellen-soll-a2-1217.test.jsx` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-1217.test.jsx` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/__tests__/audit-rechte-1218.test.js` | 7 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/__tests__/fiche-ohne-maquette.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/__tests__/fiche.test.js` | 25 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/__tests__/quartiere.test.js` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/__tests__/zentrale.test.js` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/antraege.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/baustelle-innen.test.js` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/berichte.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/fahrgemeinschaft.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/finanzen.test.js` | 7 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/fuhrpark.test.js` | 11 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/katalog1217-innen.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/kommunikation.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/kraftstoff.test.js` | 20 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/material.test.js` | 13 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/mitarbeiter-innen.test.js` | 12 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/paie-ohne-innen.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/profil-innen.test.js` | 13 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/projekte.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/qm.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/schichten-aus-weeks.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/signale-innen.test.js` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/unterkunft.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/verwaltung.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/wochenplan.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/zuordnung.test.js` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/__tests__/zwilling-innen.test.js` | 8 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/ansicht/__tests__/ansicht-spezial.test.jsx` | 12 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/ansicht/__tests__/innen-ansicht.test.jsx` | 37 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/ansicht/__tests__/quartiere-ansicht.test.jsx` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/planspiel1215/lesen/innen/ansicht/__tests__/zentrale-ansicht.test.jsx` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/projektierung/__tests__/dossier.test.js` | 39 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/anschluss/__tests__/geld-sicht-1218.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/anschluss/__tests__/sicht-1218.test.js` | 17 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/anschluss/__tests__/sicht-ohne-lookbehind-1218.test.js` | 2 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/anschluss/__tests__/signal-marken-1218-pglite.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx` | 15 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/ausfuehrung/__tests__/audit-19.test.jsx` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/ausfuehrung/__tests__/audit-g3-messung.test.jsx` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-e.test.jsx` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/bedingungen/__tests__/bedingungen-libell-1218.test.jsx` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/lage/__tests__/lage-voll-1218.test.jsx` | 17 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/lagekopf/__tests__/c2-r2-nachweise-nenner-1219.test.jsx` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/lagekopf/__tests__/lage-kopf-details-1218.test.jsx` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/libellen/__tests__/libellen-1218.test.jsx` | 16 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/stadt/__tests__/stadt-1217.test.jsx` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/tranchevgl/__tests__/c2-r3-tranche-telefon-1219-chromium.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/tranchevgl/__tests__/vergleich-tranche-1218-chromium.test.js` | 2 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/tranchevgl/__tests__/vergleich-tranche-1218.test.jsx` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-ansicht.test.jsx` | 7 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/ueberwachung/__tests__/ueberwachung-r8-pglite.test.js` | 7 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/warum/__tests__/warum-c2-1218.test.jsx` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/warum/__tests__/warum-dossier-1218.test.jsx` | 24 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/warum/__tests__/warum-fahrten-1218.test.jsx` | 23 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/warum/__tests__/warum-kachel-1218.test.jsx` | 16 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/zwilling/__tests__/zwilling-audit-1218-chromium.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/zwilling/__tests__/zwilling-audit-1218.test.jsx` | 14 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/zwilling/__tests__/zwilling-d2-1218-chromium.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/zwilling/__tests__/zwilling-d2-1218.test.jsx` | 21 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/zwilling/__tests__/zwilling-suite-1218-chromium.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ansicht/zwilling/__tests__/zwilling-suite-1218.test.jsx` | 14 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ausfuehrung/__tests__/ausfuehren.test.js` | 9 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ausfuehrung/__tests__/tore-ln-vernetzung-1218.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/ausfuehrung/__tests__/tore.test.js` | 15 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/autonomie/__tests__/zulaessigkeit-ln-vernetzung-1218.test.js` | 7 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js` | 18 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/audit-g3-messung-pglite.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/audit-g6-wohnort-pglite.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/audit-g6-wohnort.test.js` | 2 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/dossier.test.js` | 23 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/entscheidung.test.js` | 12 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/f40-s1-grund.test.js` | 3 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/lesen.test.js` | 8 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/segmente.test.js` | 16 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/speicher-r6-pglite.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/speicher-r6.test.js` | 10 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/personal/__tests__/lesen.test.js` | 13 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/propagation/__tests__/befund-l2-pglite.test.js` | 8 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js` | 16 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/quellen/__tests__/quellen-montage-1218-chromium.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/recette/__tests__/r33-recette-pglite.test.js` | 5 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/resilienz/__tests__/lesen.test.js` | 2 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/schutz/__tests__/schutz-16-5-1218.test.jsx` | 6 passed | 0 (grep 0) | 0 (grep 0) |
+| `src/modules/v2/dossier/__tests__/f40-s1-dossier-grund-pglite.test.js` | 4 passed | 0 (grep 0) | 0 (grep 0) |
 
 ## Build factice
 
