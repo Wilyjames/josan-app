@@ -64,3 +64,10 @@
 2. Patchs neutres : `chunk-plan.mjs` (proposition A), sinon `besoins/langsam-geteilt/*.patch` pour la zone du compte 1.
 3. Écrire le banc de démarrage réel : servir `dist/` sous Fast 3G + CPU ×4, 390, UTC et Berlin, jusqu'à « bedienbar » et Mein Zwilling ; prendre l'empreinte DOM avant et après ; exiger 0 pageerror.
 4. Build factice ≤ 400 fichiers ; bancs du découpage ; PRÊT avec sha.
+
+## I104b (19.12, fenêtre C2-LANGSAM-GETEILT 2) — FAIT
+- Proposition A en place dans `scripts/lib/chunk-plan.mjs`, sous la clé de build `perf:huelle_ohne_pont_1219` (`VITE_PERF_HUELLE_OHNE_PONT_1219=an`). Fiche : `docs/schalter/perf-huelle-ohne-pont-1219.md` (mesures complètes). Même changement en patch : `01-huelle-ohne-pont-chunk-plan.patch`, au cas où `chunk-plan.mjs` revient au compte 1 (`git apply --check -R` OK sur la branche).
+- AUS : dist identique à l'octet. AN : `geteilt` 2 570 → 2 326 Ko gz ; « bedienbar » de 1,5 à 2,2 s plus tôt (390, Fast 3G, CPU ×4), **avec les mêmes octets avant bedienbar** ; Pont AN : 7,0 s plus TARD → Empfehlung an seulement tant que `vernetzung:pont_1218` est AUS.
+- Lage.jsx : importé en statique par App (épinglé), page d'accueil, n'apporte que 131 Ko brut à lui seul (ErneuerungVorschlaege 54, StundenKette 44…) → pas de coupe neutre, rien fait.
+- BESOIN (compte 1, App épinglé + paie) : `App.jsx:1626` `import("../modules/lohn/einstellungen/repository.js")` au démarrage tire tout `geteilt-spaet` (≈ 1 Mo gz) avant bedienbar, AUS comme AN. Cible non ouverte.
+- Banc réel : `src/__tests__/c2-langsam-geteilt-1219/boot-echt.mjs` (`BOOT_ECHT_SPUR=<dir>` : fichiers, empreinte, pile de l'initiateur de geteilt-spaet).
