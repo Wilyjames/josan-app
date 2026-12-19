@@ -180,7 +180,7 @@ Aucune.
 | `ln:kompass_nur_gelesen` | ln-kompass-nur-gelesen.md | app 2 | t41 P77+P40ln · M3.lnp3 · m3/t41-ln-a-11 | src/__tests__/t41-ln-a-1114/p77-kompass-woche-gelesen.test.js ① |
 | `ln:rechnung_rueckweg` | ln-rechnung-rueckweg.md | app 2 | t41 P77+P40ln · M3.lnp3 · m3/t41-ln-a-11 | src/__tests__/t41-ln-a-1114/p40-rechnung-zuordnung-rueckweg.test.js ③ |
 | `ln:vorbereitet_nur_auf_wunsch` | ln-vorbereitet-nur-auf-wunsch.md | app 4 | Revert "train35 | src/__tests__/hotfix-ln-papier-1112/ln-papier.test.js ① ⑤ ⑥ |
-| `lohn:klaerung_monat_real` | lohn-klaerung-monat-real.md | app 2 | T42 mois clos · bancs ROUGES d'abord | — paie : non ouvert (fenêtre DOSSIER), à router par COORD |
+| `lohn:klaerung_monat_real` | lohn-klaerung-monat-real.md | app 2 | T42 mois clos · bancs ROUGES d'abord | paie, intouchable |
 | `perf:dokumente_archiv_hinten_1216` | perf-dokumente-archiv-hinten-1216.md | app 1 | C3 | src/__tests__/fix-vitesse-1216/archiv-hinten.test.js ① |
 | `projekte:ist_korrektur_perioden` | projekte-ist-korrektur-perioden.md | app 1 | C · AUDIT-CLÉS paquet 2c | src/modules/projekte/__tests__/pn-19-ist-korrektur-perioden.test.js (interrupteur AUS) |
 | `rueck:sperre_alle_schichten` | rueck-sperre-alle-schichten.md | app 1 | T42 mois clos · bancs ROUGES d'abord | src/modules/bestaetigung/__tests__/t42-rueck-sperre-alle-schichten.test.js (AUS) |
