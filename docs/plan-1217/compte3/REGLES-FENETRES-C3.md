@@ -43,3 +43,4 @@ Tu écris en français simple. L'app est en allemand.
 - Jamais `grep … supabase/migrations/*.sql` ni un glob qui inclut des fichiers *lohn* : le filtre `grep -v lohn` APRÈS ne protège pas, le fichier est déjà lu. Exclure PAR LE NOM avant la lecture (git grep avec les pathspecs d'exclusion, ou liste de fichiers filtrée par /lohn/i puis lecture).
 - Avant toute commande avec une variable d'exclusion : vérifier qu'elle n'est pas vide (`[ -n "$EXCL" ] || exit 1`).
 - Ordre COORD2 n°8 : la mise en production passe avant tout — aucun nouveau lot de concept tant que le retard n'est pas à 0.
+- (COORD2 11:42Z) pathspec OBLIGATOIRE pour tout git grep/ls-tree/diff/parcours : ':(exclude,icase,glob)**/lohn*' ':(exclude,icase,glob)**/lohn*/**' ':(exclude,icase,glob)**/lohn/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' ; dist : --exclude='*[lL][oO][hH][nN]*'. Bouchon : une constante (MAJUSCULES) ou un export itéré → [].

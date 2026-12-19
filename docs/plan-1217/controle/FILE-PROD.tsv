@@ -55,3 +55,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:33Z	reprise/c3-dossier-warum-1219	b841ab01ee	K-DOSSIER-WARUM	C3	CONTROLE-OK	-	concept:v2_dossier_warum_1219	base e47cec2c41 (4 commits)
 2026-12-19T11:35Z	c3/rebase-af03-dossierverlauf-1219	b642b0410c	A8	C3	CONTROLE-OK	-	-	base 8e293b7b21 (1 commits)
 2026-12-19T11:36Z	c3/fiches-2-1219	1599987ad1	K-FICHES	C3	CONTROLE-OK	-	-	base 8e293b7b21 (6 commits)
+2026-12-19T11:36Z	c3/lage-1219	81e4dfe8cd	K-LAGE	C3	CONTROLE-OK	-	concept:v2_lage_komplett_1219	base e47cec2c41 (7 commits)
