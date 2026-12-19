@@ -556,7 +556,7 @@
     }
    ],
    "ecran": "SchrittSteuerung (dans Steuerung des Netzes) src/modules/tagesbericht/components/SchrittSteuerung.jsx:196",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.schrittSteuerungZuruecksetzen"
@@ -570,13 +570,13 @@
     {
      "type": "verlauf",
      "ou": "supabase/migrations/20261204201000_netz_schritt_steuerung.sql:103",
-     "quoi": "version de la Steuerung du pas (liste lue par netz_schritt_steuerung_lesen, schrittSteuerung.js:308)",
+     "quoi": "Version der Steuerung des Schritts (Liste gelesen von netz_schritt_steuerung_lesen, schrittSteuerung.js:308)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/schrittSteuerung.js:116",
-     "quoi": "le porteur de l'étape dont l'ordre, la fin ou l'automatique change n'est pas averti",
+     "quoi": "der Träger des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -641,7 +641,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/schrittSteuerung.js:311",
-     "quoi": "ligne « Zurückgesetzt » dans l'historique des versions",
+     "quoi": "Zeile « Zurückgesetzt » in der Versionsgeschichte",
      "devrait": false
     }
    ],
@@ -692,7 +692,7 @@
     }
    ],
    "ecran": "Stufe3VorschlagKarte (Steuerung des Netzes) src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:98",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.stufe3VorschlagZuruecksetzen"
@@ -712,7 +712,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/stufe3Vorschlag.js:107",
-     "quoi": "les porteurs des étapes qui passent à Stufe 3 ne sont pas avertis que le Netz agira seul",
+     "quoi": "die Träger der Schritte, die auf Stufe 3 wechseln, erfahren nicht, dass das Netz allein handeln wird",
      "devrait": true
     }
    ],
@@ -841,13 +841,13 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333",
-     "quoi": "le remplaçant du jour reçoit au tic suivant la ligne « Übergabe von <Funktion> lesen und bestätigen » dans la cloche « Übergabe offen » (si kommunikation ≥ 2)",
+     "quoi": "die Vertretung des Tages erhält beim nächsten Takt die Zeile « Übergabe von <Funktion> lesen und bestätigen » in der Glocke « Übergabe offen » (wenn kommunikation ≥ 2)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/uebergabe.js:89",
-     "quoi": "personne ne rappelle au/à la titulaire absent·e d'écrire sa note quand une fenêtre d'absence est posée",
+     "quoi": "niemand erinnert die abwesende Inhaberin oder den abwesenden Inhaber daran, die Notiz zu schreiben, wenn ein Abwesenheitsfenster gesetzt wird",
      "devrait": true
     }
    ],
@@ -913,13 +913,13 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:427",
-     "quoi": "« Übergabe offen » au remplaçant tant que la note n'est pas quittée (règle komm:quittung_erinnern, niveau 2)",
+     "quoi": "« Übergabe offen » an die Vertretung, solange die Notiz nicht quittiert ist (Regel komm:quittung_erinnern, Stufe 2)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:293",
-     "quoi": "l'auteur·e de la note n'est pas averti·e de l'accusé",
+     "quoi": "wer die Notiz geschrieben hat, wird über die Quittung nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -999,13 +999,13 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:347",
-     "quoi": "ligne « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » dans « Übergabe offen » (règle komm:rueckgabe_erinnern, 168 h)",
+     "quoi": "Zeile « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » in « Übergabe offen » (Regel komm:rueckgabe_erinnern, 168 h)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:540",
-     "quoi": "le/la titulaire de retour n'est pas averti·e qu'une Rückgabe l'attend",
+     "quoi": "die zurückkehrende Inhaberin oder der zurückkehrende Inhaber wird nicht benachrichtigt, dass eine Rückgabe wartet",
      "devrait": true
     }
    ],
@@ -1418,7 +1418,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:555",
-     "quoi": "freigeben : cloche « info » à la GF qui a ouvert l'entretien",
+     "quoi": "freigeben: Glocke « info » an die GF, die das Gespräch eröffnet hat",
      "devrait": false
     }
    ],
@@ -1489,7 +1489,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:595",
-     "quoi": "aucun rappel avant la fin des 14 jours, aucune cloche à la GF quand le délai passe (« nicht bestätigt » n'est qu'un calcul de lecture, zielgespraech.js:78)",
+     "quoi": "keine Erinnerung vor Ablauf der 14 Tage, keine Glocke an die GF, wenn die Frist verstreicht (« nicht bestätigt » ist nur eine Berechnung beim Lesen, zielgespraech.js:78)",
      "devrait": true
     }
    ],
@@ -1555,7 +1555,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/zielgespraechTermin.js:92",
-     "quoi": "Termin dans le chat à deux, visible de la personne",
+     "quoi": "Termin im Chat zu zweit, für die Person sichtbar",
      "devrait": false
     }
    ],
@@ -1611,7 +1611,7 @@
     }
    ],
    "ecran": "EskalationKetteTeil (carte « Einstellung testen » / « Das Netz lernt ») src/modules/tagesbericht/components/EskalationKetteTeil.jsx:44",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "suivants": [
     "tagesbericht.eskalationZuruecksetzen"
    ],
@@ -1626,7 +1626,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/zwillingEskalation.js:51",
-     "quoi": "les porteurs touchés par une nouvelle chaîne (vertretung, gf) ne sont pas avertis",
+     "quoi": "die von einer neuen Kette betroffenen Träger (vertretung, gf) werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1746,7 +1746,7 @@
     }
    ],
    "ecran": "EskalationVerantwortungKarte (Cockpit) src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:34",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "suivants": [
     "tagesbericht.verantwortungZuruecksetzen"
    ],
@@ -1761,7 +1761,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:52",
-     "quoi": "la fonction désignée n'apprend pas qu'elle reçoit désormais les escalades de cet Ablauf",
+     "quoi": "die bestimmte Funktion erfährt nicht, dass sie künftig die Eskalationen dieses Ablaufs erhält",
      "devrait": true
     }
    ],
@@ -1881,7 +1881,7 @@
     }
    ],
    "ecran": "FunktionReglerKarte (dans « Was wäre, wenn? ») src/modules/tagesbericht/components/FunktionReglerKarte.jsx:64",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "suivants": [
     "tagesbericht.funktionLastZuruecksetzen"
    ],
@@ -2065,7 +2065,7 @@
     }
    ],
    "ecran": "SignalKanalKarte (Cockpit, Leitung) src/modules/tagesbericht/components/SignalKanalKarte.jsx:111",
-   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "bouton": "« Simulieren » dann « Übernehmen » / « Zurücksetzen »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
@@ -2131,7 +2131,7 @@
     }
    ],
    "ecran": "SignalReglerTeil (carte « Einstellung testen ») src/modules/tagesbericht/components/SignalReglerTeil.jsx:85",
-   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "bouton": "« Simulieren » dann « Übernehmen » / « Zurücksetzen »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
@@ -2197,7 +2197,7 @@
     }
    ],
    "ecran": "SignalSchwelleTeil (carte « Einstellung testen ») src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:83",
-   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "bouton": "« Simulieren » dann « Übernehmen » / « Zurücksetzen »",
    "declencheur": "clic | signal:brouillon signal_schwelle (zwillingEntwurf)",
    "suivants": [],
    "profil": "chefin",

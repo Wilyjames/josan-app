@@ -88,7 +88,7 @@ export function label(tabelle, k) {
 }
 const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
 const ZUSTAND_TON = [
-  [/(?<!teilweise )gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i, "gefahr"],
+  [{ test: (z) => /gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(String(z).replace(/teilweise gestoppt/gi, "\u0000")) }, "gefahr"],   // sans lookbehind (iOS < 16.4) : « teilweise gestoppt » n'est pas « gestoppt »
   [/bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft|teilweise gestoppt|nicht belegt|einspruch|fällig|vorschlag/i, "warn"],
   [/gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv|läuft|ausgeführt|eingestellt/i, "ok"],
 ];

@@ -28,7 +28,7 @@ import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSch
   aufgabenRing, fristHeuteZahl, fgDerSchicht, ohneHomonymSchichten } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
 import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js";   // A2-ma-15
-import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js";
+import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
@@ -57,9 +57,9 @@ const COL = {
 const SANFT = new Set(["diese Woche", "ab heute", "geplant", "offen"]);   // « ab heute » (P001-6) : même ton doux que « diese Woche »
 const fristKlasse = (z) => "mx-due" + (SANFT.has(z.due) ? " s" : (z.g === 0 || /^(seit|überfällig)/.test(z.due || "")) ? " u" : "");
 
-const uhr = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
+const uhr = (iso) => { if (zeitBerlinMaAn()) return uhrBerlin(iso); const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""; };
 const berlinDatum = (iso) => { const d = iso ? new Date(`${String(iso).slice(0, 10)}T12:00:00`) : null; return d && !isNaN(d) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : ""; };
-const kurzTag = (d) => d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+const kurzTag = (d) => zeitBerlinMaAn() ? kurzTagBerlin(d) : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
 const dauer = (min) => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h} ${tt("Std.")} ${m} ${tt("Min.")}` : `${m} ${tt("Min.")}`; };
 
 // Deux colonnes dès 1200 px : entre 1024 et 1199, à côté du menu de gauche, la colonne de droite (~270 px) cassait
@@ -505,8 +505,8 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   // dans la case `weitere` après « Alles zur Schicht ». DÉCISION A 02:00Z (doublon avec 2c) : cette carte-ci, seule.
   const weitere = <WeitereSchichtenKarte liste={ohneHomonymSchichten(weitereSchichten(q && q.mappe, ms), q && q.data, name, meId)} />;
   // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
-  const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
-  const naechsteWoche = !s0 && zeit.getDay() === 0;
+  const morgen = (zeitBerlinMaAn() && morgenBerlin(zeit)) || (() => { const m = new Date(zeit); m.setDate(m.getDate() + 1); return m; })();   // clé AN : demain à Berlin
+  const naechsteWoche = !s0 && (zeitBerlinMaAn() ? sonntagBerlin(zeit) : zeit.getDay() === 0);   // clé AN : dimanche à Berlin
   const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen, meId).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit, meId))}
     // ba-01 (11.11, parcours local 390 px, un mercredi libre) : « Ab morgen · KW 46 · 2 Schichten » avec lundi et mardi PASSÉS
     // (« vorbei » au Plan) — le titre mentait. « Ab morgen » n'est vrai que lorsque la carte montre la semaine qui commence

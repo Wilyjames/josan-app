@@ -13,7 +13,7 @@ import { bild1640, STORNO } from "./uebung.js";
 import { kriseVollAn } from "./schalter.js";
 import { V2K_CSS, V2K_ZEIT_CSS } from "./stil.js";
 import { KriseChronik } from "./KriseChronik.jsx";
-import { KriseBelastung } from "./KriseBelastung.jsx";
+import { KriseBelastung } from "./KriseBelastung.jsx"; import { Krise1640OhneGeld } from "../zwilling/kriseFinition.jsx"; import { kriseFinitionAn, geldErlaubt, bild1640Finition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
@@ -67,7 +67,7 @@ function Befehl({ id, d }) {
 export function Krise1640({ start = "unbekannt" } = {}) {
   const [hyp, setHyp] = useState(start);
   const [befehl, setBefehl] = useState(null);
-  const d = useMemo(() => bild1640({ hypothese: hyp }), [hyp]);
+  const d = useMemo(() => bild1640Finition(bild1640({ hypothese: hyp })), [hyp]);
   if (!d) return null;
   const b = d.bild;
   const v = d.varianten.find((x) => x.id === d.hypothese);
@@ -120,5 +120,5 @@ export function Krise1640({ start = "unbekannt" } = {}) {
 /** Le relais de l'écran Krise : clé AUS → `el` lui-même ; AN → l'écran de 16:40 sous la copie d'aujourd'hui. */
 export function kriseVollDazu(el) {
   if (!kriseVollAn()) return el;
-  return <>{el}<Krise1640 /></>;
+  return <>{el}{kriseFinitionAn() && !geldErlaubt() ? <Krise1640OhneGeld /> : <Krise1640 />}</>;
 }

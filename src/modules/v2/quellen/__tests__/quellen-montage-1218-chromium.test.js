@@ -11,6 +11,10 @@ import process from "node:process";
 import { css } from "../../../../styles.js";
 import { chromiumOeffnen, buendeln } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
+// Heure FIXE (midi Berlin du jour de la scène, « heute » 2026-12-16) : T0 = UHR − 25 min reste le même jour quelle que soit
+// l'heure du banc (avant : Date.now() − 25 min tombait la veille entre 00:00 et 00:25 Berlin → le tampon écrivait la date).
+const UHR = new Date("2026-12-16T11:00:00Z");
+const T0_MINUTE = UHR.getTime() / 60000 - 25;
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
 const BUEHNE = `
 import { createElement as h } from "react";
@@ -23,7 +27,7 @@ import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 import { TerrainLeitungKarten } from "src/modules/v2/ansicht/terrain/V2TerrainLeitung.jsx";
 import { stempelEinzeln } from "src/modules/v2/quellen/montage.jsx";
-const T0 = Math.floor(Date.now() / 60000) - 25;
+const T0 = ${T0_MINUTE};
 const KETTE = { glieder: [1, 2, 3, 4, 5, 6, 7].map((nr) => ({ nr, gemessen: nr < 4, wirksam: 200 })) };
 const V = { id: "v:A", kurz: "A1", zustand: "zu_bestaetigen", baustelle: "A", gruende: ["Posten offen"], quellen: { Wochenplan: "gelesen", Stammdaten: "gelesen", Material: "nicht gelesen" } };
 const V2 = { id: "v:B", kurz: "B1", zustand: "bereit", baustelle: "B", gruende: [], quellen: { Wochenplan: "gelesen", Stammdaten: "gelesen" } };
@@ -51,6 +55,7 @@ afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 async function seite({ breite, dunkel }) {
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: 1000 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: ZIEL ? 2 : 1 });
+  await ctx.clock.setFixedTime(UHR);
   const anfragen = [];
   await ctx.route(/^https?:\/\//, (r) => { anfragen.push(r.request().url()); return r.abort(); });
   const page = await ctx.newPage();
@@ -71,7 +76,7 @@ describe("QUELLEN · tampons dans les écrans V2 (Chromium)", () => {
       const page = await seite({ breite, dunkel });
       await page.evaluate(() => window.__zeigen(true));
       await page.locator('[data-anker="v2.lage.voll"]').waitFor();
-      const texte = await page.locator("[data-v2-stempel]").evaluateAll((l) => l.map((x) => [x.getAttribute("data-zustand"), x.innerText]));
+      const texte = await page.locator("[data-v2-stempel]:not([data-v2-quellen-kopf] *)").evaluateAll((l) => l.map((x) => [x.getAttribute("data-zustand"), x.innerText]));
       expect(texte.length).toBeGreaterThanOrEqual(6);
       for (const [, t] of texte) expect(t).toMatch(/^Stand (\d\d:\d\d|nicht gemessen) · /);
       const block = await page.locator('[data-anker="q.block"] [data-v2-stempel]').evaluateAll((l) => l.map((x) => x.innerText));
@@ -79,6 +84,7 @@ describe("QUELLEN · tampons dans les écrans V2 (Chromium)", () => {
       expect(block[1]).toMatch(/^Stand \d\d:\d\d · Wochenplan \+ Stammdaten$/);
       expect(block[2]).toBe("Stand nicht gemessen · Vertretungsplan · nicht gelesen");
       expect(await page.locator('[data-anker="v2.terrain.leitung"] [data-v2-stempel]').count()).toBe(2);
+      expect(await page.locator('[data-anker="v2.lage.voll"] [data-v2-quellen-kopf] summary').innerText()).toBe("Quellen: 1 gelesen");   // en-tête 10.2
       expect(await page.evaluate(breitOk), `${wo} : pas de défilement en largeur`).toSatisfy(([a, b]) => a <= b);
       expect(page.anfragen).toEqual([]);
       expect(page.fehler).toEqual([]);

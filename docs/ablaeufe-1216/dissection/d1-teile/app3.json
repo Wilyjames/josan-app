@@ -48,7 +48,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "l'autre planificateur dont l'Eingabe est écartée n'est pas prévenu",
+     "quoi": "die andere planende Person, deren Eingabe verworfen wird, wird nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -200,7 +200,7 @@
     {
      "type": "notification",
      "ou": "src/modules/bestaetigung/zurueckGlocke.js:90",
-     "quoi": "cloche « bitte bestätigen » reposée au Mitarbeiter (tâche de fond, seulement si la semaine lui avait été envoyée)",
+     "quoi": "Glocke « bitte bestätigen » erneut an den Mitarbeiter (Hintergrundaufgabe, nur wenn ihm die Woche gesendet worden war)",
      "devrait": false
     }
    ],
@@ -426,7 +426,7 @@
     {
      "type": "notification",
      "ou": "src/modules/abwesenheit/wirkung.js:112",
-     "quoi": "urlaub_freigabe → dispo:einsatzleiter si des Schichten sont touchées",
+     "quoi": "urlaub_freigabe → dispo:einsatzleiter, wenn Schichten betroffen sind",
      "devrait": false
     }
    ],
@@ -527,7 +527,7 @@
     {
      "type": "nachricht",
      "ou": "src/legacy/App.jsx:13458",
-     "quoi": "message ❌ au demandeur dans sa langue",
+     "quoi": "Nachricht ❌ an den Antragsteller in seiner Sprache",
      "devrait": false
     },
     {
@@ -578,13 +578,13 @@
     {
      "type": "nachricht",
      "ou": "src/modules/abwesenheit/wirkung.js:317",
-     "quoi": "message au Mitarbeiter avec le motif",
+     "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },
     {
      "type": "notification",
      "ou": null,
-     "quoi": "l'Einsatzleitung qui avait libéré des Schichten n'est pas prévenue que le congé tombe",
+     "quoi": "die Einsatzleitung, die Schichten freigegeben hatte, erfährt nicht, dass der Urlaub wegfällt",
      "devrait": true
     }
    ]
@@ -826,7 +826,7 @@
     {
      "type": "push",
      "ou": null,
-     "quoi": "le déposant doit re-téléverser mais ne reçoit qu'un message (pas de cloche/push)",
+     "quoi": "wer eingereicht hat, muss neu hochladen, erhält aber nur eine Nachricht (keine Glocke/kein Push)",
      "devrait": true
     }
    ],
@@ -917,7 +917,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "aucune cloche (mitteilungNotif) contrairement à MatTeamMsg",
+     "quoi": "keine Glocke (mitteilungNotif), anders als bei MatTeamMsg",
      "devrait": true
     }
    ],
@@ -958,7 +958,7 @@
     {
      "type": "cloche",
      "ou": null,
-     "quoi": "aucune cloche aux destinataires",
+     "quoi": "keine Glocke an die Empfänger",
      "devrait": true
     }
    ],
@@ -992,7 +992,7 @@
     {
      "type": "verlauf",
      "ou": null,
-     "quoi": "aucune trace : le haken change sans Verlauf",
+     "quoi": "keine Spur: der Haken ändert sich ohne Verlauf",
      "devrait": true
     }
    ],
@@ -1027,7 +1027,7 @@
     {
      "type": "notification",
      "ou": null,
-     "quoi": "la facturation (chefin/Finanzen) n'est pas prévenue d'un RE posé",
+     "quoi": "die Rechnungsstelle (chefin/Finanzen) wird über eine gesetzte RE nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -1499,7 +1499,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/material/repository.js:869",
-     "quoi": "suppression protocolée avec motif",
+     "quoi": "Löschung protokolliert, mit Begründung",
      "devrait": false
     }
    ]

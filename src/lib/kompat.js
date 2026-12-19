@@ -20,6 +20,12 @@
 //                                            RegExp, Map, Set, cycles) ; une
 //                                            fonction ou un symbole jette comme
 //                                            l'original (DataCloneError)
+//   · BroadcastChannel           iOS 15.4  — (18.12, COMPAT-IOS n° 2) @azure/msal-browser
+//                                            (SharePoint) fait `new BroadcastChannel` sans
+//                                            garde. Repli DANS la page : les canaux de même
+//                                            nom se parlent, pas d'onglet à onglet (sur ces
+//                                            vieux iPhone, la connexion d'un autre onglet
+//                                            ne se propage pas ; elle ne jette plus)
 //   · requestIdleCallback /      absent de Safari — repli setTimeout. Marqué
 //     cancelIdleCallback                     `kompat` : lib/imLeerlauf.js garde
 //                                            alors SON repli d'hier (300 ms).
@@ -136,6 +142,50 @@ kompatRequestIdleCallback.kompat = true;
 export function kompatCancelIdleCallback(id) { clearTimeout(id); }
 kompatCancelIdleCallback.kompat = true;
 
+// ---------- BroadcastChannel (repli dans la page) ----------
+const KANAELE = new Map();   // nom → instances ouvertes
+function kanalFehler() {
+  try { return new DOMException("BroadcastChannel is closed.", "InvalidStateError"); } catch { const e = new Error("BroadcastChannel is closed."); e.name = "InvalidStateError"; return e; }
+}
+/** Comme l'original : `postMessage` va (en différé, copié) aux AUTRES canaux ouverts du même nom, jamais à soi-même. */
+export function KompatBroadcastChannel(name) {
+  if (!(this instanceof KompatBroadcastChannel)) throw new TypeError("Failed to construct 'BroadcastChannel': Please use the 'new' operator.");
+  if (arguments.length === 0) throw new TypeError("Failed to construct 'BroadcastChannel': 1 argument required.");
+  this.name = String(name);
+  this.onmessage = null;
+  this.onmessageerror = null;
+  this._hoerer = [];
+  this._zu = false;
+  if (!KANAELE.has(this.name)) KANAELE.set(this.name, new Set());
+  KANAELE.get(this.name).add(this);
+}
+KompatBroadcastChannel.prototype.postMessage = function (data) {
+  if (this._zu) throw kanalFehler();
+  const kopie = kompatStructuredClone(data);
+  const ziele = [...(KANAELE.get(this.name) || [])].filter((k) => k !== this);
+  setTimeout(() => {
+    for (const k of ziele) {
+      if (k._zu) continue;
+      const ev = { type: "message", data: kompatStructuredClone(kopie), target: k, currentTarget: k };
+      if (typeof k.onmessage === "function") { try { k.onmessage.call(k, ev); } catch (e) { setTimeout(() => { throw e; }, 0); } }
+      for (const h of k._hoerer.slice()) { try { (typeof h === "function" ? h : h.handleEvent).call(typeof h === "function" ? k : h, ev); } catch (e) { setTimeout(() => { throw e; }, 0); } }
+    }
+  }, 0);
+};
+KompatBroadcastChannel.prototype.close = function () {
+  this._zu = true;
+  const set = KANAELE.get(this.name);
+  if (set) { set.delete(this); if (!set.size) KANAELE.delete(this.name); }
+};
+KompatBroadcastChannel.prototype.addEventListener = function (typ, h) {
+  if (typ === "message" && h && !this._hoerer.includes(h)) this._hoerer.push(h);
+};
+KompatBroadcastChannel.prototype.removeEventListener = function (typ, h) {
+  if (typ === "message") this._hoerer = this._hoerer.filter((x) => x !== h);
+};
+KompatBroadcastChannel.prototype.dispatchEvent = function () { return true; };
+KompatBroadcastChannel.kompat = true;
+
 /** Pose ce qui manque sur `ziel` (globalThis par défaut). Rend la liste de ce qui a été posé. */
 export function kompatInstallieren(ziel = G) {
   const gesetzt = [];
@@ -152,6 +202,7 @@ export function kompatInstallieren(ziel = G) {
   if (poser(ziel, "structuredClone", kompatStructuredClone)) gesetzt.push("structuredClone");
   if (poser(ziel, "requestIdleCallback", kompatRequestIdleCallback)) gesetzt.push("requestIdleCallback");
   if (poser(ziel, "cancelIdleCallback", kompatCancelIdleCallback)) gesetzt.push("cancelIdleCallback");
+  if (poser(ziel, "BroadcastChannel", KompatBroadcastChannel)) gesetzt.push("BroadcastChannel");
   return gesetzt;
 }
 

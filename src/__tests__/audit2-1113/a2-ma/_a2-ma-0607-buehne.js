@@ -53,7 +53,7 @@ export async function buendelnMitStubs(quelle) {
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"',
         ...Object.fromEntries(["URL", "URL_PRODUKTION", "URL_STAGING"].map((k) => ["import.meta.env.VITE_SUPABASE_" + k, JSON.stringify(FAUX_URL)])),   // adresse morte du garde banc-ohne-prod
         ...Object.fromEntries(["KEY", "ANON_KEY", "KEY_PRODUKTION", "KEY_STAGING"].map((k) => ["import.meta.env.VITE_SUPABASE_" + k, JSON.stringify(FAUX_KEY)])) } },
-      plugins: [...zusatz, { name: "a2-ma-stubs", resolveId(src) { return /\?(url|raw|worker)$/.test(src) ? "\0leer:" + src : null; }, load(id) {
+      plugins: [...zusatz, { name: "a2-ma-stubs", resolveId(src) { return /\?(url|raw|worker)(&|$)/.test(src) ? "\0leer:" + src : null; }, load(id) {
         if (id.startsWith("\0leer:")) return { code: "export default ''", moduleType: "js" };
         const n = id.split("\\").join("/").split("?")[0];
         if (/\.css$/.test(n)) return { code: "export default ''", moduleType: "js" };

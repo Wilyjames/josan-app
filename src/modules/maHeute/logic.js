@@ -2,7 +2,7 @@
 //  07.11.2026 · LAUF 4 · fenêtre MA — la logique pure du câblage MA (maquette v22).
 // ============================================================
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { gleicherName, clean } from "../../lib/format.js";
 import { maeClientAn } from "../bestaetigung/maeClient.js";
 import { heuteHomonymAn } from "./homonymSchalter.js";
@@ -107,14 +107,14 @@ export function schichtPhase(s, jetzt = new Date()) {
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 /** La semaine du LUNDI AU DIMANCHE (maquette v22), ses Schichten jour par jour. */
 export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
-  const week = aktuelleWoche(data, jetzt);
+  const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
   const heute = isoDay(jetzt);
   const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
   const eins = week && name ? weekEinsaetze(week).filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e)) : [];
   return WT.map((kurz, i) => {
     const d = new Date(montag); d.setDate(montag.getDate() + i);
     const iso = isoDay(d);
-    const drin = week ? eins.filter((e) => { const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
+    const drin = week ? eins.filter((e) => { if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
     return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
       schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })) };
   });

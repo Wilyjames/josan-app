@@ -9,7 +9,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { appStandMelden, _appStandLeeren } from "../../anschluss/appStand.js";
 import { VerdiktBlock } from "../../ansicht/Teile.jsx";
-import { stempelDazu, stempelEinzeln, standOder, elementStempel, leseMinute, KOPIE_STEMPEL } from "../montage.jsx";
+import { stempelDazu, stempelEinzeln, standOder, elementStempel, leseMinute, KOPIE_STEMPEL, quellenKopf, quellenKopfDazu } from "../montage.jsx";
 
 const AN = () => true;
 const T0 = Math.floor(Date.UTC(2026, 11, 15, 7, 30) / 60000);   // 15.12. 08:30 Berlin
@@ -72,5 +72,22 @@ describe("clé AN : le tampon sur chaque élément lu", () => {
   it("paie : même en tant qu'élément, « nicht gelesen » sans heure", () => {
     schalter({ "concept:v2_echte_daten_1217": "an", "concept:v2_quellen_1218": "an" });
     expect(elementStempel({ Lohn: "gelesen" }).text).toBe("Lohn · nicht gelesen");
+  });
+});
+
+describe("concept 10.2 — « État des sources » dans l'en-tête de la Lage", () => {
+  it("AUS : rien ; AN : le compte par état, déplié : un tampon par source ; copie : la phrase de la copie", () => {
+    schalter({ "concept:v2_echte_daten_1217": "an" });
+    expect(quellenKopfDazu({ Wochenplan: "gelesen" })).toBe(null);
+    schalter({ "concept:v2_echte_daten_1217": "an", "concept:v2_quellen_1218": "an" });
+    appStandMelden({ weeks: [], sd: {} }, { an: AN, jetzt: () => T0 });
+    const k = quellenKopf({ Wochenplan: "gelesen", Stammdaten: "gelesen", Material: "nicht gelesen" });
+    expect(k.satz).toBe("Quellen: 2 gelesen · 1 nicht gelesen");
+    const html = r(quellenKopfDazu({ Wochenplan: "gelesen", Material: "nicht gelesen" }));
+    expect(html).toContain("data-v2-quellen-kopf");
+    expect(html).toContain("Stand 08:30 · Wochenplan");
+    expect(quellenKopf({}).satz).toBe("Quellen: nicht gelesen");
+    expect(quellenKopf({ Wochenplan: "gelesen" }, { kopie: true }).satz).toBe(KOPIE_STEMPEL.text);
+    expect(fs.readFileSync(path.resolve(__dirname, "../../ansicht/lage/V2LageVoll.jsx"), "utf8")).toContain("quellenKopfDazu(q.quellen, { kopie: q.kopie })");
   });
 });

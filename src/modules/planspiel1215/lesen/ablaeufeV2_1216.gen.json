@@ -348,7 +348,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "Les Mitarbeiter dont toutes les Schichten disparaissent ne sont pas prévenus (la cascade efface au contraire leurs notifications)",
+       "typ": "Die Mitarbeiter, deren Schichten alle wegfallen, werden nicht benachrichtigt (die Kaskade löscht im Gegenteil ihre Benachrichtigungen)",
        "an": [],
        "soll": true
       }
@@ -419,7 +419,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "Ni le demandeur ni le repreneur ne reçoivent de cloche « Tausch im Plan eingetragen » depuis ce geste (le module antraege ne fait que retir…",
+       "typ": "Weder Antragsteller noch Übernehmer erhalten durch diese Geste eine Glocke « Tausch im Plan eingetragen » (das Modul antraege nimmt nur die…",
        "an": [],
        "soll": true
       }
@@ -904,7 +904,7 @@
       },
       {
        "art": "verlauf",
-       "typ": "schicht_zugewiesen signé Josan + la personne qui a dit oui",
+       "typ": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
        "an": [],
        "beleg": "src/lib/assistent/auftragLauf.js:255"
       }
@@ -1133,7 +1133,7 @@
       },
       {
        "art": "notification",
-       "typ": "meldeAenderung (l.8731) → « neu bestätigen » aux confirmés de chaque jour",
+       "typ": "meldeAenderung (l.8731) → « neu bestätigen » an die Bestätigten jedes Tages",
        "an": [],
        "beleg": "src/legacy/App.jsx:8883"
       }
@@ -1230,7 +1230,7 @@
       },
       {
        "art": "notification",
-       "typ": "melde → uhrzeitAenderungNotif / schichtAenderungNotif aux confirmés (au blur, zeitSitzt)",
+       "typ": "melde → uhrzeitAenderungNotif / schichtAenderungNotif an die Bestätigten (beim Verlassen des Felds, zeitSitzt)",
        "an": [],
        "beleg": "src/legacy/App.jsx:9099"
       }
@@ -1332,7 +1332,7 @@
       },
       {
        "art": "notification",
-       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an…",
+       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
        "beleg": "src/legacy/App.jsx:9760"
       }
@@ -1363,7 +1363,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+       "typ": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
        "an": [],
        "beleg": "src/modules/einsatzsteuerung/planSenden.js:896"
       },
@@ -1387,19 +1387,19 @@
       },
       {
        "art": "cloche",
-       "typ": "retrait de la cloche « Aus Schicht entfernt » quand l'homme est de nouveau planifié (interrupteur entfernt_wieder_senden_1121, AUS)",
+       "typ": "Rücknahme der Glocke « Aus Schicht entfernt », wenn die Person wieder eingeplant wird (Schalter entfernt_wieder_senden_1121, AUS)",
        "an": [],
        "beleg": "src/modules/einsatzsteuerung/entferntWieder.js:77"
       },
       {
        "art": "verlauf",
-       "typ": "plan.nachweis_abgelaufen_freigegeben : motif de la GF pour envoyer une Schicht après échéance d'un Nachweis (interrupteur business:nachweis…",
+       "typ": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_ab…",
        "an": [],
        "beleg": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71"
       },
       {
        "art": "verlauf",
-       "typ": "aucune ligne de Verlauf « Plan gesendet (wer, wann, an wen) » côté client ; la trace n'existe que par state:wa/state:msgs",
+       "typ": "keine Verlaufszeile « Plan gesendet (wer, wann, an wen) » im Client; die Spur besteht nur über state:wa/state:msgs",
        "an": [],
        "soll": true
       }
@@ -1865,13 +1865,13 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an…",
+       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
        "beleg": "src/legacy/App.jsx:7959"
       },
       {
        "art": "verlauf",
-       "typ": "aucune ligne de Verlauf pour la reprise (setP non utilisé)",
+       "typ": "keine Verlaufszeile für die Übernahme (setP nicht verwendet)",
        "an": [],
        "soll": true
       }
@@ -2290,7 +2290,7 @@
       },
       {
        "art": "notification",
-       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an…",
+       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
        "beleg": "src/legacy/App.jsx:8258"
       },
@@ -2385,7 +2385,7 @@
       },
       {
        "art": "notification",
-       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an…",
+       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
        "beleg": "src/legacy/App.jsx:8222"
       },
@@ -2497,7 +2497,7 @@
       },
       {
        "art": "notification",
-       "typ": "melde stornoNotifikationen → « Baustelle storniert » aux Mitarbeiter planifiés",
+       "typ": "melde stornoNotifikationen → « Baustelle storniert » an die eingeplanten Mitarbeiter",
        "an": [],
        "beleg": "src/legacy/App.jsx:8976"
       },
@@ -2654,7 +2654,7 @@
       },
       {
        "art": "notification",
-       "typ": "meldeEntfernt (l.8392) à chaque confirmé du jour",
+       "typ": "meldeEntfernt (l.8392) an jeden Bestätigten des Tages",
        "an": [],
        "beleg": "src/legacy/App.jsx:8883"
       }
@@ -2702,7 +2702,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+       "typ": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
        "an": [],
        "beleg": "src/legacy/App.jsx:8716"
       }
@@ -2733,7 +2733,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+       "typ": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
        "an": [],
        "beleg": "src/legacy/App.jsx:8716"
       }
@@ -2779,7 +2779,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an…",
+       "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
        "beleg": "src/legacy/App.jsx:11918"
       }
@@ -2810,7 +2810,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "schichtAenderungNotif « neu bestätigen » aux seuls changés dont le plan est envoyé",
+       "typ": "schichtAenderungNotif « neu bestätigen » nur an die Geänderten, deren Plan gesendet ist",
        "an": [],
        "beleg": "src/legacy/App.jsx:8909"
       }
@@ -2931,7 +2931,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "dossier SUCHEN chez le manager, cloches du module",
+       "typ": "Akte SUCHEN beim Manager, Glocken des Moduls",
        "an": [],
        "beleg": "src/modules/unterkunft/planBedarf.js:133"
       }
@@ -2962,7 +2962,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "la Verwaltung/Unterkunft visée par zielBereich n'est pas prévenue de la réponse",
+       "typ": "die per zielBereich angesprochene Verwaltung/Unterkunft wird über die Antwort nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -3127,7 +3127,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "la remise à « nicht abgerechnet » porte un motif obligatoire mais n'écrit aucune ligne de Verlauf",
+       "typ": "das Zurücksetzen auf « nicht abgerechnet » verlangt eine Begründung, schreibt aber keine Verlaufszeile",
        "an": [],
        "soll": true
       }
@@ -3165,7 +3165,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "le proposant n'apprend pas que son mot est accepté",
+       "typ": "wer den Vorschlag gemacht hat, erfährt nicht, dass er angenommen ist",
        "an": [],
        "soll": true
       }
@@ -3195,7 +3195,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "le proposant n'apprend pas le refus ni son motif",
+       "typ": "wer den Vorschlag gemacht hat, erfährt weder die Ablehnung noch ihre Begründung",
        "an": [],
        "soll": true
       }
@@ -3246,7 +3246,7 @@
       },
       {
        "art": "notification",
-       "typ": "cloche après écriture du plan par Josan",
+       "typ": "Glocke, nachdem Josan den Plan geschrieben hat",
        "an": [],
        "beleg": "src/legacy/App.jsx:6174"
       }
@@ -3277,7 +3277,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "cloche envoyée par une porte de l'assistant",
+       "typ": "Glocke, gesendet über ein Tor des Assistenten",
        "an": [],
        "beleg": "src/legacy/App.jsx:11217"
       }
@@ -3334,7 +3334,7 @@
       },
       {
        "art": "notification",
-       "typ": "l'autre planificateur dont l'Eingabe est écartée n'est pas prévenu",
+       "typ": "die andere planende Person, deren Eingabe verworfen wird, wird nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -3485,7 +3485,7 @@
       },
       {
        "art": "notification",
-       "typ": "cloche « bitte bestätigen » reposée au Mitarbeiter (tâche de fond, seulement si la semaine lui avait été envoyée)",
+       "typ": "Glocke « bitte bestätigen » erneut an den Mitarbeiter (Hintergrundaufgabe, nur wenn ihm die Woche gesendet worden war)",
        "an": [],
        "beleg": "src/modules/bestaetigung/zurueckGlocke.js:90"
       }
@@ -3687,7 +3687,7 @@
       },
       {
        "art": "notification",
-       "typ": "urlaub_freigabe → dispo:einsatzleiter si des Schichten sont touchées",
+       "typ": "urlaub_freigabe → dispo:einsatzleiter, wenn Schichten betroffen sind",
        "an": [],
        "beleg": "src/modules/abwesenheit/wirkung.js:112"
       }
@@ -3726,7 +3726,7 @@
       },
       {
        "art": "nachricht",
-       "typ": "message ❌ au demandeur dans sa langue",
+       "typ": "Nachricht ❌ an den Antragsteller in seiner Sprache",
        "an": [],
        "beleg": "src/legacy/App.jsx:13458"
       },
@@ -3771,13 +3771,13 @@
       },
       {
        "art": "nachricht",
-       "typ": "message au Mitarbeiter avec le motif",
+       "typ": "Nachricht an den Mitarbeiter mit der Begründung",
        "an": [],
        "beleg": "src/modules/abwesenheit/wirkung.js:317"
       },
       {
        "art": "notification",
-       "typ": "l'Einsatzleitung qui avait libéré des Schichten n'est pas prévenue que le congé tombe",
+       "typ": "die Einsatzleitung, die Schichten freigegeben hatte, erfährt nicht, dass der Urlaub wegfällt",
        "an": [],
        "soll": true
       }
@@ -3924,7 +3924,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche (mitteilungNotif) contrairement à MatTeamMsg",
+       "typ": "keine Glocke (mitteilungNotif), anders als bei MatTeamMsg",
        "an": [],
        "soll": true
       }
@@ -3962,7 +3962,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche aux destinataires",
+       "typ": "keine Glocke an die Empfänger",
        "an": [],
        "soll": true
       }
@@ -4091,7 +4091,7 @@
       },
       {
        "art": "push",
-       "typ": "le déposant doit re-téléverser mais ne reçoit qu'un message (pas de cloche/push)",
+       "typ": "wer eingereicht hat, muss neu hochladen, erhält aber nur eine Nachricht (keine Glocke/kein Push)",
        "an": [],
        "soll": true
       }
@@ -4197,7 +4197,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune trace : le haken change sans Verlauf",
+       "typ": "keine Spur: der Haken ändert sich ohne Verlauf",
        "an": [],
        "soll": true
       }
@@ -4229,7 +4229,7 @@
      "meldet": [
       {
        "art": "notification",
-       "typ": "la facturation (chefin/Finanzen) n'est pas prévenue d'un RE posé",
+       "typ": "die Rechnungsstelle (chefin/Finanzen) wird über eine gesetzte RE nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -4818,7 +4818,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "suppression protocolée avec motif",
+       "typ": "Löschung protokolliert, mit Begründung",
        "an": [],
        "beleg": "src/modules/material/repository.js:869"
       }
@@ -4932,7 +4932,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "le remplacement du registre entier (montants de toute la maison) n'est pas journalisé",
+       "typ": "das Ersetzen des ganzen Registers (Beträge des ganzen Hauses) wird nicht protokolliert",
        "an": [],
        "soll": true
       }
@@ -4964,7 +4964,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "effacement irréversible (mot LÖSCHEN) sans trace",
+       "typ": "unumkehrbares Löschen (Wort LÖSCHEN) ohne Spur",
        "an": [],
        "soll": true
       }
@@ -5143,7 +5143,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "le passage bezahlt/offen (de l'argent encaissé) n'est pas journalisé",
+       "typ": "der Wechsel bezahlt/offen (eingenommenes Geld) wird nicht protokolliert",
        "an": [],
        "soll": true
       }
@@ -5470,7 +5470,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "rechtEntzogenNotif → konto:<id>, une cloche par profil retiré",
+       "typ": "rechtEntzogenNotif → konto:<id>, eine Glocke je entzogenem Profil",
        "an": [],
        "beleg": "src/legacy/App.jsx:17970"
       }
@@ -5500,7 +5500,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "la personne dont le mot de passe tombe n'est pas prévenue (seul l'admin voit le mot temporaire)",
+       "typ": "die Person, deren Passwort zurückgesetzt wird, wird nicht benachrichtigt (nur der Admin sieht das vorläufige Passwort)",
        "an": [],
        "soll": true
       }
@@ -6218,7 +6218,7 @@
       },
       {
        "art": "cloche",
-       "typ": "la Disposition (Einsatzleitung/Fahrgemeinschaft) n'est pas prévenue alors que l'écran dit « Die Einsatzleitung organisiert neu »",
+       "typ": "die Disposition (Einsatzleitung/Fahrgemeinschaft) wird nicht benachrichtigt, obwohl der Bildschirm « Die Einsatzleitung organisiert neu » s…",
        "an": [],
        "soll": true
       }
@@ -6425,7 +6425,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "aucune cloche à la Stelle du thème (Lohn/Kraftstoff/Material/Einsatzleitung) alors que le toast dit « die zuständige Stelle sieht es sofort…",
+       "typ": "keine Glocke an die Stelle des Themas (Lohn/Kraftstoff/Material/Einsatzleitung), obwohl der Toast « die zuständige Stelle sieht es sofort »…",
        "an": [],
        "soll": true
       }
@@ -6755,7 +6755,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "la Verwaltung doit « übernehmen » (« Eingereichte Nachweise ») et n'est pas prévenue",
+       "typ": "die Verwaltung muss « übernehmen » (« Eingereichte Nachweise ») und wird nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -6782,7 +6782,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune question ni trace (contrairement à ZertPflege 17664)",
+       "typ": "weder Rückfrage noch Spur (anders als ZertPflege 17664)",
        "an": [],
        "soll": true
       }
@@ -6973,7 +6973,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "l'infobulle promet « Benachrichtigung geht raus » (AssistentPanel.jsx:466) alors que l'affectation est muette (planStille.js:49) : l'avis n…",
+       "typ": "der Tooltip verspricht « Benachrichtigung geht raus » (AssistentPanel.jsx:466), obwohl die Zuweisung still ist (planStille.js:49): die Nach…",
        "an": []
       }
      ],
@@ -7003,7 +7003,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "Verlauf écrit par le serveur (commentaire lib/planung/kontingentDurchgehend.js:112), pas de ligne client",
+       "typ": "Verlauf vom Server geschrieben (Kommentar lib/planung/kontingentDurchgehend.js:112), keine Zeile im Client",
        "an": []
       }
      ],
@@ -7698,7 +7698,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "distanz_gesetzt avec km avant → après et motif (Pflicht)",
+       "typ": "distanz_gesetzt mit km vorher → nachher und Begründung (Pflicht)",
        "an": [],
        "beleg": "src/modules/einsatzsteuerung/repository.js:316"
       }
@@ -7840,7 +7840,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "avis au Mitarbeiter (ça touche sa paie) — émis par le repository, pas par la commande (meldungen OHNE)",
+       "typ": "Hinweis an den Mitarbeiter (betrifft seinen Lohn) — vom Repository gesendet, nicht vom Befehl (meldungen OHNE)",
        "an": [],
        "beleg": "src/modules/durchfuehrung/repository.js:384"
       }
@@ -7881,7 +7881,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "fahrgemeinschaft_bestaetigt aux passagers et au conducteur (meldeTeilnehmer)",
+       "typ": "fahrgemeinschaft_bestaetigt an Mitfahrer und Fahrer (meldeTeilnehmer)",
        "an": [],
        "beleg": "src/modules/fahrgemeinschaft/repository.js:838"
       }
@@ -7914,7 +7914,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "cloche fg-abgelehnt au profil (dispo:drole) — alors que la commande déclare « aucune » (befehle.metier.js:373)",
+       "typ": "Glocke fg-abgelehnt an das Profil (dispo:drole) — obwohl der Befehl « keine » erklärt (befehle.metier.js:373)",
        "an": [],
        "beleg": "src/modules/fahrgemeinschaft/repository.js:864"
       }
@@ -7964,7 +7964,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "uk-belegt au Mitarbeiter avec l'adresse et la période",
+       "typ": "uk-belegt an den Mitarbeiter mit Adresse und Zeitraum",
        "an": [],
        "beleg": "src/modules/unterkunft/repository.js:468"
       },
@@ -8123,7 +8123,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "commande : « la cloche part à la proposition » ; aucun avis au proposant quand sa proposition est umgesetzt/abgelehnt",
+       "typ": "Befehl: « die Glocke geht beim Vorschlag raus »; kein Hinweis an den Vorschlagenden, wenn sein Vorschlag umgesetzt/abgelehnt wird",
        "an": [],
        "soll": true
       }
@@ -8641,7 +8641,7 @@
       },
       {
        "art": "cloche",
-       "typ": "Le Geber de l'Aufgabe n'est pas prévenu (seule la coche dans sa bulle change)",
+       "typ": "Wer die Aufgabe gegeben hat, wird nicht benachrichtigt (nur der Haken in seiner Blase ändert sich)",
        "an": [],
        "soll": true
       }
@@ -9312,7 +9312,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "Aucune cloche au Autor d'Alle (contrairement aux DM/Ganzes Team)",
+       "typ": "Keine Glocke an den Autor bei « Alle » (anders als bei DM/Ganzes Team)",
        "an": [],
        "soll": true
       }
@@ -9428,7 +9428,7 @@
       },
       {
        "art": "nachricht",
-       "typ": "L'auteur du message retiré n'est pas prévenu",
+       "typ": "Der Autor der zurückgezogenen Nachricht wird nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -9468,7 +9468,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "Les membres ajoutés ne reçoivent aucune notification de leur ajout",
+       "typ": "Die hinzugefügten Mitglieder erhalten keine Benachrichtigung über ihre Aufnahme",
        "an": [],
        "soll": true
       }
@@ -9733,7 +9733,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "Aucune cloche aux membres du fil pour une nouvelle Umfrage",
+       "typ": "Keine Glocke an die Mitglieder des Fadens bei einer neuen Umfrage",
        "an": [],
        "soll": true
       }
@@ -10302,7 +10302,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "La personne renommée n'est pas prévenue",
+       "typ": "Die umbenannte Person wird nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -10517,7 +10517,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "Le donneur de la tâche n'est pas prévenu de la prise en charge",
+       "typ": "Wer die Aufgabe gegeben hat, erfährt nicht, dass sie übernommen wurde",
        "an": [],
        "soll": true
       }
@@ -10559,7 +10559,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "Aucun Prüfer n'est prévenu qu'une correction attend (file « Zu prüfen » visible seulement en ouvrant les Aktionen de ce Mitarbeiter)",
+       "typ": "Kein Prüfer wird benachrichtigt, dass eine Korrektur wartet (Liste « Zu prüfen » nur sichtbar, wenn man die Aktionen dieses Mitarbeiters öf…",
        "an": [],
        "soll": true
       }
@@ -10608,7 +10608,7 @@
       },
       {
        "art": "nachricht",
-       "typ": "L'auteur de la correction n'est pas prévenu de la décision",
+       "typ": "Der Autor der Korrektur erfährt die Entscheidung nicht",
        "an": [],
        "soll": true
       }
@@ -10640,7 +10640,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "L'auteur de la correction n'est pas prévenu du rejet",
+       "typ": "Der Autor der Korrektur erfährt die Ablehnung nicht",
        "an": [],
        "soll": true
       }
@@ -10803,7 +10803,7 @@
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "deadline saisie (TeamleiterBereich.jsx:533) ; escalade après 24 Std. (logic.js:2107)",
+     "frist_beleg": "Frist erfasst (TeamleiterBereich.jsx:533); Eskalation nach 24 Std. (logic.js:2107)",
      "meldet": [
       {
        "art": "cloche",
@@ -10868,7 +10868,7 @@
       },
       {
        "art": "cloche",
-       "typ": "l'autre bout du fil (porteur ou demandeur) n'est pas prévenu d'un nouveau message",
+       "typ": "die andere Seite des Fadens (Zuständige oder Antragsteller) wird über eine neue Nachricht nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -11074,7 +11074,7 @@
       },
       {
        "art": "cloche",
-       "typ": "le porteur (besitzerRolle) n'apprend pas qu'une pièce a été ajoutée",
+       "typ": "der Zuständige (besitzerRolle) erfährt nicht, dass ein Dokument hinzugefügt wurde",
        "an": [],
        "soll": true
       }
@@ -11164,7 +11164,7 @@
       },
       {
        "art": "cloche",
-       "typ": "la tragende Abteilung (besitzerRolle) n'est pas prévenue que sa tâche est supprimée",
+       "typ": "die tragende Abteilung (besitzerRolle) erfährt nicht, dass ihre Aufgabe gelöscht ist",
        "an": [],
        "soll": true
       }
@@ -11827,7 +11827,7 @@
       },
       {
        "art": "cloche",
-       "typ": "l'Abteilung autrice n'apprend pas que son rapport (et ses Kennzahlen) a été supprimé",
+       "typ": "die verfassende Abteilung erfährt nicht, dass ihr Bericht (und ihre Kennzahlen) gelöscht wurde",
        "an": [],
        "soll": true
       }
@@ -12071,7 +12071,7 @@
       },
       {
        "art": "cloche",
-       "typ": "l'Abteilung visée voit sa cloche disparaître sans apprendre que le Ziel est supprimé",
+       "typ": "die betroffene Abteilung sieht ihre Glocke verschwinden, ohne zu erfahren, dass das Ziel gelöscht ist",
        "an": [],
        "soll": true
       }
@@ -12666,7 +12666,7 @@
       },
       {
        "art": "cloche",
-       "typ": "solde les cloches « Bitte bestätigen » de chaque Schicht",
+       "typ": "schließt die Glocken « Bitte bestätigen » jeder Schicht ab",
        "an": [],
        "beleg": "src/modules/bestaetigung/repository.js:444"
       },
@@ -12729,7 +12729,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "Mitteilung in-app (planErinnerung) à chaque MA joignable",
+       "typ": "Mitteilung in der App (planErinnerung) an jeden erreichbaren MA",
        "an": [],
        "beleg": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345"
       },
@@ -12753,7 +12753,7 @@
       },
       {
        "art": "notification",
-       "typ": "Stufe 3 affiche « Eskalation Teamleitung » (UnbestaetigtBoard.jsx:636) mais aucun Teamleiter n'est prévenu",
+       "typ": "Stufe 3 zeigt « Eskalation Teamleitung » (UnbestaetigtBoard.jsx:636), aber kein Teamleiter wird benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -12784,7 +12784,7 @@
      "meldet": [
       {
        "art": "nachricht",
-       "typ": "lien wa.me avec le texte de rappel (WhatsApp, hors app)",
+       "typ": "Link wa.me mit dem Erinnerungstext (WhatsApp, außerhalb der App)",
        "an": [],
        "beleg": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:685"
       },
@@ -12882,13 +12882,13 @@
       },
       {
        "art": "cloche",
-       "typ": "solde les cloches « Bitte bestätigen » du MA pour les Schichten couvertes",
+       "typ": "schließt die Glocken « Bitte bestätigen » des MA für die abgedeckten Schichten ab",
        "an": [],
        "beleg": "src/modules/bestaetigung/repository.js:895"
       },
       {
        "art": "notification",
-       "typ": "Le Mitarbeiter n'est pas averti qu'une réponse a été inscrite en son nom (seule sa carte montre « in Vertretung »)",
+       "typ": "Der Mitarbeiter erfährt nicht, dass in seinem Namen eine Antwort eingetragen wurde (nur seine Karte zeigt « in Vertretung »)",
        "an": [],
        "soll": true
       }
@@ -12956,7 +12956,7 @@
       },
       {
        "art": "cloche",
-       "typ": "repose la cloche « Bitte bestätigen » au MA pour les Schichten redevenues offen (repository.js:823, tâche de fond)",
+       "typ": "setzt die Glocke « Bitte bestätigen » beim MA für die wieder offenen Schichten neu (repository.js:823, Hintergrundaufgabe)",
        "an": [],
        "beleg": "src/modules/bestaetigung/zurueckGlocke.js:90"
       }
@@ -13024,7 +13024,7 @@
       },
       {
        "art": "notification",
-       "typ": "Le Mitarbeiter n'apprend pas que son refus a été corrigé et que la Schicht compte pour sa paie",
+       "typ": "Der Mitarbeiter erfährt nicht, dass seine Absage korrigiert wurde und die Schicht für seinen Lohn zählt",
        "an": [],
        "soll": true
       }
@@ -13234,7 +13234,7 @@
       },
       {
        "art": "notification",
-       "typ": "Le MA dont la réponse disparaît avec la rangée effacée n'est pas prévenu",
+       "typ": "Der MA, dessen Antwort mit der gelöschten Zeile verschwindet, wird nicht benachrichtigt",
        "an": [],
        "soll": true
       }
@@ -13328,7 +13328,7 @@
       },
       {
        "art": "notification",
-       "typ": "L'Einsatzleitung n'est pas prévenue quand le Sakra déclare quelqu'un absent (elle doit qualifier et constater)",
+       "typ": "Die Einsatzleitung wird nicht benachrichtigt, wenn der Sakra jemanden als abwesend meldet (sie muss einordnen und feststellen)",
        "an": [],
        "soll": true
       }
@@ -13379,7 +13379,7 @@
       },
       {
        "art": "cloche",
-       "typ": "« Schicht erfasst » (info) au MA si la semaine lui a été envoyée",
+       "typ": "« Schicht erfasst » (info) an den MA, wenn ihm die Woche gesendet wurde",
        "an": [],
        "beleg": "src/modules/durchfuehrung/repository.js:466"
       },
@@ -13550,7 +13550,7 @@
       },
       {
        "art": "notification",
-       "typ": "Le MA n'est pas prévenu que sa Schicht redevient « offen » (la cloche est seulement retirée)",
+       "typ": "Der MA erfährt nicht, dass seine Schicht wieder « offen » ist (die Glocke wird nur zurückgenommen)",
        "an": [],
        "soll": true
       }
@@ -13673,7 +13673,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "istEntscheidGlockeNach (zeitbefund) après la promesse de setIst",
+       "typ": "istEntscheidGlockeNach (zeitbefund) nach dem Versprechen von setIst",
        "an": [],
        "beleg": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:533"
       },
@@ -13752,7 +13752,7 @@
       },
       {
        "art": "notification",
-       "typ": "La boîte dit que les Ist-Zeiten « gehen so in den Lohn » mais la Lohnbuchhaltung n'est pas prévenue que la Schicht est verrouillée",
+       "typ": "Das Feld sagt, die Ist-Zeiten « gehen so in den Lohn », aber die Lohnbuchhaltung erfährt nicht, dass die Schicht gesperrt ist",
        "an": [],
        "soll": true
       }
@@ -15287,7 +15287,7 @@
       },
       {
        "art": "cloche",
-       "typ": "cloche à l'Einsatzleitung (comme kannNicht/maMeldungSenden) : le toast dit « Einsatzleitung ist informiert » mais aucune cloche ne part",
+       "typ": "Glocke an die Einsatzleitung (wie kannNicht/maMeldungSenden): der Toast sagt « Einsatzleitung ist informiert », aber keine Glocke geht raus",
        "an": [],
        "soll": true
       }
@@ -15545,7 +15545,7 @@
       },
       {
        "art": "cloche",
-       "typ": "un LN retiré après dépôt n'avertit pas le LN-Management qui pouvait le contrôler",
+       "typ": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte",
        "an": [],
        "soll": true
       }
@@ -16344,7 +16344,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche vers la Disposition (setMsgs n'en pose pas, App.jsx:1965) : le message n'est vu qu'en ouvrant le fil",
+       "typ": "keine Glocke an die Disposition (setMsgs setzt keine, App.jsx:1965): die Nachricht ist nur beim Öffnen des Fadens zu sehen",
        "an": [],
        "soll": true
       }
@@ -16391,7 +16391,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "absageGlockeZurueck : retire la cloche Absage chez l'Einsatzleitung (glocke:absage_zurueckziehen_1124, AUS)",
+       "typ": "absageGlockeZurueck: nimmt die Absage-Glocke bei der Einsatzleitung zurück (glocke:absage_zurueckziehen_1124, AUS)",
        "an": [],
        "beleg": "src/modules/maTeamB1/DispoFaden.jsx:81"
       }
@@ -16793,7 +16793,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "l'auteur du Aushang n'apprend pas qu'une signature est retirée",
+       "typ": "der Autor des Aushangs erfährt nicht, dass eine Unterschrift zurückgezogen wurde",
        "an": [],
        "soll": true
       }
@@ -16869,7 +16869,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Neuer Aushang » (anschlagNotif) à chaque adresse visée, en tâche de fond",
+       "typ": "« Neuer Aushang » (anschlagNotif) an jede betroffene Adresse, als Hintergrundaufgabe",
        "an": [],
        "beleg": "src/modules/anschlaege/hooks.js:169"
       },
@@ -16917,7 +16917,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Anschlag geändert » (wichtig) aux adresses visées aujourd'hui",
+       "typ": "« Anschlag geändert » (wichtig) an die heute betroffenen Adressen",
        "an": [],
        "beleg": "src/modules/anschlaege/hooks.js:234"
       },
@@ -16965,7 +16965,7 @@
       },
       {
        "art": "cloche",
-       "typ": "retrait des cloches de l'Aushang chez tous",
+       "typ": "Rücknahme der Glocken des Aushangs bei allen",
        "an": [],
        "beleg": "src/modules/anschlaege/hooks.js:64"
       }
@@ -17027,19 +17027,19 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "retrait des cloches de SA propre adresse ; chez la Dispo la cloche de rôle reste",
+       "typ": "Rücknahme der Glocken der EIGENEN Adresse; bei der Dispo bleibt die Rollen-Glocke",
        "an": [],
        "beleg": "src/modules/anschlaege/hooks.js:205"
       },
       {
        "art": "verlauf",
-       "typ": "aucune ligne (Q8 : une lecture ne va pas au journal)",
+       "typ": "keine Zeile (Q8: ein Lesen kommt nicht ins Journal)",
        "an": [],
        "beleg": "src/modules/anschlaege/repository.js:413"
       },
       {
        "art": "cloche",
-       "typ": "l'auteur de l'Aushang n'est pas prévenu quand tous ont signé (Ablauf fini sans signal)",
+       "typ": "der Autor des Aushangs wird nicht benachrichtigt, wenn alle unterschrieben haben (Ablauf ohne Signal beendet)",
        "an": [],
        "beleg": "src/modules/anschlaege/hooks.js:196",
        "soll": true
@@ -17090,7 +17090,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche ne revient chez le lecteur ni chez l'auteur",
+       "typ": "keine Glocke geht an die lesende Person oder den Autor zurück",
        "an": [],
        "beleg": "src/modules/anschlaege/hooks.js:248",
        "soll": true
@@ -17141,7 +17141,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Lesebestätigung fehlt » nommément à chaque porteur ouvert (ouvriers et bureau)",
+       "typ": "« Lesebestätigung fehlt » namentlich an jeden offenen Zuständige (Arbeiter und Büro)",
        "an": [],
        "beleg": "src/modules/anschlaege/hooks.js:272"
       },
@@ -17191,7 +17191,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Behinderung: <Art> » à l'Einsatzleitung, une par Behinderung neuve (id fixe)",
+       "typ": "« Behinderung: <Art> » an die Einsatzleitung, eine je neuer Behinderung (feste id)",
        "an": [],
        "beleg": "src/modules/bautagebuch/repository.js:61"
       },
@@ -17247,7 +17247,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "aucun signal ; le PDF « Für den Auftraggeber » n'est pas relancé",
+       "typ": "kein Signal; das PDF « Für den Auftraggeber » wird nicht neu angestoßen",
        "an": [],
        "beleg": "src/modules/bautagebuch/components/BautagebuchBuero.jsx:38"
       }
@@ -17284,7 +17284,7 @@
       },
       {
        "art": "mail",
-       "typ": "le PDF n'est envoyé à aucun Auftraggeber (téléchargement seulement)",
+       "typ": "das PDF wird an keinen Auftraggeber gesendet (nur Herunterladen)",
        "an": [],
        "beleg": "src/modules/dokumentation/components/DokumentationBereich.jsx:178",
        "soll": true
@@ -17301,7 +17301,7 @@
    "id": "d2_dokumentation_erstellen_senden",
    "name": "Dokumentation erstellen und senden",
    "profil": "verwaltung",
-   "ausloeser": "Klick auf „« 👁 Inhalt anzeigen » puis « 📄 Als PDF herunterladen » / …“ im Schirm DokumentationBereich",
+   "ausloeser": "Klick auf „« 👁 Inhalt anzeigen » dann « 📄 Als PDF herunterladen » / …“ im Schirm DokumentationBereich",
    "schritte": [
     {
      "nr": 1,
@@ -17351,7 +17351,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les Auffälligkeiten (délais dépassés) n'existent que dans la pièce ; personne n'est prévenu",
+       "typ": "die Auffälligkeiten (überschrittene Fristen) stehen nur im Dokument; niemand wird benachrichtigt",
        "an": [],
        "beleg": "src/modules/dokumentation/buch.js:157",
        "soll": true
@@ -17459,7 +17459,7 @@
    "id": "d2_ln_klaerung",
    "name": "Klärung zu einem LN-Eintrag stellen und abschließen",
    "profil": "lnb",
-   "ausloeser": "Klick auf „« Einsatzleitung fragen » puis « Fragen »“ im Schirm EintragKarte",
+   "ausloeser": "Klick auf „« Einsatzleitung fragen » dann « Fragen »“ im Schirm EintragKarte",
    "schritte": [
     {
      "nr": 1,
@@ -17634,7 +17634,7 @@
       },
       {
        "art": "cloche",
-       "typ": "retrait annoncé aux profils ln",
+       "typ": "Rücknahme an die Profile ln gemeldet",
        "an": [],
        "beleg": "src/modules/ln/postfachRepository.js:368"
       },
@@ -17646,7 +17646,7 @@
       },
       {
        "art": "cloche",
-       "typ": "retrait annoncé aux profils ln",
+       "typ": "Rücknahme an die Profile ln gemeldet",
        "an": [],
        "beleg": "src/modules/ln/postfachRepository.js:368"
       }
@@ -17689,7 +17689,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche : l'exception n'est vue que par lnb",
+       "typ": "keine Glocke: die Ausnahme sieht nur lnb",
        "an": [],
        "beleg": "src/modules/ln/components/LnPostfach.jsx:1106",
        "soll": true
@@ -17702,7 +17702,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche : l'exception n'est vue que par lnb",
+       "typ": "keine Glocke: die Ausnahme sieht nur lnb",
        "an": [],
        "beleg": "src/modules/ln/components/LnPostfach.jsx:1106",
        "soll": true
@@ -17832,7 +17832,7 @@
       },
       {
        "art": "cloche",
-       "typ": "« Woche dokumentarisch abgeschlossen » à chaque profil qui voit ln",
+       "typ": "« Woche dokumentarisch abgeschlossen » an jedes Profil, das ln sieht",
        "an": [],
        "beleg": "src/modules/ln/postfachRepository.js:224"
       },
@@ -17844,7 +17844,7 @@
       },
       {
        "art": "cloche",
-       "typ": "« Woche dokumentarisch abgeschlossen » à chaque profil qui voit ln",
+       "typ": "« Woche dokumentarisch abgeschlossen » an jedes Profil, das ln sieht",
        "an": [],
        "beleg": "src/modules/ln/postfachRepository.js:224"
       }
@@ -17887,7 +17887,7 @@
       },
       {
        "art": "cloche",
-       "typ": "réouverture annoncée aux profils ln",
+       "typ": "Wiedereröffnung an die Profile ln gemeldet",
        "an": [],
        "beleg": "src/modules/ln/postfachRepository.js:273"
       },
@@ -17899,7 +17899,7 @@
       },
       {
        "art": "cloche",
-       "typ": "réouverture annoncée aux profils ln",
+       "typ": "Wiedereröffnung an die Profile ln gemeldet",
        "an": [],
        "beleg": "src/modules/ln/postfachRepository.js:273"
       }
@@ -17912,7 +17912,7 @@
    "id": "d2_ln_erloes",
    "name": "Erlös je Schicht: Rechnungsnummer zuordnen oder entfernen",
    "profil": "lnb",
-   "ausloeser": "Klick auf „sélecteur « Rechnung (Schicht) » ou « Zuordnen » (ErloesMeh…“ im Schirm ErloesSchirm",
+   "ausloeser": "Klick auf „Auswahl « Rechnung (Schicht) » oder « Zuordnen » (ErloesMeh…“ im Schirm ErloesSchirm",
    "schritte": [
     {
      "nr": 1,
@@ -18116,7 +18116,7 @@
       },
       {
        "art": "toast",
-       "typ": "plusieurs Akten touchées : « ein Mensch entscheidet » — personne n'est prévenu",
+       "typ": "mehrere Akten betroffen: « ein Mensch entscheidet » — niemand wird benachrichtigt",
        "an": [],
        "beleg": "src/modules/ln/components/LnwTab.jsx:296",
        "soll": true
@@ -18136,7 +18136,7 @@
    "id": "d2_ln_nachtrag_abrechnen",
    "name": "Abrechenbaren Nachtrag abrechnen",
    "profil": "lnb",
-   "ausloeser": "Klick auf „« € abrechnen … » puis « abgerechnet »“ im Schirm NachtraegeAbrechenbar",
+   "ausloeser": "Klick auf „« € abrechnen … » dann « abgerechnet »“ im Schirm NachtraegeAbrechenbar",
    "schritte": [
     {
      "nr": 1,
@@ -18213,7 +18213,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche : la Geschäftsführung n'apprend pas l'encaissement",
+       "typ": "keine Glocke: die Geschäftsführung erfährt den Zahlungseingang nicht",
        "an": [],
        "beleg": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
        "soll": true
@@ -18226,7 +18226,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche : la Geschäftsführung n'apprend pas l'encaissement",
+       "typ": "keine Glocke: die Geschäftsführung erfährt den Zahlungseingang nicht",
        "an": [],
        "beleg": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
        "soll": true
@@ -18314,7 +18314,7 @@
       },
       {
        "art": "cloche",
-       "typ": "lnb n'est pas prévenu qu'une pièce qu'il examinait a été retirée (seule la cloche disparaît)",
+       "typ": "lnb wird nicht benachrichtigt, dass ein Dokument, das er prüfte, zurückgezogen wurde (nur die Glocke verschwindet)",
        "an": [],
        "soll": true
       },
@@ -18326,7 +18326,7 @@
       },
       {
        "art": "cloche",
-       "typ": "lnb n'est pas prévenu qu'une pièce qu'il examinait a été retirée (seule la cloche disparaît)",
+       "typ": "lnb wird nicht benachrichtigt, dass ein Dokument, das er prüfte, zurückgezogen wurde (nur die Glocke verschwindet)",
        "an": [],
        "soll": true
       }
@@ -18342,7 +18342,7 @@
    "id": "d2_ln_pruefung",
    "name": "Eingereichten LN prüfen: akzeptieren, ablehnen, erhalten, neu zuordnen",
    "profil": "lnb",
-   "ausloeser": "Klick auf „« ↻ 90° » puis « Speichern »“ im Schirm LnDrehAnsicht",
+   "ausloeser": "Klick auf „« ↻ 90° » dann « Speichern »“ im Schirm LnDrehAnsicht",
    "schritte": [
     {
      "nr": 1,
@@ -18497,7 +18497,7 @@
       },
       {
        "art": "cloche",
-       "typ": "le déposant n'apprend pas que son LN a changé de chantier",
+       "typ": "wer eingereicht hat, erfährt nicht, dass sein LN die Baustelle gewechselt hat",
        "an": [],
        "soll": true
       }
@@ -18540,7 +18540,7 @@
       },
       {
        "art": "cloche",
-       "typ": "le déposant n'est pas prévenu que sa pièce est à la corbeille",
+       "typ": "wer eingereicht hat, wird nicht benachrichtigt, dass sein Dokument im Papierkorb liegt",
        "an": [],
        "soll": true
       }
@@ -18838,7 +18838,7 @@
       },
       {
        "art": "cloche",
-       "typ": "personne (lnb ni facturation) n'est prévenu qu'une période facturable redevient ohne LN",
+       "typ": "niemand (weder lnb noch Rechnungsstelle) wird benachrichtigt, dass ein abrechenbarer Zeitraum wieder ohne LN ist",
        "an": [],
        "soll": true
       }
@@ -19166,13 +19166,13 @@
      "meldet": [
       {
        "art": "toast",
-       "typ": "« Rechnung … → n Baustellen » + Kästen sans LN accepté exclus",
+       "typ": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
        "an": [],
        "beleg": "src/modules/ln/hooks.js:1269"
       },
       {
        "art": "toast",
-       "typ": "« Rechnung … → n Baustellen » + Kästen sans LN accepté exclus",
+       "typ": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
        "an": [],
        "beleg": "src/modules/ln/hooks.js:1269"
       }
@@ -19289,7 +19289,7 @@
       },
       {
        "art": "cloche",
-       "typ": "un Zahlungseingang retiré n'est signalé à personne d'autre que l'écran",
+       "typ": "ein zurückgenommener Zahlungseingang wird niemandem außer dem Bildschirm gemeldet",
        "an": [],
        "soll": true
       },
@@ -19301,7 +19301,7 @@
       },
       {
        "art": "cloche",
-       "typ": "un Zahlungseingang retiré n'est signalé à personne d'autre que l'écran",
+       "typ": "ein zurückgenommener Zahlungseingang wird niemandem außer dem Bildschirm gemeldet",
        "an": [],
        "soll": true
       }
@@ -19425,7 +19425,7 @@
       },
       {
        "art": "cloche",
-       "typ": "remplacer une proposition de la machine la rend comptable sans la cloche de Freigabe au Kraftstoff",
+       "typ": "einen Vorschlag der Maschine zu ersetzen macht ihn abrechenbar, ohne die Freigabe-Glocke an Kraftstoff",
        "an": [],
        "soll": true
       }
@@ -19542,7 +19542,7 @@
       },
       {
        "art": "cloche",
-       "typ": "le Kraftstoff (propriétaire de state:fuelreq) n'est pas prévenu qu'une pièce d'argent est détachée",
+       "typ": "Kraftstoff (Eigentümer von state:fuelreq) wird nicht benachrichtigt, dass ein Geldbeleg abgelöst ist",
        "an": [],
        "soll": true
       }
@@ -19629,7 +19629,7 @@
       },
       {
        "art": "cloche",
-       "typ": "un message adressé nommément (an) à un Sakra ne sonne pas chez lui : seul le badge non-lu (kanalBilanz) le montre",
+       "typ": "eine namentlich (an) an einen Sakra gerichtete Nachricht klingelt bei ihm nicht: nur das Ungelesen-Abzeichen (kanalBilanz) zeigt sie",
        "an": [],
        "soll": true
       }
@@ -19741,7 +19741,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Rechnung einer Baustelle zugeordnet » à dispo:chefin et dispo:projektmanager (info, id déterministe)",
+       "typ": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
        "an": [],
        "beleg": "src/modules/ln/rechnungRepository.js:66"
       },
@@ -19816,7 +19816,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Leistungsnachweis zur Unterschrift » (wichtig) à chaque destinataire ma: de la Fassung",
+       "typ": "« Leistungsnachweis zur Unterschrift » (wichtig) an jeden Empfänger ma: der Fassung",
        "an": [],
        "beleg": "src/modules/ln/zurUnterschrift.js:72"
       }
@@ -19847,13 +19847,13 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Leistungsnachweis: Unterschrift fehlt » (wichtig) aux destinataires de la Fassung",
+       "typ": "« Leistungsnachweis: Unterschrift fehlt » (wichtig) an die Empfänger der Fassung",
        "an": [],
        "beleg": "src/modules/ln/unterschriftAnfordern.js:41"
       },
       {
        "art": "verlauf",
-       "typ": "aucune trace au Verlauf du geste manuel (seule l'action de bande écrit zwilling_band_gehandelt)",
+       "typ": "keine Verlaufsspur der manuellen Geste (nur die Band-Aktion schreibt zwilling_band_gehandelt)",
        "an": [],
        "soll": true
       }
@@ -19947,7 +19947,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche : la proposition n'est vue que sur l'écran Notation",
+       "typ": "keine Glocke: der Vorschlag ist nur im Bildschirm Notation zu sehen",
        "an": [],
        "beleg": "src/modules/notation/repository.js:533",
        "soll": true
@@ -20018,7 +20018,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "bewertung_geloescht (grund, total avant/après)",
+       "typ": "bewertung_geloescht (grund, Summe vorher/nachher)",
        "an": [],
        "beleg": "src/modules/notation/repository.js:1057"
       }
@@ -20031,7 +20031,7 @@
    "id": "d2_notation_stellungnahme_anfordern",
    "name": "Stellungnahme erfassen und beim Mitarbeiter anfordern",
    "profil": "einsatzleiter",
-   "ausloeser": "Klick auf „« ＋ Erfassen » puis « Speichern »“ im Schirm Formular",
+   "ausloeser": "Klick auf „« ＋ Erfassen » dann « Speichern »“ im Schirm Formular",
    "schritte": [
     {
      "nr": 1,
@@ -20057,7 +20057,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Stellungnahme erbeten » à chaque Mitarbeiter nommé (ziel antr / modal gespraech, ou carte sous notation:bitte_zur_karte)",
+       "typ": "« Stellungnahme erbeten » an jeden genannten Mitarbeiter (ziel antr / Modal gespraech, oder Karte unter notation:bitte_zur_karte)",
        "an": [],
        "beleg": "src/modules/notation/repository.js:122"
       },
@@ -20123,7 +20123,7 @@
    "id": "d2_notation_schuldfrage",
    "name": "Schuldfrage entscheiden und Stellungnahme abschließen",
    "profil": "einsatzleiter",
-   "ausloeser": "Klick auf „« 💬 Antwort erfassen » puis « ✓ Antwort speichern »“ im Schirm SchuldZeile",
+   "ausloeser": "Klick auf „« 💬 Antwort erfassen » dann « ✓ Antwort speichern »“ im Schirm SchuldZeile",
    "schritte": [
     {
      "nr": 1,
@@ -20156,7 +20156,7 @@
       },
       {
        "art": "cloche",
-       "typ": "la Disposition se notifie elle-même « beantwortet »",
+       "typ": "die Disposition benachrichtigt sich selbst « beantwortet »",
        "an": [],
        "beleg": "src/modules/notation/repository.js:809"
       }
@@ -20187,7 +20187,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Stellungnahme abgeschlossen » au Mitarbeiter (wichtig si verschuldet), jamais le chiffre",
+       "typ": "« Stellungnahme abgeschlossen » an den Mitarbeiter (wichtig, wenn verschuldet), nie die Zahl",
        "an": [],
        "beleg": "src/modules/notation/repository.js:990"
       },
@@ -20230,7 +20230,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche au Mitarbeiter : l'affaire close sans décision ne lui dit rien (la bitte est seulement retirée)",
+       "typ": "keine Glocke an den Mitarbeiter: der ohne Entscheidung abgeschlossene Fall sagt ihm nichts (die Bitte wird nur zurückgenommen)",
        "an": [],
        "beleg": "src/modules/notation/repository.js:886",
        "soll": true
@@ -20281,7 +20281,7 @@
    "id": "d2_notation_barem",
    "name": "Bewertungsschema einstellen",
    "profil": "einsatzleiter",
-   "ausloeser": "Klick auf „« ⚙ Bewertungsregeln » puis « Speichern »“ im Schirm RegelnPanel",
+   "ausloeser": "Klick auf „« ⚙ Bewertungsregeln » dann « Speichern »“ im Schirm RegelnPanel",
    "schritte": [
     {
      "nr": 1,
@@ -20313,7 +20313,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune : le barème de toute la maison change sans prévenir la Geschäftsführung",
+       "typ": "keine: die Bewertungsskala des ganzen Hauses ändert sich, ohne die Geschäftsführung zu benachrichtigen",
        "an": [],
        "beleg": "src/modules/notation/repository.js:236",
        "soll": true
@@ -20390,7 +20390,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "bewertung_hinzugefuegt (total avant/après)",
+       "typ": "bewertung_hinzugefuegt (Summe vorher/nachher)",
        "an": [],
        "beleg": "src/modules/notation/repository.js:307"
       }
@@ -20494,7 +20494,7 @@
       },
       {
        "art": "toast",
-       "typ": "Projekt angelegt / existe déjà",
+       "typ": "Projekt angelegt / besteht schon",
        "an": [],
        "beleg": "src/modules/projekte/components/ProjekteBereich.jsx:269"
       },
@@ -20646,7 +20646,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche à la GF : une variante erfasst attend l'annahme sans qu'on le lui dise",
+       "typ": "keine Glocke an die GF: eine erfasste Variante wartet auf Annahme, ohne dass es ihr gesagt wird",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:533",
        "soll": true
@@ -20659,7 +20659,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche à la chefin qui doit accepter",
+       "typ": "keine Glocke an die chefin, die annehmen muss",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:533",
        "soll": true
@@ -21173,7 +21173,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche à la Prüfung : le Nachtrag erfasst attend qu'on le trouve dans la liste",
+       "typ": "keine Glocke an die Prüfung: der erfasste Nachtrag wartet darauf, in der Liste gefunden zu werden",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:673",
        "soll": true
@@ -21211,7 +21211,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche : le Nachtrag erfasst attend qu'on l'envoie",
+       "typ": "keine Glocke: der erfasste Nachtrag wartet darauf, gesendet zu werden",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:673",
        "soll": true
@@ -21243,7 +21243,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "nachtrag_erfasst puis nachtrag_pruefung / nachtrag_eingereicht",
+       "typ": "nachtrag_erfasst, dann nachtrag_pruefung / nachtrag_eingereicht",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:673"
       },
@@ -21286,7 +21286,7 @@
       },
       {
        "art": "cloche",
-       "typ": "EP zur Freigabe : seulement un avis à l'écran, aucune cloche à qui fixe le prix",
+       "typ": "EP zur Freigabe: nur ein Hinweis auf dem Bildschirm, keine Glocke an die Person, die den Preis festlegt",
        "an": [],
        "beleg": "src/modules/projekte/components/LvDbPanel.jsx:211",
        "soll": true
@@ -21374,7 +21374,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche au terrain qui a déclaré",
+       "typ": "keine Glocke an die Baustelle, die gemeldet hat",
        "an": [],
        "beleg": "src/modules/projekte/nachtragTerrainRepository.js:83",
        "soll": true
@@ -21443,7 +21443,7 @@
       },
       {
        "art": "verlauf",
-       "typ": "nachtrag_geaendert (avant → après)",
+       "typ": "nachtrag_geaendert (vorher → nachher)",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:817"
       }
@@ -21529,7 +21529,7 @@
       },
       {
        "art": "cloche",
-       "typ": "sendeAlle / zurueckziehenAlle (la cloche meurt avec son fait, sous clé)",
+       "typ": "sendeAlle / zurueckziehenAlle (die Glocke vergeht mit ihrem Fakt, unter Schalter)",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:747"
       }
@@ -21625,7 +21625,7 @@
       },
       {
        "art": "cloche",
-       "typ": "genehmigt non abgerechnet depuis ≥ 7 j : calculé à l'écran, aucune relance au lnb",
+       "typ": "genehmigt, nicht abgerechnet seit ≥ 7 Tagen: auf dem Bildschirm berechnet, keine Erinnerung an lnb",
        "an": [],
        "beleg": "src/modules/projekte/nachtrag.js:303",
        "soll": true
@@ -21758,7 +21758,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche au projektmanager qui doit einreichen",
+       "typ": "keine Glocke an den projektmanager, der einreichen muss",
        "an": [],
        "beleg": "src/modules/projekte/nachtragTerrainRepository.js:107",
        "soll": true
@@ -21851,7 +21851,7 @@
       },
       {
        "art": "cloche",
-       "typ": "le projektmanager n'est pas prévenu que la confirmation est là (à vérifier dans nachtragTerrainRepository)",
+       "typ": "der projektmanager wird nicht benachrichtigt, dass die Bestätigung da ist (in nachtragTerrainRepository zu prüfen)",
        "an": [],
        "beleg": "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
        "soll": true
@@ -21969,7 +21969,7 @@
       },
       {
        "art": "cloche",
-       "typ": "Mangel avec Frist au registre NK : aucune cloche au Verantwortlich ici (à vérifier dans nichtkonformitaeten.js)",
+       "typ": "Mangel mit Frist im Register NK: hier keine Glocke an den Verantwortlichen (in nichtkonformitaeten.js zu prüfen)",
        "an": [],
        "beleg": "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
        "soll": true
@@ -22002,7 +22002,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucun Verlauf ni cloche : la probe nourrit la Lage",
+       "typ": "weder Verlauf noch Glocke: die Probe speist die Lage",
        "an": [],
        "beleg": "src/modules/smart/radarRepository.js:54"
       }
@@ -22015,7 +22015,7 @@
    "id": "projekte_ablauf_projekt_doku",
    "name": "Projekt-Dokumentation erzeugen",
    "profil": "projektmanager",
-   "ausloeser": "Klick auf „« Dokumentation erzeugen » puis « Speichern » / « Neue Fass…“ im Schirm ProjektDokumentation",
+   "ausloeser": "Klick auf „« Dokumentation erzeugen » dann « Speichern » / « Neue Fass…“ im Schirm ProjektDokumentation",
    "schritte": [
     {
      "nr": 1,
@@ -22050,7 +22050,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les coordinateurs qui doivent signer ne sont pas prévenus",
+       "typ": "die Koordinatoren, die unterschreiben müssen, werden nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/projekte/components/ProjektDokumentation.jsx:110",
        "soll": true
@@ -22412,7 +22412,7 @@
       },
       {
        "art": "cloche",
-       "typ": "retour signé arrivé : aucune cloche, la liste attend",
+       "typ": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
        "an": [],
        "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
        "soll": true
@@ -22513,7 +22513,7 @@
       },
       {
        "art": "cloche",
-       "typ": "l'Einsatzleitung qui prépare les Kontrollbögen n'est pas prévenue que le manque qm_freigabe est levé",
+       "typ": "die Einsatzleitung, die die Kontrollbögen vorbereitet, erfährt nicht, dass der Mangel qm_freigabe behoben ist",
        "an": [],
        "beleg": "src/modules/projekte/qmFreigabe.js:160",
        "soll": true
@@ -22595,7 +22595,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "akten_register_gesetzt (avant/après nombre d'entrées)",
+       "typ": "akten_register_gesetzt (Anzahl der Einträge vorher/nachher)",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:166"
       }
@@ -22695,7 +22695,7 @@
       },
       {
        "art": "cloche",
-       "typ": "personne (Teamleiter, Dispo) n'est averti qu'une Schicht sans personnel est née",
+       "typ": "niemand (Teamleiter, Dispo) wird benachrichtigt, dass eine Schicht ohne Personal entstanden ist",
        "an": [],
        "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
        "soll": true
@@ -22750,7 +22750,7 @@
       },
       {
        "art": "cloche",
-       "typ": "besetzungMeldungen prépare meldung:besetzung:* vers dispo:* ; l'envoi se fait hors lot (ProjektierungAnschluss), pas au geste",
+       "typ": "besetzungMeldungen bereitet meldung:besetzung:* an dispo:* vor; das Senden geschieht außerhalb des Pakets (ProjektierungAnschluss), nicht b…",
        "an": [],
        "beleg": "src/modules/projektierung/besetzungAbgleich.js:167",
        "soll": true
@@ -22821,13 +22821,13 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "logEreignis domaine projektierung à chaque enregistrement",
+       "typ": "logEreignis Domäne projektierung bei jedem Speichern",
        "an": [],
        "beleg": "src/modules/projektierung/repository.js:152"
       },
       {
        "art": "cloche",
-       "typ": "le passage à zur_pruefung n'avertit le Prüfer qu'au prochain passage du gardien (Erinnerung « pruefung »), pas au geste",
+       "typ": "der Wechsel zu zur_pruefung benachrichtigt den Prüfer erst beim nächsten Lauf des Wächters (Erinnerung « pruefung »), nicht bei der Geste",
        "an": [],
        "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:244",
        "soll": true
@@ -22904,7 +22904,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les Teamleiter/Mitarbeiter des Schichten modifiées ne sont pas prévenus par ce geste",
+       "typ": "die Teamleiter/Mitarbeiter der geänderten Schichten werden durch diese Geste nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:443",
        "soll": true
@@ -22979,7 +22979,7 @@
       },
       {
        "art": "cloche",
-       "typ": "le profil material (Lager) n'est pas prévenu : le besoin n'est visible que dans les Schichten",
+       "typ": "das Profil material (Lager) wird nicht benachrichtigt: der Bedarf ist nur in den Schichten zu sehen",
        "an": [],
        "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
        "soll": true
@@ -23031,7 +23031,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "Erinnerungen (pruefung au compte nommé si clé pruefer_person, sinon aux profils ; Besetzung si abgleich_melden)",
+       "typ": "Erinnerungen (pruefung an das genannte Konto, wenn Schalter pruefer_person, sonst an die Profile; Besetzung, wenn abgleich_melden)",
        "an": [],
        "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:244"
       }
@@ -23116,7 +23116,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les planificateurs dont les dossiers ouverts changent de verdict ne sont pas prévenus",
+       "typ": "die planenden Personen, deren offene Akten das Urteil wechseln, werden nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
        "soll": true
@@ -23223,7 +23223,7 @@
       },
       {
        "art": "cloche",
-       "typ": "« Aufgabe zugewiesen » seulement si l'étape va à un PROFIL (besitzerRolle) ; une étape à porteur (besitzerId) ne sonne pas",
+       "typ": "« Aufgabe zugewiesen » nur, wenn der Schritt an ein PROFIL geht (besitzerRolle); ein Schritt mit Zuständige (besitzerId) klingelt nicht",
        "an": [],
        "beleg": "src/modules/koordination/repository.js:420",
        "soll": true
@@ -23339,7 +23339,7 @@
       },
       {
        "art": "cloche",
-       "typ": "cloche au profil de l'étape suivante seulement ; le porteur nommé n'est pas sonné",
+       "typ": "Glocke nur an das Profil des nächsten Schritts; der genannte Zuständige wird nicht angeklingelt",
        "an": [],
        "beleg": "src/modules/koordination/repository.js:420",
        "soll": true
@@ -23390,7 +23390,7 @@
       },
       {
        "art": "cloche",
-       "typ": "abbrechen ne prévient pas les porteurs des tâches ouvertes de la chaîne",
+       "typ": "abbrechen benachrichtigt die Zuständige der offenen Aufgaben der Kette nicht",
        "an": [],
        "soll": true
       }
@@ -23420,14 +23420,14 @@
      "meldet": [
       {
        "art": "aucun",
-       "typ": "message à l'écran seulement ; aucune cloche quand une proposition attend",
+       "typ": "nur ein Hinweis auf dem Bildschirm; keine Glocke, wenn ein Vorschlag wartet",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzCockpit.jsx:209",
        "soll": true
       },
       {
        "art": "aucun",
-       "typ": "message à l'écran seulement ; aucune cloche quand une proposition attend",
+       "typ": "nur ein Hinweis auf dem Bildschirm; keine Glocke, wenn ein Vorschlag wartet",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzCockpit.jsx:209",
        "soll": true
@@ -23488,13 +23488,13 @@
      "meldet": [
       {
        "art": "aucun",
-       "typ": "message weiter_fertig + lignes nées après la décision restent « fragt vorher »",
+       "typ": "Hinweis weiter_fertig + nach der Entscheidung entstandene Zeilen bleiben « fragt vorher »",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzCockpit.jsx:293"
       },
       {
        "art": "aucun",
-       "typ": "message weiter_fertig + lignes nées après la décision restent « fragt vorher »",
+       "typ": "Hinweis weiter_fertig + nach der Entscheidung entstandene Zeilen bleiben « fragt vorher »",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzCockpit.jsx:293"
       }
@@ -23602,7 +23602,7 @@
       },
       {
        "art": "cloche",
-       "typ": "après QUITTUNG_STUNDEN (4 Std.) sans quittance, la Vertretung voit l'Auftrag (règle de lecture 20261125260000:235) mais n'est pas sonnée",
+       "typ": "nach QUITTUNG_STUNDEN (4 Std.) ohne Quittung sieht die Vertretung den Auftrag (Leseregel 20261125260000:235), wird aber nicht angeklingelt",
        "an": [],
        "soll": true
       }
@@ -23659,7 +23659,7 @@
    "id": "d2_tagesbericht_tagesbericht_schreiben",
    "name": "Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat, Punkt für die GF)",
    "profil": "teamleiter",
-   "ausloeser": "Klick auf „frappe (envoi après 1,5 s) / « Speichern » / « Tag fertig »…“ im Schirm TagEditor",
+   "ausloeser": "Klick auf „Tippen (Senden nach 1,5 s) / « Speichern » / « Tag fertig »…“ im Schirm TagEditor",
    "schritte": [
     {
      "nr": 1,
@@ -23697,7 +23697,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "le déclencheur nachziehen retire ou met à jour la cloche « Tagesbericht ausfüllen » quand le jour est saisi",
+       "typ": "der Auslöser nachziehen nimmt die Glocke « Tagesbericht ausfüllen » zurück oder aktualisiert sie, wenn der Tag erfasst ist",
        "an": [],
        "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251"
       },
@@ -23709,7 +23709,7 @@
       },
       {
        "art": "cloche",
-       "typ": "le déclencheur ⑥ retire la cloche « Tagesbericht ausfüllen » quand plus rien n'est ouvert",
+       "typ": "der Auslöser ⑥ nimmt die Glocke « Tagesbericht ausfüllen » zurück, wenn nichts mehr offen ist",
        "an": [],
        "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251"
       }
@@ -23878,7 +23878,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "tagesbericht_braucht_gf à chaque GF (kritisch si dringend) + compte nachgeführt (:837)",
+       "typ": "tagesbericht_braucht_gf an jede GF (kritisch, wenn dringend) + Konto nachgeführt (:837)",
        "an": [],
        "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:831"
       }
@@ -24019,7 +24019,7 @@
       },
       {
        "art": "cloche",
-       "typ": "la personne n'est pas avertie que son point est clos sans réponse",
+       "typ": "die Person wird nicht benachrichtigt, dass ihr Punkt ohne Antwort geschlossen ist",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/OffenePunkte.jsx:106",
        "soll": true
@@ -24050,7 +24050,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "la personne dont le texte est noirci n'est pas avertie (Art. 17 : trace attendue)",
+       "typ": "die Person, deren Text geschwärzt wird, wird nicht benachrichtigt (Art. 17: Spur erwartet)",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/PersonLeser.jsx:54",
        "soll": true
@@ -24089,7 +24089,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "tagesbericht_antwort à la GF qui a écrit",
+       "typ": "tagesbericht_antwort an die GF, die geschrieben hat",
        "an": [],
        "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:642"
       }
@@ -24301,20 +24301,20 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "« Übergabe offen » à soi tant que la note manque (A4)",
+       "typ": "« Übergabe offen » an sich selbst, solange die Notiz fehlt (A4)",
        "an": [],
        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:378",
        "soll": true
       },
       {
        "art": "cloche",
-       "typ": "le remplaçant du jour reçoit au tic suivant la ligne « Übergabe von <Funktion> lesen und bestätigen » dans la cloche « Übergabe offen » (si…",
+       "typ": "die Vertretung des Tages erhält beim nächsten Takt die Zeile « Übergabe von <Funktion> lesen und bestätigen » in der Glocke « Übergabe offe…",
        "an": [],
        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:333"
       },
       {
        "art": "cloche",
-       "typ": "personne ne rappelle au/à la titulaire absent·e d'écrire sa note quand une fenêtre d'absence est posée",
+       "typ": "niemand erinnert die abwesende Inhaberin oder den abwesenden Inhaber daran, die Notiz zu schreiben, wenn ein Abwesenheitsfenster gesetzt wi…",
        "an": [],
        "beleg": "src/modules/tagesbericht/uebergabe.js:89",
        "soll": true
@@ -24348,13 +24348,13 @@
       },
       {
        "art": "cloche",
-       "typ": "« Übergabe offen » au remplaçant tant que la note n'est pas quittée (règle komm:quittung_erinnern, niveau 2)",
+       "typ": "« Übergabe offen » an die Vertretung, solange die Notiz nicht quittiert ist (Regel komm:quittung_erinnern, Stufe 2)",
        "an": [],
        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:427"
       },
       {
        "art": "cloche",
-       "typ": "l'auteur·e de la note n'est pas averti·e de l'accusé",
+       "typ": "wer die Notiz geschrieben hat, wird über die Quittung nicht benachrichtigt",
        "an": [],
        "beleg": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:293",
        "soll": true
@@ -24389,13 +24389,13 @@
       },
       {
        "art": "cloche",
-       "typ": "ligne « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » dans « Übergabe offen » (règle komm:rueckgabe_erinnern, 168 Std.)",
+       "typ": "Zeile « Rückgabe-Notiz für <Funktion> schreiben (bis TT.MM.) » in « Übergabe offen » (Regel komm:rueckgabe_erinnern, 168 Std.)",
        "an": [],
        "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:347"
       },
       {
        "art": "cloche",
-       "typ": "le/la titulaire de retour n'est pas averti·e qu'une Rückgabe l'attend",
+       "typ": "die zurückkehrende Inhaberin oder der zurückkehrende Inhaber wird nicht benachrichtigt, dass eine Rückgabe wartet",
        "an": [],
        "beleg": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:540",
        "soll": true
@@ -24409,7 +24409,7 @@
    "id": "d2_tagesbericht_netz_steuern",
    "name": "Netz steuern: Steuerung, Reglage, Schritte, Schutz, Signale einstellen",
    "profil": "chefin",
-   "ausloeser": "Klick auf „« Simulieren » puis « Übernehmen »“ im Schirm NetzSteuerung",
+   "ausloeser": "Klick auf „« Simulieren » dann « Übernehmen »“ im Schirm NetzSteuerung",
    "schritte": [
     {
      "nr": 1,
@@ -24434,26 +24434,26 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "version (qui, quand, Grund) dans « Versionen »",
+       "typ": "Version (wer, wann, Grund) in « Versionen »",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzSteuerung.jsx:344"
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche aux porteurs dont les étapes passent à Stufe 2/3 (wechsel.hoch :287)",
+       "typ": "keine Glocke an die Zuständige, deren Schritte auf Stufe 2/3 wechseln (wechsel.hoch :287)",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzSteuerung.jsx:157",
        "soll": true
       },
       {
        "art": "verlauf",
-       "typ": "version (qui, quand, Grund) dans « Versionen »",
+       "typ": "Version (wer, wann, Grund) in « Versionen »",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzSteuerung.jsx:344"
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche aux porteurs dont les étapes passent à Stufe 2/3 (wechsel.hoch :287)",
+       "typ": "keine Glocke an die Zuständige, deren Schritte auf Stufe 2/3 wechseln (wechsel.hoch :287)",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzSteuerung.jsx:157",
        "soll": true
@@ -24496,7 +24496,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche aux porteurs de la fonction dont la Frist ou le Zuständige change",
+       "typ": "keine Glocke an die Zuständige der Funktion, deren Frist oder Zuständige sich ändert",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzRegelTest.jsx:259",
        "soll": true
@@ -24515,7 +24515,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucune cloche aux porteurs de la fonction dont la Frist ou le Zuständige change",
+       "typ": "keine Glocke an die Zuständige der Funktion, deren Frist oder Zuständige sich ändert",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/NetzRegelTest.jsx:259",
        "soll": true
@@ -24588,20 +24588,20 @@
       },
       {
        "art": "cloche",
-       "typ": "le porteur de l'étape dont l'ordre, la fin ou l'automatique change n'est pas averti",
+       "typ": "der Zuständige des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/SchrittSteuerung.jsx:166",
        "soll": true
       },
       {
        "art": "verlauf",
-       "typ": "version de la Steuerung du pas (liste lue par netz_schritt_steuerung_lesen, schrittSteuerung.js:308)",
+       "typ": "Version der Steuerung des Schritts (Liste gelesen von netz_schritt_steuerung_lesen, schrittSteuerung.js:308)",
        "an": [],
        "beleg": "supabase/migrations/20261204201000_netz_schritt_steuerung.sql:103"
       },
       {
        "art": "cloche",
-       "typ": "le porteur de l'étape dont l'ordre, la fin ou l'automatique change n'est pas averti",
+       "typ": "der Zuständige des Schritts, dessen Reihenfolge, Ende oder Automatik sich ändert, wird nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/tagesbericht/schrittSteuerung.js:116",
        "soll": true
@@ -24638,7 +24638,7 @@
       },
       {
        "art": "verlauf",
-       "typ": "ligne « Zurückgesetzt » dans l'historique des versions",
+       "typ": "Zeile « Zurückgesetzt » in der Versionsgeschichte",
        "an": [],
        "beleg": "src/modules/tagesbericht/schrittSteuerung.js:311"
       }
@@ -24818,7 +24818,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les porteurs des étapes passées à Stufe 3 ne sont pas avertis",
+       "typ": "die Zuständige der auf Stufe 3 gewechselten Schritte werden nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:116",
        "soll": true
@@ -24831,7 +24831,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les porteurs des étapes qui passent à Stufe 3 ne sont pas avertis que le Netz agira seul",
+       "typ": "die Zuständige der Schritte, die auf Stufe 3 wechseln, erfahren nicht, dass das Netz allein handeln wird",
        "an": [],
        "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:107",
        "soll": true
@@ -24904,7 +24904,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les membres des profils qui reçoivent les étapes ne sont pas avertis",
+       "typ": "die Mitglieder der Profile, die die Schritte erhalten, werden nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx:47",
        "soll": true
@@ -24917,7 +24917,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les membres des profils qui reçoivent les étapes ne sont pas avertis",
+       "typ": "die Mitglieder der Profile, die die Schritte erhalten, werden nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx:47",
        "soll": true
@@ -25404,7 +25404,7 @@
      "meldet": [
       {
        "art": "texte",
-       "typ": "« Gespeichert » ; la personne voit l'entretien prévu dans « Meine Ziele »",
+       "typ": "« Gespeichert »; die Person sieht das geplante Gespräch in « Meine Ziele »",
        "an": [],
        "beleg": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:31",
        "soll": true
@@ -25441,7 +25441,7 @@
      "meldet": [
       {
        "art": "chat",
-       "typ": "Termin « Gespräch » dans le chat à deux (la personne le voit)",
+       "typ": "Termin « Gespräch » im Chat zu zweit (die Person sieht ihn)",
        "an": [],
        "beleg": "src/modules/tagesbericht/zielgespraechTermin.js:92",
        "soll": true
@@ -25454,7 +25454,7 @@
       },
       {
        "art": "verlauf",
-       "typ": "Termin dans le chat à deux, visible de la personne",
+       "typ": "Termin im Chat zu zweit, für die Person sichtbar",
        "an": [],
        "beleg": "src/modules/tagesbericht/zielgespraechTermin.js:92"
       }
@@ -25572,7 +25572,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "message direct du Dispo-Team au nom de l'expéditeur, avec sa cloche (dispo_nachricht_senden)",
+       "typ": "Direktnachricht des Dispo-Teams im Namen des Absenders, mit seiner Glocke (dispo_nachricht_senden)",
        "an": [],
        "beleg": "src/modules/tagesbericht/repository.js:618"
       }
@@ -25732,7 +25732,7 @@
       },
       {
        "art": "cloche",
-       "typ": "une Frist ueberfaellig n'est visible qu'à l'écran (fristZustand) : aucune cloche au porteur ni à la Leitung",
+       "typ": "eine überfällige Frist ist nur auf dem Bildschirm zu sehen (fristZustand): keine Glocke an den Zuständige oder die Leitung",
        "an": [],
        "beleg": "src/modules/tagesbericht/fristen.js:164",
        "soll": true
@@ -25882,7 +25882,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "le rang suivant reçoit « zu vertreten » ; sans rang suivant, « ungedeckt » à la Leitung",
+       "typ": "der nächste Rang erhält « zu vertreten »; ohne nächsten Rang « ungedeckt » an die Leitung",
        "an": [],
        "beleg": "supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:436"
       }
@@ -25961,7 +25961,7 @@
    "id": "d2_tagesbericht_netz_pause_fragt",
    "name": "Automatik pausieren und fortsetzen (Netz fragt vorher)",
    "profil": "chefin",
-   "ausloeser": "Klick auf „« Automatik pausieren » puis « Ja, pausieren »“ im Schirm NetzPauseFragtKarte",
+   "ausloeser": "Klick auf „« Automatik pausieren » dann « Ja, pausieren »“ im Schirm NetzPauseFragtKarte",
    "schritte": [
     {
      "nr": 1,
@@ -26054,7 +26054,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "freigeben : cloche « info » à la GF qui a ouvert l'entretien",
+       "typ": "freigeben: Glocke « info » an die GF, die das Gespräch eröffnet hat",
        "an": [],
        "beleg": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:555"
       }
@@ -26088,7 +26088,7 @@
       },
       {
        "art": "cloche",
-       "typ": "aucun rappel avant la fin des 14 jours, aucune cloche à la GF quand le délai passe (« nicht bestätigt » n'est qu'un calcul de lecture, ziel…",
+       "typ": "keine Erinnerung vor Ablauf der 14 Tage, keine Glocke an die GF, wenn die Frist verstreicht (« nicht bestätigt » ist nur eine Berechnung be…",
        "an": [],
        "beleg": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:595",
        "soll": true
@@ -26106,7 +26106,7 @@
    "id": "d2_tagesbericht_netz_eskalation_einstellen",
    "name": "Netz einstellen: Eskalation, verantwortliche Funktion, Höchstlast",
    "profil": "chefin",
-   "ausloeser": "Klick auf „« Simulieren » puis « Übernehmen »“ im Schirm EskalationKetteTeil",
+   "ausloeser": "Klick auf „« Simulieren » dann « Übernehmen »“ im Schirm EskalationKetteTeil",
    "schritte": [
     {
      "nr": 1,
@@ -26137,7 +26137,7 @@
       },
       {
        "art": "cloche",
-       "typ": "les porteurs touchés par une nouvelle chaîne (vertretung, gf) ne sont pas avertis",
+       "typ": "die von einer neuen Kette betroffenen Zuständige (vertretung, gf) werden nicht benachrichtigt",
        "an": [],
        "beleg": "src/modules/tagesbericht/zwillingEskalation.js:51",
        "soll": true
@@ -26204,7 +26204,7 @@
       },
       {
        "art": "cloche",
-       "typ": "la fonction désignée n'apprend pas qu'elle reçoit désormais les escalades de cet Ablauf",
+       "typ": "die bestimmte Funktion erfährt nicht, dass sie künftig die Eskalationen dieses Ablaufs erhält",
        "an": [],
        "beleg": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:52",
        "soll": true
@@ -32220,7 +32220,7 @@
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "168 Std. depuis la dernière relance (NACHFASS_STUNDEN, src/modules/unterkunft/logic.js:358 ; repository.js:879)",
+     "frist_beleg": "168 Std. seit der letzten Erinnerung (NACHFASS_STUNDEN, src/modules/unterkunft/logic.js:358 ; repository.js:879)",
      "meldet": [
       {
        "art": "verlauf",
@@ -35497,7 +35497,7 @@
    "id": "fahrgemeinschaft_ablauf_einstellungen",
    "name": "Einstellungen Fahrgemeinschaft (Regeln)",
    "profil": "fahrgemeinschaft",
-   "ausloeser": "Klick auf „Speichern (après ✏ Regeln ändern)“ im Schirm FgStatistik",
+   "ausloeser": "Klick auf „Speichern (nach ✏ Regeln ändern)“ im Schirm FgStatistik",
    "schritte": [
     {
      "nr": 1,
@@ -35621,7 +35621,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'Einsatzleitung quand un document « abgelaufen » rend un homme nicht planbar",
+       "typ": "keine Glocke an die Einsatzleitung, wenn ein « abgelaufenes » Dokument eine Person nicht planbar macht",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:2708",
        "soll": true
@@ -35653,7 +35653,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "dokument-angefordert:<maId>:<typId> (id que la porte écrit)",
+       "typ": "dokument-angefordert:<maId>:<typId> (id, die das Tor schreibt)",
        "an": [],
        "beleg": "src/modules/verwaltung/anforderungGlocke.js:38"
       },
@@ -35696,7 +35696,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "même cloche dokument-angefordert que le geste humain",
+       "typ": "dieselbe Glocke dokument-angefordert wie bei der menschlichen Geste",
        "an": [],
        "beleg": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63"
       }
@@ -35768,7 +35768,7 @@
       },
       {
        "art": "glocke",
-       "typ": "retrait nicht-planbar:* quand l'homme n'est plus bloqué (clé AUS)",
+       "typ": "Rücknahme nicht-planbar:*, wenn die Person nicht mehr gesperrt ist (Schalter AUS)",
        "an": [],
        "beleg": "src/modules/verwaltung/nichtPlanbarRueckzug.js:55"
       },
@@ -35791,7 +35791,7 @@
    "weiterOffen": [
     "Mitarbeiter › Profil : dépôt du Nachweis (qualis) — hors lot",
     "Einsatzleitung › Wochenplan : la personne redevient planbar (maPlanbar) — hors lot",
-    "Paie : porte maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353) lue par la libération du salaire — Lohn — à disséquer après décision de la Chefin"
+    "Lohn: Tor maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353), gelesen von der Lohnfreigabe — Lohn — zu zerlegen nach Entscheidung der Chefin"
    ],
    "teile": [
     [
@@ -35899,7 +35899,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à la Disposition quand une règle Plansperre durcit (hommes nouvellement bloqués)",
+       "typ": "keine Glocke an die Disposition, wenn eine Plansperre-Regel strenger wird (neu gesperrte Personen)",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:622",
        "soll": true
@@ -35931,7 +35931,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucun avis à l'Einsatzleitung alors que la règle ferme toutes les fonctions",
+       "typ": "kein Hinweis an die Einsatzleitung, obwohl die Regel alle Funktionen sperrt",
        "an": [],
        "beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
        "soll": true
@@ -35969,7 +35969,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'Einsatzleitung alors que des personnes deviennent bloquées pour une fonction",
+       "typ": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
        "an": [],
        "beleg": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
        "soll": true
@@ -36145,7 +36145,7 @@
       },
       {
        "art": "verlauf",
-       "typ": "dokument_erfasst / dokument_geaendert (médical sans type ni échéance)",
+       "typ": "dokument_erfasst / dokument_geaendert (medizinisch, ohne Typ und ohne Ablauf)",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:870"
       },
@@ -36225,7 +36225,7 @@
       },
       {
        "art": "glocke",
-       "typ": "retire dokument-geloescht:<id> chez le MA (clé verwaltung:wiederhergestellt_glocke_1121)",
+       "typ": "nimmt dokument-geloescht:<id> beim MA zurück (Schalter verwaltung:wiederhergestellt_glocke_1121)",
        "an": [],
        "beleg": "src/modules/verwaltung/wiederhergestelltGlocke.js:37"
       }
@@ -36347,7 +36347,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche au MA (contrairement à funktionenBestaetigen) et app:stammdaten non mise à jour",
+       "typ": "keine Glocke an den MA (anders als funktionenBestaetigen) und app:stammdaten nicht aktualisiert",
        "an": [],
        "beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
        "soll": true
@@ -36385,13 +36385,13 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "retrait funktionen-bestaetigt:<maId> quand plus aucune fonction",
+       "typ": "Rücknahme funktionen-bestaetigt:<maId>, wenn keine Funktion mehr bleibt",
        "an": [],
        "beleg": "src/modules/verwaltung/funktionenRepository.js:224"
       },
       {
        "art": "glocke",
-       "typ": "funktionen_bestaetigt réémise avec la liste restante",
+       "typ": "funktionen_bestaetigt mit der verbleibenden Liste erneut gesendet",
        "an": [],
        "beleg": "src/modules/verwaltung/funktionenRepository.js:225"
       },
@@ -36451,7 +36451,7 @@
       },
       {
        "art": "glocke",
-       "typ": "schulung-angekuendigt:<id>[:<ma>] → ma:<id> ou ma:* (avec lieu, langue du MA) + conflits de Schichten rendus à l'écran",
+       "typ": "schulung-angekuendigt:<id>[:<ma>] → ma:<id> oder ma:* (mit Ort, Sprache des MA) + Konflikte mit Schichten auf dem Bildschirm",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:1911"
       },
@@ -36463,7 +36463,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'Einsatzleitung quand la Schulung tombe sur des Schichten déjà posées (seul l'écran de la Verwaltung le dit)",
+       "typ": "keine Glocke an die Einsatzleitung, wenn die Schulung auf schon gesetzte Schichten fällt (nur der Bildschirm der Verwaltung sagt es)",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:1911",
        "soll": true
@@ -36572,8 +36572,8 @@
    "weiterOffen": [
     "Wochenplan : inSchulung bloque la cellule — hors lot",
     "Statistik : schulungenKosten (Gewinn je Baustelle) — hors lot",
-    "Paie : les jours UP de formation (belegteTageAusFakten) — Lohn — à disséquer après décision de la Chefin",
-    "Lohn — à disséquer après décision de la Chefin : les heures de Schulung (stundenProTag) partent vers la paie",
+    "Lohn: die UP-Tage der Schulung (belegteTageAusFakten) — Lohn — zu zerlegen nach Entscheidung der Chefin",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Schulungsstunden (stundenProTag) gehen in den Lohn",
     "avis au MA et lecture des conflits du plan (repository.js:1911)"
    ]
   },
@@ -36605,7 +36605,7 @@
      "ausloeser": {
       "art": "ereignis"
      },
-     "frist_beleg": "01.01 (compte resté sur une année antérieure)",
+     "frist_beleg": "01.01 (Konto auf einem früheren Jahr geblieben)",
      "meldet": [
       {
        "art": "verlauf",
@@ -36647,7 +36647,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche au MA dont le solde de congé change à la main",
+       "typ": "keine Glocke an den MA, dessen Urlaubssaldo von Hand geändert wird",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:2119",
        "soll": true
@@ -36748,7 +36748,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche aux MA dont le report tombe, ni à la Verwaltung",
+       "typ": "keine Glocke an die MA, deren Übertrag verfällt, und nicht an die Verwaltung",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:2515",
        "soll": true
@@ -36790,8 +36790,8 @@
    ],
    "weiterOffen": [
     "Antraege : la décision d'un Urlaubsantrag débite le compte (urlaubVerbuchen) — hors lot",
-    "Paie : le compte Urlaub est lu par la Lohnbuchhaltung — Lohn — à disséquer après décision de la Chefin",
-    "Lohn — à disséquer après décision de la Chefin : le compte de congé alimente la paie"
+    "Lohn: das Urlaubskonto wird von der Lohnbuchhaltung gelesen — Lohn — zu zerlegen nach Entscheidung der Chefin",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: das Urlaubskonto speist den Lohn"
    ]
   },
   {
@@ -37300,7 +37300,7 @@
    ],
    "weiterOffen": [
     "Statistik : Kosten psa_kleidung — hors lot",
-    "Statistik : le coût psa_kleidung entre dans la répartition"
+    "Statistik: die Kosten psa_kleidung gehen in die Verteilung ein"
    ]
   },
   {
@@ -37333,7 +37333,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "rappel au MA après 7 jours sans signature par le cron psa_ausgabe_erinnern_ticken (supabase/migrations/20261130170210_psa_ausgabe_cron.sql:…",
+       "typ": "Erinnerung an den MA nach 7 Tagen ohne Unterschrift durch den Cron psa_ausgabe_erinnern_ticken (supabase/migrations/20261130170210_psa_ausg…",
        "an": [],
        "beleg": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49"
       },
@@ -37382,7 +37382,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche au MA dont la remise disparaît",
+       "typ": "keine Glocke an den MA, dessen Ausgabe verschwindet",
        "an": [],
        "beleg": "src/modules/verwaltung/psaAusgabeBestand.js:123",
        "soll": true
@@ -37471,7 +37471,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche persistante : seule une boîte modale ; « Später » ne laisse aucune trace ni rappel",
+       "typ": "keine bleibende Glocke: nur ein Modal; « Später » hinterlässt weder Spur noch Erinnerung",
        "an": [],
        "beleg": "src/modules/verwaltung/austrittDokumente.js:78",
        "soll": true
@@ -37563,7 +37563,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune ligne de Verlauf propre au changement de LNW-Typ / Rollencode",
+       "typ": "keine eigene Verlaufszeile für die Änderung von LNW-Typ / Rollencode",
        "an": [],
        "beleg": "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
        "soll": true
@@ -37645,7 +37645,7 @@
     "d4_verwaltung_dokument_ablauf"
    ],
    "weiterOffen": [
-    "Lohn — à disséquer après décision de la Chefin : la fiche nourrit la paie (Stammdaten)"
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Akte speist den Lohn (Stammdaten)"
    ],
    "geteilt": [
     {
@@ -37697,7 +37697,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "nicht_planbar → ma:<id> (wichtig) pour chaque homme nouvellement bloqué",
+       "typ": "nicht_planbar → ma:<id> (wichtig) für jede neu gesperrte Person",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:3807"
       },
@@ -37781,7 +37781,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "psa_ausgabe J+7 sans signature (cron psa-ausgabe-erinnern) ; retirée une fois signée",
+       "typ": "psa_ausgabe T+7 ohne Unterschrift (Cron psa-ausgabe-erinnern); zurückgenommen, sobald unterschrieben",
        "an": [],
        "beleg": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:262"
       }
@@ -37823,13 +37823,13 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "mitarbeiter_entfernt (+ une ligne par pièce archivée)",
+       "typ": "mitarbeiter_entfernt (+ eine Zeile je archiviertem Dokument)",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:1263"
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à la Verwaltung/Lohn qu'un départ a été exécuté (seules les branches voisines sonnent)",
+       "typ": "keine Glocke an Verwaltung/Lohn, dass ein Austritt ausgeführt wurde (nur die benachbarten Zweige klingeln)",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:1263",
        "soll": true
@@ -37839,7 +37839,7 @@
     }
    ],
    "weiterOffen": [
-    "Lohn — à disséquer après décision de la Chefin : Austritt → papiers et dernier salaire",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: Austritt → Papiere und letzter Lohn",
     "branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot)"
    ]
   },
@@ -37873,7 +37873,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche : un geste qui déplace toutes les marges du mois devrait prévenir la chefin",
+       "typ": "keine Glocke: eine Geste, die alle Margen des Monats verschiebt, müsste die chefin benachrichtigen",
        "an": [],
        "beleg": "src/modules/statistik/repository.js:192",
        "soll": true
@@ -37886,7 +37886,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche alors que le réglage déplace des milliers d'euros entre chantiers (commentaire l.212-214)",
+       "typ": "keine Glocke, obwohl die Einstellung Tausende Euro zwischen Baustellen verschiebt (Kommentar l.212-214)",
        "an": [],
        "beleg": "src/modules/statistik/repository.js:223",
        "soll": true
@@ -37980,7 +37980,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "statistik_zuordnungen_entschieden — émise par la porte de masse, PAS par cette boucle qui passe position par position",
+       "typ": "statistik_zuordnungen_entschieden — vom Massentor gesendet, NICHT von dieser Schleife, die Position für Position vorgeht",
        "an": [],
        "beleg": "src/modules/statistik/repository.js:436",
        "soll": true
@@ -38079,7 +38079,7 @@
     "d4_statistik_wirtschafts_alarme"
    ],
    "weiterOffen": [
-    "Rentabilität je Baustelle relit les décisions (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — écran Rentabilität/Wirtschaft (lot statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "teile": [
@@ -38211,7 +38211,7 @@
    ],
    "weiterOffen": [
     "Sous dualSchreiben, kosten_positionen → trg_40_vorschlag crée la ligne Vorschlag serveur (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136)",
-    "La position entre dans la file D4.statistik.kostenZuordnung (même profil)"
+    "Die Position kommt in die Liste D4.statistik.kostenZuordnung (gleiches Profil)"
    ],
    "teile": [
     [
@@ -38250,7 +38250,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "statistik_zeitraum_geaendert (seulement correction d'une période déjà acceptée)",
+       "typ": "statistik_zeitraum_geaendert (nur Korrektur eines schon angenommenen Zeitraums)",
        "an": [],
        "beleg": "src/modules/statistik/repository.js:504"
       }
@@ -38324,7 +38324,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "statistik_zeitraum_geaendert (seulement pour la correction d'une période déjà acceptée, id déterministe)",
+       "typ": "statistik_zeitraum_geaendert (nur für die Korrektur eines schon angenommenen Zeitraums, feste id)",
        "an": [],
        "beleg": "src/modules/statistik/repository.js:504"
       },
@@ -38343,7 +38343,7 @@
    ],
    "weiterOffen": [
     "ln : Rechnungsausgang (rechnreg) — le registre d'où vient le Vorschlag",
-    "buildGeld répartit l'Erlös de la facture sur les Einsätze de [von, bis] (F.regZeit, lib/geld.js) → Rentabilität et Cockpit"
+    "buildGeld verteilt den Erlös der Rechnung auf die Einsätze von [von, bis] (F.regZeit, lib/geld.js) → Rentabilität und Cockpit"
    ],
    "geteilt": [
     {
@@ -38425,7 +38425,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche quand les seuils changent (le retour au standard, lui, sonne)",
+       "typ": "keine Glocke, wenn sich die Schwellen ändern (die Rückkehr zum Standard klingelt dagegen)",
        "an": [],
        "beleg": "src/modules/statistik/entscheidungen.js:389",
        "soll": true
@@ -38818,7 +38818,7 @@
     }
    ],
    "weiterOffen": [
-    "koordination : la tâche (todoSpeichern, src/modules/statistik/befunde.js:301) est traitée par le profil porteur dans « Meine Aufgaben »"
+    "koordination: die Aufgabe (todoSpeichern, src/modules/statistik/befunde.js:301) bearbeitet das tragende Profil in « Meine Aufgaben »"
    ],
    "teile": [
     [
@@ -38858,7 +38858,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche au proposant (statistiker) ni au responsable quand la décision avance ou est refusée",
+       "typ": "keine Glocke an den Vorschlagenden (statistiker) oder den Verantwortlichen, wenn die Entscheidung vorankommt oder abgelehnt wird",
        "an": [],
        "beleg": "src/modules/statistik/entscheidungen.js:165",
        "soll": true
@@ -38890,7 +38890,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche quand la Wirkung est mesurée (ni au statistiker ni à la chefin)",
+       "typ": "keine Glocke, wenn die Wirkung gemessen ist (weder an den statistiker noch an die chefin)",
        "an": [],
        "beleg": "src/modules/statistik/entscheidungen.js:339",
        "soll": true
@@ -38900,7 +38900,7 @@
     }
    ],
    "weiterOffen": [
-    "Rentabilität / Cockpit relus à l'ouverture (aucun signal)"
+    "Rentabilität / Cockpit beim Öffnen neu gelesen (kein Signal)"
    ]
   },
   {
@@ -39791,7 +39791,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "chat_nachricht « Neue Nachricht: <Baustelle|Abteilung|Auteur> » (chatNachrichtNotifs) aux rôles Dispo/Abteilung ou au collègue ma:<id>",
+       "typ": "chat_nachricht « Neue Nachricht: <Baustelle|Abteilung|Autor> » (chatNachrichtNotifs) an die Rollen Dispo/Abteilung oder an den Kollegen ma:…",
        "an": [],
        "beleg": "src/modules/chat/repository.js:1003"
       },
@@ -40011,7 +40011,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'auteur quand on vote",
+       "typ": "keine Glocke an den Autor, wenn abgestimmt wird",
        "an": [],
        "beleg": "src/modules/chat/useUmfragen.js:44",
        "soll": true
@@ -40077,7 +40077,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche aux personnes qui avaient zugesagt",
+       "typ": "keine Glocke an die Personen, die zugesagt hatten",
        "an": [],
        "beleg": "src/modules/chat/useTermine.js:48",
        "soll": true
@@ -40150,7 +40150,7 @@
       },
       {
        "art": "glocke",
-       "typ": "cloches chat_nachricht relancées aux mêmes ids (clé chat:bearbeitung_glocke_1121, AUS)",
+       "typ": "Glocken chat_nachricht erneut an dieselben ids (Schalter chat:bearbeitung_glocke_1121, AUS)",
        "an": [],
        "beleg": "src/modules/chat/bearbeitungGlocke.js:69"
       }
@@ -40366,7 +40366,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "chat_nachricht à l'équipe planifiée (ma:<id>) et aux autres profils Dispo (dispoChatRollen)",
+       "typ": "chat_nachricht an das eingeplante Team (ma:<id>) und die anderen Dispo-Profile (dispoChatRollen)",
        "an": [],
        "beleg": "src/modules/chat/repository.js:1003"
       },
@@ -40569,7 +40569,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune diffusion voulue (en-tête l.8-11) : les membres ne sont prévenus que par la relecture 30 s",
+       "typ": "keine Verteilung gewollt (Kopf l.8-11): die Mitglieder erfahren es nur durch das Neulesen alle 30 s",
        "an": [],
        "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:8"
       }
@@ -40667,7 +40667,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'auteur dont le message est masqué",
+       "typ": "keine Glocke an den Autor, dessen Nachricht ausgeblendet wird",
        "an": [],
        "beleg": "src/modules/chat/teamRechte.js:76",
        "soll": true
@@ -40739,7 +40739,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche aux membres ajoutés",
+       "typ": "keine Glocke an die hinzugefügten Mitglieder",
        "an": [],
        "beleg": "src/modules/chat/components/TeamGruppen.jsx:164",
        "soll": true
@@ -40797,7 +40797,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche client aux membres (la Lesebestätigung n'est visible qu'en ouvrant la bande)",
+       "typ": "keine Glocke im Client an die Mitglieder (die Lesebestätigung ist nur beim Öffnen des Bands zu sehen)",
        "an": [],
        "beleg": "src/modules/chat/gruppen.js:111",
        "soll": true
@@ -40952,7 +40952,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "chat_nachricht au profil d'en face (jamais une personne)",
+       "typ": "chat_nachricht an das Profil gegenüber (nie an eine Person)",
        "an": [],
        "beleg": "src/modules/chat/repository.js:1003"
       }
@@ -41030,7 +41030,7 @@
       },
       {
        "art": "glocke",
-       "typ": "ist_abweichung — exclue pour ma (!ma) : une Ist « offen » du Sakra ne sonne pas depuis la porte",
+       "typ": "ist_abweichung — für ma ausgeschlossen (!ma): eine « offene » Ist des Sakra klingelt vom Tor aus nicht",
        "an": [],
        "beleg": "src/modules/zeitbefund/repository.js:533",
        "soll": true
@@ -41211,7 +41211,7 @@
       },
       {
        "art": "glocke",
-       "typ": "ist_nach_abrechnung → dispo:lohn (déjà décompté)",
+       "typ": "ist_nach_abrechnung → dispo:lohn (schon abgerechnet)",
        "an": [],
        "beleg": "src/modules/zeitbefund/repository.js:549"
       },
@@ -41313,7 +41313,7 @@
     "d4_zeitbefund_ist_freigabe"
    ],
    "weiterOffen": [
-    "Lohn : cloche ist_nach_abrechnung à dispo:lohn quand la case est déjà décomptée (src/modules/zeitbefund/repository.js:549)"
+    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:549)"
    ],
    "teile": [
     [
@@ -41531,7 +41531,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche aux GESEHEN_ROLLEN (chefin, teamleiter, master) qui doivent poser le gesehen",
+       "typ": "keine Glocke an die GESEHEN_ROLLEN (chefin, teamleiter, master), die gesehen setzen müssen",
        "an": [],
        "beleg": "src/modules/zeitbefund/repository.js:737",
        "soll": true
@@ -41742,7 +41742,7 @@
      "ausloeser": {
       "art": "ereignis"
      },
-     "frist_beleg": "1,5 s de silence après la dernière écriture (warteMs, registerNachfuehrung.js:61)",
+     "frist_beleg": "1,5 s Ruhe nach dem letzten Tippen (warteMs, registerNachfuehrung.js:61)",
      "meldet": [
       {
        "art": "verlauf",
@@ -42293,7 +42293,7 @@
     }
    ],
    "weiterOffen": [
-    "Mitarbeiter : dépôt de la nouvelle pièce dans sa Personalakte (onglet profil, module verwaltung/ma) ; puis contrôle par la Verwaltung"
+    "Mitarbeiter: Ablage des neuen Dokuments in seiner Personalakte (Reiter Profil, Modul verwaltung/ma); dann Prüfung durch die Verwaltung"
    ]
   },
   {
@@ -42570,7 +42570,7 @@
       },
       {
        "art": "verlauf",
-       "typ": "aucune trace de l'export du paquet lui-même",
+       "typ": "keine Spur des Exports des Pakets selbst",
        "an": [],
        "beleg": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:57",
        "soll": true
@@ -42649,7 +42649,7 @@
    ],
    "weiterOffen": [
     "LN-Management (src/modules/ln) : contrôle du LN déposé (geprüft/akzeptiert)",
-    "Statistik/Finanzen : la Zuordnung compte dans la rentabilité"
+    "Statistik/Finanzen: die Zuordnung zählt für die Rentabilität"
    ]
   },
   {
@@ -43081,7 +43081,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune ligne de Verlauf pour une suppression définitive de binaires",
+       "typ": "keine Verlaufszeile für ein endgültiges Löschen von Dateien",
        "an": [],
        "beleg": "src/modules/dateien/SpeicherView.jsx:76",
        "soll": true
@@ -43204,7 +43204,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "PDF joint aux personnes cochées (porte versenden)",
+       "typ": "PDF an die angekreuzten Personen angehängt (Tor versenden)",
        "an": [],
        "beleg": "src/modules/dateien/components/DokumentAnsicht.jsx:899"
       }
@@ -43506,7 +43506,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "gemeldet : cloches aux profils qui tiennent les LN",
+       "typ": "gemeldet: Glocken an die Profile, die die LN führen",
        "an": [],
        "beleg": "src/modules/dateien/components/DokumentAnsicht.jsx:806"
       }
@@ -43568,7 +43568,7 @@
     "d4_papierkorb_endgueltig"
    ],
    "weiterOffen": [
-    "l'objet revient dans son écran (invalidation PAPIERKORB_ZIEL_QK)"
+    "das Objekt kehrt in seinen Bildschirm zurück (Invalidierung PAPIERKORB_ZIEL_QK)"
    ]
   },
   {
@@ -43797,7 +43797,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "cloches team_anforderung de cette Anforderung retirées",
+       "typ": "Glocken team_anforderung dieser Anforderung zurückgenommen",
        "an": [],
        "beleg": "supabase/migrations/20261108203000_team_anforderungen.sql:556"
       },
@@ -43847,7 +43847,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'Absender quand la réponse arrive (surtout un « Ablehnen » de schicht_bestaetigen)",
+       "typ": "keine Glocke an den Absender, wenn die Antwort kommt (vor allem ein « Ablehnen » von schicht_bestaetigen)",
        "an": [],
        "beleg": "supabase/migrations/20261108203000_team_anforderungen.sql:372",
        "soll": true
@@ -43892,7 +43892,7 @@
       },
       {
        "art": "glocke",
-       "typ": "antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung",
+       "typ": "antrag_neu (wichtig) an jedes Profil aus antragGlockenEmpfaenger, ohne Betrag für die Einsatzleitung",
        "an": [],
        "beleg": "src/modules/antraege/repository.js:439"
       },
@@ -43931,7 +43931,7 @@
       },
       {
        "art": "glocke",
-       "typ": "antrag_entfallen aux décideurs (entfallenFolgen)",
+       "typ": "antrag_entfallen an die Entscheidenden (entfallenFolgen)",
        "an": [],
        "beleg": "src/modules/antraege/repository.js:269"
       },
@@ -43988,7 +43988,7 @@
       },
       {
        "art": "glocke",
-       "typ": "tausch_entscheiden « beide sind einverstanden » aux décideurs du Tausch",
+       "typ": "tausch_entscheiden « beide sind einverstanden » an die Entscheidenden des Tauschs",
        "an": [],
        "beleg": "src/modules/antraege/repository.js:494"
       }
@@ -44050,7 +44050,7 @@
       },
       {
        "art": "glocke",
-       "typ": "tausch_umsetzen « jetzt im Plan eintragen » aux décideurs",
+       "typ": "tausch_umsetzen « jetzt im Plan eintragen » an die Entscheidenden",
        "an": [],
        "beleg": "src/modules/antraege/repository.js:632"
       }
@@ -44397,7 +44397,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'Einsatzleitung : elle relit toutes les 60 s (StatusHeute)",
+       "typ": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
        "an": [],
        "beleg": "src/modules/antraege/checkinStatus.js:56",
        "soll": true
@@ -44523,7 +44523,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "mêmes cloches que la déclaration",
+       "typ": "dieselben Glocken wie bei der Meldung",
        "an": [],
        "beleg": "src/modules/arbeitsunfall/repository.js:53"
       }
@@ -44595,7 +44595,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "arbeitsunfall_bg_frist retirée au prochain passage quand la décision BG est posée",
+       "typ": "arbeitsunfall_bg_frist beim nächsten Lauf zurückgenommen, wenn die BG-Entscheidung gesetzt ist",
        "an": [],
        "beleg": "supabase/migrations/20261213200200_n3_bg_frist.sql:65"
       }
@@ -44626,7 +44626,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche à la QM quand le dossier s'ouvre",
+       "typ": "keine Glocke an QM, wenn die Akte eröffnet wird",
        "an": [],
        "beleg": "src/modules/arbeitsunfall/nkAuto.js:47",
        "soll": true
@@ -44931,7 +44931,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'Einsatzleitung quand un écart est jugé « wesentlich » : la mesure attendue n'est pas annoncée",
+       "typ": "keine Glocke an die Einsatzleitung, wenn eine Abweichung als « wesentlich » eingestuft wird: die erwartete Maßnahme wird nicht angekündigt",
        "an": [],
        "beleg": "src/lib/audit/nichtkonformitaeten.js:616",
        "soll": true
@@ -45284,7 +45284,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche au QM qui a vérifié : la clôture ne lui est pas annoncée",
+       "typ": "keine Glocke an QM, der geprüft hat: der Abschluss wird ihm nicht gemeldet",
        "an": [],
        "beleg": "src/lib/audit/nichtkonformitaeten.js:1031",
        "soll": true
@@ -45322,7 +45322,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche au QM ni à l'Einsatzleitung : le dossier rouvert attend une nouvelle vérification sans que personne en soit averti",
+       "typ": "keine Glocke an QM oder Einsatzleitung: die wieder geöffnete Akte wartet auf eine neue Prüfung, ohne dass jemand benachrichtigt wird",
        "an": [],
        "beleg": "src/lib/audit/nichtkonformitaeten.js:1059",
        "soll": true
@@ -45409,7 +45409,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle> aux décideurs (kraftstoff / antraege)",
+       "typ": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle> an die Entscheidenden (kraftstoff / antraege)",
        "an": [],
        "beleg": "src/modules/audit/nachfassenRepository.js:159"
       },
@@ -45933,7 +45933,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "dossier_entschieden au besitzer (décision sans clôture)",
+       "typ": "dossier_entschieden an den besitzer (Entscheidung ohne Abschluss)",
        "an": [],
        "beleg": "src/modules/smart/dossierRepository.js:195"
       },
@@ -46003,7 +46003,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "dossier_weitergegeben « Dossier wieder geöffnet » à celui qui avait clos",
+       "typ": "dossier_weitergegeben « Dossier wieder geöffnet » an die Person, die abgeschlossen hatte",
        "an": [],
        "beleg": "src/modules/smart/dossierRepository.js:245"
       }
@@ -46056,7 +46056,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche quand un report expire ou qu'une solution est constatée",
+       "typ": "keine Glocke, wenn ein Aufschub abläuft oder eine Lösung festgestellt wird",
        "an": [],
        "beleg": "src/modules/smart/dossierRepository.js:141",
        "soll": true
@@ -46379,7 +46379,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "wartendeEntwuerfe : la ligne « wartet auf Ja » lue par la Lage/Kompass (pas une cloche)",
+       "typ": "wartendeEntwuerfe: die Zeile « wartet auf Ja », gelesen von Lage/Kompass (keine Glocke)",
        "an": [],
        "beleg": "src/modules/assistent/handeln.js:183"
       }
@@ -46500,7 +46500,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "jaMessen « korrigiert » (mesure, pas une trace Verlauf)",
+       "typ": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
        "an": [],
        "beleg": "src/lib/assistent/auftragLauf.js:343"
       }
@@ -46552,7 +46552,7 @@
     }
    ],
    "weiterOffen": [
-    "Regler (zwillingRegler/etape7) : appliquer l'Entwurf avec son propre Ja"
+    "Regler (zwillingRegler/etape7): den Entwurf mit eigenem Ja anwenden"
    ]
   },
   {
@@ -46612,7 +46612,7 @@
     }
    ],
    "weiterOffen": [
-    "Profil porteur : réponse par smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), revenue dans le fil du demandeur"
+    "Tragendes Profil: Antwort über smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), zurück im Faden des Antragstellers"
    ]
   },
   {
@@ -47154,7 +47154,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune trace de l'édition",
+       "typ": "keine Spur der Bearbeitung",
        "an": [],
        "beleg": "src/modules/mitteilungen/MsgsView.jsx:201",
        "soll": true
@@ -47196,7 +47196,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune trace de la suppression",
+       "typ": "keine Spur der Löschung",
        "an": [],
        "beleg": "src/modules/mitteilungen/MsgsView.jsx:206",
        "soll": true
@@ -47206,7 +47206,7 @@
     }
    ],
    "weiterOffen": [
-    "Le MA lit la cloche mitteilungNotif dans sa Mappe (hors lot)"
+    "Der MA liest die Glocke mitteilungNotif in seiner Mappe (außerhalb des Pakets)"
    ],
    "teile": [
     [
@@ -47258,7 +47258,7 @@
     }
    ],
    "weiterOffen": [
-    "Chaque MA reçoit la cloche (Mappe, hors lot)"
+    "Jeder MA erhält die Glocke (Mappe, außerhalb des Pakets)"
    ]
   },
   {
@@ -47331,7 +47331,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche aux comptes du profil changé",
+       "typ": "keine Glocke an die Konto des geänderten Profils",
        "an": [],
        "beleg": "src/modules/rechte/ModuleJeProfil.jsx:59",
        "soll": true
@@ -47362,7 +47362,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "aucune cloche aux comptes du rôle",
+       "typ": "keine Glocke an die Konto der Rolle",
        "an": [],
        "beleg": "src/modules/rechte/RechteMatrix.jsx:73",
        "soll": true
@@ -47372,7 +47372,7 @@
     }
    ],
    "weiterOffen": [
-    "Les comptes du rôle voient leur menu changer (rechteAbonnieren) — aucune cloche"
+    "Die Konten der Rolle sehen ihr Menü sich ändern (rechteAbonnieren) — keine Glocke"
    ],
    "teile": [
     [
@@ -47733,7 +47733,7 @@
     }
    ],
    "weiterOffen": [
-    "Le geste réel qui lève l'anomalie se fait dans le module source (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — hors lot"
+    "Die echte Geste, die die Auffälligkeit behebt, geschieht im Quellmodul (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — außerhalb des Pakets"
    ],
    "geteilt": [
     {
@@ -47841,7 +47841,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche au destinataire du message",
+       "typ": "keine Glocke an den Empfänger der Nachricht",
        "an": [],
        "beleg": "src/modules/koordination/repository.js:863",
        "soll": true
@@ -47890,7 +47890,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche au poseur quand la tâche est bloquée",
+       "typ": "keine Glocke an die Person, die die Aufgabe gesetzt hat, wenn die Aufgabe blockiert ist",
        "an": [],
        "beleg": "src/modules/koordination/repository.js:546",
        "soll": true
@@ -48325,7 +48325,7 @@
     }
    ],
    "weiterOffen": [
-    "La boîte du rôle de la ligne et master reçoivent la cloche verlauf_richtiggestellt (lecture seule, aucune suite écrite)"
+    "Das Fach der Rolle der Zeile und master erhalten die Glocke verlauf_richtiggestellt (nur lesend, keine geschriebene Folge)"
    ]
   },
   {
@@ -48456,7 +48456,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche quand l'invitation reste sans réponse",
+       "typ": "keine Glocke, wenn die Einladung unbeantwortet bleibt",
        "an": [],
        "beleg": "src/modules/stammdaten/StammdatenSchirm.jsx:575",
        "soll": true
@@ -48591,7 +48591,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "trace serveur (wer, wann, vorher, nachher) annoncée dans la question",
+       "typ": "Spur auf dem Server (wer, wann, vorher, nachher), in der Frage angekündigt",
        "an": [],
        "beleg": "src/modules/stammdaten/StammdatenSchirm.jsx:638"
       }
@@ -48736,7 +48736,7 @@
     }
    ],
    "weiterOffen": [
-    "Mitarbeiter : nouvelle connexion avec le compte relié (hors lot)"
+    "Mitarbeiter: neue Anmeldung mit dem verknüpften Konto (außerhalb des Pakets)"
    ],
    "teile": [
     [
@@ -48783,7 +48783,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche à l'Einsatzleitung pour les postes libérés (toast seulement)",
+       "typ": "keine Glocke an die Einsatzleitung für die frei gewordenen Posten (nur Toast)",
        "an": [],
        "beleg": "src/modules/stammdaten/StammdatenSchirm.jsx:478",
        "soll": true
@@ -48914,7 +48914,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "nicht planbar aux nouveaux bloqués (ma:<id>)",
+       "typ": "nicht planbar an die neu Gesperrten (ma:<id>)",
        "an": [],
        "beleg": "src/modules/verwaltung/repository.js:3807"
       },
@@ -48929,7 +48929,7 @@
     }
    ],
    "weiterOffen": [
-    "Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot)"
+    "Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)"
    ]
   },
   {
@@ -49090,7 +49090,7 @@
    ],
    "weiterOffen": [
     "Wochenplan : menu Funktion (hors lot)",
-    "Lohn-Nachweis : une colonne de plus par fonction (paie)"
+    "Lohn-Nachweis: eine Spalte mehr je Funktion (Lohn)"
    ],
    "teile": [
     [
@@ -49171,7 +49171,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "une ligne au Verlauf côté serveur",
+       "typ": "eine Verlaufszeile auf dem Server",
        "an": [],
        "beleg": "supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql:53"
       }
@@ -49215,7 +49215,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune trace au Verlauf pour ces paramètres",
+       "typ": "keine Verlaufsspur für diese Einstellungen",
        "an": [],
        "beleg": "src/modules/stammdaten/StammdatenSchirm.jsx:798",
        "soll": true
@@ -49301,7 +49301,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "aucune trace au Verlauf d'une adresse changée",
+       "typ": "keine Verlaufsspur einer geänderten Adresse",
        "an": [],
        "beleg": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:77",
        "soll": true
@@ -49398,7 +49398,7 @@
      "meldet": [
       {
        "art": "verlauf",
-       "typ": "n3Emittieren(baustelleEreignis) → événement baustellenende du jumeau (n3:q2_reste_1213) ; aucune ligne Verlauf",
+       "typ": "n3Emittieren(baustelleEreignis) → Ereignis baustellenende des Zwillings (n3:q2_reste_1213); keine Verlaufszeile",
        "an": [],
        "beleg": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72"
       }
@@ -49595,7 +49595,7 @@
       },
       {
        "art": "glocke",
-       "typ": "aucune cloche : les autres profils basculent sans avis",
+       "typ": "keine Glocke: die anderen Profile wechseln ohne Hinweis",
        "an": [],
        "beleg": "src/modules/demo/global.js:263",
        "soll": true
@@ -49632,7 +49632,7 @@
     }
    ],
    "weiterOffen": [
-    "tous les navigateurs basculent vers demo:* (storage.js setGlobalDemo, temps réel + boot)"
+    "alle Browser wechseln zu demo:* (storage.js setGlobalDemo, Echtzeit + Start)"
    ]
   },
   {
@@ -50030,7 +50030,7 @@
      "meldet": [
       {
        "art": "glocke",
-       "typ": "cloche à chaque destinataire, posée par la porte versenden",
+       "typ": "Glocke an jeden Empfänger, gesetzt vom Tor versenden",
        "an": [],
        "beleg": "src/modules/phasec/PhaseCSchirme.jsx:695"
       }

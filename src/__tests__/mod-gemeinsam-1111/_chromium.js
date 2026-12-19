@@ -71,7 +71,7 @@ async function zusammensetzen(quelle) {
         // Les imports d'actifs Vite (`?url`, `?raw`, `?worker`, ex. le worker de pdf.js, src/lib/pdfjsLaden.js) ne se
         // chargent pas hors de Vite (UNLOADABLE_DEPENDENCY) : ils rendent un module vide, comme dans le harnais a2-ma-0607.
         // Un tel import faisait déjà échouer l'assemblage : aucune scène qui s'assemblait ne change.
-        resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
+        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
     }));
   } finally { rmSync(dir, { recursive: true, force: true }); }

@@ -839,7 +839,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/demo/global.js:263",
-     "quoi": "aucune cloche : les autres profils basculent sans avis",
+     "quoi": "keine Glocke: die anderen Profile wechseln ohne Hinweis",
      "devrait": true
     }
    ],
@@ -1299,7 +1299,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/phasec/PhaseCSchirme.jsx:695",
-     "quoi": "cloche à chaque destinataire, posée par la porte versenden",
+     "quoi": "Glocke an jeden Empfänger, gesetzt vom Tor versenden",
      "devrait": false
     }
    ],
@@ -1845,7 +1845,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "tous les navigateurs basculent vers demo:* (storage.js setGlobalDemo, temps réel + boot)"
+    "alle Browser wechseln zu demo:* (storage.js setGlobalDemo, Echtzeit + Start)"
    ],
    "ereignis": {
     "art": "eingabe",

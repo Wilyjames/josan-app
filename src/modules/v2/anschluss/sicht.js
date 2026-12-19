@@ -24,6 +24,14 @@
 // ============================================================
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { liveRollen, rechteStand } from "../../../lib/rechteSpeicher.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
+
+/** QUELLEN · fix 16.5 (18.12) : clé fix:v2_geld_sicht_1218 AN → hors GELD_PROFILE, AUCUN montant à aucune profondeur
+ *  (variantes du Vergleich, plans de la Krise, « bedeutung ») ; AUS : le filtre d'avant (premier niveau), à l'octet. */
+/** Recopie de propagation/sichtbarkeit.js GELD_PROFILE (sicht.js reste une feuille ; banc geld-sicht-1218 : égalité). */
+export const GELD_PROFILE = Object.freeze(["chefin", "statistiker", "projektmanager"]);
+export const V2_GELD_SICHT = "fix:v2_geld_sicht_1218";
+export const v2GeldSichtAn = () => { try { return schalterAn(V2_GELD_SICHT) === true; } catch { return false; } };
 
 /** Recopie des lignes de public.verlauf_domaene_recht (20261029180400) pour les domaines que la V2 touche. */
 export const VERLAUF_RECHT = Object.freeze({
@@ -76,7 +84,7 @@ export const verweigertText = (L) => (L && L.profil && L.gelesen ? KEIN_RECHT : 
 
 // --- le texte ------------------------------------------------------------
 // jamais, pour personne : le motif d'une absence (santé, congé) et la paie (un montant, un taux, un décompte)
-const NIE = /(?<!\p{L})(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
+const NIE = /(?:^|[^\p{L}])(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
 // ce que dit la Personalakte (motor GRUND_TEXT.DOSSIER_GESPERRT, maPlanbar) : domaine verwaltung / personalakte
 const AKTE = /laut Personalakte für [^,;()]+? nicht einsetzbar/gu;
 // qu'une personne soit absente ou en formation (motor GRUND_TEXT.GESPERRT, « nur ob, nie warum ») : domaine antraege
@@ -104,6 +112,21 @@ const quellenFuer = (q) => Object.fromEntries(Object.entries(q || {}).filter(([k
 // aucun champ d'argent dans une forme d'écran (les écrans disent « nicht gemessen ») ; s'il en apparaissait un : dehors
 const GELD_FELD = /betrag|euro|preis|lohn|gehalt|stundensatz/i;
 const ohneGeld = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !GELD_FELD.test(k)));
+// fix:v2_geld_sicht_1218 : les clés d'argent (dont `kosten` et `total`) partent, à toute profondeur ; un montant écrit dans
+// un texte (« 480 € », « 12 EUR ») devient « Betrag nicht freigegeben ». Le profil Geld (concept 16.5) garde tout.
+const GELD_TIEF = /betrag|euro|preis|lohn|gehalt|stundensatz|kosten|^total$|^eur$|gegenreferenz|mandat/i;
+const BETRAG_TEXT = /[+−-]?\d[\d.,]*\s?(€|eur(?!\p{L}))/giu;
+export const darfGeld = (L) => !!(L && L.profil && GELD_PROFILE.includes(L.profil));
+export function ohneGeldTief(x, L, an = v2GeldSichtAn) {
+  if (!an() || darfGeld(L)) return x;
+  const geh = (w) => {
+    if (typeof w === "string") return w.replace(BETRAG_TEXT, "Betrag nicht freigegeben");
+    if (Array.isArray(w)) return w.map(geh);
+    if (w && typeof w === "object") return Object.fromEntries(Object.entries(w).filter(([k]) => !GELD_TIEF.test(k)).map(([k, v]) => [k, geh(v)]));
+    return w;
+  };
+  return geh(x);
+}
 
 /** Le domaine du Verlauf qu'il faut pour voir ce verdict. */
 const domaeneVon = (v) => V2_ZU_VERLAUF[txt(v && v.domaene) || "personal"] || "plan";
@@ -138,7 +161,7 @@ export function doppeltSicht(d, L) {
 const varianteSicht = (v, L) => ohneGeld({ ...v, verdikte: verdikteFuer(v.verdikte, L), grund: textFuer(v.grund, L) ?? "", zusatz: textFuer(v.zusatz, L) ?? "" });
 export function vergleichSicht(r, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { varianten: [], quellen: {}, fehlend: [], kopie: true, schreibt: false });
-  return { ...r, quellen: quellenFuer(r.quellen), varianten: r.varianten.map((v) => varianteSicht(v, L)) };
+  return ohneGeldTief({ ...r, quellen: quellenFuer(r.quellen), varianten: r.varianten.map((v) => varianteSicht(v, L)) }, L);
 }
 /** LOT 4f : le Büro (fonction × jour) — domaine verwaltung du Verlauf ; sans lui, rien (pas même son existence). */
 export function bueroSicht(b, L) {
@@ -151,7 +174,7 @@ export function kriseSicht(k, L) {
   const plaene = Object.fromEntries(Object.entries(k.plaene).map(([id, p]) => [id, varianteSicht(p, L)]));
   const ereignisse = k.ereignisse.filter((e) => e.domaene !== "buero" || (L && L.darf.verwaltung))
     .map((e) => ({ ...e, text: textFuer(e.text, L) })).filter((e) => e.text != null);
-  return { ...k, quellen: quellenFuer(k.quellen), ereignisse, bedeutung: k.bedeutung.map(ohneGeld), plaene };
+  return ohneGeldTief({ ...k, quellen: quellenFuer(k.quellen), ereignisse, bedeutung: k.bedeutung.map(ohneGeld), plaene }, L);
 }
 export function lageSicht(lage, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { kopf: lage ? lage.kopf : null, verdikte: [], summe: null, quellen: {}, kopie: true, schreibt: false });
@@ -172,6 +195,6 @@ export function signalZeileSicht(z, L) {
 }
 
 /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
-export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js"]);
+export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "laufHintergrund.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain
 /** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
-export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js"]);
+export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js", "SeitSimulation.jsx"]);   // + V2-MZ Lot C·D

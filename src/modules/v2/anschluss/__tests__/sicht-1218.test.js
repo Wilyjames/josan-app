@@ -77,7 +77,7 @@ describe("① la règle est celle du Verlauf, sur des lecteurs sans paie", () =>
   });
   it("sicht.js ne tire ni la paie ni un écran : deux feuilles de lib (acteur, table des droits)", () => {
     const d = reinheit(resolve(ANSCHLUSS, "sicht.js")).dateien.map((x) => x.slice(SRC.length + 1)).sort();
-    expect(d).toEqual(["lib/akteurKarte.js", "lib/rechteModulKarte.js", "lib/rechteSpeicher.js", "modules/v2/anschluss/sicht.js"]);
+    expect(d).toEqual(["lib/akteurKarte.js", "lib/rechteModulKarte.js", "lib/rechteSpeicher.js", "lib/schalterKarte.js", "modules/v2/anschluss/sicht.js"]);   // + schalterKarte (feuille sans import) : clé fix:v2_geld_sicht_1218
   });
   it("sans profil, ou table des droits pas lue : rien n'est ouvert (jamais le standard du code)", () => {
     rechteLeeren();

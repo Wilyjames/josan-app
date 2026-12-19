@@ -12,8 +12,9 @@
 //  Aucune lecture de plus : la carte read_from est celle déjà lue (schalterAn).
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { SIGNALE_V2_SCHALTER, kanalFuer, signaleFuerProfil, neuVon } from "./signalPlan.js"; import { v2MeineSignale, v2GlockeMelden } from "../v2/anschluss/signaleTor.js";   // V2-RACCORD LOT 5 (12.3) : clé concept:v2_signale_1218, AUS → []
+import { SIGNALE_V2_SCHALTER, kanalFuer, signaleFuerProfil, neuVon } from "./signalPlan.js"; import { v2MeineSignale, v2GlockeMelden, v2FaktenTorSetzen } from "../v2/anschluss/signaleTor.js"; import { zustandStand } from "../zwillingZustand/zustand.js";   // V2-RACCORD LOT 5 (12.3) : clé concept:v2_signale_1218, AUS → []
 
+v2FaktenTorSetzen(() => { const s = zustandStand(); return s && Array.isArray(s.fakten) ? s.fakten : null; });   // V2-TERRAIN L1 (18.12) : les faits déjà lus par la file du Zwilling ; lus seulement clé concept:v2_terrain_l1_1218 AN
 const KARTE_AN = Object.freeze({ [SIGNALE_V2_SCHALTER]: "an" });
 const KANAL_WORT = Object.freeze({ sofort: "sofort", digest: "einmal am Tag gesammelt", still: "ohne Ton" });
 

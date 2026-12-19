@@ -16,7 +16,7 @@
 //  Détail selon le rôle : la planification voit les raisons de personnel ; les autres métiers voient leurs raisons
 //  seulement. Jamais le motif privé d'une absence (filtré pour tous). La paie n'est pas lue ici (Lohn : rien).
 // ============================================================
-import { berlinTeile, schichtSegment } from "../../kern/index.js";
+import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
 import { meinZwillingStand } from "../../propagation/benachrichtigung.js";
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
@@ -148,7 +148,7 @@ function aufgabeBauen(v, r, profil, jetzt, fuer = null) {
     profil: r.profil, verb: r.verb, was: r.was(v), ergebnis: r.ergebnis,
     frist, fristText: frist != null ? `bis ${zeitpunktText(frist)}` : "Frist: nicht gemessen", restText: restText(frist, jetzt),
     ueberschritten: rest != null && rest < 0, dringend: rest != null && (rest < 0 || (rest <= DRINGEND_MIN && nm(v))),
-    unsicher: unsicherText(v), gruende, verborgen, quellen: { ...(v.quellen || {}) }, fuer,
+    unsicher: unsicherText(v), gruende, verborgen, quellen: { ...(v.quellen || {}) }, fuer, fallLink: fallLink(v), datum: v.datum || (frist != null ? tagVon(frist) : ""),   // Lot C·B : le cas et son jour, pour ouvrir le module en le gardant
   };
 }
 const ordnen = (a, b) => (b.dringend - a.dringend) || ((b.zustand === "nicht_moeglich") - (a.zustand === "nicht_moeglich"))

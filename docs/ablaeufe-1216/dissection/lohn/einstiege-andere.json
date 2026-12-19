@@ -47,7 +47,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "verwaltung.mitarbeiterEntfernt",
-  "text": "type=glocke | ou=src/modules/verwaltung/repository.js:1263 | quoi=aucune cloche à la Verwaltung/Lohn qu'un départ a été exécuté (seules les branches voisines sonnent)"
+  "text": "typ=glocke | wo=src/modules/verwaltung/repository.js:1263 | was=keine Glocke an Verwaltung/Lohn, dass ein Austritt ausgeführt wurde (nur die benachbarten Zweige klingeln)"
  },
  {
   "quelle": "D4",
@@ -77,7 +77,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.istSetzen",
-  "text": "type=glocke | ou=src/modules/zeitbefund/repository.js:549 | quoi=ist_nach_abrechnung → dispo:lohn (déjà décompté)"
+  "text": "typ=glocke | wo=src/modules/zeitbefund/repository.js:549 | was=ist_nach_abrechnung → dispo:lohn (schon abgerechnet)"
  },
  {
   "quelle": "D4",
