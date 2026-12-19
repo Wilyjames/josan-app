@@ -81,12 +81,13 @@ describe("perf:planspiel_vorladen_1219", () => {
 //  VITESSE 4 · 2 (décision COORD 02:38) — les lectures au CLIC sur l'onglet (avant les ≈ 4 s de démarrage de la ville).
 //  PlanspielTor.jsx (épinglé) intouché : écouteur dans codeVorladen1219.js, reprise une fois dans quellen.js.
 // ============================================================
-import { beimKlick, heuteWieAppDaten, REITER } from "../../modules/planspiel1215/host/codeVorladen1219.js";
+import { beimKlick, heuteWieAppDaten, REITER, NOCHMAL_MS } from "../../modules/planspiel1215/host/codeVorladen1219.js";
 import { quellenLesen, quellenVorziehen, _vorgezogenVergessen, VORGEZOGEN_MS, LESER } from "../../modules/planspiel1215/host/quellen.js";
 
 const klick = (sel = "true", treffer = true) => ({ target: { closest: (s) => (treffer && s === REITER ? { getAttribute: (a) => (a === "aria-selected" ? sel : null) } : null) } });
 
-describe("beimKlick (écouteur du clic, clé AN)", () => {
+describe("beimKlick (écouteur du geste, clé AN)", () => {
+  beforeEach(() => _codeVorladenVergessen());
   it("AUS : rien ; un autre clic : rien ; l'onglet déjà ouvert : rien", async () => {
     const daten = vi.fn(async () => ({ quellenVorziehen: vi.fn() }));
     expect(beimKlick(klick("false"), { an: AUS, profil: () => "chefin", daten })).toBe(false);
@@ -101,6 +102,27 @@ describe("beimKlick (écouteur du clic, clé AN)", () => {
     expect(beimKlick(klick("false"), { an: AN, profil: () => "chefin", daten: async () => ({ quellenVorziehen: vz }) })).toBe(true);
     await new Promise((r) => setTimeout(r, 0));
     expect(vz).toHaveBeenCalledWith({ profil: "chefin", heute: heuteWieAppDaten() });
+  });
+  it("module des lectures déjà chargé (préchargement) : quellenVorziehen DANS le clic, sans attendre", () => {
+    const vz = vi.fn(); const daten = vi.fn();
+    expect(beimKlick(klick("false"), { an: AN, profil: () => "chefin", daten, sofort: () => ({ quellenVorziehen: vz }) })).toBe(true);
+    expect(vz).toHaveBeenCalledWith({ profil: "chefin", heute: heuteWieAppDaten() });   // synchrone
+    expect(daten).not.toHaveBeenCalled();
+  });
+  it("une fois par NOCHMAL_MS (10 s) : survol puis clic = une seule lecture", () => {
+    const vz = vi.fn(); let t = 1000; const o = { an: AN, profil: () => "chefin", sofort: () => ({ quellenVorziehen: vz }), jetzt: () => t };
+    expect(beimKlick(klick("false"), o)).toBe(true);
+    t += 300; expect(beimKlick(klick("false"), o)).toBe(false);
+    t += NOCHMAL_MS; expect(beimKlick(klick("false"), o)).toBe(true);
+    expect(vz).toHaveBeenCalledTimes(2);
+  });
+  it("écouteurs : survol, appui, focus, clic (capture, passifs) — posés seulement clé AN", () => {
+    const ev = []; const dok = { readyState: "complete", addEventListener: (e, f, o) => ev.push([e, o]) };
+    codeVorladenPlanen({ an: AUS, spiel: AN, profil: () => "chefin", dok, fenster: { requestIdleCallback: () => {} }, uhr: () => {} });
+    expect(ev).toHaveLength(0);
+    codeVorladenPlanen({ an: AN, spiel: AN, profil: () => "chefin", dok, fenster: { requestIdleCallback: () => {} }, uhr: () => {} });
+    expect(ev.map((x) => x[0])).toEqual(["pointerover", "pointerdown", "focusin", "click"]);
+    for (const [, o] of ev) expect(o).toEqual({ capture: true, passive: true });
   });
   it("REITER = le bouton de l'onglet dans PlanspielTor.jsx", () => {
     expect(fs.readFileSync("src/modules/planspiel1215/host/PlanspielTor.jsx", "utf8")).toContain('data-geste="planspiel-reiter-planspiel"');

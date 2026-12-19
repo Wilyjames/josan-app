@@ -23,7 +23,8 @@ export const WARTE_MS = 1000;
 
 export const vorladenAn = () => perfSchalterAn(PLANSPIEL_VORLADEN_SCHALTER);
 const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drole) || null; } catch { return null; } };
-const codeLaden = () => Promise.all([import("./planspiel.gen.js"), import("./spaet.js")]);
+let SPAET = null;   // VITESSE 4 · 2 : le module des lectures, gardé dès le préchargement — le clic l'appelle SANS attendre (un import() attend une tâche, et la ville, ≈ 4 s de calcul, passerait devant)
+const codeLaden = () => Promise.all([import("./planspiel.gen.js"), import("./spaet.js").then((m) => { SPAET = m; return m; })]);
 
 let geplant = false;
 
@@ -57,19 +58,27 @@ export const heuteWieAppDaten = () => (chiffresC1217An() ? heuteBerlin() || heut
 export const REITER = '[data-geste="planspiel-reiter-planspiel"]';
 const quellen = () => import("./spaet.js");
 
-/** Le geste du clic : seulement l'onglet « Planspiel » pas encore ouvert, clé AN. Rend true si la lecture est lancée. */
-export function beimKlick(e, { an = vorladenAn, profil = profilJetzt, daten = quellen, heute = heuteWieAppDaten } = {}) {
+/** Le geste (survol, appui, focus, clic) : seulement l'onglet « Planspiel » pas encore ouvert, clé AN, une fois par NOCHMAL_MS. Rend true si la lecture est lancée. */
+export const NOCHMAL_MS = 10000;
+let zuletzt = -Infinity;
+export function beimKlick(e, { an = vorladenAn, profil = profilJetzt, daten = quellen, heute = heuteWieAppDaten, sofort = () => SPAET, jetzt = () => Date.now() } = {}) {
   try {
     const t = e && e.target && typeof e.target.closest === "function" ? e.target.closest(REITER) : null;
     if (!t || t.getAttribute("aria-selected") === "true" || !an()) return false;
     const p = profil(); const h = heute();
+    if (jetzt() - zuletzt < NOCHMAL_MS) return false;   // déjà partie (survol, appui) : la même lecture sert
+    zuletzt = jetzt();
+    const M0 = sofort();
+    if (M0 && typeof M0.quellenVorziehen === "function") { M0.quellenVorziehen({ profil: p, heute: h }); return true; }   // déjà chargé : dans le geste même
     Promise.resolve().then(daten).then((M) => (M && typeof M.quellenVorziehen === "function" ? M.quellenVorziehen({ profil: p, heute: h }) : null)).catch(() => {});
     return true;
   } catch { return false; }
 }
 function klickLauschen(dok) {
-  if (dok && typeof dok.addEventListener === "function") dok.addEventListener("click", (e) => { beimKlick(e); }, { capture: true, passive: true });
+  // survol, appui, focus clavier, puis le clic : le premier geste lance la lecture (le fil principal est encore libre ; au
+  // clic seul, le client Supabase attend sa session APRÈS les ≈ 4 s de calcul de la ville — mesuré)
+  if (dok && typeof dok.addEventListener === "function") for (const ev of ["pointerover", "pointerdown", "focusin", "click"]) dok.addEventListener(ev, (e) => { beimKlick(e); }, { capture: true, passive: true });
 }
 
 /** Pour les bancs. */
-export function _codeVorladenVergessen() { geplant = false; }
+export function _codeVorladenVergessen() { geplant = false; SPAET = null; zuletzt = -Infinity; }
