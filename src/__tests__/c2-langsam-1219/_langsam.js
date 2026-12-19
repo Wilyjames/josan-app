@@ -41,7 +41,7 @@ export async function szeneBauen(quelle) {
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [...zusatz, { name: "langsam-leer",
-        resolveId(id, _von, extra) { if (/\?(url|raw|worker|inline)$/.test(id)) return "\0leer:" + id; return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
+        resolveId(id, _von, extra) { if (/\?(url|raw|worker|inline)(&|$)/.test(id)) return "\0leer:" + id; return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
         load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     }));
