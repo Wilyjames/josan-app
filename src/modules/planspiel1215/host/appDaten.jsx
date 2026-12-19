@@ -124,6 +124,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     if (!teil || !Object.prototype.hasOwnProperty.call(q, "innenStamm")) q.innenStamm = await innenStammdatenLesen();
     const st = q.innenStamm || {};
     app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
+    app._innenMinute = Math.floor(Date.now() / 60000);   // MONTAGES · QUELLEN : la minute de cette lecture, celle des tampons (jamais inventée)
     app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
     if (app._innenSchicht) app.innen.neu();
   }

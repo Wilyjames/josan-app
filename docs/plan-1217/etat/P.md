@@ -76,6 +76,20 @@ Branche : reprise/p-lots-09-1218 (après P-B fdd0b7c3a4). Option (A) décidée p
 - Code : planspiel1215/host/pupitre/probe.js (pur, sans nouveau moteur) et Probe.jsx ; lignes complétées dans PultRegler, MotorPult,
   StoppLeiste (même nombre de lignes). Probe avant tout appel ; limite « Kein Nachspielen … » ; (B) reste proposé dans l'audit.
 ## PRÊT : voir le message à COORD.
+# LOT signal-innen PRÊT · puis AUDIT A13/A18/A22/A17 · puis H6 (19.12.2026, ~01:20 UTC)
+- reprise/p-signal-innen-1218 @ 970820391b : la garde kv_spiegel_fehler suit les destinataires du catalogue (signalPlan `an`), aucun nom de rôle ; fusion QUELLEN 069ceafdd9 puis 39742937cf ; rollen-inventar --neu = 0.
+- Bancs UTC+Berlin verts : signal-ohne-ablauf 13, signale-innen 9, paie-ohne-innen 3, profil-innen 13, innen-1218 13, rechte-matrix 16, gardes ×11, keine-paie 224, rollen-inventar-wache 13/13. Build 157, 0 hôte. Sécurité Planspiel 9/9 UTC+Berlin (avant fusion) ; relance après fusion en cours.
+- H6 préparé (worktree, non poussé) : wip-h6 def606e0e8 sur p-liste-1218 + planspiel3-sicht-ma-1218 ; appDaten.jsx 2 lignes complétées ; banc liste-h6-appdaten à lancer.
+- Corrections d'audit A13, A18, A22, A17 (AVANT H6), chacune derrière une clé AUS avec banc ; puis H6 PRÊT.
+# LOT « les 5 signaux sans Ablauf ont un intérieur » (19.12.2026, ~00:45 UTC)
+Branche : reprise/p-signal-innen-1218 (sur planspiel3-abdeckung b89a76fbd4) @ f76fea00b4.
+- lesen/innen/signalOhneAblauf.js : un lecteur par type (bg_anzeige_frist, push_fehlt, kv_spiegel_fehler, dauerauftrag, nachricht),
+  la définition du catalogue + ses Glocken déjà lues (sortie de lesenInnenSignale resserrée, KW incluse) ; accident sans personne,
+  Spiegel pour l'Admin seul, jamais titel/text/details. Re-export par signale.js (1 ligne complétée, noms signalInnen*).
+- Clé existante planspiel:innen_signale_1218 ; fiche planspiel-innen-signale-ohne-ablauf-1218.md.
+- Bancs UTC + Berlin : signal-ohne-ablauf 13, signale-innen 9, paie-ohne-innen 3, profil-innen 13, innen-1218 13, rechte-matrix 16,
+  gardes ×11, keine-paie 224 ; sécurité Planspiel 9/9 UTC (Berlin en fond).
+- PLANSPIEL / PLANSPIEL-2 : dessiner sig.<typ> et poser les 5 entrées de table (LESER_JE_TYP).
 
 ---
 

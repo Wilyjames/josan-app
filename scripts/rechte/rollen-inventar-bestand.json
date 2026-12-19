@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 135,
+  "tor": 141,
   "admin_fest": 65,
   "empfaenger": 98,
   "kein_recht": 65,
@@ -5187,6 +5187,60 @@
    "einordnung": "tor",
    "recht": "bestehend: Leitung",
    "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. gruendeFuer : filtre d'affichage des raisons (VOLLER_BLICK)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/montagen.js#verwendung#PLANSPIEL_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/montagen.js:27",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : Anzeige-Tor : la Zentrale (E6, Autopilot) ne s'ouvre qu'à la Leitung (Geschäftsführung, Administrator), et seulement clé planspiel AN ; EXCLUT les autres profils. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/montagen.js#verwendung#PLANSPIEL_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/montagen.js:29",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : Anzeige-Tor : les Quartiere réels (E5) ne s'ouvrent qu'au bureau (PLANSPIEL_PROFILE = BUERO), deux clés AN ; EXCLUT le Mitarbeiter. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#LEITUNG.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/ablauf.js:64",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : la Leitung voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne, jamais de paie ni de motif) ; les autres seulement les Abläufe où ils portent un pas — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#BUERO.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/ablauf.js:64",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : un profil du bureau voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne) ; le Mitarbeiter seulement ses Abläufe — EXCLUT le Mitarbeiter. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#BUERO.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/ablauf.js:110",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : règle des noms (Chefin 18.12. 19:23) : le bureau voit le nom du profil d'un pas ; le Mitarbeiter « Du » sur ses propres pas, sinon aucun nom — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#verwendung#BUERO.includes(b)#3",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:137",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : F43 B2 : hors bureau, un Mitarbeiter ne voit sur SA Baustelle que lui-même (ni collègues, ni absence, ni nombre) — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
   }
  ],
  "nachtraege": [
