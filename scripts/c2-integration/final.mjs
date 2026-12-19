@@ -83,7 +83,12 @@ const anpassungen = [];
 for (const l of log) {
   const [h, p, s] = l.split("\t");
   const eltern = p.split(" ");
-  if (eltern.length < 2) { anpassungen.push({ h: h.slice(0, 10), s }); continue; }
+  if (eltern.length < 2) {
+    // le commit qui pose cet inventaire (et son script) n'est pas un ajustement : sinon le fichier ne serait jamais à jour.
+    const nur = (git("diff", "--name-only", `${h}^`, h) || "").split("\n").filter(Boolean);
+    if (nur.length && nur.every((f) => f === "docs/plan-1217/compte2/INTEGRATION-FINAL.md" || f.startsWith("scripts/c2-integration/"))) continue;
+    anpassungen.push({ h: h.slice(0, 10), s }); continue;
+  }
   const zweiter = eltern[1];
   const name = (/reprise\/(c2-[a-z0-9-]+)/.exec(s) || [])[1] || shaZuName.get(zweiter) || (/(c2-[a-z0-9-]+-1219)/.exec(s) || [])[1] || `commit isolé : ${(git("log", "-1", "--format=%s", zweiter) || "").slice(0, 80)}`;
   fusions.push({ h: h.slice(0, 10), name, sha: zweiter.slice(0, 10) });

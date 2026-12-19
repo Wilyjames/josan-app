@@ -1,7 +1,7 @@
 # C2-INTEGRATION — inventaire final de reprise/c2-integration-1219 — GÉNÉRÉ
 
 > Généré par `node scripts/c2-integration/final.mjs` — ne pas modifier à la main. `--check` vérifie qu'il est à jour.
-> Tête lue : 0c975034b2 (le commit qui ajoute ce fichier vient juste après) · Base : `origin/reprise/pose-1217-l` @ 975579de5c · Bus : `origin/reprise/plan-1217:docs/plan-1217/compte2/PRETS.md` @ cd6f1fa621.
+> Tête lue : dfdbaf8962 (le commit qui ajoute ce fichier vient juste après) · Base : `origin/reprise/pose-1217-l` @ 975579de5c · Bus : `origin/reprise/plan-1217:docs/plan-1217/compte2/PRETS.md` @ cd6f1fa621.
 > « Contenue » = le DERNIER sha annoncé au bus est un ancêtre de la tête (`git merge-base --is-ancestor`). La paie n'est jamais lue.
 
 ## 1. Ordre de fusion (git log --first-parent, 96 fusions)
