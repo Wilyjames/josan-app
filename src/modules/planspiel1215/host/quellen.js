@@ -44,6 +44,7 @@ export const LESER_SCHALTER = Object.freeze([...ABLAEUFE_SCHLUESSEL]);
 
 /** Toutes les lectures en parallèle → { soll, regler, selbst, meinZwilling, dossiers, modelle, schalter, profilNamen } (null = pas lu). */
 export async function quellenLesen({ profil = null, heute = "", leser = LESER, schalter = LESER_SCHALTER, an = schalterAn, karte = readFromKarte } = {}) {
+  if (vorgezogen && leser === LESER && schalter === LESER_SCHALTER && an === schalterAn && karte === readFromKarte) { const v = vorgezogen; vorgezogen = null; if (v.profil === profil && v.heute === heute && Date.now() - v.t < VORGEZOGEN_MS) return v.p; }   // VITESSE 4 (perf:planspiel_vorladen_1219) : la lecture déjà partie au clic ; AUS : jamais posée
   const namen = Object.keys(leser);
   const werte = await Promise.all(namen.map((n) => sicher(() => leser[n]({ profil, heute }))));
   const aus = Object.fromEntries(namen.map((n, i) => [n, werte[i]]));
@@ -52,6 +53,22 @@ export async function quellenLesen({ profil = null, heute = "", leser = LESER, s
   try { aus.karte = karte(); } catch { aus.karte = null; }
   return aus;
 }
+
+// VITESSE 4 · 2 (perf:planspiel_vorladen_1219, décision COORD 02:38) — au clic sur l'onglet « Planspiel », la ville calcule
+// ≈ 4 s (CPU ×4) AVANT de lire : codeVorladen1219.js appelle quellenVorziehen au clic (clé AN seulement), et la PREMIÈRE
+// lecture par défaut qui suit (même profil, même jour, < VORGEZOGEN_MS) reprend cette lecture déjà partie. Même fonction,
+// mêmes arguments : les mêmes données, parties quelques secondes plus tôt. Prise une fois. AUS : jamais appelée.
+export const VORGEZOGEN_MS = 30000;
+let vorgezogen = null;   // { profil, heute, t, p }
+export function quellenVorziehen({ profil = null, heute = "" } = {}) {
+  vorgezogen = null;
+  const p = quellenLesen({ profil, heute });
+  p.catch(() => {});
+  vorgezogen = { profil, heute, t: Date.now(), p };
+  return p;
+}
+/** Pour les bancs. */
+export function _vorgezogenVergessen() { vorgezogen = null; }
 
 /**
  * Les droits que le serveur a donnés dans ses réponses (le droit serveur gagne toujours) — pour les gestes H2.

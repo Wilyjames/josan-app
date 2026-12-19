@@ -11,13 +11,10 @@ import { trancheVergleich } from "./modell.js";
 import { vergleichTrancheAn } from "./schalter.js";
 import { TV_CSS } from "./stil.js";
 
-// RECETTE VISUELLE 19.12 (PRIORITÉ 1) : à 390, le tableau forcé à 100 % de largeur faisait sortir les en-têtes de ligne et
-// les pastilles (sans retour à la ligne) de leur cellule, sur la voisine : il prend sa largeur et son cadre .v2e-scroll défile. Rendu seulement par cet écran (clé AN) : AUS → null, rien ne change.
-export const TRANCHE_CSS = ".v2e [data-v2-tranche-vergleich] .v2e-scroll>table{width:max-content;min-width:100%}";
 export function TrancheVergleich() {
   const t = useMemo(() => trancheVergleich(), []);
   return (
-    <div className="v2e-karte" data-v2-tranche-vergleich=""><style>{TV_CSS}</style><style>{TRANCHE_CSS}</style>
+    <div className="v2e-karte" data-v2-tranche-vergleich=""><style>{TV_CSS}</style>
       <p className="v2e-ueber">{tt("Erste Tranche · gleiche Kennung wie Lage, Wochenplan und Dossier")}</p>
       <h3>{tt(t.frage)}</h3>
       <p className="v2e-leise">{tt(t.tag)} · {tt("Kopie")}</p>

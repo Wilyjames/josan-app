@@ -18,14 +18,28 @@ Au clic sur « Planspiel » (Mein Zwilling) : `planspiel.gen` (≈ 590 Ko gz, 3,
   l'onglet ; jamais un nom de rôle écrit ici), avec `concept:planspiel_1215` AN, une fois par page : document chargé, puis
   1 s, puis un vrai repos du navigateur (`requestIdleCallback`, au plus 5 s) → `import()` des deux mêmes modules que
   l'onglet (`planspiel.gen.js`, `spaet.js`). À l'ouverture, l'`import()` de l'onglet les trouve prêts.
-* Aucune lecture, aucune écriture, aucun texte ni rendu ne change. Un échec est avalé : l'onglet recharge lui-même.
-* Les lectures de la ville partent déjà en parallèle (`quellenLesen`, `Promise.all`) : rien à changer.
+* Aucune écriture, aucun texte ni rendu ne change ; les lectures sont les mêmes (partie 2 : elles partent plus tôt).
+  Un échec est avalé : l'onglet recharge et relit lui-même. L'écouteur relit la clé à chaque clic (AUS en cours de page : rien).
+* Les lectures de la ville partent déjà en parallèle (`quellenLesen`, `Promise.all`).
+* **Partie 2** (décision COORD 02:38, branche `reprise/planspiel-vorladen-2-1219`) : au clic sur l'onglet, la ville
+  calcule ≈ 4 s (démarrage) AVANT de lire. Sous la clé AN, un écouteur (capture, passif) voit le premier geste (survol,
+  appui, focus, clic ; une fois par 10 s) sur
+  `[data-geste="planspiel-reiter-planspiel"]` (onglet pas encore ouvert) et appelle `quellenVorziehen` (`quellen.js`) :
+  les lectures partent tout de suite. La première lecture par défaut qui suit (même profil, même jour, moins de 30 s)
+  reprend cette lecture déjà partie, une seule fois ; toute autre lecture relit comme hier. Même fonction, mêmes
+  arguments : les mêmes données dessinées (banc).
+* **Pourquoi pas dans `PlanspielTor.jsx`** : compléter ses lignes casse la garde `puls-1218` (JUMEAU LIVE : exactement 2
+  lignes différentes de 18162ffef6, complétées en fin de ligne, déjà prises). Le fichier n'est donc pas touché.
+* Fichiers : `codeVorladen1219.js` (nouveau), `quellen.js` (non épinglé), `spaet.js` (1 ligne d'export complétée),
+  `tagesbericht/index.js` (1 ligne complétée).
 
 ## Retour (Rückweg)
-Mettre la clé sur AUS dans `app_config.read_from` : au prochain chargement de Mein Zwilling, rien n'est planifié.
+Mettre la clé sur AUS dans `app_config.read_from` : au prochain chargement de Mein Zwilling, rien n'est planifié,
+aucun écouteur n'est posé, `quellenVorziehen` n'est jamais appelée (quellenLesen = hier).
 Aucune donnée, aucune migration.
 
 ## Bancs
 * `src/__tests__/vitesse4-1219/planspiel-code-vorladen.test.js` (AUS : rien ; AN : profils du bureau seulement, une fois,
   après load + 1 s + repos ; hôte = une ligne complétée).
-* Mesure : `docs/plan-1217/vitesse/MESURE-VITESSE4.md` §3 bis.
+* Mesure : `docs/plan-1217/vitesse/MESURE-VITESSE4.md` §3 bis (code préchargé : −0,5 à −1,8 s) et §3 ter (avec les
+  lectures au premier geste : −3,0 à −4,3 s, ville ≈ 3,7 s au lieu de ≈ 7,8 s).

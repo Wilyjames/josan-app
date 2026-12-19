@@ -6,7 +6,7 @@
 //   lesenInnen<Domaene>(quellen, { profil, heute, rechte, namen }) →
 //     · sans droit : { domaene, verweigert: true } — rien d'autre ;
 //     · sinon : { domaene, titel, stand: { heute, kw, quellen }, objekte, links, ablaeufe, signale, gesten, nichtGelesen, namen? }
-//   nichtGelesen [{ id: <source>, text: "<source>: nicht gelesen." }]   (même forme que lesen/innen/baustelle.js de PLANSPIEL-3)
+//   nichtGelesen [{ id: <source>, text: "<Mot allemand de la source>: nicht gelesen." }]  (quelleWort.js)   (même forme que lesen/innen/baustelle.js de PLANSPIEL-3)
 //   Baustelle : lien « baustelle:<baustelleId> » (id des Stammdaten = `ziel` de lesenInnenBaustelle) ; Mitarbeiter : « mitarbeiter:<id> ».
 //   objekte  [{ id: "<art>:<id>", art, titel, zustand, zustandText, stand, werte, innen }]
 //   links    [{ von, nach, art }]           (ids seuls ; les noms vont dans `namen`, selon namenRegel)
@@ -19,6 +19,7 @@ import KATALOG from "../ablaeufeV2_1216.gen.json";
 import { id1217, katalog1217Angereichert } from "../katalog1217.js";   // D1 : clé planspiel:katalog_1217_1218 (quellen.katalog1217 === true)
 import { adresseBauen, maAdresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 import { kwVon } from "./kw.js";
+import { nichtGelesenText } from "./quelleWort.js";
 import { BUERO } from "../signale.js";   // = BUERO_LISTE du lecteur RPC de la Vernetzung (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
 
 export const NICHT_GELESEN = "nicht gelesen";
@@ -247,7 +248,7 @@ export function ablaufSicher({ modellId = null, name = null, schritt = null } = 
 }
 
 /** Une entrée de nichtGelesen. */
-export const nichtGelesenEintrag = (id) => ({ id, text: `${id}: nicht gelesen.` });
+export const nichtGelesenEintrag = (id) => ({ id, text: nichtGelesenText(id) });   // le mot allemand, jamais la clé (quelleWort.js)
 
 /** Le « Stand » commun : le jour, la KW qui s'en déduit (kw.js), l'état de chaque source. */
 export function standBauen(quellen, namen, tag) {

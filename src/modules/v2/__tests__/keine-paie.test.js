@@ -31,8 +31,6 @@ describe("V2 sans paie, même transitivement", () => {
 const ROUGE_JSX_19_12 = [
   "ansicht/V2LageKopf.jsx",
   "ansicht/V2Selbst.jsx",
-  "ansicht/ausfuehrung/V2Ausfuehrung.jsx",
-  "ansicht/entscheidung/EntscheidungAnlegen.jsx",
   "ansicht/lage/V2LageVoll.jsx",
   "ansicht/libellen/PlanAbdeckung.jsx",
   "ansicht/mz/V2MeinZwilling.jsx",
