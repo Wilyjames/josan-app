@@ -25,6 +25,7 @@ import { STAMMDATEN_SCHLUESSEL } from "./baustellenQuelle.js";
 import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";
 import { baustellenIndex } from "../lesen/innen/_innen.js";
+import { aktiveProjekte } from "../../zwillingRegler/leitstand/lvAbrufe.js";   // les projets actifs : la même lecture que les maisons (baustellenQuelle.js)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -119,11 +120,12 @@ export function mitarbeiterAus(sd) {
  * Les Baustellen que lisent les intérieurs : [{ id, name }], une ligne par graphie. id = adressSchluessel (lib/baustellen-adresse.js,
  * l'autorité unique « ce nom désigne-t-il le même chantier », la même que les maisons de la ville) : la clé du carnet des Stammdaten
  * quand le nom y est ; sinon le premier nom écrit dans le Wochenplan (une Baustelle hors carnet n'a pas d'autre identité dans l'app).
- * D'abord le carnet, puis chaque titre de Kasten. null = ni carnet ni Wochenplan lus.
+ * D'abord le carnet, puis chaque titre de Kasten, puis les Baustellen des projets actifs du Leitstand (`projekte`, aktiveProjekte :
+ * une Baustelle que l'app ne connaît QUE par un projet — sa maison est dessinée, son intérieur s'ouvre aussi). null = rien lu.
  */
-export function innenBaustellen({ carnet = null, weeks = null } = {}) {
-  const istBuch = Array.isArray(carnet), istPlan = Array.isArray(weeks);
-  if (!istBuch && !istPlan) return null;
+export function innenBaustellen({ carnet = null, weeks = null, projekte = null } = {}) {
+  const istBuch = Array.isArray(carnet), istPlan = Array.isArray(weeks), istProj = Array.isArray(projekte);
+  if (!istBuch && !istPlan && !istProj) return null;
   const buch = {}, out = [], vu = new Set();
   if (istBuch) for (const n of carnet) { const t = txt(n); if (t) buch[t] = 1; }
   const dazu = (name) => {
@@ -134,6 +136,7 @@ export function innenBaustellen({ carnet = null, weeks = null } = {}) {
   };
   for (const n of Object.keys(buch)) dazu(n);
   if (istPlan) for (const w of weeks) for (const b of (istObj(w) && Array.isArray(w.blocks) ? w.blocks : [])) for (const t of (istObj(b) && Array.isArray(b.titles) ? b.titles : [])) dazu(t);
+  if (istProj) for (const p of aktiveProjekte(projekte)) for (const n of (istObj(p) && Array.isArray(p.baustellen) ? p.baustellen : [])) dazu(n);
   return out;
 }
 
@@ -171,7 +174,8 @@ export function innenQuellen(q = {}, { stammdatenMitarbeiter = null, baustellenN
   out.profilNamen = istObj(x.profilNamen) ? x.profilNamen : DROLE_LABEL;
   if (x.leitstand && Array.isArray(x.leitstand.weeks)) out.weeks = x.leitstand.weeks;
   if (Array.isArray(stammdatenMitarbeiter)) out.mitarbeiter = stammdatenMitarbeiter;
-  const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null });
+  const bs = innenBaustellen({ carnet: Array.isArray(baustellenNamen) ? baustellenNamen : null, weeks: out.weeks || null,
+    projekte: x.leitstand && Array.isArray(x.leitstand.projekte) ? x.leitstand.projekte : null });   // bau.1c36798f : la Baustelle d'un projet seulement
   if (bs) out.baustellen = bs;
   // les Schichten à plat (PLANSPIEL-3 _schichten.js, liste blanche de wochenplan.js) ; `sperren` n'a aucune lecture existante
   // dans l'hôte : il n'est pas passé (le Wochenplan dit « sperren: nicht gelesen »)
