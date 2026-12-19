@@ -1,7 +1,7 @@
 -- =============================================================================
 -- 20261218595600_zwilling_ereignis_frist_vorwaerts (compte 2, C2-PATCHS-SQL, 19.12.2026) — CORRECTIF F44 (deux appareils).
 -- Relecture : C2-ZWEI-TABS-C2 (F44), banc src/modules/v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js (2 it.fails,
---   branche reprise/c2-zwei-tabs-c2-1219) ; le correctif client (Web Locks, concept:v2_zwei_tabs_c2_1219) ne couvre qu'UN navigateur.
+--   branche reprise/c2-zwei-tabs-c2-1219) ; le correctif client (Web Locks, clé client « v2_zwei_tabs_c2_1219 ») ne couvre qu'UN navigateur.
 -- Bug : 20261213730700 — zwilling_ereignis_melden fait `frist = excluded.frist` et rouvre le fait dès que la frist CHANGE : un second
 --   appareil qui envoie une frist PLUS ANCIENNE (sans relire) la fait reculer et rouvre un fait déjà fermé.
 -- Correctif : CREATE OR REPLACE du corps de 20261213730700 À L'OCTET (gardes, santé jamais par cette porte, objets, N3 start, mêmes

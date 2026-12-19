@@ -94,7 +94,11 @@ describe("④ registre des consommateurs et gardes", () => {
   const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
   // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
   //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
-  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern" });
+  //  · DOSSIER (19.12, grappe (d) RECETTE) : hooks/useC2Quellen.js → v2/kanal/ (F16 cc0e8ad3db, POSE-N fusion 25) : chatEreignis.js et
+  //    einmal.js ne lisent que la carte des clés et kurzHash (pur) ; aucun modèle V2 lu (clé zwilling:chat_ereignis_1219 AUS : rien) ;
+  //  · planspiel1215/host/innenMotor.jsx → v2/quellen/ (PLANSPIEL MONTAGES a90346db20, fusion 47) : le tampon « Stand · Quelle »
+  //    (stempel.js : zeit/zeitachse quelleBewerten, kern, anschluss/quellenZeit) ; aucun calcul lu (concept:v2_quellen_1218 AUS : null).
+  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen" });
   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
     const fremd = dateien(R).filter((f) => !f.includes("/modules/v2/"))
       .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`))
@@ -103,6 +107,10 @@ describe("④ registre des consommateurs et gardes", () => {
     expect(fremd).toEqual([]);
     // l'exception reste étroite : quartiere.js n'importe de v2 que kern/zeit.js
     expect(readFileSync(join(R, "modules/planspiel1215/lesen/quartiere.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/kern/zeit.js"']);
+    // DOSSIER (19.12) : les deux nouvelles exceptions restent étroites, fichier par fichier
+    expect(readFileSync(join(R, "hooks/useC2Quellen.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../modules/v2/kanal/chatEreignis.js"', 'from "../modules/v2/kanal/einmal.js"']);
+    expect(readFileSync(join(R, "modules/planspiel1215/host/innenMotor.jsx"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/quellen/stempel.js"', 'from "../../v2/quellen/QuellStempel.jsx"']);
+    for (const f of ["kanal/chatEreignis.js", "kanal/einmal.js", "quellen/stempel.js", "quellen/QuellStempel.jsx"]) expect(readFileSync(join(R, "modules/v2", f), "utf8"), f).not.toMatch(/anschluss\/(echt|lage|index)\.js|szenario\/|ziel\/|personal\//);
   });
   it("chaque consommateur du registre a sa porte réellement branchée", () => {
     expect(VERBRAUCHER.map((v) => v.id)).toEqual(["bildschirme", "mein_zwilling", "josan", "selbst"]);

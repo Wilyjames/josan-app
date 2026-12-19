@@ -71,9 +71,12 @@ describe("concept 16.1 · §1b règles de couches, sur les imports réels", () =
       kanten[m] = [...ziele].sort();
     }
     expect(kanten).toEqual({
-      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["kern"], propagation: ["kern"], ressourcen: ["kern"],
+      // DOSSIER (19.12, grappe (d)) : + dossier → autonomie, zeit et ausfuehrung → autonomie (C2-EINSTELLEN-B lot 23 a754e6b23f, fusion 69 :
+      // constantes EINSPRUCH_STUNDEN, STANDARD_STUFE, HORIZONTE) ; + ressourcen → personal (F30 cc7122dbab, fusion 25 : personSchluessel).
+      // propagation → ausfuehrung N'EST PAS ajouté : règle 4 (C2-SIGNALE-CYCLE F3 63d843c1ca, fusion 25, propagation/zyklus.js) — le fichier doit changer.
+      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["autonomie", "kern", "zeit"], propagation: ["kern"], ressourcen: ["kern", "personal"],
       personal: ["kern", "ziel"], ziel: ["kern", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
-      szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["dossier"],
+      szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["autonomie", "dossier"],
       modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "zeit"],
       autonomie: [],
     });
