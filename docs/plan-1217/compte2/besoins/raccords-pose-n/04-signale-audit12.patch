@@ -1,0 +1,120 @@
+diff --git a/src/modules/v2/anschluss/__tests__/raccord-audit12-1219.test.js b/src/modules/v2/anschluss/__tests__/raccord-audit12-1219.test.js
+new file mode 100644
+index 0000000000..c37f8298bd
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/raccord-audit12-1219.test.js
+@@ -0,0 +1,56 @@
++// RACCORD C1 n° 4 (compte 2, C2-RACCORDS-C1, lot I46) — concept 12.3 r. 1 : v2Signale passe par signaleNachAudit12
++// (clé concept:v2_audit_12_1219). AUS (absente, « aus », « AN », carte vide) : sortie et lignes « Meine Signale » d'avant, à l'octet.
++// AN : la Einsatzleitung agit, la GF reçoit l'escalade seulement à l'échéance. TZ=UTC et Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { echtStand } from "./_echtWelt.js";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { v2Signale, meineV2Signale } from "../signale.js";
++import { V2_AUDIT_12_SCHALTER } from "../../propagation/audit12.js";
++import { alsProfil } from "./_rechte.js";
++
++alsProfil("chefin");
++afterEach(() => schalterLeserSetzen(null));
++const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
++const min = (iso) => Math.floor(Date.parse(iso) / 60000);
++const DI_MITTAG = min("2026-12-15T11:00:00Z");
++const MI_ABEND = min("2026-12-16T17:00:00Z");
++const AN = { [V2_AUDIT_12_SCHALTER]: "an" };
++const PROFILE = ["chefin", "einsatzleiter", "teamleiter", "disponent"];
++const zeilen = (r) => Object.fromEntries(PROFILE.map((p) => [p, meineV2Signale(r, p)]));
++
++describe("raccord n° 4 · clé AUS = app identique", () => {
++  it("absente, « aus », « AN », vide : v2Signale et « Meine Signale » identiques à l'octet (deux heures)", () => {
++    for (const jetzt of [DI_MITTAG, MI_ABEND]) {
++      const basis = v2Signale(MITTWOCH_NEIN(), { jetzt, karte: {} });
++      for (const karte of [{ [V2_AUDIT_12_SCHALTER]: "aus" }, { [V2_AUDIT_12_SCHALTER]: "AN" }, { [V2_AUDIT_12_SCHALTER]: true }]) {
++        const r = v2Signale(MITTWOCH_NEIN(), { jetzt, karte });
++        expect(JSON.stringify(r)).toBe(JSON.stringify(basis));
++        expect(JSON.stringify(zeilen(r))).toBe(JSON.stringify(zeilen(basis)));
++      }
++      schalterLeserSetzen(() => ({}));   // sans carte passée : la carte lue (vide) → même sortie
++      expect(JSON.stringify(v2Signale(MITTWOCH_NEIN(), { jetzt }))).toBe(JSON.stringify(basis));
++    }
++  });
++  it("le cas de départ montre l'écart de l'audit (sinon le banc ne prouve rien) : la GF agit", () => {
++    const r = v2Signale(MITTWOCH_NEIN(), { jetzt: DI_MITTAG, karte: {} });
++    expect(r.signale.find((s) => s.handeln === "du").an.profil).toBe("chefin");
++  });
++});
++
++describe("raccord n° 4 · clé AN = effet visible dans « Meine Signale »", () => {
++  it("avant l'échéance : la Einsatzleitung « du handelst », la GF ne voit rien", () => {
++    const z = zeilen(v2Signale(MITTWOCH_NEIN(), { jetzt: DI_MITTAG, karte: AN }));
++    expect(z.einsatzleiter).toHaveLength(1);
++    expect(z.einsatzleiter[0].funktion).toMatch(/du handelst/);
++    expect(z.chefin).toEqual([]);
++  });
++  it("après l'échéance : la GF reçoit l'escalade (« Frist erreicht »), sans nom ni motif", () => {
++    const z = zeilen(v2Signale(MITTWOCH_NEIN(), { jetzt: MI_ABEND, karte: AN }));
++    expect(z.chefin.map((x) => x.signalName)).toEqual(["Frist erreicht, Ergebnis nicht geprüft"]);
++    expect(JSON.stringify(z)).not.toMatch(/MA-0\d|e0\d|krank|Urlaub/);
++  });
++  it("la clé lue dans la carte read_from (sans passer `karte`) allume aussi", () => {
++    schalterLeserSetzen(() => AN);
++    expect(zeilen(v2Signale(MITTWOCH_NEIN(), { jetzt: DI_MITTAG })).einsatzleiter).toHaveLength(1);
++  });
++});
+diff --git a/src/modules/v2/anschluss/signale.js b/src/modules/v2/anschluss/signale.js
+index 4769f3c7d6..7a151fbbec 100644
+--- a/src/modules/v2/anschluss/signale.js
++++ b/src/modules/v2/anschluss/signale.js
+@@ -14,7 +14,7 @@
+ import { lauf, segmentText } from "./echt.js";
+ import { ereignisseAusVerdikten, ereignisDef } from "../propagation/ereignisse.js";
+ import { dossiersBilden } from "../propagation/dossier.js";
+-import { signaleBilden } from "../propagation/benachrichtigung.js";
++import { signaleBilden } from "../propagation/benachrichtigung.js"; import { audit12An, signaleNachAudit12, ereignisseRejeu } from "../propagation/audit12.js"; import { readFromKarte } from "../../../lib/schalterKarte.js";   // RACCORD C1 n° 4 (concept:v2_audit_12_1219 ; AUS : signaleBilden, à l'octet)
+ import { ZUSTAND_WORT } from "./marken.js";   // R4
+ import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
+ import { berlinMinuten } from "../kern/index.js";
+@@ -39,14 +39,14 @@ export function ereignisseAusEchten(verdikte = []) {
+  * @param o      { jetzt (minutes), heute, marken, antworten, erinnerungen }
+  * → { signale, dossiers, baustelle: { [engagementId]: { baustelle, zeit } } }
+  */
+-export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null } = {}) {
++export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null, karte = readFromKarte() } = {}) { const a12 = audit12An(karte);   // n° 4 : la carte read_from déjà lue, rien de plus
+   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
+   const { a, r, woche } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
+-  const verdikte = r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" }));   // LOT 4f : la semaine, sans les bords
++  const verdikte = r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: a12 ? v.domaene || "personal" : "personal" }));   // n° 4 AN : le domaine réel (fahrzeug, bett, material, buero) ; LOT 4f : la semaine, sans les bords
+   const ereignisse = [...ereignisseAusEchten(verdikte), ...(fakten && auditTerrainAn() ? ereignisseAusFakten(fakten, { fristMin: (iso) => berlinMinuten(iso, "00:00") }) : [])];   // AUDIT 18.12 (A3) : + les faits « ereignis » du serveur, clé AN et fakten fournis
+   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));
+-  const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré)
+-  const signale = signaleBilden(dossiers, { jetzt, marken, antworten, erinnerungen });
++  const { dossiers } = dossiersBilden({ ereignisse: a12 ? ereignisseRejeu(ereignisse) : ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré)
++  const signale = a12 ? signaleNachAudit12(dossiers, { jetzt, marken, antworten, erinnerungen }, karte) : signaleBilden(dossiers, { jetzt, marken, antworten, erinnerungen });   // n° 4 AN : porteur du type V2, GF à l'échéance, `was` en allemand
+   const baustelle = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, { baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment) }]));
+   return { signale, dossiers, baustelle };
+ }
+@@ -69,7 +69,7 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {} } =
+     const ort = wo.length ? ` · ${wo.map((x) => `${x.baustelle} · ${x.zeit}`).join("; ")}` : "";
+     if (s.an.profil === p && s.zustand !== "ergebnis_geprueft") {
+       const z = { typ: `v2:${s.id}`, signalName: `${l1 ? l1Titel(d) : "Schicht ohne Besetzung"}${ort}`, kanal: "still", ablauf: null, v2: true,
+-        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}${l1 ? l1Zusatz(d) : ""}` };   // L1 (clé concept:v2_terrain_l1_1218) : titre du catalogue, critère de fin, déjà fait
++        funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}${l1 ? l1Zusatz(d) : ""}${s.was && s.was.includes(" · geändert: ") ? ` · ${s.was.split(" · ").pop()}` : ""}` };   // L1 (clé concept:v2_terrain_l1_1218) : titre du catalogue, critère de fin, déjà fait
+       // R4 (clé concept:v2_signal_zustaende_1218) : l'état (4 marques, 12.3 r. 3), le dossier et le lien vers lui (12.3 r. 1)
+       if (zustaende) {
+         const v1 = d ? d.engagements.flatMap((id) => (zuordnung.jeEngagement[id] || [])) : [];
+diff --git a/src/modules/v2/propagation/__tests__/audit12-1219.test.js b/src/modules/v2/propagation/__tests__/audit12-1219.test.js
+index 3c36dfd7c4..160b9c5207 100644
+--- a/src/modules/v2/propagation/__tests__/audit12-1219.test.js
++++ b/src/modules/v2/propagation/__tests__/audit12-1219.test.js
+@@ -29,10 +29,10 @@ describe("clé concept:v2_audit_12_1219 · AUS = identique", () => {
+     ];
+     for (const [d, o] of fall) for (const k of [null, {}, { [V2_AUDIT_12_SCHALTER]: "aus" }]) expect(signaleNachAudit12(d, o, k)).toEqual(signaleBilden(d, o));
+   });
+-  it("personne n'importe audit12.js ; index.js du moteur ne l'exporte pas", () => {
++  it("seul anschluss/signale.js importe audit12.js (raccord C1 n° 4) ; index.js du moteur ne l'exporte pas", () => {
+     const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : alle(p)) : (/\.(m?jsx?)$/.test(n) ? [p] : []); });
+     const importeure = alle(join(SRC, "src")).filter((f) => !f.endsWith("audit12.js") && /audit12(\.js)?["']/.test(readFileSync(f, "utf8")));
+-    expect(importeure).toEqual([]);
++    expect(importeure.map((f) => f.slice(SRC.length + 1))).toEqual(["src/modules/v2/anschluss/signale.js"]);
+     expect(readFileSync(join(SRC, "src/modules/v2/propagation/index.js"), "utf8")).not.toMatch(/audit12/);
+   });
+ });

@@ -1,0 +1,97 @@
+diff --git a/src/modules/v2/anschluss/__tests__/raccord-neuberechnen-1219.test.js b/src/modules/v2/anschluss/__tests__/raccord-neuberechnen-1219.test.js
+new file mode 100644
+index 0000000000..f95c24ded1
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/raccord-neuberechnen-1219.test.js
+@@ -0,0 +1,56 @@
++// RACCORD C1 n° 19 (compte 2, C2-RACCORDS-C1, lot I46) — concept 16.8 : `lauf` (anschluss/echt.js) appelle
++// neuBewertungMerken après chaque calcul NEUF (clé concept:v2_neuberechnen_1219). AUS : rien gardé, `lauf` rend la même
++// chose. AN : la comparaison avec la lecture d'avant est prête (letzteNeuBewertung). TZ=UTC et Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { echtStand } from "./_echtWelt.js";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { lauf, _laufLeeren, _laufZaehler } from "../echt.js";
++import { V2_NEUBERECHNEN, letzteNeuBewertung, _neuBewertungLeeren } from "../../zeit/neuBewertung168.js";
++import { alsProfil } from "./_rechte.js";
++
++alsProfil("chefin");
++afterEach(() => { schalterLeserSetzen(null); _laufLeeren(); _neuBewertungLeeren(); });
++const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };
++const sicht = (l) => JSON.stringify({ a: l.a, r: l.r, g: l.g, woche: [...l.woche], buero: l.buero, v1: l.v1, von: l.von, bis: l.bis });
++const zweiLaeufe = () => [lauf(echtStand()), lauf(MITTWOCH_NEIN())];
++
++describe("raccord n° 19 · clé AUS = app identique", () => {
++  it("absente, « aus », « AN » : rien n'est gardé ni calculé en plus (letzteNeuBewertung = null)", () => {
++    for (const k of [{}, { [V2_NEUBERECHNEN]: "aus" }, { [V2_NEUBERECHNEN]: "AN" }]) {
++      schalterLeserSetzen(() => k); _laufLeeren(); _neuBewertungLeeren();
++      zweiLaeufe();
++      expect(letzteNeuBewertung()).toBeNull();
++    }
++  });
++  it("`lauf` rend exactement la même chose clé AUS et clé AN (le raccord ne touche pas le résultat), même nombre de calculs", () => {
++    schalterLeserSetzen(() => ({}));
++    const aus = zweiLaeufe().map(sicht); const nAus = _laufZaehler();
++    _laufLeeren(); _neuBewertungLeeren();
++    schalterLeserSetzen(() => ({ [V2_NEUBERECHNEN]: "an" }));
++    const an = zweiLaeufe().map(sicht);
++    expect(an).toEqual(aus);
++    expect(_laufZaehler()).toBe(nAus);
++  });
++});
++
++describe("raccord n° 19 · clé AN = effet : la comparaison 16.8 est prête après chaque lecture neuve", () => {
++  it("1re lecture : tout est « à recalculer » (keine frühere Lesung) ; 2e lecture changée : recalcul nécessaire, changements objet par objet", () => {
++    schalterLeserSetzen(() => ({ [V2_NEUBERECHNEN]: "an" }));
++    lauf(echtStand());
++    const erst = letzteNeuBewertung();
++    expect(erst.grund).toBe("keine frühere Lesung");
++    expect(erst.neuRechnen.length).toBeGreaterThan(0);
++    lauf(MITTWOCH_NEIN());
++    const zweit = letzteNeuBewertung();
++    expect(zweit.noetig).toBe(true);
++    expect(zweit.aenderungen.length).toBeGreaterThan(0);
++  });
++  it("le cache de `lauf` (même état, même jour) ne refait pas la comparaison", () => {
++    schalterLeserSetzen(() => ({ [V2_NEUBERECHNEN]: "an" }));
++    const s = MITTWOCH_NEIN();
++    lauf(echtStand()); lauf(s);
++    const avant = letzteNeuBewertung();
++    lauf(s);
++    expect(letzteNeuBewertung()).toBe(avant);
++  });
++});
+diff --git a/src/modules/v2/anschluss/echt.js b/src/modules/v2/anschluss/echt.js
+index 8f3ea542a3..8034f4c56b 100644
+--- a/src/modules/v2/anschluss/echt.js
++++ b/src/modules/v2/anschluss/echt.js
+@@ -14,7 +14,7 @@ import { koennenTeilen } from "../personal/fragen.js";
+ import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
+ import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
+ import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
+-import { gesamtPruefen } from "../szenario/gesamt.js";
++import { gesamtPruefen } from "../szenario/gesamt.js"; import { neuBewertungMerken } from "../zeit/neuBewertung168.js";   // RACCORD C1 n° 19 (concept:v2_neuberechnen_1219 ; AUS : rien gardé, sortie de `lauf` identique)
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+ const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+@@ -132,7 +132,7 @@ export function laufAbschliessen(v, g) {
+   zaehler += 1;
+   const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r, g, pruef, woche, welt, buero: v.buero || bueroVerdikte(s, von, bis), v1: v.v1 || v1Machbarkeit(s, week, W) });   // PERF-LAUF AN : déjà faits par le bandeau
+   CACHE.unshift({ k, wert });
+-  CACHE.length = Math.min(CACHE.length, 4);
++  CACHE.length = Math.min(CACHE.length, 4); neuBewertungMerken(wert);   // n° 19 : chaque calcul NEUF est comparé au précédent (16.8) ; AUS → null, rien gardé
+   return wert;
+ }
+ // LOT 7 (16.4) : les calculs dérivés (Doppelbelegungen, Vergleich P1) sont faits UNE fois par résultat de `lauf`
+diff --git a/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js b/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js
+index 6b7faf0c27..165c4e6bd4 100644
+--- a/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js
++++ b/src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js
+@@ -131,7 +131,7 @@ describe("concept 16.8 · clé AUS = app identique (aucun fichier de l'app n'imp
+       else if (/\.(jsx?|mjs)$/.test(f.name) && !p.endsWith("neuBewertung168.js") && /neuBewertung168/.test(fs.readFileSync(p, "utf8"))) treffer.push(path.relative(racine, p));
+     } };
+     lauf(racine);
+-    expect(treffer.filter((f) => f !== "src/modules/v2/anschluss/echt.js")).toEqual([]);
++    expect(treffer).toEqual(["modules/v2/anschluss/echt.js"]);   // RACCORD C1 n° 19 : le seul point de branchement (racine = src/)
+   });
+ });
+ 

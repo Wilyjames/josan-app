@@ -1,0 +1,136 @@
+diff --git a/src/modules/tagesbericht/index.js b/src/modules/tagesbericht/index.js
+index 39e7ba6d5f..5d68457c95 100644
+--- a/src/modules/tagesbericht/index.js
++++ b/src/modules/tagesbericht/index.js
+@@ -12,10 +12,10 @@
+ import * as meinModul from "./components/MeinTagesbericht.jsx";
+ import * as teamModul from "./components/TagesberichteTeam.jsx";
+ import * as schalterModul from "./schalter.js";
+-import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe, gemeinsamOffen } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/host/PlanspielTor.jsx"; import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier)
++import MeinZwillingSchirm from "./components/MeinZwilling.jsx"; import { mitGemeinsamerListe, gemeinsamOffen } from "../zwillingRegler/conceptReste/EinZustand.jsx"; import { mitPlanspiel } from "../planspiel1215/host/PlanspielTor.jsx"; import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx"; import { warumAn } from "../v2/ansicht/warum/schalter.js"; import { koordinationRepository } from "../koordination/repository.js";   // Z1 C-reste (13.12) R3 : zwilling:concept_reste_1213 (AUS : la vue d'hier) · Planspiel 1215 : concept:planspiel_1215 (AUS : la vue d'hier)
+ 
+ export const MeinTagesbericht = meinModul.MeinTagesbericht || meinModul.default;
+ export const TagesberichteTeam = teamModul.TagesberichteTeam || teamModul.default;
+-export const MeinZwilling = mitPlanspiel(mitGemeinsamerListe(mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion })));   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)
++export const MeinZwilling = mitPlanspiel(mitGemeinsamerListe(mitAudit104(mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion }), { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => koordinationRepository.uebersicht({ drole }), useVerdikte: (f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() }) })));   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet) · RACCORD C1 n° 40 : concept:v2_audit_10_4_1219 (AUS : mitAudit104 rend l'écran d'hier)
+ export * from "./schalter.js";
+ export const schalter = schalterModul;
+diff --git a/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx b/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
+index 37704adfe9..5b6df29e64 100644
+--- a/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
++++ b/src/modules/v2/ansicht/mz/__tests__/mz-1218.test.jsx
+@@ -271,7 +271,8 @@ describe("⑥ gardes", () => {
+     const i = "src/modules/tagesbericht/index.js";
+     const neu = lies(i).split("\n"), vor = alt(i).split("\n");
+     expect(neu.length).toBe(vor.length);
+-    const zurueck = (z) => z.replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";', "")
++    const ohne40 = (z) => z.replace(' import { mitAudit104 } from "../v2/' + 'audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx"; import { warumAn } from "../v2/ansicht/warum/schalter.js"; import { koordinationRepository } from "../koordination/repository.js";', "").replace("mitAudit104(", "").replace(", { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => koordinationRepository.uebersicht({ drole }), useVerdikte: (f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() }) })", "").replace(" · RACCORD C1 n° 40 : concept:v2_audit_10_4_1219 (AUS : mitAudit104 rend l'écran d'hier)", "");   // RACCORD C1 n° 40 (audit 10.4) : les mêmes lignes complétées, retirées avant la comparaison
++    const zurueck = (z) => ohne40(z) /* RACCORD C1 n° 40 */.replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";', "")
+       .replace("{ mitGemeinsamerListe, gemeinsamOffen }", "{ mitGemeinsamerListe }")
+       .replace("mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion })", "MeinZwillingSchirm")
+       .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "");
+diff --git a/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx b/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
+index 64ca904609..da22cd7e82 100644
+--- a/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
++++ b/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
+@@ -261,7 +261,16 @@ describe("gardes", () => {
+   const da = (ref) => { try { git("cat-file", "-e", `${ref}^{commit}`); return true; } catch { return false; } };
+   it("R4 · mz/** = la base ou la tête V2-MZ en entier ; MeinZwilling.jsx = la base ; tagesbericht/index.js sans ligne ajoutée", () => {
+     const MZ_DIR = "src/modules/v2/ansicht/mz";
+-    const gleich = (ref) => git("diff", "--name-only", ref, "--", MZ_DIR) === "" && git("ls-files", "--others", "--exclude-standard", "--", MZ_DIR) === "";
++    // RACCORD C1 n° 40 : le banc mz-1218 (garde « aucune ligne ajoutée » de l'hôte) retire les lignes complétées du montage ;
++    // ses SEULES lignes changées portent la marque « RACCORD C1 n° 40 ». Tout le reste de mz/** : à l'octet de la base ou de la tête.
++    const B40 = `${MZ_DIR}/__tests__/mz-1218.test.jsx`;
++    const nur40 = (ref) => {
++      const d = git("diff", "-U0", ref, "--", B40).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---) /.test(l));
++      const plus = d.filter((l) => l[0] === "+").map((l) => l.slice(1)), minus = d.filter((l) => l[0] === "-").map((l) => l.slice(1));
++      const zurueck = plus.filter((l) => !/^\s*const ohne40 = /.test(l)).map((l) => l.replace("ohne40(z) /* RACCORD C1 n° 40 */", "z"));
++      return plus.every((l) => l.includes("RACCORD C1 n° 40")) && JSON.stringify(zurueck) === JSON.stringify(minus);   // la ligne d'avant, à l'octet, une fois la marque ôtée
++    };
++    const gleich = (ref) => git("diff", "--name-only", ref, "--", MZ_DIR, `:!${B40}`) === "" && nur40(ref) && git("ls-files", "--others", "--exclude-standard", "--", MZ_DIR) === "";
+     let ok = gleich(BASIS);
+     const koepfe = [];
+     if (!ok) {
+diff --git a/src/modules/v2/audit104/__tests__/raccord-audit104-1219.test.jsx b/src/modules/v2/audit104/__tests__/raccord-audit104-1219.test.jsx
+new file mode 100644
+index 0000000000..a930846036
+--- /dev/null
++++ b/src/modules/v2/audit104/__tests__/raccord-audit104-1219.test.jsx
+@@ -0,0 +1,64 @@
++// RACCORD C1 n° 40 (compte 2, C2-RACCORDS-C1, lot I46) — concept 10.4 : `MeinZwilling` de la porte tagesbericht/index.js
++// passe par mitAudit104 (clé concept:v2_audit_10_4_1219). AUS : le même HTML que la chaîne d'hier (empreinte) ;
++// AN (avec V2-MZ allumée) : le bloc « Heute zuerst » s'affiche au-dessus du bloc V2-MZ, l'écran d'hier reste en dessous.
++// TZ=UTC et Europe/Berlin.
++import { describe, it, expect, afterEach } from "vitest";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { createHash } from "node:crypto";
++import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
++import { MeinZwilling } from "../../../tagesbericht/index.js";
++import MeinZwillingSchirm from "../../../tagesbericht/components/MeinZwilling.jsx";
++import { mitGemeinsamerListe, gemeinsamOffen } from "../../../zwillingRegler/conceptReste/EinZustand.jsx";
++import { mitPlanspiel } from "../../../planspiel1215/host/PlanspielTor.jsx";
++import { mitV2Mz } from "../../ansicht/mz/host.jsx";
++import { tagesberichtRepository } from "../../../tagesbericht/repository.js";
++import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../../../zwillingZustand/zustand.js";
++import { conceptResteAn } from "../../../zwillingRegler/conceptReste/schalter.js";
++import { V2_ECRAN_MZ } from "../../ansicht/mz/schalter.js";
++import { V2_AUDIT_104 } from "../schalter.js";
++
++afterEach(() => schalterLeserSetzen(null));
++// la chaîne d'hier, telle que la pose n l'écrit (tagesbericht/index.js l.19 avant le raccord)
++const Gestern = mitPlanspiel(mitGemeinsamerListe(mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion })));
++const START = { heute: "2026-12-14", schritte: [{ aufgabe_id: "s1", titel: "Erfundener Schritt", frist: "2026-12-15", funktion: "Dispo" }], auftraege: [], vertretung: null };
++const PROPS = { ich: { drole: "statistiker" }, start: START };
++const html = (C) => r(h(C, PROPS));
++const fp = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
++
++describe("raccord n° 40 · clé AUS = app identique (empreinte du rendu)", () => {
++  it("clé absente, « aus », « AN » — V2-MZ éteinte ou allumée : même HTML que la chaîne d'hier", () => {
++    for (const mz of [{}, { [V2_ECRAN_MZ]: "an" }]) for (const k of [{}, { [V2_AUDIT_104]: "aus" }, { [V2_AUDIT_104]: "AN" }]) {
++      schalterLeserSetzen(() => ({ ...mz, ...k }));
++      const a = html(MeinZwilling), b = html(Gestern);
++      expect(fp(a)).toBe(fp(b));
++      expect(a).not.toContain("Heute zuerst");
++    }
++  });
++  it("clé AN mais V2-MZ éteinte : rien de plus (le bloc suit V2-MZ)", () => {
++    schalterLeserSetzen(() => ({ [V2_AUDIT_104]: "an" }));
++    expect(fp(html(MeinZwilling))).toBe(fp(html(Gestern)));
++  });
++  it("écran « eingebettet » (posé dans la Lage) : rien de plus, même clé AN", () => {
++    schalterLeserSetzen(() => ({ [V2_ECRAN_MZ]: "an", [V2_AUDIT_104]: "an" }));
++    const p = { ...PROPS, eingebettet: true };
++    expect(r(h(MeinZwilling, p))).toBe(r(h(Gestern, p)));
++  });
++});
++
++describe("raccord n° 40 · clé AN = effet visible", () => {
++  it("V2-MZ et la clé allumées : « Heute zuerst » en tête, puis l'écran d'hier en entier", () => {
++    schalterLeserSetzen(() => ({ [V2_ECRAN_MZ]: "an", [V2_AUDIT_104]: "an" }));
++    const a = html(MeinZwilling), b = html(Gestern);
++    expect(a).toContain('data-anker="v2.hz"');
++    expect(a).toContain("Heute zuerst");
++    expect(a.endsWith(b)).toBe(true);
++    expect(a.indexOf('data-anker="v2.hz"')).toBeLessThan(a.length - b.length);
++  });
++  it("aucun montant, aucun motif d'absence dans le bloc", () => {
++    schalterLeserSetzen(() => ({ [V2_ECRAN_MZ]: "an", [V2_AUDIT_104]: "an" }));
++    const a = html(MeinZwilling), b = html(Gestern);
++    const block = a.slice(0, a.length - b.length);
++    expect(block).not.toMatch(/€|Lohn|krank|Urlaub/);
++  });
++});
+diff --git a/src/modules/v2/zeit/__tests__/zeit.test.js b/src/modules/v2/zeit/__tests__/zeit.test.js
+index d4a6b8b03d..57c06b5e44 100644
+--- a/src/modules/v2/zeit/__tests__/zeit.test.js
++++ b/src/modules/v2/zeit/__tests__/zeit.test.js
+@@ -307,7 +307,7 @@ describe("pureté, paie, AUS", () => {
+     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
+     "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
+     "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
+-    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx"],   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
++    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx", "audit104/HeuteZuerst.jsx", "anschluss/EchtAnsicht.jsx", "ansicht/warum/schalter.js"],   // + RACCORD C1 n° 40 : concept:v2_audit_10_4_1219 (AUS : mitAudit104 rend l'écran d'hier ; useV2Verdikte et warumAn passés, non appelés) ;   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
+     // Libellés §10.2 (V2-TERRAIN LOT 3b, concept:v2_libellen_1218) : libellDazu rend l'élément de l'hôte TEL QUEL clé AUS ; le modèle est pur,
+     // calculé sur des chiffres que l'hôte a déjà (aucune lecture). AUS = HTML identique : bancs libellen-1218 (WochePruefenErgebnis, Kraftstoff, Cockpit).
+     "src/modules/einsatzsteuerung/components/WochePruefen.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Machbarkeit au-dessus du résultat

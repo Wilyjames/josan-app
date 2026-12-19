@@ -1,0 +1,127 @@
+diff --git a/src/modules/v2/anschluss/QuellenBand.jsx b/src/modules/v2/anschluss/QuellenBand.jsx
+index 48ba12d3b1..65ce93b52a 100644
+--- a/src/modules/v2/anschluss/QuellenBand.jsx
++++ b/src/modules/v2/anschluss/QuellenBand.jsx
+@@ -83,7 +83,7 @@ export function QuellenBand() {
+ function QuellenZeit({ q, stand, L }) {
+   const [liest, setLiest] = useState(false);
+   const [versuch, setVersuch] = useState(() => zusatzZuletzt());
+-  const mA = maxAlterFuer(), z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: mA }), [q, stand, L, mA]);   // I22 : maxAlterFuer() hors du useMemo, dans ses dépendances (bascule à chaud)
++  const mA = maxAlterFuer(), z = useMemo(() => quellenZeit(q.a, { zeiten: appStandZeiten(), weeks: stand ? stand.weeks : null, von: q.von, L, maxAlter: mA }), [q, stand, L, mA, appStandZeiten()]);   // RACCORD C1 n° 45 = C2-BESOINS 13 : une relecture réussie confirme l'heure (même objet tant que rien n'est relu) ; I22 : maxAlterFuer() hors du useMemo, dans ses dépendances (bascule à chaud)
+   const neuLesen = () => {
+     setLiest(true);
+     Promise.resolve(zusatzAnstossen({ sofort: true })).finally(() => { setLiest(false); setVersuch(zusatzZuletzt()); });
+diff --git a/src/modules/v2/anschluss/__tests__/appstand-relesen-1219.test.js b/src/modules/v2/anschluss/__tests__/appstand-relesen-1219.test.js
+new file mode 100644
+index 0000000000..af3f21e0ba
+--- /dev/null
++++ b/src/modules/v2/anschluss/__tests__/appstand-relesen-1219.test.js
+@@ -0,0 +1,45 @@
++// C2-BESOINS 13 (compte 2) — concept 13.3 : une relecture réussie sans changement confirme l'heure de lecture (zusatz),
++// seulement clé concept:v2_maxalter_1219 AN. AUS : ni heure, ni version, ni réveil. TZ=UTC et TZ=Europe/Berlin.
++import { describe, it, expect, beforeEach } from "vitest";
++import { appStandTeilMelden, appStandZeiten, appStandVersion, appStandAbonnieren, _appStandLeeren } from "../appStand.js";
++
++const AN = () => true, AUS = () => false;
++const fuhrpark = [{ id: "F1" }], material = [{ id: "M1" }];
++beforeEach(() => _appStandLeeren());
++const warten = () => new Promise((r) => setTimeout(r, 0));
++
++describe("concept 13.3 — appStand : relecture confirmée", () => {
++  it("première lecture : l'heure de lecture, clé maxAlter AN ou AUS (inchangé)", () => {
++    for (const relesen of [AN, AUS]) {
++      _appStandLeeren();
++      expect(appStandTeilMelden({ fuhrpark, material }, { an: AN, jetzt: () => 100, relesen })).toBe(true);
++      expect(appStandZeiten()).toEqual({ fuhrpark: 100, material: 100 });
++    }
++  });
++  it("clé AUS (ou lecteur qui lève) : relecture sans changement → rien ne bouge, à l'octet", async () => {
++    for (const relesen of [AUS, () => { throw new Error("x"); }, () => "an"]) {
++      _appStandLeeren();
++      appStandTeilMelden({ fuhrpark, material }, { an: AN, jetzt: () => 100, relesen });
++      await warten();   // le réveil de la première lecture est passé
++      const z = appStandZeiten(), v = appStandVersion();
++      let geweckt = 0; const ab = appStandAbonnieren(() => { geweckt += 1; });
++      expect(appStandTeilMelden({ fuhrpark, material }, { an: AN, jetzt: () => 900, relesen })).toBe(false);
++      await warten(); ab();
++      expect(appStandZeiten()).toBe(z);
++      expect([appStandVersion(), geweckt]).toEqual([v, 0]);
++    }
++  });
++  it("clé AN : relecture réussie sans changement → l'heure des champs relus avance, les autres non ; pas de donnée changée", async () => {
++    appStandTeilMelden({ fuhrpark, material }, { an: AN, jetzt: () => 100, relesen: AN });
++    await warten();
++    let geweckt = 0; const ab = appStandAbonnieren(() => { geweckt += 1; });
++    expect(appStandTeilMelden({ fuhrpark }, { an: AN, jetzt: () => 900, relesen: AN })).toBe(false);
++    await warten(); ab();
++    expect(appStandZeiten()).toEqual({ fuhrpark: 900, material: 100 });
++    expect(geweckt).toBe(1);
++  });
++  it("clé des données réelles AUS : rien, quelle que soit la clé maxAlter", () => {
++    expect(appStandTeilMelden({ fuhrpark }, { an: AUS, jetzt: () => 100, relesen: AN })).toBe(false);
++    expect(appStandZeiten()).toEqual({});
++  });
++});
+diff --git a/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+index dd80f34bd1..068351c5f4 100644
+--- a/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
++++ b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+@@ -36,7 +36,7 @@ describe("concept 13.3 — maxAlter dans le bandeau des sources", () => {
+   });
+   it("QuellenBand complète sa ligne existante (aucune ligne ajoutée) et passe maxAlterFuer()", () => {
+     const src = readFileSync("src/modules/v2/anschluss/QuellenBand.jsx", "utf8");
+-    expect(src).toMatch(/const mA = maxAlterFuer\(\), z = useMemo\(\(\) => quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: mA \}\), \[q, stand, L, mA\]\)/);   // I22 : dans les dépendances
++    expect(src).toMatch(/const mA = maxAlterFuer\(\), z = useMemo\(\(\) => quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: mA \}\), \[q, stand, L, mA, appStandZeiten\(\)\]\)/);   // I22 : dans les dépendances ; RACCORD C1 n° 45 (C2-BESOINS 13) : + appStandZeiten()
+     expect(src.split("\n").filter((l) => l.length).length).toBe(84);   // autant de lignes qu'avant le patch
+   });
+ });
+diff --git a/src/modules/v2/anschluss/appStand.js b/src/modules/v2/anschluss/appStand.js
+index d12c03833a..9741d12dd8 100644
+--- a/src/modules/v2/anschluss/appStand.js
++++ b/src/modules/v2/anschluss/appStand.js
+@@ -11,7 +11,7 @@
+ //  unterkuenfte, katalog — zusatz.js) ; `appStand()` rend le plan complété de ces parts (rien sans plan déposé).
+ //  PUR (aucun import hors du lot).
+ // ============================================================
+-import { v2EchteDatenAn } from "./schalter.js";
++import { v2EchteDatenAn } from "./schalter.js"; import { v2MaxAlterAn } from "./maxAlter.js";   // C2-BESOINS 13 : la relecture confirmée, seulement clé maxAlter AN
+ 
+ const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "week"];
+ let STAND = null;
+@@ -51,11 +51,11 @@ const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulun
+ let TEIL = null;
+ let MIT = null;
+ /** Une part déposée par un autre hôte (clé AUS : rien). Mêmes références → rien. */
+-export function appStandTeilMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
++export function appStandTeilMelden(t, { an = v2EchteDatenAn, jetzt = uhr, relesen = v2MaxAlterAn } = {}) {
+   if (!an() || !t || typeof t !== "object") return false;
+   const neu = { ...(TEIL || {}) };
+   for (const k of TEIL_FELDER) if (t[k] !== undefined) neu[k] = t[k];
+-  if (TEIL && TEIL_FELDER.every((k) => TEIL[k] === neu[k])) return false;
++  if (TEIL && TEIL_FELDER.every((k) => TEIL[k] === neu[k])) { relesenStempeln(t, relesen, jetzt); return false; }
+   zeitenSetzen(TEIL, neu, TEIL_FELDER, jetzt());
+   TEIL = Object.freeze(neu);
+   MIT = null;
+@@ -63,6 +63,22 @@ export function appStandTeilMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {})
+   wecken();
+   return true;
+ }
++/** C2-BESOINS 13 (concept 13.3, maxAlter) : une relecture RÉUSSIE sans changement (zusatz.js n'appelle appStandTeilMelden
++ *  qu'après une lecture réussie) confirme l'heure de lecture des champs relus. Clé concept:v2_maxalter_1219 AUS : rien
++ *  (ni heure, ni version, ni réveil) — exactement comme avant. Le Wochenplan (relais du plan) n'est pas concerné : un rendu
++ *  de l'hôte n'est pas une relecture. */
++function relesenStempeln(t, relesen, jetzt) {
++  let ja = false;
++  try { ja = relesen() === true; } catch { ja = false; }
++  if (!ja) return;
++  const z = { ...ZEITEN }, j = jetzt();
++  let geaendert = false;
++  for (const k of TEIL_FELDER) if (t[k] != null && z[k] !== j) { z[k] = j; geaendert = true; }
++  if (!geaendert) return;
++  ZEITEN = Object.freeze(z);
++  VERSION += 1;
++  wecken();
++}
+ export const appStand = () => {
+   if (!STAND || !TEIL) return STAND;
+   if (!MIT || MIT.plan !== STAND) MIT = { plan: STAND, wert: Object.freeze({ ...STAND, ...TEIL }) };
