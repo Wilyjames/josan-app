@@ -88,7 +88,7 @@ describe("concept 8.1 · l'écart trouvé : les règles par défaut n'étaient p
     const wurzel = path.resolve(__dirname, "../../../../..");
     const treffer = execFileSync("git", ["grep", "-lE", "from \"[./a-z0-9]*hausregeln(\\.js)?\"", "--", "src"], { cwd: wurzel, encoding: "utf8" }).trim().split("\n")
       .filter((f) => !f.includes("/__tests__/") && !f.endsWith("ziel/hausregeln.js"));
-    expect(treffer).toEqual([]);
+    expect(treffer).toEqual(["src/modules/v2/szenario/kreuzRichter.js"]);   // C2-BANC-CROISE (0e63348f06) : kreuzRichter.js, banc derrière concept:v2_banc_croise_1219 (AUS), importé par personne (banc-croise-8-1)
     expect(fs.readFileSync(path.join(wurzel, "src/modules/v2/ziel/index.js"), "utf8")).not.toContain("hausregeln");
   });
 });
