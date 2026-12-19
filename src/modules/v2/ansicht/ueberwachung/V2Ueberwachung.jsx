@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { ueberwachungAn } from "./schalter.js";
+import { ueberwachungAn } from "./schalter.js"; import { ueberwachungNamenAn, jobName, ohneJobIds } from "./namen1219.js";   // HOTFIX 19.12 : fix:v2_ueberwachung_namen_1219
 import { ueberwachungBild, standLesen } from "./modell.js";
 
 async function echtesRpc(name, args) {
@@ -41,13 +41,13 @@ export function UeberwachungAnsicht({ roh, laedt = false, onNeu = null }) {
               <div key={p.id} className="v2e-ergebnis" data-ton="warn" data-laeuft="browser" data-produzent={p.id}>
                 <p><b>{tt(p.text)}</b> · {tt(p.laeuft)}</p>
                 {p.zuletzt ? <p className="v2e-leise">{tt("Letzte Meldung")}: {tt(p.zuletzt)}</p> : null}
-                {p.hinweis ? <p className="v2e-leise">{tt(p.hinweis)}</p> : null}
+                {p.hinweis ? <p className="v2e-leise">{tt(ueberwachungNamenAn() ? ohneJobIds(p.hinweis) : p.hinweis)}</p> : null}
               </div>
             ))}
             {x.server.map((s) => (
               <div key={s.name} className="v2e-vgl-zeile" data-laeuft="server" data-job={s.name} data-zustand={s.zustand}>
-                <span>{s.name}</span>
-                <span>{s.zustand === "nicht gelesen" ? <span className="v2e-ng">{tt("nicht gelesen")}</span> : tt(s.zustand)}{s.zuletzt ? ` · ${tt("zuletzt")} ${s.zuletzt}` : ""}{s.status ? ` · ${tt(s.status)}` : ""}</span>
+                <span>{ueberwachungNamenAn() ? jobName(s.name) : s.name}</span>
+                <span>{s.zustand === "nicht gelesen" ? <span className="v2e-ng">{tt("nicht gelesen")}</span> : tt(ueberwachungNamenAn() ? ohneJobIds(s.zustand) : s.zustand)}{s.zuletzt ? ` · ${tt("zuletzt")} ${s.zuletzt}` : ""}{s.status ? ` · ${tt(s.status)}` : ""}</span>
               </div>
             ))}
           </div>
