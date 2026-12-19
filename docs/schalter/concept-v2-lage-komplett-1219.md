@@ -20,8 +20,10 @@ Effet seulement dans la Lage complète (`concept:v2_ecran_lage_1217` + `concept:
 3. **Volet de décision** « Was du entscheiden kannst » : Ersatz suchen (→ Varianten öffnen, Dossier 17.2 si sa clé est AN),
    Bestätigung nachfassen (→ Schichten prüfen), Quelle prüfen lassen, mit dem Auftraggeber verschieben oder absagen. Les
    boutons ne font que **naviguer** ; « Josan führt nichts aus. Jede Entscheidung bleibt bei dir. »
-- CSS du lot sous la clé (balise `<style>` rendue seulement AN) ; il masque à l'écran les codes techniques (`v2·…`) des
-  lignes et du volet de la Lage complète.
+- Codes techniques : le code court `v2·…` n'est plus écrit dans les lignes d'Einsatz ni dans l'en-tête du volet (l'id
+  reste en `data-v2-kennung`). Le volet « Experte » n'est pas touché ici (correctif prod R2 R-8, qui arrive avec la
+  fusion prod → essai).
+- CSS du lot sous la clé (balise `<style>` rendue seulement AN).
 
 **Valeurs par défaut posées (Standardwerte)** : aucune. Lohn/Projekte : manuell, auf Wunsch des Chefs.
 

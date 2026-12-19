@@ -80,3 +80,8 @@ export function komplettVoletDazu({ v, einsaetze = null, jetzt = null, dossierAn
     </div>
   );
 }
+
+/** Code court d'un Einsatz (lignes, en-tête du volet) : AUS = le texte tel quel ; AN = plus de code en texte. */
+export const kennungText = (kurz, { an = lageKomplettAn } = {}) => (an() ? "" : kurz);
+/** L'id reste lisible par la machine, hors du texte : AUS = aucun attribut (octet). */
+export const kennungAttr = (id, { an = lageKomplettAn } = {}) => (an() && id ? { "data-v2-kennung": String(id) } : {});

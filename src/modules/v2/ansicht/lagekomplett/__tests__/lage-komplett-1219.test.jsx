@@ -10,7 +10,7 @@ import { LageVollAnsicht } from "../../lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../../lage/kopie.js";
 import { berlinMinuten } from "../../../kern/zeit.js";
 import { klasse, klassenZaehler, ketteEinsatz, schichtenVon, entscheidOptionen, sauber, NICHTS_AUSGEFUEHRT } from "../modell.js";
-import { komplettVoletDazu, komplettZeileDazu, komplettStilDazu } from "../LageKomplett.jsx";
+import { komplettVoletDazu, komplettZeileDazu, komplettStilDazu, kennungText, kennungAttr } from "../LageKomplett.jsx";
 import { V2_LAGE_KOMPLETT_SCHALTER } from "../schalter.js";
 
 afterEach(() => schalterLeserSetzen(null));
@@ -122,6 +122,17 @@ describe("clé concept:v2_lage_komplett_1219 dans la Lage complète", () => {
     expect(lot.length).toBeGreaterThan(500);
     expect(lot).not.toMatch(/<select|\d\s?h\b|v2·[0-9a-f]|v2-[0-9a-f]{6}/);
     expect(lot.replace(/\b1px\b/g, "")).not.toMatch(/\d+px\b/);
+  });
+  it("aucun code v2· en texte dans les lignes et l'en-tête du volet ; id gardé en data-v2-kennung (contre-épreuve AUS)", () => {
+    const ohneExperte = (html) => html.replace(/<details class="v2l-ex"[\s\S]*?<\/details>/, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+    schalterLeserSetzen(() => ({ ...KARTE, [V2_LAGE_KOMPLETT_SCHALTER]: "aus" }));
+    expect(ohneExperte(ansicht())).toMatch(/v2·[0-9a-f]{4}/);
+    schalterLeserSetzen(() => KARTE);
+    const html = ansicht();
+    expect(ohneExperte(html)).not.toMatch(/v2·[0-9a-f]{3}|v2-[0-9a-f]{6}/);
+    expect((html.match(/<span class="v2e-id" data-v2-kennung="v2-[0-9a-f]{16}"><\/span>/g) || []).length).toBe(3);
+    expect(kennungText("v2·ab12", { an: () => false })).toBe("v2·ab12");
+    expect(kennungAttr("v2-1", { an: () => false })).toEqual({});
   });
   it("règles d'écran du lot : pas de lookbehind, pas de px sauf 1px, pas de <select>, fiche complète", () => {
     for (const f of ["modell.js", "LageKomplett.jsx", "schalter.js"]) {
