@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../i18n.js";
 import { appStand, appStandAbonnieren, appStandZeiten } from "./appStand.js";
-import { echtLesen } from "./echt.js";
+import { echtLesen, echtLesenVorabSchritte, laufBereit } from "./echt.js"; import { laufWorkerAn } from "./laufHintergrund.js";   // PERF-LAUF (clé perf:lauf_worker_1218, AUS)
 import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/index.js";
 import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
@@ -41,11 +41,28 @@ export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appSta
 export const Verweigert = ({ L }) => <p className="v2e-leise" data-v2-verweigert="">{tt(verweigertText(L))}</p>;
 const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
 
+/** PERF-LAUF (clé perf:lauf_worker_1218 AN) : tant que le calcul n'est pas en cache, le bandeau se lit en deux tranches
+ *  (echtLesenVorabSchritte) au lieu de tout calculer pendant le rendu. Clé AUS : rien (null), jamais appelé à vide. */
+function useVorab(stand, L, q0) {
+  const [x, setX] = useState(null);
+  const an = laufWorkerAn();
+  useEffect(() => {
+    if (!an || !L.darf.plan || q0) return undefined;
+    let lebt = true;
+    echtLesenVorabSchritte(stand, { heute: heuteIso() }).then((q) => { if (lebt) setX({ stand, q }); }, () => {});
+    return () => { lebt = false; };
+  }, [an, stand, L, q0]);
+  return an && x && x.stand === stand ? x.q : null;
+}
+
 export function QuellenBand() {
   const stand = useAppStand();
   const L = useLeser();
   useEffect(() => { if (stand && L.darf.plan) zusatzAnstossen(); }, [stand, L]);
-  const q = useMemo(() => (L.darf.plan ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);
+  const q0 = useMemo(() => (L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);
+  const vorab = useVorab(stand, L, q0);   // PERF-LAUF AN : la lecture sans le gros calcul, en tranches, hors du rendu
+  const q = q0 || vorab;
+  if (!q && L.darf.plan && laufWorkerAn()) return <div className="v2e-kopie" role="note" data-v2-quellen="" data-gelesen="nein" data-v2-liest=""><p>{tt("Die Woche wird gelesen …")}</p></div>;
   if (!q) return <div className="v2e-kopie" role="note" data-v2-quellen="" data-gelesen="nein"><Verweigert L={L} /></div>;
   const qs = quellenSicht(q.a.quellen, L);
   return (
@@ -79,7 +96,7 @@ function QuellenZeit({ q, stand, L }) {
       {z.wochen ? <p className="v2e-leise" data-v2-nachbarwochen="">{tt(z.wochen.text)}</p> : null}
       {z.gueltigkeit ? <p className="v2e-leise" data-v2-gueltigkeit="">{tt(z.gueltigkeit)}</p> : null}
       <p className="v2e-leise">
-        <button type="button" className="v2e-knopf" data-v2-neu-lesen="" disabled={liest} onClick={neuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button>
+        <button type="button" className="v2e-knopf" data-v2-neu-lesen="" disabled={liest} title={liest ? tt("Die Quellen werden gerade gelesen.") : undefined} onClick={neuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button>
         {" "}{tt("Fuhrpark, Material, Unterkünfte, Verwaltung und Katalog werden neu gelesen; den Wochenplan liest die App beim Öffnen der Woche.")}
         {versuch != null ? ` · ${tt("letzter Versuch")} ${uhrText(Math.floor(versuch / 60000))}` : ""}
       </p>

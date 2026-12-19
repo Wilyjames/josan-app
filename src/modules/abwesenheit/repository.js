@@ -49,7 +49,7 @@
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
-import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js"; import { zurueckziehenFicheFremd } from "./zurueckziehenMaId.js";   // audit ba-16 MA-05 · M3.w12c
+import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js"; import { zurueckziehenFicheFremd } from "./zurueckziehenMaId.js"; import { aenderungFicheFremd } from "./aenderungMaId.js";   // audit ba-16 MA-05 · M3.w12c · ROUGES 1218 (fix:abwesenheit_fremd_maid_1218)
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden, auNachreichenFehler, mitAuNachgereicht } from "./logic.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // K3-FIX-MA-AU · 02-H1 : la règle de l'AU nachgereicht, lue par la porte ci-dessous ; P1 P58 (T42 LU) : luSchalter
 import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js"; import { entscheidGlockenWegNach } from "./rueckzugGlocke.js"; import { gespraechTerminNach } from "./gespraechTermin.js";   /* M9 L5-v2 (30.11) · C20, C24 */   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
@@ -410,14 +410,14 @@ const aenderungKv = {
    * congé reste accordé tant que le bureau n'a pas tranché.
    * → { ok, aus, fehlt, fremd, fehler?, antrag, antraege }
    */
-  async aenderungBeantragen({ id, wer, art, von = null, bis = null, grund, heute = null, jetzt = null, schalter = null } = {}) {
+  async aenderungBeantragen({ id, wer, art, von = null, bis = null, grund, heute = null, jetzt = null, schalter = null, maId = null } = {}) {   // ROUGES 1218 : `maId` = la fiche de la session (fix:abwesenheit_fremd_maid_1218 ; AUS : ignoré)
     const frisch = await frischeListe();
     const nein = (was) => ({ ok: false, aus: false, fehlt: false, fremd: false, ...was, antrag: null, antraege: frisch });
     if (!aenderungAn(schalter)) return nein({ aus: true });
     const a = frisch.find((x) => x && x.id === id) || null;
     if (!a || a.deletedAt) return nein({ fehlt: true });
     const ich = String(wer || "").trim().toLowerCase();
-    if (!ich || String(a.name || "").trim().toLowerCase() !== ich) return nein({ fremd: true });
+    if (!ich || String(a.name || "").trim().toLowerCase() !== ich || await aenderungFicheFremd({ antrag: a, maId })) return nein({ fremd: true });   // ROUGES 1218 : sous fix:abwesenheit_fremd_maid_1218, la fiche aussi quand la ligne en porte une (AUS → false)
     const tag = heute || berlinHeute();
     const fehler = aenderungFehler(a, { art, von, bis, grund }, tag);
     if (fehler) return nein({ fehler });

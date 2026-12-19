@@ -574,7 +574,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/fristen.js:164",
-     "quoi": "une Frist ueberfaellig n'est visible qu'à l'écran (fristZustand) : aucune cloche au porteur ni à la Leitung",
+     "quoi": "eine überfällige Frist ist nur auf dem Bildschirm zu sehen (fristZustand): keine Glocke an den Träger oder die Leitung",
      "devrait": true
     }
    ],
@@ -691,7 +691,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251",
-     "quoi": "le déclencheur ⑥ retire la cloche « Tagesbericht ausfüllen » quand plus rien n'est ouvert",
+     "quoi": "der Auslöser ⑥ nimmt die Glocke « Tagesbericht ausfüllen » zurück, wenn nichts mehr offen ist",
      "devrait": false
     }
    ],
@@ -760,7 +760,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/repository.js:618",
-     "quoi": "message direct du Dispo-Team au nom de l'expéditeur, avec sa cloche (dispo_nachricht_senden)",
+     "quoi": "Direktnachricht des Dispo-Teams im Namen des Absenders, mit seiner Glocke (dispo_nachricht_senden)",
      "devrait": false
     }
    ],
@@ -1412,7 +1412,7 @@
     {
      "type": "cloche",
      "ou": "supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:436",
-     "quoi": "le rang suivant reçoit « zu vertreten » ; sans rang suivant, « ungedeckt » à la Leitung",
+     "quoi": "der nächste Rang erhält « zu vertreten »; ohne nächsten Rang « ungedeckt » an die Leitung",
      "devrait": false
     }
    ],
@@ -2099,7 +2099,7 @@
     }
    ],
    "ecran": "NetzSteuerung src/modules/tagesbericht/components/NetzSteuerung.jsx:300 (montée par NetzVorschlaege.jsx:147 et CockpitFuenf.jsx:73)",
-   "bouton": "« Simulieren » puis « Übernehmen »",
+   "bouton": "« Simulieren » dann « Übernehmen »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.netzSteuerungZuruecksetzen"
@@ -2113,13 +2113,13 @@
     {
      "type": "verlauf",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:344",
-     "quoi": "version (qui, quand, Grund) dans « Versionen »",
+     "quoi": "Version (wer, wann, Grund) in « Versionen »",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzSteuerung.jsx:157",
-     "quoi": "aucune cloche aux porteurs dont les étapes passent à Stufe 2/3 (wechsel.hoch :287)",
+     "quoi": "keine Glocke an die Träger, deren Schritte auf Stufe 2/3 wechseln (wechsel.hoch :287)",
      "devrait": true
     }
    ],
@@ -2317,7 +2317,7 @@
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:293",
-     "quoi": "message weiter_fertig + lignes nées après la décision restent « fragt vorher »",
+     "quoi": "Hinweis weiter_fertig + nach der Entscheidung entstandene Zeilen bleiben « fragt vorher »",
      "devrait": false
     }
    ],
@@ -2386,7 +2386,7 @@
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:209",
-     "quoi": "message à l'écran seulement ; aucune cloche quand une proposition attend",
+     "quoi": "nur ein Hinweis auf dem Bildschirm; keine Glocke, wenn ein Vorschlag wartet",
      "devrait": true
     }
    ],
@@ -2454,7 +2454,7 @@
     }
    ],
    "ecran": "NetzPauseFragtKarte (Cockpit) src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:38",
-   "bouton": "« Automatik pausieren » puis « Ja, pausieren »",
+   "bouton": "« Automatik pausieren » dann « Ja, pausieren »",
    "declencheur": "clic",
    "suivants": [
     "tagesbericht.netzPauseFragtFortsetzen"
@@ -2635,7 +2635,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx:47",
-     "quoi": "les membres des profils qui reçoivent les étapes ne sont pas avertis",
+     "quoi": "die Mitglieder der Profile, die die Schritte erhalten, werden nicht benachrichtigt",
      "devrait": true
     }
    ],
@@ -2723,7 +2723,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/tagesbericht/components/NetzRegelTest.jsx:259",
-     "quoi": "aucune cloche aux porteurs de la fonction dont la Frist ou le Träger change",
+     "quoi": "keine Glocke an die Träger der Funktion, deren Frist oder Träger sich ändert",
      "devrait": true
     }
    ],

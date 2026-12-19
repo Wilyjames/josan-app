@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { NeuMarke } from "../Teile.jsx";
 import { OPTIONEN } from "../kriseWelt.js";
-import { chronikBild } from "./uebung.js";
+import { chronikBild } from "./uebung.js"; import { chronikFinition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
@@ -16,7 +16,7 @@ const TEIL = { offen: "offen", teilweise: "teilweise erreicht", ausgefuehrt: "al
 const Liste = ({ titel, ids, ton }) => (ids.length ? <p className="v2e-leise" data-liste={ton}><b>{tt(titel)}:</b> {ids.map((x) => tt(name(x))).join(", ")}</p> : null);
 
 export function KriseChronik({ start = 0 } = {}) {
-  const c = useMemo(() => chronikBild(), []);
+  const c = useMemo(() => chronikFinition(chronikBild()), []);
   const [i, setI] = useState(start);
   if (!c) return null;
   const n = Math.max(0, Math.min(i, c.schritte.length - 1));
@@ -26,7 +26,7 @@ export function KriseChronik({ start = 0 } = {}) {
     <div className="v2e-karte v2e-neu" data-anker="v2.krise.chronik" data-dossier={c.dossierId}>
       <NeuMarke />
       <h3>{tt("Verlauf des Dossiers")}</h3>
-      <p className="v2e-leise">{tt("Dossier")} <span className="v2e-id" title={c.dossierId}>{c.dossierId}</span> · {tt("Übung auf der Kopie")}</p>
+      <p className="v2e-leise">{tt("Dossier")} <span className="v2e-id" title={c.dossierId}>{c.dossierId}</span> · {tt("Übung auf der Kopie")}{c.marke ? <> · <span data-finition-marke="">{tt(c.marke)}</span></> : null}</p>
       <details>
         <summary>{tt(`Quellen: ${c.quellen.length} Ereignisse`)}</summary>
         <ul>{c.quellen.map((q) => <li key={q.text}>{tt(q.text)}</li>)}</ul>

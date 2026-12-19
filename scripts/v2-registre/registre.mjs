@@ -62,8 +62,8 @@ if (process.argv.includes("--schnappschuss")) {
 }
 
 // ---------- entrées ----------
-const PROD = arg("--prod", "origin/reprise/pose-1217-k");
-const INTEG = arg("--integration", "origin/reprise/pose-1217-l");
+const PROD = arg("--prod", "origin/reprise/pose-1217-l");   // pose l en prod (d454b85b13, 18.12 22:01)
+const INTEG = arg("--integration", "origin/reprise/pose-1218-m");
 const rf = existsSync(RF) ? JSON.parse(lies(RF)) : null;
 const konzept = lies(join(R, "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md"));
 const SEKTIONEN = [...konzept.matchAll(/^### (\d{1,2})\.(\d) (.+)$/gm)].map((m) => ({ nr: `${Number(m[1])}.${m[2]}`, titel: m[3].replace(/\*/g, "").trim() }));

@@ -20,7 +20,7 @@ import { tagVon } from "../../kern/index.js";
 import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
 import { mzModell, kopieVerdikte, KOPIE_JETZT } from "./modell.js";
 import { mzLibell } from "../libellen/modell.js"; import { mzErster } from "./audit104.js";   // audit 10.4 E-3 / E-4 (concept:v2_audit_10_4_1219 ; AUS : null)
-import { libellDazu } from "../libellen/LibellZeile.jsx";
+import { libellDazu } from "../libellen/LibellZeile.jsx"; import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 export const MZ_CSS = `
 .v2mz-kopf{display:flex;flex-direction:column;gap:.25rem}
@@ -175,6 +175,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
                 {x.rueckgabe ? <p className="v2e-leise" data-v2mz="rueckgabe">{tt(x.rueckgabe.text)}</p> : null}
               </div>
             ))}
+            {stempelEinzeln({ quelle: "Vertretungsplan", gelesen: !!d && !d.fehler })}
             {d && d.fehler ? <p className="v2e-leise" data-v2mz="vertretung-nicht-gelesen">{tt("Vertretung: nicht gelesen.")}{erneut ? <> <button type="button" className="v2e-knopf" data-klein="" data-geste="v2-mz-vertretung-erneut" onClick={nochmal}>{tt("Erneut prüfen")}</button></> : null}</p> : null}
             {m.michVertreten ? <p className="v2e-leise" data-v2mz="mich-vertreten">{tt("Heute vertritt dich jemand: deine Aufgaben liegen auch dort. Bei deiner Rückkehr bekommst du Entscheidungen und offene Punkte zusammengefasst.")}</p> : null}
           </Abschnitt>

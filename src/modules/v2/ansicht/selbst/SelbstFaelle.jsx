@@ -16,6 +16,7 @@ import { faellePorten } from "./porten.js";
 import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN, selbstKatalogLibell } from "./faelle.js";
 import { libellDazu } from "../libellen/LibellZeile.jsx";   // LOT 5 : libellé §10.2 (concept:v2_libellen_1218 ; AUS : l'élément tel quel, le même objet)
 import { V2S_CSS } from "./stil.js";
+import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 /** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
 async function echtesRpc(name, args) {
@@ -109,6 +110,7 @@ function Inhalt({ porten, nurLesen }) {
           ))}
         </div>
 
+        {stempelEinzeln({ quelle: "Fälle je Bereich", gelesen: !!m.gelesen })}
         {!m.gelesen ? <p className="v2e-leise" data-v2s-nicht-gelesen="">{tt("Die Fälle je Bereich sind noch nicht lesbar — überall „nicht gemessen“, nie 0.")}</p> : null}
         {!m.darf ? <p className="v2e-leise" data-nur-gf="">{tt("Nur die Geschäftsführung kann einen Bereich stoppen.")}</p> : null}
 

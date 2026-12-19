@@ -9,6 +9,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { v2StadtAn, v2DossierAn, v2KriseAn } from "../schalter.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { referenzVerdikte } from "../tranche172.js";
 import { kriseBild } from "../krise.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip, VerdiktBlock } from "../Teile.jsx";
@@ -69,8 +70,13 @@ function Inhalt() {
   );
 }
 
+/** AUDIT PLANSPIEL 18.12 · H7 : la couche montre les Baustellen A · B · C INVENTÉES (et « Krise A · B · C ») ; sous la clé
+ *  planspiel:ohne_maquette_1218 (AN) elle se retire : la ville ne montre que le réel (quartiers V2, lesen/quartiere.js). AUS : comme hier. */
+export const OHNE_MAQUETTE_SCHALTER = "planspiel:ohne_maquette_1218";
+const ohneMaquette = () => { try { return schalterAn(OHNE_MAQUETTE_SCHALTER) === true; } catch { return false; } };
+
 /** Posée par l'hôte au-dessus de la ville. Clé AUS : null, rien n'est calculé. */
 export function V2StadtSchicht() {
-  if (!v2StadtAn()) return null;
+  if (!v2StadtAn() || ohneMaquette()) return null;
   return <Inhalt />;
 }

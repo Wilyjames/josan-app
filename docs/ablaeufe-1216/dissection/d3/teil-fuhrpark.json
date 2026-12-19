@@ -3288,7 +3288,7 @@
    "ecran": {
     "datei": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx:70",
     "komponente": "FgStatistik",
-    "knopf_de": "Speichern (après ✏ Regeln ändern)"
+    "knopf_de": "Speichern (nach ✏ Regeln ändern)"
    },
    "ausloeser": "klick",
    "folgende": [
