@@ -183,3 +183,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T13:45Z	c3/rouges-essai-b-1219	f6554d4474	A8	C3	CONTROLE-OK	-	-	base adef2cda20 (15 commits)
 2026-12-19T13:53Z	c3/vergleich-ng-1219	bdda15cf09	K-ROUGES-GARDE	C3	CONTROLE-OK	-	-	base 5b02820bed (1 commits)
 2026-12-19T13:55Z	c3/vergleich-ng-1219	7f888f3662	K-ROUGES-GARDE	C3	CONTROLE-OK	-	-	base 5b02820bed (2 commits)
+2026-12-19T13:55Z	c3/ohne-id-null-1219	4b138b8746	K-OHNE-ID-NULL	C3	CONTROLE-OK	-	concept:v2_ohne_id_null_1219	base 95f36ee9b1 (6 commits)
