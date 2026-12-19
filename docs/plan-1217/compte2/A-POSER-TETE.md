@@ -7,14 +7,21 @@ Bancs : `--maxWorkers=1`, fichier seul, TZ=UTC et Europe/Berlin.
 
 ## ⟳ ÉTAT COURANT (I145d, gardien) — tête **05c243159a** — cette section fait foi (les sections A/B/C plus bas = relevé du 286ad596a3)
 
-Essai à blanc `essai-a-poser` @a64b8b1fd7 : **0 conflit**, 9 commits (6 lignes + I145c/03). Bancs des lots + keine-paie + architektur ×2 :
+Essai à blanc `essai-a-poser` @00f95a7dc5 : **0 conflit**, 10 commits (ma-nur-id-tete + 6 lignes + I145c/03). Bancs des lots + keine-paie + architektur ×2 :
 18/20 en UTC + Berlin (seul rouge : pilot-173-174 16/17, **déjà rouge sur 05c243159a nue** : fiche concept-v2-ergebnis-echt-1219.md sans clé
 au plan → BESOIN propriétaire du plan) ; registres 0/0 ; build factice EXIT 0 (168 assets, 0 hôte réel).
 
-### URGENT — en tête, sha final attendu (I157)
-| branche | sha relevé | état |
+### URGENT — EN TÊTE (homonyme, version finale I157)
+| branche | sha | état |
 |---|---|---|
-| c2-seul-ma-nur-id-1219 (dev) / -prod | b6f50214cd / d676a51701 | **NON FIGÉE** (attendre le sha final d'I157). Sur 05c243159a : CONFLIT de CODE sur DeinStand.jsx et MaZwilling.jsx (I156 `nurIch1219` déjà posé dans les mêmes lignes) + registres → à rebaser par I157 |
+| **c2-seul-ma-nur-id-1219-tete** | **7fc159a50d** (sur 39748265ab) | À POSER EN PREMIER : propre sur 05c243159a (essai @00f95a7dc5), bancs du lot verts UTC + Berlin, keine-paie vert |
+| c2-seul-ma-nur-id-1219-prod2 | ab65da685c | pour la PROD (C1), hors essai |
+
+PÉRIMÉES : e9a847e3d3, 14df6423d8, b6f50214cd, 3612365540, d676a51701. Le correctif I156 (trous de 276, fiche, LECTEUR) : sha attendu.
+
+⚠ Règle c2Fiche (c2-cles-2bis) : `fix-ma-nur-id-1219.md` est ajoutée par un commit d'auteur **Claude** (repli des hooks), son titre ne dit pas
+« compte 2 » → la règle la classe compte 1 et le banc ne l'exige pas. Écart de la règle à trancher par COORD2 (ajouter « titre C2- / I1xx » ?) ;
+aucune exemption ajoutée en attendant.
 
 ### À POSER, dans l'ordre (0 conflit sur 05c243159a)
 | ordre | branche | sha | mode | note |
