@@ -23,5 +23,17 @@ Material — l'Unterkunft lit le jour) et que le Retour rend Mein Zwilling avec 
 
 **Rückweg** : clé absente ou ≠ "an" → les liens `v2fall:1` d'hier, aucune ligne « Frist … Erwartet … ».
 
+## Point 3 — E-9 « für mein Profil » dans la liste commune (§10.4, AUDIT-FINAL-V2 l. 263)
+`zwilling_fakten_lesen` sert aussi les faits des profils que je couvre (Vertretung), sans dire lesquels sont les miens.
+**Migration** `supabase/migrations/20261219540000_zwilling_fakt_fuer_mich.sql` (à poser par la coordination ; inverse
+`supabase/rollback/20261219540000_zwilling_fakt_fuer_mich_inverse.sql`) : le corps de 20261213121300 au caractère près + un champ
+`fuer_mich` par fait (titulaire ou profil du catalogue ∈ mes profils). Aucun fait de plus ni de moins, aucune garde touchée.
+| AUS | AN |
+|---|---|
+| « Auch in deiner Liste » d'hier (le champ n'est pas lu) | s'ouvre sur « Für mein Profil · n » ; bouton « Alle · m » ; rien pour moi → « Für dein Profil ist nichts offen — m Punkte aus Vertretungen » |
+Migration non posée (champ absent) → aucun filtre proposé, la liste d'hier, même sous la clé. Le chiffre de la libellule
+(« Wo werde ich gebraucht? ») mène à la liste, qui s'ouvre filtrée.
+
 ## Banc
+`src/modules/v2/ansicht/mz/__tests__/mz-a53-e9-1219.test.jsx` (E-9 : AUS = hier même avec le champ ; AN sans champ = hier ; AN : filtre, « Alle », vide honnête ; migration = hier + un champ, inverse = hier).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-1219.test.jsx` (AUS : liens d'hier ; AN : v2fall:2 lu, ligne affichée ; parcours tuile → dossier + période + retour pour Bett prüfen, Material bereitstellen, Posten besetzen).
