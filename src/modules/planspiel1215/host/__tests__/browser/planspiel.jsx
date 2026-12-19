@@ -51,7 +51,12 @@ if (BAU) sSet("app:stammdaten", { baustellenAdr: { "Nordring 12 (erfunden)": "Mu
 // ?fakezahlen=1 (HOTFIX 19.12.) : la carte lue par le Planspiel (quellen.karte, comme quellenLesen en prod) porte
 // fix:planspiel_keine_fakezahlen_1219 AN ; ?fakezahlen=0 : la même carte, clé absente (AUS)
 const FAKE = q.get("fakezahlen"), FAKE_KARTE = FAKE ? { karte: { ...karte, ...(FAKE === "1" ? { "fix:planspiel_keine_fakezahlen_1219": "an" } : {}) } } : {};
-const laden = async () => ({
+// (fenêtre de chargement, 07:27Z) la clé est AUSSI dans la carte globale, comme en prod où quellen.karte EST cette carte
+// (quellenLesen : karte = readFromKarte) : l'hôte la lit avant les lectures. ?langsam=<ms> : les lectures arrivent <ms> plus tard
+// (une lecture Supabase lente) — la ville est déjà peinte et cliquable pendant ce temps.
+if (FAKE === "1") karte["fix:planspiel_keine_fakezahlen_1219"] = "an";
+const LANGSAM = Math.max(0, Number(q.get("langsam")) || 0);   // ?kaputt=1 : la lecture échoue (appDatenLaden : quellen = null)
+const laden = async () => (LANGSAM ? await new Promise((ok) => setTimeout(ok, LANGSAM)) : null, q.get("kaputt") === "1" ? (() => { throw new Error("Lesen gescheitert (Szene)"); })() : null, {
   ...FAKE_KARTE,
   ...(BAU ? { leitstand: LEITSTAND } : {}),
   soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },

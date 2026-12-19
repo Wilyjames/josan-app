@@ -90,6 +90,7 @@ const oeffnen = async ({ profil = "chefin", breite = 1280, fake = "1" } = {}) =>
   await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
   await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 });
+  await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.lesen), null, { timeout: 90000 });   // l'état APRÈS les lectures (la fenêtre : fakezahlen-1219-browser ④)
   await page.waitForTimeout(800);
   const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click(); await page.waitForTimeout(200); }
   return { context, page, fehler };

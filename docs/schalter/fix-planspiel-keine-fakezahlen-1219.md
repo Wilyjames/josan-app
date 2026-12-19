@@ -31,6 +31,16 @@ les couches `stadt/schicht-*`. Décision COORD 05:59Z : masquer À LA SOURCE.
   sans « null » ni plantage ; la Lage ne cite plus « Übungswelt · KW 51/2026 · Stand … » ;
 - « Die 8 Bedingungen » et « 7 Bahnhöfe » restent : ce sont des nombres du concept, pas des mesures.
 
+**La fenêtre de chargement** (relevé PLANSPIEL 07:27Z, décision COORD « option 2 ») : `PlanspielTor` peint la ville
+(`planspielStarten`) AVANT `appDatenLaden` ; la marque `PL_APP.lesen.ohneFakezahlen` n'arrivait qu'à la fin de TOUTES les
+lectures — un clic pendant ce temps montrait encore « 2 offen … 7 offen » (bed.gleis) et « 280,5 · 211,5 » (org.sinne), et une
+lecture tombée (`quellen = null`, `q = {}`) ne la posait jamais. Maintenant `appDatenLaden` lit la même clé dans la même carte
+(`ohneFakezahlenAn()`, `host/schalter.js` : `schalterAn`, la carte que `quellenLesen` copie dans `q.karte`) AVANT
+`await laden` et pose `PL_APP.ohneFakezahlen = true` (puis `neuMalen()`) ; la ville lit les deux (`PL.ohneFakezahlen()`,
+`OHNE()` de l'adaptateur). AUS : rien n'est posé, et une marque d'une ouverture précédente est retirée. **Reste** la fenêtre du
+morceau `spaet.js` (chargé à la 1re ouverture de l'onglet, avant `appDatenLaden`) : la fermer demande `PlanspielTor.jsx`
+(épinglé) — la ville ne peut pas lire la carte elle-même (module généré : aucun import) ; décision COORD : option 2 seule.
+
 **Rückweg** : clé absente ou ≠ "an" → l'adaptateur rend les fichiers tels quels et chaque branche ajoutée retombe sur
 l'expression d'avant : la ville d'hier, à l'octet (gardes garde-aus-octet*).
 
@@ -41,4 +51,7 @@ l'expression d'avant : la ville d'hier, à l'octet (gardes garde-aus-octet*).
   interdite (verboten-1215 sans « aufgehoben », les nombres de daten.json en « n Std. », « n offen », « n <Einheit> »,
   « Label (n) », le monde, l'or Z-MON-04, les compteurs) ; clé AUS : le banc voit encore ces nombres (il n'est pas aveugle) ;
 - `src/modules/planspiel1215/host/__tests__/fakezahlen-1219-browser.test.js` — bed.gleis, org.voraus, Mitarbeiter, Bedingung ;
+  ④ la fenêtre : lectures retardées de 15 s (`?langsam=15000`) et morceau `spaet.js` retardé de 3 s — clé AN, la marque est
+  posée dès `spaet.js` chargé, AVANT la fin des lectures, et les clics pendant les lectures ne montrent aucun nombre de
+  daten.json ; clé AUS, la ville d'hier pendant les lectures ; ⑤ lectures en échec (`?kaputt=1`) : la clé tient ;
 - l'app réelle : `scripts/planspiel-1219/echt-fakezahlen.mjs --karte PROD-CLES-0602.tsv` (build, boot-bank R33).

@@ -42,7 +42,7 @@ window.PlanspielAdapter = (() => {
   // zahlen-register.json) : welt, goldwert, gewicht et zaehler rendent null ; la chaîne garde ses 7 gares (nr, key, label, profil,
   // modul : le dessin) sans heures, pertes, goulot, horodatage ni chantiers inventés ; les conditions gardent leurs mots, sans
   // « offen ». Clé AUS ou hors app : les fichiers tels quels — la ville d'hier, à l'octet.
-  const OHNE = () => !!(window.PL_APP && window.PL_APP.lesen && window.PL_APP.lesen.ohneFakezahlen === true);
+  const OHNE = () => { const A = window.PL_APP; return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // PL_APP.ohneFakezahlen : posée AVANT les lectures (fenêtre de chargement)
   let KETTE_OHNE = null, BED_OHNE = null;
   const ketteOhne = () => KETTE_OHNE || (KETTE_OHNE = { luecke: null, engpass: null, projekte: [],
     glieder: D.kette.glieder.map((g) => ({ nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul, gemessen: false, stunden: null, wirksam: null, verlust: null, geschaetzt: false, stand: null, quelle: null, jeProjekt: [] })) });
