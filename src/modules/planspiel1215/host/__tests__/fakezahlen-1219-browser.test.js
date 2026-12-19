@@ -13,12 +13,14 @@
 //      (?langsam=15000) : clé AN, la marque PL_APP.ohneFakezahlen est posée AVANT la fin des lectures, et des clics PENDANT les
 //      lectures (bed.gleis, org.voraus, Mitarbeiter, org.sinne) ne montrent aucun « n offen » ni nombre d'heures de daten.json ;
 //      clé AUS, pendant les lectures : la ville d'hier (« 7 offen »), comme la prod ;
+//   ④b (2e hotfix, PlanspielTor) : spaet.js +15 s — clé AN, la marque est là dès PL_BEREIT, aucun nombre de daten.json aux clics
+//      pendant le chargement de spaet.js ; clé AUS : rien n'est posé, la ville d'hier ;
 //   ⑤ clé AN, lectures en échec (?kaputt=1 : quellen = null) : la clé tient quand même (avant : q = {} la perdait).
 //  Les ① ② ③ regardent l'état APRÈS les lectures (PL_APP.lesen posé) : la fenêtre est le sujet du ④ seul.
 //  DONNÉES INVENTÉES (l'Übungswelt de la scène) ; seule la forme est vérifiée : aucun nombre de daten.json clé AN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { createServer } from "vite";
+import { createServer } from "vite";   import { paieAttrappe } from "../../../../../scripts/paie-attrappe/vite-plugin.mjs";   // PLANSPIEL-2 (COORD2 10:53Z) : modules de paie servis générés, jamais lus (la wache reste)
 import { chromium } from "playwright";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +29,7 @@ const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
 let server, browser, basis;
 beforeAll(async () => {
-  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false }, plugins: [paieAttrappe()] });
   await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port; browser = await chromium.launch();
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
@@ -158,6 +160,38 @@ describe("HOTFIX 19.12. · fix:planspiel_keine_fakezahlen_1219 · Chromium", () 
           expect(r.etiketten, "bed.gleis : étiquettes après les lectures").toEqual([]);
           await zu(page);
         }
+        expect(fehler).toEqual([]);
+      } finally { await context.close(); }
+    }
+  }, 300000);
+
+  // 2e HOTFIX (accord COORD 07:34Z) : PlanspielTor pose la marque AVANT planspielStarten — plus de fenêtre du tout, même pendant
+  // le chargement du morceau spaet.js (ici +15 s : appDatenLaden n'a pas encore tourné, aucune lecture n'a commencé).
+  it("④b la marque avant planspielStarten (spaet.js +15 s) : clé AN, dès PL_BEREIT, aucun nombre de daten.json aux clics ; clé AUS : rien n'est posé, la ville d'hier", async () => {
+    for (const fake of ["1", "0"]) {
+      const { context, page, fehler, verzoegert } = await oeffnen({ fake, spaet: 15000, lesen: false });
+      try {
+        expect(verzoegert.spaet, "spaet.js retardé").toBeGreaterThanOrEqual(1);
+        expect(await lesenNochNicht(page), "spaet.js ne doit pas être arrivé").toBe(true);
+        if (fake === "1") {
+          expect(await page.evaluate(() => window.PL_APP && window.PL_APP.ohneFakezahlen === true), "la marque dès PL_BEREIT").toBe(true);
+          expect(await page.evaluate(() => window.PL.ohneFakezahlen())).toBe(true);
+          for (const id of ["bed.gleis", "org.voraus", "prof.mitarbeiter", "org.sinne"]) {
+            const r = await waehlen(page, id);
+            expect(r.etiketten, `${id} : étiquettes pendant spaet.js`).toEqual([]);
+            expect(OFFEN.test(r.blatt), `${id} : fiche « ${(r.blatt.match(/.{0,40}\b\d+ offen\b.{0,20}/) || [""])[0]} »`).toBe(false);
+            expect(STUNDEN.test(r.blatt), `${id} : heures de daten.json`).toBe(false);
+            expect(r.erfunden, `${id} : « erfunden » / « Kopie »`).toEqual([]);
+            await zu(page);
+          }
+          expect(await lesenNochNicht(page), "les clics doivent tomber PENDANT le chargement de spaet.js").toBe(true);
+        } else {
+          expect(await page.evaluate(() => window.PL_APP && "ohneFakezahlen" in window.PL_APP)).toBe(false);   // AUS : rien n'est posé
+          const r = await waehlen(page, "bed.gleis");
+          expect(r.etiketten).toContain("7 offen");   // la ville d'hier, comme la prod
+          await zu(page);
+        }
+        await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.lesen), null, { timeout: 90000 });
         expect(fehler).toEqual([]);
       } finally { await context.close(); }
     }
