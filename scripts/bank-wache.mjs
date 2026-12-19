@@ -303,12 +303,22 @@ function bouchonNachName(spec, basis) {
   return istPaie(s) || LOHN.test(String(spec));
 }
 let bouchonGewarnt = false;
+let bouchonZahl = 0;
+/** Journal des bouchons : à côté du journal des refus, jamais dedans. */
+export const bouchonJournal = () => `${journalPfad()}.bouchons.ndjson`;
+export const bouchonAnzahl = () => bouchonZahl;
 function bouchonNotieren(spec, gesehen) {
   const base = ohneAnhang(spec).split("/").pop();
   if (gesehen.has(base)) return;
   gesehen.add(base);
-  const e = new Error(`garde native : paie bouchonnée (${base})`); e.code = "PAIE_BOUCHON";
-  refusJournal("natif-bouchon", base, e);
+  bouchonZahl++;
+  // Journal À PART (COORD3 22:24Z) : « N REFUS » reste le vrai nombre de refus ; les bouchons vont dans <journal>.bouchons.ndjson.
+  const ziel = bouchonJournal();
+  const pile = String(new Error().stack || "").split("\n").slice(1, 8).map((z) => z.trim()).join(" | ");
+  try {
+    if (istGesperrt(ziel) || /lohn/i.test(ziel)) throw new Error("chemin de journal refusé (chemin de paie)");
+    fs.appendFileSync(ziel, `${JSON.stringify({ t: new Date().toISOString(), pid: process.pid, threadId: wt.threadId, art: "natif-bouchon", chemin: base, message: `garde native : paie bouchonnée (${base})`, pile })}\n`);
+  } catch (err) { process.stderr.write(`[bank-wache] journal des bouchons non écrit (${err.message})\n`); }
   if (!bouchonGewarnt) { bouchonGewarnt = true; process.stderr.write("[bank-wache] NATIF_MODUS=bouchon : paie bouchonnée — résultat valable pour les écrans sans paie seulement\n"); }
 }
 const CODE = new Set([".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".json", ".css", ".html"]);
@@ -512,5 +522,5 @@ if (typeof process.execve === "function") {
 syncBuiltinESMExports();
 
 process.on("exit", () => {
-  if (process.env.BANK_WACHE_WURZEL === String(process.pid) && wt.isMainThread) process.stderr.write(`[bank-wache] ${refusZahl() ? `${refusZahl()} REFUS (journal : ${JOURNAL})` : "0 refus dans ce fil"} — le compte de tous les processus est au journal\n`);
+  if (process.env.BANK_WACHE_WURZEL === String(process.pid) && wt.isMainThread) process.stderr.write(`[bank-wache] ${refusZahl() ? `${refusZahl()} REFUS (journal : ${JOURNAL})` : "0 refus dans ce fil"}${bouchonZahl ? ` ; ${bouchonZahl} BOUCHONS (paie bouchonnée, journal : ${bouchonJournal()})` : ""} — le compte de tous les processus est au journal\n`);
 });

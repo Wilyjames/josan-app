@@ -59,7 +59,18 @@ afterEach(() => {
 });
 const bouchon = () => { process.env.NATIF_MODUS = "bouchon"; ZUGRIFFE.length = 0; };
 const journal = () => { const j = process.env.PAIE_GARDE_JOURNAL; return j && fs.existsSync(j) ? fs.readFileSync(j, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []; };
-const bouchonZeilen = () => journal().filter((z) => z.art === "natif-bouchon" && z.pid === process.pid);
+const bouchonJournal = () => { const j = process.env.PAIE_GARDE_JOURNAL; const b = j && `${j}.bouchons.ndjson`; return b && fs.existsSync(b) ? fs.readFileSync(b, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []; };
+const bouchonZeilen = () => bouchonJournal().filter((z) => z.art === "natif-bouchon" && z.pid === process.pid);
+const refusZeilen = () => journal().filter((z) => z.pid === process.pid).length;
+/** Un build en mode bouchon : N REFUS = 0 (aucune ligne au journal des refus) et N BOUCHONS = 2 (lohn.js, bLohnC.js). */
+async function bilanz(f) {
+  const r0 = refusZeilen(); const b0 = bouchonZeilen().length;
+  const code = await f();
+  expect(refusZeilen() - r0).toBe(0);
+  expect(bouchonZeilen().length - b0).toBe(2);
+  expect(journal().some((z) => z.art === "natif-bouchon")).toBe(false);   // jamais dans le journal des refus
+  return code;
+}
 const PAIE = /garde de paie/;
 const FEHLT = /not exported|No matching export|MISSING_EXPORT|"z"/;
 const PGLITE = /PGlite refusé/;
@@ -83,7 +94,7 @@ const laden = async (n) => import(pathToFileURL(wo(n)).href);
 describe("rolldown", () => {
   const roll = async (input) => { const { rolldown } = await import("rolldown"); const b = await rolldown({ input, logLevel: "silent" }); try { return (await b.generate({ format: "esm" })).output[0].code; } finally { await b.close(); } };
   it("par défaut (sans NATIF_MODUS) : REFUS — comme l'étape 1", async () => { await expect(roll(E("paie"))).rejects.toThrow(PAIE); });
-  it("bouchon : le bundle se construit, sans témoin, 0 accès fs, journal natif-bouchon", async () => { bouchon(); pruefe(await roll(E("paie"))); });
+  it("bouchon : le bundle se construit, sans témoin, 0 accès fs ; N REFUS = 0, N BOUCHONS = 2 (journal à part)", async () => { bouchon(); pruefe(await bilanz(() => roll(E("paie")))); });
   it("bouchon : déterministe (2 builds → même sortie)", async () => { bouchon(); const x = await roll(E("paie")); bouchon(); expect(await roll(E("paie"))).toBe(x); });
   it("bouchon : PGlite reste REFUSÉ", async () => { bouchon(); await expect(roll(E("pg"))).rejects.toThrow(PGLITE); });
   it("bouchon : un VRAI export manquant d'un module neutre casse toujours le build", async () => { bouchon(); await expect(roll(E("fehlt"))).rejects.toThrow(FEHLT); });
@@ -92,7 +103,7 @@ describe("rolldown", () => {
 describe("vite build (configFile:false)", () => {
   const vb = async (input) => { const { build } = await import("vite"); const o = await build({ configFile: false, root: T, logLevel: "silent", build: { write: false, minify: false, rolldownOptions: { input } } }); const out = Array.isArray(o) ? o[0] : o; return out.output.filter((c) => c.type === "chunk").map((c) => c.code).join("\n"); };
   it("par défaut : REFUS", async () => { await expect(vb(E("paie"))).rejects.toThrow(PAIE); });
-  it("bouchon : construit, sans témoin, 0 accès fs", async () => { bouchon(); pruefe(await vb(E("paie"))); });
+  it("bouchon : construit, sans témoin, 0 accès fs ; N REFUS = 0, N BOUCHONS = 2", async () => { bouchon(); pruefe(await bilanz(() => vb(E("paie")))); });
   it("bouchon : un vrai export manquant d'un module neutre casse le build", async () => { bouchon(); await expect(vb(E("fehlt"))).rejects.toThrow(FEHLT); });
 });
 
@@ -103,7 +114,7 @@ describe("esbuild", () => {
     const esb = await laden("esbuild");
     const opt = { entryPoints: [E("paie")], bundle: true, write: false, format: "esm", logLevel: "silent" };
     await expect(esb.build(opt)).rejects.toThrow(PAIE);
-    bouchon(); pruefe((await esb.build(opt)).outputFiles[0].text);
+    bouchon(); pruefe(await bilanz(async () => (await esb.build(opt)).outputFiles[0].text));
     bouchon(); const ctx = await esb.context(opt); try { pruefe((await ctx.rebuild()).outputFiles[0].text); } finally { await ctx.dispose(); }
     bouchon(); await expect(esb.build({ ...opt, entryPoints: [E("pg")] })).rejects.toThrow(PGLITE);
     bouchon(); await expect(esb.build({ ...opt, entryPoints: [E("fehlt")] })).rejects.toThrow(FEHLT);
@@ -117,7 +128,7 @@ describe("rollup", () => {
     const { rollup } = await laden("rollup");
     const r = async () => { const b = await rollup({ input: E("paie"), onwarn() {} }); try { return (await b.generate({ format: "es" })).output[0].code; } finally { await b.close(); } };
     await expect(r()).rejects.toThrow(PAIE);
-    bouchon(); pruefe(await r());
+    bouchon(); pruefe(await bilanz(r));
     bouchon(); await expect((async () => { const b = await rollup({ input: E("fehlt"), onwarn() {} }); try { return await b.generate({ format: "es" }); } finally { await b.close(); } })()).rejects.toThrow(FEHLT);
   });
 });

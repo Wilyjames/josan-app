@@ -13,6 +13,12 @@
 //    D : sans « vor » chez esbuild seulement                             → rouge (R2 : le greffon de l'appelant sert la paie)
 //    R : sans les refus R1 (CLI, binding, experimental, fils natifs)     → rouge (R1)
 //    T : outil sans le test du NOM avant lecture                         → natif-ausschluss rouge
+//  ÉTAPE 2 (banc natif-bouchon-1219) :
+//    N  : sans la décision par nom                                       → rouge (refus au lieu du bouchon)
+//    NG : N + B (ni décision ni greffons)                                 → rouge, le TÉMOIN apparaît
+//    X  : sans les exports par module                                     → rouge (export manquant)
+//    S  : shimMissingExports global remis                                 → rouge (le vrai export manquant neutre est caché)
+//    J  : bouchons remis dans le journal des REFUS                        → rouge (N REFUS ≠ 0)
 // ============================================================
 import fs from "node:fs";
 
@@ -34,6 +40,17 @@ const BLOECKE = {
     ["natifKindPruefen([r[0]]); ", ""],
     ['    if (w === "rolldown-experimental") { api[n] = function () { throw new NatifRefus(`rolldown/experimental.${n}`, "natif-experimental", "scan / dev non enveloppés"); }; continue; }\n', ""],
   ],
+  // ÉTAPE 2 (mode bouchon), banc src/__tests__/natif-bouchon-1219.test.js :
+  N: [
+    ["      if (bouchonModus() && importer && bouchonNachName(source, basis)) { const id = bouchonModul(source, importer); bouchonNotieren(source, gesehen); return { id, moduleSideEffects: false }; }\n", ""],
+    ['      if (bouchonModus() && bouchonNachName(a.path, basis)) { bouchonNotieren(a.path, gesehen); return { path: "bouchon", namespace: BOUCHON_NS, sideEffects: false }; }\n', ""],
+  ],
+  X: [
+    ['  const quelle = `${z.join("\\n")}\\n`;', '  const quelle = "export {};\\n";'],
+    ['const BOUCHON_CJS = "module.exports = {};\\n";', 'const BOUCHON_CJS = "export {};\\n";'],
+  ],
+  S: [["const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });", "const rollMit = (o) => ({ ...(o || {}), shimMissingExports: true, plugins: rollPlugins(o && o.plugins) });"]],
+  J: [["  bouchonZahl++;\n", '  bouchonZahl++; refusJournal("natif-bouchon", base, new Error(`garde native : paie bouchonnée (${base})`));\n']],
   T: [
     ["  if (PAIE_NAME(basis)) return { paie: basis };\n", "  "],
     ["const k = basis + e; if (PAIE_NAME(k)) return { paie: basis }; if", "const k = basis + e; if"],
@@ -41,6 +58,7 @@ const BLOECKE = {
 };
 
 const [ziel, art] = process.argv.slice(2);
+BLOECKE.NG = [...BLOECKE.N, ...BLOECKE.B];
 if (!ziel || !Object.hasOwn(BLOECKE, art || "")) { process.stderr.write(`usage : node scripts/natif-mutanten-1219.mjs <fichier> <${Object.keys(BLOECKE).join("|")}>\n`); process.exit(2); }
 if (!/\/(?:bank-wache|natif-ausschluss-1219)\.mjs$/.test(ziel) || ziel.startsWith(process.cwd() + "/scripts/")) { process.stderr.write("refus : seulement une copie dans un worktree jetable\n"); process.exit(2); }
 let s = fs.readFileSync(ziel, "utf8");
