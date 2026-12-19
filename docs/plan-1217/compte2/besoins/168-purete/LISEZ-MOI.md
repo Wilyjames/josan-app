@@ -44,3 +44,10 @@ en UTC puis à Berlin, et `grep -E 'failed|skipped|:: *$'` est vide partout :
 `keine-paie` 349/349 · `hf-ios/garde-statique` 3/3.
 
 Fichiers ouverts : aucun fichier de paie et aucun épinglé. Aucune migration.
+
+Les 17 bancs `anschluss/__tests__` qui citent echt.js ou `reinheit` ont tous été lancés seuls, en UTC et à Berlin, sur l'arbre avec 19 + 19bis.
+14 sont verts. 3 sont rouges, **à l'identique sur la base c00dfb62e1 sans le correctif** : ils ne viennent ni du correctif ni du 19bis.
+- `sicht-1218` : `ansicht/zwilling/{echt,reel}.js` lisent le calcul hors de LAUF_LESER ;
+- `ecrans-echt-1218` : « src/legacy/App.jsx modifié » ;
+- `heute-woche-1218` : `V2MeinZwilling.jsx`, 205 lignes au lieu de 204.
+Build factice (toutes les `VITE_SUPABASE_*` = `https://faux.supabase.co`) : 161 assets, 0 hôte réel.
