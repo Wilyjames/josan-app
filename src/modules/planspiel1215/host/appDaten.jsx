@@ -18,6 +18,7 @@ import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx";   // INTÉRIEURS 1218 (AUS : rien)
+import { zeitAn } from "./zeit.js";   // ZEIT 1218 (AUS : rien n'est chargé ; l'hôte du Zeitregler arrive par import(), host/zeitHost.jsx)
 // les vues des intérieurs (PLANSPIEL-2 / PLANSPIEL-3) : un morceau à part, chargé à la première ouverture d'un intérieur
 const innenAnsichtLaden = (domaene) => import("./innenAnsichten.js").then((m) => m.ansichtFuer(domaene));
 
@@ -74,7 +75,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
       app._relesen = setTimeout(tick, 60000);
       if (document.hidden || !document.querySelector(".ps1215 .pl-svg")) return;
       const puls = jumeauLiveAn() ? window.PL_PULS || null : null; if (puls && puls.lebt()) { puls.zeigen(); return; }   // JUMEAU LIVE 1218 · E2 : canal vivant = les sonnettes suffisent ; sinon ce battement est le filet (AUS : null)
-      try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); if (puls) puls.gelesen(); } } catch { /* lecture tombée : rien ne bouge */ }
+      try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; const l = alleLesen(app._q, { profil: app._profil, heute: app._heute }); if (app.zeit && app.zeit.jetzt === false && app._jetzt) app._jetzt.lesen = l; else app.lesen = l; neuMalen();   /* ZEIT 1218 : hors « Jetzt », la lecture fraîche attend dans « Jetzt » (AUS : app.zeit absent) */ if (puls) puls.gelesen(); } } catch { /* lecture tombée : rien ne bouge */ }
     };
     app._relesen = setTimeout(tick, 60000);
   }
@@ -109,6 +110,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.einstellenMontieren = (el, element) => {
     try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }
     if (!el) return;
+    if (app.zeit && app.zeit.jetzt === false) return;   // ZEIT 1218 : hors « Jetzt », aucun geste monté — la ville dit « Nur lesen » (p4-blatt.js) (AUS : app.zeit absent)
     let zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
     // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217, AUS : []) : bestätigen / zurück / alle sur les Bahnhöfe
     try { const s = sollZusatz(element, app._q || q, { an: sollGestenAn(q.karte) }); if (s.length) zusatz = [...zusatz, ...s]; } catch { /* rien de plus */ }
@@ -128,5 +130,9 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
     if (app._innenSchicht) app.innen.neu();
   }
+  // ZEIT 1218 (planspiel:zeit_1218, avec zwilling:q6_konzept_1213 ; AUS : rien n'est chargé ni posé) : le Zeitregler du Leitstand
+  // pour toute la ville — « Jetzt » = ce qui vient d'être lu ; une autre semaine = les mêmes lecteurs, la chaîne par la fonction du
+  // Leitstand pour cette semaine, en lecture seule (host/zeit.js, host/zeitHost.jsx). La semaine choisie reste d'une lecture à l'autre.
+  if (zeitAn()) { try { const { zeitBauen } = await import("./zeitHost.jsx"); zeitBauen(app, { profil, heute, lesenFiche }); } catch (e) { console.error(e); } }
   return app;
 }

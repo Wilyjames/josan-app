@@ -332,7 +332,7 @@
       INNEN_EL = document.createElement("section"); INNEN_EL.className = "pl-innen";
       wurzel.appendChild(INNEN_EL); wurzel.setAttribute("data-innen", "");
       const ok = I.oeffnen(INNEN_EL, id, { kw: PL.bauWoche ? PL.bauWoche() : null, titel: info ? info.name : null, viertel: bau ? "Baustellen" : heim && heim !== id ? PL.name(heim) : null, zu: () => innenZu(vorher),
-        einstellen: bau || /^bs\./.test(id) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });   // les fiches des Baustellen (p8) n'ont pas d'onglet Einstellen
+        einstellen: bau || /^bs\./.test(id) || (PL.nurLesen && PL.nurLesen()) ? null : () => { innenZu(null); oeffne(id, "stellen", { vonKarte: true }); } });   // les fiches des Baustellen (p8) n'ont pas d'onglet Einstellen ; ZEIT 1218 : hors « Jetzt », rien à régler
       if (!ok) { innenZu(vorher); return false; }
       return true;
     }

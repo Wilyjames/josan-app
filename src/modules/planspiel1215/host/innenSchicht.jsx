@@ -87,7 +87,7 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null }) {
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
@@ -184,6 +184,7 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   return (
     <div ref={wurzelRef} className="pli" role="dialog" aria-modal="true" aria-label={`Inneres: ${titel}`} data-thema={thema} data-ebene={oben} onKeyDown={taste}>
       <style>{SCHICHT_CSS}</style>
+      {kopfZeile != null && kopfZeile !== false ? kopfZeile : null}{/* ZEIT 1218 : la semaine choisie, toujours visible (CV:937) ; sans bouton : le focus reste sur « Zurück » */}
       <div className="pli-rumpf">{rumpf}</div>
     </div>
   );
