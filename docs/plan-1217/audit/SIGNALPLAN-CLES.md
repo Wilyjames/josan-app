@@ -158,3 +158,9 @@ est c2 si le commit qui l'a ajoutée est d'auteur COMPTE2, ou si son titre dit �
 - ② : trois fiches c2 complétées sur leur **Rückweg** (faisable : une ligne commençait par « #149 » et coupait le paragraphe ;
   ecran-zeit-schnitt, zugang-c1 : « identique » dit en clair).
 - Banc : 133/133 en UTC et Europe/Berlin. Contre-épreuve : une clé retirée de la liste → 2 rouges.
+- **Sur 0f3c864504** : la fiche banc-croise est arrivée (27a623fbb8) → concept:v2_banc_croise_1219 rentre dans la liste (personne ne
+  l'allume : aucun import de weltBruecke.js / kreuzRichter.js) : **60 clés**, 2 en attente (ziel_haus, zugang). Fiches zeit-schnitt et
+  zugang-c1 = octets d'I151 (c2-seul-fiches-pruefen-1219 @43cda2aee6, déjà dans la tête). Banc : 135/135 UTC et Europe/Berlin.
+- Garde faisable-1219 (décision COORDINATION 2, option a) : la liste fermée de la porte anfrageTor.js ne compte plus les fichiers de
+  TEST (src/**/__tests__/** ou *.test.js / *.test.jsx) ; anfrage.js reste interdit partout. Contre-épreuve : un fichier src non-test
+  qui cite « szenario/anfrageTor.js" » → rouge (18/19) ; un *.test.js qui l'importe → vert ; code applicatif : toujours Choix.jsx + choixWelt.js.
