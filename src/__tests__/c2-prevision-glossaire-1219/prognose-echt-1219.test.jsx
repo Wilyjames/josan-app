@@ -15,9 +15,22 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
-import { text, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
-import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
+// alsProfil (anschluss/__tests__/_rechte.js) N'EST PLUS IMPORTÉ : _rechte.js → lib/rechteKatalog.js → lib/roles.js → la paie
+// (lohnKontoProfile.js). Inutile ici : fix:rollen_recht_1219 est AUS, la porte du lecteur juge sur la liste PROFILE seule.
+// _buehne.jsx (c2-echt-r-serie) N'EST PLUS IMPORTÉ : son graphe charge kraftstoff/material/verwaltung/statistik, qui importent la
+// paie (lib/woche.js, lib/lohn.js…). Copies exactes de `text` et `KOPIE_SPUR`, vérifiées sur son texte (lu, jamais importé).
+const KOPIE_SPUR = ["data-v2-kopie", "alle Daten erfunden", "R-A", "R-B", "Mitarbeiter X", "Verstärkung Y", "14.12.2026, 18:00",
+  "Baustelle A", "Baustelle B", "Tor 5", "k-fakt", "k-prog", "k-s-", "Übung (fiktiv)", "(erfunden)", "Übungsannahme", "Gerechnet auf einer Kopie",
+  "data-v2-erfunden", "data-v2-simulation"];
+const text = (html) => html.replace(/<style[^]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
+const kopieMarken = (html) => KOPIE_SPUR.filter((m) => html.includes(m));
+// RÈGLE C1 (19.12, 07:44Z) : tout parcours de src/ écarte la paie AVANT de lire — pathspecs PAIE_AUSSCHLUSS pour git grep,
+// PAIE_NAME testé sur le chemin avant tout stat ou lecture. Copies exactes de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs
+// (vérifiées par le dernier test : le texte source est lu, jamais importé).
+const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
+  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
+  ":(exclude,glob)**/maLohnSicht.js"];
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
 import { prognoseEchtLesen, prognosenBewerten, V2_PROGNOSE_ECHT, KEIN_RECHT, TABELLE } from "../../modules/v2/ansicht/prognose134/prognoseEcht.js";
 import { PrognoseEcht } from "../../modules/v2/ansicht/prognose134/PrognoseEcht.jsx";
 
@@ -48,7 +61,7 @@ function client(daten = ZEILEN) {
 }
 const AN = { [V2_PROGNOSE_ECHT]: "an", [ECHT]: "an" };
 async function szene(daten, { k = AN, profil = "chefin", jetzt = JETZT } = {}) {
-  alsProfil(profil); schalterLeserSetzen(() => k);
+  schalterLeserSetzen(() => k);
   const c = client(daten);
   const r = await prognoseEchtLesen(c, { profil, jetzt });
   const html = renderToStaticMarkup(h(PrognoseEcht, { r }));
@@ -128,24 +141,28 @@ describe("I166b · le jour de Berlin (même sortie en TZ=UTC et TZ=Europe/Berlin
 
 describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
   it("aucun fichier de l'app n'importe le lecteur ni l'écran (app identique à l'octet)", () => {
-    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "prognose134", "--", "src", ":!*__tests__*", ":!*lohn*"], { encoding: "utf8" }).trim().split("\n").sort();
+    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "prognose134", "--", "src", ":(exclude,glob)**/__tests__/**", ...PAIE_AUSSCHLUSS], { encoding: "utf8" }).trim().split("\n").sort();
     expect(importeure.every((f) => /\/prognose134\//.test(f)), importeure.join()).toBe(true);
   });
   it("graphe d'import du lecteur et de l'écran : aucun fichier de paie atteint (jamais ouvert)", () => {
     const wurzel = process.cwd(), gesehen = new Set(), lohn = [];
+    const relVon = (f) => path.relative(wurzel, f).split(path.sep).join("/");
     const loesen = (von, spec) => {
       const b = path.resolve(path.dirname(von), spec);
-      for (const k of [b, `${b}.js`, `${b}.jsx`, path.join(b, "index.js")]) if (fs.existsSync(k) && fs.statSync(k).isFile()) return k;
+      for (const k of [b, `${b}.js`, `${b}.jsx`, path.join(b, "index.js")]) {
+        if (PAIE_NAME.test(relVon(k))) return k;   // chemin de paie : nommé, jamais touché (ni stat, ni lecture)
+        if (fs.existsSync(k) && fs.statSync(k).isFile()) return k;
+      }
       return null;
     };
     const gehen = (f) => {
       const rel = path.relative(wurzel, f).split(path.sep).join("/");
       if (gesehen.has(rel)) return;
       gesehen.add(rel);
-      if (LOHN.test(rel)) { lohn.push(rel); return; }
+      if (PAIE_NAME.test(rel)) { lohn.push(rel); return; }   // AVANT toute lecture
       if (!/\.(m?js|jsx)$/.test(f)) return;
-      for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:^|\n)\s*(?:import|export)[^"'\n;]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
-        const spec = m[1] || m[2];
+      for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:^|[\n;])\s*(?:import|export)\s[^"';]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|(?:^|[\n;])\s*import\s*["']([^"']+)["']/g)) {
+        const spec = m[1] || m[2] || m[3];   // imports sur plusieurs lignes, ou plusieurs par ligne (« ; »), compris
         if (!spec || !spec.startsWith(".")) continue;
         const z = loesen(f, spec); if (z) gehen(z);
       }
@@ -162,5 +179,23 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
     expect(sql).not.toMatch(/grant (insert|update|delete|all)[^;]*on table public\.n3_prognose_ist/i);
     expect(sql).toContain("alter table public.n3_prognose_ist enable row level security;");
     expect(sql).toMatch(/create policy n3_prognose_ist_lesen on public\.n3_prognose_ist for select to authenticated using \(public\.n3_prognose_ist_darf\(\)\)/);
+  });
+});
+
+describe("I166b · garde paie du banc lui-même", () => {
+  it("PAIE_AUSSCHLUSS et PAIE_NAME = les copies de référence (d2-alt-spuren.mjs, lu comme texte)", () => {
+    const quelle = fs.readFileSync(path.join(process.cwd(), "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8");
+    expect(quelle.replace(/\s+/g, " ")).toContain(`export const PAIE_AUSSCHLUSS = ${JSON.stringify(PAIE_AUSSCHLUSS).replace(/","/g, '", "')};`);
+    expect(quelle).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
+  });
+  it("text et KOPIE_SPUR = les copies de c2-echt-r-serie-1219/_buehne.jsx (lu comme texte, jamais importé)", () => {
+    const quelle = fs.readFileSync(path.join(process.cwd(), "src/__tests__/c2-echt-r-serie-1219/_buehne.jsx"), "utf8");
+    expect(quelle).toContain(`export const text = ${text.toString()};`);
+    for (const m of KOPIE_SPUR) expect(quelle).toContain(JSON.stringify(m));
+    expect((quelle.match(/export const KOPIE_SPUR = \[([^\]]*)\]/) || [, ""])[1].match(/"[^"]*"/g).length).toBe(KOPIE_SPUR.length);
+  });
+  it("contre-épreuve : PAIE_NAME reconnaît chaque chemin de paie, et pas le lecteur", () => {
+    for (const p of ["src/lib/woche.js", "src/modules/lohn/x.js", "src/lib/lohnsaetze.js", "src/x/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/a/lohnPruefung.js"]) expect(PAIE_NAME.test(p), p).toBe(true);
+    expect(PAIE_NAME.test("src/modules/v2/ansicht/prognose134/prognoseEcht.js")).toBe(false);
   });
 });
