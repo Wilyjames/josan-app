@@ -16,11 +16,12 @@ function speicher() {
   const db = {
     "app:stammdaten": { lohnsaetze: { A: 99 }, firma: { iban: "DE00FIRMA", lohnart: "LA1" }, mitarbeiter: [{ id: "p1", name: "Person A", kuerzel: "A", stundenlohn: 17.5, lohnGruppe: "L3", gehalt: 3000,
       svNummer: "SV-4711", sv: "SV-X", brutto: 4100, netto: 2700, satz: 21.5, krankenkasse: "KK-Muster", bic: "BIC-MUSTER", vertrag: { stundensatz: 23.5, iban: "DE00VERTRAG" },
-      firma: { iban: "DE00MAFIRMA", lohnart: "LA2" }, gesperrteFunktionen: ["SAKRA", { x: 1 }] }] },
+      firma: { iban: "DE00MAFIRMA", lohnart: "LA2" }, gesperrteFunktionen: ["SAKRA", { x: 1 }, "Kran wegen Rückenleiden (Attest 12/26)", "150 SA", "100 SI"] }] },
     "state:verf": { p1: { "2026-12-15": "ja" } },
     "state:antraege": [{ id: "a1", maId: "p1", von: "2026-12-15", bis: "2026-12-16", status: "genehmigt", typ: "krank", art: "krank", grund: "Grippe", notiz: "Notiz-X", kategorie: "Kat-Y" },
       { id: "a2", name: "Person A", von: "2026-12-18", status: "offen", typ: "urlaub", grund: "Hochzeit" },
-      { id: "a3", maId: "p1", von: "2026-12-20", status: "genehmigt", typ: "sonstiges", grund: "Arzt" }, { maId: "p1", von: "2026-12-21", typ: "krank", deletedAt: "x" }],
+      { id: "a3", maId: "p1", von: "2026-12-20", status: "genehmigt", typ: "sonstiges", grund: "Arzt" }, { maId: "p1", von: "2026-12-21", typ: "krank", deletedAt: "x" },
+      { maId: "p1", von: "2026-12-22", status: "genehmigt (Hochzeit)", typ: "urlaub" }, { maId: "p1", von: "", status: "genehmigt", typ: "krank" }, { maId: "p1", status: "genehmigt", typ: "krank" }],
     "state:qualis": [{ name: "Person A", quali: "SAKRA" }],
     "state:lohnsaetze": { p1: 17.5 },
   };
@@ -37,10 +38,11 @@ describe("AN, Wochenplan jamais ouvert", () => {
     const s = appStandSelbst();
     expect(s.selbst).toBe(true);
     expect(s.weeks).toBe(null);
-    expect(s.sd).toEqual({ mitarbeiter: [{ id: "p1", name: "Person A", kuerzel: "A", gesperrteFunktionen: ["SAKRA"] }] });
+    expect(s.sd).toEqual({ mitarbeiter: [{ id: "p1", name: "Person A", kuerzel: "A", gesperrteFunktionen: ["150", "100"] }] });
     expect(s.verf).toBe(st.db["state:verf"]);
     expect(s.antraege).toEqual([{ maId: "p1", von: "2026-12-15", bis: "2026-12-16", status: "genehmigt", typ: "abwesend" },
-      { maId: "", von: "2026-12-18", bis: "2026-12-18", status: "offen", typ: "abwesend", name: "Person A" }]);
+      { maId: "", von: "2026-12-18", bis: "2026-12-18", status: "offen", typ: "abwesend", name: "Person A" },
+      { maId: "p1", von: "2026-12-22", bis: "2026-12-22", status: "", typ: "abwesend" }]);   // (b) statut hors liste → "" ; (c) sans date valide → écarté
     expect(s.qualis).toBe(st.db["state:qualis"]);
     expect(appStandVersion()).toBe(v0 + 1);
     for (const f of ["sd", "verf", "antraege", "qualis"]) expect(Number.isInteger(appStandZeiten()[f]), f).toBe(true);   // « Stand hh:mm », plus « nicht gemessen »
@@ -85,6 +87,21 @@ describe("K-REVUE-2 · contre-épreuves R1 / R2 : rien de la paie ni du motif da
     for (const a of appStandSelbst().antraege) for (const k of Object.keys(a)) expect(["maId", "von", "bis", "status", "typ", "name"]).toContain(k);
     expect(antraegeOhneMotiv(null)).toBe(null);
   });
+  it("K-REVUE-2 (a) : gesperrteFunktionen = CODES connus seulement ; « Rückenleiden », « Attest », le texte d'origine absents", async () => {
+    an();
+    await selbstMelden(speicher().sGet, { sofort: true });
+    const j = JSON.stringify(appStandSelbst());
+    for (const v of ["Rückenleiden", "Attest", "Kran wegen", "12/26", "150 SA", "100 SI"]) expect(j, v).not.toContain(v);
+    expect(appStandSelbst().sd.mitarbeiter[0].gesperrteFunktionen).toEqual(["150", "100"]);   // un libellé connu donne bien son code
+  });
+  it("K-REVUE-2 (b) (c) : « genehmigt (Hochzeit) » → statut \"\" ; « Hochzeit » absent ; une entrée sans date valide est écartée", async () => {
+    an();
+    await selbstMelden(speicher().sGet, { sofort: true });
+    const j = JSON.stringify(appStandSelbst());
+    expect(j).not.toContain("Hochzeit");
+    for (const a of appStandSelbst().antraege) { expect(["", "offen", "eingereicht", "rueckfrage", "genehmigt", "abgelehnt", "storniert"]).toContain(a.status); expect(a.von).toMatch(/^\d{4}-\d{2}-\d{2}$/); }
+    expect(appStandSelbst().antraege.length).toBe(3);
+  });
 });
 
 describe("aucune écriture", () => {
@@ -113,7 +130,7 @@ describe("aucune source de paie lue", () => {
   it("les champs de paie des Stammdaten ne passent pas", () => {
     const sd = sdOhnePaie(speicher().db["app:stammdaten"]);
     expect(JSON.stringify(sd)).not.toMatch(PAIE);
-    expect(sd.mitarbeiter[0]).toEqual({ id: "p1", name: "Person A", kuerzel: "A", gesperrteFunktionen: ["SAKRA"] });
+    expect(sd.mitarbeiter[0]).toEqual({ id: "p1", name: "Person A", kuerzel: "A", gesperrteFunktionen: ["150", "100"] });
     expect(sdOhnePaie(null)).toBe(null);
     expect(sdOhnePaie({ mitarbeiter: "x" })).toBe(null);
   });

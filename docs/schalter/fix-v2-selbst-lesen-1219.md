@@ -11,8 +11,8 @@ Cause : les écrans V2 ne lisaient que ce que le relais du Wochenplan avait dép
 
 **AN** (sans Wochenplan ouvert, droit « plan ») :
 - la V2 lit elle-même, par `sGet`, en lecture seule : Stammdaten (`app:stammdaten` ; gardé SEULEMENT `mitarbeiter[].{id, name,
-  kuerzel, gesperrteFunktionen}`, liste fermée, rien d'imbriqué — K-REVUE-2 R1), Verfügbarkeit (`state:verf`), Abwesenheiten
-  (`state:antraege` ; gardé SEULEMENT les absences `{maId, von, bis, status}` + `typ: "abwesend"` neutre, ni art ni grund — R2),
+  kuerzel, gesperrteFunktionen}` — ces dernières réduites aux CODES connus (funktionsCode), jamais le texte —, liste fermée, rien d'imbriqué — K-REVUE-2 R1/(a)), Verfügbarkeit (`state:verf`), Abwesenheiten
+  (`state:antraege` ; gardé SEULEMENT les absences `{maId, von, bis, status}` + `typ: "abwesend"` neutre, ni art ni grund ; status dans la liste fermée offen/eingereicht/rueckfrage/genehmigt/abgelehnt/storniert, sinon "" ; sans date valide → écartée — R2/(b)/(c)),
   Qualifikationen (`state:qualis`) ; et lance les parts déjà connues (zusatz.js : Fuhrpark, Material, Unterkünfte,
   Verwaltung → Mitarbeiter-Dokumente, Schulungen ; Zwilling-Katalog) ;
 - dépôt À CÔTÉ du plan (`appStandSelbst`) : `appStand()` reste null tant qu'aucun Wochenplan n'est ouvert, donc aucun
