@@ -31,7 +31,18 @@ import { bettenPruefen, materialPruefen, fahrzeugePruefen } from "../../ressourc
 import { meinZwillingStand } from "../../propagation/index.js";
 import { berlinMinuten } from "../../kern/index.js";
 
+// RÈGLE C1 07:44Z — la paie n'est pas CHARGÉE non plus : la table standard des droits (anschluss/__tests__/_rechte.js → lib/rechteKatalog.js →
+// lib/roles.js) importe lib/lohnKontoProfile.js (chaîne T3 de keine-paie-jsx-1219). Le module est remplacé ICI par une factory : vitest ne
+// l'ouvre pas (sonde de lecture : 0 fichier de paie lu). Il ne sert qu'aux droits de paie (bereich « lohn »), qu'aucun écran V2 ne lit :
+// kontoProfile(d) = [d] (le profil seul), istLohnRecht = faux. Les droits du Verlauf (VERLAUF_RECHT, sicht.js) restent ceux du code.
+vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], istLohnRecht: () => false }));
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "../../../../..");
+// RÈGLE C1 07:44Z : la paie n'est JAMAIS lue — le nom est testé AVANT readFileSync (PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs,
+// recopié tel quel comme dans pilot-1218.test.js) ; aucune migration de paie n'est ouverte, même pour la parcourir.
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+// + la règle COORD2 (« :!*lohn* » de chaque grep) : un nom qui contient « lohn » n'est pas ouvert non plus (migrations « …_lohn_… »).
+const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
+const lesen = (rel) => { if (paie(rel)) throw new Error(`banc : lecture de paie refusée (${rel})`); return readFileSync(join(WURZEL, rel), "utf8"); };
 const ECHT = "concept:v2_echte_daten_1217";
 const H = "2026-12-16";
 const KARTE = { [ECHT]: "an" };
@@ -330,7 +341,7 @@ describe("R30 — délégation expirée (clé fix:vertretung_ende_1219 AN)", () 
     expect(nachher).toBe(L0);
   });
   it("GRANT/REVOKE (migration 20261219620000) : la RPC est fermée à anon/public, ouverte à authenticated", () => {
-    const sql = readFileSync(join(WURZEL, "supabase/migrations/20261219620000_zwilling_vertretung_bis.sql"), "utf8");
+    const sql = lesen("supabase/migrations/20261219620000_zwilling_vertretung_bis.sql");
     expect(sql).toMatch(/revoke all on function public\.zwilling_vertretung_bis_lesen\(\) from public, anon;/);
     expect(sql).toMatch(/grant execute on function public\.zwilling_vertretung_bis_lesen\(\) to authenticated, service_role;/);
     expect(sql).toMatch(/security definer set search_path = ''/);
@@ -386,7 +397,7 @@ describe("R33 — module V2 désactivé : parcours historique préservé", () =>
   });
   it("GRANT/REVOKE : la table des droits du Verlauf (lue par sicht.js) est REVOKE ALL puis GRANT SELECT authenticated ; aucune migration ne la referme", () => {
     const dir = join(WURZEL, "supabase/migrations");
-    const treffer = readdirSync(dir).filter((f) => f.endsWith(".sql")).flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n")
+    const treffer = readdirSync(dir).filter((f) => f.endsWith(".sql") && !paie(`supabase/migrations/${f}`)).flatMap((f) => lesen(`supabase/migrations/${f}`).split("\n")
       .filter((z) => /^\s*(revoke|grant)\b/i.test(z) && /verlauf_domaene_recht|role_permissions/.test(z)).map((z) => `${f}: ${z.trim()}`));
     expect(treffer).toEqual([
       "20261029180400_r35_verlauf_je_domaene.sql: revoke all on table public.verlauf_domaene_recht from public, anon, authenticated;",
@@ -394,7 +405,7 @@ describe("R33 — module V2 désactivé : parcours historique préservé", () =>
       "20261029180400_r35_verlauf_je_domaene.sql: grant all on table public.verlauf_domaene_recht to service_role;",
     ]);
     // role_permissions : aucune ligne GRANT/REVOKE propre (droits par défaut de Supabase) ; anon retiré globalement
-    const anon = readFileSync(join(dir, "20260827120000_anon_grants_widerrufen.sql"), "utf8");
+    const anon = lesen("supabase/migrations/20260827120000_anon_grants_widerrufen.sql");
     expect(anon).toMatch(/revoke all on all tables in schema public from anon;/);
   });
 });
