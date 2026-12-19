@@ -134,8 +134,20 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   (master refusé ; Fälle/Ziele = chefin+master) ; D2 Stopp non absolu (ligne expert, niveau Netz d'Ablauf) ; D3 Geld à 4
   mais dit « ausgeschlossen » sans Stopp ; D4 lignes « eigene » à 2 (à trancher) ; D5 Ziele : Soll 90 écrit par le client.
 
+- AUDIT-SELBST : arbitrages COORD 05:36Z (tout automatique sauf paie et Projekte ; master a tout ; droit jamais par nom).
+  Lots PRÊTS, tous sous clé AUS, base essai 0f3c864504 :
+  · D5 reprise/selbst-d5-ziele-soll-1219 66a1debb2b — fix:ziele_soll_1219 (Ziele : Soll du serveur sinon « nicht gelesen »).
+  · D3 reprise/selbst-d3-geld-zeile-1219 a1cfa18c07 — fix:selbst_geld_zeile_1219 (Geld ligne ordinaire + Stopp ; Lexoffice en
+    sous-texte ; autopilot:geld_1214 non touchée).
+  · D1 reprise/selbst-d1-recht-1219 a295d2a157 — 20261219630000, fix:selbst_recht_1219 (droit sonder.zwilling_selbst_einstellen,
+    chefin + master ; 5 portes).
+  · D4 reprise/selbst-d4-eigene-1219 6dc5a6266f — 20261219640000, fix:selbst_eigene_1219 (« eigene » suivent Bereich/global).
+  · D2 reprise/selbst-d2-stopp-deckel-1219 be8eb7807d (SUR D4) — 20261219650000, fix:selbst_stopp_deckel_1219 (Stopp = plafond ;
+    enveloppe vernetzung_stufe ; B prévenu ; wirkung-paie l.48 complétée).
+  Préexistants sur l'essai : g6 BLEIBEN 29/30 ; c2-zugang-1219-chromium 4 rouges ; base : 510000 sans ETAT-CIBLE.
+
 ## FUTUR
-- Attente des arbitrages COORD sur D1–D5.
+- Attente : fusion COORD (NACH/SANS_AUCH/ETAT à unir ; D2 après D4), relevé prod avant allumage D4.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
