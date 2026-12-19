@@ -16,6 +16,7 @@
 //   HF2 Q1 #9 (Z1 15:22) : ② et ⑧ comptent 140 + exactement les 37 rattachements nommés de 20261213740100 ; témoin : une 38e ⇒ rouge
 //  DONNÉES INVENTÉES (comptes de banc _welt.js) ; aucune personne réelle, aucune donnée de paie.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -136,7 +137,7 @@ describe("① ② le fichier, les rattachements, le catalogue intact", () => {
     await W.exec(MIG);
     expect(await arten()).toMatchObject({ regel: 46, modell: 53, kette: 36, glocke: 133 + HF2_Q1_9.length, ereignis: 7 });
     expect(await rattachements(H)).toEqual(ERWARTET);
-    for (const f of ["20261213740400_zwilling_band_eine_hand.sql", "20261213740500_zwilling_band_ln_anfordern.sql"]) await W.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8"));
+    for (const f of ["20261213740400_zwilling_band_eine_hand.sql", "20261213740500_zwilling_band_ln_anfordern.sql"]) await W.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")));
     expect(await H.q("select art, element, katalog_id, sicher, notiz from public.zwilling_anker where art = 'band' order by element")).toEqual(band);
     expect(await kat()).toEqual({ n: 1535, i: 91, g: 0 });
   });

@@ -8,6 +8,7 @@
 //  trg_17 compte) acceptent cette écriture pour les rôles admis ; les autres n'arrivent pas à la porte.
 //  Le Mitarbeiter lit le reste non couvert dans SA part ; l'Einsatzleitung n'en lit aucun montant. Données fictives.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createHash } from "node:crypto";
 import { weltAufbauen, KONTEN, als } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -271,7 +272,7 @@ describe("20261128400200 : l'inverse rend les corps de la PRODUCTION (md5 de pg_
       to_regprocedure('public.kraftstoff_beleg_teilannahme_protokollieren(text,text[],numeric,text,text)') is not null p`))[0];
     await db.exec("begin");
     try {
-      await db.exec(fs.readFileSync("supabase/rollback/20261128400200_kraftstoff_beleg_teilannahme_inverse.sql", "utf8"));
+      await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261128400200_kraftstoff_beleg_teilannahme_inverse.sql", "utf8")));
       expect(await md5()).toEqual({ a: "6f1739a56ae90e12f5e10002a32965a8", b: "b9f11dec52b6007e2f4ed71a81fd10b3",
         g: "7c443f5a6e4aee447a197cbfaa2e3d65", l: "67864b613f8878607cda476bd33ebca0", p: false });
     } finally { await db.exec("rollback"); }

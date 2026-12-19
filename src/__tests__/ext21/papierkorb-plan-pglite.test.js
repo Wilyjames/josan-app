@@ -29,6 +29,7 @@
 //  (le CPU du fil avance par pas de 4 ms, tick 250 Hz) ; mur 1,5…4,1 ms. CONTRE-ÉPREUVE : enveloppe
 //  plus chère (pg_sleep 15 ms en tête) → CPU 18,8 ms, rouge.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
@@ -328,7 +329,7 @@ describe("⑫ le Grund d'une Personenzeile (par le Verlauf)", () => {
 // en dernier : ⑧ rejoue le fichier (sans le fix, il l'installerait pour la suite)
 describe("⑧ rejouable, ⑨ coût", () => {
   it("rejouer la migration ne change rien (le noyau reste le noyau)", async () => {
-    await db.exec(readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     const n = await q("select count(*)::int n from pg_proc where proname in ('plan_woche_schreiben', 'plan_woche_schreiben_kern', 'papierkorb_wiederherstellen', 'papierkorb_wiederherstellen_listen')");
     expect(n[0].n).toBe(4);
     const T = "2026-W49x";

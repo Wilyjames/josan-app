@@ -11,6 +11,7 @@
 //   ⑥ le Netz : D2 → netzLauf → « Ablauf starten: materialbestellung » (S102, niveau 1)
 //   ⑦ volume · ⑧ droits · ⑨ inverses (200150 puis 200140)
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -260,7 +261,7 @@ describe("T4b Bestand · ⑧ droits", () => {
 describe("T4b Bestand · ⑨ inverses", () => {
   it("200150 puis 200140 : les fonctions tombent, aucune ligne effacée", async () => {
     const n0 = await alle();
-    const rb = (f) => db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8"));
+    const rb = (f) => db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8")));
     await db.exec("update public.app_config set value = value - 'fuhrpark:tuev_60_server_1204' - 'fuhrpark:fuehrerschein_60_server_1204' - 'fuhrpark:adac_frist_1204' - 'material:miete_ende_server_1204' - 'material:bestand_niedrig_server_1204' where key = 'read_from'");   // M10-A1 intégration 4 : les inverses refusent 55000 sous clé AN (banc a1-t45-inverse-garde) — on éteint d'abord, comme la fiche le demande
     await rb("20261204200150_netz_d2_material_inverse.sql");
     await rb("20261205100000_material_bestand_1064_inhalt_inverse.sql");   // M40-P8 (05.12), D77 (a) : la prod 100000 redéfinit material_bestand_ticken après l'int5 ; son inverse d'abord (garde md5 de 200140⁻¹)

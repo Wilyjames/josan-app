@@ -35,6 +35,7 @@
 //   ⑪ le délai de quittance du serveur = QUITTUNG_STUNDEN du client
 //   ⑫ aller → retour (fonctions parties, tables et lignes gardées, la base marche) → re-aller
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -177,7 +178,7 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(await code(lesen("haupt"))).toBe("42883");
     await schalter({});
     // SANS D1 : la garde ⓪ lève P0001, et rien ne reste (ni table, ni fonction)
-    ohneD1Fehler = await meldung(db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8"))));
+    ohneD1Fehler = await meldung(db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8")))));
     ohneD1Reste = await eins(`select to_regclass('public.tagesbericht_auftraege')::text t,
       to_regprocedure('public.tagesbericht_auftrag_traeger(uuid,date)')::text f`);
     expect(ohneD1Fehler).toMatch(/^P0001 D1 \(20261125200000_tagesbericht_vertretung\) doit être posée avant 20261125260000/);
@@ -186,7 +187,7 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     expect(md5(fs.readFileSync(D1_FIXTURE, "utf8")).slice(0, 12)).toBe(D1_MD5);
     if (migrationsListe().includes("20261125200000_tagesbericht_vertretung.sql"))   // intégrée : le même fichier que la fixture
       expect(md5(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261125200000_tagesbericht_vertretung.sql"), "utf8")).slice(0, 12)).toBe(D1_MD5);
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(D1_FIXTURE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(D1_FIXTURE, "utf8"))));
     await spielen(db, MIG);
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).not.toBeNull();
     for (const t of TABELLEN) expect((await eins("select to_regclass('public.' || $1)::text t", [t])).t, t).not.toBeNull();
@@ -556,13 +557,13 @@ describe("Tagesbericht · G1 · Auftrag", () => {
     await schalter(AN);
     const vorher = await lesen("gf");
     const zeilen = await stand();
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));
     for (const f of [...RPC, ...HELFER]) expect((await eins(`select to_regprocedure('public.${f}')::text p`)).p, f).toBeNull();
     expect(await code(lesen("gf"))).toBe("42883");
     expect(await stand(), "tables et lignes gardées").toEqual(zeilen);
     expect(await code(rpc("haupt", "select public.tagesbericht_lesen(null, $1::date - 3, $1::date) r", [HEUTE])), "la base marche").toBe("ok");
     expect(await code(rpc("gf", "select public.tagesbericht_team($1::date - 3, $1::date) r", [HEUTE]))).toBe("ok");
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(INVERSE, "utf8")));   // l'inverse se rejoue
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(INVERSE, "utf8"))));   // l'inverse se rejoue
     await spielen(db, MIG);
     await spielen(db, MIG);   // et la migration aussi
     expect(await lesen("gf")).toEqual(vorher);

@@ -9,6 +9,7 @@
 //  Monde : toutes les migrations + droits de prod (droits-fuites/_basis.js).
 //  DONNÉES INVENTÉES, tout dans une transaction annulée (ROLLBACK).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -108,7 +109,7 @@ describe("L28 — lohn_ma_uuid et les homonymes", () => {
   });
 
   it("rejeu : la migration rejouée ne greffe pas deux fois ; retour AUS = aujourd'hui", async () => {
-    await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
     const d = (await db.query("select pg_get_functiondef('public.lohn_ma_uuid(text)'::regprocedure) d")).rows[0].d;
     expect(d.split("/* 20261111429530 L28 */").length).toBe(2);
     await schalter(true);

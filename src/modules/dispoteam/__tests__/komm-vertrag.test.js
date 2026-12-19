@@ -5,7 +5,7 @@
 // ② les arguments nommés envoyés par kommServer existent dans la signature ; ③ ⊆ _vertrag.js ; ④ le client lit bien ces champs-là
 // (une réponse à la forme du contrat donne l'affichage attendu ; un champ renommé, non) ; ⑤ mutants internes (tués).
 import { describe, it, expect, vi } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";

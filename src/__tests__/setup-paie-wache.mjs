@@ -4,13 +4,13 @@
 // promises.readFile), et tout git cat-file/show/grep… ou grep/rg qui vise la paie, LÈVE ; le fichier de banc ROUGIT en afterAll
 // même s'il a avalé l'erreur. Exception : un banc dont le fichier EST de la paie (ex. lohn-*.test.js, src/modules/lohn/**).
 // Le chargement des modules (import) n'est pas vu ici : vitest le fait dans le processus principal (transformation vite).
-// Appliquer une migration de paie dans un monde PGlite n'est pas la lire (décision COORD 07:14Z) : les migrations ne sont pas gardées ici.
+// Appliquer une migration de paie dans un monde PGlite n'est pas la lire (décision COORD 07:14Z) : C 1219d (COORD2 11:58Z) — une migration *lohn* n'est lue QUE dans anwendenOhneLesen (le texte va au moteur) ; toute autre lecture est refusée.
 import fs from "node:fs";
 import cp from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
 import path from "node:path";
 import { afterAll } from "vitest";
-import { istPaie, PaieGelesen, gardeKind } from "../../scripts/paie-garde.mjs";
+import { istPaie, istPaieMigration, PaieGelesen, gardeKind } from "../../scripts/paie-garde.mjs";
 
 const datei = () => String(globalThis.__vitest_worker__?.filepath || "");
 const aktiv = () => !istPaie(datei());
@@ -21,7 +21,7 @@ const versuche = globalThis.__paieWacheVersuche || (globalThis.__paieWacheVersuc
 if (!globalThis.__paieWacheGesetzt) {
   globalThis.__paieWacheGesetzt = true;
   const garde = (orig) => function (p, ...r) {
-    if (aktiv() && typeof p !== "number" && imRepo(p) && istPaie(p)) { versuche.push(String(p && p.href ? p.href : p).split("/").pop()); throw new PaieGelesen(p); }
+    if (aktiv() && typeof p !== "number" && imRepo(p) && (istPaie(p) || (istPaieMigration(p) && globalThis[Symbol.for("paie-garde.anwenden")] !== true))) { /* C 1219d (COORD2 11:58Z) : une migration *lohn* n'est lue que pour être APPLIQUÉE (anwendenOhneLesen) */  versuche.push(String(p && p.href ? p.href : p).split("/").pop()); throw new PaieGelesen(p); }
     return orig.call(this, p, ...r);
   };
   for (const f of ["readFileSync", "readFile", "openSync", "createReadStream"]) fs[f] = garde(fs[f]);

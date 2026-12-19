@@ -18,6 +18,7 @@
 //   administrator) : tout passe.
 //  Rejouable. DONNÉES FICTIVES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -62,7 +63,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   for (const [i, r] of ROLLEN.entries()) {
     await q("insert into auth.users (id, email) values ($1, $2)", [uid(i), `${r}@c2.test`]);
@@ -164,8 +165,8 @@ describe("conf2 · retour et rejeu", () => {
     expect(await geste("teamleiter", mit((s) => { s["b0:t1:p0"] = { st: "bestaetigt", stellvertretend: true, ts: "2026-11-11T08:00:00.000Z" }; }))).toBe("ok");
   });
   it("la migration rejouée ne change rien", async () => {
-    await db.exec(fs.readFileSync(MIG, "utf8"));
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     await schalter(true);
     expect(await geste("teamleiter", mit((s) => { s["b0:t1:p0"] = { st: "bestaetigt", stellvertretend: true, ts: "2026-11-11T08:00:00.000Z" }; }))).toBe("42501");
     expect(await geste("einsatzleiter", mit((s) => { s["b0:t1:p0"] = { st: "bestaetigt", stellvertretend: true, ts: "2026-11-11T08:00:00.000Z" }; }))).toBe("ok");

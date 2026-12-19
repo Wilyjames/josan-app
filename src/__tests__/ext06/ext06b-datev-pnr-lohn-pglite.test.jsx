@@ -21,6 +21,7 @@
 //  de la projection : elle « passe » sans rien écrire — on juge donc sur la
 //  valeur RELUE, à partir d'un numéro déjà posé.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -149,7 +150,7 @@ describe("rejouable", () => {
   it("rejouer la migration ne change pas la projection", async () => {
     const q = "select form::text f from public.app_state_feldprojektion where grundschluessel = 'app:stammdaten'";
     const vor = (await neu.query(q)).rows;
-    await neu.exec(fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await neu.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     expect((await neu.query(q)).rows).toEqual(vor);
   });
 });

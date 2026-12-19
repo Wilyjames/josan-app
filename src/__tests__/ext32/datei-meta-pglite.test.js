@@ -7,6 +7,7 @@
 //     pas rendue ; 200 clés au plus ; rejouable.
 //  ROUGE SANS LA MIGRATION (EXT32_META_OHNE=1). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
@@ -77,7 +78,7 @@ describe("EXT-32 P08 — app_state_datei_meta", () => {
     const viele = Array.from({ length: 250 }, (_, i) => (i === 230 ? KEYS[0] : "file:leer" + i));
     expect(await als("administrator", () => q("select key from public.app_state_datei_meta($1)", [viele]))).toEqual([]);
     expect((await q("select provolatile v, prosecdef s from pg_proc where proname = 'app_state_datei_meta'"))[0]).toEqual({ v: "s", s: false });
-    await db.exec(readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     expect((await q("select count(*)::int n from pg_proc where proname = 'app_state_datei_meta'"))[0].n).toBe(1);
   });
 });

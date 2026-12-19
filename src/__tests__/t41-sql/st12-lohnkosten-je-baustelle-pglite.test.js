@@ -7,7 +7,7 @@
 //  SQL SANS NUMÉRO (supabase/vorschlaege/t41_st12_*.sql) : M4 numérote. → numéroté par A.mig : 20261113433299.
 //  Monde de la matrice RLS (droits de PRODUCTION). DONNÉES INVENTÉES.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
