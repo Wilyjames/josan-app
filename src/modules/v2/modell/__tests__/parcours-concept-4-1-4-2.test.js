@@ -6,10 +6,17 @@
 // jamais transmis sans validation humaine) tiennent toujours. Lecture de texte seulement : aucun fichier de paie,
 // aucune écriture. Les fichiers lus sont ceux que le concept cite (T01–T16, N19–N29, S03, S58), sans ancre #L.
 // Doc : docs/v2-1216/reprise/concept-4-1.md.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterAll, vi } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { zielMitZeitbefund, ZEITBEFUND_LN_REGEL, ZEITBEFUND_LN_SCHALTER } from "../../../ln/zeitbefundLnRegel1214.js";
+
+// C2-BANCS-PAIE-COUPE (I63, 19.12.2026) — le banc ne charge plus la paie : zeitbefundLnRegel1214.js → data/backendFlag.js
+// → lib/lohnEntscheide1111.js (et lib/roles.js → lib/lohnKontoProfile.js). Coupe du maillon qui précède la paie,
+// backendFlag.js : seul `schalterAn` est lu ; le banc passe toujours la clé (3e argument), la valeur mockée n'y entre pas.
+vi.mock("../../../../data/backendFlag.js", () => ({ schalterAn: () => undefined }));
+const geladen = () => { const m = globalThis.__vitest_worker__?.evaluatedModules?.fileToModulesMap; return m && typeof m.keys === "function" ? [...m.keys()].map(String) : []; };
+afterAll(() => { const l = geladen(); expect(l.length).toBeGreaterThan(3); expect(l.filter((f) => /lohn/i.test(f))).toEqual([]); });
 
 const R = resolve(__dirname, "../../../../..");
 const da = (p) => existsSync(join(R, p));
@@ -91,5 +98,13 @@ describe("concept 4.2 · T10 prolongé sans changer l'existant : clé AUS = l'ob
     expect(zielMitZeitbefund("lnb", an, true)).toBe(an);
     expect(zielMitZeitbefund("dispo", zl, true)).toBe(zl);
     expect(ZEITBEFUND_LN_SCHALTER).toBe("concept:zeitbefund_ln_1214");
+  });
+});
+
+describe("C2-BANCS-PAIE-COUPE · le banc ne charge pas la paie", () => {
+  it("registre des modules chargés : la règle est là, aucun chemin « lohn »", () => {
+    const l = geladen();
+    expect(l.some((f) => f.endsWith("/ln/zeitbefundLnRegel1214.js"))).toBe(true);
+    expect(l.filter((f) => /lohn/i.test(f))).toEqual([]);
   });
 });
