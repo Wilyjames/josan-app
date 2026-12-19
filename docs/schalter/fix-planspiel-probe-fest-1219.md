@@ -10,8 +10,14 @@ valeur à choisir, « Probe » restait grise : `netz.signal.abwesenheit_offen.zu
 `netz.signal.einmal` (art « sperre » : règle fixe). Preuve qu'elles ne sont pas réglables : le catalogue généré (planspiel.gen.js) les ferme,
 et app-pruefen.mjs (mode non-O5) les compte déjà « fest ».
 
-**AN** : une ligne `netz.signal.*` fermée au catalogue (zu: true ou art « sperre ») est grise, non cliquable (« Schloss ») : la paie avec
-la phrase de la paie, la règle fixe avec « Feste Regel: hier nicht einstellbar. ». Aucune autre ligne du catalogue ne change (banc ③).
+Passe app-pruefen 1440 avec la clé AN (prod 0cfa530676) : même défaut sur org.haende, 6 lignes `autonomie.grenze.geld`, `.sonst`,
+`.stufe5`, `autonomie.verlauf.stufe3`, `.stufe4`, `autonomie.garde_fous` (art « sperre » : « Kein Regler: die Grenze ist im Server fest »).
+Sur tout le catalogue de la prod, exactement 11 lignes étaient ouvertes comme réglables alors que le catalogue les ferme
+(ces 10 + `autonomie.netz_skala`).
+
+**AN** : une ligne fermée au catalogue (zu: true ou art « sperre ») est grise, non cliquable (« Schloss ») : la règle fixe avec
+« Feste Regel: hier nicht einstellbar. », un signal de la paie (zu: true, règle « Lohn ») avec la phrase de la paie. Sur tout le
+catalogue, seules ces 11 lignes changent, toutes de « geste » à « grau » (banc ③).
 ④ n'est pas assoupli : ces lignes ne sont plus « réglables », elles sortent de la liste par le stand, pas par le banc.
 
 **Profil** : Büro-Profile mit Planspiel (Chefin, Master) — Anzeige „Schloss“ statt einer Zeile, die sich öffnet und nichts erlaubt.
