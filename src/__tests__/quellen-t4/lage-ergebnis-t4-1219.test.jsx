@@ -107,3 +107,17 @@ describe("⑤ lageErgebnis.js", () => {
     expect(/appTorSetzen|Setzen\(/.test(t)).toBe(false);
   });
 });
+
+describe("⑥ contrôle COORD : aucun import de leitstandPremium/modell.js dans src/modules/v2/** (hors bancs)", () => {
+  const MODELL = /(?:from\s+|import\s*\(\s*)["'][^"']*leitstandPremium\/modell(\.js)?["']/;
+  const alle = (d, o = []) => { for (const n of fs.readdirSync(d)) { const q = path.join(d, n); if (fs.statSync(q).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(q, o); } else if (/\.(m?js|jsx|tsx?)$/.test(n)) o.push(q); } return o; };
+  it("ni statique ni à la demande", () => {
+    const treffer = alle(path.join(WURZEL, "src/modules/v2")).filter((q) => MODELL.test(fs.readFileSync(q, "utf8"))).map((q) => path.relative(WURZEL, q));
+    expect(treffer).toEqual([]);
+  });
+  it("témoin : le motif attrape bien les deux formes", () => {
+    expect(MODELL.test('import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";')).toBe(true);
+    expect(MODELL.test('const m = await import("../../zwillingRegler/leitstandPremium/modell");')).toBe(true);
+    expect(MODELL.test('import { x } from "../../zwillingRegler/leitstandPremium/lageErgebnis.js";')).toBe(false);
+  });
+});
