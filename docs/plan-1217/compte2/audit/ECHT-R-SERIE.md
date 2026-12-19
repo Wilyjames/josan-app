@@ -47,7 +47,7 @@ Branche `reprise/c2-seul-echt-r-serie-1219` = essai `reprise/pose-1218-n-essai` 
 | R17 | v2/ansicht/nutzen/…/ecran-nutzen-1219.test.jsx (+4) | véhicule obtenu, lit échoue : idem (+ Fahrzeuge/Unterkünfte) | **REPLI KOPIE** |
 | R19 | v2/ausfuehrung/…/wirkung.test.js (+3) | lit 55 € → 70 € : montants, « nicht gemessen » en réel | **REPLI KOPIE** |
 | R23 | v2/recette/…/rejeu-1218.test.js | Wochenplan lu il y a 48 Std. : le lecteur réel dit « veraltet », l'écran NON (QuellenBand sans `jetzt`) ; avec le patch : « veraltet » | **BESOIN C1 (I161/01)** |
-| R25 | v2/messen/…/nutzen-18-6.test.js (+2) | lecteur NEUF `gedaechtnis/lesen/rechnungenEcht.js` (clé `concept:v2_rechnungen_echt_1219` AUS, fiche) sur les tables réelles `rechnungen` + `rechnung_zuordnungen` (SELECT seul) → écran `ansicht/rechnungen/RechnungenEcht.jsx` : « RE-1001 netto 1.000,00 € », imputations confirmées par Baustelle (le Vorschlag non confirmé n'impute rien), Storno = avoir entier, avoir sans facture signalé ; « Zahlungen: nicht gelesen » (aucune table des encaissements : le « pas de double encaissement » reste non mesurable) | **GETESTET-PRÊT** (écran non monté : hôte à choisir par le compte 1) |
+| R25 | v2/messen/…/nutzen-18-6.test.js (+2) | lecteur NEUF `gedaechtnis/lesen/rechnungenEcht.js` (clé `concept:v2_rechnungen_echt_1219` AUS, fiche) sur les tables réelles `rechnungen` + `rechnung_zuordnungen` (SELECT seul) → écran `ansicht/rechnungen/RechnungenEcht.jsx` : « RE-1001 netto 1.000,00 € », imputations confirmées par Baustelle (le Vorschlag non confirmé n'impute rien), Storno = avoir entier, avoir sans facture signalé ; encaissements (I161c) lus dans le registre Rechnungsausgang `app_state` `state:rechnreg` : « eingegangen 2.450,00 € brutto · offen 200,00 € », double encaissement mesuré (même facture deux fois, plus encaissé que facturé, stornée encaissée) ; registre absent → « Zahlungen: nicht gelesen » | **GETESTET-PRÊT** (écran non monté : hôte à choisir par le compte 1) |
 | R27 | v2/recette/…/rejeu-1218.test.js | confirmations connues : chemin de la confirmation via la semaine compactée (src/lib/woche.js, fichier de paie, non ouvert) | **REPLI KOPIE** |
 | R28 | v2/recette/…/rejeu-1218.test.js | changer de période pendant le calcul : aucun écran réel ne montre un calcul interrompu | **REPLI KOPIE** |
 | R35 | v2/ansicht/nutzen/…/ecran-nutzen-1219.test.jsx (+2) | navigateurs fermés pendant une échéance : côté serveur | **REPLI KOPIE** |
@@ -118,3 +118,45 @@ Rappel du bilan (règle 8) : « getestet » exige aussi la clé AN ou ALLUMER �
 
 Build factice (11 VITE_SUPABASE_* = https://faux.supabase.co) : code 0, 169 assets, seul hôte supabase : faux.supabase.co.
 Fichiers de paie : jamais ouverts ; `src/lib/woche.js` est seulement cité (importé par weekEinsaetzeCache.js, non ouvert).
+
+## 2ter. I161c — R25 : les encaissements réels et « pas de double encaissement » (19.12.2026)
+
+**Correction de mon relevé I161b (3)** : `rechnung_register_zeilen` n'est PAS lisible. Depuis 20261104100000_audit_q7_tote_kopien_revoke.sql
+(décision du propriétaire Q7), la table est révoquée pour anon/authenticated (REVOKE ALL) et marquée « OBSOLET … nicht lesen. Wahrheit:
+state:rechnreg (rows) ». 20261104060000 l'avait déjà constatée périmée (« netto NULL auf 8/8 »). La policy `ln.select` de 20260912160000:950
+ne sert donc plus à rien : sans GRANT, la lecture est refusée. Lire cette table reviendrait à afficher une copie fausse.
+
+**Fait** (même clé `concept:v2_rechnungen_echt_1219`, AUS, pas en prod ; SELECT seul ; aucune migration) :
+- Le lecteur lit la VRAIE source : `app_state` clé `state:rechnreg`. Les champs sont ceux que copiait la table : `nr, brutto, eingB,
+  offen, status` (20260912160000:1476-1488). Les droits de lecture sont ceux de 20261103180000:198, dont `ln.select`.
+  `rechnung_register_zeilen` n'est jamais appelée, et chaque scène du banc le vérifie.
+- « Zahlungen: nicht gelesen » est remplacé par la valeur réelle :
+  « Zahlungen (Rechnungsausgang, Stand …): eingegangen X € brutto · offen Y € · N Rechnungen ».
+  Les montants sont comptés en brut (eingB contre brutto), sans jamais mélanger net et brut.
+- Registre absent, illisible, sans ligne ou JSON cassé → « Zahlungen: nicht gelesen », jamais 0 €.
+- Double encaissement mesuré : un signal par facture, le montant compté une seule fois.
+  - `ZAHLUNG_DOPPELT_EINGEGANGEN` : même numéro deux fois « eingegangen » (casse et espaces normalisés).
+  - `MEHR_EINGEGANGEN_ALS_BERECHNET` : plus encaissé que facturé.
+  - `STORNIERT_UND_BEZAHLT` : facture stornée, dans le registre ou dans `rechnungen.storno`, avec un encaissement.
+- Profils Mitarbeiter, Einsatzleiter, Lohnbuchhaltung et sans profil : aucun appel au client, pas de « €», ni « Zahlungen », ni « eingegangen ».
+
+**Banc** `echt-r25-rechnungen-1219.test.jsx`, 10/10 en UTC et en Berlin, grep vide :
+
+| Scène | Ce qui est vérifié |
+|---|---|
+| ECHT | encaissements réels et 3 signaux |
+| FEHLT | 6 sources manquantes → « Zahlungen: nicht gelesen » |
+| Contre-épreuve | registre sans doublon → « kein doppelter Zahlungseingang », 0 signal ; registre en JSON texte lu pareil |
+| KOPIE forcée | rien lu, contrôle rouge |
+| AUS | client jamais appelé, rien rendu, aucun fichier de l'app n'importe le lecteur |
+| Profils | aucun appel, aucun montant |
+| Graphe d'import | aucun fichier de paie atteint |
+
+Mutations temporaires, code restauré après chacune :
+- seuil du signal de doublon cassé → 1 rouge ;
+- double compte de l'encaissement → 1 rouge.
+
+**Reste non mesurable** : la double facturation d'une même vacation, car l'imputation se fait par Baustelle.
+Lot N3 (20261213200100) : la date de paiement saisie dans la Zuordnung (bezahltAm, `state:rechnungzuordnung`) est une seconde source « bezahlt ».
+Elle n'est pas lue ici ; ce serait un BESOIN si C1 la veut.
+
