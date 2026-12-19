@@ -1,4 +1,4 @@
-# concept:v2_lektion_revision_1219 — V2 · Gedächtnis · un seul libellé pour le signal `lektion_revision` (compte 2, lot I155c A13-CLE)
+# `concept:v2_lektion_revision_1219` — V2 · Gedächtnis · un seul libellé pour le signal `lektion_revision` (compte 2, lot I155c A13-CLE)
 
 **Profil** : Einsatzleitung und Statistik (Empfänger des Signals `lektion_revision`, `LEKTION_SIGNAL.an`); kein eigener Bildschirm, reiner Text des Signals und der fälligen Lektionen (`src/modules/v2/gedaechtnis/voreinstellung.js`). Heute zeigt kein Bildschirm der App diesen Text.
 
@@ -17,7 +17,7 @@ Pourquoi « Revision » : concept 15.2 « la date de révision et le responsable
 (« Am Revisionstag ») et `propagation/signalEintraege.js` (clé `concept:v2_signal_eintraege_1219`) disent déjà « Revision ».
 « In Prüfung » est un STATUT du registre (`gedaechtnis/kette.js`, compte 1), autre sens. Rapport : `docs/plan-1217/audit/403-RELANCE-N2.md` ③.
 
-## Valeurs par défaut posées (sources)
+## Standardwerte (sources)
 Aucune valeur à régler : le seul choix est le mot, pris au concept 15.2 et à `propagation/signalEintraege.js` (source citée ci-dessus).
 
 ## Signaux
