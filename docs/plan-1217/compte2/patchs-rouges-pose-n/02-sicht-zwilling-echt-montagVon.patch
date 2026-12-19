@@ -1,0 +1,13 @@
+diff --git a/src/modules/v2/ansicht/zwilling/echt.js b/src/modules/v2/ansicht/zwilling/echt.js
+index 40b8240e55..71b3a97244 100644
+--- a/src/modules/v2/ansicht/zwilling/echt.js
++++ b/src/modules/v2/ansicht/zwilling/echt.js
+@@ -14,7 +14,7 @@
+ import { realZustand } from "../../ziel/lesen/realZustand.js";
+ import { strategieVergleich } from "../../ziel/strategie.js";
+ import { plusTage } from "../../kern/index.js";
+-import { montagVon } from "../../anschluss/echt.js";
++import { berlinTeile } from "../../kern/index.js"; const montagVon = (w) => { if (!w || !w.monday) return ""; const d = new Date(w.monday); return Number.isNaN(d.getTime()) ? "" : berlinTeile(Math.floor(d.getTime() / 60000)).tag; };   // = anschluss/echt.js montagVon, à l'identique (banc sicht-1218 ④ : hors anschluss, pas d'import de echt.js)
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ // fix:v2_wochen_montag_1218 (fenêtre DOSSIER, 18.12 ; bug réel trouvé par le compte 2, C2-RELECTURE-C2-ECRANS B-I1) : l'app range
