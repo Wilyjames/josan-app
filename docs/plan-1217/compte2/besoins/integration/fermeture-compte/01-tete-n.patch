@@ -1,0 +1,16 @@
+diff --git a/src/modules/v2/ansicht/__tests__/fermeture-1219.test.jsx b/src/modules/v2/ansicht/__tests__/fermeture-1219.test.jsx
+index ef2167e7fb..6cf545325c 100644
+--- a/src/modules/v2/ansicht/__tests__/fermeture-1219.test.jsx
++++ b/src/modules/v2/ansicht/__tests__/fermeture-1219.test.jsx
+@@ -153,7 +153,10 @@ describe("fix:v2_fermeture_1219 · ⑥ gardes", () => {
+     "src/modules/v2/ansicht/vergleich.js", "src/modules/v2/ansicht/V2Vergleich.jsx", "src/modules/v2/ansicht/choix/choixWelt.js",
+     "src/modules/v2/modell/ressourcen.js", "src/modules/v2/ansicht/karte/modell.js"];
+   it("V2LageVoll.jsx, lage/modell.js, V2Vergleich.jsx, vergleich.js, choixWelt.js, ressourcen.js, zeit/lage.js, karte : aucune ligne ajoutée", () => {
+-    for (const d of DATEIEN) expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length);
++    // FERMETURE-COMPTE (I144) : choixWelt.js a reçu des lignes APRÈS le départ du lot, par d'autres lots livrés (C2-ABWAEGUNG-RANG 4de90cd5d8 : +2) :
++    // compte exact nommé ; les 7 autres fichiers restent comparés à la base, ligne pour ligne.
++    const APRES = { "src/modules/v2/ansicht/choix/choixWelt.js": 87 };
++    for (const d of DATEIEN) expect(lies(d).split("\n").length, d).toBe(APRES[d] ?? basis(d).split("\n").length);
+   });
+   it("nouveaux fichiers (fermeture.js, lage/gruppen4.js) : pas de <select>, pas de px, pas de paie, aucune écriture ; gruppen4 sans import", () => {
+     for (const d of ["src/modules/v2/ansicht/fermeture.js", "src/modules/v2/ansicht/lage/gruppen4.js"]) {
