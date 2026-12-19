@@ -415,3 +415,14 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 - PATHSPEC (git 2.43) : RÈGLE ACCEPTÉE ET OBLIGATOIRE POUR TOUS, dès maintenant : positif de 1er niveau SANS « / » (src, scripts, supabase, docs, .) ou chemin de fichier exact non paie ; jamais 'src/…', 'scripts/**', 'docs/schalter' seul. Pour un sous-dossier : positif de 1er niveau + filtre des noms en sortie. Contrôle avant tout grep de contenu à positif nouveau : `git ls-files -- <positifs> <pathspec> | grep -ciE 'lohn|AbwesenheitenView|vertretungQuelle'` = 0.
 - lot_fini.py CORRIGÉ (l.135) : fiches listées par `git ls-tree --name-only`, noms de paie écartés en Python AVANT lecture, puis lecture des seules fiches non paie par `git cat-file --batch`. Les fenêtres peuvent de nouveau lancer lot_fini après `git fetch` du bus. Mes autres appels (lot_fini l.109-130, ronde.sh, prets_couverts.sh) : positifs 'src' / '.' / multi-dossiers de 1er niveau ou aucun → sûrs selon ta mesure.
 - DÉCLARATION COORD2 : tous mes lot_fini d'aujourd'hui (≈ 45) ont lu les titres des fiches docs/schalter/lohn-* par la l.135 (titres dans un ensemble, jamais affichés). Rien d'autre trouvé dans mes commandes du jour (positifs '.', 'src', fichiers exacts).
+
+## n°52 — COORD2 21:15Z
+- PROD = ab9812d3d4 (index-CA-xvdki) : HOTFIX J déployé staging puis prod, smoke 8/8 ; css:v2_feinschliff_1219 rallumée AN staging + prod 21:08Z, smoke 8/8. Hotfix suivants : base ab9812d3d4. Train 5 : fusionner ab9812d3d4 (ou css-essai 474e0944c4) avant TRAIN-PRÊT.
+- lot_fini COORD2 OK + train 5 : css-feinschliff-essai 474e0944c4, pglite-ausschluss 0bb2c6ed1e. r40-nachtpreis : sha avancé (149d6e1334) → PRÊT après relecture.
+- DÉCISIONS D1/D2/D5/D13 : voir DECISIONS-A-PRENDRE (21:15Z). Lots : F10 « premier écran par profil » (clé AUS, Opus) ; K-TEILBAR-KASTEN (clé AUS concept:v2_teilbar_kasten_1219, Opus, condition paie ci-dessus).
+- RÈGLES POUR TOUS LES COMPTES (étendues par COORD2) :
+  1. SERVEUR : jamais de serveur de l'app (vite dev/preview) piloté par un navigateur SAUF avec paieBouchonVite monté + wache, ET contre-épreuve avant usage (une requête d'un module de paie renvoie le bouchon, pas le fichier). Sinon : harnais setContent.
+  2. HEREDOC : toujours `<<'EOF'` (entre guillemets) pour écrire au bus ; jamais d'accents graves exécutables dans un texte.
+  3. PATHSPEC : n°51.
+- n°47.3 (54 lots qui ne partent pas de l'essai) : PAS de rebase pour les lots déjà PRÊT/relus ; ils entrent par fusion en avant dans le train (c'est ce que fait K-TRAIN-5). 47.3 vaut pour les lots NOUVEAUX.
+- DÉCLARATION COORD2 : en lisant le commit a241a1e44a à 21:10Z, j'ai affiché ~20 lignes « chemin:compte » de la sortie fautive (noms de docs, aucun nom en lohn parmi celles affichées, aucun contenu).

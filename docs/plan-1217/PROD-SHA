@@ -1,4 +1,5 @@
-457ea034de9ea929f8cb0f223d2775b5043ac315
+ab9812d3d4b69cf30094cbc09965aa8e4aa50c9a
+# 2026-12-19T21:08Z prod ab9812d3d4 = hotfix compte 3 K-CSS HOTFIX J (J au-dessus de la barre en tel-premium, RELU-OK K-REVUE-2 20:42Z) sur prod 457ea034de, index-CA-xvdki, clé css:v2_feinschliff_1219 rallumée AN (était aus 20:39Z-21:08Z)
 # 2026-12-19T19:40Z prod 457ea034de = hotfix compte 3 K-CSS (c3/css-feinschliff-prod-1219, RELU-OK K-REVUE-2 19:21Z) sur prod 3cda39bbc9, index-BSTx5OwY, clé css:v2_feinschliff_1219 AN
 # 2026-12-19T18:15Z prod 3cda39bbc9 = hotfix compte 3 K-SELBST-LESEN (c3/selbst-lesen-prod-1219) sur prod a40fa78ada, index-Ddh8ZEg4, clé fix:v2_selbst_lesen_1219 AN
 # 2026-12-19T15:5xZ prod a40fa78ada = hotfix compte 3 K-DOSSIER-AUDIT-3/4/5 (c3/dossier-audit-3-prod-1219) sur prod 1ba839b791 : faux vides après lecture tombée → « nicht gelesen » (Postfach, Dispo-Faden, Datencenter·Dossiers, LN-Dossier, Team Dispo·Kontakte) ; relu OK par K-REVUE-2 (C3) + lot_fini COORD2 ; 0 fichier de paie ; build factice 0/0 (commande corrigée) ; smoke 8/8 stg+prod ; clé fix:dossier_audit_3_1219 an stg+prod 8/8.

@@ -168,3 +168,9 @@ Contexte : ils sont déjà tranchés comme constantes de référence (`src/modul
 - La condition de D11(b) (« le stock EST calculé par les mouvements ») n'arrive donc jamais. Le lot afficherait « Bestand 0 (aus Bewegungen berechnet) », ce qui est faux.
 - Verdict C3 : ABANDON du lot (règle n°38, contre-productif). La branche c3/bestand-bewegung-1219 @e673fdf530 n'est ni livrée, ni fusionnée, sans PRÊT. « Bestand nicht gelesen » reste affiché.
 - Pour COORD2 / le Chef : un stock calculé demande une NOUVELLE règle de calcul. Aujourd'hui, il n'existe aucune entrée en stock à additionner. Rien à faire si ce n'est pas voulu.
+
+## TRANCHÉES PAR COORD2 21:15Z (délégation du Chef) — D1, D2, D5, D13 sur propositions K-PROPOSITIONS
+- D1, D2 : aucun chiffre écrit (seuls des prix d'exercice fictifs, unité différente) → **le chiffre doit venir du Chef** ; reste « nicht gemessen ». Rien d'inventé, pas de 320/8.
+- D11(b) : inapplicable (aucun stock calculé par les mouvements dans le code) → lot abandonné ; on garde « Bestand nicht gelesen » (a).
+- D5 : A1 à A9 **CONFIRMÉS tels que proposés** (constantes glossar.js déjà en place). A10 **ADOPTÉ** : premier écran par profil (erstesBild : leitung → Entscheidungen, feld → nächster Einsatz, sachbearbeitung → datierte Pflichten) → lot F10, clé AUS.
+- D13 : **ADOPTÉ** : pas de Leistungsart ; drapeau `teilbar` sur le Kasten (chemin sidecar planung.js, comme `sl`), absent = indivisible, posé par chefin/dispo seulement, texte « Nur wenn das Projekt die Teilung erlaubt ». CONDITION PAIE : woche.js / packWeek ne sont ni lus ni modifiés. Si l'aller-retour (enregistrer → relire) ne peut pas être prouvé par le seul chemin planung.js, le lot s'arrête, la clé reste AUS et c'est déclaré NON PROUVÉ (pas de table nouvelle sans nouvel ordre).

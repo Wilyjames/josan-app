@@ -38,3 +38,7 @@ c3/empreintes-calculees-1219	13f310d0d4	train 5 (lot_fini COORD2 OK 19:51Z)	n°4
 c3/pglite-ausschluss-1219	3a3fde569d	train 5 (lot_fini COORD2 OK 21:00Z)	n°48
 c3/bancs-r1r2-1219	ba2d2d4cdd	train 5 (lot_fini COORD2 OK 20:03Z)	n°48
 c3/bancs-r1r2-1219	7ab0f5eefc	EN COURS (lot_fini C3 OK 20:09Z, PRÊT train 5 attendu dans PRETS.md)	n°47
+c3/css-feinschliff-prod-1219	ab9812d3d4	DÉPLOYÉ en prod 21:08Z	n°52
+c3/css-feinschliff-essai-1219	474e0944c4	train 5 (lot_fini COORD2 OK 21:10Z)	n°52
+c3/pglite-ausschluss-1219	0bb2c6ed1e	train 5 (lot_fini COORD2 OK 21:10Z)	n°52
+c3/css-feinschliff-essai-1219	474e0944c4	train 5 (lot_fini COORD2 OK 21:10Z)	n°52
