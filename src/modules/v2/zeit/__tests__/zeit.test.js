@@ -332,6 +332,9 @@ describe("pureté, paie, AUS", () => {
     "src/modules/bestaetigung/hooks.js": ["quellen/bestaetigungVersion.js"],   // A15 #107 : fix:bestaetigung_version_1219 AUS = rien déposé, même Map (banc bestaetigung-version-marken-a15-1219 ④)
     "src/supabase.js": ["kern/appTor.js"],   // A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
     "src/components/FaulerBildschirm.jsx": ["kern/appTor.js"],   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+    // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
+    // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).
+    "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
