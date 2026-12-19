@@ -9,6 +9,7 @@
 //   ④ mêmes droits : ACL, security definer, search_path identiques au corps d'avant ; aller → inverse → aller à l'identique.
 //  Monde : _welt.js (pose n). Données inventées. À lancer en TZ=UTC et TZ=Europe/Berlin.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
@@ -65,9 +66,9 @@ describe("R33 · 20261218595600 fermée par sa clé fix:ereignis_frist_vorwaerts
 
   it("② clé AUS (absente ou « aus ») : même résultat que le corps d'avant (inverse), fait par fait", async () => {
     await schluessel(null);
-    await W.exec(fs.readFileSync(INV, "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync(INV, "utf8")));
     const vorher = await szenario("r33vorher");
-    await W.exec(fs.readFileSync(MIG, "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     for (const [wert, ref] of [[null, "r33aus"], ["aus", "r33aus2"], [true, "r33aus3"]]) {
       await schluessel(wert);
       const jetzt = await szenario(ref);
@@ -90,11 +91,11 @@ describe("R33 · 20261218595600 fermée par sa clé fix:ereignis_frist_vorwaerts
 
   it("④ mêmes droits que le corps d'avant ; aller → inverse → aller à l'identique", async () => {
     const mit = await def(), rMit = await rechte();
-    await W.exec(fs.readFileSync(INV, "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync(INV, "utf8")));
     const rOhne = await rechte();
     expect(rMit).toEqual(rOhne);
     expect(rMit.sd).toBe(true);
-    await W.exec(fs.readFileSync(MIG, "utf8"));
+    await W.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     expect(await def()).toBe(mit);
     expect(await rechte()).toEqual(rMit);
   });

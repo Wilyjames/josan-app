@@ -18,6 +18,7 @@
 //  ⑦ la bascule (20261022000500) sort `app_state` de la publication ;
 //  ⑧ et elle REFUSE de se poser si le signal n'est pas publié.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -57,7 +58,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   // La bascule se joue à part, dans ⑦ : toutes les autres passent ici.
   for (const f of migrationsListe().filter((x) => x !== BASCULE)) await spielen(db, f);
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   await db.exec(`
     insert into auth.users (id, email) values
@@ -170,7 +171,7 @@ describe("CPU 21.10 ⑦ et ⑧ · la bascule, à part", () => {
   });
 
   it("⑦ posée, elle sort app_state de la publication et le signal y reste", async () => {
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, BASCULE), "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, BASCULE), "utf8"))));
     expect(await publiziert("app_state"), "app_state est sorti").toBe(false);
     expect(await publiziert("app_state_signal"), "le signal reste").toBe(true);
   });

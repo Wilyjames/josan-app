@@ -10,6 +10,7 @@
 //  refusé (42501) pour les autres — aucune ablehnung nouvelle sur un geste
 //  normal. Puis ce que la règle ferme, et le ROUGE sans la migration.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import { emptyBlock } from "../../lib/woche.js";
@@ -194,9 +195,9 @@ describe("ce que la règle ferme", () => {
     const q = "select bereich, recht, regel from public.app_state_teilrecht where grundschluessel = 'state:dokumente' order by bereich";
     // 12.11 (M3.ln-ordre) : une migration postérieure (20261112432100 umlauf-natur, 432110 W6) affine ces parts ;
     // « rejouable » = rejouer 030200 deux fois donne la même chose (le premier tour remet sa forme à elle).
-    await db.exec(fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     const vor = (await db.query(q)).rows;
-    await db.exec(fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${MIGRATION}`, "utf8")));
     expect((await db.query(q)).rows).toEqual(vor);
   });
 });

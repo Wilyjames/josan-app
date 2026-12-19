@@ -14,6 +14,7 @@
 //  Lecture seule hors PGlite : rien ne sort de la machine.
 //    node scripts/w4/lese-perf-bank.mjs
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -48,9 +49,9 @@ async function bauen(mitPerf) {
   await db.exec(SUPABASE_DEKOR);
   for (const f of liste()) {
     if (!mitPerf && f.startsWith(PERF)) continue;
-    await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8")));
+    await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8"))));
   }
-  await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase", "seed.sql"), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", "seed.sql"), "utf8")));
   await db.exec(`grant usage on schema public to authenticated, anon;
     grant select, insert, update, delete on all tables in schema public to authenticated;`);
   await db.query("insert into auth.users (id, email) values ($1, 'master@perf.test')", [MASTER]);

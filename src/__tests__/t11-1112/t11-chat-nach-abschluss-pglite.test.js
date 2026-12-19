@@ -7,6 +7,7 @@
 //  ③ EIN : J+29 écrit, J+31 refusé côté serveur ; délai réglable ; quittance de lecture et Disposition non jugées ;
 //  ④ rejouable, ROLLBACK.   DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -102,7 +103,7 @@ describe("T11 · serveur : fil d'une Baustelle terminée, écriture encore N jou
   });
 
   it("④ rejouée : même résultat ; ROLLBACK : J+31 passe de nouveau", async () => {
-    await mit.exec(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8"));
+    await mit.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")));
     await setzen(mit);
     expect(await ma(mit, K31, schreibt("m-rejeu"))).toBe("42501");
     await mit.exec("drop trigger if exists trg_15c_chat_nach_abschluss on public.app_state; select public.dokumente_probe_wachen_angleichen(); drop function if exists public.chat_nach_abschluss_garde();");

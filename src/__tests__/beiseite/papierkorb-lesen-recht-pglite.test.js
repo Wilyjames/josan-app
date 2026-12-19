@@ -14,6 +14,7 @@
 //  ROT OHNE DEN FIX : K3_A5_OHNE=1 (die Basis ohne die Migration).
 // ============================================================
 /* global process */
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -47,7 +48,7 @@ const traeger = async (recht) => (await q("select rolle::text r from public.role
 beforeAll(async () => {
   db = await r32Base({ ohne: [MIGRATION] });
   vorherZeilen = await zeilen();
-  if (!OHNE) await db.exec(readFileSync(path.join(process.cwd(), "supabase", "migrations", MIGRATION), "utf8"));
+  if (!OHNE) await db.exec(__anwenden(() => readFileSync(path.join(process.cwd(), "supabase", "migrations", MIGRATION), "utf8")));
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.k3a5@test`]);
@@ -119,7 +120,7 @@ describe("④ keine Rollenbindung mehr", () => {
 describe("⑤ ein zweiter Lauf legt Entzogenes nicht wieder an", () => {
   it("nach dem Entzug (③) : Migration erneut → verwaltung bleibt ohne Recht", async () => {
     expect(await traeger(RECHT)).toEqual(["administrator"]);
-    await db.exec(readFileSync(path.join(process.cwd(), "supabase", "migrations", MIGRATION), "utf8"));
+    await db.exec(__anwenden(() => readFileSync(path.join(process.cwd(), "supabase", "migrations", MIGRATION), "utf8")));
     expect(await traeger(RECHT)).toEqual(["administrator"]);
     expect(await liest("verwaltung")).toBe(false);
   });

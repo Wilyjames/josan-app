@@ -1,6 +1,6 @@
 // ============================================================
 //  GARDE DE PAIE COMMUNE DES SCRIPTS (C, 19.12.2026, ordre COORD 06:52Z) — aucun outil ne lit la paie.
-//  Un chemin de paie est reconnu par son NOM (jamais par son contenu) : lohn*, lohnsaetze*, src/lib/lohn*,
+//  Un chemin de paie est reconnu par son NOM (jamais par son contenu) : « lohn » N'IMPORTE OÙ dans le chemin (C2 1219e), lohn*, lohnsaetze*, src/lib/lohn*,
 //  src/modules/lohn/**, AbwesenheitenView.jsx, woche.js, vertretungQuelle.js, lohnPruefung.js, maLohnSicht.js
 //  (docs/schalter/lohn-* compris, par lohn*).
 //  `gardeFs(fs)` rend un objet fs où :
@@ -13,10 +13,34 @@
 import path from "node:path";
 
 export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+/** C2 1219e : l'ANCIENNE règle étroite, gardée SEULEMENT pour l'exemption « ce banc EST de la paie » du setup
+ *  (src/__tests__/setup-paie-wache.mjs) : avec la règle large, tout banc dont le nom contient « lohn » serait exempté = affaiblissement. */
+export const PAIE_REGEL_ENG = PAIE_REGEL;
 
 const norm = (p) => String(p && p.href ? new URL(p.href).pathname : p).split(path.sep).join("/");
-/** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul. */
-export const istPaie = (p) => PAIE_REGEL.test(norm(p));
+
+// ---------- C2 1219e (ordre COORD2 13:30Z/13:38Z) : « lohn » N'IMPORTE OÙ dans le chemin = paie (refus de lecture) ----------
+// L'ancienne règle ne prenait qu'un nom qui COMMENCE par lohn (bLohnC.js, x-lohn-y.md, austrittLohnGlocke.js passaient).
+// Règle large : /lohn/i sur le chemin ENTIER, sauf
+//   · une migration ou son inverse (supabase/migrations|rollback/<fichier>) : elle reste à istPaieMigration + anwendenOhneLesen
+//     (sinon gardeFs la cacherait aux mondes PGlite, qui perdraient leur schéma) ;
+//   · faux positifs « …lOhne… » : LISTE FERMÉE de chemins EXACTS (règle COORD2 13:18Z), et seulement si le reste du chemin
+//     n'a pas de « lohn ».
+export const LOHN_BREIT = /lohn/i;
+export const OHNE_AUSNAHMEN = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const MIG_DATEI = /(^|\/)supabase\/(migrations|rollback)\/[^/]+$/;
+const lohnBreit = (n) => {
+  if (!LOHN_BREIT.test(n)) return false;
+  const mig = MIG_DATEI.exec(n);
+  if (mig && !LOHN_BREIT.test(n.slice(0, mig.index + mig[1].length))) return false;   // migration : istPaieMigration
+  const k = path.posix.normalize(n);   // « src//modules/… », « a/../b » : la forme canonique (pour l'exception seulement)
+  for (const a of OHNE_AUSNAHMEN) if ((k === a || k.endsWith("/" + a)) && !LOHN_BREIT.test(k.slice(0, k.length - a.length)) && !LOHN_BREIT.test(n.slice(0, n.lastIndexOf("/") + 1))) return false;   // ni dans la forme canonique ni dans le chemin brut (« lohn/../ » reste de la paie)
+  return true;
+};
+/** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul : ancienne règle OU « lohn » n'importe où (règle large). */
+export const istPaie = (p) => { const n = norm(p); return PAIE_REGEL.test(n) || lohnBreit(n); };
+/** L'ancienne règle étroite seule (exemption « banc de paie » du setup ; jamais pour un refus de lecture). */
+export const istPaieEng = (p) => PAIE_REGEL_ENG.test(norm(p));
 
 export class PaieGelesen extends Error {
   constructor(p) { super(`garde de paie : lecture refusée (${norm(p).split("/").pop()})`); this.code = "PAIE"; }
@@ -75,12 +99,38 @@ function zerlegen(cmd, args) {
   if (args === undefined || !Array.isArray(args)) { const teile = String(cmd).trim().split(/\s+/); return { bin: teile[0], argv: teile.slice(1) }; }
   return { bin: String(cmd), argv: args.map(String) };
 }
-function vorher({ bin, argv }, input) {
+// C 1219d (rappel COORD2 11:39Z, incident QUELLEN) — sous le SURVEILLANT (gardeKind(cp, …, { pathspecStreng: true })) un `git grep`
+// n'est permis que si ses pathspecs EXCLUENT la paie (« :(exclude,icase,glob)**/lohn* », tout dossier *lohn*
+// « :(exclude,icase,glob)**/*lohn*/** » — src/__tests__/app-audit-lohn-*/ compris —, et « :!src/lib/woche.js »), ou s'il ne vise QUE des chemins dont aucun nom
+// de fichier n'est de la paie (git ls-files : des NOMS, jamais un contenu). Sinon : refusé avant de partir.
+const AUSSCHLUSS = (a) => /^:(\([^)]*exclude[^)]*\)|!|\^)/.test(a);
+function grepPathspecsOk(argv, lsFiles) {
+  const i = argv.indexOf("grep"); const rest = argv.slice(i + 1);
+  const dd = rest.indexOf("--");
+  let specs;
+  if (dd >= 0) specs = rest.slice(dd + 1);
+  else {
+    const mitE = rest.some((a) => a === "-e" || a === "-f" || /^--(regexp|file)(=|$)/.test(a));
+    const pos = []; for (let k = 0; k < rest.length; k++) { const a = rest[k]; if (a === "-e" || a === "-f" || a === "--and" || a === "--or") { if (a === "-e" || a === "-f") k++; continue; } if (a.startsWith("-")) continue; pos.push(a); }
+    specs = (mitE ? pos : pos.slice(1)).filter((a) => AUSSCHLUSS(a) || a.includes("/") || a.includes("*") || a.includes("."));   // un rev (HEAD, sha) n'est pas un chemin
+  }
+  const aus = specs.filter(AUSSCHLUSS), ein = specs.filter((a) => !AUSSCHLUSS(a));
+  const hat = (re) => aus.some((a) => re.test(a));
+  const voll = hat(/icase[^)]*\)\*\*\/lohn\*$|^:\([^)]*icase[^)]*glob[^)]*\)\*\*\/lohn\*$|^:\([^)]*glob[^)]*icase[^)]*\)\*\*\/lohn\*$/)
+    && hat(/icase[^)]*\)\*\*\/\*lohn\*\/\*\*$|^:\([^)]*glob[^)]*icase[^)]*\)\*\*\/\*lohn\*\/\*\*$/)   // tout DOSSIER *lohn* (src/modules/lohn, src/__tests__/app-audit-lohn-*/…)
+    && hat(/src\/lib\/woche\.js$/);
+  if (voll) return true;
+  if (!ein.length) return false;                                   // tout l'arbre sans exclusion complète
+  if (ein.some((a) => istPaieStreng(a))) return false;
+  const namen = lsFiles(ein); return !namen.some((n) => istPaieStreng(n));
+}
+function vorher({ bin, argv }, input, streng = null) {
   const name = bin.split("/").pop();
   if (name === "git") {
     const sub = argv.find((a) => !a.startsWith("-")) || "";
     if (!INHALT_GIT.has(sub) || (sub === "log" && !argv.some((a) => /^(-p|-u|--patch|-L.*|--word-diff.*|--full-diff)$/.test(a)))) return { name, sub: sub === "log" ? "log-meta" : sub };   // log sans patch : métadonnées seules
     const erlaubt = globalThis[ANWENDEN] === true;
+    if (streng && sub === "grep" && !grepPathspecsOk(argv, streng)) throw new PaieKind("git grep sans exclusion de la paie (pathspec :(exclude,icase,glob)**/lohn* …)");
     for (const a of argv) if (pfadartig(a) && vise(a) && !(erlaubt && !istPaie(a.slice(a.indexOf(":") + 1)))) throw new PaieKind(`git ${sub} ${a.split("/").pop()}`);
     if (sub === "cat-file" && input != null) for (const z of String(input).split("\n").filter(Boolean)) {
       const code = istPaie(z.slice(z.indexOf(":") + 1)) || paieBlobs.has(z.trim() + "#code");
@@ -120,7 +170,8 @@ function nachher(k, out) {
     if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`);
   }
 }
-export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
+export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = false, pathspecStreng = false } = {}) {   // aktiv() faux → passe tel quel (banc de paie lui-même)
+  const lsRoh = cp.execFileSync; const streng = pathspecStreng ? (specs) => String(lsRoh.call(cp, "git", ["ls-files", "-z", "--", ...specs], { encoding: "utf8", maxBuffer: 1 << 28 })).split("\0").filter(Boolean) : null;
   const syncs = { execFileSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}],
     execSync: (c, o) => [zerlegen(c), o || {}],
     spawnSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}] };
@@ -128,7 +179,7 @@ export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = fals
     const orig = cp[n];
     cp[n] = function (...r) {
       if (!aktiv()) return orig.apply(this, r);
-      const [c, o] = parse(...r); const k = vorher(c, o.input);
+      const [c, o] = parse(...r); const k = vorher(c, o.input, streng);
       let res = orig.apply(this, r);
       if (versteckt) { const roh = n === "spawnSync" ? res && res.stdout : res; const v = verstecken(k, roh); if (v !== undefined) { if (n === "spawnSync") res = { ...res, stdout: v }; else res = v; } }
       nachher(k, n === "spawnSync" ? res && res.stdout : res);
@@ -137,7 +188,7 @@ export function gardeKind(cp, aktiv = () => true, { verstecken: versteckt = fals
   }
   for (const n of ["execFile", "exec", "spawn"]) {
     const orig = cp[n];
-    cp[n] = function (f, a, ...r) { if (aktiv()) vorher(n === "exec" ? zerlegen(f) : zerlegen(f, Array.isArray(a) ? a : [])); return orig.call(this, f, a, ...r); };
+    cp[n] = function (f, a, ...r) { if (aktiv()) vorher(n === "exec" ? zerlegen(f) : zerlegen(f, Array.isArray(a) ? a : []), undefined, streng); return orig.call(this, f, a, ...r); };
   }
   return cp;
 }
@@ -151,17 +202,18 @@ const relDepot = (p) => { const a = path.resolve(norm(p)).split(path.sep).join("
 export const istPaieStreng = (p) => { const r = relDepot(p); return istPaie(p) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || LOHN_SEGMENT.test(r); };
 /** gardeFs avec istPaieStreng : un parcours (readdirSync/readdir/promises.readdir, récursif compris) ne voit AUCUNE entrée de paie,
  *  existsSync la dit absente, toute lecture (readFileSync, readFile, openSync, createReadStream, promises.readFile) d'un chemin de paie LÈVE. */
-export function gardeFsStreng(fs) {
-  const lesen = (orig) => function (p, ...r) { if (typeof p !== "number" && istPaieStreng(p)) throw new PaieGelesen(p); return orig.call(this, p, ...r); };
+export function gardeFsStreng(fs, { migrationen = false } = {}) {   // migrationen : un banc qui BALAIE le texte des migrations ne voit ni ne lit une migration *lohn* (COORD2 11:58Z)
+  const istPaieStreng_ = migrationen ? (p) => istPaieStreng(p) || istPaieMigration(p) : istPaieStreng;
+  const lesen = (orig) => function (p, ...r) { if (typeof p !== "number" && istPaieStreng_(p)) throw new PaieGelesen(p); return orig.call(this, p, ...r); };
   const dirStr = (d) => (d && d.href ? new URL(d.href).pathname : Buffer.isBuffer(d) ? d.toString() : String(d));
   const pfad = (d, e) => (typeof e === "string" ? path.join(dirStr(d), e) : Buffer.isBuffer(e) ? path.join(dirStr(d), e.toString())
     : e && typeof e.name === "string" ? path.join(String(e.parentPath || e.path || dirStr(d)), e.name) : dirStr(d));
-  const ohne = (d, ein) => (Array.isArray(ein) ? ein.filter((e) => !istPaieStreng(pfad(d, e))) : ein);
+  const ohne = (d, ein) => (Array.isArray(ein) ? ein.filter((e) => !istPaieStreng_(pfad(d, e))) : ein);
   return {
     ...fs,
     readdirSync: (d, ...r) => ohne(d, fs.readdirSync(d, ...r)),
     readdir: (d, ...r) => { const cb = r.pop(); return fs.readdir(d, ...r, (err, ein) => cb(err, ohne(d, ein))); },
-    existsSync: (p) => !istPaieStreng(p) && fs.existsSync(p),
+    existsSync: (p) => !istPaieStreng_(p) && fs.existsSync(p),
     readFileSync: lesen(fs.readFileSync),
     readFile: lesen(fs.readFile),
     openSync: lesen(fs.openSync),
@@ -169,3 +221,8 @@ export function gardeFsStreng(fs) {
     promises: { ...fs.promises, readFile: lesen(fs.promises.readFile), readdir: async (d, ...r) => ohne(d, await fs.promises.readdir(d, ...r)) },
   };
 }
+
+// ---------- cadres d'erreur (C 1219d, incident RECETTE / COORD2 11:35Z) ----------
+/** Filtre vitest `test.onStackTrace` : un cadre de pile dont le fichier est de la paie (istPaieStreng) est RETIRÉ ; vitest n'en imprime
+ *  donc ni la ligne ni le cadre de code (5 lignes du fichier). Rend false pour retirer. */
+export const paieStackFilter = (_err, frame) => !istPaieStreng(String((frame && frame.file) || "").replace(/^file:\/\//, ""));

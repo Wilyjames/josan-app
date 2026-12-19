@@ -273,3 +273,60 @@ Leur objet est la paie ou un fichier nommé de paie : ils ne prouvent rien sans 
   - v2/zeit/maxalter-1219 : maxalter.mjs --check, le Beleg neuLesen (src/modules/v2/anschluss/zusatz.js:18) a bougé.
 - aus-octet-global-1219 : rouge avant, VERT sur l'état livré (corrigé dans l'essai).
 - liens 11/11 UTC+Berlin après régénération de LIENS-LAUF-4.json par liens.mjs sous wache.
+
+## 2e passe (COORD2 11:35–11:58Z) — état @1219d après a3deb09031
+
+### ① Migrations de paie (faille trouvée par le compte 3)
+- Règle : une migration ou un inverse dont le NOM contient « lohn » (supabase/(migrations|rollback)/, toute casse, istPaieMigration) n'est LUE que dans anwendenOhneLesen (le texte va au moteur PGlite). Toute autre lecture est REFUSÉE, par le surveillant ET par le setup de la suite.
+- PAIE_REGEL / istPaie ne sont PAS étendus aux migrations : la garde CACHE aux parcours tout ce qu'istPaie voit, les mondes PGlite perdraient leur schéma (décision COORD 07:14Z : appliquer n'est pas lire).
+- 174 lectures « readFileSync → db.exec » enveloppées (scripts/c2-paie/mig-anwenden.mjs) + _pglite-dekor (droits de colonne appliqués), audit-droits/_welt.js ; rechte-saat.mjs et n1-fehler-wortschatz.mjs écartent une migration *lohn* par son nom ; 56 bancs qui balaient le texte des migrations : gardeFsStreng(fs, { migrationen: true }) (codemod --mig).
+- Contre-épreuve : paie-garde-mig-grep-1219d ① (lecture REFUSÉE, application permise). pupitre-1217 10/10, 0 paie.
+- Mesure : 371 bancs concernés (boucles sur les migrations, migrations *lohn* nommées, fichiers enveloppés), sous le nouveau surveillant. Restent 34 rouges : 7 rouges AUSSI sur l'essai 2b0364e542 sans 1219d, et 27 ROUGES-GARDE NOUVEAUX (verts sans 1219d) : ils lisent le texte d'une migration *lohn* hors application. À corriger par un filtre par NOM, ou NON PROUVÉ si leur preuve est dans la paie :
+  - src/__tests__/a2-sql-mineurs-1113/kvs-mineurs-pglite.test.js — lecture refusée (appel : src/__tests__/a2-sql-mineurs-1113/kvs-mineurs-pglite.test.js:89:18)
+  - src/__tests__/agenten-migrationen-drei-entscheidungen.test.js — lecture refusée (appel : lies src/__tests__/agenten-migrationen-drei-entscheidungen.test.js:31:25)
+  - src/__tests__/k3-zuschlag/zuschlaege-recht-pglite.test.js — lecture refusée (appel : SQL src/__tests__/k3-zuschlag/zuschlaege-recht-pglite.test.js:28:19)
+  - src/__tests__/lauf4/gardien-buero-tag-nicht-doppelt-pglite.test.js — lecture refusée (appel : src/__tests__/lauf4/gardien-buero-tag-nicht-doppelt-pglite.test.js:130:26)
+  - src/__tests__/lauf4/wache-sonden-t26-pglite.test.js — AssertionError 
+  - src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js — lecture refusée (appel : src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js:30:20)
+  - src/__tests__/m2-s-komm/lot2-glocke-pglite.test.js — lecture refusée (appel : lies src/__tests__/m2-s-komm/lot2-glocke-pglite.test.js:178:26)
+  - src/__tests__/n1-reseau-1213/reseau-n1-client-fehler-meldung-pglite.test.js — AssertionError 
+  - src/__tests__/n1-reseau-1213/reseau-n1-netz-ablaeufe-pglite.test.js — lecture refusée (appel : src/__tests__/n1-reseau-1213/reseau-n1-netz-ablaeufe-pglite.test.js:55:59)
+  - src/__tests__/n1-reseau-1213/reseau-n1-netz-balayage-pglite.test.js — lecture refusée (appel : src/__tests__/n1-reseau-1213/reseau-n1-netz-balayage-pglite.test.js:39:59)
+  - src/__tests__/p49/p49-lohneinstellungen-garde-pglite.test.js — lecture refusée (appel : src/__tests__/p49/p49-lohneinstellungen-garde-pglite.test.js:33:37)
+  - src/__tests__/rappels-push/rappels-push-integration-pglite.test.js — rouge 
+  - src/__tests__/serveur-rapide-1011/glocke-meldungen-paritaet-pglite.test.js — lecture refusée (appel : src/__tests__/serveur-rapide-1011/glocke-meldungen-paritaet-pglite.test.js:40:60)
+  - src/__tests__/serveur-rapide-1011/team-lesen-seit-pglite.test.js — lecture refusée (appel : src/__tests__/serveur-rapide-1011/team-lesen-seit-pglite.test.js:215:21)
+  - src/__tests__/t18/t18-worker-tabellen-pglite.test.js — lecture refusée (appel : src/__tests__/t18/t18-worker-tabellen-pglite.test.js:128:92)
+  - src/__tests__/t41-sql/st12-lohnkosten-je-baustelle-pglite.test.js — lecture refusée (appel : src/__tests__/t41-sql/st12-lohnkosten-je-baustelle-pglite.test.js:16:17)
+  - src/__tests__/t42-sql/a11-teamleiter-lohn-lesen-pglite.test.js — lecture refusée (appel : src/__tests__/t42-sql/a11-teamleiter-lohn-lesen-pglite.test.js:20:16)
+  - src/__tests__/t42-sql/a12-matrice-b4-pglite.test.js — lecture refusée (appel : src/__tests__/t42-sql/a12-matrice-b4-pglite.test.js:20:16)
+  - src/__tests__/team-confort-1011/bilder-schlank-pglite.test.js — lecture refusée (appel : src/__tests__/team-confort-1011/bilder-schlank-pglite.test.js:172:22)
+  - src/__tests__/w4/w4-rechte-einheit-pglite.test.js — AssertionError 
+  - src/__tests__/wortlaut-477-migrationen.test.js — AssertionError (appel : lies src/__tests__/wortlaut-477-migrationen.test.js:32:21)
+  - src/__tests__/zero-mois-clos-1111/mois-clos-serveur-pglite.test.js — lecture refusée (appel : src/__tests__/zero-mois-clos-1111/mois-clos-serveur-pglite.test.js:259:21)
+  - src/__tests__/zero-p059-1-1111/mit-428800-beide-reihenfolgen-pglite.test.js — lecture refusée (appel : src/__tests__/zero-p059-1-1111/mit-428800-beide-reihenfolgen-pglite.test.js:21:19)
+  - src/lib/__tests__/w4-kv-eigen-adapter.test.js — AssertionError 
+  - src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js — lecture refusée (appel : lies src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js:69:26)
+  - src/modules/tagesbericht/__tests__/netz-profil-verteilung-v3-1208-pglite.test.js — lecture refusée (appel : lies src/modules/tagesbericht/__tests__/netz-profil-verteilung-v3-1208-pglite.test.js:28:24)
+  - src/modules/verlauf/__tests__/rev-verlauf-n26-lohnsatz-maske-entwurf-pglite.test.js — lecture refusée (appel : src/modules/verlauf/__tests__/rev-verlauf-n26-lohnsatz-maske-entwurf-pglite.test.js:22:35)
+- Rouges des deux côtés, avec un compte différent : d7-schreib-zeile (3 → 6 rouges), s01-quellen-register (1 → 3), st12b-schalter-schluessel (3 → 2), qm1-das-fuenfzehnte-profil (2 → 1).
+
+### ② Bouchon vite par forme (sentinelle.js:253)
+MAJUSCULES → Object.freeze([]) ; kontoProfile → () => [] ; ist*/hat* → () => false ; Composant et défaut → () => null ; *_CSS → "" ; autres → () => undefined. PAIE_BOUCHON=streng : toute fonction lève (inchangé). Bancs : paie-bouchon-formen-1219d 2/2, paie-wache 7/7.
+
+### ③ Cadres d'erreur
+vite.config.js test.onStackTrace = paieStackFilter (istPaieStreng) : ni ligne fichier:ligne ni cadre de code d'un fichier de paie. Banc paie-stack-filter-1219d 3/3 (contre-épreuve dans un vitest fils).
+
+### ④ git grep sous le surveillant
+Refusé si ses pathspecs n'excluent pas la paie, sauf s'il ne vise que des chemins sans aucun nom de paie (git ls-files : des noms). Pathspec exigée : ':(exclude,icase,glob)**/lohn*' ':(exclude,icase,glob)**/*lohn*/**' ':!src/lib/woche.js'. La pathspec précédente (**/lohn*/**, src/modules/lohn) laissait passer les dossiers de bancs de paie src/__tests__/*lohn*/. Banc paie-garde-mig-grep-1219d ④ (5 cas).
+
+### ⑤ Les 18 bancs qui nomment un fichier de paie — NON PROUVÉ (décision COORD2 11:35Z, aucun opt-in)
+L'attrape par nom (scripts/paie-attrappe, PLANSPIEL-2) n'est pas dans l'essai : ces bancs ne sont pas modifiés pour lire la paie. Raison commune : leur preuve est le contenu d'un fichier de paie (lecture refusée par la garde). Exceptions passées par gardeFsStreng (liste RACCORD) : zwilling-keine-zyklen-1213, r355-css-kommentare-build, lauf4/heritage, quellen-factice/factice-erreichbar-1219 — résultat dans la passe finale.
+
+### ⑥ Recoupement BANCS-SANS-FILTRE-1219.md (RACCORD, bus 7ce09da867)
+71 bancs nommés : 51 déjà filtrés à 2b0364e542 ; 18 passés par gardeFsStreng ici (lauf4/heritage restauré : il nomme la paie, NON PROUVÉ, même compte que l'essai) ; perf-0511/diagnose-register laissé au compte 2 (ordre).
+
+### Passe finale (état livré) — 234 bancs touchés depuis 1d7225f97d, chacun seul sous le nouveau surveillant, UTC ET Europe/Berlin
+- 186 verts dans les deux fuseaux, 0 failed, [wache] 0 paie (app-state-stempel : tué une fois faute de mémoire, vert à la relance) ; 1 sauté PRÉEXISTANT (m3-vitesse-w1-37/verlauf-lohn-maske-unveraendert : describe.skipIf, sauté aussi sur l'essai).
+- 47 rouges, identiques UTC et Berlin : les 27 rouges-garde nouveaux ci-dessus (①), et 20 rouges AUSSI sur l'essai 2b0364e542 sans 1219d. Parmi ces 20, 4 ne se chargeaient pas sur l'essai (« no tests ») et vont maintenant jusqu'aux assertions : b6bis-graphie-nach-versand, wortlaut-374, t04-porte-kraftstoff, t33-ein-kapitel-je-domaene.
+- Corrigés pendant la passe : t36/importe-aufgeloest (résoudre un import = vérifier un NOM, existsSync brut) 3/3 ; urlaub-land-vertrag-1128/hausfeiertage-lesen (enveloppe mal posée par le codemod) 7/7.

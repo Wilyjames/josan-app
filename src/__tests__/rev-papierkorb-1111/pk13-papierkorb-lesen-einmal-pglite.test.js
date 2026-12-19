@@ -12,6 +12,7 @@
 //     se lit exactement quand papierkorb_darf_lesen(domaene) le dit.
 //  ROUGE SANS LE FIX : PK13_OHNE=1 (la base sans la migration) → ① rouge, ② vert.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -34,7 +35,7 @@ async function als(rolle, f) {
 
 beforeAll(async () => {
   db = await r32Base({ ohne: [MIGRATION] });
-  if (!OHNE) await db.exec(readFileSync(path.join(globalThis.process.cwd(), "supabase", "migrations", MIGRATION), "utf8"));
+  if (!OHNE) await db.exec(__anwenden(() => readFileSync(path.join(globalThis.process.cwd(), "supabase", "migrations", MIGRATION), "utf8")));
   const def = (await q("select pg_get_constraintdef(oid) d from pg_constraint where conname = 'papierkorb_domaene'"))[0].d;
   DOMAENEN = [...def.matchAll(/'([a-z_]+)'::text/g)].map((m) => m[1]);
   for (const [i, r] of ROLLEN.entries()) {

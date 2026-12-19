@@ -24,6 +24,7 @@
 //     Kraftstoff comptabilisé reprend son jour ; le retour remet ce qui était ;
 //   ④ elle est au service seul.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -140,10 +141,10 @@ beforeAll(async () => {
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   // Supabase parle en UTC : le défaut ne se voit qu'ainsi.
   await db.exec("set timezone to 'UTC'");
   await db.exec(`

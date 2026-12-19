@@ -9,6 +9,7 @@
 //  im Rechte-Schirm einstellbar. Die Sicherungsaufsicht ist eine Funktion,
 //  kein Profil, und bleibt außerhalb von role_permissions.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
 import { w4Datenbank } from "../../../../scripts/w4/rollen-tabelle.mjs";
@@ -44,7 +45,7 @@ describe("r34 · Checkliste abzeichnen vor Ort", () => {
   it("rejouable: ein zweites Einspielen ändert keine Zeile", async () => {
     const vorher = await q("select count(*)::int as n from public.role_permissions");
     const [k1] = await q("select standard from public.rechte_katalog where recht = $1", [RECHT]);
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     expect(await q("select count(*)::int as n from public.role_permissions")).toEqual(vorher);
     const [k2] = await q("select standard from public.rechte_katalog where recht = $1", [RECHT]);
     expect(k2.standard).toEqual(k1.standard);

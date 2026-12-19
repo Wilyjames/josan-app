@@ -1,5 +1,6 @@
 // R3.5.4 EXT-24 — gemeinsamer Harness: Welt (PGlite + alle Migrationen), vite, Sitzung als master.
 // Nach dem Muster von scripts/r35/view-as-ma-browser-bank.mjs. DONNÉES INVENTÉES, kein Netz.
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -20,10 +21,10 @@ export async function weltBauen(konten, werte, extraSql = []) {
   await db.exec(SUPABASE_STANDARDRECHTE);
   const MIG = path.join(ROOT, "supabase", "migrations");
   for (const f of await migrationsReihenfolge(MIG)) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f}: ${String(e.message || e).split("\n")[0]}`); }
   }
-  await db.exec(fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(path.join(ROOT, "supabase", "seed.sql"), "utf8")));
   for (const k of konten) {
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [k.id, k.email]);
     await db.query(`insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, true)

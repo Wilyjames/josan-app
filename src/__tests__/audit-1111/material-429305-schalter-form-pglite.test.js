@@ -7,6 +7,7 @@
 //  ③ 429305 puis 429310, rejoués deux fois : aucune erreur, aucun double effet ;
 //  ④ le texte greffé et la marque sont MOT POUR MOT ceux de 429300 ① (429300 la sautera au 34).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
@@ -46,7 +47,7 @@ const abdruck = async (db) => ({
 describe("429305 · forme « schalter » seule (express 33a)", () => {
   it("① sans 429305, 429310 s'arrête en P0001 (preuve d'A.mig rejouée)", async () => {
     const db = await welt([F305, F310, ...OHNE_C1, ...OHNE_T04]);
-    await expect(db.exec(fs.readFileSync(path.join(MIG, F310), "utf8"))).rejects.toThrow(/forme « schalter » \(20261111429300\) manque/);
+    await expect(db.exec(__anwenden(() => fs.readFileSync(path.join(MIG, F310), "utf8")))).rejects.toThrow(/forme « schalter » \(20261111429300\) manque/);
     await db.close();
   }, 600000);
 

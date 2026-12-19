@@ -6,6 +6,7 @@
 //  PGlite, toutes les migrations, droits de production. Un seul monde : SANS 196200 (rouge : corps prod 0068dd78),
 //  puis AVEC. Le Widerruf et la Rückgabe passent toujours. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { basisAufbauen, als } from "../droits-fuites/_basis.js";
@@ -133,7 +134,7 @@ describe("G1 · 3 — C36 : refus serveur d'un véhicule au TÜV échu (clé fuh
     }
   });
   it("le rollback rend le corps de production", async () => {
-    await db.exec(fs.readFileSync("supabase/rollback/20261130196200_fuhrpark_tuev_sperre_server_inverse.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261130196200_fuhrpark_tuev_sperre_server_inverse.sql", "utf8")));
     expect(await prosrcMd5()).toBe(PROD_MD5);
     expect((await db.query("select count(*)::int n from pg_proc where proname = '_fz_tuev_tag'")).rows[0].n).toBe(0);
     await spielen(db, M);

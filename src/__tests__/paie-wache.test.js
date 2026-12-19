@@ -48,7 +48,7 @@ describe("garde de paie de la suite", () => {
     const code = p.load(PREFIX + process.cwd() + "/src/lib/lohnKontoProfile.js");
     expect(code).toMatch(/export default \(\(\) =>/);
     const m = await import("data:text/javascript," + encodeURIComponent(code));
-    expect(m.default()).toBe(undefined);   // neutre : l'app appelle des setters de paie au chargement (backendFlag.js:413)
+    expect(m.default()).toBe(null);   // neutre : l'app appelle des setters de paie au chargement (backendFlag.js:413) ; C 1219d : un défaut rend null (composant rendable)
     process.env.PAIE_BOUCHON = "streng"; const streng = paieBouchonVite().load(PREFIX + process.cwd() + "/src/lib/lohnKontoProfile.js"); delete process.env.PAIE_BOUCHON;
     const ms = await import("data:text/javascript," + encodeURIComponent(streng + "//s"));
     expect(() => ms.default()).toThrow(/paie non chargée/);
@@ -63,9 +63,13 @@ describe("garde de paie de la suite", () => {
       expect(istPaie(f), f).toBe(true);
       expect(PAIE_NAME.test(f), f).toBe(true);
     }
-    for (const f of ["src/lib/roles.js", "src/lib/wochenplan.js", "src/__tests__/zeit/zeit.test.js", "docs/schalter/statistik-lohnkosten-server.md"]) {
+    for (const f of ["src/lib/roles.js", "src/lib/wochenplan.js", "src/__tests__/zeit/zeit.test.js"]) {
       expect(istPaie(f), f).toBe(false);
       expect(PAIE_NAME.test(f), f).toBe(false);
     }
+    // C2 1219e (durcissement, ordre COORD2 13:30Z) : « lohn » au milieu du nom = paie pour la garde de LECTURE (istPaie) ;
+    // PAIE_NAME (copie de d2-alt-spuren) ne change pas : istPaieStreng = istPaie || PAIE_NAME || …
+    expect(istPaie("docs/schalter/statistik-lohnkosten-server.md")).toBe(true);
+    expect(PAIE_NAME.test("docs/schalter/statistik-lohnkosten-server.md")).toBe(false);
   });
 });
