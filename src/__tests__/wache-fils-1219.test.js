@@ -164,8 +164,9 @@ describe("(c) worker_threads : un Worker reçoit la wache", () => {
     const f = schreiben("w-kind.cjs", `const { parentPort } = require("worker_threads"); const r = require("child_process").spawnSync(process.execPath, [${q(D["leser.cjs"])}, ${q(ziel)}], { env: {}, encoding: "utf8" }); parentPort.postMessage(r.status);`);
     expect(await imWorker(f, { execArgv: [], env: {} })).toBe(3);
   });
-  it("Worker eval : import de @electric-sql/pglite refusé", async () => {
-    const code = `const { parentPort } = require("worker_threads"); import(${q("@electric-sql/pglite")}).then(() => parentPort.postMessage("GELADEN"), (e) => parentPort.postMessage(e.code));`;
+  it("Worker eval : import d'un chemin sous node_modules/@electric-sql/pglite refusé (chemin INEXISTANT du dossier jetable : sans garde, jamais résolu)", async () => {
+    const url = "file://" + path.join(T, "node_modules", "@electric-sql", "pglite", "dist", "index.js");
+    const code = `const { parentPort } = require("worker_threads"); import(${q(url)}).then(() => parentPort.postMessage("GELADEN"), (e) => parentPort.postMessage(e.code));`;
     expect(await imWorker(code, { eval: true, execArgv: [] })).toBe("PGLITE");
   });
 });
