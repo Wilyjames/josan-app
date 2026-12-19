@@ -31,10 +31,14 @@ export const PAKETE = Object.freeze({
   PROD1219: Object.freeze({ titel: "prod après hotfix7", schluessel: Object.freeze(["concept:v2_echte_daten_1217", "fix:v2_namen_verdikt_1219"]) }),
   // R2H — les écrans HÔTES de R2 (hors des 33 clés éteintes, à allumer avec R2 sinon R2 n'affiche rien) ; sans R3 ni ergebnis.
   R2H: Object.freeze({ titel: "hôtes de R2", schluessel: Object.freeze([
+    // 19.12 : sans modi ni szenarien (COORD), sans steuerung/vergleich/krise (écrans d'exercice, lisent la copie de Krise) — Lage, Wochenplan, Dossier, MZ, Terrain seuls.
     "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217",
-    "concept:v2_ecran_mz_1217", "concept:v2_ecran_vergleich_1217", "concept:v2_ecran_krise_1217", "concept:v2_ecran_terrain_1217",
-    "concept:v2_ecran_steuerung_1218", "concept:v2_ecran_szenarien_1218", "concept:v2_ecran_modi_1218", "concept:v2_zwilling_echt_1218",
+    "concept:v2_ecran_mz_1217", "concept:v2_ecran_terrain_1217", "concept:v2_zwilling_echt_1218",
     "fix:v2_leitung_kennung_1219",
+  ]) }),
+  // R2X — ce qui part AVEC R2 (COORD 19.12) : R-4 I161b et les 2 clés B-21 présentes en prod et vues dans le DOM (signaux/dossiers).
+  R2X: Object.freeze({ titel: "avec R2 : I161b + B-21 (L1)", schluessel: Object.freeze([
+    "fix:v2_bestaetigt_ungelesen_1219", "concept:v2_audit_terrain_1218", "concept:v2_terrain_l1_1218",
   ]) }),
   R0: Object.freeze({ titel: "rallumage R0 · moteurs sans écran", schluessel: Object.freeze([
     "concept:v2_echte_daten_1217",

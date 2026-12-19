@@ -83,7 +83,8 @@ async function thema(t) { // l'app lit app:ui (applyUi : theme « dunkel » → 
 const SCHIRME_BUERO = [
   { id: "lage", pfad: "/lage" }, { id: "plan", pfad: "/plan" }, { id: "cockpit", pfad: "/cockpit" }, { id: "fuel", pfad: "/fuel" },
   { id: "tagesberichte_team", pfad: "/tagesberichte_team" },
-  { id: "lage>Simulation", pfad: "/lage", geste: '[data-geste="v2l-modus"][data-modus="simulation"]' },   // HOTFIX7 D1 : le mode Simulation de la Lage
+  { id: "lage>Simulation", pfad: "/lage", geste: '[data-geste="v2l-modus"][data-modus="simulation"]' },
+  { id: "lage>Festgestellt", pfad: "/lage", geste: '[data-geste="v2l-modus"][data-modus="festgestellt"]' },   // R2 R-1 : 400 au clic   // HOTFIX7 D1 : le mode Simulation de la Lage
   ...["Vergleich", "Szenarien", "Selbstständigkeit", "Ziele"].map((t) => ({ id: "zwilling_regler>" + t, pfad: "/zwilling_regler", reiter: t })),
   { id: "zwilling_regler>Ziele>Ergebniskontrolle", pfad: "/zwilling_regler", reiter: "Ziele", geste: "v2-steuerung-ergebnis" },
   { id: "mein_zwilling", pfad: "/mein_zwilling" }, { id: "mein_zwilling>Planspiel", pfad: "/mein_zwilling", geste: "planspiel-reiter-planspiel" },
