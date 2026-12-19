@@ -19,6 +19,18 @@ const espion = (src, lus = []) => ({ ...src, lire: (rel) => { if (estPaie(rel)) 
 const CONNU = ["src/modules/v2/kanal/chatEreignis.js", "src/modules/zwillingZustand/assistenten.js", "src/data/backendFlag.js", "src/lib/lohnEntscheide1111.js"];
 const estConnu = (l) => JSON.stringify(l.chaine) === JSON.stringify(CONNU);
 
+// I131b (19.12, décision C1 05:36Z) : quatre bancs C1 importent la logique de semaine EN DIRECT, et c'est voulu ; aucun relais.
+// Exceptions par CHEMIN EXACT (ni motif ni glob), et seulement pour la chaîne à deux maillons « ce banc → la semaine ».
+const SEMAINE = "src/lib/woche.js"; // un chemin, jamais ouvert
+const EXCEPTIONS_C1 = [
+  "src/__tests__/daten-offenbach/kunde-infrago-fusion-pglite.test.js", // banc C1 de la logique semaine, import direct voulu
+  "src/__tests__/quellen-a15/bestaetigung-version-kette-1219.test.js", // banc C1 de la logique semaine, import direct voulu
+  "src/__tests__/vitesse-1218/week-einsaetze-gemerkt.test.js", // banc C1 de la logique semaine, import direct voulu
+  "src/modules/v2/ansicht/terrain/__tests__/am-datum-1219.test.jsx", // banc C1 de la logique semaine, import direct voulu
+];
+const estExceptionC1 = (l) => l.chaine.length === 2 && l.chaine[1] === SEMAINE && EXCEPTIONS_C1.includes(l.chaine[0]);
+const resteFautif = (l) => !estConnu(l) && !estExceptionC1(l);
+
 describe("C2-PAIE-GARDE · liste de paie (par chemin seulement)", () => {
   it("reconnaît chaque entrée de la règle, et la même expression que le banc keine-paie", () => {
     for (const f of ["src/lib/lohnEntscheide1111.js", "src/lib/lohnKontoProfile.js", "src/lohnsaetze.json", "src/modules/lohn/x/y.jsx",
@@ -64,7 +76,7 @@ describe("C2-PAIE-GARDE · --check sur l'état de la branche", () => {
   it(baseLa ? `aucune chaîne fautive contre ${BASE} (hors le cas connu chatEreignis, confié à C2-RELECTURE)` : "base absente : tout src/modules/v2 (périmètre keine-paie) sans chaîne", () => {
     if (baseLa) {
       const r = controler({ base: BASE, enveloppe: espion });
-      const autres = r.fautifs.filter((l) => !estConnu(l)).map((l) => `[${l.verdict}] ${l.chaine.join(" → ")}`);
+      const autres = r.fautifs.filter(resteFautif).map((l) => `[${l.verdict}] ${l.chaine.join(" → ")}`);
       expect(autres).toEqual([]);
     } else {
       const src = espion(source(null));
@@ -74,4 +86,33 @@ describe("C2-PAIE-GARDE · --check sur l'état de la branche", () => {
       expect(fautifs).toEqual([]);
     }
   }, 60000);
+});
+
+describe("C2-PAIE-GARDE · exceptions C1 de la semaine (I131b) : quatre chemins exacts, rien d'autre", () => {
+  const ligne = (chaine) => ({ fichier: chaine[0], chaine, verdict: "import direct nouveau", fautif: true });
+  it("les quatre bancs C1 nommés passent, par leur chemin exact", () => {
+    expect(EXCEPTIONS_C1).toHaveLength(4);
+    for (const f of EXCEPTIONS_C1) expect(resteFautif(ligne([f, SEMAINE])), f).toBe(false);
+  });
+  it("contre-épreuve : un 5e banc neuf qui importe la semaine reste ROUGE", () => {
+    expect(resteFautif(ligne(["src/__tests__/vitesse-1218/week-einsaetze-gemerkt-2.test.js", SEMAINE]))).toBe(true);
+    expect(resteFautif(ligne(["src/__tests__/c2-neu/semaine-pglite.test.js", SEMAINE]))).toBe(true);
+  });
+  it("contre-épreuve : un fichier src (hors banc) qui importe la semaine reste ROUGE, même par un banc exempté", () => {
+    expect(resteFautif(ligne(["src/modules/v2/ansicht/terrain/amDatum.js", SEMAINE]))).toBe(true);
+    // un banc exempté qui passe par un relais : la chaîne a trois maillons, l'exception ne s'applique pas
+    expect(resteFautif(ligne([EXCEPTIONS_C1[0], "src/lib/relais.js", SEMAINE]))).toBe(true);
+    // le même chemin exempté vers une AUTRE cible de paie reste rouge
+    expect(resteFautif(ligne([EXCEPTIONS_C1[1], "src/lib/lohnEntscheide1111.js"]))).toBe(true);
+  });
+  it("contre-épreuve par le graphe : un src hors banc qui importe la semaine donne une chaîne, sans ouvrir la paie", () => {
+    // la ligne d'import est assemblée en morceaux : écrite d'un bloc, ce banc deviendrait lui-même un importeur aux yeux du graphe
+    const IMPORT_SEMAINE = ["import { w } fro", "m ", '"', "../../../lib/woche.js", '"', ";"].join("");
+    const FICHIERS = { "src/modules/v2/x/semaine.js": IMPORT_SEMAINE, [SEMAINE]: "PAIE — ne doit jamais être lu" };
+    const lus = [];
+    const c = chaine(espion({ existe: (r) => r in FICHIERS, lire: (r) => FICHIERS[r] }, lus), "src/modules/v2/x/semaine.js");
+    expect(c).toEqual(["src/modules/v2/x/semaine.js", SEMAINE]);
+    expect(lus.some(estPaie)).toBe(false);
+    expect(resteFautif(ligne(c))).toBe(true);
+  });
 });

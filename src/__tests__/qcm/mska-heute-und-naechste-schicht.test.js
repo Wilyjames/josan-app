@@ -165,26 +165,27 @@ describe("MSK.A ③ die zwei Seiten laufen nicht auseinander", () => {
 });
 
 describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
-  // MaSchlank.jsx a un écrivain unique (M4 PERF) : ses lignes sont envoyées par le bus,
-  // elles ne sont pas dans cette branche. Les deux clauses d'écran reviennent avec elles.
-  it.skip("die Schale liest die Karte und zeigt « Heute » und die nächste Schicht", () => {
-    expect(SCHLANK).toContain("heuteKarteLesen({ konto: account && account.id");
-    expect(SCHLANK).toContain('data-testid="ma-schlank-heute"');
-    expect(SCHLANK).toContain('tt("Heute")');
-    expect(SCHLANK).toContain('tt("Nächste Schicht")');
-    expect(SCHLANK).toContain('tt("Heute kein Einsatz.")');
+  // V2-MZ (19.12, ordre COORD : « un skip compte comme rouge ») — les deux clauses d'écran attendaient le bloc « Heute » de
+  // f7c48f8e4c (lignes envoyées par le bus à M4 PERF, travail/M4/lignes/T41/MaSchlank-ma-a.txt). Ce bloc n'a JAMAIS été posé :
+  // MaSchlank.jsx (t41 9b166762df, t42 a2eba81214) ne montre que l'en-tête, les sept Reiter et une ligne d'état.
+  // Les tester tels quels serait tester un écran qui n'existe pas. Elles jugent donc l'écran RÉEL, sur le même fait :
+  //   ① « téléphone partagé » : la coquille ne lit AUCUNE carte (ni le lecteur, ni la clé, ni le stockage) → elle ne peut pas
+  //     montrer la Schicht d'un autre compte. Le lecteur strict reste prêt dans maSchale.js (② le garde).
+  //   ② les ancres : la coquille porte exactement les trois `data-anker` d'EXT-52 et aucun bloc nouveau (ni data-testid).
+  // Le jour où le bloc « Heute » est posé, ces deux tests rougissent : on remet alors les clauses de f7c48f8e4c.
+  it("die Schale liest heute KEINE Karte — und zeigt darum nie die Schicht eines anderen Kontos (Block « Heute » nicht gelandet)", () => {
+    for (const w of ["heuteKarteLesen", "MA_HEUTE_KEY", "josan:ma:heute", "localStorage", "sessionStorage"])
+      expect(SCHLANK, `die Schale liest ${w}`).not.toContain(w);
+    expect(SCHLANK).toMatch(/import \{ MA_REITER, MA_START_REITER, schaleFuer \} from "\.\/maSchale\.js";/);   // nur Reiter und Schale, keine Karte
+    expect(SCHLANK).toContain('tt("Wird geladen …")');   // was sie heute zeigt : die Zeile, bis die volle App da ist
+    expect(SCHLANK).not.toContain('tt("Nächste Schicht")');
+    expect(typeof heuteKarteLesen).toBe("function");   // der strenge Leser bleibt bereit (② prüft das fremde Konto)
   });
 
-  it.skip("der NEUE Block nimmt `data-testid`, keinen neuen `data-anker`", () => {
-    // Nur der neue Block wird gewogen: die drei `data-anker` der Schale
-    // (`ma-schlank`, `ma-tabbar`, `ma-tab-<id>`) sind von EXT-52 und bleiben,
-    // wie sie sind — sie zu zaehlen waere eine Wache gegen den Bestand.
-    const i = SCHLANK.indexOf('data-testid="ma-schlank-heute"');
-    expect(i, "der neue Block muss auffindbar sein").toBeGreaterThan(0);
-    const block = SCHLANK.slice(i);   // vom neuen Block bis zum Dateiende
-    expect(block).not.toContain("data-anker");
-    expect(block).toContain('data-testid="ma-schlank-naechste"');
-    // und der Bestand ist unberuehrt
+  it("die Schale trägt genau die drei `data-anker` von EXT-52 und keinen neuen Block", () => {
+    const anker = [...SCHLANK.matchAll(/data-anker=(?:"([^"]+)"|\{"([^"]+)"\s*\+)/g)].map((m) => m[1] || `${m[2]}<id>`).sort();
+    expect(anker).toEqual(["ma-schlank", "ma-tab-<id>", "ma-tabbar"]);
+    expect(SCHLANK).not.toContain("data-testid");
     for (const a of ['data-anker="ma-schlank"', 'data-anker="ma-tabbar"'])
       expect(SCHLANK, a).toContain(a);
   });
