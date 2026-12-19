@@ -81,7 +81,6 @@ const fokus = (page) => page.evaluate(() => { const e = document.activeElement; 
 const adresse = (page) => page.evaluate(() => location.pathname + location.search);
 const scrollY = (page) => page.evaluate(() => Math.round(window.scrollY));
 const breitOk = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-const ersteZeile = (page) => page.evaluate(() => document.querySelector("tr[data-engagement]").getAttribute("data-engagement"));
 const klick = (page, sel) => page.evaluate((x) => document.querySelector(x).click(), sel);   // clic DOM : le navigateur ne fait pas défiler la page vers le bouton
 const zeileWahl = async (page, n = 0) => { await page.locator("tr[data-engagement] button.v2e-vd").nth(n).click(); };
 const offeneZeile = (page) => page.evaluate(() => { const b = document.querySelector('tr[data-engagement] button.v2e-vd[aria-expanded="true"]'); return b ? b.closest("tr").getAttribute("data-engagement") : null; });

@@ -143,7 +143,7 @@ describe("③ le Wochenplan réel, clé AN", () => {
 });
 
 describe("④ gardes", () => {
-  const LOT = ["schalter.js", "modell.js", "kontext.js", "DossierWarum.jsx"].map((f) => `src/modules/v2/ansicht/dossierwarum/${f}`);
+  const LOT = ["schalter.js", "modell.js", "kontext.js", "stil.js", "DossierWarum.jsx", "useDossierWarum.jsx"].map((f) => `src/modules/v2/ansicht/dossierwarum/${f}`);
   it("EchtAnsicht.jsx : même nombre de lignes que la base (lignes complétées, aucune ajoutée)", () => {
     const p = "src/modules/v2/anschluss/EchtAnsicht.jsx";
     expect(lies(p).split("\n").length).toBe(amBasis(p).split("\n").length);

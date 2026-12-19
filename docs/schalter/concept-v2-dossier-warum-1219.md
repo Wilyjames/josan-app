@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["concept:v2_dossier_warum_1219"] = "an"` — AUS par défaut (absente).
 Lue par `src/modules/v2/ansicht/dossierwarum/schalter.js` (`dossierWarumAn`) ; montée par `src/modules/v2/anschluss/EchtAnsicht.jsx`
-(`EchtWochenplan`, 4 lignes existantes complétées, 0 ligne ajoutée).
+(`EchtWochenplan`, 4 lignes existantes complétées, 0 ligne ajoutée) par le relais `dossierwarum/useDossierWarum.jsx`.
 
 **Profil** : wie der echte Wochenplan (`concept:v2_ecran_wochenplan_1217` mit `concept:v2_echte_daten_1217`): Profile mit dem Recht „Plan“ (Büro: Geschäftsführung, Disposition, Einsatzleitung …). Mitarbeiter ohne Recht „Plan“ sehen kein Dossier. Nur lesend; Namen nur, wo das Profil sie schon im Wochenplan sieht; nie ein Abwesenheitsgrund, nie eine technische Kennung.
 
@@ -13,7 +13,7 @@ Lue par `src/modules/v2/ansicht/dossierwarum/schalter.js` (`dossierWarumAn`) ; m
 - **« Warum? » en clair** : le verdict et la règle d'ensemble (« bereit » seulement si toutes les sources obligatoires sont lues et rien n'est ouvert) ; pour chaque condition (Besetzung, Abwesenheiten, Fahrzeug, Material, Bett) : la règle appliquée en une phrase, ses sources avec leur date de lecture, le résultat (« Erfüllt », « Offen », « Nicht geprüft … nicht gelesen » — une règle dont une source n'est pas lue est dite « nicht angewendet »). Les raisons du moteur passent sans id technique (« eine Schicht ») et sans motif privé (« Abwesend · Grund nicht sichtbar »).
 - **Lien planning ↔ dossier** : la ligne ouverte porte « Dossier öffnen » ; le dossier porte « Im Wochenplan zeigen » (sa ligne choisie, focus sur son geste) et « Dossier schließen ». L'adresse `?v2dossier=<Schicht>` ouvre le dossier directement (« Über einen Link geöffnet. ») ; « Link kopieren » : presse-papiers local seulement. Un dossier hors de la semaine ou des droits : « Das verlinkte Dossier ist hier nicht sichtbar. », aucun libellé, et « Schließen ».
 - **Retour au même contexte** (`dossierwarum/kontext.js`) : à l'ouverture, la semaine montrée, la ligne choisie, le filtre (la requête de l'adresse sans `v2dossier` / `v2fall`) et la position de lecture sont retenus en mémoire de l'onglet ; à la fermeture, même semaine et même filtre → ligne, position et focus rendus ; semaine changée → « Inzwischen wird eine andere Woche gezeigt … », aucune ligne choisie à l'aveugle ; filtre changé → dit, la position n'est pas rendue. Arrivé par le lien, le paramètre `v2dossier` est retiré (history.replaceState, sans rechargement).
-- CSS : seulement dans le rendu de la clé AN (`DOSSIER_WARUM_CSS`, balise style du dossier) ; aucune feuille partagée touchée.
+- CSS : seulement dans le rendu de la clé AN (`dossierwarum/stil.js`, balise style du dossier) ; aucune feuille partagée touchée.
 
 Complète, sans les doubler : `concept:v2_warum_1218` (« Warum? » sous chaque verdict, lien `?v2fall=`, Dossier 17.2 sur copie) et `concept:v2_ecran_dossier_1217` (Dossier 17.2 « Zwei Baustellen, ein Mitarbeiter »). Aucune des deux n'avait de dossier par Schicht réelle, de date de lecture par source, de règle en clair ni de retour semaine/filtre.
 

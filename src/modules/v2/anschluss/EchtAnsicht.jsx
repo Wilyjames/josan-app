@@ -10,7 +10,7 @@
 //  Données : l'état déposé par le relais du Wochenplan (appStand.js) ; calculs : echt.js (moteurs V2 en prod).
 //  Lecture seule : aucun bouton n'écrit, n'envoie, ne réserve ni n'affecte.
 // ============================================================
-import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js"; import { useDossierWarum } from "../ansicht/dossierwarum/DossierWarum.jsx";   // K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null, le Wochenplan d'avant)
+import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js"; import { useDossierWarum } from "../ansicht/dossierwarum/useDossierWarum.jsx";   // K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null, le Wochenplan d'avant)
 import { tt } from "../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
