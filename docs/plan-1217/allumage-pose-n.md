@@ -89,6 +89,11 @@ change au serveur. L'effet se constate à l'écran.
 | 15.10 | `fix:planspiel_null_1218` | client | `concept:planspiel_1215` ; n° 67 fusionné |
 | 15.11 | `fix:vernetzung_rueckgaengig_1218` | **client + serveur** (migration `20261218581000`) | migration posée |
 | 15.12 | `fix:selbst_rueckgaengig_1218` | **client + serveur** (migration `20261218580000`) | migration posée |
+| 15.13 | `fix:v2_eskalation_katalog_1219` | client | signaux V2 (`concept:v2_propagation_1216`, `concept:signale_v2_1216`) ; n° 100 fusionné |
+| 15.14 | `fix:v2_signal_was_text_1219` | client | signaux V2 ; n° 100 fusionné |
+| 15.15 | `fix:v2_signal_domaenen_1219` | client | signaux V2 ; n° 100 fusionné |
+| 15.16 | `fix:v2_fermeture_1219` | client | Lage complète, Vergleich ; lot 4c66524113 **pas encore fusionné** |
+| 15.17 | `fix:v2_dossier_garde_1219` | client | `concept:v2_dossier_1218` ; n° 105 fusionné |
 | 14.16 | `perf:lauf_worker_1218` | client | **en tout dernier** (après 13.5–13.10), après les logs edge ; fiche sans Empfehlung, décision COORD 01:07 |
 | 14.17 | `fix:v2_sprache_1219` | client | 0a0caa03ae dans la pose (n° 74) ; à allumer **avant** 14.16 (qui reste la dernière) |
 
@@ -1595,10 +1600,11 @@ projets (plafond Stufe 2), elle n'en automatise aucun.
 
 Déjà dans ce document, complétées sans nouvelle section : `concept:v2_population_1219` (§ 9) et `concept:v2_vergleich_1219` (14.7),
 étendues par n° 76 (84f6d80e52 : profil inconnu → invalide, droit pilote par role_permissions) ; `v2audit:k1_zweiter_1218` (14.13),
-qui a maintenant son écran (n° 88). `concept:v2_audit_12_1219` passe en « attend » (§ E). Les clés de P (A13, A18, A22) attendent
-leur livraison (§ E).
+qui a maintenant son écran (n° 88). `concept:v2_audit_12_1219` passe en « attend » (§ E). Les clés de P (A13, A18, A22), livrées
+en n° 100 (82b9389adb), sont 15.13 à 15.15 ; 15.16 ferme les orphelines A46/A48/A49/A50 ;
+15.17 est la garde du bureau de DOSSIER (n° 105).
 
-**Ordre** : 15.1 à 15.10 (client), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
+**Ordre** : 15.1 à 15.10 et 15.13 à 15.17 (client ; 15.16 après sa fusion), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
 reste la toute dernière**.
 
 ### 15.1 `concept:v2_entscheidung_anlegen_1219` (client seulement)
@@ -1938,6 +1944,136 @@ Banc : `src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js`, `raccord-c1-
 update public.app_config set value = value - 'fix:selbst_rueckgaengig_1218' where key = 'read_from';
 ```
 
+### 15.13 `fix:v2_eskalation_katalog_1219` (client seulement)
+
+**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` (les signaux V2) ; n° 100 (82b9389adb) **dans** la tête `e19e77461b`.
+
+**Ce qui change** : pour « Schicht ohne Besetzung » et « Schwere Meldung », le porteur (« du handelst ») et le profil d'escalade viennent du catalogue des signaux (`signalPlan.js`) au lieu du premier profil de la liste du serveur : l'escalade part à l'échéance si le porteur n'a pas réagi (A13). Aucun droit neuf, jamais la paie.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_eskalation_katalog_1219', 'concept:v2_propagation_1216', 'concept:signale_v2_1216']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_eskalation_katalog_1219 absente ; après : « an »
+```
+
+**À constater** : sur un signal « Schicht ohne Besetzung », le porteur est la Einsatzleitung ; à l'échéance non vérifiée, l'escalade apparaît. Signaux V2 éteints : rien.
+
+Banc : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ①.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:v2_eskalation_katalog_1219' where key = 'read_from';
+```
+
+### 15.14 `fix:v2_signal_was_text_1219` (client seulement)
+
+**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` ; n° 100 (82b9389adb) **dans** la tête `e19e77461b`.
+
+**Ce qui change** : le champ « was » d'un signal V2 dit les titres allemands du catalogue §12.1 (« Panne », « Auftrag geändert ») au lieu des ids internes ; sans titre : « Weitere Meldung » (A18).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_signal_was_text_1219', 'concept:v2_propagation_1216', 'concept:signale_v2_1216']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_signal_was_text_1219 absente ; après : « an »
+```
+
+**À constater** : dans un signal V2, « was » en allemand, sans id interne. Signaux V2 éteints : rien.
+
+Banc : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ③.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:v2_signal_was_text_1219' where key = 'read_from';
+```
+
+### 15.15 `fix:v2_signal_domaenen_1219` (client seulement)
+
+**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` ; n° 100 (82b9389adb) **dans** la tête `e19e77461b`.
+
+**Ce qui change** : `v2Signale` prend aussi les verdicts Fahrzeug, Bett et Material de la semaine, et Büro si le Vertretungsplan est lu, avec leur domaine (A22) ; canal « still » (aucun son, aucun Push).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_signal_domaenen_1219', 'concept:v2_propagation_1216', 'concept:signale_v2_1216']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_signal_domaenen_1219 absente ; après : « an »
+```
+
+**À constater** : des signaux V2 « Panne », « Fahrer fehlt », « Unterkunft weg », « Material fehlt » quand la semaine en contient. Signaux V2 éteints : rien.
+
+Banc : `src/modules/v2/propagation/__tests__/audit-1219.test.js` ④.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:v2_signal_domaenen_1219' where key = 'read_from';
+```
+
+### 15.16 `fix:v2_fermeture_1219` (client seulement)
+
+**Prérequis** : `concept:v2_ecran_lage_voll_1218` (Lage complète), `concept:v2_ecran_vergleich_1217` (Vergleich) ; lot C fermeture (4c66524113) — **pas encore** dans la tête `e19e77461b` : ne pas allumer avant sa fusion.
+
+**Ce qui change** : orphelines A46, A48, A49, A50 : la Lage complète a quatre groupes (blockiert · zu prüfen · fragil · bereit, « fragil » non mesuré → « nicht gemessen ») ; « gemeinsame Besetzung noch offen » seulement si le contrôle commun n'a pas tourné ; « Preis: nicht gelesen » au lieu de tout montant dans le Vergleich et le choix ; préférences Fahrzeug / Material / Projekt / Büro « nicht gelesen », jamais utilisées pour classer.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_fermeture_1219', 'concept:v2_ecran_lage_voll_1218', 'concept:v2_ecran_vergleich_1217']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_fermeture_1219 absente ; après : « an »
+```
+
+**À constater** : dans la Lage complète, le groupe « zu prüfen » ; dans le Vergleich, « Preis: nicht gelesen » et aucun montant. Écrans éteints : rien.
+
+Banc : `src/modules/v2/ansicht/__tests__/fermeture-1219.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:v2_fermeture_1219' where key = 'read_from';
+```
+
+### 15.17 `fix:v2_dossier_garde_1219` (client seulement)
+
+**Prérequis** : `concept:v2_dossier_1218` (R6, pose m) ; n° 105 (0e636dbd78) **dans** la tête `f049a4fa31` ; « an » après la pose (COORD 01:59).
+
+**Ce qui change** : l'écran d'exécution des décisions (Lot E, `V2Ausfuehrung.jsx`) passe la garde du bureau (`zwillingBuero`) à chaque appel serveur (A44-E) : un compte Mitarbeiter ou sans profil Büro n'appelle plus rien et lit « Entscheidungen nicht gelesen ». Le serveur refusait déjà (42501) : aucun droit neuf, aucune écriture.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_dossier_garde_1219', 'concept:v2_dossier_1218']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_dossier_garde_1219 absente ; après : « an »
+```
+
+**À constater** : avec un compte Büro : inchangé ; avec un compte Mitarbeiter : « Entscheidungen nicht gelesen », aucun appel. Dossier éteint : rien.
+
+Banc : `src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-garde-a44.test.jsx` ④, `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-e.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:v2_dossier_garde_1219' where key = 'read_from';
+```
+
 ## La dernière clé (après tout le reste, § 13 à § 15 compris)
 
 ### 14.16 `perf:lauf_worker_1218` (client seulement ; en TOUT DERNIER)
@@ -1981,7 +2117,6 @@ update public.app_config set value = value - 'perf:lauf_worker_1218' where key =
 | `concept:v2_nutzen_1219` (nom de la liste T6) | **sans clé** : aucune clé de ce nom dans la pose n ; l'écran « Nutzen » est `concept:v2_ecran_nutzen_1219` (14.6). |
 | `concept:v2_audit_terrain_1218` | voir 13.11 : reste éteinte (COORD 00:51, question posée au compte 2). |
 | `concept:v2_audit_12_1219` | **attend** (COORD 01:42) : elle retire la Geschäftsführung de l'alerte Arbeitsunfall ; le compte 2 la corrige. Fiche (2dec4196a6) « Empfehlung: an », banc `audit12-1219`. |
-| `fix:v2_eskalation_katalog_1219` (A13), `fix:v2_signal_was_text_1219` (A18), `fix:v2_signal_domaenen_1219` (A22) | **attend** : clés de P, pas encore livrées (aucune trace dans le dépôt à 01:45Z). À ajouter au § 15 avec leur fiche. |
 
 Deux demandes n'ont pas donné de clé :
 - **DOSSIER G1–G6 (e7277e3c01)** : ce commit ajoute un banc de cohérence pour G1, G2, G4 et G5 (« aucun moteur recâblé ») et 3
