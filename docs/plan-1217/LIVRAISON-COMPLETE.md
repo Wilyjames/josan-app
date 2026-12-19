@@ -487,6 +487,18 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-seul-warum-liste-karte-1219-tete | d0101de91a | **EN COURS** — I148 (liste-karte sans toucher à la feuille ZUGANG) |
 | reprise/c2-seul-epingles-1219 | 63cd7c2ead | **REMPLACÉE PAR** besoins/I150/03 (montages 10/10 sur la tête) — conflit, ne pas poser |
 
+## A-undecies. Verdicts c2 — ronde 05:12Z (oublis.sh PROD=0cfa530676)
+
+| Branche | sha | Verdict |
+|---|---|---|
+| reprise/c2-seul-ma-nur-id-1219 | e9a847e3d3 | **LIVRER — URGENT** (fuite homonyme, clé fix:ma_nur_id_1219 AUS, à allumer après la pose ; variante prod I157b en cours) |
+| reprise/c2-seul-epingles-1219-tete | cb60fced42 | LIVRER (générateur _montagesFremd ; remplace 63cd7c2ead) |
+| reprise/c2-seul-sur-tete-1219b | 1eb6792378 | DOCS-BANC (tableau I148 / I148b, chaîne V2Ausfuehrung → paie levée) |
+| reprise/c2-seul-sicht-ma-hors-v2-1219 | 4bfd589bbc | EN COURS (I156 : banc Chromium hors V2, preuve indépendante de e9a847e3d3) |
+| reprise/c2-seul-sicht-ma-hors-v2-korrektur-1219 | a274156f9e | REMPLACÉE PAR reprise/c2-seul-ma-nur-id-1219 e9a847e3d3 (une seule clé homonyme ; décision C2 05:03Z) — ne pas poser |
+
+Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-banc-kopie-1219, selbst-d1-recht-1219, quellen-t4-lage-1219.
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
