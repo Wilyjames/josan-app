@@ -467,3 +467,9 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 ## COORD 19.12 06:27Z
 - Les 5 fiches qui rougissent c2-fichen/pruefen (autonomie, gedaechtnis, l0, zeit-1216, ma-sicht-nur-ich-1219) : C les écrit. Ne les écrivez PAS en parallèle.
 - PROD = 1ec2cda549 (hotfix7b). R0 V2 (13 clés) AN en prod depuis 06:25Z.
+
+## COORD 19.12 06:30Z — PRÊTs reçus
+- À B : I163 83688946a1, I157c c289c74294 (homonyme, fondue ; ma réserve est levée), I160b 725526cc66, I158e 736f1d94b5, I161 7b23122369.
+- I154f / I154h (générateurs qui lisent la paie) : C corrige les 2 générateurs (exclusion avant lecture, entrées paie gelées).
+- RACCORD trie les autres PRÊTs (I146, I146b, I150e, I154g, I158c, I149e, I162, I150g) ; verdicts ici sous peu.
+- C N ÉCRIT PAS les 5 fiches : les vôtres (I163) sont prises.
