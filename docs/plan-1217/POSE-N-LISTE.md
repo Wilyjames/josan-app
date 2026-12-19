@@ -196,6 +196,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 180 | quellen-cliquet-pilot-1219 (V2Pilot + pilotHost retirés de ROUGE_JSX_19_12) | 576d7a2adf | QUELLEN | keine-paie |
 | 181 | c2-patch-audit-final-01-1219 3f95ea3634 + c2-patch-audit-final-02-1219 7836f988ac (signale→audit12 ; QuellenBand Zuständig, fix:v2_quellen_zustaendig_1219 AUS) | 2 shas | P | verts UTC+Berlin |
 | 182 | c-skips-1219 (design-browser ⑤ sans skip ; app-pruefung ④ constat) | dc2e6a4069 | C | 6/6 |
+| 183 | c2-patch-rouges-tete-1219 (lot6-konvergenz : 4 importeurs appTor déclarés, vérification étroite) | 0463f7aa3d | P | lot6 10/10, zeit 33/33 ; rouges-tete/02 = déjà #177 |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
