@@ -1,0 +1,147 @@
+diff --git a/src/modules/v2/anschluss/sicht.js b/src/modules/v2/anschluss/sicht.js
+index 50718c3174..e8430c123b 100644
+--- a/src/modules/v2/anschluss/sicht.js
++++ b/src/modules/v2/anschluss/sicht.js
+@@ -195,6 +195,6 @@ export function signalZeileSicht(z, L) {
+ }
+ 
+ /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
+-export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx
++export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js", "vergleichTag.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx ; + D-1 (C2-CORRIGE-DELTA-N) : vergleichTag.js lit lauf + echteVerdikte pour vergleich/echt.js (appelants : droit « plan » exigé)
+ /** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
+ export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js", "SeitSimulation.jsx", "zielEcht.js"]);   // + V2-MZ Lot C·D
+diff --git a/src/modules/v2/anschluss/vergleichTag.js b/src/modules/v2/anschluss/vergleichTag.js
+new file mode 100644
+index 0000000000..12a677f329
+--- /dev/null
++++ b/src/modules/v2/anschluss/vergleichTag.js
+@@ -0,0 +1,17 @@
++// ============================================================
++//  V2 · ANSCHLUSS · vergleichTag.js (BESOIN COMPTE 1, proposé par C2-CORRIGE-DELTA-N, D-1, 19.12.2026) — le lecteur
++//  LAUF_LESER de la comparaison V1/V2 (vergleich/echt.js).
++//  C2-ROUGES-BASE (g) ab13ac3856 avait retiré de vergleich/echt.js l'import de anschluss/echt.js (sicht-1218 ④, « une seule
++//  porte ») en changeant la signature en `vergleichEcht(l, v2)` ; les deux appelants (PilotBranche.jsx, compte 2 ;
++//  pilotDaten.js 84f6d80e52, compte 1) appellent `vergleichEcht(stand, { heute })`. Ce lecteur rend la signature d'origine
++//  possible SANS que vergleich/ lise anschluss/echt.js : il fournit `lauf` et `echteVerdikte` du MÊME jour (même calcul,
++//  même cache que les écrans). Aucun filtre ici : chaque appelant exige déjà le droit « plan » (sicht.js) avant d'appeler.
++//  PUR : aucune horloge (`heute` est passé), aucune écriture, aucun réseau.
++// ============================================================
++import { lauf, echteVerdikte } from "./echt.js";
++
++/** → { l: lauf(stand, { heute }), v2: echteVerdikte(stand, { heute }) } ; sans état : null. */
++export function laufUndVerdikte(stand, { heute = "" } = {}) {
++  if (!stand) return null;
++  return { l: lauf(stand, { heute }), v2: echteVerdikte(stand, { heute }) };
++}
+diff --git a/src/modules/v2/ansicht/pilotbranche/__tests__/relecture-delta-n-1219.test.jsx b/src/modules/v2/ansicht/pilotbranche/__tests__/relecture-delta-n-1219.test.jsx
+index 73939260c1..b3c56f777e 100644
+--- a/src/modules/v2/ansicht/pilotbranche/__tests__/relecture-delta-n-1219.test.jsx
++++ b/src/modules/v2/ansicht/pilotbranche/__tests__/relecture-delta-n-1219.test.jsx
+@@ -5,7 +5,7 @@
+ //  Résultat, clés AN : `v2` = { heute } (pas un tableau) → TOUJOURS « nicht gemessen · V2-Verdikte nicht gelesen » :
+ //  P1 / P2 jamais mesurés, P4 reste « lesepilot », quel que soit le plan chargé. Le banc B-P1 (relecture-pilot-branche)
+ //  ne le voit pas : il remplace vergleichEcht par un témoin. Ici : la VRAIE fonction, enveloppée pour lire l'appel.
+-//  `it.fails` = le bug est là. AUCUN code corrigé. Données INVENTÉES (anschluss/__tests__/_echtWelt.js).
++//  C2-CORRIGE-DELTA-N (patch D-1 v2, BESOIN COMPTE 1) : vergleich/echt.js garde la signature (stand, { heute }) et lit par anschluss/vergleichTag.js → `it`. Données INVENTÉES (anschluss/__tests__/_echtWelt.js).
+ //  À lancer seul, --maxWorkers=1, en TZ=UTC puis TZ=Europe/Berlin.
+ // ============================================================
+ import { describe, it, expect, afterEach, vi } from "vitest";
+@@ -26,7 +26,7 @@ const { echtStand } = await import("../../../anschluss/__tests__/_echtWelt.js");
+ const { lauf, echteVerdikte, _laufLeeren } = await import("../../../anschluss/echt.js");
+ const { v2WerkzeugeSetzen, _werkzeugeLeeren } = await import("../../../anschluss/werkzeugTor.js");
+ const { wochePruefen } = await import("../../../../einsatzsteuerung/wochePruefen.js");
+-const { vergleichEcht: echtesVergleichEcht } = await vi.importActual("../../../vergleich/echt.js");
++const { vergleichAusLauf: echtesVergleichEcht } = await vi.importActual("../../../vergleich/echt.js");
+ 
+ const H = "2026-12-16";
+ const AN = { "concept:v2_pilot_1218": "an", "concept:v2_echte_daten_1217": "an", "concept:v2_vergleich_1219": "an", "hotfix:machbarkeit_paar_1215": "an" };
+@@ -38,16 +38,14 @@ describe("D-1 · concept 17.3 · la carte Pilot compare V1 et V2 sur la semaine
+     const S = vorbereiten();
+     expect(echtesVergleichEcht(lauf(S, { heute: H }), echteVerdikte(S, { heute: H })).stand).toBe("gemessen");
+   });
+-  it("constat (vert aujourd'hui) : la carte appelle vergleichEcht(stand, { heute }) et reçoit « V2-Verdikte nicht gelesen »", () => {
++  it("la carte appelle vergleichEcht(stand, { heute }) — la signature de pilotDaten.js (84f6d80e52), gardée par le correctif D-1", () => {
+     vorbereiten();
+     renderToStaticMarkup(h(PilotBrancheTor, { karte: {}, heute: H, ich: { drole: "chefin" } }));
+     expect(aufrufe.length).toBe(1);
+-    expect(Array.isArray(aufrufe[0].args[0].weeks), "1er argument = l'état de l'app (appStand), pas un résultat de lauf").toBe(true);
+-    expect(aufrufe[0].args[0].a).toBeUndefined();
++    expect(Array.isArray(aufrufe[0].args[0].weeks)).toBe(true);
+     expect(aufrufe[0].args[1]).toEqual({ heute: H });
+-    expect(aufrufe[0].r).toMatchObject({ grund: "V2-Verdikte nicht gelesen" });
+   });
+-  it.fails("la carte reçoit la comparaison MESURÉE (stand « gemessen »), pas un « nicht gemessen » dû à l'appel", () => {
++  it("la carte reçoit la comparaison MESURÉE (stand « gemessen »), pas un « nicht gemessen » dû à l'appel", () => {
+     vorbereiten();
+     renderToStaticMarkup(h(PilotBrancheTor, { karte: {}, heute: H, ich: { drole: "chefin" } }));
+     expect(aufrufe.length).toBe(1);
+diff --git a/src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js b/src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js
+index 2cdc04af3b..cd55e1e4dd 100644
+--- a/src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js
++++ b/src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js
+@@ -7,13 +7,27 @@ import { describe, it, expect, beforeEach, afterAll } from "vitest";
+ import { resolve, join, sep } from "node:path";
+ import { readdirSync, readFileSync } from "node:fs";
+ import { v1v2Vergleichen, MOTIVE, NICHT } from "../vergleich.js";
+-import { vergleichEcht as ausLauf } from "../echt.js";
++import { vergleichAusLauf as ausLauf, vergleichEcht as signatur } from "../echt.js";   // D-1 : le cœur pur + la signature d'origine (stand, { heute })
+ import { V2_VERGLEICH_SCHALTER, v2VergleichAn } from "../schalter.js";
+ import { reinheit } from "../../kern/__tests__/reinheit.js";
+ import { echtStand } from "../../anschluss/__tests__/_echtWelt.js";
+ import { lauf, echteVerdikte, _laufLeeren } from "../../anschluss/echt.js";
+ // L'appelant réel est un lecteur LAUF_LESER de l'anschluss (sicht-1218 ④) : il passe lauf() et echteVerdikte() — ici le banc joue ce rôle.
+ const vergleichEcht = (S, o) => (S ? ausLauf(lauf(S, o), echteVerdikte(S, o)) : ausLauf(null));
++// D-1 (C2-CORRIGE-DELTA-N) : la signature des appelants (PilotBranche.jsx ; pilotDaten.js 84f6d80e52) rend EXACTEMENT le même résultat.
++describe("D-1 · vergleichEcht(stand, { heute }) = vergleichAusLauf(lauf, echteVerdikte) du même jour", () => {
++  it("même objet rendu, avec et sans l'outil V1 ; sans état : « nicht gemessen »", () => {
++    const S = echtStand();
++    expect(signatur(S, { heute: H })).toEqual(vergleichEcht(S, { heute: H }));
++    _laufLeeren();
++    schalterLeserSetzen(() => ({ "hotfix:machbarkeit_paar_1215": "an" }));
++    v2WerkzeugeSetzen({ wochePruefen });
++    expect(signatur(S, { heute: H }).stand).toBe("gemessen");
++    expect(signatur(S, { heute: H })).toEqual(vergleichEcht(S, { heute: H }));
++    expect(signatur(null, { heute: H })).toMatchObject({ stand: NICHT });
++    expect(signatur(S)).toEqual(vergleichEcht(S, { heute: "" }));
++  });
++});
+ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../anschluss/werkzeugTor.js";
+ import { wochePruefen } from "../../../einsatzsteuerung/wochePruefen.js";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+diff --git a/src/modules/v2/vergleich/echt.js b/src/modules/v2/vergleich/echt.js
+index ba444fdfa4..e0a40c33a5 100644
+--- a/src/modules/v2/vergleich/echt.js
++++ b/src/modules/v2/vergleich/echt.js
+@@ -1,18 +1,24 @@
+ // ============================================================
+ //  V2 · VERGLEICH · echt.js (C2-VERGLEICH, lot F2 = R11) — la comparaison V1 ↔ V2 sur la semaine RÉELLE déposée.
+-//  PUR : ne lit PAS le calcul partagé lui-même. Règle anschluss (sicht-1218 ④, « une seule porte ») : hors des lecteurs
+-//  LAUF_LESER de l'anschluss, nul n'importe anschluss/echt.js. L'appelant (un lecteur LAUF_LESER, compte 1) passe la
+-//  sortie de `lauf(stand, { heute })` et `echteVerdikte(stand, { heute })` (même calcul, même cache que les écrans), puis
+-//  filtre le résultat par `vergleichSicht(r, L)` (anschluss/sicht.js). La réponse V1 n'existe que si l'outil `wochePruefen`
+-//  est déposé (anschluss/werkzeugTor.js) ; sinon « nicht gemessen ». Rien n'est écrit ni envoyé.
++//  Ne lit PAS anschluss/echt.js (sicht-1218 ④, « une seule porte ») : `lauf` et `echteVerdikte` du jour viennent du lecteur
++//  LAUF_LESER anschluss/vergleichTag.js (D-1, C2-CORRIGE-DELTA-N). Signature d'origine gardée : `vergleichEcht(stand, { heute })`,
++//  celle de ses appelants (PilotBranche.jsx ; pilotDaten.js 84f6d80e52). `vergleichAusLauf(l, v2)` : le cœur pur.
++//  La réponse V1 n'existe que si l'outil `wochePruefen` est déposé (anschluss/werkzeugTor.js) ; sinon « nicht gemessen ».
++//  Rien n'est écrit ni envoyé.
+ //  Appelé par personne tant que la clé concept:v2_vergleich_1219 est AUS (vergleich/schalter.js).
+ // ============================================================
+ import { rechnungsId } from "../anschluss/neuberechnen.js";
++import { laufUndVerdikte } from "../anschluss/vergleichTag.js";   // D-1 : le lecteur LAUF_LESER (lauf + echteVerdikte du jour)
+ import { v1v2Vergleichen } from "./vergleich.js";
+ 
+-/** → le résultat de `v1v2Vergleichen` pour la semaine montrée. `l` = lauf(stand, { heute }), `v2` = echteVerdikte(stand, { heute }) ;
+- *  rien lu (`l` absent) → « nicht gemessen ». */
+-export function vergleichEcht(l, v2 = null) {
++/** Le cœur pur : `l` = lauf(stand, { heute }), `v2` = echteVerdikte(stand, { heute }) ; rien lu (`l` absent) → « nicht gemessen ». */
++export function vergleichAusLauf(l, v2 = null) {
+   if (!l) return v1v2Vergleichen({ v2: null });
+   return v1v2Vergleichen({ v2, v1: l.v1, versionen: { rechnungsId: l.a && l.a.basis ? rechnungsId(l.a.basis) : null, quellen: l.a && l.a.quellen ? l.a.quellen : {} } });
+ }
++
++/** → le résultat de `v1v2Vergleichen` pour la semaine montrée (`heute` : le jour de l'écran, aucune horloge ici). */
++export function vergleichEcht(stand, { heute = "" } = {}) {
++  const x = laufUndVerdikte(stand, { heute });
++  return x ? vergleichAusLauf(x.l, x.v2) : vergleichAusLauf(null);
++}

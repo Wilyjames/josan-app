@@ -502,3 +502,8 @@ rouges-pose-n `85864e4dd9`, stil-cle `3c916207e1`, sens-essai-n `16a26fc6fb`, co
 | Teile.jsx, V2LageVoll.jsx, `_c2-maquette-gemeinsam.js`, ARCHITEKTUR-16.md, architektur-16-1-2.test.js, zeit.test.js, ESSAI-N-PLUS.md | essai (SENS/DEFAUTS ne les changent pas : versions de l'essai 1) |
 | générés | scripts |
 Pris de SENS/DEFAUTS sans conflit : p3Messung + pilot-p3 (5e motif), plan.js (+4 clés), bases de bancs (chiffres-einsatz, paie-garde-graphe, montages, zugang-1219, liste-karte, inverse-reel, doublon-strategie), patchs `besoins/defauts-essai-n/`.
+
+### ⑪₃ `c2-corrige-delta-n-1219` @ `a463b2d3c3` (I70, feu vert COORD) — 2 conflits (générés : scripts)
+Pris : D-2 / D-3 (`zwilling/graph.js`, `Kontinuitaet.jsx`, `kontinuitaet.js`, `ReelModi.jsx`, `reel.js` et leurs bancs), relecture I64, patch D-1 dans `besoins/delta-n/`.
+**Exclu (consigne COORD 02:07 : doublon de I94 AUDIT12-GF)** : la partie alarm-vorrang — `propagation/audit12.js` remis à l'essai,
+`propagation/__tests__/alarm-vorrang-1219.test.js` et `docs/schalter/concept-v2-alarm-vorrang-1219.md` non pris, ligne `concept:v2_alarm_vorrang_1219` retirée de `pilot/plan.js`.

@@ -148,7 +148,7 @@ describe("③ concept 10.3 · Karte und Abhängigkeiten sur le plan réel", () =
     expect(k.orte.map((o) => [o.ort, o.adresseStatus])).toEqual([["Nord", "vollstaendig"], ["Ost", "fehlt"], ["Süd", "fehlt"], ["West", "fehlt"]]);
     expect(k.ohneAdresse).toEqual(["Ost", "Süd", "West"]);
     const ost = k.orte.find((o) => o.ort === "Ost");
-    expect(ost.startpunkte).toEqual([{ name: "Haus Ost", adresse: "Am Hang 2, 12345 Nordstadt", fahrt: "nicht berechenbar: Adresse der Baustelle fehlt" }]);
+    expect(ost.startpunkte).toEqual([{ name: "Haus Ost", id: "H1", adresse: "Am Hang 2, 12345 Nordstadt", fahrt: "nicht berechenbar: Adresse der Baustelle fehlt" }]);   // C2-CORRIGE-DELTA-N (D-2) : + l'id de la maison
     expect(k.orte.find((o) => o.ort === "Nord").startpunkte).toEqual([]);   // Haus Alt : beendet
     expect(k.gps).toBe(false);
   });

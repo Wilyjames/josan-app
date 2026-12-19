@@ -176,7 +176,7 @@ export function bueroUnterschied(alt, neu, abwesend = []) {
   const neuDa = [...N.keys()].filter((k) => !A.has(k)).map((k) => N.get(k).titel);
   const erledigt = [...A.keys()].filter((k) => !N.has(k)).map((k) => A.get(k).titel);
   const frist = [...N.keys()].filter((k) => A.has(k) && (A.get(k).frist || null) !== (N.get(k).frist || null))
-    .map((k) => ({ titel: N.get(k).titel, vorher: A.get(k).frist || null, jetzt: N.get(k).frist || null }));
+    .map((k) => ({ id: k, titel: N.get(k).titel, vorher: A.get(k).frist || null, jetzt: N.get(k).frist || null }));   // C2-CORRIGE-DELTA-N (D-3) : `id` = clé de la ligne (le titre du catalogue se répète)
   let gueltig = null;
   if (Array.isArray(abwesend) && abwesend.length) {
     const klasse = (b) => { const x = new Map(); for (const [n, l] of [["faellig", []], ["uebernommen", b.uebernommen], ["kapazitaet", b.kapazitaet], ["ohne", b.ohneEmpfaenger]]) for (const z of l) x.set(String(z.id), n); return x; };

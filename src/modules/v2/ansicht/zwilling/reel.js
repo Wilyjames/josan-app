@@ -155,7 +155,8 @@ export function karteEcht(stand, { heute, leser = null } = {}) {
     const fahrzeuge = darfFz && l.welt.fahrzeug ? [...new Set(fzVerdikte.filter((v) => meine.some((b) => b.engagementId === v.engagementId)).map((v) => v.fahrzeugId).filter(Boolean))].map(fzName).sort() : null;
     const startpunkte = !darfUk ? null : haeuser == null ? null : haeuser.filter((u) => hausAktiv(u) && gleich(u.baustelle, name)).map((u) => {
       const km = kmVon(u);
-      return { name: txt(u.name) || "Unterkunft", adresse: txt(u.adresse) || null,
+      // C2-CORRIGE-DELTA-N (D-2) : `id` = l'id de l'Unterkunft (identité du nœud du graphe ; le nom n'identifie pas une maison)
+      return { name: txt(u.name) || "Unterkunft", id: txt(u.id) || null, adresse: txt(u.adresse) || null,
         fahrt: !f.text ? "nicht berechenbar: Adresse der Baustelle fehlt" : km == null ? "nicht berechenbar: keine Entfernung bei der Unterkunft erfasst" : `${String(km).replace(".", ",")} km laut Unterkunft` };
     }).sort((a, b) => a.name.localeCompare(b.name, "de"));
     const naechste = schichten.find((s) => s.zustand !== "bereit") || null;
