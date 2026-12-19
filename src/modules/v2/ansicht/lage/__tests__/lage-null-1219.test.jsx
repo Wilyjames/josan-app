@@ -71,8 +71,8 @@ describe("① clé AUS : le calcul d'avant", () => {
     const vAlt = prod("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n"), vNeu = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n");
     expect(vAlt.length).toBe(vNeu.length);
     const anders = vNeu.filter((l, i) => l !== vAlt[i]);
-    expect(anders).toHaveLength(10);
-    expect(anders.filter((l) => !/kopieGesperrt/.test(l) && /NULL-STATT-0|lageGelesen|quelle && quelle\.verdikte|h\.anzahl == null \|\|/.test(l))).toHaveLength(7);
+    expect(anders).toHaveLength(13); expect(anders.filter((l) => /UngeleseneBestaetigung/.test(l))).toHaveLength(3);   // + 3 lignes I161b (19.12, fix:v2_bestaetigt_ungelesen_1219)
+    expect(anders.filter((l) => !/kopieGesperrt|UngeleseneBestaetigung/.test(l) && /NULL-STATT-0|lageGelesen|quelle && quelle\.verdikte|h\.anzahl == null \|\|/.test(l))).toHaveLength(7);
     expect(anders.filter((l) => /kopieGesperrt/.test(l))).toHaveLength(3);
   });
 });

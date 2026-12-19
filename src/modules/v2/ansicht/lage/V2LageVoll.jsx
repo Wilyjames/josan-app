@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
-import { lageKopf } from "../lageKopf.js";
+import { lageKopf } from "../lageKopf.js"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from "../quote/quoteEcht.js";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
 import { V2Dossier } from "../V2Dossier.jsx";
 import { v2DossierAn } from "../schalter.js";
@@ -33,7 +33,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const [dossier, setDossier] = useState(false);
   const sim = modus === "simulation" && !kopieGesperrt();
   const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : (quelle && Array.isArray(quelle.verdikte) ? quelle : { ...(quelle || {}), verdikte: [], ungelesen: true });   // NULL-STATT-0 : sans liste de verdicts, « nicht gelesen » et non un plantage
-  const k = useMemo(() => lageKopf(kette), [kette]);
+  const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(kette), kette), [kette]);
   const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle }), [q, modus, baustelle]);
   const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === "gelesen");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu
   const gewaehlt = alle.find((v) => v.id === wahl) || alle[0] || null;
@@ -142,7 +142,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 
 /** Monté par V2LageKopf (clés AN). Les chiffres de la Lage : leitstandRechnen (kette, einsaetze), comme le haut de Lage. */
 export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
-  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
+  const r = useMemo(() => { try { return ohneUngeleseneBestaetigung(leitstandRechnen(daten, faelle || [], heute, "woche")); } catch { return null; } }, [daten, faelle, heute]);
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change

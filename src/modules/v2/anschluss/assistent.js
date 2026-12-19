@@ -13,7 +13,7 @@ import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT, lauf } from "./
 import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
-import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
+import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js"; import { schalterAn as zielSchalterAn } from "../../../lib/schalterKarte.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
 
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -85,16 +85,16 @@ function einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze }) {
   const l = lauf(stand, { heute });
   let vergleich = null;
   try { const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten; if (p0 && p1) vergleich = { vorher: p0.posten, nachher: p1.posten }; } catch { vergleich = null; }
-  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); }
+  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); const erreichbar = (z) => z !== ZIEL_UEBUNG ? z !== ZIEL_GEMEINSAM || zielSchalterAn("concept:v2_ecran_dossier_1217") === true : zielSchalterAn("concept:v2_ecran_vergleich_1217") === true; a.aktionen = a.aktionen.filter((x) => erreichbar(x.ziel)); a.zeilen = a.zeilen.map((z) => (z.ziel && !erreichbar(z.ziel) ? { text: z.text } : z)); }   // R2 R-5 (19.12) : sous echte AN, un lien sans écran allumé ne s'affiche pas ; « Als Übung » (v2.vergleich, R3) seulement si vergleich AN
   const ziel = absicht === "uebung" ? ZIEL_UEBUNG : ZIEL_GEMEINSAM;
   return {
     gemessen: true,
     kopf: absicht === "anwendung" ? `${a.kopf} Einstellen kann ich nicht: du entscheidest.` : a.kopf,
-    zeilen: [...a.zeilen, { text: a.schluss, ziel: ZIEL_GEMEINSAM }, ...a.aktionen.map((x) => ({ text: x.text, ziel: x.ziel }))],
+    zeilen: [...a.zeilen, { text: a.schluss, ...(!ohneKopieWort() || a.aktionen.some((x) => x.ziel === ZIEL_GEMEINSAM) ? { ziel: ZIEL_GEMEINSAM } : {}) }, ...a.aktionen.map((x) => ({ text: x.text, ziel: x.ziel }))],
     grenze, ziel, lage: lage.kopf, offen: a.offen,
     rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan dieser Woche", quelle: "Wochenplan, Stammdaten, Verfügbarkeit (gelesen); V1 Machbarkeit; Deckung je Funktion",
       rechnung: "Deckung je Funktion · V1 einzeln je Block · V2 gemeinsame Besetzung aller Schichten", fehlendeDaten: a.fehlendeDaten,
-      aktion: { text: a.aktionen[0].text, geste: null }, zahlen: a.zahlen }),
+      aktion: a.aktionen[0] ? { text: a.aktionen[0].text, geste: null } : null, zahlen: a.zahlen }),
   };
 }
 
