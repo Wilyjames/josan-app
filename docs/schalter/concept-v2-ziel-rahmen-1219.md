@@ -3,8 +3,11 @@
 **Profil** : Geschäftsführung (drole `chefin`) und Administrator (`master`) sehen die Beträge; Disposition und alle anderen Büro-Profile sehen dieselben Varianten ohne Beträge. Kein Mitarbeiter-Profil.
 
 **Clé** : `read_from["concept:v2_ziel_rahmen_1219"]` = "an" (AUS par défaut), client seulement. **Empfehlung: an** (après la pose, par la COORDINATION 1).
-**Rückweg** : clé absente ou ≠ "an" → rien n'appelle `src/modules/v2/ziel/rahmen.js` ; aucun écran ne l'importe, l'app est identique à l'octet
-(banc `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js`, « aucun importeur dans src »). Aucune donnée, aucun stockage, aucune migration.
+**Rückweg** : clé absente ou ≠ "an" → aucun écran de cette clé n'appelle `src/modules/v2/ziel/rahmen.js`, l'app est identique à l'octet
+(banc `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js`, « aucun importeur dans src » hors les deux admis). Aucune donnée, aucun stockage, aucune migration.
+**Seuls importeurs admis (C2-INVERSE-REEL, I9)** : `v2/ansicht/inverse/reelWelt.js` et `reelSchalter.js` lisent `betraegeFuer` / `BETRAEGE_STANDARD`
+derrière LEUR clé `concept:v2_inverse_reel_1219` (AUS par défaut) : avec cette clé-là « an », les montants restent cachés hors chefin/master,
+quelle que soit `concept:v2_ziel_rahmen_1219`. La clé de cette fiche n'a donc pas de lecteur propre : AUS = aucun appel par elle (audit SIGNALPLAN-CLES, 19.12).
 
 **Ce que fait la clé** (lot C2-AUDIT-08, rapport `docs/plan-1217/audit/AUDIT-08.md`) — moteur seulement, à côté de `zielSuche` qui ne change pas :
 - **8.1 · Empfänger** : `betraegeFuer` — wer laut Auftrag die Beträge sehen darf, sieht sie; alle anderen bekommen eine Kopie ohne jeden Betrag (« Betrag verborgen »).
