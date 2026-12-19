@@ -113,3 +113,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 101 | dossier-a44-garde (buero injecté dans speicher.js, écran A2 « Nur für das Büro. ») | 31f5500351 | DOSSIER | base 0bc4298ac0 (#77) ; corrige aussi speicher-r6 |
 | 102 | quellen-c22 (tampon Vertretungsplan collé sur la ligne existante de V2MeinZwilling, 0 ligne ajoutée) | 30995a9e36 | QUELLEN | base essai 712e099b4b |
 | 103 | zugang-c1-motif (harnais `?(url|raw|worker|inline)(&|$)`, 1 ligne de banc) | d3cc25dafe | ROUGES | depuis essai c66236039a ; seul rouge restant = 2.5rem F12 (compte 2, clé concept:v2_zugang_1219) |
+| 104 | raccord-heute-zuerst E-1/E-2 (HeuteZuerst monté dans tagesbericht/index.js, lignes complétées, rôle de l acteur) | f172f69a52 | RACCORD | base essai c66236039a ; banc heute-zuerst-host-1219-chromium 7/7 |
