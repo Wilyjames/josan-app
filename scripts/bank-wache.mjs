@@ -22,7 +22,8 @@
 //  (filtre /.*/) : refus de la paie (istPaie || /lohn/i) et de PGlite par importeur + spécifieur AVANT toute résolution native, puis par
 //  le chemin résolu, et au chargement. En DERNIER (avant le repli natif de vite), « bank-wache-natif-nach » lit par Node fs tout fichier
 //  de code que personne n'a chargé : la wache voit la lecture. esbuild.buildSync (pas de greffons en synchrone) est REFUSÉ, toujours.
-//  AUCUN interrupteur : aucune variable d'env ne coupe ni n'affaiblit la garde (pas de « modus laden » ici).
+//  MODE BOUCHON (étape 2) : seulement avec NATIF_MODUS=bouchon, la paie désignée par son NOM est remplacée par un module virtuel vide,
+//  sans aucun accès fs à son chemin (voir plus bas). Sans cette variable : refus. Aucune variable ne coupe ni n'affaiblit la garde.
 //  Chaque refus est écrit SUR-LE-CHAMP au journal PAIE_GARDE_JOURNAL (heure, pid, fil, chemin ou spécifieur, pile ; jamais de contenu).
 // ============================================================
 import fs from "node:fs";
@@ -201,6 +202,33 @@ function idPruefen(id) {
   if (path.isAbsolute(s) || /^file:/i.test(s)) { natifSperre(s, "natif"); return; }
   if (istPaie(s) || LOHN.test(String(id))) throw new PaieGelesen(String(id));
 }
+// --- MODE BOUCHON (étape 2, choix EXPLICITE : NATIF_MODUS=bouchon ; sans lui, refus comme à l'étape 1) ---
+// Décision par le NOM seul, AVANT toute résolution native, SANS AUCUN appel fs sur le chemin de paie (ni stat, ni realpath, ni lecture) :
+// le module servi est virtuel, unique et déterministe (aucun nom dans son id), sans donnée. Exports synthétiques : shimMissingExports
+// (rolldown, rollup, vite) ; module CommonJS vide pour esbuild (tout nom importé y est permis). PGlite reste REFUSÉ (n°46).
+// Journal : 1 ligne « natif-bouchon » par module et par build (nom de base) ; stderr « paie bouchonnée » une fois par processus.
+export const BOUCHON_ID = "\0bank-wache-natif-bouchon";
+const BOUCHON_NS = "bank-wache-natif-bouchon";
+const BOUCHON_ESM = "export {};\n";
+const BOUCHON_CJS = "module.exports = {};\n";
+const bouchonModus = () => process.env.NATIF_MODUS === "bouchon";
+/** Le spécifieur désigne-t-il la paie, par le NOM seul ? (istGesperrt / istPaie ne touchent jamais au disque.) PGlite : jamais bouchonné. */
+function bouchonNachName(spec, basis) {
+  const s = ohneAnhang(spec);
+  if (PGLITE_SPEC.test(String(spec)) || PGLITE_SPEC.test(s)) return false;
+  if (RELATIV.test(s)) return istGesperrt(basis && path.isAbsolute(basis) ? path.resolve(basis, s) : s);
+  if (path.isAbsolute(s) || /^file:/i.test(s)) return istGesperrt(s);
+  return istPaie(s) || LOHN.test(String(spec));
+}
+let bouchonGewarnt = false;
+function bouchonNotieren(spec, gesehen) {
+  const base = ohneAnhang(spec).split("/").pop();
+  if (gesehen.has(base)) return;
+  gesehen.add(base);
+  const e = new Error(`garde native : paie bouchonnée (${base})`); e.code = "PAIE_BOUCHON";
+  refusJournal("natif-bouchon", base, e);
+  if (!bouchonGewarnt) { bouchonGewarnt = true; process.stderr.write("[bank-wache] NATIF_MODUS=bouchon : paie bouchonnée — résultat valable pour les écrans sans paie seulement\n"); }
+}
 const CODE = new Set([".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".json", ".css", ".html"]);
 /** Fichier de code ordinaire (chemin absolu existant, sans ?query ni id virtuel) → son chemin ; sinon null (laissé à l'outil, DÉCLARÉ). */
 function codePfad(id) {
@@ -210,15 +238,18 @@ function codePfad(id) {
 }
 // --- greffons rolldown / rollup / vite ---
 function rollVor(name, extra = {}) {
+  const gesehen = new Set();
   return {
     name, ...extra,
     async resolveId(source, importer, opts) {
-      zielPruefen(source, importer && path.isAbsolute(ohneAnhang(importer)) ? path.dirname(ohneAnhang(importer)) : undefined);
+      const basis = importer && path.isAbsolute(ohneAnhang(importer)) ? path.dirname(ohneAnhang(importer)) : undefined;
+      if (bouchonModus() && bouchonNachName(source, basis)) { bouchonNotieren(source, gesehen); return { id: BOUCHON_ID, moduleSideEffects: false }; }
+      zielPruefen(source, basis);
       const r = await this.resolve(source, importer, { ...(opts || {}), skipSelf: true });
       if (r && r.id) idPruefen(r.id);
       return r;
     },
-    load(id) { idPruefen(id); return null; },
+    load(id) { if (id === BOUCHON_ID) return { code: BOUCHON_ESM, moduleSideEffects: false }; idPruefen(id); return null; },
   };
 }
 /** Lecture d'un fichier par Node fs pour un assembleur natif (enveloppée par la wache). Si BANK_WACHE_NATIF_LESEN nomme un fichier
@@ -241,7 +272,7 @@ async function rollPlugins(plugins) {
   if (i < 0) l.push(rollNach()); else l.splice(i, 0, rollNach());
   return [rollVor("bank-wache-natif-vor"), ...l];
 }
-const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });
+const rollMit = (o) => ({ ...(o || {}), ...(bouchonModus() ? { shimMissingExports: true } : {}), plugins: rollPlugins(o && o.plugins) });
 const rollMitAlle = (o) => (Array.isArray(o) ? o.map(rollMit) : rollMit(o));
 // --- greffons esbuild ---
 const ESB_MARKE = Symbol.for("bank-wache.natif");
@@ -249,15 +280,19 @@ const ESB_LOADER = { ".js": "js", ".mjs": "js", ".cjs": "js", ".jsx": "jsx", ".t
 const esbVor = () => ({
   name: "bank-wache-natif-vor",
   setup(b) {
+    const gesehen = new Set();
     b.onResolve({ filter: /.*/ }, async (a) => {
       if (a.pluginData && a.pluginData[ESB_MARKE]) return undefined;
-      zielPruefen(a.path, a.resolveDir || (a.importer && path.isAbsolute(a.importer) ? path.dirname(a.importer) : undefined));
+      const basis = a.resolveDir || (a.importer && path.isAbsolute(a.importer) ? path.dirname(a.importer) : undefined);
+      if (bouchonModus() && bouchonNachName(a.path, basis)) { bouchonNotieren(a.path, gesehen); return { path: "bouchon", namespace: BOUCHON_NS, sideEffects: false }; }
+      zielPruefen(a.path, basis);
       const pd = a.pluginData && typeof a.pluginData === "object" ? { ...a.pluginData, [ESB_MARKE]: true } : { [ESB_MARKE]: true };
       const r = await b.resolve(a.path, { kind: a.kind, importer: a.importer, resolveDir: a.resolveDir, namespace: a.namespace, pluginData: pd, with: a.with });
       if (r.errors && r.errors.length) return { errors: r.errors, warnings: r.warnings };
       if (r.path) idPruefen(r.namespace === "file" || !r.namespace ? r.path : `${r.namespace}:${r.path}`);
       return { path: r.path, namespace: r.namespace, external: r.external, sideEffects: r.sideEffects, suffix: r.suffix, pluginData: r.pluginData, warnings: r.warnings };
     });
+    b.onLoad({ filter: /.*/, namespace: BOUCHON_NS }, () => ({ contents: BOUCHON_CJS, loader: "js" }));
     b.onLoad({ filter: /.*/ }, (a) => { idPruefen(a.namespace === "file" ? a.path : `${a.namespace}:${a.path}`); return undefined; });
   },
 });
