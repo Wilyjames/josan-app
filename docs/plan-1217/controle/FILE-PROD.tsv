@@ -211,3 +211,8 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T15:26Z	c3/dossier-audit-3-prod-1219	a40fa78ada	K-DOSSIER-AUDIT-5	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base 1ba839b791 (10 commits)
 2026-12-19T15:27Z	c3/entlastung-belegt-1219	341f4694b2	A3	C3	CONTROLE-OK	-	concept:v2_entlastung_belegt_1219	base b4a16872f1 (2 commits)
 2026-12-19T15:29Z	c3/entlastung-belegt-1219	4d49005d09	A3	C3	CONTROLE-OK	-	concept:v2_entlastung_belegt_1219	base b4a16872f1 (3 commits)
+2026-12-19T15:36Z	c3/croisement-r48-mz01-1219	630eb37410	A9	C3	CONTROLE-OK	-	concept:v2_bestand_gemeinsam_1219,concept:v2_dossier_warum_1219	base b4a16872f1 (32 commits)
+2026-12-19T15:36Z	c3/dossier-audit-3-1219	0128087c37	K-DOSSIER-AUDIT-4	C3	REFUS	-	fix:dossier_audit_3_1219	ls-remote e6982d4111 ≠ 0128087c37 ; base b4a16872f1 (8 commits)
+2026-12-19T15:36Z	c3/dossier-audit-3-prod-1219	8af06f105b	K-DOSSIER-AUDIT-4	fix:dossier_audit_3_1219	REFUS	-	C3,fix:dossier_audit_3_1219	ls-remote a40fa78ada ≠ 8af06f105b ; base 8e93ce46ac (7 commits) ; sans fiche: C3
+2026-12-19T15:37Z	c3/dossier-audit-3-1219	e6982d4111	K-DOSSIER-AUDIT-4	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base b4a16872f1 (9 commits)
+2026-12-19T15:37Z	c3/dossier-audit-3-prod-1219	a40fa78ada	K-DOSSIER-AUDIT-4	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base 1ba839b791 (10 commits)
