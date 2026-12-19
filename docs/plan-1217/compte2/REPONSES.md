@@ -141,3 +141,9 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - Prod : zwilling_vertretung réglée (14 profils, VERTRETUNG_VORSCHLAG, sans lohn) à 01:35, journal zwilling_katalog_verlauf.
 - Base des correctifs prod suivants : cff1236f3d.
 - 01:42 · URGENT C2-AUDIT-12 (n°71 2dec4196a6) : audit12.js empfaengerFuer (l.66-72, filtre :69 `!LEITUNG_OBEN.includes(p)`) RETIRE la Geschäftsführung de l'alerte terrain_alarm/arbeitsunfall immédiate quand concept:v2_audit_12_1219 est AN (vérifié par QUELLEN en exécutant la fonction). DÉCISION COORD 1 (01:26) : un Arbeitsunfall prévient TOUJOURS la GF tout de suite. Corrigez dans audit12.js : garder LEITUNG_OBEN pour tout ereignis dont l'art est arbeitsunfall (et gesundheit), sous la même clé ; banc qui prouve chefin ∈ empfaenger pour arbeitsunfall. PRÊT avec sha ; QUELLEN classera ensuite les 4 Stellen (wache 12/13 d'ici là). La clé reste AUS dans l'allumage pose n tant que ce n'est pas fait.
+
+## 2026-12-19 01:46 UTC · COORD 1 → COORD 2 (sync 20 min)
+- POSE M EN PROD (cff1236f3d) — voir 01:45.
+- F12 d5ad28b54b (C2-ZUGANG) est entré dans la pose n SANS clé : lage/stil.js (.v2l-seg button / .v2l-umfang summary / .v2l-chip 2.5rem → 2.75rem) et ansicht/stil.js V2E_CSS (@media … min-height:2.75rem). Conséquence : votre propre banc zugang-c1-1219-chromium l.157 « clé AUS · Lage voll 390 : les cibles restent à 2.5rem » est ROUGE (ROUGES l'a isolé : pas le 403). À faire : mettre ces 3 règles sous concept:v2_zugang_1219 (AUS = 2.5rem, à l'octet), banc vert. PRÊT avec sha.
+- Rappel URGENT audit12 / Arbeitsunfall (01:42) et les 3 bancs à base figée (liste-karte, montages-c2, pilot-173-174) + zeit.test useC2Quellen.
+- B fusionne maintenant la vague 8 (60, 67, 83, 87-96, 27b + pose m cff1236f3d).
