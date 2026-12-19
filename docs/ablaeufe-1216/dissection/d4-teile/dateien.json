@@ -177,7 +177,7 @@
     [
      512,
      700,
-     "addFoto : saveFile puis dateienRepository.fotoHinzufuegen (l.527) au Kasten ouvert seulement. Rendu du panneau : choix de type selon les droits, cible nom/A-Nr/période, boutons « LN hochladen », « Rechnung zuordnen », « Tankbeleg hochladen », « Foto hochladen », import Datencenter (DokumentWaehler)."
+     "addFoto: saveFile, dann dateienRepository.fotoHinzufuegen (l.527) nur am geöffneten Kasten. Darstellung des Felds: Typauswahl nach Rechten, Ziel Name/A-Nr/Zeitraum, Knöpfe « LN hochladen », « Rechnung zuordnen », « Tankbeleg hochladen », « Foto hochladen », Import Datencenter (DokumentWaehler)."
     ],
     [
      701,
@@ -996,7 +996,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/dateien/SpeicherView.jsx:76",
-     "quoi": "aucune ligne de Verlauf pour une suppression définitive de binaires",
+     "quoi": "keine Verlaufszeile für ein endgültiges Löschen von Dateien",
      "devrait": true
     }
    ],
@@ -1129,7 +1129,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899",
-     "quoi": "PDF joint aux personnes cochées (porte versenden)",
+     "quoi": "PDF an die angekreuzten Personen angehängt (Tor versenden)",
      "devrait": false
     }
    ],
@@ -1382,7 +1382,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:806",
-     "quoi": "gemeldet : cloches aux profils qui tiennent les LN",
+     "quoi": "gemeldet: Glocken an die Profile, die die LN führen",
      "devrait": false
     }
    ],
@@ -1642,7 +1642,7 @@
    "weiter": [],
    "weiter_extern": [
     "LN-Management (src/modules/ln) : contrôle du LN déposé (geprüft/akzeptiert)",
-    "Statistik/Finanzen : la Zuordnung compte dans la rentabilité"
+    "Statistik/Finanzen: die Zuordnung zählt für die Rentabilität"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -2914,7 +2914,7 @@
     "D4.papierkorb.endgueltig"
    ],
    "weiter_extern": [
-    "l'objet revient dans son écran (invalidation PAPIERKORB_ZIEL_QK)"
+    "das Objekt kehrt in seinen Bildschirm zurück (Invalidierung PAPIERKORB_ZIEL_QK)"
    ],
    "ereignis": {
     "art": "db",

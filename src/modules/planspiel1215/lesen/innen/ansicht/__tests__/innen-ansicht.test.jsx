@@ -188,7 +188,7 @@ describe("Vue d'un intérieur", () => {
     expect(css).toContain("var(--ps-nacht,#08121B)");
     expect(css).toContain("var(--akzent-tx,#9FEAFF)");
     expect(css).toContain("var(--pl-glas-dicht,rgba(7,16,24,.9))");
-    expect(css).toMatch(/font-family:var\(--jf,/);
+    expect(css).toMatch(/font-family:var\(--jf\);/);   // pile commune seule (design.schrift-einheitlich), sans repli recopié
   });
   it("listes longues : au plus ZEILEN_MAX lignes, puis « Alle n zeigen » → onAlle ; clés stables sans gesteId (0 avertissement)", () => {
     const fehler = vi.spyOn(console, "error").mockImplementation(() => {});

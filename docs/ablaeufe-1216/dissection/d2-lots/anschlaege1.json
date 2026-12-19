@@ -631,7 +631,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:169",
-     "quoi": "« Neuer Aushang » (anschlagNotif) à chaque adresse visée, en tâche de fond",
+     "quoi": "« Neuer Aushang » (anschlagNotif) an jede betroffene Adresse, als Hintergrundaufgabe",
      "devrait": false
     },
     {
@@ -740,7 +740,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:234",
-     "quoi": "« Anschlag geändert » (wichtig) aux adresses visées aujourd'hui",
+     "quoi": "« Anschlag geändert » (wichtig) an die heute betroffenen Adressen",
      "devrait": false
     },
     {
@@ -848,7 +848,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:64",
-     "quoi": "retrait des cloches de l'Aushang chez tous",
+     "quoi": "Rücknahme der Glocken des Aushangs bei allen",
      "devrait": false
     }
    ],
@@ -949,19 +949,19 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:205",
-     "quoi": "retrait des cloches de SA propre adresse ; chez la Dispo la cloche de rôle reste",
+     "quoi": "Rücknahme der Glocken der EIGENEN Adresse; bei der Dispo bleibt die Rollen-Glocke",
      "devrait": false
     },
     {
      "type": "verlauf",
      "ou": "src/modules/anschlaege/repository.js:413-418",
-     "quoi": "aucune ligne (Q8 : une lecture ne va pas au journal)",
+     "quoi": "keine Zeile (Q8: ein Lesen kommt nicht ins Journal)",
      "devrait": false
     },
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:196-207",
-     "quoi": "l'auteur de l'Aushang n'est pas prévenu quand tous ont signé (Ablauf fini sans signal)",
+     "quoi": "der Autor des Aushangs wird nicht benachrichtigt, wenn alle unterschrieben haben (Ablauf ohne Signal beendet)",
      "devrait": true
     }
    ],
@@ -1062,7 +1062,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:248-256",
-     "quoi": "aucune cloche ne revient chez le lecteur ni chez l'auteur",
+     "quoi": "keine Glocke geht an die lesende Person oder den Autor zurück",
      "devrait": true
     }
    ],
@@ -1131,7 +1131,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/anschlaege/hooks.js:272",
-     "quoi": "« Lesebestätigung fehlt » nommément à chaque porteur ouvert (ouvriers et bureau)",
+     "quoi": "« Lesebestätigung fehlt » namentlich an jeden offenen Träger (Arbeiter und Büro)",
      "devrait": false
     },
     {
@@ -1234,7 +1234,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/bautagebuch/repository.js:61",
-     "quoi": "« Behinderung: <Art> » à l'Einsatzleitung, une par Behinderung neuve (id fixe)",
+     "quoi": "« Behinderung: <Art> » an die Einsatzleitung, eine je neuer Behinderung (feste id)",
      "devrait": false
     },
     {
@@ -1396,7 +1396,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/bautagebuch/components/BautagebuchBuero.jsx:38-45",
-     "quoi": "aucun signal ; le PDF « Für den Auftraggeber » n'est pas relancé",
+     "quoi": "kein Signal; das PDF « Für den Auftraggeber » wird nicht neu angestoßen",
      "devrait": false
     }
    ],
@@ -1478,7 +1478,7 @@
     }
    ],
    "ecran": "DokumentationBereich src/modules/dokumentation/components/DokumentationBereich.jsx:147",
-   "bouton": "« 👁 Inhalt anzeigen » puis « 📄 Als PDF herunterladen » / « Mit Belegen herunterladen (ZIP) » (DokumentationBereich.jsx:364, 409)",
+   "bouton": "« 👁 Inhalt anzeigen » dann « 📄 Als PDF herunterladen » / « Mit Belegen herunterladen (ZIP) » (DokumentationBereich.jsx:364, 409)",
    "declencheur": "clic",
    "suivants": [
     "dokumentation.senden"
@@ -1517,7 +1517,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/dokumentation/buch.js:157-165",
-     "quoi": "les Auffälligkeiten (délais dépassés) n'existent que dans la pièce ; personne n'est prévenu",
+     "quoi": "die Auffälligkeiten (überschrittene Fristen) stehen nur im Dokument; niemand wird benachrichtigt",
      "devrait": true
     }
    ],
@@ -1608,7 +1608,7 @@
     {
      "type": "mail",
      "ou": "src/modules/dokumentation/components/DokumentationBereich.jsx:178-192",
-     "quoi": "le PDF n'est envoyé à aucun Auftraggeber (téléchargement seulement)",
+     "quoi": "das PDF wird an keinen Auftraggeber gesendet (nur Herunterladen)",
      "devrait": true
     }
    ],

@@ -6,13 +6,13 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { NeuMarke } from "../Teile.jsx";
-import { STOERUNGEN, belastung } from "./uebung.js";
+import { STOERUNGEN, belastung } from "./uebung.js"; import { belastungFinition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
 
 const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
 
 export function KriseBelastung({ start = "ea-weg" } = {}) {
   const [id, setId] = useState(start);
-  const b = useMemo(() => belastung(id), [id]);
+  const b = useMemo(() => belastungFinition(belastung(id)), [id]);
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.krise.belastung">
       <NeuMarke />
@@ -27,7 +27,7 @@ export function KriseBelastung({ start = "ea-weg" } = {}) {
           {b.art === "plaene" ? b.plaene.map((p) => (
             <div key={p.id} className="v2e-vgl-zeile" data-plan={p.id} data-veraltet={b.veraltet.includes(p.id) ? "ja" : "nein"}>
               <span>{p.id}{b.veraltet.includes(p.id) ? <> · {tt("veraltet")}</> : null}</span>
-              <span>{p.anwendbar ? <><b>{eur(p.kosten)}</b>{p.id !== "P0" ? ` (${p.gegenReferenz >= 0 ? "+" : "−"}${eur(Math.abs(p.gegenReferenz))})` : ` (${tt("Referenz")})`}</> : <span className="v2e-ng">{tt("nicht anwendbar")}</span>}</span>
+              <span>{p.anwendbar && p.kosten == null ? <span className="v2e-ng">{tt("Betrag nicht freigegeben")}</span> : p.anwendbar ? <><b>{eur(p.kosten)}</b>{p.id !== "P0" ? ` (${p.gegenReferenz >= 0 ? "+" : "−"}${eur(Math.abs(p.gegenReferenz))})` : ` (${tt("Referenz")})`}</> : <span className="v2e-ng">{tt("nicht anwendbar")}</span>}</span>
             </div>
           )) : <p className="v2e-leise">{tt(b.text)}</p>}
         </div>

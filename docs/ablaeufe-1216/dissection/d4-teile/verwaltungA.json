@@ -858,7 +858,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/austrittDokumente.js:78",
-     "quoi": "aucune cloche persistante : seule une boîte modale ; « Später » ne laisse aucune trace ni rappel",
+     "quoi": "keine bleibende Glocke: nur ein Modal; « Später » hinterlässt weder Spur noch Erinnerung",
      "devrait": true
     }
    ],
@@ -986,13 +986,13 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/funktionenRepository.js:224",
-     "quoi": "retrait funktionen-bestaetigt:<maId> quand plus aucune fonction",
+     "quoi": "Rücknahme funktionen-bestaetigt:<maId>, wenn keine Funktion mehr bleibt",
      "devrait": false
     },
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/funktionenRepository.js:225",
-     "quoi": "funktionen_bestaetigt réémise avec la liste restante",
+     "quoi": "funktionen_bestaetigt mit der verbleibenden Liste erneut gesendet",
      "devrait": false
     },
     {
@@ -1033,7 +1033,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
-     "quoi": "aucune ligne de Verlauf propre au changement de LNW-Typ / Rollencode",
+     "quoi": "keine eigene Verlaufszeile für die Änderung von LNW-Typ / Rollencode",
      "devrait": true
     }
    ],
@@ -1066,7 +1066,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
-     "quoi": "aucune cloche à l'Einsatzleitung alors que des personnes deviennent bloquées pour une fonction",
+     "quoi": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
      "devrait": true
     }
    ],
@@ -1106,7 +1106,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
-     "quoi": "rappel au MA après 7 jours sans signature par le cron psa_ausgabe_erinnern_ticken (supabase/migrations/20261130170210_psa_ausgabe_cron.sql:21)",
+     "quoi": "Erinnerung an den MA nach 7 Tagen ohne Unterschrift durch den Cron psa_ausgabe_erinnern_ticken (supabase/migrations/20261130170210_psa_ausgabe_cron.sql:21)",
      "devrait": false
     }
    ],
@@ -1248,7 +1248,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/anforderungGlocke.js:38",
-     "quoi": "dokument-angefordert:<maId>:<typId> (id que la porte écrit)",
+     "quoi": "dokument-angefordert:<maId>:<typId> (id, die das Tor schreibt)",
      "devrait": false
     }
    ],
@@ -1285,7 +1285,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
-     "quoi": "même cloche dokument-angefordert que le geste humain",
+     "quoi": "dieselbe Glocke dokument-angefordert wie bei der menschlichen Geste",
      "devrait": false
     }
    ],
@@ -1459,7 +1459,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-     "quoi": "aucun avis à l'Einsatzleitung alors que la règle ferme toutes les fonctions",
+     "quoi": "kein Hinweis an die Einsatzleitung, obwohl die Regel alle Funktionen sperrt",
      "devrait": true
     }
    ],
@@ -1575,7 +1575,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-     "quoi": "aucune cloche au MA (contrairement à funktionenBestaetigen) et app:stammdaten non mise à jour",
+     "quoi": "keine Glocke an den MA (anders als funktionenBestaetigen) und app:stammdaten nicht aktualisiert",
      "devrait": true
     }
    ],
@@ -2533,7 +2533,7 @@
    "weiter_extern": [
     "Mitarbeiter › Profil : dépôt du Nachweis (qualis) — hors lot",
     "Einsatzleitung › Wochenplan : la personne redevient planbar (maPlanbar) — hors lot",
-    "Paie : porte maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353) lue par la libération du salaire — Lohn — à disséquer après décision de la Chefin"
+    "Lohn: Tor maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353), gelesen von der Lohnfreigabe — Lohn — zu zerlegen nach Entscheidung der Chefin"
    ],
    "alt": [
     "nachweis_ablauf",
@@ -3262,7 +3262,7 @@
    "weiter_extern": [
     "Wochenplan : inSchulung bloque la cellule — hors lot",
     "Statistik : schulungenKosten (Gewinn je Baustelle) — hors lot",
-    "Paie : les jours UP de formation (belegteTageAusFakten) — Lohn — à disséquer après décision de la Chefin"
+    "Lohn: die UP-Tage der Schulung (belegteTageAusFakten) — Lohn — zu zerlegen nach Entscheidung der Chefin"
    ],
    "alt": [
     "unterweisung_schulung"
@@ -3425,7 +3425,7 @@
    ],
    "weiter_extern": [
     "Antraege : la décision d'un Urlaubsantrag débite le compte (urlaubVerbuchen) — hors lot",
-    "Paie : le compte Urlaub est lu par la Lohnbuchhaltung — Lohn — à disséquer après décision de la Chefin"
+    "Lohn: das Urlaubskonto wird von der Lohnbuchhaltung gelesen — Lohn — zu zerlegen nach Entscheidung der Chefin"
    ],
    "alt": [
     "urlaub_antrag"
@@ -3452,7 +3452,7 @@
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
-     "frist": "01.01 (compte resté sur une année antérieure)"
+     "frist": "01.01 (Konto auf einem früheren Jahr geblieben)"
     },
     {
      "geste": "verwaltung.urlaubSpeichern",

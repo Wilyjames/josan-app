@@ -343,7 +343,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + MaPlan.jsx:277",
       "peutAussi": [],
-      "signaux": [{"type": "nachricht", "ou": "src/modules/ma/MaPlan.jsx:284", "quoi": "message ✕ ABGELEHNT dans le fil Dispo (state:msgs)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "cloche à l'Einsatzleitung (comme kannNicht/maMeldungSenden) : le toast dit « Einsatzleitung ist informiert » mais aucune cloche ne part", "devrait": true}],
+      "signaux": [{"type": "nachricht", "ou": "src/modules/ma/MaPlan.jsx:284", "quoi": "message ✕ ABGELEHNT dans le fil Dispo (state:msgs)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "Glocke an die Einsatzleitung (wie kannNicht/maMeldungSenden): der Toast sagt « Einsatzleitung ist informiert », aber keine Glocke geht raus", "devrait": true}],
       "doutes": "Motif obligatoire (frage pflicht)."
     },
     {
@@ -433,7 +433,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (disabled nurLesen) ; mot LÖSCHEN (planGesten.js:124)",
       "peutAussi": [],
-      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:133", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "un LN retiré après dépôt n'avertit pas le LN-Management qui pouvait le contrôler", "devrait": true}],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:133", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
       "doutes": "state:ln = Leistungsnachweis (pas la paie)."
     },
     {
@@ -643,7 +643,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + DispoFaden.jsx:54 (nurLesen)",
       "peutAussi": [],
-      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB1/dispoFaden.js:72", "quoi": "message from ma dans state:msgs (Thema)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "aucune cloche vers la Disposition (setMsgs n'en pose pas, App.jsx:1965) : le message n'est vu qu'en ouvrant le fil", "devrait": true}],
+      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB1/dispoFaden.js:72", "quoi": "message from ma dans state:msgs (Thema)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "keine Glocke an die Disposition (setMsgs setzt keine, App.jsx:1965): die Nachricht ist nur beim Öffnen des Fadens zu sehen", "devrait": true}],
       "doutes": "Un Thema qui a son Abteilung redirige vers le fil de l'Abteilung (rien n'est écrit, DispoFaden.jsx:56)."
     },
     {
@@ -673,7 +673,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + dispoFaden.js darfAendern (30 min)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/maTeamB1/DispoFaden.jsx:81", "quoi": "absageGlockeZurueck : retire la cloche Absage chez l'Einsatzleitung (glocke:absage_zurueckziehen_1124, AUS)", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/maTeamB1/DispoFaden.jsx:81", "quoi": "absageGlockeZurueck: nimmt die Absage-Glocke bei der Einsatzleitung zurück (glocke:absage_zurueckziehen_1124, AUS)", "devrait": false}],
       "doutes": ""
     },
     {
@@ -823,7 +823,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + MaTeamUnterSchirm.jsx:144 (nurLesen) ; Grund Pflicht",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": null, "quoi": "l'auteur du Aushang n'apprend pas qu'une signature est retirée", "devrait": true}],
+      "signaux": [{"type": "cloche", "ou": null, "quoi": "der Autor des Aushangs erfährt nicht, dass eine Unterschrift zurückgezogen wurde", "devrait": true}],
       "doutes": "Confirmation « Ja, Bestätigung zurücknehmen »."
     }
   ],

@@ -363,7 +363,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:436",
-     "quoi": "statistik_zuordnungen_entschieden — émise par la porte de masse, PAS par cette boucle qui passe position par position",
+     "quoi": "statistik_zuordnungen_entschieden — vom Massentor gesendet, NICHT von dieser Schleife, die Position für Position vorgeht",
      "devrait": true
     }
    ],
@@ -522,7 +522,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:504",
-     "quoi": "statistik_zeitraum_geaendert (seulement pour la correction d'une période déjà acceptée, id déterministe)",
+     "quoi": "statistik_zeitraum_geaendert (nur für die Korrektur eines schon angenommenen Zeitraums, feste id)",
      "devrait": false
     },
     {
@@ -771,7 +771,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:223",
-     "quoi": "aucune cloche alors que le réglage déplace des milliers d'euros entre chantiers (commentaire l.212-214)",
+     "quoi": "keine Glocke, obwohl die Einstellung Tausende Euro zwischen Baustellen verschiebt (Kommentar l.212-214)",
      "devrait": true
     }
    ],
@@ -895,7 +895,7 @@
    "domaene": "geld",
    "weiter": [],
    "weiter_extern": [
-    "Rentabilität je Baustelle relit les décisions (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — écran Rentabilität/Wirtschaft (lot statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
@@ -1067,7 +1067,7 @@
    "domaene": "geld",
    "weiter": [],
    "weiter_extern": [
-    "buildGeld répartit l'Erlös de la facture sur les Einsätze de [von, bis] (F.regZeit, lib/geld.js) → Rentabilität et Cockpit"
+    "buildGeld verteilt den Erlös der Rechnung auf die Einsätze von [von, bis] (F.regZeit, lib/geld.js) → Rentabilität und Cockpit"
    ],
    "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
    "trous": [
@@ -1152,7 +1152,7 @@
    "weiter": [],
    "weiter_extern": [
     "Sous dualSchreiben, kosten_positionen → trg_40_vorschlag crée la ligne Vorschlag serveur (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136)",
-    "La position entre dans la file D4.statistik.kostenZuordnung (même profil)"
+    "Die Position kommt in die Liste D4.statistik.kostenZuordnung (gleiches Profil)"
    ],
    "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau",
    "trous": [

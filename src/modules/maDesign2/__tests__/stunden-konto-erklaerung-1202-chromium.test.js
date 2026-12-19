@@ -49,7 +49,7 @@ async function buendeln(quelle) {
     return await einSkript((zusatz) => rolldown({   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [...zusatz, { name: "leer", resolveId(id, _von, extra) { if (/\?url$/.test(id)) return "\0leer-url"; return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
+      plugins: [...zusatz, { name: "leer", resolveId(id, _von, extra) { if (/[?&]url(&|$)/.test(id)) return "\0leer-url"; return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
         load(id) { return id === "\0leer-url" || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     }));

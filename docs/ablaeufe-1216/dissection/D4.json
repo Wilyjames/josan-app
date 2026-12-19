@@ -204,7 +204,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/austrittDokumente.js:78",
-     "quoi": "aucune cloche persistante : seule une boîte modale ; « Später » ne laisse aucune trace ni rappel",
+     "quoi": "keine bleibende Glocke: nur ein Modal; « Später » hinterlässt weder Spur noch Erinnerung",
      "devrait": true
     }
    ],
@@ -335,13 +335,13 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/funktionenRepository.js:224",
-     "quoi": "retrait funktionen-bestaetigt:<maId> quand plus aucune fonction",
+     "quoi": "Rücknahme funktionen-bestaetigt:<maId>, wenn keine Funktion mehr bleibt",
      "devrait": false
     },
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/funktionenRepository.js:225",
-     "quoi": "funktionen_bestaetigt réémise avec la liste restante",
+     "quoi": "funktionen_bestaetigt mit der verbleibenden Liste erneut gesendet",
      "devrait": false
     },
     {
@@ -383,7 +383,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
-     "quoi": "aucune ligne de Verlauf propre au changement de LNW-Typ / Rollencode",
+     "quoi": "keine eigene Verlaufszeile für die Änderung von LNW-Typ / Rollencode",
      "devrait": true
     }
    ],
@@ -417,7 +417,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
-     "quoi": "aucune cloche à l'Einsatzleitung alors que des personnes deviennent bloquées pour une fonction",
+     "quoi": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
      "devrait": true
     }
    ],
@@ -469,7 +469,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
-     "quoi": "rappel au MA après 7 jours sans signature par le cron psa_ausgabe_erinnern_ticken (supabase/migrations/20261130170210_psa_ausgabe_cron.sql:21)",
+     "quoi": "Erinnerung an den MA nach 7 Tagen ohne Unterschrift durch den Cron psa_ausgabe_erinnern_ticken (supabase/migrations/20261130170210_psa_ausgabe_cron.sql:21)",
      "devrait": false
     },
     {
@@ -536,7 +536,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/psaAusgabeBestand.js:123",
-     "quoi": "aucune cloche au MA dont la remise disparaît",
+     "quoi": "keine Glocke an den MA, dessen Ausgabe verschwindet",
      "devrait": true
     }
    ],
@@ -640,7 +640,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:2708",
-     "quoi": "aucune cloche à l'Einsatzleitung quand un document « abgelaufen » rend un homme nicht planbar",
+     "quoi": "keine Glocke an die Einsatzleitung, wenn ein « abgelaufenes » Dokument eine Person nicht planbar macht",
      "devrait": true
     }
    ],
@@ -686,7 +686,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/anforderungGlocke.js:38",
-     "quoi": "dokument-angefordert:<maId>:<typId> (id que la porte écrit)",
+     "quoi": "dokument-angefordert:<maId>:<typId> (id, die das Tor schreibt)",
      "devrait": false
     },
     {
@@ -736,7 +736,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
-     "quoi": "même cloche dokument-angefordert que le geste humain",
+     "quoi": "dieselbe Glocke dokument-angefordert wie bei der menschlichen Geste",
      "devrait": false
     }
    ],
@@ -960,7 +960,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:622",
-     "quoi": "aucune cloche à la Disposition quand une règle Plansperre durcit (hommes nouvellement bloqués)",
+     "quoi": "keine Glocke an die Disposition, wenn eine Plansperre-Regel strenger wird (neu gesperrte Personen)",
      "devrait": true
     }
    ],
@@ -1001,7 +1001,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-     "quoi": "aucun avis à l'Einsatzleitung alors que la règle ferme toutes les fonctions",
+     "quoi": "kein Hinweis an die Einsatzleitung, obwohl die Regel alle Funktionen sperrt",
      "devrait": true
     },
     {
@@ -1181,7 +1181,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
-     "quoi": "aucune cloche au MA (contrairement à funktionenBestaetigen) et app:stammdaten non mise à jour",
+     "quoi": "keine Glocke an den MA (anders als funktionenBestaetigen) und app:stammdaten nicht aktualisiert",
      "devrait": true
     },
     {
@@ -1244,7 +1244,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/verwaltung/repository.js:870",
-     "quoi": "dokument_erfasst / dokument_geaendert (médical sans type ni échéance)",
+     "quoi": "dokument_erfasst / dokument_geaendert (medizinisch, ohne Typ und ohne Ablauf)",
      "devrait": false
     },
     {
@@ -1317,7 +1317,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/nichtPlanbarRueckzug.js:55",
-     "quoi": "retrait nicht-planbar:* quand l'homme n'est plus bloqué (clé AUS)",
+     "quoi": "Rücknahme nicht-planbar:*, wenn die Person nicht mehr gesperrt ist (Schalter AUS)",
      "devrait": false
     },
     {
@@ -1424,7 +1424,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/wiederhergestelltGlocke.js:37",
-     "quoi": "retire dokument-geloescht:<id> chez le MA (clé verwaltung:wiederhergestellt_glocke_1121)",
+     "quoi": "nimmt dokument-geloescht:<id> beim MA zurück (Schalter verwaltung:wiederhergestellt_glocke_1121)",
      "devrait": false
     }
    ],
@@ -1549,7 +1549,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:1911",
-     "quoi": "schulung-angekuendigt:<id>[:<ma>] → ma:<id> ou ma:* (avec lieu, langue du MA) + conflits de Schichten rendus à l'écran",
+     "quoi": "schulung-angekuendigt:<id>[:<ma>] → ma:<id> oder ma:* (mit Ort, Sprache des MA) + Konflikte mit Schichten auf dem Bildschirm",
      "devrait": false
     },
     {
@@ -1561,7 +1561,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:1911",
-     "quoi": "aucune cloche à l'Einsatzleitung quand la Schulung tombe sur des Schichten déjà posées (seul l'écran de la Verwaltung le dit)",
+     "quoi": "keine Glocke an die Einsatzleitung, wenn die Schulung auf schon gesetzte Schichten fällt (nur der Bildschirm der Verwaltung sagt es)",
      "devrait": true
     }
    ],
@@ -1868,7 +1868,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:2119",
-     "quoi": "aucune cloche au MA dont le solde de congé change à la main",
+     "quoi": "keine Glocke an den MA, dessen Urlaubssaldo von Hand geändert wird",
      "devrait": true
     }
    ],
@@ -1917,7 +1917,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:2515",
-     "quoi": "aucune cloche aux MA dont le report tombe, ni à la Verwaltung",
+     "quoi": "keine Glocke an die MA, deren Übertrag verfällt, und nicht an die Verwaltung",
      "devrait": true
     }
    ],
@@ -2738,7 +2738,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:262",
-     "quoi": "psa_ausgabe J+7 sans signature (cron psa-ausgabe-erinnern) ; retirée une fois signée",
+     "quoi": "psa_ausgabe T+7 ohne Unterschrift (Cron psa-ausgabe-erinnern); zurückgenommen, sobald unterschrieben",
      "devrait": false
     }
    ],
@@ -2862,13 +2862,13 @@
     {
      "type": "verlauf",
      "ou": "src/modules/verwaltung/repository.js:1263",
-     "quoi": "mitarbeiter_entfernt (+ une ligne par pièce archivée)",
+     "quoi": "mitarbeiter_entfernt (+ eine Zeile je archiviertem Dokument)",
      "devrait": false
     },
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:1263",
-     "quoi": "aucune cloche à la Verwaltung/Lohn qu'un départ a été exécuté (seules les branches voisines sonnent)",
+     "quoi": "keine Glocke an Verwaltung/Lohn, dass ein Austritt ausgeführt wurde (nur die benachbarten Zweige klingeln)",
      "devrait": true
     }
    ],
@@ -3138,7 +3138,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:3807",
-     "quoi": "nicht_planbar → ma:<id> (wichtig) pour chaque homme nouvellement bloqué",
+     "quoi": "nicht_planbar → ma:<id> (wichtig) für jede neu gesperrte Person",
      "devrait": false
     },
     {
@@ -3275,7 +3275,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:436",
-     "quoi": "statistik_zuordnungen_entschieden — émise par la porte de masse, PAS par cette boucle qui passe position par position",
+     "quoi": "statistik_zuordnungen_entschieden — vom Massentor gesendet, NICHT von dieser Schleife, die Position für Position vorgeht",
      "devrait": true
     }
    ],
@@ -3462,7 +3462,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:504",
-     "quoi": "statistik_zeitraum_geaendert (seulement correction d'une période déjà acceptée)",
+     "quoi": "statistik_zeitraum_geaendert (nur Korrektur eines schon angenommenen Zeitraums)",
      "devrait": false
     }
    ],
@@ -3743,7 +3743,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:192",
-     "quoi": "aucune cloche : un geste qui déplace toutes les marges du mois devrait prévenir la chefin",
+     "quoi": "keine Glocke: eine Geste, die alle Margen des Monats verschiebt, müsste die chefin benachrichtigen",
      "devrait": true
     },
     {
@@ -3755,7 +3755,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:223",
-     "quoi": "aucune cloche alors que le réglage déplace des milliers d'euros entre chantiers (commentaire l.212-214)",
+     "quoi": "keine Glocke, obwohl die Einstellung Tausende Euro zwischen Baustellen verschiebt (Kommentar l.212-214)",
      "devrait": true
     }
    ],
@@ -4197,7 +4197,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/entscheidungen.js:389",
-     "quoi": "aucune cloche quand les seuils changent (le retour au standard, lui, sonne)",
+     "quoi": "keine Glocke, wenn sich die Schwellen ändern (die Rückkehr zum Standard klingelt dagegen)",
      "devrait": true
     }
    ],
@@ -4365,7 +4365,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/entscheidungen.js:165",
-     "quoi": "aucune cloche au proposant (statistiker) ni au responsable quand la décision avance ou est refusée",
+     "quoi": "keine Glocke an den Vorschlagenden (statistiker) oder den Verantwortlichen, wenn die Entscheidung vorankommt oder abgelehnt wird",
      "devrait": true
     }
    ],
@@ -4402,7 +4402,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/entscheidungen.js:339",
-     "quoi": "aucune cloche quand la Wirkung est mesurée (ni au statistiker ni à la chefin)",
+     "quoi": "keine Glocke, wenn die Wirkung gemessen ist (weder an den statistiker noch an die chefin)",
      "devrait": true
     }
    ],
@@ -4420,7 +4420,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/statistik/repository.js:504",
-     "quoi": "statistik_zeitraum_geaendert (seulement pour la correction d'une période déjà acceptée, id déterministe)",
+     "quoi": "statistik_zeitraum_geaendert (nur für die Korrektur eines schon angenommenen Zeitraums, feste id)",
      "devrait": false
     },
     {
@@ -5391,7 +5391,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/repository.js:1003",
-     "quoi": "chat_nachricht « Neue Nachricht: <Baustelle|Abteilung|Auteur> » (chatNachrichtNotifs) aux rôles Dispo/Abteilung ou au collègue ma:<id>",
+     "quoi": "chat_nachricht « Neue Nachricht: <Baustelle|Abteilung|Autor> » (chatNachrichtNotifs) an die Rollen Dispo/Abteilung oder an den Kollegen ma:<id>",
      "devrait": false
     },
     {
@@ -5529,7 +5529,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/useUmfragen.js:44",
-     "quoi": "aucune cloche à l'auteur quand on vote",
+     "quoi": "keine Glocke an den Autor, wenn abgestimmt wird",
      "devrait": true
     }
    ],
@@ -5654,7 +5654,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/useTermine.js:48",
-     "quoi": "aucune cloche aux personnes qui avaient zugesagt",
+     "quoi": "keine Glocke an die Personen, die zugesagt hatten",
      "devrait": true
     }
    ],
@@ -5725,7 +5725,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/bearbeitungGlocke.js:69",
-     "quoi": "cloches chat_nachricht relancées aux mêmes ids (clé chat:bearbeitung_glocke_1121, AUS)",
+     "quoi": "Glocken chat_nachricht erneut an dieselben ids (Schalter chat:bearbeitung_glocke_1121, AUS)",
      "devrait": false
     }
    ],
@@ -6055,7 +6055,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:8",
-     "quoi": "aucune diffusion voulue (en-tête l.8-11) : les membres ne sont prévenus que par la relecture 30 s",
+     "quoi": "keine Verteilung gewollt (Kopf l.8-11): die Mitglieder erfahren es nur durch das Neulesen alle 30 s",
      "devrait": false
     }
    ],
@@ -6184,7 +6184,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/teamRechte.js:76",
-     "quoi": "aucune cloche à l'auteur dont le message est masqué",
+     "quoi": "keine Glocke an den Autor, dessen Nachricht ausgeblendet wird",
      "devrait": true
     }
    ],
@@ -6250,7 +6250,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/repository.js:1003",
-     "quoi": "chat_nachricht à l'équipe planifiée (ma:<id>) et aux autres profils Dispo (dispoChatRollen)",
+     "quoi": "chat_nachricht an das eingeplante Team (ma:<id>) und die anderen Dispo-Profile (dispoChatRollen)",
      "devrait": false
     },
     {
@@ -6537,7 +6537,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/components/TeamGruppen.jsx:164",
-     "quoi": "aucune cloche aux membres ajoutés",
+     "quoi": "keine Glocke an die hinzugefügten Mitglieder",
      "devrait": true
     }
    ],
@@ -6611,7 +6611,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/gruppen.js:111",
-     "quoi": "aucune cloche client aux membres (la Lesebestätigung n'est visible qu'en ouvrant la bande)",
+     "quoi": "keine Glocke im Client an die Mitglieder (die Lesebestätigung ist nur beim Öffnen des Bands zu sehen)",
      "devrait": true
     }
    ],
@@ -6704,7 +6704,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/chat/repository.js:1003",
-     "quoi": "chat_nachricht au profil d'en face (jamais une personne)",
+     "quoi": "chat_nachricht an das Profil gegenüber (nie an eine Person)",
      "devrait": false
     }
    ],
@@ -6793,7 +6793,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/zeitbefund/repository.js:533",
-     "quoi": "ist_abweichung — exclue pour ma (!ma) : une Ist « offen » du Sakra ne sonne pas depuis la porte",
+     "quoi": "ist_abweichung — für ma ausgeschlossen (!ma): eine « offene » Ist des Sakra klingelt vom Tor aus nicht",
      "devrait": true
     }
    ],
@@ -6985,7 +6985,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/zeitbefund/repository.js:549",
-     "quoi": "ist_nach_abrechnung → dispo:lohn (déjà décompté)",
+     "quoi": "ist_nach_abrechnung → dispo:lohn (schon abgerechnet)",
      "devrait": false
     },
     {
@@ -7329,7 +7329,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/zeitbefund/repository.js:737",
-     "quoi": "aucune cloche aux GESEHEN_ROLLEN (chefin, teamleiter, master) qui doivent poser le gesehen",
+     "quoi": "keine Glocke an die GESEHEN_ROLLEN (chefin, teamleiter, master), die gesehen setzen müssen",
      "devrait": true
     }
    ],
@@ -8533,7 +8533,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:57",
-     "quoi": "aucune trace de l'export du paquet lui-même",
+     "quoi": "keine Spur des Exports des Pakets selbst",
      "devrait": true
     }
    ],
@@ -9112,7 +9112,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/dateien/SpeicherView.jsx:76",
-     "quoi": "aucune ligne de Verlauf pour une suppression définitive de binaires",
+     "quoi": "keine Verlaufszeile für ein endgültiges Löschen von Dateien",
      "devrait": true
     }
    ],
@@ -9249,7 +9249,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899",
-     "quoi": "PDF joint aux personnes cochées (porte versenden)",
+     "quoi": "PDF an die angekreuzten Personen angehängt (Tor versenden)",
      "devrait": false
     }
    ],
@@ -9511,7 +9511,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:806",
-     "quoi": "gemeldet : cloches aux profils qui tiennent les LN",
+     "quoi": "gemeldet: Glocken an die Profile, die die LN führen",
      "devrait": false
     }
    ],
@@ -9833,7 +9833,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:556",
-     "quoi": "cloches team_anforderung de cette Anforderung retirées",
+     "quoi": "Glocken team_anforderung dieser Anforderung zurückgenommen",
      "devrait": false
     },
     {
@@ -9879,7 +9879,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:372",
-     "quoi": "aucune cloche à l'Absender quand la réponse arrive (surtout un « Ablehnen » de schicht_bestaetigen)",
+     "quoi": "keine Glocke an den Absender, wenn die Antwort kommt (vor allem ein « Ablehnen » von schicht_bestaetigen)",
      "devrait": true
     }
    ],
@@ -9923,7 +9923,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:439",
-     "quoi": "antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung",
+     "quoi": "antrag_neu (wichtig) an jedes Profil aus antragGlockenEmpfaenger, ohne Betrag für die Einsatzleitung",
      "devrait": false
     },
     {
@@ -9968,7 +9968,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:269",
-     "quoi": "antrag_entfallen aux décideurs (entfallenFolgen)",
+     "quoi": "antrag_entfallen an die Entscheidenden (entfallenFolgen)",
      "devrait": false
     },
     {
@@ -10022,7 +10022,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:494",
-     "quoi": "tausch_entscheiden « beide sind einverstanden » aux décideurs du Tausch",
+     "quoi": "tausch_entscheiden « beide sind einverstanden » an die Entscheidenden des Tauschs",
      "devrait": false
     }
    ],
@@ -10083,7 +10083,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/repository.js:632",
-     "quoi": "tausch_umsetzen « jetzt im Plan eintragen » aux décideurs",
+     "quoi": "tausch_umsetzen « jetzt im Plan eintragen » an die Entscheidenden",
      "devrait": false
     }
    ],
@@ -10555,7 +10555,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/antraege/checkinStatus.js:56",
-     "quoi": "aucune cloche à l'Einsatzleitung : elle relit toutes les 60 s (StatusHeute)",
+     "quoi": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
      "devrait": true
     }
    ],
@@ -10688,7 +10688,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/arbeitsunfall/repository.js:53",
-     "quoi": "mêmes cloches que la déclaration",
+     "quoi": "dieselben Glocken wie bei der Meldung",
      "devrait": false
     }
    ],
@@ -10753,7 +10753,7 @@
     {
      "type": "glocke",
      "ou": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
-     "quoi": "arbeitsunfall_bg_frist retirée au prochain passage quand la décision BG est posée",
+     "quoi": "arbeitsunfall_bg_frist beim nächsten Lauf zurückgenommen, wenn die BG-Entscheidung gesetzt ist",
      "devrait": false
     }
    ],
@@ -10786,7 +10786,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/arbeitsunfall/nkAuto.js:47",
-     "quoi": "aucune cloche à la QM quand le dossier s'ouvre",
+     "quoi": "keine Glocke an QM, wenn die Akte eröffnet wird",
      "devrait": true
     }
    ],
@@ -11117,7 +11117,7 @@
     {
      "type": "glocke",
      "ou": "src/lib/audit/nichtkonformitaeten.js:616",
-     "quoi": "aucune cloche à l'Einsatzleitung quand un écart est jugé « wesentlich » : la mesure attendue n'est pas annoncée",
+     "quoi": "keine Glocke an die Einsatzleitung, wenn eine Abweichung als « wesentlich » eingestuft wird: die erwartete Maßnahme wird nicht angekündigt",
      "devrait": true
     }
    ],
@@ -11527,7 +11527,7 @@
     {
      "type": "glocke",
      "ou": "src/lib/audit/nichtkonformitaeten.js:1031",
-     "quoi": "aucune cloche au QM qui a vérifié : la clôture ne lui est pas annoncée",
+     "quoi": "keine Glocke an QM, der geprüft hat: der Abschluss wird ihm nicht gemeldet",
      "devrait": true
     }
    ],
@@ -11571,7 +11571,7 @@
     {
      "type": "glocke",
      "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
-     "quoi": "aucune cloche au QM ni à l'Einsatzleitung : le dossier rouvert attend une nouvelle vérification sans que personne en soit averti",
+     "quoi": "keine Glocke an QM oder Einsatzleitung: die wieder geöffnete Akte wartet auf eine neue Prüfung, ohne dass jemand benachrichtigt wird",
      "devrait": true
     }
    ],
@@ -11614,7 +11614,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/audit/nachfassenRepository.js:159",
-     "quoi": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle> aux décideurs (kraftstoff / antraege)",
+     "quoi": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle> an die Entscheidenden (kraftstoff / antraege)",
      "devrait": false
     },
     {
@@ -12328,7 +12328,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/smart/dossierRepository.js:141",
-     "quoi": "aucune cloche quand un report expire ou qu'une solution est constatée",
+     "quoi": "keine Glocke, wenn ein Aufschub abläuft oder eine Lösung festgestellt wird",
      "devrait": true
     }
    ],
@@ -12419,7 +12419,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/smart/dossierRepository.js:195",
-     "quoi": "dossier_entschieden au besitzer (décision sans clôture)",
+     "quoi": "dossier_entschieden an den besitzer (Entscheidung ohne Abschluss)",
      "devrait": false
     },
     {
@@ -12507,7 +12507,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/smart/dossierRepository.js:245",
-     "quoi": "dossier_weitergegeben « Dossier wieder geöffnet » à celui qui avait clos",
+     "quoi": "dossier_weitergegeben « Dossier wieder geöffnet » an die Person, die abgeschlossen hatte",
      "devrait": false
     }
    ],
@@ -12614,7 +12614,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/assistent/handeln.js:183",
-     "quoi": "wartendeEntwuerfe : la ligne « wartet auf Ja » lue par la Lage/Kompass (pas une cloche)",
+     "quoi": "wartendeEntwuerfe: die Zeile « wartet auf Ja », gelesen von Lage/Kompass (keine Glocke)",
      "devrait": false
     }
    ],
@@ -12800,7 +12800,7 @@
     {
      "type": "verlauf",
      "ou": "src/lib/assistent/auftragLauf.js:343",
-     "quoi": "jaMessen « korrigiert » (mesure, pas une trace Verlauf)",
+     "quoi": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
      "devrait": false
     }
    ],
@@ -13463,7 +13463,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/mitteilungen/MsgsView.jsx:201",
-     "quoi": "aucune trace de l'édition",
+     "quoi": "keine Spur der Bearbeitung",
      "devrait": true
     }
    ],
@@ -13505,7 +13505,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/mitteilungen/MsgsView.jsx:206",
-     "quoi": "aucune trace de la suppression",
+     "quoi": "keine Spur der Löschung",
      "devrait": true
     }
    ],
@@ -13604,7 +13604,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/rechte/ModuleJeProfil.jsx:59",
-     "quoi": "aucune cloche aux comptes du profil changé",
+     "quoi": "keine Glocke an die Konten des geänderten Profils",
      "devrait": true
     }
    ],
@@ -13636,7 +13636,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/rechte/RechteMatrix.jsx:73",
-     "quoi": "aucune cloche aux comptes du rôle",
+     "quoi": "keine Glocke an die Konten der Rolle",
      "devrait": true
     }
    ],
@@ -13922,7 +13922,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/koordination/repository.js:546",
-     "quoi": "aucune cloche au poseur quand la tâche est bloquée",
+     "quoi": "keine Glocke an die Person, die die Aufgabe gesetzt hat, wenn die Aufgabe blockiert ist",
      "devrait": true
     }
    ],
@@ -14137,7 +14137,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/koordination/repository.js:863",
-     "quoi": "aucune cloche au destinataire du message",
+     "quoi": "keine Glocke an den Empfänger der Nachricht",
      "devrait": true
     }
    ],
@@ -14719,7 +14719,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:575",
-     "quoi": "aucune cloche quand l'invitation reste sans réponse",
+     "quoi": "keine Glocke, wenn die Einladung unbeantwortet bleibt",
      "devrait": true
     }
    ],
@@ -14969,7 +14969,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:638",
-     "quoi": "trace serveur (wer, wann, vorher, nachher) annoncée dans la question",
+     "quoi": "Spur auf dem Server (wer, wann, vorher, nachher), in der Frage angekündigt",
      "devrait": false
     }
    ],
@@ -15036,7 +15036,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:478",
-     "quoi": "aucune cloche à l'Einsatzleitung pour les postes libérés (toast seulement)",
+     "quoi": "keine Glocke an die Einsatzleitung für die frei gewordenen Posten (nur Toast)",
      "devrait": true
     }
    ],
@@ -15180,7 +15180,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/verwaltung/repository.js:3807",
-     "quoi": "nicht planbar aux nouveaux bloqués (ma:<id>)",
+     "quoi": "nicht planbar an die neu Gesperrten (ma:<id>)",
      "devrait": false
     },
     {
@@ -15419,7 +15419,7 @@
     {
      "type": "verlauf",
      "ou": "supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql:53",
-     "quoi": "une ligne au Verlauf côté serveur",
+     "quoi": "eine Verlaufszeile auf dem Server",
      "devrait": false
     }
    ],
@@ -15457,7 +15457,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:798",
-     "quoi": "aucune trace au Verlauf pour ces paramètres",
+     "quoi": "keine Verlaufsspur für diese Einstellungen",
      "devrait": true
     }
    ],
@@ -15532,7 +15532,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:77",
-     "quoi": "aucune trace au Verlauf d'une adresse changée",
+     "quoi": "keine Verlaufsspur einer geänderten Adresse",
      "devrait": true
     }
    ],
@@ -15637,7 +15637,7 @@
     {
      "type": "verlauf",
      "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72",
-     "quoi": "n3Emittieren(baustelleEreignis) → événement baustellenende du jumeau (n3:q2_reste_1213) ; aucune ligne Verlauf",
+     "quoi": "n3Emittieren(baustelleEreignis) → Ereignis baustellenende des Zwillings (n3:q2_reste_1213); keine Verlaufszeile",
      "devrait": false
     }
    ],
@@ -15989,7 +15989,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/demo/global.js:263",
-     "quoi": "aucune cloche : les autres profils basculent sans avis",
+     "quoi": "keine Glocke: die anderen Profile wechseln ohne Hinweis",
      "devrait": true
     }
    ],
@@ -16463,7 +16463,7 @@
     {
      "type": "glocke",
      "ou": "src/modules/phasec/PhaseCSchirme.jsx:695",
-     "quoi": "cloche à chaque destinataire, posée par la porte versenden",
+     "quoi": "Glocke an jeden Empfänger, gesetzt vom Tor versenden",
      "devrait": false
     }
    ],
@@ -16865,7 +16865,7 @@
    "weiter_extern": [
     "Mitarbeiter › Profil : dépôt du Nachweis (qualis) — hors lot",
     "Einsatzleitung › Wochenplan : la personne redevient planbar (maPlanbar) — hors lot",
-    "Paie : porte maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353) lue par la libération du salaire — Lohn — à disséquer après décision de la Chefin"
+    "Lohn: Tor maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353), gelesen von der Lohnfreigabe — Lohn — zu zerlegen nach Entscheidung der Chefin"
    ],
    "alt": [
     "nachweis_ablauf",
@@ -17598,8 +17598,8 @@
    "weiter_extern": [
     "Wochenplan : inSchulung bloque la cellule — hors lot",
     "Statistik : schulungenKosten (Gewinn je Baustelle) — hors lot",
-    "Paie : les jours UP de formation (belegteTageAusFakten) — Lohn — à disséquer après décision de la Chefin",
-    "Lohn — à disséquer après décision de la Chefin : les heures de Schulung (stundenProTag) partent vers la paie",
+    "Lohn: die UP-Tage der Schulung (belegteTageAusFakten) — Lohn — zu zerlegen nach Entscheidung der Chefin",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Schulungsstunden (stundenProTag) gehen in den Lohn",
     "avis au MA et lecture des conflits du plan (repository.js:1911)"
    ],
    "alt": [
@@ -17765,8 +17765,8 @@
    ],
    "weiter_extern": [
     "Antraege : la décision d'un Urlaubsantrag débite le compte (urlaubVerbuchen) — hors lot",
-    "Paie : le compte Urlaub est lu par la Lohnbuchhaltung — Lohn — à disséquer après décision de la Chefin",
-    "Lohn — à disséquer après décision de la Chefin : le compte de congé alimente la paie"
+    "Lohn: das Urlaubskonto wird von der Lohnbuchhaltung gelesen — Lohn — zu zerlegen nach Entscheidung der Chefin",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: das Urlaubskonto speist den Lohn"
    ],
    "alt": [
     "urlaub_antrag"
@@ -17793,7 +17793,7 @@
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
-     "frist": "01.01 (compte resté sur une année antérieure)"
+     "frist": "01.01 (Konto auf einem früheren Jahr geblieben)"
     },
     {
      "geste": "verwaltung.urlaubSpeichern",
@@ -18373,7 +18373,7 @@
    ],
    "weiter_extern": [
     "Statistik : Kosten psa_kleidung — hors lot",
-    "Statistik : le coût psa_kleidung entre dans la répartition"
+    "Statistik: die Kosten psa_kleidung gehen in die Verteilung ein"
    ],
    "alt": [
     "materialbestellung"
@@ -19172,7 +19172,7 @@
     "D4.verwaltung.nachweisAblauf"
    ],
    "weiter_extern": [
-    "Lohn — à disséquer après décision de la Chefin : la fiche nourrit la paie (Stammdaten)"
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: die Akte speist den Lohn (Stammdaten)"
    ],
    "trous": [
     "Aucun signal « nouvel homme » vers l'Einsatzleitung ni vers la demande des pièces Pflicht : brancher dokumentAnfordern sur la création de fiche",
@@ -19987,7 +19987,7 @@
    },
    "kette": "un seul geste qui porte dix branches (cascade)",
    "weiter_extern": [
-    "Lohn — à disséquer après décision de la Chefin : Austritt → papiers et dernier salaire",
+    "Lohn — zu zerlegen nach Entscheidung der Chefin: Austritt → Papiere und letzter Lohn",
     "branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot)"
    ],
    "trous": [
@@ -20086,7 +20086,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "weiter_extern": [
-    "Rentabilität je Baustelle relit les décisions (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — écran Rentabilität/Wirtschaft (lot statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "schritte": [
@@ -20257,7 +20257,7 @@
    ],
    "weiter_extern": [
     "Sous dualSchreiben, kosten_positionen → trg_40_vorschlag crée la ligne Vorschlag serveur (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136)",
-    "La position entre dans la file D4.statistik.kostenZuordnung (même profil)"
+    "Die Position kommt in die Liste D4.statistik.kostenZuordnung (gleiches Profil)"
    ],
    "schritte": [
     {
@@ -20400,7 +20400,7 @@
    ],
    "weiter_extern": [
     "ln : Rechnungsausgang (rechnreg) — le registre d'où vient le Vorschlag",
-    "buildGeld répartit l'Erlös de la facture sur les Einsätze de [von, bis] (F.regZeit, lib/geld.js) → Rentabilität et Cockpit"
+    "buildGeld verteilt den Erlös der Rechnung auf die Einsätze von [von, bis] (F.regZeit, lib/geld.js) → Rentabilität und Cockpit"
    ],
    "schritte": [
     {
@@ -20906,7 +20906,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "koordination : la tâche (todoSpeichern, src/modules/statistik/befunde.js:301) est traitée par le profil porteur dans « Meine Aufgaben »"
+    "koordination: die Aufgabe (todoSpeichern, src/modules/statistik/befunde.js:301) bearbeitet das tragende Profil in « Meine Aufgaben »"
    ],
    "schritte": [
     {
@@ -21090,7 +21090,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "Rentabilität / Cockpit relus à l'ouverture (aucun signal)"
+    "Rentabilität / Cockpit beim Öffnen neu gelesen (kein Signal)"
    ],
    "schritte": [
     {
@@ -24096,7 +24096,7 @@
     "D4.zeitbefund.istFreigabe"
    ],
    "weiter_extern": [
-    "Lohn : cloche ist_nach_abrechnung à dispo:lohn quand la case est déjà décomptée (src/modules/zeitbefund/repository.js:549)"
+    "Lohn: Glocke ist_nach_abrechnung an dispo:lohn, wenn das Feld schon abgerechnet ist (src/modules/zeitbefund/repository.js:549)"
    ],
    "ereignis": {
     "art": "frist",
@@ -24949,7 +24949,7 @@
      "geste": "datencenter.registerNachfuehren",
      "profil": "kraftstoff",
      "ecran": "aucun écran (src/main.jsx:190)",
-     "frist": "1,5 s de silence après la dernière écriture (warteMs, registerNachfuehrung.js:61)",
+     "frist": "1,5 s Ruhe nach dem letzten Tippen (warteMs, registerNachfuehrung.js:61)",
      "auto": "automatisch",
      "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:99 (aufSchreiben → plane → registerSaen dry:false, registerNachfuehrung.js:73)",
      "stufen": {
@@ -25517,7 +25517,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Mitarbeiter : dépôt de la nouvelle pièce dans sa Personalakte (onglet profil, module verwaltung/ma) ; puis contrôle par la Verwaltung"
+    "Mitarbeiter: Ablage des neuen Dokuments in seiner Personalakte (Reiter Profil, Modul verwaltung/ma); dann Prüfung durch die Verwaltung"
    ],
    "schritte": [
     {
@@ -25965,7 +25965,7 @@
    "weiter": [],
    "weiter_extern": [
     "LN-Management (src/modules/ln) : contrôle du LN déposé (geprüft/akzeptiert)",
-    "Statistik/Finanzen : la Zuordnung compte dans la rentabilité"
+    "Statistik/Finanzen: die Zuordnung zählt für die Rentabilität"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -27250,7 +27250,7 @@
     "D4.papierkorb.endgueltig"
    ],
    "weiter_extern": [
-    "l'objet revient dans son écran (invalidation PAPIERKORB_ZIEL_QK)"
+    "das Objekt kehrt in seinen Bildschirm zurück (Invalidierung PAPIERKORB_ZIEL_QK)"
    ],
    "ereignis": {
     "art": "db",
@@ -30864,7 +30864,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Regler (zwillingRegler/etape7) : appliquer l'Entwurf avec son propre Ja"
+    "Regler (zwillingRegler/etape7): den Entwurf mit eigenem Ja anwenden"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -30940,7 +30940,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Profil porteur : réponse par smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), revenue dans le fil du demandeur"
+    "Tragendes Profil: Antwort über smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), zurück im Faden des Antragstellers"
    ],
    "ereignis": {
     "art": "signal",
@@ -31507,7 +31507,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Le MA lit la cloche mitteilungNotif dans sa Mappe (hors lot)"
+    "Der MA liest die Glocke mitteilungNotif in seiner Mappe (außerhalb des Pakets)"
    ],
    "ereignis": {
     "art": "db",
@@ -31589,7 +31589,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Chaque MA reçoit la cloche (Mappe, hors lot)"
+    "Jeder MA erhält die Glocke (Mappe, außerhalb des Pakets)"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -31731,7 +31731,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Les comptes du rôle voient leur menu changer (rechteAbonnieren) — aucune cloche"
+    "Die Konten der Rolle sehen ihr Menü sich ändern (rechteAbonnieren) — keine Glocke"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -31745,7 +31745,7 @@
    "signal_aus": [
     {
      "art": "glocke",
-     "typ": "aucune cloche aux comptes du rôle",
+     "typ": "keine Glocke an die Konten der Rolle",
      "ou": "src/modules/rechte/RechteMatrix.jsx:73",
      "soll": true
     }
@@ -32071,7 +32071,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Le geste réel qui lève l'anomalie se fait dans le module source (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — hors lot"
+    "Die echte Geste, die die Auffälligkeit behebt, geschieht im Quellmodul (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — außerhalb des Pakets"
    ],
    "ereignis": {
     "art": "signal",
@@ -32698,7 +32698,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "La boîte du rôle de la ligne et master reçoivent la cloche verlauf_richtiggestellt (lecture seule, aucune suite écrite)"
+    "Das Fach der Rolle der Zeile und master erhalten die Glocke verlauf_richtiggestellt (nur lesend, keine geschriebene Folge)"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -33079,7 +33079,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "Mitarbeiter : nouvelle connexion avec le compte relié (hors lot)"
+    "Mitarbeiter: neue Anmeldung mit dem verknüpften Konto (außerhalb des Pakets)"
    ],
    "schritte": [
     {
@@ -33333,7 +33333,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot)"
+    "Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)"
    ],
    "schritte": [
     {
@@ -33506,7 +33506,7 @@
    "weiter": [],
    "weiter_extern": [
     "Wochenplan : menu Funktion (hors lot)",
-    "Lohn-Nachweis : une colonne de plus par fonction (paie)"
+    "Lohn-Nachweis: eine Spalte mehr je Funktion (Lohn)"
    ],
    "schritte": [
     {
@@ -34343,7 +34343,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "tous les navigateurs basculent vers demo:* (storage.js setGlobalDemo, temps réel + boot)"
+    "alle Browser wechseln zu demo:* (storage.js setGlobalDemo, Echtzeit + Start)"
    ],
    "ereignis": {
     "art": "eingabe",
