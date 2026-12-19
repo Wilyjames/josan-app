@@ -91,6 +91,8 @@ const LECTEUR = {
   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
   "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+  "concept:v2_rechnungen_bezahlt_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I158g (R25) : 2e source, bezahltAm des factures
+  "concept:v2_exposition_echt_1219": "dossier/expositionEcht.js",   // I158g (R44) : exposition unique sur la semaine réelle
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -158,7 +160,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(65);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219
+    expect(CLES.length).toBe(67);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I158g : + concept:v2_rechnungen_bezahlt_echt_1219, concept:v2_exposition_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
