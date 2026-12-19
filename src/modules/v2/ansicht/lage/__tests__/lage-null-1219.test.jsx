@@ -60,13 +60,20 @@ describe("① clé AUS : le calcul d'avant", () => {
   });
   it("source : chaque ligne changée de modell.js garde l'expression de la prod à l'octet derrière lageNullAn()", () => {
     const alt = prod("src/modules/v2/ansicht/lage/modell.js").split("\n"), neu = lies("src/modules/v2/ansicht/lage/modell.js").split("\n");
-    const weg = alt.filter((l) => !neu.includes(l)), dazu = neu.filter((l) => !alt.includes(l));
-    expect(weg.length).toBe(3); expect(dazu.length).toBe(4);
-    expect(dazu.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
+    const dazu = neu.filter((l) => !alt.includes(l));
+    // Borné aux seules lignes du lot lageNull (d'autres lots de l'essai changent aussi modell.js) : 1 import, 2 usages, 1 signature.
+    const lot = dazu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l));
+    expect(lot).toHaveLength(3);
+    expect(lot.filter((l) => /lageNull1219\.js/.test(l))).toHaveLength(1);
+    expect(lot.filter((l) => /lageNullAn\(\)/.test(l))).toHaveLength(2);
+    expect(neu.filter((l) => /lageNull|bereitschaftUnbestimmt|horizontGelesen/.test(l))).toHaveLength(3);   // aucun autre usage ailleurs dans modell.js
+    // les 2 lignes d'avant remplacées par le lot ne sont plus là telles quelles, leur expression vit derrière lageNullAn()
+    expect(neu).not.toContain('    const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;');
+    expect(neu.join("\n")).toContain("export function zeitleiste(verdikte = [], { jetzt = null, bis = null, historie = false } = {}) {");
     expect(neu.join("\n")).toContain('wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis:');
     expect(neu.join("\n")).toContain(': (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);');
     expect(alt.join("\n")).toContain('const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;');
-    expect(lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx")).toBe(prod("src/modules/v2/ansicht/lage/V2LageVoll.jsx"));
+    expect(lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx")).not.toMatch(/lageNull|historie:/);   // le lot ne touche pas la vue (borné : d'autres lots peuvent la changer)
   });
 });
 
