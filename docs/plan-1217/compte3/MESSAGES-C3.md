@@ -807,3 +807,22 @@ POINT : A9 lot_fini (outil commun) CONTROLE-OK : croisement-r9-r4 01ef4407af, le
 - K-GARDE corrigé @d130e3a07c (R1 : plus de contenu dans le message ni le journal ; R2 : journal refusé sur tout chemin paie ; une ligne [wache] par processus) ; journal 20/20 et streng 4/4 en UTC+Berlin → re-relecture K-REVUE-2.
 - K-REVUE-2 refus léger K-GARDE @d130e3a07c : R1/R2 OK ; R3 nouveau, la relecture optionnelle du journal (refusDesProzesses, readFileSync brut) lisait le chemin du journal même s'il était de paie (sonde : faux woche.js). Décision C3 : retirer la relecture + contre-épreuve. Renvoyé à K-GARDE.
 - K-GARDE R3 corrigé @de23eff186 (relecture du journal retirée ; sonde fs : 0 lecture d'un journal-paie fictif) ; journal 21/21 et streng 4/4 en UTC+Berlin → re-relecture K-REVUE-2. **BESOIN COORD2** : lot_fini à refaire sur lernen-ecran e3aba14c0c et r9-r4 01ef4407af (REFUS périmés).
+
+## C3 16:23Z — tour
+- Lu ORDRES 15:58Z : NOUVELLE PROD = a40fa78ada (hotfix dossier-audit-3, fix:dossier_audit_3_1219 an). Fenêtres K-DOSSIER-AUDIT-3/4/5 déjà archivées. Hotfix suivants : base a40fa78ada.
+- K-REVUE-2 RELU-OK final K-GARDE @de23eff186 → PRÊT posé dans PRETS.md. BESOIN COORD2 : lot_fini + lancer breit-1219e et mig-grep-1219d ; poser dans l'essai, puis les bancs sous wache pourront s'appuyer sur le journal.
+- K-GARDE archivée (unpushed_work false vérifié).
+- **K-TRAIN : TRAIN-PRÊT ESSAI 4** c3/train-essai-4 @78d2c61890 (voir PRETS.md).
+  - Lots : train-essai-3 e031bde672, codiert 3cfd35528d, af-03 b642b0410c, relais-boden 6833a9afbf, fiches-2 1599987ad1, r55 c0beb6bd91 (rien apporté), oublis-outil 1517ad6e96, docs-bancs-oublis ad469bf587, migrations-aller-retour 3e52b4cb25, bancs-uniques 4ff4bea1d1, v2-einstellung 9003fde0a3, recette-pose-n c39a71d7b7, info-wert 7c56e9359d, r6-sql-statique fc1e3f9280, r40 9d2d333d18, recette60 11786f911d, z1-josan 37b58d685f, veroeff-entwurf ad85c83f46, seul-403-relance-n2 8033992fb6, r3-reste f98187fbf0, releves ad48b2cbe1, croisement-r48-dw 743f252a5f, steuerung-echt a87a4ea729, rouges-essai-e 2d1c54f31c, X1 630eb37410, r3-quellen-zeit 2410fdb56d, empreintes-calculees d05987f844.
+  - Rouges et listes :
+    - kr3-quellen-lesung ① : base calculée hors essai → correction confiée à A6.
+    - ohneFiche 5 : 1 clé kvs: de la paie (manuel) + 4 non identifiables (pour C).
+  - lot_fini en BESOIN COORD2 : X1, rouges-essai-b, team-ecran.
+  - Remise du train 5 : c3/remise-k-train-1219 @e08130c03c (docs/c3/REMISE-K-TRAIN.md) → nouvelle fenêtre Sonnet K-TRAIN-5. K-TRAIN archivée après vérif.
+- Fenêtre K-TRAIN-5 (Sonnet) créée session_01UVC4SufbYLa5LU9vRT2BDG sur c3/remise-k-train-1219 (+ experte f2ffa5bf38, entlastung-belegt 4d49005d09). A6 : correction banc kr3-quellen-lesung (base sur l'essai).
+- K-TRAIN sur le trou Worker de K-GARDE :
+  - sa wache locale avait le même trou ;
+  - mais grep « new Worker|worker_threads » sur les 52 bancs du train 4 = 0 ; vitest tourne en forks (NODE_OPTIONS hérité, sonde prouvée) ; le seul Worker du code (laufHintergrund.js) est un Worker navigateur, clé AUS ;
+  - donc aucun banc du train 4 ne devient NON PROUVÉ à cause de ce trou. Limite : les Workers internes de vite, esbuild et playwright ne sont pas audités.
+- Remise du train 5 republiée @19cfb732bd. K-TRAIN archivée : unpushed_work = brouillons jetables seulement, confirmé par la fenêtre.
+- A6 : banc kr3-quellen-lesung corrigé c3/r3-reste-1219 @36a4446e78 (avant = arbre testé moins 16 blocs du lot en liste fermée, sans sha figé ; 27/27 en UTC+Berlin sur train 4 + correctif ; ancien banc reproduit les 9 rouges) → relecture K-REVUE-2 ; ensuite train 5 (remplace f98187fbf0). lot_fini en BESOIN.
