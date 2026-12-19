@@ -12,7 +12,7 @@ Inventaire complet des écritures déclenchées par un simple affichage : `docs/
 | Sentinelle | Avant (tout profil de bureau qui ouvre l'app) | Après (AN) |
 |---|---|---|
 | `MaterialWaechter.jsx` (coque Dispo, montée sans porte) | pose / retire « Rückgabe fällig », « Mindestbestand », « Material geplant », retire « Material übernommen » | seulement chez qui a `schreiben.material` (`darfSchreiben`, table puis standard). Le constat Zwilling `material_nachbestell_radar` (lecture) reste chez tous |
-| `FuhrparkWaechter.jsx` (TÜV) + `useFahrzeugBedarfGlocke` + `useOhneUebergabeGlocke` + `FuehrerscheinWaechter` | pose / retire les cloches TÜV, Bedarf, Übergabe, Führerschein | seulement chez qui a `schreiben.fuhrpark` ; sans le droit, la sentinelle voit la flotte « nicht gelesen » (`geladen: false`) et chacune de ses écritures sort sur ce garde existant |
+| `FuhrparkWaechter.jsx` (TÜV) + `useFahrzeugBedarfGlocke` + `useOhneUebergabeGlocke` + `FuehrerscheinWaechter` | pose / retire les cloches TÜV, Bedarf, Übergabe, Führerschein | seulement chez qui a `schreiben.fuhrpark` ; sans le droit, la sentinelle lit la flotte par un `useFuhrpark` local (ligne d'import complétée) qui la rend « nicht gelesen » (`geladen: false`) : chacune de ses écritures sort sur ce garde existant |
 
 Le profil vient de `verlaufAkteur().drole` (posé par App.jsx à la connexion, même source que les portes des repositories) ;
 acteur pas encore connu → rien ne s'écrit, la sentinelle attend (`aufAkteur`). Code : `src/lib/waechterGate.js`

@@ -217,8 +217,8 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // réveillait la sentinelle que par le rebond d'identité d'un autre champ —
     // une sortie qui dépend d'un hasard de rendu n'est pas une sortie. Le
     // garde de signature absorbe les tours superflus.
-  }, [offen, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
-    mat.vorschlagEntscheidungen, mitarbeiter, weeks, ruhe, darf]);
+  }, [offen, darf, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
+    mat.vorschlagEntscheidungen, mitarbeiter, weeks, ruhe]);
 
   return null;
 }
