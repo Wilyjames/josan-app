@@ -849,3 +849,9 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/rouges-probe-fest-hotfix-1219 | c61f517826 | LIVRER (forme hotfix de P-54) → P-60 |
 | reprise/c2-seul-sicht-1218-1219 | 6a4fac93ea | LIVRER → P-61 (filtre de lecteur sans clé, à trancher) |
 
+#### Arbitrage COORD ~06:02Z sur A-oublis-0605
+- P-58 : LIVRER avec P-52. P-59 (G1) : POSE N après hotfix7 dans l'essai (banc seul, pas de hotfix8).
+- P-60 : PRÊT de ROUGES, entre dans le hotfix Planspiel rebasé sur 4827b151a4.
+- P-61 c2-seul-sicht-1218 6a4fac93ea : RENVOYÉE — clé AUS exigée (change ce qu'un lecteur voit).
+- Nouveaux numéros COORD : #293 (MZ 09c132ff2f), #294 (SELBST d45be45cf1).
+
