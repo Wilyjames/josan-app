@@ -17,10 +17,10 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import path from "node:path";
 import process from "node:process";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { BREITEN, seite, pruefen, tastatur } from "../../__tests__/_c2-maquette-gemeinsam.js";
 import { zugangPruefen } from "../../__tests__/_c2-zugang-gemeinsam.js";
-import { chromiumOeffnen } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 // Assemblage comme le banc Warum 1218 : le pont de la vernetzung (import() de pontHoerer.js) est remplacé par un module vide.
 async function buendeln(quelle) {
@@ -28,16 +28,21 @@ async function buendeln(quelle) {
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".zc1-1219-"));
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  // RACCORD (19.12, COORD) : même assemblage que ROUGES c49d7898c5 — einSkript (sonde ESM, puis import() rendus statiques
+  // pour les seuls modules restés à part) au lieu d'un morceau unique `inlineDynamicImports`, qui sur la pose n appelait
+  // init_logic avant sa définition (window.__zeigen jamais posé). Le pont reste hors scène (module vide ci-dessous).
+  // Un .json importé (src/lib/fix403.js → fix403-gardes.json, pose n) devient un module JS ordinaire : sans cela, rolldown en un
+  // morceau range les init eager de l'importeur à la place du JSON, avant init_logic (kraftstoff) — même erreur. L'app n'est pas touchée.
+  const leer = { name: "leer", load(id) { if (/\.json$/.test(id) && !id.startsWith("\0")) return { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" };
+    return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+    resolveId: (src, von) => (/\?(url|raw|worker|inline)$/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/"))) ? "\0leer:" + src : null) };
   try {
-    const b = await rolldown({
+    return await einSkript((extra) => rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-        resolveId: (src, von) => (/\?(url|raw|worker|inline)$/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }],
+      plugins: [leer, ...extra],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false, inlineDynamicImports: true });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
