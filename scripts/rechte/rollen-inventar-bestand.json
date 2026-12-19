@@ -6,7 +6,7 @@
   "tor": 141,
   "admin_fest": 65,
   "empfaenger": 97,
-  "kein_recht": 76,
+  "kein_recht": 77,
   "standardliste": 43,
   "zuordnung": 60
  },
@@ -5525,6 +5525,15 @@
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
    "notiz": "préchargement du code de la ville pour le bureau (aucune donnée lue) ; BUERO_PROFILE (zwillingRegler/stand.js) = zwilling_buero_profile(), égalité prouvée par src/__tests__/rechte/rollen-recht-1219.test.js ①"
+  },
+  {
+   "sig": "src/modules/v2/pilot/branche.js#verwendung#PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/branche.js:45",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 (V2-RECETTE, lot 2 droits) : ichKontexte garde les profils du compte que le pilote connaît (pilot/plan.js PROFILE = les 15 du bureau) — un filtre de domaine, n’ouvre aucune donnée ; même lecture que population.js (C2-PILOT-P3 44fa8ad15a)"
   }
  ],
  "nachtraege": [
@@ -5729,8 +5738,8 @@
   {
    "am": "2026-12-19",
    "basis": "reprise/rollen-recht3-1219 sur f5b5566928",
-   "stellen": 1,
-   "grund": "V2-RECETTE, lot 2 droits par nom de rôle (COORD #178 suite) : PLANSPIEL_LEITUNG (quellen ×3, pupitreDaten, quellenLeser, montagen zentraleAn) → sonder.vollzugriff (appDaten.jsx:51 spiegel A5 : par PLANSPIEL #230) ; sichtbarkeit aggregat → sonder.v2_betraege_sehen ; reelSchalter betragRolle → sonder.gewinn_sehen ; 7 verwendungen retirées ; codeVorladen1219 BUERO_PROFILE tor bestehend (égalité src/__tests__/rechte/rollen-recht-1219.test.js) ; PlanspielTor.jsx:46 laissé (épinglé)"
+   "stellen": 2,
+   "grund": "V2-RECETTE, lot 2 droits par nom de rôle (COORD #178 suite) : PLANSPIEL_LEITUNG (quellen ×3, pupitreDaten, quellenLeser, montagen zentraleAn) → sonder.vollzugriff (appDaten.jsx:51 spiegel A5 : par PLANSPIEL #230) ; sichtbarkeit aggregat → sonder.v2_betraege_sehen ; reelSchalter betragRolle → sonder.gewinn_sehen ; 7 verwendungen retirées ; codeVorladen1219 BUERO_PROFILE tor bestehend (égalité src/__tests__/rechte/rollen-recht-1219.test.js) ; PlanspielTor.jsx:46 laissé (épinglé) ; + v2/pilot/branche.js:45 PROFILE.includes (C2-PILOT-P3, neuve sur l’essai) classée comme population.js"
   }
  ]
 }
