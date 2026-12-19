@@ -141,3 +141,7 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - KLICKZONEN PRÊT unique en cours : reprise/planspiel2-klickzonen-1219 dac7bbed79 = Klickzonen + A62 PLANSPIEL-3 14a187a933 + quelle-wort (+3 mots) + prod 0cfa530676 + Auslöser ([object Object] → art allemand). AUS = ordre A62 à l'octet ; AN = forme exacte puis repli .treffer puis zelleBei. klick 48/48 voisin 0 volées 0 ; démo 0 ; 1304/1304 & 1303/1303.
 - ABANDONNÉS : wt-ablauf (titres « weiter », couvert par 199e8e25b0) ; ROLLEN (QUELLEN).
 - Relevé CSS des intérieurs : 1er passage dépassé (rien écrit) → relancé par domaine (--dazu), puis VERDICTS-CLES-PLANSPIEL2.md.
+- 06:35Z KLICKZONEN PRÊT UNIQUE reprise/planspiel2-klickzonen-1219 39289e771c (base prod 1ec2cda549) — Klickzonen + A62/visuel P3 14a187a933 + quelle-wort (+3 mots) + Auslöser ; série UTC+Berlin verte (klick 48/48, volées 0, démo 0, 1304/1304, sicherheit 9), build 187.
+- 06:35Z GESTEN PRÊT reprise/planspiel2-ablauf-gesten-1219 278f189417 — sous fix:planspiel_gesten_null_1219 (AUS octet ; AN 0 « 0 Gesten » sur 5 profils ; zwilling.js inclus).
+- TEXTE (« läuft im Code », « (Innen) ↗ ») : wt-tx sous fix:planspiel_texte_1219, NON poussé — touche InnenAnsicht.jsx (fichier du hotfix ROUGES) : attend l'accord de COORD.
+- Relevé CSS : relancé par domaine (iv-lauf2.log), ~2 h.
