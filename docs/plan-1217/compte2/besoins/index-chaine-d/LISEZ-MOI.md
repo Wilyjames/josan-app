@@ -45,13 +45,21 @@ et de 39748265ab + lg2-01d : code 0 tous deux, 199 fichiers, `diff -r` **vide** 
 | fusion c2-int-fristen-fragil-1219b | vertretung, kreuz-8-1, fichenIndex | **déjà dans la tête (contenu)** | `git diff 39748265ab origin/reprise/c2-int-fristen-fragil-1219b` sur ses fichiers : seul kreuz-8-1 diffère (la tête l'a fait évoluer, 5d99cf18a1) ; kreuz-8-1 7/7, fristen 11/11 sur la tête nue ; ff-01 sans objet (V2Krise porte fristenDazu) |
 | aa-01 | — | **DÉJÀ DEDANS** | 14a34cc7dc |
 
-## 4. Chaîne finale (`node scripts/c2-besoins/chaine.mjs <worktree> f58f1fbd0e`) — 0 conflit
+## 4. La tête a bougé pendant le lot (39748265ab → f58f1fbd0e → 813997e1de → 1173fb4080)
+
+| patch | sur la tête la plus récente | preuve |
+|---|---|---|
+| mf-01 | **DÉJÀ DEDANS** (depuis f58f1fbd0e) | a040be3819 : `_montagesFremd.js` régénéré par son script (#278) |
+| eg-01 | **DÉJÀ DEDANS** (depuis 1173fb4080) | b4c4c88306 (C1) : namen-releve-1219 ajouté à la liste exacte d'ergebnis-1218 ① (même nom, autre mise en ligne : `-R --check` échoue sur la forme seule) |
+| rn-01 | **SANS OBJET** | rn-01 (I101 ⑤) fait sauter `__tests__` au parcours d'ergebnis-1218 ① ; C1 A8 (1d5ee818ea) a choisi la liste EXACTE des bancs importeurs : avec rn-01 la liste reçue est vide → ergebnis 4/5 sur la chaîne d'813997e1de. Retiré de la chaîne. |
+| fr-05 (neuf) | posé | c2-fichen/pruefen était 7/8 sur la chaîne : trois fiches du compte 2 incomplètes — concept-v2-gedaechtnis-1216 (Rückweg sans la base ; rouge AUSSI sur la tête nue), ma-sicht-nur-ich-1219 (I156, entrée dans la tête : Profil, Empfehlung, Rückweg, Lohn/Projekte, valeurs par défaut) et perf-huelle-ohne-pont-1219 (valeurs par défaut, ajoutées DANS lg2-01d). fr-05 complète les deux premières → **8/8**. |
+
+## 5. Chaîne finale (`node scripts/c2-besoins/chaine.mjs <worktree> 1173fb4080`) — 0 conflit
 
 Arbre 1 : ls-p1, ls-p1g, ls-p5nc, ls-p4n (3way), ls-p7, **lg2-01d**, gc-01, n2-02 (3way), n2-02bc, rpp-03 (3way), fp-00, fp-01,
-fp-02 (`--exclude` 5 fiches + pruefen.mjs), **fp-02p**, fp-03, ap-01, ap-03, rn-01, **rn-02d**, sm-01, sm-02, ap-05s, i151-01 (3way),
-fr-01c, ap-05oc, af-03, a104-01, **fr-04d**, **eg-01**.
-Arbre 2 : a54-appelants (déjà) → a54-01, a54-02 ; a06-6 (déjà) → a54-03.
-Fin : fichenIndex, schalterManifest et `_montagesFremd.js` refaits par LEURS scripts.
-Même résultat (0 conflit) sur 39748265ab.
-
-Les bancs de l'arbre final et le build factice : voir §5 (ajoutés à la fin du lot).
+fp-02 (`--exclude` 5 fiches + pruefen.mjs), **fp-02p**, fp-03, ap-01, ap-03, **rn-02d**, sm-01, sm-02, ap-05s, i151-01 (3way),
+fr-01c, ap-05oc, af-03, a104-01, **fr-04d**, **fr-05**.
+Arbre 2 : a54-appelants (déjà dans la tête) → a54-01, a54-02 ; a06-6 (déjà) → a54-03.
+Fin : fichenIndex, schalterManifest et `_montagesFremd.js` refaits par LEURS scripts (la chaîne touche V2LageKopf/V2LageVoll par
+n2-02 et a54-01 : le générateur I148c les range en paires « autres lots », comme prévu par son en-tête).
+0 conflit aussi sur 39748265ab, f58f1fbd0e et 813997e1de (avec eg-01 tant qu'il n'était pas dedans).
