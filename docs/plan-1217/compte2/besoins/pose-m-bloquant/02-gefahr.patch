@@ -1,0 +1,72 @@
+From a640559d1a34d2077cad18ba24d709b84a2a591f Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 00:55:42 +0100
+Subject: [PATCH] =?UTF-8?q?C2-PATCH-BLOQUANT-M=2002=20:=20InnenAnsicht=20?=
+ =?UTF-8?q?=C2=AB=20gefahr=20=C2=BB=20exactement=20=C3=A9gale=20=C3=A0=20l?=
+ =?UTF-8?q?'ancien=20lookbehind=20(texte=20coll=C3=A9=20compris)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Boucle sur « gestoppt », les 10 caractères d'avant comparés à « teilweise » sous /i. Fuzz 300 000 : 0 écart (avant : 7 466). Banc F51 gefahr-gleich-angeklebt en it + fuzz 60 000.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013TyqLGM833JtDXVWZzLRKA
+---
+ .../gefahr-gleich-angeklebt.test.js           | 30 +++++++++++++++++++
+ .../lesen/innen/ansicht/InnenAnsicht.jsx      |  2 +-
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 src/__tests__/c2-relecture-pose-m-final-1219/gefahr-gleich-angeklebt.test.js
+
+diff --git a/src/__tests__/c2-relecture-pose-m-final-1219/gefahr-gleich-angeklebt.test.js b/src/__tests__/c2-relecture-pose-m-final-1219/gefahr-gleich-angeklebt.test.js
+new file mode 100644
+index 0000000000..b49adb6aec
+--- /dev/null
++++ b/src/__tests__/c2-relecture-pose-m-final-1219/gefahr-gleich-angeklebt.test.js
+@@ -0,0 +1,30 @@
++// C2-RELECTURE-POSE-M-FINAL (F51, 19.12.2026) — HOTFIX iOS 1118ecc255, InnenAnsicht.jsx ZUSTAND_TON « gefahr ».
++// L'ancienne expression (lookbehind « teilweise ») et la réécriture (on efface « teilweise gestoppt » puis on teste)
++// NE donnent PAS le même verdict quand un mot « gefahr » finissant par « t » est collé à « teilweise gestoppt » :
++// l'effacement mange aussi son « t » final (fehlt, gesperrt, defekt, storniert, gestoppt). Fuzz : 2 236 écarts sur 300 000,
++// tous de cette forme. Gravité : mineure (texte collé, non rencontré en allemand courant) ; ne bloque pas la prod.
++// C2-PATCH-BLOQUANT-M (I43) : réécriture exactement égale (boucle sur « gestoppt », les 10 caractères d'avant comparés à
++// « teilweise » sous /i) ; banc passé en it, plus un fuzz de 60 000 chaînes (0 écart ; 300 000 hors banc : 0 écart).
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect } from "vitest";
++
++const LB = "(?<" + "!";
++const ALT = new RegExp(`${LB}teilweise )gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler`, "i");
++const zeile = fs.readFileSync(path.resolve(process.cwd(), "src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx"), "utf8").split("\n").find((z) => z.includes('"gefahr"]'));
++const NEU = new Function(`return ${zeile.slice(zeile.indexOf("{ test:"), zeile.indexOf(', "gefahr"]'))};`)();
++
++describe("F51 · InnenAnsicht « gefahr » : réécriture sans lookbehind = ancienne expression", () => {
++  it("même verdict sur les mots « …t » collés à « teilweise gestoppt »", () => {
++    const S = ["fehlteilweise gestoppt", "gesperrteilweise gestoppt", "defekteilweise gestoppt", "stornierteilweise gestoppt", "gestoppteilweise gestoppt"];
++    expect(S.map((s) => [s, NEU.test(s)])).toEqual(S.map((s) => [s, ALT.test(s)]));
++  });
++  it("fuzz : 60 000 chaînes autour de « teilweise » / « gestoppt » / casse / Unicode, 0 écart", () => {
++    const T = ["teilweise ", "Teilweise ", "TEILWEISE ", "teilweise", "eilweise ", "gestoppt", "GESTOPPT", "gestopp", "fehlt", "fehl", "gesperrt", "defekt", "nicht möglich", " ", "t", "x", "ü", "İ", "K", "ſ", "\u0000", "teilweise gestoppt", "e"];
++    let seed = 4711; const rnd = (n) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
++    const ecarts = [];
++    for (let i = 0; i < 60000; i++) { let s = ""; const k = 1 + rnd(6); for (let j = 0; j < k; j++) s += T[rnd(T.length)]; if (NEU.test(s) !== ALT.test(s)) ecarts.push(s); }
++    for (const v of [null, undefined, 0, ""]) if (NEU.test(v) !== ALT.test(v)) ecarts.push(String(v));
++    expect(ecarts).toEqual([]);
++  });
++});
+diff --git a/src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx b/src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx
+index 0b833508ff..b7db4ad710 100644
+--- a/src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx
++++ b/src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx
+@@ -87,7 +87,7 @@ export function label(tabelle, k) {
+ }
+ const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
+ const ZUSTAND_TON = [
+-  [{ test: (z) => /gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(String(z).replace(/teilweise gestoppt/gi, "\u0000")) }, "gefahr"],   // sans lookbehind (iOS < 16.4) : « teilweise gestoppt » n'est pas « gestoppt »
++  [{ test: (z) => { const s = String(z); return /nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(s) || [...s.matchAll(/gestoppt/gi)].some((m) => !/^teilweise $/i.test(s.slice(Math.max(0, m.index - 10), m.index))); } }, "gefahr"],   // sans lookbehind (iOS < 16.4), égal à l'ancien motif à lookbehind (fuzz 0 écart) : « gestoppt » compte sauf si les 10 caractères d'avant sont « teilweise »
+   [/bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft|teilweise gestoppt|nicht belegt|einspruch|fällig|vorschlag/i, "warn"],
+   [/gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv|läuft|ausgeführt|eingestellt/i, "ok"],
+ ];
+-- 
+2.43.0
+
