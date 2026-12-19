@@ -38,7 +38,7 @@
 //  Ce module ne joue rien, n'écrit sur aucune base, n'ouvre aucun réseau.
 //  28.10.2026 · train-r355 (EXT-14) — EXT-27 26ab5a1fe décale planung.js (+26) et dokument/ablage.js (+17/+18) : les lignes `quelle` citées suivent, contenu de chaque ligne vérifié identique (68 renvois), aucune attente changée.
 // ============================================================
-import { gardeFs, importOhnePaie } from "../../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } = fsG;
+import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { RACINE, DREHBUCH_DIR, FENSTER, KONTROLLEN, pruefeGeste } from "./geste-schema.mjs";
@@ -46,8 +46,10 @@ import { schirmAdresse } from "./ecran/seite.mjs";
 import { inventarLesen } from "./ecran/p5.mjs";
 import { basisFuer } from "./basis-tabelle.mjs";
 import { ankerPruefen, codeAnker } from "./code-anker.mjs";
-const ROLLEN = await importOhnePaie(new URL("../../../src/lib/roles.js", import.meta.url).href);
+import * as ROLLEN from "../../../src/lib/roles.js";
 import { lesungGesten } from "./lesungen.mjs";
+import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
+import { porteVon } from "../../c2-gate-sweep/lauf4-paie-gesperrt.mjs";
 
 export const SWEEP_PFAD = join(RACINE, "src", "diagnose", "gate-sweep.json");
 export const QUELLE = "kontrolle";
@@ -1968,6 +1970,20 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   //  portes d'écriture, et c'est le juge qui nommera les onze s'il trouve un
   //  défaut. Ni `nach` ni producteur : une lecture ne dépend d'aucun geste.
   for (const g of lesungGesten(sweep)) (aus[g.tag] ??= []).push(g);
+  // I154l (compte 2) — LES GESTES DES PORTES DE PAIE SONT FIGÉS. Leur fichier n'est plus lu (istPaie, avant lecture) :
+  //  ce que kontrollen en tirait (« still: [...] », basis, ancre) viendrait vide. Ils sont repris à l'identique de
+  //  l'instantané (scripts/c2-gate-sweep/kontrollen.paie-gesperrt.json, tiré des drehbuch versionnés). Un geste de
+  //  paie sans instantané est une faute (bericht.paieOhneSperre), jamais un geste deviné.
+  bericht.paieOhneSperre = [];
+  {
+    const paie = new Set(sweep.tore.filter((t) => istPaie(t.datei || "")).map((t) => t.porte));
+    const gesperrt = JSON.parse(readFileSync(join(RACINE, "scripts", "c2-gate-sweep", "kontrollen.paie-gesperrt.json"), "utf8")).gesten;
+    for (const tag of Object.keys(aus)) aus[tag] = aus[tag].map((g) => {
+      if (!paie.has(porteVon(g.id))) return g;
+      if (!gesperrt[g.id]) { bericht.paieOhneSperre.push(g.id); return g; }
+      return gesperrt[g.id];
+    });
+  }
   // l'heure a pu bouger : on re-trie chaque jour pour que le fichier reste lisible
   for (const tag of Object.keys(aus)) {
     const idx = new Map(aus[tag].map((g, i) => [g.id, i]));
@@ -2693,7 +2709,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && pro
   if (bericht.lesenRemapVerfehlt.length) process.exitCode = 1;
   console.log(`LAUF 4 · kontrollen : ${n} gestes sur ${Object.keys(tage).length} jours ; ${fehler.length} faute(s) de schéma ; ${abw.length} fichier(s) ${pruefen ? "à régénérer" : "réécrit(s)"}.`);
   for (const [k, v] of Object.entries(bericht)) if (Array.isArray(v) && v.length) console.log(`  ${k} : ${v.length}`);
-  process.exit(fehler.length || (pruefen && abw.length) || bericht.fehlendeFakten.length ? 1 : 0);
+  process.exit(fehler.length || (pruefen && abw.length) || bericht.fehlendeFakten.length || (bericht.paieOhneSperre || []).length ? 1 : 0);
 }
 
 // ============================================================
@@ -2729,7 +2745,7 @@ function stilleTuer(t) {
   const datei = String(t.datei).replace(/:\d+$/, "");
   if (!cache.has(datei)) {
     let src = "";
-    try { src = readFileSync(join(RACINE, datei), "utf8"); } catch { src = ""; }
+    if (!istPaie(datei)) try { src = readFileSync(join(RACINE, datei), "utf8"); } catch { src = ""; }   // I154l
     const namen = new Set();
     for (const m of src.matchAll(/\bstill:\s*\[([^\]]*)\]/g)) for (const n of m[1].matchAll(/["']([A-Za-z0-9_]+)["']/g)) namen.add(n[1]);
     cache.set(datei, namen);
