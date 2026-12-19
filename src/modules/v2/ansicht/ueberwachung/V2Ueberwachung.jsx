@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { ueberwachungAn } from "./schalter.js";
+import { ueberwachungAn, ueberwachungDatumAn } from "./schalter.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I163d : fix:v2_ueberwachung_datum_1219
 import { ueberwachungBild, standLesen } from "./modell.js";
 
 async function echtesRpc(name, args) {
@@ -19,7 +19,7 @@ async function echtesRpc(name, args) {
 const online = () => (typeof navigator === "undefined" || navigator.onLine !== false);
 
 export function UeberwachungAnsicht({ roh, laedt = false, onNeu = null }) {
-  const b = useMemo(() => ueberwachungBild(roh && !roh.fehler ? roh : null), [roh]);
+  const b = useMemo(() => ueberwachungBild(roh && !roh.fehler ? roh : null, ueberwachungDatumAn() ? anzeigeDatum : null), [roh]);   // I163d : AUS → null, les dates comme avant
   const fehler = roh && roh.fehler ? roh.text : null;
   return (
     <section className="v2e" aria-label={tt("Überwachung ohne offenen Browser")} data-anker="v2.ueberwachung" data-gelesen={b.gelesen ? "ja" : "nein"}>

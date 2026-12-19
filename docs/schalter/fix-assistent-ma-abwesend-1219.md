@@ -30,4 +30,9 @@ pour tous les profils ; le monde du banc I151c est recopié dans `src/__tests__/
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune paie n'est lue ni affichée ; les bancs vérifient aussi l'absence de tout montant.
 
+**R-MA3 (V2-MZ, 19.12, verdict MA de TERRAIN)** : sous la clé, le Mitarbeiter qui demande qui est absent (« Wer fehlt diese Woche
+und warum? », « Wer ist heute krank? » — un domaine qu'il n'a pas le droit de lire) reçoit une réponse lisible « Abwesenheiten
+anderer: nicht freigegeben. » (`src/lib/assistent/wissen/stellen.js`), jamais le silence, jamais un nom ni un motif ; le bureau
+garde sa réponse. AUS : le refus d'avant, à l'octet (banc `src/__tests__/c2-ma-rma-1219/rma-1219.test.jsx`).
+
 **Banc** : `src/__tests__/c2-abwesend-buero-1219/abwesend-buero-1219.test.js` (UTC et Europe/Berlin), 12/12.

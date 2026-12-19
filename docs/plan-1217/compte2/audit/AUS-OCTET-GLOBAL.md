@@ -3,6 +3,24 @@
 Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js`
 (référence `aus-octet-global-1219.json`, à côté). Ce banc n'ouvre et n'importe aucun fichier de paie.
 
+## I148e — Lage voll sur echte_daten, sans Kopie en prop (19.12)
+
+Branche `reprise/c2-aus-octet-global-1219-tete4` (neuve, 1 commit) sur `reprise/pose-1218-n-essai` @ ad8ba85aea, qui
+contient déjà I148d (bbbcc89a33…134f32f4bd posés). Remplace `-tete3` (aa9eac507e, même contenu sur 4a255863a8 ; en
+conflit avec la pose de `-tete2`).
+
+Règle C1 : « un banc qui ne passe que grâce à la Kopie ne prouve rien ». La scène `lageVoll` ne passe plus de Kopie en
+prop : elle monte l'écran de l'app `V2LageVoll`, qui choisit sa source (`datenWahl`). Lecteur simulé, par les portes de
+l'app : l'état réel inventé `echtStand()` (`_echtWelt.js`) déposé par `appStandMelden` (clé echte_daten lue : AUS → rien
+de déposé), et la table des droits STANDARD (`standardZeilen` → `setRechteZeilen`), vidés pour les autres scènes.
+Scène B (echte_daten AN) : le Büro lit 5 sources, Baustellen Nord/Ost/Süd/West ; le Mitarbeiter (sans droit plan) voit
+« nicht gelesen ». Nouveau cas du banc : en scène B, aucun bandeau ni marque Kopie dans la Lage voll, l'écran est monté,
+et **Kopie forcée en prop → les 12 empreintes Lage voll de B changent (rouge)**. AUS à l'octet : clés c2 absentes,
+« aus », « AUS », « », « false » → même empreinte partout. Contre-épreuve prod : A·lageVoll et P·lageVoll restent dans
+les écarts nommés. Sur ad8ba85aea, les écrans du banc n’ont pas bougé depuis 4a255863a8 : la commande redonne le même sha256 `926f8703f324…` (deux passes).
+
+Bancs sur ad8ba85aea + ce commit : **UTC 11/11, Berlin 11/11** (grep `failed|skipped|:: *$` vide). Build factice : 200 assets, seul hôte faux.supabase.co.
+
 ## I148d — référence relevée sur la tête d'essai, réécriture reproductible (19.12)
 
 Branche `reprise/c2-aus-octet-global-1219-tete2` : 1 commit sur 94624ae905, puis fusion de `reprise/pose-1218-n-essai`

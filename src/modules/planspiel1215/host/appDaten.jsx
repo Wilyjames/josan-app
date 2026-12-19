@@ -18,7 +18,7 @@ import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from
 import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { createRoot } from "react-dom/client";
-import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
+import Einstellen from "./einstellen/Einstellen.jsx"; import { o5Erhalten, o5Gemerkt } from "./einstellen/erhalten1219.js";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx"; import { listeAn } from "../liste/tor.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // INTÉRIEURS 1218 (AUS : rien) · H6 LISTE 1218 : la clé de la couche Liste
 import { zeitAn } from "./zeit.js";   // ZEIT 1218 (AUS : rien n'est chargé ; l'hôte du Zeitregler arrive par import(), host/zeitHost.jsx)
 import { seitBlickAn } from "../seit/schalter.js";   // E3 1218 « Seit deinem letzten Blick » (AUS : rien n'est chargé ; host/seitHost.jsx arrive par import())
@@ -125,7 +125,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     return z;
   };
   app.einstellenMontieren = (el, element) => {
-    try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }
+    try { if (app._o5 && !o5Erhalten(app, el, element)) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }   // ROUGES 19.12 : même élément → même racine (clé AUS : unmount comme avant)
     if (!el) return;
     if (app.zeit && app.zeit.jetzt === false) return;   // ZEIT 1218 : hors « Jetzt », aucun geste monté — la ville dit « Nur lesen » (p4-blatt.js) (AUS : app.zeit absent)
     let zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
@@ -134,7 +134,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : []) : « Autopilot · <Domaine> · Stufe »
     try { const a = autopilotZusatz(element, { stufen: (app._q || q).autopilotStufen, an: autopilotNetzAn(q.karte) }); if (a.length) zusatz = [...zusatz, ...a]; } catch { /* rien de plus */ }
     const el2 = zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element;
-    try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
+    try { if (!app._o5) app._o5 = createRoot(el); o5Gemerkt(app, el, element); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
   };
   // INTÉRIEURS 1218 (planspiel:innen_ansicht_1218, AUS : rien n'est lu ni posé) : un clic sur un élément de la ville → son univers.
   // Une lecture de plus, le carnet des Stammdaten (noms des Baustellen, [{ id, name }] des Mitarbeiter ; la même que la ville),
