@@ -17,7 +17,7 @@
 import { katalog1217Angereichert, id1217 } from "../katalog1217.js";
 import { pupitreLesen, DOMAENE_NAME, STUFE_NAME } from "../pupitre.js";
 import PUPITRE from "../pupitre.gen.json";
-import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink } from "./_innen.js";
+import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink, gestenBauen } from "./_innen.js";
 import { kwVon, kwPlus } from "./kw.js";
 
 export const DOMAENE = "ablauf";
@@ -230,7 +230,10 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
       schritte: schritte.map((s) => ({ nr: s.nr, titel: txt(s.titel), offen: auftraegeGelesen ? offen.filter((o) => txt(o.schritt) === txt(s.gesteId)).length : NICHT_GELESEN })),
       objekte: offen.map((o) => `auftrag:${txt(o.id)}`).sort() }],
     signale,
-    gesten: [],
+    // GESTEN 1219 (question de PLANSPIEL : « 0 Gesten ») : les gestes de CET Ablauf, un par geste de ses pas (paie exclue) ; leur lien
+    // profond n'est pas lu ici (aucune table d'écrans pour un Ablauf transversal) → link « nicht gelesen ». Avant : toujours [] (« 0 »).
+    // Une geste d'absence n'est jamais montrée (_innen.js, règle de la maison) : un Ablauf dont toutes les gestes sont tues → « nicht gelesen », pas 0.
+    gesten: ((g) => (g.length || !schritte.length ? g : NICHT_GELESEN))(gestenBauen([{ ...a, schritte }], [], () => null)),
     nichtGelesen,
     ...(Object.keys(namen).length || maSelbst ? { namen } : {}),
   };

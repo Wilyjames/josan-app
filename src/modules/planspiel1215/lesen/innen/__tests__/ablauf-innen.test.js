@@ -111,3 +111,24 @@ describe("intérieur d'Ablauf · 700", () => {
     expect(regelPaie(f, src)).toEqual([]);
   });
 });
+
+// GESTEN 1219 (question de PLANSPIEL) : l'intérieur d'un Ablauf disait « 0 Gesten » — le lecteur rendait toujours []
+describe("Gesten d'un Ablauf", () => {
+  it("une geste par geste de ses pas (sans doublon, paie exclue), lien « nicht gelesen » ; jamais 0 quand l'Ablauf a des pas (gestes d'absence tues → « nicht gelesen »)", () => {
+    let n = 0;
+    for (const a of K.ablaeufe) {
+      const id = ablaufInnenId(a.id); if (!id) continue;
+      const r = lies(id); if (r.verweigert || r.unbekannt) continue;
+      const schritte = r.objekte.filter((o) => o.art === "schritt");
+      if (!schritte.length) continue;
+      n += 1;
+      if (r.gesten === "nicht gelesen") { expect(/abwesenheit/i.test(JSON.stringify(a.schritte)), id).toBe(true); continue; }   // gestes d'absence tues
+      expect(Array.isArray(r.gesten), id).toBe(true);
+      expect(r.gesten.length, id).toBeGreaterThan(0);
+      const ids = r.gesten.map((g) => g.gesteId);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const g of r.gesten) { expect(g.link).toBe("nicht gelesen"); expect(g.gesteId).not.toMatch(/lohn/i); expect(typeof g.titel).toBe("string"); }
+    }
+    expect(n).toBeGreaterThan(100);
+  });
+});
