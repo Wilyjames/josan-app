@@ -87,6 +87,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
+  { key: "concept:v2_steuerung_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung auf echten Daten: vier Wege, beste vergleichbare Woche" },   // K-STEUERUNG-ECHT (compte 3)
   // Referenz — les moteurs (aucun écran) et l'écran du plan
   { key: "concept:v2_ausfuehrung_1216", phase: "referenz", sieht: MOTOR, was: "Motor Ausführung" },
   { key: "concept:v2_dossier_1216", phase: "referenz", sieht: MOTOR, was: "Motor Dossier" },

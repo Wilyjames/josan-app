@@ -13,20 +13,25 @@ import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { echtesZiel } from "../../anschluss/zielEcht.js";
 import { tagVon } from "../../kern/index.js";
+import { steuerungEchtAn, useKetteEcht } from "./steuerungEcht.jsx";   // K-STEUERUNG-ECHT (c3, concept:v2_steuerung_echt_1219 AUS)
 
 export const V2_ZIEL_ECHT_SCHALTER = "concept:v2_ziel_echt_1218";
 export const zielEchtAn = () => { try { return schalterAn(V2_ZIEL_ECHT_SCHALTER) === true && v2EchteDatenAn(); } catch { return false; } };
 
-/** L'exercice `z` (AUS : rendu tel quel) ou la version réelle. Le hook est toujours appelé (ordre des hooks stable). */
-export function useZielEcht(z, { an = zielEchtAn } = {}) {
+/** L'exercice `z` (AUS : rendu tel quel) ou la version réelle. Le hook est toujours appelé (ordre des hooks stable).
+ *  `steuerung` (K-STEUERUNG-ECHT) : la Steuerung réelle compte aussi (clé concept:v2_steuerung_echt_1219) et la chaîne des
+ *  heures est lue (steuerungEcht.jsx) ; clé AUS → rien n'est lu, la colonne d'hier. `ketteLesen` : injectable (banc). */
+export function useZielEcht(z, { an = zielEchtAn, steuerung = false, ketteLesen = undefined } = {}) {
   const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
   const L = useLeser();
-  const ein = an();
+  const kette = useKetteEcht({ an: steuerung ? steuerungEchtAn : () => false, lesen: ketteLesen });   // AUS → undefined, rien n'est lu
+  const ein = an() || (steuerung && steuerungEchtAn());
   return useMemo(() => {
     if (!ein) return z;
-    const e = echtesZiel(stand, { heute: tagVon(Math.floor(Date.now() / 60000)), L });
+    const heute = tagVon(Math.floor(Date.now() / 60000));
+    const e = echtesZiel(stand, kette === undefined ? { heute, L } : { heute, L, kette });
     return e.verweigert ? { ziel: e.text, spalten: [], uebung: false, echt: true, verweigert: true } : e;
-  }, [ein, z, stand, L]);
+  }, [ein, z, stand, L, kette]);
 }
 
 /** À la place du bandeau « Übung » : données réelles → le bandeau de la copie réelle ; sinon `alt` (le bandeau d'hier). */
