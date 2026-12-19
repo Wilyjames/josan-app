@@ -62,7 +62,7 @@ const zustand = (page) => page.evaluate(() => {
     knoepfe: nav ? [...nav.querySelectorAll("button")].map((x) => ({ t: x.textContent.replace(/\s+/g, " ").trim(), aus: x.disabled })) : [],
     danach: dn ? [...dn.querySelectorAll("button")].map((x) => x.textContent.replace(/\s+/g, " ").replace(/\s*→$/, "").trim()) : [],
     einstellen: !!(s && s.querySelector(".pli-einst")), zeile: z ? z.textContent.replace(/\s+/g, " ").trim() : null,
-    pfad: s ? [...s.querySelectorAll(".pi-pfad li, .pi-pfad .pi-krumel, .pli-pfad li")].map((e) => e.textContent.trim()) : [],
+    pfad: s ? [...s.querySelectorAll(".pi-pfad .pi-krumel, .pli-pfad li")].map((e) => e.textContent.trim()) : [],
     bauWoche: window.PL && window.PL.bauWoche ? window.PL.bauWoche() : null, zeit: window.PL_APP && window.PL_APP.zeit ? { jetzt: window.PL_APP.zeit.jetzt, art: window.PL_APP.zeit.art } : null,
     boxPl: b(pl), boxSchicht: b(s), scrollX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   };
@@ -88,6 +88,7 @@ describe("ABLÄUFE 1218 · Chromium", () => {
       await geladen(page, TITEL);
       const z = await zustand(page);
       expect(z.h1).toBe(TITEL);
+      expect(z.pfad).toEqual(["Stadt", TITEL]);   // aucun quartier inventé (le repli de PL.heim)
       expect(z.kw).toMatch(/^KW \d{1,2}/);
       expect(z.einstellen).toBe(false);
       expect(z.danach).toContain(NAECHSTER);
@@ -121,7 +122,7 @@ describe("ABLÄUFE 1218 · Chromium", () => {
       await geladen(page, NAECHSTER);
       const z = await zustand(page);
       expect(z.h1).toBe(NAECHSTER);
-      expect(z.pfad.join(" › ")).toContain(TITEL);
+      expect(z.pfad).toEqual(["Stadt", TITEL, NAECHSTER]);
       await page.keyboard.press("Escape");
       await geladen(page, TITEL);
       expect((await zustand(page)).h1).toBe(TITEL);

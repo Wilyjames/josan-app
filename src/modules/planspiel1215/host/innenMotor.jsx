@@ -218,8 +218,10 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     app._innenKw = txt(kw) || null;
     let wurzel; try { wurzel = wurzelBauen(el); } catch { return false; }
     const zentrale = w.ref && typeof w.ref === "object" && w.ref.domaene === "zentrale";   // MONTAGES · E6 : le fil « Stadt › Autopilot »
-    const ablauf = w.ref && typeof w.ref === "object" && w.ref.domaene === "ablauf";   // ABLÄUFE 1218 : lecture seule, la ville n'a pas de fiche « ablauf.* » à régler
-    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
+    // ABLÄUFE 1218 : lecture seule (la ville n'a pas de fiche « ablauf.* » à régler) ; aucun quartier dans le fil — un Ablauf n'en a
+    // pas, et PL.heim d'un id inconnu de la ville rend son repli (« Regler »), qui serait inventé : le fil est « Stadt › <Ablauf> »
+    const ablauf = w.ref && typeof w.ref === "object" && w.ref.domaene === "ablauf";
+    app._innenSchicht = { wurzel, props: { start: w.ref, startTitel: zentrale ? "Autopilot" : txt(titel) || null, viertel: zentrale || ablauf ? null : txt(viertel) || null, thema: "dunkel", stand: 0,
       zu: () => { schliessen(); if (zu) zu(); }, einstellen: einstellen && !ablauf ? () => { schliessen(); einstellen(); } : null } };
     malen();
     return true;
