@@ -151,6 +151,8 @@ const OUT = {
   lots: LOTS.map((l) => ({ ...l, ...jeLot[l.id] })),
   regler_ohne_wirkung: row, schutz, luecken, loeschen,
 };
+// K-TROUS-FILS : lu par le banc zuordnung-ohne-paie-1219 (contrôle de tout ce qui ne dépend pas d'une source de paie).
+export const OUT_FUER_BANC = OUT;
 const M = ["# VERNETZUNG — Lose (erzeugt)", "", "Erzeugt durch `docs/ablaeufe-1217/vernetzung-bauen.mjs` aus `KATALOG.json` und den Dissektionen. Die Beschreibung jedes Loses steht in `VERNETZUNG.md`.", "",
   `Summe : ${OUT.zaehlung.regler_ohne_wirkung} Regler ohne Wirkung · ${OUT.zaehlung.schutz} Schutz → Regler · ${OUT.zaehlung.luecken} Lücken · ${OUT.zaehlung.loeschen} alte Abläufe zu löschen · ${OUT.lots.length} Lose.`, "",
   "| Los | Teil | Titel | Schlüssel (AUS) | nach | Regler o. W. | Schutz | Lücken | Löschen | Muster / Ereignis |", "|---|---|---|---|---|---:|---:|---:|---:|---|"];
