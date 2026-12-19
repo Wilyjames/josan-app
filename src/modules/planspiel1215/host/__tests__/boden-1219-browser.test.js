@@ -12,7 +12,7 @@
 //  DONNÉES INVENTÉES (l'Übungswelt de la scène) ; seule la place des textes est vérifiée.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { createServer } from "vite";
+import { createServer } from "vite";   import { paieAttrappe } from "../../../../../scripts/paie-attrappe/vite-plugin.mjs";   // PLANSPIEL-2 (COORD2 10:53Z) : modules de paie servis générés, jamais lus (la wache reste)
 import { chromium } from "playwright";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,7 +21,7 @@ const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
 let server, browser, basis;
 beforeAll(async () => {
-  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false }, plugins: [paieAttrappe()] });
   await server.listen(); basis = "http://127.0.0.1:" + server.httpServer.address().port; browser = await chromium.launch();
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
