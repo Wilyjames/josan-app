@@ -114,9 +114,8 @@ describe("concept 10.5 · ④ gardes", () => {
     expect(a).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
     const al = a.split("\n"), bl = b.split("\n");
     expect(bl.length).toBe(al.length);
-    // I107 ③ épingle rebasée sur la pose n 5b7489ad20 : 130 lignes (wc -l) = 129 de 21031e1076 + 1 ligne QUELLEN (standOder,
-    // 940dd78014) ; le lot n'en ajoute aucune. MaHeute.jsx et App.jsx : à l'octet de la pose n (A59, RECETTE-AN les ont changés après 21031e1076).
-    expect(bl.length).toBe(131);
+    // R3 (C3-BANCS-R1) : plus de nombre de lignes écrit (131) — il rougissait dès qu'un autre lot ajoutait une ligne à l'hôte. Le lot
+    // n'ajoute aucune ligne : bl.length === al.length ci-dessus, l'hôte sans les deux blocs ayant le même nombre de lignes que l'hôte testé.
     const diff = bl.map((l, i) => (l === al[i] ? null : i)).filter((i) => i !== null);
     expect(diff).toHaveLength(2);
     expect(al[diff[0]]).toBe('import { V2T_CSS } from "./stil.js";');
