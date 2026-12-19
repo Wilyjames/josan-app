@@ -20,7 +20,7 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A14 | DOSSIER 14-40/14-50 | Projekte : zulaessigkeit.js:38-40 « für alle Bereiche » contredit niveau4.js et le plafond 2 (600000). Projets = jamais automatiques | B | donné 00:56 |
 | A15 | DOSSIER 12-33 | L3 520000 : réponse sur version dépassée compte comme répondue (limite connue, clé AUS, même juge que le tick existant → PAS une régression, ne bloque pas la pose m) | TERRAIN (après A4) | file |
 | A16 | DOSSIER 13-21 | source périmée → décision « attend » au lieu d'être invalidée ; schluesseNachQuellen sans appelant | QUELLEN | donné 00:56 |
-| A17 | DOSSIER 12-04 | id auftrag_geaendert ≠ serveur sperrpause (double compte) ; geldAuftrag.js sans importeur (Geld = paie ? lire la fiche, NE PAS toucher la paie) | P | donné 00:56 |
+| A17 | DOSSIER 12-04 | id auftrag_geaendert ≠ serveur sperrpause (double compte) ; geldAuftrag.js sans importeur (Geld = paie ? lire la fiche, NE PAS toucher la paie) | compte 2 | donné 01:18 |
 | A18 | DOSSIER 12-27 | notification « was » = ids internes (benachrichtigung.js:69) → libellés allemands | P | donné 00:56 |
 | A19 | DOSSIER T6 | 21 clés de correction absentes des allumage-pose-*.md + ETAT chat_ereignis_1219 | C | donné 00:56 |
 | A20 | DOSSIER 13-22 | aucun détecteur de sources contradictoires | QUELLEN (après A16) | donné 00:56 |
