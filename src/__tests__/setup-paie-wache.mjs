@@ -10,7 +10,7 @@ import cp from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
 import path from "node:path";
 import { afterAll } from "vitest";
-import { istPaie, istPaieEng, istPaieMigration, PaieGelesen, gardeKind } from "../../scripts/paie-garde.mjs";
+import { istPaie, istPaieEng, istPaieMigration, PaieGelesen, gardeKind, istPglitePfad, PgliteRefus, pgliteHooksSetzen } from "../../scripts/paie-garde.mjs";
 
 const datei = () => String(globalThis.__vitest_worker__?.filepath || "");
 const aktiv = () => !istPaieEng(datei());   // C2 1219e : exemption « banc de paie » sur l'ANCIENNE règle étroite (la règle large l'étendrait à tout banc *lohn* = affaiblissement) ; les refus de lecture, eux, suivent istPaie (large)
@@ -21,6 +21,7 @@ const versuche = globalThis.__paieWacheVersuche || (globalThis.__paieWacheVersuc
 if (!globalThis.__paieWacheGesetzt) {
   globalThis.__paieWacheGesetzt = true;
   const garde = (orig) => function (p, ...r) {
+    if (typeof p !== "number" && istPglitePfad(p)) { versuche.push("PGlite (n°46)"); throw new PgliteRefus(p, "pglite-lecture"); }   // n°46 : toujours, banc de paie compris
     if (aktiv() && typeof p !== "number" && imRepo(p) && (istPaie(p) || (istPaieMigration(p) && globalThis[Symbol.for("paie-garde.anwenden")] !== true))) { /* C 1219d (COORD2 11:58Z) : une migration *lohn* n'est lue que pour être APPLIQUÉE (anwendenOhneLesen) */  versuche.push(String(p && p.href ? p.href : p).split("/").pop()); throw new PaieGelesen(p); }
     return orig.call(this, p, ...r);
   };
@@ -35,6 +36,9 @@ if (!globalThis.__paieWacheGesetzt) {
   { const o = fs.promises.readdir; fs.promises.readdir = async function (d, ...r) { const ein = await o.call(this, d, ...r); return Array.isArray(ein) ? ohne(d, ein) : ein; }; }
   { const o = fs.readdir; fs.readdir = function (d, ...r) { const cb = r.pop(); return o.call(this, d, ...r, (err, ein) => cb(err, Array.isArray(ein) ? ohne(d, ein) : ein)); }; }
   { const g = garde(fs.promises.readFile); fs.promises.readFile = function (...r) { try { return g.apply(this, r); } catch (e) { return Promise.reject(e); } }; }
+  { const o = fs.open; fs.open = function (p, ...r) { if (typeof p !== "number" && istPglitePfad(p)) { versuche.push("PGlite (n°46)"); throw new PgliteRefus(p, "pglite-lecture"); } return o.call(this, p, ...r); }; }
+  { const o = fs.promises.open; fs.promises.open = function (p, ...r) { if (typeof p !== "number" && istPglitePfad(p)) { versuche.push("PGlite (n°46)"); return Promise.reject(new PgliteRefus(p, "pglite-lecture")); } return o.call(this, p, ...r); }; }
+  pgliteHooksSetzen();   // n°46 : résolution « @electric-sql/pglite… » refusée dans ce worker (import natif d'une dépendance externalisée, require)
   gardeKind(cp, aktiv, { verstecken: true });
   for (const n of ["execFileSync", "execSync", "spawnSync", "execFile", "exec", "spawn"]) {   // un refus de processus fils compte aussi
     const g = cp[n]; cp[n] = function (...r) { try { return g.apply(this, r); } catch (e) { if (e && e.code === "PAIE") versuche.push(e.message); throw e; } };

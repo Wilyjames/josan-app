@@ -301,3 +301,42 @@ export function gardeFsStreng(fs, { migrationen = false } = {}) {   // migration
 /** Filtre vitest `test.onStackTrace` : un cadre de pile dont le fichier est de la paie (istPaieStreng) est RETIRÉ ; vitest n'en imprime
  *  donc ni la ligne ni le cadre de code (5 lignes du fichier). Rend false pour retirer. */
 export const paieStackFilter = (_err, frame) => !istPaieStreng(String((frame && frame.file) || "").replace(/^file:\/\//, ""));
+
+// ---------- PGlite REFUSÉ (ordre n°46 COORD2, lot K-GARDE-ABS / c3/garde-pglite-1219) ----------
+// Aucun banc PGlite : il applique les migrations « …lohn… ». Deux niveaux, en PLUS de tout le reste (rien n'est relâché) :
+//   (1) RÉSOLUTION : spécifieur « @electric-sql/pglite » ou « @electric-sql/pglite/… » (ou une résolution qui aboutit sous
+//       node_modules/@electric-sql/pglite) → PgliteRefus. Node : module.registerHooks (synchrone, import ET require, par fil :
+//       fil principal, workers et fils, qui chargent la wache) ; vite/vitest : resolveId du plugin paie-bouchon.
+//   (2) LECTURE / OUVERTURE d'un chemin qui contient « node_modules/@electric-sql/pglite » (wasm, data) → PgliteRefus.
+// Chaque refus : exception « garde : PGlite refusé (n°46) » + ligne de journal (spécifieur ou chemin, et pile ; jamais de contenu).
+export const PGLITE_SPEC = /^@electric-sql\/pglite(\/|$)/i;
+export const PGLITE_PFAD = /(^|\/)node_modules\/@electric-sql\/pglite(\/|$)/i;
+/** Le chemin (chaîne, Buffer, URL ou chaîne file://, %-encodé ou non) est-il sous node_modules/@electric-sql/pglite ? */
+export const istPglitePfad = (p) => {
+  if (typeof p === "number" || p == null) return false;
+  const formen = [norm(p), enPfad(p)];
+  for (const f of [...formen]) { try { formen.push(decodeURIComponent(f)); } catch { /* forme brute gardée */ } }
+  return formen.some((f) => PGLITE_PFAD.test(String(f).split("\\").join("/")));
+};
+/** Le spécifieur d'import désigne-t-il PGlite (nom de paquet, ou chemin/URL sous node_modules/@electric-sql/pglite) ? */
+export const istPgliteSpez = (s) => PGLITE_SPEC.test(String(s)) || istPglitePfad(s);
+export class PgliteRefus extends Error {
+  constructor(was, art = "pglite") { const w = String(was && was.href ? was.href : was); super(`garde : PGlite refusé (n°46) (${w})`); this.code = "PGLITE"; refusJournal(art, w, this); }
+}
+const PGLITE_HOOKS = Symbol.for("paie-garde.pglite-hooks");
+/** Pose (une fois par fil) le hook de résolution Node qui refuse PGlite. Rend true si posé (ou déjà posé). */
+export function pgliteHooksSetzen() {
+  if (globalThis[PGLITE_HOOKS]) return true;
+  const m = process.getBuiltinModule("node:module");
+  if (typeof m.registerHooks !== "function") return false;
+  m.registerHooks({
+    resolve(spec, ctx, next) {
+      if (istPgliteSpez(spec)) throw new PgliteRefus(spec, "pglite-resolution");
+      const r = next(spec, ctx);
+      if (r && typeof r.url === "string" && istPglitePfad(r.url)) throw new PgliteRefus(r.url, "pglite-resolution");
+      return r;
+    },
+  });
+  globalThis[PGLITE_HOOKS] = true;
+  return true;
+}
