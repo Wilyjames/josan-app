@@ -1,4 +1,5 @@
-5ad3b1a410d093bdd28b20bc09cc2cfaf5fcca43
+42dc6dfa54357a3c6e4ecd1aac1d1a20debccd01
+# 2026-12-19T08:17Z 42dc6dfa54 = 5ad3b1a410 + DOSSIER lot C Zeitbefund (clé kein_falsches_gruen déjà AN), smoke 8/8 staging+prod
 # 2026-12-19T07:57Z 5ad3b1a410 = a103c886b1 + DOSSIER lot B 55817bfd2a (faux verts, clé kein_falsches_gruen déjà AN), smoke 8/8 staging+prod
 # 2026-12-19T07:53Z a103c886b1 HOTFIX I165 namenSicht (RACCORD), sur e4371fd176, bundle index-Con1lC3T.js, smoke 8/8 staging+prod, aucune clé
 # 19.12 06:22Z HOTFIX7b (TERRAIN) en prod, index-DTK6S_o-.js, smoke 8/8 staging+prod. Avant : 4827b151a4 (hotfix7 05:58Z).
