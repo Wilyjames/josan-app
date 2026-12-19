@@ -216,11 +216,11 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const nurLohn = meine.length > 0 && meine.every((p) => p === "lohn");
   const n0 = nullStatt0({ gelesen, meine, geteilt: imBlick.length }); const leer = alleAufgaben.length ? null : n0.leer || {   // QUELLEN null-statt-0 (concept:v2_audit_10_4_1219 ; AUS : {})
     text: "Keine eigene Aufgabe offen",
-    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || p).join(" · ") || n0.profilText || "kein Profil"}.`,
+    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || (v2A53An() ? "dich" : p)).join(" · ") || n0.profilText || "kein Profil"}.`,
     geteilt: imBlick.length,
   };
   return {
-    profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || p })), echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
+    profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || (v2A53An() ? "Du" : p) })),   /* A53-5 : un profil hors bureau (Mitarbeiter) n'affiche jamais son identifiant (AUS : l'identifiant d'hier) */ echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
     prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(n0.eigeneText ? { eigeneText: n0.eigeneText } : {}),
   };
 }
