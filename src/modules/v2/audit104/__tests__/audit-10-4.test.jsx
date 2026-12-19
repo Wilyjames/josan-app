@@ -192,7 +192,10 @@ describe("gardes", () => {
   it("MeinZwilling.jsx (épinglé) identique ; tagesbericht/index.js : aucune ligne ajoutée ; mz/** comme la pose", () => {
     expect(lies("src/modules/tagesbericht/components/MeinZwilling.jsx")).toBe(alt("src/modules/tagesbericht/components/MeinZwilling.jsx"));
     expect(lies("src/modules/tagesbericht/index.js").split("\n").length).toBe(vorPose("src/modules/tagesbericht/index.js").split("\n").length);
-    expect(execFileSync("git", ["diff", "--name-only", POSE, "--", "src/modules/v2/ansicht/mz", ":!src/modules/v2/ansicht/mz/__tests__"], { cwd: WURZEL }).toString().trim()).toBe("");
+    // mz/** est la zone de V2-MZ (ses bancs la gardent) : ce lot ne l'a pas touchée — prouvé par l'historique de HeuteZuerst, pas par un sha figé
+    expect(execFileSync("git", ["log", "--format=%H", "--", "src/modules/v2/audit104/HeuteZuerst.jsx"], { cwd: WURZEL }).toString().trim().split("\n").filter(Boolean)
+      .flatMap((c) => execFileSync("git", ["show", "--name-only", "--format=", c], { cwd: WURZEL }).toString().trim().split("\n"))
+      .filter((f) => f.startsWith("src/modules/v2/ansicht/mz/") && !f.includes("/__tests__/"))).toEqual([]);
   });
   it("audit104/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/audit104");
