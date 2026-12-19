@@ -17,7 +17,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { schichtenAusWochen } from "../personal/lesen/wocheLesen.js";
 import { personSchluessel } from "../personal/lesen/planLesen.js";
 import { appStand, appStandVersion } from "./appStand.js";
-import { namenPorteSetzen } from "./sicht.js";
+import { namenPorteSetzen } from "./sicht.js"; import { dingeAus, restIdsErsetzen } from "./namenRest1219.js";   // HOTFIX UUID (19.12, COORD 08:03Z) : aucun id visible, état lu ou non
 
 export const V2_NAMEN_SCHALTER = "fix:v2_namen_verdikt_1219";
 export const v2NamenAn = (an = schalterAn) => { try { return an(V2_NAMEN_SCHALTER) === true; } catch { return false; } };
@@ -53,7 +53,7 @@ export function namenTafel(stand) {
     if (s && s.engagementId) einsaetze.set(s.engagementId, [txt(s.baustelle), tagKurz(s.datum)].filter(Boolean).join(", ") || EIN_EINSATZ);
     for (const p of (s && s.personen) || []) merke(p.maId, p.name, null);
   } } catch { return { personen: new Map(), einsaetze: new Map(), nichtGelesen: true }; }
-  return { personen, einsaetze };
+  return { personen, einsaetze, dinge: dingeAus(stand) };   // HOTFIX UUID : les ids d'objets (non-personnes) de l'état → « ein Eintrag »
 }
 
 /** La règle (= namenRegel) : ce que `profil` lit pour la personne `wer` ; `selbst` = l'id du Mitarbeiter connecté. */
@@ -65,12 +65,12 @@ export function namenFuer(wer, profil, selbst = null) {
 }
 
 const WORT = /[\p{L}\p{N}_-]/u;
-const EINSATZ = /[^\s|(),;:]+\|\d+\|\d+/gu; const UUID_ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/giu;   // HOTFIX I165 : état non lu → aucun id affiché
+const EINSATZ = /[^\s|(),;:]+\|\d+\|\d+/gu;   // HOTFIX UUID : les ids restants sont remplacés par namenRest1219.js (lu ou non)
 /** Un texte lisible par `profil` : chaque Kennung connue → le nom selon la règle ; chaque clé d'Einsatz → « Baustelle, Tag ». */
 export function namenErsetzen(text, tafel, profil, selbst = null) {
   if (text == null || !tafel) return text;
   let out = String(text).replace(EINSATZ, (k) => tafel.einsaetze.get(k) || EIN_EINSATZ);
-  if (!tafel.personen.size) return tafel.nichtGelesen ? out.replace(UUID_ID, EINE_PERSON) : out;
+  if (!tafel.personen.size) return restIdsErsetzen(out, tafel.dinge, EINE_PERSON);   // HOTFIX UUID : état lu mais vide aussi → aucun id visible
   const kennungen = [...tafel.personen.keys()].sort((a, b) => b.length - a.length);
   for (const k of kennungen) {
     if (!out.includes(k)) continue;
@@ -85,7 +85,7 @@ export function namenErsetzen(text, tafel, profil, selbst = null) {
     }
     out = neu;
   }
-  return out;
+  return restIdsErsetzen(out, tafel.dinge, EINE_PERSON);   // HOTFIX UUID : un id que la table ne résout pas → « eine Person » / « ein Eintrag »
 }
 
 /** Le lecteur `L` de sicht.js complété de la règle des noms (clé AN seulement ; AUS : `L` lui-même). `stand` : l'état chargé. */
