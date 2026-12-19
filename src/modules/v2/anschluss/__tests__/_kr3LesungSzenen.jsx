@@ -46,10 +46,11 @@ const gut = async (k) => (k === "state:unterkunft" ? UK : k === "state:verwaltun
 const schlecht = async () => { throw new Error("banc : Lesen fehlgeschlagen"); };
 
 /** Rend le bandeau. `extra` : clés ajoutées à la carte. `stellen(ms)` fige l'horloge (vi.setSystemTime). → Promise<html> */
-export async function zeigen(name, extra = {}, { stellen = (ms) => ms, vorher = () => {} } = {}) {
+/** `zeilen` (facultatif, banc ④) : la table des droits posée à la place du standard ; absente = le standard (empreinte AUS inchangée). */
+export async function zeigen(name, extra = {}, { stellen = (ms) => ms, vorher = () => {}, zeilen } = {}) {
   const s = SZENEN[name];
   _appStandLeeren(); _zusatzLeeren(); vorher();
-  alsProfil(s.profil);
+  if (zeilen) alsProfil(s.profil, zeilen); else alsProfil(s.profil);
   const karte = { ...s.karte, ...extra };
   schalterLeserSetzen(() => karte);
   try {

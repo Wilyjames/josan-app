@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import process from "node:process";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { zeigen, SZENEN } from "./_kr3LesungSzenen.jsx";
+import { standardZeilen } from "./_rechte.js";
 // lesung.js n'existe pas sur la base : chargé seulement hors enregistrement
 const AUFNAHME = process.env.KR3L_AUFNAHME === "1";
 const LZ = AUFNAHME ? null : await import("../lesung.js");
@@ -20,7 +21,7 @@ const FIXTURE = path.join(WURZEL, "src/modules/v2/anschluss/__tests__/__fixtures
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const LESUNG = "concept:v2_quellen_lesung_1219";
 const stellen = (ms) => vi.setSystemTime(new Date(ms));
-const bild = (name, extra) => zeigen(name, extra, { stellen, vorher: () => { if (LZ) LZ._lesungLeeren(); } });
+const bild = (name, extra, o = {}) => zeigen(name, extra, { stellen, vorher: () => { if (LZ) LZ._lesungLeeren(); }, ...o });
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&quot;/g, "\"").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 const chips = (html) => [...html.matchAll(/data-quelle="([^"]+)"[^>]*data-zustand="([^"]+)"[^>]*>([^<]*)</g)].map((m) => ({ quelle: m[1], zustand: m[2], text: m[3] }));
 const z = (c, q) => c.find((r) => r.quelle === q);
@@ -140,12 +141,26 @@ if (!AUFNAHME) {
       expect(chips(x).some((r) => r.zustand === "widerspruch")).toBe(false);
       expect(x).not.toContain("data-v2-widerspruch-hinweis");
     });
-    it("AN, profil sans droit sur les Abwesenheiten : la source protégée n'est jamais comparée ni nommée", async () => {
-      const x = await bild("widerspruchEinsatz", AN);
-      const t = text(x);
-      expect(t).not.toMatch(/urlaub|Familienfeier|grund/i);
-      if (!/Abwesenheiten: nicht erlaubt/.test(t)) return;   // ce profil a le droit : couvert par le cas chefin
+    // REFUS A9 : la scène einsatzleiter A le droit → l'ancien test sortait par un `return` et ne prouvait rien. Ici le MÊME profil
+    // garde darf.plan (ansicht.plan) mais perd darf.antraege (ansicht.antr ET ansicht.abwesenheiten retirés de la table) — aucun return.
+    const OHNE_ANTRAEGE = () => standardZeilen().filter((r) => !(r.rolle === "einsatzleiter" && ["ansicht.antr", "ansicht.abwesenheiten"].includes(r.permission)));
+    const pruefeOhneRecht = (x) => {
+      const t = text(x), c = chips(x);
       expect(x).not.toContain("data-v2-widerspruch-hinweis");
+      expect(c.some((r) => r.zustand === "widerspruch")).toBe(false);
+      expect(z(c, "Wochenplan").zustand).not.toBe("widerspruch");          // le plan reste visible (darf.plan), sans constat
+      // « Abwesenheiten » n'est nommé NULLE PART ailleurs que la pastille vide « nicht erlaubt » (ni heure, ni état, ni constat)
+      expect(z(c, "Abwesenheiten")).toEqual({ quelle: "Abwesenheiten", zustand: "nicht erlaubt", text: "Abwesenheiten: nicht erlaubt" });
+      expect(t.split("Abwesenheiten: nicht erlaubt").join("")).not.toMatch(/Abwesenheit/i);
+      expect(t).not.toMatch(/abwesend|Widerspruch|Abgleich nötig|urlaub|Familienfeier|grund/i);
+    };
+    it("AN, profil avec darf.plan SANS darf.antraege : la source protégée n'est jamais comparée ni nommée hors « nicht erlaubt »", async () => {
+      pruefeOhneRecht(await bild("widerspruchEinsatz", AN, { zeilen: OHNE_ANTRAEGE() }));
+    });
+    it("CONTRE-ÉPREUVE ④ : on rend le droit → les mêmes assertions rougissent (le constat apparaît)", async () => {
+      const x = await bild("widerspruchEinsatz", AN, { zeilen: standardZeilen() });
+      expect(() => pruefeOhneRecht(x)).toThrow();
+      expect(x).toContain("data-v2-widerspruch-hinweis");
     });
   });
 
