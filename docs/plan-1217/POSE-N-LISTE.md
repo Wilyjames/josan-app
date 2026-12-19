@@ -89,3 +89,5 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 78 | c2 patchs pose-m-bloquant 02-gefahr, 03-gen-lookbehind, 04-garde-json (git am, ordre) | 4932e2de99 (docs) | compte 2 → B | 01 va dans la pose m (RECETTE) |
 | 79 | c-fichen (7 Rückweg des fiches compte 2, docs) | 723d616907 | C | |
 | 27b | rouges-403 suite (diag-1119 : import JSON fix403 retiré) | b19a244ce1 | ROUGES | par-dessus 17df74ae46 déjà fusionné ; 35 bancs chromium en cours |
+| 80 | b-audit-a14-a21 (projets plafonnés à 2, clé concept:v2_projekte_deckel_1219 ; A21 documenté) | b6ba18d476 | B | |
+| 81 | b-a36-rueckgaengig (fiche vernetzung_rueckgaengig : Empfehlung an) | a7f4755872 | B | |
