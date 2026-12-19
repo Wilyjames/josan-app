@@ -88,12 +88,15 @@ describe("Vergleich réel dans Chromium — Schichten non lues", () => {
     expect(regionen.filter((x) => /lohn|lib\/woche\.js|vertretungQuelle|Abwesenheiten|roles\.js|backendFlag|styles\.js/i.test(x))).toEqual([]);
   });
   for (const breite of [390, 1280]) {
-    it(`Breite ${breite} · ① relais vide, clé AN : ${STRENG ? "« Wochenplan nicht gelesen. », jamais « Alle Schichten bereit. »" : "tête sans le patch : le constat mesuré"}`, async () => {
+    it(`Breite ${breite} · ① relais vide, clé AN : ${STRENG ? "« Wochenplan nicht gelesen. », jamais « Alle Schichten bereit. »" : "tête (R2) : « Keine Schicht gelesen. »"}`, async () => {
       const b = await zeigen("leer", "an", breite);
       if (STRENG) {
         expect(b.text).toContain("Wochenplan nicht gelesen.");
         for (const f of FALSCH) expect(b.text, f).not.toContain(f);
-      } else expect(b.text).toContain("Alle Schichten bereit.");
+      } else {   // 19.12 : tête = prod R2 (97862c5632)
+        expect(b.text).toContain("Keine Schicht gelesen.");
+        for (const f of FALSCH) expect(b.text, f).not.toContain(f);
+      }
     }, 60000);
   }
   it("② relais plein : les vrais chiffres, clé AN comme AUS (le correctif ne masque rien)", async () => {
@@ -102,9 +105,10 @@ describe("Vergleich réel dans Chromium — Schichten non lues", () => {
     expect(an.text).not.toContain("Wochenplan nicht gelesen.");
     expect((await zeigen("voll", undefined)).text).toBe(an.text);
   }, 60000);
-  it("③ clé AUS (absente, « aus ») : le texte de la tête — le constat d'origine, dans les deux modes", async () => {
+  it("③ clé AUS (absente, « aus ») : le texte de la tête (R2), dans les deux modes", async () => {
     const a = await zeigen("leer", undefined);
-    expect(a.text).toContain("Alle Schichten bereit.");
+    expect(a.text).toContain("Keine Schicht gelesen.");   // 19.12 : le texte de la tête depuis R2 (97862c5632)
+    for (const f of FALSCH) expect(a.text, f).not.toContain(f);
     expect((await zeigen("leer", "aus")).text).toBe(a.text);
   }, 60000);
 });
