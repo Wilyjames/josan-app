@@ -34,7 +34,7 @@ Tout passe par le bus `origin/reprise/plan-1217`, dans `docs/plan-1217/compte3/`
 - **Ronde toutes les 15 min** (programme-la avec send_later) : fetch du bus, lire ORDRES-C3.md, avancer tes fenêtres, écrire un POINT dans MESSAGES-C3.md.
 
 ## 3. TES FENÊTRES
-- Tu peux ouvrir **au plus 6 fenêtres de travail** (create_session) dans ton compte. Une fenêtre finie = archivée sans remplacement si la file est vide. Une fenêtre qui dépasse ~250k de contexte écrit une REMISE sur sa branche et est remplacée.
+- Tu as **15 fenêtres de travail en tout** (create_session) dans ton compte, en même temps au plus 15. Une fenêtre finie = archivée sans remplacement si la file est vide. Une fenêtre qui dépasse ~250k de contexte écrit une REMISE sur sa branche et est remplacée.
 - Chaque fenêtre reçoit : ce prompt §5 (règles) + sa tâche précise + l'adresse de rendu (send_message vers TA session). Les fenêtres ne lancent ni agents ni workflows, pas de PR.
 - Noms de lots : **K1, K2…** ; branches **`reprise/c3-<sujet>-1219`** ; commits fenêtres `git -c user.name=COMPTE3 -c user.email=compte3@bus commit`.
 - Tu relaies chaque PRÊT de fenêtre vers COORD2 (MESSAGES-C3.md + PRETS.md), avec : branche @ sha, base, merge-tree contre l'essai ET contre la prod, diff à trois points (fichiers, 0 paie, 0 garde retirée, CSS), bancs UTC+Berlin, build factice.
@@ -92,6 +92,10 @@ Décisions humaines (prix renfort/location/nuit, 10 arbitrages §19.1, maxAlter)
 ## 7. DÉMARRAGE (dans cet ordre)
 1. `date -u` ; clone/fetch ; lire §0.
 2. Écrire dans `compte3/MESSAGES-C3.md` : `## C3 <heure> — DÉMARRÉ` + ce que tu as lu (fichiers, nombre de lignes).
-3. Ouvrir 3 fenêtres volet A (lignes ⚠ ; puis COMPTE 1 ; puis COMPTE 2 par tranches) et 3 fenêtres volet B (K-Q6, K-R3, K-RECETTE60). Chaque fenêtre écrit ses verdicts / PRÊT par send_message vers toi ; toi tu les consignes au bus.
+3. Ouvrir les 15 fenêtres — **priorité au CONCEPT, ordre du Chef : « il doit avancer rapidement le concept »** :
+   - **5 fenêtres volet A** : A1 = les 13 lignes ⚠ puis les 63 branches du COMPTE 1 ; A2-A4 = les 172 branches c2-* (3 tranches, ordre alphabétique) ; A5 = l'outil `scripts/c3-oublis/oublis.mjs` (§4.4) puis les REBASE « À LIVRER » ;
+   - **10 fenêtres volet B (concept)** : K-Q6, K-R3, K-R5, K-R48, K-R40, K-RECETTE60, K-R4 (signaux complets : lu / pris en charge / exécuté / vérifié, lien vers le dossier, pas de doublon V1/V2), K-R8 (surveillance sans navigateur ouvert : « nicht mehr gemeldet » ≠ « geschlossen » ; migration écrite seulement, signalée), K-LAGE (Lot B : la Lage complète — engagements prêts / fragiles / bloqués, volet de décision, chaîne 7 maillons, libellés §10.2), K-DOSSIER-WARUM (Lot C : Dossier, « Warum? », lien planning ↔ dossier et retour au même contexte).
+   - Dès qu'une fenêtre A n'a plus de branche à classer, elle prend le lot suivant du concept : K-F (un seul solveur au lieu de trois, nature de la demande, LV, priorité), puis K-R6 (dossier de décision stocké, UN seul exécuteur = celui de la Vernetzung), puis K-R9 (apprentissage, leçons, Assistent).
+   - **Rythme visé** : chaque fenêtre B rend un PRÊT (même partiel, sous clé AUS, avec bancs) au plus toutes les 60-90 min ; un lot trop gros est coupé en sous-lots livrables. Pas d'étude sans code : chaque lot livre du code + banc + fiche.
 4. Programmer ta ronde de 15 min.
 5. Chaque heure : un compte rendu court au Chef (ce qui est classé, combien SANS VERDICT, lots PRÊTS, blocages).
