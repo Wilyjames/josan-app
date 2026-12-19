@@ -1,0 +1,95 @@
+// K-SERVEUR-BOUCHON (ordre n°52 de COORD2) — GARDE : la liste des bancs qui créent un serveur est RECALCULÉE à chaque passage
+// (scripts/serveur-ausschluss-1219.mjs, graphe d'imports + arêtes « processus »), jamais figée.
+//  ① pas de dérive : docs/c3/serveur-bouchon-1219-bancs.txt = classement recalculé ; scripts/serveur-ausschluss-1219.json = B + D.
+//     Un banc-serveur NOUVEAU qui n'est pas (A) apparaît dans le recalcul sans être nommé → ROUGE (NON PROUVÉ, à nommer).
+//  ② chaque banc-serveur est (A) prouvé, ou NOMMÉ : (B)/(D) dans la liste NON PROUVÉ (serveur sans bouchon, n°52), (C) dans la liste
+//     K-WACHE-FILS (noms seulement).
+//  ③ (A) prouvé = la config du dépôt monte paieBouchonVite (vite.config.js), le bouchon est actif sous vitest, et la contre-épreuve
+//     src/__tests__/serveur-bouchon-1219.test.js existe avec ses cas (bouchon, mutant).
+//  ④ le classement sur des bancs SYNTHÉTIQUES (dossier jetable, aucun nom de paie) : A, B (configFile:false ; racine hors dépôt ;
+//     via une aide), C (fils vite), D (http qui sert dist), N (http neutre) ; un banc-serveur nouveau sans bouchon → NON PROUVÉ.
+// Ce banc ne lance aucun serveur ni aucun autre banc. Les noms de paie sont écartés par le nom avant lecture (script, pathspec n°47).
+import { describe, it, expect, afterAll } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { klassieren, ausTxt, txtAus, jsonAus, ausschluss, LISTE_TXT, LISTE_JSON } from "../../scripts/serveur-ausschluss-1219.mjs";
+
+const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const TXT = fs.readFileSync(path.join(WURZEL, LISTE_TXT), "utf8");
+const JSON_ROH = fs.readFileSync(path.join(WURZEL, LISTE_JSON), "utf8");
+const GELISTET = ausTxt(TXT);
+const DIRS = [];
+afterAll(() => { for (const d of DIRS.splice(0)) if (path.dirname(d) === os.tmpdir() && path.basename(d).startsWith("serveur-ausschluss-1219-") && !/lohn/i.test(d)) fs.rmSync(d, { recursive: true, force: true }); });
+
+let K = null;
+const k = () => (K ??= klassieren(WURZEL));
+const CS = ["create", "Server"].join("");   // jamais « createServer( » ni « spawn( » écrits en clair dans ce banc (le générateur les lirait comme des appels)
+const SP = ["sp", "awn"].join("");
+
+describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun banc-serveur non prouvé caché", () => {
+  it("① pas de dérive : la liste versionnée = le classement recalculé ; la liste d'exclusion = B + D", () => {
+    const neu = k();
+    const nichtGenannt = ["B", "C", "D"].flatMap((c) => neu[c].filter((f) => !GELISTET[c].includes(f)).map((f) => `${c} ${f}`));
+    expect(nichtGenannt, "banc-serveur NOUVEAU sans bouchon prouvé : NON PROUVÉ, à nommer (--graphe)").toEqual([]);
+    expect(TXT).toBe(txtAus(neu));
+    expect(JSON_ROH).toBe(jsonAus(ausschluss(GELISTET)));
+    expect(JSON.parse(JSON_ROH).pfade).toEqual(ausschluss(neu));
+  }, 240000);
+
+  it("② chaque banc-serveur est (A), ou nommé : B/D NON PROUVÉ (exclus), C K-WACHE-FILS ; aucun banc dans deux classes", () => {
+    const neu = k(); const ex = new Set(JSON.parse(JSON_ROH).pfade);
+    for (const f of neu.alle) {
+      const c = ["A", "B", "C", "D"].filter((x) => neu[x].includes(f));
+      expect(c.length, f).toBe(1);
+      if (c[0] === "B" || c[0] === "D") expect(ex.has(f), f).toBe(true);
+      else expect(ex.has(f), f).toBe(false);
+    }
+    expect(neu.A).toContain("src/__tests__/serveur-bouchon-1219.test.js");
+    expect(neu.alle).not.toContain("src/__tests__/serveur-ausschluss-1219.test.js");
+  }, 240000);
+
+  it("③ (A) prouvé : vite.config.js monte paieBouchonVite, actif sous vitest ; la contre-épreuve existe (bouchon + mutant)", () => {
+    const cfg = fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8");
+    expect(cfg).toMatch(/import \{ paieBouchonVite \} from '\.\/scripts\/paie-garde\.vite\.mjs'/);
+    expect(cfg).toMatch(/^\s*plugins: \[paieBouchonVite\(\),/m);
+    const vite = fs.readFileSync(path.join(WURZEL, "scripts/paie-garde.vite.mjs"), "utf8");
+    expect(vite).toMatch(/apply: \(\) => !!process\.env\.VITEST && process\.env\.PAIE_ECHT !== "1",/);
+    expect(process.env.VITEST).toBeTruthy();
+    expect(process.env.PAIE_ECHT).not.toBe("1");
+    const ce = fs.readFileSync(path.join(WURZEL, "src/__tests__/serveur-bouchon-1219.test.js"), "utf8");
+    for (const t of ["② module de paie SYNTHÉTIQUE : la requête renvoie le BOUCHON", "③ MUTANT : sans le plugin", "expect(groesse(journal())).toBe(vorher)"]) expect(ce).toContain(t);
+  });
+
+  it("④ classement de bancs synthétiques ; un banc-serveur nouveau sans bouchon → NON PROUVÉ (B), jamais (A)", () => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-ausschluss-1219-")); DIRS.push(d);
+    expect(/lohn/i.test(d)).toBe(false);
+    const W = 'const W = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");\n';
+    const kopf = 'import path from "node:path"; import { fileURLToPath } from "node:url";\n' + `import { ${CS} } from "vite";\n`;
+    const dateien = {
+      "t/a-repo.test.js": kopf + W + `await ${CS}({ root: W, configFile: path.join(W, "vite.config.js") });\n`,
+      "t/a-standard.test.js": kopf + `await ${CS}({ server: { port: 0 } });\n`,
+      "t/b-false.test.js": kopf + `await ${CS}({ configFile: false, plugins: [] });\n`,
+      "t/b-fremd.test.js": kopf + 'import os from "node:os";\nconst T = os.tmpdir();\n' + `await ${CS}({ root: T, configFile: path.join(T, "vite.config.js") });\n`,
+      "t/a-inline.test.js": kopf + 'import { paieBouchonVite } from "../scripts/paie-garde.vite.mjs";\n' + `await ${CS}({ configFile: false, plugins: [paieBouchonVite()] });\n`,
+      "t/_hilfe.js": kopf + `export const starte = () => ${CS}({ configFile: false });\n`,
+      "t/b-hilfe.test.js": 'import { starte } from "./_hilfe.js";\nawait starte();\n',
+      "t/c-fils.test.js": `import { ${SP} } from "node:child_process";\n${SP}("npx", ["vite", "--port", "0"]);\n`,
+      "t/d-dist.test.js": 'import http from "node:http"; import fs from "node:fs";\n' + `http.${CS}((q, r) => r.end(fs.readFileSync("dist" + q.url)));\n`,
+      "t/n-neutre.test.js": 'import http from "node:http";\n' + `http.${CS}((q, r) => { r.writeHead(200); r.end("ok"); });\n`,
+      "t/rien.test.js": 'export const x = 1;\n',
+    };
+    for (const [f, t] of Object.entries(dateien)) { fs.mkdirSync(path.join(d, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t); }
+    const r = klassieren(d, Object.keys(dateien));
+    expect(r.A).toEqual(["t/a-inline.test.js", "t/a-repo.test.js", "t/a-standard.test.js"]);
+    expect(r.B).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js"]);
+    expect(r.C).toEqual(["t/c-fils.test.js"]);
+    expect(r.D).toEqual(["t/d-dist.test.js"]);
+    expect(r.N).toEqual(["t/n-neutre.test.js"]);
+    // un banc-serveur NOUVEAU sans bouchon, absent d'une liste « figée » d'hier → nommé NON PROUVÉ par l'écart, jamais accepté
+    const gestern = { ...r, B: r.B.filter((f) => f !== "t/b-false.test.js") };
+    expect(r.B.filter((f) => !gestern.B.includes(f))).toEqual(["t/b-false.test.js"]);
+    expect(ausschluss(r)).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js", "t/d-dist.test.js"]);
+  });
+});
