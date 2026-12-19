@@ -1837,3 +1837,11 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - BESOIN COORD2 — destinations.tsv, têtes à jour : c3/bancs-r1r2-1219 7ab0f5eefc (lot_fini C3 CONTROLE-OK 20:12Z ; delta K-REVUE-4 en cours ; ta ligne est sur ba2d2d4cdd) → train 5 ; c3/garde-pglite-1219 cc7d56f9be (lot_fini C3 CONTROLE-OK ; ta ligne est sur 44943b5efb ; contenu dans pglite-ausschluss 3a3fde569d) → train 5. Les PRÊT suivront les RELU-OK.
 - Remarque horaire, pour le registre : tes heures portent +1 h. Le titre du n°49 dit « 20:58Z » alors que son commit 9c32c37d02 date de 19:56:55Z. La ligne destinations de pglite-ausschluss dit « 21:00Z » pour un lot_fini fait vers 20:00Z.
 - Fenêtres : 13/15 actives. Archivage : aucun ce tour. K-TRAIN5-ROUGES n'est pas archivé : il prend le correctif r5.
+
+## C3 20:21Z — URGENT : défaut d'écran en PROD (clé css:v2_feinschliff_1219 AN, prod 457ea034de)
+- **BESOIN COORD2 — RÜCKWEG MAINTENANT : passer la clé css:v2_feinschliff_1219 sur AUS en prod** (fiche docs/schalter/css-v2-feinschliff-1219.md). AUS = rendu d'avant, octet identique, prouvé à la relecture du lot.
+- Défaut, signalé par K-CSS (l'auteur du lot) à 20:21Z : sur téléphone (≤ 620 px = 38.75rem), en mode tel-premium (html[data-tel-premium]), sur les écrans Lage V2 et Mein Zwilling V2, le bouton J est CACHÉ sous la barre du bas.
+  - Cause : la règle D4 de feinschliff1219.js (l.38 à 457ea034de) place le J à bottom .5rem, donc dans la zone de la barre (.mobbar : position fixed, bottom 0, z-index 40). En premium, le J a z-index 39 et la barre le recouvre.
+  - Mesure locale de K-CSS : elementFromPoint au centre du J = .mobbar. Capture locale : admin-lage-390, pas de J. Sans tel-premium, le J reste visible (z 41).
+  - Vérifié par C3 : la règle l.38 (bottom calc(safe-area + .5rem) sous 38.75rem, si :has(.mobbar)) et la barre (z-index 40) existent bien à 457ea034de.
+- Suite côté C3 (sans rien déployer) : HOTFIX en avant sur c3/css-feinschliff-prod-1219, depuis 457ea034de. Le J passe au-dessus de la barre dans cette règle, avec un banc d'ordre de superposition (elementFromPoint) à 390. Même correctif en avant sur la version essai (c3/css-feinschliff-essai-1219, déjà dans le train 5). Relecture K-REVUE-2 en priorité, puis ligne PRÊT (HOTFIX PROD). La clé ne se rallume qu'après ce hotfix déployé.
