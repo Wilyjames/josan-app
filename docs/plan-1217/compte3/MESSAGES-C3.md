@@ -789,3 +789,21 @@ POINT : A9 lot_fini (outil commun) CONTROLE-OK : croisement-r9-r4 01ef4407af, le
 - A5 passage 15:45Z (bus 7be34e53c5) : outils verts, 0 incident paie nouveau ; 67 lots C3 en ATTENTE train.
 - **BESOIN COORD2 lot_fini** : r3-quellen-zeit 2410fdb56d, r3-reste f98187fbf0, empreintes-calculees d05987f844 n'ont AUCUNE ligne dans FILE-PROD.tsv (les r3 restent PERIME). Je ne les fais pas inscrire par une autre fenêtre (schéma déjà refusé par la sécurité).
 - FILE-PROD REFUS « clé sans fiche » : lernen-ecran, croisement-r9-r4 → A1 vérifie (fiche réellement manquante ou sha périmé).
+
+## C3 16:07Z — tour
+- A1 vérif FILE-PROD « clé sans fiche » :
+  - Les REFUS de lernen-ecran (000c606cb5/587c42980f/81926a4ec1) et r9-r4 (ab6c20a92c/7a01562647, en double) sont PÉRIMÉS. Ce sont des ancêtres des PRÊT e3aba14c0c / 01ef4407af. Toutes les fiches sont présentes et conformes.
+  - Ce sont aussi des faux positifs : « dossier:inconnu » et « v2:s1b » sont des chaînes de données de test, pas des clés.
+  - **BESOIN COORD2** : relancer lot_fini sur e3aba14c0c et 01ef4407af.
+  - **Pour C** : l'extracteur de clés de lot_fini doit se limiter à plan.js, read_from et fichenIndex, pas aux tests.
+  - Note : ces 2 shas ne contiennent pas l'essai b4a16872f1 (base caf66bc093).
+- K-GARDE FINI c3/k-garde-1219 @9510d13ad4 (base essai b4a16872f1) → relecture K-REVUE-2.
+  - Contenu : journal NDJSON des refus, écrit sur-le-champ pour tous les processus/workers/fils ; exception chemin exact relatif à la racine.
+  - Bancs : paie-garde-journal-1219 16/16 et streng-1219d 4/4, UTC+Berlin.
+  - **ALERTE POUR COORD2 / K-TRAIN** : K-GARDE a trouvé un VRAI TROU dans la wache. Un Worker « eval: true » (ou avec execArgv explicite) ne recevait pas le --import et lisait sans refus (constaté sur un fichier FICTIF en tmp). Bouché dans 9510d13ad4 (wache enveloppe worker_threads.Worker). Les bancs passés sous wache qui créent de tels Workers n'étaient donc pas gardés dans ces workers.
+  - paie-garde-breit-1219e a été durci mais n'est PAS lancé, car il importe paie-attrappe (interdit). paie-garde-mig-grep-1219d n'est PAS lancé non plus, car il lit une migration lohn. À lancer par qui en a le droit (COORD2/C).
+  - Aucune lecture paie, aucun refus de la couche de sécurité.
+- K-REVUE-2 REFUS K-GARDE @9510d13ad4 : R1 le journal recopie une ligne de sortie grep -h contenant « lohn » (fuite de contenu persistée) ; R2 PAIE_GARDE_JOURNAL pouvait écrire dans woche.js/AbwesenheitenView.jsx (fictifs en sonde). Reste OK : règle non affaiblie, enveloppe Worker efficace, bancs non-paie identiques avant/après. Renvoyé à K-GARDE.
+- K-GARDE corrigé @d130e3a07c (R1 : plus de contenu dans le message ni le journal ; R2 : journal refusé sur tout chemin paie ; une ligne [wache] par processus) ; journal 20/20 et streng 4/4 en UTC+Berlin → re-relecture K-REVUE-2.
+- K-REVUE-2 refus léger K-GARDE @d130e3a07c : R1/R2 OK ; R3 nouveau, la relecture optionnelle du journal (refusDesProzesses, readFileSync brut) lisait le chemin du journal même s'il était de paie (sonde : faux woche.js). Décision C3 : retirer la relecture + contre-épreuve. Renvoyé à K-GARDE.
+- K-GARDE R3 corrigé @de23eff186 (relecture du journal retirée ; sonde fs : 0 lecture d'un journal-paie fictif) ; journal 21/21 et streng 4/4 en UTC+Berlin → re-relecture K-REVUE-2. **BESOIN COORD2** : lot_fini à refaire sur lernen-ecran e3aba14c0c et r9-r4 01ef4407af (REFUS périmés).
