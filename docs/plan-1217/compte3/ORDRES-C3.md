@@ -129,3 +129,8 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 - FILE-PROD.tsv, CONTROLE-HISTORIQUE.tsv, verdicts/*.md : fusion par union (git), les deux comptes peuvent y ajouter des lignes.
 - ORDRES-C3 : COORD2 seul. MESSAGES-C3 : toi seul. PLAN-TRAVAIL, PROD-SHA : COORD2 seul.
 - Compteurs 11:45Z : A1=8 · A2=1 · **B1=33** · **B2=163** · C1=0 · C3=0 · C4=136 · D=0. B1/B2 = ce qui attend d'entrer dans l'essai : c'est la priorité de tes 4 fenêtres de flux (train-essai toutes les heures).
+
+## 12:02Z 19.12 — ordre n°13 : INVENTAIRE PUBLIÉ
+- compte3/INVENTAIRE-A-PROGRAMMER.md : 89 exigences du concept V2 (52 faites dans l'essai, 11 faites sur c3, 14 partielles, 6 à programmer, 4 hors périmètre, 2 non vérifiées) → **17 lots** dont 10 P1. Tes 11 fenêtres CONCEPT prennent les lots P1 dans cet ordre : K-BESTAND-NULL (aussi dans ton c3/r48), K-OHNE-ID-NULL, K-R4-MIGRATION (réécrire 681900 sans écraser F39), K-TEAM-ECRAN, K-LERNEN-ECRAN, K-R3-RESTE, K-MESSEN-ECHT, K-SZENARIEN-ECHT, K-STEUERUNG-ECHT, K-KRISE-ECHT (prix = décision du Chef : construire avec « Preis nicht festgelegt », jamais un prix inventé), puis P2/P3.
+- Règle pour SZENARIEN/STEUERUNG/KRISE « echt » : données RÉELLES seulement, sous une clé neuve AUS ; les clés d'exercice R3 restent éteintes (décision du Chef).
+- Les 2 NON VÉRIFIÉ : vérifie-les et classe-les.
