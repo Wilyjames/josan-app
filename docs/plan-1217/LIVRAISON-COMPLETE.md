@@ -552,7 +552,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-sicht-1218-1219b | 725526cc66 | LIVRER (P-61 sous clé AUS fix:sicht_reel_leser_1219) |
 | reprise/c2-seul-sicht-1218 | 6a4fac93ea | REMPLACÉE PAR reprise/c2-seul-sicht-1218-1219b |
 | reprise/c2-seul-rouges-8-1219 | 736f1d94b5 | LIVRER (bancs + rapport ; patch C1 I158e/01 ergebnis-1218) |
-| reprise/c2-seul-sicht-ma-nur-ich-tete-1219 | c289c74294 | LIVRER EN TÊTE (homonyme, clé unique ma:sicht_nur_ich_1219 ; contient P-44) |
+| reprise/c2-seul-sicht-ma-nur-ich-tete-1219 | c289c74294 | DÉJÀ DEDANS (dbafd239ef, garde c2-cles-2bis rétablie par C1) — ancien : LIVRER EN TÊTE (homonyme, clé unique ma:sicht_nur_ich_1219 ; contient P-44) |
 | reprise/c2-seul-sicht-ma-nur-ich-prod-1219b | 93fc1e247c | LIVRER EN PROD (variante sur HOTFIX7 4827b151a4) |
 | reprise/c2-seul-sicht-ma-nur-ich-prod-1219 | cd0879dc71 | REMPLACÉE PAR -prod-1219b (base 0cfa530676 dépassée) |
 | reprise/c2-index-besoins-1219e | f05c2425d3 | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
