@@ -161,5 +161,6 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 147 | c2-seul-zyklus-traeger-1219 (I99 ① fix:v2_zyklus_traeger_1219 AUS ; Projekte rien d'automatisé) | 668b3b989c | COMPTE 2 | 2 commits sur 436faa2846 |
 | 148 | c2-seul-nutzen-bilanz-1219 (I99 ② V2Nutzen « Veränderungen im Zeitraum », lecture seule, sans montant) | cf08a6bb0d | COMPTE 2 | 1 commit sur 436faa2846 |
 | 149 | PATCHS compte 2 à appliquer par P : besoins/lookbehind-gen/01 (PRIORITAIRE, régression nameSaeubern du n°78) puis régénérer fiche.gen.json par script ; besoins/choix-tor/01 (option 1 : anfrageTor seule entrée, liste FERMÉE) ; besoins/audit-final-reste/01 (après #147) et 02 | — | P | branches c2-patch-* à venir |
+| 150 | mz-schnell-an-1219 (build-schalter.json VITE_PERF_MZ_SCHNELL_1218 = an ; APRÈS #93) | a5000eea21 | MZ | build AN 161 assets, 0 hôte, Planspiel ouvert |
 | À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 9d2b630041 (altWeg1217, 21 conflits) → C | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
