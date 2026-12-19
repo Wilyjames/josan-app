@@ -28,7 +28,7 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A22 | DOSSIER | anschluss/signale.js:45 force domaene "personal" (véhicule/lit/matériel/bureau jamais) | P | donné 00:56 |
 | A23 | DOSSIER | selbst.js:44-45 « 661/104/765 » périmé après AUTO-MAX → compter, pas écrire en dur | SELBST (après VITESSE 4) | donné 00:56 |
 | A24 | DOSSIER | 4 LANGUE d'AUDIT-14-15 (« Tür », « Geste ») | C | FAIT 0a0caa03ae |
-| A25 | V2 défaut 2 | Begründung Plan@390 : Kennung au lieu du nom pour BUERO (v2/personal/motor.js:102, personenLesen.js:100 hors namenRegel) — règle « le bureau voit tous les noms » | V2 (trouve la clé) puis RACCORD | en cours V2 |
+| A25 | V2 défaut 2 | Begründung Plan@390 : Kennung au lieu du nom pour BUERO (v2/personal/motor.js:102, personenLesen.js:100 hors namenRegel) — règle « le bureau voit tous les noms » | V2 (trouve la clé) puis RACCORD | FAIT TERRAIN 3d28389c20 (97) |
 | A26 | DOSSIER 17.3f | population pilote à profil inconnu reste valide et s'élargit (pilot/population.js:58-60,70) | PLANSPIEL-3 | FAIT d08329d8d9 (pose n 76) |
 | A27 | DOSSIER 17.4d | abweichungAnlegen (plan.js:233-243) accepte une correction sans rejeu | PLANSPIEL-3 | FAIT 1fcba352ae (pose n 76) |
 | A28 | DOSSIER T3-2 | 7 clés hors allumage : vergleich_1219, messen_1219, ecran_nutzen_1219, niveau4_1219, ecran_zeit_1219, k1_zweiter_1218, g7_vorpruefung_1218 | C (avec A19) | donné 00:57 |
