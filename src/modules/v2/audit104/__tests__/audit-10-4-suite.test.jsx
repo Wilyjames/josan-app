@@ -57,7 +57,10 @@ const rendu = (W, f, vus = null) => {
 const BASIS_DATEI = path.join(WURZEL, "src/modules/v2/audit104/__tests__/__basis-hz-suite.tmp.jsx");
 let Basis = null; let BASIS_QUELLE = "";
 beforeAll(async () => {
-  const erst = git("log", "--diff-filter=A", "--format=%H", "--", "src/modules/v2/audit104/suite.js").trim().split("\n").filter(Boolean).pop();
+  // I154d (bancs froids) : suite.js est né le 19.12.2026 ; le parcours borné (--since) évite de lire toute l'histoire (34 000
+  // commits, lent à froid). Rien sous la borne → le parcours complet d'avant, même résultat.
+  const ajout = (...borne) => git("log", ...borne, "--diff-filter=A", "--format=%H", "--", "src/modules/v2/audit104/suite.js").trim().split("\n").filter(Boolean).pop();
+  const erst = ajout("--since=2026-12-15") || ajout();
   const quelle = BASIS_QUELLE = erst ? git("show", `${erst}^:${HZ}`) : fs.readFileSync(path.join(WURZEL, HZ), "utf8");
   fs.writeFileSync(BASIS_DATEI, quelle.replace(/from "\.\.\//g, 'from "../../').replace(/from "\.\//g, 'from "../'));
   Basis = await import(/* @vite-ignore */ BASIS_DATEI);
