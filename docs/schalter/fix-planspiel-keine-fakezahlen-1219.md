@@ -37,9 +37,12 @@ lectures — un clic pendant ce temps montrait encore « 2 offen … 7 offen » 
 lecture tombée (`quellen = null`, `q = {}`) ne la posait jamais. Maintenant `appDatenLaden` lit la même clé dans la même carte
 (`ohneFakezahlenAn()`, `host/schalter.js` : `schalterAn`, la carte que `quellenLesen` copie dans `q.karte`) AVANT
 `await laden` et pose `PL_APP.ohneFakezahlen = true` (puis `neuMalen()`) ; la ville lit les deux (`PL.ohneFakezahlen()`,
-`OHNE()` de l'adaptateur). AUS : rien n'est posé, et une marque d'une ouverture précédente est retirée. **Reste** la fenêtre du
-morceau `spaet.js` (chargé à la 1re ouverture de l'onglet, avant `appDatenLaden`) : la fermer demande `PlanspielTor.jsx`
-(épinglé) — la ville ne peut pas lire la carte elle-même (module généré : aucun import) ; décision COORD : option 2 seule.
+`OHNE()` de l'adaptateur). AUS : rien n'est posé, et une marque d'une ouverture précédente est retirée. **2e hotfix** (accord
+COORD 07:34Z) : restait la fenêtre du morceau `spaet.js` (chargé à la 1re ouverture de l'onglet, avant `appDatenLaden`) ; la
+ville ne peut pas lire la carte elle-même (module généré : aucun import). `PlanspielTor.jsx` pose donc la même marque
+AVANT `planspielStarten` : deux lignes existantes complétées, aucune ajoutée — l'import (`ohneFakezahlenAn`, sur la ligne de
+l'import du pouls) et la marque (sur la ligne `const app = …`) ; bancs d'épingle puls-1218 et stadt-1217 : ces lignes nommées.
+Clé AUS : rien n'est posé, la ville d'hier à l'octet. Plus aucune fenêtre.
 
 **Rückweg** : clé absente ou ≠ "an" → l'adaptateur rend les fichiers tels quels et chaque branche ajoutée retombe sur
 l'expression d'avant : la ville d'hier, à l'octet (gardes garde-aus-octet*).
@@ -53,5 +56,6 @@ l'expression d'avant : la ville d'hier, à l'octet (gardes garde-aus-octet*).
 - `src/modules/planspiel1215/host/__tests__/fakezahlen-1219-browser.test.js` — bed.gleis, org.voraus, Mitarbeiter, Bedingung ;
   ④ la fenêtre : lectures retardées de 15 s (`?langsam=15000`) et morceau `spaet.js` retardé de 3 s — clé AN, la marque est
   posée dès `spaet.js` chargé, AVANT la fin des lectures, et les clics pendant les lectures ne montrent aucun nombre de
-  daten.json ; clé AUS, la ville d'hier pendant les lectures ; ⑤ lectures en échec (`?kaputt=1`) : la clé tient ;
+  daten.json ; clé AUS, la ville d'hier pendant les lectures ; ④b (2e hotfix) `spaet.js` +15 s : la marque dès `PL_BEREIT`,
+  aucun nombre de daten.json aux clics pendant le chargement ; ⑤ lectures en échec (`?kaputt=1`) : la clé tient ;
 - l'app réelle : `scripts/planspiel-1219/echt-fakezahlen.mjs --karte PROD-CLES-0602.tsv` (build, boot-bank R33).
