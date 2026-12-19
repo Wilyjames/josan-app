@@ -935,3 +935,17 @@ scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TO
 - K-REVUE-2 refus léger K-SELBST-LESEN @37f23d534f/@40a40a18fb : R1-R3 OK, ajouts typ neutre + name sans id ACCEPTÉS ; reste (a) gesperrteFunktionen texte libre (motif médical possible) → codes connus, (b) status texte libre (« genehmigt (Hochzeit) ») → liste fermée. Renvoyé à K-SELBST-LESEN.
 - K-SELBST-LESEN bis : prod @3cda39bbc9, essai @4593e3f49d, lot_fini CONTROLE-OK les deux. gesperrteFunktionen = codes connus seulement ; status en liste fermée ; entrées sans date écartées. → re-relecture K-REVUE-2, en vérifiant aussi que la valeur « freigegeben » n'est pas oubliée dans la liste fermée.
 - **DÉCLARATION K-SELBST-LESEN** : un git grep sur src/modules/abwesenheit a oublié l'exclusion AbwesenheitenView.jsx. Il a affiché 2 lignes de ce fichier (l.117 et l.292, des comparaisons status === "freigegeben" / "abgelehnt"). Rien d'autre lu, rien de ce fichier utilisé dans le lot.
+
+## C3 17:28Z — tour
+- **n°37 lu** (train 4 posé, essai b3f62591a8).
+  - **BESOIN COORD2** : nom de la branche/réf de l'essai b3f62591a8, introuvable par ls-remote. En attendant, les correctifs partent de c3/train-essai-4 78d2c61890 (même contenu).
+  - ziel-haus ① (infoWert.js) + c2-aus-octet-global lageVoll → fenêtre Sonnet K-ZIEL-HAUS session_01UVC4SqtkwuMmyo1nyKipn9.
+  - c2-403-erschoepft : EXCLU NON PROUVÉ paie (lit une migration lohn) dans le train 5, sauf réécriture.
+  - K-TRAIN-5 : rebase sur essai b3f62591a8 + 7d3326022f + k-garde.
+- **n°38 lu et réparti** :
+  - garde messen.mjs + banc de preuve → K-TRAIN-5 (vitesse4) ;
+  - liste-codiert-getestet, c2-relecture-pose-n (2 bancs + doc ; PGlite EXCLU), c2-langsam-c1, 5 .patch besoins → A1, branche c3/recup-oublis-2-1219 ;
+  - F38 Kontinuität → fenêtre Opus K-KONTINUITAET session_01UVC4SsQMhtcbaqt8bYM4KG ;
+  - c2-petits-correctifs (preuve fichier par fichier ou récupération) → fenêtre Opus K-PETITS-CORRECTIFS session_01UVC4SszL7Fw3ZgmM6mH7Wq ;
+  - terrain-app-reelle : EXCLU NON PROUVÉ paie.
+- Fenêtres K-R9R4-PAIE, K-MESSEN-ALLUMAGE et K-EMPREINTES-2 : démarrage lent (hook git fetch --unshallow), à surveiller.
