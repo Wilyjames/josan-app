@@ -11,6 +11,9 @@ import { tagText } from "./modell.js";
 import { bueroPorten, bueroFehlerText, bueroKonten, bueroBild } from "./echt.js";
 import { v2AuditZwillingAn } from "./schalter.js";
 import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";   // C2-403-C2 : garde client (AUDIT-403-C2)
+// C2-KONTINUITAET-EXPERTE (F38, concept 10.7) : deux lectures comparées + « Für Fachleute », clé concept:v2_kontinuitaet_experte_1219.
+import { v2KontinuitaetAn, bueroUnterschied, bueroObjekte, zwillingSchluessel } from "./kontinuitaet.js";
+import { BueroUnterschied, Fachleute } from "./Kontinuitaet.jsx";
 
 async function rpcLesen(name, args) {
   if (name !== "zwilling_buero_offen_lesen") throw Object.assign(new Error("nur lesen"), { code: "42501" });
@@ -45,10 +48,15 @@ export function BueroEcht({ porten = null }) {
   const [runde, setRunde] = useState(0);
   const [um, setUm] = useState(null);
   const audit = v2AuditZwillingAn();
+  const kont = v2KontinuitaetAn();
+  const [paar, setPaar] = useState({ alt: null, neu: null });
+  useEffect(() => { if (kont && antwort && !antwort.fehler) setPaar((p) => (p.neu === antwort ? p : { alt: p.neu, neu: antwort })); }, [kont, antwort]);
+  const nochmal = () => { setAntwort(null); setRunde(runde + 1); };
   useEffect(() => { let lebt = true; P.lesen().then((r) => { if (lebt) { setAntwort(r); setUm(new Date()); } }); return () => { lebt = false; }; }, [P, runde]);
   if (!antwort) return <div className="v2e-karte" data-anker="v2.szenarien.buero"><p className="v2e-leise" role="status">{tt("Wird gelesen …")}</p></div>;
   if (antwort.fehler) return <div className="v2e-karte" data-anker="v2.szenarien.buero"><p className="v2z-wert v2e-ng">{tt("nicht gelesen")}</p><p className="v2e-leise">{tt(bueroFehlerText(antwort))}</p>
-    {audit ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-buero-erneut" onClick={() => { setAntwort(null); setRunde(runde + 1); }}>{tt("Erneut lesen")}</button></div> : null}</div>;
+    {audit ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-buero-erneut" onClick={() => { setAntwort(null); setRunde(runde + 1); }}>{tt("Erneut lesen")}</button></div> : null}
+    {!audit && kont ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-buero-nochmal" onClick={nochmal}>{tt("Erneut lesen")}</button></div> : null}</div>;
   const konten = bueroKonten(antwort);
   const b = bueroBild(antwort, weg);
   return (
@@ -56,6 +64,7 @@ export function BueroEcht({ porten = null }) {
       <h3>{tt("Wer fehlt im Büro?")}</h3>
       <p className="v2e-leise">{tt("Echte offene Punkte des Büros; die Abwesenheit ist nur angenommen, nichts wird eingetragen.")}</p>
       {audit && um ? <p className="v2e-leise" data-gelesen-um="">{tt("Gelesen um")} {uhrBerlin(um)} · <button type="button" className="v2e-knopf" data-klein="" data-geste="v2-buero-erneut" onClick={() => { setAntwort(null); setRunde(runde + 1); }}>{tt("Erneut lesen")}</button></p> : null}
+      {!audit && um && kont ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-buero-nochmal" onClick={nochmal}>{tt("Neu lesen und vergleichen")}</button></div> : null}
       <div className="v2e-wahl" role="group" aria-label={tt("Wer fehlt")}>
         {konten.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} onClick={() => setWeg(weg.includes(k.id) ? weg.filter((x) => x !== k.id) : [...weg, k.id])}>{k.name}</button>)}
       </div>
@@ -69,6 +78,7 @@ export function BueroEcht({ porten = null }) {
           <BueroListe titel="Ohne Empfänger" zeilen={b.ohneEmpfaenger} anker="ohne" />
         </div>
       </> : <p className="v2e-leise">{tt("Wähle, wer fehlen soll.")}</p>}
+      {kont ? <><BueroUnterschied u={paar.alt ? bueroUnterschied(paar.alt, paar.neu, weg) : null} /><Fachleute id="buero" schluessel={zwillingSchluessel()} gelesen={um} objekte={bueroObjekte(antwort)} /></> : null}
     </div>
   );
 }
