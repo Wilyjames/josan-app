@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { STATUS } from "../konstanten.js";
 // E3 (25.11.2026) : sous la clé tagesbericht:ziele, la colonne « Zielbezüge » PAR PERSONNE disparaît (les Zielbezüge
 // se lisent par fonction dans l'onglet « Ziele »). Clé AUS : EXTRA d'hier, le même objet.
-import { tagesberichtZieleAn, tagesberichtDesignAn } from "../schalter.js";
+import { abwesendListe, abwesendZaehlung } from "../../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_abwesend_1219, AUS = octet) */ import { tagesberichtZieleAn, tagesberichtDesignAn } from "../schalter.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const z = (n) => ZAHL.format(Number(n) || 0);
@@ -39,10 +39,10 @@ const extraSpalten = () => {
 
 /** Les segments de la barre : un par statut présent, en part du total des jours à statut. */
 export function balkenTeile(status) {
-  const s = status || {};
-  const summe = STATUS.reduce((a, x) => a + (Number(s[x.key]) || 0), 0);
+  const s = abwesendZaehlung(status || {}); const L = abwesendListe(STATUS);
+  const summe = L.reduce((a, x) => a + (Number(s[x.key]) || 0), 0);
   if (!summe) return [];
-  return STATUS.filter((x) => (Number(s[x.key]) || 0) > 0)
+  return L.filter((x) => (Number(s[x.key]) || 0) > 0)
     .map((x) => ({ key: x.key, label: x.label, n: Number(s[x.key]), anteil: Number(s[x.key]) / summe }));
 }
 
@@ -80,13 +80,13 @@ function Anteil({ status }) {
 
 function Zeile({ id, name, k, summe, extra = EXTRA, design = false }) {
   const kz = k || {};
-  const st = kz.status || {};
+  const st = abwesendZaehlung(kz.status || {});
   // design3c : un zéro se lit en muted, les vraies valeurs ressortent (attribut absent hors clé : AUS au même octet)
   const null0 = (n) => (design && !(Number(n) || 0) ? "ja" : undefined);
   return (
     <tr className={summe ? "tb-matrix-zeile tb-matrix-summe" : "tb-matrix-zeile"} data-person={id}>
       <th scope="row">{name}</th>
-      {STATUS.map((s) => <td key={s.key} className="tb-matrix-zelle" data-status={s.key} data-null={null0(st[s.key])}>{z(st[s.key])}</td>)}
+      {abwesendListe(STATUS).map((s) => <td key={s.key} className="tb-matrix-zelle" data-status={s.key} data-null={null0(st[s.key])}>{z(st[s.key])}</td>)}
       {extra.map((e) => <td key={e.key} className="tb-matrix-summe" data-wert={e.key} data-null={null0(kz[e.key])}>{z(kz[e.key])}</td>)}
       <td>{design ? <Anteil status={st} /> : <Balken status={st} />}</td>
     </tr>
@@ -119,12 +119,12 @@ export default function StatusSpiegel({ zeilen = [], summe }) {
           <tr className="tb-cp-sp-gruppen">
             <th scope="col" rowSpan={2}>{tt("Person")}</th>
             <th scope="colgroup" colSpan={PRAESENZ} className="tb-cp-sp-gruppe">{tt("Präsenz")}</th>
-            <th scope="colgroup" colSpan={STATUS.length - PRAESENZ} className="tb-cp-sp-gruppe">{tt("Abwesenheit")}</th>
+            <th scope="colgroup" colSpan={abwesendListe(STATUS).length - PRAESENZ} className="tb-cp-sp-gruppe">{tt("Abwesenheit")}</th>
             {extra.length ? <th scope="colgroup" colSpan={extra.length} className="tb-cp-sp-gruppe">{tt("Einträge")}</th> : null}
             <Kopf k="verteilung" label="Verteilung" />
           </tr>
           <tr>
-            {STATUS.map((s) => <Kopf key={s.key} k={s.key} label={s.label} />)}
+            {abwesendListe(STATUS).map((s) => <Kopf key={s.key} k={s.key} label={s.label} />)}
             {extra.map((e) => <Kopf key={e.key} k={e.key} label={e.label} className="tb-matrix-summe" />)}
           </tr>
         </thead>
@@ -142,7 +142,7 @@ export default function StatusSpiegel({ zeilen = [], summe }) {
         <thead className="tb-matrix-kopf">
           <tr>
             <th scope="col">{tt("Person")}</th>
-            {STATUS.map((s) => <th key={s.key} scope="col">{tt(s.label)}</th>)}
+            {abwesendListe(STATUS).map((s) => <th key={s.key} scope="col">{tt(s.label)}</th>)}
             {extra.map((e) => <th key={e.key} scope="col" className="tb-matrix-summe">{tt(e.label)}</th>)}
             <th scope="col">{tt("Verteilung")}</th>
           </tr>

@@ -1,13 +1,15 @@
 # concept:v2_fristen_echt_1219 — V2 · Fristen und Fragilität auf echten Daten (concept 8.3, 8.4 ; compte 2, lot I150i)
 
 **Clé** : `read_from["concept:v2_fristen_echt_1219"] = "an"` — livrée **AUS**. Agit seulement avec `concept:v2_echte_daten_1217` AN et
-sous l'écran « Fristen und Fragilität » (`concept:v2_fristen_fragil_1219` AN, lui-même sous l'écran Krise).
+là où l'écran « Fristen und Fragilität » est rendu (sous l'écran Krise). Elle n'allume aucun écran et n'en demande aucun :
+`concept:v2_fristen_fragil_1219` reste AUS (décision du Chef, verdict B-21) ; tant qu'il est AUS, cette clé ne change rien.
 Lue par le client seulement (`src/modules/v2/ansicht/fristen/fristenEcht.js`, `fristenEchtAn`).
 
 **Profil** : jedes Büro-Profil, das die Krise und darunter „Fristen und Fragilität“ sieht (Disposition, Einsatzleitung, Geschäftsführung); es sieht nur die Fakten, die der Server ihm ohnehin gibt (Inhaber, Katalog-Profile, Vertretung). Ein Mitarbeiter sieht hier nur sich selbst: es wird nichts gelesen, keine Frist eines anderen.
 
-**Empfehlung: an** — en même temps que `concept:v2_fristen_fragil_1219` : sans elle, l'écran dit avec la clé echte AN « nicht gelesen ·
-Fristen noch nicht angeschlossen » ; avec elle, il montre les décisions ouvertes de la file du Zwilling et leur Frist réelle.
+**Empfehlung: an** — seule, pour elle-même : elle ne fait que remplacer « nicht gelesen · Fristen noch nicht angeschlossen »
+par les décisions ouvertes de la file du Zwilling et leur Frist réelle, le jour où l'écran Fristen est rendu. Elle n'allume pas
+`concept:v2_fristen_fragil_1219` (qui reste AUS, décision du Chef).
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Lecture seule : aucune Frist créée, déplacée ni fermée ; la paie n'est ni lue ni
 importée (banc : graphe d'import parcouru, aucun fichier de paie atteint). Les faits de paie et d'absence sont écartés.

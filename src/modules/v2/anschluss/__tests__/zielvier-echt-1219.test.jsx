@@ -22,7 +22,12 @@ import { alsProfil, rechteLeeren } from "./_rechte.js";
 const WURZEL = process.cwd();
 const ALLE_V2 = (() => {
   const aus = new Set();
-  const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) { if (n !== "__tests__") geh(p); } else if (/\.(js|jsx)$/.test(n)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) aus.add(m[1]); } };
+  // Paie intouchable : le chemin est testé AVANT toute lecture (PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs) ;
+  // rien dont le chemin contient « lohn » (dossier ou fichier, toute casse) n'est parcouru ni lu. Un fichier de paie n'est donc jamais ouvert par ce banc.
+  const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+  const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); const rel = path.relative(WURZEL, p).split(path.sep).join("/");
+    if (fs.statSync(p).isDirectory()) { if (n !== "__tests__" && !/lohn/i.test(rel)) geh(p); }
+    else if (/\.(js|jsx)$/.test(n) && !PAIE_NAME.test(rel) && !/lohn/i.test(rel)) for (const m of fs.readFileSync(p, "utf8").matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) aus.add(m[1]); } };
   geh(path.join(WURZEL, "src"));
   return [...aus].filter((k) => !/lohn/i.test(k));
 })();
@@ -58,6 +63,18 @@ describe("② echte AN + ziel_echt AN, plan réel PAS chargé", () => {
     alsProfil("chefin"); karte({ echt: true, ziel: true });
     const html = steuerung();
     expect(html).not.toMatch(SPUR);
+  });
+  // Repris du banc de compte 2 (I158f/02, steuerung-ziel-echt-10-6) : relais vide → le bloc RÉEL est là et dit « nicht gelesen »,
+  // sans aucun chiffre (ni « n Std. », ni valeur de l'exercice : « A, B und C », « S1 fällt aus », « 48 Std. »).
+  it.each(["chefin", "einsatzleiter"])("%s : bloc réel, « nicht gelesen », aucun chiffre", (p) => {
+    alsProfil(p); karte({ echt: true, ziel: true });
+    const b = block(steuerung());
+    expect(b).not.toBeNull();
+    expect(b).toContain("data-v2-ziel-echt");
+    const text = b.replace(/<[^>]+>/g, " ");
+    expect(text).toMatch(/[Nn]icht gelesen/);
+    expect(text).not.toMatch(/\d+(,\d+)? Std\./);
+    for (const k of ["A, B und C vollständig besetzen", "S1 fällt aus", "48 Std."]) expect(text).not.toContain(k);
   });
 });
 
