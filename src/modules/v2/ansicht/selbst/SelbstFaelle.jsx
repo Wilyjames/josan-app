@@ -16,6 +16,7 @@ import { faellePorten } from "./porten.js";
 import { faelleLesen, faelleZeilen, zahlText, versucheText, anteil, stoppPlan, ZEITRAUM, SPALTEN, selbstKatalogLibell } from "./faelle.js";
 import { libellDazu } from "../libellen/LibellZeile.jsx";   // LOT 5 : libellé §10.2 (concept:v2_libellen_1218 ; AUS : l'élément tel quel, le même objet)
 import { V2S_CSS } from "./stil.js";
+import { selbstRueckVersionAn, INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
 import { stempelEinzeln } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 /** Le client serveur de l'app, chargé au premier appel (comme selbstPorten de la page) ; injecté dans la brique pure porten.js. */
@@ -74,12 +75,24 @@ function Inhalt({ porten, nurLesen }) {
       if (!r || r.fehler) { setMeldung({ fehler: true, text: r && r.code === "42501" ? "Nur die Geschäftsführung kann einen Bereich stoppen." : "Nicht gespeichert — bitte erneut versuchen." }); return; }
       if (plan.art === "stopp") {
         const vorher = Number.isInteger(r.vorher) ? r.vorher : plan.vorher ?? null;
-        setMeldung({ text: `${z.name}: gestoppt. Keine neuen Starts; was schon gesendet ist, bleibt nachprüfbar.`, rueck: { bereich: z.bereich, stufe: vorher, name: z.name } });
+        setMeldung({ text: `${z.name}: gestoppt. Keine neuen Starts; was schon gesendet ist, bleibt nachprüfbar.`, rueck: { bereich: z.bereich, stufe: vorher, name: z.name, ...(selbstRueckVersionAn() && Number.isInteger(r.version) ? { version: r.version } : {}) } });   // RACCORD C1 §1 : la version écrite par CE Stopp
       } else setMeldung({ text: rueck ? `${z.name}: zurückgenommen, wieder wie vorher.` : `${z.name}: wieder gestartet.` });
       await seiteLesen();
     } finally { setLaeuft(null); }
   };
-  const rueckgaengig = (r) => setzen({ bereich: r.bereich, name: r.name }, { stufe: r.stufe, bereich: r.bereich, art: "starten" }, true);
+  // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218) : le retour envoie la version que le Stopp a écrite ; un autre réglage
+  // depuis (autre onglet) → 40001 → « Inzwischen geändert — bitte neu laden. », rien d'écrit, la page relue. AUS : comme hier.
+  const zuruecknehmen = async (r) => {
+    setLaeuft(r.bereich); setMeldung(null);
+    try {
+      const a = await P.zuruecknehmen({ stufe: r.stufe, bereich: r.bereich, version: r.version });
+      if (!a || a.fehler) setMeldung({ fehler: true, text: a && a.code === "40001" ? INZWISCHEN_GEAENDERT : a && a.code === "42501" ? "Nur die Geschäftsführung kann einen Bereich stoppen." : "Nicht gespeichert — bitte erneut versuchen." });
+      else setMeldung({ text: `${r.name}: zurückgenommen, wieder wie vorher.` });
+      await seiteLesen();
+    } finally { setLaeuft(null); }
+  };
+  const rueckgaengig = (r) => (Number.isInteger(r.version) && typeof P.zuruecknehmen === "function" && selbstRueckVersionAn() ? zuruecknehmen(r)
+    : setzen({ bereich: r.bereich, name: r.name }, { stufe: r.stufe, bereich: r.bereich, art: "starten" }, true));
   const s = m.summe;
   const zeitraumText = tage === 1 ? "Heute" : `Letzte ${tage} Tage`;
 
