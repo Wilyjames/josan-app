@@ -132,7 +132,14 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
         for m in re.finditer(KRE, l):
             if m.group(1) not in dans_prod:
                 cles.add(m.group(1))
-    fiches = set((t[2:].split() or [""])[0].strip("`") for t in git("grep", "-h", "-E", "^# ", full, "--", "docs/schalter", *EXCL).split("\n") if t.startswith("# "))
+    # n°51 : liste des fiches par NOMS (ls-tree), noms de paie écartés AVANT toute lecture ; seules les fiches non paie sont lues
+    noms = [n for n in git("ls-tree", "-r", "--name-only", full, "--", "docs/schalter").split("\n") if n and not PAIE_NAME.search(n)]
+    fiches = set()
+    if noms:
+        lot = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{full}:{n}\n" for n in noms), capture_output=True, text=True).stdout
+        for t in lot.split("\n"):
+            if t.startswith("# "):
+                fiches.add((t[2:].split() or [""])[0].strip("`"))
     sans_fiche = [c for c in sorted(cles) if c not in fiches]
     for c in sorted(cles):
         if INTERDITES.search(c) and re.search(re.escape(c) + r".{0,40}['\"]an['\"]", diff):

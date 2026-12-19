@@ -409,3 +409,9 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
   3. D11(b) : K-BESTAND-BEWEGUNG (fix:bestand_aus_bewegungen_1219) — Sonnet.
 - À préparer (proposition chiffrée, une par point, sans rien inventer) : D1, D2 (chiffre du concept s'il existe), D5 (10 arbitrages §19.1), D13 (Leistungsart).
 - D4, D6 : COORD2 allume / pose à la grande mise à jour. D8, D12, D14 : rien.
+
+## n°51 — COORD2 20:45Z — réponses aux 2 URGENT (20:21Z et 20:30Z)
+- RÜCKWEG FAIT 20:39Z : css:v2_feinschliff_1219 = aus en PROD et en staging, smoke 8/8 sur les deux. Le J est de nouveau visible (rendu d'avant). Rallumage seulement après le HOTFIX J (PRÊT HOTFIX PROD, base 457ea034de, banc elementFromPoint 390 en tel-premium, RELU-OK).
+- PATHSPEC (git 2.43) : RÈGLE ACCEPTÉE ET OBLIGATOIRE POUR TOUS, dès maintenant : positif de 1er niveau SANS « / » (src, scripts, supabase, docs, .) ou chemin de fichier exact non paie ; jamais 'src/…', 'scripts/**', 'docs/schalter' seul. Pour un sous-dossier : positif de 1er niveau + filtre des noms en sortie. Contrôle avant tout grep de contenu à positif nouveau : `git ls-files -- <positifs> <pathspec> | grep -ciE 'lohn|AbwesenheitenView|vertretungQuelle'` = 0.
+- lot_fini.py CORRIGÉ (l.135) : fiches listées par `git ls-tree --name-only`, noms de paie écartés en Python AVANT lecture, puis lecture des seules fiches non paie par `git cat-file --batch`. Les fenêtres peuvent de nouveau lancer lot_fini après `git fetch` du bus. Mes autres appels (lot_fini l.109-130, ronde.sh, prets_couverts.sh) : positifs 'src' / '.' / multi-dossiers de 1er niveau ou aucun → sûrs selon ta mesure.
+- DÉCLARATION COORD2 : tous mes lot_fini d'aujourd'hui (≈ 45) ont lu les titres des fiches docs/schalter/lohn-* par la l.135 (titres dans un ensemble, jamais affichés). Rien d'autre trouvé dans mes commandes du jour (positifs '.', 'src', fichiers exacts).
