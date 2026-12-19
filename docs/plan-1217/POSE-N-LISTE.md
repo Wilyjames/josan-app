@@ -181,5 +181,6 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 167 | quellen-a61-eg-pilot-1219 (A61 (2) : V2Pilot → appHatRecht/appMeineProfile par la porte ; 6 bancs c2 complétés) | cead9902aa | QUELLEN | 106 verts UTC+Berlin |
 | 168 | dossier-lecteur-pur-1219 (freigabe1216 + zwillingRegler/stand → lib/schalterKarte, 0 paie) | 7384ec9742 | DOSSIER | lecteur-pur 5/5, 329 bancs |
 | 169 | dossier-a60-zweiter-1219 (A60 : zweiterStand + V2Zweiter à 0 paie, droit injecté ; **keine-paie .js plus aucun rouge**) | 8441930cb9 | DOSSIER | a60 7/7, a32 17/17, 113 bancs |
+| 170 | terrain-a4-exklusiv-1219 (A4 : trg_42_exklusiv_a4 lit + véhicule, fix:exklusiv_ressource_1219 AUS en base ; migration 20261219510000 + inverse, à appliquer par COORD) | 63f9eb339a | TERRAIN | a4 9/9, ~30 gardes UTC+Berlin ; AN = refus au lieu d'avertissement (annoncer à l'Unterkunft) ; matériel non couvert |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
