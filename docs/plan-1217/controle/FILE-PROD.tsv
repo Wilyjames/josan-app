@@ -106,6 +106,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T12:15Z	c3/r5-domaenen-1219	84aa36de69	A8	C3	CONTROLE-OK	-	concept:v2_domaenen_alle_1219	base e47cec2c41 (8 commits)
 2026-12-19T12:15Z	c3/docs-bancs-oublis-2-1219	fe0c0c6f52	A3	C3	CONTROLE-OK	-	-	base 2b0364e542 (2 commits)
 2026-12-19T12:15Z	c3/releves-1219	18e3565cd3	A6	C3	CONTROLE-OK	-	concept:v2_ablesung_diff_1219	base 06bea5e1ad (3 commits)
+2026-12-19T12:21Z	reprise/v2-r2-datum-1219	a13fe71422	V2	C2	CONTROLE-OK	-	fix:v2_r2_cibles_1219,fix:v2_r2_datum_1219	base 96a863913d (7 commits)
 2026-12-19T12:16Z	c3/lage-1219	9f04589fa1	K-LAGE	C3	CONTROLE-OK	-	concept:v2_lage_komplett_1219	base e47cec2c41 (8 commits)
 2026-12-19T12:16Z	c3/messen-echt-1219	4f863e8443	K-LAGE	C3	CONTROLE-OK	20261219684000_v2_messen_lesen_1219.sql	concept:v2_messen_echt_1219	base 95f36ee9b1 (9 commits)
 2026-12-19T12:16Z	c3/ln-ruecklauf-1219	5c7cddb631	K-R8	C3	CONTROLE-OK	20261219693000_v2_ln_ruecklauf.sql	concept:v2_ln_ruecklauf_1219	base 06bea5e1ad (3 commits)
