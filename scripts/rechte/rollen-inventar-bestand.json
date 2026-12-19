@@ -3,12 +3,12 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 115,
+  "tor": 121,
   "admin_fest": 65,
   "empfaenger": 98,
-  "kein_recht": 55,
+  "kein_recht": 85,
   "standardliste": 33,
-  "zuordnung": 36
+  "zuordnung": 51
  },
  "stellen": [
   {
@@ -4643,6 +4643,565 @@
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
    "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js#einzelkonstante#DOMAENE = \"fahrgemeinschaft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js:24",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name des Planspiel-Bereichs (Domäne), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js#konstante#ANSICHTEN = [\"fahrgemeinschaft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js:27",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name der Ansicht (Bereich), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fuhrpark.js#einzelkonstante#DOMAENE = \"fuhrpark\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fuhrpark.js:25",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name des Planspiel-Bereichs (Domäne), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/kraftstoff.js#einzelkonstante#DOMAENE = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/kraftstoff.js:24",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name des Planspiel-Bereichs (Domäne), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/material.js#einzelkonstante#DOMAENE = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/material.js:26",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name des Planspiel-Bereichs (Domäne), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/buchhaltung.js#einzelkonstante#PROFIL = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/buchhaltung.js:6",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/chefin.js#einzelkonstante#PROFIL = \"chefin\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/chefin.js:5",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/einsatzleiter.js#einzelkonstante#PROFIL = \"einsatzleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/einsatzleiter.js:5",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/fahrgemeinschaft.js#einzelkonstante#PROFIL = \"fahrgemeinschaft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/fahrgemeinschaft.js:5",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/fuhrpark.js#einzelkonstante#PROFIL = \"fuhrpark\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/fuhrpark.js:5",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kraftstoff.js#einzelkonstante#PROFIL = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kraftstoff.js:5",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/lnb.js#einzelkonstante#PROFIL = \"lnb\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/lnb.js:5",
+   "rollen": [
+    "lnb"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/master.js#einzelkonstante#PROFIL = \"master\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/master.js:5",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/material.js#einzelkonstante#PROFIL = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/material.js:5",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/projektmanager.js#einzelkonstante#PROFIL = \"projektmanager\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/projektmanager.js:5",
+   "rollen": [
+    "projektmanager"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/qm.js#einzelkonstante#PROFIL = \"qm\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/qm.js:5",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/statistiker.js#einzelkonstante#PROFIL = \"statistiker\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/statistiker.js:5",
+   "rollen": [
+    "statistiker"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/teamleiter.js#einzelkonstante#PROFIL = \"teamleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/teamleiter.js:5",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/unterkunft.js#einzelkonstante#PROFIL = \"unterkunft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/unterkunft.js:5",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/verwaltung.js#einzelkonstante#PROFIL = \"verwaltung\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/verwaltung.js:5",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel-Leser je Profil : Modul ↔ Profil"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/qm.js#einzelkonstante#DOMAENE = \"qm\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/qm.js:26",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name des Planspiel-Bereichs (Domäne), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/unterkunft.js#einzelkonstante#DOMAENE = \"unterkunft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/unterkunft.js:22",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name des Planspiel-Bereichs (Domäne), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/unterkunft.js#konstante#ANSICHTEN = [\"unterkunft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/unterkunft.js:25",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name der Ansicht (Bereich), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/verwaltung.js#einzelkonstante#DOMAENE = \"verwaltung\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/verwaltung.js:23",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Name des Planspiel-Bereichs (Domäne), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/v2/ansicht/inverse/schalter.js#konstante#GF_PROFILE = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/inverse/schalter.js:11",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Anzeige-Tor im Client ; Server-Recht bleibt. Bildschirm « Inverse » (concept:v2_inverse_1219) nur für die Leitung"
+  },
+  {
+   "sig": "src/modules/v2/ansicht/nutzen/schalter.js#konstante#NUTZEN_PROFILE = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/nutzen/schalter.js:12",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Anzeige-Tor im Client ; Server-Recht bleibt. Bildschirm « Nutzen » (concept:v2_ecran_nutzen_1219) nur für die Leitung"
+  },
+  {
+   "sig": "src/modules/v2/ansicht/pilot/V2Pilot.jsx#konstante#PILOT_SICHT = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/pilot/V2Pilot.jsx:17",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Anzeige-Tor im Client ; Server-Recht bleibt. Pilot-Bildschirm (V2Pilot) nur für die Leitung"
+  },
+  {
+   "sig": "src/modules/v2/pilot/plan.js#konstante#PROFILE = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/pilot/plan.js:19",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Aufzählung der 15 Büro-Profile (Beschriftung / Tabelle), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/pilot/plan.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/pilot/plan.js:28",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Pilot-Plan : Population, wie die Fiche sie schreibt (wer den Pilot bekommt), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/pilot/plan.js#konstante#GF = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/pilot/plan.js:29",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Pilot-Plan : Population, wie die Fiche sie schreibt (wer den Pilot bekommt), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/szenario/arbeit11.js#konstante#PROFILE_11 = [\"chefin\", \"teamleiter\", \"master\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/szenario/arbeit11.js:22",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "master",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Aufzählung der 15 Büro-Profile (Beschriftung / Tabelle), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:20",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : V1/V2-Vergleich je Profil : wer im Vergleich zuständig ist (Tabelle), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#konstante#MANUELL = [\"lohn\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:25",
+   "rollen": [
+    "lohn",
+    "projektmanager"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : V1/V2-Vergleich : Beschriftung « manuell » (Lohn/Projekte), kein Recht"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#verwendung#PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:177",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Planspiel : unbekannter Profilname → verweigert (Aufzählung), kein Recht"
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(vorgabe)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:140",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : MeinTagesbericht : Reiter-Namen der Ansicht (Tab-Wahl), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(vorgabe)#2",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:144",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : MeinTagesbericht : Reiter-Namen der Ansicht (Tab-Wahl), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(v)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:147",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : MeinTagesbericht : Reiter-Namen der Ansicht (Tab-Wahl), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(x)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:293",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : MeinTagesbericht : Reiter-Namen der Ansicht (Tab-Wahl), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.indexOf(ansicht)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:302",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : MeinTagesbericht : Reiter-Namen der Ansicht (Tab-Wahl), kein Profil-Recht"
+  },
+  {
+   "sig": "src/modules/v2/ansicht/inverse/schalter.js#verwendung#GF_PROFILE.includes(String(d == null ? \"\" : d)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/inverse/schalter.js:22",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Anzeige-Tor im Client ; Server-Recht bleibt. Bildschirm « Inverse » : Anzeige für die Leitung"
+  },
+  {
+   "sig": "src/modules/v2/ansicht/nutzen/schalter.js#verwendung#NUTZEN_PROFILE.includes(String(d == null ? \"\" : d)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/nutzen/schalter.js:22",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Anzeige-Tor im Client ; Server-Recht bleibt. Bildschirm « Nutzen » : Anzeige für die Leitung"
+  },
+  {
+   "sig": "src/modules/v2/ansicht/pilot/V2Pilot.jsx#verwendung#PILOT_SICHT.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/pilot/V2Pilot.jsx:40",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Anzeige-Tor im Client ; Server-Recht bleibt. Pilot-Bildschirm : Anzeige für die Leitung"
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:59",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Pilot : prüft, ob ein eingetragener Profilname bekannt ist (Aufzählung), kein Recht ; die Sicht kommt aus der Population"
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:60",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Pilot : prüft, ob ein eingetragener Profilname bekannt ist (Aufzählung), kein Recht ; die Sicht kommt aus der Population"
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:85",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Pilot : prüft, ob ein eingetragener Profilname bekannt ist (Aufzählung), kein Recht ; die Sicht kommt aus der Population"
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(profil)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:118",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Pilot : prüft, ob ein eingetragener Profilname bekannt ist (Aufzählung), kein Recht ; die Sicht kommt aus der Population"
+  },
+  {
+   "sig": "src/modules/v2/pilot/profilSchalter.js#verwendung#PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/profilSchalter.js:22",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Pilot : prüft, ob ein eingetragener Profilname bekannt ist (Aufzählung), kein Recht ; die Sicht kommt aus der Population"
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#verwendung#MANUELL.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:50",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : V1/V2-Vergleich : Beschriftung « manuell » (Lohn/Projekte), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#verwendung#MANUELL.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:61",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : V1/V2-Vergleich : Beschriftung « manuell » (Lohn/Projekte), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#verwendung#MANUELL.includes(p)#3",
+   "art": "verwendung",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:64",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : V1/V2-Vergleich : Beschriftung « manuell » (Lohn/Projekte), kein Recht"
+  },
+  {
+   "sig": "src/modules/v2/zeit/lage.js#verwendung#ANSICHTEN.includes(ansicht)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/zeit/lage.js:33",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · ROUGES (ordre de la coordination, base planspiel3-sicht-ma 65dd1c8023) : Zeit-Lage : Name der Ansicht (Prüfung des Arguments), kein Profil-Recht"
   }
  ],
  "nachtraege": [
@@ -4837,6 +5396,12 @@
    "basis": "reprise/pose-1217-k @ 84201a787f",
    "stellen": 81,
    "grund": "C24 · arbitrage de la coordination (18.12) : 81 stellen des lots 1214–1218 (planspiel1215, v2, signale1216, zwillingRegler, C25 leserRpc…) rangées avec la catégorie de rollen-inventar.mjs (tor 56, empfaenger 25) ; Anzeige-Tor im Client, Server-Recht maßgeblich ; tor 59 → 115, empfaenger 73 → 98 ; aucun code changé, rien d'élargi"
+  },
+  {
+   "am": "2026-12-19",
+   "basis": "reprise/planspiel3-sicht-ma-1218 @ 65dd1c8023",
+   "stellen": 51,
+   "grund": "ROUGES : Anzeige-Filter und Stellen ohne Recht eingeordnet ; die Rechte nach Rollennamen bleiben offen (Zuweisung durch die Koordination)"
   }
  ]
 }
