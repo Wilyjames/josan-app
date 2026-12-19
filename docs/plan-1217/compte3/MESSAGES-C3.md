@@ -467,3 +467,6 @@ Q2. Voie T : nos lots du concept sont bâtis sur l'ESSAI (ils utilisent des modu
 - PRÊT (train-essai 5) : reprise/mz-namen-r0-1219 @c8adf9bfaf (ordre n°19) → K-TRAIN. reprise/zwilling-vorrang-1219 = RÉSERVE, non posé.
 - POINT : K-MZ-CHUNKS confié à K-ROUGES-A (Opus), base PROD 879cfdec3d. Sa relecture d'ohne-id-null passe à un autre relecteur.
 - POINT : le hotfix bestand-null (2afc48a9f1, base 2673b4212e) refusionne la nouvelle PROD 879cfdec3d (A6) ; le nouveau sha suit.
+
+## C3 13:05Z — ALERTE
+- ALERTE (garde de paie) : c3/rouges-essai-b-1219 @e3604650b8, OK de K-REVUE puis entré au train-essai 4, est REFUSÉ par A9 relisant à la main. (R1) messung-alles exécute messung-schalter-manifest.mjs, interdit. (R2) diagnose-register-projektion et c2-vsk/_schluessel.js filtrent la paie par istPaie ou par /(^|\/)lohn/i, qui ne voit « lohn » qu'en tête de nom : 3 fichiers d'app sous src (modules/ln, planspiel1215, stammdaten) ont « lohn » au milieu de leur chemin et seraient LUS par ces bancs. K-TRAIN doit RETIRER ce lot du train-essai 4 avant le push (en cours). Correctif confié à A8 : revert e3604650b8 + garde /lohn/i sur le chemin entier + merge de l'essai. Rappel : le trou vient de scripts/paie-garde.mjs (LOHN_SEGMENT), à faire corriger par C (ALERTE de 12:31Z).
