@@ -124,3 +124,4 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - NURSELBST (C2-SICHT-MA M1–M9) : reprise/planspiel2-nurselbst-1218 @ 9f6a7ec25c (depuis e862459bef + 4532401f26) — _innen.js#nurSelbst/bueroSicht ; 9 lecteurs ; sicht-ma-innen 19/19, ensemble 114/114. PRÊT 23:52Z.
 
 - 00:04Z SIGNALE PRÊT reprise/planspiel2-signale-szene-1218 32efa4d44d — 42 sig.* → intérieur Signale filtré sur leur type (zuordnung.py §2c, table régénérée) ; banc 4/4 UTC+Berlin ; Chromium 47/47 maisons, 44 intérieurs, 42 sur leur type, suivent la KW ; build 187 fichiers, 0 vrai hôte. Attendu : 5 entrées de PLANSPIEL (signalOhneAblauf.js), branche absente.
+- 00:09Z ABLAUF-LISTE PRÊT reprise/planspiel2-ablauf-innen-1218 69fbf7081e — « Ablauf öffnen » dans la liste Abläufe des intérieurs (prop ablaufZiel, clé AN) ; 8/8 + 37/37 + 8/8 + gardes 11/11 UTC+Berlin ; build 187.
