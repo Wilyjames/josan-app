@@ -196,6 +196,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
       const namen = { [SELBST]: 0, [DRITTER]: 0 }; let du = 0;
       for (const s of schirme) {
         if (s.griff !== "ok" && s.ohne) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : ${s.ohne}` });
+        else if (s.griff !== "ok" && s.id === "lage>Simulation" && schirme.some((x) => x.id === "lage" && x.zonen > 0)) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : voulu : hotfix7 D1, Simulation retirée sous echte AN` });   // COORD 06:11Z
         else if (s.griff !== "ok") (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : écran non offert à ce profil (droits)` });
         for (const b of urteil({ drole, v2: s.v2, seite: s.seite, alt: um.alt, homonymMarke: variante === "marque" })) lauf.befunde.push({ profil: drole, variante, schirm: s.id, ...b });
         namen[SELBST] += zaehl(s.v2, wort(SELBST)); namen[DRITTER] += zaehl(s.v2, wort(DRITTER)); du += zaehl(drole === "mitarbeiter" ? s.seite : s.v2, /\bDu\b/g);

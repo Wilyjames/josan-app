@@ -98,6 +98,9 @@ function funktionen(sql) {
   }
   return res;
 }
+// Alias de types PostgreSQL : sans eux, « (p int) » et « (p integer) » faisaient deux fonctions (580000 / 640000, 19.12).
+const ALIAS = { int: "integer", int4: "integer", int8: "bigint", int2: "smallint", bool: "boolean", float8: "double precision", float4: "real",
+  "character varying": "varchar", timestamptz: "timestamp with time zone", decimal: "numeric" };
 function typen(a) {
   const teile = []; let t = 0, cur = "";
   for (const c of a) { if (c === "(") t++; if (c === ")") t--; if (c === "," && !t) { teile.push(cur); cur = ""; } else cur += c; }
@@ -108,7 +111,7 @@ function typen(a) {
     const w = s.split(/\s+/);
     const typWort = /^(text|int|integer|bigint|smallint|uuid|jsonb?|bool(ean)?|date|numeric|timestamptz|timestamp|time|interval|real|double|char|varchar|character|bytea|public\.|record|anyelement|setof)/;
     if (w.length > 1 && !typWort.test(w[0])) w.shift();
-    return w.join(" ");
+    return ALIAS[w.join(" ")] || w.join(" ");   // int = integer, bool = boolean… : une même fonction, une seule clé
   }).join(",");
 }
 const norm = (t) => t.split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").trim();

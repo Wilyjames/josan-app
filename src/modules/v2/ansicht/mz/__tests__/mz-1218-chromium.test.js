@@ -65,7 +65,7 @@ import { referenzVerdikte } from "src/modules/v2/ansicht/tranche172.js";
 window.__ids = referenzVerdikte().map((v) => v.id);
 const DATEN = { heute: "2026-12-14", vertretung: { ich_vertrete: [{ funktion_id: "unterkunft", funktion: "Unterkunft", datum: "2026-12-14", titular: "Titular U" }], mich_vertreten: [] } };
 window.__zeigen = (szene) => {
-  const karte = { "concept:v2_ecran_mz_1217": "an", "concept:v2_libellen_1218": "an", "zwilling:mein_fokus_1208": "an", ...(szene === "echt" ? { "concept:v2_echte_daten_1217": "an" } : {}) };
+  const karte = { "concept:v2_ecran_mz_1217": "an", "concept:v2_libellen_1218": "an", "zwilling:mein_fokus_1208": "an", ...(szene === "echt" ? { "concept:v2_echte_daten_1217": "an" } : { "concept:v2_echte_daten_1217": "aus" /* KOPIE-BANK (V2-RECETTE 19.12) : scène copie → echte_daten figée AUS */ }) };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const w = document.getElementById("wurzel");
   if (window.__root) window.__root.unmount();

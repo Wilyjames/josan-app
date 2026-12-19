@@ -28,6 +28,7 @@ import { istUeberfaellig, todosSortiert, massgeblicheFrist, berichtStatus, BERIC
 import { meineTodos, istOffeneAufgabe } from "../../../modules/todo/logic.js";
 import { monatsKennzahlen } from "../../../modules/tagesbericht/logic.js";
 import { funktionsLabel } from "../../funktionen.js";
+import { nurIchAn, meineId } from "../../../modules/maHeute/nurIch1219.js";   // I157c (19.12) : ma:sicht_nur_ich_1219, AUS = rien
 
 // ------------------------------------------------------------
 //  Petits outils communs (purs).
@@ -161,8 +162,12 @@ const meineSchicht = {
     if (!weeks) return nichtGemessen(this.titel, ziel);
     if (!name) return antwort("Ich weiß nicht, unter welchem Namen du im Plan stehst.", [], { grenze: "Deine Schichten lese ich nur, wenn du angemeldet bist und im Plan stehst." });
     const maId = personMaId(p);
+    // I157c (19.12.2026, clé ma:sicht_nur_ich_1219, AUS = la réponse d'hier) : pour le Mitarbeiter (drole null), une case SANS maId
+    // n'est jamais à lui — l'homonyme ne lui prête plus sa Schicht ; sans maId de session, rien ne lui est attribué. Bureau : inchangé.
+    const nurId = !p.drole && nurIchAn();
+    if (nurId && !maId) return antwort("Ich weiß nicht, welche Mitarbeiter-Akte zu dir gehört.", [], { grenze: "Deine Schichten lese ich nur über deine Mitarbeiter-ID." });
     const jetzt = jetztVon(welt);
-    let l = nextShifts({ weeks }, name, jetzt).filter((e) => !maId || !txt(e.maId) || txt(e.maId) === maId);
+    let l = nextShifts({ weeks }, name, jetzt).filter((e) => (nurId ? meineId(e.maId, maId) : !maId || !txt(e.maId) || txt(e.maId) === maId));
     const z = p.zeit || {};
     let tagText = "";
     if (z.iso) { l = l.filter((e) => isoDay(e.start) === z.iso); tagText = isoLabel(z.iso); }
@@ -357,8 +362,11 @@ const meineAntraege = {
     if (!Array.isArray(A)) return nichtGemessen(this.titel, null);
     const name = personName(p), maId = personMaId(p);
     if (!name && !maId) return antwort("Ich weiß nicht, unter welchem Namen deine Anträge stehen.", []);
+    // I157c (clé ma:sicht_nur_ich_1219, AUS = hier) : pour le Mitarbeiter, un Antrag sans maId n'est jamais le sien (pas de nom seul).
+    const nurId = !p.drole && nurIchAn();
+    if (nurId && !maId) return antwort("Ich weiß nicht, welche Mitarbeiter-Akte zu dir gehört.", [], { grenze: "Deine Anträge lese ich nur über deine Mitarbeiter-ID." });
     const S = quelleVon(welt, "betriebSonstigeAntraege");
-    const meine = [...A, ...(Array.isArray(S) ? S : [])].filter((a) => lebend(a) && fuerMich(a, name, maId))
+    const meine = [...A, ...(Array.isArray(S) ? S : [])].filter((a) => lebend(a) && (nurId ? meineId(a.maId || a.mitarbeiterId, maId) : fuerMich(a, name, maId)))
       .sort((a, b) => txt(b.createdAt || b.erstellt).localeCompare(txt(a.createdAt || a.erstellt)));
     const krank = meine.filter((a) => a.typ === "krank").length;
     const zeilen = meine.filter((a) => a.typ !== "krank").slice(0, 10).map((a) => {

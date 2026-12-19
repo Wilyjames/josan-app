@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["vernetzung:leser_1217"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` = "an". La clé est AUS par défaut. Lot V2 de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ①).
 
+**Profil** : Kein neuer Bildschirm: ein gemeinsamer Leser der Stufen; im Zwilling-Regler (etape7) die Zeile „Wirksam“ für alle, die ihn heute sehen. Rechte unverändert.
+
 **Ce que fait la clé (les deux « an »)** — les quatre lecteurs du niveau passent par le lecteur unique :
 - client, `src/lib/vernetzung/leser.js` :
   - `autopilotStufe(domaene)` (`src/lib/autopilot/autopilot.js`) → `stufeFuer({ domaene }).wirksam` ;

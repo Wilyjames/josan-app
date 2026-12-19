@@ -10,7 +10,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { V2Stil, NeuMarke } from "../Teile.jsx";
+import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
 import { v2InverseReelAn, betragRolle } from "./reelSchalter.js";
 import { v2AbwaegungRangAn } from "../rang/schalter.js";
@@ -125,7 +125,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
  * @param o.uebung l'Übung GF (StrategieGF) si la clé concept:v2_inverse_1219 est AN et le profil est la GF, sinon null
  * Clé AUS : exactement ce que mitStrategie rendait avant (l'élément seul = même objet, ou élément + Übung).
  */
-export function mitInverseEcht(element, { uebung = null } = {}) {
+export function mitInverseEcht(element, { uebung: u = null } = {}) { const uebung = u && ohneKopieAn() ? <NichtGelesen titel="Strategie · 30 und 90 Tage" anker="v2.strategie" /> : u;
   if (!v2InverseReelAn()) return uebung ? <>{element}{uebung}</> : element;
   return <>{element}<InverseEcht gf={!!uebung} uebung={uebung} /></>;
 }

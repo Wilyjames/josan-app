@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → l'onglet « Einstellen » d'un Bahnhof est celui d'hier, à l'octet (aucune ligne ajoutée ; `sollZusatz` rend `[]`).
 N'agit que là où `concept:planspiel_1215` est « an » (sans Planspiel, l'hôte ne se charge pas).
 
+**Profil** : Reiter „Einstellen“ eines Bahnhofs im Planspiel; setzen dürfen nur Geschäftsführung (`chefin`) und Administrator (`master`) — der Server lehnt andere Profile ab. Rechte unverändert.
+
 **Pourquoi** : plan de travail 17.12, lot A2 (Chefin) — régler le Soll depuis la ville comme dans le Leitstand.
 
 **Ce que fait la clé** : sur la fiche d'un Bahnhof (2, 3, 4, 5, 7) de la ville, l'onglet « Einstellen » reçoit, en plus de « Ersetzen » (déjà là, `soll.glied.N`) :
