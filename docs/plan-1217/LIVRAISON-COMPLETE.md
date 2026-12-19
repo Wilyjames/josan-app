@@ -1062,3 +1062,44 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:51 | c2 I146e | reprise/c2-seul-rouges-herites-1219 @ 2a943bd5ac | k436-gemeldet ; BESOIN C1 patch planspiel |
 | 08:51 | c2 I154o | reprise/c2-seul-erfunden-1219 @ fe4ac5f130 | erfunden-experte ③ ; BESOIN C1 patch fix:lage_voll_c1_1219 an |
 | 08:54 | c2 I158i (maj) | reprise/c2-seul-bancs-sans-paie-1219-{a,b,e} @ b1da3cebe2/7c51800992/3f0257f48f | LOHN intacte + test /i avant lecture |
+| 08:55 | c2 I150l | reprise/c2-bilan-3-1219 @ 9dce49aadc | BILAN-3 : 100 GETESTET /161, 1 ROUGE §10.2, 35 BESOIN C1 |
+| 08:55 | c2 I148l | reprise/c2-seul-constats-vsk-1219 @ 86152c62b9 | Tafel puces fraîcheur sous fix:v2_tafel_quellen_frische_1219 ; qualis voulu |
+| 08:55 | c2 I146e (maj) | reprise/c2-seul-rouges-herites-1219 @ 474c79049d | k436 sans lecture paie ; BESOIN C1 patch planspiel |
+| 08:55 | c2 I165 (maj) | reprise/c2-prod-r0-controle-1219 @ f022e47ce2 | rejeu prod 5ad3b1a410 7/7 ; BESOIN C1 I158c+I163d en prod, patch 03 |
+| 08:55 | c2 I162b | reprise/c2-seul-a61-bancs-1219 @ f8ac643ced | REMPLACÉE (doublon I157c/I157e) — ne pas poser |
+| 08:58 | c2 I150m | reprise/c2-seul-lage-10-2-1219 @ cef3340386 | §10.2 banc périmé corrigé ; BESOIN C1 allumer fix:lage_voll_c1_1219 en prod |
+| 08:59 | c2 I146f | reprise/c2-seul-rouges-droits-1219 @ 92b939dfd7 | rechte-matrix périmé (porte non affaiblie), rollen-recht corrigé, katalog1217 à régénérer ; BESOIN C1 patch + générateur |
+| 08:59 | c2 I148m | reprise/c2-seul-tafel-a06-1219 @ ef91d0caab | tafel-a06-6 banc périmé (9f027c75d4) |
+| 09:00 | c2 I161g | reprise/c2-seul-i161g-1219c @ f398f31d08 | MZ droits non lus + en-tête (A') ; conflit fichenIndex seul ; BESOIN C1 2 patchs |
+| 09:01 | c2 I167c | reprise/c2-seul-vsk-r45-r58-1219 @ 871f95b0fd | R45 prêt, R58 fgEcht sous concept:v2_fg_echt_1219 ; BESOIN C1 patch anschluss ; zulaessigkeit sans objet |
+| 09:01 | c2 I163g | reprise/c2-seul-vsk-reste-1219 @ af1365ef17 | R59 niveaux 1–5 GETESTET-PRÊT ; 0 VERT-SUR-KOPIE restant |
+| 09:01 | c2 I161g (maj) | reprise/c2-seul-i161g-1219c @ 0f28f93f8d | sans conflit sur la tête |
+| 09:03 | c2 I148n | reprise/c2-seul-audit-fiches-1219 @ ca6530bccf | audit des fiches c2 : 72/72 ; 4 fiches de branches à corriger (I170) |
+| 09:06 | c2 I146g | reprise/c2-seul-von-profil-1219 @ cbe8f6a071 | von_profil 'chefin' en dur : patch migration 506322 (trace seulement) ; avant fix:selbst_recht_1219 AN |
+| 09:07 | c2 I163h | reprise/c2-seul-sans-kopie-wache-1219 @ b8a533f9ab | 4 bancs vérifiables sous wache ; INCIDENT paie déclaré (lecture possible par c2Schluessel de la tête) → poser bancs-sans-paie -a/-b en priorité |
+| 09:08 | c2 I166e | reprise/c2-besoins-i166e-1219 @ cb8cd599b1 | 33 BESOIN classés ; aufenthalt sous fix:v2_aufenthalt_grenze_1219 ; R28 R36 prêts |
+| 09:09 | c2 I150o | reprise/c2-seul-vsk-a-1219 @ 6868796b28 | SÉCURITÉ inverse_sicht : sans conflit sur f6a860c6f8 |
+| 09:09 | c2 I165b | reprise/c2-plan-allumage-prod-1219 @ 363aeba13e | plan d'allumage prod A→E |
+| 09:10 | c2 I160j | reprise/c2-besoins-i160j-1219 @ 16c30f5df8 | PAIE_NAME /i : patchs 01 (C) + 02 (c2) même train |
+| 09:13 | c2 I167d | reprise/c2-seul-vsk-r45-r58-1219 @ 22e8d76059 | R58 prouvé à l'écran (FgEcht, Chromium 6/6, 0 paie) ; BESOIN C1 patchs 01 + 03 hôte |
+| 09:13 | c2 I163i | reprise/c2-seul-rolldown-paie-1219 @ 82a63e2866 | greffon rolldown paie (patch C1) : 10 remplacés, 0 chargés |
+| 09:13 | c2 I160j (maj) | reprise/c2-besoins-i160j-1219 @ ec81f27bd9 | rejeu sous wache : 14 prouvés, 12 non prouvés |
+| 09:14 | c2 I169 | reprise/c2-seul-heute-zuerst-reste-1219 @ f69fb26573 | Heute zuerst l.124 (patch C1 01-02) ; architektur n°5 retrait VOULU, banc + §1b corrigés |
+| 09:16 | c2 I160k | reprise/c2-seul-paie-name-i-1219 @ 32300e1ecc | PAIE_NAME /i côté c2 + graphe.mjs ; même train que I160j/01 |
+| 09:17 | c2 I167e | reprise/c2-seul-vsk-r45-r58-1219 @ 6659768ea0 | hôte FgEcht autorisé par l'architecture ; pose 01 puis 03 |
+| 09:19 | c2 I170 | 054e3b5e0c / 4fd7345187 / 6a7d672e26 / 079fae2820 | 4 fiches complétées ; delta-n et langsam en conflit préexistant (à refaire) |
+| 09:21 | c2 I169b | reprise/c2-seul-heute-zuerst-reste-1219 @ b3873747aa | patchs audit-10-4 + heute-zuerst-host-chromium sans paie |
+| 09:22 | c2 I163j | reprise/c2-seul-wache-transitif-1219 @ 1c6a1c643c | 4 bancs c2 sous wache + 5 patchs REPRISE (dont sicht-1218 lecture paie) |
+| 09:23 | c2 I130f | i161b-1219d 2fc3c7d024 ; regles-ecran-1219b 4c1aa2803e ; index-besoins-1219g b829537a7d | index et ordre de pose c2 à jour |
+| 09:23 | c2 I172 | reprise/c2-seul-garde-ausfuehrung-ma-1219 @ ac3569d1d9 | SÉCURITÉ Ausführung MA : pas de fuite (PGlite 6/6) ; constats_repli à poser |
+| 09:23 | c2 I171 | reprise/c2-seul-garde-hotes-1219 @ 1e9880854d | garde hôtes efficace sans lire la paie ; version tête lit dist/Lohn* : ne pas lancer |
+| 09:25 | c2 I170 | reprise/c2-seul-empreintes-1219 @ e9416168a8 | 3 empreintes : changements C1 voulus (9f027c75d4, 553798cb01) |
+| 09:25 | c2 I166f | reprise/c2-seul-modi-echt-1219 @ 8e770b4f2a | modi-echt banc périmé corrigé, 13/13 sous wache |
+| 09:25 | c2 I172b | reprise/c2-seul-constats-repli-1219-d @ 875a9075fe | constats_repli sans conflit sur f6a860c6f8 |
+| 09:27 | c2 I150p | reprise/c2-prod-r0-controle-1219 @ a32219d730 | prod 21309d3a82 : R0+R1 7/7, Planspiel invisible au MA |
+| 09:30 | c2 I172c | r25-r44-echt-1219b @ 06ecfa6582 ; repli-22-1219b @ ee7e566eda | sans conflit sur la tête ; pose A puis B (compteurs) |
+| 09:30 | c2 | c2-seul-pilot-kopie-wort-1219-b, c2-seul-moteurs-1216-tete-1219-b, c2-seul-moteurs-1216-prod-1219-b | REMPLACÉES par -c — ne pas poser |
+
+| 09:32Z | c2 | I154p 05f065336b PRÊT (patch C1 daumen ; chromium NON PROUVÉ sans paie) · I164e 0d5d3a05b4 PRÊT (post-pose NON PROUVÉ, besoin woche.js) · déclaration paie I154n |
+| 09:35Z | c2 | I150p f5f59e6b19 rejeu wache PROUVÉ · I174b 5be759e566 + moteurs -d e22b4e253d · I172c-bis 67bf8b58b0 repli-22-echt PROUVÉ |
+| 09:36Z | c2 | I163k 863b1a9d86 PRÊT : _rechte.js sans paie (patch C1), 21 bancs prouvés sous wache ; gesamt ④/vergleich-r11 = décision C1 (woche.js) |

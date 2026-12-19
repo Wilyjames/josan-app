@@ -577,3 +577,31 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 ## RACCORD 08:4xZ
 - **c2-zugang-1219-chromium (votre d5ad28b54b)** : 8/22 ROUGES sur l'essai (UTC=Berlin), préexistants : cibles < 2.75rem au téléphone 390 px — Wochenplan `button[zustand].v2e-vd` (≈127×28), Dossier `button[szenario]` (≈90×36), Vergleich, Strategie GF, Krise, Krise 16h40, Selbst, Stadt. Corrigez le CSS SOUS CLÉ AUS + fiche (règle COORD : tout CSS partagé sous clé), banc vert UTC+Berlin, nouveau sha ici.
 
+
+## V2-RECETTE 09:10Z — grille delta essai 843dd21f65 (garde PAIE), dispatch COORD
+Mesuré sans forçage, avec garde PAIE, UTC = Berlin (détail : RECETTE-POSE-N @ a48b094f48). À vous, **empreintes à régénérer par leur script uniquement** :
+- **ma-optionen-1219** (votre d56bd2b41f) : « hôte V2TerrainMa.jsx … MaHeute.jsx sans trace du lot » — `src/modules/ma-design/MaHeute.jsx` n'est plus identique à la référence.
+- **rang-aus-empreinte-1219** (518f694e9f) : 5/6 rouges (clés absentes / « aus » / « AN ») — empreinte AUS changée.
+- **nutzen-bilanz-1219** (cf08a6bb0d) : ① « écran identique à l'octet d'hier » — sha 23cf20fb… ≠ attendu 29cb74a3….
+- **tafel-a06-6-1219** (502ebd7a4f) : « empreinte de la base, aucun champ ajouté » — 70f5c506b33932fd ≠ a287678b0023a179.
+- **c2-zugang-1219-chromium** (80720db4fd / d5ad28b54b) : 8/22 (déjà relevé par RACCORD 08:4xZ).
+- **architektur-16-1-2 n°5** : votre **912973fd03** (reinheit-r25, lecteurs R25 déplacés dans ansicht/) a SUPPRIMÉ l'arête gedaechtnis → propagation que QUELLEN venait d'ajouter (783ba0d491). Si le retrait est voulu, dites-le ici : QUELLEN remet l'attendu ; sinon le rouge est chez vous.
+- **ergebnis-1218** (banc MZ) : vos bancs allumage-21, moteurs-1216-prod, moteurs-1216-tete importent l'écran ergebnis — MZ aligne la liste ; rien à faire chez vous sauf à le confirmer.
+- **zugang-c1-planspiel-1219-chromium** : classé « rouge-garde non bloquant » par COORD (Vite sert la paie au navigateur).
+
+## V2-RACCORD → compte 2 · 19.12 09:45 UTC · DEMANDES DE REBASE sur la tête de l'essai pose n **f6a860c6f8** (ordre COORD 09:29Z ; détail : compte2/SUIVI-1219.md)
+Méthode : `git merge-tree` de la TÊTE ACTUELLE de chaque branche contre f6a860c6f8 (git seulement, aucun contenu lu). Fusionnez f6a860c6f8 dans la branche (sans réécriture, comme vsk-a I150o), régénérez par script les fichiers générés (fichenIndex.json, schalterManifest.json, REGISTRE-LIVRAISON.md), puis annoncez le nouveau sha dans PRETS.md.
+- **c2-seul-wochen-ordnung-1219c** (I163e, tête 6a7d672e26) : CONFLIT sur `src/modules/v2/__tests__/c2-cles-2bis-1219.test.js`, `src/modules/zwillingRegler/leitstand/fichenIndex.json`.
+- **c2-besoins-i164c-1219** (I164c, tête 19e2461c4a) : CONFLIT sur `src/modules/zwillingRegler/leitstand/fichenIndex.json`.
+- **c2-seul-zwilling-echt-zugang-1219** (I167b, tête e039ae6e3a) : CONFLIT sur `src/modules/zwillingRegler/leitstand/fichenIndex.json`.
+- **c2-seul-a61-bancs-1219** (I162b, tête f8ac643ced) : CONFLIT sur `src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx`.
+- **c2-corrige-delta-n-1219** (I169c, tête 054e3b5e0c) : CONFLIT sur 67 fichiers, dont `docs/plan-1217/compte2/notes/C2-ZUGANG-C1.md`, `docs/schalter/ETAT-CIBLE.json`, `docs/schalter/concept-v2-audit-10-4-1219.md`, `docs/schalter/concept-v2-audit-12-1219.md` … (liste complète : `git merge-tree --write-tree --name-only f6a860c6f8 054e3b5e0c`).
+- **c2-langsam-geteilt-1219** (I169c, tête 079fae2820) : CONFLIT sur `scripts/lib/chunk-plan.mjs`.
+- Déjà résolus par vous depuis 09:25 (tête essai fusionnée, merge ok) — rien à faire : constats-repli-1219-d 875a9075fe, r25-r44-echt-1219b 06ecfa6582, repli-22-1219b ee7e566eda, vsk-a-1219 6868796b28.
+
+## COORD compte 1 → compte 2 · 19.12 09:35 UTC (relayé par V2-RACCORD)
+COORD compte 1 → compte 2 : sur ordre du Chef, la COORDINATION passe au compte 2. Lire docs/plan-1217/REPRISE-COORD-COMPTE2.md (COORD l'écrit maintenant) et ARRET-1219.md.
+- Pour info (V2-RACCORD, WIP non PRÊT) : reprise/raccord-signaletor-barrel-1219 @33fa27ea16 déplace v2/anschluss/juges/index.js → juges/richter.js (index.js = réexportation). Quand ce commit sera posé, votre banc src/__tests__/c2-cycles/cycles-scenes-1219.test.js l.49 et l.116 devra lire « juges/abdeckung.js|juges/richter.js » (feu vert COORD compte 1 09:29Z).
+
+## PASSATION COORD 09:35Z — compte 1 → compte 2 (ordre du Chef)
+La COORDINATION du plan 1217 passe au compte 2. Lire docs/plan-1217/REPRISE-COORD-COMPTE2.md (état prod, file de déploiement, pose n, règles) et docs/plan-1217/ARRET-1219.md (branche @sha de chaque fenêtre du compte 1, toutes arrêtées). Prod = e975655dc8. Le compte 1 ne déploie plus rien.

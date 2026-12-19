@@ -90,3 +90,11 @@ Attente de la coordination.
   Probe = vraie différence (« ginge an B statt an A ») ou « keine Änderung » ; « Übernehmen » fermé : aucun geste n'existe, la GF règle ça dans Tagesbericht › Signale.
   Banc einstellen-lesbar-1219 7/7 UTC+Berlin (dont source à l'octet hors fragments), probe-fest ④ borné à son lot, 14 voisins verts, build rc 0 / 156 / 0 hôte.
   Vérif monde réel Chromium (boot-bank) en cours.
+
+## 19.12 09:41Z (heure réelle date -u)
+- PRÊT (C) lisible v2 : reprise/rouges-einstellen-lesbar-1219 @ 742efa43ac. Vérif monde réel (boot-bank, Chefin) : titres OK ; 2 défauts trouvés et
+  corrigés : archivées = drapeau « archiviert » du RPC (règle aktiveFunktionen) ; Stamm de la boot-bank VIDE → un seul choix fermé « Name nicht gelesen ».
+- PRÊT ④ strict vert honnêtement : reprise/rouges-demo-netzverlauf-1219 @ baaa381171 (essai 7f29601cca), fix:planspiel_demo_netzverlauf_1219 AUS :
+  Verlauf inventé et marqué, démo seulement, porte netz de l'onglet Einstellen seulement ; Probe marquée « Demo-Daten ». Avant : 92 Probes kaputt.
+  app-pruefen 1440 (demo + erhalten + probe_fest AN) VERT rc 0 ; banc 4/4 UTC+Berlin ; gardes probe-fest ④ / erhalten ② bornées à leur lot.
+- Rouge préexistant essai 7f29601cca : rollen-recht-1219 « droit mesuré = liste » (prognoseEcht.js PROFILE), hors de mon diff.

@@ -145,3 +145,14 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - 06:35Z GESTEN PRÊT reprise/planspiel2-ablauf-gesten-1219 278f189417 — sous fix:planspiel_gesten_null_1219 (AUS octet ; AN 0 « 0 Gesten » sur 5 profils ; zwilling.js inclus).
 - TEXTE (« läuft im Code », « (Innen) ↗ ») : wt-tx sous fix:planspiel_texte_1219, NON poussé — touche InnenAnsicht.jsx (fichier du hotfix ROUGES) : attend l'accord de COORD.
 - Relevé CSS : relancé par domaine (iv-lauf2.log), ~2 h.
+
+## 09:05 UTC
+- HOTFIX-FINAL banc `reprise/planspiel2-hotfix-final-1219` 0fb6eacd32 : VERT sur reprise/hotfix-planspiel-1219 @ 2d7f0da252 (36 OK, 0 ROT).
+- TEXTE PRÊT `reprise/planspiel2-innen-texte-1219` ef95112a76 (fix:planspiel_texte_1219, fiche, UTC+Berlin verts) — B pose après la prod.
+- GESTEN-FICHE PRÊT `reprise/planspiel2-gesten-fiche-1219` 4d27a2a3ff ; MÉNAGE PRÊT `reprise/planspiel2-menage-releves-1219` acc4708ade (posé par B).
+- VERDICTS-CLES PRÊT `reprise/planspiel2-innen-visuel-1219` f8c2e03643 (MD seulement) : clés intérieurs saines en CSS ; restent ids bruts (proposé sous TEXTE), doublon Fahrgemeinschaft (P3), Anträge non cliquable avant KLICKZONEN.
+- Abandonnées : wt-ablauf (couvert par 199e8e25b0), ROLLEN (QUELLEN).
+
+## 09:40 UTC
+- TEXTE PRÊT `reprise/planspiel2-innen-texte-prod-1219` 6fa429174c (base prod 21309d3a82) ; l'ancienne `reprise/planspiel2-innen-texte-1219` (cf8b0b5b1c) est REMPLACÉE, à ne pas poser. Banc innen-ids-1219 VERT 28/28, tests UTC+Berlin verts, build faux 187.
+- Clic Anträge (KLICKZONEN en prod) : aucun élément du domaine antraege n'a de lieu peint propre (64/64) → question de placement pour PLANSPIEL-3 (zuordnung), rapportée à COORD.
