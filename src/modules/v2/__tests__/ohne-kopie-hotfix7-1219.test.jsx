@@ -84,7 +84,16 @@ describe("③ echte_daten AUS (les autres AN) : la copie comme hier", () => {
     karte(false);
     const alle = SCHIRME.map(([, el]) => text(el)).join("\n");
     expect(alle).toMatch(/Übung auf erfundenen Daten/);
-    expect(alle).toMatch(/Baustelle A/);
+  });
+  // Essai 544752968a (19.12) : ZielVier passe par useZielEcht (QUELLEN P-F, concept:v2_ziel_echt_1218) — clé AN, la colonne
+  // « Baustelle A » de l'exercice devient la vraie. La preuve ne dépend donc plus d'un mot de l'exercice : écran par écran,
+  // clé AUS → l'écran rend quelque chose (le chemin d'hier, kopieGesperrt() inerte), et ce rendu n'est PAS celui de la clé AN.
+  it.each(SCHIRME)("%s : AUS rend l'écran d'hier, AN le masque (les deux rendus diffèrent)", (_, el) => {
+    karte(false); const aus = text(el);
+    karte(true); const an = text(el);
+    expect(aus).not.toMatch(/^FEHLER/);
+    expect(aus.length).toBeGreaterThan(0);
+    expect(an).not.toBe(aus);
   });
 });
 
