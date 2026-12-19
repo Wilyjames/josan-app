@@ -130,3 +130,19 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 117 | raccord-heute-zuerst-paie (HeuteZuerst lit les profils par lib/akteurKarte, plus de fixProfileSicht1216) | fab3d265e3 | RACCORD | base f07082ce10 ; DÉBLOQUE #104 |
 | 118 | raccord-rouges-base-n2 (zeit V2_HOSTS + app-kopplung base R7) | 17037b8945 | RACCORD | base e19e77461b ; bancs seuls |
 | 119 | c-fermeture-2 (A49 4 groupes, A50, A46 Preis nicht gelesen, A48 préférences nicht gelesen) | 4c66524113 | C | base 712e099b4b ; clé fix:v2_fermeture_1219 |
+| PROD 02:28 | reprise/pose-1219-wenn = cff1236f3d + PLANSPIEL-2 c9992ec3b3 (« Wenn? » 390) | c9992ec3b3 | COORD | build factice rc 0 (0 vrai hôte), staging puis prod, bundle index-BB3Y_N-V.js servi, smoke |
+| 121 | quellen-a61 porte (kern/appTor.js + appFaul, filler supabase.js:581 / FaulerBildschirm:216, SignalMarken guéri, 6 hôtes faul) | ff1328994c | QUELLEN | sur #111 ; cliquet .jsx 50→49 |
+| 122 | terrain-a59 (V2TerrainMa sans bestaetigung, porte depuis MaHeute ; garde kein-bestaetigung-import) | 5e374b0ee9 | TERRAIN | base 712e099b4b |
+| 123 | raccord-a52 T08 (banc largeur bande premium) | c99ec46e67 | RACCORD | harnais seul (annoncé n°120 à B : même lot) |
+| CLÉS 02:31 | fix:zeit_berlin_ma_1218, fix:planungspanel_1218, netz:app_config_wache → AN staging puis prod (C §16.1–16.3, code en prod) | — | COORD | smoke 8/8, logs 20 min sans erreur |
+| 124 | c-fermeture (commentaire) | 9e12f6dad0 | C | LIVRAISON-COMPLETE A (ROUGES) |
+| 125 | v2-mz-ba1-garde (banc) | 88ff55f7b8 | V2/MZ | banc seul |
+| 126 | c9-v2 (banc kein-freies-identifiant) | d346e47ce4 | C | banc seul |
+| 127 | planspiel3-e8 (1 ligne de banc) | 57c2dc7242 | PLANSPIEL-3 | banc seul |
+| 128 | dossier-a63-garde-1219 (A63 : nichtBuero suit zwillingBuero sous fix:v2_dossier_garde_1219, F50 inchangée AUS) | df327dbc57 | DOSSIER | a63 9/9 + voisins verts |
+| 129 | planspiel-v2-1218 lot ③ (intérieur d'Ablauf, planspiel:ablauf_innen_1218 AUS, lecture seule) | d7ee63beb5 | PLANSPIEL | 30/30 UTC+Berlin, sécu 9/9, build 0 hôte |
+| 130 | quellen-a61-n-1219 (= #121 A61 résolu avec #107 sur SignalMarken:15 + zeit.test V2_HOSTS 4af95a1f8d) — REMPLACE #121 ff1328994c | 1eac85cb73 | QUELLEN | zeit 33/33, app-tor 4/4, keine-paie 422/423 (zweiterStand) |
+| 131 | raccord-buero-listen-1219 n°25 A52(b) (Vertretungsplan + Fristen dans appStand/v2Lage, concept:v2_buero_listen_1219 AUS, sans migration) | a96ee906bb | RACCORD | 4/4 pglite UTC+Berlin, voisins verts, build 0 hôte |
+| 132 | p-liste-1218 (bancs H6 Liste, câblage déjà dans l'essai) | d7b74cd00e | P | banc seul |
+| À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 9d2b630041 (altWeg1217, 21 conflits) → C | — | — | sur la tête de l'essai |
+| ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
