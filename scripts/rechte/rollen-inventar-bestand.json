@@ -5,8 +5,8 @@
  "zaehler": {
   "tor": 155,
   "admin_fest": 65,
-  "empfaenger": 101,
-  "kein_recht": 75,
+  "empfaenger": 106,
+  "kein_recht": 76,
   "standardliste": 34,
   "zuordnung": 60
  },
@@ -5594,6 +5594,63 @@
    "einordnung": "tor",
    "recht": "bestehend: zwilling_buero_profile() (SQL 20261213030000), copiée mot pour mot ; le serveur juge (zwilling_regler_garde, 42501)",
    "notiz": "19.12.2026 · QUELLEN (demande COORD, base e19e77461b) : garde CLIENT du retour réservé (A44, clé fix:vernetzung_rueckgaengig_1218) — un compte connu SANS profil de bureau n'appelle pas le serveur ; acteur inconnu → le serveur juge (jamais de refus deviné). C'est un DROIT (refus d'une action) mais il VIENT de zwilling_buero_profile : rien à corriger ; même cas que REGLER_SICHT (C24/A41)."
+  },
+  {
+   "sig": "src/modules/v2/propagation/audit12.js#konstante#LEITUNG_OBEN = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/propagation/audit12.js:39",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Empfänger des Ereigniskatalogs (ereignisse.js reagieren / signalPlan.js an) ; Server-Recht bleibt maßgeblich",
+   "notiz": "19.12.2026 · QUELLEN A35-ter (base reprise/c2-audit12-gf-1219 9430a45e28, après le correctif GF I94 ; vérifié en exécutant empfaengerFuer : un Arbeitsunfall (terrain_alarm) va à [einsatzleiter, fuhrpark, verwaltung, qm, chefin] — la GF est prévenue TOUT DE SUITE, décision COORD) : LEITUNG_OBEN = direction (chefin, master) : jamais PORTEUR d'un fait au départ ; elle reste destinataire immédiate pour Arbeitsunfall/santé (gfSofort) et reçoit l'escalade à l'échéance sinon. Ordre des destinataires d'une alerte, pas un accès à une donnée."
+  },
+  {
+   "sig": "src/modules/v2/propagation/audit12.js#verwendung#LEITUNG_OBEN.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/audit12.js:56",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Empfänger des Ereigniskatalogs (ereignisse.js reagieren / signalPlan.js an) ; Server-Recht bleibt maßgeblich",
+   "notiz": "19.12.2026 · QUELLEN A35-ter (base reprise/c2-audit12-gf-1219 9430a45e28, après le correctif GF I94 ; vérifié en exécutant empfaengerFuer : un Arbeitsunfall (terrain_alarm) va à [einsatzleiter, fuhrpark, verwaltung, qm, chefin] — la GF est prévenue TOUT DE SUITE, décision COORD) : handelnFuer : choisit le porteur (qui agit) dans le signal V2 du même fait, hors direction et Mitarbeiter — ordre des destinataires."
+  },
+  {
+   "sig": "src/modules/v2/propagation/audit12.js#verwendung#LEITUNG_OBEN.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/audit12.js:60",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Empfänger des Ereigniskatalogs (ereignisse.js reagieren / signalPlan.js an) ; Server-Recht bleibt maßgeblich",
+   "notiz": "19.12.2026 · QUELLEN A35-ter (base reprise/c2-audit12-gf-1219 9430a45e28, après le correctif GF I94 ; vérifié en exécutant empfaengerFuer : un Arbeitsunfall (terrain_alarm) va à [einsatzleiter, fuhrpark, verwaltung, qm, chefin] — la GF est prévenue TOUT DE SUITE, décision COORD) : handelnFuer, repli sur le catalogue : premier profil de reagieren hors direction — ordre des destinataires."
+  },
+  {
+   "sig": "src/modules/v2/propagation/audit12.js#verwendung#MANUELL.includes(u.typ)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/audit12.js:64",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35-ter (base reprise/c2-audit12-gf-1219 9430a45e28, après le correctif GF I94 ; vérifié en exécutant empfaengerFuer : un Arbeitsunfall (terrain_alarm) va à [einsatzleiter, fuhrpark, verwaltung, qm, chefin] — la GF est prévenue TOUT DE SUITE, décision COORD) : MANUELL = types d'événement Projekte/Geld (anfrage, auftrag_geaendert, lv_knapp, rechnung, baustellenende), pas des rôles ; décide seulement « pas d'escalade automatique », ne filtre aucune personne ni aucun destinataire."
+  },
+  {
+   "sig": "src/modules/v2/propagation/audit12.js#verwendung#LEITUNG_OBEN.includes(p)#3",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/audit12.js:80",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Empfänger des Ereigniskatalogs (ereignisse.js reagieren / signalPlan.js an) ; Server-Recht bleibt maßgeblich",
+   "notiz": "19.12.2026 · QUELLEN A35-ter (base reprise/c2-audit12-gf-1219 9430a45e28, après le correctif GF I94 ; vérifié en exécutant empfaengerFuer : un Arbeitsunfall (terrain_alarm) va à [einsatzleiter, fuhrpark, verwaltung, qm, chefin] — la GF est prévenue TOUT DE SUITE, décision COORD) : empfaengerFuer : la direction est retirée du début de liste (porteur d'abord) — mais réajoutée en fin pour Arbeitsunfall/santé (l. 84)."
+  },
+  {
+   "sig": "src/modules/v2/propagation/audit12.js#verwendung#LEITUNG_OBEN.includes(p)#4",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/audit12.js:84",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Empfänger des Ereigniskatalogs (ereignisse.js reagieren / signalPlan.js an) ; Server-Recht bleibt maßgeblich",
+   "notiz": "19.12.2026 · QUELLEN A35-ter (base reprise/c2-audit12-gf-1219 9430a45e28, après le correctif GF I94 ; vérifié en exécutant empfaengerFuer : un Arbeitsunfall (terrain_alarm) va à [einsatzleiter, fuhrpark, verwaltung, qm, chefin] — la GF est prévenue TOUT DE SUITE, décision COORD) : empfaengerFuer : RÉAJOUTE la direction de reagieren comme destinataire immédiate quand gfSofort(d) (Arbeitsunfall, santé) — c'est la ligne qui garantit la décision COORD."
   }
  ],
  "nachtraege": [
