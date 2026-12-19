@@ -118,6 +118,13 @@ describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", (
       for (const i of geaendert) expect(b[i], p).toMatch(/^import |v2SichtbarFuerIch|stammDazu|maxAlterFuer/);
       // le montage est toujours là : chaque porte posée par 7c62bc90a8 reste dans l'hôte
       for (const w of ["v2SichtbarFuerIch", "stammDazu", "maxAlterFuer"]) if (geaendert.some((i) => b[i].includes(w))) expect(lies(p), `${p} ${w}`).toContain(w);
+      // C2-BANCS-UNIQUES (I90) : le mot seul restait dans l'import si l'APPEL était retiré (mutation montages-stamm-retire VERTE) →
+      // chaque appel posé par le montage (« w( ») est encore appelé dans l'hôte, au moins autant de fois.
+      for (const w of ["v2SichtbarFuerIch", "stammDazu", "maxAlterFuer"]) {
+        const n = (t) => t.split(`${w}(`).length - 1;
+        const gesetzt = n(b.join("\n")) - n(a.join("\n"));
+        if (gesetzt > 0) expect(n(lies(p)) - n(a.join("\n")), `${p} ${w}( appelé`).toBeGreaterThanOrEqual(gesetzt);
+      }
       const commits = execFileSync("git", ["log", "--no-merges", "--format=%h", "4b0bf31525..HEAD", "--", p], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter(Boolean);
       for (const c of commits) expect([p, c, AKZEPTIERT.some((z) => istIn(c, z))]).toEqual([p, c, true]);
     }
