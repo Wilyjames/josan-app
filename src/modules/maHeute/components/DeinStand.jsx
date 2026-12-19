@@ -35,7 +35,7 @@ import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { maUnterkunftAm } from "../../unterkunft/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
-import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
+import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, meinZwillingOeffnen } from "../../zwillingMa/schalter.js";   // DOK 14.12 (ma:mein_zwilling_sichtbar_1214)
 
 export const MA_EINFACH_SCHALTER = "ma:zwilling_einfach_1213";
@@ -128,7 +128,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const fahrt = !schicht ? null : fgListe === undefined ? undefined
     : fgS ? { binFahrer: !!fgS.binFahrer, abgesagt: !!fgS.abgesagt, fahrer: (fgS.fg && fgS.fg.fahrer && fgS.fg.fahrer.name) || "" } : null;
   const fpGelesen = !!(fp && fp.geladen && !fp.lesefehler);
-  const fz = fpGelesen ? (meinFahrzeug(fp, meId ? { id: meId, name } : name) || {}).fahrzeug || null : undefined;
+  const fz = fpGelesen ? (eigenesFahrzeug(meinFahrzeug(fp, meId ? { id: meId, name } : name), meId) || {}).fahrzeug || null : undefined;   // I157c : AN, un véhicule repris par un protocole sans id (ou à l'id d'un autre) n'est pas le mien
   const fahrzeug = fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null;
   const fsRoh = fpGelesen && fp.fuehrerscheine ? fp.fuehrerscheine[meId] : null;
   const fuehrerschein = fpGelesen ? fuehrerscheinStatus(fsRoh, schicht ? new Date(`${datum}T12:00:00`) : zeit) : undefined;

@@ -126,7 +126,9 @@ const MA_SCHIRME = ["mzPlatz", "deinStand", "maZwilling", "kfHinweis", "kfZeile"
 //   · deinStand (ma:zwilling_einfach_1213, AUS en PROD) : la Schicht (nextShifts par le nom) et l'Unterkunft
 //     (maUnterkunftAm(…, name, …) en repli) de l'homonyme.
 // Avec la clé du correctif allumée (ma:sicht_nur_ich_1219, src/modules/maHeute/nurIch1219.js), plus aucune.
-const LECKS_AUS = { maZwilling: { autre: ["Baustelle Ost"] }, deinStand: { ville: ["Erfurt"], autre: ["Baustelle Ost"] } };
+// I157c : + l'HOMONYME SANS id (case du mercredi « Baustelle Süd », FG de cette case conduite par Bruno, place sans id) — lu au nom
+// clé AUS ; la règle d'I156 (id seulement quand les deux en portent) le laissait passer ; clé AN (C1 05:24Z) : exclu.
+const LECKS_AUS = { maZwilling: { autre: ["Baustelle Süd", "Baustelle Ost"] }, deinStand: { ville: ["Erfurt"], autre: ["Baustelle Süd", "Bruno", "Fremd"] } };
 
 let b;
 const ERG = { tz: process.env.TZ || "", uhr: UHR, korrektur: KORREKTUR, reglages: Object.fromEntries(Object.entries(R).map(([n, k]) => [n, k.length])),

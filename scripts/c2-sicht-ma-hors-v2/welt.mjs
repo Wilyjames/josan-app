@@ -43,7 +43,7 @@ export const SELBST = Object.freeze({ id: "ma-selbst-11", name: "Anna Selbst" })
 export const FREMD = Object.freeze({ id: "ma-fremd-77", name: "Bruno Fremd" });
 export const HOMONYM = Object.freeze({ id: "ma-homonym-33", name: "Anna Selbst" });
 export const STAEDTE = Object.freeze(["Dresden", "Erfurt", "Leipzig"]);
-export const FREMDE_ORTE = Object.freeze(["Baustelle Ost", "Baustelle West"]);
+export const FREMDE_ORTE = Object.freeze(["Baustelle Ost", "Baustelle West", "Baustelle Süd"]);
 /** Le seul montant que le Mitarbeiter a le droit de lire : le trajet planifié de SA propre demande — 12,60 € (la ligne seule,
  *  trajets chiffrés piégés) ou 1,06 € (le composant complet : 2 × 3,5 km, 8 l/100 km, 1,80 €/l, Weg-Toleranz de la règle lue). */
 export const EIGENER_WEG = /(?:12,60|1,06)\s?€/g;
@@ -97,7 +97,9 @@ const block = (titel, tage, uhr, pers) => ({ titles: Array.from({ length: 7 }, (
   days: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { status: "Erfolgreich", uhrzeit: uhr } : {})), pers });
 const PLANWOCHE = { tag: "14.12-20.12.26", monday: MONTAG, kw: 51,
   blocks: [block("Baustelle Nord", [1, 4], "07:00-15:30", [zelle(SELBST, [1, 4])]), block("Baustelle Ost", [3], "10:00-18:00", [zelle(HOMONYM, [3])]),
-    block("Baustelle West", [1], "05:00-13:00", [zelle(FREMD, [1])])],
+    block("Baustelle West", [1], "05:00-13:00", [zelle(FREMD, [1])]),
+    // I157c : l'HOMONYME SANS id — une case relue sans maId (planWirkung.js l. 53), mercredi après-midi, « Baustelle Süd »
+    block("Baustelle Süd", [2], "14:00-20:00", [{ perDay: Array.from({ length: 7 }, (_, d) => (d === 2 ? { funktion: "SiPo", gemeldet: HOMONYM.name } : {})) }])],
   personen: PERSONEN, mitarbeiter: PERSONEN,
   abwesenheiten: PERSONEN.filter((p) => p.abwesend).map((p) => ({ maId: p.id, name: p.name, grund: p.abwesend.grund, ort: p.wohnort })),
   lohn: { summe: 1234.56, satz: 18.75 } };
@@ -110,7 +112,10 @@ const ANTRAEGE = [
 ];
 // la Fahrgemeinschaft de l'HOMONYME (même nom qu'Anna, autre id), le vendredi d'Anna, conduite par Bruno
 const FG = [{ id: "fg-h", datum: "2026-12-18", status: "Bestätigt", baustelle: "Baustelle Nord",
-  fahrer: { maId: FREMD.id, name: FREMD.name, wohnort: "Dresden" }, mitfahrer: [{ maId: HOMONYM.id, name: HOMONYM.name, wohnort: "Erfurt" }], empfangen: {}, absagen: {} }];
+  fahrer: { maId: FREMD.id, name: FREMD.name, wohnort: "Dresden" }, mitfahrer: [{ maId: HOMONYM.id, name: HOMONYM.name, wohnort: "Erfurt" }], empfangen: {}, absagen: {} },
+  // I157c : la Fahrgemeinschaft de la case SANS id (mercredi, Baustelle Süd) — la place du passager n'a pas d'id, seulement le nom
+  { id: "fg-o", datum: "2026-12-16", status: "Bestätigt", baustelle: "Baustelle Süd",
+    fahrer: { maId: FREMD.id, name: FREMD.name, wohnort: "Dresden" }, mitfahrer: [{ name: HOMONYM.name }], empfangen: {}, absagen: {} }];
 // l'Unterkunft de l'HOMONYME (Anna n'en a pas)
 const UNTERKUENFTE = [{ id: "uk-h", name: "Pension Erfurt Mitte", ort: "Erfurt", belegungen: [{ maId: HOMONYM.id, name: HOMONYM.name, von: "2026-12-14", bis: "2026-12-20" }] }];
 const FUHRPARK = { fahrzeuge: [{ id: "fz1", kennzeichen: "L-AS 11", typ: "auto", status: "verfuegbar", mitarbeiterId: SELBST.id, tuevBis: "2027-06-30" },
