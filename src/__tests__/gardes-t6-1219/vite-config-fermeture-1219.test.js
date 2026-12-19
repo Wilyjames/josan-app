@@ -25,13 +25,18 @@ const AUSNAHME = {
   text: 'async function importOhnePaie(url) {\n  if (!hooksPoses) { const { register } = await import("node:module"); register("./paie-garde.hooks.mjs", import.meta.url); hooksPoses = true; }\n  return import(url);\n}',
 };
 
-function synthetisch(dateien, f) {
+// `links` : { chemin relatif NEUTRE du lien : cible (texte) } ; la cible peut porter un nom de paie, elle n'est JAMAIS créée (lien pendant).
+function synthetisch(dateien, f, links = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gardes-t6-r9-"));
   const angelegt = [];
   try {
     for (const [rel, text] of Object.entries(dateien)) {
       if (istPaieName(rel)) throw new Error("une contre-épreuve n'écrit jamais de fichier au nom de paie : " + rel);
       const p = path.join(tmp, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); angelegt.push(p);
+    }
+    for (const [rel, ziel] of Object.entries(links)) {
+      if (istPaieName(rel)) throw new Error("un lien de contre-épreuve porte un nom neutre : " + rel);
+      const p = path.join(tmp, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.symlinkSync(ziel, p); angelegt.push(p);
     }
     return f(tmp);
   } finally {
@@ -103,13 +108,15 @@ describe("R9 — fermeture locale de vite.config.js", () => {
   it("EXCEPTION EXACTE : admise dans scripts/paie-garde.mjs seule ; ailleurs, en double, ou un autre import calculé → ROUGE", () => {
     const cfg = 'import { a } from "./scripts/paie-garde.mjs";\nexport default {};\n';
     const gut = `let hooksPoses = false;\nexport const a = 1;\nexport ${AUSNAHME.text}\n`;
-    const lauf = (dateien) => synthetisch(dateien, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp, ausnahme: AUSNAHME })));
+    // la fonction admise appelle register("./paie-garde.hooks.mjs", import.meta.url), désormais SUIVI : le fichier voisin existe dans chaque cas
+    const HOOKS = { "scripts/paie-garde.hooks.mjs": "export {};\n", "lib/scripts/paie-garde.hooks.mjs": "export {};\n" };
+    const lauf = (dateien) => synthetisch({ ...HOOKS, ...dateien }, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp, ausnahme: AUSNAHME })));
     // témoin : le texte exact, une fois, dans le fichier exact → VERT, exception comptée
     const t = lauf({ "vite.config.js": cfg, "scripts/paie-garde.mjs": gut });
     expect(t.gruen, t.grund).toBe(true);
     expect(t.grund).toMatch(/exception exacte admise : scripts\/paie-garde\.mjs:\d+ importOhnePaie/);
     // sans exception passée → ROUGE (le banc ne l'admet pas par défaut)
-    synthetisch({ "vite.config.js": cfg, "scripts/paie-garde.mjs": gut }, (tmp) => expect(verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })).gruen).toBe(false));
+    synthetisch({ ...HOOKS, "vite.config.js": cfg, "scripts/paie-garde.mjs": gut }, (tmp) => expect(verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })).gruen).toBe(false));
     const rouges = {
       "même texte dans un AUTRE fichier": { "vite.config.js": 'import { a } from "./scripts/autre-garde.mjs";\n', "scripts/autre-garde.mjs": gut },
       "même nom de fichier dans un autre dossier": { "vite.config.js": 'import { a } from "./lib/scripts/paie-garde.mjs";\n', "lib/scripts/paie-garde.mjs": gut },
@@ -123,5 +130,73 @@ describe("R9 — fermeture locale de vite.config.js", () => {
       expect(v.gruen, n).toBe(false);
       expect(v.grund, n).toMatch(/NON PROUVÉ \(import calculé\)/);
     }
+  });
+
+  it("R1 (K-REVUE-5) : formes d'import calculé → ROUGE NON PROUVÉ ; formes LITTÉRALES suivies (paie atteinte → ROUGE paie)", () => {
+    const lauf = (d, links) => synthetisch(d, (tmp) => { const erg = fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp }); return { erg, v: verdikt(erg) }; }, links);
+    const calcules = {
+      "import.meta[\"glob\"]": 'const g = import.meta["glob"]("./*.mjs");\n',
+      "import.meta[k]": 'const k = "glob";\nconst g = import.meta[k];\n',
+      "createRequire puis r(var)": 'import { createRequire } from "node:module";\nconst r = createRequire(import.meta.url);\nconst n = "./a";\nr(n);\n',
+      "createRequire(…)(var) direct": 'import { createRequire } from "node:module";\nconst n = "./a";\ncreateRequire(import.meta.url)(n);\n',
+      "createRequire passé ailleurs": 'import { createRequire } from "node:module";\nfaire(createRequire(import.meta.url));\nfunction faire(x) { return x; }\n',
+      "module.createRequire, alias, var": 'import m from "node:module";\nconst r = m.createRequire(import.meta.url);\nconst q = r;\nq(process.env.X);\n',
+      "alias de require, var": 'const q = require;\nq(process.env.X);\n',
+      "require passé comme valeur": 'charger(require);\nfunction charger(f) { return f("./x"); }\n',
+      "new Function(…import(u))": 'const f = new Function("u", "return import(u)");\n',
+      "Function(…) sans new": 'const f = Function("return 1");\n',
+      "eval(\"import(…)\")": 'eval("import(\'./x.mjs\')");\n',
+      "globalThis.eval": 'globalThis.eval("1");\n',
+      "(0, eval)": '(0, eval)("1");\n',
+      "register non littéral": 'import { register } from "node:module";\nconst h = "./h.mjs";\nregister(h, import.meta.url);\n',
+      "register sans base import.meta.url": 'import { register } from "node:module";\nregister("./h.mjs");\n',
+      "module.register non littéral": 'import m from "node:module";\nm.register(process.env.H, import.meta.url);\n',
+    };
+    for (const [n, text] of Object.entries(calcules)) {
+      const { v } = lauf({ "vite.config.js": text });
+      expect(v.gruen, n).toBe(false);
+      expect(v.grund, n).toMatch(/NON PROUVÉ \(import calculé\)/);
+    }
+    // littéraux SUIVIS : la cible neutre entre dans la fermeture ; une cible au nom de paie → ROUGE paie (rien n'est lu)
+    const gefolgt = {
+      "createRequire puis r(\"./x\")": ['import { createRequire } from "node:module";\nconst r = createRequire(import.meta.url);\nr("./ZIEL");\n', "x.cjs"],
+      "createRequire(…)(\"./x\")": ['import { createRequire } from "node:module";\ncreateRequire(import.meta.url)("./ZIEL");\n', "x.cjs"],
+      "alias q = require ; q(\"./x\")": ['const q = require;\nq("./ZIEL");\n', "x.cjs"],
+      "alias par affectation": ['let q;\nq = require;\nq("./ZIEL");\n', "x.cjs"],
+      "register(\"./x\", import.meta.url)": ['import { register } from "node:module";\nregister("./ZIEL", import.meta.url);\n', "x.mjs"],
+      "module.register(\"./x\", import.meta.url)": ['import m from "node:module";\nm.register("./ZIEL", import.meta.url);\n', "x.mjs"],
+    };
+    for (const [n, [text, ziel]] of Object.entries(gefolgt)) {
+      const gut = lauf({ "vite.config.js": text.replace("./ZIEL", "./" + ziel), [ziel]: "module.exports = 1;\n" });
+      expect(gut.v.gruen, n + " (neutre) : " + gut.v.grund).toBe(true);
+      expect(gut.erg.dateien, n).toContain(ziel);
+      const rot = lauf({ "vite.config.js": text.replace("./ZIEL", "./LohnZiel." + ziel.split(".")[1]) });
+      expect(rot.v.gruen, n + " (paie)").toBe(false);
+      expect(rot.v.grund, n).toMatch(/^ROUGE \(paie\)/);
+    }
+  });
+
+  it("R2 (K-REVUE-5) : un lien symbolique au nom NEUTRE qui vise un nom de paie → ROUGE paie, sans lecture", () => {
+    const lauf = (d, links) => synthetisch(d, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })), links);
+    // fichier-lien neutre → cible de paie (pendante, jamais créée)
+    let v = lauf({ "vite.config.js": 'import "./neutre.mjs";\n' }, { "neutre.mjs": "./verborgen/lohnDaten.mjs" });
+    expect(v.gruen).toBe(false); expect(v.grund).toMatch(/^ROUGE \(paie\)/);
+    // sans extension : le candidat « neutre.js » est un lien vers une cible de paie
+    v = lauf({ "vite.config.js": 'import "./neutre";\n' }, { "neutre.js": "../ailleurs/AbwesenheitenView.jsx" });
+    expect(v.gruen).toBe(false); expect(v.grund).toMatch(/^ROUGE \(paie\)/);
+    // DOSSIER-lien neutre → dossier de paie : « ./lib/a.mjs » passe par lui
+    v = lauf({ "vite.config.js": 'import "./lib/a.mjs";\n' }, { lib: "./Lohnordner" });
+    expect(v.gruen).toBe(false); expect(v.grund).toMatch(/^ROUGE \(paie\)/);
+    // chaîne de liens : neutre → neutre2 → paie
+    v = lauf({ "vite.config.js": 'import "./n1.mjs";\n' }, { "n1.mjs": "./n2.mjs", "n2.mjs": "./tief/lohn.mjs" });
+    expect(v.gruen).toBe(false); expect(v.grund).toMatch(/^ROUGE \(paie\)/);
+    // l'ENTRÉE elle-même est un lien vers un nom de paie
+    synthetisch({}, (tmp) => { const r = verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })); expect(r.gruen).toBe(false); expect(r.grund).toMatch(/^ROUGE \(paie\)/); }, { "vite.config.js": "./lohn.config.js" });
+    // TÉMOIN : lien neutre → fichier neutre → VERT, le fichier RÉEL est dans la fermeture
+    synthetisch({ "vite.config.js": 'import "./lien.mjs";\n', "echt/ziel.mjs": "export const z = 1;\n" }, (tmp) => {
+      const erg = fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp });
+      expect(verdikt(erg).gruen, verdikt(erg).grund).toBe(true);
+      expect(erg.dateien).toContain("echt/ziel.mjs");
+    }, { "lien.mjs": "./echt/ziel.mjs" });
   });
 });

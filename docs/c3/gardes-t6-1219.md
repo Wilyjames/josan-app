@@ -167,3 +167,44 @@ Non relancé : `vite build` est interdit dans ce lot, et le lot a 0 ligne d'app.
 4. Un essai `--configLoader native` et un `--configLoader runner` (banc R1, UTC, sous la wache) pour l'étude.
 5. Aucun script visé lancé ; aucun serveur, navigateur, build, esbuild ni rolldown lancé par moi.
 6. `@babel/parser` est une dépendance transitive (pas dans package.json) ; elle est en JavaScript pur.
+
+## Suite après RELU-OK (réserves R1 et R2 de K-REVUE-5, COORD3 23:16Z)
+
+### R1 — formes d'import calculé ajoutées à `fermeture.mjs`
+Le parcours de l'arbre connaît maintenant le parent de chaque nœud. Une 1re passe relève les noms liés à `require` (alias :
+`q = require`, ou `let q; q = require`) et à un `createRequire(…)` (`r = createRequire(import.meta.url)`, `m.createRequire(…)`), jusqu'au point fixe.
+- **Suivis, comme un import** (littéral → suivi, avec test du nom avant lecture ; sinon « calculé ») : `require(…)`, `module.require(…)`,
+  les alias de require, les liaisons de createRequire, `createRequire(…)(…)`, et `register(<littéral>, import.meta.url)` (module.register).
+- **Toujours « NON PROUVÉ (import calculé) »** : `import.meta.glob` et `import.meta[…]` calculé (`import.meta["glob"]`, `import.meta[k]`) ;
+  `eval` sous toute forme (`eval(…)`, `(0, eval)`, `globalThis.eval`) ; `Function` / `new Function` ; require ou un alias passé comme
+  valeur ; `createRequire(…)` hors liaison suivie ; `register` non littéral ou sans base `import.meta.url`.
+- Contre-épreuves (test 6 du banc, configs synthétiques) : 16 formes calculées → ROUGE « NON PROUVÉ (import calculé) » ; 6 formes
+  littérales suivies (`r("./x")` après createRequire, `createRequire(…)("./x")`, alias `q("./x")` par déclaration et par affectation,
+  `register("./x", import.meta.url)`, `m.register(…)`) : cible neutre → VERT et présente dans la fermeture ; cible au nom de paie → ROUGE (paie).
+- Effet réel : sur le train 6, `register("./paie-garde.hooks.mjs", import.meta.url)` (dans importOhnePaie) est maintenant SUIVI.
+  `scripts/paie-garde.hooks.mjs` entre dans la fermeture : **12 fichiers**, 0 paie, 0 calculé hors l'exception exacte.
+  Le test d'exception (test 5) pose donc aussi ce fichier voisin dans ses configs synthétiques.
+
+### R2 — liens symboliques
+`aufloesen()` résout chaque candidat **composant par composant**, par `lstat`/`readlink` (des noms, jamais de contenu). Le nom est testé
+avant chaque accès : chaque préfixe, et chaque cible de lien. Un nom de paie à une étape → ROUGE (paie), sans aller plus loin ;
+40 sauts au plus. La fermeture contient les chemins RÉELS. L'entrée et la racine passent aussi par là.
+Contre-épreuves (test 7 ; liens au nom neutre, cibles de paie PENDANTES, jamais créées) : fichier-lien → `lohnDaten.mjs` ; candidat
+sans extension → `AbwesenheitenView.jsx` ; DOSSIER-lien `lib` → `Lohnordner` ; chaîne neutre → neutre → `lohn.mjs` ; entrée
+`vite.config.js` elle-même liée à `lohn.config.js` → les 5 ROUGE (paie). Témoin : lien neutre → fichier neutre → VERT, fichier réel listé.
+
+### Bancs de la suite (wache stricte, worktrees détachés retirés + prune ; journal 0 refus)
+| racine | UTC | Europe/Berlin | fermeture |
+|---|---|---|---|
+| branche | 7/7 (23:22:17Z) | 7/7 (23:22:19Z = 00:22:19) | 9, 0 paie |
+| prod be0b77c3a3 | 7/7 (23:22:20Z) | 7/7 (23:22:21Z) | 9, 0 paie |
+| train 6 5e2b9e890b | 7/7 (23:22:23Z) | 7/7 (23:22:25Z) | 12, 0 paie, exception l. 141 |
+| train 6 **50093c2de2** (tête à 23:21Z) | 7/7 (23:22:26Z) | 7/7 (23:22:28Z) | 12, 0 paie, exception l. 141 |
+| hors-service-1219 (branche) | 7/7 (23:22:29Z) | 7/7 (23:22:31Z) | — |
+1re passe (23:21:46Z–23:22:01Z) : 6/7 partout. Le test 5 tombait parce que le fichier hooks maintenant suivi manquait dans les configs
+synthétiques (« import relatif non résolu »). Corrigé dans le test, et la garde n'a pas changé.
+
+### Déclarations de la suite
+7. À 23:19Z, un contrôle rapide `node -e` de `fermetureLokal("vite.config.js")` sur ma branche a été lancé **HORS wache** (pas vitest).
+   Il a lu les 9 fichiers de la fermeture, dont le nom est testé avant lecture : 0 paie, aucun fichier de paie ouvert.
+8. Hors `importOhnePaie`, les autres usages de `register` de la fermeture réelle sont suivis comme des imports : aucun n'a été trouvé hors de cette fonction.
