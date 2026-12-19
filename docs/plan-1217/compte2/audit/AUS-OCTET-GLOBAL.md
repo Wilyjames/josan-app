@@ -3,14 +3,47 @@
 Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js`
 (référence `aus-octet-global-1219.json`, à côté). Ce banc n'ouvre et n'importe aucun fichier de paie.
 
-## Verdict
+## Verdict (mise à jour : alerte I146, essai C1, prod)
+
+| Branche | Tête | UTC | Berlin | Écart |
+|---|---|---|---|---|
+| ma branche (référence, tête nue + banc) | 82b71f3272 | 9/9 | 9/9 | — |
+| essai C1 `reprise/pose-1218-n-essai` | 99059646f0 | 4/9 | 4/9 | scène B seulement, clés C1 (pas c2) |
+| prod | 3da90656fb | 2/9 | 2/9 | scènes A, B, C : la prod n'est pas la pose n |
+| train c2 partiel | cc32ec37b4 | 3/8 | 3/8 | `concept:v2_zugang_1219` (ci-dessous) |
+
+**Alerte I146 prise** : la scène charge `src/components/FaulerBildschirm.jsx` (dépôt de `faul` dans kern/appTor.js),
+`src/lib/rechte.js`, `src/lib/fixProfileSicht1216.js` (forme `import * as`). Nouvelle **scène C** (clés C2-ZUGANG à
+« an », Büro, 1280) : chaque scène doit poser des nœuds (> 0) et ses ancres `data-anker` — verte sur la tête
+(Tafel, Strategie, Nachweis, Pilot, Nutzen présents). La référence A/B n'a pas bougé avec ces imports (les écrans `faul`
+sont derrière des clés c2, éteintes).
+
+**Essai C1 99059646f0** : scène A (tout éteint) identique à l'octet. Scène B (clés d'avant c2 à « an ») : écarts dans
+toutes les scènes qui posent `V2Stil`, venus de deux commits C1, chacun derrière une clé NON c2 allumée en B :
+- 44379aae8a : `V2E_ECHT_CSS` (`.v2e-chip{white-space:normal…}`, `.v2e-kopie>*{min-width:0…}`) ajouté par `V2Stil`
+  si `concept:v2_echte_daten_1217` AN ;
+- 65c72b49e9 : `src/modules/v2/ansicht/selbst/stil.js:52` `.v2e[data-v2s] .v2e-chip{…}` (écran Selbst, clé de l'écran AN).
+Aucune clé c2 en cause : clés c2 AUS = essai, à l'octet, tant que les clés C1 sont celles de la tête.
+
+**Prod 3da90656fb** (pas descendante de la pose n : base commune d6362d262f) : 64 clés V2 lues seulement (seuil 100),
+`pilot/pilotHost.jsx` absent (rendu vide, prévu), et scène C sans les ancres `v2.lage.tafel`, `v2.strategie`,
+`v2.nachweis` (écrans pas encore en prod). Scène A (tout éteint) : la pose n diffère de la prod par
+- les règles C2-ZUGANG 2.75rem SANS clé dans `V2Stil` et la Lage voll (la prod a 2.5rem et `ol.v2l-kette` en style en
+  ligne `0px`) — c'est l'ajout c2 sans clé déjà relevé sur le train ;
+- la Lage voll : guillemets « » (prod) → „ “ (pose n) et attribut `data-v2l-gesamt`.
+Ces composants ne montent dans l'app que derrière une clé V2 : avec toutes les clés V2 éteintes, rien n'est visible ;
+mais dès qu'un écran V2 est allumé en prod, la pose n n'est pas la prod à l'octet. **Le banc ne peut pas être vert
+sur la prod avec la référence de la pose n.** Pour prouver « prod à l'octet », il faut une référence écrite sur la prod
+(AUS_OCTET_SCHREIBEN sur 3da90656fb, avec le registre c2) et la rejouer sur la tête de pose.
+
+## Verdict sur le train partiel (première passe)
 
 | Branche | Tête | UTC | Berlin |
 |---|---|---|---|
 | `reprise/pose-1218-n-essai` (tête nue, référence écrite ici) | 82b71f3272 | 8/8 | 8/8 |
 | `reprise/c2-train-essai-1219` (rejeu) | cc32ec37b4 | **3/8 : 5 rouges** | **3/8 : 5 rouges** |
 
-**Sur le train, l'app n'est PAS identique à l'octet, clés c2 AUS.** Un seul écart, une seule clé :
+Sur le train, l'app n'est PAS identique à l'octet, clés c2 AUS. Un seul écart, une seule clé :
 
 - **Clé : `concept:v2_zugang_1219`** (commit du train e79ec9e5bd « C2-ROUGES-BASE (e) … les cibles 2.75rem
   de C2-ZUGANG / C2-LANGSAM derrière une clé AUS »).
@@ -71,6 +104,7 @@ TZ=Europe/Berlin npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWor
 - `AUS_OCTET_SCHREIBEN=1` réécrit la référence — **seulement sur la tête nue de `reprise/pose-1218-n-essai`**.
 - `AUS_OCTET_DUMP=<dossier>` écrit le DOM normalisé de chaque relevé (pour comparer deux branches avec `diff`).
 - `AUS_OCTET_AN=clé,clé` (diagnostic, refusé avec l'écriture) force des clés à « an » pour isoler un écart.
+- Écran absent de la branche (`pilot/pilotHost.jsx` sur la prod) : rendu vide, seul le Pilot y a droit.
 - `AUS_OCTET_SONDE=<fichier>` écrit contre-épreuve et contrôle Mitarbeiter au lieu d'échouer.
 
 ## Build factice

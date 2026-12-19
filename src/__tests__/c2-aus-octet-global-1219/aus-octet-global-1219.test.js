@@ -90,6 +90,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+// A61 (alerte I146) : Tafel, Stammqualität, Pilot, Nachweis prennent \`faul\` dans kern/appTor.js, déposé par
+// FaulerBildschirm.jsx — comme l'app, la scène le charge (forme « import * as » : un import nu resterait non résolu sans erreur).
+import * as FAUL from "src/components/FaulerBildschirm.jsx";
+import * as RECHTE from "src/lib/rechte.js";
+import * as FIXSICHT from "src/lib/fixProfileSicht1216.js";
+window.__geladen = [FAUL, RECHTE, FIXSICHT].map((m) => Object.keys(m).length);
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -139,6 +145,7 @@ const SZENEN = {
   pilotProfil: () => h(V2PilotTor, { ich: window.__akteur }),
 };
 window.__szenen = Object.keys(SZENEN);
+window.__knoten = () => document.getElementById("wurzel").getElementsByTagName("*").length;
 window.__zeigen = (szene, karte, akteur) => {
   window.__akteur = akteur;
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => akteur);
@@ -162,6 +169,30 @@ export function buehneFuerZweig() {
   return { quelle, fehlt };
 }
 let FEHLT = [];
+
+// Scène C (contrôle de la scène, pas d'empreinte) : les clés de C2-ZUGANG à « an », profil Büro, 1280 clair. Chaque scène
+// doit poser des nœuds (> 0) et ses ancres — sinon une scène vide des deux côtés laisserait le banc vert à tort.
+const ANKER = {
+  lage: ["v2.lage.voll", "v2.lage.tafel"], terrainLeitung: ["v2.terrain.leitung"], lageVoll: ["v2.lage.voll"], wochenplan: ["v2.wochenplan.band"],
+  dossier: ["v2.dossier.172"], vergleich: ["v2.vergleich", "v2.strategie"], krise: ["v2.krise", "v2.krise.1640", "v2.nachweis"], selbst: ["v2.selbst.faelle"],
+  ueberwachung: ["v2.ueberwachung"], stadt: ["v2.stadt"], terrainMa: ["v2.terrain.ma"], ergebnis: ["v2.ergebnis"], mz: ["v2.mz"], mzMa: ["v2.mz"],
+  pilot: ["v2.pilot", "v2.nutzen"], pilotProfil: ["v2.pilot", "v2.nutzen"],
+};
+const PILOT_SZENEN = ["pilot", "pilotProfil"];
+async function szeneC() {
+  const k = Object.fromEntries(ZUGANG_ALLE.map((x) => [`concept:v2_${x}`, "an"]));
+  const page = await seite({ breite: 1280, dunkel: false });
+  const out = {};
+  for (const szene of SZENEN) {
+    await page.evaluate(([s, kk, a]) => window.__zeigen(s, kk, a), [szene, k, PROFILE["Büro"]]);
+    await page.waitForTimeout(150);
+    out[szene] = await page.evaluate((an) => ({ knoten: window.__knoten(), fehlt: an.filter((x) => !document.querySelector(`[data-anker^="${x}"]`)) }), ANKER[szene]);
+  }
+  const geladen = await page.evaluate(() => window.__geladen);
+  const stoer = [...page.anfragen.map((x) => `réseau : ${x}`), ...page.fehler.map((x) => `erreur : ${x}`)];
+  await page.context().close();
+  return { out, geladen, stoer };
+}
 
 // Les scènes, dans l'ordre (lu dans la page pour que la liste soit celle du banc, pas une copie).
 const SZENEN = ["lage", "terrainLeitung", "lageVoll", "wochenplan", "dossier", "vergleich", "krise", "selbst", "ueberwachung", "stadt", "terrainMa", "ergebnis", "mz", "mzMa", "pilot", "pilotProfil"];
@@ -244,6 +275,7 @@ beforeAll(async () => {
   const c = await chromiumOeffnen();
   if (!c.browser) { B = { grund: c.grund }; return; }
   B = { browser: c.browser, skript: await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig())) };
+  STAND.c = await szeneC();
   STAND.a = await releve(karteA(undefined), "A");
   STAND.b = await releve(karteB(undefined), "B");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
@@ -266,6 +298,19 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     expect(SCHLUESSEL.every((k) => /^concept:v2_[a-z0-9_]+$/.test(k))).toBe(true);
     // la scène B montre vraiment les écrans : au moins 12 scènes non vides au Büro
     expect(new Set(Object.entries(REF.b).filter(([k, [, l]]) => k.startsWith("Büro") && l > 0).map(([k]) => k.split(" · ")[1])).size).toBeGreaterThanOrEqual(12);
+  });
+
+  it("scène C (clés C2-ZUGANG à « an ») : chaque scène pose des nœuds et ses ancres ; FaulerBildschirm, rechte, fixProfileSicht chargés", () => {
+    expect(STAND.c.stoer).toEqual([]);
+    expect(STAND.c.geladen.every((n) => n > 0)).toBe(true);
+    const pilotFehlt = FEHLT.includes("src/modules/v2/ansicht/pilot/pilotHost.jsx");
+    const befund = [];
+    for (const [szene, { knoten, fehlt }] of Object.entries(STAND.c.out)) {
+      if (pilotFehlt && PILOT_SZENEN.includes(szene)) { if (knoten !== 0) befund.push(`${szene} : Pilot absent mais ${knoten} nœuds`); continue; }
+      if (!(knoten > 0)) befund.push(`${szene} : 0 nœud`);
+      for (const x of fehlt) befund.push(`${szene} : ancre ${x} absente`);
+    }
+    expect(befund).toEqual([]);
   });
 
   it("clés c2 absentes : même empreinte que la référence (scènes A et B), aucune requête réseau, aucune erreur de page", () => {
