@@ -591,6 +591,551 @@
      "M3.w12c (clé abwesenheit:zurueckziehen_maid_1122, AUS) : fichenDesNamens (vivants, sinon départs), zurueckziehenFicheFremd lit app:stammdaten — Antrag avec maId : seule cette fiche ; sans maId : refus si le nom est partagé. Lecture seule."
     ]
    ]
+  },
+  "src/modules/bestaetigung/repository.js": {
+   "lignes": 1166,
+   "tranches": [
+    [
+     1,
+     100,
+     "Porte des confirmations (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : imports (storage, torwache, d6 positions, dates, woche.js weekEinsaetze/setBestaetigungsTor — appels seulement, paie : B — notifications, logic, rueck, versionierung, zellnameFiche, verlauf, rôles), spure (journal sans attendre), melde, v1 (lecture legacy sous A22), clés, antwortRechtFehler (MA : seulement sa Schicht, nom ou maId ; sinon droit bestaetigung du rôle), REJEU_FENSTER_MS."
+    ],
+    [
+     101,
+     281,
+     "bestaetigungBackend, uid, nurWoche, materialisiereLegacy (une confirmation v1 devient tri-état par Schicht) ; kv.list (pose le Bestätigungstor de woche.js) ; kv.antwort (motif obligatoire pour abgelehnt, clé fiche CONF2-2, rejeu hors ligne, refus si l'Einsatzleitung a écrit plus récemment, empreinte+snap, stellvertretend, gedeckt, trace schicht_<statut>) ; kv.wocheBestaetigen (lot, gedeckt de la semaine, trace woche_bestaetigt). Écriture : state:conf2."
+    ],
+    [
+     282,
+     365,
+     "Accès tables : sb (supabase dynamique), isoJahrKw, zuweisungIdFinden (schichten.source_key → zuweisungen de eigene_mitarbeiter_id), rpcAntwort (schicht_bestaetigen/ablehnen/pendeln), rpcWoche (woche_bestaetigen), clé bestaetigung:woche_nur_gezeigt_1213 (lue par schalterAn sans === true — mineur) → une RPC par Schicht montrée ; wocheAblehnungNurKommend, positionenNachziehen."
+    ],
+    [
+     366,
+     470,
+     "_bestaetigungRepositoryRoh.antwort (droit, motif, planTor, écriture KV puis RPC en double écriture, cloche de statut avec instant, cloches de la Schicht soldées) ; wocheBestaetigen (même porte planTorWoche, RPC semaine, cloche « Ganze Woche ») ; zuruecknehmen (motif obligatoire, refus gardés sous la clé n°181, trace, cloche « bitte bestätigen » reposée par zurueckGlocke)."
+    ],
+    [
+     471,
+     630,
+     "bloeckeVerschieben (renumérotation b>=ab avec clientRequestId mémorisé, gedeckt suivi, positionsUmbau U6, retours et cas suivis, trace) ; zeileEntfernt (motif obligatoire, réindexation d'une ligne supprimée, trace) ; bestaetigungRepository = seriellesRepository(state:conf2, garde torWache(bestaetigung)) ; gesteTs posé au geste."
+    ],
+    [
+     631,
+     760,
+     "File des retours WhatsApp : AUSSTEHEND (saisis mais pas encore rangés, garde beforeunload « Rückmeldung noch nicht gespeichert »), uebersicht/offeneFaelleAlle (lectures), erfassen (rétroactif réservé à l'Einsatzleiter avec motif et source, doublon par id et clientRequestId, mode nachConf2 sous clé, trace whatsapp_rueckmeldung_erfasst). Écriture : state:warueck."
+    ],
+    [
+     761,
+     976,
+     "erinnern (une relance par minute au plus, REJEU_FENSTER_MS, trace) ; zuruecknehmen d'un retour validé (motif, nimmRueckZurueck, mois clos, statut zurueckgenommen, cloche reposée) ; validieren (rétroactif, Schichten couvertes, refus de semaine seulement à venir sous clé, last-write-wins, mois clos sur toutes les Schichten sous sperreAlleSchichten, cloches soldées) ; verwerfen ; fallErledigt. Écritures : state:conf2, state:warueck, state:planungsfaelle."
+    ],
+    [
+     977,
+     1105,
+     "abwesenheitAbgleichen (après la fenêtre de chargement : Schichten confirmées en conflit avec une absence → pendeln/abgelehnt selon P48, motif, planungs_fall, cloches Dispo et MA, double écriture planungs_faelle, invalidation des requêtes ; mois clos jamais touchés) ; rueckRepository sériel avec garde (lectures sans garde) ; annonce au pont Ausfall du Zwilling."
+    ],
+    [
+     1106,
+     1166,
+     "seedeDemoBestaetigung : semaine de démonstration (noms inventés, retours WhatsApp et téléphone fictifs) écrite par sSet sans attendre — démo seulement."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/rueck.js": {
+   "lignes": 252,
+   "tranches": [
+    [
+     1,
+     119,
+     "Logique pure du board « Wer hat nicht bestätigt » : délai 24 h, étage de relance (1..3), unbestaetigteZeilen (une ligne par clé de groupe n°149, comptées/à confirmer, « Kein Bestellung » exclu, refus stellvertretend décidés à part, deadline depuis state:wa, en retard), vorZeit."
+    ],
+    [
+     120,
+     252,
+     "Retours WhatsApp : neueRueckmeldung (id, umfang woche/schicht, source parmi BESTAETIGUNG_QUELLEN, empfangen_am), istRueckwirkend, gedeckteEinsaetze, wendeRueckAn (last-write-wins par horodatage, empreinte pour bestaetigt, stellvertretend, rueck_id, état d'avant à un niveau), zuruecknehmbar, nimmRueckZurueck (seulement les Schichten encore écrites par ce retour). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/rueckMaId.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/rueckzug.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "rueckzugGrund : motif d'une confirmation remise en pendeln par la réconciliation d'absence (pas un pendeln sans motif du MA, pas une procuration §3.4). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/sendeSchluessel.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Clé d'envoi d'une transcription (jour, clé de nom, étendue, Schicht, réponse) et clé de la réponse opposée (M10-B1) : un même geste rejoué garde sa clé, une réponse différente en a une autre. Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/sperreAlleSchichtenSchalter.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Clé rueck:sperre_alle_schichten (AUS = garde du mois clos seulement sur les Schichten écrites ; AN = sur toutes les Schichten couvertes) ; forçage réservé aux bancs."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/sucheQuellen.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Source de recherche « Wer hat nicht bestätigt » depuis les lignes déjà calculées (useUnbestaetigt) : Baustellen, état (offen/pendeln/geändert/abgelehnt), en retard ; clé ub:<name> ; rien lu, rien écrit."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/verdiktSetter.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Fabricant de setter qui rend son verdict (forme de setAntraege) : affichage optimiste, écriture, et retour à la valeur d'avant le geste sur un refus si aucun geste suivant n'a écrit entre-temps (state:wa, planAnAlleSenden)."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/versionierung.js": {
+   "lignes": 233,
+   "tranches": [
+    [
+     1,
+     71,
+     "Ré-confirmation : réexports de normalisation depuis lib/woche.js (appel seulement, paie : B), FELD_WORT, bestaetigungErneutNoetig (date, lieu, Baustelle, Treffpunkt, Funktion, condition ; l'heure et les écarts de forme sont « unwesentlich »)."
+    ],
+    [
+     72,
+     185,
+     "ablehnungGrundFehler (refus = motif obligatoire) ; échelle de relance (keine → einfach → prioritär → EL-Alarm → Ersatz, 96/48/24/8 h par défaut) ; stundenBisNaechste (Schicht passée la plus récente si aucune à venir) ; relanceStufe ; relanceRang. Pur."
+    ],
+    [
+     186,
+     233,
+     "bestaetigungDeckt (clés connues sinon date de création ≤ confirmation) ; sources (app, whatsapp, telefon, manuell, tausch) ; rueckwirkendFehler (après la fin de Schicht : Einsatzleiter, motif et source obligatoires). Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/wochenplanBestaetigen.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Ordre propriétaire 06.11 : un seul bouton « Wochenplan bestätigen » ; wochenplanListe (faellige, et en mode update seulement offen + aktualisiert « geändert » autorisées), wochenplanBestaetigen (lot puis une par une) ; une Schicht déjà confirmée n'est jamais réécrite."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zellnameFiche.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     36,
+     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel."
+    ],
+    [
+     37,
+     101,
+     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zurueckGlocke.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     62,
+     "Reprise d'une confirmation : repose « bitte bestätigen » (n°63) ; imports (woche.js weekEinsaetze et lohnsaetze.js STAMMDATEN_KEY — appels seulement, paie : B) ; wiederOffenNachRueck/Woche, ursprung (cloche retirée d'origine), einzigeFiche (homonyme = personne)."
+    ],
+    [
+     63,
+     93,
+     "bitteBestaetigenWiederSetzen : seulement les Schichten redevenues offen encore au plan, plan déjà envoyé (schichtFreigegeben ou semaine envoyée), cloches illisibles → rien, pas de jumeau, id de la cloche d'origine ; zuweisungAvise ; ne jette jamais. Écriture : notifications."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zuruecknehmenRefus.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "n°181 (clé bestaetigung:zuruecknehmen_refus_bleibt_1121, AUS → null) : nurAblehnungenBehalten garde les seules Schichten « abgelehnt » de l'entrée de semaine lors d'une reprise ; sans refus, l'entrée part entière. Pur."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/abschluss.js": {
+   "lignes": 291,
+   "tranches": [
+    [
+     1,
+     98,
+     "Feu du Schichtabschluss : imports (zeitbefund/leser karteOder, rechteSpeicher), ISTZEIT_PFLICHT_AB 2026-09-01, abschlussAmpel (bloquants : Durchführung, statut, équipe, Ist-Zeiten, coûts sans affectation ; points : LN, Tankbelege, matériel, incidents, tâches) → rot/gelb/grün. Pur."
+    ],
+    [
+     99,
+     168,
+     "korrekturPruefen : droit nommé sonder.schicht_nachbearbeiten (rôles par défaut einsatzleiter, master, chefin, teamleiter), motif obligatoire, après la clôture mensuelle → « nachtrag » si de l'argent est en jeu sinon « spät », wirktAuf Lohn/Statistik/Verlauf. Pur."
+    ],
+    [
+     169,
+     291,
+     "abschlussUebersicht (compteurs, quote, cinq motifs les plus fréquents) ; abschlussDatenJeSchicht (par Kasten-jour : Durchführung complète, statut, équipe, Ist-Zeiten via la carte du Zeitbefund — exigées pour chaque présent à partir du 01.09). Pur."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/bestaetigenPruefung.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "AUD-D07-G2-007 : « Situation bestätigen » refusé avant le début planifié (heure de Berlin via berlinWandMs) ; après : nomme les non contrôlés et les présents malgré une absence accordée (Krank/Urlaub) ; l'Einsatzleitung tranche. Pur."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/checkinAbgleich.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     63,
+     "C06 (clé praesenz:checkin_abgleich_1130, AUS = check-in non lu) : met côte à côte le check-in du téléphone (ma_status_lesen, réf weekTag:block:tag:maId) et la Präsenz du Sakra ; contradiction « vor Ort / abwesend » classée « Abweichung gemeldet » sans rouvrir une décision ; n'écrit rien (seule la Präsenz du Sakra va au Zeitbefund)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx": {
+   "lignes": 683,
+   "tranches": [
+    [
+     1,
+     140,
+     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht."
+    ],
+    [
+     141,
+     330,
+     "Gestes : setze → befehl durchfuehrungAbschliessen (planRef, maId par nom, droits, garde contre la ligne déjà en cours), avertissement si la cloche Krankmeldung est tombée ; nicht durchgeführt (motif de liste, boîte qui dit « nicht vergütet ») ; Feststellung zurücknehmen (motif obligatoire) ; alle bestätigen (mois clos sautés et dits). Écriture : state:durchfuehrung par le befehl."
+    ],
+    [
+     331,
+     560,
+     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen »."
+    ],
+    [
+     561,
+     683,
+     "Lignes du board : chips de statut et d'origine, Durchgeführt (hakenSetzen ; mois clos → correction motivée), Nicht durchgeführt, zurücknehmen (ancres df.zuruecknehmen / einsatzleiter-durch-zuruecknehmen), saisie de correction ; clé durchfuehrung.haken_mit_grund (séparateur « . », schalterAn sans === true) : retirer un « nicht durchgeführt » demande un motif sous la clé."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx": {
+   "lignes": 751,
+   "tranches": [
+    [
+     1,
+     120,
+     "Präsenz-Kontrolle (Planung ⇄ réel) : imports (ln/klaerung praesenzVergleich, kontrolle, logic, repository, differenz, abschluss, zeitbefund, woche.js weekEinsaetze — appel seulement, paie : B, checkinAbgleich) ; écriture anwesen par mutiereAnwesen sinon setAnwesen ; lectures Klärungen, contrôle, Durchführung, Abschluss ; check-in sous clé."
+    ],
+    [
+     121,
+     330,
+     "Statut par Kasten-jour : abschließen refusé si un absent n'a pas de constat (la Schicht serait payée) ; sous la garde de pruefungGilt, bestätigen/abschließen passent par bestaetigenPruefung (absences via deckung) ; mois clos → motif ; abschließen → boîte qui dit le gel des Ist-Zeiten ; réouverture motivée sous clé ; kontrolleRepository.setzen."
+    ],
+    [
+     331,
+     500,
+     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir)."
+    ],
+    [
+     501,
+     751,
+     "Saisie des Ist-Zeiten (HH:MM, durée 0 refusée, > 14 Std. confirmée, correction motivée en mois clos, marque st recalculée par istMarkeNachKorrektur, cloche d'Ist) → setIst (state:ist) ; Präsenz anwesend/abwesend avec motif → state:anwesen + trace ; clé durchfuehrung.abschluss_pruefung (séparateur « . », sans === true) : pruefungGilt."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/differenz.js": {
+   "lignes": 335,
+   "tranches": [
+    [
+     1,
+     150,
+     "Durchführung par différence (§5.1), pur : minutes, spanneMinuten (nuit, base de date), abweichungText ±h:mm, istAbweichung, istMeldung (ancienne/nouvelle plage), forme d'une personne."
+    ],
+    [
+     151,
+     223,
+     "schichtDifferenz : absents, fonctions changées (funktionsSchluessel), heure prévue de la Schicht pour chaque personne sans heure propre (audit G08), remplaçants non planifiés, heure et véhicule de la Schicht, « wie geplant » si rien ne diffère ; comptes."
+    ],
+    [
+     224,
+     335,
+     "widersprueche : les sept contradictions montrées, jamais corrigées (absent avec heures, présent non planifié, fonction sans Schein, véhicule autre, fin avant début, Ausfallschicht avec activité, Erfolgreich sans personne) ; istJeSchicht (seules les Ist-Zeiten confirmées st ok entrent, S119-2)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/hooks.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "useDurchfuehrung : liste du board depuis la logique pure (arbeitsliste, bilanz, badge, abgesagte), état state:durchfuehrung par requête DURCH_QK, horloge à la minute, tri-état de la semaine (welt) ; actions setzen et alleDurchgefuehrt via durchfuehrungRepository (écriture state:durchfuehrung)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/kontrolle.js": {
+   "lignes": 243,
+   "tranches": [
+    [
+     1,
+     106,
+     "Contrôle de l'Einsatzleitung (state:elkontrolle) : imports (lib/lohn.js statusWirkung — appel seulement, paie : B), clés, six statuts, hatAbweichung (absent, non fait, remplaçant, heures autres), kontrollStatus (abgeschlossen > bestätigt par rôle > in Klärung > Abweichung > gemeldet > nicht gemeldet)."
+    ],
+    [
+     107,
+     243,
+     "unbesetzteSchichten (jour planifié comptant sans nom abgerechnet/gemeldet), mitAutor (profil affiché, AUD-D07-G2-008), repository : liste (lecture), setzen (statuts bestätigt/abgeschlossen/offen, contexte de correction du mois clos, auteur, trace kontrolle_/korrektur_, invalidation) ; dépôt sériel avec garde torWache(durchfuehrung) ; clé durchfuehrung.wiederoeffnen_mit_grund (séparateur « . » et schalterAn sans === true — écart de forme)."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/krankZurueck.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "H3 (clé durchfuehrung:krank_zurueck_melden, AUS) : un constat « Krank gemeldet » corrigé ou repris sonne la Verwaltung (krank_aus_durchfuehrung_zurueck) pour vérifier la Krankmeldung ouverte automatiquement ; sous krankDfZuruecknehmenAn, le retour à offen suit le seul chemin ba04-8 (1 geste = 1 avis) ; cloche tombée rendue false."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/logic.js": {
+   "lignes": 475,
+   "tranches": [
+    [
+     1,
+     130,
+     "Logique pure de la Durchführung : clés (state:durchfuehrung, dwKey/dsKey par position b:t:p), statuts et libellés, motifs d'Ausfall (motif obligatoire, liste fermée), motif d'absence obligatoire pour la Präsenz, praesenzAktion (gesetzt/korrigiert), wortlaut ; imports statusWirkung de lib/lohn.js (appel seulement, paie : B)."
+    ],
+    [
+     131,
+     300,
+     "Trace Sakra (praesenz_sakra_gemeldet), anwesenVorher, eintragVon/statusVon, istFaellig (fin de Schicht, nuit au lendemain — calculée sur l'horloge LOCALE du poste par setHours, pas explicitement Berlin : constat), istAbgesagt/abgesagteEinsaetze, arbeitsliste (fällige non annulées, tri offen d'abord), bilanz, badge, wirkungVon (nicht durchgeführt = rien payé)."
+    ],
+    [
+     301,
+     475,
+     "offeneAbwesenheiten (absent sans constat : la paie paierait), normierteIstZeit (HH:MM strict), istDauerPruefung (0 Std. refusé, > 14 Std. demande confirmation), AUSFALL_OHNE_NOTE et ausfallNoteDelta (−5 sauf krank/storniert). Pur."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/planTor.js": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     74,
+     "DURCH-1 (clé durchfuehrung:plan_tor_1121, AUS = aucune lecture) : empreinte de la ligne (jour, heure, Baustelle, Treffpunkt, fonction, maId) jointe au geste ; la porte relit la semaine du magasin (planWocheLesen) et rend la clé du moment, refus « Der Plan wurde geändert » si introuvable ou ambiguë ; version de masse : une ligne ambiguë refuse tout."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
+   "lignes": 762,
+   "tranches": [
+    [
+     1,
+     62,
+     "En-tête (n'écrit rien, pose au clic par onUebernehmen), imports planung/assistent/zwillingRegler r36 et medizinUrteil, SATZ_FEHLT, tagText (T12:00 local), schluessel bi|pi|d, isoAus."
+    ],
+    [
+     63,
+     147,
+     "Props (portes de l'hôte, telefon) et états : brouillon repris de zwillingBlaseLesen si la semaine concorde, satzAbholen retire UNE fois la phrase du Josan-Assistent au montage (useState initialiseur)."
+    ],
+    [
+     148,
+     321,
+     "Logique : liste Zu tun + abgelehnteDerWoche, attente du serveur médical (medizinVerdeckt/medizinVorab), uebernehmen/zuruecknehmen/ersetzen par la porte ; alleUebernehmen enchaîne sans s'arrêter au premier refus ; useEffect sans dépendances réenregistre onZwillingBereit à chaque rendu ; relaisSchicken via auftragAusfuehren puis relaisStellen."
+    ],
+    [
+     322,
+     762,
+     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen."
+    ]
+   ]
+  },
+  "src/modules/ma-design/DeineLage.jsx": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "Carte « Deine Lage » : horizons et dimensions, « nicht gemessen » si absent ; état replié dans localStorage ma.heute.lage (préférence locale, pas de donnée métier)."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaHeute.jsx": {
+   "lignes": 542,
+   "tranches": [
+    [
+     1,
+     44,
+     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur)."
+    ],
+    [
+     45,
+     105,
+     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen."
+    ],
+    [
+     106,
+     258,
+     "Cartes HeldSchicht, HeldFrei, AushaengeKarte (+useAushaengeOffen), AufgabenKarte (squelette tant que non lu), ZurUnterschriftKarte : gestes passés par l'hôte, boutons absents en nurLesen, aucune écriture propre."
+    ],
+    [
+     259,
+     433,
+     "kontaktZeile, massnahmeZeile, materialZeile (compte « davon bei dir » sur les postes attendus), PanelInhalt, Sheet, AllesZurSchichtKarte, WocheKarte (code Baustelle à 3 chiffres), NeuInTeamKarte ; lecture seule."
+    ],
+    [
+     434,
+     542,
+     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaHeuteTor.jsx": {
+   "lignes": 98,
+   "tranches": [
+    [
+     1,
+     98,
+     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaKopf.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "En-tête MA : date, salutation, cloche, avatar par initiales ; affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaKopfSlot.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Emplacement en portail de l'en-tête via useSyncExternalStore (store module) ; aucun accès aux données."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/nachweisStand.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     99,
+     "Verdict nachweisPruefung lu de la Verwaltung, qualisDateiNachgereicht, clé ma:nachreichen_unklar_1130, dateiNachreichenMoeglich et nachreichenZiel ; calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/profilStil.js": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     157,
+     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/seedPalette.profil.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Données de seed DEV seulement (profilPalette) : pseudonymes MA-13, numéros de test +4900000000xx ; aucun nom réel, aucune écriture en base."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/spalten.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Constantes de mise en page du Profil bureau : BUERO_SPALTEN (deux colonnes), HOEHEN_1440, SPALTEN_BORNE 250 ; aucune donnée métier."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/MaC2Suche.jsx": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     90,
+     "Feuille de recherche de la palette (maSuchTreffer) : flèches ↑/↓, Entrée, Échap, useRueckTaste, useMaterial ; aucune écriture, lecture seule des sources passées par l'hôte."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/MaC2SucheTor.jsx": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Porte de la recherche : MQ_SUCHE.blatt vrai → MaC2Suche, sinon le MaSearch d'avant en remplacement ; aucun état propre, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/auswahl.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Fonctions pures de sélection clavier (aktivIndex, schritt, zeigen) bornées à la liste ; aucune donnée lue ni écrite."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/mq.js": {
+   "lignes": 3,
+   "tranches": [
+    [
+     1,
+     3,
+     "Constante MQ_SUCHE { blatt: true } : la recherche en feuille est câblée en dur, pas derrière une clé de schalter."
+    ]
+   ]
   }
  }
 }
