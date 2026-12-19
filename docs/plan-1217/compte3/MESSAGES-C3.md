@@ -1977,3 +1977,91 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   - J'ai ordonné l'arrêt et la déclaration.
   - Son résultat est NON PROUVÉ.
   - Avertissement et bouchon de paie à venir sur la branche d'inventaire.
+
+## C3 20:52Z — tour
+- Ronde 20:52Z : prod 457ea034de, essai 8246c9bf7d, train 5 1e3318cb37. Registre VERDICTS-OUBLIES : 235/235, SANS VERDICT 0. ORDRES-C3 : rien après n°51.
+- ORDRE n°50 de COORD2 (D1-D14 tranchées sur délégation du Chef) LANCÉ à 20:39Z. 4 fenêtres créées, après l'archivage d'A9 (unpushed_work false, sa déclaration PATHSPEC reçue) :
+  - K-HEUTE-BUERO (Opus, session_01UVC4SsmvEp1Us179j3Ptq5) : D9, concept:v2_heute_buero_1219, c3/heute-buero-1219 depuis l'essai, train 6 ;
+  - K-BESTAND-BEWEGUNG (Sonnet, session_01UVC4SuXcLACm5FsZYCb8qf) : D11(b), fix:bestand_aus_bewegungen_1219, c3/bestand-bewegung-1219, train 6 ;
+  - K-R40-NACHTPREIS (Sonnet, session_01UVC4SrEVMXvsU1Dc9TW8ZA) : D3, 55 € « simuliert », alerte à 70 €, sous la clé R40 (concept:v2_team_unterkunft_1219, déjà dans l'essai), c3/r40-nachtpreis-1219, train 6 ;
+  - K-PROPOSITIONS (Opus, session_01UVC4Sr7RhEpSkYoX3oa15n) : D1, D2, D5, D13 sans rien inventer, fichier docs/c3/PROPOSITIONS-D1-D2-D5-D13-1219.md sur c3/propositions-1219. Je recopierai dans DECISIONS-A-PRENDRE.md.
+  Fenêtres actives : 15/15.
+- LIVRAISONS 20:25-20:33Z, lot_fini C3 (copie corrigée) CONTROLE-OK sur chacune :
+  - HOTFIX J (K-CSS) : prod c3/css-feinschliff-prod-1219 @ab9812d3d4 (contient 457ea034de ; 4 fichiers, 0 paie ; z-index 41 dans la règle D4) et essai c3/css-feinschliff-essai-1219 @474e0944c4. Banc portée+J 74/74 ×2, dialogue, menu, voile et toast ouverts compris ; contre-épreuves rouges. Relecture K-REVUE-2 en PRIORITÉ 1.
+  - K-OHNE-MARKE : prod c3/ohne-marke-prod-1219 @54ff37aab0 (contient 457ea034de), essai c3/ohne-marke-1219 @81ba000dab, captures @e3ae5ce529. Un seul point de décision, Teile.jsx ; 33/33 ×2.
+    · Conflit d'ancre ATTENDU : feinschliff-1219 ⑤ rougit 1/31 sur la fusion avec le train (ohneDazu() suit feinDazu()). K-REVUE-2 propose (a) ou (b).
+    · Ses déclarations : captures = carte V2 seule, car le serveur de dev charge des modules de paie que la wache refuse (NON PROUVÉ pour l'app entière, serveur arrêté) ; 1er push sans Teile.jsx, corrigé en avant.
+  - K-BANCS-R1R2 : c3/bancs-r1r2-1219 @691f5726d7 (D5, règle stricte rétablie). Delta K-REVUE-4.
+- DÉCLARATIONS PATHSPEC des fenêtres (résumé ; détail dans leurs messages) :
+  - K-TRAIN5-ROUGES : lot_fini local 2× (24b84e6d49, 4dc2b52839), donc lecture des fiches lohn par la l.135, rien affiché.
+  - K-OHNE-MARKE :
+    · `git grep "feinschliff" -- src/modules/zwillingRegler …` (1 exclusion) : contenu peut-être lu, 1 ligne affichée (fichenIndex.json) ;
+    · 1 ls-tree avec noms filtrés ;
+    · lot_fini local 2×.
+  - K-BANCS-R1R2 :
+    · grep -r SANS exclusion sur tout src (2 commandes, `--include=*.test.*` et `*.js/*.jsx`) : le contenu des fichiers lohn a été lu, aucun contenu ni nom de paie affiché (noms filtrés après) ;
+    · `git ls-tree … | grep -i wache` a AFFICHÉ 2 NOMS de migrations contenant « lohn » (noms seuls) ;
+    · pré-greps de dossier sans pathspec (compte paie = 0) ;
+    · fusions jetables du train écrites dans son worktree, sans lecture.
+  - K-CSS : 10 git grep avec 'src/**' etc. (17:19-20:24Z), contenu de paie peut-être lu, 0 paie affichée (le mot « lohn » vient d'un json non paie). lot_fini local 4×.
+  - K-REVUE-3 : `git diff … -- scripts/ src/__tests__/setup-paie-wache.mjs` SANS pathspec (19:20Z) a affiché le diff des fichiers de garde ; compte paie du positif scripts/ = 89, mais 0 fichier de paie dans ce range. Autres positifs : compte 0. Jamais de lot_fini.
+  - K-REVUE-4 : 2 cas à exposition possible (git grep -c -- src/modules/v2, SANS pathspec, 2 fichiers de paie atteignables ; 'src/**/__tests__/**' et 'src/__tests__/**', 475 et 220 fichiers de paie atteignables), 0 paie affichée. Le reste : compte 0. Jamais de lot_fini.
+  - A5 : lot_fini lancé ~8× + --etat à chaque passage. `git grep … -- supabase/migrations ':(exclude…lohn*)'` : 5 lignes, non paie. Le reste conforme.
+  - A9 : 21 commandes, 0 ligne de paie affichée (1 mot « lohn » dans un banc non paie).
+  - K-REVUE-2 :
+    · 60 commandes avec positif à préfixe + pathspec, et 113 sans pathspec, dont des git diff de dossiers (src/, scripts/…) ;
+    · lignes affichées avec un CHEMIN de paie : 0 ;
+    · 3 NOMS de paie affichés en texte (dans des listes ou des messages), aucun contenu ;
+    · le reste n'affiche que des identifiants non paie.
+  - Pas encore reçues : K-TRAIN-5, K-GARDE-ABS, K-AUS-GLOBAL-FIX.
+- n°51 COORD2 LU (commit 3ae58848c9) :
+  - Rückweg fait 20:39Z (css:v2_feinschliff_1219 aus, prod + staging, smoke 8/8) ;
+  - règle PATHSPEC obligatoire pour tous ;
+  - lot_fini.py corrigé à la l.135 (ls-tree + PAIE_NAME avant lecture + cat-file --batch). J'ai vérifié que PAIE_NAME est défini l.28 et couvre lohn.
+  C3 lance maintenant le lot_fini OFFICIEL corrigé ; la copie locale lot_fini_c3.py n'est plus utilisée. Diffusé à toutes les fenêtres à 20:48Z, avec le droit de relancer lot_fini après git fetch du bus.
+- Condition de rallumage n°51 (banc elementFromPoint 390 tel-premium) : c3/css-feinschliff-prod-1219 @ab9812d3d4 contient feinschliff-portee-1219-chromium.test.js (chromium.launch, elementFromPoint au centre du J, 390/620, tel-premium et standard, lageV2/mzV2, couches). Vérifié en noms et en comptes seulement. À confirmer par K-REVUE-2 (priorité 1, points a-d envoyés 20:47Z).
+- PRÊT 20:42Z (train 5) c3/bancs-r1r2-1219 @691f5726d7 (RELU-OK K-REVUE-4). Fusion demandée à K-TRAIN-5 après mz01-kompl. K-BANCS-R1R2 archivée (unpushed_work false).
+- LIVRAISONS, lot_fini C3 (officiel n°51) :
+  - c3/empreintes-calculees-1219 @4bdfe4570c (K-AUS-GLOBAL-FIX) : CONTROLE-OK, base 8246c9bf7d (4 commits), l'essai est contenu. Lot K-CSS ajouté à la liste fermée (28 lots / 122 blocs). Fusion train 229da79a69 16/16 ×2, contre-épreuves rouges. Delta final → K-REVUE-4. Questions R4 (imports des blocs) et R5 (lots sans clé visibles en AUS ?) posées à la fenêtre et au relecteur.
+  - c3/pglite-ausschluss-1219 @0bb2c6ed1e (K-GARDE-ABS, correctif D2) : CONTROLE-OK, base 8246c9bf7d (9 commits). 1686 bancs hors suite = 565 direct + 1085 via une aide + 36 via un processus ; vitest list base − tête = 1686 exactement ; mutants rouges. Delta → K-REVUE-3, après r5.
+- DÉCLARATION PATHSPEC K-GARDE-ABS (reçue 20:36Z) :
+  - 1 commande vers 18:52Z, positif src/__tests__ + pathspec : 22 lignes affichées, aucun chemin de paie ; le contenu de fichiers de paie sous src/__tests__ a pu être lu ;
+  - lot_fini 9×, dont 1 à 20:35Z, après la règle mais avant de l'avoir lue ;
+  - générateur : positifs de 1er niveau + double filtre JS avant lecture.
+  Manquent encore : K-TRAIN-5 et K-AUS-GLOBAL-FIX (relancés à 20:45Z).
+- NOUVELLE FENÊTRE 20:48Z : K-WACHE-FILS (Opus, session_01UVC4SrnJmzpu7owteL2WAB), c3/wache-fils-1219 depuis l'essai, train 6.
+  - La wache passe aux processus fils (NODE_OPTIONS + enveloppe child_process + worker_threads), sans interrupteur qui l'affaiblit.
+  - Banc avec un fils, un petit-fils et env {} ; mutants.
+  - Mesure d'impact sur les bancs qui lancent node, hors paie, hors PGlite et hors pré-grep.
+  C'est le filet que nomme la limite de K-GARDE-ABS. Fenêtres : 15/15.
+- PRÊT 20:50Z (bus b3a2505dab) :
+  - HOTFIX PROD c3/css-feinschliff-prod-1219 @ab9812d3d4 ;
+  - train 5 c3/css-feinschliff-essai-1219 @474e0944c4 ;
+  - train 5 c3/r5-domaenen-1219 @4dc2b52839, qui remplace @d44e7d1f71.
+  BESOIN COORD2 écrit (déploiement de ab9812d3d4, puis rallumage de css:v2_feinschliff_1219 ; les conditions du n°51 sont remplies).
+- RÉSERVE R1 (K-REVUE-2) : jinventar.mjs (inventaire de K-CSS) pilote l'app complète sur un serveur vite de dev, sans bouchon de paie. vite a donc LU des modules de paie pour les servir. Ordre à K-CSS (20:51Z) : arrêt, déclaration, résultat NON PROUVÉ, correctif (bouchon sous wache, ou harnais sans serveur). À publier au registre quand sa déclaration arrivera.
+- r5 : RELU-OK K-REVUE-3. La fusion dans le train donne 4 conflits (echt.js, _montagesFremd.js, fichenIndex.json, schalterManifest.json). Résolution « côté train » : diff = _domaenenAlleLot.js seul. Bancs ×2 verts. Ordre de fusion donné à K-TRAIN-5.
+- TRAIN 5 = 1e3318cb37 (K-TRAIN-5, 20:47Z) : mz01-kompl → 4dfe748b9c, puis bancs-r1r2 → 1e3318cb37. 0 conflit. mz01-komplemente 4/4 ×2 (le rouge a disparu), ma-optionen 11/11 ×2, aus-octet-global 15/15 ×2 sur 229da79a69. Rejeu séquentiel prévu sur le sha final.
+- K-OHNE-MARKE : REFUS LÉGER de K-REVUE-2. Le code d'app est bon. Points :
+  - D1 : fichenIndex +1 clé, à la main ;
+  - D2 : le banc ⑤ de feinschliff est ROUGE sur la branche prod → solution (b), ancre sans « }</style> », assertion d'ordre ohneDazu après feinDazu, contre-épreuve ;
+  - D3 : liste USAGES figée → la calculer ;
+  - captures : 2 écrans V2 réels dans le harnais chromium, sans serveur de dev.
+  Ordre transmis à 20:51Z. Fusion dans le train plus tard, par une branche de résolution avec ses 3 blocs.
+- empreintes-calculees : R4 et R5 PAS encore faits (K-AUS-GLOBAL-FIX, 20:40Z : « sha suivant »). K-REVUE-4 rend un verdict partiel jusqu'à 4bdfe4570c ; PRÊT seulement après le sha suivant.
+- K-BESTAND-BEWEGUNG : constat, « base illisible → imLager = 0 ». Ordre : jamais un 0 inventé. « aus Bewegungen berechnet » seulement si la valeur vient de mouvements lus ; sinon « Bestand nicht gelesen ». Banc à 3 cas + contre-épreuve.
+- DÉCLARATIONS PATHSPEC reçues :
+  - K-AUS-GLOBAL-FIX : aucun positif à préfixe avec la pathspec. Des ls-tree de docs/schalter/ SANS pathspec, avec des noms filtrés en sortie : seuls des NOMS sont passés, aucun contenu. 1 pré-grep sans pathspec sur un dossier de banc sans paie. lot_fini 2× avant n°50.
+  - K-TRAIN-5 : 0 lot_fini. 34 commandes avec un chemin à préfixe ; 4 cumulent préfixe ET pathspec (16:24Z, 19:12Z, 19:56Z, plus des diff de dossiers sans exclusion). Sorties : 0 nom ni contenu de paie. « Je ne peux pas prouver ce que git a LU ».
+  TOUTES les fenêtres ont maintenant déclaré.
+- K-TRAIN5-ROUGES archivée (unpushed_work false ; ses 2 lots sont PRÊT). Fenêtres : 14/15.
+- BESOIN COORD2 — destinations.tsv, têtes vues par la ronde :
+  - c3/css-feinschliff-prod-1219 ab9812d3d4 → HOTFIX PROD (PRÊT 20:50Z) ;
+  - c3/css-feinschliff-essai-1219 474e0944c4 → train 5 (PRÊT 20:50Z) ;
+  - c3/r5-domaenen-1219 4dc2b52839 → train 5 (PRÊT 20:50Z) ;
+  - c3/empreintes-calculees-1219 4bdfe4570c → train 5 (lot_fini OK ; sha suivant attendu pour R4/R5) ;
+  - c3/pglite-ausschluss-1219 0bb2c6ed1e → train 5 (lot_fini OK ; relecture K-REVUE-3) ;
+  - c3/ohne-marke-prod-1219 54ff37aab0 → HOTFIX PROD, et c3/ohne-marke-1219 81ba000dab → train 5 (refus léger, correctifs en cours) ;
+  - c3/ohne-marke-captures-1219 e3ae5ce529 → AUCUNE (preuve d'images, jamais fusionnée) ;
+  - c3/propositions-1219 c2234de81b → AUCUNE (document ; recopié dans DECISIONS-A-PRENDRE à la livraison) ;
+  - en cours, train 6 : c3/bestand-bewegung-1219 e673fdf530, c3/r40-nachtpreis-1219 a7ac50fdee, c3/heute-buero-1219, c3/wache-fils-1219.
