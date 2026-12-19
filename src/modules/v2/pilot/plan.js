@@ -107,6 +107,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_modell_ebenen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Modell-Ebenen" },
   { key: "concept:v2_niveau4_1219", phase: "referenz", sieht: MOTOR, was: "Motor Stufe 4" },
   { key: "concept:v2_signal_eintraege_1219", phase: "referenz", sieht: MOTOR, was: "Signal-Einträge (Daten)" },
+  { key: "concept:v2_team_unterkunft_1219", phase: "referenz", sieht: MOTOR, was: "Motor Team-Zeitraum und Unterkunft je Person und Nacht" },   // K-R40 (compte 3)
   { key: "concept:v2_zeit_1216", phase: "referenz", sieht: MOTOR, was: "Motor Zeit" },
   // C2-ROUGES-BASE (19.12) : les clés livrées après la vague 2 (une fiche docs/schalter chacune). Moteurs sans écran → Referenz.
   { key: "concept:v2_antwort_1219", phase: "referenz", sieht: MOTOR, was: "Motor Antwort" },
