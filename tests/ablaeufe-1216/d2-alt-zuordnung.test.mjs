@@ -1,5 +1,5 @@
 // B1 (17.12) — banc de d2-alt-zuordnung.json (anciens ids → Abläufe D2) et des stufen_befunde de la référence D2.
-import { test } from "node:test";
+import { test } from "vitest";   // C24 : la suite du dépôt est vitest (node:test y donnait « No test suite found »)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
