@@ -267,6 +267,22 @@
     const boden = (s, g, grad, cls) => { const [x, y] = P(g); T.push(`<text class="t-boden ${cls || ""}" font-size="17" transform="translate(${f1(x)} ${f1(y)}) rotate(${grad})">${PL.esc(s)}</text>`); };
     boden("DER WEG DER STUNDE", [4.2, 43.75], 26.57); boden("8 BEDINGUNGEN", [21.95, 47.9], -26.57); boden("8 BEDINGUNGEN", [43.3, 21.95], 26.57); boden("DRAUSSEN: MITARBEITER UND BAUSTELLEN", [23.95, 41.6], -26.57, "l-b"); T.push(`<text class="t-boden" font-size="17" text-anchor="middle" x="${W / 2}" y="${H - 26}">DAS FUNDAMENT · WORAUF ALLES LÄUFT</text>`);
     gLinie.innerHTML = T.join(""); LINIEN = [...gLinie.querySelectorAll("g.ln")];
+    bodenSetzen();
+  }
+  // BODEN 1219 (clé fix:planspiel_boden_1219, PL.bodenFix) : les textes du sol (couche gLinie) sont peints PAR-DESSUS les maisons
+  // du canvas ; relevé PLANSPIEL 19.12. (sonde boden-sonde-1219, carte de prod, 4 largeurs) : DER WEG DER STUNDE 77,6 %, 8 BEDINGUNGEN
+  // ouest 69,7 %, DRAUSSEN 53,6 %, DAS FUNDAMENT 75,4 % de leur surface sur des maisons. Option A (COORD 09:29Z) : chacun glisse sur
+  // la rue libre la plus proche, même angle, sans masque (19,6 / 0 / 19,5 / 8,1 %). 8 BEDINGUNGEN est (0 %), étiquettes et puces :
+  // inchangés. Clé AUS : retour immédiat, le sol d'hier à l'octet. Appelée par linienMalen et par neuZeichnen (après les lectures).
+  const BODEN_AN = [["DER WEG DER STUNDE", 26.57, [4.2, 42.45]], ["8 BEDINGUNGEN", -26.57, [21.15, 47.9]], ["DRAUSSEN: MITARBEITER UND BAUSTELLEN", -26.57, [24.45, 41.6]]];
+  function bodenSetzen() {
+    if (!(PL.bodenFix && PL.bodenFix()) || !gLinie) return;
+    gLinie.querySelectorAll("text.t-boden").forEach((t) => {
+      const s = t.textContent, tr = t.getAttribute("transform") || "";
+      if (!tr) { if (s.startsWith("DAS FUNDAMENT")) t.setAttribute("y", String(H - 6)); return; }
+      const r = BODEN_AN.find(([n, grad]) => n === s && tr.endsWith(`rotate(${grad})`)); if (!r) return;
+      const [x, y] = P(r[2]); t.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${r[1]})`);
+    });
   }
 
   // ---------- le petit réseau ferré : par où un train (un dossier) va d'un bâtiment à un autre ----------
@@ -462,7 +478,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { bauPruefen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+  function neuZeichnen() { bauPruefen(); bodenSetzen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
     // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
     for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}${trefferOrt(o)}`; }
     if (BAU_AN) bauMalen();   // BAUSTELLEN 1218
@@ -670,6 +686,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function bezuegeStellen() {
     if (!BEZUG.length) return; const belegt = [], trifft = (r) => belegt.some((o) => r[0] < o[0] + o[2] && r[0] + r[2] > o[0] && r[1] < o[1] + o[3] && r[1] + r[3] > o[1]);
     CHIP.forEach((c, id) => { if (c.w && (!fokusSet || fokusSet.has(id))) belegt.push([c.ax + c.x0 * SKAL, c.ay + c.y0 * SKAL, c.w * SKAL, c.h * SKAL]); });
+    // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19 ; clé fix:planspiel_texte_1219, AUS = comme avant) : l'écriteau d'un lien évite aussi les
+    // TEXTES des lieux (titres et lignes sous le titre, ex. « nicht gemessen » / « Projekte der Woche » de bs.B), pas seulement les pastilles
+    if (PL.textFix && PL.textFix() && gBezug.ownerSVGElement && gBezug.getScreenCTM) { const m = gBezug.getScreenCTM(); if (m) { const inv = m.inverse();
+      gBezug.ownerSVGElement.querySelectorAll(".o text").forEach((t) => { const r = t.getBoundingClientRect(); if (!r.width || !r.height) return; const a1 = new DOMPoint(r.left, r.top).matrixTransform(inv), a2 = new DOMPoint(r.right, r.bottom).matrixTransform(inv); belegt.push([Math.min(a1.x, a2.x), Math.min(a1.y, a2.y), Math.abs(a2.x - a1.x), Math.abs(a2.y - a1.y)]); }); } }
     BEZUG.slice().sort((p, q) => q.d - p.d).forEach((z) => { const w = z.w * SKAL, h = 22 * SKAL; let ok = null;
       for (const t of [0.5, 0.38, 0.62, 0.27, 0.73, 0.18, 0.82]) { const u = 1 - t, x = u * u * z.P0.x + 2 * u * t * z.C.x + t * t * z.Q0.x, y = u * u * z.P0.y + 2 * u * t * z.C.y + t * t * z.Q0.y, r = [x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6]; if (!trifft(r)) { ok = [x, y, r]; break; } }
       if (!ok) { z.g.style.display = "none"; return; } belegt.push(ok[2]); z.g.style.display = ""; z.g.setAttribute("transform", `translate(${f1(ok[0])} ${f1(ok[1])}) scale(${SKAL.toFixed(3)})`); });

@@ -8,6 +8,7 @@
 //  MESURE absente (pas encore fusionnée) : la fonction n'existe pas, la migration ne crée que la table.
 //  ERFUNDENE DATEN.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { q7Welt, versuch, als, U } from "./_q7.js";
@@ -88,7 +89,7 @@ describe("Q7d ③ l'inverse", () => {
       }
       expect(to_regclassOk(await db.query(`select to_regclass('public.zwilling_fakt_stunden_verlauf') t`))).toBe(true);
     } finally {
-      await db.exec(fs.readFileSync(`supabase/migrations/${NEU}`, "utf8"));
+      await db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${NEU}`, "utf8")));
     }
     if (MESURE) {
       await setzen("unterkunft", 8);

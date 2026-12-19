@@ -1,0 +1,34 @@
+diff --git a/src/modules/v2/ansicht/mz/__tests__/mz-1218-chromium.test.js b/src/modules/v2/ansicht/mz/__tests__/mz-1218-chromium.test.js
+index 87a12aa303f7f9b4c2ed9339eb82a5a47ed24a57..b10748528522cdd21dad86799280ab2c9252a5c4 100644
+--- a/src/modules/v2/ansicht/mz/__tests__/mz-1218-chromium.test.js
++++ b/src/modules/v2/ansicht/mz/__tests__/mz-1218-chromium.test.js
+@@ -60,6 +60,12 @@ import { createElement as h } from "react";
+ import { createRoot } from "react-dom/client";
+ import { _readFromFuerBank } from "src/data/backendFlag.js";
+ import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
++// I157e (A61) : « import * as » des trois modules qui se déposent dans kern/appTor.js, puis porte remplie à la main (alerte I149)
++import * as _faulModul from "src/components/FaulerBildschirm.jsx";
++import * as _rechteDerApp from "src/lib/rechte.js"; import * as _sichtDerApp from "src/lib/fixProfileSicht1216.js";
++import { appTorSetzen as __torSetzen, appTorTeil as __torTeil } from "src/modules/v2/kern/appTor.js";
++__torSetzen({ faul: _faulModul.faul, h, hatRecht: _rechteDerApp.hatRecht, meineProfile: _sichtDerApp.meineProfile });
++window.__porteA61 = () => ["faul", "hatRecht", "meineProfile"].map((k) => typeof __torTeil(k));
+ import { V2MeinZwilling } from "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx";
+ import { referenzVerdikte } from "src/modules/v2/ansicht/tranche172.js";
+ window.__ids = referenzVerdikte().map((v) => v.id);
+@@ -108,6 +114,16 @@ async function knipsen(page, name) {
+ }
+ 
+ describe("V2-MZ · Mein Zwilling pour le bureau dans Chromium (clé AN)", () => {
++  it("A61 · porte de la scène remplie : faul est une fonction (et hatRecht, meineProfile) ; écran monté, non vide", async (ctx) => {   // I157e
++    if (!c.browser) return ctx.skip(c.grund);
++    const page = await seite({ breite: 1280, dunkel: false });
++    expect(await page.evaluate(() => (window.__porteA61 ? window.__porteA61() : null)), JSON.stringify(page.alleFehler)).toEqual(["function", "function", "function"]);
++    await page.evaluate(() => window.__zeigen("fuhrpark"));
++    await page.locator('[data-anker="v2.mz"]').waitFor();
++    expect((await page.locator('[data-anker="v2.mz"]').innerText()).trim().length, "écran monté, non vide").toBeGreaterThan(0);
++    expect(page.fehler).toEqual([]);
++    await page.context().close();
++  }, 240000);
+   for (const breite of [390, 1280]) for (const dunkel of [false, true]) {
+     const wo = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+     it(`hôte, métiers, zéro, lecture incomplète · ${wo}`, async (ctx) => {

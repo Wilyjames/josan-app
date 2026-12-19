@@ -14,6 +14,7 @@
 //   ⑩ le client (pur + rendu) : AUS ne rend rien ; la ligne « PSA erhalten — bitte unterschreiben ».
 //  ROUGE sans la migration (table et fonctions absentes), VERT avec. Comptes, noms, articles INVENTÉS.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -82,7 +83,7 @@ beforeAll(async () => {
   const alle = migrationsListe();
   da.mig = alle.includes(MIG); da.cron = alle.includes(MIG_CRON);
   for (const f of alle) if (f !== MIG && f !== MIG_CRON && f !== "20261130235200_psa_ausgabe_storno.sql" && f !== "20261201000100_psa_storno_glocke_sofort.sql") await spielen(db, f);   // M9 (01.12) : sans la suite 2 non plus (elle redéfinit le storno)   // M9 (30.11) : sans la suite storno (elle altère psa_ausgaben, posée APRÈS le C41 ; son banc : psa-ausgabe-storno-pglite) (hier : toutes sauf les deux du C41)
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   for (const [id, mail, role, drole, ma, name] of [[VW, "vw@c41.test", "disposition", "verwaltung", null, "Vera Waltung"],
     [GF, "gf@c41.test", "disposition", "chefin", null, "Gerda Fuehrung"], [M1, "m1@c41.test", "mitarbeiter", null, "m-1", "Testa Muster"],
@@ -113,7 +114,7 @@ describe("C41 · remise PSA en attente de signature — serveur", () => {
     expect(a.text).toMatch(/ausgeschaltet/);
     expect(await unterschreiben(M1, "00000000-0000-4000-8000-000000000000")).toMatchObject({ fehler: "42501", text: expect.stringMatching(/ausgeschaltet/) });
     expect(await ticken("2026-12-31T12:00:00Z")).toEqual({ lauf: "aus" });
-    const job = /\$job\$([\s\S]*?)\$job\$/.exec(fs.readFileSync(path.join(MIG_DIR, MIG_CRON), "utf8"))[1];
+    const job = /\$job\$([\s\S]*?)\$job\$/.exec(__anwenden(() => fs.readFileSync(path.join(MIG_DIR, MIG_CRON), "utf8")))[1];
     expect(job.trim()).toBe("select public.psa_ausgabe_erinnern_ticken(now())");
     expect(Object.values((await q(job))[0])[0]).toEqual({ lauf: "aus" });
     expect((await eins("select count(*)::int n from public.psa_ausgaben")).n).toBe(0);
@@ -291,10 +292,10 @@ describe("C41 · remise PSA en attente de signature — serveur", () => {
     // M9 (30.11) : avec des remises posées, l'inverse refuse et ne touche à rien (hier : DROP TABLE emportait les remises)
     expect(await q("select count(*)::int > 0 n from public.psa_ausgaben")).toEqual([{ n: true }]);
     const vorRefus = await katalog();
-    await expect(db.exec(fs.readFileSync(INV, "utf8"))).rejects.toThrow(/inverse refusé/);
+    await expect(db.exec(__anwenden(() => fs.readFileSync(INV, "utf8")))).rejects.toThrow(/inverse refusé/);
     expect(await katalog()).toEqual(vorRefus);
     await db.exec("delete from public.psa_ausgaben");   // décor du banc : la coordination a tranché, table vide
-    for (const f of [INV_CRON, INV, INV_CRON, INV]) await db.exec(fs.readFileSync(f, "utf8"));
+    for (const f of [INV_CRON, INV, INV_CRON, INV]) await db.exec(__anwenden(() => fs.readFileSync(f, "utf8")));
     expect(await katalog()).toEqual(katalogVor);
     const inv = fs.readFileSync(INV, "utf8").replace(/--[^\n]*/g, "");
     expect([...inv.matchAll(/drop\s+(\w+)\s+if\s+exists\s+([\w.]+)/gi)].map((m) => `${m[1].toLowerCase()} ${m[2]}`)).toEqual([

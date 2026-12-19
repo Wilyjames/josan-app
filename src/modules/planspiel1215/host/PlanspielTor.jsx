@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */
+import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */ import { ohneFakezahlenAn } from "./schalter.js";   /* HOTFIX 19.12. fix:planspiel_keine_fakezahlen_1219 (AUS : rien) */
 // La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
 // (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
@@ -43,7 +43,7 @@ export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZw
   useEffect(() => {
     if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215"; }
     if (ref.current) ref.current.appendChild(HALTER);
-    const app = (typeof window !== "undefined" && window.PL_APP) || { profil, leitung: PLANSPIEL_LEITUNG.includes(profil) };
+    const app = (typeof window !== "undefined" && window.PL_APP) || { profil, leitung: PLANSPIEL_LEITUNG.includes(profil) };   if (ohneFakezahlenAn()) app.ohneFakezahlen = true; else if (app.ohneFakezahlen) delete app.ohneFakezahlen;   // HOTFIX 19.12. fix:planspiel_keine_fakezahlen_1219 : la marque AVANT planspielStarten (AUS : rien)
     app.zuMeinZwilling = zuMeinZwilling;
     app.blick = blick === "ausnahmen" || blick === "einstellen" ? blick : undefined;
     let lebt = true;

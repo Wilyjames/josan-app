@@ -183,6 +183,15 @@ for k in sorted(aus):
     if k.startswith("sig.") and k[4:] in LESER_OHNE_ABLAUF and "keinInneres" not in aus[k]:
         aus[k] = {"domaene": "signale", "datei": "lesen/innen/signale.js", "leser": LESER_OHNE_ABLAUF[k[4:]], "anker": "signale",
                   "filter": {"code": k[4:]}, "hinweis": "Signal ohne Ablauf"}
+# 2e) la porte d'Anträge dans la ville (PLANSPIEL-2 → PLANSPIEL-3, 19.12 ; clé fix:planspiel_antraege_tuer_1219, AUS) :
+#     aucun lieu peint n'ouvrait l'intérieur Anträge (ses 16 éléments habitent ailleurs, aucun n'est un lieu). La gare g3
+#     (« Hier bestätigt der Mitarbeiter seine Schicht ») ouvre, clé AN, les Anträge de la semaine (Schichttausch, Abwesenheit :
+#     l'état seulement). Le Wochenplan garde ses portes g2 et bed.gleis. AUS : l'entrée de g3 est lue comme avant, à l'octet ;
+#     la variante vit HORS de « elemente », dans « tueren » (lue par host/innen.js#innenEintrag seulement si sa clé est AN).
+STADT_ANTRAEGE, ANTRAEGE_TUER = "g3", "fix:planspiel_antraege_tuer_1219"
+tueren = {}
+if STADT_ANTRAEGE in aus and "keinInneres" not in aus[STADT_ANTRAEGE]:
+    tueren[STADT_ANTRAEGE] = {"schalter": ANTRAEGE_TUER, **ziel("A", "objekte", hinweis=HINWEIS_ABWESEND)}
 # 3) surcharge de PLANSPIEL-2 (ancre, filtre, ziel, hinweis) — jamais sur la paie
 for k, o in p2.items():
     if k in aus and "keinInneres" not in aus[k] and isinstance(o, dict):
@@ -194,8 +203,11 @@ for k, z in aus.items():
 
 assert len(aus) == len(rows) == len(zeilen)
 zaehl = collections.Counter((z.get("domaene") or "—", "kein" if "keinInneres" in z else "ja") for z in aus.values())
-json.dump({"_quelle": "scripts/planspiel-1218/zuordnung.py (classement : scripts/planspiel-1218/inventar.py ; surcharge : zuordnung-p2.json)",
-           "anzahl": len(aus), "elemente": dict(sorted(aus.items()))}, open(JSON_AUS, "w"), ensure_ascii=False, indent=1)
+roh = json.dumps({"_quelle": "scripts/planspiel-1218/zuordnung.py (classement : scripts/planspiel-1218/inventar.py ; surcharge : zuordnung-p2.json)",
+           "anzahl": len(aus), "elemente": dict(sorted(aus.items()))}, ensure_ascii=False, indent=1)
+# « tueren » (§ 2e) sur UNE ligne, après « elemente » : le texte de « elemente » reste celui d'avant, ligne pour ligne
+if tueren: roh = roh[:-2] + ',\n "tueren": ' + json.dumps(tueren, ensure_ascii=False) + "\n}"
+open(JSON_AUS, "w").write(roh)
 lignes = ["# PLANSPIEL — LA table élément → intérieur (LOT 10, généré)", "",
           "Généré par `scripts/planspiel-1218/zuordnung.py` (classement : `inventar.py` de PLANSPIEL-2 ; surcharge : `zuordnung-p2.json`). Ne pas éditer à la main.",
           "Fichier lu par l'hôte : `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`.", "",

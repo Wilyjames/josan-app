@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import process from 'node:process'   // T44.16 : process importé (eslint no-undef, ASM qq9v)
 import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
-import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { paieBouchonVite } from './scripts/paie-garde.vite.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'; import { bootWacheInline } from './scripts/lib/boot-wache-inline.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
+import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { paieBouchonVite } from './scripts/paie-garde.vite.mjs'; import { paieStackFilter } from './scripts/paie-garde.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'; import { bootWacheInline } from './scripts/lib/boot-wache-inline.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
 import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres de la Diagnose servis sans les champs que l'app ne lit jamais (build seulement)
 
 // 19.11.2026 (T44.16, M6) : les interrupteurs de BUILD vivent dans build-schalter.json (suivi), posés au seul
@@ -200,6 +200,7 @@ export default defineConfig({
     // mot pour mot ce que rendait la machine ou ces bancs paraissaient sains.
     // Elle ne touche ni localhost ni les bancs qui posent leur propre bouchon
     // (le leur vient APRES le setup). Sentinelle : src/__tests__/netzsperre.test.js.
+    onStackTrace: paieStackFilter,   // C 1219d (COORD2 11:35Z) : aucun cadre d'erreur (ni ligne ni code) d'un fichier de paie n'est imprimé
     setupFiles: ["./src/__tests__/setup-vorlagen.mjs",
       "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs", "./src/__tests__/setup-paie-wache.mjs"],
     // 11.11.2026 (LOT H) — LA BASE MODÈLE DES BANCS PGLITE : ~580 bancs rejouaient chacun décor + ~730 migrations

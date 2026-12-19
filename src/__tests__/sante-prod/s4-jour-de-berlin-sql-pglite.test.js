@@ -10,6 +10,7 @@
 //
 //  L'heure est TENUE (PGlite lit l'horloge du banc) : 00:30 à Berlin l'hiver, 01:30 l'été.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -58,7 +59,7 @@ beforeAll(async () => {
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");   //  la session du cron et de PostgREST

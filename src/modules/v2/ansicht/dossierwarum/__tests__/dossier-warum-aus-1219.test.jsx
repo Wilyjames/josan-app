@@ -92,7 +92,9 @@ describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel rend comme le 
   it("contre-épreuve : un écart de rendu injecté dans le code d'avant → la comparaison est ROUGE", async () => {
     const neu = readFileSync(path.join(WURZEL, ECHT_DATEI), "utf8");
     const alt = vorher(neu, ECHT_KOMPLEMENTE, "EchtAnsicht.jsx");
-    const satz = "Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.";
+    // la phrase du Wochenplan (le premier texte tt("Tippe …") du code d'avant), lue — pas écrite en dur : elle suit l'essai
+    const satz = (alt.match(/tt\("(Tippe ein Verdikt an[^"]*)"\)/) || [])[1];
+    expect(satz, "phrase « Tippe ein Verdikt an » absente du code d'avant").toBeTruthy();
     expect(alt.split(satz).length - 1).toBe(1);
     const Falsch = await vorherLaden(alt.replace(satz, `${satz} X`), "falsch");
     expect(releve(BASIS, Falsch)).not.toEqual(releve(BASIS));

@@ -48,3 +48,5 @@ outils : aucun recouvrement ; 360 / 390 / 768 / 1280 / 1440 / 1920, normal et pl
 **À allumer avec** : rien ; N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:design_premium_1218' where key = 'read_from';` (la feuille déjà posée reste jusqu'au rechargement).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

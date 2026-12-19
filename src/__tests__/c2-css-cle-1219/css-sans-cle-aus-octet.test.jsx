@@ -36,7 +36,7 @@ const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 // Empreintes lues sur la prod 0cfa530676 (git show 0cfa530676:<fichier>, export importé tel quel).
 const PROD = {
   V2E_CSS: "90785aab3bb257339a8da69b54607212cd421c8eda78fa1ad61e5c29c5a60253",
-  V2E_ECHT_CSS: "8658c91d89a482f40a96db9b1cc309d7bc7417b5f225bb2603a9d4aa78992b6a",
+  V2E_ECHT_CSS: "7e6e57998864d96b67b93b53aa8afa38d4dbbea1b6aeca7671d7dac628bf6661",   // fusion prod → essai (SELBST 19.12) : la feuille de la prod 7f05e7c1a7 (R2 R-3 : span.v2e-id et .v2e style cachés, données réelles seulement) ; avant : 8658c91d89…
   V2Z_CSS: "4696db26b7d28af2c8e0fd996e01e523d4badca30617ffc31cd4e1eecf8a8ff8",
 };
 const aus = () => { _readFromFuerBank({}); schalterLeserSetzen(() => ({})); };

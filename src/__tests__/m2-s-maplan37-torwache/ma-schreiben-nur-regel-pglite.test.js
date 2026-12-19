@@ -9,6 +9,7 @@
 //  ROUGE sans la migration (les cas « ein »), VERT avec. Chaque geste dans une transaction ANNULÉE.
 //  DONNÉES INVENTÉES (« MA Eins »).
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, KONTEN, DROLES } from "../droits-fuites/_basis.js";
 
@@ -145,7 +146,7 @@ describe("④ la greffe (consigne A.mig …o2u7) : une ligne, rejouable, le rest
   it("rejouer la migration ne change rien (marque déjà là)", async () => {
     const fs = await import("node:fs");
     const avant = await prosrc();
-    await db.exec(fs.readFileSync("supabase/migrations/20261113432530_m2_app_state_ma_schreiben_nur_regel.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/20261113432530_m2_app_state_ma_schreiben_nur_regel.sql", "utf8")));
     expect(await prosrc()).toBe(avant);
   });
 });

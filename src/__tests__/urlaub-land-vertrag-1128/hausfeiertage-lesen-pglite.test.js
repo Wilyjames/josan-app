@@ -8,6 +8,7 @@
 //   ④ aucune écriture (lecture seule, STABLE).
 //    env -u CHROME_PATH TZ=Europe/Berlin npx vitest run src/__tests__/urlaub-land-vertrag-1128/hausfeiertage-lesen-pglite.test.js
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, als, code } from "../m2-s-droits/_welt.js";
 
@@ -74,6 +75,7 @@ describe("④ lecture seule ; droits d'exécution", () => {
     expect(f).toEqual({ v: "s", d: true, a: true, n: false });
   });
   it("le rejeu ne change rien", async () => {
-    expect(await code(db.exec((await import("node:fs")).readFileSync("supabase/migrations/20261128420000_urlaub_hausfeiertage_lesen.sql", "utf8")))).toBe("ok");
+    const __fsMod = await import("node:fs");
+    expect(await code(db.exec(__anwenden(() => __fsMod.readFileSync("supabase/migrations/20261128420000_urlaub_hausfeiertage_lesen.sql", "utf8"))))).toBe("ok");
   });
 });

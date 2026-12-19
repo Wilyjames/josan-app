@@ -6,6 +6,7 @@
 //  PGlite, toutes les migrations ; un seul monde : SANS 198300 (rouge : tout passe), puis AVEC.
 //  G4_OHNE=1 : la migration n'est pas posée. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -132,7 +133,7 @@ describe("G4 · 4b — uebergabeAm n'entre que tel que l'app l'écrit (koordinat
     const m = await md5();
     expect(m).not.toBe(PROD_MD5);
     expect(fs.readFileSync("supabase/migrations/" + MIG, "utf8")).toContain(m);
-    await db.exec(fs.readFileSync("supabase/rollback/20261130198300_g4_uebergabe_am_garde_inverse.sql", "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261130198300_g4_uebergabe_am_garde_inverse.sql", "utf8")));
     expect(await md5()).toBe(PROD_MD5);
     expect(await attr()).toEqual(attrRot);
   });

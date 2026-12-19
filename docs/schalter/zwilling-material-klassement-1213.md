@@ -23,3 +23,10 @@ tableau final (organe « propositions classées pour le régulateur », part Mat
 
 **Pas fait** : le classement commun avec les propositions de personnel dans l'onglet du Planungsassistent. Ce panneau ne lit
 pas le Material, et l'y ajouter serait une lecture neuve sur cet écran.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Clé am 13.12 zurückgezogen: wird nicht mehr gelesen (Zeile 135 lebt unter zwilling:q3_konzept_1213).
+- **Profil** : kein Bildschirm mehr — die Clé wird nicht gelesen.
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

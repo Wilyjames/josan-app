@@ -97,4 +97,4 @@ button.v2e-vd{cursor:pointer}
 // (ed9d8ce895) étaient dans V2E_CSS SANS clé : toute page V2, dont V2Selbst (clé AN en prod), changeait à l'octet. V2E_CSS revient à
 // l'octet de la prod 0cfa530676 ; les deux règles vivent dans ZUGANG_C1_CSS (zugangc1/ZugangC1Stil.jsx, concept:v2_zugang_c1_1219).
 /** RECETTE VISUELLE V2 (19.12, PRIORITÉ 1) — avec les données réelles (concept:v2_echte_daten_1217 AN), le bandeau .v2e-kopie et les pastilles de sources (.v2e-chip, sans retour à la ligne) débordaient de 30 à 78 px à 390. Ajouté par V2Stil SEULEMENT si echte_daten est AN : clé AUS → V2E_CSS seul, à l'octet. */
-export const V2E_ECHT_CSS = ".v2e-chip{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}.v2e-kopie>*{min-width:0;overflow-wrap:anywhere}";
+export const V2E_ECHT_CSS = ".v2e-chip{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}.v2e-kopie>*{min-width:0;overflow-wrap:anywhere}span.v2e-id{display:none}.v2e style{display:none}";   /* R2 R-3 (19.12) : données réelles → aucun id technique « v2·xxxx » à l'écran (l'id reste dans le DOM pour les liens) */
