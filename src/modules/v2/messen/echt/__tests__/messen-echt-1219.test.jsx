@@ -88,7 +88,18 @@ describe("migration (écrite, non appliquée) et règles", () => {
     expect(sql).not.toMatch(/\b(insert|update|delete|truncate|alter|drop)\b/i);
     expect(sql).not.toMatch(/baustelle_name|problem|massnahme|'grund'|'objekt'|s\.grund|s\.objekt/);
     expect(sql.match(/notiz/g)).toEqual(["notiz"]); expect(sql).toContain("(v.notiz is not null)");
-    expect(sql.match(/coalesce\(e\.bereich, ''\) !~\* 'lohn'/g) || []).toHaveLength(2); expect(sql).not.toMatch(/<> 'lohn'/);   // relecture A5 : motif /i partout, plus d'égalité stricte ; null → '' → compté comme avant expect(sql).not.toMatch(/= 'lohn'|lohn_anzahl|v_lohn|count\(/);
+    // relecture A5 : motif /i partout, plus d'égalité stricte ; null → '' → compté comme avant ; l'ancienne garde (aucun « = 'lohn' »,
+    // aucun comptage du domaine lohn, aucun count( ) reste EN CODE.
+    const sqlGarde = (t) => {
+      expect(t.match(/coalesce\(e\.bereich, ''\) !~\* 'lohn'/g) || []).toHaveLength(2);
+      expect(t).not.toMatch(/<> 'lohn'/);
+      expect(t).not.toMatch(/= 'lohn'|lohn_anzahl|v_lohn|count\(/);
+    };
+    sqlGarde(sql);
+    // contre-épreuve (relecture A5) : un count( injecté, une égalité stricte rendue → la garde ROUGIT
+    expect(sql).toContain("from public.statistik_entscheidungen e where");
+    expect(() => sqlGarde(sql.replace("from public.statistik_entscheidungen e where", "from public.statistik_entscheidungen e where (select count(1)) > 0 and"))).toThrow();
+    expect(() => sqlGarde(sql.replace("!~* 'lohn'", "= 'lohn'"))).toThrow();
     expect(lies("supabase/rollback/20261219684000_v2_messen_lesen_1219_inverse.sql")).toMatch(/drop function if exists public\.v2_messen_lesen_1219\(\)/);
     expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261219684000_v2_messen_lesen_1219.sql"');
   });
