@@ -1,17 +1,17 @@
-# fix:v2_mz_rechte_ungelesen_1219 — « Heute zuerst » : droits non lus → jamais « rien à faire » ; « Mein Zwilling » : lecture incomplète → l'en-tête le dit (compte 2, I161g)
+# fix:v2_mz_rechte_ungelesen_1219 — « Mein Zwilling » et « Heute zuerst » : droits non lus → jamais « rien à faire » ; lecture incomplète → l'en-tête le dit (compte 2, I161f + I161g)
 
 **Clé** : `read_from["fix:v2_mz_rechte_ungelesen_1219"] = "an"` — livrée **AUS**. Agit seulement avec `concept:v2_echte_daten_1217` AN.
 Lue par le client seulement (`src/modules/v2/ansicht/mzRechte/rechteUngelesen.js`, `mzRechteAn`). Montée par les patchs C1
 `docs/plan-1217/compte2/besoins/I161g/heute-zuerst/01-hz-rechte-ungelesen.patch` (HeuteZuerst.jsx, via le hook
-`src/modules/v2/ansicht/mzRechte/useRechte.js`) et `docs/plan-1217/compte2/besoins/I161g/mz-kopf/01-mz-kopf-unvollstaendig.patch`
-(V2MeinZwilling.jsx, zone mz). Les deux s'appliquent sur la tête nue.
-**Origine** : la clé, `mzRechteAn`, `RECHTE_GRUND` et `mitRechten` viennent d'I161f, que le compte 1 a écarté (07:58Z). Ce lot n'en porte
-que ce minimum. Le montage d'I161f dans V2MeinZwilling (droits non lus) n'est PAS repris.
+`src/modules/v2/ansicht/mzRechte/useRechte.js`) et `docs/plan-1217/compte2/besoins/I161g/mz/01-mz-rechte-und-kopf.patch`
+(V2MeinZwilling.jsx, zone mz). Les deux s'appliquent sur la tête nue, chacun seul.
+**Origine** : I161f et I161g réunis, sans l'historique d'I161f. Le compte 1 a écarté le COMMIT 006b40d5c0, pas la clé.
 
-**Profil** : jedes Büro-Profil mit „Heute zuerst“ / „Mein Zwilling“. Solange seine Rechte nicht gelesen sind, sagt „Heute zuerst“ „Eigene Aufgaben noch nicht vollständig geprüft · Nicht gelesen: Dossiers“ statt „Heute keine eigenen Schritte oder Aufträge offen“. Ist die Lesung unvollständig und wurden Aufgaben gefunden, beginnt „Mein Zwilling“ mit „Eigene Aufgaben noch nicht vollständig geprüft“; die gefundenen Aufgaben bleiben sichtbar.
+**Profil** : jedes Büro-Profil mit „Heute zuerst“ / „Mein Zwilling“. Solange seine Rechte nicht gelesen sind, sagt „Mein Zwilling“ „Noch nicht vollständig geprüft · Rechte nicht gelesen“ statt „Keine eigene Aufgabe offen“, und „Heute zuerst“ „Eigene Aufgaben noch nicht vollständig geprüft · Nicht gelesen: Dossiers“ statt „Heute keine eigenen Schritte oder Aufträge offen“. Ist die Lesung unvollständig und wurden Aufgaben gefunden, beginnt „Mein Zwilling“ mit „Eigene Aufgaben noch nicht vollständig geprüft“; die gefundenen Aufgaben bleiben sichtbar.
 
 **Empfehlung: an** — en même temps que `concept:v2_echte_daten_1217`. Sans elle, deux cas trompent. Un compte dont les droits ne sont pas encore lus
-lit « Heute keine eigenen Schritte oder Aufträge offen » : un faux « rien à faire ». Une lecture incomplète affiche « 5 eigene Aufgaben offen »
+lit « Keine eigene Aufgabe offen » (Mein Zwilling) ou « Heute keine eigenen Schritte oder Aufträge offen » (Heute zuerst) : un faux
+« rien à faire ». Une lecture incomplète affiche « 5 eigene Aufgaben offen »
 comme si la liste était complète. Concept §10.2, ligne *Mein digitaler Zwilling* : « Quand la lecture est incomplète, remplacer le premier
 message par *Eigene Aufgaben noch nicht vollständig geprüft* » ; §10.7 : les étapes exploitables restent montrées.
 
@@ -21,6 +21,7 @@ fichier de paie ; bancs sous scripts/paie-garde.wache.mjs : 0 paie).
 ## Ce que fait la clé
 | Cas | AUS (aujourd'hui) | AN |
 |---|---|---|
+| « Mein Zwilling », echte_daten AN, droits non lus | « Keine eigene Aufgabe offen » + « Geprüft: 0 Einsätze dieser Woche » | « Noch nicht vollständig geprüft » · « Rechte nicht gelesen: keine Aussage über eigene Aufgaben. » ; plus de « Keine eigene Aufgabe offen » dans « Meine Aufgaben heute » (conclusion dépendante retirée, §10.7) |
 | « Heute zuerst », echte_daten AN, droits non lus | « Heute keine eigenen Schritte oder Aufträge offen » | « Eigene Aufgaben noch nicht vollständig geprüft » · « Nicht gelesen: Dossiers. » · « Erneut prüfen » |
 | « Mein Zwilling », lecture incomplète (ex. Qualifikationen non lues) ET tâches trouvées | « 5 eigene Aufgaben offen » au-dessus de « Noch nicht vollständig geprüft » | l'en-tête : « Eigene Aufgaben noch nicht vollständig geprüft » ; les tâches restent listées |
 | droits lus, lecture complète | inchangé | inchangé (même objet) |

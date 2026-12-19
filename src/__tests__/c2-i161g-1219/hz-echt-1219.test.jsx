@@ -8,12 +8,13 @@
 //  ② Lecture incomplète (echtStand({ qualis: null })) ET tâches trouvées : l'en-tête compte les tâches (« 5 eigene Aufgaben offen »)
 //     au-dessus de « Noch nicht vollständig geprüft ». Concept §10.2 (ligne « Mein digitaler Zwilling ») : « Quand la lecture est
 //     incomplète, remplacer le premier message par Eigene Aufgaben noch nicht vollständig geprüft » ; §10.7 : montrer les étapes
-//     exploitables. Même clé ; patch C1 besoins/I161g/mz-kopf/01 (sur la tête nue : I161f est écarté, C1 07:58Z). « Heute zuerst » hors suite : même constat
+//     exploitables. Même clé ; patch C1 besoins/I161g/mz/01 (avec ⓪).
+//  ⓪ (I161f, réuni ici sans son historique) « Mein Zwilling », droits non lus → « Keine eigene Aufgabe offen » (constat) ; clé AN →
+//     « Noch nicht vollständig geprüft » (patch mz/01). « Heute zuerst » hors suite : même constat
 //     (« N eigene Schritte heute offen » au-dessus de « Nicht gelesen: Dossiers ») ; le corriger touche la ligne de BASE 124
 //     (gardée par audit-10-4-suite « la version du compte 1 reste entière ») → RÉSIDUEL, décision du compte 1 (mesuré ici).
 //  Le patch heute-zuerst/01 ne touche que des lignes COMPTE2 (17 et 117, blame 4cf7d4cb31).
-//  La clé et `mitRechten` viennent d'I161f (écarté) : portés au minimum dans ce lot (ansicht/mzRechte/rechteUngelesen.js, déclaré).
-//  Mode I161G_STRENG=1 = l'arbre patché (I161g/mz-kopf/01 + I161g/heute-zuerst/01, rien d'I161f). Porte A61 lue sur le texte
+//  Mode I161G_STRENG=1 = l'arbre patché (besoins/I161g/mz/01 + besoins/I161g/heute-zuerst/01, sur la tête nue). Porte A61 lue sur le texte
 //  (_kern.js, copie de _buehneKern) ; « faul est une fonction » ; écrans montés non vides. Sans paie : ni _rechte.js ni _buehne.jsx
 //  (copies locales _rechteLokal.js et _kern.js) ; à lancer sous scripts/paie-garde.wache.mjs (« [wache] N lectures, 0 paie »). Données INVENTÉES. À lancer seul, --maxWorkers=1, TZ=UTC puis Europe/Berlin.
 // ============================================================
@@ -95,6 +96,24 @@ describe("porte A61 et graphe", () => {
   });
 });
 
+describe("⓪ Mein Zwilling : droits non lus (I161f, réuni)", () => {
+  it("constat (clé AUS) : droits non lus → l'en-tête dit « Keine eigene Aufgabe offen » sous « Rechte nicht gelesen »", () => {
+    const s = mz({ rechte: false });
+    expect(s.text).toContain("Rechte nicht gelesen");
+    expect(s.satz).toMatch(/^Keine eigene Aufgabe offen/);
+  });
+  it("clé AN : droits non lus → « Noch nicht vollständig geprüft » + le motif (STRENG = arbre patché)", () => {
+    const s = mz({ rechte: false, karte: { [ECHT]: "an", [V2_MZ_RECHTE]: "an" } });
+    if (STRENG) {
+      expect(s.satz).toBe("Noch nicht vollständig geprüft");
+      expect(s.text).toContain(RECHTE_GRUND);
+      expect(s.text).not.toMatch(/Keine eigene Aufgabe offen/);
+    } else {
+      expect(s.satz).toMatch(/^Keine eigene Aufgabe offen/);
+    }
+  });
+});
+
 describe("① Heute zuerst : droits non lus", () => {
   it("constat (clé AUS) : droits non lus → « Heute keine eigenen Schritte oder Aufträge offen », le FAUX « rien à faire »", () => {
     const s = hz({ rechte: false });
@@ -165,6 +184,9 @@ describe("② lecture incomplète ET tâches : l'en-tête (concept §10.2)", () 
     schalterLeserSetzen(() => ({ [ECHT]: "an", [V2_MZ_RECHTE]: "an" }));
     expect(mitKopf(m)).toEqual({ ...m, satz: KOPF_UNVOLLSTAENDIG });
     for (const x of [{ ...m, unvollstaendig: null }, { ...m, eigene: 0 }]) expect(mitKopf(x)).toBe(x);
+    const leer = { ...m, eigene: 0, satz: "Noch nicht vollständig geprüft", leer: { text: "Keine eigene Aufgabe offen" } };
+    expect(mitKopf(leer)).toEqual({ ...leer, leer: null });   // lecture incomplète, aucune tâche : la conclusion dépendante est retirée
+    const ganz = { ...leer, unvollstaendig: null }; expect(mitKopf(ganz)).toBe(ganz);
     schalterLeserSetzen(() => ({ [V2_MZ_RECHTE]: "an" }));
     expect(mitKopf(m)).toBe(m);   // echte_daten absente : rien
     expect(RECHTE_GRUND).toMatch(/^Rechte nicht gelesen/);

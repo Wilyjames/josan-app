@@ -98,7 +98,7 @@ const LECTEUR = {
   "fix:v2_ueberwachung_datum_1219": "ansicht/ueberwachung/schalter.js",   // I163d : dates TT.MM.JJJJ de la surveillance ; lecteur strict schalterAn(…) === true
   "fix:v2_fahrer_echt_1219": "anschluss/fahrerEchtSchalter1219.js",   // I160e R09 (RACCORD) : le conducteur quitte le groupe ; lecteur strict schalterAn(…) === true
   "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
-  "fix:v2_mz_rechte_ungelesen_1219": "ansicht/mzRechte/rechteUngelesen.js",   // I161g : clé portée d'I161f (écarté), au minimum ; « Heute zuerst » droits non lus + en-tête MZ (patchs C1 besoins/I161g)
+  "fix:v2_mz_rechte_ungelesen_1219": "ansicht/mzRechte/rechteUngelesen.js",   // I161f + I161g réunis (sans l'historique d'I161f) : MZ et « Heute zuerst » droits non lus, en-tête MZ (patchs C1 besoins/I161g)
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a

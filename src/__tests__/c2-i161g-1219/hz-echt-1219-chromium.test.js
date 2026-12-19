@@ -2,7 +2,7 @@
 //  C2-I161g dans Chromium — « Heute zuerst » (audit104/HeuteZuerst.jsx, fichier du compte 1) et l'en-tête de « Mein Zwilling »
 //  (V2MeinZwilling, zone mz) sous concept:v2_echte_daten_1217 = "an". Lecteur réel simulé : appStandMelden(echtStand()) ; droits
 //  posés (alsProfil, copie locale _rechteLokal.js) ou non lus (rechteLeeren). Clé fix:v2_mz_rechte_ungelesen_1219 « an » ou absente.
-//  Sans les patchs C1 (I161g/mz-kopf/01 + I161g/heute-zuerst/01 ; rien d'I161f) : le constat. I161G_STRENG=1 (arbre patché) :
+//  Sans les patchs C1 (besoins/I161g/mz/01 + besoins/I161g/heute-zuerst/01) : le constat. I161G_STRENG=1 (arbre patché) :
 //  « Eigene Aufgaben noch nicht vollständig geprüft ». Contre-épreuve : droits lus, lecture complète → les tâches comptées.
 //  Règle A61 : la porte appTor remplie par espaces de noms (faul / hatRecht / meineProfile) ; « faul est une fonction » et « écran
 //  monté non vide » vérifiés. Aucune requête réseau, aucune erreur de page.
@@ -133,6 +133,12 @@ describe("I161g · Heute zuerst et l'en-tête MZ, echte_daten « an »", () => {
       expect(b.text.trim().length).toBeGreaterThan(80);
       expect(b.anfragen).toEqual([]); expect(b.fehler).toEqual([]);
     }
+  }, 90000);
+  it("⓪ MZ, droits non lus : clé absente → « Keine eigene Aufgabe offen » ; clé AN → « Noch nicht vollständig geprüft » (STRENG)", async () => {
+    expect((await zeigen({ schirm: "mz", rechte: false })).satz).toMatch(/^Keine eigene Aufgabe offen/);
+    const an = await zeigen({ schirm: "mz", rechte: false, an: true });
+    if (STRENG) expect(an.satz).toBe("Noch nicht vollständig geprüft");
+    else expect(an.satz).toMatch(/^Keine eigene Aufgabe offen/);
   }, 90000);
   it("① Heute zuerst, droits non lus : clé absente → le FAUX « rien à faire » ; clé AN → l'en-tête du concept (STRENG)", async () => {
     expect((await zeigen({ schirm: "hz", rechte: false })).satz).toBe(NICHTS);
