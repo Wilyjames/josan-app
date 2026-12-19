@@ -4,6 +4,8 @@
 Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture, aucun envoi neuf.
 **Rückweg** : clé AUS → `propagation/benachrichtigung.js#signaleBilden` rend exactement ce qu'il rendait hier (banc `propagation/__tests__/audit-1219.test.js` ①).
 
+**Profil** : Erster Empfänger laut Signalkatalog (z. B. Einsatzleitung) handelt bei „Schicht ohne Besetzung“ / „Schwere Meldung“; Eskalation an die Geschäftsführung nach Frist. Kein Lohn. Rechte unverändert.
+
 **Pourquoi** (DOSSIER 12-05, 12-18) : pour « Schicht ohne Besetzung » (`nicht_verfuegbar`, art `ausfall`) et « Schwere Meldung » (`terrain_alarm`, art `arbeitsunfall`), le porteur était le premier profil de la liste copiée du serveur (`SERVER_PROFILE`) : la Geschäftsführung. Or c'est aussi le profil d'escalade, et l'escalade ne part que si ce profil ne réagit pas déjà. L'escalade ne partait donc jamais, et la Einsatzleitung n'était qu'observatrice.
 
 **Ce que fait la clé** (`src/modules/v2/propagation/audit1219.js`, pur) :

@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → le Steuerpult de `planspiel:pupitre_1217` tel quel, à l'octet (rendu), aucune feuille de style de plus, aucune écriture.
 N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
 
+**Profil** : Einstellen der Stufen nur Geschäftsführung (`chefin`, mit Freigabe des Servers); andere Büro-Profile mit Steuerpult sehen „Einstellen: nur die Geschäftsführung.“ ohne Knopf. Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P2) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel. Sur le Planspiel, on doit pouvoir régler tout le système. » Seule la Geschäftsführung règle.
 
 **Ce que fait la clé** (lot P2, RÉGLER) : la barre « Einstellen » du Steuerpult et, sur chaque Ablauf, « Stufe einstellen ».

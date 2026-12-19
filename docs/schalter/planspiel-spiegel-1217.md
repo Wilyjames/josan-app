@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → l'hôte ne pose rien : les ponts restent gris « nicht gemessen », la fiche est celle d'hier, à l'octet. Aucune migration, rien à défaire côté serveur.
 N'agit que là où `concept:planspiel_1215` est « an ».
 
+**Profil** : Nur Geschäftsführung (`chefin`) und Administrator (`master`) im Planspiel — Spiegel der Signale und des Kompass, nur lesend; andere Profile sehen nichts Neues. Rechte unverändert.
+
 **Pourquoi** : plan de travail 17.12, lot A5 (après B4) — la ville lit les envois de signaux et la file du Kompass, en miroir de lecture seule ; les ponts deviennent réels.
 
 **Ce que fait la clé** (aucune lecture neuve, aucune fonction serveur — garde-serveur : le Planspiel n'en ajoute aucune) :

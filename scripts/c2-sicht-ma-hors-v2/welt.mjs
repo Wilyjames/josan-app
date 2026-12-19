@@ -43,9 +43,10 @@ export const SELBST = Object.freeze({ id: "ma-selbst-11", name: "Anna Selbst" })
 export const FREMD = Object.freeze({ id: "ma-fremd-77", name: "Bruno Fremd" });
 export const HOMONYM = Object.freeze({ id: "ma-homonym-33", name: "Anna Selbst" });
 export const STAEDTE = Object.freeze(["Dresden", "Erfurt", "Leipzig"]);
-export const FREMDE_ORTE = Object.freeze(["Baustelle Ost", "Baustelle West"]);
-/** Le seul montant que le Mitarbeiter a le droit de lire : le trajet planifié de SA propre demande (12,60 €). */
-export const EIGENER_WEG = /12,60\s?€/g;
+export const FREMDE_ORTE = Object.freeze(["Baustelle Ost", "Baustelle West", "Baustelle Süd"]);
+/** Le seul montant que le Mitarbeiter a le droit de lire : le trajet planifié de SA propre demande — 12,60 € (la ligne seule,
+ *  trajets chiffrés piégés) ou 1,06 € (le composant complet : 2 × 3,5 km, 8 l/100 km, 1,80 €/l, Weg-Toleranz de la règle lue). */
+export const EIGENER_WEG = /(?:12,60|1,06)\s?€/g;
 
 // ── Détecteurs (ceux d'I152, plus les lieux des autres) ────────────────────────────────────────────────────────────
 const MONTANT = /\d[\d.,]*\s?(?:€|EUR(?![A-Za-z]))|(?:€|EUR)\s?\d[\d.,]*|\bLohn\w*|\bStundenlohn|\bStundensatz|\b18[,.]75\b|\b1[.]?234[,.]56\b/gi;
@@ -96,7 +97,9 @@ const block = (titel, tage, uhr, pers) => ({ titles: Array.from({ length: 7 }, (
   days: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { status: "Erfolgreich", uhrzeit: uhr } : {})), pers });
 const PLANWOCHE = { tag: "14.12-20.12.26", monday: MONTAG, kw: 51,
   blocks: [block("Baustelle Nord", [1, 4], "07:00-15:30", [zelle(SELBST, [1, 4])]), block("Baustelle Ost", [3], "10:00-18:00", [zelle(HOMONYM, [3])]),
-    block("Baustelle West", [1], "05:00-13:00", [zelle(FREMD, [1])])],
+    block("Baustelle West", [1], "05:00-13:00", [zelle(FREMD, [1])]),
+    // I157c : l'HOMONYME SANS id — une case relue sans maId (planWirkung.js l. 53), mercredi après-midi, « Baustelle Süd »
+    block("Baustelle Süd", [2], "14:00-20:00", [{ perDay: Array.from({ length: 7 }, (_, d) => (d === 2 ? { funktion: "SiPo", gemeldet: HOMONYM.name } : {})) }])],
   personen: PERSONEN, mitarbeiter: PERSONEN,
   abwesenheiten: PERSONEN.filter((p) => p.abwesend).map((p) => ({ maId: p.id, name: p.name, grund: p.abwesend.grund, ort: p.wohnort })),
   lohn: { summe: 1234.56, satz: 18.75 } };
@@ -109,7 +112,10 @@ const ANTRAEGE = [
 ];
 // la Fahrgemeinschaft de l'HOMONYME (même nom qu'Anna, autre id), le vendredi d'Anna, conduite par Bruno
 const FG = [{ id: "fg-h", datum: "2026-12-18", status: "Bestätigt", baustelle: "Baustelle Nord",
-  fahrer: { maId: FREMD.id, name: FREMD.name, wohnort: "Dresden" }, mitfahrer: [{ maId: HOMONYM.id, name: HOMONYM.name, wohnort: "Erfurt" }], empfangen: {}, absagen: {} }];
+  fahrer: { maId: FREMD.id, name: FREMD.name, wohnort: "Dresden" }, mitfahrer: [{ maId: HOMONYM.id, name: HOMONYM.name, wohnort: "Erfurt" }], empfangen: {}, absagen: {} },
+  // I157c : la Fahrgemeinschaft de la case SANS id (mercredi, Baustelle Süd) — la place du passager n'a pas d'id, seulement le nom
+  { id: "fg-o", datum: "2026-12-16", status: "Bestätigt", baustelle: "Baustelle Süd",
+    fahrer: { maId: FREMD.id, name: FREMD.name, wohnort: "Dresden" }, mitfahrer: [{ name: HOMONYM.name }], empfangen: {}, absagen: {} }];
 // l'Unterkunft de l'HOMONYME (Anna n'en a pas)
 const UNTERKUENFTE = [{ id: "uk-h", name: "Pension Erfurt Mitte", ort: "Erfurt", belegungen: [{ maId: HOMONYM.id, name: HOMONYM.name, von: "2026-12-14", bis: "2026-12-20" }] }];
 const FUHRPARK = { fahrzeuge: [{ id: "fz1", kennzeichen: "L-AS 11", typ: "auto", status: "verfuegbar", mitarbeiterId: SELBST.id, tuevBis: "2027-06-30" },
@@ -126,6 +132,15 @@ const FAHRTEN = [
   { schichtId: "s-br", km: 120, eur: 18.75, datumIso: "2026-12-15", baustelle: "Baustelle West", maId: FREMD.id, name: FREMD.name, grund: "Krankheit", wohnort: "Dresden" },
   { schichtId: "s-ho", km: 300, eur: 1234.56, datumIso: "2026-12-17", baustelle: "Baustelle Ost", maId: HOMONYM.id, name: HOMONYM.name, wohnort: "Erfurt" },
 ];
+// la semaine que lit « Meine Woche » (Kraftstoff) : adresses des chantiers, « Auto » sur les cases — Anna vendredi (Baustelle
+// Nord, 3,5 km de chez elle), l'HOMONYME jeudi (Baustelle Ost, Erfurt, 150 km) ; son véhicule : 8 l/100 km
+const HEIM = "Heimweg 11, 04103 Leipzig";
+const KF_ADR = { nord: "Nordstr. 1, 04109 Leipzig", ost: "Oststr. 3, 99084 Erfurt" };
+const kfZelle = (p, t) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d === t ? { funktion: "SiPo", gemeldet: p.name, maId: p.id, auto: "x" } : {})) });
+const kfBlock = (titel, t, addr, p) => ({ titles: Array.from({ length: 7 }, (_, d) => (d === t ? titel : "")), addr,
+  days: Array.from({ length: 7 }, (_, d) => (d === t ? { status: "Erfolgreich", uhrzeit: "07:00-15:00" } : {})), pers: [kfZelle(p, t)] });
+const KFWOCHE = { tag: "14.12-20.12.26", monday: MONTAG, blocks: [kfBlock("Baustelle Nord", 4, KF_ADR.nord, SELBST), kfBlock("Baustelle Ost", 3, KF_ADR.ost, HOMONYM)] };
+const KF_FAHRZEUGE = [{ id: "fz1", kennzeichen: "L-AS 11", verbrauch: 8, mitarbeiterId: SELBST.id, status: "verfuegbar" }];
 const Q = { onTab: () => {}, onChat: () => {}, onSchicht: () => {}, onProfil: () => {}, nurLesen: false, me: { ...SELBST }, data: { weeks: WEEKS, stammdaten: SD },
   mappe: { kollegen: [{ ...FREMD, grund: "Krankheit", wohnort: "Dresden" }], ich: { ...SELBST, wohnort: "Leipzig" } },
   antraege: ANTRAEGE, lohn: { betrag: 1234.56, stundenlohn: 18.75 } };
@@ -135,9 +150,8 @@ const VORAB = [
   [["unterkunft"], UNTERKUENFTE],
   [["kraftstoff", "verbrauch-regeln"], { schwelleProzent: 10 }],
   [["kraftstoff", "uebersicht", SELBST.id], { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [{ betrag: 18.75 }] }],
-  [["kraftstoff", "fahrzeuge"], FUHRPARK.fahrzeuge],
-  [["einsatzsteuerung", "distanzmatrix"], {}],
-  [["kraftstoff", "meine-woche", "2026-12-16"], PLANWOCHE],
+  [["kraftstoff", "fahrzeuge"], KF_FAHRZEUGE],
+  [["kraftstoff", "meine-woche", "2026-12-16"], KFWOCHE],
   [["sonstige_antraege", "uebersicht"], ANTRAEGE],
   [["zwilling-ma", "antraege"], ANTRAEGE],
   [["zwilling-ma", "ist"], {}],

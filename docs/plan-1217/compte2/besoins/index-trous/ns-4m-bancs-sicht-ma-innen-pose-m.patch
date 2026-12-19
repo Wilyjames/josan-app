@@ -1,0 +1,63 @@
+diff --git a/src/__tests__/c2-sicht-ma/sicht-ma-innen.test.js b/src/__tests__/c2-sicht-ma/sicht-ma-innen.test.js
+index 102b2a18ab..45aeff924e 100644
+--- a/src/__tests__/c2-sicht-ma/sicht-ma-innen.test.js
++++ b/src/__tests__/c2-sicht-ma/sicht-ma-innen.test.js
+@@ -12,8 +12,8 @@
+ //
+ // ① `it` (vert) : ce qui est SAIN aujourd'hui — noms (« Du » seulement), motif, ville, montant ne sortent pas ;
+ // ② `it` « constat » (vert) : la fuite d'aujourd'hui, mesurée ;
+-// ③ `it.fails` « attendu » (vert tant que la fuite existe). Version rouge : C2_ROUGE=1 (chaque cas tombe sur sa fuite).
+-//    Le jour du correctif (compte 1), le cas « attendu » passe au rouge : retirer `.fails`, et le « constat » avec.
++// ③ « attendu » : C2-PATCH-NURSELBST (I34) a fermé M1–M9 (aide nurSelbst de _innen.js, par id) : `.fails` retiré, « constat » retiré.
++//    Plus de version rouge : chaque « attendu » est un `it` vert, et « siens » prouve que le MA garde ce qui est à lui.
+ import { describe, it, expect } from "vitest";
+ import { lesenInnenAntraege, ANSICHTEN as A_ANTR } from "../../modules/planspiel1215/lesen/innen/antraege.js";
+ import { lesenInnenWochenplan, ANSICHTEN as A_PLAN } from "../../modules/planspiel1215/lesen/innen/wochenplan.js";
+@@ -25,7 +25,6 @@ import { lesenInnenUnterkunft, ANSICHTEN as A_UK } from "../../modules/planspiel
+ import { lesenInnenVerwaltung, ANSICHTEN as A_VW } from "../../modules/planspiel1215/lesen/innen/verwaltung.js";
+ import { lesenInnenMaterial, ANSICHTEN as A_MAT } from "../../modules/planspiel1215/lesen/innen/material.js";
+ 
+-const fall = process.env.C2_ROUGE ? it : it.fails;
+ const HEUTE = "2026-12-16";                       // mercredi, KW51 (14.12–20.12)
+ 
+ const LEUTE = [
+@@ -106,21 +105,26 @@ describe("C2-SICHT-MA · lecteurs innen du Planspiel, appelés par un compte Mit
+   };
+   for (const [datei, fn, ansichten, quellen] of LESER) {
+     const [marke] = FUITES[datei];
+-    it(`constat ${datei} : le compte MA reçoit des objets ou des liens d'autres personnes (m2, m3 homonyme)`, () => {
+-      const f = fremd(alsMa(fn, ansichten, quellen));
+-      expect(f.length).toBeGreaterThan(0);
+-      expect(f.join(" | ")).toContain(marke);
+-    });
+-    fall(`attendu ${datei} : un compte Mitarbeiter ne reçoit rien d'une autre personne`, () => {
++    it(`attendu ${datei} : un compte Mitarbeiter ne reçoit rien d'une autre personne (fuite d'avant : ${marke})`, () => {
+       expect(fremd(alsMa(fn, ansichten, quellen))).toEqual([]);
+     });
++    it(`attendu ${datei} : un compte Mitarbeiter sans \`selbst\` ne reçoit rien d'aucune personne`, () => {
++      const r = fn(welt(quellen), { profil: "mitarbeiter", selbst: null, heute: HEUTE, rechte: [...ansichten] });
++      expect((r.links || []).filter((l) => /^mitarbeiter:/.test(String(l.nach)))).toEqual([]);
++    });
+   }
+ 
+-  it("constat antraege.js : l'absence du collègue sort (titel « Abwesenheit », lien vers m2) — sans motif", () => {
+-    const r = alsMa(lesenInnenAntraege, A_ANTR, ["antraege", "mitarbeiter", "signale"]);
+-    const o = r.objekte.find((x) => x.id === "antrag:x2");
+-    expect(o && o.titel).toBe("Abwesenheit");
+-    expect(r.links).toContainEqual({ von: "antrag:x2", nach: "mitarbeiter:m2", art: "beantragt_von" });
+-    expect(JSON.stringify(r)).not.toContain("Krank");
+-  });
++  // ── « siens » : le filtre est par id, le MA garde ce qui est à lui (et pas l'homonyme m3) ─────────────────────────
++  const SIENS = {
++    "antraege.js": ["antrag:x1", "beantragt_von"], "wochenplan.js": ["sperre:m1-2026-12-15", "gesperrt"],
++    "unterkunft.js": ["belegung:bel1", "fuer"], "verwaltung.js": ["dokument:d1", "von"], "material.js": ["bewegung:bw1", "empfaenger"],
++  };
++  for (const [datei, fn, ansichten, quellen] of LESER.filter(([d]) => SIENS[d])) {
++    const [id, art] = SIENS[datei];
++    it(`siens ${datei} : ${id} reste, avec son lien vers mitarbeiter:m1`, () => {
++      const r = alsMa(fn, ansichten, quellen);
++      expect(r.objekte.map((o) => o.id)).toContain(id);
++      expect(r.links).toContainEqual({ von: id, nach: "mitarbeiter:m1", art });
++    });
++  }
+ });

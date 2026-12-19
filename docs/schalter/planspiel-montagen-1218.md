@@ -1,5 +1,7 @@
 # Planspiel · MONTAGES 1218 — Zentrale, Quartiere, tampon des sources, catalogue 1217 (côté hôte)
 
+**Profil** : Zentrale nur Leitung (Geschäftsführung `chefin`, Administrator `master`); Knopf „Quartiere“ und Quellen-Stempel für die Büro-Profile mit Planspiel. Nur lesend, Rechte unverändert.
+
 **Clés** (toutes AUS par défaut, lues comme les autres `read_from[…] = "an"`) : `planspiel:quartier_autopilot_1218` (Zentrale E6),
 `planspiel:quartiere_echt_1218` avec `concept:v2_echte_daten_1217` (Quartiere E5), `concept:v2_quellen_1218` (tampon des sources),
 `planspiel:katalog_1217_1218` (catalogue 1217, D1 / D1b). Toutes n'agissent que dans la ville (`concept:planspiel_1215`, profils du

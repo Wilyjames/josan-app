@@ -23,6 +23,7 @@ import crypto from "node:crypto";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
 import { chromiumOeffnen, einSkript } from "../../src/__tests__/mod-gemeinsam-1111/_chromium.js";
 import { reglages, prodKarte, verstoesse, WELT_QUELLE, SELBST, HOMONYM, MA_NUR_ID, MA_ABWESEND, ETEINTES, V2_AN_PROD } from "./welt.mjs";
@@ -30,7 +31,10 @@ import { reglages, prodKarte, verstoesse, WELT_QUELLE, SELBST, HOMONYM, MA_NUR_I
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const R = reglages();
 const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
-const MIT_KLAUSEL = fs.existsSync(path.join(process.cwd(), "src/lib/maNurId1219.js"));   // arbre fusionné (les 2 branches) ?
+const MIT_KLAUSEL = fs.existsSync(path.join(process.cwd(), "src/modules/maHeute/nurIch1219.js"));   // I157c : la clé unique est dans l'arbre ?
+// I157c : la branche fondue ne porte PAS fix:assistent_ma_abwesend_1219 (I151c) ; sans elle, « an-abwesend » = PROD et « an-beide »
+// = « an-nur-id ». Les attentes propres à cette clé (le motif, et le « tout corrigé » des deux ensemble) ne valent que si elle est là.
+const MIT_ABWESEND = (() => { try { return execSync(`git grep -l "${MA_ABWESEND}" -- src`, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() !== ""; } catch { return false; } })();
 const REF_DATEI = path.join(HIER, "referenz-basis.json");
 const JOSAN = { "josan:wissen_voll_1213": "an", "josan:wissen_kette_1213": "an", "josan:katalog_ziel_1214": "an" };
 
@@ -227,6 +231,7 @@ describe("C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwese
   it("MA (Anna et l'homonyme) · les deux clés AN : 0 motif, 0 montant, 0 ville, personne d'autre, 0 Kopie — sur chaque écran", () => {
     if (!MIT_KLAUSEL) return;   // tête nue (relevé de la référence AUS) : les deux clés n'y existent pas
     for (const f of MA_FAELLE) {
+      if (!MIT_ABWESEND) { for (const sfx of f[0] === "assistent" ? ["", "+josan"] : [""]) { expect(v(f, "an-beide" + sfx).verstoesse.autre, `${fallName(f)} an-beide${sfx}`).toBeUndefined(); expect(v(f, "an-beide" + sfx).sha, `${fallName(f)} an-beide${sfx} = an-nur-id`).toBe(v(f, "an-nur-id" + sfx).sha); } continue; }
       expect(v(f, "an-beide").verstoesse, `${fallName(f)} an-beide`).toEqual({});
       if (f[0] === "assistent") expect(v(f, "an-beide+josan").verstoesse, `${fallName(f)} an-beide+josan`).toEqual({});
     }
@@ -235,6 +240,7 @@ describe("C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwese
     if (!MIT_KLAUSEL) return;   // tête nue (relevé de la référence AUS) : les deux clés n'y existent pas
     for (const f of MA_FAELLE) for (const rn of ["an-nur-id", "an-abwesend"]) for (const suffix of f[0] === "assistent" ? ["", "+josan"] : [""]) {
       const an = v(f, rn + suffix).verstoesse, prod = v(f, "prod" + suffix).verstoesse;
+      if (rn === "an-abwesend" && !MIT_ABWESEND) { expect(v(f, rn + suffix).sha, `${fallName(f)} ${rn}${suffix} = PROD (clé absente de l'arbre)`).toBe(v(f, "prod" + suffix).sha); continue; }
       for (const r of KORRIGIERT[rn]) expect(an[r], `${fallName(f)} ${rn}${suffix} : ${r}`).toBeUndefined();
       for (const [r, liste] of Object.entries(an)) for (const x of liste) expect(prod[r] || [], `${fallName(f)} ${rn}${suffix} nouveau ${r}`).toContain(x);
     }

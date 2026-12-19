@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → le Steuerpult tel quel, à l'octet (rendu), aucune écriture.
 N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la ville du Planspiel).
 
+**Profil** : Einstellen des Motors nur Geschäftsführung (`chefin`, mit Freigabe des Servers); andere Büro-Profile mit Steuerpult sehen „Einstellen: nur die Geschäftsführung.“ ohne Knopf. Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P, lot P3) — « Sur le Planspiel, on doit pouvoir régler tout le système, tout le moteur également. C'est ça le but du jumeau numérique. » Seule la Geschäftsführung règle.
 
 **Ce que fait la clé** (lot P3, RÉGLER LE MOTEUR) : sous la liste des Abläufe, la partie « Motor einstellen ».

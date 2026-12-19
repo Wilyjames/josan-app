@@ -4,6 +4,8 @@
 `src/modules/planspiel1215/host/pupitre/probe.js` (`probeAn`). N'agit que dans le Steuerpult (`planspiel:pupitre_1217` AN) et ses
 réglages (`planspiel:pupitre_regeln_1217`, `_motor_1217`, `_stopp_1217`). Aucune migration, aucune lecture serveur de plus.
 
+**Profil** : Wer im Steuerpult einstellt oder stoppt (Geschäftsführung `chefin`) — sieht vor dem Übernehmen die Probe; andere Profile: nichts Neues. Rechte unverändert.
+
 **Audit** : `docs/plan-1217/audit/AUDIT-09-10.md` (lot P-A ; concept 10.6 l. 812).
 
 **Rückweg** : clé absente ou ≠ "an" → un clic sur une Stufe d'Ablauf, de Bereich ou de Kette pose directement, le Stopp garde son

@@ -23,6 +23,10 @@ import { nichtGelesenText } from "./quelleWort.js";
 import { BUERO } from "../signale.js";   // = BUERO_LISTE du lecteur RPC de la Vernetzung (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
 
 export const NICHT_GELESEN = "nicht gelesen";
+/** GESTEN 1219 (P-48, décision COORD) : « 0 Gesten » écrit en dur n'est pas une lecture. Clé AUS : rien ne change (octet). AN : le lecteur
+ *  rend ce qu'il lit, sinon « nicht gelesen ». Lue dans quellen.karte (readFromKarte, passée par l'hôte à chaque lecteur). */
+export const GESTEN_NULL_SCHALTER = "fix:planspiel_gesten_null_1219";
+export const gestenNullAn = (q) => !!(q && typeof q === "object" && q.karte && typeof q.karte === "object" && q.karte[GESTEN_NULL_SCHALTER] === "an");
 /** La Leitung (chefin, master). */
 export const LEITUNG = Object.freeze(["chefin", "master"]);
 export { BUERO };

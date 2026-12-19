@@ -3,6 +3,8 @@
 **Clé** : `read_from["planspiel:ablauf_innen_1218"]` = "an". AUS par défaut, côté client seulement : aucune fonction serveur neuve, aucune migration, aucune écriture.
 **Rückweg** : clé absente, illisible ou différente de "an" → l'hôte ne monte pas l'intérieur d'un Ablauf ; la liste des Abläufe et le Steuerpult restent ceux d'aujourd'hui, à l'octet (ce lot ne touche aucun fichier de l'hôte).
 
+**Profil** : Büro-Profile im Planspiel: Leitung und Büro sehen das Innere aller 700 Abläufe, andere Profile nur ihre eigenen; nur Lesen, Lohn nur als Titel. Rechte unverändert.
+
 **Pourquoi** : ordre COORD (18.12. 22:31Z) — « un INTÉRIEUR pour CHACUN des 700 Abläufe » : chaque élément du Planspiel est un Planspiel en lui-même (ordre du Chef, 18.12. 19:50 Berlin) ; un seul catalogue, celui du Steuerpult (décision D1, `lesen/ablaeufeKatalog1217.gen.json`).
 
 **Ce que fait la clé** (PLANSPIEL-2 : lecteur et vue ; PLANSPIEL : montage) :

@@ -16,7 +16,7 @@ import path from "node:path";
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const lies = (f) => fs.readFileSync(path.join(HIER, f), "utf8");
 
-export const MA_NUR_ID = "fix:ma_nur_id_1219";
+export const MA_NUR_ID = "ma:sicht_nur_ich_1219";   // I157c : clé unique (décision C1 19.12 05:18Z ; fix:ma_nur_id_1219 abandonnée)
 export const MA_ABWESEND = "fix:assistent_ma_abwesend_1219";
 export const V2_AN_PROD = Object.freeze(["concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "fix:v2_geld_sicht_1218", "fix:v2_lage_null_1219"]);
 export const EXTRAIT = JSON.parse(lies("prod-an-extrait-n.json"));
