@@ -14,7 +14,7 @@
 import { useSyncExternalStore, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { zustandAn, zustandStand, zustandVersion, zustandAbonnieren, faktAlsEintrag } from "../../zwillingZustand/zustand.js";
-import { conceptResteAn } from "./schalter.js"; import { v2A53An } from "../../v2/a53/schalter.js"; import { gemeinsamFiltern } from "./gemeinsamFilter.js";   // A53-2 · E-9 « für mein Profil » : fix:v2_a53_rueckweg_1219 (AUS : la liste d'hier)
+import { conceptResteAn } from "./schalter.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const v2A53An = () => { try { return schalterAn("fix:v2_a53_rueckweg_1219") === true; } catch { return false; } }; import { gemeinsamFiltern } from "./gemeinsamFilter.js";   // A53-2 · E-9 « für mein Profil » : fix:v2_a53_rueckweg_1219 (AUS : la liste d'hier)
 import { netzAllesErledigtWahr } from "./wahrheit.js";
 
 const QUELLE = Object.freeze({ kompass: "Kompass", assistent: "Assistent", ereignis: "Ereignis" });
