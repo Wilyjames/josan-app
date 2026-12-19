@@ -1,4 +1,4 @@
-# josan:auftraege_katalog_1219
+# `josan:auftraege_katalog_1219` — Josan : les phrases-ordres du catalogue SMART → leur ordre ou leur écran
 
 **Clé** : `app_config.read_from["josan:auftraege_katalog_1219"]` = "an" (`schalterAn(K) === true` dans un try/catch : `auftraegeKatalogAn`). Absente, `""`, `"aus"`, `"ein"`, `true`, `"AN"` : AUS. Livrée AUS (clé neuve, 19.12.2026, lot `c3/z1-josan-1219`, reste n°2 de Z1). Aucune migration.
 **Profil** : jedes Profil mit Josan-Assistent. Die Sätze sind die Auftrags-Sätze des SMART-Katalogs („Was kann Josan?“). Josan öffnet nur den Schirm; ein Profil ohne diese Ansicht bekommt die übliche Absage der Navigation, keinen anderen Schirm. Der Mitarbeiter sieht nur sich selbst; seine Sätze ohne Schirm im Katalog bleiben wie gestern.
