@@ -1085,3 +1085,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:13 | c2 I163i | reprise/c2-seul-rolldown-paie-1219 @ 82a63e2866 | greffon rolldown paie (patch C1) : 10 remplacés, 0 chargés |
 | 09:13 | c2 I160j (maj) | reprise/c2-besoins-i160j-1219 @ ec81f27bd9 | rejeu sous wache : 14 prouvés, 12 non prouvés |
 | 09:14 | c2 I169 | reprise/c2-seul-heute-zuerst-reste-1219 @ f69fb26573 | Heute zuerst l.124 (patch C1 01-02) ; architektur n°5 retrait VOULU, banc + §1b corrigés |
+| 09:16 | c2 I160k | reprise/c2-seul-paie-name-i-1219 @ 32300e1ecc | PAIE_NAME /i côté c2 + graphe.mjs ; même train que I160j/01 |
