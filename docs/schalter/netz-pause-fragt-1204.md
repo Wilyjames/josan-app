@@ -1,4 +1,4 @@
-# Schalter `netz:pause_fragt_1204` — die echte Pause: « Automatik pausieren » = alles « fragt vorher »
+# `netz:pause_fragt_1204` — Schalter `netz:pause_fragt_1204` — die echte Pause: « Automatik pausieren » = alles « fragt vorher »
 
 04.12.2026, M10-A10 (Los T11, Branche `m10/a-t11-1204`). Schlüssel **Server UND Client** (`read_from`). Standard AUS
 (Schlüssel fehlt). Nur « an » schaltet ein; fehlt, « aus », « AN », Karte unlesbar: AUS.

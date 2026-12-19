@@ -1,4 +1,4 @@
-# Interrupteur `netz:schritt_ende_1204` — le fil : la fin observée d'un Ablauf démarré par le Netz lance le suivant (lot T1)
+# `netz:schritt_ende_1204` — Interrupteur `netz:schritt_ende_1204` — le fil : la fin observée d'un Ablauf démarré par le Netz lance le suivant (lot T1)
 
 04.12.2026, M10 (grand chantier, agent A5). Branche `m10/a-t1-1204` (base prod ecb654f141 + G2 `m10/zw-eskalation-1204` @70b43c430d).
 Migration `supabase/migrations/20261204200400_netz_schritt_ende.sql`, inverse `supabase/rollback/20261204200400_netz_schritt_ende_inverse.sql`

@@ -29,3 +29,5 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 **À allumer avec** : rien d'obligatoire ; profite à `planspiel:baustellen_1218` et `planspiel:seit_blick_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:jumeau_live_1218' where key = 'read_from';` (le pouls ne redémarre pas au prochain montage).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet relus.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : höchstens eine Neulesung je 2 s nach dem ersten Signal; Zeitgeber 60 s als Netz (siehe oben).
