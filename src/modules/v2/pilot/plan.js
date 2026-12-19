@@ -157,6 +157,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },
   { key: "concept:v2_ecran_lage_1217", phase: "pilot", sieht: LEITUNG, was: "Lage-Zeile" },
   { key: "concept:v2_ecran_lage_voll_1218", phase: "pilot", sieht: LEITUNG, was: "Lage vollständig" },
+  { key: "concept:v2_lage_komplett_1219", phase: "pilot", sieht: LEITUNG, was: "Lage: Einordnung mit Grund, Kette je Einsatz, Was du entscheiden kannst" },
   { key: "concept:v2_warum_1218", phase: "pilot", sieht: LEITUNG, was: "Warum? zu einem Verdikt" },
   { key: "concept:v2_liste_karte_1219", phase: "pilot", sieht: LEITUNG, was: "Liste oder Karte in der Lage" },   // C2-ROUGES-BASE ef0ec17eb0 (partiel, I142) : fiche dans n, seule clé « pilot » du bloc
   { key: "concept:v2_glossar_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Begriffe unter „Experte“ der Lage" },   // I107 ④ (compte 1, A30 : à confirmer, besoins)
