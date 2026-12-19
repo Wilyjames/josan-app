@@ -27,7 +27,9 @@ import { PAKETE } from "./pakete.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const flag = (n) => process.argv.includes("--" + n);
-const PAKET = PAKETE[arg("paket", "P1")];
+// « --paket R0+R1+R2 » : les paquets s'ajoutent (rallumage par étapes, chaque étape sur la précédente).
+const PAKET = (() => { const ids = String(arg("paket", "P1")).split("+"); for (const i of ids) if (!PAKETE[i]) throw new Error(`paquet inconnu : ${i}`);
+  return ids.length === 1 ? PAKETE[ids[0]] : { titel: ids.map((i) => PAKETE[i].titel).join(" + "), schluessel: [...new Set(ids.flatMap((i) => PAKETE[i].schluessel))] }; })();
 if (!PAKET) { console.error("paquet inconnu : " + Object.keys(PAKETE).join(", ")); process.exit(2); }
 const PROFILE = String(arg("profile", "chefin,master,teamleiter,einsatzleiter,verwaltung,mitarbeiter")).split(",");
 const BREITEN = String(arg("breiten", "360,390,414,1280")).split(",").map(Number);
@@ -86,6 +88,7 @@ const SCHIRME_BUERO = [
 const SCHIRME_MA = [{ id: "ma/heute", tab: "heute" }, { id: "ma/plan", tab: "plan" }];
 
 /** Le relevé, DANS la page, limité aux zones V2. (Méthode : scripts/planspiel-1219/visuel-390.mjs, PLANSPIEL-3.) */
+const KOPIE_SPUREN = [["erfunden", /erfunden/giu], ["Kopie", /(?<![\p{L}])Kopie(?![\p{L}])/gu], ["Baustelle A/B/C", /Baustelle [ABC](?![\p{L}\p{N}])/gu], ["id de la copie", /v2·36cd/gu]];
 function relevePage({ mobil }) {
   const zonen = [...document.querySelectorAll("[data-anker^='v2'], [class^='v2'], [class*=' v2']")].filter((z) => !z.parentElement || !z.parentElement.closest("[data-anker^='v2'], [class^='v2'], [class*=' v2']"));
   const sichtbar = (e) => { const s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
@@ -213,6 +216,11 @@ for (const drole of PROFILE) {
       for (const b of s.befunde.filter((x) => !(x.art === "klein" && x.mal === "schrift"))) add({ profil: p, schirm: s.id, art: b.art, anker: b.anker, detail: `${b.mal ? b.mal + " · " : ""}${b.k ? "k=" + b.k + " < " + b.soll + " · " : ""}${b.px != null ? b.px + " px · " : ""}${b.treffer ? "« " + b.treffer + " » · " : ""}${b.mit ? "avec " + b.mit + " · " : ""}${b.cadre ? "sort de " + b.cadre + " (largeur " + b.breite + " px, min-width " + b.minw + ", white-space " + b.ws + ") · " : ""}${b.wo} « ${b.text} »` });
       // Erreur de page : seulement si la base (même profil, sans le paquet) ne l'a pas déjà sur cet écran.
       for (const k of s.konsole.filter((x) => !basis[i].konsole.includes(x))) add({ profil: p, schirm: s.id, art: "erreur de page", anker: "—", detail: k });
+      // HOTFIX7 (incident Kopie 19.12) : avec VISUEL_KOPIE=1, toute trace de la copie de démonstration en plus de la base est relevée.
+      if (process.env.VISUEL_KOPIE) for (const [nom, re] of KOPIE_SPUREN) {
+        const n = (t) => (String(t || "").match(re) || []).length, plus = n(s.text) - n(basis[i].text);
+        if (plus > 0) { const m = String(s.text).match(new RegExp(`.{0,40}(?:${re.source}).{0,30}`, "iu")); add({ profil: p, schirm: s.id, art: "Kopie sichtbar", anker: "—", detail: `${nom} +${plus} « ${m ? m[0] : ""} »` }); }
+      }
       if (breite === 390 && th === "hell") { const bz = basis[i];
         for (const l of lecksZaehlen({ drole, basis: bz.text, an: s.text, maNamen: MA_NAMEN, maSelbst: MA_NAMEN[0] })) add({ profil: p, schirm: s.id, art: "fuite " + l.art, anker: "—", detail: l.detail });
         for (const h of s.http.filter((x) => !bz.http.includes(x))) add({ profil: p, schirm: s.id, art: "HTTP", anker: "—", detail: h }); }
