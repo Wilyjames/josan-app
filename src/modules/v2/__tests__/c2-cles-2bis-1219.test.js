@@ -87,7 +87,6 @@ const LECTEUR = {
   "fix:ereignis_frist_vorwaerts_1219": "sql:supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_nutzen_bilanz_1219": "ansicht/nutzen/schalter.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_zyklus_traeger_1219": "propagation/zyklus.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
-  "fix:n91_euro_1219": "ansicht/euro1219.js",   // N91 : montants v2 « 480,00 € » (fix-n91-euro-1219.md)
   "fix:datum_anzeige_1219": "ansicht/datumAnzeige.js",   // I146c : V2Tafel « Stand », PilotBranche « Gemessen an » en TT.MM.JJJJ
   "fix:sicht_reel_leser_1219": "ansicht/zwilling/reel.js",   // I160b : clé c2 neuve (cfd55347d0, renvoi C1 P-61), fiche fix-sicht-reel-leser-1219.md
   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
@@ -184,7 +183,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(91);   // N91 : + fix:n91_euro_1219 ; I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(90);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });

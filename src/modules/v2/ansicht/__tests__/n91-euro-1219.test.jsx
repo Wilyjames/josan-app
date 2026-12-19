@@ -18,7 +18,15 @@ let GOLD = null;
 function goldBerechnen() {
   const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }).trim();
   let basis;
-  try { basis = git("merge-base", "HEAD", "origin/reprise/pose-1218-n-essai"); } catch { throw new Error("NON PROUVÉ : origin/reprise/pose-1218-n-essai absent (git fetch origin reprise/pose-1218-n-essai)"); }
+  // Base = le PARENT du commit qui ajoute euro1219.js (le plus ancien). Jamais AUS contre AUS : si la base porte déjà euro1219.js → NON PROUVÉ.
+  try {
+    const ajouts = git("log", "--diff-filter=A", "--format=%H", "HEAD", "--", "src/modules/v2/ansicht/euro1219.js").split("\n").filter(Boolean);
+    if (!ajouts.length) throw new Error("kein Ajout");
+    basis = git("rev-parse", `${ajouts[ajouts.length - 1]}^`);
+  } catch { throw new Error("NON PROUVÉ : commit d'ajout de euro1219.js ou son parent introuvable (clone superficiel ? git fetch --unshallow)"); }
+  let schonDa = true;
+  try { git("cat-file", "-e", `${basis}:src/modules/v2/ansicht/euro1219.js`); } catch { schonDa = false; }
+  if (schonDa) throw new Error("NON PROUVÉ : la base contient déjà euro1219.js (AUS contre AUS)");
   const wt = fs.mkdtempSync(path.join(os.tmpdir(), "n91-basis-"));
   try {
     git("worktree", "add", "-q", "--detach", wt, basis);
@@ -128,6 +136,13 @@ describe("③ AN : « 480,00 € »", () => {
     const aus = alleEuro(GOLD).length;
     const an = alleEuro(AN()).length;
     expect(an).toBe(aus);
+  });
+});
+
+describe("④-bis contre-épreuve de la base", () => {
+  it("la base de l'or ne porte pas euro1219.js : l'or n'est pas le rendu du lot", () => {
+    expect(GOLD).toBeTruthy();
+    mit("an"); expect(ausgabe().krise1640).not.toBe(GOLD.krise1640);
   });
 });
 
