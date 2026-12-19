@@ -80,6 +80,9 @@ begin
   v_key := public.app_state_grundschluessel(new.key);
   if v_key not in ('state:unterkunft', 'state:fuhrpark') then return new; end if;
   if not public.exklusiv_a4_an() then return new; end if;
+  -- Deux demandes concurrentes sur la même clé passent l'une après l'autre (verrou de transaction, libéré au commit/rollback) :
+  -- la seconde relit la ligne écrite par la première (v_alt ci-dessous) et voit le conflit.
+  perform pg_advisory_xact_lock(hashtext('exklusiv_a4:' || v_key));
   begin v_neu := new.value::jsonb; exception when others then return new; end;
   -- l'ancien : OLD sur un UPDATE ; sur un INSERT, la ligne déjà là (un upsert « insert … on conflict do update » passe
   -- d'abord par le BEFORE INSERT : sans cela, un doublon ANCIEN y paraîtrait neuf)
@@ -110,3 +113,12 @@ revoke all on function public.app_state_exklusiv_a4() from public, anon, authent
 drop trigger if exists trg_42_exklusiv_a4 on public.app_state;
 create trigger trg_42_exklusiv_a4 before insert or update of value on public.app_state
   for each row execute function public.app_state_exklusiv_a4();
+
+-- la Probe de la porte directe porte les mêmes BEFORE que app_state (règle de 20261103171100)
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then   -- monde sans 20261103171100 : pas de Probe
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;

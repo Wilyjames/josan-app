@@ -52,7 +52,12 @@ describe("A4 · ① le fichier", () => {
     expect(code).not.toMatch(/\b(create|drop|truncate|alter)\s+table\b|\bdelete\s+from\b|\binsert\s+into\b|\bupdate\s+public\./i);
     expect(code).toMatch(/create trigger trg_42_exklusiv_a4 before insert or update of value on public\.app_state/);
     expect(code).not.toMatch(/\(\?<[!=]/);
+    expect(code).toMatch(/pg_advisory_xact_lock\(hashtext\('exklusiv_a4:' \|\| v_key\)\)/);   // deux demandes concurrentes : l'une après l'autre
     expect(INV).toMatch(/drop trigger if exists trg_42_exklusiv_a4/);
+    // la Probe de la porte directe suit app_state (règle de 20261103171100) — aller ET retour, la sonde partie avant les fonctions
+    expect(code).toMatch(/perform public\.dokumente_probe_wachen_angleichen\(\)/);
+    expect(INV.indexOf("dokumente_probe_wachen_angleichen")).toBeGreaterThan(-1);
+    expect(INV.indexOf("dokumente_probe_wachen_angleichen")).toBeLessThan(INV.indexOf("drop function if exists public.app_state_exklusiv_a4"));
   });
 });
 
