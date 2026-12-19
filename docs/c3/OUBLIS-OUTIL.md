@@ -11,7 +11,7 @@ node --import <chemin>/paie-garde.wache.mjs scripts/c3-oublis/oublis.mjs [--md] 
 Défauts : prod = 1re ligne de `docs/plan-1217/PROD-SHA` sur `origin/reprise/plan-1217` ; essai = `origin/reprise/pose-1218-n-essai` ; depuis = 2026-12-12. Durée ≈ 5 min (≈ 1300 branches).
 
 ## Ce qu'il calcule
-Pour chaque branche `origin/*` (dernier commit ≥ depuis ; bus et essai exclus) : ancêtre de la prod ? de l'essai ? sinon `git cherry` vs essai (+ / −) et « fichiers ≠ essai » (fichiers changés par la branche depuis sa base commune avec l'essai, hors paie, qui diffèrent encore de l'essai).
+Pour chaque branche `origin/*` (dernier commit ≥ depuis ; bus et essai exclus) : ancêtre de la prod ? de l'essai ? sinon le nombre de commits hors essai (`git rev-list --count`, sans contenu ; `git cherry` écarté car son patch-id porte sur le diff entier) vs essai (+ / −) et « fichiers ≠ essai » (fichiers changés par la branche depuis sa base commune avec l'essai, hors paie, qui diffèrent encore de l'essai).
 
 Verdicts reconnus (lus par `git show <bus>:docs/plan-1217/<fichier>`) :
 - `compte3/VERDICTS-OUBLIES.md` et `compte3/verdicts/*.md` : ligne `| branche | sha | verdict | …` avec verdict non vide ;
@@ -28,7 +28,7 @@ Verdicts reconnus (lus par `git show <bus>:docs/plan-1217/<fichier>`) :
 Jamais lue. Chaque nom est testé par `estPaie` (`PAIE_NAME /i || /(^|\/)lohn/i`) AVANT toute lecture ; chaque `git diff` / `git grep` porte les exclusions complètes (`:(exclude,icase,glob)**/lohn*`, `**/lohn*/**`, `src/modules/lohn`, `src/lib/woche.js` + les autres noms des règles). Un fichier de paie d'une branche n'est ni compté ni nommé.
 
 ## Banc
-`scripts/c3-oublis/__tests__/oublis.test.mjs` — dépôt git temporaire, branches factices (6 tests : classement, faux verdicts, cherry/fichiers/paie, `--cles`, sortie `--md`, contre-épreuves). Exige le surveillant (NODE_OPTIONS). Contre-épreuve manuelle faite : classement saboté → 4/6 rouges.
+`scripts/c3-oublis/__tests__/oublis.test.mjs` — dépôt git temporaire, branches factices (6 tests : classement, faux verdicts, commits/fichiers/paie, `--cles`, sortie `--md`, contre-épreuves). Exige le surveillant (NODE_OPTIONS). Contre-épreuve manuelle faite : classement saboté → 4/6 rouges.
 
 ## Relevé du jour
 `docs/c3/oublis-1219-1108.md` (11:08Z / 12:08 Berlin) : 1311 branches · dedans essai 904 · dedans prod 5 · verdict 352 · **PÉRIMÉ 22 · SANS VERDICT 28** · clés : 347 lues, 1 sans registre (`fix:planspiel_texte_1219`).
