@@ -3,7 +3,7 @@
 //  VRAI composant (lecture par la RPC injectée, garde du bureau), 390 et 1280, clair et sombre. Contrôles : les trois colonnes,
 //  les deux coûts « Preis nicht festgelegt », aucun montant, aucun id technique, la chronique datée TT.MM.JJJJ HH:MM, le choix
 //  du dossier par sa date ; pas de défilement en largeur, aucune requête réseau, aucune erreur. Sans profil du bureau : aucun
-//  appel, « nicht freigegeben ». Captures si V2_CAPTURES=<dossier>.
+//  appel, rien rendu (relecture K-ROUGES-A). Captures si V2_CAPTURES=<dossier>.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -82,12 +82,11 @@ describe("K-KRISE-ECHT · 16:40 sur un dossier réel dans Chromium", () => {
       await page.context().close();
     }, 180000);
   }
-  it("sans profil du bureau : aucun appel, « nicht freigegeben », aucune colonne", async () => {
+  it("sans profil du bureau (Mitarbeiter, clé AN) : rien rendu, aucun appel", async () => {
     const page = await seite({ breite: 390, dunkel: false });
     await page.evaluate(() => window.__zeigen(false));
-    await page.locator("[data-v2-krise-echt]", { hasText: "nicht freigegeben" }).waitFor();
-    expect(await page.locator("[data-v2-krise-echt]").innerText()).toBe("nicht freigegeben");
-    expect(await page.locator("[data-spalte]").count()).toBe(0);
+    await page.waitForTimeout(400);
+    expect(await page.locator("#wurzel").innerHTML()).toBe("");
     expect(await page.evaluate(() => window.__aufrufe)).toBe(0);
     expect(page.fehler).toEqual([]);
     await page.context().close();

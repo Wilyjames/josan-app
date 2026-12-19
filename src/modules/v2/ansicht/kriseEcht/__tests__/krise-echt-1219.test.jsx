@@ -18,7 +18,7 @@ import { V2_KRISE_VOLL } from "../../krise/schalter.js";
 import { kriseVollDazu } from "../../krise/Krise1640.jsx";
 import { kriseEchtDazu } from "../kriseEchtHost.jsx";
 import { V2_KRISE_ECHT_SCHALTER, kriseEchtAn, bild1640Echt, chronikEcht, belastungEcht, lesbar, PREIS_TEXT, leseSatz } from "../kriseEcht1219.js";
-import { KriseEchtAnsicht, kriseEchtLesen } from "../KriseEcht1640.jsx";
+import { KriseEchtAnsicht, KriseEcht1640, kriseEchtLesen } from "../KriseEcht1640.jsx";
 
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
@@ -204,5 +204,19 @@ describe("⑧ la vue et la lecture", () => {
     expect(r1.lief).toBe(true);
     expect(appels).toEqual([["zwilling_entscheidungen_lesen", { p_id: null }]]);
     expect((await kriseEchtLesen({ rpc: async () => { throw new Error("x"); }, buero: () => true })).lief).toBe(false);
+  });
+});
+
+describe("⑨ relecture K-ROUGES-A : un compte Mitarbeiter (non bureau) ne voit RIEN, clé AN", () => {
+  it("MA + clé AN → rendu vide (ni carte titrée, ni « nicht freigegeben ») ; lecture refusée → rendu vide aussi", () => {
+    karte(AN);
+    const appels = [];
+    const ma = { rpc: async (...a) => { appels.push(a); return []; }, buero: () => false, jetzt: () => JETZT };
+    expect(r(h(KriseEcht1640, { dienste: ma }))).toBe("");
+    expect(r(h(KriseEcht1640, { dienste: { ...ma, buero: () => { throw new Error("x"); } } }))).toBe("");
+    expect(r(h(KriseEchtAnsicht, { lesung: { lief: false, grund: "kein_recht" } }))).toBe("");
+    expect(r(h(KriseEchtAnsicht, { lesung: { lief: true, dossiers: [], grund: "nicht_buero" } }))).toBe("");
+    expect(appels).toEqual([]);
+    expect(r(h(KriseEcht1640, { dienste: { ...ma, buero: () => true } }))).toContain("v2.krise.echt.1640");   // contre-épreuve : bureau → la carte
   });
 });

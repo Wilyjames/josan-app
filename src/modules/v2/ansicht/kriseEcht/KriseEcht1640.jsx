@@ -29,6 +29,11 @@ export const ECHTE_DIENSTE = Object.freeze({ rpc: echtesRpc, buero: zwillingBuer
 
 const MAX_LISTE = 5;
 
+/** Le compte est-il du bureau ? (garde injectée ; erreur ou absence → non). */
+export const istBuero = (dienste) => { try { return typeof dienste.buero === "function" && dienste.buero() === true; } catch { return false; } };
+/** La lecture dit « pas du bureau » (garde client ou serveur F50). */
+const ohneBuero = (l) => !!l && (l.grund === "kein_recht" || l.grund === "nicht_buero");
+
 /** La lecture des dossiers (lecture seule, garde du bureau toujours passée). → { lief, dossiers?, grund? } */
 export async function kriseEchtLesen(dienste = ECHTE_DIENSTE) {
   try { return await dossierLesen(null, { rpc: dienste.rpc, buero: dienste.buero, bueroProfile: BUERO_PROFILE }); }
@@ -37,6 +42,7 @@ export async function kriseEchtLesen(dienste = ECHTE_DIENSTE) {
 
 /** La vue (sans lecture ni horloge) : `lesung` = le résultat de kriseEchtLesen ; null = lecture en cours. */
 export function KriseEchtAnsicht({ lesung = null, wahl = null, jetzt = null, onWahl = () => {} }) {
+  if (ohneBuero(lesung)) return null;   // relecture K-ROUGES-A : un profil non bureau ne voit RIEN (pas même la carte titrée)
   const satz = leseSatz(lesung);
   const liste = lesung && lesung.lief && Array.isArray(lesung.dossiers) ? lesung.dossiers.slice(0, MAX_LISTE) : [];
   const start = Math.max(0, liste.findIndex((d) => d && d.phase !== "verworfen"));
@@ -93,11 +99,14 @@ export function KriseEchtAnsicht({ lesung = null, wahl = null, jetzt = null, onW
 export function KriseEcht1640({ dienste = ECHTE_DIENSTE }) {
   const [lesung, setLesung] = useState(null);
   const [wahl, setWahl] = useState(null);   // null : le plus récent qui n'est pas verworfen
+  const buero = istBuero(dienste);
   useEffect(() => {
+    if (!buero) return undefined;   // non bureau : aucune lecture
     let aktiv = true;
     kriseEchtLesen(dienste).then((r) => { if (aktiv) setLesung(r); });
     return () => { aktiv = false; };
-  }, [dienste]);
+  }, [dienste, buero]);
+  if (!buero) return null;   // relecture K-ROUGES-A : Mitarbeiter (nicht_buero) → rien, dès le premier rendu
   return <KriseEchtAnsicht lesung={lesung} wahl={wahl} jetzt={dienste.jetzt()} onWahl={setWahl} />;
 }
 
