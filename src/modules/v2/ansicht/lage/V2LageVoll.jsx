@@ -17,7 +17,7 @@ import { v2DossierAn } from "../schalter.js";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
-import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
+import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx"; import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   // fix:v2_selbst_lesen_1219
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → pas de Simulation sur la copie */
 import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
@@ -146,11 +146,12 @@ export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
+  const selbst = useSelbstStand(stand, leser);   // fix:v2_selbst_lesen_1219 AN, sans plan : l'état des sources lues par la V2 elle-même (AUS : null)
   const quelle = useMemo(() => datenWahl({
     an: () => an,
     fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }),
     echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);
-      return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {} }; },
-  }).daten, [an, stand, leser]);
+      return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: (selbst && selbstQuellen(selbst, leser, { heute: tag })) || l.quellen || {} }; },
+  }).daten, [an, stand, leser, selbst]);
   return <LageVollAnsicht quelle={quelle} kette={r ? r.kette : null} einsaetze={r && Array.isArray(r.einsaetze) ? r.einsaetze : null} heute={heute} onGehZu={onGehZu} dossierAn={v2DossierAn()} />;
 }
