@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx b/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx
+index 9269112eb0..36cd55487d 100644
+--- a/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx
++++ b/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx
+@@ -30,7 +30,7 @@ const WURZEL = path.resolve(__dirname, "../../../../../..");
+ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+ const BASIS = "76c59a76b5";   // reprise/pose-1217-k au départ de la fenêtre
+ const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+-import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
++import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../../__tests__/_leitstandErgaenzungen.js"; import { APP, appOhneErgaenzungen } from "../../../__tests__/_appErgaenzungen.js";   /* C2-ROUGES-N-RESTE (I92) : compléments nommés de App.jsx (R7-FIX) */   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
+ const WC = (s) => s.split("\n").length;
+ const karte = (k) => schalterLeserSetzen(() => k);
+ afterEach(() => schalterLeserSetzen(null));
+@@ -239,7 +239,7 @@ describe("⑤ gardes", () => {
+   it("hôtes : une ligne existante complétée, aucune ligne ajoutée", () => {
+     for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
+     expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
+-    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(lies(p), p).toBe(basis(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
++    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(p === APP ? appOhneErgaenzungen(lies(p)) : lies(p), p).toBe(basis(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
+   });
+   it("aucune écriture, aucun envoi, aucune notification, aucune affectation ; aucune paie, aucun supabase", () => {
+     for (const p of dateien) {
