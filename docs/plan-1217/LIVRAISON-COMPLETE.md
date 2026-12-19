@@ -1075,3 +1075,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:01 | c2 I163g | reprise/c2-seul-vsk-reste-1219 @ af1365ef17 | R59 niveaux 1–5 GETESTET-PRÊT ; 0 VERT-SUR-KOPIE restant |
 | 09:01 | c2 I161g (maj) | reprise/c2-seul-i161g-1219c @ 0f28f93f8d | sans conflit sur la tête |
 | 09:03 | c2 I148n | reprise/c2-seul-audit-fiches-1219 @ ca6530bccf | audit des fiches c2 : 72/72 ; 4 fiches de branches à corriger (I170) |
+| 09:06 | c2 I146g | reprise/c2-seul-von-profil-1219 @ cbe8f6a071 | von_profil 'chefin' en dur : patch migration 506322 (trace seulement) ; avant fix:selbst_recht_1219 AN |
