@@ -75,11 +75,13 @@ describe("concept 16.1 · §1b règles de couches, sur les imports réels", () =
       // constantes EINSPRUCH_STUNDEN, STANDARD_STUFE, HORIZONTE) ; + ressourcen → personal (F30 cc7122dbab, fusion 25 : personSchluessel).
       // QUELLEN (19.12) : + gedaechtnis → propagation (COMPTE2 I161 fea5550e9b, gedaechtnis/lesen/rechnungenEcht.js : constante GELD_PROFILE seule ;
       // propagation → kern, donc aucun cycle). anschluss/ n'est pas un moteur : vertretungSicht1219.js → propagation n'entre pas ici.
+      // I169 (19.12) : − gedaechtnis → propagation — COMPTE2 912973fd03 (reinheit-r25, fusion e33b62a2b4) a déplacé rechnungenEcht.js dans
+      // ansicht/rechnungen/ (écran, hors moteurs) : l'arête n'existe plus (rouge depuis e33b62a2b4, banc périmé par course avec 783ba0d491).
       // propagation → ausfuehrung N'EST PAS ajouté : règle 4 (C2-SIGNALE-CYCLE F3 63d843c1ca, fusion 25, propagation/zyklus.js) — le fichier doit changer.
       kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["autonomie", "kern", "zeit"], propagation: ["kern"], ressourcen: ["kern", "personal"],
       personal: ["kern", "ziel"], ziel: ["kern", "modell", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
       szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["autonomie", "dossier"],
-      modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "propagation", "zeit"],
+      modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "zeit"],
       autonomie: [],
     });
   });
