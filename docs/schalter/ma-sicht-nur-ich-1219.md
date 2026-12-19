@@ -36,3 +36,14 @@ Mettre la clé sur AUS (ou la retirer) dans `app_config.read_from` : au prochain
 * `scripts/c2-sicht-ma-hors-v2/sicht-ma-hors-v2.chromium.test.mjs` : chaque réglage (PROD, C2, C2 + Tagesbericht, C2 + Dein
   Stand, C2 + Dein Stand « tout visible ») passe deux fois. Clé AUS, les fuites ci-dessus EXACTEMENT. Clé AN, aucune. 390/1280.
 * `scripts/c2-sicht-ma-hors-v2/nur-ich.test.mjs` : AUS = même référence ; règle de l'id.
+
+## Règle §2bis du compte 2 (complément I154d, 19.12.2026)
+**Profil** : nur der Mitarbeiter, in seiner eigenen Ansicht (Mein Zwilling, Dein Stand); er sieht nur sich selbst. Disponent, Geschäftsführung und Administrator sehen keinen Unterschied.
+
+**Rückweg** : Schlüssel auf AUS setzen (oder aus `app_config.read_from` entfernen) — die App ist beim nächsten Rendern wieder identisch (unverändert, wie vorher). Rien n'est écrit : keine Daten, keine Tabelle, keine Migration.
+
+**Empfehlung: an** — sans elle, un compte voit la Schicht, l'Unterkunft et la Fahrgemeinschaft d'un homonyme (voir le tableau ci-dessus) ; AN, un Mitarbeiter ne voit que lui-même (règle M8).
+
+**Standardwerte** : aucune valeur à régler. Source : `src/modules/maHeute/nurIch1219.js` (lecteur, `schalterAn(NUR_ICH_SCHALTER) === true`) et la règle M8 de `src/modules/maHeute/logic.js#meineSchicht`.
+
+Lohn/Projekte : manuell, auf Wunsch des Chefs — cette clé ne lit ni n'écrit rien de la paie ni des projets.
