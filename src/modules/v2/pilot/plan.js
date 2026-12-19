@@ -73,6 +73,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_niveau4_1219", phase: "referenz", sieht: MOTOR, was: "Motor Stufe 4" },
   { key: "concept:v2_signal_eintraege_1219", phase: "referenz", sieht: MOTOR, was: "Signal-Einträge (Daten)" },
   { key: "concept:v2_zeit_1216", phase: "referenz", sieht: MOTOR, was: "Motor Zeit" },
+  { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
+  { key: "concept:v2_neuberechnen_1219", phase: "referenz", sieht: MOTOR, was: "Neu rechnen und Freigabe neu prüfen (16.8)" },   // C2-DEFAUTS-ESSAI-N : kein eigener Bildschirm → Referenz
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
   { key: "concept:v2_ecran_vergleich_1217", phase: "vergleich", sieht: LEITUNG, was: "Vergleich P0 · P1 · P2" },
