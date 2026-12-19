@@ -15,7 +15,7 @@
 //  Stock non lu → « nicht gelesen », jamais 0. PUR : aucune horloge, aucune écriture, aucune paie.
 // ============================================================
 import { ZUSTAND, GELESEN, NICHT_GELESEN, ueberlappt, istSegment, datumDe } from "../kernBruecke.js";
-import { berlinTeile } from "../../kern/zeit.js"; import { lagerZahl } from "./ungelesen.js"; import { ungelesenArtikel } from "./ungelesenArtikel.js";   /* K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
+import { berlinTeile } from "../../kern/zeit.js"; import { lagerZahl } from "./ungelesen.js"; import { ungelesenArtikel } from "./ungelesenArtikel.js"; import { bewegungAn, AUS_BEWEGUNGEN_TEXT } from "./ausBewegungen.js";   /* K-BESTAND-BEWEGUNG : fix:bestand_aus_bewegungen_1219 (AUS : rien) */   /* K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
 
 export const BESTAND_TEXT = Object.freeze({
   NICHT_GELESEN: "Lagerbestand nicht gelesen",
@@ -35,7 +35,7 @@ export const WIEDER_TEXT = Object.freeze({
 
 const text = (s) => String(s == null ? "" : s).trim();
 const norm = (s) => text(s).toLowerCase().replace(/\s+/g, " ");
-const R2 = (x) => Math.round(x * 100) / 100;
+const R2 = (x) => Math.round(x * 100) / 100;   const bewQ = (art) => (bewegungAn() && art && art.imLagerQuelle === "bewegungen" ? ` (${AUS_BEWEGUNGEN_TEXT})` : "");   /* K-BESTAND-BEWEGUNG (AUS : "") */
 const zahl = (v) => { if (v == null || v === "") return null; const n = Number(String(v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
 const TECH_ID = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|v2-|plan:|bs[_-]?\d)/i;   // une clé technique n'est jamais un nom
 const baustelleName = (b) => (text(b) && !TECH_ID.test(text(b)) ? text(b) : BESTAND_TEXT.EINE_BAUSTELLE);
@@ -177,8 +177,8 @@ export function bestandGemeinsam({ bedarfe = [], artikel = null, reservierungen 
     const bestand = zusammen.length ? Math.min(...zusammen.map((s) => s.bestand)) : Math.max(0, R2(lager + draussen));
     out.push({ name, bestand, bedarfMax, fehltMax, draussen, stuecke: zusammen,
       satz: fehltMax > 0
-        ? `${name}: Bedarf aller Baustellen ${bedarfMax}, Bestand ${bestand} — ${fehltMax} ${fehltMax === 1 ? "fehlt" : "fehlen"}`
-        : `${name}: Bedarf aller Baustellen ${bedarfMax}, Bestand ${bestand} — reicht`,
+        ? `${name}: Bedarf aller Baustellen ${bedarfMax}, Bestand ${bestand}${bewQ(art)} — ${fehltMax} ${fehltMax === 1 ? "fehlt" : "fehlen"}`
+        : `${name}: Bedarf aller Baustellen ${bedarfMax}, Bestand ${bestand}${bewQ(art)} — reicht`,
       ...(draussen > 0 ? { hinweis: `${name}: davon ${draussen} auf Baustellen — ${BESTAND_TEXT.ANDERE_BAUSTELLE}` } : {}) });
   }
   out.sort((a, b) => b.fehltMax - a.fehltMax || a.name.localeCompare(b.name));

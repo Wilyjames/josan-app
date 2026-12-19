@@ -6,7 +6,7 @@
 // ============================================================
 import { tagSegment } from "../kernBruecke.js";
 import { quelleLesen } from "./quelle.js";
-import { werkzeugeNehmen } from "./werkzeuge.js"; import { ungelesenAn, gelesenZahl } from "../bestand1219/ungelesen.js";   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
+import { werkzeugeNehmen } from "./werkzeuge.js"; import { ungelesenAn, gelesenZahl } from "../bestand1219/ungelesen.js"; import { ausBewegungenGilt } from "../bestand1219/ausBewegungen.js";   /* K-BESTAND-BEWEGUNG : fix:bestand_aus_bewegungen_1219 (AUS : rien) */   /* HOTFIX K-BESTAND-NULL : fix:bestand_ungelesen_1219 (AUS : rien) */
 
 const text = (s) => String(s == null ? "" : s).trim();
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
@@ -15,8 +15,8 @@ const ANNULLIERT = /storn|abgesagt|annull|ausgefallen/i;
 /** → { artikel: [{ id, name, imLager, jeBaustelle, defekt, bestand }], reservierungen } */
 export function materialAusApp({ inventar = [], bewegungen = [], weeks = [], ohneBaustelle = null } = {}, w = {}) {
   const artikel = (inventar || []).filter((a) => a && a.id).map((a) => {
-    const st = typeof w.artikelStand === "function" ? w.artikelStand(a, bewegungen) : null;
-    return { id: a.id, name: text(a.name), imLager: (ungelesenAn() && gelesenZahl(a.bestand) == null) ? null : (st ? st.imLager : (ungelesenAn() ? gelesenZahl(a.bestand) : zahl(a.bestand) || 0)),
+    const st = typeof w.artikelStand === "function" ? w.artikelStand(a, bewegungen) : null; const ausBew = ausBewegungenGilt({ ungelesenAn: ungelesenAn(), bestandLesbar: gelesenZahl(a.bestand) != null, stand: st, artikelId: a.id, bewegungen });
+    return { id: a.id, name: text(a.name), ...(ausBew ? { imLagerQuelle: "bewegungen" } : {}), imLager: (ungelesenAn() && gelesenZahl(a.bestand) == null && !ausBew) ? null : (st ? st.imLager : (ungelesenAn() ? gelesenZahl(a.bestand) : zahl(a.bestand) || 0)),
       jeBaustelle: st ? { ...(st.jeBaustelle || {}) } : {}, defekt: st ? st.defekt : null, bestand: st ? st.bestand : zahl(a.bestand) };
   });
   const verlauf = typeof w.materialVerlauf === "function" ? w.materialVerlauf(weeks, { inventar, bewegungen }) : [];
