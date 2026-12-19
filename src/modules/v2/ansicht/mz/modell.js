@@ -17,8 +17,7 @@
 //  seulement. Jamais le motif privé d'une absence (filtré pour tous). La paie n'est pas lue ici (Lohn : rien).
 // ============================================================
 import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js"; import { v2A53An } from "../../a53/schalter.js"; import { rueckgabeProtokoll, rueckgabeText, rueckgabeWann } from "../../a53/rueckgabe.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
-import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes)
-import { planPostenAn } from "../lage/planPosten1219.js";   // SELBST (19.12) : sous concept:v2_echte_daten_1217 AN, un profil inconnu → « ein Profil », jamais son code ; AUS : comme avant, à l'octet
+import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js"; import { planPostenAn } from "../lage/planPosten1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes) · SELBST R2 (19.12) : planPostenAn (echte AN : profil inconnu → « ein Profil »)
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
 
@@ -30,13 +29,12 @@ export const PROFIL_NAME = Object.freeze({
   kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", lohn: "Lohnbuchhaltung", material: "Materialwirtschaft",
   lnb: "LN-Management", projektmanager: "Projektmanager", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", qm: "Qualitätsmanagement",
 });
-const profilName = (p) => PROFIL_NAME[p] || (planPostenAn() ? "ein Profil" : p);
 /** Les profils qui voient les raisons de personnel (planification et direction) ; les autres : leurs raisons seulement. */
 export const VOLLER_BLICK = Object.freeze(["chefin", "master", "einsatzleiter", "teamleiter", "projektmanager"]);
 export const PFLICHT = Object.freeze(["Wochenplan", "Qualifikationen", "Abwesenheiten"]);
 /** Une action est « dringend » quand sa limite utile est à moins de 6 Std. (ou passée). */
 export const DRINGEND_MIN = 6 * 60;
-export const PRIO_MAX = 3;
+export const PRIO_MAX = 3; const profilName = (p) => PROFIL_NAME[p] || (planPostenAn() ? "ein Profil" : p);   // SELBST R2 (19.12) : profil inconnu → « ein Profil » sous echte AN, jamais son code
 
 const nichtGelesen = (v, q) => ((v && v.quellen) || {})[q] !== "gelesen";   // absente = non vérifiée (« Nur Personal geprüft »)
 const offen = (v) => v && v.zustand !== "bereit";

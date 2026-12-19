@@ -31,7 +31,9 @@ const ECHT_KETTE = { glieder: [
   { nr: 4, wirksam: 296.5, gemessen: true }, { nr: 5, wirksam: 188, gemessen: true }, { nr: 6, wirksam: 999, gemessen: true },
   { nr: 7, wirksam: 150, gemessen: true }] };
 const ECHT_VERDIKTE = [{ id: "v-1", fehlend: ["2 × SA"] }, { id: "v-2", fehlend: [] }, { id: "v-3", fehlend: ["1 × SI"] }, { id: "v-4", fehlend: [] }];
-const ECHT_ZUSATZ = "Posten offen: 3 · Teams vollständig: 2 von 4";
+// fusion prod → essai (SELBST 19.12) : R2 R-6 de la prod (planPosten1219, echte AN) compte les postes du PLAN, plus `fehlend` ;
+// ces verdicts n'ont pas de plan lu → « Posten im Plan: nicht gelesen » (rien d'inventé). Avant R-6 : « Posten offen: 3 · Teams vollständig: 2 von 4 ».
+const ECHT_ZUSATZ = "Posten im Plan: nicht gelesen";
 const ECHT_WERTE = ["412,5 Std.", "398 Std.", "341 Std.", "296,5 Std.", "188 Std.", "nicht gelesen", "150 Std."];
 /** Le relais de V2LageVoll : fiktiv = Kopie 17.2 ; echt = le lecteur. */
 const quelle = (echt) => datenWahl({ fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true }), echt: () => echt });

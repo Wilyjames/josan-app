@@ -59,10 +59,12 @@ describe("§10.2 — source manquante : « nicht gelesen », 0 [data-v2-kopie]",
     expect(echtPruefen(b, { leer: "Einsätze nicht gelesen: der Wochenplan ist noch nicht geladen.", nie: KOPIE_BAUSTELLEN })).toEqual([]);
     expect(b.html).toMatch(/data-v2l-gesamt="">nicht gelesen/);
   });
-  it(`clé ${LAGE_C1} AUS : l'écran d'avant (pas de data-v2l-gesamt, pas de « nicht gelesen » au total) — d'où l'allumage requis pour §10.2`, () => {
+  // fusion prod → essai (SELBST 19.12) : la prod (R2, QUELLEN NULL-STATT-0) a rendu la ligne du total SANS clé — §10.2 tient désormais
+  // même clé fix:lage_voll_c1_1219 AUS (l'allumage n'est plus requis pour le total).
+  it(`clé ${LAGE_C1} AUS : depuis la prod R2, le total dit aussi « nicht gelesen » (data-v2l-gesamt) — plus d'allumage requis pour §10.2`, () => {
     schalterLeserSetzen(() => ({ [ECHTE_DATEN]: "an", [LAGE_VOLL]: "an" }));
     const b = bild();
-    expect(b.html).not.toMatch(/data-v2l-gesamt/);
+    expect(b.html).toMatch(/data-v2l-gesamt="">nicht gelesen/);
     expect(b.kopie).toBe(0);
   });
 });

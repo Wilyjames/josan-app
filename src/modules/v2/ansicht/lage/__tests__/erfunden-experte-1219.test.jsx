@@ -38,7 +38,10 @@ describe("ERFUNDEN-1219 · Lage complète, Experte", () => {
     const html = r(h(LageVollAnsicht, { quelle: OHNE_KOPIE(), kette: null }));
     expect(html).not.toMatch(/erfunden/);
     expect(html).not.toContain("Kopie · Referenz");
-    expect(html).toContain("Rechnung nicht gelesen");
+    // fusion prod → essai (SELBST 19.12) : R-8 de la prod (320835c3a2, echte AN) — la version dit l'heure de l'affichage, jamais un id :
+    // « angezeigt TT.MM.JJJJ, hh:mm » (ou « angezeigt: nicht gelesen ») au lieu de « Rechnung nicht gelesen »
+    expect(html).toMatch(/angezeigt(?: \d\d\.\d\d\.\d{4}, \d\d:\d\d|: nicht gelesen)/);
+    expect(html).not.toMatch(/Rechnung [0-9a-f-]{6,}/);
   });
   it("② echte_daten AN, vraie copie : la version de copie reste dite", () => {
     karte({ [ECHT]: "an" });

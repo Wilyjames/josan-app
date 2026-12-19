@@ -55,7 +55,7 @@ const FRAGMENTE = [' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' co
   "const lw = lesbarWert(k, (app._q || q).einstellenStamm); if (lw !== undefined) return lw; ", " import { lesbarProbe } from \"./lesbar1219.js\";",
   "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; "];
 const ohneLesbar = (l) => { let x = l; for (const f of FRAGMENTE) x = x.split(f).join("");
-  x = x.replace(/   if \(lesbarAn\(\) && PLANSPIEL_LEITUNG\.includes\(profil\)\) q\.einstellenStamm = .*$/, "").replace(/   \/\/ ROUGES 19\.12 : Zuordnung d'un signal → la vraie différence \(AUS : null\)$/, "");
+  x = x.replace(/   if \(lesbarAn\(\) && (?:PLANSPIEL_LEITUNG\.includes\(profil\)|rechtOderListe1219\("sonder\.vollzugriff", profil, PLANSPIEL_LEITUNG\))\) q\.einstellenStamm = .*$/, "").replace(/   \/\/ ROUGES 19\.12 : Zuordnung d'un signal → la vraie différence \(AUS : null\)$/, "");   // fusion essai : la ligne lesbar sous le même droit que autopilotStufen (PLANSPIEL 11:47Z)
   return x.replace("const el2 = lesbarElement(", "const el2 = ").replace(" : element, (app._q || q).einstellenStamm);", " : element;"); };
 const porten = (stamm) => ({ wert: (k) => lesbarWert(k, stamm), get einstellenStamm() { return stamm; } });
 
@@ -142,8 +142,10 @@ describe("fix:planspiel_einstellen_lesbar_1219", () => {
 
   it("⑥ source : nombre de lignes gardé, lignes complétées seulement", () => {
     for (const [datei, n] of [["src/modules/planspiel1215/host/appDaten.jsx", 5], ["src/modules/planspiel1215/host/einstellen/steuerung.js", 2]]) {
-      const alt = execFileSync("git", ["show", `${BASIS}:${datei}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
       const neu = fs.readFileSync(path.join(WURZEL, datei), "utf8").split("\n");
+      // fusion prod → essai (SELBST 19.12) : dans l'essai, appDaten.jsx porte d'autres lots (O5 erhalten, Ablauf, E3…) → base = l'essai adef2cda20 (sans lesbar) ; mêmes 5 lignes
+      const basis = datei.endsWith("appDaten.jsx") && neu.some((l) => l.includes("o5Gemerkt")) ? "adef2cda20" : BASIS;
+      const alt = execFileSync("git", ["show", `${basis}:${datei}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
       expect(neu.length, datei).toBe(alt.length);
       const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
       expect(g.length, datei).toBe(n);

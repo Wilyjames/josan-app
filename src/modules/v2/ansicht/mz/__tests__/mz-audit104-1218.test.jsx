@@ -124,10 +124,13 @@ describe("E-8 · Vertretung non lue : un moyen de réessayer", () => {
 
 describe("QUELLEN null-statt-0 (§10.4 « Zéro réel ») · sans source lue, jamais un 0", () => {
   const ohne = (k) => { _appStandLeeren(); karte(k); return r(h(V2MeinZwilling, { profile: [] })); };
-  it("constat (clé AUS) : « Geprüft: 0 Einsätze dieser Woche für kein Profil. » et un 0 isolé", () => {
+  // fusion prod → essai (SELBST 19.12) : la prod (R2, QUELLEN ③, sans clé) dit déjà « nicht gelesen » quand la lecture manque —
+  // le constat d'hier (« für kein Profil », un 0 isolé) n'existe plus, même clé AUS ; le banc le NOMME au lieu de le perdre.
+  it("constat (clé AUS) : depuis la prod R2, « Noch kein Wochenplan geöffnet » et « nicht gelesen », plus de 0 ni de « für kein Profil »", () => {
     const html = ohne({ ...MZ, [V2_ECHTE_DATEN]: "an" });
-    expect(html).toContain("Geprüft: 0 Einsätze dieser Woche für kein Profil.");
-    expect(html).toMatch(/Meine Aufgaben heute<span>0<\/span>/);
+    expect(html).toContain("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.");
+    expect(html).not.toContain("für kein Profil");
+    expect(html).not.toMatch(/Meine Aufgaben heute<span>0<\/span>/);
   });
   it("clé AUS, « aus » ou absente : le même rendu à l'octet", () => {
     expect(ohne({ ...MZ, [V2_ECHTE_DATEN]: "an", [V2_AUDIT_104]: "aus" })).toBe(ohne({ ...MZ, [V2_ECHTE_DATEN]: "an" }));
