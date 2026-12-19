@@ -23,10 +23,10 @@
 //             ailleurs reste un Schritt en titre seul, gris (nicht_anwendbar, grund « lohn »).
 // Fichier généré : docs/ablaeufe-1216/CATALOGUE-CODE.md. Le catalogue du Planspiel (ablaeufeV2_1216.gen.json) est écrit par rassembler.mjs.
 // =============================================================================
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { gardeFs, importOhnePaie } from "../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const { readFileSync, writeFileSync, readdirSync, statSync, existsSync } = fsG;
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SCHREIB_BEREICHE } from "../../src/lib/roles.js";
+const { SCHREIB_BEREICHE } = await importOhnePaie(new URL("../../src/lib/roles.js", import.meta.url).href);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const rel = (f) => path.relative(ROOT, f).split(path.sep).join("/");

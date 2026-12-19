@@ -53,6 +53,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { PAIE_PFAD } from "./lib/paie-pfad.mjs";
 
 // RÈGLES PERMANENTES (M2, 12.11 13:22Z) : ces fichiers ne se réécrivent JAMAIS, quel que soit --bereich.
 // Les nommer dans --bereich est un REFUS (code 2), pas un contournement.
@@ -62,6 +63,7 @@ export const IMMER_AUSSER = Object.freeze([
   /(^|\/)ORAKEL-[^/]*\.json$/,               // oracles
   /(^|\/)WELT-DUMP\.json$/,                  // dump du monde
   /BEWEIS/, /drehbuch/i, /JOURS-BANC/, /JOUBAR/,   // preuves, scénarios, journaux de banc (gate-sweep compris)
+  PAIE_PFAD,                                 // I154j : la paie ne se lit ni ne se réécrit
 ]);
 export const istAusgeschlossen = (f) => IMMER_AUSSER.some((r) => r.test(f));
 const BINAER = /\.(png|jpe?g|gif|webp|ico|pdf|zip|gz|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|ogg|sqlite|db|wasm|bin)$/i;

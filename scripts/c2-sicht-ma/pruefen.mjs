@@ -25,7 +25,7 @@ import { posix } from "node:path";
 // ── Paie : par CHEMIN seulement (identique à scripts/c2-paie/graphe.mjs) ─────────────────────────────────────────
 export const PAIE_BANC = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
 const PAIE_PROMPT = [/(^|\/)lohn[^/]*$/, /^src\/lib\/lohn/, /^src\/modules\/lohn\//, /(^|\/)AbwesenheitenView\.jsx$/,
-  /^src\/lib\/woche\.js$/, /(^|\/)vertretungQuelle\.js$/, /(^|\/)lohnPruefung\.js$/];
+  /^src\/lib\/woche\.js$/, /(^|\/)vertretungQuelle\.js$/, /(^|\/)lohnPruefung\.js$/, /(^|\/)maLohnSicht\.js$/ /* I154j */];
 export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel));
 
 // ── Les écrans de l'app Mitarbeiter (points d'entrée du profil « mitarbeiter ») ──────────────────────────────────
