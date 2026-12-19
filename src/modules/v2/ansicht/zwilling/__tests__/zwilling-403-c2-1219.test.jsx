@@ -43,6 +43,8 @@ describe("C2-403-C2 ① bueroKonto", () => {
     expect(bueroKonto({ name: "x", rolle: "mitarbeiter", drole: "mitarbeiter", droles: [] })).toBe(false);
     expect(bueroKonto({ name: "x", rolle: "", drole: "", droles: [] })).toBe(false);
     expect(bueroKonto(null)).toBe(false);
+    // C2-MUTATION-BANCS (I44) : profil entouré d'espaces (le .trim() retiré restait vert)
+    expect([bueroKonto({ drole: " mitarbeiter " }), bueroKonto({ droles: ["  ", " mitarbeiter"] }), bueroKonto({ drole: " chefin " })]).toEqual([false, false, true]);
     expect(bueroKonto("chefin")).toBe(true);
     expect(bueroKonto({ drole: "mitarbeiter", droles: ["mitarbeiter", "qm"] })).toBe(true);   // l'union des profils du compte
   });
