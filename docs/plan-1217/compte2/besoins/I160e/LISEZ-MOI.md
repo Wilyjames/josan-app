@@ -18,6 +18,8 @@ Base : `reprise/pose-1218-n-essai` @ abc41f0566. Constat d'origine : `reprise/c2
    (le dépôt `fuehrerscheine`, `lib/befaehigungen.js fuehrerscheineSicht` — fichier sans import, aucune paie) ;
    fiche `docs/schalter/fix-v2-fahrer-echt-1219.md`. `gesamtEcht.js` reste sans import hors de la V2.
 3. `generes/01-fichenIndex.patch` — `node scripts/zwilling-fichen-index.mjs` (les 2 fiches). `messung-schalter-manifest.mjs` : aucun changement.
+   Sur la pose dbef794cf1 (plus récente) ce patch ne s'applique plus (index d'une ligne régénéré entre-temps) : relancer le script.
+   Les patchs 1, 2 et 4 s'y appliquent tels quels ; banc 40/40 UTC et Berlin, empreintes AUS identiques.
 4. `banc/01-echt-r33-i160e-sur-67bac470d0.patch` — sur le banc `szenario/__tests__/echt-r33-i160d-1219.test.js` de 67bac470d0
    (fusionner d'abord cette branche, ou poser le fichier de 67bac470d0) : +8 tests.
 
