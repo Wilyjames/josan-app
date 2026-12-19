@@ -57,7 +57,6 @@
 //      la porte, donc AUSSI au rejeu `doppelt` : le monde aurait changé et
 //      IDEMPOTENCE serait redevenue rouge, par l'autre bout (clause ⑤).
 // ============================================================
-import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sSet, sGet } from "../../lib/storage.js";
