@@ -11,7 +11,7 @@
 //  À lancer en TZ=UTC ET TZ=Europe/Berlin.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import fs, { readFileSync, readdirSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement as h } from "react";
@@ -386,8 +386,17 @@ describe("R33 — module V2 désactivé : parcours historique préservé", () =>
   });
   it("GRANT/REVOKE : la table des droits du Verlauf (lue par sicht.js) est REVOKE ALL puis GRANT SELECT authenticated ; aucune migration ne la referme", () => {
     const dir = join(WURZEL, "supabase/migrations");
-    const treffer = readdirSync(dir).filter((f) => f.endsWith(".sql")).flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n")
-      .filter((z) => /^\s*(revoke|grant)\b/i.test(z) && /verlauf_domaene_recht|role_permissions/.test(z)).map((z) => `${f}: ${z.trim()}`));
+    // PAIE (COORD 19.12) : une migration dont le NOM contient « lohn » n'est jamais ouverte (exclue AVANT lecture) ; contre-épreuve fs espionné
+    const spion = vi.spyOn(fs, "readFileSync");
+    let treffer, gelesen;
+    try {
+      treffer = readdirSync(dir).filter((f) => f.endsWith(".sql") && !/lohn/i.test(f)).flatMap((f) => fs.readFileSync(join(dir, f), "utf8").split("\n")
+        .filter((z) => /^\s*(revoke|grant)\b/i.test(z) && /verlauf_domaene_recht|role_permissions/.test(z)).map((z) => `${f}: ${z.trim()}`));
+      gelesen = spion.mock.calls.map(([f]) => String(f).split("/").pop());
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => /lohn/i.test(f))).toEqual([]);
+    expect(readdirSync(dir).filter((f) => /lohn/i.test(f)).length).toBeGreaterThan(0);   // l'exclusion porte sur de vraies migrations
     expect(treffer).toEqual([
       "20261029180400_r35_verlauf_je_domaene.sql: revoke all on table public.verlauf_domaene_recht from public, anon, authenticated;",
       "20261029180400_r35_verlauf_je_domaene.sql: grant select on table public.verlauf_domaene_recht to authenticated;",
