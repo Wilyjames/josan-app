@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai mesurée : ca52029794** (19.12 ~06:20Z)
+**Tête de l'essai mesurée : ca52029794** (19.12 ~06:20Z ; section A complétée ~06:40Z)
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -14,20 +14,19 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A2 | scripts/c2-fichen/__tests__/pruefen.test.js | ROUGE 7/8 | 4 fiches compte 2 incomplètes : concept-v2-autonomie-1216, -gedaechtnis-1216, -l0-1216, -zeit-1216 (ma-sicht-nur-ich-1219 déjà réglée) | compte 2 | — | — |
 | A3 | tests/ablaeufe-1216/d5-abdeckung.test.mjs | ROUGE 4/5 | appels d'écriture absents de D5.json | C (ré-ancrage final unique) | — | fin des vagues |
 | A4 | src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js | SKIP 1 (10 passed) = ROUGE | ④ Probe ; même cause en prod | ROUGES | P-60 c61f517826 (hotfix Planspiel, à rebaser sur 4827b151a4) puis P-54 76c580d24f dans l'essai | — |
+| A5 | src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx | ROUGE : 0 test (la suite plante au chargement) | préfixe de clé « ma: » inconnu du lecteur de recette-an (#276) | compte 2 | — | — |
+| A6 | src/modules/v2/bildschirme/__tests__/echt-i149e-bildschirme-1219.test.js | ROUGE | attend l'ANCIEN datenWahl (Kopie sous echte_daten AN) ; depuis hotfix7 la copie n'est plus rendue | compte 2 (P-55) | — | — |
+| A7 | src/modules/v2/recette/__tests__/registre-recette-1218.test.js | ROUGE 7/8 | concept-v2-population-1219.md a DEUX lignes « Profil » | compte 2 | — | — |
+| A8 | src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js | ROUGE | référence aus-octet à refaire sur la tête (P-57 rebase) | compte 2 | nouveau sha de P-57 | — |
+| A9 | src/modules/tagesbericht/__tests__/ziele-pglite.test.js ⑨ Brandmauer | ROUGE (bisect SELBST → f172f69a52, lot V2-RACCORD) | tagesbericht/index.js importait koordination/repository.js | **V2-RACCORD** | branche reprise/raccord-ziele-porte-1219 (WIP 01c42051d0 : 16/16 en UTC, série de preuves en cours) | PRÊT ~06:55Z |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
-pilot-173-174 17/17 · speicher-r6 10/10 (#287) · sicht-1218 17/17 · signale-alle-1218 24/24 · planspiel-1215-sicherheit 9/9 seul (lenteur ~22 min, hors série) · et les 15 verts de 05c243159a (t12, montages-c2, c2-zugang, warum, audit-18-20, audit06, audit12, recette, eventlog, vertretung-pglite, c2-maquette-pilot, ecrans-172, mz-1218-chromium, tafel-1219, chiffres-einsatz).
+pilot-173-174 17/17 · speicher-r6 10/10 (#287) · sicht-1218 17/17 · signale-alle-1218 24/24 · liste-karte-1219 9/9 et chromium 4/4 (#296) · c2-cles-2bis-1219 140/140 · planspiel-1215-sicherheit 9/9 seul (lenteur ~22 min, hors série) · et les 15 verts de 05c243159a (t12, montages-c2, c2-zugang, warum, audit-18-20, audit06, audit12, recette, eventlog, vertretung-pglite, c2-maquette-pilot, ecrans-172, mz-1218-chromium, tafel-1219, chiffres-einsatz).
 
-## C. Ouverts DÉCLARÉS (REPONSES compte 2), rejeu en cours
+## C. Ouverts DÉCLARÉS non encore rejoués
 
-| # | sujet | propriétaire | source |
-|---|---|---|---|
-| C1 | c2-cles-2bis-1219 (clé ma:sicht_nur_ich_1219 dans la liste) + c2-recette-an-1219-chromium (préfixe ma:) | compte 2 | COORD 05:34Z |
-| C2 | registre-recette-1218 : 2 lignes « Profil » dans concept-v2-population-1219.md | compte 2 | COORD 05:38Z |
-| C3 | liste-karte-1219 (AUS ≠ octet) | DOSSIER #296 | COORD 06:07Z |
-| C4 | echt-i149e-bildschirme-1219 (attend l'ancien comportement datenWahl) | compte 2 | COORD 06:08Z |
-| C5 | aus-octet-global-1219 (#259) : référence à refaire sur la tête → P-57 rebase | compte 2 | COORD 06:01Z |
+(aucun : les 6 sujets de REPONSES ont été rejoués seuls sur ca52029794 et rangés en A ou B)
 
 ## D. Lots attendus avant la pose (oublis + arbitrages COORD)
 
