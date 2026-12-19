@@ -1,4 +1,4 @@
-# Planspiel · ZEIT 1218 — le Zeitregler du Leitstand pour toute la ville (passé, Vorschau, lecture seule)
+# `planspiel:zeit_1218` — Planspiel · ZEIT 1218 : le Zeitregler du Leitstand pour toute la ville (passé, Vorschau, lecture seule)
 
 **Profil** : Büro-Profile mit Planspiel — Zeitleiste der Stadt; außerhalb von „Jetzt“ für alle nur lesen, eingestellt wird nur in „Jetzt“. Rechte unverändert.
 
@@ -58,3 +58,6 @@ le bouton « Quartiere » au lieu d'en couvrir le bas.
 **À allumer avec** : `zwilling:q6_konzept_1213` (déjà « an » en prod). Cohérent avec `planspiel:baustellen_1218` (même curseur). N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:zeit_1218' where key = 'read_from';` (la semaine choisie ne vit que dans l'onglet).
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** La paie n'est ni lue ni montrée ; les projets de la semaine sont ceux qu'on lit déjà.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
