@@ -8,7 +8,7 @@ import { readFileSync, statSync } from "node:fs";
 import { fuenfFragen, FRAGEN, dienstStand, dienstZaehlen, belegteEntlastung, verbessertOderVerlagert } from "../versprechen.js";
 import { V2_VERSPRECHEN, v2VersprechenAn } from "../schalter.js";
 import { verdikt, schichtSegment, GRUND } from "../../kern/index.js";
-import { reinheit } from "../../kern/__tests__/reinheit.js";
+import { reinheit } from "../../kern/__tests__/reinheit.js"; import { istPaie as __istPaieC } from "../../../../../scripts/paie-garde.mjs";   // K-REVUE-2 (COORD3) : garde propre du parcours ⑥
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
 import __fsStandard from "node:fs";   // I170e : espionné par la contre-épreuve PAIE (0 lecture)
@@ -24,6 +24,11 @@ const readdirSync = __ohnePaie;
 const HIER = dirname(fileURLToPath(import.meta.url));
 const MOD = resolve(HIER, ".."), V2 = resolve(MOD, ".."), SRC = resolve(V2, "../..");
 const SEG = schichtSegment("2026-12-14", "22:00", "06:00");
+// K-REVUE-2 (COORD3, 19.12) : le banc se garde LUI-MÊME (sans compter sur le setup de C) — `istPaie` de scripts/paie-garde.mjs OU « lohn »
+// n'importe où dans le chemin ENTIER (relatif au dépôt, \\ → /), testé AVANT tout stat et toute lecture ; seules les 2 exceptions
+// EXACTES de la règle 13:18Z (« digita·lOhne », « signa·lOhne », pas de la paie) passent.
+const __AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const __wegPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return !__AUSNAHMEN.has(r) && (__istPaieC(r) || /lohn/i.test(r)); };
 
 describe("concept 1.1 · le premier écran répond à cinq questions, dans cet ordre", () => {
   it("ordre fixe 1 → 5, textes allemands, sans réponse → « nicht gelesen » (rien d'inventé)", () => {
@@ -115,10 +120,10 @@ describe("pureté, paie, clé AUS", () => {
   });
   it("AUS = l'app identique à l'octet : aucun fichier de src n'importe versprechen/ (hors ce banc)", () => {
     const alle = [];
-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };
+    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (__wegPaie(p)) continue; if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };   // K-REVUE-2 : le NOM d'abord (chemin entier), avant stat et lecture
     lauf(SRC);
     const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && !p.includes("/__tests__/") && !p.startsWith(MOD + "/versprechen.js") && !p.startsWith(join(MOD, "schalter.js"))
-      && /from\s+["'][^"']*\/versprechen\/(versprechen|schalter)(\.js)?["']/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p));
+      && !__wegPaie(p) && /from\s+["'][^"']*\/versprechen\/(versprechen|schalter)(\.js)?["']/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p));
     expect(importeure).toEqual(["modules/v2/ansicht/inverse/EntlastungBelegt.jsx"]);   // C3 K-ENTLASTUNG-BELEGT : liste FERMÉE — le seul importeur, derrière SA clé AUS concept:v2_entlastung_belegt_1219 (+ echte_daten) : AUS → rend null sans rien calculer (banc inverse/__tests__/entlastung-belegt-1219 ②, rendu d'avant calculé)
   });
 });
@@ -137,5 +142,28 @@ describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voie
       } finally { __spione.forEach((s) => s.mockRestore()); } }
     expect(vus.length).toBeGreaterThan(50);
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
+  });
+});
+
+describe("K-REVUE-2 : le parcours ⑥ se garde lui-même (nom, chemin entier, avant toute lecture)", () => {
+  it("contre-épreuve sur des noms fabriqués (aucun fichier touché) : bLohnC.js refusé, les 2 exceptions exactes passent, leurs variantes non", () => {
+    const spione = ["readFileSync", "openSync", "statSync", "readdirSync"].map((m) => vi.spyOn(__fsStandard, m));
+    try {
+      expect(["src/a/bLohnC.js", "src\\a\\bLohnC.js", "src/lohn/x.js", "src/lib/woche.js", "src/modules/ln/xdigitalOhneDokument.js", "src/modules/ln/DigitalOhneDokument.js", join(__paieWurzel, "src/a/bLohnC.js")].map(__wegPaie))
+        .toEqual([true, true, true, true, true, true, true]);
+      expect(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js", "src/modules/v2/ansicht/inverse/EntlastungBelegt.jsx"].map(__wegPaie)).toEqual([false, false, false]);
+      expect(spione.map((x) => x.mock.calls.length)).toEqual([0, 0, 0, 0]);
+    } finally { spione.forEach((x) => x.mockRestore()); }
+  });
+  it("le parcours ⑥ applique la garde AVANT statSync et AVANT readFileSync (texte du banc)", () => {
+    const z = readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n");
+    const lauf = z.filter((l) => l.startsWith("    const lauf = (d) => {"));
+    expect(lauf).toHaveLength(1);   // la ligne du parcours ⑥ elle-même (pas une citation)
+    expect(lauf[0].indexOf("__wegPaie(p)")).toBeGreaterThan(-1);
+    expect(lauf[0].indexOf("__wegPaie(p)")).toBeLessThan(lauf[0].indexOf("statSync(p)"));
+    const lies = z.filter((l) => l.includes("readFileSync(p, ") && l.trimStart().startsWith("&&"));
+    expect(lies).toHaveLength(1);
+    expect(lies[0].indexOf("!__wegPaie(p)")).toBeGreaterThan(-1);
+    expect(lies[0].indexOf("!__wegPaie(p)")).toBeLessThan(lies[0].indexOf("readFileSync(p, "));
   });
 });
