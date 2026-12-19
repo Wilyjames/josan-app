@@ -18,7 +18,6 @@ const ANTWORT = {
     { id: 2, am: "2026-12-15T08:00:00Z", art: "planungsfall_erinnert", profil: "dispo:einsatzleiter", anzahl: 3 }],
   register: [{ id: "e1", bereich: "fuhrpark", status: "Wirkung bestätigt", verantwortlich_profil: "fuhrpark", potenzial_kosten: 100, potenzial_erloes: 0, erreicht: 80, wirkung: null, vertrauen: "hoch", created_at: "2026-12-01T10:00:00Z" }],
   verlauf: [{ entscheidung_id: "e1", status: "Gemeldet", ts: "2026-12-10T10:00:00Z", mit_grund: false }],
-  lohn_anzahl: 2,
 };
 const KARTE = { "concept:v2_ecran_nutzen_1219": "an", "concept:v2_messen_1219": "an" };
 const zeile = (html, key) => (html.match(new RegExp(`data-indikator="${key}" data-stand="([^"]+)"`)) || [])[1];
@@ -27,7 +26,8 @@ describe("lecteur", () => {
   it("réponse → spur et register assainis ; erreur ou forme fausse → null (jamais une liste vide inventée)", () => {
     const e = eingabenAusAntwort(ANTWORT);
     expect(e.spur.gelesen).toBe(true); expect(e.spur.eintraege).toHaveLength(2);
-    expect(e.register.gelesen).toBe(true); expect(e.register.lohnNichtGelesen).toBe(2);
+    expect(e.register.gelesen).toBe(true); expect(e.register.lohnNichtGelesen).toBe(0); expect(e.register.text).not.toMatch(/Lohn/);
+    expect(eingabenAusAntwort({ ...ANTWORT, register: [...ANTWORT.register, { id: "l1", bereich: "lohn" }] }).register.entscheidungen.map((x) => x.id)).toEqual(["e1"]);
     expect(eingabenAusAntwort({ fehler: true })).toEqual({ spur: null, register: null });
     expect(eingabenAusAntwort({ spur: null, register: null })).toEqual({ spur: null, register: null });
     expect(eingabenAusAntwort(null)).toEqual({ spur: null, register: null });
@@ -58,7 +58,7 @@ describe("écran", () => {
     const gelesen = r(h(MessenEchtHost, { kind: h(NutzenAnsicht, {}), anfang: { gelesen: true, eingaben: eingabenAusAntwort(ANTWORT) } }));
     expect(zeile(gelesen, "autopilot")).toBe("teilweise"); expect(zeile(gelesen, "wirtschaft")).toBe("teilweise");
     expect(gelesen).toContain("1 Tausch-Einträge von allein");
-    expect(gelesen).toContain("aus dem Lohnbereich nicht gelesen");
+    expect(gelesen).not.toMatch(/Lohnbereich|lohn_anzahl/); expect(gelesen).toContain("Lohn wird weder gelesen noch gezählt.");
     const nicht = r(h(MessenEchtHost, { kind: h(NutzenAnsicht, {}), anfang: { gelesen: false, eingaben: { spur: null, register: null } } }));
     expect(zeile(nicht, "autopilot")).toBe("nicht gemessen");
     expect(nicht).toContain("Autopilot-Spur: nicht gelesen");
@@ -84,7 +84,7 @@ describe("migration (écrite, non appliquée) et règles", () => {
     expect(sql).not.toMatch(/\b(insert|update|delete|truncate|alter|drop)\b/i);
     expect(sql).not.toMatch(/baustelle_name|problem|massnahme|'grund'|'objekt'|s\.grund|s\.objekt/);
     expect(sql.match(/notiz/g)).toEqual(["notiz"]); expect(sql).toContain("(v.notiz is not null)");
-    expect(sql).toMatch(/<> 'lohn'/);
+    expect(sql).toMatch(/<> 'lohn'/); expect(sql).not.toMatch(/= 'lohn'|lohn_anzahl|v_lohn|count\(/);
     expect(lies("supabase/rollback/20261219684000_v2_messen_lesen_1219_inverse.sql")).toMatch(/drop function if exists public\.v2_messen_lesen_1219\(\)/);
     expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261219684000_v2_messen_lesen_1219.sql"');
   });

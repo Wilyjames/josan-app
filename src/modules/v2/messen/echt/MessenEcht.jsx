@@ -45,7 +45,7 @@ export function MessenEchtHost({ kind, lesen = standardLesen, anfang = null }) {
           <summary>{tt("Was für die Messung noch fehlt")} ({Object.keys(FEHLT_ECHT).length})</summary>
           <ul>{Object.entries(FEHLT_ECHT).map(([k, t]) => <li key={k} data-indikator={k}><b>{tt(TITEL[k] || k)}</b> · {tt(t)}</li>)}</ul>
         </details>
-        <p className="v2e-leise">{tt("Nur Lesen. Lohn wird nicht gelesen; Entscheidungen aus dem Lohnbereich werden nur gezählt.")}</p>
+        <p className="v2e-leise">{tt("Nur Lesen. Lohn wird weder gelesen noch gezählt.")}</p>
       </div>
     </>
   );

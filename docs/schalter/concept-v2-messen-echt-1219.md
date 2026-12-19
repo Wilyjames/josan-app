@@ -9,7 +9,7 @@ la migration ci-dessous). Lue par `src/modules/v2/messen/echt/schalter.js`. Effe
 **Ce que ça fait (AN)** — l'écran Nutzen reçoit les faits RÉELS (avant : aucun, tout « nicht gemessen ») :
 - « Qualität des Autopiloten » ← `autopilot_planung_spur` (180 jours ; ni grund ni objekt) ;
 - « Wirtschaftliche Qualität » ← `statistik_entscheidungen` + verlauf (jamais un nom, un chantier, un texte libre ;
-  domaine « lohn » seulement compté : « … aus dem Lohnbereich nicht gelesen ») ;
+  domaine « lohn » exclu par le serveur : ni lu, ni compté — la paie reste manuelle, sur demande du Chef) ;
 - lus par UNE fonction serveur en lecture seule `public.v2_messen_lesen_1219()`, migration
   `supabase/migrations/20261219684000_v2_messen_lesen_1219.sql` (inverse : `supabase/rollback/20261219684000_v2_messen_lesen_1219_inverse.sql`),
   **écrite, non appliquée** (à poser par COORD2). Tant qu'elle n'est pas posée : « nicht gelesen ».

@@ -17,7 +17,7 @@ const K = { "concept:v2_ecran_nutzen_1219": "an", "concept:v2_messen_1219": "an"
 _readFromFuerBank(K); schalterLeserSetzen(() => K);
 const A = { spur: [{ id: 1, am: "2026-12-14T08:00:00Z", art: "tausch_umgesetzt", profil: "dispo:einsatzleiter", anzahl: 1 }],
   register: [{ id: "e1", bereich: "fuhrpark", status: "Wirkung bestätigt", verantwortlich_profil: "fuhrpark", potenzial_kosten: 100, potenzial_erloes: 0, erreicht: 80, created_at: "2026-12-01T10:00:00Z" }],
-  verlauf: [{ entscheidung_id: "e1", status: "Gemeldet", ts: "2026-12-10T10:00:00Z", mit_grund: false }], lohn_anzahl: 1 };
+  verlauf: [{ entscheidung_id: "e1", status: "Gemeldet", ts: "2026-12-10T10:00:00Z", mit_grund: false }] };
 const ok = new URLSearchParams(location.hash.slice(1)).get("ok") === "1";
 const lesen = () => messenLesen({ rpc: async () => (ok ? A : { fehler: true }) });
 createRoot(document.getElementById("wurzel")).render(messenEchtDazu(h(NutzenAnsicht, {}), { lesen }));

@@ -1,8 +1,8 @@
 // ============================================================
 //  V2 · MESSEN · echt/lesen.js (compte 3, K-MESSEN-ECHT, 19.12) — les faits RÉELS du concept §18.6 pour nutzenVoll :
 //   · « Qualität des Autopiloten » ← public.autopilot_planung_spur (gedaechtnis/lesen/register.js spurLesen) ;
-//   · « Wirtschaftliche Qualität » ← public.statistik_entscheidungen + verlauf (registerAusTabelle ; domaine « lohn » compté,
-//     jamais lu) ;
+//   · « Wirtschaftliche Qualität » ← public.statistik_entscheidungen + verlauf (registerAusTabelle ; domaine « lohn » exclu
+//     par le serveur : ni lu, ni compté) ;
 //  lus par UNE fonction serveur en lecture seule (v2_messen_lesen_1219, migration 20261219684000, Geschäftsführung et
 //  Administrator). Tant qu'elle n'est pas posée, ou si la lecture échoue : la source reste `null` → « nicht gelesen ».
 //  Les autres indicateurs n'ont AUCUNE source réelle aujourd'hui : ils restent « nicht gemessen », avec la donnée qui manque
@@ -30,7 +30,7 @@ export function eingabenAusAntwort(antwort) {
   const ok = antwort && typeof antwort === "object" && !antwort.fehler;
   const spur = ok && Array.isArray(antwort.spur) ? spurLesen(antwort.spur) : null;
   const register = ok && Array.isArray(antwort.register)
-    ? registerAusTabelle(antwort.register, Array.isArray(antwort.verlauf) ? antwort.verlauf : [], Number.isInteger(antwort.lohn_anzahl) ? antwort.lohn_anzahl : 0)
+    ? registerAusTabelle(antwort.register.filter((z) => z && String(z.bereich || "").trim().toLowerCase() !== "lohn"), Array.isArray(antwort.verlauf) ? antwort.verlauf : [], 0)
     : null;
   return { spur, register };
 }
