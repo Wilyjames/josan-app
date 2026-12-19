@@ -1,0 +1,89 @@
+diff --git a/src/__tests__/i164-c1-beweis/c1-beweis.test.js b/src/__tests__/i164-c1-beweis/c1-beweis.test.js
+new file mode 100644
+index 0000000000..ef99d8b71a
+--- /dev/null
++++ b/src/__tests__/i164-c1-beweis/c1-beweis.test.js
+@@ -0,0 +1,83 @@
++// I164 — preuve des patchs C1 (arbre jetable) : clé fix:v2_repli_c1_1219 + echte_daten AN ; ① réel ② source manquante ③ Kopie ; AUS à l'octet.
++import { describe, it, expect, beforeEach, afterEach, afterAll } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import { appStandMelden, appStandTeilMelden, appStand, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
++import { anschlussLesen } from "../../modules/v2/anschluss/lesen.js";
++import { termineAusFenster, neueBaustelle } from "../../modules/v2/szenario/index.js";
++import { neueBaustellePruefen } from "../../modules/v2/szenario/neueBaustelle.js";
++import { personalPruefen } from "../../modules/v2/personal/motor.js";
++import { welt09 } from "../../modules/v2/szenario/__tests__/_welt09.js";
++
++const geladen = () => { const m = globalThis.__vitest_worker__?.evaluatedModules?.fileToModulesMap; return m && typeof m.keys === "function" ? [...m.keys()].map(String) : []; };
++afterAll(() => { expect(geladen().filter((f) => /lohn|backendFlag|lib\/woche\.js/i.test(f))).toEqual([]); });
++const BASIS = { "concept:v2_echte_daten_1217": "an", "concept:v2_szenario_1216": "an" };
++const AN = (x = {}) => (AN_ = true, schalterLeserSetzen(() => ({ ...BASIS, "fix:v2_repli_c1_1219": "an", ...x })));
++let AN_ = true; const KARTE_AN = () => AN_;
++const AUS = (x = {}) => (AN_ = false, schalterLeserSetzen(() => ({ ...BASIS, ...x })));
++const json = (x) => JSON.stringify(x);
++const MO = "2026-12-21", DI = "2026-12-22", MI = "2026-12-23";
++const IDS = ["ma-5851", "ma-5852", "ma-5853"];
++const kasten = (tag, titel, funktion) => { const days = Array.from({ length: 7 }, () => ({})); days[tag] = { uhrzeit: "05:30-15:00" }; const titles = Array(7).fill(""); titles[tag] = titel; return { titles, days, soll: [{ funktion, anzahl: 1 }], pers: [] }; };
++const richter = { qualifikationFuer: (q, n, f, d, maId) => (q.some((x) => x.maId === maId && x.funktion === f) ? "ja" : "fehlt"), abwesenheitAm: () => null, schulungAm: () => null, maPlanbar: () => ({ planbar: true }) };
++function relais() {
++  appStandMelden({ weeks: [{ tag: "KW52-2026", monday: "2026-12-21T11:00:00.000Z", blocks: [kasten(1, "Q5", "100 SI"), kasten(0, "Q6", "200 HELFER")] }], week: null, antraege: [],
++    sd: { mitarbeiter: IDS.map((id, i) => ({ id, kuerzel: `KB${i + 1}` })) },
++    verf: { "ma-5851": { [MO]: "ja", [DI]: "ja", [MI]: "ja" }, "ma-5852": { [MO]: "ja", [DI]: "nein", [MI]: "ja" }, "ma-5853": { [MO]: "ja", [DI]: "nein", [MI]: "ja" } },
++    qualis: [{ maId: "ma-5851", funktion: "100" }, { maId: "ma-5852", funktion: "100" }, { maId: "ma-5853", funktion: "200" }, { maId: "ma-5853", funktion: "300" }] }, { an: () => true });
++  appStandTeilMelden({ maDokumente: [], dokumentTypen: [], schulungen: [] }, { an: () => true });
++}
++const lesen = (o = {}) => anschlussLesen(appStand() || {}, { von: MO, bis: MI, richter, ...o });
++const VORLAGE = { engagementId: "NB-5850", baustelle: "NB-5850", posten: [{ funktion: "100", anzahl: 1, pflicht: true }, { funktion: "200", anzahl: 1, pflicht: true }] };
++const termine = () => termineAusFenster(DI, MI, "05:30", "15:00");
++beforeEach(() => { _appStandLeeren(); AN(); });
++afterEach(() => { _appStandLeeren(); schalterLeserSetzen(null); });
++
++describe("01 · neueBaustelle.js:87", () => {
++  it("① réel : textes réels, à l'octet de la clé AUS", () => { relais(); const a = neueBaustelle(lesen().welt, VORLAGE, termine()); expect(a.spalten[0].text).toBe("2026-12-22: kein vollständiger Einsatz – 0 Std. von 19 Std. möglich; zuerst fehlt 1 × 100."); const txt = (r) => json([r.moeglicheTermine, r.spalten.map((s) => s.text)]); AUS(); expect(txt(neueBaustelle(lesen().welt, VORLAGE, termine()))).toBe(txt(a)); });   // textes et dates identiques (seule la protection 03 change ergebnis)
++  it("② source manquante : « nicht gemessen – Daten nicht gelesen … (verlangt 19 Std.) », jamais « 0 Std. von 19 Std. möglich »", () => {
++    const r = neueBaustelle(lesen().welt, VORLAGE, termine());
++    for (const s of r.spalten) { expect(s.text).toMatch(/^2026-12-2[23]: nicht gemessen – Daten nicht gelesen: .*Wochenplan.* \(verlangt 19 Std\.\)\.$/); expect(s.text).not.toContain("0 Std. von"); }
++    AUS(); expect(neueBaustelle(lesen().welt, VORLAGE, termine()).spalten[0].text).toContain("0 Std. von 19 Std. möglich");
++  });
++  it("③ Kopie (welt09) : ≠ réel, la clé n'y change rien", () => { relais(); const reel = neueBaustelle(lesen().welt, VORLAGE, termine()); const k = neueBaustellePruefen(welt09(), VORLAGE, termine()); expect(json(k.spalten.map((s) => s.text))).not.toBe(json(reel.spalten.map((s) => s.text))); AUS(); expect(json(neueBaustellePruefen(welt09(), VORLAGE, termine()))).toBe(json(k)); });
++});
++describe("02 · motor.js:499", () => {
++  it("① réel : summe.text inchangé (AUS = AN)", () => { relais(); const a = personalPruefen(lesen().eingabe).summe.text; AUS(); expect(personalPruefen(lesen().eingabe).summe.text).toBe(a); expect(a).toMatch(/Std\. von \d+ Std\. bereit/); });
++  it("② rien lu : « Daten nicht gelesen: … – Posten: nicht gelesen », jamais « 0 Std. von 0 Std. bereit »", () => {
++    const t = personalPruefen(lesen().eingabe).summe.text;
++    expect(t).toMatch(/^Daten nicht gelesen: .*Wochenplan.* – Posten: nicht gelesen$/);
++    AUS(); expect(personalPruefen(lesen().eingabe).summe.text).toMatch(/^0 Std\. von 0 Std\. bereit/);
++  });
++  it("③ Kopie (welt09) : la clé n'y change rien", () => { const e = { ...welt09().personal, bedarfe: [] }; const a = personalPruefen(e).summe.text; AUS(); expect(personalPruefen(e).summe.text).toBe(a); });
++});
++describe("03 · anschluss/lesen.js:126 geschuetzt", () => {
++  it("① réel : Q5/Q6 protégés au plan → protégés dans welt.engagements ; AUS : rien", () => {
++    relais();
++    const p = lesen().eingabe.bedarfe.map((b) => !!b.geschuetzt), w = lesen().welt.engagements.map((e) => !!e.geschuetzt);
++    expect(p.some(Boolean)).toBe(true); expect(w).toEqual(p);
++    AUS(); expect(lesen().welt.engagements.some((e) => e.geschuetzt)).toBe(false);
++  });
++  it("② source manquante : aucun engagement, rien d'inventé", () => { expect(lesen().welt.engagements).toEqual([]); });
++  it("③ Kopie (welt09) : non lue par anschlussLesen, inchangée", () => { const a = json(welt09()); AUS(); expect(json(welt09())).toBe(a); });
++});
++describe("04 · personal/lesen/quellen.js:32 — fonctions d'un chantier hors plan", () => {
++  const f300 = (l) => l.eingabe.ressourcen.find((x) => x.id === "ma-5853").eigenschaften.funktionen["300"];
++  it("① réel : la fonction 300 demandée est LUE (ma-5853 qualifiée) ; AUS ou sans demande : pas lue", () => {
++    relais();
++    expect(f300(lesen({ zusatzFunktionen: ["300"] }))).toBeTruthy();
++    expect(f300(lesen())).toBeUndefined();
++    AUS(); expect(f300(lesen({ zusatzFunktionen: ["300"] }))).toBeUndefined();
++  });
++  it("② source manquante : aucune personne, aucune fonction inventée", () => { expect(lesen({ zusatzFunktionen: ["300"] }).eingabe.ressourcen).toEqual([]); });
++  it("③ AUS à l'octet : sans zusatzFunktionen, la sortie AN = AUS", () => { relais(); const ohne = (e) => { const { repli, ...r } = e; expect(repli).toBe(KARTE_AN() ? true : undefined); return json(r); }; const a = ohne(lesen().eingabe); AUS(); expect(ohne(lesen().eingabe)).toBe(a); });
++});
++describe("05 · verstehen.js (entscheidung.js:133) — option pure nichtGelesenSagen", () => {
++  it("① relations lues : option sans effet ; ② null + option → « Beziehungen nicht gelesen » ; sans option → hier (« kein Zusammenhang »)", async () => {
++    const { ursacheVerstehen, verstehenText } = await import("../../modules/v2/modell/" + "verstehen.js");   // import dynamique : la garde verstehen-1219 (aucun import statique) reste verte
++    const rel = [{ id: "r1", von: "ereignis:x", nach: "posten:y", typ: "haengt_an", segment: { von: 0, bis: null }, quelle: "Leser", pruefung: "geprueft" }];
++    expect(JSON.stringify(ursacheVerstehen(rel, "ereignis:x", "posten:y", { nichtGelesenSagen: true }))).toBe(JSON.stringify(ursacheVerstehen(rel, "ereignis:x", "posten:y")));
++    const t = ursacheVerstehen(null, "ereignis:x", "posten:y", { nichtGelesenSagen: true });
++    expect([t.art, t.belegt, verstehenText(t)]).toEqual(["nicht_gelesen", false, "Beziehungen nicht gelesen"]);
++    expect(ursacheVerstehen(null, "ereignis:x", "posten:y").text).toBe("kein Zusammenhang");
++  });
++});

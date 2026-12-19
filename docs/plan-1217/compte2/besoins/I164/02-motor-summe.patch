@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/personal/motor.js b/src/modules/v2/personal/motor.js
+index e0e62116e4..30ee388fb7 100644
+--- a/src/modules/v2/personal/motor.js
++++ b/src/modules/v2/personal/motor.js
+@@ -301,7 +301,7 @@ function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
+ // ------------------------------------------------------------
+ export function personalPruefen({
+   bedarfe = [], ressourcen = [], zuteilungen = [], quellen = {}, pflichtQuellen = null,
+-  regeln = {}, grenzeKnoten = GRENZE_KNOTEN, schnell = false,
++  regeln = {}, grenzeKnoten = GRENZE_KNOTEN, schnell = false, repli = false,   /* BESOIN I164 : posé par anschlussLesen sous fix:v2_repli_c1_1219 */
+ } = {}) {
+   const ruhe = Number.isFinite(regeln && regeln.ruheMinuten) ? regeln.ruheMinuten : RUHE_STANDARD;
+   const n = normalisieren({ bedarfe, ressourcen, zuteilungen });
+@@ -496,7 +496,7 @@ export function personalPruefen({
+       postenGesamt: slots.length, postenBesetzt: slots.length - postenFehlend, postenFehlend,
+       teamsGesamt: teamListe.length, teamsVollstaendig: teamsVoll, bloeckeImDefizit,
+       minutenGefordert: stundenGefordert, minutenBesetzbar: stundenBesetzbar, minutenBereit: stundenBereit, minutenBetroffen: stundenBetroffen,
+-      text: `${std(stundenBereit)} von ${std(stundenGefordert)} bereit · ${postenFehlend} ${postenFehlend === 1 ? "Posten fehlt" : "Posten fehlen"} in ${bloeckeImDefizit} ${bloeckeImDefizit === 1 ? "Block" : "Blöcken"}`,
++      text: fehlendeQuellen.length && repli === true ? `Daten nicht gelesen: ${fehlendeQuellen.join(", ")} – ${slots.length ? `bereit: nicht gemessen (von ${std(stundenGefordert)})` : "Posten: nicht gelesen"}` : `${std(stundenBereit)} von ${std(stundenGefordert)} bereit · ${postenFehlend} ${postenFehlend === 1 ? "Posten fehlt" : "Posten fehlen"} in ${bloeckeImDefizit} ${bloeckeImDefizit === 1 ? "Block" : "Blöcken"}`,
+     },
+     quellen: qMap,
+   };
