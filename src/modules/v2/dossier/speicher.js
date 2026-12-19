@@ -73,10 +73,23 @@ export function zumSpeichern(d, gesten = {}) {
 }
 
 const serverFehler = (r) => !r || r.fehler;
+/**
+ * A44 (19.12) — la garde du RPC frère, côté client : le serveur (zwilling_regler_garde, migrations 490000 / 590000) refuse
+ * (42501) un compte sans profil du bureau ou un Mitarbeiter. `buero` (injecté : zwillingRegler/freigabe1216.js zwillingBuero,
+ * ou une valeur) : seul `true` appelle ; false / null (MA, profil absent ou inconnu) → { grund: "kein_recht" }, AUCUN appel
+ * (ni rpc, ni main de la Vernetzung). Non fourni : comme avant (le serveur garde) — l'écran A2 le fournit toujours.
+ */
+export function ohneRecht(buero) {
+  if (buero === undefined) return false;
+  let b = null;
+  try { b = typeof buero === "function" ? buero() : buero; } catch { b = null; }
+  return b !== true;
+}
 
 /** Stocke le dossier (diagnostic + options). → { lief, dossier?, grund? } */
-export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
+export async function dossierSpeichern(d, { gesten = {}, rpc, karte, buero } = {}) {
   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   const z = zumSpeichern(d, gesten);
   if (!z.ok) return { lief: false, grund: "ungueltig", fehler: z.fehler };
   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
@@ -90,8 +103,9 @@ export async function dossierSpeichern(d, { gesten = {}, rpc, karte } = {}) {
  * @param deps { handeln: stufeHandeln (Vernetzung, ausfuehren.js), rpc, ctx, karte, relesen (G7), nein (deux onglets) }
  * @returns { lief, wirkung?, auftrag?, dossier?, grund? }
  */
-export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen, nein } = {}) {
+export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {}, karte, relesen, nein, buero } = {}) {
   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   if (!gespeichert || !Array.isArray(gespeichert.optionen)) return { lief: false, grund: "ohne_dossier" };
   const o = gespeichert.optionen.find((x) => x && x.id === optionId);
   if (!o) return { lief: false, grund: "option_unbekannt" };
@@ -100,7 +114,7 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
   if (typeof handeln !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_hand" };
   const schluessel = auftragSchluessel(gespeichert.id, o.id);
   if (vorpruefungAn(karte)) {   // G7 (clé AN seulement) : relire les sources juste avant ; écart ou source non lue → aucun ordre
-    const v = await vorpruefen(gespeichert, { relesen, rpc, karte });
+    const v = await vorpruefen(gespeichert, { relesen, rpc, karte, buero });
     if (!v.lief || !v.gueltig) return { lief: false, grund: "neu_pruefen", vorpruefung: v };
   }
   const zweiTabs = zweiTabsAn(karte);
@@ -138,16 +152,18 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
 }
 
 /** Abandonne un dossier non décidé, sans effet métier. */
-export async function verwerfen(gespeichert, grund = "", { rpc, karte } = {}) {
+export async function verwerfen(gespeichert, grund = "", { rpc, karte, buero } = {}) {
   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   if (!gespeichert || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
   const r = await rpc("zwilling_entscheidung_verwerfen", { p_id: gespeichert.id, p_grund: txt(grund) || null });
   return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, dossier: r };
 }
 
 /** Lit un dossier (id) ou les derniers, avec l'état de l'ordre lu à la source. */
-export async function dossierLesen(id = null, { rpc, karte } = {}) {
+export async function dossierLesen(id = null, { rpc, karte, buero } = {}) {
   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
   const r = await rpc("zwilling_entscheidungen_lesen", { p_id: id });
   return Array.isArray(r) ? { lief: true, dossiers: r } : { lief: false, grund: "server", code: r ? r.code || "" : "" };
@@ -174,9 +190,10 @@ export function ausfuehrungText(gespeichert) {
  * paramètre serveur neuf — parmi les 200 derniers que rend zwilling_entscheidungen_lesen. Plus ancien : { lief: true,
  * dossier: null } (l'écran dit « nicht gelesen »). → { lief, dossier?, grund? }
  */
-export async function letzterDossierFuer(objekt, { rpc, karte } = {}) {
+export async function letzterDossierFuer(objekt, { rpc, karte, buero } = {}) {
   const o = txt(objekt);
   if (!speicherAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   if (!o) return { lief: false, grund: "ohne_objekt" };
   const r = await dossierLesen(null, { rpc, karte });
   if (!r.lief) return r;
@@ -195,8 +212,9 @@ export function messungAn(karte = schalterAn) {
 }
 const MESS_FELDER = Object.freeze(["population", "referenzzeit", "ergebnis", "quelle"]);
 /** Enregistre une observation pour un dossier décidé et exécuté. → { lief, messung?, grund?, fehlt? } */
-export async function messungErfassen(gespeichert, m = {}, { rpc, karte } = {}) {
+export async function messungErfassen(gespeichert, m = {}, { rpc, karte, buero } = {}) {
   if (!messungAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   if (!gespeichert || !gespeichert.id || typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
   const fehlt = MESS_FELDER.filter((k) => !txt(m[k]) || txt(m[k]).length > 300);
   if (fehlt.length) return { lief: false, grund: "ungueltig", fehlt };
@@ -205,8 +223,9 @@ export async function messungErfassen(gespeichert, m = {}, { rpc, karte } = {}) 
   return serverFehler(r) ? { lief: false, grund: "server", code: r ? r.code || "" : "" } : { lief: true, messung: r };
 }
 /** Les observations de ces dossiers, groupées par id. → { lief, je?: { [id]: Messung[] }, grund? } */
-export async function messungenLesen(ids = [], { rpc, karte } = {}) {
+export async function messungenLesen(ids = [], { rpc, karte, buero } = {}) {
   if (!messungAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
   const l = [...new Set((Array.isArray(ids) ? ids : []).map(txt).filter(Boolean))].slice(0, 200);
   if (!l.length) return { lief: true, je: {} };
@@ -228,8 +247,9 @@ export function vorpruefungAn(karte = schalterAn) {
 }
 
 /** Relit les sources et demande au serveur si le dossier est encore valable. → { lief, gueltig?, geaendert?, nichtGelesen?, grund? } */
-export async function vorpruefen(gespeichert, { relesen, rpc, karte } = {}) {
+export async function vorpruefen(gespeichert, { relesen, rpc, karte, buero } = {}) {
   if (!vorpruefungAn(karte)) return { lief: false, grund: "aus" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
   if (!gespeichert || !txt(gespeichert.id)) return { lief: false, grund: "ohne_dossier" };
   if (typeof relesen !== "function" || typeof rpc !== "function") return { lief: false, grund: "ohne_lesung" };
   let gelesen;

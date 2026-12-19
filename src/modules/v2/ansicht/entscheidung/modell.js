@@ -70,6 +70,7 @@ export function grundText(r) {
   if (g === "ungueltig") return r.fehler || "Dossier ungültig.";
   if (g === "vernetzung") return "Nicht ausgeführt — der Ausführer der Vernetzung hat nicht angenommen.";
   if (g === "aus") return "Das Entscheidungsdossier ist aus.";
+  if (g === "kein_recht") return "Nur für das Büro.";
   if (r && r.code === "42501") return "Nur für das Büro.";
   if (r && r.code === "55000") return "Das Entscheidungsdossier ist aus.";
   return "Nicht gespeichert — bitte erneut versuchen.";
