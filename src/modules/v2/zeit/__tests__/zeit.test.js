@@ -335,6 +335,9 @@ describe("pureté, paie, AUS", () => {
     // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).
     "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
     "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"],   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+    // A53-2 · E-9 (REPRISE b0cd132dd0, compte 1) : fix:v2_a53_rueckweg_1219 — contrôle ÉTROIT : la cible est le lecteur PUR de la carte
+    // (seul import : lib/schalterKarte.js) ; AUS : v2A53An() = false, l'entrée n'a pas `fuerMich`, la liste est celle d'hier (banc mz-a53-e9-1219).
+    "src/modules/zwillingRegler/conceptReste/EinZustand.jsx": ["a53/schalter.js"],
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
