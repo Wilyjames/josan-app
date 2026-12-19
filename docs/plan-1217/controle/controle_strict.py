@@ -168,6 +168,8 @@ mig_non_appliquees = []
 if not SANS_DB:
     rows = sql("uvtruhrykxkvjutbzkup", "select version from supabase_migrations.schema_migrations")
     appl = {r["version"] for r in (rows or [])}
+    if not appl:
+        mig_non_appliquees.append("NON LU : schema_migrations illisible — le volet D n'est PAS prouvé")
     if appl:
         for f in git("ls-tree", "--name-only", PROD, "supabase/migrations/").split("\n"):
             base = os.path.basename(f)

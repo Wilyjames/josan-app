@@ -1,0 +1,417 @@
+# CONTRÔLE STRICT 2026-12-19T10:43Z — prod b1eebe51f3 — essai e09a5f2ad1
+
+**Compteurs** : A1=50 · A2=38 · B1=13 · B2=104 · B3=1915 · C1=6 · C2=0 · C3=44 · C4=137 · D=0
+
+Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dans la ronde (REGISTRE-ZERO-OUBLI.tsv : branche, sha, verdict, par, heure).
+
+### A1. BRANCHES SANS VERDICT (ni prod, ni essai, contenu absent de l'essai) — 50
+- archive/planspiel-1219/fenster-ed02f72820 ed02f72820 (+6)
+- archive/planspiel-1219/montage-26e8a7dc57 26e8a7dc57 (+13)
+- archive/planspiel-1219/wip-ablauf-essai-1218 f05135e948 (+17)
+- archive/planspiel-1219/wip-fil-1218 4f2d676692 (+2)
+- archive/planspiel-1219/wip-innen-1218 588540776c (+7)
+- archive/planspiel-1219/wip-montage-1218 e35bc5718d (+5)
+- archive/planspiel-1219/wip-zeit-1218 3d8576c09f (+8)
+- archive/planspiel-1219/wip-zeit2-1218 e924bc35e6 (+5)
+- c-paie-optin-1219 e71a3b2b14 (+1)
+- c2-corrige-delta-n-1219b dbe81d06cb (+3)
+- c2-index-besoins-1219g fcc2d2796b (+1)
+- c2-index-besoins-1219h 7b9dc25b17 (+4)
+- c2-seul-a61-reste-1219 e4fa953efb (+4)
+- c2-seul-audit-parcours-paie-1219 b78db49308 (+2)
+- c2-seul-bancs-sans-paie-1219-c 6f82efcdf1 (+1)
+- c2-seul-bancs-sans-paie-1219-d bc7b2e7c0c (+1)
+- c2-seul-ecrans-echt-1218-1219 7a9fbf22af (+1)
+- c2-seul-filtre-pupitre-perf-1219 a5b30e1e3b (+2)
+- c2-seul-i170-remise-1219 f2403397fd (+1)
+- c2-seul-i170e-1219 fc7a3a4840 (+1)
+- c2-seul-planspiel-wache-1219 4daf10b3a1 (+1)
+- c2-seul-repli-22-ids-1219 953c8d4122 (+2)
+- c2-seul-rouges-ecran-1219 1e6c76750b (+1)
+- c2-seul-zugang-parse-1219 8e8ca85ed3 (+1)
+- dossier-audit-1219 929840e1c1 (+43)
+- dossier-basis-null-1219 8ffd359c93 (+26)
+- dossier-fv-banc-1219 b87c752ed4 (+2)
+- dossier-rouges-n2-1219 4e967f9385 (+1)
+- hotfix-planspiel-boden-1219 7a8562f345 (+27)
+- hotfix-planspiel-quartiere-null-1219 4c2035c61d (+26)
+- hotfix-planspiel-tor2-1219 113db4e0a8 (+27)
+- p-planspiel-blatt-layout-1219 b47d36e306 (+21)
+- p-planspiel-ouverture-2-1219 0a9b80f319 (+21)
+- planspiel-relais-1219 0bc5be1488 (+26)
+- planspiel2-innen-texte-1219 cf8b0b5b1c (+21)
+- planspiel2-innen-texte-prod-1219 6fa429174c (+24)
+- planspiel2-innen-visuel-1219 f8c2e03643 (+1)
+- planspiel2-texte-prod2-1219 c83bf42213 (+31)
+- planspiel3-antraege-tuer-1219 2917af73be (+26)
+- planspiel3-cles-essai-1219 82b50fed20 (+1)
+- planspiel3-pupitre-paie-1219 309c5d3c6d (+26)
+- quellen-etat-1219 72a1becc9f (+1)
+- quellen-r2-kreuz-1219 f489f5e9f1 (+5)
+- quellen-r35-cron-1219 5c2e60654f (+1)
+- raccord-signaletor-barrel-1219 7a56460c68 (+1)
+- rollen-recht2-1219 00ee32a1cb (+2)
+- rouges-demo-netzverlauf-1219 baaa381171 (+1)
+- rouges-lookbehind-1219 a6c4507efd (+28)
+- rouges-netzverlauf-ehrlich-1219 4bccfd8ba7 (+28)
+- v2-nachprod-r2-1219 a5c07f5e75 (+11)
+
+### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 38
+- c2-annexe-profils-1219 c225985c2e (+3) — verdict écrit pour un autre sha
+- c2-besoins-audit-final-1219 1c7b0cad03 (+5) — verdict écrit pour un autre sha
+- c2-besoins-rouges-tete-3-1219 3c1249ada3 (+2) — verdict écrit pour un autre sha
+- c2-bilan-getestet-1219 a3ae32a77e (+3) — verdict écrit pour un autre sha
+- c2-corrige-delta-n-1219 054e3b5e0c (+60) — verdict écrit pour un autre sha
+- c2-essai-m-sql-1219 7c7a71b4b7 (+2) — verdict écrit pour un autre sha
+- c2-garde-cycles-1219 2befb5fa92 (+2) — verdict écrit pour un autre sha
+- c2-index-besoins-1219 69d246e4d8 (+471) — verdict écrit pour un autre sha
+- c2-index-besoins-1219b 4b8366e80a (+481) — verdict écrit pour un autre sha
+- c2-int-pilot-liste-1219-tete 1fbfee022b (+1) — verdict écrit pour un autre sha
+- c2-langsam-geteilt-1219 079fae2820 (+5) — verdict écrit pour un autre sha
+- c2-preuves-registre-n-1219 70aa71a330 (+78) — verdict écrit pour un autre sha
+- c2-recette-n-plus-1219 2f906ad83d (+59) — verdict écrit pour un autre sha
+- c2-seul-403-relance-n2-1219c 4fd7345187 (+3) — verdict écrit pour un autre sha
+- c2-seul-aus-octet-global-1219 7481e1b39c (+1) — verdict écrit pour un autre sha
+- c2-seul-empreintes-1219 8103a0b46b (+4) — verdict écrit pour un autre sha
+- c2-seul-faux-vert-a61-1219 f3a846edb8 (+4) — verdict écrit pour un autre sha
+- c2-seul-i161g2-1219 4eb3e4ba3c (+3) — verdict écrit pour un autre sha
+- c2-seul-ma-nur-id-1219 b6f50214cd (+1) — verdict écrit pour un autre sha
+- c2-seul-migrations-aller-retour-1219 7c628ec2f3 (+1) — verdict écrit pour un autre sha
+- c2-seul-moteurs-1216-prod-1219-b 2bbf0d5fdc (+1) — verdict écrit pour un autre sha
+- c2-seul-moteurs-1216-tete-1219-b 315d57a917 (+1) — verdict écrit pour un autre sha
+- c2-seul-pilot-kopie-wort-1219-b 1579e8649e (+1) — verdict écrit pour un autre sha
+- c2-seul-rouges-anciens-1219 432c7e6c8a (+1) — verdict écrit pour un autre sha
+- c2-train-essai-1219 dfe28f01eb (+31) — verdict écrit pour un autre sha
+- c24-garde-f-1217 f31ed7e7e4 (+89) — verdict écrit pour un autre sha
+- fusion-prod-essai-1219 627b5a1baf (+26) — verdict écrit pour un autre sha
+- mz-audit-noms-1219-v1 78075cd048 (+1) — verdict écrit pour un autre sha
+- planspiel-vorladen-2-1219 20cf838212 (+1) — verdict écrit pour un autre sha
+- planspiel3-cles-1219 e40f0a9e05 (+9) — verdict écrit pour un autre sha
+- planspiel3-cles-essai-2-1219 83679a98f6 (+1) — verdict écrit pour un autre sha
+- raccord-c2-patchs-js-1218 2a98d36e4c (+28) — verdict écrit pour un autre sha
+- rouges-1218 e0553769f0 (+31) — verdict écrit pour un autre sha
+- selbst-vertretung-ende-a56-1219 1d469e04d3 (+1) — verdict écrit pour un autre sha
+- terrain-klick-r2-1219 1821246d4b (+2) — verdict écrit pour un autre sha
+- v2-modell-1218 2458fa2d14 (+39) — verdict écrit pour un autre sha
+- v2-visuel-1219 0d782d31c9 (+4) — verdict écrit pour un autre sha
+- vitesse4-1218 0bf5ad77a2 (+7) — verdict écrit pour un autre sha
+
+### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 13
+- 0cd99e7ae1 COMPTE2 I172e : refus SELBST de repli-22 + réserve r25-r44 — jamais d'id ni de code brut à l'écran (
+- 113db4e0a8 Merge commit '8620c8d7e9' into reprise/hotfix-planspiel-tor2-1219
+- 2917af73be PLANSPIEL-3 · Anträge : une porte peinte dans la ville (PLANSPIEL-2 → COORD), clé fix:planspiel_antr
+- 309c5d3c6d PLANSPIEL-3 · pupitre-1217 ② : garde de paie — les migrations de paie (PAIE_NAME /i ou « lohn » dans
+- 4bccfd8ba7 HOTFIX ROUGES fix:planspiel_netzverlauf_ehrlich_1219 (AUS) : Probe des 13 lignes netz.signal.* (gest
+- 4c2035c61d Merge commit 'e975655dc8' into reprise/hotfix-planspiel-quartiere-null-1219
+- 4daf10b3a1 I170c : besoins/I170c — 4 bancs Planspiel de la prod prouvables sous paie-garde.wache (patchs C1 : _
+- 7a8562f345 Merge commit '8620c8d7e9' into reprise/hotfix-planspiel-boden-1219
+- 7b9dc25b17 I171b : index-chaine-h §6 — tête bougée pendant le lot (d3e69bbf24) : 26/37 branches dedans, mesure 
+- 90c1e68a62 I162b A61-FINAL (tête 7f29601cca) : 169 bancs (165 I162b + 12 À FAIRE I146b) sous sonde porte + surv
+- b78db49308 I173 C2-AUDIT-PARCOURS-PAIE : rapport audit/PARCOURS-PAIE.md (97 parcours c2, 45 bancs prouvés UTC =
+- c83bf42213 Merge ROUGES hotfix-prod-lesbar dbe9faca83 dans PLANSPIEL-2 TEXTE prod2 ; fichenIndex et schalterMan
+- c8adf9bfaf Banc des noms --anonym (ordre COORD2) : la forme « ressource sans anzeige » construite dans le banc
+
+### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 104
+- m3/ln-alt-entwuerfe-archiv-1212 9e5b163b71 (+1)
+- m3/zwilling-konzept-1213 cbc2c5caef (+4)
+- b-serie-shard-1219 e36663c9a3 (+1)
+- c2-403-c2-1219 7d1e2cfca2 (+16)
+- c2-403-relance-n2-1219 258c99bea4 (+58)
+- c2-abwaegung-rang-1219 77bbaba382 (+2)
+- c2-audit-10-4-1219 4ba33dd918 (+3)
+- c2-audit-reste-1219 6fc8265c8a (+1)
+- c2-audit-revue-1219 3d5b0e770f (+34)
+- c2-banc-croise-1219 43cd2fc7c9 (+36)
+- c2-bancs-paie-coupe-1219 0124fb722e (+51)
+- c2-besoins-keine-paie-jsx-1219 9216dfda83 (+2)
+- c2-besoins-nicht-lohn-1219 3961227111 (+1)
+- c2-besoins-rouges-tete-4-1219 fb0bca13fe (+1)
+- c2-bestaetigung-verantwortlich-1219 ed3e45d052 (+3)
+- c2-ecran-choix-1219 a12d5ca8f6 (+2)
+- c2-einmal-pur-1219 fc5adecbc5 (+51)
+- c2-fristen-fragil-1219 a6f77b358c (+2)
+- c2-garde-hotes-1219 86f64c17fd (+50)
+- c2-int-audit-reste-1219 bbb7ff732e (+1)
+- c2-int-ecran-choix-1219 c9a22d4af1 (+3)
+- c2-int-maquette-1219 aba8f1ac7f (+1)
+- c2-int-pilot-branche-1219 b109e9b51e (+1)
+- c2-int-pilot-plan-1219 b271e51f76 (+2)
+- c2-int-solveur-reprise-1219 ac84b42b1b (+1)
+- c2-integration-1219 16d58517dd (+60)
+- c2-inverse-reel-1219 221143c4ed (+1)
+- c2-kontinuitaet-experte-1219 552a36ae5a (+1)
+- c2-langue-1219 6697356a37 (+1)
+- c2-maquette-1219 e0241b4161 (+1)
+- c2-mutation-bancs-1219 09c96b00c3 (+35)
+- c2-paie-jsx-1219 907ad3d40c (+36)
+- c2-pilot-branche-1219 00d2f3c3b2 (+1)
+- c2-pilot-p3-1219 cc7e048099 (+15)
+- c2-preuves-lignes-1219 7e1f4c007c (+48)
+- c2-relecture-c2-ecrans-1219 cb443739d7 (+22)
+- c2-relecture-c2-ecrans-ba1-1219 80dcd56a6f (+4)
+- c2-relecture-c2-moteurs-1219 2714651643 (+14)
+- c2-relecture-sql-c2-1219 c7795625ac (+31)
+- c2-reprise-profil-double-1219 e6cbdb62ce (+53)
+- c2-rouges-base-1219 aaa9e835d5 (+31)
+- c2-rouges-essai-2-1219 e13d190143 (+82)
+- c2-rouges-pose-n-1219 85864e4dd9 (+8)
+- c2-rouges-poses-pures-1219 2d4293adfa (+2)
+- c2-rouges-tete-2-1219 f413f54134 (+5)
+- c2-sens-essai-n-1219 16a26fc6fb (+65)
+- c2-seul-403-relance-n2-1219b 5c6445887d (+1)
+- c2-seul-audit-10-4-1219b 102cf1cfe6 (+2)
+- c2-seul-bancs-froids-1219 c480842cd4 (+1)
+- c2-seul-einmal-1219 d4a4da78dc (+1)
+- c2-seul-epingles-1219 63cd7c2ead (+1)
+- c2-seul-i161b-1219 5bf30f9f5b (+1)
+- c2-seul-i161f-1219 006b40d5c0 (+1)
+- c2-seul-keine-paie-jsx-1219 d5fd5ad957 (+1)
+- c2-seul-liste-karte-1219 cd916448cb (+2)
+- c2-seul-paie-porte-1219 842f15494e (+76)
+- c2-seul-pilot-173-174-1219 229583a884 (+1)
+- c2-seul-pilot-fiches-1219 65008aeed5 (+2)
+- c2-seul-recette-an-1219 b1a5d44730 (+75)
+- c2-seul-repli-22-1219 aa23e93b63 (+2)
+- c2-seul-rouges-tete-3-1219 755c39bcbb (+2)
+- c2-seul-sicht-1218-1219 6a4fac93ea (+1)
+- c2-seul-sicht-ma-nur-ich-prod-1219 cd0879dc71 (+4)
+- c2-seul-sicht-ma-nur-ich-prod-1219b 93fc1e247c (+5)
+- c2-seul-sicht-ma-nur-ich-prod-1219c 0ef73dee69 (+5)
+- c2-seul-signale-anker-1219 49f9aa4f70 (+1)
+- c2-seul-sur-tete-1219b 1eb6792378 (+2)
+- c2-seul-warum-liste-karte-1219 ae0b1acbc7 (+2)
+- c2-seul-wochen-ordnung-1219 281ec5546c (+2)
+- c2-seul-wochen-ordnung-1219b 5d6a3e7612 (+1)
+- c2-seul-zeit-hotes-1219 b9a65e5d69 (+1)
+- c2-seul-zeit-hotes-1219-tete 9a4aa7a92e (+1)
+- c2-sicht-ma-c2-1219 6360975adf (+13)
+- c2-signalplan-cles-1219 1ef4e0853e (+56)
+- c2-solveur-reprise-1219 5a385863f5 (+50)
+- c2-solveur-schnell-1219 059a6eb9b8 (+1)
+- c2-ziel-haus-1219 596e2e2bd6 (+3)
+- c2-zugang-c1-1219 c6ed9a0a3b (+5)
+- c2-zugang-cle-n-1219 c269a4e2a3 (+1)
+- c2-zwei-tabs-c2-1219 3ad87d1cc7 (+12)
+- c2-zwilling-graphe-1219 982d547d1b (+2)
+- c2-zwilling-reel-1219 ba42524cac (+1)
+- c2-zyklus-pur-1219 3e786ffbc1 (+22)
+- dossier-d3-chromium-1219 2f0e5ecf3c (+1)
+- fix-audits-1216 f95b760a51 (+1)
+- fix-vitesse-2-1216 b1f1d5748e (+1)
+- hotfix-planspiel-reiter-1216 61ed12d12d (+1)
+- p-planspiel-ouverture-1219 6604788142 (+1)
+- planspiel-contrat-1215 b09d041c6e (+3)
+- planspiel-keine-fakezahlen-1219 831948eac6 (+2)
+- planspiel-korrektur-1216 de39631b80 (+2)
+- planspiel-o11-pruefung-1215 e231256c28 (+1)
+- planspiel-o7-fiche-1215 d0c0d5edb8 (+1)
+- rouges-planspiel-null-hotfix-1219 e07bc4deec (+2)
+- rouges-probe-fest-1219 76c580d24f (+1)
+- selbst-d1-recht-1219 a295d2a157 (+1)
+- selbst-d4-eigene-1219 6dc5a6266f (+1)
+- sync-autre-compte 5cc2fc4817 (+3)
+- v2-banc-kopie-1219 3f83bf39ad (+1)
+- v2-warum-1218 16b3b8ec31 (+6)
+- z1/autopilot-1214 222fdc730b (+19)
+- z1/c-reste-1213 7da7a0a6fd (+209)
+- z1/farbe-regler-1213 d57cd0d68d (+1)
+- z1/rouge-t6-1213 65687028f7 (+63)
+
+### B3. PASSAGE ESSAI → PROD : l'essai a 1915 commits que la prod n'a pas ; la prod a 74 commits que l'essai n'a pas (doit être 0 avant la pose n)
+
+### C1. CLÉS DU CODE PROD « Empfehlung: an » NON ALLUMÉES EN PROD, sans décision — 6
+- concept:v2_bedingungen_libell_1218 (prod='aus')
+- concept:v2_lage_gesten_1218 (prod='aus')
+- concept:v2_lage_kopf_details_1218 (prod='aus')
+- concept:v2_terrain_l1_1218 (prod=None)
+- fix:v2_bestaetigt_ungelesen_1219 (prod=None)
+- fix:v2_leitung_kennung_1219 (prod=None)
+
+### C2. CLÉS « an » EN STAGING MAIS PAS EN PROD — 0
+
+### C3. FICHES SANS RECOMMANDATION LISIBLE (fiche à compléter) — 44
+- concept:v2_assistent_1218
+- concept:v2_audit16_1218
+- concept:v2_audit_terrain_1218
+- concept:v2_audit_zwilling_1218
+- concept:v2_befund_l2_1218
+- concept:v2_ecran_dossier_1217
+- concept:v2_ecran_lage_1217
+- concept:v2_ecran_lage_voll_1218
+- concept:v2_ecran_mz_1217
+- concept:v2_ecran_terrain_1217
+- concept:v2_ecran_wochenplan_1217
+- concept:v2_ereignisse_r10_1218
+- concept:v2_ergebnis_1218
+- concept:v2_erinnerung_sofort_1218
+- concept:v2_libellen_1218
+- concept:v2_quellen_zeit_1218
+- concept:v2_signal_zustaende_1218
+- concept:v2_signale_1218
+- concept:v2_warum_1218
+- concept:v2_zwilling_echt_1218
+- concept:v2_zwilling_suite_1218
+- hotfix:entlasten_1215
+- ma:status_ehrlich
+- notifications:purge_gelesen_1216
+- notify.ohne_recht_nur_eigene
+- perf:huelle_leitstand_1123
+- perf:lauf_worker_1218
+- perf:vendor_export_1216
+- pflichten:audit_fix_mod
+- plan:woche_jahr_garde
+- planspiel:ablauf_innen_1218
+- planspiel:baustellen_1218
+- planspiel:design_premium_1218
+- planspiel:innen_ansicht_1218
+- planspiel:jumeau_live_1218
+- planspiel:pupitre_1217
+- planspiel:pupitre_motor_1217
+- planspiel:pupitre_regeln_1217
+- planspiel:pupitre_stopp_1217
+- stammdaten:ma_anlage_1218
+- vernetzung:luecken_
+- vernetzung:pont_1218
+- vernetzung:wirkung_
+- zwilling:material_klassement_1213
+
+### C4. CLÉS « Empfehlung: an » SEULEMENT DANS L'ESSAI (attendent la pose n) — 137
+- concept:v2_abwaegung_rang_1219
+- concept:v2_antwort_1219
+- concept:v2_arbeit_1219
+- concept:v2_audit11_1219
+- concept:v2_audit54_1219
+- concept:v2_audit_04_05_1219
+- concept:v2_audit_10_4_1219
+- concept:v2_audit_10_4_suite_1219
+- concept:v2_audit_12_1219
+- concept:v2_audit_14_15_1219
+- concept:v2_audit_18_20_1219
+- concept:v2_audit_reste_1219
+- concept:v2_auftrag_ein_fakt_1219
+- concept:v2_autonomie_1216
+- concept:v2_banc_croise_1219
+- concept:v2_bestaetigung_verantwortlich_1219
+- concept:v2_bildschirme_1219
+- concept:v2_chiffres_1219
+- concept:v2_ecran_choix_1219
+- concept:v2_ecran_nutzen_1219
+- concept:v2_ecran_tafel_1219
+- concept:v2_ecran_zeit_1219
+- concept:v2_ecran_zeit_schnitt_1219
+- concept:v2_einheit_doppelt_echt_1219
+- concept:v2_entscheidung_anlegen_1219
+- concept:v2_equipe_1219
+- concept:v2_exposition_echt_1219
+- concept:v2_fahrzeug_weg_echt_1219
+- concept:v2_faisable_1219
+- concept:v2_fg_echt_1219
+- concept:v2_fristen_echt_1219
+- concept:v2_gedaechtnis_1216
+- concept:v2_glossar_1219
+- concept:v2_inverse_1219
+- concept:v2_inverse_reel_1219
+- concept:v2_l0_1216
+- concept:v2_lage_umfang_1218
+- concept:v2_liste_karte_1219
+- concept:v2_ma_optionen_1219
+- concept:v2_maxalter_1219
+- concept:v2_messen_1219
+- concept:v2_modell_ebenen_1219
+- concept:v2_neuberechnen_1219
+- concept:v2_niveau4_1219
+- concept:v2_parallel_1218
+- concept:v2_perf_1219
+- concept:v2_population_1219
+- concept:v2_prognose_echt_1219
+- concept:v2_rechnungen_bezahlt_echt_1219
+- concept:v2_rechnungen_echt_1219
+- concept:v2_ressource_rueckkehr_1219
+- concept:v2_ressourcen_1219
+- concept:v2_server_uhr_echt_1219
+- concept:v2_signal_eintraege_1219
+- concept:v2_signal_zyklus_1219
+- concept:v2_signale_alle_1218
+- concept:v2_stammqualitaet_1219
+- concept:v2_tausch_echt_1219
+- concept:v2_teil_dossier_echt_1219
+- concept:v2_versprechen_1219
+- concept:v2_verstehen_1219
+- concept:v2_vertraege_echt_1218
+- concept:v2_wahrheit06_1219
+- concept:v2_wochen_ordnung_1219
+- concept:v2_zeit_1216
+- concept:v2_zeit_audit13_1219
+- concept:v2_zeit_genau_1219
+- concept:v2_ziel_echt_1218
+- concept:v2_ziel_haus_1219
+- concept:v2_ziel_rahmen_1219
+- concept:v2_zugang_c1_1219
+- concept:v2_zwei_tabs_c2_1219
+- concept:v2_zwilling_graphe_1219
+- concept:v2_zwilling_reel_1219
+- fix:assistent_ma_abwesend_1219
+- fix:ausfuehrung_anzeige_1219
+- fix:bestaetigung_version_1219
+- fix:datum_anzeige_1219
+- fix:ereignis_frist_vorwaerts_1219
+- fix:exklusiv_ressource_1219
+- fix:fuhrpark_gleichzeitig_1218
+- fix:namen_ohne_id_1219
+- fix:null_statt_0_1218
+- fix:planspiel_einstellen_erhalten_1219
+- fix:planspiel_gesten_null_1219
+- fix:planspiel_namen_recht_1219
+- fix:quellen_widerspruch_1219
+- fix:schluss_veraltet_1219
+- fix:selbst_eigene_1219
+- fix:selbst_geld_zeile_1219
+- fix:selbst_recht_1219
+- fix:selbst_rueckgaengig_1218
+- fix:selbst_stopp_deckel_1219
+- fix:sicht_reel_leser_1219
+- fix:v2_a53_rueckweg_1219
+- fix:v2_aufenthalt_grenze_1219
+- fix:v2_constats_repli_1219
+- fix:v2_daumen_ziel_1219
+- fix:v2_dossier_garde_1219
+- fix:v2_dossier_zwei_tabs_1218
+- fix:v2_eskalation_katalog_1219
+- fix:v2_fahrer_echt_1219
+- fix:v2_fermeture_1219
+- fix:v2_glossar_leer_1219
+- fix:v2_inverse_sicht_1219
+- fix:v2_mz_rechte_ungelesen_1219
+- fix:v2_nutzen_bilanz_1219
+- fix:v2_panne_je_fahrzeug_1219
+- fix:v2_quellen_zustaendig_1219
+- fix:v2_sans_kopie_1219
+- fix:v2_signal_domaenen_1219
+- fix:v2_sprache_1219
+- fix:v2_tafel_quellen_frische_1219
+- fix:v2_ueberwachung_datum_1219
+- fix:v2_wochen_montag_1218
+- fix:v2_zwilling_echt_zugang_1219
+- fix:v2_zyklus_traeger_1219
+- fix:vernetzung_rueckgaengig_1218
+- fix:vertretung_ende_1219
+- fix:ziele_soll_1219
+- hotfix:ecran_abwesend_1219
+- hotfix:ecran_std_1219
+- ma:heute_block_1219
+- ma:sicht_nur_ich_1219
+- perf:mz_schnell_1218
+- perf:planspiel_vorladen_1219
+- perf:start_schlank_1218
+- planspiel:audit_1218
+- planspiel:liste_1218
+- planspiel:ohne_maquette_1218
+- planspiel:pupitre_probe_1218
+- planspiel:seit_blick_1218
+- planspiel:spiegel_1217
+- v2audit:g7_vorpruefung_1218
+- v2audit:k1_zweiter_1218
+- zwilling:chat_ereignis_1219
+- zwilling:farbe_premium_1213
+
+### D. MIGRATIONS DU CODE PROD NON APPLIQUÉES EN PROD (hors paie) — 0
