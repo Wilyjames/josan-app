@@ -74,6 +74,7 @@ const LECTEUR = {
   "concept:v2_zwilling_graphe_1219": "ansicht/zwilling/schalter.js",
   "concept:v2_zwilling_reel_1219": "ansicht/zwilling/schalter.js",
   "zwilling:chat_ereignis_1219": "kanal/chatEreignis.js",
+  "concept:v2_banc_croise_1219": "",   // I145b : fiche arrivée dans la tête 0f3c864504 (27a623fbb8)
   "concept:v2_audit_10_4_suite_1219": "audit104/suite.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "concept:v2_audit54_1219": "modell/audit54Tor.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "concept:v2_auftrag_ein_fakt_1219": "propagation/geldAuftrag.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
@@ -103,10 +104,10 @@ function c2Fiche(n) {
 // ou un lecteur « an » arrive (alors : les remettre dans LECTEUR).
 const ATTEND = {
   "concept:v2_ziel_haus_1219": "attend ziel-haus (c2-seul-ziel-haus-1219 @51f661bda0, ansicht/haus/hausSchalter.js)",
-  "concept:v2_banc_croise_1219": "attend banc-croise (ansicht/haus/hausSchalter.js ; seul pilot/plan.js la nomme)",
   "concept:v2_zugang_1219": "attend zugang (ansicht/zugang.js) ; la tête porte ZUGANG-C1 sous concept:v2_zugang_c1_1219",
 };
 const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219",
+  "concept:v2_banc_croise_1219": "aucun fichier de l'app n'importe ziel/weltBruecke.js ni szenario/kreuzRichter.js ; regeln.fahrerRegel n'est posé nulle part (fiche, ch. AUS)",
   "concept:v2_neuberechnen_1219": "zeit/neuBewertung168.js : lecteur posé par neuberechnenEinrichten, que personne n'appelle (raccord anschluss/echt.js n° 19 non posé) ; neuberechnenAn = anLeser() === true, sinon false" };
 
 // Les signaux des clés c2 : type → clé qui le garde dans signalPlan.js, clé c2 qui le porte, et ses lignes BESOIN (PRETS.md, bus
@@ -131,8 +132,8 @@ const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return
 const QUELLEN = alle(resolve(W, MOD, "v2"));
 
 describe("§2bis · inventaire fermé des clés c2", () => {
-  it("59 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(59);
+  it("60 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+    expect(CLES.length).toBe(60);
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
