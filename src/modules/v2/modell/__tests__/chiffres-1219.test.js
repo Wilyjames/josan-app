@@ -206,3 +206,15 @@ describe("clé concept:v2_chiffres_1219 AUS : app identique à l'octet, moteurs 
     }
   });
 });
+
+// C2-MUTATION-BANCS (I44) : Math.round → Math.floor restait vert (tous les cas chiffrés tombaient juste). Cas où l'arrondi compte.
+describe("C2-MUTATION-BANCS · concept 6.4 / 6.7 · arrondis au plus proche", () => {
+  it("coût supplémentaire : 1,10 € → 1,30 € = +0,20 € (pas +0,19 € : 1,3 − 1,1 = 0,1999… en flottant)", () => {
+    expect(mehrkosten([{ id: "M", stand: "festgestellt", betrag: 1.1 }], [{ id: "M", stand: "festgestellt", betrag: 1.3 }]).text).toBe("festgestellt +0,20 € · gebunden +0,00 € · geschätzt ≈ +0,00 €");
+  });
+  it("somme d'un service non rapprochée : 7,46 Std. → « 7,5 Std. », 7,44 → « 7,4 Std. »", () => {
+    const P = [{ id: "P1", segment: schichtSegment("2026-12-14", "06:00", "14:00"), teilbar: true }];
+    const r = distinkteStunden(P, [], { aggregate: [{ name: "Liste A", stunden: 7.46 }, { name: "Liste B", stunden: 7.44 }] });
+    expect(r.aggregate.text).toBe("7,5 Std. (Liste A) und 7,4 Std. (Liste B) bleiben getrennte Summen, bis die Schichten abgeglichen sind");
+  });
+});
