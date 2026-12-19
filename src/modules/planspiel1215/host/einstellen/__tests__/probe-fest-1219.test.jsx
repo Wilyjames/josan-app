@@ -17,7 +17,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { festGeste, FIX_PLANSPIEL_PROBE_FEST_SCHALTER as K, FEST_GRAU, LOHN_SIGNAL_GRAU } from "../festZeilen1219.js";
 import { zeilenFuer } from "../steuerung.js";
-import Einstellen from "../Einstellen.jsx";
+import Einstellen from "../Einstellen.jsx"; import { ohneDemoNetz } from "../../__tests__/_ohneDemoNetz1219.js";
 
 vi.mock("../../../../../lib/verlauf.js", () => ({ logEreignis: async () => {}, verlaufAkteur: () => null }));
 
@@ -101,7 +101,7 @@ describe("fix:planspiel_probe_fest_1219", () => {
     const alt = execFileSync("git", ["show", `${BASIS}:${STEUERUNG}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
     const neu = fs.readFileSync(path.join(WURZEL, STEUERUNG), "utf8").split("\n");
     expect(neu.length).toBe(alt.length);
-    const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
+    const g = neu.map((l, i) => [ohneDemoNetz(l), alt[i]]).filter(([a, b]) => a !== b);   // borné à CE lot : les fragments du lot demo_netzverlauf_1219 retirés, à l'octet
     expect(g).toHaveLength(2);
     const vorher = "{ ...basis, stand: \"geste\", gesteId: g.id, darf: !warum, probeDarf, warum, satz: g.name }";
     expect(g[0][0]).toBe(`${g[0][1]}   import { festZeile } from "./festZeilen1219.js";`);

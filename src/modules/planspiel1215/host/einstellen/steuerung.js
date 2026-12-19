@@ -8,7 +8,7 @@
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js";
 import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js";
-import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
+import { a3Eingabe } from "../gestenBruecke.js"; import { demoSatz } from "../demoNetzVerlauf1219.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
@@ -179,7 +179,7 @@ export async function probeMachen(zeile, wert, { grund = "", porten = {} } = {})
   let r;
   try { r = await g.probe(e.eingabe, quellenFuer(porten, e.id)); }
   catch { r = { ok: false, satz: TEXT.nichtGespeichert }; }
-  return { ...r, geschrieben: false, satz: r && (r.satz || r.nein) ? r.satz || r.nein : "", id: e.id, eingabe: e.eingabe, wert };
+  return { ...r, geschrieben: false, satz: demoSatz(r && (r.satz || r.nein) ? r.satz || r.nein : "", quellenFuer(porten, e.id)), id: e.id, eingabe: e.eingabe, wert };   // ROUGES 19.12 : Verlauf inventé de la démo → phrase marquée (AUS : la même)
 }
 
 /** Les options du « Ja » pour le geste `id` (ports de l'écran, comme les écrans d'aujourd'hui). */

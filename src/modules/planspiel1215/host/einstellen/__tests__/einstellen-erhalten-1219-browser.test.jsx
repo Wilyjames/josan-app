@@ -13,7 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs, { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js"; import { ohneDemoNetz } from "../../__tests__/_ohneDemoNetz1219.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const BASIS = "1872d2782d";   // tête de l'essai
@@ -127,7 +127,7 @@ describe("fix:planspiel_einstellen_erhalten_1219 · source et gardes", () => {
     const alt = execFileSync("git", ["show", `${BASIS}:${APP_DATEN}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
     const neu = fs.readFileSync(path.join(WURZEL, APP_DATEN), "utf8").split("\n");
     expect(neu.length).toBe(alt.length);
-    const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
+    const g = neu.map((l, i) => [ohneDemoNetz(l), alt[i]]).filter(([a, b]) => a !== b);   // borné à CE lot : les fragments du lot demo_netzverlauf_1219 retirés, à l'octet
     expect(g).toHaveLength(3);
     expect(g[0][0]).toBe(`${g[0][1].replace("   // O5", ' import { o5Erhalten, o5Gemerkt } from "./einstellen/erhalten1219.js";   // O5')}`);
     expect(g[1][1]).toBe("    try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }");
