@@ -35,10 +35,11 @@ const ZEILEN = [
 ];
 
 /** Le client de l'hôte, simulé. `daten` = tableau | "fehler" | "wurf" | autre. Compte les appels. */
-function client(daten = ZEILEN) {
+function client(daten = ZEILEN, { ohneIstSpalten = false } = {}) {
   const c = { aufrufe: [] };
   c.from = (t) => ({ select: (sp) => ({ gte: (col, v) => ({ order: () => ({ limit: async (n) => {
     c.aufrufe.push(`${t}(${sp}).${col}>=${v}#${n}`);
+    if (ohneIstSpalten && /ist_art/.test(sp)) return { data: null, error: { code: "42703", message: "column n3_prognose_ist.ist_art does not exist" } };
     if (daten === "wurf") throw new Error("Netz");
     if (daten === "fehler") return { data: null, error: { message: "nein" } };
     return { data: daten, error: null };
@@ -47,9 +48,9 @@ function client(daten = ZEILEN) {
   return c;
 }
 const AN = { [V2_PROGNOSE_ECHT]: "an", [ECHT]: "an" };
-async function szene(daten, { k = AN, profil = "chefin", jetzt = JETZT } = {}) {
+async function szene(daten, { k = AN, profil = "chefin", jetzt = JETZT, ohneIstSpalten = false } = {}) {
   alsProfil(profil); schalterLeserSetzen(() => k);
-  const c = client(daten);
+  const c = client(daten, { ohneIstSpalten });
   const r = await prognoseEchtLesen(c, { profil, jetzt });
   const html = renderToStaticMarkup(h(PrognoseEcht, { r }));
   return { r, c, html, text: text(html) };
@@ -73,7 +74,8 @@ describe("I166b · §13.4 sur la vraie source n3_prognose_ist", () => {
     expect(fehlt(s.text), s.text).toEqual([]);
     expect(kopieMarken(s.html)).toEqual([]);
     expect(s.text).not.toMatch(VERBOTEN);
-    expect(s.c.aufrufe).toEqual([`${TABELLE}(iso_jahr,kw,art,genommen_am,montag,werte).montag>=2026-09-21#500`]);
+    expect(s.c.aufrufe).toEqual([`${TABELLE}(iso_jahr,kw,art,genommen_am,montag,werte,ist_art,regel_version,quellen).montag>=2026-09-21#500`]);
+    expect(s.text).toMatch(/Ergebnis unvollständig: Ist nicht gelesen · Ist-Definition: nicht gelesen/);   // I166c : colonnes nulles
   });
   it("AN + table lue mais vide : « keine Prognose gespeichert » (valeur réelle, pas « nicht gelesen »)", async () => {
     const s = await szene([]);
@@ -162,5 +164,28 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
     expect(sql).not.toMatch(/grant (insert|update|delete|all)[^;]*on table public\.n3_prognose_ist/i);
     expect(sql).toContain("alter table public.n3_prognose_ist enable row level security;");
     expect(sql).toMatch(/create policy n3_prognose_ist_lesen on public\.n3_prognose_ist for select to authenticated using \(public\.n3_prognose_ist_darf\(\)\)/);
+  });
+});
+
+describe("I166c · colonnes de l'Ist proposées (ist_art, regel_version, quellen)", () => {
+  const MIT = ZEILEN.map((z) => (z.kw === 50 && z.art === "abdeckung" ? { ...z, ist_art: "plan", regel_version: "bedarfsprognose 2026-12", quellen: ["weekEinsaetze", "stammdaten", "Böse Quelle!"] } : z));
+  it("colonnes lues et remplies → « Ist festgelegt » (nom, règle, sources filtrées) ; l'erreur reste « nicht gelesen »", async () => {
+    const s = await szene(MIT);
+    expect(s.text).toMatch(/KW 50\/2026 \(07\.12\.2026–13\.12\.2026\) · Abdeckung: 2 Prognosen.* · Ergebnis unvollständig: Ist nicht gelesen · Ist festgelegt: Plan nach der Woche \(Regel bedarfsprognose 2026-12, Quellen: weekEinsaetze, stammdaten\)/);
+    expect(s.text).toMatch(/auswertbar: 0 von 3 \(Ist im Voraus festgelegt: 2 von 5; Ist-Wert: nicht gelesen\)/);
+    expect(s.text).toMatch(/KW 50\/2026 \(07\.12\.2026–13\.12\.2026\) · Abwesenheit: .* · Ist-Definition: nicht gelesen/);
+    expect(s.text).not.toMatch(/Böse/);
+  });
+  it("une seule photographie sans ist_art dans la KW → toute la KW « Ist-Definition: nicht gelesen »", async () => {
+    const s = await szene(MIT.map((z) => (z.genommen_am === "2026-12-06" ? { ...z, ist_art: null } : z)));
+    expect(s.text).toMatch(/KW 50\/2026 \(07\.12\.2026–13\.12\.2026\) · Abdeckung: 2 Prognosen.* · Ist-Definition: nicht gelesen/);
+    expect(s.text).toMatch(/Ist nicht im Voraus festgelegt: nicht gemessen/);
+  });
+  it("base sans les colonnes (42703) → la lecture d'origine, même valeur réelle, « nicht gelesen » pour les colonnes", async () => {
+    const s = await szene(ZEILEN, { ohneIstSpalten: true });
+    expect(fehlt(s.text), s.text).toEqual([]);
+    expect(s.text).toMatch(/ist_art, regel_version, quellen: nicht gelesen/);
+    expect(s.c.aufrufe.length).toBe(2);
+    expect(s.c.aufrufe[1]).toContain("(iso_jahr,kw,art,genommen_am,montag,werte).");
   });
 });
