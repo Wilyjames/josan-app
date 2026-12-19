@@ -22,6 +22,8 @@ import { MQ2_CSS } from "../../modules/maDesign2/stil.js";
 import { chromiumOeffnen } from "../mod-gemeinsam-1111/_chromium.js";
 import { szeneBauen, serverStarten, langsamLaden, daumenPruefen, zeile, ANZEIGE_FUSS } from "./_langsam.js";
 
+// I168 (19.12) : styles.js → styles/refonte/index.js:18 → refonte/lohn.js (PAIE) : coupé, nom relevé chez l'importeur, jamais lu.
+vi.mock("../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));
 vi.setConfig({ testTimeout: 600000, hookTimeout: 600000 });
 const BUDGET_MS = 5000;
 // Premier lancement (cache froid) : la feuille globale de l'app (styles.js, ≈ 730 Ko gzip) passe seule ≈ 4 s à 180 000 o/s.
@@ -39,7 +41,9 @@ const MA_CSS = [css, MA_APP_CSS, MQ2_CSS, ...["src/modules/ma-design/ma-shell.cs
 const V2_KARTE = `{ "zwilling:leitstand_voll_1213": "an", "zwilling:leitstand_premium_1213": "an", "zwilling:q1_konzept_1213": "an",
   "zwilling:stundenkette_1213": "an", "fix:stundenkette_wahrheit_1213": "an", "zwilling:messung_alles_1213": "an",
   "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_wochenplan_1217": "an", "concept:v2_ecran_dossier_1217": "an", "concept:v2_ecran_vergleich_1217": "an",
-  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_stadt_1217": "an" }`;
+  "concept:v2_ecran_krise_1217": "an", "concept:v2_ecran_stadt_1217": "an", "concept:v2_zugang_c1_1219": "an" }`;
+// I168 : les cibles 2.75rem au doigt (F12/F17, ed9d8ce895) vivent depuis 9f027c75d4 (TERRAIN aus-octet voie 1) sous
+// concept:v2_zugang_c1_1219 (ZUGANG_C1_CSS, posée par V2Dossier et V2LageVoll) : la clé AN dans la carte, comme I163f (c2-zugang).
 const V2_KOPF = `import { createElement as h, Fragment } from "react";
 import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
@@ -58,8 +62,9 @@ const SZENEN = [
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { LeitstandPremiumAnsicht } from "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx";
-import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
-const __szene = () => { const daten = RW.leitstand(KW.HEUTE); return h(Fragment, null, h(V2LageKopf, { daten, faelle: [], heute: KW.HEUTE, onGehZu: () => {} }),
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";
+// I168 : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop \`lage\` (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
+const __szene = () => { const daten = RW.leitstand(KW.HEUTE); return h(Fragment, null, h(V2LageKopf, { lage: lageErgebnis(daten, [], KW.HEUTE), onGehZu: () => {} }),
   h(LeitstandPremiumAnsicht, { daten, faelle: [], heute: KW.HEUTE, jetzt: new Date(KW.JETZT), darf: true, porten: { autonomieMelden: () => {} }, onGehZu: () => {} })); };` },
   { name: "V2 Wochenplan", css: V2_CSS, quelle: `${V2_KOPF}
 import * as ZwVh from "src/modules/zwillingRegler/f5bAppHosts.js";
@@ -110,7 +115,9 @@ describe("C2-LANGSAM · connexion lente (Fast 3G) + une main (390, pouce)", () =
   for (const s of SZENEN) {
     it(`${s.name} : app ouverte ≤ ${BUDGET_MS} ms, froid ≤ ${KALT_DECKEL_MS} ms, cibles du pouce ≥ 2.75rem, hors réseau, sans erreur`, async (ctx) => {
       if (!c.browser) { ctx.skip(); return; }
-      const { skript, fehler: bauFehler } = await szeneBauen(s.quelle + ANZEIGE_FUSS);
+      const paie = [];
+      const { skript, fehler: bauFehler } = await szeneBauen(s.quelle + ANZEIGE_FUSS, paie);
+      if (paie.length) console.log(`${s.name} · paie coupée (souche, jamais lue) : ${[...new Set(paie)].sort().join(", ")}`);
       expect(bauFehler, "assemblage").toBe(false);
       const srv = await serverStarten({ css: s.css, skript });
       try {

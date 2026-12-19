@@ -1,0 +1,39 @@
+diff --git a/src/__tests__/quellen-factice/factice-erreichbar-1219.test.js b/src/__tests__/quellen-factice/factice-erreichbar-1219.test.js
+index 92e74bbf10..8dbd82eda3 100644
+--- a/src/__tests__/quellen-factice/factice-erreichbar-1219.test.js
++++ b/src/__tests__/quellen-factice/factice-erreichbar-1219.test.js
+@@ -20,7 +20,8 @@ import { BEISPIELE, BEISPIEL_NUMMER, beispielModell, istBeispiel } from "../../m
+ import { datenWahl } from "../../modules/v2/anschluss/schalter.js";
+ 
+ const ROOT = process.cwd();
+-const PAIE = /(^|\/)lohn[^/]*$|lohnsaetze|^src\/modules\/lohn\/|AbwesenheitenView\.jsx$|^src\/lib\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$/i;
++// = PAIE_REGEL du surveillant (scripts/paie-garde.mjs, maLohnSicht.js compris) ∪ /(^|\/)lohn/i : testé AVANT toute lecture.
++const PAIE = /(^|\/)lohn|lohnsaetze|^src\/modules\/lohn\/|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+ const NAME = /(demo|beispiel|fixture|mock|fake|dummy|sample|attrappe|testdaten|daten\.json|kriseWelt|uebungswelt|tutorial\/welt|seedPalette|planspiel\.gen)/i;
+ const MARK = /(DONN[ÉE]ES INVENT[ÉE]ES|TOUT INVENT[ÉE]|FICTIF|«\s*Testdaten\s*»|\(Testdaten\)|Beispieldaten|docs\/planspiel-1215\/daten\.json)/;
+ const IMPORT = /(?:import|export)\s[^'"`;]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|import\s*["']([^"']+)["']|new URL\(\s*["']([^"']+)["']/g;
+@@ -63,7 +64,8 @@ const APP_SAAT = W("src/legacy/App.jsx", "if(!(demoOn||(account&&account.__devDe
+ const DEV = (d) => W(d, "import.meta.env.DEV");
+ // V2Krise : prod 0cfa530676 « v2KriseAn() » ; essai 636e18005b « v2SichtbarFuerIch(V2_ECRAN_KRISE) » (même clé concept:v2_ecran_krise_1217, + profil)
+ const KRISE_TOR = W("src/modules/v2/ansicht/V2Krise.jsx", ["if (!v2KriseAn()) return null;", "if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;"]);
+-const COPIE_V2 = W("src/modules/v2/anschluss/schalter.js", "if (!an() || typeof echt !== \"function\") return { daten: kopie(), echt: false, grund: null };");
++// schalter.js : avant I160b « return { daten: kopie() … } » ; depuis I160b (53715369ef, besoin C1) la clé AN sans lecteur réel → « nicht gelesen », la copie seulement sous AUS
++const COPIE_V2 = W("src/modules/v2/anschluss/schalter.js", ["if (!an() || typeof echt !== \"function\") return { daten: kopie(), echt: false, grund: null };", "if (!an() || typeof echt !== \"function\") return an() ? { daten: null, echt: false, grund: \"Echte Daten nicht gelesen\" } : { daten: kopie(), echt: false, grund: null };"]);
+ 
+ /** Le registre : datei → { klasse, wachen:[{ datei, muster }], warum }. */
+ export const REGISTRE = Object.freeze({
+@@ -275,6 +277,13 @@ describe("AUDIT-FACTICE · G1 : datenWahl ne rend JAMAIS la copie inventée quan
+     const t = lies("src/modules/v2/anschluss/schalter.js");
+     const aufrufe = t.split("\n").filter((z) => /kopie\(\)/.test(z) && !/const kopie = /.test(z));
+     expect(aufrufe).toHaveLength(1);
+-    expect(aufrufe[0]).toMatch(/if \(!an\(\) \|\| typeof echt !== "function"\) return \{ daten: kopie\(\)/);
++    expect(aufrufe[0]).toMatch(/if \(!an\(\) \|\| typeof echt !== "function"\) return (an\(\) \? \{ daten: null, echt: false, grund: "Echte Daten nicht gelesen" \} : )?\{ daten: kopie\(\)/);
++  });
++  it("I160b : AN sans lecteur réel → daten null, « nicht gelesen », copie jamais construite", () => {
++    let n = 0;
++    const r = datenWahl({ fiktiv: () => { n += 1; return { kopie: true }; }, an: () => true });
++    expect(r.daten).toBe(null);
++    expect(r.grund).toMatch(/nicht gelesen/);
++    expect(n).toBe(0);
+   });
+ });
