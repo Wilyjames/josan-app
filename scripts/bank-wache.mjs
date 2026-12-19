@@ -31,6 +31,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
+import crypto from "node:crypto";
 import wt from "node:worker_threads";
 import { istPaie, istOhneAusnahme, PaieGelesen, gardeKind, journalPfad, refusJournal, refusZahl } from "./paie-garde.mjs";
 
@@ -204,12 +205,48 @@ function idPruefen(id) {
 }
 // --- MODE BOUCHON (étape 2, choix EXPLICITE : NATIF_MODUS=bouchon ; sans lui, refus comme à l'étape 1) ---
 // Décision par le NOM seul, AVANT toute résolution native, SANS AUCUN appel fs sur le chemin de paie (ni stat, ni realpath, ni lecture) :
-// le module servi est virtuel, unique et déterministe (aucun nom dans son id), sans donnée. Exports synthétiques : shimMissingExports
-// (rolldown, rollup, vite) ; module CommonJS vide pour esbuild (tout nom importé y est permis). PGlite reste REFUSÉ (n°46).
+// le module servi est virtuel et déterministe, sans donnée. Exports PAR MODULE (jamais de shimMissingExports global, qui cacherait un
+// vrai export manquant d'un module non paie) : rolldown, rollup, vite → le bouchon déclare exactement les noms que l'IMPORTEUR (non
+// paie, lu par Node fs sous la wache) lui demande, chacun = void 0 ; id = empreinte de cette liste (aucun nom dans l'id) ; importeur
+// illisible → refus. esbuild → module CommonJS vide (tout nom importé y est permis, il vaut undefined). PGlite reste REFUSÉ (n°46).
 // Journal : 1 ligne « natif-bouchon » par module et par build (nom de base) ; stderr « paie bouchonnée » une fois par processus.
 export const BOUCHON_ID = "\0bank-wache-natif-bouchon";
 const BOUCHON_NS = "bank-wache-natif-bouchon";
-const BOUCHON_ESM = "export {};\n";
+const bouchonQuellen = new Map();   // id → source du bouchon (déterministe : même importeur → même id, même source)
+const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const ID_RE = /^[A-Za-z_$][\w$]*$/;
+/** Noms que `text` (l'importeur) demande au spécifieur `spec` : { namen:Set, standard:bool }. Lecture de la SYNTAXE d'import seulement. */
+export function importNamen(text, spec) {
+  const q = `["'\`]${reEsc(spec)}["'\`]`;
+  const namen = new Set(); let standard = false;
+  const nimm = (n) => { n = n.trim().replace(/^["']|["']$/g, ""); if (!n) return; if (n === "default") standard = true; else namen.add(n); };
+  for (const m of text.matchAll(new RegExp(`\\bimport\\s+(?:type\\s+)?([^;'"\`]*?)\\s*from\\s*${q}`, "g"))) {
+    let k = m[1].trim();
+    const ns = /\*\s*as\s+([A-Za-z_$][\w$]*)/.exec(k);
+    if (ns) for (const u of text.matchAll(new RegExp(`(?:^|[^\\w$.])${reEsc(ns[1])}\\s*\\.\\s*([A-Za-z_$][\\w$]*)`, "g"))) nimm(u[1]);
+    const br = /\{([^}]*)\}/.exec(k);
+    if (br) for (const t of br[1].split(",")) { const n = t.replace(/^\s*type\s+/, "").split(/\s+as\s+/)[0]; nimm(n); }
+    k = k.replace(/\{[^}]*\}/, "").replace(/\*\s*as\s+[A-Za-z_$][\w$]*/, "").replace(/,/g, " ").trim();
+    if (k) standard = true;
+  }
+  for (const m of text.matchAll(new RegExp(`\\bexport\\s*\\{([^}]*)\\}\\s*from\\s*${q}`, "g"))) for (const t of m[1].split(",")) nimm(t.split(/\s+as\s+/)[0]);
+  return { namen, standard };
+}
+/** Id et source du bouchon pour (importeur, spécifieur). Importeur illisible ou de paie → REFUS (jamais de bouchon « à l'aveugle »). */
+function bouchonModul(spec, importer) {
+  const imp = importer ? ohneAnhang(importer) : "";
+  if (!imp || !path.isAbsolute(imp) || istGesperrt(imp) || istPglitePfad(imp)) {
+    const e = new Error(`garde native : bouchon impossible, importeur illisible (${ohneAnhang(spec).split("/").pop()})`); e.code = "PAIE"; refusJournal("natif-bouchon-impossible", ohneAnhang(spec).split("/").pop(), e); throw e;
+  }
+  const { namen, standard } = importNamen(fs.readFileSync(imp, "utf8"), spec);
+  const z = ["const __bouchon = void 0;"];
+  for (const n of [...namen].sort()) z.push(`export { __bouchon as ${ID_RE.test(n) ? n : JSON.stringify(n)} };`);
+  if (standard) z.push("export default __bouchon;");
+  const quelle = `${z.join("\n")}\n`;
+  const id = `${BOUCHON_ID}:${crypto.createHash("sha256").update(quelle).digest("hex").slice(0, 16)}`;
+  bouchonQuellen.set(id, quelle);
+  return id;
+}
 const BOUCHON_CJS = "module.exports = {};\n";
 const bouchonModus = () => process.env.NATIF_MODUS === "bouchon";
 /** Le spécifieur désigne-t-il la paie, par le NOM seul ? (istGesperrt / istPaie ne touchent jamais au disque.) PGlite : jamais bouchonné. */
@@ -243,13 +280,13 @@ function rollVor(name, extra = {}) {
     name, ...extra,
     async resolveId(source, importer, opts) {
       const basis = importer && path.isAbsolute(ohneAnhang(importer)) ? path.dirname(ohneAnhang(importer)) : undefined;
-      if (bouchonModus() && bouchonNachName(source, basis)) { bouchonNotieren(source, gesehen); return { id: BOUCHON_ID, moduleSideEffects: false }; }
+      if (bouchonModus() && importer && bouchonNachName(source, basis)) { const id = bouchonModul(source, importer); bouchonNotieren(source, gesehen); return { id, moduleSideEffects: false }; }
       zielPruefen(source, basis);
       const r = await this.resolve(source, importer, { ...(opts || {}), skipSelf: true });
       if (r && r.id) idPruefen(r.id);
       return r;
     },
-    load(id) { if (id === BOUCHON_ID) return { code: BOUCHON_ESM, moduleSideEffects: false }; idPruefen(id); return null; },
+    load(id) { if (bouchonQuellen.has(id)) return { code: bouchonQuellen.get(id), moduleSideEffects: false }; idPruefen(id); return null; },
   };
 }
 /** Lecture d'un fichier par Node fs pour un assembleur natif (enveloppée par la wache). Si BANK_WACHE_NATIF_LESEN nomme un fichier
@@ -272,7 +309,7 @@ async function rollPlugins(plugins) {
   if (i < 0) l.push(rollNach()); else l.splice(i, 0, rollNach());
   return [rollVor("bank-wache-natif-vor"), ...l];
 }
-const rollMit = (o) => ({ ...(o || {}), ...(bouchonModus() ? { shimMissingExports: true } : {}), plugins: rollPlugins(o && o.plugins) });
+const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });
 const rollMitAlle = (o) => (Array.isArray(o) ? o.map(rollMit) : rollMit(o));
 // --- greffons esbuild ---
 const ESB_MARKE = Symbol.for("bank-wache.natif");

@@ -30,6 +30,8 @@ const DATEIEN = {
     'import * as ns from "./a/bLohnC.js";',
     "globalThis.__natifBouchon = [neutral, a, standard, ns.b];",
     "export default neutral;", ""].join("\n"),
+  "src/fehlt.js": "export const y = 1;\n",                                   // module NEUTRE : n'exporte pas « z »
+  "src/e_fehlt.js": 'import { a } from "./lib/lohn.js";\nimport { z } from "./fehlt.js";\nglobalThis.__f = [a, z];\nexport default 1;\n',
   "src/e_pg.js": 'import x from "@electric-sql/pglite";\nglobalThis.__p = x;\nexport default x;\n',
 };
 for (const [rel, text] of Object.entries(DATEIEN)) { const p = path.join(T, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); }
@@ -59,6 +61,7 @@ const bouchon = () => { process.env.NATIF_MODUS = "bouchon"; ZUGRIFFE.length = 0
 const journal = () => { const j = process.env.PAIE_GARDE_JOURNAL; return j && fs.existsSync(j) ? fs.readFileSync(j, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []; };
 const bouchonZeilen = () => journal().filter((z) => z.art === "natif-bouchon" && z.pid === process.pid);
 const PAIE = /garde de paie/;
+const FEHLT = /not exported|No matching export|MISSING_EXPORT|"z"/;
 const PGLITE = /PGlite refusé/;
 /** Contrôle commun d'une sortie en mode bouchon. */
 function pruefe(code) {
@@ -83,12 +86,14 @@ describe("rolldown", () => {
   it("bouchon : le bundle se construit, sans témoin, 0 accès fs, journal natif-bouchon", async () => { bouchon(); pruefe(await roll(E("paie"))); });
   it("bouchon : déterministe (2 builds → même sortie)", async () => { bouchon(); const x = await roll(E("paie")); bouchon(); expect(await roll(E("paie"))).toBe(x); });
   it("bouchon : PGlite reste REFUSÉ", async () => { bouchon(); await expect(roll(E("pg"))).rejects.toThrow(PGLITE); });
+  it("bouchon : un VRAI export manquant d'un module neutre casse toujours le build", async () => { bouchon(); await expect(roll(E("fehlt"))).rejects.toThrow(FEHLT); });
 });
 
 describe("vite build (configFile:false)", () => {
   const vb = async (input) => { const { build } = await import("vite"); const o = await build({ configFile: false, root: T, logLevel: "silent", build: { write: false, minify: false, rolldownOptions: { input } } }); const out = Array.isArray(o) ? o[0] : o; return out.output.filter((c) => c.type === "chunk").map((c) => c.code).join("\n"); };
   it("par défaut : REFUS", async () => { await expect(vb(E("paie"))).rejects.toThrow(PAIE); });
   it("bouchon : construit, sans témoin, 0 accès fs", async () => { bouchon(); pruefe(await vb(E("paie"))); });
+  it("bouchon : un vrai export manquant d'un module neutre casse le build", async () => { bouchon(); await expect(vb(E("fehlt"))).rejects.toThrow(FEHLT); });
 });
 
 describe("esbuild", () => {
@@ -101,6 +106,7 @@ describe("esbuild", () => {
     bouchon(); pruefe((await esb.build(opt)).outputFiles[0].text);
     bouchon(); const ctx = await esb.context(opt); try { pruefe((await ctx.rebuild()).outputFiles[0].text); } finally { await ctx.dispose(); }
     bouchon(); await expect(esb.build({ ...opt, entryPoints: [E("pg")] })).rejects.toThrow(PGLITE);
+    bouchon(); await expect(esb.build({ ...opt, entryPoints: [E("fehlt")] })).rejects.toThrow(FEHLT);
   });
 });
 
@@ -112,5 +118,6 @@ describe("rollup", () => {
     const r = async () => { const b = await rollup({ input: E("paie"), onwarn() {} }); try { return (await b.generate({ format: "es" })).output[0].code; } finally { await b.close(); } };
     await expect(r()).rejects.toThrow(PAIE);
     bouchon(); pruefe(await r());
+    bouchon(); await expect((async () => { const b = await rollup({ input: E("fehlt"), onwarn() {} }); try { return await b.generate({ format: "es" }); } finally { await b.close(); } })()).rejects.toThrow(FEHLT);
   });
 });
