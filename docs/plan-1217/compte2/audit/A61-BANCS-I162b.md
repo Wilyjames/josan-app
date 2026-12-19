@@ -33,7 +33,7 @@ alphabétique **dans ma liste de 165**.
   Tous sont des bancs du compte 2 et remplissent la porte explicitement (forme I149, b0c9bbfc60).
 - **Les 157 autres n'appellent jamais** appFaul, appHatRecht ou appMeineProfile pendant le rendu. La porte n'y joue
   aucun rôle : ils ne peuvent pas être un faux vert A61.
-- **Un rouge c2 réel** (pas A61), corrigé sur la branche : `c2-recette-an-1219-chromium` tombait au chargement
+- **Un rouge c2 réel** (pas A61) — *mise à jour (fusion de la tête d3e69bbf24)* : la tête porte déjà le correctif (I157c, préfixe « ma ») et les règles A61 d'I157e ; la version de la TÊTE est gardée, cette branche ne modifie plus ce banc. Constat d'origine : `c2-recette-an-1219-chromium` tombait au chargement
   (« fiche ma-sicht-nur-ich-1219.md — préfixe de clé inconnu »). La fiche c2 d'I156 (`ma:sicht_nur_ich_1219`) porte le
   préfixe « ma- ». Les deux listes de préfixes du banc l'acceptent maintenant. Résultat : 24/24 en UTC et à Berlin.
 - **Rouge ancien** : `c2-aus-octet-global-1219`, 5/10. La porte est remplie ; le rouge vient de la référence JSON
@@ -159,7 +159,7 @@ Besoin compte 1 : aucun patch (pas de faux vert C1).
 | 108 | `src/modules/v2/ansicht/__tests__/c2-maquette-strategie.test.jsx` | c2 | 6 passed (6) | non sollicitée (aucun appFaul/appHatRecht/appMeineProfile rendu) | porte OK | — |
 | 109 | `src/modules/v2/ansicht/__tests__/c2-maquette-tafel.test.jsx` | c2 | 5 passed (5) | sollicitée, remplie (faul/hatRecht/meineProfile = fonctions) | porte OK | — |
 | 110 | `src/modules/v2/ansicht/__tests__/c2-maquette-zeit.test.jsx` | c2 | 5 passed (5) | non sollicitée (aucun appFaul/appHatRecht/appMeineProfile rendu) | porte OK | — |
-| 111 | `src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx` | c2 | avant : suite plantée (fiche « ma- ») ; après correctif 24 passed (24) | sollicitée, remplie (faul/hatRecht/meineProfile = fonctions) | porte OK | branche c2 (préfixe « ma- ») |
+| 111 | `src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx` | c2 | avant : suite plantée (fiche « ma- ») ; après correctif 24 passed (24) | sollicitée, remplie (faul/hatRecht/meineProfile = fonctions) | porte OK | sur la tête : I157c / I157e (version de la tête gardée) |
 | 112 | `src/modules/v2/ansicht/__tests__/c2-zeit-schnitt-1219.test.jsx` | c2 | 5 passed (5) | non sollicitée (aucun appFaul/appHatRecht/appMeineProfile rendu) | porte OK | — |
 | 113 | `src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx` | c2 | 21 passed | 1 expected fail (22) | sollicitée, remplie (faul/hatRecht/meineProfile = fonctions) | porte OK | — |
 | 114 | `src/modules/v2/ansicht/__tests__/ecrans-172-1217-chromium.test.js` | C1 (REPRISE) | 4 passed (4) | non sollicitée (aucun appFaul/appHatRecht/appMeineProfile rendu) | porte OK | — |
