@@ -52,13 +52,15 @@ const zeile = (n) => (n && n.loc ? n.loc.start.line : 0);
 /** Les spécifieurs d'un texte source : { statisch: [{spez, zeile}], dynamisch: [...], berechnet: [{art, zeile}], urls: [...] }. */
 export function spezifizierer(text, datei) {
   const ast = parsen(text, datei);
-  const raus = { statisch: [], dynamisch: [], berechnet: [], urls: [] };
+  const raus = { statisch: [], dynamisch: [], berechnet: [], urls: [], funktionen: [] };
   besuchen(ast.program, (n) => {
+    if (n.type === "FunctionDeclaration" && n.id) raus.funktionen.push({ name: n.id.name, start: n.start, end: n.end, params: n.params.map((x) => (x.type === "Identifier" ? x.name : null)) });
     if (n.type === "ImportDeclaration" || n.type === "ExportAllDeclaration" || (n.type === "ExportNamedDeclaration" && n.source)) raus.statisch.push({ spez: n.source.value, zeile: zeile(n) });
     else if (n.type === "TSImportEqualsDeclaration" && n.moduleReference && n.moduleReference.type === "TSExternalModuleReference") raus.statisch.push({ spez: n.moduleReference.expression.value, zeile: zeile(n) });
     else if (n.type === "ImportExpression" || (n.type === "CallExpression" && n.callee && n.callee.type === "Import")) {
       const s = literal(n.source || n.arguments[0]);
-      if (s === null) raus.berechnet.push({ art: "import() non littéral", zeile: zeile(n) }); else raus.dynamisch.push({ spez: s, zeile: zeile(n) });
+      const arg = n.source || n.arguments[0];
+      if (s === null) raus.berechnet.push({ art: "import() non littéral", zeile: zeile(n), pos: n.start, argName: arg && arg.type === "Identifier" ? arg.name : null }); else raus.dynamisch.push({ spez: s, zeile: zeile(n) });
     } else if (n.type === "CallExpression" && n.callee && ((n.callee.type === "Identifier" && n.callee.name === "require") || (n.callee.type === "MemberExpression" && n.callee.object && n.callee.object.type === "Identifier" && n.callee.object.name === "module" && n.callee.property && n.callee.property.name === "require"))) {
       const s = literal(n.arguments[0]);
       if (s === null) raus.berechnet.push({ art: "require non littéral", zeile: zeile(n) }); else raus.dynamisch.push({ spez: s, zeile: zeile(n) });
@@ -84,9 +86,9 @@ export function kandidaten(spez, vonDatei) {
  * Fermeture LOCALE des imports de `einstieg`. `wurzel` sert seulement à écrire les chemins en relatif.
  * Rend { dateien, extern, urls, paie, berechnet, unaufgeloest }. Aucun fichier n'est stat-é ni lu avant le test de son NOM.
  */
-export function fermetureLokal(einstieg, { wurzel = path.dirname(einstieg) } = {}) {
+export function fermetureLokal(einstieg, { wurzel = path.dirname(einstieg), ausnahme = null } = {}) {
   const rel = (p) => path.relative(wurzel, p).split("\\").join("/");
-  const erg = { dateien: [], extern: new Set(), urls: [], paie: [], berechnet: [], unaufgeloest: [] };
+  const erg = { dateien: [], extern: new Set(), urls: [], paie: [], berechnet: [], unaufgeloest: [], ausnahmen: [] };
   if (istPaieName(einstieg)) { erg.paie.push({ von: "(entrée)", nach: "(nom de paie, non lu)" }); return fertig(erg); }
   const gesehen = new Set(); const warte = [path.resolve(einstieg)];
   while (warte.length) {
@@ -96,8 +98,9 @@ export function fermetureLokal(einstieg, { wurzel = path.dirname(einstieg) } = {
     erg.dateien.push(rel(datei));
     if (path.extname(datei).toLowerCase() === ".json") continue;   // JSON : aucun import, jamais parsé
     const text = fs.readFileSync(datei, "utf8");   // nom testé ci-dessus ; sous la wache stricte en plus
-    const s = spezifizierer(text, datei);
-    for (const b of s.berechnet) erg.berechnet.push({ datei: rel(datei), ...b });
+    let s;
+    try { s = spezifizierer(text, datei); } catch (e) { erg.berechnet.push({ datei: rel(datei), art: `source illisible par le parseur (${e.message})`, zeile: 0 }); continue; }
+    for (const b of ausnahmeAnwenden(s, text, rel(datei), ausnahme, erg)) erg.berechnet.push({ datei: rel(datei), ...b });
     for (const u of s.urls) { if (u.spez !== "(non littéral)" && relativ(u.spez) && istPaieName(path.resolve(path.dirname(datei), u.spez))) erg.paie.push({ von: rel(datei), nach: "(URL : nom de paie, non lu)", zeile: u.zeile }); erg.urls.push({ datei: rel(datei), ...u }); }
     for (const { spez, zeile: z } of [...s.statisch, ...s.dynamisch]) {
       if (spez.startsWith("#")) { erg.berechnet.push({ datei: rel(datei), art: "spécifieur « # » (imports du package.json)", zeile: z }); continue; }
@@ -111,6 +114,25 @@ export function fermetureLokal(einstieg, { wurzel = path.dirname(einstieg) } = {
   }
   return fertig(erg);
 }
+/**
+ * Exception EXACTE (décision COORD3 23:07Z) : un import() non littéral n'est admis que si (1) le fichier est EXACTEMENT
+ * `ausnahme.datei` (relatif à la racine), (2) le TEXTE EXACT `ausnahme.text` (une déclaration de fonction entière, octet pour octet)
+ * apparaît UNE seule fois dans ce fichier, (3) l'import est DANS cette fonction et (4) son argument est le paramètre de la fonction.
+ * Toute autre forme reste calculée (ROUGE). Plusieurs occurrences du texte → ROUGE, même pour l'occurrence attendue.
+ */
+function ausnahmeAnwenden(s, text, relDatei, ausnahme, erg) {
+  if (!ausnahme || relDatei !== ausnahme.datei || !s.berechnet.length) return s.berechnet;
+  let vorkommen = 0; for (let i = text.indexOf(ausnahme.text); i >= 0; i = text.indexOf(ausnahme.text, i + 1)) vorkommen += 1;
+  if (vorkommen !== 1) return [...s.berechnet, { art: `exception : texte admis trouvé ${vorkommen} fois (1 exigée)`, zeile: 0 }];
+  const fn = s.funktionen.find((f) => text.slice(f.start, f.end) === ausnahme.text);
+  const rest = [];
+  for (const b of s.berechnet) {
+    if (fn && b.art === "import() non littéral" && b.pos > fn.start && b.pos < fn.end && b.argName && fn.params.length === 1 && fn.params[0] === b.argName) erg.ausnahmen.push({ datei: relDatei, zeile: b.zeile, fonction: fn.name });
+    else rest.push(b);
+  }
+  if (erg.ausnahmen.filter((a) => a.datei === relDatei).length > 1) return [...rest, { art: "exception : plus d'un import admis dans la fonction", zeile: 0 }];
+  return rest;
+}
 function fertig(erg) { return { ...erg, extern: [...erg.extern].sort() }; }
 
 /** Verdict d'une fermeture : VERT seulement si 0 nom de paie, 0 import calculé, 0 import relatif non résolu. */
@@ -118,7 +140,8 @@ export function verdikt(erg) {
   if (erg.paie.length) return { gruen: false, grund: `ROUGE (paie) : ${erg.paie.length} import(s) vers un nom de paie` };
   if (erg.berechnet.length) return { gruen: false, grund: `ROUGE — NON PROUVÉ (import calculé) : ${erg.berechnet.map((b) => `${b.datei}:${b.zeile} ${b.art}`).join(" ; ")}` };
   if (erg.unaufgeloest.length) return { gruen: false, grund: `ROUGE — NON PROUVÉ (import relatif non résolu) : ${erg.unaufgeloest.map((u) => `${u.datei}:${u.zeile}`).join(" ; ")}` };
-  return { gruen: true, grund: `VERT : ${erg.dateien.length} fichier(s) locaux, 0 paie, 0 import calculé` };
+  const ausn = (erg.ausnahmen || []).length ? ` (exception exacte admise : ${erg.ausnahmen.map((a) => `${a.datei}:${a.zeile} ${a.fonction}`).join(" ; ")})` : "";
+  return { gruen: true, grund: `VERT : ${erg.dateien.length} fichier(s) locaux, 0 paie, 0 import calculé${ausn}` };
 }
 
 /** R1 : un script HORS SERVICE. Rend { ok, grund }. */

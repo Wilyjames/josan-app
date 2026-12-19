@@ -71,7 +71,7 @@ Banc lancé depuis cette branche avec `FERMETURE_WURZEL=<worktree>`, sous la wac
 |---|---|---|---|---|
 | prod **be0b77c3a3** | **9** | **0** | 0 | VERT |
 | cette branche (prod 2fc9b21219) | **9** | **0** | 0 | VERT |
-| **c3/train-essai-6 @ 5e2b9e890b** | **11** | **0** | **1** | **ROUGE — NON PROUVÉ (import calculé)** |
+| **c3/train-essai-6 @ 5e2b9e890b** | **11** | **0** | 0 (+1 exception exacte) | **VERT** (1re passe sans exception : ROUGE) |
 
 - Prod (9) : vite.config.js, scripts/lib/{register-projektion, boot-wache-inline, faul-karte, ocr-dev, banc-ohne-prod, chunk-plan,
   ma-vorrat, css-kommentare}.mjs. Paquets : @vitejs/plugin-react, vite, node:crypto, node:fs, node:path, node:process, node:url.
@@ -84,6 +84,21 @@ Banc lancé depuis cette branche avec `FERMETURE_WURZEL=<worktree>`, sous la wac
   **BESOIN (C / COORD3)** : sortir `importOhnePaie` (et `hooksPoses`) de `scripts/paie-garde.mjs` vers un module à part (par ex.
   `scripts/paie-garde.laden.mjs`), que vite.config.js n'atteint pas ; mettre à jour ses 6 appelants. Ensuite le banc est VERT sur le train,
   sans exception. Autre voie (à décider par COORD3, pas par moi) : une exception par chemin+ligne EXACTS, déclarée.
+- **DÉCISION COORD3 (23:07Z) : exception EXACTE dans le banc** (paie-garde.mjs n'est pas touché ; garde centrale, autre lot) :
+  - fichier EXACT `scripts/paie-garde.mjs` (relatif à la racine visée) ;
+  - TEXTE EXACT, octet pour octet, de la déclaration `async function importOhnePaie(url) { … return import(url); }` (4 lignes, constante
+    `AUSNAHME.text` du banc), **une seule occurrence** dans le fichier, sinon ROUGE ;
+  - l'`import()` non littéral doit être DANS cette fonction et avoir pour argument son paramètre `url`.
+  - **Déclaration** : COORD3 citait la ligne « importOhnePaie(url) { return import(url) } ». Ce texte n'existe pas sur une seule ligne :
+    la fonction tient sur 4 lignes (une ligne `register(...)` entre les deux). J'ai pris le texte exact de TOUTE la fonction (plus strict
+    qu'une ligne : un changement d'un seul octet dans la fonction rend le banc ROUGE).
+  - Justification (écrite aussi dans le banc) : import non littéral dans une fonction qu'aucun fichier de la fermeture n'appelle ; le
+    bundle de config de rolldown ne peut pas le résoudre, il ne lit donc rien en natif ; à l'exécution, il passe par le chargeur de
+    modules de Node, donc sous la wache.
+  - Contre-épreuves (5e test du banc, configs synthétiques) : même texte dans un AUTRE fichier → ROUGE ; même nom `paie-garde.mjs`
+    dans un autre dossier → ROUGE ; 2e occurrence du texte dans paie-garde.mjs → ROUGE ; un autre import calculé dans paie-garde.mjs →
+    ROUGE ; texte modifié d'un espace → ROUGE ; argument autre que le paramètre → ROUGE ; témoin (texte exact une fois) → VERT avec
+    « exception exacte admise » ; même fichier SANS exception passée → ROUGE.
 - Le `module.register("./paie-garde.hooks.mjs", import.meta.url)` de la même fonction n'est pas un import (non assemblé) ; il ne s'exécute qu'à l'appel.
 
 ### c. Étude configLoader (non entrée ; le lancement de la suite ne change PAS ici)
@@ -121,9 +136,16 @@ lecture de `src/a/bLohnC.js` dans un worker vitest → refus au journal avec le 
 | hors-service-1219 | 7/7 (23:01:49Z) | 7/7 (23:01:52Z = 00:01:52) |
 | vite-config-fermeture-1219 (branche) | 4/4 (23:01:51Z, relancé 23:02:06Z) | 4/4 (23:01:53Z, relancé 23:02:08Z) |
 | vite-config-fermeture-1219 (prod be0b77c3a3) | 4/4 (23:02:45Z) | 4/4 (23:02:47Z) |
-| vite-config-fermeture-1219 (train 6 5e2b9e890b) | **3/4, ROUGE voulu** (23:02:48Z) | **3/4, ROUGE voulu** (23:02:49Z) |
+| vite-config-fermeture-1219 (train 6 5e2b9e890b) | 3/4, ROUGE (23:02:48Z, avant l'exception) | 3/4, ROUGE (23:02:49Z, avant l'exception) |
+| **avec l'exception exacte, 5 tests** : branche | 5/5 (23:08:45Z) | 5/5 (23:08:47Z = 00:08:47) |
+| prod be0b77c3a3 (worktree détaché) | 5/5 (23:08:48Z) | 5/5 (23:08:50Z) |
+| train 6 5e2b9e890b (worktree détaché) | 5/5 (23:08:51Z), 11 fichiers, 0 paie, exception admise l. 141 | 5/5 (23:08:53Z) |
+| hors-service-1219 (relance) | 7/7 (23:08:54Z) | 7/7 (23:08:55Z) |
 
-Journal de refus : 0 ligne sur toutes les passes. `failed|skipped` : seulement le rouge train 6 ci-dessus.
+Journal de refus : 0 ligne sur toutes les passes. Passes finales : 0 failed, 0 skipped.
+1re passe avec l'exception (23:08:20Z–23:08:27Z) : 4/5 partout, le 5e test tombait sur le NETTOYAGE (`ENOTEMPTY` : un dossier
+intermédiaire `lib/` d'une config synthétique n'était pas retiré). Corrigé (les dossiers créés sont retirés du plus profond au plus haut,
+sans listage). Les 6 dossiers temporaires `/tmp/gardes-t6-r9-*` laissés par cet échec (vides sauf `lib/` vide) ont été retirés par `rmdir`.
 
 Pré-grep 13:58Z (3 fichiers exacts : les 2 bancs + `scripts/gardes-t6-1219/fermeture.mjs`) : 0 trouvé.
 Pré-grep NATIF : lignes qui sortent, toutes inertes —
@@ -140,8 +162,8 @@ Non relancé : `vite build` est interdit dans ce lot, et le lot a 0 ligne d'app.
 
 ## Déclarations
 1. Base 2fc9b21219 au lieu de be0b77c3a3 (la prod avait avancé ; elle contient be0b77c3a3).
-2. jinventar.mjs n'était PAS hors service sur la prod ni sur le train 6 ; traité ici ; conflit possible avec c3/css-feinschliff-captures-1219.
-3. Le banc R9 est ROUGE sur le train 6 (import calculé dans scripts/paie-garde.mjs:141) : BESOIN ci-dessus avant la fusion au train 6.
+2. jinventar.mjs n'était PAS hors service sur la prod ni sur le train 6 ; traité ici (COORD3 23:07Z : garder cette version HORS SERVICE) ; conflit possible avec c3/css-feinschliff-captures-1219 → prendre celle-ci.
+3. Le banc R9 était ROUGE sur le train 6 (import calculé dans scripts/paie-garde.mjs:141). Décision COORD3 23:07Z : exception exacte (texte de la fonction entière, pas la ligne citée, qui n'existe pas seule) → VERT sur le train 6 et sur la prod.
 4. Un essai `--configLoader native` et un `--configLoader runner` (banc R1, UTC, sous la wache) pour l'étude.
 5. Aucun script visé lancé ; aucun serveur, navigateur, build, esbuild ni rolldown lancé par moi.
 6. `@babel/parser` est une dépendance transitive (pas dans package.json) ; elle est en JavaScript pur.
