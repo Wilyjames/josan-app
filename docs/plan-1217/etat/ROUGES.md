@@ -47,3 +47,8 @@ Attente de la coordination.
 - LIVRER : reprise/z1-farbe-regler-1219 c769b68155 PRÊT (farbe 5/5, AUS octet, 86/94 voisins = 4 bancs préexistants, build rc 0 / 167 / 0 hôte).
 - F12 zugang-c1 : rien à faire (9/9 sur 1127c6eda2). Croisement §A × POSE-N et branches depuis 02:20Z : §A-bis/§A-ter, trous signalés.
 - Rouges préexistants signalés : chiffres-einsatz-1215 (signalOhneAblauf.js), v2 ecrans-172 ⑤ (V2Krise), v2 ergebnis-1218 ① (rechte-v2-weitere).
+
+## 19.12 04:20Z
+- PRÊT zeit-audit13-widerspruch 575491ec67 (#177), z1-farbe-regler c769b68155 (#176).
+- Surveillance 21 clés V2 (boot-bank, staging sans compte) : 0 défaut ; passes « 0 sources coupées » et « < 12 px » sur 0cf942c777 : D1/D2 Lage, < 12 px = var(--fs-xs).
+- HOTFIX PRÊT reprise/v2-lage-null-1219 0cfa530676 (prod 3da90656fb, fix:v2_lage_null_1219 AUS) : banc 14/14 UTC+Berlin, 22 voisins verts, passe coupée clé AN = 0 défaut, build factice rc 0.

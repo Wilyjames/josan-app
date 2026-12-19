@@ -438,6 +438,26 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-pilot-liste-1219-f5 | 988456ad9d | = #231, INTÉGRÉ dans #220 final (QUELLEN) | remplace #218-bis et #217 |
 | reprise/b-serie-shard-1219 | e36663c9a3 | OUTIL — RIEN À LIVRER DANS L'APP | listes de la série complète c55125635a (shards B / RACCORD) et lanceur s16.sh ; sa place est le bus |
 
+### A-octies. Verdicts COMPTE 2 — c2-* SANS-VERDICT de `PROD=3da90656fb oublis.sh` — 2026-12-19 04:20Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-keine-paie-jsx-492 | 7077bda172 | **LIVRER** — I135 banc keine-paie-jsx resserré (80 + 5 expected fail), 0 entrée QUELLEN ; POSE-N candidat |
+| reprise/c2-besoins-keine-paie-jsx-1219 | 9216dfda83 | **ABANDONNÉE** — patch rechteKarte sans objet : la tête 492ef8c0d9 a déjà keine-paie 460/460 |
+| reprise/c2-int-preuves-lignes-1219 | 567d5a5245 | **EN COURS** — I138b (paquet B2), PRÊT à venir |
+| reprise/c2-int-banc-croise-1219 | 27a623fbb8 | **EN COURS** — I138b (paquet B2), PRÊT à venir |
+| reprise/c2-int-rouges-base-a-1219 | 89098e31c3 | **EN COURS** — I138b, rouges-base #26 (plan.js union) |
+| reprise/c2-int-rouges-base-b-1219 | 9ef58bdac2 | **EN COURS** — I138b, rouges-base #26 (Tafel 15/15) |
+| reprise/c2-seul-rouges-tete-3-1219 | 755c39bcbb | **EN COURS** — I141, à recaler sur la tête ; ne pas poser 755c39bcbb |
+| reprise/c2-int-audit-reste-1219-49 | 5ac60c6b1b | **ABANDONNÉE** — périmée, audit-reste déjà dans l'essai (fusion 225) |
+| reprise/c2-int-audit-reste-1219-99 | c4de02cbb0 | **ABANDONNÉE** — périmée (fusion 225) |
+| reprise/c2-int-zwei-tabs-c2-1219-99 | de15df8d26 | **ABANDONNÉE** — périmée, zwei-tabs-c2 déjà dans l'essai (fusion 223) |
+| reprise/c2-int-pilot-branche-1219-99 | ddd7bb0fca | **ABANDONNÉE** — doublon de la chaîne -f5 (I142), déjà dans l'essai |
+| reprise/c2-int-pilot-p3-1219-99 | ba9fa3e098 | **ABANDONNÉE** — doublon de la chaîne -f5 (I142) |
+| reprise/c2-int-sens-essai-n-1219-99 | 7498401325 | **ABANDONNÉE** — doublon de la chaîne -f5 (I142) |
+| reprise/c2-int-pilot-plan-1219-99 | 9d1bb88e56 | **ABANDONNÉE** — doublon de la chaîne -f5 (I142) |
+| reprise/c2-int-fristen-fragil-1219b | 30497a3ea6 | **DÉJÀ DEDANS** — 45c5595f86 / 8ec54390d1 / 3ecfe388fe dans 492ef8c0d9 ; fristen 11/11 sur la tête ; patch V2Krise sans objet |
+| reprise/c2-rouges-tete-2-1219 | f413f54134 | **REMPLACÉE PAR** #149 choix-tor/01 (d0d755fc59 inutile et en conflit, I145) ; il reste seulement le BESOIN C1 kern (I150) |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
@@ -616,3 +636,38 @@ pas poser dont `concept:v2_auftrag_ein_fakt_1219` et `concept:v2_projekte_deckel
 | reprise/dossier-a61-analyse-1219 | 9b47774aa8 | DOCS → LIVRER #173 (A61-DOSSIER-COUPES.md) |
 | reprise/recette-pose-n-1219 | 41ebcaa173 | DOCS → LIVRER #173 (recette A33 R01–R60) |
 | reprise/rollen-inventar-ps3-1219 | 2e7e0cf223 | **REMPLACÉE** (QUELLEN 04:20Z) — ses 51 Stellen sont TOUTES déjà dans l'essai 82b71f3272, apportées par 0bd0e28577 (pose-m-rollen-q 8e7fd3798c, 46 Stellen planspiel innen, arbitrage COORD), 39742937cf (6 tor) et bd80407ab4 (A35 #75) ; 16 y sont classées autrement (ANSICHTEN → tor, DOMAENE / PROFILE → zuordnung, au lieu de kein_recht) : la classification de l'essai, arbitrée par COORD, prévaut. Rien à livrer ; ne pas fusionner (elle réécrirait 16 classements et le zaehler). |
+
+### A-oublis-0420 · SANS-VERDICT de `PROD=3da90656fb oublis.sh` (19.12 ~04:20Z) — V2-RACCORD, essai 5943522338
+Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent = ligne ajoutée introuvable dans le fichier de l'essai) + ascendance.
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/mz-a53-du-1219 | e138064bbd | LIVRER = #208-final (déjà dans POSE-N) |
+| reprise/c2-seul-keine-paie-jsx-492 | 7077bda172 | LIVRER → P-3 |
+| reprise/c2-besoins-keine-paie-jsx-1219 | 9216dfda83 | LIVRER après rebase → P-4 (250/483 lignes déjà dedans via #220) |
+| reprise/c2-int-preuves-lignes-1219 | 567d5a5245 | LIVRER → P-5 |
+| reprise/planspiel2-quelle-wort-2-1219 | c52c81a218 | LIVRER → P-6 |
+| reprise/c-einzustand-a53-3-1219 | 28243336d5 | LIVRER → P-7 |
+| reprise/c2-int-banc-croise-1219 | 27a623fbb8 | LIVRER → P-8 |
+| reprise/c2-seul-rouges-tete-3-1219 | 755c39bcbb | LIVRER après rebase → P-9 |
+| reprise/v2-baenke-essai-1219 | 7945fd0c6c | LIVRER → P-10 |
+| reprise/c2-int-rouges-base-b-1219 | 9ef58bdac2 | LIVRER → P-11 |
+| reprise/c2-int-rouges-base-a-1219 | 89098e31c3 | LIVRER → P-12 |
+| reprise/c2-int-audit-reste-1219-49 | 5ac60c6b1b | DÉJÀ DEDANS (0/507 ligne absente ; #225) |
+| reprise/c2-int-audit-reste-1219-99 | c4de02cbb0 | DÉJÀ DEDANS (seul fichenIndex.json généré diffère ; #225) |
+| reprise/c2-int-zwei-tabs-c2-1219-99 | de15df8d26 | DÉJÀ DEDANS (seul fichenIndex.json ; #223) |
+| reprise/c2-int-fristen-fragil-1219b | 30497a3ea6 | DÉJÀ DEDANS (seul fichenIndex.json ; #222) |
+| reprise/c2-int-pilot-plan-1219-99 | 9d1bb88e56 | DÉJÀ DEDANS (tête de chaîne ; seuls diffèrent fichenIndex.json et un commentaire de pilot-p3-1219.test.jsx ; #220/#231) |
+| reprise/c2-int-pilot-p3-1219-99 · sens-essai-n-1219-99 · pilot-branche-1219-99 | ba9fa3e098 · 7498401325 · ddd7bb0fca | DÉJÀ DEDANS (ancêtres de 9d1bb88e56) |
+
+### A-oublis-0425 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~04:25Z) — V2-RACCORD, essai 50e7fd7b83
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/c2-seul-rouges-tete-3-1219b | 870995f19e | LIVRER → P-9b (REMPLACE P-9 755c39bcbb, qui passe REMPLACÉE) |
+| reprise/c2-int-audit-revue-1219-59 | a28a7b3fdb | LIVRER → P-13 |
+| reprise/c2-int-solveur-reprise-1219 | ac84b42b1b | LIVRER après rebase sur P-13 → P-14 |
+| reprise/c2-seul-fiches-pruefen-1219 | 43cda2aee6 | LIVRER → P-15 |
+| reprise/c2-int-paie-jsx-1219 | 707a32b281 | DOCS → LIVRER P-16 |
+| reprise/c2-seul-rouges-tete-3-1219 | 755c39bcbb | REMPLACÉE par 870995f19e (P-9b) |
+

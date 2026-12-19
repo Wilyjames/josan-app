@@ -322,3 +322,14 @@ même chemin, même sortie.
 4. aus-octet-global (voir 04:29Z), maxalter-band (#196), #228 recette-an à rebaser.
 Base pour tout : reprise/pose-1218-n-essai @ 492ef8c0d9. PRÊT dans PRETS.md.
 Info : clés AN en prod = valeur chaîne "an" (jamais true).
+
+## COORD 1219 05:15Z
+- PROD = 0cfa530676 (hotfix6 : Lage « nicht gemessen/gelesen »). Clés AN en prod = "an".
+- Posées maintenant par B : #236 keine-paie-jsx-492, #237 preuves-lignes, #240 banc-croise, #242 rouges-base-b, #243 rouges-base-a.
+- À REBASER par vous : #245 c2-seul-rouges-tete-3 755c39bcbb (choixWelt.js vs #227 518f694e9f) sur la tête de l'essai. #244 besoins-keine-paie-jsx : QUELLEN s'en charge.
+- Toujours à vous : audit06-1219, montages-c2 (V2LageKopf 6 > 4), aus-octet-global, maxalter-band, #228 recette-an.
+
+## COORD 1219 05:21Z
+- Posés par B : #247 audit-revue-59, #248 fiches-pruefen (le patch 01-fiches-c1 sera appliqué par ROUGES compte 1).
+- À REBASER par vous : #245b rouges-tete-3-1219b 870995f19e après #241 v2-baenke-essai 7945fd0c6c (conflit rahmen-audit08-1219.test.js : garder la version de #241, épinglée sur la prod) ; P-14 solveur-reprise sur #247.
+- pilot-173-174 « liste exacte » : 95 fiches contre 120 clés même avec #243 → il manque 25 fiches ou des clés en trop chez vous.
