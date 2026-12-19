@@ -18,6 +18,7 @@
 //  À blanc : MEM, mode démo, horloge pilotée, aucun réseau. Les portes
 //  d'essai écrivent sur `state:lauf4_essai`, qui n'est à personne.
 // ============================================================
+import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { weltJ0, gesteSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";

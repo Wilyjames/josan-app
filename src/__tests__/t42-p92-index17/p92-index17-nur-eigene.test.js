@@ -32,6 +32,7 @@
 //
 //  CE BANC MESURE. Il est écrit AVANT le correctif et doit être ROUGE.
 // ============================================================
+import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, afterEach } from "vitest";
 import { packWeek, unpackWeek } from "../../lib/woche.js";
 import { kopieStempeln, kopieVon, hatKopieInWoche } from "../../lib/planKopie.js";

@@ -12,6 +12,7 @@
 //   ⑫ 138 / O6 : la Bilanz « Gerettete Stunden » mesure les heures sur les Schichten du plan, plus seulement les cas.
 //   ⑬ 135 / O3 : Personal, Material et Fahrgemeinschaft dans UNE liste rangée par heures en jeu (Planungsassistent).
 // ============================================================
+import "../../../__tests__/_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

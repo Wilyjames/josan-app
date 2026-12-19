@@ -26,6 +26,7 @@
 //  Noms inventés.
 // ============================================================
 process.env.TZ = "Europe/Berlin";
+import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
 import { describe, it, expect, vi, afterEach } from "vitest";
 vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));
 import { nichtGesendeteSchichten, planSendenLage, planAnAlleSenden, NICHT_GESENDET_PLAN_AM } from "../../modules/einsatzsteuerung/planSenden.js";

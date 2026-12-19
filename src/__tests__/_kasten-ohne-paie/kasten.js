@@ -11,12 +11,11 @@ import NAMEN from "./namen.json" with { type: "json" };
 
 const neutral = () => undefined;
 // Valeurs écrites à la main (fonction de LISTE → liste vide, comme la règle des bouchons). Aucun montant.
-// emptyBlock : forme déduite des semaines que les bancs bâtissent eux-mêmes (addr, titles[7], days[7], pers[]) — le vrai module n'est pas lu.
 const STANDARD = {
   "src/modules/lohn/klaerung.js": { offeneFaelleLesen: async () => [] },
-  // weekEinsaetze : UNE ligne par (bloc, jour, personne) dont `funktion` ou `gemeldet` est rempli — forme déduite des
-  // semaines écrites à la main dans les bancs et des lecteurs hors paie (block, tag, name, fn). Pas la vraie fonction.
-  "src/lib/woche.js": { weekEinsaetze: (w) => { const out = []; ((w && w.blocks) || []).forEach((b, bi) => { if (!b) return; (b.pers || []).forEach((r, pi) => { ((r && r.perDay) || []).forEach((z, d) => { if (z && (z.funktion || z.gemeldet)) out.push({ block: bi, tag: d, zeile: pi, name: z.gemeldet || "", fn: z.funktion || "", funktion: z.funktion || "", gemeldet: z.gemeldet || "", abgerechnet: z.abgerechnet || "", auto: z.auto || "", maId: z.maId, titel: (b.titles || [])[d] || "", addr: b.addr || "", day: (b.days || [])[d] || {} }); }); }); }); return out; },
+  // emptyBlock : constructeur vide ; forme = celle des semaines que les bancs écrivent eux-mêmes (addr, titles[7], days[7], pers[]).
+  // AUCUNE règle de semaine (weekEinsaetze, packWeek, statusWirkung…) n'est inventée : ce qui en dépend est NON PROUVÉ.
+  "src/lib/woche.js": {
     emptyBlock: () => ({ addr: "", titles: Array(7).fill(""), days: Array.from({ length: 7 }, () => ({})), pers: [] }) },
 };
 const IST_KONSTANTE = /^[A-Z][A-Z0-9_]*$/;
