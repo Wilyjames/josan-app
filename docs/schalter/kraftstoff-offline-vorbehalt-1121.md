@@ -1,5 +1,7 @@
 # Schalter `kraftstoff:offline_vorbehalt_1121` — der Bildschirm verspricht offline keinen Erfolg mehr
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
+
 M8 · NUIT 21.11.2026 · n°189 (entschieden von F3). Messung : `fuelreq-portes-mesure-pglite` @0307ae6ee0 (n°191).
 
 ## Worum es geht

@@ -1,5 +1,7 @@
 # `datencenter:fakt_ohne_ids` — l'empreinte d'un report ne porte plus les ids
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 | | |
 |---|---|
 | Clé | `read_from["datencenter:fakt_ohne_ids"]` |

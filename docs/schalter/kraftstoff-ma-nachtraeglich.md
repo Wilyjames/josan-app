@@ -1,5 +1,7 @@
 # Interrupteur · `read_from["kraftstoff:ma_nachtraeglich"]` — Kraftstoff côté Mitarbeiter (T04)
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
+
 > M1.ba-12, 12.11.2026, branche `m1/ba-12-t04-1112`. Concept `coord/bus-1111:travail/concepts/T04.md` (validé par le propriétaire).
 > Migration `supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql`. **Standard AUS. Ce document ne bascule rien.** Seul A bascule, staging d'abord.
 

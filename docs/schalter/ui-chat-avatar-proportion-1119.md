@@ -1,5 +1,7 @@
 # `ui:chat_avatar_proportion_1119` — les ronds de profil du chat Team restent des cercles
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 **État livré : AUS.** Hotfix du 19.11 (propriétaire, capture du chat de groupe à ~835 px : « hotfix ..css à corriger »,
 précisé ensuite : les photos de profil sont déformées, étirées ou écrasées). Client seulement, CSS seulement : aucune
 donnée, aucune migration, aucun texte ne change.

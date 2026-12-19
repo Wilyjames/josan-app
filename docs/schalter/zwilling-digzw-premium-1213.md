@@ -1,5 +1,7 @@
 # zwilling:digzw_premium_1213
 
+**Profil** : Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
+
 **Clé** : `read_from["zwilling:digzw_premium_1213"] = "an"` (AUS par défaut). Z1, HOTFIX 4 (13.12.2026), demande de la
 propriétaire : « tous les écrans de ces 3 modules doivent être rendus 1000 fois premium » — ici le module
 « Digitaler Zwilling » (vue `tagesberichte_team`). Lue par `digzwPremiumAn()` (`src/modules/zwillingRegler/premium/schalter.js`,

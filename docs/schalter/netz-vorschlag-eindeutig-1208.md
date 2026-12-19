@@ -1,5 +1,7 @@
 # `netz:vorschlag_eindeutig_1208` — Schalter `netz:vorschlag_eindeutig_1208` — Cockpit: jede Karte sagt, worum es geht
 
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
+
 08.12.2026, M3 (Branche `m3/netz-vorschlag-eindeutig-1208`, Basis Prod `de68a37eea`). `read_from`, nur der **Client** liest ihn.
 Standard **AUS** (Schlüssel fehlt); nur `"an"` schaltet ein.
 

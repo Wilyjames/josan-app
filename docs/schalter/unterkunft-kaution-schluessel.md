@@ -1,5 +1,7 @@
 # Interrupteur `unterkunft:kaution_schluessel` (T10) — Kaution, clés, état des lieux
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „unterkunft“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Verwaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6038` (`view==="unterkunft"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 - **Porteur** : M1.ba-01 (12.11.2026). Concept : travail/concepts/T10.md (bus coord/bus-1111).
 - **Allumer** : `read_from["unterkunft:kaution_schluessel"] = "an"` dans `app_config`. Le cache client se relit toutes les 5 min, sans redéploiement.
 - **Éteint (AUS, par défaut)** : l'app d'aujourd'hui. La carte du contrat montre la Kaution comme un simple montant ; aucun geste n'existe.

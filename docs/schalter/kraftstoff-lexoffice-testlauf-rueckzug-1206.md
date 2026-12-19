@@ -1,5 +1,7 @@
 # Schalter `kraftstoff:lexoffice_testlauf_rueckzug_1206` (Client) — zurückgezogener Testlauf sagt nicht mehr „in Lexoffice prüfen“
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 06.12.2026, M10-L (Mission 21 Punkt 7; Audit der Kreisläufe vom 04.12, Team B, weitergegebener Befund B2 T4).
 Branche `m10/b-transmis-lexoffice-1206`. **Standard AUS** (fehlt in `read_from`). Wirkt nur zusammen mit
 `kraftstoff:lexoffice_status_1201`. Keine Migration, keine Edge.

@@ -1,5 +1,7 @@
 # ui:zwilling_menue_oben_1206 — « Digitaler Zwilling », « Mein digitaler Zwilling », « Mein Tagesbericht » en haut du menu (hotfix de la propriétaire, 06.12)
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:4227` (`gruppenOrdnen`).
+
 Clé client seule (pas dans ETAT-CIBLE). Lue par `src/lib/zwillingMenueOben1206.js` (`zwillingMenueObenAn()`), appelée par
 `tagesberichtNav` (`src/modules/tagesbericht/schalter.js`) et `gruppenOrdnen` (`src/lib/menue.js`). Livrée **AUS**.
 Demande : propriétaire, 06.12 ~15:50Z (tiroir du menu Büro, « Nach Nutzung ordnen » coché) → M3 → M40-W3.

@@ -1,0 +1,89 @@
+// C2-SAUT-M-VERS-N (C2, lot I114, 19.12.2026) — banc JETABLE (copie dans un arbre d'essai seulement). PGlite seulement.
+// Arbre = pose n. Le monde « m » = la chaîne complète SANS les 16 migrations de n absentes de m (aucune migration de m n'a changé
+// entre m cff1236f3d et n f07082ce10 ; _welt.js, seed, baseline identiques). On fait le SAUT comme en prod : sur la base m déjà
+// peuplée (seed + droits), on joue les 16 allers un à un, puis les 16 inverses en ordre inverse, puis les 16 allers à nouveau.
+// ESSAI_M (facultatif) : relevé du monde m fait dans l'arbre m nu (même banc, ESSAI_MODUS=m) — comparé au monde « m » de n.
+import fs from "node:fs";
+import crypto from "node:crypto";
+import { it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen } from "../m2-s-droits/_welt.js";
+
+const SAUT = (process.env.SAUT_LISTE ? fs.readFileSync(process.env.SAUT_LISTE, "utf8").split("\n").filter(Boolean) : []);
+let W;
+const q = async (s) => (await W.query(s)).rows;
+const md5 = (t) => crypto.createHash("md5").update(String(t), "utf8").digest("hex");
+async function stand() {
+  const o = {};
+  for (const r of await q(`select p.oid::regprocedure::text k, pg_get_functiondef(p.oid) d, coalesce(p.proacl::text,'') a
+      from pg_proc p where p.pronamespace='public'::regnamespace and p.prokind in ('f','p')`)) o[`f:${r.k}`] = `${md5(r.d)}|${r.a}`;
+  for (const r of await q(`select c.relname||'.'||t.tgname k, pg_get_triggerdef(t.oid) d from pg_trigger t join pg_class c on c.oid=t.tgrelid
+      where not t.tgisinternal and c.relnamespace='public'::regnamespace`)) o[`t:${r.k}`] = md5(r.d);
+  for (const r of await q(`select tablename||'.'||policyname k, cmd||'|'||permissive||'|'||roles::text||'|'||coalesce(qual,'')||'|'||coalesce(with_check,'') d
+      from pg_policies where schemaname='public'`)) o[`p:${r.k}`] = md5(r.d);
+  for (const r of await q(`select c.relname k, c.relkind::text||'|'||c.relrowsecurity||'|'||c.relforcerowsecurity||'|'||coalesce(c.relacl::text,'') d
+      from pg_class c where c.relnamespace='public'::regnamespace and c.relkind in ('r','v','m','p','S','f')`)) o[`r:${r.k}`] = r.d;
+  for (const r of await q(`select c.relname||'.'||a.attname k, format_type(a.atttypid,a.atttypmod)||'|'||a.attnotnull||'|'||coalesce(pg_get_expr(d.adbin,d.adrelid),'')||'|'||coalesce(a.attacl::text,'') d
+      from pg_attribute a join pg_class c on c.oid=a.attrelid left join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum
+      where c.relnamespace='public'::regnamespace and c.relkind in ('r','v','m','p') and a.attnum>0 and not a.attisdropped`)) o[`c:${r.k}`] = r.d;
+  for (const r of await q(`select conrelid::regclass::text||'.'||conname k, pg_get_constraintdef(oid) d from pg_constraint
+      where connamespace='public'::regnamespace`)) o[`k:${r.k}`] = md5(r.d);
+  for (const r of await q(`select indexname k, indexdef d from pg_indexes where schemaname='public'`)) o[`i:${r.k}`] = md5(r.d);
+  for (const r of await q(`select t.typname k, string_agg(e.enumlabel, ',' order by e.enumsortorder) d from pg_type t join pg_enum e on e.enumtypid=t.oid
+      where t.typnamespace='public'::regnamespace group by 1`)) o[`e:${r.k}`] = r.d;
+  return o;
+}
+async function zeilen() {   // nombre de lignes + empreinte md5 du contenu, par table
+  const o = {};
+  for (const r of await q(`select relname from pg_class where relnamespace='public'::regnamespace and relkind='r' order by 1`))
+    o[r.relname] = (await q(`select count(*)::int || ':' || coalesce(md5(string_agg(t::text, E'\\n' order by t::text)), '') n from public."${r.relname}" t`))[0].n;
+  return o;
+}
+const diff = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).sort();
+beforeAll(async () => { W = await weltAufbauen({ ohne: SAUT }); }, 1800000);
+afterAll(async () => { if (W) await W.close(); });
+
+it("saut m → n → m → n", async () => {
+  const tz = (await q("show timezone"))[0].TimeZone;
+  const out = { tz, saut: SAUT };
+  const em = await stand();
+  if (process.env.ESSAI_MODUS === "m") { fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify({ tz, stand: em, zeilen: await zeilen() })); return; }
+  if (process.env.ESSAI_M) {
+    const m = JSON.parse(fs.readFileSync(process.env.ESSAI_M, "utf8"));
+    expect(m.tz).toBe(tz);
+    out.m_baum_gegen_m_welt = diff(m.stand, em);
+  }
+  const zm = await zeilen();
+  out.pro_migration = {};
+  let vor = em;
+  for (const f of SAUT) {
+    const t0 = Date.now();
+    await W.exec(fs.readFileSync(`supabase/migrations/${f}`, "utf8"));
+    const nach = await stand();
+    const g = diff(vor, nach);
+    const acl = (v) => (typeof v === "string" && v.includes("|") ? v.slice(v.indexOf("|") + 1) : null);
+    out.pro_migration[f] = { ms: Date.now() - t0,
+      neu: g.filter((k) => !(k in vor)), weg: g.filter((k) => !(k in nach)),
+      geaendert: g.filter((k) => k in vor && k in nach),
+      // droits changés : fonctions (proacl), relations (relacl), colonnes (attacl), policies (tout changement de policy)
+      rechte: g.filter((k) => k in vor && k in nach && (k[0] === "p" || (k[0] === "f" && acl(vor[k]) !== acl(nach[k]))
+        || (k[0] === "r" && vor[k].split("|")[3] !== nach[k].split("|")[3]) || (k[0] === "c" && vor[k].split("|")[3] !== nach[k].split("|")[3]))) };
+    vor = nach;
+  }
+  const en = vor; const zn = await zeilen();
+  out.zeilen_aller = Object.keys({ ...zm, ...zn }).filter((t) => zm[t] !== zn[t]).map((t) => `${t}: ${zm[t] ?? "—"} → ${zn[t] ?? "—"}`);
+  out.inverse = {};
+  for (const f of SAUT.slice().reverse()) {
+    const b = f.replace(/\.sql$/, "");
+    await W.exec(fs.readFileSync(`supabase/rollback/${b}_inverse.sql`, "utf8"));
+  }
+  const e0 = await stand(); const z0 = await zeilen();
+  out.nach_inverse_gegen_m = diff(e0, em);
+  out.zeilen_inverse = Object.keys({ ...zm, ...z0 }).filter((t) => zm[t] !== z0[t]).map((t) => `${t}: ${zm[t] ?? "—"} → ${z0[t] ?? "—"}`);
+  for (const f of SAUT) await W.exec(fs.readFileSync(`supabase/migrations/${f}`, "utf8"));
+  out.realler_gegen_n = diff(await stand(), en);
+  out.n = { eintraege: Object.keys(en).length, m_eintraege: Object.keys(em).length };
+  fs.writeFileSync(process.env.ESSAI_OUT, JSON.stringify(out, null, 1));
+  expect(SAUT).toHaveLength(16);
+  if (out.m_baum_gegen_m_welt) expect(out.m_baum_gegen_m_welt).toEqual([]);
+  expect(out.realler_gegen_n).toEqual([]);
+}, 1800000);

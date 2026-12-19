@@ -1,5 +1,7 @@
 # Interrupteur `planung:zutun_abgelehnt` (T44, 41 P44 — part « statusVon »)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 `PlanungsPanel` sait depuis le train 41 compter les Schichten REFUSÉES dans « Zu tun » (`abgelehnteDerWoche`, `sollZuTun.js`), mais l'hôte ne lui passait pas `statusVon` : les 12 lignes d'`App.jsx` du dépôt `travail/M4/lignes/T41/P44.txt` n'étaient pas posées (0/12). La ligne 11322 l'est maintenant.
 
 - Où : `app_config.read_from["planung:zutun_abgelehnt"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.

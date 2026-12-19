@@ -1,5 +1,7 @@
 # Interrupteur `read_from["planung:fahrer_kandidaten"]` — la pastille « Schicht prête » propose un conducteur
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 T44 · 41 P44 (M3.ma-b, 16.11.2026). Client seul (`src/legacy/App.jsx`, ligne 10174).
 Aucune migration, aucun droit, aucune écriture, aucun réseau.
 

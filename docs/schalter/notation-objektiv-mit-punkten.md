@@ -1,5 +1,7 @@
 # Interrupteur `read_from["notation:objektiv_mit_punkten"] = "an"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-08)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „notation“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6130` (`view==="notation"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 13.11.2026. Décision du propriétaire (04:40Z, « selon la proposition de M1 », choix a). Aucune migration.
 Code : `src/modules/notation/logic.js` (`objektivAnzeige`), appelé par `StellungnahmeBereich.jsx` (pastille « objektiv »).
 Banc : `src/__tests__/audit2-1113/a2-gestes/a2-gestes-07-08-notation-entscheide.test.js`.

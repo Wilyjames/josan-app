@@ -1,5 +1,7 @@
 # `konto:name_leer_hinweis` — « Mein Konto » : Name vide, un message qui reste
 
+**Profil** : jedes Büro-Profil — Ansicht „konto“ (Mein Konto), die die Rechte-Matrix keinem Profil nimmt; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:6132` (`view==="konto"`), `src/lib/roles.js:570` (`v === "konto"`).
+
 **AUS par défaut.** Éteint, l'écran d'hier à l'octet.
 
 ## Le défaut

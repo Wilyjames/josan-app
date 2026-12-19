@@ -1,5 +1,7 @@
 # tagesbericht:signale
 
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
+
 **Schlüssel:** `app_config.read_from["tagesbericht:signale"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
 **Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtSignaleAn()` = Modul **und** `tagesbericht:signale`, unter try/catch → sonst falsch), gelesen von `components/TagesberichteTeam.jsx` (Stamm und Cockpit) → `components/Signale.jsx` (`SignaleReferenz`, `SignaleKachel`), Logik rein in `src/modules/tagesbericht/signale.js`.
 **Server:** keiner liest den Schlüssel. Keine Migration, keine neue RPC, kein Recht, keine Ansicht, kein Menüeintrag. Lesen: `tagesbericht_stamm_lesen` (gibt `signale` schon zurück); Schreiben: die **bestehende** Op `signal` von `tagesbericht_stamm_schreiben` (`20261125210000_tagesbericht_vorrat.sql`, `tagesbericht_signal_anwenden`: Lohn-Wache, Funktion vorhanden, Aufgabe dieser Funktion, Upsert auf `typ`, nie DELETE).

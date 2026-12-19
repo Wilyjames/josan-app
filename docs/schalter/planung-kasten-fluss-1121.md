@@ -1,5 +1,7 @@
 # planung:kasten_fluss_1121
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 - **Clé** : `app_config.read_from["planung:kasten_fluss_1121"]` — allumée : `"an"` (`schalterAn(K) === true`, dans un try). Absente ou toute autre valeur : AUS.
 - **Lecteur** : `src/modules/einsatzsteuerung/kastenFluss1121.js` (`kastenFlussAn`, `kastenFlussStattSprung`), appelé par `src/legacy/App.jsx` (`scrollDetail`) ; à l'ouverture, `<html data-kasten-fluss>` ; règles `src/styles.js` (`[data-kasten-fluss] .k2-detail`). Le `div.k2-detail` d'App.jsx n'est pas touché.
 - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-r70-kasten-fluss-1121`, n°70 RÉÉCRIRE réduit, DECISION-E2-a). Aucune migration, aucune écriture.

@@ -1,5 +1,7 @@
 # Runbook · Schalter `verwaltung:nachweis_eingang_glocke_1130` — der eingereichte Nachweis läutet bei der Verwaltung
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
+
 30.11.2026, M9 (Los L5, Kreis C40 « Personal-Dokumente », Schritt 2). Nur Client, keine Migration. Neuer Schlüssel, Standard AUS.
 
 Befund : Der Mitarbeiter hinterlegt im Profil einen Nachweis (« Meine Nachweise », `addQuali` in `src/modules/ma-profil/ProfilMaquette.jsx`). Die Zeile landet in `state:qualis` ; die Verwaltung übernimmt sie in der Personalakte (« Eingereichte Nachweise », `src/modules/verwaltung/BefaehigungFelder.jsx`, `nachweisUebernehmen`). Dazwischen läutete NICHTS : keine Glocke im Client, keine Tür auf dem Server (`dokument_ma_setzen`, 20261105060000, schreibt keine Benachrichtigung). Die Verwaltung sah den Nachweis nur, wenn sie zufällig die richtige Akte öffnete.

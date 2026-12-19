@@ -1,5 +1,7 @@
 # `auth:konto_ohne_akte_hinweis` — un compte sans fiche se dit à la Diagnose
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
+
 **État livré : AUS.** T44, lot 42 C10.
 
 ## Le constat

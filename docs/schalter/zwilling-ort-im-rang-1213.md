@@ -1,5 +1,7 @@
 # zwilling:ort_im_rang_1213
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 **Clé** : `read_from["zwilling:ort_im_rang_1213"] = "an"` (AUS par défaut). Lot N4, 13.12.2026, ligne 203 du tableau final
 (M4.5, raccordements 3/6/7 : logement et matériel « affichés mais ne changent pas le rang »).
 

@@ -1,5 +1,7 @@
 # Runbook · Schalter `team:machat_glocke_gelesen_1121` — das alte MaChat (ma.team = alt) liest « Neue Mitteilung » mit, wenn der Dispo-Faden gelesen ist
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaChat`).
+
 21.11.2026, M8.material (Nacht 20→21.11, n°147, von lnw übernommen — M6 ojns ; Befund gi8f). Nur Client, keine Migration, kein Recht geändert. Standard AUS.
 
 Befund : Der neue Team-Faden (DispoFaden.jsx) setzt unter `team:dispofaden_glocke_gelesen_1121` (Produktion : an) die Glocke `mitteilung:<msgId>:ma:<maId>` jeder gelesenen Dispo-Nachricht auf gelesen (n°36). Das alte MaChat (Rückfall `ma.team = alt`, App.jsx `function MaChat`) setzte nur die Lesequittung (`rm:true`) ; die Glocke blieb in « Für dich » ungelesen und gezählt.

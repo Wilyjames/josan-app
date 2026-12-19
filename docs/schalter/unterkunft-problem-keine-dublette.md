@@ -1,5 +1,7 @@
 # unterkunft:problem_keine_dublette
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20053` (`MaUnterkunftPanel`).
+
 - **Clé** : `app_config.read_from["unterkunft:problem_keine_dublette"]` — allumée : `"an"`. Absente ou autre valeur : AUS.
 - **Lecteur** : `src/modules/unterkunft/repository.js` (`PROBLEM_KEINE_DUBLETTE_SCHALTER`, UK-10, 14.11.2026). Client seul.
 - **État** : absente en prod (relevé du 17.11.2026).

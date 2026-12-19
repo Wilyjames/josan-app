@@ -1,5 +1,7 @@
 # Interrupteur `ma:profil_pw_hinweis_1119` (T44.9, écran vivant du profil MA)
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
+
 Vu au rendu local de l'écran VIVANT (`ProfilMaquette.jsx`, carte « PASSWORT ÄNDERN », 390 et 1280 px, code e27d61b295) : l'aide sous le bouton dit « Mindestens 6 Zeichen », alors que le même écran refuse tout mot de passe de moins de 10 caractères (`savePassword` : « Passwort: mindestens 10 Zeichen »), comme `AuthGate.jsx` et `rechte/neuesPasswort.js` (`MINDESTLAENGE = 10`). Le texte venait de l'écran mort (`App.jsx`, `MaProfil`), jamais monté depuis `MQ_PROFIL=true`.
 
 - Où : `app_config.read_from["ma:profil_pw_hinweis_1119"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.
