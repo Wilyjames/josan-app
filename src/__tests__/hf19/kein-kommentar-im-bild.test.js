@@ -7,7 +7,7 @@
 //  « /* … */ » en fin de ligne, suivi d'une ligne qui continue le JSX (balise ou accolade), est du texte affiché.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 
 const SRC = new URL("../../", import.meta.url).pathname;

@@ -13,7 +13,7 @@
 //  `gesteAusfuehren` (déjà banc : smart-d3, s8-kette), inchangé.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { frageStellen, frageSchluessel } from "../faktenraum.js";
