@@ -97,6 +97,40 @@ describe("② contre-épreuve AN : inconnu ≠ 0, jamais « bereit »", () => {
   });
 });
 
+// REFUS A9 : en prod, sous echte_daten AN, QuellenBand dépose l'outil artikelStand (material/logic.js l.1012 :
+// bestandRoh = mengeZahl(bestand) || 0) → `st` existe, imLager = 0 → MAT_FEHLT. logic.js importe la paie : l'outil est donc
+// REPRODUIT ici avec la même règle (mengeZahl : premier nombre du texte, virgule = point ; absent → 0).
+const mengeZahlWieLogic = (m) => { if (m == null || m === "") return null; const x = String(m).replace(/,/g, ".").match(/-?\d+(\.\d+)?/); return x ? parseFloat(x[0]) : null; };
+const artikelStand = (a) => { const b = mengeZahlWieLogic(a && a.bestand) || 0; return { bestand: b, imLager: Math.round(Math.max(0, b) * 100) / 100, jeBaustelle: {}, defekt: 0 }; };
+const W = { artikelStand };
+
+describe("④ chemin réel : l'outil artikelStand injecté (comme QuellenBand en prod)", () => {
+  it("AUS (absente, aus, ja, carte cassée) avec l'outil : materialAusApp = la prod à l'octet", () => {
+    for (const k of [null, { [V2_BESTAND_UNGELESEN_1219]: "aus" }, { [V2_BESTAND_UNGELESEN_1219]: "ja" }, "kaputt"]) {
+      if (k === "kaputt") schalterLeserSetzen(() => { throw new Error("Karte kaputt"); }); else if (k) karte(k); else schalterLeserSetzen(null);
+      expect(J(materialAusApp({ inventar: inventar() }, W))).toEqual(J(B.lesen({ inventar: inventar() }, W)));
+      expect(materialAusApp({ inventar: inventar() }, W).artikel.map((a) => a.imLager)).toEqual([0, 0, 0, 0, 0, 0, 2, 2.5, 0]);   // le défaut constaté en prod
+    }
+  });
+  it("AN avec l'outil : bestand absent → imLager null → « Bestand nicht gelesen », zu bestätigen, jamais MAT_FEHLT ; 0 LU reste 0", () => {
+    karte({ [V2_BESTAND_UNGELESEN_1219]: "an" });
+    expect(materialAusApp({ inventar: inventar() }, W).artikel.map((a) => a.imLager)).toEqual([null, null, null, null, 0, 0, 2, 2.5, null]);
+    const art = materialAusApp({ inventar: [{ id: "a-funk", name: "Funkgerät" }, { id: "a-leiter", name: "Leiter", bestand: 3 }] }, W).artikel;
+    expect(art[0].imLager).toBe(null);
+    const welt = { bedarfe: [{ engagementId: "e1", baustelle: "Nord", segment: NACHT, posten: [zeile("a", 1), zeile("b", 1, "Leiter", "a-leiter")] }], artikel: art, reservierungen: [] };
+    const v = materialPruefen(welt).verdikte[0];
+    expect(v.zustand).toBe("zu_bestaetigen");
+    expect(v.gruende.map((g) => g.text)).toContain("Funkgerät: Bestand nicht gelesen");
+    expect(v.gruende.map((g) => g.code)).not.toContain("MAT_FEHLT");
+    expect(v.positionen.find((p) => p.name === "Leiter").status).toBe("reicht");
+    // contre-épreuve : la prod, sur le même chemin, invente le manque
+    schalterLeserSetzen(null);
+    const prodArt = B.lesen({ inventar: [{ id: "a-funk", name: "Funkgerät" }, { id: "a-leiter", name: "Leiter", bestand: 3 }] }, W).artikel;
+    expect(prodArt[0].imLager).toBe(0);
+    expect(B.material({ ...welt, artikel: prodArt }).verdikte[0].gruende.map((g) => g.code)).toContain("MAT_FEHLT");
+  });
+});
+
 describe("③ fiche et règles", () => {
   it("fiche fix- ; aucun lookbehind ; aucune importation de paie", () => {
     const f = lies("docs/schalter/fix-bestand-ungelesen-1219.md");
