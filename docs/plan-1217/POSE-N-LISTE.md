@@ -86,3 +86,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 75 | rollen-a35 (31 Stellen classées, wache 13/13) | bd80407ab4 | QUELLEN | seul rollen-inventar-bestand.json |
 | 76 | planspiel3-a26 (pilote : profil inconnu → invalide, clé concept:v2_population_1219) | 1fcba352ae (A26+A27) | PLANSPIEL-3 | A31 suivra sur la même branche |
 | 77 | dossier-a2-entscheidung (écran créer/prüfen/décider un dossier, clé concept:v2_entscheidung_anlegen_1219) | 0bc4298ac0 | DOSSIER | base 50213c418f (n°49) |
+| 78 | c2 patchs pose-m-bloquant 02-gefahr, 03-gen-lookbehind, 04-garde-json (git am, ordre) | 4932e2de99 (docs) | compte 2 → B | 01 va dans la pose m (RECETTE) |
