@@ -1,7 +1,7 @@
 # `perf:planspiel_ouverture_1219` — la ville du Planspiel affichée avant son image
 
 * **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.
-* **AUS par défaut** = la ville d'hier, à l'octet, image comprise (banc `ouverture-1219-browser` : empreinte relevée sur la base 0dcde1d995 (hotfix-planspiel-1219)).
+* **AUS par défaut** = la ville d'hier, à l'octet, image comprise (banc `ouverture-1219-browser` : empreinte relevée sur la base 0dcde1d995 (hotfix-planspiel-1219), relevé refait sur la prod e975655dc8 le 19.12 : identique, UTC = Berlin).
 * Plan 1217, 19.12.2026, fenêtre P, décision COORD (« ultra rapide », feu vert a+b+c). Lue par `perfSchalterAn()`
   (`src/lib/imLeerlauf.js`) dans `src/modules/planspiel1215/host/schalter.js`, qui pose la porte
   `window.PL_OUVERTURE_1219` ; la ville la lit dans `docs/planspiel-1215/plan/p3-karte.js` et `p1-daten.js`
@@ -36,6 +36,20 @@ Essai 813997e1de, AVEC `perf:planspiel_vorladen_1219` AN (code préchargé, lect
 | 390 | 3 586 / 4 273 ms | **2 257 / 2 873 ms** |
 
 L'image de toute la ville suit ≈ 0,7–1 s après la ville SVG (marque `pl-stadt-gemalt-1219`).
+
+## Mesure combinée sur la prod e975655dc8 (hotfix-planspiel-schnell-1219, 19.12, fenêtre P)
+Même banc, AUS = les trois clés `perf:planspiel_vorladen_1219`, `perf:planspiel_ouverture_1219`,
+`perf:planspiel_blatt_layout_1219` AUS ; AN = les trois AN. Survol 300 ms puis clic ; ville SVG peinte (cadre), ms après le clic.
+
+| profil, largeur | tours | AUS (médiane) | AN (médiane) |
+|---|---|---|---|
+| chefin 1280 | 5 | 8 250 | **2 443** |
+| chefin 390 | 5 | 7 928 | **2 780** |
+| teamleiter 1280 | 3 | 7 804 | **2 248** |
+| einsatzleiter 1280 | 3 | 7 826 | **2 460** |
+
+Limite : AN, l'image de toute la ville est peinte ensuite (≈ 4,0–4,7 s) et le fil principal reste occupé jusque-là ;
+« ville prête au geste » (Playwright, fil libre) : médiane AN 5 633 (1280) / 5 786 (390) contre AUS 8 459 / 7 935.
 
 ## Retour arrière
 Clé absente ou ≠ « an » : rien ne change. Aucune ligne dans `PlanspielTor.jsx` ni `appDaten.jsx` (épinglés).
