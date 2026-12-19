@@ -986,6 +986,7 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-reinheit-r25-1219 | 912973fd03 | LIVRER URGENT (rouge RECETTE 07:33Z n°5, gedaechtnis/reinheit) |
 | reprise/c2-seul-datenwahl-repli-1219c | eb13d838c7 | LIVRER (banc réancré sur I160b ; remplace -1219b 3dbc90b3c7) |
 | reprise/c2-seul-allumage-21-1219 | c2aa7682ce | DOCS-BANC (21 clés : 16 ALLUMER, 5 BLEIBT AUS) |
+| reprise/c2-seul-vsk-a-1219 | a5f889b827 | DOCS-BANC (§1.1 §1.2 §1.4 §2.3 §4.2 → GETESTET-PRÊT) |
 | reprise/c2-besoins-i157d-1219 | 014d6f0493 | BESOINS C1 (I157d/01-02 remplacent I157/01-02 ; homonyme sous ma:sicht_nur_ich_1219) |
 | reprise/c2-seul-fristen-echt-1219 | aec40b7ccc (remplace 13b8598e52) | LIVRER (concept:v2_fristen_echt_1219 AUS ; fristen_fragil reste AUS, décision Chef) |
 | reprise/c2-besoins-i154m-1219 | d2bfeb8743 | BESOIN C1 (patch regex paie audit-cles) |
