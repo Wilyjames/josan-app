@@ -204,6 +204,29 @@ function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
   return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
 }
 
+/**
+ * F13 (compte 2, 19.12, clé concept:v2_perf_1219 seulement) — `kandidatPruefen` MIS EN MÉMOIRE.
+ * Le juge ne lit du poste que sa fonction, son segment et — pour un seul motif — sa Baustelle ; de la personne, tout
+ * (qualifications, jours, Verfügbarkeit, plan hors demande). Deux postes de même fonction sur le même segment donnent
+ * donc le même jugement pour une personne, au motif Baustelle près : la clé de mémoire est (personne, fonction,
+ * segment, « Baustelle refusée oui/non »). Chaque appel rend une COPIE (tableaux neufs) : aucune référence partagée.
+ * La sortie est celle de `kandidatPruefen`, motif pour motif et dans le même ordre (banc : suchen-schnell-1219.test.js).
+ */
+function urteilGedaechtnis(ruhe) {
+  const proPerson = new Map();   // person → Map(funktion|von|bis → [jugement Baustelle admise, jugement Baustelle refusée])
+  return (person, slot, beschaeftigt) => {
+    const e = person.eigenschaften || {};
+    const raus = istArr(e.baustellen) && slot.baustelle && !e.baustellen.includes(slot.baustelle) ? 1 : 0;
+    let m = proPerson.get(person);
+    if (!m) { m = new Map(); proPerson.set(person, m); }
+    const k = `${slot.funktion}|${slot.segment.von}|${slot.segment.bis}`;
+    let paar = m.get(k);
+    if (!paar) { paar = [null, null]; m.set(k, paar); }
+    const u = paar[raus] || (paar[raus] = kandidatPruefen(person, slot, beschaeftigt, ruhe));
+    return { ok: u.ok, sicher: u.sicher, nein: [...u.nein], vorbehalt: [...u.vorbehalt] };
+  };
+}
+
 // ------------------------------------------------------------
 //  ③ LA RECHERCHE COMMUNE : séparation et évaluation, avec retour sur les choix.
 //  Objectif, dans l'ordre (ch. 8.2) : équipes protégées complètes, équipes complètes, postes tenus, postes sûrs.
@@ -321,9 +344,10 @@ export function personalPruefen({
   // Le juge, poste par poste ; chaque refus garde son motif.
   const urteil = new Map();   // slot.key → Map(rid → urteil)
   const kandidaten = new Map();
+  const gemerkt = schnell === true ? urteilGedaechtnis(ruhe) : null;   // F13 (clé concept:v2_perf_1219) : même juge, une fois par personne × fonction × segment
   for (const s of slots) {
     const m = new Map();
-    for (const p of personenSortiert) m.set(p.id, kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
+    for (const p of personenSortiert) m.set(p.id, gemerkt ? gemerkt(p, s, beschaeftigt.get(p.id)) : kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
     urteil.set(s.key, m);
     const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => ({ rid: p.id, sicher: m.get(p.id).sicher }));
     ok.sort((a, b) => (a.sicher === b.sicher ? vergleiche(a.rid, b.rid) : a.sicher ? -1 : 1));
