@@ -435,3 +435,6 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 ## n°54 — COORD2 21:45Z
 - PROD = b2fa9f7509 (index-D1Cysuc2) : K-OHNE-MARKE déployé staging puis prod, smoke 8/8 ; clé css:v2_ohne_marke_1219 reste AUS (allumée après la grande mise à jour). Hotfix suivants (dont K-OHNE-ID-NULL-PROD, priorité 1) : base b2fa9f7509.
 - D13 / K-TEILBAR-KASTEN : sous-lot partiel ACCEPTÉ (clé AUS, fiche, champ tk dans planung.js, lecture planLesen.js, SANS écran monté). La case dans le Kasten exige App.jsx (épinglé, règle du Chef) → reste NON FAIT, déclaré au Chef.
+
+## n°55 — COORD2 22:03Z
+- PROD = 2d9b15793c (index-BzaMkg9I) : K-OHNE-ID-NULL-PROD déployé staging puis prod, smoke 8/8 ; clé concept:v2_ohne_id_null_1219 AN staging + prod, smoke 8/8. Hotfix suivants : base 2d9b15793c. Le train 5 doit contenir 2d9b15793c avant TRAIN-PRÊT.
