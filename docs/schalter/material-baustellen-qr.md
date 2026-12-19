@@ -6,7 +6,7 @@
 
 **Ce que fait la clé** : AN : réaffiche le QR d'Ausgabe par Baustelle. AUS : message « Der Ausgabe-QR je Baustelle ist ausgeschaltet — bitte den QR-Code am Material scannen. » Données (state:material.baustellenQr), portes et banc restent. Décision du propriétaire (31.10) : le QR est par matériel, pas par Baustelle — il tranchera définitivement.
 
-**État prod (relevé COORD 19.12 05:32Z)** : an (à confirmer par la propriétaire : elle avait dit « pas un QR code par Baustelle »).
+**État prod (relevé COORD 19.12 05:32Z)** : an. Décision du propriétaire 31.10 : QR par matériel.
 
 **Rückweg** : Retirer la clé : le QR par Baustelle est masqué, rien n'est effacé ; le QR par matériel reste.
 

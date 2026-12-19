@@ -1,5 +1,7 @@
 # vernetzung:luecken_<domaine>_1217
 
+**Profil** : Kein Bildschirm: zusätzliche Folgen je Bereich, sichtbar nur über „Aufträge des Zwillings“ (Büro mit Zwilling-Regler). Kein Lohn, Rechte unverändert.
+
 **Clés** : une par domaine : `vernetzung:luecken_verw_1217`, `vernetzung:luecken_plan_1217`, `vernetzung:luecken_terrain_1217`, `vernetzung:luecken_ln_1217`, `vernetzung:luecken_projekte_1217`, `vernetzung:luecken_res_1217`, `vernetzung:luecken_komm_1217`, `vernetzung:luecken_netz_1217`, `vernetzung:luecken_geld_1217`, `vernetzung:luecken_notation_1217`. Chacune vaut "an" **avec** `vernetzung:ereignis_1217` (V7), `vernetzung:ausfuehrer_1217` et la maîtresse. Toutes AUS par défaut. Lots V8 de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ⑤). La paie n'a pas de clé ici (V11).
 
 **Ce que fait la clé d'un domaine (socle de V8)** : les trous de ce domaine qui sont des données.

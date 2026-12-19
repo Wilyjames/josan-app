@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/ansicht/terrain/V2TerrainMa.jsx b/src/modules/v2/ansicht/terrain/V2TerrainMa.jsx
+index 8dcb86994d..5c7a80ec98 100644
+--- a/src/modules/v2/ansicht/terrain/V2TerrainMa.jsx
++++ b/src/modules/v2/ansicht/terrain/V2TerrainMa.jsx
+@@ -17,7 +17,7 @@ import { ausstehendeSchreibungen, aufSchreiben } from "../../../../lib/storage.j
+ import { maeClientAn } from "../../../bestaetigung/maeClient.js";
+ // A59 : bestaetigung/logic.js non plus (sa chaîne atteint la paie) — alleSchichtenVon / selbstAntwortErlaubt : même prop.
+ import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+-import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
++import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { ohneKopieAn } from "../ohnekopie/schalter.js";   /* C2-SANS-KOPIE (I159, besoin C1) : fix:v2_sans_kopie_1219 AUS → à l'octet */
+ import { terrainAn } from "./schalter.js";
+ import { maSicht, MA_TEXTE } from "./maModell.js";
+ import { maFiktiv } from "./fiktiv.js";
+@@ -107,7 +107,7 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege, bestaetigung = null })
+   const gelesen = !!w0 && !!(s0 && s0.status === "success") && (!w1 || !!(s1 && s1.status === "success"));
+   const standMs = s0 && s0.dataUpdatedAt ? s0.dataUpdatedAt : null;
+   const sicht = useMemo(() => datenWahl({
+-    fiktiv: () => maSicht({ schichten: maFiktiv(isoDay(zeit)), online, jetztMs: zeit.getTime() }),
++    fiktiv: () => maSicht({ schichten: ohneKopieAn() ? [] : maFiktiv(isoDay(zeit)), ...(ohneKopieAn() ? { gelesen: false } : {}), online, jetztMs: zeit.getTime() }),
+     echt: () => maSicht({
+       schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit, porte: bestaetigung }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit, porte: bestaetigung })], { id: meId || null, name }, antraege),
+       gelesen, online, lokal, standMs, jetztMs: zeit.getTime(),

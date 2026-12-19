@@ -6,6 +6,18 @@
 //  Règles : pas de px sauf 1px (rem), jamais de noir pur, cible ≥ 2.75rem (44 px), focus visible.
 // ============================================================
 
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
+
+// PLANSPIEL-3 · LIVRAISON §B 1219 — FORME DES INTÉRIEURS sous la clé fix:planspiel_innen_form_1219 (COORD 05:58).
+// AN : les règles ci-dessous sont ajoutées à la fin de innenCss() ; AUS (ou clé illisible) : rien n'est ajouté, la feuille est
+// la même chaîne, octet pour octet. mesuré (visuel-390, chefin 360/390) : p3a-gitter hors écran 246 → 0, chevauchement pi-t/pi-k 112 → 0.
+export const INNEN_FORM_SCHALTER = "fix:planspiel_innen_form_1219";
+const formAn = () => { try { return schalterAn(INNEN_FORM_SCHALTER) === true; } catch { return false; } };
+export const INNEN_FORM_CSS = `.pi-innen .pi-zeile>:is(.pi-t,.pi-k){display:inline-block;max-width:100%;vertical-align:baseline}   /* PLANSPIEL-3 §B 1219 : une ligne posée en bloc (display:block en ligne) — titre et « nicht gelesen » restent chacun d'un seul tenant, sans se recouvrir */
+.pi-innen .pi-zeile>.pi-k{margin-inline-start:.5rem}
+@media (max-width:47.99em){.p3a .p3a-gitter{table-layout:fixed;font-size:max(var(--fs-md,.8125rem),.75rem)}.p3a .p3a-gitter :is(th,td){padding:.25rem;overflow-wrap:anywhere;hyphens:auto}.p3a .p3a-gitter thead th:first-child{width:38%}}   /* PLANSPIEL-3 §B 1219 : la grille tient dans la largeur du téléphone (rien hors écran) */
+`;
+
 export const JETONS_STADT = Object.freeze({
   schrift: "Inter,\"Inter var\",system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",sans-serif",   // .ps1215 --f
   mono: "ui-monospace,\"SFMono-Regular\",Consolas,\"Liberation Mono\",monospace",                              // tokens.js FONT_MONO
@@ -126,5 +138,5 @@ export function innenCss(J = JETONS, N = JETONS_NACHT) {
 .pi-innen .pi-treffer-block{border-left:.25rem solid var(--pi-akzent);padding-left:.5rem;margin-bottom:.5rem}
 @media (max-width:30rem){.pi-innen{padding:.5rem}.pi-innen .pi-kopf{padding:1rem}.pi-innen .pi-kopf h1{font-size:var(--fs-3xl,1.375rem)}}
 @media (prefers-reduced-motion:reduce){.pi-innen *{transition:none!important}}
-`;
+${formAn() ? INNEN_FORM_CSS : ""}`;
 }

@@ -1,5 +1,7 @@
 # `fix:ziele_soll_1219` — Ziele : le Soll est celui du serveur, jamais un 90 écrit par l'écran
 
+**Profil** : Büro mit Zwilling-Regler (Ziele: Liste und Detail): Soll nur vom Server, sonst „Soll nicht gelesen“. Rechte unverändert.
+
 * **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.
 * **AUS par défaut** = l'écran d'hier à l'octet : la liste des Ziele écrit « Soll 90 % (abgeleitet) » quand
   `zwilling_regler_lesen` ne rend pas de Soll ; la tuile Soll du détail écrit « – ».

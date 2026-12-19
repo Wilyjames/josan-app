@@ -34,7 +34,7 @@ export const AUSGESCHLOSSEN = Object.freeze([/le catalogue est complet/]);
 
 export const VORBEHALT = Object.freeze({
   R34: "Prouvé sur les écrans V2 réels (src/modules/v2/ansicht, clés concept:v2_ecran_*_1217 AN dans le banc : Lage, Wochenplan, Dossier, Vergleich, Krise, Selbst) et sur la maquette L3. Seule langue active de l'app : allemand (i18n.js, LANGS = de). Bande premium V1 du Leitstand (E1-140) vérifiée à 390/768/1280/1440/1920 avec la clé V1 hotfix:chiffres_lage_1215 AN ; valeur de prod (vérifiée par la coordination le 18.12, 16:06 UTC) ; AUS, la boucle du Regelkreis dirait « 180 h » (RegelSchleife.jsx:32) : défaut de fiche, non vu en prod.",
-  R35: "Prouvé en mémoire (échéance non observable signalée, aucun doublon à la reconnexion) et côté client (signal vide, relecture) ; le passage d'une échéance tous navigateurs fermés dans un environnement isolé (contrôles serveur) n'est pas rejouable ici.",
+  R35: "Prouvé en mémoire (échéance non observable signalée, aucun doublon à la reconnexion) et côté client (signal vide, relecture) ; rejoué en PGlite sans client (#288 : les 4 jobs pg_cron, idempotence, relecture) ; reste non prouvé : le vrai pg_cron de la plateforme.",
   R25: "Moteur ajouté le 18.12 (gedaechtnis/wirtschaft.js, clé concept:v2_gedaechtnis_1216 AUS) : aucune lecture des factures réelles n'est branchée.",
   R33: "Environnement de recette = PGlite, arbre entier des migrations, read_from simulé ; deux domaines serveur rejoués (verw : alarme Sicherheitsrisiko, komm : tic). Les autres domaines (plan, terrain, ln, geld, res) gardent leurs propres bancs pglite de clés, non rejoués ici.",
   R59: "Environnement isolé simulé en mémoire ; aucune transmission réelle tentée.",

@@ -1,0 +1,22 @@
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index c4d5b2dfd0..6d847dc75c 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -14,7 +14,7 @@ import { lageKopf } from "../lageKopf.js";
+ import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
+ import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
+ import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { fermetureAn } from "../fermeture.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
+-import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
++import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { ohneKopieAn } from "../ohnekopie/schalter.js";   /* C2-SANS-KOPIE (I159, besoin C1) : fix:v2_sans_kopie_1219 AUS → à l'octet */
+ import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+ import { useLeser } from "../../anschluss/leserHook.js";
+ import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
+@@ -148,7 +148,7 @@ export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
+   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
+   const quelle = useMemo(() => datenWahl({
+     an: () => an,
+-    fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }),
++    fiktiv: () => (an && ohneKopieAn() ? { verdikte: [], kopie: false, jetzt: null, bis: null, stand: "nicht gelesen", kopf: null, quellen: {} } : { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }),
+     echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);
+       const w = lageWidersprueche({ stand, zeiten: appStandZeiten(), leser, jetzt }); return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {}, ...(w ? { widerspruch: w } : {}) }; },
+   }).daten, [an, stand, leser]);

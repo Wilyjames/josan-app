@@ -4,6 +4,8 @@
 ZWEI-TABS C1 §1 (défaut prouvé par le compte 2, F48 : `docs/plan-1217/audit/ZWEI-TABS-C1.md`). Clé lue côté client
 seulement (`src/lib/zweiTabs1218/schalter.js`).
 
+**Profil** : Geschäftsführung (`chefin`) in Zwilling-Steuerung › Selbstständigkeit: ein veraltetes „Rückgängig“ aus einem zweiten Tab wird abgelehnt. Kein Lohn. Rechte unverändert.
+
 **Le défaut** : Zwilling-Steuerung › Selbstständigkeit (V2, `SelbstFaelle.jsx`). Un onglet B stoppe un Bereich ; son
 « Rückgängig » reste affiché avec la valeur d'avant. Un onglet A relance puis stoppe à nouveau. B clique son vieux
 « Rückgängig » : la porte `zwilling_selbststaendigkeit_setzen` écrivait la valeur ABSOLUE d'avant, sans comparer la version

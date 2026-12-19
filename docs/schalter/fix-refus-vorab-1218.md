@@ -4,6 +4,8 @@
 « tu dois corriger toutes les erreurs du serveur » : **une lecture que le serveur refuserait (42501) ne part plus**.
 Clé lue côté client seulement (`src/lib/refusVorab1218.js`). Aucune migration → pas d'entrée dans `ETAT-CIBLE.json`.
 
+**Profil** : Kein neuer Bildschirm: Konten ohne das nötige Recht (Bautagebuch, MA-Chat, Netz-Leitung) rufen die Lesung nicht mehr auf; die Anzeige bleibt gleich. Rechte unverändert.
+
 **AUS** (absente, ≠ « an », carte illisible) : chaque appel part comme hier, rien n'est retenu. Prouvé par
 `src/lib/__tests__/c25-refus-vorab-1218.test.js` ④.
 

@@ -4,6 +4,8 @@
 **Rückweg** : clé du moteur absente, illisible ou différente de "an" → `host/appDaten.jsx` ne pose pas `PL_APP.innen` et ne lit rien de plus ; la ville ne trouve pas `PL_APP.innen` : un clic, une maison, une ligne de la liste « Baustellen », le zoom ouvrent la fiche d'aujourd'hui ; la ville d'aujourd'hui, à l'octet. Clé d'un domaine AUS → les éléments de ce domaine gardent leur fiche d'aujourd'hui, aucun module du domaine n'est chargé.
 N'agit que là où le Planspiel est allumé (concept:planspiel_1215 « an » : onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile mit Planspiel („Mein Zwilling“, Reiter „Planspiel“) — das Innere eines Elements nach den Ansichten des Profils; Namen nur fürs Büro, ein Mitarbeiter-Konto sieht keine fremden Namen. Nur lesend, Rechte unverändert.
+
 **Pourquoi** : ordre du Chef (18.12., 19:50 Berlin) — « Quand on zoome ou clique sur un élément, l'univers de cet élément doit s'ouvrir, pas seulement un texte explicatif … Chaque élément du Planspiel est un Planspiel en lui-même. » Décisions de la coordination (18:47Z, 20:10Z, 20:17Z, 20:19Z, 20:34Z) : un moteur générique, une clé par domaine, la table unique élément → intérieur (`lesen/innen/zuordnung.gen.json`, PLANSPIEL-3), les lecteurs purs `lesen/innen/*` (PLANSPIEL-2 et PLANSPIEL-3, contrat en tête de `lesen/innen/_innen.js`), les vues dessinées par PLANSPIEL-2 (`InnenAnsicht.jsx`) et PLANSPIEL-3 (Baustelle, Mitarbeiter, Wochenplan) ; l'hôte MONTE les vues, il ne les dessine pas. Concept V2 : CV:958 (la ville n'écrit pas et ne produit ni fait ni alerte), CV:931 et CV:953 (source et heure de lecture dites).
 
 **Ce que fait le moteur** (cette fiche ; les lecteurs et les vues ont leurs propres bancs chez PLANSPIEL-2 et PLANSPIEL-3) :

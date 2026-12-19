@@ -5,6 +5,8 @@ Rückweg : clé AUS → `zwilling_vertretung_vorschlag_anwenden()` n'écrit rien
 l'inverse `supabase/rollback/20261217200100_fix_vertretung_vorschlag_inverse.sql` remet à vide chaque ligne écrite par la
 proposition et que personne n'a changée (aucun DELETE) ; la Leitung peut aussi changer chaque ligne dans l'écran Verteilung.
 
+**Profil** : Kein Bildschirm: Server füllt einmalig die Vertretungstabelle je Profil (ohne Namen); die Leitung ändert im Bildschirm Verteilung. Rechte unverändert.
+
 **Ce que fait la clé** (FIX-PROFILS lot 2, audit 2 B1 et G5) : autorise REPRISE à remplir une fois la table des suppléances
 (`zwilling_vertretung`, vide en prod) avec la proposition prête, par profil, sans nom — la même que
 `src/modules/zwillingRegler/vertretungVorschlag.js`. Une Vertretung déjà réglée par la Leitung n'est jamais remplacée ;
