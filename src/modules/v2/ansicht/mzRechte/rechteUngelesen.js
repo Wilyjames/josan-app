@@ -9,6 +9,11 @@
 //  telle quelle (même objet) → l'écran identique à l'octet. AN et droits non lus : aucune donnée, motif « Rechte nicht gelesen »
 //  → « Noch nicht vollständig geprüft ». Monté par le patch C1 docs/plan-1217/compte2/besoins/I161f/mz-kopie/ (V2MeinZwilling.jsx,
 //  zone mz). Fiche docs/schalter/fix-v2-mz-rechte-ungelesen-1219.md. PUR : aucune lecture, aucune horloge.
+//  I161g (même clé, même Rückweg) : ① « Heute zuerst » (HeuteZuerst.jsx:117, lot audit 10.4, même chemin useVerdikte → mzModell) passe
+//  par `mitRechten` (patch C1 besoins/I161g/heute-zuerst) ; ② « Mein Zwilling », lecture incomplète ET tâches trouvées → l'en-tête ne
+//  compte plus les tâches comme une liste complète : « Eigene Aufgaben noch nicht vollständig geprüft » (concept §10.2, ligne Mein
+//  digitaler Zwilling : « Quand la lecture est incomplète, remplacer le premier message par … » ; §10.7 : les étapes exploitables restent
+//  montrées), `mitKopf`, patch C1 besoins/I161g/mz-kopf.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
@@ -22,4 +27,13 @@ export const RECHTE_GRUND = "Rechte nicht gelesen: keine Aussage über eigene Au
 export function mitRechten(wahl, L) {
   if (!mzRechteAn() || !wahl || !wahl.echt || (L && L.gelesen)) return wahl;
   return { ...wahl, daten: [], grund: RECHTE_GRUND };
+}
+
+/** I161g ② — le libellé du concept (§10.2) quand la lecture est incomplète ; les tâches trouvées restent listées (§10.7). */
+export const KOPF_UNVOLLSTAENDIG = "Eigene Aufgaben noch nicht vollständig geprüft";
+
+/** Sortie de mzModell (V2MeinZwilling) : AUS, lecture complète ou aucune tâche → même objet ; sinon l'en-tête du concept. */
+export function mitKopf(m) {
+  if (!mzRechteAn() || !m || !m.unvollstaendig || !m.eigene) return m;
+  return { ...m, satz: KOPF_UNVOLLSTAENDIG };
 }
