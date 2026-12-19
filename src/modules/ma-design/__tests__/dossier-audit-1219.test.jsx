@@ -210,14 +210,27 @@ describe("③ Wochenplan · Wirkung dieser Änderung · LV", () => {
 
 // ---------- ④ forme des fichiers ----------
 const WURZEL = path.resolve(__dirname, "../../../..");
-const PROD = "e975655dc8";
+// La base « avant le lot » est CALCULÉE (règle 13:24Z, plus de sha figé) : le PARENT du commit qui a introduit la clé dans neuInTeamDaten.js
+// (git log -S, le plus ancien). PROD-SHA (8e93ce46ac) et origin/main ne servent pas ici : la prod porte DÉJÀ ce lot (aucune ligne ne diffère),
+// et origin/main est un commit du 02.11 (19 424 commits en arrière). Commit introuvable / pas ancêtre de HEAD / illisible → NON PROUVÉ.
+const prodBasis = () => {
+  try {
+    const opt = { cwd: WURZEL, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 << 20 };
+    const erste = execFileSync("git", ["log", "--reverse", "--format=%H", "-S", "dossier_audit_1219", "--", "src/modules/ma-design/neuInTeamDaten.js"], opt).split("\n")[0].trim();
+    if (!/^[0-9a-f]{40}$/.test(erste)) throw new Error("commit introduisant la clé introuvable");
+    execFileSync("git", ["merge-base", "--is-ancestor", erste, "HEAD"], opt);
+    const e = execFileSync("git", ["rev-parse", `${erste}^`], opt).trim();
+    execFileSync("git", ["cat-file", "-e", `${e}^{commit}`], opt);
+    return e;
+  } catch (e) { throw new Error(`NON PROUVÉ : la base d'avant le lot est introuvable — ${String(e.message).split("\n")[0]}`); }
+};
 const DATEIEN = ["src/modules/ma-design/neuInTeamDaten.js", "src/modules/ma-design/MaHeute.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx"];
 
 describe("④ AUS à l'octet · forme des fichiers touchés", () => {
   it("même nombre de lignes qu'à e975655dc8 ; chaque ligne changée porte la clé", () => {
     let alt;
-    try { execFileSync("git", ["cat-file", "-e", PROD], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }   // clone sans l'histoire : rien à comparer
+    const PROD = prodBasis();
     for (const d of DATEIEN) {
       alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
       const neu = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
