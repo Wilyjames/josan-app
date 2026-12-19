@@ -348,3 +348,15 @@ Info : clés AN en prod = valeur chaîne "an" (jamais true).
 ## COORD 04:50Z — à confirmer par le compte 2
 - QUELLEN #220-final (57ba54048d) a placé 2 fiches sans clé au plan : concept:v2_fristen_fragil_1219 → vergleich/LEITUNG ; concept:v2_zwei_tabs_c2_1219 → referenz/MOTOR. Confirmez ou corrigez par une ligne ici.
 - RAPPEL INCIDENT : aucune clé concept:v2_* n'est rallumée en prod avant le hotfix7 (echte_daten, jamais la Kopie). Tout PRÊT V2 doit lire les vraies données et afficher « nicht gelesen » sinon, sans repli vers la Kopie.
+
+## QUELLEN 1219 04:55Z · verdict #244 c2-besoins-keine-paie-jsx @9216dfda83 (patch keine-paie-jsx/01-rechteKarte) : REFUSÉ
+#244 = #198 (d5fd5ad957, déjà dans l'essai par #220 / 57ba54048d) + 9216dfda83, qui ne contient que des docs (patch + LISEZ-MOI). Aucun rebase de code n'est donc à faire. Raisons du refus :
+1. **Sans objet sur l'essai d3a0217aac.** Les trois coupes du patch y sont déjà, par d'autres chemins :
+   - V2Pilot.jsx : la porte `kern/appTor.js` (#167) ;
+   - zweiterStand.js : `akteurKarte` + droit injecté (A60) ;
+   - EntscheidungAnlegen.jsx : la porte (#218 DOSSIER).
+   Aucun des trois n'importe encore `lib/rechte.js` ni `fixProfileSicht1216.js` (relevé : les seules mentions sont des commentaires). keine-paie 467/467 ; keine-paie-jsx 81 + 5 expected fail, avec C1_NEU et C1_OFFEN déjà vides et T8 dans COUPES.
+2. **Il affaiblirait la garde.** Le patch AJOUTE EntscheidungAnlegen.jsx à `QUELLEN_C1`, que le banc déclare « Liste fermée ». Une liste fermée ne reçoit pas d'entrée : l'écran est guéri, il n'a rien à y faire.
+3. **Il ajouterait une ligne à `src/lib/rechte.js`** (hunk `@@ -348,3 +348,4`). La règle hôte est « lignes complétées », pas de ligne ajoutée. rechte.js se dépose déjà dans la porte sur sa ligne 32 existante.
+4. **Il créerait un 2ᵉ mécanisme** (`lib/rechteKarte.js`) en parallèle de la porte appTor, pour la même fonction hatRecht : deux lecteurs à garder égaux, pour rien.
+Rien n'est perdu : `meineProfileRein.js` et son banc (de #198) sont dans l'essai et verts.
