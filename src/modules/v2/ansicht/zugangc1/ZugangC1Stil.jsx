@@ -3,8 +3,9 @@
 //  (Lage voll, Dossier, Warum, Dossier « 6 · Warum? », Krise P, 16:40), relevées par le banc
 //  zugangc1/__tests__/zugang-c1-1219-chromium.test.js : boutons, summary et segments à 2.25rem / 2.5rem au téléphone.
 //  WCAG 2.5.5 : ≥ 2.75rem (44 CSS-px) en hauteur ET en largeur, au téléphone seulement (≤ 37.5em ou pointeur grossier).
-//  Posée par V2Stil (Teile.jsx), après la feuille V2E ; aucune règle ne change le bureau (≥ 37.5em, pointeur fin).
-//  Clé concept:v2_zugang_c1_1219 AUS → null : aucun nœud, V2Stil identique à l'octet.
+//  Posée juste après <V2Stil /> par V2LageVoll.jsx et V2Dossier.jsx (C2-ZUGANG-ROUGES I49 : Teile.jsx reste à l'octet, garde
+//  warum-1218 ⑥) ; aucune règle ne change le bureau (≥ 37.5em, pointeur fin). La Krise (V2Krise.jsx, compte 1) : BESOIN COMPTE 1.
+//  Clé concept:v2_zugang_c1_1219 AUS → null : aucun nœud, les écrans identiques à l'octet.
 //  Le sélecteur « :root .v2e » passe devant les feuilles des écrans (.v2l-seg button, .v2w …, même ordre de spécificité + 1).
 // ============================================================
 import { zugangC1An } from "./schalter.js";

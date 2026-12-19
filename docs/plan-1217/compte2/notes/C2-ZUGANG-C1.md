@@ -33,3 +33,12 @@ Lage voll, Lage, Dossier, Krise P clé AUS = celles de la pose m).
 | Fiche de la ville | bouton « × » 2.25rem (36 CSS-px) au téléphone | `planspiel1215/host/planspiel.gen.js` (`.ps1215 .pl-zu`), généré par `scripts/planspiel-1215/app-bauen.mjs` | 2.75rem au téléphone, par le script |
 
 Aucun fichier épinglé touché. Paie : jamais ouverte.
+
+## C2-ZUGANG-ROUGES (lot interne I49, 19.12.2026)
+- Fusion de la pose m @ e1543740a3 dans la branche.
+- Rouge `warum-1218` ⑥ (« Teile.jsx : aucune ligne ajoutée ») : Teile.jsx revient à l'octet de la pose ; `<ZugangC1Stil />` est
+  posé après `<V2Stil />` dans V2LageVoll.jsx et V2Dossier.jsx (lignes complétées). Krise : BESOIN COMPTE 1, patch
+  `docs/plan-1217/compte2/besoins/zugang-rouges/01-V2Krise-ZugangC1Stil.patch` ; d'ici là, LISTÉE dans le banc chromium
+  (`GEMELDET_KRISE`, hauteur 36 seulement, Krise seulement).
+- Rouge `zugang-c1-aus-1219` ① : l'empreinte unique (2a5c88e806) tombait dès que la pose avançait (ansicht/stil.js). Le json
+  garde une entrée par pose pure (m @ e1543740a3, n @ d740a110be), écrite sur la pose seule ; le banc exige l'égalité avec l'une.
