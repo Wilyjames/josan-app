@@ -408,3 +408,13 @@ pas poser dont `concept:v2_auftrag_ein_fakt_1219` et `concept:v2_projekte_deckel
 **Décision C1 (notée par le compte 2) :** 15.13 `fix:v2_eskalation_katalog_1219` et 15.18 `concept:v2_audit_12_1219` dans la **même** pose,
 **`concept:v2_audit_12_1219` d'abord** (la GF reste prévenue tout de suite pour Arbeitsunfall / Gesundheit : I94, 9430a45e28), **puis**
 `fix:v2_eskalation_katalog_1219`.
+
+## §A-COORD — branches du 19.12 sans verdict au relevé 03:19Z (COORD)
+| Branche | sha | Verdict |
+|---|---|---|
+| reprise/c-skips-1219 | 8132b3580d | EN COURS (C, skips design-browser/app-pruefung) |
+| reprise/quellen-reponses-1219 | d2bbaef3e3 | ABSORBÉE (section recopiée sur le bus bb60c8abdb, branche non fusionnée : base c2-a-ids) |
+| reprise/raccord-verdicts-cles-1219 | 95265d8b45 | DOCS-BANC → LIVRER #173 (banc verdicts-cles-1219-browser) |
+| reprise/dossier-a61-analyse-1219 | 9b47774aa8 | DOCS → LIVRER #173 (A61-DOSSIER-COUPES.md) |
+| reprise/recette-pose-n-1219 | 41ebcaa173 | DOCS → LIVRER #173 (recette A33 R01–R60) |
+| reprise/rollen-inventar-ps3-1219 | 2e7e0cf223 | À VÉRIFIER par QUELLEN (inventaire 51 Stellen sur base planspiel3-sicht-ma : déjà couvert par rollen-a35ter #115 ?) |
