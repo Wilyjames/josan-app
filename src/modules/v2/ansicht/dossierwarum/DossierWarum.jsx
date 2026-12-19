@@ -105,7 +105,7 @@ export function useDossierWarum({ zeilen = [], auf = null, setAuf = () => {}, vo
     rahmen(() => kontextAnwenden({ ...p, anker, ganz: p.ganz && !zurZeile }));
   };
   const knopf = (z) => (z ? <button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier-oeffnen" data-dossier-start={`dossier:${z.id}`} aria-expanded={offen === z.id} onClick={() => (offen === z.id ? zurueck(false) : oeffnen(z))}>{tt(offen === z.id ? "Dossier schließen" : "Dossier öffnen")}</button> : null);
-  const fremd = offen && !zeile && zeilen.length ? <p className="v2e-leise" role="status" data-dossier-unsichtbar="">{tt("Das verlinkte Dossier ist hier nicht sichtbar.")}</p> : null;   // aucun libellé du cas
+  const fremd = offen && !zeile && zeilen.length ? <div className="v2e-reihe" role="status" data-dossier-unsichtbar=""><span className="v2e-leise">{tt("Das verlinkte Dossier ist hier nicht sichtbar.")}</span><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-dossier-zu" onClick={() => zurueck(false)}>{tt("Schließen")}</button></div> : null;   // aucun libellé du cas
   const ansicht = !zeile ? fremd : <EngagementDossier zeile={zeile} von={von} bis={bis} zeiten={appStandZeiten()} ids={zeilen.map((z) => z && z.id)} ankunft={ankunft} zu={() => zurueck(false)} zumPlan={() => zurueck(true)} />;
   const avis = hinweis ? <p className="v2dw-hinweis" role="status" data-dossier-hinweis=""><style>{DOSSIER_WARUM_CSS}</style>{tt(hinweis)}</p> : null;
   return { knopf, ansicht: <>{avis}{ansicht}</>, hinweis: avis };

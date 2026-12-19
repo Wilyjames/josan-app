@@ -133,6 +133,7 @@ describe("③ le Wochenplan réel, clé AN", () => {
   it("cas invisible : une phrase, aucun libellé ; Mitarbeiter (sans droit Plan) : aucun dossier", () => {
     const html = rendre("?v2dossier=gibt-es-nicht");
     expect(html).toContain("Das verlinkte Dossier ist hier nicht sichtbar.");
+    expect(sichtbar(html.match(/data-dossier-unsichtbar[\s\S]*?<\/div>/)[0])).not.toMatch(/gibt-es-nicht|Nord|Süd|Ost|West/);
     expect(html).not.toContain("data-dossier=");
     const z = zeilen().zeilen.find((x) => x.verdikt);
     const ma = rendre(`?v2dossier=${encodeURIComponent(z.id)}`, "mitarbeiter");

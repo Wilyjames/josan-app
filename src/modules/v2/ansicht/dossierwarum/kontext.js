@@ -45,10 +45,10 @@ export function kontextZurueck({ woche = "" } = {}, fenster = fensterStd()) {
 export function kontextAnwenden(p, fenster = fensterStd()) {
   if (!p || !fenster) return false;
   try {
-    if (p.ganz && typeof fenster.scrollTo === "function") fenster.scrollTo({ top: p.scrollY || 0 });
     const doc = fenster.document;
     const el = doc && p.anker ? doc.querySelector(`[data-dossier-start="${String(p.anker).replace(/"/g, "")}"]`) : null;
     if (el && typeof el.focus === "function") el.focus({ preventScroll: true });
+    if (p.ganz && typeof fenster.scrollTo === "function") fenster.scrollTo({ top: p.scrollY || 0, behavior: "instant" });   // après le focus : la position de lecture fait foi
     return true;
   } catch { return false; }
 }
