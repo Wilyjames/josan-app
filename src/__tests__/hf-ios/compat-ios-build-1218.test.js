@@ -10,9 +10,8 @@ import fs from "node:fs";
 import { bauen, pruefen } from "../../../scripts/quellen-1218/compat-ios.mjs";
 
 // Connu, documenté dans docs/plan-1217/audit/COMPAT-IOS.md (à retirer d'ici quand corrigé : le banc le dira).
-const BEKANNT_SYNTAX = [
-  { datei: /^pdf\.worker\.min-.*\.mjs$/, form: /^bloc static \{\}/, warum: "pdf.js legacy worker (pdfjs-dist 6.2.108) copié tel quel par ?url : lib/pdfjsLaden.js → voie ?worker&url (COMPAT-IOS.md n° 1)" },
-];
+// 18.12 (V2-MZ) : n° 1 corrigé (pdfjsLaden.js → ?worker&url, banc hf-ios/pdf-worker-ios-1218) — liste vide.
+const BEKANNT_SYNTAX = [];
 const BEKANNT_KETTEN = [/^\(\?<!« \)ohne Hebel/, /^\(\?<!dem \)\(\?<!laut \)/];
 
 let r, dist;

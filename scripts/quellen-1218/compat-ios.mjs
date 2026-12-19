@@ -31,7 +31,7 @@ export const APIS = Object.freeze([
   ["Promise.withResolvers", /\bPromise\.withResolvers\(/, "17.4"], ["AbortSignal.any", /\bAbortSignal\.any\(/, "17.4"],
   ["AbortSignal.timeout", /\bAbortSignal\.timeout\(/, "16"], ["Array.fromAsync", /\bArray\.fromAsync\(/, "16.4"],
   ["isWellFormed", /\.(?:is|to)WellFormed\(/, "16.4"], ["Set-Methoden", /\.(?:isSubsetOf|isSupersetOf|isDisjointFrom|symmetricDifference)\(/, "17"],
-  ["BroadcastChannel", /\bnew BroadcastChannel\(/, "15.4"], ["dialog.showModal", /\.showModal\(/, "15.4"], ["navigator.locks", /\bnavigator\.locks\b/, "15.4"],
+  ["BroadcastChannel", /\bnew BroadcastChannel\(/, "15.4", "kompat"], ["dialog.showModal", /\.showModal\(/, "15.4"], ["navigator.locks", /\bnavigator\.locks\b/, "15.4"],
   ["checkVisibility", /\.checkVisibility\(/, "17.4"], ["URL.canParse", /\bURL\.canParse\(/, "17"],
   ["structuredClone", /\bstructuredClone\(/, "15.4", "kompat"], ["Object.hasOwn", /\bObject\.hasOwn\(/, "15.4", "kompat"],
   ["randomUUID", /\.randomUUID\(/, "15.4", "kompat"], ["requestIdleCallback", /\brequestIdleCallback\(/, "—", "kompat"],
