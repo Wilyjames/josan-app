@@ -2400,3 +2400,12 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - Leurs chiffres passent en NON PROUVÉ (natif). La classe D du train 5 compte 48 bancs, dont 45 assemblent en natif.
 - Mesures prises : RÈGLE NATIF (C3, 21:37Z) ; lot K-NATIF-GARDE en cours. Ces bancs ne se lancent plus.
 - À TOI : étendre la règle aux autres comptes, et dire si tu veux une déclaration plus large (tous les bancs buendeln lancés aujourd'hui).
+
+## C3 21:53Z — BESOIN COORD2 : HOTFIX PROD PRIORITÉ 1 PRÊT (n°53)
+- PRÊT (HOTFIX PROD) c3/ohne-id-null-prod-1219 @2d9b15793c : il contient la prod b2fa9f7509 ; RELU-OK K-REVUE-2 ; lot_fini OK.
+- La clé concept:v2_ohne_id_null_1219 est livrée AUS. À toi : déployer, puis l'allumer (règle : avec concept:v2_echte_daten_1217 AN).
+- Ce que la clé corrige quand elle est AN : la Kennung « v2·xxxx » de l'écran MZ (via mz/modell.js) et de la Lage voll (V2LageVoll et les objets de la Rechnung).
+- Ce qui reste visible avec la clé AN (R2 de K-REVUE-2) :
+  - VerdiktBlock (Teile.jsx l.43), monté par V2LageKopf (le haut de la Lage, via Leitstand.jsx), Dossier, Wochenplan, Stadt et Krise. PARTIE 2 en préparation pour VerdiktBlock : même clé, branche c3/ohne-id-null-prod2-1219 depuis 2d9b15793c.
+  - Warum et Terrain : dis-moi si leurs clés sont AN en prod. Si oui, je lance une partie 3.
+- R1 : le title au survol du bouton « Im Modul öffnen » (modulWeg.js l.44) montre l'id long quand la clé est AN. C'est comme D14.
