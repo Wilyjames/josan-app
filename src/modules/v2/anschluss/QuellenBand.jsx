@@ -13,7 +13,7 @@ import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
 import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
 import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)
 import { v2EchteDatenAn } from "./schalter.js";
-import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
+import { useLeser } from "./leserHook.js"; import { domaenenAlleAn, domaenenUebersicht } from "./domaenenAlle1219.js"; import { DomaenenZeilen } from "./DomaenenZeilen1219.jsx"; import { v2Werkzeuge } from "./werkzeugTor.js";   // LOT 4f : le hook vit dans un .js (react-refresh) ; K-R5 (concept:v2_domaenen_alle_1219, AUS : jamais monté)
 import { quellenSicht, verweigertText } from "./sicht.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { VOREINSTELLUNG } from "../zeit/voreinstellung.js"; export const V2_QUELLEN_ZUSTAENDIG = "fix:v2_quellen_zustaendig_1219"; const zustaendigAn = () => { try { return schalterAn(V2_QUELLEN_ZUSTAENDIG) === true; } catch { return false; } };   // BESOIN I120 (02) : 13.6 service responsable, clé fix:v2_quellen_zustaendig_1219 AUS = rien
 
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
@@ -72,8 +72,8 @@ export function QuellenBand() {
       {v2QuellenZeitAn() ? <QuellenZeit q={q} stand={stand} L={L} /> : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
       </div>}
-      <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>
-      <p className="v2e-leise" data-v2-v1="">{tt(q.v1)}</p>
+      {domaenenAlleAn() ? null : <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>}{/* K-R5b : AN, les lignes par domaine le disent (dont la V1 Machbarkeit) */}
+      {domaenenAlleAn() ? null : <p className="v2e-leise" data-v2-v1="">{tt(q.v1)}</p>}{domaenenAlleAn() ? <DomaenenZeilen zeilen={domaenenUebersicht(laufBereit(stand, { heute: heuteIso() }), { werkzeuge: v2Werkzeuge(), L })} /> : null}{/* K-R5 : clé concept:v2_domaenen_alle_1219, AUS = rien */}
     </div>
   );
 }
