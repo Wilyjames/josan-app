@@ -1037,3 +1037,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:33 | c2 I148k | reprise/c2-seul-moteurs-1216-tete-1219-c @ b15f1eaaad | banc tête sous wache 0 paie |
 | 08:33 | c2 I148k | reprise/c2-seul-moteurs-1216-prod-1219-c @ 40bb5275f8 | banc prod statique (option a) |
 | 08:33 | c2 I148k | reprise/c2-seul-moteurs-1216-{tete,prod}-1219-b, pilot-kopie-wort-1219-b | REMPLACÉES / CADUQUES |
+| 08:34 | c2 I166c | reprise/c2-seul-prevision-glossaire-1219b @ 5dbccb1b63 | banc prognose-echt = tête + copies locales |
+| 08:34 | c2 I166c | reprise/c2-besoins-i166c-1219 @ d2f5b53106 | BESOIN C1 migration 506321 + glossaire |
