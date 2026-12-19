@@ -50,6 +50,19 @@ describe("fix:planspiel_texte_1219 · textes des intérieurs", () => {
     const I = { domaene: "zwilling", titel: "T", objekte: [{ id: "element:x", art: "element", titel: "X", innen: "gibtesnicht" }], links: [{ von: "element:x", nach: "innen:gibtesnicht", art: "innen" }], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [] };
     expect(html(I)).not.toContain("gibtesnicht");
   });
+  it("AN : aucun lien vide (span ni button .pi-link sans texte) ; AUS = hier (SELBST 10:33Z : garde restée dans le commentaire)", () => {
+    const VIDE = /<(span|button)\b[^>]*class="pi-link"[^>]*>\s*<\/\1>/;
+    const I = { domaene: "zwilling", titel: "T", objekte: [{ id: "element:x", art: "element", titel: "X", innen: "gibtesnicht" }],
+      links: [{ von: "element:x", nach: "innen:gibtesnicht", art: "innen" }, { von: "element:x", nach: "innen:kraftstoff", art: "innen" }], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [] };
+    const aus = html(I);
+    expect(aus).toContain("gibtesnicht (Innen)");   // AUS = l'octet d'hier
+    expect(aus).not.toMatch(VIDE);
+    an();
+    const s = html(I);
+    expect(s, "lien vide").not.toMatch(VIDE);
+    expect(s).toContain("Kraftstoff");   // le lien qui a un nom reste
+    for (const f of Object.keys(FAMILIEN)) { const r = zw(f); if (r.verweigert) continue; expect(html(r), f).not.toMatch(VIDE); }
+  });
   it("sources non lues : un mot allemand connu reste ; une clé sans mot → AN « Eine weitere Quelle », AUS tel quel (VERDICTS-CLES 09:05)", () => {
     const I = { domaene: "zwilling", titel: "T", objekte: [], links: [], ablaeufe: [], signale: [], gesten: [],
       nichtGelesen: [{ id: "uebersicht" }, { id: "zzz" }, { id: "woche", text: "KW 51: keine Woche im Plan angelegt." }] };

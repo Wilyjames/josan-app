@@ -212,7 +212,7 @@ function Teil({ titel, anzahl, offen = true, kinder, leer, id }) {
 }
 
 function LinkKnopf({ innen, nach, art, onZiel, titel }) {
-  const name = typeof titel === "string" && titel.trim() ? umlautText(titel) : zielName(innen, nach);   // un lien peut porter le titre de sa cible   if (!name && innenTexteAn()) return null;   // TEXTE 1219 : pas de nom lu → pas de lien
+  const name = typeof titel === "string" && titel.trim() ? umlautText(titel) : zielName(innen, nach); if (!name && innenTexteAn()) return null;   // un lien peut porter le titre de sa cible ; TEXTE 1219 : pas de nom lu → pas de lien (SELBST 10:33Z : l'if AVANT le commentaire)
   if (typeof onZiel !== "function" || !zielDomaene(nach)) return <span className="pi-link" aria-disabled="true" title="Kein eigenes Inneres">{name}</span>;
   return (
     <button type="button" className="pi-link" onClick={() => onZiel(nach)} title={`${DOMAENE_TEXT[zielDomaene(nach)]} öffnen`} data-art={art}>
