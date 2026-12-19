@@ -714,3 +714,11 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/c2-seul-aus-octet-global-1219-tete | e43327a4f1 | LIVRER → P-24 (complète #205-bis déjà dedans) |
 | reprise/selbst-audit12-garde-1219 | 810169697e | DÉJÀ DEDANS (#246 88e363ee80 dans l'essai ; le commit restant n'est que l'état V2-SELBST, tenu sur le bus) |
 
+### A-oublis-0458 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~04:58Z) — V2-RACCORD, essai d3a0217aac
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/mz-audit-noms-1219-v1 | 647b45a826 | DOCS-BANC → LIVRER P-25 |
+| reprise/mz-namen-hotfix-1219 | f6f69172af | LIVRER (HOTFIX COORD) → P-26 ; rebase pour la pose n |
+| reprise/planspiel3-cles-1219 | 8a4cc6e2a3 | LIVRER après rebase sur P-17 → P-27 (9/10 commits déjà dans P-17) |
+
