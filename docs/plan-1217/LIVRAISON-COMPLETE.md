@@ -1093,3 +1093,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:23 | c2 I130f | i161b-1219d 2fc3c7d024 ; regles-ecran-1219b 4c1aa2803e ; index-besoins-1219g b829537a7d | index et ordre de pose c2 à jour |
 | 09:23 | c2 I172 | reprise/c2-seul-garde-ausfuehrung-ma-1219 @ ac3569d1d9 | SÉCURITÉ Ausführung MA : pas de fuite (PGlite 6/6) ; constats_repli à poser |
 | 09:23 | c2 I171 | reprise/c2-seul-garde-hotes-1219 @ 1e9880854d | garde hôtes efficace sans lire la paie ; version tête lit dist/Lohn* : ne pas lancer |
+| 09:25 | c2 I170 | reprise/c2-seul-empreintes-1219 @ e9416168a8 | 3 empreintes : changements C1 voulus (9f027c75d4, 553798cb01) |
+| 09:25 | c2 I166f | reprise/c2-seul-modi-echt-1219 @ 8e770b4f2a | modi-echt banc périmé corrigé, 13/13 sous wache |
