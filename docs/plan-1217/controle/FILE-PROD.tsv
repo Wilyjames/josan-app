@@ -285,3 +285,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T19:17Z	c3/css-feinschliff-prod-1219	457ea034de	K-CSS	C3	CONTROLE-OK	-	css:v2_feinschliff_1219	base 3cda39bbc9 (10 commits)
 2026-12-19T19:17Z	c3/css-feinschliff-essai-1219	eacbdbe39a	K-CSS	C3	CONTROLE-OK	-	css:v2_feinschliff_1219	base 8246c9bf7d (6 commits)
 2026-12-19T19:18Z	c3/bancs-r1r2-1219	767b52ae1f	COORD2	C3	CONTROLE-OK	-	-	base 78d2c61890 (2 commits)
+2026-12-19T19:19Z	c3/garde-pglite-1219	0245c5a554	K-GARDE-ABS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (3 commits)
