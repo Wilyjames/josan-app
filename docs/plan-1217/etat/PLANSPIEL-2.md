@@ -90,3 +90,38 @@ Tous mes lots livrés ; en attente d'ordre de COORD.
 - Bancs : katalog1217 6/6 ; ensemble lesen + innen + ansicht + gardes 54 fichiers × UTC/Berlin = 108/108 ; gardes refaites après H7 ; v2 ecrans-172 24/24, krise-selbst 22/22 ; manifeste aktuell ; build factice 142 assets, 0 hôte réel.
 - 18.12 22:08Z : D1b (ordre COORD) — les intérieurs sur le 1217 sous la MÊME clé (quellen.katalog1217 === true) : _innen.js#katalogAblaeufe(ids, quellen) traduit par id1217, garde `alte` (ids 1216) et `alt` par pas (même geste) → objets et « offen » indexés en 1216 toujours comptés ; profil/kern.js : katalogFuer sur katalog1217Angereichert() (écran, droit, déclencheur, auch repris du pas 1216 du même geste). 15 lecteurs de domaine : un argument de plus (quellen). Paie : titre seul, aucun pas. Banc katalog1217-innen 5/5 (AN : chaque ablaufId ∈ 700 ; AUS = octet). Ensemble 55 fichiers × UTC/Berlin = 110/110 ; manifeste aktuell ; build 142 assets, 0 hôte. Hôte : passer `katalog1217: katalog1217An()` dans les quellen des intérieurs (host/innenMotor.jsx).
 - 18.12 22:25Z : e9 (50cf7a5205) fusionnée dans d1 sans conflit ; InnenAnsicht : prop standZusatz (nœud sous « Stand: gelesen am … · KW », demande PLANSPIEL pour les tampons de source concept:v2_quellen_1218 ; absente = octet), banc innen-ansicht 39/39 ; ensemble 110/110. fil.js (C1) : décision COORD 22:18, le lecteur du fil est celui de V2 (E3), je n'y touche plus.
+- 18.12 22:37Z : fusion v2-e3-seit-1218 dans d1 → 042613382f (fil.js/fil.test.js de E3, AUDIT_PLANSPIEL_SCHALTER dans quellenStand.js, audit-rechte sur la signature E3 ; gen régénérés) ; 112/112.
+
+## LOT ROUGES POSE M (branche reprise/pose-m-rouges-p2-1218, depuis 708cfca6f6) — a3830bcbfd
+- stufe-v1 : zentrale.js déclaré dans V2_LESER ; commentaires _innen.js / mitarbeiter.js sans chemin → 24/24.
+- zeit : V2_HOSTS lesen/quartiere.js → kern/zeit.js → 33/33.
+- design.klassen-existieren : stil.js (.pi-*) et _spezial.js (.p3a-*) lus dans STYLE_MA + témoin .pi-krumel → 7/8 ; le rouge restant n'est pas à moi : V2Ausfuehrung.jsx .zp-felder (5eb0235223, AUDIT §19 G3).
+- UTC et Berlin. PRÊT envoyé à COORD et RECETTE.
+
+- 18.12 22:44Z : points V2 sur D1+E3 → e454bb7716 : vonFuer + MARGE_MINUTEN=2 (C1) dans fil.js, garde H4 au banc de fil, raison écrite (règle des noms) dans audit-rechte, _innen.js = pose m à l'octet (ligne 22), kw.js identique. fil 27/27, audit-rechte 7/7.
+
+## LOT 700 INTÉRIEURS (ordre COORD 22:31) — reprise/planspiel2-ablauf-innen-1218 @ 3250f1c3e0 (depuis pose m 2a5c88e806) — PRÊT 22:51Z
+- Clé planspiel:ablauf_innen_1218 (AUS) ; fiche docs/schalter/planspiel-ablauf-innen-1218.md ; manifeste +1 (script).
+- lesen/innen/ablauf.js#lesenInnenAblauf : pas (écran, droit, déclencheur, porteur par namenRegel, Obergrenze, wirksam, Rückweg, Aufträge offen) ; Ablauf (Stufe/wirksam de pupitreLesen) ; semaine KW ; ordres offen (jamais entwurf/ergebnis/grund ; absence = « Schritt einer Abwesenheit ») ; signal ; liens. Paie (72) = titre seul, « Lohn: manuell ». ablaufInnen(id) / ablaufInnenId(id).
+- Vue lesen/innen/ansicht/AblaufAnsicht.jsx (curseur KW, « Danach ») ; libellés ajoutés à InnenAnsicht.
+- Bancs UTC + Berlin : ablauf-innen 8/8, ablauf-ansicht 5/5, ensemble 114/114, stufe-v1 24/24, zeit 33/33, design 8/8 ; build factice 156 assets, 0 hôte réel.
+- Lignes hôte (liste.js, montage) envoyées à PLANSPIEL et COORD.
+
+## LOT KW DES 6 LECTEURS (ordre COORD 22:52) — reprise/planspiel2-kw-leser-1218 @ 60c7125eed (depuis 3250f1c3e0) — PRÊT
+- lesen/innen/_kw.js (mitKw, kwFenster, tagVon, standTag) ; finanzen, fuhrpark, kraftstoff, material, signale, zwilling : enveloppe + KW_REGEL, corps inchangé.
+- Sans kw = octet ; actuelle = état + woche ; passée = daté ; future = plan, sinon « plan: nicht gelesen ». Banc kw-leser-1218 33/33 ; ensemble 116/116 ; stufe-v1/zeit/design verts (UTC + Berlin).
+
+## LOT6 POSE M (urgent) — reprise/pose-m-lot6-1218 @ e6fca1e540 (depuis cea0b203ea) — PRÊT 19.12 ~23:05Z
+- lot6-konvergenz : quartiere.js exception nommée (berlinTeile pur), verrouillée sur cet import. lot6 10/10, zeit 33/33.
+
+## F43 (relecture compte 2) — reprise/planspiel2-f43-1218 @ 596332e33f (depuis cea0b203ea + 8d21596ce2) — PRÊT 23:10Z
+- B5 finanzen : « offen » vide/null ≠ bezahlt ; `.fails` retiré. B3 : garde commune _innen.js (istAbwesenheitsAblauf, ablaufTitelSicher, ablaufSicher, ABWESENHEIT_TITEL), API à PLANSPIEL-3 (branche mitarbeiter.js / baustelle.js). Banc abwesenheit-garde 3/3 ; ensemble 112/112.
+
+## 18.12 nuit (suite)
+- KW 6 lecteurs : ddaa7e6a87 (stand.kw porte le curseur, relevé de couverture PLANSPIEL-3).
+- Q9 pose m : reprise/pose-m-q9-1218 @ 19d8d4f304 — 22 tailles → var(--fs-*), piles de polices → var(--jf)/var(--jf-mono) ; q9 11/11, schrift-einheitlich 9/9 (avec b1c98ba0d1), Chromium verts. PRÊT.
+- ROLLEN pose m : reprise/pose-m-rollen-1218 @ c7874cccb6 poussé AVANT le STOP COORD (lot confié à QUELLEN) ; à prendre ou jeter par COORD.
+- NURSELBST (C2-SICHT-MA M1–M9) : reprise/planspiel2-nurselbst-1218 @ 9f6a7ec25c (depuis e862459bef + 4532401f26) — _innen.js#nurSelbst/bueroSicht ; 9 lecteurs ; sicht-ma-innen 19/19, ensemble 114/114. PRÊT 23:52Z.
+
+- 00:04Z SIGNALE PRÊT reprise/planspiel2-signale-szene-1218 32efa4d44d — 42 sig.* → intérieur Signale filtré sur leur type (zuordnung.py §2c, table régénérée) ; banc 4/4 UTC+Berlin ; Chromium 47/47 maisons, 44 intérieurs, 42 sur leur type, suivent la KW ; build 187 fichiers, 0 vrai hôte. Attendu : 5 entrées de PLANSPIEL (signalOhneAblauf.js), branche absente.
+- 00:09Z ABLAUF-LISTE PRÊT reprise/planspiel2-ablauf-innen-1218 69fbf7081e — « Ablauf öffnen » dans la liste Abläufe des intérieurs (prop ablaufZiel, clé AN) ; 8/8 + 37/37 + 8/8 + gardes 11/11 UTC+Berlin ; build 187.

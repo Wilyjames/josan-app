@@ -110,6 +110,10 @@ function schrittProfile(ablaufId, s, VI) {
   return { ps: [], quelle: "funktion", ueberFunktion: true, grund: VI.offen.get(`${ablaufId}#${s.nr}`) || null };
 }
 
+/** L'heure d'une tâche telle que la lecture la donne (aucune autre source) : ISO ou null. */
+const ISO_ZEIT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+function zeitVon(a) { if (!istObj(a)) return null; for (const k of ["erledigtAm", "erledigt_am", "updated_at", "updatedAt"]) { const v = txt(a[k]); if (ISO_ZEIT.test(v)) return v; } return null; }
+
 // ---------- « Was läuft? » : les dossiers en route (la même règle que netzCockpit.js#laufKarte) ----------
 function dossierLesen({ kette, lage }, { heute, VI, profil }) {
   if (!istObj(kette) || kette.abgebrochen) return null;
@@ -125,14 +129,16 @@ function dossierLesen({ kette, lage }, { heute, VI, profil }) {
     const frist = s.aufgabe && TAG.test(txt(s.aufgabe.deadline)) ? txt(s.aufgabe.deadline) : null;
     return { nr: Number(s.nr), titel: txt(s.titel), bei: txt(s.funktion_name) || txt(s.funktion_id) || "—", profile: lohn && !ueberFunktion ? ["lohn"] : ps, ueberFunktion, traeger: ueberFunktion ? UEBER_FUNKTION : null,
       stand: txt(s.stand) || null, frist, fristWerktage: Number.isFinite(Number(s.frist_werktage)) ? Number(s.frist_werktage) : null, lohn,
-      ueberfaellig: s.stand === "offen" && !!frist && !!heute && frist < heute };
+      ueberfaellig: s.stand === "offen" && !!frist && !!heute && frist < heute, am: zeitVon(s.aufgabe) };
   });
   const jetzt = schritte.find((s) => s.stand !== "erledigt") || null;
+  // FIDÉLITÉ 16.12 : l'heure du dernier pas fait (la tâche du pas, lue telle quelle) ; absente → null (« Uhrzeit nicht gemessen »)
+  const fertigAm = schritte.filter((s) => s.stand === "erledigt" && s.am).map((s) => s.am).sort().pop() || null;
   const i = jetzt ? schritte.indexOf(jetzt) : -1, naechster = i >= 0 ? schritte[i + 1] || null : null;
   const lohn = /lohn/i.test(ablaufId) || schritte.every((s) => s.lohn);
   const zustand = jetzt && jetzt.ueberfaellig ? "ueberfaellig" : jetzt && jetzt.stand === "wartet" ? "wartet" : "laeuft";
   return { art: "laeuft", key: txt(kette.id), ablauf: ablaufId || null, name: txt(m.name) || "Ablauf", fertig, gesamt: schritte.length,
-    jetzt, naechster, zustand, lohn: lohn || !!(jetzt && jetzt.lohn),
+    jetzt, naechster, zustand, seit: fertigAm, lohn: lohn || !!(jetzt && jetzt.lohn),
     duBistDran: !!(profil && jetzt && jetzt.profile.includes(profil)), bald: !!(profil && naechster && naechster.profile.includes(profil) && !(jetzt && jetzt.profile.includes(profil))),
     schritte };
 }

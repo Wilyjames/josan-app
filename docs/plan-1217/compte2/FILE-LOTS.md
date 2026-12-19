@@ -74,6 +74,9 @@ E3 (fil « Seit deinem letzten Blick »), E4 + R3 (sources et heures), E5 (quart
 | F47 | C2-ALLUMAGE-ORDRE | Contrôle par script de docs/plan-1217/allumage-pose-m.md et allumage-pose-l-reste.md : chaque clé existe (fiche + manifeste), dépendances entre clés respectées dans l'ordre, aucune clé paie/projets, vernetzung:wirkung_projekte_1217 jamais avec pont_1218. Rapport + liste corrigée proposée. | Lecture seule. |
 | F48 | C2-ZWEI-TABS-C1 | Méthode deux onglets (scripts/recette-r7-1218) sur les écrans du compte 1 qui ÉCRIVENT dans la pose m : Ausführung, Dossier (R6), TERRAIN Fuhrpark/Material/Lagerort, Selbst Stopp. Perte muette → PRÊT avec le banc ; correctif par le compte 1. | Lecture + bancs. |
 | F49 | C2-RELECTURE-POSE-N | Relecture (vrais bugs) des candidats pose n : DOSSIER e7277e3c01 (G1–G6), B K1 dcd5d96544 (migration 550000), P P-A 0e7fefbfbd, QUELLEN H reprise/quellen-h-1218 1b718d10dc, MZ E/F 48b34b50f5, V2 G5 cdd5c01c9b. | Lecture + bancs. |
+| F50 | C2-403-RELANCE | Relancer scripts/c2-403/scan.mjs sur reprise/pose-1218-n-essai (B) dès sa poussée ; nouveaux 403 par rapport à la pose m = liste avec propriétaire. | Lecture + outil. |
+| F51 | C2-RELECTURE-POSE-M-FINAL | Relecture de la tête finale de reprise/pose-1218-m (PRÊT RECETTE) : diff contre cea0b203ea seulement (correctifs wa-leser, fiches Profil, audit-gesten). | Lecture + bancs. |
+| F52 | C2-SICHT-MA-PLANSPIEL | Méthode F43 sur TOUS les autres lecteurs planspiel1215/lesen/innen/** + lesen/liste.js : ce qu'un MA ou un profil non-bureau voit (noms, absences, motifs, montants, ville). Bug → banc it.fails + PRÊT ; correctif par le compte 1. | Lecture + bancs. |
 
 (La COORDINATION 1 ajoutera des lots ici au fil de la soirée.)
 

@@ -80,11 +80,11 @@ const NACHT = `--ps-nacht:#08121B;--ps-nacht2:#0B1722;--ps-glas:rgba(9,19,28,.95
 --st-ok:#3DDC97;--st-ok-fl:rgba(61,220,151,.14);--st-warn:#FFB547;--st-warn-fl:rgba(255,181,71,.14);
 --st-gefahr:#FF6B5E;--st-gefahr-fl:rgba(255,107,94,.14);--st-info:#7CC0FF;--st-info-fl:rgba(124,192,255,.14);color-scheme:dark`;
 const P = ".ps1215-tor .ps1215 .pl-in-app";
-const NACHT_CSS = `.ps1215-tor[data-reiter="planspiel"]{${NACHT};background:var(--ps-nacht);border:1px solid #16293A;border-radius:1.25rem;padding:.375rem;box-shadow:var(--ps-schatten)}
-.ps1215-tor[data-reiter="planspiel"] .seg2{background:var(--ps-kn);box-shadow:inset 0 0 0 1px #25435A}
-.ps1215-tor[data-reiter="planspiel"] .seg2 button{color:var(--tx-body)}
-.ps1215-tor[data-reiter="planspiel"] .seg2 button:hover{color:var(--tinte)}
-.ps1215-tor[data-reiter="planspiel"] .seg2 button.on{background:var(--ps-hell);color:var(--ps-hell-tx);box-shadow:none}
+const NACHT_CSS = `.ps1215-tor[data-ps-tor="planspiel"]{${NACHT};background:var(--ps-nacht);border:1px solid #16293A;border-radius:1.25rem;padding:.375rem;box-shadow:var(--ps-schatten)}
+.ps1215-tor[data-ps-tor="planspiel"] .seg2{background:var(--ps-kn);box-shadow:inset 0 0 0 1px #25435A}
+.ps1215-tor[data-ps-tor="planspiel"] .seg2 button{color:var(--tx-body)}
+.ps1215-tor[data-ps-tor="planspiel"] .seg2 button:hover{color:var(--tinte)}
+.ps1215-tor[data-ps-tor="planspiel"] .seg2 button.on{background:var(--ps-hell);color:var(--ps-hell-tx);box-shadow:none}
 .ps1215-tor .ps1215{${NACHT};display:block;background:var(--ps-nacht)}
 ${P} .pl-kopf{background:linear-gradient(180deg,var(--ps-nacht2),var(--ps-nacht));border:1px solid #16293A;box-shadow:none}
 ${P} .pl-titel span{color:var(--tx-body)}
@@ -125,7 +125,7 @@ ${P} .pl-blatt .pl-dz:hover,${P} .pl-frage .pl-dz:hover{background:var(--ps-kn);
 .ps1215-tor .ps1215 .pl.pl-in-app.pl-voll{background:var(--ps-nacht)}
 @media (min-width:47.5rem){.ps1215-tor .ps1215 .pl-in-app:has(.pl-seite:not([hidden])) .pl-zeichen{bottom:4.75rem}}
 @media (min-width:30.0625rem){${P} .pl-start{width:min(22rem,calc(100% - 1.5rem))}${P} .pl-start div{flex-wrap:nowrap}${P} .pl-start .pl-kn{padding:0 .875rem;white-space:nowrap}}
-@media (max-width:30rem){.ps1215-tor[data-reiter="planspiel"]{padding:.1875rem;border-radius:1rem}
+@media (max-width:30rem){.ps1215-tor[data-ps-tor="planspiel"]{padding:.1875rem;border-radius:1rem}
 ${P} .pl-titel b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
 ${P} .pl-start{bottom:4.5rem;max-height:calc(100% - 6rem)}
 ${P} .pl-fragen button{font-size:var(--fs-xs);gap:.125rem}}`;
@@ -154,7 +154,7 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
   useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]);
   if (!buero) return <Inner {...props} />;
   return (
-    <div className="ps1215-tor" data-anker="planspiel-1215.tor" data-reiter={reiter}>
+    <div className="ps1215-tor" data-anker="planspiel-1215.tor" data-ps-tor={reiter}>
       <div role="tablist" aria-label={tt("Ansicht")} className="seg2" style={REIHE}>
         <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
         <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>

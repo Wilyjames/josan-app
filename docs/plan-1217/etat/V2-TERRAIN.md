@@ -107,3 +107,8 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - Branche reprise/fuhrpark-gleichzeitig-1218 (depuis d454b85b13). Clé fix:fuhrpark_gleichzeitig_1218 (AUS), fiche docs/schalter/fix-fuhrpark-gleichzeitig-1218.md.
 - Même champ changé dans deux onglets (Fahrzeug, Einstellungen Auto/Bus) → rien ne s'écrit, question « Gleichzeitig geändert … Meine behalten / Die andere behalten » ; champs différents → fusion. Banc gleichzeitig-1218 13/13 UTC + Berlin.
 - En attente : script à sec de RACCORD (zwei-tabs-schirme.mjs) ; Material / Unterkunft selon son verdict. Gardes Fuhrpark (328 fichiers) en cours.
+
+## 18.12 23:2x UTC — pose m (correctifs) · terrain-ma-echt · FUHRPARK-GLEICHZEITIG
+- Pose m : reprise/pose-m-etat-terrain-1218 @ a2d1962c0c (ETAT-CIBLE, t12 6/6) ; reprise/pose-m-wa-leser-1218 @ d3716ab3db (b6bis ③ classe le lecteur state:wa de L3 « nom » ; lignes « **Profil** : » des fiches V2, registre-recette 8/8).
+- reprise/terrain-ma-echt-1218 @ a131179421 (pose n) : MaEcht `.daten` (Heute ne plante plus, banc rouge puis vert) ; V2LageVoll non lue → « nicht gelesen » (vrai 0 gardé) ; Überwachung « 0 am Server » = inventaire, vrai 0.
+- FUHRPARK-GLEICHZEITIG : reprise/fuhrpark-gleichzeitig-1218 @ 4c464fe770, clé fix:fuhrpark_gleichzeitig_1218. Fahrzeug, Einstellungen Verbrauch, Unterkunft même maison : même champ dans deux onglets → question « Gleichzeitig geändert … Meine / Die andere behalten ». Banc à sec RACCORD 99de7f7958 : AUS 3 rouges, AN 8/8 verts. Gardes Fuhrpark + Unterkunft en cours.

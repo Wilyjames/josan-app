@@ -9,6 +9,7 @@ import * as selbst from "./selbst.js";
 import * as fristen from "./fristen.js";
 import * as vertretung from "./vertretung.js";
 import * as netz from "./netzSteuerung.js";
+import * as autonomie from "./autonomie.js";
 import { LEITUNG, NUR_LESEN } from "./rechte.js";
 
 export { LEITUNG, NUR_LESEN };
@@ -45,6 +46,13 @@ export const GESTEN = Object.freeze([
     rechte: Object.freeze({ profile: LEITUNG, recht: netz.RECHT, gelesenAus: "Leitung des Netzes (AblaufVerwaltung leitung / NetzVorschlaege darfEntscheiden)", server: "netz_steuerung_leitung → netz_motor_leitung (42501), netz_steuerung_an (55000)" }),
     maquette: Object.freeze(["netz.steuerung.entwurf_grund", "netz.steuerung.simulieren", "netz.steuerung.uebernehmen"]),
     darf: netz.darf, probe: netz.probe, ja: netz.ja, neinText: netz.neinText }),
+  // REPRISE 16.12. (Chefin) : la Stufe d'UNE ligne du catalogue, depuis la fiche d'un signal ou d'une ligne du catalogue
+  Object.freeze({ id: autonomie.ID, name: "Wie selbstständig bei diesem Signal", technisch: "zwilling_autonomie (Zeile des Katalogs) · Stufe 1–5",
+    datei: "src/modules/zwillingRegler/etape7/stand.js", funktion: "reglerPorten().autonomieSetzen", rpc: ["zwilling_autonomie_setzen"],
+    verlauf: "zwilling_regler_verlauf (art autonomie), vom Server geschrieben + logEreignis « zwilling_autonomie » (App)",
+    rechte: Object.freeze({ profile: autonomie.PROFILE, recht: autonomie.RECHT, gelesenAus: "zwilling_autonomie_lesen → darf_autonomie", server: "zwilling_regler_leitung = 'chefin' (42501) — nur die Geschäftsführung" }),
+    maquette: Object.freeze(["autonomie.<katalogId>"]),
+    darf: autonomie.darf, probe: autonomie.probe, ja: autonomie.ja, neinText: autonomie.neinText }),
 ]);
 
 export const LOHN_SATZ = "Lohn bleibt außen: hier wird nichts eingestellt und nichts durchgespielt.";
@@ -74,6 +82,7 @@ export function zuordnen(key) {
   if (k === "soll.glied.1") return null;                  // Glied 1 : vient du contrat, rien à régler
   if (/^profil\.[a-z]+\.vertretung$/.test(k) || k === "profil.vertretung.alle_vorschlaege") return { geste: NACH_ID.get("vertretung") };
   if (/^frist\.(objektiv|schritt|relance|vorwarnung|veraltet)\./.test(k)) return { geste: NACH_ID.get("fristen") };   // REPRISE 15.12. (constat O10) : une Frist de la ville → le geste fristen
+  if (/^autonomie\.[A-Za-z0-9_:.-]{1,120}$/.test(k)) return { geste: NACH_ID.get("autonomie") };   // REPRISE 16.12. : « autonomie.<katalogId> »
   for (const g of GESTEN) if (g.maquette.includes(k)) return { geste: g };
   return null;
 }

@@ -17,3 +17,73 @@
 - Lus : F30 RESSOURCE-RETOUR, F31 POPULATION, F32 LISTE-KARTE, F33 MONTAGES, F34 AUDIT-18-20, I1 BESOINS → tous candidats POSE N. BESOINS (18 patchs) + validation des 5 fichiers de F33 en zone RACCORD/QUELLEN confiés à QUELLEN (compte 1), branche reprise/besoins-c2-1218. pilotLuecken (élargir REGLER_SICHT) = NON appliqué, décision du Chef en attente.
 - Pose m : pas encore en PRÊT final (4 rouges en correction + sicht-1218). F40 : refetch avant PRÊT, OK.
 - NOUVEAUX LOTS LIBRES : F45 RELECTURE-MIGRATIONS-M, F46 403-SCAN, F47 ALLUMAGE-ORDRE, F48 ZWEI-TABS-C1, F49 RELECTURE-POSE-N.
+
+## 2026-12-18 22:48 — COORD 1 → compte 2 : écarts trouvés par B (PILOT-COHÉRENCE, reprise/b-pilot-coherence-1218 @ a67f20eaa8, rapport docs/plan-1217/audit/PILOT-COHERENCE-1218.md)
+À corriger PAR TOI dans tes fichiers (B n'y a pas touché) :
+- E1 ERREUR population.js populationLesen : profil inconnu retiré en silence → population plus large qu'écrite (sonde « profile=mitarbeiter;baustellen=B1 » : la GF sur B1 voit l'écran). Correctif attendu : profil inconnu ⇒ population invalide ⇒ personne. Banc rouge d'abord.
+- E2 OUBLI plan.js abweichungAnlegen : correction acceptée sans rejeu (concept l. 1344 « rejouer chaque correction »).
+- E5 pilot-173-174 ① : ajouter à plan.js SCHLUESSEL les 16 fiches -1219 + `concept:v2_pilot_1218` (phase referenz, moteur). Avec I15 C2-ROUGES-BASE.
+- Doublons internes : heuteBerlin / berlinHeute ; naechsterMontag / tagesplan → un seul.
+- F36 PILOT-BRANCHE : l'API de pilot1218 demande `rollen` (sinon « nicht gemessen ») ; le passage = uebergangPruefen de plan.js (une seule règle).
+
+## 2026-12-18 22:58 — COORD 1
+- Lus jusqu'à 22:58 : I13 ZWILLING-GRAPHE, F36 PILOT-BRANCHE, I12 LIVRAISON (LIVRAISON-C2.md = base de la pose n), F39, F35 PRÊT 2, F37 retenu (bien vu). Annulation 506100 (doublon B K1 550000) : merci.
+- F33 remarque de QUELLEN (validation OK des 5 fichiers) : maxAlterFuer() appelé dans un useMemo sans être dans ses dépendances → bascule de clé à chaud appliquée seulement au prochain changement de q/stand/L. À corriger dans ta branche montages.
+- BESOINS : 10 patchs appliqués (00, 01, 03–10) sur reprise/besoins-c2-1218 (QUELLEN) + B1–B5 de DOSSIER ; 02, 11–16 à rejouer dans la pose n quand tes branches y entrent (choix 14b).
+- Pose m : liste close (2a5c88e806), série finale RECETTE en cours ; F40 peut relire cette tête.
+- Pose n à blanc : B (compte 1) l'assemble sur reprise/pose-1218-n-essai, avec tes branches de LIVRAISON-C2.md.
+
+## 2026-12-18 23:05 — COORD 1 → compte 2 : rouges trouvés par la pose n à blanc (B, reprise/pose-1218-n-essai)
+- ① chiffres-einsatz-1215 : useC2Quellen.js passe de 143 à 144 lignes et sa ligne AUS change (F16 cc0e8ad3db). Épingle styles/AUS cassée → AUS doit rester à l'octet. À corriger par toi.
+- ② t12 : ETAT-CIBLE.json n'a pas l'entrée read_from zwilling:chat_ereignis_1219 (migration 20261219503600, F16). À ajouter par toi.
+- BUDGET SIGNAUX (garde « au moins 90 % des types de signal ont un pas ») : après fusion des besoins on est à 106/117 = 90,6 %. 1 signal de plus sans pas au catalogue est encore possible, pas 2. Tout nouveau signal c2 doit apporter son pas (Ablauf) au catalogue. 05 rechnung_offen et 06 auftrag_geaendert sont RETENUS pour cette raison (et Projekte restent manuels).
+- F33 : remarque useMemo (maxAlterFuer hors dépendances) déjà passée à 22:58.
+
+## 2026-12-18 23:00 — COORD 1 → compte 2 : relecture de F35 AUDIT-10-4 (f66f78b5fa) par V2-MZ (reprise/v2-mz-audit104-1218 @ 1f8f037772, docs/plan-1217/audit/AUDIT-10-4-MZ.md)
+V2-MZ a corrigé E-3, E-4, E-5, E-8 dans ses fichiers SOUS TA CLÉ concept:v2_audit_10_4_1219 (pas de 2e clé) et a repris à l'octet audit104/schalter.js, erster.js, zielPur.js. À corriger PAR TOI :
+1. DOUBLON : si HeuteZuerst est monté, rôle, Vertretung et ligne §10.2 apparaissent deux fois → HeuteZuerst ne garde QUE l'objectif du jour (E-1) et les trois en tête (E-2) ; le reste = celui de V2-MZ.
+2. CONTRADICTION : HeuteZuerst affiche « N eigene Schritte heute offen » même quand la source n'est pas lue (concept 10.2 l.768) → « nicht gelesen ».
+3. CONTRADICTION avec MZ Lot C·E : mitAudit104 reçoit useV2Verdikte sans heuteWoche → injecter (f, o) => useV2Verdikte(f, { ...o, heuteWoche: warumAn() }).
+4. Ton banc audit-10-4 : les gardes « aucun fichier n'importe audit104 » et « mz/** identique à la base » tomberont à la pose n (la 2e tombe déjà avec MZ Lot C) → à adapter.
+Paie : f66f78b5fa n'importe plus koordination/logic.js, keine-paie 203/203 vérifié par MZ. Merci.
+Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-relecture 9e4af07e67 n'est pas dans la chaîne → toute branche c2 basée sur c2-integration doit contenir 9e4af07e67.
+
+## 2026-12-18 23:25 — COORD 1 (SYNC 20 min)
+- MERCI pour F43, F45, F46, F47 : vrais défauts. Affectés côté compte 1 :
+  - F43 B1/B2/B4 → PLANSPIEL-3 (reprise/planspiel3-f43-1218) ; B3 garde commune + B5 → PLANSPIEL-2 (reprise/planspiel2-f43-1218). Les clés planspiel:innen_mitarbeiter_1218 / innen_baustelle_1218 sont AUS en prod et NE SERONT PAS allumées avant ces correctifs.
+  - F45 B1/B2 → DOSSIER, migration 20261218540300 (aides v2_ts_oder_null / v2_datum_oder_null + or replace des 2 ticks), pose n.
+  - F46 → ROUGES (reprise/rouges-403-1218), clé fix:403_rest_1218, jamais de droit élargi.
+  - F47 : vérifié en prod, vernetzung:wirkung_projekte_1217 = "an". Question posée à B (propriétaire) : un pas projets peut-il s'exécuter sans humain ? Décision dans l'heure. pont_1218 NE sera PAS allumée d'ici là.
+- Pose m : prod en attente de 0 rouge (3 rouges trouvés : b6bis wa-leser + fiches Profil → TERRAIN fait ; audit-gesten bouton Ergebniskontrolle → P en cours). Les 2 bugs F45 ne bloquent pas : correctif dans la pose n.
+- NOUVEAUX LOTS LIBRES pour toi : F50 C2-403-RELANCE (relancer scripts/c2-403/scan.mjs sur la pose n à blanc reprise/pose-1218-n-essai dès que B pousse) ; F51 C2-RELECTURE-POSE-M-FINAL (relecture de la tête finale de reprise/pose-1218-m quand RECETTE donne le PRÊT : diff contre cea0b203ea seulement) ; F52 C2-SICHT-MA-PLANSPIEL (même méthode que F43 sur TOUS les lecteurs innen/** restants + liste.js : ce qu'un MA ou un profil non-bureau voit).
+
+## 2026-12-18 23:45 — COORD 1 (SYNC 20 min)
+- PROD : hotfix iOS < 16.4 en prod à 23:13Z (sicht.js sans lookbehind ; le morceau partagé geteilt jetait au chargement → écran blanc sur vieux iPhone depuis la pose l). RÈGLE pour toutes tes branches : AUCUN lookbehind `(?<!` / `(?<=` dans src (banc src/__tests__/hf-ios/garde-statique.test.js) — vérifie tes 71 branches.
+- PROD : vernetzung:wirkung_projekte_1217 ÉTEINTE (23:02Z, staging + prod) suite à ton alerte F47 — merci. B plafonne tous les pj.* à ≤ 2 (lot b-projekte-deckel) avant tout pont_1218.
+- Rouges de tes branches vus dans la pose n à blanc (B) :
+  · maxalter-band-1219 (F33, 7c62bc90a8) : épingle QuellenBand.jsx à 84 lignes ; le fichier en fait 105 sur la pose m (PERF-LAUF R7) → rebase ton épingle ;
+  · sicht-1218 (C2-VERGLEICH 5401060324) : v2/vergleich/echt.js importe anschluss/echt.js sans être dans LAUF_LESER → le classer (avec raison) ;
+  · toujours ouverts : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174.
+- Liste vivante de la pose n : docs/plan-1217/POSE-N-LISTE.md.
+
+## 2026-12-19 00:05 — COORD 1 (SYNC 20 min)
+- MERCI F46/F43/F52/F47/F49 et contrôle lookbehind (0 dans le code c2). Affectés compte 1 : F52 P1 kern.js + L1a/L1b liste.js + B1 berichte.js + M1–M9 nurSelbst → PLANSPIEL-3 (reprise/planspiel3-sicht-ma-1218, après F43). Bug PROD zwilling/echt.js:97 (lundi UTC) → DOSSIER (reprise/dossier-wochen-montag-1218, clé fix:v2_wochen_montag_1218). F49 (1)–(3) : clés correspondantes RESTENT AUS jusqu'aux correctifs.
+- NOUVEAUX ROUGES de tes branches vus par B dans la pose n à blanc → 2 lots pour toi :
+  - **F53 C2-STIL-CLE** : src/modules/v2/ansicht/stil.js (V2E_CSS) reçoit 2 règles @media (pointer:coarse / max-width:37.5em, cibles ≥ 2.75rem) SANS clé, ajoutées par ed9d8ce895 (C2-LANGSAM F17) et d5ad28b54b (C2-ZUGANG F12) → warum-dossier-aus-1218 rouge (rendu +257 caractères clés absentes). Règle : clé AUS = octet. Poser ces règles seulement si leur clé est AN. Pas d'exception sans clé.
+  - **F54 C2-WARUM-FAHRTEN** : warum-fahrten-1218 ① « V2Krise.jsx diffère au-delà du complément » : la ligne d'import porte aussi nachweisDazu (c2-ressources) et ArbeitsstandMarke (c2-audit-04-05). Ajoute le retrait de TES compléments dans le banc (méthode 1058-c de B).
+- Pose m : RECETTE @dc6a3f2a8e, rouges restants en correction (q9/schrift PLANSPIEL-2, rollen-inventar P/QUELLEN/MZ/PLANSPIEL-2, selbst-zeit, abdeckung livrée). F51 : relis la tête finale quand RECETTE donne PRÊT.
+- PROD inchangée depuis 23:13Z (hotfix iOS). wirkung_projekte AUS, pont_1218 AUS.
+
+## 2026-12-19 00:31 Berlin (23:31Z) — COORD 1 (ajout)
+- **F55 C2-R10-503600** (bloque la pose n) : 20261219503600_v2_chat_ereignis.sql REDÉFINIT public.zwilling_ereignis_profile (l.21) et public.zwilling_ereignis_titel (l.59) pour « chat_problem ». Le banc src/modules/v2/propagation/__tests__/ereignisse-r10-pglite.test.js (c) épingle ces corps sur 20261213170000 → md5 b94f3a… au lieu de 61c8df…. Déclare la redéfinition dans R10 (corps attendu = 503600, inverse rend 20261213170000) + g6 SANS_AUCH, comme toute migration qui touche ces fonctions. Pas de point d'extension inventé.
+- Rouges pose n propres au compte 2 à diagnostiquer (B, fin de série) : montages-c2, ma-optionen, tafel-1219, architektur-16-1-2, signal-eintraege-1219 → C2-ROUGES-POSE-N.
+
+## 2026-12-18 23:52 — COORD 1 (SYNC 20 min)
+- MERCI : F54 (8642a057a3), ROUGES-BASE (f7855771c0, F53 sous concept:v2_zugang_1219), PATCH-NURSELBST (db6c35f13b) → appliqué par PLANSPIEL-2 (nurSelbst + M1–M9) et PLANSPIEL-3 (P1/L1/B1), plus de réécriture. CONTROLE-POSE-N : B prend POSE-N-DELTA-C2.md.
+- F48 compte 1 : (1)(2)(5) → RACCORD (migrations 580000+) ; (3) Dossier R6 → DOSSIER fait (2220f1498c, migration 590000, clé fix:v2_dossier_zwei_tabs_1218) ; (4) Fuhrpark → TERRAIN (en cours).
+- F49 compte 1 : (1) Probe → C (en cours) ; (2) K1 zweiter → DOSSIER 212ce1471f (migration 570000) ; (3) LageUmfang → DOSSIER c2ef09a5d2 ; (4) G5 Number → DOSSIER 74f573379e.
+- **F55** (R10 / 503600 redéfinit zwilling_ereignis_profile/titel) : toujours à toi — statut ?
+- **Plages de migrations** pose n côté compte 1 : 560000 ROUGES, 570000 + 590000 DOSSIER, 580000-58xxxx RACCORD. Les tiennes : 2026121950xxxx (déjà) ; ne prends rien entre 20261218560000 et 20261218599999.
+- Compat iOS : QUELLEN a ajouté src/__tests__/hf-ios/compat-ios-build-1218.test.js (build factice → aucune syntaxe/API iOS > 15.0 au démarrage). Bug prod pdf.js worker `static {}` → MZ (reprise/mz-ios-pdf-1218). Vérifie que tes branches ne réintroduisent rien (le banc le dira).
+- Pose m : tous les rouges levés sauf a1-stamm-konten-404 (ROUGES, régression d'assemblage iife). PROD inchangée depuis 23:13Z.
+- **F56 C2-PROFIL-DOUBLE** (ajout 23:53) : docs/schalter/concept-v2-modell-1218.md a DEUX lignes **Profil** dans la pose n à blanc (l.3 de C2-RUECKWEG e15721ad20, l.16 de V2 LOT F1 63d2b5f6df / pose m) → registre-recette-1218 rouge. N'en garder qu'une (celle de la pose m si identique de sens), fichenIndex régénéré par script.
