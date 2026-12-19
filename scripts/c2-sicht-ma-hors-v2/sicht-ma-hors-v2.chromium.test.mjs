@@ -28,10 +28,10 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { vorbereiten, seite } from "../../src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js";
 import { reglages, verstoesse, WELT_QUELLE, SELBST, KORREKTUR } from "./welt.mjs";
 
-const R0 = reglages();
-// I156_MIT_KORREKTUR=1 : les mêmes réglages, plus la clé du correctif (AUS par défaut)
-const MIT_KORREKTUR = process.env.I156_MIT_KORREKTUR === "1";
-const R = Object.fromEntries(Object.entries(R0).map(([n, k]) => [n, MIT_KORREKTUR ? [...k, KORREKTUR] : k]));
+const R = reglages();
+// branche de correctif : chaque réglage passe deux fois — clé du correctif éteinte (l'app d'aujourd'hui : les fuites figées,
+// exactement), puis allumée (aucune fuite)
+const LAEUFE = Object.entries(R).flatMap(([rn, cles]) => [[rn, cles, false], [`${rn} + ${KORREKTUR}`, [...cles, KORREKTUR], true]]);
 const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
 const BREITEN = [390, 1280];
 const BUERO = "einsatzleiter";
@@ -116,11 +116,11 @@ const MA_SCHIRME = ["mzPlatz", "deinStand", "maZwilling", "kfHinweis", "kfZeile"
 //     listes de useBestaetigung reprises sans istPerson) ;
 //   · deinStand (ma:zwilling_einfach_1213, AUS en PROD) : la Schicht (nextShifts par le nom) et l'Unterkunft
 //     (maUnterkunftAm(…, name, …) en repli) de l'homonyme.
-// Avec la clé du correctif allumée (I156_MIT_KORREKTUR=1, branche de correctif), plus aucune.
+// Avec la clé du correctif allumée (ma:sicht_nur_ich_1219, src/modules/maHeute/nurIch1219.js), plus aucune.
 const LECKS_AUS = { maZwilling: { autre: ["Baustelle Ost"] }, deinStand: { ville: ["Erfurt"], autre: ["Baustelle Ost"] } };
 
 let b;
-const ERG = { tz: process.env.TZ || "", uhr: UHR, korrektur: MIT_KORREKTUR, reglages: Object.fromEntries(Object.entries(R).map(([n, k]) => [n, k.length])),
+const ERG = { tz: process.env.TZ || "", uhr: UHR, korrektur: KORREKTUR, reglages: Object.fromEntries(Object.entries(R).map(([n, k]) => [n, k.length])),
   anfragen: 0, anfragenListe: [], pageerror: [], appTor: null, ma: {}, leihe: {}, gegenprobe: {} };
 beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
 afterAll(async () => {
@@ -151,8 +151,8 @@ describe("C2-SICHT-MA-HORS-V2 · les 4 règles du Chef, écrans Mitarbeiter hors
     expect(ERG.appTor).toEqual({ faul: "function", hatRecht: "function", meineProfile: "function" });
   }, 120000);
 
-  for (const [rn, cles] of Object.entries(R)) {
-    it(`① MA (${rn}${MIT_KORREKTUR ? ", correctif AN" : ""}) : ni paie, ni motif, ni ville, personne d'autre (AUS : exactement les fuites figées) ; écran monté là où sa clé est allumée`, async () => {
+  for (const [rn, cles, mitKorrektur] of LAEUFE) {
+    it(`① MA (${rn}) : ni paie, ni motif, ni ville, personne d'autre (AUS : exactement les fuites figées) ; écran monté là où sa clé est allumée`, async () => {
       const fehlt = [], verletzt = {};
       for (const breite of BREITEN) await mitSeite(breite, async (zeigen) => {
         for (const s of MA_SCHIRME) {
@@ -160,11 +160,11 @@ describe("C2-SICHT-MA-HORS-V2 · les 4 règles du Chef, écrans Mitarbeiter hors
           const v = verstoesse(r.text, r.html, { eigenerWeg: s === "kfHinweis" || s === "kfZeile" });
           const auszug = Object.values(v).flat().flatMap((x) => { const out = []; for (let i = r.text.indexOf(x); i >= 0 && out.length < 6; i = r.text.indexOf(x, i + 1)) out.push(r.text.slice(Math.max(0, i - 70), i + 60).replace(/\n+/g, " | ")); return out.length ? out : [x + " (attribut)"]; });
           ERG.ma[`${s}/${rn}@${breite}`] = { monte: r.monte, laenge: r.ankerText.length, anker: r.anker, verstoesse: v, auszug, text: r.text.slice(0, 1500) };
-          const erwartet = MIT_KORREKTUR || !r.monte ? {} : (LECKS_AUS[s] || {});
+          const erwartet = mitKorrektur || !r.monte ? {} : (LECKS_AUS[s] || {});
           if (JSON.stringify(v) !== JSON.stringify(erwartet)) verletzt[`${s}@${breite}`] = { gesehen: v, erwartet };
           expect(r.text, `${s} : l'hôte est là`).toContain(SELBST.name);
-          if ((MONTE[rn] || []).includes(s) && (!r.monte || r.ankerText.length < 10)) fehlt.push(`${s}@${breite}`);
-          if ((NIE[rn] || []).includes(s) && r.monte) fehlt.push(`${s}@${breite} monté alors qu'il ne doit pas l'être`);
+          if ((MONTE[rn.split(" + ")[0]] || []).includes(s) && (!r.monte || r.ankerText.length < 10)) fehlt.push(`${s}@${breite}`);
+          if ((NIE[rn.split(" + ")[0]] || []).includes(s) && r.monte) fehlt.push(`${s}@${breite} monté alors qu'il ne doit pas l'être`);
         }
       });
       expect(verletzt, `violations hors des fuites figées (${rn})`).toEqual({});
