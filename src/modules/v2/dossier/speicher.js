@@ -177,7 +177,7 @@ export async function entscheiden(gespeichert, optionId, { handeln, rpc, ctx = {
     catch { return { lief: false, grund: "vernetzung" }; }
     if (serverFehler(res)) {
       const code = res ? res.code || "" : "";
-      if (code === "40001") return { lief: false, grund: "inzwischen_geaendert", text: INZWISCHEN_TEXT, code };
+      if (code === "40001" || code === "PT409") return { lief: false, grund: "inzwischen_geaendert", text: INZWISCHEN_TEXT, code };   // PT409 : 20261219640000 (plus de 40001 au serveur)
       return code ? { lief: false, grund: "server", code } : { lief: false, grund: "vernetzung" };   // sans code = hors ligne : rien créé
     }
   }
