@@ -196,6 +196,8 @@ Verdicts LIVRER / DOCS-BANC (livrer) de ROUGES → n° : c-fermeture #124 · c-f
 | reprise/terrain-a59-bestaetigung-1219 | 5e374b0ee9 | oui | FAIT #122 |
 | reprise/quellen-a61-1219 | ff1328994c | oui | REMPLACÉE par #130 (contenue) |
 | reprise/plan-1217, pose-1218-n-essai | — | — | INFRA (bus / essai) |
+| reprise/zeit-audit13-widerspruch-1219 | 575491ec67 | non (base essai 940486de62) | **LIVRER** — banc zeit-audit13 : widerspruchLage.js déclaré importeur nommé, 10/10 UTC+Berlin ; PRÊT 19.12 ~03:27Z, n° à donner |
+| reprise/z1-farbe-regler-1219 | c769b68155 | non | **LIVRER** — voir §A-z1, PRÊT 03:22Z, n° à donner |
 
 c2-* (compte 2) sans verdict ni n° (ni compte2/*, ni POSE-N-LISTE) : **c2-langsam-geteilt-1219 724f9fd7c7**, **c2-seul-signal-eintraege-1219 983c63cddf**.
 
