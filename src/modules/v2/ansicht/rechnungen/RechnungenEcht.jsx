@@ -3,7 +3,8 @@
 //  (ansicht/rechnungen/rechnungenEcht.js) : par facture le net après avoir, les imputations CONFIRMÉES par Baustelle, les
 //  avoirs, les doubles, et les encaissements du registre Rechnungsausgang (I161c ; sinon « Zahlungen: nicht gelesen »). Source manquante ou vide → « nicht gelesen » ; jamais la Kopie.
 //  Clé concept:v2_rechnungen_echt_1219 (AUS) : `r.aus` → rien rendu. Monté par aucun hôte (pose = choix du compte 1) :
-//  app identique à l'octet. Profils Geld seulement ; tout autre profil : la phrase « Keine Berechtigung », aucun montant.
+//  app identique à l'octet. I158g : `r.bezahlt` (2e source, clé concept:v2_rechnungen_bezahlt_echt_1219 AUS) → une ligne de plus.
+//  Profils Geld seulement ; tout autre profil : la phrase « Keine Berechtigung », aucun montant.
 // ============================================================
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
@@ -36,6 +37,8 @@ export function RechnungenEcht({ r }) {
               {r.ergebnis.hinweise.length ? <ul>{r.ergebnis.hinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
               <p className="v2e-leise" data-v2-zahlungen="">{tt(r.zahlungen)}</p>
               {(r.zahlungsHinweise || []).length ? <ul>{r.zahlungsHinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
+              {r.bezahlt ? <p className="v2e-leise" data-v2-bezahlt="">{tt(r.bezahlt)}</p> : null}
+              {(r.bezahltHinweise || []).length ? <ul>{r.bezahltHinweise.map((h, i) => <li key={`${h.code}-${i}`} data-hinweis={h.code}>{tt(h.text)}</li>)}</ul> : null}
             </>
           )}
       </div>
