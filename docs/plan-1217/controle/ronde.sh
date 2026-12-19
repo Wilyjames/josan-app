@@ -2,6 +2,7 @@
 # RONDE COORD2 — contrôle unique, à lancer à CHAQUE ronde depuis le bus (cwd = racine du bus).
 # Sort 1 s'il y a une ACTION. Aucune lecture de fichier de paie : seulement le bus, des sha et des noms de branches.
 # Usage : bash docs/plan-1217/controle/ronde.sh
+export LC_ALL=C.UTF-8   # (a) sans cela, [ÊE] et É ne trouvent rien en locale POSIX
 cd "$(git rev-parse --show-toplevel)" || exit 2
 git fetch -q origin reprise/plan-1217 && git merge -q --no-edit FETCH_HEAD >/dev/null 2>&1
 git fetch -q origin 'refs/heads/c3/*:refs/remotes/origin/c3/*' 'refs/heads/reprise/pose-1218-n-essai:refs/remotes/origin/reprise/pose-1218-n-essai' 2>/dev/null
@@ -14,21 +15,23 @@ IDX=$(curl -s https://josan-cockpit.de/ | grep -oE 'index-[A-Za-z0-9_-]+\.js' | 
 grep -q "${IDX%.js}" docs/plan-1217/PROD-SHA && info "site sert $IDX (inscrit)" || act "site sert $IDX, absent de PROD-SHA"
 # 2. PRÊT (PRETS.md + MESSAGES-C3) : dernier sha par branche
 SRC="docs/plan-1217/PRETS.md docs/plan-1217/compte3/MESSAGES-C3.md"
-grep -hE 'PR[ÊE]T' $SRC | grep -oE '(c3|reprise)/[A-Za-z0-9._-]+ @[0-9a-f]{7,40}' | awk '{d[$1]=$2} END{for(b in d) print b, d[b]}' | sort > /tmp/ronde_prets.$$
+grep -hE 'PR[ÊE]T( \(| :| HOTFIX|\*\*)' $SRC | grep -viE 'REFUS|refusé|PAS ACCEPT|ATTENTE' | grep -oE '(c3|reprise)/[A-Za-z0-9._-]+ @[0-9a-f]{7,40}' | awk '{d[$1]=$2} END{for(b in d) print b, d[b]}' | sort > /tmp/ronde_prets.$$
 EXCLU=$(grep -hoE 'EXCLU[^|]{0,3}(c3|reprise)/[A-Za-z0-9._-]+' $SRC | grep -oE '(c3|reprise)/[A-Za-z0-9._-]+' | sort -u)
 while read b s; do s=${s#@}; git cat-file -e "$s^{commit}" 2>/dev/null || { act "PRÊT $b @$s : sha inconnu (fetch ?)"; continue; }
   tete=$(git rev-parse -q --verify "origin/$b" 2>/dev/null)
   git merge-base --is-ancestor $s $P && continue
-  # hotfix prod : à déployer
-  if grep -hE "HOTFIX PROD" $SRC | grep -q "$b @${s:0:10}"; then act "HOTFIX PROD À DÉPLOYER : $b @$s"; continue; fi
   git merge-base --is-ancestor $s $E && continue
   [ -n "$T" ] && git merge-base --is-ancestor $s $T && continue
   echo "$EXCLU" | grep -qx "$b" && continue
+  grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue
+  # (b) hotfix prod : seulement le sha qui suit directement « HOTFIX PROD … <branche> @ »
+  if grep -hoE "HOTFIX PROD[^@]{0,120}$b @[0-9a-f]{7,40}" $SRC | grep -q "@${s:0:10}"; then act "HOTFIX PROD À DÉPLOYER : $b @$s"; continue; fi
   act "PRÊT hors prod/essai/train5 : $b @$s"
 done < /tmp/ronde_prets.$$
 # 3. lot_fini : chaque PRÊT doit avoir une ligne CONTROLE-OK sur son sha
 while read b s; do s=${s#@}; s10=${s:0:10}
   git merge-base --is-ancestor $s $P 2>/dev/null && continue
+  echo "$EXCLU" | grep -qx "$b" && continue   # (c)
   grep -P "\t$b\t$s10" docs/plan-1217/controle/FILE-PROD.tsv | grep -q CONTROLE-OK || act "lot_fini manquant : $b $s10"
 done < /tmp/ronde_prets.$$; rm -f /tmp/ronde_prets.$$
 # 4. branches c3 sans destination (ni prod, ni essai, ni train5, ni verdict écrit)

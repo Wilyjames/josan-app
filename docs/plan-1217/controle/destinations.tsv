@@ -10,3 +10,14 @@ c3/selbst-lesen-1219	4593e3f49d	train 5 (lot_fini COORD2 OK 18:35Z)	n°40/n°43
 c3/terrain-bancs-1219	c3019231b5	train 5 (lot_fini COORD2 OK 18:35Z)	n°40/n°43
 c3/css-feinschliff-1219	0c85842323	EN COURS K-CSS (n°36) : hotfix prod / train 5 au PRÊT	n°36
 c3/css-feinschliff-prod-1219	0ed50144bc	EN COURS K-CSS (n°36) : hotfix prod / train 5 au PRÊT	n°36
+c3/croisement-r9-r4-1219	d56cab731a	train 5 (lot_fini COORD2 OK 18:50Z)	n°44
+c3/lage-1219	f5b5fcd9b3	train 5 (lot_fini COORD2 OK 18:50Z)	n°44
+c3/messen-echt-1219	ce33788a1f	train 5 (lot_fini COORD2 OK 18:50Z)	n°44
+c3/petits-correctifs-recup-1219	4b8c72e6cc	train 5 (lot_fini COORD2 OK 18:50Z)	n°44
+c3/r30-r33-pglite-1219	9d29b54655	train 5 (lot_fini COORD2 OK 18:50Z)	n°44
+c3/r5-domaenen-1219	adea716a35	train 5 (lot_fini COORD2 OK 18:50Z)	n°44
+reprise/c3-r4-signale-1219	6e8b04a1bd	train 5 (lot_fini corrigé : clés hors bancs)	n°44
+c3/r4-signale-1219	64aced8c88	train 5 (lot_fini corrigé : clés hors bancs)	n°44
+c3/css-feinschliff-prod-1219	76024dad95	EN COURS K-CSS (n°36) hotfix prod	n°44
+c3/l3-version-1219	053564a1ea	EN COURS K-L3-VERSION (migration 506301 hors ordre)	n°44
+reprise/hotfix-planspiel-schnell-1219	af840577e4	REMPLACÉE par la prod (2 parents en prod)	n°44

@@ -125,7 +125,10 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
     for ref in (P, base):  # une clé déjà présente dans la prod OU dans la base du lot (essai) n'est pas nouvelle
         dans_prod |= set(m.strip("'\"") for m in git("grep", "-h", "-o", "-E", r"['\"][a-z0-9]+:[a-z0-9_.]+['\"]", ref, "--", "src", *EXCL).split())
     cles = set(cles_annoncees)
-    for l in ajouts:
+    # clés nouvelles : cherchées hors bancs (un type de signal « v2:s1b » dans un test n'est pas une clé)
+    TESTS = [":(exclude,glob)**/*.test.*", ":(exclude,glob)**/tests/**", ":(exclude,glob)**/__tests__/**"]
+    diff_cles = git("diff", "-U0", base, full, "--", "src", "supabase", "docs/schalter", *EXCL, *GEN, *TESTS)
+    for l in [l[1:] for l in diff_cles.split("\n") if l.startswith("+") and not l.startswith("+++")]:
         for m in re.finditer(KRE, l):
             if m.group(1) not in dans_prod:
                 cles.add(m.group(1))
