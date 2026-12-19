@@ -961,6 +961,7 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-aus-octet-global-1219-tete4 | 7cfe0a5415 | LIVRER P-78 (remplace tete3 aa9eac507e) |
 | reprise/c2-seul-wochen-ordnung-1219b | 5d6a3e7612 | LIVRER (rebase ; remplace 281ec5546c) |
 | reprise/c2-seul-repli-22-1219 | aa23e93b63 | LIVRER (R15 R16 R17 R35 lecteurs réels sous 4 clés AUS ; écran non monté) |
+| reprise/c2-seul-r33-echt-1219 | 67bac470d0 | DOCS-BANC (banc R33 vraies données 32/32 ; R09 et R22 ROUGES → BESOIN C1) |
 | reprise/v2-r2-fix-1219 | c88bbb7330 | P-79 |
 | reprise/terrain-klick-r2-1219 | 7b01a6a932 | P-80 |
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219b | ba7bf41a33 | DÉJÀ DEDANS (diff vide avec l'essai) |
