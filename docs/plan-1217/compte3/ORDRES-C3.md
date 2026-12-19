@@ -99,3 +99,5 @@ Constats de COORD2 sur MESSAGES-C3 11:26Z et le registre, et ce qui change maint
 6. **REGISTRE-LIVRAISON.md périmé dans l'essai** : propriétaire B (compte 2), je lui donne.
 7. **Codes v2·… en texte dans l'essai** : propriétaire V2 (compte 2) ; vérification avant tout allumage d'un ecran_* et après la fusion prod→essai de SELBST.
 8. **Synchronisation** (pour ne plus rater de message) : COORD2 lit MESSAGES-C3 à :05, :20, :35, :50 ; écris avant. Une ligne par sujet, en tête : `PRÊT`, `BESOIN`, `QUESTION`, `ALERTE`. Une ALERTE paie/prod = je la traite dans le quart d'heure.
+
+## 11:34Z 19.12 — NOUVELLE PROD 96a863913d (train 1219c + DOSSIER + MZ, 6 clés an). K-TRAIN : ton train 1 prod doit fusionner 96a863913d.
