@@ -20,12 +20,17 @@ kein Abwesenheitsgrund.
 | 1 | « neu · V2 » sitzt auf dem Rand und überdeckt die nächste Karte (kein Abstand zwischen zwei gestrichelten Rahmen) | Abstand `.875rem` über jeder « neu »-Karte ; Marke auf dem eigenen Rand |
 | 2 | Doppelter Rahmen : gestrichelter Gold-Umriss + Rand/Schatten der Karte (Breite geht verloren) | ein einziger Rahmen : der gestrichelte Gold-Rand IST der Kartenrand ; kein Umriss, kein Schatten (10 Pixel Breite zurück bei 390) |
 | 3 | Quellen-Pillen über 2 Zeilen, Text bricht schlecht | Radius `.5rem`, sauberer Umbruch ; in schmaler Spalte (≤ 30rem) als Listenzeilen untereinander |
-| 4 | J-Knopf (und « 99+ ») überdeckt Knöpfe (« Ursache prüfen ») und Pillen | auf V2-Bildschirmen am Telefon sitzt J IN der unteren Leiste, rechts, auf einem reservierten Platz (auch im Telefon-Premium-Modus) |
-| 5 | Inhalt läuft unter die untere Leiste | Rand unten = Leiste + J + `env(safe-area-inset-bottom)` |
+| 4 | J-Knopf (und « 99+ ») überdeckt Knöpfe (« Ursache prüfen ») und Pillen | Lage und Mein digitaler Zwilling : am Telefon sitzt J IN der unteren Leiste, rechts, auf einem reservierten Platz (auch im Telefon-Premium-Modus) ; ab Tablet-Breite bekommt J rechts eine eigene Spalte |
+| 5 | Inhalt läuft unter die untere Leiste | Lage und Mein digitaler Zwilling : Rand unten = Leiste + J + `env(safe-area-inset-bottom)` |
 | 6 | Titel blassgrau, Kontrast zu schwach | Titel dunkel (`--tinte`, ≥ 4,5:1) ; der Zustand bleibt in der Nebenzeile (Zweitfarbe) |
 | 7 | « Ursache prüfen » wirkt ohne Erklärung deaktiviert | der Grund (schon im `title`) steht sichtbar unter der Beschriftung, voller Kontrast |
 | 8 | Trennlinie unter « Stand … KW 51 » kürzer als die Karte | die Linie geht von Kartenrand zu Kartenrand |
 | 9 | Mein digitaler Zwilling : obere Leiste ohne Titel | « Mein digitaler Zwilling » in der oberen Leiste (nur wenn der Titel leer ist ; die eigentliche Ursache liegt in `App.jsx`, gesperrt) |
+
+**Reichweite** (K-REVUE-2) : Regeln innerhalb einer V2-Karte (`.v2e…`) gelten überall, wo eine V2-Karte steht. Regeln für die
+ganze Seite (Punkte 4, 5, 9) gelten NUR auf den V2-Bildschirmen der geschlossenen Liste : `lage` und `mein_zwilling` (mit seiner
+V2-Karte). Ausgenommen : die Mitarbeiter-App (`.maapp`), das Planspiel (`[data-ps-tor=planspiel]`) und alle V1-Bildschirme, die eine
+V2-Karte enthalten (Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler Zwilling, MaHeute …).
 
 **Rückweg** : Clé absent ou ≠ « an » (« aus », « AN », `true`, leer, carte illisible) → `feinDazu()` rend "" et `V2Stil` rend
 exactement le texte d'avant (octet). Rien n'est écrit : après l'arrêt de la clé, rien ne reste. Banc :
