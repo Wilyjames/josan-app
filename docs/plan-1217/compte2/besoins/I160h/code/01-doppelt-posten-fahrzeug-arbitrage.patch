@@ -1,0 +1,248 @@
+diff --git a/docs/schalter/fix-v2-doppelt-posten-1219.md b/docs/schalter/fix-v2-doppelt-posten-1219.md
+new file mode 100644
+index 0000000000..9b110b9134
+--- /dev/null
++++ b/docs/schalter/fix-v2-doppelt-posten-1219.md
+@@ -0,0 +1,16 @@
++# `fix:v2_doppelt_posten_1219` — R01 : le poste perdu par une double affectation est compté (I160h, compte 2, 19.12.2026)
++
++**Clé** : `read_from["fix:v2_doppelt_posten_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/anschluss/doppeltSchalter1219.js` (`doppeltPostenAn`).
++Seul « an » allume ; carte absente, illisible ou toute autre valeur = AUS : `lauf` rend exactement ce qu'il rendait hier (empreinte du banc).
++**Empfehlung: an** — lecture seule : aucun plan écrit, aucune affectation changée, aucun envoi.
++
++**Profil** : Einsatzleitung, Teamleitung (Wochenplan V2, Verdikt Personal). Angezeigt wird nur „1 × <Funktion>“ in der Schicht, deren Posten
++verloren ist — kein Name, kein Grund einer Abwesenheit, kein Ort. Ein MA sieht die V2-Verdikte nicht (Rechte unverändert, `sicht.js`).
++**Lohn/Projekte : manuell, auf Wunsch des Chefs** — la paie n'est pas lue.
++
++**Ce que fait la clé** : `echt.js` (`laufAbschliessen`) passe `g.personal` par `doppeltPosten1219.js verlorenePosten` (pur, sans import) :
++pour chaque konflikt `DOPPELT_EINGEPLANT` du moteur, UN poste perdu entre dans le `fehlend` de la Schicht où la solution commune ne garde pas
++la personne (sinon la seconde, ordre stable) — `{ funktion, segment, anzahl: 1, grund: "DOPPELT_EINGEPLANT" }` ; `summe.postenVerlorenDoppelt` ;
++un verdict « bereit » qui le reçoit devient « zu_bestaetigen ». La clé entre dans la clé du cache de `lauf`.
++
++**Standardwerte** : AUS. **Rückweg** : clé absente ou ≠ "an" → `fehlend` sans le poste perdu (le konflikt reste dans les gruende, comme hier).
+diff --git a/docs/schalter/fix-v2-fahrzeug-arbitrage-1219.md b/docs/schalter/fix-v2-fahrzeug-arbitrage-1219.md
+new file mode 100644
+index 0000000000..5c919a15fd
+--- /dev/null
++++ b/docs/schalter/fix-v2-fahrzeug-arbitrage-1219.md
+@@ -0,0 +1,17 @@
++# `fix:v2_fahrzeug_arbitrage_1219` — R08 : deux Zuordnungen du même véhicule au même moment → arbitrage (I160h, compte 2, 19.12.2026)
++
++**Clé** : `read_from["fix:v2_fahrzeug_arbitrage_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/anschluss/doppeltSchalter1219.js` (`fzArbitrageAn`).
++Seul « an » allume ; carte absente, illisible ou toute autre valeur = AUS : `lauf` rend exactement ce qu'il rendait hier (empreinte du banc).
++**Empfehlung: an** — lecture seule : aucune Zuordnung changée dans le Fuhrpark, aucun envoi.
++
++**Profil** : Einsatzleitung, Fuhrpark (Wochenplan V2, Verdikt Fahrzeug). Angezeigt wird „<Kennzeichen>: im Fuhrpark zur selben Zeit zwei Teams
++zugeordnet — nur ein Team bekommt das Fahrzeug, die andere Zuordnung ist zu klären“ — keine Person, keine Kennung eines Mitarbeiters.
++Ein MA sieht die V2-Verdikte nicht (Rechte unverändert, `sicht.js`). **Lohn/Projekte : manuell, auf Wunsch des Chefs** — la paie n'est pas lue.
++
++**Ce que fait la clé** : `echt.js` passe `fzArbitrage` à `gesamtEcht.js weltAusLesung`, qui pose `arbitrage: true` sur le monde Fahrzeug ;
++`ressourcen/fahrzeug.js fahrzeugePruefen` (`fahrzeugDoppelt`, pur) : une Zuordnung du véhicule à une personne d'un AUTRE besoin du lot qui
++chevauche, alors que ce besoin a lui aussi une Zuordnung de ce véhicule, n'est plus un blocage extérieur (`FZ_BELEGT`) : les deux besoins se
++disputent le véhicule au couplage commun, UNE équipe le reçoit (« zu_bestaetigen »), l'autre « alle vergeben » + `fehlend` véhicule ;
++les deux portent `FZ_DOPPELT_ZUGEORDNET`. Toute autre Zuordnung bloque comme hier. La clé entre dans la clé du cache de `lauf`.
++
++**Standardwerte** : AUS. **Rückweg** : clé absente ou ≠ "an" → les deux Zuordnungen se bloquent (`FZ_BELEGT`), comme hier.
+diff --git a/src/modules/v2/anschluss/doppeltPosten1219.js b/src/modules/v2/anschluss/doppeltPosten1219.js
+new file mode 100644
+index 0000000000..526ae47f35
+--- /dev/null
++++ b/src/modules/v2/anschluss/doppeltPosten1219.js
+@@ -0,0 +1,36 @@
++// ============================================================
++//  I160H (C2, 19.12.2026) · R01 — le poste perdu par une double affectation (clé fix:v2_doppelt_posten_1219, AUS : jamais appelé).
++//  PUR, aucun import. Une personne mise par le plan sur deux Schichten au même moment (konflikt DOPPELT_EINGEPLANT du moteur
++//  personnel) ne peut tenir qu'UN des deux postes : l'autre est perdu pour le plan. Il est ajouté au `fehlend` de cette Schicht-là
++//  ({ funktion, segment, anzahl: 1, grund: "DOPPELT_EINGEPLANT" }) — compté une fois par konflikt, jamais deux.
++//  Laquelle : celle où la solution commune ne garde PAS la personne ; si elle n'est gardée nulle part, la seconde (ordre stable).
++//  Un verdict « bereit » qui reçoit un poste perdu devient « zu_bestaetigen » (rien n'est prêt tant qu'un poste manque au plan).
++//  Ni nom, ni motif, ni ville : seulement la fonction, le segment et le nombre.
++// ============================================================
++const liste = (x) => (Array.isArray(x) ? x : []);
++
++/** `personal` = g.personal (moteur) ; `planZuteilungen` = welt.personal.zuteilungen (le plan lu). → un nouveau `personal`. */
++export function verlorenePosten(personal, planZuteilungen) {
++  if (!personal || !Array.isArray(personal.verdikte)) return personal;
++  const plus = new Map();   // engagementId → [poste perdu]
++  for (const k of liste(personal.konflikte)) {
++    if (!k || k.code !== "DOPPELT_EINGEPLANT" || liste(k.engagementIds).length < 2) continue;
++    const ids = [...k.engagementIds];
++    const gehalten = ids.filter((id) => liste(personal.zuteilungen).some((z) => z && z.ressourceId === k.ressourceId && z.engagementId === id));
++    const verloren = gehalten.length === 1 ? ids.find((id) => id !== gehalten[0]) : ids[1];
++    const z = liste(planZuteilungen).find((x) => x && x.ressourceId === k.ressourceId && x.engagementId === verloren && !x.zweitfunktion);
++    const v = personal.verdikte.find((x) => x.engagementId === verloren);
++    if (!v) continue;
++    const l = plus.get(verloren) || [];
++    l.push({ funktion: String((z && z.rolle) || ""), segment: { ...(k.segment || v.segment) }, anzahl: 1, grund: "DOPPELT_EINGEPLANT" });
++    plus.set(verloren, l);
++  }
++  if (!plus.size) return personal;
++  const verdikte = personal.verdikte.map((v) => {
++    const p = plus.get(v.engagementId);
++    if (!p) return v;
++    return { ...v, fehlend: [...liste(v.fehlend), ...p], zustand: v.zustand === "bereit" ? "zu_bestaetigen" : v.zustand };
++  });
++  const n = [...plus.values()].reduce((s, l) => s + l.length, 0);
++  return { ...personal, verdikte, summe: { ...(personal.summe || {}), postenVerlorenDoppelt: n } };
++}
+diff --git a/src/modules/v2/anschluss/doppeltSchalter1219.js b/src/modules/v2/anschluss/doppeltSchalter1219.js
+new file mode 100644
+index 0000000000..c476ba54b0
+--- /dev/null
++++ b/src/modules/v2/anschluss/doppeltSchalter1219.js
+@@ -0,0 +1,9 @@
++// I160H (C2, 19.12.2026) · R01 et R08 — deux clés AUS par défaut (seule la valeur "an" allume), lues par echt.js (lauf).
++//  fix:v2_doppelt_posten_1219 : le poste perdu par une double affectation figure dans `fehlend` (doppeltPosten1219.js, pur).
++//  fix:v2_fahrzeug_arbitrage_1219 : deux Zuordnungen du même véhicule au même moment → arbitrage (ressourcen/fahrzeug.js fahrzeugDoppelt).
++import { schalterAn } from "../../../lib/schalterKarte.js";
++
++export const DOPPELT_POSTEN = "fix:v2_doppelt_posten_1219";
++export const FZ_ARBITRAGE = "fix:v2_fahrzeug_arbitrage_1219";
++export const doppeltPostenAn = () => { try { return schalterAn(DOPPELT_POSTEN) === true; } catch { return false; } };
++export const fzArbitrageAn = () => { try { return schalterAn(FZ_ARBITRAGE) === true; } catch { return false; } };
+diff --git a/src/modules/v2/anschluss/echt.js b/src/modules/v2/anschluss/echt.js
+index 910c5d43bf..b65644d003 100644
+--- a/src/modules/v2/anschluss/echt.js
++++ b/src/modules/v2/anschluss/echt.js
+@@ -13,7 +13,7 @@ import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
+ import { koennenTeilen } from "../personal/fragen.js";
+ import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
+ import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
+-import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
++import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { doppeltPostenAn, fzArbitrageAn } from "./doppeltSchalter1219.js"; import { verlorenePosten } from "./doppeltPosten1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F   // I160H R01/R08 (clés AUS : rien appelé)
+ import { gesamtPruefen } from "../szenario/gesamt.js";
+ 
+ const txt = (v) => (v == null ? "" : String(v)).trim();
+@@ -71,7 +71,7 @@ export function lauf(stand, { heute = "" } = {}) {
+ // monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
+ // fonction — c'est le gros du calcul, il peut tourner dans un Worker (anschluss/laufHintergrund.js) ; ③ laufAbschliessen
+ // (assemblage + cache, la même clé). Clé AUS : `lauf` enchaîne les trois ici, dans le même ordre qu'avant.
+-const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn()];
++const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn(), doppeltPostenAn(), fzArbitrageAn()];
+ /** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
+ export function laufBereit(stand, { heute = "" } = {}) {
+   const s = stand || {};
+@@ -95,7 +95,7 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
+     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
+     maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null, fuehrerscheine: fahrerEchtAn() ? s.fuehrerscheine ?? null : null },
+   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
+-  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn() });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
++  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn(), ...(fzArbitrageAn() ? { fzArbitrage: true } : {}) });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
+   const welt = v2ModellAn() ? { ...w0, modell: modellLesung({ von, bis }) } : w0;   // F : clé concept:v2_modell_1218
+   const v = { k, hit: null, s, stand, a, von, bis, week, W, welt, pruef };
+   if (merken) VOR = v;
+@@ -127,7 +127,7 @@ export function laufAbschliessen(v, g) {
+   if (VOR === v) VOR = null;
+   const hit = CACHE.find((e) => e.k.every((x, i) => x === k[i]));   // arrivé entre-temps (autre demande) : le même objet pour tous
+   if (hit) return hit.wert;
+-  const r = g.personal;
++  if (doppeltPostenAn()) g = { ...g, personal: verlorenePosten(g.personal, welt.personal && welt.personal.zuteilungen) };   const r = g.personal;   // I160H R01 (AUS : la ligne d'hier)
+   const woche = new Set(a.eingabe.bedarfe.filter((b) => { const t = berlinTeile(b.segment.von).tag; return !von || (t >= von && t <= bis); }).map((b) => b.engagementId));
+   zaehler += 1;
+   const wert = Object.freeze({ a, von, bis, gelesen: !!stand, r, g, pruef, woche, welt, buero: v.buero || bueroVerdikte(s, von, bis), v1: v.v1 || v1Machbarkeit(s, week, W) });   // PERF-LAUF AN : déjà faits par le bandeau
+diff --git a/src/modules/v2/anschluss/gesamtEcht.js b/src/modules/v2/anschluss/gesamtEcht.js
+index e3dbd87363..cf3a49703c 100644
+--- a/src/modules/v2/anschluss/gesamtEcht.js
++++ b/src/modules/v2/anschluss/gesamtEcht.js
+@@ -60,7 +60,7 @@ function materialZeilen(stand, w) {
+  * Le monde de gesamtPruefen à partir de la lecture (anschlussLesen) et de l'état déposé.
+  * → { welt, pruef: { [engagementId]: { fahrzeug|bett|material: { geprueft, grund } } } }
+  */
+-export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false } = {}) {
++export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false, fzArbitrage = false } = {}) {   // I160H R08 : fzArbitrage (clé fix:v2_fahrzeug_arbitrage_1219, posée par echt.js ; AUS : false)
+   const s = stand || {};
+   const e0 = a.eingabe;
+   const team = (id) => [...new Set(liste(e0.zuteilungen).filter((z) => z.engagementId === id && !z.zweitfunktion).map((z) => z.ressourceId))];
+@@ -104,7 +104,7 @@ export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false } =
+   const welt = {
+     engagements,
+     personal: { ressourcen: e0.ressourcen, zuteilungen: e0.zuteilungen, quellen: e0.quellen, pflichtQuellen: e0.pflichtQuellen, regeln: e0.regeln, hinweise: e0.hinweise },
+-    fahrzeug: fzGelesen ? a.welt.fahrzeug : null,
++    fahrzeug: fzGelesen ? (fzArbitrage ? { ...a.welt.fahrzeug, arbitrage: true } : a.welt.fahrzeug) : null,
+     betten: haeuser ? a.welt.betten : null,
+     material: matGelesen && mz ? { ...a.welt.material, reservierungen: liste(a.welt.material.reservierungen).filter((r) => !genutzt.has(r.engagementId)) } : null,
+   };
+diff --git a/src/modules/v2/ressourcen/fahrzeug.js b/src/modules/v2/ressourcen/fahrzeug.js
+index d437a8fe35..febb0fcefa 100644
+--- a/src/modules/v2/ressourcen/fahrzeug.js
++++ b/src/modules/v2/ressourcen/fahrzeug.js
+@@ -37,6 +37,7 @@ export const FZ_TEXT = Object.freeze({
+   RESERVE: "Reservefahrzeug eingesetzt",
+   ZUGETEILT: "Fahrzeug über den ganzen Einsatz frei",
+   FAHRER_OK: "Zulässiger Fahrer im Team",
++  DOPPELT_ZUGEORDNET: "im Fuhrpark zur selben Zeit zwei Teams zugeordnet — nur ein Team bekommt das Fahrzeug, die andere Zuordnung ist zu klären",   // I160H R08
+   FAHRER_UNSICHER: "Führerschein im Team nicht geprüft",
+   FAHRER_FEHLT: "Kein zulässiger Fahrer — die ganze Gruppe kommt nicht an",
+   KEIN_KANDIDAT: "Kein zulässiges Fahrzeug",
+@@ -47,7 +48,7 @@ const text = (s) => String(s == null ? "" : s).trim();
+ const gleich = (a, b) => text(a).toLowerCase() === text(b).toLowerCase();
+ 
+ /** Un véhicule face à un besoin : { ok, sicher, gruende[] } (aucun effet). */
+-export function fahrzeugEignung(fz, bedarf, { belegt = [] } = {}) {
++export function fahrzeugEignung(fz, bedarf, { belegt = [], vertreten = null } = {}) {   // I160H R08 : `vertreten` (clé fix:v2_fahrzeug_arbitrage_1219, AUS null) = les Zuordnungen disputées, jugées au couplage
+   const e = (fz && fz.eigenschaften) || {};
+   const nein = (code, t) => ({ ok: false, sicher: false, gruende: [{ code, text: `${e.kennzeichen || fz.id}: ${t}`, quelle: "fahrzeuge" }] });
+   const status = text(e.status) || "verfuegbar";
+@@ -57,7 +58,7 @@ export function fahrzeugEignung(fz, bedarf, { belegt = [] } = {}) {
+   if (Array.isArray(e.zulaessigFuer) && !e.zulaessigFuer.some((b) => gleich(b, bedarf.baustelle)))
+     return nein("FZ_NICHT_ZULAESSIG", FZ_TEXT.NICHT_ZULAESSIG);
+   const fremd = (belegt || []).filter((z) => z && z.ressourceId === fz.id && z.engagementId !== bedarf.engagementId
+-    && !(z.personId && Array.isArray(bedarf.personIds) && bedarf.personIds.includes(z.personId)) && ueberlappt(z.segment, bedarf.segment));
++    && !(z.personId && Array.isArray(bedarf.personIds) && bedarf.personIds.includes(z.personId)) && ueberlappt(z.segment, bedarf.segment) && !(vertreten && vertreten.has(z)));
+   if (fremd.length) return nein("FZ_BELEGT", `${FZ_TEXT.BELEGT} (${fremd.map((z) => z.engagementId).join(", ")})`);
+   const gruende = [];
+   let sicher = true;
+@@ -72,6 +73,27 @@ export function fahrzeugEignung(fz, bedarf, { belegt = [] } = {}) {
+   return { ok: true, sicher, gruende };
+ }
+ 
++/** I160H R08 (clé fix:v2_fahrzeug_arbitrage_1219) — pur. Un véhicule zugeordnet à la fois à une personne de ce besoin et à une personne
++ *  d'un AUTRE besoin du lot qui le chevauche : cette Zuordnung concurrente n'est plus un blocage extérieur (`vertreten`, l'ensemble de ces
++ *  entrées de `belegt`) — les deux besoins se disputent le véhicule au couplage, qui le donne à UNE équipe. `text` = les Kennzeichen
++ *  disputés (la double Zuordnung, signalée sur les deux). Toute autre Zuordnung bloque comme hier. */
++export function fahrzeugDoppelt(bedarfe, belegt, fahrzeuge) {
++  const vertreten = new Map(), text = new Map();
++  const fzName = new Map((fahrzeuge || []).map((f) => [f.id, (f.eigenschaften && f.eigenschaften.kennzeichen) || f.id]));
++  const zo = (belegt || []).filter((z) => z && z.personId && z.ressourceId && fzName.has(z.ressourceId));
++  for (const b of bedarfe) {
++    const andere = new Set(bedarfe.filter((x) => x !== b && ueberlappt(x.segment, b.segment)).flatMap((x) => (Array.isArray(x.personIds) ? x.personIds : [])));
++    const eigene = new Set(Array.isArray(b.personIds) ? b.personIds : []);
++    for (const id of eigene) andere.delete(id);
++    const mein = new Set(zo.filter((z) => eigene.has(z.personId) && ueberlappt(z.segment, b.segment)).map((z) => z.ressourceId));
++    const fremd = zo.filter((z) => andere.has(z.personId) && mein.has(z.ressourceId) && ueberlappt(z.segment, b.segment));
++    vertreten.set(b, new Set(fremd));
++    const streit = [...new Set(fremd.map((z) => z.ressourceId))].sort();
++    if (streit.length) text.set(b, streit.map((id) => fzName.get(id)).join(", "));
++  }
++  return { vertreten, text };
++}
++
+ /** Le conducteur : { stand: "ok"|"unsicher"|"fehlt", personId? }. `fahrer` : [{ personId, fuehrerschein }]. */
+ export function fahrerStand(fahrer) {
+   const l = Array.isArray(fahrer) ? fahrer : [];
+@@ -90,13 +112,14 @@ export function fahrerStand(fahrer) {
+  * @param {object} a.quellen    { fahrzeuge, fuehrerscheine, … : "gelesen"|"nicht gelesen" }
+  * → { verdikte: Verdikt[], zuteilungen: Zuteilung[] }
+  */
+-export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], quellen = {} } = {}) {
++export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], quellen = {}, arbitrage = false } = {}) {   // I160H R08 : `arbitrage` posé par gesamtEcht.js sous la clé fix:v2_fahrzeug_arbitrage_1219 (AUS : false, hier)
+   const q = { ...quellen, fahrzeuge: Array.isArray(fahrzeuge) ? GELESEN : NICHT_GELESEN };
+   const liste = (Array.isArray(bedarfe) ? bedarfe : []).filter((b) => b && b.engagementId && b.segment);
+   // priorité : protégés d'abord, l'ordre d'entrée ensuite (stable)
+   const ordnung = liste.map((b, i) => ({ b, i })).sort((x, y) => (y.b.geschuetzt === true) - (x.b.geschuetzt === true) || x.i - y.i).map((x) => x.b);
+   const fz = Array.isArray(fahrzeuge) ? fahrzeuge.filter((f) => f && f.id) : [];
+-  const eignung = new Map(ordnung.map((b) => [b, fz.map((f) => ({ f, e: fahrzeugEignung(f, b, { belegt }) }))]));
++  const doppelt = arbitrage === true ? fahrzeugDoppelt(liste, belegt, fz) : null;   // I160H R08 : la Zuordnung d'un besoin concurrent se dispute au couplage, une équipe la reçoit
++  const eignung = new Map(ordnung.map((b) => [b, fz.map((f) => ({ f, e: fahrzeugEignung(f, b, { belegt, vertreten: doppelt ? doppelt.vertreten.get(b) : null }) }))]));
+   const zug = new Map();   // besoin → { f, sicher }
+   for (const gruppe of gruppen(ordnung, (a, b) => ueberlappt(a.segment, b.segment))) {
+     const mitglieder = gruppe.map((i) => ordnung[i]);
+@@ -144,6 +167,8 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [],
+       fehlend.push({ funktion: "fahrer", segment: { ...b.segment }, anzahl: 1 });
+       zustand = ZUSTAND.NICHT_MOEGLICH;
+     }
++    const dz = doppelt ? doppelt.text.get(b) : null;   // I160H R08 : deux équipes, une Zuordnung chacune, le même véhicule au même moment
++    if (dz) { gruende.push({ code: "FZ_DOPPELT_ZUGEORDNET", text: `${dz}: ${FZ_TEXT.DOPPELT_ZUGEORDNET}`, quelle: "fahrzeuge" }); if (zustand === ZUSTAND.BEREIT) zustand = ZUSTAND.ZU_BESTAETIGEN; }
+     verdikte.push(verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE_FAHRZEUG, zustand, gruende, fehlend,
+       quellen: q, extra: { fahrzeugId: z ? z.f.id : null, betroffenePersonen: Math.max(1, Number(b.personen) || 1) } }));
+   }

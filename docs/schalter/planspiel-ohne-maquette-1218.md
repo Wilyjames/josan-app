@@ -15,3 +15,10 @@
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun calcul de paie lu ni modifié par cette clé.
 
 _Fiche écrite après coup à partir du code lecteur et de son en-tête (sources citées ci-dessus) ; elle décrit, elle ne change rien._
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — RETIRE des données inventées (Baustellen A · B · C, « Krise A · B · C ») ; la ville ne montre que le réel, le reste « nicht gelesen ». C'est exactement la règle « pas de chiffre inventé ». Aucune écriture, hors R3.
+**À allumer avec** : rien ; à allumer tôt, avant les clés qui ajoutent du contenu à la ville. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:ohne_maquette_1218' where key = 'read_from';` (la maquette revient telle qu'hier).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet.

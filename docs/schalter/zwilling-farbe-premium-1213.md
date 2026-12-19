@@ -4,6 +4,8 @@
 Z1, hotfix du 13.12.2026 au soir, plainte de la propriétaire : « je veux des écrans premium colorés ». Clé **client**
 seulement (aucune migration, aucune porte serveur) : fiche seule, pas d'ETAT-CIBLE.
 
+**Profil** : Büro-Profile mit Zwilling-Bildschirmen (Regler & Simulation, Mein digitaler Zwilling, Lage / Leitstand) — nur die Farben ändern sich, keine Daten, kein Text. Rechte unverändert.
+
 **Palette partagée** : `src/modules/zwillingRegler/farbePremium.js` — UN fichier de jetons `--zp-*` pour tous les écrans
 du Zwilling (Regler & Simulation : FARBE-R ; Mein digitaler Zwilling, Lage / Leitstand, Digitaler Zwilling : FARBE-Z).
 Exports : `FARBE_SCHALTER`, `farbeAn()`, `ZP_FARBE_TOKENS` (la feuille), `ZP_HELL` / `ZP_DUNKEL` / `ZP_HAUPT` (les valeurs),
@@ -35,3 +37,10 @@ compte sans nom, « Keine Vertretung » en mots au lieu de « — »).
 
 **AUS** : ni attribut ni feuille ; les huit onglets à l'octet de l'essai pose n 5b7489ad20 (reprise 19.12 ; origine 7753802f0f) (empreinte sha256 par onglet,
 `__tests__/__fixtures__/farbe-r-aus-gold.json`).
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — couleurs seulement : aucune donnée, aucun chiffre ; contraste ≥ 5,2:1 mesuré par le banc. Deux défauts d'affichage corrigés sous la clé (« Konto ohne Namen », « Keine Vertretung » en mots). Demande de la propriétaire (« écrans premium colorés »), hors R3. Livrée par ROUGES (#176, farbe 5/5, AUS à l'octet).
+**À allumer avec** : rien.
+**Rückweg** : `update public.app_config set value = value - 'zwilling:farbe_premium_1213' where key = 'read_from';` (ni attribut ni feuille : les huit onglets à l'octet, empreintes `farbe-r-aus-gold.json`).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet.

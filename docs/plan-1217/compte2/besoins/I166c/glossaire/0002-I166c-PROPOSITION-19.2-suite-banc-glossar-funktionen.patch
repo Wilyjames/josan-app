@@ -1,0 +1,60 @@
+From d4d17435073d1da03ed27084303b952ca43b0265 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 09:16:53 +0100
+Subject: [PATCH] =?UTF-8?q?I166c=20PROPOSITION=20=C2=A719.2=20(suite)=20:?=
+ =?UTF-8?q?=20banc=20glossar-funktionen=20sans=20lecture=20de=20paie=20?=
+ =?UTF-8?q?=E2=80=94=20PAIE=5FNAME=20avant=20tout=20stat/lecture,=20import?=
+ =?UTF-8?q?s=20multi-lignes=20compris,=20copie=20v=C3=A9rifi=C3=A9e?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../glossar-funktionen-1219.test.jsx           | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/src/__tests__/c2-besoins-i166c-1219/glossar-funktionen-1219.test.jsx b/src/__tests__/c2-besoins-i166c-1219/glossar-funktionen-1219.test.jsx
+index 0dfae572b3..fc1c5dcc7d 100644
+--- a/src/__tests__/c2-besoins-i166c-1219/glossar-funktionen-1219.test.jsx
++++ b/src/__tests__/c2-besoins-i166c-1219/glossar-funktionen-1219.test.jsx
+@@ -9,7 +9,9 @@ import { describe, it, expect, afterEach } from "vitest";
+ import { renderToStaticMarkup } from "react-dom/server";
+ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+ import { FUNKTIONS_KATALOG } from "../../lib/funktionen.js";
+-import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
++// RÈGLE C1 (19.12, 07:44Z) : PAIE_NAME testé sur le chemin AVANT tout stat ou lecture (copie exacte de
++// docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, vérifiée sur son texte).
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+ import { GLOSSAR } from "../../modules/v2/zeit/glossar.js";
+ import { glossarDazu, V2Glossar } from "../../modules/v2/ansicht/glossar/V2Glossar.jsx";
+ import { glossarBegriffe1219, funktionenSinn, GLOSSAR_FUNKTIONEN_SCHALTER, ZEIGER } from "../../modules/v2/ansicht/glossar/funktionen1219.js";
+@@ -57,16 +59,22 @@ describe("I166c · fix:v2_glossar_funktionen_1219", () => {
+   it("contre-épreuve : un catalogue qui porterait « R » le dirait (le texte vient bien du catalogue)", () => {
+     expect(funktionenSinn([{ code: "999", kuerzel: "R" }, ...FUNKTIONS_KATALOG])).toContain("R = 999 · SI = 100 · SA = 150");
+   });
++  it("PAIE_NAME = la copie de référence (d2-alt-spuren.mjs, lu comme texte) ; contre-épreuve sur chaque chemin de paie", () => {
++    expect(fs.readFileSync(path.join(process.cwd(), "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
++    for (const p of ["src/lib/woche.js", "src/lib/lohnKontoProfile.js", "src/modules/lohn/x.js", "src/x/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js"]) expect(PAIE_NAME.test(p), p).toBe(true);
++    expect(PAIE_NAME.test("src/modules/v2/ansicht/glossar/funktionen1219.js")).toBe(false);
++  });
+   it("graphe d'import de l'hôte et du module : aucun fichier de paie atteint (jamais ouvert)", () => {
+     const wurzel = process.cwd(), gesehen = new Set(), lohn = [];
+-    const loesen = (von, spec) => { const b = path.resolve(path.dirname(von), spec); for (const x of [b, `${b}.js`, `${b}.jsx`, path.join(b, "index.js")]) if (fs.existsSync(x) && fs.statSync(x).isFile()) return x; return null; };
++    const relVon = (f) => path.relative(wurzel, f).split(path.sep).join("/");
++    const loesen = (von, spec) => { const b = path.resolve(path.dirname(von), spec); for (const x of [b, `${b}.js`, `${b}.jsx`, path.join(b, "index.js")]) { if (PAIE_NAME.test(relVon(x))) return x; if (fs.existsSync(x) && fs.statSync(x).isFile()) return x; } return null; };
+     const gehen = (f) => {
+       const rel = path.relative(wurzel, f).split(path.sep).join("/");
+       if (gesehen.has(rel)) return; gesehen.add(rel);
+-      if (LOHN.test(rel)) { lohn.push(rel); return; }
++      if (PAIE_NAME.test(rel)) { lohn.push(rel); return; }   // AVANT toute lecture
+       if (!/\.(m?js|jsx)$/.test(f)) return;
+-      for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:^|\n)\s*(?:import|export)[^"'\n;]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
+-        const spec = m[1] || m[2]; if (!spec || !spec.startsWith(".")) continue; const z = loesen(f, spec); if (z) gehen(z);
++      for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:^|[\n;])\s*(?:import|export)\s[^"';]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|(?:^|[\n;])\s*import\s*["']([^"']+)["']/g)) {
++        const spec = m[1] || m[2] || m[3]; if (!spec || !spec.startsWith(".")) continue; const z = loesen(f, spec); if (z) gehen(z);
+       }
+     };
+     gehen(path.join(wurzel, "src/modules/v2/ansicht/glossar/funktionen1219.js"));
+-- 
+2.43.0
+

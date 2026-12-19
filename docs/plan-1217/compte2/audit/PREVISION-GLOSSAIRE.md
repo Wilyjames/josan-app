@@ -104,3 +104,15 @@ Le banc §13.4 couvre :
 
 **Build factice** : toutes les `VITE_SUPABASE_*` (URL, KEY, ANON_KEY, *_PRODUKTION, *_STAGING) valent https://faux.supabase.co.
 Résultat : rc 0, 170 assets, seul hôte supabase présent : faux.supabase.co.
+
+## 5. Suite I166c (19.12.2026) — branche `reprise/c2-besoins-i166c-1219`
+
+- **Appliqué sur la branche** : `prognoseEcht` lit les colonnes `ist_art`, `regel_version` et `quellen`. Deux cas donnent
+  « Ist-Definition: nicht gelesen » : une base qui n'a pas ces colonnes (le lecteur se rabat alors sur la lecture d'origine) et des
+  colonnes nulles. Banc : 14/14 en UTC et en Berlin.
+- **PROPOSITIONS (pose C1)** :
+  - `docs/plan-1217/compte2/besoins/I166c/migration/` répond au BESOIN 1 : migration 20261219506321, son inverse, la ligne NACH et
+    un banc PGlite qui prouve des droits identiques.
+  - `docs/plan-1217/compte2/besoins/I166c/glossaire/` répond au BESOIN 5 : « R, SI, SA » lus dans `lib/funktionen.js`, sous
+    `fix:v2_glossar_funktionen_1219`, livrée AUS.
+  - Chaque dossier a son LISEZ-MOI.
