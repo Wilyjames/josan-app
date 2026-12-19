@@ -1,0 +1,63 @@
+diff --git a/docs/schalter/planspiel-ablauf-innen-1218.md b/docs/schalter/planspiel-ablauf-innen-1218.md
+--- a/docs/schalter/planspiel-ablauf-innen-1218.md
++++ b/docs/schalter/planspiel-ablauf-innen-1218.md
+@@ -23,3 +23,5 @@
+ **Ce que la clé ne fait PAS** : aucune écriture, aucun geste neuf, aucune minuterie, aucune paie, aucun motif d'absence, aucun montant.
+ 
+ **Bancs** : `lesen/innen/__tests__/ablauf-innen.test.js` (les 700, paie, droits, noms, ordres, KW, garde H4), `lesen/innen/ansicht/__tests__/ablauf-ansicht.test.jsx` (vue, boutons, libellés allemands des 700, garde UI).
++
++**Profil** : ohne Wirkung — kein Bildschirm liest den Schlüssel: die Leser `src/modules/planspiel1215/lesen/innen/ablauf.js:24` und `src/modules/planspiel1215/liste/stadt.js:7` hat kein Modul der App importiert (nur Bänke). Vorschlag: Schlüssel aus dem Plan nehmen oder Leser anschließen.
+diff --git a/docs/schalter/planspiel-liste-1218.md b/docs/schalter/planspiel-liste-1218.md
+--- a/docs/schalter/planspiel-liste-1218.md
++++ b/docs/schalter/planspiel-liste-1218.md
+@@ -72,3 +72,5 @@
+ - `src/modules/planspiel1215/liste/__tests__/liste-1218.test.jsx` : AUS à l'octet, bandeau, liste, la ville ;
+ - `src/modules/planspiel1215/liste/__tests__/liste-1218-chromium.test.js` : Chromium 390 / 1280, clair et sombre, gestes réels, KW 50 / 51 / 52 (boutons et curseur de la ville), 0 requête, 0 erreur ;
+ - les gardes `planspiel-1215-garde/*`.
++
++**Profil** : ohne Wirkung — kein Bildschirm liest den Schlüssel: `src/modules/planspiel1215/liste/tor.js:6` wird nur von `liste/PlanspielListe.jsx` importiert, das nur `liste/schicht.js` lädt, und schicht.js hat keinen Importeur in der App. Vorschlag: Schlüssel aus dem Plan nehmen oder Leser anschließen.
+diff --git a/docs/schalter/zwilling-verteilung-1204.md b/docs/schalter/zwilling-verteilung-1204.md
+--- a/docs/schalter/zwilling-verteilung-1204.md
++++ b/docs/schalter/zwilling-verteilung-1204.md
+@@ -30,3 +30,5 @@
+ 
+ ## Bänke
+ `zwilling-verteilung-1204-aus.test.jsx` (md5), `zwilling-verteilung-1204.test.jsx` (Schlüssel, Simulation, Karte, Dienst).
++
++**Profil** : ohne Wirkung — `src/modules/tagesbericht/zwillingVerteilung.js:19` wird nur von `verteilungAn`/`verteilungHier` derselben Datei gelesen, und keine Datei der App ruft sie auf (alle anderen `verteilungAn` kommen aus `zwillingRegler/stand.js`, anderer Schlüssel). Vorschlag: Schlüssel aus dem Plan nehmen.
+diff --git a/docs/schalter/dispo-import-alias-aus-daten.md b/docs/schalter/dispo-import-alias-aus-daten.md
+--- a/docs/schalter/dispo-import-alias-aus-daten.md
++++ b/docs/schalter/dispo-import-alias-aus-daten.md
+@@ -62,3 +62,5 @@
+ Rückweg : `an` auf `false` setzen oder die Zeile entfernen → AUS → die Konstanten, Wort für Wort.
+ 
+ **Rückweg** : `an` auf `false` setzen oder die Zeile entfernen → AUS → die Konstanten, Wort für Wort.
++
++**Profil** : kein Profil — kein Bildschirm: der Schlüssel wirkt nur im Betriebs-Skript des Wochen-Imports (`scripts/dispo/woche-ersetzen.mjs`, `scripts/dispo/woche-ersetzen-tabellen.mjs` über `namenTabellenAusZeilen`). Beleg: `src/lib/dispo/wocheErsetzenPlan.js:396` (`IMPORT_NAMEN_KEY`).
+diff --git a/docs/schalter/bestaetigung-homonyme-getrennt.md b/docs/schalter/bestaetigung-homonyme-getrennt.md
+--- a/docs/schalter/bestaetigung-homonyme-getrennt.md
++++ b/docs/schalter/bestaetigung-homonyme-getrennt.md
+@@ -47,3 +47,5 @@
+  order by w.woche_tag desc, w.namens_schluessel;
+ ```
+ Si la requête 1 rend 0 ligne, le risque est nul aujourd'hui. Il ne devient réel qu'à l'embauche d'un homonyme, et la proposition peut alors attendre un lot client.
++
++**Profil** : ohne Wirkung — Vorschlag, nie gesetzt: kein Leser in `src/`, keine Migration (laut Fiche: Nummer reserviert, nicht benutzt). Vorschlag: Schlüssel aus dem Plan nehmen.
+diff --git a/docs/schalter/statistik-quartal-sprung.md b/docs/schalter/statistik-quartal-sprung.md
+--- a/docs/schalter/statistik-quartal-sprung.md
++++ b/docs/schalter/statistik-quartal-sprung.md
+@@ -16,3 +16,5 @@
+ ## Basculer
+ `… value || '{"statistik.quartal_sprung":"an"}'::jsonb …` ; retour : `value - 'statistik.quartal_sprung'`.
+ Texte neuf (allemand, à traduire) : « Quartalsbilanz ».
++
++**Profil** : ohne Wirkung — der Leser `quartalSprungAn`, den die Fiche in `src/legacy/App.jsx` nennt, ist im Code nicht mehr vorhanden; keine Datei liest den Schlüssel. Vorschlag: Leser wieder einsetzen (Konto 1) oder Schlüssel aus dem Plan nehmen.
+diff --git a/docs/schalter/ma-status-ehrlich.md b/docs/schalter/ma-status-ehrlich.md
+--- a/docs/schalter/ma-status-ehrlich.md
++++ b/docs/schalter/ma-status-ehrlich.md
+@@ -23,3 +23,5 @@
+ ## Retour arrière
+ 
+ Retirer la clé de `read_from` (ou toute valeur autre que `"ein"`) : effet à la relecture de la carte (5 minutes).
++
++**Profil** : ohne Wirkung — der Schlüssel steht nur in einem Kommentar (`src/modules/maDesign2/plan/planGesten.js:91`); kein Code und keine Migration liest ihn. Vorschlag: Leser nachliefern (Konto 1) oder Schlüssel aus dem Plan nehmen.

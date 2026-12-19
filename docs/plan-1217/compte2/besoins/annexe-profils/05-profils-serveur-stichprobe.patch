@@ -1,0 +1,90 @@
+diff --git a/docs/schalter/zwilling-regler-schnell-1216.md b/docs/schalter/zwilling-regler-schnell-1216.md
+--- a/docs/schalter/zwilling-regler-schnell-1216.md
++++ b/docs/schalter/zwilling-regler-schnell-1216.md
+@@ -26,3 +26,5 @@
+ retrait de la fonction de clé).
+ 
+ **Rückweg** : Rollback : clé AUS. Serveur : `supabase/rollback/20261216100200_zwilling_regler_schnell_inverse.sql` (corps d'hier, retrait de la fonction de clé).
++
++**Profil** : nur Büro — reiner Server-Schalter ohne Bildschirm: `zwilling_autonomie_einheitlich` ruft zuerst `zwilling_leitstand_garde()` auf, die jedes Konto ohne Büro-Profil mit 42501 „Nur für das Büro“ abweist; `zwilling_netz_stufe` ist nur für `service_role` freigegeben. Mitarbeiter: keine Wirkung. Beleg: `supabase/migrations/20261216100200_zwilling_regler_schnell.sql:56` (`zwilling_leitstand_garde`), `supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:65` (`Nur für das Büro`).
+diff --git a/docs/schalter/glocke-dm-zurueckziehen.md b/docs/schalter/glocke-dm-zurueckziehen.md
+--- a/docs/schalter/glocke-dm-zurueckziehen.md
++++ b/docs/schalter/glocke-dm-zurueckziehen.md
+@@ -18,3 +18,5 @@
+ Ob ein Bildschirm das Zurückziehen fremder `dm:`/`dg:`-Meldungen braucht (z. B. Sammel-„Alle erledigt“ im Büro): M1.t-notif fragen. Wenn ja, bleibt der Schalter AUS.
+ 
+ Bank: `src/__tests__/m2-s-komm/lot2-glocke-pglite.test.js` (S-KOMM-11).
++
++**Profil** : jedes aktive Büro-Konto, das `glocke_zurueckziehen` aufruft — unter „an“ zieht es fremde `dm:`/`dg:`-Glocken nicht mehr zurück; Mitarbeiter-Sitzungen sind schon ohne Schalter auf eigene Glocken begrenzt. Beleg: `supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:119` (`komm_schalter_an('glocke:dm_zurueckziehen')`), `supabase/migrations/20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql:110` (`app_state_ma_sitzung`).
+diff --git a/docs/schalter/rechte-rt-sitzung.md b/docs/schalter/rechte-rt-sitzung.md
+--- a/docs/schalter/rechte-rt-sitzung.md
++++ b/docs/schalter/rechte-rt-sitzung.md
+@@ -90,3 +90,5 @@
+ ### Doutes
+ - La fiche existante dit « Vercel → … » pour d'autres clés ; la lecture M4 dit que les déploiements partent de wt-paie SANS `.env` : l'endroit exact où poser la variable au build est à confirmer par M6.
+ - La vraie poignée de main Realtime n'est pas jouée en banc (déclaré dans la fiche existante).
++
++**Profil** : alle Sitzungen, auch vor der Anmeldung — Build-Schalter `VITE_RECHTE_RT_SITZUNG` beim Laden jeder Seite, ohne Profil-Garde (kein Server-Schalter). Beleg: `src/lib/rechte.js:214` (`VITE_RECHTE_RT_SITZUNG`).
+diff --git a/docs/schalter/sakra-schreiben-fest.md b/docs/schalter/sakra-schreiben-fest.md
+--- a/docs/schalter/sakra-schreiben-fest.md
++++ b/docs/schalter/sakra-schreiben-fest.md
+@@ -36,3 +36,5 @@
+ create policy sakra_kanal_lesungen_eigene on public.sakra_kanal_lesungen for insert to authenticated with check (leser_id = (select auth.uid()));
+ drop function if exists public.sakra_schreiben_fest_an();
+ ```
++
++**Profil** : Sakra-Kanal: wer Nachrichten anlegen darf (Recht ln.kanal.select oder eigenes Mitarbeiter-Konto); unter „an“ darf nur ln.bearbeiten anheften. Beleg: `supabase/migrations/20261111421800_s_chantier_sakra_schreiben_fest_schalter.sql:55` (ln.kanal.select), `supabase/migrations/20261111421800_s_chantier_sakra_schreiben_fest_schalter.sql:57` (ln.bearbeiten).
+diff --git a/docs/schalter/material-rueckgabe-ganze-stueck.md b/docs/schalter/material-rueckgabe-ganze-stueck.md
+--- a/docs/schalter/material-rueckgabe-ganze-stueck.md
++++ b/docs/schalter/material-rueckgabe-ganze-stueck.md
+@@ -33,3 +33,5 @@
+ ```sql
+ update public.app_config set value = value - 'material.rueckgabe_ganze_stueck' where key = 'read_from';
+ ```
++
++**Profil** : Mitarbeiter (nur die eigene Rückgabe) und jedes Büro-Profil mit Schreibrecht auf state:material — alle, die `material_rueckgabe_einreichen` aufrufen. Beleg: `supabase/migrations/20261111307000_material_rueckgabe_stueck_ganz.sql:82` (`app_state_ma_sitzung`), `supabase/migrations/20261111307000_material_rueckgabe_stueck_ganz.sql:113` (`app_state_schreibbar('state:material')`).
+diff --git a/docs/schalter/dokumente-cas-fiche-runbook.md b/docs/schalter/dokumente-cas-fiche-runbook.md
+--- a/docs/schalter/dokumente-cas-fiche-runbook.md
++++ b/docs/schalter/dokumente-cas-fiche-runbook.md
+@@ -38,3 +38,5 @@
+ ## Risiko
+ - Eine Fiche, deren Kettenglied **entfernt** wurde, gilt als unverändert (in der Migration genannt).
+ - Fällt der Spiegel aus, fällt der Server auf `schluessel` zurück. Das ist sicher, dann kommt es aber wieder zu mehr Kollisionen.
++
++**Profil** : nur Konten, die die ganze Liste state:dokumente lesen (Büro mit Leserecht); Mitarbeiter-Konten lesen eine Projektion und sind nicht betroffen. Beleg: `supabase/migrations/20261031022000_ext28_d2_cas_je_fiche.sql:121` (`app_state_lesbar`), `supabase/migrations/20261031022000_ext28_d2_cas_je_fiche.sql:59` (dokumente:cas).
+diff --git a/docs/schalter/glocke-keine-auferstehung-1064.md b/docs/schalter/glocke-keine-auferstehung-1064.md
+--- a/docs/schalter/glocke-keine-auferstehung-1064.md
++++ b/docs/schalter/glocke-keine-auferstehung-1064.md
+@@ -48,3 +48,5 @@
+ 
+ ## Test
+ `src/__tests__/m8-1064/glocke-garde-auferstehung-pglite.test.js` (all migrations replayed, RLS, real RPCs): GREEN 11/11; RED 2/11 with the old body in place of the migration (the md5, and the identical resend under `"an"`). Neighbouring glocke PGlite benches: 14 files, 164/164 green.
++
++**Profil** : jedes aktive Konto, das `glocke_senden` aufruft (Büro und Mitarbeiter) — der Schalter selbst kennt keine Profil-Grenze. Beleg: `supabase/migrations/20261123190000_glocke_garde_auferstehung.sql:95` (`Kein aktives Profil`), `supabase/migrations/20261123190000_glocke_garde_auferstehung.sql:248` (glocke:keine_auferstehung_1064).
+diff --git a/docs/schalter/eigen-eintrag-chats-autor.md b/docs/schalter/eigen-eintrag-chats-autor.md
+--- a/docs/schalter/eigen-eintrag-chats-autor.md
++++ b/docs/schalter/eigen-eintrag-chats-autor.md
+@@ -35,3 +35,5 @@
+ ## Bank
+ 
+ `src/__tests__/m8-nuit-1121/fuelreq-chats-garde-pglite.test.js` (6) : AN — ① richtiger Autor (Büro schreibt + markiert eigene < 30 Min., Mitarbeiter schreibt eigene) grün ; ② falscher Autor (Büro im Namen des MA, Büro markiert MA-Nachricht) 42501 ; ③ Marke > 30 Min. 42501 ; ④ Entfernen 42501. AUS = Basis ohne Migration, Byte für Byte (7 Gesten). Karte : nur `"an"`. Ohne die Migration : rot (②③④ gehen durch, Karte ohne Funktion).
++
++**Profil** : jede angemeldete Sitzung, die einen Tankbeleg-Faden schreibt: Büro als Seite „kraftstoff“, Mitarbeiter als Seite „ma“; Server-Sitzungen werden nicht geprüft. Beleg: `supabase/migrations/20261121120000_n143_fuelreq_chats_garde.sql:91` (`app_state_ma_sitzung`), `supabase/migrations/20261121120000_n143_fuelreq_chats_garde.sql:41` (eigen_eintrag.chats_autor).
+diff --git a/docs/schalter/kraftstoff-ma-doppel-lesen.md b/docs/schalter/kraftstoff-ma-doppel-lesen.md
+--- a/docs/schalter/kraftstoff-ma-doppel-lesen.md
++++ b/docs/schalter/kraftstoff-ma-doppel-lesen.md
+@@ -48,3 +48,5 @@
+ 
+ ## Nicht hier
+ W-02 (Profile nur `dateien` im Postfach : ihr Versuch wird 42501 verweigert) bleibt offen — anderer Wagen.
++
++**Profil** : nur Mitarbeiter-Sitzungen (ihre Sicht auf state:fuelreq); Büro-Profile unverändert. Beleg: `supabase/migrations/20261111429410_m2_kraftstoff_ma_doppel_lesen.sql:90` (`app_state_ma_sitzung`).
+diff --git a/docs/schalter/app-state-fileindex-dispo-eng.md b/docs/schalter/app-state-fileindex-dispo-eng.md
+--- a/docs/schalter/app-state-fileindex-dispo-eng.md
++++ b/docs/schalter/app-state-fileindex-dispo-eng.md
+@@ -108,3 +108,5 @@
+ sans effet) ; ④ avec WAISE EIN ; retour AUS ; ⑤ anon et authenticated → 42501 sur les 4 fonctions (appel réel) ; ⑥ greffes
+ uniques, sans \r, ordre WAISE → 432350 → AUS-06, md5 d'avant, rejouée = mêmes corps, sans 431440 → rien greffé ;
+ ⑦ ETAT-CIBLE ; ⑧ coût (610 entrées).
++
++**Profil** : nur Büro-Sitzungen mit bekanntem Dispo-Profil; Mitarbeiter und Server-Sitzungen unverändert. Beleg: `supabase/migrations/20261113432770_app_state_fileindex_dispo_eng.sql:114` (`app_state_ma_sitzung`), `supabase/migrations/20261113432770_app_state_fileindex_dispo_eng.sql:116` (`app_state_dispo_profil`).

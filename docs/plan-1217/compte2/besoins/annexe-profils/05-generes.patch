@@ -1,0 +1,139 @@
+diff --git a/scripts/c2-fichen/offen-pose-n.json b/scripts/c2-fichen/offen-pose-n.json
+--- a/scripts/c2-fichen/offen-pose-n.json
++++ b/scripts/c2-fichen/offen-pose-n.json
+@@ -206,7 +206,6 @@
+    "**Rückweg**"
+   ],
+   "app-state-fileindex-dispo-eng.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "app-state-key-unveraenderlich.md": [
+@@ -365,7 +364,6 @@
+    "**Rückweg**"
+   ],
+   "bestaetigung-homonyme-getrennt.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**"
+   ],
+@@ -815,7 +813,6 @@
+    "**Rückweg**"
+   ],
+   "dispo-import-alias-aus-daten.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "dispo-nachricht-grenze.md": [
+@@ -866,7 +863,6 @@
+    "**Rückweg**"
+   ],
+   "dokumente-cas-fiche-runbook.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**"
+   ],
+@@ -943,7 +939,6 @@
+    "**Rückweg**"
+   ],
+   "eigen-eintrag-chats-autor.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "eigen-eintrag.md": [
+@@ -1433,7 +1428,6 @@
+    "**Rückweg**"
+   ],
+   "glocke-dm-zurueckziehen.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "glocke-eigene-zeile-ersetzbar-1121.md": [
+@@ -1459,7 +1453,6 @@
+    "Empfehlung"
+   ],
+   "glocke-keine-auferstehung-1064.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**"
+   ],
+@@ -2108,7 +2101,6 @@
+    "**Rückweg**"
+   ],
+   "kraftstoff-ma-doppel-lesen.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "kraftstoff-ma-nachtraeglich.md": [
+@@ -2651,7 +2643,6 @@
+    "**Rückweg**"
+   ],
+   "ma-status-ehrlich.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**"
+   ],
+@@ -2764,7 +2755,6 @@
+    "Empfehlung"
+   ],
+   "material-rueckgabe-ganze-stueck.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**"
+   ],
+@@ -3349,7 +3339,6 @@
+    "Empfehlung"
+   ],
+   "planspiel-ablauf-innen-1218.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "planspiel-autopilot-netz-1217.md": [
+@@ -3372,7 +3361,6 @@
+    "Profil"
+   ],
+   "planspiel-liste-1218.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "planspiel-pupitre-1217.md": [
+@@ -3756,7 +3744,6 @@
+    "**Rückweg**"
+   ],
+   "rechte-rt-sitzung.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "rechte-rt-wieder-lesen-1204.md": [
+@@ -3801,7 +3788,6 @@
+    "**Rückweg**"
+   ],
+   "sakra-schreiben-fest.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**"
+   ],
+@@ -4060,7 +4046,6 @@
+    "**Rückweg**"
+   ],
+   "statistik-quartal-sprung.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**",
+    "Schlüssel nicht im Code"
+@@ -5147,7 +5132,6 @@
+    "Empfehlung"
+   ],
+   "zwilling-regler-schnell-1216.md": [
+-   "Profil",
+    "Empfehlung"
+   ],
+   "zwilling-rejeu-global-1204.md": [
+@@ -5202,7 +5186,6 @@
+    "Empfehlung"
+   ],
+   "zwilling-verteilung-1204.md": [
+-   "Profil",
+    "Empfehlung",
+    "**Rückweg**"
+   ],
