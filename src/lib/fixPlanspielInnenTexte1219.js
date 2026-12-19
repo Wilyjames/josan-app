@@ -16,3 +16,12 @@ export function zustandKlar(text, o = {}) {
   if (!innenTexteAn(o.karte)) return text;
   return typeof text === "string" && Object.prototype.hasOwnProperty.call(ZUSTAND_KLAR, text) ? ZUSTAND_KLAR[text] : text;
 }
+
+/** Une source non lue dont la clé n'a pas de mot allemand (quelleWort la rend telle quelle : « zzz: nicht gelesen. »)
+ *  → AN : « Eine weitere Quelle: nicht gelesen. » (jamais une clé de machine à l'écran ; rien d'inventé). AUS : tel quel. */
+export const NICHT_GELESEN_OHNE_WORT = "Eine weitere Quelle: nicht gelesen.";
+export function nichtGelesenKlar(anzeige, id, o = {}) {
+  if (!innenTexteAn(o.karte)) return anzeige;
+  const k = id == null ? "" : String(id).trim();
+  return k && anzeige === `${k}: nicht gelesen.` ? NICHT_GELESEN_OHNE_WORT : anzeige;
+}
