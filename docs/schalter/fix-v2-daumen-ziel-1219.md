@@ -9,7 +9,7 @@ V2-Karten) — am Telefon (≤ 37.5em oder grober Zeiger) werden Knöpfe, „sum
 2.75rem hoch und breit (WCAG 2.5.5, 44 CSS-px). Am Schreibtisch mit der Maus ändert sich nichts.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — la clé ne lit ni n'affiche aucune donnée.
 
-**Rückweg** : clé absente ou ≠ "an" → `daumenCss()` rend `""` et `V2Stil` (Teile.jsx) rend la feuille d'hier à l'octet
+**Rückweg** : clé absente ou ≠ "an" → `daumenCss()` rend `""` et `V2Stil` (Teile.jsx) rend la feuille d'hier, app identique à l'octet
 (`V2E_CSS`, ou `V2E_CSS + V2E_ECHT_CSS` avec les données réelles). Banc `src/__tests__/c2-zugang-daumen-1219/daumen-ziel-aus-octet.test.jsx`.
 Aucune migration, aucune donnée.
 
