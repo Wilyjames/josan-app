@@ -209,8 +209,11 @@ describe("clé AUS · règles", () => {
     tour(racine); return out;
   };
   const MOTIF = /teamUnterkunft1219/;
-  it("aucun importeur hors du dossier (src/)", () => {
-    expect(importeurs("src", MOTIF)).toEqual([]);
+  // K-TEAM-ECRAN (C3 19.12) : l'écran est le SEUL importeur admis — il a sa propre clé AUS (concept:v2_team_ecran_1219) et prouve
+  // l'octet AUS du Wochenplan réel (ansicht/teamEcran1219/__tests__/team-ecran-1219.test.jsx). Liste exacte : tout autre importeur rougit.
+  const ERLAUBT = ["src/modules/v2/ansicht/teamEcran1219/modell.js"];
+  it("aucun importeur hors du dossier (src/), sauf l'écran nommé", () => {
+    expect(importeurs("src", MOTIF)).toEqual(ERLAUBT);
   });
   it("contre-épreuve : le même parcours trouve un importeur planté, et un importeur réel d'un module voisin", () => {
     const d = mkdtempSync(join(tmpdir(), "k-r40-"));
