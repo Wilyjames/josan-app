@@ -43,7 +43,11 @@ function alteIch(key, a0) {
   } catch { return false; }
 }
 
-const SCREENS = SCHLUESSEL.map((s) => s.key);
+// I149 : les deux clés MAÎTRES (population, pilote par profil) sont au plan (liste exacte = fiches, C2-ROUGES-BASE 89098e31c3) mais
+// ne sont pas des écrans : les poser à « population » / « pilot » dans les boucles écraserait leur « an » (porte jamais ouverte,
+// offen = 0, et le cas Mitarbeiter passait à vide). Elles restent au plan et gardent leur rôle de clé maître (assertions ci-dessous).
+const MAITRES = [POPULATION_SCHALTER, PROFIL_SCHALTER];
+const SCREENS = SCHLUESSEL.map((s) => s.key).filter((k) => !MAITRES.includes(k));
 const AKTEURE = [undefined, null, "", "chefin", "mitarbeiter", { drole: "master" }, { droles: ["einsatzleiter", "chefin"] },
   { drole: "mitarbeiter", maId: "m1", email: "ma@x" }, { droles: [] }, { drole: "fuhrpark", email: "f@x" }, { drole: "lohn" }];
 function karten() {
@@ -139,6 +143,14 @@ describe("I147 · ③ contre-épreuves (règles d'accès)", () => {
     karte(k);
     for (const a of ["mitarbeiter", { drole: "mitarbeiter", maId: "m1", email: "ma@x" }, { droles: ["mitarbeiter"], email: "ma@x" }])
       for (const s of SCREENS) expect(v2SichtbarFuerIch(s, a)).toBe(false);
+  });
+  it("clés maîtres : au plan, hors des écrans, sans écran (MOTOR) — les boucles ne les écrasent jamais", () => {   // I149
+    // au plan dès que leur fiche y est (pilot_profil : 89098e31c3 ; population : liste pilote c2-int-pilot-liste-1219-tete) ; alors MOTOR
+    const drin = MAITRES.filter((m) => EINTRAG(m));
+    expect(drin).toContain(PROFIL_SCHALTER);
+    for (const m of drin) expect(EINTRAG(m).sieht, m).toEqual([]);
+    for (const m of MAITRES) expect(SCREENS, m).not.toContain(m);
+    expect(SCREENS.length).toBe(SCHLUESSEL.length - drin.length);
   });
   it("la population restreint, elle n'élargit pas : jamais ouvert à un profil que la porte pilot refuse", () => {
     tag("2026-12-22T10:00:00Z");
