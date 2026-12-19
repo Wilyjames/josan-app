@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import {
   VOREINSTELLUNG, revisionVon, reihenBegrenzen, lastKontrolleEingestellt, lektionAnlegenEingestellt,
   nachtAbfahrtLektionEingestellt, lektionenFaellig, LEKTION_SIGNAL,
@@ -12,6 +12,10 @@ import { lastKontrolle, nachtAbfahrtLektion } from "../lektionPruefung.js";
 import { lektionAnlegen } from "../lektion.js";
 import { berlinMinuten, berlinTeile } from "../../kern/zeit.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
+// I158i : pathspecs de paie, copie exacte de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:15 (PAIE_AUSSCHLUSS), règle C1 07:44Z.
+const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
+  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
+  ":(exclude,glob)**/maLohnSicht.js"];
 
 const RACINE = resolve(__dirname, "../../../../..");
 const lire = (p) => readFileSync(resolve(RACINE, p), "utf8");
@@ -97,7 +101,7 @@ describe("concept 15.2 — la fiche d'une leçon, eingestellt", () => {
 
 describe("concept 15.1 / 15.2 — clé AUS = app identique, fiche, pureté", () => {
   it("aucun fichier de l'app n'importe voreinstellung.js (clé AUS : rien ne change à l'octet)", () => {
-    const treffer = execSync("git grep -l voreinstellung -- src || true", { cwd: RACINE, encoding: "utf8" })
+    const treffer = (() => { try { return execFileSync("git", ["grep", "-l", "voreinstellung", "--", "src", ...PAIE_AUSSCHLUSS], { cwd: RACINE, encoding: "utf8" }); } catch { return ""; } })()
       .split("\n").filter((f) => f && f.includes("gedaechtnis") && !f.includes("__tests__") && !f.endsWith("voreinstellung.js"));
     expect(treffer).toEqual([]);
   });

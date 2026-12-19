@@ -6,10 +6,15 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync as readdirRoh, readFileSync, statSync } from "node:fs";
 import * as Z from "../index.js";
 import * as G from "../genau.js";
 import { berlinMinuten, schichtSegment } from "../../kern/zeit.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const readdirSync = (d, o) => readdirRoh(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`));
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const ZEIT = resolve(HIER, ".."), SRC = resolve(ZEIT, "../../..");

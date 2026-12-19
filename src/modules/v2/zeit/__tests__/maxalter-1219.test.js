@@ -1,13 +1,18 @@
 // C2-MAXALTER (compte 2, lot F6, 19.12.2026) — concept 13.3 « Périmée » et 5.3 « durée de validité » : la proposition par
 // défaut de maxAlter (LISTE-RESTE-V2-1218 §H) pour les 15 sources, lue depuis la table GÉNÉRÉE
 // docs/v2-1216/quellen/maxalter.gen.json (scripts/c2-maxalter/maxalter.mjs). Aucune activation : rien dans src/ ne lit la table.
-import fs from "node:fs";
+import fsRoh from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect } from "vitest";
 import { QUELLEN } from "../../anschluss/quellen.js";
 import { quellenZeit } from "../../anschluss/quellenZeit.js";
 import { quelleBewerten } from "../zeitachse.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const fs = { ...fsRoh, readdirSync: (d, o) => fsRoh.readdirSync(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`)) };
 
 const WURZEL = process.cwd();
 const TABELLE = path.join(WURZEL, "docs/v2-1216/quellen/maxalter.gen.json");

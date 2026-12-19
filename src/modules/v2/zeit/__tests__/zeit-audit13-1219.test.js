@@ -1,9 +1,14 @@
 // Banc C2-AUDIT-13 (lot F25) — seulement les écarts du rapport docs/plan-1217/audit/AUDIT-13.md (concept 13.1, 13.3, 13.4).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync as readdirRoh, statSync } from "node:fs";
 import { join } from "node:path";
 import * as A from "../audit13.js";
 import * as G from "../genau.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const readdirSync = (d, o) => readdirRoh(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`));
 
 const MIN = (iso) => Math.floor(Date.parse(iso) / 60000);
 const JETZT = MIN("2026-12-15T00:40:00Z");   // Di 15.12.2026 01:40 Berlin
