@@ -24,7 +24,8 @@ export const NICHT_GELESEN = "nicht gelesen";
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const KEIN_RECHT = "Keine Berechtigung für diese Ansicht: hier wird nichts angezeigt.";
 export const TABELLE = "n3_prognose_ist";
-export const PROFILE = Object.freeze(["chefin", "master"]);
+export const LEITUNG = Object.freeze(["chefin", "master"]);   // I146f : liste NOMMÉE comme celles de rollen-recht-1219 ⑤ (= _innen.js LEITUNG, porteurs de sonder.vollzugriff)
+export const PROFILE = LEITUNG;
 export const WOCHEN_ZURUECK = 12;
 export const MAX_ZEILEN = 500;
 
@@ -35,7 +36,7 @@ export const prognoseEchtAn = () => an(V2_PROGNOSE_ECHT) && an(ECHTE_DATEN);
 export function darf(profil) {
   const p = String(profil || "").trim();
   if (!p || p === "mitarbeiter") return false;
-  try { return rechtOderListe1219("sonder.vollzugriff", p, PROFILE); } catch { return false; }
+  try { return rechtOderListe1219("sonder.vollzugriff", p, LEITUNG); } catch { return false; }
 }
 
 const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
