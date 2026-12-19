@@ -1,7 +1,7 @@
 # I164 — C2-CONSTATS-REPLI : les constats d'I149e tranchés (19.12.2026)
 
-Branche `reprise/c2-seul-constats-repli-1219`, sur la tête d'essai `reprise/pose-1218-n-essai` @ 9cceb27ef3 (+ les bancs
-I149e 7beeed01b9 repris tels quels, auteur COMPTE2). Règle C1 : echte_daten AN → sans source « nicht gelesen » / « nicht
+Branche `reprise/c2-seul-constats-repli-1219-b`, sur la tête d'essai `reprise/pose-1218-n-essai` @ a2b2f83018 (I149e et I159
+y sont déjà ; première livraison sur 9cceb27ef3 : `reprise/c2-seul-constats-repli-1219` @ 9469863761, remplacée par celle-ci). Règle C1 : echte_daten AN → sans source « nicht gelesen » / « nicht
 gemessen », jamais un faux « réel », jamais un zéro ni une affirmation favorable inventés.
 Règle de tri : auteur du code (git blame) COMPTE2 hors zone interdite → correctif c2 ; sinon (Claude/REPRISE = compte 1, ou
 zone interdite) → patch ici. Aucun fichier de paie ouvert ; aucun fichier épinglé touché ; aucune migration.
@@ -72,6 +72,17 @@ Le test « CONSTAT I159 » d'I149e (`echt-i149e-vergleich-1219.test.jsx`) passe 
 - Arbre jetable (patchs C1 appliqués) : 105 fichiers, mêmes rouges préexistants seulement ; `vt2609/welt/_orakel-ableiten`
   est « skipped » par construction (`describe.skipIf(MODUS…)`, générateur hors banc), à l'identique sur la tête.
 - Build factice (toutes les VITE_SUPABASE_* = https://faux.supabase.co) : 169 assets, seul hôte supabase : faux.supabase.co.
+
+## Relivraison sur a2b2f83018 (règle C1 06:35Z)
+- `git diff a2b2f83018 HEAD` fichier par fichier : seuls les fichiers du lot ; 0 ligne « lohn » retirée.
+- `v2/__tests__/c2-cles-2bis-1219.test.js` : version de la tête gardée (borne --since, garde /^lohn/), + la clé
+  `fix:v2_constats_repli_1219` seule (65 → 66) ; `fichenIndex.json` régénéré par `scripts/zwilling-fichen-index.mjs` (+ la clé seule).
+  Reste rouge comme sur la tête propre : la fiche `fix-assistent-ma-abwesend-1219.md` (I150e) n'est pas dans la liste.
+- 61 fichiers × UTC/Berlin (bancs du lot, aus-octet-global, recettes Chromium 24/24 et 6/6) : tous verts sauf ce rouge préexistant.
+- 71 bancs de pureté × UTC/Berlin : verts sauf 3, rouges à l'identique sur la tête propre a2b2f83018 : `arbeit/schalter-reinheit`
+  (`c2-regles-ecran-app-1219` importe v2/arbeit), `gedaechtnis/reinheit` (`c2-echt-r-serie-1219` importe le lot),
+  `architektur-16-1-2` (arête « propagation », sortie identique à celle de la tête ; `repli` n'y apparaît pas).
+- Build factice : 170 assets, seul hôte faux.supabase.co. Patchs C1 : s'appliquent sur a2b2f83018, preuve 13/13 UTC, 13/13 Berlin.
 
 ## Hors lot, vu en passant (non corrigé)
 - `szenario/aenderung.js` `annahmenAB` : son texte « A: N Std. bereit, … » est chiffré sans regarder les sources ; sans source,
