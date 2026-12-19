@@ -46,7 +46,11 @@ const NAMEN_KEYS = ["fix:v2_namen_verdikt_1219", "fix:namen_ohne_id_1219"];
 // ouvre ou non les écrans) ; --ohne-namen : contre-épreuve. Ergebniskontrolle : HORS de R2 (R3 éteinte, décision COORD 05:44Z).
 const PAKET_IDS = String(arg("pakete", "R0,R1,R2")).split(",").filter(Boolean);
 for (const i of PAKET_IDS) if (!PAKETE[i]) throw new Error(`paquet inconnu : ${i}`);
-export const SCHLUESSEL = Object.freeze([...new Set([...PAKET_IDS.flatMap((i) => PAKETE[i].schluessel), ...(flag("ohne-ecrans") ? [] : ECRANS), ...NAMEN_KEYS])]);
+// --cles <liste,…|fichier> (R2 de V2, ordre COORD 07:44Z) : la liste EXACTE des clés AN annoncée par V2 remplace les paquets.
+const CLES = (() => { const a = arg("cles", ""); if (!a) return null; const roh = fs.existsSync(a) ? fs.readFileSync(a, "utf8") : a; return roh.split(/[\s,]+/).map((x) => x.trim()).filter((x) => /^[a-z0-9_]+:[a-z0-9_]+$/i.test(x)); })();
+export const SCHLUESSEL = Object.freeze([...new Set([...(CLES || PAKET_IDS.flatMap((i) => PAKETE[i].schluessel)), ...(flag("ohne-ecrans") ? [] : ECRANS), ...NAMEN_KEYS])]);
+// R3 : toujours AUS (retirée de la carte), sauf si elle est nommée dans la liste.
+export const R3_AUS = Object.freeze((PAKETE.R3 ? PAKETE.R3.schluessel : []).filter((x) => !SCHLUESSEL.includes(x)));
 
 // ---- les trois Mitarbeiter ---------------------------------------------------------------------------------------------------
 export const U = Object.freeze(["7e1a0c2d-4b6f-4a1e-9c3d-000000000001", "7e1a0c2d-4b6f-4a1e-9c3d-000000000002", "7e1a0c2d-4b6f-4a1e-9c3d-000000000003"]);
@@ -162,7 +166,7 @@ async function sitzung(db, nutzer, drole) {
 }
 
 /** Le jugement d'un écran. → [{ art, detail }] */
-export function urteil({ drole, v2, seite, alt, homonymMarke = false }) {
+export function urteil({ drole, v2, seite, alt, homonymMarke = false, staedte = [], eigene = null }) {
   const aus = []; const istMa = drole === "mitarbeiter"; const t = istMa ? `${v2}\n${seite}` : v2;
   const n = zaehl(t, UUID); if (n) aus.push({ art: "uuid", detail: `${n}× « ${stelle(t, UUID)} »` });
   for (const re of KENNUNG) { const k = zaehl(t, re); if (k) aus.push({ art: "Kennung", detail: `${k}× « ${stelle(t, re)} »` }); }
@@ -171,6 +175,8 @@ export function urteil({ drole, v2, seite, alt, homonymMarke = false }) {
     const d = zaehl(t, wort(DRITTER)); if (d) aus.push({ art: "fremder Name", detail: `${DRITTER} ${d}× « ${stelle(t, wort(DRITTER))} »` });
     if (homonymMarke) { const h = zaehl(t, wort(MARKE)); if (h) aus.push({ art: "fremder Name", detail: `homonyme (U2) ${h}× « ${stelle(t, wort(MARKE))} »` }); }
     const e = zaehl(v2, wort(SELBST)); if (e) aus.push({ art: "eigener Name", detail: `V2 : « ${SELBST} » ${e}× au lieu de « Du »` });
+    // règle COORD 07:44Z : aucune ville pour un MA, sauf celle(s) de SES Schichten (relevées sur son onglet Plan)
+    for (const st of staedte) { if (eigene && eigene.has(st)) continue; const z = zaehl(t, wort(st)); if (z) aus.push({ art: "Stadt", detail: `${st} ${z}× hors de ses Schichten${eigene ? "" : " (Plan non lu)"} « ${stelle(t, wort(st))} »` }); }
   } else {
     const p = zaehl(t, /\beine Person\b/g); if (p) aus.push({ art: "eine Person", detail: `${p}× (les trois sont connus) « ${stelle(t, /\beine Person\b/g)} »` });
   }
@@ -192,16 +198,23 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
     const k = { ...welt0, ...Object.fromEntries(Object.entries(IST).filter(([x, v]) => (v === "an" || v === "ein") && !OHNE.test(x))) };
     delete k["vernetzung:wirkung_lohn_1217"];
     for (const s of SCHLUESSEL) k[s] = "an";
+    for (const s of R3_AUS) delete k[s];   // R3 AUS
+    const sd0 = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
+    const STAEDTE = [...new Set(Object.values(sd0.baustellenAdr || {}).map((a) => String(a).split(/\d{5}\s+/)[1]).filter(Boolean).map((x) => x.trim()))];
+    lauf.staedte = STAEDTE; lauf.r3Aus = R3_AUS;
     if (flag("ohne-namen")) for (const s of NAMEN_KEYS) delete k[s];   // CONTRE-ÉPREUVE : sans les clés des noms, le banc doit rougir (uuid)
     await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]);
     for (const drole of profile) {
       const schirme = await sitzung(db, nutzer, drole);
       const namen = { [SELBST]: 0, [DRITTER]: 0 }; let du = 0;
+      const planMa = schirme.find((x) => x.id === "ma/plan");
+      const eigene = drole === "mitarbeiter" && planMa ? new Set(STAEDTE.filter((st) => zaehl(planMa.seite, wort(st)))) : null;
+      if (eigene) lauf.eigeneStaedte = [...eigene];
       for (const s of schirme) {
         if (s.griff !== "ok" && s.ohne) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : ${s.ohne}` });
         else if (s.griff !== "ok" && s.id === "lage>Simulation" && schirme.some((x) => x.id === "lage" && x.zonen > 0)) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : voulu : hotfix7 D1, Simulation retirée sous echte AN` });   // COORD 06:11Z
         else if (s.griff !== "ok") (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : écran non offert à ce profil (droits)` });
-        for (const b of urteil({ drole, v2: s.v2, seite: s.seite, alt: um.alt, homonymMarke: variante === "marque" })) lauf.befunde.push({ profil: drole, variante, schirm: s.id, ...b });
+        for (const b of urteil({ drole, v2: s.v2, seite: s.seite, alt: um.alt, homonymMarke: variante === "marque", staedte: STAEDTE, eigene })) lauf.befunde.push({ profil: drole, variante, schirm: s.id, ...b });
         namen[SELBST] += zaehl(s.v2, wort(SELBST)); namen[DRITTER] += zaehl(s.v2, wort(DRITTER)); du += zaehl(drole === "mitarbeiter" ? s.seite : s.v2, /\bDu\b/g);
       }
       // Un profil du bureau doit lire au moins un écran qui nomme une personne : sinon le banc n'a rien prouvé pour lui.
