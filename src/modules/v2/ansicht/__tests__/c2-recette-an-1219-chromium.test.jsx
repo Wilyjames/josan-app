@@ -48,7 +48,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile }); window.__porteLeer = () => ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function");   // I149 : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme leurs fichiers le font ; buendeln ne réécrit que « from "src/ » : un import nu (« import "src/…" ») reste non résolu sans erreur, la porte reste vide (tafel, nachweis, pilot absents) — d'où les imports nommés (remède I146) ; assertion « écran monté » ci-dessous
+import * as __faulModul from "src/components/FaulerBildschirm.jsx"; import * as __rechteModul from "src/lib/rechte.js"; import * as __sichtModul from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faulModul.faul, hatRecht: __rechteModul.hatRecht, meineProfile: __sichtModul.meineProfile }); window.__faulTyp = typeof appTorTeil("faul"); window.__porteLeer = () => ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function");   // I149 : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme leurs fichiers le font ; buendeln ne réécrit que « from "src/ » : un import nu (« import "src/…" ») reste non résolu sans erreur, la porte reste vide (tafel, nachweis, pilot absents) — d'où « import * as » (I157e, au lieu des imports nommés du remède I146) ; assertion « écran monté » ci-dessous
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -180,6 +180,9 @@ describe("C2-RECETTE-AN · toutes les clés c2 AN ensemble · 7 hôtes V2 × 390
     if (!c.browser) return ctx.skip(c.grund);
     const { page } = await oeffnen({ breite: 1440, dunkel: false });
     expect(await page.evaluate(() => window.__porteLeer())).toEqual([]);
+    expect(await page.evaluate(() => typeof window.__faulTyp === "undefined" ? null : window.__faulTyp)).toBe("function");   // I157e : faul est une fonction
+    await page.evaluate(([s, d]) => window.__zeigen(s, d), [HOSTS[0][1], PROFILE[0]]); await page.waitForTimeout(300);
+    expect((await page.evaluate(() => document.getElementById("wurzel").innerText)).trim().length, "I157e : écran monté, non vide").toBeGreaterThan(0);
     await page.context().close();
   });
   for (const [titel, szene, zonen] of HOSTS) for (const drole of PROFILE) {

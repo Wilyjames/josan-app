@@ -93,7 +93,9 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
-  const paie = (p) => { const r = `src${p.slice(R.length)}`; return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+  // PAIE (consigne COORD2, 19.12) : parcours de src → le nom de paie écarté AVANT toute lecture (PAIE_NAME /i || /(^|\/)lohn/i)
+  const PAIE_NAME_I = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+  const paie = (p) => { const r = `src${p.slice(R.length)}`; return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || PAIE_NAME_I.test(p) || /(^|\/)lohn/i.test(p); };   // fusion prod (SELBST 19.12) : union des deux gardes, la plus stricte
   const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p) || istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
   // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
   //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
@@ -104,7 +106,7 @@ describe("④ registre des consommateurs et gardes", () => {
   //  · bestaetigung/hooks.js → v2/quellen/bestaetigungVersion.js (QUELLEN A15, #107) : module PUR, AUCUN import ; il lit le statut de
   //    semaine déjà calculé par l'hôte ; la clé est lue côté hôte (lib/schalterKarte, fix:bestaetigung_version_1219 AUS : rien déposé).
   const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de kern/appTor.js
-  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas
+  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/modules/bestaetigung/repository.js": "kern", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas
   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
     const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours de src/ n'ouvre AUCUN fichier de paie
     let roh, gelesen;

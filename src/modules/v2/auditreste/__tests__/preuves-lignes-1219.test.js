@@ -55,16 +55,16 @@ const PREUVES = [
   ["AUDIT-18-20.md", "sechs-versuche.test.js:190", "l0/__tests__/sechs-versuche.test.js", 190, "(R46–R47)"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:205", "l0/__tests__/sechs-versuche.test.js", 205, "② L0 R46"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:212", "l0/__tests__/sechs-versuche.test.js", 212, "② L0 R47"],
-  ["AUDIT-18-20.md", "zeit.test.js:202", "zeit/__tests__/zeit.test.js", 202, "13.5 / R55"],   // tête n 492ef8c0d9 : +1 ligne (I138b)
+  ["AUDIT-18-20.md", "zeit.test.js:212", "zeit/__tests__/zeit.test.js", 212, "13.5 / R55"],   // tête n 492ef8c0d9 : +1 ligne (I138b)
   // 2e passage : les 4 références hors des 16, puis le balayage de tous les rapports (AUDIT-00-01).
   ["AUDIT-08.md", "strategie.js:59", "ziel/strategie.js", 59, "NICHT_GEMESSEN"],
   ["AUDIT-14-15.md", "wiederaufnahme.js:38-54", "ausfuehrung/wiederaufnahme.js", 38, "export function teilStand"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:57", "l0/__tests__/sechs-versuche.test.js", 57, "(R01, R37–R39)"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:73", "l0/__tests__/sechs-versuche.test.js", 73, "② L0 R37"],
-  ["AUDIT-13.md", "zeit.test.js:167-213", "zeit/__tests__/zeit.test.js", 167, "it(\"13.1"],
-  ["AUDIT-13.md", "zeit.test.js:167-213", "zeit/__tests__/zeit.test.js", 213, "it(\"13.6"],
-  ["AUDIT-13.md", "zeit.test.js:172", "zeit/__tests__/zeit.test.js", 172, "it(\"13.2"],
-  ["AUDIT-13.md", "zeit.test.js:202", "zeit/__tests__/zeit.test.js", 202, "13.5 / R55"],
+  ["AUDIT-13.md", "zeit.test.js:177-223", "zeit/__tests__/zeit.test.js", 177, "it(\"13.1"],
+  ["AUDIT-13.md", "zeit.test.js:177-223", "zeit/__tests__/zeit.test.js", 223, "it(\"13.6"],
+  ["AUDIT-13.md", "zeit.test.js:182", "zeit/__tests__/zeit.test.js", 182, "it(\"13.2"],
+  ["AUDIT-13.md", "zeit.test.js:212", "zeit/__tests__/zeit.test.js", 212, "13.5 / R55"],
   // tête n 492ef8c0d9 (I138b) : NIVEAUX / aktionUndErgebnis partis dans kern/vertrag.js (7d2cd7fc6b) → tauschStand remonte de 15 lignes
   ["AUDIT-14-15.md", "wirkung.js:41-52", "ausfuehrung/wirkung.js", 41, "export function tauschStand"],
   ["AUDIT-00-01.md", "ziel/gewinn.js:24-46", "ziel/gewinn.js", 24, "export function gewinnRechnen"],

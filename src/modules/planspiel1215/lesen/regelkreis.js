@@ -50,6 +50,9 @@ export const REGELN_PROFILE = Object.freeze(["master", "chefin"]);
 /** Les clés lues ici (jamais une clé interdite du contrat). */
 export const Q1_SCHALTER = "zwilling:q1_konzept_1213";
 export const ESKALATION_SCHALTER = "zwilling:eskalation_1204";
+// FIX 1219 (COORD2 11:52Z, 167 décisions en prod) : clé AN, le catalogue des Drähte est construit sur la carte read_from (q.karte, valeurs « an »),
+// comme verbindungenSicht (netzVerbindungen.js) et geschichten.js ; AUS : q.schalter, l'écran d'hier à l'octet.
+export const FIX_DRAEHTE_KATALOG_SCHALTER = "fix:planspiel_draehte_katalog_1219";
 
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
@@ -362,7 +365,7 @@ export function drahtZahlen(katalog, zeilen) {
 }
 
 function draehteTeil(q, ctx, out) {
-  const katalog = drahtKatalogFuer(q.schalter);
+  const katalog = drahtKatalogFuer(istObj(q.karte) && q.karte[FIX_DRAEHTE_KATALOG_SCHALTER] === "an" ? q.karte : q.schalter);   // FIX 1219 (clé AUS) : q.schalter = { clé des Abläufe: booléen } ne nomme aucune clé des Drähte → le catalogue sans ses extensions
   const quelle = "RPC tagesbericht_draehte_lesen";
   const darf = ctx.profil === "chefin";   // « Nur die Geschäftsführung entscheidet über Verbindungen. »
   const z = Array.isArray(q.draehte) ? drahtZahlen(katalog, q.draehte) : null;
