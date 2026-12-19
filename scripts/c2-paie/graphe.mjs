@@ -72,7 +72,7 @@ export function source(ref) {
     const m = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l);
     if (m) blobs.set(m[2], m[1]);
   }
-  return { nom: ref, existe: (rel) => blobs.has(rel), lire: (rel) => lireBlob(blobs.get(rel)) };
+  const paieDa = new Map(), paieExiste = (rel) => { if (!paieDa.has(rel)) { let ok = false; try { git("rev-parse", "-q", "--verify", `${ref}:${rel}`); ok = true; } catch { /* absent */ } paieDa.set(rel, ok); } return paieDa.get(rel); };   /* garde de suite : ls-tree tait les noms de paie → existence par le NOM (rev-parse), contenu jamais lu */  return { nom: ref, existe: (rel) => blobs.has(rel) || (estPaie(rel) && paieExiste(rel)), lire: (rel) => lireBlob(blobs.get(rel)) };
 }
 const CACHE = new Map();
 function lireBlob(sha) {

@@ -154,12 +154,20 @@ Le bouchon vite NEUTRE reste actif par défaut (la garde n'est pas allégée). C
 | Cause | Bancs |
 |---|---|
 | **rouge-garde, cause = bouchon** (du code hors paie consomme au chargement une donnée exportée par la paie) | tutorial-moteur-monde-chapitres, vernetzung/pont, hf17/ln-nur-auf-wunsch, chiffres-einsatz-1215 ; bugs947/l07/L07-FICHES-monat, lauf4/audit-0911-glocke, banc-kraftstoff-erinnern-zweites-onglet, gs0-d1, gs0-d2-les-deux-portes, gs0-d2-une-annotation, lesung-portes, m4-rejeu, rueckweg-im-passage, sim5-unterkunft-el-prime ; lauf4/imports-pass, s2-zeitbefund, kontrollen ⑤ (darfSchreiben → kontoProfile), qcm-b6-drehbuch-vier-augen, t10-gs-rueckweg |
-| **rouge-garde, cause = paie cachée** (ce qui ne vit que dans la paie n'est plus vu) | lauf4/woche3 ⑩ (ancres kondition.*, lohn.*, vorschuss-* des écrans de paie) ; leser-anker, -poser, -tragen, -uebertragen (faute dite par I154l : vorschuss-summe-abgezogen) ; v2/pilot/pilot-1218 (contre-épreuve sur les noms de git ls-files) |
-| **banc de PAIE mal nommé** (à RECETTE) | lauf4/gs0-d2-l-homme-nomme-en-prose-sous-le-mauvais-champ |
-| **rouge ANTÉRIEUR, sans lien** | perf/ma-weg-direkt ① (barrels V2 : 5f7329c9d2 signaleTor.js:12, 3e6990b171 maEcht.js:10) |
+| **rouge-garde, cause = paie cachée** (ce qui ne vit que dans la paie n'est plus vu) | lauf4/woche3 ⑩ (ancres kondition.*, lohn.*, vorschuss-* des écrans de paie) |
+| **paie – non exécutable hors propriétaire** (le banc ne prouve rien sans ouvrir la paie ; pas corrigé, COORD 09:16Z (2)) | lauf4/anc-decision-c-ankerquelle-testid (lit LohnabzuegeTab.jsx, BueroKalender.jsx, LohnBereich.jsx) ; lauf4/gs0-d2-l-homme-nomme-en-prose-sous-le-mauvais-champ (banc de paie, liste RECETTE) |
+| **rouge ANTÉRIEUR, sans lien** (rouge aussi sur acc4708ade sans garde) | perf/ma-weg-direkt ① (barrels V2 : 5f7329c9d2 signaleTor.js:12, 3e6990b171 maEcht.js:10) ; lauf4/leser-anker-poser ⑬ (artefact périmé : compteurs d'ancres ; non regénéré sous la garde) |
 
 Lectures nommées corrigées (paie écartée avant lecture, comptée hors relevé) : `scripts/v10/lauf4/torort.mjs` (art « paie »),
 `lauf4/kontrollen.test.js` ⑦, `lauf4/woche3.test.js` ⑨.
+
+Réglés sans relâcher la garde :
+- `scripts/c2-paie/graphe.mjs` : la garde tait les noms de paie dans `git ls-tree` ; l'existence d'un fichier de paie dans la base se lit
+  par son NOM (`git rev-parse -q --verify ref:chemin`), le contenu n'est jamais lu → paie-garde-graphe-1219 9/9 (27 faux « import nouveau » disparus).
+- `v2/pilot/pilot-1218` (COORD 09:16Z (b)) : la présence de paie sous src/ se prouve par `existsSync` sur des noms connus (woche.js,
+  src/modules/lohn) ; la contre-épreuve PAIE_AUSSCHLUSS est gardée → 17/17.
+- `lauf4/leser-anker`, `-tragen`, `-uebertragen` (COORD 09:16Z (3)) : l'ancre lohn-abzuege-vorschuss (lue « vorschuss-summe-abgezogen »)
+  est exclue PAR SON NOM, commentaire « preuve dans la paie, non vérifiable – décision COORD 09:16Z » ; rien n'est figé dans un instantané.
 
 ## 6. Audit des bancs (en cours)
 
