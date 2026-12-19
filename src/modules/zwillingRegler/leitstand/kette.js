@@ -17,7 +17,7 @@
 //     Soll tenu 4 semaines, signal « nie erreicht » ; le Soll des profils descend du Soll général.
 // ============================================================
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 53
-import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js"; import { wirkungDatumAn, wocheMerken } from "../q6/wirkungDatum.js";
+import { ketteSchaetzen, istSchaetzung } from "../messung/schaetzung.js"; import { wirkungDatumAn, wocheMerken } from "../q6/wirkungDatum.js"; import { q6KorrelationAn, montagKanonisch } from "../q6/q6Korrelation.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
@@ -309,14 +309,14 @@ export function ketteVoll(weeks, opt = {}) {
 // ------------------------------------------------------------
 /** Les parts hebdomadaires (maillon / maillon 1) depuis les lignes zwilling_kette_woche : { [nr]: [part…] } (anciennes d'abord). */
 export function anteileAusHistorie(zeilen = []) {
-  const jeWoche = new Map();
+  const jeWoche = new Map(); const q6v2 = q6KorrelationAn();   // K-Q6 1219 : sous la clé, une semaine = sa semaine ISO avec l'année
   for (const z of Array.isArray(zeilen) ? zeilen : []) {
-    if (!z || !isoOk(z.montag)) continue;
-    const w = jeWoche.get(z.montag) || {};
+    if (!z || !isoOk(z.montag)) continue; const mo = q6v2 ? montagKanonisch(z.montag) : z.montag;
+    const w = jeWoche.get(mo) || {};
     w[Number(z.glied)] = num(z.stunden);
-    jeWoche.set(z.montag, w);
+    jeWoche.set(mo, w);
   }
-  const out = {}; const datum = wirkungDatumAn();
+  const out = {}; const datum = q6v2 || wirkungDatumAn();
   for (const [montag, w] of [...jeWoche].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     const basis = w[1];
     if (!(basis > 0)) continue;
