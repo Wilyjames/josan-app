@@ -809,3 +809,18 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 - REBASE : P-39 → compte 2 ; P-43 → DOSSIER ; P-44 → après la fusion I157→I156.
 - reprise/selbst-d2-stopp-deckel-1219 d9b3d27627 : PÉRIMÉE, remplacée par la branche unique SELBST d124.
 
+### A-oublis-0558 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~05:58Z) — V2-RACCORD, essai 9cceb27ef3
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/c2-seul-bancs-froids-1219 | 826b06371e | LIVRER → P-49 |
+| reprise/recette-echt-r02-1219 | 4b2f336b28 | LIVRER → P-50 |
+| reprise/selbst-a23-garde-1219 | 79de709738 | LIVRER → P-51 |
+| reprise/c2-seul-referenzen20-1219 | 5007ac108d | LIVRER → P-52 |
+| reprise/planspiel3-innen-form-1219 | e6c90d0126 | LIVRER → P-53 |
+| reprise/rouges-probe-fest-1219 | 76c580d24f | LIVRER → P-54 |
+| reprise/c2-seul-echt-2-7-1219 | 7beeed01b9 | LIVRER → P-55 |
+| reprise/c2-seul-signale-anker-1219 | 49f9aa4f70 | DOCS → LIVRER P-56 |
+| reprise/c2-aus-octet-global-1219-tete2 | bbbcc89a33 | LIVRER après rebase → P-57 |
+| reprise/mz-namen-rallumage-1219 | 47c887900e | WIP MZ (tête « WIP banc noms sur données réelles ») — pas de numéro |
+
