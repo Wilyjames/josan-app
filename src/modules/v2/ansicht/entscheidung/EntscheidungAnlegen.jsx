@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
 import { hatRecht } from "../../../../lib/rechte.js";
-import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA)
+import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA) ; A63 : la liste du bureau, injectée dans speicher.js (pur)
 import { gestenAlle } from "../../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, stufeHandeln, neinSagen } from "../../../../lib/vernetzung/ausfuehren.js";
 import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn, neuPruefenText } from "../../dossier/speicher.js";
@@ -58,7 +58,7 @@ export const ECHTE_DIENSTE = Object.freeze({
   nein: (a, grund) => neinSagen(a, grund, AUFTRAG_PORTEN),
   lesung: echteLesung,
   jetzt: () => Date.now(),
-  buero: zwillingBuero,
+  buero: zwillingBuero, bueroProfile: BUERO_PROFILE,
 });
 
 /** Le branchement de l'hôte : rien quand la clé est AUS, que le profil n'a pas le droit « ansicht.entscheidungen », ou
@@ -81,7 +81,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   const wahl = gestenWahl(dienste.gesten());
   const g7 = vorpruefungAn(karte);
   const lesen = async () => {
-    const r = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: dienste.buero });
+    const r = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
     setListe(r.lief ? r.dossiers.filter((d) => d && d.phase === "gespeichert") : { fehler: true });
   };
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -92,7 +92,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
     const anschluss = await dienste.lesung();
     const b = dossierBauen(form, { stichtag: Math.floor(dienste.jetzt() / 60000), verantwortlich: "Büro", anschluss, erlaubt: wahl.map((g) => g.id) });
     if (!b.ok) { setMeldung({ fehler: true, text: b.fehler }); return; }
-    const r = await dossierSpeichern(b.dossier, { gesten: b.gesten, rpc: dienste.rpc, karte, buero: dienste.buero });
+    const r = await dossierSpeichern(b.dossier, { gesten: b.gesten, rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
     if (!r.lief) { setMeldung({ fehler: true, text: grundText(r) }); return; }
     setMeldung({ fehler: false, text: "Dossier gespeichert." });
     setForm(leer());
@@ -100,11 +100,11 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   });
   const relesen = async () => versionenAus(await dienste.lesung());
   const neuPruefen = (d) => tun(async () => {
-    const v = await vorpruefen(d, { relesen, rpc: dienste.rpc, karte, buero: dienste.buero });
+    const v = await vorpruefen(d, { relesen, rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
     setPruefung((p) => ({ ...p, [d.id]: v.lief && v.gueltig ? "Quellen unverändert." : neuPruefenText(v) }));
   });
   const waehlen = (d, o) => tun(async () => {
-    const r = await entscheiden(d, o.id, { handeln: dienste.handeln, rpc: dienste.rpc, karte, relesen, nein: dienste.nein, buero: dienste.buero });
+    const r = await entscheiden(d, o.id, { handeln: dienste.handeln, rpc: dienste.rpc, karte, relesen, nein: dienste.nein, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
     if (r.lief) setMeldung({ fehler: false, text: WIRKUNG_TEXT[r.wirkung] || "Entschieden." });
     else if (r.grund === "neu_pruefen") setMeldung({ fehler: true, text: neuPruefenText(r.vorpruefung) });
     else setMeldung({ fehler: true, text: grundText(r) });
