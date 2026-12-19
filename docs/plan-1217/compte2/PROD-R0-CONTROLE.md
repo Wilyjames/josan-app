@@ -4,7 +4,7 @@
 **ALERTE PROD (plantage, sans Kopie ni fuite)** : avec R0+R1 (la prod depuis 06:32Z), l'écran **Ausführung** plante (erreur de
 page, 0 nœud) quand l'état chargé est illisible, au lieu de dire « nicht gelesen ». Cause : `namenSicht.js` l.48 (`namenTafel`,
 hors try), appelé à chaque rendu par `useLeser` dès que `fix:v2_namen_verdikt_1219` est AN. Auteur : REPRISE `f6f69172af` (C1).
-Patch : `besoins/I165/01-namen-kaputt/` (clé `fix:v2_namen_kaputt_1219`, AUS = octet). Dans l'app, la Grenze de
+Correctif : posé par C1 sur la tête d'essai (« HOTFIX I165 », `a103c886b1`, 08:43) — à poser en prod. Dans l'app, la Grenze de
 FaulerBildschirm attrape (écran d'erreur), jamais la Kopie. Déclencheur : un état dont l'accès à `.sd` lève — non observé sur
 données saines.
 
@@ -57,9 +57,8 @@ Règles à chaque rendu : 0 `data-v2-kopie` ni marque de Kopie ; « nicht gelese
 | Code | Mode | UTC | Europe/Berlin |
 |---|---|---|---|
 | 1ec2cda549 (prod) | défaut | 7/7 | 7/7 |
-| 1ec2cda549 + patchs 01, 02 | STRENG | 7/7 | 7/7 |
-| tête d'essai 3681fcd12c | défaut | 7/7 | 7/7 |
-| tête d'essai + patchs 01, 02, 03 | STRENG | 7/7 | 7/7 |
+| tête d'essai 7b570cd9c8 (fusionnée) | défaut | 7/7 | 7/7 |
+| tête d'essai 7b570cd9c8 + patch 03 | STRENG | 7/7 | 7/7 |
 
 Rejeu prod : `git worktree add <dir> 1ec2cda549`, copier `src/__tests__/c2-prod-r0-1219/`, puis
 `TZ=UTC npx vitest run src/__tests__/c2-prod-r0-1219/prod-r0-1219.test.js --maxWorkers=1` (et TZ=Europe/Berlin).
@@ -67,21 +66,23 @@ Rejeu prod : `git worktree add <dir> 1ec2cda549`, copier `src/__tests__/c2-prod-
 ## Défauts trouvés
 | # | Écran (carte) | Défaut | Auteur (git blame) | Correctif |
 |---|---|---|---|---|
-| 01 | Ausführung (R0+R1), état kaputt | plantage : erreur de page « Woche unlesbar », 0 nœud | REPRISE `f6f69172af` (namenSicht.js l.48, HOTFIX N1) | `besoins/I165/01-namen-kaputt/` — clé `fix:v2_namen_kaputt_1219` AUS |
-| 02 | Überwachung (R0+R1), état echt | dates sans année « Fr 18.12., 10:00 » | REPRISE `30d6eb36c3` (ueberwachung/modell.js zeitText, R8-2) | `besoins/I165/02-ueberwachung-datum/` — clé `fix:datum_anzeige_1219` AUS |
-| 02b | Ausführung (R0+R1), état echt | dates sans année « 18.12. 09:05 » | REPRISE `3ed11ec067` (ausfuehrung/stand.js zeitBerlin) | déjà corrigé sur l'essai : RACCORD I158c `ea2ea6ad5d`, clé `fix:ausfuehrung_anzeige_1219` — à poser en prod |
-| 03 | Ausführung (essai seulement), MA, état leer | « Keine Entscheidungen gespeichert » alors que rien n'est lu | REPRISE `df327dbc57` (dossier/speicher.js, A63) | `besoins/I165/03-ma-nicht-buero/` — sous `fix:ausfuehrung_anzeige_1219` |
-| 04 | — | inventaire fermé des clés c2 (c2-cles-2bis), fiches, index, manifeste | — | `besoins/I165/04-c2-cles-liste.patch`, à poser avec 01 et 02 |
+| 01 | Ausführung (R0+R1), état kaputt | plantage : erreur de page « Woche unlesbar », 0 nœud | REPRISE `f6f69172af` (namenSicht.js l.48, HOTFIX N1) | C1 « HOTFIX I165 » `a103c886b1` (essai) — à poser en prod |
+| 02 | Überwachung (R0+R1), état echt | dates sans année « Fr 18.12., 10:00 » | REPRISE `30d6eb36c3` (ueberwachung/modell.js zeitText, R8-2) | C1 RACCORD I163d `87669877e8`, `fix:v2_ueberwachung_datum_1219` (essai) — à poser en prod |
+| 02b | Ausführung (R0+R1), état echt | dates sans année « 18.12. 09:05 » | REPRISE `3ed11ec067` (ausfuehrung/stand.js zeitBerlin) | C1 RACCORD I158c `ea2ea6ad5d`, `fix:ausfuehrung_anzeige_1219` (essai) — à poser en prod |
+| 03 | Ausführung (essai seulement), MA, états leer et kaputt | « Keine Entscheidungen gespeichert » alors que rien n'est lu | REPRISE `df327dbc57` (dossier/speicher.js, A63) | `besoins/I165/03-ma-nicht-buero/` — sous `fix:ausfuehrung_anzeige_1219` |
 
 Aucun défaut sur une ligne du compte 2 : aucune branche c2 ouverte. Aucun fichier de paie ouvert, lu ni importé.
+Le banc connaît les deux têtes : sur 1ec2cda549 il attend 01, 02, 02b ; sur la tête d'essai (HOTFIX I165 présent) il attend
+02, 02b (clés AUS) et 03. `PROD_R0_STRENG=1` allume les clés de correctif (`fix:ausfuehrung_anzeige_1219`,
+`fix:v2_ueberwachung_datum_1219`, …) : 0 écart avec 03 appliqué.
 
 ## Observations (sans écart au banc)
 - Ausführung en prod (1ec2cda549) : le client ne filtre pas les dossiers pour un compte MA ; seule la lecture serveur
   (`zwilling_entscheidungen_lesen`) décide. Les montants sont filtrés (« Betrag nicht freigegeben », hotfix7b point 3) et aucun
   nom de personne n'apparaît. La garde client arrive avec A63 (essai). L'hôte (MeinZwillingD1) est la vue de direction.
 - Überwachung : le banc la monte pour les 4 profils ; dans l'app, le serveur ne répond qu'à la Geschäftsführung (42501).
-- Bancs voisins (essai + 01..04, UTC et Berlin) : 74 fichiers verts sauf `lot-c-app-1111/f4-bearbeitet-gerade-fichen`, déjà
-  rouge sur la tête d'essai propre (App.jsx : 2 `<BearbeitetGerade art="mitarbeiter">`), sans lien avec I165. Détail : `besoins/I165/LISEZ-MOI.md`.
+- `lot-c-app-1111/f4-bearbeitet-gerade-fichen` est rouge sur la tête d'essai propre (App.jsx : 2
+  `<BearbeitetGerade art="mitarbeiter">`), sans lien avec I165.
 
 ## Tableau clé | écran | profil | verdict
 | Clé | Écran | Profil | Verdict |
@@ -90,10 +91,10 @@ Aucun défaut sur une ligne du compte 2 : aucune branche c2 ouverte. Aucun fichi
 | `concept:v2_dossier_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_dossier_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_dossier_1216` | R0 exact : 13 hôtes de l'app | mitarbeiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
-| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | chefin | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | disponent | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | einsatzleiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | mitarbeiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
+| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | chefin | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | disponent | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | einsatzleiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_dossier_1216` | R0+R1 : Ausführung (moteur `v2/dossier` chargé) | mitarbeiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
 | `concept:v2_gedaechtnis_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_gedaechtnis_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_gedaechtnis_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
@@ -106,42 +107,42 @@ Aucun défaut sur une ligne du compte 2 : aucune branche c2 ouverte. Aucun fichi
 | `concept:v2_l0_1216` | R0+R1 : Selbstständigkeit (moteur `v2/l0` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_l0_1216` | R0+R1 : Selbstständigkeit (moteur `v2/l0` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_l0_1216` | R0+R1 : Selbstständigkeit (moteur `v2/l0` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_l0_1216` | R0+R1 : Überwachung (moteur `v2/l0` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_personal_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_personal_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_personal_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_personal_1216` | R0 exact : 13 hôtes de l'app | mitarbeiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
-| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | chefin | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | disponent | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | einsatzleiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | mitarbeiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
+| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | chefin | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | disponent | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | einsatzleiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_personal_1216` | R0+R1 : Ausführung (moteur `v2/personal` chargé) | mitarbeiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
 | `concept:v2_personal_1216` | R0+R1 : Selbstständigkeit (moteur `v2/personal` chargé) | chefin | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_personal_1216` | R0+R1 : Selbstständigkeit (moteur `v2/personal` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_personal_1216` | R0+R1 : Selbstständigkeit (moteur `v2/personal` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_personal_1216` | R0+R1 : Selbstständigkeit (moteur `v2/personal` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_personal_1216` | R0+R1 : Überwachung (moteur `v2/personal` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_propagation_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_propagation_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_propagation_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_propagation_1216` | R0 exact : 13 hôtes de l'app | mitarbeiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
-| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | chefin | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | disponent | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | einsatzleiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | mitarbeiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
+| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | chefin | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | disponent | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | einsatzleiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_propagation_1216` | R0+R1 : Ausführung (moteur `v2/propagation` chargé) | mitarbeiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
 | `concept:v2_propagation_1216` | R0+R1 : Selbstständigkeit (moteur `v2/propagation` chargé) | chefin | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_propagation_1216` | R0+R1 : Selbstständigkeit (moteur `v2/propagation` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_propagation_1216` | R0+R1 : Selbstständigkeit (moteur `v2/propagation` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_propagation_1216` | R0+R1 : Selbstständigkeit (moteur `v2/propagation` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_propagation_1216` | R0+R1 : Überwachung (moteur `v2/propagation` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_resilienz_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_resilienz_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_resilienz_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
@@ -150,34 +151,34 @@ Aucun défaut sur une ligne du compte 2 : aucune branche c2 ouverte. Aucun fichi
 | `concept:v2_ressourcen_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_ressourcen_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_ressourcen_1216` | R0 exact : 13 hôtes de l'app | mitarbeiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
-| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | chefin | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | disponent | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | einsatzleiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | mitarbeiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
+| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | chefin | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | disponent | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | einsatzleiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_ressourcen_1216` | R0+R1 : Ausführung (moteur `v2/ressourcen` chargé) | mitarbeiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
 | `concept:v2_ressourcen_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ressourcen` chargé) | chefin | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_ressourcen_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ressourcen` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_ressourcen_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ressourcen` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_ressourcen_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ressourcen` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ressourcen_1216` | R0+R1 : Überwachung (moteur `v2/ressourcen` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_szenario_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_szenario_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_szenario_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_szenario_1216` | R0 exact : 13 hôtes de l'app | mitarbeiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
-| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | chefin | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | disponent | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | einsatzleiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | mitarbeiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
+| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | chefin | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | disponent | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | einsatzleiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_szenario_1216` | R0+R1 : Ausführung (moteur `v2/szenario` chargé) | mitarbeiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
 | `concept:v2_szenario_1216` | R0+R1 : Selbstständigkeit (moteur `v2/szenario` chargé) | chefin | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_szenario_1216` | R0+R1 : Selbstständigkeit (moteur `v2/szenario` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_szenario_1216` | R0+R1 : Selbstständigkeit (moteur `v2/szenario` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_szenario_1216` | R0+R1 : Selbstständigkeit (moteur `v2/szenario` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_szenario_1216` | R0+R1 : Überwachung (moteur `v2/szenario` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_zeit_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_zeit_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_zeit_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
@@ -186,26 +187,26 @@ Aucun défaut sur une ligne du compte 2 : aucune branche c2 ouverte. Aucun fichi
 | `concept:v2_zeit_1216` | R0+R1 : Selbstständigkeit (moteur `v2/zeit` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_zeit_1216` | R0+R1 : Selbstständigkeit (moteur `v2/zeit` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_zeit_1216` | R0+R1 : Selbstständigkeit (moteur `v2/zeit` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_zeit_1216` | R0+R1 : Überwachung (moteur `v2/zeit` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_ziel_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_ziel_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_ziel_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_ziel_1216` | R0 exact : 13 hôtes de l'app | mitarbeiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
-| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | chefin | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | disponent | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | einsatzleiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | mitarbeiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
+| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | chefin | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | disponent | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | einsatzleiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_ziel_1216` | R0+R1 : Ausführung (moteur `v2/ziel` chargé) | mitarbeiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
 | `concept:v2_ziel_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ziel` chargé) | chefin | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_ziel_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ziel` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_ziel_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ziel` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_ziel_1216` | R0+R1 : Selbstständigkeit (moteur `v2/ziel` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_ziel_1216` | R0+R1 : Überwachung (moteur `v2/ziel` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_ausfuehrung_1216` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_ausfuehrung_1216` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_ausfuehrung_1216` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
@@ -222,23 +223,23 @@ Aucun défaut sur une ligne du compte 2 : aucune branche c2 ouverte. Aucun fichi
 | `concept:v2_quellen_1218` | R0+R1 : Selbstständigkeit (moteur `v2/quellen` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_quellen_1218` | R0+R1 : Selbstständigkeit (moteur `v2/quellen` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_quellen_1218` | R0+R1 : Selbstständigkeit (moteur `v2/quellen` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_quellen_1218` | R0+R1 : Überwachung (moteur `v2/quellen` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
 | `concept:v2_modell_1218` | R0 exact : 13 hôtes de l'app | chefin | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_modell_1218` | R0 exact : 13 hôtes de l'app | disponent | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_modell_1218` | R0 exact : 13 hôtes de l'app | einsatzleiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
 | `concept:v2_modell_1218` | R0 exact : 13 hôtes de l'app | mitarbeiter | VERT — aucun écran allumé (rien, ou l'élément d'hier à l'octet), 0 Kopie, 0 erreur, 0 requête |
-| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | chefin | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | disponent | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | einsatzleiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) |
-| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | mitarbeiter | ROUGE (plantage, état kaputt) → besoin 01 ; date « 18.12. » (état echt) → I158c (essai) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
+| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | chefin | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | disponent | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | einsatzleiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) |
+| `concept:v2_modell_1218` | R0+R1 : Ausführung (moteur `v2/modell` chargé) | mitarbeiter | ROUGE (plantage, état kaputt ; corrigé essai a103c886b1) ; date « 18.12. » (état echt ; corrigé essai I158c) ; MA voit les dossiers servis (aucun nom, montant filtré) — garde serveur à confirmer |
 | `concept:v2_modell_1218` | R0+R1 : Selbstständigkeit (moteur `v2/modell` chargé) | chefin | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_modell_1218` | R0+R1 : Selbstständigkeit (moteur `v2/modell` chargé) | disponent | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_modell_1218` | R0+R1 : Selbstständigkeit (moteur `v2/modell` chargé) | einsatzleiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
 | `concept:v2_modell_1218` | R0+R1 : Selbstständigkeit (moteur `v2/modell` chargé) | mitarbeiter | VERT — 0 Kopie, « nicht gelesen » (leer/kaputt), 0 erreur |
-| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
-| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt) → besoin 02 ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | chefin | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | disponent | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | einsatzleiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |
+| `concept:v2_modell_1218` | R0+R1 : Überwachung (moteur `v2/modell` chargé) | mitarbeiter | date « Fr 18.12., 10:00 » (état echt ; corrigé essai I163d) ; leer/kaputt « nicht gelesen » OK ; 0 Kopie |

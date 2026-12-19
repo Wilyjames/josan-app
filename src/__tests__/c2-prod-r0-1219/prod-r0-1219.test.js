@@ -28,26 +28,33 @@ const ICI = "src/__tests__/c2-prod-r0-1219";
 const DATEI = JSON.parse(fs.readFileSync(`${ICI}/karte-prod-r0-1219.json`, "utf8"));
 export const R0 = DATEI.quelle.an_0625_R0;
 export const R1 = DATEI.quelle.an_0632_R1;
-// STRENG=1 : les patchs C1 de docs/plan-1217/compte2/besoins/I165/ appliqués et leurs clés AN → AUCUN écart.
+// STRENG=1 : les clés des correctifs C1 de la tête d'essai AN, et le besoin docs/plan-1217/compte2/besoins/I165/03-ma-nicht-buero appliqué → AUCUN écart.
 const STRENG = process.env.PROD_R0_STRENG === "1";
 // fix:ausfuehrung_anzeige_1219 : le correctif des dates de l'Ausführung déjà sur la tête d'essai (RACCORD I158c, ea2ea6ad5d) ; sans effet sur 1ec2cda549
-export const PATCH_SCHLUESSEL = ["fix:v2_namen_kaputt_1219", "fix:datum_anzeige_1219", "fix:ausfuehrung_anzeige_1219"];
+// fix:v2_ueberwachung_datum_1219 : le correctif des dates de l'Überwachung de la tête d'essai (RACCORD I163d, 87669877e8) ; idem, sans effet sur 1ec2cda549
+export const PATCH_SCHLUESSEL = ["fix:ausfuehrung_anzeige_1219", "fix:v2_ueberwachung_datum_1219"];
+// le plantage de l'Ausführung est corrigé SANS clé sur la tête d'essai (« HOTFIX I165 », a103c886b1) : il n'est attendu que sans ce correctif
+const NAMEN_HOTFIX = fs.readFileSync("src/modules/v2/anschluss/namenSicht.js", "utf8").includes("HOTFIX I165");
 const MIT_PATCH = STRENG ? Object.fromEntries(PATCH_SCHLUESSEL.map((k) => [k, "an"])) : {};
 export const KARTE_R0 = { ...DATEI.karte_r0, ...MIT_PATCH };
 export const KARTE_R0R1 = { ...KARTE_R0, ...Object.fromEntries(R1.map((k) => [k, "an"])) };
 /** Les écarts relevés sur 1ec2cda549 (19.12, I165) — tous sur des lignes C1 (REPRISE), corrigés par un patch de besoin.
  *  « relevé · scène · état · écart » → patch. Un écart de plus, ou de moins, fait échouer le banc. */
 export const BESOIN_C1 = {
-  "R0 · schirm·ausfuehrung · kaputt · plantage": "01-namen-kaputt",
-  "R0+R1 · host·ausfuehrung · kaputt · plantage": "01-namen-kaputt",
-  "R0+R1 · schirm·ausfuehrung · kaputt · plantage": "01-namen-kaputt",
-  "R0+R1 · schirm·ausfuehrung · echt · date sans année": "02-datum-jahr",
-  "R0 · schirm·ueberwachung · echt · date sans année": "02-datum-jahr",
-  "R0+R1 · schirm·ueberwachung · echt · date sans année": "02-datum-jahr",
+  ...(NAMEN_HOTFIX ? {} : {
+    "R0 · schirm·ausfuehrung · kaputt · plantage": "C1 a103c886b1 (HOTFIX I165)",
+    "R0+R1 · host·ausfuehrung · kaputt · plantage": "C1 a103c886b1 (HOTFIX I165)",
+    "R0+R1 · schirm·ausfuehrung · kaputt · plantage": "C1 a103c886b1 (HOTFIX I165)",
+  }),
+  "R0+R1 · schirm·ausfuehrung · echt · date sans année": "C1 I158c · I163d",
+  "R0 · schirm·ueberwachung · echt · date sans année": "C1 I158c · I163d",
+  "R0+R1 · schirm·ueberwachung · echt · date sans année": "C1 I158c · I163d",
   // tête d'essai seulement (A63 df327dbc57, garde du bureau) : le MA, rien lu, lit « Keine Entscheidungen gespeichert »
   ...(fs.existsSync("src/modules/v2/ansicht/ausfuehrung/anzeige1219.js") ? {
     "R0+R1 · host·ausfuehrung · leer · leer/kaputt sans": "03-ma-nicht-buero",
     "R0+R1 · schirm·ausfuehrung · leer · leer/kaputt sans": "03-ma-nicht-buero",
+    // avec le HOTFIX I165, l'état kaputt ne plante plus : le MA y lit aussi « Keine Entscheidungen gespeichert »
+    ...(NAMEN_HOTFIX ? { "R0+R1 · host·ausfuehrung · kaputt · leer/kaputt sans": "03-ma-nicht-buero", "R0+R1 · schirm·ausfuehrung · kaputt · leer/kaputt sans": "03-ma-nicht-buero" } : {}),
   } : {}),
 };
 const BREITEN = [390, 1280];
