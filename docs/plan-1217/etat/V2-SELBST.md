@@ -163,3 +163,11 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
+- M2 bis repoussé ba2240dcb8 (banc identique à e16f0cd29d). R1 Selbstständigkeit VERT (chefin seule Stopp/Rückgängig, autres 42501,
+  aucune fuite ; D1 master / D3 Geld connus ; 400 notifications + 404 admin-accounts = artefacts du banc, confirmés COORD).
+- V2LageVoll (1)+(6) PRÊT reprise/selbst-lage-voll-1219 076aec87bc : fix:lage_voll_datum_1219 + fix:lage_voll_c1_1219, 156 l.,
+  banc lage-voll-c1-1219 8/8 ; référence aus-octet non réécrite (TERRAIN la produit à la fin).
+- I160e R22 PRÊT reprise/selbst-r22-panne-1219 8c553dc91d (essai fd4be69fb7) : clé AUS fix:v2_panne_je_fahrzeug_1219,
+  panneFahrzeug1219.js, ereignisse.js 2 l. complétées (162) ; banc i160d R22 36/36, empreinte AUS 48433eadfe7e530b = essai nu.
+  architektur ⑤ préexistant identique. R09 reste chez V2-RACCORD.
+- Attente : relectures des PRÊT QUELLEN (Vertretung) et RACCORD (Ziele).
