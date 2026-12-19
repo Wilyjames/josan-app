@@ -311,8 +311,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 08:3xZ suivis PRÊT reprise/raccord-suivis-1219 56c0ca6bb7 (fiche I163d sha d5a6880a2cb28d0b ; banc prognose-echt : hôte I166b admis
   sous clé AUS, 12/12). Bus 65705cc47d (RESTE + REPONSES 08:00-08:12).
 
+- 08:28Z HOTFIX UUID EN PROD (caa573cb95). R09, suivis, sicht-paie (3a017686e3, aveu sicht-1218 lu sans filtre, correction validée) POSÉS.
+- 08:5xZ relances tolérées : 12/13 bancs COORD 08:05 verts (c2-zugang 8 rouges préexistants → compte 2, non bloquant) ;
+  18/18 voisins R09/UUID verts UTC+Berlin. Bus 28faa70422.
+
 ## PRÉSENT
-- Relance des bancs tolérés (liste COORD 08:05) sur l'essai 843dd21f65 + suivis.
+- Aucun lot ouvert. Veille : oublis (PROD 43a3f1851e), RESTE, tri PRETS, SYNC.
 
 ## FUTUR
-- Relancer les 37 bancs R09 « paie transitive » sur fae50f4bb0 ; rebase c2-cles R09 après SELBST R22 si demandé ; veille.
+- Selon COORD / B.
