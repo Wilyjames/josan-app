@@ -229,8 +229,9 @@ export function bedingungen(git = gitOk) {
 /** I153 (décision COORD 2) : clés dont l'effet est livré dans la tête SANS clé. Sans objet si la clé n'est plus lue par src. */
 export const OHNE_SCHLUESSEL = { "concept:v2_zugang_1219": "décision C2 : ZUGANG est dans la tête sans clé (exigé par C1)" };
 /** Pathspec de src SANS la paie (jamais lue, même par un grep). */
-export const SRC_OHNE_PAIE = ["src", ":(exclude,icase,glob)**/*lohn*", ":(exclude,glob)src/modules/lohn/**", ":(exclude,glob)**/AbwesenheitenView.jsx",
-  ":(exclude)src/lib/woche.js", ":(exclude,glob)**/vertretungQuelle.js",
+export const SRC_OHNE_PAIE = ["src", ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn",   // A7 : pathspec paie 12:06Z complète (un dossier « …lohn… » au milieu du chemin aussi)
+  ":(exclude,glob)src/modules/lohn/**", ":!src/lib/woche.js", ":(exclude)src/lib/woche.js",
+  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,glob)**/lohnPruefung.js",
   ":(exclude,glob)**/__tests__/**"];   // un banc qui CITE la clé ne la lit pas (813997e1de : c2-cles-2bis-1219.test.js)
 
 export function ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed, kopf, gelesen = () => true }) {
