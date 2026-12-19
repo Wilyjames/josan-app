@@ -1,4 +1,4 @@
-# Schalter `netz:motor_1201` — der Netz-Motor am Server (Schritt 5, Q-A)
+# `netz:motor_1201` — Schalter `netz:motor_1201` — der Netz-Motor am Server (Schritt 5, Q-A)
 
 01.12.2026, M9. Migrationen `20261201001000_netz_motor_grund.sql`, `20261201001100_netz_motor_lauf.sql`,
 `20261201001200_netz_motor_vorschlaege_lesen.sql` (nach `20261130235200`), Inversen in `supabase/rollback/`. Standard AUS.

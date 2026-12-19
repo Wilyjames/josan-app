@@ -42,3 +42,10 @@ Mesures d'origine (16.12, autre base) : 139 → 140 assets, 3 826 269 → 3 491 
 ## Bancs
 - `src/__tests__/fix-vitesse-1216/xlsx-zellen.test.js` : xlsxZellen = SheetJS sur une grille ; AUS = aucun groupe, plugin seul ; AN = groupe + redirection de registerV5.js seul ; second groupe en dernier, sans `tabelle.js`, `unterschriftFelder.js` ni `pdf.js`. UTC et Europe/Berlin.
 - Voisins du découpage (k4-chunk-plan, r35-chunk-gruppen, q11-perf-1213, perf-c2-1114, t34-a-assets-37, l1b-faul-vorladen, audit2-perf, sw-borne) : verts sur le dist AN.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Build-Schalter (« Restent AUS : clé de build »); Entscheidung beim Build.
+- **Profil** : kein Bildschirm — Aufteilung der Build-Dateien; kein Profil sieht einen Unterschied.
+- **Rückweg** : Build-Variable entfernen (oder ≠ « an ») und neu bauen — dieselbe Aufteilung wie vorher; nichts in der Datenbank.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
