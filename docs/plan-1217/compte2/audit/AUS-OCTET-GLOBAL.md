@@ -3,6 +3,49 @@
 Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js`
 (référence `aus-octet-global-1219.json`, à côté). Ce banc n'ouvre et n'importe aucun fichier de paie.
 
+## I148d/I148e — garde durcie, Lage voll sur echte_daten, réécriture reproductible (19.12)
+
+Branche `reprise/c2-aus-octet-global-1219-tete3` (neuve, remplace `-tete2` / bbbcc89a33, P-57), sur
+`reprise/pose-1218-n-essai` @ 4a255863a8.
+
+**Écarts de la tête et leurs auteurs** (DOM normalisé, AUS_OCTET_DUMP, même banc des deux côtés) :
+
+| Tête | Écarts | Auteur | Classe |
+|---|---|---|---|
+| 94624ae905 (réf. 99059646f0) | 36 (B : lage, terrainLeitung, terrainMa) : puce « Arbeitsstand: Real festgestellt » | a5ebd876d5 · COMPTE2 (C2-AUDIT-RESTE) | **c2 sous clé** `concept:v2_audit_04_05_1219` (« an » → 84 relevés ; absente/aus/AUS/vide/false → 0 sur 768) |
+| b3be886821 (réf. 636e18005b) | 48 (B : lage, terrainLeitung, lageVoll, stadt) : retraits « Simulation », « Was wäre, wenn? », section Stadt | 2f742e3f78 / 7d1b3c0a52 · REPRISE (HOTFIX7) | **C1** |
+| 361449359e | 0 (référence identique à l'octet) | — | — |
+
+Aucun DÉFAUT c2.
+
+**Garde durcie (I148d).** 20 clés c2 absentes de `REGISTRE-C2.md` étaient dans `basis` (« an » en scène B, jamais
+vérifiées à AUS : audit_04_05, zugang_c1, audit54, liste_karte, population…). À l'écriture, clés c2 = registre ∪ clés
+dont le premier commit dans src/ est de COMPTE2 (`scripts/c2-aus-octet/c2-schluessel.mjs`, un `git log`, paie exclue
+par pathspec). Premier commit signé « Claude… » : **ANOMALIE AUTEUR**, listée à part avec son commit et comptée c2
+(l0, personal, propagation, ressourcen, szenario, zeit `_1216`, déjà c2 par le registre). Le banc vérifie qu'aucune clé
+du registre n'est dans `basis`. `AUS_OCTET_SCHREIBEN=1` seul est refusé.
+
+**Lage voll (I148e, règle C1 « un banc qui ne passe que grâce à la Kopie ne prouve rien »).** La scène `lageVoll` ne
+passe plus de Kopie en prop : elle monte l'écran de l'app `V2LageVoll`, qui choisit sa source (`datenWahl`). Lecteur
+simulé : l'état réel inventé `echtStand()` (`_echtWelt.js`) déposé par la porte de l'app (`appStandMelden`, clé
+echte_daten lue : AUS → rien de déposé) + la table des droits STANDARD (`standardZeilen`, `setRechteZeilen`). Scène B
+(echte_daten AN) : Büro lit 5 sources, Baustellen Nord/Ost/Süd/West ; Mitarbeiter (sans droit plan) : « nicht gelesen ».
+Nouveau cas : aucun bandeau ni marque Kopie dans la Lage voll en scène B, l'écran est monté, et **Kopie forcée en prop →
+les 12 empreintes Lage voll de B changent (rouge)**. AUS à l'octet : clés c2 absentes, « aus », « AUS », « », « false »
+→ même empreinte partout (cas 2 à 6). Contre-épreuve prod : A·lageVoll et P·lageVoll restent dans les écarts nommés.
+
+**Bancs sur 4a255863a8 + ce lot** : UTC 11/11, Berlin 11/11 (grep `failed|skipped|:: *$` vide).
+
+### Réécrire la référence (C1, après chaque pose, sur la tête nue)
+
+```
+node scripts/c2-aus-octet/referenz-schreiben.mjs
+```
+
+Deux passes (TZ=UTC, --maxWorkers=1) ; les deux écritures doivent être identiques à l'octet, sinon code 1 et la
+passe 1 reste (≈ 3 min). Sur 4a255863a8 : sha256 `926f8703f324…` deux fois. Committer toute nouvelle clé avant
+d'écrire (une clé non committée n'a pas d'auteur git).
+
 ## Verdict sur la tête de l'essai (demande C1 #205-bis, 19.12)
 
 Branche `reprise/c2-seul-aus-octet-global-1219-essai`, 1 commit sur l'essai 229fb3c467. **UTC 10/10, Berlin 10/10.**
@@ -128,7 +171,7 @@ TZ=UTC npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWorkers=1
 TZ=Europe/Berlin npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWorkers=1
 ```
 
-- `AUS_OCTET_SCHREIBEN=1` réécrit la référence — **seulement sur la tête nue de `reprise/pose-1218-n-essai`**.
+- Réécrire la référence : `node scripts/c2-aus-octet/referenz-schreiben.mjs` — **seulement sur la tête nue de `reprise/pose-1218-n-essai`** (`AUS_OCTET_SCHREIBEN=1` seul est refusé).
 - `AUS_OCTET_DUMP=<dossier>` écrit le DOM normalisé de chaque relevé (pour comparer deux branches avec `diff`).
 - `AUS_OCTET_AN=clé,clé` (diagnostic, refusé avec l'écriture) force des clés à « an » pour isoler un écart.
 - Écran absent de la branche (`pilot/pilotHost.jsx` sur la prod) : rendu vide, seul le Pilot y a droit.

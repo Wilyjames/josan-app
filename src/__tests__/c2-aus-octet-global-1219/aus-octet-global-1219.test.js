@@ -18,8 +18,13 @@
 //   3. instants ISO (« 2026-12-18T10:00:00.000Z ») → « ISO ».
 //   Rien d'autre n'est touché (texte, classes, styles, attributs : à l'octet). L'horloge de la page est de plus figée
 //   (2026-12-18T10:00:00Z, fuseau Europe/Berlin, de-DE) : les heures masquées ne sont qu'une ceinture.
-//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai (229fb3c467) par CE fichier
-//  (AUS_OCTET_SCHREIBEN=1, clés c2 absentes) ; ailleurs (train c2) le banc rejoue et attend la même empreinte partout.
+//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai par CE fichier, au moyen
+//  de la SEULE commande `node scripts/c2-aus-octet/referenz-schreiben.mjs` (C1, après chaque pose ; deux passes, octet
+//  identique exigé) ; ailleurs (train c2) le banc rejoue et attend la même empreinte partout.
+//  Clés c2 (écriture) = registre c2 ∪ clés dont le premier commit dans src/ est de COMPTE2 (scripts/c2-aus-octet/c2-schluessel.mjs).
+//  LAGE VOLL (I148e) : la scène monte l'écran de l'app `V2LageVoll` (datenWahl), SANS Kopie en prop. Clé
+//  concept:v2_echte_daten_1217 AN (scène B) : un état réel inventé (_echtWelt.js `echtStand`) est déposé comme le relais
+//  de l'app (appStandMelden, clé lue) ; l'écran lit echte_daten, jamais la copie. Contre-épreuve : Kopie forcée → rouge.
 //  Écart → le banc nomme « profil · scène · largeur · thème » ; AUS_OCTET_SONDE=<fichier> écrit les sondes au lieu d'échouer.
 //  Contre-épreuve : une clé c2 à « an » (scène B) change au moins une empreinte (inverse_1219, ecran_krise_1217).
 //  Mitarbeiter (scènes A et B) : aucun montant en €, aucun motif d'absence (seulement « abwesend »), aucune ville, aucun
@@ -103,7 +108,11 @@ window.__faulVorher = typeof TOR.appTorTeil("faul"); if (typeof TOR.appTorTeil("
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
-import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
+import { LageVollAnsicht, V2LageVoll } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
+import { appStandMelden, _appStandLeeren } from "src/modules/v2/anschluss/appStand.js";
+import { echtStand } from "src/modules/v2/anschluss/__tests__/_echtWelt.js";
+import { standardZeilen } from "src/modules/v2/anschluss/__tests__/_rechte.js";
+import { setRechteZeilen } from "src/lib/rechteSpeicher.js";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
 import { V2Dossier } from "src/modules/v2/ansicht/V2Dossier.jsx";
@@ -132,8 +141,12 @@ const UEB = { stand: "2026-12-18T18:00:00Z", quellen: [{ quelle: "kompass", herk
 const SZENEN = {
   lage: () => h(V2LageKopf, { daten: RW.leitstand(KW.HEUTE), faelle: [], heute: KW.HEUTE, onGehZu: () => {} }),
   terrainLeitung: () => h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-18", onGehZu: () => {} }),
-  lageVoll: () => h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
-    kette: KETTE, einsaetze: EINS, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }),
+  // I148e : l'écran de l'app, qui choisit lui-même sa source (datenWahl) — jamais de Kopie passée en prop.
+  // window.__kopieZwingen (contre-épreuve seulement) : l'ancienne scène, Kopie forcée en prop → doit rougir.
+  lageVoll: () => (window.__kopieZwingen
+    ? h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
+      kette: KETTE, einsaetze: EINS, heute: "2026-12-16", onGehZu: () => {}, dossierAn: true })
+    : h(V2LageVoll, { daten: RW.leitstand(KW.HEUTE), faelle: [], heute: KW.HEUTE, onGehZu: () => {} })),
   wochenplan: () => h(V2WochenplanBand),
   dossier: () => h(V2Dossier, null),
   vergleich: () => h(V2Vergleich, null),
@@ -154,6 +167,11 @@ window.__zeigen = (szene, karte, akteur) => {
   window.__akteur = akteur;
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => akteur);
   if (window.__root) { window.__root.unmount(); window.__root = null; }
+  // I148e : lecteur simulé de la Lage voll — l'état réel inventé, déposé comme le relais de l'app (clé echte_daten lue :
+  // AUS → rien n'est déposé, l'écran montre ce que l'app montre) ; vidé pour toute autre scène.
+  // Le lecteur a la table des droits STANDARD du code (rechteKatalog), posée par la porte de l'app (rechteSpeicher).
+  const lv = szene === "lageVoll" && !window.__kopieZwingen;
+  _appStandLeeren(); setRechteZeilen(lv ? standardZeilen() : null); if (lv) appStandMelden(echtStand());
   const w = document.getElementById("wurzel"); w.innerHTML = "";
   window.__root = createRoot(w);
   // comme l'app : un QueryClient au-dessus des écrans (neuf à chaque scène, sans nouvel essai : aucune requête ne part)
@@ -231,10 +249,11 @@ async function seite({ breite, dunkel }) {
 
 
 /** Le relevé complet : { "profil · scène · largeur · thème": [sha256, longueur] } + le texte Mitarbeiter + les écarts réseau/erreur. */
-async function releve(k, nom = "x") {
-  const out = {}; const maText = {}; const stoer = [];
+async function releve(k, nom = "x", { kopieZwingen = false } = {}) {
+  const out = {}; const maText = {}; const stoer = []; const kopie = []; const leerLv = [];
   for (const breite of BREITEN) for (const thema of THEMEN) {
     const page = await seite({ breite, dunkel: thema === "dunkel" });
+    await page.evaluate((z) => { window.__kopieZwingen = z; }, kopieZwingen);
     for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of SZENEN) {
       const wo = `${profil} · ${szene} · ${breite} · ${thema}`;
       const f0 = page.fehler.length;
@@ -242,6 +261,8 @@ async function releve(k, nom = "x") {
       await page.waitForTimeout(60);
       const html = normalisieren(await page.evaluate(() => document.getElementById("wurzel").innerHTML));
       out[wo] = [sha(html), html.length];
+      // I148e : la Lage voll ne montre jamais la copie quand la scène la lit en réel (bandeau, marque, « Kopie » du stand)
+      if (szene === "lageVoll") { if (/data-v2-kopie=|data-v2-arbeitsstand="kopie"/.test(html)) kopie.push(wo); if (!/data-anker="v2\.lage\.voll/.test(html)) leerLv.push(wo); }
       // diagnostic : AUS_OCTET_DUMP=<dossier> y écrit le DOM normalisé de chaque relevé (pour comparer deux branches)
       if (process.env.AUS_OCTET_DUMP) { fs.mkdirSync(process.env.AUS_OCTET_DUMP, { recursive: true }); fs.writeFileSync(path.join(process.env.AUS_OCTET_DUMP, `${nom} · ${wo}.html`), html); }
       for (const x of page.fehler.slice(f0)) stoer.push(`${wo} · erreur : ${x}`);
@@ -250,7 +271,7 @@ async function releve(k, nom = "x") {
     for (const x of page.anfragen) stoer.push(`${breite}-${thema} · réseau : ${x}`);
     await page.context().close();
   }
-  return { out, maText, stoer };
+  return { out, maText, stoer, kopie, leerLv };
 }
 
 const ecarts = (ist, soll) => Object.keys({ ...soll, ...ist }).filter((n) => JSON.stringify(ist[n]) !== JSON.stringify(soll[n]));
@@ -323,7 +344,11 @@ beforeAll(async () => {
   if (fs.existsSync(PROD_DATEI)) { PROD = JSON.parse(fs.readFileSync(PROD_DATEI, "utf8")); PROD_BASIS = PROD.basis; }
   if (process.env.AUS_OCTET_SCHREIBEN === "1" && process.env.AUS_OCTET_AN) throw new Error("AUS_OCTET_AN est un diagnostic : jamais avec AUS_OCTET_SCHREIBEN");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
-    const reg = new Set(registerSchluessel());
+    // I148d : la liste c2 = registre ∪ clés dont le premier commit dans src/ est de COMPTE2 (git ; « Claude… » = ANOMALIE
+    // AUTEUR, comptée c2), calculée par scripts/c2-aus-octet/referenz-schreiben.mjs et passée ici ; sans elle, pas
+    // d'écriture (une clé c2 hors registre finissait dans `basis`, « an » en scène B, jamais vérifiée à AUS).
+    if (!process.env.AUS_OCTET_C2_DATEI) throw new Error("AUS_OCTET_SCHREIBEN : passer par node scripts/c2-aus-octet/referenz-schreiben.mjs");
+    const reg = new Set([...registerSchluessel(), ...JSON.parse(fs.readFileSync(process.env.AUS_OCTET_C2_DATEI, "utf8")).c2]);
     BASIS = SCHLUESSEL.filter((k) => !reg.has(k));
   } else BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8")).basis;
   C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
@@ -351,6 +376,8 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     expect(Object.keys(REF.b)).toHaveLength(n);
     expect(SCHLUESSEL.length).toBeGreaterThanOrEqual(100);
     expect(C2.length).toBeGreaterThanOrEqual(40);
+    // I148d : aucune clé du registre c2 dans `basis` (« an » en scène B) — la garde c2 AUS doit les voir toutes
+    expect(REF.basis.filter((k) => registerSchluessel().includes(k))).toEqual([]);
     expect(SCHLUESSEL.every((k) => /^concept:v2_[a-z0-9_]+$/.test(k))).toBe(true);
     // la scène B montre vraiment les écrans : au moins 12 scènes non vides au Büro
     expect(new Set(Object.entries(REF.b).filter(([k, [, l]]) => k.startsWith("Büro") && l > 0).map(([k]) => k.split(" · ")[1])).size).toBeGreaterThanOrEqual(12);
@@ -408,6 +435,18 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE PROD :\n${ist.join("\n")}\n`);
     expect(ist).toEqual(Object.keys(PROD_ABWEICHUNGEN).sort());
   });
+
+  it("lage voll (I148e) : scène B sur echte_daten (aucune Kopie montrée) ; contre-épreuve Kopie forcée → rouge", async () => {
+    const lv = (o) => Object.keys(o).filter((k) => k.split(" · ")[1] === "lageVoll");
+    expect(BASIS).toContain("concept:v2_echte_daten_1217");
+    expect(lv(REF.b)).toHaveLength(12);
+    expect(STAND.b.kopie, "scène B : bandeau ou marque Kopie dans la Lage voll").toEqual([]);
+    expect(STAND.b.leerLv, "scène B : Lage voll vide").toEqual([]);
+    const r = await releve(karteB(undefined), "K", { kopieZwingen: true });
+    const rot = ecarts(r.out, REF.b).filter((k) => k.split(" · ")[1] === "lageVoll");
+    if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE KOPIE : ${rot.length}/12\n`);
+    else expect(rot, "Kopie forcée en scène B : la Lage voll doit changer partout").toHaveLength(12);
+  }, 900000);
 
   it("Mitarbeiter (scènes A et B) : ni montant de paie, ni motif d'absence, ni ville, ni autre personne que lui", () => {
     const befund = [];
