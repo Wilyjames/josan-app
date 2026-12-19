@@ -166,3 +166,60 @@ describe("3. prédicats (NOMS seuls) : la wache ⊇ setup-paie-wache ET ⊇ la c
     expect(sonde("readFileSync", D["neutral.txt"], {})).toBe("PASSE");
   });
 });
+
+describe("5. récursion (K-REVUE-3 D1, D2, R1) : un parent NEUTRE qui contient un dossier « lohn » SYNTHÉTIQUE → REFUS, rien de listé ni copié", () => {
+  // noms SYNTHÉTIQUES sous le dossier jetable ; aucun dossier du dépôt n'est sondé
+  const REK = {
+    readdirSyncRek: "fs.readdirSync(P, { recursive: true })", readdirSyncRekTypen: "fs.readdirSync(P, { recursive: true, withFileTypes: true })",
+    readdirCbRek: "new Promise((a, b) => fs.readdir(P, { recursive: true }, (e, r) => (e ? b(e) : a(r))))", promisesReaddirRek: "fs.promises.readdir(P, { recursive: true })",
+    opendirSyncRek: "(() => { const h = fs.opendirSync(P, { recursive: true }); const o = []; let x; while ((x = h.readSync())) o.push(x.name); h.closeSync(); return o; })()",
+    opendirCbRek: "new Promise((a, b) => fs.opendir(P, { recursive: true }, async (e, h) => { if (e) return b(e); const o = []; for await (const x of h) o.push(x.name); a(o); }))",
+    promisesOpendirRek: "(async () => { const o = []; for await (const x of await fs.promises.opendir(P, { recursive: true })) o.push(x.name); return o; })()",
+    globSync: "fs.globSync('**/*', { cwd: P })", globCb: "new Promise((a, b) => fs.glob('**/*', { cwd: P }, (e, r) => (e ? b(e) : a(r))))",
+    promisesGlob: "(async () => { const o = []; for await (const x of fs.promises.glob('**/*', { cwd: P })) o.push(x); return o; })()",
+    cpSync: "fs.cpSync(P, P + '-kopie-cpSync', { recursive: true })", cpCb: "new Promise((a, b) => fs.cp(P, P + '-kopie-cpCb', { recursive: true }, (e) => (e ? b(e) : a())))",
+    promisesCp: "fs.promises.cp(P, P + '-kopie-promisesCp', { recursive: true })", rmSyncRek: "fs.rmSync(P, { recursive: true, force: true })",
+    rmCbRek: "new Promise((a, b) => fs.rm(P, { recursive: true }, (e) => (e ? b(e) : a())))", promisesRmRek: "fs.promises.rm(P, { recursive: true })",
+  };
+  const REK_SONDE = `import fs from "node:fs";
+const OPS = ${JSON.stringify(REK)};
+try { await (0, eval)("(fs, P) => " + OPS[process.argv[2]])(fs, process.argv[3]); process.stdout.write("PASSE\\n"); } catch (e) { process.stdout.write("CODE " + e.code + "\\n"); }
+`;
+  let R, E, N, sondeR; const angelegt = [];
+  const datei = (p, t) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); angelegt.push(p); };
+  beforeAll(() => {
+    R = path.join(T, "rek"); fs.mkdirSync(R);
+    E = path.join(R, "eltern"); N = path.join(R, "neutral");
+    datei(path.join(E, "n.txt"), "n\n"); datei(path.join(E, "xLohnDir", "a.txt"), "S\n");   // synthétique, jamais lu
+    datei(path.join(N, "n.txt"), "n\n"); datei(path.join(N, "sub", "b.txt"), "b\n");
+    sondeR = path.join(R, "rek-sonde.mjs"); datei(sondeR, REK_SONDE);
+  });
+  afterAll(() => {
+    // effacement SANS listage : fichiers connus (créés ici ou copiés depuis le parent NEUTRE), puis rmdir non récursif
+    const kopien = ["cpSync", "cpCb", "promisesCp"].flatMap((k) => [E, N].map((d) => `${d}-kopie-${k}`));
+    for (const k of kopien) for (const f of ["n.txt", "sub/b.txt"]) { try { fs.unlinkSync(path.join(k, f)); } catch { /* absent */ } }
+    for (const k of kopien) { for (const d of ["sub", "xLohnDir", ""]) { try { fs.rmdirSync(path.join(k, d)); } catch { /* absent */ } } }
+    for (const p of angelegt) { try { fs.unlinkSync(p); } catch { /* */ } }
+    for (const d of [path.join(E, "xLohnDir"), E, path.join(N, "sub"), N, R]) { try { fs.rmdirSync(d); } catch { /* */ } }
+  });
+  const fils = (op, p) => String(cp.spawnSync(NODE, [sondeR, op, p], { encoding: "utf8" }).stdout).trim();
+  for (const [op, code] of Object.entries(REK)) {
+    it(`${op} : parent neutre contenant xLohnDir → REFUS (worker ET fils), rien de copié ni effacé`, async () => {
+      expect(await hier(code, E), `${op} (worker)`).toBe("CODE PAIE");
+      expect(fils(op, E), `${op} (fils)`).toBe("CODE PAIE");
+      expect(fs.existsSync(path.join(E, "xLohnDir", "a.txt"))).toBe(true);   // rm récursif refusé : rien effacé (nom seul)
+      for (const k of ["cpSync", "cpCb", "promisesCp"]) expect(fs.existsSync(path.join(`${E}-kopie-${k}`, "xLohnDir", "a.txt")), k).toBe(false);
+    });
+  }
+  it("témoin : le parent NEUTRE se liste, se copie et se « globe » (worker et fils) ; filter fourni chaîné", async () => {
+    for (const op of Object.keys(REK).filter((k) => !/^rm|Rm/.test(k))) {
+      expect(await hier(REK[op], N), `${op} (worker)`).toBe("PASSE");
+      expect(fils(op, N), `${op} (fils)`).toBe("PASSE");
+    }
+    expect(fs.readdirSync(N, { recursive: true }).sort()).toEqual(["n.txt", "sub", "sub/b.txt"]);
+    const z = `${N}-kopie-filterCp`;
+    fs.cpSync(N, z, { recursive: true, filter: (q) => !q.endsWith("b.txt") });
+    expect([fs.existsSync(path.join(z, "n.txt")), fs.existsSync(path.join(z, "sub", "b.txt"))]).toEqual([true, false]);
+    for (const f of ["n.txt"]) fs.unlinkSync(path.join(z, f)); fs.rmdirSync(path.join(z, "sub")); fs.rmdirSync(z);
+  });
+});

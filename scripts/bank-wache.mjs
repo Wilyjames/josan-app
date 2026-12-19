@@ -86,17 +86,48 @@ const pruefeLesen = (p) => { if (typeof p === "number") return; if (istPglitePfa
 const pruefeDir = (d) => { if (typeof d === "number") return; if (istPglitePfad(d) || istPglitePfad(path.join(brut(d), "x"))) throw new PgliteRefus(d, "pglite-listage"); if (istGesperrt(d)) throw new PaieVerzeichnis(d); };
 const sync = (orig, pruefe) => function (p, ...r) { pruefe(p); return orig.call(this, p, ...r); };
 const prom = (orig, pruefe) => function (p, ...r) { try { pruefe(p); } catch (e) { return Promise.reject(e); } return orig.call(this, p, ...r); };
-// lectures et ouvertures (et copies : la source est lue)
-for (const f of ["readFileSync", "readFile", "openSync", "open", "createReadStream", "copyFileSync", "copyFile", "cpSync", "cp"]) if (typeof fs[f] === "function") fs[f] = sync(fs[f], pruefeLesen);
-for (const f of ["readFile", "open", "copyFile", "cp"]) if (typeof fs.promises[f] === "function") fs.promises[f] = prom(fs.promises[f], pruefeLesen);
-// listages : REFUS, jamais de filtre
-for (const f of ["readdirSync", "readdir", "opendirSync", "opendir"]) fs[f] = sync(fs[f], pruefeDir);
-for (const f of ["readdir", "opendir"]) fs.promises[f] = prom(fs.promises[f], pruefeDir);
-// effacement récursif = listage
+// lectures et ouvertures (et copies d'un fichier : la source est lue)
+for (const f of ["readFileSync", "readFile", "openSync", "open", "createReadStream", "copyFileSync", "copyFile"]) if (typeof fs[f] === "function") fs[f] = sync(fs[f], pruefeLesen);
+for (const f of ["readFile", "open", "copyFile"]) if (typeof fs.promises[f] === "function") fs.promises[f] = prom(fs.promises[f], pruefeLesen);
+// ---------- listages : REFUS, jamais de filtre ----------
+// K-REVUE-3 D1 : avec { recursive: true }, l'original listerait TOUT le sous-arbre (un dossier « lohn » sous un parent neutre compris).
+// Avant de l'appeler, on DESCEND par le readdir non récursif, dossier par dossier : chaque sous-dossier passe pruefeDir AVANT d'être
+// listé ; le 1er dossier « lohn » ou PGlite lève. L'original récursif n'est appelé que si tout le sous-arbre est permis.
+const ROH_READDIR_SYNC = fs.readdirSync;
 const rekursiv = (o) => !!(o && typeof o === "object" && o.recursive);
-fs.rmSync = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) pruefeDir(p); return o.call(this, p, opt, ...r); })(fs.rmSync);
-fs.rm = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) pruefeDir(p); return o.call(this, p, opt, ...r); })(fs.rm);
-fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) pruefeDir(p); } catch (e) { return Promise.reject(e); } return o.call(this, p, opt, ...r); })(fs.promises.rm);
+const pfadVon = (d) => { const b = brut(d); return /^file:/i.test(b) ? fileURLToPath(b) : b; };
+function abstieg(d) {   // D1
+  pruefeDir(d);
+  let ein; try { ein = ROH_READDIR_SYNC.call(fs, d, { withFileTypes: true }); } catch (e) { if (e && (e.code === "ENOENT" || e.code === "ENOTDIR")) return; throw e; }
+  for (const e of ein) if (e.isDirectory()) abstieg(path.join(pfadVon(d), e.name));
+}
+const pruefeListe = (d, opt) => { pruefeDir(d); if (rekursiv(opt)) abstieg(d); };
+for (const f of ["readdirSync", "readdir", "opendirSync", "opendir"]) { const o = fs[f]; fs[f] = function (d, opt, ...r) { pruefeListe(d, opt); return o.call(this, d, opt, ...r); }; }
+for (const f of ["readdir", "opendir"]) { const o = fs.promises[f]; fs.promises[f] = function (d, opt, ...r) { try { pruefeListe(d, opt); } catch (e) { return Promise.reject(e); } return o.call(this, d, opt, ...r); }; }
+// effacement récursif = listage du sous-arbre (même descente)
+fs.rmSync = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) abstieg(p); return o.call(this, p, opt, ...r); })(fs.rmSync);
+fs.rm = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) abstieg(p); return o.call(this, p, opt, ...r); })(fs.rm);
+fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) abstieg(p); } catch (e) { return Promise.reject(e); } return o.call(this, p, opt, ...r); })(fs.promises.rm);
+// ---------- copie d'arbre (cpSync, cp, promises.cp) ----------
+// K-REVUE-3 D2 : la racine seule ne suffit pas. Une fonction filter est injectée : elle LÈVE (PaieGelesen / PgliteRefus /
+// PaieVerzeichnis) pour chaque source refusée, AVANT que l'élément soit lu ou listé, puis chaîne le filter déjà fourni.
+const pruefeQuelle = (q) => { if (istPglitePfad(q)) throw new PgliteRefus(q, "pglite-lecture"); if (istGesperrt(q)) throw new PaieGelesen(formen(q)[0]); };
+const mitFilter = (opt) => { const o = opt && typeof opt === "object" ? opt : {}; const vor = typeof o.filter === "function" ? o.filter : null; return { ...o, filter: (q, z) => { pruefeQuelle(q); return vor ? vor(q, z) : true; } }; };   // D2
+fs.cpSync = ((o) => function (q, z, opt) { pruefeQuelle(q); return o.call(this, q, z, mitFilter(opt)); })(fs.cpSync);
+fs.cp = ((o) => function (q, z, opt, cb) { if (typeof opt === "function") { cb = opt; opt = undefined; } pruefeQuelle(q); return o.call(this, q, z, mitFilter(opt), cb); })(fs.cp);
+fs.promises.cp = ((o) => function (q, z, opt) { try { pruefeQuelle(q); } catch (e) { return Promise.reject(e); } return o.call(this, q, z, mitFilter(opt)); })(fs.promises.cp);
+// ---------- glob (K-REVUE-3 R1) : glob AVALE l'erreur d'un readdir refusé (= filtre silencieux). On rend le refus VISIBLE : ----------
+// si un refus a été compté dans ce fil pendant l'appel, l'appel lève (PaieVerzeichnis), même si glob a continué.
+const globRefus = (muster) => new PaieVerzeichnis(`glob:${Array.isArray(muster) ? muster.join(",") : String(muster)}`);
+if (typeof fs.globSync === "function") fs.globSync = ((o) => function (m, ...r) { const n0 = refusZahl(); const res = o.call(this, m, ...r); if (refusZahl() > n0) throw globRefus(m); return res; })(fs.globSync);
+if (typeof fs.glob === "function") fs.glob = ((o) => function (m, ...r) {
+  const cb = r.pop(); const n0 = refusZahl();
+  return o.call(this, m, ...r, (err, res) => { if (!err && refusZahl() > n0) return cb(globRefus(m)); return cb(err, res); });
+})(fs.glob);
+if (typeof fs.promises.glob === "function") fs.promises.glob = ((o) => function (m, ...r) {
+  const n0 = refusZahl(); const it = o.call(this, m, ...r);
+  return (async function* () { for await (const x of it) { if (refusZahl() > n0) throw globRefus(m); yield x; } if (refusZahl() > n0) throw globRefus(m); })();
+})(fs.promises.glob);
 
 // ---------- chargeur de modules (import ET require, ce fil) : PGlite et paie refusés à la RÉSOLUTION ----------
 {
