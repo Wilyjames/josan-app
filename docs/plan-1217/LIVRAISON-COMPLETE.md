@@ -553,6 +553,11 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-sicht-1218 | 6a4fac93ea | REMPLACÉE PAR reprise/c2-seul-sicht-1218-1219b |
 | reprise/c2-seul-rouges-8-1219 | 736f1d94b5 | LIVRER (bancs + rapport ; patch C1 I158e/01 ergebnis-1218) |
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219 | c289c74294 | LIVRER EN TÊTE (homonyme, clé unique ma:sicht_nur_ich_1219 ; contient P-44) |
+| reprise/c2-index-besoins-1219e | e16bda726e | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
+| reprise/c2-seul-echt-2-7-hotfix7-1219 | eeb9ef0d40 | LIVRER (P-55 aligné HOTFIX7, à poser par-dessus 7beeed01b9) |
+| reprise/c2-aus-octet-global-1219-tete2 | 4be5efdd35 | LIVRER (P-57 refait sur 361449359e, 0 conflit ; remplace bbbcc89a33) |
+| reprise/c2-seul-i163b-1219 | adc6dc7378 | DOCS-BANC (patchs C1 ausfuehrung-datum + Stunden Std.) |
+| reprise/c2-index-besoins-1219d | ceebba0284 | REMPLACÉE PAR reprise/c2-index-besoins-1219e (710 commits) |
 | reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | DÉJÀ DEDANS (fusionné dans c289c74294) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
@@ -880,4 +885,13 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/recette-echt-bancs-1219 | 55c3f014de | LIVRER → P-65 |
 | reprise/selbst-m11-vertretung-rls-1219 | 49eda7b1b4 | LIVRER → P-66 |
 | reprise/planspiel-keine-fakezahlen-1219 | 831948eac6 | LIVRER (candidat HOTFIX Planspiel) → P-67 |
+
+#### Arbitrage COORD ~06:18Z sur A-oublis-0615 (+ P-43)
+- P-62 recette-echt-bancs2 : posé avec HOTFIX7b (tête 645eac526f). P-65 recette-echt-bancs : CADUQUE (remplacée par P-62).
+- P-63 dossier-m590-corps : tête finale DOSSIER 24f064ea05, posée (B 08:08).
+- P-64 p-planspiel-ouverture : WIP de P, après le hotfix Planspiel puis rebase.
+- P-66 selbst-m11-vertretung-rls : POSÉ (e948cc9f4a).
+- P-67 planspiel-keine-fakezahlen : ANNULÉ par PLANSPIEL (masquage à la source sur 4827b151a4, WIP).
+- P-43 dossier-d3-chromium : ABANDONNÉ (doublon de #232).
+- PROD = 1ec2cda549 (HOTFIX7b, 06:22Z) → oublis.sh passe à PROD=1ec2cda549.
 

@@ -3,3 +3,4 @@
 # 19.12 05:58Z HOTFIX7 (TERRAIN) en prod, index-DpEbgOd5.js, smoke 8/8. Avant : 0cfa530676.
 # Clés AN 05:59Z staging+prod : concept:v2_echte_daten_1217, fix:v2_namen_verdikt_1219.
 # Clés R0 AN 06:25Z staging puis prod (VERDICT V2 R0 VERT, 24 passages, 0 relevé) : concept:v2_{dossier,gedaechtnis,l0,personal,propagation,resilienz,ressourcen,szenario,zeit,ziel,ausfuehrung}_1216, concept:v2_{quellen,modell}_1218. Smoke 8/8.
+# Clés R1 AN 06:32Z staging puis prod (VERDICT V2 R1 VERT, 24 passages) : concept:v2_{dossier,ausfuehrung,audit_19,ueberwachung}_1218 (ecran_selbst/selbst_faelle déjà an). Smoke 8/8. 20 concept:v2_* an.

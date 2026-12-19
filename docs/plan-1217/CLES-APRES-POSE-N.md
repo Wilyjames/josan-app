@@ -15,3 +15,6 @@ Ordre : staging → prod → smoke. Valeur = la chaîne "an".
 ## PLANSPIEL intérieurs (PLANSPIEL-3, 06:15Z)
 - Ordre : planspiel:innen_ansicht_1218 + innen_<domaine>, puis fix:planspiel_null_1218, puis fix:planspiel_innen_form_1219.
 - Condition : HOTFIX PLANSPIEL (keine_fakezahlen, à la source) en prod et AN AVANT tout intérieur.
+
+## MA (MZ, 06:27Z)
+- ma:heute_block_1219 + ma:heute_karte (les deux "an") : bloc Heute / Nächste Schicht dans l app MA allégée. Après la pose n ; vérification Chromium MA en prod.

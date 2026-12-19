@@ -18,7 +18,7 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A6 | src/modules/v2/bildschirme/__tests__/echt-i149e-bildschirme-1219.test.js | ROUGE | attend l'ANCIEN datenWahl (Kopie sous echte_daten AN) ; depuis hotfix7 la copie n'est plus rendue | compte 2 (P-55) | — | — |
 | A7 | src/modules/v2/recette/__tests__/registre-recette-1218.test.js | ROUGE 7/8 | concept-v2-population-1219.md a DEUX lignes « Profil » | compte 2 | — | — |
 | A8 | src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js | ROUGE | référence aus-octet à refaire sur la tête (P-57 rebase) | compte 2 | nouveau sha de P-57 | — |
-| A9 | src/modules/tagesbericht/__tests__/ziele-pglite.test.js ⑨ Brandmauer | ROUGE (bisect SELBST → f172f69a52, lot V2-RACCORD) | tagesbericht/index.js importait koordination/repository.js | **V2-RACCORD** | branche reprise/raccord-ziele-porte-1219 (WIP 01c42051d0 : 16/16 en UTC, série de preuves en cours) | PRÊT ~06:55Z |
+| A9 | src/modules/tagesbericht/__tests__/ziele-pglite.test.js ⑨ Brandmauer | ROUGE sur ca52029794 ; VERT 16/16 avec le PRÊT (UTC + Berlin) | tagesbericht/index.js importait koordination/repository.js (f172f69a52) | **V2-RACCORD** | **PRÊT reprise/raccord-ziele-porte-1219 01c42051d0** (porte tagesbericht/zieleQuelle.js posée par koordination/repository.js ; 29 bancs seuls UTC+Berlin ; build OK) | PRÊT 06:50Z |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
