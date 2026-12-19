@@ -1025,3 +1025,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:17 | c2 I160h | reprise/c2-seul-r33-echt-1219b @ b1497a8b1a | REMPLACÉE (par -1219c, en cours) |
 | 08:17 | c2 I158g | reprise/c2-seul-r25-r44-echt-1219 @ 6dc8e48639 | REMPLACÉE (par -1219b, en correction paie) |
 | 08:19 | c2 I158g | reprise/c2-seul-r25-r44-echt-1219b @ 761d4f3d81 | R25 bezahlt + R44 exposition (clés AUS) ; bancs sous wache 0 paie ; écart A61-texte déclaré |
+| 08:20 | c2 I160h | reprise/c2-seul-r33-echt-1219c @ de6cee301c | banc r33 = tête + _rechteLokal1219.js ; wache 0 paie |
+| 08:20 | c2 I160h | reprise/c2-besoins-i160h-1219 @ b538bce972 | remplace c230730208 ; BESOIN C1 r09 + I160h + 3 clés |
