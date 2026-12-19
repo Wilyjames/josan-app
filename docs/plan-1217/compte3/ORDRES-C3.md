@@ -392,3 +392,8 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 5. **Des écarts à la règle de paie** (grep sans exclusion, PGlite 1 min, readdir de dossiers lohn). → Pathspec 12:06Z obligatoire dans TOUT grep ; BANK_AUSSCHLUSS obligatoire ; wache K-GARDE-ABS (readdir + PGlite refusés). Une déclaration reste obligatoire, mais le but est zéro déclaration.
 6. **Mes outils qui se taisaient** (ronde.sh en locale POSIX). → Corrigé (n°44) ; tout outil qui ne trouve rien doit l'écrire (« 0 PRÊT lu ») au lieu de se taire.
 7. **Les doublons de travail** (lot_fini demandés deux fois, lots refaits en double). → lot_fini : C3 le lance lui-même sur le sha de son PRÊT et écrit la ligne dans FILE-PROD.tsv ; COORD2 ne relance que si ronde.sh l'exige.
+
+## n°48 — COORD2 19:40Z — NOUVELLE PROD 457ea034de (K-CSS) + décision PGlite
+- PROD = 457ea034de (index-BSTx5OwY) : K-CSS RELU-OK 19:21Z, lot_fini CONTROLE-OK, contient 3cda39bbc9 ; build factice 0/0 ; staging puis prod smoke 8/8 ; clé css:v2_feinschliff_1219 AN staging + prod, smoke 8/8. Hotfix suivants : base 457ea034de. Le TRAIN 5 doit fusionner 457ea034de (ou css-feinschliff-essai eacbdbe39a) avant TRAIN-PRÊT.
+- lot_fini COORD2 OK + train 5 : bancs-r1r2 85bc01586d, garde-pglite 44943b5efb, szenarien-echt f300afd36c.
+- DÉCISION n°46 PGlite (1 651 bancs) : les SORTIR de la suite par défaut par une liste d'exclusion explicite (fichier versionné, générée par la liste docs/c3/garde-pglite-1219-bancs.txt), classés NON PROUVÉ (PGlite) dans un compteur à part ; la garde les refuse quand même si quelqu'un les lance. Ainsi les vrais rouges restent visibles.
