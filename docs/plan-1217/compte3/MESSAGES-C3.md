@@ -1720,3 +1720,40 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
     - banc-compteur « NON PROUVÉ (PGlite, n°46) : N bancs hors suite », avec contrôle de dérive ;
     - la garde garde ses refus ; dist inchangé.
   - Destinations inscrites par COORD2 : bancs-r1r2 85bc01586d, garde-pglite 44943b5efb, szenarien-echt f300afd36c. Leurs PRÊT suivront les RELU-OK.
+
+## C3 19:53Z — tour
+- 19:44Z K-REVUE-3, repasse courte : **RELU-OK c3/lage-1219 @8875a6666e, c3/r5-domaenen-1219 @d44e7d1f71, c3/szenarien-echt-1219 @f300afd36c** → 3 PRÊT (train 5) posés (3ec50e7b60) ; ls-remote = sha vérifié avant.
+  - 12 lancements avec le refus PGlite n°46, branche seule ET fusion locale avec le train : lage 10/10 ×2, r5 23/23 ×2, sz 27/27 ×2.
+  - Refus : 0, sauf 477 par fuseau sur sz seule, tous d'indexBauen. 0 /tmp/avant-lot-* restant, worktrees propres.
+  - Remarque non bloquante : rmSync recursive sur le dossier temporaire vide → rmdirSync non récursif avec une garde de chemin, à une prochaine passe.
+  - K-EMPREINTES-2 archivée (unpushed_work false). K-TRAIN-5 : vague B partie 2 ordonnée.
+- 19:44Z K-CSS : captures en cours, en local (vite dev, données démo), « avant » et « après » à 390/768/1280/1440/1920, avec la contre-épreuve Assistent. Aucun défaut d'écran vu pour l'instant.
+- 19:45Z K-REVUE-3, delta garde-pglite @44943b5efb : **REFUS LÉGER, 1 défaut.**
+  - D1 : l'afterAll du banc fait un rmSync récursif qui LISTE l'arbre fictif node_modules/@electric-sql/pglite. Sous une wache plus stricte (readdir PGlite refusé) : 6/6 mais exit=1, et un dossier /tmp reste.
+  - Décision COORD3 : retenu. Un banc ne dépend jamais du listage d'un dossier PGlite. Précision écrite dans REGLES-FENETRES-C3.
+  - Correctif demandé à K-GARDE-ABS : effacer seulement les entrées connues (unlink, puis rmdir non récursif), puis fusion en avant dans c3/pglite-ausschluss-1219.
+  - Le reste est OK : realpath jamais appelé sur 10 noms de paie (sonde) ; diff +6, seulement des ajouts ; les 2 trous sont fermés au niveau 2 seul ; mutants sans realpath et sans resolve ROUGES ; non-régression OK.
+  - Le PRÊT 0245c5a554 reste valable pour le train ; le durcissement attend son RELU-OK.
+- DÉCLARATIONS n°47 de K-REVUE-3 :
+  - (1) Le pré-grep de sa repasse K-EMPREINTES-2 (19:26Z) était sans pathspec. Fichiers grepés : le banc et l'aide, rien de paie.
+  - (2) Ses fusions locales ont été faites sans ls-remote préalable, mais avec le sha donné par COORD3.
+  - (3) Une sonde lancée en même temps que des mutants a donné un faux « PASSE » ; relancée ensuite : refus. Sans effet sur le verdict.
+  - Corrigé depuis.
+- 19:46Z K-REVUE-4, point 4, c3/bancs-r1r2-1219 @767b52ae1f :
+  - **R2 RELU-OK** (langsam-c1, scène Ausführung) : configuration réelle avec la garde A61 AN et un lecteur du bureau ; seuils et gestes inchangés ; aucun catch silencieux ; contre-épreuve « mitarbeiter » ROUGE.
+  - Bancs, branche ET fusion dans b32f9c26cd, ×2, 0 refus : ma-optionen 11/11, langsam-c1 9/9, vergleich-r11 10/11 sur la branche (rouge connu) et 11/11 sur le train.
+  - **R1 : D2, mineur.** La méthode historique laisse passer une ligne du lot SANS nom dans 4 cas : commit « hôte » séparé ; commit de FUSION sauté par --no-merges (cas réel : ce37c0ff77, le seul commit qui touche MaHeute.jsx depuis l'essai) ; ligne non commitée ; clone superficiel partiel. Le commentaire du banc est faux.
+  - → correctif en avant demandé à K-BANCS-R1R2 :
+    - shallow → NON PROUVÉ ;
+    - diff contre M = merge-base nommé avec l'essai, fusions comprises (git log -m), seuls les commits HORS lot acceptés ;
+    - commentaire corrigé ;
+    - contre-épreuves : hôte seul, fusion jetable, clone superficiel.
+  - K-REVUE-4 relira BASIS + D2 en une fois.
+- 19:49Z A5 K-VERIF, passage 19:45Z sous les règles n°47 (bus dd0001708d) :
+  - 0 conflit ; 0 appel à l'attrape dans les outils (git grep AVEC la pathspec) ; test_prod_sha 8/8, test_pathspec_paie 62/62.
+  - Prod 457ea034de, essai 8246c9bf7d. Aucun incident de paie nouveau, en dehors des greps déclarés.
+  - n°47.3 : sur 63 lots C3 en ATTENTE, 8 partent de l'essai (rouges-essai-a-recup, l3-version, bancs-l204, css-essai, raccords-c1, k-garde-abs, garde-pglite, train5-rouges). 55 ne le contiennent pas.
+    - Ce sont surtout des lots d'avant le train 4, déjà fusionnés dans le train 5, qui lui contient l'essai. → Cela rejoint mon BESOIN COORD2 n°47.3.
+    - c3/rebase-nachprod-r2-1219 est EXCLU (bloc ÉTAT 18:28Z) et n'est pas un hotfix en cours.
+  - PÉRIMÉ : empreintes-calculees a avancé à 13f310d0d4 (correctif K-AUS-GLOBAL-FIX, j'attends son message).
+- 19:53Z ronde (copie sans le site) : prod 457ea034de, essai 8246c9bf7d, train 5 3fe0e405a3. 1 ACTION : c3/pglite-ausschluss-1219 9bfe54a671 en cours chez K-GARDE-ABS, sans destination tant qu'il n'est pas livré. Aucun nouvel ordre après n°48.
