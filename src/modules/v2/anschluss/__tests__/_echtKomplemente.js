@@ -18,4 +18,8 @@ export const ECHT_KOMPLEMENTE = Object.freeze([
   [" ; K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null)", ""],
   ["{D ? D.knopf(z) : null}", ""],
   ["{D ? D.ansicht : null}", ""],
+  // K-EXPERTE (c3/experte-1219, concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé) — 2 lignes complétées, 0 ajoutée.
+  [' import { v2ExperteAn } from "../ansicht/experte/schalter.js"; import { Experte } from "../ansicht/experte/Experte.jsx"; import { lauf } from "./echt.js";', ""],
+  ["   // K-EXPERTE (concept:v2_experte_1219 ; AUS : rien de rendu, rien de calculé)", ""],
+  ["{v2ExperteAn() ? <Experte l={lauf(stand, { heute: heuteIso() })} engagementId={z.id} zeiten={appStandZeiten()} jetzt={Math.floor(Date.now() / 60000)} L={L} funktion={funktionR2} /> : null}", ""],
 ].map((p) => Object.freeze(p)));
