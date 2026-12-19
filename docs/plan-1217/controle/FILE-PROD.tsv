@@ -176,3 +176,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T13:10Z	c3/rouges-essai-b-1219	f5b67d335f	K-ROUGES-B	C3	CONTROLE-OK	-	-	base adef2cda20 (14 commits)
 2026-12-19T13:11Z	c3/hotfix-bestand-null-1219	1aa1542ff2	A6	C3	CONTROLE-OK	-	fix:bestand_ungelesen_1219	base 879cfdec3d (4 commits)
 2026-12-19T13:24Z	c3/messen-echt-1219	85c21c9239	K-MESSEN-ECHT	C3	CONTROLE-OK	20261219684000_v2_messen_lesen_1219.sql	concept:v2_messen_echt_1219	base 95f36ee9b1 (12 commits)
+2026-12-19T13:29Z	reprise/hotfix-planspiel-schnell-1219	1fdd53369c	P	C2	CONTROLE-OK	-	perf:planspiel_blatt_layout_1219,perf:planspiel_ouverture_1219,perf:planspiel_vorladen_1219	base 96a863913d (9 commits)
