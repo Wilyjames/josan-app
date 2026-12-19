@@ -276,3 +276,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T18:56Z	c3/raccords-c1-1219	d1c4f8e6b4	COORD2	C3	CONTROLE-OK	-	-	base 8246c9bf7d (1 commits)
 2026-12-19T18:56Z	c3/szenarien-echt-1219	b3ba117cdc	COORD2	C3	CONTROLE-OK	-	concept:v2_szenarien_echt_1219	base 95f36ee9b1 (9 commits)
 2026-12-19T18:56Z	c3/css-feinschliff-prod-1219	6b3f58e6f2	COORD2	C3	CONTROLE-OK	-	-	base 3cda39bbc9 (8 commits)
+2026-12-19T18:59Z	c3/raccords-c1-1219	41705a984a	K-RACCORDS-C1	C3	CONTROLE-OK	-	concept:v2_neuberechnen_1219,concept:v2_stammqualitaet_1219	base 8246c9bf7d (2 commits)
