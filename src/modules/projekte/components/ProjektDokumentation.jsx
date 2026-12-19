@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { projekteKeinFalschesGruenAn } from "../../../lib/projekteKeinFalschesGruen1219.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
@@ -28,7 +28,7 @@ import "./projektDoku.css";
 
 /** « 07.12.–13.12. » : la KW tient dans la ligne des onglets (la feuille dit le Zeitraum en entier). */
 const kurzZeitraum = (k) => (k && k.montag && k.sonntag ? `${k.montag.slice(8, 10)}.${k.montag.slice(5, 7)}.–${k.sonntag.slice(8, 10)}.${k.sonntag.slice(5, 7)}.` : (k && k.zeitraum) || "");
-const sicher = async (f, ersatz) => { try { return await f(); } catch { return ersatz; } };
+const sicher = async (f, ersatz) => { try { return await f(); } catch (e) { if (projekteKeinFalschesGruenAn()) throw e; return ersatz; } };   // fix:projekte_kein_falsches_gruen_1219 : une lecture tombée reste une erreur
 const stundenDe = (h) => stundenText(+h || 0);   // DOKFIX (14.12) : « 7,5 Std. », formateur de la maison
 
 function Rubrik({ nr, titel, anzahl, children, id }) {
@@ -88,13 +88,13 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
   const bq = useQuery({ queryKey: ["projekte", "doku-1214-btb", K && K.kw], enabled: !!K,
     queryFn: () => sicher(async () => (await import("../../bautagebuch/repository.js")).eintraegeFuerDoku({ von: K.montag, bis: K.sonntag }), []) });
 
-  const stand = useMemo(() => (bst && K ? dokuStand(dq.data, { baustelle: bst.id, kw: K.kw }) : { lebend: null, historie: [] }), [dq.data, bst, K]);
+  const quellenUngelesen = projekteKeinFalschesGruenAn() && (!hq.isSuccess || !lq.isSuccess || (!!K && !bq.isSuccess) || !!leseFehlerFuer(["state:hinweise", "state:ln"])) ? (hq.isError || lq.isError || bq.isError || (hq.isSuccess && lq.isSuccess && (!K || bq.isSuccess)) ? "fehlt" : "laedt") : null;   const stand = useMemo(() => (bst && K ? dokuStand(dq.data, { baustelle: bst.id, kw: K.kw }) : { lebend: null, historie: [] }), [dq.data, bst, K]);   // fix:projekte_kein_falsches_gruen_1219
   const imNeu = !!neu[schluessel];
   const lebend = imNeu ? null : stand.lebend;
   const erzeugtAm = erzeugt[schluessel] || (lebend ? lebend.inhalt && lebend.inhalt.stand : null);
-  const berechnet = useMemo(() => (bst && K && erzeugtAm ? dokuInhalt({ projekt, baustelle: bst, kw: K.kw, weeks, nachtraege,
+  const berechnet = useMemo(() => (bst && K && erzeugtAm && !quellenUngelesen ? dokuInhalt({ projekt, baustelle: bst, kw: K.kw, weeks, nachtraege,
     hinweise: hq.data || {}, ln: lq.data === undefined ? {} : lq.data, bautagebuch: bq.data || [], jetzt: erzeugt[schluessel] || erzeugtAm }) : null),
-  [projekt, bst, K, weeks, nachtraege, hq.data, lq.data, bq.data, erzeugtAm, erzeugt, schluessel]);
+  [projekt, bst, K, weeks, nachtraege, hq.data, lq.data, bq.data, erzeugtAm, erzeugt, schluessel, quellenUngelesen]);
   const e = entwurf[schluessel] || null;
   const ansicht = dokuAnsicht({ lebend, berechnet, ergaenzung: e ? { anmerkungen: e.anmerkungen, anweisungen: e.anweisungen } : null });
   const I = ansicht.inhalt;
@@ -195,7 +195,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
     <section className="sec pd" data-testid="projekt-dokumentation" data-anker="projekte.dokumentation">
       {kopf}
       <div className="sec-b pd-b">
-        {dq.isError && <p className="pd-hinweis pd-warn" role="alert">{tt(fehlerFuerSchirm(dq.error))}</p>}
+        {dq.isError && <p className="pd-hinweis pd-warn" role="alert">{tt(fehlerFuerSchirm(dq.error))}</p>}{quellenUngelesen && <p className="pd-hinweis pd-warn" role="status" data-testid="pd-quellen-ungelesen">{tt(quellenUngelesen === "laedt" ? "Hinweise, Leistungsnachweis und Bautagebuch werden gelesen …" : "Hinweise, Leistungsnachweis oder Bautagebuch nicht gelesen — die Dokumentation wird nicht erzeugt.")}</p>}
         {!I && !dq.isLoading && (
           <div className="pd-leerkarte" data-testid="pd-noch-nichts">
             <LinienIcon name="doc" size={28} />
@@ -204,7 +204,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
               ? tt("Noch keine Dokumentation für diese Woche. „Dokumentation erzeugen“ erstellt sie aus dem aktuellen Stand der Planung — z. B. montags nach dem Versand des Leistungsnachweises.")
               : tt("Noch keine Dokumentation für diese Woche.")}</p>
             {rechte.erzeugen && (
-              <button type="button" className="btn-dark pd-gold-knopf" data-testid="pd-erzeugen" onClick={() => setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() }))}>
+              <button type="button" className="btn-dark pd-gold-knopf" data-testid="pd-erzeugen" {...(quellenUngelesen ? { disabled: true } : {})} onClick={() => setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() }))}>
                 <LinienIcon name="doc" size={16} />{tt("Dokumentation erzeugen")}
               </button>
             )}
