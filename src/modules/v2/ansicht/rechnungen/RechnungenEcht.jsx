@@ -6,7 +6,7 @@
 //  app identique à l'octet. I158g : `r.bezahlt` (2e source, clé concept:v2_rechnungen_bezahlt_echt_1219 AUS) → une ligne de plus.
 //  Profils Geld seulement ; tout autre profil : la phrase « Keine Berechtigung », aucun montant.
 // ============================================================
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { euroAn, euroText } from "../euro1219.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 
 // I172e (réserve r25-r44) : les sources nommées en allemand, jamais le nom de table ni la clé app_state.
@@ -20,7 +20,7 @@ const ohneBaustellenId = (t, namen) => String(t == null ? "" : t).replace(BAUSTE
   const n = namen && typeof namen === "object" ? String(namen[id.trim()] || "").trim() : "";
   return n ? `Baustelle ${n} · Rechnung` : "eine Baustelle · Rechnung";
 });
-const eur = (x) => (x == null ? tt("nicht gemessen") : `${Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`);
+const eur = (x) => (x == null ? tt("nicht gemessen") : euroAn() ? euroText(x) : `${Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`);   /* fix:n91_euro_1219 : AN espace insécable avant € */
 
 export function RechnungenEcht({ r, baustellen = null }) {
   const ohneId = (t) => ohneBaustellenId(t, baustellen);

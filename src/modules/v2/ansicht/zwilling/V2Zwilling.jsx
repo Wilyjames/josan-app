@@ -10,7 +10,7 @@
 //  « dein letzter Besuch » : une empreinte des états dans le stockage du navigateur, par profil (aucune base).
 // ============================================================
 import { useMemo, useState, useEffect } from "react"; import { kopieGesperrt, OhneKopie } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → aucun bloc Übung */
-import { tt } from "../../../../i18n.js";
+import { tt } from "../../../../i18n.js"; import { euroAn, euroText, euroImText } from "../euro1219.js";
 import { kostenAusText } from "./kostenText.js";   /* K-ROUGES-C (aud-d10-301) : le champ € en texte décimal (« 1.200,50 » lu 1200.5), plus en type=number ; illisible → "" */
 import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
 import { V2Krise } from "../V2Krise.jsx";
@@ -228,7 +228,7 @@ const DREI_CSS = "@container v2e (min-width:60rem){.v2z-vier[data-drei]{grid-tem
 export function PlaeneNebeneinander() { if (kopieGesperrt()) return null;
   const b = useMemo(() => plaeneNebeneinander(plaeneRechnen()), []);
   const zu = betragVerborgen();
-  const eur = (n) => `${Number(n).toLocaleString("de-DE")} €`;
+  const eur = (n) => (euroAn() ? euroText(n) : `${Number(n).toLocaleString("de-DE")} €`);   /* fix:n91_euro_1219 */
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.plaene">
       <style>{DREI_CSS}</style>
@@ -249,7 +249,7 @@ export function PlaeneNebeneinander() { if (kopieGesperrt()) return null;
           </div>
         ))}
       </div>
-      <div className="v2e-stapel" data-lesung="">{(zu ? b.lesung.filter((l) => !/€/.test(l)) : b.lesung).map((l) => <p key={l}><b>{tt(l)}</b></p>)}</div>
+      <div className="v2e-stapel" data-lesung="">{(zu ? b.lesung.filter((l) => !/€/.test(l)) : b.lesung).map((l) => <p key={l}><b>{euroImText(tt(l))}</b></p>)}</div>
       {b.doppelt.map((d) => <p key={d} className="v2e-leise" data-doppelt="">{tt(d)}</p>)}
     </div>
   );

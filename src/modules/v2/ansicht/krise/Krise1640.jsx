@@ -6,7 +6,7 @@
 //  Clé concept:v2_krise_voll_1218 : `kriseVollDazu(el)` rend `el` LUI-MÊME quand elle est AUS.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { tt as ttRoh } from "../../../../i18n.js"; import { euroAn, euroText, euroSigniert, euroImText } from "../euro1219.js"; const tt = (s, ...r) => euroImText(ttRoh(s, ...r));   /* fix:n91_euro_1219 : AUS = ttRoh à l'octet */
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { OPTIONEN } from "../kriseWelt.js";
 import { bild1640, STORNO } from "./uebung.js"; import { titelInWorten } from "./sprache.js";   /* fenêtre C lot LANGUE : le titre en mots (clé de l'écran) */
@@ -17,8 +17,8 @@ import { KriseBelastung } from "./KriseBelastung.jsx"; import { Krise1640OhneGel
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
-const eur = (n) => (n == null ? null : `${Number(n).toLocaleString("de-DE")} €`);
-const signiert = (n) => (n == null ? null : `${n >= 0 ? "+" : "−"}${Math.abs(n).toLocaleString("de-DE")} €`);
+const eur = (n) => (n == null ? null : euroAn() ? euroText(n) : `${Number(n).toLocaleString("de-DE")} €`);   /* fix:n91_euro_1219 : AN « 480,00 € », AUS comme avant */
+const signiert = (n) => (n == null ? null : euroAn() ? euroSigniert(n) : `${n >= 0 ? "+" : "−"}${Math.abs(n).toLocaleString("de-DE")} €`);
 const Ng = () => <span className="v2e-ng">{tt("nicht gemessen")}</span>;
 const Wert = ({ n, s = false }) => (n == null ? <Ng /> : <b>{s ? signiert(n) : eur(n)}</b>);
 
