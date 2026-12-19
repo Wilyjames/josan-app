@@ -153,6 +153,10 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
 
 ## FUTUR
 - Attente : fusion COORD de d124 puis M2. Suivant : M11 (banc PGlite RLS d'une Vertretung, R30).
+- d124 d45be45cf1 = #294 ; M2 posé avec. M11 PRÊT reprise/selbst-m11-vertretung-rls-1219 49eda7b1b4 (essai b3be886821) :
+  src/__tests__/audit-r-m11-1219/vertretung-rls-pglite.test.js 7/7 UTC+Berlin (pendant / borne Berlin / après / 42501).
+- ziele-pglite ⑨ : fautif f172f69a52 (V2-RACCORD, Ziele via koordination dans tagesbericht/index.js) ; pas mécanique
+  (déplacé en v2 → keine-paie rouge via backendFlag → lohnEntscheide1111) ; renvoyé à COORD, tentative non poussée, supprimée.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
