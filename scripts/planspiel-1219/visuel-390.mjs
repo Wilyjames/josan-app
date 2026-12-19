@@ -31,7 +31,8 @@ const PROFILE = (typeof ARG.profile === "string" ? ARG.profile : "chefin,master,
 const BREITEN = (typeof ARG.breiten === "string" ? ARG.breiten : "360,390,414,1280").split(",").map(Number);
 const THEMEN = ["hell", "dunkel"];
 const AUS = path.resolve(DEPOT, typeof ARG.aus === "string" ? ARG.aus : "docs/plan-1217/pose-m/visuel-390");
-const BERICHT = path.resolve(DEPOT, "docs/plan-1217/pose-m/PLANSPIEL-VISUEL-390.md");
+const BERICHT = path.resolve(DEPOT, typeof ARG.bericht === "string" ? ARG.bericht : "docs/plan-1217/pose-m/PLANSPIEL-VISUEL-390.md");   // --bericht=<md> : un autre rapport (après correctifs)
+const CAP = path.relative(path.dirname(BERICHT), path.join(AUS, "captures")).split(path.sep).join("/");
 const SZENE_REL = "scripts/planspiel-1219/szene";
 const REITER = [["ueberblick", "Überblick"], ["laeuft", "Läuft"], ["platz", "Mein Platz"], ["stellen", "Einstellen"]];
 const FICHEN = [["baustelle", "Baustelle", "bs.A"], ["mitarbeiter", "Mitarbeiter", "prof.mitarbeiter"], ["ablauf", "Ablauf (Netz der Abläufe)", "netz"], ["signal", "Signal", "ort.kanal"]];
@@ -219,13 +220,13 @@ function bericht(alle, fehler, fremd) {
     L.push("| Où (élément) | Texte | Détail | Vu dans (profils · largeurs · thèmes · vues) | Capture |", "|---|---|---|---|---|");
     for (const x of l.slice(0, 80)) {
       const det = a === "debordement" ? `${x.mal} · +${x.px} px${x.w ? ` (cadre ${x.w} px)` : ""}` : a === "tronque" ? x.mal : a === "chevauchement" ? `avec ${x.mit} · ${x.px} px²` : a === "intern" ? `« ${x.treffer} »` : a === "null" ? `« ${x.kontext} »` : a === "klein" ? `${x.mal} ${x.px}${x.mal === "schrift" ? " px" : ""}` : `${x.k} (soll ≥ ${x.soll})`;
-      L.push(`| \`${esc(x.wo)}\` | ${esc(x.text)} | ${esc(det)} | ${esc(kurz(x.wo_))} | ${x.bild ? `[jpg](visuel-390/${x.bild})` : "—"} |`);
+      L.push(`| \`${esc(x.wo)}\` | ${esc(x.text)} | ${esc(det)} | ${esc(kurz(x.wo_))} | ${x.bild ? `[jpg](${CAP.replace(/\/captures$/, "")}/${x.bild})` : "—"} |`);
     }
     if (l.length > 80) L.push("", `… et ${l.length - 80} autres (voir visuel-390/befunde.json).`);
   }
   L.push("", "## Relevé à l'œil (ce que le DOM ne mesure pas)", "", "| Défaut | Ce qu'on voit | Capture |", "|---|---|---|",
-    ...AUGE.map(([a, b, c]) => `| ${esc(a)} | ${esc(b)} | [jpg](visuel-390/captures/${c}) |`));
-  L.push("", "## Captures à 390", "", ...PROFILE.flatMap((p) => [`- ${p} : ${[...REITER, ...FICHEN].map(([k, t]) => `${t} ([clair](visuel-390/captures/${p}-390-hell-${k}.jpg) · [sombre](visuel-390/captures/${p}-390-dunkel-${k}.jpg))`).join(" · ")}`]));
+    ...AUGE.map(([a, b, c]) => `| ${esc(a)} | ${esc(b)} | [jpg](${CAP}/${c}) |`));
+  L.push("", "## Captures à 390", "", ...PROFILE.flatMap((p) => [`- ${p} : ${[...REITER, ...FICHEN].map(([k, t]) => `${t} ([clair](${CAP}/${p}-390-hell-${k}.jpg) · [sombre](${CAP}/${p}-390-dunkel-${k}.jpg))`).join(" · ")}`]));
   fs.writeFileSync(BERICHT, L.join("\n") + "\n");
 }
 
