@@ -919,3 +919,12 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | I155e / SYNC 05:48 | 80720db4fd, ee3c5031f0, 4675f9a9c0 (P-39) | (d) | DÉJÀ DEDANS ; P-44 79810f27f9 REMPLACÉE par I157c |
 | I154f, I154h | 486d1bc59a, c3e6bf1711 | (c) | déjà attribués à C par COORD |
 
+### A-oublis-0700 · SANS-VERDICT de `PROD=1ec2cda549 oublis.sh` (19.12 ~07:00Z) — V2-RACCORD, essai 50d9ecb7db
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/terrain-modi-echt-1219 | 75c863cee9 | LIVRER (b, à confirmer) → P-68 |
+| reprise/rouges-planspiel-hotfix-4827-1219 | 4ce58c5a4b | LIVRER (HOTFIX Planspiel) → P-69, remplace P-36/P-60 |
+| reprise/c2-seul-sicht-ma-nur-ich-prod-1219 | cd0879dc71 | LIVRER (candidat hotfix) → P-70 |
+| reprise/c2-seul-datenwahl-repli-1219b | 9e6d4fd638 | LIVRER → P-71 |
+
