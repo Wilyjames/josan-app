@@ -7,14 +7,14 @@
 // ============================================================
 import { tt } from "../../../../i18n.js";
 import { GLOSSAR } from "../../zeit/glossar.js";
-import { glossarAn } from "./schalter.js";
+import { leerZeile } from "./leer1219.jsx"; /* RACCORD I158c §19.2 : clé fix:v2_glossar_leer_1219, AUS = null */ import { glossarAn } from "./schalter.js";
 
 export function V2Glossar({ begriffe = GLOSSAR }) {
   return (
     <details className="v2l-ex" data-v2-glossar="">
       <summary>{tt("Begriffe")}</summary>
       <dl className="v2l-dl">
-        {begriffe.map((g) => [<dt key={`t-${g.begriff}`}>{tt(g.begriff)}</dt>, <dd key={`d-${g.begriff}`}>{tt(g.sinn)}</dd>])}
+        {leerZeile(begriffe, tt)}{begriffe.map((g) => [<dt key={`t-${g.begriff}`}>{tt(g.begriff)}</dt>, <dd key={`d-${g.begriff}`}>{tt(g.sinn)}</dd>])}
       </dl>
     </details>
   );
