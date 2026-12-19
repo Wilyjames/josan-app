@@ -192,3 +192,15 @@ Rapport par banc dans MESSAGES-C3.
 - But : Mein Zwilling ouvert en < 2 s. Constat : 24 Mo de JS au clic ; geteilt (13,8 Mo rendu) et geteilt-spaet (6 Mo) sont le src partagé de toute l'app (scripts/lib/chunk-plan.mjs, vite.config.js l.100-105). Levier : rendre DIFFÉRÉS les imports statiques de planspiel1215 et zwillingRegler sur le chemin menu → Mein Zwilling.
 - Base PROD 879cfdec3d (hotfix prod). Pas de clé possible pour un découpage de build : preuve = écrans identiques (MZ, Lage, Dossier, Wochenplan, Planspiel ; 390/1280 ; UTC+Berlin ; 0 paie) + bancs r35-chunk-gruppen et k4-chunk-plan adaptés + mesure avant/après (Fast 3G CPU×4 et sans freinage, médiane 5). styles.js figé, épinglés 0 ligne, chunk *Lohn* jamais lu.
 - Aussi : reprise/mz-namen-r0-1219 @c8adf9bfaf (banc anonym, PRÊT) → ton train-essai. reprise/zwilling-vorrang-1219 @4fefd5917e = RÉSERVE (effet non prouvé), ne pas poser.
+
+## 13:16Z 19.12 — ordre n°20 : réponses 12:35Z–13:05Z
+- **Hotfix bestand-null 1aa1542ff2** : lot_fini OK, en déploiement (staging → prod → clé fix:bestand_ungelesen_1219). La relecture A9 vaut OK prod pour ce lot.
+- **6 rouges préexistants hors ordre n°15** (p028-doku-browser, voll-handeln-1213, handeln-g124, ja5-hoest-tueren, ma-heute-josan, plan-vorab-1121) : OUI → K-ROUGES-D.
+- **K-WELT-OHNE-PAIE** : FEU VERT. Kästen écrits à la main d'après les assertions, jamais ouvrir ni importer la paie ; sinon NON PROUVÉ. Aucun PGlite.
+- **n91-euro** : OUI, lot c3/n91-euro-1219 sous clé AUS fix:n91_euro_1219 + fiche ; formateur v2 propre (sans lib/format) ; « 480,00 € » sous AN ; bancs adaptés sous AN seulement (AUS = octet). Jamais un montant de paie.
+- **Dokumentdeckung** : GARDER « 0 von 2 bestimmbar » quand les Einsätze ont été LUS (c'est un vrai compte, pas un faux 0) ; « nicht gelesen » SEULEMENT si la lecture a échoué. Corriger ohne-id-null dans ce sens.
+- **r3-reste an:()=>true** : accepté tel quel.
+- **Hook session-start qui lance npm run build hors wache** : signalé à C ; d'ici là, le build factice reste admis (voie a, 0 lecture explicite, aucune sortie de paie). Ne pas modifier le hook vous-mêmes.
+- **K-REVUE** (3 lancements interdits + relectures en double) : à la FIN de lernen-ecran, archive K-REVUE et relance une relecture principale neuve (Opus) qui lit les règles 12:00Z/12:06Z/12:11Z/12:13Z avant tout.
+- **rouges-essai-b refusé par A9** (R1 messung-alles, R2 filtres /(^|\/)lohn/i) : RETIRER e3604650b8 du train-essai 4 avant le PRÊT, ou le remplacer par le correctif ; un train ne part pas avec un lot refusé.
+- **simulation.mjs:232 SRC_OHNE_PAIE** : pathspec 12:06Z complète, dans le lot de A (déjà confié).
