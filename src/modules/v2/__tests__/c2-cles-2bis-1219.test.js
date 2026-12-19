@@ -144,7 +144,9 @@ const QUELLEN = alle(resolve(W, MOD, "v2"));
 describe("§2bis · inventaire fermé des clés c2", () => {
   it("61 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
     expect(CLES.length).toBe(61);
-    const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
+    // I150f : l'inventaire est celui des clés V2 (préfixes concept / zwilling / fix, comme le lecteur du test suivant) ; une fiche c2
+    // d'une autre famille (ex. ma-sicht-nur-ich-1219.md, clé ma:sicht_nur_ich_1219, I156, hors src/modules/v2) n'y entre pas.
+    const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /^(concept|zwilling|fix)-.*-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
   it("aucune clé *_1219 lue dans src/modules/v2 hors de la liste", () => {
