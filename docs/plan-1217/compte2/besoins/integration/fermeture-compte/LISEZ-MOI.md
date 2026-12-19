@@ -24,3 +24,13 @@ Preuves (`--maxWorkers=1`, fichier seul) :
 | c2-int-ecran-choix @c9a22d4af1 | 01 (contre-épreuve) | 1 rouge | — |
 
 Application : `git apply docs/plan-1217/compte2/besoins/integration/fermeture-compte/0X-….patch` (un seul des deux).
+
+## Mise à jour : la tête est à f5b5566928 (hotfix3, hotfix4)
+
+Sur f5b5566928, `ansicht/vergleich.js` a aussi grandi : base 58 → **65** (`split("\n")`) par prod hotfix3 ef2a07438c / hotfix4 0cf942c777
+(règle Geld sur la copie). choixWelt.js = 87 ; les 6 autres = base.
+
+- `03-tete-f5b5566928.patch` : choixWelt.js = 87 ET vergleich.js = 65 (remplace 01 sur cette tête ; avec ecran-choix rafraîchi : choixWelt = 89).
+- Preuve sur f5b5566928 : sans patch 2 rouges (⑥ lignes + ci-dessous) ; avec 03 : ⑥ VERT en UTC et Europe/Berlin, reste **1 rouge**.
+- Rouge restant, HORS de ce patch : « Vergleich, choix, préférences, deckungUndMachbarkeit, Karte : même sortie » (rendu AUS de
+  V2Vergleich ≠ base après hotfix3/hotfix4). → BESOIN COMPTE 1 (propriétaire de hotfix3/4) : la clé AUS du banc fermeture n'est plus à l'octet.
