@@ -4,6 +4,7 @@
 // ③ même calcul avec le vrai juge R-B sur le monde fictif _welt4wochen ; ④ « nicht gelesen » sans plan ; ⑤ montants ;
 // ⑥ Strategie réelle (GF seulement) ; ⑦ interface et fiche. Monde ENTIÈREMENT FICTIF (« Testperson NNN »).
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
@@ -57,7 +58,13 @@ describe("concept 8.1 · ① clé AUS = même sortie qu'avant", () => {
     // C2-SEUL-RANG (I124) : sur la branche « correctif seul » (pose n 1127c6eda2 + ce lot), la base des hôtes est la pose n de départ.
     const imSeul = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "1127c6eda2", "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
     const ref = (p) => (imSeul ? execFileSync("git", ["show", `1127c6eda2:${p}`], { cwd: WURZEL, encoding: "utf8" }) : basis(p));
-    expect(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).toBe(ref("src/modules/v2/ansicht/V2Vergleich.jsx"));
+    // RÉÉPINGLÉ (V2, 19.12) : V2Vergleich.jsx a changé APRÈS ce lot (#160 VGL_CSS, montages C2, fermeture), plus jamais égal à la
+    // base de départ. Épinglé sur la réalité : (a) le commit du lot 3809d328b4 ne touche pas V2Vergleich.jsx ; (b) ses octets
+    // sont ceux de la prod 3da90656fb fusionnée dans l'essai 99059646f0 (sha-256 ci-dessous) — tout autre changement est rouge.
+    const imLot = execFileSync("git", ["diff", "--name-only", "3809d328b4^", "3809d328b4"], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+    expect(imLot).toContain("src/modules/v2/ansicht/inverse/StrategieGF.jsx");
+    expect(imLot).not.toContain("src/modules/v2/ansicht/V2Vergleich.jsx");
+    expect(createHash("sha256").update(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).digest("hex")).toBe("3247fe62cf7cf452b3c7ac115c7ba0f322dd88267e1bae3a188d8be5c7e5e8ad");
     const neu = lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n"), alt = ref("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
     expect(neu.length).toBe(alt.length);
     expect(neu.filter((l, i) => l !== alt[i]).length).toBe(3);
