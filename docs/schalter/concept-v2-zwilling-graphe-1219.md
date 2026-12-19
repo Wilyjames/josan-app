@@ -31,7 +31,7 @@ l'exercice fictif reste à l'identique), et donc `concept:v2_ecran_modi_1218` + 
 - Taille : nœud 56 unités, SVG au moins 30rem de large (défilement intérieur au téléphone) → nœud ≥ 2,75rem ; au plus 46rem.
 - Aucun signal créé, aucun destinataire : lecture seule. Lohn/Projekte : manuell, auf Wunsch des Chefs (rien ici n'y touche).
 
-**Rückweg** : clé absente ou ≠ "an" → le mode Karte rend exactement l'écran C2-ZWILLING-REEL (liste seule), à l'octet
+**Rückweg** : clé absente ou ≠ "an" → le mode Karte rend exactement l'écran C2-ZWILLING-REEL (liste seule), identique à l'octet
 (banc `src/modules/v2/ansicht/zwilling/__tests__/zwilling-graphe-1219.test.jsx` ①). Aucune donnée écrite à défaire.
 
 **Paie** : rien. Rien n'est lu en plus, rien n'est écrit, réservé ni envoyé.
