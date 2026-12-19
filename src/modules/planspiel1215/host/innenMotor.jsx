@@ -139,6 +139,8 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
     let r = refAus(ref, zd);
+    // ABLÄUFE 1218 : clé AUS, un lien « ablauf:<id> » (Signale, gehoert_zu) suit le chemin d'hier — rien ne s'ouvre, à l'octet
+    if (r && typeof r === "object" && r.domaene === "ablauf" && typeof ref === "string" && !innenDomaeneAn("ablauf", an)) r = ref.trim();
     if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }
     // ABLÄUFE 1218 : un Ablauf lit à l'ouverture les lectures brutes du Steuerpult (pultRohLesen : Stufen, Autopilot, Aufträge,
     // Netz-Verlauf ; chacune peut tomber seule → « nicht gelesen ») ; hors « Jetzt » (ZEIT), rien de ce qui n'est lu QUE pour
@@ -200,7 +202,8 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
-    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()} />);
+    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtMit} standZusatz={standZusatz} kopfZeile={zeitZeile()}
+      fokusHalten={innenDomaeneAn("ablauf", an)} />);   // ABLÄUFE 1218 : clé AUS, la couche d'hier
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
