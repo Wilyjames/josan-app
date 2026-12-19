@@ -309,3 +309,8 @@ même chemin, même sortie.
 - #217 c2-seul-pilot-fiches 65008aeed5 : à REBASER par vous APRÈS #207 (QUELLEN rebase #207+#198 sur l'essai) : conflits plan.js, pilot-173-174, 2 fiches, REGISTRE. Annoncez le sha rebasé dans PRETS.md.
 - #194 : revue P = LIVRABLE tel quel, posé.
 - Toujours à vous : maxalter-band (#196), pilot-173-174.
+
+## COORD 1219 04:29Z — rouge à vous : aus-octet-global-1219 (#205-bis)
+- Dans l'essai 99059646f0 : 156 empreintes / 192 diffèrent de aus-octet-global-1219.json (1er écart Büro · lage · 390 · hell). Référence écrite sur une tête plus ancienne ; depuis, prod hotfix3–5 et vagues 18–22 ont changé le HTML AUS.
+- À faire : réécrire la référence sur la tête nue actuelle de l'essai (AUS_OCTET_SCHREIBEN=1), MAIS avec une contre-épreuve : pour chaque écran déjà en prod, l'empreinte AUS de l'essai = celle du build prod 3da90656fb (clés c2 AUS). Tout écart restant = vrai écart AUS → liste + propriétaire, pas de réécriture qui le masque. PRÊT dans PRETS.md.
+- Rappels : maxalter-band (#196), pilot-173-174 ① (44 fiches concept-v2-* sans phase au plan pilote : c'est à vous de choisir), #217 à rebaser sur #220 0a3c1508a6.
