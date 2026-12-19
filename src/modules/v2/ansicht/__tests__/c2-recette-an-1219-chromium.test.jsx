@@ -47,7 +47,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });   // I149 : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme leurs fichiers le font ; à la main, car dans l'iife du banc leur dépôt en effet de bord ne s'exécute pas (faul et meineProfile vides → tafel, nachweis, pilot absents)
+import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js"; appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile }); window.__porteLeer = () => ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function");   // I149 : la porte A61 (kern/appTor.js) remplie avec les VRAIES fonctions de l'app, comme leurs fichiers le font ; buendeln ne réécrit que `from "src/` : un import nu (`import "src/…"`) reste non résolu sans erreur, la porte reste vide (tafel, nachweis, pilot absents) — d'où les imports nommés (remède I146) ; assertion « écran monté » ci-dessous
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -174,6 +174,12 @@ describe("C2-RECETTE-AN · toutes les clés c2 AN ensemble · 7 hôtes V2 × 390
     expect(t("Anna Muster", { mitarbeiter: true, fremdeNamen: ["Anna Muster"] })).toBe(1);
     expect(t("Keine Änderung am Lohn: erfüllt (R32, R59 grün)")).toBe(0); expect(t("Bestätigung des Plans")).toBe(0);
     expect(t("Bezugszeit Mo 14.12.2026 18:00 (Europe/Berlin)")).toBe(1);
+  });
+  it("écran monté : la porte A61 de la scène est remplie (faul, hatRecht, meineProfile) — sinon les écrans faul se taisent", async (ctx) => {   // I149
+    if (!c.browser) return ctx.skip(c.grund);
+    const { page } = await oeffnen({ breite: 1440, dunkel: false });
+    expect(await page.evaluate(() => window.__porteLeer())).toEqual([]);
+    await page.context().close();
   });
   for (const [titel, szene, zonen] of HOSTS) for (const drole of PROFILE) {
     it(`${titel} · ${drole} · 390/1440 · clair/sombre`, async (ctx) => {
