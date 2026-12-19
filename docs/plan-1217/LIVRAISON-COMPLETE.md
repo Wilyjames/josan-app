@@ -1039,3 +1039,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:33 | c2 I148k | reprise/c2-seul-moteurs-1216-{tete,prod}-1219-b, pilot-kopie-wort-1219-b | REMPLACÉES / CADUQUES |
 | 08:34 | c2 I166c | reprise/c2-seul-prevision-glossaire-1219b @ 5dbccb1b63 | banc prognose-echt = tête + copies locales |
 | 08:34 | c2 I166c | reprise/c2-besoins-i166c-1219 @ d2f5b53106 | BESOIN C1 migration 506321 + glossaire |
+| 08:35 | c2 I167b | reprise/c2-seul-zwilling-echt-zugang-1219 @ e039ae6e3a | remplace ffe39241fd ; allumage-21 = tête + ④ seul |
