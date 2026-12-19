@@ -563,6 +563,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-b21-1219 | a323c31add | DOCS-BANC (B-21.md : 18 ALLUMER, 2 BLEIBEN AUS ; test recette-an = fondue) |
 | reprise/c2-seul-allumage-rejeu-2-1219 | ef2978dfca | DOCS-BANC (rejeu allumage A/B sur 813997e1de, verdicts-B.tsv) |
 | reprise/c2-seul-datenwahl-repli-1219b | 3dbc90b3c7 | LIVRER (V2Tafel sans plantage sur datenWahl null ; patch C1 datenwahl-ohne-leser) |
+| reprise/c2-besoins-i154j-1219 | c140d8dc44 | DOCS-BANC (inventaire paie des scripts + patchs C1 a/b) |
 | reprise/c2-index-besoins-1219d | ceebba0284 | REMPLACÉE PAR reprise/c2-index-besoins-1219e (710 commits) |
 | reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | DÉJÀ DEDANS (fusionné dans c289c74294) |
 
