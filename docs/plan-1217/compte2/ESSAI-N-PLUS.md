@@ -235,3 +235,6 @@ Les deux clés restent : `concept:v2_zugang_1219` (rouges-base, via integ) et `c
 | `pilot/plan.js` | essai (clés de stil-cle ⊆ essai) |
 | fichenIndex, schalterManifest, REGISTRE | scripts |
 `Teile.jsx` : pas de conflit (stil-cle = rouges-base sur ce fichier).
+
+### ⑩₂ `c2-integration-1219` @ `4c34e80f29` (PRÊT 14 : + `c2-paie-jsx-1219` @ `907ad3d40c`, PAIE-JSX v2) — 0 conflit ; générés vérifiés par script.
+F55 : non prise (F55-RESTE en cours).
