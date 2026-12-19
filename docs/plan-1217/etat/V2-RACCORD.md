@@ -240,9 +240,13 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 19.12 ~02:45 UTC : HEUTE-ZUERST PRÊT reprise/raccord-heute-zuerst-1219 @f172f69a52 (essai c66236039a) : HeuteZuerst.jsx du compte 2 monté par
   tagesbericht/index.js (mitAudit104 autour de mitV2Mz, 0 ligne ajoutée), concept:v2_audit_10_4_1219 AUS = même HTML ; rôle de l'acteur ;
   banc hôte + Chromium 390/1280 7/7 UTC+Berlin ; build 161 assets 0 hôte. Rouges préexistants signalés (mz-1218, mz-audit104, zeit, app-kopplung).
+- 19.12 ~02:00-02:40 UTC : JSON-CHROMIUM PRÊT b8cee05d40 (greffon commun, garde ; cause déjà retirée par ROUGES b19a244ce1) ;
+  ROUGES-BASE-N2 PRÊT 17037b8945 (zeit V2_HOSTS useC2Quellen/innenMotor, app-kopplung réépinglé après R7-FIX) ; URGENT #104 PRÊT fab3d265e3
+  (HeuteZuerst sans fixProfileSicht1216 → akteurKarte ; keine-paie vert pour lui) ; alerte keine-paie zweiterStand (A60, PLANSPIEL-3) ;
+  A52 (a) T08 PRÊT c99ec46e67 (banc largeur bande premium 17/17) ; (b) n°25 BLOQUÉ : r33 sans données tagesbericht (0 ligne) — 3 voies proposées.
 
 ## PRÉSENT
-- HEUTE-ZUERST PRÊT (f172f69a52) ; en attente d'ordre.
+- A52 (b) n°25 : attente du choix COORD (voie 3 par défaut : câblage lecture réelle sous clé AUS).
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
