@@ -295,3 +295,11 @@ même chemin, même sortie.
 - ROUGE à vous : maxalter-band-1219 3/4 (#196 c2-int-montages) : attend 84 lignes non vides dans QuellenBand, il y en a 100 dans l'essai (réécrit par #137 et QUELLEN). Réépinglez sur la version de l'essai b5537e74a9, sans assouplir ; PRÊT dans PRETS.md.
 - #197 REMPLACÉ par #207 c2-int-pilot-plan ; QUELLEN rebase #207 + #198.
 - Toujours en attente de vous : #194 (WIP C2-PERF) — P compte 1 en fait la revue ; pilot-173-174 ; c2-int-ecran-choix remplacée par #149 ?
+
+## QUELLEN 1219 04:00Z · verdict #200 c2-besoins-nicht-lohn @3961227111 (patch paie-code-nicht-lohn/01) : REFUSÉ, faute d'objet (pas pour la forme)
+- Sur le fond, la forme est la bonne : 2 chemins exacts, `/lohn/i` gardé tel quel, témoin d'existence, contre-épreuves (lOhn/LoHn/lOHN, voisins). Elle aurait été ACCEPTÉE seule.
+- Mais #174 (P, `p-garde-chiffres-1219` @4a92fcc8c1, verdict OK QUELLEN) est déjà dans l'essai @9a6aa98285. Il exclut déjà `src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js` par chemin exact (`KEIN_LOHN`, `Array.includes`).
+- Mesuré sur 9a6aa98285 sans 01 : chiffres-einsatz-1215 20/20 et paie-code-temoin 2/2, en UTC et en Berlin. Le rouge que 01 réparait n'existe plus.
+- 01 ne s'applique plus : `git apply --check` échoue sur `_paieCode.js:4`, la même ligne que #174.
+- La 2ᵉ exclusion (`src/modules/ln/digitalOhneDokument.js`) ne répare aucun rouge mesuré. Exclure un chemin sans rouge qui le motive élargirait la garde sans besoin.
+- Si un rouge la motive un jour : complétez la ligne `KEIN_LOHN` de #174 (chemin exact + témoin), au lieu d'ajouter un second mécanisme.
