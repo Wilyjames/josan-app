@@ -87,6 +87,7 @@ const LECTEUR = {
   "fix:ereignis_frist_vorwaerts_1219": "sql:supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_nutzen_bilanz_1219": "ansicht/nutzen/schalter.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_zyklus_traeger_1219": "propagation/zyklus.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "fix:sicht_reel_leser_1219": "ansicht/zwilling/reel.js",   // I160b : clé c2 neuve (cfd55347d0, renvoi C1 P-61), fiche fix-sicht-reel-leser-1219.md
   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
 };
 const CLES = Object.keys(LECTEUR);
@@ -154,8 +155,8 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     const ohne = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && !ajoutVon(n));
     expect(ohne).toEqual([]);
   });
-  it("62 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(62);
+  it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+    expect(CLES.length).toBe(63);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0)
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
