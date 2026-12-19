@@ -29,6 +29,15 @@ const LEITUNG = Object.freeze(["chefin", "master"]);            // Lage, Zwillin
 const GF = Object.freeze(["chefin"]);                           // tagesbericht_ablauf_konto() = 'leitung'
 const PLAN = PROFILE;                                           // Ansicht « plan » : les 15 profils (lib/roles.js, STATS_BASE)
 const MOTOR = Object.freeze([]);                                // kein Bildschirm — reiner Motor
+const MITARBEITER = Object.freeze([]);                          // nur Mitarbeiter-Konten (kein Büroprofil der Liste)
+
+/** I107 ④ — « Lohn / Projekte : manuell » : les clés V2 qui touchent Projekte / Auftrag ont leur fiche mais ne sont PAS
+ *  dans le plan du pilote (aucune clé de paie ni de projet). Liste nommée, fermée : le banc 173-174 vérifie que chacune
+ *  a sa fiche, n'est pas au plan et porte bien un mot de paie ou de projet dans son nom. */
+export const MANUELL = Object.freeze([
+  Object.freeze({ key: "concept:v2_auftrag_ein_fakt_1219", warum: "Auftrag geändert: ein Fakt mit dem Server (A17) — Projekte manuell" }),
+  Object.freeze({ key: "concept:v2_projekte_deckel_1219", warum: "Zulässigkeit: höchstens 2 Projekte (A14) — Projekte manuell" }),
+]);
 
 /** Les cinq phases du concept 17.3, dans l'ordre. `weiter` = le critère de poursuite, mot pour mot traduit. */
 export const PHASEN = Object.freeze([
@@ -96,8 +105,23 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_niveau4_1219", phase: "referenz", sieht: MOTOR, was: "Motor Stufe 4" },
   { key: "concept:v2_signal_eintraege_1219", phase: "referenz", sieht: MOTOR, was: "Signal-Einträge (Daten)" },
   { key: "concept:v2_zeit_1216", phase: "referenz", sieht: MOTOR, was: "Motor Zeit" },
-  { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
+  // C2-ROUGES-BASE (19.12) : les clés livrées après la vague 2 (une fiche docs/schalter chacune). Moteurs sans écran → Referenz.
+  { key: "concept:v2_antwort_1219", phase: "referenz", sieht: MOTOR, was: "Motor Antwort" },
+  { key: "concept:v2_audit_14_15_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 14–15 (Motor)" },
+  { key: "concept:v2_audit_18_20_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 18–20 (Motor)" },
+  { key: "concept:v2_audit11_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 11 (Motor)" },
+  { key: "concept:v2_bildschirme_1219", phase: "referenz", sieht: MOTOR, was: "Motor Bildschirme" },
+  { key: "concept:v2_pilot_profil_1219", phase: "referenz", sieht: MOTOR, was: "Pilot je Profil (Hauptschlüssel ; Karte im Pilot-Bildschirm, Population = concept:v2_pilot_1219)" },
+  { key: "concept:v2_vergleich_1219", phase: "referenz", sieht: MOTOR, was: "Motor Vergleich V1 ↔ V2" },
+  { key: "concept:v2_versprechen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Versprechen" },
+  { key: "concept:v2_verstehen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Verstehen" },
+  { key: "concept:v2_pilot_1218", phase: "referenz", sieht: LEITUNG, was: "Pilot: Korrekturen Audit 17.3/17.4 (im Pilot-Bildschirm)" },
+  { key: "concept:v2_population_1219", phase: "referenz", sieht: MOTOR, was: "Aktivierung je Population (Hauptschlüssel ; Population = Bildschirm)" },
   { key: "concept:v2_neuberechnen_1219", phase: "referenz", sieht: MOTOR, was: "Neu rechnen und Freigabe neu prüfen (16.8)" },   // C2-DEFAUTS-ESSAI-N : kein eigener Bildschirm → Referenz
+  { key: "concept:v2_audit54_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 00–11: ein Wortschatz (Motor)" },   // I107 ④ (compte 2)
+  { key: "concept:v2_perf_1219", phase: "referenz", sieht: MOTOR, was: "Personal schneller rechnen (16.4)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
+  { key: "concept:v2_buero_listen_1219", phase: "referenz", sieht: MOTOR, was: "Vier Büro-Listen im Lage-Ergebnis (kein Bildschirm)" },   // I107 ④ (compte 1, A52 : à confirmer, besoins)
+  { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
   { key: "concept:v2_ecran_vergleich_1217", phase: "vergleich", sieht: LEITUNG, was: "Vergleich P0 · P1 · P2" },
@@ -105,13 +129,18 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_nutzen_1219", phase: "vergleich", sieht: LEITUNG, was: "Nutzen und Stufe 4 (Geschäftsführung, Administrator)" },
   { key: "concept:v2_inverse_1219", phase: "vergleich", sieht: LEITUNG, was: "Strategie-Ebene im Vergleich" },
   { key: "concept:v2_inverse_reel_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel suchen und Strategie mit dem echten Plan (angespannteste Nacht als Vorschlag)" },
+  { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
+  { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
+  { key: "concept:v2_ecran_steuerung_1218", phase: "vergleich", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
+  { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },
   { key: "concept:v2_ecran_lage_1217", phase: "pilot", sieht: LEITUNG, was: "Lage-Zeile" },
   { key: "concept:v2_ecran_lage_voll_1218", phase: "pilot", sieht: LEITUNG, was: "Lage vollständig" },
   { key: "concept:v2_warum_1218", phase: "pilot", sieht: LEITUNG, was: "Warum? zu einem Verdikt" },
-  { key: "concept:v2_liste_karte_1219", phase: "pilot", sieht: LEITUNG, was: "Liste oder Karte in der Lage" },   // C2-ROUGES-BASE ef0ec17eb0 (partiel, I142) : fiche dans n, seule clé « pilot » du bloc
+  { key: "concept:v2_liste_karte_1219", phase: "pilot", sieht: LEITUNG, was: "Liste oder Karte in der Lage" },
+  { key: "concept:v2_glossar_1219", phase: "pilot", sieht: LEITUNG, was: "Begriffe unter „Experte“ der Lage" },   // I107 ④ (compte 1, A30 : à confirmer, besoins)
   // Vorbereitung — alle Profile mit Wochenplan, Signale an die Träger
   { key: "concept:v2_assistent_1218", phase: "vorbereitung", sieht: PLAN, was: "Josan-Assistent liest das Modell" },
   { key: "concept:v2_ecran_mz_1217", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling" },
@@ -127,6 +156,28 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signal_zustaende_1218", phase: "vorbereitung", sieht: PLAN, was: "Signal-Zustände je Profil" },
   { key: "concept:v2_signale_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "V2-Signale" },
   { key: "concept:v2_zeit_genau_1219", phase: "vorbereitung", sieht: PLAN, was: "Bezugszeit und vier Daten" },
+  { key: "concept:v2_audit_04_05_1219", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 04–05 (wie die Hosts)" },
+  { key: "concept:v2_ecran_zeit_1219", phase: "vorbereitung", sieht: PLAN, was: "Bildschirm Zeit" },
+  { key: "concept:v2_events_factures_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "statistiker", "projektmanager", "einsatzleiter", "fahrgemeinschaft", "unterkunft", "lnb"]), was: "Ereignisse „Rechnung“ und „Auftrag geändert“" },
+  { key: "concept:v2_ma_optionen_1219", phase: "vorbereitung", sieht: MITARBEITER, was: "Verhinderung melden, Rückfrage (Mitarbeiter-Karte)" },
+  { key: "concept:v2_signal_zyklus_1219", phase: "vorbereitung", sieht: PLAN, was: "Signal-Zyklus in „Meine Signale“" },
+  { key: "concept:v2_stammqualitaet_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter", "verwaltung"]), was: "Vom Büro zu erfassen" },
+  { key: "concept:v2_wahrheit06_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Wahrheit der Kennzahlen in der Tafel" },
+  { key: "concept:v2_zeit_audit13_1219", phase: "vorbereitung", sieht: PLAN, was: "Zeitschnitt, Quellenstand, Prognosefehler" },
+  { key: "concept:v2_audit_10_4_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst (Audit 10.4)" },
+  { key: "concept:v2_audit_10_4_suite_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst, Fortsetzung (Audit 10.4)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
+  { key: "concept:v2_ecran_zeit_schnitt_1219", phase: "vorbereitung", sieht: PLAN, was: "Bildschirm Zeit: Bezugszeit und Prognosefehler je Horizont" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
+  { key: "concept:v2_zugang_c1_1219", phase: "vorbereitung", sieht: PLAN, was: "Barrierefreiheit der Lage (Kette, Telefon)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de 8af77792f2
+  { key: "concept:v2_abwaegung_rang_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter"]), was: "Eine Reihenfolge der Varianten (Abwägung und Rang)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de c2-integration
+  { key: "concept:v2_zwilling_graphe_1219", phase: "vorbereitung", sieht: PLAN, was: "Karte und Abhängigkeiten als Graph" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de c2-integration
+  { key: "concept:v2_zwilling_reel_1219", phase: "vorbereitung", sieht: PLAN, was: "Unternehmen und Karte auf dem echten Plan" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de c2-integration
+  { key: "concept:v2_audit_zwilling_1218", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 09/10 (Digitaler Zwilling)" },
+  { key: "concept:v2_ecran_modi_1218", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling in vier Modi" },
+  { key: "concept:v2_ecran_szenarien_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien: eine Frage, ein Eingang" },
+  { key: "concept:v2_zwilling_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Büro und Strategie 30/90 auf echten Daten" },
+  { key: "concept:v2_zwilling_suite_1218", phase: "vorbereitung", sieht: PLAN, was: "Szenarien und Steuerung auf den vier Modi" },
+  { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
+  { key: "concept:v2_entscheidung_anlegen_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen (Menü „Entscheidungen“)" },   // I107 ④ (compte 1, A2 : à confirmer, besoins)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
