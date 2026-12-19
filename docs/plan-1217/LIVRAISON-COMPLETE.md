@@ -196,6 +196,8 @@ Verdicts LIVRER / DOCS-BANC (livrer) de ROUGES → n° : c-fermeture #124 · c-f
 | reprise/terrain-a59-bestaetigung-1219 | 5e374b0ee9 | oui | FAIT #122 |
 | reprise/quellen-a61-1219 | ff1328994c | oui | REMPLACÉE par #130 (contenue) |
 | reprise/plan-1217, pose-1218-n-essai | — | — | INFRA (bus / essai) |
+| reprise/zeit-audit13-widerspruch-1219 | 575491ec67 | non (base essai 940486de62) | **LIVRER** — banc zeit-audit13 : widerspruchLage.js déclaré importeur nommé, 10/10 UTC+Berlin ; PRÊT 19.12 ~03:27Z, n° à donner |
+| reprise/z1-farbe-regler-1219 | c769b68155 | non | **LIVRER** — voir §A-z1, PRÊT 03:22Z, n° à donner |
 
 c2-* (compte 2) sans verdict ni n° (ni compte2/*, ni POSE-N-LISTE) : **c2-langsam-geteilt-1219 724f9fd7c7**, **c2-seul-signal-eintraege-1219 983c63cddf**.
 
@@ -223,13 +225,14 @@ c2-* (compte 2) sans verdict ni n° (ni compte2/*, ni POSE-N-LISTE) : **c2-langs
 | reprise/c2-seul-zeitband-1219, a06-6, rang, signal-eintraege, fiches-reste | 940368998b, 502ebd7a4f, 7b4ab60d2a, 983c63cddf, 43dace724e | **LIVRER #162, #161, #163, #164, #165** |
 
 ### A-z1. z1/* SANS-VERDICT (40, relevé oublis-1219-0305) — ROUGES, essai 5b7489ad20
+> **Précédence (COORD 04:10Z)** : pour z1/c-reste-1213, z1/rouge-t6-1213 et z1/autopilot-1214, le verdict qui vaut est celui de V2-RACCORD, « DOCS/BANC SEUL → LIVRER », POSE-N #172 (reprise/raccord-z1-docs-bancs-1219 @80fd4872af ; l'assertion « Noch keine Stellschraube » de c-reste y est retirée, seul GLIED_PARAMETER 2..7 est gardé, 14/14) ; les lignes ROUGES ci-dessous pour ces trois branches sont remplacées.
 Méthode : contenu, pas sha. « x % » = part des lignes de code ajoutées (src/, supabase/, scripts/, ≥ 4 caractères) entre la base commune et la pointe qui sont présentes dans le fichier de même chemin de l'essai ; le reste est vérifié à la main (fichiers réécrits plus tard, renommés, régénérés). Toutes les migrations et tous les inverses ajoutés par ces 40 branches sont dans l'essai. Fichiers de paie : jamais ouverts.
 
 | Branche | sha | cherry | Verdict |
 |---|---|---|---|
 | z1/fusion-fixes-1213 | d165ea7a2c | 0 | **DÉJÀ DEDANS** (patch identique) |
 | z1/zwilling-regler-1213 | d8c913aa18 | 0 | **DÉJÀ DEDANS** (patch identique) |
-| z1/farbe-regler-1213 | d57cd0d68d | 1 | **LIVRER** → reprise/z1-farbe-regler-1219 (bancs en cours, PRÊT à suivre) (zwilling:farbe_premium_1213 AUS ; seule branche z1 dont le code manque dans l'essai) |
+| z1/farbe-regler-1213 | d57cd0d68d | 1 | **LIVRER** → reprise/z1-farbe-regler-1219 **c769b68155** (PRÊT : farbe-premium 5/5, AUS à l'octet de l'essai ; 47 bancs voisins verts en UTC et Berlin sauf 4 rouges/skip préexistants sur l'essai nu ; build factice rc 0, 167 assets, 0 hôte) (zwilling:farbe_premium_1213 AUS ; seule branche z1 dont le code manque dans l'essai) |
 | z1/hotfix-profil-1213 | ec988eae09 | 1 | **DÉJÀ DEDANS** (99 % ; migration 20261213740200 présente) |
 | z1/rouge-t4-1213 | 8a3073f603 | 1 | **REMPLACÉE** : le seul commit régénère les empreintes et fixtures du 13.12 ; elles ont été régénérées depuis dans l'essai (bancs verts) |
 | z1/670100-skomm-1213 | 140e8825ee | 2 | **REMPLACÉE par 8da42b476e** (N1 : l'inverse de 670100 rend le corps de 423130) ; migration 670100 identique dans l'essai |
@@ -267,6 +270,84 @@ Méthode : contenu, pas sha. « x % » = part des lignes de code ajoutées (src/
 | z1/rouge-t6-1213 | 65687028f7 | 63 | **DÉJÀ DEDANS** (99 %) |
 | z1/hotfix-regler-1213 | ae8ecc5887 | 66 | **DÉJÀ DEDANS** (98 %) |
 | z1/c-reste-1213 | 7da7a0a6fd | 209 | **REMPLACÉE** : la seule différence de code corrige une assertion R1 de concept-reste-1213-rest, mais le texte attendu (« Noch keine Stellschraube… ») n'existe plus (Glieder rebâtis, F2b) ; le banc de l'essai est vert 14/14 en UTC et Berlin |
+
+### A-z1-raccord · z1/* d'oublis-1219-0305.txt — 2e moitié (≥ 13 commits), verdicts V2-RACCORD (19.12, essai 8069744458)
+Méthode : `git merge-tree` de la branche dans l'essai, puis, fichier par fichier, chaque ligne ajoutée par la branche cherchée dans
+l'essai (`git show 8069744458:<fichier>`) ; une ligne absente n'est « manquante » que si l'essai n'a pas réécrit l'endroit (historique lu).
+Livraison des restes : **reprise/raccord-z1-docs-bancs-1219 @80fd4872af** (docs + bancs seuls, 0 fichier produit ; bancs 14/14 et 16/16 UTC+Berlin).
+
+| branche | sha | verdict | preuve |
+|---|---|---|---|
+| z1/n2-ecrans-1213 | 8388635a6d | DÉJÀ DEDANS | produit entier dans l'essai (fusion d1de7ae28d via zwilling-fusion) ; restent 7 lignes de 5 bancs épinglés sur d'anciennes bases App (_patchStand, app-kopplung, erfassungs-stand…), réépinglés depuis → remplacées |
+| z1/zwilling-fusion-1213 | de9d4201ee | REMPLACÉE PAR 7a52ece985 | seul reste produit : le pont Lexoffice « Vor dem Senden prüfen » (lexofficeVorschau1214, GeldAutopilotKarte), retiré sur ordre de la propriétaire (7a52ece985, banc auto-geld-1214 qui l'interdit) ; le reste = travail/HF-TEXTE (caches), passations |
+| z1/rouge-t1-1213 | 9624a01aaa | DÉJÀ DEDANS | bancs n1 présents renommés reseau-n1-* ; ReglerReste réécrit (HF4 0987965c89, cycles) ; « h » → « Std. » (HF-TEXTE) |
+| z1/autopilot-1214 | 222fdc730b | DÉJÀ DEDANS + DOCS/BANC SEUL → LIVRER | produit dedans (migration 20261214121000 corrigée ensuite : 0fac45ebcf) ; banc autopilot-echt-1214 (16/16), script lenteur lage-messung, 6 requêtes POSE3 → raccord-z1-docs-bancs-1219 |
+| z1/n4-730000-hauptprofil-1213 | 28b545d0c4 | REMPLACÉE | material_klassement_1213 retirée au profit de zwilling:q3_konzept_1213 ; PlanungsPanel/MaterialVerfolgung réécrits depuis |
+| z1/n4-modules-1213 | 39f406be68 | REMPLACÉE | idem n4-730000 (mêmes 54 fichiers) |
+| z1/dok-fix-1214 | 512d848162 | DÉJÀ DEDANS | ancêtre de dok/projektdoku-1214 0b8693e6a6, squashée dans l'essai (4f8773cc18) : ProjektDokumentation.jsx de l'essai = 0b8693e6a6 à l'octet ; garde TRUNCATE et « Std. » présentes |
+| z1/rouge-t3-1213 | 7ab5e05102 | DÉJÀ DEDANS | 2963/14932 lignes « absentes » = Regler réécrit (LeitstandPremium épinglé, quellenText, q2/q6), « h » → « Std. » |
+| z1/n3-circuits-1213 | 2aa179978e | DÉJÀ DEDANS | 92/10307 : TempoKarte monté (Leitstand l.343/349), useEngpassMelden déplacé (KetteResteKarte), « h » → « Std. » |
+| z1/hf1-searchpath-1213 | 5913c07b92 | REMPLACÉE | manifest-abweichungen régénéré ; punktBuchen retiré exprès (3e96a10fe5) ; CSS déplacé, « Std. » |
+| z1/hotfix-kette-1213 | 22bb0a23ff | REMPLACÉE | idem hf1-searchpath (même socle) |
+| z1/mesure-1213 | fdb377ca99 | REMPLACÉE | idem (MESURE ligne 124 : une seule source Notation, 3e96a10fe5) |
+| z1/rouge-t6-1213 | 65687028f7 | DOCS/BANC SEUL → LIVRER | produit dedans ; q7-securite-1213.md complet (Q7ao/Q7ap ; la version de l'essai y est entière) → raccord-z1-docs-bancs-1219 |
+| z1/hotfix-regler-1213 | ae8ecc5887 | DÉJÀ DEDANS | seul écart : fichenIndex.json (généré) |
+| z1/c-reste-1213 | 7da7a0a6fd | DOCS/BANC SEUL → LIVRER | 5 rapports Z1 + c-reste-1213.md ; correction R1 du banc concept-reste (assertion « aucun paramètre » fausse → GLIED_PARAMETER 2..7) → raccord-z1-docs-bancs-1219 |
+| z1/lohn-pruefung-155-1213 | 0ba64d75d7 | ABANDONNÉE | paie : non ouverte (ordre COORD) |
+
+
+### A-quinquies. Verdicts COMPTE 2 — c2-* poussées depuis 03:06Z (oublis.sh PROD=d6362d262f) — 2026-12-19 03:23Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-warum-liste-karte-1219 | ae0b1acbc7 | **LIVRER** — contient zugang-cle-n (83371b0b44 = c269a4e2a3) + banc liste-karte ; warum-dossier-aus 4/4 ; POSE-N candidat |
+| reprise/c2-seul-epingles-1219 | 63cd7c2ead | **LIVRER** (banc seul) — montages-c2 ④, 41 compléments nommés ; POSE-N candidat (relecture C1) |
+| reprise/c2-seul-ma-optionen-maxalter-1219 | ac14b73ca9 | **RETENUE / REMPLACÉE PAR** ma-optionen-1219b + patch besoins/maxalter-band (maxalter-band-1219.test.js est en v2/anschluss = zone interdite) — EN COURS I107 |
+| reprise/c2-seul-appelants-a-1219b | e30ef5b986 | **LIVRER** (remplace 9534a7b60c) + besoins/appelants-a/01 ; POSE-N candidat |
+| reprise/c2-seul-403-relance-n2-1219b | 5c6445887d | **LIVRER** (remplace 258c99bea4) ; POSE-N candidat |
+| reprise/c2-seul-nach-vollstaendig-1219 | 7d164d1d18 | **LIVRER** (banc seul) + besoins/nach-tete/01 ou 01b ; POSE-N candidat |
+| reprise/c2-train-essai-1219 | cc32ec37b4 | **DOCS/ESSAI — NE PAS POSER** (train jetable de preuve, I129 EN COURS) |
+| reprise/c2-int-maquette-1219 | aba8f1ac7f | **LIVRER** (integration découpée, I138) — verif C2 : 0 interdit, keine-paie seul zweiterStand ; POSE-N candidat |
+| reprise/c2-int-paie-garde-1219 | 8933ca7705 | **LIVRER** (integration découpée, I138 ; garde paie, aucun chemin paie ouvert) — verif C2 : 0 interdit ; 1 rouge réel de n (3 bancs C1 importent lib/woche.js) → BESOIN propriétaires ; POSE-N candidat |
+| reprise/c2-int-audit-revue-1219 | bc1a56ab21 | **LIVRER** (integration découpée, I138) — verif C2 en cours |
+| reprise/c2-int-signalplan-cles-1219 | f56f15ce98 | **LIVRER APRÈS** audit-reste, banc-croise, fristen-fragil, perf, ziel-haus, zugang, zwei-tabs-c2, zwilling-graphe, zwilling-reel (96/116 seul) — EN COURS I136/I138b |
+| reprise/c2-int-mutation-bancs-1219 | 19e4b79c04 | **LIVRER APRÈS** c2-int-403-c2 (hunk zwilling-403-c2 non pris) — verif C2 en cours |
+| reprise/c2-int-einmal-pur-1219 | d01a9746c8 | **LIVRER** (empilée sur mutation-bancs) — verif C2 en cours |
+| reprise/c2-int-bancs-paie-coupe-1219 | ef2659d5cc | **LIVRER** (empilée sur einmal-pur) — verif C2 en cours |
+| reprise/c2-int-audit-reste-1219 | bbb7ff732e | **LIVRER** (integration découpée, I136) — verif C2 en cours |
+| reprise/c2-int-langue-1219 | 9b2f94d255 | **LIVRER** (integration découpée, I136) — verif C2 en cours |
+| reprise/c2-seul-rouges-pose-n-1219b | dfab360023 | **EN COURS (I140)** |
+| reprise/c2-rahmen-importeur-1219 | de3b7d3f55 | **EN COURS (I133)** — garde rahmen-audit08 |
+| reprise/c2-seul-pglite-berlin-1219 | 490972f2b7 | **EN COURS (I131)** — heure d'été PGlite |
+| reprise/c2-rouges-tete-2-1219 | 6642f95cc1 | **EN COURS (I128)** |
+
+### A-anciennes · reprise/* 12–16.12 + m3/dok/ultra/coord SANS-VERDICT (oublis-1219-0305) — V2-RACCORD, essai 82b71f3272
+Méthode : `git merge-tree` dans l'essai, puis chaque ligne ajoutée cherchée dans l'essai (historique lu pour les absentes).
+Livraison des restes (docs et outils, 0 fichier produit) : **reprise/raccord-anciens-docs-1219 @765d260e4b**.
+
+| branche | sha | verdict | preuve |
+|---|---|---|---|
+| reprise/planspiel-maquette-1215 | b9ff2007fb | REMPLACÉE PAR f147038c51 | les sources dont app-bauen a besoin sont rapatriées (gen identique à l'octet) ; le reste = l'atelier de la maquette (inventaire, réglages einstellungen-1..3, html publié, prod-patches, audits, ~100 000 lignes), non livré, la branche en reste l'archive |
+| reprise/l-1215 | c78e47779d | DÉJÀ DEDANS | migrations 121000/121100 dans l'essai ; restent 12 lignes de listes de bancs, mises à jour depuis |
+| reprise/tel-premium-t1-1215 · reprise/telefon-premium-t1-1215 | 8033465226 | DÉJÀ DEDANS | 1 ligne (sha) du rapport T1 |
+| reprise/tel-premium-t2-1215 · reprise/telefon-premium-t2-1215 | 16c6df195a | DÉJÀ DEDANS | 1 ligne (sha) du rapport T2 |
+| reprise/tel-premium-t3-1215 | 857a1ae4bb | REMPLACÉE PAR 7f393936dd | hotfix:lv_huelle_gemessen_1215 refait sur la prod (reprise/hotfix-lv-huelle-1216, bancs lv-huelle-1216) |
+| reprise/telefon-premium-lv-1215 | 1f141b8929 | REMPLACÉE PAR 7f393936dd | idem |
+| reprise/planspiel-contrat-1215 | b09d041c6e | DOCS SEUL → LIVRER | INTEGRATION, SOURCES, konzept 1–5 → raccord-anciens-docs-1219 |
+| reprise/planspiel-o7-fiche-1215 | d0c0d5edb8 | DOCS SEUL → LIVRER | rapport O7 complété (banc H1 6/6) |
+| reprise/planspiel-o11-pruefung-1215 | e231256c28 | DOCS SEUL → LIVRER | rapport O11 |
+| reprise/fix-vitesse-2-1216 | b1f1d5748e | DOCS SEUL → LIVRER | note d'arrêt du lot (rien fait) |
+| reprise/pose-1216-c | 02bb76aa1f | DÉJÀ DEDANS | seuls écarts : fichenIndex/schalterManifest (générés) |
+| reprise/hotfix-planspiel-reiter-1216 | 61ed12d12d | DOCS SEUL → LIVRER | fin du RAPPORT design-1216 (la version de l'essai y est entière) |
+| reprise/fix-audits-1216 | f95b760a51 | DOCS SEUL → LIVRER | 5 missions FIX-* (docs/fix-1216) |
+| reprise/lecture-integrale-1216 | a68592c0bf | DÉJÀ DEDANS | 0 écart |
+| reprise/sync-autre-compte | 5cc2fc4817 | DOCS SEUL → LIVRER | docs/sync/SYNC-AUTRE-COMPTE.md |
+| m3/ln-alt-entwuerfe-archiv-1212 | 9e5b163b71 | LIVRER (outil de données) | option --auch-mit-vorgeschichte, fusion propre avec la version de l'essai ; banc 11/11 |
+| m3/zwilling-konzept-1213 | cbc2c5caef | DOCS SEUL → LIVRER | dossier ZWILLING-1213 (concept, PDF, outils ; noms de variables seulement, aucune valeur) |
+| m3/offenbach-baustellen-1211 | 457d00770c | LIVRER (outils de données) | offenbach-projekte-anlegen, kunde-infrago-fusion, ln-mail-test-setup + 7 bancs PGlite 51/51 ; eventlog-direkt-garde 16/16 |
+| dok/geld-nie-1215 | 723b51269b | DÉJÀ DEDANS | 0 écart |
+| dok/projektdoku-1214 | 0b8693e6a6 | DÉJÀ DEDANS | squash 4f8773cc18 ; 14 lignes d'écart = correctif garde (projekt_doku_garde) et hunk ProjekteBereich non appliqué exprès (message de 4f8773cc18) |
+| ultra/uploads-zwilling-1214 | c1fad9f155 | DÉJÀ DEDANS | 20261214200000_zwilling_uploads_verbunden dans l'essai ; 3 lignes de listes de bancs |
+| coord/bus-1111 | b6a3902284 | DOCS — RIEN À LIVRER | ancien bus de coordination (histoire séparée, 68 785 commits) ; le bus courant est reprise/plan-1217 |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
@@ -383,3 +464,13 @@ pas poser dont `concept:v2_auftrag_ein_fakt_1219` et `concept:v2_projekte_deckel
 **Décision C1 (notée par le compte 2) :** 15.13 `fix:v2_eskalation_katalog_1219` et 15.18 `concept:v2_audit_12_1219` dans la **même** pose,
 **`concept:v2_audit_12_1219` d'abord** (la GF reste prévenue tout de suite pour Arbeitsunfall / Gesundheit : I94, 9430a45e28), **puis**
 `fix:v2_eskalation_katalog_1219`.
+
+## §A-COORD — branches du 19.12 sans verdict au relevé 03:19Z (COORD)
+| Branche | sha | Verdict |
+|---|---|---|
+| reprise/c-skips-1219 | 8132b3580d | EN COURS (C, skips design-browser/app-pruefung) |
+| reprise/quellen-reponses-1219 | d2bbaef3e3 | ABSORBÉE (section recopiée sur le bus bb60c8abdb, branche non fusionnée : base c2-a-ids) |
+| reprise/raccord-verdicts-cles-1219 | 95265d8b45 | DOCS-BANC → LIVRER #173 (banc verdicts-cles-1219-browser) |
+| reprise/dossier-a61-analyse-1219 | 9b47774aa8 | DOCS → LIVRER #173 (A61-DOSSIER-COUPES.md) |
+| reprise/recette-pose-n-1219 | 41ebcaa173 | DOCS → LIVRER #173 (recette A33 R01–R60) |
+| reprise/rollen-inventar-ps3-1219 | 2e7e0cf223 | **REMPLACÉE** (QUELLEN 04:20Z) — ses 51 Stellen sont TOUTES déjà dans l'essai 82b71f3272, apportées par 0bd0e28577 (pose-m-rollen-q 8e7fd3798c, 46 Stellen planspiel innen, arbitrage COORD), 39742937cf (6 tor) et bd80407ab4 (A35 #75) ; 16 y sont classées autrement (ANSICHTEN → tor, DOMAENE / PROFILE → zuordnung, au lieu de kein_recht) : la classification de l'essai, arbitrée par COORD, prévaut. Rien à livrer ; ne pas fusionner (elle réécrirait 16 classements et le zaehler). |

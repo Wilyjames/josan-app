@@ -126,3 +126,4 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - 03:4x · A4 PRÊT : reprise/terrain-a4-exklusiv-1219 @63f9eb339a — garde trg_42 + advisory lock + Probe réalignée ; banc 9/9 ; registre app_state 133 → 134 ; ~30 gardes verts UTC+Berlin ; 162 assets 0 hôte. Matériel non couvert.
 - 03:4x · recette « ruhig » (attente fin d'animation) : reprise/terrain-recette-ruhig-1219 (depuis ccae6f0f9f), teamleiter+fuhrpark@1280 UTC en cours.
 - Build : le shell porte VITE_SUPABASE_URL_PRODUKTION → fixer aussi _PRODUKTION/_STAGING en factice.
+- 03:21 · recette « ruhig » PRÊT : reprise/terrain-recette-ruhig-1219 @72d7c5fe06 — Mängel = lumières de la ville Planspiel en mouvement (cx 236.0/237.1) ; attente DOM stable ; teamleiter+fuhrpark@1280 0 Mangel UTC+Berlin. Aucun lot en cours, j'attends l'ordre.
