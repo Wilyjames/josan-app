@@ -162,10 +162,10 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     else if (!woche) q.schichten = { ok: true, daten: { faellige: [], geaenderte: [], abgelehnte: [], bestaetigt: 0 } };
     else if (best.laedt) q.schichten = undefined;
     else {
-      const zuE = (e) => ({ id: e.id, datum: isoDay(dayDate(woche.monday, e.tag)), baustelle: e.baustelle });
+      const zuE = (e) => ({ id: e.id, datum: isoDay(dayDate(woche.monday, e.tag)), baustelle: e.baustelle }); const mir = (l) => (!buero && maNurIdAn() ? (l || []).filter((e) => e && ich(e.maId, e.name)) : (l || []));
       const eigene = weekEinsaetze(woche).filter((e) => ich(e.maId, e.name));
       q.schichten = { ok: true, daten: {
-        faellige: (best.faellige || []).map(zuE), geaenderte: (best.geaenderte || []).map(zuE), abgelehnte: (best.abgelehnte || []).map(zuE),
+        faellige: mir(best.faellige).map(zuE), geaenderte: mir(best.geaenderte).map(zuE), abgelehnte: mir(best.abgelehnte).map(zuE),   // I150d : sous fix:ma_nur_id_1219 (vue MA), la liste du circuit de confirmation (lue au nom) passe par `ich` ; AUS : la liste telle quelle
         bestaetigt: eigene.filter((e) => (best.statusVon(e) || {}).st === "bestaetigt").length } };
     }
     // ---- Anträge (anciens : Urlaub, Krank, Gespräch, Nachmeldung… ; sonstige : Tausch, Vorschuss)
