@@ -3,14 +3,72 @@
 Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js`
 (référence `aus-octet-global-1219.json`, à côté). Ce banc n'ouvre et n'importe aucun fichier de paie.
 
-## Verdict
+## Verdict sur la tête de l'essai (demande C1 #205-bis, 19.12)
+
+Branche `reprise/c2-seul-aus-octet-global-1219-tete`, 1 commit sur l'essai 229fb3c467. **UTC 10/10, Berlin 10/10.**
+
+1. **Référence A/B réécrite sur la tête nue de l'essai** (`aus-octet-global-1219.json`) : 77 clés d'avant c2, 46 clés c2
+   (registre). Scène C (nœuds > 0 + ancres, FaulerBildschirm/rechte/fixProfileSicht chargés) verte.
+2. **Référence prod** `aus-octet-prod-3da9.json`, écrite sur 3da90656fb : scène A (tout éteint) et scène P (« clés de
+   prod ») — les 41 clés V2 lues par la prod hors clés c2, à « an ». La carte réelle des clés de prod n'est pas dans le
+   dépôt (pas d'accès prod) : P suppose ces 41 clés allumées, c'est le cas le plus large. `pilot/pilotHost.jsx` absent
+   en prod (rendu vide).
+3. **Contre-épreuve prod rejouée sur l'essai, TOUTES les clés c2 absentes** : chaque écart est nommé dans le banc
+   (`PROD_ABWEICHUNGEN`) ; un écart de plus ou de moins fait échouer le banc. **Aucune classe (d).**
+
+| Écart (scène · écran) | Classe | Commit · propriétaire | Ce qui change |
+|---|---|---|---|
+| A · Ergebniskontrolle, Mein Zwilling (×2), Terrain · MA, Überwachung ; P · Dossier, Ergebniskontrolle, Mein Zwilling (×2), Selbst, Stadt, Überwachung, Vergleich, Wochenplan | (b) | d5ad28b54b · COMPTE2 (C2-ZUGANG) | `V2Stil` : 2 règles `@media` 2.75rem en plus, sans clé (voulu par C1, règle F17) |
+| A · Lage voll ; P · Lage voll | (b)+(c) | d5ad28b54b · COMPTE2 ; 0f091c6ddc, 6d92b75b84 · REPRISE/COMPTE2 | `.v2l-*` 2.5 → 2.75rem, `ol.v2l-kette` sans style en ligne `0px` ; « » → „ “ ; `data-v2l-gesamt` |
+| P · Lage, Terrain · Leitung | (b)+(c) | d5ad28b54b ; a131179421 · REPRISE (NULL-STATT-0) ; 0f091c6ddc · REPRISE (C LANGUE) | Lage non lue : « nicht gelesen » au lieu de « 0 » / « Kein Einsatz » ; guillemets |
+| P · Terrain · Mitarbeiter | (a) | 37181e7807 · REPRISE | `concept:v2_echte_daten_1217` AN : MaEcht plante sur la prod (« reading 'length' », q null) ; l'essai rend l'écran |
+
+Clés c2 : aucune n'apparaît dans un écart. La prod et l'essai diffèrent, clés c2 éteintes, seulement par
+C2-ZUGANG sans clé (accepté, F17) et par des changements C1.
+
+## Historique : première passe (référence sur 82b71f3272)
+
+### Mise à jour : alerte I146, essai C1, prod)
+
+| Branche | Tête | UTC | Berlin | Écart |
+|---|---|---|---|---|
+| ma branche (référence, tête nue + banc) | 82b71f3272 | 9/9 | 9/9 | — |
+| essai C1 `reprise/pose-1218-n-essai` | 99059646f0 | 4/9 | 4/9 | scène B seulement, clés C1 (pas c2) |
+| prod | 3da90656fb | 2/9 | 2/9 | scènes A, B, C : la prod n'est pas la pose n |
+| train c2 partiel | cc32ec37b4 | 3/8 | 3/8 | `concept:v2_zugang_1219` (ci-dessous) |
+
+**Alerte I146 prise** : la scène charge `src/components/FaulerBildschirm.jsx` (dépôt de `faul` dans kern/appTor.js),
+`src/lib/rechte.js`, `src/lib/fixProfileSicht1216.js` (forme `import * as`). Nouvelle **scène C** (clés C2-ZUGANG à
+« an », Büro, 1280) : chaque scène doit poser des nœuds (> 0) et ses ancres `data-anker` — verte sur la tête
+(Tafel, Strategie, Nachweis, Pilot, Nutzen présents). La référence A/B n'a pas bougé avec ces imports (les écrans `faul`
+sont derrière des clés c2, éteintes).
+
+**Essai C1 99059646f0** : scène A (tout éteint) identique à l'octet. Scène B (clés d'avant c2 à « an ») : écarts dans
+toutes les scènes qui posent `V2Stil`, venus de deux commits C1, chacun derrière une clé NON c2 allumée en B :
+- 44379aae8a : `V2E_ECHT_CSS` (`.v2e-chip{white-space:normal…}`, `.v2e-kopie>*{min-width:0…}`) ajouté par `V2Stil`
+  si `concept:v2_echte_daten_1217` AN ;
+- 65c72b49e9 : `src/modules/v2/ansicht/selbst/stil.js:52` `.v2e[data-v2s] .v2e-chip{…}` (écran Selbst, clé de l'écran AN).
+Aucune clé c2 en cause : clés c2 AUS = essai, à l'octet, tant que les clés C1 sont celles de la tête.
+
+**Prod 3da90656fb** (pas descendante de la pose n : base commune d6362d262f) : 64 clés V2 lues seulement (seuil 100),
+`pilot/pilotHost.jsx` absent (rendu vide, prévu), et scène C sans les ancres `v2.lage.tafel`, `v2.strategie`,
+`v2.nachweis` (écrans pas encore en prod). Scène A (tout éteint) : la pose n diffère de la prod par
+- les règles C2-ZUGANG 2.75rem SANS clé dans `V2Stil` et la Lage voll (la prod a 2.5rem et `ol.v2l-kette` en style en
+  ligne `0px`) — c'est l'ajout c2 sans clé déjà relevé sur le train ;
+- la Lage voll : guillemets « » (prod) → „ “ (pose n) et attribut `data-v2l-gesamt`.
+Ces composants ne montent dans l'app que derrière une clé V2 : avec toutes les clés V2 éteintes, rien n'est visible ;
+mais dès qu'un écran V2 est allumé en prod, la pose n n'est pas la prod à l'octet. **Le banc ne peut pas être vert
+sur la prod avec la référence de la pose n.** Pour prouver « prod à l'octet », il faut une référence écrite sur la prod
+(AUS_OCTET_SCHREIBEN sur 3da90656fb, avec le registre c2) et la rejouer sur la tête de pose.
+
+## Verdict sur le train partiel (première passe)
 
 | Branche | Tête | UTC | Berlin |
 |---|---|---|---|
 | `reprise/pose-1218-n-essai` (tête nue, référence écrite ici) | 82b71f3272 | 8/8 | 8/8 |
 | `reprise/c2-train-essai-1219` (rejeu) | cc32ec37b4 | **3/8 : 5 rouges** | **3/8 : 5 rouges** |
 
-**Sur le train, l'app n'est PAS identique à l'octet, clés c2 AUS.** Un seul écart, une seule clé :
+Sur le train, l'app n'est PAS identique à l'octet, clés c2 AUS. Un seul écart, une seule clé :
 
 - **Clé : `concept:v2_zugang_1219`** (commit du train e79ec9e5bd « C2-ROUGES-BASE (e) … les cibles 2.75rem
   de C2-ZUGANG / C2-LANGSAM derrière une clé AUS »).
@@ -71,6 +129,7 @@ TZ=Europe/Berlin npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWor
 - `AUS_OCTET_SCHREIBEN=1` réécrit la référence — **seulement sur la tête nue de `reprise/pose-1218-n-essai`**.
 - `AUS_OCTET_DUMP=<dossier>` écrit le DOM normalisé de chaque relevé (pour comparer deux branches avec `diff`).
 - `AUS_OCTET_AN=clé,clé` (diagnostic, refusé avec l'écriture) force des clés à « an » pour isoler un écart.
+- Écran absent de la branche (`pilot/pilotHost.jsx` sur la prod) : rendu vide, seul le Pilot y a droit.
 - `AUS_OCTET_SONDE=<fichier>` écrit contre-épreuve et contrôle Mitarbeiter au lieu d'échouer.
 
 ## Build factice

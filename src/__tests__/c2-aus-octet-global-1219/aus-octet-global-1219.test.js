@@ -18,12 +18,14 @@
 //   3. instants ISO (« 2026-12-18T10:00:00.000Z ») → « ISO ».
 //   Rien d'autre n'est touché (texte, classes, styles, attributs : à l'octet). L'horloge de la page est de plus figée
 //   (2026-12-18T10:00:00Z, fuseau Europe/Berlin, de-DE) : les heures masquées ne sont qu'une ceinture.
-//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai par CE fichier
+//  RÉFÉRENCE (aus-octet-global-1219.json) : écrite sur la tête NUE de reprise/pose-1218-n-essai (229fb3c467) par CE fichier
 //  (AUS_OCTET_SCHREIBEN=1, clés c2 absentes) ; ailleurs (train c2) le banc rejoue et attend la même empreinte partout.
 //  Écart → le banc nomme « profil · scène · largeur · thème » ; AUS_OCTET_SONDE=<fichier> écrit les sondes au lieu d'échouer.
 //  Contre-épreuve : une clé c2 à « an » (scène B) change au moins une empreinte (inverse_1219, ecran_krise_1217).
 //  Mitarbeiter (scènes A et B) : aucun montant en €, aucun motif d'absence (seulement « abwesend »), aucune ville, aucun
 //  autre nom que le sien (« MA-T »).
+//  Branche où un écran n'existe pas encore (prod 3da90656fb : pilot/pilotHost.jsx) : il n'est pas dans l'app, sa scène
+//  rend vide (`buehneFuerZweig`) ; seul le Pilot y a droit, et la référence l'attend vide (clé c2 pilot_1219 éteinte).
 //  Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
 import fs from "node:fs";
@@ -88,6 +90,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+// A61 (alerte I146) : Tafel, Stammqualität, Pilot, Nachweis prennent \`faul\` dans kern/appTor.js, déposé par
+// FaulerBildschirm.jsx — comme l'app, la scène le charge (forme « import * as » : un import nu resterait non résolu sans erreur).
+import * as FAUL from "src/components/FaulerBildschirm.jsx";
+import * as RECHTE from "src/lib/rechte.js";
+import * as FIXSICHT from "src/lib/fixProfileSicht1216.js";
+window.__geladen = [FAUL, RECHTE, FIXSICHT].map((m) => Object.keys(m).length);
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -137,6 +145,7 @@ const SZENEN = {
   pilotProfil: () => h(V2PilotTor, { ich: window.__akteur }),
 };
 window.__szenen = Object.keys(SZENEN);
+window.__knoten = () => document.getElementById("wurzel").getElementsByTagName("*").length;
 window.__zeigen = (szene, karte, akteur) => {
   window.__akteur = akteur;
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => akteur);
@@ -148,6 +157,42 @@ window.__zeigen = (szene, karte, akteur) => {
   flushSync(() => window.__root.render(h(QueryClientProvider, { client: qc }, SZENEN[szene]())));
 };
 `;
+
+/** Un écran absent de la branche (ex. pilot/pilotHost.jsx sur la prod 3da90656fb) n'est pas dans l'app : il ne montre
+ *  rien. Son import devient un composant vide (« () => null ») ; la liste est rendue pour le rapport. */
+export function buehneFuerZweig() {
+  const fehlt = [];
+  const quelle = BUEHNE.replace(/^import \{ ([A-Za-z0-9_]+) \} from "(src\/modules\/v2\/[^"]+)";$/gm, (zeile, name, datei) => {
+    if (fs.existsSync(path.join(WURZEL, datei))) return zeile;
+    fehlt.push(datei); return `const ${name} = () => null;`;
+  });
+  return { quelle, fehlt };
+}
+let FEHLT = [];
+
+// Scène C (contrôle de la scène, pas d'empreinte) : les clés de C2-ZUGANG à « an », profil Büro, 1280 clair. Chaque scène
+// doit poser des nœuds (> 0) et ses ancres — sinon une scène vide des deux côtés laisserait le banc vert à tort.
+const ANKER = {
+  lage: ["v2.lage.voll", "v2.lage.tafel"], terrainLeitung: ["v2.terrain.leitung"], lageVoll: ["v2.lage.voll"], wochenplan: ["v2.wochenplan.band"],
+  dossier: ["v2.dossier.172"], vergleich: ["v2.vergleich", "v2.strategie"], krise: ["v2.krise", "v2.krise.1640", "v2.nachweis"], selbst: ["v2.selbst.faelle"],
+  ueberwachung: ["v2.ueberwachung"], stadt: ["v2.stadt"], terrainMa: ["v2.terrain.ma"], ergebnis: ["v2.ergebnis"], mz: ["v2.mz"], mzMa: ["v2.mz"],
+  pilot: ["v2.pilot", "v2.nutzen"], pilotProfil: ["v2.pilot", "v2.nutzen"],
+};
+const PILOT_SZENEN = ["pilot", "pilotProfil"];
+async function szeneC() {
+  const k = Object.fromEntries(ZUGANG_ALLE.map((x) => [`concept:v2_${x}`, "an"]));
+  const page = await seite({ breite: 1280, dunkel: false });
+  const out = {};
+  for (const szene of SZENEN) {
+    await page.evaluate(([s, kk, a]) => window.__zeigen(s, kk, a), [szene, k, PROFILE["Büro"]]);
+    await page.waitForTimeout(150);
+    out[szene] = await page.evaluate((an) => ({ knoten: window.__knoten(), fehlt: an.filter((x) => !document.querySelector(`[data-anker^="${x}"]`)) }), ANKER[szene]);
+  }
+  const geladen = await page.evaluate(() => window.__geladen);
+  const stoer = [...page.anfragen.map((x) => `réseau : ${x}`), ...page.fehler.map((x) => `erreur : ${x}`)];
+  await page.context().close();
+  return { out, geladen, stoer };
+}
 
 // Les scènes, dans l'ordre (lu dans la page pour que la liste soit celle du banc, pas une copie).
 const SZENEN = ["lage", "terrainLeitung", "lageVoll", "wochenplan", "dossier", "vergleich", "krise", "selbst", "ueberwachung", "stadt", "terrainMa", "ergebnis", "mz", "mzMa", "pilot", "pilotProfil"];
@@ -183,16 +228,17 @@ async function releve(k, nom = "x") {
     const page = await seite({ breite, dunkel: thema === "dunkel" });
     for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of SZENEN) {
       const wo = `${profil} · ${szene} · ${breite} · ${thema}`;
+      const f0 = page.fehler.length;
       await page.evaluate(([s, kk, a]) => window.__zeigen(s, kk, a), [szene, k, akteur]);
       await page.waitForTimeout(60);
       const html = normalisieren(await page.evaluate(() => document.getElementById("wurzel").innerHTML));
       out[wo] = [sha(html), html.length];
       // diagnostic : AUS_OCTET_DUMP=<dossier> y écrit le DOM normalisé de chaque relevé (pour comparer deux branches)
       if (process.env.AUS_OCTET_DUMP) { fs.mkdirSync(process.env.AUS_OCTET_DUMP, { recursive: true }); fs.writeFileSync(path.join(process.env.AUS_OCTET_DUMP, `${nom} · ${wo}.html`), html); }
+      for (const x of page.fehler.slice(f0)) stoer.push(`${wo} · erreur : ${x}`);
       if (profil === "Mitarbeiter") maText[wo] = await page.evaluate(() => document.getElementById("wurzel").innerText);
     }
     for (const x of page.anfragen) stoer.push(`${breite}-${thema} · réseau : ${x}`);
-    for (const x of page.fehler) stoer.push(`${breite}-${thema} · erreur : ${x}`);
     await page.context().close();
   }
   return { out, maText, stoer };
@@ -219,8 +265,53 @@ const DIAG_AN = Object.fromEntries((process.env.AUS_OCTET_AN || "").split(",").f
 const karteA = (wert, extra = {}) => ({ ...(wert === undefined ? {} : Object.fromEntries(SCHLUESSEL.map((k) => [k, wert]))), ...DIAG_AN, ...extra });
 const karteB = (wert, extra = {}) => ({ ...Object.fromEntries(BASIS.map((k) => [k, "an"])), ...(wert === undefined ? {} : Object.fromEntries(C2.map((k) => [k, wert]))), ...DIAG_AN, ...extra });
 
+// ── CONTRE-ÉPREUVE PROD (#205-bis) ────────────────────────────────────────────────────────────────────────────────────
+// aus-octet-prod-3da9.json : écrit sur la prod 3da90656fb (AUS_OCTET_PROD_SCHREIBEN=1, dans une copie de la prod où ce
+// banc et aus-octet-global-1219.json sont posés). Scène A = tout éteint ; scène P = « clés de prod » : les clés V2 lues
+// par la prod hors clés c2 (liste c2 de la référence + registre), à « an » ; tout le reste absent. Rejouée ici avec
+// TOUTES les clés c2 (et toute clé inconnue de la prod) absentes.
+// Chaque écart restant est NOMMÉ ci-dessous (écran, classe, commit, propriétaire) : un écart de plus, ou un de moins,
+// fait échouer le banc. Classes : (a) clé non c2 allumée ; (b) C2-ZUGANG sans clé, voulu par C1 (règle F17) ;
+// (c) changement de contenu C1 ; (d) autre = vrai écart.
+const PROD_DATEI = new URL("./aus-octet-prod-3da9.json", import.meta.url);
+// Relevé du 19.12 (essai 229fb3c467 contre prod 3da90656fb) : aucune classe (d).
+export const PROD_ABWEICHUNGEN = {
+  "A · ergebnis": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "A · mz": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "A · mzMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "A · terrainMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "A · ueberwachung": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "A · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
+  "P · dossier": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · ergebnis": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · mz": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · mzMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · selbst": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · stadt": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · ueberwachung": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · vergleich": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · wochenplan": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
+  "P · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
+  "P · lage": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
+  "P · terrainLeitung": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
+  "P · terrainMa": { klasse: "a", commit: "37181e7807", wer: "REPRISE", grund: "concept:v2_echte_daten_1217 AN : MaEcht plante sur la prod (q null, « reading length »), corrigé après la prod" },
+};
+let PROD = null;
+let PROD_BASIS = [];
+const karteP = () => Object.fromEntries(PROD_BASIS.map((k) => [k, "an"]));
+
 beforeAll(async () => {
   SCHLUESSEL = c2Schluessel();
+  if (process.env.AUS_OCTET_PROD_SCHREIBEN === "1") {
+    const c2 = new Set([...JSON.parse(fs.readFileSync(DATEI, "utf8")).c2, ...registerSchluessel()]);
+    PROD_BASIS = SCHLUESSEL.filter((k) => !c2.has(k));
+    const c = await chromiumOeffnen();
+    B = { browser: c.browser, skript: await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig())) };
+    const a = await releve(karteA(undefined), "PA"); const pp = await releve(karteP(), "PP");
+    fs.writeFileSync(PROD_DATEI, `${JSON.stringify({ quelle: "prod 3da90656fb", fehlt: FEHLT, basis: PROD_BASIS, stoer: [...a.stoer, ...pp.stoer], a: a.out, p: pp.out }, null, 1)}\n`);
+    return;
+  }
+  if (fs.existsSync(PROD_DATEI)) { PROD = JSON.parse(fs.readFileSync(PROD_DATEI, "utf8")); PROD_BASIS = PROD.basis; }
   if (process.env.AUS_OCTET_SCHREIBEN === "1" && process.env.AUS_OCTET_AN) throw new Error("AUS_OCTET_AN est un diagnostic : jamais avec AUS_OCTET_SCHREIBEN");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
     const reg = new Set(registerSchluessel());
@@ -229,9 +320,11 @@ beforeAll(async () => {
   C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
   const c = await chromiumOeffnen();
   if (!c.browser) { B = { grund: c.grund }; return; }
-  B = { browser: c.browser, skript: await buendeln(BUEHNE) };
+  B = { browser: c.browser, skript: await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig())) };
+  STAND.c = await szeneC();
   STAND.a = await releve(karteA(undefined), "A");
   STAND.b = await releve(karteB(undefined), "B");
+  if (PROD) STAND.p = await releve(karteP(), "P");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
     fs.writeFileSync(DATEI, `${JSON.stringify({ quelle: "reprise/pose-1218-n-essai (tête nue)", basis: BASIS, c2: C2, a: STAND.a.out, b: STAND.b.out }, null, 1)}\n`);
   }
@@ -243,6 +336,8 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
   it("le relevé couvre 3 profils × 16 scènes × 2 largeurs × 2 thèmes, deux scènes, ≥ 100 clés V2 dont ≥ 40 c2", () => {
     if (!B.browser) throw new Error(`Chromium absent : ${B.grund}`);
     const n = 3 * SZENEN.length * BREITEN.length * THEMEN.length;
+    // écrans absents de la branche (rendus vides) : seulement le Pilot, et seulement là où il n'existe pas encore
+    expect(FEHLT.every((d) => d === "src/modules/v2/ansicht/pilot/pilotHost.jsx"), FEHLT.join(", ")).toBe(true);
     expect(Object.keys(REF.a)).toHaveLength(n);
     expect(Object.keys(REF.b)).toHaveLength(n);
     expect(SCHLUESSEL.length).toBeGreaterThanOrEqual(100);
@@ -250,6 +345,19 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     expect(SCHLUESSEL.every((k) => /^concept:v2_[a-z0-9_]+$/.test(k))).toBe(true);
     // la scène B montre vraiment les écrans : au moins 12 scènes non vides au Büro
     expect(new Set(Object.entries(REF.b).filter(([k, [, l]]) => k.startsWith("Büro") && l > 0).map(([k]) => k.split(" · ")[1])).size).toBeGreaterThanOrEqual(12);
+  });
+
+  it("scène C (clés C2-ZUGANG à « an ») : chaque scène pose des nœuds et ses ancres ; FaulerBildschirm, rechte, fixProfileSicht chargés", () => {
+    expect(STAND.c.stoer).toEqual([]);
+    expect(STAND.c.geladen.every((n) => n > 0)).toBe(true);
+    const pilotFehlt = FEHLT.includes("src/modules/v2/ansicht/pilot/pilotHost.jsx");
+    const befund = [];
+    for (const [szene, { knoten, fehlt }] of Object.entries(STAND.c.out)) {
+      if (pilotFehlt && PILOT_SZENEN.includes(szene)) { if (knoten !== 0) befund.push(`${szene} : Pilot absent mais ${knoten} nœuds`); continue; }
+      if (!(knoten > 0)) befund.push(`${szene} : 0 nœud`);
+      for (const x of fehlt) befund.push(`${szene} : ancre ${x} absente`);
+    }
+    expect(befund).toEqual([]);
   });
 
   it("clés c2 absentes : même empreinte que la référence (scènes A et B), aucune requête réseau, aucune erreur de page", () => {
@@ -277,6 +385,17 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
       else expect(d.length, `${k} à « an »`).toBeGreaterThan(0);
     }
   }, 900000);
+
+  it("contre-épreuve prod 3da90656fb : seuls les écarts nommés (PROD_ABWEICHUNGEN), clés c2 absentes", () => {
+    expect(PROD, "aus-octet-prod-3da9.json absent").not.toBeNull();
+    // erreurs de page SUR LA PROD (relevé) : seulement Terrain · Mitarbeiter en scène P (MaEcht, echte_daten_1217 AN, q null),
+    // plantage corrigé après la prod par 37181e7807 (C1, « terrain + echte_daten AN ne fait plus planter Heute »)
+    expect(PROD.stoer.filter((x) => !/^[A-Za-zü]+ · terrainMa · \d+ · [a-z]+ · erreur : Cannot read properties of undefined \(reading 'length'\)$/.test(x))).toEqual([]);
+    const gruppe = (sz, liste) => liste.map((n) => `${sz} · ${n.split(" · ")[1]}`);
+    const ist = [...new Set([...gruppe("A", ecarts(STAND.a.out, PROD.a)), ...gruppe("P", ecarts(STAND.p.out, PROD.p))])].sort();
+    if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE PROD :\n${ist.join("\n")}\n`);
+    expect(ist).toEqual(Object.keys(PROD_ABWEICHUNGEN).sort());
+  });
 
   it("Mitarbeiter (scènes A et B) : ni montant de paie, ni motif d'absence, ni ville, ni autre personne que lui", () => {
     const befund = [];
