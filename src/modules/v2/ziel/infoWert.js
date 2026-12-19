@@ -83,13 +83,16 @@ export function infoWert(mandat = {}, zustand = {}, { vorrang = VORRANG_STANDARD
   const erster = s.abw.vergleiche[0];
   if (erster && /Kosten/.test(erster.kriterium || "")) {
     const a = E.varianten.find((x) => x.key === erster.vorne); const b = E.varianten.find((x) => x.key === erster.hinten);
-    // un poste sans prix présent dans LES DEUX variantes ne peut pas les départager : seuls comptent ceux d'un seul côté
-    const ids = (v) => new Set(((v && v.kosten && v.kosten.fehlt) || []).map((x) => x && x.id));
-    const ia = ids(a); const ib = ids(b);
-    const fehlt = [...ia].filter((x) => !ib.has(x)).concat([...ib].filter((x) => !ia.has(x)));
-    if (fehlt.length) fragen.push({ art: "preis", frage: "Welcher Preis gilt für die noch nicht bepreisten Posten?", wennJa: "Preis nicht festgelegt", wennNein: "Preis nicht festgelegt",
-      wirkung: "entscheidet", entscheidet: true, verlustMinuten: 0,
-      text: `Diese Auskunft entscheidet: der fehlende Preis trennt „${a.titel}“ und „${b.titel}“ (Preis nicht festgelegt).` });
+    // K-INFO-WERT-ECHT (remarque A3) : `vorne` ou `hinten` sans variante → aucune question de prix (jamais `undefined.titel`)
+    if (a && b) {
+      // un poste sans prix présent dans LES DEUX variantes ne peut pas les départager : seuls comptent ceux d'un seul côté
+      const ids = (v) => new Set(((v && v.kosten && v.kosten.fehlt) || []).map((x) => x && x.id));
+      const ia = ids(a); const ib = ids(b);
+      const fehlt = [...ia].filter((x) => !ib.has(x)).concat([...ib].filter((x) => !ia.has(x)));
+      if (fehlt.length) fragen.push({ art: "preis", frage: "Welcher Preis gilt für die noch nicht bepreisten Posten?", wennJa: "Preis nicht festgelegt", wennNein: "Preis nicht festgelegt",
+        wirkung: "entscheidet", entscheidet: true, verlustMinuten: 0,
+        text: `Diese Auskunft entscheidet: der fehlende Preis trennt „${a.titel}“ und „${b.titel}“ (Preis nicht festgelegt).` });
+    }
   }
   for (const f of (E.mandat && E.mandat.fragen) || []) if (f && f.entscheidet) {
     fragen.push({ art: "auftrag", frage: f.text, wennJa: null, wennNein: null, wirkung: "entscheidet", entscheidet: true, verlustMinuten: 0, text: `Aus dem Auftrag: ${f.text}` });

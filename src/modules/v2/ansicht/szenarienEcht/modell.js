@@ -65,7 +65,7 @@ export function nichtGelesen(w) {
 
 //  Règle d'interface TT.MM.JJJJ (COORD3 12:55Z, réserve A3) : CET écran écrit le jour AVEC l'année (« Mo 14.12.2026, 22–6 Uhr »).
 //  Formateur local au lot : segmentText (anschluss/echt.js), partagé par les autres écrans V2, reste tel quel.
-const mitJahr = (seg) => { const t = segmentText(seg); const y = seg && Number.isFinite(seg.von) ? berlinTeile(seg.von).tag.slice(0, 4) : "";
+export const mitJahr = (seg) => { const t = segmentText(seg); const y = seg && Number.isFinite(seg.von) ? berlinTeile(seg.von).tag.slice(0, 4) : "";
   return y ? t.replace(/^(\S+ \d{2}\.\d{2}\.)/, `$1${y}`) : t; };
 const tagVon = (seg) => mitJahr(seg).split(",")[0];
 const inWoche = (w) => (b) => !!(b && b.segment) && segInWoche(b.segment, w);

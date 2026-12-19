@@ -12,6 +12,7 @@ import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../anschluss/appStand.js";
 import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { FRAGEN, BAND, wocheLesen, personenDerWoche, ausfall, fahrzeugeLesen, fahrzeugWeg } from "./modell.js";
+import { v2InfoWertEchtAn, auskunftBeiAusfall } from "./infoWertEcht.js";   // K-INFO-WERT-ECHT (clé AUS : rien de plus à l'écran)
 
 const heuteIsoBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
@@ -33,7 +34,27 @@ function Wahl({ label, eintraege, gewaehlt, setze, anker }) {
   );
 }
 
-function Ausfall({ w, start = null }) {
+/** K-INFO-WERT-ECHT : « Welche Auskunft entscheidet? » — calculé seulement sur demande (bouton), jamais à l'ouverture. */
+function Auskunft({ w, wer, start = false }) {
+  const [offen, setOffen] = useState(start);
+  const r = useMemo(() => (offen ? auskunftBeiAusfall(w, wer) : null), [offen, w, wer]);
+  return (
+    <div className="v2e-karte" data-antwort="auskunft">
+      <button type="button" className="v2e-knopf" aria-pressed={offen} data-geste="v2-szenarien-echt-auskunft" onClick={() => setOffen(!offen)}>{tt("Welche Auskunft entscheidet?")}</button>
+      {r ? <>
+        <p className="v2e-satz">{tt(r.text)}</p>
+        {r.fragen.length ? (
+          <ul className="v2e-stapel" style={{ listStyle: "none", padding: "0rem" }}>
+            {r.fragen.map((f, i) => <li key={i} data-wirkung={f.wirkung}><b>{`${tt(f.frage)}${f.anzahl > 1 ? ` (${f.anzahl} ×)` : ""}`}</b><div>{tt(f.text)}</div></li>)}
+          </ul>
+        ) : null}
+        {r.preis ? <p className="v2e-leise" data-preis="">{tt(r.preis)}</p> : null}
+      </> : null}
+    </div>
+  );
+}
+
+function Ausfall({ w, start = null, startInfo = false }) {
   const [wer, setWer] = useState(start);
   const personen = useMemo(() => personenDerWoche(w), [w]);
   const r = useMemo(() => (wer == null ? null : ausfall(w, wer)), [w, wer]);
@@ -56,6 +77,7 @@ function Ausfall({ w, start = null }) {
           </ul>
         )}
         {(r.bestehend || []).map((x, i) => <p key={`d${i}`} className="v2e-leise" data-bestehend="">{tt(x)}</p>)}
+        {!r.fehler && r.zeilen.some((z) => !z.ersatz) && v2InfoWertEchtAn() ? <Auskunft key={wer} w={w} wer={wer} start={startInfo} /> : null}
         {r.nichtGelesen.length ? <p className="v2e-leise" data-quellen="">{`${tt("Nicht gelesen")}: ${r.nichtGelesen.map((q) => tt(q)).join(", ")}`}</p> : null}
       </> : null}
     </div>
@@ -81,8 +103,8 @@ function FahrzeugWeg({ stand, heute, start = null }) {
   );
 }
 
-function Antwort({ id, w, stand, heute, zuTab, start = null }) {
-  if (id === "ausfall") return <Ausfall w={w} start={start} />;
+function Antwort({ id, w, stand, heute, zuTab, start = null, startInfo = false }) {
+  if (id === "ausfall") return <Ausfall w={w} start={start} startInfo={startInfo} />;
   if (id === "fahrzeug") return <FahrzeugWeg stand={stand} heute={heute} start={start} />;
   if (id === "neu") return <p className="v2e-leise" data-offen="neu">{tt("Eine neue Baustelle auf dem echten Plan ist hier noch nicht angeschlossen. Nichts wird angenommen.")}</p>;
   if (id === "ziel") {
@@ -94,7 +116,7 @@ function Antwort({ id, w, stand, heute, zuTab, start = null }) {
 }
 
 /** `stand`/`heute` : pour le banc ; sinon l'état déposé par l'app et le jour de Berlin. `start` ({ frage, wahl }) : banc seulement
- *  (rendu statique d'une réponse) ; absent dans l'app → rien de choisi, comme hier. */
+ *  (rendu statique d'une réponse ; `info` : la carte « Welche Auskunft entscheidet? » ouverte) ; absent dans l'app → rien de choisi, comme hier. */
 export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefined, profil = undefined, start = null }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   const st = stand === undefined ? appStand() : stand;
@@ -114,7 +136,7 @@ export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefin
           {FRAGEN.map((x) => <button key={x.id} type="button" aria-pressed={wahl === x.id} data-frage={x.id} onClick={() => setWahl(wahl === x.id ? null : x.id)}>{tt(x.frage)}</button>)}
         </div>
       </div>
-      {!w.gelesen ? <NichtGelesen was="Wochenplan" /> : wahl ? <Antwort id={wahl} w={w} stand={st} heute={tag} zuTab={zuTab} start={start && start.frage === wahl ? start.wahl : null} /> : null}
+      {!w.gelesen ? <NichtGelesen was="Wochenplan" /> : wahl ? <Antwort id={wahl} w={w} stand={st} heute={tag} zuTab={zuTab} start={start && start.frage === wahl ? start.wahl : null} startInfo={!!(start && start.frage === wahl && start.info)} /> : null}
     </section>
   );
 }
