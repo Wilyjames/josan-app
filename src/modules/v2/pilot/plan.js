@@ -83,6 +83,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ein_ausfuehrer_1219", phase: "vorbereitung", sieht: MOTOR, was: "Ein Ausführer: nur über die Vernetzung (Motor)" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_entwurf_1219", phase: "vorbereitung", sieht: MOTOR, was: "Entwurf mit Annahmen, geplante Veröffentlichung (Motor)" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_ablesung_diff_1219", phase: "vorbereitung", sieht: MOTOR, was: "Unterschied zwischen zwei Ablesungen (Motor)" },   // compte 3 (pilot-173-174 ①)
+  { key: "concept:v2_bestand_gemeinsam_1219", phase: "vorbereitung", sieht: PLAN, was: "Material · gemeinsamer Bestand aller Baustellen" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
@@ -179,6 +180,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_zeit_1219", phase: "vorbereitung", sieht: PLAN, was: "Bildschirm Zeit" },
   { key: "concept:v2_events_factures_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "statistiker", "projektmanager", "einsatzleiter", "fahrgemeinschaft", "unterkunft", "lnb"]), was: "Ereignisse „Rechnung“ und „Auftrag geändert“" },
   { key: "concept:v2_ma_optionen_1219", phase: "vorbereitung", sieht: MITARBEITER, was: "Verhinderung melden, Rückfrage (Mitarbeiter-Karte)" },
+  { key: "concept:v2_dossier_warum_1219", phase: "vorbereitung", sieht: PLAN, was: "Dossier: warum (Fall, Bedingungen, Entscheidung)" },   // K-DOSSIER-WARUM (compte 3)
   { key: "concept:v2_signal_zyklus_1219", phase: "vorbereitung", sieht: PLAN, was: "Signal-Zyklus in „Meine Signale“" },
   { key: "concept:v2_stammqualitaet_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter", "verwaltung"]), was: "Vom Büro zu erfassen" },
   { key: "concept:v2_wahrheit06_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Wahrheit der Kennzahlen in der Tafel" },

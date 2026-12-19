@@ -175,14 +175,36 @@ describe("④ clé AUS : rien ; contre-épreuve AN", () => {
     expect(r(h(EchtWochenplan))).toBe(aus);
     expect(aus).not.toContain("v2.bestand.gemeinsam");
   });
-  it("AUS octet : EchtAnsicht = la base + deux compléments de ligne ; un enfant null n'écrit rien", () => {
+  // Les compléments de ligne CONNUS d'EchtAnsicht.jsx (lignes complétées, aucune ajoutée) : K-R48 (ce lot) et K-DOSSIER-WARUM
+  // (c3/dossier-warum-1219, croisement trouvé au train 19.12, c3/croisement-r48-dw-1219). Chacun doit être présent AU PLUS une
+  // fois ; tout autre écart avec la base reste ROUGE (contre-épreuve ci-dessous).
+  const KOMPLEMENTE = Object.freeze([
+    ' import { bestandDazu } from "./bestandHost.jsx";   /* K-R48 : stock commun (concept:v2_bestand_gemeinsam_1219, AUS : null) */',
+    "{bestandDazu()}",
+    ' import { useDossierWarum } from "../ansicht/dossierwarum/useDossierWarum.jsx";   // K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null, le Wochenplan d\'avant)',
+    " const D = useDossierWarum({ zeilen: d.zeilen || [], auf, setAuf, von: d.von, bis: d.bis });",
+    " ; K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null)",
+    "{D ? D.knopf(z) : null}",
+    "{D ? D.ansicht : null}",
+  ]);
+  const ohneKomplemente = (text) => KOMPLEMENTE.reduce((t, k) => { const n = t.split(k).length - 1; if (n > 1) throw new Error(`Complément en double : ${k}`); return t.replace(k, ""); }, text);
+  it("AUS octet : EchtAnsicht = la base + les compléments de ligne connus (K-R48, K-DOSSIER-WARUM), rien d'autre ; un enfant null n'écrit rien", () => {
     const BASIS = "e47cec2c41";   // tête de reprise/pose-1218-n-essai au départ de K-R48
     const alt = execFileSync("git", ["show", `${BASIS}:src/modules/v2/anschluss/EchtAnsicht.jsx`], { cwd: WURZEL, encoding: "utf8" });
     const neu = lies("src/modules/v2/anschluss/EchtAnsicht.jsx");
-    const zurueck = neu.replace(' import { bestandDazu } from "./bestandHost.jsx";   /* K-R48 : stock commun (concept:v2_bestand_gemeinsam_1219, AUS : null) */', "").replace("{bestandDazu()}", "");
-    expect(zurueck).toBe(alt);
+    expect(neu).toContain("{bestandDazu()}");   // le complément de CE lot est bien là
+    expect(ohneKomplemente(neu)).toBe(alt);
     expect(neu.split("\n")).toHaveLength(alt.split("\n").length);
     expect(r(h("div", null, h("p", null, "x"), null))).toBe(r(h("div", null, h("p", null, "x"))));
+  });
+  it("contre-épreuve : un ajout inconnu (dans une ligne ou en ligne neuve) ou un complément en double rend la comparaison ROUGE", () => {
+    const BASIS = "e47cec2c41";
+    const alt = execFileSync("git", ["show", `${BASIS}:src/modules/v2/anschluss/EchtAnsicht.jsx`], { cwd: WURZEL, encoding: "utf8" });
+    const neu = lies("src/modules/v2/anschluss/EchtAnsicht.jsx");
+    expect(ohneKomplemente(neu.replace("{bestandDazu()}", "{bestandDazu()}{fremd()}"))).not.toBe(alt);
+    expect(ohneKomplemente(neu.replace("import { tt }", "import { fremd } from \"./x.js\"; import { tt }"))).not.toBe(alt);
+    expect(ohneKomplemente(`${neu}\n// neu`)).not.toBe(alt);
+    expect(() => ohneKomplemente(neu.replace("{bestandDazu()}", "{bestandDazu()}{bestandDazu()}"))).toThrow(/en double/);
   });
   it("AN sans droit « plan » lu : rien (jamais une carte vide inventée)", () => {
     karte({ [ECHT]: "an", [V2_BESTAND_GEMEINSAM_1219]: "an" });
