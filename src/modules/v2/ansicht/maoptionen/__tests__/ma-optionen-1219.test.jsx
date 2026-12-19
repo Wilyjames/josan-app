@@ -139,9 +139,9 @@ describe("concept 10.5 · ④ gardes", () => {
     //    non-fusion y est inattribuable (NON PROUVÉ) ; une fusion qui touche aussi maoptionen/ dans le MÊME diff contre un parent PORTEUR du lot l'est aussi ;
     //    les autres fusions sont celles d'AUTRES lots (train) et ne comptent pas ;
     //  ⑤ aucune trace du lot par son nom (plus haut).
-    // LIMITES écrites : (a) une ligne SANS nom du lot apportée par une FUSION d'une autre branche est indiscernable d'une fusion
-    // légitime d'un autre lot : non prouvée absente (seule l'absence de trace par le nom l'est) ; (b) le lot est déjà posé dans
-    // l'essai : ce qui s'y est passé AVANT M n'est couvert que par ③ et ⑤.
+    //  ④bis D4 : toute fusion de la fenêtre qui touche ces fichiers est comparée à la fusion AUTOMATIQUE de ses 2 parents
+    //    (git merge-tree --write-tree) : conflit sur ces fichiers, écart, ou plus de 2 parents → NON PROUVÉ.
+    // LIMITE écrite : le lot est déjà posé dans l'essai : ce qui s'y est passé AVANT M n'est couvert que par ③ et ⑤.
     const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
     const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
     if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
@@ -159,15 +159,30 @@ describe("concept 10.5 · ④ gardes", () => {
     let M;
     try { git("rev-parse", "--verify", "--quiet", `${REF}^{commit}`); M = git("merge-base", "HEAD", REF).trim(); } catch { throw new Error(`NON PROUVÉ : référence ${REF} (ou merge-base) introuvable`); }
     const fenster = [...new Set(git("log", "-m", "--format=%H", `${M}..HEAD`, "--", ...EPINGLES).split("\n").filter(Boolean))];
+    const hauptlinie = new Set(git("rev-list", "--first-parent", `${M}..HEAD`).split("\n").filter(Boolean));
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
+      // commit non-fusion : sur la ligne principale de M..HEAD il est inattribuable ; apporté par une fusion (côté latéral), c'est le
+      // travail d'un autre lot, la fusion elle-même est contrôlée plus bas (D4)
+      if (eltern.length === 1) { if (hauptlinie.has(c)) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`); continue; }
+      if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
       for (const par of eltern) {
         const dateien = git("diff", "--name-only", par, c, "--", ...EPINGLES).trim();
         if (dateien === "") continue;
-        if (eltern.length < 2) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche ${dateien.replace(/\n/g, ", ")} : ligne inattribuable`);
-        // un parent SANS le lot (ex. la prod fusionnée au train) donne un diff qui contient tout le lot : il ne dit rien (limite a)
+        // un parent SANS le lot (ex. la prod fusionnée au train) donne un diff qui contient tout le lot : il ne dit rien
         try { git("cat-file", "-e", `${par}:${LOT_DIR}/MaOptionen.jsx`); } catch { continue; }
         expect(git("diff", "--name-only", par, c, "--", LOT_DIR).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
+      }
+      // D4 (K-REVUE-4) : une fusion qui touche ces fichiers doit être la fusion AUTOMATIQUE de ses deux parents, sans une ligne écrite
+      // dedans : git merge-tree --write-tree p1 p2 ; un conflit sur ces fichiers (résolution à la main) ou un écart → NON PROUVÉ.
+      if (eltern.length === 2) {
+        let ausgabe = "", konflikt = false;
+        try { ausgabe = git("merge-tree", "--write-tree", "--name-only", eltern[0], eltern[1]); } catch (e) { if (e.status !== 1 || !e.stdout) throw new Error(`NON PROUVÉ : merge-tree de la fusion ${c} n'a pas répondu (${e.status})`); ausgabe = e.stdout.toString("utf8"); konflikt = true; }
+        const zeilen = ausgabe.split("\n"), baum = zeilen[0].trim();
+        const konfl = zeilen.slice(1).filter((z) => EPINGLES.includes(z.trim()));
+        if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
+        expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
+        expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
       }
     }
   });
