@@ -1,17 +1,17 @@
 diff --git a/src/modules/planspiel1215/host/appDaten.jsx b/src/modules/planspiel1215/host/appDaten.jsx
-index 958149ed15..a6df55b072 100644
+index 638b7d3bcd..8c8283fd77 100644
 --- a/src/modules/planspiel1215/host/appDaten.jsx
 +++ b/src/modules/planspiel1215/host/appDaten.jsx
-@@ -126,6 +126,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
+@@ -128,6 +128,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
      app._innenQ = innenQuellen(q, { stammdatenMitarbeiter: st.mitarbeiter || null, baustellenNamen: st.carnet || null });
      app._innenMinute = Math.floor(Date.now() / 60000);   // MONTAGES · QUELLEN : la minute de cette lecture, celle des tampons (jamais inventée)
      app.innen = innenMotorBauen({ app, profil, heute, ansichtLaden: innenAnsichtLaden });
 +    import("./innenAnsichten.js").catch(() => { /* C2-PATCHS-LANGSAM P5 : la table des vues (≈ 1 Ko) prête avant le premier clic */ });
      if (app._innenSchicht) app.innen.neu();
    }
-   return app;
+   // ZEIT 1218 (planspiel:zeit_1218, avec zwilling:q6_konzept_1213 ; AUS : rien n'est chargé ni posé) : le Zeitregler du Leitstand
 diff --git a/src/modules/planspiel1215/host/innenMotor.jsx b/src/modules/planspiel1215/host/innenMotor.jsx
-index 9b0917490d..764583b7ec 100644
+index 5059ee78db..a0d1e6cb4d 100644
 --- a/src/modules/planspiel1215/host/innenMotor.jsx
 +++ b/src/modules/planspiel1215/host/innenMotor.jsx
 @@ -10,7 +10,7 @@
@@ -23,7 +23,7 @@ index 9b0917490d..764583b7ec 100644
  import { InnenSchicht } from "./innenSchicht.jsx";
  import { ansichtenVon } from "../../../lib/roles.js";
  // MONTAGES 1218 (host/montagen.js) : la Zentrale E6, les Quartiere E5, le tampon QUELLEN — chacun sous sa clé (AUS : rien)
-@@ -125,6 +125,10 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
+@@ -136,6 +136,10 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
      if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
      let r = refAus(ref, zd);
      if (typeof r === "string") { const w = was(r); if (w && w.art === "kein") return { art: "kein", id: r, text: w.text }; r = w && w.art === "innen" ? w.ref : r; }

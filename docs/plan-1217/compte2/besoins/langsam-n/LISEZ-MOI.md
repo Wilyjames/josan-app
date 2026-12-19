@@ -1,6 +1,11 @@
 # C2-LANGSAM-N (lot interne I84, compte 2) — variantes n de LANGSAM P5 et P4
 
 Écrit le 19.12.2026 par la fenêtre C2-INDEX (COORDINATION 2). Base : `origin/reprise/pose-1218-n-essai` @ **c66236039a**.
+**Mise à jour** : la pose n a avancé à **e19e77461b** (PLANSPIEL LOT ZEIT, 78e851e53d : contexte d'`appDaten.jsx`). P5n est reporté
+sur e19e77461b : même contenu, seul le contexte change ; il passe `--check` sur e19e77461b. La version pour c66236039a reste dans
+l'historique de la branche (commit précédent). Bancs rejoués sur e19e77461b + P5n : innen-1218 13/13, innen-motor-1218 21/21,
+innen-browser-1218 8/8 (+1 skipIf), planspiel-1215 14/14, garde-aus-octet 5/5, garde-aus-octet-live 5/5, en UTC et Berlin.
+P4n passe `--check` tel quel sur e19e77461b.
 Source : `reprise/c2-patchs-langsam-1219` @ 82d1efe7b0 (`docs/plan-1217/compte2/besoins/langsam/`, LISEZ-MOI et mesures).
 
 Déjà là (non refait) : P1 + garde puls-1218, P7 et P2 de PATCHS-LANGSAM. Sur c66236039a, P1, P1-garde et P7 s'appliquent tels quels.
