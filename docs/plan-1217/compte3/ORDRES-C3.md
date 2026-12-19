@@ -160,3 +160,11 @@ Prouvés préexistants par B (rejoués sur 2b0364e542 et sur 06bea5e1ad, nombres
 aud-d10-301 · audit-gesten-und-gardes (src/legacy/App.jsx katTage — App épinglé : corriger le BANC, pas App) · interaktion.invalidation-clefs · interaktion.notif-ziele-existent (« no tests ») · interaktion.repository-methodes · k4-plus-inventar · lot5-aus-prod · keine-nativen-felder · q9-textes-garde (fs-*) · d7-schreib-zeile-pglite · wortlaut-249 · dispo-welt-keine-stundenfeder · n91-euro · fn-assistent-die-vier-module · agenten-nachspiel-r05-r06 · t4-regeln · q1-kapitel-1-1213.
 Classés NON PROUVÉ (paie, ne pas corriger en ouvrant la paie) : droits-fuites/b2-tour2-appelants, keine-nativen-felder si la cause est un fichier sous modules/lohn/, lnw-pause-deklariert-cmp, be-2409-tankbeleg (bouchon sentinelle → attend le choix de C sur « not iterable »), lauf4/woche3 ⑩ (déjà classé par C).
 Rapport par banc dans MESSAGES-C3 : CORRIGÉ <sha> / NON PROUVÉ <raison>.
+
+## 12:27Z 19.12 — ordre n°16 : BANCS NON PROUVÉS DE LA PROD (verdict RECETTE, aucune régression)
+Rapport : reprise/recette-nonreg-e975-1219 @47ae5c72af, docs/plan-1217/recette/NONREG-PROD-a459-ATTRAPE-1219.md (tsv par fichier). Prod a459 sous attrape : 345 verts, 0 régression.
+À faire (lot K-BANCS-ATTRAPE, une fenêtre concept, base essai) :
+1. **26 bancs qui LISENT un fichier de paie** (liste dans le tsv) : filtre par le nom AVANT la lecture (pathspec 12:06Z / attrape commune scripts/paie-attrappe), jamais d'ouverture. Si le banc n'a de sens qu'avec la paie → NON PROUVÉ, sorti de la suite.
+2. **16 bancs navigateur** : ajouter le plugin paieAttrappe dans leur createServer (comme c3/rebase-planspiel-relais-boden-1219). maquette-sichtbar-1218 et planspiel-1215-sicherheit : délai à revoir.
+3. **~23 rouges « bouchon »** (alle is not iterable, undefined.map…) : attendent le choix de C sur « not iterable » ; puis rejouer.
+Rapport par banc dans MESSAGES-C3.
