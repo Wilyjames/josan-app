@@ -45,7 +45,7 @@ import { V2_ECRAN_MZ } from "../../modules/v2/ansicht/mz/schalter.js";
 import { V2MeinZwilling } from "../../modules/v2/ansicht/mz/V2MeinZwilling.jsx";
 import { V2_MZ_RECHTE, RECHTE_GRUND, KOPF_UNVOLLSTAENDIG, mitKopf, schirmMitKopf } from "../../modules/v2/ansicht/mzRechte/rechteUngelesen.js";
 
-const STRENG = process.env.I161G_STRENG === "1";
+const STRENG = process.env.I161G_STRENG !== "0";   // C3 docs-bancs-oublis-2 : patchs I161g posés → arbre patché par défaut ; I161G_STRENG=0 = constat (tête sans patch)
 const STRENG124 = process.env.I169_STRENG === "1";   // I169 : l'arbre patché par besoins/I169/heute-zuerst-124/01-02 (= I161g/01 + la ligne 124)
 const { A61, faulImTor } = a61AusText(path.resolve(__dirname, "../../.."));
 const ECHT = "concept:v2_echte_daten_1217";

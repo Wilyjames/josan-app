@@ -17,7 +17,7 @@ import path from "node:path";
 import process from "node:process";
 import { chromiumOeffnen, einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
-const STRENG = process.env.I161G_STRENG === "1";
+const STRENG = process.env.I161G_STRENG !== "0";   // C3 docs-bancs-oublis-2 : patchs I161g posés → arbre patché par défaut ; I161G_STRENG=0 = constat (tête sans patch)
 const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
 const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
 const NEUTRAL = { kontoProfile: "(d) => [String(d == null ? \"\" : d)]", istLohnRecht: "() => false" };
