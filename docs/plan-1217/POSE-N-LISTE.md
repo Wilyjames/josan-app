@@ -52,7 +52,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 44 | reprise/mz-ios-pdf-1218 | (à venir) | MZ | pdf.js worker + BroadcastChannel (peut-être pose m) |
 | 45 | reprise/planspiel2-nurselbst-1218 | 9f6a7ec25c | PLANSPIEL-2 | M1–M9 |
 | 46 | reprise/p-f37-1218 | 1a2fe5e05a | P | concept:v2_bestaetigung_verantwortlich_1219 ; KriseChronik 6 lignes complétées |
-| 47 | reprise/p-signal-innen-1218 | (à venir) | P | intérieurs des 5 signaux sans intérieur |
+| 47 | reprise/p-signal-innen-1218 | f76fea00b4 | P | intérieurs des 5 signaux sans intérieur |
 | 48 | reprise/raccord-zwei-tabs-c1-1218 | (à venir) | RACCORD | F48 a/b/c, migrations 580000+ |
 | 49 | reprise/dossier-r6-zwei-tabs-1218 | 50213c418f (contient g7 35762a32ed) | DOSSIER | F48-3, migration 590000 |
 | 50 | reprise/planspiel2-signale-szene-1218 | 32efa4d44d | PLANSPIEL-2 | 47 sig.* reliés à l'intérieur Signale (+5 de P à venir) |
@@ -69,6 +69,10 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 61 | reprise/raccord-c2-patchs-js-03b-1218 | e3cd0ff9a9 | RACCORD | patch 03b sur f43 |
 | 62 | reprise/planspiel-v2-1218 | 563590a25b | PLANSPIEL | MONTAGES : Zentrale E6, Quartiere E5, tampons QUELLEN, catalogue 1217 ; contient planspiel2-d1 + quellen-montage |
 | 63 | reprise/c-vt2609-1218 | b213902078 | C | oracle vt2609 (aussi pose m) |
+| 64 | reprise/planspiel2-abdeckung-haeuser-1218 | d64fed23ef | PLANSPIEL-2 | outil innen-abdeckung (maisons du canevas) |
+| 65 | reprise/mz-ios-pdf-1218 | f93bf79dc8 | MZ | AUSSI POSE M (pdf.js iOS + BroadcastChannel) |
+| 66 | reprise/v2-mz-ba1-garde-1218 | 88ff55f7b8 | MZ | garde B-A1 (avec 21 audit104) |
+| 67 | reprise/quellen-innen-quellen-1218 | b8b40b0294 (WIP) | QUELLEN | 11 sources + tampons Zentrale/Quartiere + fix:planspiel_null_1218 |
 
 ## Compte 2
 Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
