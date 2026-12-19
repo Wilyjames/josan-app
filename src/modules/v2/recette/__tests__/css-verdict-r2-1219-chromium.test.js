@@ -23,7 +23,7 @@ export const R2_20 = ["concept:v2_lage_kopf_details_1218", "concept:v2_lage_gest
   "fix:v2_bestaetigt_ungelesen_1219", "concept:v2_audit_terrain_1218", "concept:v2_terrain_l1_1218"];
 const PROD = fs.readFileSync(path.resolve(__dirname, "../cssverdict/clesAnProd.txt"), "utf8").split("\n").map((x) => x.trim()).filter(Boolean);
 const AUS = process.env.VERDICT_AUS || "";
-export const KORREKTUREN = ["fix:v2_r2_cibles_1219"];   // les correctifs du verdict, allumés avec R2 (VERDICT_CIBLES=aus : contre-épreuve)
+export const KORREKTUREN = ["fix:v2_r2_cibles_1219", "fix:v2_r2_datum_1219"];   // les correctifs du verdict, allumés avec R2 (VERDICT_CIBLES=aus : contre-épreuve)
 const KARTE = Object.fromEntries([...PROD, ...R2_20, ...(process.env.VERDICT_CIBLES === "aus" ? [] : KORREKTUREN)].filter((k) => k !== AUS).map((k) => [k, "an"]));
 const BREITEN = [360, 390, 414, 1280];
 const THEMEN = ["light", "dark"];
