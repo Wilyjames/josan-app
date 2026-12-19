@@ -130,12 +130,17 @@ let wartend = null;
 let tor = null;   // porte réseau injectable : (name, args) => Promise
 export function zustandTorSetzen(f) { tor = f; }
 const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.titel, f.frist, f.schwere, f.daten.anzahl])]);
+// K-R8 (C3, 19.12) — le pouls : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
+// pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
+export const PULS_MS = 30 * 60 * 1000;
+export const UEBERWACHUNG_SERVER_SCHALTER = "concept:v2_ueberwachung_server_1219";
+const pulsAn = () => { try { return schalterAn(UEBERWACHUNG_SERVER_SCHALTER) === true; } catch { return false; } };
 
 /** Appelé à chaque calcul de la file (clé AN) : retient la dernière mesure et la publie plus tard. */
 export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
   if (!messung || !messung.gemessen.length) return false;
   const a = abdruck(messung);
-  if (a === letzterAbdruck) return false;
+  if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
   wartend = messung;
   const warte = Math.max(0, letzteZeit + MELDEN_MS - jetzt);
   if (!zustandBeobachten.geplant) {
