@@ -41,8 +41,8 @@ export const SELBST_TEXT = Object.freeze({
 
 const GRUND = { lohn: "Lohn", projekte: "Projekte", eigene: "deine Zeilen", zeilen: "einzeln eingestellte Zeilen", bereich: "Bereiche", stufe: "deine Stufe" };
 
-/** « 661 Aktionen laufen von allein · 104 bleiben bei dir: Lohn, Projekte, deine Zeilen » — pur. */
-export function vorschauSatz(v, heute = undefined) {   // hotfix:lesbar_1215 (K12, R56) : `heute` = la lecture de netz_automatik_heute() ; donnée, la phrase dit aussi « 765 Katalogeinträge, heute 0 ausgeführt »
+/** « N Aktionen laufen von allein · M bleiben bei dir: Lohn, Projekte, deine Zeilen » — pur ; N, M COMPTÉS par le serveur (zwilling_selbst_vorschau, count(*) sur zwilling_katalog), jamais écrits ici (A23 : les 661/104 d'avant AUTO-MAX étaient un exemple périmé). */
+export function vorschauSatz(v, heute = undefined) {   // hotfix:lesbar_1215 (K12, R56) : `heute` = la lecture de netz_automatik_heute() ; donnée, la phrase dit aussi « K Katalogeinträge, heute X ausgeführt » (K = aktionen lu, X = la trace du jour)
   if (!v || typeof v !== "object" || !Number.isFinite(v.allein)) return ""; const klar = chiffresReglerAn(); if (klar) v = vorschauOhneDoppel(v); const katSatz = klar ? katalogSatzKlar : katalogSatz;   // hotfix:chiffres_regler_1215 : « nach deinem Ja » plus compté dans « bleiben » ; « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
   const gruende = Object.entries(v.warum || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([k]) => GRUND[k] || k);
   const allein = lesbarAn() ? `${v.allein} ${v.allein === 1 ? "Aktion darf" : "Aktionen dürfen"} von allein laufen (${AUTONOMIE_WORT.eingestellt})` : `${v.allein} ${v.allein === 1 ? "Aktion läuft" : "Aktionen laufen"} von allein`;
