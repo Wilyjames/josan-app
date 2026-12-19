@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { istPaie } from "../lib/paie-pfad.mjs";   // I173 : liste complète, insensible à la casse, testée AVANT lecture
 
 export const KONTO2 = /-1219\.md$/;
 export const KONTO1 = /-121[3-8]\.md$/;
@@ -73,6 +74,7 @@ export function pruefen(dir = "docs/schalter") {
   const autoren = autorenVon(dir);
   let datum = 0;
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
+    if (/^lohn/i.test(f) || istPaie(path.join(dir, f))) continue;   // I173 : une fiche lohn-* n'est jamais ouverte (avant tout test)
     if (!KONTO2.test(f) && !KONTO1.test(f)) continue;
     const wer = autoren ? autoren.get(f) : undefined;
     if (!wer) datum++;

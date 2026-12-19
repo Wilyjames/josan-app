@@ -26,6 +26,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { istPaie } from "../lib/paie-pfad.mjs";   // I173 : liste complète, insensible à la casse, testée AVANT lecture
 
 const RACINE = "docs/plan-1217/compte2";
 const INDEX_MD = `${RACINE}/INDEX-BESOINS-C1.md`;
@@ -49,7 +50,8 @@ const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
 // Fichiers de paie : le chemin seul suffit pour refuser ; jamais ouverts.
 const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^src\/modules\/lohn\//i,
-  /AbwesenheitenView\.jsx$/, /^src\/lib\/woche\.js$/, /vertretungQuelle\.js$/, /lohnPruefung\.js$/, /^docs\/schalter\/lohn-/];
+  /AbwesenheitenView\.jsx$/i, /^src\/lib\/woche\.js$/i, /vertretungQuelle\.js$/i, /lohnPruefung\.js$/i, /^docs\/schalter\/lohn-/i,
+  /(^|\/)woche\.js$/i, /maLohnSicht\.js$/i, /(^|\/)lohn/i, { test: istPaie }];   // I173 : /i partout, maLohnSicht.js, woche.js partout
 
 const DELTA_N = ["reprise/c2-integration-1219", "reprise/c2-rouges-base-1219", "reprise/c2-recette-an-1219",
   "reprise/c2-pilot-p3-1219", "reprise/c2-168-appelant-1219"];
@@ -647,6 +649,7 @@ function tauxDoublon(sha, texte) {
   const ajouts = ajoutsParFichier(texte);
   for (const [f, lignes] of ajouts) {
     if (!lignes.length) continue;
+    if (PAIE.some((re) => re.test(f))) continue;   // I173 : un fichier de paie visé par un patch n'est JAMAIS lu (cat-file)
     const r = gitOk(["cat-file", "-p", `${sha}:${f}`]);
     if (r.status !== 0) continue; // fichier neuf : pas de doublon mesurable
     const present = r.stdout.split("\n").map((x) => x.trim());
