@@ -13,7 +13,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { zugriff } from "../propagation/sichtbarkeit.js";
-import { appSupabase } from "../kern/appTor.js";
+import { appSupabase } from "../kern/appTor.js"; import { vertretungPorteSetzen } from "./sicht.js";   // QUELLEN 19.12 : se pose dans la porte de sicht.js (sicht.js n'importe plus ce fichier)
 
 export const VERTRETUNG_ENDE_SCHALTER = "fix:vertretung_ende_1219";
 export const VERTRETUNG_RPC = "zwilling_vertretung_bis_lesen";
@@ -103,4 +103,4 @@ export function mitVertretung1219(L, leser, jetztMs = Date.now(), zeilen = null)
   return Object.freeze({ ...L, darf: Object.freeze(darf), vertretung: Object.freeze(v.map((x) => Object.freeze({ profil: x.profil, bis: x.bisTag }))) });
 }
 
-export function _vertretungLeeren1219() { ZEILEN = []; FUER = null; GELESEN_UM = 0; LAEUFT = null; }
+export function _vertretungLeeren1219() { ZEILEN = []; FUER = null; GELESEN_UM = 0; LAEUFT = null; } vertretungPorteSetzen({ mit: mitVertretung1219, stand: vertretungStand1219 });   // la porte (aktuellerLeser : Vertretung d'abord, puis noms)
