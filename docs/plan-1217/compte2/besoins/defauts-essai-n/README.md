@@ -27,7 +27,7 @@ Lots acceptés cités : pose n `d740a110be` (compte 1, POSE-N-LISTE) ; intégrat
 | 8 | montages-c2-1219 ④ | 4 hôtes au-delà de 4 lignes (pas seulement V2LageKopf : aussi V2Krise, V2LageVoll, QuellenBand) | 16 commits, tous ⊂ pose n, intégration PRÊT 6, rouges-base ou F41 | dans l'essai : mesure du montage LUI-MÊME (7c62bc90a8^→7c62bc90a8), même limite ≤ 4 et même motif ; chaque porte toujours présente ; tout autre commit sur les hôtes doit être ⊂ un lot accepté (vérifié par git dans le banc) | 7/8 → 8/8 |
 | 9 | liste-karte-1219 ② | rendu AUS : `data-v2l-gesamt` ; style en ligne de la Kette | a131179421 NULL-STATT-0 (pose n) ; 2d20470384 ZUGANG-C1 (F41) | dans l'essai : base = l'hôte ACTUEL moins les seuls ajouts de cb5839e187 (calculés depuis son diff, chacun trouvé une fois) ; commits de l'hôte vérifiés acceptés | 8/9 → 9/9 |
 | 10 | liste-karte-1219-chromium ③ | cible 40 px < 2.75rem | 7e1546c436 C2-ROUGES-BASE (e) : les cibles 2.75rem de la Lage sont derrière `concept:v2_zugang_1219` | la carte AN du banc allume aussi `concept:v2_zugang_1219` ; la règle 2.75rem est la même | 2/4 → 4/4 |
-| 11 | warum-dossier-aus-1218 | `<style>` : `.v2e-knopf[aria-disabled="true"]` (+33 octets partout, rien d'autre) | 76a0f941e5 (pose m, ⊂ pose n) | `WARUM_DOSSIER_AUS_DUMP=1` | 1/4 → 4/4 |
+| 11 | warum-dossier-aus-1218 | `<style>` : `.v2e-knopf[aria-disabled="true"]` (+33 octets partout, rien d'autre) | 76a0f941e5 (lot P, pose m, ⊂ pose n) | `WARUM_DOSSIER_AUS_DUMP=1`, **livré en patch** `04-warum-dossier-aus-base.patch` (v2/ansicht/warum = zone compte 1 ; le fichier est remis à l'octet de 7e0e41d19a sur la branche) | 1/4 → avec le patch 4/4 (BESOIN COMPTE 1) |
 | 12 | chiffres-einsatz-1215 ② | App.jsx : 3 lignes complétées | R7-FIX fix:wochenplan_gleichzeitig_1218 (aa71efdabb, c1a4d12f35, 7c9d345f77 ⊂ pose n, n°25) | même moyen que F16 dans ce banc : retirer EXACTEMENT les 3 morceaux ; base cea39e9d30 inchangée | 19/20 → 20/20 |
 | 13 | paie-garde-graphe-1219 | fautif contre pose-1217-l : `week-einsaetze-gemerkt.test.js → woche.js` (banc compte 1) | VITESSE lot 2 3ee73f59fe/9be91d4ae5 ⊂ pose n | base = pose n `d740a110be` quand elle est dans l'arbre ; liste de paie et cas connu inchangés, aucune exclusion | 4/5 → 5/5 (« aucune chaîne fautive contre d740a110be ») |
 | 14 | zugang-1219 ① | stil.js : une règle (`aria-disabled`) ; lage/stil.js identique | 76a0f941e5 (⊂ pose n) | ce complément retiré exactement, le reste = base 975579de5c | 6/7 → 7/7 |
@@ -41,7 +41,7 @@ Aucun écart sans PRÊT n'a été trouvé : aucun « vrai défaut » caché parm
 Kontinuitaet.jsx n'ont pas été touchés ici.
 
 ## BESOIN COMPTE 1
-Patchs 1, 2, 3 de ce dossier (`git apply --check` OK sur la branche). Le patch 3 touche `anschluss/` (zone compte 1) et
+Patchs 1, 2, 3, 04 de ce dossier (`git apply --check` OK sur la branche). Le patch 3 touche `anschluss/` (zone compte 1) et
 `zwilling/echt.js` (fenêtre P) ; il contient aussi la ligne c2 de `zwilling/reel.js`, qui ne peut pas partir seule.
 
 ## Complément — diagnostic du compte 1 (REPONSES 01:22, bissection B sur pose n `e1a1bffb40`)
