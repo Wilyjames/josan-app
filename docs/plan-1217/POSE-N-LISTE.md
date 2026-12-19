@@ -116,3 +116,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 104 | raccord-heute-zuerst E-1/E-2 (HeuteZuerst monté dans tagesbericht/index.js, lignes complétées, rôle de l acteur) | f172f69a52 | RACCORD | base essai c66236039a ; banc heute-zuerst-host-1219-chromium 7/7 |
 | 105 | dossier-a44e (buero sur dossierLesen/messung dans V2Ausfuehrung, lignes complétées ; stufe-v1 + EntscheidungAnlegen) | 0e636dbd78 | DOSSIER | base #101 31f5500351 ; NOUVELLE clé fix:v2_dossier_garde_1219 (avec concept:v2_dossier_1218) |
 | 106 | dossier-a30-glossar (plus de chemin lib/vernetzung en clair) | de2f44248a | DOSSIER | suite de 9855818ce0 (#92) |
+| 107 | quellen-a15 ②③ (Version der Bestätigung sur la ligne « Signal an dich », hooks.js + SignalMarken lignes complétées, garde aucun bestaetigung sous v2) | 87096688a2 | QUELLEN | remplace #99 19cef8c4ae (même branche) ; clé fix:bestaetigung_version_1219 |
