@@ -39,3 +39,7 @@
 - K-R5 · c3/r5-domaenen-1219 @ fe442bc096 · CONTROLE-OK · lot entier.
 - K-R9 · c3/r9-lernen-1219 @ cf92b3c0eb · CONTROLE-OK · migration 20261219680000 = décision du Chef.
 - K-RECETTE60 · reprise/c3-recette60-1219 @ 62ba299812 · CONTROLE-OK.
+
+## C3 11:46Z
+- c3/r5-domaenen-1219 @b6709e20c4 (remplace fe442bc096)
+- reprise/c3-dossier-warum-1219 @b841ab01ee (OK K-REVUE)
