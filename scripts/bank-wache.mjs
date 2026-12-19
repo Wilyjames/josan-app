@@ -16,12 +16,18 @@
 //        EXPLICITE (même env: {}) reçoit en plus « --import <ce fichier> » dans NODE_OPTIONS, et PAIE_GARDE_JOURNAL. Rien n'est retiré.
 //    (c) worker_threads : un Worker dont execArgv (explicite, ou hérité de process.execArgv) n'a pas la wache la reçoit ; un Worker
 //        « eval » commence par l'import de la wache ; un env explicite est complété comme en (b).
+//  GARDE NATIVE (K-NATIF-GARDE, 19.12.2026) : esbuild (Go), rolldown (Rust) et rollup lisent les sources hors de Node fs. Dès leur
+//  chargement (import ET require, par le hook resolve de ce fichier, sur l'URL RÉSOLUE de l'entrée du paquet), leurs appels
+//  esbuild.build / context, rolldown / build / watch, rollup / watch et vite build reçoivent EN PREMIER le greffon « bank-wache-natif-vor »
+//  (filtre /.*/) : refus de la paie (istPaie || /lohn/i) et de PGlite par importeur + spécifieur AVANT toute résolution native, puis par
+//  le chemin résolu, et au chargement. En DERNIER (avant le repli natif de vite), « bank-wache-natif-nach » lit par Node fs tout fichier
+//  de code que personne n'a chargé : la wache voit la lecture. esbuild.buildSync (pas de greffons en synchrone) est REFUSÉ, toujours.
 //  AUCUN interrupteur : aucune variable d'env ne coupe ni n'affaiblit la garde (pas de « modus laden » ici).
 //  Chaque refus est écrit SUR-LE-CHAMP au journal PAIE_GARDE_JOURNAL (heure, pid, fil, chemin ou spécifieur, pile ; jamais de contenu).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { syncBuiltinESMExports } from "node:module";
 import cp from "node:child_process";
 import wt from "node:worker_threads";
@@ -98,6 +104,156 @@ fs.rmSync = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) pruefeDir(p); r
 fs.rm = ((o) => function (p, opt, ...r) { if (rekursiv(opt)) pruefeDir(p); return o.call(this, p, opt, ...r); })(fs.rm);
 fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) pruefeDir(p); } catch (e) { return Promise.reject(e); } return o.call(this, p, opt, ...r); })(fs.promises.rm);
 
+// ---------- GARDE NATIVE (K-NATIF-GARDE) : esbuild, rolldown, rollup, vite build ----------
+export class NatifRefus extends Error {
+  constructor(was) { super(`garde native : ${was} refusé (aucun greffon possible en synchrone)`); this.code = "NATIF"; refusJournal("natif-sync", was, this); }
+}
+const NATIF_PRAEFIX = `${pathToFileURL(SELBST).href}.natif/`;   // URL des enveloppes générées (aucun fichier sur disque)
+const NATIF_NAMEN = { esbuild: ["build", "context", "buildSync"], rolldown: ["rolldown", "build", "watch"], rollup: ["rollup", "watch"], vite: ["build"] };
+const eintraege = new Map();
+const blaetter = (x, out) => { if (typeof x === "string") out.push(x); else if (x && typeof x === "object") for (const v of Object.values(x)) blaetter(v, out); return out; };
+/** Fichiers d'ENTRÉE d'un paquet (exports["."] — toutes conditions —, main, module). Illisible → arrêt (jamais d'enveloppe manquée en silence). */
+function paketEintraege(dir) {
+  if (eintraege.has(dir)) return eintraege.get(dir);
+  const pj = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+  const ex = pj.exports; const out = [];
+  if (ex && typeof ex === "object" && !Array.isArray(ex) && Object.keys(ex).some((k) => k.startsWith("."))) blaetter(ex["."], out); else blaetter(ex, out);
+  out.push(pj.main || "index.js"); if (typeof pj.module === "string") out.push(pj.module);
+  const s = new Set();
+  for (const e of out) for (const k of [e, `${e}.js`, `${e}/index.js`]) s.add(path.resolve(dir, k).split("\\").join("/"));
+  eintraege.set(dir, s); return s;
+}
+/** URL résolue = entrée d'un des 4 paquets natifs → son nom ; sinon null. */
+function natifWerkzeug(url) {
+  if (typeof url !== "string" || !url.startsWith("file:")) return null;
+  let p; try { p = fileURLToPath(url).split("\\").join("/"); } catch { return null; }
+  const i = p.lastIndexOf("/node_modules/"); if (i < 0) return null;
+  const name = p.slice(i + 14).split("/")[0];
+  if (!Object.hasOwn(NATIF_NAMEN, name)) return null;
+  return paketEintraege(p.slice(0, i + 14 + name.length)).has(p) ? name : null;
+}
+function natifQuelle(w, ziel) {
+  const z = JSON.stringify(ziel);
+  return [`import * as echt from ${z};`, `import { natifHuelle } from ${JSON.stringify(pathToFileURL(SELBST).href)};`, `export * from ${z};`,
+    `const h = natifHuelle(${JSON.stringify(w)}, echt);`, ...NATIF_NAMEN[w].map((n) => `export const ${n} = h.api.${n};`),
+    "export default h.standard;", "const cjs = h.cjs;", 'export { cjs as "module.exports" };', ""].join("\n");
+}
+// --- contrôles par le NOM, avant toute lecture ---
+const ohneAnhang = (s) => String(s).replace(/^\0+/, "").replace(/[?#].*$/s, "");
+const RELATIV = /^\.{1,2}(\/|$)/;
+function natifSperre(k, art) {
+  if (PGLITE_SPEC.test(k) || istPglitePfad(k)) throw new PgliteRefus(k, `pglite-${art}`);
+  if (istGesperrt(k)) throw new PaieGelesen(k);
+}
+/** Importeur + spécifieur, AVANT la résolution native. `basis` = dossier de l'importeur (absolu) ou rien. */
+function zielPruefen(spec, basis) {
+  const s = ohneAnhang(spec);
+  if (PGLITE_SPEC.test(String(spec)) || PGLITE_SPEC.test(s)) throw new PgliteRefus(String(spec), "pglite-natif-resolution");
+  if (RELATIV.test(s)) { natifSperre(basis && path.isAbsolute(basis) ? path.resolve(basis, s) : s, "natif-resolution"); return; }
+  if (path.isAbsolute(s) || /^file:/i.test(s)) { natifSperre(s, "natif-resolution"); return; }
+  if (istPaie(s) || LOHN.test(String(spec))) throw new PaieGelesen(String(spec));   // nu ou alias (« @/… ») : le nom seul, sans exception
+}
+/** Id résolu ou chargé (chemin absolu, URL, ou id virtuel). */
+function idPruefen(id) {
+  const s = ohneAnhang(id);
+  if (PGLITE_SPEC.test(s)) throw new PgliteRefus(s, "pglite-natif");
+  if (path.isAbsolute(s) || /^file:/i.test(s)) { natifSperre(s, "natif"); return; }
+  if (istPaie(s) || LOHN.test(String(id))) throw new PaieGelesen(String(id));
+}
+const CODE = new Set([".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".json", ".css", ".html"]);
+/** Fichier de code ordinaire (chemin absolu existant, sans ?query ni id virtuel) → son chemin ; sinon null (laissé à l'outil, DÉCLARÉ). */
+function codePfad(id) {
+  const s = String(id);
+  if (s.startsWith("\0") || /[?#]/.test(s) || !path.isAbsolute(s) || !CODE.has(path.extname(s).toLowerCase())) return null;
+  try { return fs.statSync(s).isFile() ? s : null; } catch { return null; }
+}
+// --- greffons rolldown / rollup / vite ---
+function rollVor(name, extra = {}) {
+  return {
+    name, ...extra,
+    async resolveId(source, importer, opts) {
+      zielPruefen(source, importer && path.isAbsolute(ohneAnhang(importer)) ? path.dirname(ohneAnhang(importer)) : undefined);
+      const r = await this.resolve(source, importer, { ...(opts || {}), skipSelf: true });
+      if (r && r.id) idPruefen(r.id);
+      return r;
+    },
+    load(id) { idPruefen(id); return null; },
+  };
+}
+/** Lecture d'un fichier par Node fs pour un assembleur natif (enveloppée par la wache). Si BANK_WACHE_NATIF_LESEN nomme un fichier
+ *  (jamais de paie), une ligne { t, pid, art: "natif-lecture", chemin } y est ajoutée : un NOM, jamais de contenu. Rien n'est affaibli. */
+function natifLesen(p, enc) {
+  const inhalt = fs.readFileSync(p, enc);
+  const j = process.env.BANK_WACHE_NATIF_LESEN;
+  if (j && !istGesperrt(j)) fs.appendFileSync(j, `${JSON.stringify({ t: new Date().toISOString(), pid: process.pid, art: "natif-lecture", chemin: String(p).split("\\").join("/") })}\n`);
+  return inhalt;
+}
+const rollNach = () => ({
+  name: "bank-wache-natif-nach",
+  load(id) { const p = codePfad(id); if (!p) return null; idPruefen(p); return { code: natifLesen(p, "utf8") }; },   // lecture Node : la wache la voit
+});
+async function flach(x) { x = await x; if (Array.isArray(x)) { const o = []; for (const e of x) o.push(...(await flach(e))); return o; } return x ? [x] : []; }
+/** plugins → [vor, …plugins, nach] ; « nach » passe AVANT un repli de chargement natif (builtin:vite-load-fallback). */
+async function rollPlugins(plugins) {
+  const l = await flach(plugins);
+  const i = l.findIndex((p) => p && /load[-_]?fallback/i.test(String(p.name || "")));
+  if (i < 0) l.push(rollNach()); else l.splice(i, 0, rollNach());
+  return [rollVor("bank-wache-natif-vor"), ...l];
+}
+const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });
+const rollMitAlle = (o) => (Array.isArray(o) ? o.map(rollMit) : rollMit(o));
+// --- greffons esbuild ---
+const ESB_MARKE = Symbol.for("bank-wache.natif");
+const ESB_LOADER = { ".js": "js", ".mjs": "js", ".cjs": "js", ".jsx": "jsx", ".ts": "ts", ".mts": "ts", ".cts": "ts", ".tsx": "tsx", ".css": "css", ".json": "json", ".txt": "text" };
+const esbVor = () => ({
+  name: "bank-wache-natif-vor",
+  setup(b) {
+    b.onResolve({ filter: /.*/ }, async (a) => {
+      if (a.pluginData && a.pluginData[ESB_MARKE]) return undefined;
+      zielPruefen(a.path, a.resolveDir || (a.importer && path.isAbsolute(a.importer) ? path.dirname(a.importer) : undefined));
+      const pd = a.pluginData && typeof a.pluginData === "object" ? { ...a.pluginData, [ESB_MARKE]: true } : { [ESB_MARKE]: true };
+      const r = await b.resolve(a.path, { kind: a.kind, importer: a.importer, resolveDir: a.resolveDir, namespace: a.namespace, pluginData: pd, with: a.with });
+      if (r.errors && r.errors.length) return { errors: r.errors, warnings: r.warnings };
+      if (r.path) idPruefen(r.namespace === "file" || !r.namespace ? r.path : `${r.namespace}:${r.path}`);
+      return { path: r.path, namespace: r.namespace, external: r.external, sideEffects: r.sideEffects, suffix: r.suffix, pluginData: r.pluginData, warnings: r.warnings };
+    });
+    b.onLoad({ filter: /.*/ }, (a) => { idPruefen(a.namespace === "file" ? a.path : `${a.namespace}:${a.path}`); return undefined; });
+  },
+});
+const esbNach = (loader) => ({
+  name: "bank-wache-natif-nach",
+  setup(b) {
+    b.onLoad({ filter: /.*/, namespace: "file" }, (a) => {
+      if (a.suffix) return undefined;
+      const n = path.basename(a.path).toLowerCase(); const e = path.extname(n);
+      const modul = n.endsWith(".module.css");
+      const l = (loader && ((modul && loader[".module.css"]) || loader[e])) || (modul ? "local-css" : ESB_LOADER[e]);
+      if (!l || !path.isAbsolute(a.path)) return undefined;
+      idPruefen(a.path);
+      return { contents: natifLesen(a.path), loader: l };   // lecture Node : la wache la voit
+    });
+  },
+});
+const esbMit = (o) => ({ ...(o || {}), plugins: [esbVor(), ...((o && o.plugins) || []), esbNach(o && o.loader)] });
+/** Enveloppe d'un des 4 paquets (appelée par le module généré). */
+export function natifHuelle(w, echt) {
+  const basis = echt.default && (typeof echt.default === "object" || typeof echt.default === "function") ? echt.default : echt;
+  const orig = (n) => (typeof echt[n] === "function" ? echt[n] : typeof basis[n] === "function" ? basis[n].bind(basis) : undefined);
+  const api = {};
+  for (const n of NATIF_NAMEN[w]) {
+    const f = orig(n);
+    if (w === "esbuild" && n === "buildSync") { api[n] = function buildSync() { throw new NatifRefus("esbuild.buildSync"); }; continue; }
+    if (!f) { api[n] = undefined; continue; }
+    if (w === "esbuild") api[n] = (o, ...r) => f(esbMit(o), ...r);
+    else if (w === "vite") api[n] = (c, ...r) => f({ ...(c || {}), plugins: [rollVor("bank-wache-natif-vite", { enforce: "pre" }), ...(((c && c.plugins) || []))] }, ...r);
+    else if (n === "watch" || (w === "rolldown" && n === "build")) api[n] = (o, ...r) => f(rollMitAlle(o), ...r);
+    else api[n] = (o, ...r) => f(rollMit(o), ...r);
+  }
+  const voll = {}; for (const k of Object.keys(basis)) voll[k] = basis[k];
+  for (const [k, v] of Object.entries(api)) if (v) voll[k] = v;
+  return { api, cjs: voll, standard: echt.default === undefined ? undefined : (typeof echt.default === "object" ? voll : echt.default) };
+}
+
 // ---------- chargeur de modules (import ET require, ce fil) : PGlite et paie refusés à la RÉSOLUTION ----------
 {
   const m = process.getBuiltinModule("node:module");
@@ -105,15 +261,23 @@ fs.promises.rm = ((o) => function (p, opt, ...r) { try { if (rekursiv(opt)) prue
   const urlPfad = (u) => (typeof u === "string" && u.startsWith("file:") ? u : null);
   m.registerHooks({
     resolve(spec, ctx, next) {
+      const vonHuelle = typeof ctx.parentURL === "string" && ctx.parentURL.startsWith(NATIF_PRAEFIX);
       if (PGLITE_SPEC.test(String(spec)) || istPglitePfad(spec)) throw new PgliteRefus(spec, "pglite-resolution");
       if (!String(spec).startsWith("node:") && istGesperrt(spec)) throw new PaieGelesen(String(spec));
       const r = next(spec, ctx);
       const u = r && urlPfad(r.url);
       if (u && istPglitePfad(u)) throw new PgliteRefus(u, "pglite-resolution");
       if (u && istGesperrt(u)) throw new PaieGelesen(fileURLToPath(u));
+      const w = u && !vonHuelle ? natifWerkzeug(u) : null;   // K-NATIF-GARDE : l'entrée d'esbuild / rolldown / rollup / vite → son enveloppe
+      if (w) return { url: `${NATIF_PRAEFIX}${w}?ziel=${encodeURIComponent(u)}`, format: "module", shortCircuit: true };
       return r;
     },
     load(url, ctx, next) {
+      if (typeof url === "string" && url.startsWith(NATIF_PRAEFIX)) {
+        const q = new URL(url); const w = q.pathname.split("/").pop();
+        if (!Object.hasOwn(NATIF_NAMEN, w)) throw new Error(`garde native : enveloppe inconnue (${w})`);
+        return { format: "module", source: natifQuelle(w, q.searchParams.get("ziel")), shortCircuit: true };
+      }
       const u = urlPfad(url);
       if (u && istPglitePfad(u)) throw new PgliteRefus(u, "pglite-chargement");
       if (u && istGesperrt(u)) throw new PaieGelesen(fileURLToPath(u));
