@@ -4,14 +4,17 @@ import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { schalterLeserSetzen, schalterAn } from "../../../../lib/schalterKarte.js";
+import * as NEUBERECHNEN from "../../anschluss/neuberechnen.js";
 import { neuBewerten, AENDERUNGEN } from "../vertraege.js";
 import {
-  V2_NEUBERECHNEN, neuberechnenAn, neuBewerten168, ZEILE_VON_ALT, neuBewertungLauf, neuBewertungMerken, letzteNeuBewertung, _neuBewertungLeeren,
+  V2_NEUBERECHNEN, neuberechnenAn, neuberechnenEinrichten, neuBewerten168, ZEILE_VON_ALT, neuBewertungLauf, neuBewertungMerken, letzteNeuBewertung, _neuBewertungLeeren,
 } from "../neuBewertung168.js";
 import { anschlussLesen, ZEILEN_168, aenderungenErkennen, invalidierung, neuRechnenNoetig } from "../../anschluss/index.js";
 import { app, woche, OPT } from "../../anschluss/__tests__/_welt.js";
 
+// C2-168-PURETE : comme anschluss/echt.js à son chargement (raccord n° 19), le banc pose la clé et le moteur.
+neuberechnenEinrichten({ an: () => schalterAn(V2_NEUBERECHNEN), motor: NEUBERECHNEN });
 afterEach(() => { schalterLeserSetzen(null); _neuBewertungLeeren(); });
 const karte = (wert) => schalterLeserSetzen(() => (wert === undefined ? {} : { [V2_NEUBERECHNEN]: wert }));
 
