@@ -436,7 +436,7 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     expect(PROD, "aus-octet-prod-3da9.json absent").not.toBeNull();
     // erreurs de page SUR LA PROD (relevé) : seulement Terrain · Mitarbeiter en scène P (MaEcht, echte_daten_1217 AN, q null),
     // plantage corrigé après la prod par 37181e7807 (C1, « terrain + echte_daten AN ne fait plus planter Heute »)
-    expect(PROD.stoer.filter((x) => !/^[A-Za-zü]+ · terrainMa · \d+ · [a-z]+ · erreur : Cannot read properties of undefined \(reading 'length'\)$/.test(x))).toEqual([]);
+    expect(PROD.stoer.filter((x) => !/^[A-Za-zü]+ · terrainMa · \d+ · [a-z]+ · erreur : Cannot read properties of undefined \(reading '(length|filter)'\)$/.test(x))).toEqual([]);   // I164e : relevé AVEC bouchon de paie — le même plantage MaEcht lève sur « filter » (une fonction de paie inerte rend undefined plus tôt)
     const gruppe = (sz, liste) => liste.map((n) => `${sz} · ${n.split(" · ")[1]}`);
     const ist = [...new Set([...gruppe("A", ecarts(STAND.a.out, PROD.a)), ...gruppe("P", ecarts(STAND.p.out, PROD.p))])].sort();
     if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE PROD :\n${ist.join("\n")}\n`);
