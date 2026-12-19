@@ -1,62 +1,61 @@
-# CONTRÔLE STRICT 2026-12-19T11:26Z — prod a4592778f0 — essai 8e293b7b21
+# CONTRÔLE STRICT 2026-12-19T11:45Z — prod 96a863913d — essai 2b0364e542
 
-**Compteurs** : A1=16 · A2=4 · B1=23 · B2=171 · B3=1936 · C1=6 · C2=0 · C3=44 · C4=137 · D=0
+**Compteurs** : A1=8 · A2=1 · B1=33 · B2=163 · B3=1944 · C1=0 · C2=0 · C3=0 · C4=136 · D=0
 
 Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dans la ronde (REGISTRE-ZERO-OUBLI.tsv : branche, sha, verdict, par, heure).
 
-### A1. BRANCHES SANS VERDICT (ni prod, ni essai, contenu absent de l'essai) — 16
-- c3/lage-1219 dedfd5fa3c (+5)
-- c3/r3-quellen-zeit-1219 48dfc89bb4 (+4)
-- c3/r5-domaenen-1219 89fa5d608a (+4)
-- c3/r9-lernen-1219 cf92b3c0eb (+4)
+### A1. BRANCHES SANS VERDICT (ni prod, ni essai, contenu absent de l'essai) — 8
+- c3/dossier-warum-1219 b841ab01ee (+4)
+- c3/r5b-wip-1219 fe442bc096 (+5)
 - c3/recette60-1219 62ba299812 (+1)
-- c3/rouges-essai-b-1219 98112045cf (+3)
-- c3/train-1219-1 3c3fd873af (+24)
-- c3-dossier-warum-1219 b841ab01ee (+4)
-- c3-lage-1219 6155fb0764 (+2)
+- c3/verdicts-a9-1219 ae03bfe1fa (+1466)
 - c3-q6-1219 f05f4bc6e6 (+1)
-- c3-r3-quellen-zeit-1219 d73380cd49 (+1)
-- c3-r4-signale-1219 6e8b04a1bd (+1)
 - c3-r48-bestand-1219 ad6b40e240 (+1)
-- c3-r5-domaenen-1219 2f2ebfb35d (+1)
-- c3-recette60-1219 62ba299812 (+1)
 - recette-contre-epreuve-1219 f9f5254ad0 (+1)
+- terrain-lesen-ohne-schreiben-1219 a50c9e91d3 (+23)
 
-### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 4
-- c3/r40-team-unterkunft-1219 04aadbd07e (+4) — verdict écrit pour un autre sha
-- c3/r6-entscheidung-1219 5f15a68cfd (+1) — verdict écrit pour un autre sha
-- c3-r40-team-unterkunft-1219 04aadbd07e (+4) — verdict écrit pour un autre sha
-- recette-nonreg-e975-1219 1c5b69310e (+1398) — verdict écrit pour un autre sha
+### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 1
+- c3-r40-team-unterkunft-1219 0d9e287f66 (+5) — verdict écrit pour un autre sha
 
-### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 23
+### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 33
 - 0a9b80f319 perf:planspiel_ouverture_1219 (AUS) sur hotfix-planspiel-1219 0dcde1d995 — la ville SVG affichée ava
-- 113db4e0a8 Merge commit '8620c8d7e9' into reprise/hotfix-planspiel-tor2-1219
-- 2917af73be PLANSPIEL-3 · Anträge : une porte peinte dans la ville (PLANSPIEL-2 → COORD), clé fix:planspiel_antr
+- 0d9e287f66 K-R40 · REFUS K-REVUE corrigé : source non lue → null et « nicht gelesen », jamais 0
+- 1599987ad1 K-FICHES 2 · concept:v2_events_factures_1219 : fiche rendue à l'identique (« Empfehlung: aus » casse
 - 2b0e5092dc K-R40 · concept:v2_team_unterkunft_1219 (AUS) — dates communes de l'équipe entière + logement person
-- 309c5d3c6d PLANSPIEL-3 · pupitre-1217 ② : garde de paie — les migrations de paie (PAIE_NAME /i ou « lohn » dans
-- 4bccfd8ba7 HOTFIX ROUGES fix:planspiel_netzverlauf_ehrlich_1219 (AUS) : Probe des 13 lignes netz.signal.* (gest
-- 4c2035c61d Merge commit 'e975655dc8' into reprise/hotfix-planspiel-quartiere-null-1219
+- 48dfc89bb4 Merge remote-tracking branch 'origin/reprise/pose-1218-n-essai' into reprise/c3-r3-quellen-zeit-1219
 - 4daf10b3a1 I170c : besoins/I170c — 4 bancs Planspiel de la prod prouvables sous paie-garde.wache (patchs C1 : _
+- 530547d56f Merge remote-tracking branch 'origin/c3/lage-1219' into c3/experte-codes-1219
+- 56b20ac296 K-R4 · nom d'un compte bureau sans fiche Mitarbeiter : le nom du compte de Team (même clé AUS concep
+- 5f15a68cfd K-R6 : un seul exécuteur (Vernetzung), aucun ordre V2 sans décision stockée (concept:v2_ein_ausfuehr
 - 6155fb0764 K-LAGE : la Lage complète par engagement sous concept:v2_lage_komplett_1219 (AUS)
+- 62ba299812 K-RECETTE60 · registre des 60 cas R01–R60 (concept V2 §18.1–18.4) sur l'essai e47cec2c41
 - 6e8b04a1bd K-R4 · signaux complets : qui et quand par état, « nicht gelesen », un fait = une ligne (clé AUS con
+- 73fbf2c692 K-FICHES phase 3 · titre « # `<clé>` — … » pour 59 clés de l'index (50 fiches retitrées, 9 fiches ne
 - 7a30bd8864 A5 K-PREUVES-LIGNES (ordre COORD2 n°2) : preuves recalées sur l'essai e47cec2c41 après fusion prod→e
-- 7a8562f345 Merge commit '8620c8d7e9' into reprise/hotfix-planspiel-boden-1219
 - 7b9dc25b17 I171b : index-chaine-h §6 — tête bougée pendant le lot (d3e69bbf24) : 26/37 branches dedans, mesure 
 - 7f25f49416 A5 (COMPTE 3) : garde-fou ZÉRO OUBLI scripts/c3-oublis/oublis.mjs + banc (6/6 UTC+Berlin sous survei
 - 89fa5d608a Merge branch 'c3/fiches-1219' of https://github.com/Wilyjames/josan-app into c3/r5-domaenen-1219
 - 90c1e68a62 I162b A61-FINAL (tête 7f29601cca) : 169 bancs (165 I162b + 12 À FAIRE I146b) sous sonde porte + surv
 - 91b88816aa K-DOSSIER-WARUM : fiche concept-v2-dossier-warum-1219, index des fiches régénéré (script gardé de C,
+- 9da1d10938 QUELLEN : état de relais (arrêt demandé par la propriétaire) — à reprendre : chasse stricte Planspie
+- a376d982b7 Merge commit 'fe442bc096' into c3/train-essai-1
 - ad6b40e240 K-R48 : stock commun à tous les chantiers (concept:v2_bestand_gemeinsam_1219, AUS)
-- b78db49308 I173 C2-AUDIT-PARCOURS-PAIE : rapport audit/PARCOURS-PAIE.md (97 parcours c2, 45 bancs prouvés UTC =
-- c83bf42213 Merge ROUGES hotfix-prod-lesbar dbe9faca83 dans PLANSPIEL-2 TEXTE prod2 ; fichenIndex et schalterMan
+- b642b0410c A8 (compte 3) : af-03 — patch compte 2 I120b n° 03 (dossierVerlauf, concept:v2_audit_14_15_1219 AUS)
+- b841ab01ee K-DOSSIER-WARUM : relais dans useDossierWarum.jsx, feuille dans stil.js (eslint propre sur le lot)
+- bfb78c03a6 K-R8 (C3) : bloc du pouls déplacé sous _zustandZuruecksetzen — la ligne 156 (zwilling_fakten_melden,
 - c8adf9bfaf Banc des noms --anonym (ordre COORD2) : la forme « ressource sans anzeige » construite dans le banc
+- cb0bc87c6d K-FICHES phase 3 · titre « # `<clé>` — … » pour 59 clés de l'index (50 fiches retitrées, 9 fiches ne
+- cf92b3c0eb Merge remote-tracking branch 'origin/c3/fiches-1219' into c3/r9-lernen-1219
 - d73380cd49 K-R3 · sources et temps à l'écran complétés (clé concept:v2_quellen_zeit_voll_1219, AUS)
+- eaab7a5d4b Merge commit '96a863913d0e20b07e590d09ccf5fb52dc29f0e8' into c3/train-1219-1
+- f03b78a5da K-FICHES phase 3 · titre « # `<clé>` — … » pour 59 clés de l'index (50 fiches retitrées, 9 fiches ne
 - f05f4bc6e6 K-Q6 · Q6 corrigé dans le Regler en service, clé fix:v2_q6_korrelation_1219 (AUS)
+- fe442bc096 K-R5b (compte 3) : identité des moyens par Schicht, filtre par profil, V1 Unterkunft avec lits — sou
 
-### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 171
-- c3/oublis-outil-1219 7f25f49416 (+1)
+### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 163
+- c3/docs-bancs-oublis-1219 abcba37af5 (+1)
+- c3/oublis-outil-1219 75f3497637 (+3)
 - c3/preuves-lignes-1219 7a30bd8864 (+1)
-- c3/rebase-pupitre-paie-1219 64d48f18b0 (+1)
 - m3/ln-alt-entwuerfe-archiv-1212 9e5b163b71 (+1)
 - m3/zwilling-konzept-1213 cbc2c5caef (+4)
 - b-serie-shard-1219 e36663c9a3 (+1)
@@ -66,6 +65,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c2-abwaegung-rang-1219 77bbaba382 (+2)
 - c2-annexe-profils-1219 c225985c2e (+3)
 - c2-audit-10-4-1219 4ba33dd918 (+3)
+- c2-audit-final-reste-1219 eb48733dba (+3)
 - c2-audit-reste-1219 6fc8265c8a (+1)
 - c2-audit-revue-1219 3d5b0e770f (+34)
 - c2-b21-1219 a323c31add (+1)
@@ -176,15 +176,11 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - c2-zwilling-graphe-1219 982d547d1b (+2)
 - c2-zwilling-reel-1219 ba42524cac (+1)
 - c2-zyklus-pur-1219 3e786ffbc1 (+22)
-- dossier-audit-1219 929840e1c1 (+18)
 - dossier-d3-chromium-1219 2f0e5ecf3c (+1)
 - dossier-fv-banc-1219 b87c752ed4 (+2)
 - fix-audits-1216 f95b760a51 (+1)
 - fix-vitesse-2-1216 b1f1d5748e (+1)
-- hotfix-planspiel-boden-1219 7a8562f345 (+2)
-- hotfix-planspiel-quartiere-null-1219 4c2035c61d (+1)
 - hotfix-planspiel-reiter-1216 61ed12d12d (+1)
-- hotfix-planspiel-tor2-1219 113db4e0a8 (+2)
 - mz-audit-noms-1219-v1 78075cd048 (+1)
 - mz-faux-verts-1219 1dab563b81 (+1)
 - mz-kette-bestaetigt-1219 b4614f2e9c (+1)
@@ -198,14 +194,9 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - planspiel-o7-fiche-1215 d0c0d5edb8 (+1)
 - planspiel2-hotfix-final-1219 0fb6eacd32 (+2)
 - planspiel2-innen-visuel-1219 f8c2e03643 (+1)
-- planspiel2-texte-prod2-1219 156991ab7d (+7)
-- planspiel3-antraege-tuer-1219 2917af73be (+1)
-- planspiel3-pupitre-paie-1219 309c5d3c6d (+1)
 - quellen-etat-1219 72a1becc9f (+1)
 - quellen-null-2-1218 fcea52f8a2 (+1)
 - quellen-r35-cron-1219 5c2e60654f (+1)
-- rouges-lookbehind-1219 a6c4507efd (+3)
-- rouges-netzverlauf-ehrlich-1219 4bccfd8ba7 (+3)
 - rouges-planspiel-null-hotfix-1219 e07bc4deec (+2)
 - rouges-probe-fest-1219 76c580d24f (+1)
 - selbst-d1-recht-1219 a295d2a157 (+1)
@@ -226,65 +217,11 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - z1/farbe-regler-1213 d57cd0d68d (+1)
 - z1/rouge-t6-1213 65687028f7 (+63)
 
-### B3. PASSAGE ESSAI → PROD : l'essai a 1936 commits que la prod n'a pas ; la prod a 31 commits que l'essai n'a pas (doit être 0 avant la pose n)
+### B3. PASSAGE ESSAI → PROD : l'essai a 1944 commits que la prod n'a pas ; la prod a 71 commits que l'essai n'a pas (doit être 0 avant la pose n)
 
-### C1. CLÉS DU CODE PROD « Empfehlung: an » NON ALLUMÉES EN PROD, sans décision — 6
-- concept:v2_bedingungen_libell_1218 (prod='aus')
-- concept:v2_lage_gesten_1218 (prod='aus')
-- concept:v2_lage_kopf_details_1218 (prod='aus')
-- concept:v2_terrain_l1_1218 (prod=None)
-- fix:v2_bestaetigt_ungelesen_1219 (prod=None)
-- fix:v2_leitung_kennung_1219 (prod=None)
+### C. CLÉS — NON CONTRÔLÉ (pas de lecture base)
 
-### C2. CLÉS « an » EN STAGING MAIS PAS EN PROD — 0
-
-### C3. FICHES SANS RECOMMANDATION LISIBLE (fiche à compléter) — 44
-- concept:v2_assistent_1218
-- concept:v2_audit16_1218
-- concept:v2_audit_terrain_1218
-- concept:v2_audit_zwilling_1218
-- concept:v2_befund_l2_1218
-- concept:v2_ecran_dossier_1217
-- concept:v2_ecran_lage_1217
-- concept:v2_ecran_lage_voll_1218
-- concept:v2_ecran_mz_1217
-- concept:v2_ecran_terrain_1217
-- concept:v2_ecran_wochenplan_1217
-- concept:v2_ereignisse_r10_1218
-- concept:v2_ergebnis_1218
-- concept:v2_erinnerung_sofort_1218
-- concept:v2_libellen_1218
-- concept:v2_quellen_zeit_1218
-- concept:v2_signal_zustaende_1218
-- concept:v2_signale_1218
-- concept:v2_warum_1218
-- concept:v2_zwilling_echt_1218
-- concept:v2_zwilling_suite_1218
-- hotfix:entlasten_1215
-- ma:status_ehrlich
-- notifications:purge_gelesen_1216
-- notify.ohne_recht_nur_eigene
-- perf:huelle_leitstand_1123
-- perf:lauf_worker_1218
-- perf:vendor_export_1216
-- pflichten:audit_fix_mod
-- plan:woche_jahr_garde
-- planspiel:ablauf_innen_1218
-- planspiel:baustellen_1218
-- planspiel:design_premium_1218
-- planspiel:innen_ansicht_1218
-- planspiel:jumeau_live_1218
-- planspiel:pupitre_1217
-- planspiel:pupitre_motor_1217
-- planspiel:pupitre_regeln_1217
-- planspiel:pupitre_stopp_1217
-- stammdaten:ma_anlage_1218
-- vernetzung:luecken_
-- vernetzung:pont_1218
-- vernetzung:wirkung_
-- zwilling:material_klassement_1213
-
-### C4. CLÉS « Empfehlung: an » SEULEMENT DANS L'ESSAI (attendent la pose n) — 137
+### C4. CLÉS « Empfehlung: an » SEULEMENT DANS L'ESSAI (attendent la pose n) — 136
 - concept:v2_abwaegung_rang_1219
 - concept:v2_antwort_1219
 - concept:v2_arbeit_1219
@@ -409,7 +346,6 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - hotfix:ecran_std_1219
 - ma:heute_block_1219
 - ma:sicht_nur_ich_1219
-- perf:mz_schnell_1218
 - perf:planspiel_vorladen_1219
 - perf:start_schlank_1218
 - planspiel:audit_1218
@@ -423,4 +359,4 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - zwilling:chat_ereignis_1219
 - zwilling:farbe_premium_1213
 
-### D. MIGRATIONS DU CODE PROD NON APPLIQUÉES EN PROD (hors paie) — 0
+### D. MIGRATIONS — NON CONTRÔLÉ (pas de lecture base)
