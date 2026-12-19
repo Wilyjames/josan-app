@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { LEKTION_SIGNAL, lektionenFaellig, lektionSignalName, lektionWort } from "../voreinstellung.js";
-import { V2_LEKTION_REVISION, v2LektionRevisionAn, lektionSignalGeschaltet, lektionenFaelligGeschaltet } from "../lektionSchalter.js";
+import { V2_LEKTION_REVISION, v2LektionRevisionAn } from "../lektionSchalter.js";
 import { V2_SIGNAL_EINTRAEGE } from "../../propagation/signalEintraege.js";
 
 const W = resolve(__dirname, "../../../../..");
@@ -23,8 +23,8 @@ describe("lektion_revision · libellé sous concept:v2_lektion_revision_1219 (li
     expect(lektionWort(AN)).toBe("Revision");
     expect(lektionWort()).toBe("Prüfung");
     expect(v2LektionRevisionAn()).toBe(false);   // sans lecteur posé : carte vide → AUS
-    expect(lektionSignalGeschaltet()).toBe(LEKTION_SIGNAL);   // AUS : même référence
-    expect(lektionenFaelligGeschaltet(L, 2)).toEqual(lektionenFaellig(L, 2));
+    expect(lektionSignalName(v2LektionRevisionAn)).toBe(LEKTION_SIGNAL.name);   // AUS : le nom d'hier
+    expect(lektionenFaellig(L, 2, v2LektionRevisionAn)).toEqual(lektionenFaellig(L, 2));
   });
   it("clé AUS = le texte d'hier À L'OCTET (source de la tête 94624ae905)", () => {
     expect(HIER).toContain('name: "Lektion zur Prüfung fällig"');
@@ -44,8 +44,6 @@ describe("lektion_revision · libellé sous concept:v2_lektion_revision_1219 (li
     const e = V2_SIGNAL_EINTRAEGE.find((x) => x.typ === "lektion_revision");
     expect(e.name).toBe("Lektion zur Revision fällig");
     expect(lektionSignalName(AN)).toBe(e.name);
-    expect(lektionSignalGeschaltet(AN)).toEqual({ ...LEKTION_SIGNAL, name: e.name });
-    expect(lektionenFaelligGeschaltet(L, 2, AN).text).toBe("2 Lektionen zur Revision fällig");
     expect(LEKTION_SIGNAL.typ).toBe("lektion_revision");
     expect(lektionenFaellig(L, 2, AN).text).toBe("2 Lektionen zur Revision fällig");
     expect(lektionenFaellig(L.slice(0, 1), 2, AN).text).toBe("1 Lektion zur Revision fällig");
