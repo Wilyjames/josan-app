@@ -19,6 +19,10 @@ export const V2_SERVER_UHR_ECHT = "concept:v2_server_uhr_echt_1219";
 export const serverUhrEchtAn = () => { try { return schalterAn(V2_SERVER_UHR_ECHT) === true && echteDatenAn(); } catch { return false; } };
 export const PROFILE = Object.freeze(["chefin", "master"]);
 export const TAKT_MAX_S = 15 * 60;
+// I172e : les familles de Glocken reprises par le serveur, nommées en allemand (jamais le code brut ; inconnue → « weitere Kontrolle »)
+export const FAMILIE_DE = Object.freeze({ "ks-beleg-mahnung": "Mahnung fehlender Tankbelege", "uk-bedarf": "Unterkunftsbedarf",
+  "uk-leerstand": "Leerstand der Unterkünfte", "uk-freigabe": "Freigabe der Unterkünfte", "material-rueckgabe": "Materialrückgabe" });
+export const familieDe = (k) => FAMILIE_DE[k] || "weitere Kontrolle";
 const minuten = (s) => (s == null || !Number.isFinite(Number(s)) ? null : Math.floor(Number(s) / 60));
 const alterDe = (s) => { const m = minuten(s); return m == null ? "nicht gemessen" : m < 120 ? `vor ${m} Min.` : `vor ${Math.floor(m / 60)} Std.`; };
 export const DOPPELT = "Doppelte Meldung nach Wiederverbindung: nicht gemessen";
@@ -27,7 +31,7 @@ export const DOPPELT = "Doppelte Meldung nach Wiederverbindung: nicht gemessen";
 export function uhrBewerten(stand) {
   if (!stand || typeof stand !== "object" || typeof stand.aktiv !== "boolean") return { gelesen: false, text: `Serverseitige Kontrollen: ${NICHT_GELESEN}` };
   const familien = Array.isArray(stand.uebernommen) ? stand.uebernommen.map(txt).filter(Boolean) : [];
-  const fam = familien.length ? `${familien.length} Familie(n) serverseitig: ${familien.join(", ")}` : "keine Familie serverseitig übernommen";
+  const fam = familien.length ? `${familien.length} Familie(n) serverseitig: ${familien.map(familieDe).join(", ")}` : "keine Familie serverseitig übernommen";
   if (!stand.aktiv) return { gelesen: true, zustand: "aus", text: `Serverseitige Kontrollen: aus. Sie laufen nur, solange ein Browser offen ist: bei geschlossenen Browsern unterbrochen (Hinweis). ${DOPPELT}` };
   const t = stand.letzter_tick_alter_s;
   if (t == null || !Number.isFinite(Number(t)) || Number(t) > TAKT_MAX_S) {

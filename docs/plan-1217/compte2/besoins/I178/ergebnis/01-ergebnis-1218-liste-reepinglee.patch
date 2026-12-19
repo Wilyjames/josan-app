@@ -1,0 +1,16 @@
+diff --git a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+index 68b3e95..9cae2c5 100644
+--- a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
++++ b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+@@ -60,7 +60,10 @@ describe("① clé AUS = rien", () => {
+     // lots (C2 aus-octet-global, rechte-v2-weitere, c2-zugang) importent l'écran pour le mesurer : liste exacte, rien d'autre. + V2-MZ (19.12, ordre COORD) : namen-releve-1219, le relevé des noms (AUDIT-NOMS), par son nom exact.
+     const rel = treffer.map((p) => p.slice(src.length + 1)).sort();
+     expect(rel.filter((p) => !p.includes("__tests__"))).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul
+-    expect(rel.filter((p) => p.includes("__tests__"))).toEqual(["__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js", "__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js",
++    expect(rel.filter((p) => p.includes("__tests__"))).toEqual(["__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js", "__tests__/c2-i161d-1219/echt-r46-r47-wochen-1219.test.jsx", "__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js",
++      // I178 (compte 2, 19.12) : liste RÉÉPINGLÉE sur l'essai 3bacf4b2ad, visible une fois la marche sans paie (/i, I160j/01 de C) — + echt-r46-r47 (I161d),
++      // + trois bancs de mesure (allumage-21, moteurs-1216-tete, r2-kreuz) ; moteurs-1216-prod n'importe plus l'écran (I148k, option (a) : partie statique seule)
++      "__tests__/c2-seul-allumage-21-1219/allumage-21.test.jsx", "__tests__/c2-seul-moteurs-1216-tete-1219/moteurs-1216-tete.test.jsx", "__tests__/quellen-r2-kreuz/r2-kreuz-1219-chromium.test.js",
+       "modules/v2/__tests__/rechte-v2-weitere-1219.test.jsx", "modules/v2/anschluss/__tests__/kopie-stand-null-1219.test.jsx", "modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx", "modules/v2/ansicht/__tests__/namen-releve-1219.test.jsx"]);   // + kopie-stand-null-1219 (hotfix7, TERRAIN) : le rendu forcé « stand null » sans copie, qui monte l'écran pour le prouver ; + c2-sans-kopie-1219 (compte 2, I159/I161, V2-MZ sur ordre COORD) : le banc « sans Kopie » importe l'écran pour le mesurer, par son nom exact
+   });
+ });

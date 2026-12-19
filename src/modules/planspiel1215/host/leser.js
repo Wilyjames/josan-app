@@ -6,6 +6,9 @@
 //  À la fusion d'un lot O : remplacer son factice par `import { lesen<Nom> } from "../lesen/<nom>.js"` dans LESER_O.
 // ============================================================
 import { schritteAus } from "./quellen.js";
+// HOTFIX 19.12. (COORD 05:36Z) : clé fix:planspiel_keine_fakezahlen_1219 — dans la ville, aucun « n offen » du monde factice
+// (daten.json) ; lue dans la carte déjà lue par le Planspiel (q.karte) ; AN : PL_APP.lesen.ohneFakezahlen = true ; AUS : rien.
+import { FAKEZAHLEN_SCHALTER } from "./schalter.js"; export { FAKEZAHLEN_SCHALTER };   // une seule déclaration (host/schalter.js, fenêtre de chargement)
 import { lesenAblaeufe } from "../lesen/ablaeufe.js";   // O1 fusionné (15.12.)
 import { lesenSignale } from "../lesen/signale.js";      // O2 fusionné (15.12.)
 import { lesenRegelkreis } from "../lesen/regelkreis.js"; // O3 fusionné (15.12.)
@@ -50,6 +53,7 @@ export function alleLesen(quellen, { profil, heute, versuche = [], zeitraum }, l
   if (q.fil && typeof q.fil === "object") {
     try { aus.fil = lesenFil(q.fil, { profil, heute, selbst: null }); } catch { aus.fil = { stand: "nicht gelesen", eintraege: [], gebaeude: {}, anzahl: null, ausgeblendet: null, nichtGemessen: ["verlauf"] }; }
   }
+  if (q.karte && typeof q.karte === "object" && q.karte[FAKEZAHLEN_SCHALTER] === "an") aus.ohneFakezahlen = true;   // HOTFIX 19.12.
   return aus;
 }
 

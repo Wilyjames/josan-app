@@ -10,14 +10,17 @@
 //  Seules les réservations en cours ou à venir comptent (fin vide ou ≥ aujourd'hui, Berlin).
 // ============================================================
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
-import { echteDatenAn, darf, kvLesen, txt, liste, berlinTag, ueberlappung, zeitraumDe, heutePlus, NICHT_GELESEN, KEIN_RECHT } from "./gemeinsam.js";
+import { echteDatenAn, darf, kvLesen, txt, liste, berlinTag, ueberlappung, zeitraumDe, heutePlus, personDe, fahrzeugDe, NICHT_GELESEN, KEIN_RECHT } from "./gemeinsam.js";
 
 export const V2_EINHEIT_DOPPELT_ECHT = "concept:v2_einheit_doppelt_echt_1219";
 /** AN seulement si la clé est « an » strict ET concept:v2_echte_daten_1217 « an » strict. */
 export const einheitDoppeltEchtAn = () => { try { return schalterAn(V2_EINHEIT_DOPPELT_ECHT) === true && echteDatenAn(); } catch { return false; } };
 export const PROFILE = Object.freeze(["master", "chefin", "einsatzleiter"]);
-const fzName = (f, id) => txt(f && (f.kennzeichen || f.name)) || `Fahrzeug ${txt(id)}`;
-const wer = (z) => txt(z.mitarbeiterName || z.name) || txt(z.mitarbeiterId || z.maId) || "—";
+const fzName = (f) => fahrzeugDe(f);   // I172e : jamais l'id (avant : `Fahrzeug ${id}`)
+// I172e : `schluessel` = l'identité d'avant, INCHANGÉE, pour savoir si deux réservations sont de la même personne ;
+// `wer` = le seul nom affiché (jamais l'id : deux personnes sans nom restent deux, affichées « eine Person »).
+const schluessel = (z) => txt(z.mitarbeiterName || z.name) || txt(z.mitarbeiterId || z.maId) || "—";
+const wer = (z) => personDe(z.mitarbeiterName || z.name);
 
 /** PUR : state:fuhrpark → les conflits (même Fahrzeug, périodes qui se chevauchent). */
 export function fahrzeugKonflikte(fuhrpark, heute) {
@@ -33,8 +36,8 @@ export function fahrzeugKonflikte(fuhrpark, heute) {
     zs.sort((a, b) => (a._von < b._von ? -1 : a._von > b._von ? 1 : 0));
     for (let i = 0; i < zs.length; i++) for (let j = i + 1; j < zs.length; j++) {
       const u = ueberlappung(zs[i]._von, zs[i]._bis, zs[j]._von, zs[j]._bis);
-      if (!u || wer(zs[i]) === wer(zs[j])) continue;
-      out.push({ code: "FAHRZEUG_DOPPELT", text: `${fzName(fz.get(id), id)}: zwei Zuordnungen am selben Fahrzeug ${zeitraumDe(u)} (${wer(zs[i])} · ${wer(zs[j])}). Nur eine kann gelten: Konflikt, zu klären.` });
+      if (!u || schluessel(zs[i]) === schluessel(zs[j])) continue;
+      out.push({ code: "FAHRZEUG_DOPPELT", text: `${fzName(fz.get(id))}: zwei Zuordnungen am selben Fahrzeug ${zeitraumDe(u)} (${wer(zs[i])} · ${wer(zs[j])}). Nur eine kann gelten: Konflikt, zu klären.` });
     }
   }
   return out;

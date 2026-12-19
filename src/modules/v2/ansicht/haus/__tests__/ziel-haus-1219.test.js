@@ -7,7 +7,7 @@
 //     (repos de la maison des deux côtés), et rien de ce que le direct juge possible n'est perdu.
 //  ③ chaque appelant utilise vraiment la recherche reçue (plus aucun appel direct à zielSuche hors varianten/hausregeln).
 // Données INVENTÉES (codes A–D, P0–P7, V0–V3). À lancer sous TZ=UTC ET TZ=Europe/Berlin.
-import fs from "node:fs";
+import fsRoh from "node:fs";
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -24,6 +24,11 @@ import { abwaegungTafel, abwaegungsWelt } from "../../choix/choixWelt.js";
 import { strategieTafel, uebungsWelt } from "../../inverse/strategieWelt.js";
 import { V2_ZIEL_HAUS, zielHausAn, sucheFuer } from "../hausSchalter.js";
 import { alsWelt, zufallsZustand } from "../../../ziel/__tests__/_kreuzWelt.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const fs = { ...fsRoh, readdirSync: (d, o) => fsRoh.readdirSync(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`)) };
 
 const SEG = schichtSegment("2026-12-14", "22:00", "06:00");
 const SEG2 = schichtSegment("2026-12-15", "22:00", "06:00");

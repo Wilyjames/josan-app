@@ -104,6 +104,8 @@ export function vereinen(tabellen) {
 //  LA SOURCE, LUE UNE FOIS.
 // ------------------------------------------------------------
 /** Les fichiers de `src/` hors bancs, en Map(chemin relatif -> texte). */
+/** PAIE (RACCORD 1219) : reconnue par son NOM avant toute lecture, jamais ouverte (copie /i de PAIE_NAME, d2-alt-spuren). */
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
 export function quellenBaum(wurzel = join(RACINE, "src")) {
   const baum = new Map();
   const gehe = (d) => {
@@ -111,6 +113,8 @@ export function quellenBaum(wurzel = join(RACINE, "src")) {
       const p = join(d, e.name);
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehe(p); continue; }
       if (!/\.(jsx|js)$/.test(e.name)) continue;
+      const rel = p.slice(RACINE.length + 1).split("\\").join("/");
+      if (PAIE_NAME.test(rel) || /(^|\/)lohn/i.test(rel)) continue;
       baum.set(p.slice(RACINE.length + 1).split("\\").join("/"), readFileSync(p, "utf8"));
     }
   };

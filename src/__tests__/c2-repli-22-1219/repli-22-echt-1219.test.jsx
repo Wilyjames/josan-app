@@ -11,7 +11,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+// I172c (COORD 2, 09:30Z, voie a) : DOUBLURE par nom du module de paie que src/lib/roles.js importe à sa l.1 — la fabrique
+// remplace le module, le fichier de paie n'est jamais ouvert (le surveillant refusait le chargement). Aucun profil de paie
+// pour personne, aucun droit de paie : le banc ne teste pas la paie.
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [], istLohnRecht: () => false }));
+// idem pour les deux modules de paie que src/data/backendFlag.js l.413 importe et appelle à l'import (recette BUEHNE-KERN) :
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ LOHN_ENTSCHEIDE_SCHALTER: "lohn:entscheide_1111", lohnEntscheidAn: () => false, lohnEntscheidSetzen: () => {}, lohnEntscheideQuelle: () => {} }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
@@ -52,7 +59,7 @@ const UNTERKUNFT = { unterkuenfte: [
     { id: "b3", maId: "ma3", name: "Cem Probe", bett: "", von: "2026-12-10", bis: "2026-12-15" },     // passé : Cem sans lit
   ] },
 ] };
-const UHR = { aktiv: true, uebernommen: ["fuhrpark_tuev", "dokumente"], letzter_tick_alter_s: 180, letzter_lauf_alter_s: 240, letzter_lauf_ok: true, letzter_grund: null, letzte_zahlen: { n: 3 } };
+const UHR = { aktiv: true, uebernommen: ["uk-bedarf", "ks-beleg-mahnung"], letzter_tick_alter_s: 180, letzter_lauf_alter_s: 240, letzter_lauf_ok: true, letzter_grund: null, letzte_zahlen: { n: 3 } };
 
 /** Le client de l'hôte, simulé. `kv[key]` = valeur | "fehler" ; `rpc[name]` = valeur | "fehler". Compte les appels. */
 function client({ kv = {}, rpc = {} } = {}) {
@@ -91,7 +98,7 @@ const FAELLE = {
     fehltText: /Fahrzeug und Bett: nicht gelesen/ },
   R35: { key: V2_SERVER_UHR_ECHT, lesen: serverUhrEchtLesen, titel: "R35 · Server-Kontrollen",
     MUSS: [/Serverseitige Kontrollen: laufen weiter, auch ohne Browser \(letzter Takt vor 3 Min\., letzter Lauf vor 4 Min\.\)/,
-      /2 Familie\(n\) serverseitig: fuhrpark_tuev, dokumente/, /Doppelte Meldung nach Wiederverbindung: nicht gemessen/],
+      /2 Familie\(n\) serverseitig: Unterkunftsbedarf, Mahnung fehlender Tankbelege/, /Doppelte Meldung nach Wiederverbindung: nicht gemessen/],
     NICHT: [/unterbrochen/],
     FEHLT: [{}, { rpc: { waechter_uhr_stand: "fehler" } }, { rpc: { waechter_uhr_stand: { kaputt: 1 } } }],
     fehltText: /Serverseitige Kontrollen: nicht gelesen/ },

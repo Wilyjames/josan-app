@@ -9,13 +9,13 @@
 //  einsatzleiter, fuhrpark). Mitarbeiter : rien lu.
 // ============================================================
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
-import { echteDatenAn, darf, kvLesen, txt, liste, berlinTag, tagDe, heutePlus, NICHT_GELESEN, KEIN_RECHT } from "./gemeinsam.js";
+import { echteDatenAn, darf, kvLesen, txt, liste, berlinTag, tagDe, heutePlus, personDe, fahrzeugDe, NICHT_GELESEN, KEIN_RECHT } from "./gemeinsam.js";
 
 export const V2_FAHRZEUG_WEG_ECHT = "concept:v2_fahrzeug_weg_echt_1219";
 /** AN seulement si la clé est « an » strict ET concept:v2_echte_daten_1217 « an » strict. */
 export const fahrzeugWegEchtAn = () => { try { return schalterAn(V2_FAHRZEUG_WEG_ECHT) === true && echteDatenAn(); } catch { return false; } };
 export const PROFILE = Object.freeze(["master", "chefin", "einsatzleiter", "fuhrpark"]);
-const wer = (z) => txt(z.mitarbeiterName) || txt(z.mitarbeiterId) || "—";
+const wer = (z) => personDe(z.mitarbeiterName);   // I172e : jamais l'id (avant : mitarbeiterName || mitarbeiterId)
 
 /** Le dernier jour de validité du TÜV (« AAAA-MM-JJ » ou « AAAA-MM » = fin du mois) ; null si absent ou illisible. */
 export function tuevEnde(v) {
@@ -35,7 +35,7 @@ export function fahrzeugWeg(fuhrpark, heute) {
     const zr = bis ? `${tagDe(von)}–${tagDe(bis)}` : `ab ${tagDe(von)}`;
     if (!f) { ungueltig.push({ code: "FAHRZEUG_ENTFERNT", text: `Zuordnung ${wer(z)} (${zr}): das Fahrzeug ist nicht mehr in der Liste. Abhängige Zuordnung ungültig: neu planen, nichts auf der alten Fassung reservieren.` }); continue; }
     const ende = tuevEnde(f.tuevBis);
-    const name = txt(f.kennzeichen || f.name) || `Fahrzeug ${id}`;
+    const name = fahrzeugDe(f);   // I172e : sans Kennzeichen ni nom → « ein Fahrzeug » (avant : `Fahrzeug ${id}`)
     if (ende && ende < (bis || heute)) {   // période ouverte : seulement un TÜV déjà dépassé
       ungueltig.push({ code: "FAHRZEUG_GESPERRT", text: `${name} · Zuordnung ${wer(z)} (${zr}): TÜV bis ${tagDe(ende)}, danach darf es nicht fahren. Abhängige Zuordnung ungültig: neu planen.` });
       continue;

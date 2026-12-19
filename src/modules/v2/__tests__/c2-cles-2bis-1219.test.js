@@ -96,6 +96,7 @@ const LECTEUR = {
   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (besoin compte 2, d95023367a) : clé c2, fiche c2 ; lecteur HORS v2 (assistant)
   "concept:v2_fristen_echt_1219": "ansicht/fristen/fristenEcht.js",   // I150i (C2-FRISTEN-STADT) : Fristen réelles (zwilling_fakten.frist), fiche c2
   "fix:v2_ueberwachung_datum_1219": "ansicht/ueberwachung/schalter.js",   // I163d : dates TT.MM.JJJJ de la surveillance ; lecteur strict schalterAn(…) === true
+  "fix:v2_daumen_ziel_1219": "ansicht/daumen/schalter.js",   // I154p : cibles ≥ 2.75rem au téléphone (V2Stil, patch C1 besoins/I154p) ; lecteur strict === true
   "fix:v2_fahrer_echt_1219": "anschluss/fahrerEchtSchalter1219.js",   // I160e R09 (RACCORD) : le conducteur quitte le groupe ; lecteur strict schalterAn(…) === true
   "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
   "fix:v2_constats_repli_1219": "repli/schalter.js",   // I164 (C2-CONSTATS-REPLI) : clé c2, fiche fix-v2-constats-repli-1219.md
@@ -111,6 +112,10 @@ const LECTEUR = {
   "fix:v2_mz_rechte_ungelesen_1219": "ansicht/mzRechte/rechteUngelesen.js",   // I161f + I161g réunis (sans l'historique d'I161f) : MZ et « Heute zuerst » droits non lus, en-tête MZ (patchs C1 besoins/I161g)
   "fix:v2_aufenthalt_grenze_1219": "ressourcen/aufenthalt1219/schalter.js",   // I166e H2/R07 : limite du séjour hors semaine lue ; lecteur strict schalterAn(…) === true ; chemin réel par patch C1 besoins/I166e/aufenthalt/01
   "fix:v2_bestaetigt_ungelesen_1219": "ansicht/quote/quoteEcht.js",   // I161b : la Lage ne dit plus 100 % bestätigt sans porte de confirmation lue
+  "fix:v2_vergleich_nicht_gelesen_1219": "vergleichng/schalter.js",   // I164c : clé c2 neuve, fiche fix-v2-vergleich-nicht-gelesen-1219.md
+  "fix:v2_zwilling_echt_zugang_1219": "ansicht/zwilling/echtZugang.jsx",   // I167b (C2-ZWILLING-ECHT-ZUGANG) : Büro/Strategie réels avec echte_daten AN, fiche c2
+  "concept:v2_wochen_ordnung_1219": "personal/lesen/wocheLesen.js",   // I154g : semaines lues par leur lundi (besoin I161)
+  "concept:v2_fg_echt_1219": "ansicht/fahrgemeinschaft/fgEcht.js",   // I167c (R58) : lecteur réel state:fahrgemeinschaft_vorschlaege, clé c2, fiche c2
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -178,7 +183,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(85);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(90);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });

@@ -17,7 +17,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture. Sur la prod 1ec2cda549, docs/ablaeufe-1216/dissection/
 // d2-alt-spuren.mjs n'exporte pas PAIE_NAME : la même expression, recopiée de la tête (export const PAIE_NAME) ; l'égalité est vérifiée
 // plus bas dès que le fichier l'exporte (tête).
-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;   // /i : règle reprise/c2-seul-paie-name-i-1219 (32300e1ecc)
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { V2_ECHTE_DATEN, datenWahl } from "../../modules/v2/anschluss/schalter.js";
 import { v2PersonalAn } from "../../modules/v2/personal/schalter.js";
@@ -87,9 +87,10 @@ describe("PAIE (COORD 19.12) : aucun fichier de paie n'est jamais ouvert", () =>
     expect(gelesen.length).toBeGreaterThan(100);
     expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f), f).toBe(true);
+    for (const f of ["src/lib/WOCHE.JS", "src/modules/zeitbefund/MaLohnSicht.js", "src/modules/abwesenheit/components/abwesenheitenview.jsx", "src/modules/tagesbericht/VertretungQuelle.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
   });
   it("la copie en ligne de PAIE_NAME est identique à l'export de d2-alt-spuren.mjs (quand il existe)", async () => {
     const d2 = await import("../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs");
-    if (d2.PAIE_NAME) { expect(PAIE_NAME.source).toBe(d2.PAIE_NAME.source); expect(PAIE_NAME.flags).toBe(d2.PAIE_NAME.flags); }
+    if (d2.PAIE_NAME) { expect(PAIE_NAME.source).toBe(d2.PAIE_NAME.source); for (const fl of d2.PAIE_NAME.flags) expect(PAIE_NAME.flags).toContain(fl); expect(PAIE_NAME.flags).toContain("i"); }
   });
 });

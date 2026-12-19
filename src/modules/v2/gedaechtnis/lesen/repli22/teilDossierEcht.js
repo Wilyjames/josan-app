@@ -11,7 +11,7 @@
 //  unterkunft.select (repli : master, chefin, einsatzleiter). Mitarbeiter : rien lu. Aucune adresse, aucune ville rendue.
 // ============================================================
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
-import { echteDatenAn, darf, kvLesen, txt, liste, berlinTag, ueberlappung, zeitraumDe, tagDe, heutePlus, NICHT_GELESEN, KEIN_RECHT } from "./gemeinsam.js";
+import { echteDatenAn, darf, kvLesen, txt, liste, berlinTag, ueberlappung, zeitraumDe, tagDe, heutePlus, personDe, fahrzeugDe, quelleDe, EIN_FAHRZEUG, NICHT_GELESEN, KEIN_RECHT } from "./gemeinsam.js";
 
 export const V2_TEIL_DOSSIER_ECHT = "concept:v2_teil_dossier_echt_1219";
 /** AN seulement si la clé est « an » strict ET concept:v2_echte_daten_1217 « an » strict. */
@@ -39,20 +39,21 @@ export function teilDossiers(fuhrpark, unterkunft, heute, bisTag) {
   }
   const zeilen = []; let vollstaendig = 0, teil = 0, doppelt = 0;
   for (const [k, zs] of jeKopf) {
-    const name = zs[0].name;
-    const fzName = (z) => txt(fz.get(txt(z.fahrzeugId)) && (fz.get(txt(z.fahrzeugId)).kennzeichen || fz.get(txt(z.fahrzeugId)).name)) || `Fahrzeug ${txt(z.fahrzeugId)}`;
+    const name = zs[0].name;   // l'identité de rapprochement avec les lits (inchangée) — jamais affichée
+    const anzeige = personDe(zs[0].z.mitarbeiterName);   // I172e : affiché ; sans nom → « eine Person » (jamais l'id)
+    const fzName = (z) => fahrzeugDe(fz.get(txt(z.fahrzeugId)));   // I172e : sans Kennzeichen ni nom → « ein Fahrzeug »
     for (let i = 0; i < zs.length; i++) for (let j = i + 1; j < zs.length; j++) {
       if (txt(zs[i].z.fahrzeugId) === txt(zs[j].z.fahrzeugId)) continue;
       const u = ueberlappung(zs[i].im.von, zs[i].im.bis, zs[j].im.von, zs[j].im.bis);
       if (!u) continue;
       doppelt += 1;
-      zeilen.push({ code: "DOPPELTE_MIETE", text: `${name}: zwei Fahrzeuge zugleich ${zeitraumDe(u)} (${fzName(zs[i].z)} · ${fzName(zs[j].z)}): doppelte Miete, eines zurückgeben.` });
+      zeilen.push({ code: "DOPPELTE_MIETE", text: `${anzeige}: zwei Fahrzeuge zugleich ${zeitraumDe(u)} (${fzName(zs[i].z)} · ${fzName(zs[j].z)}): doppelte Miete, eines zurückgeben.` });
     }
     const z0 = zs[0];
     const hatBett = betten.some((b) => b.k.some((x) => x === k || (k.startsWith("id:") && x === kopf(null, name))) && ueberlappung(b.von, b.bis, z0.im.von, z0.im.bis));
     if (hatBett) { vollstaendig += 1; continue; }
     teil += 1;
-    zeilen.push({ code: "TEIL_DOSSIER", text: `${name}: Fahrzeug ${fzName(z0.z)} gehalten ${zeitraumDe(z0.im)}, kein Bett belegt. Teil-Dossier: das Fahrzeug bleibt, das Bett ist offen (Bettbedarf: nicht gelesen).` });
+    zeilen.push({ code: "TEIL_DOSSIER", text: `${anzeige}: ${fzName(z0.z) === EIN_FAHRZEUG ? EIN_FAHRZEUG : `Fahrzeug ${fzName(z0.z)}`} gehalten ${zeitraumDe(z0.im)}, kein Bett belegt. Teil-Dossier: das Fahrzeug bleibt, das Bett ist offen (Bettbedarf: nicht gelesen).` });
   }
   return { zeilen, vollstaendig, teil, doppelt };
 }
@@ -64,7 +65,7 @@ export async function teilDossierEchtLesen(client, { profil = "", jetzt = new Da
   const [fp, uk] = [await kvLesen(client, "state:fuhrpark"), await kvLesen(client, "state:unterkunft")];
   const quellen = { "state:fuhrpark": fp ? "gelesen" : NICHT_GELESEN, "state:unterkunft": uk ? "gelesen" : NICHT_GELESEN };
   // les deux moitiés du dossier sont nécessaires : sans l'une, rien n'est affirmé
-  if (!fp || !uk) return { aus: false, recht: true, gelesen: false, quellen, text: `Fahrzeug und Bett: ${NICHT_GELESEN} (${Object.entries(quellen).filter(([, v]) => v !== "gelesen").map(([q]) => q).join(", ")})` };
+  if (!fp || !uk) return { aus: false, recht: true, gelesen: false, quellen, text: `Fahrzeug und Bett: ${NICHT_GELESEN} (${Object.entries(quellen).filter(([, v]) => v !== "gelesen").map(([q]) => quelleDe(q)).join(", ")})` };
   const r = teilDossiers(fp, uk, heute, bisTag);
   return { aus: false, recht: true, gelesen: true, quellen, zeilen: r.zeilen,
     text: `Fahrzeug und Bett ${tagDe(heute)}–${tagDe(bisTag)}: ${r.vollstaendig} vollständig · ${r.teil} Teil-Dossier(s) · ${r.doppelt} doppelte Miete(n)` };

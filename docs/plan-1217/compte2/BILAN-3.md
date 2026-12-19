@@ -18,6 +18,23 @@ Méthode : pour chaque branche, `git merge-tree --write-tree <tête> <sha>` ; pu
 
 Résultat : **0 branche rouge, 0 conflit hors compteurs.** Les 4 conflits sont le cas accepté par C1 à 07:45Z (« B ajuste le compte » ; fichenIndex régénéré par son script à la pose). Aucune fenêtre c2 n'a besoin de refaire sa branche. Une seule nouveauté : vsk-a 9c786ef9f6, MERGE_OK sur 7f29601cca, est maintenant en conflit sur fichenIndex.json, à cause de f49eb18f42 / 22b7d070c6. Si B préfère une branche sans conflit, c'est I150k (vsk-a) qui la refait en fusionnant la tête ; c'est la priorité 1 (sécurité inverse_sicht).
 
+### Rejeu SOUS wache (I150p, après le RAPPEL PAIE 09:05Z) — relevé Sat Dec 19 09:31:10 UTC 2026
+
+Les bancs ci-dessous avaient d'abord tourné SANS surveillant (I150l, I150n, I150o : déclaré à COORD2 à 09:08Z). Ils ont été rejoués sous `node --import paie-garde.wache.mjs` (copie de `reprise/c-paie-scripts-1219` @ `6389f71fe3`, hors dépôt), `--maxWorkers=1`, UTC puis Europe/Berlin, dans des arbres jetables. Les aides de l'arbre jetable n'ont PAS été commitées.
+
+| Banc | Code | Aide d'arbre jetable (non commitée) | UTC | Berlin | Surveillant |
+|---|---|---|---|---|---|
+| pilot-173-174 | tête f6a860c6f8 | aucune | 17/17 | 17/17 | **sous wache** — « 269 lectures, 0 paie » |
+| fristen-echt-1219 | tête f6a860c6f8 | `_ohnePaie.js` de vsk-a (6868796b28) importé en premier (sinon arrêt à l'import transitif de lohnKontoProfile.js, 0 test) | 10/10 | 10/10 | **sous wache** — « 642 lectures, 0 paie » |
+| echt-r-serie-1219 | tête f6a860c6f8 | `_ohnePaie.js` en premier + `src/__tests__/c2-sans-kopie-1219/schluessel.js` remplacé par le blob `fb29f7c3ba` (bancs-sans-paie-1219-a ; sans lui, c2Schluessel ouvre LohnAusgleichHinweis.jsx → refusé, 50/52 rouges) | 52/52 | 52/52 | **sous wache** — « 643 lectures, 0 paie » |
+| vsk-b-1219-chromium | vsk-a 6868796b28 | aucune (le lot a déjà `_ohnePaie.js` et `_schluessel.js` locaux) | 6/6 | 6/6 | **sous wache** — « 271 lectures, 0 paie » ; partie Chromium (rolldown) invisible au surveillant : voie a, transitif |
+| vsk-c-1219-chromium | vsk-a 6868796b28 | aucune | 3/3 | 3/3 | **sous wache** — « 270 lectures, 0 paie » ; partie Chromium : voie a, transitif |
+
+Conséquences :
+- Les verts de ces 5 bancs dans BILAN-3, dans la section Contrôle 09:04 et dans le PRÊT I150o sont maintenant PROUVÉS sous wache. Pour pilot-173-174 et les deux bancs chromium, c'est sans aucune aide.
+- Pour fristen-echt et echt-r-serie, la preuve exige les deux aides ci-dessus. Le banc de la TÊTE, tel quel, ne passe pas sous wache : NON PROUVÉ en l'état. BESOIN : poser dans la tête le `schluessel.js` de bancs-sans-paie-1219-a (ou `reprise/c2-seul-sans-kopie-wache-1219` @ `b8a533f9ab`), et l'import `_ohnePaie.js` pour fristen-echt et echt-r-serie.
+- pilot-173-174 rejoué sur la tête seule, pas sur (tête + r25-r44-1219b) comme dans le contrôle 09:04 : ce cas-là reste NON PROUVÉ sous wache.
+
 ## Statuts (définitions de ce bilan)
 
 - **GETESTET** : le banc sur vraies données de l'exigence est POSÉ dans la tête de l'essai et vert. La colonne « Reste » dit ce qui manque encore pour la prod (en général : allumer la clé).

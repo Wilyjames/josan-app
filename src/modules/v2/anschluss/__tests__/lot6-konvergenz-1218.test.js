@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
 import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 const readFileSync = (f, enc) => fs.readFileSync(f, enc);
-import { join } from "node:path";
+import { join } from "node:path"; import { istPaie } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD) : union avec PAIE_NAME ci-dessous
 import { echtStand } from "./_echtWelt.js";
 import { lauf, _laufZaehler, _laufLeeren, echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "../echt.js";
 import { v2Lage, fuerBaustelle, VERBRAUCHER } from "../lage.js";
@@ -94,7 +94,7 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
   const paie = (p) => { const r = `src${p.slice(R.length)}`; return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p) || istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
   // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
   //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
   //  · DOSSIER (19.12, grappe (d) RECETTE) : hooks/useC2Quellen.js → v2/kanal/ (F16 cc0e8ad3db, POSE-N fusion 25) : chatEreignis.js et

@@ -10,7 +10,9 @@
 //   - clavier seul : chaque élément focalisable est atteint par Tab, chacun avec un anneau de focus visible ;
 //   - aucune requête réseau, aucune erreur de page.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+// I177 : sous wache, la feuille de paie ne se charge pas côté vitest (remède I163h/I163i) — la scène Chromium passe par le greffon paieHorsScene.
+vi.mock("../../../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));
 import { BREITEN, vorbereiten, seite, pruefen, tastatur } from "./_c2-maquette-gemeinsam.js";
 import { zugangPruefen } from "./_c2-zugang-gemeinsam.js";
 
@@ -24,7 +26,7 @@ import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as _
 window.__tor = () => ({ faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
-import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // I163f : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop `lage` (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // I163f : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop « lage » (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
 import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";
@@ -41,7 +43,7 @@ import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
 const ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", "ecran_lage_1217", "ecran_lage_voll_1218", "ecran_mz_1217", "ecran_nutzen_1219",
   "ecran_selbst_1217", "ecran_stadt_1217", "ecran_tafel_1219", "ecran_terrain_1217", "ecran_vergleich_1217", "ecran_wochenplan_1217", "ergebnis_1218",
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
-const KARTE = { ...Object.fromEntries(ALLE.map((k) => ["concept:v2_" + k, "an"])), "concept:v2_zugang_c1_1219": "an" };   // I163f : TERRAIN aus-octet voie 1 (9f027c75d4) — les cibles 2.75rem au doigt (F12/F17) vivent sous cette clé (ZUGANG_C1_CSS) ; AUS = V2E_CSS de la prod à l'octet
+const KARTE = { ...Object.fromEntries(ALLE.map((k) => ["concept:v2_" + k, "an"])), "concept:v2_zugang_c1_1219": "an", "fix:v2_daumen_ziel_1219": "an" };   // I163f : TERRAIN aus-octet voie 1 (9f027c75d4) — les cibles 2.75rem au doigt (F12/F17) vivent sous cette clé (ZUGANG_C1_CSS) ; AUS = V2E_CSS de la prod à l'octet   ; I154p : + fix:v2_daumen_ziel_1219 (cibles au doigt de V2Stil, besoin I154p)
 const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: true, wirksam: 280.5 }, { nr: 3, gemessen: true, wirksam: 211.5 },
   { nr: 4, gemessen: true, geschaetzt: true, wirksam: 96 }, { nr: 5, gemessen: false }, { nr: 6, gemessen: false }, { nr: 7, gemessen: false }] };
 const EINS = [["a", "2026-12-14", 8, "A", false], ["b", "2026-12-14", 8, "B", true], ["c", "2026-12-15", 8, "A", false], ["d", "2026-12-16", 6, "B", false], ["e", "2026-12-17", 8, "A", true]]

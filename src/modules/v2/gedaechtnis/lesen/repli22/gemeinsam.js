@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · L6 GEDÄCHTNIS · lesen/repli22/gemeinsam.js (compte 2, I166, 19.12.2026) — ce que partagent les quatre lecteurs réels
-//  du lot REPLI-22 (R15, R16, R17, R35). Modèle : lesen/rechnungenEcht.js (R25).
+//  du lot REPLI-22 (R15, R16, R17, R35). Modèle : le lecteur réel des factures (R25).
 //  Chaque lecteur a SA clé (livrée AUS) et n'agit qu'avec `concept:v2_echte_daten_1217` AN. Lecture seule : un SELECT d'une clé
 //  `app_state` (sous les droits déjà posés, `app_state_lesbar`) ou une fonction de lecture existante. Aucune migration, aucune
 //  écriture. Source absente, illisible ou vide → « nicht gelesen » (jamais la Kopie, jamais 0).
@@ -37,6 +37,16 @@ export async function kvLesen(client, key) {
 }
 
 export const txt = (v) => (v == null ? "" : String(v)).trim();
+// I172e (SELBST, refus de 67bf8b58b0) : jamais d'identifiant brut à l'écran. Sans nom : « eine Person » / « ein Fahrzeug » ;
+// les sources sont nommées en allemand (jamais la clé app_state ni le nom de la fonction serveur).
+export const EINE_PERSON = "eine Person";
+export const EIN_FAHRZEUG = "ein Fahrzeug";
+/** Le nom affiché d'une personne : son nom, sinon « eine Person » (jamais l'id). */
+export const personDe = (name) => txt(name) || EINE_PERSON;
+/** Le nom affiché d'un Fahrzeug : son Kennzeichen (ou nom), sinon « ein Fahrzeug » (jamais l'id). */
+export const fahrzeugDe = (f) => { const n = txt(f && (f.kennzeichen || f.name)); return n || EIN_FAHRZEUG; };
+export const QUELLE_DE = Object.freeze({ "state:fuhrpark": "Fuhrpark", "state:unterkunft": "Unterkünfte", "waechter_uhr_stand()": "Server-Uhr der Kontrollen" });
+export const quelleDe = (k) => QUELLE_DE[k] || "weitere Quelle";
 export const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
 /** Un instant ou un jour → le jour de Berlin « AAAA-MM-JJ » (null si illisible). */
