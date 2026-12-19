@@ -119,7 +119,8 @@ describe("③ clé AUS = octet, pureté", () => {
   });
   it("aucun fichier hors v2/vergleich n'importe le module : clé AUS, app identique à l'octet", () => {
     const src = resolve(__dirname, "../../../..");
-    const muster = /from\s+["'][^"']*\/vergleich\/(vergleich|echt|index|schalter)(\.js)?["']|from\s+["'][^"']*\/v2\/vergleich["']/;
+    // C2-CODIERT-GETESTET (I77) : + l'import nu (`import "…"`) et l'import dynamique (`import("…")`), que le motif d'hier laissait passer.
+    const muster = /(?:from\s+|import\s*\(?\s*)["'][^"']*\/vergleich\/(vergleich|echt|index|schalter)(\.js)?["']|(?:from\s+|import\s*\(?\s*)["'][^"']*\/v2\/vergleich["']/;
     const treffer = readdirSync(src, { recursive: true }).map(String)
       .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.split(sep).join("/").startsWith("modules/v2/vergleich/"))
       .filter((f) => !/(^|\/)__tests__\//.test(f.split(sep).join("/")))   // C2-CODIERT-GETESTET (I77) : un banc n'est pas l'app (pilot-profil-1219.test.js importe le module)
