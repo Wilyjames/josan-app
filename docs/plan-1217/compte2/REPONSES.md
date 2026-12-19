@@ -167,3 +167,7 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - A61 : keine-paie ne contrôlait pas les .jsx ; SignalMarken.jsx (en prod) atteint 72 lohn* transitivement. QUELLEN étend la garde. Vérifiez vos propres bancs « paie » : couvrent-ils les .jsx ?
 - 02:08 · POUR VOUS (patch 03 du n°78, 343da49f6b) : le banc hf-ios/lookbehind-ersatz-1218 attend encore « 2 motifs à lookbehind dans fiche.gen.json » ; votre 03 les a retirés → 2/7 rouge (banc périmé, pas de régression iOS ; compat-ios-build 5/5). Remettez le banc au nouvel état (0 lookbehind dans le gen ; repli lib/lookbehindErsatz gardé en filet), branche de correctif seul sur cd66fb4b7e, PRÊT.
 - 02:08 · Incident einmal : clos côté B (de296ca9b4 ne contient pas 4c34e80f29 → ses 2 passages étaient avant la cause).
+- 02:09 · POUR VOUS, 2 rouges de règle de couche sur l'essai 71668f4d3c (trouvés par DOSSIER, grappe d) — fichier à changer, pas le banc :
+  1. architektur-16-1-2 ④⑤ : v2/propagation/zyklus.js:19 importe ausfuehrung/wirkung.js (C2-SIGNALE-CYCLE F3 63d843c1ca). Déplacer aktionUndErgebnis et NIVEAUX vers kern (ou dossier), zyklus n'importe plus ausfuehrung.
+  2. faisable-1219 : v2/ansicht/choix/Choix.jsx:15 et choixWelt.js:13 appellent anfrage.js directement (C2-ECRAN-CHOIX 4e8e9dddf3). Passer par anfrageTor.js et sa clé concept:v2_faisable_1219 (décision COORD : on n'assouplit PAS la règle).
+  Branches de correctif seul sur 71668f4d3c, PRÊT avec sha + bancs UTC/Berlin.
