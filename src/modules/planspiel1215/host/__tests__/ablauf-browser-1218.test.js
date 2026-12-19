@@ -175,6 +175,8 @@ describe("ABLÄUFE 1218 · Chromium", () => {
         expect(n.pfad.length).toBeGreaterThan(vorher.pfad.length);
         await page.keyboard.press("Escape");
         await page.waitForFunction(() => !document.querySelector('.ps1215 .pl-innen .pli nav[aria-label="Woche"]'), null, { timeout: 15000 });
+        // le niveau d'avant est remonté (comme ③ : sous charge, un instant sans h1 entre les deux niveaux — FIL 1219, Berlin)
+        await geladen(page, vorher.h1);
         expect((await zustand(page)).h1).toBe(vorher.h1);
         expect(fehler).toEqual([]);
       } finally { await context.close(); }
