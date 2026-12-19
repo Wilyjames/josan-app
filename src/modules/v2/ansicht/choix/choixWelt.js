@@ -11,7 +11,7 @@
 // ============================================================
 import { schichtSegment } from "../../kern/index.js";
 import { anfrage } from "../../szenario/anfrageTor.js";   // la porte : clé concept:v2_faisable_1219 AUS → null, rien n'est calculé
-import { zielSuche } from "../../ziel/varianten.js";
+import { sucheFuer } from "../haus/hausSchalter.js";
 import { VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js"; import { abwaegenMitSchalter } from "../../ziel/abwaegungRang.js"; import { fermetureAn } from "../fermeture.js";   // A46 (fix:v2_fermeture_1219), AUS
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 
@@ -68,9 +68,9 @@ export function kostenText(k) {
 }
 
 /** ② 8.2 — l'ordre selon le choix du décideur ; chaque comparaison garde sa règle. `rang` (C2-ABWAEGUNG-RANG, clé concept:v2_abwaegung_rang_1219) : false = `abwaegen` inchangé ; true = ordre 8.2 complet `rang82`. */
-export function abwaegungTafel({ vorrang = VORRANG_STANDARD, rang = false } = {}) {
+export function abwaegungTafel({ vorrang = VORRANG_STANDARD, rang = false, suche = sucheFuer() } = {}) {
   const { mandat, zustand } = abwaegungsWelt();
-  const ergebnis = zielSuche(mandat, zustand);
+  const ergebnis = suche(mandat, zustand);
   const a = abwaegenMitSchalter(ergebnis, { vorrang }, rang === true);
   const nach = new Map(ergebnis.varianten.map((v) => [v.key, v]));
   return {
