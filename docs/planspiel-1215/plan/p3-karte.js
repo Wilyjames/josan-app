@@ -599,9 +599,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const z = zelleExakt(cx, cy);
     if (z) return { z };
     if (o) return { o };
-    const zb = zelleBei(cx, cy); if (zb) return { z: zb };   // puis comme l'A62 : la maison avant le repli .treffer
-    const g = genauer(cx, cy, null);
-    return g ? { o: g } : {};
+    // AN : les maisons sont déjà traitées par leur forme EXACTE (cœur, hexagone) ; zelleBei n'ajoute que sa boîte approchée, qui
+    // déborde de la maison — le repli .treffer (A62) passe donc avant elle (sinon une place posée sur sa maison, bau.*, est volée).
+    const g = genauer(cx, cy, null); if (g) return { o: g };
+    const zb = zelleBei(cx, cy); return zb ? { z: zb } : {};
   }
   let ueberHaus = null;
   function hausUeber(z) { if (z === ueberHaus) return; ueberHaus = z; gHaus.querySelectorAll(".ueber").forEach((n) => n.remove()); if (z) hausUmriss(z, "ueber"); }
