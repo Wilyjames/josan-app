@@ -310,26 +310,16 @@ const karteB = (wert, extra = {}) => ({ ...Object.fromEntries(BASIS.map((k) => [
 // (c) changement de contenu C1 ; (d) autre = vrai écart.
 const PROD_DATEI = new URL("./aus-octet-prod-3da9.json", import.meta.url);
 // Relevé du 19.12 (essai 229fb3c467 contre prod 3da90656fb) : aucune classe (d).
+// I164e (tête 5dbbb3f378, relevé prod refait AVEC bouchon de paie) : 19 → 6 écarts. Les 13 ôtés étaient « V2Stil 2.75rem sans
+// clé » (d5ad28b54b) : 9f027c75d4 (C1, TERRAIN voie 1) les a mis sous concept:v2_zugang_c1_1219 — AUS = l'octet de la prod.
+// Aucune classe (d).
 export const PROD_ABWEICHUNGEN = {
-  "A · ergebnis": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · mz": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · mzMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · terrainMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · ueberwachung": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "A · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · dossier": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · ergebnis": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · mz": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · mzMa": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · selbst": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · stadt": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · ueberwachung": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · vergleich": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · wochenplan": { klasse: "b", commit: "d5ad28b54b", wer: "COMPTE2", grund: "C2-ZUGANG sans clé dans V2Stil : 2 règles @media 2.75rem en plus (voulu par C1, règle F17)" },
-  "P · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc, 6d92b75b84", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé (V2Stil + .v2l-* 2.75rem, ol.v2l-kette sans style en ligne 0px) ; C LANGUE « » → „ “ ; data-v2l-gesamt" },
-  "P · lage": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
-  "P · terrainLeitung": { klasse: "b+c", commit: "d5ad28b54b, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé ; NULL-STATT-0 : Lage non lue → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
-  "P · terrainMa": { klasse: "a", commit: "37181e7807", wer: "REPRISE", grund: "concept:v2_echte_daten_1217 AN : MaEcht plante sur la prod (q null, « reading length »), corrigé après la prod" },
+  "A · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "C2-ZUGANG sans clé dans lage/stil.js (.v2l-seg/.v2l-umfang/.v2l-chip 2.75rem, ol.v2l-kette en classe au lieu du style en ligne 0px) ; C LANGUE « » → „ “ (règles appliquées)" },
+  "P · lage": { klasse: "b+c", commit: "d5ad28b54b, 2f742e3f78, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "lage/stil.js 2.75rem + ol.v2l-kette (C2-ZUGANG) ; HOTFIX7 echte_daten AN : bouton « Simulation » masqué ; NULL-STATT-0 : Einsätze / Quellen prüfen non lus → « nicht gelesen » au lieu de « 0 » ; C LANGUE „ “" },
+  "P · terrainLeitung": { klasse: "b+c", commit: "d5ad28b54b, 2f742e3f78, a131179421, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "la Lage montée sous le terrain : mêmes écarts que « P · lage »" },
+  "P · lageVoll": { klasse: "b+c", commit: "d5ad28b54b, 2f742e3f78, 0f091c6ddc", wer: "COMPTE2, REPRISE", grund: "lage/stil.js 2.75rem + ol.v2l-kette (C2-ZUGANG) ; HOTFIX7 : « Simulation » masqué sous echte_daten AN ; C LANGUE „ “" },
+  "P · stadt": { klasse: "c", commit: "4dc69f3a94, 2f742e3f78", wer: "REPRISE", grund: "HOTFIX7 : V2StadtSchicht n'existe que sur la copie — retirée (kopieGesperrt) sous concept:v2_echte_daten_1217 AN" },
+  "P · terrainMa": { klasse: "a", commit: "37181e7807", wer: "REPRISE", grund: "concept:v2_echte_daten_1217 AN : MaEcht plante sur la prod (q null), corrigé après la prod — la tête rend « nicht gelesen »" },
 };
 let PROD = null;
 let PROD_BASIS = [];
