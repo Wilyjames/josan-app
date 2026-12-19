@@ -10,6 +10,7 @@
 //   · le titre d'une règle : son texte officiel (src/lib/entscheidungen.js, la file des décisions), avant « — » ;
 //   · le nom d'une fonction : le Stamm du Tagesbericht (tagesbericht_funktionen.name, tenu par la Geschäftsführung),
 //     lu par tagesberichtRepository.stammLesen() — Leitung seulement ; seuls { id, name } et { typ, funktion_id } sont gardés ;
+//     (vérif monde réel 08:30Z : le Stamm de la boot-bank est vide → « Name nicht gelesen », fermé, au lieu d'une liste vide) ;
 //   · la fonction d'aujourd'hui : la ligne de la Geschäftsführung (Stamm « signale »), sinon la table standard (VORRAT_STANDARD,
 //     jumelle de la migration 20261126250000) — la même règle que tagesbericht_vorrat_lesen.
 //  La Probe dit la vraie différence (« ginge an B statt an A ») et dit honnêtement pourquoi rien n'est repris ici : la
@@ -20,6 +21,7 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN } from "../../../../lib/entscheidungen.js";
 import { VORRAT_STANDARD } from "../../../tagesbericht/vorrat.js";
 import { tagesberichtRepository } from "../../../tagesbericht/repository.js";
+import { aktiveFunktionen } from "../../../tagesbericht/signale.js";
 
 export const FIX_PLANSPIEL_EINSTELLEN_LESBAR_SCHALTER = "fix:planspiel_einstellen_lesbar_1219";
 export const ZUORDNUNG_RE = /^netz\.signal\.([a-z0-9_]+)\.zuordnung$/;
@@ -45,13 +47,16 @@ export function regelText(typ) {
   return m && ANFORDERUNG[m[1]] ? `${t} · ${ANFORDERUNG[m[1]]}` : t;
 }
 
-/** Lecture du Stamm (Leitung) : { namen: {id: name}, signale: {typ: funktion_id} } ; null si rien n'est lu. */
+/** Lecture du Stamm (Leitung) : { namen: {id: name}, signale: {typ: funktion_id} } ; null si rien n'est lu.
+ *  Fonctions actives = la règle de l'écran « Signale » (aktiveFunktionen : drapeau « archiviert » du RPC). Un Stamm sans
+ *  aucun nom (aucune fonction tenue par la GF) = aucun nom à montrer → null (« Name nicht gelesen », fermé), jamais une liste vide. */
 export async function lesbarStammLesen(repo = tagesberichtRepository) {
   try {
     const s = await repo.stammLesen();
     if (!s || typeof s !== "object" || s.fehler || !Array.isArray(s.funktionen)) return null;
     const namen = {}, signale = {};
-    for (const f of s.funktionen) if (f && txt(f.id) && txt(f.name) && !f.archiviert_am) namen[txt(f.id)] = txt(f.name);
+    for (const f of aktiveFunktionen(s)) if (txt(f.name)) namen[txt(f.id)] = txt(f.name);
+    if (Object.keys(namen).length === 0) return null;
     for (const g of Array.isArray(s.signale) ? s.signale : []) if (g && txt(g.typ) && txt(g.funktion_id)) signale[txt(g.typ)] = txt(g.funktion_id);
     return Object.freeze({ namen: Object.freeze(namen), signale: Object.freeze(signale) });
   } catch { return null; }
@@ -80,7 +85,7 @@ export function lesbarElement(element, stamm, { schalter = schalterAn } = {}) {
     const optionen = roh.filter((o) => o && txt(o.w ?? o.wert) !== "").map((o) => {
       const id = txt(o.w ?? o.wert), n = funktionName(id, stamm);
       return n ? { w: id, n } : istStamm(stamm) ? null : { w: id, n: LESBAR_TEXT.ohneStamm, zu: true };
-    }).filter(Boolean);
+    }).filter(Boolean).filter((o, i, alle) => !o.zu || alle.findIndex((x) => x.zu) === i);   // sans Stamm : UN seul choix fermé, pas vingt
     const { opt, ...rest } = e;   // eslint-disable-line no-unused-vars
     return { ...rest, n: regel ? `${LESBAR_TEXT.titel} · ${regel}` : LESBAR_TEXT.titel, name: regel ? `${LESBAR_TEXT.titel} · ${regel}` : LESBAR_TEXT.titel, optionen };
   });

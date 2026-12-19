@@ -15,7 +15,8 @@ Netz (gestenBruecke.a3Eingabe : Number("buchhaltung")), le choix n'atteignait au
 - titre : « Zuständige Funktion · <texte officiel de la règle> » (src/lib/entscheidungen.js, avant « — ») ;
 - choix : les fonctions du Stamm du Tagesbericht, sous leur nom (tagesbericht_funktionen.name, tenu par la Geschäftsführung ; lu par
   `tagesbericht_stamm_lesen`, Leitung seulement ; seuls { id, name } et { typ, funktion_id } sont gardés) ; une fonction absente ou
-  archivée n'est pas proposée ; sans Stamm lu, les choix sont fermés et disent « Name nicht gelesen » ;
+  archivée (drapeau « archiviert » du RPC, règle aktiveFunktionen de l’écran Signale) n’est pas proposée ; sans Stamm lu, ou avec un Stamm
+  sans aucune fonction active (boot-bank : Stamm vide), UN seul choix fermé dit « Name nicht gelesen » ;
 - « Heute in der App » : la ligne de la Geschäftsführung (Stamm « signale »), sinon la table standard (VORRAT_STANDARD = migration
   20261126250000), comme `tagesbericht_vorrat_lesen` ;
 - Probe : « „<Regel>“ ginge an „B“ statt an „A“. Übernehmen ist hier nicht möglich: die Zuordnung stellt die Geschäftsführung im

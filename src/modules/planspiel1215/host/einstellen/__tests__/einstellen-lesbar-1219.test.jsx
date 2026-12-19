@@ -43,7 +43,7 @@ const ZEILE = "netz.signal.schicht_problem.zuordnung", ZEILE2 = "netz.signal.nac
 // Stamm INVENTÉ : 4 fonctions (une archivée), une ligne de la GF ; des personnes qui ne doivent pas survivre à la lecture
 const STAMM_ROH = {
   funktionen: [{ id: "einsatzleitung", name: "Einsatzleitung Büro" }, { id: "verwaltung", name: "Verwaltung Büro" },
-    { id: "qm", name: "Qualitätssicherung" }, { id: "steuer", name: "Steuern alt", archiviert_am: "2026-11-01T00:00:00Z" }],
+    { id: "qm", name: "Qualitätssicherung" }, { id: "steuer", name: "Steuern alt", archiviert: true }],   // forme du RPC tagesbericht_stamm_lesen
   signale: [{ typ: "schicht_problem", funktion_id: "verwaltung" }],
   personen: [{ id: "p1", name: "Testa Beispiel" }], themen: [], zuordnungen: [],
 };
@@ -112,6 +112,7 @@ describe("fix:planspiel_einstellen_lesbar_1219", () => {
     // sans Stamm lu : les choix sont fermés et le disent ; la valeur d'aujourd'hui n'est pas inventée
     const ohne = zeilenFuer(lesbarElement(element([ZEILE]), null), "chefin", ALLE, { wert: (k) => lesbarWert(k, null) })[0];
     expect(ohne.optionen.every((o) => o.zu && o.n === LESBAR_TEXT.ohneStamm)).toBe(true);
+    expect(ohne.optionen).toHaveLength(1);   // un seul choix fermé, pas un par code
     expect(ohne.heute).toBeNull();
     expect(ohne.name).toBe("Zuständige Funktion · Schicht auf Problem-Status");
   });
@@ -128,6 +129,13 @@ describe("fix:planspiel_einstellen_lesbar_1219", () => {
     expect(s.namen).toEqual({ einsatzleitung: "Einsatzleitung Büro", verwaltung: "Verwaltung Büro", qm: "Qualitätssicherung" });
     expect(JSON.stringify(s)).not.toMatch(/Testa|p1/);
     expect(await lesbarStammLesen(repo({ fehler: "kein Recht", code: "42501" }))).toBeNull();
+    // Stamm vide (monde réel de la boot-bank) ou seulement archivé → null : « Name nicht gelesen », fermé, jamais une liste vide
+    const leer = await lesbarStammLesen(repo({ funktionen: [], signale: [], themen: [], personen: [], zuordnungen: [] }));
+    expect(leer).toBeNull();
+    expect(await lesbarStammLesen(repo({ funktionen: [{ id: "steuer", name: "Steuern alt", archiviert: true }], signale: [] }))).toBeNull();
+    const el = lesbarElement(element([ZEILE]), leer, { schalter: () => true }).einstellungen[0];
+    expect(el.optionen.every((o) => o.zu === true && o.n === LESBAR_TEXT.ohneStamm)).toBe(true);
+    expect(el.optionen).toHaveLength(1);   // un seul choix fermé, pas un par code
     expect(await lesbarStammLesen({ stammLesen: async () => { throw new Error("x"); } })).toBeNull();
   });
 
