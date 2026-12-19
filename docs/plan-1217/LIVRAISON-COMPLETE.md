@@ -1061,3 +1061,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:50 | c2 I158i | reprise/c2-seul-bancs-sans-paie-1219-{a,b,c,d,e} @ 24a1d8db7d/c4bac2db4b/6f82efcdf1/bc7b2e7c0c/816aa54260 | bancs c2 sans paie (BUEHNE-KERN) ; LOHN /i ; BESOIN C1 sans-kopie + aus-octet-global |
 | 08:51 | c2 I146e | reprise/c2-seul-rouges-herites-1219 @ 2a943bd5ac | k436-gemeldet ; BESOIN C1 patch planspiel |
 | 08:51 | c2 I154o | reprise/c2-seul-erfunden-1219 @ fe4ac5f130 | erfunden-experte ③ ; BESOIN C1 patch fix:lage_voll_c1_1219 an |
+| 08:54 | c2 I158i (maj) | reprise/c2-seul-bancs-sans-paie-1219-{a,b,e} @ b1da3cebe2/7c51800992/3f0257f48f | LOHN intacte + test /i avant lecture |
