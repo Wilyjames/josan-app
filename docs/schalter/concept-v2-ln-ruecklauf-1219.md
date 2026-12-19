@@ -32,5 +32,7 @@ fonctions retirées ; aucune donnée touchée).
 **Limites** : la date de la première remise n'est pas conservée quand une pièce est corrigée ; aucune comparaison à une référence simple
 (dernière semaine comparable) ni erreur de prévision : à faire quand une prévision de retour existera.
 
-**Banc** : `src/modules/v2/ln/__tests__/ln-ruecklauf-1219.test.js` ; `src/modules/v2/ln/__tests__/ln-ruecklauf-1219-pglite.test.js`
-(arbre entier des migrations). UTC et Europe/Berlin, sous le surveillant de paie.
+**Banc** : `src/modules/v2/ln/__tests__/ln-ruecklauf-1219.test.js` (calcul, clé, app inchangée) ;
+`src/modules/v2/ln/__tests__/ln-ruecklauf-1219-sql.test.js` (le SQL lu comme texte : additif, SECURITY INVOKER, champs rendus, inverse,
+aucune paie). UTC et Europe/Berlin, sous le surveillant de paie. **Rejeu en base (PGlite) : NON PROUVÉ** — règle COORD3 12:13Z, les mondes
+de banc appliquent des migrations « …lohn… » ; à rejouer quand COORD2 aura tranché.
