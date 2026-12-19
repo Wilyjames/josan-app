@@ -31,8 +31,13 @@ Material — l'Unterkunft lit le jour) et que le Retour rend Mein Zwilling avec 
 | AUS | AN |
 |---|---|
 | « Auch in deiner Liste » d'hier (le champ n'est pas lu) | s'ouvre sur « Für mein Profil · n » ; bouton « Alle · m » ; rien pour moi → « Für dein Profil ist nichts offen — m Punkte aus Vertretungen » |
-Migration non posée (champ absent) → aucun filtre proposé, la liste d'hier, même sous la clé. Le chiffre de la libellule
+Migration non posée (champ absent) → aucun filtre proposé, la liste d'hier, même sous la clé. Le geste de la libellule
 (« Wo werde ich gebraucht? ») mène à la liste, qui s'ouvre filtrée.
+**OUVERT** : le chiffre de la libellule et de MeinZwillingFokus (`gemeinsamOffen(...).length`) compte encore TOUTE la liste
+(Vertretungen comprises), pas « für mein Profil ».
+**Gardes de la migration** : liste NACH de `tagesbericht/__tests__/vertretung-pglite.test.js` et `SANS_AUCH` de
+`lib/zwilling/__tests__/g6-inverse-gardes-1204-pglite.test.js` (elle redéfinit zwilling_fakten_lesen) complétées ; pas d'entrée
+ETAT-CIBLE : la migration ne lit pas `read_from`.
 
 ## Point 4 — §11 n° 28 : au retour, le résumé des décisions (AUDIT-FINAL-V2 l. 287)
 Hier, `mz/modell.js` passait un protocole vide à `rueckkehr`. Sous la clé, l'hôte (`mz/host.jsx`, ligne existante) ajoute à la
