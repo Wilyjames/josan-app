@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { PHASEN, SCHLUESSEL, PROFILE, ANHALTEN, MOTIVE, UMFANG, UEBERGANG, TAGE, SIGNAL_ANHALTEN, schluesselJeProfil, phaseStand,
+import { PHASEN, SCHLUESSEL, MANUELL, PROFILE, ANHALTEN, MOTIVE, UMFANG, UEBERGANG, TAGE, SIGNAL_ANHALTEN, schluesselJeProfil, phaseStand,
   anhaltenPruefen, abweichungAnlegen, abweichungenZaehlen, uebergangPruefen, pilotLuecken, tagesplan, heuteBerlin, schluesselDerPhase } from "../plan.js";
 import { V2_PILOT_SCHALTER } from "../schalter.js";
 import { SIGNALE } from "../../../signale1216/signalPlan.js";
@@ -27,7 +27,11 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
   });
   it("liste exacte : chaque fiche concept-v2-* est une clé du plan et chaque clé du plan a sa fiche (Profil, Rückweg)", () => {
     const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f)).sort();
-    expect(SCHLUESSEL.map((s) => fiche(s.key).replace("docs/schalter/", "")).sort()).toEqual(fichen);
+    // I107 ④ : les clés « Lohn / Projekte : manuell » ont leur fiche, ne sont pas au plan, et portent un mot de paie ou de projet.
+    const manuell = MANUELL.map((m) => fiche(m.key).replace("docs/schalter/", ""));
+    for (const m of MANUELL) { expect(m.key).toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i); expect(fichen, m.key).toContain(fiche(m.key).replace("docs/schalter/", "")); expect(SCHLUESSEL.map((s) => s.key)).not.toContain(m.key); expect(m.warum).toMatch(/manuell/); }
+    expect(MANUELL).toHaveLength(2);
+    expect(SCHLUESSEL.map((s) => fiche(s.key).replace("docs/schalter/", "")).sort()).toEqual(fichen.filter((f) => !manuell.includes(f)));
     for (const s of SCHLUESSEL) {
       const t = lies(fiche(s.key));
       expect(t, s.key).toMatch(/\*\*Profil\*\*/);
@@ -73,7 +77,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const s = phaseStand(k);
     expect(s.aktuell).toBe("referenz");
     expect(s.sprung).toEqual(["pilot"]);
-    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 10, erreicht: false });   // 6 clés C2 (dont liste-karte, ROUGES-BASE) + 4 Lage du compte 1 (C2-ROUGES-POSE-N)
+    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 10, erreicht: false });   // 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) ; glossar en Vorbereitung (I149, PILOT-PHASES.md : aucun verdict §B)
   });
   it("suspension : sans source « nicht gemessen » (jamais « weiter ») ; un seul motif → anhalten + signal à la Geschäftsführung", () => {
     expect(ANHALTEN.map((a) => a.key)).toEqual(["geschuetzt_verschoben", "doppelte_wirkung", "vertraulich_ohne_recht", "simulation_aendert_echt", "pilot_erzeugt_akt"]);
