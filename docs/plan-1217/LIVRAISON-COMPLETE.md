@@ -438,6 +438,26 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-pilot-liste-1219-f5 | 988456ad9d | = #231, INTÉGRÉ dans #220 final (QUELLEN) | remplace #218-bis et #217 |
 | reprise/b-serie-shard-1219 | e36663c9a3 | OUTIL — RIEN À LIVRER DANS L'APP | listes de la série complète c55125635a (shards B / RACCORD) et lanceur s16.sh ; sa place est le bus |
 
+### A-octies. Verdicts COMPTE 2 — c2-* SANS-VERDICT de `PROD=3da90656fb oublis.sh` — 2026-12-19 04:20Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-keine-paie-jsx-492 | 7077bda172 | **LIVRER** — I135 banc keine-paie-jsx resserré (80 + 5 expected fail), 0 entrée QUELLEN ; POSE-N candidat |
+| reprise/c2-besoins-keine-paie-jsx-1219 | 9216dfda83 | **ABANDONNÉE** — patch rechteKarte sans objet : la tête 492ef8c0d9 a déjà keine-paie 460/460 |
+| reprise/c2-int-preuves-lignes-1219 | 567d5a5245 | **EN COURS** — I138b (paquet B2), PRÊT à venir |
+| reprise/c2-int-banc-croise-1219 | 27a623fbb8 | **EN COURS** — I138b (paquet B2), PRÊT à venir |
+| reprise/c2-int-rouges-base-a-1219 | 89098e31c3 | **EN COURS** — I138b, rouges-base #26 (plan.js union) |
+| reprise/c2-int-rouges-base-b-1219 | 9ef58bdac2 | **EN COURS** — I138b, rouges-base #26 (Tafel 15/15) |
+| reprise/c2-seul-rouges-tete-3-1219 | 755c39bcbb | **EN COURS** — I141, à recaler sur la tête ; ne pas poser 755c39bcbb |
+| reprise/c2-int-audit-reste-1219-49 | 5ac60c6b1b | **ABANDONNÉE** — périmée, audit-reste déjà dans l'essai (fusion 225) |
+| reprise/c2-int-audit-reste-1219-99 | c4de02cbb0 | **ABANDONNÉE** — périmée (fusion 225) |
+| reprise/c2-int-zwei-tabs-c2-1219-99 | de15df8d26 | **ABANDONNÉE** — périmée, zwei-tabs-c2 déjà dans l'essai (fusion 223) |
+| reprise/c2-int-pilot-branche-1219-99 | ddd7bb0fca | **ABANDONNÉE** — doublon de la chaîne -f5 (I142), déjà dans l'essai |
+| reprise/c2-int-pilot-p3-1219-99 | ba9fa3e098 | **ABANDONNÉE** — doublon de la chaîne -f5 (I142) |
+| reprise/c2-int-sens-essai-n-1219-99 | 7498401325 | **ABANDONNÉE** — doublon de la chaîne -f5 (I142) |
+| reprise/c2-int-pilot-plan-1219-99 | 9d1bb88e56 | **ABANDONNÉE** — doublon de la chaîne -f5 (I142) |
+| reprise/c2-int-fristen-fragil-1219b | 30497a3ea6 | **DÉJÀ DEDANS** — 45c5595f86 / 8ec54390d1 / 3ecfe388fe dans 492ef8c0d9 ; fristen 11/11 sur la tête ; patch V2Krise sans objet |
+| reprise/c2-rouges-tete-2-1219 | f413f54134 | **REMPLACÉE PAR** #149 choix-tor/01 (d0d755fc59 inutile et en conflit, I145) ; il reste seulement le BESOIN C1 kern (I150) |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
