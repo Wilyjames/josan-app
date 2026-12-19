@@ -15155,6 +15155,9 @@ window.PL_KORREKTUR = (() => {
   // nombre « offen » d'une Bedingung n'est JAMAIS celui du monde factice (daten.json) : seulement le compte LU par le miroir
   // A5 (PL.appBruecke, s'il existe), sinon null — aucun nombre (« liefert », « misst », « nicht gemessen »). AUS : b.offen d'hier.
   PL.ohneFakezahlen = () => { const A = APP(); return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // A.ohneFakezahlen : posée par l'hôte AVANT les lectures
+  // BODEN 1219 (clé fix:planspiel_boden_1219, lue comme TEXT_FIX dans la carte read_from déjà lue par l'hôte : PL_APP._q.karte ;
+  // "an"/"ein" = AN) : les 4 textes du sol passent sur une rue libre (p3-karte.js bodenSetzen). AUS ou hors app : false, rien ne change.
+  PL.bodenFix = () => { try { const A = window.PL_APP, k = A && A._q && A._q.karte, v = k && typeof k === "object" ? k["fix:planspiel_boden_1219"] : null; return v === "an" || v === "ein"; } catch { return false; } };
   PL.bedOffen = (b) => { if (!PL.ohneFakezahlen()) return b.offen; const r = PL.appBruecke ? PL.appBruecke(`bed.${b.key}`) : null; return r && Number.isInteger(r.offen) ? r.offen : null; };
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();
@@ -15620,6 +15623,22 @@ window.PL_KORREKTUR = (() => {
     const boden = (s, g, grad, cls) => { const [x, y] = P(g); T.push(`<text class="t-boden ${cls || ""}" font-size="17" transform="translate(${f1(x)} ${f1(y)}) rotate(${grad})">${PL.esc(s)}</text>`); };
     boden("DER WEG DER STUNDE", [4.2, 43.75], 26.57); boden("8 BEDINGUNGEN", [21.95, 47.9], -26.57); boden("8 BEDINGUNGEN", [43.3, 21.95], 26.57); boden("DRAUSSEN: MITARBEITER UND BAUSTELLEN", [23.95, 41.6], -26.57, "l-b"); T.push(`<text class="t-boden" font-size="17" text-anchor="middle" x="${W / 2}" y="${H - 26}">DAS FUNDAMENT · WORAUF ALLES LÄUFT</text>`);
     gLinie.innerHTML = T.join(""); LINIEN = [...gLinie.querySelectorAll("g.ln")];
+    bodenSetzen();
+  }
+  // BODEN 1219 (clé fix:planspiel_boden_1219, PL.bodenFix) : les textes du sol (couche gLinie) sont peints PAR-DESSUS les maisons
+  // du canvas ; relevé PLANSPIEL 19.12. (sonde boden-sonde-1219, carte de prod, 4 largeurs) : DER WEG DER STUNDE 77,6 %, 8 BEDINGUNGEN
+  // ouest 69,7 %, DRAUSSEN 53,6 %, DAS FUNDAMENT 75,4 % de leur surface sur des maisons. Option A (COORD 09:29Z) : chacun glisse sur
+  // la rue libre la plus proche, même angle, sans masque (19,6 / 0 / 19,5 / 8,1 %). 8 BEDINGUNGEN est (0 %), étiquettes et puces :
+  // inchangés. Clé AUS : retour immédiat, le sol d'hier à l'octet. Appelée par linienMalen et par neuZeichnen (après les lectures).
+  const BODEN_AN = [["DER WEG DER STUNDE", 26.57, [4.2, 42.45]], ["8 BEDINGUNGEN", -26.57, [21.15, 47.9]], ["DRAUSSEN: MITARBEITER UND BAUSTELLEN", -26.57, [24.45, 41.6]]];
+  function bodenSetzen() {
+    if (!(PL.bodenFix && PL.bodenFix()) || !gLinie) return;
+    gLinie.querySelectorAll("text.t-boden").forEach((t) => {
+      const s = t.textContent, tr = t.getAttribute("transform") || "";
+      if (!tr) { if (s.startsWith("DAS FUNDAMENT")) t.setAttribute("y", String(H - 6)); return; }
+      const r = BODEN_AN.find(([n, grad]) => n === s && tr.endsWith(`rotate(${grad})`)); if (!r) return;
+      const [x, y] = P(r[2]); t.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${r[1]})`);
+    });
   }
 
   // ---------- le petit réseau ferré : par où un train (un dossier) va d'un bâtiment à un autre ----------
@@ -15815,7 +15834,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { bauPruefen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+  function neuZeichnen() { bauPruefen(); bodenSetzen(); for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}${trefferOrt(o)}`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
     // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
     for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}${trefferOrt(o)}`; }
     if (BAU_AN) bauMalen();   // BAUSTELLEN 1218
