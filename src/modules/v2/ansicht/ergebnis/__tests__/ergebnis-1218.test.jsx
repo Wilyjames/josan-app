@@ -59,9 +59,11 @@ describe("① clé AUS = rien", () => {
     // A8 (V2, 19.12) : RÉÉPINGLÉ sur l'essai 99059646f0 — l'app n'a toujours qu'UN hôte (V2Zwilling.jsx) ; trois bancs d'autres
     // lots (C2 aus-octet-global, rechte-v2-weitere, c2-zugang) importent l'écran pour le mesurer : liste exacte, rien d'autre. + V2-MZ (19.12, ordre COORD) : namen-releve-1219, le relevé des noms (AUDIT-NOMS), par son nom exact.
     const rel = treffer.map((p) => p.slice(src.length + 1)).sort();
-    expect(rel.filter((p) => !p.includes("__tests__"))).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul
-    expect(rel.filter((p) => p.includes("__tests__"))).toEqual(["__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js", "__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js",
-      "modules/v2/__tests__/rechte-v2-weitere-1219.test.jsx", "modules/v2/anschluss/__tests__/kopie-stand-null-1219.test.jsx", "modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx", "modules/v2/ansicht/__tests__/namen-releve-1219.test.jsx"]);   // + kopie-stand-null-1219 (hotfix7, TERRAIN) : le rendu forcé « stand null » sans copie, qui monte l'écran pour le prouver ; + c2-sans-kopie-1219 (compte 2, I159/I161, V2-MZ sur ordre COORD) : le banc « sans Kopie » importe l'écran pour le mesurer, par son nom exact
+    // V2-MZ (19.12, règle COORD relayée par V2-RECETTE) : les fichiers de TEST ne comptent pas dans les gardes de pureté — la liste
+    // exacte des bancs importeurs est retirée (elle rougissait à chaque banc de mesure ajouté) ; la garde porte sur l'APP : hors de
+    // tout dossier __tests__, un seul importeur, l'hôte nommé.
+    const TEST = /(^|\/)__tests__\//;
+    expect(rel.filter((p) => !TEST.test(p))).toEqual(["modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);   // HÔTE NOMMÉ, le seul
   });
 });
 
