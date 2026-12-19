@@ -55,3 +55,7 @@ export function auswahlUmschalten(auswahl, id) {
   const neu = hat ? auswahl.filter((x) => x !== id) : [...auswahl, id];
   return Object.keys(PLAENE).filter((k) => neu.includes(k));
 }
+
+/** RECETTE VISUELLE 19.12 (PRIORITÉ 1) — à 1280, un en-tête de ligne du tableau (« Std. möglich, wenn bestätigt », sans retour à
+ *  la ligne par V2E_CSS) chevauchait la première valeur. Rendu par V2Vergleich seulement (clé AN) : AUS → rien ne change. */
+export const VGL_CSS = ".v2e .v2e-vgl-tabelle table th[scope=row]{white-space:normal;overflow-wrap:anywhere}";

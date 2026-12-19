@@ -113,7 +113,9 @@ function relevePage({ mobil }) {
     }
     if (s.webkitLineClamp && s.webkitLineClamp !== "none" && e.scrollHeight > e.clientHeight + 1) add("tronque", e, { mal: "line-clamp" });
     const r = e.getBoundingClientRect();
-    if (r.right > window.innerWidth + 1 && r.left < window.innerWidth && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) add("debordement", e, { mal: "hors écran", px: Math.round(r.right - window.innerWidth) });
+    // « hors écran » : sauf dans un cadre qui DÉFILE en largeur (overflow-x auto/scroll) — c'est du contenu à faire défiler.
+    const imScroll = (() => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o === "auto" || o === "scroll") return true; } return false; })();
+    if (!imScroll && r.right > window.innerWidth + 1 && r.left < window.innerWidth && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) add("debordement", e, { mal: "hors écran", px: Math.round(r.right - window.innerWidth) });
   }
   const traeger = alle.filter((e) => e.matches("button, a, [role=button], li, span, b, em, i, h1, h2, h3, h4, p, label") && !e.closest("button *, a *"));
   const jeEltern = new Map(); for (const e of traeger) { const p = e.parentElement; if (!jeEltern.has(p)) jeEltern.set(p, []); jeEltern.get(p).push(e); }
@@ -185,6 +187,7 @@ async function sitzung(drole, breite, th, { messen = true } = {}) {
     const pfadJetzt = await page.evaluate(() => location.pathname).catch(() => "?");
     const erreicht = (!ziel || pfadJetzt.startsWith(ziel)) && (!griff || griff === "ok");
     const r = messen && erreicht ? await page.evaluate(relevePage, { mobil: breite <= 414 }).catch((e) => ({ seite: {}, befunde: [{ art: "fehler", anker: "—", wo: "relevé", text: String(e).slice(0, 100) }], text: "" })) : { seite: {}, befunde: [], text: "" };
+    if (process.env.VISUEL_BILD && new RegExp(process.env.VISUEL_BILD).test(s.id)) { const z = await page.$("[data-v2-tranche-vergleich], [data-v2s], section.v2e"); const ziel = `${process.env.VISUEL_BILD_DIR || "/tmp"}/${drole}-${breite}-${th}-${s.id.replace(/[^a-z0-9]+/gi, "_")}.png`; await (z || page).screenshot({ path: ziel }).catch(() => {}); }
     const textAlles = await page.evaluate(() => (document.querySelector("main") || document.body).innerText || "").catch(() => "");
     const seiteBreit = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => 0);
     schirme.push({ id: s.id, erreicht, griff, seiteBreit, zonen: r.seite.zonen || 0, befunde: r.befunde, text: textAlles, konsole: konsole.slice(k0), http: fehler.slice(f0) });
@@ -194,7 +197,7 @@ async function sitzung(drole, breite, th, { messen = true } = {}) {
 }
 
 const lauf = { beginn: new Date().toISOString(), paket: arg("paket", "P1"), schluessel: PAKET.schluessel, profile: PROFILE, breiten: BREITEN, themen: THEMEN, zeilen: [] };
-const R = []; const add = (x) => R.push(x);
+const R = []; const add = (x) => R.push(x); const info = {};
 for (const drole of PROFILE) {
   await thema("hell"); await karte(false); const basis = await sitzung(drole, 390, "hell", { messen: false });
   for (const breite of BREITEN) for (const th of THEMEN) {
@@ -205,8 +208,11 @@ for (const drole of PROFILE) {
       // La page qui défile en largeur : comptée seulement si une ZONE V2 sort de la fenêtre (relevé « hors écran ») ; la
       // largeur de page seule est donnée pour information (la partie V1 peut déjà la causer).
       if (s.seiteBreit > 1 && s.befunde.some((b) => b.mal === "hors écran")) add({ profil: p, schirm: s.id, art: "debordement", anker: "page", detail: `la page défile en largeur (+${s.seiteBreit} px)` });
-      for (const b of s.befunde) add({ profil: p, schirm: s.id, art: b.art, anker: b.anker, detail: `${b.mal ? b.mal + " · " : ""}${b.k ? "k=" + b.k + " < " + b.soll + " · " : ""}${b.px != null ? b.px + " px · " : ""}${b.treffer ? "« " + b.treffer + " » · " : ""}${b.mit ? "avec " + b.mit + " · " : ""}${b.cadre ? "sort de " + b.cadre + " (largeur " + b.breite + " px, min-width " + b.minw + ", white-space " + b.ws + ") · " : ""}${b.wo} « ${b.text} »` });
-      for (const k of s.konsole) add({ profil: p, schirm: s.id, art: "erreur de page", anker: "—", detail: k });
+      // « texte < 12 px » n'est pas un critère de l'ordre (le jeton --fs-xs de l'app vaut 11 px à 1280) : compté à part, pour information.
+      for (const b of s.befunde.filter((x) => x.art === "klein" && x.mal === "schrift")) info[b.anker] = (info[b.anker] || 0) + 1;
+      for (const b of s.befunde.filter((x) => !(x.art === "klein" && x.mal === "schrift"))) add({ profil: p, schirm: s.id, art: b.art, anker: b.anker, detail: `${b.mal ? b.mal + " · " : ""}${b.k ? "k=" + b.k + " < " + b.soll + " · " : ""}${b.px != null ? b.px + " px · " : ""}${b.treffer ? "« " + b.treffer + " » · " : ""}${b.mit ? "avec " + b.mit + " · " : ""}${b.cadre ? "sort de " + b.cadre + " (largeur " + b.breite + " px, min-width " + b.minw + ", white-space " + b.ws + ") · " : ""}${b.wo} « ${b.text} »` });
+      // Erreur de page : seulement si la base (même profil, sans le paquet) ne l'a pas déjà sur cet écran.
+      for (const k of s.konsole.filter((x) => !basis[i].konsole.includes(x))) add({ profil: p, schirm: s.id, art: "erreur de page", anker: "—", detail: k });
       if (breite === 390 && th === "hell") { const bz = basis[i];
         for (const l of lecksZaehlen({ drole, basis: bz.text, an: s.text, maNamen: MA_NAMEN, maSelbst: MA_NAMEN[0] })) add({ profil: p, schirm: s.id, art: "fuite " + l.art, anker: "—", detail: l.detail });
         for (const h of s.http.filter((x) => !bz.http.includes(x))) add({ profil: p, schirm: s.id, art: "HTTP", anker: "—", detail: h }); }
@@ -215,7 +221,7 @@ for (const drole of PROFILE) {
     log(`${p} : ${R.filter((x) => x.profil === p).length} relevé(s)`);
   }
 }
-lauf.ende = new Date().toISOString(); lauf.befunde = R; server.close();
+lauf.ende = new Date().toISOString(); lauf.befunde = R; lauf.info_schrift_unter_12px = info; server.close();
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(lauf, null, 1));
 const md = ["| Profil | Écran | Ancre V2 | Relevé | Détail |", "|---|---|---|---|---|", ...R.map((x) => `| ${x.profil} | ${x.schirm} | ${x.anker} | ${x.art} | ${String(x.detail).replace(/\|/g, "/").slice(0, 220)} |`)].join("\n");
 if (arg("md")) fs.writeFileSync(arg("md"), md + "\n");
