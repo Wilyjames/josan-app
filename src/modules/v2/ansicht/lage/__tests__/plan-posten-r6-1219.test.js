@@ -66,10 +66,10 @@ const KOPF = { rechnungsId: "rechnung-0eadecafeb2271a1", von: "2026-12-14", bis:
 describe("R-8 · Experte : « Stand TT.MM.JJJJ, hh:mm » au lieu de l'id", () => {
   it("echte AN : l'heure du calcul (Berlin), l'id seulement en donnée", () => {
     karte(ECHT);
-    expect(rechnungStand(MIN)).toBe("Stand 19.12.2026, 08:40");
-    expect(rechnungStand(null)).toBe("Stand nicht gelesen");
+    expect(rechnungStand(MIN)).toBe("angezeigt 19.12.2026, 08:40");
+    expect(rechnungStand(null)).toBe("angezeigt: nicht gelesen");
     const ex = experte({ kopf: KOPF, kopie: false, rechnungAm: MIN });
-    expect(ex.version).toBe("Stand 19.12.2026, 08:40");
+    expect(ex.version).toBe("angezeigt 19.12.2026, 08:40");
     expect(ex.rechnungId).toBe("rechnung-0eadecafeb2271a1");
     expect(experte({ kopie: true }).version).toBe("Kopie · Referenz 17.2 (erfunden)");
   });

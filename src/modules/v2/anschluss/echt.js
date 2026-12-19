@@ -10,7 +10,7 @@
 import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7b : clé echte_daten AN → aucun mot « Kopie » */   // HOTFIX N1 (AUDIT-NOMS) : pose la porte des noms de sicht.js (fix:v2_namen_verdikt_1219 ; AUS : rien)
 import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/index.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
-import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel } from "../../../lib/funktionen.js";   /* R2 (19.12) : écriture officielle des fonctions */
+import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";   /* R2 (19.12) : écriture officielle des fonctions */
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
@@ -183,10 +183,15 @@ export function anzeigeEcht(v, a, bedarf = null, l = null) {
     engagementId: v.engagementId, segment: v.segment ? { ...v.segment } : null,
     // « Quelle nicht gelesen: … » : les pastilles de sources le disent déjà, une fois
     gruende: m.gruende.filter((g) => g.code !== "QUELLE_NICHT_GELESEN").map((g) => g.text), fehlend: m.fehlend.map((f) => `${f.anzahl} × ${f.funktion}`), quellen: { ...m.quellen },
-    tag: segmentText(v.segment), team: b ? `Team ${b.posten.map((p0) => funktionsLabel(p0.funktion)).join(" + ")}` : "",   /* R2 (COORD) : « Team 300 RV + 100 SI », l'écriture officielle */ zeile: zustandZeile(m),
+    tag: segmentText(v.segment), team: b ? `Team ${b.posten.map((p0) => funktionR2(p0.funktion)).join(" + ")}` : "",   /* R2 (COORD) : « Team 300 RV + 100 SI », l'écriture officielle */ zeile: zustandZeile(m),
     ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}), ...(v.detail && Array.isArray(v.detail.teams) ? { planTeams: v.detail.teams.map((t) => ({ posten: (Array.isArray(t && t.posten) ? t.posten : []).map((x) => ({ fest: !!(x && x.fest === true) })) })) } : {}),   // R2 R-6 : le plan de la Schicht pour la Lage (drapeaux « tenu par le plan » seulement, aucun nom)
   };
 }
+// SELBST (19.12, revue du delta R2) : aucun id ni code brut en texte. Tout ce fichier ne tourne que sous concept:v2_echte_daten_1217
+// (AUS : rien n'est calculé) ; le funktionsLabel commun n'est PAS changé (il sert hors V2).
+export const EINE_PERSON = "eine Person";
+/** La fonction dans l'écriture officielle « 100 SI » ; un code hors catalogue → « eine Funktion » (jamais le code brut). */
+export const funktionR2 = (code) => (FUNKTIONS_KATALOG.some((f) => f.code === String(code)) ? funktionsLabel(code) : "eine Funktion");
 const inWoche = (l) => (v) => l.woche.has(v.engagementId);
 const zeitOrdnung = (x, y) => (x.segment ? x.segment.von : 0) - (y.segment ? y.segment.von : 0) || (x.baustelle < y.baustelle ? -1 : 1);
 
@@ -200,7 +205,7 @@ export function echteVerdikte(stand, opt = {}) {
 export function echterPlan(stand, opt = {}) {
   const l = lauf(stand, opt);
   const { a, von, bis, r } = l;
-  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
+  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || EINE_PERSON]));   // SELBST (19.12) : jamais l'id en texte
   const zeilen = a.eingabe.bedarfe.filter(inWoche(l)).sort((x, y) => x.segment.von - y.segment.von || (x.baustelle < y.baustelle ? -1 : 1)).map((b) => {
     const v = r.verdikte.find((x) => x.engagementId === b.engagementId);
     // la case montre le PLAN (qui y est inscrit), jamais la proposition du moteur : le verdict dit si elle tient
@@ -208,7 +213,7 @@ export function echterPlan(stand, opt = {}) {
     const posten = [];
     for (const p of b.posten) for (let k = 0; k < p.anzahl; k += 1) {
       const z = im.filter((x) => x.rolle === p.funktion)[k];
-      posten.push({ key: `${p.funktion}-${k}`, funktion: p.funktion, wer: z ? anzeige.get(z.ressourceId) || z.ressourceId : null });
+      posten.push({ key: `${p.funktion}-${k}`, funktion: p.funktion, wer: z ? anzeige.get(z.ressourceId) || EINE_PERSON : null });
     }
     return { id: b.engagementId, baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment), posten, verdikt: v ? anzeigeEcht(v, a, b, l) : null };
   });
@@ -239,12 +244,12 @@ function doppelbelegungenRechnen(l) {
 export const doppeltKonflikte = ({ r, woche }) => r.konflikte.filter((k) => k.code === "DOPPELT_EINGEPLANT" && k.engagementIds.length >= 2
   && (!woche || k.engagementIds.some((id) => woche.has(id))));
 export function doppeltFall({ a }, k) {
-  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
+  const anzeige = new Map((a.eingabe.ressourcen || []).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || EINE_PERSON]));   // SELBST (19.12) : jamais l'id en texte
   const ids = k.engagementIds.slice(0, 2);
   const t = koennenTeilen(a.eingabe, { ressourceId: k.ressourceId, engagementIds: ids });
   const bed = ids.map((id) => a.eingabe.bedarfe.find((b) => b.engagementId === id));
   return {
-    person: anzeige.get(k.ressourceId) || k.ressourceId, ressourceId: k.ressourceId, zeit: segmentText(k.segment),
+    person: anzeige.get(k.ressourceId) || EINE_PERSON, ressourceId: k.ressourceId, zeit: segmentText(k.segment),
     baustellen: bed.map((b) => (b ? txt(b.baustelle) : "—")), antwort: t.antwort, satz: t.text,
     verdikte: t.gemeinsam.verdikte.map((v) => anzeigeEcht(v, a)),   // la question « et si » est une question de personnel
   };

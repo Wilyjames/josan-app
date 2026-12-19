@@ -11,10 +11,10 @@
 //  Lecture seule : aucun bouton n'écrit, n'envoie, ne réserve ni n'affecte.
 // ============================================================
 import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js";
-import { tt } from "../../../i18n.js"; import { funktionsLabel } from "../../../lib/funktionen.js";   /* R2 (19.12, COORD) : la fonction dans son écriture officielle « 100 SI » */
+import { tt } from "../../../i18n.js";   /* R2 (19.12, COORD) : la fonction dans son écriture officielle « 100 SI » (funktionR2, echt.js) */
 import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
-import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "./echt.js";
+import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise, funktionR2 } from "./echt.js";
 import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
 import { useLeser } from "./leserHook.js";
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
@@ -55,7 +55,7 @@ export function EchtWochenplan() {
                 <tr key={r.id} data-engagement={r.id}>
                   <td>
                     <b style={{ display: "block", marginBottom: ".25rem" }}>{r.baustelle} · {r.zeit}</b>
-                    {r.posten.map((p) => <span key={p.key} className="v2e-slot" {...(p.wer ? {} : { "data-offen": "" })}>{funktionsLabel(p.funktion)} · {p.wer || tt("offen")}</span>)}
+                    {r.posten.map((p) => <span key={p.key} className="v2e-slot" {...(p.wer ? {} : { "data-offen": "" })}>{funktionR2(p.funktion)} · {p.wer || tt("offen")}</span>)}
                     <VerdiktChip v={r.verdikt} onClick={() => setAuf(auf === r.id ? null : r.id)} offen={auf === r.id} />
                   </td>
                 </tr>
@@ -65,11 +65,11 @@ export function EchtWochenplan() {
         ) : <Leer text="In dieser Woche ist keine Schicht mit Uhrzeit geplant." />}
         {z && z.verdikt ? (
           <VerdiktBlock v={z.verdikt} titel={`${z.baustelle} · ${z.zeit}`}>
-            <span className="v2e-id" data-v2-kennung={z.verdikt.id}>{z.verdikt.kurz}</span>{/* R2 R-3 (19.12) : plus de « Dieselbe Kennung wie in der Lage » à l'écran ; l'id reste pour les liens, masquée par V2E_ECHT_CSS */}
+            <span className="v2e-id" data-v2-kennung={z.verdikt.id} />{/* R2 R-3 (19.12) : plus de « Dieselbe Kennung wie in der Lage » à l'écran ; SELBST (19.12) : la Kennung seulement en attribut, jamais en texte */}
             {z.verdikt.v1 ? <p className="v2e-leise" data-v2-v1="">{tt(z.verdikt.v1)}</p> : null}
             <SignalMarken stand={stand} engagementId={z.id} profil={L.profil} />
           </VerdiktBlock>
-        ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund, Quellen, und dieselbe Kennung wie in der Lage.")}</p> : null}
+        ) : d.zeilen.length && !d.verweigert ? <p className="v2e-leise">{tt("Tippe ein Verdikt an: Grund und Quellen.")}</p> : null}
         {d.buero && d.buero.verdikte && d.buero.verdikte.length ? (
           <details data-v2-buero="">
             <summary>{tt("Büro · Funktion je Tag")}</summary>

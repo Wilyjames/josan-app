@@ -37,9 +37,10 @@ export function planZugeteilt(mitZeit, std) {
 }
 
 // R2 R-8 (19.12, COORD) : aucun id technique visible, volet Experte compris. Sous echte AN, « Version » dit l'heure du calcul
-// (Berlin) : « Stand TT.MM.JJJJ, hh:mm » ; l'id de la Rechnung reste dans un data-attribut. Heure inconnue → « Stand nicht gelesen ».
+// (Berlin) : « angezeigt TT.MM.JJJJ, hh:mm » (SELBST 19.12, jadis « Stand ») ; l'id de la Rechnung reste dans un data-attribut.
+// SELBST (19.12) : cette heure est celle de l'AFFICHAGE (Date.now à l'arrivée du calcul), pas une heure lue dans kopf → « angezeigt », pas « Stand ».
 export function rechnungStand(minute) {
-  if (!Number.isInteger(minute)) return "Stand nicht gelesen";
+  if (!Number.isInteger(minute)) return "angezeigt: nicht gelesen";
   const t = berlinTeile(minute); const [j, m, d] = t.tag.split("-");
-  return `Stand ${d}.${m}.${j}, ${t.uhr}`;
+  return `angezeigt ${d}.${m}.${j}, ${t.uhr}`;
 }
