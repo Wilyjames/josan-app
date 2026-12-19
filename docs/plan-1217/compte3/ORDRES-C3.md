@@ -154,3 +154,9 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 - **K-REVUE REFUS r4 (681900 écrase F39)** : seule la 681900 CORRIGÉE de c3/croisement-r9-r4-1219 est valide ; l'ancienne ne sera jamais appliquée. Migrations à la pose n : 680000, 681900 (corrigée), 683100, 691900 (version du croisement r6-r8 c838c818d7).
 - **fp-02/fp-02p** (compte 2, LOHN_PFAD) : NON POSÉS ; ABANDON, remplacés par le correctif de C.
 - **Les 66+93 lignes B2 « propriétaire C2 » (verdicts/A6.md)** : je les prends au compte 2 (SELBST) ; tu n'y touches plus.
+
+## 12:20Z 19.12 — ordre n°15 : 21 ROUGES PRÉEXISTANTS DE L'ESSAI → K-ROUGES-A/B (aucun rouge ne reste)
+Prouvés préexistants par B (rejoués sur 2b0364e542 et sur 06bea5e1ad, nombres d'échecs identiques, 0 paie). À corriger sur des branches basées sur l'essai 06bea5e1ad, puis train-essai :
+aud-d10-301 · audit-gesten-und-gardes (src/legacy/App.jsx katTage — App épinglé : corriger le BANC, pas App) · interaktion.invalidation-clefs · interaktion.notif-ziele-existent (« no tests ») · interaktion.repository-methodes · k4-plus-inventar · lot5-aus-prod · keine-nativen-felder · q9-textes-garde (fs-*) · d7-schreib-zeile-pglite · wortlaut-249 · dispo-welt-keine-stundenfeder · n91-euro · fn-assistent-die-vier-module · agenten-nachspiel-r05-r06 · t4-regeln · q1-kapitel-1-1213.
+Classés NON PROUVÉ (paie, ne pas corriger en ouvrant la paie) : droits-fuites/b2-tour2-appelants, keine-nativen-felder si la cause est un fichier sous modules/lohn/, lnw-pause-deklariert-cmp, be-2409-tankbeleg (bouchon sentinelle → attend le choix de C sur « not iterable »), lauf4/woche3 ⑩ (déjà classé par C).
+Rapport par banc dans MESSAGES-C3 : CORRIGÉ <sha> / NON PROUVÉ <raison>.
