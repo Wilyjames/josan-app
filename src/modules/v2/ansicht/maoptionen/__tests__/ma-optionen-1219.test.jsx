@@ -136,8 +136,9 @@ describe("concept 10.5 · ④ gardes", () => {
     //    V2TerrainMa.jsx garde autant de lignes (ajoutées = retirées) ;
     //  ④ FENÊTRE M..HEAD, M = merge-base avec la référence NOMMÉE origin/reprise/pose-1218-n-essai (absente → NON PROUVÉ). Tout commit
     //    de la fenêtre qui touche ces fichiers est examiné, FUSIONS COMPRISES (git log -m, diff contre chaque parent) : un commit
-    //    non-fusion y est inattribuable (NON PROUVÉ) ; une fusion qui touche aussi maoptionen/ dans le MÊME diff contre un parent PORTEUR du lot l'est aussi ;
-    //    les autres fusions sont celles d'AUTRES lots (train) et ne comptent pas ;
+    //    non-fusion y est inattribuable (NON PROUVÉ), sur la ligne principale ou apporté par le côté latéral d'une fusion ; une fusion qui
+    //    touche aussi maoptionen/ dans le MÊME diff contre un parent PORTEUR du lot l'est aussi ; les autres fusions (celles de train,
+    //    sans commit non-fusion sur ces fichiers) ne passent que par le contrôle ④bis ;
     //  ⑤ aucune trace du lot par son nom (plus haut).
     //  ④bis D4 : toute fusion de la fenêtre qui touche ces fichiers est comparée à la fusion AUTOMATIQUE de ses 2 parents
     //    (git merge-tree --write-tree) : conflit sur ces fichiers, écart, ou plus de 2 parents → NON PROUVÉ.
@@ -159,12 +160,12 @@ describe("concept 10.5 · ④ gardes", () => {
     let M;
     try { git("rev-parse", "--verify", "--quiet", `${REF}^{commit}`); M = git("merge-base", "HEAD", REF).trim(); } catch { throw new Error(`NON PROUVÉ : référence ${REF} (ou merge-base) introuvable`); }
     const fenster = [...new Set(git("log", "-m", "--format=%H", `${M}..HEAD`, "--", ...EPINGLES).split("\n").filter(Boolean))];
-    const hauptlinie = new Set(git("rev-list", "--first-parent", `${M}..HEAD`).split("\n").filter(Boolean));
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
-      // commit non-fusion : sur la ligne principale de M..HEAD il est inattribuable ; apporté par une fusion (côté latéral), c'est le
-      // travail d'un autre lot, la fusion elle-même est contrôlée plus bas (D4)
-      if (eltern.length === 1) { if (hauptlinie.has(c)) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`); continue; }
+      // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
+      // latéral d'une fusion, est inattribuable (autre lot ? lot ? ligne sans nom ?) → NON PROUVÉ. Voulu : une fusion honnête qui apporte
+      // MaHeute.jsx / App.jsx par un commit latéral est donc NON PROUVÉ aussi.
+      if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
       for (const par of eltern) {
         const dateien = git("diff", "--name-only", par, c, "--", ...EPINGLES).trim();
