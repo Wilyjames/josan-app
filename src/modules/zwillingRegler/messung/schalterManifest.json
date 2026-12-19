@@ -1,7 +1,7 @@
 {
  "methode": "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
- "schalter": 1254,
- "mitFiche": 1222,
+ "schalter": 1256,
+ "mitFiche": 1224,
  "ohneFiche": [
   "fab091d339",
   "01f3b4c39a",
