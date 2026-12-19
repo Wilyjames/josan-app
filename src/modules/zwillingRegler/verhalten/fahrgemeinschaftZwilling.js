@@ -12,13 +12,13 @@
 //   · les propositions ouvertes (pas encore confirmées) → le meilleur compromis de km, en tête.
 //  Aucun montant (les km seulement), aucune donnée de santé (le motif d'une absence n'est pas lu).
 // ============================================================
-import { fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js";
+import { fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E2 fix:namen_ohne_id_1219
 
 const HORIZONT = 14;
 const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 const norm = (s) => String(s || "").trim().toLowerCase();
-const nameVon = (p) => (p && (p.name || p.maId)) || "";
+const nameVon = (p) => (p && (p.name || p.maId)) || ""; const nameZeigen = (p) => (ohneIdAn() && p && !p.name && p.maId ? "eine Person" : nameVon(p));   // E2 : l'appariement garde nameVon, l'affichage jamais une maId (clé AN)
 const km = (n) => `${Math.round(+n || 0)} km`;
 
 /** Le Befund. `weeks` : le plan ; `fahrgemeinschaften` : les groupes confirmés ; `vorschlaege` : les propositions. */
@@ -32,11 +32,11 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
   const benutzt = new Set();
   for (const fg of (Array.isArray(fahrgemeinschaften) ? fahrgemeinschaften : []).filter((f) => f && imFenster(f.datum) && ["Bestätigt", "Problem"].includes(f.status))) {
     const raus = new Map();
-    for (const [wer, a] of Object.entries(fg.absagen || {})) raus.set(norm((a && a.name) || wer), { name: (a && a.name) || wer, warum: "kann nicht mitfahren" });
+    for (const [wer, a] of Object.entries(fg.absagen || {})) raus.set(norm((a && a.name) || wer), { name: (a && a.name) || (ohneIdAn() ? "eine Person" : wer), warum: "kann nicht mitfahren" });
     const eintraege = planAm(fg.datum);
     if (eintraege) for (const p of fgPlanGeaendert(fg, { eintraege })) {
       const n = (/^Fahrer (.+?) ist nicht mehr/.exec(p.text) || /^(.+?) ist nicht mehr eingeplant/.exec(p.text) || [])[1] || "";
-      if (n && !raus.has(norm(n))) raus.set(norm(n), { name: n, warum: "nicht mehr eingeplant", fahrer: p.typ === "fahrer_ausgefallen" });
+      if (n && !raus.has(norm(n))) raus.set(norm(n), { name: ohneIdAn() && [fg.fahrer, ...(fg.mitfahrer || [])].some((x) => x && !x.name && x.maId === n) ? "eine Person" : n, warum: "nicht mehr eingeplant", fahrer: p.typ === "fahrer_ausgefallen" });
     }
     if (!raus.size) continue;
     neu++;
@@ -48,9 +48,9 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
     const wer = [...raus.values()].map((r) => `${r.name} ${r.warum}`).join(" · ");
     zeilen.push({
       key: fg.id || `${fg.datum}|${fg.baustelle}`, tag: kurz(fg.datum), klein: fahrerRaus ? "Fahrer fällt aus" : "Gruppe neu",
-      wer: fg.baustelle || "Fahrgemeinschaft", was: `Fahrer ${nameVon(fg.fahrer) || "—"}`,
-      grund: v ? `${wer} → neu: Fahrer ${nameVon(v.fahrer)}${v.kmErsparnis ? `, spart ${km(v.kmErsparnis)}` : ""}` : fahrerRaus ? `${wer} → Gruppe neu zusammensetzen` : `${wer} → Platz frei, Fahrer ${nameVon(fg.fahrer)} bleibt`,
-      warum: [bleiben.length ? `Zu informieren: ${bleiben.map(nameVon).join(", ")}` : "Niemand bleibt in der Gruppe.", v ? `Vorschlag aus dem aktuellen Plan: ${1 + (v.mitfahrer || []).length} Personen` : fahrerRaus ? "Kein Vorschlag mit verfügbarem Fahrer für diesen Tag." : "Der freie Platz kann neu vergeben werden."],
+      wer: fg.baustelle || "Fahrgemeinschaft", was: `Fahrer ${nameZeigen(fg.fahrer) || "—"}`,
+      grund: v ? `${wer} → neu: Fahrer ${nameZeigen(v.fahrer)}${v.kmErsparnis ? `, spart ${km(v.kmErsparnis)}` : ""}` : fahrerRaus ? `${wer} → Gruppe neu zusammensetzen` : `${wer} → Platz frei, Fahrer ${nameZeigen(fg.fahrer)} bleibt`,
+      warum: [bleiben.length ? `Zu informieren: ${bleiben.map(nameZeigen).join(", ")}` : "Niemand bleibt in der Gruppe.", v ? `Vorschlag aus dem aktuellen Plan: ${1 + (v.mitfahrer || []).length} Personen` : fahrerRaus ? "Kein Vorschlag mit verfügbarem Fahrer für diesen Tag." : "Der freie Platz kann neu vergeben werden."],
       ton: fahrerRaus ? "rot" : "orange", rang: fahrerRaus ? 0 : 1,
     });
   }
@@ -59,7 +59,7 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
   for (const v of [...offen].sort((a, b) => (+b.kmErsparnis || 0) - (+a.kmErsparnis || 0)).slice(0, 3)) {
     zeilen.push({
       key: `v|${v.datum}|${v.baustelle}|${nameVon(v.fahrer)}`, tag: kurz(v.datum), klein: "bester Kompromiss",
-      wer: v.baustelle || "Baustelle", was: `Fahrer ${nameVon(v.fahrer)} + ${(v.mitfahrer || []).length}`,
+      wer: v.baustelle || "Baustelle", was: `Fahrer ${nameZeigen(v.fahrer)} + ${(v.mitfahrer || []).length}`,
       grund: `spart ${km(v.kmErsparnis)} gegenüber Einzelfahrten`, warum: [`${km(v.kmReferenz)} einzeln, ${km(v.kmFahrgemeinschaft)} gemeinsam`], ton: "info", rang: 2,
     });
   }
