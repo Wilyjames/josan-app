@@ -13,7 +13,7 @@ const WURZEL = path.resolve(new URL("../../..", import.meta.url).pathname);
 const DATEIEN = execFileSync("git", ["ls-files", "src"], { cwd: WURZEL, encoding: "utf8" }).split("\n")
   .filter((f) => /\.(m?js|jsx|tsx?)$/.test(f) && !/__tests__|\.test\.|\.spec\./.test(f));
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".ts", ".tsx", "/index.js", "/index.jsx", "/index.ts"];
-const gibt = (abs) => ENDUNGEN.some((e) => existsSync(abs + e) && statSync(abs + e).isFile());
+const gibt = (abs) => ENDUNGEN.some((e) => __fsRoh.existsSync(abs + e) && __fsRoh.statSync(abs + e).isFile());   // C 1219d : résoudre un import = vérifier un NOM (jamais lu), hors gardeFsStreng
 
 // Le greffon « typescript » seulement pour .ts/.tsx : sous lui, Babel applique la règle TS « export { X } avant
 // l'import de X = non défini » — or en JavaScript (ESM) les imports sont hissés et `export { X }; import { X } …`

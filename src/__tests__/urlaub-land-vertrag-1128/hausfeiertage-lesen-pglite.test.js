@@ -75,6 +75,7 @@ describe("④ lecture seule ; droits d'exécution", () => {
     expect(f).toEqual({ v: "s", d: true, a: true, n: false });
   });
   it("le rejeu ne change rien", async () => {
-    expect(await code(db.exec((await import("node:fs")).__anwenden(() => readFileSync("supabase/migrations/20261128420000_urlaub_hausfeiertage_lesen.sql", "utf8"))))).toBe("ok");
+    const __fsMod = await import("node:fs");
+    expect(await code(db.exec(__anwenden(() => __fsMod.readFileSync("supabase/migrations/20261128420000_urlaub_hausfeiertage_lesen.sql", "utf8"))))).toBe("ok");
   });
 });
