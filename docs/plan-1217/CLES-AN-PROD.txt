@@ -1,4 +1,4 @@
-# Clés AN en prod (read_from = "an"), lu le 2026-12-19T08:07Z, PROD 5ad3b1a410
+# Clés AN en prod (read_from = "an"), lu le 2026-12-19T09:10Z, PROD 21309d3a82 (1231 clés)
 abschluss:lohnkosten_beim_abschluss
 abschluss:monat_veraendert_hinweis
 abschluss.durchfuehrung_pflicht
@@ -221,6 +221,10 @@ fix:leser_akteur_1218
 fix:material_gsmr_1218
 fix:netz_lesen_ohne_stamm_1213
 fix:nur_hauptprofil_1213
+fix:planspiel_keine_fakezahlen_1219
+fix:planspiel_laufend_null_1219
+fix:planspiel_null_1218
+fix:planspiel_probe_fest_1219
 fix:planungspanel_1218
 fix:profile_alle_1217
 fix:profile_sicht_1216
