@@ -36,7 +36,7 @@ describe("clé AUS : D-2 à l'identique", () => {
     schalterLeserSetzen(() => D2);
     const html = alle();
     expect((html.match(/data-frage=/g) || []).length).toBe(6);
-    expect(html).toMatch(/data-ziel-anker="v2.ergebnis" disabled=""/);
+    expect(html).toMatch(/<span class="v2e-knopf" data-klein="" data-ziel-anker="v2.ergebnis" aria-disabled="true">/);
   });
 });
 
