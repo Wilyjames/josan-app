@@ -1081,3 +1081,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:09 | c2 I150o | reprise/c2-seul-vsk-a-1219 @ 6868796b28 | SÉCURITÉ inverse_sicht : sans conflit sur f6a860c6f8 |
 | 09:09 | c2 I165b | reprise/c2-plan-allumage-prod-1219 @ 363aeba13e | plan d'allumage prod A→E |
 | 09:10 | c2 I160j | reprise/c2-besoins-i160j-1219 @ 16c30f5df8 | PAIE_NAME /i : patchs 01 (C) + 02 (c2) même train |
+| 09:13 | c2 I167d | reprise/c2-seul-vsk-r45-r58-1219 @ 22e8d76059 | R58 prouvé à l'écran (FgEcht, Chromium 6/6, 0 paie) ; BESOIN C1 patchs 01 + 03 hôte |
