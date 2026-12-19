@@ -1,12 +1,12 @@
 # État V2-RECETTE (session_016ocQJarDNJwT9T71E5Qs6N)
 
-Mis à jour : 19.12.2026 ~02:55 UTC (03:55 Berlin) — horloge de la machine
+Mis à jour : 19.12.2026 ~03:30 UTC (04:30 Berlin) — horloge de la machine
 
-## PRÉSENT — LOT DROITS PAR NOM DE RÔLE (ordre COORD, ROUGES 24 Stellen) : branche reprise/rollen-recht-1219 depuis 88ae62f970
+## PRÉSENT — LOT DROITS PAR NOM DE RÔLE LIVRÉ : PRÊT reprise/rollen-recht-1219 @ b2872c8f52 (ls-remote vérifié) · migration 20261219610000_rollen_recht_1219.sql (COORD l'applique)
 - Mesuré en PGlite (toutes migrations) : BUERO / PLANSPIEL_PROFILE / RUECK_BUERO_PROFILE / PROFILE = zwilling_buero_profile() = porteurs de mitarbeiter.select → « tor bestehend » (banc ①). LEITUNG = sonder.vollzugriff ; BETRAEGE_STANDARD = sonder.gewinn_sehen ; GELD_PROFILE, AUFTRAG_LESER, VOLLER_BLICK : aucun droit de même ensemble → 3 droits NEUFS (migration 20261219610000, catalogue + saat 1:1 ; l'Administrator les reçoit par trg_rechte_katalog_nachziehen, signalé à COORD).
 - Code : src/lib/rollenRecht1219.js (clé fix:rollen_recht_1219, AUS = liste.includes à l'octet), 11 appels (kern, quartiere, zentrale, appDaten:44, sicht, geldAuftrag ×4, mz, rahmen). Bestand : 8 neuves de 88ae classées (rueckRecht tor bestehend ; audit12 LEITUNG_OBEN zuordnung ; MANUELL kein_recht). SQL zwilling_buero_offen_lesen l.23-24 : filtre qui exclut la paie, kein_recht, inchangé.
 - Banc src/__tests__/rechte/rollen-recht-1219.test.js 27/27 ; faux build 162 assets 0 hôte ; générés à jour. Pré-existants sur 88ae (pas de ma main) : REGISTRE-LIVRAISON.md périmé, LIENS périmé (mon delta = horodatage), chiffres-einsatz-1215 (useC2Quellen.js 144 ≠ 143, 9e4af07e67 compte 2).
-- Prochain : fin de la série UTC + Berlin (292 fichiers), commit, push, ls-remote, PRÊT.
+- Série 292 × UTC + Berlin : rouges tous hérités de 88ae, sauf la garde datée audit-10-4 (mz/**, déjà rouge) et rollen-inventar-wache ① (6 audit12 → #115). sicht.js garde une recopie de la lecture (feuille). Les branches anciennes du 12–16.12 sont passées à RACCORD (COORD 03:38Z).
 
 ## PRÉSENT — A33 LIVRÉ : recette R01–R60 pose n, reprise/recette-pose-n-1219 @ 41ebcaa173 (accepté par COORD ; R33 595600 → compte 2).
 
