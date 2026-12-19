@@ -134,3 +134,26 @@ Chiffres (wache stricte, 0 refus) : 14/14 UTC, 14/14 Europe/Berlin (11 d'origine
 Contre-épreuve par mutation (1 ligne du lot : `selbstLesen.js` l.23 `v2SelbstLesenAn = () => true`, puis restauré) : 2 rouges / 14
 (① AUS octet ; « clé AUS : rien lu, rien chargé »), en UTC ET en Berlin. Avant non adapté : rouge DANS le banc (test ajouté, vert = la
 contre-épreuve tient).
+
+## Ajout COORD3 (23:07Z) : fusion en avant de 437ee538df (prod partie 3) et `ohne-id-null-prod3-1219.test.jsx`
+
+Fusion : 437ee538df (train 5) fusionné en avant (fils direct). 1 conflit, dans la fiche `concept-v2-ohne-id-null-1219.md` : les deux côtés
+avaient ajouté en fin de fichier. Résolu en gardant les deux textes (ma ligne R3 d'abord, puis la section prod partie 3). 0 autre fichier.
+
+prod3 sur le train : « NON PROUVÉ : bloc trouvé 0 fois », 19 non exécutés. Adapté, choix A, comme prod et prod2 :
+- liste fermée = blocs du TRAIN (Warum.jsx l.79, V2TerrainLeitung.jsx l.56 : import { kennungText, kennungTitel } ;
+  title={kennungTitel(…)}>{kennungText(…)}) ; mêmes assertions ;
+- D14 train : « title inchangé » (prod) → « title retiré » (②) ; ④ NOUVEAU infobulle : 0 title d'id sur chaque vue (warumOffen, warumZu,
+  terrain) ; couverture = l'avant AN montre un title d'id (warumOffen, terrain) ; AUS : le title porte l'id ; contre-épreuve kennungTitel = identité.
+
+| Assertion prod3 | Où (même banc) |
+|---|---|
+| test 0 (blocs 1 fois, doublé/absent) | test 0, liste du train |
+| ① AUS ×6 × echte AUS/AN, 3 vues == avant ; vues couvertes montrent la Kennung | ①, inchangé |
+| ② AN 0 fuite par vue ; == avant − texte .v2e-id | ②, inchangé (le title part aussi) |
+| ② « title inchangé » (D14 prod) | REMPLACÉ par D14 train (② et ④) |
+| ③ contre-épreuves (avant AN fuit ; kennungText identité ; mutant AUS) | ③, inchangé |
+
+Chiffres : 23/23 UTC, 23/23 Europe/Berlin (19 + 4), 0 refus.
+Mutations (restaurées) : kennungText = identité → 2 rouges / 23, fuite sur warumOffen et terrain ; kennungTitel = identité → 4 rouges / 23,
+title d'id sur warumOffen et terrain. Mêmes chiffres en UTC et en Berlin.
