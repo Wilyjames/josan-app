@@ -1,3 +1,5 @@
+> **BESOIN COORD2 : décision d'application** — 2 migrations récupérées, jamais appliquées : `supabase/migrations/20261219630000_selbst_recht_1219.sql` et `20261219640000_selbst_eigene_1219.sql` (inverses dans `supabase/rollback/`). NACH de `vertretung-pglite.test.js` non touchée (décision COORD3).
+
 # C2-RECUP-1219 — les 55 lignes « RÉCUPÉRER » (A-C2-RECUP, compte 3, ordre n°25)
 
 Branche `c3/c2-recup-1219`, depuis la tête de `origin/reprise/pose-1218-n-essai` (caf66bc093). Source des verdicts : `reprise/selbst-a6-c2-1219` @c78cfb7f0f.
@@ -68,3 +70,12 @@ Refus de la wache : 0 pour les bancs sans mention ; 150 refus pour les bancs qui
 | 53 | `v2-raccord-ma-recette-1218` @ `70b925367d` | 3 repris, 1 divergents gardés en .txt (docs/c3/c2-recup-1219-versions/) | `ma-panel-staging-trocken.test.js` : ROUGE 12/13 UTC + 12/13 Berlin — cause : parcours à sec, 2 étapes ROT (fiche non créée « Test Recette », Geburtstag non écrit) ; 150 refus, tous via indexBauen |
 | 54 | `v2-visuel-1219` @ `0d782d31c9` | 2 repris | docs/scripts/données seulement, aucun banc nouveau (scripts non lancés) |
 | 55 | `vitesse4-1218` @ `0bf5ad77a2` | 18 repris, 1 déjà dedans, 3 divergents gardés en .txt (docs/c3/c2-recup-1219-versions/) | docs/scripts/données seulement, aucun banc nouveau (scripts non lancés) |
+
+## Corrections COORD3 (14:34Z) — fichiers retirés de la suite, rangés en `.txt`
+Rangés dans `docs/c3/c2-recup-1219-versions/_retires/` (nom = chemin avec `__`), fichier absent de la branche (ou remis à la version de l'essai quand il y existait déjà) :
+- **Scripts qui appellent un interdit** (`welt.mjs`, `messung-schalter-manifest`, boot-bank/PGlite) : `faux-verts-1219/fv-bank-lib.mjs`, `fv-faelle.mjs`, `kette-bestaetigt-1219/prod.mjs`, `quellen-1218/null-statt-0.mjs` (remis à l'essai), `recette-an-c1-1218/klick-ma.mjs`, `klick-r2.mjs` (remis à l'essai), `terrain-namen-1219/namen.mjs`, `visuel-v2-1219/visuel.mjs` (remis à l'essai), `nachprod-r2/nachprod-r2.mjs`.
+- **`c2-sicht-ma/pruefen.mjs`** : remis à la version de l'essai ; la version de la branche est en `.txt`. Ce qu'il lit : fermeture des imports de src par `git show`/`git ls-files` depuis les racines MA, avec un filtre de noms de paie (`/(^|\/)lohn/i` ancré au début de segment + liste de noms) — pas de /lohn/i sur le chemin entier, donc rangé.
+- **Bancs PGlite** (NON PROUVÉS, hors train) : `c2-403-erschoepft`, `c2-migrations-aller-retour-1219-pglite`, `sicht-ma-pglite`, `r35-ohne-browser-pglite`, `dossier-r6-zwei-tabs-pglite`.
+- **7 bancs ROUGES, hors train rouges** (la cause est dans le banc, pas affaiblie) : `empfehlung.test.js` (2 fiches §2bis non conformes), `lektion-libelle-1219` et `voreinstellung-1219` (libellé « Revision » : src de 403-relance-n2-1219c, À TRANCHER), `ma-optionen-1219` (MaHeute.jsx pas octet-égal), `langsam-daumen-1219-chromium` (cible pouce 2,25 rem < 2,75 : aucune preuve que l'essai l'ait voulu), `sicht-ma-delta`, `ma-panel-staging-trocken`.
+- **`c2-garde-hotes-1219`** : lit lui-même des chemins /lohn/i (ligne 58) ; rangé.
+Les 11 bancs PROUVÉS restent dans la branche.

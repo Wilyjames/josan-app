@@ -11,14 +11,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, vi } from "vitest";
-// I170b (C2, 19.12.2026) : banc PROUVABLE sous scripts/paie-garde.wache.mjs — lib/roles.js importe kontoProfile de lib/lohnKontoProfile.js
-// (paie, jamais lue) ; fabrique par nom, le vrai fichier n'est pas chargé. roles.js ne l'appelle que pour le domaine « lohn »
-// (darfSchreiben, bereich === "lohn"), que ce banc n'interroge pas. data/backendFlag.js (via lib/frische.js) dépose deux sources de paie
-// au chargement (lohnEntscheideQuelle, lohnGruppeQuelleSetzen) : fabriques vides, lohnEntscheidAn = AUS (le standard). Mêmes comptes
-// qu'au bus (pilot-profil 27/27, ma-optionen 11/11), UTC et Berlin, « [wache] 0 paie ».
-vi.mock("../../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (drole) => [drole] }));
-vi.mock("../../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheideQuelle: () => {}, lohnEntscheidAn: () => false }));
-vi.mock("../../../../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -30,11 +22,7 @@ import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const BASIS = "21031e1076";   // origin/reprise/pose-1217-l au départ de la fenêtre
-// I107 ③ : épingles rebasées sur la tête de la pose n essai (5b7489ad20).
-// I170 (19.12, compte 2) : épingle rebasée sur 553798cb01 (REPRISE, R-MA1/R-MA3) — seul commit depuis 5b7489ad20 qui touche
-// MaHeute.jsx (App.jsx inchangé) : WocheKarte lit `ohneId`, posé par maHeute/logic.js seulement sous ma:sicht_nur_ich_1219 ;
-// clé AUS → `ohneId` absent → même HTML (« n Schichten », « frei »). MaHeute.jsx et App.jsx de la tête f6a860c6f8 = 553798cb01.
-const POSE_N = "553798cb01";
+const POSE_N = "5b7489ad20";   // I107 ③ : épingles rebasées sur la tête de la pose n essai
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));

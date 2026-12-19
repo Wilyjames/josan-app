@@ -40,9 +40,7 @@ const R1 = ["concept:v2_dossier_1218", "concept:v2_ausfuehrung_1218", "concept:v
   "concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217"];
 const R2 = ["concept:v2_lage_kopf_details_1218", "concept:v2_lage_gesten_1218", "concept:v2_libellen_1218", "concept:v2_bedingungen_libell_1218",
   "concept:v2_signale_1218", "concept:v2_signal_zustaende_1218", "concept:v2_assistent_1218", "concept:v2_quellen_zeit_1218", "concept:v2_warum_1218"];
-const HOSTS = ["concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217", "concept:v2_ecran_mz_1217",
-  "concept:v2_ecran_terrain_1217", "concept:v2_zwilling_echt_1218", "fix:v2_leitung_kennung_1219",
-  "fix:v2_bestaetigt_ungelesen_1219", "concept:v2_audit_terrain_1218", "concept:v2_terrain_l1_1218", "concept:v2_befund_l2_1218", "concept:v2_ereignisse_r10_1218"];   // COORD 08:13Z
+const HOSTS = ["concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217", "concept:v2_ecran_mz_1217"];
 const R3 = ["concept:v2_zwilling_suite_1218", "concept:v2_ergebnis_1218", "concept:v2_ergebnis_echt_1219", "concept:v2_krise_voll_1218",
   "concept:v2_vergleich_tranche_1218", "concept:v2_ecran_stadt_1217"];
 const MODI_PLUS = ["concept:v2_ecran_modi_1218", "concept:v2_zwilling_reel_1219"];
@@ -181,7 +179,6 @@ async function sitzung(drole, breite) {
   });
 
   const SPUR = /[Ee][Rr][Ff][Uu][Nn][Dd][Ee][Nn]|(^|[^\p{L}])(Kopie|KOPIE)(?![\p{L}])|(Baustellen?|BAUSTELLEN?) [ABC](?![\p{L}\d])|v2·36cd/gmu;
-  const CSS_TEXT = /container-name|container-type|@media|@container|[{}]|:root|(^|[\s;])--[a-z][a-z0-9-]*\s*:/gmu;
   const BETRAG = /\d[\d.]*,\d{2}\s?€|€\s?\d|\d\s?€|\d\s?EUR(?![\p{L}])/gu;
   const NULL = /(^|[^\d.,\p{L}])0(?![\d.,])(\s?[\p{L}%][\p{L}.]*)?/gmu;
   const kontext = (t, i) => t.slice(Math.max(0, i - 40), i + 40).replace(/\s+/g, " ");
@@ -189,8 +186,6 @@ async function sitzung(drole, breite) {
   const pruefen = async (wo) => {
     const m = await messen();
     const rot = (art, detail) => funde.push({ art, wo, detail });
-    for (const x of m.text.matchAll(CSS_TEXT)) rot("CSS-Text sichtbar", `« ${kontext(m.text, x.index)} »`);
-    for (const x of m.text.matchAll(/rechnung-[0-9a-z]{3,}/gu)) rot("Rechnungs-Id sichtbar (R-8)", `« ${kontext(m.text, x.index)} »`);
     for (const x of m.text.matchAll(SPUR)) { const inV2 = m.v2.some((r) => r.text.includes(x[0].trim())); rot("Kopie-Spur", `${inV2 ? "V2" : "V1?"} « ${kontext(m.text, x.index)} »`); }
     for (const r of m.v2) {
       for (const x of r.text.matchAll(BETRAG)) rot(GELD_PROFILE_RECETTE.includes(drole) ? "Betrag (Geld-Recht)" : "Betrag", `@${r.anker} « ${kontext(r.text, x.index)} »`);
