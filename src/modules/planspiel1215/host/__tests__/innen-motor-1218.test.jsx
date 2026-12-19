@@ -64,6 +64,16 @@ describe("⑧ les Baustellen des intérieurs", () => {
     expect(innenBaustellen({ carnet: ["A (erfunden)"] })).toEqual([{ id: "A (erfunden)", name: "A (erfunden)" }]);
     expect(innenBaustellen({ weeks: [] })).toEqual([]);
   });
+  it("bau.1c36798f : une Baustelle connue par un projet actif seulement, après le carnet et le plan ; projet archivé ou supprimé : non", () => {
+    const P = [{ id: "p1", baustellen: ["NORDRING 12 (erfunden)", "Südtor (erfunden)"] }, { id: "p2", archiviert: true, baustellen: ["Alt (erfunden)"] }, { id: "p3", geloescht: true, baustellen: ["Weg (erfunden)"] }];
+    expect(innenBaustellen({ carnet: ["Nordring 12 (erfunden)"], weeks: [], projekte: P })).toEqual([{ id: "Nordring 12 (erfunden)", name: "Nordring 12 (erfunden)" },
+      { id: "Nordring 12 (erfunden)", name: "NORDRING 12 (erfunden)" }, { id: "Südtor (erfunden)", name: "Südtor (erfunden)" }]);
+    expect(innenBaustellen({ projekte: [] })).toEqual([]);
+    expect(innenBaustellen({ projekte: [{ id: "p1", baustellen: ["Südtor (erfunden)"] }] })).toEqual([{ id: "Südtor (erfunden)", name: "Südtor (erfunden)" }]);
+    const q = innenQuellen({ leitstand: { weeks: [], projekte: [{ id: "p1", baustellen: ["Südtor (erfunden)"] }] } }, { baustellenNamen: ["Nordring 12 (erfunden)"] });
+    expect(q.baustellen.map((x) => x.name)).toEqual(["Nordring 12 (erfunden)", "Südtor (erfunden)"]);
+    expect(innenQuellen({ leitstand: { weeks: [] } }, { baustellenNamen: ["Nordring 12 (erfunden)"] }).baustellen.map((x) => x.name)).toEqual(["Nordring 12 (erfunden)"]);
+  });
 });
 
 describe("⑨ ce qu'un clic ouvre", () => {

@@ -210,6 +210,21 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
     }
   }, 600000);
 
+  it("⑩ une Baustelle connue par un projet seulement (« Südtor », bau.1c36798f, relevé innen-abdeckung de PLANSPIEL-3) ouvre son univers", async () => {
+    const { context, page, fehler } = await oeffnen();
+    try {
+      expect(await page.evaluate(() => { const w = window.PL_APP.innen.was("bau.1c36798f"); return w ? w.art : null; })).toBe("innen");
+      expect(await page.evaluate(() => window.PL_SEITE.innen("bau.1c36798f"))).toBe(true);
+      await geladen(page); await page.waitForTimeout(300);
+      const z = await zustand(page);
+      expect(z.h1).toBe("Südtor (erfunden)");
+      expect(z.pfad).toEqual(["Stadt", "Baustellen", "Südtor (erfunden)"]);
+      await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+      expect((await zustand(page)).schicht).toBe(false);
+      expect(fehler).toEqual([]);
+    } finally { await context.close(); }
+  }, 300000);
+
   it("⑨ zoomer au-delà du maximum sur une maison ouvre son univers (AUS : rien ne s'ouvre)", async () => {
     for (const innen of [true, false]) {
       const { context, page, fehler } = await oeffnen({ innen });
