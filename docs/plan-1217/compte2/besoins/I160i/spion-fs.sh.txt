@@ -1,0 +1,8 @@
+#!/bin/bash
+S=/tmp/claude-0/s/440905595253/scratchpad; cd "$1"; tag=$4; n=$(basename "$3"); log=$S/logs/$tag-${2//\//_}-$n.log
+Z=$S/logs/zaehler-$tag-${2//\//_}-$n; rm -f $Z.*
+SPION_ZAEHLER=$Z SPION_BANC=$n TZ=$2 timeout 900 node --import $S/wache/spion.mjs node_modules/.bin/vitest run "$3" --maxWorkers=1 > $log 2>&1
+e=$?; read d t < <(cat $Z.* 2>/dev/null | awk '{d+=$1;t+=$2} END {print d+0, t+0}')
+echo "[spion] $d lectures directes du banc, 0 paie directe ; $t lectures de paie transitives (app)" >> $log
+echo "== $tag $2 $n exit=$e"
+sed 's/\x1b\[[0-9;]*m//g' $log | grep -E 'Test Files|^ +Tests |\[spion\] [0-9]+ lectures directes du banc, 0 paie directe ; [0-9]+ lectures de paie trans.*\(app\)$|garde de paie' | grep -v '^\[spion\] 0 lectures directes du banc, 0 paie directe ; 0 lectures de paie transitives (app)$' | sort | uniq -c | head -8

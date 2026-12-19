@@ -1,0 +1,31 @@
+diff --git a/src/modules/v2/modell/__tests__/verstehen-1219.test.js b/src/modules/v2/modell/__tests__/verstehen-1219.test.js
+index 27cc588347..a6dfc910cf 100644
+--- a/src/modules/v2/modell/__tests__/verstehen-1219.test.js
++++ b/src/modules/v2/modell/__tests__/verstehen-1219.test.js
+@@ -3,7 +3,8 @@
+ // Données fictives, aucun nom réel, aucune écriture. TZ=UTC et TZ=Europe/Berlin : même résultat.
+ import { describe, it, expect, afterEach } from "vitest";
+ import { fileURLToPath } from "node:url";
+-import { dirname, resolve, join, relative } from "node:path";
++import { dirname, resolve, join, relative, sep } from "node:path";
++import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // RÈGLE C1 07:44Z : nom testé AVANT stat/lecture
+ import { readdirSync, readFileSync, statSync } from "node:fs";
+ import { ursacheVerstehen, verstehenText, VERSTEHEN } from "../verstehen.js";
+ import { verbesserungWaehlen, KATEGORIEN } from "../verbessern.js";
+@@ -18,6 +19,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+ 
+ const HIER = dirname(fileURLToPath(import.meta.url));
+ const MODELL = resolve(HIER, ".."), V2 = resolve(MODELL, ".."), SRC = resolve(V2, "../..");
++const istPaie = (p) => { const r = relative(resolve(SRC, ".."), p).split(sep).join("/"); return PAIE_NAME.test(r) || /(^|\/)lohn/i.test(r); };   // jamais vue, jamais lue
+ const S = { von: 100, bis: null };
+ const bz = (von, nach, extra = {}) => beziehung({ von, nach, typ: "haengt_an", segment: S, quelle: "Test", pruefung: "geprueft", ...extra });
+ const E = { art: "ereignis", id: "werkstatt" }, F1 = { art: "fahrzeug", id: "F1" }, F2 = { art: "fahrzeug", id: "F2" }, A = { art: "posten", id: "A-SI" };
+@@ -136,7 +138,7 @@ describe("pureté, paie, clé AUS", () => {
+   });
+   it("AUS = l'app identique à l'octet : aucun fichier de src n'importe verstehen, verbessern ni schalter1219 (hors ce banc)", () => {
+     const alle = [];
+-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };
++    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (istPaie(p)) continue; if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };
+     lauf(SRC);
+     const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && /from\s+["'][^"']*\/(verstehen|verbessern|schalter1219)(\.js)?["']/.test(readFileSync(p, "utf8")))
+       .map((p) => relative(SRC, p));
