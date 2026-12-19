@@ -15,7 +15,7 @@ import { v2SichtbarFuerIch, V2_ECRAN_LAGE } from "../../v2/ansicht/schalter.js";
 let letzte = null;
 
 /** Le résultat de la semaine pour la Lage V2 ; undefined si la Lage n'est pas visible (rien n'est calculé). */
-export function lageWoche(daten, faelle, heute) {
+export function lageErgebnis(daten, faelle, heute) {
   if (!v2SichtbarFuerIch(V2_ECRAN_LAGE)) return undefined;
   if (letzte && letzte.daten === daten && letzte.faelle === faelle && letzte.heute === heute) return letzte.r;
   let r;
@@ -25,4 +25,4 @@ export function lageWoche(daten, faelle, heute) {
 }
 
 /** Bancs seulement : oublie la dernière semaine calculée. */
-export function _lageWocheVergessen() { letzte = null; }
+export function _lageErgebnisVergessen() { letzte = null; }

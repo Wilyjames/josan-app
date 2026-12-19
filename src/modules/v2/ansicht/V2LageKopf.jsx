@@ -9,7 +9,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-/* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT de la semaine arrive par la prop `lage` (hôte Leitstand.jsx, leitstandPremium/lageWoche.js) */
+/* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT de la semaine arrive par la prop `lage` (hôte Leitstand.jsx, leitstandPremium/lageErgebnis.js) */
 import { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "./schalter.js"; import { stammDazu } from "./stammqualitaet/stammHost.jsx";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) ; « Vom Büro zu erfassen » (concept:v2_stammqualitaet_1219 AUS : l'élément tel quel) */
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
