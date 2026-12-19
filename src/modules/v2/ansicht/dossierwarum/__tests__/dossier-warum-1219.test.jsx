@@ -154,9 +154,10 @@ describe("④ gardes", () => {
     expect(diffFremd(d, ECHT_KOMPLEMENTE)).toEqual([]);
   });
   it("fichiers épinglés et styles.js identiques au point de départ commun avec l'essai (0 ligne +/-, aucun sha)", () => {
-    const EPINGLES = ["src/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*", ":(glob)src/**/V2MeinZwilling.jsx"];
+    const EPINGLES = [":(glob)src/**/App.jsx", "src/styles.js", ":(glob)src/**/AssistentFrage*", ":(glob)src/**/ZwillingModulBand*", ":(glob)src/**/MeinZwilling.jsx", ":(glob)src/**/LeitstandPremium*", ":(glob)src/**/planZwilling*", ":(glob)src/**/NetzCockpit*", ":(glob)src/**/KraftstoffLeitstand*", ":(glob)src/**/PlanspielTor*", ":(glob)src/**/V2MeinZwilling.jsx"];
     const dateien = execFileSync("git", ["ls-files", "--", ...EPINGLES], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter((f) => f && !/lohn/i.test(f));
     expect(dateien.length).toBeGreaterThanOrEqual(10);
+    expect(dateien.some((f) => f.endsWith("/App.jsx")) && dateien.includes("src/styles.js")).toBe(true);   // App.jsx (src/legacy/) et styles.js bien couverts
     for (const f of dateien) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
