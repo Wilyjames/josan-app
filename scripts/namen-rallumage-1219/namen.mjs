@@ -187,12 +187,15 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
   const OHNE = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|eigen_eintrag)/;
   // --anonym (ordre COORD 09:18Z, revue SELBST) : variante « ressource sans anzeige » — U3 garde son id, sa fiche Stammdaten perd son
   // nom ; profils du bureau seulement : 0 uuid, 0 Kennung, et « eine Person » DOIT apparaître (sinon relevé).
+  // ATTENTION (19.12, V2-MZ) : ce banc Chromium bâtit son monde avec scripts/r33/boot-bank/welt.mjs, qui importe src/lib/woche.js ;
+  // le surveillant de paie refuse ce chargement → la variante n'est PAS prouvable sous wache. La preuve sous wache est le banc
+  // module src/__tests__/mz-namen-anonym-1219/anonym.test.js (même forme, vraie chaîne echterPlan → leserMitNamen).
   const VARIANTEN = flag("anonym") ? [["anonym", HOMONYM]] : [["homonyme", HOMONYM], ["marque", MARKE]];
   for (const [variante, homonym] of VARIANTEN) {
     const profile = variante === "marque" ? PROFILE.filter((p) => p === "mitarbeiter") : variante === "anonym" ? PROFILE.filter((p) => p !== "mitarbeiter") : PROFILE;
     if (!profile.length) continue;
     const { db } = await weltBauen({ log: (s) => log("[welt] " + s), lesetuer: LESETUER_STAGING });
-    const um = await umschreiben(db, homonym, variante === "anonym" ? "" : DRITTER); log(`[${variante}] ${um.zeilen} lignes réécrites (laissées : ${um.uebersprungen.join(", ") || "aucune"}) ; Mitarbeiter : ${um.mitarbeiter.join(" · ")}`);
+    const um = await umschreiben(db, homonym, DRITTER);   // anonym : le Wochenplan GARDE le nom saisi (sinon la case est « offen ») ; seule la fiche Stammdaten le perd (forme du banc src/__tests__/mz-namen-anonym-1219) log(`[${variante}] ${um.zeilen} lignes réécrites (laissées : ${um.uebersprungen.join(", ") || "aucune"}) ; Mitarbeiter : ${um.mitarbeiter.join(" · ")}`);
     if (variante === "anonym") {   // la ressource sans anzeige : U3 (« Hans Muster ») n'a plus de nom dans les Stammdaten
       const r = (await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0]; const sd = JSON.parse(r.value);
       sd.mitarbeiter = sd.mitarbeiter.map((m) => (m.id === U[2] ? Object.fromEntries(Object.entries(m).filter(([f]) => !/^(name|anzeige|anzeigename|vorname|nachname|kurz|kuerzel)$/i.test(f))) : m));
