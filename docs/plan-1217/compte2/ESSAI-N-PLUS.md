@@ -375,3 +375,15 @@ plus les **42 bancs nouveaux** du delta ; plus `ergebnis-1218` et les 3 bancs hf
 | 21 | `ergebnis-1218` (1/5) | 2 bancs c2 importent l'écran Ergebnis | compte 1 (banc) | **compte 1** | BESOIN COMPTE 1 (P) |
 
 **Totaux essai 2 : 21 rouges — c2 20, compte 1 1.** Aucun ne touche la paie.
+
+### ⑪₂ `c2-sens-essai-n-1219` @ `5bfcb903e3` (C2-SENS-ESSAI-N, PRÊT inscrit) — 12 conflits
+Branche partie de l'essai 1 (`7e0e41d19a`, pose n `d740a110be`) : la plupart des conflits sont des restes de l'essai 1 contre l'essai 2.
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/neubewertung/neuBewertung168.js` + `neubewertung/__tests__/neuberechnen-1219.test.js` (renommage `zeit/ → neubewertung/`) | **essai 2 : fichier gardé dans `zeit/`, version pure de 168 @`1e0c4e75f3`** (seul import : `./vertraege.js`), déjà verte sur zeit, architektur, neuberechnen et purete-168. Le déplacement de SENS règle le même rouge par un autre chemin ; les deux ensemble donnaient un fichier non pur hors de zeit/. `neubewertung/` supprimé. |
+| `docs/schalter/concept-v2-neuberechnen-1219.md` (pas en conflit) | essai 2 (le texte de SENS parle de `neubewertung/`, qui n'existe plus ici) |
+| `ARCHITEKTUR-16.md`, `architektur-16-1-2.test.js` | essai 2 (l'intégration récente n'a plus l'arête ressourcen → personal ; ziel → modell gardé) |
+| `Teile.jsx`, `lage/V2LageVoll.jsx`, `ESSAI-N-PLUS.md` | essai 2 (SENS ne les modifie pas : versions de l'essai 1) |
+| ETAT-CIBLE.json, NACH | union : essai 2 ⊇ SENS |
+| fichenIndex, schalterManifest, REGISTRE | scripts |
+**Pris de SENS** : `pilot/p3Messung.js` et `pilot-p3-1219.test.jsx` (5e motif « nicht gemessen » ; plus d'import de `pilot1218.js`), `docs/plan-1217/audit/SENS-ESSAI-N.md`, `besoins/sens-essai-n/README.md`.
