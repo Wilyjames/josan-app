@@ -101,3 +101,53 @@ describe("③ clé AUS, porte posée : le lecteur d'hier", () => {
     await warte(); expect(c.n).toBe(0);
   });
 });
+
+// ④ DOSSIER/COORD 19.12 : supabase.js l.581 charge vertretungSicht1219.js SANS condition (la carte des clés n'est pas encore lue
+//    au démarrage : une pose conditionnelle rendrait la clé AN inopérante). Preuve que, clé AUS, la porte posée est INERTE :
+//    pour une suite de profils et de changements de droits, le lecteur est identique (valeur, identité du mémo, clé de mémo)
+//    à celui d'un monde où la porte n'est JAMAIS posée (sans src/supabase.js) ; aucune lecture, aucun fetch.
+//    Contre-épreuve : une porte NON inerte posée dans le même monde est vue par la même comparaison.
+async function spur(sicht, rechteStand) {
+  const { akteurLeserSetzen } = await import("../../lib/akteurKarte.js");
+  const { setRechteZeilen } = await import("../../lib/rechteSpeicher.js");
+  const out = [];
+  for (const [drole, zeilen] of [
+    ["einsatzleiter", null], ["fuhrpark", null], ["chefin", [{ rolle: "geschaeftsfuehrung", permission: "ansicht.plan" }]],
+    ["mitarbeiter", null], ["", null], ["einsatzleiter", [{ rolle: "einsatzleiter", permission: "ansicht.antr" }]]]) {
+    if (zeilen) setRechteZeilen(zeilen);
+    akteurLeserSetzen(() => ({ name: "Probe", drole }));
+    const a = sicht.aktuellerLeser(); const b = sicht.aktuellerLeser();
+    out.push({ drole, L: JSON.parse(JSON.stringify(a)), memo: a === b, schluesselTyp: typeof rechteStand(), hatVertretung: "vertretung" in a });
+  }
+  return out;
+}
+describe("④ clé AUS : la porte posée au démarrage est inerte (= jamais posée)", () => {
+  it("même suite de lecteurs qu'un monde SANS porte ; aucune lecture ; aucun fetch", async () => {
+    const fetchSpy = vi.fn(); vi.stubGlobal("fetch", fetchSpy);
+    const ohne = await welt({ mitHost: false, an: false });
+    const a = await spur(ohne.sicht, ohne.rechteStand);
+    vi.unstubAllGlobals(); vi.stubGlobal("fetch", fetchSpy);
+    const mit = await welt({ mitHost: true, an: false });
+    await import("../../modules/v2/anschluss/vertretungSicht1219.js");   // le module chargé par supabase.js est évalué : la porte EST posée
+    await warte(); await warte();
+    const b = await spur(mit.sicht, mit.rechteStand);
+    await warte(); await warte();
+    expect(b).toEqual(a);
+    expect(mit.c.n + ohne.c.n).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    // preuve que la porte était bien posée dans ce monde : la même clé passée AN → la lecture part
+    const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
+    const { akteurLeserSetzen } = await import("../../lib/akteurKarte.js");
+    schalterLeserSetzen(() => ({ "fix:vertretung_ende_1219": "an" })); akteurLeserSetzen(() => ({ name: "Probe", drole: "einsatzleiter" }));
+    await vi.waitFor(() => { mit.sicht.aktuellerLeser(); expect(mit.c.n).toBe(1); }, { timeout: 5000, interval: 5 });
+  });
+  it("contre-épreuve : une porte NON inerte (clé ignorée) dans le même monde → la comparaison la voit", async () => {
+    const ohne = await welt({ mitHost: false, an: false });
+    const a = await spur(ohne.sicht, ohne.rechteStand);
+    const mit = await welt({ mitHost: true, an: false });
+    await import("../../modules/v2/anschluss/vertretungSicht1219.js");
+    mit.sicht.vertretungPorteSetzen({ mit: (L) => (L && L.profil ? { ...L, vertretung: [{ profil: "fuhrpark", bis: null }] } : L), stand: () => 1 });
+    const b = await spur(mit.sicht, mit.rechteStand);
+    expect(b).not.toEqual(a);
+  });
+});
