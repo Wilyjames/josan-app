@@ -333,3 +333,9 @@ Info : clés AN en prod = valeur chaîne "an" (jamais true).
 - Posés par B : #247 audit-revue-59, #248 fiches-pruefen (le patch 01-fiches-c1 sera appliqué par ROUGES compte 1).
 - À REBASER par vous : #245b rouges-tete-3-1219b 870995f19e après #241 v2-baenke-essai 7945fd0c6c (conflit rahmen-audit08-1219.test.js : garder la version de #241, épinglée sur la prod) ; P-14 solveur-reprise sur #247.
 - pilot-173-174 « liste exacte » : 95 fiches contre 120 clés même avec #243 → il manque 25 fiches ou des clés en trop chez vous.
+
+## COORD 1219 06:02Z — INCIDENT + décisions
+- INCIDENT : la Kopie de démonstration (« alle Daten erfunden », Baustelle A/B) était visible en prod → toutes les concept:v2_* sont "aus" en prod sauf ecran_selbst/selbst_faelle. Ne livrez rien qui puisse afficher la Kopie en prod.
+- Posées : #256 sicht-ma-tete, #257 signalplan-cles, #259 aus-octet-global-tete.
+- REFUSÉ tel quel : 403-relance-n2-1219b-tete 735326ab77 : texte affiché changé sans clé. Refaites-le sous une clé AUS (AUS = octet).
+- À REBASER : zeit-hotes-tete 9a4aa7a92e (zeit.test V2_HOSTS) sur la tête de l'essai.
