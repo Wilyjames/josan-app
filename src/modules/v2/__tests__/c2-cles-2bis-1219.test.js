@@ -92,10 +92,10 @@ const LECTEUR = {
   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
   "fix:pilot_kopie_wort_1219": "ansicht/pilot/kopieWort.js",   // I148i : clé c2 neuve, fiche fix-pilot-kopie-wort-1219.md
-  "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+  "concept:v2_rechnungen_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (besoin compte 2, d95023367a) : clé c2, fiche c2 ; lecteur HORS v2 (assistant)
   "concept:v2_fristen_echt_1219": "ansicht/fristen/fristenEcht.js",   // I150i (C2-FRISTEN-STADT) : Fristen réelles (zwilling_fakten.frist), fiche c2
-  "concept:v2_prognose_echt_1219": "gedaechtnis/lesen/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
+  "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
