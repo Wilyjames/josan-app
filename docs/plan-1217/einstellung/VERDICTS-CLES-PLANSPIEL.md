@@ -19,3 +19,12 @@ Ordre d'allumage (intérieurs) : planspiel:innen_ansicht_1218 + innen_<domaine> 
 « 0 Gesten » de l'intérieur Ablauf : `gesten: []` en dur dans lesen/innen/ablauf.js:233 (et :103) → ROUGES/PLANSPIEL-2.
 
 Critère « 0 chiffre inventé » (liste keine_fakezahlen de PLANSPIEL, 06:45) appliqué au texte DOM de chaque vue relevée : 0 occurrence pour jumeau_live, design_premium, intérieurs (680 vues), Pult. Le canvas n'est pas lu par visuel-390 (banc de PLANSPIEL).
+
+| clé | verdict | mesure | note |
+|---|---|---|---|
+| planspiel:katalog_1217_1218 | VERT | cles-essai-2, chefin+verwaltung 360/1280, --fix | 0 défaut nouveau, 0 motif fakezahlen ; texte changé dans 8/64 vues |
+| planspiel:ohne_maquette_1218 | VERT | idem | 0 défaut nouveau ; aucun texte changé dans les vues mesurées |
+| planspiel:audit_1218 | VERT | idem | 0 défaut nouveau ; aucun texte changé dans les vues mesurées |
+| planspiel:baustellen_1218 | VERT après forme (642a3deca1) | 128 vues 360/390/414/1280 | barre des 6 questions 11,5 px → 12 px, libellés plus coupés |
+| planspiel:quartiere_echt_1218 (+ concept:v2_echte_daten_1217) | forme VERT (83679a98f6) ; texte → hotfix 415b8120f9 | chefin+verwaltung 360/1280 | en-tête écrasé par « Quartiere » corrigé ; « 0 Objekte » inventé → « nicht gelesen » |
+| planspiel:quartier_autopilot_1218 | à finir | Zentrale mesurée une fois | « 0 Gesten » en dur (PLANSPIEL-2) ; « höchstens Stufe 0 » à vérifier |
