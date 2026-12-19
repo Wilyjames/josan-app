@@ -7,7 +7,7 @@
 // ============================================================
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js";
-import { LEITUNG } from "../../gesten/rechte.js";
+import { LEITUNG } from "../../gesten/rechte.js";   import { festGeste } from "./festZeilen1219.js";
 import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
@@ -133,7 +133,7 @@ export function zeilenFuer(element = {}, profil, rechte, { wert = null } = {}) {
   return roh.map(normEinstellung).filter((e) => e.key).map((e) => {
     const heute = typeof wert === "function" ? wert(e.key) : e.heute;
     const basis = { ...e, heute: heute === undefined ? null : heute };
-    const z = gesteFuer(e.key);
+    const z = festGeste(roh, e.key) || gesteFuer(e.key);   // ROUGES 19.12 ④ : netz.signal.* fermée au catalogue → grise (clé AUS : gesteFuer seul)
     if (z && z.grau) return { ...basis, stand: "grau", gesteId: null, darf: false, warum: z.grau.satz, satz: z.grau.name };
     const g = z && z.geste;
     const direkt = g && e.art !== "geste" && eingabeAus(e.key, null, { einheit: e.einheit });
