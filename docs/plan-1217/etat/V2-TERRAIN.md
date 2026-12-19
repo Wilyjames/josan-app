@@ -127,3 +127,4 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - 03:4x · recette « ruhig » (attente fin d'animation) : reprise/terrain-recette-ruhig-1219 (depuis ccae6f0f9f), teamleiter+fuhrpark@1280 UTC en cours.
 - Build : le shell porte VITE_SUPABASE_URL_PRODUKTION → fixer aussi _PRODUKTION/_STAGING en factice.
 - 03:21 · recette « ruhig » PRÊT : reprise/terrain-recette-ruhig-1219 @72d7c5fe06 — Mängel = lumières de la ville Planspiel en mouvement (cx 236.0/237.1) ; attente DOM stable ; teamleiter+fuhrpark@1280 0 Mangel UTC+Berlin. Aucun lot en cours, j'attends l'ordre.
+- 04:00 · VERDICT CLÉS TERRAIN (ordre 04:20Z) : reprise/terrain-verdict-cles-1219 (essai 82b71f3272 + V2E_ECHT_CSS 44379aae8a + recette ruhig étendue). Passage CSS 16 comptes × 360/390/414/1280 × clair/sombre : 0 Mangel, rc=0, UTC ‖ Berlin (détecteur prouvé par mutant). Passage complet 390/1280 en cours.
