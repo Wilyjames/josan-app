@@ -49,6 +49,34 @@ def lire(p):
         return ""
 
 
+_PROD_CACHE = None
+
+
+def prod_sha():
+    """PROD = LIGNE 1 de PROD-SHA lue SUR LE BUS (origin/reprise/plan-1217), après un fetch (ordre COORD3 13:06Z : un PROD-SHA
+    local périmé donnait une fausse base). origin injoignable → le fichier LOCAL, avec un AVERTISSEMENT sur stderr."""
+    global _PROD_CACHE
+    if _PROD_CACHE is None:
+        f = subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/reprise/plan-1217:refs/remotes/origin/reprise/plan-1217"],
+                           capture_output=True).returncode == 0
+        r = subprocess.run(["git", "show", f"origin/reprise/plan-1217:{D}/PROD-SHA"], capture_output=True, text=True)
+        if f and r.returncode == 0 and r.stdout.strip():
+            _PROD_CACHE = (r.stdout.split("\n")[0].strip(), "")
+        else:
+            try:
+                loc = open(f"{D}/PROD-SHA", encoding="utf-8").readline().strip()
+            except FileNotFoundError:
+                loc = ""
+            _PROD_CACHE = (loc, f"AVERTISSEMENT : origin injoignable — PROD lue dans le PROD-SHA LOCAL ({loc[:10] or 'absent'}), peut-être périmé")
+            print(_PROD_CACHE[1], file=sys.stderr)
+    return _PROD_CACHE[0]
+
+
+if "--prod-sha" in sys.argv:   # banc test_prod_sha.py : affiche la prod lue, sans rien faire d'autre
+    print(prod_sha())
+    sys.exit(0)
+
+
 def sql(ref, q):
     r = subprocess.run(["node", f"{D}/outils/coord/qfull.mjs", ref, q], capture_output=True, text=True)
     out = r.stdout.strip()
@@ -60,10 +88,12 @@ def sql(ref, q):
 
 
 git("fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*")
-PROD = lire(f"{D}/PROD-SHA").split("\n")[0].strip()
+PROD = prod_sha()
 ESSAI = git("rev-parse", "origin/reprise/pose-1218-n-essai").strip()
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 R = []  # lignes du rapport
+if _PROD_CACHE and _PROD_CACHE[1]:
+    R.append(f"**{_PROD_CACHE[1]}**\n")
 
 # ---------- registres de verdicts ----------
 import glob as _g
