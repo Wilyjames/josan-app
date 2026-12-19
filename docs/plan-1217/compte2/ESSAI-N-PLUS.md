@@ -221,3 +221,9 @@ Les deux clés restent : `concept:v2_zugang_1219` (rouges-base, via integ) et `c
 | `__tests__/_c2-maquette-gemeinsam.js` (add/add) | n (comme essai 1) |
 | `zugangc1/__tests__/zugang-c1-1219-chromium.test.js`, `zugang-c1-planspiel-1219-chromium.test.js` (add/add) | fusion 3 voies sur `0e97524152`, sans conflit : `it.fails → it` de C2-PATCHS-JS (n) + bancs « pose m et pose n » de ZUGANG-ROUGES |
 | fichenIndex, schalterManifest, REGISTRE | scripts |
+
+### ⑧₂ `c2-rouges-pose-n-1219` @ `85864e4dd9` (finale) — 2 conflits
+| fichier | résolution |
+|---|---|
+| `docs/schalter/ETAT-CIBLE.json` | union par (quelle, cle) : + 1 entrée de ⑧ (`read_from` `zwilling:chat_ereignis_1219`, t12) |
+| `pilot/__tests__/pilot-173-174.test.js` | ⑧ : `von: 10` (comme essai 1) |

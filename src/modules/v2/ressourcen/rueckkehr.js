@@ -22,7 +22,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { tagSegment, plusTage, istIsoTag, istSegment, datumDe } from "./kernBruecke.js";
-import { personSchluessel } from "../personal/lesen/planLesen.js";
+const personSchluessel = (maId, name) => (maId ? String(maId) : `name:${String(name || "").trim().toLowerCase().replace(/\s+/g, " ")}`); export { personSchluessel as _personSchluesselKopie };   // C2-ROUGES-POSE-N : copie de personal/lesen/planLesen.js personSchluessel (concept 16.1 §1b n°5 : ressourcen → kern seulement) ; égalité prouvée par le banc
 
 export const V2_RUECKKEHR_SCHALTER = "concept:v2_ressource_rueckkehr_1219";
 export const rueckkehrAn = () => { try { return schalterAn(V2_RUECKKEHR_SCHALTER) === true; } catch { return false; } };
