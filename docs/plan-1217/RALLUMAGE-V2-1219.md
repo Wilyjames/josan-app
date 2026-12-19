@@ -14,7 +14,7 @@ protège (`echtAn && !stand`).
 1. **Prérequis, avant toute clé de la liste :**
    - le hotfix7 de TERRAIN est en prod : avec `echte_daten` AN, un échec de lecture affiche « nicht gelesen », jamais la copie ;
    - `concept:v2_echte_daten_1217` est AN.
-2. **Ordre (COORD) :** hotfix7 en prod → `echte_daten` → R0 → R1 → R2 (avec `ergebnis_1218` et A8 après la pose n). Un paquet à la
+2. **Ordre (COORD) :** hotfix7 en prod → `echte_daten` → R0 → R1 → R2. Un paquet à la
    fois, chacun prouvé sur la prod réelle avant le suivant : 6 profils, 390 et 1280, clair et sombre, 0 trace. Le banc cumule les
    paquets (`--paket R0+R1`). R3 reste éteint.
 3. **Preuve de chaque paquet (banc visuel sur données réelles) :**
@@ -91,7 +91,7 @@ ce hotfix.
 - en plus, le banc du hotfix7 avec `stand` null ;
 - à lancer avec le hotfix noms (`fix:v2_namen_verdikt_1219`, MZ) AN, sinon des Kennungen restent (relevé « Kennung statt Name »).
 
-## R3 — exercices sur copie, jamais réels (5 clés) : DÉCISION COORD (a), 19.12 vers 05:05 UTC
+## R3 — exercices sur copie, jamais réels (5 clés + A8) : DÉCISION COORD (a), 19.12 vers 05:05 UTC
 
 Ces écrans montrent une copie par nature, avec son bandeau (« Übung auf erfundenen Daten », « Kopie »). Le banc les relève donc
 toujours : la règle « 0 erfunden » et ces écrans ne peuvent pas être vrais en même temps.
@@ -105,8 +105,9 @@ toujours : la règle « 0 erfunden » et ces écrans ne peuvent pas être vrais 
 | concept:v2_ecran_stadt_1217 | Stadt | copie (`kriseBild().bett`) |
 
 **DÉCISION COORD (a) :** `zwilling_suite_1218`, `krise_voll_1218`, `vergleich_tranche_1218` et `ecran_stadt_1217` RESTENT ÉTEINTES,
-pour tous les profils : le Chef ne veut aucune donnée inventée. `ergebnis_1218` passe en **R2**, avec A8 (#264) et
-`concept:v2_ergebnis_echt_1219` AN, après la pose n.
+pour tous les profils : le Chef ne veut aucune donnée inventée. **Correctif COORD (05:44 UTC) :** `ergebnis_1218` et `concept:v2_ergebnis_echt_1219` (A8, #264) restent aussi en **R3**, éteintes.
+L'écran n'est atteignable qu'avec `zwilling_suite_1218` (lien V2Zwilling, modell.js:131 : « verfügbar » seulement avec les deux),
+et aucun chemin nouveau n'est ouvert.
 
 **Critère du hotfix7 (COORD) : zéro trace partout.** Avec `echte_daten` AN :
 - les blocs Übung sont MASQUÉS : Tagesberichte, Steuerung (Szenarien, Ziele, Ergebniskontrolle), Mein Zwilling > Planspiel A·B·C ;
@@ -139,3 +140,14 @@ Lancés le 19.12 entre 04:59 et 05:04 UTC. Banc : `reprise/v2-visuel-1219` 4f770
   Steuerung (zwilling_suite, ergebnis, krise_voll) ne sont pas atteints.
 - Le relevé complet est à refaire avec la carte actuelle de la prod, après le hotfix7. Commande en § Règles 3.
 
+
+## Revue du hotfix7 (V2, 19.12, vers 05:50 UTC)
+
+`reprise/pose-1219-hotfix7` @ **4827b151a4** : **VERT**.
+- vitest en UTC et en Berlin : kopie-stand-null 64/64, ohne-kopie 17/17, keine-paie 229/229, ecrans-echt 21/21, prod-maecht ce11361ca6 2/2.
+- Passe Chromium H7 (`reprise/v2-visuel-1219` ee1a8c29b3 ; chefin, master, verwaltung, MA ; 390 et 1280 ; écran Simulation compris) :
+  0 relevé, hors D2 autorisé (lieu de la propre Schicht du MA).
+- Avant le hotfix, sur la prod 0cfa530676 : 48 relevés.
+
+Réserve D3 : le Planspiel « A·B·C (ERFUNDEN) » de Mein Zwilling dépend des clés `planspiel:*`, pas de `echte_daten`. Ces clés restent
+éteintes pour le bureau tant que ce Planspiel n'est pas masqué.
