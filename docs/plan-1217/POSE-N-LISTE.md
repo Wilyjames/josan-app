@@ -52,7 +52,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 44 | reprise/mz-ios-pdf-1218 | (à venir) | MZ | pdf.js worker + BroadcastChannel (peut-être pose m) |
 | 45 | reprise/planspiel2-nurselbst-1218 | 9f6a7ec25c | PLANSPIEL-2 | M1–M9 |
 | 46 | reprise/p-f37-1218 | 1a2fe5e05a | P | concept:v2_bestaetigung_verantwortlich_1219 ; KriseChronik 6 lignes complétées |
-| 47 | reprise/p-signal-innen-1218 | f76fea00b4 | P | intérieurs des 5 signaux sans intérieur |
+| 47 | reprise/p-signal-innen-1218 | ae2f463136 PRÊT 01:08 | P | intérieurs des 5 signaux sans intérieur |
 | 48 | reprise/raccord-zwei-tabs-c1-1218 | (à venir) | RACCORD | F48 a/b/c, migrations 580000+ |
 | 49 | reprise/dossier-r6-zwei-tabs-1218 | 50213c418f (contient g7 35762a32ed) | DOSSIER | F48-3, migration 590000 |
 | 50 | reprise/planspiel2-signale-szene-1218 | 32efa4d44d | PLANSPIEL-2 | 47 sig.* reliés à l'intérieur Signale (+5 de P à venir) |
