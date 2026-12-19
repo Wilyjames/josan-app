@@ -43,7 +43,6 @@ const ROUGE_JSX_19_12 = [
   "ansicht/selbst/SelbstFaelle.jsx",
   "ansicht/terrain/V2TerrainMa.jsx",
   "ansicht/ueberwachung/V2Ueberwachung.jsx",
-  "ansicht/zweiter/V2Zweiter.jsx",
   "ansicht/zwilling/BueroEcht.jsx",
   "ansicht/zwilling/V2Zwilling.jsx",
 ];
