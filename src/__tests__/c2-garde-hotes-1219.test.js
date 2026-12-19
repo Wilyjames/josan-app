@@ -25,6 +25,9 @@ const AUSGENOMMEN = new Set(["bank.supabase.co", "faux.supabase.co"]);
 const HOST = /\b((?:[a-z0-9-]+\.)+supabase\.(?:co|in))\b/gi;
 /** Un nom d'hôte de projet Supabase : référence de 20 caractères [a-z0-9]. */
 const HOST20 = /\b[a-z0-9]{20}\.supabase\.(?:co|in)\b/i;
+// I173 : PAIE jamais ouverte — ni src (LohnAusgleichHinweis.jsx…) ni les morceaux du dist qui en viennent (LohnBereich-<hash>.js…).
+// Filtre par NOM, insensible à la casse, AVANT toute lecture.
+const PAIE_WEG = /lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|(^|[/\\])woche([-.][^/\\]*)?\.js$/i;
 const TEXT = /\.(m?js|cjs|jsx|ts|tsx|html|css|json|webmanifest|txt|svg|xml|map)$/i;
 /** Un hôte factice à 20 caractères, écrit en morceaux : ce fichier ne le porte jamais en un seul mot. */
 const FAKE20 = ["zzc2gard", "ehotes12", "19ab"].join("") + ".supabase.co";
@@ -36,6 +39,7 @@ function hostEmpreintes(dir) {
   const geh = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
+      if (PAIE_WEG.test(path.relative(dir, p))) continue;   // I173
       if (e.isDirectory()) { geh(p); continue; }
       if (!TEXT.test(e.name)) continue;
       for (const m of fs.readFileSync(p, "utf8").matchAll(HOST)) {
@@ -54,6 +58,7 @@ function grepHost20(src) {
   const geh = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
+      if (PAIE_WEG.test(path.relative(src, p))) continue;   // I173
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") geh(p); continue; }
       if (TEXT.test(e.name) && HOST20.test(fs.readFileSync(p, "utf8"))) treffer.push(path.relative(src, p));
     }
@@ -108,7 +113,7 @@ describe("C2-GARDE-HOTES · ① build factice : 0 hôte Supabase réel", () => {
   });
   it("la lecture marche : le faux hôte est bien vu dans le dist, puis écarté", () => {
     let vu = false;
-    const geh = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name);
+    const geh = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (PAIE_WEG.test(path.relative(basis.out, p))) continue;   // I173
       if (e.isDirectory()) geh(p); else if (TEXT.test(e.name) && fs.readFileSync(p, "utf8").includes("faux.supabase.co")) vu = true; } };
     geh(basis.out);
     expect(vu).toBe(true);

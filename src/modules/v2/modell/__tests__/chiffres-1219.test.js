@@ -15,6 +15,7 @@ import { V2_CHIFFRES, v2ChiffresAn } from "../chiffresSchalter.js";
 import { schichtSegment, berlinMinuten } from "../../kern/zeit.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { HORIZONTE } from "../../zeit/zeitachse.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const MODELL = resolve(HIER, ".."), V2 = resolve(MODELL, ".."), SRC = resolve(V2, "../..");
@@ -184,7 +185,7 @@ describe("concept 6.7 · heures distinctes sans effacer le travail de chaque ser
 // ============================================================
 describe("clé concept:v2_chiffres_1219 AUS : app identique à l'octet, moteurs purs", () => {
   const NEU = ["achsen62.js", "tafel64.js", "distinkt67.js", "chiffresSchalter.js"];
-  const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });
+  const alle = (d) => readdirSync(d).filter((x) => !PAIE_N(x)).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });
   it("la clé est AUS par défaut (aucune carte) et sa fiche existe avec « Profil » et « Empfehlung: an »", () => {
     expect(V2_CHIFFRES).toBe("concept:v2_chiffres_1219");
     expect(v2ChiffresAn()).toBe(false);

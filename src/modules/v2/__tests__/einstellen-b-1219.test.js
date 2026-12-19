@@ -145,7 +145,7 @@ describe("concept 16.6 · clé AUS = app identique : pureté et aucun import hor
   }
   it("aucun fichier hors de src/modules/v2 n'importe un voreinstellung de ce lot", () => {
     const SRC = join(WURZEL, "src");
-    const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "node_modules" ? [] : alle(p)) : /\.(js|jsx)$/.test(n) ? [p] : []; });
+    const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (/lohn|^(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(n)) return [];   /* I173 : paie exclue par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "node_modules" ? [] : alle(p)) : /\.(js|jsx)$/.test(n) ? [p] : []; });
     const treffer = alle(SRC).filter((p) => !p.includes("/modules/v2/"))
       .filter((p) => /(propagation|dossier|ausfuehrung|zeit)\/voreinstellung/.test(readFileSync(p, "utf8")));
     expect(treffer).toEqual([]);

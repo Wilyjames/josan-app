@@ -10,6 +10,7 @@ import { V2_VERSPRECHEN, v2VersprechenAn } from "../schalter.js";
 import { verdikt, schichtSegment, GRUND } from "../../kern/index.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const MOD = resolve(HIER, ".."), V2 = resolve(MOD, ".."), SRC = resolve(V2, "../..");
@@ -105,7 +106,7 @@ describe("pureté, paie, clé AUS", () => {
   });
   it("AUS = l'app identique à l'octet : aucun fichier de src n'importe versprechen/ (hors ce banc)", () => {
     const alle = [];
-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };
+    const lauf = (d) => { for (const n of readdirSync(d).filter((x) => !PAIE_N(x))) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); } else if (/\.(js|jsx|mjs)$/.test(n)) alle.push(p); } };
     lauf(SRC);
     const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && !p.includes("/__tests__/") && !p.startsWith(MOD + "/versprechen.js") && !p.startsWith(join(MOD, "schalter.js"))
       && /from\s+["'][^"']*\/versprechen\/(versprechen|schalter)(\.js)?["']/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p));

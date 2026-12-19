@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { naechteKosten } from "../naechtePreis.js";
 import { bilanzKontext, DIMENSIONEN } from "../bilanzKontext.js";
 import { V2_AUDIT_1820_SCHALTER, v2Audit1820An } from "../schalter.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "../../../../..");
 
@@ -58,7 +59,7 @@ describe("concept 18.1 / 18.6 · clé concept:v2_audit_18_20_1219 AUS → app id
     expect(V2_AUDIT_1820_SCHALTER).toBe("concept:v2_audit_18_20_1219");
     expect(v2Audit1820An()).toBe(false);
     const treffer = [];
-    const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) {
+    const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true }).filter((x) => !PAIE_N(x.name))) {
       const p = join(d, e.name);
       if (e.isDirectory()) { if (!["node_modules", "audit1820"].includes(e.name)) lauf(p); }
       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*audit1820/.test(readFileSync(p, "utf8"))) treffer.push(p);

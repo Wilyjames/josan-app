@@ -9,6 +9,7 @@ import { dossiersBilden } from "../dossier.js";
 import {
   V2_EVENTS_FACTURES_SCHALTER, eventsFacturesAn, rechnungEreignisse, auftragEreignisse, fuerLeser, rechnungSumme, geldAuftragLesen, minuten,
 } from "../geldAuftrag.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const an = (v) => schalterLeserSetzen(() => ({ [V2_EVENTS_FACTURES_SCHALTER]: v ? "an" : "aus" }));
 afterEach(() => schalterLeserSetzen(null));
@@ -136,7 +137,7 @@ describe("même sortie qu'avant (moteur aktiviert, clé AUS)", () => {
   it("aucun fichier de l'app n'importe geldAuftrag.js ; le catalogue garde ses 17 lignes", () => {
     const racine = path.join(process.cwd(), "src");
     const treffer = [];
-    const lauf = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+    const lauf = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true }).filter((x) => !PAIE_N(x.name))) {
       const p = path.join(d, f.name);
       if (f.isDirectory()) { if (f.name !== "__tests__") lauf(p); } else if (/\.(jsx?|mjs)$/.test(f.name) && !p.endsWith("geldAuftrag.js") && /(from\s+|import\s*\(\s*)["'][^"']*geldAuftrag(\.js)?["']/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);   // DOSSIER (19.12) : un IMPORT, pas un mot de commentaire (propagation/audit12.js:74 cite le nom)
     } };

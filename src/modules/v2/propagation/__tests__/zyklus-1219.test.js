@@ -8,6 +8,7 @@ import { berlinMinuten } from "../../kern/zeit.js";
 import { dossiersBilden } from "../dossier.js";
 import { signaleBilden } from "../benachrichtigung.js";
 import { markenAusSpuren, zyklusAn, ZYKLUS_SCHALTER } from "../zyklus.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const T0 = berlinMinuten("2026-12-14", "06:00");
 const { dossiers } = dossiersBilden({ ereignisse: [
@@ -78,7 +79,7 @@ describe("concept 16.6 · clé concept:v2_signal_zyklus_1219 AUS = app identique
   });
   it("aucun fichier hors de src/modules/v2 n'importe zyklus.js", () => {
     const SRC = new URL("../../../../", import.meta.url).pathname;
-    const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : /\.(js|jsx)$/.test(n) ? [p] : []; });
+    const alle = (d) => readdirSync(d).filter((x) => !PAIE_N(x)).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : /\.(js|jsx)$/.test(n) ? [p] : []; });
     expect(alle(SRC).filter((p) => !p.includes("/modules/v2/") && /propagation\/zyklus/.test(readFileSync(p, "utf8")))).toEqual([]);
   });
 });

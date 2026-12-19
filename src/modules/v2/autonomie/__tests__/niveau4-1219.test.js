@@ -6,6 +6,7 @@ import { resolve, join } from "node:path";
 import { niveau4Bild, eintragPlatz, persoenlicheSicht, FAMILIEN, NIVEAU4_SCHALTER, niveau4An, PROJEKTE_SATZ, LOHN_SATZ } from "../niveau4.js";
 import { INVENTAR_1214 } from "../katalog.js";
 import * as AUT from "../index.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const AN = { [NIVEAU4_SCHALTER]: "an" };
 const KONZEPT = { kommunikation: 161, ablaeufe: 121, konformitaet: 90, ressourcen: 72, terrain: 58, zentral: 49, planung: 42, leistung: 41, geld: 27 };
@@ -82,7 +83,7 @@ describe("concept 14.5 · clé concept:v2_niveau4_1219 AUS : même sortie qu'ava
   it("le point d'entrée autonomie/index.js garde exactement ses exports d'avant ; aucun fichier de l'app n'importe niveau4.js", () => {
     expect(Object.keys(AUT).sort()).toEqual(["BEREICH", "DOMAENEN", "EIGENE_BEREICHE", "EINSPRUCH_STUNDEN", "INVENTAR_1214", "INVENTAR_STAND", "LOHN_SATZ", "MEISTER", "PROJEKTE_DECKEL_SCHLUESSEL", "PROJEKTE_DECKEL_TEXT", "PROJEKTE_HOECHST", "REGEL", "STANDARD_STUFE", "STUFE5_SCHLUESSEL", "VERNETZUNG_AUSFUEHRER", "VERNETZUNG_DOMAENEN", "VERNETZUNG_MEISTER", "domaeneSchluessel", "effektiveStufe", "gesteZulaessig", "katalogStand", "vernetzungSchluessel", "vertragsModus"]);   // + DOSSIER (19.12) : PROJEKTE_DECKEL_* de zulaessigkeit.js (A14 b6ba18d476, fusion 80, clé concept:v2_projekte_deckel_1219 AUS : plafond Projekte 2) — rien de niveau4.js
     const SRC = resolve(__dirname, "../../../..");
-    const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
+    const alle = (d, o = []) => { for (const n of readdirSync(d).filter((x) => !PAIE_N(x))) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
     // C2-INTEGRATION : seul consommateur admis, l'écran GF ansicht/nutzen/ (c2-ecran-nutzen, derrière sa propre clé AUS concept:v2_ecran_nutzen_1219).
     expect(alle(SRC).filter((f) => !f.endsWith("niveau4.js") && !f.includes("/v2/ansicht/nutzen/") && /niveau4(\.js)?["']/.test(readFileSync(f, "utf8")))).toEqual([]);
   });

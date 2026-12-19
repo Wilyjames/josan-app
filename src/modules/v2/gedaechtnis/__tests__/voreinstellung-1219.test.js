@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import {
   VOREINSTELLUNG, revisionVon, reihenBegrenzen, lastKontrolleEingestellt, lektionAnlegenEingestellt,
   nachtAbfahrtLektionEingestellt, lektionenFaellig, LEKTION_SIGNAL,
@@ -95,9 +95,12 @@ describe("concept 15.2 — la fiche d'une leçon, eingestellt", () => {
   });
 });
 
+// I173 : git grep ne lit JAMAIS un fichier de paie (pathspecs d'exclusion insensibles à la casse, liste complète)
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/AbwesenheitenView.jsx",
+  ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js"];
 describe("concept 15.1 / 15.2 — clé AUS = app identique, fiche, pureté", () => {
   it("aucun fichier de l'app n'importe voreinstellung.js (clé AUS : rien ne change à l'octet)", () => {
-    const treffer = execSync("git grep -l voreinstellung -- src || true", { cwd: RACINE, encoding: "utf8" })
+    const treffer = (() => { try { return execFileSync("git", ["grep", "-l", "voreinstellung", "--", "src", ...OHNE_PAIE], { cwd: RACINE, encoding: "utf8" }); } catch { return ""; } })()
       .split("\n").filter((f) => f && f.includes("gedaechtnis") && !f.includes("__tests__") && !f.endsWith("voreinstellung.js"));
     expect(treffer).toEqual([]);
   });

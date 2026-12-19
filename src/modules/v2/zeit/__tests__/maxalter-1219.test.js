@@ -8,6 +8,7 @@ import { describe, it, expect } from "vitest";
 import { QUELLEN } from "../../anschluss/quellen.js";
 import { quellenZeit } from "../../anschluss/quellenZeit.js";
 import { quelleBewerten } from "../zeitachse.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const WURZEL = process.cwd();
 const TABELLE = path.join(WURZEL, "docs/v2-1216/quellen/maxalter.gen.json");
@@ -85,7 +86,7 @@ describe("aucune activation : sans la table, l'app reste comme avant", () => {
   it("un seul fichier de src/ (hors bancs) lit la table : anschluss/maxAlter.js, sous sa clé", () => {
     const treffer = [];
     const gehe = (d) => {
-      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true }).filter((x) => !PAIE_N(x.name))) {
         const p = path.join(d, e.name);
         if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehe(p); }
         else if (/\.(js|jsx|mjs|ts|tsx)$/.test(e.name) && fs.readFileSync(p, "utf8").includes("maxalter.gen.json")) treffer.push(p);

@@ -10,6 +10,7 @@ import {
   abschlussStand, signaleNachAudit12, manuell, HANDELN_SIGNAL, MANUELL,
 } from "../audit12.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const AN = { [V2_AUDIT_12_SCHALTER]: "an" };
 const SRC = resolve(__dirname, "../../../../..");
@@ -30,7 +31,7 @@ describe("clé concept:v2_audit_12_1219 · AUS = identique", () => {
     for (const [d, o] of fall) for (const k of [null, {}, { [V2_AUDIT_12_SCHALTER]: "aus" }]) expect(signaleNachAudit12(d, o, k)).toEqual(signaleBilden(d, o));
   });
   it("seul anschluss/signale.js importe audit12.js (#149(3) 3f95ea3634) ; index.js du moteur ne l'exporte pas", () => {
-    const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : alle(p)) : (/\.(m?jsx?)$/.test(n) ? [p] : []); });
+    const alle = (d) => readdirSync(d).filter((x) => !PAIE_N(x)).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : alle(p)) : (/\.(m?jsx?)$/.test(n) ? [p] : []); });
     const importeure = alle(join(SRC, "src")).filter((f) => !f.endsWith("audit12.js") && /audit12(\.js)?["']/.test(readFileSync(f, "utf8")));
     expect(importeure.map((f) => f.slice(SRC.length).replace(/^\/+/, ""))).toEqual(["src/modules/v2/anschluss/signale.js"]);   // A12-garde (19.12) : l'importeur exact, pas plus
     expect(readFileSync(join(SRC, "src/modules/v2/propagation/index.js"), "utf8")).not.toMatch(/audit12/);

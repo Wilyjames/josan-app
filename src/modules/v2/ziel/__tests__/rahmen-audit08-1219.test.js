@@ -7,6 +7,7 @@ import { zielSuche } from "../varianten.js";
 import { gewinnRechnen } from "../gewinn.js";
 import { betraegeFuer, reserveSollPruefen, aenderungsLast, erwerbWirkung, SCHALTER_RAHMEN, BETRAEGE_STANDARD, RESERVE_SOLL_STANDARD, VERBORGEN } from "../rahmen.js";
 import { zustand09, mandat09 } from "./_kapitel09.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const tief = (o) => { if (o && typeof o === "object") { Object.freeze(o); Object.values(o).forEach(tief); } return o; };
 const r = zielSuche(mandat09(), tief(zustand09()));
@@ -100,7 +101,7 @@ describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lect
   it("clé et liste exacte des importeurs dans src, avec les noms importés", () => {
     expect(SCHALTER_RAHMEN).toBe("concept:v2_ziel_rahmen_1219");
     const SRC = resolve(__dirname, "../../../..");
-    const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? (n === "node_modules" ? [] : alle(f)) : /\.(m?jsx?)$/.test(n) ? [f] : []; });
+    const alle = (d) => readdirSync(d).filter((x) => !PAIE_N(x)).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? (n === "node_modules" ? [] : alle(f)) : /\.(m?jsx?)$/.test(n) ? [f] : []; });
     const importeure = alle(SRC).filter((f) => !f.includes("__tests__") && !f.endsWith("/ziel/rahmen.js") && /ziel\/rahmen(\.js)?["']|\.\/rahmen(\.js)?["']/.test(readFileSync(f, "utf8")));
     expect(importeure.map((f) => f.slice(SRC.length + 1)).sort()).toEqual(Object.keys(IMPORTEURE_ERLAUBT).sort());
     for (const [f, namen] of Object.entries(IMPORTEURE_ERLAUBT)) {

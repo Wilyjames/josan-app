@@ -10,6 +10,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import * as Z from "../index.js";
 import * as G from "../genau.js";
 import { berlinMinuten, schichtSegment } from "../../kern/zeit.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const ZEIT = resolve(HIER, ".."), SRC = resolve(ZEIT, "../../..");
@@ -119,7 +120,7 @@ describe("clé AUS : concept:v2_zeit_genau_1219 — même sortie qu'avant", () =
   });
   it("seul l'écran ansicht/zeit (C2-ECRAN-ZEIT, derrière ses deux clés) importe genau.js : AUS = app identique à l'octet", () => {
     const treffer = [];
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f);
+    const lauf = (d) => { for (const f of readdirSync(d).filter((x) => !PAIE_N(x))) { const p = join(d, f);
       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
       if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f) || p === join(ZEIT, "genau.js")) continue;
       if (/["'][^"']*zeit\/genau(\.js)?["']|["']\.\/genau(\.js)?["']/.test(readFileSync(p, "utf8"))) treffer.push(p.slice(SRC.length + 1));

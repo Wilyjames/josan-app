@@ -27,6 +27,9 @@ import { zufallsZustand } from "./_kreuzWelt.js";
 import { zufallsWelt, SAETZE, SATZ_NAMEN, realWoche, realWinterzeit, realSommerzeit } from "./_kreuzTirage.js";
 import { schichtSegment } from "../../kern/index.js";
 import { zustand09, mandat09 } from "./_kapitel09.js";
+// I173 : git grep ne lit JAMAIS un fichier de paie (pathspecs d'exclusion insensibles à la casse, liste complète)
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/AbwesenheitenView.jsx",
+  ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js"];
 
 const N = 600;                                   // 200 tirages par calendrier
 const TIRAGES = Array.from({ length: N }, (_, i) => ({ seed: i + 1, satz: SATZ_NAMEN[i % 3] }));
@@ -249,7 +252,7 @@ describe("concept 8.1 · clé concept:v2_banc_croise_1219 AUS = sortie identique
   });
   it("aucun écran ni moteur n'importe weltBruecke.js ; kreuzRichter.js seulement par l'aiguillage hausSchalter.js ; seul kreuzRichter.js allume fahrerRegel", () => {
     const wurzel = path.resolve(__dirname, "../../../../..");
-    const grep = (re) => { try { return execFileSync("git", ["grep", "--untracked", "-lE", re, "--", "src"], { cwd: wurzel, encoding: "utf8" }).trim().split("\n").filter((f) => f && !f.includes("/__tests__/")); } catch { return []; } };
+    const grep = (re) => { try { return execFileSync("git", ["grep", "--untracked", "-lE", re, "--", "src", ...OHNE_PAIE], { cwd: wurzel, encoding: "utf8" }).trim().split("\n").filter((f) => f && !f.includes("/__tests__/")); } catch { return []; } };
     expect(grep("from \"[./a-z0-9]*weltBruecke(\\.js)?\"")).toEqual([]);
     // I37b : le seul importeur est l'aiguillage de clé (concept:v2_banc_croise_1219, AUS = zielSuche lui-même)
     expect(grep("from \"[./a-zA-Z0-9]*kreuzRichter(\\.js)?\"")).toEqual(["src/modules/v2/ansicht/haus/hausSchalter.js"]);

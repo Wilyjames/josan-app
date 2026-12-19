@@ -7,6 +7,7 @@ import { resolve, join } from "node:path";
 import { relanceStand, belegStand, tankTransferStand, varianteGesten, suspension, ueberwachungJeDomaene, nachweisBild, berlinText, NIVEAU4_SCHALTER, ANTWORT_FRIST_STD } from "../nachweis.js";
 import * as AUSF from "../index.js";
 import { verfolgung } from "../wirkung.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const AN = { [NIVEAU4_SCHALTER]: "an" };
 
@@ -112,7 +113,7 @@ describe("concept 14.7 · clé concept:v2_niveau4_1219 AUS : même sortie qu'ava
   it("ausfuehrung/index.js : exactement les exports d'avant (nachweis.js n'y est pas) ; aucun fichier de l'app n'importe nachweis.js", () => {
     expect(Object.keys(AUSF).sort()).toEqual(["ALTERNATIVE", "AUTOPILOT_DOMAENEN", "AUTOPILOT_REGEL", "AUTOPILOT_SCHALTER", "EINSPRUCH_MINUTEN", "MAX_GESTEN_PRO_LAUF", "NIVEAUX", "NIVEAU_TEXT", "SCHALTER", "V2_SCHALTER", "VERNETZUNG_AUSFUEHRER", "VERNETZUNG_DOMAENEN", "VERNETZUNG_MEISTER", "WEITERE_GESTEN", "WESENTLICH", "abhaengige", "aktionUndErgebnis", "alternativePlanen", "ausfuehren", "autopilotDomaeneSchalter", "autopilotLage", "fgStand", "gesteBeschreiben", "menschAntwort", "tauschStand", "teilStand", "torPruefen", "verfolgung", "vernetzungSchluessel", "verzichten", "vorAnwendung", "wasRueckgaengig"]);
     const SRC = resolve(__dirname, "../../../..");
-    const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
+    const alle = (d, o = []) => { for (const n of readdirSync(d).filter((x) => !PAIE_N(x))) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") alle(p, o); } else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
     expect(alle(SRC).filter((f) => /ausfuehrung\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8")) || (f.includes("/v2/ausfuehrung/") && /["']\.\/nachweis(\.js)?["']/.test(readFileSync(f, "utf8"))))).toEqual([]);
   });
   it("pur : aucun import ; ne contient aucun appel réseau ni écriture", () => {

@@ -15,6 +15,9 @@ import { hausZustand, zielSucheHaus, HAUS_RUHE_MINUTEN } from "../hausregeln.js"
 import { RUHE_STANDARD } from "../../personal/motor.js";
 import { alsWelt, zufallsZustand } from "./_kreuzWelt.js";
 import { zustand09, mandat09 } from "./_kapitel09.js";
+// I173 : git grep ne lit JAMAIS un fichier de paie (pathspecs d'exclusion insensibles à la casse, liste complète)
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase)*lohn*", ":(exclude,icase,glob)**/AbwesenheitenView.jsx",
+  ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js"];
 
 const SEG = schichtSegment("2026-12-14", "22:00", "06:00");
 const SEG2 = schichtSegment("2026-12-15", "22:00", "06:00");
@@ -86,7 +89,7 @@ describe("concept 8.1 · l'écart trouvé : les règles par défaut n'étaient p
     expect(r.varianten.map((v) => v.key)).toEqual(["referenz", "sparsam", "robust"]);
     expect(r.varianten.map((v) => v.kosten.summe)).toEqual([320, 465, 545]);
     const wurzel = path.resolve(__dirname, "../../../../..");
-    const treffer = execFileSync("git", ["grep", "-lE", "from \"[./a-z0-9]*hausregeln(\\.js)?\"", "--", "src"], { cwd: wurzel, encoding: "utf8" }).trim().split("\n")
+    const treffer = execFileSync("git", ["grep", "-lE", "from \"[./a-z0-9]*hausregeln(\\.js)?\"", "--", "src", ...OHNE_PAIE], { cwd: wurzel, encoding: "utf8" }).trim().split("\n")
       .filter((f) => !f.includes("/__tests__/") && !f.endsWith("ziel/hausregeln.js"));
     expect(treffer).toEqual(["src/modules/v2/ansicht/haus/hausSchalter.js", "src/modules/v2/szenario/kreuzRichter.js"]);   // C2-BANC-CROISE : kreuzRichter.js, derrière concept:v2_banc_croise_1219 (AUS), lu par hausSchalter.js seulement
     expect(fs.readFileSync(path.join(wurzel, "src/modules/v2/ziel/index.js"), "utf8")).not.toContain("hausregeln");

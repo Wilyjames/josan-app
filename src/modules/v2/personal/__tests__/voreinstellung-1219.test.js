@@ -9,6 +9,7 @@ import { VOREINSTELLUNG, personalPruefenEingestellt } from "../voreinstellung.js
 import { personalPruefen, ZUSTAND, RUHE_STANDARD, GRENZE_KNOTEN } from "../motor.js";
 import { personalEingabeAusApp } from "../lesen/quellen.js";
 import { GELESEN, person, bedarf } from "./_welt.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const SRC = resolve(__dirname, "../../../..");
 const P = VOREINSTELLUNG.pflichtQuellen.wert;
@@ -56,7 +57,7 @@ describe("concept 7.3 — eine fehlende Pflichtquelle verhindert « bereit »", 
 
 describe("Schlüssel AUS — App identisch (Motor aktiviert, nur Nachbar)", () => {
   const dateien = [];
-  const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (f === "__tests__" || f === "node_modules") continue; const s = statSync(p); if (s.isDirectory()) lauf(p); else if (/\.(jsx?|mjs)$/.test(f)) dateien.push(p); } };
+  const lauf = (d) => { for (const f of readdirSync(d).filter((x) => !PAIE_N(x))) { const p = join(d, f); if (f === "__tests__" || f === "node_modules") continue; const s = statSync(p); if (s.isDirectory()) lauf(p); else if (/\.(jsx?|mjs)$/.test(f)) dateien.push(p); } };
   lauf(SRC);
   it("kein Quellfile importiert personal/voreinstellung.js", () => {
     const hier = join(SRC, "modules/v2/personal");

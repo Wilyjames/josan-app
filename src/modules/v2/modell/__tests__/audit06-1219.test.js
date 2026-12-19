@@ -20,6 +20,7 @@ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { tafelBild } from "../../ansicht/tafel/tafelWelt.js";
 import { TafelAnsicht, V2Tafel } from "../../ansicht/tafel/V2Tafel.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../../ansicht/lage/kopie.js";
+const PAIE_N = (x) => /lohn|(^|[/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const MODELL = resolve(HIER, ".."), V2 = resolve(MODELL, ".."), SRC = resolve(V2, "../..");
@@ -132,7 +133,7 @@ describe("concept 6.4 · A06-3 à l'écran V2Tafel (clé concept:v2_wahrheit06_1
 });
 
 describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module pur", () => {
-  const alle = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });
+  const alle = (d) => readdirSync(d).filter((x) => !PAIE_N(x)).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });
   it("AUS par défaut ; fiche avec « Profil », « Empfehlung: an », Lohn/Projekte manuell", () => {
     expect(V2_WAHRHEIT06).toBe("concept:v2_wahrheit06_1219");
     expect(v2Wahrheit06An()).toBe(false);
