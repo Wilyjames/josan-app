@@ -9,7 +9,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   /* n1-stand 02 : fix:lage_voll_datum_1219 (AUS : la valeur brute, à l'octet) · fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */
-import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
+/* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT arrive par la prop `lage` (V2LageKopf la transmet telle quelle) */
 import { lageKopf } from "../lageKopf.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
 import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
@@ -42,7 +42,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const offen = useMemo(() => offeneSchichten(einsaetze, { heute }), [einsaetze, heute]);
   const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
   const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
-  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });
+  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: v2EchteDatenAn() && q.kopie == null ? false : q.kopie, stand: q.stand });   // ERFUNDEN-1219 (règle du Chef « rien d'inventé ») : echte_daten AN, lecture cassée → q sans `kopie` → le défaut d'experte (true) écrivait « Kopie · Referenz 17.2 (erfunden) » ; AUS : à l'octet
   const orte = perimeterListe((quelle && quelle.verdikte) || []);
   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
   return (
@@ -141,8 +141,8 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
 }
 
 /** Monté par V2LageKopf (clés AN). Les chiffres de la Lage : leitstandRechnen (kette, einsaetze), comme le haut de Lage. */
-export function V2LageVoll({ daten, faelle, heute, onGehZu = null }) {
-  const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
+export function V2LageVoll({ lage, heute, onGehZu = null }) {
+  const r = lage == null ? null : lage;   // T4 : le résultat déposé par l'hôte ; sans hôte : rien de mesuré
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change

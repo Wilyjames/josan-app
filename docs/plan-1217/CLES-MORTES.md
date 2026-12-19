@@ -2,7 +2,7 @@
 
 > Généré par `node docs/plan-1217/outils/cles-mortes.mjs` (lecture seule ; `--check` vérifie que ce fichier est à jour). Ne pas modifier à la main. Historique git complet exigé.
 
-Source : section « clé morte » de `docs/plan-1217/AUDIT-CLES.md`. Méthode : `git log -S<clé>` restreint au code (src hors tests et hors index JSON générés, migrations, fonctions edge ; chemins de paie exclus par pathspec, jamais lus) ; le commit le plus récent qui change son nombre d'occurrences est celui qui a retiré le dernier lecteur ; les fichiers qui la contenaient à son parent sont listés. **Rien n'est retiré : COORD décide.** Une clé lue seulement dans un fichier de paie apparaît ici comme morte : à confirmer par qui a le droit de lire la paie.
+Source : section « clé morte » de `docs/plan-1217/AUDIT-CLES-C.md`. Méthode : `git log -S<clé>` restreint au code (src hors tests et hors index JSON générés, migrations, fonctions edge ; chemins de paie exclus par pathspec, jamais lus) ; le commit le plus récent qui change son nombre d'occurrences est celui qui a retiré le dernier lecteur ; les fichiers qui la contenaient à son parent sont listés. **Rien n'est retiré : COORD décide.** Une clé lue seulement dans un fichier de paie apparaît ici comme morte : à confirmer par qui a le droit de lire la paie.
 
 | Clé | Prod | Fiche | Retrait du dernier lecteur | Date | Dernier lecteur connu |
 |---|---|---|---|---|---|

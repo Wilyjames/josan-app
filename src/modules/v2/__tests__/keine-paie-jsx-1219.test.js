@@ -67,7 +67,7 @@ const A_OFFEN = new Set([]);
 // I135 : écrans dont la seule sortie hors QUELLEN_C1 vient d'une source C1_NEU (attendent le patch keine-paie-jsx, compte 1).
 const C1_OFFEN = new Set([]);   // I135-492 : EntscheidungAnlegen.jsx guéri (0 sortie hors QUELLEN_C1) — cas passé en `it`   // QUELLEN (essai 99059646f0) : V2Pilot, pilotHost, V2Zweiter guéris (#167, A60) ; V2Ausfuehrung n'est plus atteint par une source C1_NEU (sa sortie est la sienne, QUELLEN_C1, tuyau T8)
 // I135 : tuyaux du compte 1 coupés sur la tête (0 écran) — cas passés en `it`.
-const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js", "T8 rechte.js → lohnKontoProfile"]);   // I135-492 : T8 coupé (0 écran sur 492ef8c0d9)
+const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js", "T8 rechte.js → lohnKontoProfile", "T4 leitstandPremium/modell → woche.js"]);   // + T4 : coupé par QUELLEN (la Lage reçoit le résultat, leitstandPremium/lageErgebnis.js)   // I135-492 : T8 coupé (0 écran sur 492ef8c0d9)
 
 // I135 · la classification, utilisée par les cas réels ET par la contre-épreuve (une seule règle) :
 //   · inconnuesVon : sorties dont la source n'est ni dans QUELLEN_C1, ni dans C2_PATCH, ni dans C1_NEU (chemins EXACTS) ;
