@@ -25,7 +25,7 @@
 //   planspiel:ablauf_innen_1218 est AN (lesen/innen/ablauf.js#ablaufZiel) ; chaque ligne « Abläufe » porte alors
 //   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
-import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
 import { nichtGelesenAnzeige } from "../quelleWort.js";   // une clé de source → son mot allemand (19.12)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
@@ -361,7 +361,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
   // un lecteur peut rendre la chaîne « nicht gelesen » à la place d'un tableau : elle est montrée telle quelle
   const alsText = (v) => (typeof v === "string" && v ? v : Array.isArray(v) ? null : NG);
   const ablaufText = alsText(I.ablaeufe), signalText = alsText(I.signale), gestenText = alsText(I.gesten);
-  const ablaeufe = Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : [];
+  const ablaeufe = laufendZeilen(I, Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : []);   // ROUGES 19.12 : « 0 laufend » par ligne → « nicht gelesen » si une source n'est pas lue (clé AUS : telle quelle)
   const signale = Array.isArray(I.signale) ? I.signale.filter(Boolean) : [];
   const gesten = Array.isArray(I.gesten) ? I.gesten.filter(Boolean) : [];
   const nicht = Array.isArray(I.nichtGelesen) ? I.nichtGelesen : [];
