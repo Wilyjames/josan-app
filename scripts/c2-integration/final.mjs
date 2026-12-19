@@ -41,6 +41,10 @@ const RAISON = {
   "c2-reprise-mutation-bancs-1219": "doublon : mutation-bancs 09c96b00c3 entre par c2-einmal-pur-1219",
   "c2-solveur-1219": "remplacée par c2-solveur-reprise-1219 (même contenu, conflits résolus)",
   "c2-solveur-schnell-1219": "remplacée par c2-solveur-reprise-1219 (même contenu, conflits résolus)",
+  "c2-168-appelant-1219": "remplacée par 168-purete 1e0c4e75f3, posée en pose n (n°86) — décision COORDINATION 2",
+  "c2-livraison-1219": "rapport / bancs de relecture, n'entre pas — décision COORDINATION 2",
+  "c2-relecture-c1-pose-l-1219": "rapport / bancs de relecture, n'entre pas — décision COORDINATION 2",
+  "c2-relecture-pose-n-1219": "rapport / bancs de relecture, n'entre pas — décision COORDINATION 2",
   "c2-profil-double-1219": "reprise par c2-reprise-profil-double-1219 @e6cbdb62ce (cherry-pick de 54f7db240a sur la tête, contenue)",
   "c2-perf-1219": "entre par c2-solveur-reprise-1219 (contenue dans solveur et solveur-schnell)",
 };

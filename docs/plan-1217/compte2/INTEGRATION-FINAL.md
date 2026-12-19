@@ -1,7 +1,7 @@
 # C2-INTEGRATION — inventaire final de reprise/c2-integration-1219 — GÉNÉRÉ
 
 > Généré par `node scripts/c2-integration/final.mjs` — ne pas modifier à la main. `--check` vérifie qu'il est à jour.
-> Tête lue : dfdbaf8962 (le commit qui ajoute ce fichier vient juste après) · Base : `origin/reprise/pose-1217-l` @ 975579de5c · Bus : `origin/reprise/plan-1217:docs/plan-1217/compte2/PRETS.md` @ cd6f1fa621.
+> Tête lue : 99b794fd2d (le commit qui ajoute ce fichier vient juste après) · Base : `origin/reprise/pose-1217-l` @ 975579de5c · Bus : `origin/reprise/plan-1217:docs/plan-1217/compte2/PRETS.md` @ cd6f1fa621.
 > « Contenue » = le DERNIER sha annoncé au bus est un ancêtre de la tête (`git merge-base --is-ancestor`). La paie n'est jamais lue.
 
 ## 1. Ordre de fusion (git log --first-parent, 96 fusions)
@@ -202,7 +202,7 @@
 
 | branche | dernier sha du bus | PRÊT du bus | raison |
 |---|---|---|---|
-| c2-168-appelant-1219 | 1e0c4e75f3 | 2026-12-19 00:46 UTC · C2-168-PURETE (I55) | à préciser par la COORDINATION 2 |
+| c2-168-appelant-1219 | 1e0c4e75f3 | 2026-12-19 00:46 UTC · C2-168-PURETE (I55) | remplacée par 168-purete 1e0c4e75f3, posée en pose n (n°86) — décision COORDINATION 2 |
 | c2-403-scan-1219 | 62c3588f92 | 2026-12-18 23:18 · C2-403-SCAN (F46) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
 | c2-allumage-ordre-1219 | a1276853ce | 2026-12-18 23:04 · C2-ALLUMAGE-ORDRE (F47) | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
 | c2-allumage-pose-n-1219 | 4131c4860a | 2026-12-18 23:50 · C2-ALLUMAGE-POSE-N (I39) | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
@@ -218,7 +218,7 @@
 | c2-kontinuitaet-experte-1219 | 552a36ae5a | 2026-12-18 23:12 · C2-KONTINUITAET-EXPERTE (F38, lot P-D) | exclue par la consigne du lot 16 (« ne pas intégrer ») |
 | c2-langsam-c1-1219 | a585afb311 | 2026-12-18 23:32 · C2-LANGSAM-C1 (F42) | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
 | c2-langue-patches-1219 | d032535807 | 2026-12-18 23:33 · C2-LANGUE-PATCHES (I18) | documents / patchs seuls (6 fichiers sous docs/) — relecture ou BESOIN pour le compte 1, rien à fusionner dans src |
-| c2-livraison-1219 | 6d358f42dd | 2026-12-18 22:48 · C2-LIVRAISON (I12) | à préciser par la COORDINATION 2 |
+| c2-livraison-1219 | 6d358f42dd | 2026-12-18 22:48 · C2-LIVRAISON (I12) | rapport / bancs de relecture, n'entre pas — décision COORDINATION 2 |
 | c2-lots-perdus-1219 | f3a584675a | 2026-12-19 00:50 UTC · C2-LOTS-PERDUS-SCAN (I59) PRÊT 2 | basée sur reprise/plan-1217 (branche de documents du bus) — documents de coordination, hors intégration |
 | c2-manifeste-v2-1219 | 2cbe0c2900 | 2026-12-18 23:35 · C2-MANIFESTE-V2 (I29) | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
 | c2-patch-bloquant-m-1219 | c8d92e5e63 | 2026-12-18 23:55 UTC · C2-PATCH-BLOQUANT-M (a) PARTIEL | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
@@ -233,13 +233,13 @@
 | c2-raccords-c1-1219 | 9c68d4e0bc | 2026-12-19 00:19 UTC · C2-RACCORDS-C1 (I46) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
 | c2-recette-an-1219 | a256184cca | 2026-12-18 23:15 · C2-RECETTE-AN (I4) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
 | c2-recette-pose-n-1219 | becdfdeb28 | 2026-12-18 23:25 · C2-RECETTE-POSE-N (I23) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
-| c2-relecture-c1-pose-l-1219 | 5bc46b40ed | 2026-12-18 22:55 · C2-RELECTURE-C1-POSE-L (F39) | à préciser par la COORDINATION 2 |
+| c2-relecture-c1-pose-l-1219 | 5bc46b40ed | 2026-12-18 22:55 · C2-RELECTURE-C1-POSE-L (F39) | rapport / bancs de relecture, n'entre pas — décision COORDINATION 2 |
 | c2-relecture-c1-pose-m-1219 | 339e7515dd | 2026-12-18 23:05 · C2-RELECTURE-C1-POSE-M (F40) | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
 | c2-relecture-delta-n-1219 | 2e03e0c140 | 2026-12-19 01:10 UTC · C2-RELECTURE-DELTA-N (I64) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
 | c2-relecture-migrations-m-1219 | 92e63d7935 | 2026-12-18 23:15 · C2-RELECTURE-MIGRATIONS-M (F45) | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
 | c2-relecture-planspiel-1219 | 8d21596ce2 | 2026-12-18 23:18 · C2-RELECTURE-PLANSPIEL (F43) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
 | c2-relecture-pose-m-final-1219 | f43681aa06 | 2026-12-18 23:40 · C2-RELECTURE-POSE-M-FINAL (F51) | basée sur la pose m (pose-1218-m) — hors intégration (base pose l) |
-| c2-relecture-pose-n-1219 | 0697a99276 | 2026-12-18 23:15 · C2-RELECTURE-POSE-N (F49) | à préciser par la COORDINATION 2 |
+| c2-relecture-pose-n-1219 | 0697a99276 | 2026-12-18 23:15 · C2-RELECTURE-POSE-N (F49) | rapport / bancs de relecture, n'entre pas — décision COORDINATION 2 |
 | c2-ressource-retour-1219 | cc7122dbab | 2026-12-18 22:09 · C2-RESSOURCE-RETOUR (F30) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
 | c2-rouges-pose-n-1219 | 85864e4dd9 | 2026-12-19 00:28 UTC · C2-ROUGES-POSE-N final | basée sur la pose n → ESSAI-N-PLUS / compte 1 (B) ; seul dddd250cef visé, sans objet ici (rueckkehr.js absent) |
 | c2-sens-essai-n-1219 | 5bfcb903e3 | 2026-12-19 01:14 UTC · C2-SENS-ESSAI-N (I67) | basée sur la pose n (pose-1218-n-essai) — hors intégration (base pose l) |
