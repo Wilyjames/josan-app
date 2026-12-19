@@ -66,3 +66,13 @@ la pose n contient `50749f54ae` (B, « PILOT cohérence ») qui ajoute un 5e mot
 | fichenIndex.json | script |
 
 Bancs zwilling (UTC) après ⑥ : d2 21/21, 403-c2 8/8, finition 15/15, audit 14/14, suite 14/14, reel 24/24, graphe 17/17, kontinuitaet-experte 28/28, echt 16/16.
+
+### ⑦ `reprise/c2-zugang-c1-1219` @ `0e97524152` — 5 conflits
+Deux clés d'accessibilité se croisent : `concept:v2_zugang_1219` (②, rouges-base) et `concept:v2_zugang_c1_1219` (⑦). Les deux sont gardées.
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/ansicht/Teile.jsx` l.6–9 | union des imports (`zugang.js` de ② ; `ZugangC1Stil` de ⑦ sur la ligne 7) ; `V2Stil = () => <><style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style><ZugangC1Stil /></>` (les deux clés AUS : même `<style>`, `ZugangC1Stil` rend null) |
+| `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l.14 | union des imports : `ArbeitsstandMarke` (n) + `lageKetteStil` (⑦) |
+| `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l.127 | `style={v2ZugangAn() ? undefined : lageKetteStil()}` (② AN → la feuille ZUGANG ; sinon ⑦ : AN → feuille c1, AUS → `LAGE_KETTE_ALT`, le style d'avant à l'octet) |
+| `src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js` (add/add) | version de n/① (contrôle de date AAAA-MM-JJ en plus ; règle « h » qui ignore `key: "24h"`) |
+| fichenIndex.json, schalterManifest.json, REGISTRE | scripts |

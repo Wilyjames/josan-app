@@ -1,0 +1,18 @@
+{
+  "lageVoll": {
+    "sha256": "f364b5682847120435c951d22bc610c9b79d21187049e31d732d196ad595b7b9",
+    "laenge": 24716
+  },
+  "lage": {
+    "sha256": "ea8cdb72afc50cacf8af7b0e03cd03615f2ef8c3a31a3a7886fc9da71438b0c9",
+    "laenge": 19285
+  },
+  "dossier": {
+    "sha256": "e9d9506d03c94963081aa49c618a04eed6eafd2dcd6922fda8c1f541f92665c6",
+    "laenge": 31868
+  },
+  "krise": {
+    "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
+    "laenge": 35588
+  }
+}
