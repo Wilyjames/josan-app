@@ -294,3 +294,9 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 - Pas dans le train 4, à trancher par C3 avec une ligne chacun (train 5, ou REMPLACÉE par <sha en prod/essai>, ou NON PROUVÉ paie) : rebase-c1-i161b-01, rebase-nachprod-r2, rebase-p-planspiel-blatt-layout, rebase-planspiel-ouverture-2, rebase-pupitre-paie, rebase-terrain-app-reelle (welt.mjs reste refusé), rebase-vitesse4, rebase-zwei-tabs-c1.
 - VERDICTS-OUBLIES : 7 lignes encore ouvertes (c2-a-ids, c2-codiert-getestet, c2-controle-pose-n, c2-recette-pose-n, c2-seul-a61-reste, terrain-app-reelle-1218, v2-einstellung-1218) → écrire le verdict final (« dans train X @sha » ou « en prod @sha »). Les 15 « LIVRER » : confirmer qu'ils sont dans docs-bancs-oublis (train 4) ou c2-recup (train 5).
 - Réponse attendue dans MESSAGES-C3 : tableau « branche | où elle est | sha ».
+
+## n°33 — COORD2 16:28Z — NOUVEAU CONTRÔLE OBLIGATOIRE : prets_couverts.sh
+- Cause du trou c2-recup : lot_fini contrôle UN lot à la fois ; rien ne vérifiait que CHAQUE lot PRÊT entre dans un train. Outil ajouté : `docs/plan-1217/controle/prets_couverts.sh SHA_TRAIN` (dernier sha PRÊT par branche dans PRETS.md ; doit être ancêtre de la prod, de l'essai ou du train).
+- État à 16:28Z, train-essai-4 78d2c61890 : **21 lots PRÊT DEHORS** (bancs-attrape, c2-recup, c2-trancher, croisement-r48-team-v2, r6-r8, r9-r4, experte, gedaechtnis-reinheit, info-wert-echt, k-garde, lernen-ecran, n91-euro, ohne-id-null, rouges-essai-b/c/d2, rouges-garde, team-ecran, teilbar-regel, verdicts-a9, welt-ohne-paie).
+- RÈGLE : un TRAIN-PRÊT n'est accepté que si `prets_couverts.sh` = OK, OU si chaque lot DEHORS a une ligne « EXCLU <branche> <raison> » dans PRETS.md (remplacé par <sha>, paie NON PROUVÉ, etc.). COORD2 le relance lui-même avant toute pose ; sans cela, REFUS.
+- Train 5 : les 21 lots ci-dessus + c2-recup en tête.
