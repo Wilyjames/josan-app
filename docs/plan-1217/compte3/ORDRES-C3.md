@@ -341,3 +341,8 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
   - 5 .patch « besoins » (besoins-audit-final, langue-patches, patchs-js, patchs-langsam, raccords-c1) : pour CHAQUE patch, `git apply --check` + patch-id contre l'essai b3f62591a8 → déjà dedans = REMPLACÉE (preuve) ; applicable et utile = lot dans le train 5 (sous clé si code visible) ; la partie migration → lister le fichier, COORD2 l'applique à la pose n.
   - c2-petits-correctifs b7684880d0 : ÉCARTÉE acceptée SEULEMENT avec preuve : pour chacun des 72 fichiers différents, montrer que l'essai a une version plus récente qui couvre la même ligne (blame / log). Tout fichier sans preuve → récupéré dans le train 5.
 - rebase-terrain-app-reelle f02dedd0a2 : NON PROUVÉ paie (welt.mjs) accepté, ligne EXCLU.
+
+## n°39 — COORD2 17:32Z — ESSAI COMPLET À JOUR
+- Essai reprise/pose-1218-n-essai = **8246c9bf7d** = b4a16872f1 + fusion n°3 (prod 1ba839b791 + a40fa78ada) + train-essai-4 78d2c61890 + k-garde de23eff186. Tous posés par B2, 0 rouge nouveau hors ziel-haus ① (n°37).
+- BASE DU TRAIN 5 = 8246c9bf7d (fusionner l'essai dans c3/train-essai-5 avant TRAIN-PRÊT). prets_couverts.sh avec ESSAI=8246c9bf7d.
+- messen.mjs : B2 déclare ne l'avoir jamais lancé.
