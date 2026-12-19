@@ -233,3 +233,4 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
     - wache-transitif-1219 5be759e566.
   - À trancher : 4d09c673c0 (constats-repli-1219-c) est entré comme ancêtre de -d 875a9075fe. Ma recommandation : l'accepter, car -d le contient et le remplace.
   - Les 57 bancs touchés n'ont PAS de résultat, B étant arrêté.
+- **ROUGES reprise/rouges-demo-netzverlauf-1219 @baaa381171 : REFUSÉ par COORD (09:02Z), ne PAS poser ni allumer.** Ce lot donne un Verlauf INVENTÉ, marqué « Demo-Daten — erfunden », quand demoAktiv est vrai. Cela viole l'ordre du Chef « rien d'inventé ». Ce qui était demandé à la place : « kein Verlauf gelesen · Probe nicht möglich », sans aucune donnée inventée, sous fix:planspiel_netzverlauf_ehrlich_1219.
