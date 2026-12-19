@@ -127,13 +127,27 @@ describe("④ portée des règles de page", () => {
   });
 });
 
-// ⑤ LISTE FERMÉE des compléments de Teile.jsx : l'import de feinDazu et « + feinDazu() » à la fin de V2Stil, chacun 1 fois.
+// ⑤ LISTE FERMÉE des compléments de Teile.jsx : l'import de feinDazu et « + feinDazu() » dans V2Stil, chacun 1 fois. Ce qui suit
+//    feinDazu() n'est pas figé (un lot qui s'ajoute APRÈS lui, ex. css:v2_ohne_marke_1219, ne doit pas rougir ce banc) ; mais l'ORDRE
+//    compte : la règle D1+D2 de FEIN_CSS et celle de ohneDazu() ont le même sélecteur, la dernière gagne → ohneDazu() reste APRÈS feinDazu().
+export function feinOrdnung(quelle) {
+  const f = quelle.indexOf("+ feinDazu()"); const o = quelle.indexOf("ohneDazu()");
+  return o < 0 || f < o;
+}
 describe("⑤ Teile.jsx : compléments du lot", () => {
-  it("exactement les 2 blocs, une fois chacun", () => {
+  it("exactement les 2 blocs, une fois chacun ; ohneDazu() (si présent) vient après feinDazu()", () => {
     const quelle = fs.readFileSync(path.resolve(__dirname, "../Teile.jsx"), "utf8");
-    const BLOECKE = ['import { feinDazu } from "./feinschliff1219.js";', "+ feinDazu()}</style>;"];
+    const BLOECKE = ['import { feinDazu } from "./feinschliff1219.js";', "+ feinDazu()"];
     for (const b of BLOECKE) expect(quelle.split(b).length - 1).toBe(1);
     expect(quelle.split("feinDazu").length - 1).toBe(2);
     expect(quelle.split("feinschliff1219").length - 1).toBe(1);
+    expect(feinOrdnung(quelle)).toBe(true);
+  });
+  it("contre-épreuve : l'ordre inversé (ohneDazu() avant feinDazu()) est ROUGE", () => {
+    const quelle = fs.readFileSync(path.resolve(__dirname, "../Teile.jsx"), "utf8");
+    const umgekehrt = quelle.replace("+ feinDazu() + ohneDazu()", "+ ohneDazu() + feinDazu()");
+    expect(umgekehrt).not.toBe(quelle);
+    expect(feinOrdnung(umgekehrt)).toBe(false);
+    expect(feinOrdnung("x + feinDazu()")).toBe(true);
   });
 });
