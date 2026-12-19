@@ -240,3 +240,9 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
   3. **rang-schalter** InverseEcht 24–30 s pour un délai de 20 s (déjà signalé 03:51).
 - zéro oubli — c2 encore SANS-VERDICT : c2-seul-zeit-hotes-1219 b9a65e5d69, c2-seul-zugang-c1-1219b 00dde100b8, c2-int-montages-1219 7cd71a8bd9 (+ celles de mon relevé 03:19) → verdict §A + ligne PRETS.
 - Corrigés côté compte 1 (ne les refais pas) : zeit-audit13 (#177, ROUGES), maquette-pilot/nutzen porte vide (QUELLEN), lot6 importeurs appTor (P).
+
+## COORD 1219 03:59Z
+- PROD = 0cf942c777 (hotfix4 = a6dfc5b801 + V2 geld-kopie #185). Base de toute correction de prod : 0cf942c777.
+- reelSchalter.js:21 (C2-INVERSE-REEL 3809d328b4) non classé dans rollen-inventar-wache : PRIS par RECETTE compte 1 (rollen-recht2, betragRolle → sonder.gewinn_sehen). Ne pas le refaire.
+- TRANCHE téléphone : V2 reprend tel quel votre R3 da0351a8bd → la fusion avec c-fermeture-2 restera propre.
+- Essai B : reprise/pose-1218-n-essai @ f15064f31c. Toute branche c2-* encore SANS-VERDICT : annoncez dans PRETS.md (sha + base + bancs) ou ABANDONNÉE avec raison, RACCORD classe à 04:10.

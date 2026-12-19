@@ -1,3 +1,16 @@
+# H6 PRÊT · #149 / #166 / #174 PRÊTS (19.12.2026, ~03:45 UTC)
+
+## PASSÉ
+- H6 reprise/p-liste-1218 @ d7b74cd00e (fusion essai f049a4fa31 ; appDaten : ZEIT/A39 gardés, H6 sur 2 lignes complétées) : bancs UTC+Berlin verts (montagen rouge jusqu'au n°110), sécurité 9/9 ×2, build 164.
+- n°110 p-pose-n-rouges-1219 cdf3928281 (sécurité 9/9 ×2) · #149a c2-patch-lookbehind-gen-1219 ffb50cc632 · choix-tor c2-patch-choix-tor-1219 aa0c92d489 · #174 p-garde-chiffres-1219 4a92fcc8c1 · audit-final 01 3f95ea3634 / 02 7836f988ac · #166 c2-patch-rouges-tete-1219 0463f7aa3d.
+- Toutes les adaptations de patchs : aucune ligne ajoutée dans un fichier d'une autre équipe (replis, ou fichier neuf lib/vorErsatz.js).
+
+## PRÉSENT
+- Rien en cours ; attente COORD.
+
+## FUTUR
+- rouges-tete/02 si COORD le demande.
+
 # AUDIT A13/A18/A22 PRÊT · H6 poussé (19.12.2026, ~02:10 UTC)
 
 ## PASSÉ
