@@ -542,6 +542,59 @@ Note V2-RACCORD 19.12 : 35 entrées retirées du relevé, ce ne sont pas des cl�
 | tagesbericht:datenschutz | | | | |
 | v2:lohn_seg | | | | |
 | zwilling:material_klassement_1213 | | | | |
+| concept:v2_antwort_1219 | **c2** n° 1 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_arbeit_1219 | **c2** n° 2 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_audit11_1219 | **c2** n° 3 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_audit_12_1219 | **c2** n° 4 — mz (sans effet sur la copie) | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_audit_14_15_1219 | **c2** n° 5 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_bildschirme_1219 | **c2** n° 6 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_chiffres_1219 | **c2** n° 7 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_equipe_1219 | **c2** n° 8 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_faisable_1219 | **c2** n° 9 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_messen_1219 | **c2** n° 10 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_modell_ebenen_1219 | **c2** n° 11 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_niveau4_1219 | **c2** n° 12 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_versprechen_1219 | **c2** n° 13 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_verstehen_1219 | **c2** n° 14 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_zeit_audit13_1219 | **c2** n° 15 — wochenplan (sans effet sur la copie) | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_zeit_genau_1219 | **c2** n° 16 — wochenplan (sans effet sur la copie) | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ziel_rahmen_1219 | **c2** n° 17 — vergleich (sans effet sur la copie) | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ressource_rueckkehr_1219 | **c2** n° 18 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_neuberechnen_1219 | **c2** n° 19 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_vergleich_1219 | **c2** n° 20 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_signal_eintraege_1219 | **c2** n° 21 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_signal_zyklus_1219 | **c2** n° 22 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_zugang_c1_1219 | **c2** n° 23 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_audit_04_05_1219 | **c2** n° 24 — lageVoll, stadt | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_audit_reste_1219 | **c2** n° 25 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_liste_karte_1219 | **c2** n° 26 — lage, lageVoll | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_stammqualitaet_1219 | **c2** n° 27 — lage | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ecran_tafel_1219 | **c2** n° 28 — lage | **CORRIGER (CSS : date ISO « Stand: 2026-12-18 » dans la Tafel → I146)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_wahrheit06_1219 | **c2** n° 29 — lage (sans effet sur la copie) | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ecran_zeit_1219 | **c2** n° 30 — wochenplan | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ecran_choix_1219 | **c2** n° 31 — vergleich | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_inverse_1219 | **c2** n° 32 — vergleich | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_inverse_reel_1219 | **c2** n° 33 — vergleich | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_abwaegung_rang_1219 | **c2** n° 34 — vergleich (sans effet sur la copie) | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ziel_haus_1219 | **c2** n° 35 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_fristen_fragil_1219 | **c2** n° 36 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ressourcen_1219 | **c2** n° 37 — krise | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_pilot_1219 | **c2** n° 38 — pilot | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ecran_nutzen_1219 | **c2** n° 39 — pilot | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_audit_10_4_1219 | **c2** n° 40 — mz | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_ma_optionen_1219 | **c2** n° 41 — terrainMa | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_kontinuitaet_experte_1219 | **c2** n° 42 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| zwilling:chat_ereignis_1219 | **c2** n° 43 — moteur | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_zwei_tabs_c2_1219 | **c2** n° 44 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_maxalter_1219 | **c2** n° 45 — pilot | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_pilot_profil_1219 | **c2** n° 46 — pilot | **ALLUMER** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_population_1219 | **c2** n° 47 — pilot (sans effet sur la copie) | **CORRIGER (reprise/c2-population-1219 : `pilot/populationTor.js` lu par aucun hôte, la valeur « population » n'agit pas)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_zugang_1219 | **c2** n° 48 — — | **EN ATTENTE (train I129 : 42/42 OK sur cc32ec37b4, banc profils à jouer)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_banc_croise_1219 | **c2** n° 49 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_perf_1219 | **c2** n° 50 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| v2audit:g7_vorpruefung_1218 | **c2** n° 51 — — | **EN ATTENTE (correctif C1 RACCORD)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| v2audit:k1_zweiter_1218 | **c2** n° 52 — — | **EN ATTENTE (correctif C1 RACCORD)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
+| concept:v2_pilot_p3_1219 | **c2** n° 53 — — | **EN ATTENTE (train I129)** — C2 I133, ALLUMAGE-SIMULATION-N.md (reprise/c2-seul-allumage-simulation-1219 @ 4c53a73371) | | |
 
 **Compte 2 (I113-A, 19.12) :** aucune des 127 clés n'est née au compte 2 (`git log --remotes --author=COMPTE2 --diff-filter=A -- docs/schalter/` :
 0 fiche) ; le compte 2 a seulement corrigé les fiches de 5 clés (lignes remplies ci-dessus : `concept:v2_audit_zwilling_1218`,
