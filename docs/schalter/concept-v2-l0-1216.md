@@ -3,7 +3,7 @@
 **Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
 
 **Clé** : `read_from["concept:v2_l0_1216"]` = "an" (AUS par défaut), client seulement.
-Rückweg : clé absente ou ≠ "an" → rien n'appelle `src/modules/v2/l0/` ; hors src/modules/v2 seuls les hôtes nommés
+**Rückweg** : clé absente ou ≠ "an" → rien n'appelle `src/modules/v2/l0/` ; hors src/modules/v2 seuls les hôtes nommés
 importent v2 (banc `zeit/__tests__/zeit.test.js` « AUS = l'app identique »), l'app est identique à l'octet. Aucune donnée,
 aucun stockage, aucune migration. Banc de pureté du moteur : `l0/__tests__/messung.test.js`. Inventaire 16.6 : `v2/__tests__/rueckweg-16-6-1219.test.js`.
 

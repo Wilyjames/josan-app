@@ -6,7 +6,7 @@
 **Profil** : Einsatzleiter (verantwortlich für Lektionen), Statistiker (Mitleser); andere Büro-Profile lesen nur ihr eigenes Gedächtnis („Was du entschieden hast und was daraus wurde“).
 
 **Rückweg** : clé absente ou ≠ "an" → aucun fichier de l'app n'importe `src/modules/v2/gedaechtnis/voreinstellung.js` ;
-l'app est identique à l'octet (banc `gedaechtnis/__tests__/voreinstellung-1219.test.js`).
+l'app est identique à l'octet (banc `gedaechtnis/__tests__/voreinstellung-1219.test.js`). Moteur pur : rien n'est écrit en base, aucune migration, rien à défaire.
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs. Aucun réglage de ce moteur ne lit ni ne règle la paie, les Projekte, Aufträge, Nachträge ou Angebote.
 

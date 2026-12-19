@@ -1,0 +1,24 @@
+diff --git a/docs/schalter/concept-v2-audit-terrain-1218.md b/docs/schalter/concept-v2-audit-terrain-1218.md
+index c3562daced..af1ea5fa9b 100644
+--- a/docs/schalter/concept-v2-audit-terrain-1218.md
++++ b/docs/schalter/concept-v2-audit-terrain-1218.md
+@@ -2,10 +2,18 @@
+ 
+ **Clé** : `read_from["concept:v2_audit_terrain_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/propagation/audit1218.js`).
+ 
++**Empfehlung: an** — PROPOSITION du compte 2 (C2-FICHES-EMPFEHLUNG I89), à valider par V2-TERRAIN : corrections simples de l'audit §10.5/§12
++(critère de fin, version atteinte, un fait = un id), client seulement, sans écriture ; `fakten` n'est fourni par aucun appelant
++aujourd'hui, donc sans effet visible pour cette partie tant que le lot L1 ne le branche pas.
++
+ **Profil** : kein eigener Bildschirm — Motor (`src/modules/v2/propagation/audit1218.js`); sichtbar nur über die V2-Bildschirme, die Dossiers und Signale zeigen (Geschäftsführung und Administrator).
+ 
+ **Rückweg** : clé ≠ "an" → `dossiersBilden` rend exactement les champs d'hier (banc : mêmes objets, même avec les nouveaux arguments) ;
+-`v2Signale` ignore l'argument `fakten`. Aucun serveur, aucune écriture, aucune paie.
++`v2Signale` ignore l'argument `fakten` : app identique, même sortie qu'avant. Aucun serveur, aucune écriture, aucune migration, aucune paie.
++
++**Valeurs par défaut** : aucune valeur à poser — les textes de fin viennent du catalogue §12.1 (`propagation/ereignisse.js`), rien à régler.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun projet ni aucune paie n'est lu ou automatisé.
+ 
+ **Ce que fait la clé AN** (audit : `docs/plan-1217/audit/AUDIT-10-5-12.md`) :
+ - A1 (concept 12.1, l. 882) — chaque dossier porte le critère de fin de ses événements (`abschluss`, textes du catalogue §12.1).
