@@ -317,3 +317,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T20:42Z	c3/empreintes-calculees-1219	4bdfe4570c	K-AUS-GLOBAL-FIX	C3	CONTROLE-OK	-	-	base 8246c9bf7d (4 commits)
 2026-12-19T20:42Z	c3/pglite-ausschluss-1219	0bb2c6ed1e	K-GARDE-ABS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (9 commits)
 2026-12-19T20:54Z	c3/r40-nachtpreis-1219	a7ac50fdee	K-R40-NACHTPREIS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (1 commits)
+2026-12-19T21:01Z	c3/ohne-marke-prod-1219	cf15e8aeaa	K-OHNE-MARKE	C3	CONTROLE-OK	-	-	base 457ea034de (3 commits)
+2026-12-19T21:01Z	c3/ohne-marke-1219	f2e37fc9d9	K-OHNE-MARKE	C3	CONTROLE-OK	-	-	base 8246c9bf7d (3 commits)
+2026-12-19T21:01Z	c3/css-feinschliff-captures-1219	ce792a6a5a	K-CSS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (11 commits)
+2026-12-19T21:07Z	c3/r40-nachtpreis-1219	149d6e1334	K-R40-NACHTPREIS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (2 commits)

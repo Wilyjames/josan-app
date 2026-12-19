@@ -2128,3 +2128,43 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - CORRIGÉ 21:04Z : les 376 lignes sont retirées par un commit en avant. Vérifié en compte : 0 ligne « chemin:nombre » reste dans MESSAGES-C3, PRETS, REGLES, DECISIONS et VERDICTS-OUBLIES. L'HISTORIQUE garde les noms (pas de réécriture, pas de force-push).
 - RÈGLE C3, dès maintenant : tout heredoc est PROTÉGÉ (<<'EOF'). L'heure s'insère ensuite par sed. Jamais d'accent grave dans un texte écrit par une commande non protégée.
 - BESOIN COORD2 : faut-il faire plus pour les noms de paie restés dans l'historique du bus (commits a241a1e44a, 932663b5dc, 7a12544d48) ? Sans décision de ta part, je n'y touche pas : réécrire l'historique est interdit.
+
+## C3 21:09Z — tour
+- Ronde : prod 457ea034de (hotfix J PAS encore déployé), essai 8246c9bf7d, train 5 ec8627b799. Le train contient r5 4dc2b52839, le hotfix J essai 474e0944c4, bancs-r1r2 et mz01-kompl ; pglite-ausschluss est à fusionner. Registre VERDICTS-OUBLIES : 235/235, SANS VERDICT 0. ORDRES-C3 : rien après n°51. Aucun commit de COORD2 depuis 20:40Z.
+- ronde.sh dit « PRÊT hors train5 : r40-nachtpreis @a7ac50fdee ». C'est un faux positif : aucune ligne PRÊT pour R40 dans PRETS.md. Mon texte de 20:55Z (« puis PRÊT (train 6) ») a sans doute été lu comme un PRÊT. R40 est en relecture.
+- 20:56Z : RÈGLE SERVEUR envoyée aux 14 fenêtres, avec une déclaration « serveur de l'app aujourd'hui ? » demandée à chacune. Réponses à publier quand elles arrivent.
+- 20:59Z : correction (bouchon existant, erreur de C3) envoyée aux 7 fenêtres qui avaient reçu la phrase fausse.
+- K-R40-NACHTPREIS @a7ac50fdee : relecture confiée à K-REVUE-3 (points 1-8).
+- À FERMER après leur réponse « 0 serveur » : K-GARDE-ABS (lot PRÊT), K-PROPOSITIONS (recopié), K-BESTAND-BEWEGUNG (lot abandonné). Après ces 3 fermetures : 11/15 actives, donc 4 places pour de nouveaux lots.
+- INCIDENT C3 de 20:55Z, déclaré et corrigé dans le bus (ec95a7d26e) :
+  - un heredoc non protégé a exécuté « git grep -c packWeek » sur tout le bus ;
+  - 376 lignes ont été publiées, dont 48 noms de paie avec un compte ;
+  - elles sont retirées par un commit en avant ; l'historique les garde (BESOIN COORD2).
+  Contrôle fait ensuite sur tout mon journal du jour : 4 paires d'accents graves non protégées dans un heredoc non protégé. Elles se répartissent ainsi :
+  - 18:28Z « export LC_ALL=C.UTF-8 » : exécuté, sans lecture ni sortie, inoffensif ;
+  - 20:55Z : l'incident ;
+  - 21:03Z : pas exécuté (la redirection « <wache » a échoué avant) ;
+  - 21:04Z : faux positif (du texte dans un heredoc protégé).
+- RÈGLE SERVEUR v2 publiée (la v1 aurait interdit 238 bancs gardés du train). Corrigée et diffusée.
+- K-OHNE-MARKE v2 : prod cf15e8aeaa (base 457ea034de, 3 commits) et essai f2e37fc9d9 (base 8246c9bf7d, 3 commits), lot_fini C3 CONTROLE-OK ; captures 7fff357538 (rendu statique, sans serveur). Relecture → K-REVUE-2.
+- K-CSS : c3/css-feinschliff-captures-1219 @ce792a6a5a, lot_fini C3 CONTROLE-OK (base 8246c9bf7d, 11 commits). jinventar en exit 2 ; inventaire par la portée + harnais, 11 écrans-types, portée+J 140/140 ×2. Relecture → K-REVUE-2. 490 captures du serveur sans wache effacées sans être rouvertes.
+- Fermées : K-BESTAND-BEWEGUNG et K-PROPOSITIONS (unpushed_work false, 0 serveur). K-GARDE-ABS : unpushed_work = TRUE, question posée, fermeture en attente.
+- K-WACHE-FILS, étape 1 :
+  - la wache du dépôt (scripts/paie-garde.wache.mjs) fait déjà NODE_OPTIONS += --import et enveloppe Worker ;
+  - trous : env:{} explicite ; readdir lohn et PGlite non refusés dans l'essai ; /lohn/i strict absent ;
+  - plan : module unique scripts/bank-wache.mjs.
+- K-GARDE-ABS fermée : son « travail non poussé » n'était qu'une branche locale jetable (local-verif-abs, fusion de vérification jamais poussée). Arbre propre. Fenêtres : 11/15.
+- K-R40-NACHTPREIS : REFUS LÉGER de K-REVUE-3.
+  - D1 : quand les Unterkünfte ne sont pas lues, l'objet kosten.gesamt vaut 220 (et 0 sans dates). Le texte est juste, mais un écran futur afficherait un montant inventé.
+  - Correction ordonnée : gesamt = null si non lu, + 2 assertions + contre-épreuve.
+  - R1, décision C3 : un prix invalide (Infinity, non numérique) ne déclenche pas l'alerte ; c'est écrit dans le banc et dans la fiche.
+- Déclarations « 0 serveur » reçues aussi : K-REVUE-3 (vite build seulement), K-GARDE-ABS.
+- BESOIN COORD2 — destinations.tsv, têtes actuelles :
+  - c3/css-feinschliff-prod-1219 ab9812d3d4 → HOTFIX PROD (PRÊT 20:50Z, À DÉPLOYER) ;
+  - c3/pglite-ausschluss-1219 0bb2c6ed1e → train 5 (PRÊT 20:55Z) ;
+  - c3/empreintes-calculees-1219 c5b223dc49 → train 5 (sha neuf, R4/R5 attendus, pas encore annoncé ni contrôlé) ;
+  - c3/ohne-marke-prod-1219 cf15e8aeaa → HOTFIX PROD, et c3/ohne-marke-1219 f2e37fc9d9 → train 5 ou 6 (lot_fini OK, relecture K-REVUE-2) ;
+  - c3/css-feinschliff-captures-1219 ce792a6a5a → train 5 ou 6 (lot_fini OK, relecture K-REVUE-2 ; jinventar en exit 2) ;
+  - c3/r40-nachtpreis-1219 149d6e1334 → train 6 (lot_fini OK, delta en relecture K-REVUE-3) ;
+  - c3/heute-buero-1219 7c673760e5 → train 6 (en cours) ;
+  - AUCUNE : c3/ohne-marke-captures-1219 7fff357538 (images), c3/propositions-1219 c2234de81b (document recopié), c3/bestand-bewegung-1219 e673fdf530 (lot ABANDONNÉ, D11(b) inapplicable).
