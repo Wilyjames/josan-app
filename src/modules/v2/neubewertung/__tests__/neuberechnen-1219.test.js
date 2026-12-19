@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { neuBewerten, AENDERUNGEN } from "../vertraege.js";
+import { neuBewerten, AENDERUNGEN } from "../../zeit/vertraege.js";
 import {
   V2_NEUBERECHNEN, neuberechnenAn, neuBewerten168, ZEILE_VON_ALT, neuBewertungLauf, neuBewertungMerken, letzteNeuBewertung, _neuBewertungLeeren,
 } from "../neuBewertung168.js";
@@ -57,7 +57,7 @@ describe("concept 16.8 · clé AUS : le moteur aktiviert zeit rend la même sort
     expect(neuBewertungMerken({ a }).noetig).toBe(false);
   });
   it("le moteur aktiviert zeit/vertraege.js n'est pas modifié (empreinte du fichier de la pose l)", () => {
-    const t = fs.readFileSync(path.resolve(__dirname, "../vertraege.js"), "utf8");
+    const t = fs.readFileSync(path.resolve(__dirname, "../../zeit/vertraege.js"), "utf8");
     expect(crypto.createHash("sha256").update(t).digest("hex").slice(0, 16)).toBe(VERTRAEGE_SHA);
   });
 });

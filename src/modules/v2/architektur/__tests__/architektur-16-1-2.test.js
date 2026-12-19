@@ -71,7 +71,7 @@ describe("concept 16.1 · §1b règles de couches, sur les imports réels", () =
       kanten[m] = [...ziele].sort();
     }
     expect(kanten).toEqual({
-      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["kern"], propagation: ["kern"], ressourcen: ["kern"],
+      kern: [], zeit: ["kern", "l0"], l0: ["kern"], dossier: ["kern"], propagation: ["kern"], ressourcen: ["kern", "personal"],   // C2-SENS-ESSAI-N : arête F30 (rueckkehr.js → personal/lesen/planLesen.js), écrite au §1b
       personal: ["kern", "ziel"], ziel: ["kern", "personal"], resilienz: ["kern", "ressourcen", "ziel"],
       szenario: ["kern", "modell", "personal", "resilienz", "ressourcen", "ziel"], ausfuehrung: ["dossier"],
       modell: ["anschluss/fingerabdruck.js", "dossier", "gedaechtnis", "kern", "l0", "zeit"], gedaechtnis: ["anschluss/fingerabdruck.js", "autonomie", "dossier", "kern", "l0", "zeit"],

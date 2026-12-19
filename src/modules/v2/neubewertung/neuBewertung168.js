@@ -1,5 +1,8 @@
 // ============================================================
-//  V2 · ZEIT · neuBewertung168.js (compte 2, lot F29 C2-168-APPELANT, 19.12.2026) — UN SEUL MOTEUR 16.8.
+//  V2 · NEUBEWERTUNG · neuBewertung168.js (compte 2, lot F29 C2-168-APPELANT, 19.12.2026) — UN SEUL MOTEUR 16.8.
+//  C2-SENS-ESSAI-N (I67) : déplacé de zeit/ vers neubewertung/ (dossier de LIAISON, hors des 14 moteurs) — il lit une clé
+//  (lib/schalterKarte.js) et anschluss/neuberechnen.js, ce qu'un moteur pur ne peut pas faire (zeit.test, architektur §1b).
+//  Code inchangé à part les deux chemins ; même sortie (banc neuberechnen-1219, déplacé avec lui).
 //  Audit §16 (docs/plan-1217/audit/AUDIT-16.md, §16.8) : deux moteurs « quand recalculer, quand redemander un accord ».
 //   · `zeit/vertraege.js#neuBewerten` (5 cas, son propre tableau, sans appelant) — moteur aktiviert : NON MODIFIÉ ici.
 //   · `anschluss/neuberechnen.js` (ZEILEN_168, détection objet par objet, invalidation minimale, accord relu) — le complet.
@@ -13,7 +16,7 @@
 //  PUR sauf la lecture de la clé et la mémoire d'UNE lecture précédente (pour `neuBewertungMerken`).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { neuBewerten as neuBewertenOriginal, AENDERUNGEN } from "./vertraege.js";
+import { neuBewerten as neuBewertenOriginal, AENDERUNGEN } from "../zeit/vertraege.js";
 import { ZEILEN_168, neuRechnenNoetig, aenderungenErkennen, invalidierung, freigabePruefen } from "../anschluss/neuberechnen.js";
 
 export const V2_NEUBERECHNEN = "concept:v2_neuberechnen_1219";

@@ -1,6 +1,6 @@
 # concept:v2_neuberechnen_1219 — V2 · un seul moteur 16.8 « quand recalculer, quand redemander un accord » (compte 2, lot F29 C2-168-APPELANT)
 
-**Clé** : `read_from["concept:v2_neuberechnen_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/zeit/neuBewertung168.js` (`neuberechnenAn`).
+**Clé** : `read_from["concept:v2_neuberechnen_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/neubewertung/neuBewertung168.js` (`neuberechnenAn`).
 
 **Empfehlung: an** — après la pose ET le branchement d'une ligne dans `anschluss/echt.js` (compte 1, voir plus bas). Sans ce branchement, la clé AN ne change rien à l'écran.
 
@@ -30,8 +30,8 @@ Lohn/Projekte : manuell, auf Wunsch des Chefs (ce lot ne lit ni la paie ni les p
 
 ## Branchement (BESOIN COMPTE 1, zone anschluss)
 Dans `src/modules/v2/anschluss/echt.js`, fonction `lauf`, juste après `CACHE.length = Math.min(CACHE.length, 4);` :
-`neuBewertungMerken(wert);` avec `import { neuBewertungMerken } from "../zeit/neuBewertung168.js";`.
+`neuBewertungMerken(wert);` avec `import { neuBewertungMerken } from "../neubewertung/neuBewertung168.js";`.
 Clé AUS → la fonction rend null sans rien garder : sortie de `lauf` identique.
 Quand la clé sera AN pour de bon, l'ancien `neuBewerten` de `vertraege.js` pourra être retiré (aucun appelant hors banc).
 
-Bancs : `src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js` (13 tests ; AUS : 8 cas réels + 600 tirés au hasard, 5 valeurs de clé ; mutants « clé ignorée » et « AN par défaut » rouges).
+Bancs : `src/modules/v2/neubewertung/__tests__/neuberechnen-1219.test.js` (13 tests ; AUS : 8 cas réels + 600 tirés au hasard, 5 valeurs de clé ; mutants « clé ignorée » et « AN par défaut » rouges).
