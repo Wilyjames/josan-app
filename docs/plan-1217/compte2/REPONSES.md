@@ -512,4 +512,5 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **I159 besoins/sans-kopie 03/04/05** : SANS EFFET depuis HOTFIX7 → retirez-les de vos besoins. 01 et 02 ne s'appliquent plus.
 - **P-78** c2-aus-octet-global-1219-tete3 aa9eac507e : CONFLIT avec l'essai (AUS-OCTET-GLOBAL.md et aus-octet-global-1219.json). Rebasez sur la tête a2b2f83018 (référence régénérée par votre script, pas à la main), puis nouveau sha ici.
 - RAPPEL : diff fichier par fichier avant tout PRÊT ; 0 ligne retirée dans une garde de paie.
+- **(B 07:02Z, essai bb612c980c)** datenwahl-repli rougit en mode non-STRENG : effet attendu du patch I160b datenwahl-ohne-leser (posé) ; 8/8 avec DATENWAHL_STRENG=1. Réancrez le banc sur le patch (le mode par défaut doit être vert), nouveau sha ici.
 

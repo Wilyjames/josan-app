@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : a2b2f83018** (19.12 06:55Z, B : P-73, audit54-garde, I158f/01 posés) — mis à jour par B et COORD jusqu'à 06:56Z
+**Tête de l'essai : bb612c980c** (19.12 07:02Z, B) — mis à jour par B et COORD jusqu'à 07:02Z ; rejeux seuls RACCORD sur a2b2f83018
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -12,23 +12,25 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 |---|---|---|---|---|---|---|
 | A1 | ergebnis-1218 | RÉGLÉ (COORD 06:28Z) | 5e importeur = kopie-stand-null-1219 (TERRAIN), nommé | MZ | 84d141ed6d | fait |
 | A2 | scripts/c2-fichen pruefen | RÉGLÉ : 8/8 UTC et Berlin sur a2b2f83018 (rejeu seul RACCORD), 67 fiches 0 défaut | — | compte 2 | I163 | fait |
-| A3 | tests/ablaeufe-1216/d5-abdeckung.test.mjs | ROUGE 4/5 | appels d'écriture absents de D5.json | C (ré-ancrage final unique) | — | fin des vagues |
-| A4 | src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js | SKIP 1 (10 passed) = ROUGE | ④ Probe ; même cause en prod | ROUGES | P-60 c61f517826 (hotfix Planspiel, à rebaser sur 4827b151a4) puis P-54 76c580d24f dans l'essai | — |
-| A5 | c2-recette-an-1219-chromium (0 test) | ROUGE (B) | préfixe ma: | compte 2 | I157c c289c74294 (envoyé à B) | — |
-| A6 | echt-i149e-bildschirme-1219 | POSÉ, à remesurer | ancien datenWahl | compte 2 | eeb9ef0d40 posé (B 06:37Z, essai fd064963fc) | — |
-| A7 | registre-recette-1218 | POSÉ, à remesurer | 2 lignes Profil (population) | compte 2 | 68a2765af1 posé (B 06:37Z) | — |
+| A3 | tests/ablaeufe-1216/d5-abdeckung.test.mjs | RÉGLÉ : d5 5/5 (B, essai bb612c980c) | — | C | e5cf0cac0f posé | fait |
+| A4 | src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js | SKIP 1 (10 passed) = ROUGE, toujours sur a2b2f83018 (rejeu seul RACCORD UTC) | ④ Probe ; même cause en prod | ROUGES | P-60 / P-69 | — |
+| A5 | c2-recette-an-1219-chromium | RÉGLÉ en UTC : 24/24 (rejeu seul RACCORD sur a2b2f83018) ; Berlin en cours | — | compte 2 | — | — |
+| A6 | echt-i149e-bildschirme-1219 | RÉGLÉ en UTC : 17/17 (rejeu seul RACCORD sur a2b2f83018) ; Berlin en cours | — | compte 2 | eeb9ef0d40 posé | — |
+| A7 | registre-recette-1218 | RÉGLÉ en UTC : 8/8 (rejeu seul RACCORD sur a2b2f83018) ; Berlin en cours | — | compte 2 | 68a2765af1 posé | — |
 | A8 | aus-octet-global-1219 | POSÉ, à remesurer | référence à refaire | compte 2 | 4be5efdd35 posé (B 06:37Z) | — |
 | A9 | ziele-pglite ⑨ | RÉGLÉ (B : 16/16 UTC et Berlin sur 1872d2782d) | import koordination dans tagesbericht | V2-RACCORD | 01c42051d0 posé | fait |
 | A10 | anschluss-lesen-1217 | RÉGLÉ (B UTC 19/19 ; Berlin en file) | porte Vertretung dans sicht.js | QUELLEN | cf79b2922d posé, essai 3eec42a3da | fait |
 | A11 | fiche docs/schalter de fix:planspiel_innen_form_1219 absente | ROUGE (B) | P-53 sans fiche | PLANSPIEL-3 | — | — |
-| A12 | d5bis | ROUGE (B) | ré-ancrage | C | — | fin des vagues |
-| A13 | echt-r-serie-1219 R14 | ROUGE UTC (B 06:42Z) | attend « Verstärkung auf der Kopie », retiré par hotfix7 | compte 2 (I161) : réancrer sur hotfix7 (REPONSES 06:50Z) | nouveau sha | — |
+| A12 | d5bis | RÉGLÉ : 11/11 (B, essai bb612c980c) | — | C | e5cf0cac0f posé | fait |
+| A13 | echt-r-serie-1219 R14 | RÉGLÉ : 52/52 (B, essai bb612c980c) | — | compte 2 | I161c posé | fait |
 | A14 | sans-kopie-1219 D/E/F | RÉGLÉ par DOSSIER b46fab2caa (P-74, pose n) : « (erfunden) » F·lage/lageVoll + BESOIN_C1 = {} (COORD 06:54Z) | — | DOSSIER | b46fab2caa (chez B) | — |
-| A15 | ergebnis-1218 (2e fois) | ROUGE UTC (B 06:42Z) | sans-kopie-1219.test.js importe l'écran, absent de la liste | MZ (COORD 06:42Z) | nouveau sha | — |
+| A15 | ergebnis-1218 (2e fois) | NON LANCÉ par B (lit la paie) → MZ ; MZ-a8 a774cc0da7 posé | — | MZ | — | — |
 | A16 | aus-octet-hotfix7-1219 4/19 | ROUGE UTC (B 06:42Z) | à bissecter | TERRAIN | — | — |
-| A17 | fiche docs/schalter de fix:planspiel_gesten_null_1219 absente | ROUGE (B 06:40Z, après pose 278f189417) | P-48 posé sans fiche | PLANSPIEL-2 | — | — |
+| A17 | fiche fix:planspiel_gesten_null_1219 | RÉGLÉ : gesten-fiche 4d27a2a3ff posé (B) | — | PLANSPIEL-2 | fait | fait |
 | A18 | noms-3g ③ | ACCEPTÉ structurel (COORD 06:56Z) : PAS un rouge | dossier privat/ absent du cloud | — | — | fait |
 | A19 | LIENS-LAUF-4.json | pris tel que livré | liens.mjs lit la paie (interdit d'ici là) | C (l'exclut) — COORD 06:56Z | — | — |
+| A20 | c2-cles-2bis-1219 | ROUGE (B 07:02Z, essai bb612c980c) | la clé fix:assistent_ma_abwesend manque dans LECTEUR | MZ | — | — |
+| A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
@@ -80,4 +82,4 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | faisable-1219 | RECETTE / COORD | B 06:55Z |
 | scripts liens.mjs (→ LIENS-LAUF-4.json) | C (l'exclut) | COORD 06:56Z |
 | liste à venir de C | C | COORD 06:56Z |
-
+| ergebnis-1218 (lit la paie selon B) | MZ | B 07:02Z |
