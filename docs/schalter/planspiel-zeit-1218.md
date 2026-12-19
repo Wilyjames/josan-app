@@ -46,3 +46,6 @@ montrée ; aucun nom hors de la règle des noms.
 intérieur hors « Jetzt »).
 
 **Retour** (Rückweg) : remettre la clé à AUS (aucun état serveur ; la semaine choisie ne vit que dans l'onglet ouvert).
+
+**Au téléphone avec les Quartiere** (correction du 19.12., voir `planspiel-design-premium-1218.md`) : la Zeitleiste passe sous
+le bouton « Quartiere » au lieu d'en couvrir le bas.

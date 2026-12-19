@@ -228,15 +228,20 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
   };
   // MONTAGES · E5 : le bouton « Quartiere » de l'en-tête (clés ET profil du bureau ; sinon rien ne s'ouvre)
   const quartiereDa = () => { try { return innenMotorAn(an) && quartiereAn(profil, ...(an ? [an] : [])); } catch { return false; } };
-  const quartiereOeffnen = (el, { zu = null } = {}) => {
-    if (!el || !quartiereDa()) return false;
+  // FIL 1218 · E3 : le journal « Seit deinem letzten Blick » ouvre un quartier choisi (auswahl = id du quartier) ou la Zentrale
+  const zentraleDa = () => { try { return innenMotorAn(an) && zentraleAn(profil, ...(an ? [an] : [])); } catch { return false; } };
+  const startOeffnen = (el, da, start, startTitel, zu) => {
+    if (!el || !da()) return false;
     schliessen();
     app._innenKw = null;
     let wurzel; try { wurzel = wurzelBauen(el); } catch { return false; }
-    app._innenSchicht = { wurzel, props: { start: { domaene: "quartiere" }, startTitel: "Quartiere", viertel: null, thema: "dunkel", stand: 0, zu: () => { schliessen(); if (zu) zu(); }, einstellen: null } };
+    app._innenSchicht = { wurzel, props: { start, startTitel, viertel: null, thema: "dunkel", stand: 0, zu: () => { schliessen(); if (zu) zu(); }, einstellen: null } };
     malen();
     return true;
   };
+  const quartiereOeffnen = (el, { zu = null, auswahl = null } = {}) =>
+    startOeffnen(el, quartiereDa, typeof auswahl === "string" && auswahl ? { domaene: "quartiere", auswahl } : { domaene: "quartiere" }, "Quartiere", zu);
+  const zentraleOeffnen = (el, { zu = null } = {}) => startOeffnen(el, zentraleDa, { domaene: "zentrale", auswahl: "quartier:eingestellt" }, "Autopilot", zu);
   const neu = () => { const s = app._innenSchicht; if (!s) return; s.props = { ...s.props, stand: s.props.stand + 1 }; malen(); };
-  return { was, oeffnen, neu, schliessen, lesen, quartiereDa, quartiereOeffnen };
+  return { was, oeffnen, neu, schliessen, lesen, quartiereDa, quartiereOeffnen, zentraleDa, zentraleOeffnen };
 }
