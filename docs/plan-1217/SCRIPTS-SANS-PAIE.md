@@ -147,7 +147,21 @@ Pour séparer la part de paie de la péremption, il faudrait faire tourner ces o
 Lacune déclarée de ces corrections : un fichier de paie qui importerait V2 (zeit, lot6), ou une migration de paie qui ajouterait une
 fonction du Planspiel (garde-serveur), n'est plus vu.
 
-## 5. Audit des bancs (en cours)
+## 5. Rouges laissés par la garde (non bloquants, décision COORD 09:02Z)
+
+Le bouchon vite NEUTRE reste actif par défaut (la garde n'est pas allégée). Classement à 1219c :
+
+| Cause | Bancs |
+|---|---|
+| **rouge-garde, cause = bouchon** (du code hors paie consomme au chargement une donnée exportée par la paie) | tutorial-moteur-monde-chapitres, vernetzung/pont, hf17/ln-nur-auf-wunsch, chiffres-einsatz-1215 ; bugs947/l07/L07-FICHES-monat, lauf4/audit-0911-glocke, banc-kraftstoff-erinnern-zweites-onglet, gs0-d1, gs0-d2-les-deux-portes, gs0-d2-une-annotation, lesung-portes, m4-rejeu, rueckweg-im-passage, sim5-unterkunft-el-prime ; lauf4/imports-pass, s2-zeitbefund, kontrollen ⑤ (darfSchreiben → kontoProfile), qcm-b6-drehbuch-vier-augen, t10-gs-rueckweg |
+| **rouge-garde, cause = paie cachée** (ce qui ne vit que dans la paie n'est plus vu) | lauf4/woche3 ⑩ (ancres kondition.*, lohn.*, vorschuss-* des écrans de paie) ; leser-anker, -poser, -tragen, -uebertragen (faute dite par I154l : vorschuss-summe-abgezogen) ; v2/pilot/pilot-1218 (contre-épreuve sur les noms de git ls-files) |
+| **banc de PAIE mal nommé** (à RECETTE) | lauf4/gs0-d2-l-homme-nomme-en-prose-sous-le-mauvais-champ |
+| **rouge ANTÉRIEUR, sans lien** | perf/ma-weg-direkt ① (barrels V2 : 5f7329c9d2 signaleTor.js:12, 3e6990b171 maEcht.js:10) |
+
+Lectures nommées corrigées (paie écartée avant lecture, comptée hors relevé) : `scripts/v10/lauf4/torort.mjs` (art « paie »),
+`lauf4/kontrollen.test.js` ⑦, `lauf4/woche3.test.js` ⑨.
+
+## 6. Audit des bancs (en cours)
 
 Sous la garde qui LÈVE, à a2b2f83018 : 2477 bancs candidats, triés statiquement (ils parcourent des dossiers, lancent git ou grep,
 lisent un nom de paie, ou importent `scripts/`).
