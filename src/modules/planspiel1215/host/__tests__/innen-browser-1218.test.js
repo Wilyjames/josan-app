@@ -19,6 +19,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -228,17 +229,27 @@ describe("INTÉRIEURS 1218 · Chromium", () => {
     }
   }, 600000);
 
-  it.skipIf(!RELEVES)("⑦ captures (RELEVES)", async () => {
-    fs.mkdirSync(RELEVES, { recursive: true });
+  // 19.12 (COORD : un « skipped » compte rouge) : ⑦ tourne TOUJOURS ; sans RELEVES, les captures vont dans un dossier temporaire
+  // effacé à la fin — le test vérifie alors que chaque intérieur s'ouvre, que chaque capture est écrite, et qu'aucune erreur n'arrive
+  it("⑦ captures (RELEVES, sinon un dossier temporaire)", async () => {
+    const ziel = RELEVES || fs.mkdtempSync(path.join(os.tmpdir(), "innen-1218-"));
+    fs.mkdirSync(ziel, { recursive: true });
+    const bilder = [];
+    try {
     for (const [breite, hoehe, skala] of [[390, 844, 2], [768, 1024, 1], [1280, 900, 2], [1440, 900, 1], [1920, 1080, 1]]) for (const dark of [false, true]) {
-      const { context, page } = await oeffnen({ breite, hoehe, dark, skala });
+      const { context, page, fehler } = await oeffnen({ breite, hoehe, dark, skala });
       try {
-        await klick(page, await ersteBau(page)); await geladen(page); await page.waitForTimeout(500);
-        await page.screenshot({ path: path.join(RELEVES, `innen-baustelle-${breite}-${dark ? "dunkel" : "hell"}.png`) });
-        await page.keyboard.press("Escape"); await page.waitForTimeout(200);
-        await klick(page, "prof.chefin"); await geladen(page); await page.waitForTimeout(500);
-        await page.screenshot({ path: path.join(RELEVES, `innen-profil-${breite}-${dark ? "dunkel" : "hell"}.png`) });
+        for (const [was, id] of [["baustelle", await ersteBau(page)], ["profil", "prof.chefin"]]) {
+          await klick(page, id); await geladen(page); await page.waitForTimeout(500);
+          expect((await zustand(page)).schicht, `${was} ${breite}`).toBe(true);
+          const datei = path.join(ziel, `innen-${was}-${breite}-${dark ? "dunkel" : "hell"}.png`);
+          await page.screenshot({ path: datei }); bilder.push(datei);
+          await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+        }
+        expect(fehler).toEqual([]);
       } finally { await context.close(); }
     }
+    for (const b of bilder) expect(fs.statSync(b).size, b).toBeGreaterThan(1000);
+    } finally { if (!RELEVES) fs.rmSync(ziel, { recursive: true, force: true }); }
   }, 900000);
 });
