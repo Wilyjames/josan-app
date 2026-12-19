@@ -15,6 +15,8 @@ import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusat
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
 import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn } from "./schalter.js"; import { namenNachRecht } from "./namenRecht.js"; import { schalterAn as namenSchalterAn } from "../../../lib/schalterKarte.js";   /* A39 (AUS : la liste d'avant) */ import { pulsRelesenBauen } from "./pulsLesen.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
+import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 import { innenMotorAn, innenQuellen, innenStammdatenLesen } from "./innen.js"; import { innenMotorBauen } from "./innenMotor.jsx"; import { listeAn } from "../liste/tor.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // INTÉRIEURS 1218 (AUS : rien) · H6 LISTE 1218 : la clé de la couche Liste
@@ -42,6 +44,14 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
   const teil = q._teil instanceof Set ? q._teil : null; if (teil) delete q._teil;   // JUMEAU LIVE 1218 · E2 : relecture ciblée (AUS : jamais posé)
   if (autopilotNetzAn(q.karte) && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) && (!teil || teil.has("autopilotStufen"))) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }
+  // PLANSPIEL A5 17.12. (clé planspiel:spiegel_1217, AUS : rien n'est posé) : envois de signaux (Verlauf du Netz, déjà lu) et
+  //  file du Kompass (état unique déjà tenu, zustandStand) en lecture seule, Leitung seulement — aucune lecture neuve ; relu à
+  //  chaque accès (la file change sans que la ville relise) → les ponts et la fiche d'un signal ou d'un pont
+  if (spiegelAn(q.karte)) {
+    const sp = () => (PLANSPIEL_LEITUNG.includes(profil) ? spiegelAus({ stand: zustandStand(), verlauf: (app._q || q).netzVerlauf || null, jetzt: Date.now() }) : null);
+    Object.defineProperty(app, "bruecken", { configurable: true, enumerable: true, get: () => { try { return brueckenAus(sp()); } catch { return null; } } });
+    app.spiegelZeilen = (id) => { try { return spiegelZeilen(id, sp()); } catch { return null; } };
+  }
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
