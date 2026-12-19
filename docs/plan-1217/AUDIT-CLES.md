@@ -17,22 +17,22 @@
 
 ## Compte
 
-1443 clés (1181 lues par le code, dont 386 serveur ; 1273 nommées par une fiche). 1335 fiches lues, 65 sans clé identifiable dans le titre.
+1443 clés (1181 lues par le code, dont 386 serveur ; 1281 nommées par une fiche). 1343 fiches lues, 65 sans clé identifiable dans le titre.
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1244 | — |
+| OK | 1251 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
 | clé morte | 11 | 11 |
-| fiche manquante | 75 | 75 |
+| fiche manquante | 67 | 67 |
 | sans ETAT-CIBLE | 2 | 3 |
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
-| sans banc AUS | 72 | 108 |
+| sans banc AUS | 73 | 108 |
 
-## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (112)
+## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (105)
 
 Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'audit) ; 533 clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.
 
@@ -40,18 +40,11 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 |---|---|---|---|---|
 | `abwesenheit:auswirkungen_urlaub` | an | `abwesenheit-auswirkungen-urlaub.md` | non | sans banc AUS |
 | `anschlaege:anforderung_aus_aushang_1130` | an | `anschlaege-anforderung-aus-aushang-1130.md` | non | sans banc AUS |
-| `audit:mappe_pdf` | an | — | non | fiche manquante |
-| `autopilot:terrain_1214` | an | — | oui | fiche manquante |
-| `backfill:nur_leere` | an | — | oui | fiche manquante |
-| `bestaetigung:erinnerung_server` | an | — | oui | fiche manquante · sans banc AUS |
-| `c15:e23` | an | — | non | fiche manquante |
+| `bestaetigung:erinnerung_server` | an | `bestaetigung-erinnerung-server.md` | oui | sans banc AUS |
 | `chantier:doku_linie_einmal` | an | `chantier-doku-linie-einmal.md` | non | sans banc AUS |
-| `datei:eigene_mit_rolle` | an | — | oui | fiche manquante |
 | `datencenter:fakt_ohne_ids` | an | `datencenter-fakt-ohne-ids.md` | non | sans banc AUS |
 | `datencenter:nur_sichtbare_quellen` | an | `datencenter-nur-sichtbare-quellen.md` | non | sans banc AUS |
 | `datencenter:plan_erledigt_bleibt` | an | `datencenter-plan-erledigt-bleibt.md` | non | sans banc AUS |
-| `dokumente:blob` | valeur "nachzug" | — | oui | fiche manquante |
-| `dokumente:ma_direkt` | an | — | oui | fiche manquante |
 | `dokumente:schon_unterwegs_streng` | an | `dokumente-schon-unterwegs-streng.md` | non | sans banc AUS |
 | `entscheidungen:anforderung_ueberfaellig` | an | `entscheidungen-anforderung_ueberfaellig.md` | non | sans banc AUS |
 | `entscheidungen:bestand_niedrig` | an | `entscheidungen-bestand_niedrig.md` | non | sans banc AUS |
@@ -216,20 +209,12 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `statistik.quartal_sprung` | absente | `statistik-quartal-sprung.md` | non | sans banc AUS |
 | `verwaltung:loehne_nicht_purgen` | an | `verwaltung-loehne-nicht-purgen.md` | non | — |
 
-### fiche manquante (75)
+### fiche manquante (67)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
-| `audit:mappe_pdf` | an | — | non | — |
-| `autopilot:terrain_1214` | an | — | oui | — |
-| `backfill:nur_leere` | an | — | oui | — |
 | `bestaetigung:erinnerung_ep_server` | absente | — | oui | sans banc AUS |
-| `bestaetigung:erinnerung_server` | an | — | oui | sans banc AUS |
-| `c15:e23` | an | — | non | — |
-| `datei:eigene_mit_rolle` | an | — | oui | — |
-| `dokumente:blob` | valeur "nachzug" | — | oui | — |
 | `dokumente:fristen_server` | absente | — | oui | sans banc AUS |
-| `dokumente:ma_direkt` | an | — | oui | — |
 | `fehler:klartext_breit` | an | — | non | — |
 | `fehler:leere_liste_erneut_laden` | an | — | non | — |
 | `kraftstoff:beleg_nur_eigene` | an | — | non | — |
@@ -310,12 +295,13 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | — |
 | `tagesbericht:stand_monat_erster_1201` | an | `tagesbericht-stand-monat-erster-1201.md` | non | — |
 
-### sans banc AUS (72)
+### sans banc AUS (73)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
 | `abwesenheit:auswirkungen_urlaub` | an | `abwesenheit-auswirkungen-urlaub.md` | non | — |
 | `anschlaege:anforderung_aus_aushang_1130` | an | `anschlaege-anforderung-aus-aushang-1130.md` | non | — |
+| `bestaetigung:erinnerung_server` | an | `bestaetigung-erinnerung-server.md` | oui | — |
 | `chantier:doku_linie_einmal` | an | `chantier-doku-linie-einmal.md` | non | — |
 | `concept:v2_ecran_modi_1218` | absente | `concept-v2-ecran-modi-1218.md` | non | — |
 | `datencenter:fakt_ohne_ids` | an | `datencenter-fakt-ohne-ids.md` | non | — |
