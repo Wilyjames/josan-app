@@ -13,6 +13,9 @@ export const ANSICHTEN = Object.freeze({
   // MONTAGES 1218 : la Zentrale (E6) et les Quartiere (E5) de PLANSPIEL-2, par host/montageAnsichten.jsx (clés AUS : jamais ouverts)
   zentrale: () => import("./montageAnsichten.jsx").then((m) => ({ default: m.ZentraleStufe })),
   quartiere: () => import("./montageAnsichten.jsx").then((m) => ({ default: m.QuartiereStufe })),
+  // ABLÄUFE 1218 : la vue d'un Ablauf de PLANSPIEL-2 (curseur de la semaine, « Danach ») ; l'hôte lui passe onKw et onAblauf
+  // (host/innenMotor.jsx#ansichtMit) — clé planspiel:ablauf_innen_1218 AUS : jamais chargée
+  ablauf: () => import("../lesen/innen/ansicht/AblaufAnsicht.jsx"),
 });
 export const ALLGEMEIN = () => import("../lesen/innen/ansicht/InnenAnsicht.jsx");
 
