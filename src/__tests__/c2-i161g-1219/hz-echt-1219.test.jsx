@@ -45,7 +45,8 @@ import { V2_ECRAN_MZ } from "../../modules/v2/ansicht/mz/schalter.js";
 import { V2MeinZwilling } from "../../modules/v2/ansicht/mz/V2MeinZwilling.jsx";
 import { V2_MZ_RECHTE, RECHTE_GRUND, KOPF_UNVOLLSTAENDIG, mitKopf, schirmMitKopf } from "../../modules/v2/ansicht/mzRechte/rechteUngelesen.js";
 
-const STRENG = process.env.I161G_STRENG === "1";
+const STRENG = process.env.I161G_STRENG !== "0";   // C3 docs-bancs-oublis-2 : patch I161g heute-zuerst/01 posé → Heute zuerst patché par défaut ; I161G_STRENG=0 = constat (tête sans patch)
+const STRENG_MZ = process.env.I161G_MZ_STRENG === "1";   // C3 : patch mz/01 NON posé (V2MeinZwilling.jsx épinglé, BLOQUÉ, décision COORD2) → MZ en constat ; =1 si mz/01 posé
 const STRENG124 = process.env.I169_STRENG === "1";   // I169 : l'arbre patché par besoins/I169/heute-zuerst-124/01-02 (= I161g/01 + la ligne 124)
 const { A61, faulImTor } = a61AusText(path.resolve(__dirname, "../../.."));
 const ECHT = "concept:v2_echte_daten_1217";
@@ -107,7 +108,7 @@ describe("⓪ Mein Zwilling : droits non lus (I161f, réuni)", () => {
   });
   it("clé AN : droits non lus → « Noch nicht vollständig geprüft » + le motif (STRENG = arbre patché)", () => {
     const s = mz({ rechte: false, karte: { [ECHT]: "an", [V2_MZ_RECHTE]: "an" } });
-    if (STRENG) {
+    if (STRENG_MZ) {
       expect(s.satz).toBe("Noch nicht vollständig geprüft");
       expect(s.text).toContain(RECHTE_GRUND);
       expect(s.text).not.toMatch(/Keine eigene Aufgabe offen/);
@@ -159,7 +160,7 @@ describe("② lecture incomplète ET tâches : l'en-tête (concept §10.2)", () 
   it("MZ clé AN : l'en-tête dit « Eigene Aufgaben noch nicht vollständig geprüft » ; les tâches restent listées (§10.7) (STRENG)", () => {
     const aus = mz({ stand: QN });
     const s = mz({ stand: QN, karte: { [ECHT]: "an", [V2_MZ_RECHTE]: "an" } });
-    if (STRENG) {
+    if (STRENG_MZ) {
       expect(s.satz).toBe(KOPF_UNVOLLSTAENDIG);
       expect(s.text).toContain("Quelle nicht gelesen: Qualifikationen");
       expect(s.html.replace(/data-v2mz="satz"[^>]*>[^<]*</, "")).toBe(aus.html.replace(/data-v2mz="satz"[^>]*>[^<]*</, ""));   // seul l'en-tête change

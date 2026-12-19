@@ -17,7 +17,8 @@ import path from "node:path";
 import process from "node:process";
 import { chromiumOeffnen, einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
-const STRENG = process.env.I161G_STRENG === "1";
+const STRENG = process.env.I161G_STRENG !== "0";   // C3 docs-bancs-oublis-2 : patch I161g heute-zuerst/01 posé → Heute zuerst patché par défaut ; I161G_STRENG=0 = constat (tête sans patch)
+const STRENG_MZ = process.env.I161G_MZ_STRENG === "1";   // C3 : patch mz/01 NON posé (V2MeinZwilling.jsx épinglé, BLOQUÉ, décision COORD2) → MZ en constat ; =1 si mz/01 posé
 const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
 const paie = (rel) => PAIE_NAME.test(rel) || /lohn/i.test(rel);
 const NEUTRAL = { kontoProfile: "(d) => [String(d == null ? \"\" : d)]", istLohnRecht: "() => false" };
@@ -137,7 +138,7 @@ describe("I161g · Heute zuerst et l'en-tête MZ, echte_daten « an »", () => {
   it("⓪ MZ, droits non lus : clé absente → « Keine eigene Aufgabe offen » ; clé AN → « Noch nicht vollständig geprüft » (STRENG)", async () => {
     expect((await zeigen({ schirm: "mz", rechte: false })).satz).toMatch(/^Keine eigene Aufgabe offen/);
     const an = await zeigen({ schirm: "mz", rechte: false, an: true });
-    if (STRENG) expect(an.satz).toBe("Noch nicht vollständig geprüft");
+    if (STRENG_MZ) expect(an.satz).toBe("Noch nicht vollständig geprüft");
     else expect(an.satz).toMatch(/^Keine eigene Aufgabe offen/);
   }, 90000);
   it("① Heute zuerst, droits non lus : clé absente → le FAUX « rien à faire » ; clé AN → l'en-tête du concept (STRENG)", async () => {
@@ -151,7 +152,7 @@ describe("I161g · Heute zuerst et l'en-tête MZ, echte_daten « an »", () => {
     expect(aus.satz).toMatch(/^\d+ eigene Aufgaben? offen$/);
     expect(aus.text).toContain("Noch nicht vollständig geprüft");
     const an = await zeigen({ schirm: "mz", qualis: false, an: true });
-    expect(an.satz).toBe(STRENG ? KOPF : aus.satz);
+    expect(an.satz).toBe(STRENG_MZ ? KOPF : aus.satz);
   }, 90000);
   it("contre-épreuve : droits lus, lecture complète, clé AN → les tâches comptées (Heute zuerst et MZ)", async () => {
     expect((await zeigen({ schirm: "hz", an: true })).satz).toMatch(/^\d+ eigene Schritte? heute offen$/);
