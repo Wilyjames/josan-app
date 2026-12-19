@@ -518,7 +518,7 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     expect(g.dateien.length, "fermeture calculée").toBeGreaterThan(50);
     expect(g.lots.map((l) => l.lot)).toEqual(LOTS.map((l) => l.lot));
     for (const l of g.lots) expect(l.bloecke, l.lot).toBe(l.status === "neu" ? LOTS.find((x) => x.lot === l.lot).bloecke.length : 0);
-    const zeile = `GARDE : avant ${BASISSTAND.vorher.sha.slice(0, 10)} (${BASISSTAND.vorher.art}) · ${g.dateien.length} fichiers comparés · ${g.paieSautes} module(s) de paie sauté(s) · lots neufs ${g.lots.filter((l) => l.status === "neu").length}, dans l'avant ${g.lots.filter((l) => l.status === "basis").length}, absents ${g.lots.filter((l) => l.status === "absent").length}\n`;
+    const zeile = `GARDE : avant ${BASISSTAND.vorher.sha.slice(0, 10)} (${BASISSTAND.vorher.art}) · ${g.dateien.length} fichiers comparés (dont ${g.nurDurchBloecke.length} atteints seulement par un bloc) · ${g.neuDesLots.length} fichier(s) neuf(s) des lots suivis · ${g.paieSautes} module(s) de paie sauté(s) · lots neufs ${g.lots.filter((l) => l.status === "neu").length}, dans l'avant ${g.lots.filter((l) => l.status === "basis").length}, absents ${g.lots.filter((l) => l.status === "absent").length}\n`;
     process.stderr.write(zeile);
     if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, zeile);
   });
@@ -534,6 +534,12 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
       expect(baum(ziel), ziel).not.toBe(roh(ziel));
       expect(() => fermetureGarde({ wurzel: WURZEL, basis, istPaie, baum, git }), ziel).toThrow(/^NON PROUVÉ : fermeture .*écart hors des blocs/);
     }
+    // R4 : un fichier EXISTANT atteint seulement par un bloc de lot, modifié hors bloc → NON PROUVÉ (aucun sur un arbre sans lot neuf : « 0 trouvé »)
+    for (const ziel of BASISSTAND.garde.nurDurchBloecke) {
+      const baum = (rel) => { const t = roh(rel); return rel === ziel && t !== null ? `${t}\n// ajout hors bloc (R4)\n` : t; };
+      expect(() => fermetureGarde({ wurzel: WURZEL, basis, istPaie, baum, git }), ziel).toThrow(new RegExp(`^NON PROUVÉ : fermeture .*${ziel.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")} : écart`));
+    }
+    process.stderr.write(`GARDE R4 : ${BASISSTAND.garde.nurDurchBloecke.length} fichier(s) existant(s) atteint(s) seulement par un bloc, chacun modifié hors bloc → ${BASISSTAND.garde.nurDurchBloecke.length} NON PROUVÉ\n`);
     // chaque lot neuf retiré de la liste : la garde voit ses lignes
     const neue = BASISSTAND.garde.lots.filter((l) => l.status === "neu").map((l) => l.lot);
     for (const lot of neue) expect(() => fermetureGarde({ wurzel: WURZEL, basis, istPaie, git, lots: LOTS.filter((l) => l.lot !== lot) }), lot).toThrow(/^NON PROUVÉ/);
@@ -579,6 +585,30 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
       g("checkout", "-q", "origin/essai");
       expect(() => vorherBasis(tmp, "origin/essai")).toThrow(/^NON PROUVÉ.*train est posé/);
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+    // R4 (K-REVUE-4) : un fichier EXISTANT importé seulement par un bloc, ou par un fichier neuf du lot, est comparé ; modifié hors bloc → NON PROUVÉ
+    const t4 = fs.mkdtempSync(path.join(os.tmpdir(), "aus-garde-r4-"));
+    const g4 = (...a) => execFileSync("git", a, { cwd: t4, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+    const s4 = (rel, t) => { fs.mkdirSync(path.dirname(path.join(t4, rel)), { recursive: true }); fs.writeFileSync(path.join(t4, rel), t); };
+    try {
+      g4("init", "-q", "-b", "essai"); g4("config", "user.email", "t@t"); g4("config", "user.name", "t");
+      s4("src/a.jsx", "export const A = 1;\n"); s4("src/c.js", "export const c = 1;\n"); s4("src/d.js", "export const d = 1;\n");
+      g4("add", "src"); g4("commit", "-q", "-m", "essai");
+      const basis4 = g4("rev-parse", "HEAD");
+      s4("src/a.jsx", 'import { n } from "./neu.js"; import { c } from "./c.js";\nexport const A = 1;\n'); s4("src/neu.js", 'import { d } from "./d.js";\nexport const n = d;\n'); s4("docs/lot.md", "x\n");
+      g4("add", "src", "docs"); g4("commit", "-q", "-m", "lot");
+      const LOT4 = [{ lot: "LOT4", marker: "docs/lot.md", bloecke: [{ datei: "src/a.jsx", nachher: 'import { n } from "./neu.js"; import { c } from "./c.js";\n', vorher: "" }] }];
+      const o4 = { wurzel: t4, basis: basis4, istPaie, start: "src/a.jsx", lots: LOT4 };
+      const r4 = fermetureGarde(o4);
+      expect(r4.nurDurchBloecke).toEqual(["src/c.js", "src/d.js"]);
+      expect(r4.neuDesLots).toEqual(["src/neu.js"]);
+      s4("src/c.js", "export const c = 2;\n");
+      expect(() => fermetureGarde(o4)).toThrow(/^NON PROUVÉ : fermeture .*src\/c\.js : écart/);   // importé seulement par un bloc
+      g4("checkout", "-q", "--", "src/c.js"); s4("src/d.js", "export const d = 2;\n");
+      expect(() => fermetureGarde(o4)).toThrow(/^NON PROUVÉ : fermeture .*src\/d\.js : écart/);   // importé par un fichier neuf du lot
+      g4("checkout", "-q", "--", "src/d.js");
+      s4("src/a.jsx", 'import { n } from "./neu.js"; import { c } from "./c.js";\nimport { x } from "./x.js";\nexport const A = 1;\n'); s4("src/x.js", "export const x = 1;\n");
+      expect(() => fermetureGarde(o4)).toThrow(/^NON PROUVÉ : fermeture .*src\/x\.js : fichier NEUF hors des blocs/);   // neuf, hors de tout lot
+    } finally { fs.rmSync(t4, { recursive: true, force: true }); }
     // la voie « liste » d'origine (ohneLots, sur une copie) garde ses refus
     const t2 = fs.mkdtempSync(path.join(os.tmpdir(), "aus-lots-"));
     try {

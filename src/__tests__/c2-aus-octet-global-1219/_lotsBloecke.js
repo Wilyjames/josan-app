@@ -119,8 +119,11 @@ export function fermetureGarde(o) {
   const lesenBlock = (rel) => { const t = baum(rel); if (t === null) throw nonProuve(`fichier de bloc absent : ${rel}`); return t; };
   const { dateien: ohne, journal } = bloeckeEntfernen(lesenBlock, lots.filter((l) => status.get(l) !== "basis"), (l) => status.get(l) === "neu");
   const jetzt = (rel) => (ohne.has(rel) ? ohne.get(rel) : baum(rel));
-  // 2. la fermeture, en suivant les imports du texte SANS les blocs
-  const gesehen = new Set(); const reihe = [start]; let paieSautes = 0; const ecarts = [];
+  // 2. la fermeture, en suivant les imports du texte SANS les blocs ET (R4 de K-REVUE-4) les imports écrits DANS les blocs des lots neufs :
+  //    · fichier atteint qui existe dans l'« avant » → comparé (arbre moins blocs = avant), d'où qu'il soit atteint ;
+  //    · fichier NEUF atteint par le texte sans blocs → NON PROUVÉ ;
+  //    · fichier NEUF atteint par un bloc d'un lot neuf (ou par un fichier neuf de ce lot) → fichier du lot : pas de « avant » à comparer,
+  //      mais ses imports sont suivis (un fichier existant qu'il importe est comparé).
   const aufloesen = (von, spec) => {
     const s = spec.split("?")[0];
     let basisRel;
@@ -131,30 +134,45 @@ export function fermetureGarde(o) {
     // introuvable dans l'arbre : écart (fichier attendu absent) — nommé, jamais ignoré
     return { fehlt: basisRel };
   };
+  const ecarts = []; const paieGesehen = new Set(); const reihe = [{ rel: start, lot: null }];
+  const folgen = (von, text, lot) => {
+    for (const spec of spezifizierer(text)) {
+      const r = aufloesen(von, spec);
+      if (!r) continue;
+      if (r.paie) { paieGesehen.add(r.paie); continue; }
+      if (r.fehlt) { ecarts.push(`${von} : import « ${spec} » introuvable${lot ? ` (bloc de ${lot})` : ""}`); continue; }
+      reihe.push({ rel: r.rel, lot });
+    }
+  };
+  for (const l of lots) if (status.get(l) === "neu") for (const b of l.bloecke) folgen(b.datei, b.nachher, l.lot);
+  const verglichen = new Set(); const neuDesLots = new Map(); const durchText = new Set(); const durchBlock = new Set();
   while (reihe.length) {
-    const rel = reihe.shift();
-    if (gesehen.has(rel)) continue;
-    gesehen.add(rel);
-    if (paie(rel)) { paieSautes += 1; continue; }
+    const { rel, lot } = reihe.shift();
+    if (paie(rel)) { paieGesehen.add(rel); continue; }
+    if (lot === null) durchText.add(rel); else durchBlock.add(rel);
+    const imAvant = inBasis(rel);
+    if (lot !== null && !imAvant) {   // fichier neuf du lot `lot`
+      if (neuDesLots.has(rel)) continue;
+      neuDesLots.set(rel, lot);
+      const t = baum(rel);
+      if (t === null) { ecarts.push(`${rel} : absent de l'arbre de travail (fichier du lot ${lot})`); continue; }
+      if (/\.(m?js|jsx)$/.test(rel)) folgen(rel, t, lot);
+      continue;
+    }
+    if (lot === null && !imAvant) { if (!durchText.has(`!${rel}`)) { durchText.add(`!${rel}`); ecarts.push(`${rel} : fichier NEUF hors des blocs (absent de l'« avant »)`); } continue; }
+    if (verglichen.has(rel)) continue;
+    verglichen.add(rel);
     const text = jetzt(rel);
     if (text === null) { ecarts.push(`${rel} : absent de l'arbre de travail`); continue; }
-    let alt = null;
-    if (inBasis(rel)) alt = git(["cat-file", "blob", `${basis}:${rel}`]);
-    if (alt === null) ecarts.push(`${rel} : fichier NEUF hors des blocs (absent de l'« avant »)`);
-    else if (!Buffer.from(text, "utf8").equals(alt)) {
+    const alt = git(["cat-file", "blob", `${basis}:${rel}`]);
+    if (!Buffer.from(text, "utf8").equals(alt)) {
       const a = alt.toString("utf8").split("\n"), n = text.split("\n"); let z = 0; while (z < a.length && z < n.length && a[z] === n[z]) z += 1;
       ecarts.push(`${rel} : écart hors des blocs dès la ligne ${z + 1}`);
     }
-    if (!/\.(m?js|jsx)$/.test(rel)) continue;
-    for (const spec of spezifizierer(text)) {
-      const r = aufloesen(rel, spec);
-      if (!r) continue;
-      if (r.paie) { if (!gesehen.has(r.paie)) { gesehen.add(r.paie); paieSautes += 1; } continue; }
-      if (r.fehlt) { ecarts.push(`${rel} : import « ${spec} » introuvable`); continue; }
-      if (!gesehen.has(r.rel)) reihe.push(r.rel);
-    }
+    if (/\.(m?js|jsx)$/.test(rel)) folgen(rel, text, null);
   }
   if (ecarts.length) throw nonProuve(`fermeture de ${start} ≠ « avant » ${basis.slice(0, 10)} hors des blocs des lots (${ecarts.length}) : ${ecarts.join(" ; ")}`);
   const lotJournal = lots.map((l) => (status.get(l) === "basis" ? { lot: l.lot, da: true, bloecke: 0, status: "basis" } : { ...journal.find((j) => j.lot === l.lot), status: status.get(l) }));
-  return { dateien: [...gesehen].filter((r) => !paie(r)).sort(), paieSautes, lots: lotJournal };
+  const nurDurchBloecke = [...verglichen].filter((r) => durchBlock.has(r) && !durchText.has(r)).sort();
+  return { dateien: [...verglichen].sort(), paieSautes: paieGesehen.size, lots: lotJournal, neuDesLots: [...neuDesLots.keys()].sort(), nurDurchBloecke };
 }
