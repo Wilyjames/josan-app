@@ -171,3 +171,12 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   panneFahrzeug1219.js, ereignisse.js 2 l. complétées (162) ; banc i160d R22 36/36, empreinte AUS 48433eadfe7e530b = essai nu.
   architektur ⑤ préexistant identique. R09 reste chez V2-RACCORD.
 - Attente : relectures des PRÊT QUELLEN (Vertretung) et RACCORD (Ziele).
+- 08:00Z R22 : banc i160d filtre les migrations de paie par nom avant lecture (signalé B) → 69a486331e puis posé par B (essai 48a1eaef42).
+- Relectures OK → COORD : QUELLEN 783ba0d491 (architektur §1b, solde le ⑤) ; RACCORD I163d 0be600e355 (fiche : sha périmé) ;
+  I165 a103c886b1 (UUID sur état vide → transmis à RACCORD). CLES-APRES-POSE-N : section V2LageVoll (+ retrait GEERBT).
+- HOTFIX PLANSPIEL relu (0dcde1d995) : ①②④⑤ OK, ③ OK sous exceptions COORD (74b06eb449 FORME, A62) écrites dans la fiche
+  keine_fakezahlen : reprise/selbst-hp-fiche-1219 10051618f2 (fusionné par PLANSPIEL). Bancs : 5 verts, série arrêtée sur ordre COORD.
+- HOTFIX Überwachung PRÊT reprise/selbst-ueberwachung-namen-1219 d619a31451 (base prod caa573cb95) : clé AUS
+  fix:v2_ueberwachung_namen_1219, namen1219.js (55 libellés tirés des migrations), V2Ueberwachung 79 l. (4 complétées),
+  banc 8/8, AUS sha b57a975f2410e1a3 / 22915ce82f0753e4 ; contre-épreuve AUS 5 vert / AN 3 rouge. État non copié sur cette
+  branche (sha de déploiement).

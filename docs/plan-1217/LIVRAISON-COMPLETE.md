@@ -1047,3 +1047,9 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:38 | c2 I148k | reprise/c2-seul-pilot-kopie-wort-1219-c @ c824bdb87d | remplace 2e0a851e7f |
 | 08:38 | c2 I130f | reprise/c2-seul-i161b-1219c @ 04a026e38d | remplace i161b-1219b ; BESOIN C1 patch I161b/01 |
 | 08:38 | c2 I130f | reprise/c2-seul-regles-ecran-1219b @ 4c1aa2803e | banc règles écran ; besoins/I158 V2LageVoll SANS OBJET |
+| 08:40 | c2 I162 | reprise/c2-seul-scripts-wache-1219 @ f79c7654a0 | 3 scripts conformes sous wache (docs seulement) |
+| 08:41 | c2 I160i | reprise/c2-besoins-i160i-1219 @ 2d8fdab1f8 | BESOIN C1 : 4 patchs requis (lecture directe) + 3 facultatifs |
+| 08:42 | c2 I163e | reprise/c2-seul-datum-anzeige-1219b @ 4833e8cb99 | 7 dates c2 sous fix:datum_anzeige_1219 |
+| 08:42 | c2 I166c | reprise/c2-seul-prevision-glossaire-1219b @ bbafdb85fb | remplace 5dbccb1b63 |
+| 08:42 | c2 I166c | reprise/c2-besoins-i166c-1219 @ c30181c0bb | remplace d2f5b53106 ; BESOIN C1 migration + glossaire |
+| 08:44 | c2 I160i | reprise/c2-besoins-i160i-1219 @ 7423b8d06b | remplace 2d8fdab1f8 ; 4 patchs à appliquer, 3 facultatifs |
