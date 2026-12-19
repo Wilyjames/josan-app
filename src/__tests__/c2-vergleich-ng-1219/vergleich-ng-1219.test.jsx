@@ -5,6 +5,7 @@
 //  branchement est dans anschluss/echt.js (code C1, zone interdite) → patch
 //  docs/plan-1217/compte2/besoins/I164c/vergleich/01-echt-vergleich-nicht-gelesen.patch (BESOIN_C1 ci-dessous).
 //  Mode normal (tête sans le patch) : exactement les écarts de BESOIN_C1. VERGLEICH_NG_STRENG=1 (patch posé) : aucun écart.
+//  19.12 (K-ROUGES-GARDE) : gold-aus.json = la tête de l'essai, recalé sur la prod : 97862c5632 (Vergleich vide : « Keine Schicht gelesen. » / « nicht gelesen », echt.js) ; 1a81538f91 (R2 R-2, echt.js:164 : « Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) » au lieu de « 0 von 5 Schichten geprüft ») ; c88bbb7330 (CSS span.v2e-id) ; 80c181a24f (CSS .v2e style).
 //  Dans les deux modes : clé AUS = l'instantané de la tête (gold-aus.json, pris AVANT le patch), à l'octet ; semaine lue =
 //  les vrais chiffres (le correctif ne masque rien) ; la relecture pure ; aucune paie chargée.
 //  Données INVENTÉES (_echtWelt.js). Droits posés par akteurKarte/rechteSpeicher (règle C1 07:44Z : pas de _rechte.js).
@@ -114,7 +115,11 @@ describe("echte_daten + sans_kopie AN, Schichten non lues : jamais « Alle Schic
     // 19.12 : le gold décrit désormais la tête corrigée (R2) ; la sortie FAUTIVE d'hier (instantané d'origine, valeurs littérales) doit rester détectée par le même juge.
     const fautiv = { grund: "Alle Schichten bereit.", stunden: "0 Std.", teams: "0 von 0", posten: "0 von 0" };
     expect(istFalsch(fautiv)).toBe(true);
-    for (const f of FALSCH) expect(istFalsch({ grund: "", stunden: f, teams: "", posten: "" }) || istFalsch({ grund: f, stunden: "", teams: "", posten: "" }) || istFalsch({ grund: "", stunden: "", teams: f, posten: "" }), f).toBe(true);
+    expect(FALSCH).toEqual(["Alle Schichten bereit.", "0 Std.", "0 von 0"]);   // 19.12 (A5) : la liste du juge, en valeurs LITTÉRALES — retirer une valeur de FALSCH rougit ce banc
+    for (const f of ["Alle Schichten bereit.", "0 Std.", "0 von 0"]) {   // chacune seule, indépendante de FALSCH : le juge doit la voir dans grund, stunden, teams ET posten
+      for (const feld of ["grund", "stunden", "teams", "posten"]) expect(istFalsch({ grund: "", stunden: "", teams: "", posten: "", [feld]: f }), `${feld}=${f}`).toBe(true);
+      expect(FALSCH.includes(f), f).toBe(true);
+    }
     expect(GOLD.leer.vg.varianten.some(istFalsch)).toBe(false);
     expect(htmlText(GOLD.leer.html)).toContain("Keine Schicht gelesen.");
   });
