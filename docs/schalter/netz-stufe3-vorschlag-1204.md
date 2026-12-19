@@ -1,4 +1,4 @@
-# Schalter `netz:stufe3_vorschlag_1204` — Vorschlag « Alles auf Stufe 3 außer Lohn und Geld » (Entscheidung 04.12)
+# `netz:stufe3_vorschlag_1204` — Schalter `netz:stufe3_vorschlag_1204` — Vorschlag « Alles auf Stufe 3 außer Lohn und Geld » (Entscheidung 04.12)
 
 04.12.2026, M10-A3 (Los T14, Zweig `m10/a-t14-1204`). Migration `supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql`,
 Inverse `supabase/rollback/20261204200320_netz_stufe3_vorschlag_inverse.sql` (**nie automatisch**). Client:

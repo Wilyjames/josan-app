@@ -1,0 +1,914 @@
+{
+ "lib/woche.js": [
+  "geplanteSchicht",
+  "weekEinsaetze"
+ ],
+ "scripts/v10/balayage/lohn-lesequelle.mjs": [
+  "WERTE",
+  "argumenteFehler"
+ ],
+ "src/__tests__/l-woche-1111/lohn-l-monde.js": [
+  "moisPleinDaten"
+ ],
+ "src/__tests__/lib/woche.js": [
+  "weekIndexForDate"
+ ],
+ "src/__tests__/lohn/stammdatenRueckleser.js": [
+  "geprueftSchreiben"
+ ],
+ "src/components/LohnAusgleichHinweis.jsx": [
+  "default"
+ ],
+ "src/lib/lohn.js": [
+  "AUSFALL_BEZAHLT_ZUSCHLAEGE",
+  "LNW_BIS_2400",
+  "LNW_ZUSCHLAEGE_WIE_PAIE",
+  "LOHNART_GRUNDLOHN",
+  "MINDEST_PFLICHT_AB",
+  "PAUSENREGEL",
+  "PAUSE_DEF",
+  "RENTABILITAET_WIE_PAIE",
+  "ZUSCHLAG_DEF",
+  "ZUSCHLAG_TYP",
+  "deutscheFeiertage",
+  "einsatzAnzeigeTotal",
+  "feiertageFuerJahr",
+  "geldLinie",
+  "gelebteMinuten",
+  "grundlohnAm",
+  "gueltigAbVon",
+  "isSakraEinsatz",
+  "isSakraFn",
+  "istEinsatz",
+  "istLohnKosten",
+  "istTagVersatz",
+  "kategorienLohn",
+  "konstatOffen",
+  "lohnMonatSperrtKosten",
+  "lohnRevueLib",
+  "lohnRevueLibSetzen",
+  "lohnSchalterAn",
+  "lohnStamm",
+  "lohnVoll",
+  "lohnartFuerRegel",
+  "lohnartKollisionen",
+  "maByName",
+  "mitFestenLohnarten",
+  "mitPausenregelAb",
+  "mitUezTagesVorlauf",
+  "naechsteFreieLohnart",
+  "netMinutes",
+  "normSd",
+  "pauseMinFor",
+  "pauseSchichtmodellAb",
+  "pausenregelAb",
+  "rateFor",
+  "regelGiltAm",
+  "satzHerkunft",
+  "schichtmodellZustand",
+  "setAusfallBezahltZuschlaege",
+  "setPausenregel",
+  "setSchichtmodellPausen",
+  "statusWirkung",
+  "vmaRegelAm",
+  "vmaTagesSatz",
+  "zusatzFuer",
+  "zuschlaegeFuer",
+  "zuschlagBasisAm",
+  "zuschlagPflicht",
+  "zuschlagRegelnAm"
+ ],
+ "src/lib/lohnEinstellungenWirkung.js": [
+  "lohnEinstellungWert",
+  "lohnEinstellungenAnwenden"
+ ],
+ "src/lib/lohnEntscheide1111.js": [
+  "LOHN_ENTSCHEIDE_SCHALTER",
+  "lohnEntscheidAn",
+  "lohnEntscheidSetzen",
+  "lohnEntscheideQuelle"
+ ],
+ "src/lib/lohnKontoProfile.js": [
+  "istLohnRecht",
+  "kontoProfile"
+ ],
+ "src/lib/lohnMineurs.js": [
+  "LOHN_MINEURS",
+  "lohnMineurAn",
+  "lohnMineurSetzen",
+  "lohnMineureAlleSetzen"
+ ],
+ "src/lib/lohnSchalter1114.js": [],
+ "src/lib/lohnSchalter1117b1.js": [
+  "urlaubArbeitMitIstAn"
+ ],
+ "src/lib/lohnSchalter1117b1e.js": [
+  "bueroEinsaetzeFuer"
+ ],
+ "src/lib/lohnWocheSchaetzung.js": [
+  "wochenLohnSchaetzung"
+ ],
+ "src/lib/lohnarten.js": [
+  "ABZUG_LOHNARTEN",
+  "MINDEST_LOHNART",
+  "VMA_LOHNART"
+ ],
+ "src/lib/lohnsaetze.js": [
+  "KONFIG_FELDER_STRENG",
+  "LOHNSAETZE_KEY",
+  "LOHN_FELDER",
+  "STAMMDATEN_KEY",
+  "VW15_SCHALTER",
+  "aufFelderVerworfen",
+  "darfLohnsaetze",
+  "darfLohnsaetzePflegen",
+  "fichenRechtVergessen",
+  "gemerkteLohnsaetze",
+  "lohnBackend",
+  "lohnRechtVergessen",
+  "lohnTeil",
+  "lohnsaetzeLesen",
+  "lohnsaetzeMerken",
+  "lohnsaetzeVergessen",
+  "ohneLohnTeil",
+  "saetzeLesbar",
+  "stammdatenAbgleichen",
+  "stammdatenBackend",
+  "stammdatenLesen",
+  "stammdatenSchreiben",
+  "tabellenNieBefuellt",
+  "verschmelzen"
+ ],
+ "src/lib/tutorial/kapitel/lohn.js": [
+  "KAPITEL_LOHN"
+ ],
+ "src/lib/vorschau/lohn.js": [
+  "monatAbschlussQuelle"
+ ],
+ "src/lib/woche.js": [
+  "AUSLASTUNG_SEUIL_H",
+  "BESTAETIGT_EIN_RICHTER_SCHALTER",
+  "BESTAETIGUNG_PFLICHT_AB",
+  "DOPPELFUNKTIONEN_STANDARD",
+  "EINGEBAUTE_CODES",
+  "FUNKTIONEN",
+  "FUNKTIONS_KATALOG",
+  "ICS_ALT_UID_BEREINIGUNG_SCHALTER",
+  "MAT_STATUS",
+  "NICHT_DURCHGEFUEHRT",
+  "STATUS",
+  "STATUS_LABEL",
+  "UNVOLLSTAENDIG_TEXT",
+  "aktiveBaustellenNamen",
+  "allEinsaetze",
+  "allEinsaetzeGemerkt",
+  "auslastungStufe",
+  "bestaetigtEinRichterQuelleSetzen",
+  "bestaetigtEinRichterSetzen",
+  "bestaetigungsStand",
+  "bestaetigungsTorLesen",
+  "blockDays",
+  "blockHatEinsatz",
+  "blockMitNeuenSids",
+  "buildAbsences",
+  "buildICS",
+  "buildICSAltBereinigung",
+  "buildICSWecker",
+  "computeWeek",
+  "durchfuehrungStatus",
+  "effektiveZelle",
+  "eigeneFunktionPruefen",
+  "einsaetzeImZeitraum",
+  "emptyBlock",
+  "fingerprint",
+  "funktionAnzeige",
+  "funktionKurz",
+  "funktionsCode",
+  "funktionsKuerzel",
+  "funktionsLabel",
+  "geplanteSchicht",
+  "gleicherFingerprint",
+  "hinweisFuer",
+  "hinweisSchluessel",
+  "hinweiseStabilisieren",
+  "icsAltUidBereinigungAn",
+  "isAbsent",
+  "istAbgeleiteteSid",
+  "istAtws",
+  "istBestandGeschuetzt",
+  "istLetzteSchicht",
+  "leererTag",
+  "markenNormalisieren",
+  "matAnzeige",
+  "matNormalisieren",
+  "nextShifts",
+  "niemandVorOrt",
+  "normFeld",
+  "normOrt",
+  "normZeit",
+  "noteStufe",
+  "packWeek",
+  "problemSchichten",
+  "ruheVerstoesse",
+  "sakraOf",
+  "schichtenVonQuelleSetzen",
+  "schnappschuss",
+  "setBestaetigungsTor",
+  "setDurchfuehrung",
+  "setEigeneFunktionen",
+  "statusLabel",
+  "tagAmBoard",
+  "tagHatDaten",
+  "teamHatSakra",
+  "unpackWeek",
+  "weekAuslastung",
+  "weekEinsaetze",
+  "weekEinsaetzeSichtbar",
+  "weekIndexForDate",
+  "wocheMitNeuenSids",
+  "zeileUnvollstaendig",
+  "zusatzLeer",
+  "zusatzNormalisieren",
+  "zusatzZusammenfassen"
+ ],
+ "src/modules/abwesenheit/components/AbwesenheitenView.jsx": [
+  "default"
+ ],
+ "src/modules/antraege/lohnAuditFix1208.js": [
+  "loeschSperre",
+  "vorschussSperrstandPruefen",
+  "vorschussZielMonat"
+ ],
+ "src/modules/dateien/lohnexport.js": [
+  "EXPORT_STAND",
+  "EXPORT_TYPEN",
+  "LOHNEXPORT_HERKUNFT",
+  "LOHNEXPORT_KEY",
+  "LOHNEXPORT_QK",
+  "ersetztText",
+  "exportBilanz",
+  "exportKanalVon",
+  "exportMann",
+  "exportMonat",
+  "exportPersonen",
+  "exportSchluessel",
+  "exportTyp",
+  "gehalteneExporte",
+  "glockenDateien",
+  "lohnExportAblegen",
+  "lohnExportEintrag",
+  "lohnExportListe",
+  "lohnExportMeldung",
+  "lohnExportName",
+  "lohnExportRepository",
+  "pruefsumme"
+ ],
+ "src/modules/dokumentation/buecher/lohn.js": [
+  "LOHN_DOMAENEN",
+  "lohnbuch"
+ ],
+ "src/modules/fuhrpark/lohnEntscheidung.js": [
+  "ENTSCHEID_STATUS_RPC",
+  "lohnEntscheidungenLesen"
+ ],
+ "src/modules/lib/lohnsaetze.js": [
+  "default"
+ ],
+ "src/modules/lib/woche.js": [
+  "weekEinsaetze"
+ ],
+ "src/modules/lohn/__tests__/e2b-welt.js": [
+  "MA_A",
+  "MA_B",
+  "SD",
+  "WOCHE_TAG",
+  "einsaetzeVon",
+  "welt"
+ ],
+ "src/modules/lohn/__tests__/lot-k-welt.js": [
+  "ANTRAEGE",
+  "AZK_KORREKTUR",
+  "E",
+  "KONFIG",
+  "SD",
+  "TZ",
+  "oktoberWiederGeoeffnet",
+  "referenz",
+  "zeile"
+ ],
+ "src/modules/lohn/abrechnungGlocke.js": [
+  "lohnAbrechnungGlockeAus"
+ ],
+ "src/modules/lohn/abrechnungenGruppenSchalter.js": [
+  "ABRECHNUNGEN_GRUPPEN",
+  "abrechnungenGruppenAn",
+  "abrechnungenGruppenSetzen"
+ ],
+ "src/modules/lohn/abwesenheitHinweise.js": [
+  "krankAbSiebterWoche",
+  "urlaubKuerzungUnbezahlt"
+ ],
+ "src/modules/lohn/abzugBearbeiter.js": [
+  "abzugBearbeiter"
+ ],
+ "src/modules/lohn/abzugFolgeMonat.js": [
+  "abzugBestaetigenMitAusweg",
+  "auswegAusMonatsRefus"
+ ],
+ "src/modules/lohn/abzugGlocke.js": [
+  "glockeHinweis"
+ ],
+ "src/modules/lohn/auditFix1208.js": [
+  "AUDIT_FIX_1208_SCHALTER",
+  "auditFix1208An"
+ ],
+ "src/modules/lohn/azk.js": [
+  "AZK_GRUND_FEHLT",
+  "AZK_KORREKTUR_KEY",
+  "azkKorrekturRepository",
+  "js"
+ ],
+ "src/modules/lohn/azkAuszahlungMonat.js": [
+  "azkAuszahlungBauer",
+  "azkAuszahlungJeMa",
+  "azkAuszahlungStatistik",
+  "azkKetteSchirm"
+ ],
+ "src/modules/lohn/azkEinstellungen.js": [
+  "azkEinstellungenRepository"
+ ],
+ "src/modules/lohn/azkEinstellungenRegel.js": [
+  "AZK_EINSTELLUNGEN_KEY"
+ ],
+ "src/modules/lohn/azkVormonatGrund.js": [
+  "AZK_VORMONAT_FOLGEMONAT_SCHALTER"
+ ],
+ "src/modules/lohn/bestaetigtRichter.js": [
+  "bestaetigtEinRichterSetzen"
+ ],
+ "src/modules/lohn/bruttoHinweis.js": [
+  "BRUTTO_HINWEIS_SCHALTER",
+  "LOHN_BRUTTO_HINWEIS"
+ ],
+ "src/modules/lohn/buero.js": [
+  "BUERO_ABSCHLUSS_KEY",
+  "BUERO_FREIGABE_TUEREN_SCHALTER",
+  "BUERO_KEY",
+  "BUERO_KONFIG_KEY",
+  "BUERO_QK",
+  "VIER_AUGEN_TEXT",
+  "bueroAbwesenheitDazu",
+  "bueroCsvDatev",
+  "bueroDatevZeilen",
+  "bueroFixAnteil",
+  "bueroKategorienJeMa",
+  "bueroLohnMonat",
+  "bueroLohnMonatVoll",
+  "bueroMitFoto",
+  "bueroRepository",
+  "bueroSchnappschuss",
+  "bueroSoll",
+  "bueroStundenJeAbwesenheitstag",
+  "bueroStundenkonto",
+  "seedeDemoBuero",
+  "vierAugenFehler"
+ ],
+ "src/modules/lohn/bueroExportVermerk.js": [],
+ "src/modules/lohn/bueroKalender.js": [
+  "ausnahmeSetzen",
+  "eintraegeAus",
+  "kalenderVorschlag"
+ ],
+ "src/modules/lohn/bueroNachweisExcel.js": [
+  "bueroNachweisExcelHerunterladen"
+ ],
+ "src/modules/lohn/bueroNetz.js": [
+  "BUERO_OHNE_NETZ_TEXT",
+  "bueroOhneNetzMelden"
+ ],
+ "src/modules/lohn/bueroPersonal.js": [
+  "ABRECHNUNG_AUS",
+  "BUERO_FICHE_FRIST",
+  "BUERO_FRIST_MS",
+  "BUERO_GELOESCHT",
+  "BUERO_KONDITION_WIEDERVERWENDET",
+  "BUERO_LOHNSATZ_FEHLT",
+  "BUERO_PERSONAL_ROLLEN",
+  "BUERO_WIEDERHERGESTELLT",
+  "DISPO_VERZEICHNIS_KEY",
+  "LOESCH_GRUND_FEHLT",
+  "WIEDERHERSTELLEN_RECHT_FEHLT",
+  "bueroFicheAendern",
+  "bueroFicheFehler",
+  "bueroKonditionAb",
+  "bueroKonditionenSetzen",
+  "bueroMitFrist",
+  "bueroPersonAnlegen",
+  "bueroPersonLoeschen",
+  "bueroPersonWiederherstellen",
+  "bueroPersonalListe",
+  "bueroStundenlohnAnzeige",
+  "bueroWaiseFinden",
+  "bueroWaiseNotiz",
+  "darfBueroAnlegen",
+  "darfBueroKonditionen",
+  "darfBueroLoeschen",
+  "darfBueroWiederherstellen",
+  "darfDatevPnr",
+  "darfEinsatzbereich",
+  "darfFicheAendern",
+  "darfGeloeschteSehen",
+  "dispoProfile",
+  "einsatzbereichSetzen",
+  "siehtBueroPersonal"
+ ],
+ "src/modules/lohn/bueroPlausi.js": [
+  "BUERO_STUNDEN_MAX",
+  "bueroNetto",
+  "bueroOhneSatzVerweigern",
+  "bueroRueckfragen",
+  "bueroUeberlappung"
+ ],
+ "src/modules/lohn/bueroUrlaubHalbtag.js": [
+  "halbeUrlaubTage",
+  "halbtagZurueck",
+  "halbtageVerbuchen"
+ ],
+ "src/modules/lohn/components/AbwesenheitHinweise.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/BueroPersonal.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/DatevPnrFeld.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/DatevPnrUebernahme.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/EinsatzbereichFeld.jsx": [
+  "BueroHinweis",
+  "default"
+ ],
+ "src/modules/lohn/components/KonditionenGueltigAb.jsx": [],
+ "src/modules/lohn/components/LohnBereich.jsx": [
+  "MonatTab",
+  "default",
+  "kategorienJeMaBauer",
+  "verschiebe",
+  "vorMonat"
+ ],
+ "src/modules/lohn/components/LohnBetragHinweis.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/LohnSperrenBaustelle.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/PruefassistentPanel.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/RechnungsausgangImport.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/StundensatzMatrix.jsx": [
+  "StundensatzAbweichungen"
+ ],
+ "src/modules/lohn/components/VertragsWochenstunden.jsx": [
+  "default"
+ ],
+ "src/modules/lohn/components/ZuschlagRegelZusatz.jsx": [
+  "UezHinweis",
+  "UezSchwelle",
+  "ZuschlagEinheitWahl"
+ ],
+ "src/modules/lohn/components/ZuschlagSaetze.jsx": [],
+ "src/modules/lohn/components/monatGeteilt.js": [
+  "MONAT_GETEILT_SCHALTER",
+  "monatGeteiltProps"
+ ],
+ "src/modules/lohn/components/nachweis/AussendienstKnopf.jsx": [
+  "AUSSENDIENST_MONATSSPERRE_SCHALTER",
+  "aussendienstMonatSperre",
+  "aussendienstMonatssperreAn",
+  "default"
+ ],
+ "src/modules/lohn/datevGrundlage.js": [
+  "datevGrundlageCsv",
+  "datevGrundlageZeilen"
+ ],
+ "src/modules/lohn/datevOhnePnr.js": [
+  "datevOhnePnrFragen",
+  "datevZeilenOhnePnr"
+ ],
+ "src/modules/lohn/datevPnrUebernahme.js": [
+  "STATUS",
+  "aktiveFiches",
+  "datevPnrUebernehmen",
+  "namensRang",
+  "pnrListeLesen",
+  "pnrVorschau",
+  "uebernahmeAusfuehren"
+ ],
+ "src/modules/lohn/doppelzeile.js": [
+  "DOPPELZEILE_SCHALTER",
+  "doppelzeilenUngeklaert",
+  "doppelzeilenVon",
+  "ohneDoppelzeilen"
+ ],
+ "src/modules/lohn/einheit.js": [
+  "LOHN_EINGAENGE",
+  "lohnMonatEinheitlich"
+ ],
+ "src/modules/lohn/einstellungen/katalog.js": [
+  "LOHN_EINSTELLUNGEN"
+ ],
+ "src/modules/lohn/einstellungen/repository.js": [
+  "darfLohnEinstellungen"
+ ],
+ "src/modules/lohn/export.js": [
+  "mitarbeiterVerlaufDokument"
+ ],
+ "src/modules/lohn/farben.js": [
+  "AMBER_LESBAR"
+ ],
+ "src/modules/lohn/feiertagAltEditor.js": [
+  "altEditorFeiertagDazu"
+ ],
+ "src/modules/lohn/fuhrparkAbzug.js": [
+  "LOHNABZUG_FUHRPARK_KEY",
+  "fuhrparkAbzugRepository"
+ ],
+ "src/modules/lohn/grundlageAusgleich.js": [
+  "GRUNDLAGE_AUSGLEICH_SCHALTER",
+  "grundlageAusgleichAn",
+  "grundlageAusgleichArgument",
+  "useGrundlageAusgleich"
+ ],
+ "src/modules/lohn/hooks.js": [
+  "LOHN_KONFIG_Q",
+  "useLohnSonderfaelle"
+ ],
+ "src/modules/lohn/istGilt.js": [
+  "IST_GILT_SCHALTER",
+  "statusMapMitIst"
+ ],
+ "src/modules/lohn/klaerung.js": [
+  "LOHN_KLAERUNG_KEY",
+  "LOHN_KLAERUNG_QK",
+  "fallNummerErledigt",
+  "fallNummerVergeben",
+  "lohnKlaerungRepository",
+  "naechsteNummer",
+  "nummerVomServer",
+  "offeneFaelle",
+  "offeneFaelleImMonat",
+  "offeneFaelleLesen",
+  "verworfeneFaelle"
+ ],
+ "src/modules/lohn/klaerungNummer.js": [
+  "nummerWaehlen"
+ ],
+ "src/modules/lohn/konditionen.js": [
+  "funktionsZusaetzeAm",
+  "konditionAm",
+  "konditionSchluessel",
+  "konditionSerien",
+  "konditionTag",
+  "konditionenAnwenden",
+  "loehneAm",
+  "lohnMotorNachziehen",
+  "satzAm",
+  "sdAm"
+ ],
+ "src/modules/lohn/konditionenVorladen.js": [
+  "useKonditionenVorladen"
+ ],
+ "src/modules/lohn/lnAbgleichVergleich.js": [
+  "lnAbgleichVergleich"
+ ],
+ "src/modules/lohn/lnVersionenMarke.js": [
+  "mitLnMarkeNachLoeschen"
+ ],
+ "src/modules/lohn/logic.js": [
+  "ABZUG_LOHNARTEN",
+  "NACHTRAG_SPALTE",
+  "abzuegeJeMitarbeiter",
+  "berechneLohnMonat",
+  "bestaetigungsStandImMonat",
+  "csvDatev",
+  "csvLohnGesamt",
+  "csvMonat",
+  "csvVerlauf",
+  "datevZeilen",
+  "freigabeAuswahl",
+  "freigabeVermerk",
+  "fremdeBestaetigungenJeWoche",
+  "istAusfallBezahlt",
+  "lohnEinsatz",
+  "lohnFreigabeId",
+  "lohnSonderfall",
+  "lohnSonderfallKey",
+  "lohnkostenJeBaustelle",
+  "maMonatDetail",
+  "maVerlauf",
+  "mindestAusGeld",
+  "mindestJeTag",
+  "mindestZeile",
+  "mitAbzuegen",
+  "monateVerfuegbar",
+  "normLohnKonfig",
+  "periodenKey",
+  "periodenTitel",
+  "rund2",
+  "setLohnSonderfaelle",
+  "statusMapAlle",
+  "zaehltMit"
+ ],
+ "src/modules/lohn/lohnAusgleich.js": [
+  "abschlussVorher",
+  "lohnAusgleich"
+ ],
+ "src/modules/lohn/lohnGruppeKategorien.js": [
+  "kategorienQuellenJeFiche"
+ ],
+ "src/modules/lohn/lohnGruppeMaId.js": [
+  "fichenMitNamen",
+  "lohnGruppeMaIdAn",
+  "lohnGruppeResolver",
+  "lohnKarteFiche",
+  "lohnKartePrueflinge",
+  "lohnKarteZeile"
+ ],
+ "src/modules/lohn/lohnGruppeQuelle.js": [
+  "lohnGruppeQuelleSetzen"
+ ],
+ "src/modules/lohn/lohnGruppeSonderfall.js": [
+  "mindestGruppen",
+  "mindestJeTagSumme",
+  "sonderfallMaId",
+  "sonderfallZelle"
+ ],
+ "src/modules/lohn/lohnMonatQuelle.js": [
+  "kategorienJeMaBauer",
+  "lohnAusgleichBauer",
+  "lohnEinsaetzeAus",
+  "lohnMonatArgumente",
+  "lohnMonatKonfig",
+  "lohnZaehltMarkiert",
+  "useLohnMonatQuellen"
+ ],
+ "src/modules/lohn/lohnMonatRezept.js": [
+  "LOHN_MONAT_LAGER",
+  "lohnMonatRechner"
+ ],
+ "src/modules/lohn/lohnPostfach.js": [],
+ "src/modules/lohn/lohnSegmentMerken.js": [],
+ "src/modules/lohn/lohnSperrenBaustelle.js": [
+  "LOHNSPERREN_RECHT",
+  "OHNE_AKTE_GRUND",
+  "kastenEinsaetze",
+  "lohnSperrenBaustelle"
+ ],
+ "src/modules/lohn/lohnabrechnungen.js": [
+  "lohnabrechnungenGruppen"
+ ],
+ "src/modules/lohn/meineAbrechnungen.js": [
+  "abrechnungenAnzeigen",
+  "meineLohnabrechnungen"
+ ],
+ "src/modules/lohn/mindestGrund.js": [
+  "MINDEST_GRUND_HINWEIS",
+  "MINDEST_OHNE_GRUND",
+  "MINDEST_SD_QK",
+  "mindestGrundFehler",
+  "mindestGrundPflicht",
+  "mindestGrundPruefen",
+  "mindestStammdatenLesen"
+ ],
+ "src/modules/lohn/minijobMindest.js": [
+  "minijobBaustelleMindestSetzen"
+ ],
+ "src/modules/lohn/monatsende.js": [
+  "nachweisBaustelleFuer"
+ ],
+ "src/modules/lohn/nachweis.js": [
+  "KATEGORIE_VORRANG",
+  "NACHWEIS_SAETZE_STANDARD",
+  "arbeitsTageVon",
+  "azkJournalFuer",
+  "azkMerkKey",
+  "einTagEineKategorie",
+  "istBueroKategorie",
+  "istLeserFuer",
+  "kategorienAusDaten",
+  "kategorienVerlauf",
+  "nachweisAufteilung",
+  "nachweisMonat",
+  "nachweisReihe",
+  "nachweisSaetze",
+  "vmaRegel"
+ ],
+ "src/modules/lohn/nachweisFestsatz.js": [
+  "festsatzImplizit"
+ ],
+ "src/modules/lohn/nachweisFiche.js": [
+  "nachweisFicheSicht",
+  "nachweisFicheVon",
+  "nachweisFicheWert"
+ ],
+ "src/modules/lohn/nachweisPdf.js": [
+  "damierGitter",
+  "nachweisPdfErzeugen",
+  "verlaufSeiten"
+ ],
+ "src/modules/lohn/nachweisVorlage.js": [
+  "nachweisVorlageDaten"
+ ],
+ "src/modules/lohn/pruefassistent.js": [
+  "LOHN_PRUEF_REGELN_STANDARD",
+  "PRUEF_URSACHE",
+  "PRUEF_VERTRAG_VOLUMEN_SCHALTER",
+  "gemischteStunden",
+  "lohnAnomalien",
+  "lohnBlocker",
+  "lohnErklaerung",
+  "lohnSimulation",
+  "lohnZeilenAus",
+  "pruefGedaechtnis",
+  "pruefGruppen"
+ ],
+ "src/modules/lohn/rechnungsausgangImport.js": [
+  "LN_OFFENBACH_IMPORT_SCHALTER",
+  "darfImportieren",
+  "lnOffenbachImportAn"
+ ],
+ "src/modules/lohn/rechte.js": [
+  "NUR_SUIVI_ROLLEN",
+  "darfLohn",
+  "lohnSchreibRollen",
+  "rechtEntzogenText"
+ ],
+ "src/modules/lohn/repository.js": [
+  "FREIGABE_LESEFEHLER_SCHALTER",
+  "FREIGEGEBEN",
+  "LOHN_FREIGABE_KEY",
+  "LOHN_KONDITIONEN_KEY",
+  "LOHN_KONFIG_KEY",
+  "VMA_GESCHLOSSEN_SCHALTER",
+  "freigabeSchluessel",
+  "istFreigegeben",
+  "lohnDokumentSperrText",
+  "lohnRepository",
+  "lohnSperrGrundText",
+  "lohnZeilenVon",
+  "monatZu",
+  "seedeDemoLohn"
+ ],
+ "src/modules/lohn/sonderfall.js": [
+  "LOHN_SONDERFALL_KEY",
+  "SONDERFALL_GRUND_FEHLT",
+  "js",
+  "sonderfallRepository"
+ ],
+ "src/modules/lohn/sonderfallNamen.js": [
+  "freigabenUmhaengen",
+  "sonderfaelleUmhaengen",
+  "sonderfallNamenRepository"
+ ],
+ "src/modules/lohn/stammdatenRueckleser.js": [
+  "geprueftSchreiben"
+ ],
+ "src/modules/lohn/stundenkontoGutschrift.js": [
+  "abwesenheitsTage",
+  "stundenkontoGutschrift"
+ ],
+ "src/modules/lohn/stundenlohnFeld.js": [
+  "default"
+ ],
+ "src/modules/lohn/stundenlohnTabelle.js": [
+  "beimVerlassen",
+  "stammdatenHeute",
+  "stundenlohnAlteTabelle",
+  "stundenlohnSetzen",
+  "stundenlohnWartend",
+  "stundenlohnWartendAbo"
+ ],
+ "src/modules/lohn/stundenzettelRegel.js": [
+  "STUNDENZETTEL_REGELN"
+ ],
+ "src/modules/lohn/uezEditorSperre.js": [
+  "UEZ_EDITOR_SPERRE_TEXT",
+  "uezAktivGesperrt",
+  "uezEditorEntschaerfen"
+ ],
+ "src/modules/lohn/urlaubKuerzung.js": [
+  "darfKuerzungEntscheiden"
+ ],
+ "src/modules/lohn/useAzkAuszahlung.js": [
+  "AZK_LESEFEHLER_SPERRE_SCHALTER"
+ ],
+ "src/modules/lohn/vertragsWochen.js": [
+  "stundenkontoSoll",
+  "vertragsWochenstunden"
+ ],
+ "src/modules/lohn/vormonatVergleich.js": [
+  "vormonatVergleich"
+ ],
+ "src/modules/lohn/zeilenDerPerson.js": [
+  "lohnZeilenDerPerson"
+ ],
+ "src/modules/lohn/zuschlagSaetze.js": [
+  "ART_VMA",
+  "ZS_FS",
+  "ZS_NUR_LESEN",
+  "darfZuschlaegeBearbeiten",
+  "satzAbDatum"
+ ],
+ "src/modules/ma-profil/lohnNeuMarke.js": [
+  "lohnNeuFuer",
+  "profilGlockenTypen"
+ ],
+ "src/modules/maDesign2/lohn/logic.js": [
+  "mindestJeTag"
+ ],
+ "src/modules/planspiel1215/abwesenheit/components/AbwesenheitenView.jsx": [],
+ "src/modules/planspiel1215/lohn/components/LohnBereich.jsx": [
+  "a"
+ ],
+ "src/modules/statistik/components/LohnkostenAblage.jsx": [
+  "ablageSatz",
+  "default"
+ ],
+ "src/modules/statistik/lohnPforte.js": [
+  "lohnPforte",
+  "lohnQuellenLesen",
+  "useLohnPforte"
+ ],
+ "src/modules/statistik/lohnSichtbarkeit.js": [
+  "KLEINE_GRUPPE_HINWEIS",
+  "LOHN_NICHT_SICHTBAR",
+  "istKleineGruppe"
+ ],
+ "src/modules/statistik/lohnkosten.js": [
+  "LOHNKOSTEN_BEIM_ABSCHLUSS_SCHALTER",
+  "LOHNKOSTEN_FEHLEN_WORT",
+  "LOHNKOSTEN_KEY",
+  "LOHNKOSTEN_QK",
+  "LOHNKOSTEN_SERVER_SCHALTER",
+  "TEIL_ABLAGE_EHRLICH_SCHALTER",
+  "_ablageVersuchtLeeren",
+  "abschlussPerioden",
+  "agregatVon",
+  "istSeau",
+  "kategorienSpanne",
+  "lohnkostenAblegen",
+  "lohnkostenAgregatVon",
+  "lohnkostenBeimAbschluss",
+  "lohnkostenBeimAbschlussAn",
+  "lohnkostenFehlenAusSumme",
+  "lohnkostenLaden",
+  "lohnkostenRepository",
+  "lohnkostenServerAn",
+  "mitLohnkosten",
+  "seaueVon",
+  "serverMonate",
+  "serverZeilenAgregat"
+ ],
+ "src/modules/tagesbericht/vertretungQuelle.js": [
+  "HINWEIS_ARTEN",
+  "VORAUS_TAGE",
+  "kontenNamen",
+  "meineProjizieren",
+  "meineZeitraum",
+  "planProjizieren",
+  "ungedecktJeFunktion"
+ ],
+ "src/modules/verlauf/lohnMaske.js": [
+  "GEHALT_AKTIONEN",
+  "KORREKTUR_AKTION",
+  "LOHNSATZ_SCHALTER",
+  "STUNDENSATZ_AKTIONEN",
+  "betragVerdeckt",
+  "gehaltMaskieren",
+  "korrigiertGehalt",
+  "lohnsatzMaskeAn"
+ ],
+ "src/modules/zeitbefund/maLohnSicht.js": [
+  "MA_IST_GEPRUEFT_LESEN",
+  "abrechnungGlocke",
+  "geprueftNichtFrei",
+  "korrekturGlocke",
+  "korrekturGlockeWeg",
+  "lohnKorrektur",
+  "maIstLage",
+  "maLohnGlockeSenden",
+  "maLohnGlockeZurueckziehen"
+ ],
+ "src/modules/zwillingZustand/lohnPruefung.js": [
+  "LOHN_PRUEF_SCHALTER",
+  "lohnPruefFakten"
+ ],
+ "src/styles/refonte/lohn.js": [
+  "REFONTE_LOHN_CSS"
+ ]
+}
