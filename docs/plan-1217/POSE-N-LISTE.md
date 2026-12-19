@@ -102,7 +102,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 90 | raccord A44 (garde rückgängig = miroir serveur zwilling_regler_garde) | d2211dd0b6 | RACCORD | |
 | 91 | raccord A36 (fiche audit16 : Empfehlung aus) | 9ffa4fd3f6 | RACCORD | |
 | 92 | dossier A30 (glossaire corrigé + volet Begriffe, clé concept:v2_glossar_1219) | 9855818ce0 | DOSSIER | |
-| 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218) | 1629017257 (WIP, chiffres à venir) | MZ | |
+| 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218 AUS = dist identique ; MZ à froid −3,0 s) — REMPLACE 1629017257 et 0d63f6b580 | 37ccd0b036 | MZ | PRÊT 02:41, bancs UTC+Berlin verts ; après pose en prod : allumer build-schalter.json |
 | 94 | c-lage-null (V2LageVoll.jsx:30 garde null) | 26298b1683 | C | |
 | 95 | c-fichen-2 (6 fiches complétées, docs) | ceb89c8169 | C | |
 | 96 | dossier-lauf-leser (3 lecteurs ajoutés à LAUF_LESER, sicht-1218 vert) | 1105ac10f8 | DOSSIER | |
