@@ -49,7 +49,7 @@ audit:mappe_pdf	false	audit-mappe-pdf.md	true	true		2	0	1	1	src/modules/audit/__
 audit:nk_abschluss_ma	false	audit-nk-abschluss-ma.md	false	true		1	0	1	1	src/__tests__/m8-nuit-1121/nk-abschluss-ma-glocke.test.js	false		n°154	an
 audit:parcours_gefuehrt	false	audit-parcours-gefuehrt.md	false	true		2	0	1	1	src/modules/audit/__tests__/m2-audit-parcours-1111.test.jsx	false		t41 J1+P80+P82 · DATENCENTER · m4/t41-da	ein
 auth:einladung_ms_1203	false	ETAT-CIBLE.md	false	true		1	0	5	2	src/__tests__/of3-einladung/of3-einladung-kern.test.js	false		T12	an
-autopilot:geld_1214	false	autopilot-geld-1214.md	false	true		2	1	9	7	src/__tests__/auto-geld-1214/geld-autopilot-lexoffice-pglite.test.js	false		AUTO-GELD lot 1	aus
+autopilot:geld_1214	false	autopilot-geld-1214.md	false	true		2	1	10	8	src/__tests__/audit-selbst-1219/selbst-d124-ordre-pglite.test.js	false		AUTO-GELD lot 1	aus
 autopilot:komm_1214	false	autopilot-komm-1214.md	false	true		2	1	4	3	src/lib/vernetzung/__tests__/leser-v2-pglite.test.js	false		AUTO-KOMM 1214 lot 2	an
 autopilot:terrain_1214	false	autopilot-terrain-1214.md	true	true		2	1	4	4	src/lib/autopilot/__tests__/autopilot-1214-interface.test.js	false		AUDIT-CLÉS paquet 2a (C, 19.12)	an
 autopilot:verw_1214	false	autopilot-verw-1214.md	false	true		2	1	19	18	src/lib/vernetzung/__tests__/leser-v2-pglite.test.js	false		AUTO-1214 lot 4	an
@@ -104,7 +104,7 @@ concept:lv_waechter_1214	false	concept-lv-waechter-1214.md	false	true		1	0	3	3	s
 concept:plan_unterkunft_1214	false	concept-plan-unterkunft-1214.md	false	true		1	0	3	3	src/__tests__/manque-1214/manque-312-282.test.jsx	true		AUTO-PLAN	an
 concept:planspiel_1215	false	concept-planspiel-1215.md	false	true		3	0	13	12	src/__tests__/quellen-factice/factice-erreichbar-1219.test.js	true		concept	an
 concept:signale_v2_1216	false	concept-signale-v2-1216.md	false	true		3	1	14	13	src/__tests__/c20-rechte-1217/anon-rechte-pglite.test.js	false		SIGNALE lot 1	an
-concept:v2_antwort_1219	true	concept-v2-antwort-1219.md	true	true	an	2	0	2	2	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-AUDIT-07 (F22)	
+concept:v2_antwort_1219	true	concept-v2-antwort-1219.md	true	true	an	2	0	4	4	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-AUDIT-07 (F22)	
 concept:v2_arbeit_1219	true	concept-v2-arbeit-1219.md	true	true	an	3	0	3	3	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-EQUIPES lot 7	
 concept:v2_audit11_1219	true	concept-v2-audit11-1219.md	true	true	an	2	0	2	2	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-AUDIT-11 (F24)	
 concept:v2_audit54_1219	true	concept-v2-audit54-1219.md	true	true	an	2	0	3	3	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-A54 (I96)	
@@ -113,47 +113,47 @@ concept:v2_audit_10_4_suite_1219	true	concept-v2-audit-10-4-suite-1219.md	true	t
 concept:v2_audit_12_1219	true	concept-v2-audit-12-1219.md	true	true	an	2	0	4	4	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-AUDIT-12	
 concept:v2_audit_14_15_1219	true	concept-v2-audit-14-15-1219.md	true	true	an	3	0	3	3	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-AUDIT-14-15	
 concept:v2_audit_18_20_1219	true	concept-v2-audit-18-20-1219.md	true	true	an	2	0	2	2	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-AUDIT-18-20 (F34)	
-concept:v2_audit_19_1218	true	concept-v2-audit-19-1218.md	true	true	an	2	0	3	3	src/modules/v2/ansicht/ausfuehrung/__tests__/audit-19.test.jsx	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	AUDIT §19	
+concept:v2_audit_19_1218	true	concept-v2-audit-19-1218.md	true	true	an	2	0	3	3	src/modules/v2/ansicht/ausfuehrung/__tests__/audit-19.test.jsx	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	AUDIT §19	aus
 concept:v2_auftrag_ein_fakt_1219	true	concept-v2-auftrag-ein-fakt-1219.md	true	true	an	2	0	2	2	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		A17 C2-A17-GELD	
-concept:v2_ausfuehrung_1216	false	concept-v2-ausfuehrung-1216.md	true	true	an	38	0	235	217	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	an
-concept:v2_ausfuehrung_1218	true	concept-v2-ausfuehrung-1218.md	true	true	an	3	0	11	11	src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	LOT E	
-concept:v2_bedingungen_libell_1218	true	concept-v2-bedingungen-libell-1218.md	true	true	an	2	0	2	2	src/modules/v2/ansicht/bedingungen/__tests__/bedingungen-libell-1218-chromium.test.js	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	QUELLEN L4 monté (arbitrage COORD 21	
+concept:v2_ausfuehrung_1216	false	concept-v2-ausfuehrung-1216.md	true	true	an	38	0	236	218	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	aus
+concept:v2_ausfuehrung_1218	true	concept-v2-ausfuehrung-1218.md	true	true	an	3	0	11	11	src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	LOT E	aus
+concept:v2_bedingungen_libell_1218	true	concept-v2-bedingungen-libell-1218.md	true	true	an	2	0	2	2	src/modules/v2/ansicht/bedingungen/__tests__/bedingungen-libell-1218-chromium.test.js	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	QUELLEN L4 monté (arbitrage COORD 21	aus
 concept:v2_befund_l2_1218	true	concept-v2-befund-l2-1218.md	true	true		2	1	6	5	src/__tests__/c2-patchs-sql/f40-s3-l2-pglite.test.js	false		L2	
-concept:v2_buero_listen_1219	true	concept-v2-buero-listen-1219.md	true	true	aus	37	0	229	212	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		A52 (b) n°25 (V2-RACCORD)	
-concept:v2_dossier_1216	false	concept-v2-dossier-1216.md	true	true	an	36	0	231	214	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	an
-concept:v2_dossier_1218	true	concept-v2-dossier-1218.md	true	true	an	4	1	33	30	src/__tests__/c2-patchs-sql/f40-s1-dossier-grund-pglite.test.js	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	R6	
-concept:v2_echte_daten_1217	true	concept-v2-echte-daten-1217.md	true	true		6	0	40	34	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	true	TERRAIN · VERT	V2-RACCORD LOT 1 (concept 16.7)	
+concept:v2_buero_listen_1219	true	concept-v2-buero-listen-1219.md	true	true	aus	37	0	230	213	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		A52 (b) n°25 (V2-RACCORD)	
+concept:v2_dossier_1216	false	concept-v2-dossier-1216.md	true	true	an	36	0	232	215	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	aus
+concept:v2_dossier_1218	true	concept-v2-dossier-1218.md	true	true	an	4	1	33	30	src/__tests__/c2-patchs-sql/f40-s1-dossier-grund-pglite.test.js	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	R6	aus
+concept:v2_echte_daten_1217	true	concept-v2-echte-daten-1217.md	true	true		6	0	53	47	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	true	V2 · corrigé : V2E_ECHT_CSS, rendu par V2Stil seulement si echte_daten est 	V2-RACCORD LOT 1 (concept 16.7)	an
 concept:v2_entscheidung_anlegen_1219	true	concept-v2-entscheidung-anlegen-1219.md	true	true	an	2	0	4	3	src/modules/v2/ansicht/entscheidung/__tests__/a61-porte-dossier-1219.test.jsx	true		A2	
-concept:v2_equipe_1219	true	concept-v2-equipe-1219.md	true	true	an	5	0	3	3	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-EQUIPE lot 3	
+concept:v2_equipe_1219	true	concept-v2-equipe-1219.md	true	true	an	5	0	4	4	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-EQUIPE lot 3	
 concept:v2_ereignisse_r10_1218	true	concept-v2-ereignisse-r10-1218.md	true	true		2	1	6	5	src/__tests__/c2-patchs-sql/f40-s2-r10-pglite.test.js	false		R10	
 concept:v2_erinnerung_sofort_1218	true	concept-v2-erinnerung-sofort-1218.md	true	true		1	1	2	2	src/modules/v2/propagation/__tests__/erinnerung-sofort-l3-pglite.test.js	false		L3	
 concept:v2_events_factures_1219	true	concept-v2-events-factures-1219.md	true	true	an	2	0	4	4	src/modules/signale1216/__tests__/signalPlan-1216.test.js	false		C2-EVENTS-FACTURES (F8)	
-concept:v2_faisable_1219	true	concept-v2-faisable-1219.md	true	true	an	2	0	5	5	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-FAISABLE lot 2 (concept 7.1, 7.2, 7.5)	
+concept:v2_faisable_1219	true	concept-v2-faisable-1219.md	true	true	an	2	0	6	6	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-FAISABLE lot 2 (concept 7.1, 7.2, 7.5)	
 concept:v2_glossar_1219	true	concept-v2-glossar-1219.md	true	true	an	3	0	3	3	src/__tests__/kohaerenz-1216/du-glossar-1216.test.js	true		A30	
-concept:v2_lage_gesten_1218	true	concept-v2-lage-gesten-1218.md	true	true	an	2	0	2	1	src/modules/v2/ansicht/lagegesten/__tests__/lage-gesten-1218.test.jsx	true	V2 · corrigé : 0 relevé (après 1).	QUELLEN L2	
-concept:v2_lage_kopf_details_1218	true	concept-v2-lage-kopf-details-1218.md	true	true	an	2	0	2	1	src/modules/v2/ansicht/lagekopf/__tests__/lage-kopf-details-1218.test.jsx	true	V2 · corrigé : 0 relevé (après 1).	QUELLEN L1	
+concept:v2_lage_gesten_1218	true	concept-v2-lage-gesten-1218.md	true	true	an	2	0	2	1	src/modules/v2/ansicht/lagegesten/__tests__/lage-gesten-1218.test.jsx	true	V2 · corrigé : 0 relevé (après 1).	QUELLEN L2	aus
+concept:v2_lage_kopf_details_1218	true	concept-v2-lage-kopf-details-1218.md	true	true	an	2	0	2	1	src/modules/v2/ansicht/lagekopf/__tests__/lage-kopf-details-1218.test.jsx	true	V2 · corrigé : 0 relevé (après 1).	QUELLEN L1	aus
 concept:v2_lage_umfang_1218	true	concept-v2-lage-umfang-1218.md	true	true	an	2	0	2	1	src/modules/v2/ansicht/umfang/__tests__/lage-umfang-1218.test.jsx	true		QUELLEN H (vue)	
 concept:v2_maxalter_1219	true	concept-v2-maxalter-1219.md	true	true	an	3	0	5	5	src/modules/signale1216/__tests__/signalPlan-1216.test.js	true		C2-MONTAGES-C2 (F33)	
 concept:v2_niveau4_1219	true	concept-v2-niveau4-1219.md	true	true	an	4	0	6	6	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	true		C2-NIVEAU4	
 concept:v2_perf_1219	true	concept-v2-perf-1219.md	true	true	an	2	0	2	2	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		F13 C2-SOLVEUR-SCHNELL	
-concept:v2_personal_1216	false	concept-v2-personal-1216.md	true	true	an	3	0	7	7	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		v2 R-B	an
+concept:v2_personal_1216	false	concept-v2-personal-1216.md	true	true	an	3	0	9	9	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		v2 R-B	aus
 concept:v2_pilot_1219	true	concept-v2-pilot-1219.md	true	true	an	3	0	10	9	src/modules/signale1216/__tests__/signalPlan-1216.test.js	false		C2-PILOT lot 13	
 concept:v2_pilot_profil_1219	true	concept-v2-pilot-profil-1219.md	true	true	an	6	0	11	10	src/modules/tagesbericht/__tests__/ablauf-sicht-1207.test.jsx	true		C2-PILOT-PROFIL (F10, R11 pilote, concep	
 concept:v2_population_1219	true	concept-v2-population-1219.md	true	true	an	5	0	5	5	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	true		C2-POPULATION (F31, audit K3, concept 17	
-concept:v2_propagation_1216	false	concept-v2-propagation-1216.md	true	true		2	0	4	4	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		V2 R-C vague 2	an
-concept:v2_quellen_1218	true	concept-v2-quellen-1218.md	true	true	an	3	0	5	5	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	QUELLEN R3+E4	
-concept:v2_resilienz_1216	false	concept-v2-resilienz-1216.md	true	true	an	36	0	231	214	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	an
+concept:v2_propagation_1216	false	concept-v2-propagation-1216.md	true	true		2	0	4	4	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		V2 R-C vague 2	aus
+concept:v2_quellen_1218	true	concept-v2-quellen-1218.md	true	true	an	3	0	5	5	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	true	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	QUELLEN R3+E4	aus
+concept:v2_resilienz_1216	false	concept-v2-resilienz-1216.md	true	true	an	36	0	233	216	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	aus
 concept:v2_ressource_rueckkehr_1219	true	concept-v2-ressource-rueckkehr-1219.md	true	true	an	3	0	3	3	src/modules/signale1216/__tests__/signalPlan-1216.test.js	false		F30 C2-RESSOURCE-RETOUR	
-concept:v2_ressourcen_1216	false	concept-v2-ressourcen-1216.md	true	true		2	0	4	4	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		V2 R-C	an
+concept:v2_ressourcen_1216	false	concept-v2-ressourcen-1216.md	true	true		2	0	5	5	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		V2 R-C	aus
 concept:v2_signal_eintraege_1219	true	concept-v2-signal-eintraege-1219.md	true	true	an	3	0	3	3	src/modules/signale1216/__tests__/signalPlan-1216.test.js	false		C2-SIGNALE (lot 20)	
-concept:v2_signal_zustaende_1218	true	concept-v2-signal-zustaende-1218.md	true	true		3	0	3	3	src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx	true		V2-RACCORD R4	
+concept:v2_signal_zustaende_1218	true	concept-v2-signal-zustaende-1218.md	true	true		3	0	3	3	src/modules/v2/anschluss/__tests__/signal-zustaende-1218.test.jsx	true		V2-RACCORD R4	aus
 concept:v2_signal_zyklus_1219	true	concept-v2-signal-zyklus-1219.md	true	true	an	2	0	3	3	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-SIGNALE-CYCLE lot F3	
 concept:v2_signale_alle_1218	true	concept-v2-signale-alle-1218.md	true	true	an	2	0	1	1	src/modules/signale1216/__tests__/signale-alle-1218.test.js	false		SIGNALE ALLE	
-concept:v2_szenario_1216	false	concept-v2-szenario-1216.md	true	true	an	3	0	4	4	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		v2 R-B vague 2	an
-concept:v2_ueberwachung_1218	true	concept-v2-ueberwachung-1218.md	true	true		2	1	7	6	src/__tests__/c2-patchs-sql/f39-b1-ueberwachung-pglite.test.js	true		V2-TERRAIN R8	
+concept:v2_szenario_1216	false	concept-v2-szenario-1216.md	true	true	an	3	0	5	5	src/modules/v2/__tests__/rueckweg-16-6-1219.test.js	false		v2 R-B vague 2	aus
+concept:v2_ueberwachung_1218	true	concept-v2-ueberwachung-1218.md	true	true		2	1	7	6	src/__tests__/c2-patchs-sql/f39-b1-ueberwachung-pglite.test.js	true		V2-TERRAIN R8	aus
 concept:v2_vergleich_1219	true	concept-v2-vergleich-1219.md	true	true	an	4	0	5	5	src/modules/signale1216/__tests__/signalPlan-1216.test.js	false		C2-VERGLEICH (R11, concept 17.3/17.4)	
-concept:v2_vergleich_tranche_1218	true	concept-v2-vergleich-tranche-1218.md	true	true	an	2	0	4	3	src/modules/v2/ansicht/__tests__/geld-kopie-1219.test.jsx	true	V2 · corrigé : Le tableau prend sa largeur dans son cadre .v2e-scroll, qui 	QUELLEN K4 (audit B, 17.2 ⑤)	
-concept:v2_ziel_1216	false	concept-v2-ziel-1216.md	true	true	an	36	0	231	214	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	an
+concept:v2_vergleich_tranche_1218	true	concept-v2-vergleich-tranche-1218.md	true	true	an	2	0	4	3	src/modules/v2/ansicht/__tests__/geld-kopie-1219.test.jsx	true	V2 · corrigé : Le tableau prend sa largeur dans son cadre .v2e-scroll, qui 	QUELLEN K4 (audit B, 17.2 ⑤)	aus
+concept:v2_ziel_1216	false	concept-v2-ziel-1216.md	true	true	an	36	0	232	215	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	true		C9.3	aus
 concept:v2_ziel_echt_1218	true	concept-v2-ziel-echt-1218.md	true	true	an	2	0	1	1	src/modules/v2/anschluss/__tests__/ziel-echt-1218.test.jsx	true		QUELLEN P-F (audit P, concept 10.6 l.814)	
 concept:v2_ziel_rahmen_1219	true	concept-v2-ziel-rahmen-1219.md	true	true	an	2	0	2	2	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-FICHEN (F32)	
 concept:v2_zugang_c1_1219	true	concept-v2-zugang-c1-1219.md	true	true	an	2	0	3	3	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	true		C2-SEUL-ZUGANG-C1 (I137)	
@@ -161,7 +161,7 @@ concept:v2_zwei_tabs_c2_1219	true	concept-v2-zwei-tabs-c2-1219.md	true	true	an	3
 concept:v2_zwilling_echt_1218	true	concept-v2-zwilling-echt-1218.md	true	true		2	1	8	8	src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js	true		P Büro/Strategie B2+B3	
 concept:v2_zwilling_graphe_1219	true	concept-v2-zwilling-graphe-1219.md	true	true	an	2	0	3	1	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	true		I13 C2-ZWILLING-GRAPHE	
 concept:verhalten_rest_1214	false	concept-verhalten-rest-1214.md	false	true		3	0	2	2	src/modules/zwillingRegler/__tests__/verhalten-rest-1214.test.jsx	true		Registre	an
-concept:vernetzung_1217	true	concept-vernetzung-1217.md	false	true		13	4	155	109	src/__tests__/audit-schirm-rendu.test.js	true		B5 · V1 VERNETZUNG	an
+concept:vernetzung_1217	true	concept-vernetzung-1217.md	true	true		13	4	158	112	src/__tests__/audit-schirm-rendu.test.js	true		B5 · V1 VERNETZUNG	an
 concept:zeitbefund_ln_1214	false	concept-zeitbefund-ln-1214.md	false	true		2	0	2	2	src/__tests__/manque-1214/manque-312-282.test.jsx	true		AUTO-PLAN	an
 concept:ziel_hebel_klick_1214	false	concept-ziel-hebel-klick-1214.md	false	true		1	0	1	1	src/modules/zwillingRegler/premium/__tests__/ziel-hebel-klick-1214.test.jsx	true		AUTO-LN	an
 d8:arbzg_zeilen	false	d8-arbzg-zeilen.md	false	true		0	1	1	1	src/__tests__/d8-1114/d8-arbzg-zeilen-pglite.test.js	false		t40 SQL du 40 (v2) · A.mig · m4/t40-sql-	
@@ -220,47 +220,51 @@ fahrgemeinschaft:vorschlag_glocke_weg_1121	false	fahrgemeinschaft-vorschlag-gloc
 fehler:klartext_breit	false	fehler-klartext-breit.md	true	true		1	0	1	1	src/__tests__/t44-i1/i1-fehlerklartext-deckt-die-module.test.js	false		AUDIT-CLÉS paquet 2b (C, 19.12)	an
 fehler:leere_liste_erneut_laden	false	fehler-leere-liste-erneut-laden.md	true	true		1	0	1	1	src/__tests__/t44-i4/i4-leere-liste-oder-fehler.test.jsx	false		AUDIT-CLÉS paquet 2b (C, 19.12)	an
 fix:403_rest_1218	true	fix-403-rest-1218.md	true	true		1	1	2	2	src/__tests__/rouges-403-1218/fix-403-client.test.js	true		ROUGES 403	
-fix:abwesenheit_fremd_maid_1218	true	fix-abwesenheit-fremd-maid-1218.md	true	true		1	1	2	2	src/modules/abwesenheit/__tests__/fremd-maid-1218-pglite.test.js	false		ROUGES 1218	
-fix:eine_abwesenheit_1217	true	fix-eine-abwesenheit-1217.md	false	true		0	1	1	1	src/__tests__/fix-profils-1216/5-abwesenheit-pglite.test.js	false		C7 FIX-PROFILS lot 5	an
+fix:abwesenheit_fremd_maid_1218	true	fix-abwesenheit-fremd-maid-1218.md	true	true		1	1	2	2	src/modules/abwesenheit/__tests__/fremd-maid-1218-pglite.test.js	false		ROUGES 1218	an
+fix:eine_abwesenheit_1217	true	fix-eine-abwesenheit-1217.md	true	true		0	1	1	1	src/__tests__/fix-profils-1216/5-abwesenheit-pglite.test.js	false		C7 FIX-PROFILS lot 5	an
 fix:ereignis_frist_vorwaerts_1219	true	fix-ereignis-frist-vorwaerts-1219.md	true	true	an	0	1	4	3	src/__tests__/c2-patchs-sql/f44-ereignis-frist-pglite.test.js	false		Patchs du compte 2 pour le compte 1 (pose n)	
-fix:exklusiv_ressource_1219	true	fix-exklusiv-ressource-1219.md	false	true	an	0	1	1	1	src/__tests__/a4-exklusiv-1219/exklusiv-a4-pglite.test.js	false		A4	
-fix:fuhrpark_gleichzeitig_1218	true	fix-fuhrpark-gleichzeitig-1218.md	false	true		1	0	1	1	src/modules/fuhrpark/__tests__/gleichzeitig-1218.test.jsx	true		FUHRPARK-GLEICHZEITIG	
+fix:exklusiv_ressource_1219	true	fix-exklusiv-ressource-1219.md	true	true	an	0	1	1	1	src/__tests__/a4-exklusiv-1219/exklusiv-a4-pglite.test.js	false		A4	
+fix:fuhrpark_gleichzeitig_1218	true	fix-fuhrpark-gleichzeitig-1218.md	true	true		1	0	1	1	src/modules/fuhrpark/__tests__/gleichzeitig-1218.test.jsx	true		FUHRPARK-GLEICHZEITIG	
 fix:glocke_prioritaet_zusage_au_1213	false	fix-glocke-prioritaet-zusage-au-1213.md	false	true		1	1	2	2	src/__tests__/n3-circuits-1213/b-abwesenheit-vertretung-pglite.test.js	true		N3	an
 fix:kein_falscher_null_1213	false	fix-kein-falscher-null-1213.md	false	true		1	0	1	1	src/__tests__/n4-modules-1213/c-kein-falscher-null.test.jsx	true		Z1 fusion (squash)	an
 fix:ks_glocken_badge_1213	false	fix-ks-glocken-badge-1213.md	false	true		1	1	1	1	src/__tests__/n3-circuits-1213/e-kraftstoff-n3-pglite.test.js	true		Z1 fusion (squash)	an
-fix:leser_akteur_1218	true	fix-leser-akteur-1218.md	false	true		1	0	1	1	src/lib/vernetzung/__tests__/leser-akteur-1218.test.js	false		ROUGE PROD 18.12	
-fix:ma_suche_ersatz_1218	true	fix-ma-suche-ersatz-1218.md	false	true		1	0	2	2	src/modules/einsatzsteuerung/__tests__/planungspanel-1218.test.jsx	true		V2 lot DÉFAUTS	
-fix:material_gsmr_1218	true	fix-material-gsmr-1218.md	false	true		1	0	1	1	src/__tests__/c27-material-rattacher-pglite.test.js	true		C27	
+fix:leser_akteur_1218	true	fix-leser-akteur-1218.md	true	true		1	0	1	1	src/lib/vernetzung/__tests__/leser-akteur-1218.test.js	false		ROUGE PROD 18.12	an
+fix:ma_suche_ersatz_1218	true	fix-ma-suche-ersatz-1218.md	true	true		1	0	2	2	src/modules/einsatzsteuerung/__tests__/planungspanel-1218.test.jsx	true		V2 lot DÉFAUTS	
+fix:material_gsmr_1218	true	fix-material-gsmr-1218.md	true	true		1	0	1	1	src/__tests__/c27-material-rattacher-pglite.test.js	true		C27	an
 fix:namen_ohne_id_1219	true	fix-namen-ohne-id-1219.md	true	true	an	3	0	1	1	src/modules/zwillingRegler/__tests__/namen-ohne-id-1219.test.jsx	true		AUDIT-NOMS V1 E1–E3	
 fix:null_statt_0_1218	true	fix-null-statt-0-1218.md	true	true	an	1	0	1	1	src/lib/__tests__/fix-null-statt-0-1218.test.jsx	true		QUELLEN fix	
 fix:nur_hauptprofil_1213	false	fix-nur-hauptprofil-1213.md	false	true		1	2	18	18	src/__tests__/c14-securite-1217/2-krank-datum-pglite.test.js	false		HF2 fix	an
 fix:planspiel_namen_recht_1219	true	fix-planspiel-namen-recht-1219.md	true	true		1	0	1	1	src/modules/planspiel1215/host/__tests__/namen-recht-a39-1219.test.js	true		A39 fix	
-fix:planspiel_null_1218	true	fix-planspiel-null-1218.md	true	true		1	0	1	1	src/lib/__tests__/fix-planspiel-null-1218.test.jsx	true	PLANSPIEL · forme corrigée ; verdict après tournée complète	fix	
-fix:planungspanel_1218	true	fix-planungspanel-1218.md	false	true		1	0	4	3	src/__tests__/raccord-verdicts-1219/verdicts-cles-1219-browser.test.js	true	RACCORD · ALLUMER	V2 lot DÉFAUTS	
-fix:profile_alle_1217	true	fix-profile-alle-1217.md	false	true		1	0	1	1	src/__tests__/fix-profils-1216/7-profile-alle.test.js	true		C7 FIX-PROFILS lot 6	an
+fix:planspiel_null_1218	true	fix-planspiel-null-1218.md	true	true		1	0	1	1	src/lib/__tests__/fix-planspiel-null-1218.test.jsx	true	PLANSPIEL · VERT avec la clé de forme AN ; tournée complète 680 vues : 0 débordeme	fix	
+fix:planungspanel_1218	true	fix-planungspanel-1218.md	true	true		1	0	4	3	src/__tests__/raccord-verdicts-1219/verdicts-cles-1219-browser.test.js	true	RACCORD · ALLUMER	V2 lot DÉFAUTS	an
+fix:profile_alle_1217	true	fix-profile-alle-1217.md	true	true		1	0	1	1	src/__tests__/fix-profils-1216/7-profile-alle.test.js	true		C7 FIX-PROFILS lot 6	an
 fix:profile_sicht_1216	false	fix-profile-sicht-1216.md	false	true		1	1	2	2	src/__tests__/fix-profils-1216/1-regler-lesen-pglite.test.js	true		fix-profils 1216	an
-fix:refus_vorab_1218	true	fix-refus-vorab-1218.md	false	true		1	0	0	0		true		C25 erreurs serveur (WIP)	an
+fix:refus_vorab_1218	true	fix-refus-vorab-1218.md	true	true		1	0	0	0		true		C25 erreurs serveur (WIP)	an
 fix:rollen_recht_1219	true	fix-rollen-recht-1219.md	true	true		2	0	1	1	src/__tests__/rechte/rollen-recht-1219.test.js	true		fix	
-fix:selbst_geld_zeile_1219	true	fix-selbst-geld-zeile-1219.md	false	true		1	0	2	2	src/modules/v2/ansicht/selbst/__tests__/selbst-faelle-1217-chromium.test.js	true		AUDIT-SELBST D3	
-fix:selbst_rueckgaengig_1218	true	fix-selbst-rueckgaengig-1218.md	false	true		1	0	3	3	src/__tests__/zwei-tabs-c1/raccord-c1-aus-1218.test.js	false		WIP RACCORD C1	
+fix:selbst_eigene_1219	true	fix-selbst-eigene-1219.md	true	true		0	1	2	2	src/__tests__/audit-selbst-1219/selbst-d124-ordre-pglite.test.js	false		AUDIT-SELBST D1+D4+D2 (ordre COORD)	
+fix:selbst_geld_zeile_1219	true	fix-selbst-geld-zeile-1219.md	true	true		1	0	2	2	src/modules/v2/ansicht/selbst/__tests__/selbst-faelle-1217-chromium.test.js	true		AUDIT-SELBST D3	
+fix:selbst_recht_1219	true	fix-selbst-recht-1219.md	true	true		0	1	2	2	src/__tests__/audit-selbst-1219/selbst-d124-ordre-pglite.test.js	false		AUDIT-SELBST D1+D4+D2 (ordre COORD)	
+fix:selbst_rueckgaengig_1218	true	fix-selbst-rueckgaengig-1218.md	true	true		1	0	3	3	src/__tests__/zwei-tabs-c1/raccord-c1-aus-1218.test.js	false		WIP RACCORD C1	
+fix:selbst_stopp_deckel_1219	true	fix-selbst-stopp-deckel-1219.md	true	true		0	1	2	2	src/__tests__/audit-selbst-1219/selbst-d124-ordre-pglite.test.js	false		AUDIT-SELBST D1+D4+D2 (ordre COORD)	
 fix:stundenkette_wahrheit_1213	false	fix-stundenkette-wahrheit-1213.md	false	true		6	0	44	33	src/__tests__/hf-lage/kacheln-1214-chromium.test.js	true		HF1 Kette der Stunde	an
-fix:traeger_profil_1217	true	fix-traeger-profil-1217.md	false	true		0	1	1	1	src/__tests__/fix-profils-1216/3-traeger-pglite.test.js	false		C7 lot 3	an
-fix:unterkunft_lesen_1217	true	fix-unterkunft-lesen-1217.md	false	true		0	1	1	1	src/__tests__/fix-profils-1216/4-unterkunft-pglite.test.js	false		C7 lot 4	an
+fix:traeger_profil_1217	true	fix-traeger-profil-1217.md	true	true		0	1	1	1	src/__tests__/fix-profils-1216/3-traeger-pglite.test.js	false		C7 lot 3	an
+fix:unterkunft_lesen_1217	true	fix-unterkunft-lesen-1217.md	true	true		0	1	1	1	src/__tests__/fix-profils-1216/4-unterkunft-pglite.test.js	false		C7 lot 4	an
 fix:v2_a53_rueckweg_1219	true	fix-v2-a53-rueckweg-1219.md	true	true	an	2	0	7	4	src/modules/v2/ansicht/mz/__tests__/mz-a53-1219.test.jsx	true		V2-MZ A53-1 (fix	
 fix:v2_dossier_garde_1219	true	fix-v2-dossier-garde-1219.md	true	true	an	1	0	2	2	src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-garde-a44.test.jsx	false		A44-E	
 fix:v2_dossier_zwei_tabs_1218	true	fix-v2-dossier-zwei-tabs-1218.md	true	true	an	2	1	5	4	src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js	false		F48 (3) Dossier R6 deux onglets	
-fix:v2_eskalation_katalog_1219	true	fix-v2-eskalation-katalog-1219.md	false	true		1	0	1	1	src/modules/v2/propagation/__tests__/audit-1219.test.js	false		P · audit A13/A18/A22 (3 clés AUS	
-fix:v2_leitung_kennung_1219	true	fix-v2-leitung-kennung-1219.md	false	true	an	1	0	2	1	src/modules/v2/ansicht/terrain/__tests__/kennung-a25-1219.test.jsx	true	TERRAIN · VERT	A25	
-fix:v2_signal_domaenen_1219	true	fix-v2-signal-domaenen-1219.md	false	true		1	0	1	1	src/modules/v2/propagation/__tests__/audit-1219.test.js	false		P · audit A13/A18/A22 (3 clés AUS	
-fix:v2_signal_was_text_1219	true	fix-v2-signal-was-text-1219.md	false	true		1	0	1	1	src/modules/v2/propagation/__tests__/audit-1219.test.js	false		P · audit A13/A18/A22 (3 clés AUS	
+fix:v2_eskalation_katalog_1219	true	fix-v2-eskalation-katalog-1219.md	true	true		1	0	1	1	src/modules/v2/propagation/__tests__/audit-1219.test.js	false		P · audit A13/A18/A22 (3 clés AUS	
+fix:v2_leitung_kennung_1219	true	fix-v2-leitung-kennung-1219.md	true	true	an	1	0	2	1	src/modules/v2/ansicht/terrain/__tests__/kennung-a25-1219.test.jsx	true	TERRAIN · VERT	A25	
+fix:v2_namen_verdikt_1219	true	fix-v2-namen-verdikt-1219.md	true	true	an	1	0	2	1	src/modules/v2/anschluss/__tests__/namen-verdikt-1219.test.jsx	true		HOTFIX N1	an
+fix:v2_signal_domaenen_1219	true	fix-v2-signal-domaenen-1219.md	true	true		1	0	1	1	src/modules/v2/propagation/__tests__/audit-1219.test.js	false		P · audit A13/A18/A22 (3 clés AUS	
+fix:v2_signal_was_text_1219	true	fix-v2-signal-was-text-1219.md	true	true		1	0	1	1	src/modules/v2/propagation/__tests__/audit-1219.test.js	false		P · audit A13/A18/A22 (3 clés AUS	
 fix:v2_zyklus_traeger_1219	true	fix-v2-zyklus-traeger-1219.md	true	true	an	1	0	3	3	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		I99 AUDIT-FINAL-RESTE 12-31	
-fix:vernetzung_rueckgaengig_1218	true	fix-vernetzung-rueckgaengig-1218.md	false	true	an	1	0	3	3	src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js	false		WIP RACCORD C1	
-fix:vertretung_ende_1219	true	fix-vertretung-ende-1219.md	false	true		1	0	1	1	src/modules/v2/anschluss/__tests__/vertretung-ende-a56-1219.test.js	true		A56 n°29	
-fix:vertretung_recht_1217	true	fix-vertretung-recht-1217.md	false	true		0	1	1	1	src/__tests__/fix-profils-1216/6-vertretung-recht-pglite.test.js	false		C7 FIX-PROFILS lot 6	an
-fix:vertretung_vorschlag_1217	true	fix-vertretung-vorschlag-1217.md	false	true		0	1	1	1	src/__tests__/fix-profils-1216/2-vertretung-pglite.test.js	false		C7 lot 2	an
+fix:vernetzung_rueckgaengig_1218	true	fix-vernetzung-rueckgaengig-1218.md	true	true	an	1	0	3	3	src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js	false		WIP RACCORD C1	
+fix:vertretung_ende_1219	true	fix-vertretung-ende-1219.md	true	true		1	0	1	1	src/modules/v2/anschluss/__tests__/vertretung-ende-a56-1219.test.js	true		A56 n°29	
+fix:vertretung_recht_1217	true	fix-vertretung-recht-1217.md	true	true		0	1	1	1	src/__tests__/fix-profils-1216/6-vertretung-recht-pglite.test.js	false		C7 FIX-PROFILS lot 6	an
+fix:vertretung_vorschlag_1217	true	fix-vertretung-vorschlag-1217.md	true	true		0	1	1	1	src/__tests__/fix-profils-1216/2-vertretung-pglite.test.js	false		C7 lot 2	an
 fix:wochenplan_gleichzeitig_1218	true	fix-wochenplan-gleichzeitig-1218.md	true	true		2	0	1	1	src/components/__tests__/wochenplan-gleichzeitig-1218.test.js	true		R7-FIX (fix	
-fix:ziele_soll_1219	true	fix-ziele-soll-1219.md	false	true		1	0	1	1	src/modules/zwillingRegler/etape7/__tests__/ziele-soll-d5-1219.test.jsx	true		AUDIT-SELBST D5	
-flotte:fuelwk_treffpunkt	false	flotte-fuelwk-treffpunkt.md	false	true		2	0	0	0		false		KS-12 (train 41, C5)	an
+fix:ziele_soll_1219	true	fix-ziele-soll-1219.md	true	true		1	0	1	1	src/modules/zwillingRegler/etape7/__tests__/ziele-soll-d5-1219.test.jsx	true		AUDIT-SELBST D5	
+flotte:fuelwk_treffpunkt	false	flotte-fuelwk-treffpunkt.md	false	true		2	0	1	1	src/lib/__tests__/fuelwk-treffpunkt-aus-1219.test.js	false		KS-12 (train 41, C5)	an
 fuhrpark.rf2_archiv	false	fuhrpark-rf2-archiv.md	false	true		0	1	2	2	src/__tests__/audit-flotte-1111/fuhrpark-R-01-loeschen-server.test.js	false		M2 zero-flotte R-01	ein
 fuhrpark:abzug_glocke_zurueck_1121	false	fuhrpark-abzug-glocke-zurueck-1121.md	false	true		1	0	2	2	src/__tests__/m8-nuit-1121/fz-abzug-glocke-tabellen-pglite.test.js	false		nuit 21.11 · Fuhrpark → Lohnabzug	an
 fuhrpark:adac_frist_1204	false	fuhrpark-adac-frist-1204.md	false	true		3	2	18	17	src/__tests__/m10-t45/a1-t45-inverse-garde-1204-pglite.test.js	false		M10 T4+T5	an
@@ -328,15 +332,15 @@ glocke:team_gruppe	false	glocke-team.md	false	true		0	5	4	1	src/__tests__/hotfix
 glocke:uebernehmen_keine_auferstehung_1201	false	glocke-uebernehmen-keine-auferstehung-1201.md	false	true		0	1	1	1	src/__tests__/v4-g4/uebernehmen-garde-1064-pglite.test.js	false		M9 (01.12) G4 suite	an
 glocke:union_nur_offen_1210	false	glocke-union-nur-offen-1210.md	false	true		1	0	1	1	src/modules/notifications/__tests__/glocke-union-nur-offen-1210.test.js	false		glocke	an
 heute:fg_abgefahren_weg	false	heute-fg-abgefahren-weg.md	false	true		1	0	1	1	src/modules/maHeute/__tests__/rev-1111-fg-frist.test.jsx	false		Heute FG	an
-hotfix:abdeckung_1214	false	hotfix-abdeckung-1214.md	false	true		3	0	5	5	src/__tests__/hf-abdeckung-1214/abdeckung.test.jsx	false		HOTFIX ABDECKUNG (hotfix	an
+hotfix:abdeckung_1214	false	hotfix-abdeckung-1214.md	false	true		3	0	6	6	src/__tests__/hf-abdeckung-1214/abdeckung.test.jsx	false		HOTFIX ABDECKUNG (hotfix	an
 hotfix:abdeckung_nenner_1215	false	hotfix-abdeckung-nenner-1215.md	false	true		2	0	3	2	src/__tests__/k713-1215/k713-1215.test.jsx	false		corrections 7 et 13	an
-hotfix:alt_weg_1217	true	hotfix-alt-weg-1217.md	false	true		1	1	2	2	src/lib/__tests__/alt-weg-1217-pglite.test.js	false		C8 K8	an
-hotfix:antraege_css_1217	true	hotfix-antraege-css-1217.md	false	true		1	0	1	1	src/modules/ma-einreichen/__tests__/c25-antraege-css-chromium.test.jsx	false		C25 hotfix Anträge & Belege	an
-hotfix:anzeige_1214	false	planspiel-zeit-1218.md	false	true		2	0	8	7	src/__tests__/hf-lesbar-1215/klick-1215-chromium.test.js	false		PLANSPIEL LOT ZEIT	an
+hotfix:alt_weg_1217	true	hotfix-alt-weg-1217.md	true	true		1	1	2	2	src/lib/__tests__/alt-weg-1217-pglite.test.js	false		C8 K8	an
+hotfix:antraege_css_1217	true	hotfix-antraege-css-1217.md	true	true		1	0	1	1	src/modules/ma-einreichen/__tests__/c25-antraege-css-chromium.test.jsx	false		C25 hotfix Anträge & Belege	an
+hotfix:anzeige_1214	false	planspiel-zeit-1218.md	true	true		2	0	8	7	src/__tests__/hf-lesbar-1215/klick-1215-chromium.test.js	false		PLANSPIEL LOT ZEIT	an
 hotfix:automatik_alle_1216	false	hotfix-automatik-alle-1216.md	false	true		1	1	1	1	src/__tests__/fix-chiffres-1216/automatik-alle-1216-pglite.test.js	false		fix-chiffres 1216 lot 3 (G14)	an
 hotfix:chiffres_1216	false	hotfix-chiffres-1216.md	false	true		1	0	1	1	src/__tests__/fix-chiffres-1216/chiffres-1216.test.js	false		fix-chiffres 1216 lots 2 et 4	an
-hotfix:chiffres_c5_1217	true	hotfix-chiffres-c5-1217.md	false	true		1	0	1	1	src/__tests__/fix-chiffres-1217/c5-machbarkeit-formel.test.js	false		WIP C5	
-hotfix:chiffres_c_1217	true	hotfix-chiffres-c-1217.md	false	true		1	0	1	1	src/__tests__/fix-chiffres-1217/c-kosmetik.test.js	false		C8 lot 1	an
+hotfix:chiffres_c5_1217	true	hotfix-chiffres-c5-1217.md	true	true		1	0	1	1	src/__tests__/fix-chiffres-1217/c5-machbarkeit-formel.test.js	false		WIP C5	an
+hotfix:chiffres_c_1217	true	hotfix-chiffres-c-1217.md	true	true		1	0	1	1	src/__tests__/fix-chiffres-1217/c-kosmetik.test.js	false		C8 lot 1	an
 hotfix:chiffres_einsatz_1215	false	hotfix-chiffres-einsatz-1215.md	false	true		1	0	1	1	src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx	false		hotfix	an
 hotfix:chiffres_lage_1215	false	hotfix-chiffres-lage-1215.md	false	true		1	0	4	3	src/__tests__/chiffres-lage-1215/hotfix-chiffres-lage-1215-chromium.test.js	false		hotfix	an
 hotfix:chiffres_regler_1215	false	hotfix-chiffres-regler-1215.md	false	true		1	1	4	1	src/__tests__/chiffres-regler-1215/chiffres-regler-1215-migration-pglite.test.js	false		hotfix	an
@@ -372,7 +376,7 @@ hotfix:regler_messung_1215	false	hotfix-regler-messung-1215.md	false	true		1	0	4
 hotfix:rest_1215	false	hotfix-rest-1215.md	false	true		1	0	3	3	src/__tests__/rest-1215/rest-1215-aus-octet.test.jsx	false		REPRISE rest-1215	an
 hotfix:ruhe_wochengrenze_1215	false	hotfix-ruhe-wochengrenze-1215.md	false	true		2	0	4	4	src/__tests__/ruhe-wochengrenze-1215/modul.test.js	false		hotfix	an
 hotfix:rund_um_die_uhr_1215	false	hotfix-rund-um-die-uhr-1215.md	false	true		1	0	1	1	src/__tests__/hotfix-wochenplan-1215/hotfix-wochenplan-1215.test.jsx	false		hotfix	an
-hotfix:signal_trous_1217	true	hotfix-signal-trous-1217.md	false	true		1	0	8	8	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		C8 K7	
+hotfix:signal_trous_1217	true	hotfix-signal-trous-1217.md	true	true		1	0	8	8	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		C8 K7	an
 hotfix:stunden_einmal_1215	false	hotfix-stunden-einmal-1215.md	false	true		2	0	2	2	src/modules/v2/l0/__tests__/sechs-versuche.test.js	false		hotfix	an
 hotfix:tank_ma_premium_1214	false	hotfix-tank-ma-premium-1214.md	false	true		1	0	1	1	src/__tests__/hotfix-tank-ma-1214/tank-ma-premium.test.jsx	false		hotfix	an
 hotfix:telefon_premium_1215	false	hotfix-telefon-premium-1215.md	false	true		1	0	1	1	src/modules/telPremium/__tests__/t1-schicht.test.js	false		TEL-PREMIUM T1	an
@@ -508,7 +512,7 @@ ln:klaerung_frist_1130	false	ln-klaerung-frist-1130.md	false	true		2	1	1	1	src/_
 ln:kompass_nur_gelesen	false	ln-kompass-nur-gelesen.md	false	true		2	0	0	0		false		t41 P77+P40ln · M3.lnp3 · m3/t41-ln-a-11	an
 ln:ma_eingang_glocke_1128	false	ln-ma-eingang-glocke-1128.md	false	true		0	2	2	2	src/__tests__/app-audit-ln/ln-ma-eingang-glocke-intern-pglite.test.js	false		audit LN	an
 ln:mail_baustelle_1204	false	ln-mail-baustelle-1204.md	false	true		2	0	2	2	src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-c5-antworten-pglite.test.js	false		C5 D-C3-6 / C1-D4 (réponse de la propriétaire)	an
-ln:mail_ms_1203	false	ln-mail-ms-1203.md	false	true		38	1	249	221	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	false		M12 (03.12) OF-2 ln-mail	an
+ln:mail_ms_1203	false	ln-mail-ms-1203.md	false	true		38	1	250	222	src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js	false		M12 (03.12) OF-2 ln-mail	an
 ln:mail_nummer_pflicht_1204	false	ln-mail-nummer-pflicht-1204.md	false	true		2	0	3	3	src/modules/projekte/lnVersand/__tests__/ln-versand-vorschau-voll-1212-pglite.test.js	false		C5 D-C3-5 / C1-D3 (réponse de la propriétaire)	an
 ln:mail_regeln_1204	false	ln-mail-regeln-1204.md	false	true		2	0	1	1	src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-regeln-aus-pglite.test.js	false		M40-CB R2 (décision M10 109)	an
 ln:mail_signatur_pflicht_1204	false	ln-mail-signatur-pflicht-1204.md	false	true		2	0	3	3	src/modules/projekte/lnVersand/__tests__/ln-versand-vorschau-voll-1212-pglite.test.js	false		C5 C1-D2 (décision M10 pt 8)	an
@@ -655,7 +659,7 @@ ma:profil_pw_hinweis_1119	false	ma-profil-pw-hinweis-1119.md	false	true		1	0	1	1
 ma:refus_glocke_msgs_1121	false	ma-refus-glocke-msgs-1121.md	false	true		1	0	1	1	src/__tests__/m8-nuit-1121/refus-glocke-msgs.test.js	false		n°234 recalé sur v8f (32f7553eb4)	an
 ma:schichten_nur_versendet	false	ketten-bestaetigung-nach-senden-1130.md	false	true		0	3	7	4	src/__tests__/hf-bestaetigung-1129/vorbei-neue-fassung-pglite.test.js	false		L1 C03	an
 ma:schutz_kontoart	false	ma-schutz-kontoart.md	false	true		1	1	3	3	src/__tests__/a6-1114/ma-spalte-gesperrt.test.jsx	false		t41 A6+A8+C6 · DROITS-LIB · m4/t41-droit	an
-ma:sicht_nur_ich_1219	true	ma-sicht-nur-ich-1219.md	false	true		1	0	0	0		false		C2-SICHT-MA-HORS-V2 (I156) correctif	
+ma:sicht_nur_ich_1219	true	ma-sicht-nur-ich-1219.md	true	true	an	1	0	1	1	src/modules/v2/__tests__/c2-cles-2bis-1219.test.js	false		C2-SICHT-MA-HORS-V2 (I156) correctif	
 ma:startpunkt_meldung	false	ma.startpunkt_meldung.md	false	true		1	0	3	3	src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js	false		t41 P59+P60+P61 · M3.ma-a · m3/t41-ma-a-	an
 ma:startpunkt_meldung_profil	false	ma.startpunkt_meldung.md	false	true		1	0	2	2	src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js	false		t41 P59+P60+P61 · M3.ma-a · m3/t41-ma-a-	an
 ma:status_ehrlich	false	ma-status-ehrlich.md	false	true		1	0	1	0	src/__tests__/hf11/hf11-ma-status-heute.test.js	false		HF11	ein
@@ -686,7 +690,7 @@ material:verlust_verschuldet_1130	false	material-verlust-verschuldet-1130.md	fal
 mitarbeiter.delete_zu	false	mitarbeiter-delete-zu.md	false	true		0	1	1	1	src/__tests__/m2-audit-verwaltung/av-01-mitarbeiter-delete-rest.test.js	false		AV-01	ein
 n3:q2_reste_1213	false	n3-q2-reste-1213.md	false	true		18	4	66	64	src/__tests__/fix-profils-1216/1-sicht.test.jsx	false		Z1 fusion (squash)	an
 nav:ordnung_premium_1214	false	nav-ordnung-premium-1214.md	false	true		1	0	1	1	src/__tests__/hf-nav-ordnung-1214/nav-ordnung.test.js	false		HF-NAV 14.12	an
-netz:app_config_wache	false	netz-app-config-wache.md	false	true		2	0	2	2	src/__tests__/preuves-1111/off-l-03-schalter-gemerkt.test.js	false	RACCORD · ALLUMER	Train 44	
+netz:app_config_wache	false	netz-app-config-wache.md	false	true		2	0	2	2	src/__tests__/preuves-1111/off-l-03-schalter-gemerkt.test.js	false	RACCORD · ALLUMER	Train 44	an
 netz:audit_bild_1205	false	netz-audit-bild-1205.md	false	true		1	0	8	8	src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.jsx	false		Netz lot E	an
 netz:audit_fix_1208	false	netz-audit-fix-1208.md	false	true		3	0	8	8	src/__tests__/fp-audit-1208/gros1-kfzkosten-ereignis.test.js	false		M3 dispo-verw-fix-1208 (9)(10)(11)(13)(1	an
 netz:cockpit_1202	false	netz-cockpit-1202.md	false	true		2	0	38	26	src/lib/zwilling/__tests__/netz-schutz-einmal-1214-pglite.test.js	false		M9 (02.12) netz-cockpit-1202	an
@@ -766,14 +770,14 @@ perf:koepfe_ganz_geraet	false	perf-koepfe-ganz-geraet.md	false	true		1	0	2	1	src
 perf:ma_heute_wartet	false	perf-ma-heute-wartet.md	false	true		3	0	1	1	src/__tests__/perf-h6-1114/h6-ma-heute-wartet.test.js	false		t41 H4+H6+C2 · PERF · m4/t41-perf-1114@8	an
 perf:ma_katalog_marke_sofort	false	perf-ma-katalog-marke-sofort.md	false	true		1	0	3	2	src/__tests__/lot-f-lesen-1111/ma-katalog-seit.test.js	false		n°453	an
 perf:mz_schnell_1218	true	perf-mz-schnell-1218.md	true	true	an	1	0	1	1	src/modules/tagesbericht/__tests__/mz-schnell-1218.test.js	false		VITESSE 4 · MZ (perf	
-perf:planspiel_vorladen_1219	true	perf-planspiel-vorladen-1219.md	false	true		1	0	1	1	src/__tests__/vitesse4-1219/planspiel-code-vorladen.test.js	false		VITESSE 4 · perf	
+perf:planspiel_vorladen_1219	true	perf-planspiel-vorladen-1219.md	true	true		1	0	1	1	src/__tests__/vitesse4-1219/planspiel-code-vorladen.test.js	false		VITESSE 4 · perf	
 perf:profil_merken_5min	false	perf-profil-merken-5min.md	false	true		3	0	1	1	src/__tests__/perf-h7-1114/h7-profil-garde-ses-deux-lectures.test.js	false		t42 H7 · M4.PERF · m4/t42-h7-base42-1114	an
 perf:sicherung_nur_kopf_1119	false	perf-sicherung-nur-kopf-1119.md	false	true		1	0	1	1	src/__tests__/t45-sauvegarde-perf-1119/t45-sicherung-nur-kopf.test.js	false		SAUVEGARDE-PERF (train 45)	an
 perf:sichtbar_ruhe	false	perf-sichtbar-ruhe.md	false	true		1	0	2	1	src/__tests__/m8-n453-lenteur-aus/aus-wie-basis.test.jsx	false		n°453	an
 perf:smart_ruhe_lesen_1119	false	perf-smart-ruhe-lesen-1119.md	false	true		1	0	2	2	src/__tests__/lenteur-1118/smart-konto-liest-statt-schreibt.test.js	false		n°453	an
 perf:stamm_ma_zeilen	false	perf-stamm-ma-zeilen.md	false	true		1	0	1	1	src/__tests__/m8-n453-lenteur-aus/aus-wie-basis.test.jsx	false		n°453	an
 perf:start_nach_laden	false	perf-start-nach-laden.md	false	true		1	0	2	2	src/__tests__/perf-h4-1114/h4-interrupteur-aus.test.js	false		t41 H4 · PERF · m4/t41-perf-1114@941b24b	an
-perf:start_schlank_1218	true	perf-start-schlank-1218.md	false	true		1	0	1	1	src/__tests__/vitesse3-1218/start-schlank.test.jsx	false		VITESSE 3 WIP	
+perf:start_schlank_1218	true	perf-start-schlank-1218.md	true	true		1	0	1	1	src/__tests__/vitesse3-1218/start-schlank.test.jsx	false		VITESSE 3 WIP	
 personal:lese_reprise_1122	false	personal-lese-reprise-1122.md	false	true		1	0	2	2	src/__tests__/m3-n145-personal-lese/personal-lese-reprise.test.jsx	false		n°145 fiche docs/schalter/personal-lese-	an
 personal:medizin_dokument_maske	false	personal-medizin-dokument-maske.md	false	true		1	0	1	1	src/modules/verwaltung/__tests__/vw04-medizin-dokument-maske.test.js	false		t41 VW-04	an
 pflichten:medizin_unbewertet	false	pflichten-medizin-unbewertet.md	false	true		1	0	1	1	src/__tests__/mod-pflichten-1111/rev-pflichten-kopf.test.jsx	false		rev-pflichten 10	an
@@ -785,12 +789,12 @@ plan:schicht_entfernt_maid_1122	false	plan-schicht-entfernt-maid-1122.md	false	t
 plan:sicht_pro_zelle	false	plan-sicht-pro-zelle.md	false	true		0	1	5	4	src/__tests__/a-mig-1115/p89-sicht-pro-zelle-pglite.test.js	false		P89 (42) 433810	an
 plan:treffpunkt_nur_uk_kraft	false	plan-treffpunkt-nur-uk-kraft.md	false	true		3	0	7	6	src/__tests__/hotfix-flotte-1111/treffpunkt-schalter.test.js	false		express-flotte	aus
 plansperre.je_funktion	false	plansperre-je-funktion.md	false	true		4	1	13	10	src/__tests__/allumage-37-rendu/rendu-serveur.mjs	false		hotfix plansperre	ein
-planspiel:ablauf_innen_1218	true	planspiel-ablauf-innen-1218.md	false	true		5	0	7	7	src/modules/planspiel1215/host/__tests__/ablauf-montage-1218.test.jsx	false		PLANSPIEL-2	
+planspiel:ablauf_innen_1218	true	planspiel-ablauf-innen-1218.md	true	true		5	0	7	7	src/modules/planspiel1215/host/__tests__/ablauf-montage-1218.test.jsx	false		PLANSPIEL-2	
 planspiel:audit_1218	true		false	false		1	0	1	1	src/modules/planspiel1215/lesen/__tests__/quellenStand.test.js	false		PLANSPIEL-2 AUDIT PROFOND DU PLANSPIEL	
-planspiel:autopilot_netz_1217	true	planspiel-autopilot-netz-1217.md	false	true		1	0	1	1	src/modules/planspiel1215/host/einstellen/__tests__/einstellen-autopilot-netz-a3-1217.test.jsx	false		planspiel A3 17.12	an
-planspiel:baustellen_1218	true	planspiel-baustellen-1218.md	false	true		1	0	3	3	src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-aus-octet-baustellen.test.jsx	false		PLANSPIEL V2 1218 · BAUSTELLEN (clé planspiel	
-planspiel:design_premium_1218	true	planspiel-design-premium-1218.md	false	true		2	0	6	6	src/__tests__/q11-perf-1213/tagesbericht-ablauf-faul.test.jsx	false		PLANSPIEL V2 1218 · DESIGN PREMIUM (clé	
-planspiel:innen_ansicht_1218	true	planspiel-innen-ansicht-1218.md	false	true		2	0	6	6	src/modules/planspiel1215/host/__tests__/ablauf-montage-1218.test.jsx	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
+planspiel:autopilot_netz_1217	true	planspiel-autopilot-netz-1217.md	true	true		1	0	1	1	src/modules/planspiel1215/host/einstellen/__tests__/einstellen-autopilot-netz-a3-1217.test.jsx	false		planspiel A3 17.12	an
+planspiel:baustellen_1218	true	planspiel-baustellen-1218.md	true	true		1	0	3	3	src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-aus-octet-baustellen.test.jsx	false		PLANSPIEL V2 1218 · BAUSTELLEN (clé planspiel	
+planspiel:design_premium_1218	true	planspiel-design-premium-1218.md	true	true		2	0	6	6	src/__tests__/q11-perf-1213/tagesbericht-ablauf-faul.test.jsx	false		PLANSPIEL V2 1218 · DESIGN PREMIUM (clé	
+planspiel:innen_ansicht_1218	true	planspiel-innen-ansicht-1218.md	true	true		2	0	6	6	src/modules/planspiel1215/host/__tests__/ablauf-montage-1218.test.jsx	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_antraege_1218	true		false	false		2	0	1	0	src/modules/planspiel1215/lesen/innen/__tests__/antraege.test.js	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_baustelle_1218	true		false	false		2	0	2	1	src/modules/planspiel1215/host/__tests__/innen-motor-1218.test.jsx	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_berichte_1218	true		false	false		2	0	1	0	src/modules/planspiel1215/lesen/innen/__tests__/berichte.test.js	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
@@ -805,26 +809,26 @@ planspiel:innen_profile_1218	true		false	false		3	0	1	1	src/modules/planspiel121
 planspiel:innen_projekte_1218	true		false	false		2	0	1	0	src/modules/planspiel1215/lesen/innen/__tests__/projekte.test.js	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_qm_1218	true		false	false		2	0	1	0	src/modules/planspiel1215/lesen/innen/__tests__/qm.test.js	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_quellen_1218	true	planspiel-innen-quellen-1218.md	true	true		1	0	2	2	src/lib/__tests__/fix-planspiel-null-1218.test.jsx	false		planspiel	
-planspiel:innen_signale_1218	true	planspiel-innen-signale-ohne-ablauf-1218.md	false	true		2	0	2	2	src/modules/planspiel1215/lesen/innen/__tests__/signal-ohne-ablauf.test.js	false		P · les 5 signaux sans Ablauf ont un int	
+planspiel:innen_signale_1218	true	planspiel-innen-signale-ohne-ablauf-1218.md	true	true		2	0	2	2	src/modules/planspiel1215/lesen/innen/__tests__/signal-ohne-ablauf.test.js	false		P · les 5 signaux sans Ablauf ont un int	
 planspiel:innen_unterkunft_1218	true		false	false		2	0	1	0	src/modules/planspiel1215/lesen/innen/__tests__/unterkunft.test.js	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_verwaltung_1218	true		false	false		2	0	1	0	src/modules/planspiel1215/lesen/innen/__tests__/verwaltung.test.js	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_wochenplan_1218	true		false	false		2	0	1	0	src/modules/planspiel1215/lesen/innen/__tests__/wochenplan.test.js	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
 planspiel:innen_zwilling_1218	true		false	false		2	0	2	2	src/modules/planspiel1215/host/__tests__/innen-motor-1218.test.jsx	false		PLANSPIEL V2 1218 · INTÉRIEURS (clé planspiel	
-planspiel:jumeau_live_1218	true	planspiel-jumeau-live-1218.md	false	true		1	0	4	4	src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-aus-octet-live.test.jsx	false	PLANSPIEL · VERT	JUMEAU LIVE 1218 · E1	
-planspiel:katalog_1217_1218	true	planspiel-liste-1218.md	false	true		2	0	2	2	src/modules/planspiel1215/host/__tests__/montagen-1218.test.jsx	false		P · H6 AUDIT PLANSPIEL	
-planspiel:liste_1218	true	planspiel-liste-1218.md	false	true		2	0	4	4	src/modules/planspiel1215/lesen/__tests__/liste.test.js	false		P · H6 AUDIT PLANSPIEL	
+planspiel:jumeau_live_1218	true	planspiel-jumeau-live-1218.md	true	true		1	0	4	4	src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-aus-octet-live.test.jsx	false	PLANSPIEL · VERT	JUMEAU LIVE 1218 · E1	
+planspiel:katalog_1217_1218	true	planspiel-liste-1218.md	true	true		2	0	2	2	src/modules/planspiel1215/host/__tests__/montagen-1218.test.jsx	false		P · H6 AUDIT PLANSPIEL	
+planspiel:liste_1218	true	planspiel-liste-1218.md	true	true		2	0	4	4	src/modules/planspiel1215/lesen/__tests__/liste.test.js	false		P · H6 AUDIT PLANSPIEL	
 planspiel:ohne_maquette_1218	true		false	false		2	0	2	2	src/modules/planspiel1215/lesen/__tests__/fiche-ohne-maquette.test.js	false		Planspiel 1215 · O7 Fiches	
-planspiel:pupitre_1217	true	planspiel-pupitre-1217.md	false	true		2	0	9	9	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		WIP P1	
-planspiel:pupitre_motor_1217	true	planspiel-pupitre-motor-1217.md	false	true		1	0	1	1	src/modules/planspiel1215/host/pupitre/__tests__/pupitre-motor-1217.test.jsx	false		WIP P3	
-planspiel:pupitre_probe_1218	true	planspiel-pupitre-probe-1218.md	false	true		1	0	3	3	src/modules/planspiel1215/host/pupitre/__tests__/pupitre-probe-1218-chromium.test.js	false		P-A Probe du pupitre (fenêtre P, option A)	
-planspiel:pupitre_regeln_1217	true	planspiel-pupitre-regeln-1217.md	false	true		1	0	1	1	src/modules/planspiel1215/host/pupitre/__tests__/pupitre-regeln-1217.test.jsx	false		WIP P2	
-planspiel:pupitre_stopp_1217	true	planspiel-pupitre-stopp-1217.md	false	true		1	1	2	2	src/lib/vernetzung/__tests__/bereich-stopp-pglite.test.js	false		P4	
-planspiel:quartier_autopilot_1218	true	planspiel-montagen-1218.md	false	true		3	0	5	5	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		PLANSPIEL LOT MONTAGES	
-planspiel:quartiere_echt_1218	true	planspiel-montagen-1218.md	false	true		3	0	5	5	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		PLANSPIEL LOT MONTAGES	
-planspiel:seit_blick_1218	true	planspiel-seit-blick-1218.md	false	true		1	0	3	3	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		V2 E3	
-planspiel:soll_gesten_1217	true	planspiel-soll-gesten-1217.md	false	true		1	0	2	2	src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js	false		planspiel A2 17.12	an
-planspiel:spiegel_1217	true	planspiel-spiegel-1217.md	false	true		1	0	1	1	src/modules/planspiel1215/__tests__/spiegel/spiegel-a5-1217-pglite.test.js	false		PLANSPIEL LOT A5 (reprise de 10b1daca95	
-planspiel:zeit_1218	true	planspiel-zeit-1218.md	false	true		1	0	2	2	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		PLANSPIEL LOT ZEIT	
+planspiel:pupitre_1217	true	planspiel-pupitre-1217.md	true	true		2	0	9	9	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		WIP P1	
+planspiel:pupitre_motor_1217	true	planspiel-pupitre-motor-1217.md	true	true		1	0	1	1	src/modules/planspiel1215/host/pupitre/__tests__/pupitre-motor-1217.test.jsx	false		WIP P3	
+planspiel:pupitre_probe_1218	true	planspiel-pupitre-probe-1218.md	true	true		1	0	3	3	src/modules/planspiel1215/host/pupitre/__tests__/pupitre-probe-1218-chromium.test.js	false		P-A Probe du pupitre (fenêtre P, option A)	
+planspiel:pupitre_regeln_1217	true	planspiel-pupitre-regeln-1217.md	true	true		1	0	1	1	src/modules/planspiel1215/host/pupitre/__tests__/pupitre-regeln-1217.test.jsx	false		WIP P2	
+planspiel:pupitre_stopp_1217	true	planspiel-pupitre-stopp-1217.md	true	true		1	1	3	3	src/__tests__/audit-selbst-1219/selbst-stopp-deckel-d2-pglite.test.js	false		P4	
+planspiel:quartier_autopilot_1218	true	planspiel-montagen-1218.md	true	true		3	0	5	5	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		PLANSPIEL LOT MONTAGES	
+planspiel:quartiere_echt_1218	true	planspiel-montagen-1218.md	true	true		3	0	5	5	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		PLANSPIEL LOT MONTAGES	
+planspiel:seit_blick_1218	true	planspiel-seit-blick-1218.md	true	true		1	0	3	3	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		V2 E3	
+planspiel:soll_gesten_1217	true	planspiel-soll-gesten-1217.md	true	true		1	0	2	2	src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js	false		planspiel A2 17.12	an
+planspiel:spiegel_1217	true	planspiel-spiegel-1217.md	true	true		1	0	1	1	src/modules/planspiel1215/__tests__/spiegel/spiegel-a5-1217-pglite.test.js	false		PLANSPIEL LOT A5 (reprise de 10b1daca95	
+planspiel:zeit_1218	true	planspiel-zeit-1218.md	true	true		1	0	2	2	src/modules/planspiel1215/host/__tests__/browser/planspiel.jsx	false		PLANSPIEL LOT ZEIT	
 planung:arbzg_streng	false	planung-arbzg-streng.md	false	true		9	4	31	28	src/__tests__/audit-a2-plan-1113/arbzg-client-serveur-pglite.rouge.test.js	false		Fiches docs/schalter	aus
 planung:archivierte_woche_gesperrt	false	planung-archivierte-woche-gesperrt.md	true	true		0	1	1	0	src/__tests__/hotfix-1115/archiv-weg-pglite.test.js	false		C · AUDIT-CLÉS paquet 2c	an
 planung:bestaetigte_schicht_schutz_1119	false	planung-bestaetigte-schicht-schutz-1119.md	false	true		1	0	1	1	src/lib/planung/__tests__/bestaetigte-schicht-schutz-1119.test.js	false		hf-1119 schicht-schutz	an
@@ -928,10 +932,10 @@ sakra:schreiben_fest	false	sakra-schreiben-fest.md	false	true		0	1	2	2	src/__tes
 schale:qcm_p1_schirm	false	schale-qcm-p1-schirm.md	false	true		1	0	1	1	src/__tests__/t44-p47/p47-qcm-p1-schirm-aus.test.js	false		t44a	an
 schicht:nach_versand_streng	false	schicht-nach-versand-streng.md	true	true		4	1	5	5	src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js	false		C · AUDIT-CLÉS paquet 2c	an
 schreib_zeile.eventlog	false	tagesbericht-aufbewahrung-loeschen.md	false	true		2	2	3	3	src/__tests__/perf-0311/eventlog-archiv-pglite.test.js	false		Tagesbericht A+1c	
-sicherheit:eine_hand_beweis_1217	true	sicherheit-eine-hand-beweis-1217.md	false	true		0	1	1	1	src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js	false		C14 ③	an
-sicherheit:f2b_nur_service_1217	true	sicherheit-f2b-nur-service-1217.md	false	true		0	1	1	1	src/__tests__/c14-securite-1217/1-f2b-nur-service-pglite.test.js	false		C14 ①	an
-sicherheit:krank_datum_1217	true	sicherheit-krank-datum-1217.md	false	true		0	1	1	1	src/__tests__/c14-securite-1217/2-krank-datum-pglite.test.js	false		C14 ②	an
-sicherheit:sperre_folgt_1217	true	sicherheit-sperre-folgt-1217.md	false	true		0	1	1	1	src/__tests__/c19-sperre-1217/sperre-folgt-pglite.test.js	false		C19	an
+sicherheit:eine_hand_beweis_1217	true	sicherheit-eine-hand-beweis-1217.md	true	true		0	1	1	1	src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js	false		C14 ③	an
+sicherheit:f2b_nur_service_1217	true	sicherheit-f2b-nur-service-1217.md	true	true		0	1	1	1	src/__tests__/c14-securite-1217/1-f2b-nur-service-pglite.test.js	false		C14 ①	an
+sicherheit:krank_datum_1217	true	sicherheit-krank-datum-1217.md	true	true		0	1	1	1	src/__tests__/c14-securite-1217/2-krank-datum-pglite.test.js	false		C14 ②	an
+sicherheit:sperre_folgt_1217	true	sicherheit-sperre-folgt-1217.md	true	true		0	1	1	1	src/__tests__/c19-sperre-1217/sperre-folgt-pglite.test.js	false		C19	an
 smart.auftragsbuch_server	false	smart-auftragsbuch-server.md	false	true		2	2	5	5	src/__tests__/audit2-1113/a2-outils/a2-outils-03-auftragsbuch-konto-wechsel.test.js	false		SMART CH3	ein
 smart.bilanz_lesen_recht	false	smart-bilanz-lesen-recht.md	false	true		0	1	1	1	src/__tests__/zero-smart-bilanz-1111/smart-bilanz-lesen-recht-pglite.test.js	false		429930	ein
 smart.dauerauftrag_server	false	smart-dauerauftrag-server.md	false	true		1	1	3	2	src/__tests__/smart-srv/dauerauftrag-pglite.test.js	false		SMART CH12	ein
@@ -970,7 +974,7 @@ suche:antraege_recht	false	suche-antraege-recht.md	false	true		1	0	1	1	src/lib/_
 suche:ma_privat_nur_stamm	false	suche-ma_privat_nur_stamm.md	false	true		1	0	1	1	src/__tests__/m2-audit-lib-1112/p090-01-sicht-01-lupe-schalter.test.js	false		SICHT-01	an
 suche:rechnungen_nur_recht	false	suche-rechnungen_nur_recht.md	false	true		1	0	4	4	src/__tests__/parcours-040-1111/p040-02-chemins-client.test.js	false		l-zero 8	an
 sync:server_gewonnen_neu_lesen_1210	false	sync-server-gewonnen-neu-lesen-1210.md	false	true		1	0	1	1	src/__tests__/server-gewonnen-neu-lesen-1210.test.js	false		hotfix 10.12	an
-tagesbericht:ablauf	false	tagesbericht-ablauf.md	false	true		3	1	149	126	src/__tests__/c2-patchs-sql/f39-b1-ueberwachung-pglite.test.js	false		Tagesbericht G2 r5 (intégration TB.2, tb	an
+tagesbericht:ablauf	false	tagesbericht-ablauf.md	false	true		3	1	150	127	src/__tests__/audit-selbst-1219/selbst-recht-d1-pglite.test.js	false		Tagesbericht G2 r5 (intégration TB.2, tb	an
 tagesbericht:ablauf_sicht_1207	false	tagesbericht-ablauf-sicht-1207.md	false	true		1	0	1	1	src/modules/tagesbericht/__tests__/ablauf-sicht-1207.test.jsx	false		M3-AS	an
 tagesbericht:anhang	false	tagesbericht-anhang.md	false	true		1	1	6	5	src/modules/tagesbericht/__tests__/anhang-ansicht.test.jsx	false		Tagesbericht Anhänge (demande de la propriétaire	an
 tagesbericht:aufbewahrung_loeschen	false	tagesbericht-aufbewahrung-loeschen.md	false	true		1	12	20	19	src/__tests__/n1-reseau-1213/_sweep-run.mjs	false		Tagesbericht A+1c	
@@ -987,7 +991,7 @@ tagesbericht:fristen	false	tagesbericht-fristen.md	false	true		3	1	16	15	src/lib
 tagesbericht:josan	false	tagesbericht-josan.md	false	true		11	0	9	9	src/__tests__/audit-a2-plan-1113/arbzg-client.rouge.test.js	false		Tagesbericht F3/F4 r3 (intégration TB.2,	an
 tagesbericht:kompakt	false	tagesbericht-kompakt.md	false	true		2	1	10	8	src/modules/tagesbericht/__tests__/anhang-ansicht.test.jsx	false		Tagesbericht Kompakt (clé tagesbericht	an
 tagesbericht:lernen	false	tagesbericht-lernen.md	false	true		6	1	14	12	src/modules/tagesbericht/__tests__/anhang-ansicht.test.jsx	false		Tagesbericht G3	an
-tagesbericht:modul	false	tagesbericht-modul.md	false	true		5	1	306	264	src/__tests__/audit-schirm-rendu.test.js	false		Tagesbericht A10	an
+tagesbericht:modul	false	tagesbericht-modul.md	false	true		5	1	307	265	src/__tests__/audit-schirm-rendu.test.js	false		Tagesbericht A10	an
 tagesbericht:netz	false	ETAT-CIBLE.md	false	true		3	1	167	148	src/__tests__/chiffres-regler-1215/chiffres-regler-1215-migration-pglite.test.js	false		T12	an
 tagesbericht:rueckgabe	false	tagesbericht-rueckgabe.md	false	true		1	1	5	3	src/modules/tagesbericht/__tests__/komm-autopilot-1214-pglite.test.js	false		Tagesbericht Konzept-Rest B · D4 client	an
 tagesbericht:schnell	false	tagesbericht-schnell.md	false	true		1	0	14	13	src/modules/tagesbericht/__tests__/anhang-ansicht.test.jsx	false		Tagesbericht F1	an
@@ -1008,7 +1012,7 @@ tagesbericht:zielgespraech_termin	false	tagesbericht-zielgespraech_termin.md	fal
 team:alle_testkonto_hinweis	false	team-alle-testkonto-hinweis.md	false	true		1	0	1	1	src/__tests__/alle-testkonto-1118/alle-testkonto.test.js	false		Team Alle	an
 team:antwort_im_thema_1130	false	team-antwort-im-thema-1130.md	false	true		1	0	1	1	src/__tests__/l7-1130/l7-antwort-im-thema.test.js	false		L7	an
 team:dispofaden_glocke_gelesen_1121	false	team-dispofaden-glocke-gelesen-1121.md	false	true		1	0	2	2	src/__tests__/nuit-1121-ma/dispofaden-glocke-gelesen.test.jsx	false		Team, fil Disposition	an
-team:entwurf_je_person	false	team-entwurf-je-person.md	false	true		1	0	0	0		false		Team	an
+team:entwurf_je_person	false	team-entwurf-je-person.md	false	true		1	0	1	1	src/__tests__/s7-aus-1219/drei-aus-1219.test.js	false		Team	an
 team:gesendet_zurueckziehen_1121	false	team-gesendet-zurueckziehen-1121.md	false	true		1	0	1	1	src/__tests__/nuit-1121-personal/n151-gesendet-zurueckziehen.test.jsx	false		n°151	an
 team:machat_glocke_gelesen_1121	false	team-machat-glocke-gelesen-1121.md	false	true		1	0	1	1	src/__tests__/m8-nuit-1121/machat-glocke-gelesen.test.jsx	false		n°147	an
 team:pastille_vollstaendig_1121	false	team-pastille-vollstaendig-1121.md	false	true		1	0	1	1	src/__tests__/nuit-1121-ma/team-pastille-vollstaendig.test.jsx	false		Pastille Team	an
@@ -1061,13 +1065,13 @@ unterkunft:zahlung_klaerung_1130	false	unterkunft-zahlung-klaerung-1130.md	false
 unterkunft:zahlung_monat_fallback	false	unterkunft-zahlung-monat-fallback.md	true	true		1	0	1	1	src/modules/unterkunft/__tests__/uk10-ohne-monat-und-ohne-dublette.test.js	false		C · AUDIT-CLÉS paquet 2e	an
 unterkunft:zwei_klicks_ein_eintrag_1123	false	unterkunft-zwei-klicks-ein-eintrag-1123.md	false	true		1	0	1	1	src/__tests__/lauf4/d3-20-deux-clics-deux-lits-1123.test.js	false		n°606 d3-20	an
 unterweisung:fristen_server	false		false	false		0	1	1	1	src/__tests__/audit-e6/e6-unterweisung-und-ln-glocken-pglite.test.js	false		audit E6 ② ③ ④	
-unterweisung:nur_eigene	false	unterweisung-nur-eigene.md	false	true		2	0	0	0		false		a3-lib sur le 38	an
+unterweisung:nur_eigene	false	unterweisung-nur-eigene.md	false	true		2	0	1	1	src/__tests__/s7-aus-1219/drei-aus-1219.test.js	false		a3-lib sur le 38	an
 urlaub:nicht_negativ_1201	false	urlaub-nicht-negativ-1201.md	false	true		1	0	2	2	src/__tests__/mobil-b/urlaub-nicht-negativ.test.js	false		M9 (01.12) Urlaub (décision du 30.11)	an
 v2:boot_auto_neu_laden	false	boot-auto-neu-laden.md	false	true		1	0	1	1	src/__tests__/deploiement-sans-coupure-1117/b-client-keine-schleife.test.js	false	RACCORD · NON (pas une clé)	Déploiement sans coupure	
 v2:outbox_idb	false		false	false		1	0	3	0	src/__tests__/gpt-retest/p06-migration-fenster.test.js	false	RACCORD · NON (pas une clé)	EXT-31 · 3.5.5 · Audit P06	
 v2:schreib_quittung	false	schreib-quittung.md	false	true		1	0	2	1	src/__tests__/s03/s03-schreib-quittung-aktivierung.test.js	false	RACCORD · NON (pas une clé)	T44.16	
-v2audit:g3_messung_1218	true	v2audit-g3-messung-1218.md	true	true	an	3	1	7	7	src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js	false	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	AUDIT §19 G3	
-v2audit:g6_wohnort_1218	true	v2audit-g6-wohnort-1218.md	true	true	an	1	2	2	2	src/modules/v2/dossier/__tests__/audit-g6-wohnort-pglite.test.js	false	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	AUDIT §19 G6	
+v2audit:g3_messung_1218	true	v2audit-g3-messung-1218.md	true	true	an	3	1	7	7	src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js	false	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	AUDIT §19 G3	an
+v2audit:g6_wohnort_1218	true	v2audit-g6-wohnort-1218.md	true	true	an	1	2	2	2	src/modules/v2/dossier/__tests__/audit-g6-wohnort-pglite.test.js	false	V2 · corrigé : Mesurées dans le paquet : 0 relevé propre.	AUDIT §19 G6	an
 v2audit:g7_vorpruefung_1218	true	v2audit-g7-vorpruefung-1218.md	true	true	an	1	1	6	5	src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-anlegen-a2.test.jsx	false		G7 (AUDIT-16 relu par V2-RACCORD)	
 v2audit:k1_zweiter_1218	true	v2audit-k1-zweiter-1218.md	true	true	an	1	1	7	6	src/modules/v2/ansicht/zweiter/__tests__/a32-zweiter-1219-chromium.test.js	false		AUDIT §17 K1 (B)	
 verlauf.ein_lesen	false	verlauf-ein-lesen.md	false	true		1	0	2	1	src/__tests__/m3-w1/w1-verlauf-ein-lesen-pglite.test.js	false		t41 F3+H1+F3bis · VERLAUF · m4/t41-verla	an
@@ -1079,39 +1083,39 @@ verlauf:kv	false	tagesbericht-aufbewahrung-loeschen.md	false	true		4	2	17	15	src
 verlauf:lohn_verdeckt	false	verlauf-lohn-verdeckt.md	false	true		0	1	6	6	src/__tests__/g10-eventlog-kv-1122/g10-eventlog-kv-maske-pglite.test.js	false		verlauf-lohn-verdeckt	an
 verlauf:lohn_verdeckt_kv_1122	false	verlauf-lohn-verdeckt-kv-1122.md	false	true		0	1	1	1	src/__tests__/g10-eventlog-kv-1122/g10-eventlog-kv-maske-pglite.test.js	false		G10-KV (n°794)	an
 verlauf:lohnsatz_maske	false	verlauf-lohnsatz-maske.md	false	true		1	1	7	7	src/__tests__/allumage-37-rendu/rendu-serveur.mjs	false		Revert "train 32b	an
-vernetzung:admin_tuer_1217	true	vernetzung-admin-tuer-1217.md	false	true		4	0	1	1	src/lib/vernetzung/__tests__/wirkung-v9a-admin-tuer.test.js	false		V9a (LOT 47)	an
-vernetzung:ausfuehrer_1217	true	vernetzung-ausfuehrer-1217.md	false	true		4	1	53	49	src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js	false		B5 · V5 VERNETZUNG	an
-vernetzung:auto_max_1217	true	vernetzung-auto-max-1217.md	false	true		0	3	1	1	src/__tests__/b51-auto-max/auto-max-pglite.test.js	false		LOT 51 AUTO-MAX	an
-vernetzung:autonomie_beleg_1217	true	vernetzung-wirkung-1217.md	false	true		1	0	1	1	src/modules/zwillingRegler/__tests__/autonomie-beleg-1217.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:entwurf_objekt_1217	true	vernetzung-entwurf-objekt-1217.md	false	true		6	0	2	1	src/lib/vernetzung/__tests__/wirkung-v9b-objekt.test.js	false		V9b (LOT 49)	an
-vernetzung:ereignis_1217	true	vernetzung-ereignis-1217.md	false	true		3	1	14	14	src/lib/vernetzung/__tests__/ereignis-v7-pglite.test.js	false		Vernetzung V7	an
-vernetzung:frist_einheit_1217	true	vernetzung-wirkung-1217.md	false	true		1	0	1	1	src/modules/zwillingRegler/__tests__/frist-einheit-1217.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:ich_1217	true	vernetzung-ich-1217.md	false	true		5	0	2	1	src/lib/vernetzung/__tests__/wirkung-v9c-ich.test.js	false		V9c (LOT 48)	an
-vernetzung:kette_1217	true	vernetzung-kette-1217.md	false	true		3	1	20	19	src/lib/assistent/wissen/__tests__/j2-kette.test.js	false		B5 · V4 VERNETZUNG	an
-vernetzung:leser_1217	true	vernetzung-leser-1217.md	false	true		3	1	4	4	src/lib/vernetzung/__tests__/kette-v4.test.jsx	false		B5 · V2 VERNETZUNG	an
-vernetzung:luecken_geld_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_komm_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_ln_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_netz_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_notation_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_plan_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_projekte_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_res_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_terrain_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:luecken_verw_1217	true	vernetzung-luecken-1217.md	false	true		0	1	0	0		false		Vernetzung V8 socle	an
-vernetzung:pont_1218	true	vernetzung-pont-1218.md	false	true		1	0	6	6	src/__tests__/b56-pont/pont-pglite.test.js	false		B56 WIP	
-vernetzung:schutz_regler_1217	true	vernetzung-schutz-regler-1217.md	false	true		2	1	3	3	src/lib/vernetzung/__tests__/schutz-v3-pglite.test.js	false		B5 · V3 VERNETZUNG	an
-vernetzung:wirkung_geld_1217	true	vernetzung-wirkung-1217.md	false	true		0	2	1	1	src/modules/planspiel1215/lesen/__tests__/pupitre.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:wirkung_komm_1217	true	vernetzung-wirkung-1217.md	false	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:admin_tuer_1217	true	vernetzung-admin-tuer-1217.md	true	true		4	0	1	1	src/lib/vernetzung/__tests__/wirkung-v9a-admin-tuer.test.js	false		V9a (LOT 47)	an
+vernetzung:ausfuehrer_1217	true	vernetzung-ausfuehrer-1217.md	true	true		4	1	54	50	src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js	false		B5 · V5 VERNETZUNG	an
+vernetzung:auto_max_1217	true	vernetzung-auto-max-1217.md	true	true		0	3	1	1	src/__tests__/b51-auto-max/auto-max-pglite.test.js	false		LOT 51 AUTO-MAX	an
+vernetzung:autonomie_beleg_1217	true	vernetzung-wirkung-1217.md	true	true		1	0	1	1	src/modules/zwillingRegler/__tests__/autonomie-beleg-1217.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:entwurf_objekt_1217	true	vernetzung-entwurf-objekt-1217.md	true	true		6	0	2	1	src/lib/vernetzung/__tests__/wirkung-v9b-objekt.test.js	false		V9b (LOT 49)	an
+vernetzung:ereignis_1217	true	vernetzung-ereignis-1217.md	true	true		3	1	15	15	src/lib/vernetzung/__tests__/ereignis-v7-pglite.test.js	false		Vernetzung V7	an
+vernetzung:frist_einheit_1217	true	vernetzung-wirkung-1217.md	true	true		1	0	1	1	src/modules/zwillingRegler/__tests__/frist-einheit-1217.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:ich_1217	true	vernetzung-ich-1217.md	true	true		5	0	2	1	src/lib/vernetzung/__tests__/wirkung-v9c-ich.test.js	false		V9c (LOT 48)	an
+vernetzung:kette_1217	true	vernetzung-kette-1217.md	true	true		3	1	21	20	src/lib/assistent/wissen/__tests__/j2-kette.test.js	false		B5 · V4 VERNETZUNG	an
+vernetzung:leser_1217	true	vernetzung-leser-1217.md	true	true		3	1	4	4	src/lib/vernetzung/__tests__/kette-v4.test.jsx	false		B5 · V2 VERNETZUNG	an
+vernetzung:luecken_geld_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_komm_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_ln_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_netz_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_notation_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_plan_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_projekte_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_res_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_terrain_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:luecken_verw_1217	true	vernetzung-luecken-1217.md	true	true		0	1	1	1	src/lib/vernetzung/__tests__/luecken-aus-1219-pglite.test.js	false		Vernetzung V8 socle	an
+vernetzung:pont_1218	true	vernetzung-pont-1218.md	true	true		1	0	6	6	src/__tests__/b56-pont/pont-pglite.test.js	false		B56 WIP	
+vernetzung:schutz_regler_1217	true	vernetzung-schutz-regler-1217.md	true	true		2	1	3	3	src/lib/vernetzung/__tests__/schutz-v3-pglite.test.js	false		B5 · V3 VERNETZUNG	an
+vernetzung:wirkung_geld_1217	true	vernetzung-wirkung-1217.md	true	true		0	2	1	1	src/modules/planspiel1215/lesen/__tests__/pupitre.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:wirkung_komm_1217	true	vernetzung-wirkung-1217.md	true	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
 vernetzung:wirkung_ln_1217	true	concept-v2-selbst-faelle-1217.md	true	true		0	2	1	1	src/modules/v2/autonomie/__tests__/zulaessigkeit-ln-vernetzung-1218.test.js	false		WIP V2-SELBST	an
-vernetzung:wirkung_lohn_1217	true	vernetzung-pont-1218.md	false	true		0	1	8	8	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		B56 WIP	
-vernetzung:wirkung_netz_1217	true	vernetzung-wirkung-1217.md	false	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:wirkung_notation_1217	true	vernetzung-wirkung-1217.md	false	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:wirkung_plan_1217	true	vernetzung-admin-tuer-1217.md	false	true		0	2	1	1	src/modules/planspiel1215/lesen/__tests__/pupitre.test.js	false		V9a (LOT 47)	an
-vernetzung:wirkung_projekte_1217	true	vernetzung-wirkung-1217.md	false	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:wirkung_res_1217	true	vernetzung-wirkung-1217.md	false	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:wirkung_terrain_1217	true	vernetzung-wirkung-1217.md	false	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
-vernetzung:wirkung_verw_1217	true	vernetzung-wirkung-1217.md	false	true		1	2	3	3	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:wirkung_lohn_1217	true	vernetzung-pont-1218.md	true	true		0	1	8	8	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		B56 WIP	
+vernetzung:wirkung_netz_1217	true	vernetzung-wirkung-1217.md	true	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:wirkung_notation_1217	true	vernetzung-wirkung-1217.md	true	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:wirkung_plan_1217	true	vernetzung-admin-tuer-1217.md	true	true		0	2	1	1	src/modules/planspiel1215/lesen/__tests__/pupitre.test.js	false		V9a (LOT 47)	an
+vernetzung:wirkung_projekte_1217	true	vernetzung-wirkung-1217.md	true	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	
+vernetzung:wirkung_res_1217	true	vernetzung-wirkung-1217.md	true	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:wirkung_terrain_1217	true	vernetzung-wirkung-1217.md	true	true		0	2	0	0		false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
+vernetzung:wirkung_verw_1217	true	vernetzung-wirkung-1217.md	true	true		1	2	3	3	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		B5 · V6 socle + V6.verw.1a VERNETZUNG	an
 versions_tout:gezielt	false	versions-tout-gezielt.md	true	true		1	0	1	1	src/__tests__/m8-n453-lenteur-aus/_basis/versionsTout.basis.js	false		C · AUDIT-CLÉS paquet 2e	an
 verwaltung:ablauf_j7_hoch	false	verwaltung-ablauf-j7-hoch.md	false	true		1	0	1	1	src/modules/verwaltung/__tests__/vw02-das-restliche-fix-verw-2.test.js	false		VW-02 part 1 (t41, C9)	an
 verwaltung:av02_bestandsschutz_erneuerung	false	verwaltung-av02-bestandsschutz-erneuerung.md	false	true		2	0	2	2	src/__tests__/m2-audit-verwaltung/av-02-bestandsschutz-schalter.test.js	false		train39	ein
@@ -1162,7 +1166,7 @@ zwilling:ablauf_kontrolle_1213	false	zwilling-ablauf-kontrolle-1213.md	false	tru
 zwilling:admin_voll_1205	false	zwilling-admin-voll-1205.md	false	true		0	1	3	3	src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.jsx	false		M40-NZ lot ADMIN	an
 zwilling:alle_sinne_1213	false	zwilling-alle-sinne-1213.md	false	true		4	3	19	18	src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js	false		Z1 fix 4 (zwilling	an
 zwilling:alt_rueckbau_1213	false	zwilling-alt-rueckbau-1213.md	false	true		4	4	10	6	src/__tests__/n1-reseau-1213/reseau-n1-rueckbau-netz-karten-1213.test.js	false		docs/schalter	an
-zwilling:autopilot_1214	false	zwilling-autopilot-1214.md	false	true		13	7	71	62	src/__tests__/a56-1219/vertretung-bis-pglite.test.js	false		AUTO-1214 lot 1a	an
+zwilling:autopilot_1214	false	zwilling-autopilot-1214.md	false	true		13	7	75	66	src/__tests__/a56-1219/vertretung-bis-pglite.test.js	false		AUTO-1214 lot 1a	an
 zwilling:band_handeln_1213	false	concept-band-premium-reste-1214.md	false	true		2	0	2	1	src/modules/zwillingRegler/__tests__/band-handeln-1213.test.jsx	false		AUTO-1214 concept caché, groupe 1 AUTO-LN	an
 zwilling:bilanz_gemessen_1213	false	zwilling-bilanz-gemessen-1213.md	false	true		1	0	2	1	src/__tests__/l150-bilanz-gemessen-1213/bilanz-gemessen.test.jsx	false		Z1 fusion (squash)	an
 zwilling:chat_ereignis_1219	true	zwilling-chat-ereignis-1219.md	true	true	an	3	1	9	8	src/__tests__/c2-patchs-sql/f44-ereignis-frist-pglite.test.js	false		V2 F16	
@@ -1173,7 +1177,7 @@ zwilling:echo_still_1216	false	zwilling-echo-still-1216.md	false	true		1	1	2	2	s
 zwilling:ein_zustand_1213	false	zwilling-ein-zustand-1213.md	false	true		49	1	91	72	src/__tests__/c2-patchs-sql/f39-b1-ueberwachung-pglite.test.js	false		zwilling	an
 zwilling:eine_seite_rueckbau_1213	false	zwilling-eine-seite-rueckbau-1213.md	false	true		1	0	2	2	src/modules/zwillingRegler/ablaeufeNeu/__tests__/ablaeufe-neu-1214.test.jsx	false		E8 · zwilling	an
 zwilling:eine_verteilung_1213	false	zwilling-eine-verteilung-1213.md	false	true		1	4	10	10	src/__tests__/n1-reseau-1213/reseau-n1-eskalation-katalog-pglite.test.js	false		HF4 contre-audit Mission Z1	an
-zwilling:einheitlich_ensemble_1217	true	zwilling-einheitlich-ensemble-1217.md	false	true		0	1	7	7	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		C6	an
+zwilling:einheitlich_ensemble_1217	true	zwilling-einheitlich-ensemble-1217.md	true	true		0	1	7	7	src/__tests__/b55-bout-en-bout/bout-en-bout-pglite.test.js	false		C6	an
 zwilling:eskalation_1204	false	zwilling-eskalation-1204.md	false	true		3	2	21	18	src/lib/zwilling/__tests__/garde-lohn-1205-pglite.test.js	false		M10 G2	an
 zwilling:eskalation_verantwortung_1204	false	zwilling-eskalation-verantwortung-1204.md	false	true		1	1	10	8	src/lib/zwilling/__tests__/a16-verantwortung-motor-1204-pglite.test.js	false		M10-A13 lot T17	an
 zwilling:f2b_fristen_1213	false	zwilling-f2b-fristen-1213.md	false	true		2	0	1	1	src/modules/zwillingRegler/__tests__/q1-fristen-1213.test.jsx	false		HF3 (décision Z1, option A)	an
@@ -1201,7 +1205,7 @@ zwilling:lohn_pruefung_1213	false		false	false		1	0	1	1	src/modules/zwillingZust
 zwilling:ma_erweitert_1208	false	zwilling-ma-erweitert-1208.md	false	true		4	0	5	4	src/__tests__/dok-ma-zwilling-sichtbar-1214/browser/mein-zwilling.jsx	false		M3 zwilling-ma	an
 zwilling:material_lehren_1213	false	zwilling-material-lehren-1213.md	false	true		1	0	1	1	src/__tests__/n4-modules-1213/f-material-lehren.test.jsx	false		N4	an
 zwilling:material_objekt_1213	false	zwilling-material-objekt-1213.md	false	true		1	1	3	3	src/__tests__/n4-modules-1213/d-konzept-zeilen.test.jsx	false		Z1 fusion (squash)	an
-zwilling:material_warum_1213	false	zwilling-material-warum-1213.md	false	true		1	0	0	0		false		Z1 fusion (squash)	an
+zwilling:material_warum_1213	false	zwilling-material-warum-1213.md	false	true		1	0	1	1	src/__tests__/s7-aus-1219/drei-aus-1219.test.js	false		Z1 fusion (squash)	an
 zwilling:mein_fokus_1208	false	zwilling-mein-fokus-1208.md	true	true		1	2	16	11	src/__tests__/meine-schritte-v2-1215/meine-schritte-v2-1215.test.jsx	false		hotfix(zwilling)	an
 zwilling:mein_profil_schritte_1208	false	zwilling-mein-profil-schritte-1208.md	true	true		1	1	14	9	src/__tests__/fix-chiffres-1216/ma-mindestens-1216.test.jsx	false		M3-DF	an
 zwilling:mein_zwilling_1205	false	zwilling-mein-zwilling-1205.md	false	true		3	2	44	32	src/__tests__/fix-chiffres-1216/ma-mindestens-1216.test.jsx	false		Mein digitaler Zwilling (zwilling	an
@@ -1224,7 +1228,7 @@ zwilling:q6_konzept_1213	false	zwilling-q6-konzept-1213.md	false	true		3	1	47	41
 zwilling:qv2_entlastung_1203	false	zwilling-qv2-entlastung-1203.md	false	true		2	0	13	11	src/lib/zwilling/__tests__/_katalog-1204-szenen.js	false		zwilling qv2	an
 zwilling:raccord_36_1213	false	zwilling-raccord-36-1213.md	false	true		1	0	6	5	src/__tests__/l150-bilanz-gemessen-1213/bilanz-gemessen.test.jsx	false		Z1 · raccordements 3 et 6 (concept ch. 7	an
 zwilling:raccord_7_1213	false	zwilling-raccord-7-1213.md	false	true		3	0	9	7	src/__tests__/auto-plan-1214/autopilot-planung-client.test.jsx	false		Z1 raccordement 7 « une seule voix » (cl	an
-zwilling:regler_1213	false	zwilling-regler-1213.md	false	true		3	1	114	95	src/__tests__/a56-1219/vertretung-bis-pglite.test.js	false		zwilling	an
+zwilling:regler_1213	false	zwilling-regler-1213.md	false	true		3	1	119	100	src/__tests__/a56-1219/vertretung-bis-pglite.test.js	false		zwilling	an
 zwilling:regler_eine_seite_1213	false	zwilling-regler-eine-seite-1213.md	false	true		4	0	6	5	src/__tests__/fix-chiffres-1216/fenster-soll-1216.test.js	false		J2 · ligne 213 (M4.7)	an
 zwilling:regler_premium_1213	false	zwilling-regler-premium-1213.md	false	true		1	0	18	16	src/__tests__/hf-lesbar-1215/zahlen-1215-chromium.test.js	false		HOTFIX 3 Regler	an
 zwilling:regler_schnell_1216	false	zwilling-regler-schnell-1216.md	false	true		0	1	2	2	src/__tests__/c6-fix-serveur-1217/einheitlich-ensemble-1217-pglite.test.js	false		FIX-SERVEUR lot 4	an
