@@ -236,6 +236,10 @@
 .pl.pl-in-app[data-pl-design] .pl-titel{max-width:min(22rem,100%);padding:.4375rem .75rem .5rem}
 .pl.pl-in-app[data-pl-design] .pl-titel b{font-size:.9375rem}
 .pl.pl-in-app.pl-voll[data-pl-design] .pl-titel{max-width:calc(100% - 7rem)}}
-/* MONTAGES 1218 · E5 : au téléphone, la rangée des onglets est pleine — le bouton « Quartiere » va au bout de la rangée du titre */
+/* MONTAGES 1218 · E5 : au téléphone, la rangée des onglets est pleine — le bouton « Quartiere » va au bout de la rangée du titre ;
+   FIL 1219 : le titre prend au moins la hauteur du bouton (2,75rem), ce qui suit le titre (Zeitleiste, journal E3) passe dessous ;
+   en plein écran (≤ 72rem), le titre descend sous la rangée des outils, comme hors plein écran (à côté d'eux, il les
+   recouvrait dès 48rem : la rangée des outils est plus large que la place que lui laissait le titre) */
 @media (max-width:47.5rem){.pl.pl-in-app[data-pl-design] .pl-wk.quartiere{position:absolute;top:calc(3.125rem + .5rem);right:0}
-.pl.pl-in-app[data-pl-design] .pl-kopf:has(.pl-wk.quartiere) .pl-titel{max-width:calc(100% - 7.25rem)}}
+.pl.pl-in-app[data-pl-design] .pl-kopf:has(.pl-wk.quartiere) .pl-titel{max-width:calc(100% - 7.25rem);min-height:2.75rem;justify-content:center}}
+@media (max-width:72rem){.pl.pl-in-app.pl-voll[data-pl-design] .pl-kopf>.pl-titel{margin-top:calc(3.125rem + .5rem)}}

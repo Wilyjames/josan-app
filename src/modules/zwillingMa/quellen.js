@@ -30,7 +30,7 @@ import { unterkunftRepository, unterkunftVertragRepository } from "../unterkunft
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { notificationsRepository, notifKey } from "../notifications/repository.js";
 import { DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
-import { istPerson } from "./kette.js";
+import { istPerson } from "./kette.js"; import { eigeneEinsaetze } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 
 const fehlerText = (e) => String((e && e.message) || e || "Lesefehler");
 /** Lesung d'une requête TanStack : en cours → undefined (pas lue), échec → ok:false, sinon ok:true. */
@@ -158,7 +158,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       const zuE = (e) => ({ id: e.id, datum: isoDay(dayDate(woche.monday, e.tag)), baustelle: e.baustelle });
       const eigene = weekEinsaetze(woche).filter((e) => istPerson(e.maId, e.name, { id: maId, name }));
       q.schichten = { ok: true, daten: {
-        faellige: (best.faellige || []).map(zuE), geaenderte: (best.geaenderte || []).map(zuE), abgelehnte: (best.abgelehnte || []).map(zuE),
+        faellige: eigeneEinsaetze(best.faellige || [], maId).map(zuE), geaenderte: eigeneEinsaetze(best.geaenderte || [], maId).map(zuE), abgelehnte: eigeneEinsaetze(best.abgelehnte || [], maId).map(zuE),
         bestaetigt: eigene.filter((e) => (best.statusVon(e) || {}).st === "bestaetigt").length } };
     }
     // ---- Anträge (anciens : Urlaub, Krank, Gespräch, Nachmeldung… ; sonstige : Tausch, Vorschuss)

@@ -20,7 +20,7 @@ export const MERK_PREFIX = "v2:zwei_tabs_c2_1219:";
 export const OHNE = "-";
 const TAG = /^\d{4}-\d{2}-\d{2}$/;
 
-export const merkSchluessel = (e) => `${MERK_PREFIX}${e.art}|${e.objektArt}|${e.objektRef}`;
+export const merkSchluessel = (e) => MERK_PREFIX + `${e.art}|${e.objektArt}|${e.objektRef}`;   /* I155 : le préfixe en tête, lisible par le banc praefixliste (même clé) */
 
 /** Vrai si `neu` (frist envoyée maintenant) doit partir alors que `alt` a déjà été écrit. alt absent → oui. */
 export function istNeuer(neu, alt) {

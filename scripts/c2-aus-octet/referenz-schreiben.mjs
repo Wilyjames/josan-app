@@ -4,6 +4,7 @@
 //  la référence suit) :
 //      node scripts/c2-aus-octet/referenz-schreiben.mjs
 //  1. liste c2 = registre c2 ∪ clés dont le premier commit dans src/ est de COMPTE2 (c2-schluessel.mjs, sur HEAD) ;
+//     les clés dont le premier commit est signé « Claude… » sont affichées ANOMALIE AUTEUR et comptées c2 ;
 //  2. le banc écrit la référence (AUS_OCTET_SCHREIBEN=1, TZ=UTC, --maxWorkers=1) ;
 //  3. il l'écrit une DEUXIÈME fois ; les deux écritures doivent être identiques à l'octet (sinon code 1, rien n'est gardé
 //     de la 2e passe et le fichier de la 1re reste pour l'examen).
@@ -15,14 +16,14 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { schluesselAutoren } from "./c2-schluessel.mjs";
+import { schluesselAutoren, einteilen } from "./c2-schluessel.mjs";
 
 const BANC = "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js";
 const REF = "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.json";
 const sha = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 
-const autoren = schluesselAutoren("HEAD");
-const c2 = [...autoren].filter(([, w]) => w === "COMPTE2").map(([k]) => k).sort();
+const { c2, anomalie } = einteilen(schluesselAutoren("HEAD"));
+for (const a of anomalie) console.log(`ANOMALIE AUTEUR : ${a.schluessel} — premier commit ${a.commit} signé « ${a.wer} » → traitée comme c2`);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "aus-octet-"));
 const c2Datei = path.join(tmp, "c2.json");
 fs.writeFileSync(c2Datei, `${JSON.stringify({ c2 }, null, 1)}\n`);

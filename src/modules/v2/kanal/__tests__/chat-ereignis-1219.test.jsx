@@ -100,6 +100,10 @@ describe("④ clé AUS = app identique", () => {
     expect(chatEreignisMelden(e)).toBeNull();
     expect(rpc).not.toHaveBeenCalled();
   });
+  it("C2-MUTATION-BANCS (I44) : seule la valeur « an » allume la clé (« aus », « AN », true, 1 : AUS)", () => {
+    for (const v of ["aus", "AN", true, 1, "an "]) { schalterLeserSetzen(() => ({ [CHAT_EREIGNIS_SCHALTER]: v })); expect([v, chatEreignisAn()]).toEqual([v, false]); }
+    schalterLeserSetzen(() => ({ [CHAT_EREIGNIS_SCHALTER]: "an" })); expect(chatEreignisAn()).toBe(true);
+  });
   it("AUS : le crochet ne bâtit rien et le rendu est le même octet pour octet", () => {
     const P = probleme([{ tag: "2026-12-14" }]);
     const Ohne = () => h("div", null, "x");

@@ -146,8 +146,10 @@ export function karteEcht(stand, { heute, leser = null } = {}) {
   const orte = namen.map((name) => {
     const f = baustellenAdresseFelder(stand.sd || {}, name);
     const meine = bedarfe.filter((b) => gleich(b.baustelle, name)).sort((x, y) => x.segment.von - y.segment.von);
+    // I24 : `personen` de CHAQUE Schicht (le graphe filtré par jour / service ne montre que ceux-là ; la liste ne le lit pas)
     const schichten = meine.map((b) => ({ id: b.engagementId, zeit: segmentText(b.segment), tag: berlinTeile(b.segment.von).tag,
-      zustand: zustand.get(b.engagementId) || "zu_bestaetigen", funktionen: b.posten.map((p) => p.funktion) }));
+      zustand: zustand.get(b.engagementId) || "zu_bestaetigen", funktionen: b.posten.map((p) => p.funktion),
+      personen: [...new Set(liste(l.a.eingabe.zuteilungen).filter((z) => z.engagementId === b.engagementId && !z.zweitfunktion).map((z) => anzeige.get(z.ressourceId) || z.ressourceId))].sort((x, y) => x.localeCompare(y, "de")) }));
     const personen = [...new Set(liste(l.a.eingabe.zuteilungen).filter((z) => meine.some((b) => b.engagementId === z.engagementId) && !z.zweitfunktion).map((z) => z.ressourceId))]
       .map((id) => anzeige.get(id) || id).sort((a, b) => a.localeCompare(b, "de"));
     const fahrzeuge = darfFz && l.welt.fahrzeug ? [...new Set(fzVerdikte.filter((v) => meine.some((b) => b.engagementId === v.engagementId)).map((v) => v.fahrzeugId).filter(Boolean))].map(fzName).sort() : null;

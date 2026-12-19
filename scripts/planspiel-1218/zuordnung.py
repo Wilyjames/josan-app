@@ -170,6 +170,19 @@ for k in sorted(aus):
     if not typ or PAIE_SIG.search(typ): continue
     aus[k] = ziel("SG", "objekte", filter={"element": f"sig.{typ}", "code": typ},
                   hinweis="Signal der Stadt" if typ == c else "Signal der Stadt (im Signal-Plan V2 abgelöst)")
+# 2d) les 5 signaux SANS Ablauf (fenêtre P, 19.12) : chacun a SON lecteur (lesen/innen/signalOhneAblauf.js#LESER_JE_TYP, lu tel
+#     quel), ancre « signale », filtre sur son code. Ces types (bg_anzeige_frist, push_fehlt, kv_spiegel_fehler, dauerauftrag, nachricht)
+#     ne sont pas (encore) des éléments de la ville : la règle ne s'applique qu'à un « sig.<type> » présent dans la fiche.
+def leser_ohne_ablauf(datei="src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"):
+    if not os.path.exists(datei): return {}
+    q = open(datei, encoding="utf-8").read()
+    m = re.search(r"LESER_JE_TYP\s*=\s*Object\.freeze\(\{([^}]*)\}\)", q)
+    return dict(re.findall(r'([a-z0-9_]+):\s*"(signalInnen[A-Za-z0-9]+)"', m.group(1))) if m else {}
+LESER_OHNE_ABLAUF = leser_ohne_ablauf()
+for k in sorted(aus):
+    if k.startswith("sig.") and k[4:] in LESER_OHNE_ABLAUF and "keinInneres" not in aus[k]:
+        aus[k] = {"domaene": "signale", "datei": "lesen/innen/signale.js", "leser": LESER_OHNE_ABLAUF[k[4:]], "anker": "signale",
+                  "filter": {"code": k[4:]}, "hinweis": "Signal ohne Ablauf"}
 # 3) surcharge de PLANSPIEL-2 (ancre, filtre, ziel, hinweis) — jamais sur la paie
 for k, o in p2.items():
     if k in aus and "keinInneres" not in aus[k] and isinstance(o, dict):

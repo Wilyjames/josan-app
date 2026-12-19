@@ -3,30 +3,38 @@
 Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js`
 (référence `aus-octet-global-1219.json`, à côté). Ce banc n'ouvre et n'importe aucun fichier de paie.
 
-## I148d — référence relevée sur la tête d'essai 94624ae905, réécriture reproductible (19.12)
+## I148d — référence relevée sur la tête d'essai, réécriture reproductible (19.12)
 
-Branche `reprise/c2-aus-octet-global-1219-tete2`, sur `reprise/pose-1218-n-essai` @ 94624ae905 (tête la plus récente,
-demande C1 de 05:10Z, au lieu de 229fb3c467).
+Branche `reprise/c2-aus-octet-global-1219-tete2` : 1 commit sur 94624ae905, puis fusion de `reprise/pose-1218-n-essai`
+@ 636e18005b (fusion 291b, tête la plus récente au push ; elle contient déjà le banc de l'essai 3e8272d8cf, scène C et
+contre-épreuve prod). Conflit (banc, référence, cette fiche) : version de la tête prise, puis le correctif I148d remis.
 
-**Avant** (référence de e43327a4f1, écrite sur 99059646f0) : 3/8 UTC, 36 empreintes, scène B seulement : lage,
-terrainLeitung, terrainMa × 3 profils × 2 largeurs × 2 thèmes. Comparaison du DOM normalisé (AUS_OCTET_DUMP) 99059646f0 ↔ 94624ae905, même banc :
-**une seule ligne en plus dans les 36** : `<p class="v2e-chip" role="status" data-v2-arbeitsstand="real">Arbeitsstand: Real festgestellt</p>`.
+**Avant** (référence de e43327a4f1, écrite sur 99059646f0, rejouée sur 94624ae905) : 3/8 UTC, 36 empreintes, scène B
+seulement : lage, terrainLeitung, terrainMa × 3 profils × 2 largeurs × 2 thèmes. DOM normalisé (AUS_OCTET_DUMP)
+99059646f0 ↔ 94624ae905, même banc : **une seule ligne en plus** :
+`<p class="v2e-chip" role="status" data-v2-arbeitsstand="real">Arbeitsstand: Real festgestellt</p>`.
 
 | Écart | Auteur | Clé | Classe |
 |---|---|---|---|
 | puce « Arbeitsstand: Real festgestellt » (V2LageKopf/V2TerrainLeitung, V2TerrainMa) | a5ebd876d5 · **COMPTE2** (C2-AUDIT-RESTE, I8) | `concept:v2_audit_04_05_1219` (AUS par défaut, absente de la liste prod de C1) | **c2 sous clé** |
 
-Pourquoi le banc l'a vue : `concept:v2_audit_04_05_1219` n'est pas dans `REGISTRE-C2.md`, elle était donc rangée dans
-`basis` et allumée en scène B. **20 clés c2** étaient dans ce cas (allumées en B, jamais vérifiées à AUS) :
-abwaegung_rang, audit54, audit_04_05, audit_10_4_suite, audit_12, audit_18_20, auftrag_ein_fakt, bildschirme,
-ecran_krise_voll_1218, ecran_zeit_schnitt, fristen_fragil, inverse_reel, liste_karte, neuberechnen, population,
-ressource_rueckkehr, zeit_audit13, zugang_c1, zwilling_graphe, zwilling_reel (toutes `_1219` sauf mention).
-**Garde durcie** : à l'écriture, clés c2 = registre ∪ clés dont le premier commit dans src/ est de COMPTE2
-(`scripts/c2-aus-octet/c2-schluessel.mjs`, un seul `git log`, fichiers de paie exclus par pathspec). basis 72 → 54,
-c2 46 → 70. Le banc vérifie en plus qu'aucune clé du registre n'est dans `basis`. Aucun DÉFAUT c2 (aucun écart c2 hors clé).
+Vérifié sur 636e18005b : clé à « an » → la puce dans 84 relevés ; clés c2 absentes, « aus », « AUS », « », « false » → 0
+relevé sur 768. Aucun DÉFAUT c2.
 
-**Après** : UTC 8/8, Berlin 8/8 (grep `failed|skipped|:: *$` vide), contre-épreuve et contrôle Mitarbeiter verts.
-Scène B : `concept:v2_echte_daten_1217` à « an » (écrans sur echte_daten, pas sur la Kopie) ; scène A : aucune clé V2.
+Pourquoi le banc l'a vue : la clé n'est pas dans `REGISTRE-C2.md`, elle était donc dans `basis`, allumée en scène B.
+**20 clés c2** étaient dans ce cas (jamais vérifiées à AUS) : abwaegung_rang, audit54, audit_04_05, audit_10_4_suite,
+audit_12, audit_18_20, auftrag_ein_fakt, bildschirme, ecran_krise_voll_1218, ecran_zeit_schnitt, fristen_fragil,
+inverse_reel, liste_karte, neuberechnen, population, ressource_rueckkehr, zeit_audit13, zugang_c1, zwilling_graphe,
+zwilling_reel (toutes `_1219` sauf mention).
+**Garde durcie** : à l'écriture, clés c2 = registre ∪ clés dont le premier commit dans src/ est de COMPTE2
+(`scripts/c2-aus-octet/c2-schluessel.mjs`, un seul `git log`, fichiers de paie exclus par pathspec). Un premier commit
+signé « Claude… » est affiché **ANOMALIE AUTEUR** et compté c2 (jamais C1 en silence) ; sur 636e18005b : l0, personal,
+propagation, ressourcen, szenario, zeit (toutes `_1216`, déjà c2 par le registre). Le banc vérifie en plus qu'aucune clé
+du registre n'est dans `basis`.
+
+**Après, sur 636e18005b + ce correctif** : UTC 10/10, Berlin 10/10 (grep `failed|skipped|:: *$` vide), scène C,
+contre-épreuves c2 et prod, contrôle Mitarbeiter verts. Scène B : `concept:v2_echte_daten_1217` à « an » (écrans sur
+echte_daten) ; scène A : aucune clé V2.
 
 ### Réécrire la référence (C1, après chaque pose, sur la tête nue)
 
@@ -35,17 +43,77 @@ node scripts/c2-aus-octet/referenz-schreiben.mjs
 ```
 
 Deux passes (TZ=UTC, --maxWorkers=1) ; les deux écritures doivent être identiques à l'octet, sinon code 1 et la
-passe 1 reste. Sur 94624ae905 : sha256 `068636b466bf…` deux fois. `AUS_OCTET_SCHREIBEN=1` seul est refusé.
+passe 1 reste. Sur 636e18005b : sha256 `f55bdf3ef870…` deux fois (≈ 3 min). `AUS_OCTET_SCHREIBEN=1` seul est refusé.
 Une clé ajoutée mais pas encore committée n'a pas d'auteur git : committer avant d'écrire.
 
-## Verdict (première passe)
+## Verdict sur la tête de l'essai (demande C1 #205-bis, 19.12)
+
+Branche `reprise/c2-seul-aus-octet-global-1219-essai`, 1 commit sur l'essai 229fb3c467. **UTC 10/10, Berlin 10/10.**
+
+1. **Référence A/B réécrite sur la tête nue de l'essai** (`aus-octet-global-1219.json`) : 77 clés d'avant c2, 46 clés c2
+   (registre). Scène C (nœuds > 0 + ancres, FaulerBildschirm/rechte/fixProfileSicht chargés) verte. Alerte I149 : la
+   porte `appTor` est vérifiée (`faul` est une fonction : `function → function`, l'effet de bord passe déjà) et remplie
+   explicitement si vide ; sans `appTor.js` (prod), la ligne est ôtée. Empreintes inchangées.
+2. **Référence prod** `aus-octet-prod-3da9.json`, écrite sur 3da90656fb : scène A (tout éteint) et scène P (« clés de
+   prod ») — les 41 clés V2 lues par la prod hors clés c2, à « an ». La carte réelle des clés de prod n'est pas dans le
+   dépôt (pas d'accès prod) : P suppose ces 41 clés allumées, c'est le cas le plus large. `pilot/pilotHost.jsx` absent
+   en prod (rendu vide).
+3. **Contre-épreuve prod rejouée sur l'essai, TOUTES les clés c2 absentes** : chaque écart est nommé dans le banc
+   (`PROD_ABWEICHUNGEN`) ; un écart de plus ou de moins fait échouer le banc. **Aucune classe (d).**
+
+| Écart (scène · écran) | Classe | Commit · propriétaire | Ce qui change |
+|---|---|---|---|
+| A · Ergebniskontrolle, Mein Zwilling (×2), Terrain · MA, Überwachung ; P · Dossier, Ergebniskontrolle, Mein Zwilling (×2), Selbst, Stadt, Überwachung, Vergleich, Wochenplan | (b) | d5ad28b54b · COMPTE2 (C2-ZUGANG) | `V2Stil` : 2 règles `@media` 2.75rem en plus, sans clé (voulu par C1, règle F17) |
+| A · Lage voll ; P · Lage voll | (b)+(c) | d5ad28b54b · COMPTE2 ; 0f091c6ddc, 6d92b75b84 · REPRISE/COMPTE2 | `.v2l-*` 2.5 → 2.75rem, `ol.v2l-kette` sans style en ligne `0px` ; « » → „ “ ; `data-v2l-gesamt` |
+| P · Lage, Terrain · Leitung | (b)+(c) | d5ad28b54b ; a131179421 · REPRISE (NULL-STATT-0) ; 0f091c6ddc · REPRISE (C LANGUE) | Lage non lue : « nicht gelesen » au lieu de « 0 » / « Kein Einsatz » ; guillemets |
+| P · Terrain · Mitarbeiter | (a) | 37181e7807 · REPRISE | `concept:v2_echte_daten_1217` AN : MaEcht plante sur la prod (« reading 'length' », q null) ; l'essai rend l'écran |
+
+Clés c2 : aucune n'apparaît dans un écart. La prod et l'essai diffèrent, clés c2 éteintes, seulement par
+C2-ZUGANG sans clé (accepté, F17) et par des changements C1.
+
+## Historique : première passe (référence sur 82b71f3272)
+
+### Mise à jour : alerte I146, essai C1, prod)
+
+| Branche | Tête | UTC | Berlin | Écart |
+|---|---|---|---|---|
+| ma branche (référence, tête nue + banc) | 82b71f3272 | 9/9 | 9/9 | — |
+| essai C1 `reprise/pose-1218-n-essai` | 99059646f0 | 4/9 | 4/9 | scène B seulement, clés C1 (pas c2) |
+| prod | 3da90656fb | 2/9 | 2/9 | scènes A, B, C : la prod n'est pas la pose n |
+| train c2 partiel | cc32ec37b4 | 3/8 | 3/8 | `concept:v2_zugang_1219` (ci-dessous) |
+
+**Alerte I146 prise** : la scène charge `src/components/FaulerBildschirm.jsx` (dépôt de `faul` dans kern/appTor.js),
+`src/lib/rechte.js`, `src/lib/fixProfileSicht1216.js` (forme `import * as`). Nouvelle **scène C** (clés C2-ZUGANG à
+« an », Büro, 1280) : chaque scène doit poser des nœuds (> 0) et ses ancres `data-anker` — verte sur la tête
+(Tafel, Strategie, Nachweis, Pilot, Nutzen présents). La référence A/B n'a pas bougé avec ces imports (les écrans `faul`
+sont derrière des clés c2, éteintes).
+
+**Essai C1 99059646f0** : scène A (tout éteint) identique à l'octet. Scène B (clés d'avant c2 à « an ») : écarts dans
+toutes les scènes qui posent `V2Stil`, venus de deux commits C1, chacun derrière une clé NON c2 allumée en B :
+- 44379aae8a : `V2E_ECHT_CSS` (`.v2e-chip{white-space:normal…}`, `.v2e-kopie>*{min-width:0…}`) ajouté par `V2Stil`
+  si `concept:v2_echte_daten_1217` AN ;
+- 65c72b49e9 : `src/modules/v2/ansicht/selbst/stil.js:52` `.v2e[data-v2s] .v2e-chip{…}` (écran Selbst, clé de l'écran AN).
+Aucune clé c2 en cause : clés c2 AUS = essai, à l'octet, tant que les clés C1 sont celles de la tête.
+
+**Prod 3da90656fb** (pas descendante de la pose n : base commune d6362d262f) : 64 clés V2 lues seulement (seuil 100),
+`pilot/pilotHost.jsx` absent (rendu vide, prévu), et scène C sans les ancres `v2.lage.tafel`, `v2.strategie`,
+`v2.nachweis` (écrans pas encore en prod). Scène A (tout éteint) : la pose n diffère de la prod par
+- les règles C2-ZUGANG 2.75rem SANS clé dans `V2Stil` et la Lage voll (la prod a 2.5rem et `ol.v2l-kette` en style en
+  ligne `0px`) — c'est l'ajout c2 sans clé déjà relevé sur le train ;
+- la Lage voll : guillemets « » (prod) → „ “ (pose n) et attribut `data-v2l-gesamt`.
+Ces composants ne montent dans l'app que derrière une clé V2 : avec toutes les clés V2 éteintes, rien n'est visible ;
+mais dès qu'un écran V2 est allumé en prod, la pose n n'est pas la prod à l'octet. **Le banc ne peut pas être vert
+sur la prod avec la référence de la pose n.** Pour prouver « prod à l'octet », il faut une référence écrite sur la prod
+(AUS_OCTET_SCHREIBEN sur 3da90656fb, avec le registre c2) et la rejouer sur la tête de pose.
+
+## Verdict sur le train partiel (première passe)
 
 | Branche | Tête | UTC | Berlin |
 |---|---|---|---|
 | `reprise/pose-1218-n-essai` (tête nue, référence écrite ici) | 82b71f3272 | 8/8 | 8/8 |
 | `reprise/c2-train-essai-1219` (rejeu) | cc32ec37b4 | **3/8 : 5 rouges** | **3/8 : 5 rouges** |
 
-**Sur le train, l'app n'est PAS identique à l'octet, clés c2 AUS.** Un seul écart, une seule clé :
+Sur le train, l'app n'est PAS identique à l'octet, clés c2 AUS. Un seul écart, une seule clé :
 
 - **Clé : `concept:v2_zugang_1219`** (commit du train e79ec9e5bd « C2-ROUGES-BASE (e) … les cibles 2.75rem
   de C2-ZUGANG / C2-LANGSAM derrière une clé AUS »).
@@ -106,6 +174,7 @@ TZ=Europe/Berlin npx vitest run src/__tests__/c2-aus-octet-global-1219/ --maxWor
 - Réécrire la référence : `node scripts/c2-aus-octet/referenz-schreiben.mjs` — **seulement sur la tête nue de `reprise/pose-1218-n-essai`** (`AUS_OCTET_SCHREIBEN=1` seul est refusé).
 - `AUS_OCTET_DUMP=<dossier>` écrit le DOM normalisé de chaque relevé (pour comparer deux branches avec `diff`).
 - `AUS_OCTET_AN=clé,clé` (diagnostic, refusé avec l'écriture) force des clés à « an » pour isoler un écart.
+- Écran absent de la branche (`pilot/pilotHost.jsx` sur la prod) : rendu vide, seul le Pilot y a droit.
 - `AUS_OCTET_SONDE=<fichier>` écrit contre-épreuve et contrôle Mitarbeiter au lieu d'échouer.
 
 ## Build factice

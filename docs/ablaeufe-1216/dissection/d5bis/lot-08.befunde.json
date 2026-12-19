@@ -1448,7 +1448,7 @@
    "beleg": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67",
    "schreibt": "P.speichern + P.annehmen (Fristen der Ablaufschritte)",
    "profil": "Leitung (darf_regeln)",
-   "rechtZeile": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx:68"
+   "rechtZeile": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx:71"
   },
   {
    "id": "glocke.katalogUmleiten",

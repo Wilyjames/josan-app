@@ -506,12 +506,12 @@
    ]
   },
   "src/modules/zwillingRegler/conceptReste/TitulareZiele.jsx": {
-   "lignes": 41,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     41,
-     "Titulare: zeigt wer ein Profil trägt (Name, abwesend) aus useTitulare, sonst Kontenzahl; ZieleJeProfil listet ReglerMatrixZiele je Profil (Startwerte bis Leitung festlegt). Nur Anzeige."
+     45,
+     "Titulare: zeigt wer ein Profil trägt (Name, abwesend) aus useTitulare, sonst Kontenzahl; ZieleJeProfil listet ReglerMatrixZiele je Profil (Startwerte bis Leitung festlegt). Nur Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R (zwilling:farbe_premium_1213 via farbeAn, AUS : le nom tel que le serveur l'écrit) : ohneNamen (« Ohne Namen » ou vide) → « Konto ohne Namen » + data-zp-ohne-name. Ansicht nur."
     ]
    ]
   },
