@@ -225,3 +225,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T16:09Z	c3/empreintes-calculees-1219	d05987f844	EMPR	C3	CONTROLE-OK	-	-	base caf66bc093 (1 commits)
 2026-12-19T16:36Z	c3/r3-reste-1219	36a4446e78	A6	C3	CONTROLE-OK	-	concept:v2_quellen_lesung_1219,concept:v2_quellen_zeit_voll_1219	base 95f36ee9b1 (14 commits)
 2026-12-19T17:01Z	reprise/fusion-prod-essai-3-1219	7d3326022f	SELBST	C2	CONTROLE-OK	-	-	base 3ece58e79d (11 commits)
+2026-12-19T18:06Z	c3/selbst-lesen-prod-1219	3cda39bbc9	K-SELBST-LESEN	C3	CONTROLE-OK	-	fix:v2_selbst_lesen_1219	base a40fa78ada (5 commits)
+2026-12-19T18:06Z	c3/croisement-bestand-r48-1219	36e0608add	A9	C3	CONTROLE-OK	-	-	base 36e0608add (0 commits)

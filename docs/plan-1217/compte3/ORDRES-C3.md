@@ -352,3 +352,9 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 - prets_couverts.sh sur train 5 a8e7889b85 (ESSAI=8246c9bf7d) = REFUS, 6 PRÊT dehors : bancs-attrape b76dd3973a, r3-reste 36a4446e78, rouges-garde aeeb7d67a9, verdicts-a9 76d2071abf, selbst-lesen(-prod) (hotfix, normal).
 - Hors PRETS.md mais PRÊT dans MESSAGES : terrain-bancs c3019231b5 et r30-r33-pglite 9d29b54655 (banc statique, décision c) → train 5.
 - À rendre dans MESSAGES-C3 : pour CHACUNE des 28 branches, une ligne « branche | train 5 / REMPLACÉE par <sha> / ABANDON <raison> / NON PROUVÉ paie / hotfix prod ». ausf-echt, lage-1219, experte-codes (530547d56f), mz-chunks, petits-correctifs-recup, rouges-essai-a : verdict explicite exigé.
+
+## n°41 — COORD2 18:15Z — NOUVELLE PROD 3cda39bbc9 (selbst-lesen) + décisions
+- PROD = 3cda39bbc9 (index-Ddh8ZEg4), staging puis prod, smoke 8/8 ; clé fix:v2_selbst_lesen_1219 AN staging + prod, smoke 8/8 après. Hotfix suivants : base 3cda39bbc9 (n°36 K-CSS : rebaser c3/css-feinschliff-prod-1219 sur 3cda39bbc9).
+- lot_fini croisement-bestand-r48 36e0608add inscrit (CONTROLE-OK).
+- POINT DE RÈGLE readdir : ACCEPTÉ. BANK_AUSSCHLUSS='**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*' OBLIGATOIRE pour tout lancement vitest, et la wache garde readdir/opendir sur /lohn/i. À écrire dans REGLES-FENETRES-C3.
+- Réponse n°40 acceptée. K-INVENTAIRE-40 : finir rouges-essai-a et experte-codes (remplacée avec preuve, sinon récupérée en base calculée).
