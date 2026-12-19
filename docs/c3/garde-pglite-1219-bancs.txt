@@ -1,4 +1,5 @@
-# bancs qui importent @electric-sql/pglite (noms seulement) — direct : 566, via une aide : 1085
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 565, via une aide : 1085, via un processus ou un import calculé : 36
+# LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
 src/__tests__/a-mig-1115/aufbewahrung-7-12-pglite.test.js
@@ -299,7 +300,6 @@ src/__tests__/perf-0311/eventlog-archiv-pglite.test.js
 src/__tests__/perf-0311/perf-notifications-policy-pglite.test.js
 src/__tests__/perf-0311/perf-realtime-publikation-pglite.test.js
 src/__tests__/perf-0311/rls-app-state-pglite.test.js
-src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
 src/__tests__/perf-h10-1114/h10-kv-familien-befunde-pglite.test.js
 src/__tests__/plan-mineurs/projektion-kopie-pglite.test.js
 src/__tests__/plan-mineurs/ps06-m1-verschiebung-plan-pglite.test.js
@@ -1652,3 +1652,40 @@ src/modules/zwillingZustand/__tests__/ein-zustand-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/hf1-zeile11-echtzeit-1213.test.js
 src/modules/zwillingZustand/__tests__/material-objekt-1213-pglite.test.js
 src/modules/zwillingZustand/__tests__/material-objekt-730700-pglite.test.js
+## via un processus ou un import calculé
+src/__tests__/allumage-37-rendu/notiz-rendu-browser.test.js
+src/__tests__/corr-g3-divers-1111/p094-03-transfer-komma-browser.test.js
+src/__tests__/corr-g3-divers-1111/p094-05-rueckgabe-baustelle-komma-browser.test.js
+src/__tests__/hotfix-1113/sicht/planungsassistent-sicht-browser.test.js
+src/__tests__/hotfix-1311-quelle-dokumente/quelle-dokumente-browser.test.js
+src/__tests__/hotfix-ln-papier-3-1113/sicht/lnp3-sicht-browser.test.js
+src/__tests__/lot-h/banc-tranches.test.js
+src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js
+src/__tests__/mod-mab3-1111/p004-ma-material-browser.test.js
+src/__tests__/parcours-068-1111/kosten-tausender.test.js
+src/__tests__/parcours-084-1111/p084-01-doppeltipp-frage-browser.test.js
+src/__tests__/parcours-084-1111/p084-05-offline-miete-browser.test.js
+src/__tests__/parcours-094-1111/p094-03-transfer-komma-browser.test.js
+src/__tests__/parcours-094-1111/p094-05-rueckgabe-baustelle-komma-browser.test.js
+src/__tests__/preuves-1111/p068-azk-ungueltig.test.js
+src/__tests__/preuves-1111/p068-kosten-tausender.test.js
+src/__tests__/recette-r7-1218/zwei-tabs-schirme-trocken.test.js
+src/__tests__/recette-r7-1218/zwei-tabs-trocken.test.js
+src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.test.js
+src/__tests__/rev-components-1111/p084-01-doppeltipp-frage-browser.test.js
+src/__tests__/rouges-403-1218/fix-403-client.test.js
+src/__tests__/sicht-39-d15/sicht-39-d15-browser.test.js
+src/__tests__/u-app3-1111/gf-l-04-schalter.test.js
+src/__tests__/v10.das-register-ist-kein-beweis.test.js
+src/__tests__/v10.die-schuld-ist-kein-mangel.test.js
+src/__tests__/v10.die-wache-liest-auch-die-stummen-wirkungen.test.js
+src/__tests__/v10.die-wache-rief-den-wolf.test.js
+src/__tests__/v10.moteur.test.js
+src/__tests__/zero-ouv-1111/p031-welt-wochen-winterzeit.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-01-ist-feld-veraltet.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-02-03-praesenz-zeit.test.js
+src/components/__tests__/hf4-p068-azk-an.test.js
+src/components/__tests__/r9-hf4-zahlfeld-paie.test.js
+src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js
+src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js
+src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js
