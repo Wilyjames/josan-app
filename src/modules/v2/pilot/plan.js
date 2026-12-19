@@ -130,6 +130,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
   { key: "concept:v2_ecran_vergleich_1217", phase: "vergleich", sieht: LEITUNG, was: "Vergleich P0 · P1 · P2" },
   { key: "concept:v2_krise_voll_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise vollständig" },
+  { key: "concept:v2_krise_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: 16:40 auf einem echten Entscheidungsdossier" },   // K-KRISE-ECHT (compte 3) : fiche concept-v2-krise-echt-1219.md ; Preise « nicht festgelegt » ; indépendante de krise_voll
   { key: "concept:v2_ecran_nutzen_1219", phase: "vergleich", sieht: LEITUNG, was: "Nutzen und Stufe 4 (Geschäftsführung, Administrator)" },
   { key: "concept:v2_inverse_1219", phase: "vergleich", sieht: LEITUNG, was: "Strategie-Ebene im Vergleich" },
   { key: "concept:v2_inverse_reel_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel suchen und Strategie mit dem echten Plan (angespannteste Nacht als Vorschlag)" },
