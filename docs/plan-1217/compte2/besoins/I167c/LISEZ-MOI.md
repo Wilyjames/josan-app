@@ -25,3 +25,14 @@ son filtre `LOHN` (comme `PAIE_NAME`) est sensible à la casse et rate `Lohn*`. 
 lecture + `/lohn/i` sur le nom. Aucun fichier de l'app touché. Relais sous surveillant : `src/__tests__/c2-seul-vsk-r45-r58-1219/
 r45-repli-wache.test.jsx` (rejoue echt-repli-kopie-1219 tel quel, avec les vi.mock de BUEHNE-KERN.md + `LohnAusgleichHinweis.jsx`).
 BESOIN C1 : `PAIE_NAME` (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18) est lui aussi sensible à la casse (rate `*Lohn*`).
+
+## I167d — R58 à l'écran + patch d'hôte (pour C1)
+- c2 (branche) : `src/modules/v2/ansicht/fahrgemeinschaft/FgEcht.jsx` (modèle TauschEcht, 0 CSS : V2Stil ; AUS ou profil sans
+  droit → rien rendu) ; banc Chromium `src/__tests__/c2-seul-vsk-r45-r58-1219/r58-fg-echt-chromium.test.js` (porte A61,
+  paquet sans paie : greffon paieHorsScene d'I164d, copié à l'octet sous src/__tests__/c2-paquet-1219/, bouchons nommés).
+- C1 : `r58-fg/03-hote-fgecht.patch` (le nom 02 est pris par la sonde) — FahrgemeinschaftBereich.jsx +2 lignes : import de
+  FgEcht et fgEchtLesen, et `{seg === "vorschlaege" && <FgEcht r={fgEchtLesen({ profil: drole })} />}` au-dessus de
+  FgVorschlaege. Clé AUS : fgEchtLesen rend `{ aus: true }` sans rien lire, FgEcht rend null → DOM identique à l'octet.
+  À poser APRÈS 01 (sans 01, le bloc dit « Fahrgemeinschaft: nicht gelesen »). Ce fichier hôte importe src/lib/woche.js :
+  le banc ne le monte pas (il monte FgEcht seul) ; C1 vérifie l'hôte avec ses propres bancs (règles d'architecture
+  modules/ → v2/ansicht comprises).

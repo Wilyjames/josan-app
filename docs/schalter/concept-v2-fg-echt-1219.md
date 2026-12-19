@@ -1,7 +1,7 @@
 # concept:v2_fg_echt_1219 — V2 · Fahrgemeinschaft-Vorschläge aus den echten Daten (R58, concept §18.4 ; compte 2, I167c)
 
 **Clé** : `read_from["concept:v2_fg_echt_1219"] = "an"` — livrée **AUS**. Agit seulement avec `concept:v2_echte_daten_1217` AN.
-Lue par le client seulement (`src/modules/v2/ansicht/fahrgemeinschaft/fgEcht.js`, `fgEchtAn`) ; avec le patch
+Lue par le client seulement (`src/modules/v2/ansicht/fahrgemeinschaft/fgEcht.js`, `fgEchtAn` ; écran `FgEcht.jsx`) ; avec le patch
 `docs/plan-1217/compte2/besoins/I167c/r58-fg/` (compte 1, zone anschluss) aussi par `anschluss/zusatz.js` (une lecture de plus, seulement AN).
 
 **Profil** : nur Fuhrpark, Fahrgemeinschaft, Einsatzleiter und Chefin (`DETAIL.fahrzeug`) — Mitarbeiter, Teamleiter und alle anderen
@@ -27,6 +27,16 @@ Rien en base par `fgEcht.js`. Ce que l'app a DÉJÀ déposé dans appStand :
 - Une proposition n'est jamais une confirmation (une proposition confirmée quitte la clé) : « 0 bestätigt ».
 - Fuhrpark non lu → « Fahrerwechsel seit der Analyse: nicht gemessen (Fuhrpark nicht gelesen) », jamais « unverändert ».
 - appStand sans `fgVorschlaege` (tête sans le patch) → « Fahrgemeinschaft: nicht gelesen », jamais 0.
+
+## Où ça s'affiche
+
+Une fois l'hôte posé (patch `docs/plan-1217/compte2/besoins/I167c/r58-fg/03-hote-fgecht.patch`, compte 1 :
+`modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx`, +2 lignes) : menu **Fahrgemeinschaft**, onglet
+**Vorschläge**, au-dessus de la liste des propositions, un bloc « Fahrgemeinschaft-Vorschläge · echte Daten · nur lesen » :
+une ligne par proposition à venir (« 17.12.2026 · Baustelle Nord: Vorschlag berechnet, nichts bestätigt. · Letzte Analyse:
+16.12.2026 15:30 Uhr · Auslöser: nicht gespeichert »). Clé AUS, ou profil sans droit (Mitarbeiter, Teamleiter…) : rien n'est
+rendu, l'écran est identique à l'octet. Sans l'hôte : le bloc n'apparaît nulle part.
+Preuve écran : `src/__tests__/c2-seul-vsk-r45-r58-1219/r58-fg-echt-chromium.test.js` (Chromium, 390, UTC et Berlin).
 
 ## Standardwerte
 Aucune valeur à régler : un interrupteur (la clé ET `concept:v2_echte_daten_1217`), la liste de profils `DETAIL.fahrzeug`
