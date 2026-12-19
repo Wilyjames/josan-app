@@ -15,3 +15,14 @@
 - PRÊT : V2 R2 9c2278089b (SELBST OK ; fusion dbe9 en cours chez V2) ; I172e 0cd99e7ae1 (SELBST lève le refus repli-22) ; PLANSPIEL-3 quartiere 4c2035c61d (OK), antraege-tuer 2917af73be (OK), pupitre-paie 309c5d3c6d ; PLANSPIEL tor2 113db4e0a8, boden 7a8562f345 ; PLANSPIEL-2 texte c83bf42213 ; ROUGES netzverlauf-ehrlich 4bccfd8ba7 ; TERRAIN d91fcc8ef6 ; RACCORD e6bbf65603 ; I170c 4daf10b3a1 ; I173 b78db49308 ; I162b a61-bancs 7b78db61e0 ; I171b 7b9dc25b17.
 - Train en cours : reprise/hotfix-prod-planspiel-1219c (PLANSPIEL-2) = texte + quartiere + antraege-tuer + tor2 + netzverlauf-ehrlich.
 - Fusion prod→essai : PLANSPIEL-3 reprise/fusion-prod-essai-1219.
+
+## C3 11:12Z
+- K-R40 · c3/r40-team-unterkunft-1219 @ 2b0e5092dc · base essai e47cec2c41 · clé AUS concept:v2_team_unterkunft_1219 · 23/23 UTC+Berlin · lot_fini REFUS faux positif contrôle 6 (QUESTION dans MESSAGES-C3).
+
+## C3 11:13Z
+- K-Q6 · c3/q6-1219 @ f05f4bc6e6 · base essai e47cec2c41 · clé AUS fix:v2_q6_korrelation_1219 · 10/10 UTC+Berlin · lot_fini REFUS faux positif fichenIndex.
+- K-R48 · c3/r48-bestand-1219 @ ad6b40e240 · base essai e47cec2c41 · clé AUS concept:v2_bestand_gemeinsam_1219 · 25/25 UTC+Berlin · lot_fini REFUS faux positif fichenIndex.
+
+## C3 11:17Z
+- K-PREUVES-LIGNES · reprise/c3-preuves-lignes-1219 @ 7a30bd8864 · base essai e47cec2c41 · CONTROLE-OK · 45/45 UTC+Berlin.
+- OUTIL ZÉRO OUBLI · reprise/c3-oublis-outil-1219 @ 7f25f49416 · CONTROLE-OK · 6/6 UTC+Berlin.

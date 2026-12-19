@@ -6,28 +6,28 @@ Les fenêtres A1–A4 écrivent dans compte3/verdicts/A<n>.md (une ligne par bra
 
 | branche | sha | verdict | preuve | par | heure |
 |---|---|---|---|---|---|
-| reprise/b-garde-paie-k-1218 | a4703a3771 |  |  |  |  |
-| reprise/b-serie-shard-1219 | e36663c9a3 |  |  |  |  |
-| reprise/b53-auto-max-nachzug-1217 | edbfe25f8d |  |  |  |  |
-| reprise/c-fichen-2-1219 | ceb89c8169 |  |  |  |  |
-| reprise/c-maquette-zeit-1219 | ab454ab2a9 |  |  |  |  |
-| reprise/c2-403-c2-1219 | 7d1e2cfca2 |  |  |  |  |
-| reprise/c2-403-relance-n2-1219 | 258c99bea4 |  |  |  |  |
+| reprise/b-garde-paie-k-1218 | a4703a3771033560b57f59f5cca308a5c6521c39 | ABANDON (docs/état périmé, archivé) | seul fichier = etat/B.md (2 lignes ≠ essai) ; état de fenêtre périmé, tenu sur le bus | A1 | 11:10Z |
+| reprise/b-serie-shard-1219 | e36663c9a37f726e77ce1c2204bd5ccdd4e0fc3d | ABANDON (docs/état périmé, archivé) | 5 fichiers docs/plan-1217/serie-1219/ : s16.sh identique à outils-b/s16.sh du bus (diff = 0) ; listes shard liées à l'essai c55125635a, périmées (résultats déjà dans controle/ROUGES-ESSAI-1219.tsv) ; lanceur sans surveillant de paie | A1 | 11:08Z |
+| reprise/b53-auto-max-nachzug-1217 | edbfe25f8d70149a25818da0d70548e5380399d1 | ABANDON (docs/état périmé, archivé) | seul fichier = docs/plan-1217/etat/B.md (état périmé) ; LOT 53 552e829f28 et C5 15171199df ancêtres de prod a4592778f0 ; migration 20261217202200 en prod | A1 | 11:04Z |
+| reprise/c-fichen-2-1219 | ceb89c8169f3ed1b990d67d470291ffb4bd55e6e | LIVRER (docs/banc seul) | 6 fiches : les 6 versions de l'essai portent déjà Empfehlung: an / Lohn/Projekte / Profil / Rückweg ; il ne manque QUE la ligne « Valeurs par défaut posées » (ansicht.plan, lib/rechte.js) de docs/schalter/fix-planspiel-namen-recht-1219.md (1 ligne à ajouter à la main, pas de fusion de la branche) | A1 | 11:08Z |
+| reprise/c-maquette-zeit-1219 | ab454ab2a958e34b686aec9f9cca990c3e570d85 | REMPLACÉE PAR jsonAlsModul (essai) | _chromium.js de l'essai l.66-74 : greffon jsonAlsModul (RACCORD, banc json-als-modul-1219) = même correctif | A1 | 11:08Z |
+| reprise/c2-403-c2-1219 | 7d1e2cfca2f59959ad27a752b6ddd1a2f4edc53b | REMPLACÉE PAR reprise/c2-int-403-c2-1219@f6f2f9ee3b | `merge-base --is-ancestor c2-int-403-c2-1219 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
+| reprise/c2-403-relance-n2-1219 | 258c99bea4407abc2a3bb2e66147096b4135202c | REMPLACÉE PAR reprise/c2-seul-403-relance-n2-1219b-tete@735326ab77 | ancêtre de l'essai ; sujet 258c99bea4 « C2-403-RELANCE-N2 (I73) » dans l'essai ; le reste de la branche = intégration (voir c2-integration-1219) | A3 | 11:16Z |
 | reprise/c2-a-ids-1219 | e8cab19fcc |  |  |  |  |
 | reprise/c2-a-partiels-1219 | 3d62f89aca |  |  |  |  |
-| reprise/c2-abwaegung-rang-1219 | 77bbaba382 |  |  |  |  |
+| reprise/c2-abwaegung-rang-1219 | 77bbaba382aa74f6066fa058381775eb221efe1f | DÉJÀ-DEDANS | 77bbaba382 : sujet « C2-ABWAEGUNG-RANG (I19) » dans l'essai, 419/433 lignes ajoutées présentes ; 221143c4ed (inverse-reel) 483/507 ; branche ancêtre de c2-integration | A3 | 11:16Z |
 | reprise/c2-allumage-n-final-1219 | 5cba9945ed |  |  |  |  |
 | reprise/c2-allumage-ordre-1219 | a1276853ce |  |  |  |  |
 | reprise/c2-allumage-pose-n-1219 | 4131c4860a |  |  |  |  |
 | reprise/c2-annexe-profils-1219 | c225985c2e |  |  |  |  |
-| reprise/c2-audit-10-4-1219 | 4ba33dd918 |  |  |  |  |
+| reprise/c2-audit-10-4-1219 | 4ba33dd9189ea1f01bc49fa0809023f506e5a4ba | REMPLACÉE PAR reprise/c2-seul-audit-10-4-1219@bbe613d570 | `merge-base --is-ancestor c2-seul-audit-10-4-1219 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
 | reprise/c2-audit-final-reste-1219 | eb48733dba |  |  |  |  |
-| reprise/c2-audit-reste-1219 | 6fc8265c8a |  |  |  |  |
-| reprise/c2-audit-revue-1219 | 3d5b0e770f |  |  |  |  |
+| reprise/c2-audit-reste-1219 | 6fc8265c8a02709776687f506d71f4628a3a5931 | REMPLACÉE PAR reprise/c2-int-audit-reste-1219-b5@a5ebd876d5 | `merge-base --is-ancestor c2-int-audit-reste-1219-b5 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
+| reprise/c2-audit-revue-1219 | 3d5b0e770f5bb922f0719ff4e325c93e8e8d37a7 | REMPLACÉE PAR reprise/c2-int-audit-revue-1219-59@a28a7b3fdb | `merge-base --is-ancestor c2-int-audit-revue-1219-59 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
 | reprise/c2-aus-octet-global-1219-tete3 | aa9eac507e |  |  |  |  |
 | reprise/c2-b21-1219 | a323c31add |  |  |  |  |
-| reprise/c2-banc-croise-1219 | 43cd2fc7c9 |  |  |  |  |
-| reprise/c2-bancs-paie-coupe-1219 | 0124fb722e |  |  |  |  |
+| reprise/c2-banc-croise-1219 | 43cd2fc7c93b6b68505dbe6ace469980656994b0 | REMPLACÉE PAR reprise/c2-int-banc-croise-1219@27a623fbb8 | `merge-base --is-ancestor c2-int-banc-croise-1219 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
+| reprise/c2-bancs-paie-coupe-1219 | 0124fb722e140fb609ba751d00aa742f1db947cc | REMPLACÉE PAR reprise/c2-int-bancs-paie-coupe-1219@ef2659d5cc | `merge-base --is-ancestor c2-int-bancs-paie-coupe-1219 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
 | reprise/c2-bancs-uniques-1219 | d6e8e83f61 |  |  |  |  |
 | reprise/c2-besoins-1219 | 6416bc0060 |  |  |  |  |
 | reprise/c2-besoins-audit-final-1219 | 1c7b0cad03 |  |  |  |  |
@@ -38,206 +38,206 @@ Les fenêtres A1–A4 écrivent dans compte3/verdicts/A<n>.md (une ligne par bra
 | reprise/c2-besoins-rouges-tete-1219 | 2d2841c7e3 |  |  |  |  |
 | reprise/c2-besoins-rouges-tete-3-1219 | 3c1249ada3 |  |  |  |  |
 | reprise/c2-besoins-rouges-tete-4-1219 | fb0bca13fe |  |  |  |  |
-| reprise/c2-bestaetigung-verantwortlich-1219 | ed3e45d052 |  |  |  |  |
+| reprise/c2-bestaetigung-verantwortlich-1219 | ed3e45d052c2ebe91b0bd04c4ed5771c695501e1 | DÉJÀ-DEDANS | F37 intégré dans l'essai par 1a2fe5e05a (« P · F37 (compte 2) intégré … concept:v2_bestaetigung_verantwortlich_1219 AUS, module ansicht/verantwortlich/** ») puis c917ba0ed4 ; fiche concept-v2-bestaetigung-verantwortlich-1219.md présente ; ed3e45d052 = patch pour la pose m (dépassée) | A3 | 11:16Z |
 | reprise/c2-bilan-getestet-1219 | a3ae32a77e |  |  |  |  |
 | reprise/c2-codiert-getestet-1219 | 51d65fb3bb |  |  |  |  |
 | reprise/c2-controle-pose-n-1219 | ef7fd5e623 |  |  |  |  |
-| reprise/c2-ecran-choix-1219 | a12d5ca8f6 |  |  |  |  |
-| reprise/c2-einmal-pur-1219 | fc5adecbc5 |  |  |  |  |
+| reprise/c2-ecran-choix-1219 | a12d5ca8f626dbc5375babee9b842c0cdd10f895 | REMPLACÉE PAR reprise/c2-int-ecran-choix-1219-b5@08656f3e77 | `merge-base --is-ancestor c2-int-ecran-choix-1219-b5 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
+| reprise/c2-einmal-pur-1219 | fc5adecbc51ab160da3dc92c281e793d9fa4732a | REMPLACÉE PAR reprise/c2-int-einmal-pur-1219@d01a9746c8 | `merge-base --is-ancestor c2-int-einmal-pur-1219 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
 | reprise/c2-essai-m-sql-1219 | 7c7a71b4b7 |  |  |  |  |
 | reprise/c2-essai-n-plus-1219 | 830bb310fd |  |  |  |  |
 | reprise/c2-essai-n-plus-2-1219 | 5efb4134d7 |  |  |  |  |
 | reprise/c2-essai-n-plus-3-1219 | 5314efe237 |  |  |  |  |
 | reprise/c2-f44-variante-l-1219 | cb26896356 |  |  |  |  |
 | reprise/c2-fiches-pose-n-1219 | b447f18723 |  |  |  |  |
-| reprise/c2-fristen-fragil-1219 | a6f77b358c |  |  |  |  |
-| reprise/c2-garde-cycles-1219 | 2befb5fa92 |  |  |  |  |
-| reprise/c2-garde-hotes-1219 | 86f64c17fd |  |  |  |  |
+| reprise/c2-fristen-fragil-1219 | a6f77b358c6b6cb80382429d9b87d2699a049e84 | REMPLACÉE PAR reprise/c2-int-fristen-fragil-1219-b5@36ef889534 | `merge-base --is-ancestor c2-int-fristen-fragil-1219-b5 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) ; la clé fristen_fragil reste OFF | A3 | 11:16Z |
+| reprise/c2-garde-cycles-1219 | 2befb5fa9286c3ddbf680d82c613652106dee10e | REMPLACÉE PAR reprise/c2-seul-garde-cycles-1219@7399d46a85 | c2-seul-garde-cycles ancêtre de l'essai ; f6aa71ae57 : 270/347 lignes présentes (_graphe.js 135/136) ; 2befb5fa92 = LISEZ-MOI | A3 | 11:16Z |
+| reprise/c2-garde-hotes-1219 | 86f64c17fdabc36bd299688af0dc3f891cc3df3d | REMPLACÉE PAR reprise/c2-int-garde-hotes-1219@522377e158 | `merge-base --is-ancestor c2-int-garde-hotes-1219 essai(e47cec2c41)` = oui ; branche ancêtre de c2-integration-1219 (lot remis sur la tête par I136/I138/I143) | A3 | 11:16Z |
 | reprise/c2-getestet-1219 | 2bd66f277b |  |  |  |  |
-| reprise/c2-int-audit-reste-1219 | bbb7ff732e |  |  |  |  |
-| reprise/c2-int-audit-reste-1219-49 | 5ac60c6b1b |  |  |  |  |
-| reprise/c2-int-audit-reste-1219-99 | c4de02cbb0 |  |  |  |  |
-| reprise/c2-int-banc-croise-b-1219-tete3 | 4b1c880a52 |  |  |  |  |
-| reprise/c2-int-ecran-choix-1219 | c9a22d4af1 |  |  |  |  |
-| reprise/c2-int-fristen-fragil-1219b | 30497a3ea6 |  |  |  |  |
-| reprise/c2-int-maquette-1219 | aba8f1ac7f |  |  |  |  |
-| reprise/c2-int-pilot-branche-1219 | b109e9b51e |  |  |  |  |
-| reprise/c2-int-pilot-liste-1219-tete | 1fbfee022b |  |  |  |  |
-| reprise/c2-int-pilot-p3-1219 | 1bc4e599b6 |  |  |  |  |
-| reprise/c2-int-pilot-p3-1219-99 | ba9fa3e098 |  |  |  |  |
-| reprise/c2-int-pilot-plan-1219 | b271e51f76 |  |  |  |  |
-| reprise/c2-int-pilot-plan-1219-99 | 9d1bb88e56 |  |  |  |  |
-| reprise/c2-int-sens-essai-n-1219 | b6c797dfe7 |  |  |  |  |
-| reprise/c2-int-sens-essai-n-1219-99 | 7498401325 |  |  |  |  |
-| reprise/c2-int-signalplan-cles-1219-tete | a3ef1e25d1 |  |  |  |  |
-| reprise/c2-int-solveur-reprise-1219 | ac84b42b1b |  |  |  |  |
-| reprise/c2-int-zwei-tabs-c2-1219-99 | de15df8d26 |  |  |  |  |
-| reprise/c2-integration-1219 | 16d58517dd |  |  |  |  |
-| reprise/c2-inverse-reel-1219 | 221143c4ed |  |  |  |  |
-| reprise/c2-kontinuitaet-experte-1219 | 552a36ae5a |  |  |  |  |
-| reprise/c2-langsam-c1-1219 | a585afb311 |  |  |  |  |
-| reprise/c2-langue-1219 | 6697356a37 |  |  |  |  |
-| reprise/c2-langue-patches-1219 | d032535807 |  |  |  |  |
-| reprise/c2-livraison-1219 | 6d358f42dd |  |  |  |  |
-| reprise/c2-lots-perdus-1219 | f3a584675a |  |  |  |  |
-| reprise/c2-manifeste-v2-1219 | 2cbe0c2900 |  |  |  |  |
-| reprise/c2-maquette-1219 | e0241b4161 |  |  |  |  |
-| reprise/c2-mutation-bancs-1219 | 09c96b00c3 |  |  |  |  |
-| reprise/c2-paie-jsx-1219 | 907ad3d40c |  |  |  |  |
-| reprise/c2-patch-bloquant-m-1219 | d1805cee7b |  |  |  |  |
-| reprise/c2-patch-nurselbst-1219 | a69aaedfac |  |  |  |  |
-| reprise/c2-patchs-c1-defauts-1219 | 0800c4e915 |  |  |  |  |
-| reprise/c2-patchs-en-chaine-1219 | d22dca66a7 |  |  |  |  |
-| reprise/c2-patchs-en-chaine-m-1219 | 3ab7c0b25e |  |  |  |  |
-| reprise/c2-patchs-js-1219 | 9822f93cfb |  |  |  |  |
-| reprise/c2-patchs-langsam-1219 | 2afa5af7ce |  |  |  |  |
-| reprise/c2-patchs-pose-n-1219 | e038b136e6 |  |  |  |  |
-| reprise/c2-patchs-sql-1219 | 9e19230f4c |  |  |  |  |
-| reprise/c2-petits-correctifs-1219 | b7684880d0 |  |  |  |  |
-| reprise/c2-pilot-branche-1219 | 00d2f3c3b2 |  |  |  |  |
-| reprise/c2-pilot-p3-1219 | cc7e048099 |  |  |  |  |
-| reprise/c2-pilot-validierung-1219 | e70ee156d4 |  |  |  |  |
-| reprise/c2-preuves-lignes-1219 | 7e1f4c007c |  |  |  |  |
-| reprise/c2-preuves-registre-n-1219 | 70aa71a330 |  |  |  |  |
-| reprise/c2-prod-l-chaine-1219 | f6f35ce866 |  |  |  |  |
-| reprise/c2-r10-503600-1219 | e5598fdc15 |  |  |  |  |
-| reprise/c2-raccords-c1-1219 | 9c68d4e0bc |  |  |  |  |
-| reprise/c2-rahmen-importeur-1219 | de3b7d3f55 |  |  |  |  |
-| reprise/c2-recette-an-1219 | a256184cca |  |  |  |  |
-| reprise/c2-recette-n-plus-1219 | 2f906ad83d |  |  |  |  |
-| reprise/c2-recette-pose-n-1219 | 4985ee2517 |  |  |  |  |
-| reprise/c2-relecture-c1-pose-l-1219 | 5bc46b40ed |  |  |  |  |
-| reprise/c2-relecture-c1-pose-m-1219 | 339e7515dd |  |  |  |  |
-| reprise/c2-relecture-c2-ecrans-1219 | cb443739d7 |  |  |  |  |
-| reprise/c2-relecture-c2-ecrans-ba1-1219 | 80dcd56a6f |  |  |  |  |
-| reprise/c2-relecture-c2-moteurs-1219 | 2714651643 |  |  |  |  |
-| reprise/c2-relecture-delta-n-1219 | 2e03e0c140 |  |  |  |  |
-| reprise/c2-relecture-migrations-m-1219 | 92e63d7935 |  |  |  |  |
-| reprise/c2-relecture-pose-m-final-1219 | f43681aa06 |  |  |  |  |
-| reprise/c2-relecture-pose-n-1219 | 0697a99276 |  |  |  |  |
-| reprise/c2-relecture-sql-c2-1219 | c7795625ac |  |  |  |  |
-| reprise/c2-relecture-vague6-1219 | e319c59dc6 |  |  |  |  |
-| reprise/c2-reprise-mutation-bancs-1219 | c66cbd69e7 |  |  |  |  |
-| reprise/c2-reprise-profil-double-1219 | e6cbdb62ce |  |  |  |  |
-| reprise/c2-rouges-base-1219 | aaa9e835d5 |  |  |  |  |
-| reprise/c2-rouges-essai-2-1219 | e13d190143 |  |  |  |  |
-| reprise/c2-rouges-n2-neufs-1219 | 31288db696 |  |  |  |  |
-| reprise/c2-rouges-pose-n-1219 | 85864e4dd9 |  |  |  |  |
-| reprise/c2-rouges-poses-pures-1219 | 2d4293adfa |  |  |  |  |
-| reprise/c2-rouges-tete-2-1219 | f413f54134 |  |  |  |  |
-| reprise/c2-rueckweg-fiches-1219 | 642784811d |  |  |  |  |
-| reprise/c2-saut-m-vers-n-1219 | 68b2b68a71 |  |  |  |  |
-| reprise/c2-sens-essai-n-1219 | 16a26fc6fb |  |  |  |  |
-| reprise/c2-seul-403-relance-n2-1219c-39 | 63ff77d453 |  |  |  |  |
-| reprise/c2-seul-a61-reste-1219 | e4fa953efb |  |  |  |  |
-| reprise/c2-seul-allumage-21-paie-1219 | 906c964c57 |  |  |  |  |
-| reprise/c2-seul-allumage-rejeu-2-1219 | ef2978dfca |  |  |  |  |
-| reprise/c2-seul-allumage-simulation-1219 | 4c53a73371 |  |  |  |  |
-| reprise/c2-seul-audit-10-4-1219b | 102cf1cfe6 |  |  |  |  |
-| reprise/c2-seul-aus-octet-global-1219 | 7481e1b39c |  |  |  |  |
-| reprise/c2-seul-bancs-froids-1219 | c480842cd4 |  |  |  |  |
-| reprise/c2-seul-einmal-1219 | d4a4da78dc |  |  |  |  |
-| reprise/c2-seul-epingles-1219 | 63cd7c2ead |  |  |  |  |
-| reprise/c2-seul-faux-vert-a61-1219 | f3a846edb8 |  |  |  |  |
-| reprise/c2-seul-i161g2-1219 | 4eb3e4ba3c |  |  |  |  |
-| reprise/c2-seul-i163d-1219 | 8d26d30218 |  |  |  |  |
-| reprise/c2-seul-keine-paie-jsx-1219 | d5fd5ad957 |  |  |  |  |
-| reprise/c2-seul-liste-karte-1219 | cd916448cb |  |  |  |  |
-| reprise/c2-seul-ma-nur-id-1219 | b6f50214cd |  |  |  |  |
-| reprise/c2-seul-ma-nur-id-1219-prod | d676a51701 |  |  |  |  |
-| reprise/c2-seul-ma-nur-id-1219-prod2 | ab65da685c |  |  |  |  |
-| reprise/c2-seul-ma-nur-id-1219-tete | 7fc159a50d |  |  |  |  |
-| reprise/c2-seul-ma-optionen-maxalter-1219 | ac14b73ca9 |  |  |  |  |
-| reprise/c2-seul-migrations-aller-retour-1219 | 7c628ec2f3 |  |  |  |  |
-| reprise/c2-seul-pilot-173-174-1219 | 229583a884 |  |  |  |  |
-| reprise/c2-seul-pilot-fiches-1219 | 65008aeed5 |  |  |  |  |
-| reprise/c2-seul-preuves-n-1219 | b8e7897129 |  |  |  |  |
-| reprise/c2-seul-prod-maecht-1219 | ce11361ca6 |  |  |  |  |
-| reprise/c2-seul-rahmen-audit08-1219 | 438332cb79 |  |  |  |  |
-| reprise/c2-seul-rouges-anciens-1219 | 432c7e6c8a |  |  |  |  |
-| reprise/c2-seul-rouges-droits-1219 | 92b939dfd7 |  |  |  |  |
-| reprise/c2-seul-rouges-pose-n-1219b | dfab360023 |  |  |  |  |
-| reprise/c2-seul-sicht-ma-nur-ich-prod-1219c | 0ef73dee69 |  |  |  |  |
-| reprise/c2-seul-signale-anker-1219 | 49f9aa4f70 |  |  |  |  |
-| reprise/c2-seul-sur-tete-1219b | 1eb6792378 |  |  |  |  |
-| reprise/c2-seul-tafel-stand-1219 | 437e30c4c5 |  |  |  |  |
-| reprise/c2-seul-warum-liste-karte-1219 | ae0b1acbc7 |  |  |  |  |
-| reprise/c2-seul-warum-liste-karte-1219-tete | d0101de91a |  |  |  |  |
-| reprise/c2-seul-zeit-hotes-1219 | b9a65e5d69 |  |  |  |  |
-| reprise/c2-seul-zeit-hotes-1219-tete | 9a4aa7a92e |  |  |  |  |
-| reprise/c2-sicht-ma-c2-1219 | 6360975adf |  |  |  |  |
-| reprise/c2-sicht-ma-delta-1219 | 35f811d2b2 |  |  |  |  |
-| reprise/c2-sicht-ma-n-1219 | b781c1299d |  |  |  |  |
-| reprise/c2-sicht-ma-pglite-1219 | 77aec727b6 |  |  |  |  |
-| reprise/c2-signalplan-cles-1219 | 1ef4e0853e |  |  |  |  |
-| reprise/c2-solveur-reprise-1219 | 5a385863f5 |  |  |  |  |
-| reprise/c2-solveur-schnell-1219 | 059a6eb9b8 |  |  |  |  |
-| reprise/c2-stil-cle-1219 | 3c916207e1 |  |  |  |  |
-| reprise/c2-train-essai-1219 | dfe28f01eb |  |  |  |  |
-| reprise/c2-union-nach-n-1219 | cbe9a0827d |  |  |  |  |
-| reprise/c2-ziel-haus-1219 | 596e2e2bd6 |  |  |  |  |
-| reprise/c2-zugang-c1-1219 | c6ed9a0a3b |  |  |  |  |
-| reprise/c2-zugang-cle-n-1219 | c269a4e2a3 |  |  |  |  |
-| reprise/c2-zwei-tabs-c1-1219 | cf6c788c13 |  |  |  |  |
-| reprise/c2-zwei-tabs-c2-1219 | 3ad87d1cc7 |  |  |  |  |
-| reprise/c2-zwilling-graphe-1219 | 982d547d1b |  |  |  |  |
-| reprise/c2-zwilling-reel-1219 | ba42524cac |  |  |  |  |
-| reprise/c2-zyklus-pur-1219 | 3e786ffbc1 |  |  |  |  |
-| reprise/c24-garde-f-1217 | f31ed7e7e4 |  |  |  |  |
-| reprise/c25-hotfix-antraege-css-1217 | e6cc2de1ff |  |  |  |  |
-| reprise/c8-k5-tb-lohn-1217 | 9bccc1724d |  |  |  |  |
-| reprise/c8-k6-signale-katalog-1217 | 788825034c |  |  |  |  |
-| reprise/c8-k7-trous-1217 | ac83da2c3f |  |  |  |  |
-| reprise/dossier-d3-chromium-1219 | 2f0e5ecf3c |  |  |  |  |
-| reprise/dossier-rouges-n2-1219 | 4e967f9385 |  |  |  |  |
-| reprise/etude-v2-1-1218 | 71cf612f39 |  |  |  |  |
-| reprise/etude-v2-2-1218 | ea861c1ee8 |  |  |  |  |
-| reprise/etude-v2-3-1218 | d52687b809 |  |  |  |  |
-| reprise/l-1215 | c78e47779d |  |  |  |  |
-| reprise/mz-audit-noms-1219-v1 | 78075cd048 |  |  |  |  |
-| reprise/mz-faux-verts-1219 | 1dab563b81 |  |  |  |  |
-| reprise/mz-kette-bestaetigt-1219 | b4614f2e9c |  |  |  |  |
-| reprise/mz-schnell-1218 | 0d63f6b580 |  |  |  |  |
-| reprise/p-planspiel-ouverture-1219 | 6604788142 |  |  |  |  |
-| reprise/planspiel-keine-fakezahlen-1219 | 831948eac6 |  |  |  |  |
-| reprise/planspiel-korrektur-1216 | de39631b80 |  |  |  |  |
-| reprise/planspiel-live-1218 | 5e22ba214a |  |  |  |  |
-| reprise/planspiel-maquette-1215 | b9ff2007fb |  |  |  |  |
-| reprise/planspiel-vorladen-2-1219 | 20cf838212 |  |  |  |  |
-| reprise/planspiel2-hotfix-final-1219 | 0fb6eacd32 |  |  |  |  |
-| reprise/planspiel2-innen-visuel-1219 | f8c2e03643 |  |  |  |  |
-| reprise/planspiel3-cles-1219 | e40f0a9e05 |  |  |  |  |
-| reprise/planspiel3-cles-essai-1219 | 82b50fed20 |  |  |  |  |
-| reprise/pose-m-rollen-1218 | c7874cccb6 |  |  |  |  |
-| reprise/pose-m-rollen-mz-1218 | 45481e7282 |  |  |  |  |
-| reprise/quellen-null-2-1218 | fcea52f8a2 |  |  |  |  |
-| reprise/quellen-r2-kreuz-1219 | f489f5e9f1 |  |  |  |  |
-| reprise/quellen-r35-cron-1219 | 5c2e60654f |  |  |  |  |
-| reprise/quellen-reponses-1219 | d2bbaef3e3 |  |  |  |  |
-| reprise/recup-historique-1217 | b2c1fb1b57 |  |  |  |  |
-| reprise/rollen-a35bis-1218 | d83bebe6a0 |  |  |  |  |
-| reprise/rollen-inventar-ps3-1219 | 2e7e0cf223 |  |  |  |  |
-| reprise/rouges-planspiel-null-hotfix-1219 | e07bc4deec |  |  |  |  |
-| reprise/rouges-probe-fest-1219 | 76c580d24f |  |  |  |  |
-| reprise/selbst-audit12-garde-1219 | 810169697e |  |  |  |  |
-| reprise/selbst-d1-recht-1219 | a295d2a157 |  |  |  |  |
-| reprise/selbst-d2-stopp-deckel-1219 | d9b3d27627 |  |  |  |  |
-| reprise/selbst-d4-eigene-1219 | 6dc5a6266f |  |  |  |  |
-| reprise/selbst-vertretung-ende-a56-1219 | 1d469e04d3 |  |  |  |  |
-| reprise/tel-premium-t1-1215 | 8033465226 |  |  |  |  |
-| reprise/tel-premium-t2-1215 | 16c6df195a |  |  |  |  |
-| reprise/tel-premium-t3-1215 | 857a1ae4bb |  |  |  |  |
-| reprise/telefon-premium-lv-1215 | 1f141b8929 |  |  |  |  |
-| reprise/telefon-premium-t1-1215 | 8033465226 |  |  |  |  |
-| reprise/telefon-premium-t2-1215 | 16c6df195a |  |  |  |  |
-| reprise/terrain-app-reelle-1218 | 9d80f12be3 |  |  |  |  |
-| reprise/terrain-aus-octet-banc-f17-1219 | b6e9605869 |  |  |  |  |
-| reprise/terrain-namen-1219 | fcff095a6b |  |  |  |  |
-| reprise/v2-einstellung-1218 | 1d5cce59b4 |  |  |  |  |
-| reprise/v2-mz-d1-1218 | 04a67f68d9 |  |  |  |  |
-| reprise/v2-raccord-l6-1218 | ee056bbba6 |  |  |  |  |
-| reprise/v2-raccord-l7-1218 | b4d6821fb0 |  |  |  |  |
-| reprise/v2-raccord-ma-recette-1218 | 70b925367d |  |  |  |  |
-| reprise/v2-visuel-1219 | 0d782d31c9 |  |  |  |  |
-| reprise/v2-warum-1218 | 16b3b8ec31 |  |  |  |  |
-| reprise/vitesse4-1218 | 0bf5ad77a2 |  |  |  |  |
+| reprise/c2-int-audit-reste-1219 | bbb7ff732e | REMPLACÉE PAR reprise/c2-int-audit-reste-1219-b5@a5ebd876d5 | `merge-base --is-ancestor a5ebd876d5 essai e47cec2c41` = oui, cherry 0 ; lignes absentes 6/432 = reste.js/V2TerrainLeitung plus récents dans l'essai (datumFmt I163e) | A2 | 11:14Z |
+| reprise/c2-int-audit-reste-1219-49 | 5ac60c6b1b | REMPLACÉE PAR reprise/c2-int-audit-reste-1219-b5@a5ebd876d5 | b5 ancêtre de l'essai e47cec2c41 ; absentes 6/432, toutes réécrites plus tard dans l'essai (reste.js datumFmt) | A2 | 11:14Z |
+| reprise/c2-int-audit-reste-1219-99 | c4de02cbb0 | REMPLACÉE PAR reprise/c2-int-audit-reste-1219-b5@a5ebd876d5 | b5 ancêtre de l'essai e47cec2c41 ; absentes 6/432 (mêmes que -49) | A2 | 11:14Z |
+| reprise/c2-int-banc-croise-b-1219-tete3 | 4b1c880a52 | REMPLACÉE PAR reprise/pose-1218-n-essai@83688946a1 | 2 commits : 4675f9a9c0 = patch I145c (e6de13c931, dans l'essai) ; 4b1c880a52 doublon divergent d'I163 83688946a1 (ancêtre de l'essai e47cec2c41) ; c2-cles-2bis de l'essai plus récent | A2 | 11:14Z |
+| reprise/c2-int-ecran-choix-1219 | c9a22d4af1 | REMPLACÉE PAR reprise/c2-int-ecran-choix-1219-b5@08656f3e77 | b5 ancêtre de l'essai e47cec2c41, cherry 0 ; choixWelt.js réécrit après (518f694e9f I145, 6d76f35529 ziel-haus) → 43/53 lignes de l'ancienne version périmées | A2 | 11:14Z |
+| reprise/c2-int-fristen-fragil-1219b | 30497a3ea6 | DÉJÀ DEDANS | 45c5595f86, 8ec54390d1, 3ecfe388fe ancêtres de l'essai e47cec2c41 ; absentes 5/478 (kreuz-8-1 test, V2Fristen : versions plus récentes) | A2 | 11:14Z |
+| reprise/c2-int-maquette-1219 | aba8f1ac7f | DÉJÀ DEDANS | seul effet = `"concept:v2_faisable_1219": "an"` dans c2-maquette-choix.test.jsx : présent l.19 de l'essai e47cec2c41 (commentaire différent) | A2 | 11:14Z |
+| reprise/c2-int-pilot-branche-1219 | b109e9b51e | REMPLACÉE PAR reprise/c2-int-pilot-branche-1219-f5@679c417636 | -f5 ancêtre de l'essai e47cec2c41 (cherry 0) ; absentes 4/330 = PilotBranche/branche.js réécrits par la chaîne -f5 | A2 | 11:14Z |
+| reprise/c2-int-pilot-liste-1219-tete | 1fbfee022b | DOCS SEUL → ARCHIVER | plan.js/pilot-173-174 « à l'octet de 57ba54048d » (ancêtre de l'essai e47cec2c41) ; l'essai a dépassé (phase vorbereitung, MANUELL 4, wochen_ordnung) → appliquer le reverrait en arrière ; reste PILOT-PHASES.md = relevé périmé | A2 | 11:14Z |
+| reprise/c2-int-pilot-p3-1219 | 1bc4e599b6 | REMPLACÉE PAR reprise/c2-int-pilot-p3-1219-f5@781a050f80 | -f5 ancêtre de l'essai e47cec2c41 ; absentes 4/532 (PilotBranche 3, un commentaire de test) | A2 | 11:14Z |
+| reprise/c2-int-pilot-p3-1219-99 | ba9fa3e098 | REMPLACÉE PAR reprise/c2-int-pilot-p3-1219-f5@781a050f80 | -f5 ancêtre de l'essai e47cec2c41 ; absentes 2/204 | A2 | 11:14Z |
+| reprise/c2-int-pilot-plan-1219 | b271e51f76 | REMPLACÉE PAR reprise/c2-int-pilot-plan-1219-f5@ae5ba1f405 | -f5 ancêtre de l'essai e47cec2c41 (cherry 0) ; absentes 4/532 | A2 | 11:14Z |
+| reprise/c2-int-pilot-plan-1219-99 | 9d1bb88e56 | REMPLACÉE PAR reprise/c2-int-pilot-plan-1219-f5@ae5ba1f405 | -f5 ancêtre de l'essai e47cec2c41 ; absentes 2/204 | A2 | 11:14Z |
+| reprise/c2-int-sens-essai-n-1219 | b6c797dfe7 | REMPLACÉE PAR reprise/c2-int-sens-essai-n-1219-f5@fb8b7a4244 | -f5 ancêtre de l'essai e47cec2c41 ; absentes 4/532 | A2 | 11:14Z |
+| reprise/c2-int-sens-essai-n-1219-99 | 7498401325 | REMPLACÉE PAR reprise/c2-int-sens-essai-n-1219-f5@fb8b7a4244 | -f5 ancêtre de l'essai e47cec2c41 ; absentes 2/204 | A2 | 11:14Z |
+| reprise/c2-int-signalplan-cles-1219-tete | a3ef1e25d1494499e0ecee9211a041e013212b04 | REMPLACÉE PAR reprise/c2-int-signalplan-cles-1219-tete-0f@2e0c1e36ce | `merge-base --is-ancestor tete-0f essai(e47cec2c41)` = oui ; les 2 sujets a3ef/9cec dans l'essai ; SIGNALPLAN-CLES.md et c2-cles-2bis : l'essai a eu ces blobs puis les a modifiés (4faf86f1b4) | A3 | 11:06Z |
+| reprise/c2-int-solveur-reprise-1219 | ac84b42b1b3fa21f957254409d559b7b1922e068 | REMPLACÉE PAR reprise/c2-int-solveur-reprise-1219-tete2@f6c803fcf1 | `merge-base --is-ancestor tete2 essai` = oui ; sujet « C2-SOLVEUR-REPRISE (I52) » dans l'essai @f6c803fcf1 ; seul ≠ : audit-revue-1219.test.js (version de la tête) | A3 | 11:06Z |
+| reprise/c2-int-zwei-tabs-c2-1219-99 | de15df8d26accfe1864d40d3d2598fb902a5af6c | DÉJÀ-DEDANS | 8 fichiers : 5 identiques à l'essai, 3 (kanal/zweiTabs.js, fichenIndex, schalterManifest) = blobs déjà eus par l'essai puis modifiés (953e4d347d, 963fdb1710) ; c2-int-zwei-tabs-c2-1219-b5@3a768c2466 ancêtre de l'essai | A3 | 11:06Z |
+| reprise/c2-integration-1219 | 16d58517ddc772e434e12d484701a451a5469481 | REMPLACÉE PAR les lots reprise/c2-int-*-1219 (I136/I138, INTEGRATION-SUR-TETE.md), ex. c2-int-zyklus-pur-1219@4de29a5164, c2-int-solveur-1219@b6513e478f, c2-int-paie-jsx-1219@707a32b281 | 46 branches c2-int-* sur 63 ancêtres de l'essai (`merge-base --is-ancestor`) ; 61/92 sujets propres dans l'essai ; contrôle par motif : anfrageTor, v2_faisable_1219, KriseVerantwortlich (verantwortlich/), mitFristTag présents ; zyklus pur via kern/vertrag.js (7d2cd7fc6b) ; restent 3 commits propres = outil final.mjs + INTEGRATION-FINAL.md (inventaire périmé de la branche) | A3 | 11:06Z |
+| reprise/c2-inverse-reel-1219 | 221143c4ed7e2064dbe10fa1ae4864b71afa36ac | DÉJÀ-DEDANS | diff de 221143c4ed : 483/507 lignes ajoutées déjà dans l'essai ; inverse/*.js : blobs eus par l'essai puis modifiés (3809d328b4) ; écarts = fichenIndex/schalterManifest (régénérés) | A3 | 11:06Z |
+| reprise/c2-kontinuitaet-experte-1219 | 552a36ae5a8b70442344b2b9848d557e3fbc7994 | LIVRER (code, rebase → A5 après accord COORD2) | f4e5968ca5 : Kontinuitaet.jsx, kontinuitaet.js, 2 bancs, fiche concept-v2-kontinuitaet-experte-1219.md ABSENTS de l'essai ; 0/686 lignes présentes ; aucune branche c2-int/c2-seul ; clé concept:v2_kontinuitaet_experte_1219 AUS (n° 42 ALLUMAGE) — rebase sur l'essai (BueroEcht.jsx, V2Zwilling.jsx ≠) | A3 | 11:06Z |
+| reprise/c2-langsam-c1-1219 | a585afb311b3a1c0c34aa838971109777b8cc5c7 | LIVRER (docs/banc → A1) | banc c2-langsam-c1-1219 (langsam-c1-1219-chromium.test.js, _langsamC1.js, szenen.js) + audit/LANGSAM-C1.md ABSENTS de l'essai ; _langsam.js commun déjà eu (ed9d8ce895) ; 0 code d'app | A3 | 11:06Z |
+| reprise/c2-langue-1219 | 6697356a376fb8e40bc0006750d552dab4e3acdf | REMPLACÉE PAR reprise/c2-int-langue-1219@9b2f94d255 | c2-int-langue ancêtre de l'essai ; sujet « C2-LANGUE (I10) » dans l'essai @9b2f94d255 ; seul ≠ V2LageVoll.jsx (version plus récente de l'essai) | A3 | 11:06Z |
+| reprise/c2-langue-patches-1219 | d032535807719e70889fcdd79fe493aea18c8d2a | LIVRER (docs/banc → A1) | `git apply --cached --check` sur l'essai : lg-01 déjà posé (-R ok) ; lg-02, lg-03 non posés (0/1, 0/3 lignes) ; lg-04 (src/legacy/App.jsx, « Std. ») + lg-05 (banc rueckbau) s'appliquent, non posés — ATTENTION lg-04 touche App.jsx (fichier épinglé) : décision COORD2 ; tous indexés (INDEX-BESOINS-C1 n° 4-8 fac.) | A3 | 11:06Z |
+| reprise/c2-livraison-1219 | 6d358f42ddb90031cbb98e981639ae79741f5aed | ABANDON (relevé/docs périmé, raison en preuve) | LIVRAISON-C2.md + scripts/c2-livraison absents de l'essai ; remise du 18.12 22:45Z (ordre de fusion sur pose m) périmée : remplacée par compte2/A-LIVRER.md et INDEX-BESOINS-C1 (1219h @7b9dc25b17) | A3 | 11:06Z |
+| reprise/c2-lots-perdus-1219 | f3a584675abe4c9cd1ef748ad8ba313848b517a5 | DÉJÀ-DEDANS | branche du bus : ses 2 commits propres (46d40f5a5e, f3a584675a = scan I59 + 12 rapports d-R recopiés) ont leurs 14 fichiers sur le bus reprise/plan-1217 (13 blobs identiques ; LOTS-PERDUS.md présent, version suivante sur le bus) ; 0 code d'app | A3 | 11:07Z |
+| reprise/c2-manifeste-v2-1219 | 2cbe0c29005a106e6c99574d06c913aaf9d5c436 | REMPLACÉE PAR reprise/c2-besoins-i160i-1219@7423b8d06b (patch fp-00e, en file dans INDEX-BESOINS-C1 1219h n° 171) | INDEX : mv-01/mv-02 « sur n → fp-00 », fp-00 « REMPLACÉ par fp-00e » ; `apply --check` sur l'essai : mv-01/02 non posés (1/24, 0/33 lignes), fp-00e non posé (1/41) = en file ; mv-03 vise scripts/c2-allumage/pruefen.mjs absent de l'essai (dépend de c2-allumage-ordre-1219) | A3 | 11:07Z |
+| reprise/c2-maquette-1219 | e0241b4161f3f66dc588754cdd77d6950db8b3c4 | DÉJÀ-DEDANS | e0241b4161 (clé concept:v2_faisable_1219 dans la carte du banc c2-maquette-choix) : `git grep v2_faisable_1219` du banc dans l'essai = l.19 (posé par #149 choix-tor/01 aa0c92d489) | A3 | 11:07Z |
+| reprise/c2-mutation-bancs-1219 | 09c96b00c35a2a437bb8f45681a1b6b391802376 | REMPLACÉE PAR reprise/c2-int-mutation-bancs-1219@19e4b79c04 | c2-int-mutation-bancs ancêtre de l'essai ; sujet tip « C2-MUTATION-BANCS (I44) » dans l'essai ; branche ancêtre de c2-integration (reste = intégration, voir c2-integration-1219) | A3 | 11:07Z |
+| reprise/c2-paie-jsx-1219 | 907ad3d40cd0506448865ed545cb6e7e562a56b1 | REMPLACÉE PAR reprise/c2-int-paie-jsx-1219@707a32b281 | c2-int-paie-jsx ancêtre de l'essai ; sujet tip « C2-PAIE-JSX (I40) … l. N » dans l'essai @707a32b281 ; branche ancêtre de c2-integration | A3 | 11:07Z |
+| reprise/c2-patch-bloquant-m-1219 | d1805cee7b9a28324d62e2797482917d98a6b68e | DÉJÀ-DEDANS | `git apply --cached -R --check` sur l'essai : bm-01, bm-02, bm-04 = déjà posés ; bm-03 (gen-lookbehind) 83/85 lignes présentes ; INDEX : bm-01 « sans objet (déjà posé) » | A3 | 11:07Z |
+| reprise/c2-patch-nurselbst-1219 | a69aaedfac6d57b72f975fc54774ec8b11619d11 | REMPLACÉE PAR reprise/planspiel2-nurselbst-1218@9f6a7ec25c | nurSelbst posé autrement dans l'essai : 9f6a7ec25c (PLANSPIEL-2 · C2-SICHT-MA M1–M9) + 62b74d274a (F52 SICHT-MA : P1 kern.js, B1 berichte.js, L1a/L1b liste.js) ; `git grep -l nurSelbst` essai = 16 fichiers dont liste.js, sicht-ma-innen.test.js | A3 | 11:07Z |
+| reprise/c2-patchs-c1-defauts-1219 | 0800c4e91573938eb75080e97d6799db147932d2 | ABANDON (relevé/docs périmé, raison en preuve) | patch defauts-c1/01 (_paieCode.js de chiffres-einsatz) : INDEX « SANS OBJET sur 492ef8c0d9 (I130c) : chiffres-einsatz-1215 20/20 sur la tête nue » ; relevé périmé | A3 | 11:07Z |
+| reprise/c2-patchs-en-chaine-1219 | d22dca66a7c4ef031f87a59d2b485119e5002adb | ABANDON (relevé/docs périmé, raison en preuve) | relevé de chaîne sur n @e009364b97 périmé ; `apply --check` essai + INDEX : n2-01 déjà posé ; n2-02 et paie-jsx-n/1 (lageRechnenPort) SANS OBJET (C1 T4 lageWoche/lageErgebnis) ; n2-03 SANS OBJET (repris par C1) ; f55-signale = alternative de f55-01 déjà posé ; sql-correctifs-n 01-07 ABANDONNÉS (décision I151b, garde 570000) | A3 | 11:07Z |
+| reprise/c2-patchs-en-chaine-m-1219 | 3ab7c0b25ecd01c2c6a48aa4c627728172d798b4 | ABANDON (relevé/docs périmé, raison en preuve) | rapport de chaîne sur pose m @271ee913e1 (pose dépassée par n) ; paie-jsx-m/1 = doublon de pj-1/pj-t4 (lageRechnenPort SANS OBJET sur n) ; sql-correctifs-m/01m en conflit sur l'essai (sql-correctifs abandonnés I151b) ; langue-patches-m/06 HORS INDEX = variante m de lg-05, suit la décision lg-04 (App.jsx) | A3 | 11:07Z |
+| reprise/c2-patchs-js-1219 | 9822f93cfb9fe594af57859fa6762a94e5cc2c95 | LIVRER (docs/banc → A1) | `apply --check` sur l'essai : js-02, js-03b, js-04 déjà posés (-R ok) ; js-01/05/06/07 : lignes déjà présentes (2/2, 4/4, 6/7, 2/3) ; js-03 remplacé par 03b ; RESTE js-08 (dossier R6 : ordre Vernetzung orphelin → zwilling_auftrag_nein) NON posé (`git grep zwilling_auftrag_nein speicher.js` essai = 0), indexé n° 16 ; + bancs js-correctifs/bancs/*.test.js | A3 | 11:09Z |
+| reprise/c2-patchs-langsam-1219 | 2afa5af7ce91f79ab9ef7aa67c63550ffd2d1321 | LIVRER (docs/banc → A1) | `apply --check` essai : P1-garde-puls, P7-krise-cache s'appliquent (non posés, 0/6, 0/12) ; P2-ausfuehrung-import non posé (0/23, conflit → à recaler) ; P1-stadt-vorladen REMPLACÉ par VITESSE 4 perf:planspiel_vorladen_1219 (626f2f3ac1, PlanspielTor intouché) ; P4/P5 → variantes langsam-n/P4n, P5n, ls-p5n (index) ; P3 « NE PAS POSER » ; mesures/*.json = preuves. ATTENTION P7 touche ansicht/krise/uebung.js (krise reste OFF) | A3 | 11:09Z |
+| reprise/c2-patchs-pose-n-1219 | e038b136e676c2da8b046017a0374f5c409fa0c0 | DÉJÀ-DEDANS | `apply -R --check` essai : pn-01 (R2 nenner) et pn-02 (R3 tranche) déjà posés ; pn-03 F50 : 91/109 lignes + banc c2-f50-buero-garde-1219.test.js présent dans l'essai ; pn-04 = lignes BEKANNT du banc c2-recette-pose-n (suit c2-recette-pose-n-1219) | A3 | 11:09Z |
+| reprise/c2-patchs-sql-1219 | 9e19230f4c7cd34f21138694d19f79191e94cfa7 | DÉJÀ-DEDANS | migrations posées sous d'autres numéros : `git ls-tree essai supabase/migrations` → 20261218595000_v2_dossier_grund, 595100 r10, 595200 l2, 595300 ueberwachung_puls, 595400 marken_serverzeit, 595600 frist_vorwaerts (= sql-01…05, 07) ; bancs c2-patchs-sql/* déjà dans l'essai ; sql-06 (F49 B K1, 506205) ABANDONNÉ (INDEX, décision I151b) | A3 | 11:09Z |
+| reprise/c2-petits-correctifs-1219 | b7684880d07d7db63aa3bf5459d8cd4fec6713d2 | LIVRER (docs/banc → A1) | commit propre b7684880d0 hors intégration : patchs zielUebung-sucheFuer.patch + ziel-haus-1219-exclusion.patch — `apply --check` essai : les 2 s'appliquent, non posés (0/2, 0/2) ; l'essai garde l'exclusion de zielUebung.js (eec009d603) ; INDEX §4 n° 3-4 | A3 | 11:09Z |
+| reprise/c2-pilot-branche-1219 | 00d2f3c3b2fb4cf74d635ac18204a82d8b0e3495 | REMPLACÉE PAR reprise/c2-int-pilot-branche-1219-f5@679c417636 | c2-int-pilot-branche-1219-f5 ancêtre de l'essai ; sujet « C2-PILOT-BRANCHE (F36) » dans l'essai ; branche ancêtre de c2-integration | A3 | 11:09Z |
+| reprise/c2-pilot-p3-1219 | cc7e048099adf773688929bdf9f0abf6ffccd432 | REMPLACÉE PAR reprise/c2-int-pilot-p3-1219-f5@781a050f80 | c2-int-pilot-p3-1219-f5 ancêtre de l'essai ; cc7e048099 : 209/219 lignes présentes (p3Messung.js 62/64, pilot-p3-1219.test 108/114, PilotBranche 4/5) ; 0f8d32e736 = note WIP « interrompu » | A3 | 11:09Z |
+| reprise/c2-pilot-validierung-1219 | e70ee156d47ae3fa2b870112ceb3a9bd052fd905 | ABANDON (doublon de B K1 550000, interrompu par son auteur, aucune migration) | seul commit propre e70ee156d4 = note compte2-notes/C2-PILOT-VALIDIERUNG.md « interrompu, doublon de B K1 550000 » ; contre-vérif C2-B : ABANDONNÉE | A3 | 11:09Z |
+| reprise/c2-preuves-lignes-1219 | 7e1f4c007c75169255c9e0dd587c8472f78b6caf | REMPLACÉE PAR reprise/c2-int-preuves-lignes-1219@567d5a5245 | c2-int-preuves-lignes ancêtre de l'essai ; sujet tip « C2-PREUVES-LIGNES (I53) 2e passage » dans l'essai ; branche ancêtre de c2-integration | A3 | 11:09Z |
+| reprise/c2-preuves-registre-n-1219 | 70aa71a330224fa49caae97f1314974cb7ec5b52 | ABANDON (relevé/docs périmé, raison en preuve) | 3 commits propres au-dessus de c2-bancs-uniques (verdict à part) : registre/01-fiches-profil = INDEX « SANS OBJET : lignes Profil posées par C1 (276014a48f) » ; 81362de58b (audit06 IMPORTIERT) sans objet : l'essai a réécrit audit06-1219.test.js (plus d'assertion includes(wahrheit06), 9b5fb068a3) ; 70aa71a330 = registre --tests mesuré sur une n dépassée | A3 | 11:09Z |
+| reprise/c2-prod-l-chaine-1219 | f6f35ce866478eaff8ce3525a0b4a51d51f27ef9 | ABANDON (relevé/docs périmé, raison en preuve) | 1 commit propre : audit/PROD-L-CHAINE.md + copie de banc .txt (absents essai et bus) = preuve de chaîne sur l'ancienne prod f2434b4a77 (pose l) ; prod actuelle a4592778f0, patchs 04l/05l remplacés (migrations 595300/595400 dans l'essai) — relevé périmé | A3 | 11:11Z |
+| reprise/c2-r10-503600-1219 | e5598fdc1521e9d2c6fe6d6c3292b4ca7f390d4f | DÉJÀ-DEDANS | seul commit propre hors intégration e5598fdc15 : sujet « F55 C2-R10-503600 » dans l'essai ; 13/14 lignes ajoutées présentes (g6-inverse-gardes 1/2 = ligne réécrite depuis) | A3 | 11:11Z |
+| reprise/c2-raccords-c1-1219 | 9c68d4e0bcde037f708f99150c317b397a438e6f | LIVRER (docs/banc → A1) | 7 patchs raccords-pose-n : rc-04 posé (banc besoin-i120-signale-audit12 dans l'essai), rc-22 posé (markenAusSpuren dans signale.js), rc-19 posé autrement (neuBewertung168 via 168-purete), rc-40 posé autrement (mitAudit104 dans tagesbericht/index.js), rc-21 DOUBLON (signal-eintraege-1219 présent) ; RESTENT rc-27 (zusatz Führerscheine : `git grep fuehrerscheineMit` = 0) et rc-45 (appStand relecture : `git grep relesenStempeln` = 0), non posés, en conflit sur l'essai (zusatz.js, QuellenBand.jsx) → à recaler | A3 | 11:11Z |
+| reprise/c2-rahmen-importeur-1219 | de3b7d3f550432b5a87cf6102de6dabf7e16e750 | REMPLACÉE PAR reprise/rollen-recht3-1219@851bcfdac6 | banc rahmen-audit08 corrigé dans l'essai par #254 (d3a0217aac « rahmen-audit08 : union des deux gardes ») ; la remplaçante c2 c2-seul-rahmen-audit08 438332cb79 non posée (0/19) et inutile | A3 | 11:11Z |
+| reprise/c2-recette-an-1219 | a256184cca02ec0f3ff6543f197026c8a0f97dc2 | REMPLACÉE PAR reprise/c2-seul-recette-an-1219b@eb0ae112e9 | c2-seul-recette-an-1219b ancêtre de l'essai ; banc c2-recette-an-1219-chromium 198/201 lignes présentes ; 8d813bc928 (« Berliner Zeit ») déjà dedans (-R ok) ; code V2ZeitBand/zeit (déjà dedans selon C2 I116) | A3 | 11:11Z |
+| reprise/c2-recette-n-plus-1219 | 2f906ad83d172b96a54f2f1b419e4e25ca1eea49 | ABANDON (relevé/docs périmé, raison en preuve) | recettes visuelles d'essais arrêtés (essai-n-plus d0fb2150d5, n e1a1bffb40, 436faa2846) : 40b1b73db8, 8dd2eedc7f, 2f906ad83d absents (0/361, 0/126, 0/37) ; §A C2 I116 « ABANDONNÉE : recette de l'essai essai-n-plus (arrêté) » ; les commits ROUGES-POSE-N inclus sont jugés avec c2-rouges-pose-n-1219 | A3 | 11:11Z |
+| reprise/c2-recette-pose-n-1219 | 4985ee251781ed33724d723a3bbfecaf084b0e13 | ABANDON (relevé/docs périmé, raison en preuve) | audit/RECETTE-POSE-N-ESSAI.md déjà sur le bus (blob identique) ; _c2-recette-an-namen.js identique à l'essai ; reste le banc c2-recette-pose-n-1219-chromium (liste BEKANNT liée à la tête 436faa2846, dépassée) — la recette AN est couverte par c2-seul-recette-an-1219b (dans l'essai) | A3 | 11:11Z |
+| reprise/c2-relecture-c1-pose-l-1219 | 5bc46b40ed0928b9be98742181d7949bad856685 | DÉJÀ-DEDANS | audit RELECTURE-C1-POSE-L.md sur le bus (identique) ; bancs src/__tests__/c2-relecture-pose-l/{geld-sicht-relecture,relecture-pose-l-pglite}.test.js présents dans l'essai (version plus récente, da0351a8bd) | A3 | 11:11Z |
+| reprise/c2-relecture-c1-pose-m-1219 | 339e7515dd00f2f9ebba816c7417625ce17bea5b | DÉJÀ-DEDANS | audit RELECTURE-C1-POSE-M.md sur le bus (identique) ; bancs c2-relecture-pose-m/{relecture-pose-m-pglite,relecture-pose-m}.test.js présents dans l'essai (da0351a8bd, f1b882a9d6) | A3 | 11:11Z |
+| reprise/c2-relecture-c2-ecrans-1219 | cb443739d7834ed3fbfad9ad612f6763a87f6fe3 | REMPLACÉE PAR reprise/c2-int-relecture-c2-ecrans-a-1219@3574b35f5f (+ -b@f0742cb453, -c@3828a7a653) | les 3 branches c2-int-relecture-c2-ecrans-a/b/c ancêtres de l'essai ; sujet tip cb443739d7 dans l'essai ; branche ancêtre de c2-integration | A3 | 11:11Z |
+| reprise/c2-relecture-c2-ecrans-ba1-1219 | 80dcd56a6f11b162b8b23b92523c5d398c783676 | REMPLACÉE PAR reprise/c2-seul-audit-10-4-1219@bbe613d570 | c2-seul-audit-10-4-1219 ancêtre de l'essai ; B-A1 (mitFristTag, jour de Berlin) présent dans l'essai : `git grep mitFristTag` → audit104/HeuteZuerst.jsx, suite.js, audit-10-4-suite.test.jsx ; contre-vérif C2-B idem (§0.ter) | A3 | 11:13Z |
+| reprise/c2-relecture-c2-moteurs-1219 | 27146516437c14bdddbfef947819140c4292f651 | REMPLACÉE PAR reprise/c2-int-relecture-c2-moteurs-1219@88fec797d0 | c2-int-relecture-c2-moteurs ancêtre de l'essai ; sujet tip « C2-RELECTURE-C2-MOTEURS (I25) » dans l'essai ; branche ancêtre de c2-integration | A3 | 11:13Z |
+| reprise/c2-relecture-delta-n-1219 | 2e03e0c140d39bbf1907de0352b4544bb8a4d393 | REMPLACÉE PAR reprise/c2-corrige-delta-n-1219b@dbe81d06cb (en file, I175) | 2e03e0c140 (relecture D-1/D-2/D-3 + 2 bancs it.fails + RELECTURE-DELTA-N.md) absent essai et bus ; la correction c2-corrige-delta-n-1219b porte zwilling/__tests__/relecture-delta-n-1219.test.jsx et _graph-alt (cherry +3, pas encore dans l'essai) ; patch delta-n/d1 « NE PAS POSER » (INDEX) ; le banc D-1 pilotbranche/relecture-delta-n reste à reprendre avec la correction D-1 (CORRECTIONS-AUDIT A45) ; commits ROUGES-POSE-N inclus : voir c2-rouges-pose-n-1219 | A3 | 11:13Z |
+| reprise/c2-relecture-migrations-m-1219 | 92e63d7935106ec0e1f57c2368fed276c53451cd | DÉJÀ-DEDANS | audit RELECTURE-MIGRATIONS-M.md sur le bus (identique) ; banc src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js présent dans l'essai (db527c919e) | A3 | 11:13Z |
+| reprise/c2-relecture-pose-m-final-1219 | f43681aa06fcb41ad4c3a64979d1bd8cdf748ce6 | DÉJÀ-DEDANS | audit RELECTURE-POSE-M-FINAL.md sur le bus (identique) ; bancs c2-relecture-pose-m-final-1219/{gefahr-gleich-angeklebt,stil-ohne-schluessel}.test.js présents dans l'essai (a0286a3e32, cff1236f3d) | A3 | 11:13Z |
+| reprise/c2-relecture-pose-n-1219 | 0697a99276888ef305a330ae646b18715d0266e5 | LIVRER (docs/banc → A1) | RELECTURE-POSE-N.md sur le bus ; 3 bancs sur 4 dans l'essai (b-k1, quellen-h, v2-g5) ; ABSENT : src/__tests__/relecture-pose-n-1219/p-a-probe-netzdeckel.test.js (bug P-A : la Probe garde un plafond Netz levé par le serveur, 2 it.fails) — aucun correctif P-A trouvé dans le log de l'essai ; à corriger avant planspiel:pupitre_probe_1218 | A3 | 11:13Z |
+| reprise/c2-relecture-sql-c2-1219 | c7795625ac690741586f290c216f6560484e690a | REMPLACÉE PAR reprise/c2-int-relecture-sql-c2-1219@59e178f261 | c2-int-relecture-sql-c2 ancêtre de l'essai ; sujet tip « C2-RELECTURE-SQL-C2 (I35) » dans l'essai ; branche ancêtre de c2-integration | A3 | 11:13Z |
+| reprise/c2-relecture-vague6-1219 | e319c59dc6769e2a141a03ecc104b11762f22312 | DÉJÀ-DEDANS | v6-01 (innenMotor : autopilotStufen/netzVerlauf/schalter) présent : `git grep "Stufen des Autopiloten" innenMotor.jsx` = l.46 ; v6-03 INDEX « sans objet (déjà posé) » (cible paie : non ouverte) ; v6-02 = banc it.fails du défaut corrigé par 03 (obsolète) ; rapports RELECTURE-VAGUE6.md / V6-QUALIFIER.md = relevés de la n c66236039a | A3 | 11:13Z |
+| reprise/c2-reprise-mutation-bancs-1219 | c66cbd69e703f5f34e043681299cdf7b27fd29d5 | REMPLACÉE PAR reprise/c2-int-mutation-bancs-1219@19e4b79c04 | c66cbd69e7 = fusion (parents 0418cfbc29 + 09c96b00c3) sans fichier propre ; 09c96b00c3 cherry-pické dans c2-int-mutation-bancs (ancêtre de l'essai) | A3 | 11:13Z |
+| reprise/c2-reprise-profil-double-1219 | e6cbdb62ced5b4b2780fe6e576bfe89377a51709 | DÉJÀ-DEDANS | `git cherry essai e6cbdb62ce e6cbdb62ce^` = « - » (même patch-id dans l'essai) | A3 | 11:13Z |
+| reprise/c2-rouges-base-1219 | aaa9e835d5c0e40ef8ea14c8967ffe54de12b370 | REMPLACÉE PAR reprise/c2-int-rouges-base-a-1219@89098e31c3 (+ -b@9ef58bdac2) | c2-int-rouges-base-a/b ancêtres de l'essai ; sujet tip aaa9e835d5 dans l'essai ; branche ancêtre de c2-integration | A3 | 11:13Z |
+| reprise/c2-rouges-essai-2-1219 | e13d190143304e59fdcdaf5703036b3c67661e1e | REMPLACÉE PAR reprise/c2-seul-ziel-haus-1219@51f661bda0 | code de e13d190143 = ziel/voreinstellung.js (même diff que 51f661bda0, contre-vérif C2-B) ; `git cherry essai c2-seul-ziel-haus-1219` = 0 « + » ; le reste = recalages de bancs pour ESSAI-N-PLUS 2 (essai arrêté) et c2-integration (voir sa ligne) | A3 | 11:13Z |
+| reprise/c2-rouges-n2-neufs-1219 | 31288db696205d35d6fb91836f78db9d11ed9da3 | ABANDON (relevé/docs périmé, raison en preuve) | rn2-01 INDEX « SANS OBJET : C1 A8 (1d5ee818ea) a réépinglé ergebnis-1218 ① — remplacé par eg-01 » ; rn2-02 (506300 PT409) = DOUBLON de 20261219640000_v2_kein_40001 (présente dans l'essai), partie 506301 portée par rn-02d (c2-aus-octet-global) ; relevé des rouges d'une n dépassée | A3 | 11:13Z |
+| reprise/c2-rouges-pose-n-1219 | 85864e4dd99b1a9158edb04058056fd03379b461 | REMPLACÉE PAR reprise/c2-int-rouges-base-a-1219@89098e31c3 | ROUGES-POSE-N (c) 3d3b1fbb41 contenu dans c2-int-rouges-base-a (ancêtre) ; (f) 293dc7cde2/1b0bcb74f4 : sujets dans l'essai ; dddd250cef sans objet (arête ressourcen → personal admise : architektur-16-1-2.test l.80, ARCHITEKTUR-16 l.29) ; maxalter-band posé par 374d95f630 (besoins/integration/maxalter-band/01) ; warum-fahrten « déjà vert » (c2-seul-rouges-pose-n-1219b dfab360023) | A3 | 11:13Z |
+| reprise/c2-rouges-poses-pures-1219 | 2d4293adfa5198083c298d29cd2df1e8c3636942 | REMPLACÉE PAR reprise/c2-int-rouges-base-a-1219@89098e31c3 | useC2Quellen.js « sans ligne ajoutée » fait par 3d3b1fbb41 (contenu dans c2-int-rouges-base-a, ancêtre ; essai l.142 imports en fin de dernière ligne) ; rpp-01, rpp-02, rpp-04 INDEX « SANS OBJET (repris par C1) » ; rpp-03 (banc chiffres-einsatz f16) en conflit, couvert par 3d3b1fbb41 « chiffres-einsatz-1215 ⑤ » | A3 | 11:13Z |
+| reprise/c2-rouges-tete-2-1219 | f413f54134c911eb9d38c30d8e30e99d358ff311 | REMPLACÉE PAR reprise/plan-1217@29e2c5e056 (patch choix-tor/01, posé dans l'essai aa0c92d489 #149) | faisable (I51) remplacé par #149 choix-tor/01 (anfrageTor seule entrée) posé ; rt2-01 (appFaul hors kern) INDEX « SANS OBJET : C1 garde appFaul dans kern (926377d969, sans react) » | A3 | 11:13Z |
+| reprise/c2-rueckweg-fiches-1219 | 642784811dcc67ef92e3afb368617c2f387a4e1a | LIVRER (docs/banc → A1) | fiches touchées conformes dans l'essai (4/4 avec Empfehlung + Rückweg ; fix-planspiel-namen-recht / fix-quellen-widerspruch / fix-schluss-veraltet ont Empfehlung + Rückweg + Profil → rf-01 inutile) ; rf-02 « NE PAS POSER » ; RESTE fe-01 (fiches-empfehlung/01) : concept-v2-audit-terrain-1218.md sans ligne « Empfehlung » dans l'essai, `apply --check` passe — proposition à valider (V2-TERRAIN) | A3 | 11:13Z |
+| reprise/c2-saut-m-vers-n-1219 | 68b2b68a71 | DOCS/BANC SEUL → LIVRER | 16 fichiers (relevé I118 + bancs-saut-m-n + besoins/saut-m-n) absents de l'essai e47cec2c41 ; `git apply --cached --check` saut-m-n/01 et /02 PASSE sur l'essai = non posés ; 20261218581001 absent de supabase/migrations → migration : COORD2 seul | A4 | 11:11Z |
+| reprise/c2-sens-essai-n-1219 | 16a26fc6fb | DOCS SEUL → ARCHIVER | relevé I67/I72 pris sur ESSAI-N-PLUS 7e0e41d19a (périmé) ; merge-tree essai : 73 conflits ; 85 fichiers déjà à l'octet dans l'essai ; patch 3 porte-zwilling = copie plus récente dans c2-bancs-uniques-1219 (INDEX #38) ; cibles 2.75rem (zugang) remplacées par 9f027c75d4 + c2-seul-zugang-daumen-1219@05f065336b (dans l'essai). NB : Kontinuitaet.jsx/kontinuitaet.js absents de l'essai → voie c2-kontinuitaet-experte-1219 | A4 | 11:11Z |
+| reprise/c2-seul-403-relance-n2-1219c-39 | 63ff77d453 | REMPLACÉE PAR reprise/c2-seul-403-relance-n2-1219c@4fd7345187 | même lektionSchalter.js + fiche concept-v2-lektion-revision-1219 (variante sur 39748265ab) ; -1219c plus récente (I170 09:14Z), §A « LIVRER » ; lektionSchalter.js absent de l'essai → -1219c en file | A4 | 11:11Z |
+| reprise/c2-seul-a61-reste-1219 | e4fa953efb | À LIVRER | essai e47cec2c41 : aus-octet-global-1219.test.js l.63 `const LOHN = /…/` SANS /i et l.72 parcourt src/modules/lohn (LohnAusgleichHinweis.jsx lisible) ; branche : /i + dossier lohn non parcouru + porte A61 (namen-releve, recette-an, aus-octet) ; besoins/I157e 01 mz + 01 planspiel : apply --check PASSE (non posés) ; merge-tree essai PROPRE (9 fichiers) | A4 | 11:11Z |
+| reprise/c2-seul-allumage-21-paie-1219 | 906c964c57 | REMPLACÉE PAR reprise/c2-seul-zwilling-echt-zugang-1219@c8813ae550 | zugang ancêtre de l'essai ; blob allumage-21.test.jsx de l'essai = bac55743a6 = celui de zugang (PAIE_NAME ×4 + vi.mock par nom I164g) ; §A 08:33 « CADUQUE » | A4 | 11:11Z |
+| reprise/c2-seul-allumage-rejeu-2-1219 | ef2978dfca | DOCS/BANC SEUL → LIVRER | outil scripts/c2-allumage/simulation*.mjs + résultats 813997e1de + ALLUMAGE-SIMULATION-N.md + sections « Sichtbar » de 5 fiches : 23 fichiers, 0 ligne présente dans l'essai ; patch allumage-ecrans/01 SANS OBJET (3f95ea3634 dans l'essai) | A4 | 11:11Z |
+| reprise/c2-seul-allumage-simulation-1219 | 4c53a73371 | REMPLACÉE PAR reprise/c2-seul-allumage-rejeu-2-1219@ef2978dfca | `git merge-base --is-ancestor` simulation → rejeu-2 = oui (même outil, résultats plus récents) | A4 | 11:11Z |
+| reprise/c2-seul-audit-10-4-1219b | 102cf1cfe6 | DÉJÀ DEDANS | 4cf7d4cb31 ancêtre de l'essai ; les 2 commits restants = générés (fichenIndex, schalterManifest) ; l'essai porte la fiche concept-v2-audit-10-4-suite-1219 et `"concept:v2_audit_10_4_suite_1219":true` dans fichenIndex.json (générés refaits par script) | A4 | 11:11Z |
+| reprise/c2-seul-aus-octet-global-1219 | 7481e1b39c | REMPLACÉE PAR reprise/c2-seul-aus-octet-global-1219-tete@e43327a4f1 | -tete (05:35, après 05:24) ancêtre de l'essai ; -essai@3e8272d8cf aussi dedans (#205-bis) | A4 | 11:11Z |
+| reprise/c2-seul-bancs-froids-1219 | c480842cd4 | ÉCARTÉE (abandonnée par C2 06:07Z : P-49 826b06371e posé à sa place) | 826b06371e et I163 83688946a1 (fiche/liste ma-sicht) ancêtres de l'essai ; PRETS c2 06:07 « n'est PAS à poser » | A4 | 11:11Z |
+| reprise/c2-seul-einmal-1219 | d4a4da78dc | REMPLACÉE PAR reprise/c2-int-einmal-pur-1219@d01a9746c8 | d01a9746c8 ancêtre de l'essai ; l'essai porte 471fae5c0a « C2-EINMAL-PUR (I56) : einmal-1219 ne charge plus la paie » + garde « zéro lohn » d01a9746c8 ; einmal-1219.test.js de l'essai = version plus récente (I44 mutations) | A4 | 11:12Z |
+| reprise/c2-seul-epingles-1219 | 63cd7c2ead | REMPLACÉE PAR reprise/c2-seul-epingles-1219-tete@cb60fced42 | cb60fced42 (P-33/#278, générateur _montagesFremd) ancêtre de l'essai ; §A : « remplace 63cd7c2ead » | A4 | 11:12Z |
+| reprise/c2-seul-faux-vert-a61-1219 | f3a846edb8 | DOCS/BANC SEUL → LIVRER | audit FAUX-VERT-A61.md + A61-112.txt + RELAIS + besoins/I146b/chromium-garde.patch : 5 fichiers absents de l'essai ; `git apply --cached --check` chromium-garde.patch PASSE sur e47cec2c41 ; _chromium.js de l'essai : 0 « a61Wache/__a61Leer » (garde A61 commune absente). Suite : c2-seul-a61-final-1219@90c1e68a62 (hors essai) | A4 | 11:12Z |
+| reprise/c2-seul-i161g2-1219 | 4eb3e4ba3c | REMPLACÉE PAR reprise/c2-seul-i161g-1219c@0f28f93f8d | 0f28f93f8d ancêtre de l'essai ; l'essai porte bb8e8fc927 « I161g (A') : I161f et I161g réunis » ; rechteUngelesen.js de l'essai = version réunie (fix:v2_mz_rechte_ungelesen_1219) | A4 | 11:12Z |
+| reprise/c2-seul-i163d-1219 | 8d26d30218 | DÉJÀ DEDANS | patch besoins/I163d/01 en 3 voies sur l'essai : 0 fichier changé ; fix:v2_ueberwachung_datum_1219 dans V2Ueberwachung.jsx/modell.js/schalter.js + fiche de l'essai (posé par raccord-i163d-1219@0be600e355, ancêtre) ; reste = LISEZ-MOI | A4 | 11:12Z |
+| reprise/c2-seul-keine-paie-jsx-1219 | d5fd5ad957 | REMPLACÉE PAR reprise/c2-seul-keine-paie-jsx-492@7077bda172 | 7077bda172 ancêtre de l'essai ; l'essai porte ad8daed93a « I135 : V2Pilot coupé de fixProfileSicht1216 » ; meineProfileRein.js + _reinheitJsx.js identiques à l'octet | A4 | 11:12Z |
+| reprise/c2-seul-liste-karte-1219 | cd916448cb | REMPLACÉE PAR reprise/dossier-lage-aus-1219@3860bdfab2 | #296 (liste-karte 2 écarts C1 nommés) ancêtre de l'essai ; §A I158d « DÉJÀ RÉGLÉ par #296, ne pas poser » ; merge-tree essai : conflit liste-karte-1219.test.js | A4 | 11:12Z |
+| reprise/c2-seul-ma-nur-id-1219 | b6f50214cd | REMPLACÉE PAR reprise/c2-seul-sicht-ma-nur-ich-tete-1219@c289c74294 | décision C1 05:18Z : une seule clé ma:sicht_nur_ich_1219 ; c289c74294 ancêtre de l'essai ; essai : zwillingMa/quellen.js l.163 filtre faellige par nurIch, meineSchicht.js l.45 et bestaetigung/logic.js l.453 sous nurIchAn (I157d) ; maNurId1219.js volontairement absent | A4 | 11:12Z |
+| reprise/c2-seul-ma-nur-id-1219-prod | d676a51701 | REMPLACÉE PAR reprise/c2-seul-sicht-ma-nur-ich-tete-1219@c289c74294 | décision C1 05:18Z : une seule clé ma:sicht_nur_ich_1219 ; c289c74294 ancêtre de l'essai ; essai : zwillingMa/quellen.js l.163 filtre faellige par nurIch, meineSchicht.js l.45 et bestaetigung/logic.js l.453 sous nurIchAn (I157d) ; maNurId1219.js volontairement absent ; besoins/I157/01-02 (maNurIdAn) remplacés par besoins/I157d (dans l'essai) | A4 | 11:12Z |
+| reprise/c2-seul-ma-nur-id-1219-prod2 | ab65da685c | REMPLACÉE PAR reprise/c2-seul-sicht-ma-nur-ich-tete-1219@c289c74294 | décision C1 05:18Z : une seule clé ma:sicht_nur_ich_1219 ; c289c74294 ancêtre de l'essai ; essai : zwillingMa/quellen.js l.163 filtre faellige par nurIch, meineSchicht.js l.45 et bestaetigung/logic.js l.453 sous nurIchAn (I157d) ; maNurId1219.js volontairement absent ; besoins/I157/01-02 : conflit 3 voies sur l'essai (meineSchicht.js, logic.js déjà sous nurIchAn) | A4 | 11:12Z |
+| reprise/c2-seul-ma-nur-id-1219-tete | 7fc159a50d | REMPLACÉE PAR reprise/c2-seul-sicht-ma-nur-ich-tete-1219@c289c74294 | décision C1 05:18Z : une seule clé ma:sicht_nur_ich_1219 ; c289c74294 ancêtre de l'essai ; essai : zwillingMa/quellen.js l.163 filtre faellige par nurIch, meineSchicht.js l.45 et bestaetigung/logic.js l.453 sous nurIchAn (I157d) ; maNurId1219.js volontairement absent ; auteur « Claude » | A4 | 11:12Z |
+| reprise/c2-seul-ma-optionen-maxalter-1219 | ac14b73ca9 | REMPLACÉE PAR reprise/c2-seul-ma-optionen-1219b-tete@ee3c5031f0 | ee3c5031f0 ancêtre de l'essai (ma-optionen-1219.test.jsx : 22/22 lignes présentes) ; maxalter-band réglé dans l'essai par 374d95f630 « patch besoins/integration/maxalter-band/01-tete-5943522338 » | A4 | 11:13Z |
+| reprise/c2-seul-migrations-aller-retour-1219 | 7c628ec2f3 | DOCS/BANC SEUL → LIVRER | le banc PGlite aller-retour est dans l'essai, mais la suite 7c628ec2f3 (contre-épreuve gegenprobe/ 506200…506206 + inverses figés, besoins/I151b LISEZ-MOI + 3 patchs « ABANDONNÉ ») : 19 fichiers absents ; merge-tree essai PROPRE (19 ajouts) ; 0 migration réelle (copies figées sous src/__tests__) | A4 | 11:13Z |
+| reprise/c2-seul-pilot-173-174-1219 | 229583a884 | ÉCARTÉE (refus C1 07:45Z : doublon de b3ccc7f817) | b3ccc7f817 ancêtre de l'essai ; pilot/plan.js de l'essai : 2 × « rechnungen_echt_1219 » | A4 | 11:13Z |
+| reprise/c2-seul-pilot-fiches-1219 | 65008aeed5 | REMPLACÉE PAR reprise/c2-int-pilot-plan-1219-f5@ae5ba1f405 | ae5ba1f405 ancêtre de l'essai (chaîne pilot #207) ; §A « I107 ④ arrêté, ne pas poser » ; fiches audit-12 / auftrag-ein-fakt et scripts/c2-fichen/pruefen.mjs de l'essai = versions plus récentes (règle auteur COORD) | A4 | 11:13Z |
+| reprise/c2-seul-preuves-n-1219 | b8e7897129 | DOCS SEUL → ARCHIVER | listes --tests mesurées sur la tête 436faa2846 (~03:30Z) : périmées pour un registre sur l'essai e47cec2c41 (à re-mesurer au moment du registre) ; 3 bancs retirés (liste-karte, ma-optionen, tafel) depuis réglés ; patch 01 fiches « sans objet » (dit par la branche) | A4 | 11:13Z |
+| reprise/c2-seul-prod-maecht-1219 | ce11361ca6 | DOCS/BANC SEUL → LIVRER | correctif 37181e7807 ancêtre de la prod b1eebe51f3 ET de l'essai ; le banc reproducteur prod-maecht-1219-chromium.test.jsx + audit PROD-MAECHT.md absents de l'essai (merge-tree PROPRE, 2 ajouts) → garde de non-régression | A4 | 11:13Z |
+| reprise/c2-seul-rahmen-audit08-1219 | 438332cb79 | DÉJÀ DEDANS | essai : rahmen-audit08-1219.test.js l.106-107 nomme les importeurs permis reelSchalter.js / reelWelt.js (#254 851bcfdac6 « union des deux gardes ») ; fiche concept-v2-ziel-rahmen-1219 de l'essai : Rückweg déjà corrigé | A4 | 11:13Z |
+| reprise/c2-seul-rouges-anciens-1219 | 432c7e6c8a | REMPLACÉE PAR reprise/c2-seul-zugang-preuve-1219@61754e8d81 | 61754e8d81 (I177b) et -tete 80720db4fd ancêtres de l'essai ; c2-zugang-1219-chromium.test.jsx de l'essai porte la scène lageEcht (2 occurrences), prouvé sans paie | A4 | 11:13Z |
+| reprise/c2-seul-rouges-droits-1219 | 92b939dfd7 | DÉJÀ DEDANS | `git merge-base --is-ancestor 92b939dfd7 e47cec2c41` = oui (fusion 490e158f73) ; git cherry = 0 | A4 | 11:13Z |
+| reprise/c2-seul-rouges-pose-n-1219b | dfab360023 | REMPLACÉE PAR reprise/plan-1217@29e2c5e056 | besoins/integration/maxalter-band/01-tete-5943522338 (INDEX #113) posé dans l'essai par 374d95f630 ; le patch rouges-pose-n/01 de la branche est en conflit sur l'essai (base déjà réépinglée) | A4 | 11:13Z |
+| reprise/c2-seul-sicht-ma-nur-ich-prod-1219c | 0ef73dee69 | REMPLACÉE PAR reprise/c2-seul-sicht-ma-nur-ich-tete-1219@c289c74294 | variante PROD (1ec2cda549 + 93fc1e247c) ; la fondue c289c74294 est dans l'essai → arrive en prod avec la pose n. ⚠ prod b1eebe51f3 SANS src/modules/maHeute/nurIch1219.js : si COORD2 veut le correctif homonyme en prod AVANT la pose n, c'est cette branche (33 fichiers ≠ prod) | A4 | 11:13Z |
+| reprise/c2-seul-signale-anker-1219 | 49f9aa4f70 | DÉJÀ DEDANS | patch I155f/02 : `git apply -R --check` PASSE sur l'essai (posé par dossier-p56-anker-1219, ancêtre) ; patch 01 quelle_veraltet : signaleAlle.js de l'essai porte JEDES_BUERO ×4 (décision COORD ④ posée par C1) | A4 | 11:13Z |
+| reprise/c2-seul-sur-tete-1219b | 1eb6792378 | DOCS SEUL → ARCHIVER | seul fichier propre = I148-SEUL-SUR-TETE.md (tableau sur la tête 229fb3c467, périmé) ; POSE-N-LISTE l.371 « P-34 DOCS seuls : classé, pas de pose » ; le reste de la branche = contenu de tête | A4 | 11:14Z |
+| reprise/c2-seul-tafel-stand-1219 | 437e30c4c5 | REMPLACÉE PAR reprise/c2-seul-regles-ecran-1219b@4c1aa2803e | 4c1aa2803e ancêtre de l'essai ; V2Tafel.jsx l.56 de l'essai : `Stand: {datumAnzeige(b.stand)}` (177ed9c789 I146c, fix:datum_anzeige_1219) | A4 | 11:14Z |
+| reprise/c2-seul-warum-liste-karte-1219 | ae0b1acbc7 | REMPLACÉE PAR reprise/dossier-lage-aus-1219@3860bdfab2 | liste-karte : #296 ancêtre de l'essai ; la partie zugang-cle-n (concept:v2_zugang_1219) est remplacée par 9f027c75d4 + c2-seul-zugang-daumen-1219@05f065336b (fix:v2_daumen_ziel_1219, dans l'essai) ; merge-tree essai : 8 conflits | A4 | 11:14Z |
+| reprise/c2-seul-warum-liste-karte-1219-tete | d0101de91a | REMPLACÉE PAR reprise/dossier-lage-aus-1219@3860bdfab2 | 2 bancs liste-karte seuls ; #296 (liste-karte 9/9, chromium 4/4 sur l'essai, §A I158d) ancêtre de l'essai ; merge-tree : conflit liste-karte-1219.test.js | A4 | 11:14Z |
+| reprise/c2-seul-zeit-hotes-1219 | b9a65e5d69 | REMPLACÉE PAR reprise/c-einzustand-a53-3-1219@28243336d5 | c0b0b26225 (A53-3) ancêtre de l'essai ; `git grep 'a53/' EinZustand.jsx` sur l'essai = 0 : la ligne V2_HOSTS de la branche n'a plus d'objet | A4 | 11:14Z |
+| reprise/c2-seul-zeit-hotes-1219-tete | 9a4aa7a92e | REMPLACÉE PAR reprise/c-einzustand-a53-3-1219@28243336d5 | même ligne V2_HOSTS « EinZustand.jsx → a53/schalter.js » ; EinZustand.jsx de l'essai n'importe plus a53/ (c0b0b26225) → P-22 sans objet | A4 | 11:14Z |
+| reprise/c2-sicht-ma-c2-1219 | 6360975adf | DÉJÀ DEDANS | banc propre src/__tests__/c2-sicht-ma/sicht-ma-c2.test.jsx : même blob 1a0ea326a6 dans l'essai (6621d08f2a) ; le reste = contenu c2-integration (57 fichiers à l'octet, autres évolués) | A4 | 11:14Z |
+| reprise/c2-sicht-ma-delta-1219 | 35f811d2b2 | DOCS/BANC SEUL → LIVRER | bancs sicht-ma-delta / sicht-ma-n / sicht-ma-pglite + SICHT-MA-N.md : absents de l'essai (src/__tests__/c2-sicht-ma n'a que c2/innen/planspiel/terrain) ; merge-tree essai PROPRE (5 fichiers) ; preuve 0 fuite MA | A4 | 11:14Z |
+| reprise/c2-sicht-ma-n-1219 | b781c1299d | REMPLACÉE PAR reprise/c2-sicht-ma-delta-1219@35f811d2b2 | delta porte sicht-ma-n.test.js en version plus récente (14819219af ≠ ef1e2a0a46) + SICHT-MA-N.md à jour | A4 | 11:14Z |
+| reprise/c2-sicht-ma-pglite-1219 | 77aec727b6 | REMPLACÉE PAR reprise/c2-sicht-ma-delta-1219@35f811d2b2 | delta (03:16Z) porte sicht-ma-pglite.test.js + sicht-ma-n.test.js (même blob 14819219af) et SICHT-MA-N.md plus récents | A4 | 11:14Z |
+| reprise/c2-signalplan-cles-1219 | 1ef4e0853e | DÉJÀ DEDANS | commit propre 1ef4e0853e : SIGNALPLAN-CLES.md et c2-cles-2bis-1219.test.js présents dans l'essai en version re-mesurée (I145b 4faf86f1b4 / 2e0c1e36ce) ; I56/I63/F56 de la branche arrivés par c2-int-* ; 294 fichiers à l'octet | A4 | 11:14Z |
+| reprise/c2-solveur-reprise-1219 | 5a385863f5 | REMPLACÉE PAR reprise/c2-int-solveur-reprise-1219-tete2@f6c803fcf1 | tete2 ancêtre de l'essai (P-14 refait sur la tête) ; commits propres 5a385863f5 / 3d5b0e770f : 0 fichier absent de l'essai (versions évoluées) ; le reste = c2-integration | A4 | 11:15Z |
+| reprise/c2-solveur-schnell-1219 | 059a6eb9b8 | REMPLACÉE PAR reprise/c2-int-solveur-schnell-1219@77b7c5352a | 77b7c5352a ancêtre de l'essai ; concept:v2_perf_1219 dans 6 fichiers src de l'essai, kandidatPruefen dans 5 | A4 | 11:15Z |
+| reprise/c2-stil-cle-1219 | 3c916207e1 | REMPLACÉE PAR reprise/c2-seul-zugang-daumen-1219@05f065336b | concept:v2_zugang_1219 (zugang.js, ZUGANG_CSS) : 0 fichier src dans l'essai — voie abandonnée : 9f027c75d4 (TERRAIN) a sorti les cibles 2.75rem vers ZUGANG_C1_CSS, puis I154p fix:v2_daumen_ziel_1219 (05f065336b, ancêtre de l'essai) ; c2-cles-2bis de l'essai : « concept:v2_zugang_1219 : attend zugang » | A4 | 11:15Z |
+| reprise/c2-train-essai-1219 | dfe28f01eb | DOCS SEUL → ARCHIVER | train jetable de preuve I129 sur d3a0217aac (§A « DOCS/ESSAI — NE PAS POSER ») ; ses lots (sicht-ma-tete, aus-octet, liste-karte, maxalter-band) ont chacun leur verdict / version dans l'essai ; patch rouges-pose-n/01 en conflit sur l'essai (déjà réglé par 374d95f630) | A4 | 11:15Z |
+| reprise/c2-union-nach-n-1219 | cbe9a0827d | DOCS SEUL → ARCHIVER | relevé I102 : « union vide — SQL c2 déjà posée en n » (5 fichiers docs, rien à poser) ; §A-quater « DOCS SEUL » | A4 | 11:15Z |
+| reprise/c2-ziel-haus-1219 | 596e2e2bd6 | REMPLACÉE PAR reprise/c2-int-ziel-haus-1219-tete@eec009d603 | eec009d603 ancêtre de l'essai ; concept:v2_ziel_haus_1219 dans 4 fichiers src de l'essai, zielSucheHaus dans 3 ; commit propre : 0 fichier absent | A4 | 11:15Z |
+| reprise/c2-zugang-c1-1219 | c6ed9a0a3b | REMPLACÉE PAR reprise/c2-seul-zugang-c1-1219b@00dde100b8 | 00dde100b8 et zugang-c1-motif-1219@d3cc25dafe ancêtres de l'essai ; concept:v2_zugang_c1_1219 dans 7 fichiers src de l'essai ; 5 commits propres : 0 fichier absent | A4 | 11:15Z |
+| reprise/c2-zugang-cle-n-1219 | c269a4e2a3 | REMPLACÉE PAR reprise/c2-seul-zugang-daumen-1219@05f065336b | même contenu que stil-cle (cherry-pick 7e1546c436 : concept:v2_zugang_1219) ; voie remplacée par 9f027c75d4 + fix:v2_daumen_ziel_1219 (dans l'essai) ; merge-tree essai : 7 conflits | A4 | 11:15Z |
+| reprise/c2-zwei-tabs-c1-1219 | cf6c788c13 | DOCS SEUL → ARCHIVER | relevé F48 sur la pose m (ZWEI-TABS-C1.md déjà sur le bus) ; perte Fuhrpark corrigée par fix:fuhrpark_gleichzeitig_1218 (fiche + FuhrparkBereich.jsx + banc gleichzeitig-1218 dans l'essai) ; banc dossier-r6 déplacé = même blob dans l'essai | A4 | 11:15Z |
+| reprise/c2-zwei-tabs-c2-1219 | 3ad87d1cc7 | REMPLACÉE PAR reprise/c2-int-zwei-tabs-c2-1219-b5@3a768c2466 | -b5 ancêtre de l'essai ; concept:v2_zwei_tabs_c2_1219 dans 5 fichiers src + fiche + scripts/recette-c2-zwei-tabs-1219 dans l'essai ; commit propre : 5/7 fichiers à l'octet, 2 évolués | A4 | 11:15Z |
+| reprise/c2-zwilling-graphe-1219 | 982d547d1b | REMPLACÉE PAR reprise/c2-int-zwilling-graphe-1219-tete@b71e1b07a4 | b71e1b07a4 ancêtre de l'essai ; concept:v2_zwilling_graphe* dans 6 fichiers src ; commit propre : 0 fichier absent | A4 | 11:15Z |
+| reprise/c2-zwilling-reel-1219 | ba42524cac | REMPLACÉE PAR reprise/c2-int-zwilling-reel-1219-tete@e691ecef34 | e691ecef34 ancêtre de l'essai ; concept:v2_zwilling_reel* dans 7 fichiers src ; commit propre : 0 fichier absent | A4 | 11:15Z |
+| reprise/c2-zyklus-pur-1219 | 3e786ffbc1 | REMPLACÉE PAR reprise/c2-int-zyklus-pur-1219@4de29a5164 | 4de29a5164 (+ c2-seul-zyklus-couche/-traeger) ancêtres de l'essai ; zyklus.js de l'essai n'importe que kern/vertrag.js (plus ausfuehrung/wirkung.js) ; wirkungRegeln.js de la branche non repris (autre voie, même but) | A4 | 11:15Z |
+| reprise/c24-garde-f-1217 | f31ed7e7e4c528a2d3fbc766f81a1677384b5df4 | REMPLACÉE PAR reprise/c24-garde-f-essai-1219@eb71a1a907 | eb71a1a907 (FAIT #151) ancêtre de l'essai ; migrations 20261217201400 et 20261218100000 (+inverse), EntlastenFalte, Kettenregler, Schutzregler, VuesInnen, dokumente-schirm-browser : diff essai = 0 ; altWeg1217.js : l'essai garde « z && » (même choix que #151) ; les 4 commits après 9d2b630041 = états C | A1 | 11:10Z |
+| reprise/c25-hotfix-antraege-css-1217 | e6cc2de1ff9bfb20a7676ce04a138299ab64b7b2 | ABANDON (docs/état périmé, archivé) | 2 commits = etat/C.md seul (état C 12:16Z du 17.12, périmé) | A1 | 11:10Z |
+| reprise/c8-k5-tb-lohn-1217 | 9bccc1724d6bbbd156c727b2bbdb4adcf199518d | ABANDON (doublon de 201600 + décision COORD) | migration 20261217201700 (Lohnbuchhaltung 13→14) : REPRISE-PROMPT l.587 « 201700 n'a pas servi : lohn est dans 201600 » ; 20261217201600_tagesbericht_erinnerung_buero dans l'essai ; état V2.md l.21 « NON fusionnée (décision COORD) » ; aucun fichier de paie lu | A1 | 11:10Z |
+| reprise/c8-k6-signale-katalog-1217 | 788825034c5f8fd0249f9c50cf09659ee82ca1f4 | DÉJÀ-DEDANS | K6 = 451553c4ff ancêtre de l'essai ; abdeckung-pruefen.mjs diff essai = 0 ; sa part K5 = ligne c8-k5 (écartée) ; reste = états V2 | A1 | 11:10Z |
+| reprise/c8-k7-trous-1217 | ac83da2c3fa4778357174b94933d25aafa4e04a0 | DÉJÀ-DEDANS | seul code = import C8 K8 de netzVorschlaege.js (00fcd65aed) présent dans l'essai l.26 (écart = ajouts postérieurs vorabRpc) ; 10 autres commits = états V2 / CATALOGUE-RASSEMBLE.md | A1 | 11:10Z |
+| reprise/dossier-d3-chromium-1219 | 2f0e5ecf3c72aad1883075230e17d849d40d28cb | REMPLACÉE PAR b8cb133676 (essai) | `log -S'D3 19.12 (C)'` de mz-1218-chromium.test.js dans l'essai = b8cb133676 (einSkript, même assemblage) ; arbitrage COORD 06:18Z « P-43 doublon de #232 » | A1 | 11:08Z |
+| reprise/dossier-rouges-n2-1219 | 4e967f93859cebe16c9beebd14bb858d63cef927 | DÉJÀ-DEDANS | ses 6 commits vérifiés dans l'essai : signaleAlle.js / zwei-tabs / fiche diff = 0 ; FaulerBildschirm présent dans zwilling-suite-1218-chromium ; LAUF_LESER contient ../ansicht/zwilling/reel.js ; sicht-1218 nomme rollenRecht1219.js ; g6-inverse traite zwilling_chat_ereignis_an (l.89) ; speicher-r6 nomme Ergebniskontrolle | A1 | 11:08Z |
+| reprise/etude-v2-1-1218 | 71cf612f39e8f0671cd35e82288f91bd782b2d1f | DÉJÀ-DEDANS | ETUDE-1-concept-001-877.md = coord-compte1/controle/etude-1.md du bus (diff = 0, 645 l.) ; PROD-STAND-1218.md = etude-v2/ du bus (diff = 0) ; les 32 autres fichiers = vieilles copies PLAN/INVENTAIRE/états (ne pas reprendre) | A1 | 11:10Z |
+| reprise/etude-v2-2-1218 | ea861c1ee8ae76432a7b5b62ba19be3130019dd4 | DÉJÀ-DEDANS | ETUDE-2-concept-878-1800.md = controle/etude-2.md du bus (diff = 0, 908 l.) ; PROD-STAND diff = 0 ; reste = vieilles copies | A1 | 11:10Z |
+| reprise/etude-v2-3-1218 | d52687b809cc0c0526e50b89a33d64063822f5eb | DÉJÀ-DEDANS | ETUDE-3-planspiel-temps-reel.md = controle/etude-3.md du bus (diff = 0, 1060 l.) ; PROD-STAND diff = 0 ; reste = vieilles copies | A1 | 11:10Z |
+| reprise/l-1215 | c78e47779dbd3cff305717af998399f22bcfec8a | DÉJÀ-DEDANS | migrations 20261214120800/120900/121000/121100 + 4 inverses + 4 bancs 1214 : diff essai = 0 ; les autres bancs (g6-inverse, vertretung…) ont des listes mises à jour depuis dans l'essai | A1 | 11:10Z |
+| reprise/mz-audit-noms-1219-v1 | 78075cd048e92117067e22758b388342742458c5 | LIVRER (docs/banc seul) | 647b45a826 (P-25/#269) ancêtre de l'essai ; le dernier commit 78075cd048 (section « Du » du MA et akteur.maId — sans objet, 10 lignes de docs/plan-1217/AUDIT-NOMS.md) absent de l'essai | A1 | 11:08Z |
+| reprise/mz-faux-verts-1219 | 1dab563b8198d0abcca9f7516078b7c70ed9d355 | LIVRER (docs/banc seul) | FAUX-VERTS-1219.md + scripts/faux-verts-1219/sonde.vitest.mjs absents de l'essai et du bus ; déjà en file POSE-N-LISTE P-86 (0 app, fusion propre) | A1 | 11:08Z |
+| reprise/mz-kette-bestaetigt-1219 | b4614f2e9cd4e098e24c562081de06f2cc509e21 | LIVRER (docs/banc seul) | rapport F1-KETTE-BESTAETIGT-PROD-1219.md + scripts/kette-bestaetigt-1219/prod.mjs absents ; en file POSE-N-LISTE P-89 (rapport, fusion propre) | A1 | 11:08Z |
+| reprise/mz-schnell-1218 | 0d63f6b580e17df7b716d4697230d24130445378 | REMPLACÉE PAR C2/MZ zwilling-vorrang a75b75e19d (en file prod, PLAN-TRAVAIL §4 n°5) | `merge-base --is-ancestor mz-schnell-n essai e47cec2c41` = oui ; mzGeteilt1218.js, mz-schnell-1218.test.js, fiche perf-mz-schnell-1218.md : diff essai = 0 ; repository.js : seuls écarts = ajouts postérieurs de l'essai (A52) ; absent de prod a4592778f0 → reste à ALLUMER après pose n (POSE-N-PLAN l.286). Pas de rebase nécessaire ; ordre COORD2 11:00Z : pas de rebase | A1 | 11:04Z |
+| reprise/p-planspiel-ouverture-1219 | 66047881425326ed4f2bd9738ea2c35103a5443b | REMPLACÉE PAR reprise/p-planspiel-ouverture-2-1219@0a9b80f319 | ⚠ la remplaçante (perf:planspiel_ouverture_1219, PRÊT de P selon ARRET-1219) n'est NI dans l'essai NI en prod NI en file (`git grep planspiel_ouverture_1219` essai/prod = 0) → **À LIVRER** (10 fichiers : rebase sur l'essai à donner à A5) | A1 | 11:08Z |
+| reprise/planspiel-keine-fakezahlen-1219 | 831948eac68449b9eb4a61929769ecf7d21945d3 | REMPLACÉE PAR 8f2c5cd5de (prod) | même commit rebasé dans la prod a4592778f0 (`log --diff-filter=A` de la fiche = 8f2c5cd5de « HOTFIX PLANSPIEL … sur la prod 0cfa530676 »), complété depuis (afa976d989, clé dans host/schalter.js) ; ancêtre de l'essai aussi | A1 | 11:04Z |
+| reprise/planspiel-korrektur-1216 | de39631b80a05c4e0d4c2a10e899ba164917451a | REMPLACÉE PAR reprise/planspiel-a5-spiegel-1219@8c2abba295 | POSE-N #158 « remplace planspiel-korrektur-1216 » ; 8c2abba295 ancêtre de l'essai ; host/spiegel.js + bancs spiegel-a5-1217 présents dans l'essai | A1 | 11:10Z |
+| reprise/planspiel-live-1218 | 5e22ba214a8351c05d6b1ce18795cbc20eee2859 | REMPLACÉE PAR 83edf66206 | 83edf66206 (essai) : « deux idées reprises de l'E2 de la fenêtre V2 (9b5543aced, non fusionné : une seule version) » ; fiche planspiel-jumeau-live-1218.md, klingel.js, puls.js dans l'essai ; pulsLive.js volontairement non repris | A1 | 11:10Z |
+| reprise/planspiel-maquette-1215 | b9ff2007fba7aa3df2fbced67ccf4669911bb913 | REMPLACÉE PAR f147038c51 | f147038c51 ancêtre de l'essai (sources nécessaires à app-bauen rapatriées, gen identique) ; le reste = atelier de la maquette (~100 000 l.), archive | A1 | 11:10Z |
+| reprise/planspiel-vorladen-2-1219 | 20cf8382121fedd18485496b87741d113315ab40 | DÉJÀ-DEDANS | seul changement = 1 entrée scripts/rechte/rollen-inventar-bestand.json ; l'essai la contient (sig codeVorladen1219.js#BUERO_PROFILE.includes(profil()#1, l.5521) ; planspiel-vorladen-1219 1a8e72b93c ancêtre de l'essai | A1 | 11:08Z |
+| reprise/planspiel2-hotfix-final-1219 | 0fb6eacd32700a3e9274501c6e31ee6759ab6126 | LIVRER (docs/banc seul) | 2 commits hors prod = scripts/planspiel-1219/hotfix-final-1219.mjs seul (banc Chromium ville + 18 intérieurs : 0 « Kopie »/« (erfunden) »/« 0 laufend »), absent de prod et essai ; le code du hotfix est en prod (21309d3a82) ; à poser à côté de klick-1219.mjs | A1 | 11:04Z |
+| reprise/planspiel2-innen-visuel-1219 | f8c2e03643ab41f6c15c1e6996be528acdf87ca7 | LIVRER (docs/banc seul) | VERDICTS-CLES-PLANSPIEL2.md + livraison/INNEN-VISUEL-390-P2.md (verdicts CSS des clés intérieurs AN/AUS, 240+48 états) absents du bus et de l'essai ; utiles à l'ordre « clés allumées après vérif CSS » → poser sur le bus (docs/plan-1217/einstellung/) | A1 | 11:08Z |
+| reprise/planspiel3-cles-1219 | e40f0a9e0508c5d786ece7dc90cac954fef85b49 | REMPLACÉE PAR reprise/planspiel3-cles-essai-2-1219@9a442e6c0d | 9a442e6c0d (P-87) ancêtre de l'essai ; NB : la tête 83679a98f6 de cles-essai-2 a 1 commit hors essai (plan-app.css +3, visuel-390.mjs, planspiel.gen.js — §B quartiere au téléphone) : complément du PRÊT, à poser par PLANSPIEL-3/B | A1 | 11:08Z |
+| reprise/planspiel3-cles-essai-1219 | 82b50fed2023f599a1b61954e8e7690a5f240b4c | REMPLACÉE PAR reprise/planspiel3-cles-essai-2-1219@9a442e6c0d | même lot rebasé (P-87), ancêtre de l'essai ; même remarque sur 83679a98f6 | A1 | 11:08Z |
+| reprise/pose-m-rollen-1218 | c7874cccb6cbc6b821f590e00eb5687b35a2fe39 | REMPLACÉE PAR 0bd0e28577 (essai) | Stellen des intérieurs classées dans le bestand de l'essai (0bd0e28577 pose-m-rollen-q, ancêtre) ; fahrgemeinschaft.js/unterkunft.js de l'essai réécrits depuis (SICHTEN_* remplacés par nurSelbst/bueroSicht) | A1 | 11:08Z |
+| reprise/pose-m-rollen-mz-1218 | 45481e7282b0e5ac85c3e1d392de5bc676427035 | DÉJÀ-DEDANS | bestand de l'essai l.5069-5071 : modell.js#VOLLER_BLICK classé | A1 | 11:08Z |
+| reprise/quellen-null-2-1218 | fcea52f8a27e245e5fff66f7d1d58d5d5d9080f9 | LIVRER (docs/banc seul) | audit/NULL-STATT-0-JUMEAU.md + -TRIAGE.md (2 720 rendus, 5 constats) absents du bus et de l'essai → poser sur le bus ; scripts/quellen-1218/null-statt-0.mjs : l'essai a sa propre version (16 l. ≠), ne pas l'écraser | A1 | 11:10Z |
+| reprise/quellen-r2-kreuz-1219 | f489f5e9f106855ea122edcd70168f6333ec1707 | REMPLACÉE PAR reprise/quellen-r2-kreuz-seul-1219@78e397584f | 78e397584f ancêtre de l'essai, `git cherry` = 0 ; banc r2-kreuz-1219-chromium présent dans l'essai | A1 | 11:08Z |
+| reprise/quellen-r35-cron-1219 | 5c2e60654fa8b8c6be4db726b452ea8430dabf69 | LIVRER (docs/banc seul) | 1 fichier : src/modules/v2/recette/__tests__/r35-ohne-browser-pglite.test.js (banc PGlite jobs pg_cron V2 sans client), absent de l'essai | A1 | 11:08Z |
+| reprise/quellen-reponses-1219 | d2bbaef3e3abd93b598fd1335dbe2a51926cd793 | DÉJÀ-DEDANS | son seul commit propre = 5 lignes de compte2/REPONSES.md : les 4 lignes non vides sont sur le bus (grep -F = 4/4) ; le reste = base c2-a-ids (classée avec les c2-*) | A1 | 11:08Z |
+| reprise/recup-historique-1217 | b2c1fb1b57cd068352f222b75a57bebf5ddb7a1f | ABANDON (docs/état périmé, archivé) | extraction brute d'historique (actions.jsonl) ; les ~50 fichiers récupérés (fix-vitesse 1216, kohaerenz, v2/ausfuehrung, v2/ziel, migration 20261216100900) existent TOUS dans l'essai (identiques ou réécrits depuis) ; seuls absents : bancs temporaires zz-* | A1 | 11:10Z |
+| reprise/rollen-a35bis-1218 | d83bebe6a09ff152774cde588093cb17a20896f4 | REMPLACÉE PAR reprise/rollen-a35ter-1219@4eba6d959b | 4eba6d959b ancêtre de l'essai ; bestand de l'essai : 12 entrées audit12.js | A1 | 11:08Z |
+| reprise/rollen-inventar-ps3-1219 | 2e7e0cf2233eeb065dfbec451a8bd89e964e6bec | REMPLACÉE PAR 0bd0e28577 + 39742937cf + bd80407ab4 | les 3 commits ancêtres de l'essai (QUELLEN 04:20Z : 51 Stellen toutes dans l'essai) | A1 | 11:08Z |
+| reprise/rouges-planspiel-null-hotfix-1219 | e07bc4deec0f7dfde3ea7ed259936bb23b62f152 | REMPLACÉE PAR aca0a0a666 (prod) | fixPlanspielLaufendNull1219.js, fixPlanspielNull1218.js, wochenplan.jsx, fiches : diff prod = 0 ; InnenAnsicht.jsx prod importe laufendNichtGelesen (même ligne) ; aca0a0a666 = même commit, ancêtre de prod | A1 | 11:04Z |
+| reprise/rouges-probe-fest-1219 | 76c580d24ff02a2d3c15d39091cd2a56bd7774d1 | REMPLACÉE PAR 4ce58c5a4b (prod) | 5c34e1c3ae (= ce commit) puis 4ce58c5a4b (élargi à 11 lignes) dans `git log a4592778f0 -- festZeilen1219.js` ; clé fix:planspiel_probe_fest_1219 + fiche + banc probe-fest-1219 en prod | A1 | 11:04Z |
+| reprise/selbst-audit12-garde-1219 | 810169697eddcec16e8af0e8aaf14018a8b938af | ABANDON (docs/état périmé, archivé) | seul fichier = etat/V2-SELBST.md ; code #246 88e363ee80 ancêtre de l'essai ; l'état est tenu sur le bus | A1 | 11:08Z |
+| reprise/selbst-d1-recht-1219 | a295d2a1576c400858a06df7d33b1058c99c7dd7 | REMPLACÉE PAR reprise/selbst-d124-1219@d45be45cf1 | 630000 renumérotée **20261219650000_selbst_recht_1219.sql** (+inverse) dans l'essai (commit 8bcd67b81f, ancêtre) ; diff des corps = numéros + ligne ORDRE + _zuruecknehmen repris de 640000 v2_kein_40001 ; POSE-N-PLAN l.37 (#23) ; banc selbst-recht-d1-pglite + fiche dans l'essai. Rien appliqué | A1 | 11:04Z |
+| reprise/selbst-d2-stopp-deckel-1219 | d9b3d276275081d57ac2f0e446a9963a773a9311 | REMPLACÉE PAR reprise/selbst-d124-1219@d45be45cf1 | 650000 stopp_deckel → **20261219670000_selbst_stopp_deckel_1219.sql** dans l'essai (8bcd67b81f) ; sa 640000 eigene = 660000 (diff numéros seuls) ; POSE-N-PLAN l.39 (#25) ; banc d2 + fiche dans l'essai | A1 | 11:04Z |
+| reprise/selbst-d4-eigene-1219 | 6dc5a6266f5691544600407d08368a99b3c08b7f | REMPLACÉE PAR reprise/selbst-d124-1219@d45be45cf1 | 640000 renumérotée **20261219660000_selbst_eigene_1219.sql** dans l'essai : diff = 4 lignes (numéros seuls) ; POSE-N-PLAN l.38 (#24) ; banc d4 + fiche + inverse 660000 présents. ⚠ 640000 est désormais v2_kein_40001 (autre migration) : ne jamais appliquer l'ancien fichier de cette branche | A1 | 11:04Z |
+| reprise/selbst-vertretung-ende-a56-1219 | 1d469e04d3d00651a69ae62378f0eda63ef5d768 | ABANDON (docs/état périmé, archivé) | seul fichier = etat/V2-SELBST.md ; A56 #219 bde3c24e5a ancêtre de l'essai | A1 | 11:08Z |
+| reprise/tel-premium-t1-1215 | 8033465226d2ead8245c459b4d20ceb08dc3b8b6 | DÉJÀ-DEDANS | basis.css diff prod = 0 et diff essai = 0 ; reste rapports/T1.md (1 ligne sha) | A1 | 11:04Z |
+| reprise/tel-premium-t2-1215 | 16c6df195a05c3e95dc125f5b0dbbd661a3e1ecc | DÉJÀ-DEDANS | t2-mitarbeiter.css + 2 bancs + 4 captures : diff prod = 0, diff essai = 0 ; reste rapports/T2.md (1 ligne sha) | A1 | 11:04Z |
+| reprise/tel-premium-t3-1215 | 857a1ae4bb3bceaa2b9b969f91eb83a1571c258d | REMPLACÉE PAR 7f393936dd | hotfix:lv_huelle_gemessen_1215 refait sur la prod (hotfix-lv-huelle-1216, src/lib/hotfixLvHuelleGemessen1215.js + bancs lv-huelle-1216) ; 7f393936dd ancêtre de prod et essai | A1 | 11:04Z |
+| reprise/telefon-premium-lv-1215 | 1f141b8929f99aa5831de5c795159ee57e9def20 | REMPLACÉE PAR 7f393936dd | même lot LV que tel-premium-t3 (reconstruit) ; 7f393936dd ancêtre de prod et essai | A1 | 11:04Z |
+| reprise/telefon-premium-t1-1215 | 8033465226d2ead8245c459b4d20ceb08dc3b8b6 | DÉJÀ-DEDANS | même sha que tel-premium-t1 : basis.css diff prod/essai = 0 | A1 | 11:04Z |
+| reprise/telefon-premium-t2-1215 | 16c6df195a05c3e95dc125f5b0dbbd661a3e1ecc | DÉJÀ-DEDANS | même sha que tel-premium-t2 (diff prod/essai = 0) | A1 | 11:04Z |
+| reprise/terrain-app-reelle-1218 | 9d80f12be334ddbfac7ecb1c7e52a1994f8310f9 | ABANDON (docs/état périmé, archivé) | rapport + 7 captures de la pose m (périmée par la pose n) ; la preuve app réelle à jour = terrain-namen-1219 (pose n) | A1 | 11:08Z |
+| reprise/terrain-aus-octet-banc-f17-1219 | b6e9605869b1af390e6002dae9979167bf7f055b | LIVRER (docs/banc seul) | aus-octet-hotfix7-1219.test.jsx de la branche = voie 2 (F17 nommée, une 3e différence → rouge) ; l'essai a la version sans F17 (diff 14 lignes) ; en file POSE-N-LISTE P-83 | A1 | 11:08Z |
+| reprise/terrain-namen-1219 | fcff095a6b868e9a8527d3c464830dff254c164f | LIVRER (docs/banc seul) | rapport APP-REELLE-NAMEN.md + 10 captures + scripts/terrain-namen-1219/namen.mjs (preuve pose n : 15 BUERO vrais noms, MA « Du ») absents du bus et de l'essai | A1 | 11:08Z |
+| reprise/v2-einstellung-1218 | 1d5cce59b44d825ba7adf96d7e82d0a7d745f56e | ABANDON (docs/état périmé, archivé) | relevé du 18.12 sur pose l (SQL par lots jamais appliqués, dépassés par CLES-APRES-POSE-N / VOREINSTELLUNG-PROD) ; ses 6 JSON einstellung/* identiques sur le bus (diff = 0) ; l'outil scripts/einstellung-1218/inventaire.mjs l.78 LIT les fichiers de paie (PAIE_TEXTE) → non livrable | A1 | 11:04Z |
+| reprise/v2-mz-d1-1218 | 04a67f68d9d153c63efd82550699b4982b289a1a | LIVRER (docs/banc seul) | dissection d1-nachlesen-1218-mz.json : l'essai n'a que les tranches 1-2 (5112d93c94) ; tranches 3-5 (bestaetigung, durchfuehrung, ma-*) 1998bcb421/cf02c2884e/eb918c1162 absentes (docs seuls) | A1 | 11:10Z |
+| reprise/v2-raccord-l6-1218 | ee056bbba60bda11691526801891c84c145214cf | REMPLACÉE PAR fb1ecd8c34 | fb1ecd8c34 (LOT 6 rebasé) ancêtre de l'essai ET de la prod ; `git cherry essai l6` = 1 seul commit (ee056bbba6), lot 5 dedans ; diff de src entre les deux commits = 15 lignes (résolution du rebase) | A1 | 11:04Z |
+| reprise/v2-raccord-l7-1218 | b4d6821fb06bc145ca23251155cafe983e588acf | REMPLACÉE PAR e499356938 | e499356938 (LOT 7 rebasé) ancêtre de l'essai ET de la prod ; lignes src ajoutées/retirées identiques (diff des patchs = 0) | A1 | 11:04Z |
+| reprise/v2-raccord-ma-recette-1218 | 70b925367d504cb4ce05b8086868bacdecf0b549 | LIVRER (docs/banc seul) | scripts/recette-1218/ma-panel-{staging,pruefung}.mjs (staging seul, prod refusée) + banc ma-panel-staging-trocken.test.js absents de l'essai ; outil, 0 app | A1 | 11:10Z |
+| reprise/v2-visuel-1219 | 0d782d31c9f2094806956e70a70ba5beeece1f4d | LIVRER (docs/banc seul) | 44379aae8a ancêtre de l'essai ; la tête ajoute à scripts/visuel-v2-1219/{visuel,pakete}.mjs : détecteurs « CSS sichtbar »/« Kennung v2· », VISUEL_IST_OHNE_V2, paquets R2H/R2X (diff essai 15+13 lignes) — outil seul, 0 app | A1 | 11:08Z |
+| reprise/v2-warum-1218 | 16b3b8ec31f54e9ba4418e768b11fb801c43386c | REMPLACÉE PAR 46892ad945 | 46892ad945 (essai) : « V2-MZ Lot C : reprise du Lot C de V2 (reprise/v2-warum-1218 @341f01f673) sous la seule clé concept:v2_warum_1218 » ; DossierWarum.jsx/useDossierWarum montés dans V2Dossier.jsx ; POSE-N-LISTE l.452 idem | A1 | 11:10Z |
+| reprise/vitesse4-1218 | 0bf5ad77a243e9354793668da25e6e72d8f96a12 | LIVRER (docs/banc seul) | scripts/vitesse-1218/messen.mjs (hover:, --supa-gzip, --dok-koepfe, --prod-cache) + MESURE-VITESSE4.md + 18 JSON absents de l'essai ; perf:planspiel_vorladen_1218 ajouté puis retiré (814d53a893) = 0 app ; ne pas prendre etat/V2-SELBST.md | A1 | 11:08Z |
