@@ -74,6 +74,7 @@ const LECTEUR = {
   "concept:v2_zwilling_graphe_1219": "ansicht/zwilling/schalter.js",
   "concept:v2_zwilling_reel_1219": "ansicht/zwilling/schalter.js",
   "zwilling:chat_ereignis_1219": "kanal/chatEreignis.js",
+  "concept:v2_ziel_haus_1219": "ansicht/haus/hausSchalter.js",   // I145c : posée avec c2-int-ziel-haus-1219-tete
   "concept:v2_banc_croise_1219": "",   // I145b : fiche arrivée dans la tête 0f3c864504 (27a623fbb8)
   "concept:v2_audit_10_4_suite_1219": "audit104/suite.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "concept:v2_audit54_1219": "modell/audit54Tor.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
@@ -92,18 +93,27 @@ const CLES = Object.keys(LECTEUR);
 // AJOUTÉE (git log --diff-filter=A) est d'auteur COMPTE2, ou si son titre dit « compte 2 » ET la fiche porte la mention c2 ③
 // « Lohn/Projekte : manuell, auf Wunsch des Chefs ». Toute autre fiche *-1219 est au compte 1 et sort de l'inventaire c2.
 const MENTION = /Lohn\/Projekte\s*:?\s*manuell,?\s*auf Wunsch des Chefs/;
+// UN seul `git log` pour toutes les fiches (un appel par fiche dépassait le délai du banc) : pour chaque fiche, le PREMIER
+// commit qui l'a ajoutée (le plus ancien, comme `git log --diff-filter=A -- <fiche> | tail -1`).
+let AJOUT = null;
+function ajoutVon(n) {
+  if (!AJOUT) {
+    AJOUT = new Map(); let kopf = null;
+    const out = execFileSync("git", ["log", "--diff-filter=A", "--name-only", "--format=@@%an%x09%s", "--", "docs/schalter"], { cwd: W, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    for (const z of out.split("\n")) { if (z.startsWith("@@")) kopf = z.slice(2); else if (z.startsWith("docs/schalter/") && kopf !== null) AJOUT.set(z.slice("docs/schalter/".length), kopf); }
+  }
+  return AJOUT.get(n) || "";
+}
 const C2_CACHE = new Map();
 function c2Fiche(n) {
   if (C2_CACHE.has(n)) return C2_CACHE.get(n);
-  const z = execFileSync("git", ["log", "--diff-filter=A", "--format=%an%x09%s", "--", `docs/schalter/${n}`], { cwd: W }).toString("utf8").trim().split("\n").pop() || "";
-  const [autor, titel = ""] = z.split("\t");
+  const [autor, titel = ""] = ajoutVon(n).split("\t");
   const ja = autor === "COMPTE2" || (/compte 2/i.test(titel) && MENTION.test(readFileSync(resolve(W, "docs/schalter", n), "utf8")));
   C2_CACHE.set(n, ja); return ja;
 }
 // Clés c2 dont le LOT n'est pas encore dans la tête : hors liste, ni fiche ni lecteur exigés ; le banc rougit dès que la fiche
 // ou un lecteur « an » arrive (alors : les remettre dans LECTEUR).
 const ATTEND = {
-  "concept:v2_ziel_haus_1219": "attend ziel-haus (c2-seul-ziel-haus-1219 @51f661bda0, ansicht/haus/hausSchalter.js)",
   "concept:v2_zugang_1219": "attend zugang (ansicht/zugang.js) ; la tête porte ZUGANG-C1 sous concept:v2_zugang_c1_1219",
 };
 const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219",
@@ -132,8 +142,8 @@ const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return
 const QUELLEN = alle(resolve(W, MOD, "v2"));
 
 describe("§2bis · inventaire fermé des clés c2", () => {
-  it("60 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(60);
+  it("61 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+    expect(CLES.length).toBe(61);
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
