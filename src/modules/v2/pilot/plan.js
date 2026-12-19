@@ -163,6 +163,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_libellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Abdeckung im Plan" },
   { key: "concept:v2_gedaechtnis_1216", phase: "vorbereitung", sieht: PLAN, was: "Gedächtnis (eigene Entscheidungen)" },
   { key: "concept:v2_quellen_zeit_1218", phase: "vorbereitung", sieht: PLAN, was: "Quellen und Zeit" },
+  { key: "concept:v2_quellen_zeit_voll_1219", phase: "vorbereitung", sieht: PLAN, was: "Quellen und Zeit vollständig (veraltet, gültig bis, Neu lesen)" },   // K-R3 C3 : fiche présente, absente du plan → liste exacte rouge
+  { key: "concept:v2_quellen_lesung_1219", phase: "vorbereitung", sieht: PLAN, was: "Neu lesen mit Uhrzeit, Widerspruch, Lesefehler (nur mit Quellen und Zeit vollständig)" },   // K-R3-RESTE C3
   { key: "concept:v2_ressourcen_1219", phase: "vorbereitung", sieht: PLAN, was: "Machbarkeitsnachweis für die Disposition" },
   { key: "concept:v2_signal_zustaende_1218", phase: "vorbereitung", sieht: PLAN, was: "Signal-Zustände je Profil" },
   { key: "concept:v2_signale_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "V2-Signale" },
