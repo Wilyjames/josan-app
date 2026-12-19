@@ -197,7 +197,8 @@ async function sitzung(drole, breite, schema = "hell") {
         if (!vu.has(d)) { vu.add(d); css.push({ d, px }); }
       }
       const seite = document.documentElement.scrollWidth - W; if (seite > 1) css.push({ d: "Seite (waagrechtes Scrollen)", px: seite });
-      return { chips, thema: document.documentElement.dataset.theme || "", css: css.slice(0, 30), pfad: location.pathname, text: (wurzel.innerText || ""), html: wurzel.innerHTML.replace(/_r_[0-9a-z]+_/g, "_r_"), verweigert: /Diese Seite gibt es nicht|keinen Zugriff|nicht freigegeben/i.test(document.body.innerText || "") };
+      const terrain = [...new Set([...document.querySelectorAll("[data-anker^='v2.terrain']")].filter((x) => x.getClientRects().length).map((x) => x.getAttribute("data-anker")))];
+      return { terrain, chips, thema: document.documentElement.dataset.theme || "", css: css.slice(0, 30), pfad: location.pathname, text: (wurzel.innerText || ""), html: wurzel.innerHTML.replace(/_r_[0-9a-z]+_/g, "_r_"), verweigert: /Diese Seite gibt es nicht|keinen Zugriff|nicht freigegeben/i.test(document.body.innerText || "") };
     }).catch((e) => ({ pfad: "?", text: "", html: "", fehler: String(e).slice(0, 120) }));
     schirme.push({ id: s.id, griff, stabil, ...z, konsole: konsole.slice(k0), http: fehler.slice(f0), schreib: schreib.slice(s0) });
   }
@@ -217,7 +218,7 @@ for (const drole of ROLLEN) for (const breite of BREITEN) for (const schema of S
   // Aufwärmen : un premier passage jeté (premier démarrage du compte : toasts « une fois », annuaire) — la base est le 2e.
   if (NUR_AN) { await karteSetzen(true); const b = await sitzung(drole, breite, schema); const profil = `${drole}@${breite}${schema === "dunkel" ? "·dunkel" : ""}`;
     for (const B of b.schirme) { for (const c of B.css || []) mangel(cssSchluessel(c.d), profil, B.id, "CSS", `${c.d} +${c.px}px`); }
-    lauf.ergebnisse.push({ profil, ms: Math.round(performance.now() - t0), schirme: b.schirme.map((x) => ({ id: x.id, pfad: x.pfad, griff: x.griff, stabil: x.stabil, thema: x.thema, chips: x.chips, css: x.css })) });
+    lauf.ergebnisse.push({ profil, ms: Math.round(performance.now() - t0), schirme: b.schirme.map((x) => ({ id: x.id, pfad: x.pfad, griff: x.griff, stabil: x.stabil, thema: x.thema, chips: x.chips, terrain: x.terrain, css: x.css })) });
     log(`${profil} : ${Math.round(performance.now() - t0)} ms, ${maeng.filter((m) => m.profil === profil).length} Mängel`); continue; }
   await karteSetzen(false); const w = await sitzung(drole, breite, schema);   // Aufwärmen = aussi une 2e base : un écran qui diffère entre
   const a = await sitzung(drole, breite, schema);                              // les deux bases est INSTABLE (rendu tardif), pas un défaut de clé.
@@ -244,6 +245,8 @@ for (const drole of ROLLEN) for (const breite of BREITEN) for (const schema of S
   for (const x of [...new Set(neuS)]) mangel("*", profil, "(Sitzung)", "schreibt bei AN", x);
   if (b.boot.fremd) mangel("*", profil, "boot", "fremde Adresse", b.boot.fremd + " abgebrochen");
   const zeile = { profil, ms: Math.round(performance.now() - t0), schirme: b.schirme.map((s, i) => ({ id: s.id, pfad: s.pfad, pfad_basis: a.schirme[i].pfad, griff: s.griff, griff_basis: a.schirme[i].griff, v2_sichtbar: s.text !== a.schirme[i].text, verweigert: s.verweigert, zeichen_basis: a.schirme[i].text.length, zeichen_an: s.text.length, konsole_an: s.konsole.length, http_an: s.http.length, aus_gleich: a.schirme[i].html === c.schirme[i].html })) };
+  if (arg("texte")) { fs.mkdirSync(arg("texte"), { recursive: true }); for (let i = 0; i < b.schirme.length; i++) for (const [n, x] of [["basis", a], ["an", b]]) fs.writeFileSync(path.join(arg("texte"), `${profil}_${b.schirme[i].id.replace(/[^\w.-]+/g, "_")}_${n}.txt`), x.schirme[i].text); }   // --texte <dir> : les textes, pour une preuve
+  zeile.terrain = b.schirme.map((x) => ({ id: x.id, terrain: x.terrain, thema: x.thema }));
   lauf.ergebnisse.push(zeile);
   log(`${profil} : ${zeile.ms} ms, ${maeng.filter((m) => m.profil === profil).length} Mängel`);
 }
