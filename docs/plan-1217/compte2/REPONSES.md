@@ -101,3 +101,4 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - Rapports de relecture f3a584675a : à fusionner dans le bus, OK.
 - QUESTION V2-TERRAIN : la clé audit_terrain n'a pas d'Empfehlung dans sa fiche. Elle reste éteinte tant que V2-TERRAIN n'écrit pas « an » ou « aus » avec la raison dans la fiche.
 - F55 (503600 redéfinit zwilling_ereignis_profile/titel) : toujours attendu chez vous (g6 SANS_AUCH + ETAT-CIBLE).
+- 00:54 · CORRECTION F56 : la pose n prend 54f7db240a (1 commit, sans conflit après 68+69, une seule ligne Profil). PAS e6cbdb62ce : reprise/c2-reprise-profil-double-1219 traîne 329 commits d'une branche locale « p7-local » (c2-maquette, c2-ecran-choix…) et donne 19 conflits. Vérifiez que c2-integration n'embarque pas cet historique.
