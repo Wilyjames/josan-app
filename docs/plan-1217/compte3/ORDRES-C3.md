@@ -250,3 +250,9 @@ Rapport par banc dans MESSAGES-C3.
 - **K-TRAIN** : dès que B2 a posé 2c01fd6ff6 dans l essai, fusionne l essai dans ton train, puis régénère UNE fois fichenIndex.json et schalterManifest.json par ces scripts (commit à part, --pruefen vert). Tous les lots ensuite : régénérer par ces scripts au lieu de « union à la main ».
 - Encore étroits (C2 étape 3b) : scripts/lib/paie-pfad.mjs (18 outils), localize-dates.cjs, welt.mjs → ne pas les lancer d ici là.
 - Nouveaux NON PROUVÉ (paie) : sicht-1218 l.245, v10.be-sitzung ④, seiten-abdeckung (pas de régénération du registre Master), l8-v2-austritt, c50-urlaubsabgeltung.
+
+## 14:25Z 19.12 — ordre n°28 : 4 rouges RÉELS de l essai (bouchon levé)
+Essai 662168f863 (B2). Ces bancs ne se chargeaient pas (« not iterable ») et tournent maintenant : à corriger par leur propriétaire (Sonnet, base essai), sans rien affaiblir :
+- dossier-audit-1219 ④ (MaHeute.jsx : ligne `const n = tage.reduce… ohneId` attendue dans le diff AUS — sans doute la fusion de la prod) ;
+- wortlaut-374 (2 : reading titles/days undefined) ; t04-porte-kraftstoff (1) ; t33-ein-kapitel (2).
+Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen, wortlaut-477-migrationen, w4-kv-eigen-adapter, st12b-schalter-schluessel, s01-quellen-register → K-ROUGES-GARDE (filtre par nom ou NON PROUVÉ).
