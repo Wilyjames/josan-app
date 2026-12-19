@@ -15,3 +15,10 @@
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun calcul de paie lu ni modifié par cette clé.
 
 _Fiche écrite après coup à partir du code lecteur et de son en-tête (sources citées ci-dessus) ; elle décrit, elle ne change rien._
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: Wert „nachzug“ behalten** — valeur de MODE, déjà « nachzug » en prod (relevé 06:02Z) ; rien à allumer. **Ne JAMAIS poser "an"** : "an" ≠ "nachzug" = AUS, ce qui remettrait 2 Mo de WAL par écriture de fiche (mesure du 03.11). Rien d'inventé, hors R3.
+**À allumer avec** : rien.
+**Rückweg** : celui de l'en-tête (clé retirée, puis `select public.dokumente_blob_nachziehen();`).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Moteur d'écriture des fiches Dokumente ; ni paie ni projet.

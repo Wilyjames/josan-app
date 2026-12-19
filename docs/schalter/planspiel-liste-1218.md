@@ -74,3 +74,10 @@ La clé n'agit que là où `concept:planspiel_1215` est « an » : onglet « Pla
 - `src/modules/planspiel1215/liste/__tests__/liste-1218.test.jsx` : AUS à l'octet, bandeau, liste, la ville ;
 - `src/modules/planspiel1215/liste/__tests__/liste-1218-chromium.test.js` : Chromium 390 / 1280, clair et sombre, gestes réels, KW 50 / 51 / 52 (boutons et curseur de la ville), 0 requête, 0 erreur ;
 - les gardes `planspiel-1215-garde/*`.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — la ville en liste, prise dans ce qu'elle a déjà lu : 0 requête de plus (banc Chromium). Un Ablauf que la ville ne dessine pas dit « nur in der Liste » et une KW non lue « nicht gelesen ». L'état inconnu dit « Echt oder Simulation: nicht gelesen », jamais « Echt » par défaut. Aucune écriture, hors R3.
+**À allumer avec** : rien d'obligatoire ; le bouton « Innen » apparaît avec `planspiel:ablauf_innen_1218`, le catalogue 1217 avec `planspiel:katalog_1217_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:liste_1218' where key = 'read_from';`
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Paie réduite à « Lohn: manuell », sans compte ; projet seulement nommé sur une Baustelle déjà lue.
