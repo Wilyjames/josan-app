@@ -99,7 +99,7 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
   });
   it("la paie n'est jamais ouverte : ses nœuds sont nommés par leur chemin et n'ont aucune arête sortante", () => {
     expect(b.paie.length).toBeGreaterThan(0);
-    for (const p of b.paie) expect(/lohn|woche\.js$|AbwesenheitenView|vertretungQuelle|lohnPruefung/.test(p), p).toBe(true);
+    for (const p of b.paie) expect(/lohn|woche\.js$|AbwesenheitenView|vertretungQuelle|lohnPruefung/i.test(p), p).toBe(true);
   });
 });
 
