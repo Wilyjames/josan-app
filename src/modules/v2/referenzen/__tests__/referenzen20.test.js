@@ -1,11 +1,20 @@
 // Banc C2-REFERENZEN · concept 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7 — les références de code du chapitre 20
 // existent-elles encore ? Le document docs/v2-1216/architektur/REFERENZEN-20.md est-il à jour ?
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseReferenzen, pruefeReferenzen, renderReferenzen, anker, verorte, istLohnPfad, sektionVon } from "../referenzen20.js";
 import { knotenIo } from "../knotenIo.js";
+import { readdirSync as __readdir } from "node:fs";   // PAIE (V2-RECETTE 19.12, ordre COORD) : chaque parcours de ce banc passe par __ohnePaie
+import { join as __join, relative as __relativ } from "node:path";
+import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __paieWurzel = new URL("../../../../../", import.meta.url).pathname;
+// un fichier de paie (PAIE_NAME, plus tout chemin contenant « lohn », casse ignorée : LohnAusgleichHinweis.jsx, app-audit-lohn-*) est
+// retiré de la liste par son NOM, AVANT stat et lecture : aucun parcours de ce banc ne peut l'ouvrir.
+const __istPaie = (p) => { const r = (String(p).startsWith("/") ? __relativ(__paieWurzel, String(p)) : String(p)).split("\\").join("/"); return /lohn/i.test(r) || __PAIE_NAME.test(r) || __PAIE_NAME.test(`${r}/`); };
+const __ohnePaie = (d, o) => __readdir(d, o).filter((e) => !__istPaie(__join(d instanceof URL ? d.pathname : String(d), typeof e === "string" ? e : e.name)));
+const readdirSync = __ohnePaie;
 
 const R = join(dirname(fileURLToPath(import.meta.url)), "../../../../..");
 const KONZEPT = readFileSync(join(R, "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md"), "utf8");
@@ -111,5 +120,15 @@ describe("concept 20 — références vérifiables", () => {
     };
     lauf(join(R, "src"));
     expect(treffer).toEqual([]);
+  });
+});
+
+describe("PAIE (V2-RECETTE 19.12, ordre COORD) : les parcours de ce banc ne voient aucun fichier de paie", () => {
+  it("le filtre retire, AVANT toute lecture, les fichiers de paie présents (des NOMS seulement, rien n'est ouvert)", () => {
+    const vus = ["src/components", "src/lib", "src/__tests__"].flatMap((d) => __ohnePaie(__join(__paieWurzel, d)).map((n) => `${d}/${n}`));
+    expect(vus.filter((f) => __istPaie(f))).toEqual([]);
+    expect(__readdir(__join(__paieWurzel, "src/components")).filter((n) => /lohn/i.test(n)).length).toBeGreaterThan(0);   // de vrais fichiers sont retirés
+    expect(vus.length).toBeGreaterThan(50);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js", "src/lib/lohn.js"]) expect(__istPaie(f), f).toBe(true);
   });
 });

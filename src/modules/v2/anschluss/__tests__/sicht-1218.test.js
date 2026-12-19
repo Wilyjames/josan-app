@@ -5,8 +5,10 @@
 //  Meine Signale. Les droits : la table standard du code (rechteKatalog.js) posée dans rechteSpeicher, l'acteur dans
 //  akteurKarte — les portes de l'app. Même règle que le Verlauf : verlauf_domaene_recht (migration 20261029180400).
 // ============================================================
-import { describe, it, expect, beforeEach, afterAll } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
+import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète + tout chemin contenant « lohn » (casse ignorée : LohnAusgleichHinweis.jsx), AVANT toute lecture
+const readFileSync = (...a) => fs.readFileSync(...a);
 import { join, resolve, basename } from "node:path";
 import { echtStand } from "./_echtWelt.js";
 import { alsProfil, rechteLeeren, standardZeilen } from "./_rechte.js";
@@ -27,6 +29,7 @@ import { EchtWochenplan, EchtDossier, EchtVergleich, EchtKrise } from "../EchtAn
 
 const ANSCHLUSS = resolve(__dirname, "..");
 const SRC = resolve(__dirname, "../../../..");
+const istPaie = (p) => { const r = (p.startsWith("/") ? `src/${p.slice(SRC.length + 1)}` : p).split("\\").join("/"); return /lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 const HEUTE = "2026-12-16";
 const STAND = echtStand();
 const NAMEN = STAND.sd.mitarbeiter.flatMap((m) => [m.name, m.kuerzel]);
@@ -181,8 +184,19 @@ describe("③ Meine Signale et le texte", () => {
 });
 
 describe("④ une seule porte : nul ne lit le calcul sans le filtre", () => {
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) ? [p] : []; });
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (istPaie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ if (statSync(p).isDirectory()) return n === "__tests__" || n === "node_modules" ? [] : dateien(p); return /\.(m?js|jsx)$/.test(n) ? [p] : []; });
   const alle = dateien(SRC);
+  it("PAIE : le parcours de src/ n'ouvre aucun fichier de paie (fs espionné, même lecture que les tests de ④)", () => {
+    const spion = vi.spyOn(fs, "readFileSync");
+    let gelesen;
+    try {
+      alle.filter((p) => /from\s+"[^"]*anschluss/.test(readFileSync(p, "utf8")));
+      gelesen = spion.mock.calls.map(([f]) => `src/${String(f).slice(SRC.length + 1)}`);
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js"]) expect(istPaie(f), f).toBe(true);
+  });
   it("les lecteurs de echt.js / lage.js sont la liste LAUF_LESER (anschluss), aucun autre", () => {
     const leser = alle.filter((p) => /from\s+"[^"]*(anschluss\/|\.\/)(echt|lage)\.js"/.test(readFileSync(p, "utf8")) && p.startsWith(ANSCHLUSS));
     // dehors : ni echt.js / lage.js, ni la porte index.js qui les ré-exporte

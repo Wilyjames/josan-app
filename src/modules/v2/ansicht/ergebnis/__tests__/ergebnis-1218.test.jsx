@@ -25,7 +25,7 @@ export function importeure(src, lies) {
     const p = resolve(d, n.name);
     if (n.isDirectory()) { if (n.name !== "node_modules" && !p.includes("/v2/ansicht/ergebnis") && !/^src\/modules\/lohn$/.test(rel(p))) lauf(p); else if (/^src\/modules\/lohn$/.test(rel(p))) paie.push(rel(p)); continue; }
     if (!/\.(jsx?|mjs)$/.test(n.name)) continue;
-    if (PAIE_NAME.test(rel(p))) { paie.push(rel(p)); continue; }   // jamais ouvert
+    if (PAIE_NAME.test(rel(p)) || /lohn/i.test(rel(p))) { paie.push(rel(p)); continue; }   // jamais ouvert ; V2-RECETTE 19.12 (garde) : + tout chemin contenant « lohn », casse ignorée (LohnAusgleichHinweis.jsx, app-audit-lohn-*)
     if ([...lies(p).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)].some((m) => (m[1].startsWith(".") ? resolve(d, m[1]) : m[1]).includes("/v2/ansicht/ergebnis"))) treffer.push(p);   // un import (statique ou dynamique, relatif résolu) qui mène dans ergebnis/ ; lire la feuille (design.klassen lit ergebnis/stil.js) n'est pas importer
   } };
   lauf(src);
