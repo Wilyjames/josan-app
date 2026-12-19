@@ -12,6 +12,9 @@ I104b C2-LANGSAM-GETEILT, 19.12.2026 (compte 2). Interrupteur de **build** lu pa
 
 **Empfehlung: an** — aber NUR solange `vernetzung:pont_1218` AUS ist (gemessen: « bedienbar » 1,5–2,2 s früher, dieselben Bytes). Ist der Pont AN, **aus** lassen : dann lädt der Pont `geteilt-spaet` (1 259 Ko gz) schon bei 7,4 s, mitten im Download von `geteilt`/App, und « bedienbar » kommt 7,0 s SPÄTER.
 
+## Valeurs par défaut
+Aucune valeur à régler : variable de build absente = AUS (la Hülle d'aujourd'hui, `dist/` identique à l'octet) ; seule la valeur « an » est lue, toute autre valeur vaut AUS. Rien à faire côté base.
+
 ## Le défaut (performance seulement)
 `lib/vernetzung/pont.js` n'est importé QUE par `import()` (`lib/vernetzung/pontHoerer.js`, dans START), et seulement sous la clé
 `vernetzung:pont_1218` AN. Mais `chunk-plan.mjs` met dans la Hülle la fermeture statique de **tout** `import()` fait par START :
