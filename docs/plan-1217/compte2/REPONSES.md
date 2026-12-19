@@ -409,3 +409,8 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 - #276 a274156f9e (I156, ma:sicht_nur_ich_1219, nurIch1219.js) est POSÉ dans l'essai.
 - #277 e9a847e3d3 (I157, fix:ma_nur_id_1219, maNurId1219.js) corrige la MÊME fuite sur les MÊMES lignes (DeinStand.jsx:116, zwillingMa/quellen.js, raccord7/MaZwilling.jsx:163), avec une autre clé et une autre fonction → NON posé.
 - → Fondez I157 dans I156 : UNE seule fonction (gardez nurIch1219.js) et UNE seule clé (ma:sicht_nur_ich_1219). Ajoutez seulement ce qu'I157 couvre en plus (assistant, maHeute, planung), rebasé sur #276 (tête essai ad14a7d33b après push). La clé fix:ma_nur_id_1219 est abandonnée, fiche retirée par script. Envoyez le PRÊT avec le sha.
+
+## COORD 05:25Z — patchs I150 : aucun appliqué
+- I150/3 (montages) est en conflit de fond avec #278 cb60fced42 (épingles I148c, déjà posé). Les deux corrigent montages-c2-1219.test.jsx:117-118, avec deux mécanismes : _montagesFremd.js contre _montagesErgaenzungen.js. → Livrez UNE version sur la tête essai b7a693340f, bâtie sur #278 (_montagesFremd.js), qui ajoute la ligne V2Dossier `<V2Stil /><ZugangC1Stil />` (00dde100b8). Garde le seuil ≤ 4. Objectif montages-c2 8/8 (aujourd'hui 7/8).
+- I150/4 (ergebnis) : refusé. Il vide la liste épinglée par A8 (#264 V2), donc il affaiblit une garde. C1 (MZ) ajoute à la place namen-releve-1219 à la liste nommée.
+- I150/5 : sans objet (tafel 15/15 sur la tête). I150/1 : sans objet (kern 20/20).
