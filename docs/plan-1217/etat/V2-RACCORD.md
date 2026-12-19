@@ -270,6 +270,9 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 
 - 04:40Z : oublis PROD 0cfa530676 : 5 (P-9b, P-13..P-16) puis 9 (P-17..P-24, 1 DÉJÀ DEDANS) classés, bus 05aedbac0b ; série 2/2 UTC 151, Berlin 136, rouges re-vérifiés seuls sur l'essai.
 
+
+- 05:26Z : série shard 2/2 FINIE (UTC 333/333, Berlin 204/204), rouges confirmés seuls sur l'essai et attribués ; oublis classés jusqu'à P-34 (bus 3060e6a05b) ; reste : relance seule planspiel-1215-sicherheit (45 min), ergebnis/tafel sur essai.
+
 ## PRÉSENT
 - Aucun lot en cours : attente COORD ; relecture de 4cf7d4cb31 sur la tête de pose quand B l'annonce posée.
 
