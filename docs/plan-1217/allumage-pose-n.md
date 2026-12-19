@@ -1608,7 +1608,7 @@ qui a maintenant son écran (n° 88). `concept:v2_audit_12_1219` est 15.18 (apr�
 en n° 100 (82b9389adb), sont 15.13 à 15.15 ; 15.16 ferme les orphelines A46/A48/A49/A50 ;
 15.17 est la garde du bureau de DOSSIER (n° 105).
 
-**Ordre** : 15.1 à 15.10 et 15.13 à 15.18 (client ; 15.16 après sa fusion), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
+**Ordre** : 15.1 à 15.10 et 15.13 à 15.18 (client ; 15.16 après sa fusion ; **15.18 et 15.13 dans la MÊME pose, 15.18 `audit_12` d'abord**, COORD 02:20), puis 15.4, 15.11 et 15.12 dès leur migration posée ; avant 13.5–13.10, 14.17 et **14.16, qui
 reste la toute dernière**.
 
 ### 15.1 `concept:v2_entscheidung_anlegen_1219` (client seulement)
@@ -1950,7 +1950,7 @@ update public.app_config set value = value - 'fix:selbst_rueckgaengig_1218' wher
 
 ### 15.13 `fix:v2_eskalation_katalog_1219` (client seulement)
 
-**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` (les signaux V2) ; n° 100 (82b9389adb) **dans** la tête `e19e77461b`.
+**Prérequis** : `concept:v2_propagation_1216` et `concept:signale_v2_1216` (les signaux V2) ; n° 100 (82b9389adb) **dans** la tête `e19e77461b` ; **dans la même pose que 15.18, juste après elle** (COORD 02:20).
 
 **Ce qui change** : pour « Schicht ohne Besetzung » et « Schwere Meldung », le porteur (« du handelst ») et le profil d'escalade viennent du catalogue des signaux (`signalPlan.js`) au lieu du premier profil de la liste du serveur : l'escalade part à l'échéance si le porteur n'a pas réagi (A13). Aucun droit neuf, jamais la paie.
 
@@ -2028,7 +2028,7 @@ update public.app_config set value = value - 'fix:v2_signal_domaenen_1219' where
 
 ### 15.16 `fix:v2_fermeture_1219` (client seulement)
 
-**Prérequis** : `concept:v2_ecran_lage_voll_1218` (Lage complète), `concept:v2_ecran_vergleich_1217` (Vergleich) ; lot C fermeture (4c66524113) — **pas encore** dans la tête `e19e77461b` : ne pas allumer avant sa fusion.
+**Prérequis** : `concept:v2_ecran_lage_voll_1218` (Lage complète), `concept:v2_ecran_vergleich_1217` (Vergleich) ; lot C fermeture (4c66524113, n° 119) — **pas encore** dans la tête `e19e77461b` : ne pas allumer avant sa fusion.
 
 **Ce qui change** : orphelines A46, A48, A49, A50 : la Lage complète a quatre groupes (blockiert · zu prüfen · fragil · bereit, « fragil » non mesuré → « nicht gemessen ») ; « gemeinsame Besetzung noch offen » seulement si le contrôle commun n'a pas tourné ; « Preis: nicht gelesen » au lieu de tout montant dans le Vergleich et le choix ; préférences Fahrzeug / Material / Projekt / Büro « nicht gelesen », jamais utilisées pour classer.
 
