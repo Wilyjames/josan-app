@@ -14,7 +14,7 @@ import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import
 import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
-import { quellenSicht, verweigertText } from "./sicht.js";
+import { quellenSicht, verweigertText } from "./sicht.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { VOREINSTELLUNG } from "../zeit/voreinstellung.js"; export const V2_QUELLEN_ZUSTAENDIG = "fix:v2_quellen_zustaendig_1219"; const zustaendigAn = () => { try { return schalterAn(V2_QUELLEN_ZUSTAENDIG) === true; } catch { return false; } };   // BESOIN I120 (02) : 13.6 service responsable, clé fix:v2_quellen_zustaendig_1219 AUS = rien
 
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
  *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande HORS V2 (A61 : src/lib/v2Zufuhr.js) : les modules
@@ -99,7 +99,7 @@ function QuellenZeit({ q, stand, L }) {
         <button type="button" className="v2e-knopf" data-v2-neu-lesen="" disabled={liest} title={liest ? tt("Die Quellen werden gerade gelesen.") : undefined} onClick={neuLesen}>{tt(liest ? "Wird gelesen …" : "Neu lesen")}</button>
         {" "}{tt("Fuhrpark, Material, Unterkünfte, Verwaltung und Katalog werden neu gelesen; den Wochenplan liest die App beim Öffnen der Woche.")}
         {versuch != null ? ` · ${tt("letzter Versuch")} ${uhrText(Math.floor(versuch / 60000))}` : ""}
-      </p>
+      </p>{zustaendigAn() ? <p className="v2e-leise" data-v2-zustaendig="">{tt("Zuständig für den Wochenplan")}: {tt(VOREINSTELLUNG.zustaendig.text)}</p> : null}
     </div>
   );
 }
