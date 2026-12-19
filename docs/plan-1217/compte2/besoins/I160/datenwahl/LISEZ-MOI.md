@@ -21,7 +21,7 @@ rendait la Kopie quand le lecteur réel rend null ou lève, avec `concept:v2_ech
 | `useV2Verdikte`, `echteVerdikte` qui lève | null ; V2LageKopf, HeuteZuerst, MZ, TerrainLeitung le tiennent | C1 | déjà là |
 | **datenWahl sans `echt`** (aucun lecteur réel) | **la Kopie** | C1 (zone interdite) | **`datenwahl-ohne-leser.patch`** (1 ligne) |
 
-En prod (4827b151a4, 6 clés AN) : V2Tafel n'existe pas → aucun plantage (rendu des écrans V2 avec exactement ces clés,
+En prod (4827b151a4, 6 clés AN ; et 1ec2cda549, hotfix7b) : V2Tafel n'existe pas → aucun plantage (rendu des écrans V2 avec exactement ces clés,
 lecteur cassé, 3 profils : 0 plantage ; Selbst monté non vide dans Chromium).
 
 ## Le patch : `datenwahl-ohne-leser.patch`
@@ -31,7 +31,7 @@ passe sans `echt` : c'est une ceinture, la règle C1 tenue jusqu'au bout.
 
 ## Preuve (arbre jetable = c551ec33fe + branche c2 + patch)
 ```
-git apply docs/plan-1217/compte2/besoins/I160/datenwahl-ohne-leser.patch
+git apply docs/plan-1217/compte2/besoins/I160/datenwahl/datenwahl-ohne-leser.patch
 DATENWAHL_STRENG=1 TZ=UTC           npx vitest run src/__tests__/c2-datenwahl-repli-1219 --maxWorkers=1   # 8/8
 DATENWAHL_STRENG=1 TZ=Europe/Berlin npx vitest run src/__tests__/c2-datenwahl-repli-1219 --maxWorkers=1   # 8/8
 ```

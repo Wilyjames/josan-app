@@ -5,7 +5,7 @@
 //  par datenWahl et nomme ce qui reste :
 //   · V2Tafel (COMPTE2) plantait sur ce null (« Cannot read properties of null (reading 'verdikte') ») → correctif c2 ici ;
 //   · datenWahl SANS lecteur réel (echt absent), clé AN → encore la Kopie → patch C1
-//     docs/plan-1217/compte2/besoins/I160/datenwahl-ohne-leser.patch (BESOIN_C1 ci-dessous).
+//     docs/plan-1217/compte2/besoins/I160/datenwahl/datenwahl-ohne-leser.patch (BESOIN_C1 ci-dessous).
 //  ① echte_daten AUS : la Kopie, le lecteur jamais appelé — à l'octet ; V2Tafel : même HTML qu'avant le correctif.
 //  ② echte_daten AN : datenWahl null / qui lève → daten null, echt:false, « Echte Daten nicht gelesen… » ; lisible → réel.
 //  ③ écrans, lecteur réel cassé : V2Tafel (v2LageFuerLeser lève) et useV2Verdikte (echteVerdikte lève) — aucune marque de la
