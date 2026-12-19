@@ -17,6 +17,7 @@ import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/p
 import { join } from "node:path";
 import { zahlEingabeLesen, zahlAnzeige, zahlPunktText, zahlAusWert } from "../../lib/zahlEingabe.js";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
+import { kostenAusText } from "../../modules/v2/ansicht/zwilling/kostenText.js";   // K-ROUGES-C (remarque A6)
 
 describe("① la lecture d'un nombre tapé à l'allemande", () => {
   it.each([
@@ -94,10 +95,12 @@ describe("③ le champ", () => {
 //  fractionnaire, ou dont l'étiquette proche parle d'€ / l/100 / km / %.
 // ------------------------------------------------------------
 const RACINE = join(__dirname, "..", "..");
+const STRIKT_ECARTES = new Set();
 function fichiers(d, out = []) {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
     if (n === "__tests__" || n === "node_modules") continue;
+    if (/lohn/i.test(p.slice(RACINE.length))) { STRIKT_ECARTES.add(p.slice(RACINE.length).replace(/\\/g, "/").replace(/^\//, "")); continue; }   // STRICT (ordre n°18) : /lohn/i sur le chemin entier, écarté AVANT lecture
     if (statSync(p).isDirectory()) fichiers(p, out);
     else if (/\.jsx?$/.test(n)) out.push(p);
   }
@@ -123,9 +126,38 @@ describe("④ plus aucun champ décimal en <input type=\"number\">", () => {
     expect(fautifs).toEqual([]);
   });
 
+  it("règle stricte : hors paie nommée, seuls ces fichiers sont écartés par /lohn/i — un nouveau venu doit être nommé ici", () => {
+    fichiers(RACINE);
+    const PAIE_NOMMEE = /(^|\/)lohn|AbwesenheitenView|vertretungQuelle|maLohnSicht|lohnPruefung|LohnAusgleichHinweis|LohnkostenAblage/i;
+    const nurStrikt = [...STRIKT_ECARTES].filter((x) => /\.jsx?$/.test(x) && !PAIE_NOMMEE.test(x)).sort();
+    expect(nurStrikt).toEqual([
+      "modules/ln/digitalOhneDokument.js",                    // « digita·lOhne » : faux positif de /lohn/i, non lu
+      "modules/planspiel1215/lesen/innen/signalOhneAblauf.js", // « signa·lOhne » : idem
+      "modules/stammdaten/austrittLohnGlocke.js",              // « …Lohn… » : écarté par la règle stricte, non lu
+    ]);
+  });
+
   it("Fuhrpark : les huit champs de l'audit passent par ZahlFeld", () => {
     const s = readFileSync(join(RACINE, "modules/fuhrpark/components/FuhrparkBereich.jsx"), "utf8");
     expect((s.match(/<ZahlFeld /g) || []).length).toBeGreaterThanOrEqual(8);
     expect(s).not.toMatch(/type="number" step="0\.0?1"/);
+  });
+});
+
+describe("⑤ V2Zwilling « Kosten in € » : une frappe illisible vide le coût (K-ROUGES-C, remarque A6)", () => {
+  it("lu à l'allemande", () => {
+    expect(kostenAusText("1.200,50")).toBe("1200.5");   // texte à point, comme e.target.value de l'ancien type=number
+    expect(kostenAusText("12")).toBe("12");
+  });
+  it("contre-épreuve : « 12a » → \"\", \"\" reste \"\", jamais 0", () => {
+    for (const t of ["12a", "", "  ", "abc", "-5", null, undefined]) {
+      expect(kostenAusText(t), String(t)).toBe("");
+      expect(kostenAusText(t), String(t)).not.toBe(0);
+    }
+  });
+  it("le champ écrit kosten par ce lecteur à CHAQUE frappe (aucune valeur lisible ne survit)", () => {
+    const s = readFileSync(join(RACINE, "modules/v2/ansicht/zwilling/V2Zwilling.jsx"), "utf8");
+    expect(s).toMatch(/kostenText: t, kosten: kostenAusText\(t\)/);
+    expect(s).not.toMatch(/z !== null \? \{ kosten: z \}/);
   });
 });
