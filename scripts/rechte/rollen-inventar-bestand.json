@@ -3,12 +3,12 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 115,
+  "tor": 153,
   "admin_fest": 65,
-  "empfaenger": 98,
-  "kein_recht": 55,
-  "standardliste": 33,
-  "zuordnung": 36
+  "empfaenger": 101,
+  "kein_recht": 75,
+  "standardliste": 34,
+  "zuordnung": 60
  },
  "stellen": [
   {
@@ -4643,6 +4643,923 @@
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
    "notiz": "18.12.2026 · C24 (arbitrage de la coordination, base pose-1217-k 84201a787f) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Recht hors des quatre règles de l'arbitrage : rangé au plus proche (liste de profils de bureau), à confirmer."
+  },
+  {
+   "sig": "src/modules/v2/anschluss/sicht.js#konstante#GELD_PROFILE = [\"chefin\", \"statistiker\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/anschluss/sicht.js:32",
+   "rollen": [
+    "chefin",
+    "statistiker",
+    "projektmanager"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Copie de propagation/sichtbarkeit.js GELD_PROFILE (déjà « tor »), recopiée pour que sicht.js reste une feuille (fix:v2_geld_sicht_1218) : décide si un MONTANT s'affiche (sinon « Betrag nicht freigegeben ») ; n'ouvre aucune donnée de plus. Banc geld-sicht-1218 : égalité avec sichtbarkeit.js."
+  },
+  {
+   "sig": "src/modules/v2/anschluss/sicht.js#verwendung#GELD_PROFILE.includes(L.profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/anschluss/sicht.js:119",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. darfGeld(L) : montants affichés seulement aux profils Geld (concept 16.5)."
+  },
+  {
+   "sig": "sql:funktion:zwilling_buero_offen_lesen#and not ('lohn' = any (z.inhaber))#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_buero_offen_lesen():23",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "FILTRE qui EXCLUT la paie (ne décide d'aucun accès) : le lecteur du bureau (accès = zwilling_buero_garde(), 42501 sinon, sous concept:v2_zwilling_echt_1218) retire tout fait ouvert dont l'inhaber touche « lohn » ; le bureau voit MOINS, aucun rôle ne gagne de droit"
+  },
+  {
+   "sig": "sql:funktion:zwilling_buero_offen_lesen#and not ('lohn' = any (coalesce(public.zwilling_zeile_profile(k.profile), '{}'::text[])))), '[]'::jsonb),#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_buero_offen_lesen():24",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "FILTRE qui EXCLUT la paie (ne décide d'aucun accès) : le lecteur du bureau (accès = zwilling_buero_garde(), 42501 sinon, sous concept:v2_zwilling_echt_1218) retire tout fait ouvert dont la ligne de catalogue (profils) touche « lohn » ; le bureau voit MOINS, aucun rôle ne gagne de droit"
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/_innen.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/_innen.js:26",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : liste Leitung (chefin, master) du Planspiel innen ; ne sert qu'à RESTREINDRE (fil : nom de l'acteur ; quartiere/zentrale : quartiers sans Ansicht ; kern : intérieur d'un autre profil). Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:49",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : liste Leitung (chefin, master) du Planspiel innen ; ne sert qu'à RESTREINDRE (fil : nom de l'acteur ; quartiere/zentrale : quartiers sans Ansicht ; kern : intérieur d'un autre profil). Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js#einzelkonstante#DOMAENE = \"fahrgemeinschaft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js:24",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js#konstante#ANSICHTEN = [\"fahrgemeinschaft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js:27",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Ansichten-Recht (ansichtenVon)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : darfInnen(rechte, ANSICHTEN), sans l'Ansicht → verweigert. EXCLUT ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/fuhrpark.js#einzelkonstante#DOMAENE = \"fuhrpark\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/fuhrpark.js:25",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/kraftstoff.js#einzelkonstante#DOMAENE = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/kraftstoff.js:24",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/material.js#einzelkonstante#DOMAENE = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/material.js:26",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js:42",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : liste Leitung (chefin, master) du Planspiel innen ; ne sert qu'à RESTREINDRE (fil : nom de l'acteur ; quartiere/zentrale : quartiers sans Ansicht ; kern : intérieur d'un autre profil). Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/buchhaltung.js#einzelkonstante#PROFIL = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/buchhaltung.js:6",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/chefin.js#einzelkonstante#PROFIL = \"chefin\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/chefin.js:5",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/einsatzleiter.js#einzelkonstante#PROFIL = \"einsatzleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/einsatzleiter.js:5",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/fahrgemeinschaft.js#einzelkonstante#PROFIL = \"fahrgemeinschaft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/fahrgemeinschaft.js:5",
+   "rollen": [
+    "fahrgemeinschaft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/fuhrpark.js#einzelkonstante#PROFIL = \"fuhrpark\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/fuhrpark.js:5",
+   "rollen": [
+    "fuhrpark"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#einzelkonstante#LOHN = \"lohn\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:59",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : FILTRE qui EXCLUT la paie : masque les étapes de paie (lohn:true, texte « bleibt bei der Lohnbuchhaltung ») ; aucun montant, aucun droit ouvert. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:54",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : liste Leitung (chefin, master) du Planspiel innen ; ne sert qu'à RESTREINDRE (fil : nom de l'acteur ; quartiere/zentrale : quartiers sans Ansicht ; kern : intérieur d'un autre profil). Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kraftstoff.js#einzelkonstante#PROFIL = \"kraftstoff\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kraftstoff.js:5",
+   "rollen": [
+    "kraftstoff"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/lnb.js#einzelkonstante#PROFIL = \"lnb\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/lnb.js:5",
+   "rollen": [
+    "lnb"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/master.js#einzelkonstante#PROFIL = \"master\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/master.js:5",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/material.js#einzelkonstante#PROFIL = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/material.js:5",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/projektmanager.js#einzelkonstante#PROFIL = \"projektmanager\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/projektmanager.js:5",
+   "rollen": [
+    "projektmanager"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/qm.js#einzelkonstante#PROFIL = \"qm\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/qm.js:5",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/statistiker.js#einzelkonstante#PROFIL = \"statistiker\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/statistiker.js:5",
+   "rollen": [
+    "statistiker"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/teamleiter.js#einzelkonstante#PROFIL = \"teamleiter\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/teamleiter.js:5",
+   "rollen": [
+    "teamleiter"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/unterkunft.js#einzelkonstante#PROFIL = \"unterkunft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/unterkunft.js:5",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/verwaltung.js#einzelkonstante#PROFIL = \"verwaltung\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/verwaltung.js:5",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/qm.js#einzelkonstante#DOMAENE = \"qm\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/qm.js:26",
+   "rollen": [
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/unterkunft.js#einzelkonstante#DOMAENE = \"unterkunft\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/unterkunft.js:22",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/unterkunft.js#konstante#ANSICHTEN = [\"unterkunft\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/unterkunft.js:25",
+   "rollen": [
+    "unterkunft"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Ansichten-Recht (ansichtenVon)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : darfInnen(rechte, ANSICHTEN), sans l'Ansicht → verweigert. EXCLUT ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/verwaltung.js#einzelkonstante#DOMAENE = \"verwaltung\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/planspiel1215/lesen/innen/verwaltung.js:23",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : nom de domaine/profil du module (identifiant d'affichage, clé de lecteur) ; ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/appDaten.jsx#verwendung#PLANSPIEL_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/appDaten.jsx:57",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : le bureau voit les noms/toutes les Baustellen, le Mitarbeiter seulement lui-même, sinon rien (règle du Chef 18.12. 19:23). EXCLUT les non-bureau ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/innen.js#verwendung#PLANSPIEL_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/innen.js:219",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : le bureau voit les noms/toutes les Baustellen, le Mitarbeiter seulement lui-même, sinon rien (règle du Chef 18.12. 19:23). EXCLUT les non-bureau ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/fil.js#verwendung#LEITUNG.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/fil.js:49",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : hors Leitung, la donnée est retirée (wer=null / verweigert / darf:false) ; aucun rôle ne gagne de droit. Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/_innen.js#verwendung#BUERO.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/_innen.js:60",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : le bureau voit les noms/toutes les Baustellen, le Mitarbeiter seulement lui-même, sinon rien (règle du Chef 18.12. 19:23). EXCLUT les non-bureau ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#verwendung#BUERO.includes(b)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:70",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : le bureau voit les noms/toutes les Baustellen, le Mitarbeiter seulement lui-même, sinon rien (règle du Chef 18.12. 19:23). EXCLUT les non-bureau ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#verwendung#BUERO.includes(b)#2",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:126",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : le bureau voit les noms/toutes les Baustellen, le Mitarbeiter seulement lui-même, sinon rien (règle du Chef 18.12. 19:23). EXCLUT les non-bureau ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js#verwendung#BUERO.includes(b)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/mitarbeiter.js:63",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : le bureau voit les noms/toutes les Baustellen, le Mitarbeiter seulement lui-même, sinon rien (règle du Chef 18.12. 19:23). EXCLUT les non-bureau ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#verwendung#LEITUNG.includes(b)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:89",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : hors Leitung, la donnée est retirée (wer=null / verweigert / darf:false) ; aucun rôle ne gagne de droit. Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/profil/kern.js#verwendung#PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/profil/kern.js:177",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : contrôle d'identifiant : refuse un profil inconnu (PROFILE = 15 du bureau + mitarbeiter) ; le droit est darfProfilInnen (kern.js:89). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/quartiere.js#verwendung#LEITUNG.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/quartiere.js:227",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : hors Leitung, la donnée est retirée (wer=null / verweigert / darf:false) ; aucun rôle ne gagne de droit. Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/zentrale.js#verwendung#LEITUNG.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/zentrale.js:149",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor : hors Leitung, la donnée est retirée (wer=null / verweigert / darf:false) ; aucun rôle ne gagne de droit. Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(vorgabe)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:140",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : pas un rôle : ANSICHTEN = vues de temps (jahr/monat/kw/tag, tagesbericht/konstanten.js:81) ; choix d'onglet, aucune donnée ouverte ni fermée. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(vorgabe)#2",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:144",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : pas un rôle : ANSICHTEN = vues de temps (jahr/monat/kw/tag, tagesbericht/konstanten.js:81) ; choix d'onglet, aucune donnée ouverte ni fermée. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(v)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:147",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : pas un rôle : ANSICHTEN = vues de temps (jahr/monat/kw/tag, tagesbericht/konstanten.js:81) ; choix d'onglet, aucune donnée ouverte ni fermée. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.includes(x)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:293",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : pas un rôle : ANSICHTEN = vues de temps (jahr/monat/kw/tag, tagesbericht/konstanten.js:81) ; choix d'onglet, aucune donnée ouverte ni fermée. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinTagesbericht.jsx#verwendung#ANSICHTEN.indexOf(ansicht)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinTagesbericht.jsx:302",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : pas un rôle : ANSICHTEN = vues de temps (jahr/monat/kw/tag, tagesbericht/konstanten.js:81) ; choix d'onglet, aucune donnée ouverte ni fermée. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/zeit/lage.js#verwendung#ANSICHTEN.includes(ansicht)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/zeit/lage.js:33",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : pas un rôle : ANSICHTEN = vues (lage/wochenplan/vergleich) ; refuse une vue inconnue, aucune donnée ouverte. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#konstante#VOLLER_BLICK = [\"chefin\", \"master\", \"einsatzleiter\", \"teamleiter\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:33",
+   "rollen": [
+    "chefin",
+    "master",
+    "einsatzleiter",
+    "teamleiter",
+    "projektmanager"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. Mein Zwilling (V2-MZ) : quels profils voient TOUTES les raisons de personnel d'un verdict (motif d'absence toujours masqué : privatFrei) ; les autres voient les raisons de leur métier. Filtre d'affichage, aucune donnée de plus."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/mz/modell.js#verwendung#VOLLER_BLICK.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/mz/modell.js:92",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "18.12.2026 · QUELLEN (arbitrage COORD, base pose-1218-m cea0b203ea) : Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich (RLS/RPC). Aucun code changé. gruendeFuer : filtre d'affichage des raisons (VOLLER_BLICK)."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/montagen.js#verwendung#PLANSPIEL_LEITUNG.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/montagen.js:27",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : Anzeige-Tor : la Zentrale (E6, Autopilot) ne s'ouvre qu'à la Leitung (Geschäftsführung, Administrator), et seulement clé planspiel AN ; EXCLUT les autres profils. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/host/montagen.js#verwendung#PLANSPIEL_PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/host/montagen.js:29",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : Anzeige-Tor : les Quartiere réels (E5) ne s'ouvrent qu'au bureau (PLANSPIEL_PROFILE = BUERO), deux clés AN ; EXCLUT le Mitarbeiter. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#LEITUNG.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/ablauf.js:70",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : la Leitung voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne, jamais de paie ni de motif) ; les autres seulement les Abläufe où ils portent un pas — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé. Arbitrage COORD 00:51Z : reste « tor » — filtre d'affichage sur une définition du catalogue, sans donnée de personne, Mitarbeiter exclu."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#BUERO.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/ablauf.js:70",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : un profil du bureau voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne) ; le Mitarbeiter seulement ses Abläufe — EXCLUT le Mitarbeiter. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé. Arbitrage COORD 00:51Z : reste « tor » — filtre d'affichage sur une définition du catalogue, sans donnée de personne, Mitarbeiter exclu."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#BUERO.includes(txt(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/ablauf.js:116",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : règle des noms (Chefin 18.12. 19:23) : le bureau voit le nom du profil d'un pas ; le Mitarbeiter « Du » sur ses propres pas, sinon aucun nom — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/planspiel1215/lesen/innen/baustelle.js#verwendung#BUERO.includes(b)#3",
+   "art": "verwendung",
+   "ort": "src/modules/planspiel1215/lesen/innen/baustelle.js:137",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : F43 B2 : hors bureau, un Mitarbeiter ne voit sur SA Baustelle que lui-même (ni collègues, ni absence, ni nombre) — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/lib/fix403.js#konstante#CONFIG_WRITE_SERVER = [\"master\", \"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/fix403.js:24",
+   "rollen": [
+    "master",
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: config.write (rolle_aus_drole, Administrator + Geschäftsführung)",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : miroir du droit serveur config.write : refuse AVANT le 403 du serveur (clé fix:403_rest_1218) ; n'ouvre rien, le serveur décide. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/signale1216/signaleAlle.js#konstante#OHNE = [\"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/signale1216/signaleAlle.js:21",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : FILTRE qui EXCLUT la paie : « jedes Büro » des signaux sans le profil lohn ; aucun droit ouvert. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/inverse/schalter.js#konstante#GF_PROFILE = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/inverse/schalter.js:11",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : écran Inverse (concept:v2_inverse_1219) : seulement Geschäftsführung/Administrator parmi les profils du compte ; EXCLUT les autres. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/nutzen/schalter.js#konstante#NUTZEN_PROFILE = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/nutzen/schalter.js:12",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : écran Nutzen (concept:v2_ecran_nutzen_1219) : seulement Geschäftsführung/Administrator ; EXCLUT les autres. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/pilot/V2Pilot.jsx#konstante#PILOT_SICHT = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ansicht/pilot/V2Pilot.jsx:17",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : écran Pilot : seulement Geschäftsführung/Administrator ; EXCLUT les autres. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/plan.js#konstante#PROFILE = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/pilot/plan.js:19",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : liste des 15 profils du bureau (ids de lib/roles.js) et leurs noms : table du plan Pilot, ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/plan.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/pilot/plan.js:28",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : populations du plan Pilot (« sieht ») : un écran V2 de Leitung ne s'ouvre qu'à Geschäftsführung/Administrator (population.js:118) ; EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/plan.js#konstante#GF = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/pilot/plan.js:29",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: Geschäftsführung (tagesbericht_ablauf_konto = leitung)",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : population « GF » du plan Pilot : seulement la Geschäftsführung ; EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/geldAuftrag.js#konstante#AUFTRAG_LESER = [\"chefin\", \"einsatzleiter\", \"projektmanager\", \"fahrgemeinschaft\", \"unterkunft\", \"lnb\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/propagation/geldAuftrag.js:31",
+   "rollen": [
+    "chefin",
+    "einsatzleiter",
+    "projektmanager",
+    "fahrgemeinschaft",
+    "unterkunft",
+    "lnb"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Empfänger von auftrag_geaendert (ereignisse.js, sperrpause) + chefin",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : destinataires de l'événement « Auftrag geändert » (concept §12.1) — PAS la paie (factures/commandes ; montants seulement par l'agrégat Geld, ≥ 3 factures) ; les autres ne le voient pas. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/szenario/arbeit11.js#konstante#PROFILE_11 = [\"chefin\", \"teamleiter\", \"master\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/szenario/arbeit11.js:22",
+   "rollen": [
+    "chefin",
+    "teamleiter",
+    "master",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : les 15 profils du tableau §11 (ordre du concept) pour rechteAbgleich : table de comparaison, ne décide d'aucun accès. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:20",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : destinataires d'une ligne du V1/V2-Vergleich (an = Leitung + profils du Fachbereich) ; les autres ne la reçoivent pas. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#konstante#MANUELL = [\"lohn\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:25",
+   "rollen": [
+    "lohn",
+    "projektmanager"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : « manuell » (Lohn/Projekte, ordre du Chef) : un libellé et l'absence de délai par défaut — aucune donnée ouverte ni fermée (voreinstellung.js : ids d'événements, pas des rôles). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ziel/rahmen.js#konstante#BETRAEGE_STANDARD = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/v2/ziel/rahmen.js:20",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "standardliste",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : liste par défaut des profils qui voient les montants du cadre (Ziel) quand le mandat n'en nomme pas : Geschäftsführung/Administrator ; montants de cadre, PAS la paie. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/signale1216/signaleAlle.js#verwendung#OHNE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/signale1216/signaleAlle.js:22",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : FILTRE qui EXCLUT la paie : « jedes Büro » des signaux sans le profil lohn ; aucun droit ouvert. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/inverse/schalter.js#verwendung#GF_PROFILE.includes(String(d == null ? \"\" : d)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/inverse/schalter.js:22",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : écran Inverse (concept:v2_inverse_1219) : seulement Geschäftsführung/Administrator parmi les profils du compte ; EXCLUT les autres. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/nutzen/schalter.js#verwendung#NUTZEN_PROFILE.includes(String(d == null ? \"\" : d)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/nutzen/schalter.js:22",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : écran Nutzen (concept:v2_ecran_nutzen_1219) : seulement Geschäftsführung/Administrator ; EXCLUT les autres. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/ansicht/pilot/V2Pilot.jsx#verwendung#PILOT_SICHT.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/ansicht/pilot/V2Pilot.jsx:40",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Leitung",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : écran Pilot : seulement Geschäftsführung/Administrator ; EXCLUT les autres. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:59",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : contrôle d'identifiant : sépare les profils connus des profils inconnus écrits dans une population ; aucun droit. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:60",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : contrôle d'identifiant : sépare les profils connus des profils inconnus écrits dans une population ; aucun droit. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:85",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : population : un écran V2 « population » ne s'ouvre qu'à un profil du bureau listé dans sa population ; EXCLUT le reste. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/population.js#verwendung#PROFILE.includes(profil)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/population.js:118",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : population : un écran V2 « population » ne s'ouvre qu'à un profil du bureau listé dans sa population ; EXCLUT le reste. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/pilot/profilSchalter.js#verwendung#PROFILE.includes(profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/pilot/profilSchalter.js:22",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : nom de clé par profil (concept:v2_pilot_profil_1219:<profil>) ; profil inconnu → pas de clé ; aucun droit. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/geldAuftrag.js#verwendung#AUFTRAG_LESER.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/geldAuftrag.js:117",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: Empfänger von auftrag_geaendert (ereignisse.js, sperrpause) + chefin",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : fuerLeser : filtre qui RETIRE l'événement aux profils hors AUFTRAG_LESER ; jamais de montant ; pas la paie. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/geldAuftrag.js#verwendung#AUFTRAG_LESER.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/geldAuftrag.js:152",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: Empfänger von auftrag_geaendert (ereignisse.js, sperrpause) + chefin",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : ne lit nachtraege/nachtrag_verlauf que pour AUFTRAG_LESER (moins de lectures, RLS serveur inchangée) ; pas la paie. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/propagation/voreinstellung.js#verwendung#MANUELL.includes(defId)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/propagation/voreinstellung.js:38",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : « manuell » (Lohn/Projekte, ordre du Chef) : un libellé et l'absence de délai par défaut — aucune donnée ouverte ni fermée (voreinstellung.js : ids d'événements, pas des rôles). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#verwendung#MANUELL.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:50",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : « manuell » (Lohn/Projekte, ordre du Chef) : un libellé et l'absence de délai par défaut — aucune donnée ouverte ni fermée (voreinstellung.js : ids d'événements, pas des rôles). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#verwendung#MANUELL.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:61",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : « manuell » (Lohn/Projekte, ordre du Chef) : un libellé et l'absence de délai par défaut — aucune donnée ouverte ni fermée (voreinstellung.js : ids d'événements, pas des rôles). Aucun code changé."
+  },
+  {
+   "sig": "src/modules/v2/vergleich/jeProfil.js#verwendung#MANUELL.includes(p)#3",
+   "art": "verwendung",
+   "ort": "src/modules/v2/vergleich/jeProfil.js:64",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "19.12.2026 · QUELLEN A35 (arbitrage COORD 01:02Z, base reprise/pose-1218-n-essai e1a1bffb40) : « manuell » (Lohn/Projekte, ordre du Chef) : un libellé et l'absence de délai par défaut — aucune donnée ouverte ni fermée (voreinstellung.js : ids d'événements, pas des rôles). Aucun code changé."
   }
  ],
  "nachtraege": [
@@ -4837,6 +5754,12 @@
    "basis": "reprise/pose-1217-k @ 84201a787f",
    "stellen": 81,
    "grund": "C24 · arbitrage de la coordination (18.12) : 81 stellen des lots 1214–1218 (planspiel1215, v2, signale1216, zwillingRegler, C25 leserRpc…) rangées avec la catégorie de rollen-inventar.mjs (tor 56, empfaenger 25) ; Anzeige-Tor im Client, Server-Recht maßgeblich ; tor 59 → 115, empfaenger 73 → 98 ; aucun code changé, rien d'élargi"
+  },
+  {
+   "am": "2026-12-19",
+   "basis": "reprise/pose-m-ergebnis-1218 @ b208e89f60",
+   "stellen": 2,
+   "grund": "P · pose m (arbitrage COORD) : migration 20261218510000 zwilling_buero_offen_lesen() l.23-24 — filtre qui exclut la paie (« lohn » = la donnée retirée, pas un rôle qui reçoit un droit ; l'accès reste zwilling_buero_garde()) ; kein_recht 55 → 57 ; rien d'élargi"
   }
  ]
 }

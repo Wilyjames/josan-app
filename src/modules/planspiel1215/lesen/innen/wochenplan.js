@@ -20,7 +20,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
-import { kwGrenzen, kwVon, inKw } from "./kw.js";
+import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
 import { idVonNameEindeutig } from "./_schichten.js";
 
 export const DOMAENE = "wochenplan";
@@ -50,12 +50,13 @@ const SPUR = Object.freeze({ F: "Früh", T: "Tag", S: "Spät", N: "Nacht" });
 const storniert = (d) => /storn|abgesagt|entf/i.test(txt(d && d.status));
 const norm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
 
-export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null, selbst = null } = {}) {
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const W = Array.isArray(q.weeks) && !istFehler(q.weeks) ? q.weeks.filter(istObj) : null;
   if (!W) nichtGelesen.push(nichtGelesenEintrag("weeks"));
@@ -134,7 +135,7 @@ export function lesenInnenWochenplan(quellen = {}, { profil = null, heute = null
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "Wochenplan",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: standKw(standBauen(q, QUELLEN, tag), g),
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT §17 K1 (18.12.2026) — zweiter.js : clé AUS (rien appelé), clé AN sans dossier stocké = AUS, validations, appels RPC.
-//  Aucun écran n'importe zweiter.js (clé AUS = app identique).
+//  Seul l'écran A32 (ansicht/zweiter/) importe zweiter.js, derrière zweiterAn (clé AUS = app identique).
 // ============================================================
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -48,9 +48,10 @@ describe("AUDIT 17 · K1 · zweiter.js", () => {
     expect(zweiterText({ zweiter: Z })).toBe("Zweite Verantwortung: Büro-Konto");
     expect(zweiterText({ zweiter: Z }, "Disposition 2")).toBe("Zweite Verantwortung: Disposition 2");
   });
-  it("aucun fichier de l'app n'importe zweiter.js (hors bancs)", () => {
+  it("hors bancs, seul l'écran A32 importe zweiter.js (porte zweiterSichtbar : clé AUS = app identique)", () => {
     let out = "";
     try { out = execFileSync("git", ["grep", "-l", "dossier/zweiter", "--", "src"], { cwd: WURZEL, encoding: "utf8" }); } catch { out = ""; }
-    expect(out.split("\n").filter(Boolean).filter((f) => !f.includes("/__tests__/"))).toEqual([]);
+    expect(out.split("\n").filter(Boolean).filter((f) => !f.includes("/__tests__/")).sort())
+      .toEqual(["src/modules/v2/ansicht/zweiter/V2Zweiter.jsx", "src/modules/v2/ansicht/zweiter/zweiterStand.js"]);
   });
 });

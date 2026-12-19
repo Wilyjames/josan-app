@@ -1,6 +1,6 @@
 # concept:v2_modell_1218 — V2 · le modèle complété (Lot F de LISTE-RESTE §3.F ; plan 1217, fenêtre V2)
 
-**Profil** : kein Bildschirm — reiner Motor, von keinem Profil direkt sichtbar (nur über die V2-Bildschirme, die ihn rufen).
+**Profil** : kein Bildschirm — was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
 
 **Clé** : `read_from["concept:v2_modell_1218"] = "an"` — AUS par défaut. Lue par `src/modules/v2/modell/schalter.js` (`v2ModellAn`).
 Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. La clé est lue à UN endroit :
@@ -12,8 +12,6 @@ Les moteurs de `src/modules/v2/modell/` sont PURS et ne lisent aucune clé. La c
 n'existent pas : clé AN sans eux → domaine `projekt` « zu bestätigen » partout → plus aucune Schicht « bereit » (ordre COORD 18:36).
 
 **Rückweg** : clé absente ou ≠ "an" → les formes du kern (`kern/vertrag.js`, non modifié) seules, comme avant.
-
-**Profil** : kein Bildschirm — was später daraus gezeigt wird, läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
 
 ## F1 — la demande, le chantier, la version du besoin (`modell/auftrag.js`)
 Concept 2 (question 1), 5.1, 7.6, 7.7, 15 ; étude V2·1 E1-041, 163, 164, 276 ; étude V2·2 E2-298.
@@ -83,3 +81,18 @@ Non repris de §3.F : « résultat attendu » et « conditions » de l'unité de
 maillon 5 (E1-203/204, lecteurs), le choix « économie ou réserve » du décideur (E1-305, écran).
 
 Rien n'est écrit, envoyé ni affecté. Aucune migration. Paie : rien lu.
+
+## Voreinstellung (§2bis, compte 2, C2-EINSTELLEN-A, 19.12.2026)
+**Empfehlung: an** pour les seuils ci-dessous — **mais l'avertissement plus haut reste** : la clé ne s'allume qu'avec les lecteurs Projekt/LV
+(Projekte : manuell, auf Wunsch des Chefs). Fichier voisin `src/modules/v2/modell/voreinstellung.js` (`frischeEingestellt`,
+`wiederkehrEingestellt`, `rechtzeitigEingestellt`). Clé AUS → aucun fichier de l'app n'importe ce fichier
+(banc `modell/__tests__/voreinstellung-1219.test.js`, concept 6.2 · 13.1).
+
+| Réglage | Valeur | Source |
+|---|---|---|
+| frisch (Frische) | ≤ 30 Min. | `zwillingRegler/conceptReste/frische.js:22` REGELKREIS_FRISCH_MIN |
+| veraltet | ab 24 Std. (dazwischen « wird alt ») | `zwillingRegler/stundenKette.js:115` FRISCH_STUNDEN ; concept 13.1 « Prochaines 24 h » |
+| Wiederkehr-Fenster | 28 Tage | `koordination/logic.js:2396` WIEDERKEHR_TAGE |
+| Vorbereitung vor der Fahrt | 0 Min. | `modell/ressourcen.js:103` (déjà réglé ; keine Vorbereitungszeit gemessen) |
+
+Signal : aucun nouveau. Lohn/Projekte : manuell, auf Wunsch des Chefs.

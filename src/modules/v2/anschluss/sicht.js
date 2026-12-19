@@ -84,7 +84,7 @@ export const verweigertText = (L) => (L && L.profil && L.gelesen ? KEIN_RECHT : 
 
 // --- le texte ------------------------------------------------------------
 // jamais, pour personne : le motif d'une absence (santé, congé) et la paie (un montant, un taux, un décompte)
-const NIE = /(?<!\p{L})(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
+const NIE = /(?:^|[^\p{L}])(krank(?!\p{L})|krankmeld|krankschreib|erkrank|arbeitsunfähig|arzt|ärzt|attest|diagnos|gesundheitl|urlaub|elternzeit|mutterschutz|lohn|gehalt|abrechnung|stundensatz|zuschlag)|\d[\d.,]*\s?(€|euro(?!\p{L})|eur(?!\p{L}))|€/iu;
 // ce que dit la Personalakte (motor GRUND_TEXT.DOSSIER_GESPERRT, maPlanbar) : domaine verwaltung / personalakte
 const AKTE = /laut Personalakte für [^,;()]+? nicht einsetzbar/gu;
 // qu'une personne soit absente ou en formation (motor GRUND_TEXT.GESPERRT, « nur ob, nie warum ») : domaine antraege
@@ -114,8 +114,9 @@ const GELD_FELD = /betrag|euro|preis|lohn|gehalt|stundensatz/i;
 const ohneGeld = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !GELD_FELD.test(k)));
 // fix:v2_geld_sicht_1218 : les clés d'argent (dont `kosten` et `total`) partent, à toute profondeur ; un montant écrit dans
 // un texte (« 480 € », « 12 EUR ») devient « Betrag nicht freigegeben ». Le profil Geld (concept 16.5) garde tout.
+// F39 (relecture C2, B3) : aussi la devise AVANT le nombre (« EUR 480 », « € 480 », « €480 ») et « Euro » écrit en entier.
 const GELD_TIEF = /betrag|euro|preis|lohn|gehalt|stundensatz|kosten|^total$|^eur$|gegenreferenz|mandat/i;
-const BETRAG_TEXT = /[+−-]?\d[\d.,]*\s?(€|eur(?!\p{L}))/giu;
+const BETRAG_TEXT = /(?:€|\beuro?(?!\p{L}))\s?[+−-]?\d[\d.,]*|[+−-]?\d[\d.,]*\s?(?:€|euro?(?!\p{L}))/giu;
 export const darfGeld = (L) => !!(L && L.profil && GELD_PROFILE.includes(L.profil));
 export function ohneGeldTief(x, L, an = v2GeldSichtAn) {
   if (!an() || darfGeld(L)) return x;
@@ -195,6 +196,6 @@ export function signalZeileSicht(z, L) {
 }
 
 /** Les seuls fichiers qui lisent le calcul (echt.js / lage.js) : tout autre lecteur doit passer par ici (banc sicht-1218). */
-export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx
+export const LAUF_LESER = Object.freeze(["echt.js", "lage.js", "signale.js", "rechnen.js", "assistent.js", "index.js", "EchtAnsicht.jsx", "QuellenBand.jsx", "Fortschritt.jsx", "lageTor.js", "seitSimulation.js", "zielEcht.js", "laufHintergrund.js", "heuteDatiert.js", "../ansicht/zwilling/echt.js", "../vergleich/echt.js", "../ansicht/pilot/pilotDaten.js"]);   // + V2-MZ Lot C·D : seitSimulation.js lit lauf (echt.js) ; sa sortie passe par SeitSimulation.jsx ; + zielEcht.js : QUELLEN P-F ; + PERF-LAUF : laufHintergrund.js lit echt.js (préparation/assemblage du Worker), appelé par rechnen.js seul, aucune sortie vers un humain ; Lot C·E : heuteDatiert.js lit la semaine (echt.js), sa sortie passe par EchtAnsicht.jsx ; + DOSSIER (19.12, lecteurs HORS anschluss, chemin relatif à anschluss/) : ../ansicht/zwilling/echt.js n'importe que montagVon (date pure : le lundi de Berlin, aucune donnée calculée) ; ../vergleich/echt.js lit lauf et echteVerdikte (comparaison V1↔V2, C2-VERGLEICH, clé concept:v2_vergleich_1219 AUS : appelé par personne), sa seule sortie est pilotDaten.js ; ../ansicht/pilot/pilotDaten.js (A31) lit echteVerdikte et vergleichEcht pour l'écran Pilot, ouvert au seul droit sonder.vollzugriff (role_permissions, hatRecht ; standard master et chefin), même clé AUS
 /** Les sorties vers un être humain (écran, Josan, Meine Signale) : chacune importe ce filtre (banc sicht-1218). */
 export const AUSGAENGE = Object.freeze(["EchtAnsicht.jsx", "QuellenBand.jsx", "assistent.js", "signaleTor.js", "lageTor.js", "SeitSimulation.jsx", "zielEcht.js"]);   // + V2-MZ Lot C·D

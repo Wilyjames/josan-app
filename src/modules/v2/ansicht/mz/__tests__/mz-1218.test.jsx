@@ -271,7 +271,11 @@ describe("⑥ gardes", () => {
     const i = "src/modules/tagesbericht/index.js";
     const neu = lies(i).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);
-    const zurueck = (z) => z.replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";', "")
+    const ohneHz = (z) => z.replace(' import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx";', "")   // RACCORD (19.12) : « Heute zuerst » (concept:v2_audit_10_4_1219)
+      .replace("mitAudit104(mitV2Mz(", "mitV2Mz(")
+      .replace(', { lesen: () => tagesberichtRepository.meinZwillingLesen(), zieleLesen: (drole) => import("../koordination/repository.js").then((m) => m.koordinationRepository.uebersicht({ drole })), gemeinsamQuelle: { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null) }, useVerdikte: useV2Verdikte })', "")
+      .replace(" · « Heute zuerst » : concept:v2_audit_10_4_1219 (AUS : l'élément d'hier, rien n'est lu ; koordination chargée à la demande)", "");
+    const zurueck = (z) => ohneHz(z).replace(' import { mitV2Mz } from "../v2/ansicht/mz/host.jsx"; import { tagesberichtRepository } from "./repository.js"; import { zustandAn, zustandStand, zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js";', "")
       .replace("{ mitGemeinsamerListe, gemeinsamOffen }", "{ mitGemeinsamerListe }")
       .replace("mitV2Mz(MeinZwillingSchirm, () => tagesberichtRepository.meinZwillingLesen(), { liste: () => (conceptResteAn() && zustandAn() ? gemeinsamOffen(zustandStand()) : null), abonnieren: zustandAbonnieren, version: zustandVersion })", "MeinZwillingSchirm")
       .replace("   // V2-MZ : concept:v2_ecran_mz_1217 (AUS : l'écran d'hier ; MeinZwilling.jsx à l'octet)", "");

@@ -23,7 +23,8 @@ describe("Pureté des moteurs (CONTRAT §1)", () => {
     const SRC = new URL("../../../../", import.meta.url).pathname;
     const alle = (d) => readdirSync(d).flatMap((n) => {
       const p = join(d, n);
-      if (n === "node_modules" || p.includes("/src/modules/v2/")) return [];
+      // bancs exclus (hors bundle ; validé par COORD 19.12) : les bancs du compte 2 (zwei-tabs-c1 F48, relecture, c2-patchs-sql) appellent speicher.js en vrai
+      if (n === "node_modules" || p.includes("/src/modules/v2/") || p.includes("/__tests__/")) return [];
       return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : [];
     });
     const treffer = alle(SRC).filter((p) => /v2\/dossier/.test(readFileSync(p, "utf8")));

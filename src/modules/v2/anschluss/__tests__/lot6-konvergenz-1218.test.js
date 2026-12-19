@@ -92,11 +92,17 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
   const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
+  // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
+  //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
+  const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern" });
   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
     const fremd = dateien(R).filter((f) => !f.includes("/modules/v2/"))
       .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`))
-      .filter((m) => !/\/v2\/(anschluss|ansicht)\//.test(m));
+      .filter((m) => !/\/v2\/(anschluss|ansicht)\//.test(m))
+      .filter((m) => !Object.entries(PUR_NAMENTLICH).some(([datei, ziel]) => m.startsWith(`${datei} `) && m.endsWith(`/v2/${ziel}/`)));
     expect(fremd).toEqual([]);
+    // l'exception reste étroite : quartiere.js n'importe de v2 que kern/zeit.js
+    expect(readFileSync(join(R, "modules/planspiel1215/lesen/quartiere.js"), "utf8").match(/from\s+"[^"]*\/v2\/[^"]*"/g)).toEqual(['from "../../v2/kern/zeit.js"']);
   });
   it("chaque consommateur du registre a sa porte réellement branchée", () => {
     expect(VERBRAUCHER.map((v) => v.id)).toEqual(["bildschirme", "mein_zwilling", "josan", "selbst"]);

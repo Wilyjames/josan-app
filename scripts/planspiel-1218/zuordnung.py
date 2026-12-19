@@ -139,6 +139,37 @@ for k, name, typ, heim, code, dienst, status in rows:
         aus[k] = z; continue
     if status == "NK": aus[k] = {"keinInneres": "kein Inneres (kein Haus in der Stadt, nur die Fiche)"}; continue
     aus[k] = {"keinInneres": "kein Inneres (keine Familie des Zwillings)"}
+# 2b) l'intérieur Signale depuis la ville (COORD 18.12 23:14 ; PLANSPIEL-2 : « la vue est prévue depuis la Lage, ort.kanal ») :
+#     aucune maison ne l'ouvrait (les sig.* n'ont pas de maison dessinée). ort.kanal ouvre l'aperçu des Signale de la KW ;
+#     Kommunikation reste ouvert par org.stimme.
+STADT_SIGNALE = "ort.kanal"
+if STADT_SIGNALE in aus and "keinInneres" not in aus[STADT_SIGNALE]:
+    aus[STADT_SIGNALE] = ziel("SG", "objekte", hinweis="Lage: die Signale der Woche")
+# 2c) chaque Signal de la ville ouvre l'intérieur Signale, filtré sur SON type (ordre du Chef « tous les Signale visibles »,
+#     COORD 19.12 ; PLANSPIEL-2). Le type vient du plan V2 (src/modules/signale1216/signalPlan.js, lu tel quel) : le même
+#     type, sinon le type V2 qui le remplace (sa liste « vorher » nomme « regel:<code> » ou « glocke:<code> »). Rien d'inventé :
+#     un signal sans type V2 garde son intérieur de domaine ; la paie et l'absence gardent leur règle (jamais le motif).
+def signal_plan(datei="src/modules/signale1216/signalPlan.js"):
+    q = open(datei, encoding="utf-8").read()
+    i = q.index("export const SIGNALE = Object.freeze([")
+    k = q[i:q.index("\n]);", i)]
+    typen, vorher = set(), {}
+    for teil in re.split(r"\n\s*T\(", k)[1:]:
+        m = re.match(r'\s*"([a-z0-9_]+)"', teil)
+        if not m: continue
+        typ = m.group(1); typen.add(typ)
+        v = re.search(r"vorher:\s*\[([^\]]*)\]", teil)
+        for alt in (re.findall(r'"(?:regel|glocke):([a-z0-9_]+)"', v.group(1)) if v else []): vorher.setdefault(alt, set()).add(typ)
+    return typen, vorher
+SIG_TYPEN, SIG_VORHER = signal_plan()
+PAIE_SIG = re.compile(r"lohn|vorschuss|gehalt", re.I)
+for k in sorted(aus):
+    if not k.startswith("sig.") or "keinInneres" in aus[k] or ABWESENHEIT.search(k): continue
+    c = k[4:]
+    typ = c if c in SIG_TYPEN else (sorted(SIG_VORHER[c])[0] if len(SIG_VORHER.get(c, ())) == 1 else None)
+    if not typ or PAIE_SIG.search(typ): continue
+    aus[k] = ziel("SG", "objekte", filter={"element": f"sig.{typ}", "code": typ},
+                  hinweis="Signal der Stadt" if typ == c else "Signal der Stadt (im Signal-Plan V2 abgelöst)")
 # 3) surcharge de PLANSPIEL-2 (ancre, filtre, ziel, hinweis) — jamais sur la paie
 for k, o in p2.items():
     if k in aus and "keinInneres" not in aus[k] and isinstance(o, dict):

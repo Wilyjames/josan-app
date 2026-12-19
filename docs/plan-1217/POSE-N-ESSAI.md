@@ -1,6 +1,6 @@
-# POSE N À BLANC — essai de fusion (fenêtre B, 18.12.2026)
+# POSE N À BLANC — essai de fusion (fenêtre B, 18–19.12.2026)
 
-Branche `reprise/pose-1218-n-essai`, depuis `reprise/pose-1218-m` @ 0c73d7f661, puis la tête 2a5c88e806. **Rien n'est posé, aucune migration appliquée.**
+Branche `reprise/pose-1218-n-essai`, depuis `reprise/pose-1218-m` @ 0c73d7f661 (puis les têtes 2a5c88e806 et d25b2dccd9). **Tête après la vague 6 : 9a34acaa0f.** **Rien n'est posé, aucune migration appliquée.**
 Seuls les conflits ont été résolus, toujours par union (imports sur la même ligne dans les fichiers épinglés, aucune ligne ajoutée).
 **Aucune correction de fond** : les rouges ci-dessous sont listés avec leur propriétaire.
 
@@ -68,10 +68,86 @@ Build factice : 160 assets (≤ 400), 0 occurrence des hôtes réels ; dist supp
 | design.klassen-existieren | 10 classes `ps-liste-*`/`pl-*` de planspiel1215/liste/PlanspielListe.jsx : la feuille `liste/stil.js` n'est pas lue par la garde | P (H6 9efa53a6ff) |
 | v2/pilot/pilot-173-174 (fichier absent de pose m ; 2 tests) | ① la liste des fiches concept-v2-* ≠ SCHLUESSEL du plan ; ② « v2_pilot_anhalten pas encore dans le plan des signaux » est faux depuis besoins-c2 | compte 2 (c2-pilot) — mettre le banc à jour |
 
-### 3c. Série élargie (v2/**, signale1216, vernetzung : 322 fichiers de plus)
+### 3c. Série élargie, vague 2 (tête de296ca9b4)
 
-En cours au moment de ce rapport ; complétée en § 4.
+440 fichiers en UTC, puis une liste limitée en Berlin : les bancs sensibles à l'heure et les 23 gardes (`serie-rest.txt`, 173 fichiers, plus les gardes).
+Chaque rouge a été rejoué dans un worktree propre de la pose m (d25b2dccd9) et classé : DÉJÀ-POSE-M (11), VENU-POSE-N (47), POSE-N-SEUL (35 ; fichier absent de la pose m).
+La liste des verts pour RECETTE est dans `POSE-N-VERTS.md`.
 
-## 4. Série élargie — résultat
+## 4. Vagues 2 à 6 (fusions et conflits)
 
-(à compléter)
+**Vague 2 (de296ca9b4)** : pose m tête d25b2dccd9, puis dossier-g7 35762a32ed (NACH +540200), dossier-540300 db527c919e, raccord-audit16 aba672498a,
+e8b 67b698fb5f, ablauf-innen 3250f1c3e0, kw-leser ddaa7e6a87, planspiel3-f43 e862459bef, planspiel3-abdeckung 12f3fdad8d, p-liste 3637b76e14,
+mz-audit104 6d32d6b8d7, terrain-ma-echt a131179421, quellen-null 1de5665410, quellen-null-fix 6a086229e8, wochenplan-gleichzeitig cb1335c8dc,
+rouges-chunk 0746dbb384, c-couverture cf7c38990f, mz-e7 26ad4b7318, dossier-signale-sicht 92745bcddb, quellen-verboten 76659753e6,
+dossier-signale-alle 22ea1e50d6, wochen-montag 3482bb771c. Conflits : K6-abdeckung et REGISTRE régénérés par leurs générateurs, Profil de la
+pose m pour concept-v2-pilot ; imports réunis (innen/baustelle, mitarbeiter, wochenplan, V2MeinZwilling) ; V2LageVoll : garde NULL-STATT-0 dans
+umfangQuelleDazu, en-tête « nicht gelesen » + lk.knopf ; quellenPruefenDazu + `{ gelesen }` ; unions zeit.test, etat/PLANSPIEL-2.md.
+
+**Vague 3 (d740a110be)** : raccord-audit16 0e38f41661, planspiel3-abdeckung 385b40850d (imports baustelle/mitarbeiter pris côté branche), vitesse3 967427600f,
+dossier-k1-zweiter-fix 212ce1471f (g6 +570000, NACH +570000), lage-umfang-fix c2ef09a5d2, g5-number 74f573379e, quellen-compat-ios 8c114b5dda,
+planspiel2-nurselbst 9f6a7ec25c, p-f37 1a2fe5e05a (etat/P.md union).
+
+**Vague 4 (2e526b7e7b, ordre POSE-N-ORDRE.md de DOSSIER)** :
+
+| n° | Branche @ sha | Conflits → résolution |
+|---|---|---|
+| 25 | wochenplan-gleichzeitig @ b688ca6796 | aucun |
+| 51 | start-rpc @ b70495d079 | aucun |
+| 50 | planspiel2-signale-szene @ 32efa4d44d | aucun |
+| 61 | raccord-c2-patchs-js-03b @ e3cd0ff9a9 | aucun |
+| 14 | planspiel2-ablauf-innen @ 69fbf7081e | InnenAnsicht.jsx : props `standZusatz` + `ablaufZiel` (union, même ligne) |
+| 52 | planspiel3-sicht-ma @ 65dd1c8023 | baustelle/berichte/kern : imports et paramètres réunis (`quellenStand`, `kw` + `standKw`, `nurSelbst`/`bueroSicht`/`selbst`) ; liste.js : garde MA `bueroSicht` + `q.ablaufInnenAn` ; REGISTRE régénéré. **Relu par PLANSPIEL-3 : OK** |
+| 27 | rouges-403 @ 17df74ae46 | registres : NACH et SANS_AUCH +560000 |
+| 54 | raccord-zwei-tabs-c1 @ 3f245fef9b | registres : NACH +580000/581000, SANS_AUCH +580000 ; etat/V2-RACCORD.md union |
+| 49 | dossier-r6-zwei-tabs @ 50213c418f | registres : NACH et SANS_AUCH +590000 (ETAT-CIBLE fix:403_rest_1218 + fix:v2_dossier_zwei_tabs_1218 présents) |
+| 56 | dossier-c2-patchs @ da0351a8bd | reinheit.test.js : un seul commentaire ; NACH +595000–595400, SANS_AUCH +595000–595300 |
+| 57 | dossier-c2-patchs-n @ 00702d4079 | speicher.js `entscheiden` : signature `{ handeln, rpc, ctx, karte, relesen, nein, akteur }` ; le corps garde l'ordre F50 → G7 → 590000 → ordre → nein ; +595600 |
+| 59 | dossier-rouges-n @ c4631e4c39 | 7-ereignis-start : `NACH_661000` = [730000, 730700, 200000, 595600], longueur 4 |
+| 30 | b-projekte-deckel @ 48e8da908d | registre : NACH +600000 |
+| 60 | raccord-c2-patchs-js @ 8c66c4ccd0 | relecture-pose-m : B1–B4 et B6 « attendu » en `it` (B3 corrigé par f43 + 03b), B5 reste `it.fails` (6 passed + 6 expected fail) ; `_c2-maquette-gemeinsam.js` = version de l'essai, qui contient tout celui de la branche + date ISO et `key:` (à relire RACCORD) |
+| 53 | c-probe-fix @ 4aa7b552bd | registre : etat/P.md union |
+| 55 | dossier-migrations-pose-n @ 26de9dcd10 | aucun ; audit rejoué → `audit/MIGRATIONS-POSE-N.md` |
+
+**Vague 5 (e1a1bffb40)** : 29 fuhrpark-gleichzeitig @ 341f6ff2d8 (déjà fusionnée avec 403 17df74ae46 ; zwei-tabs-schirme*.mjs : version de l'essai,
+sur-ensemble strict avec +4 cas et +5 Meldungen, à relire TERRAIN), 68 c2-einstellen-a @ ca8427420b, 69 c2-einstellen-b @ 1fe7773c69,
+70 c2-profil-double @ 54f7db240a (une seule ligne Profil dans concept-v2-modell-1218.md ; e6cbdb62ce écartée : 329 commits, 19 conflits).
+
+**Vague 6 (9a34acaa0f)** : 52 (déjà présente), 71 c2-audit-12 @ 2dec4196a6, 73 dossier-rueckweg @ 81487c2748, 74 c-sprache-n @ aedd9d4430,
+76 planspiel3-a26 @ 1fcba352ae, 47 p-signal-innen @ ae2f463136 (planspiel.gen.js RÉGÉNÉRÉ par scripts/planspiel-1215/app-bauen.mjs ; P.md union),
+75 rollen-a35 @ bd80407ab4 en dernier (rollen-inventar-bestand.json : union des stellen par sig, 488 ; zaehler recomptés ; 3 entrées ablauf.js
+prises côté A35, lignes 70/116 justes). Têtes plus récentes non prises : c-sprache-n 0a0caa03ae, planspiel3-a26 84f6d80e52.
+
+## 5. Migrations nouvelles depuis la pose m (toutes dans NACH, toutes avec inverse)
+
+540200, 540300, 550000, 560000, 570000, 580000, 581000, 590000, 595000–595400, 595600, 600000, 20261219503600.
+Audit DOSSIER `--rejouer` (vague 4) : 1 défaut, ETAT-CIBLE `zwilling:chat_ereignis_1219` absente (compte 2, F16). Vagues 5 et 6 : aucune migration.
+
+## 6. Bancs après les vagues (UTC + Berlin, un fichier à la fois)
+
+**Liste Berlin** (limitée sur ordre COORD) : les 23 gardes (`serie-core.txt`), les bancs sensibles à l'heure (`serie-rest.txt`, 173 fichiers) et,
+à chaque vague, les tests touchés par ses fusions (vague 3 : 16 ; vague 4 : 98 avec la liste de POSE-N-ORDRE ; vague 5 : 33 ; vague 6 : 39).
+
+**Build factice sur 9a34acaa0f** : rc 0, 161 assets (≤ 400), 0 occurrence des hôtes réels ; dist supprimé.
+**hf-ios** : garde-statique 3/3 et compat-ios-build 5/5 sur 2dabda9b7e, 2e526b7e7b et e1a1bffb40. Aucun lookbehind dans src ; les 4 lookbehinds relevés ailleurs ont été réécrits par 1118ecc255 (pose m).
+
+## 7. Rouges à la tête de l'essai, avec leur propriétaire (diagnostic seulement, AUCUNE correction)
+
+| Banc | Depuis | Cause | Propriétaire |
+|---|---|---|---|
+| chiffres-einsatz-1215, t12, zeit, keine-paie (réparé par c2-relecture), ereignisse-r10-pglite | vague 1 | F16 : useC2Quellen.js épinglé, ETAT chat_ereignis_1219, hôte non nommé, 503600 redéfinit profile/titel | compte 2 |
+| registre-recette-1218 | vague 1 | concept-v2-modell : 2 lignes Profil → **réparé par 70** ; reste à vérifier sur 9a34acaa0f | compte 2 |
+| pilot-173-174 (15/17) | tête de b-pilot-coherence a67f20eaa8 | (a) les fiches concept-v2-* ne sont pas toutes dans plan.js ; (b) « v2_pilot_anhalten pas encore dans le plan », or il y est depuis a9f1dcb00c (BESOIN C2 B2) | compte 2 (C2-PILOT) |
+| lage-null-1218 | fusion e9302cc08f (TERRAIN) | conflit de sens : V2LageVoll.jsx:30 (QUELLEN H) `perimeterListe(quelle.verdikte)` sans garde ; verdikte null → null.map | QUELLEN (ou TERRAIN) : `(quelle && quelle.verdikte) \|\| []` |
+| liste-karte-1219 ② | e9302cc08f | le banc compare au V2LageVoll figé à BASIS d5ad28b54b : un changement légitime d'un autre lot le casse | compte 2 (C2-LISTE-KARTE) |
+| montages-c2-1219 ④ | sa fusion 51c5c4ff48 | même cause (BASIS figée 9f927aafe1) : lignes de QUELLEN K4, puis V2-MZ `wiederDa` (V2LageKopf 6 > 4) | compte 2 (C2-MONTAGES) |
+| stufe-v1 (liste fermée) | vague 4 (53) | pupitre/probe.js importe lib/vernetzung/ketten.gen.js, absent de V2_LESER | P |
+| audit-schirm-rendu ⑨ | vague 2 (mz-e7) | material/FallEinheiten, unterkunft/FallNacht ne peignent rien et ne sont pas déclarés | V2-MZ |
+| ausfuehrung-zwei-tabs (5/5) | vague 4 (54) | assemblage chromium : « init_pontHoerer is not a function » (cycle du pont) | RACCORD (avec le correctif einSkript de ROUGES c49d7898c5) |
+| quellen-montage-1218-chromium, zugang-c1-1219-chromium, pupitre-probe-1218-chromium | fusion 27 (8d6415a2ad) | « window.__zeigen is not a function » : le paquet ne démarre pas ; hypothèse : cycle d'import via fix403.js | ROUGES |
+| rollen-inventar-wache (12/13) | vague 6 | 5 Stellen de 71 (v2/propagation/audit12.js:37/54/58/62/69) non classées ; 75 a été fait sans 71 | QUELLEN A35 / compte 2 |
+| b6bis-wa-leser-garde | pose m | L3 520000 lit state:wa | TERRAIN (corrigé dans la pose m d25b2dccd9 ; à revérifier) |
+
+Les autres rouges classés VENU-POSE-N / POSE-N-SEUL à la vague 2 (signale-alle, heute-woche, maxalter-band, ma-optionen, tafel, architektur-16-1-2,
+signal-eintraege, faisable, vergleich-r11, warum-*, ecrans-echt, sicht-1218, ergebnis, mz-1218, terrain-1218…) sont listés dans `classer.out` de la
+fenêtre B. La plupart appartiennent au compte 2 (bancs C2 sur des bases figées). Ils sont à rejouer sur 9a34acaa0f avant la pose.

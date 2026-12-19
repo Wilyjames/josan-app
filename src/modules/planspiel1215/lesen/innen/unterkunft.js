@@ -17,7 +17,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
-import { kwGrenzen, kwVon, ueberlapptKw } from "./kw.js";
+import { kwGrenzen, kwVon, ueberlapptKw, standKw } from "./kw.js";
 
 export const DOMAENE = "unterkunft";
 export const INNEN_UNTERKUNFT_SCHALTER = "planspiel:innen_unterkunft_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -46,12 +46,13 @@ function belegungZustand(b, g) {
 }
 const ZUSTAND_TEXT = Object.freeze({ laeuft: "belegt", endet: "belegt, Auszug in dieser Woche", kommt: "kommt", vorbei: "vorbei" });
 
-export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null, selbst = null } = {}) {
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const U = Array.isArray(q.unterkuenfte) && !istFehler(q.unterkuenfte) ? q.unterkuenfte.filter(istObj) : null;
   if (!U) nichtGelesen.push(nichtGelesenEintrag("unterkuenfte"));
@@ -91,7 +92,7 @@ export function lesenInnenUnterkunft(quellen = {}, { profil = null, heute = null
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "Unterkunft",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: standKw(standBauen(q, QUELLEN, tag), g),
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

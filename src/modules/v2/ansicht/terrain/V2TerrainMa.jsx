@@ -50,7 +50,7 @@ function useAntwortWartet() {
 /** La vue (pure, testable) : la carte pour une `sicht` de maModell. */
 export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = null, onErneut = null }) {
   const [hinweis, setHinweis] = useState(null);
-  if (!sicht) return null;
+  if (!sicht) return null; if (!Array.isArray(sicht.meldungen)) sicht = { ...sicht, zustand: "nicht_gelesen", meldungen: [], weitere: 0, leer: false };   // RECETTE-AN 18.12 : sans `meldungen` lues → « nicht gelesen », jamais un plantage
   const stand = sicht.standMs != null ? uhrText(sicht.standMs) : "";
   return (
     <section className="v2e v2t" aria-label={tt(MA_TEXTE.titel)} data-anker="v2.terrain.ma" data-zustand={sicht.zustand} data-online={sicht.online ? "ja" : "nein"}>
@@ -112,7 +112,7 @@ function MaEcht({ q, name, meId, zeit, onPlan, antraege }) {
       schichten: ohneAbwesenheit([...schichtenAusWoche(w0, name, b0.statusVon, { ...opt, jetzt: zeit, porte: PORTE }), ...schichtenAusWoche(w1, name, b1.statusVon, { ...opt, jetzt: zeit, porte: PORTE })], { id: meId || null, name }, antraege),
       gelesen, online, lokal, standMs, jetztMs: zeit.getTime(),
     }),
-  }), [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }).daten, [w0, w1, b0, b1, name, meId, antraege, gelesen, online, lokal, standMs, zeit]);   // RECETTE-AN 18.12 : `.daten`, comme MaKopie (l'enveloppe de datenWahl faisait planter Heute)   // eslint-disable-line react-hooks/exhaustive-deps
   const onZiel = q && q.onSchicht ? (z) => q.onSchicht(z) : null;
   return <TerrainMaKarte sicht={sicht} onZiel={onZiel} onPlan={onPlan} onErneut={() => { b0.refresh(); b1.refresh(); }} />;
 }

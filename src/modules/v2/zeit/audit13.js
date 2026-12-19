@@ -56,7 +56,7 @@ export function zeitSchnitt(eintraege = [], bezug, jetzt) {
     return { id: txt(e.id), von: e.von, bis: e.bis, stand, standText: STAND_WORT[stand], ergebnis: e.ergebnis == null ? NICHT_GEMESSEN : e.ergebnis };
   });
   const wort = { rueckblick: "Rückblick", jetzt: "Aktueller Stand", vorausschau: "Vorausschau" }[art];
-  return { art, bezugText: `${wort} · Bezugszeit ${tagUhr(bezug)} (Europe/Berlin)`, zeilen, spaeter,
+  return { art, bezugText: `${wort} · Bezugszeit ${tagUhr(bezug)} (Berliner Zeit)`, zeilen, spaeter,
     text: `${zeilen.length} Zeilen zur Bezugszeit${spaeter.length ? ` · ${spaeter.length} spätere Korrekturen getrennt` : ""}` };
 }
 

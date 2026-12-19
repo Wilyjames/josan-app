@@ -118,9 +118,9 @@ describe("② concept 17.4 — déroulé du pilote proposé", () => {
   it("fiche d'une différence : refuse ce qui manque ; six motifs ; rien écrit", () => {
     expect(MOTIVE.map((m) => m.key)).toEqual(["umfang", "daten_fehlen", "regel_falsch", "echter_konflikt", "loesung_verpasst", "erklaerung_ungenuegend"]);
     expect(abweichungAnlegen()).toEqual({ fehler: true, fehlt: ["aktuell", "v2", "versionen", "entscheidung", "begruendung", "motiv"] });
-    const ok = { aktuell: "X auf A", v2: "X auf B, Y auf A", versionen: { Wochenplan: "v41" }, entscheidung: "v2", begruendung: "  B sonst leer ", motiv: "loesung_verpasst", fall: "normal" };
+    const ok = { aktuell: "X auf A", v2: "X auf B, Y auf A", versionen: { Wochenplan: "v41" }, entscheidung: "v2", begruendung: "  B sonst leer ", motiv: "loesung_verpasst", fall: { fall: "normal", ergebnis: "gruen" } };   // A27 : le rejeu est exigé
     const a = abweichungAnlegen(ok);
-    expect(a).toMatchObject({ motiv: "loesung_verpasst", motivText: "nützliche Lösung verpasst", begruendung: "B sonst leer", nachspielen: "normal", schreibt: false });
+    expect(a).toMatchObject({ motiv: "loesung_verpasst", motivText: "nützliche Lösung verpasst", begruendung: "B sonst leer", nachspielen: { fall: "normal", ergebnis: "gruen" }, korrektur: true, schreibt: false });
     expect(Object.isFrozen(a)).toBe(true);
     expect(abweichungAnlegen({ ...ok, motiv: "sonstiges" })).toEqual({ fehler: true, fehlt: ["motiv"] });
     expect(abweichungAnlegen({ ...ok, versionen: {} }).fehlt).toEqual(["versionen"]);

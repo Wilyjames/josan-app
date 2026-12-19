@@ -18,7 +18,7 @@ export const dynStatisch = (nur = /stammdatenRueckleser|dokument\/ablage/) => ({
     code = code.replace(/\bimport\.meta\.env\b(?!\.(DEV|PROD|MODE)\b)/g, "({})");
     const kopf = [];
     const aus = code.replace(/\bimport\(\s*(["'])([^"']+)\1\s*\)/g, (m, q, spec) => {
-      if (/\?(url|worker)$/.test(spec) || (nur && !nur.test(spec))) return m;
+      if (/\?(url|worker)(&|$)/.test(spec) || (nur && !nur.test(spec))) return m;
       const v = `__dynStatisch${n++}`;
       kopf.push(`import * as ${v} from ${JSON.stringify(spec)};`);
       return `Promise.resolve(${v})`;

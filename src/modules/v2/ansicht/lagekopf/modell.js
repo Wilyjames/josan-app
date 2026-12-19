@@ -23,13 +23,19 @@ export function wocheText(jetzt) {
 }
 
 const NAME = { 4: "Ausführung", 5: "Nachweise", 6: "Freigabe" };
-/** ② les maillons 4-6 de `kette7` : « Ausführung geschätzt 96 Std. · Nachweise nicht gemessen · Freigabe nicht gelesen ». */
+/** ② les maillons 4-6 de `kette7` : « Ausführung geschätzt 96 Std. · Nachweise nicht gemessen · Freigabe nicht gelesen ».
+ *  Nachweise mesurées : toujours avec leur dénominateur « von <Ausführung> » ; Ausführung non mesurée → « Nachweise nicht gelesen ». */
 export function folgeText(glieder = []) {
   const l = Array.isArray(glieder) ? glieder : [];
   return [4, 5, 6].map((nr) => {
     const g = l.find((x) => x && x.nr === nr);
     if (!g) return `${NAME[nr]} nicht gemessen`;
     if (!g.gemessen) return `${NAME[nr]} ${g.wert === "nicht gelesen" ? "nicht gelesen" : "nicht gemessen"}`;
+    if (nr === 5) {   // C2 R2 : les Nachweise n'ont de sens que rapportées aux heures exécutées (maillon 4) ; sans lui → « nicht gelesen »
+      const a = l.find((x) => x && x.nr === 4);
+      if (!a || !a.gemessen) return `${NAME[5]} nicht gelesen`;
+      return `${NAME[5]}${g.geschaetzt ? " geschätzt" : ""} ${g.wert} von ${a.wert}${a.geschaetzt ? " (geschätzt)" : ""}`;
+    }
     return `${NAME[nr]}${g.geschaetzt ? " geschätzt" : ""} ${g.wert}`;
   }).join(" · ");
 }

@@ -117,13 +117,17 @@ describe("③ clé AUS = octet, pureté", () => {
     schalterLeserSetzen(() => ({ [V2_VERGLEICH_SCHALTER]: "an" }));
     expect(v2VergleichAn()).toBe(true);
   });
-  it("aucun fichier hors v2/vergleich n'importe le module : clé AUS, app identique à l'octet", () => {
+  it("hors v2/vergleich, seul l'écran Pilot l'importe (A31), derrière la clé : clé AUS, app identique à l'octet", () => {
     const src = resolve(__dirname, "../../../..");
     const muster = /from\s+["'][^"']*\/vergleich\/(vergleich|echt|index|schalter)(\.js)?["']|from\s+["'][^"']*\/v2\/vergleich["']/;
-    const treffer = readdirSync(src, { recursive: true }).map(String)
-      .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.split(sep).join("/").startsWith("modules/v2/vergleich/"))
+    const treffer = readdirSync(src, { recursive: true }).map((f) => String(f).split(sep).join("/"))
+      .filter((f) => /\.(jsx?|mjs)$/.test(f) && !f.startsWith("modules/v2/vergleich/") && !f.includes("/__tests__/"))
       .filter((f) => muster.test(readFileSync(join(src, f), "utf8")));
-    expect(treffer).toEqual([]);
+    // A31 (audit DOSSIER 17.3b) : pilotDaten.js appelle vergleichEcht ; V2Pilot.jsx ne l'appelle que si v2VergleichAn().
+    expect(treffer.sort()).toEqual(["modules/v2/ansicht/pilot/V2Pilot.jsx", "modules/v2/ansicht/pilot/pilotDaten.js"]);
+    const pilot = readFileSync(join(src, "modules/v2/ansicht/pilot/V2Pilot.jsx"), "utf8");
+    expect(pilot).toContain("v2VergleichAn() ? <V2PilotEcht {...p} /> : <V2PilotKern {...p} />");
+    expect(pilot.match(/pilotDaten\(/g)).toHaveLength(1);
   });
   it("lire la comparaison ne change pas le calcul partagé", () => {
     const S = echtStand();

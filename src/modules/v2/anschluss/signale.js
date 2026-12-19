@@ -16,7 +16,7 @@ import { ereignisseAusVerdikten, ereignisDef } from "../propagation/ereignisse.j
 import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
 import { ZUSTAND_WORT } from "./marken.js";   // R4
-import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
+import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
 import { berlinMinuten } from "../kern/index.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -41,8 +41,8 @@ export function ereignisseAusEchten(verdikte = []) {
  */
 export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {}, erinnerungen = {}, fakten = null, getan = null } = {}) {
   if (!Number.isInteger(jetzt)) throw new TypeError("v2Signale: jetzt (Minuten) fehlt");
-  const { a, r, woche } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
-  const verdikte = r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" }));   // LOT 4f : la semaine, sans les bords
+  const { a, r, woche, g, buero } = lauf(stand, { heute });   // LOT 6 : le MÊME calcul que les écrans (mémorisé)
+  const verdikte = [...r.verdikte.filter((v) => !woche || woche.has(v.engagementId)).map((v) => ({ ...v, domaene: "personal" })), ...andereVerdikte({ g, buero, woche })];   // LOT 4f : la semaine, sans les bords
   const ereignisse = [...ereignisseAusEchten(verdikte), ...(fakten && auditTerrainAn() ? ereignisseAusFakten(fakten, { fristMin: (iso) => berlinMinuten(iso, "00:00") }) : [])];   // AUDIT 18.12 (A3) : + les faits « ereignis » du serveur, clé AN et fakten fournis
   const segmenteJeEngagement = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, [{ ...b.segment }]]));
   const { dossiers } = dossiersBilden({ ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré)

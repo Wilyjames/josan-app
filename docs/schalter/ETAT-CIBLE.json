@@ -4055,6 +4055,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fix:403_rest_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-403-rest-1218.md",
+   "migration": "20261218560000_fix_403_rest.sql",
+   "bemerkung": "18.12 (ROUGES, lot 403) : garde lue par les neuf greffes de 20261218560000 (lecture refusée → forme vide au lieu de 42501) et côté client par src/lib/fix403.js (stammdaten_fichen_lesen, wiederherstellung_pruefen, réglages Verbrauch Fuhrpark : pas d'appel sans le droit, même erreur). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "concept:v2_zwilling_echt_1218",
    "prod": null,
    "staging": null,
@@ -4095,6 +4105,26 @@
   },
   {
    "quelle": "read_from",
+   "cle": "v2audit:g7_vorpruefung_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/v2audit-g7-vorpruefung-1218.md",
+   "migration": "20261218540200_v2_dossier_vorpruefung.sql",
+   "bemerkung": "18.12 (fenêtre DOSSIER, lot G7, AUDIT-16 relu par V2-RACCORD) : garde lue par 20261218540200_v2_dossier_vorpruefung.sql (public.v2_dossier_vorpruefung_an, avec v2_dossier_an) : relecture des sources juste avant l'exécution d'une décision ; écart ou source non lue = nouvel accord, aucun ordre. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:v2_dossier_zwei_tabs_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-v2-dossier-zwei-tabs-1218.md",
+   "migration": "20261218590000_v2_dossier_zwei_tabs.sql",
+   "bemerkung": "18.12 (fenêtre DOSSIER, relecture compte 2 F48 (3)) : garde lue par 20261218590000_v2_dossier_zwei_tabs.sql (public.v2_dossier_zwei_tabs_an, avec v2_dossier_an) : réservation de l'option avant l'ordre de la Vernetzung, plus d'ordre orphelin à deux onglets. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "concept:v2_ereignisse_r10_1218",
    "prod": null,
    "staging": null,
@@ -4132,6 +4162,26 @@
    "fiche": "docs/schalter/v2audit-k1-zweiter-1218.md",
    "migration": "20261218550000_v2_dossier_zweiter.sql",
    "bemerkung": "18.12 (fenêtre B, AUDIT §17 K1) : garde lue par 20261218550000_v2_dossier_zweiter.sql (public.v2_dossier_zweiter_an, avec v2_dossier_an) : second responsable d'un dossier de décision (nommé par le premier ou la Leitung, retrouve le dossier dans « meine »). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:ereignis_frist_vorwaerts_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-ereignis-frist-vorwaerts-1219.md",
+   "migration": "20261218595600_zwilling_ereignis_frist_vorwaerts.sql",
+   "bemerkung": "19.12 (fenêtre DOSSIER, patch C2-PATCHS-SQL 07, F44) : garde lue par 20261218595600_zwilling_ereignis_frist_vorwaerts.sql (porte zwilling_ereignis_melden) : la frist ne recule plus, un fait fermé ne se rouvre que si elle avance. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:chat_ereignis_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-chat-ereignis-1219.md",
+   "migration": "20261219503600_v2_chat_ereignis.sql",
+   "bemerkung": "19.12 (C2-F55-RESTE, compte 2) : garde lue par 20261219503600_v2_chat_ereignis.sql (public.zwilling_chat_ereignis_an ; bras chat_problem de zwilling_ereignis_profile/titel) : un problème signalé au chat devient un événement. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

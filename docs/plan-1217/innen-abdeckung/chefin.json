@@ -1,0 +1,4364 @@
+{
+ "profil": "chefin",
+ "kw": [
+  "2026-W50",
+  "2026-W51",
+  "2026-W52"
+ ],
+ "zeilen": [
+  {
+   "id": "bau.0c886384",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 04 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 04 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 04 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.0ff55825",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 09 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 09 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 09 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.117dd7dd",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 01 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 01 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 01 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.18ce024b",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 14 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 14 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 14 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.1c36798f",
+   "oeffnet": "rien",
+   "kein": null,
+   "je": {}
+  },
+  {
+   "id": "bau.1d5487db",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 03 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 03 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 03 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.20785b92",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 06 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 06 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 06 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.26a18968",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 17 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 17 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 17 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.2fd62c96",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 15 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 15 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 15 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.31b55980",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Altstadt (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Altstadt (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Altstadt (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "leer (KW)"
+  },
+  {
+   "id": "bau.3e651a5d",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Nordring 12 (erfunden)",
+     "listen": {
+      "objekte.schichten": 3
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Nordring 12 (erfunden)",
+     "listen": {
+      "objekte.schichten": 3
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Nordring 12 (erfunden)",
+     "listen": {
+      "objekte.schichten": 3
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.428f30ef",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 18 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 18 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 18 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.4b96a7f4",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 13 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 13 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 13 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.611f2526",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 02 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 02 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 02 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.68f0e634",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Westhafen (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Westhafen (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Westhafen (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.695b5209",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 12 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 12 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 12 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.7f8ca8ce",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Ostbrücke (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Ostbrücke (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Ostbrücke (erfunden)",
+     "listen": {
+      "objekte.schichten": 2
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "leer (KW)"
+  },
+  {
+   "id": "bau.8eed9e07",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 10 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 10 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 10 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.b339ff8d",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 16 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 16 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 16 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.d41218d9",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 05 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 05 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 05 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.d9610700",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 08 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 08 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 08 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.f5100117",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 07 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 07 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 07 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bau.ff12fa42",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W50",
+     "titel": "Baustelle 11 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W51",
+     "titel": "Baustelle 11 (erfunden)",
+     "listen": {
+      "objekte.schichten": 1
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 8,
+     "standKw": "2026-W52",
+     "titel": "Baustelle 11 (erfunden)",
+     "listen": {
+      "objekte.schichten": 0
+     },
+     "ng": [
+      "material",
+      "lager",
+      "fahrzeuge",
+      "unterkunft",
+      "tagesberichte",
+      "ln",
+      "signale",
+      "dossiers"
+     ]
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.einweisung",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 6,
+     "standKw": "2026-W50",
+     "titel": "QM",
+     "listen": {
+      "objekte": 0,
+      "signale": 6
+     },
+     "ng": [
+      "nichtkonformitaeten",
+      "auditmappen",
+      "schulungen",
+      "einweisungen",
+      "unfaelle",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 6,
+     "standKw": "2026-W51",
+     "titel": "QM",
+     "listen": {
+      "objekte": 0,
+      "signale": 6
+     },
+     "ng": [
+      "nichtkonformitaeten",
+      "auditmappen",
+      "schulungen",
+      "einweisungen",
+      "unfaelle",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 6,
+     "standKw": "2026-W52",
+     "titel": "QM",
+     "listen": {
+      "objekte": 0,
+      "signale": 6
+     },
+     "ng": [
+      "nichtkonformitaeten",
+      "auditmappen",
+      "schulungen",
+      "einweisungen",
+      "unfaelle",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "qm",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.fahrt",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 4,
+     "standKw": "2026-W50",
+     "titel": "Fahrgemeinschaft",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "fahrgemeinschaften",
+      "vorschlaege",
+      "probleme",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 4,
+     "standKw": "2026-W51",
+     "titel": "Fahrgemeinschaft",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "fahrgemeinschaften",
+      "vorschlaege",
+      "probleme",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 4,
+     "standKw": "2026-W52",
+     "titel": "Fahrgemeinschaft",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "fahrgemeinschaften",
+      "vorschlaege",
+      "probleme",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "fahrgemeinschaft",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.fahrzeug",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Fuhrpark",
+     "listen": {
+      "objekte": 0,
+      "signale": 6
+     },
+     "ng": [
+      "uebersicht",
+      "signale",
+      "fahrten"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Fuhrpark",
+     "listen": {
+      "objekte": 0,
+      "signale": 6
+     },
+     "ng": [
+      "uebersicht",
+      "signale",
+      "fahrten"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Fuhrpark",
+     "listen": {
+      "objekte": 0,
+      "signale": 6
+     },
+     "ng": [
+      "uebersicht",
+      "signale",
+      "fahrten"
+     ]
+    }
+   },
+   "domaene": "fuhrpark",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.gleis",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 5,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 5,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 43,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 43,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 8,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 8,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "wochenplan",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.kraftstoff",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Kraftstoff",
+     "listen": {
+      "objekte": 0,
+      "signale": 8
+     },
+     "ng": [
+      "leitstand",
+      "fahrzeuge",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Kraftstoff",
+     "listen": {
+      "objekte": 0,
+      "signale": 8
+     },
+     "ng": [
+      "leitstand",
+      "fahrzeuge",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Kraftstoff",
+     "listen": {
+      "objekte": 0,
+      "signale": 8
+     },
+     "ng": [
+      "leitstand",
+      "fahrzeuge",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "kraftstoff",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.material",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Material",
+     "listen": {
+      "objekte": 0,
+      "signale": 8
+     },
+     "ng": [
+      "uebersicht",
+      "verwaltung",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Material",
+     "listen": {
+      "objekte": 0,
+      "signale": 8
+     },
+     "ng": [
+      "uebersicht",
+      "verwaltung",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 4,
+     "standKw": "2026-W52",
+     "titel": "Material",
+     "listen": {
+      "objekte": 0,
+      "signale": 8
+     },
+     "ng": [
+      "uebersicht",
+      "verwaltung",
+      "signale",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "material",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.person_regel",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Verwaltung und Dokumente",
+     "listen": {
+      "objekte": 0,
+      "signale": 2
+     },
+     "ng": [
+      "verwaltung",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Verwaltung und Dokumente",
+     "listen": {
+      "objekte": 0,
+      "signale": 2
+     },
+     "ng": [
+      "verwaltung",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Verwaltung und Dokumente",
+     "listen": {
+      "objekte": 0,
+      "signale": 2
+     },
+     "ng": [
+      "verwaltung",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "verwaltung",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bed.system",
+   "oeffnet": "kein",
+   "kein": "kein Inneres (keine Familie des Zwillings)",
+   "je": {}
+  },
+  {
+   "id": "bed.unterkunft",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Unterkunft",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "unterkuenfte",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Unterkunft",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "unterkuenfte",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Unterkunft",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "unterkuenfte",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "unterkunft",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bs.A",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 1,
+     "nichtGelesen": 0,
+     "standKw": "2026-W50",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": []
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 20,
+     "nichtGelesen": 0,
+     "standKw": "2026-W51",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 20
+     },
+     "ng": []
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 2,
+     "nichtGelesen": 0,
+     "standKw": "2026-W52",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 2
+     },
+     "ng": []
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bs.B",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 1,
+     "nichtGelesen": 0,
+     "standKw": "2026-W50",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": []
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 20,
+     "nichtGelesen": 0,
+     "standKw": "2026-W51",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 20
+     },
+     "ng": []
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 2,
+     "nichtGelesen": 0,
+     "standKw": "2026-W52",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 2
+     },
+     "ng": []
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "bs.C",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 1,
+     "nichtGelesen": 0,
+     "standKw": "2026-W50",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": []
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 20,
+     "nichtGelesen": 0,
+     "standKw": "2026-W51",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 20
+     },
+     "ng": []
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 2,
+     "nichtGelesen": 0,
+     "standKw": "2026-W52",
+     "titel": "Baustellen",
+     "listen": {
+      "objekte": 2
+     },
+     "ng": []
+    }
+   },
+   "domaene": "baustelle",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "g1",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Projekte und Aufträge",
+     "listen": {
+      "objekte": 0,
+      "signale": 3
+     },
+     "ng": [
+      "projekte",
+      "nachtraege",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Projekte und Aufträge",
+     "listen": {
+      "objekte": 0,
+      "signale": 3
+     },
+     "ng": [
+      "projekte",
+      "nachtraege",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Projekte und Aufträge",
+     "listen": {
+      "objekte": 0,
+      "signale": 3
+     },
+     "ng": [
+      "projekte",
+      "nachtraege",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "projekte",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "g2",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 5,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 5,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 43,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 43,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 8,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 8,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "wochenplan",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "g3",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 5,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 5,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 43,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 43,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 8,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Wochenplan",
+     "listen": {
+      "objekte": 8,
+      "signale": 6
+     },
+     "ng": [
+      "sperren",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "wochenplan",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "g4",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 3,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Tagesberichte und LN",
+     "listen": {
+      "objekte": 3,
+      "signale": 7
+     },
+     "ng": [
+      "tbStand",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 22,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Tagesberichte und LN",
+     "listen": {
+      "objekte": 22,
+      "signale": 7
+     },
+     "ng": [
+      "tbStand",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 5,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Tagesberichte und LN",
+     "listen": {
+      "objekte": 5,
+      "signale": 7
+     },
+     "ng": [
+      "tbStand",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "berichte",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "g5",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 3,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Tagesberichte und LN",
+     "listen": {
+      "objekte": 3,
+      "signale": 7
+     },
+     "ng": [
+      "tbStand",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 22,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Tagesberichte und LN",
+     "listen": {
+      "objekte": 22,
+      "signale": 7
+     },
+     "ng": [
+      "tbStand",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 5,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Tagesberichte und LN",
+     "listen": {
+      "objekte": 5,
+      "signale": 7
+     },
+     "ng": [
+      "tbStand",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "berichte",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "g6",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Finanzen",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "rechnreg",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Finanzen",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "rechnreg",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Finanzen",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "rechnreg",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "finanzen",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "g7",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Finanzen",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "rechnreg",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Finanzen",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "rechnreg",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Finanzen",
+     "listen": {
+      "objekte": 0,
+      "signale": 1
+     },
+     "ng": [
+      "rechnreg",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "finanzen",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "kat",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 27,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Katalog",
+     "listen": {
+      "objekte": 27,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 27,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Katalog",
+     "listen": {
+      "objekte": 27,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 27,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Katalog",
+     "listen": {
+      "objekte": 27,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "netz",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 120,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Netz der Abläufe",
+     "listen": {
+      "objekte": 120,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 120,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Netz der Abläufe",
+     "listen": {
+      "objekte": 120,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 120,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Netz der Abläufe",
+     "listen": {
+      "objekte": 120,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "org.gedaechtnis",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 26,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Gedächtnis",
+     "listen": {
+      "objekte": 26,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 26,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Gedächtnis",
+     "listen": {
+      "objekte": 26,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 26,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Gedächtnis",
+     "listen": {
+      "objekte": 26,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "org.haende",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 130,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Hände",
+     "listen": {
+      "objekte": 130,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 130,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Hände",
+     "listen": {
+      "objekte": 130,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 130,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Hände",
+     "listen": {
+      "objekte": 130,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "org.sim",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 29,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Probe",
+     "listen": {
+      "objekte": 29,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 29,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Probe",
+     "listen": {
+      "objekte": 29,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 29,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Probe",
+     "listen": {
+      "objekte": 29,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "org.sinne",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 119,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Sinne",
+     "listen": {
+      "objekte": 119,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 119,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Sinne",
+     "listen": {
+      "objekte": 119,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 119,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Sinne",
+     "listen": {
+      "objekte": 119,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "org.stimme",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Kommunikation",
+     "listen": {
+      "objekte": 0,
+      "signale": 2
+     },
+     "ng": [
+      "nachrichten",
+      "faeden",
+      "signale"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Kommunikation",
+     "listen": {
+      "objekte": 0,
+      "signale": 2
+     },
+     "ng": [
+      "nachrichten",
+      "faeden",
+      "signale"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 0,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Kommunikation",
+     "listen": {
+      "objekte": 0,
+      "signale": 2
+     },
+     "ng": [
+      "nachrichten",
+      "faeden",
+      "signale"
+     ]
+    }
+   },
+   "domaene": "kommunikation",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "org.voraus",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 16,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Vorausschau",
+     "listen": {
+      "objekte": 16,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 16,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Vorausschau",
+     "listen": {
+      "objekte": 16,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 16,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Vorausschau",
+     "listen": {
+      "objekte": 16,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "org.vorschlag",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 108,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Vorschläge",
+     "listen": {
+      "objekte": 108,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 108,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Vorschläge",
+     "listen": {
+      "objekte": 108,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 108,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Vorschläge",
+     "listen": {
+      "objekte": 108,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "ort.fenster",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 158,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Fenster der App",
+     "listen": {
+      "objekte": 158,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 158,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Fenster der App",
+     "listen": {
+      "objekte": 158,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 158,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Fenster der App",
+     "listen": {
+      "objekte": 158,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "ort.kanal",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 106,
+     "nichtGelesen": 2,
+     "standKw": "2026-W50",
+     "titel": "Signale",
+     "listen": {
+      "objekte": 106,
+      "signale": 106
+     },
+     "ng": [
+      "karte",
+      "meldungen"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 106,
+     "nichtGelesen": 2,
+     "standKw": "2026-W51",
+     "titel": "Signale",
+     "listen": {
+      "objekte": 106,
+      "signale": 106
+     },
+     "ng": [
+      "karte",
+      "meldungen"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 106,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Signale",
+     "listen": {
+      "objekte": 106,
+      "signale": 106
+     },
+     "ng": [
+      "karte",
+      "meldungen",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "ort.umsetzung",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 61,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Umsetzung und Schalter",
+     "listen": {
+      "objekte": 61,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 61,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Umsetzung und Schalter",
+     "listen": {
+      "objekte": 61,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 61,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Umsetzung und Schalter",
+     "listen": {
+      "objekte": 61,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "ort.zeit",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 57,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Zeit",
+     "listen": {
+      "objekte": 57,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 57,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Zeit",
+     "listen": {
+      "objekte": 57,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 57,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Zeit",
+     "listen": {
+      "objekte": 57,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.chefin",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Geschäftsführung",
+     "listen": {
+      "objekte.austausch": 13
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Geschäftsführung",
+     "listen": {
+      "objekte.austausch": 13
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Geschäftsführung",
+     "listen": {
+      "objekte.austausch": 13
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.einsatzleiter",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Einsatzleitung",
+     "listen": {
+      "objekte.austausch": 12
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Einsatzleitung",
+     "listen": {
+      "objekte.austausch": 12
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Einsatzleitung",
+     "listen": {
+      "objekte.austausch": 12
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.fahrgemeinschaft",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Fahrgemeinschaft",
+     "listen": {
+      "objekte.austausch": 3
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Fahrgemeinschaft",
+     "listen": {
+      "objekte.austausch": 3
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Fahrgemeinschaft",
+     "listen": {
+      "objekte.austausch": 3
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.fuhrpark",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Fuhrpark",
+     "listen": {
+      "objekte.austausch": 3
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Fuhrpark",
+     "listen": {
+      "objekte.austausch": 3
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Fuhrpark",
+     "listen": {
+      "objekte.austausch": 3
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.kraftstoff",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Kraftstoff",
+     "listen": {
+      "objekte.austausch": 9
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Kraftstoff",
+     "listen": {
+      "objekte.austausch": 9
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Kraftstoff",
+     "listen": {
+      "objekte.austausch": 9
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.lnb",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "LN-Management",
+     "listen": {
+      "objekte.austausch": 6
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "LN-Management",
+     "listen": {
+      "objekte.austausch": 6
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "LN-Management",
+     "listen": {
+      "objekte.austausch": 6
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.lohn",
+   "oeffnet": "kein",
+   "kein": "kein Inneres (Lohn)",
+   "je": {}
+  },
+  {
+   "id": "prof.master",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Administrator",
+     "listen": {
+      "objekte.austausch": 1
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Administrator",
+     "listen": {
+      "objekte.austausch": 1
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Administrator",
+     "listen": {
+      "objekte.austausch": 1
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.material",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Materialwirtschaft",
+     "listen": {
+      "objekte.austausch": 4
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Materialwirtschaft",
+     "listen": {
+      "objekte.austausch": 4
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Materialwirtschaft",
+     "listen": {
+      "objekte.austausch": 4
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.mitarbeiter",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Mitarbeiter",
+     "listen": {
+      "objekte.austausch": 12
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Mitarbeiter",
+     "listen": {
+      "objekte.austausch": 12
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Mitarbeiter",
+     "listen": {
+      "objekte.austausch": 12
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.projektmanager",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Projektmanager",
+     "listen": {
+      "objekte.austausch": 6
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Projektmanager",
+     "listen": {
+      "objekte.austausch": 6
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Projektmanager",
+     "listen": {
+      "objekte.austausch": 6
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.qm",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Qualitätsmanagement",
+     "listen": {
+      "objekte.austausch": 5
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Qualitätsmanagement",
+     "listen": {
+      "objekte.austausch": 5
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Qualitätsmanagement",
+     "listen": {
+      "objekte.austausch": 5
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.sakra",
+   "oeffnet": "kein",
+   "kein": "kein Inneres (keine Familie des Zwillings)",
+   "je": {}
+  },
+  {
+   "id": "prof.statistiker",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Statistiker",
+     "listen": {
+      "objekte.austausch": 2
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Statistiker",
+     "listen": {
+      "objekte.austausch": 2
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Statistiker",
+     "listen": {
+      "objekte.austausch": 2
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.teamleiter",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Teamleiter",
+     "listen": {
+      "objekte.austausch": 9
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Teamleiter",
+     "listen": {
+      "objekte.austausch": 9
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Teamleiter",
+     "listen": {
+      "objekte.austausch": 9
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.unterkunft",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Unterkunft",
+     "listen": {
+      "objekte.austausch": 5
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Unterkunft",
+     "listen": {
+      "objekte.austausch": 5
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Unterkunft",
+     "listen": {
+      "objekte.austausch": 5
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "prof.verwaltung",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W50",
+     "titel": "Verwaltung",
+     "listen": {
+      "objekte.austausch": 8
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W51",
+     "titel": "Verwaltung",
+     "listen": {
+      "objekte.austausch": 8
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": null,
+     "nichtGelesen": 3,
+     "standKw": "2026-W52",
+     "titel": "Verwaltung",
+     "listen": {
+      "objekte.austausch": 8
+     },
+     "ng": [
+      "dossiers",
+      "schalter",
+      "schirme"
+     ]
+    }
+   },
+   "domaene": "profil",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "rk.stoerung",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 38,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Störungen",
+     "listen": {
+      "objekte": 38,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 38,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Störungen",
+     "listen": {
+      "objekte": 38,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 38,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Störungen",
+     "listen": {
+      "objekte": 38,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "id": "zw.tuerme",
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "objekte": 109,
+     "nichtGelesen": 1,
+     "standKw": "2026-W50",
+     "titel": "Regler",
+     "listen": {
+      "objekte": 109,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "objekte": 109,
+     "nichtGelesen": 1,
+     "standKw": "2026-W51",
+     "titel": "Regler",
+     "listen": {
+      "objekte": 109,
+      "signale": 0
+     },
+     "ng": [
+      "live"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "objekte": 109,
+     "nichtGelesen": 2,
+     "standKw": "2026-W52",
+     "titel": "Regler",
+     "listen": {
+      "objekte": 109,
+      "signale": 0
+     },
+     "ng": [
+      "live",
+      "plan"
+     ]
+    }
+   },
+   "domaene": "zwilling",
+   "folgtKw": true,
+   "daten": "echt"
+  }
+ ],
+ "ma": [
+  {
+   "ref": "mitarbeiter:m1",
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    }
+   },
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "ref": "mitarbeiter:m2",
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    }
+   },
+   "folgtKw": true,
+   "daten": "echt"
+  },
+  {
+   "ref": "mitarbeiter:m3",
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "listen": {
+      "objekte": 1
+     },
+     "ng": [
+      "antraege",
+      "tankanfragen",
+      "tagesberichte",
+      "ln",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "nachrichten",
+      "dossiers"
+     ]
+    }
+   },
+   "folgtKw": true,
+   "daten": "echt"
+  }
+ ],
+ "fehler": []
+}

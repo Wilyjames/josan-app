@@ -2291,7 +2291,7 @@ const t25Tor = {   // train 35 (gate-sweep GARDE) : la vérification T25 est une
   async monateVorher(obj, monateBestaetigt) { const id = obj && obj.tabellenSicherungId;
   if (!id || DEMO || istGlobalDemo()) return false;
   if (monateBestaetigt || (t25BestaetigtFuer && t25BestaetigtFuer === id)) return true;
-  const { supabase } = await import("../supabase.js");
+  fix403Tor.wiederherstellungPruefen(); const { supabase } = await import("../supabase.js");   // ROUGES 403 (18.12) : clé fix:403_rest_1218, garde client (src/lib/fix403.js)
   if (!supabase) return false;
   const { data, error } = await supabase.rpc("wiederherstellung_pruefen", { p_sicherung_id: id });
   if (error) {
@@ -2306,3 +2306,4 @@ const t25Tor = {   // train 35 (gate-sweep GARDE) : la vérification T25 est une
     { monateWiederOffen: data, sicherungId: id });
   },
 };
+import { fix403Tor } from "./fix403.js";   // ROUGES 403 (18.12) — import en bas (aucune ligne du haut ne bouge)

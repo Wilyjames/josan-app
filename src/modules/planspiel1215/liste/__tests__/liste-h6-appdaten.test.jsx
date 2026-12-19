@@ -92,8 +92,8 @@ describe("③ onglet refermé puis rouvert", () => {
 
 describe("④ les fichiers", () => {
   const src = (p) => fs.readFileSync(path.resolve(__dirname, p), "utf8");
-  it("appDaten.jsx : 131 lignes (2 complétées), PlanspielTor.jsx sans trace de la Liste", () => {
-    expect(src("../../host/appDaten.jsx").split("\n")).toHaveLength(132);   // 131 lignes + la fin de fichier, comme la base 3637b76e14
+  it("appDaten.jsx : 138 lignes (2 complétées), PlanspielTor.jsx sans trace de la Liste", () => {
+    expect(src("../../host/appDaten.jsx").split("\n")).toHaveLength(139);   // 138 lignes + la fin de fichier, comme la base pose n f049a4fa31 (ZEIT, A39)
     expect(src("../../host/PlanspielTor.jsx")).not.toMatch(/schicht\.js|listeAn|_liste|ps-liste/);
   });
 });

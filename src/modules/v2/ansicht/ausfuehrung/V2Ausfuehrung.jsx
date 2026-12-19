@@ -17,15 +17,22 @@ import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
 import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
-import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
+import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeAn } from "../../dossier/speicher.js"; import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; const gardeBuero = (karte) => (dossierGardeAn(karte) ? zwillingBuero : undefined);   // A44-E (19.12) : clé fix:v2_dossier_garde_1219 — AN : sans profil du bureau, aucun appel ; AUS : undefined, l'appel d'avant
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
+import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
+import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
 
 /** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
 const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
 // La feuille du formulaire de mesure (G3), posée en <style> avec le formulaire seulement (clé AUS : rien de plus dans le DOM).
 // rem seulement ; .zp-feld vient de zwillingRegler/premium/stil.js.
 const FELDER_CSS = ".zp-felder{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.5rem}.zp-felder>p{flex-basis:100%;margin:0}";
+// SIGNALE SICHTBAR (18.12) : la place du signal « entscheidung_auftrag » (R4, signalPlan.js) = la ligne de SON dossier ici —
+// un ordre qui attend le Ja, dont l'Einspruch court, ou qui a échoué. Marqué data-signal (le DOM ne change pas clé AUS : l'écran
+// n'est pas rendu).
+const SIGNAL_TYP = "entscheidung_auftrag";
+const SIGNAL_STATUS = Object.freeze(["wartet_ja", "einspruch_frist", "fehler"]);
 const STAND = { erfolgreich: "ok", abgelehnt: "warn", wartet: "ungemessen", rueckgaengig: "ungemessen", ohne_wirkung: "ungemessen", offen: "ungemessen", verworfen: "ungemessen", nicht_gelesen: "ungemessen" };
 
 /** Le client serveur de l'app, chargé au premier appel (comme SelbstFaelle.jsx). */
@@ -47,9 +54,12 @@ export const ECHTE_DIENSTE = Object.freeze({
   auftragLesen: async (id) => { const l = await AUFTRAG_PORTEN.lesen({ p_status: ["ausgefuehrt"] }); return Array.isArray(l) ? l.find((x) => x && x.id === id) || null : null; },
 });
 
-/** Le branchement de l'hôte : rien quand la clé est AUS. */
+/** Le branchement de l'hôte : rien quand la clé est AUS. A32 : la carte « Zweite Verantwortung » (zweiter/V2Zweiter.jsx,
+ *  clé v2audit:k1_zweiter_1218 + concept:v2_dossier_1218, droit ansicht.entscheidungen) suit ; AUS → exactement l'élément d'hier. */
 export function ausfuehrungDazu(karte = undefined) {
-  return v2AusfuehrungAn(karte) ? <V2Ausfuehrung /> : null;
+  const a = v2AusfuehrungAn(karte) ? <V2Ausfuehrung /> : null;
+  const z = zweiterSichtbar({ karte }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;
+  return z ? <>{a}{z}</> : a;
 }
 
 export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adresse = typeof window !== "undefined" && window.location ? window.location.search : "" }) {
@@ -64,21 +74,21 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
   const [laeuft, setLaeuft] = useState(false);
   const [frage, setFrage] = useState(null);   // id du dossier dont l'annulation attend sa confirmation
   const lesen = async () => {
-    const alle = await dossierLesen(null, { rpc: dienste.rpc, karte });
+    const alle = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: gardeBuero(karte) });
     if (!alle.lief) { setListe({ fehler: true }); return; }
     let l = alle.dossiers;
     if (fokus && !l.some((d) => d.id === fokus)) {
-      const f = await dossierLesen(fokus, { rpc: dienste.rpc, karte });
+      const f = await dossierLesen(fokus, { rpc: dienste.rpc, karte, buero: gardeBuero(karte) });
       if (f.lief) l = [...f.dossiers, ...l];
     }
     setListe(fokus ? [...l.filter((d) => d.id === fokus), ...l.filter((d) => d.id !== fokus)] : l);
-    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte }); setJe(m.lief ? m.je : {}); }
+    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte, buero: gardeBuero(karte) }); setJe(m.lief ? m.je : {}); }
   };
   const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }
+    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: r && r.grund === "vergeben" ? INZWISCHEN_GEAENDERT : r && r.grund === "kein_recht" ? NUR_BUERO : "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }   // RACCORD C1 §2 : « vergeben » n'existe que clé fix:vernetzung_rueckgaengig_1218 AN
     finally { setLaeuft(false); }
   };
   const zurueck = async (d) => {
@@ -113,7 +123,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
               ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? je[d.id] || [] : null)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
             ].filter(Boolean).join(" · ");
             return (
-              <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-fokus={d.id === fokus ? "ja" : undefined}
+              <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-signal={SIGNAL_STATUS.includes(z.auftragStatus) ? SIGNAL_TYP : undefined} data-fokus={d.id === fokus ? "ja" : undefined}
                 rechts={(
                   <>
                     <ZpStatus stand={STAND[z.zustand] || "ungemessen"}>{tt(z.text)}</ZpStatus>
@@ -134,7 +144,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
                     {MESS_FELDER.map(([k, l]) => (
                       <label key={k} className="zp-feld">{tt(l)}<input type="text" value={formular.werte[k] || ""} onChange={(e) => feld(k, e.target.value)} aria-label={tt(l)} data-feld={k} /></label>
                     ))}
-                    <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await messungErfassen(d, formular.werte, { rpc: dienste.rpc, karte }); if (r.lief) setFormular(null); return r; }, "Messung gespeichert.")}>{tt("Messung speichern")}</ZpAktion>
+                    <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await messungErfassen(d, formular.werte, { rpc: dienste.rpc, karte, buero: gardeBuero(karte) }); if (r.lief) setFormular(null); return r; }, "Messung gespeichert.")}>{tt("Messung speichern")}</ZpAktion>
                     <ZpAktion art="sek" disabled={laeuft} onClick={() => setFormular(null)}>{tt("Abbrechen")}</ZpAktion>
                   </div>
                 ) : null} />

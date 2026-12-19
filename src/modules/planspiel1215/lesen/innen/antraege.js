@@ -18,7 +18,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
-import { kwGrenzen, kwVon, inKw } from "./kw.js";
+import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
 
 export const DOMAENE = "antraege";
 export const INNEN_ANTRAEGE_SCHALTER = "planspiel:innen_antraege_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -52,12 +52,13 @@ export function antragArtText(typ) {
   return ART_TEXT[t.toLowerCase()] || "Antrag";
 }
 
-export function lesenInnenAntraege(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+export function lesenInnenAntraege(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null, selbst = null } = {}) {
   void namen;   // la règle des noms est namenRegel
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const A = Array.isArray(q.antraege) && !istFehler(q.antraege) ? q.antraege.filter(istObj) : null;
   if (!A) nichtGelesen.push(nichtGelesenEintrag("antraege"));
@@ -106,7 +107,7 @@ export function lesenInnenAntraege(quellen = {}, { profil = null, heute = null, 
   const signalObjekt = (e) => { const id = txt(e.antragId) ? `antrag:${txt(e.antragId)}` : txt(e.objektId) || null; return id && (!id.startsWith("antrag:") || sichtbar.has(id)) ? id : null; };
   const aus = {
     domaene: DOMAENE, titel: "Anträge",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: standKw(standBauen(q, QUELLEN, tag), g),
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

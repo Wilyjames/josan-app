@@ -59,6 +59,8 @@
 .pl-in-app .pl-start .pl-kn:not(.haupt) svg{color:var(--akzent)}
 .pl-in-app .pl-start .pl-kn:hover{transform:translateY(-1px)}
 .pl-in-app .pl-start .pl-zu{width:2rem;height:2rem;border-radius:999rem;background:var(--flaeche);border:1px solid var(--linie);color:var(--tx-body,var(--tinte))}
+/* ZUGANG-C1 (19.12) : le « × » de la fiche, cible 2.75rem au téléphone (1440 : inchangé) */
+@media (max-width:47.5rem){.pl-in-app .pl-seite .pl-zu{width:2.75rem;height:2.75rem}}
 .pl-in-app .pl-reiter{gap:.875rem;justify-content:space-between}
 .pl-in-app .pl-reiter button,.pl-in-app .pl-reiter button:hover,.pl-in-app .pl-reiter button.an{font-size:.8125rem}
 /* la fiche ouverte : la barre des questions se centre dans la place qui reste */
@@ -172,6 +174,7 @@
 .pl-in-app .bau-namen .bau-name:hover rect{fill:rgba(20,40,56,.95)}
 /* INTÉRIEURS 1218 (planspiel:innen_ansicht_1218) : la couche où l'hôte monte l'univers d'un élément (host/innenSchicht.jsx). AUS : jamais posée. */
 .pl-innen{position:absolute;inset:0;z-index:9;border-radius:inherit;overflow:hidden}
+.pl-in-app .pl-wk.quartiere{height:2.75rem;padding:0 1rem;border-radius:999rem;white-space:nowrap}
 /* ---------- DESIGN PREMIUM 1218 (clé planspiel:design_premium_1218 ; AUS : data-pl-design n'est jamais posé, rien ne change) ----------
    Demande du Chef (18.12.) : la ville prend toute la carte de la porte, de bord à bord ; l'en-tête, les onglets et les outils
    flottent sur elle en verre fin ; plus de voile. FORME SEULEMENT. La hauteur : la même page qu'avant, la place des onglets
@@ -194,6 +197,7 @@
 .pl.pl-in-app[data-pl-design] .pl-wk-g{background:var(--pl-glas-innen);border:1px solid var(--pl-glas-innen-rand);box-shadow:none}
 .pl.pl-in-app[data-pl-design] .pl-wk-g .pl-wk+.pl-wk{border-left-color:var(--pl-glas-innen-rand)}
 .pl.pl-in-app[data-pl-design] .pl-wk.voll{background:var(--pl-glas-innen);border:1px solid var(--pl-glas-innen-rand)}
+.pl.pl-in-app[data-pl-design] .pl-wk.quartiere{background:var(--pl-glas-innen);border:1px solid var(--pl-glas-innen-rand);color:var(--tinte)}
 .pl.pl-in-app[data-pl-design] .pl-wk.finden:hover,.pl.pl-in-app[data-pl-design] .pl-wk-g .pl-wk:hover,.pl.pl-in-app[data-pl-design] .pl-wk.voll:hover{background:rgba(26,53,73,.85);border-color:rgba(159,234,255,.28)}
 /* les panneaux : du verre, sous l'en-tête */
 .pl.pl-in-app[data-pl-design] .pl-seite{background:var(--pl-glas-dicht);border-color:var(--pl-glas-rand);box-shadow:var(--pl-glas-schatten);backdrop-filter:blur(1.25rem) saturate(1.4);-webkit-backdrop-filter:blur(1.25rem) saturate(1.4)}
@@ -232,3 +236,6 @@
 .pl.pl-in-app[data-pl-design] .pl-titel{max-width:min(22rem,100%);padding:.4375rem .75rem .5rem}
 .pl.pl-in-app[data-pl-design] .pl-titel b{font-size:.9375rem}
 .pl.pl-in-app.pl-voll[data-pl-design] .pl-titel{max-width:calc(100% - 7rem)}}
+/* MONTAGES 1218 · E5 : au téléphone, la rangée des onglets est pleine — le bouton « Quartiere » va au bout de la rangée du titre */
+@media (max-width:47.5rem){.pl.pl-in-app[data-pl-design] .pl-wk.quartiere{position:absolute;top:calc(3.125rem + .5rem);right:0}
+.pl.pl-in-app[data-pl-design] .pl-kopf:has(.pl-wk.quartiere) .pl-titel{max-width:calc(100% - 7.25rem)}}

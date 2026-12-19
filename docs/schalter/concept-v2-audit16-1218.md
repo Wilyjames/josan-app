@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["concept:v2_audit16_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/audit16.js`).
 
+**Profil** : kein Bildschirm — Prüfregeln der V2-Verträge (`src/modules/v2/anschluss/audit16.js`); von keinem Profil direkt sichtbar.
+
 **Rückweg** : clé ≠ "an" → `vertragPruefen(art, o)` rend exactement le résultat de la fonction d'origine de `src/modules/v2/zeit/vertraege.js`
 (`pruefeFakt` … `pruefeMessung`) et `slotBelegung` rend exactement `slotUeberbucht` (banc : mêmes objets). Aucun serveur, aucune écriture, aucune paie.
 
@@ -16,3 +18,5 @@
   Aucun appelant de l'app ne fournit encore `nachlauf` (lot G4 de l'audit).
 
 Bancs : `src/modules/v2/anschluss/__tests__/audit16-1218.test.js`.
+
+**Empfehlung: aus** — aucun appelant de l'app ne lit cette clé (le seul usage réel, vertragEcht.js, appelle le contrat complet sous sa propre clé concept:v2_vertraege_echt_1218) et B2 attend `nachlauf` des appelants (lot G4) : l'allumer ne change rien de visible.

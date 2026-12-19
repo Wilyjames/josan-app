@@ -2,9 +2,9 @@
 
 **Clé** : `read_from["concept:v2_vergleich_1219"] = "an"` — AUS par défaut. Lue par `src/modules/v2/vergleich/schalter.js` (`v2VergleichAn`).
 **Profil** : Geschäftsführung (chefin), Administrator (master) und Einsatzleiter (Disposition) lesen den Vergleich; kein Bildschirm in diesem Lot — eine spätere Anzeige läuft über den Rechtefilter der V2 (`src/modules/v2/anschluss/sicht.js`).
-**Empfehlung: an** — calcul en lecture seule : rien n'est écrit, envoyé ni affecté ; aucun écran n'appelle encore le module.
+**Empfehlung: an** — calcul en lecture seule : rien n'est écrit, envoyé ni affecté. A31 (19.12) : l'écran « Pilot » (`ansicht/pilot/V2Pilot.jsx`, Geschäftsführung + Administrator, derrière `concept:v2_pilot_1219`) l'appelle par `ansicht/pilot/pilotDaten.js`, seulement si cette clé est « an ».
 
-**Rückweg** : clé absente ou ≠ "an" → personne n'appelle `src/modules/v2/vergleich/` (aucun fichier hors du module ne l'importe, prouvé par banc) → app identique à l'octet.
+**Rückweg** : clé absente ou ≠ "an" → personne n'appelle `src/modules/v2/vergleich/` : hors du module, seuls `V2Pilot.jsx` (la clé elle-même) et `pilotDaten.js` l'importent, et l'écran Pilot rend alors exactement le composant d'hier (bancs `vergleich-r11-1219` ③ et `a31-pilot-daten-1219` ①) → app identique à l'octet.
 En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la clé, rien ne reste et rien n'est à défaire.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun montant de paie n'est lu ni calculé ; aucun projet, Auftrag, Nachtrag ni Angebot n'est touché.

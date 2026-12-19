@@ -16,7 +16,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
-import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
+import { kwGrenzen, kwVon, inKw, ueberlapptKw, standKw } from "./kw.js";
 
 export const DOMAENE = "projekte";
 export const INNEN_PROJEKTE_SCHALTER = "planspiel:innen_projekte_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -43,12 +43,13 @@ const NT_TEXT = Object.freeze({ erfasst: "erfasst", pruefung: "in Prüfung", ein
   abgerechnet: "abgerechnet", storniert: "storniert" });
 const NT_OFFEN = ["erfasst", "pruefung", "eingereicht", "genehmigt"];
 
-export function lesenInnenProjekte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null } = {}) {
+export function lesenInnenProjekte(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null } = {}) {
   void namen; void profil;   // aucun nom de personne ici
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const lies = (k) => (Array.isArray(q[k]) && !istFehler(q[k]) ? q[k].filter(istObj) : null);
   const P = lies("projekte"), NT = lies("nachtraege"), W = lies("weeks");
@@ -125,7 +126,7 @@ export function lesenInnenProjekte(quellen = {}, { profil = null, heute = null, 
   const objVon = (aid) => imAblauf.get(aid);
   return {
     domaene: DOMAENE, titel: "Projekte und Aufträge",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: standKw(standBauen(q, QUELLEN, tag), g),
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

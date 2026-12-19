@@ -69,8 +69,20 @@ describe("① le fichier", () => {
       for (const l of koerper) { expect(code, `${f}: ${l}`).toContain(l); expect(INV, `inverse ${f}: ${l}`).toContain(l); }
     }
     // posée après toute migration qui définit ces deux fonctions
+    // Rouges pose n (DOSSIER, 19.12) : une migration plus récente ne peut redéfinir ces deux fonctions que NOMMÉE ici, et en gardant
+    // chaque ligne du corps de CETTE migration mot pour mot (sur-ensemble : sperrpause / panne sous zwilling_concept_reste_an).
+    const SPAETER = ["20261219503600_v2_chat_ereignis.sql"];   // V2 F16 (compte 2) : + chat_problem
     const definieren = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f !== MIGRATION && /function public\.zwilling_ereignis_(profile|titel)\(/.test(lies(`supabase/migrations/${f}`)));
-    expect(definieren.every((f) => f < MIGRATION)).toBe(true);
+    expect(definieren.filter((f) => f > MIGRATION && !SPAETER.includes(f))).toEqual([]);
+    for (const spaet of definieren.filter((f) => f > MIGRATION)) {
+      const neu = lies(`supabase/migrations/${spaet}`);
+      for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) {
+        const i = code.indexOf(`create or replace function public.${f}(`); if (i < 0) continue;
+        const koerper = code.slice(i, code.indexOf("$$;", code.indexOf("as $$", i) + 5)).split("\n").map((l) => l.trim()).filter(Boolean);
+        if (!neu.includes(`function public.${f}(`)) continue;
+        for (const l of koerper.slice(2)) expect(neu, `${spaet} · ${f}: ${l}`).toContain(l);
+      }
+    }
     expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
   });
 });

@@ -8,6 +8,11 @@
 //  jemand anderem geändert. Dein Text: … » de StabilesFeld.jsx). Sinon : STILLER VERLUST (rouge).
 //  (C) un onglet fermé : avant l'envoi (frappe sans sortie du champ) et pendant l'envoi (requête partie) ;
 //  le serveur continue seul ; on rouvre un onglet et on lit.
+//  (C) RÈGLE ÉCRITE (COORD 18.12, 22:15) : un onglet fermé ne peut rien envoyer après coup ; ce qu'il a déposé
+//  part au chargement suivant. Le contrôle de (C) se fait donc APRÈS la réouverture de l'onglet : on lit le
+//  serveur, PUIS l'écran de l'onglet rouvert (zwei-tabs.mjs).
+//  ①② (COORD 18.12, 22:02) : le panneau de la fusion (« Gleichzeitige Änderungen im Plan … Jemand anderes hat
+//  dieselbe Stelle geändert … Meine behalten ») est un message : ses 3 motifs sont reconnus (MELDUNG).
 // ============================================================
 
 /** La semaine de test : 2031, jamais une semaine réelle. Tag au format de l'app (lundi local 06.01.2031). */
@@ -28,7 +33,7 @@ export function zurueckgesetzt(woche) {
 }
 
 /** Les messages qui DISENT un refus ou un conflit (toast de planung.js, note de StabilesFeld). */
-export const MELDUNG = /jemand anderem geändert|NICHT gespeichert|bitte erneut|Woche wurde gerade geändert|Meinen Text behalten/i;
+export const MELDUNG = /jemand anderem geändert|NICHT gespeichert|bitte erneut|Woche wurde gerade geändert|Meinen Text behalten|dieselbe Stelle geändert|Meine behalten|Gleichzeitig geändert/i;   // ROUGES R7-FIX (accord COORD 22:02) : les 3 derniers motifs
 export const istMeldung = (t) => MELDUNG.test(String(t || ""));
 
 /** Le code JS posé avant tout script de la page : chaque message de conflit qui APPARAÎT est noté (texte, instant). */

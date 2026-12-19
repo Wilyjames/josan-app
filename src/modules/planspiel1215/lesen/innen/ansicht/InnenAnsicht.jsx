@@ -21,8 +21,11 @@
 //   objet sans art/titel (Mitarbeiter) → objektRender d'abord, sinon carte « Objekt ».
 //   onZiel reçoit l'id liée (« baustelle:<id> », « mitarbeiter:<id> », « fahrzeug:<id> »…), l'étape du fil (pfad[i].ziel),
 //   ou « innen:<domaine> » quand l'objet porte son propre intérieur (o.innen, ex. maisons du Zwilling).
+//   ablaufZiel(ablaufId) → « ablauf:<id> » | null (19.12, PLANSPIEL-2) : l'hôte le passe quand la clé
+//   planspiel:ablauf_innen_1218 est AN (lesen/innen/ablauf.js#ablaufZiel) ; chaque ligne « Abläufe » porte alors
+//   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
-import { innenCss } from "./stil.js";
+import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -91,7 +94,7 @@ export function label(tabelle, k) {
 }
 const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
 const ZUSTAND_TON = [
-  [/(?<!teilweise )gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i, "gefahr"],
+  [{ test: (z) => { const s = String(z); return /nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(s) || [...s.matchAll(/gestoppt/gi)].some((m) => !/^teilweise $/i.test(s.slice(Math.max(0, m.index - 10), m.index))); } }, "gefahr"],   // sans lookbehind (iOS < 16.4), égal à l'ancien motif à lookbehind (fuzz 0 écart) : « gestoppt » compte sauf si les 10 caractères d'avant sont « teilweise »
   [/bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft|teilweise gestoppt|nicht belegt|einspruch|fällig|vorschlag/i, "warn"],
   [/gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv|läuft|ausgeführt|eingestellt/i, "ok"],
 ];
@@ -267,12 +270,18 @@ function Mehr({ n, gezeigt, schluessel, onAlle }) {
     : <p className="pi-leer">+{zahlText(n - gezeigt)} weitere</p>;
 }
 
-function AblaufListe({ liste }) {
+function AblaufListe({ liste, onZiel, ablaufZiel }) {
+  const zielVon = (a) => {
+    if (typeof onZiel !== "function" || typeof ablaufZiel !== "function") return null;
+    try { const z = ablaufZiel(a.ablaufId || a.id); return typeof z === "string" && z.startsWith("ablauf:") ? z : null; } catch { return null; }
+  };
   return (
-    <ul className="pi-liste">{liste.map((a, i) => (
+    <ul className="pi-liste">{liste.map((a, i) => { const ziel = zielVon(a); return (
       <li key={`${a.ablaufId || a.id || "ablauf"}-${i}`} className="pi-zeile" style={{ display: "block" }}>
         <span className="pi-t">{umlautText(a.name || a.ablaufId)}</span>{" "}
         <span className="pi-k">{istZahl(a.laufend) ? `${zahlText(a.laufend)} laufend` : NG}</span>
+        {ziel && <>{" "}<button type="button" className="pi-link" onClick={() => onZiel(ziel)} data-art="ablauf"
+          aria-label={`Ablauf öffnen: ${umlautText(a.name || a.ablaufId)}`}>Ablauf öffnen<span aria-hidden="true"> ↗</span></button></>}
         {Array.isArray(a.schritte) && a.schritte.length > 0 && (
           <ol className="pi-schritte">{a.schritte.map((s, i) => (
             <li key={`${s.nr}-${i}`} className="pi-schritt" data-offen={istZahl(s.offen) && s.offen > 0 ? "" : undefined}>
@@ -281,7 +290,7 @@ function AblaufListe({ liste }) {
           ))}</ol>
         )}
       </li>
-    ))}</ul>
+    ); })}</ul>
   );
 }
 
@@ -324,7 +333,7 @@ export function trifft(filter, was, x) {
 export const ANKER = Object.freeze(["stand", "objekte", "ablaeufe", "signale", "gesten"]);
 
 export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, thema, nacht = false, objektRender, vorObjekten, nachObjekten, titelZusatz,
-  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null }) {
+  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null, ablaufZiel = null }) {
   const I = innen && typeof innen === "object" ? innen : { verweigert: true };
   const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
   const titel = I.titel || (pfad.length ? pfad[pfad.length - 1].titel : "Innen");
@@ -375,7 +384,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
           <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
-          <ol className="pi-pfad" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <ol className="pi-pfad">
             {pfadVoll.map((p, i) => {
               const letzt = i === pfadVoll.length - 1;
               return (
@@ -400,9 +409,9 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               <p className="pi-stand">Stand: gelesen am {stand.heute && stand.heute !== NG ? datumText(stand.heute) : NG} · {kwText(stand.kw)}</p>
               {standZusatz != null && standZusatz !== false ? standZusatz : null}
               <div className="pi-zahlen">
-                {objekteListe && <div className="pi-zahl"><b>{zahlText(objekte.length)}</b><span>Objekte</span></div>}
-                <div className="pi-zahl"><b>{ablaufText || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
-                <div className="pi-zahl"><b>{istZahl(signalSumme) ? zahlText(signalSumme) : signalText || NG}</b><span>Signale</span></div>
+                {objekteListe && <div className="pi-zahl"><b>{objekteNichtGelesen(I, objekte) || zahlText(objekte.length)}</b><span>Objekte</span></div>}
+                <div className="pi-zahl"><b>{ablaufText || laufendNichtGelesen(I, laufend) || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
+                <div className="pi-zahl"><b>{signaleNichtGelesen(I, signale) || (istZahl(signalSumme) ? zahlText(signalSumme) : signalText || NG)}</b><span>Signale</span></div>
                 <div className="pi-zahl"><b>{gestenText || zahlText(gesten.length)}</b><span>Gesten</span></div>
               </div>
             </header>
@@ -415,7 +424,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {vorObjekten}
 
-            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekte.length} leer="Keine Objekte gelesen." kinder={gruppen.length ? gruppen.map((g, gi) => (
+            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekteNichtGelesen(I, objekte) || objekte.length} leer={objekteNichtGelesen(I, objekte) ? "Objekte: nicht gelesen." : "Keine Objekte gelesen."} kinder={gruppen.length ? gruppen.map((g, gi) => (
               <Teil key={`${g.art}-${gi}`} titel={label(ART_TEXT, g.art)} anzahl={g.liste.length}
                 offen={g.liste.some((o) => tObj.has(o)) || (tObj.size === 0 && g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0))} kinder={
                 g.liste.length <= KARTEN_MAX ? (
@@ -434,17 +443,17 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {nachObjekten}
 
-            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || "Keine Abläufe."} kinder={ablaeufe.length ? (
+            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
               <>
-                {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} /></div>}
-                {laufend.length > 0 ? <AblaufListe liste={laufend} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
+                {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} onZiel={onZiel} ablaufZiel={ablaufZiel} /></div>}
+                {laufend.length > 0 ? <AblaufListe liste={laufend} onZiel={onZiel} ablaufZiel={ablaufZiel} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
                 {ruhend.length > 0 && <Teil titel="Ruhend oder nicht gelesen" anzahl={ruhend.length} offen={false} kinder={<>
-                  <AblaufListe liste={kappen(ruhend, "ablaeufe", alle)} />
+                  <AblaufListe liste={kappen(ruhend, "ablaeufe", alle)} onZiel={onZiel} ablaufZiel={ablaufZiel} />
                   <Mehr n={ruhend.length} gezeigt={kappen(ruhend, "ablaeufe", alle).length} schluessel="ablaeufe" onAlle={onAlle} /></>} />}
               </>
             ) : null} />
 
-            <Teil id={ank === "signale" ? "pi-signale" : undefined} titel="Signale" anzahl={istZahl(signalSumme) ? signalSumme : NG} offen={aktiv.length > 0 || tSig.length > 0 || ank === "signale"} leer={signalText || "Keine Signale."} kinder={signale.length ? (
+            <Teil id={ank === "signale" ? "pi-signale" : undefined} titel="Signale" anzahl={signaleNichtGelesen(I, signale) || (istZahl(signalSumme) ? signalSumme : NG)} offen={aktiv.length > 0 || tSig.length > 0 || ank === "signale"} leer={signalText || (signaleNichtGelesen(I, signale) ? "Signale: nicht gelesen." : "Keine Signale.")} kinder={signale.length ? (
               <>
                 {tSig.length > 0 && <div className="pi-treffer-block"><SignalListe liste={tSig} innen={I} onZiel={onZiel} /></div>}
                 {aktiv.length > 0 ? <SignalListe liste={aktiv} innen={I} onZiel={onZiel} /> : <p className="pi-leer">Kein Signal steht an.</p>}

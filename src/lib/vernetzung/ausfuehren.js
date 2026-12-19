@@ -11,7 +11,7 @@
 import { stufeFuer } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
-import { ablaufEndeMelden } from "./ereignis.js";   // V7 : import statique (règle de la pose : aucun import dynamique)
+import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
   try {
@@ -29,6 +29,8 @@ export const AUFTRAG_PORTEN = Object.freeze({
   nein: (a) => rpc("zwilling_auftrag_nein", a),
   erledigt: (a) => rpc("zwilling_auftrag_erledigt", a),
   rueckgaengig: (a) => rpc("zwilling_auftrag_rueckgaengig", a),
+  rueckReservieren: (a) => rpc("zwilling_auftrag_rueckgaengig_reservieren", a),   // RACCORD C1 §2 : appelées seulement clé AN
+  rueckAbschliessen: (a) => rpc("zwilling_auftrag_rueckgaengig_abschliessen", a),
 });
 const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });
 const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
@@ -96,8 +98,21 @@ export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_POR
   if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
   const g = gesteVon(auftrag.geste);
   if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
+  if (vernetzungRueckReserviertAn() && typeof porten.rueckReservieren === "function" && typeof porten.rueckAbschliessen === "function") return rueckgaengigReserviert(auftrag, ctx, porten, g);   // RACCORD C1 §2
   try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch { return { lief: false, grund: "fehler" }; }
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
+  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+}
+/** RACCORD C1 §2 (clé fix:vernetzung_rueckgaengig_1218) : RÉSERVER d'abord (ausgefuehrt → rueckgaengig_laeuft, verrouillé au
+ *  serveur), défaire ensuite, puis conclure (rueckgaengig ; si le geste échoue : l'ordre redevient ausgefuehrt). Le second
+ *  onglet est refusé AVANT toute écriture métier : { lief: false, grund: "vergeben" }. */
+async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
+  if (rueckVerweigert()) return { lief: false, grund: "kein_recht" };   // A44 : compte sans profil de bureau → aucun appel (zwilling_regler_garde)
+  const res = await porten.rueckReservieren({ p_id: auftrag.id });
+  if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "" };
+  try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
+  catch { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); return { lief: false, grund: "fehler" }; }
+  const r = await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: true, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
 }
 /** Exécute tous les ordres « faellig » (niveau 4 après le délai). → { gelesen, ausgefuehrt, fehler } */

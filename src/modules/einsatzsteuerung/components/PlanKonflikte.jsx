@@ -31,7 +31,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import "../planungLesbar.css"; // M3.css-planung 11.11 : lisibilité Wochenplan / Wochen-Übersicht / Wochenbilanz (feuille chargée avec l'app)
 import { tt } from "../../../i18n.js";
-import { konfliktOrt } from "../../../lib/planMerge.js";
+import { konfliktOrt } from "../../../lib/planMerge.js"; import { konfliktFeldName } from "../../../lib/wochenplanGleichzeitig.js";   // R7-FIX 18.12
 
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
@@ -157,7 +157,7 @@ export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen }
             const name = ort.bi == null ? null : kastenName(woche, ort.bi);
             const wer = urheber(k);
             const feld = ort.feld && FELD_LABEL[ort.feld] ? tt(FELD_LABEL[ort.feld])
-              : (ART_LABEL[ort.art] ? tt(ART_LABEL[ort.art]) : (ort.feld || k.pfad));
+              : (ART_LABEL[ort.art] ? tt(ART_LABEL[ort.art]) : konfliktFeldName(ort) ? tt(konfliktFeldName(ort)) : (ort.feld || k.pfad));   // R7-FIX (fix:wochenplan_gleichzeitig_1218) : « Baustellen-Name », pas « blocks.0.titles.0 »
             const beschriftung = wer.name
               ? `${tt("Eingabe von")} ${wer.name}${wer.seit ? " · " + uhr(wer.seit) : ""}`
               : tt("Eingabe aus einer anderen Sitzung");

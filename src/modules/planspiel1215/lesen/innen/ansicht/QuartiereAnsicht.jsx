@@ -51,7 +51,7 @@ function Kachel({ q, onAuswahl }) {
   );
 }
 
-export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null }) {
+export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null, standZusatzFuer = null }) {
   const R = quartiere && typeof quartiere === "object" ? quartiere : { quartiere: [], stand: {} };
   const liste = Array.isArray(R.quartiere) ? R.quartiere : [];
   const gewaehlt = auswahl ? liste.find((q) => q.id === auswahl) : null;
@@ -60,7 +60,7 @@ export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl,
     const innen = gewaehlt.innen && !gewaehlt.innen.verweigert ? { ...gewaehlt.innen, namen: gewaehlt.innen.namen || R.namen } : { verweigert: true };
     return <InnenAnsicht innen={innen} pfad={[...basisPfad.slice(0, -1), { ...basisPfad[basisPfad.length - 1], ziel: basisPfad[basisPfad.length - 1].ziel || "quartiere" }, { titel: gewaehlt.titel }]}
       onZiel={(z) => (z === "quartiere" && typeof onAuswahl === "function" ? onAuswahl(null) : typeof onZiel === "function" ? onZiel(z) : undefined)}
-      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} />;
+      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} standZusatz={typeof standZusatzFuer === "function" ? standZusatzFuer(innen) : null} />;
   }
   const st = R.stand || {};
   const woche = st.woche && typeof st.woche === "object" ? `${datumText(st.woche.von)} – ${datumText(st.woche.bis)}` : NG;
@@ -72,7 +72,7 @@ export default function QuartiereAnsicht({ quartiere, auswahl = null, onAuswahl,
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
           <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
-          <ol className="pi-pfad" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <ol className="pi-pfad">
             {basisPfad.map((p, i) => (
               <li key={`${i}${p.titel}`} style={{ display: "contents" }}>
                 {i > 0 && <span className="pi-sep" aria-hidden="true">›</span>}

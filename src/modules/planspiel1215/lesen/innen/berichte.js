@@ -18,7 +18,7 @@ import {
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL B1) : un compte MA ne lit que son Tagesbericht
-import { kwGrenzen, kwVon, inKw } from "./kw.js";
+import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
 
 export const DOMAENE = "berichte";
 export const INNEN_BERICHTE_SCHALTER = "planspiel:innen_berichte_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -46,13 +46,14 @@ const LN_TEXT = Object.freeze({ angefordert: "angefordert", eingereicht: "einger
   in_korrektur: "in Korrektur", archiviert: "archiviert" });
 const zahl = (v) => (typeof v === "number" && Number.isFinite(v) ? v : NICHT_GELESEN);
 
-export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null, selbst = null } = {}) {
   void namen;   // aucun nom de personne ici
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const tbRecht = rechte.includes("berichte"), lnRecht = rechte.includes("ln");
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const TB = tbRecht && istObj(q.tbStand) && !istFehler(q.tbStand) && Array.isArray(q.tbStand.personen) ? q.tbStand : null;
   if (tbRecht && !TB) nichtGelesen.push(nichtGelesenEintrag("tbStand"));
@@ -110,7 +111,7 @@ export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, 
   const objVon = (aid) => imAblauf.get(aid);
   return {
     domaene: DOMAENE, titel: "Tagesberichte und LN",
-    stand: { ...standBauen(q, QUELLEN, tag), teile: { tagesberichte: tbRecht ? "Recht" : KEIN_RECHT, ln: lnRecht ? "Recht" : KEIN_RECHT } },
+    stand: { ...standKw(standBauen(q, QUELLEN, tag), g), teile: { tagesberichte: tbRecht ? "Recht" : KEIN_RECHT, ln: lnRecht ? "Recht" : KEIN_RECHT } },
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

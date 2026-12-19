@@ -268,7 +268,13 @@ describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
   const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z, "autonomie/zulaessigkeit.js": autonomie, "modell/lv.js": lvModell, "dossier/entscheidung.js": entscheidungModell, "resilienz/fragilitaet.js": fragilitaetModell };   // + AUDIT 19 G2 (18.12) : pointeurs LV, Verlauf, Resilienz corrigés
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
-      const [datei, name] = g.code.split("#");
+      const [ort, name] = g.code.split("#");
+      const datei = { Vernetzung: "src/lib/vernetzung/stufe.js" }[ort] || ort;   // A30 : « Vernetzung » nommée sans chemin dans glossar.js (banc stufe-v1)
+      if (datei.startsWith("src/")) {   // A30 (19.12) : pointeur hors V2 (Projektierung, Netz) → l'export existe dans ce fichier
+        const text = readFileSync(new URL(`../../../../../${datei}`, import.meta.url), "utf8");
+        expect(new RegExp(`^export (async )?(function|const|class) ${name}\\b`, "m").test(text), `${g.begriff} → ${g.code}`).toBe(true);
+        continue;
+      }
       expect(module[datei], g.begriff).toBeTruthy();
       expect(name in module[datei], `${g.begriff} → ${g.code}`).toBe(true);
     }
@@ -307,14 +313,17 @@ describe("pureté, paie, AUS", () => {
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
     "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
     "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
-    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx"],   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
+    "src/modules/tagesbericht/index.js": ["ansicht/mz/host.jsx", "audit104/HeuteZuerst.jsx", "anschluss/EchtAnsicht.jsx"],   /* RACCORD (19.12) : « Heute zuerst » concept:v2_audit_10_4_1219 (AUS : l'élément d'hier) */   // V2-MZ (reprise/v2-mz-1218) : concept:v2_ecran_mz_1217, mitV2Mz enveloppe MeinZwilling.jsx (à l'octet, il n'importe pas v2)
     // Libellés §10.2 (V2-TERRAIN LOT 3b, concept:v2_libellen_1218) : libellDazu rend l'élément de l'hôte TEL QUEL clé AUS ; le modèle est pur,
     // calculé sur des chiffres que l'hôte a déjà (aucune lecture). AUS = HTML identique : bancs libellen-1218 (WochePruefenErgebnis, Kraftstoff, Cockpit).
     "src/modules/einsatzsteuerung/components/WochePruefen.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Machbarkeit au-dessus du résultat
     "src/modules/tagesbericht/components/TeamCockpit.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Tagesberichte (cockpitDaten().gesamt)
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
-    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx"],   // LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
+    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx"],   // A2 (19.12) : concept:v2_entscheidung_anlegen_1219, entscheidungDazu() AUS = null (banc entscheidung-anlegen-a2 ①) ; LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
     "src/modules/planspiel1215/lesen/quartiere.js": ["kern/zeit.js"],   // PLANSPIEL-2 E5 (clé planspiel:quartiere_echt_1218 AUS) : lecteur pur des quartiers, berlinTeile seulement (pur, aucune lecture)
+    // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
+    "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas
+    "src/modules/material/components/FallEinheiten.jsx": ["ansicht/mz/fallOrt.js"],   // « Material bereitstellen » → les unités du cas
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];

@@ -20,7 +20,7 @@ vi.mock("../../../modules/ln/managementRepository.js", async (orig) => ({ ...(aw
 vi.mock("../../../modules/ln/rechnungRepository.js", async (orig) => ({ ...(await orig()), rechnungRepository: porte("re", ["bestaetigen", "aufheben", "zeitraumZuordnen"]) }));
 vi.mock("../../../modules/projekte/repository.js", async (orig) => ({ ...(await orig()), projekteRepository: porte("pj", ["nachtragAbrechnen"]) }));
 import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
-import { registrieren, LN_GESTEN } from "../wirkung/ln.js";
+import { registrieren, LN_GESTEN, LN_NACHTRAG_GRUND } from "../wirkung/ln.js";
 import { LN_REPRISE, LN_GRUENDE } from "../wirkung/lnReprise.js";
 
 const g = (id) => gesteVon(id);
@@ -62,7 +62,7 @@ describe("V6.reprise · ln · ② ≤ 3", () => {
 describe("V6.reprise · ln · ③ raisons", () => {
   it("chaque plafond sans exécuteur a sa raison nommée ; plus aucune raison de prudence", () => {
     for (const [id, r] of Object.entries(LN_REPRISE)) { const x = g(id); expect(x, id).toBeTruthy(); if (!r.ausfuehren) expect(Object.values(LN_GRUENDE)).toContain(x.deckelGrund); }
-    const erlaubt = new Set([...Object.values(LN_GRUENDE), "Ohne Rückweg in der Porte: nur nach Ja", "Handlung des Mitarbeiters selbst", "Folgt schon dem Geld-Autopiloten (Freigabe ab Stufe 4, unverändert)"]);
+    const erlaubt = new Set([...Object.values(LN_GRUENDE), LN_NACHTRAG_GRUND, "Ohne Rückweg in der Porte: nur nach Ja", "Handlung des Mitarbeiters selbst", "Folgt schon dem Geld-Autopiloten (Freigabe ab Stufe 4, unverändert)"]);
     expect(LN_GESTEN.filter((x) => gesteDeckel(x, {}) < 4 && !erlaubt.has(x.deckelGrund)).map((x) => [x.id, x.deckelGrund])).toEqual([]);
   });
 });

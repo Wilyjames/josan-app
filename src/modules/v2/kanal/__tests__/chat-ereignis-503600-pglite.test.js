@@ -20,7 +20,8 @@ const lies = (f) => fs.readFileSync(path.join(DIR, f), "utf8");
 const MIG = lies("migrations/20261219503600_v2_chat_ereignis.sql");
 const INV = lies("rollback/20261219503600_v2_chat_ereignis_inverse.sql");
 const M170 = lies("migrations/20261213170000_zwilling_concept_reste.sql");
-const M730700 = lies("migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql");
+const M595600 = "migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql";   // C2-PATCHS-SQL (19.12, F44) : la porte la plus récente, si posée
+const M730700 = lies(fs.existsSync(path.join(DIR, M595600)) ? M595600 : "migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql");
 const ZUSTAND = "zwilling:ein_zustand_1213";
 const CLE = "zwilling:chat_ereignis_1219";
 const KANARI = "KANARI Rückenschmerzen Lager 7";

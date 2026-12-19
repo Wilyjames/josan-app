@@ -34,8 +34,8 @@ import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js
 // BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
-import { namenRegel, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // F43 B3 : la garde commune (PLANSPIEL-2)
-const ABWESENHEIT_SCHRITT = "Schritt einer Abwesenheit";   // le pas d'une absence, comme lesen/zentrale.js   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // LA règle des noms et la garde d'absence F43 B3 (PLANSPIEL-2)
+const ABWESENHEIT_SCHRITT = "Schritt einer Abwesenheit";   // le pas d'une absence, comme lesen/zentrale.js
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -179,7 +179,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
   const raus = eintraege.map(({ key, ...r }) => (sicht.namen ? { id: key, ...r } : r));
   // F43 B1 : un compte qui ne voit que lui-même (Mitarbeiter, « Du ») ne compte que lui-même — jamais les absences ni les
   //  chiffres des collègues
-  const gezeigt = sicht.alle ? null : new Set(alle);
+  const gezeigt = sicht.alle && !txt(ma) ? null : new Set(alle);   // F40 B3 : aussi le bureau qui a choisi `ma`
   const meins = (z) => !gezeigt || gezeigt.has(txt(z.ma));
   const zahl = (k) => (Q[k] ? Q[k].filter((z) => meins(z) && (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
   const ablaeufe = raus.flatMap((m) => (Array.isArray(m.ablaeufe) ? m.ablaeufe.map((a) => ({ ...a, bei: m.anzeige })) : []));
@@ -206,6 +206,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
       zahlen: Object.fromEntries(QUELLEN.filter((k) => k !== "mitarbeiter" && k !== "dossiers").map((k) => [k, g ? zahl(k) : NICHT_GELESEN])),
       gelesen: QUELLEN.filter((k) => Q[k]),
       nichtGelesen: nichtGelesen.map((x) => x.id),
+      quellen: quellenStand(q, QUELLEN),
     },
     nichtGelesen,
   };

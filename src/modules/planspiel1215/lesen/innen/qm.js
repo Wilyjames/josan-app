@@ -21,7 +21,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
-import { kwGrenzen, kwVon, inKw, ueberlapptKw } from "./kw.js";
+import { kwGrenzen, kwVon, inKw, ueberlapptKw, standKw } from "./kw.js";
 
 export const DOMAENE = "qm";
 export const INNEN_QM_SCHALTER = "planspiel:innen_qm_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -47,12 +47,13 @@ const NK_TEXT = Object.freeze({ erfasst: "erfasst", bewertet: "bewertet", massna
   wirksamkeit_geprueft: "Wirksamkeit geprüft", wirksamkeit_fehlgeschlagen: "Wirksamkeit fehlgeschlagen", geschlossen: "geschlossen" });   // NK_STATUS
 const SCHWERE = ["gering", "mittel", "hoch"];
 
-export function lesenInnenQm(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+export function lesenInnenQm(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null, selbst = null } = {}) {
   void namen;
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const lies = (k) => (Array.isArray(q[k]) && !istFehler(q[k]) ? q[k].filter(istObj) : null);
   const NK = lies("nichtkonformitaeten"), AU = lies("auditmappen"), SC = lies("schulungen"), EW = lies("einweisungen"), UN = lies("unfaelle");
@@ -126,7 +127,7 @@ export function lesenInnenQm(quellen = {}, { profil = null, heute = null, rechte
   const objVon = (aid) => imAblauf.get(aid);
   const aus = {
     domaene: DOMAENE, titel: "QM",
-    stand: { ...standBauen(q, QUELLEN, tag), keinInneres: KEIN_INNERES },
+    stand: { ...standKw(standBauen(q, QUELLEN, tag), g), keinInneres: KEIN_INNERES },
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

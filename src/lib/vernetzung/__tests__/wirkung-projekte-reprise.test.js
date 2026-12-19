@@ -20,7 +20,7 @@ vi.mock("../../../modules/projekte/repository.js", async (orig) => ({ ...(await 
   antragDatumFestschreiben: async (...a) => { R.rufe.push(["pj.antragDatum", ...a]); return { antragDatum: a[1] }; },
 } }));
 import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
-import { registrieren, PROJEKTE_GESTEN } from "../wirkung/projekte.js";
+import { registrieren, PROJEKTE_GESTEN, PROJEKTE_DECKEL_GRUND, PROJEKTE_PAIE_GRUND } from "../wirkung/projekte.js";
 import { PROJEKTE_REPRISE, PROJEKTE_GRUENDE } from "../wirkung/projekteReprise.js";
 
 const g = (id) => gesteVon(id);
@@ -33,7 +33,7 @@ describe("V6.reprise · projekte · ① paires inverses ≤ 4", () => {
   it("Freigabe : frei puis retirée ; « nein » retire puis rend", async () => {
     for (const id of ["pj.bautagebuch.freigabe.freigeben", "pj.bautagebuch.freigabe.fuerAuftraggeber"]) {
       const r = await lauf(id, { id: "b1", schluessel: "foto:2" }); expect(letzter()).toEqual(["btb.freigeben", "b1", "foto:2", true]);
-      await r.x.rueckgaengig(r.e, {}, r.erg); expect(letzter()).toEqual(["btb.freigeben", "b1", "foto:2", false]); expect(gesteDeckel(r.x)).toBe(4);
+      await r.x.rueckgaengig(r.e, {}, r.erg); expect(letzter()).toEqual(["btb.freigeben", "b1", "foto:2", false]); expect(gesteDeckel(r.x)).toBe(2);   // LOT projekte-deckel (18.12) : exécuteur gardé, plafond 2
     }
     const r = await lauf("pj.bautagebuch.freigabe.freigeben", { id: "b1", schluessel: "text", frei: "nein" }); expect(letzter()[3]).toBe(false);
     await r.x.rueckgaengig(r.e, {}, r.erg); expect(letzter()[3]).toBe(true);
@@ -69,7 +69,7 @@ describe("V6.reprise · projekte · ② ≤ 3", () => {
 describe("V6.reprise · projekte · ③ raisons", () => {
   it("chaque plafond a sa raison nommée ; plus aucune raison de prudence", () => {
     for (const [id, r] of Object.entries(PROJEKTE_REPRISE)) { const x = g(id); expect(x, id).toBeTruthy(); if (!r.ausfuehren) expect(Object.values(PROJEKTE_GRUENDE)).toContain(x.deckelGrund); }
-    const erlaubt = new Set([...Object.values(PROJEKTE_GRUENDE), "Ohne Rückweg in der Porte: nur nach Ja", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an"]);
+    const erlaubt = new Set([...Object.values(PROJEKTE_GRUENDE), PROJEKTE_DECKEL_GRUND, PROJEKTE_PAIE_GRUND, "Ohne Rückweg in der Porte: nur nach Ja", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an"]);
     expect(PROJEKTE_GESTEN.filter((x) => gesteDeckel(x, {}) < 4 && !erlaubt.has(x.deckelGrund)).map((x) => [x.id, x.deckelGrund])).toEqual([]);
   });
 });

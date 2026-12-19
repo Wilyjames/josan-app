@@ -44,7 +44,8 @@ import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
 import { autopilotAn, autopilotStufe, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { ablaufModelle } from "../lesen/ablaeufe.js";
-import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An } from "./schalter.js";
+import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An, katalog1217An } from "./schalter.js";
+import { verteilungFuer } from "../lesen/katalog1217.js";   // D1 1218 : le catalogue 1217 pour la ville (clé planspiel:katalog_1217_1218)
 // O7, O8, O9 (15.12.) : les constantes du code de la prod qu'ils lisent (aucune lecture serveur de plus)
 import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN, regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";
 import { HEBEL, zieleDefinition } from "../../zwillingRegler/leitstand/ziele.js";
@@ -81,9 +82,12 @@ export const LESER_PLUS = Object.freeze({
  * goulot choisi par le Soll (ketteMitSollEngpass, clé Q1) sont ceux du Leitstand. Les Fälle de la Lage ne servent qu'aux
  * Ausnahmen (q1Rechnen, ausnahmen) : la chaîne et le Soll n'en dépendent pas. Null si les semaines ne sont pas lues.
  */
-const KETTE_CACHE = new WeakMap();   // une seule fois par lecture et par jour (ketteAus sert le Regelkreis, la fiche et les chantiers)
-export function ketteAus(daten, heute) {
+const KETTE_CACHE = new WeakMap(); const KETTE_ZEIT = new WeakMap();   // une seule fois par lecture et par jour (ketteAus sert le Regelkreis, la fiche et les chantiers)
+export function ketteAus(daten, heute, zeitraum) {
   if (!daten || typeof daten !== "object") return null;
+  // ZEIT 1218 (planspiel:zeit_1218) : `zeitraum` = la position du Zeitregler (« w:N », q6/zeitraum.js) ; absent = la fenêtre de
+  // départ du Leitstand, comme avant (AUS : jamais passé)
+  if (zeitraum) { let m = KETTE_ZEIT.get(daten); if (!m || m.heute !== heute) { m = { heute, je: new Map() }; KETTE_ZEIT.set(daten, m); } if (!m.je.has(zeitraum)) m.je.set(zeitraum, ketteRechnenEinmal(daten, heute, zeitraum)); return m.je.get(zeitraum); }
   const c = KETTE_CACHE.get(daten); if (c && c.heute === heute) return c.v;
   const v = ketteRechnenEinmal(daten, heute); KETTE_CACHE.set(daten, { heute, v }); return v;
 }
@@ -92,8 +96,8 @@ export function ketteAus(daten, heute) {
  * (kette.projekte = ketteSumme(jeProjekt), le nom tel que le Leitstand l'écrit, LeitstandPremium.jsx « Verlust je Projekt »).
  * Au plus 3, les plus chargés (heures Beauftragt). null = pas lu (« nicht gemessen ») ; [] = aucun projet cette semaine.
  */
-export function projekteDerWoche(daten, heute) {
-  const v = ketteAus(daten, heute);
+export function projekteDerWoche(daten, heute, zeitraum) {
+  const v = ketteAus(daten, heute, zeitraum);   // ZEIT 1218 : la semaine du Zeitregler (AUS : jamais passé)
   if (!v || !v.kette || !Array.isArray(v.kette.projekte)) return null;
   const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
   return v.kette.projekte.filter((p) => p && p.projekt && Array.isArray(p.glieder))
@@ -101,12 +105,12 @@ export function projekteDerWoche(daten, heute) {
       glieder: p.glieder.map((g) => (g.nr === 6 ? { nr: 6, gemessen: false, wirksam: null, verlust: null, lohn: true } : { nr: g.nr, gemessen: !!g.gemessen, wirksam: g.gemessen ? zahl(g.wirksam) : null, verlust: g.gemessen ? zahl(g.verlust) : null })) }))   // Lohn (6) : jamais un chiffre
     .sort((a, b) => (b.beauftragt || 0) - (a.beauftragt || 0)).slice(0, 3);   // garde:null-ok tri seulement (le plus chargé d'abord), jamais affiché
 }
-function ketteRechnenEinmal(daten, heute) {
+function ketteRechnenEinmal(daten, heute, zeitraum) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
   try {
     // la période de DÉPART du Leitstand (LeitstandPremium.jsx : zeitraumHotfix("woche", heute)) : le lundi, sous hotfix:anzeige_1214,
-    // la dernière semaine close — sinon « woche »
-    const zr = zeitraumHotfix("woche", heute);
+    // la dernière semaine close — sinon « woche ». ZEIT 1218 : la position du Zeitregler, telle que le Leitstand la passe.
+    const zr = zeitraum || zeitraumHotfix("woche", heute);
     // hotfix:eine_quelle_1216 AN : LA source des chiffres (zahlenQuelle1216.wocheQuelle) — Ist prouvé (gliedZahl) et goulot
     // (engpassEinheitlich, règle nommée) ; rien n'est recalculé ici. AUS : leitstandRechnen comme le Leitstand, à l'octet d'hier.
     if (eineQuelleAn()) {
@@ -143,16 +147,16 @@ const sicherAn = (f) => { try { return f() === true; } catch { return null; } };
 // la Vertretung RÉGLÉE (zwilling_regler_lesen → matrix) ; non lue → absente (« nicht gelesen »)
 const vertretungAus = (regler) => (regler && Array.isArray(regler.matrix) ? Object.fromEntries(regler.matrix.filter((m) => m && m.profil).map((m) => [m.profil, m.vertretung || null])) : null);
 
-export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], profil = null } = {}) {
+export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], profil = null, zeitraum } = {}) {
   const d = q.leitstand || null;
-  const v = ketteAus(d, heute);
+  const v = ketteAus(d, heute, zeitraum);   // ZEIT 1218 : la semaine du Zeitregler (AUS : undefined, la semaine de départ)
   let sollOptionen = {};
   try { sollOptionen = d ? q1SollOptionen(d, heute) || {} : {}; } catch { sollOptionen = {}; }
   const eskal = q.eskalation && !q.eskalation.fehler ? q.eskalation : null;
   const draehte = arr(q.draehte) || (q.draehte && arr(q.draehte.zeilen)) || null;
   // concept:ablaeufe_v2_1216 « an » : le catalogue v2-1216 à la place de la v2, pour tous les lecteurs ; AUS : la v2, à l'octet
   const v2An = ablaeufeV2An(karte);
-  const KAT = v2An ? V2_1216 : V2;
+  const KAT = verteilungFuer(katalog1217An(), v2An ? V2_1216 : V2);   // D1 1218 (planspiel:katalog_1217_1218) : le 1217 (700) ; AUS : la même référence qu'hier
   return {
     ablaeufe: { verteilung: KAT, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL,
       meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null },

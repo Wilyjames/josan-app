@@ -16,7 +16,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import process from "node:process";
 
-const URL_ID = "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
+const URL_ID = "pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker&url";   // 18.12 COMPAT-IOS : le worker passe par la cible safari14
 const WORKER_ID = "pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker";
 
 afterEach(() => {

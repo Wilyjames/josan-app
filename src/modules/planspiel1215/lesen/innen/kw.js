@@ -64,3 +64,8 @@ export function kwPlus(kw, n) {
   const [j, m, t] = g.von.split("-").map(Number);
   return kwVon(iso(Date.UTC(j, m - 1, t) + n * 7 * TAG_MS));
 }
+
+/** Le « Stand » d'un intérieur lu pour la KW du curseur : sa kw devient celle de la fenêtre lue ; sans curseur, inchangé. */
+export function standKw(stand, g) {
+  return stand && typeof stand === "object" && g && g.kw && stand.kw !== g.kw ? { ...stand, kw: g.kw } : stand;
+}

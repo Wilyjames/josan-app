@@ -25,7 +25,7 @@ export const SIGNAL_FORM = Object.freeze({
 });
 
 /** Le profil qui reçoit l'escalade à l'échéance (la direction ; pour une fonction de bureau : la leitung). */
-export const ESKALATION_AN = "chefin";
+export const ESKALATION_AN = "chefin"; import { traegerFuer, eskalationFuer, eskalationMoeglich, wasText } from "./audit1219.js";   // AUDIT 19.12 A13/A18 (fix:v2_eskalation_katalog_1219, fix:v2_signal_was_text_1219) : AUS = la règle d'hier
 
 export const WICHTIGE_AENDERUNGEN = Object.freeze(["anweisung", "datum", "empfaenger"]);
 export const ZUSTAENDE = Object.freeze(["neu", "gelesen", "uebernommen", "ausgefuehrt", "ergebnis_geprueft"]);
@@ -55,7 +55,7 @@ export function signaleBilden(dossiers = [], { jetzt, marken = {}, antworten = {
     const wichtig = d.aenderung.some((a) => WICHTIGE_AENDERUNGEN.includes(a));
     const antwort = antworten[d.id];
     const aktuell = !!antwort && antwort.version >= d.version;
-    const handeln = d.reagieren[0] || null;
+    const handeln = traegerFuer(d) || d.reagieren[0] || null;   // A13 : AN = le porteur du catalogue
     for (const profil of d.reagieren) {
       const m = marken[`${d.id}|${profil}`] || {};
       const zustand = signalZustand(m);
@@ -66,14 +66,14 @@ export function signaleBilden(dossiers = [], { jetzt, marken = {}, antworten = {
         an: { profil },                         // jamais une personne
         ort: "mein_zwilling",
         dossierId: d.id,
-        was: d.gesundheit ? "Schicht ohne Besetzung" : d.ursachen.map((u) => u.typ).join(", "),
+        was: d.gesundheit ? "Schicht ohne Besetzung" : wasText(d, d.ursachen.map((u) => u.typ).join(", ")),   // A18 : AN = les titres allemands
         handeln: profil === handeln ? "du" : handeln,
         bis: d.frist,
         wichtig,
         anzahl: d.ursachen.reduce((s0, u) => s0 + u.meldungen, 0),
         kanal: d.prioritaet ? "vorrang" : "normal",
-        eskalation: faellig && !erledigt && profil === handeln && !d.reagieren.includes(ESKALATION_AN)
-          ? { an: { profil: ESKALATION_AN }, ab: d.frist, grund: "Frist erreicht, Ergebnis nicht geprüft", ohneInhalt: d.gesundheit }
+        eskalation: faellig && !erledigt && profil === handeln && eskalationMoeglich(d, handeln, ESKALATION_AN)
+          ? { an: { profil: eskalationFuer(d, ESKALATION_AN) }, ab: d.frist, grund: "Frist erreicht, Ergebnis nicht geprüft", ohneInhalt: d.gesundheit }
           : null,
         zustand,
         erinnerungen: aktuell ? [] : [...(erinnerungen[d.id] || [])],

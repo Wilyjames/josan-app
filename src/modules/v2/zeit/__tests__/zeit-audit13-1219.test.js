@@ -19,7 +19,7 @@ describe("concept 13.1 · le curseur temporel agit sur la liste, les résultats 
   it("rückblick : ce que Josan savait alors ; la correction reçue plus tard est à part, jamais fondue", () => {
     const r = A.zeitSchnitt(E, JETZT - 2 * TAG + 60, JETZT);
     expect(r.art).toBe("rueckblick");
-    expect(r.bezugText).toBe("Rückblick · Bezugszeit 13.12.2026 02:40 (Europe/Berlin)");
+    expect(r.bezugText).toBe("Rückblick · Bezugszeit 13.12.2026 02:40 (Berliner Zeit)");
     expect(r.zeilen.map((z) => [z.id, z.ergebnis])).toEqual([["s1", "gedeckt"]]);
     expect(r.spaeter).toEqual([{ id: "s1k", ersetzt: "s1", eingang: JETZT - TAG, text: "Korrektur zu s1 · eingegangen 14.12.2026 01:40" }]);
   });
@@ -97,7 +97,7 @@ describe("clé AUS : concept:v2_zeit_audit13_1219 — app identique à l'octet",
   it("aucun fichier de src (hors bancs) n'importe audit13.js ; zeit/index.js ne l'exporte pas", () => {
     const racine = join(__dirname, "../../../..");
     const treffer = [];
-    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(jsx?|tsx?)$/.test(n) && !p.endsWith("audit13.js") && /audit13(\.js)?["']/.test(readFileSync(p, "utf8"))) treffer.push(p); } };
+    const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") lauf(p); } else if (/\.(jsx?|tsx?)$/.test(n) && !p.endsWith("audit13.js") && !p.endsWith("zeit/schlussFolge.js") /* A16 QUELLEN 19.12 : seul importeur, derrière fix:schluss_veraltet_1219 AUS (banc a16-a20-quellen-1219 ①) */ && /audit13(\.js)?["']/.test(readFileSync(p, "utf8"))) treffer.push(p); } };
     lauf(racine);
     expect(treffer).toEqual([]);
     expect(readFileSync(join(__dirname, "../index.js"), "utf8")).not.toContain("audit13");

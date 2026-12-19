@@ -16,7 +16,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
-import { kwGrenzen, kwVon, inKw } from "./kw.js";
+import { kwGrenzen, kwVon, inKw, standKw } from "./kw.js";
 import { empreinte } from "../../../../lib/navigation/adresse.js";
 
 export const DOMAENE = "kommunikation";
@@ -37,12 +37,13 @@ export const SCHIRME = [
 ];
 const ART_TEXT = Object.freeze({ gruppe: "Gruppe", team: "Ganzes Team", alle: "Alle Mitarbeiter", direkt: "Direktnachricht" });
 
-export function lesenInnenKommunikation(quellen = {}, { profil = null, heute = null, rechte = null, namen = null } = {}) {
+export function lesenInnenKommunikation(quellen = {}, { profil = null, heute = null, kw = null, rechte = null, namen = null } = {}) {
   void namen; void profil;
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
-  const g = tag ? kwGrenzen(kwVon(tag)) : null;
+  // la KW du curseur de la ville (opt.kw, « 2026-W51 ») ; sans elle, celle du jour
+  const g = kw || tag ? kwGrenzen(kw || kwVon(tag)) : null;
   const nichtGelesen = [];
   const M = Array.isArray(q.nachrichten) && !istFehler(q.nachrichten) ? q.nachrichten.filter(istObj) : null;
   if (!M) nichtGelesen.push(nichtGelesenEintrag("nachrichten"));
@@ -82,7 +83,7 @@ export function lesenInnenKommunikation(quellen = {}, { profil = null, heute = n
   const objVon = (aid) => imAblauf.get(aid);
   return {
     domaene: DOMAENE, titel: "Kommunikation",
-    stand: standBauen(q, QUELLEN, tag),
+    stand: standKw(standBauen(q, QUELLEN, tag), g),
     objekte: objekte.sort(nachId),
     links: links.sort(nachLink),
     ablaeufe: ablaeufeBauen(kat, objVon),

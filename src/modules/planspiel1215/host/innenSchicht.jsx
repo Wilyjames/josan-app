@@ -19,12 +19,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 export const SCHICHT_CSS = `
-.ps1215 .pli{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ps-nacht,#08121B);color:var(--tinte,#F2F7FA);font-family:var(--jf,inherit);border-radius:inherit;overflow:hidden}
+.ps1215 .pli{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ps-nacht,#08121B);color:var(--tinte,#F2F7FA);font-family:var(--jf);border-radius:inherit;overflow:hidden}
 .ps1215 .pli-rumpf{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.75rem}
 .ps1215 .pli-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;margin:0 0 .75rem;padding:.375rem .5rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--pl-glas,rgba(7,16,24,.72))}
-.ps1215 .pli-kn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:.375rem;min-width:2.75rem;min-height:2.75rem;padding:0 .875rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tinte,#F2F7FA);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.ps1215 .pli-kn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:.375rem;min-width:2.75rem;min-height:2.75rem;padding:0 .875rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:999rem;background:var(--ps-kn,#13283A);color:var(--tinte,#F2F7FA);font:inherit;font-size:var(--fs-lg,0.9375rem);font-weight:600;cursor:pointer}
 .ps1215 .pli-kn:hover{background:var(--ps-kn2,#1A3549);border-color:#3A6280}
-.ps1215 .pli-pfad{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:.875rem;min-width:0}
+.ps1215 .pli-pfad{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:var(--fs-lg,0.9375rem);min-width:0}
 .ps1215 .pli-pfad li{display:inline-flex;align-items:center;min-width:0;max-width:100%}
 .ps1215 .pli-pfad li+li::before{content:"›";color:var(--tx-muted,#8FA6B8);padding:0 .25rem}
 .ps1215 .pli-pfad button{min-height:2.75rem;padding:0 .375rem;border:0;border-radius:.5rem;background:transparent;color:var(--akzent-tx,#9FEAFF);font:inherit;cursor:pointer;text-align:left}
@@ -32,7 +32,7 @@ export const SCHICHT_CSS = `
 .ps1215 .pli-pfad span{padding:0 .375rem;color:var(--tx-body,#B9CEDC)}
 .ps1215 .pli-pfad [aria-current]{color:var(--tinte,#F2F7FA);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ps1215 .pli-stand{margin:0;padding:1rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.5}
-.ps1215 .pli-einst{font-size:.875rem;letter-spacing:0}
+.ps1215 .pli-einst{font-size:var(--fs-lg,0.9375rem);letter-spacing:0}
 .ps1215 .pli :focus-visible{outline:.125rem solid var(--ps-cyan,#9FEAFF);outline-offset:.125rem}
 @media (max-width:47.5rem){.ps1215 .pli-rumpf{padding:.5rem}}
 @media (prefers-reduced-motion:no-preference){.ps1215 .pli{animation:pli-auf .18s ease-out}}
@@ -51,7 +51,8 @@ export const STADT = "stadt";   // pfad[0].ziel : la ville
 export const EBENE = /^ebene:(\d+)$/;   // pfad[i].ziel : un niveau d'avant de la pile
 
 const txt = (v) => (v == null ? "" : String(v).trim());
-const titelVon = (e) => (e && e.modell && txt(e.modell.titel)) || null;
+// la Zentrale et les Quartiere gardent le titre de leur entrée (« Autopilot », « Quartiere ») : leur vue dessine le reste du fil
+const titelVon = (e) => (e && (e.domaene === "zentrale" || e.domaene === "quartiere") ? null : (e && e.modell && txt(e.modell.titel)) || null);
 const refSchluessel = (ref) => (typeof ref === "string" ? ref : JSON.stringify(ref || null));
 
 /** Une vue qui tombe ne fait pas tomber la couche : `ersatz` (le cadre de la couche et le texte) prend sa place. */
@@ -86,10 +87,11 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null }) {
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
+  const [auswahlJe, setAuswahlJe] = useState({});   // MONTAGES 1218 : par niveau, le quartier choisi dans la Zentrale ou les Quartiere (gardé à la relecture)
   const wurzelRef = useRef(null);
   const oben = stapel.length - 1;
   const ref = stapel[oben].ref;
@@ -113,15 +115,22 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   // à l'ouverture et quand un niveau arrive : le focus sur le premier bouton (« Zurück ») — le clavier reste dans la couche
   const da = anzeige && anzeige.ebene === ebene ? anzeige : null;
   const angekommen = da ? ebene : null;
+  // MONTAGES 1218 : aussi quand l'auswahl d'une vue change (Zentrale, Quartiere) — sinon le bouton qui avait le focus disparaît
+  // avec la vue d'avant, le focus tombe hors de la couche et Échap ne la ferme plus
   useEffect(() => {
     try { const b = wurzelRef.current && wurzelRef.current.querySelector("button"); if (b) b.focus({ preventScroll: true }); } catch { /* sans focus */ }
+  }, [angekommen, auswahlJe]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
     // l'ancre de la table (zuordnung.gen.json) : la vue déplie la section et lui donne id="pi-<anker>" ; l'hôte y descend, une fois
     const a = da && da.ergebnis && da.ergebnis.anker;
     if (a) { try { const z = wurzelRef.current && wurzelRef.current.querySelector(`#pi-${a}`); if (z && z.scrollIntoView) z.scrollIntoView({ block: "start" }); } catch { /* sans défilement */ } }
   }, [angekommen]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const oeffnen = useCallback((ziel) => { if (ziel) setStapel((s) => [...s, { ref: ziel, titel: null }]); }, []);
-  const zurueck = () => { if (stapel.length > 1) setStapel((s) => s.slice(0, -1)); else if (zu) zu(); };
+  // l'auswahl d'un niveau : choisie par l'utilisateur, sinon celle de l'entrée (la table de PLANSPIEL-2), sinon aucune
+  const auswahl = Object.prototype.hasOwnProperty.call(auswahlJe, ebene) ? auswahlJe[ebene] : (da && da.ergebnis && da.ergebnis.auswahl) || null;
+  const onAuswahl = (id) => setAuswahlJe((a) => ({ ...a, [ebene]: txt(id) || null }));
+  const zurueck = () => { if (auswahl) { onAuswahl(null); return; } if (stapel.length > 1) setStapel((s) => s.slice(0, -1)); else if (zu) zu(); };
   const onZiel = (z) => {
     const ziel = txt(z);
     if (!ziel) return;
@@ -166,7 +175,8 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
     rumpf = (
       <AnsichtGrenze key={`${ebene}|${stand}`} ersatz={eigen(TEXT.ansicht)}>
         <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen}
-          anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle} />
+          anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle}
+          auswahl={auswahl} onAuswahl={onAuswahl} standZusatz={typeof standZusatz === "function" ? standZusatz(e.modell) : null} standZusatzFuer={typeof standZusatz === "function" ? standZusatz : null} />
       </AnsichtGrenze>
     );
   } else rumpf = eigen(e && (e.art === "innen" || e.art === "verweigert") ? (e.art === "verweigert" ? standText(e) : TEXT.ansicht) : standText(e));
@@ -174,6 +184,7 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   return (
     <div ref={wurzelRef} className="pli" role="dialog" aria-modal="true" aria-label={`Inneres: ${titel}`} data-thema={thema} data-ebene={oben} onKeyDown={taste}>
       <style>{SCHICHT_CSS}</style>
+      {kopfZeile != null && kopfZeile !== false ? kopfZeile : null}{/* ZEIT 1218 : la semaine choisie, toujours visible (CV:937) ; sans bouton : le focus reste sur « Zurück » */}
       <div className="pli-rumpf">{rumpf}</div>
     </div>
   );

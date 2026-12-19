@@ -5,7 +5,7 @@
 //  verfügbar/Beendet) et type. La 🏠 de l'Einsatztabelle et le
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
-import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
@@ -248,7 +248,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   //  module, retenue hors du rendu, EFFACEE AU SUCCES SEULEMENT. Vide =
   //  aucun geste en vol.
   const [vorlaeufige, setVorlaeufige] = useState([]);   // R34 : séjours posés, pas encore relus
-  const zahlungRufRef = useRef(""); const zahlungTeileRef = useRef({ ruf: "", teile: [] }); const aendernLaeuftRef = useRef({}); const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
+  const zahlungRufRef = useRef(""); const zahlungTeileRef = useRef({ ruf: "", teile: [] }); const aendernLaeuftRef = useRef({}); const [gzU, setGzU] = useState(null); const [gzUNochmal, setGzUNochmal] = useState(0); useEffect(() => { if (gzUNochmal) aenderungSpeichern(); }, [gzUNochmal]); const gzUWahl = (feld, wahl) => { const k = (gzU || []).find((x) => x.feld === feld); if (!k) return; if (wahl === "server") setAendern((a) => (a ? { ...a, [feld]: typeof k.server === "number" ? String(k.server) : (k.server ?? "") } : a)); else setAendern((a) => (a ? { ...a, gzBehalten: [...(a.gzBehalten || []), feld] } : a)); const rest = gzU.filter((x) => x.feld !== feld); setGzU(rest.length ? rest : null); if (!rest.length) setGzUNochmal((n) => n + 1); };   /* fix:fuhrpark_gleichzeitig_1218 (AUS : jamais lu) */ const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
 
   const anlegen = async () => {
     try {
@@ -355,13 +355,13 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     if (kollision.length) { toast && toast(tt(KOLLISION_MELDUNG), "err"); setAendern({ id: u.id, ...frisch, basis: frisch }); return; }
     if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; } const periodeFehler = vertragsPeriodeFehler(alt, patch); if (periodeFehler) { toast && toast(tt(periodeFehler), "err"); return; }   // P069-03 · porte « Ändern » : refus avant écriture, saisie gardée
     try {
-      await unterkunftRepository.aendern(aendern.id, patch, akteur);
+      await unterkunftRepository.aendern(aendern.id, patch, akteur, ...(gleichzeitigAn() ? [{ basis: aendern.basis || frisch, behalten: aendern.gzBehalten || [] }] : [])); if (gleichzeitigAn()) setGzU(null);
       // R34 · U4′ : la fiche corrigée qui décrit un bail le pose, une fois.
       const vertrag = await vertragZurFiche(u, aendern, akteur, vertraege);
       setAendern(null);
       toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)")
         + (vertrag && !vertraege.some((x) => x && x.id === vertrag.id) ? " · " + tt("Vertrag angelegt ✓") : ""));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { if (gleichzeitigAn() && istGleichzeitig(e)) setGzU(e.gleichzeitig); toast && toast(e.message, "err"); }
   });
   // ============================================================
   //  05.09.2026 · S54 — LA CARTE ENCAISSAIT DANS UN COMPTEUR QUE
@@ -756,7 +756,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <UkFelder werte={aendern} setzen={setAendern} baustellen={baustellen}
                     kmBerechnen={kmBerechnen} toast={toast} id={u.id} vertragGesperrt={!!lebenderVertrag(u.id, vertraege)} zuVertraegen={zuVertraegen} />
-                  <div className="fakt">
+                  {gzU ? <div style={{ gridColumn: "1 / -1" }}><GleichzeitigFrage konflikte={gzU} onWahl={gzUWahl} /></div> : null}<div className="fakt">
                     {/* 04.09.2026, ronde RESPONSIVE — la largeur nommee de la
                         maison remplace `style={{width:"auto"}}` : `.btn-prim
                         .fp-einst-btn` porte width:auto ET le plancher de
@@ -764,7 +764,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.aendern.speichern"
                       onClick={aenderungSpeichern}>
                       {tt("Speichern")}</button>
-                    <button className="btn-ghost sm" onClick={() => setAendern(null)}>{tt("Abbrechen")}</button>
+                    <button className="btn-ghost sm" onClick={() => { setAendern(null); setGzU(null); }}>{tt("Abbrechen")}</button>
                   </div>
                 </div>}
               {beleg && beleg.unterkunftId === u.id &&
