@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import cp from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
+import path from "node:path";
 import { afterAll } from "vitest";
 import { istPaie, PaieGelesen, gardeKind } from "../../scripts/paie-garde.mjs";
 
@@ -21,8 +22,17 @@ if (!globalThis.__paieWacheGesetzt) {
     return orig.call(this, p, ...r);
   };
   for (const f of ["readFileSync", "readFile", "openSync", "createReadStream"]) fs[f] = garde(fs[f]);
+  // CACHER aux parcours (décision COORD 07:38Z) : un dossier listé ne montre aucune entrée de paie ; existsSync dit vrai sur le
+  // nom (les gardes d'import voient le fichier) ; seule la LECTURE lève. Un banc de paie voit tout.
+  const dirStr = (d) => (d && d.href ? new URL(d.href).pathname : Buffer.isBuffer(d) ? d.toString() : String(d));
+  const eintragPfad = (d, e) => (typeof e === "string" ? path.join(dirStr(d), e) : Buffer.isBuffer(e) ? path.join(dirStr(d), e.toString())
+    : e && typeof e.name === "string" ? path.join(String(e.parentPath || e.path || dirStr(d)), e.name) : dirStr(d));
+  const ohne = (d, ein) => (aktiv() ? ein.filter((e) => !istPaie(eintragPfad(d, e))) : ein);
+  { const o = fs.readdirSync; fs.readdirSync = function (d, ...r) { const ein = o.call(this, d, ...r); return Array.isArray(ein) ? ohne(d, ein) : ein; }; }
+  { const o = fs.promises.readdir; fs.promises.readdir = async function (d, ...r) { const ein = await o.call(this, d, ...r); return Array.isArray(ein) ? ohne(d, ein) : ein; }; }
+  { const o = fs.readdir; fs.readdir = function (d, ...r) { const cb = r.pop(); return o.call(this, d, ...r, (err, ein) => cb(err, Array.isArray(ein) ? ohne(d, ein) : ein)); }; }
   { const g = garde(fs.promises.readFile); fs.promises.readFile = function (...r) { try { return g.apply(this, r); } catch (e) { return Promise.reject(e); } }; }
-  gardeKind(cp, aktiv);
+  gardeKind(cp, aktiv, { verstecken: true });
   for (const n of ["execFileSync", "execSync", "spawnSync", "execFile", "exec", "spawn"]) {   // un refus de processus fils compte aussi
     const g = cp[n]; cp[n] = function (...r) { try { return g.apply(this, r); } catch (e) { if (e && e.code === "PAIE") versuche.push(e.message); throw e; } };
   }

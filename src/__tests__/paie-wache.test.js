@@ -3,6 +3,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, promises } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { readdirSync, existsSync } from "node:fs";
+import { paieBouchonVite } from "../../scripts/paie-garde.vite.mjs";
 
 const vider = () => globalThis.__paieWacheVersuche.splice(0);   // les refus voulus ici ne font pas rougir ce banc
 
@@ -30,5 +32,24 @@ describe("garde de paie de la suite", () => {
     expect(readFileSync("package.json", "utf8")).toMatch(/"name"/);
     expect(execFileSync("git", ["grep", "-c", "lohnKonto", "--", "src/lib/roles.js"], { encoding: "utf8" })).toMatch(/^src\/lib\/roles\.js:\d+/);
     expect(vider()).toEqual([]);
+  });
+  it("parcours : la paie est CACHÉE au listage, existsSync dit vrai sur le nom, la lecture lève (COORD 07:38Z)", () => {
+    expect(readdirSync("src/modules")).not.toContain("lohn");
+    expect(readdirSync("src/modules", { withFileTypes: true }).map((e) => e.name)).not.toContain("lohn");
+    expect(readdirSync("src/lib").some((n) => /^lohn/i.test(n))).toBe(false);
+    expect(existsSync("src/modules/lohn")).toBe(true);
+    expect(execFileSync("git", ["ls-files", "src/modules"], { encoding: "utf8" })).not.toMatch(/src\/modules\/lohn\//);
+    vider();
+  });
+  it("bouchon vite : un module de paie importé hors paie devient un bouchon, jamais lu (\"\" pour une feuille de style, une fonction qui lève sinon)", async () => {
+    const p = paieBouchonVite(); const PREFIX = "\0paie-bouchon:";
+    const css = p.load(PREFIX + process.cwd() + "/src/styles/refonte/lohn.js");
+    expect(css).toMatch(/export const REFONTE_LOHN_CSS = "";/);
+    const code = p.load(PREFIX + process.cwd() + "/src/lib/lohnKontoProfile.js");
+    expect(code).toMatch(/export default \(\(\) =>/);
+    const m = await import("data:text/javascript," + encodeURIComponent(code));
+    expect(() => m.default()).toThrow(/paie non chargée/);
+    expect(p.load("/autre/module.js")).toBe(null);
+    vider();
   });
 });
