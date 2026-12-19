@@ -949,3 +949,16 @@ scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TO
   - c2-petits-correctifs (preuve fichier par fichier ou récupération) → fenêtre Opus K-PETITS-CORRECTIFS session_01UVC4SszL7Fw3ZgmM6mH7Wq ;
   - terrain-app-reelle : EXCLU NON PROUVÉ paie.
 - Fenêtres K-R9R4-PAIE, K-MESSEN-ALLUMAGE et K-EMPREINTES-2 : démarrage lent (hook git fetch --unshallow), à surveiller.
+
+## C3 17:42Z — tour
+- K-REVUE-2 RELU-OK K-SELBST-LESEN bis → PRÊT HOTFIX PROD posé dans PRETS.md (prod @3cda39bbc9, essai @4593e3f49d). Point « freigegeben » vérifié : ce n'est pas un statut d'Antrag, la liste fermée est complète.
+- K-PETITS-CORRECTIFS FINI : c3/petits-correctifs-recup-1219 @4b8c72e6cc, lot_fini CONTROLE-OK.
+  - Comptes : 131 COUVERT, 1 RÉCUPÉRÉ (docs/plan-1217/audit/AUDIT-10-4.md, doc seule), 0 EXCLU paie.
+  - Preuves dans docs/c3/PETITS-CORRECTIFS-PREUVES.md.
+  - Migration 20261218510000_v2_buero_offen.sql et son inverse : COORD3 a vérifié par blob id qu'elles sont identiques dans train-essai-4 → COUVERTE.
+  - Échantillon des preuves confié à K-REVUE-2 avant de proposer ÉCARTÉE au COORD2. Fenêtre gardée ouverte jusqu'au verdict.
+- Lu n°39 : l'essai complet est reprise/pose-1218-n-essai @8246c9bf7d. Le BESOIN « nom de branche de b3f62591a8 » est donc LEVÉ. K-TRAIN-5 rebase le train 5 sur 8246c9bf7d, avec prets_couverts ESSAI=8246c9bf7d.
+- Suivi des fenêtres :
+  - K-R9R4-PAIE, K-MESSEN-ALLUMAGE, K-EMPREINTES-2, K-ZIEL-HAUS (fix 1 commité bc51e58b8c) et K-KONTINUITAET travaillent, bancs en cours ;
+  - K-CSS-INVENTAIRE relève les 9 défauts ;
+  - K-TRAIN-5 a passé 56 bancs sur environ 80.
