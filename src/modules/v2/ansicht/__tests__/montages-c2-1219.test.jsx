@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
+import { FREMD_ZEILEN, FREMD_STUECKE } from "./_montagesFremd.js";   // C2-ROUGES-POSE-N : paires exactes des autres lots (1058-c)
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen, schalterAn } from "../../../../lib/schalterKarte.js";
@@ -99,15 +100,21 @@ describe("③ « Vom Büro zu erfassen » sous la Lage", () => {
 });
 
 describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", () => {
+  // C2-ROUGES-POSE-N (méthode 1058-c) : les lignes complétées par d'autres lots reprennent leur texte de base, paire exacte par paire exacte
+  // (_montagesFremd.js) ; restent les lignes de C2-MONTAGES, comptées avec la même limite (4) et la même forme.
+  const ohneFremd = (p, t) => {
+    const z = new Map((FREMD_ZEILEN[p] || []).map(([heute, basis]) => [heute, basis]));
+    return (FREMD_STUECKE[p] || []).reduce((s, [x, y]) => s.replace(x, y), t.split("\n").map((l) => (z.has(l) ? z.get(l) : l)).join("\n"));
+  };
   const HOTES = ["src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/V2Dossier.jsx", "src/modules/v2/ansicht/V2Vergleich.jsx",
     "src/modules/v2/ansicht/V2Krise.jsx", "src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/anschluss/QuellenBand.jsx"];
   it("même nombre de lignes qu'à la base ; seules les lignes de porte, d'import et de retour changent", () => {
     for (const p of HOTES) {
       // C2-INTEGRATION : dans l'intégration, d'autres lots complètent aussi ces hôtes (audit-reste avant montages, fristen-fragil après) →
-      // base = l'intégration juste avant montages (4b0bf31525) ; pour V2Krise, fristen-fragil @a6f77b358c (sans montages) ; pour V2LageVoll avec C2-ZUGANG, ROUGES-BASE @7e1546c436 (zugang, sans montages). Même règle, même limite.
+      // base = l'intégration juste avant montages (4b0bf31525) ; pour V2Krise, fristen-fragil @a6f77b358c (sans montages). Même règle, même limite.
       const imInt = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "4b0bf31525", "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
-      const ref = !imInt ? null : p.endsWith("V2Krise.jsx") && lies(p).includes("fristenDazu") ? "a6f77b358c" : p.endsWith("V2LageVoll.jsx") && lies(p).includes("ZUGANG_LAGE_CSS") ? "7e1546c436" : "4b0bf31525";
-      const a = (ref ? execFileSync("git", ["show", `${ref}:${p}`], { cwd: WURZEL, encoding: "utf8" }) : basis(p)).split("\n"); const b = lies(p).split("\n");
+      const ref = !imInt ? null : p.endsWith("V2Krise.jsx") && lies(p).includes("fristenDazu") ? "a6f77b358c" : p.endsWith("QuellenBand.jsx") && lies(p).includes("echtLesenVorabSchritte") ? "d25b2dccd9" : "4b0bf31525";   // C2-ROUGES-POSE-N : QuellenBand de la pose m (PERF-LAUF R7, sans montages) quand R7 est là
+      const a = (ref ? execFileSync("git", ["show", `${ref}:${p}`], { cwd: WURZEL, encoding: "utf8" }) : basis(p)).split("\n"); const b = ohneFremd(p, lies(p)).split("\n");
       expect([p, b.length]).toEqual([p, a.length]);
       const geaendert = a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i !== null);
       expect(geaendert.length, p).toBeLessThanOrEqual(4);
