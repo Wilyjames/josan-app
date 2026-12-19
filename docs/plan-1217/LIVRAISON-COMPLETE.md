@@ -636,3 +636,27 @@ pas poser dont `concept:v2_auftrag_ein_fakt_1219` et `concept:v2_projekte_deckel
 | reprise/dossier-a61-analyse-1219 | 9b47774aa8 | DOCS → LIVRER #173 (A61-DOSSIER-COUPES.md) |
 | reprise/recette-pose-n-1219 | 41ebcaa173 | DOCS → LIVRER #173 (recette A33 R01–R60) |
 | reprise/rollen-inventar-ps3-1219 | 2e7e0cf223 | **REMPLACÉE** (QUELLEN 04:20Z) — ses 51 Stellen sont TOUTES déjà dans l'essai 82b71f3272, apportées par 0bd0e28577 (pose-m-rollen-q 8e7fd3798c, 46 Stellen planspiel innen, arbitrage COORD), 39742937cf (6 tor) et bd80407ab4 (A35 #75) ; 16 y sont classées autrement (ANSICHTEN → tor, DOMAENE / PROFILE → zuordnung, au lieu de kein_recht) : la classification de l'essai, arbitrée par COORD, prévaut. Rien à livrer ; ne pas fusionner (elle réécrirait 16 classements et le zaehler). |
+
+### A-oublis-0420 · SANS-VERDICT de `PROD=3da90656fb oublis.sh` (19.12 ~04:20Z) — V2-RACCORD, essai 5943522338
+Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent = ligne ajoutée introuvable dans le fichier de l'essai) + ascendance.
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/mz-a53-du-1219 | e138064bbd | LIVRER = #208-final (déjà dans POSE-N) |
+| reprise/c2-seul-keine-paie-jsx-492 | 7077bda172 | LIVRER → P-3 |
+| reprise/c2-besoins-keine-paie-jsx-1219 | 9216dfda83 | LIVRER après rebase → P-4 (250/483 lignes déjà dedans via #220) |
+| reprise/c2-int-preuves-lignes-1219 | 567d5a5245 | LIVRER → P-5 |
+| reprise/planspiel2-quelle-wort-2-1219 | c52c81a218 | LIVRER → P-6 |
+| reprise/c-einzustand-a53-3-1219 | 28243336d5 | LIVRER → P-7 |
+| reprise/c2-int-banc-croise-1219 | 27a623fbb8 | LIVRER → P-8 |
+| reprise/c2-seul-rouges-tete-3-1219 | 755c39bcbb | LIVRER après rebase → P-9 |
+| reprise/v2-baenke-essai-1219 | 7945fd0c6c | LIVRER → P-10 |
+| reprise/c2-int-rouges-base-b-1219 | 9ef58bdac2 | LIVRER → P-11 |
+| reprise/c2-int-rouges-base-a-1219 | 89098e31c3 | LIVRER → P-12 |
+| reprise/c2-int-audit-reste-1219-49 | 5ac60c6b1b | DÉJÀ DEDANS (0/507 ligne absente ; #225) |
+| reprise/c2-int-audit-reste-1219-99 | c4de02cbb0 | DÉJÀ DEDANS (seul fichenIndex.json généré diffère ; #225) |
+| reprise/c2-int-zwei-tabs-c2-1219-99 | de15df8d26 | DÉJÀ DEDANS (seul fichenIndex.json ; #223) |
+| reprise/c2-int-fristen-fragil-1219b | 30497a3ea6 | DÉJÀ DEDANS (seul fichenIndex.json ; #222) |
+| reprise/c2-int-pilot-plan-1219-99 | 9d1bb88e56 | DÉJÀ DEDANS (tête de chaîne ; seuls diffèrent fichenIndex.json et un commentaire de pilot-p3-1219.test.jsx ; #220/#231) |
+| reprise/c2-int-pilot-p3-1219-99 · sens-essai-n-1219-99 · pilot-branche-1219-99 | ba9fa3e098 · 7498401325 · ddd7bb0fca | DÉJÀ DEDANS (ancêtres de 9d1bb88e56) |
+
