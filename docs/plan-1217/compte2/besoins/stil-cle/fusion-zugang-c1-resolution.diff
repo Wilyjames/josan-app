@@ -1,0 +1,38 @@
+diff --git a/src/modules/v2/ansicht/Teile.jsx b/src/modules/v2/ansicht/Teile.jsx
+index fe02095b59..43b56bd87f 100644
+--- a/src/modules/v2/ansicht/Teile.jsx
++++ b/src/modules/v2/ansicht/Teile.jsx
+@@ -4,9 +4,9 @@
+ // ============================================================
+ import { tt } from "../../../i18n.js";
+ import { V2E_CSS } from "./stil.js"; import { v2ZugangAn, ZUGANG_CSS } from "./zugang.js"; import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */ import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
+-import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */
++import { KOPIE_SATZ } from "./tranche172.js"; import { QuellenBand } from "../anschluss/QuellenBand.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : rien) */ import { ZugangC1Stil } from "./zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null) */
+ 
+-export const V2Stil = () => <style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style>;   /* concept:v2_zugang_1219 (AUS : la feuille d'avant, à l'octet) */
++export const V2Stil = () => <><style>{v2ZugangAn() ? V2E_CSS + ZUGANG_CSS : V2E_CSS}</style><ZugangC1Stil /></>;   /* concept:v2_zugang_1219 (AUS : la feuille d'avant, à l'octet) */
+ export const NeuMarke = () => <span className="v2e-marke" data-v2-neu="">{tt("neu · V2")}</span>;
+ 
+ const WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index 2153129818..f0b5a68b1f 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+ import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
+ import { lageKopf } from "../lageKopf.js";
+-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
++import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { lageKetteStil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219) */
+ import { V2Dossier } from "../V2Dossier.jsx";
+ import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
+ import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+@@ -124,7 +124,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+         <h3>{tt("Kennzahlen")}</h3>{stempelDazu({ Wochenplan: (q.quellen || {}).Wochenplan || "nicht gelesen" }, { kopie: q.kopie })}
+         <div className="v2l-kz">{kz.map((x) => <div key={x.key} data-v2l-kz={x.key}><span className="v2e-leise">{tt(x.name)}</span><b>{tt(x.wert)}</b>{x.basis ? <small>{tt(x.basis)}</small> : null}</div>)}</div>
+         <h3>{tt("Kette der Stunde")}</h3>
+-        <ol className="v2l-kette" style={v2ZugangAn() ? undefined : { listStyle: "none", margin: 0, padding: 0 }}>{glieder.map((g) => (
++        <ol className="v2l-kette" style={v2ZugangAn() ? undefined : lageKetteStil()}>{glieder.map((g) => (
+           <li key={g.nr} className="v2l-glied" data-glied={g.nr} data-gemessen={g.gemessen ? "ja" : "nein"}><span>{g.nr} · {tt(g.label)}</span><b>{tt(g.wert)}</b>{g.zusatz ? <span>{tt(g.zusatz)}</span> : null}</li>))}</ol>
+         <h3>{tt("Zeitleiste")}</h3>
+         <div className="v2l-leiste" role="list">{leiste.map((h) => (
