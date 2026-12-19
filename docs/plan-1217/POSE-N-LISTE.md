@@ -411,6 +411,8 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | ÉCARTÉ | patch besoins/I158b/ergebnis-1218-namen-releve : doublon de MZ #287 | — | compte 2 | non appliqué |
 | NON POSÉ | c2-seul-sicht-ma-nur-ich-tete-1219 (pas prêt, dit le compte 2) | — | compte 2 | — |
 | 292 | QUELLEN pilot-173-174 (plan.js +2 lignes : ergebnis_echt, ziel_haus) | reprise/quellen-pilot-ergebnis-echt-1219 | ebec3619fc | base 813997e1de ; 17/17 UTC+Berlin ; ziel_haus « à confirmer compte 2 » |
+| P-43 | DOSSIER d3-chromium 2f0e5ecf3c | — | ABANDONNÉ | doublon de #232 (C) déjà sur la tête ; mz-1218-chromium 4/4 sans lui |
+| 290-n2 | DOSSIER rouges-n2 7d7fbcf291 | reprise/dossier-rouges-n2-1219 | NON POSÉ | équivalent de #290 (cherry-pick -x), #290 déjà posé par B à 1173fb4080 |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) → 20261219640000 (RECETTE kein-40001 #265) → 20261219650000/660000/670000 (SELBST D1/D4/D2, branche unique à venir) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
