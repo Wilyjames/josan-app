@@ -491,13 +491,29 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 
 | Branche | sha | Verdict |
 |---|---|---|
-| reprise/c2-seul-ma-nur-id-1219 | e9a847e3d3 | **LIVRER — URGENT** (fuite homonyme, clé fix:ma_nur_id_1219 AUS, à allumer après la pose ; variante prod I157b en cours) |
+| reprise/c2-seul-ma-nur-id-1219 | e9a847e3d3 | ABANDONNÉE (décision C1 05:18Z : une seule clé ma:sicht_nur_ich_1219 ; périmètre fondu par I156 dans reprise/c2-seul-sicht-ma-nur-ich-tete-1219) |
 | reprise/c2-seul-epingles-1219-tete | cb60fced42 | LIVRER (générateur _montagesFremd ; remplace 63cd7c2ead) |
 | reprise/c2-seul-sur-tete-1219b | 1eb6792378 | DOCS-BANC (tableau I148 / I148b, chaîne V2Ausfuehrung → paie levée) |
 | reprise/c2-seul-sicht-ma-hors-v2-1219 | 4bfd589bbc | EN COURS (I156 : banc Chromium hors V2, preuve indépendante de e9a847e3d3) |
 | reprise/c2-seul-sicht-ma-hors-v2-korrektur-1219 | a274156f9e | DÉJÀ DEDANS (essai : fusion 276 e683b1a197, tête 39748265ab). Décision C2 rectifiée à 05:22Z : la clé ma:sicht_nur_ich_1219 reste (bande raccord7, quellen.js, Dein Stand) ; correctif fiche + LECTEUR par I156 |
 
 Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-banc-kopie-1219, selbst-d1-recht-1219, quellen-t4-lage-1219.
+
+## A-duodecies. Verdicts c2 — ronde 05:40Z (oublis.sh PROD=0cfa530676)
+
+| Branche | sha | Verdict |
+|---|---|---|
+| reprise/c2-seul-ma-nur-id-1219-tete | 7fc159a50d | ABANDONNÉE (C1 05:18Z ; auteur « Claude » en plus) |
+| reprise/c2-seul-ma-nur-id-1219-prod2 | ab65da685c | ABANDONNÉE (C1 05:18Z) |
+| reprise/c2-seul-ma-nur-id-1219-prod | d676a51701 | ABANDONNÉE (périmée, puis C1 05:18Z) |
+| reprise/c2-seul-403-relance-n2-1219c | eb8d6dcf96 | LIVRER (remplace A13 735326ab77 ; clé concept:v2_lektion_revision_1219 AUS) |
+| reprise/c2-seul-403-relance-n2-1219c-39 | 63ff77d453 | EN COURS (I155 : variante sur 39748265ab, à confirmer en PRÊT) |
+| reprise/c2-seul-fichen-auteur-sur268-1219 | 69dd20ad12 | LIVRER (4 fiches -1216, au-dessus de #268) |
+| reprise/c2-seul-fichen-auteur-1219 | 684c565bac | REMPLACÉE PAR 69dd20ad12 (même commit, base 229fb3c467 ; à garder pour un cherry-pick) |
+| reprise/c2-bilan-getestet-1219 | 615b5769ad | DOCS-BANC (bilan getestet ; mise à jour I154b en cours) |
+| reprise/c2-seul-sans-kopie-1219 | 9512b89275 | EN COURS (I159 : fix:v2_sans_kopie_1219 + 4 patchs C1) |
+| reprise/c2-seul-regles-ecran-1219 | 09873ecc77 | EN COURS (I158 : règles écran R1-R7, anzeigeDatum) |
+| reprise/c2-besoins-rouges-tete-3-1219 | e7dbbd552c | EN COURS (I141 : bisection Chromium de 4 rouges, docs) |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
