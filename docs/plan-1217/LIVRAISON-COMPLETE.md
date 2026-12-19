@@ -59,43 +59,43 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 | reprise/c2-integration-1219 | 16d58517dd | 2026-12-19 | +165 | **LIVRER** 16d58517dd — prérequis dn-00 (POSE-N-DELTA-C2) : porte ~45 lots c2 dont le code manque à n (zwilling/graph.js, inverse/reelWelt.js, kanal/zweiTabs.js, auditreste, pilot/branche.js…) ; ses 3 commits propres = outil final.mjs + INTEGRATION-FINAL.md ; fusion à refaire sur n (merge-tree) | C2 I116 |
 | reprise/c2-a-ids-1219 | e8cab19fcc | 2026-12-19 | +766 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/c2-403-relance-n2-1219 | 258c99bea4 | 2026-12-19 | +161 | **LIVRER** 258c99bea4 seul — gedaechtnis/voreinstellung.js (s'applique sur n) ; reste = scan 403 (DOCS) | C2 I116 |
-| reprise/c2-patch-bloquant-m-1219 | d1805cee7b | 2026-12-19 | +3 | | |
+| reprise/c2-patch-bloquant-m-1219 | d1805cee7b | 2026-12-19 | +3 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 5 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/v2-modell-1218 | 2e0c67c347 | 2026-12-19 | +24 | **DOCS/BANC SEUL** 2e0c67c347 — état V2 seul | ROUGES (essai 88ae62f970) |
 | reprise/v2-recette-an-c1-1218 | ccae6f0f9f | 2026-12-19 | +5 | **DOCS/BANC SEUL** ccae6f0f9f — outil de recette scripts/recette-an-c1-1218 (WIP) | ROUGES (essai 88ae62f970) |
-| reprise/c2-signalplan-cles-1219 | 1ef4e0853e | 2026-12-19 | +157 | | |
-| reprise/c2-essai-n-plus-1219 | 830bb310fd | 2026-12-19 | +155 | | |
-| reprise/c2-relecture-delta-n-1219 | 2e03e0c140 | 2026-12-19 | +140 | | |
-| reprise/c2-zugang-c1-1219 | c6ed9a0a3b | 2026-12-19 | +7 | | |
+| reprise/c2-signalplan-cles-1219 | 1ef4e0853e | 2026-12-19 | +157 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-essai-n-plus-1219 | 830bb310fd | 2026-12-19 | +155 | **ABANDONNÉE** : essai c2-essai-n-plus arrêté (C1 ne prend que des branches « correctif seul ») ; ses lots partent par c2-integration + correctifs | C2 I116 |
+| reprise/c2-relecture-delta-n-1219 | 2e03e0c140 | 2026-12-19 | +140 | **ABANDONNÉE** : relecture de l'essai (dn-d1 NE PAS POSER) — DOCS/BANC seul | C2 I116 |
+| reprise/c2-zugang-c1-1219 | c6ed9a0a3b | 2026-12-19 | +7 | **LIVRER** c6ed9a0a3b (3 commits c6ed9a0a3b b663d4fc7a 3f90aad9e1 : ZUGANG-C1 sans ligne dans Teile.jsx, ZugangC1Stil.jsx absent de n) — avec la résolution stil-cle/fusion-zugang-c1-resolution.diff ; conflit sur n : à rebaser | C2 I116 |
 | reprise/mz-schnell-1218 | 0d63f6b580 | 2026-12-19 | +3 | **REMPLACÉE PAR** mz-schnell-n-1219 1629017257 (même lot, sur la pose n) | ROUGES (essai 88ae62f970) |
-| reprise/c2-paie-jsx-1219 | 907ad3d40c | 2026-12-19 | +100 | | |
-| reprise/c2-bancs-paie-coupe-1219 | 0124fb722e | 2026-12-19 | +123 | | |
-| reprise/c2-lots-perdus-1219 | f3a584675a | 2026-12-19 | +688 | | |
+| reprise/c2-paie-jsx-1219 | 907ad3d40c | 2026-12-19 | +100 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 2 fichier(s) src | C2 I116 |
+| reprise/c2-bancs-paie-coupe-1219 | 0124fb722e | 2026-12-19 | +123 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-lots-perdus-1219 | f3a584675a | 2026-12-19 | +688 | **DOCS/BANC SEUL** (5 commit(s) propres hors n : 17 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/terrain-app-reelle-1218 | 9d80f12be3 | 2026-12-19 | +1 | **DOCS/BANC SEUL** 9d80f12be3 — rapport + captures app réelle Verwaltung | ROUGES (essai 88ae62f970) |
-| reprise/c2-reprise-profil-double-1219 | e6cbdb62ce | 2026-12-19 | +128 | | |
-| reprise/c2-einmal-pur-1219 | fc5adecbc5 | 2026-12-19 | +122 | | |
-| reprise/c2-reprise-mutation-bancs-1219 | c66cbd69e7 | 2026-12-19 | +129 | | |
+| reprise/c2-reprise-profil-double-1219 | e6cbdb62ce | 2026-12-19 | +128 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-einmal-pur-1219 | fc5adecbc5 | 2026-12-19 | +122 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-reprise-mutation-bancs-1219 | c66cbd69e7 | 2026-12-19 | +129 | **REMPLACÉE PAR** c2-integration-1219 @16d58517dd (c66cbd69e7 = fusion sans fichier de 09c96b00c3, contenue dans integration) | C2 I116 |
 | reprise/v2-mz-ba1-garde-1218 | 88ff55f7b8 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (livrer) 88ff55f7b8 — banc mz-ba1-datum-1218 | ROUGES (essai 88ae62f970) |
 | reprise/planspiel2-abdeckung-haeuser-1218 | d64fed23ef | 2026-12-19 | +1 | **DOCS/BANC SEUL** d64fed23ef — rapport + script innen-abdeckung | ROUGES (essai 88ae62f970) |
-| reprise/c2-garde-hotes-1219 | 86f64c17fd | 2026-12-19 | +121 | | |
+| reprise/c2-garde-hotes-1219 | 86f64c17fd | 2026-12-19 | +121 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
 | reprise/rouges-1218 | 6ecd55ec88 | 2026-12-19 | +21 | **DOCS/BANC SEUL** a2229323c4 — état ROUGES seul | ROUGES (essai 88ae62f970) |
-| reprise/c2-prod-l-chaine-1219 | f6f35ce866 | 2026-12-19 | +1 | | |
-| reprise/c2-preuves-lignes-1219 | 7e1f4c007c | 2026-12-19 | +117 | | |
-| reprise/c2-fiches-pose-n-1219 | b447f18723 | 2026-12-19 | +3 | | |
-| reprise/c2-zwei-tabs-c1-1219 | cf6c788c13 | 2026-12-19 | +2 | | |
-| reprise/c2-solveur-reprise-1219 | 5a385863f5 | 2026-12-19 | +126 | | |
-| reprise/c2-mutation-bancs-1219 | 09c96b00c3 | 2026-12-19 | +96 | | |
-| reprise/c2-maquette-1219 | e0241b4161 | 2026-12-19 | +1 | | |
-| reprise/c2-ecran-choix-1219 | a12d5ca8f6 | 2026-12-19 | +2 | | |
-| reprise/c2-rouges-pose-n-1219 | 85864e4dd9 | 2026-12-19 | +12 | | |
-| reprise/c2-rouges-base-1219 | aaa9e835d5 | 2026-12-19 | +84 | | |
-| reprise/c2-raccords-c1-1219 | 9c68d4e0bc | 2026-12-19 | +1 | | |
-| reprise/c2-stil-cle-1219 | 3c916207e1 | 2026-12-19 | +2 | | |
-| reprise/c2-audit-revue-1219 | 3d5b0e770f | 2026-12-19 | +96 | | |
-| reprise/c2-patchs-sql-1219 | 9e19230f4c | 2026-12-19 | +3 | | |
-| reprise/c2-patchs-pose-n-1219 | e038b136e6 | 2026-12-19 | +1 | | |
-| reprise/c2-r10-503600-1219 | e5598fdc15 | 2026-12-19 | +90 | | |
-| reprise/c2-patchs-js-1219 | 9822f93cfb | 2026-12-19 | +5 | | |
-| reprise/c2-banc-croise-1219 | 43cd2fc7c9 | 2026-12-19 | +95 | | |
+| reprise/c2-prod-l-chaine-1219 | f6f35ce866 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 2 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-preuves-lignes-1219 | 7e1f4c007c | 2026-12-19 | +117 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-fiches-pose-n-1219 | b447f18723 | 2026-12-19 | +3 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 10 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-zwei-tabs-c1-1219 | cf6c788c13 | 2026-12-19 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 6 banc(s), 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-solveur-reprise-1219 | 5a385863f5 | 2026-12-19 | +126 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-mutation-bancs-1219 | 09c96b00c3 | 2026-12-19 | +96 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-maquette-1219 | e0241b4161 | 2026-12-19 | +1 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-ecran-choix-1219 | a12d5ca8f6 | 2026-12-19 | +2 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 3 fichier(s) src | C2 I116 |
+| reprise/c2-rouges-pose-n-1219 | 85864e4dd9 | 2026-12-19 | +12 | **LIVRER** dddd250cef (ressourcen/rueckkehr.js, s'applique) + 882827996b, 85864e4dd9 (bancs) — rc-21 de l'INDEX = doublon | C2 I116 |
+| reprise/c2-rouges-base-1219 | aaa9e835d5 | 2026-12-19 | +84 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-raccords-c1-1219 | 9c68d4e0bc | 2026-12-19 | +1 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 8 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-stil-cle-1219 | 3c916207e1 | 2026-12-19 | +2 | **REMPLACÉE PAR** c2-zugang-cle-n-1219 c269a4e2a3 (même report de 7e1546c436, refait sur n à 02:54) | C2 I116 |
+| reprise/c2-audit-revue-1219 | 3d5b0e770f | 2026-12-19 | +96 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) | C2 I116 |
+| reprise/c2-patchs-sql-1219 | 9e19230f4c | 2026-12-19 | +3 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 10 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-patchs-pose-n-1219 | e038b136e6 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 5 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-r10-503600-1219 | e5598fdc15 | 2026-12-19 | +90 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 2 banc(s)) | C2 I116 |
+| reprise/c2-patchs-js-1219 | 9822f93cfb | 2026-12-19 | +5 | **DOCS/BANC SEUL** (5 commit(s) propres hors n : 21 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-banc-croise-1219 | 43cd2fc7c9 | 2026-12-19 | +95 | **LIVRER** via c2-integration-1219 @16d58517dd (branche ancêtre, contenue) ; 6 fichier(s) src | C2 I116 |
 | reprise/c2-allumage-pose-n-1219 | 4131c4860a | 2026-12-19 | +2 | | |
 | reprise/c2-controle-pose-n-1219 | ef7fd5e623 | 2026-12-19 | +564 | | |
 | reprise/c2-patch-nurselbst-1219 | a69aaedfac | 2026-12-19 | +3 | | |
