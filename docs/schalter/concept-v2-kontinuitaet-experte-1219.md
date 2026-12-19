@@ -49,6 +49,6 @@ ni écrite (banc ①).
 
 **Bancs** : `src/modules/v2/ansicht/zwilling/__tests__/kontinuitaet-experte-1219.test.jsx` (unitaire) et
 `kontinuitaet-c3-1219.test.jsx` (AUS à l'octet contre l'avant calculé, contre-épreuve AN, écran AN, aucune paie, aucun motif
-d'absence), TZ=UTC et Europe/Berlin. Le banc Chromium de c2 n'est pas repris sur c3.
+d'absence) et `kontinuitaet-experte-1219-chromium.test.js` (390/1280, clair/sombre, gestes réels), TZ=UTC et Europe/Berlin.
 
 **Reprise C3** (K-KONTINUITAET, 19.12.2026) : posée à la main sur `c3/train-essai-4` (hôtes `BueroEcht.jsx` avec la garde `bueroTor.js`, `V2Zwilling.jsx` avec les modes réels) ; ligne `src/modules/v2/pilot/plan.js`.
