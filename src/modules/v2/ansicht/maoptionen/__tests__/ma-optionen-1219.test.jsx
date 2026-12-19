@@ -128,18 +128,43 @@ describe("concept 10.5 · ④ gardes", () => {
     expect(al[diff[1]]).toMatch(/^ {2}return <>\{el\}<V2TerrainMa \{\.\.\.p\} \/><\/>;/);
     const EPINGLES = ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"];
     for (const q of EPINGLES) expect(lies(q), q).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
-    // BASE CALCULÉE (C3-BANCS-R1, 19.12) — plus de sha figé : MaHeute.jsx a changé après la pose n par d'autres lots (dossier_audit,
-    // R-MA1, fusion prod), l'ancienne égalité « à l'octet de 5b7489ad20 » était rouge pour une mauvaise raison. Ce que le banc doit
-    // prouver est que MaOptionen n'ajoute RIEN à ces deux fichiers : la liste des commits du lot est CALCULÉE (les commits non-fusion
-    // qui touchent le dossier maoptionen/), et pour chacun, la différence de ces deux fichiers entre le parent et le commit est vide.
-    // Les lignes ajoutées par les autres lots ne comptent donc pas ; la moindre ligne du lot, y compris sans son nom, est rouge.
+    // BASE CALCULÉE (C3-BANCS-R1, D2 de K-REVUE-4) — aucun sha figé : MaHeute.jsx a changé après la pose n par d'autres lots
+    // (dossier_audit, R-MA1, fusions de train) et l'ancienne égalité « à l'octet de 5b7489ad20 » était rouge pour une mauvaise raison.
+    // Ce que le banc prouve (et ce qu'il ne prouve pas) :
+    //  ① histoire complète exigée : clone superficiel → NON PROUVÉ ;
+    //  ② aucune modification non commitée de ces fichiers : une ligne non commitée ne s'attribue pas → NON PROUVÉ ;
+    //  ③ LOT = commits non-fusion qui touchent maoptionen/ : pour chacun, MaHeute.jsx et App.jsx sont inchangés (parent → commit) ;
+    //  ④ FENÊTRE M..HEAD, M = merge-base avec la référence NOMMÉE origin/reprise/pose-1218-n-essai (absente → NON PROUVÉ). Tout commit
+    //    de la fenêtre qui touche ces fichiers est examiné, FUSIONS COMPRISES (git log -m, diff contre chaque parent) : un commit
+    //    non-fusion y est inattribuable (NON PROUVÉ) ; une fusion qui touche aussi maoptionen/ dans le MÊME diff l'est aussi ;
+    //    les autres fusions sont celles d'AUTRES lots (train) et ne comptent pas ;
+    //  ⑤ aucune trace du lot par son nom (plus haut).
+    // LIMITES écrites : (a) une ligne SANS nom du lot apportée par une FUSION d'une autre branche est indiscernable d'une fusion
+    // légitime d'un autre lot : non prouvée absente (seule l'absence de trace par le nom l'est) ; (b) le lot est déjà posé dans
+    // l'essai : ce qui s'y est passé AVANT M n'est couvert que par ③ et ⑤.
     const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-    const lot = git("log", "--no-merges", "--format=%H", "--", "src/modules/v2/ansicht/maoptionen").split("\n").filter(Boolean);
-    if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire (clone superficiel ?)");
+    const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
+    if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
+    expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES).trim(), "MaHeute.jsx / App.jsx non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
+    const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR).split("\n").filter(Boolean);
+    if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire");
     for (const c of lot) {
       let eltern;
       try { eltern = git("rev-parse", `${c}^`).trim(); } catch { throw new Error(`NON PROUVÉ : le commit ${c} du lot n'a pas de parent lisible`); }
       expect(git("diff", "--name-only", eltern, c, "--", ...EPINGLES).trim(), `commit ${c} du lot : MaHeute.jsx / App.jsx inchangés`).toBe("");
+    }
+    const REF = "origin/reprise/pose-1218-n-essai";
+    let M;
+    try { git("rev-parse", "--verify", "--quiet", `${REF}^{commit}`); M = git("merge-base", "HEAD", REF).trim(); } catch { throw new Error(`NON PROUVÉ : référence ${REF} (ou merge-base) introuvable`); }
+    const fenster = [...new Set(git("log", "-m", "--format=%H", `${M}..HEAD`, "--", ...EPINGLES).split("\n").filter(Boolean))];
+    for (const c of fenster) {
+      const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
+      for (const par of eltern) {
+        const dateien = git("diff", "--name-only", par, c, "--", ...EPINGLES).trim();
+        if (dateien === "") continue;
+        if (eltern.length < 2) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche ${dateien.replace(/\n/g, ", ")} : ligne inattribuable`);
+        expect(git("diff", "--name-only", par, c, "--", LOT_DIR).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
+      }
     }
   });
 });
