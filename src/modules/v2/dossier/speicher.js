@@ -28,10 +28,22 @@ const VERBOTEN = /(lohn|gehalt|paie|stundensatz|lohnsatz|brutto|netto|verdienst|
 export const WOHNORT_SCHALTER = "v2audit:g6_wohnort_1218";
 const WOHNORT = /(wohnort|wohnadresse|wohnsitz|heimatort|anschrift|privatadresse)/i;
 export function wohnortAn(karte = schalterAn) { try { return karte(WOHNORT_SCHALTER) === true; } catch { return false; } }
+/** Correctif F40 S1 (compte 2, 19.12, migration 20261218595000) : le motif d'absence sous « grund ». Une clé « abwesenheit(en) »
+ *  dont la valeur est un objet ou une liste est refusée ; une clé qui finit par « grund » est refusée sous une clé « abwes… » ou
+ *  à côté d'une clé « abwes… ». Hors de ce contexte, « grund » (explication) et la source « Abwesenheiten » : "gelesen" restent
+ *  permis — même règle que public.v2_dossier_verbotene_schluessel. */
+const ABW = /abwes/i;
+const ABW_LISTE = /^abwesenheit(en)?$/i;
+const GRUND = /grund$/i;
 /** Vrai si un objet porte, à toute profondeur, une clé de paie ou de motif d'absence (et, clé G6 AN, de lieu de vie). */
-export function verboteneSchluessel(x, mitWohnort = wohnortAn()) {
-  if (Array.isArray(x)) return x.some((y) => verboteneSchluessel(y, mitWohnort));
-  if (x && typeof x === "object") return Object.entries(x).some(([k, v]) => VERBOTEN.test(k) || (mitWohnort && WOHNORT.test(k)) || verboteneSchluessel(v, mitWohnort));
+export function verboteneSchluessel(x, mitWohnort = wohnortAn(), imAbw = false) {
+  if (Array.isArray(x)) return x.some((y) => verboteneSchluessel(y, mitWohnort, imAbw));
+  if (x && typeof x === "object") {
+    const abwHier = imAbw || Object.keys(x).some((k) => ABW.test(k));
+    return Object.entries(x).some(([k, v]) => VERBOTEN.test(k) || (mitWohnort && WOHNORT.test(k))
+      || (ABW_LISTE.test(k) && v !== null && typeof v === "object") || (abwHier && GRUND.test(k))
+      || verboteneSchluessel(v, mitWohnort, imAbw || ABW.test(k)));
+  }
   return false;
 }
 const WIRKUNGEN = Object.freeze(["nichts", "signal", "vorschlag", "wartet_ja", "einspruch_frist"]);
