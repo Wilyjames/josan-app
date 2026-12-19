@@ -1,8 +1,1216 @@
 [
  {
   "profil": "chefin",
+  "typ": "(fuhrpark)",
+  "id": "abl.strafzettel",
+  "domaene": "fuhrpark",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "as.J19",
+  "domaene": "zwilling",
+  "art": "clic : anderes (rk.ziel)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "as.J2",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat.regel.2)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "as.LN8",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(berichte)",
+  "id": "as.N12",
+  "domaene": "berichte",
+  "art": "clic : anderes (zeit.geist.kw50)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "as.N6",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(wochenplan)",
+  "id": "as.P4",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (ring.stell)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(projekte)",
+  "id": "as.S12",
+  "domaene": "projekte",
+  "art": "clic : anderes (zeit.geist.kw49)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "as.S2",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(finanzen)",
+  "id": "as.S8",
+  "domaene": "finanzen",
+  "art": "clic : anderes (ring.soll)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(unterkunft)",
+  "id": "as.U4",
+  "domaene": "unterkunft",
+  "art": "clic : anderes (ring.stell)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "as.Z15",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kachel.ausnahmen)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "as.Z23",
+  "domaene": "zwilling",
+  "art": "clic : anderes (sim.ereignisse)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus",
+  "domaene": "signale",
+  "art": "clic : anderes (org.vorschlag)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.13",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.16.1",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.16.3",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.2",
+  "domaene": "signale",
+  "art": "clic : anderes (org.vorschlag)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.5.3",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.7",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.8.1",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.9.2",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "aus.s.geschlossen",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Baustelle",
+  "id": "bau.1c36798f",
+  "art": "clic : anderes (bau.18ce024b)"
+ },
+ {
+  "profil": "chefin",
   "typ": "Baustelle",
   "id": "bau.1c36798f",
   "art": "rien"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Baustelle",
+  "id": "bau.611f2526",
+  "domaene": "baustelle",
+  "art": "clic : anderes (bau.3e651a5d)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Ressource / Bedingung",
+  "id": "bed.gleis",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (ort.kanal)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "ber.2",
+  "domaene": "signale",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "ber.9",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "esk.1",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(finanzen)",
+  "id": "fn.buchhaltung",
+  "domaene": "finanzen",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "fn.einsatzleitung",
+  "domaene": "zwilling",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(material)",
+  "id": "fn.material_logistik",
+  "domaene": "material",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(finanzen)",
+  "id": "fn.rechnungswesen",
+  "domaene": "finanzen",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(wochenplan)",
+  "id": "frische.g3",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (g3)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(berichte)",
+  "id": "g5.s2",
+  "domaene": "berichte",
+  "art": "clic : anderes (g5)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Hand",
+  "id": "hand.9b376beb9c",
+  "domaene": "material",
+  "art": "clic : anderes (kette.sollfaden)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(profil)",
+  "id": "hebel.teamleiter.4",
+  "domaene": "profil",
+  "art": "clic : anderes (luecke)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(profil)",
+  "id": "karte.fahrgemeinschaft",
+  "domaene": "profil",
+  "art": "clic : anderes (schicht)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Katalog",
+  "id": "kat.dom.terrain",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Katalog",
+  "id": "kat.dom.zentral",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ber.6)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Katalog",
+  "id": "kat.regel.8",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat.regel.1)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Kette",
+  "id": "kette.abwesenheit",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (org.haende)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "ki.feder",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat.regel.1)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Mitarbeiter",
+  "id": "ma.band",
+  "domaene": "mitarbeiter",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(berichte)",
+  "id": "mod.berichte",
+  "domaene": "berichte",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(fahrgemeinschaft)",
+  "id": "mod.fahrgemeinschaft",
+  "domaene": "fahrgemeinschaft",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(kraftstoff)",
+  "id": "mod.fuel",
+  "domaene": "kraftstoff",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "mod.koord",
+  "domaene": "signale",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "mod.lage",
+  "domaene": "signale",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "motor.uhr",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.ph.ph054)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Netz",
+  "id": "netz.motor",
+  "domaene": "zwilling",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "regler.uebersicht",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(qm)",
+  "id": "regler.ziele",
+  "domaene": "qm",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Regelkreis",
+  "id": "rk.lernen",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.achse)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "soll.rang.4",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "start.2",
+  "domaene": "signale",
+  "art": "clic : anderes (sig.licht)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "stoer.panne",
+  "domaene": "signale",
+  "art": "clic : anderes (ev.baustellenende)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(qm)",
+  "id": "ter.aushang",
+  "domaene": "qm",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(antraege)",
+  "id": "ter.einreichen",
+  "domaene": "antraege",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(fahrgemeinschaft)",
+  "id": "ter.licht",
+  "domaene": "fahrgemeinschaft",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(mitarbeiter)",
+  "id": "ter.punkte",
+  "domaene": "mitarbeiter",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(kraftstoff)",
+  "id": "ter.tank",
+  "domaene": "kraftstoff",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(profil)",
+  "id": "ver.teamleiter.einsatzleiter",
+  "domaene": "profil",
+  "art": "clic : anderes (Zeile)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(weiche)",
+  "id": "weiche.personal_lohn",
+  "art": "clic : anderes (sig.pflicht_vor_einsatz)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "ww.1053",
+  "domaene": "signale",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "ww.1066",
+  "domaene": "zwilling",
+  "art": "clic : anderes (rk.stoerung)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(finanzen)",
+  "id": "ww.1227",
+  "domaene": "finanzen",
+  "art": "clic : anderes (ber.5)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(finanzen)",
+  "id": "ww.1284",
+  "domaene": "finanzen",
+  "art": "clic : anderes (g7)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "ww.1309",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(wochenplan)",
+  "id": "ww.1354",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (zeit.ph.ph054)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "ww.1364",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ring.ist)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "ww.30",
+  "domaene": "zwilling",
+  "art": "clic : anderes (soll.rang.6)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(finanzen)",
+  "id": "ww.45",
+  "domaene": "finanzen",
+  "art": "clic : anderes (g7)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "ww.58",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.f.kette",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(signale)",
+  "id": "zeit.f.lage",
+  "domaene": "signale",
+  "art": "clic : anderes (zeit.ph.ph021)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.jetzt",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.ph.ph062)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.kw49",
+  "domaene": "zwilling",
+  "art": "clic : anderes (org.gedaechtnis)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.kw50",
+  "domaene": "zwilling",
+  "art": "clic : anderes (org.gedaechtnis)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph047",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.ph.ph062)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph051",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph059",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph061",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(profil)",
+  "id": "ziel.einsatzleiter.1",
+  "domaene": "profil",
+  "art": "clic : anderes (g3)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "(profil)",
+  "id": "ziel.teamleiter.3",
+  "domaene": "profil",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Zwilling",
+  "id": "zw.kompass",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "chefin",
+  "typ": "Zwilling",
+  "id": "zw.leitstand",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(fuhrpark)",
+  "id": "abl.strafzettel",
+  "domaene": "fuhrpark",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "as.J19",
+  "domaene": "zwilling",
+  "art": "clic : anderes (rk.ziel)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "as.J2",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat.regel.2)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "as.LN8",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(berichte)",
+  "id": "as.N12",
+  "domaene": "berichte",
+  "art": "clic : anderes (zeit.geist.kw50)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "as.N6",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(wochenplan)",
+  "id": "as.P4",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (ring.stell)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(projekte)",
+  "id": "as.S12",
+  "domaene": "projekte",
+  "art": "clic : anderes (zeit.geist.kw49)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "as.S2",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(finanzen)",
+  "id": "as.S8",
+  "domaene": "finanzen",
+  "art": "clic : anderes (ring.soll)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(unterkunft)",
+  "id": "as.U4",
+  "domaene": "unterkunft",
+  "art": "clic : anderes (ring.stell)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "as.Z15",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kachel.ausnahmen)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "as.Z23",
+  "domaene": "zwilling",
+  "art": "clic : anderes (sim.ereignisse)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus",
+  "domaene": "signale",
+  "art": "clic : anderes (org.vorschlag)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.13",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.16.1",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.16.3",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.2",
+  "domaene": "signale",
+  "art": "clic : anderes (org.vorschlag)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.5.3",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.7",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.8.1",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.9.2",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "aus.s.geschlossen",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Baustelle",
+  "id": "bau.611f2526",
+  "domaene": "baustelle",
+  "art": "clic : anderes (bau.3e651a5d)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Ressource / Bedingung",
+  "id": "bed.gleis",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (ort.kanal)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "ber.2",
+  "domaene": "signale",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "ber.9",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "esk.1",
+  "domaene": "signale",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(finanzen)",
+  "id": "fn.buchhaltung",
+  "domaene": "finanzen",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "fn.einsatzleitung",
+  "domaene": "zwilling",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(material)",
+  "id": "fn.material_logistik",
+  "domaene": "material",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(finanzen)",
+  "id": "fn.rechnungswesen",
+  "domaene": "finanzen",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(wochenplan)",
+  "id": "frische.g3",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (g3)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(berichte)",
+  "id": "g5.s2",
+  "domaene": "berichte",
+  "art": "clic : anderes (g5)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Hand",
+  "id": "hand.9b376beb9c",
+  "domaene": "material",
+  "art": "clic : anderes (kette.sollfaden)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(profil)",
+  "id": "hebel.teamleiter.4",
+  "domaene": "profil",
+  "art": "clic : anderes (luecke)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(profil)",
+  "id": "karte.fahrgemeinschaft",
+  "domaene": "profil",
+  "art": "clic : anderes (schicht)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Katalog",
+  "id": "kat.dom.terrain",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Katalog",
+  "id": "kat.dom.zentral",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ber.6)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Katalog",
+  "id": "kat.regel.8",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat.regel.1)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Kette",
+  "id": "kette.abwesenheit",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (org.haende)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "ki.feder",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat.regel.1)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Mitarbeiter",
+  "id": "ma.band",
+  "domaene": "mitarbeiter",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(berichte)",
+  "id": "mod.berichte",
+  "domaene": "berichte",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(fahrgemeinschaft)",
+  "id": "mod.fahrgemeinschaft",
+  "domaene": "fahrgemeinschaft",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(kraftstoff)",
+  "id": "mod.fuel",
+  "domaene": "kraftstoff",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "mod.koord",
+  "domaene": "signale",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "mod.lage",
+  "domaene": "signale",
+  "art": "clic : anderes (ort.fenster)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "motor.uhr",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.ph.ph054)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Netz",
+  "id": "netz.motor",
+  "domaene": "zwilling",
+  "art": "clic : anderes (netz)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "regler.uebersicht",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(qm)",
+  "id": "regler.ziele",
+  "domaene": "qm",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Regelkreis",
+  "id": "rk.lernen",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.achse)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "soll.rang.4",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "start.2",
+  "domaene": "signale",
+  "art": "clic : anderes (sig.licht)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "stoer.panne",
+  "domaene": "signale",
+  "art": "clic : anderes (ev.baustellenende)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(qm)",
+  "id": "ter.aushang",
+  "domaene": "qm",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(antraege)",
+  "id": "ter.einreichen",
+  "domaene": "antraege",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(fahrgemeinschaft)",
+  "id": "ter.licht",
+  "domaene": "fahrgemeinschaft",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(mitarbeiter)",
+  "id": "ter.punkte",
+  "domaene": "mitarbeiter",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(kraftstoff)",
+  "id": "ter.tank",
+  "domaene": "kraftstoff",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(profil)",
+  "id": "ver.teamleiter.einsatzleiter",
+  "domaene": "profil",
+  "art": "clic : anderes (Zeile)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(weiche)",
+  "id": "weiche.personal_lohn",
+  "art": "clic : anderes (sig.pflicht_vor_einsatz)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "ww.1053",
+  "domaene": "signale",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "ww.1066",
+  "domaene": "zwilling",
+  "art": "clic : anderes (rk.stoerung)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(finanzen)",
+  "id": "ww.1227",
+  "domaene": "finanzen",
+  "art": "clic : anderes (ber.5)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(finanzen)",
+  "id": "ww.1284",
+  "domaene": "finanzen",
+  "art": "clic : anderes (g7)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "ww.1309",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(wochenplan)",
+  "id": "ww.1354",
+  "domaene": "wochenplan",
+  "art": "clic : anderes (zeit.ph.ph054)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "ww.1364",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ring.ist)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "ww.30",
+  "domaene": "zwilling",
+  "art": "clic : anderes (soll.rang.6)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(finanzen)",
+  "id": "ww.45",
+  "domaene": "finanzen",
+  "art": "clic : anderes (g7)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "ww.58",
+  "domaene": "zwilling",
+  "art": "clic : anderes (kat)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.f.kette",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(signale)",
+  "id": "zeit.f.lage",
+  "domaene": "signale",
+  "art": "clic : anderes (zeit.ph.ph021)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.jetzt",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.ph.ph062)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.kw49",
+  "domaene": "zwilling",
+  "art": "clic : anderes (org.gedaechtnis)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.kw50",
+  "domaene": "zwilling",
+  "art": "clic : anderes (org.gedaechtnis)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph047",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zeit.ph.ph062)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph051",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph059",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(zwilling)",
+  "id": "zeit.ph.ph061",
+  "domaene": "zwilling",
+  "art": "clic : anderes (ort.zeit)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(profil)",
+  "id": "ziel.einsatzleiter.1",
+  "domaene": "profil",
+  "art": "clic : anderes (g3)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "(profil)",
+  "id": "ziel.teamleiter.3",
+  "domaene": "profil",
+  "art": "clic : anderes (prof.mitarbeiter)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Zwilling",
+  "id": "zw.kompass",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
+ },
+ {
+  "profil": "einsatzleiter",
+  "typ": "Zwilling",
+  "id": "zw.leitstand",
+  "domaene": "zwilling",
+  "art": "clic : anderes (zw.tuerme)"
  }
 ]
