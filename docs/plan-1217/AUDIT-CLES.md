@@ -17,22 +17,22 @@
 
 ## Compte
 
-1443 clés (1181 lues par le code, dont 386 serveur ; 1281 nommées par une fiche). 1343 fiches lues, 65 sans clé identifiable dans le titre.
+1443 clés (1181 lues par le code, dont 386 serveur ; 1289 nommées par une fiche). 1351 fiches lues, 65 sans clé identifiable dans le titre.
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1251 | — |
+| OK | 1259 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
 | clé morte | 11 | 11 |
-| fiche manquante | 67 | 67 |
-| sans ETAT-CIBLE | 2 | 3 |
+| fiche manquante | 58 | 58 |
+| sans ETAT-CIBLE | 3 | 3 |
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
 | sans banc AUS | 73 | 108 |
 
-## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (105)
+## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (96)
 
 Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'audit) ; 533 clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.
 
@@ -50,8 +50,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `entscheidungen:bestand_niedrig` | an | `entscheidungen-bestand_niedrig.md` | non | sans banc AUS |
 | `entscheidungen:fahrzeug_bedarf` | an | `entscheidungen-fahrzeug_bedarf.md` | non | sans banc AUS |
 | `fahrgemeinschaft:vorschlag_glocke_weg_1121` | an | `fahrgemeinschaft-vorschlag-glocke-weg-1121.md` | non | sans banc AUS |
-| `fehler:klartext_breit` | an | — | non | fiche manquante |
-| `fehler:leere_liste_erneut_laden` | an | — | non | fiche manquante |
 | `flotte:fuelwk_treffpunkt` | an | `flotte-fuelwk-treffpunkt.md` | non | sans banc AUS |
 | `josan:buero_auftraege_1121` | an | `josan-buero-auftraege-1121.md` | non | sans banc AUS |
 | `josan:frage_lesbar_1121` | an | `josan-frage-lesbar-1121.md` | non | sans banc AUS |
@@ -60,10 +58,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `josan:plan_vorab_1121` | an | `josan-plan-vorab-1121.md` | non | sans banc AUS |
 | `josan:zeit_wort_1121` | an | `josan-zeit-wort-1121.md` | non | sans banc AUS |
 | `josan:ziel_antrag_1121` | an | `josan-ziel-antrag-1121.md` | non | sans banc AUS |
-| `kraftstoff:beleg_nur_eigene` | an | — | non | fiche manquante |
-| `kraftstoff:beleg_teilannahme_1128` | an | — | non | fiche manquante |
 | `kraftstoff:start_abweichung_grund_1210` | an | `kraftstoff-start-abweichung-grund-1210.md` | non | sans banc AUS |
-| `kv.spiegel_fehler_alarm` | an | — | oui | fiche manquante |
 | `kvs:dispomsgs` | valeur "tables" | `kvs-dispomsgs.md` | non | sans banc AUS |
 | `lies_zeile:zeile_fehlt_1122` | an | `lies-zeile-zeile-fehlt-1122.md` | non | sans banc AUS |
 | `ln:glocken_nach_entscheidung_1121` | an | `ln-glocken-nach-entscheidung-1121.md` | non | sans banc AUS |
@@ -72,9 +67,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `ma:lohn_neu_marke_1121` | an | `ma-lohn-neu-marke-1121.md` | non | sans banc AUS |
 | `ma:nav_grossziel` | an | `ma-nav-grossziel.md` | non | sans banc AUS |
 | `ma:status_ehrlich` | an | `ma-status-ehrlich.md` | non | sans banc AUS |
-| `ma:wa_ohne_verbergen` | an | — | oui | fiche manquante |
-| `material:baustellen_qr` | an | — | non | fiche manquante |
-| `netz:eskalation_katalog_1213` | an | — | oui | fiche manquante · sans ETAT-CIBLE |
 | `notation:dispo_ohne_stellungnahme` | an | — | oui | fiche manquante |
 | `notation:objektiv_mit_punkten` | an | `notation-objektiv-mit-punkten.md` | non | sans banc AUS |
 | `notation:vorschlag_null_weglassen` | an | — | oui | fiche manquante |
@@ -114,7 +106,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `tagesbericht:status_allein_1128` | an | — | non | fiche manquante |
 | `team:entwurf_je_person` | an | `team-entwurf-je-person.md` | non | sans banc AUS |
 | `team:machat_glocke_gelesen_1121` | an | `team-machat-glocke-gelesen-1121.md` | non | sans banc AUS |
-| `ui:fehlerzustand` | an | — | non | fiche manquante |
 | `ui:knopf_grund_1204` | an | — | non | fiche manquante |
 | `ui:plan_leer_neu_laden` | an | `ui-plan-leer-neu-laden.md` | non | sans banc AUS |
 | `unterkunft:austritt_monat_zu` | an | — | non | fiche manquante · sans banc AUS |
@@ -209,21 +200,13 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `statistik.quartal_sprung` | absente | `statistik-quartal-sprung.md` | non | sans banc AUS |
 | `verwaltung:loehne_nicht_purgen` | an | `verwaltung-loehne-nicht-purgen.md` | non | — |
 
-### fiche manquante (67)
+### fiche manquante (58)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
 | `bestaetigung:erinnerung_ep_server` | absente | — | oui | sans banc AUS |
 | `dokumente:fristen_server` | absente | — | oui | sans banc AUS |
-| `fehler:klartext_breit` | an | — | non | — |
-| `fehler:leere_liste_erneut_laden` | an | — | non | — |
-| `kraftstoff:beleg_nur_eigene` | an | — | non | — |
-| `kraftstoff:beleg_teilannahme_1128` | an | — | non | — |
-| `kv.spiegel_fehler_alarm` | an | — | oui | — |
 | `ln:unterschrift_server` | absente | — | oui | sans banc AUS |
-| `ma:wa_ohne_verbergen` | an | — | oui | — |
-| `material:baustellen_qr` | an | — | non | — |
-| `netz:eskalation_katalog_1213` | an | — | oui | sans ETAT-CIBLE |
 | `notation:dispo_ohne_stellungnahme` | an | — | oui | — |
 | `notation:vorschlag_null_weglassen` | an | — | oui | — |
 | `planspiel:audit_1218` | absente | — | non | — |
@@ -268,7 +251,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `statistik:alarm_glocken_raeumen_1121` | an | — | non | — |
 | `tagesbericht:auto_erinnerung_1128` | an | — | oui | — |
 | `tagesbericht:status_allein_1128` | an | — | non | — |
-| `ui:fehlerzustand` | an | — | non | — |
 | `ui:knopf_grund_1204` | an | — | non | — |
 | `unterkunft:austritt_monat_zu` | an | — | non | sans banc AUS |
 | `unterkunft:fristen_server` | absente | — | oui | sans banc AUS |
@@ -281,10 +263,11 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `versions_tout:gezielt` | an | — | non | sans banc AUS |
 | `zeitbefund:ma_lohn_glocke_1130` | an | — | non | — |
 
-### sans ETAT-CIBLE (2)
+### sans ETAT-CIBLE (3)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts |
 |---|---|---|---|---|
+| `netz:eskalation_katalog_1213` | an | `netz-eskalation-katalog-1213.md` | oui | — |
 | `schreib_zeile.eventlog` | absente | `tagesbericht-aufbewahrung-loeschen.md` | oui | — |
 | `verlauf:kv` | aus | `verlauf-nur-insert.md` | oui | — |
 
