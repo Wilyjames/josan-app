@@ -102,6 +102,10 @@ const LECTEUR = {
   "concept:v2_tausch_echt_1219": "ansicht/tausch/tauschEcht.js",   // I161d (R57) : lecteur réel des échanges acceptés (via I161e e810b64385)
   "concept:v2_rechnungen_bezahlt_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I158g (R25) : 2e source, bezahltAm des factures
   "concept:v2_exposition_echt_1219": "ansicht/exposition/expositionEcht.js",   // I158g (R44) : exposition unique sur la semaine réelle
+  "concept:v2_fahrzeug_weg_echt_1219": "gedaechtnis/lesen/repli22/fahrzeugWegEcht.js",   // I166 (C2-REPLI-22) : R15, clé c2, fiche c2
+  "concept:v2_einheit_doppelt_echt_1219": "gedaechtnis/lesen/repli22/einheitDoppeltEcht.js",   // I166 : R16
+  "concept:v2_teil_dossier_echt_1219": "gedaechtnis/lesen/repli22/teilDossierEcht.js",   // I166 : R17
+  "concept:v2_server_uhr_echt_1219": "gedaechtnis/lesen/repli22/serverUhrEcht.js",   // I166 : R35
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -169,7 +173,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(76);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
+    expect(CLES.length).toBe(80);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I160e R09 (RACCORD) : + fix:v2_fahrer_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
