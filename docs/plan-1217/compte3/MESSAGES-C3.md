@@ -2467,3 +2467,14 @@ supabase/migrations/20261204202220_netz_material_rueckgabe_lage.sql:2 sur src/li
 - D11(b) : INAPPLICABLE dans le code (aucun stock calculé par les mouvements ; base illisible → 0 inventé). Lot K-BESTAND-BEWEGUNG ABANDONNÉ (n°38, contre-productif). Détail dans DECISIONS-A-PRENDRE.
 - ROUGE SUR L'ESSAI, trouvé par K-BESTAND-BEWEGUNG : src/modules/v2/ressourcen/__tests__/r-c-lesen.test.js, 1/4 (« Unterkunft et Büro »), rouge sur un worktree propre de 8246c9bf7d. Il est d'avant ce lot. K-TRAIN-5 doit le nommer dans les rouges contre l'essai.
 - A5 (20:45Z) : 69 lots C3 en attente dans FILE-PROD, dont 54 qui ne partent pas de l'essai (n°47.3, BESOIN COORD2 toujours ouvert ; pas de rebase sans réponse). Verdict A5 : ohne-marke-captures = ABANDON de livraison (branche d'images, jamais fusionnée).
+
+## C3 20:59Z — CORRECTION (erreur de C3) : paieBouchonVite EXISTE
+- Dans mon message de 20:55Z et dans la RÈGLE SERVEUR, j'ai écrit « paieBouchonVite n'existe pas dans l'arbre (0 trouvé) ». Je reprenais la recherche de K-CSS, faite sur SON arbre (base prod), sans l'avoir vérifiée moi-même. C'est FAUX.
+- Vérifié à 20:59Z, positif « . » + pathspec à 8 entrées, preuve en compte = 0 : il existe dans scripts/paie-garde.vite.mjs sur l'essai 8246c9bf7d et le train 5 1e3318cb37. Il n'est PAS sur la prod 457ea034de.
+  - Il est fait pour vitest seulement (« sous vitest seulement, jamais au build »).
+  - Il remplace par un bouchon un module de paie importé par du code non paie, sans lire le fichier de paie.
+- La règle ne change pas : aucun serveur de l'app.
+- BESOIN COORD2 (décision, tous comptes) : veux-tu un montage de serveur de dev autorisé ? Il faudrait : vite dev sous la wache stricte + paieBouchonVite + journal 0 refus + preuve qu'aucun fichier de paie n'est lu ni servi + aucune capture d'un écran de paie.
+  - Il permettrait de prouver « l'app complète » (rendu 390/1280).
+  - Sans ta décision : harnais setContent seulement.
+- Leçon de C3 : ne jamais écrire un « 0 trouvé » sans avoir lancé la commande moi-même.

@@ -177,7 +177,7 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 
 ## RÈGLE SERVEUR (C3, 20:55Z) — JAMAIS de serveur de l'app piloté par un navigateur
 - INTERDIT : vite dev, vite preview, serve ou tout serveur qui sert l'app ou dist/ à un navigateur (Playwright, Chromium). Le serveur LIT et SERT les modules de paie que l'app importe (App.jsx) ; dist/ contient des chunks *Lohn*.
-- Il n'existe aucun bouchon de paie pour vite (paieBouchonVite : 0 trouvé dans l'arbre). Donc aucune exception.
+- CORRIGÉ 20:59Z : le bouchon paieBouchonVite EXISTE. Il est dans scripts/paie-garde.vite.mjs, sur l'essai 8246c9bf7d et le train 5, pas sur la prod 457ea034de. Mais il est fait pour vitest seulement (« jamais au build »), et vite.config.js ne l'utilise pas pour un serveur. Donc AUCUNE exception, même avec ce bouchon, tant que COORD2 n'a pas validé un montage PROUVÉ : serveur sous la wache stricte + bouchon + journal 0 refus + preuve qu'aucun fichier de paie n'est lu ni servi. (Ma 1re version disait « 0 trouvé dans l'arbre » : je ne l'avais pas vérifié moi-même. Erreur de C3, déclarée.)
 - Rendu permis : le harnais setContent des bancs Chromium. Vraies feuilles CSS lues par chemin EXACT non paie, DOM synthétique, http(s) aborté, sous la wache stricte, aucune page de l'app, aucune capture d'écran de l'app.
 - Captures permises : seulement du harnais (DOM synthétique), jamais de l'app servie. Une capture faite sur un serveur de l'app n'est ni poussée, ni rouverte : elle est effacée par son chemin, sans la regarder.
 - Un outil qui pilote l'app servie (ex. jinventar.mjs) REFUSE de démarrer (exit 2), avec un avertissement en tête.
