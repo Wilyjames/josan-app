@@ -14,7 +14,7 @@ Lue par `src/modules/v2/ansicht/ohneIdNull.js` (`ohneIdNullAn`). Aucune migratio
 **Ce que fait la clé** (ORDRE N°12, lot P1 n°2 K-OHNE-ID-NULL ; relevé `src/__tests__/quellen-r2-kreuz/r2-kreuz-1219-chromium.test.js`, chefin 1280, 15 constats) :
 - **I · keine Kennung** : la Kennung courte « v2·512c » (kurzId de `anschluss/echt.js`, `ansicht/krise.js`, `ansicht/tranche172.js`) n'est plus écrite (Lage voll, Dossier, Teile, Krise, Mein Zwilling, Terrain-Leitung, Tranchenvergleich, Warum) ni portée en `title` ; la ligne « Dieselbe Kennung wie in der Lage » disparaît (Wochenplan, EchtAnsicht) ; là où la Kennung servait de nom (Liste ↔ Karte, mode expert « Objekte », titre « Im Modul öffnen »), on écrit « Baustelle X · Tag ».
 - **N · unbekannt ≠ 0** :
-  - « Fahrzeug: 0 von 5 Schichten geprüft (Fahrzeuge nicht gelesen) » → « Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) » (Wochenplan, Dossier, Mein Zwilling) ;
+  - « nicht geprüft » : déjà dans l'essai (R2 R-2), rien sous la clé. Un domaine sans aucune Schicht jugée parce que rien n'a été lu s'écrit déjà « Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) » (`anschluss/echt.js`, `nichtGeprueftText`, essai) ; un 0 JUGÉ (« Fahrzeug: 0 von 2 Schichten geprüft (Fahrzeug nicht zugeordnet) ») reste écrit, clé AUS comme AN (ordre n°20, K-REVUE-2 R3) ; `anschluss/echt.js` = essai, aucun appel de la clé ;
   - Dokumentdeckung : lecture des Einsätze échouée → « nicht gelesen · Einsätze nicht gelesen » (avant : « nicht gemessen ») ; Einsätze lus et aucun bestimmbar → « 0 % · 0 von N Einsätzen bestimmbar » reste, c'est un vrai compte (ordre n°20 de COORD2) ;
   - « Posten offen: 0 » → « kein Posten offen » ;
   - total des Einsätze de la Lage voll, plan non lu : « 0 · Prognose » → « nicht gelesen · Prognose » ;
@@ -26,7 +26,7 @@ Lue par `src/modules/v2/ansicht/ohneIdNull.js` (`ohneIdNullAn`). Aucune migratio
 |---|---|---|
 | Kennung à l'écran | aucune | règle « aucun id technique visible » (REGLES-FENETRES-C3) |
 | Nom à la place de la Kennung | « Baustelle X · Tag » | champs déjà affichés à côté (baustelle, tag) |
-| Domaine sans aucune Schicht jugée | « nicht geprüft » | même forme que la ligne Büro (`nichtGeprueftText`) |
+| Domaine sans aucune Schicht jugée | — (rien sous la clé) | « nicht geprüft » : déjà dans l'essai (R2 R-2) ; le 0 jugé reste (ordre n°20) |
 
 **Signale** : aucun signal créé.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — ce lot ne touche ni la paie ni les projets ; aucun montant de paie, aucun motif d'absence.

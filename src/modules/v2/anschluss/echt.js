@@ -14,7 +14,7 @@ import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, 
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
-import { geprueftZahl } from "../ansicht/ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { gesamtPruefen } from "../szenario/gesamt.js";
+import { gesamtPruefen } from "../szenario/gesamt.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -161,7 +161,7 @@ export function nichtGeprueftText(l) {
     const ja = ids.filter((id) => l.pruef[id] && l.pruef[id][d] && l.pruef[id][d].geprueft).length;
     if (ja === ids.length) continue;
     const gruende = [...new Set(ids.map((id) => l.pruef[id] && l.pruef[id][d] && !l.pruef[id][d].geprueft ? l.pruef[id][d].grund : null).filter(Boolean))];
-    teile.push(ja === 0 && gruende.length && gruende.every((g) => / nicht gelesen$/.test(g)) ? `${DOMAENE_NAME[d]}: nicht geprüft (${gruende.join("; ")})` : `${DOMAENE_NAME[d]}: ${geprueftZahl(ja, `${ja} von ${ids.length} Schichten geprüft`)} (${gruende.join("; ")})`);   // R2 R-2 (19.12, COORD) : rien de lu → « nicht geprüft (… nicht gelesen) », jamais « 0 von n » (le vrai 0, jugé, reste)
+    teile.push(ja === 0 && gruende.length && gruende.every((g) => / nicht gelesen$/.test(g)) ? `${DOMAENE_NAME[d]}: nicht geprüft (${gruende.join("; ")})` : `${DOMAENE_NAME[d]}: ${ja} von ${ids.length} Schichten geprüft (${gruende.join("; ")})`);   // R2 R-2 (19.12, COORD) : rien de lu → « nicht geprüft (… nicht gelesen) », jamais « 0 von n » (le vrai 0, jugé, reste)
   }
   if (!l.buero || !l.buero.gelesen) teile.push(`${DOMAENE_NAME.buero}: nicht geprüft (${l.buero ? l.buero.grund : "Vertretungsplan nicht gelesen"})`);
   teile.push("Katalog: in den Verdikten nicht geprüft");

@@ -6,7 +6,7 @@
 //   I · aucun identifiant technique visible : la Kennung « v2·512c » (kurzId de anschluss/echt.js, ansicht/krise.js,
 //       tranche172.js) n'est plus écrite à l'écran ni dans un title ; la ligne « Dieselbe Kennung wie in der Lage »
 //       disparaît ; là où la Kennung servait de nom, on écrit la Baustelle et la Schicht (« Baustelle Nord · Mo 14.12. »).
-//   N · inconnu ≠ 0 : « 0 von 5 Schichten geprüft (… nicht gelesen) » → « nicht geprüft (… nicht gelesen) » ;
+//   N · inconnu ≠ 0 : « nicht geprüft (… nicht gelesen) » : déjà dans l'essai (R2 R-2), rien sous la clé (le 0 jugé reste, K-REVUE-2 R3) ;
 //       Dokumentdeckung, lecture des Einsätze échouée → « nicht gelesen » (Einsätze lus : « 0 von N bestimmbar » reste, ordre n°20) ; « Posten offen: 0 » → « kein Posten
 //       offen » ; le total des Einsätze de la Lage non lue → « nicht gelesen » ; Mein Zwilling sans source lue →
 //       « nicht gelesen » (le calcul « null statt 0 » de l'audit 10.4, mz/audit104.js, sous cette clé aussi).
@@ -25,8 +25,6 @@ export const kennungTitel = (id, an = ohneIdNullAn) => (an() ? undefined : id);
 export const ortStattKennung = ({ baustelle, tag } = {}, alt, an = ohneIdNullAn) =>
   (an() ? [baustelle ? `Baustelle ${baustelle}` : "", tag || ""].filter(Boolean).join(" · ") : alt);
 
-/** N : « Domaine: x von n Schichten geprüft » quand x = 0 → « nicht geprüft » (AUS : `alt`). */
-export const geprueftZahl = (ja, alt, an = ohneIdNullAn) => (ja === 0 && an() ? "nicht geprüft" : alt);
 /** N : Dokumentdeckung quand la LECTURE des Einsätze a échoué (ordre n°20 de COORD2 : « 0 von 2 bestimmbar » sur des Einsätze
  *  lus est un vrai compte et reste) ; AUS ou lecture réussie : `alt`. */
 export const dokumentUngelesen = (ungelesen, alt, an = ohneIdNullAn) =>

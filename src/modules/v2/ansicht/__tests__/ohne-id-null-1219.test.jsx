@@ -1,11 +1,13 @@
 // ============================================================
 //  K-OHNE-ID-NULL (ORDRE N°12, 19.12.2026) — clé concept:v2_ohne_id_null_1219, livrée AUS.
 //  ① AUS (clé absente, « aus », « AN », « true », « », « ein ») : chaque fonction de ohneIdNull.js rend la valeur
-//    d'avant (même référence) ; les modèles écrivent les textes d'avant (« 0 von 2 Schichten geprüft », « Posten offen: 0 »,
+//    d'avant (même référence) ; les modèles écrivent les textes d'avant (« Posten offen: 0 »,
 //    « 0 % », « v2·a1b2 · Nord ») ; chaque ligne changée garde l'expression du head de l'essai (95f36ee9b1) en argument.
 //    Preuve d'écran entière : r2-kreuz-chromium KREUZ_VOLL=1, clé absente = essai, 170 scènes, 0 bloc différent.
-//  ② AN : plus de Kennung ni de title d'id ; « nicht geprüft », « nicht gelesen », « kein Posten offen ».
-//  ③ contre-épreuve : un nombre LU reste écrit (2 von 2 geprüft, 3 Posten, 1 von 2 bestimmbar) ; la clé AUS rend le 0.
+//  ② AN : plus de Kennung ni de title d'id ; « nicht gelesen », « kein Posten offen ». « nicht geprüft » : déjà dans
+//    l'essai (R2 R-2), rien sous la clé ; le 0 JUGÉ « 0 von 2 Schichten geprüft » reste AUS comme AN (K-REVUE-2 R3).
+//  ③ contre-épreuve : un nombre LU reste écrit (3 Posten, 1 von 2 bestimmbar) ; la clé AUS rend le 0.
+//  ⑤ câblage V2LageVoll l.43 : kennzahlen reçoit { ungelesen: !lageGelesen } (source) + contre-épreuve.
 //  ④ gardes : ohneIdNull.js n'importe que schalterKarte ; aucune paie, aucune écriture.
 //  Données INVENTÉES.
 // ============================================================
@@ -15,7 +17,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { V2_OHNE_ID_NULL, ohneIdNullAn, kennungText, kennungTitel, ortStattKennung, geprueftZahl, dokumentUngelesen, postenOffenText, eigeneOhneProfil } from "../ohneIdNull.js";
+import { V2_OHNE_ID_NULL, ohneIdNullAn, kennungText, kennungTitel, ortStattKennung, dokumentUngelesen, postenOffenText, eigeneOhneProfil } from "../ohneIdNull.js";
 import { nichtGeprueftText } from "../../anschluss/echt.js";
 import { kette7, kennzahlen, experte } from "../lage/modell.js";
 import { modulTitel } from "../mz/modulWeg.js";
@@ -53,7 +55,6 @@ describe("① AUS — la valeur d'avant", () => {
       expect(kennungText("v2·a1b2")).toBe("v2·a1b2");
       expect(kennungTitel("v2-a1b2c3")).toBe("v2-a1b2c3");
       expect(ortStattKennung(V[0], "v2·a1b2")).toBe("v2·a1b2");
-      expect(geprueftZahl(0, "0 von 2 Schichten geprüft")).toBe("0 von 2 Schichten geprüft");
       expect(dokumentUngelesen(true, alt)).toBe(alt);
       expect(kennzahlen([], { ungelesen: true }).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gemessen", basis: "" });
       expect(postenOffenText(0, "Posten offen: 0")).toBe("Posten offen: 0");
@@ -75,7 +76,7 @@ describe("① AUS — la valeur d'avant", () => {
     expect(lus).toHaveLength(1);
     expect(lus[0]).not.toMatch(/ohneIdNull|dokumentUngelesen|postenOffenText|ortStattKennung/);
     expect(m).toContain("ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || \"\"}`.trim())");
-    expect(lies("src/modules/v2/anschluss/echt.js")).toContain("geprueftZahl(ja, `${ja} von ${ids.length} Schichten geprüft`)");
+    expect(lies("src/modules/v2/anschluss/echt.js")).not.toMatch(/ohneIdNull|geprueftZahl|K-OHNE-ID-NULL/);   // R3 : echt.js = essai
     expect(lies("src/modules/v2/ansicht/mz/modell.js")).toContain("nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn())");
   });
 });
@@ -86,7 +87,7 @@ describe("② AN — aucune Kennung, « nicht gelesen » au lieu de 0", () => {
     expect(ohneIdNullAn()).toBe(true);
     expect(kennungText("v2·a1b2")).toBe("");
     expect(kennungTitel("v2-a1b2c3")).toBeUndefined();
-    expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: nicht geprüft (Fahrzeug nicht zugeordnet) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
+    expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: 0 von 2 Schichten geprüft (Fahrzeug nicht zugeordnet) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
     expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toBe("kein Posten offen · Teams vollständig: 2 von 2");
     expect(kennzahlen([], { ungelesen: true }).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gelesen", basis: "Einsätze nicht gelesen" });   // lecture échouée
     expect(experte({ verdikte: V }).objekte).toEqual(["Baustelle Nord · Mo 14.12.", "Baustelle Süd · Di 15.12."]);
@@ -101,7 +102,6 @@ describe("② AN — aucune Kennung, « nicht gelesen » au lieu de 0", () => {
 describe("③ contre-épreuve — un nombre lu reste écrit", () => {
   it("AN : 2 von 2, 3 Posten, 1 von 2 bestimmbar, profil lu", () => {
     karte(AN);
-    expect(geprueftZahl(2, "2 von 2 Schichten geprüft")).toBe("2 von 2 Schichten geprüft");
     expect(postenOffenText(3, "Posten offen: 3")).toBe("Posten offen: 3");
     const alt = { wert: "50 %" };
     expect(dokumentUngelesen(false, alt)).toBe(alt);
@@ -139,5 +139,23 @@ describe("④ gardes", () => {
   it("fiche présente, avec Empfehlung, Rückweg, Profil", () => {
     const f = lies("docs/schalter/concept-v2-ohne-id-null-1219.md");
     for (const x of ["**Profil**", "**Rückweg**", "**Empfehlung: an**", "Lohn/Projekte : manuell, auf Wunsch des Chefs", "Valeurs par défaut"]) expect(f).toContain(x);
+  });
+});
+
+describe("⑤ câblage V2LageVoll l.43 — kennzahlen reçoit { ungelesen: !lageGelesen }", () => {
+  const ZEILE = "const kz = useMemo(() => kennzahlen(q.verdikte, { ungelesen: !lageGelesen }), [q, lageGelesen]);";
+  it("source : la ligne 43 passe l'état de lecture de la Lage", () => {
+    const zeilen = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n");
+    expect(zeilen[42].trim()).toBe(ZEILE);
+    expect(zeilen.filter((l) => l.includes("kennzahlen(")).map((l) => l.trim())).toEqual([ZEILE]);
+  });
+  it("contre-épreuve : sans ce câblage (ungelesen absent ou faux), la lecture échouée ne dit pas « nicht gelesen »", () => {
+    karte(AN);
+    const dok = (o) => kennzahlen([], o).find((k) => k.key === "dokument");
+    expect(dok({ ungelesen: true })).toMatchObject({ wert: "nicht gelesen", basis: "Einsätze nicht gelesen" });
+    expect(dok(undefined)).toMatchObject({ wert: "nicht gemessen", basis: "" });
+    expect(dok({ ungelesen: false })).toMatchObject({ wert: "nicht gemessen", basis: "" });
+    expect(/kennzahlen\(q\.verdikte, \{ ungelesen: !lageGelesen \}\)/.test("const kz = useMemo(() => kennzahlen(q.verdikte), [q]);")).toBe(false);
+    expect(/kennzahlen\(q\.verdikte, \{ ungelesen: !lageGelesen \}\)/.test("kennzahlen(q.verdikte, { ungelesen: lageGelesen })")).toBe(false);
   });
 });
