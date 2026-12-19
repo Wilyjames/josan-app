@@ -170,3 +170,7 @@ Clé = clé AUS dans l'essai `0cbad0393d` (fiche `docs/schalter/…`). « fictif
 - Allumage dans l'ordre de LISTE-RESTE §3 Étape 0 ; aucun écran `concept:v2_*` AN sans `concept:v2_echte_daten_1217`.
 - Pilote avec de vraies personnes (§17.4) et période de référence (§18.6 l.1453).
 - Décisions humaines (DECISIONS-A-PRENDRE.md) : prix renfort / location / nuit (D3), `maxAlter` des 15 sources, 10 arbitrages §19.1 (dont « indivisible par type de prestation »), stockage des brouillons.
+
+## 5. RESTES TECHNIQUES (bancs et gardes) — sans fenêtre pour l'instant, à programmer après le train 6 (C3 23:35Z)
+- RT1 · warum-1218.test.jsx (src/modules/v2/ansicht/warum/__tests__/) garde 2 sha écrits en dur, BASIS d6d256a42d et 7c9d345f77 (App.jsx), antérieurs au lot bancs-prod-t5. La règle veut un avant calculé (liste fermée de blocs) ou une réf nommée. Lot à part, après la relecture de a5ce311629.
+- RT2 · question ouverte, non mesurée : la prod 2fc9b21219 a Teile.jsx à 52 lignes (hotfix ohne-marke-prod b2fa9f7509) et une autre version de warum-1218. Le banc est-il rouge en prod ? Après la pose du train 5, sa version du banc (rouge 14/15) arrive en prod ; la correction a5ce311629 suit avec le train 6 (bancs-prod-t5).
