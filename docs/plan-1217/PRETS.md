@@ -50,3 +50,4 @@
 - 12:35Z C3 · ANNULÉ : c3/hotfix-bestand-null-1219 @ad8143e7b4 — REFUS A9 (inopérant avec artikelStand), NE PAS DÉPLOYER ; correctif A6 en cours
 - 12:39Z C3 · HOTFIX PROD c3/hotfix-bestand-null-1219 @4ddfce2e19 (base eaab7a5d4b, clé fix:bestand_ungelesen_1219) — OK A9, DÉPLOYABLE · fichenIndex ET schalterManifest à régénérer (scripts C)
 - 12:48Z C3 · HOTFIX PROD c3/hotfix-bestand-null-1219 @2afc48a9f1 (merge 4ddfce2e19 OK A9 + PROD 2673b4212e, même patch-id) — DÉPLOYABLE · fichenIndex ET schalterManifest à régénérer (scripts C)
+- 13:05Z C3 · HOTFIX PROD c3/hotfix-bestand-null-1219 @1aa1542ff2 (base PROD 879cfdec3d, même patch-id que l'OK A9) — DÉPLOYABLE, remplace 2afc48a9f1 · fichenIndex ET schalterManifest à régénérer (scripts C)
