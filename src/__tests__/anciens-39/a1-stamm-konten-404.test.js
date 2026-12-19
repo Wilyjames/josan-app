@@ -34,14 +34,7 @@ async function buendelnApp(quelle) {
     return await einSkript((zusatz) => rolldown({   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env.VITE_SUPABASE_URL_PRODUKTION": '"http://127.0.0.1:9"', "import.meta.env.VITE_SUPABASE_KEY_PRODUKTION": '"bank-fake"', "import.meta.env.VITE_SUPABASE_URL": '""', "import.meta.env.VITE_SUPABASE_KEY": '""', "import.meta.env.VITE_SUPABASE_URL_STAGING": '""', "import.meta.env.VITE_SUPABASE_KEY_STAGING": '""', "import.meta.env.VITE_UMGEBUNG": "undefined" } },
-      // POSE M a1 (19.12, ROUGES) : src/lib/vernetzung/pontDomaenen/*.js (fusion MZ pose-m-essai d54904d3f8) tirent 16 dépôts par
-      // import() paresseux ; einSkript (dynStatischFuer) les rendait statiques → cycle vers storage.js, la liste d'init eager
-      // passait avant `init_storage` (« init_storage is not a function », window.__start jamais posé). L'écran Stammdaten
-      // n'ouvre aucun de ces dépôts : dans CE banc, ces import() rendent un refus nommé ; l'app ne change pas.
-      plugins: [{ name: "pont-domaenen-hors-scene", transform(code, id) {
-        if (!/\/src\/lib\/vernetzung\/pontDomaenen\/[^/]+\.js$/.test(id.split("\\").join("/")) || !code.includes("import(")) return null;
-        return { code: code.replace(/\bimport\(\s*(["'])[^"'`]+\1\s*\)/g, 'Promise.reject(new Error("banc a1 : dépôt hors scène"))') };
-      } }, ...zusatz, { name: "vite-suffixe-leer",
+      plugins: [...zusatz, { name: "vite-suffixe-leer",
         resolveId(q) { return /\?(url|inline|raw|worker)(&(url|inline|raw|worker))*$/.test(q) ? { id: "\0leer:" + q } : null; },   // M9 04.12 : aussi les suffixes combinés (« ?worker&inline », zwillingRechner/rejeuRechner.js)
         load(id) { return id.startsWith("\0leer:") || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
