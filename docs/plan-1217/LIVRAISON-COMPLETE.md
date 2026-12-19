@@ -542,7 +542,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-liste-karte-1219 | cd916448cb | LIVRER (banc liste-karte 11/11 ; écarts AUS = 2 lignes C1 nommées ; sur b3be886821) |
 | reprise/c2-int-banc-croise-b-1219-tete2 | 4675f9a9c0 | DÉJÀ DEDANS (contenu dans la tête 9cceb27ef3, P-39 clos) |
 | reprise/c2-int-banc-croise-b-1219-tete3 | 4b1c880a52 | ABANDONNÉE (fusion = arbre de la tête ; 2e commit doublon divergent d'I163 83688946a1) |
-| reprise/c2-seul-echt-r-serie-1219 | 6b98dfe1cd | LIVRER (R25 complète, paiements réels, sur 3eec42a3da) (R25 ajouté, clé AUS concept:v2_rechnungen_echt_1219) (bancs + rapport ; 16 GETESTET-PRÊT ; patch C1 I161/01 R23) |
+| reprise/c2-seul-echt-r-serie-1219 | c5cf7d84c2 | LIVRER (R25 complète, paiements réels, sur 3eec42a3da) (R25 ajouté, clé AUS concept:v2_rechnungen_echt_1219) (bancs + rapport ; 16 GETESTET-PRÊT ; patch C1 I161/01 R23) |
 | reprise/c2-prod-18-1219 | 352919c37f | DOCS-BANC (PROD-18.md, 17 exigences vertes hors prod, chemin d'allumage) |
 | reprise/c2-besoins-i154f-1219 | 486d1bc59a | DOCS-BANC (patch C1 garde de paie fichenIndex : plus aucune fiche lohn lue) |
 | reprise/c2-seul-faux-vert-a61-1219 | 154bed343d | EN COURS (patch C1 n1-stand 02 avec clé livré ; audit A61 13/97) |
