@@ -102,7 +102,14 @@ describe("concept 1.3 · le mois suivant : amélioré ou seulement déplacé ?",
 describe("pureté, paie, clé AUS", () => {
   afterEach(() => schalterLeserSetzen(null));
   it("aucun supabase, paquet, réseau ; reste dans v2 ; n'importe jamais la paie", () => {
-    expect(reinheit(join(MOD, "versprechen.js"), { erlaubtUnter: V2 }).verboten).toEqual([]);
+    // K-ROUGES-ESSAI-A (c3, 19.12) : I163e (4833e8cb99, fix:datum_anzeige_1219) fait lire la clé par src/lib/schalterKarte.js.
+    // Seule sortie de v2 permise : CE fichier, nommé ; reinheit l'a parcouru (supabase / réseau / paquet y sont cherchés aussi)
+    // et il n'importe rien lui-même. Toute autre sortie, et tout autre défaut, rougit.
+    const KARTE = resolve(V2, "../../lib/schalterKarte.js");
+    const r = reinheit(join(MOD, "versprechen.js"), { erlaubtUnter: V2 });
+    expect(r.verboten.filter((v) => v !== `${join(MOD, "versprechen.js")}: verlässt ${V2} → ${KARTE}`)).toEqual([]);
+    expect(r.dateien).toContain(KARTE);
+    expect(reinheit(KARTE, { erlaubtUnter: dirname(KARTE) }).dateien).toEqual([KARTE]);   // le lecteur de clés n'importe rien
     expect([...readFileSync(join(MOD, "versprechen.js"), "utf8").matchAll(/from\s+["']([^"']+)["']/g)].map((m) => m[1])
       .filter((x) => /lohn|woche\.js|vertretungQuelle|Abwesenheiten/i.test(x))).toEqual([]);
   });
