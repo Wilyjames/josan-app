@@ -1,0 +1,14 @@
+diff --git a/scripts/signale-1218/sichtbarkeit.mjs b/scripts/signale-1218/sichtbarkeit.mjs
+index 0e9865b2f2..cb8f3d3d80 100644
+--- a/scripts/signale-1218/sichtbarkeit.mjs
++++ b/scripts/signale-1218/sichtbarkeit.mjs
+@@ -29,7 +29,8 @@ const PLANSPIEL_SCHALTER = "planspiel:innen_signale_1218";
+ 
+ // ---------- fichiers lus (jamais la paie) ----------
+ const PAIE_NOM = /^(lohn|lohnsaetze|lohnPruefung)|^AbwesenheitenView\.jsx$|^vertretungQuelle\.js$/i;
+-const paie = (rel) => PAIE_NOM.test(path.basename(rel)) || /^src\/modules\/lohn\//.test(rel) || /^src\/lib\/lohn/.test(rel) || rel === "src/lib/woche.js";
++const paie = (rel) => PAIE_NOM.test(path.basename(rel)) || /^src\/modules\/lohn\//.test(rel) || /^src\/lib\/lohn/.test(rel) || rel === "src/lib/woche.js"
++  || /(^|\/)lohn/i.test(rel) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(rel);   // I173 (remplace I154j-a) : maLohnSicht.js manquait ; /i partout
+ function dateien(dir, endungen) {
+   const out = [];
+   const lauf = (d) => {
