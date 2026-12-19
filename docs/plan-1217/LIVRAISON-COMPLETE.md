@@ -885,3 +885,12 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/selbst-m11-vertretung-rls-1219 | 49eda7b1b4 | LIVRER → P-66 |
 | reprise/planspiel-keine-fakezahlen-1219 | 831948eac6 | LIVRER (candidat HOTFIX Planspiel) → P-67 |
 
+#### Arbitrage COORD ~06:18Z sur A-oublis-0615 (+ P-43)
+- P-62 recette-echt-bancs2 : posé avec HOTFIX7b (tête 645eac526f). P-65 recette-echt-bancs : CADUQUE (remplacée par P-62).
+- P-63 dossier-m590-corps : tête finale DOSSIER 24f064ea05, posée (B 08:08).
+- P-64 p-planspiel-ouverture : WIP de P, après le hotfix Planspiel puis rebase.
+- P-66 selbst-m11-vertretung-rls : POSÉ (e948cc9f4a).
+- P-67 planspiel-keine-fakezahlen : ANNULÉ par PLANSPIEL (masquage à la source sur 4827b151a4, WIP).
+- P-43 dossier-d3-chromium : ABANDONNÉ (doublon de #232).
+- PROD = 1ec2cda549 (HOTFIX7b, 06:22Z) → oublis.sh passe à PROD=1ec2cda549.
+
