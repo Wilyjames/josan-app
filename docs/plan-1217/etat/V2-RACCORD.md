@@ -282,8 +282,9 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 19.12 06:47Z : P-71 vérifié (V2Tafel absent de la prod 1ec2cda549 → NON, pose n) ; RESTE-POSE-N (A6–A10 posés, A13–A17 rouges B, E écartés) et REPONSES compte 2 (rouges B, I150e/02 écarté) poussés sur le bus ba2c3ae97f.
 - LOT c1-i162-i158c : branche reprise/raccord-c1-i162-i158c-1219 @ ea2ea6ad5d (I162 42096e8a0b + I158c : fix:ausfuehrung_anzeige_1219, fix:v2_glossar_leer_1219, vorpruefen suit la carte) ; banc i158c 10/10 UTC+Berlin.
 
+- 19.12 06:52–07:00Z : contrôle paie I162/I158c (0 import paie) ; tri compte 2 (I161c, I160b patch, P-73, I158f 01 → B ; 02/03 → COORD) ; REPONSES et RESTE-POSE-N poussés ; A2 et A9 réglés ; oublis P-74…P-80 (bus 128fe121cb).
 ## PRÉSENT
-- Série de 154 fichiers (I162 + I158c + voisins) seuls, UTC et Berlin en cours (scratchpad c1-utc.log / c1-ber.log).
+- Série 154 fichiers (wt-c1) UTC 56 / Berlin 55 ; rejeux A4–A8 seuls sur a2b2f83018 (wt-e).
 
 ## FUTUR
 - Série verte → build factice → PRÊT c1-i162-i158c à COORD (§13.4 : aucune source de prévision, rendu). Oublis PROD=1ec2cda549 /15 min ; RESTE-POSE-N /15 min ; SYNC.
