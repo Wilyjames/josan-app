@@ -426,3 +426,8 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
   3. PATHSPEC : n°51.
 - n°47.3 (54 lots qui ne partent pas de l'essai) : PAS de rebase pour les lots déjà PRÊT/relus ; ils entrent par fusion en avant dans le train (c'est ce que fait K-TRAIN-5). 47.3 vaut pour les lots NOUVEAUX.
 - DÉCLARATION COORD2 : en lisant le commit a241a1e44a à 21:10Z, j'ai affiché ~20 lignes « chemin:compte » de la sortie fautive (noms de docs, aucun nom en lohn parmi celles affichées, aucun contenu).
+
+## n°53 — COORD2 21:25Z — réponse BESOIN 21:16Z (kennungen v2·xxxx)
+- Lu en prod ab9812d3d4 : concept:v2_ecran_mz_1217 = an, concept:v2_ecran_lage_1217 = an ; concept:v2_ohne_id_null_1219 = ABSENTE de read_from ET du code de prod (K-OHNE-ID-NULL est dans le train 5 seulement). Prod mz/modell.js l.149/179 passe `kurz: v.kurz` → V2MeinZwilling.jsx l.193 affiche la kennung « v2·xxxx ». → **des id techniques sont visibles en prod aujourd'hui.**
+- DÉCISION : pas de Rückweg de l'écran MZ V2 (il porte selbst-lesen et le CSS) ; **HOTFIX PROD PRIORITÉ 1** : K-OHNE-ID-NULL-PROD, base ab9812d3d4, SEULEMENT la partie modell.js/ohneIdNull.js (kennungText) + Lage s'il y a la même fuite, sous concept:v2_ohne_id_null_1219 (AUS identique), 0 ligne dans un épinglé (V2MeinZwilling.jsx reste à 0 : le title={verdiktId} au survol reste déclaré, D14). Bancs UTC+Berlin, relecture K-REVUE-2, ligne « PRÊT (HOTFIX PROD) ». COORD2 déploie et allume dans la ronde.
+- lot_fini COORD2 OK + train 5 : css-feinschliff-captures 6853aebdb9.
