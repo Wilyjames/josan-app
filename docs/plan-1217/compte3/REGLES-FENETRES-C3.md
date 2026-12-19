@@ -110,3 +110,6 @@ Tu écris en français simple. L'app est en allemand.
 - Toujours interdits : `scripts/lib/paie-pfad.mjs` (18 outils), `localize-dates.cjs`, `welt.mjs`, `pruefen.mjs --alle`.
 - fichenIndex et schalterManifest : quand la branche contient 2c01fd6ff6, on les régénère avec ces scripts (commit à part, --pruefen vert) au lieu de faire « l'union à la main ». Sinon, rien ne change : « à régénérer (scripts C) ».
 - Nouveaux NON PROUVÉ (paie) : sicht-1218 l.245, v10.be-sitzung ④, seiten-abdeckung, l8-v2-austritt, c50-urlaubsabgeltung.
+
+## 14:20Z — build factice : grep des hôtes et comparaison de dist
+- Les morceaux de dist issus des fichiers paie sans « lohn » dans leur nom (AbwesenheitenView, vertretungQuelle, lohnPruefung, maLohnSicht, woche) ne doivent être ni lus ni comparés octet pour octet. Exclusions obligatoires : `--exclude='*[lL][oO][hH][nN]*' --exclude='AbwesenheitenView*' --exclude='vertretungQuelle*' --exclude='maLohnSicht*' --exclude='woche*'`. Pour ces morceaux, on compare seulement le nom et la taille. (Constaté par K-MZ-CHUNKS : la commande commune les lisait, sans rien afficher.)
