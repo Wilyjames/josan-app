@@ -136,12 +136,12 @@
    ]
   },
   "src/modules/zwillingMa/quellen.js": {
-   "lignes": 272,
+   "lignes": 274,
    "tranches": [
     [
      1,
      94,
-     "Lese-Hook-Bausteine: ausQuery (TanStack→Lesung), netzLesen prüft für MA zuerst state:koordination/state:ketten (null=nicht lesbar) und ruft ablaufGesten.meine, traegerAusPlan (Funktionen mit Träger), wocheVon. Importiert weekEinsaetze aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Keine Schreibaufrufe."
+     "Lese-Hook-Bausteine: ausQuery (TanStack→Lesung), netzLesen prüft für MA zuerst state:koordination/state:ketten (null=nicht lesbar) und ruft ablaufGesten.meine, traegerAusPlan (Funktionen mit Träger), wocheVon. Importiert weekEinsaetze aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Keine Schreibaufrufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule."
     ],
     [
      95,
@@ -150,8 +150,8 @@
     ],
     [
      149,
-     272,
-     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe."
+     274,
+     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule."
     ]
    ]
   },
