@@ -87,5 +87,22 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T12:02Z	c3/rebase-planspiel-relais-boden-1219	6833a9afbf	A8	C3	CONTROLE-OK	-	-	base 95f36ee9b1 (1 commits)
 2026-12-19T12:02Z	c3/docs-bancs-oublis-1219	852fb91abc	A1	C3	CONTROLE-OK	-	-	base e47cec2c41 (7 commits)
 2026-12-19T12:04Z	c3/rebase-vitesse4-1219	19c395e043	A5	C3	CONTROLE-OK	-	-	base 897a8647e2 (1 commits)
+2026-12-19T12:05Z	c3/lernen-ecran-1219	000c606cb5	A9	C3	REFUS	20261219680000_v2_lektion.sql	concept:v2_lernen_1219,concept:v2_lernen_ecran_1219,dossier:inconnu	clé(s) sans fiche docs/schalter ; base 95f36ee9b1 (8 commits) ; sans fiche: dossier:inconnu
+2026-12-19T12:06Z	c3/lernen-ecran-1219	587c42980f	A9	C3	REFUS	20261219680000_v2_lektion.sql	concept:v2_lernen_1219,concept:v2_lernen_ecran_1219,dossier:inconnu	clé(s) sans fiche docs/schalter ; base 95f36ee9b1 (10 commits) ; sans fiche: dossier:inconnu
+2026-12-19T12:07Z	c3/docs-bancs-oublis-2-1219	42e589ec92	A3	C3	REFUS	-	-	épinglé src/modules/v2/ansicht/mz/V2MeinZwilling.jsx +6 ; base 2b0364e542 (1 commits)
+2026-12-19T12:08Z	c3/ausf-echt-1219	5503136bcb	K-R8	C3	CONTROLE-OK	20261219683100_v2_ein_ausfuehrer_1219.sql,20261219691900_v2_ueberwachung_server.sql	concept:v2_ein_ausfuehrer_1219,concept:v2_ueberwachung_server_1219,concept:v2_ueberwachung_server_ansicht_1219	base 897a8647e2 (18 commits)
+2026-12-19T12:08Z	c3/bestand-null-1219	28493d3073	A6	C3	CONTROLE-OK	-	concept:v2_bestand_gemeinsam_1219,concept:v2_bestand_ungelesen_1219	base 897a8647e2 (5 commits)
+2026-12-19T12:08Z	c3/rebase-c2-codiert-getestet-1219	3cfd35528d	A7	C3	CONTROLE-OK	-	-	base 897a8647e2 (1 commits)
+2026-12-19T12:09Z	c3/oublis-outil-1219	1517ad6e96	K-VERIF	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (4 commits)
+2026-12-19T12:10Z	c3/messen-echt-1219	48eaf80cc0	K-LAGE	C3	CONTROLE-OK	20261219684000_v2_messen_lesen_1219.sql	concept:v2_messen_echt_1219	base 95f36ee9b1 (6 commits)
 2026-12-19T12:08Z	c3/oublis-outil-1219	1517ad6e96	A5	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (4 commits)
 2026-12-19T12:10Z	c3/train-1219-1	eaab7a5d4b	K-TRAIN	C3	CONTROLE-OK	-	-	base 96a863913d (8 commits)
+2026-12-19T12:12Z	c3/rebase-planspiel-ouverture-2-1219	472c22db0e	A5	C3	CONTROLE-OK	-	perf:planspiel_ouverture_1219	base 95f36ee9b1 (2 commits)
+2026-12-19T12:14Z	c3/messen-echt-1219	87e8871784	K-LAGE	C3	CONTROLE-OK	20261219684000_v2_messen_lesen_1219.sql	concept:v2_messen_echt_1219	base 95f36ee9b1 (8 commits)
+2026-12-19T12:14Z	c3/lernen-ecran-1219	81926a4ec1	A9	C3	REFUS	20261219680000_v2_lektion.sql	concept:v2_lernen_1219,concept:v2_lernen_ecran_1219,dossier:inconnu	clé(s) sans fiche docs/schalter ; base 95f36ee9b1 (12 commits) ; sans fiche: dossier:inconnu
+2026-12-19T12:14Z	c3/rebase-planspiel-ouverture-2-1219	472c22db0e	A5	C3	CONTROLE-OK	-	perf:planspiel_ouverture_1219	base 95f36ee9b1 (2 commits)
+2026-12-19T12:14Z	c3/ln-ruecklauf-1219	777c58d72f	K-R8	C3	CONTROLE-OK	20261219693000_v2_ln_ruecklauf.sql	concept:v2_ln_ruecklauf_1219	base 06bea5e1ad (2 commits)
+2026-12-19T12:15Z	c3/releves-1219	af0d621c1b	A6	C3	CONTROLE-OK	-	concept:v2_ablesung_diff_1219	base 06bea5e1ad (2 commits)
+2026-12-19T12:15Z	c3/r5-domaenen-1219	84aa36de69	A8	C3	CONTROLE-OK	-	concept:v2_domaenen_alle_1219	base e47cec2c41 (8 commits)
+2026-12-19T12:15Z	c3/docs-bancs-oublis-2-1219	fe0c0c6f52	A3	C3	CONTROLE-OK	-	-	base 2b0364e542 (2 commits)
+2026-12-19T12:15Z	c3/releves-1219	18e3565cd3	A6	C3	CONTROLE-OK	-	concept:v2_ablesung_diff_1219	base 06bea5e1ad (3 commits)
