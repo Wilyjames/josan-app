@@ -11,7 +11,7 @@
 import { describe, it, expect, afterEach, beforeEach, beforeAll, afterAll, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, rmSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -65,6 +65,9 @@ afterAll(() => { for (const d of gesetzt) rmSync(d, { force: true }); });
 describe("concept:v2_dossier_warum_1219 AUS : le Wochenplan réel rend comme le code d'avant (calculé), à l'octet", () => {
   let Vorher, REF;
   beforeAll(async () => {
+    // remarque A6 : tout reste d'une passe interrompue est effacé AVANT (motif exact, dossier de l'hôte seulement ; aussi dans .gitignore)
+    const dossier = path.join(WURZEL, path.dirname(ECHT_DATEI));
+    for (const f of readdirSync(dossier)) if (/^EchtAnsicht\.vorher-[a-z]+-\d+\.jsx$/.test(f)) rmSync(path.join(dossier, f), { force: true });
     const neu = readFileSync(path.join(WURZEL, ECHT_DATEI), "utf8");
     const d = essaiDiff(WURZEL, ECHT_DATEI);
     if (d === null) throw new Error(`NON PROUVÉ : ${ESSAI_REF} absente`);
