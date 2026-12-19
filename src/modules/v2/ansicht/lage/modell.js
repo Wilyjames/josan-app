@@ -124,8 +124,8 @@ export function kennzahlen(verdikte = []) {
   const dd = dokumentDeckung(verdikte.map((v) => ({ bestimmbar: !nichtGelesen(v) })));
   return [
     { key: "bedarf", name: "Bedarfsdeckung", wert: planPostenAn() ? ((pz) => (pz == null ? "nicht gemessen" : quoteText(bedarfsDeckung({ zugeteiltZulaessig: pz, festBestellt: gesamt, quelleUnabhaengig: false }))))(planZugeteilt(mitZeit, std)) : quoteText(bd), basis: bd.basis },
-    { key: "bereitschaft", name: "Einsatzbereitschaft", wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis: `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },
-    { key: "dokument", name: "Dokumentdeckung", wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },
+    { key: "bereitschaft", name: "Einsatzbereitschaft", wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis: planPostenAn() && lageNullAn() && bereitschaftUnbestimmt(eb) ? "" : `${de(eb.teilteams)} Std. Teilteams · ${de(eb.quelleUnbekannt)} Std. Quelle unbekannt` },   // R2 (COORD) : non mesuré → la ligne entière
+    { key: "dokument", name: "Dokumentdeckung", wert: planPostenAn() && lageNullAn() && !(dd.zaehler.wert > 0) ? "nicht gemessen" : quoteText(dd), basis: planPostenAn() && lageNullAn() && !(dd.zaehler.wert > 0) ? "" : `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },   // R2 (QUELLEN ②) : aucun Einsatz bestimmbar (source non lue) → « nicht gemessen »
   ];
 }
 
@@ -157,7 +157,7 @@ export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true
     stand: stand || (kopf && kopf.datum) || "nicht gelesen",
     regeln,
     quellen: Object.entries(quellen || {}).map(([k, s]) => ({ k, s: s === "gelesen" ? "gelesen" : "nicht gelesen" })),
-    objekte: verdikte.map((v) => `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim()),
+    objekte: verdikte.map((v) => (planPostenAn() ? `${v.baustelle || "ein Einsatz"} · ${v.tag || ""}`.replace(/ · $/, "") : `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim())),   // R2 (QUELLEN ①) : echte AN → aucune Kennung en texte
   };
 }
 

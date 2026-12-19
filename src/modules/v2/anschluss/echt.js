@@ -277,9 +277,9 @@ const varianteZeile = (id, name, lx, zusatz) => {
   const posten = teams.flatMap((t) => t.posten || []);
   return {
     id, name, zustand, verdikte: v,
-    grund: offen ? `${offen} von ${v.length} Schichten nicht bereit.` : "Alle Schichten bereit.",
-    stunden: std(Math.max(0, gefordert - betroffen)), gefordert: std(gefordert),
-    teams: `${teams.filter((t) => t.vollstaendig).length} von ${teams.length}`, posten: `${posten.filter((p) => p.ressourceId).length} von ${posten.length}`,
+    grund: offen ? `${offen} von ${v.length} Schichten nicht bereit.` : v.length ? "Alle Schichten bereit." : "Keine Schicht gelesen.",   // R2 (COORD) : liste vide → jamais « Alle Schichten bereit »
+    stunden: v.length ? std(Math.max(0, gefordert - betroffen)) : "nicht gelesen", gefordert: v.length ? std(gefordert) : "nicht gelesen",   // R2 (COORD) : liste vide → « nicht gelesen »
+    teams: v.length ? `${teams.filter((t) => t.vollstaendig).length} von ${teams.length}` : "nicht gelesen", posten: v.length ? `${posten.filter((p) => p.ressourceId).length} von ${posten.length}` : "nicht gelesen",
     zusatz,
   };
 };

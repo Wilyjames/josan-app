@@ -215,12 +215,12 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   const stand = meinZwillingStand(signale, "ich", { vollstaendigGelesen: !unvollstaendig || alleAufgaben.length > 0 });
   const nurLohn = meine.length > 0 && meine.every((p) => p === "lohn");
   const leer = alleAufgaben.length ? null : {
-    text: "Keine eigene Aufgabe offen",
-    umfang: nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || p).join(" · ") || "kein Profil"}.`,
+    text: !gelesen ? "Eigene Aufgaben: nicht gelesen" : "Keine eigene Aufgabe offen",   // R2 (QUELLEN ③, 19.12) : lecture en échec → jamais « keine »
+    umfang: !gelesen ? "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen." : nurLohn ? UMFANG.lohn : `Geprüft: ${vs.length} ${vs.length === 1 ? "Einsatz" : "Einsätze"} ${echt ? "dieser Woche" : "auf der Kopie"} für ${meine.map((p) => PROFIL_NAME[p] || p).join(" · ") || "kein Profil"}.`,
     geteilt: imBlick.length,
   };
   return {
     profile: meine.map((p) => ({ id: p, name: PROFIL_NAME[p] || p })), echt: !!echt, satz: stand.text, eigene: alleAufgaben.length,
-    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false,
+    prioritaer, weitere, vertretungen, michVertreten, imBlick, leer, unvollstaendig, kopie: !echt, schreibt: false, ...(gelesen ? {} : { gelesen: false }),
   };
 }
