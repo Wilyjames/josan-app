@@ -44,6 +44,19 @@ export const PAKETE = Object.freeze({
   R3: Object.freeze({ titel: "rallumage R3 · Übung sur copie (décision COORD)", schluessel: Object.freeze([
     "concept:v2_zwilling_suite_1218", "concept:v2_ergebnis_1218", "concept:v2_krise_voll_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_ecran_stadt_1217",
   ]) }),
+  // H7 — revue du hotfix7 (incident Kopie) : tous les écrans V2 AN + echte_daten, SAUF les 4 clés R3 restées éteintes (COORD (a)).
+  // Critère : VISUEL_KOPIE=1 → 0 trace pour chefin, master, BUERO et MA, 390 et 1280.
+  H7: Object.freeze({ titel: "hotfix7 · tous écrans + données réelles (sans R3)", schluessel: Object.freeze([
+    "concept:v2_echte_daten_1217",
+    "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217",
+    "concept:v2_warum_1218", "concept:v2_ecran_vergleich_1217", "concept:v2_ecran_krise_1217", "concept:v2_ecran_mz_1217",
+    "concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ecran_terrain_1217", "concept:v2_ergebnis_1218",
+    "concept:v2_libellen_1218", "concept:v2_signale_1218", "concept:v2_signal_zustaende_1218", "concept:v2_quellen_zeit_1218",
+    "concept:v2_assistent_1218", "concept:v2_modell_1218", "concept:v2_ecran_steuerung_1218", "concept:v2_ecran_szenarien_1218",
+    "concept:v2_ecran_modi_1218", "concept:v2_zwilling_echt_1218", "concept:v2_lage_gesten_1218", "concept:v2_lage_kopf_details_1218",
+    "concept:v2_bedingungen_libell_1218", "concept:v2_ueberwachung_1218", "concept:v2_dossier_1218", "concept:v2_ausfuehrung_1218",
+    "concept:v2_audit_19_1218", "fix:v2_namen_verdikt_1219", "fix:v2_leitung_kennung_1219",
+  ]) }),
   // P2 — les finitions et audits concept:v2_* restants de la liste B (sur P1 allumé).
   P2: Object.freeze({ titel: "finitions et audits V2 (sur P1)", schluessel: Object.freeze([
     "concept:v2_echte_daten_1217", "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217",
