@@ -14,17 +14,23 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
+// SURVEILLANT DE PAIE (C, COORD 08:13Z) : banc lancé sous `node --import paie-garde.wache.mjs`. La table standard des droits
+// (rechteKatalog → roles.js) importe lohnKontoProfile.js : COUPÉ par vi.mock (jamais ouvert ; dans roles.js il ne sert qu'au
+// domaine « lohn » de darfSchreiben, non joué ici). Ni _rechte.js ni backendFlag.js importés (copie locale ci-dessous).
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d ? [d] : []) }));
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { akteurLeserSetzen } from "../../lib/akteurKarte.js";
-import { setRechteZeilen } from "../../lib/rechteSpeicher.js";
-import { _readFromFuerBank } from "../../data/backendFlag.js";
+import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
+import { standardRollen } from "../../lib/rechteKatalog.js";
+import { VERLAUF_RECHT } from "../../modules/v2/anschluss/sicht.js";
 import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
 import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
-import { standardZeilen } from "../../modules/v2/anschluss/__tests__/_rechte.js";
+// copie locale de _rechte.js standardZeilen (COORD 08:13Z)
+const standardZeilen = () => { const z = []; for (const recht of [...new Set(Object.values(VERLAUF_RECHT).flat())]) for (const d of standardRollen(recht) || []) if (DROLE_ZU_ROLLE[d]) z.push({ rolle: DROLE_ZU_ROLLE[d], permission: recht }); return z; };
 import { OhneKopie } from "../../modules/v2/anschluss/OhneKopie.jsx";
 import { V2Stil } from "../../modules/v2/ansicht/Teile.jsx";
 import { V2Szenarien, StrategieEcht } from "../../modules/v2/ansicht/zwilling/V2Zwilling.jsx";
@@ -43,11 +49,11 @@ const GEPATCHT = lesen(HOST).includes("echtZugangDazu(");
 const ECHT = "concept:v2_echte_daten_1217", SANS = "fix:v2_sans_kopie_1219", ZE = "concept:v2_zwilling_echt_1218", SZ = "concept:v2_ecran_szenarien_1218";
 const karte = ({ zugang = true, zwEcht = true, echt = true } = {}) => {
   const k = { [SZ]: "an", [SANS]: "an", [ECHT]: echt ? "an" : "aus", [ZE]: zwEcht ? "an" : "aus", [V2_ZWILLING_ECHT_ZUGANG]: zugang ? "an" : "aus" };
-  schalterLeserSetzen(() => k); _readFromFuerBank(k); return k;
+  schalterLeserSetzen(() => k); return k;
 };
 const WER = { chefin: { name: "", rolle: "chefin", drole: "chefin" }, ma: { name: "Person MA-01", rolle: "mitarbeiter", drole: "mitarbeiter" }, keiner: null };
 const welt = (wer = "chefin", stand = true) => { akteurLeserSetzen(WER[wer] ? () => WER[wer] : null); setRechteZeilen(standardZeilen()); _appStandLeeren(); if (stand) appStandMelden(echtStand()); };
-afterEach(() => { _readFromFuerBank(null); schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZeilen(null); _appStandLeeren(); });
+afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); setRechteZeilen(null); _appStandLeeren(); });
 
 // l'élément de l'hôte, copié de V2Zwilling.jsx (branche kopieGesperrt) ; le banc vérifie que la copie est fidèle (③)
 const hostEl = () => h("section", { className: "v2e", "data-anker": "v2.szenarien" }, h(V2Stil), h(OhneKopie, { was: "Szenarien" }));
