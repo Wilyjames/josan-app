@@ -227,3 +227,11 @@ Les deux clés restent : `concept:v2_zugang_1219` (rouges-base, via integ) et `c
 |---|---|
 | `docs/schalter/ETAT-CIBLE.json` | union par (quelle, cle) : + 1 entrée de ⑧ (`read_from` `zwilling:chat_ereignis_1219`, t12) |
 | `pilot/__tests__/pilot-173-174.test.js` | ⑧ : `von: 10` (comme essai 1) |
+
+### ⑨₂ `c2-stil-cle-1219` @ `3c916207e1` — 4 conflits
+| fichier | résolution |
+|---|---|
+| `lage/V2LageVoll.jsx` (2 hunks) | essai (⑦₂ ⊇ stil-cle : même feuille `v2ZugangAn()`, plus `ZugangC1Stil` et `lageKetteStil()`) |
+| `pilot/plan.js` | essai (clés de stil-cle ⊆ essai) |
+| fichenIndex, schalterManifest, REGISTRE | scripts |
+`Teile.jsx` : pas de conflit (stil-cle = rouges-base sur ce fichier).
