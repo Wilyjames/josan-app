@@ -35,7 +35,7 @@
 //  preuves ; `--pruefen` vérifie la table signée et sort 1 si une preuve a
 //  bougé.
 // ============================================================
-import { readdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
+import { gardeFs } from "../../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const { readdirSync, readFileSync, existsSync, writeFileSync } = fsG;
 import { join, dirname, posix, basename } from "node:path";
 import { RACINE, liesDrehbuch } from "./geste-schema.mjs";
 import { ankerPruefen, codeAnker, ankerHerkunft, sonderZiel } from "./code-anker.mjs";

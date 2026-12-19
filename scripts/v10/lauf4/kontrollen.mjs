@@ -38,7 +38,7 @@
 //  Ce module ne joue rien, n'écrit sur aucune base, n'ouvre aucun réseau.
 //  28.10.2026 · train-r355 (EXT-14) — EXT-27 26ab5a1fe décale planung.js (+26) et dokument/ablage.js (+17/+18) : les lignes `quelle` citées suivent, contenu de chaque ligne vérifié identique (68 renvois), aucune attente changée.
 // ============================================================
-import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from "node:fs";
+import { gardeFs, importOhnePaie } from "../../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } = fsG;
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { RACINE, DREHBUCH_DIR, FENSTER, KONTROLLEN, pruefeGeste } from "./geste-schema.mjs";
@@ -46,7 +46,7 @@ import { schirmAdresse } from "./ecran/seite.mjs";
 import { inventarLesen } from "./ecran/p5.mjs";
 import { basisFuer } from "./basis-tabelle.mjs";
 import { ankerPruefen, codeAnker } from "./code-anker.mjs";
-import * as ROLLEN from "../../../src/lib/roles.js";
+const ROLLEN = await importOhnePaie(new URL("../../../src/lib/roles.js", import.meta.url).href);
 import { lesungGesten } from "./lesungen.mjs";
 
 export const SWEEP_PFAD = join(RACINE, "src", "diagnose", "gate-sweep.json");
