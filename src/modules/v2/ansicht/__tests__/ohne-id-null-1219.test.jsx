@@ -36,8 +36,8 @@ const V = [
 const LAUF = {
   woche: ["s1", "s2"],
   pruef: {
-    s1: { fahrzeug: { geprueft: false, grund: "Fahrzeuge nicht gelesen" }, bett: { geprueft: true }, material: { geprueft: true } },
-    s2: { fahrzeug: { geprueft: false, grund: "Fahrzeuge nicht gelesen" }, bett: { geprueft: true }, material: { geprueft: false, grund: "Material nicht gelesen" } },
+    s1: { fahrzeug: { geprueft: false, grund: "Fahrzeug nicht zugeordnet" }, bett: { geprueft: true }, material: { geprueft: true } },
+    s2: { fahrzeug: { geprueft: false, grund: "Fahrzeug nicht zugeordnet" }, bett: { geprueft: true }, material: { geprueft: false, grund: "Material nicht gelesen" } },
   },
   buero: { gelesen: true },
 };
@@ -58,7 +58,7 @@ describe("① AUS — la valeur d'avant", () => {
       expect(kennzahlen([], { ungelesen: true }).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gemessen", basis: "" });
       expect(postenOffenText(0, "Posten offen: 0")).toBe("Posten offen: 0");
       expect(eigeneOhneProfil(n0, { meine: [], aufgaben: 0 })).toBe(n0);
-      expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: 0 von 2 Schichten geprüft (Fahrzeuge nicht gelesen) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
+      expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: 0 von 2 Schichten geprüft (Fahrzeug nicht zugeordnet) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
       expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toBe("Posten offen: 0 · Teams vollständig: 2 von 2");
       expect(kennzahlen(V).find((k) => k.key === "dokument")).toMatchObject({ wert: "0 %", basis: "0 von 2 Einsätzen bestimmbar" });
       expect(experte({ verdikte: V }).objekte).toEqual(["v2·a1b2 · Nord · Mo 14.12.", "v2·d4e5 · Süd · Di 15.12."]);
@@ -71,7 +71,9 @@ describe("① AUS — la valeur d'avant", () => {
     const m = lies("src/modules/v2/ansicht/lage/modell.js");
     expect(m).toContain("postenOffenText(offen, `Posten offen: ${offen}`)");
     expect(m).toContain("dokumentUngelesen(ungelesen, { wert: \"nicht gemessen\", basis: \"\" })");
-    expect(m).toContain("{ key: \"dokument\", name: \"Dokumentdeckung\", wert: quoteText(dd), basis: `${dd.zaehler.wert} von ${dd.nenner.wert} Einsätzen bestimmbar` },");   // ordre n°20 : Einsätze lus → l'expression de la base, telle quelle
+    const lus = m.split("\n").filter((l) => l.includes('{ key: "dokument", name: "Dokumentdeckung", wert:'));   // ordre n°20 : la ligne des Einsätze lus reste celle de l'essai (aucun appel de la clé)
+    expect(lus).toHaveLength(1);
+    expect(lus[0]).not.toMatch(/ohneIdNull|dokumentUngelesen|postenOffenText|ortStattKennung/);
     expect(m).toContain("ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || \"\"}`.trim())");
     expect(lies("src/modules/v2/anschluss/echt.js")).toContain("geprueftZahl(ja, `${ja} von ${ids.length} Schichten geprüft`)");
     expect(lies("src/modules/v2/ansicht/mz/modell.js")).toContain("nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn())");
@@ -84,7 +86,7 @@ describe("② AN — aucune Kennung, « nicht gelesen » au lieu de 0", () => {
     expect(ohneIdNullAn()).toBe(true);
     expect(kennungText("v2·a1b2")).toBe("");
     expect(kennungTitel("v2-a1b2c3")).toBeUndefined();
-    expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
+    expect(nichtGeprueftText(LAUF)).toBe("Fahrzeug: nicht geprüft (Fahrzeug nicht zugeordnet) · Material: 1 von 2 Schichten geprüft (Material nicht gelesen) · Katalog: in den Verdikten nicht geprüft.");
     expect(kette7(KETTE, V).find((g) => g.nr === 2).zusatz).toBe("kein Posten offen · Teams vollständig: 2 von 2");
     expect(kennzahlen([], { ungelesen: true }).find((k) => k.key === "dokument")).toMatchObject({ wert: "nicht gelesen", basis: "Einsätze nicht gelesen" });   // lecture échouée
     expect(experte({ verdikte: V }).objekte).toEqual(["Baustelle Nord · Mo 14.12.", "Baustelle Süd · Di 15.12."]);
