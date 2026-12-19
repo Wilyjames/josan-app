@@ -32,3 +32,6 @@ Source : docs/c3/wache-fils-1219.md, section « Mesure d'impact ». Base : c3/wa
 - NON PROUVÉ (serveur) — serveur de l'app lancé dans un fils, sans wache :
   - `src/modules/planspiel1215/__tests__/maquette-sichtbar-1218.test.js`
   - `src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js`
+
+## Rouge connu, déclaré
+- `tests/ablaeufe-1216/vernetzung-banc.test.mjs` l.15-17 attend le statut 0 de `vernetzung-bauen.mjs --check`. Ce `--check` répond maintenant « NICHT GEPRÜFT » (exit 2) tant qu'une source de paie est écartée par le nom : ce banc est donc rouge par construction. Il était déjà NON PROUVÉ (il lit lui-même la paie) et n'est pas lancé. Le contrôle de VERNETZUNG-ZUORDNUNG.json hors paie est repris par `zuordnung-ohne-paie-1219.test.js`.
