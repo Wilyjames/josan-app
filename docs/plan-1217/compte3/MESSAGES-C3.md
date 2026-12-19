@@ -1097,3 +1097,96 @@ Méthode : ancêtres vérifiés à 17:56Z sur essai 8246c9bf7d et train-essai-5 
   - 2 bancs de garde NON PROUVÉ : paie-garde-breit-1219e, mig-grep-1219d ;
   - point : allumer « vergleich » en bloc allumerait des clés interdites.
   - Faits (retirés de la liste) : FILE-PROD 36e0608add ; hotfix selbst-lesen-prod 3cda39bbc9 déployé.
+
+## C3 18:28Z — tour + ÉTAT POUR ronde.sh (ordre n°42)
+Livraisons reçues depuis 18:16Z :
+- K-STATIQUE-LEKTION FINI : c3/croisement-r9-r4-1219 passe à d56cab731a. Lot_fini CONTROLE-OK.
+  - Bancs SQL STATIQUES (texte seul), en UTC + Berlin, 0 refus, contre-épreuves par mutation :
+    - 680000 lektion : 17/17 ;
+    - 681900 kreislauf : 16/16.
+  - Réserves avouées :
+    - « offen » est imposé par le déclencheur, pas par la policy ;
+    - l'inverse fait DROP TABLE, sans DROP POLICY nommé ;
+    - l'exécution SQL n'est pas prouvée (décision c).
+  - kreislauf-k-r4-1219-pglite : NON PROUVÉ, laissé dans l'arbre, jamais lancé.
+  - Sur la branche seule, reinheit (gedaechtnis) et lernen-1219 entrent dans des dossiers lohn par leur propre parcours de src → NON PROUVÉ sur la branche seule. K-TRAIN-5 les relance sur le train.
+  - → relecture K-REVUE-2 (point 4).
+- A1 FINI (ordre n°38) : c3/recup-oublis-2-1219 au sha 527be94ac4.
+  - PRIS : liste-codiert-getestet, RELECTURE-POSE-N.md, langsam-c1 (9/9).
+  - Le reste est REMPLACÉE ou EXCLU avec preuve : PGlite, épinglés (App.jsx, PlanspielTor), Planspiel, contre-productif (P3), hôte gardé (P7 krise).
+  - Migration 20261219506301_v2_erinnerung_version_server NON appliquée → nouvelle fenêtre Sonnet K-L3-VERSION (session_01UVC4StDGjRUGn7fek6MEtV) : migration + inverse + banc SQL statique ; le banc PGlite est EXCLU.
+  - 7 raccords du compte 1 « à rebaser » (04, 19, 21, 22, 27, 40, 45) → nouvelle fenêtre Opus K-RACCORDS-C1 (session_01UVC4SrroQDpiE3T2Wg63GA).
+  - → relecture K-REVUE-4.
+- K-ZIEL-HAUS FINI : info-wert bc51e58b8c et empreintes-calculees 3753e71940. Lot_fini OK.
+  - La référence lageVoll de aus-octet-global devient un AVANT CALCULÉ : 5 lots, 13 blocs, liste fermée.
+  - Résultats : 15/15, ziel-haus 12/12, info-wert 12/12.
+  - → relecture : nouvelle fenêtre Opus K-REVUE-4 (session_01UVC4Su9ZGosANvwM4cmmCu), qui relit aussi A1.
+- K-EMPREINTES-2 : lot_fini OK sur ses 3 sha.
+  - Écart avoué : ses bancs ont tourné sans BANK_AUSSCHLUSS et sans garde readdir. Relance en cours.
+  - Relecture K-REVUE-3 en cours.
+- K-TRAIN-5 a reçu la liste complète du n°42 :
+  - les lots A à D ;
+  - la prod 3cda39bbc9 en dernier ;
+  - ne jamais lancer les bancs *-pglite* ;
+  - relancer reinheit et lernen-1219 avec la garde readdir.
+
+ÉTAT POUR ronde.sh — dernier sha par branche, une ligne chacune.
+- Contexte :
+  - j'ai lancé ronde.sh SANS l'appel au site, en LC_ALL=C.UTF-8, et il a sorti 45 ACTION ;
+  - j'ai relancé lot_fini sur 21 têtes : 19 CONTROLE-OK et 2 REFUS (faux positif, voir BESOIN (e)) ;
+  - les lignes sont dans FILE-PROD.tsv.
+- Déjà dans le train 5 (691574c033), ou dans l'essai pour les 3 lignes marquées « (essai) » :
+- PRÊT (train 5, déjà dedans) c3/c2-recup-1219 @82f1365a7d → train 5
+- PRÊT (train 5, déjà dedans) c3/experte-1219 @f2ffa5bf38 → train 5
+- PRÊT (train 5, déjà dedans) c3/n91-euro-1219 @0e11dd01ad → train 5
+- PRÊT (train 5, déjà dedans) c3/teilbar-regel-1219 @273b18d2f8 → train 5
+- PRÊT (train 5, déjà dedans) c3/info-wert-echt-1219 @ae4bebcace → train 5
+- PRÊT (train 5, déjà dedans) c3/lernen-ecran-1219 @e3aba14c0c → train 5
+- PRÊT (train 5, déjà dedans) c3/croisement-r48-team-v2-1219 @fa126027cb → train 5
+- PRÊT (train 5, déjà dedans) c3/rebase-c2-seul-403-relance-n2-1219 @8033992fb6 → train 5 (essai)
+- PRÊT (train 5, déjà dedans) c3/rebase-p-planspiel-blatt-layout-1219 @3484ee9219 → train 5
+- PRÊT (train 5, déjà dedans) c3/welt-ohne-paie-1219 @7bcfa4d13e → train 5
+- PRÊT (train 5, déjà dedans) reprise/c3-lage-1219 @6155fb0764 → train 5
+- PRÊT (train 5, déjà dedans) reprise/c3-r8-ueberwachung-1219 @bfb78c03a6 → train 5
+- PRÊT (train 5, déjà dedans) reprise/mz-namen-r0-1219 @c8adf9bfaf → train 5
+- PRÊT (essai) reprise/c3-r3-quellen-zeit-1219 @d73380cd49 → essai, train 5
+- PRÊT (essai) c3/train-essai-3 @e031bde672 → essai, train 5
+- PRÊT (train 5, déjà dedans) c3/r4-signale-1219 @64aced8c88 → train 5 ; lot_fini REFUS = faux positif, voir BESOIN (e)
+- PRÊT (train 5, déjà dedans) reprise/c3-r4-signale-1219 @6e8b04a1bd → train 5 ; même faux positif
+- À fusionner dans le train 5 (K-TRAIN-5 en cours) :
+- PRÊT (train 5, à fusionner) c3/croisement-r9-r4-1219 @d56cab731a → train 5
+- PRÊT (train 5, à fusionner) c3/kontinuitaet-1219 @bea8abd91e → train 5
+- PRÊT (train 5, à fusionner) c3/petits-correctifs-recup-1219 @4b8c72e6cc → train 5
+- PRÊT (train 5, à fusionner) c3/selbst-lesen-1219 @4593e3f49d → train 5 (version ESSAI ; la version prod 3cda39bbc9 est déployée)
+- PRÊT (train 5, à fusionner) c3/messen-echt-1219 @ce33788a1f → train 5
+- PRÊT (train 5, à fusionner) c3/oublis-outil-1219 @a3207f19bd → train 5
+- PRÊT (train 5, à fusionner) c3/terrain-bancs-1219 @c3019231b5 → train 5
+- PRÊT (train 5, à fusionner) c3/r30-r33-pglite-1219 @9d29b54655 → train 5
+- PRÊT (train 5, à fusionner) c3/rouges-essai-a-recup-1219 @22995acc2a → train 5
+- PRÊT (train 5, à fusionner) c3/szenarien-echt-1219 @6f507374f6 → train 5
+- PRÊT (train 5, à fusionner) c3/info-wert-1219 @bc51e58b8c → train 5
+- PRÊT (train 5, à fusionner) c3/empreintes-calculees-1219 @3753e71940 → train 5
+- PRÊT (train 5, à fusionner) c3/recup-oublis-2-1219 @527be94ac4 → train 5
+- PRÊT (train 5, à fusionner) c3/lage-1219 @f5b5fcd9b3 → train 5
+- PRÊT (train 5, à fusionner) c3/r5-domaenen-1219 @adea716a35 → train 5
+- Hors train, avec raison :
+- EXCLU c3/ausf-echt-1219 — son contenu propre n'est qu'un banc PGlite (décision c).
+- EXCLU c3/croisement-r48-team-1219 — REMPLACÉE : ses 2 clés plan.js sont dans l'essai et le train 5 (par croisement-r48-team-v2).
+- EXCLU c3/experte-codes-1219 — REMPLACÉE (46ed547357 dans le train 5, 320835c3a2 + 97862c5632 dans l'essai) ; réserve en arbitrage.
+- EXCLU c3/rebase-nachprod-r2-1219 — REMPLACÉE par 78d2c61890 + 82f1365a7d ; nachprod-r2.mjs ÉCARTÉ.
+- EXCLU c3/rouges-essai-a-1219 — REMPLACÉE : 2 fichiers par 5489673dde (essai), 4 bancs repris sur rouges-essai-a-recup (train 5).
+- EXCLU c3/train-essai-1 — REMPLACÉE : 0 fichier propre.
+- EXCLU c3/train-essai-2 — REMPLACÉE : 0 fichier propre.
+- EXCLU c3/verdicts-a9-1219 — branche de bus (voir 17:51Z).
+
+BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
+- (a) LOCALE. Dans une locale POSIX (c'est mon cas : LC_CTYPE=POSIX), 'PR[ÊE]T' et 'ÉCART' ne trouvent jamais rien. Les sections 2 et 3 sont alors VIDES sans le dire : c'est pour ça que ta ronde de 18:28Z n'a trouvé que les 6 « sans destination ». Correctif :  en tête du script.
+- (b) Section 2. Le test HOTFIX passe AVANT le test essai/train 5. La ligne PRÊT HOTFIX de selbst-lesen cite les 2 versions (prod 3cda39bbc9, essai 4593e3f49d). Résultat : c3/selbst-lesen-1219 (4593e3f49d, version essai, pour le train 5) restera « HOTFIX PROD À DÉPLOYER » pour toujours. Correctif : tester essai et train 5 d'abord, ou ne prendre que le sha qui suit « HOTFIX PROD ».
+- (c) Section 3. Elle ne saute pas les branches EXCLU, alors que la section 2 les saute. Résultat : croisement-r48-team, train-essai-1, train-essai-2 et verdicts-a9 resteront « lot_fini manquant ».
+- (d) Toute ligne qui contient le mot PRÊT (même « TRAIN-PRÊT refusé ») déclare un PRÊT. Et MESSAGES-C3, lu après PRETS.md, a le dernier mot. D'où les vieux sha. Le bloc ci-dessus remet le dernier sha à jour.
+- (e) lot_fini prend « v2:s1b » pour une clé. C'est en réalité un type de signal dans un banc : kreislauf-k-r4-1219.test.jsx, l.86. D'où le REFUS sur c3/r4-signale-1219 (64aced8c88) et reprise/c3-r4-signale-1219 (6e8b04a1bd), qui sont dans le train 5. Correctif proposé : chercher les clés dans le diff SANS les bancs (comme diff_app). Je relance lot_fini après.
+- (f) La ligne 604 de MESSAGES-C3 (K-VERIF 13:45Z) cite reprise/hotfix-planspiel-schnell-1219 (af840577e4). Ce n'est pas un PRÊT du compte 3, et ce sha n'est ni dans la prod, ni dans l'essai, ni dans le train 5. Est-ce ta branche ?
+- (g) c3/train-essai-5 (a8e7889b85) : c'est l'ancien TRAIN-PRÊT refusé. Ça se règlera au vrai TRAIN-PRÊT.
+- Migrations à appliquer à la pose :
+  - 683100, 680000, 681900, 684000, 691900, 693000 ;
+  - bientôt 20261219506301 (K-L3-VERSION), hors ordre, à appliquer après des versions plus récentes.
