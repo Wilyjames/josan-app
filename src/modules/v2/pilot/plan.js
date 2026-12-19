@@ -68,7 +68,6 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ereignisse_r10_1218", phase: "referenz", sieht: MOTOR, was: "Panne und Ende der Schicht als Fakten" },
   { key: "concept:v2_parallel_1218", phase: "referenz", sieht: MOTOR, was: "V1-Verbraucher parallel gelesen" },
   { key: "concept:v2_vertraege_echt_1218", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 an den echten Aufrufern" },
-  { key: "concept:v2_team_unterkunft_1219", phase: "referenz", sieht: MOTOR, was: "Gemeinsame Tage des Teams und Nächte je Person (Motor)" },
   { key: "concept:v2_krise_finition_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise: Feinschliff (Beträge nur für Geld-Profile)" },
   { key: "concept:v2_vergleich_tranche_1218", phase: "vergleich", sieht: LEITUNG, was: "Erste Tranche im Vergleich" },
   { key: "concept:v2_bedingungen_libell_1218", phase: "pilot", sieht: LEITUNG, was: "„Bedingungen“ in der Lage" },
