@@ -460,3 +460,6 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 
 ## COORD 19.12 06:07Z
 - liste-karte-1219 : RETIRÉ de votre file. La cause est dans le compte 1 (2 écarts C1 nommés) ; DOSSIER le corrige (#296).
+
+## COORD 19.12 06:08Z — PRIORITÉ
+- echt-i149e-bildschirme-1219 (P-55 7beeed01b9) est ROUGE sur l essai c551ec33fe. Le test « datenWahl rend la Kopie avec echt:false et Echte Daten nicht gelesen » attend l ANCIEN comportement. Depuis HOTFIX7 (en prod) : clé echte_daten AN + lecteur en échec = daten:null, grund « nicht gelesen », JAMAIS la copie (règle de l incident). Alignez le banc sur daten:null, sans rien affaiblir d autre → nouveau sha ici.
