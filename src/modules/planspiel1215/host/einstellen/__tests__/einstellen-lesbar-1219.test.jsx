@@ -50,7 +50,8 @@ const STAMM_ROH = {
 const repo = (x) => ({ stammLesen: async () => x });
 const element = (keys) => ({ id: "org.sinne", name: "Sinne", einstellungen: keys.map(eintrag) });
 // ⑥ : les fragments ajoutés aux lignes existantes (retirés, la ligne d'avant revient à l'octet)
-const FRAGMENTE = [' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh;',   // voisin : fix:planspiel_netzverlauf_ehrlich_1219 (ROUGES 19.12)
+const FRAGMENTE = [' import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js";', ' ficheSaeubernPlanen(ficheVorwaermen);', ", ficheVorwaermen = null", ", ficheVorwaermen",   // perf:planspiel_saeubern_spaet_1219
+  ' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh;',   // voisin : fix:planspiel_netzverlauf_ehrlich_1219 (ROUGES 19.12)
   ' import { lesbarAn, lesbarStammLesen, lesbarElement, lesbarWert } from "./einstellen/lesbar1219.js";', " get einstellenStamm() { return (app._q || q).einstellenStamm || null; },",
   "const lw = lesbarWert(k, (app._q || q).einstellenStamm); if (lw !== undefined) return lw; ", " import { lesbarProbe } from \"./lesbar1219.js\";",
   "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; "];
@@ -141,7 +142,7 @@ describe("fix:planspiel_einstellen_lesbar_1219", () => {
   });
 
   it("⑥ source : nombre de lignes gardé, lignes complétées seulement", () => {
-    for (const [datei, n] of [["src/modules/planspiel1215/host/appDaten.jsx", 5], ["src/modules/planspiel1215/host/einstellen/steuerung.js", 2]]) {
+    for (const [datei, n] of [["src/modules/planspiel1215/host/appDaten.jsx", 7], ["src/modules/planspiel1215/host/einstellen/steuerung.js", 2]]) {
       const alt = execFileSync("git", ["show", `${BASIS}:${datei}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");
       const neu = fs.readFileSync(path.join(WURZEL, datei), "utf8").split("\n");
       expect(neu.length, datei).toBe(alt.length);
