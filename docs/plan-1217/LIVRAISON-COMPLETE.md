@@ -1088,3 +1088,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:16 | c2 I160k | reprise/c2-seul-paie-name-i-1219 @ 32300e1ecc | PAIE_NAME /i côté c2 + graphe.mjs ; même train que I160j/01 |
 | 09:17 | c2 I167e | reprise/c2-seul-vsk-r45-r58-1219 @ 6659768ea0 | hôte FgEcht autorisé par l'architecture ; pose 01 puis 03 |
 | 09:19 | c2 I170 | 054e3b5e0c / 4fd7345187 / 6a7d672e26 / 079fae2820 | 4 fiches complétées ; delta-n et langsam en conflit préexistant (à refaire) |
+| 09:21 | c2 I169b | reprise/c2-seul-heute-zuerst-reste-1219 @ b3873747aa | patchs audit-10-4 + heute-zuerst-host-chromium sans paie |
