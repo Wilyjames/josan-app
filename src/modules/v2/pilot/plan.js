@@ -165,6 +165,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_04_05_1219", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 04–05 (wie die Hosts)" },
   { key: "concept:v2_ecran_zeit_1219", phase: "vorbereitung", sieht: PLAN, was: "Bildschirm Zeit" },
   { key: "concept:v2_events_factures_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "statistiker", "projektmanager", "einsatzleiter", "fahrgemeinschaft", "unterkunft", "lnb"]), was: "Ereignisse „Rechnung“ und „Auftrag geändert“" },
+  { key: "concept:v2_rechnungen_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "statistiker", "projektmanager"]), was: "Rechnungen aus der App lesen (nur lesen, nur Geld-Profile)" },   // I146d : fiche fea5550e9b (I161 R25, compte 2) — Profil « nur Geld-Profile (Chefin, Statistiker, Projektmanager) », comme v2_events_factures_1219
   { key: "concept:v2_ma_optionen_1219", phase: "vorbereitung", sieht: MITARBEITER, was: "Verhinderung melden, Rückfrage (Mitarbeiter-Karte)" },
   { key: "concept:v2_signal_zyklus_1219", phase: "vorbereitung", sieht: PLAN, was: "Signal-Zyklus in „Meine Signale“" },
   { key: "concept:v2_stammqualitaet_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter", "verwaltung"]), was: "Vom Büro zu erfassen" },
