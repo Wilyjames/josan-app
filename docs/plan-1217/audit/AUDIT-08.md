@@ -70,10 +70,10 @@ Verdicts : **ok** = l'exigence est tenue (preuve) · **OUBLI** = rien n'existe �
 
 | Exigence | Preuve | Verdict |
 |---|---|---|
-| À 30 ou 90 jours : recrutement, formation de volontaires, location longue, réorganisation | `ziel/strategie.js:81-132` ; écran `ansicht/inverse/StrategieGF.jsx:17-31` (c2-inverse, GF seulement) | ok |
-| Date de disponibilité réaliste et hypothèses modifiables | `strategie.js:88` ; `StrategieGF.jsx:44-48` (boutons « 7 Tage früher/später », « eine mehr/weniger ») | ok |
-| Un recrutement envisagé ne rejoint jamais les effectifs confirmés | `strategie.js:94`, `:124` ; banc `vague2.test.js:143` | ok |
-| Qualifications : besoin collectif, aucune note individuelle | `strategie.js:94`, `:125` ; banc `vague2.test.js:148` | ok |
+| À 30 ou 90 jours : recrutement, formation de volontaires, location longue, réorganisation | `ziel/strategie.js:18-20`, `:46-69` ; écran `ansicht/inverse/StrategieGF.jsx:17-31` (c2-inverse, GF seulement) | ok |
+| Date de disponibilité réaliste et hypothèses modifiables | `strategie.js:25`, `:64` ; `StrategieGF.jsx:44-48` (boutons « 7 Tage früher/später », « eine mehr/weniger ») | ok |
+| Un recrutement envisagé ne rejoint jamais les effectifs confirmés | `strategie.js:31`, `:61` ; banc `vague2.test.js:143` | ok |
+| Qualifications : besoin collectif, aucune note individuelle | `strategie.js:31`, `:62` ; banc `vague2.test.js:148` | ok |
 | Sur l'état réel de l'entreprise | écran sur Übungswelt fictive seulement (`ansicht/inverse/strategieWelt.js`) | MANQUE (non corrigé : raccord réel, même famille que F28) |
 
 ## LANGUE
