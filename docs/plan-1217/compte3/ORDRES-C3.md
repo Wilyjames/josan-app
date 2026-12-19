@@ -358,3 +358,8 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 - lot_fini croisement-bestand-r48 36e0608add inscrit (CONTROLE-OK).
 - POINT DE RÈGLE readdir : ACCEPTÉ. BANK_AUSSCHLUSS='**/*[lL][oO][hH][nN]*/**,**/*[lL][oO][hH][nN]*' OBLIGATOIRE pour tout lancement vitest, et la wache garde readdir/opendir sur /lohn/i. À écrire dans REGLES-FENETRES-C3.
 - Réponse n°40 acceptée. K-INVENTAIRE-40 : finir rouges-essai-a et experte-codes (remplacée avec preuve, sinon récupérée en base calculée).
+
+## n°42 — COORD2 18:30Z — CONTRÔLE DE RONDE AUTOMATIQUE (ronde.sh) + 6 lots à mettre dans le train 5
+- Nouvel outil `docs/plan-1217/controle/ronde.sh` (lancé par COORD2 à chaque ronde) : site servi = PROD-SHA ; chaque PRÊT (PRETS.md ET MESSAGES-C3) placé (prod / essai / train 5 / EXCLU) ; HOTFIX PROD non déployé ; lot_fini CONTROLE-OK sur le sha exact ; branche c3 sans destination ; BESOIN COORD2.
+- Trouvé à 18:28Z, lot_fini COORD2 CONTROLE-OK sur chacun, OBLIGATOIRES dans le train 5 avant TRAIN-PRÊT : empreintes-calculees 3753e71940, info-wert bc51e58b8c (ziel-haus ①), kontinuitaet bea8abd91e, recup-oublis-2 527be94ac4, rouges-essai-a-recup 22995acc2a, szenarien-echt 6f507374f6.
+- RÈGLE pour K-TRAIN-5 : TRAIN-PRÊT refusé si `ronde.sh` affiche une ligne « ACTION » concernant le train. Chaque correctif en avant = une ligne « PRÊT (train 5) <branche> @<sha> » dans PRETS.md, sinon il est invisible.
