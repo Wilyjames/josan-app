@@ -123,3 +123,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 111 | quellen-a61 cliquet keine-paie (.jsx en cliquet ROUGE_JSX_19_12 = 50, traceur _paieSpur qui n ouvre jamais la paie) | 8992caa14f | QUELLEN | base e19e77461b ; porte appTor.js + exemple à suivre ; coupes par propriétaire ensuite (A61-KEINE-PAIE-JSX.md) |
 | 112 | dossier-listes-fermees (lot6, niveau4, events-factures import réel, r33 commentaire, resilienz, architektur §1b.5) | 61dce844ca | DOSSIER | base e19e77461b ; 2 rouges restants = compte 2 (zyklus.js, Choix.jsx) |
 | 104 | ⚠ BLOQUÉ PROD : HeuteZuerst.jsx → fixProfileSicht1216 → roles → lohnKontoProfile (cliquet A61) | f172f69a52 | RACCORD | correctif demandé 02:09 |
+| 113 | raccord-json-chromium (greffon jsonAlsModul commun dans _chromium.js, banc json-als-modul) | b8cee05d40 | RACCORD | base 712e099b4b ; harnais seulement |
