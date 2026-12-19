@@ -264,6 +264,9 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   + §A-anciennes (bus af25f9f682) : 24 branches (9 dedans, 3 remplacées, 11 docs/outils livrés, coord/bus rien à livrer).
 - 19.12 ~04:50 UTC : AUDIT104-GARDE PRÊT reprise/raccord-audit104-garde-1219 @df12fd0f26 (garde bornée au diff de f172f69a52/fab3d265e3, 21/21).
 
+
+- 04:25Z : oublis 04:20Z classés (17 : 10 LIVRER P-3..P-12, 6 DÉJÀ DEDANS, 1 = #208-final), bus 3d8ee8dc4d ; série 2/2 à ~71 fichiers par TZ, rouges attribués (TERRAIN, compte 2, RECETTE/QUELLEN, MZ, P).
+
 ## PRÉSENT
 - Aucun lot en cours : attente COORD ; relecture de 4cf7d4cb31 sur la tête de pose quand B l'annonce posée.
 
