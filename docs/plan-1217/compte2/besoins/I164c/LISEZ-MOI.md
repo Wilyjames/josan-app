@@ -1,6 +1,6 @@
 # BESOIN C1 — I164c (compte 2, 19.12.2026) : le Vergleich réel dit « Alle Schichten bereit. » sans aucune Schicht lue
 
-**Constat** (I158f, réserve R3 ; propriétaire V2 = C1) : mesuré sur la tête `pose-1218-n-essai` 1277b8f70f, clés
+**Constat** (I158f, réserve R3 ; propriétaire V2 = C1) : mesuré sur la tête `pose-1218-n-essai` 843dd21f65 (patch refait sur cette tête : echt.js y a changé ; gold de la tête inchangé), clés
 `concept:v2_echte_daten_1217` + `fix:v2_sans_kopie_1219` + `concept:v2_ecran_vergleich_1217` « an », relais vide
 (aucun Wochenplan lu). `echterVergleich` (anschluss/echt.js, `vergleichRechnen` → `varianteZeile` l. 280) rend pour P0 et
 P1 : `grund « Alle Schichten bereit. »`, `stunden « 0 Std. »`, `teams/posten « 0 von 0 »` ; V2Vergleich l'affiche tel quel
@@ -23,7 +23,7 @@ un import, et `vergleichRechnen` rend `vergleichNgAn() ? vergleichOhneSchicht(vg
 Le chemin Worker (PERF-LAUF, `vergleichMit`) passe par la même fonction. Le Vergleich est mis en cache par lecture
 (`einmal`) : basculer la clé agit au calcul suivant (nouvelle lecture), comme les autres clés de echt.js.
 Pose : `git apply docs/plan-1217/compte2/besoins/I164c/vergleich/01-echt-vergleich-nicht-gelesen.patch` (vérifié propre
-sur 1277b8f70f).
+sur 843dd21f65 (patch refait sur cette tête : echt.js y a changé ; gold de la tête inchangé)).
 
 ## Preuve (UTC et Europe/Berlin, chaque fichier seul, --maxWorkers=1, sous scripts/paie-garde.wache.mjs : « 0 paie »)
 | banc | tête sans patch (mode normal) | patch posé, `VERGLEICH_NG_STRENG=1` | patch posé, mode normal |
