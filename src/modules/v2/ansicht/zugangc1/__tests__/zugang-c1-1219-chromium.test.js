@@ -147,14 +147,15 @@ describe("C2-ZUGANG-C1 · accessibilité des écrans V2 du compte 1 (pose m)", (
       expect([...new Set(befund)].filter(NUR_04), titel).toEqual([]);
     }, 240000);
   }
-  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, la liste garde son style d'avant, les cibles restent à 2.5rem", async (ctx) => {
+  // RACCORD (19.12) : la liste est lue par son style CALCULÉ (en ligne sur pose m, dans stil.js depuis C2-ZUGANG F12 d5ad28b54b
+  // fusionné sans clé dans la pose n) ; la taille des cibles n'est plus jugée ici : F12 la porte sans clé, hors de ce lot.
+  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, la liste garde son rendu d'avant", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
     const page = await seite({ browser: c.browser, skript }, { breite: 390, dunkel: false });
     await zeigen(page, "lageVoll", '[data-anker="v2.lage.voll"]', [], false);
     expect(await page.locator("style[data-zugang-c1]").count()).toBe(0);
-    expect(await page.locator("ol.v2l-kette").getAttribute("style")).toBe("list-style: none; margin: 0px; padding: 0px;");
-    const z = await zugangPruefen(page, '[data-anker="v2.lage.voll"]', { breite: 390 });
-    expect(z.some((x) => /^cible < 2\.75rem \(\d+×40\) : button\[geste\] « Festgestellt »$/.test(x))).toBe(true);
+    expect(await page.locator("ol.v2l-kette").evaluate((o) => { const s = getComputedStyle(o); return [s.listStyleType, s.marginTop, s.marginLeft, s.paddingTop, s.paddingLeft].join(" "); }))
+      .toBe("none 0px 0px 0px 0px");
     expect(page.anfragen).toEqual([]); expect(page.fehler).toEqual([]);
     await page.context().close();
   }, 120000);
