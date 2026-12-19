@@ -34,8 +34,8 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A28 | DOSSIER T3-2 | 7 clés hors allumage : vergleich_1219, messen_1219, ecran_nutzen_1219, niveau4_1219, ecran_zeit_1219, k1_zweiter_1218, g7_vorpruefung_1218 | C (avec A19) | donné 00:57 |
 | A29 | DOSSIER 19.1d | « indivisible par défaut » (kern/vertrag.js:10) : TRANCHÉ COORD — la décision R-A (ADAPTATION ch.19) vaut ; pas une erreur ; ajouter le renvoi R-A dans le concept §19.1 | C (LANGUE) | donné 00:57 |
 | A30 | DOSSIER 19.2 | glossaire : Projektierung et Netz pointent faux ; glossaire affiché nulle part | DOSSIER | donné 01:14 |
-| A31 | DOSSIER | V2Pilot.jsx:42/126 sans befunde/uebergang/abweichungen/vergleich ; vergleichEcht sans appelant | PLANSPIEL-3 (avec A26) | file |
-| A32 | DOSSIER | K1 second responsable sans écran | RACCORD | file |
+| A31 | DOSSIER | V2Pilot.jsx:42/126 sans befunde/uebergang/abweichungen/vergleich ; vergleichEcht sans appelant | PLANSPIEL-3 | FAIT 490baa21b3 (pose n 76) |
+| A32 | DOSSIER | K1 second responsable sans écran | PLANSPIEL-3 | donné 01:16 |
 | A33 | DOSSIER §18 | RECETTE.md R01-R60 pas rejouée sur pose n | RECETTE (après PRÊT pose m) | file |
 | A34 | DOSSIER §20 | REGISTRE-LIVRAISON l.4 prod = pose-1217-l → régénéré au moment de la pose | COORD | à la pose |
 | A35 | PLANSPIEL-3 01:02 | rollen-inventar-wache sur pose n : 24 Stellen restantes, toutes src/modules/v2/** (inverse/schalter, nutzen/schalter, pilot, propagation/geldAuftrag, szenario/arbeit11, vergleich/jeProfil, ziel/rahmen) → classer ou passer par role_permissions ; wache 13/13 obligatoire pour la pose n | QUELLEN | FAIT bd80407ab4 (pose n 75) |
