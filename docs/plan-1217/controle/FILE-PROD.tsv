@@ -340,3 +340,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T21:47Z	c3/wache-fils-1219	ba14a25f56	K-WACHE-FILS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (8 commits)
 2026-12-19T21:50Z	c3/ohne-id-null-prod-1219	2d9b15793c	K-OHNE-ID-NULL-PROD	C3	CONTROLE-OK	-	concept:v2_ohne_id_null_1219	base b2fa9f7509 (2 commits)
 2026-12-19T21:54Z	c3/ohne-id-null-prod-1219	2d9b15793c	COORD2	C3	CONTROLE-OK	-	concept:v2_ohne_id_null_1219	base b2fa9f7509 (2 commits)
+2026-12-19T21:56Z	c3/heute-buero-1219	0d742ce2ae	K-HEUTE-BUERO	C3	CONTROLE-OK	-	concept:v2_heute_buero_1219	base 8246c9bf7d (2 commits)
+2026-12-19T21:57Z	c3/wache-fils-1219	2e1a4b21bd	K-WACHE-FILS	C3	CONTROLE-OK	-	-	base 8246c9bf7d (10 commits)
+2026-12-19T21:58Z	c3/serveur-bouchon-1219	d65c47d3b2	K-SERVEUR-BOUCHON	C3	CONTROLE-OK	-	-	base 8246c9bf7d (12 commits)
