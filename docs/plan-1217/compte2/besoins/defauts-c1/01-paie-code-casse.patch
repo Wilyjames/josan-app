@@ -1,0 +1,46 @@
+diff --git a/src/__tests__/chiffres-einsatz-1215/_paieCode.js b/src/__tests__/chiffres-einsatz-1215/_paieCode.js
+index a5497bccf5..5d8bbc2836 100644
+--- a/src/__tests__/chiffres-einsatz-1215/_paieCode.js
++++ b/src/__tests__/chiffres-einsatz-1215/_paieCode.js
+@@ -4,4 +4,6 @@
+ //  bancs de la dissection (docs/ablaeufe-1216/dissection/lohn/**, docs/stand-1216/, tests/ablaeufe-1216/) ne sont pas du
+ //  code de paie. Témoin : paie-code-temoin.test.js.
+ // ============================================================
+-export const istPaieCode = (f) => /^(src|supabase|scripts)\//.test(String(f)) && /lohn/i.test(String(f));
++// C2-PATCHS-C1 (I123, 19.12) : « lohn » sensible à la casse ([lL]ohn, LOHN) — /lohn/i prenait « signa-lOhne-Ablauf » (l + Ohne) pour
++// de la paie (planspiel1215/lesen/innen/signalOhneAblauf.js) ; sur tout le diff depuis 68cdb3a561, c'est la seule différence.
++export const istPaieCode = (f) => /^(src|supabase|scripts)\//.test(String(f)) && /[lL]ohn|LOHN/.test(String(f));
+diff --git a/src/__tests__/chiffres-einsatz-1215/paie-code-casse-1219.test.js b/src/__tests__/chiffres-einsatz-1215/paie-code-casse-1219.test.js
+new file mode 100644
+index 0000000000..88b0b843a9
+--- /dev/null
++++ b/src/__tests__/chiffres-einsatz-1215/paie-code-casse-1219.test.js
+@@ -0,0 +1,28 @@
++// C2-PATCHS-C1 (lot I123, compte 2, 19.12.2026) — « même sortie » de istPaieCode, ancienne (/lohn/i) et nouvelle ([lL]ohn|LOHN) :
++// ① sur TOUT le diff git depuis la prod du 15.12 (68cdb3a561), les deux rendent la même liste, sauf « signalOhneAblauf.js »
++// (l + Ohne, pas de paie) ; ② chaque nom de paie de la liste keine-paie / _paieSpur.js reste reconnu ; ③ les mots en « …lOhne… »
++// ne sont plus de la paie. Aucun fichier n'est ouvert : seuls des NOMS. À lancer seul, --maxWorkers=1, UTC puis Europe/Berlin.
++import { describe, it, expect } from "vitest";
++import { execFileSync } from "node:child_process";
++import { resolve } from "node:path";
++import { istPaieCode } from "./_paieCode.js";
++
++const WURZEL = resolve(__dirname, "../../..");
++const ALT = (f) => /^(src|supabase|scripts)\//.test(String(f)) && /lohn/i.test(String(f));
++
++describe("istPaieCode · casse (I123)", () => {
++  it("① même sortie sur le diff depuis 68cdb3a561, sauf le faux positif « signalOhneAblauf »", () => {
++    const namen = execFileSync("git", ["diff", "--name-only", "68cdb3a561"], { cwd: WURZEL }).toString().split("\n").filter(Boolean);
++    expect(namen.length).toBeGreaterThan(100);
++    const nurAlt = namen.filter((f) => ALT(f) && !istPaieCode(f));
++    expect(nurAlt.every((f) => /lOhne/.test(f))).toBe(true);
++    expect(namen.filter((f) => istPaieCode(f) && !ALT(f))).toEqual([]);
++  });
++  it("② les noms de paie restent de la paie", () => {
++    for (const f of ["src/lib/lohnKontoProfile.js", "src/lib/lohnsaetze2026.js", "src/modules/lohn/x/Y.jsx", "src/lib/lohnPruefung.js",
++      "supabase/migrations/20261201_lohn_konto.sql", "scripts/lohn-export.mjs", "src/modules/zeitbefund/maLohnSicht.js", "src/x/LOHN.js"]) expect(istPaieCode(f), f).toBe(true);
++  });
++  it("③ « …lOhne… » n'est pas de la paie ; hors src/supabase/scripts non plus", () => {
++    for (const f of ["src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js", "src/modules/ln/digitalOhneDokument.js", "docs/lohn/x.md"]) expect(istPaieCode(f), f).toBe(false);
++  });
++});
