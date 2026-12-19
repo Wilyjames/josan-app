@@ -509,3 +509,10 @@ Pris : D-2 / D-3 (`zwilling/graph.js`, `Kontinuitaet.jsx`, `kontinuitaet.js`, `R
 `propagation/__tests__/alarm-vorrang-1219.test.js` et `docs/schalter/concept-v2-alarm-vorrang-1219.md` non pris, ligne `concept:v2_alarm_vorrang_1219` retirée de `pilot/plan.js`.
 
 ### ⑫₃ `c2-audit12-gf-1219` @ `9430a45e28` (I94) — 0 conflit (base pose n `e19e77461b`) ; générés vérifiés par script.
+
+### ⑬₃ `c2-bancs-uniques-1219` @ `d6e8e83f61` (I90) — 2 conflits
+| fichier | résolution |
+|---|---|
+| `maoptionen/__tests__/ma-optionen-1219.test.jsx` | BANCS-UNIQUES (preuve I77 : nos deux compléments, sans base figée) — c'est le banc retenu par I90 → 11/11 |
+| `vergleich/__tests__/vergleich-r11-1219.test.js` | motif d'import de I77 (+ import nu et dynamique) ; liste attendue de l'essai (V2Pilot.jsx, pilotDaten.js, PilotBranche.jsx) → 10/10 |
+| générés | scripts |
