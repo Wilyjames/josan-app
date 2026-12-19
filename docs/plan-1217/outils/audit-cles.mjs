@@ -49,6 +49,8 @@ for (const f of srcCode) {
   zaehle(tokens(s));
 }
 for (const f of dateien("supabase/migrations", (r) => r.endsWith(".sql"))) zaehle(tokens(lies(f)));
+// fonctions edge (Deno) : du code serveur qui lit read_from lui aussi (oubli corrigé 19.12 : admin.passwort_nur_rechte, notify:id_stabil…)
+for (const f of dateien("supabase/functions", (r) => /\.(ts|js|mjs)$/.test(r) && !istTest(r))) zaehle(tokens(lies(f)));
 
 // ② les fiches et leurs clés (titre H1 ; à défaut, nom de fichier d'une clé du code)
 const ficheDateien = fs.readdirSync(path.join(W, "docs/schalter")).filter((n) => n.endsWith(".md") && !/^(ETAT-CIBLE|T22-PLAN)\.md$/.test(n)).filter((n) => !paie(`docs/schalter/${n}`));
@@ -136,7 +138,7 @@ L.push("- **Rückweg** : la fiche nomme le chemin d'arrêt (AUS, Rückweg, retou
 L.push("- **Banc AUS** : au moins un banc (`*.test.*` sous src, tests, scripts) qui NOMME la clé et parle de AUS / « à l'octet » / identique / unverändert. Heuristique : un banc trouvé n'est pas relu ici assertion par assertion.");
 L.push("- **Défaut AUS prouvé** (sous-colonne, n'enlève aucun défaut) : pour une clé « sans banc AUS », un banc qui la nomme prouve-t-il au moins qu'elle DÉMARRE éteinte (« éteinte par défaut », « Standard AUS ») ? Ce n'est pas la preuve « AUS = identique à hier » exigée : la clé reste « sans banc AUS » (arbitrage COORD 19.12 05:38Z).");
 L.push(`- **Prod** : relevé \`${PROD_DATEI}\` (COORD, read_from) — an (« an », « ein », true) · aus · valeur (autre réglage, actif) · absente (= AUS par défaut).`);
-L.push("- **Clé morte** : nommée par une fiche, lue nulle part (ni `src` hors tests, ni migrations).");
+L.push("- **Clé morte** : nommée par une fiche, lue nulle part (ni `src` hors tests, ni migrations, ni `supabase/functions`).");
 L.push(`- **Paie** : aucun fichier de paie ouvert (filtre par chemin avant lecture). ${ficheAusgelassen.length} fiche(s) au nom de paie non lue(s) ; une clé lue SEULEMENT dans un fichier de paie peut sortir « morte » — à confirmer par qui a le droit de lire.`);
 L.push("- **Paie (non audité)** : clé au nom de paie (`lohn…`) ou dont la fiche porte un nom de paie : la fiche est cherchée par son NOM seulement (jamais ouverte) ; ni Rückweg, ni banc, ni lecture vérifiés — à auditer par qui a le droit de lire la paie. Ce ne sont pas des défauts.");
 L.push(`- Classe principale = première qui s'applique dans l'ordre : ${KLASSEN.join(" → ")} → OK. Les autres défauts d'une clé sont listés à côté.`);

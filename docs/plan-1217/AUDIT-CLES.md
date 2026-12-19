@@ -11,7 +11,7 @@
 - **Banc AUS** : au moins un banc (`*.test.*` sous src, tests, scripts) qui NOMME la clé et parle de AUS / « à l'octet » / identique / unverändert. Heuristique : un banc trouvé n'est pas relu ici assertion par assertion.
 - **Défaut AUS prouvé** (sous-colonne, n'enlève aucun défaut) : pour une clé « sans banc AUS », un banc qui la nomme prouve-t-il au moins qu'elle DÉMARRE éteinte (« éteinte par défaut », « Standard AUS ») ? Ce n'est pas la preuve « AUS = identique à hier » exigée : la clé reste « sans banc AUS » (arbitrage COORD 19.12 05:38Z).
 - **Prod** : relevé `docs/plan-1217/PROD-CLES-0519.tsv` (COORD, read_from) — an (« an », « ein », true) · aus · valeur (autre réglage, actif) · absente (= AUS par défaut).
-- **Clé morte** : nommée par une fiche, lue nulle part (ni `src` hors tests, ni migrations).
+- **Clé morte** : nommée par une fiche, lue nulle part (ni `src` hors tests, ni migrations, ni `supabase/functions`).
 - **Paie** : aucun fichier de paie ouvert (filtre par chemin avant lecture). 105 fiche(s) au nom de paie non lue(s) ; une clé lue SEULEMENT dans un fichier de paie peut sortir « morte » — à confirmer par qui a le droit de lire.
 - **Paie (non audité)** : clé au nom de paie (`lohn…`) ou dont la fiche porte un nom de paie : la fiche est cherchée par son NOM seulement (jamais ouverte) ; ni Rückweg, ni banc, ni lecture vérifiés — à auditer par qui a le droit de lire la paie. Ce ne sont pas des défauts.
 - Classe principale = première qui s'applique dans l'ordre : paie (non audité) → paie (non audité, fiche introuvable par le nom) → clé morte → fiche manquante → sans ETAT-CIBLE → ETAT-CIBLE incohérent (fiche absente) → ETAT-CIBLE incohérent (valeur) → sans Rückweg → sans banc AUS → OK. Les autres défauts d'une clé sont listés à côté.
@@ -22,12 +22,12 @@
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1274 | — |
+| OK | 1280 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
-| clé morte | 11 | 11 |
+| clé morte | 8 | 8 |
 | fiche manquante | 27 | 27 |
-| sans ETAT-CIBLE | 3 | 3 |
+| sans ETAT-CIBLE | 0 | 0 |
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
@@ -173,17 +173,14 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `lohn:austritt_glocke_1130` | an | — | non | — | — |
 | `lohn:umbenennen_empreinte_1128` | an | — | oui | — | — |
 
-### clé morte (11)
+### clé morte (8)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |
 |---|---|---|---|---|---|
-| `admin.passwort_nur_rechte` | an | `admin-passwort-nur-rechte.md` | non | — | — |
 | `bestaetigung.homonyme_getrennt` | absente | `bestaetigung-homonyme-getrennt.md` | non | sans banc AUS | non |
 | `buero:datev_vermerk_monat` | an | `buero-datev-vermerk-monat.md` | non | — | — |
 | `buero:monat_uebernehmen_sammel` | an | `buero-monat-uebernehmen-sammel.md` | non | — | — |
 | `ics:alt_uid_bereinigung_1122` | an | `ics-alt-uid-bereinigung-1122.md` | non | — | — |
-| `notify.ohne_recht_nur_eigene` | an | `notify-ohne-recht-nur-eigene.md` | non | — | — |
-| `notify:id_stabil` | an | `notify-id-stabil.md` | non | — | — |
 | `perf:huelle_leitstand_1123` | absente | `perf-huelle-leitstand-1123.md` | non | — | — |
 | `plan.woche_archivieren` | absente | `plan-woche-archivieren.md` | non | sans banc AUS | non |
 | `statistik.quartal_sprung` | absente | `statistik-quartal-sprung.md` | non | sans banc AUS | non |
@@ -220,14 +217,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `unterweisung:fristen_server` | absente | — | oui | sans banc AUS | non |
 | `v2:outbox_idb` | absente | — | non | — | — |
 | `zeitbefund:ma_lohn_glocke_1130` | an | — | non | — | — |
-
-### sans ETAT-CIBLE (3)
-
-| Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |
-|---|---|---|---|---|---|
-| `netz:eskalation_katalog_1213` | an | `netz-eskalation-katalog-1213.md` | oui | — | — |
-| `schreib_zeile.eventlog` | absente | `tagesbericht-aufbewahrung-loeschen.md` | oui | — | — |
-| `verlauf:kv` | aus | `verlauf-nur-insert.md` | oui | — | — |
 
 ### sans Rückweg (2)
 
