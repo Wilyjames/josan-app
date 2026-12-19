@@ -204,3 +204,7 @@ zugang-c1 **`c6ed9a0a3b`**, rouges-pose-n **`85864e4dd9`** (finale), stil-cle `3
 
 ### ⑤₂ `c2-168-appelant-1219` @ `1e0c4e75f3` (neuBewertung168 pur) — 1 conflit
 | fichenIndex.json | script |
+
+### ⑥₂ `c2-kontinuitaet-experte-1219` @ `552a36ae5a` — 3 conflits
+| BueroEcht.jsx, V2Zwilling.jsx | union garde 403 + Fachleute — reprise essai 1 (`610cef91f5`) |
+| fichenIndex.json | script |
