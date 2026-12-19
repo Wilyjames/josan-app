@@ -41,3 +41,9 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 
 ## FUTUR
 Attente de la coordination.
+
+## 19.12 03:22Z — ZÉRO OUBLI (z1)
+- 40 z1/* SANS-VERDICT classées par contenu vs essai 5b7489ad20 → LIVRAISON-COMPLETE §A-z1 (plan-1217 39928b4abb) : 1 LIVRER, 3 REMPLACÉE, 8 ABANDONNÉE, 28 DÉJÀ DEDANS.
+- LIVRER : reprise/z1-farbe-regler-1219 c769b68155 PRÊT (farbe 5/5, AUS octet, 86/94 voisins = 4 bancs préexistants, build rc 0 / 167 / 0 hôte).
+- F12 zugang-c1 : rien à faire (9/9 sur 1127c6eda2). Croisement §A × POSE-N et branches depuis 02:20Z : §A-bis/§A-ter, trous signalés.
+- Rouges préexistants signalés : chiffres-einsatz-1215 (signalOhneAblauf.js), v2 ecrans-172 ⑤ (V2Krise), v2 ergebnis-1218 ① (rechte-v2-weitere).
