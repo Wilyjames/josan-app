@@ -10,6 +10,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../anschluss/appStand.js";
+import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { FRAGEN, BAND, wocheLesen, personenDerWoche, ausfall, fahrzeugeLesen, fahrzeugWeg } from "./modell.js";
 
 const heuteIsoBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -93,11 +94,12 @@ function Antwort({ id, w, stand, heute, zuTab }) {
 }
 
 /** `stand`/`heute` : pour le banc ; sinon l'état déposé par l'app et le jour de Berlin. */
-export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefined }) {
+export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefined, profil = undefined }) {
   useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
   const st = stand === undefined ? appStand() : stand;
   const tag = heute || heuteIsoBerlin();
-  const w = useMemo(() => wocheLesen(st, { heute: tag }), [st, tag]);
+  const wer = profil === undefined ? ((aktuellerLeser() || {}).profil || null) : profil;   // le profil qui lit : la règle des noms en dépend
+  const w = useMemo(() => wocheLesen(st, { heute: tag, profil: wer }), [st, tag, wer]);
   const [wahl, setWahl] = useState(null);
   return (
     <section className="v2e" aria-label={tt("Szenarien")} data-anker="v2.szenarien" data-v2-szenarien-echt="">

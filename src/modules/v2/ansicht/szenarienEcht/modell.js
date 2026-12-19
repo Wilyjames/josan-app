@@ -14,14 +14,15 @@
 //   · « Neue Baustelle », « Ziel suchen » : aucune saisie inventée — l'entrée dit où la question se pose (ou qu'elle
 //                                 n'est pas encore branchée).
 //  Une source absente → « nicht gelesen », jamais 0 ni une valeur supposée. Aucun identifiant technique en texte : une
-//  Schicht est dite par sa Baustelle et son jour, une fonction par son sigle (« 100 SI »), une personne par le nom que la
-//  porte des noms (anschluss/sicht.js) laisse voir — sinon « Person ohne Namen ». Aucun montant, aucune paie.
+//  Schicht est dite par sa Baustelle et son jour, une fonction par son sigle (« 100 SI »), une personne par la règle des noms
+//  (anschluss/namenSicht.js) : bureau = le vrai nom, Mitarbeiter = « Du » pour lui seul, sinon « eine Person ». Aucun montant.
 //  PUR : rien n'est lu (hors arguments), écrit, envoyé ni réservé ; la copie de l'état n'est jamais rendue à l'app.
 // ============================================================
 import { lauf, echteVerdikte, segmentText } from "../../anschluss/echt.js";
 import { entfernen } from "../../resilienz/fragilitaet.js";
 import { berlinTeile } from "../../kern/zeit.js";
 import { FUNKTIONS_KATALOG } from "../../../../lib/funktionen.js";
+import { namenTafel, namenFuer, EINE_PERSON } from "../../anschluss/namenSicht.js";   // la règle des noms : bureau = le vrai nom, MA = « Du » pour lui seul, sinon « eine Person » ; jamais l'id
 
 export const BAND = "Simulation · keine Änderungen am Einsatzplan";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -49,11 +50,11 @@ export function funktionText(code) {
 }
 
 /** La semaine réelle : → { gelesen:false } si l'app n'a pas déposé son plan, sinon { gelesen:true, von, bis, l }. */
-export function wocheLesen(stand, { heute = "" } = {}) {
+export function wocheLesen(stand, { heute = "", profil = null, selbst = null } = {}) {
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return { gelesen: false };
   const l = lauf(stand, { heute });
   if (!l || !l.gelesen || !l.a || !l.a.eingabe) return { gelesen: false };
-  return { gelesen: true, von: l.von, bis: l.bis, l };
+  return { gelesen: true, von: l.von, bis: l.bis, l, tafel: namenTafel(stand), profil, selbst };
 }
 
 /** Les sources que la lecture n'a pas pu lire (« Schulungen », …) : dites, jamais remplies. */
@@ -69,8 +70,14 @@ function segInWoche(seg, w) {
   return !!tag && tag >= w.von && tag <= w.bis;
 }
 
-const anzeigeVon = (w) => new Map(liste(w.l.a.eingabe.ressourcen).map((r) => [r.id, txt(r.eigenschaften && r.eigenschaften.anzeige)]));
-const nameVon = (m, id) => m.get(id) || "Person ohne Namen";
+//  Le nom d'une personne SELON LE PROFIL qui lit (anschluss/namenSicht.js) : `anzeige` du moteur est le Kürzel, ou l'id quand la
+//  personne n'en a pas — il n'est JAMAIS montré ; il sert seulement de clé dans la table des noms.
+const anzeigeVon = (w) => { const r = new Map(liste(w.l.a.eingabe.ressourcen).map((x) => [x.id, txt(x.eigenschaften && x.eigenschaften.anzeige)])); r.w = w; return r; };
+function nameVon(m, id) {
+  const w = m.w, t = w && w.tafel;
+  const wer = t && t.personen ? (t.personen.get(String(id)) || t.personen.get(m.get(id) || "")) : null;
+  return wer ? namenFuer(wer, w.profil, w.selbst) : EINE_PERSON;
+}
 
 /** Les personnes inscrites cette semaine (le plan réel) : { schluessel, name } ; `schluessel` ne sort jamais en texte. */
 export function personenDerWoche(w) {
@@ -130,7 +137,8 @@ export function ausfall(w, schluessel, { rechnen = entfernen } = {}) {   // `rec
   });
   //  c3/fragilitaet-doppel-1219 (clé fix:fragilitaet_doppel_1219) : le moteur calcule malgré une double affectation déjà
   //  présente et la rend en constat ({ text }, sans id) ; sans ce champ (clé AUS ou moteur d'hier) : aucun constat.
-  const bestehend = liste(r.bestehendeDoppelbelegung).map((d) => txt(d && d.text)).filter(Boolean);
+  //  le texte vient de NOTRE règle des noms (doppelt), pas du moteur : le moteur ne connaît pas le profil qui lit.
+  const bestehend = liste(r.bestehendeDoppelbelegung).length ? doppelt(w).map((x) => `Bereits doppelt eingeteilt: ${x}`) : [];
   return { zeilen, name: nameVon(m, schluessel), nichtGelesen: nichtGelesen(w), keinePlanung: zeilen.length === 0, bestehend };
 }
 

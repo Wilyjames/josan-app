@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["concept:v2_szenarien_echt_1219"] = "an"` — AUS par défaut (absente). Livrée AUS (clé neuve, 19.12.2026, branche `c3/szenarien-echt-1219`). Aucune migration.
 **Profil** : jedes Büro-Profil mit der Zwilling-Steuerung (Reiter „Szenarien“). Namen sieht, wer sie auch im Wochenplan sieht (Namenspforte `anschluss/sicht.js`). Der Mitarbeiter hat diesen Bildschirm nicht (kein Planspiel, keine Steuerung).
-**Rückweg** : clé absente, illisible ou ≠ "an" → `V2Szenarien` (`src/modules/v2/ansicht/zwilling/V2Zwilling.jsx`) suit son chemin d'hier, à l'octet : sans nos 2 lignes, le fichier est celui de l'essai 95f36ee9b1 (empreinte sha256 au banc ②).
+**Rückweg** : clé absente, illisible ou ≠ "an", OU `concept:v2_echte_daten_1217` ≠ "an" (règle : aucun écran concept:v2_* AN sans echte_daten AN) → `V2Szenarien` (`src/modules/v2/ansicht/zwilling/V2Zwilling.jsx`) suit son chemin d'hier, à l'octet : sans nos 2 lignes, le fichier est celui de l'essai 95f36ee9b1 (empreinte sha256 au banc ②).
 
 ## Pourquoi
 INVENTAIRE-A-PROGRAMMER l.50 (ordre n°12 du Chef) : l'écran « Szenarien » ne calculait que sur une COPIE FICTIVE (`ansicht/choix/choixWelt.js` → `kriseWelt.js`, fiche `concept-v2-ecran-szenarien-1218.md` « monde d'exercice »). Concept 10.3 : « une seule entrée… le premier choix est la question métier » ; bandeau permanent *Simulation · keine Änderungen am Einsatzplan*.
@@ -16,7 +16,7 @@ Dans le Reiter „Szenarien“ de la Zwilling-Steuerung, à la place de l'écran
 - **Ein Fahrzeug fällt weg** : on choisit un véhicule lu du Fuhrpark ; les verdicts réels (`anschluss/echt.js echteVerdikte`) sont comparés à ceux d'une COPIE de l'état sans ce véhicule ; seules les Schichten qui se dégradent sont dites (« zu bestätigen → nicht möglich »). Fuhrpark non lu → « Fuhrpark: nicht gelesen ».
 - **Neue Baustelle** : « noch nicht angeschlossen » — aucune saisie inventée (la carte réelle est le lot K-TEAM-ECRAN).
 - **Ziel suchen** : renvoie au Reiter „Ziele“ (quatre objectifs sur le plan réel, clé `concept:v2_ziel_echt_1218`).
-Plan non déposé → « Wochenplan: nicht gelesen ». Aucun identifiant technique en texte, aucun montant, aucune paie, aucun `<select>`, aucun px, aucun nouveau CSS.
+Les personnes sont nommées par la règle des noms de V2 (`anschluss/namenSicht.js namenFuer`) : un profil du bureau lit le vrai nom (Stammdaten) ; un Mitarbeiter lirait « Du » pour lui seul et « eine Person » pour tout autre (il n'a de toute façon pas la Zwilling-Steuerung) ; jamais l'id ni le Kürzel technique. Plan non déposé → « Wochenplan: nicht gelesen ». Aucun identifiant technique en texte, aucun montant, aucune paie, aucun `<select>`, aucun px, aucun nouveau CSS.
 
 ## Standardwerte (valeurs par défaut)
 Aucune valeur réglable. La semaine est celle affichée au Wochenplan, sinon celle du jour (Berlin) — `anschluss/echt.js wocheWaehlen`. Rien n'est supposé : une source absente est « nicht gelesen ».
