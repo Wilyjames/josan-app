@@ -17,3 +17,11 @@ seul le déclencheur ne l'est pas. Le conducteur actuel du véhicule est lisible
   SEULEMENT si la clé est AN et dépose `fgVorschlaege` ; appStand.js l'ajoute à TEIL_FELDER. Clé AUS : aucune lecture de plus,
   champ absent. `git apply --check` OK sur 7f29601cca. Banc du patch : `r58-fg/02-patch-probe.test.js.txt` (posé à la main
   sous src/__tests__/…, 1/1 sous wache, puis retiré).
+
+## Défaut c2 trouvé en mesurant R45 (corrigé, bancs seulement)
+`src/__tests__/c2-sans-kopie-1219/schluessel.js` (I159) parcourait src/ et LISAIT `src/components/LohnAusgleichHinweis.jsx` :
+son filtre `LOHN` (comme `PAIE_NAME`) est sensible à la casse et rate `Lohn*`. Le surveillant le prouve
+(« garde de paie : lecture refusée (LohnAusgleichHinweis.jsx) », pile `schluessel.js:31`). Correctif : `PAIE_NAME` testé avant
+lecture + `/lohn/i` sur le nom. Aucun fichier de l'app touché. Relais sous surveillant : `src/__tests__/c2-seul-vsk-r45-r58-1219/
+r45-repli-wache.test.jsx` (rejoue echt-repli-kopie-1219 tel quel, avec les vi.mock de BUEHNE-KERN.md + `LohnAusgleichHinweis.jsx`).
+BESOIN C1 : `PAIE_NAME` (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18) est lui aussi sensible à la casse (rate `*Lohn*`).
