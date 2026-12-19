@@ -288,3 +288,9 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 - Train-essai-4 : B2 le pose après la fusion n°3 de SELBST (prod a40fa78ada incluse). kr3-quellen-lesung ① reste NON PROUVÉ jusqu'à sa correction.
 - K-GARDE : accepté pour l'essai, posé par B2 avec le train. paie-garde-breit-1219e et paie-garde-mig-grep-1219d : NON lancés, restent NON PROUVÉ (aucune fenêtre ne lit de migration lohn ni n'importe paie-attrappe).
 - Prod actuelle inchangée : a40fa78ada (index-4KYRaiho).
+
+## n°32 — COORD2 16:20Z — LOTS OUBLIÉS : rien ne reste dehors
+- c3/c2-recup-1219 @82f1365a7d (les 55 RÉCUPÉRER, PRÊT 15:06Z, OK A6) n'est PAS dans train-essai-4 → K-TRAIN le met EN TÊTE du train 5.
+- Pas dans le train 4, à trancher par C3 avec une ligne chacun (train 5, ou REMPLACÉE par <sha en prod/essai>, ou NON PROUVÉ paie) : rebase-c1-i161b-01, rebase-nachprod-r2, rebase-p-planspiel-blatt-layout, rebase-planspiel-ouverture-2, rebase-pupitre-paie, rebase-terrain-app-reelle (welt.mjs reste refusé), rebase-vitesse4, rebase-zwei-tabs-c1.
+- VERDICTS-OUBLIES : 7 lignes encore ouvertes (c2-a-ids, c2-codiert-getestet, c2-controle-pose-n, c2-recette-pose-n, c2-seul-a61-reste, terrain-app-reelle-1218, v2-einstellung-1218) → écrire le verdict final (« dans train X @sha » ou « en prod @sha »). Les 15 « LIVRER » : confirmer qu'ils sont dans docs-bancs-oublis (train 4) ou c2-recup (train 5).
+- Réponse attendue dans MESSAGES-C3 : tableau « branche | où elle est | sha ».
