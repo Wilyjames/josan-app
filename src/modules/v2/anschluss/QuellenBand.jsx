@@ -10,7 +10,7 @@ import { echtLesen, echtLesenVorabSchritte, laufBereit } from "./echt.js"; impor
 import { pflichtQuellen } from "./quellen.js";
 import { tagVon } from "../kern/zeit.js";
 import { v2ZusatzMelden, zusatzZuletzt } from "./zusatz.js";
-import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js";   // R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
+import { quellenZeit, v2QuellenZeitAn, uhrText } from "./quellenZeit.js"; import { maxAlterFuer } from "./maxAlter.js"; import { quellenZeitVollAn, datumText } from "./quellenZeitVoll.js"; import { QuellenZeitVoll } from "./QuellenZeitVoll.jsx";   // K-R3 C3 (clé concept:v2_quellen_zeit_voll_1219 AUS : jamais monté) ; R3 (clé AUS : rien de changé) ; C2-BESOINS maxAlter (clé AUS : {})
 import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2 (src/lib/v2Zufuhr.js), déposée par le module client de la base (hors V2)
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
@@ -67,9 +67,9 @@ export function QuellenBand() {
   const qs = quellenSicht(q.a.quellen, L);
   return (
     <div className="v2e-kopie" role="note" style={{ flexDirection: "column", alignItems: "flex-start" }} data-v2-quellen="" data-gelesen={q.gelesen ? "ja" : "nein"}>
-      <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? ` · ${q.von} – ${q.bis}` : ""}</p>
+      <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? ` · ${quellenZeitVollAn() && v2QuellenZeitAn() ? `${datumText(q.von)} – ${datumText(q.bis)}` : `${q.von} – ${q.bis}`}` : ""}</p>
       {q.gelesen ? null : <p>{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
-      {v2QuellenZeitAn() ? <QuellenZeit q={q} stand={stand} L={L} /> : <div className="v2e-quellen" aria-label={tt("Quellen")}>
+      {v2QuellenZeitAn() ? (quellenZeitVollAn() ? <QuellenZeitVoll q={q} stand={stand} L={L} anstossen={zusatzAnstossen} /> : <QuellenZeit q={q} stand={stand} L={L} />) : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
       </div>}
       <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>

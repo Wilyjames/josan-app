@@ -16,3 +16,8 @@ mêmes props) : le Wochenplan est identique à l'octet.
 - Le plan réel n'est pas annoté : la V2 n'a encore que l'état de référence (concept 17.3, phase « Référence »).
 
 Paie : rien lu, rien écrit. Aucun message, aucune affectation.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Liste ALLUMER Nr. 5 (0 Befund, 6 Profile); Tranche 17.2.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

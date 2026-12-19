@@ -20,3 +20,8 @@ Calcul : `src/modules/v2/ansicht/tranche172.js` → moteur `v2/personal` (`koenn
 L'état (Y, contre-épreuve) ne vit que dans le composant : aucun message, aucune affectation réelle, aucune écriture.
 
 Paie : rien lu, rien écrit.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Liste ALLUMER Nr. 6 (0 Befund); Tranche 17.2 mit Lage und Wochenplan.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

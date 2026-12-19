@@ -24,3 +24,9 @@
 **Retour en arrière** : clé absente → rien de V8 pour ce domaine. L'inverse rend le corps de V7 avec la seule garde « luecke is null » ; tables et colonnes restent.
 
 **Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/luecken-v8.test.js` (3), `luecken-v8-pglite.test.js` ; plafond « kreis » côté client : `ereignis-v7.test.js` ③bis.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Tabelle der Vernetzungs-Clés: « an » für jeden Bereich (Bank luecken-aus-1219-pglite).
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
