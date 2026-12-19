@@ -52,3 +52,7 @@ Attente de la coordination.
 - PRÊT zeit-audit13-widerspruch 575491ec67 (#177), z1-farbe-regler c769b68155 (#176).
 - Surveillance 21 clés V2 (boot-bank, staging sans compte) : 0 défaut ; passes « 0 sources coupées » et « < 12 px » sur 0cf942c777 : D1/D2 Lage, < 12 px = var(--fs-xs).
 - HOTFIX PRÊT reprise/v2-lage-null-1219 0cfa530676 (prod 3da90656fb, fix:v2_lage_null_1219 AUS) : banc 14/14 UTC+Berlin, 22 voisins verts, passe coupée clé AN = 0 défaut, build factice rc 0.
+
+## 19.12 05:12Z
+- Hotfix v2-lage-null EN PROD (0cfa530676), clé AN ; contrôle sources coupées après allumage : VERT.
+- Planspiel « 0 vs nicht gelesen » (essai f6dfbfac68, 40 planspiel:* + fix:planspiel_null_1218 AN, 5 profils × 390/1280) : 1 défaut P1 (« 0 laufend » par Ablauf dans 7 intérieurs) ; sans fix:planspiel_null_1218 ~290 zéros d'en-tête (clé à poser avant les innen) ; « Krank gemeldet » = titre de Kette (faux positif probable). Rapport envoyé, P1 proposé.
