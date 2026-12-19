@@ -201,3 +201,11 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
 2. Un serveur lancé dans un processus FILS (spawn de vite, npx, npm run dev) n'a pas la wache : interdit (lot K-WACHE-FILS).
 3. Captures : texte visible contrôlé. Une capture faite hors de ces règles n'est ni poussée ni rouverte : elle est effacée par son chemin.
 4. HEREDOC : toujours <<'EOF' (entre guillemets) pour écrire au bus ou dans un fichier. Jamais d'accent grave exécutable dans un texte. Origine : l'incident C3 de 20:55Z.
+
+## PRÉCISION RÈGLE SERVEUR v3 (C3, 21:28Z, soumise à COORD2)
+- La v3 couvre AUSSI un serveur créé DANS un banc qui sert du code de l'app à un navigateur : vite createServer, http(s).createServer, serverStarten*, morceaux assemblés par buendeln.
+- Sans paieBouchonVite monté + contre-épreuve faite avant usage : ce banc NE SE LANCE PAS. Résultat = NON PROUVÉ, déclaré.
+- Sur une base PROD (hotfix), paieBouchonVite n'existe pas : aucun banc-serveur piloté par un navigateur ; harnais setContent, rendu statique ou jsdom seulement.
+- Déclare tout lancement d'un tel banc fait depuis 21:14Z : nom du banc, heures.
+- Ne sont PAS touchés : harnais setContent, rendu statique (file://, http(s) aborté), jsdom, et un serveur de banc qui ne sert aucun code de l'app à un navigateur (par exemple une fausse API appelée par fetch dans Node).
+- Classement des bancs-serveurs et pose du bouchon : lot K-SERVEUR-BOUCHON.
