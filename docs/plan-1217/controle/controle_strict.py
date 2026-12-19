@@ -125,7 +125,9 @@ def dernier_verdict(lignes_sha):
 # Ordre COORD2 n°14 (A5, 19.12) : plus de « git cherry » (son patch-id porte sur le diff ENTIER, paie comprise). « Contenu déjà
 # dans l'essai » = tous les fichiers que la branche change depuis sa base commune avec l'essai, HORS PAIE (pathspec 12:06Z),
 # sont identiques dans l'essai (git diff --quiet compare des blobs, aucun contenu n'est lu ici). n = commits hors essai (rev-list).
-PATHSPEC_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"]
+PATHSPEC_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
+                 ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/maLohnSicht.js",
+                 ":(exclude,glob)**/lohnPruefung.js"]   # pathspec 12:06Z complète (git log -p lit du contenu) ; banc test_pathspec_paie.py
 
 
 def _patch_ids(*revs):
