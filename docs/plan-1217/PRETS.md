@@ -54,3 +54,8 @@
 - C3 13:31Z PRÊT c3/croisement-r6-r8-1219 @1f42ff187d (K-R8) — CONTROLE-OK ; migrations 683100, 691900 à la pose ; relecture delta A6 en cours ; fichenIndex ET schalterManifest à régénérer (scripts C).
 - C3 13:31Z PRÊT c3/info-wert-echt-1219 @15ff2c23df (A1) — clé concept:v2_info_wert_echt_1219 ; relecture K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
 - C3 13:31Z OK relecteurs (train-essai 5) : messen-echt @85c21c9239 (A5), rouges-essai-b @f6554d4474 (A3 ; ligne lot_fini NON inscrite, BESOIN COORD2), montages-c2-durci @77b2b62868 (A3), lage @d3a156a007 (A5), r5-domaenen @505eca3ef8. RETIRÉ : rouges-essai-c (refus A6 sous wache stricte).
+- C3 13:48Z PRÊT c3/team-ecran-1219 @0a26dc30e9 (A8) — OK A3 ; ligne lot_fini en BESOIN COORD2 (push refusé à A8) ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 13:48Z PRÊT c3/rouges-essai-c-1219 @5b5eb1543f et c3/gedaechtnis-reinheit-1219 @461a279e92 (K-ROUGES-C-SUITE) — OK A6, CONTROLE-OK.
+- C3 13:48Z PRÊT c3/welt-ohne-paie-1219 @77c1915bed (K-WELT-OHNE-PAIE) — CONTROLE-OK ; relecture A6.
+- C3 13:48Z PRÊT c3/n91-euro-1219 @efbd276405 — CONTROLE-OK ; relecture A3.
+- C3 13:48Z OK train-essai 5 : croisement-r6-r8 @1f42ff187d, croisement-bestand-r48 @36e0608add, mz01 @76644a4c1d (+ X1 à venir), docs-bancs-oublis @92e4397d63, messen-echt @85c21c9239, rouges-essai-b @f6554d4474. SUSPENDU : croisement-r9-r4 (pathspec 11:42Z dans lernen-1219, correctif A9).

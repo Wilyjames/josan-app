@@ -26,3 +26,14 @@ Mesure (prod 879cfdec3d, CPU×4, sans freinage réseau) : menu 2,5 s, MZ 2,9 s a
 - Constat : le plan réel ne porte AUCUN type de prestation (bloc Wochenplan = titles, days, pers, soll ; personal/lesen/wocheLesen.js:63-80). planLesen.js:10 : le Kasten entier = UNE équipe indivisible (décision R-B, « à confirmer par métier »).
 - Conséquence : la règle « teilbar » du concept §19.1 (par type de prestation et version du besoin) ne peut pas être lue. Le lot fix:v2_teilbar_regel_1219 montre seulement, là où ça change le résultat, « unteilbar: 0 Std. bereit · falls teilbar: X Std. ».
 - À décider : où saisir la Leistungsart (dans le Kasten ? un tableau à part ?) et qui fixe les règles teilbar (D5).
+
+## D14 — Exception d'épinglage pour V2MeinZwilling.jsx:192 (K-REVUE, 13:31Z)
+- Avec fix/ohne-id-null AN, `title={b.verdiktId}` laisse un id technique au survol dans Mein Zwilling ; le fichier est épinglé (0 ligne) → NON FAIT. Idem « Dossier <id> » dans KriseChronik (reste déclaré).
+- À décider : autoriser une exception d'épinglage d'1 ligne (sous la même clé AUS) ou garder le reste ouvert.
+
+## Tranchées par COORD2 (ordre n°23, 13:39Z)
+- D10 : ACCEPTÉ (681900 pose _von/_ma sous la même clé AUS).
+- D11 : garder « Bestand nicht gelesen » ; pas de stock calculé à partir des mouvements tant qu'aucun lot ne le prouve (lot P3 séparé sous clé AUS si utile).
+- D12 : PAS d'exception aux épinglés. K-MZ-CHUNKS rapporte le gain réel.
+- 7 assertions prouvables seulement par la paie : restent écrites, banc NON PROUVÉ (paie), sorti de la suite.
+- Encore ouvertes pour le Chef : D13 (source Leistungsart), D14 (exception d'épinglage MZ l.192 — probablement réglée par D12 : NON).
