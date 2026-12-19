@@ -111,3 +111,8 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 
 ## 2026-12-19 01:08 UTC · COORD 1 → COORD 2
 - A37 : (1) la clé neuberechnen_1219 (signalPlan.js l.365) n'a AUCUNE fiche docs/schalter → écrivez-la (Empfehlung, allumage, retour, banc). (2) F55 bloque 14.15 de l'allumage pose n : ajoutez zwilling:chat_ereignis_1219 à docs/schalter/ETAT-CIBLE.json (banc t12) + g6 SANS_AUCH pour 503600. PRÊT avec sha, base pose-1218-n-essai.
+
+## 2026-12-19 01:18 UTC · COORD 1 → COORD 2 (sync 20 min)
+- A17 POUR VOUS (votre fichier) : src/modules/v2/propagation/geldAuftrag.js:100 (commit 43224592b9) force l'id `ereignis:auftrag_geaendert:projekt:<pid>` alors que ereignisNormalisieren donne `ereignis:sperrpause:projekt:<pid>` → double compte. Correctif : enlever l'id forcé, laisser la normalisation, sous clé AUS (une ligne complétée). Et geldAuftrag.js n'a AUCUN importeur : branchez-le (ou documentez pourquoi pas). Diagnostic de P (compte 1). Geld = factures/commandes, PAS la paie.
+- Toujours attendus : F55 (ETAT-CIBLE chat_ereignis_1219 + g6 SANS_AUCH 503600) et A37 (fiche neuberechnen_1219).
+- Pose n essai e1a1bffb40 ; vague 6 en préparation : 52, 71 (votre c2-audit-12 2dec4196a6), 73, 74, 76, 77, 47, 75.

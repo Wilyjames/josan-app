@@ -1,3 +1,15 @@
+# LOT signal-innen PRÊT · puis AUDIT A13/A18/A22/A17 · puis H6 (19.12.2026, ~01:20 UTC)
+
+## PASSÉ
+- reprise/p-signal-innen-1218 @ 970820391b : la garde kv_spiegel_fehler suit les destinataires du catalogue (signalPlan `an`), aucun nom de rôle ; fusion QUELLEN 069ceafdd9 puis 39742937cf ; rollen-inventar --neu = 0.
+- Bancs UTC+Berlin verts : signal-ohne-ablauf 13, signale-innen 9, paie-ohne-innen 3, profil-innen 13, innen-1218 13, rechte-matrix 16, gardes ×11, keine-paie 224, rollen-inventar-wache 13/13. Build 157, 0 hôte. Sécurité Planspiel 9/9 UTC+Berlin (avant fusion) ; relance après fusion en cours.
+
+## PRÉSENT
+- H6 préparé (worktree, non poussé) : wip-h6 def606e0e8 sur p-liste-1218 + planspiel3-sicht-ma-1218 ; appDaten.jsx 2 lignes complétées ; banc liste-h6-appdaten à lancer.
+
+## FUTUR
+- Corrections d'audit A13, A18, A22, A17 (AVANT H6), chacune derrière une clé AUS avec banc ; puis H6 PRÊT.
+
 # LOT « les 5 signaux sans Ablauf ont un intérieur » (19.12.2026, ~00:45 UTC)
 
 Branche : reprise/p-signal-innen-1218 (sur planspiel3-abdeckung b89a76fbd4) @ f76fea00b4.
@@ -15,138 +27,47 @@ Branche : reprise/p-signal-innen-1218 (sur planspiel3-abdeckung b89a76fbd4) @ f7
 
 ---
 
-# LOTS URGENTS POSE M (ergebnis, rollen) + (a) allumage + (b) F37 (19.12.2026, ~00:10 UTC)
+# LOT P-B finitions crise (18.12.2026, ~22:40 UTC)
+
+Branche : reprise/p-lots-09-1218 = 6a43136fc0 (pose l finale) + merge de reprise/p-audit-09-10-1218 (c876b4e0f6 ; conflits NACH,
+ETAT-CIBLE, design.klassen, fichenIndex résolus) + P-B.
 
 ## PASSÉ
-- reprise/pose-m-ergebnis-1218 b208e89f60 : ergebnis-1218 ① classe V2Zwilling.jsx comme hôte nommé (liste exacte) ; 0 ligne ajoutée.
-- reprise/pose-m-rollen-p-1218 7ead2b8dd1 : zwilling_buero_offen_lesen l.23-24 classées kein_recht (filtre qui exclut la paie) ;
-  le banc reste rouge par 50 stellen d'autres équipes (signalé à COORD + RECETTE).
-- (a) allumage-pose-n §11 : réponse à C (ordre D-2 → suite → ergebnis ; geld_sicht + krise_finition avant krise_voll ; + mes clés echt/audit).
-- (b) F37 reprise/p-f37-1218 (depuis cea0b203ea) : module ansicht/verantwortlich/** (compte 2, ed3e45d052) ; KriseChronik.jsx 6 lignes
-  complétées, 0 ajoutée ; banc ① sur la base cea0b203ea (rendu identique pas 0–9 pour chaque AUS) ; Chromium sur le vrai KriseChronik.
-  UTC + Berlin : verantwortlich 14 + 4, krise-voll 24 + 6, ecrans-172 24, keine-paie 225, zeit 33, design.klassen 8, finition 15,
-  geld-sicht 15/23/4 ; audit-gesten : seul rouge = V2Zwilling:95 de la base (corrigé par 76a0f941e5). Build 156, 0 hôte.
+- Clé AUS concept:v2_krise_finition_1218 (fiche docs/schalter/concept-v2-krise-finition-1218.md). Code : zwilling/kriseFinition.js et .jsx ;
+  lignes complétées (sans ligne ajoutée) dans V2Krise.jsx, krise/Krise1640.jsx, KriseChronik.jsx, KriseBelastung.jsx.
+- Une seule vérité : profil Geld → exemple marqué « Beispielpreis (Testdaten) » (320/465/545 €) ; hors Geld (fix:v2_geld_sicht_1218,
+  GELD_PROFILE) → aucun € dans Krise, 16:40 (vue sans montant), chronologie, Belastung, Drei Pläne, Ziel suchen, Strategie.
+- Finitions : « A oder B » (9.2) ; dieselbe Lösung + « vorher +225 € » (9.4) ; repli + prix dès 16:25 (9.5) ; titres en mots (9.6).
+- Garde zeit (pose l) : mes hôtes D-2 ReglerSeite et TagesberichteTeam → V2Zwilling.jsx inscrits (ligne complétée).
+- Bancs UTC + Berlin : finition 15/15, finition Chromium 4/4, audit 14/14 + 4/4, d2 21, suite 14, echt 16, Chromium ×3, buero 5,
+  krise-voll 24 + 6, ecrans-172 4, krise-selbst 22, zeit 33, ecrans-echt 21 + 4, lot7 4, r34 19, geld-sicht 4, sicht 17,
+  keine-paie 200, design.klassen 7/7, vertretung 24, t12 6. Build factice 143, 0 hôte.
 
 ## PRÉSENT
-- PRÊT F37 rendu.
+- PRÊT P-B rendu ; état des lieux P-A (rejeu des niveaux du pupitre).
 
 ---
 
-# LOT gesten (URGENT pose m) + liste : design.klassen et bouton « Innen » (19.12.2026, ~00:00 UTC)
+# LOT E1-393 → AUDIT §09/§10 (18.12.2026, ~21:30 UTC)
+
+Branche : reprise/p-audit-09-10-1218, depuis reprise/p-buero-strategie-1218 (b88110eda9).
 
 ## PASSÉ
-- URGENT : reprise/pose-m-gesten-1218 76a0f941e5 (depuis cea0b203ea) — V2Zwilling.jsx:95, la Ergebniskontrolle non disponible est un
-  <span aria-disabled> (plus de <button> sans geste) ; stil.js:34, le même gris ; bancs d2/suite. audit-gesten 6/6 + 11 bancs zwilling UTC+Berlin.
-- Liste (reprise/p-liste-1218, PLANSPIEL-2 3250f1c3e0 fusionnée) : design.klassen lit liste/stil.js (l.99 complétée + témoin, 207 lignes) ;
-  bouton « Innen » sur une ligne d'Ablauf si ablaufInnen(id) et clé planspiel:ablauf_innen_1218 AN → innen("ablauf.<id 1217>").
-- Bancs UTC + Berlin : liste 30, liste-1218 18, Chromium 8, design.klassen 9, ablauf-innen 8, ablauf-ansicht 5, gardes ×11, baustellen 21, signale 27.
-  Build factice 156, 0 hôte.
+- E1-393 « modification préparée avec rejeu » : déjà couvert par le rejeu V1 en prod (rejeu_reglage_1203 / rejeu_global_1204 AN,
+  NetzRegelTest) → dit à COORD en 3 lignes ; seul écart : pas de rejeu des niveaux V2 du pupitre (lot P-A proposé).
+- Audit docs/plan-1217/audit/AUDIT-09-10.md (modèle TERRAIN) : §9.1–9.6, §10.1, 10.3, 10.6, 10.7 ; chiffres du §9 vérifiés en
+  exécutant les moteurs. Lots proposés P-A à P-F.
+- Corrigé sous concept:v2_audit_zwilling_1218 (AUS) : 9.3 « Drei Pläne nebeneinander » + lecture de direction ; Büro « Gelesen um »
+  + « Erneut lesen » ; doc 10.6. Fiche docs/schalter/concept-v2-audit-zwilling-1218.md, fichenIndex régénéré. Aucune migration.
 
-## PRÉSENT
-- PRÊT rendus (RECETTE + COORD).
-
-## FUTUR
-- PLANSPIEL : lignes appDaten (couche) et innen.was("ablauf.<id>") → l'intérieur de PLANSPIEL-2.
-
----
-
-# LOT « LA LISTE SUIT LA KW » + MODE COUCHE (18.12.2026, ~23:25 UTC)
-
-Branche : reprise/p-liste-1218 (pose m 2a5c88e806 fusionnée, sans conflit). Même clé planspiel:liste_1218 (AUS = octet).
-
-## PASSÉ
-- La liste suit le curseur KW de la ville (PL.bauWoche ; ‹ › dans la liste = même curseur) ; aucune relecture au changement de KW.
-  Baustellen : la semaine lue ; Abläufe : Fristen des dossiers en cours (verpasst / offen · laufen / geplant ; Erledigtes « nicht gelesen ») ;
-  Ereignisse : starts lus (Berlin ; au-delà des 50 derniers « nicht gelesen » ; futur « noch nicht geschehen ») ; Signale : « Auftreten nicht gelesen » ;
-  Lohn : « Lohn: manuell », sans compte.
-- Mode couche (décision COORD : PlanspielTor.jsx intact) : liste/schicht.js listeSchichtSetzen(ort, { profil }) ; API envoyée à PLANSPIEL.
-- Poids : ListeTor léger (tor.js, stadt.js, stil.js) ; ListeInhalt.jsx + lecteur + catalogues par import() au 1er clic « Liste ».
-- Bancs UTC + Berlin : liste 26, liste-1218 17, Chromium 8 (couche ×4, enveloppe ×4 ; KW 50/51/52 ; 0 requête), gardes ×11, baustellen 21,
-  signale 27. Build factice 156, 0 hôte. Aucune migration.
+- Bancs UTC + Berlin : audit 14/14, audit Chromium 4/4, d2 21/21, suite 14/14, echt 16/16, trois Chromium 4/4, buero pglite 5/5,
+  keine-paie 199/199 ; design.klassen : le seul rouge connu (v2e-eg-*, ma-name-feld, donné à V2/RACCORD). Build factice 143, 0 hôte.
 
 ## PRÉSENT
 - PRÊT rendu à COORD.
 
 ## FUTUR
-- PLANSPIEL pose les lignes appDaten (import, app.gelesenAm, listeSchichtSetzen) ; PLANSPIEL-2 : app.ablaufInnen(id).
-
----
-
-# LOT H6 AUDIT PLANSPIEL — vue Liste + bandeau Echt / Simulation (18.12.2026, ~22:55 UTC)
-
-Branche : reprise/p-liste-1218, depuis origin/reprise/pose-1218-m (7d53278782).
-
-## PASSÉ
-- Clé AUS planspiel:liste_1218 (fiche docs/schalter/planspiel-liste-1218.md) ; AUS = ListeTor rend ses enfants, à l'octet.
-- Lecteur pur lesen/liste.js (lesenListe, sortiere, filtere, arbeitsStand, ablaufInnen(id) optionnel pour PLANSPIEL-2) :
-  Baustellen de la KW montrée, Abläufe du catalogue de la ville, Signale ; noms selon namenRegel ; « nur in der Liste » sans intérieur.
-- Composant hors host/** : liste/PlanspielListe.jsx (+ stadt.js, stil.js) — bascule Karte | Liste, tri par boutons, recherche,
-  une ligne ouvre PL_SEITE.innen(id) sinon la fiche ; bandeau « Echt · Stand hh:mm » / « Simulation · keine Änderungen am Einsatzplan ».
-- Bancs UTC + Berlin : liste 18, liste-1218 12, Chromium 4 (390/1280 clair/sombre), gardes ×11 vertes, baustellen 21, signale 27.
-  Captures docs/planspiel-1215/jumeau-1218/captures/liste/. Build factice 156, 0 hôte. Aucune migration.
-
-## PRÉSENT
-- PRÊT rendu à COORD ; lignes host/** données à PLANSPIEL (PlanspielTor.jsx l.18 et l.177, appDaten.jsx l.61).
-
-## FUTUR
-- Quand PLANSPIEL-2 pose app.ablaufInnen(id) : les 700 Abläufe s'ouvrent depuis la liste, sans changement ici.
-
----
-
-# LOT P-A Probe du pupitre — PRÊT 0e7fefbfbd (18.12.2026, ~23:00 UTC)
-
-Branche reprise/p-lots-09-1218 (après P-B fdd0b7c3a4). Option (A) : clé AUS planspiel:pupitre_probe_1218 — avant un niveau
-d'Ablauf, Bereich, Kette ou un Stopp, la Probe (règle, modification, données lues, ce qui change, limites « Kein Nachspielen … »)
-avant tout appel, sans nouveau moteur. Gardes H4 + bancs du pupitre UTC + Berlin verts ; build 143, 0 hôte. FUTUR : COORD.
-
----
-
-# LOT P-B finitions crise — PRÊT fdd0b7c3a4 (18.12.2026, ~22:45 UTC)
-
-Branche reprise/p-lots-09-1218 (6a43136fc0 + audit + P-B). Clé AUS concept:v2_krise_finition_1218 : une seule vérité sur les
-montants (exemple marqué pour Geld, aucun € hors Geld), A oder B, dieselbe Lösung, repli dès 16:25, titres en mots. Garde zeit :
-hôtes D-2 inscrits. Bancs UTC + Berlin verts (29 fichiers), build 143, 0 hôte. FUTUR : P-A (rejeu des niveaux du pupitre).
-
----
-
-# LOT E1-393 → AUDIT §09/§10 — PRÊT 67287c9a67 (18.12.2026, ~21:40 UTC)
-
-Branche reprise/p-audit-09-10-1218 (depuis b88110eda9). E1-393 couvert par le rejeu V1 (prod) ; audit
-docs/plan-1217/audit/AUDIT-09-10.md (§9, §10.1, 10.3, 10.6, 10.7 ; lots proposés P-A à P-F) ; corrigé sous
-concept:v2_audit_zwilling_1218 (AUS) : 9.3 trois plans côte à côte, Büro « Gelesen um » + « Erneut lesen », doc 10.6.
-Bancs UTC + Berlin verts (audit 14/14, Chromium 4/4, voisins) ; build factice 143, 0 hôte. FUTUR : lot choisi par COORD.
-
----
-
-# LOT Büro / Strategie (18.12.2026, nuit) — enlever les « nicht angeschlossen »
-
-Branche : reprise/p-buero-strategie-1218 (depuis reprise/p-lotd-suite-1218) ; dernier push d07f096c67.
-## PASSÉ
-- B1 : migration 20261218510000_v2_buero_offen (zwilling_buero_offen_lesen : STABLE, bureau seul, sans paie, clé concept:v2_zwilling_echt_1218)
-  + inverse + NACH (vertretung-pglite) + ETAT-CIBLE ; banc pglite 5/5.
-- B2 : Büro « Wer fehlt? » → fällig / übernommen / Kapazität offen / ohne Empfänger + 1re échéance (BueroEcht.jsx, seule lecture serveur).
-- B3 : Strategie 30/90 sur le plan réel chargé (appStand → realZustand → strategieVergleich), options saisies, semaines manquantes dites.
-- Bancs UTC+Berlin : echt 16/16, Chromium echt 4/4, d2 21/21, suite 14/14, Chromium d2/suite 4/4, pglite 5/5, vertretung 24/24, g6 10/10, keine-paie 199/199.
-  Build 143, 0 hôte. design.klassen : mes classes v2z ajoutées (ligne existante) ; reste rouge ANTÉRIEUR (ergebnis V2, MaNameFeld). t12 : rouge ANTÉRIEUR (v2_ueberwachung_1218 absente d'ETAT-CIBLE).
-## PRÉSENT
-- PRÊT rendu.
-## FUTUR
-- Nom de clé du lot D suite (v2_zwilling_suite_1218 vs v2_szenarien_ziel_1218) : attente de la décision COORD.
-
----
-
-# LOT D suite (18.12.2026, soir) — scénarios et Steuerung sur les 4 modes
-
-Branche : reprise/p-lotd-suite-1218 = pose l (c1199a796e) + fusion D-2 ; dernier push c127ffc2ef.
-## PASSÉ
-- État des lieux envoyé (16:40 et Belastungsprobe : déjà là chez TERRAIN, non touchés).
-- Ajouté sous la clé concept:v2_zwilling_suite_1218 (AUS = D-2 à l'octet, prouvé par le banc) : Belastungsprobe et 16:40 dans l'entrée unique ;
-  Ziel suchen calculé (zielSuche, exercice ch. 09 : 320 / 465 (+145) / 545 €, plafond de mandat) ; Ergebniskontrolle ouvre V2ErgebnisTor.
-- Bancs UTC+Berlin : d2 21/21, suite 14/14, Chromium d2 4/4 et suite 4/4, lesen-pur 4/4. Build 143, 0 hôte.
-## PRÉSENT
-- PRÊT rendu.
-## FUTUR
-- Büro (titulaires et étapes ouvertes lus côté serveur) et Strategie 30/90 (plan de 4 semaines réel) : à brancher quand ces lectures existent.
+- Lots P-A à P-F selon le choix de COORD.
 
 ---
 
