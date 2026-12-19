@@ -258,3 +258,13 @@
   - À venir sur la même branche : la correction du banc warum-1218, rouge NOUVEAU de l'échantillon n°60 (garde de source Teile.jsx, lot K-OHNE-MARKE, aucun effet d'écran). Commit séparé, relu à part.
   - Autre voie pour COORD2 : complément du train 5 avant la prod (re-staging nécessaire).
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 23:38Z PRÊT (train 6, APRÈS la pose du train 5) c3/bancs-prod-t5-1219 @a5ce311629. Il remplace la ligne de 23:33Z (394ff534fb) et ajoute 1 commit : la correction du banc warum-1218.
+  - Ce banc était NOUVEAU (S) dans l'échantillon n°60 : garde de source de Teile.jsx, import ohne-marke 81ba000dab, aucun effet d'écran.
+  - RELU-OK K-REVUE-2 à 23:38Z :
+    - liste fermée TEILE_BLOECKE de 17 blocs : les 12 anciens remplacements mot pour mot, plus ohne-marke ×3 et feinschliff ×2 ; chaque bloc trouvé 1 fois, sinon NON PROUVÉ ;
+    - aucune assertion affaiblie ;
+    - contre-épreuves ROUGES, dont un contenu ajouté DANS une ligne ;
+    - aucun nouveau sha exécuté. BASIS d6d256a42d et 7c9d345f77 sont gardés par décision C3 : reste RT1 de l'inventaire.
+  - Bancs ×2 : warum-1218 16/16, warum-dossier-1218 24/24, ohne-id-null-prod3 23/23.
+  - lot_fini CONTROLE-OK 23:34Z. Delta : 2 fichiers, 0 code de l'app, 0 paie.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
