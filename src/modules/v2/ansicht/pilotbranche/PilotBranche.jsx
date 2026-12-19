@@ -18,6 +18,7 @@ import { useLeser } from "../../anschluss/leserHook.js";
 import { vergleichEcht } from "../../vergleich/echt.js";
 import { v2VergleichAn } from "../../vergleich/schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
+import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I158 règle 4 : TT.MM.JJJJ, jamais de date ISO à l'écran
 import { p3An, p3Messung, quelleText } from "../../pilot/p3Messung.js";   /* C2-PILOT-P3 : concept:v2_pilot_p3_1219 ; AUS : null */
 
 /** Téléphone : cartes empilées (aucun tableau à défilement latéral) ; repli des détails ≥ 2.75rem. */
@@ -73,7 +74,7 @@ export function PilotBrancheInhalt({ m }) {
         <h4>{tt("Ausweitung aussetzen?")}</h4>
         <p data-p3={m.p3.urteil}><b>{tt({ aussetzen: "aussetzen", weiter: "weiter", unklar: "unklar" }[m.p3.urteil])}</b></p>
         <ul>{[...m.p3.gruende, ...m.p3.nichtGemessen].map((g) => <li key={g}>{tt(g)}</li>)}</ul>
-        {m.p3Quellen ? <p className="v2e-leise" data-p3-quellen="">{tt("Gemessen an")}: {m.p3Quellen.map((q) => tt(quelleText(q))).join(" · ")} · {tt(m.p3Quellen[0] ? m.p3Quellen[0].umgebung : "")}</p> : null}
+        {m.p3Quellen ? <p className="v2e-leise" data-p3-quellen="">{tt("Gemessen an")}: {m.p3Quellen.map((q) => tt(anzeigeDatum(quelleText(q)))).join(" · ")} · {tt(m.p3Quellen[0] ? m.p3Quellen[0].umgebung : "")}</p> : null}
       </section>
 
       <section data-pilot="branche-passage" aria-label={tt("Nächster Schritt")}>

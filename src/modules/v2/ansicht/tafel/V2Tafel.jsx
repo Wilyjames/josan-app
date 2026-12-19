@@ -18,6 +18,7 @@ import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { appStandZeiten } from "../../anschluss/appStand.js";
+import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I158 règle 4 : TT.MM.JJJJ
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../lage/kopie.js";
 import { tafelBild, lageGelesenAm } from "./tafelWelt.js";
 import { v2Wahrheit06An } from "../../modell/wahrheit06Schalter.js";
@@ -52,7 +53,7 @@ export function TafelAnsicht({ bild }) {
       <div className="v2e-karte v2e-neu">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Kennzahlen · Zähler und Nenner")}</p>
-        <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {tt(b.stand)} · {tt("Umfang")}: {tt(b.umfang)}</p>
+        <p className="v2e-leise" data-v2t-stand="">{tt("Stand")}: {tt(anzeigeDatum(b.stand))} · {tt("Umfang")}: {tt(b.umfang)}</p>
         {b.kopie ? <KopieBand /> : null}
         <details data-v2t-detail="">{/* C2-MAQUETTE : Lage = une phrase, une valeur, une action ; le détail REPLIÉ sous le chiffre */}
         <summary>{tt("Alle acht Kennzahlen mit Zähler und Nenner")}</summary>
