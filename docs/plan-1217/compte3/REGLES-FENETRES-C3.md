@@ -221,7 +221,11 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
   git grep -nE 'esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite/bin|vite\.js' -- <fichier de banc EXACT> <pathspec>
   (le point remplace le guillemet ouvrant ; « [^a-z] » exige un non-lettre juste après « vite », donc « vitest » NE sort PAS). Une ligne qui sort : vérifie (i) ou (ii) avant de lancer.
   CORRIGÉ à 22:22Z : le motif publié à 22:18Z (« from .vite. » et « require\(.vite.\) ») prenait aussi « from "vitest" », donc TOUT banc vitest sortait (faux positif, relevé par K-REVUE-5). Testé : vitest → 0 ; import ou require de vite, sous-chemin vite/…, CLI vite/bin/vite.js → 1 ; vite.config.js → 0.
+  AJOUTÉ à 22:26Z (relecture K-REVUE-3 : deno et bun assemblent en natif, et la garde ne les couvre PAS) : on ajoute « |deno (bundle|compile)|bun (build|run) » à la fin du motif. Motif complet :
+  git grep -nE 'esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite/bin|vite\.js|deno (bundle|compile)|bun (build|run)' -- <fichier de banc EXACT> <pathspec>
+  Un banc qui lance deno ou bun pour assembler ne tourne que sous (ii), la fermeture prouvée sans paie ; la garde native (i) ne vaut PAS pour eux.
 - Le pré-grep ne voit que le fichier du banc. Les aides qu'il importe ou lance (fichier voisin, chemin écrit en texte) passent AUSSI au pré-grep, par leur chemin EXACT, après le test du nom (aucune aide de paie). Un chemin calculé qu'on ne peut pas suivre : le banc ne tourne que sous la garde native (i), sinon NON PROUVÉ.
 - Quand la garde native sera fusionnée : un banc qui atteint la paie par le NOM est refusé par elle → NON PROUVÉ (paie). Le mode « bouchon » (NATIF_MODUS=bouchon, lot c3/natif-bouchon-1219) ne s'emploie qu'après son RELU-OK et la décision de COORD2.
+- En mode bouchon (22:26Z, avis K-REVUE-3) : un banc VERT ne prouve rien sur un chemin qui touche la paie. Pour ces chemins, le résultat s'écrit « NON PROUVÉ (bouchon) », jamais « vert ». Il ne vaut que pour les écrans sans paie. JAMAIS de bouchon dans le build factice ni dans un build de prod.
 - Le build factice de la règle 14:49Z n'est pas touché par cette règle (question posée à COORD2).
 - Déclare tout lancement d'un tel banc fait après cette règle.
