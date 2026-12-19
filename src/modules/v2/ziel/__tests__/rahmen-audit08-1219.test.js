@@ -89,12 +89,20 @@ describe("concept 8.3 · effet d'une acquisition : heures rendues possibles et c
   });
 });
 
-describe("clé AUS : rien n'importe rahmen.js hors de ses bancs", () => {
-  it("clé et aucun importeur dans src", () => {
+// C2-RAHMEN-IMPORTEUR (I133, 19.12) : depuis C2-INVERSE-REEL, Ziel suchen auf dem echten Plan (inverse/reelSchalter.js,
+// inverse/reelWelt.js, sous concept:v2_inverse_reel_1219) lit betraegeFuer / BETRAEGE_STANDARD ; ce sont les seuls importeurs.
+// La clé concept:v2_ziel_rahmen_1219 elle-même n'est lue par aucun fichier de src : an ou AUS, l'app est identique à l'octet.
+describe("clé AUS : rahmen.js importé seulement par Ziel suchen réel (clé inverse_reel), la clé ziel_rahmen lue nulle part", () => {
+  it("clé, importeurs = inverse/reelSchalter.js et inverse/reelWelt.js, aucun lecteur de la clé", () => {
     expect(SCHALTER_RAHMEN).toBe("concept:v2_ziel_rahmen_1219");
     const SRC = resolve(__dirname, "../../../..");
     const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? (n === "node_modules" ? [] : alle(f)) : /\.(m?jsx?)$/.test(n) ? [f] : []; });
     const importeure = alle(SRC).filter((f) => !f.includes("__tests__") && !f.endsWith("/ziel/rahmen.js") && /ziel\/rahmen(\.js)?["']|\.\/rahmen(\.js)?["']/.test(readFileSync(f, "utf8")));
-    expect(importeure).toEqual([]);
+    const rel = (f) => f.slice(SRC.length + 1).split("\\").join("/");
+    expect(importeure.map(rel).sort()).toEqual(["modules/v2/ansicht/inverse/reelSchalter.js", "modules/v2/ansicht/inverse/reelWelt.js"]);
+    for (const f of importeure) expect(readFileSync(f, "utf8"), rel(f)).not.toMatch(/SCHALTER_RAHMEN|v2_ziel_rahmen_1219/);
+    expect(readFileSync(join(SRC, "modules/v2/ansicht/inverse/reelSchalter.js"), "utf8")).toMatch(/concept:v2_inverse_reel_1219/);
+    const leser = alle(SRC).filter((f) => !f.includes("__tests__") && !f.endsWith("/ziel/rahmen.js") && /SCHALTER_RAHMEN|v2_ziel_rahmen_1219/.test(readFileSync(f, "utf8")));
+    expect(leser.map(rel)).toEqual([]);
   });
 });
