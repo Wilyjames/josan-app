@@ -12,7 +12,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { fallStart } from "../ansicht/warum/adresse.js";
 import { tt } from "../../../i18n.js";   /* R2 (19.12, COORD) : la fonction dans son écriture officielle « 100 SI » (funktionR2, echt.js) */
-import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx";
+import { V2Stil, NeuMarke, VerdiktChip, VerdiktBlock } from "../ansicht/Teile.jsx"; import { datumDe } from "../ansicht/datum1219.js";   /* fix:v2_r2_datum_1219 (AUS : la valeur inchangée) */
 import { datenWahl, v2EchteDatenAn } from "./schalter.js";
 import { echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise, funktionR2 } from "./echt.js"; import { heuteVerdikte } from "./heuteDatiert.js"; import { appStandZeiten } from "./appStand.js";
 import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.jsx";
@@ -44,7 +44,7 @@ export function EchtWochenplan() {
         <NeuMarke />
         <div className="v2e-stapel" style={{ gap: ".25rem" }}>
           <p className="v2e-ueber">{tt("Wochenplan · Verdikt je Schicht")}</p>
-          <h3>{d.von ? `${d.von} – ${d.bis}` : tt("Keine Woche gelesen")}</h3>
+          <h3>{d.von ? datumDe(`${d.von} – ${d.bis}`) : tt("Keine Woche gelesen")}</h3>
         </div>
         <QuellenBand />
         {d.verweigert ? <Verweigert L={L} /> : d.zeilen.length ? (
