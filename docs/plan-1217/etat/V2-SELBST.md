@@ -184,3 +184,7 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
 - Relecture ROUGES einstellen-lesbar 742efa43ac : OK (épinglés, paie, clé, AUS = octet 7/7 + 6/6).
 - Eskalation « 0 von 0 » PRÊT reprise/selbst-eskalation-null-1219 dd05fdad97 (base hotfix-planspiel 21309d3a82) : sous
   keine_fakezahlen, lu vide → « keine geschützten Schritte gelesen » ; banc 8/8, contre-épreuve 7/1. echtzeit-karte rouge préexistant.
+- Eskalation + eigene Ketten : afa976d989. HOTFIX PLANSPIEL en prod (21309d3a82).
+- PRÊT reprise/hotfix-prod-selbst-1219 9d0a695fed = 21309d3a82 + afa976d989 + 628d94c7fb ; fichenIndex régénéré sous scripts
+  gardés de C (0 paie) ; bancs eskalation, überwachung, regelkreis, r8-ansicht, 9 aus-octet verts ×2 TZ ; build factice ✓.
+  ROUGES fusionne « lesbar » dessus ; COORD déploie les trois.
