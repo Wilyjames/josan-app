@@ -2,9 +2,9 @@
 
 Généré par `node scripts/migrations-pose-n/audit.mjs --base HEAD --mit origin/reprise/rouges-403-1218 --mit origin/reprise/raccord-zwei-tabs-c1-1218 --mit origin/reprise/dossier-r6-zwei-tabs-1218 --rejouer` (lecture git seule, aucune base, aucun réseau).
 
-- Base : `HEAD` @ d740a110be
+- Base : `HEAD` @ 6c9373a01f
 - + branche `origin/reprise/rouges-403-1218` @ 17df74ae46
-- + branche `origin/reprise/raccord-zwei-tabs-c1-1218` @ a38ff1ff1c
+- + branche `origin/reprise/raccord-zwei-tabs-c1-1218` @ 776343a956
 - + branche `origin/reprise/dossier-r6-zwei-tabs-1218` @ 50213c418f
 - Prod : registre `supabase/baseline/manifest-produktion.json` (à la base) — 1600 versions, dernière **20261218160000**.
 - Nouvelles (hors registre de prod), dans l'ordre de pose : **23**
@@ -84,8 +84,11 @@ Chaîne entière jouée (1623 migrations).
 ## À trancher (pas comptés comme défauts)
 
 - `20261219503600_v2_chat_ereignis.sql` : zwilling_chat_ereignis_an() née ici, laissée par l'inverse
-- `20261218470000_abwesenheit_fremd_maid.sql` : redéfinit (rejeu) app_state_ma_eintrag_eigen(jsonb,jsonb,text,text,jsonb) sans être dans SANS_AUCH — indice, g6-inverse tranche
 - `20261219503600_v2_chat_ereignis.sql` : zwilling_chat_ereignis_an() née ici, laissée par l'inverse (rejeu)
+
+## Tranchés (banc g6)
+
+- `20261218470000_abwesenheit_fremd_maid.sql` : g6-inverse-gardes vert sans elle (10/10 UTC+Berlin sur n-essai 2dabda9b7e, 19.12) : app_state_ma_eintrag_eigen vient de W4 (20261027035900/050000), hors du monde int5/int6 que SANS_AUCH protège ; son inverse rend l'état d'avant (rejeu).
 
 ## Détail par migration
 

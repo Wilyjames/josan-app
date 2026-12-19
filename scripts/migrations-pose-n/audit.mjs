@@ -117,6 +117,10 @@ const ohneKommentare = (sql) => sql.replace(/--[^\n]*/g, "");
 // définition la plus récente de chaque fonction, en avançant dans l'ordre
 const zuletzt = new Map();   // key → { mig, text }
 const befunde = []; const defekte = []; const aTrancher = [];
+// Indices SANS_AUCH tranchés à la main par le banc g6 (pas des défauts) : migration → raison.
+const GEPRUEFT = Object.freeze({
+  "20261218470000_abwesenheit_fremd_maid.sql": "g6-inverse-gardes vert sans elle (10/10 UTC+Berlin sur n-essai 2dabda9b7e, 19.12) : app_state_ma_eintrag_eigen vient de W4 (20261027035900/050000), hors du monde int5/int6 que SANS_AUCH protège ; son inverse rend l'état d'avant (rejeu).",
+});
 const listeAus = (txt, anfang) => {
   if (!txt) return null; const i = txt.indexOf(anfang); if (i < 0) return null;
   const ende = txt.indexOf("];", i); return new Set([...txt.slice(i, ende).matchAll(/"(\d{14}_[\w-]+\.sql)"/g)].map((x) => x[1]));
@@ -237,6 +241,7 @@ if (REJOUER) {
       if (redefRejeu.length && !funktionen(ohneKommentare(migs.get(f).text)).some((d) => (alleDefs.get(d.key) || []).some((x) => x.mig < f))) {
         const o = listenVon(migs.get(f).ref); const inO = o.sans && o.sans.has(f); const inB = B.sans && B.sans.has(f);
         if (inO && !inB) rejeu.defekte.push({ mig: f, art: "SANS_AUCH", text: `redéfinit (rejeu) ${redefRejeu.length} fonction(s) ; dans la liste de sa branche, pas à la base (à unir à la fusion)`, fusion: true });
+        else if (!inO && GEPRUEFT[f]) zeile.punkte.push(`✓ SANS_AUCH non requis : ${GEPRUEFT[f]}`);
         else if (!inO) rejeu.trancher.push({ mig: f, text: `redéfinit (rejeu) ${redefRejeu.join(", ")} sans être dans SANS_AUCH — indice, g6-inverse tranche` });
       }
       if (!inv) { zeile.punkte.push("pas d'inverse"); rejeu.zeilen.push(zeile); continue; }
@@ -288,6 +293,8 @@ function rapport() {
     z.push("| Migration | Point | Défaut | À faire par |", "|---|---|---|---|"); for (const d of defekte) z.push(`| \`${d.mig}\` | ${d.art} | ${d.text.replace(/\|/g, "\\|")} | ${d.wer} |`); }
   z.push("", "## À trancher (pas comptés comme défauts)", "");
   if (!aTrancher.length) z.push("Rien."); else for (const t of aTrancher) z.push(`- \`${t.mig}\` : ${t.text}`);
+  z.push("", "## Tranchés (banc g6)", "");
+  for (const [m, t] of Object.entries(GEPRUEFT)) if (ordnung.includes(m)) z.push(`- \`${m}\` : ${t}`);
   z.push("", "## Détail par migration", "");
   for (const b of befunde) { z.push(`### ${b.mig}`, ""); for (const p of b.punkte) z.push(`- ${p.replace(/\|/g, "\\|")}`); z.push(""); }
   return z.join("\n") + "\n";
