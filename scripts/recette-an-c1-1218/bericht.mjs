@@ -10,6 +10,9 @@ for (let i = 0; i < process.argv.length; i++) if (process.argv[i] === "--lauf") 
 const zi = process.argv.indexOf("--zuordnung");
 const ZUORDNUNG = zi > 0 ? JSON.parse(fs.readFileSync(process.argv[zi + 1], "utf8")) : [];
 const zuordnen = (m) => ZUORDNUNG.find((z) => new RegExp(z.muster).test(`${m.profil} ${m.schirm} ${m.art} ${m.detail}`)) || { schluessel: m.schluessel, eigner: "?" };
+// Un écran est ATTEINT si l'adresse est la sienne (le MA : son onglet a répondu) et que son onglet/geste a répondu.
+const ziel = (s) => "/" + s.id.split(">")[0];
+const erreicht = (s) => (s.id.startsWith("ma/") || String(s.pfad || "").startsWith(ziel(s))) && (!s.griff || s.griff === "ok");
 const kurz = (s) => s.replace("zwilling_regler>", "Steuerung›").replace("mein_zwilling", "Mein Zwilling").replace(">", "›");
 
 const aus = [];
@@ -19,15 +22,18 @@ const j0 = laeufe[0].j;
 for (const e of j0.ergebnisse.filter((x) => x.profil.endsWith("@1280"))) {
   // Un écran est ATTEINT si l'adresse est la sienne et que son onglet/geste a répondu ; sinon le profil n'y a pas droit
   // (l'app reste sur l'écran précédent) — ce n'est pas un défaut de clé.
-  const ziel = (s) => "/" + s.id.split(">")[0];
-  const erreicht = (s) => String(s.pfad || "").startsWith(ziel(s)) && (!s.griff || s.griff === "ok");
+
   const sicht = e.schirme.filter((s) => erreicht(s) && s.v2_sichtbar).map((s) => kurz(s.id));
   const nicht = e.schirme.filter((s) => !erreicht(s)).map((s) => kurz(s.id));
   aus.push(`| ${e.profil.replace("@1280", "")} | ${sicht.join(", ") || "—"} | ${nicht.join(", ") || "—"} |`);
 }
 aus.push("", "### Défauts", "", "| Clé | Profil | Écran | Constat | Fuseau(x) | Propriétaire |", "|---|---|---|---|---|---|");
 const zeilen = new Map();
+// Un défaut relevé sur un écran NON atteint est celui de l'écran où l'app est restée (déjà compté là) : il n'est pas répété.
+let wiederholt = 0;
 for (const { tz, j } of laeufe) for (const m of j.maengel) {
+  const e = j.ergebnisse.find((x) => x.profil === m.profil); const sch = e && e.schirme.find((x) => x.id === m.schirm);
+  if (sch && !erreicht(sch) && m.art !== "öffnet nicht") { wiederholt++; continue; }
   // Les Kennungen du banc (ERFUNDEN, mais en forme de nom) ne sont pas recopiées dans le rapport.
   const det = m.detail.replace(/\b[a-z]+-[a-z]+(?= \()/g, "‹Kennung›").replace(/localhost:\d+/g, "localhost").replace(/App-[\w-]+\.js:\d+:\d+/g, "App.js");
   const k = `${m.profil}|${m.schirm}|${m.art}|${det}`;
@@ -37,4 +43,5 @@ for (const { tz, j } of laeufe) for (const m of j.maengel) {
 for (const m of zeilen.values()) { const z = zuordnen(m);
   aus.push(`| ${z.schluessel} | ${m.profil} | ${kurz(m.schirm)} | ${m.art} : ${m.detail.replace(/\|/g, "/").slice(0, 180)} | ${m.tz.join(" + ")} | ${z.eigner} |`); }
 if (!zeilen.size) aus.push("| — | — | — | aucun défaut | — | — |");
+aus.push("", `(${wiederholt} relevé(s) sur des écrans non ouverts au profil, où l'app restait sur un écran déjà compté : non répétés.)`);
 process.stdout.write(aus.join("\n") + "\n");
