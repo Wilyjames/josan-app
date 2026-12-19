@@ -226,9 +226,14 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   03 (cas MA) déjà fait planspiel3-f43 @e862459bef ; 03b (bureau + ma choisi) sur base f43 → reprise/raccord-c2-patchs-js-03b-1218
   @e3cd0ff9a9, preuve compteurs-bureau-ma-03b rouge sans / vert avec, voisins innen 6 fichiers UTC+Berlin. 08 déjà fait DOSSIER @50213c418f.
   Fusion : relecture-pose-m.test.js ajouté aussi par DOSSIER (bascule B6) → conflit add/add, union.
+- 19.12 01:00-01:45 UTC : voisins pose m 59/59 UTC + 59/59 Berlin (Pupitre rouge une fois sous charge, 4/4 au rejeu) ; build 156 assets 0 hôte.
+  Relecture _c2-maquette-gemeinsam (essai 2e526b7e7b) : OK, lookbehind remplacé (7c0066b881). Banc zugang V2 sur l'essai : init_logic$18 avant
+  sa définition — cause : import JSON de src/lib/fix403.js (fusion 27 rouges-403, premier rouge 8d6415a2ad) ; remède banc einSkript + .json
+  en module JS → eb79ee2b76, 9/9 pose m et essai UTC+Berlin. A36 : fiche concept:v2_audit16_1218 « Empfehlung: aus » sur
+  reprise/v2-raccord-audit16-1218 @9ffa4fd3f6.
 
 ## PRÉSENT
-- C2-PATCHS-JS : banc voisins (≈59 fichiers × 2 TZ) en cours, puis build factice et PRÊT.
+- C2-PATCHS-JS PRÊT envoyé (eb79ee2b76 + 03b e3cd0ff9a9) ; A36 fait ; A44 : contenu non reçu.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
