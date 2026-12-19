@@ -1013,3 +1013,9 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | (a) B 07:45Z |
 | 08:02 | c2 I166c | reprise/c2-besoins-i166c-1219 @ 0fd430e59a | BESOIN C1 : poser migration 20261219506321 + patch glossaire fix:v2_glossar_funktionen_1219 (AUS) ; lecteur prognoseEcht sous concept:v2_prognose_echt_1219 AUS |
 | 08:05 | c2 I163e | reprise/c2-seul-wochen-ordnung-1219c @ d8bbed3ca8 | remplace wochen-ordnung-1219b ; rebasé sur 9deee3f0dd ; concept:v2_wochen_ordnung_1219 AUS |
+| 08:08 | c2 I167b | reprise/c2-seul-vsk-b-1219 @ 6250b803a7 | bancs VSK-B, 0 ligne d'app ; 7 GETESTET-PRÊT |
+| 08:08 | c2 I164c | reprise/c2-seul-datenwahl-repli-1219c @ 59db07c5ae | remplace eb13d838c7 (banc sans _rechte.js, wache 0 paie) |
+| 08:08 | c2 I164c | reprise/c2-seul-constats-repli-1219-d @ d41a73ecbd | remplace 7f0f7bb1a7 ; conflit compteur+fichenIndex seul |
+| 08:08 | c2 I166b | reprise/c2-seul-prevision-glossaire-1219b @ a2fd8eddbf | banc prognose-echt corrigé règle 07:44Z |
+| 08:08 | c2 I148j | reprise/c2-besoins-i148j-1219 @ d0e191c1c4 | BESOIN C1 : 11 patchs fix:v2_datum_jahr_rest_1219 (AUS) |
+| 08:08 | c2 I130f | reprise/c2-seul-i161b-1219b @ 225282cb9a | remplace i161b ; BESOIN C1 patch I161b/01 |
