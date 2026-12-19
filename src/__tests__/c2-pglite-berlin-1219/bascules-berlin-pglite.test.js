@@ -81,11 +81,12 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("① le fuseau de départ de PGlite", () => {
-  it("suit le TZ du processus sans règle d'été : Europe/Berlin → Etc/GMT-1, UTC → Etc/GMT0", async () => {
+  it("suit le TZ du processus sans règle d'été : Europe/Berlin → Etc/GMT-1 (ou Europe/Berlin avec le patch 02), UTC → Etc/GMT0", async () => {
     const frisch = new PGlite();
     const z = (await frisch.query("show timezone")).rows[0].TimeZone;
     const erwartet = { "Europe/Berlin": "Etc/GMT-1", UTC: "Etc/GMT0" }[process.env.TZ || "UTC"];
-    if (erwartet) expect(z).toBe(erwartet);
+    // harnais d'origine : Etc/GMT-1 ; avec le patch besoins/pglite-berlin/02 (zone du processus posée en session) : Europe/Berlin
+    if (erwartet) expect([erwartet, process.env.TZ]).toContain(z);
     // le défaut, au cœur : un instant d'été rendu à +01 alors que Berlin est à +02
     const r = (await frisch.query("select '2026-07-01 12:00+00'::timestamptz::text r")).rows[0].r;
     if (z === "Etc/GMT-1") expect(r).toBe("2026-07-01 13:00:00+01");
