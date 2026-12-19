@@ -1,0 +1,134 @@
+diff --git a/src/modules/v2/kern/appFaul.js b/src/modules/v2/ansicht/appFaul.js
+similarity index 85%
+rename from src/modules/v2/kern/appFaul.js
+rename to src/modules/v2/ansicht/appFaul.js
+index 40db857e06..acf6304b7d 100644
+--- a/src/modules/v2/kern/appFaul.js
++++ b/src/modules/v2/ansicht/appFaul.js
+@@ -1,12 +1,12 @@
+ // ============================================================
+-//  V2 · KERN · appFaul.js (QUELLEN, A61, 19.12.2026) — `faul(lade, opts)` SANS importer components/FaulerBildschirm.jsx
++//  V2 · ANSICHT · appFaul.js (QUELLEN, A61, 19.12.2026) — `faul(lade, opts)` SANS importer components/FaulerBildschirm.jsx
+ //  (qui atteint la paie : fehlerKlartext → rechteKatalog → roles → lohnKontoProfile). Le vrai `faul` est déposé dans
+ //  kern/appTor.js par FaulerBildschirm.jsx lui-même ; il est résolu au PREMIER RENDU (jamais à l'évaluation du module),
+ //  une seule fois, puis rendu tel quel : même composant, mêmes props, même `vorladen` → même DOM.
+ //  Porte vide → rien (null), comme un écran non chargé.
+ // ============================================================
+ import { createElement } from "react";
+-import { appTorTeil } from "./appTor.js";
++import { appTorTeil } from "../kern/appTor.js";
+ 
+ export function appFaul(lade, opts) {
+   let K = null;
+diff --git a/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx b/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx
+index e43cd2b6b8..e3c3476327 100644
+--- a/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx
++++ b/src/modules/v2/ansicht/ergebnis/ergebnisHost.jsx
+@@ -3,7 +3,7 @@
+ //  Celui qui y mène (P, D2-1 Steuerung, choix « Ergebniskontrolle ») rend <V2ErgebnisTor onGehZu={…} /> à l'endroit voulu.
+ //  Clé concept:v2_ergebnis_1218 AUS : null, et l'écran n'est même pas chargé (import à la demande, même règle que stadtHost).
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
+ import { v2ErgebnisAn } from "./schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Ergebniskontrolle.jsx").then((m) => ({ default: m.V2Ergebniskontrolle })), { still: true });
+diff --git a/src/modules/v2/ansicht/pilot/pilotHost.jsx b/src/modules/v2/ansicht/pilot/pilotHost.jsx
+index 9faecacb7e..5175f46191 100644
+--- a/src/modules/v2/ansicht/pilot/pilotHost.jsx
++++ b/src/modules/v2/ansicht/pilot/pilotHost.jsx
+@@ -3,7 +3,7 @@
+ //  Rendu par la Zwilling-Steuerung (zwillingRegler/etape7/ReglerSeite.jsx, onglet « Übersicht », ligne existante complétée).
+ //  Clé concept:v2_pilot_1219 AUS : null, et l'écran n'est même pas chargé (import à la demande, même règle que ergebnisHost).
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
+ import { v2PilotAn } from "../../pilot/schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Pilot.jsx").then((m) => ({ default: m.V2Pilot })), { still: true });
+diff --git a/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx b/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
+index f666df62c4..3e01823343 100644
+--- a/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
++++ b/src/modules/v2/ansicht/ressourcen/nachweisHost.jsx
+@@ -5,7 +5,7 @@
+ //  (même objet) et l'écran n'est même pas chargé (import à la demande, faul) → app identique à l'octet.
+ //  Fiche : docs/schalter/concept-v2-ressourcen-1219.md.
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
+ import { schalterAn } from "../../../../lib/schalterKarte.js";
+ 
+ export const V2_RESSOURCEN_1219 = "concept:v2_ressourcen_1219";
+diff --git a/src/modules/v2/ansicht/stadt/stadtHost.jsx b/src/modules/v2/ansicht/stadt/stadtHost.jsx
+index cd1e8a5b67..fa5715cae7 100644
+--- a/src/modules/v2/ansicht/stadt/stadtHost.jsx
++++ b/src/modules/v2/ansicht/stadt/stadtHost.jsx
+@@ -5,7 +5,7 @@
+ // ============================================================
+ //  ROUGES 1218 (audit2 F2) : par faul() et non React.lazy nu — un morceau introuvable passe par la Grenze et le rechargement ;
+ //  `still` : pendant le chargement, rien (comme hier). FaulerBildschirm.jsx est déjà dans le morceau d'entrée.
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
+ import { v2StadtAn } from "../schalter.js";
+ 
+ const Schicht = faul(() => import("./V2StadtSchicht.jsx").then((m) => ({ default: m.V2StadtSchicht })), { still: true });
+diff --git a/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx b/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
+index dba290539d..6a2989be7c 100644
+--- a/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
++++ b/src/modules/v2/ansicht/stammqualitaet/stammHost.jsx
+@@ -5,7 +5,7 @@
+ //  même pas chargé (import à la demande) → hôte identique à l'octet. `buero` : le compte a un profil du bureau (noms
+ //  visibles, règle du Chef du 18.12) ; un compte Mitarbeiter seul → seulement des nombres. `onGehZu` : celui de l'hôte.
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
+ import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
+ import { stammQualitaetAn } from "../../stammqualitaet/schalter.js";
+ 
+diff --git a/src/modules/v2/ansicht/tafel/tafelHost.jsx b/src/modules/v2/ansicht/tafel/tafelHost.jsx
+index bce594c312..4b50db36c7 100644
+--- a/src/modules/v2/ansicht/tafel/tafelHost.jsx
++++ b/src/modules/v2/ansicht/tafel/tafelHost.jsx
+@@ -4,7 +4,7 @@
+ //  Clé AUS (concept:v2_ecran_tafel_1219 ou concept:v2_chiffres_1219 ≠ « an ») : `tafelDazu(el)` rend `el` LUI-MÊME (même
+ //  objet) et l'écran n'est même pas chargé (import à la demande) → app identique à l'octet.
+ // ============================================================
+-import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
++import { appFaul as faul } from "../appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie */
+ import { tafelAn } from "./schalter.js";
+ 
+ const Bildschirm = faul(() => import("./V2Tafel.jsx").then((m) => ({ default: m.V2Tafel })), { still: true });
+diff --git a/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx b/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx
+index f94ff8f058..70721ac64e 100644
+--- a/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx
++++ b/src/modules/v2/kern/__tests__/app-tor-a61-1219.test.jsx
+@@ -13,14 +13,14 @@ import { createElement as h } from "react";
+ import { renderToStaticMarkup as r } from "react-dom/server";
+ import { paieSpur } from "../../__tests__/_paieSpur.js";
+ import { appTorSetzen, appTorTeil, appSupabase, _appTorLeeren } from "../appTor.js";
+-import { appFaul } from "../appFaul.js";
++import { appFaul } from "../../ansicht/appFaul.js";
+ 
+ const W = process.cwd();
+ afterEach(() => { _appTorLeeren(); });
+ 
+ describe("A61 · porte commune vers l'app", () => {
+   it("① sans paie, et appTor.js sans import", () => {
+-    for (const f of ["src/modules/v2/kern/appTor.js", "src/modules/v2/kern/appFaul.js", "src/modules/v2/anschluss/SignalMarken.jsx"]) expect(paieSpur(join(W, f)).paie, f).toEqual([]);
++    for (const f of ["src/modules/v2/kern/appTor.js", "src/modules/v2/ansicht/appFaul.js", "src/modules/v2/anschluss/SignalMarken.jsx"]) expect(paieSpur(join(W, f)).paie, f).toEqual([]);
+     expect(readFileSync(join(W, "src/modules/v2/kern/appTor.js"), "utf8")).not.toMatch(/^\s*import\s/m);
+   });
+ 
+diff --git a/src/modules/v2/kern/__tests__/kern.test.js b/src/modules/v2/kern/__tests__/kern.test.js
+index 5fdac79755..1fdca0dac5 100644
+--- a/src/modules/v2/kern/__tests__/kern.test.js
++++ b/src/modules/v2/kern/__tests__/kern.test.js
+@@ -154,7 +154,7 @@ describe("kern · Verdikt", () => {
+ describe("kern · Reinheit (transitiv)", () => {
+   it("jede Datei des Kerns : kein supabase, kein Paket, kein Netz, bleibt im Kern", () => {
+     const dateien = readdirSync(KERN).filter((f) => f.endsWith(".js"));
+-    expect(dateien.sort()).toEqual(["index.js", "verdikt.js", "vertrag.js", "zeit.js"]);
++    expect(dateien.sort()).toEqual(["appTor.js", "index.js", "verdikt.js", "vertrag.js", "zeit.js"]);   // A61 #121 : appTor.js, porte SANS import (pure) ; appFaul.js (importe react) vit sous ansicht/
+     for (const f of dateien) {
+       const r = reinheit(resolve(KERN, f), { erlaubtUnter: KERN });
+       expect(r.verboten, f).toEqual([]);
