@@ -17,7 +17,7 @@ import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus } from "../../../zwillingRegler/premium/Teile.jsx";
 import { gesteVon } from "../../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../../lib/vernetzung/ausfuehren.js";
-import { dossierLesen, messungAn, messungenLesen, messungErfassen } from "../../dossier/speicher.js";
+import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeAn } from "../../dossier/speicher.js"; import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; const gardeBuero = (karte) => (dossierGardeAn(karte) ? zwillingBuero : undefined);   // A44-E (19.12) : clé fix:v2_dossier_garde_1219 — AN : sans profil du bureau, aucun appel ; AUS : undefined, l'appel d'avant
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
 
@@ -64,15 +64,15 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
   const [laeuft, setLaeuft] = useState(false);
   const [frage, setFrage] = useState(null);   // id du dossier dont l'annulation attend sa confirmation
   const lesen = async () => {
-    const alle = await dossierLesen(null, { rpc: dienste.rpc, karte });
+    const alle = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: gardeBuero(karte) });
     if (!alle.lief) { setListe({ fehler: true }); return; }
     let l = alle.dossiers;
     if (fokus && !l.some((d) => d.id === fokus)) {
-      const f = await dossierLesen(fokus, { rpc: dienste.rpc, karte });
+      const f = await dossierLesen(fokus, { rpc: dienste.rpc, karte, buero: gardeBuero(karte) });
       if (f.lief) l = [...f.dossiers, ...l];
     }
     setListe(fokus ? [...l.filter((d) => d.id === fokus), ...l.filter((d) => d.id !== fokus)] : l);
-    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte }); setJe(m.lief ? m.je : {}); }
+    if (mess) { const m = await messungenLesen(l.map((d) => d.id), { rpc: dienste.rpc, karte, buero: gardeBuero(karte) }); setJe(m.lief ? m.je : {}); }
   };
   const feld = (k, v) => setFormular((f) => (f ? { ...f, werte: { ...f.werte, [k]: v } } : f));
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -134,7 +134,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
                     {MESS_FELDER.map(([k, l]) => (
                       <label key={k} className="zp-feld">{tt(l)}<input type="text" value={formular.werte[k] || ""} onChange={(e) => feld(k, e.target.value)} aria-label={tt(l)} data-feld={k} /></label>
                     ))}
-                    <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await messungErfassen(d, formular.werte, { rpc: dienste.rpc, karte }); if (r.lief) setFormular(null); return r; }, "Messung gespeichert.")}>{tt("Messung speichern")}</ZpAktion>
+                    <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await messungErfassen(d, formular.werte, { rpc: dienste.rpc, karte, buero: gardeBuero(karte) }); if (r.lief) setFormular(null); return r; }, "Messung gespeichert.")}>{tt("Messung speichern")}</ZpAktion>
                     <ZpAktion art="sek" disabled={laeuft} onClick={() => setFormular(null)}>{tt("Abbrechen")}</ZpAktion>
                   </div>
                 ) : null} />
