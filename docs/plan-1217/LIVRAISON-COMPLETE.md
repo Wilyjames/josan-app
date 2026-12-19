@@ -1047,3 +1047,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:38 | c2 I148k | reprise/c2-seul-pilot-kopie-wort-1219-c @ c824bdb87d | remplace 2e0a851e7f |
 | 08:38 | c2 I130f | reprise/c2-seul-i161b-1219c @ 04a026e38d | remplace i161b-1219b ; BESOIN C1 patch I161b/01 |
 | 08:38 | c2 I130f | reprise/c2-seul-regles-ecran-1219b @ 4c1aa2803e | banc règles écran ; besoins/I158 V2LageVoll SANS OBJET |
+| 08:40 | c2 I162 | reprise/c2-seul-scripts-wache-1219 @ f79c7654a0 | 3 scripts conformes sous wache (docs seulement) |
