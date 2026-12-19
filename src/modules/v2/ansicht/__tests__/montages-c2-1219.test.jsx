@@ -22,6 +22,7 @@ import { profilSchluessel } from "../../pilot/profilSchalter.js";
 import { V2_STAMMQUALITAET } from "../../stammqualitaet/schalter.js";
 import { stammDazu, istBueroKonto } from "../stammqualitaet/stammHost.jsx";
 import { V2LageKopf } from "../V2LageKopf.jsx";
+import { MONTAGES_ERGAENZUNGEN, ohneErgaenzungen } from "./_montagesErgaenzungen.js";   // I107 ② : compléments des autres lots, liste nommée
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const BASIS = "9f927aafe1";   // origin/reprise/c2-integration-1219 au départ
@@ -103,12 +104,28 @@ describe("④ hôtes : lignes existantes complétées, aucune ligne ajoutée", (
     "src/modules/v2/ansicht/V2Krise.jsx", "src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/anschluss/QuellenBand.jsx"];
   it("même nombre de lignes qu'à la base ; seules les lignes de porte, d'import et de retour changent", () => {
     for (const p of HOTES) {
-      const a = basis(p).split("\n"); const b = lies(p).split("\n");
+      const a = basis(p).split("\n"); const b = ohneErgaenzungen(p, lies(p)).split("\n");   // sans les compléments NOMMÉS des autres lots
       expect([p, b.length]).toEqual([p, a.length]);
       const geaendert = a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i !== null);
       expect(geaendert.length, p).toBeLessThanOrEqual(4);
       for (const i of geaendert) expect(b[i], p).toMatch(/^import |v2SichtbarFuerIch|stammDazu|maxAlterFuer/);
     }
+  });
+  it("liste nommée : chaque complément est trouvé une fois exactement dans son hôte ; aucun ne touche une ligne de C2-MONTAGES-C2", () => {
+    for (const e of MONTAGES_ERGAENZUNGEN) {
+      const p = HOTES.find((x) => x.endsWith(e.datei));
+      expect(p, `${e.lot} ${e.datei}`).toBeTruthy();
+      expect(lies(p).split(e.neu).length - 1, `${e.lot} ${e.commit}`).toBe(1);
+      expect(e.neu, `${e.lot} ${e.commit}`).not.toMatch(/v2SichtbarFuerIch|stammDazu|maxAlterFuer/);
+    }
+  });
+  it("contre-épreuve : un complément hors liste reste, et la comparaison tombe", () => {
+    const p = HOTES[0]; const t = lies(p);
+    const z = t.split("\n"); z[0] += " /* hors liste */"; const fremd = z.join("\n");   // ligne 1 : identique à la base aujourd'hui
+    const a = basis(p).split("\n"); const b = ohneErgaenzungen(p, fremd).split("\n");
+    const geaendert = a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i !== null);
+    expect(geaendert.some((i) => b[i].includes("hors liste"))).toBe(true);
+    expect(ohneErgaenzungen(p, t, [])).toBe(t);
   });
   it("pas de <select>, pas de px hors 1px dans les fichiers nouveaux", () => {
     const s = lies("src/modules/v2/ansicht/stammqualitaet/stammHost.jsx");
