@@ -402,7 +402,7 @@ function elementFiche(Q, id, nicht, viewer = null, ohne = false) {
 }
 
 /** Toutes les ids d'éléments que la fiche connaît (relevé de la maquette V23 ∪ registre element-motor). */
-export const ELEMENT_IDS = Object.freeze(Object.keys(perfSchalterAn(SAEUBERN_SPAET_SCHALTER) ? RELEVE_ROH.elemente : RELEVE.elemente));   // perf:planspiel_saeubern_spaet_1219 AN : les mêmes clés, dans le même ordre, sans nettoyer (releveSauber garde les clés)
+export const ELEMENT_IDS = Object.freeze(Object.keys(perfSchalterAn(SAEUBERN_SPAET_SCHALTER) ? RELEVE_ROH.elemente : RELEVE.elemente)); export const ficheVorwaermen = () => { void RELEVE.elemente; return true; };   // perf:planspiel_saeubern_spaet_1219 AN : les mêmes clés, dans le même ordre, sans nettoyer (releveSauber garde les clés)
 
 export function lesenFiche(quellen, { profil = null, heute = null, element = null, ohneMaquette: ohne = false } = {}) {
   const Q = quellenVon(quellen), nicht = [];
