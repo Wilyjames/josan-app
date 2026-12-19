@@ -107,3 +107,26 @@ Rouges, aucun dû à la chaîne :
 - `chaine.mjs` : BRANCHES complétée (ordre du §2) ; `zweiBisVereinen` (résolution mécanique et stricte de c2-cles-2bis : tout bloc
   autre que des lignes LECTEUR ou la ligne du compteur laisse le conflit) ; branche absente → notée, pas d'arrêt.
 - `INDEX-BESOINS-C1.md` régénéré par `index.mjs --ecrire`.
+
+## 6. La tête a bougé PENDANT le lot : f6a860c6f8 → **d3e69bbf24** (vu à 10:04 UTC)
+
+d3e69bbf24 (« registre régénéré après les PRÊT du compte 2 ») contient déjà **26 des 37 branches** de §1 (dont i161b-1219d,
+regles-ecran-1219b, paie-name-i, wache-transitif, i166e, vsk-a, heute-zuerst via i161g-1219c, garde-hotes, garde-ausfuehrung-ma,
+bancs-sans-paie **-a**) et l'index -1219g. Cette branche -1219h : merge-tree **0 conflit** sur d3e69bbf24.
+Le §3/§4 reste la preuve sur f6a860c6f8 (tête du brief). Mesure rapide sur d3e69bbf24 (merge-tree, `apply --check`, sous wache, 0 paie) :
+
+| reste HORS de d3e69bbf24 | merge-tree sur d3e69bbf24 |
+|---|---|
+| bancs-sans-paie **-b, -c, -d** | conflits sur leurs bancs (arbeit11 ; bildschirme-1219, messen ; voreinstellung-1219, zeit) — la tête a posé ses propres versions sans paie (RECETTE paie-garde-refus, C 1219c) → à revoir par c2 : probablement SANS OBJET |
+| bancs-sans-paie **-e** | 0 conflit |
+| rouges-droits-1219 (I146f) | conflit `prognoseEcht.js` (renommage PROFILE→LEITUNG) |
+| vsk-r45-r58-1219 (I167c/d/e) | conflits 2bis, `pilot/plan.js`, … → à rebaser |
+| heute-zuerst-reste-1219 (I169/b) | conflits ARCHITEKTUR-16.md, banc architektur (la tête a tranché n°5 autrement) |
+| I170 : corrige-delta-n, 403-relance-n2-1219c, wochen-ordnung-1219c, langsam-geteilt | conflits (à refaire, §1) |
+
+Patchs `besoins/` sur d3e69bbf24 — **s'appliquent** : i146e-k436, i146f-rm, i146g-506322, **i154n-01**, **i161b-01**, i161g-hz-01,
+i161g-mz-01, i163i-01, i163j-01/02/04/05, i165-03, i166e-banc-01, i167c-01/03, i169-0102, i169b-02. **Déjà dedans** : i160j-02.
+**Conflit** : i154o-01, i160j-01, i160k-eg-01, i163j-03 et i163j-03b, i166e-01, i169-02, i169b-01 (+ les 4 d'I170). Les commits
+de la tête 0b9b88213a (sicht-1218, filtre RECETTE), 44dfc51f47 (lot6 : union PAIE) et 220bc60eb6/baa4c4a4e5 (I166e) laissent penser
+à des équivalents déjà posés : **à trancher sur d3e69bbf24 par le lot d'index suivant** (`index.mjs` : ajouter la tête, relancer
+`chaine.mjs <wt> d3e69bbf24`).
