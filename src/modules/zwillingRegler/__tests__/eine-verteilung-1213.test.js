@@ -17,7 +17,7 @@ vi.mock("../../../data/backendFlag.js", async (orig) => {
 });
 
 import { verteilungStandSetzen, verteilungStand, VERTEILUNG_SCHALTER, EINE_VERTEILUNG_SCHALTER, empfangsProfile, katalogGibt } from "../stand.js";
-import { REGEL_ANKER } from "../anker.js";
+import { REGEL_ANKER } from "../anker.js"; import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { verteilungLesen } from "../laden.js";
 
 // une règle rattachée au catalogue, dont la ligne nomme SEULEMENT le Fuhrpark
@@ -26,7 +26,7 @@ const ZEILE = REGEL_ANKER[REGEL].id;
 const STAND = (extra = {}) => ({ zeilen: [{ id: ZEILE, v: ["fuhrpark"] }], vertreten: [], gelesenAm: "2026-12-13T10:00:00Z", ...extra });
 const setzen = (extra) => { verteilungStandSetzen(STAND(extra)); return verteilungStand(); };
 
-beforeEach(() => { KARTE.an = new Set([VERTEILUNG_SCHALTER]); verteilungStandSetzen(null); });
+beforeEach(() => { KARTE.an = new Set([VERTEILUNG_SCHALTER]); verteilungStandSetzen(null); schalterLeserSetzen(() => Object.fromEntries([...KARTE.an].map((k) => [k, "an"]))); });   // DOSSIER (19.12, A61) : stand.js lit le lecteur pur — la même carte que le mock
 
 describe("zwilling:eine_verteilung_1213 · stand.js", () => {
   it("① clé AUS : `meine` ignoré — la règle d'hier, à l'identique", () => {
