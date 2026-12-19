@@ -30,7 +30,7 @@ export function eingabenAusAntwort(antwort) {
   const ok = antwort && typeof antwort === "object" && !antwort.fehler;
   const spur = ok && Array.isArray(antwort.spur) ? spurLesen(antwort.spur) : null;
   const register = ok && Array.isArray(antwort.register)
-    ? registerAusTabelle(antwort.register.filter((z) => z && String(z.bereich || "").trim().toLowerCase() !== "lohn"), Array.isArray(antwort.verlauf) ? antwort.verlauf : [], 0)
+    ? registerAusTabelle(antwort.register.filter((z) => z && !/lohn/i.test(String(z.bereich || ""))), Array.isArray(antwort.verlauf) ? antwort.verlauf : [], 0)
     : null;
   return { spur, register };
 }

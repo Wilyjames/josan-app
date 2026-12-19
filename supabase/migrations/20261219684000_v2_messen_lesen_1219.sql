@@ -33,11 +33,11 @@ begin
         'verantwortlich_profil', case when lower(coalesce(e.verantwortlich, '')) ~ '^(dispo:)?(einsatzleiter|chefin|kraftstoff|fuhrpark|verwaltung|statistiker)$' then lower(e.verantwortlich) end,
         'potenzial_kosten', e.potenzial_kosten, 'potenzial_erloes', e.potenzial_erloes, 'erreicht', e.erreicht,
         'wirkung', e.wirkung, 'vertrauen', e.vertrauen, 'created_at', e.created_at) order by e.created_at), '[]'::jsonb)
-      from public.statistik_entscheidungen e where lower(coalesce(e.bereich, '')) <> 'lohn'$q$ into v_register;
+      from public.statistik_entscheidungen e where coalesce(e.bereich, '') !~* 'lohn'$q$ into v_register;
     if to_regclass('public.statistik_entscheidung_verlauf') is not null then
       execute $q$select coalesce(jsonb_agg(jsonb_build_object('entscheidung_id', v.entscheidung_id::text, 'status', v.status, 'ts', v.ts, 'mit_grund', (v.notiz is not null)) order by v.ts), '[]'::jsonb)
         from public.statistik_entscheidung_verlauf v join public.statistik_entscheidungen e on e.id = v.entscheidung_id
-        where lower(coalesce(e.bereich, '')) <> 'lohn'$q$ into v_verlauf;
+        where coalesce(e.bereich, '') !~* 'lohn'$q$ into v_verlauf;
     end if;
   end if;
   return jsonb_build_object('spur', v_spur, 'register', v_register, 'verlauf', v_verlauf);

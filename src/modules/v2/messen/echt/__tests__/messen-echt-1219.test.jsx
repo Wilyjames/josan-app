@@ -28,6 +28,10 @@ describe("lecteur", () => {
     expect(e.spur.gelesen).toBe(true); expect(e.spur.eintraege).toHaveLength(2);
     expect(e.register.gelesen).toBe(true); expect(e.register.lohnNichtGelesen).toBe(0); expect(e.register.text).not.toMatch(/Lohn/);
     expect(eingabenAusAntwort({ ...ANTWORT, register: [...ANTWORT.register, { id: "l1", bereich: "lohn" }] }).register.entscheidungen.map((x) => x.id)).toEqual(["e1"]);
+    // relecture A5 — contre-épreuve : « lohn » n'importe où, sans casse, est exclu ; un bereich normal (ou absent) passe
+    const mit = (bereiche) => eingabenAusAntwort({ ...ANTWORT, register: [...ANTWORT.register, ...bereiche.map((b, i) => ({ id: `x${i}`, bereich: b }))] }).register.entscheidungen.map((x) => x.id);
+    expect(mit(["Lohn/Projekte", "lohnkosten", "Lohn", "Personal-LOHN"])).toEqual(["e1"]);
+    expect(mit(["Material"]).sort()).toEqual(["e1", "x0"]);
     expect(eingabenAusAntwort({ fehler: true })).toEqual({ spur: null, register: null });
     expect(eingabenAusAntwort({ spur: null, register: null })).toEqual({ spur: null, register: null });
     expect(eingabenAusAntwort(null)).toEqual({ spur: null, register: null });
@@ -84,7 +88,7 @@ describe("migration (écrite, non appliquée) et règles", () => {
     expect(sql).not.toMatch(/\b(insert|update|delete|truncate|alter|drop)\b/i);
     expect(sql).not.toMatch(/baustelle_name|problem|massnahme|'grund'|'objekt'|s\.grund|s\.objekt/);
     expect(sql.match(/notiz/g)).toEqual(["notiz"]); expect(sql).toContain("(v.notiz is not null)");
-    expect(sql).toMatch(/<> 'lohn'/); expect(sql).not.toMatch(/= 'lohn'|lohn_anzahl|v_lohn|count\(/);
+    expect(sql.match(/coalesce\(e\.bereich, ''\) !~\* 'lohn'/g) || []).toHaveLength(2); expect(sql).not.toMatch(/<> 'lohn'/);   // relecture A5 : motif /i partout, plus d'égalité stricte ; null → '' → compté comme avant expect(sql).not.toMatch(/= 'lohn'|lohn_anzahl|v_lohn|count\(/);
     expect(lies("supabase/rollback/20261219684000_v2_messen_lesen_1219_inverse.sql")).toMatch(/drop function if exists public\.v2_messen_lesen_1219\(\)/);
     expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261219684000_v2_messen_lesen_1219.sql"');
   });
