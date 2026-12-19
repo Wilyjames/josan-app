@@ -10,15 +10,35 @@
 //     `neuBewertungLauf(alt, neu)` compare deux résultats de la lecture réelle (`lauf` / `echtLesen` d'anschluss/echt.js)
 //     et appelle le moteur anschluss : ① recalculer ? ② quoi a changé ③ invalidation minimale ④ accord (si dossier).
 //  Branchement (zone anschluss = compte 1) : `neuBewertungMerken(wert)` dans `lauf`, juste après le calcul neuf.
-//  PUR sauf la lecture de la clé et la mémoire d'UNE lecture précédente (pour `neuBewertungMerken`).
+//
+//  PURETÉ (C2-168-PURETE, lot I55) : zeit reste dans v2 (zeit.test.js « pureté, paie, AUS »). Ce fichier n'importe
+//  QUE ./vertraege.js. La clé (lib/schalterKarte.js) et le moteur anschluss (anschluss/neuberechnen.js, dont le graphe
+//  sort de v2 : ausfuehrung/vorpruefung → dossier/entscheidung → autopilotRessourcen/planer) ne sont plus importés :
+//  sur le modèle de lib/akteurKarte.js, celui qui les détient les POSE (`neuberechnenEinrichten`), à son chargement —
+//  l'appelant, anschluss/echt.js (raccord n° 19). Un appel peut aussi les passer en paramètre : `o.an`, `o.motor`.
+//  Rien de posé, ou un lecteur qui échoue : clé AUS (le défaut de toute la carte). Clé AN sans moteur : AUS aussi
+//  (on ne montre rien plutôt qu'un calcul à moitié fait). Même sortie qu'avant, à l'octet : banc purete-168-1219.
+//  Mémoire : UNE lecture précédente (pour `neuBewertungMerken`).
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
 import { neuBewerten as neuBewertenOriginal, AENDERUNGEN } from "./vertraege.js";
-import { ZEILEN_168, neuRechnenNoetig, aenderungenErkennen, invalidierung, freigabePruefen } from "../anschluss/neuberechnen.js";
 
 export const V2_NEUBERECHNEN = "concept:v2_neuberechnen_1219";
-export const neuberechnenAn = () => { try { return schalterAn(V2_NEUBERECHNEN) === true; } catch { return false; } };
-const istAn = (o) => (o && typeof o.an === "boolean" ? o.an : neuberechnenAn());
+
+let anLeser = null, MOTOR = null;
+/**
+ * Pose le lecteur de la clé et le moteur anschluss (forme de anschluss/neuberechnen.js : ZEILEN_168, neuRechnenNoetig,
+ * aenderungenErkennen, invalidierung, freigabePruefen). `an` : `() => booléen` (vrai seulement si la carte dit « an »).
+ * `null` (ou un champ absent) retire.
+ */
+export function neuberechnenEinrichten(pose) {
+  const { an = null, motor = null } = pose || {};
+  anLeser = typeof an === "function" ? an : null;
+  MOTOR = motor && typeof motor === "object" ? motor : null;
+}
+
+export const neuberechnenAn = () => { if (!anLeser) return false; try { return anLeser() === true; } catch { return false; } };
+const motorVon = (o) => (o && o.motor && typeof o.motor === "object" ? o.motor : MOTOR);
+const istAn = (o) => !!motorVon(o) && (o && typeof o.an === "boolean" ? o.an : neuberechnenAn());
 
 /** Les 5 noms de l'ancien moteur → la ligne du tableau unique. */
 export const ZEILE_VON_ALT = Object.freeze({
@@ -34,7 +54,7 @@ export function neuBewerten168(aenderung, dossier = {}, o = {}) {
   const alt = neuBewertenOriginal(aenderung, dossier);
   if (!istAn(o)) return alt;
   const zeile = ZEILE_VON_ALT[aenderung.art];
-  const z = ZEILEN_168[zeile];
+  const z = motorVon(o).ZEILEN_168[zeile];
   return { ...alt, text: z.entscheidung, zeile, aenderung: z.aenderung, invalidierungText: z.invalidierung };
 }
 export { AENDERUNGEN };
@@ -45,11 +65,12 @@ const anschlussVon = (l) => (l && l.a ? l.a : l);   // un résultat de `lauf`/`e
  * La fonction prête pour la lecture réelle : deux lectures successives → ce qu'il faut recalculer et, si un dossier de
  * décision est ouvert, si son accord tient encore. AUS → null.
  * @param alt,neu  résultats de `lauf`/`echtLesen` (ou d'`anschlussLesen`)
- * @param o        { dossier, zusaetzlich, belegt, neuerBetrag, an }
+ * @param o        { dossier, zusaetzlich, belegt, neuerBetrag, an, motor }
  * @returns null | { noetig, grund, geaendert, aenderungen, neuRechnen, stabil, entfallen, zeilen, nurAnzeige, gesten, freigabe }
  */
 export function neuBewertungLauf(alt, neu, o = {}) {
   if (!istAn(o)) return null;
+  const { neuRechnenNoetig, aenderungenErkennen, invalidierung, freigabePruefen } = motorVon(o);
   const a = anschlussVon(alt), n = anschlussVon(neu);
   if (!n) return null;
   const nr = neuRechnenNoetig(a && a.basis, n.basis);
