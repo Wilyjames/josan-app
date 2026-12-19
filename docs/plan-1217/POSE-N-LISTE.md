@@ -19,7 +19,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 11 | reprise/v2-g3-parallel-1218 | 5b38f54e1f | V2 | contient G5 |
 | 12 | reprise/planspiel3-e8b-1218 | 67b698fb5f | PLANSPIEL-3 | |
 | 13 | reprise/planspiel2-d1-1218 | e454bb7716 | PLANSPIEL-2 | APRÈS e8b ; contient E3 |
-| 14 | reprise/planspiel2-ablauf-innen-1218 | 3250f1c3e0 | PLANSPIEL-2 | 700 intérieurs |
+| 14 | reprise/planspiel2-ablauf-innen-1218 | 69fbf7081e | PLANSPIEL-2 | 700 intérieurs |
 | 15 | reprise/planspiel2-kw-leser-1218 | ddaa7e6a87 | PLANSPIEL-2 | 6 lecteurs KW |
 | 16 | reprise/planspiel2-f43-1218 | 596332e33f | PLANSPIEL-2 | contenu dans 17 (ne pas fusionner seul) |
 | 17 | reprise/planspiel3-f43-1218 | e862459bef | PLANSPIEL-3 | garde commune _innen.js |
