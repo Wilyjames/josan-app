@@ -235,3 +235,19 @@
   - Étude, non entrée : configLoader native ou runner passent ; la proposition est dans la note docs/c3/gardes-t6-1219.md.
   - Déclarations du relecteur : le pré-grep sort sur les bancs de garde (motifs et textes synthétiques seulement) ; les 5 scripts ont été lancés sans wache, après lecture (exit(2) seul).
   - Destination TRAIN 6 (n°57, n°60). fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 23:19Z PRÊT (train 6) c3/bancs-prod-t5-1219 @017e5c4185 (K-BANCS-PROD-T5) — RELU-OK K-REVUE-2, en trois verdicts : 23:14Z sur 4b71fa120c, 23:16Z jusqu'à 6d14f7d8cb, 23:18Z jusqu'à 017e5c4185.
+  - BASE : le TRAIN 5 437ee538df, fusionné en avant à 9a1808feb8. lot_fini CONTROLE-OK 23:13Z. Il affiche les 6 migrations du train 5 parce que sa base est le train 5 ; le lot n'a aucune migration propre. 0 nom de paie, 0 épinglé.
+  - APP : R3, V2WochenplanBand.jsx l.54. Avec la clé AN, le texte d'attente ne promet plus de Kennung : « Tippe ein Verdikt an: Grund und Quellen. ». Avec la clé AUS, il est identique à l'octet (6 valeurs ×2). La clé concept:v2_ohne_id_null_1219 est AN en prod : l'effet est visible dès le déploiement.
+  - BANCS venus de la prod, adaptés EN PLACE au code du train (choix A : liste fermée de blocs du train, chacun trouvé 1 fois, sinon NON PROUVÉ). Carte de couverture : docs/c3/bancs-prod-t5-1219.md.
+    - ohne-id-null-prod-1219 27/27 ×2, prod2 31/31 ×2, prod3 23/23 ×2 ;
+    - selbst-lesen-ecran-1219 14/14 ×2, sans git dans le banc (avant = 11 blocs fermés).
+    Ces 4 bancs étaient NON PROUVÉS par construction sur les trains 5 et 6.
+    Seul changement de sens : « title inchangé » devient « title retiré » (D14 côté train), avec V2MeinZwilling.jsx épinglé égal à l'avant.
+  - CONTRE-ÉPREUVES ROUGES : kennungText = identité (fuite sur chaque vue couverte) ; kennungTitel = identité (title d'id) ; R3 retiré ; mutation de selbstLesen.js (2 rouges sur 14 chez l'auteur, 6 sur 14 chez le relecteur). Build factice 0/0.
+  - Déclarations :
+    - D-Stadt : la même phrase reste dans V2StadtSchicht.jsx l.51. L'écran Stadt est OFF. Le R3-bis est en cours et sera un delta à relire.
+    - D-MZ : l'épinglé garde ses phrases et ses title.
+    - D-Krise : KriseChronik.jsx l.29, title={c.dossierId}.
+  - DESTINATION : le TRAIN 6, mais APRÈS la pose du train 5 dans l'essai. Sa base est le train 5 : le fusionner plus tôt ferait entrer tout le train 5 dans le train 6.
+    Autre voie, à la décision de COORD2 : un complément du train 5 avant sa mise en prod. C'est un fils direct de 437ee538df (merge-tree 0 conflit). Il faudrait alors repasser par le staging, puisque R3 change un texte visible.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
