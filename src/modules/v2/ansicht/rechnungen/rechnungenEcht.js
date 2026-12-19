@@ -1,5 +1,5 @@
 // ============================================================
-//  V2 · L6 GEDÄCHTNIS · lesen/rechnungenEcht.js (compte 2, I161, 19.12.2026) — LE LECTEUR RÉEL des factures pour R25
+//  V2 · ANSICHT · rechnungen/rechnungenEcht.js (compte 2, I161 ; déplacé I161e depuis gedaechtnis/lesen/ : un moteur L6 n'importe pas propagation/, architektur-16-1-2 règle 5) — LE LECTEUR RÉEL des factures pour R25
 //  (concept §18.2 : « une facture couvre plusieurs vacations, puis un avoir intervient → justification des imputations,
 //  traitement de l'avoir, absence de double encaissement »). wirtschaft.js (`rechnungenAbgleichen`) n'avait AUCUN lecteur réel.
 //  Clé `concept:v2_rechnungen_echt_1219`, livrée AUS ; agit seulement avec `concept:v2_echte_daten_1217` AN.
@@ -28,7 +28,7 @@
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";
 import { GELD_PROFILE } from "../../propagation/sichtbarkeit.js";
-import { rechnungenAbgleichen } from "../wirtschaft.js";
+import { rechnungenAbgleichen } from "../../gedaechtnis/wirtschaft.js";
 
 export const V2_RECHNUNGEN_ECHT = "concept:v2_rechnungen_echt_1219";
 const ECHTE_DATEN = "concept:v2_echte_daten_1217";

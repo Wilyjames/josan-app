@@ -1,6 +1,6 @@
 // ============================================================
 //  C2-PREVISION-GLOSSAIRE (I166b, compte 2, 19.12.2026) — concept §13.4 sur la VRAIE source (rapport
-//  docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md). Lecteur : src/modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js ;
+//  docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md). Lecteur : src/modules/v2/ansicht/prognose134/prognoseEcht.js ;
 //  écran : ansicht/prognose134/PrognoseEcht.jsx. Source : la table n3_prognose_ist (SELECT seul).
 //  Le client supabase est simulé : from().select().gte().order().limit(). Données INVENTÉES au format de la table
 //  (20261213660000_n3_prognose_ist.sql : iso_jahr, kw, art, genommen_am, montag, werte).
@@ -18,7 +18,7 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
 import { text, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
-import { prognoseEchtLesen, prognosenBewerten, V2_PROGNOSE_ECHT, KEIN_RECHT, TABELLE } from "../../modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js";
+import { prognoseEchtLesen, prognosenBewerten, V2_PROGNOSE_ECHT, KEIN_RECHT, TABELLE } from "../../modules/v2/ansicht/prognose134/prognoseEcht.js";
 import { PrognoseEcht } from "../../modules/v2/ansicht/prognose134/PrognoseEcht.jsx";
 
 const ECHT = "concept:v2_echte_daten_1217";
@@ -150,7 +150,7 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
         const z = loesen(f, spec); if (z) gehen(z);
       }
     };
-    gehen(path.join(wurzel, "src/modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js"));
+    gehen(path.join(wurzel, "src/modules/v2/ansicht/prognose134/prognoseEcht.js"));
     gehen(path.join(wurzel, "src/modules/v2/ansicht/prognose134/PrognoseEcht.jsx"));
     expect(gesehen.size).toBeGreaterThan(3);
     expect(lohn).toEqual([]);

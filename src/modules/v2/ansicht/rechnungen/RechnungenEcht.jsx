@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · ANSICHT · rechnungen/RechnungenEcht.jsx (compte 2, I161, R25) — ce que montre le lecteur réel des factures
-//  (gedaechtnis/lesen/rechnungenEcht.js) : par facture le net après avoir, les imputations CONFIRMÉES par Baustelle, les
+//  (ansicht/rechnungen/rechnungenEcht.js) : par facture le net après avoir, les imputations CONFIRMÉES par Baustelle, les
 //  avoirs, les doubles, et les encaissements du registre Rechnungsausgang (I161c ; sinon « Zahlungen: nicht gelesen »). Source manquante ou vide → « nicht gelesen » ; jamais la Kopie.
 //  Clé concept:v2_rechnungen_echt_1219 (AUS) : `r.aus` → rien rendu. Monté par aucun hôte (pose = choix du compte 1) :
 //  app identique à l'octet. Profils Geld seulement ; tout autre profil : la phrase « Keine Berechtigung », aucun montant.
