@@ -223,6 +223,7 @@ c2-* (compte 2) sans verdict ni n° (ni compte2/*, ni POSE-N-LISTE) : **c2-langs
 | reprise/c2-seul-zeitband-1219, a06-6, rang, signal-eintraege, fiches-reste | 940368998b, 502ebd7a4f, 7b4ab60d2a, 983c63cddf, 43dace724e | **LIVRER #162, #161, #163, #164, #165** |
 
 ### A-z1. z1/* SANS-VERDICT (40, relevé oublis-1219-0305) — ROUGES, essai 5b7489ad20
+> **Précédence (COORD 04:10Z)** : pour z1/c-reste-1213, z1/rouge-t6-1213 et z1/autopilot-1214, le verdict qui vaut est celui de V2-RACCORD, « DOCS/BANC SEUL → LIVRER », POSE-N #172 (reprise/raccord-z1-docs-bancs-1219 @80fd4872af ; l'assertion « Noch keine Stellschraube » de c-reste y est retirée, seul GLIED_PARAMETER 2..7 est gardé, 14/14) ; les lignes ROUGES ci-dessous pour ces trois branches sont remplacées.
 Méthode : contenu, pas sha. « x % » = part des lignes de code ajoutées (src/, supabase/, scripts/, ≥ 4 caractères) entre la base commune et la pointe qui sont présentes dans le fichier de même chemin de l'essai ; le reste est vérifié à la main (fichiers réécrits plus tard, renommés, régénérés). Toutes les migrations et tous les inverses ajoutés par ces 40 branches sont dans l'essai. Fichiers de paie : jamais ouverts.
 
 | Branche | sha | cherry | Verdict |
@@ -268,7 +269,7 @@ Méthode : contenu, pas sha. « x % » = part des lignes de code ajoutées (src/
 | z1/hotfix-regler-1213 | ae8ecc5887 | 66 | **DÉJÀ DEDANS** (98 %) |
 | z1/c-reste-1213 | 7da7a0a6fd | 209 | **REMPLACÉE** : la seule différence de code corrige une assertion R1 de concept-reste-1213-rest, mais le texte attendu (« Noch keine Stellschraube… ») n'existe plus (Glieder rebâtis, F2b) ; le banc de l'essai est vert 14/14 en UTC et Berlin |
 
-### A bis · z1/* d'oublis-1219-0305.txt — 2e moitié (≥ 13 commits), verdicts V2-RACCORD (19.12, essai 8069744458)
+### A-z1-raccord · z1/* d'oublis-1219-0305.txt — 2e moitié (≥ 13 commits), verdicts V2-RACCORD (19.12, essai 8069744458)
 Méthode : `git merge-tree` de la branche dans l'essai, puis, fichier par fichier, chaque ligne ajoutée par la branche cherchée dans
 l'essai (`git show 8069744458:<fichier>`) ; une ligne absente n'est « manquante » que si l'essai n'a pas réécrit l'endroit (historique lu).
 Livraison des restes : **reprise/raccord-z1-docs-bancs-1219 @80fd4872af** (docs + bancs seuls, 0 fichier produit ; bancs 14/14 et 16/16 UTC+Berlin).
