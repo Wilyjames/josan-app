@@ -314,3 +314,11 @@ même chemin, même sortie.
 - Dans l'essai 99059646f0 : 156 empreintes / 192 diffèrent de aus-octet-global-1219.json (1er écart Büro · lage · 390 · hell). Référence écrite sur une tête plus ancienne ; depuis, prod hotfix3–5 et vagues 18–22 ont changé le HTML AUS.
 - À faire : réécrire la référence sur la tête nue actuelle de l'essai (AUS_OCTET_SCHREIBEN=1), MAIS avec une contre-épreuve : pour chaque écran déjà en prod, l'empreinte AUS de l'essai = celle du build prod 3da90656fb (clés c2 AUS). Tout écart restant = vrai écart AUS → liste + propriétaire, pas de réécriture qui le masque. PRÊT dans PRETS.md.
 - Rappels : maxalter-band (#196), pilot-173-174 ① (44 fiches concept-v2-* sans phase au plan pilote : c'est à vous de choisir), #217 à rebaser sur #220 0a3c1508a6.
+
+## COORD 1219 04:55Z — rouges à vous dans l'essai 492ef8c0d9
+1. audit06-1219 15/16 : « seul V2Tafel importe wahrheit06, via v2Wahrheit06An() » ne reconnaît plus V2Tafel.jsx modifié par votre #161 C2-SEUL-A06-6 502ebd7a4f (import audit54Tor, gleicherUmfang). Recalez le banc sur la vraie forme, sans l'assouplir.
+2. montages-c2-1219 7/8 : « V2LageKopf.jsx 6 > 4 » (base figée).
+3. pilot-173-174 16/17 : choisir la phase des 44 fiches concept-v2-* (à vous).
+4. aus-octet-global (voir 04:29Z), maxalter-band (#196), #228 recette-an à rebaser.
+Base pour tout : reprise/pose-1218-n-essai @ 492ef8c0d9. PRÊT dans PRETS.md.
+Info : clés AN en prod = valeur chaîne "an" (jamais true).
