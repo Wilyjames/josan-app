@@ -12,8 +12,10 @@ geprüft » déduits de la trace). LISTE-RESTE-V2-1218 §E R4 ; concept V2 §12.
 
 **AN** :
 - chaque état du cycle dit **avec qui et quand** : « Gelesen: Anna Muster, 19.12.2026 08:15 · Übernommen: offen · … »
-  (`kreislaufSchritte`). « wer » : profil du bureau (15 profils BUERO, `namenSicht.js`) → le vrai nom (fiche Mitarbeiter du
-  compte, Stammdaten déjà chargées) ; soi-même → « Du » ; sinon « eine Person ». Jamais un identifiant. « wann » : TT.MM.JJJJ hh:mm,
+  (`kreislaufSchritte`). « wer » : profil du bureau (15 profils BUERO, `namenSicht.js`) → le vrai nom : fiche Mitarbeiter du
+  compte (Stammdaten déjà chargées), sinon le nom du COMPTE tel que Team le montre (RPC existante `team_namen_lesen('dispo_gruppe')`,
+  lue par `dispoteam/komm/teamNamen.js`, hors paie, chargée à la demande au bureau seulement ; une adresse n'est jamais un nom) ;
+  soi-même → « Du » ; sinon (noms non lus, refus) « eine Person ». Un Mitarbeiter ne reçoit jamais le nom d'un compte. Jamais un identifiant. « wann » : TT.MM.JJJJ hh:mm,
   heure de Berlin ;
 - état non lu : **« nicht gelesen »** (au lieu de « neu ») dans « Meine Signale » et dans le dossier ;
 - un état posé dont « qui/quand » n'est pas lisible (migration non posée, marque déduite par la trace) : « nicht gelesen »

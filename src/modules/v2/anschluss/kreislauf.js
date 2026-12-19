@@ -65,11 +65,13 @@ export function kreislaufAusZeilen(zeilen = []) {
 
 /**
  * « wer » d'un état posé, pour le profil qui regarde.
- *  · bureau (BUERO) : le vrai nom (fiche Mitarbeiter du compte, via la table des noms) ; inconnu → soi-même « Du », sinon « eine Person » ;
+ *  · bureau (BUERO) : le vrai nom — fiche Mitarbeiter du compte (table des noms), sinon le nom du COMPTE tel que Team le montre
+ *    (`konten` = { idCompte: nom }, RPC team_namen_lesen('dispo_gruppe'), déjà lue par dispoteam/komm/teamNamen.js, hors paie ;
+ *    une adresse n'est jamais un nom) ; inconnu → soi-même « Du », sinon « eine Person » ;
  *  · Mitarbeiter (et tout autre profil) : « Du » pour soi-même, sinon « eine Person » ;
  *  · colonne absente (migration non posée) : « nicht gelesen ».
  */
-export function werText(eintrag, { profil, selbstUid = null, tafel = null } = {}) {
+export function werText(eintrag, { profil, selbstUid = null, tafel = null, konten = null } = {}) {
   if (!eintrag) return "";
   if (eintrag.glocke) return IN_DER_GLOCKE;
   if (!eintrag.spalteDa) return NICHT_GELESEN;
@@ -77,6 +79,8 @@ export function werText(eintrag, { profil, selbstUid = null, tafel = null } = {}
   if (BUERO.includes(txt(profil))) {
     const wer = eintrag.ma && tafel && tafel.personen && typeof tafel.personen.get === "function" ? tafel.personen.get(eintrag.ma) : null;
     if (wer && txt(wer.name)) return txt(wer.name);
+    const konto = eintrag.von && konten && typeof konten === "object" ? txt(konten[eintrag.von]) : "";   // compte bureau sans fiche : le nom du compte (Team)
+    if (konto && !konto.includes("@")) return konto;
     return ich ? "Du" : EINE_PERSON;
   }
   return ich ? "Du" : EINE_PERSON;
@@ -155,6 +159,10 @@ export function kreislaufZeilen(zeilen = [], o = {}) {
 // ------------------------------------------------------------
 let DETAILS = Object.freeze({});
 let SELBST = null;
+let KONTEN = null;
+/** Les noms des comptes du bureau (RPC team_namen_lesen 'dispo_gruppe' → mitglieder) ; null = non lus. */
+export const kreislaufKonten = () => KONTEN;
+export function kreislaufKontenSetzen(m) { KONTEN = m && typeof m === "object" ? Object.freeze({ ...m }) : null; }
 export const kreislaufStand = () => DETAILS;
 export const kreislaufSelbst = () => SELBST;
 export function kreislaufSelbstSetzen(uid) { SELBST = txt(uid) || null; }
@@ -165,4 +173,4 @@ export function kreislaufMerken(profil, zeilen) {
   DETAILS = Object.freeze({ ...Object.fromEntries(Object.entries(DETAILS).filter(([k]) => !k.endsWith(`|${p}`))), ...kreislaufAusZeilen(zeilen) });
 }
 /** Bancs seulement. */
-export function _kreislaufLeeren() { DETAILS = Object.freeze({}); SELBST = null; }
+export function _kreislaufLeeren() { DETAILS = Object.freeze({}); SELBST = null; KONTEN = null; }

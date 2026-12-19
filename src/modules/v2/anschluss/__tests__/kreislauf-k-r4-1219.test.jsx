@@ -19,7 +19,7 @@ import { namenTafel } from "../namenSicht.js";
 import {
   V2_SIGNAL_KREISLAUF, v2SignalKreislaufAn, KREISLAUF_SPALTEN, WER_SPALTEN, zeitpunktText, kreislaufAusZeilen, werText,
   glockeGelesen, kreislaufSchritte, kreislaufText, kreislaufZeilen, kreislaufMerken, kreislaufStand, kreislaufSelbstSetzen,
-  _kreislaufLeeren, NICHT_GELESEN,
+  kreislaufKontenSetzen, kreislaufKonten, _kreislaufLeeren, NICHT_GELESEN,
 } from "../kreislauf.js";
 
 alsProfil("chefin");
@@ -88,6 +88,36 @@ describe("① le cycle, pur (kreislauf.js)", () => {
     expect(out[0]).toBe(v1);
     expect(out[1].funktion).toBe("ohne Ton · du handelst · bis Mi 16.12., 6 Uhr · nicht gelesen · Übernommen: offen · Ausgeführt: offen · Ergebnis geprüft: offen · Dossier im Wochenplan V2 · Eskalation an dich");
     expect(out[1].funktion).not.toMatch(/ neu /);
+  });
+});
+
+describe("①bis compte du bureau SANS fiche Mitarbeiter : le nom du compte (Team, team_namen_lesen 'dispo_gruppe')", () => {
+  const e = (x) => ({ am: "2026-12-15T07:15:00Z", spalteDa: true, ...x });
+  const konten = { [UID_ANDERE]: "Clara Büro", [UID_ICH]: "Dora Dispo", "44444444-4444-4444-4444-444444444444": "x@firma.de" };
+  it("bureau : fiche Mitarbeiter d'abord, sinon le nom du compte ; une adresse n'est jamais un nom ; non lu → comme avant", () => {
+    const tafel = namenTafel(MITTWOCH_NEIN());
+    expect(werText(e({ von: UID_ANDERE, ma: null }), { profil: "chefin", tafel, konten })).toBe("Clara Büro");
+    expect(werText(e({ von: UID_ANDERE, ma: "e05" }), { profil: "chefin", tafel, konten })).toBe("Person MA-05");   // la fiche passe d'abord
+    expect(werText(e({ von: UID_ICH, ma: null }), { profil: "einsatzleiter", selbstUid: UID_ICH, tafel, konten })).toBe("Dora Dispo");   // bureau : vrai nom, même pour soi
+    expect(werText(e({ von: "44444444-4444-4444-4444-444444444444", ma: null }), { profil: "chefin", tafel, konten })).toBe("eine Person");
+    expect(werText(e({ von: UID_ANDERE, ma: null }), { profil: "chefin", tafel, konten: null })).toBe("eine Person");   // noms non lus (refus, migration absente)
+    expect(werText(e({ von: UID_ICH, ma: null }), { profil: "chefin", selbstUid: UID_ICH, tafel, konten: null })).toBe("Du");
+  });
+  it("Mitarbeiter : jamais le nom d'un compte (« Du » ou « eine Person »)", () => {
+    expect(werText(e({ von: UID_ANDERE, ma: null }), { profil: "mitarbeiter", selbstUid: UID_ICH, konten })).toBe("eine Person");
+    expect(werText(e({ von: UID_ICH, ma: null }), { profil: "mitarbeiter", selbstUid: UID_ICH, konten })).toBe("Du");
+  });
+  it("le stand des noms : posé, lu, vidé ; une valeur qui n'est pas un objet = non lu", () => {
+    kreislaufKontenSetzen(konten); expect(kreislaufKonten()[UID_ANDERE]).toBe("Clara Büro");
+    kreislaufKontenSetzen("x"); expect(kreislaufKonten()).toBeNull();
+  });
+  it("« Meine Signale » : clé AN → le nom du compte ; clé AUS → à l'octet malgré les noms en mémoire", () => {
+    const Z = { ...ZEILE, gelesen_ma: null };
+    kreislaufMerken("chefin", [Z]); kreislaufKontenSetzen(konten);
+    const z = (o) => v2MeineSignale("chefin", { an: AN, stand: () => MITTWOCH_NEIN(), jetzt: () => DI_MITTAG, leser: PLAN, zustaende: AN, marken: () => ({ [`${D}|chefin`]: { gelesen: true } }), glocke: () => null, ...o });
+    expect(z({ kreislauf: AN })[0].funktion).toContain("Gelesen: Clara Büro, 15.12.2026 08:15");
+    expect(JSON.stringify(z({ kreislauf: AUS }))).toBe(JSON.stringify(z({})));
+    expect(JSON.stringify(z({}))).not.toContain("Clara");
   });
 });
 

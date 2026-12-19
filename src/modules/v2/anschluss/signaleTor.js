@@ -12,7 +12,7 @@ import { v2Signale, meineV2Signale } from "./signale.js";
 import { tagVon } from "../kern/zeit.js";   // C 19.12 : chemin direct, jamais le barrel kern/index.js (statische Hülle von App.jsx, ma-weg-direkt ①)
 import { l1An, getanAusMarken } from "./l1.js";   // L1 (18.12) : clé concept:v2_terrain_l1_1218, AUS = l'appel d'hier
 import { leserAus, signalZeileSicht } from "./sicht.js";   // LOT 4e : le lieu d'un signal suit le droit plan du profil
-import { v2SignalKreislaufAn, kreislaufZeilen, kreislaufStand, kreislaufSelbst } from "./kreislauf.js"; import { namenTafel } from "./namenSicht.js";   // K-R4 (19.12) : clé concept:v2_signal_kreislauf_1219, AUS = l'appel d'hier
+import { v2SignalKreislaufAn, kreislaufZeilen, kreislaufStand, kreislaufSelbst, kreislaufKonten } from "./kreislauf.js"; import { namenTafel } from "./namenSicht.js";   // K-R4 (19.12) : clé concept:v2_signal_kreislauf_1219, AUS = l'appel d'hier
 
 // R4 (12.2) : la dernière liste de la Glocke lue par la couche SIGNALE (anbindung.js `glockeKanalAnbringen`), pour
 // rattacher par identifiant. Clé concept:v2_signal_zustaende_1218 AUS : rien n'est gardé.
@@ -39,6 +39,6 @@ export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jet
     const m = zu ? marken() : null;
     const zusatz = mitL1 ? { fakten: fakten(), getan: zu ? getanAusMarken(m) : null } : {};
     const zeilen = meineV2Signale(v2Signale(s, { jetzt: j, heute: tagVon(j), ...(zu ? { marken: m } : {}), ...zusatz }), profil, { zustaende: zu, glocke: zu ? glocke() : null, ...(mitL1 ? { l1: true } : {}) });
-    return (zu && kreislauf() === true ? kreislaufZeilen(zeilen, { profil, details: kreislaufStand(), marken: m, selbstUid: kreislaufSelbst(), tafel: namenTafel(s), glocke: glocke() }) : zeilen).map((z) => signalZeileSicht(z, L)).filter(Boolean);   // K-R4 (concept:v2_signal_kreislauf_1219) : qui/quand par état, « nicht gelesen », un fait = une ligne ; AUS : l'appel d'hier
+    return (zu && kreislauf() === true ? kreislaufZeilen(zeilen, { profil, details: kreislaufStand(), marken: m, selbstUid: kreislaufSelbst(), tafel: namenTafel(s), konten: kreislaufKonten(), glocke: glocke() }) : zeilen).map((z) => signalZeileSicht(z, L)).filter(Boolean);   // K-R4 (concept:v2_signal_kreislauf_1219) : qui/quand par état, « nicht gelesen », un fait = une ligne ; AUS : l'appel d'hier
   } catch { return []; }
 }

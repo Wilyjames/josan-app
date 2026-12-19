@@ -14,7 +14,10 @@ import { MARKEN, ZUSTAND_WORT, markenStand, markenAbonnieren, markenTorSetzen, m
 import { v2Signale, glockeZuordnen } from "./signale.js";
 import { v2Glocke } from "./signaleTor.js"; import { appSupabase } from "../kern/appTor.js"; import { versionFuerEngagement } from "../quellen/bestaetigungVersion.js"; import { readFromKarte as bvKarte } from "../../../lib/schalterKarte.js";   // A15 (QUELLEN) : « Version der Bestätigung », clé fix:bestaetigung_version_1219 AUS = rien
 import { tagVon } from "../kern/zeit.js";
-import { v2SignalKreislaufAn, KREISLAUF_SPALTEN, kreislaufMerken, kreislaufStand, kreislaufSelbst, kreislaufSelbstSetzen, kreislaufSchritte, NICHT_GELESEN } from "./kreislauf.js"; import { namenTafel } from "./namenSicht.js";   // K-R4 (concept:v2_signal_kreislauf_1219, AUS = rien)
+import { v2SignalKreislaufAn, KREISLAUF_SPALTEN, kreislaufMerken, kreislaufStand, kreislaufSelbst, kreislaufSelbstSetzen, kreislaufSchritte, kreislaufKonten, kreislaufKontenSetzen, NICHT_GELESEN } from "./kreislauf.js"; import { namenTafel, BUERO } from "./namenSicht.js";   // K-R4 (concept:v2_signal_kreislauf_1219, AUS = rien)
+/** K-R4 : les noms des comptes du bureau (comptes sans fiche Mitarbeiter), par la lecture déjà faite par Team (team_namen_lesen
+ *  'dispo_gruppe', hors paie), chargée à la demande, une fois, au bureau seulement. Refus ou migration absente : null → « eine Person ». */
+async function kontenLesen(profil) { try { if (kreislaufKonten() || !BUERO.includes(profil)) return; const { teamNamen } = await import("../../dispoteam/komm/teamNamen.js"); const r = await teamNamen.lesen("dispo_gruppe"); if (r && r.mitglieder) kreislaufKontenSetzen(r.mitglieder); } catch { /* « eine Person » */ } }
 /** K-R4 : le compte connecté (pour « Du »), lu une fois. */
 async function selbstLesen(supabase) { try { if (kreislaufSelbst() || !supabase.auth || typeof supabase.auth.getUser !== "function") return; const r = await supabase.auth.getUser(); kreislaufSelbstSetzen(r && r.data && r.data.user ? r.data.user.id : null); } catch { /* « eine Person » */ } }
 
@@ -24,7 +27,7 @@ function torLaden() {
   if (markenTorDa()) return Promise.resolve(true);
   return Promise.resolve(appSupabase()).then((supabase) => { if (!supabase) return false;   // A61 : le client par la porte (kern/appTor.js), plus d'import de supabase.js
     markenTorSetzen({
-      lesen: async (profil) => { const kl = v2SignalKreislaufAn(); if (kl) await selbstLesen(supabase); let { data, error } = await supabase.from("v2_signal_marken").select(kl ? KREISLAUF_SPALTEN : SPALTEN).eq("profil", profil); if (kl && error) ({ data, error } = await supabase.from("v2_signal_marken").select(SPALTEN).eq("profil", profil)); if (error) throw error; if (kl) kreislaufMerken(profil, data || []); return data || []; },   // K-R4 : sous la clé, + qui par état (migration 20261219681900 ; non posée → les colonnes de R4, « wer » = « nicht gelesen », rien d'inventé)
+      lesen: async (profil) => { const kl = v2SignalKreislaufAn(); if (kl) { await selbstLesen(supabase); await kontenLesen(profil); } let { data, error } = await supabase.from("v2_signal_marken").select(kl ? KREISLAUF_SPALTEN : SPALTEN).eq("profil", profil); if (kl && error) ({ data, error } = await supabase.from("v2_signal_marken").select(SPALTEN).eq("profil", profil)); if (error) throw error; if (kl) kreislaufMerken(profil, data || []); return data || []; },   // K-R4 : sous la clé, + qui par état (migration 20261219681900 ; non posée → les colonnes de R4, « wer » = « nicht gelesen », rien d'inventé)
       schreiben: async (zeile) => { const { error } = await supabase.from("v2_signal_marken").upsert(zeile, { onConflict: "dossier_id,profil" }); if (error) throw error; return true; },
     });
     return true;
@@ -67,7 +70,7 @@ export function SignalMarken({ stand, engagementId, profil }) {
             disabled={!!m[x.art] || !!laeuft} title={m[x.art] ? tt("Schon gesetzt.") : laeuft ? tt("Wird gerade gespeichert.") : undefined} aria-pressed={!!m[x.art]} onClick={() => setzen(x.art)}>{tt(m[x.art] ? `${x.wort} ✓` : x.wort)}</button>
         ))}
       </div>
-      {kl ? <ul className="v2e-stapel" data-v2-kreislauf="" aria-label={tt("Verlauf des Signals")} style={{ gap: ".125rem", margin: 0, paddingLeft: "1rem" }}>{kreislaufSchritte(kreislaufStand()[`${sig.dossierId}|${profil}`], m, { profil, selbstUid: kreislaufSelbst(), tafel: (() => { try { return namenTafel(stand); } catch { return null; } })(), glockeIds: v1, glocke: v2Glocke() }).map((s) => <li key={s.art} className="v2e-leise" data-v2-schritt={s.art} data-gesetzt={s.gesetzt ? "ja" : "nein"}>{tt(s.text)}</li>)}</ul> : null}
+      {kl ? <ul className="v2e-stapel" data-v2-kreislauf="" aria-label={tt("Verlauf des Signals")} style={{ gap: ".125rem", margin: 0, paddingLeft: "1rem" }}>{kreislaufSchritte(kreislaufStand()[`${sig.dossierId}|${profil}`], m, { profil, selbstUid: kreislaufSelbst(), tafel: (() => { try { return namenTafel(stand); } catch { return null; } })(), konten: kreislaufKonten(), glockeIds: v1, glocke: v2Glocke() }).map((s) => <li key={s.art} className="v2e-leise" data-v2-schritt={s.art} data-gesetzt={s.gesetzt ? "ja" : "nein"}>{tt(s.text)}</li>)}</ul> : null}
       {v1.length ? <p className="v2e-leise" data-v2-glocke="zugeordnet">{tt("Dieselbe Meldung wie in der Glocke (gleiche Schicht-Kennung).")}</p> : null}
       {zu.ohneKennung ? <p className="v2e-leise" data-v2-glocke="ohne-kennung">{tt(`Glocke: ${zu.ohneKennung} ältere Meldung(en) „Abwesenheit trifft eine Schicht“ ohne Schicht-Kennung — nicht zugeordnet.`)}</p> : null}
       {fehler ? <p className="v2e-leise" role="status" data-v2-marke-fehler="">{tt(fehler)}</p> : null}
