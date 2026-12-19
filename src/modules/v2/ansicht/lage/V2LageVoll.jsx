@@ -13,7 +13,7 @@ import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/model
 import { lageKopf } from "../lageKopf.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
-import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER, fermetureAn } from "../schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
+import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { fermetureAn } from "../fermeture.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";

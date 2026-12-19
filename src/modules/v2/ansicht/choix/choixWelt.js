@@ -12,7 +12,7 @@
 import { schichtSegment } from "../../kern/index.js";
 import { machbarkeitAnfrage } from "../../szenario/anfrage.js";
 import { zielSuche } from "../../ziel/varianten.js";
-import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js"; import { fermetureAn } from "../schalter.js";   // A46 (fix:v2_fermeture_1219), AUS
+import { abwaegen, VORRANG, VORRANG_STANDARD } from "../../ziel/abwaegung.js"; import { fermetureAn } from "../fermeture.js";   // A46 (fix:v2_fermeture_1219), AUS
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
 
 export { VORRANG, VORRANG_STANDARD };

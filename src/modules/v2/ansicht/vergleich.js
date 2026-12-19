@@ -9,7 +9,7 @@ import { mitOptionen, planBild, planeVergleichen } from "../szenario/krise.js";
 import { gesamtPruefen } from "../szenario/gesamt.js";
 import { summe } from "../resilienz/kosten.js";
 import { schlechtester, stundenText as std } from "../kern/index.js";
-import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js"; import { vertraegeEchtAn, kostenAbgleich } from "../anschluss/vertragEcht.js"; import { fermetureAn } from "./schalter.js";   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
+import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js"; import { vertraegeEchtAn, kostenAbgleich } from "../anschluss/vertragEcht.js"; import { fermetureAn } from "./fermeture.js";   // G5 (AUDIT-16) : concept:v2_vertraege_echt_1218, AUS
 
 const eur = (n) => `${String(Math.round(n * 100) / 100).replace(".", ",")} €`;
 const DOMAENE_WORT = { personal: "Personal", fahrzeug: "Fahrzeug", bett: "Bett", material: "Material", buero: "Büro" };

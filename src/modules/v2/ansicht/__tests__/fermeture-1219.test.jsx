@@ -16,7 +16,8 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { V2_FERMETURE, fermetureAn, V2_ECRAN_VERGLEICH } from "../schalter.js";
+import { V2_ECRAN_VERGLEICH } from "../schalter.js";
+import { V2_FERMETURE, fermetureAn } from "../fermeture.js";
 import { LageVollAnsicht } from "../lage/V2LageVoll.jsx";
 import { einsatzListe, GRUPPEN } from "../lage/modell.js";
 import { kopieVerdikte, KOPIE_JETZT } from "../lage/kopie.js";
@@ -150,9 +151,16 @@ describe("fix:v2_fermeture_1219 · ⑤ A48 préférences non lues", () => {
 describe("fix:v2_fermeture_1219 · ⑥ gardes", () => {
   const DATEIEN = ["src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/ansicht/lage/modell.js", "src/modules/v2/zeit/lage.js",
     "src/modules/v2/ansicht/vergleich.js", "src/modules/v2/ansicht/V2Vergleich.jsx", "src/modules/v2/ansicht/choix/choixWelt.js",
-    "src/modules/v2/modell/ressourcen.js", "src/modules/v2/ansicht/schalter.js", "src/modules/v2/ansicht/karte/modell.js"];
-  it("V2LageVoll.jsx, schalter.js, V2Vergleich.jsx, vergleich.js, choixWelt.js, ressourcen.js, zeit/lage.js, karte : aucune ligne ajoutée", () => {
-    for (const d of DATEIEN.filter((x) => !x.endsWith("lage/modell.js"))) expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length);
+    "src/modules/v2/modell/ressourcen.js", "src/modules/v2/ansicht/karte/modell.js"];
+  it("V2LageVoll.jsx, lage/modell.js, V2Vergleich.jsx, vergleich.js, choixWelt.js, ressourcen.js, zeit/lage.js, karte : aucune ligne ajoutée", () => {
+    for (const d of DATEIEN) expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length);
+  });
+  it("nouveaux fichiers (fermeture.js, lage/gruppen4.js) : pas de <select>, pas de px, pas de paie, aucune écriture ; gruppen4 sans import", () => {
+    for (const d of ["src/modules/v2/ansicht/fermeture.js", "src/modules/v2/ansicht/lage/gruppen4.js"]) {
+      const s = lies(d);
+      expect(s, d).not.toMatch(/<select|\d+(\.\d+)?px\b|lohn|AbwesenheitenView|vertretungQuelle|woche\.js|supabase|\b(sSet|sDel|\.rpc\(|\.insert\(|\.upsert\(|fetch\()/i);
+    }
+    expect(lies("src/modules/v2/ansicht/lage/gruppen4.js")).not.toMatch(/^import /m);
   });
   it("pas de <select>, pas de px hors 1px, pas de paie, aucune écriture", () => {
     for (const d of DATEIEN) {

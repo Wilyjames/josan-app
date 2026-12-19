@@ -7,7 +7,7 @@
 // ============================================================
 import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js";
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
-import { bestaetigungsLuecke } from "../../zeit/lage.js";
+import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/index.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -24,15 +24,6 @@ export const GRUPPEN = Object.freeze([
   { key: "fragil", zustand: "zu_bestaetigen", text: "fragil" },
   { key: "bereit", zustand: "bereit", text: "bereit" },
 ]);
-/** A49 (fix:v2_fermeture_1219, AUS = GRUPPEN ci-dessus) : quatre groupes du concept 1.2 — « zu prüfen » = à confirmer ;
- *  « fragil » = prêt avec points isolés (`einzelpunkte`) ; sans aucune mesure de ces points, « fragil » dit « nicht gemessen ». */
-export const GRUPPEN_FERMETURE = Object.freeze([
-  { key: "blockiert", zustand: "nicht_moeglich", text: "blockiert" },
-  { key: "zu_pruefen", zustand: "zu_bestaetigen", text: "zu prüfen" },
-  { key: "fragil", zustand: "bereit", fragil: true, text: "fragil" },
-  { key: "bereit", zustand: "bereit", fragil: false, text: "bereit" },
-]);
-const hatPunkte = (v) => Array.isArray(v.einzelpunkte) && v.einzelpunkte.length > 0;
 export const SIMULATION_BAND = "Simulation · keine Änderungen am Einsatzplan";
 const MIN = (v) => (v && v.segment && Number.isFinite(v.segment.von) ? v.segment.von : null);
 
@@ -52,11 +43,7 @@ export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, 
   const liste = (Array.isArray(verdikte) ? verdikte : []).filter((v) => v && v.id && imModus(v) && (!baustelle || v.baustelle === baustelle));
   const rang = { nicht_moeglich: 2, zu_bestaetigen: 1, bereit: 0 };
   const geordnet = reihenfolge(liste.map((v) => ({ ...v, unumkehrbarAb: MIN(v), abweichung: rang[v.zustand] || 0 })), Number.isFinite(jetzt) ? jetzt : 0);
-  const gemessen = geordnet.some((v) => Array.isArray(v.einzelpunkte));
-  const gruppen = fermeture === true
-    ? GRUPPEN_FERMETURE.map((g) => ({ ...g, gemessen: g.fragil === true ? gemessen : true,
-      eintraege: geordnet.filter((v) => v.zustand === g.zustand && (g.fragil === undefined || hatPunkte(v) === g.fragil)) }))
-    : GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
+  const gruppen = fermeture === true ? fermetureGruppen(geordnet) : GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
   return { gruppen, zaehler: Object.fromEntries(gruppen.map((g) => [g.key, g.eintraege.length])), gesamt: liste.length, leer: liste.length === 0 };
 }
 

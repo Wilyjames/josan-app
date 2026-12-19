@@ -14,7 +14,7 @@ export const V2_ECRAN_KRISE = "concept:v2_ecran_krise_1217";
 export const V2_ECRAN_SELBST = "concept:v2_ecran_selbst_1217";
 export const V2_ECRAN_STADT = "concept:v2_ecran_stadt_1217";
 
-const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };   export const V2_FERMETURE = "fix:v2_fermeture_1219"; export const fermetureAn = () => an(V2_FERMETURE);   // A46/A48/A49/A50 (19.12), AUS
+const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
 export const v2LageAn = () => an(V2_ECRAN_LAGE);
 export const v2WochenplanAn = () => an(V2_ECRAN_WOCHENPLAN);
 /** Le dossier 17.2 s'ouvre depuis la Lage et le Wochenplan : il faut SA clé en plus de celle de l'hôte. */
