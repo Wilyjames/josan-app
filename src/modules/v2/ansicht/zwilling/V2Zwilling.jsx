@@ -35,6 +35,9 @@ import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
 import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand } from "./zielEcht.jsx";
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
+// C2-KONTINUITAET-EXPERTE (F38, concept 10.1 · 10.3 · 10.6 · 10.7) : clé concept:v2_kontinuitaet_experte_1219, AUS = à l'octet.
+import { v2KontinuitaetAn, FRAGE_PARAM, MODUS_PARAM, startAusAdresse, adresseMerken, strategieUnterschied, strategieObjekte, zwillingSchluessel } from "./kontinuitaet.js";
+import { EinstellungenSuche, Fachleute, StrategieUnterschied } from "./Kontinuitaet.jsx";
 
 const Stil = () => <><V2Stil /><style>{V2Z_CSS}</style></>;
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
@@ -98,6 +101,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
           </div>
         ))}
       </div>
+      {v2KontinuitaetAn() ? <EinstellungenSuche tabs={tabs} wahl={wahl} fragen={fragenMitAudit(fragenListe(suite), v2AuditZwillingAn())} zuTab={zuTab} /> : null}
       {suite && ergebnis ? <div data-steuerung-ergebnis={ERGEBNIS_ANKER}><V2ErgebnisTor onGehZu={onGehZu || undefined} /></div> : null}
       <ZielVier />
     </section>
@@ -178,7 +182,11 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
   const [opt, setOpt] = useState(() => OPTION_WAHL.map((o) => ({ art: o.art, label: o.label, anzahl: 1, abTage: 14, kosten: "", funktion: "" })));
   const [r, setR] = useState(null);
   const setze = (i, feld, wert) => { setOpt(opt.map((o, j) => (j === i ? { ...o, [feld]: wert } : o))); setR(null); };
-  const rechnen = () => setR(strategieEcht(stand === undefined ? appStand() : stand, { heute: heute || heuteIsoBerlin(), horizontTage: horizont, optionen: opt }));
+  const kont = v2KontinuitaetAn();
+  const [rechnung, setRechnung] = useState(null);
+  const [vorRechnung, setVorRechnung] = useState(null);
+  const rechnen = () => { const neu = strategieEcht(stand === undefined ? appStand() : stand, { heute: heute || heuteIsoBerlin(), horizontTage: horizont, optionen: opt }); setR(neu);
+    if (kont) { setVorRechnung(rechnung); setRechnung({ r: neu, eingabe: JSON.stringify([horizont, opt]), um: new Date() }); } };
   const funktionen = r && r.gelesen ? r.funktionen : [];
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.strategie">
@@ -217,6 +225,7 @@ export function StrategieEcht({ stand = undefined, heute = undefined }) {
         {r.ergebnis.optionen.flatMap((x) => x.annahmen).filter((a, i, l) => l.indexOf(a) === i).map((a) => <p key={a} className="v2e-leise">{tt(a)}</p>)}
         <p className="v2e-leise">{tt(r.ergebnis.hinweis)}</p>
       </div> : null}
+      {kont && r && r.gelesen && rechnung ? <><StrategieUnterschied u={strategieUnterschied(vorRechnung, rechnung)} /><Fachleute id="strategie" schluessel={zwillingSchluessel()} jetzt={rechnung.um} gelesen={rechnung.um} objekte={strategieObjekte(r)} /></> : null}
     </div>
   );
 }
@@ -275,8 +284,9 @@ function Antwort({ f, zuTab, hier }) {
 }
 
 function SzenarienInhalt({ zuTab = null, hier = false }) {
-  const [wahl, setWahl] = useState(null);
   const fragen = fragenMitAudit(fragenListe(v2ZwillingSuiteAn()), v2AuditZwillingAn());
+  const [wahl, setWahlRoh] = useState(() => startAusAdresse(FRAGE_PARAM, fragen.map((x) => x.id)));
+  const setWahl = (id) => { setWahlRoh(id); adresseMerken(FRAGE_PARAM, id); };
   const f = fragen.find((x) => x.id === wahl) || null;
   return (
     <section className="v2e" aria-label={tt("Szenarien")} data-anker="v2.szenarien">
@@ -291,6 +301,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
         </div>
       </div>
       {f ? <Antwort f={f} zuTab={zuTab} hier={hier} /> : null}
+      {f && v2KontinuitaetAn() && f.id !== "buero" && f.id !== "strategie" ? <Fachleute id={f.id} schluessel={zwillingSchluessel()} /> : null}
     </section>
   );
 }
@@ -362,7 +373,8 @@ function Karte() {
 }
 
 function ModiInhalt() {
-  const [modus, setModus] = useState("unternehmen");
+  const [modus, setModusRoh] = useState(() => startAusAdresse(MODUS_PARAM, MODI.map((x) => x.id)) || "unternehmen");
+  const setModus = (m) => { setModusRoh(m); adresseMerken(MODUS_PARAM, m); };
   const profil = String((verlaufAkteur() || {}).drole || "");
   const m = MODI.find((x) => x.id === modus);
   const reel = v2ZwillingReelAn();
@@ -380,6 +392,7 @@ function ModiInhalt() {
       </div>
       {modus === "unternehmen" ? (reel ? <UnternehmenEcht profil={profil} /> : <Unternehmen profil={profil} />) : null}
       {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
+      {v2KontinuitaetAn() && (modus === "unternehmen" || modus === "karte") ? <Fachleute id={`modus-${modus}`} schluessel={zwillingSchluessel()} /> : null}
       {modus === "szenarien" ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
     </section>
   );

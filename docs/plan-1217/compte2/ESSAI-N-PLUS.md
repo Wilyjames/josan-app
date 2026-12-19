@@ -467,3 +467,8 @@ rouges-pose-n `85864e4dd9`, stil-cle `3c916207e1`, sens-essai-n `16a26fc6fb`, co
 ### ④₃ `c2-pilot-p3-1219` @ `cc7e048099` — 2 conflits
 | PilotBranche.jsx | reprise essai 2 (= essai 1 `d85438f145`) |
 | fichenIndex | script |
+
+### ⑥₃ `c2-kontinuitaet-experte-1219` @ `552a36ae5a` — 3 conflits
+| BueroEcht.jsx, V2Zwilling.jsx | reprise essais 1 et 2 (`610cef91f5`) |
+| fichenIndex | script |
+(⑤ 168-appelant : déjà dans la pose n.)
