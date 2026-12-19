@@ -1,9 +1,9 @@
 // ============================================================
 //  VITESSE 4 · 19.12.2026 — perf:planspiel_vorladen_1218 : le Planspiel prêt AVANT qu'on clique sur son onglet.
-//  Mesuré (banc scripts/vitesse-1218/messen.mjs, Chefin, Fast 3G, CPU ×4) : à l'ouverture de l'onglet « Planspiel » de Mein
-//  Zwilling, le navigateur télécharge planspiel.gen (592 Ko gz, 3,2 Mo à analyser, tâche longue 3,3 s) puis spaet, PUIS
-//  lance toutes les lectures de la ville (dont zwilling_katalog_lesen 667 Ko et zwilling_autonomie_lesen 424 Ko) : ≈ 10 s
-//  avant la ville, ≈ 24 s avant ses données.
+//  Mesuré (banc scripts/vitesse-1218/messen.mjs --supa-gzip, Chefin, Fast 3G, CPU ×4) : à l'ouverture de l'onglet
+//  « Planspiel » de Mein Zwilling, le navigateur télécharge planspiel.gen (≈ 590 Ko gz, 3,2 Mo à analyser, tâche longue
+//  ≈ 3,3 s) puis spaet, PUIS lance les lectures de la ville (zwilling_katalog_lesen, zwilling_autonomie_lesen…) :
+//  ≈ 8 s avant la ville, ≈ 11 s avant ses données (docs/plan-1217/vitesse/MESURE-VITESSE4.md).
 //  AN : quand l'onglet du Planspiel est À L'ÉCRAN (Mein Zwilling, profil du bureau), au repos du navigateur
 //  (VORLAUF_MS puis requestIdleCallback), le code (planspiel.gen + spaet) et les lectures de la ville partent ; à l'ouverture,
 //  la ville reprend ces lectures si elles ont moins de FRISCH_MS (60 s, le rythme de sa propre relecture) et le même jour,
@@ -15,7 +15,7 @@ import { perfSchalterAn } from "../../../lib/imLeerlauf.js";
 import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 
 export const PLANSPIEL_VORLADEN_SCHALTER = "perf:planspiel_vorladen_1218";
-export const VORLAUF_MS = 1500;
+export const VORLAUF_MS = 500;
 export const FRISCH_MS = 60000;
 
 export const vorladenAn = () => perfSchalterAn(PLANSPIEL_VORLADEN_SCHALTER);

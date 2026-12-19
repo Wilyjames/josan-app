@@ -97,6 +97,8 @@ const supa = http.createServer(async (req, res) => {
   let a; try { a = await rest.behandeln({ method: req.method, url: SUPA + req.url, headers: req.headers, body }); }
   catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
   try { const u = new URL(SUPA + req.url); const name = u.pathname.replace(/^\/rest\/v1\//, ""); if (/^rpc\/|^(zwilling|autopilot|netz|vernetzung)/.test(name)) { let code = null; if (a.status >= 400) { try { code = JSON.parse(a.body || "{}").code || null; } catch { code = null; } } RPC_LOG.push({ ms: Date.now(), m: req.method, name, status: a.status, code, body: (body || "").slice(0, 8000) }); } } catch { /* journal du banc seulement */ }   // START-RPC : chaque RPC, statut + code PostgREST
+  if (flag("supa-gzip") && /gzip/.test(req.headers["accept-encoding"] || "") && (a.body || "").length > 1024) {   // VITESSE 4 : comme l'API Supabase en prod (JSON compressé) ; sans l'option : brut comme avant
+    res.writeHead(a.status, { "content-type": "application/json", "content-encoding": "gzip", ...cors, ...(a.headers || {}) }); return res.end(zlib.gzipSync(a.body, { level: 6 })); }
   res.writeHead(a.status, { "content-type": "application/json", ...cors, ...(a.headers || {}) });
   res.end(a.body || "");
 });
@@ -279,7 +281,8 @@ for (const name of String(arg("schirme", "")).split("|").filter(Boolean)) {
   let tS = T(); let ok = await klick(label);
   if (stufen[0].sel) { bereitMs = await warte(stufen[0].sel, tS); schritte.push({ t: label, ms: bereitMs }); }
   for (const w of weiter) {
-    if (!stufen[stufen.indexOf(w) - 1].sel) { await page.waitForTimeout(300); await ruhe(1500, 60000); }
+    if (/^pause:\d+$/.test(w.t)) { await page.waitForTimeout(Number(w.t.slice(6))); continue; }   // VITESSE 4 : « pause:<ms> » = la personne lit l'écran avant le clic suivant
+    if (!stufen[stufen.indexOf(w) - 1].sel && !/^pause:/.test(stufen[stufen.indexOf(w) - 1].t)) { await page.waitForTimeout(300); await ruhe(1500, 60000); }
     if (w.t !== "-") { tS = T(); ok = ok && await klick(w.t); }   // « -@<css> » : pas de clic, on attend <css> depuis l'étape précédente
     if (w.sel) { bereitMs = await warte(w.sel, tS); schritte.push({ t: w.t, ms: bereitMs }); }
   }

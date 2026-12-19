@@ -14,7 +14,7 @@ const warten = () => new Promise((r) => setTimeout(r, 0));
 describe("perf:planspiel_vorladen_1218", () => {
   it("la clé et ses constantes", () => {
     expect(PLANSPIEL_VORLADEN_SCHALTER).toBe("perf:planspiel_vorladen_1218");
-    expect(FRISCH_MS).toBe(60000); expect(VORLAUF_MS).toBe(1500);
+    expect(FRISCH_MS).toBe(60000); expect(VORLAUF_MS).toBe(500);
   });
 
   it("AUS : rien n'est chargé ni lu, vorgeladen rend null", async () => {
