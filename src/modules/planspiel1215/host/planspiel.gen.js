@@ -14527,7 +14527,7 @@ window.PL = (() => {
     [/\b([Hh])inter einem Schlüssel\b/g, "$1inter einem Schalter der App"], [/\s*\([a-z]+:[a-z_]+\)/g, ""],
     [/ {2,}/g, " "],
   ];
-  const klarRoh = (t) => { let s = String(t == null ? "" : t); for (const [re, neu] of KLAR) s = s.replace(re, neu); return s.trim(); };
+  const klarRohGanz = (t) => { let s = String(t == null ? "" : t); for (const [re, neu] of KLAR) s = s.replace(re, neu); return s.trim(); }; const KLAR_MERK_1219 = (() => { try { return typeof window.PL_OUVERTURE_1219 === "function" && window.PL_OUVERTURE_1219() === true ? new Map() : null; } catch (e) { return null; } })(); const klarRoh = (t) => { if (!KLAR_MERK_1219) return klarRohGanz(t); const k = String(t == null ? "" : t); let v = KLAR_MERK_1219.get(k); if (v === undefined) { v = klarRohGanz(k); KLAR_MERK_1219.set(k, v); } return v; };   // perf:planspiel_ouverture_1219 : AN, chaque texte n'est nettoyé qu'une fois (fonction pure) ; AUS : comme avant
 
   // ---------- les codes deviennent des mots ----------
   // Le relevé nomme parfois une chose par son code (signal « schicht_problem », Ablauf « abwesenheit_ersatz », clé « zwilling:… »).
@@ -15917,14 +15917,14 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     // INTÉRIEURS 1218 : au zoom maximal, zoomer encore sur un élément « entre » dedans (p6 : son univers, clé AN ; AUS : personne n'agit)
     if (anschlag) { const t = document.elementFromPoint(cx, cy), o = t && t.closest ? t.closest(".o") : null; if (o && o.dataset.o) ruf("hinein", o.dataset.o); } }
   // la ville peinte : une image de toute la ville (faite une fois) suit la caméra ; dès qu'on s'arrête de près, la partie visible est repeinte nette
-  function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }
+  function cacheBauen() { S0 = host.clientWidth < 700 ? 0.85 : 1.25; cache = document.createElement("canvas"); cache.width = Math.round(W * S0); cache.height = Math.round(H * S0); const g = cache.getContext("2d"); g.setTransform(S0, 0, 0, S0, 0, 0); stadtMalen(g, null); }   /* perf:planspiel_ouverture_1219 (AUS : rien ne change ; AN : l'image de toute la ville est peinte juste APRÈS le premier affichage, puis la même suite de repeintures que AUS) */ const SCHNELL_1219 = () => { try { return typeof window.PL_OUVERTURE_1219 === "function" && window.PL_OUVERTURE_1219() === true; } catch (e) { return false; } }; function cacheSpaeter() { const los = () => { if (cache || !host) return; cacheBauen(); schmutz = true; try { performance.mark("pl-stadt-gemalt-1219"); } catch (e) { /* sans performance */ } wecken(); }; requestAnimationFrame(() => setTimeout(() => { if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(los, { timeout: 1500 }); else los(); }, 0)); }
   function leinwand(scharf) {
     const r = host.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), bw = Math.max(1, Math.round(r.width * dpr)), bh = Math.max(1, Math.round(r.height * dpr)); if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
     const g = cv.getContext("2d"), f = frei(), txx = einsatz.l + f.w / 2 - cam.x * cam.k, tyy = einsatz.o + f.h / 2 - cam.y * cam.k;
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#050D14"; g.fillRect(0, 0, bw, bh); g.setTransform(dpr * cam.k, 0, 0, dpr * cam.k, dpr * txx, dpr * tyy);
     if (scharf) { g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); stadtMalen(g, { x0: -txx / cam.k, y0: -tyy / cam.k, x1: (r.width - txx) / cam.k, y1: (r.height - tyy) / cam.k }); g.restore(); }
-    else { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(cache, 0, 0, W, H); }
-    scharfNoetig = !scharf && cam.k * dpr > S0 * 1.1; ruhe = 0;
+    else if (cache) { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(cache, 0, 0, W, H); }   // perf:planspiel_ouverture_1219 : AN, avant l'image, le fond seul (AUS : l'image est toujours là)
+    scharfNoetig = !!cache && !scharf && cam.k * dpr > S0 * 1.1; ruhe = 0;
   }
 
   // ---------- les maisons : laquelle est sous le doigt ----------
@@ -16105,7 +16105,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
-    const dekor = !PL.ruhig() && !pausiert && wach < stillNach(); still(!dekor);
+    const dekor = !PL.ruhig() && !pausiert && wach < stillNach() && !!cache; still(!dekor);   // perf:planspiel_ouverture_1219 : AN, le décor (longueurs des voies) attend l'image ; AUS : l'image est déjà là
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; }
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
       for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
@@ -16119,7 +16119,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     svg = el("svg", { class: "pl-svg", role: "group", "aria-label": "Der Zwilling als Stadt bei Nacht: oben der Zwilling, am Fluss das Büro, auf der Insel der Mitarbeiter und die Baustellen, in V-Form der Weg der Stunde mit 7 Bahnhöfen", tabindex: -1 }, null); host.appendChild(svg);
     const defs = el("defs", null, svg); defs.innerHTML = '<filter id="k-glut" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="k-strahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BFF1FF" stop-opacity=".34"/><stop offset="1" stop-color="#BFF1FF" stop-opacity="0"/></linearGradient><linearGradient id="k-glasL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF1FF"/><stop offset="1" stop-color="#2E7C9E"/></linearGradient><linearGradient id="k-glasR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC6E6"/><stop offset="1" stop-color="#1B526E"/></linearGradient>';
     welt = el("g", { class: "welt" }, svg); gLinie = el("g", { class: "linien" }, welt); gWeg = el("g", { class: "weg" }, welt); gLicht = el("g", { class: "lichter" }, welt); gKreis = el("g", { class: "kreis-ebene" }, welt); gHaus = el("g", { class: "haeuser" }, welt); gOrt = el("g", { class: "orte" }, welt); gZuege = el("g", { class: "zuege" }, welt); gBezug = el("g", { class: "bezuege" }, welt); gChip = el("g", { class: "chips" }, welt); gFx = el("g", { class: "fx" }, welt);
-    planen(); wegeAnlegen(); viertelBauen(); cacheBauen(); malen(); gesten(); anfang();
+    planen(); wegeAnlegen(); viertelBauen(); if (SCHNELL_1219()) cacheSpaeter(); else cacheBauen(); malen(); gesten(); anfang();
     new ResizeObserver(() => { if (rahmenArt) rahmen(0); else { cam = grenzen(cam); setzen(); } wecken(); }).observe(host);
     ["pointerdown", "pointermove", "wheel", "keydown", "focusin"].forEach((n) => host.addEventListener(n, wecken, { passive: true }));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) wecken(); });

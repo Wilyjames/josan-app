@@ -3,13 +3,13 @@
 //  Clé absente ou ≠ "an" = AUS : « Mein Zwilling » d'hier, rien d'autre ne se monte, rien ne s'exécute.
 //  Fiche : docs/schalter/concept-planspiel-1215.md.
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { perfSchalterAn } from "../../../lib/imLeerlauf.js";   // perf:planspiel_ouverture_1219 (la porte, plus bas)
 
 export const PLANSPIEL_SCHALTER = "concept:planspiel_1215";
 // Les 15 profils du bureau (roles.js DROLE_ORDER + master) : chacun a son bâtiment dans la ville. Le Mitarbeiter : pas à l'étape 1.
 export const PLANSPIEL_PROFILE = Object.freeze(["chefin", "master", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"]);
 // Régler : la Geschäftsführung et l'Administrator seulement (le serveur garde ses propres droits pour chaque geste).
-export const PLANSPIEL_LEITUNG = Object.freeze(["chefin", "master"]);
+export const PLANSPIEL_LEITUNG = Object.freeze(["chefin", "master"]); export const OUVERTURE_SCHALTER = "perf:planspiel_ouverture_1219"; export const ouvertureAn = () => perfSchalterAn(OUVERTURE_SCHALTER); if (typeof window !== "undefined" && typeof window.PL_OUVERTURE_1219 !== "function") window.PL_OUVERTURE_1219 = ouvertureAn;   // perf:planspiel_ouverture_1219 : la porte que lit la ville (p3-karte, p1-daten), posée avant son démarrage ; AUS : false, la ville démarre comme avant
 
 /** La clé, lue comme toutes les autres (read_from). */
 export function planspielAn(an = schalterAn) {
