@@ -96,7 +96,7 @@ Banc : `dossier/__tests__/audit-14-15-1219.test.js` (11 tests, UTC et Europe/Ber
 | Exigence | Preuve | Verdict |
 |---|---|---|
 | Relance planning : dernière relance datée, réponse, échéance ; une relance ne résout rien | niv4:ausfuehrung/nachweis.js:46-64 ; pose:gedaechtnis/beweis.js:124 (`nachfassZaehlen`) | OK (moteur) |
-| Échange : « accepté · à inscrire » jusqu'à relecture du plan | pose:ausfuehrung/wirkung.js:56-67 | OK |
+| Échange : « accepté · à inscrire » jusqu'à relecture du plan | pose:ausfuehrung/wirkung.js:41-52 | OK |
 | Covoiturage : 4 états + invalidation | wirkung.js:69-77 | OK |
 | Constat et justificatif : identité, version, validation, vacations couvertes | niv4:nachweis.js:72-84 | OK (moteur) |
 | Justificatif carburant : autorisation humaine, réponse, rapprochement, rien depuis une simulation | niv4:nachweis.js:92-101 | OK (moteur) |

@@ -77,3 +77,14 @@ Méthode : le script relève chaque référence `fichier.ext:N`, `:N-M` et `, :N
 | AUDIT-09-10:84 | `szenario/krise.js:227-230` | 206 lignes |
 | AUDIT-09-10:85 | `KriseChronik.jsx:181-184` | 64 lignes |
 | AUDIT-17 | aucune | toutes les lignes citées existent |
+
+## Recalage sur la tête n @492ef8c0d9 (I138b, 19.12)
+
+| rapport:ligne | avant (intégration) | tête n | motif contrôlé |
+|---|---|---|---|
+| AUDIT-13:11 | `zeit.test.js:166-212` | `:167-213` | `it("13.1` … `it("13.6` |
+| AUDIT-13:34 | `zeit.test.js:171` | `:172` | `it("13.2` |
+| AUDIT-13:54, AUDIT-18-20:102 | `zeit.test.js:201` | `:202` | « 13.5 / R55 » |
+| AUDIT-14-15:99 | `ausfuehrung/wirkung.js:56-67` | `:41-52` | `export function tauschStand` (NIVEAUX et aktionUndErgebnis partis dans `kern/vertrag.js`, 7d2cd7fc6b) |
+
+Hors balayage, ajoutés : `COMPAT-IOS.md` et `COMPAT-IOS-ROH.md` (QUELLEN, 8c114b5dda, compte 1). Leurs renvois pointent dans `node_modules/`, hors du dépôt : c'est un faux positif nommé.
