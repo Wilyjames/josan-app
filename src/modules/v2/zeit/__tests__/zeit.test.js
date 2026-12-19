@@ -5,7 +5,7 @@
 import { describe, it, expect } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs"; import { istPaie, istPaieMigration } from "../../../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12, COORD) ; readdirSync = __ohnePaie (RECETTE) plus bas
 import * as Z from "../index.js";
 import * as kern from "../../kern/index.js";
 import * as l0 from "../../l0/index.js";
@@ -349,7 +349,7 @@ describe("pureté, paie, AUS", () => {
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
     const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (istPaie(p)) continue; if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
       if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f)) continue;
       for (const m of readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)) {
@@ -364,7 +364,7 @@ describe("pureté, paie, AUS", () => {
   });
   it("§20 / ADAPTATION : chaque référence fichier:ligne citée existe et a au moins cette ligne", () => {
     const quelltexte = new Map();
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f)) quelltexte.set(p, null); } };
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== "node_modules") lauf(p); } else if (/\.(jsx?|sql|md)$/.test(f) && !istPaie(p) && !istPaieMigration(p)) quelltexte.set(p, null); } };
     lauf(SRC);
     const doc = readFileSync(join(WURZEL, "docs/v2-1216/ADAPTATION.md"), "utf8");
     const refs = [...doc.matchAll(/`([A-Za-z0-9_./-]+\.(?:js|jsx)):(\d+)/g)].map((m) => [m[1], Number(m[2])]);

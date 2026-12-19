@@ -25,7 +25,7 @@
 //    node scripts/v10/lauf4/torort.mjs --recaler --lot woche3   réécrit les torOrt
 //  Sortie 0 si aucune régression ; 1 sinon (chaque porte absente nommée).
 // ============================================================
-import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs"; import { istPaie } from "../../paie-garde.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
@@ -122,12 +122,14 @@ const zeilenVon = (kurz) => {
  *   { art: "derive", zeile }                  l'écrivain est là, à `zeile`
  *   { art: "regression", grund }              il n'est plus dans ce fichier
  *   { art: "sans-citation" | "fichier-absent" | "citation-illisible" }
+ *   { art: "paie", grund }                    la citation tombe dans la paie : hors relevé, jamais lue (garde de paie)
  * `fenster` est la tolérance autour de la ligne citée (le banc en donnait 4).
  */
 export function torOrtPruefen(geste, signiert, { fenster = 3, erwaehnung = false } = {}) {
   if (!geste || !geste.tor) return { art: "ok" };
   const m = /^([^:]+):(\d+)$/.exec(geste.torOrt || "");
   if (!geste.torOrt) return { art: "sans-citation" };
+  if (istPaie(String(geste.torOrt).split(":")[0])) return { art: "paie", grund: `${geste.torOrt} : fichier de paie, hors relevé (garde de paie) — jamais lu` };   // C 19.12
   if (!m) {
     //  31.10.2026 · FEHLER 82 (clauses 5/6) — UNE CITATION SANS LIGNE ÉTAIT UN
     //  CUL-DE-SAC. M16 a repointé `stammdaten.neuerMitarbeiterMitSpur` vers
