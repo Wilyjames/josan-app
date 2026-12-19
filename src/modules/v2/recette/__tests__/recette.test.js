@@ -145,7 +145,16 @@ describe("§18.3 · expérience et droits", () => {
       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(readFileSync(p, "utf8"))) treffer.push(p);
     } };
     lauf(join(WURZEL, "src"));
-    expect(treffer.filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
+    // A61 (QUELLEN/DOSSIER, 19.12) : la PORTE kern/appTor.js (aucun import, 35 lignes) est remplie par l'app. Ces hôtes n'en
+    //  importent QUE `appTorSetzen` (ils déposent ; seule la V2 lit) : liste EXACTE, mot pour mot — un hôte de plus, un autre
+    //  symbole, un autre fichier de kern/ressourcen/propagation/recette → rouge (vérité établie par V2-RECETTE, COORD 05:52Z).
+    const APP_TOR = ["src/components/FaulerBildschirm.jsx", "src/lib/fixProfileSicht1216.js", "src/lib/rechte.js", "src/lib/vernetzung/ausfuehren.js", "src/supabase.js"];
+    const v2Von = (p) => (readFileSync(p, "utf8").match(/import\s*(?:\{[^}]*\}|[\w$*\s,]+)\s*from\s+["'][^"']*\/v2\/(?:kern|ressourcen|propagation|recette)[^"']*["']/g) || []).map((x) => x.replace(/\s+/g, " ").replace(/from "[^"]*\/v2\//, 'from "…/v2/'));
+    const rel = (p) => p.slice(join(WURZEL, "src").length - "src".length);
+    const torHost = (p) => APP_TOR.includes(rel(p)) && JSON.stringify(v2Von(p)) === JSON.stringify(['import { appTorSetzen } from "…/v2/kern/appTor.js"']);
+    expect(readFileSync(join(WURZEL, "src/modules/v2/kern/appTor.js"), "utf8")).not.toMatch(/^\s*import\s|\bimport\s*\(|\brequire\(/m);   // la porte reste sans import
+    expect(treffer.filter(torHost).map(rel).sort()).toEqual(APP_TOR);   // chaque hôte est là, et seulement par la porte
+    expect(treffer.filter((p) => !torHost(p) && !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
   });
   it("site invisible : « nicht verfügbar », sans site ni personne", () => {
     const r = fahrzeugePruefen({ bedarfe: [{ engagementId: "B", baustelle: "B", segment: NACHT, personen: 2, fahrer: fahrer("P2"), personIds: ["P2"] }], fahrzeuge: [fz("V1")], quellen: Q }).verdikte[0];
