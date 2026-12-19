@@ -316,7 +316,7 @@ Livraison des restes : **reprise/raccord-z1-docs-bancs-1219 @80fd4872af** (docs 
 | reprise/c2-int-audit-reste-1219 | bbb7ff732e | **LIVRER** (integration découpée, I136) — verif C2 en cours |
 | reprise/c2-int-langue-1219 | 9b2f94d255 | **LIVRER** (integration découpée, I136) — verif C2 en cours |
 | reprise/c2-seul-rouges-pose-n-1219b | dfab360023 | **EN COURS (I140)** |
-| reprise/c2-rahmen-importeur-1219 | de3b7d3f55 | **EN COURS (I133)** — garde rahmen-audit08 |
+| reprise/c2-rahmen-importeur-1219 | de3b7d3f55 | **REMPLACÉE PAR** c2-seul-rahmen-audit08-1219 438332cb79 |
 | reprise/c2-seul-pglite-berlin-1219 | 490972f2b7 | **EN COURS (I131)** — heure d'été PGlite |
 | reprise/c2-rouges-tete-2-1219 | 6642f95cc1 | **EN COURS (I128)** |
 
