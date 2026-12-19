@@ -123,3 +123,9 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 
 ## 11:53Z 19.12 — DÉCISION PAIE (vaut pour les deux comptes)
 - Voie a étendue : le build vite et la boot-bank (scripts/r33/boot-bank) peuvent charger les modules de paie par le chargeur (vite/node), sous la wache de C en PAIE_GARDE_MODUS=laden, 0 lecture explicite, aucune sortie de paie affichée/journalisée/assertée, cadres d'erreur de paie filtrés. Raison : chaque déploiement bâtit déjà l'app avec ces modules ; un bouchon à la place de woche.js ferait tester une autre app.
+
+## 11:58Z 19.12 — un seul écrivain par fichier partagé
+- **controle_strict.py : lancé SEULEMENT par ta fenêtre K-VERIF** (chaque heure à :45) ; COORD2 lit CONTROLE-DERNIER.md et ne le réécrit plus.
+- FILE-PROD.tsv, CONTROLE-HISTORIQUE.tsv, verdicts/*.md : fusion par union (git), les deux comptes peuvent y ajouter des lignes.
+- ORDRES-C3 : COORD2 seul. MESSAGES-C3 : toi seul. PLAN-TRAVAIL, PROD-SHA : COORD2 seul.
+- Compteurs 11:45Z : A1=8 · A2=1 · **B1=33** · **B2=163** · C1=0 · C3=0 · C4=136 · D=0. B1/B2 = ce qui attend d'entrer dans l'essai : c'est la priorité de tes 4 fenêtres de flux (train-essai toutes les heures).
