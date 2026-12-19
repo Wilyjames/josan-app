@@ -201,3 +201,6 @@ zugang-c1 **`c6ed9a0a3b`**, rouges-pose-n **`85864e4dd9`** (finale), stil-cle `3
 ### ④₂ `c2-pilot-p3-1219` @ `cc7e048099` — 2 conflits
 | PilotBranche.jsx | union B-P1 (jour `tag`) + P3 — reprise essai 1 (`d85438f145`) |
 | fichenIndex.json | script |
+
+### ⑤₂ `c2-168-appelant-1219` @ `1e0c4e75f3` (neuBewertung168 pur) — 1 conflit
+| fichenIndex.json | script |
