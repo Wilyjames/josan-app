@@ -33,7 +33,7 @@ vi.mock("../../modules/notation/repository.js", async (orig) => ({ ...(await ori
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 import { wirkungKarteSetzen, wirkungLaden, ausloeserAlle, laufQuellen, _bancLaufLeeren } from "../../lib/vernetzung/lauf.js";
 import { vernetzungLeserKarteSetzen, vernetzungRpcSetzen, ablaufStufenLaden, ablaufStufenSetzen } from "../../lib/vernetzung/leser.js";
-import { gestenAlle, gesteVon, _bancGestenLeeren } from "../../lib/vernetzung/gesten.js";
+import { gestenAlle, gesteVon, gesteDeckel, _bancGestenLeeren } from "../../lib/vernetzung/gesten.js";
 import { stufeHandeln, jaSagen, faelligeAusfuehren, rueckgaengigMachen, neinSagen } from "../../lib/vernetzung/ausfuehren.js";
 import { ereignisMelden } from "../../lib/vernetzung/ereignis.js";
 import { ABLAUF_DOMAENE } from "../../lib/vernetzung/domaenen.gen.js";
@@ -153,6 +153,12 @@ for (const d of ["plan", "terrain", "res", "komm", "geld", "ln", "projekte", "no
     it("3 : attend le Ja ; Nein → rien ; Ja → la porte du module, avec l'objet de l'événement", async () => {
       await pupitre(nach, 3); await stufenNeu(); R.rufe = [];
       let { folge, schluessel } = await ereignis(d);
+      const pd = gesteDeckel(gesteVon(geste), objekt);   // LOT projekte-deckel (18.12) : un pas plafonné à 2 (projets) reste un brouillon, même réglé à 3
+      if (pd < 3) {
+        expect(folge).toMatchObject({ tun: "vorschlagen", stufe: pd }); expect(rufe(hin)).toEqual([]);
+        notiere(d, "3", `plafond ${pd} (${gesteVon(geste).deckelGrund})`);
+        return;
+      }
       expect(folge).toMatchObject({ tun: "fragen", stufe: 3 });
       expect(rufe(hin)).toEqual([]);
       expect(await neinSagen(await auftrag(schluessel), "Banc", PORTEN)).toMatchObject({ lief: true, status: "abgelehnt" });
@@ -166,11 +172,11 @@ for (const d of ["plan", "terrain", "res", "komm", "geld", "ln", "projekte", "no
     }, 300000);
     it("4 : délai d'Einspruch, puis seul ; Rückgängig défait (ou le plafond du pas tient)", async () => {
       const g = gesteVon(geste);
-      const deckel = kreis || !g.rueckgaengig ? 3 : g.deckel != null ? Math.min(4, g.deckel) : 4;
+      const deckel = Math.min(kreis || !g.rueckgaengig ? 3 : g.deckel != null ? Math.min(4, g.deckel) : 4, gesteDeckel(g, objekt));   // LOT projekte-deckel : le plafond du geste
       await pupitre(nach, 4); await stufenNeu(); R.rufe = [];
       const { folge, schluessel } = await ereignis(d);
       if (deckel < 4) {
-        expect(folge).toMatchObject({ tun: "fragen", stufe: 3 });   // le pas ne va pas plus haut que ce que sa porte permet
+        expect(folge).toMatchObject(deckel < 3 ? { tun: "vorschlagen", stufe: deckel } : { tun: "fragen", stufe: 3 });   // le pas ne va pas plus haut que ce que sa porte permet
         expect(rufe(hin)).toEqual([]);
         notiere(d, "4", `plafond ${deckel} (${kreis ? "kreis : la suite revient vers son déclencheur, un Ja casse la boucle" : g.deckelGrund || "kein Rückgängig"})`);
         return;
