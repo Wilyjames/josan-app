@@ -26,6 +26,7 @@
 //   « Ablauf öffnen » → onZiel(« ablauf:<id> »). Absent (clé AUS) : aucun bouton, rien ne change.
 // ============================================================
 import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { nichtGelesenAnzeige } from "../quelleWort.js";   // une clé de source → son mot allemand (19.12)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -478,7 +479,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               <Mehr n={gesten.length} gezeigt={kappen(gesten, "gesten", alle).length} schluessel="gesten" onAlle={onAlle} /></>
             ) : null} />
 
-            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{n.text || `${n.id}: ${NG}.`}</p>)}</div>}
+            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{nichtGelesenAnzeige(n)}</p>)}</div>}
           </>
         )}
       </div>
