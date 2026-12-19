@@ -5,7 +5,7 @@
 //   ② les fonctions pures du banc (couverture, DOM normalisé, verdict) — données INVENTÉES ;
 //   ③ si l'app porte le module (ce dépôt, ou PLANSPIEL_APP=<dossier>) : couverture lue dans les sources (chaque lieu, ligne
 //      et réglage de la maquette est dans la ville générée ; la clé ; la porte autour de « Mein Zwilling ») ;
-//   ④ PRUEFUNG_BROWSER=1 (et une app avec node_modules) : la tournée Playwright complète (--schnell), aucun réseau.
+//   ④ PRUEFUNG_BROWSER=1 (et une app avec node_modules) : la tournée Playwright complète (--schnell), aucun réseau. Sauté par défaut : VOULU (12 min de Chromium, hors série courte) ; lancé le 19.12 (C) sur f6173a5375 : ROUGE 1 point — 11 lignes « geste » sans Probe possible (aucune valeur libre : options sous Schloss ou « aus den Daten des Tages » ; netz.signal.*@org.sinne, autonomie.*@org.haende, eskalation_laeutet_immer@prof.chefin), signalé à COORD, banc non affaibli.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
