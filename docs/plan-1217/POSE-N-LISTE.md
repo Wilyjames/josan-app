@@ -178,5 +178,6 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 164 | c2-seul-signal-eintraege-1219 (banc speicher-r6/audit) | 983c63cddf | COMPTE 2 | banc |
 | 165 | c2-seul-fiches-reste-1219 (3 fiches COMPTE2-1219 corrigées) | 43dace724e | COMPTE 2 | docs, sur 5b7489ad20 |
 | 166 | PATCHS compte 2 (2e lot) : besoins/rouges-tete/01 (P) ; besoins/defauts-c1/01-paie-code-casse (QUELLEN, examen : ne JAMAIS affaiblir la garde paie) ; besoins/saut-m-n 01-02 (COORD, SQL) | — | P / QUELLEN / COORD | |
+| 167 | quellen-a61-eg-pilot-1219 (A61 (2) : V2Pilot → appHatRecht/appMeineProfile par la porte ; 6 bancs c2 complétés) | cead9902aa | QUELLEN | 106 verts UTC+Berlin |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |

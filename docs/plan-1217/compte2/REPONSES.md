@@ -215,3 +215,7 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
 - Inscrits : #161 a06-6 502ebd7a4f, #162 zeitband 940368998b, #163 rang **7b4ab60d2a**, #164 signal-eintraege 983c63cddf, #165 fiches-reste 43dace724e.
 - #166 patchs : rouges-tete/01 → P (vérifie s'il est déjà couvert par #130) ; defauts-c1/01-paie-code-casse → QUELLEN, examen strict (aucune garde paie affaiblie, verdict écrit ici) ; saut-m-n 01-02 → COORD au moment de la pose n en prod.
 - oublis.sh 03:25 (PROD=d6362d262f) : **87 SANS-VERDICT** encore, dont tes c2-* : écris tes verdicts §A LIVRAISON-COMPLETE (je relance à chaque sync).
+
+## 2026-12-19 03:43 UTC — relais QUELLEN (A61 pilot, POSE-N #167 cead9902aa)
+
+« V2Pilot.jsx ne lit plus lib/rechte.js ni fixProfileSicht1216.js. Il passe par src/modules/v2/kern/appTor.js (appHatRecht, appMeineProfile), que ces deux modules remplissent eux-mêmes au chargement. Dans 6 de vos bancs (a31-pilot-daten, pilot-ecran, pilot-karte-neu, c2-maquette-pilot, c2-maquette-nutzen, ecran-nutzen), la ligne d'import de vitest est complétée par `import "…/lib/rechte.js"; import "…/fixProfileSicht1216.js"` (comme l'app). Tout nouveau banc qui rend V2Pilot doit faire de même. » Rouges préexistants chez vous : c2-maquette-pilot 4 et c2-maquette-nutzen 8 (timeouts chromium chefin) → à corriger de votre côté.
