@@ -24,7 +24,7 @@ const paieEintraege = (text) => JSON.parse(text).tore.filter((t) => PAIE.test(JS
 describe("I154l — gate-sweep figé sans paie", () => {
   it("le script tourne sans erreur, et sous espion 0 chemin de paie atteint node:fs", () => {
     expect(lauf.status, lauf.stderr.slice(-800)).toBe(0);
-    expect(lauf.stderr.trim().split("\n").at(-1)).toBe("PAIE-SPION 0");
+    expect(lauf.stderr.trim().split("\n").at(-1)).toBe("PAIE-SPION 0 imports 0");
     expect(lauf.stderr).not.toMatch(/PAIE (LUE|IMPORT)/);
   });
   it("(a) le JSON versionné = la sortie du script, à l'octet", () => {

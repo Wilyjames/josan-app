@@ -10,7 +10,8 @@
 //  barrière sur node:fs (puis syncBuiltinESMExports, pour que les imports nommés
 //  du moteur la voient aussi) :
 //    - readdirSync ne rend plus un chemin de paie : le moteur ne le découvre pas ;
-//    - readFileSync / statSync / lstatSync / openSync sur un chemin de paie lèvent ENOENT,
+//    - readFileSync / statSync / lstatSync / openSync sur un chemin de paie lèvent ENOENT (realpathSync reste libre :
+//      il ne lit aucun contenu, et le chargeur ESM en a besoin pour un import de module),
 //      existsSync rend false : un chemin écrit en dur dans le moteur n'est pas lu.
 //  Le test se fait sur le CHEMIN (scripts/lib/paie-pfad.mjs, istPaie), AVANT toute
 //  lecture. Chaque refus est compté ; la sortie dit combien (`paieRefusee`).
@@ -58,7 +59,7 @@ export function barriere() {
       return true;
     });
   };
-  for (const f of ["readFileSync", "statSync", "lstatSync", "openSync", "realpathSync"]) {
+  for (const f of ["readFileSync", "statSync", "lstatSync", "openSync"]) {
     fs[f] = function (p, ...r) { if (paie(p)) throw enoent(p); return o[f](p, ...r); };
   }
   fs.existsSync = function (p) { if (paie(p)) { zaehler.paieRefusee++; return false; } return o.existsSync(p); };
