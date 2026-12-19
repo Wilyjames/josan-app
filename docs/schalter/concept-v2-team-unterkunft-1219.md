@@ -1,0 +1,26 @@
+# concept:v2_team_unterkunft_1219
+
+**Profil** : kein Bildschirm — reiner Motor. Bestimmt für die Disposition (Teamleiter, Einsatzleiter) und die Unterkunft-Verwaltung; Namen: jedes der 15 Büroprofile sieht die echten Namen, ein Mitarbeiter sieht nur sich selbst (« Du »), sonst « eine Person ».
+
+**Clé** : `read_from["concept:v2_team_unterkunft_1219"]` = "an" (AUS par défaut), client seulement. La porte exige AUSSI `concept:v2_echte_daten_1217` = "an".
+**Rückweg** : clé absente ou ≠ "an" (ou echte_daten AUS) → `teamUnterkunftPruefen` (`src/modules/v2/teamUnterkunft1219/index.js`) rend `null`, rien n'est lu ni calculé ; aucun fichier hors du dossier ne l'importe, l'app est identique à l'octet (banc : aucun importeur + contre-épreuve d'un importeur planté). Aucune donnée, aucun stockage, aucune migration. Retrait complet : supprimer `src/modules/v2/teamUnterkunft1219/`.
+
+**Empfehlung: an** (moteur pur, calcul sur copie, rien n'est écrit ; à allumer par la coordination après la pose, avec echte_daten).
+
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Rien ici ne lit ni ne touche la paie ; aucun projet, Auftrag ou Angebot n'est créé.
+
+**Ce que fait la clé** (lot K-R40 du compte 3 ; concept V2 7.4, 7.7, 7.8 ; recette R40-R43, R06, R07) :
+- `teamZeitraum.js` — les dates qui conviennent à l'équipe ENTIÈRE : un jour n'est commun que si tous sont libres ; plusieurs jours indissociables = jours consécutifs tous communs ; projet limité à certains jours (R41). Pour chaque jour non commun, le premier manque nommé (« Abwesend », « schon eingeplant », « nicht gelesen », « außerhalb des Projektzeitraums »). Personentage séparés de l'équipe (R40 : 2 Personentage, 0 von 16 Std. bereit). Absences : seulement le oui/non du juge de la maison injecté (`abwesenheitAm`), jamais un motif ; non lues → « nicht gelesen », aucun jour libre déclaré.
+- `naechteJePerson.js` — le logement par personne et par nuit : nachgewiesen / doppelt (même lit deux fois, ou deux maisons) / fehlt / nicht gelesen ; lit non nommé → « Bett nicht gelesen » ; annulations exclues et comptées ; capacité libre et réservation sans nom = Kapazität, jamais Nachweis (R43) ; nuits manquantes par personne en plages TT.MM.JJJJ. Aucun nom de maison, aucune ville, aucun id rendu.
+- Prix de la nuit : décision du Chef en attente → « Preis je Nacht: nicht gemessen » (`NACHT_PREIS_ENTSCHIEDEN = null` ; la porte ignore tout prix venu de l'appelant).
+
+**Standardwerte** :
+| Wert | Standard | Quelle |
+|---|---|---|
+| Std. je Person und Tag | 8 Std. | concept R40 (« deux SI ensemble sur 8 h ») |
+| Tage am Stück | 1 | concept 7.7 (Date négociable : séjour entier si indissociable) |
+| Nächte | [Anreise, Abreise) | kern/zeit.js `aufenthaltNaechte` ; Belegung `von`–`bis` inklusive (unterkunft/logic.js `deckt`) |
+| Preis je Nacht | nicht gemessen | Entscheidung des Chefs offen (Vorschlag in DECISIONS-A-PRENDRE.md) |
+| Höchstens Tage | 400 | Schutz gegen fehlerhafte Zeiträume |
+
+**Banc** : `src/modules/v2/teamUnterkunft1219/__tests__/team-unterkunft-1219.test.js` (23 cas, TZ=UTC et Europe/Berlin, sous surveillant de paie).
