@@ -21,7 +21,7 @@ export const OPTION_ARTEN = Object.freeze({
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
-function einheiten(o, bis) {
+export function einheiten(o, bis) {
   const ab = berlinMinuten(o.verfuegbarAb, "00:00");
   const seg = [{ von: ab, bis }];
   const n = Math.max(0, Math.trunc(Number(o.anzahl) || 0));

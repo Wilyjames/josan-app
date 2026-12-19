@@ -145,6 +145,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_messen_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Nutzen: echte Quellen der Messung (Autopilot, Entscheidungsregister)" },
   { key: "concept:v2_inverse_1219", phase: "vergleich", sieht: LEITUNG, was: "Strategie-Ebene im Vergleich" },
   { key: "concept:v2_inverse_reel_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel suchen und Strategie mit dem echten Plan (angespannteste Nacht als Vorschlag)" },
+  { key: "concept:v2_entlastung_belegt_1219", phase: "vergleich", sieht: LEITUNG, was: "Strategie mit dem echten Plan: welche Schichten eine Option bereit macht (Prüfhinweis)" },   // C3 K-ENTLASTUNG-BELEGT (concept 1.4)
   { key: "concept:v2_audit_reste_1219", phase: "vergleich", sieht: LEITUNG, was: "Zeile „Neu berechnet“ im Vergleich" },
   { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
   { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
