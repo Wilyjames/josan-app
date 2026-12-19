@@ -107,10 +107,11 @@
 //  NON COUVERT, À DESSEIN. Les évasions connues, relevées par les revues du
 //  05 et du 06.11 (tours 1 à 4), que ce banc NE VOIT PAS ; aucune n'est
 //  fermée ici, et la liste n'est pas close. Le test « connu-limité »
-//  (it.skip, à la fin du fichier) rejoue en mémoire l'exemple de chaque
+//  (à la fin du fichier) rejoue en mémoire l'exemple de chaque
 //  évasion nommée (H01 à H07, P01) — ceux des lecteurs contre ②, celui du
-//  plugin contre la mesure de la projection : joué sans skip, il rougit et
-//  les nomme toutes. Il servira le jour où l'on voudra les fermer.
+//  plugin contre la mesure de la projection — et VÉRIFIE qu'elles sont
+//  toutes encore ouvertes (19.12., règle « skipped = rouge » : plus de
+//  it.skip). Qui en ferme une le voit rougir et la retire de la liste.
 //  · H01 — une clé formée à l'exécution, passée à une aide qui indexe. ②
 //    épingle le texte de chaque accès calculé et la liaison de sa clé ;
 //    quand la clé est un paramètre de l'aide — funktionZustand(zeile,
@@ -2408,10 +2409,11 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
   //  ni ② ne la voient : celles des lecteurs appliquées EN MÉMOIRE à
   //  GateSweepTafel.jsx comme les mutants du garde ; celle du plugin (P01)
   //  appliquée à son texte, chargé d'un fichier temporaire, sa projection
-  //  mesurée comme ② la mesure. SKIP, et c'est la raison : elles sont
-  //  OUVERTES, ce test rougit tant qu'elles le sont. Joué une fois sans skip
-  //  (06.11, tour 5) : rouge, les neuf exemples nommés. Qui fermera l'une
-  //  d'elles retire le skip, et ce test dira celles qui restent.
+  //  mesurée comme ② la mesure. Elles sont OUVERTES (06.11, tour 5 : les neuf
+  //  exemples passent). 19.12. (PLANSPIEL-3, règle « skipped = rouge ») : le
+  //  test ne saute plus, il VÉRIFIE cette raison — exactement les neuf restent
+  //  ouvertes. Qui en ferme une voit ce test rougir : il la retire alors de
+  //  CONNU_OFFEN, avec sa preuve.
   // ------------------------------------------------------------
   const RANGEE_SA = `<tr key={z.anker} onClick={() => setDetail(detail === z.anker ? null : z.anker)}>`;
   const FUNKTION_SA = `<td><b>{z.funktion}</b></td>`;
@@ -2460,7 +2462,8 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
   const P01 = ["P01", "une règle du plugin qui dépend d'une valeur que ne portent ni les registres réels ni le squelette : une porte du module zz-neu perdrait sa porte",
     "la projection n'est mesurée que sur ces deux entrées (aucune porte de zz-neu) ; ① et le banc de projection ne lisent que les registres du jour",
     "scripts/lib/register-projektion.mjs", [["const tor = ohne(t, GATE_TOR_WEG);", "const tor = ohne(t, t && t.modul === \"zz-neu\" ? [...GATE_TOR_WEG, \"porte\"] : GATE_TOR_WEG);"]]];
-  it.skip("connu-limité : ce que ce banc ne voit pas — une clé formée à l'exécution passée à une aide qui indexe (H01, H02, H04, H06), un homonyme réaffecté (H03), une écriture dans le registre qui change un receveur de niveau (H07), un JSXMemberExpression (H05), une règle du plugin sur une valeur que ni les registres ni le squelette ne portent (P01) ; ① ne rend ni la vue combinée, ni les gestionnaires, ni les rappels que React n'appelle qu'au client (comparateur de memo, effets, refs), ni les branches que les données ne prennent pas", async () => {
+  const CONNU_OFFEN = ["H01", "H02", "H04", "H06 · memo", "H06 · useEffect", "H03", "H07", "H05", "P01"];
+  it("connu-limité (vérifié ouvert) : ce que ce banc ne voit pas — une clé formée à l'exécution passée à une aide qui indexe (H01, H02, H04, H06), un homonyme réaffecté (H03), une écriture dans le registre qui change un receveur de niveau (H07), un JSXMemberExpression (H05), une règle du plugin sur une valeur que ni les registres ni le squelette ne portent (P01) ; ① ne rend ni la vue combinée, ni les gestionnaires, ni les rappels que React n'appelle qu'au client (comparateur de memo, effets, refs), ni les branches que les données ne prennent pas", async () => {
     const echt = leserQuellen();
     const basis = pruefe(echt);
     for (const [name, was, warum] of [...CONNU_LIMITE, P01]) expect([was.length, warum.length].every((n) => n > 40), name).toBe(true);
@@ -2501,6 +2504,7 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     } finally {
       unlinkSync(tmp);
     }
-    expect(offen, "une évasion connue que ② laisse encore passer").toEqual([]);
+    // la raison du « connu-limité », vérifiée : chacune des neuf évasions nommées passe encore (aucune n'a été fermée en silence)
+    expect(offen.map((x) => x.split(" : ")[0]), "les évasions connues, toutes encore ouvertes").toEqual(CONNU_OFFEN);
   }, 120000);
 });
