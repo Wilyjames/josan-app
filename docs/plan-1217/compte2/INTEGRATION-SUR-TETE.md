@@ -3,6 +3,25 @@
 Source : `C2-B-CONTRE-VERIF.md` §0. Une branche `reprise/c2-int-<lot>-1219` par lot, `cherry-pick -x` sur la tête.
 Bancs de chaque lot joués **seuls**, `--maxWorkers=1`, UTC puis Europe/Berlin.
 
+## I136 (lots de code d'app)
+
+Tête : `reprise/pose-1218-n-essai` @940486de62. Chaque branche part de la tête (ou de la branche nommée dans « dépend de »).
+Contrôles joués sur CHAQUE branche : bancs du lot seuls, `--maxWorkers=1`, TZ=UTC puis Europe/Berlin (résultats identiques) ;
+`keine-paie` (seul rouge : `zweiterStand.js`, préexistant C1) ; `c2-fichen/pruefen --check` (n a déjà 12 fiches en défaut : **aucune nouvelle**) ;
+`zwilling-fichen-index --pruefen` = 0 ; `messung-schalter-manifest --pruefen` = 0 ; build factice (toutes VITE_SUPABASE_* = faux) rc 0, 167 assets, 0 hôte réel
+(`bank.supabase.co` = littéral d'une liste de garde, déjà dans n) ; paie : aucun chemin touché ; épinglés : 0 ; lookbehind : 0 ; `<select>` : 0.
+Clé AUS : prouvée par le banc AUS du lot (rendu/sortie à l'octet), cité par lot.
+
+### Paquet 1
+
+| lot | branche @ sha | commits (cherry-pick -x) | dépend de | bancs (UTC = Berlin) | conflits / notes | ordre de pose |
+|---|---|---|---|---|---|---|
+| audit-reste (#1) | c2-int-audit-reste-1219 @bbb7ff732e | 6fc8265c8a | — | audit-reste-1219 21/21 (dont « clé AUS : mêmes lignes », « clé AUS : aucune marque »), terrain-1218 25/25 | union : V2Vergleich garde `trancheVergleichDazu` (n) + `mitBerichtZeile` ; V2TerrainMa garde le retrait A59 de `bestaetigung/logic.js` (chaîne vers la paie) + `ArbeitsstandMarke` ; fichenIndex régénéré ; `ressourcen/kalender.js` déjà dans n | 1 |
+| langue (#2) | c2-int-langue-1219 @9b2f94d255 | 6697356a37 | — | c2-langue/pruefen.test 12/12, `pruefen.mjs` 108 fichiers 0 faute, pilot-profil-1219 27/27, a31-pilot-daten 20/20 | propre ; V2LageVoll déjà dans n ; seul changement d'app : guillemets „…“ d'un texte Rückweg (profilSchalter) | 2 |
+| montages (#4) | c2-int-montages-1219 @7cd71a8bd9 | b64f7bc5ef | — | maxalter-heiss-browser 1/1 ; maxalter-band 3/4 : **rouge préexistant de n** (même assertion « 84 lignes », QuellenBand = 100 lignes non vides dans n après A61) | zone v2/anschluss : cherry-pick NET (aucun conflit) ; le rouge n'est pas corrigé (zone interdite) → BESOIN C1/propriétaire A61 | 3 |
+| solveur-schnell (#11) + perf (#6) | c2-int-solveur-schnell-1219 @77b7c5352a | b233e7a9f3, 059a6eb9b8, + partie de 5a385863f5 | — | suchen-schnell-1219 6/6 (égalité AN/AUS à l'octet, 200 mondes), loeser-1218, gesamt-modell-1218, vertraege-16-3, ziel/reinheit 22/22, szenario | perf (WIP sans fiche ni banc) est la base de solveur-schnell : un seul lot. Sans 5a385863f5, ziel/reinheit rouge (suchenSchnell.js) et fiche perf sans **Rückweg** : leurs 2 hunks pris (le reste de 5a385863f5 = I138) ; registres régénérés | 4 |
+| solveur (#18) | c2-int-solveur-1219 @b6513e478f | 3e1f7fa80c, f305dd718c, + partie de 5a385863f5 | solveur-schnell (gesamt.js) | praeferenz-rang-1219 406/406, modell-ressourcen-1219 9/9, loeser, gesamt-modell, ziel/reinheit 23/23, vertraege-16-3, architektur-16-1-2 97/97 | arête §1b ziel → modell (hunk de 5a385863f5, posé à la main : contexte de n différent) | 5 |
+
 ## I138 (fenêtre C2-LANGSAM-GETEILT 2 : bancs, gardes, relectures)
 
 ### Paquet 1 (19.12)
