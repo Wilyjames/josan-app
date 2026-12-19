@@ -1,4 +1,4 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 2, C : 29, D : 47 (dont assemblage natif : 44) ; http neutre (hors classes) : 2
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 252, B : 2, C : 30, D : 47 (dont assemblage natif : 44) ; http neutre (hors classes) : 2
 # A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms)
 # LIMITE : détection statique ; une racine calculée à l'exécution est classée B (indécidable)
 ## A
@@ -286,6 +286,7 @@ src/components/__tests__/r9-hf4-zahlfeld-paie.test.js
 src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js
 src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js
 src/modules/planspiel1215/__tests__/maquette-sichtbar-1218.test.js
+src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js
 src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js
 ## D
 src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js

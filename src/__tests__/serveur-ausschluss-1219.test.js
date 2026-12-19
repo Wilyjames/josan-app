@@ -1,6 +1,9 @@
 // K-SERVEUR-BOUCHON (ordre n°52 de COORD2) — GARDE : la liste des bancs qui créent un serveur est RECALCULÉE à chaque passage
 // (scripts/serveur-ausschluss-1219.mjs, graphe d'imports + arêtes « processus »), jamais figée.
-//  ① pas de dérive : docs/c3/serveur-bouchon-1219-bancs.txt = classement recalculé ; scripts/serveur-ausschluss-1219.json = B + D.
+//  ① pas de dérive : docs/c3/serveur-bouchon-1219-bancs.txt = classement recalculé ; scripts/serveur-ausschluss-1219.json = TOUS les
+//     bancs à serveur (A, B, C, D, N) moins les exceptions PROUVÉES (AUSNAHMEN : optimizeDeps coupé en littéral, mesuré par le banc) — COORD3 23:10Z.
+//  ⑤ chaque nom de la section UNION de la liste du bus (copie docs/c3/BANCS-SERVEUR-VITE-1219.txt) présent dans l'arbre est dans le json
+//     ou une exception prouvée, sinon ROUGE avec le nom ; contre-épreuve : le json sans la classe A → ROUGE.
 //     Un banc-serveur NOUVEAU qui n'est pas (A) apparaît dans le recalcul sans être nommé → ROUGE (NON PROUVÉ, à nommer).
 //  ② chaque banc-serveur est (A) prouvé, ou NOMMÉ : (B)/(D) dans la liste NON PROUVÉ (serveur sans bouchon, n°52), (C) dans la liste
 //     K-WACHE-FILS (noms seulement).
@@ -15,7 +18,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { klassieren, ausTxt, txtAus, jsonAus, ausschluss, LISTE_TXT, LISTE_JSON } from "../../scripts/serveur-ausschluss-1219.mjs";
+import { klassieren, ausTxt, txtAus, jsonAus, ausschluss, LISTE_TXT, LISTE_JSON, AUSNAHMEN, ausnahmeBeweis } from "../../scripts/serveur-ausschluss-1219.mjs";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const TXT = fs.readFileSync(path.join(WURZEL, LISTE_TXT), "utf8");
@@ -41,7 +44,7 @@ function auswahl() {
   return new Set(JSON.parse(fs.readFileSync(j, "utf8")).map((x) => path.relative(WURZEL, x.file).split(path.sep).join("/")));
 }
 
-describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anzahl} bancs hors suite (classes B et D)`, () => {
+describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anzahl} bancs hors suite (tous les bancs à serveur, moins les exceptions prouvées)`, () => {
   it("④ vitest ne les sélectionne pas par défaut (vite.config.js lit la liste) ; les bancs (A) et les témoins, si", () => {
     const cfg = fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8");
     expect(cfg).toContain("...JSON.parse(fs.readFileSync(new URL('./scripts/serveur-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,");
@@ -54,7 +57,7 @@ describe(`NON PROUVÉ (serveur sans bouchon, n°52) : ${JSON.parse(JSON_ROH).anz
 });
 
 describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun banc-serveur non prouvé caché", () => {
-  it("① pas de dérive : la liste versionnée = le classement recalculé ; la liste d'exclusion = B + D", () => {
+  it("① pas de dérive : la liste versionnée = le classement recalculé ; la liste d'exclusion = A+B+C+D+N moins les exceptions prouvées", () => {
     const neu = k();
     const nichtGenannt = ["B", "C", "D"].flatMap((c) => neu[c].filter((f) => !GELISTET[c].includes(f)).map((f) => `${c} ${f}`));
     expect(nichtGenannt, "banc-serveur NOUVEAU sans bouchon prouvé : NON PROUVÉ, à nommer (--graphe)").toEqual([]);
@@ -63,17 +66,41 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     expect(JSON.parse(JSON_ROH).pfade).toEqual(ausschluss(neu));
   }, 240000);
 
-  it("② chaque banc-serveur est (A), ou nommé : B/D NON PROUVÉ (exclus), C K-WACHE-FILS ; aucun banc dans deux classes", () => {
+  it("② chaque banc-serveur est dans la liste d'exclusion, sauf une exception PROUVÉE ; aucun banc dans deux classes", () => {
     const neu = k(); const ex = new Set(JSON.parse(JSON_ROH).pfade);
-    for (const f of neu.alle) {
-      const c = ["A", "B", "C", "D"].filter((x) => neu[x].includes(f));
+    for (const f of [...neu.alle, ...neu.N]) {
+      const c = ["A", "B", "C", "D", "N"].filter((x) => neu[x].includes(f));
       expect(c.length, f).toBe(1);
-      if (c[0] === "B" || c[0] === "D") expect(ex.has(f), f).toBe(true);
-      else expect(ex.has(f), f).toBe(false);
+      expect(ex.has(f) || AUSNAHMEN.includes(f), `${c[0]} ${f}`).toBe(true);
     }
+    for (const f of AUSNAHMEN) {   // chaque exception : banc à serveur, hors liste, réglage littéral + mesure de la config effective présents 1 fois
+      expect(neu.alle.includes(f), f).toBe(true);
+      expect(ex.has(f), f).toBe(false);
+      expect(ausnahmeBeweis(fs.readFileSync(path.join(WURZEL, f), "utf8")), f).toBe(true);
+    }
+    expect(ausnahmeBeweis("rien")).toBe(false);   // témoin
     expect(neu.A).toContain("src/__tests__/serveur-bouchon-1219.test.js");
     expect(neu.alle).not.toContain("src/__tests__/serveur-ausschluss-1219.test.js");
   }, 240000);
+
+  it("⑤ liste du bus (UNION, COORD3 23:10Z) : chaque nom présent dans l'arbre est exclu ou exception prouvée ; les 3 (A) que l'outil natif ne voit pas sont exclus ; contre-épreuve : sans la classe A → ROUGE", () => {
+    const bus = fs.readFileSync(path.join(WURZEL, "docs/c3/BANCS-SERVEUR-VITE-1219.txt"), "utf8").split("\n");
+    const sek = {}; let s0 = null;
+    for (const l of bus) { const h = /^## (\S+)/.exec(l); if (h) { s0 = h[1]; sek[s0] = []; continue; } if (s0 && l.trim() && !l.startsWith("#")) sek[s0].push(l.trim()); }
+    expect(sek.UNION.length).toBeGreaterThan(300);
+    const da = sek.UNION.filter((f) => fs.existsSync(path.join(WURZEL, f)));
+    const pruefe = (pfade) => { const ex = new Set(pfade); return da.filter((f) => !ex.has(f) && !AUSNAHMEN.includes(f)); };
+    const pfade = JSON.parse(JSON_ROH).pfade;
+    expect(pruefe(pfade), "noms du bus ni exclus ni exception prouvée").toEqual([]);
+    for (const n of ["src/__tests__/mod-rev-ma-design-1111/p002-ist-formular-schliesst.test.js", "src/__tests__/mod-rev-ma-design-1111/p002-zeiten-erfassen-ziel.test.js", "src/__tests__/nuit-1121-ma/teamfil-anhang-doppeltipp.test.js"]) {
+      expect(fs.existsSync(path.join(WURZEL, n)), n).toBe(true);
+      expect(pfade, n).toContain(n);
+    }
+    const ohneA = pfade.filter((f) => !GELISTET.A.includes(f));   // contre-épreuve : la classe A retirée du json
+    const rot = pruefe(ohneA);
+    expect(rot.length).toBeGreaterThan(200);
+    expect(() => expect(rot).toEqual([])).toThrow();
+  });
 
   it("③ (A) prouvé : vite.config.js monte paieBouchonVite, actif sous vitest ; la contre-épreuve existe (bouchon + mutant)", () => {
     const cfg = fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8");
@@ -117,6 +144,6 @@ describe("n°52 — bancs qui créent un serveur : classement recalculé, aucun 
     // un banc-serveur NOUVEAU sans bouchon, absent d'une liste « figée » d'hier → nommé NON PROUVÉ par l'écart, jamais accepté
     const gestern = { ...r, B: r.B.filter((f) => f !== "t/b-false.test.js") };
     expect(r.B.filter((f) => !gestern.B.includes(f))).toEqual(["t/b-false.test.js"]);
-    expect(ausschluss(r)).toEqual(["t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js", "t/d-dist.test.js", "t/d-natif.test.js"]);
+    expect(ausschluss(r)).toEqual(["t/a-inline.test.js", "t/a-repo.test.js", "t/a-standard.test.js", "t/b-false.test.js", "t/b-fremd.test.js", "t/b-hilfe.test.js", "t/c-fils.test.js", "t/d-dist.test.js", "t/d-natif.test.js", "t/n-neutre.test.js"]);   // COORD3 23:10Z : toutes les classes
   });
 });

@@ -3,7 +3,7 @@
 //  d'exclusion des bancs NON CONFORMES. Même mécanisme que scripts/pglite-ausschluss-1219.mjs (liste générée, lue par
 //  vite.config.js test.exclude), dans un fichier À PART (précision COORD3 21:20Z). Générée, jamais écrite à la main :
 //    node --import <wache> scripts/serveur-ausschluss-1219.mjs --graphe   → docs/c3/serveur-bouchon-1219-bancs.txt (classement)
-//    node --import <wache> scripts/serveur-ausschluss-1219.mjs            → scripts/serveur-ausschluss-1219.json (B + D, depuis le .txt)
+//    node --import <wache> scripts/serveur-ausschluss-1219.mjs            → scripts/serveur-ausschluss-1219.json (A+B+C+D+N moins AUSNAHMEN, depuis le .txt)
 //    node --import <wache> scripts/serveur-ausschluss-1219.mjs --pruefen  → rc 0 si .txt = classement ET .json = .txt ; sinon rc 1
 //  Garde de paie : la liste des fichiers vient de dateien() (git ls-files, pathspec n°47, positifs de 1er niveau) ; un nom de paie
 //  est écarté PAR LE NOM avant toute lecture (PAIE_NAME). Ne lance AUCUN banc, ne crée aucun serveur. Lancé sous la wache.
@@ -118,6 +118,36 @@ const NATIF = /\bfrom\s*["'](?:rolldown|esbuild|rollup)["']|\bimport\(\s*["'](?:
 const FILS = /\b(?:execFileSync|spawnSync|execSync|execFile|exec|spawn|fork)\s*\(/g;
 const FILS_SERVEUR = /["'`](?:[^"'`]*\/)?(?:vite|npx)(?:\.js|\.cmd)?["'`]|["'`]npm["'`]|npm\s+run\s+(?:dev|preview|serve)|\bvite\s+(?:dev|preview|serve)\b|node_modules\/\.bin\/vite\b|vite\/bin\/vite/;
 
+// COORD3 23:10Z (D5) — ARÊTE « PROCESSUS » PAR UNE FONCTION D'EMBALLAGE : un fichier qui lance node (process.execPath ou "node")
+// dans une fonction (const X = (…) => exec*(…) ; function X(…) { … exec*(…) … }) reçoit une arête vers chaque fichier du dépôt dont
+// le chemin est nommé en littéral dans un APPEL de cette fonction (ex. lauf(["scripts/x.mjs", …]) → execFileSync(process.execPath, args)).
+// Complète prozessZiele (appel direct de exec*/spawn*/fork) ; un chemin seulement listé (sans appel de l'emballage) ne compte pas.
+const LIT_PFAD = /["'`]((?:\.{1,2}\/|(?:src|scripts|tests|docs)\/)[^"'`\s$]+?\.(?:m?js|cjs|jsx|tsx?))["'`]/g;
+const LANCEUR = /\b(?:execFileSync|spawnSync|execSync|execFile|spawn|fork)\s*\(/;
+export function loseProzessZiele(f, src, set) {
+  const code = codeZeilen(src); const text = code.join("\n");
+  if (!(LANCEUR.test(text) && /process\.execPath|["'`]node["'`]/.test(text))) return [];
+  const huellen = new Set();
+  for (const m of text.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/g)) {
+    const rumpf = text.slice(m.index + m[0].length, m.index + m[0].length + 600);
+    const ende = rumpf.search(/\n(?:const|let|var|function|export|describe|it)\b/);
+    if (LANCEUR.test(ende >= 0 ? rumpf.slice(0, ende) : rumpf)) huellen.add(m[1]);
+  }
+  for (const m of text.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{/g)) {
+    const rumpf = klammer(text, m.index + m[0].length - 1);
+    if (LANCEUR.test(rumpf)) huellen.add(m[1]);
+  }
+  const z = new Set();
+  for (const h of huellen) for (const m of text.matchAll(new RegExp(`(?<![\\w$.])${h.replace(/[$]/g, "\\$")}\\s*\\(`, "g"))) {
+    for (const p of klammer(text, m.index + m[0].length - 1).matchAll(LIT_PFAD)) {
+      const s0 = p[1];
+      const kand = s0.startsWith(".") ? [path.posix.normalize(path.posix.join(path.posix.dirname(f), s0))] : [path.posix.normalize(s0), path.posix.normalize(path.posix.join(path.posix.dirname(f), s0))];
+      const t = kand.find((k) => set.has(k)); if (t && t !== f && !PAIE_NAME(t)) z.add(t);
+    }
+  }
+  return [...z];
+}
+
 /** Les appels serveur d'un fichier : [{ art: "A"|"B"|"D"|"N", detail }] et lance-t-il un serveur fils directement ? */
 export function serveurAufrufe(src, f = "") {
   const text = codeZeilen(src).join("\n");
@@ -155,7 +185,7 @@ export function klassieren(wurzel = WURZEL, liste = dateien(wurzel)) {
     const src = fs.readFileSync(path.join(wurzel, f), "utf8");
     const d = []; for (const m of src.matchAll(SPEZ)) { const z = aufloesen(f, m[1]); if (z && !PAIE_NAME(z)) d.push(z); }
     deps.set(f, d);
-    if (/createServer|spawn|exec|fork/.test(src)) { eigen.set(f, serveurAufrufe(src, f)); pdeps.set(f, prozessZiele(f, src, set)); }
+    if (/createServer|spawn|exec|fork/.test(src)) { eigen.set(f, serveurAufrufe(src, f)); pdeps.set(f, [...new Set([...prozessZiele(f, src, set), ...loseProzessZiele(f, src, set)])]); }
     if (NATIF.test(codeZeilen(src).join("\n"))) natifDatei.add(f);
   }
   // fermeture d'imports (mémo) : l'ensemble des fichiers atteints par imports relatifs
@@ -197,9 +227,20 @@ export const ausTxt = (txt) => {
   for (const l of String(txt).split("\n").map((x) => x.trim())) { const h = /^## ([ABCDN]|Dnatif)$/.exec(l); if (h) { k = h[1]; continue; } if (l && !l.startsWith("#") && k) K[k].push(l); }
   return K;
 };
-/** La liste d'exclusion : B + D (triée, sans doublon). */
-export const ausschluss = (K) => [...new Set([...K.B, ...K.D])].sort();
-export const jsonAus = (pfade) => `${JSON.stringify({ regel: "n°52 — NON PROUVÉ (serveur sans bouchon, n°52) : hors suite par défaut", quelle: LISTE_TXT, anzahl: pfade.length, pfade }, null, 1)}\n`;
+// COORD3 23:10Z (D4/D5) : TOUS les bancs à serveur sortent de la suite par défaut (A, B, C, D, N : le scan / pré-assemblage de
+// dépendances de vite lit l'app en NATIF, hors wache ; un serveur http est exclu aussi, par prudence). Seule exception : un banc dont la
+// config EFFECTIVE fixe optimizeDeps { noDiscovery: true, entries: [], include: [] }, prouvé banc par banc (liste fermée ci-dessous,
+// chaque entrée vérifiée par ausnahmeBeweis : le littéral du réglage ET le cas de banc qui mesure la config effective).
+export const AUSNAHMEN = Object.freeze(["src/__tests__/serveur-bouchon-1219.test.js"]);
+export const AUSNAHME_BEWEIS = Object.freeze([
+  'config: { order: "post", handler(c) { c.optimizeDeps = { ...(c.optimizeDeps || {}), noDiscovery: true, include: [], entries: [] }; } }',
+  "⑩ RÈGLE NATIF (ii) : aucun pré-assemblage natif dans ces serveurs",
+  "expect(od.noDiscovery, dir).toBe(true);", "expect(od.include || [], dir).toEqual([]);", "expect(od.entries || [], dir).toEqual([]);",
+]);
+/** L'exception est-elle prouvée dans ce texte de banc ? (chaque morceau présent EXACTEMENT 1 fois) */
+export const ausnahmeBeweis = (text) => AUSNAHME_BEWEIS.every((b) => String(text).split(b).length - 1 === 1);
+export const ausschluss = (K) => [...new Set([...K.A, ...K.B, ...K.C, ...K.D, ...K.N])].filter((f) => !AUSNAHMEN.includes(f)).sort();
+export const jsonAus = (pfade) => `${JSON.stringify({ regel: "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)", quelle: LISTE_TXT, anzahl: pfade.length, pfade }, null, 1)}\n`;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2);
