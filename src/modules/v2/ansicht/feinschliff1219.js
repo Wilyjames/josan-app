@@ -35,7 +35,7 @@ export const FEIN_REGELN = Object.freeze([
   // D4 + D5 — téléphone avec barre du bas, sur les ÉCRANS V2 seulement : le bas du contenu = barre + bouton J + zone sûre ;
   //   le bouton J reste DANS la barre (en mode téléphone premium, html[data-tel-premium], une place lui est réservée à droite).
   `@media (max-width:38.75rem){${SEITE} .content{padding-bottom:calc(var(--mobbar-raum,4.5rem) + 3.75rem + env(safe-area-inset-bottom,0rem))!important}}`,
-  `@media (max-width:38.75rem){html ${SEITE}:has(.mobbar) .jd-knopf.jd-knopf.jd-knopf{bottom:calc(env(safe-area-inset-bottom,0rem) + .5rem);width:2.75rem;height:2.75rem}}`,
+  `@media (max-width:38.75rem){html ${SEITE}:has(.mobbar) .jd-knopf.jd-knopf.jd-knopf{bottom:calc(env(safe-area-inset-bottom,0rem) + .5rem);width:2.75rem;height:2.75rem;z-index:41}}`,
   `@media (max-width:38.75rem){html[data-tel-premium] ${SEITE}:has(.jd-knopf) .mobbar.mobbar{padding-right:calc(2.75rem + 1rem + env(safe-area-inset-right,0rem))}}`,
   `@media (max-width:38.75rem){html ${SEITE} .jd-knopf .jd-zahl.jd-zahl{top:-.375rem;right:-.25rem}}`,
   // D4 tablette et bureau (≥ 38.8125rem ; ordre du Chef « le CSS au niveau ordinateur aussi »), écrans V2 seulement : J flotte
