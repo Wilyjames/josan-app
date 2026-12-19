@@ -282,8 +282,9 @@ for (const name of String(arg("schirme", "")).split("|").filter(Boolean)) {
   let tS = T(); let ok = await klick(label);
   if (stufen[0].sel) { bereitMs = await warte(stufen[0].sel, tS); schritte.push({ t: label, ms: bereitMs }); }
   for (const w of weiter) {
-    if (/^pause:\d+$/.test(w.t)) { await page.waitForTimeout(Number(w.t.slice(6))); continue; }   // VITESSE 4 : « pause:<ms> » = la personne lit l'écran avant le clic suivant
-    if (!stufen[stufen.indexOf(w) - 1].sel && !/^pause:/.test(stufen[stufen.indexOf(w) - 1].t)) { await page.waitForTimeout(300); await ruhe(1500, 60000); }
+    if (/^pause:\d+$/.test(w.t)) { await page.waitForTimeout(Number(w.t.slice(6))); continue; }
+    if (/^hover:/.test(w.t)) { tS = T(); try { await page.hover(`[data-geste="${w.t.slice(6)}"]`, { timeout: 10000 }); } catch { ok = false; } continue; }   // VITESSE 4 : « hover:<geste> » = la souris passe sur le bouton (pointerover) avant le clic   // VITESSE 4 : « pause:<ms> » = la personne lit l'écran avant le clic suivant
+    if (!stufen[stufen.indexOf(w) - 1].sel && !/^(pause|hover):/.test(stufen[stufen.indexOf(w) - 1].t)) { await page.waitForTimeout(300); await ruhe(1500, 60000); }
     if (w.t !== "-") { tS = T(); ok = ok && await klick(w.t); }   // « -@<css> » : pas de clic, on attend <css> depuis l'étape précédente
     if (w.sel) { bereitMs = await warte(w.sel, tS); schritte.push({ t: w.t, ms: bereitMs }); }
   }
