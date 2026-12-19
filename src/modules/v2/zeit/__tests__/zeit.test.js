@@ -322,6 +322,7 @@ describe("pureté, paie, AUS", () => {
     "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"], "src/lib/v2Zufuhr.js": ["anschluss/werkzeugTor.js", "anschluss/zusatz.js"],   // concept:v2_ecran_wochenplan_1217 ; A61 (C) : la Zufuhr de QuellenBand, hors V2
     "src/modules/planspiel1215/host/PlanspielTor.jsx": ["ansicht/stadt/stadtHost.jsx"],   // concept:v2_ecran_stadt_1217
     "src/modules/ma-design/MaHeute.jsx": ["ansicht/terrain/V2TerrainMa.jsx"],   // V2-TERRAIN (AUS : rien rendu, rien lu)
+    "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": ["ansicht/fahrgemeinschaft/FgEcht.jsx", "ansicht/fahrgemeinschaft/fgEcht.js"],   // I167c/03 (R58, concept:v2_fg_echt_1219 AUS : fgEchtLesen rend { aus: true }, FgEcht rend null) ; hôte autorisé I167e
     "src/modules/signale1216/anbindung.js": ["anschluss/signaleTor.js"],   // concept:v2_signale_1218 (AUS : [])
     "src/lib/assistent/wissen/stellen.js": ["anschluss/assistent.js", "anschluss/schalter.js"],   // V2-RACCORD assistent (v2AssistentAn, AUS : rien)
     "src/modules/tagesbericht/v2BueroRelais.js": ["anschluss/appStand.js"],   /* RACCORD A52 (b) : concept:v2_buero_listen_1219 (AUS : import() jamais exécuté, rien de déposé) */

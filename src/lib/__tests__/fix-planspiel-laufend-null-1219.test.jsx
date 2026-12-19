@@ -4,6 +4,7 @@
 // ② AN (+ fix:planspiel_null_1218 AN), intérieurs sans source (tous les domaines, chefin) : plus aucun « 0 laufend ».
 // ③ AN, sources toutes lues : un vrai « 0 laufend » reste 0 ; une ligne avec des objets garde son nombre.
 // ④ gardes : ni paie, ni supabase, ni écriture. DONNÉES INVENTÉES.
+import "../../__tests__/c2-vsk-1219/_ohnePaie.js";   // I170c (C2) : EN PREMIER — la paie remplacée par des attrappes, jamais lue (banc prouvable sous paie-garde.wache)
 import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,7 +20,7 @@ import InnenAnsicht from "../../modules/planspiel1215/lesen/innen/ansicht/InnenA
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const VIEW = "src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx";
-const VUE_BASIS = "39289e771c";   // FUSION hotfix-planspiel-1219 (COORD 07:25Z) : avant, la prod 0cfa530676 ; la vue de PLANSPIEL-2 (39289e771c) y ajoute 6 lignes — la règle de ① reste entière (même nombre de lignes, une seule ligne complétée + son import)
+const VUE_BASIS = "a76c7c27e9";   // ESSAI POSE N (COORD2 11:45Z) : la vue de l'essai AVANT laufend-null (fusion 188, même 488 lignes : elle porte déjà le lot planspiel:ablauf_innen_1218, 69fbf7081e, +9 lignes AblaufListe onZiel/ablaufZiel, et les 6 lignes de PLANSPIEL-2 39289e771c). La règle de ① reste entière : même nombre de lignes, une seule ligne complétée + son import. Avant : FUSION hotfix-planspiel-1219 (COORD 07:25Z) : avant, la prod 0cfa530676 ; la vue de PLANSPIEL-2 (39289e771c) y ajoute 6 lignes — la règle de ① reste entière (même nombre de lignes, une seule ligne complétée + son import)
 const text = (html) => html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const nullLaufend = (t) => (t.match(/(?:^|[^\d,.:/-])0 laufend/g) || []).length;
 const karte = (k) => schalterLeserSetzen(() => k);

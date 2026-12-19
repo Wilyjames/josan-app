@@ -5,7 +5,7 @@
 //  ③ concept 4.2 N28 · pièce reçue, association confirmée, contrôle, acceptation.
 //  Données INVENTÉES.
 // ============================================================
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète + tout chemin contenant « lohn » (casse ignorée : LohnAusgleichHinweis.jsx), AVANT toute lecture
