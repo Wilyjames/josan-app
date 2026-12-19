@@ -21,7 +21,7 @@ Plafond fixe : 2 (`PROJEKTE_HOECHST`, recopié et vérifié par banc de concorda
 
 ## Ce que la clé ne fait PAS
 - Ne touche aucun autre domaine (même verdict clé AN et AUS, banc).
-- **Lohn : immer Stufe 1, menschlich** — inchangé, lu avant tout (aucun fichier de paie lu).
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Lohn : immer Stufe 1, menschlich — inchangé, lu avant tout (aucun fichier de paie lu).
 - N'écrit rien : le contrôle reste en lecture seule.
 
 ## Bancs (UTC et Europe/Berlin)
