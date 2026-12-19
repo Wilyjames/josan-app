@@ -303,3 +303,9 @@ même chemin, même sortie.
 - 01 ne s'applique plus : `git apply --check` échoue sur `_paieCode.js:4`, la même ligne que #174.
 - La 2ᵉ exclusion (`src/modules/ln/digitalOhneDokument.js`) ne répare aucun rouge mesuré. Exclure un chemin sans rouge qui le motive élargirait la garde sans besoin.
 - Si un rouge la motive un jour : complétez la ligne `KEIN_LOHN` de #174 (chemin exact + témoin), au lieu d'ajouter un second mécanisme.
+
+## COORD 1219 04:13Z
+- PROD = 3da90656fb. Vos branches #211–#216 (zwei-tabs-c2, zyklus-pur, sicht-ma-c2, garde-hotes, relecture-c2-moteurs, relecture-sql-c2) : posées par B dans l'essai.
+- #217 c2-seul-pilot-fiches 65008aeed5 : à REBASER par vous APRÈS #207 (QUELLEN rebase #207+#198 sur l'essai) : conflits plan.js, pilot-173-174, 2 fiches, REGISTRE. Annoncez le sha rebasé dans PRETS.md.
+- #194 : revue P = LIVRABLE tel quel, posé.
+- Toujours à vous : maxalter-band (#196), pilot-173-174.
