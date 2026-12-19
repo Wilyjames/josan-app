@@ -7,7 +7,9 @@
 //  écrans cherchent la personne PAR LE NOM :
 //   · la bande et le tiroir Zwilling du MA (raccord7/MaZwilling.jsx, « Nächste Schicht ») ;
 //   · zwillingMa/quellen.js (« Schicht bestätigen » : les listes de la porte de confirmation reprises telles quelles) ;
-//   · « Dein Stand » (maHeute/components/DeinStand.jsx : Schicht, Unterkunft en repli par le nom, Fahrgemeinschaft).
+//   · « Dein Stand » (maHeute/components/DeinStand.jsx : Schicht, Unterkunft en repli par le nom, Fahrgemeinschaft) ;
+//   · Tank : la liste des Schichten de la demande (kraftstoff/hooks.js#useMeineSchichten, par le nom seul) et le trajet planifié
+//     (kraftstoff/verbrauchSchaetzung.js#planFahrten, id OU nom) — KraftstoffPlanHinweis chiffrait le trajet de l'homonyme.
 //  La règle est celle de M8 (maHeute/logic.js `meineSchicht`, clé maheute:homonym_maid_1121) : quand la ligne ET le compte
 //  portent un id, l'id seul décide ; sans id d'un côté, le nom, comme avant. Une ligne sans id n'est jamais retirée.
 //  AUS : chaque fonction rend son entrée telle quelle (même référence) — l'écran d'avant à l'octet.
@@ -27,6 +29,18 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 export function fremdeId(zeileId, meId) {
   const a = txt(zeileId), b = txt(meId);
   return !!a && !!b && a !== b;
+}
+
+/** Un Einsatz d'une autre fiche ? (AN seulement ; la case ET le compte portent un id, et ils diffèrent) */
+export function fremderEinsatz(e, meId, an = nurIchAn()) {
+  return !!an && !!e && fremdeId(e.maId, meId);
+}
+
+/** La fiche d'un Einsatz dans une liste de Mitarbeiter : AN et case avec id → l'id seul ; sinon la règle d'avant (id ou nom). */
+export function ficheDesEinsatzes(mitarbeiter, e, an = nurIchAn()) {
+  const liste = Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  if (an && e && txt(e.maId)) return liste.find((x) => x && txt(x.id) === txt(e.maId)) || null;
+  return liste.find((x) => x && ((e.maId && x.id === e.maId) || gleicherName(x.name, e.name))) || null;
 }
 
 /** Des Einsätze (nextShifts, listes de confirmation) : sans ceux d'une autre fiche. AUS ou sans id du compte : tels quels. */

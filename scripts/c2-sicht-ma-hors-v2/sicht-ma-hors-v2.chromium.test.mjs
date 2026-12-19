@@ -55,8 +55,14 @@ import MaZwilling from "src/modules/zwillingRegler/raccord7/MaZwilling.jsx";
 import { KraftstoffPlanHinweis, PlanHinweisZeile } from "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx";
 import { eigeneAnfrageHinweis, planFahrtVon } from "src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js";
 import { v2TerrainLeitungDazu } from "src/modules/v2/ansicht/terrain/V2TerrainLeitung.jsx";
+import { distanzSchluessel, MATRIX_ART } from "src/modules/einsatzsteuerung/logic.js";
+import { weekEinsaetze } from "src/lib/woche.js";   // exécuté dans la scène (ids des Schichten), jamais lu
 ${WELT_QUELLE}
 const ZEIT = new Date("${UHR}");
+// la matrice des distances (domicile d'Anna → chantiers), par la vraie clé de la matrice
+VORAB.push([["einsatzsteuerung", "distanzmatrix"], Object.fromEntries([[KF_ADR.nord, 3.5], [KF_ADR.ost, 150]].map(([nach, km]) =>
+  [distanzSchluessel({ art: MATRIX_ART.MA_BAU, von: HEIM, nach }), { km, lage: "gemessen", quelle: "banc" }]))]);
+const KF_ID = (maId) => (weekEinsaetze(KFWOCHE).find((e) => e && e.maId === maId) || {}).id || "";
 const HOST = (k) => h("div", { "data-anker": "ma.heute.host" }, "Heute · " + SELBST.name, k);
 const SZENEN = {
   mzPlatz: (nurLesen) => HOST(h(MeinZwillingPlatz, { nurLesen })),
@@ -64,7 +70,10 @@ const SZENEN = {
   deinStand: (nurLesen) => HOST(maEinfachAn() && !nurLesen && h(DeinStandKette, { q: { ...Q, nurLesen }, name: SELBST.name, zeit: ZEIT, lage: LAGE, zurUnterschrift: { gemessen: true, liste: [] },
     aushaenge: [], fgListe: FG, jetzt: JETZT, nurLesen })),
   maZwilling: (nurLesen) => HOST(h(MaZwilling, { daten: Q.data, me: { ...SELBST }, name: SELBST.name, nurLesen })),
-  kfHinweis: () => HOST(h(KraftstoffPlanHinweis, { me: { ...SELBST }, name: SELBST.name, sd: SD, schichtId: "s-fr", vorschlag: 13 })),
+  // le VRAI composant (Tank → KraftstoffAnfrage), sur SA Schicht du vendredi : useMeineWoche → wochenVerbrauch → planFahrtVon
+  kfHinweis: () => HOST(h(KraftstoffPlanHinweis, { me: { ...SELBST, start: HEIM }, name: SELBST.name, sd: SD, schichtId: KF_ID(SELBST.id), vorschlag: 1 })),
+  // relevé (pas d'assertion) : la même ligne si la demande portait la Schicht de l'HOMONYME (même nom)
+  kfHinweisHomonym: () => HOST(h(KraftstoffPlanHinweis, { me: { ...SELBST, start: HEIM }, name: SELBST.name, sd: SD, schichtId: KF_ID(HOMONYM.id), vorschlag: 1 })),
   // la même ligne, sur les trajets chiffrés piégés (ceux de Bruno et de l'homonyme à côté du sien)
   kfZeile: () => HOST(h(PlanHinweisZeile, { h: eigeneAnfrageHinweis({ plan: planFahrtVon("s-fr", FAHRTEN), vorschlag: 13, schwelleProzent: 10 }) })),
   // contre-épreuve : le MÊME monde rendu côté Büro
@@ -96,15 +105,15 @@ window.__zeigen = async (szene, cles, anker, drole, nurLesen) => {
 
 const ANKER = {
   mzPlatz: '[data-anker="mein-zwilling-ma"]', deinStand: '[data-anker="dein-stand"]', maZwilling: '[data-anker="zwilling.ma-band"]',
-  kfHinweis: '[data-anker="zwilling.kf-plan-vorschlag"]', kfZeile: '[data-anker="zwilling.kf-plan-vorschlag"]', bueroWelt: '[data-anker="buero.welt"]',
+  kfHinweis: '[data-anker="zwilling.kf-plan-vorschlag"]', kfHinweisHomonym: '[data-anker="zwilling.kf-plan-vorschlag"]', kfZeile: '[data-anker="zwilling.kf-plan-vorschlag"]', bueroWelt: '[data-anker="buero.welt"]',
 };
 // où chaque écran DOIT être monté (non vide) : réglage → écrans. Ailleurs, sa clé est éteinte ou il cède la place.
 const MONTE = {
-  prod: ["maZwilling", "kfZeile"],
-  c2: ["maZwilling", "kfZeile"],
-  "c2+mz": ["mzPlatz", "maZwilling", "kfZeile"],
-  "c2+einfach": ["deinStand", "kfZeile"],
-  "c2+sichtbar": ["deinStand", "kfZeile"],
+  prod: ["maZwilling", "kfZeile", "kfHinweis"],
+  c2: ["maZwilling", "kfZeile", "kfHinweis"],
+  "c2+mz": ["mzPlatz", "maZwilling", "kfZeile", "kfHinweis"],
+  "c2+einfach": ["deinStand", "kfZeile", "kfHinweis"],
+  "c2+sichtbar": ["deinStand", "kfZeile", "kfHinweis"],
 };
 const NIE = { "c2+einfach": ["mzPlatz", "maZwilling"], "c2+sichtbar": ["mzPlatz", "maZwilling"], prod: ["mzPlatz", "deinStand"], c2: ["mzPlatz", "deinStand"], "c2+mz": ["deinStand"] };
 const MA_SCHIRME = ["mzPlatz", "deinStand", "maZwilling", "kfHinweis", "kfZeile"];
@@ -193,6 +202,24 @@ describe("C2-SICHT-MA-HORS-V2 · les 4 règles du Chef, écrans Mitarbeiter hors
       expect(v.motif, "motif vu côté Büro").toBeTruthy();
       expect(v.ville, "ville vue côté Büro").toBeTruthy();
       expect(v.autre, "autre personne vue côté Büro").toBeTruthy();
+    });
+  }, 120000);
+
+  it("⑤ KraftstoffPlanHinweis (vrai composant) : SON trajet (1,06 €) ; la Schicht de l'HOMONYME : AUS chiffrée (fuite figée), AN plus rien", async () => {
+    await mitSeite(390, async (zeigen) => {
+      const r = await zeigen("kfHinweis", R.prod, "mitarbeiter");
+      expect(r.monte, "ligne montée").toBe(true);
+      expect(r.ankerText).toMatch(/Geplanter Weg: 1,06\s?€/);
+      // AUS (l'app d'aujourd'hui) : planFahrten (verbrauchSchaetzung.js) rattache par le NOM le trajet de l'homonyme à la ligne
+      // d'Anna, et useMeineSchichten (hooks.js) lui propose sa Schicht → la ligne chiffre le trajet de l'autre (Erfurt, 150 km)
+      const aus = await zeigen("kfHinweisHomonym", R.prod, "mitarbeiter");
+      const an = await zeigen("kfHinweisHomonym", [...R.prod, KORREKTUR], "mitarbeiter");
+      const an2 = await zeigen("kfHinweis", [...R.prod, KORREKTUR], "mitarbeiter");
+      ERG.kfHomonym = { aus: aus.ankerText, an: an.ankerText, eigenAn: an2.ankerText };
+      expect(aus.monte).toBe(true);
+      expect(aus.ankerText).toMatch(/Geplanter Weg: 45,36\s?€/);
+      expect(an.monte, "clé AN : plus de trajet de l'homonyme sur la ligne d'Anna").toBe(false);
+      expect(an2.ankerText, "clé AN : son trajet, inchangé").toMatch(/Geplanter Weg: 1,06\s?€/);
     });
   }, 120000);
 
