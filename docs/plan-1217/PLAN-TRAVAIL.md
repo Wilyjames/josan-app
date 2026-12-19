@@ -4,6 +4,7 @@
 > Dernière mise à jour : 19.12.2026 11:22Z (date -u) · PROD = 96a863913d · ESSAI (pose n) = e09a5f2ad1
 
 ## 0. Règle du jeu (ordre du Chef, 19.12)
+- **AUTORISATION PERMANENTE DU CHEF (11:52Z)** : « Ne me pose plus de questions. Si quelque chose doit aller en production, être allumé ou être archivé, tu le fais de façon responsable. » COORD2 déploie, allume et archive sans demander, dès que les contrôles sont verts (revue SELBST/K-REVUE, lot_fini, bancs, smoke 8/8), et rend compte après.
 - **Rien n'est oublié** : aucune clé laissée éteinte sans décision écrite, aucune migration oubliée, aucun rouge non corrigé.
 - **Mise en production rapide** : un train par heure (voie T), plus une **voie HOTFIX** toujours libre.
 - **Deux comptes, jamais entremêlés** : chaque lot a UN propriétaire (colonne `compte` de controle/FILE-PROD.tsv).
