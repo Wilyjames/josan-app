@@ -14,11 +14,11 @@ migration, rien à défaire.
 ## Ce que fait la clé (avec echte_daten AN)
 - **Vergleich · Gewissheit und Abwägung** (`choix/Choix.jsx`, `mitChoix`) : l'Übung fictive (« C annehmen, A und B halten »)
   n'est plus montée ; une carte « nicht gelesen » la remplace (`ohnekopie/NichtGelesen.jsx`).
-- **Vergleich · Strategie GF** (`inverse/StrategieGF.jsx`, `mitStrategie`) : l'Übung « Auftrag N » et ses Übungsannahmen
+- **Vergleich · Strategie GF** (`inverse/InverseEcht.jsx`, `mitInverseEcht`, appelé par `mitStrategie`) : l'Übung « Auftrag N » et ses Übungsannahmen
   (128 Std., Schulung 2 Wochen…) ne sont plus le repli de « Strategie · echter Plan » non lu : « nicht gelesen ».
 - **Lage · Tafel** (`tafel/V2Tafel.jsx`) : une lecture réelle qui casse donne une Tafel vide (« nicht gelesen ») au lieu des
   verdicts de la copie 17.2.
-- Code du compte 1 (patchs `docs/plan-1217/compte2/besoins/I159/`, même clé) : Lage (`useV2Verdikte`), Lage complète
+- Code du compte 1 (patchs `docs/plan-1217/compte2/besoins/sans-kopie/`, même clé) : Lage (`useV2Verdikte`), Lage complète
   (`V2LageVoll`), Stadt (couche A · B · C erfundene, retirée), Szenarien (Übung → « nicht gelesen »).
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — la clé ne touche ni la paie ni les projets (aucun montant, aucun Auftrag réel).

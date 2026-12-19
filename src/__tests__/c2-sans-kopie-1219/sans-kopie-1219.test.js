@@ -30,7 +30,7 @@ import { c2Schluessel, PROFILE } from "./schluessel.js";
 const BREITEN = [390, 1280];
 const UHR = new Date("2026-12-18T10:00:00Z");
 const MUTATION = process.env.SANS_KOPIE_MUTATION === "1";
-// STRENG=1 : les patchs C1 (docs/plan-1217/compte2/besoins/I159/) appliqués → AUCUN écart, besoins compris.
+// STRENG=1 : les patchs C1 (docs/plan-1217/compte2/besoins/sans-kopie/) appliqués → AUCUN écart, besoins compris.
 const STRENG = process.env.SANS_KOPIE_STRENG === "1";
 // OHNE_FIX=1 : la clé fix:v2_sans_kopie_1219 absente → le banc DOIT être rouge (les replis reviennent).
 const OHNE_FIX = process.env.SANS_KOPIE_OHNE_FIX === "1";
@@ -117,7 +117,9 @@ const SZENEN = {
   szenarien: () => h(V2Szenarien, { zuTab: () => {}, hier: true }),
   modi: () => h(V2Modi),
 };
-window.__szenen = Object.keys(SZENEN);
+// Contre-épreuve « Kopie forcée » (hors liste des scènes) : la Lage complète reçoit la copie, comme la scène aus-octet.
+SZENEN.kopieErzwungen = () => h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }, kette: null, einsaetze: null, heute: "2026-12-18", onGehZu: () => {}, dossierAn: true });
+window.__szenen = Object.keys(SZENEN).filter((k) => k !== "kopieErzwungen");
 setRechteZeilen(standardZeilen());
 window.__zeigen = (szene, karte, akteur, gefuellt) => {
   window.__akteur = akteur;
@@ -192,6 +194,8 @@ beforeAll(async () => {
   STAND.d = await releve(KARTE, false);
   STAND.e = await releve(KARTE, true);
   STAND.f = await releve(KARTE, "kaputt");
+  { const page = await seite(1280); await page.evaluate(([k, a]) => window.__zeigen("kopieErzwungen", k, a, false), [KARTE, PROFILE["Büro"]]);
+    STAND.erzwungen = { "Büro · kopieErzwungen · 1280": { html: await page.evaluate(() => document.getElementById("wurzel").innerHTML) } }; await page.context().close(); }
   if (process.env.SANS_KOPIE_SONDE) {
     const fs = await import("node:fs");
     const z = [];
@@ -226,6 +230,12 @@ describe("C2-SANS-KOPIE · echte_daten AN + données réelles vides : « nicht g
     }
     const soll = STRENG ? [] : Object.keys(BESOIN_C1).sort();
     expect(Object.keys(ist).sort(), JSON.stringify(Object.fromEntries(Object.entries(ist).map(([k, v]) => [k, [...v]])))).toEqual(soll);
+  });
+
+  it("contre-épreuve « Kopie forcée » : la même détection voit la copie (sinon le banc ne mord pas)", () => {
+    const b = kopieBefund(STAND.erzwungen);
+    expect(b.length).toBeGreaterThanOrEqual(3);
+    expect(b.some((x) => x.includes("Mitarbeiter X") || x.includes("alle Daten erfunden"))).toBe(true);
   });
 
   it("scène D (vide) : les écrans de données disent « nicht gelesen » (Lage, Lage complète, Wochenplan, Mein Zwilling)", () => {

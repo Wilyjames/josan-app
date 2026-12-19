@@ -6,7 +6,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → « nicht gelesen » au lieu de l'Übung GF ; AUS : à l'octet */
+import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { v2InverseAn, istGeschaeftsfuehrung } from "./schalter.js";
 import { strategieTafel, STANDARD_OPTIONEN, HORIZONTE, datumText } from "./strategieWelt.js";
 import { plusTage } from "../../kern/index.js"; import { mitInverseEcht } from "./InverseEcht.jsx";   /* C2-INVERSE-REEL (8.1 + 8.5 sur le plan réel, concept:v2_inverse_reel_1219) : AUS = le même rendu qu'avant */
@@ -65,5 +65,5 @@ export function StrategieGF() {
 /** Le raccord dans l'hôte V2Vergleich : clé AUS ou autre profil → l'élément de l'hôte, inchangé (même objet). */
 export function mitStrategie(element) {
   if (!v2InverseAn() || !istGeschaeftsfuehrung()) return mitInverseEcht(element);
-  return mitInverseEcht(element, { uebung: ohneKopieAn() ? <NichtGelesen titel="Strategie · 30 und 90 Tage" anker="v2.strategie" /> : <Inhalt /> });
+  return mitInverseEcht(element, { uebung: <Inhalt /> });
 }

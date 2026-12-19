@@ -2,7 +2,7 @@
 
 Branche du compte 2 : `reprise/c2-seul-sans-kopie-1219` (essai `reprise/pose-1218-n-essai` @ 94624ae905 + scène
 `reprise/c2-seul-aus-octet-global-1219-essai` @ 3e8272d8cf). Clé : `fix:v2_sans_kopie_1219` (fiche
-`docs/schalter/fix-v2-sans-kopie-1219.md`, livrée AUS) — la même que les correctifs c2 (Choix, StrategieGF, Tafel).
+`docs/schalter/fix-v2-sans-kopie-1219.md`, livrée AUS) — la même que les correctifs c2 (Choix, InverseEcht, Tafel).
 Chaque patch ajoute **0 ligne** : il complète une ligne d'import et une ligne existante. Clé AUS : l'élément d'hier, même
 objet (à l'octet). Aucun fichier épinglé, aucun fichier de paie, aucune migration.
 
@@ -19,7 +19,7 @@ fait `verdikte.map`), le vide se donne donc à l'appel (03, 04, 05, Tafel c2).
 
 ## Preuve (Chromium, sans réseau, 3 profils × 18 scènes × 390/1280)
 ```
-git apply docs/plan-1217/compte2/besoins/I159/0*.patch
+git apply docs/plan-1217/compte2/besoins/sans-kopie/0*.patch
 SANS_KOPIE_STRENG=1 TZ=UTC           npx vitest run src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js --maxWorkers=1   # 0
 SANS_KOPIE_STRENG=1 TZ=Europe/Berlin npx vitest run src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js --maxWorkers=1   # 0
 ```

@@ -38,7 +38,7 @@ carte seule. 3 profils (Büro, Disponent, Mitarbeiter) × 18 scènes × 390/1280
 | Dossier (`dossier`) | `V2Dossier.jsx:50` → `EchtDossier` (REPRISE) ; `fiktiv: () => null` | réel | non | lit vraies données |
 | Vergleich (`vergleich`) | `V2Vergleich.jsx:67` → `EchtVergleich` (REPRISE) | réel | non | lit vraies données |
 | Vergleich · Gewissheit + Abwägung | `choix/Choix.jsx:99-101` `mitChoix` (COMPTE2) | Übung TOUJOURS (`choixWelt.js`) — banc D | OUI | **corrigé c2** |
-| Vergleich · Strategie GF | `inverse/StrategieGF.jsx:66-69` `mitStrategie` (COMPTE2) ; `inverse/InverseEcht.jsx:68-76` | réel (`InverseEcht`), non lu → l'Übung « Auftrag N », 128 Std. — banc D | OUI | **corrigé c2** |
+| Vergleich · Strategie GF | `inverse/InverseEcht.jsx:128-131` `mitInverseEcht` ← `StrategieGF.jsx:66-69` `mitStrategie` (COMPTE2) | réel (`InverseEcht`), non lu → l'Übung « Auftrag N », 128 Std. — banc D | OUI | **corrigé c2** |
 | Krise (`krise`) | `V2Krise.jsx:95` → `EchtKrise` (REPRISE) ; Nachweis, Fristen : « nicht gelesen » | réel | non (Krise1640/kriseWelt seulement en copie, clé AUS) | lit vraies données |
 | Selbst / Überwachung | `V2Selbst.jsx`, `ueberwachung/V2Ueberwachung.jsx` (zone interdite) | portes serveur → « nicht gelesen » ; les comptes « N am Server » viennent du catalogue du code | non | lit vraies données |
 | Stadt (`stadt`) | `stadt/V2StadtSchicht.jsx:79-81` (REPRISE) | copie TOUJOURS (`referenzVerdikte`, `kriseBild`) — banc D | OUI | **patch C1 01** |
@@ -58,9 +58,9 @@ KriseVerantwortlich), soit lisent le réel (InverseEcht → reelWelt).
 
 ## 3. Correctifs
 - c2 (clé `fix:v2_sans_kopie_1219`, fiche `docs/schalter/fix-v2-sans-kopie-1219.md`, AUS = à l'octet) : `choix/Choix.jsx`,
-  `inverse/StrategieGF.jsx`, `tafel/V2Tafel.jsx` (lignes complétées, 0 ligne ajoutée) + `ansicht/ohnekopie/` (lecteur,
+  `inverse/InverseEcht.jsx` (StrategieGF.jsx intact : sa garde de lignes tient), `tafel/V2Tafel.jsx` (lignes complétées, 0 ligne ajoutée) + `ansicht/ohnekopie/` (lecteur,
   carte « nicht gelesen »).
-- C1 / zone interdite : `docs/plan-1217/compte2/besoins/I159/01…05` + LISEZ-MOI (prouvés par le banc en STRENG).
+- C1 / zone interdite : `docs/plan-1217/compte2/besoins/sans-kopie/01…05` + LISEZ-MOI (prouvés par le banc en STRENG).
 
 ## 4. Codes nus
 Voir la section « Relevé » ci-dessous (complétée au push).
