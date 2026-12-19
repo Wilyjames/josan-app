@@ -237,9 +237,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 - 19.12 ~02:00 UTC : ROUGES-BASE-N PRÊT reprise/raccord-rouges-base-n-1219 @276014a48f (depuis essai c66236039a) : ecrans-172 App.jsx = R7-FIX
   (3 lignes complétées, 0 ajoutée, AUS inchangé) → base 7c9d345f77 + preuve ; Profil parallel + vertraege-echt (depuis le code), modell remonté
   (rueckweg-16-6) ; bancs verts UTC+Berlin.
+- 19.12 ~02:45 UTC : HEUTE-ZUERST PRÊT reprise/raccord-heute-zuerst-1219 @f172f69a52 (essai c66236039a) : HeuteZuerst.jsx du compte 2 monté par
+  tagesbericht/index.js (mitAudit104 autour de mitV2Mz, 0 ligne ajoutée), concept:v2_audit_10_4_1219 AUS = même HTML ; rôle de l'acteur ;
+  banc hôte + Chromium 390/1280 7/7 UTC+Berlin ; build 161 assets 0 hôte. Rouges préexistants signalés (mz-1218, mz-audit104, zeit, app-kopplung).
 
 ## PRÉSENT
-- ROUGES-BASE-N PRÊT (276014a48f) ; en attente d'ordre.
+- HEUTE-ZUERST PRÊT (f172f69a52) ; en attente d'ordre.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
