@@ -8,7 +8,7 @@
 //  la copie avec renfort fictif, bandeau permanent. Rien n'est écrit, envoyé ni affecté.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js"; import { schalterAn } from "../../../../lib/schalterKarte.js";   /* fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */
+import { tt } from "../../../../i18n.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   /* n1-stand 02 : fix:lage_voll_datum_1219 (AUS : la valeur brute, à l'octet) · fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */
 import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
 import { lageKopf } from "../lageKopf.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
@@ -53,7 +53,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <div className="v2l-kopf">
           <div className="v2e-stapel" style={{ gap: ".25rem" }}>
             <p className="v2e-ueber">{tt("Lage")}</p>
-            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {q.stand}</span><span>{tt("Umfang")}: {umfangTextDazu(umf, baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen"))}</span>{wocheDazu(q.jetzt)}{quellenKopfDazu(q.quellen, { kopie: q.kopie })}</div>{widerspruchBandDazu(q.widerspruch)}
+            <div className="v2l-meta"><span data-v2l-stand="">{tt("Stand")}: {schalterAn("fix:lage_voll_datum_1219") ? anzeigeDatum(q.stand) : q.stand}</span><span>{tt("Umfang")}: {umfangTextDazu(umf, baustelle ? `${tt("Baustelle")} ${baustelle}` : tt("Unternehmen"))}</span>{wocheDazu(q.jetzt)}{quellenKopfDazu(q.quellen, { kopie: q.kopie })}</div>{widerspruchBandDazu(q.widerspruch)}
           </div>
           <div className="v2l-seg" role="group" aria-label={tt("Ansicht")}>
             {MODI.filter((m) => !(m.key === "simulation" && kopieGesperrt())).map((m) => <button key={m.key} type="button" aria-pressed={modus === m.key} data-geste="v2l-modus" data-modus={m.key} onClick={() => { setModus(m.key); setWahl(null); }}>{tt(m.text)}</button>)}
@@ -130,7 +130,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <div className="v2l-leiste" role="list">{leiste.map((h) => (
           <div key={h.key} role="listitem" data-key={h.key} data-gelesen={h.gelesen ? "ja" : "nein"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null || !lageGelesen ? tt("nicht gelesen") : `${h.anzahl} ${tt(h.anzahl === 1 ? "Einsatz" : "Einsätze")}`}</b></div>))}</div>
         <details className="v2l-ex" data-v2l-experte=""><summary>{tt("Experte")}</summary>
-          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{ex.stand}</dd></dl>
+          <dl className="v2l-dl"><dt>{tt("Version")}</dt><dd>{tt(ex.version)}</dd><dt>{tt("Fenster")}</dt><dd>{ex.fenster}</dd><dt>{tt("Stand")}</dt><dd>{schalterAn("fix:lage_voll_datum_1219") ? anzeigeDatum(ex.stand) : ex.stand}</dd></dl>
           <p className="v2e-leise">{tt("Angewandte Regeln")}</p><ul>{ex.regeln.map((r) => <li key={r}>{tt(r)}</li>)}</ul>
           {ex.quellen.length ? <><p className="v2e-leise">{tt("Quellen")}</p><div className="v2e-quellen">{ex.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div></> : null}
           <p className="v2e-leise">{tt("Objekte der Rechnung")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>
