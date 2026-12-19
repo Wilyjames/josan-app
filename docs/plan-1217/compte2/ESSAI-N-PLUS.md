@@ -37,3 +37,8 @@ Aucun fichier de paie ouvert. Générés régénérés par leur script :
 | `src/modules/v2/zeit/__tests__/zeit.test.js` hunk 1 (Leitstand, ReglerSeite) | n (mêmes cibles + `warum/kachelWeg.js`, `BedingungenLibell.jsx`) |
 | `src/modules/v2/zeit/__tests__/zeit.test.js` hunk 2 | union : lignes de n (MeinZwillingD1, quartiere, FallNacht, FallEinheiten) + `"src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"]` de ② |
 | fichenIndex.json, schalterManifest.json, REGISTRE | scripts |
+
+### ③ `reprise/c2-recette-an-1219` @ `a256184cca` — 1 conflit
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/zeit/__tests__/zeit.test.js` (bloc useC2Quellen) | ligne de ② (`"src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"]`, règle de convergence) ; le reste de ③ gardé (table `module`, etc.). La ligne `V2_HOSTS[ReglerSeite].push("ansicht/zwilling/V2Zwilling.jsx")` de ③ est retirée : n la déclare déjà dans la liste (doublon). zeit.test : 33/33 UTC. |

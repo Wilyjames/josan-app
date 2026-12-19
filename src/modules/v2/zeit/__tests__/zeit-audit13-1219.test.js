@@ -19,7 +19,7 @@ describe("concept 13.1 · le curseur temporel agit sur la liste, les résultats 
   it("rückblick : ce que Josan savait alors ; la correction reçue plus tard est à part, jamais fondue", () => {
     const r = A.zeitSchnitt(E, JETZT - 2 * TAG + 60, JETZT);
     expect(r.art).toBe("rueckblick");
-    expect(r.bezugText).toBe("Rückblick · Bezugszeit 13.12.2026 02:40 (Europe/Berlin)");
+    expect(r.bezugText).toBe("Rückblick · Bezugszeit 13.12.2026 02:40 (Berliner Zeit)");
     expect(r.zeilen.map((z) => [z.id, z.ergebnis])).toEqual([["s1", "gedeckt"]]);
     expect(r.spaeter).toEqual([{ id: "s1k", ersetzt: "s1", eingang: JETZT - TAG, text: "Korrektur zu s1 · eingegangen 14.12.2026 01:40" }]);
   });
