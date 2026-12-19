@@ -301,8 +301,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   (prognose134/dazu.js, PrognoseEchtHost.jsx, hostLesen.js ; V2ZeitBand 2 lignes complétées, 188 l.). Banc 20/20 UTC+Berlin, graphe 0 paie ;
   voisins sans paie verts ; bancs atteignant la paie NON lancés (liste à COORD). Build 170 assets, 0 hôte.
 
+- ~08:45Z : I160e R09 PRÊT reprise/raccord-r09-fahrer-1219 fae50f4bb0 (patch c2 appliqué, clé fix:v2_fahrer_echt_1219 AUS ; banc neuf
+  sans paie 9/9 UTC+Berlin, AUS empreinte 8b8cd60d379ebef6 re-mesurée ; c2-cles 72 ; 40 voisins sans paie verts, f4-bearbeitet-gerade rouge
+  préexistant ; build 170, 0 hôte). Origine echt-r33-i160d non lancé (paie).
+
 ## PRÉSENT
-- I160e R09 (patch compte 2 besoins/I160e, clé fix:v2_fahrer_echt_1219) : vérifier que ses bancs évitent la paie avant tout lancement.
+- Lots C1 I166b et R09 livrés. Veille : oublis (PROD 5ad3b1a410), RESTE, tri PRETS, SYNC.
 
 ## FUTUR
-- Oublis /15 min (PROD 5ad3b1a410) ; RESTE ; tri PRETS ; SYNC.
+- Selon COORD : rebases éventuels (c2-cles-2bis ligne de compte en conflit avec SELBST R22).
