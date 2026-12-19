@@ -230,6 +230,8 @@ aucune ville pour un MA) — script de PLANSPIEL-3 `scripts/planspiel-1219/visue
 JAMAIS allumées (ordre du Chef / règles) : autopilot:lohn_1214, autopilot:paie_1214, autopilot:geld_1214 (à confirmer : argent), autopilot_terrain_1214:meldung_gf (« non pour l'instant »), toute clé de paie ou de Projekte, clés de banc (innen:quatsch, innen:gibtsnicht, v2:s1, v2fall:1, perf:tout_neuf…).
 Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*), C (fix:/perf:/tagesbericht/netz/zwilling : effet moteur, pas d'écran → bancs AUS/AN).
 
+Note V2-RACCORD 19.12 : 35 entrées retirées du relevé, ce ne sont pas des clés (aucune lecture dans read_from ; noms de stockage de l'appareil, d'événement, de délai ou données de banc — détail dans einstellung/VERDICTS-CLES-RACCORD.md) : netz:erinnerung, netz:vertretung, netz:leitung, netz:gf, netz:0, netz:1, netz:a1, netz:x, netz:z, netz:unbekannt, tagesbericht:heute, tagesbericht:irgendwas, tagesbericht:p1, tagesbericht:p2, tagesbericht:ansicht, tagesbericht:schrift, tagesbericht:schriftgroesse, v2:befund_glocke_ohne_betrag, v2:boot_auto_neu_laden, v2:ma_schlank, v2:outbox_idb, v2:read_from, v2:read_from_lokal, v2:write_to, v2:schalter_gemerkt, v2:schreib_quittung, v2:s1, v2fall:1, zwilling:netz_reiter, zwilling:projekt_vorlage, zwilling:sim_absicht, zwilling:q1_regelschleife, zwilling:neuer_auftrag, zwilling:q2_konzept_1213x, zwilling_zeile_profile:157.
+
 | clé | écran / effet | vérif CSS (qui, sha du rapport) | staging | prod |
 |---|---|---|---|---|
 | autopilot:geld_1214 | | | | |
@@ -284,19 +286,9 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | innen:material | | | | |
 | innen:quatsch | | | | |
 | innen:zwilling | | | | |
-| netz:0 | | | | |
-| netz:1 | | | | |
-| netz:a1 | | | | |
 | netz:app_config_wache | | | | |
-| netz:erinnerung | | | | |
-| netz:gf | | | | |
-| netz:leitung | | | | |
 | netz:qe_saisie_1202 | | | | |
 | netz:testmodus_1201 | | | | |
-| netz:unbekannt | | | | |
-| netz:vertretung | | | | |
-| netz:x | | | | |
-| netz:z | | | | |
 | perf:lauf_worker_1218 | | | | |
 | perf:tout_neuf | | | | |
 | planspiel:audit_1218 | | | | |
@@ -330,35 +322,10 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | planspiel:pupitre_stopp_1217 | | | | |
 | planspiel:quartier_autopilot_1218 | | | | |
 | planspiel:quartiere_echt_1218 | | | | |
-| tagesbericht:ansicht | | | | |
 | tagesbericht:aufbewahrung_loeschen | | | | |
 | tagesbericht:datenschutz | | | | |
-| tagesbericht:heute | | | | |
-| tagesbericht:irgendwas | | | | |
-| tagesbericht:p1 | | | | |
-| tagesbericht:p2 | | | | |
-| tagesbericht:schrift | | | | |
-| tagesbericht:schriftgroesse | | | | |
-| v2:befund_glocke_ohne_betrag | | | | |
-| v2:boot_auto_neu_laden | | | | |
 | v2:lohn_seg | | | | |
-| v2:ma_schlank | | | | |
-| v2:outbox_idb | | | | |
-| v2:read_from | | | | |
-| v2:read_from_lokal | | | | |
-| v2:s1 | | | | |
-| v2:schalter_gemerkt | | | | |
-| v2:schreib_quittung | | | | |
-| v2:write_to | | | | |
-| v2fall:1 | | | | |
 | zwilling:material_klassement_1213 | | | | |
-| zwilling:netz_reiter | | | | |
-| zwilling:neuer_auftrag | | | | |
-| zwilling:projekt_vorlage | | | | |
-| zwilling:q1_regelschleife | | | | |
-| zwilling:q2_konzept_1213x | | | | |
-| zwilling:sim_absicht | | | | |
-| zwilling_zeile_profile:157 | | | | |
 
 **Compte 2 (I113-A, 19.12) :** aucune des 127 clés n'est née au compte 2 (`git log --remotes --author=COMPTE2 --diff-filter=A -- docs/schalter/` :
 0 fiche) ; le compte 2 a seulement corrigé les fiches de 5 clés (lignes remplies ci-dessus : `concept:v2_audit_zwilling_1218`,
