@@ -27,7 +27,7 @@ const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width=
 /** La vue (pure pour les tests : tout arrive par props). */
 export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", onGehZu = null, dossierAn = false, startModus = "prognose", profil = "" }) {
   const [modus, setModus] = useState(startModus);
-  const [baustelle, setBaustelle] = useState(""); const umf = useLageUmfang(profil, perimeterListe(quelle.verdikte));   // QUELLEN H (concept:v2_lage_umfang_1218 ; AUS : { an: false })
+  const [baustelle, setBaustelle] = useState(""); const umf = useLageUmfang(profil, perimeterListe((quelle && quelle.verdikte) || []));   // QUELLEN H (concept:v2_lage_umfang_1218 ; AUS : { an: false })
   const [wahl, setWahl] = useState(null);
   const [liste69, setListe69] = useState(null);
   const [dossier, setDossier] = useState(false); const lk = useListeKarte();
