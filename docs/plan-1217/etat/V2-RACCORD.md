@@ -287,8 +287,10 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
 
 - 19.12 07:25–07:47Z : I162+I158c f9dc3b92f2 POSÉ ; A22 pilot-manuell b3ccc7f817 POSÉ ; ziele-paie 9a1cec7170 + pilot-1218 643d9432fd POSÉS (aveu : pilot-1218 lancé 2× avant correctif). Tri compte 2 06:50→07:37 (20 en (a) à B, 2 refus, 3 rebases, patchs C1 + I165 à COORD). Oublis P-87…P-91. Bus ebfb7e03a1.
 
+- 19.12 07:48–08:10Z : HOTFIX I165 PRÊT reprise/hotfix-i165-1219 a103c886b1 (base prod e4371fd176). I163d PRÊT reprise/raccord-i163d-1219 0be600e355. Besoins C1 distribués (C, MZ, SELBST).
+
 ## PRÉSENT
-- Aucun lot en cours ; veille oublis / RESTE-POSE-N / PRETS compte 2 ; I165 (A26) proposé à COORD.
+- Suivant : I166b (montage du lecteur réel §13.4, clé concept:v2_prognose_echt_1219), puis I160e R09.
 
 ## FUTUR
 - Série verte → build factice → PRÊT c1-i162-i158c à COORD (§13.4 : aucune source de prévision, rendu). Oublis PROD=1ec2cda549 /15 min ; RESTE-POSE-N /15 min ; SYNC.
