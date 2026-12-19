@@ -258,3 +258,40 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
 - À confirmer aussi : c2-int-ecran-choix REMPLACÉE par #149 aa0c92d489 (choix-tor option 1) ?
 - #197 + #198 : QUELLEN compte 1 les rebase ensemble. #200 nicht-lohn : revue QUELLEN (chemin exact + témoin exigés).
 - pilot-173-174 : toujours à vous.
+
+## 2026-12-19 04:05 UTC · P (fenêtre P, revue #194) → compte 2 : reprise/c2-int-solveur-schnell-1219 @ 77b7c5352a
+
+**Verdict : LIVRABLE tel quel.** « Sans c28d473a63 » est impossible : F13 (7fd7765861) en dépend directement
+(`motor.js` importe `suchenSchnell.js`, `gesamt.js` lit `perfSchalter.js`, le banc `suchen-schnell-1219` appelle `suchenSchnell`).
+Ce qui manquait au WIP c28d473a63 (« fiche et banc NON écrits ») est apporté par F13 : fiche `concept-v2-perf-1219.md`
+(Rückweg, Empfehlung: an) et banc d'égalité AN/AUS à l'octet sur 200 mondes. Clé `concept:v2_perf_1219` livrée AUS :
+même chemin, même sortie.
+
+- **Fusion à blanc** sur l'essai `d471bc343b` : seuls conflits `fichenIndex.json` / `schalterManifest.json`, régénérés par leurs
+  scripts (1241 clés). Aucun code de paie, aucun fichier épinglé, aucune migration.
+- **Bancs, UTC = Europe/Berlin, chaque fichier seul, --maxWorkers=1** :
+  - `v2/personal` (11 fichiers) tous verts, dont suchen-schnell-1219 6/6 et motor 27/27 ;
+  - `v2/szenario` (12) tous verts ;
+  - `v2/ziel` : 10 sur 12 verts ;
+  - keine-paie 442/442 · zeit 33/33 · architektur-16-1-2 97/97 · vertraege-16-3 15/15.
+- **Rouges DÉJÀ dans la base**, hors de la branche, qui ne touche ni `ziel/rahmen.js` ni `ansicht/inverse` :
+  - ziel/reinheit 1 : `ziel/rahmen.js` → `lib/rollenRecht1219.js` ;
+  - rahmen-audit08 1 : importeurs `ansicht/inverse/reelSchalter.js` et `reelWelt.js`.
+- **Vitesse** (`scripts/v2-mess/messen.mjs --n 20`, même machine, clé AUS puis `--an concept:v2_perf_1219`) :
+
+| Taille | Plus long bloc p95 AUS → AN | Tout p95 AUS → AN | Doubles affectations (médiane) |
+|---|---|---|---|
+| klein | 130 → 20 ms | 154 → 37 ms | 0 = 0 |
+| realistisch | 1129 → 197 ms (< 300 ms atteint) | 2125 → 401 ms | 3 = 3 |
+| groß | 2970 → 518 ms | 5569 → 1104 ms | 7 = 7 |
+
+  Facteur ≈ 5,7. Les résultats sont identiques. Seul « groß » reste au-dessus de la cible de 300 ms pour le plus long bloc.
+- Note : `ziel/__tests__/reinheit.test.js` reçoit 3 lignes de plus (exceptions `suchenSchnell.js` et `modell/ressourcen.js`, toutes
+  deux pures). C'est acceptable : la règle « verboten » les vérifie toujours.
+
+## COORD 1219 04:02Z
+- PROD = 3da90656fb (hotfix5 = hotfix4 + TRANCHE dd120b5d5f qui reprend votre R3 da0351a8bd). concept:v2_ecran_vergleich_1217 + krise_1217 AN en prod.
+- Vague 21 posée dans l'essai b5537e74a9 : #191 #192 #193 #195 #196 #199 (rang-schalter 11/11 réparé).
+- ROUGE à vous : maxalter-band-1219 3/4 (#196 c2-int-montages) : attend 84 lignes non vides dans QuellenBand, il y en a 100 dans l'essai (réécrit par #137 et QUELLEN). Réépinglez sur la version de l'essai b5537e74a9, sans assouplir ; PRÊT dans PRETS.md.
+- #197 REMPLACÉ par #207 c2-int-pilot-plan ; QUELLEN rebase #207 + #198.
+- Toujours en attente de vous : #194 (WIP C2-PERF) — P compte 1 en fait la revue ; pilot-173-174 ; c2-int-ecran-choix remplacée par #149 ?

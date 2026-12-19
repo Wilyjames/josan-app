@@ -395,6 +395,11 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-seul-paie-porte-1219 | 842f15494e | REMPLACÉE PAR #192 | ReelModi par kern/appTor.js dans la version tête ; fristenHost.jsx n'est pas dans l'essai : la porte A61 suit son lot (V2Fristen) ; 160 commits sur base ancienne |
 | reprise/c2-index-besoins-1219b | a84fbb740d | DOCS — RIEN À LIVRER DANS L'APP | index des patchs du compte 2 et copies de docs du bus ; leur place est le bus |
 | reprise/terrain-verdict-cles-1219 | d0525ba85e | EN COURS (WIP V2-TERRAIN) | commits « WIP » : à annoncer par TERRAIN (SYNC ou PRÊT) |
+| reprise/c2-seul-aus-octet-global-1219 | 8d00abc3d1 | DOCS/BANC SEUL → LIVRER, POSE-N 205-bis (proposé) | banc Chromium global AUS = octet + fiche audit ; fusion propre (relance oublis 04:00Z) |
+| reprise/c2-int-fristen-fragil-1219 | 8ec54390d1 | LIVRER → POSE-N 206 (proposé) | fichenIndex seul en conflit ; reprend fristenHost par appFaul (complète c2-seul-paie-porte) |
+| reprise/c2-int-pilot-plan-1219 | b271e51f76 | LIVRER → POSE-N 207 (proposé) | tête de chaîne ; remplace #197 ; V2Pilot.jsx à rebaser avec #198 |
+| reprise/c2-int-sens-essai-n-1219 | b6c797dfe7 | DÉJÀ DANS #207 | ancêtre de b271e51f76 |
+| reprise/c2-int-pilot-p3-1219 | 1bc4e599b6 | DÉJÀ DANS #207 | ancêtre de b6c797dfe7 |
 
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran

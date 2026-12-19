@@ -58,7 +58,34 @@ keine-paie et le build factice sont joués sur l'union locale des 7 branches (no
   - → **BESOIN** : propriétaires de ces bancs.
 - ② `audit06-1219` exige le texte `tafelBild(quelle, { luecke })`. I121 (502ebd7a4f, C2-SEUL-A06-6) l'a changé dans n en `tafelBild(quelle, umfang54 ? … : { luecke })`. Le banc est rouge sur n **sans** le cherry-pick (vérifié).
 
-## I143 (fenêtre C2-INTEGRATION-ZWILLING : zwilling-reel puis zwilling-graphe)
+### Paquet 2 (19.12, I138b) — tête `reprise/pose-1218-n-essai` @8eb5d3e2ae
+
+`git cherry` (patch-id) sur 8eb5d3e2ae : les 50 commits des 11 lots restants sont **tous absents** (`+`). **Déjà là (non refait)** : rien.
+Contrôles sur l'union locale des 5 branches (non poussée), avec les mêmes résultats sur la tête seule :
+- **keine-paie** : 437/439. Les 2 rouges sont ceux de la tête seule, `ansicht/pilot/V2Pilot.jsx` et `pilotHost.jsx` (« n'atteint plus la paie : retire-le de ROUGE_JSX_19_12 »). C'est un cliquet à resserrer, pas une fuite. `zweiterStand` n'est plus rouge sur 8eb5d3e2ae.
+- **Registres** : `c2-fichen/pruefen --check` 13 en défaut, comme la tête ; `zwilling-fichen-index --pruefen` = 0 ; `messung-schalter-manifest --pruefen` = 0.
+- **Build factice** (outils/fauxbuild.sh, toutes les VITE_SUPABASE_* = faux) : rc 0, 198 fichiers, 0 hôte réel.
+- Paie : aucun chemin. Épinglés : 0. Zones interdites : 0. Lookbehind : 0. `<select>` : 0. px : 0.
+
+| lot | branche @ sha | commits pris | non pris (raison) | conflits / ajustements | bancs (UTC = Berlin) |
+|---|---|---|---|---|---|
+| relecture-sql-c2 (#27) | c2-int-relecture-sql-c2-1219 @59e178f261 | c7795625ac + ajustement 59e178f261 | — | **Ajustement du banc** : la porte `zwilling_ereignis_melden` remise après l'essai du patch est lue dans la **dernière** migration qui la définit. Dans n, c'est 20261218595600 (frist_vorwaerts), et non plus 730700. Sans cet ajustement, les 2 tests aller/retour de l'inverse sont rouges. Aucun SQL touché. | relecture-sql-c2-1219-pglite 14 + 1 expected fail ; chat-ereignis-503600-pglite 8/8 |
+| relecture-c2-moteurs (#23) | c2-int-relecture-c2-moteurs-1219 @88fec797d0 | ede8720085, 3e122dca24, 2714651643 | — | propre | relecture-moteurs-1219 6/6, nutzen-bilanz-1219 4/4 ; audit-18-20 6/7 : **rouge préexistant de n**, voir la note ③ |
+| garde-hotes (#33) | c2-int-garde-hotes-1219 @522377e158 | 0b46020f32, af98b42fdc, 86f64c17fd | — | **union** `pilot/plan.js` : on garde n et on ajoute la seule ligne du commit, `concept:v2_banc_croise_1219`. Le bloc des 21 clés appartient à rouges-base (a). | c2-garde-hotes-1219 6/6 ; pilot-ecran 21/21, a31-pilot-daten 20/20, a27 6/6, strategie-profile 4/4 ; **préexistants de n** (mêmes rouges sans le lot) : audit06-1219 15/16 (note ② du paquet 1), pilot-173-174 15/17 (liste exacte fiches/clés, `v2_pilot_anhalten`), c2-maquette-pilot 2/6 (attente navigateur 30 s) |
+| sicht-ma-c2 (#21) | c2-int-sicht-ma-c2-1219 @6621d08f2a | 6360975adf | 32089d5fb4 : le banc `ziel-haus-1219.test.js` n'existe pas dans n, il **dépend de** c2-int-ziel-haus (I136). 6f5dac7f27 : dans n, ses fiches maxalter et population sont déjà à l'octet et audit-10-4 y est plus récent. Les 4 autres fiches (fristen-fragil, ziel-haus, zwilling-graphe, zwilling-reel) vont **avec leurs lots** (I136/I143). | — | sicht-ma-c2 4/4 |
+| zyklus-pur (#25) | c2-int-zyklus-pur-1219 @4de29a5164 | 8cb343238d, 1460a15aed, 3e786ffbc1 | c3cf61b698 : n a déjà sa propre base d'hôtes (C2-SEUL-RANG, 1127c6eda2), et la variante de l'intégration (cd213afdae) ne s'allume jamais sur n. 60c23b18fe : **déjà résolu dans n** par 7d2cd7fc6b (C2-COUCHES-LOOKBEHIND, `kern/vertrag.js`). Le zyklus.js de n est gardé, comme le demande la consigne. `wirkungRegeln.js` serait alors un doublon que personne n'importe. | 8cb343238d ne s'allume pas sur n (il faut 4b0bf31525 pour ancêtre). | c2-ressourcen 23/23, audit12 16/16, events-factures 11/11, audit12-gf 7/7 ; montages-c2-1219 7/8 : **rouge préexistant de n** (④ V2LageKopf 6 lignes changées > 4) → repris dans rouges-base (8a9c38a39d) |
+
+**En attente (local, non poussé)**
+- **banc-croise (#28)** : 0e63348f06 est pris en local (fichenIndex régénéré). Il **dépend de** c2-int-fristen-fragil (I143), qui apporte `ziel/hausregeln.js` et `ziel/__tests__/_kreuzWelt.js` : sans lui, le banc ne se charge pas. 43cd2fc7c9 **dépend en plus de** c2-int-ziel-haus (`ansicht/haus/hausSchalter.js`, `kreuz-8-1-1219.test.js`). Les deux seront remis empilés quand ces branches existeront.
+- **preuves-lignes (#32)** : c62acfac2c et 7e1f4c007c sont pris en local. Le banc a 6 rouges sur n, parce que les références fichier:ligne sont calées sur l'intégration : 4 viennent de zeit.test.js (que rouges-base modifie), 1 de `ausfuehrung/wirkung.js:56-67` (62 lignes dans n, après 7d2cd7fc6b). Le balayage voit aussi 44 refs `node_modules/…` dans COMPAT-IOS(-ROH).md, un rapport QUELLEN arrivé dans n. Le lot sera recalé **après** rouges-base.
+
+**Notes**
+- ③ `audit-18-20` (« aucun fichier de l'app hors audit1820/ n'importe ces calculs ») : `ansicht/nutzen/V2Nutzen.jsx` les importe dans n. Le rouge est identique sans le lot, et le lot ne touche pas V2Nutzen. → **BESOIN** : propriétaire d'audit1820 / nutzen.
+- **BESOIN COMPTE 1** : `keine-paie` → retirer `ansicht/pilot/V2Pilot.jsx` et `pilotHost.jsx` de `ROUGE_JSX_19_12`. C'est un cliquet qui se resserre, pas une garde affaiblie.
+
+## I143 (fenêtre C2-INTEGRATION-ZWILLING)
+
+### Paquet 1 — zwilling-reel, zwilling-graphe (lot retiré par la COORDINATION 2 : messages croisés avec I136)
 
 Tête : `reprise/pose-1218-n-essai` @d50c5e309b. `git cherry` : ba42524cac et 982d547d1b **absents** de la tête (`+`) ; aucun fichier du lot dans la tête.
 **Déjà là, à ne pas refaire** : I136 a poussé `reprise/c2-int-zwilling-reel-1219` @75402d63c0 et `reprise/c2-int-zwilling-graphe-1219` @bfc356b510,
@@ -76,3 +103,23 @@ Sur les deux branches :
 - `c2-fichen/pruefen --check` : 13 fiches en défaut, comme la tête ; aucune nouvelle. `zwilling-fichen-index --pruefen` = 0 ; `messung-schalter-manifest --pruefen` = 0.
 - **Build factice** (toutes les VITE_SUPABASE_* = faux) : rc 0, 167 assets, 0 hôte réel. `bank.supabase.co` est le littéral de garde déjà présent dans n.
 - Contrôles : aucun chemin de paie ; épinglés 0 ; zones interdites 0 ; lookbehind 0 ; `<select>` 0 ; px 0 (lignes ajoutées hors bancs).
+
+Suite : la pose n a fusionné `-tete` @b71e1b07a4 (fusion 192, qui contient aussi reel-tete). Les branches d'I136 ne sont pas touchées.
+
+### Paquet 2 — fristen-fragil, bestaetigung-verantwortlich, zwei-tabs-c2 (tête `reprise/pose-1218-n-essai` @f5b5566928)
+
+Contrôles joués sur chaque branche, UTC puis Europe/Berlin, avec des résultats identiques :
+- bancs du lot et voisins, chacun seul, `--maxWorkers=1` ;
+- keine-paie **vert**, sans aucun rouge : sur f5b5566928, la tête seule fait 440/440 ;
+- `c2-fichen/pruefen --check` : 15 fiches en défaut, comme la tête seule ; aucune nouvelle ;
+- `zwilling-fichen-index --pruefen` = 0 et `messung-schalter-manifest --pruefen` = 0 ;
+- build factice (toutes les VITE_SUPABASE_* = faux) : rc 0, 0 hôte réel ;
+- paie, fichiers épinglés, lookbehind, `<select>`, px : 0.
+
+Sur la tête plus récente @ee81027042, `git merge-tree` ne montre de conflit que sur les registres générés (fichenIndex.json, schalterManifest.json), à régénérer à la pose.
+
+| lot | branche @ sha | commits | « déjà là » | conflits / ajustements | bancs (UTC = Berlin) |
+|---|---|---|---|---|---|
+| fristen-fragil (#15) | c2-int-fristen-fragil-1219 @8ec54390d1 | 45c5595f86 = cherry-pick -x 2915a75237 ; 3ecfe388fe = reprise de a6f77b358c ; 8ec54390d1 = ajustement | rien (`git cherry` +) | **V2Krise.jsx** : union (lignes de la tête, plus l'import `fristenDazu` et l'enveloppe `V2Krise → fristenDazu(V2KriseKern())`). Fiche : partie fristen-fragil de 6f5dac7f27. **a6f77b358c** est en conflit et vertretung-pglite est rouge sur la tête seule (529 migrations, 528 listées) : `20261219610000_rollen_recht_1219.sql` est ajoutée à la liste NACH, assertion inchangée. **keine-paie** : 4 rouges nouveaux sans ajustement (`V2Krise`, `fristenHost`, `stadt/V2StadtSchicht`, `stadt/stadtHost` → `components/FaulerBildschirm.jsx` → … → paie, non ouverte) ; `fristenHost` passe donc par `kern/appFaul.js` (porte A61) | fristen-8-3-8-4 11/11 (① clé AUS : même objet, même HTML) ; kreuz-8-1 7/7 ; vertretung-pglite 24/24 ; krise-voll 24/24 + chromium 6/6 ; nachweis-ecran, geld-kopie, c2-maquette-nachweis, krise-selbst, warum-fahrten, zwilling-finition verts ; keine-paie 444/444 ; build 168 assets. montages-c2-1219 7/8 : **même rouge sur la tête seule** (lot montages) |
+| bestaetigung-verantwortlich (#9) | **aucune branche** | — | **déjà dans la tête** : intégré par C1 (1a2fe5e05a, fenêtre P, KriseChronik branché en 6 lignes complétées) puis fiche complétée (723d616907) ; `verantwortlich.js` identique à l'octet. Les 3 commits ne portent sinon que les patchs `besoins/verantwortlich-kriseChronik*.patch`, sans objet | — | sur la tête : bestaetigung-verantwortlich-1219 14/14 ; chromium 4/4 |
+| zwei-tabs-c2 (#20) | c2-int-zwei-tabs-c2-1219 @953e4d347d | 953e4d347d = cherry-pick -x 3ad87d1cc7 (+ générés) | **4b0bf31525** : la tête a déjà le Rückweg « app identique à l'octet » (fiche audit-18-20, C1) → non pris. **336412efdb** n'est pas pris : liste-karte-1219 ② est rouge sur la tête seule, et l'est encore AVEC ce commit (l'hôte V2LageVoll de la tête a changé) → **BESOIN propriétaire liste-karte** | conflit add/add `zwei-tabs-c2-server-1219-pglite.test.js` → version de la tête (00702d4079 : patch SQL 07 posé, clé `fix:ereignis_frist_vorwaerts_1219`) ; fichenIndex et schalterManifest régénérés (la fiche et la clé n'y étaient pas) | zwei-tabs-c2-1219 13/13 (① clé AUS = l'app d'hier) ; server-pglite 3/3 + 1 « expected fail » voulu ; einmal-1219 8/8 ; chat-ereignis-1219 8/8 ; zeit 33/33 ; lot6-konvergenz 10/10 ; chiffres-einsatz-1215 20/20 ; k4-chunk-plan 4/4 ; keine-paie 441/441 ; build 167 assets |
