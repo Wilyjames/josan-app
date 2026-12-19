@@ -15,3 +15,6 @@ En attendant chaque décision, l'écran dit « nicht gemessen ».
 
 ## D10 — 13:05Z — migration 681900 (signal_kreislauf) : données posées même clé AUS
 Dès la pose de la migration 20261219681900, le déclencheur trg_v2_signal_marken_wer remplit `<état>_von / _ma` (référence du compte et de la fiche Mitarbeiter qui a posé la marque), même si concept:v2_signal_kreislauf_1219 est AUS. L'écran ne change pas (AUS = identique), mais la base garde qui a fait quoi dès la pose. À décider par le Chef avant la pose : accepter, ou faire conditionner le déclencheur par la clé.
+
+## D11 — 13:10Z — Bestand « nicht gelesen » : trop strict ?
+Hotfix fix:bestand_ungelesen_1219 (prod 1aa1542ff2, essai via croisement-bestand-r48), clé AN : si le champ a.bestand est illisible, imLager vaut null (« Bestand nicht gelesen ») MÊME quand artikelStand a calculé un stock à partir des mouvements. Clé AUS : aucun effet. À trancher avant de passer la clé à AN : (a) garder tel quel (seul un champ lu compte) ; (b) accepter le stock calculé par les mouvements quand il existe. Proposition COORD3 : (b), en disant « aus Bewegungen berechnet ».
