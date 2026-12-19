@@ -70,7 +70,7 @@
     else if (id === "prof.sakra") { const l = PL.zeilenAn("sakra"); T.push(fach("sk", "Was der Sakra in der App tut", l.length, katListe(l, 22), true)); }
     else if (id === "ort.kanal") T.push(kanal());
     else if (o && o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key);
-      T.push(dl([["Heute", b.offen > 0 ? `${PL.anzahl(b.offen, b.einheit)}` : "in Ordnung"], ["In Stunden", b.stundenText], ["Liefert", PL.pname(b.profil)]]));
+      T.push(dl([["Heute", PL.bedOffen(b) == null ? "nicht gemessen" : PL.bedOffen(b) > 0 ? `${PL.anzahl(PL.bedOffen(b), b.einheit)}` : "in Ordnung"], ["In Stunden", b.stundenText], ["Liefert", PL.pname(b.profil)]]));
       T.push(fach("br", "Woran der Zwilling es erkennt", b.regeln.length, `<div class="pl-liste">${b.regeln.map((r) => `<button class="pl-z" data-spiel="sig:${esc(r)}"><span>${esc(PL.signalName(r))}</span><em>Signal</em></button>`).join("")}</div>`, true));
       T.push(`<div class="pl-liste">${zeile(`prof.${b.profil}`, "liefert diese Bedingung")}</div>`, bewohnerFaecher(id));
     } else if (o && o.typ === "baustelle") { const pr = A.kette().projekte.find((x) => x.projekt.startsWith(i.name)); if (pr) T.push(dl(pr.glieder.map((x) => [`${x.nr} · ${A.glied(x.nr).label}`, x.gemessen ? `${PL.std(x.stunden)}${x.verlust ? ` · es fehlen ${PL.zahl(x.verlust)} Std.` : ""}` : "nicht gemessen"]))); T.push(`<p class="pl-hinweis">Erfundene Baustelle der Übungswelt.</p>`, bewohnerFaecher(id)); }
@@ -96,7 +96,7 @@
   const fristWort = (n) => (n == null ? "" : n === 0 ? "Frist: heute" : `Frist: ${n} ${n === 1 ? "Werktag" : "Werktage"}`);
   function offenBei(p) {
     const pr = PL.profil(p), k = M.ketteJetzt(), out = [];
-    pr.bedingungen.forEach((b) => { if (b.offen > 0) out.push({ id: `bed.${b.key}`, titel: `${b.label}: ${PL.anzahl(b.offen, b.einheit)}`, art: "Bedingung" }); });
+    pr.bedingungen.forEach((b) => { if (PL.bedOffen(b) > 0) out.push({ id: `bed.${b.key}`, titel: `${b.label}: ${PL.anzahl(PL.bedOffen(b), b.einheit)}`, art: "Bedingung" }); });
     pr.bahnhoefe.forEach((n) => { const g = k.glieder[n - 1]; if (g.gemessen && g.unterZiel > 0) out.push({ id: `g${n}`, titel: `Bahnhof ${n} · ${g.label}: ${PL.zahl(g.unterZiel)} Std. unter dem Ziel`, art: "Bahnhof" }); });
     return out;
   }
@@ -149,7 +149,7 @@
     T.push(fach("ma2", "Mit welchen Profilen er zu tun hat", mit.length, `<p class="pl-satz klein">So viele Zeilen des Katalogs löst der Mitarbeiter aus, die bei einem Profil ankommen:</p>${mit.map(([p, n]) => `<button class="pl-balken" data-geh="prof.${esc(p)}"><span>${esc(PL.pname(p))}</span><i><u style="width:${Math.round((n / mx) * 100)}%"></u></i><em>${n}</em></button>`).join("")}`, true));
     const KG = {}; an.forEach((z) => { const kk = PL.kanalVon(z).name; (KG[kk] = KG[kk] || []).push(z); });
     T.push(fach("ma3", "Was bei ihm ankommt", an.length, Object.entries(KG).sort((a, b) => b[1].length - a[1].length).map(([kn, l]) => `<h5 class="pl-h5">${esc(kn)} · ${l.length}</h5>${katListe(l, 4)}`).join("")));
-    T.push(fach("ma4", "Die 8 Bedingungen betreffen ihn", 8, `<div class="pl-liste">${A.bedingungen().map((b) => zeile(`bed.${b.key}`, b.offen > 0 ? `${b.offen} offen` : "in Ordnung")).join("")}</div>`));
+    T.push(fach("ma4", "Die 8 Bedingungen betreffen ihn", 8, `<div class="pl-liste">${A.bedingungen().map((b) => { const of = PL.bedOffen(b); return zeile(`bed.${b.key}`, of == null ? "nicht gemessen" : of > 0 ? `${of} offen` : "in Ordnung"); }).join("")}</div>`));
     T.push(bewohnerFaecher("prof.mitarbeiter", ["Terrain"]));
     return T.join("");
   }

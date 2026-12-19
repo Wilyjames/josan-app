@@ -64,7 +64,7 @@
       if (id === "prof.lohn") { add("g6", id, "bezug", "nur sichtbar", true); return L; }
       if (o.typ === "profil") { const pr = PL.profil(o.p), nach = {};
         pr.bahnhoefe.forEach((n) => add(id, `g${n}`, "haelt", `hält „${A.glied(n).label}“`));
-        pr.bedingungen.forEach((b) => add(id, `bed.${b.key}`, "liefert", b.offen > 0 ? `liefert · ${b.offen} offen` : "liefert"));
+        pr.bedingungen.forEach((b) => { const of = PL.bedOffen(b); add(id, `bed.${b.key}`, "liefert", of > 0 ? `liefert · ${of} offen` : "liefert"); });   // HOTFIX 19.12. : le compte lu, jamais daten.json (clé AN)
         A.ablaeufe().forEach((a) => { const w = PL.ablaufWeg(a); for (let n = 1; n < w.length; n += 1) if (w[n - 1].p === o.p && w[n].p && w[n].p !== o.p && w[n].p !== "lohn" && hat(w[n].p)) nach[w[n].p] = (nach[w[n].p] || 0) + 1; });
         Object.entries(nach).sort((a, b) => b[1] - a[1]).slice(0, 5).forEach(([q, n]) => add(id, `prof.${q}`, "dossier", `gibt weiter · ${n}`));
         const vm = PL.austausch(o.p).vomMa.length; if (vm) add("prof.mitarbeiter", id, "meldung", `${vm} Meldungen`);
@@ -80,19 +80,19 @@
       } else if (id === "prof.mitarbeiter") {
         add(id, "g3", "haelt", "bestätigt die Schicht"); add(id, "g4", "haelt", "arbeitet"); add(id, "ort.kanal", "meldung", "meldet · fragt");
         maMit().forEach(([p, n]) => add(id, `prof.${p}`, "meldung", `${n}`));
-        A.bedingungen().filter((b) => b.offen > 0).forEach((b) => add(`bed.${b.key}`, id, "liefert", `${b.offen} offen`));
+        A.bedingungen().filter((b) => PL.bedOffen(b) > 0).forEach((b) => add(`bed.${b.key}`, id, "liefert", `${PL.bedOffen(b)} offen`));   // HOTFIX 19.12.
         add("org.stimme", id, "karte", "Josan spricht mit ihm");
       } else if (id === "prof.sakra") { add(id, "g4", "haelt", "meldet das Team"); add(id, "g5", "haelt", "reicht den Nachweis ein"); add(id, "prof.lnb", "dossier", "Nachweis"); add("prof.mitarbeiter", id, "bezug", "sein Team");
       } else if (id === "ort.kanal") { add("prof.mitarbeiter", id, "meldung", "meldet · fragt"); add("org.stimme", id, "karte", "Josan · Glocke"); maMit().forEach(([p, n]) => add(id, `prof.${p}`, "meldung", `${n}`));
       } else if (o.typ === "baustelle") { add("prof.mitarbeiter", id, "bezug", "arbeitet hier"); add("prof.sakra", id, "bezug", "meldet"); add(id, "g4", "haelt", "geleistete Stunden");
-      } else if (o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key); if (b) { add(`prof.${b.profil}`, id, "liefert", "liefert"); add(id, "prof.mitarbeiter", "liefert", b.offen > 0 ? `${b.offen} offen` : "in Ordnung"); add(id, "org.voraus", "misst", "28 Tage voraus"); }
-      } else if (id === "bed.gleis") { A.bedingungen().forEach((b) => add(`bed.${b.key}`, "org.voraus", "misst", b.offen > 0 ? `${b.offen} offen` : "", !(b.offen > 0)));
+      } else if (o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key); if (b) { add(`prof.${b.profil}`, id, "liefert", "liefert"); add(id, "prof.mitarbeiter", "liefert", PL.bedOffen(b) == null ? "liefert" : PL.bedOffen(b) > 0 ? `${PL.bedOffen(b)} offen` : "in Ordnung"); add(id, "org.voraus", "misst", "28 Tage voraus"); }
+      } else if (id === "bed.gleis") { A.bedingungen().forEach((b) => { const of = PL.bedOffen(b); add(`bed.${b.key}`, "org.voraus", "misst", of > 0 ? `${of} offen` : "", !(of > 0)); });   // HOTFIX 19.12.
       } else if (id === "rk.stoerung") { const G = new Set(), Bd = new Set(); A.stadt().konzept.ereignisse.forEach((e) => { (e.glieder || []).forEach((n) => G.add(n)); (e.bed || []).forEach((x) => Bd.add(x)); });
         [...G].sort().forEach((n) => add(id, `g${n}`, "stoerung", "trifft")); [...Bd].forEach((x) => add(id, `bed.${x}`, "stoerung", "", true)); add(id, "org.voraus", "stoerung", "Vorwarnung");
       } else if (id === "zw.tuerme") { add("prof.chefin", id, "ziel", "gibt das Ziel vor"); add("org.sinne", id, "misst", "Messung"); add(id, "org.vorschlag", "karte", "Vorschlag");
         k.glieder.forEach((g) => { if (g.nr > 1 && g.nr !== 6 && g.zielAnteil != null) add(id, `g${g.nr}`, "ziel", `Ziel ${pz(g.zielAnteil)}`, g.nr !== eng); });
       } else if (id === "org.sinne") { k.glieder.filter((g) => g.gemessen).forEach((g) => add(`g${g.nr}`, id, "misst", PL.std(g.ist))); add(id, "zw.tuerme", "kreis", "meldet dem Regler");
-      } else if (id === "org.voraus") { A.bedingungen().filter((b) => b.offen > 0).forEach((b) => add(`bed.${b.key}`, id, "misst", `${b.offen} offen`)); add("rk.stoerung", id, "stoerung", "Vorwarnung"); add(id, "zw.tuerme", "kreis", "warnt vorher");
+      } else if (id === "org.voraus") { A.bedingungen().filter((b) => PL.bedOffen(b) > 0).forEach((b) => add(`bed.${b.key}`, id, "misst", `${PL.bedOffen(b)} offen`));   // HOTFIX 19.12. add("rk.stoerung", id, "stoerung", "Vorwarnung"); add(id, "zw.tuerme", "kreis", "warnt vorher");
       } else if (id === "org.vorschlag") { const hp = A.glied(eng).profil; add("zw.tuerme", id, "kreis", "Abstand zum Ziel"); if (hat(hp)) add(id, `prof.${hp}`, "karte", "Karte"); add(id, "org.haende", "kreis", "dann handeln");
       } else if (id === "org.sim") { add("zw.tuerme", id, "kreis", "probiert vorher aus"); add(id, "org.vorschlag", "kreis", "erst dann vorschlagen");
       } else if (id === "org.haende") { const hp = A.glied(eng).profil; add("org.vorschlag", id, "kreis", "Vorschlag"); if (hat(hp)) add(id, `prof.${hp}`, "handelt", `Stufe ${M.selbstGlobal()} von 5`); add(id, "netz", "handelt", "startet Abläufe");
@@ -185,10 +185,10 @@
     const dossierZeile = (d) => `<button class="pl-z${d.zustand === "eng" ? " dringend" : ""}" data-geh="${esc(d.id)}"><span>${esc(d.name)}</span><em>${d.startName ? `Ablauf der ${esc(d.startName)} · ` : ""}Schritt ${d.nr} von ${d.von} · ${esc(PL.kurz(d.text, 30))}</em></button>`;
     const spielZeile = (s, t, u) => `<button class="pl-z spiel" data-spiel="${esc(s)}"><span>${esc(t)}</span><em>${esc(u)}</em></button>`;
     function ueberblick() {
-      const k = M.ketteJetzt(), eng = k.engpass, e = k.glieder[eng - 1], sl = M.schleife(), offen = A.bedingungen().filter((b) => b.offen > 0), D = S.dossiers(), w = A.welt(), T = [], n = K.haeuser().length, el = PL.ids().filter((id) => !PL.ORT.has(id)).length;
+      const k = M.ketteJetzt(), eng = k.engpass, e = k.glieder[eng - 1], sl = M.schleife(), offen = A.bedingungen().filter((b) => PL.bedOffen(b) > 0), ungelesen = A.bedingungen().filter((b) => PL.bedOffen(b) == null), D = S.dossiers(), w = A.welt(), T = [], n = K.haeuser().length, el = PL.ids().filter((id) => !PL.ORT.has(id)).length;
       T.push(`<p class="pl-satz">Dein Betrieb als Stadt: jede beauftragte Stunde fährt die Bahn entlang durch 7 Bahnhöfe. Der Zwilling misst, vergleicht mit dem Ziel, schlägt vor und handelt, so weit du es erlaubst.</p>`, B.kreisBlock(null));
       T.push(F("u1", "Hier hakt es", `Bahnhof ${eng}`, `<div class="pl-liste">${B.zeileKnopf(`g${eng}`, e.unterZiel > 0 ? `${PL.zahl(e.unterZiel)} Std. unter dem Ziel` : "ansehen")}</div>${sl && sl.hebel ? `<p class="pl-satz klein">Der Zwilling schlägt vor: <b>„${esc(sl.hebel.text)}“</b>. Die Karte geht an ${esc(PL.pname(sl.hebel.profil))}.</p>` : ""}<div class="pl-liste">${spielZeile("kreis", "Den Regelkreis ansehen", "Schritt für Schritt")}</div>`, true));
-      T.push(F("u2", "Heute offen", offen.length ? `${offen.length} Bedingungen` : "nichts", offen.length ? `<div class="pl-liste">${offen.map((b) => B.zeileKnopf(`bed.${b.key}`, `${PL.anzahl(b.offen, b.einheit)}`)).join("")}</div>` : `<p class="pl-hinweis">Alle 8 Bedingungen sind in Ordnung.</p>`, true));
+      T.push(F("u2", "Heute offen", offen.length ? `${offen.length} Bedingungen` : ungelesen.length ? "nicht gemessen" : "nichts", offen.length ? `<div class="pl-liste">${offen.map((b) => B.zeileKnopf(`bed.${b.key}`, `${PL.anzahl(PL.bedOffen(b), b.einheit)}`)).join("")}</div>` : ungelesen.length ? `<p class="pl-hinweis">Welche Bedingungen heute offen sind: nicht gemessen.</p>` : `<p class="pl-hinweis">Alle 8 Bedingungen sind in Ordnung.</p>`, true));
       const W = S.werIstDran();
       T.push(F("u3", "Wer ist gerade dran?", `${D.length} Dossiers`, `${W.map((w) => `<div class="pl-wer"><button class="pl-wer-k" ${w.p ? `data-geh="prof.${esc(w.p)}" data-reiter="passiert"` : "disabled"}><b>${esc(w.name)}</b><span class="pl-pille ${w.eng ? "hakt" : "wartet"}">${w.liste.length === 1 ? "1 Dossier" : `${w.liste.length} Dossiers`}${w.eng ? ` · ${w.eng} blockiert` : ""}</span></button><div class="pl-liste">${w.liste.map(dossierZeile).join("")}</div></div>`).join("")}<p class="pl-hinweis">Beispiele der Übungswelt (erfunden). Jeder kleine Zug steht vor dem Gebäude, bei dem das Dossier gerade wartet.</p>`, true));
       T.push(`<h4 class="pl-h4">Die Stadt verstehen</h4><div class="pl-liste">${spielZeile("tour", "So liest du die Stadt", "Rundgang")}${spielZeile("stunde", "Der Weg der Stunde", "die Bahn, Bahnhof für Bahnhof")}${spielZeile("kreis", "Der Regelkreis", "messen, vergleichen, handeln")}${spielZeile("profil:mitarbeiter", "Der Mitarbeiter in der Mitte", "er macht die Stunde")}</div>`);
