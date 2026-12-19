@@ -17,6 +17,8 @@
 
 ## Totaux
 
+> Mise à jour I154b : rejeu des 31 rouges sur la tête 39748265ab, totaux recalculés et lots classés → section « Rejeu I154b », en fin de document.
+
 | Classe | Nombre |
 |---|---|
 | GETESTET | 10 |
@@ -924,3 +926,35 @@ Imports de fichiers protégés par des bancs joués (cités, cibles non ouvertes
 | `src/modules/v2/ziel/__tests__/vague2.test.js` | exit 0 · grep 0 · Tests 15 passed (15) | exit 0 · grep 0 · Tests 15 passed (15) |
 | `src/modules/v2/ziel/__tests__/voreinstellung-1219.test.js` | exit 0 · grep 0 · Tests 9 passed (9) | exit 0 · grep 0 · Tests 9 passed (9) |
 | `src/modules/v2/ziel/__tests__/ziel.test.js` | exit 0 · grep 0 · Tests 38 passed (38) | exit 0 · grep 0 · Tests 38 passed (38) |
+
+## Rejeu I154b sur la tête 39748265ab (19.12, worktree, chaque banc seul, UTC puis Berlin)
+
+Les 31 bancs rouges de 50e7fd7b83 rejoués sur `origin/reprise/pose-1218-n-essai` @ `39748265ab` : **16 passent au vert** (keine-paie-jsx, maxalter-band, c2-maquette-nachweis, c2-maquette-tafel, fermeture-1219, inverse-reel, ma-optionen, tafel-1219, warum-1218, audit-18-20, kern, audit06, audit12, recette.test.js, aus-octet-global, rahmen-audit08), **15 restent rouges** (UTC et Berlin).
+
+Totaux recalculés (résultats de la tête pour ces 31 bancs, les 301 autres inchangés de 50e7fd7b83) : GETESTET 14 · VERT-PAS-EN-PROD 18 · VERT-SUR-KOPIE 94 · ROUGE 35 · SANS BANC 0 (161).
+
+ROUGE restantes : §2.2 §4.2 §7.1 §8.1(2) §8.2(2) §9.1(2) §9.3 §9.4(3) §9.5(2) §9.6(3) §10.2(3) §10.3(3) §10.5(2) §10.6 §12.3 §13.3 §14.1(2) §14.2(2) §14.4(2) §14.5(2) §14.6(2) §14.7 §16.1(3) §16.2(3) §16.4(3) §16.5 §16.7(3) §17.2 §17.3(2) §17.4(2) R05 R33(2) R34 R56 R59 — (n) = nombre de bancs rouges sur l'exigence.
+
+### Lots prêts à confier (classés par exigences débloquées)
+
+« Débloque » = exigences dont ce banc est le SEUL rouge (vertes dès qu'il passe) ; « touche » = toutes les exigences où il est rouge. Propriétaire = auteur du dernier commit du fichier qui casse (git log sur la tête).
+
+| Rang | Banc | Cause courte | Propriétaire | Débloque | Touche | Fenêtre c2 en cours |
+|---|---|---|---|---|---|---|
+| 1 | `v2/pilot/__tests__/pilot-173-174.test.js` | liste exacte fiches concept-v2-* ↔ clés du plan : 119 ≠ 121 (manquent au plan concept-v2-ergebnis-echt-1219.md, concept-v2-ziel-haus-1219.md) | COMPTE2 (plan pilot) ; fiches : REPRISE 85fa90b5cb (ergebnis-echt), COMPTE2 b9b6b945b1 (ziel-haus) | 6 (§2.2, §10.6, §12.3, §13.3, §14.7, §17.2) | 11 | I149c (pilot-173-174) |
+| 2 | `v2/autonomie/__tests__/zulaessigkeit.test.js` | garde R33 « aucun écran n'importe le lot » : src/__tests__/a23-1219/selbst-zahlen-gezaehlt.test.js compté comme importeur (banc pris pour écran) | REPRISE 0fec36947a (A23) | 2 (R56, R59) | 5 | — |
+| 3 | `v2/recette/__tests__/registre-recette-1218.test.js` | fiche concept-v2-population-1219.md : 2 lignes « **Profil** » (1 attendue) | COMPTE2 cc102efa60 (I147) | 2 (R05, R34) | 3 | — |
+| 4 | `v2/ansicht/zwilling/__tests__/zwilling-suite-1218-chromium.test.js` | Chromium : Belastungsprobe / 16:40 / Ziel suchen / Ergebniskontrolle ne rendent pas (waitFor 20 s, 4/4 cadres) | REPRISE c127ffc2ef (lot D) | 1 (§9.3) | 9 | — |
+| 5 | `v2/anschluss/__tests__/sicht-1218.test.js` | sicht.js tire lib/rollenRecht1219.js (12 feuilles au lieu de 11) ; ansicht/zwilling/reel.js lit echt.js/lage.js hors LAUF_LESER | REPRISE b2872c8f52 (rollenRecht) + COMPTE2 fdea72c851 (reel.js) | 1 (§16.5) | 5 | — |
+| 6 | `src/__tests__/lauf4/banc-ankertabelle.test.js` | 1 test skipped (skipped = pas vert) | REPRISE / LAUF 4 (ab068ab8de) | 1 (§4.2) | 1 | I155e (rouges-anciens) ? |
+| 7 | `src/__tests__/v10.loi.test.js` | ③c document de couverture COMMITTÉ dérivé de sa source (registre, ZUTEILUNG, dossiers) — à régénérer | REPRISE (fichier généré, pose) | 1 (§7.1) | 1 | I155e (rouges-anciens) ? |
+| 8 | `v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx` | garde importeurs : ansicht/__tests__/namen-releve-1219.test.jsx compté comme importeur de l'écran (4 au lieu de 3) | REPRISE e4e7df06a9 (AUDIT-NOMS) | 0 | 10 | — |
+| 9 | `v2/ansicht/krise/__tests__/sprache-1219.test.jsx` | garde : lage/modell.js 165 lignes au lieu de 164 (hotfix lage_null 0cfa530676) | REPRISE 3f135d1c74 (fusion prod-hotfix6) | 0 | 6 | — |
+| 10 | `v2/anschluss/__tests__/anschluss-lesen-1217.test.js` | 16.7 : vertretungSicht1219.js et kern/appTor.js « nennen supabase » dans la chaîne d'anschluss/index.js | REPRISE 7d82e819c6 (A56) + cead9902aa (A61) | 0 | 4 | I149c (kern) ? |
+| 11 | `src/modules/signale1216/__tests__/signale-alle-1218.test.js` | table des porteurs : 29 types « rôle » au lieu de 28 ; quelle_veraltet sans porteur | COMPTE2 7c62bc90a8 (introduit quelle_veraltet) ; banc REPRISE 22ea1e50d6 | 0 | 3 | I155e (rouges-anciens) ? |
+| 12 | `v2/dossier/__tests__/speicher-r6.test.js` | garde R6 : ergebnis/V2Ergebniskontrolle.jsx importe speicher.js (7 au lieu de 6) | REPRISE 1d5ee818ea (V2 A8) | 0 | 3 | — |
+| 13 | `v2/ansicht/__tests__/montages-c2-1219.test.jsx` | V2Krise.jsx : ligne `const werkzeuge = …` changée hors porte/import/retour | REPRISE a0dfb4b1a2 (COORD, commentaire A61) | 0 | 2 | — |
+| 14 | `v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx` | clé AUS : rendu Lage (prognose) ≠ V2LageVoll.jsx d'avant (hotfix lage_null) | COMPTE2 00dde100b8 (V2LageVoll) / REPRISE 3f135d1c74 (modell.js) | 0 | 1 | — |
+| 15 | `v2/referenzen/__tests__/referenzen20.test.js` | REFERENZEN-20.md dérivé (S01–S16, N16, sortie du script) — chap. 20, hors décompte | COMPTE2 d4b23c1606 | 0 | 0 | — |
+
+Fenêtres en cours citées par COORD2 : I149c g6/kern/pilot-173-174 ; I148d aus-octet (banc vert sur la tête) ; I155e rouges-anciens, ma-optionen (vert sur la tête), banc-croise ; I159 sans-kopie (→ les 94 VERT-SUR-KOPIE) ; I130d chaîne besoins. « ? » = rattachement probable, non confirmé.
