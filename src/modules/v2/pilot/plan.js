@@ -154,6 +154,9 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
+  { key: "concept:v2_rechnungen_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Rechnungen aus den echten Tabellen (R25), von keinem Bildschirm gerufen" },   // I158g : fiche I161 (7f86f110ae) absente du plan → liste exacte rouge à la tête
+  { key: "concept:v2_rechnungen_bezahlt_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Zahlungseingang der Rechnungen als zweite Quelle (R25)" },   // I158g
+  { key: "concept:v2_exposition_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Einmalige Belastung je Schicht auf der echten Woche (R44)" },   // I158g
   { key: "concept:v2_libellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Abdeckung im Plan" },
   { key: "concept:v2_gedaechtnis_1216", phase: "vorbereitung", sieht: PLAN, was: "Gedächtnis (eigene Entscheidungen)" },
   { key: "concept:v2_quellen_zeit_1218", phase: "vorbereitung", sieht: PLAN, was: "Quellen und Zeit" },
