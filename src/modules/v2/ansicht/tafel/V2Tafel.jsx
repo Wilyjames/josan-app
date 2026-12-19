@@ -11,7 +11,7 @@
 //  (lageTor.js). Lecture seule : rien n'est écrit, envoyé ni affecté. Aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js"; import { datumAnzeige } from "../../zeit/datumAnzeige.js";   /* I146c : fix:datum_anzeige_1219 (AUS : valeur telle quelle, à l'octet) */
+import { tt } from "../../../../i18n.js"; import { datumAnzeige } from "../datumAnzeige.js";   /* I146c : fix:datum_anzeige_1219 (AUS : valeur telle quelle, à l'octet) */
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { ohneKopieAn } from "../ohnekopie/schalter.js";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → lecture cassée = rien lu, jamais la copie ; AUS : à l'octet */
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";

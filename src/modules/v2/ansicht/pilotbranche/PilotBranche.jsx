@@ -8,7 +8,7 @@
 //  Modèle pur : src/modules/v2/pilot/branche.js.
 // ============================================================
 import { useMemo } from "react";
-import { tt } from "../../../../i18n.js"; import { datumAnzeige } from "../../zeit/datumAnzeige.js";   /* I146c : fix:datum_anzeige_1219 (AUS : valeur telle quelle, à l'octet) */
+import { tt } from "../../../../i18n.js"; import { datumAnzeige } from "../datumAnzeige.js";   /* I146c : fix:datum_anzeige_1219 (AUS : valeur telle quelle, à l'octet) */
 import { pilotAn } from "../../pilot/pilot1218.js";
 import { brancheModell } from "../../pilot/branche.js";
 import { schalterLesbar } from "../pilot/schalterLesbar.js";

@@ -1,6 +1,6 @@
 # fix:datum_anzeige_1219
 
-**Clé** : `read_from["fix:datum_anzeige_1219"]` = "an" (`schalterAn`, lue par `src/modules/v2/zeit/datumAnzeige.js`). Livrée AUS.
+**Clé** : `read_from["fix:datum_anzeige_1219"]` = "an" (`schalterAn`, lue par `src/modules/v2/ansicht/datumAnzeige.js`). Livrée AUS.
 Clé du compte 2 (I146c, 19.12.2026). Lohn/Projekte : manuell, auf Wunsch des Chefs.
 **Profil** : jedes Profil, das heute schon die V2-Kennzahlen (V2Tafel unter der Lage) oder die Pilot-Seite (PilotBranche) sieht; der Schlüssel ändert nicht, wer diese Bildschirme sieht.
 **Rückweg** : remettre la clé à « aus » (ou la retirer) ; absente, illisible ou différente de "an" (« aus », « AN », « ») →
@@ -20,4 +20,4 @@ V2Tafel et PilotBranche sans clé ; C1 l'a renvoyé : la correction passe derri�
 
 **Ce que la clé ne fait PAS** : aucune lecture, aucune écriture, aucune horloge nouvelle ; aucune paie ; aucun fichier épinglé.
 
-**Banc** : `src/modules/v2/zeit/__tests__/datum-anzeige-1219.test.jsx` (① AUS octet, ② AN, ③ contre-épreuve).
+**Banc** : `src/modules/v2/ansicht/__tests__/datum-anzeige-1219.test.jsx` (① AUS octet, ② AN, ③ contre-épreuve).

@@ -14,7 +14,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { datumAnzeige, DATUM_ANZEIGE_SCHALTER as K } from "../datumAnzeige.js";
+import { datumAnzeige, DATUM_ANZEIGE_SCHALTER as K } from "../../ansicht/datumAnzeige.js";
 import { tafelBild } from "../../ansicht/tafel/tafelWelt.js";
 import { TafelAnsicht } from "../../ansicht/tafel/V2Tafel.jsx";
 import { kopieVerdikte, KOPIE_JETZT } from "../../ansicht/lage/kopie.js";
@@ -74,11 +74,11 @@ describe("③ contre-épreuve", () => {
 
 describe("④ sources", () => {
   it("pas de lookbehind ni de px ; une ligne d'import complétée par écran, aucune ligne ajoutée", () => {
-    for (const p of ["src/modules/v2/zeit/anzeigeDatum.js", "src/modules/v2/zeit/datumAnzeige.js"]) { expect(lies(p)).not.toMatch(/\(\?<[=!]/); expect(lies(p)).not.toMatch(/\d+px/); }
+    for (const p of ["src/modules/v2/zeit/anzeigeDatum.js", "src/modules/v2/ansicht/datumAnzeige.js"]) { expect(lies(p)).not.toMatch(/\(\?<[=!]/); expect(lies(p)).not.toMatch(/\d+px/); }
     for (const p of ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/pilotbranche/PilotBranche.jsx"]) {
       let basis = null; try { basis = execFileSync("git", ["show", `bb612c980c:${p}`], { cwd: WURZEL, encoding: "utf8" }); } catch { /* clone superficiel */ }
       if (basis) expect(lies(p).split("\n").length, p).toBe(basis.split("\n").length);
-      expect(lies(p)).toMatch(/import \{ datumAnzeige \} from "\.\.\/\.\.\/zeit\/datumAnzeige\.js"/);
+      expect(lies(p)).toMatch(/import \{ datumAnzeige \} from "\.\.\/datumAnzeige\.js"/);
     }
   });
 });
