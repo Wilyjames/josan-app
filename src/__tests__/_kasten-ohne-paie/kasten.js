@@ -6,7 +6,7 @@
 //  VRAIE valeur de paie ne la reçoit pas : cette partie du banc est NON PROUVÉE (voir son en-tête). Aucun montant de paie.
 //  Usage : `import "./_kasten-ohne-paie/<banc>.js"` EN PREMIER dans le banc ; ce fichier appelle kastenSetzen().
 // ============================================================
-import { vi } from "vitest";
+import { vi, it, describe } from "vitest";
 import NAMEN from "./namen.json" with { type: "json" };
 
 const neutral = () => undefined;
@@ -51,5 +51,5 @@ export const KASTEN_PFADE = Object.keys(NAMEN);
 export const KASTEN_AKTIV = true;
 /** `it` qui exige le VRAI module de paie (règle de paie, forme de semaine de woche.js…) : jamais enregistré sous le Kasten →
  *  NON PROUVÉ (ni vert simulé, ni « skipped »). Sans Kasten, le banc d'origine le ferait tourner. */
-export const itMitPaie = (...a) => { if (!KASTEN_AKTIV) throw new Error("itMitPaie : pas de monde réel dans ce dépôt (" + a[0] + ")"); };
-export const describeMitPaie = (...a) => { if (!KASTEN_AKTIV) throw new Error("describeMitPaie : pas de monde réel (" + a[0] + ")"); };
+export const itMitPaie = (name) => it.todo("NON PROUVÉ (paie) · " + name);
+export const describeMitPaie = (name) => describe.todo("NON PROUVÉ (paie) · " + name);
