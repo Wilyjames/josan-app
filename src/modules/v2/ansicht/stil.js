@@ -19,7 +19,7 @@ export const V2E_CSS = `
 .v2e-marke{position:absolute;top:-.625rem;right:.875rem;z-index:1;display:inline-flex;align-items:center;gap:.25rem;padding:.0625rem .5rem;border-radius:62.5rem;background:var(--akzent);color:var(--akzent-tinte,var(--auf-akzent,#221A08));font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .v2e-ueber{display:inline-flex;align-items:center;gap:.5rem;margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--akzent-tx)}
 .v2e-leise{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
-.v2e-kopie{display:flex;align-items:center;gap:.5rem;padding:.5rem .875rem;border:1px solid color-mix(in oklab,var(--akzent) 45%,var(--linie-weich));border-radius:.75rem;background:color-mix(in oklab,var(--akzent) 10%,var(--flaeche));color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:600}
+.v2e-kopie{display:flex;align-items:center;gap:.5rem;padding:.5rem .875rem;border:1px solid color-mix(in oklab,var(--akzent) 45%,var(--linie-weich));border-radius:.75rem;background:color-mix(in oklab,var(--akzent) 10%,var(--flaeche));color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:600}.v2e-kopie>*{min-width:0;overflow-wrap:anywhere}
 .v2e-kopie svg{flex:none;width:1rem;height:1rem}
 .v2e-satz{font-size:var(--fs-3xl);font-weight:750;line-height:1.15;letter-spacing:-.02em;color:var(--tinte);overflow-wrap:anywhere}
 .v2e-satz[data-ton=ungemessen]{color:var(--tx-muted)}
@@ -49,7 +49,7 @@ button.v2e-vd{cursor:pointer}
 .v2e-block{display:flex;flex-direction:column;gap:.375rem;padding:.75rem .875rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
 .v2e-block ul{margin:0;padding-left:1.125rem;display:flex;flex-direction:column;gap:.25rem;font-size:var(--fs-sm);color:var(--tx-body,var(--tinte))}
 .v2e-quellen{display:flex;flex-wrap:wrap;gap:.25rem}
-.v2e-chip{display:inline-flex;align-items:center;gap:.25rem;padding:.0625rem .5rem;border:1px solid var(--linie-weich);border-radius:62.5rem;background:var(--flaeche);font-size:var(--fs-xs);white-space:nowrap}
+.v2e-chip{display:inline-flex;align-items:center;gap:.25rem;padding:.0625rem .5rem;border:1px solid var(--linie-weich);border-radius:62.5rem;background:var(--flaeche);font-size:var(--fs-xs);white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}
 .v2e-chip[data-gelesen=nein]{color:var(--st-warn);border-color:color-mix(in oklab,var(--st-warn) 45%,var(--linie-weich))}
 .v2e-chip[data-gelesen=ja]{color:var(--st-ok)}
 .v2e-raster{display:grid;gap:.75rem;min-width:0}
