@@ -1,0 +1,1602 @@
+{
+ "profil": "einsatzleiter",
+ "kw": [
+  "2026-W50",
+  "2026-W51",
+  "2026-W52"
+ ],
+ "zeilen": [
+  {
+   "id": "sig.abwesenheit_offen",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": []
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": []
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": []
+    }
+   },
+   "domaene": "antraege",
+   "anker": "objekte",
+   "filter": {
+    "titel": "Abwesenheit"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.anforderung_ueberfaellig_anschlaege",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.anforderung_ueberfaellig",
+    "code": "anforderung_ueberfaellig"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.anforderung_ueberfaellig_bestaetigung",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:bestaetigung_offen"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:bestaetigung_offen"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:bestaetigung_offen"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.bestaetigung_offen",
+    "code": "bestaetigung_offen"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.anforderung_ueberfaellig_checkliste",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.anforderung_ueberfaellig",
+    "code": "anforderung_ueberfaellig"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.anforderung_ueberfaellig_kraftstoff",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:kraftstoff_anfrage"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:kraftstoff_anfrage"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:kraftstoff_anfrage"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.kraftstoff_anfrage",
+    "code": "kraftstoff_anfrage"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.anforderung_ueberfaellig_ln",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_fehlt"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_fehlt"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_fehlt"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_fehlt",
+    "code": "ln_fehlt"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.anforderung_ueberfaellig_verfuegbarkeit",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:anforderung_ueberfaellig"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.anforderung_ueberfaellig",
+    "code": "anforderung_ueberfaellig"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.aufgabe_blockiert",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:aufgabe_blockiert"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:aufgabe_blockiert"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:aufgabe_blockiert"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.aufgabe_blockiert",
+    "code": "aufgabe_blockiert"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.aufgabe_ueberfaellig",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:aufgabe_faellig"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:aufgabe_faellig"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:aufgabe_faellig"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.aufgabe_faellig",
+    "code": "aufgabe_faellig"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.beleg_fehlt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:tankbeleg_mahnung"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:tankbeleg_mahnung"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:tankbeleg_mahnung"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.tankbeleg_mahnung",
+    "code": "tankbeleg_mahnung"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.bericht_kritisch",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:bericht_kritisch"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:bericht_kritisch"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:bericht_kritisch"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.bericht_kritisch",
+    "code": "bericht_kritisch"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.bestand_niedrig",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:bestand_niedrig"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:bestand_niedrig"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:bestand_niedrig"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.bestand_niedrig",
+    "code": "bestand_niedrig"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.dokument_auffaelligkeit",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:dokument_auffaelligkeit"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:dokument_auffaelligkeit"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:dokument_auffaelligkeit"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.dokument_auffaelligkeit",
+    "code": "dokument_auffaelligkeit"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.einweisung_fehlt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:einweisung_fehlt"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:einweisung_fehlt"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:einweisung_fehlt"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.einweisung_fehlt",
+    "code": "einweisung_fehlt"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.fahrt_nach_planaenderung",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:fahrt_nach_planaenderung"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:fahrt_nach_planaenderung"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:fahrt_nach_planaenderung"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.fahrt_nach_planaenderung",
+    "code": "fahrt_nach_planaenderung"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.fahrzeug_bedarf",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:fz_bedarf"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:fz_bedarf"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:fz_bedarf"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.fz_bedarf",
+    "code": "fz_bedarf"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.fahrzeug_tuev_laeuft_ab",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:fz_tuev"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:fz_tuev"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:fz_tuev"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.fz_tuev",
+    "code": "fz_tuev"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.fuehrerschein_laeuft_ab",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:fuehrerschein_laeuft_ab"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:fuehrerschein_laeuft_ab"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:fuehrerschein_laeuft_ab"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.fuehrerschein_laeuft_ab",
+    "code": "fuehrerschein_laeuft_ab"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.kette_schritt_wartet",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:kette_schritt_wartet"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:kette_schritt_wartet"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:kette_schritt_wartet"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.kette_schritt_wartet",
+    "code": "kette_schritt_wartet"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.kontrolle_offen",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:kontrolle_offen"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:kontrolle_offen"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:kontrolle_offen"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.kontrolle_offen",
+    "code": "kontrolle_offen"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.kraftstoff_offen",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:kraftstoff_anfrage"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:kraftstoff_anfrage"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:kraftstoff_anfrage"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.kraftstoff_anfrage",
+    "code": "kraftstoff_anfrage"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.licht",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": null
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": null
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": null
+    }
+   },
+   "domaene": "signale",
+   "anker": "signale",
+   "filter": {
+    "code": "licht"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_abgelehnt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_klaerung"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_klaerung"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_klaerung"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_klaerung",
+    "code": "ln_klaerung"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_fehlt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_fehlt"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_fehlt"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_fehlt"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_fehlt",
+    "code": "ln_fehlt"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_freigabe_ohne_empfaenger",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_freigabe_ohne_empfaenger"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_freigabe_ohne_empfaenger"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_freigabe_ohne_empfaenger"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_freigabe_ohne_empfaenger",
+    "code": "ln_freigabe_ohne_empfaenger"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_korrektur_angefordert",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_korrektur"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_korrektur"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_korrektur"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_korrektur",
+    "code": "ln_korrektur"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_ruecklauf_zu_pruefen",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_eingereicht"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_eingereicht"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_eingereicht"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_eingereicht",
+    "code": "ln_eingereicht"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_scan_ohne_zuordnung",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_zuordnung"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_zuordnung"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_zuordnung"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_zuordnung",
+    "code": "ln_zuordnung"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_unterschrift_fehlt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_unterschrift_fehlt"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_unterschrift_fehlt"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_unterschrift_fehlt"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_unterschrift_fehlt",
+    "code": "ln_unterschrift_fehlt"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ln_zuordnung_abweichung",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:ln_zuordnung"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:ln_zuordnung"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:ln_zuordnung"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.ln_zuordnung",
+    "code": "ln_zuordnung"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.lohn_abrechnung_ungesehen",
+   "haus": true,
+   "oeffnet": "kein",
+   "kein": "kein Inneres (Lohn)",
+   "je": {}
+  },
+  {
+   "id": "sig.lohn_ist_abweichung",
+   "haus": true,
+   "oeffnet": "kein",
+   "kein": "kein Inneres (Lohn)",
+   "je": {}
+  },
+  {
+   "id": "sig.lv_alarm",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:lv_alarm"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:lv_alarm"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:lv_alarm"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.lv_alarm",
+    "code": "lv_alarm"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.ma_nicht_planbar",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:nachweis_blockiert_einsatz"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:nachweis_blockiert_einsatz"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:nachweis_blockiert_einsatz"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.nachweis_blockiert_einsatz",
+    "code": "nachweis_blockiert_einsatz"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.material_nicht_bereit",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:material_nicht_bereit"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:material_nicht_bereit"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:material_nicht_bereit"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.material_nicht_bereit",
+    "code": "material_nicht_bereit"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.material_rueckgabe_ueberfaellig",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:material_rueckgabe_faellig"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:material_rueckgabe_faellig"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:material_rueckgabe_faellig"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.material_rueckgabe_faellig",
+    "code": "material_rueckgabe_faellig"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.monat_nicht_abschliessbar",
+   "haus": true,
+   "oeffnet": "kein",
+   "kein": "kein Inneres (Lohn)",
+   "je": {}
+  },
+  {
+   "id": "sig.nachweis_laeuft_ab",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:dokument_ablauf"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:dokument_ablauf"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:dokument_ablauf"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.dokument_ablauf",
+    "code": "dokument_ablauf"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.nk_bewertung_offen",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:nk_bewertung_offen"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:nk_bewertung_offen"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:nk_bewertung_offen"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.nk_bewertung_offen",
+    "code": "nk_bewertung_offen"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.nk_frist_ueberschritten",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:nk_frist"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:nk_frist"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:nk_frist"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.nk_frist",
+    "code": "nk_frist"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.nk_wirksamkeit_offen",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:nk_frist"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:nk_frist"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:nk_frist"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.nk_frist",
+    "code": "nk_frist"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.pflicht_vor_einsatz",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:nachweis_blockiert_einsatz"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:nachweis_blockiert_einsatz"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:nachweis_blockiert_einsatz"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.nachweis_blockiert_einsatz",
+    "code": "nachweis_blockiert_einsatz"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.rechnung_fehlt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:rechnung_fehlt"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:rechnung_fehlt"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:rechnung_fehlt"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.rechnung_fehlt",
+    "code": "rechnung_fehlt"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.schicht_problem",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:problem_gemeldet"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:problem_gemeldet"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:problem_gemeldet"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.problem_gemeldet",
+    "code": "problem_gemeldet"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.schicht_unbestaetigt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:bestaetigung_offen"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:bestaetigung_offen"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:bestaetigung_offen"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.bestaetigung_offen",
+    "code": "bestaetigung_offen"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.tausch_offen",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:tausch_offen"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:tausch_offen"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:tausch_offen"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.tausch_offen",
+    "code": "tausch_offen"
+   },
+   "folgtKw": true
+  },
+  {
+   "id": "sig.unterkunft_fehlt",
+   "haus": true,
+   "oeffnet": "innen",
+   "kein": null,
+   "je": {
+    "2026-W50": {
+     "art": "innen",
+     "standKw": "2026-W50",
+     "treffer": [
+      "signaltyp:unterkunft_entscheidung"
+     ]
+    },
+    "2026-W51": {
+     "art": "innen",
+     "standKw": "2026-W51",
+     "treffer": [
+      "signaltyp:unterkunft_entscheidung"
+     ]
+    },
+    "2026-W52": {
+     "art": "innen",
+     "standKw": "2026-W52",
+     "treffer": [
+      "signaltyp:unterkunft_entscheidung"
+     ]
+    }
+   },
+   "domaene": "signale",
+   "anker": "objekte",
+   "filter": {
+    "element": "sig.unterkunft_entscheidung",
+    "code": "unterkunft_entscheidung"
+   },
+   "folgtKw": true
+  }
+ ],
+ "fehler": []
+}
