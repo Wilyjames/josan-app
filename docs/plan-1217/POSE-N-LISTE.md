@@ -203,7 +203,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 187 | planspiel-vorladen-2-1219 (premier geste → quellenVorziehen ; perf:planspiel_vorladen_1219) | b20a4ad94d | SELBST | sur #134 1a8e72b93c ; PlanspielTor intouché ; ville −3,0 à −3,3 s ; banc 20/20, keine-paie 345, garde-epingles 11, puls 17 ; build 161/0 |
 | 188 | planspiel2-quelle-wort-1219 (mot lisible au lieu de la clé dans « nicht gelesen ») | 056ae1ff0f | PLANSPIEL-2 | base prod c9992ec3b3 ; candidat HOTFIX avec Klickzonen ; quelle-wort 6/6, 38 fichiers UTC+Berlin, build 187/0 |
 | NOTE P1 V2 | a131179421 (lage-null) + 3d28389c20 (A25 Kennung) sont DANS l'essai → arrivent avec la pose n ; clé P1 V2 reste AUS jusque-là | — | COORD | 03:58 |
-| 189 | c-fermeture-repin-1219 (fermeture-1219 comparé à la prod a6dfc5b801 ; choixWelt +2 exactement) | e63cbda5bb | C | 12/12 UTC+Berlin, build 167/0 |
+| 189 | REMPLACÉE par #203 — c-fermeture-repin-1219 (fermeture-1219 comparé à la prod a6dfc5b801 ; choixWelt +2 exactement) | e63cbda5bb | C | 12/12 UTC+Berlin, build 167/0 |
 | 190 | p-liste-1218 H6 (couche Liste dans appDaten, 2 lignes complétées) | d7e363f706 | P | = #132 d7b74cd00e + P.md ; sécurité 9/9 ; montagen-1218 1 rouge réglé par #110 cdf3928281 |
 | 191 | c2-int-403-c2-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | f6f2f9ee3b | compte 2 | conflits : générés seuls (fichenIndex, schalterManifest) |
 | 192 | c2-int-zwilling-graphe-1219-tete (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | b71e1b07a4 | compte 2 | sur la tête n ; contient c2-int-zwilling-reel-1219-tete e691ecef34 ; générés seuls |
@@ -218,6 +218,8 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 201 | v2-tranche-telefon-1219 (WIP V2 : attendre le PRÊT V2, base 0cf942c777, puis hotfix5 en prod) | dd120b5d5f | V2 | rebase : conflit TrancheVergleich.jsx |
 | 202 | DOUBLON de #189 — c-fermeture-repin-1219 | e63cbda5bb | C | fusion propre (fermeture-1219 réépinglé sur la prod a6dfc5b801) |
 | IGNORER | planspiel-vorladen-2-1219 @20cf838212 (inventaire codeVorladen) | 20cf838212 | SELBST | doublon de RECETTE rollen-recht2 ; poser b20a4ad94d (#187) seulement |
+| 203 | c-fermeture-repin-2-1219 (réépinglé sur la prod hotfix4 0cf942c777 ; vergleich.js 65) | b7c2aaa57c | C | REMPLACE #189 e63cbda5bb ; 12/12 UTC+Berlin ; build 167/0 |
+| 204 | mz-a53-zahl-1219 A53-4 (libellule « für mein Profil » compte seulement ma liste ; fix:v2_a53_rueckweg_1219 AUS) | 15f2d49321 | MZ | sur essai 8eb5d3e2ae ; mz-a53-zahl 5/5, mz-1218 30/30, audit-10-4-suite 13/13, zeit 33/33 ; build 167/0 |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
