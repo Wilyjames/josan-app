@@ -1,0 +1,48 @@
+# RESTE AVANT LA POSE N
+
+Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
+Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
+Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
+
+**Tête de l'essai mesurée : ca52029794** (19.12 ~06:20Z)
+
+## A. Rouges et skips OUVERTS sur la tête (mesurés)
+
+| # | banc | état sur ca52029794 | cause | propriétaire | sha attendu | heure annoncée |
+|---|---|---|---|---|---|---|
+| A1 | src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx | ROUGE 4/5 (UTC = Berlin) | 5 bancs importent l'écran au lieu des 4 nommés : namen-releve-1219 à ajouter à la liste nommée (I150/4 refusé, REPONSES 06:08Z) | MZ | — | — |
+| A2 | scripts/c2-fichen/__tests__/pruefen.test.js | ROUGE 7/8 | 4 fiches compte 2 incomplètes : concept-v2-autonomie-1216, -gedaechtnis-1216, -l0-1216, -zeit-1216 (ma-sicht-nur-ich-1219 déjà réglée) | compte 2 | — | — |
+| A3 | tests/ablaeufe-1216/d5-abdeckung.test.mjs | ROUGE 4/5 | appels d'écriture absents de D5.json | C (ré-ancrage final unique) | — | fin des vagues |
+| A4 | src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js | SKIP 1 (10 passed) = ROUGE | ④ Probe ; même cause en prod | ROUGES | P-60 c61f517826 (hotfix Planspiel, à rebaser sur 4827b151a4) puis P-54 76c580d24f dans l'essai | — |
+
+## B. Guéris sur la tête (mesurés, pour mémoire)
+
+pilot-173-174 17/17 · speicher-r6 10/10 (#287) · sicht-1218 17/17 · signale-alle-1218 24/24 · planspiel-1215-sicherheit 9/9 seul (lenteur ~22 min, hors série) · et les 15 verts de 05c243159a (t12, montages-c2, c2-zugang, warum, audit-18-20, audit06, audit12, recette, eventlog, vertretung-pglite, c2-maquette-pilot, ecrans-172, mz-1218-chromium, tafel-1219, chiffres-einsatz).
+
+## C. Ouverts DÉCLARÉS (REPONSES compte 2), rejeu en cours
+
+| # | sujet | propriétaire | source |
+|---|---|---|---|
+| C1 | c2-cles-2bis-1219 (clé ma:sicht_nur_ich_1219 dans la liste) + c2-recette-an-1219-chromium (préfixe ma:) | compte 2 | COORD 05:34Z |
+| C2 | registre-recette-1218 : 2 lignes « Profil » dans concept-v2-population-1219.md | compte 2 | COORD 05:38Z |
+| C3 | liste-karte-1219 (AUS ≠ octet) | DOSSIER #296 | COORD 06:07Z |
+| C4 | echt-i149e-bildschirme-1219 (attend l'ancien comportement datenWahl) | compte 2 | COORD 06:08Z |
+| C5 | aus-octet-global-1219 (#259) : référence à refaire sur la tête → P-57 rebase | compte 2 | COORD 06:01Z |
+
+## D. Lots attendus avant la pose (oublis + arbitrages COORD)
+
+| lot | état | propriétaire | sha attendu |
+|---|---|---|---|
+| P-39 c2-int-banc-croise-b-tete2 | rebase (reelWelt.js) | compte 2 | nouveau sha |
+| P-43 dossier-d3-chromium | rebase (mz-1218-chromium.test.js) | DOSSIER | nouveau sha |
+| P-44 c2-seul-ma-nur-id-quellen | après fusion I157 → I156 | compte 2 | nouveau sha |
+| P-46 c2-seul-paie-garde-graphe | VERDICT de C attendu | C | 3b9d270484 |
+| P-48 planspiel2-ablauf-gesten | refusé : sous fix:planspiel_gesten_null_1219 AUS | PLANSPIEL-2 | nouveau sha |
+| P-51 selbst-a23-garde | après d124 | SELBST | 79de709738 |
+| P-56 signale-anker | DOSSIER applique | DOSSIER | — |
+| P-57 c2-aus-octet-global-tete2 | rebase (3 fichiers) | compte 2 | nouveau sha |
+| P-61 c2-seul-sicht-1218 | renvoyé : clé fix:sicht_reel_leser_1219 AUS | compte 2 | nouveau sha |
+| P-59 quellen-factice-g1 | pose n après hotfix7 | QUELLEN | 51ed7787b2 |
+| P-62 … P-67 | proposés 06:15Z, arbitrage COORD attendu | RECETTE, DOSSIER, P, SELBST, PLANSPIEL | voir POSE-N-LISTE |
+| I157 → I156, A13 avec clé, M10 R25 | ouverts | compte 2 | — |
+| WIP sans numéro | mz-namen-rallumage 47c887900e (MZ), quellen-t4-lage 148ef6673c (QUELLEN), P-27 planspiel3-cles (PLANSPIEL-3) | — | PRÊT attendu |
