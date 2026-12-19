@@ -1,7 +1,7 @@
 // ============================================================
 //  HOTFIX PLANSPIEL 19.12.2026 (COORD 08:50Z, trouvé par QUELLEN) — « Eskalation · geschützte Schritte : 0 von 0 Schritten »
-//  (lesen/regelkreis.js, eskalationTeil) sous la clé du hotfix fix:planspiel_keine_fakezahlen_1219 :
-//   · AN, lecture faite mais aucun Schritt : « keine geschützten Schritte gelesen » (lu, vide), jamais « 0 von 0 » ;
+//  et « eigene Ketten : 0 Schritte » (lesen/regelkreis.js, eskalationTeil) sous la clé du hotfix fix:planspiel_keine_fakezahlen_1219 :
+//   · AN, lecture faite mais aucun Schritt : « keine geschützten Schritte gelesen » / « keine eigenen Ketten gelesen », jamais « 0 » ;
 //   · non lu (RPC absent, refusé, réponse sans schutz/ketten) : comme avant, aucune ligne « geschützte Schritte », « nicht gemessen »
 //     dans nichtGemessen — les deux restent distincts ;
 //   · une lecture avec des Schritte : inchangée, clé AN ou AUS ;
@@ -38,6 +38,12 @@ describe("AN : lu mais vide ≠ « 0 von 0 » ≠ non lu", () => {
     expect(e.text).toBe("Keine geschützten Schritte gelesen: die Antwort nennt keinen Schritt.");
     expect(e.gemessen).toBe(true);
     expect(JSON.stringify(e)).not.toMatch(/0 von 0/);
+    const g = lies(LEER, { [K]: "an" }).eintraege.find((x) => x.id === "esk.eigen");
+    expect(g.wert).toBe("keine eigenen Ketten gelesen");
+    expect(g.text).toBe("Keine eigenen Ketten gelesen: die Antwort nennt keinen Schritt.");
+    expect(JSON.stringify(g)).not.toMatch(/\b0 Schritte/);
+    const m = lesenRegelkreis({ eskalation: LEER, schalter: { "zwilling:eskalation_1204": "an", [K]: "an" } }, { profil: "master", heute: HEUTE }).eintraege.find((x) => x.id === "esk.eigen");
+    expect(m.text).toBe("Keine eigenen Ketten gelesen: die Antwort nennt keinen Schritt. Nur die Geschäftsführung ändert Eskalationsketten.");
   });
   it("non lu (absent, refusé, sans schutz) : aucune ligne « geschützte Schritte », « nicht gemessen » dans nichtGemessen", () => {
     for (const roh of [null, { fehler: true }, { standard: STD }]) {
