@@ -32,18 +32,21 @@ const DATEIEN = {
     "export default neutral;", ""].join("\n"),
   "src/fehlt.js": "export const y = 1;\n",                                   // module NEUTRE : n'exporte pas « z »
   "src/e_fehlt.js": 'import { a } from "./lib/lohn.js";\nimport { z } from "./fehlt.js";\nglobalThis.__f = [a, z];\nexport default 1;\n',
+  "scan/index.html": '<script type="module" src="/main.js"></script>\n',
+  "scan/main.js": 'import { a } from "./xLohnA.js";\nconsole.log(a);\n',
+  "scan/xLohnA.js": `export const a = "${TEMOIN}";\n`,
   "src/e_pg.js": 'import x from "@electric-sql/pglite";\nglobalThis.__p = x;\nexport default x;\n',
 };
 for (const [rel, text] of Object.entries(DATEIEN)) { const p = path.join(T, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); }
 const E = (n) => path.join(T, "src", `e_${n}.js`);
 afterAll(() => {
   for (const rel of Object.keys(DATEIEN)) try { fs.unlinkSync(path.join(T, rel)); } catch { /* absent */ }
-  for (const d of ["src/lib", "src/a", "src/dist", "src", ""]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
+  for (const d of ["src/lib", "src/a", "src/dist", "src", "scan", ""]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
 });
 
 // --- espion fs : tout accès dont le chemin désigne un des 2 faux fichiers de paie ---
 const ZUGRIFFE = [];
-const trifft = (p) => { try { const s = String(p && p.href ? p.href : p); return s.includes(PAIE1) || s.includes(PAIE2) || s.endsWith("lib/lohn.js") || s.endsWith("bLohnC.js"); } catch { return false; } };
+const trifft = (p) => { try { const s = String(p && p.href ? p.href : p); return s.includes(PAIE1) || s.includes(PAIE2) || s.endsWith("lib/lohn.js") || s.endsWith("bLohnC.js") || s.endsWith("xLohnA.js"); } catch { return false; } };
 const NAMEN = ["statSync", "stat", "lstatSync", "lstat", "realpathSync", "realpath", "existsSync", "accessSync", "access", "openSync", "open", "readFileSync", "readFile", "createReadStream"];
 const ORIG = new Map(); const ORIGP = new Map(); let origNative;
 beforeEach(() => {
@@ -105,6 +108,19 @@ describe("vite build (configFile:false)", () => {
   it("par défaut : REFUS", async () => { await expect(vb(E("paie"))).rejects.toThrow(PAIE); });
   it("bouchon : construit, sans témoin, 0 accès fs ; N REFUS = 0, N BOUCHONS = 2", async () => { bouchon(); pruefe(await bilanz(() => vb(E("paie")))); });
   it("bouchon : un vrai export manquant d'un module neutre casse le build", async () => { bouchon(); await expect(vb(E("fehlt"))).rejects.toThrow(FEHLT); });
+});
+
+describe("D4 — serveur vite : le scan des dépendances reste REFUSÉ en mode bouchon (un bouchon n'arrête pas un scan natif)", () => {
+  it("bouchon + serveur avec découverte : refus « rolldown/experimental.scan » au journal des refus, 0 accès fs à xLohnA.js", async () => {
+    bouchon();
+    const n0 = journal().filter((z) => z.art === "natif-experimental" && z.pid === process.pid).length;
+    const { createServer } = await import("vite");
+    const s = await createServer({ configFile: false, root: path.join(T, "scan"), logLevel: "silent", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { entries: ["index.html"] } });
+    for (let i = 0; i < 100 && journal().filter((z) => z.art === "natif-experimental" && z.pid === process.pid).length === n0; i++) await new Promise((r) => setTimeout(r, 100));
+    await s.close();
+    expect(journal().filter((z) => z.art === "natif-experimental" && z.pid === process.pid).length).toBeGreaterThan(n0);
+    expect(ZUGRIFFE.filter((z) => z)).toEqual([]);
+  }, 30000);
 });
 
 describe("esbuild", () => {

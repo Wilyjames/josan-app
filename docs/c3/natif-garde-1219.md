@@ -119,3 +119,4 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
 - K-TRAIN-5 (22:40Z) : un refus de listage ou de lecture par une API À CALLBACK (readdir, opendir, readFile, open, copyFile, rm, cp) est rendu PAR LE CALLBACK (process.nextTick), jamais levé en synchrone. fdir et tinyglobby ne rattrapent pas un throw, et vitest mourait. Le refus reste au journal ; l'original n'est pas appelé. Promesses : rejet ; sync : throw.
   - Banc `src/__tests__/wache-rueckruf-1219.test.js` (8).
   - Mutant K (throw synchrone remis) → rouge, avec des erreurs non rattrapées.
+- Étape 2 + D4 : le SCAN du serveur vite reste REFUSÉ même avec NATIF_MODUS=bouchon, car un bouchon posé en greffon n'arrête pas un scan natif. C'est prouvé dans natif-bouchon-1219 (bloc D4). L'outil ne marque donc jamais « bouchon possible » un banc « scan ».

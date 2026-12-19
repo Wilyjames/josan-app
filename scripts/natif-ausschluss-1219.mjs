@@ -195,7 +195,7 @@ export function berechnen(wurzel = WURZEL) {
     const urteil = ein.length && !dyn && ges.paie === 0 ? "ii-0" : geschuetzt ? "i-garde" : "SORTI";
     // « bouchon possible » (étape 2, NATIF_MODUS=bouchon) : passe par l'API enveloppée ET chaque module de paie est atteint par un
     // spécifieur relatif / absolu / « src/… » dont le NOM décide (c'est ainsi que l'outil les compte) — jamais par lecture de la paie.
-    const bouchonMoeglich = geschuetzt && ges.paie > 0;
+    const bouchonMoeglich = geschuetzt && ges.paie > 0 && !scan;   // le scan du serveur vite reste REFUSÉ même en mode bouchon (D4)
     liste.push({ banc: b, sites: orte, eintraege: ein.length, dyn, scan, module: ges.module, paieStatisch: stat.paie, paieGesamt: ges.paie, geschuetzt, gruende: [...gruende].sort(), urteil, bouchonMoeglich });
   }
   const sorti = liste.filter((x) => x.urteil === "SORTI").map((x) => x.banc);
