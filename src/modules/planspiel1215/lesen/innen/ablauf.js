@@ -17,7 +17,7 @@
 import { katalog1217Angereichert, id1217 } from "../katalog1217.js";
 import { pupitreLesen, DOMAENE_NAME, STUFE_NAME } from "../pupitre.js";
 import PUPITRE from "../pupitre.gen.json";
-import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink, gestenBauen, gestenNullAn } from "./_innen.js";
+import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink, gestenBauen, gestenNullAn, ausloeserText } from "./_innen.js";
 import { kwVon, kwPlus } from "./kw.js";
 
 export const DOMAENE = "ablauf";
@@ -162,7 +162,7 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
         ...(liste(s.auch).length ? { auch: liste(s.auch).map((x) => wer(txt(x))) } : {}),
         ecran: txt(s.ecran) || NICHT_GELESEN,
         recht: txt(s.recht) || NICHT_GELESEN,
-        ausloeser: txt(s.ausloeser) || NICHT_GELESEN,
+        ausloeser: ausloeserText(s.ausloeser),   // { art, von } du catalogue → allemand (AUSLÖSER 1219)
         obergrenze: pz ? stufeText(pz.deckel) : NICHT_GELESEN,
         wirksam: stufenGelesen && pz ? stufeText(Math.min(pa.wirksam, pz.deckel)) : NICHT_GELESEN,
         rueckweg: pz ? pz.rueckweg : NICHT_GELESEN,

@@ -273,5 +273,10 @@
   // PLANSPIEL A5 17.12. : un pont (Bedingung) mesuré dans la file du Kompass ; null = pas lu (le pont reste gris « nicht gemessen »)
   PL.appBruecke = (id) => { const A = APP(), B = A && A.bruecken, m = /^bed\.(.+)$/.exec(String(id || "")), b = B && m ? B[m[1]] : null; return b && Number.isInteger(b.offen) ? b : null; };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
+  // HOTFIX 19.12. (clé fix:planspiel_keine_fakezahlen_1219, posée par l'hôte dans PL_APP.lesen.ohneFakezahlen) : dans l'app, le
+  // nombre « offen » d'une Bedingung n'est JAMAIS celui du monde factice (daten.json) : seulement le compte LU par le miroir
+  // A5 (PL.appBruecke, s'il existe), sinon null — aucun nombre (« liefert », « misst », « nicht gemessen »). AUS : b.offen d'hier.
+  PL.ohneFakezahlen = () => { const A = APP(); return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // A.ohneFakezahlen : posée par l'hôte AVANT les lectures
+  PL.bedOffen = (b) => { if (!PL.ohneFakezahlen()) return b.offen; const r = PL.appBruecke ? PL.appBruecke(`bed.${b.key}`) : null; return r && Number.isInteger(r.offen) ? r.offen : null; };
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();
