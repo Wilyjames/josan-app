@@ -13,7 +13,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const FEIN = process.argv.includes("--fein");
 const PROFIL = arg("profil", "admin");
 const VIEWS = arg("views", "lage,mein_zwilling").split(",");
-const BREITEN = arg("breiten", "390,768,1280").split(",").map(Number);
+const BREITEN = arg("breiten", "390,768,1280,1440,1920").split(",").map(Number);
 const OUT = arg("out", "docs/c3/css-1219/vorher");
 const BASIS = arg("basis", "http://127.0.0.1:5199/");
 const PAIE = /lohn|gehalt|abrechnung|abwesen|urlaub|krank|zeitkonto|stunden|minijob|vorschuss|kosten|abschluss/i;
@@ -36,7 +36,7 @@ async function verbergen(p) {   // feuille de CAPTURE seulement (jamais dans l'a
     for (const e of document.querySelectorAll(".v2e-karte *")) { if (e.children.length) continue; const t = e.textContent || ""; if (ORT.test(t)) { e.setAttribute("data-k-maske", ""); treffer.push("lieu"); } if (LOHN.test(t)) { e.setAttribute("data-k-maske", ""); treffer.push("paie(mot)"); } }
     window.__kMaske = [...new Set(treffer)];
     if (!document.getElementById("k-maske")) { const st = document.createElement("style"); st.id = "k-maske";
-      st.textContent = ".content :not(.v2e-karte):not(.v2e-karte *):not(:has(.v2e-karte)){color:transparent!important;text-shadow:none!important}.content :not(.v2e-karte):not(.v2e-karte *):not(:has(.v2e-karte)) :is(img,svg){visibility:hidden}.v2e-karte :is(.v2l-zeile,.v2l-chip,.v2l-offen li),.v2e-karte :is(.v2l-zeile,.v2l-chip,.v2l-offen li) *,[data-k-maske]{color:transparent!important}";
+      st.textContent = ".content :not(.v2e-karte):not(.v2e-karte *):not(:has(.v2e-karte)){color:transparent!important;text-shadow:none!important}.content :not(.v2e-karte):not(.v2e-karte *):not(:has(.v2e-karte)) :is(img,svg){visibility:hidden}.side-nav *,.v2e-karte :is(.v2l-zeile,.v2l-chip,.v2l-offen li),.v2e-karte :is(.v2l-zeile,.v2l-chip,.v2l-offen li) *,[data-k-maske]{color:transparent!important}";
       document.head.appendChild(st); } }, ORT.source);
 }
 fs.mkdirSync(OUT, { recursive: true });

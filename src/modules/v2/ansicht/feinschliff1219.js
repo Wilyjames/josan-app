@@ -27,6 +27,9 @@ export const FEIN_CSS = [
   "html body:has(.v2e-karte):has(.mobbar) .jd-knopf.jd-knopf.jd-knopf{bottom:calc(env(safe-area-inset-bottom,0rem) + .5rem);width:2.75rem;height:2.75rem}",
   "html[data-tel-premium] body:has(.v2e-karte):not(:has(.maapp)):has(.jd-knopf) .mobbar.mobbar{padding-right:calc(2.75rem + 1rem + env(safe-area-inset-right,0rem))}",
   "html body:has(.v2e-karte) .jd-knopf .jd-zahl.jd-zahl{top:-.375rem;right:-.25rem}}",
+  // D4 tablette et bureau (≥ 38.8125rem, au-dessus de la barre du bas ; ordre du Chef « le CSS au niveau ordinateur aussi ») : J flotte en bas à droite au-dessus du contenu
+  //   (src/styles.js, figé) ; sur un écran V2, une gouttière à droite lui est réservée — tableaux et boutons ne passent plus dessous.
+  "@media screen and (min-width:38.8125rem){body:has(.v2e-karte) .shell .main>.content{padding-right:calc(3.5rem + 2rem)!important}}",
   // D6 — titres foncés (≥ 4,5:1) ; l'état reste en couleur secondaire dans la ligne d'état.
   ".v2e .v2e-karte .v2mz-satz[data-ton=ungemessen],.v2e .v2e-karte .v2e-satz[data-ton=ungemessen],.v2e .v2e-karte .v2l-gruppe h4,.v2e .v2e-karte h2,.v2e .v2e-karte h3{color:var(--tinte)}",
   // D7 — bouton inactif : la raison (déjà portée par title) devient visible sous le libellé, contraste plein.
