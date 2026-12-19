@@ -3891,7 +3891,17 @@
    "fiche": "docs/schalter/fix-selbst-eigene-1219.md",
    "migration": "20261219640000_selbst_eigene_1219.sql",
    "bemerkung": "19.12 (AUDIT-SELBST D4, fenêtre V2-SELBST) : garde lue par 20261219640000_selbst_eigene_1219.sql, livrée AUS (clé absente = null) : les lignes « eigene » (herkunft inhaberin) restent à 2 comme hier. AN : elles suivent leur Bereich, sinon le global. COORD l'allume après son relevé prod."
+  },  {
+   "quelle": "read_from",
+   "cle": "fix:selbst_stopp_deckel_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-selbst-stopp-deckel-1219.md",
+   "migration": "20261219650000_selbst_stopp_deckel_1219.sql",
+   "bemerkung": "19.12 (AUDIT-SELBST D2, fenêtre V2-SELBST) : garde lue par 20261219650000_selbst_stopp_deckel_1219.sql (bâtie sur 640000), livrée AUS (clé absente = null) : un Stopp de la Selbstständigkeit laisse passer lignes expert et niveaux Netz comme hier. AN : plafond 1 pour tout le Bereich."
   },
+
 
   {
    "quelle": "read_from",
