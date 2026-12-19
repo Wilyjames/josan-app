@@ -15,7 +15,7 @@
 //  jetons --tbd-*), rendus avec lui, donc seulement sous la clé.
 // ============================================================
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { tt } from "../../../i18n.js"; import { lesbarAn, mzRuheTitel, mzRuheSatz, ohneAbo } from "../../../lib/lesbarErledigt1215.js"; import { zustandAn, zustandStand, zustandVersion, zustandAbonnieren } from "../../zwillingZustand/zustand.js"; import { conceptResteAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { gemeinsamOffen } from "../../zwillingRegler/conceptReste/EinZustand.jsx";
+import { tt } from "../../../i18n.js"; import { lesbarAn, mzRuheTitel, mzRuheSatz, ohneAbo } from "../../../lib/lesbarErledigt1215.js"; import { zustandAn, zustandStand, zustandVersion, zustandAbonnieren } from "../../zwillingZustand/zustand.js"; import { conceptResteAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { gemeinsamOffen } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { gemeinsamZahlMeine } from "../../zwillingRegler/conceptReste/gemeinsamFilter.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
 import { tagLang } from "../meinZwillingTag.js";
@@ -172,7 +172,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
   const michVertreten = liste(v.mich_vertreten);
   const quittiert = liste(d && d.auftraege).filter((a) => a.empfang && a.empfang.art).length;
   const sperre = laeuft || netzLaeuft;
-  const datumText = tagLang(tag); useSyncExternalStore(lesbarAn() ? zustandAbonnieren : ohneAbo, zustandVersion, zustandVersion); const gemeinsam = lesbarAn() && conceptResteAn() && zustandAn() ? (gemeinsamOffen(zustandStand()) || undefined)?.length : null;
+  const datumText = tagLang(tag); useSyncExternalStore(lesbarAn() ? zustandAbonnieren : ohneAbo, zustandVersion, zustandVersion); const gemeinsam = lesbarAn() && conceptResteAn() && zustandAn() ? (gemeinsamZahlMeine(gemeinsamOffen(zustandStand())) ?? undefined) : null;   // A53-4 : compté comme la liste s'ouvre (fix:v2_a53_rueckweg_1219 ; AUS : toute la liste)
 
   const kopf = (
     <header className="tb-mzf-kopf" data-anker="mein-zwilling.kopf">

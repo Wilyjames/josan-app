@@ -55,6 +55,13 @@ describe("clé concept:v2_lage_kopf_details_1218", () => {
     expect(html).toMatch(/data-v2-lage-quellen-pruefen="\d+"/);
     expect(html).not.toMatch(/<p[ >](?:(?!<\/p>).)*<p[ >]/);   // pas de <p> dans un <p>
   });
+  it("audit « nicht gelesen ≠ 0 » : Lage non lue → « Quellen prüfen · nicht gelesen », jamais « · 0 »", () => {
+    schalterLeserSetzen(() => ({ ...KARTE, [V2_LAGE_KOPF_DETAILS_SCHALTER]: "an" }));
+    const html = r(h(LageVollAnsicht, { quelle: { verdikte: [], kopie: false, jetzt: null, bis: null, stand: null, kopf: null, quellen: {} }, kette: null, einsaetze: null, heute: "" }));
+    expect(html).toContain("Quellen prüfen · nicht gelesen");
+    expect(html).not.toContain("Quellen prüfen · 0");
+    expect(r(quellenPruefenDazu([], null, { gelesen: true }))).toContain("Quellen prüfen · 0");   // lue et rien à vérifier : un vrai 0
+  });
   it("fiche, pas de <select> ni px", () => {
     const f = fs.readFileSync(path.resolve(process.cwd(), "docs/schalter/concept-v2-lage-kopf-details-1218.md"), "utf8");
     expect(f).toMatch(/^\*\*Profil\*\* :/m);

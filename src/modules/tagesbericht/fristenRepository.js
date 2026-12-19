@@ -9,7 +9,7 @@
 // ============================================================
 import { demoAktiv, fehlerAus, demoStoerungAntwort, KONFLIKT_CODE, istFehler } from "./repository.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
-import { fristTermine, plusTage, regelNorm, fristTag } from "./fristen.js";
+import { fristTermine, plusTage, regelNorm, fristTag } from "./fristen.js"; import { v2BueroRelais } from "./v2BueroRelais.js";   // A52 (b)
 
 const FRISTEN_NICHT = "Fristen konnten nicht geladen werden.";
 const FRIST_GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";
@@ -152,7 +152,7 @@ export const fristenRepository = Object.freeze({
   woche({ von } = {}) {
     const p_von = fristTag(von) || null;
     if (demoAktiv()) return demo(() => demoPorte.woche({ von: p_von }));
-    return aufruf(FRISTEN_NICHT, (supabase) => supabase.rpc("tagesbericht_fristen_woche", { p_von }));
+    return aufruf(FRISTEN_NICHT, (supabase) => supabase.rpc("tagesbericht_fristen_woche", { p_von })).then(v2BueroRelais("fristenWoche"));   // A52 (b) : concept:v2_buero_listen_1219 (AUS : la même réponse, rien de déposé)
   },
 });
 

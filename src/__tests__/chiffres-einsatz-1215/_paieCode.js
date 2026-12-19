@@ -4,4 +4,4 @@
 //  bancs de la dissection (docs/ablaeufe-1216/dissection/lohn/**, docs/stand-1216/, tests/ablaeufe-1216/) ne sont pas du
 //  code de paie. Témoin : paie-code-temoin.test.js.
 // ============================================================
-export const istPaieCode = (f) => /^(src|supabase|scripts)\//.test(String(f)) && /lohn/i.test(String(f));
+export const istPaieCode = (f) => /^(src|supabase|scripts)\//.test(String(f)) && /lohn/i.test(String(f)) && !KEIN_LOHN.includes(String(f)); const KEIN_LOHN = Object.freeze(["src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);   // P (lot 47) : « signa-lOhn-eAblauf » n'est pas la paie (« ohne », sans) ; nommé un par un, la garde ne s'élargit pas

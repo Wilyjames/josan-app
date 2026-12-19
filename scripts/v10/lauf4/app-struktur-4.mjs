@@ -51,7 +51,7 @@
 //    node scripts/v10/lauf4/app-struktur-4.mjs --pruefen  n'écrit rien, sort 1 si le fichier posé n'est plus à jour
 //  Écrit docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json.
 // ============================================================
-import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
+import { gardeFs, importOhnePaie } from "../../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const { readFileSync, readdirSync, statSync, writeFileSync, existsSync } = fsG;
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { eintragTitel } from "../../wortlaut-registre.mjs";
@@ -668,7 +668,7 @@ export const KLAUSEL_URTEIL = {
 };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const { DISPO_ALLOW } = await import(pathToFileURL(join(RACINE, "src", "lib", "roles.js")).href);
+  const { DISPO_ALLOW } = await importOhnePaie(pathToFileURL(join(RACINE, "src", "lib", "roles.js")).href);
   const inv = inventar({ DISPO_ALLOW });
   if (existsSync(LAUF3)) inv.vergleichLauf3 = vergleich(JSON.parse(readFileSync(LAUF3, "utf8")), inv);
   const text = JSON.stringify(inv, null, 1) + "\n";

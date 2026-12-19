@@ -10,6 +10,8 @@
 //   ⑥ les profils : les 15 du bureau (roles.js DROLE_ORDER + master) ; régler : chefin et master seulement ;
 //   ⑦ les valeurs de la Zwilling-Steuerung (Soll, Fristen du Betrieb, Selbstständigkeit) → les clés de la ville ; une
 //      lecture en échec n'invente rien.
+//   (MONTAGES 1218 : la Zentrale E6 et les Quartiere E5 sont lus à l'OUVERTURE de leur vue, hors de app.lesen — accord
+//    PLANSPIEL-2 21:47Z ; les six lectures de app.lesen restent celles-ci. Bancs : host/__tests__/montagen-1218.test.jsx.)
 //  Aucune donnée réelle, aucun nom, aucun montant.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";

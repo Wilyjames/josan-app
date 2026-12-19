@@ -1,0 +1,90 @@
+diff --git a/docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs b/docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs
+index 54869fc982..7fced5fdf3 100644
+--- a/docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs
++++ b/docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs
+@@ -12,10 +12,10 @@ const RACINE = path.resolve(HIER, "../../..");
+ // PAIE (C, 19.12, ordre COORD) : les chemins de paie sont EXCLUS PAR PATHSPEC — git ne les lit pas. Règle de sécurité : une id
+ // sans aucune trace hors paie n'est JAMAIS mise sur la liste d'effacement ; elle va, id seule, dans
+ // `garder_nicht_pruefbar_ohne_paie` (« non vérifiable sans la paie : garder »).
+-export const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
+-  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
+-  ":(exclude,glob)**/maLohnSicht.js"];
+-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++export const PAIE_AUSSCHLUSS = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohnsaetze*", ":(exclude,icase)src/modules/lohn", ":(exclude,icase,glob)src/lib/lohn*",
++  ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js",
++  ":(exclude,icase,glob)**/maLohnSicht.js"];
++export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ export const spurenVon = (id) => {
+   let out = "";
+   try { out = execFileSync("git", ["grep", "-l", "-w", id, "--", "src", "supabase", ...PAIE_AUSSCHLUSS], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
+diff --git a/src/__tests__/quellen-vertretung-porte/vertretung-porte-1219.test.js b/src/__tests__/quellen-vertretung-porte/vertretung-porte-1219.test.js
+index 5fb8ccfbc8..a8e8b31526 100644
+--- a/src/__tests__/quellen-vertretung-porte/vertretung-porte-1219.test.js
++++ b/src/__tests__/quellen-vertretung-porte/vertretung-porte-1219.test.js
+@@ -16,7 +16,7 @@ import { reinheit } from "../../modules/v2/kern/__tests__/reinheit.js";
+ 
+ const ROOT = process.cwd();
+ // PAIE_NAME de C (copie exacte, concordance vérifiée par le banc ⑤) : un fichier de paie est écarté par son NOM, avant toute lecture.
+-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ const GELESEN = [];
+ const lies = (p) => { if (PAIE_NAME.test(p)) throw new Error(`banc : fichier de paie refusé (${p})`); GELESEN.push(p); return fs.readFileSync(path.join(ROOT, p), "utf8"); };
+ const da = (p) => { try { return fs.statSync(path.join(ROOT, p)).isFile(); } catch { return false; } };
+diff --git a/src/modules/tagesbericht/__tests__/ziele-pglite.test.js b/src/modules/tagesbericht/__tests__/ziele-pglite.test.js
+index 35d1a920c4..529c267291 100644
+--- a/src/modules/tagesbericht/__tests__/ziele-pglite.test.js
++++ b/src/modules/tagesbericht/__tests__/ziele-pglite.test.js
+@@ -30,7 +30,7 @@ import path from "node:path";
+ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+ // RACCORD (19.12, COORD) : la garde ⑨ parcourt src/modules/tagesbericht ; les fichiers de PAIE sont écartés par leur NOM avant toute
+ // lecture (même liste que PAIE_NAME de docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, concordance vérifiée en ⑨).
+-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ const relPfad = (f) => path.relative(process.cwd(), f).split(path.sep).join("/");
+ import { weltAufbauen, code } from "../../../__tests__/team-t2k/_welt.js";
+ import { migrationsListe, spielen, ohneSupabaseExtension } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
+diff --git a/src/modules/v2/anschluss/__tests__/sicht-1218.test.js b/src/modules/v2/anschluss/__tests__/sicht-1218.test.js
+index e72ed65103..169742fe74 100644
+--- a/src/modules/v2/anschluss/__tests__/sicht-1218.test.js
++++ b/src/modules/v2/anschluss/__tests__/sicht-1218.test.js
+@@ -29,7 +29,7 @@ const ANSCHLUSS = resolve(__dirname, "..");
+ const SRC = resolve(__dirname, "../../../..");
+ // PAIE (COORD 08:00Z, aveu RACCORD) : tout parcours écarte la paie par son NOM AVANT toute lecture. PAIE_NAME = celle de C
+ // (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, concordance vérifiée plus bas) ; migrations : tout nom contenant « lohn ».
+-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ const istPaie = (p) => PAIE_NAME.test(`src/${p.slice(SRC.length + 1).split("\\").join("/")}`);
+ const istPaieMigration = (f) => /lohn/i.test(f);
+ const HEUTE = "2026-12-16";
+diff --git a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+index afa5a172b1..68b3e95719 100644
+--- a/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
++++ b/src/modules/v2/ansicht/ergebnis/__tests__/ergebnis-1218.test.jsx
+@@ -17,7 +17,7 @@ const sichtbar = (t) => t.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<svg
+ // Paie JAMAIS lue (ordre COORD 19.12, rouge de B) : le chemin est filtré AVANT toute lecture — liste PAIE_NAME de C
+ // (6a23345da8, docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs:18, recopiée ici à l'identique), le dossier modules/lohn n'est
+ // pas même parcouru. `lies` = la lecture (readFileSync en vrai ; un espion dans la contre-épreuve).
+-export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ export function importeure(src, lies) {
+   const treffer = [], paie = [];
+   const rel = (p) => `src/${p.slice(src.length + 1)}`;
+diff --git a/src/modules/v2/pilot/__tests__/pilot-1218.test.js b/src/modules/v2/pilot/__tests__/pilot-1218.test.js
+index be8d4f21f0..29919b316d 100644
+--- a/src/modules/v2/pilot/__tests__/pilot-1218.test.js
++++ b/src/modules/v2/pilot/__tests__/pilot-1218.test.js
+@@ -6,10 +6,10 @@ import { execFileSync } from "node:child_process";
+ import fs from "node:fs";
+ // RACCORD (19.12, COORD) : `git grep` ne parcourt JAMAIS le contenu de la paie — pathspecs :(exclude) de C, mot pour mot ceux de
+ // PAIE_AUSSCHLUSS (docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs), concordance vérifiée par le banc.
+-const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
+-  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
+-  ":(exclude,glob)**/maLohnSicht.js"];
+-const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
++const PAIE_AUSSCHLUSS = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohnsaetze*", ":(exclude,icase)src/modules/lohn", ":(exclude,icase,glob)src/lib/lohn*",
++  ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js",
++  ":(exclude,icase,glob)**/maLohnSicht.js"];
++const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+ import path from "node:path";
+ import { describe, it, expect, afterEach } from "vitest";
+ import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";

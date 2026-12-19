@@ -1,0 +1,110 @@
+From 1f0055b6d23332f41a3a953490b1f54acdb6d056 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 08:57:49 +0100
+Subject: [PATCH] =?UTF-8?q?I148j=20quellen-stempel=20:=20quellen/stempel.j?=
+ =?UTF-8?q?s=20=E2=80=94=20date=20avec=20ann=C3=A9e=20(TT.MM.JJJJ)=20sous?=
+ =?UTF-8?q?=20fix:v2=5Fdatum=5Fjahr=5Frest=5F1219=20;=20AUS=20=3D=20l'expr?=
+ =?UTF-8?q?ession=20d'hier=20;=20banc=20src/=5F=5Ftests=5F=5F/c2-datum-jah?=
+ =?UTF-8?q?r-rest-1219/quellen-stempel=20(AUS=20=3D=20r=C3=A9f=C3=A9rence?=
+ =?UTF-8?q?=20du=20code=20d'avant,=20AN=20=3D=20ann=C3=A9e,=20UTC+Berlin)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../quellen-stempel.ref.json                  |  5 +++
+ .../quellen-stempel.test.js                   | 39 +++++++++++++++++++
+ src/modules/v2/quellen/stempel.js             |  5 ++-
+ 3 files changed, 47 insertions(+), 2 deletions(-)
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.ref.json
+ create mode 100644 src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.test.js
+
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.ref.json b/src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.ref.json
+new file mode 100644
+index 0000000000..7571cee24b
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.ref.json
+@@ -0,0 +1,5 @@
++{
++ "standText(Math.floor(Date.parse(\"2026-12-18T20:05:00Z\") / 60000), null)": "Stand 18.12. 21:05",
++ "standText(Math.floor(Date.parse(\"2026-12-18T20:05:00Z\") / 60000), Math.floor(Date.parse(\"2026-12-18T20:05:00Z\") / 60000))": "Stand 21:05",
++ "kurz(\"2026-12-14\") (Helfer)": "14.12."
++}
+diff --git a/src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.test.js b/src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.test.js
+new file mode 100644
+index 0000000000..9040468116
+--- /dev/null
++++ b/src/__tests__/c2-datum-jahr-rest-1219/quellen-stempel.test.js
+@@ -0,0 +1,39 @@
++// I148j (COMPTE 2, 19.12.2026) — fix:v2_datum_jahr_rest_1219 · quellen-stempel (src/modules/v2/quellen/stempel.js).
++//  ① AUS (absente, "aus", "AN", true) : chaque valeur === la référence relevée sur le code d'AVANT le patch (I148J_REF=1).
++//  ② AN : l'année est là (TT.MM.JJJJ, zeit/anzeigeDatum.js). Contre-épreuve : ② est rouge sur le code d'avant.
++//  Les fonctions non exportées sont lues dans la source (ligne exacte « const NOM = … ; ») et exécutées telles quelles.
++//  Ce banc n'ouvre ni n'importe aucun fichier de paie.
++import fs from "node:fs";
++import path from "node:path";
++import { it, expect, afterEach } from "vitest";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import * as JAHR from "../../modules/v2/datumjahr/schalter.js";
++import { standText } from "../../modules/v2/quellen/stempel.js";
++
++const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/v2/quellen/stempel.js"), "utf8");
++const zeile = (n) => { const m = QUELLE.match(new RegExp(`^\\s*const ${n} = (.*);\\s*(//.*)?$`, "m")); if (!m) throw new Error(`${n} introuvable`); return m[1]; };
++const DEPS = [];
++const helfer = (n) => new Function(...DEPS, "datumJahrRestAn", "tagMitJahr", `return (${zeile(n)});`)(...DEPS.map((d) => new Function(`return (${zeile(d)});`)()), JAHR.datumJahrRestAn || (() => false), JAHR.tagMitJahr || ((x) => x));
++const FAELLE = [
++  ['standText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000), null)', () => standText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000), null)],
++  ['standText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000), Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))', () => standText(Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000), Math.floor(Date.parse("2026-12-18T20:05:00Z") / 60000))],
++  ['kurz("2026-12-14") (Helfer)', () => helfer("kurz")("2026-12-14")],
++];
++const REF = new URL("./quellen-stempel.ref.json", import.meta.url);
++const karte = (v) => { const k = {}; if (v !== undefined) k["fix:v2_datum_jahr_rest_1219"] = v; schalterLeserSetzen(() => k); };
++afterEach(() => schalterLeserSetzen(null));
++const wert = (f) => { try { return String(f()); } catch (e) { return `FEHLER ${(e && e.message) || e}`; } };
++
++if (process.env.I148J_REF === "1") {
++  it("référence (code d'avant)", () => { karte(undefined); fs.writeFileSync(REF, JSON.stringify(Object.fromEntries(FAELLE.map(([n, f]) => [n, wert(f)])), null, 1) + "\n"); });
++} else {
++  const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
++  it.each([["absente", undefined], ["aus", "aus"], ["AN", "AN"], ["true", true]])("① AUS (%s) = le code d'avant, à l'octet", (_, v) => {
++    karte(v); for (const [n, f] of FAELLE) expect(wert(f), n).toBe(ref[n]);
++  });
++  it("② AN : l'année est là", () => {
++    karte("an"); let mitDatum = 0;
++    for (const [n, f] of FAELLE) { const a = wert(f); expect(a, n).not.toMatch(/^FEHLER/); if (/\d{2}\.\d{2}\./.test(ref[n])) { mitDatum++; expect(a, n).toMatch(/\d{2}\.\d{2}\.20\d{2}/); expect(a, n).not.toMatch(/\d{2}\.\d{2}\.(?!\d)/); } else expect(a, n).toBe(ref[n]); }
++    expect(mitDatum).toBeGreaterThan(0);
++  });
++}
+diff --git a/src/modules/v2/quellen/stempel.js b/src/modules/v2/quellen/stempel.js
+index d336befeea..c807bc22c5 100644
+--- a/src/modules/v2/quellen/stempel.js
++++ b/src/modules/v2/quellen/stempel.js
+@@ -15,6 +15,7 @@ import { quelleBewerten } from "../zeit/zeitachse.js";
+ import { berlinTeile } from "../kern/index.js";
+ import { schalterAn } from "../../../lib/schalterKarte.js";
+ import { nachbarWochen } from "../anschluss/quellenZeit.js";
++import { datumJahrRestAn, tagMitJahr } from "../datumjahr/schalter.js";   // I148j : fix:v2_datum_jahr_rest_1219 (AUS = l'expression d'hier)
+ 
+ export const V2_QUELLEN_SCHALTER = "concept:v2_quellen_1218";
+ export const v2QuellenAn = () => { try { return schalterAn(V2_QUELLEN_SCHALTER) === true; } catch { return false; } };
+@@ -42,7 +43,7 @@ export function standText(um, jetzt = null) {
+   const uhr = `${zwei(t.stunde)}:${zwei(t.minute)}`;
+   if (Number.isInteger(jetzt) && berlinTeile(jetzt).tag === t.tag) return `Stand ${uhr}`;
+   const [, m, d] = t.tag.split("-");
+-  return `Stand ${d}.${m}. ${uhr}`;
++  return datumJahrRestAn() ? `Stand ${tagMitJahr(t.tag)} ${uhr}` : `Stand ${d}.${m}. ${uhr}`;
+ }
+ 
+ /**
+@@ -127,7 +128,7 @@ export function stempelAusInnen(stand, { zeiten = {}, jetzt = null, vollstaendig
+ export function nachbarText(weeks, von) {
+   const w = nachbarWochen(weeks, von);
+   if (!w) return null;
+-  const kurz = (iso) => { const [, m, d] = iso.split("-"); return `${d}.${m}.`; };
++  const kurz = (iso) => { if (datumJahrRestAn()) return tagMitJahr(iso); const [, m, d] = iso.split("-"); return `${d}.${m}.`; };
+   const eine = (x, wort) => `${wort} ${kurz(x.von)}–${kurz(x.bis)}: ${x.gelesen ? "gelesen" : "nicht gelesen"}`;
+   return { ...w, text: `${eine(w.vorwoche, "S−1")} · ${eine(w.folgewoche, "S+1")}` };
+ }
+-- 
+2.43.0
+

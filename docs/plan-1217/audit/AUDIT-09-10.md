@@ -102,6 +102,14 @@ Zurücksetzen. Seul écart : les niveaux V2 du pupitre (Ablauf / Kette / Stopp) 
 - « A oder B » (9.2) ; dieselbe Lösung + « vorher +225 € » (9.4) ; repli et prix dès 16:25 (9.5) ; titres en mots (9.6).
 - Bancs `zwilling-finition-1218.test.jsx`, `zwilling-finition-1218-chromium.test.js`.
 
+## Lot P-A livré (clé `planspiel:pupitre_probe_1218`, AUS) — option (A) décidée par COORD
+- Au Steuerpult, avant de poser un niveau d'Ablauf, de Bereich, de Kette ou un Stopp : la **Probe** (règle actuelle, modification,
+  données lues, ce qui change Ablauf par Ablauf et pas par pas, Aufträge ouverts, limites), AVANT tout appel ; puis « Ja, übernehmen ».
+- Sans nouveau moteur (relevé du pupitre + textes existants) ; limite écrite : « Kein Nachspielen: für diese Abläufe gibt es noch
+  keinen Verlauf der letzten vier Wochen. » Option (B) (historique zwilling_auftraege sur 28 jours, migration en lecture) reste
+  proposée pour quand l'exécuteur aura tourné quelques semaines.
+- Bancs `pupitre-probe-1218.test.jsx`, `pupitre-probe-1218-chromium.test.js`.
+
 ## Gros écarts → lots proposés
 | Lot | Contenu | Concept | Taille |
 |---|---|---|---|

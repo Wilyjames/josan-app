@@ -17,7 +17,7 @@
 import { katalog1217Angereichert, id1217 } from "../katalog1217.js";
 import { pupitreLesen, DOMAENE_NAME, STUFE_NAME } from "../pupitre.js";
 import PUPITRE from "../pupitre.gen.json";
-import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink, ausloeserText } from "./_innen.js";
+import { NICHT_GELESEN, LEITUNG, BUERO, txt, liste, istObj, isoTag, namenRegel, nichtGelesenEintrag, nachLink, gestenBauen, gestenNullAn, ausloeserText } from "./_innen.js";
 import { kwVon, kwPlus } from "./kw.js";
 
 export const DOMAENE = "ablauf";
@@ -54,6 +54,12 @@ export function ablaufInnenId(id) {
 /** Un id d'Ablauf a-t-il un intérieur ? (lesen/liste.js : le bouton « Innen » de la ligne). Les 700 du catalogue : oui. */
 export function ablaufInnen(id) {
   return ablaufInnenId(id) != null;
+}
+
+/** Ce qu'un clic « Ablauf öffnen » passe à l'hôte (InnenAnsicht, prop ablaufZiel) : « ablauf:<id 1217> », ou null sans intérieur. */
+export function ablaufZiel(id) {
+  const n = ablaufInnenId(id);
+  return n ? `ablauf:${n}` : null;
 }
 
 /** Le droit : `rechte` lisible ET (Leitung ou bureau : tous les Abläufe ; un autre profil : ceux qui portent son profil ou « jedes »). */
@@ -94,7 +100,7 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
       stand: { heute: tag || NICHT_GELESEN, kw: kwHeute || NICHT_GELESEN, quellen: {} },
       objekte: [{ id: `ablauf:${id}`, art: "ablauf", titel: kopf.titel, zustand: "manuell", zustandText: "Lohn: manuell", stand: null,
         werte: { bereich: DOMAENE_NAME.lohn || "Lohn", laeuft: "Lohn: manuell" }, innen: null }],
-      links: [], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [] };
+      links: [], ablaeufe: [], signale: [], gesten: gestenNullAn(q) ? NICHT_GELESEN : [], nichtGelesen: [] };   // GESTEN 1219 : paie, aucune geste montrée — AN « nicht gelesen »
   }
 
   // Stufen, Obergrenzen, signal, comptes d'ordres : LE relevé du Steuerpult (pupitreLesen), jamais recalculé ici
@@ -224,7 +230,10 @@ export function lesenInnenAblauf(quellen = {}, { profil = null, heute = null, re
       schritte: schritte.map((s) => ({ nr: s.nr, titel: txt(s.titel), offen: auftraegeGelesen ? offen.filter((o) => txt(o.schritt) === txt(s.gesteId)).length : NICHT_GELESEN })),
       objekte: offen.map((o) => `auftrag:${txt(o.id)}`).sort() }],
     signale,
-    gesten: [],
+    // GESTEN 1219 (question de PLANSPIEL : « 0 Gesten » ; clé fix:planspiel_gesten_null_1219, AUS = [] comme hier) : AN, les gestes
+    // de CET Ablauf, une par geste de ses pas (paie exclue) ; leur lien profond n'est pas lu ici (aucune table d'écrans pour un Ablauf
+    // transversal) → link « nicht gelesen ». Aucune geste montrable (pas tus : absence, paie ; ou aucun pas) → « nicht gelesen », jamais 0.
+    gesten: !gestenNullAn(q) ? [] : ((g) => (g.length ? g : NICHT_GELESEN))(gestenBauen([{ ...a, schritte }], [], () => null)),
     nichtGelesen,
     ...(Object.keys(namen).length || maSelbst ? { namen } : {}),
   };

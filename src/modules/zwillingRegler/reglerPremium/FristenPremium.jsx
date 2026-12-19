@@ -14,7 +14,7 @@ import { BUERO_PROFILE } from "../stand.js";
 import { fristenKatalog } from "../leitstand/fristenWirken.js";   // Q1 ② : sous la clé, les Fristen de Q1 en plus
 import { Held, Teil, Marke, Filter } from "../premium/leitstandBausteine.jsx";
 import { ZpStatus } from "../premium/Teile.jsx";
-import { NF } from "../premium/zahlen.js";
+import { NF } from "../premium/zahlen.js"; import { fristenNichtGelesen } from "../../../lib/fixNullStatt01218.js";   // QUELLEN fix:null_statt_0_1218 (AUS : rien)
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { fristenZeilen, FRIST_ARTEN, FRIST_PORTEES } from "./modellVoll.js"; import { q2An } from "../q2/schalter.js"; import FristRejeu from "../q2/FristRejeu.jsx";
 import FristDurchspielen from "../q1Konzept/FristDurchspielen.jsx";   // Q1 #68 (zwilling:q1_konzept_1213) : l'effet avant « Speichern » ; AUS : rien
@@ -84,9 +84,9 @@ export default function FristenPremium({ daten, P, melden, neu, start = null }) 
     <ReglerHuelle anker="zwilling.regler.premium.fristen">
       <div className="zrv-fristen-raster">
         <Held auge="Fristen" anker="zwilling.regler.fristen.held"
-          satz={eingestellt ? <>{eingestellt} {tt("von")} {zeilen.length} {tt("Fristen sind eingestellt, der Rest folgt dem Standard.")}</> : tt("Alle Fristen folgen dem Standard.")}
+          satz={fristenNichtGelesen(eingestellt ? <>{eingestellt} {tt("von")} {zeilen.length} {tt("Fristen sind eingestellt, der Rest folgt dem Standard.")}</> : tt("Alle Fristen folgen dem Standard."), roh, tt("Fristen nicht gelesen: welche Fristen eingestellt sind, ist offen."))}
           text={tt("Fünf Sorten, drei Reichweiten. Die genaueste gewinnt: Profil vor Projekt vor Firma. Eine eingestellte Frist wirkt sofort in Abläufen und Entscheidungen.")}
-          zahl={String(eingestellt)} zahlText={tt(eingestellt === 1 ? "eigene Frist" : "eigene Fristen")} />
+          zahl={fristenNichtGelesen(String(eingestellt), roh, tt("nicht gelesen"))} zahlText={fristenNichtGelesen(tt(eingestellt === 1 ? "eigene Frist" : "eigene Fristen"), roh, "")} />
         <section className="zpl-karte" aria-label={tt("Bekannte Fristen")} data-anker="zwilling.regler.fristen">
           <Teil auge="Bekannte Fristen" titel={tt("Wo jede Frist wirkt und was gilt")} />
           <Filter label="Sorte" wert={filter} setzen={setFilter} optionen={[["alle", "Alle", zeilen.length], ...arten.map(([k, l]) => [k, l, zeilen.filter((f) => f.art === k).length])]} />

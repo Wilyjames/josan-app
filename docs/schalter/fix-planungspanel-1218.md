@@ -4,6 +4,8 @@
 constats de lecture D1 (V2-MZ) sur le Planungsassistent. Clé lue côté client seulement
 (`src/modules/einsatzsteuerung/planungsPanel1218.js`, lue UNE fois au montage de `PlanungsPanel.jsx`). Aucune migration.
 
+**Profil** : Büro-Profile mit Zugang zum Planungsassistenten im Plan: „Alle übernehmen“ hält beim ersten Nein an und sagt es. Rechte unverändert.
+
 **Les défauts** :
 1. « Alle übernehmen » reprenait les lignes une par une et continuait après un refus de l'hôte (mois clos, porte de la
    cellule) : les lignes suivantes partaient quand même, et rien ne disait qu'une ligne avait été refusée.

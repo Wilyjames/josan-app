@@ -49,6 +49,10 @@ export const REITER = Object.freeze(["was", "passiert", "stellen", "wenn"]);
 export const GROESSEN = Object.freeze([["1440", 1440, 900], ["390", 390, 760]]);
 const GR = GROESSEN;
 // mots interdits dans ce qui se lit (repris tel quel de plan-pruefen.cjs) ; ce qui ressemble à du code
+// ROUGES 19.12 (COORD) : une phrase de Probe qui dit que la Steuerung n'a pas pu être lue n'est PAS une Probe réussie (faux vert).
+export const PROBE_KAPUTT = "nicht geladen|konnte nicht";
+/** La phrase d'une Probe : « kaputt » (rien n'a pu être essayé), « nein » (refus nommé), sinon « ok ». */
+export function probeSatzUrteil(t) { const x = String(t || ""); if (new RegExp(PROBE_KAPUTT, "i").test(x)) return "kaputt"; if (/nicht gespeichert|nicht möglich|Bitte/i.test(x) && !/nichts wird gespeichert/.test(x)) return "nein"; return "ok"; }
 export const VERBOTEN = "\\b(Glied(?:er|ern|s)?|Totzeit|Lücke|Regelkreis|Engpass|Quelle|Soll|Median|Beobachter)\\b";
 export const CODE = "[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\\b[A-Z]{2,}(?:_[A-Z0-9]+)+\\b|\\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\\.(?:jsx?|mjs|sql)\\b";
 
@@ -127,12 +131,12 @@ const WAECHTER = `(() => { const Z = window.__PR;
   const A = window.PL_APP; if (A && A.einstellen && !A.einstellen.__pr) { A.einstellen.ja = async (k, v) => { Z.ja.push([k, v]); return { ok: false, satz: "Prüfstand: nicht gespeichert." }; }; A.einstellen.__pr = true; }
   return { speicher: !!(st && st.__pr), ja: !!(A && A.einstellen && A.einstellen.__pr) }; })()`;
 
-const vorspann = (vq, cq) => `window.__B = (() => { const VERB = new RegExp(${JSON.stringify(vq)}), CODE = new RegExp(${JSON.stringify(cq)}, "g");
+export const vorspann = (vq, cq) => `window.__B = (() => { const VERB = new RegExp(${JSON.stringify(vq)}), CODE = new RegExp(${JSON.stringify(cq)}, "g"); const probeUrteil = ${probeSatzUrteil.toString().replace("PROBE_KAPUTT", JSON.stringify(PROBE_KAPUTT))};
   const erlaubt = (t) => String(t || "").replace(/(Der|Den|den|der|Im|im|zum|Zum) Regelkreis(?: ansehen)?/g, "").replace(/› Regelkreis[^\\n]*/g, "");
   const schlecht = (t) => { const s = erlaubt(t); const out = []; const m = VERB.exec(s); if (m) out.push("mot: " + m[0] + " … " + s.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\\s+/g, " ")); const h = /\\d\\s?h\\b/.exec(s); if (h) out.push("h: " + s.slice(Math.max(0, h.index - 20), h.index + 12).replace(/\\s+/g, " ")); return out; };
   const code = (t) => { const s = String(t || ""); const m = s.match(CODE); return m ? [...new Set(m)].slice(0, 3).map((x) => "code: " + x + " … " + s.slice(Math.max(0, s.indexOf(x) - 30), s.indexOf(x) + 50).replace(/\\s+/g, " ")) : []; };
   const kaputt = (t) => /undefined|\\bNaN\\b|\\[object |\\bnull\\b/.test(String(t || ""));
-  return { schlecht, code, kaputt }; })();`;
+  return { schlecht, code, kaputt, probeUrteil }; })();`;
 
 // ---------- la ville et la page (repris de plan-pruefen.cjs « stadt », sans « Ich bin ») ----------
 async function stadt(page) {
@@ -249,7 +253,7 @@ async function stellenO5(page) {
   return page.evaluate(async () => { const B = PL.blatt, Z = window.__PR, bl = document.querySelector(".ps1215 .pl-blatt"), warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
     const bis = async (f, n = 60) => { for (let i = 0; i < n; i += 1) { const x = f(); if (x) return x; await warte(25); } return null; };
     const klick = (el) => { el.dispatchEvent(new MouseEvent("click", { bubbles: true })); };
-    const aus = { o5: true, n: PL.motor.katalog().length, orte: 0, zeilen: 0, schluessel: [], stand: {}, probiert: 0, probeOffen: 0, probeOk: 0, probeNein: 0, ohneProbe: [], verworfen: 0, kaputt: [], worte: [], code: [], ohneBlock: [], grauKlickbar: 0, darf: PL.motor.darfStellen() };
+    const aus = { o5: true, n: PL.motor.katalog().length, orte: 0, zeilen: 0, schluessel: [], stand: {}, probiert: 0, probeOffen: 0, probeOk: 0, probeNein: 0, ohneProbe: [], ohneProbeWarum: {}, verworfen: 0, kaputt: [], worte: [], code: [], ohneBlock: [], grauKlickbar: 0, darf: PL.motor.darfStellen() };
     const netz0 = Z.netz.length, speicher0 = Z.speicher.length, ja0 = Z.ja.length, w0 = JSON.stringify((window.PL_APP || {}).werte || null), m0 = Object.keys(PL.motor.MOTOR.w).length;
     const keys = new Set();
     for (const o of PL.ORTE()) { B.oeffnen(o.id, "stellen"); const box = await bis(() => bl.querySelector("[data-einstellen]")); if (!box) continue; aus.orte += 1; await warte(20);
@@ -258,13 +262,13 @@ async function stellenO5(page) {
       for (const [k, stand, zu] of zeilen) { aus.zeilen += 1; keys.add(k); aus.stand[stand] = (aus.stand[stand] || 0) + 1; if (stand === "grau" && !zu) aus.grauKlickbar += 1;
         if (stand !== "geste") continue;
         const b = [...bl.querySelectorAll("[data-einstellen] button[data-key]")].find((x) => x.dataset.key === k); if (!b) { aus.ohneBlock.push(`${k}@${o.id}`); continue; } klick(b);
-        const det = await bis(() => { const d = bl.querySelector(`[data-einstellen][data-key="${CSS.escape(k)}"]`); return d; }); if (!det) { aus.ohneBlock.push(`sans fiche ${k}@${o.id}`); continue; }
+        const det = await bis(() => { const d = bl.querySelector(`[data-einstellen][data-key="${CSS.escape(k)}"]`); return d; }, 160);   /* 19.12 (C) : 4 s au lieu de 1,5 s (charge de la tournée) — attente seule, aucun verdict changé */ if (!det) { aus.ohneBlock.push(`sans fiche ${k}@${o.id}`); continue; }
         const plus = det.querySelector('button[aria-label="mehr"]:not([disabled])'), wahl = [...det.querySelectorAll('[role="group"][aria-label="Auswahl"] button:not([disabled])')].find((x) => x.getAttribute("aria-pressed") !== "true"), grund = det.querySelector('input[type="text"]:not([disabled])');
         if (plus) klick(plus); else if (wahl) klick(wahl);
         if (grund) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(grund, "Prüfstand: nur eine Probe, nichts speichern."); grund.dispatchEvent(new Event("input", { bubbles: true })); }
         await warte(20); const pk = await bis(() => { const x = bl.querySelector("[data-einstellen] [data-probe]"); return x && !x.disabled ? x : null; }, 8);
-        if (!pk) { aus.ohneProbe.push(`${k}@${o.id}`); } else { aus.probiert += 1; klick(pk); const satz = await bis(() => bl.querySelector("[data-einstellen] [data-probe-satz]"), 80);
-          if (!satz) aus.ohneBlock.push(`sans phrase de Probe ${k}@${o.id}`); else { aus.probeOffen += 1; const t = satz.innerText; if (/nicht gespeichert|nicht möglich|Bitte/i.test(t) && !/nichts wird gespeichert/.test(t)) aus.probeNein += 1; else aus.probeOk += 1;
+        if (!pk) { aus.ohneProbe.push(`${k}@${o.id}`); aus.ohneProbeWarum[`${k}@${o.id}`] = (() => { if (/Die Auswahl kommt aus den Daten des Tages/.test(det.innerText || "")) return "daten"; const g = det.querySelector('[role="group"][aria-label="Auswahl"]'), rest = g ? [...g.querySelectorAll("button")].filter((x) => x.getAttribute("aria-pressed") !== "true") : []; return rest.length && rest.every((x) => x.disabled && x.title === "Gesperrt") ? "schloss" : ""; })(); } else { aus.probiert += 1; klick(pk); const satz = await bis(() => bl.querySelector("[data-einstellen] [data-probe-satz]"), 160);
+          if (!satz) aus.ohneBlock.push(`sans phrase de Probe ${k}@${o.id}`); else { aus.probeOffen += 1; const t = satz.innerText, u = __B.probeUrteil(t); if (u === "kaputt") aus.ohneBlock.push(`Probe ohne Steuerung (« ${t.replace(/\s+/g, " ").slice(0, 60)} ») ${k}@${o.id}`); else if (u === "nein") aus.probeNein += 1; else aus.probeOk += 1;
             if (__B.kaputt(t)) aus.kaputt.push(`essai ${k}`); __B.schlecht(t).forEach((x) => aus.worte.push(`essai ${k} ${x}`)); __B.code(t).forEach((x) => aus.code.push(`essai ${k} ${x}`)); } }
         if (bl.querySelector("[data-einstellen] [data-bestaetigen]")) aus.ohneBlock.push(`dialogue « Ja » ouvert sans clic ${k}`);
         const zurueck = [...bl.querySelectorAll("[data-einstellen] button")].find((x) => /Alle Einstellungen/.test(x.textContent)); if (zurueck) { klick(zurueck); aus.verworfen += 1; await bis(() => !bl.querySelector("[data-einstellen][data-key]")); } } }
@@ -449,6 +453,27 @@ async function laufen(opt) {
 
 // ---------------------------------------------------------------- le verdict et le rapport
 let SOLL_STELLEN = null; try { SOLL_STELLEN = sollFuerApp(JSON.parse(fs.readFileSync(SOLL_DATEI, "utf8"))).stellen; } catch { SOLL_STELLEN = null; }
+// COORD 19.12 (décision app-pruefung ④) : une ligne « geste » sans valeur libre ne s'essaie pas — l'APP a raison. Le banc accepte son
+// absence de Probe SEULEMENT si la ligne est dans cette liste fermée ET que la raison lue dans la page est la même (« schloss » : toutes les
+// autres options sous Schloss ; « daten » : « Die Auswahl kommt aus den Daten des Tages »). Toute autre ligne sans Probe reste rouge (pas de seuil).
+export const OHNE_PROBE_GRUENDE = Object.freeze(["schloss", "daten"]);
+export const OHNE_PROBE_ERLAUBT = Object.freeze({   // lu le 19.12 (C) dans Chromium, profil chefin, 1440 : les 11 lignes montrent « Die Auswahl kommt aus den Daten des Tages »
+  "netz.signal.abwesenheit_offen.zuordnung@org.sinne": "daten",
+  "netz.signal.monat_nicht_abschliessbar.zuordnung@org.sinne": "daten",
+  "netz.signal.kanal.eskalation_laeutet_immer@org.sinne": "daten",
+  "netz.signal.einmal@org.sinne": "daten",
+  "autonomie.grenze.geld@org.haende": "daten",
+  "autonomie.grenze.sonst@org.haende": "daten",
+  "autonomie.grenze.stufe5@org.haende": "daten",
+  "autonomie.verlauf.stufe3@org.haende": "daten",
+  "autonomie.verlauf.stufe4@org.haende": "daten",
+  "autonomie.garde_fous@org.haende": "daten",
+  "netz.signal.kanal.eskalation_laeutet_immer@prof.chefin": "daten",
+});
+export function ohneProbeOffen(st = {}, liste = OHNE_PROBE_ERLAUBT) {
+  const warum = st.ohneProbeWarum || {};
+  return (st.ohneProbe || []).filter((x) => !(OHNE_PROBE_GRUENDE.includes(liste[x]) && warum[x] === liste[x]));
+}
 export function urteilen(R, { schnell = false, nurAus = false, groesse = null, geschichten: geschichtenModus = "mit" } = {}) {
   const GROESSEN = groesse ? GR.filter((x) => x[0] === String(groesse)) : GR;
   const J = richter(), p = J.pruef, k = (l, n = 4) => (l || []).slice(0, n).map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ¦ ");
@@ -508,7 +533,7 @@ export function urteilen(R, { schnell = false, nurAus = false, groesse = null, g
       const fehltAlle = SOLL_STELLEN ? SOLL_STELLEN.filter((x) => !st.schluessel.includes(x)) : [], fehlt = fehltAlle.filter((x) => !(st.amLohn || []).includes(x));   // la paie (13 réglages, jamais réglables) n'a pas de ligne : c'est la règle
       p(st.orte > 0 && st.zeilen > 0, `${g} · Onglet « Einstellen » de l'app (O5) : monté à chaque lieu qui a des réglages`, `${st.orte} lieux · ${st.zeilen} lignes (${Object.entries(st.stand).map(([x, n]) => `${x} ${n}`).join(" · ")})`, "> 0");
       if (SOLL_STELLEN) p(fehlt.length === 0, `${g} · Chaque réglage de la maquette a sa ligne dans l'onglet « Einstellen »`, `${SOLL_STELLEN.length - fehltAlle.length} / ${SOLL_STELLEN.length} · ${fehltAlle.length - fehlt.length} à la paie sans ligne (règle) · manquent ${fehlt.length}`, "tous", k(fehlt, 5));
-      p(st.ohneBlock.length + st.ohneProbe.length === 0, `${g} · Chaque ligne réglable : essai (Probe) → phrase de la Probe → retour sans « Ja »`, `${st.probiert} essayés · ${st.probeOk} « nichts wird gespeichert » · ${st.probeNein} refus · ${st.verworfen} retours · ${st.ohneProbe.length} sans Probe possible`, "aucun manquant", k([...st.ohneBlock, ...st.ohneProbe], 4));
+      const offenP = ohneProbeOffen(st); p(st.ohneBlock.length + offenP.length === 0, `${g} · Chaque ligne réglable : essai (Probe) → phrase de la Probe → retour sans « Ja »`, `${st.probiert} essayés · ${st.probeOk} « nichts wird gespeichert » · ${st.probeNein} refus · ${st.verworfen} retours · ${st.ohneProbe.length - offenP.length} sans Probe pour raison nommée (liste fermée) · ${offenP.length} sans Probe NON excusées`, "aucun manquant", k([...st.ohneBlock, ...st.ohneProbe], 4));
       p(st.gehalten === 0 && st.werteGleich, `${g} · Après tous les essais : rien n'est gardé (ville · valeurs lues de l'app)`, `${st.gehalten} · ${st.werteGleich ? "inchangées" : "CHANGÉES"}`, "0 · inchangées");
       p(st.ja.length + st.netz.length + st.speicher.length === 0, `${g} · Pendant les essais : 0 écriture (appel au geste · requête · magasin)`, `${st.ja.length} · ${st.netz.length} · ${st.speicher.length}`, "0 · 0 · 0", k([...st.ja, ...st.netz, ...st.speicher], 3));
       p(st.grauKlickbar === 0, `${g} · Lignes grises (paie, Machbarkeit, Lexoffice) : non cliquables`, `${(st.stand.grau || 0)} grises · ${st.grauKlickbar} cliquables`, "0 cliquable");

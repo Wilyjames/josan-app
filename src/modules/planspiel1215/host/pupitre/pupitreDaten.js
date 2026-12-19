@@ -13,7 +13,7 @@ import { AUFTRAG_PORTEN } from "../../../../lib/vernetzung/ausfuehren.js";
 import { steuerungRepository } from "../../../tagesbericht/netzVorschlaege.js";
 import { readFromKarte } from "../../../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
-import { PLANSPIEL_LEITUNG } from "../schalter.js";
+import { PLANSPIEL_LEITUNG } from "../schalter.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { pupitreLesen, schluesselAus } from "../../lesen/pupitre.js";
 import GEN from "../../lesen/pupitre.gen.json";
 
@@ -35,16 +35,24 @@ export const PULT_LESER = Object.freeze({
 });
 
 /** Tout lire, puis le lecteur pur. → le Steuerpult (voir lesen/pupitre.js). */
-export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN } = {}) {
+/**
+ * Les lectures BRUTES du Steuerpult, telles quelles (MONTAGES 1218 : la Zentrale E6 de PLANSPIEL-2 lit exactement celles-ci).
+ * → { karte, ablaufStufen, autopilot, auftraege, netzVerlauf } ; chaque lecture tombée = null.
+ */
+export async function pultRohLesen({ profil = null, leser = PULT_LESER } = {}) {
   let karte = null; try { karte = leser.karte(); } catch { karte = null; }
   const s = schluesselAus(karte);
-  const leitung = PLANSPIEL_LEITUNG.includes(profil);
+  const leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG);
   const [ablaufStufen, autopilot, auftraege, netzVerlauf] = await Promise.all([
     s && s.kette ? sicher(leser.stufen) : null,
     leitung ? sicher(leser.autopilot) : null,
     s && s.ausfuehrer ? sicher(leser.auftraege).then((r) => (Array.isArray(r) ? r : null)) : null,
     sicher(leser.netzVerlauf),
   ]);
+  return { karte, ablaufStufen, autopilot, auftraege, netzVerlauf };
+}
+export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN } = {}) {
+  const { karte, ablaufStufen, autopilot, auftraege, netzVerlauf } = await pultRohLesen({ profil, leser });
   // P3 (moteur) : la lecture brute de la Netz-Steuerung jointe (le brouillon du Netz-Motor part d'elle) ; P1 ne la lit pas
   return { ...pupitreLesen({ gen, karte, ablaufStufen, autopilot, auftraege, netzVerlauf, namen: DROLE_LABEL }), netzVerlauf };
 }

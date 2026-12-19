@@ -223,17 +223,28 @@ describe("⑤ fin de vacation", () => {
 
 const md5Von = (f) => q(`select md5(p.prosrc) m from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1`, [f]).then((r) => r.map((x) => x.m));
 const ZR = lies("supabase/migrations/20261213170000_zwilling_concept_reste.sql");
+// F55 C2-R10-503600 (19.12) : 20261219503600_v2_chat_ereignis REDÉFINIT profile et titel (corps de 170000 + une clause « chat_problem ») ;
+// le corps en vigueur est alors le sien (le DERNIER, comme a16 / netz-motor-3), et son inverse rend celui de 170000 à l'octet. R10 n'y touche pas.
+const REDEF = "20261219503600_v2_chat_ereignis.sql";
+const MIT_REDEF = fs.existsSync(path.join(process.cwd(), "supabase/migrations", REDEF));
+const ZR_LETZT = MIT_REDEF ? lies(`supabase/migrations/${REDEF}`) : ZR;
 const koerperIn = (sql, f) => { const a = sql.indexOf(`create or replace function public.${f}(`); const s = sql.indexOf("$$", a) + 2; return sql.slice(s, sql.indexOf("$$;", s)); };
 describe("⑥ inverse", () => {
-  it("(c) profile et titel : jamais touchés — md5 = corps de 20261213170000, avant et après l'inverse", async () => {
+  it("(c) profile et titel : jamais touchés par R10 — md5 = DERNIER corps en vigueur (503600 si posée, sinon 20261213170000), avant et après l'inverse ; l'inverse de 503600 rend 170000", async () => {
     const crypto = await import("node:crypto");
-    const soll = (f) => crypto.createHash("md5").update(koerperIn(ZR, f)).digest("hex");
+    const md5 = (x) => crypto.createHash("md5").update(x).digest("hex");
+    const soll = (f) => md5(koerperIn(ZR_LETZT, f));
     for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) expect(await md5Von(f)).toEqual([soll(f)]);
     await W.exec("begin");
     try {
       await W.exec(INV);
       for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) expect(await md5Von(f)).toEqual([soll(f)]);
+      if (MIT_REDEF) {   // la redéfinition déclarée : son inverse rend le corps de 20261213170000 à l'octet
+        await W.exec(lies(`supabase/rollback/${REDEF.replace(".sql", "_inverse.sql")}`));
+        for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) expect(await md5Von(f)).toEqual([md5(koerperIn(ZR, f))]);
+      }
     } finally { await W.exec("rollback"); }
+    for (const f of ["zwilling_ereignis_profile", "zwilling_ereignis_titel"]) expect(await md5Von(f)).toEqual([soll(f)]);
     expect(ohneKomm(MIG)).not.toMatch(/zwilling_ereignis_(profile|titel)/);
   });
   it("retire les deux fonctions ; les faits restent", async () => {

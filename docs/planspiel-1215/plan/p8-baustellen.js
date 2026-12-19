@@ -28,8 +28,16 @@
   // ---------- la KW choisie (curseur) ----------
   let WOCHE = null;   // le lundi choisi ; null = la semaine de la ville (standard)
   const wochen = () => { const d = D(); return d && Array.isArray(d.wochen) ? d.wochen : []; };
+  // ZEIT 1218 (planspiel:zeit_1218) : avec le Zeitregler de la ville (host/zeitHost.jsx), UNE seule semaine pour toute la ville —
+  // celle du curseur (PL_APP.zeit) ; une semaine que le Leitstand n'a pas lue est dite « nicht gelesen », jamais remplacée par une
+  // autre. Sans Zeitregler (clé AUS) : le curseur de KW d'ici, comme avant.
+  const ZT = () => { const a = window.PL_APP; return a && a.zeit && typeof a.zeitMontag === "function" ? a : null; };
+  const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+  const plus7 = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   function woche() {
-    const W = wochen(); if (!W.length) return null; const d = D();
+    const W = wochen(), z = ZT() && ZT().zeit;
+    if (z && /^\d{4}-\d{2}-\d{2}$/.test(String(z.montag || ""))) return W.find((x) => x.montag === z.montag) || { montag: z.montag, kw: z.kw || null, von: kurz(z.montag), bis: kurz(plus7(z.montag, 6)), gelesen: false, mit: [], ohne: [], ohneName: null };
+    if (!W.length) return null; const d = D();
     const w = W.find((x) => x.montag === WOCHE) || W.find((x) => x.montag === (d && d.standard));
     if (w) return w;
     const h = heuteIso(), vor = W.filter((x) => x.montag <= h);   // sans semaine de la ville : la dernière semaine lue qui a commencé
@@ -65,6 +73,14 @@
   const leute = (n) => `${n} Mitarbeiter`;   // BAUSTELLEN · NAMEN (singulier et pluriel identiques en allemand)
   const knopf = (id, haupt, unter, st) => `<button type="button" class="pl-z pl-bau-z" data-bau="${esc(id)}"><span class="pl-bau-n"><b>${esc(haupt)}</b>${unter ? `<small>${esc(unter)}</small>` : ""}</span>${st ? `<em class="pl-bau-st ${esc(st.art)}"><i aria-hidden="true">${esc(st.zeichen)}</i>${esc(st.wort)}</em>` : ""}</button>`;
   function kwLeiste(w) {
+    const z = ZT() && ZT().zeit;
+    if (z && w) {   // ZEIT 1218 : ‹ › déplacent le Zeitregler de la ville (mêmes bornes) ; « Jetzt » ramène au départ du Leitstand
+      const vor = z.n > z.min ? plus7(w.montag, -7) : null, nach = z.n < z.max ? plus7(w.montag, 7) : null;
+      return `<div class="pl-bau-kw" role="group" aria-label="Kalenderwoche wählen"><button type="button" class="pl-kn klein" data-bauwoche="${vor ? esc(vor) : ""}" ${vor ? "" : "disabled"} aria-label="Vorige Kalenderwoche">‹</button>`
+        + `<span class="pl-bau-kw-t" aria-live="polite"><b>${esc(w.kw || "KW ?")}</b><small>${esc(`${w.von}–${w.bis}${z.jetzt ? "" : z.art === "vorschau" ? " · Vorschau" : " · Vergangenheit"}`)}</small></span>`
+        + `<button type="button" class="pl-kn klein" data-bauwoche="${nach ? esc(nach) : ""}" ${nach ? "" : "disabled"} aria-label="Nächste Kalenderwoche">›</button>`
+        + `${z.jetzt ? "" : `<button type="button" class="pl-kn klein leise" data-bauwoche="jetzt">Jetzt</button>`}</div>`;
+    }
     const W = wochen(), i = w ? W.findIndex((x) => x.montag === w.montag) : -1, d = D(), standard = d && d.standard;
     const vor = i > 0 ? W[i - 1] : null, nach = i >= 0 && i < W.length - 1 ? W[i + 1] : null;
     return `<div class="pl-bau-kw" role="group" aria-label="Kalenderwoche wählen"><button type="button" class="pl-kn klein" data-bauwoche="${vor ? esc(vor.montag) : ""}" ${vor ? "" : "disabled"} aria-label="Vorige Kalenderwoche${vor ? `: ${esc(vor.kw || "")}` : ""}">‹</button>`
@@ -175,7 +191,11 @@
     if (!an()) return;
     const t = e.target && e.target.closest ? e.target.closest("[data-bau],[data-bauwoche],[data-bauinnen]") : null; if (!t) return;
     if (t.hasAttribute("data-bauinnen")) { if (window.PL_SEITE && window.PL_SEITE.innen) window.PL_SEITE.innen(t.getAttribute("data-bauinnen")); return; }   // INTÉRIEURS 1218
-    if (t.hasAttribute("data-bauwoche")) { const m = t.getAttribute("data-bauwoche"); if (!m) return; WOCHE = m; neu(); const auf = t.getAttribute("data-bauauf"); if (auf && window.PL_SEITE) window.PL_SEITE.oeffne(auf, "was"); return; }
+    if (t.hasAttribute("data-bauwoche")) {
+      const m = t.getAttribute("data-bauwoche"); if (!m) return;
+      if (ZT()) { if (m === "jetzt") ZT().zeitSetzen(null); else ZT().zeitMontag(m); } else { WOCHE = m; neu(); }   // ZEIT 1218 : une seule semaine pour la ville
+      const auf = t.getAttribute("data-bauauf"); if (auf && window.PL_SEITE) window.PL_SEITE.oeffne(auf, "was"); return;
+    }
     const id = t.getAttribute("data-bau"); if (!id || !window.PL_SEITE) return;
     if (window.PL_SEITE.innen && window.PL_SEITE.innen(id)) return;   // INTÉRIEURS 1218 : l'univers de la Baustelle (AUS : false, la fiche)
     window.PL_SEITE.oeffne(id, "was");   // la fiche ; p6-seite.js montre la maison si elle n'est pas à l'écran
@@ -190,5 +210,5 @@
   // les données arrivent après la ville (appDatenLaden → neuMalen → K.neuZeichnen) : on suit chaque repeinture
   const neuZeichnen0 = K.neuZeichnen;
   K.neuZeichnen = (...x) => { const r = neuZeichnen0(...x); if (an()) { legende(); try { if (window.PL_SEITE && window.PL_SEITE.fragenMalen) window.PL_SEITE.fragenMalen(); } catch (e) { /* ville pas prête */ } } return r; };
-  PL.bauWoche = (m) => { if (m === undefined) { const w = woche(); return w ? w.montag : null; } WOCHE = m || null; if (an()) neu(); return WOCHE; };
+  PL.bauWoche = (m) => { if (m === undefined) { const w = woche(); return w ? w.montag : null; } if (ZT()) { ZT().zeitMontag(m || null); const w = woche(); return w ? w.montag : null; } WOCHE = m || null; if (an()) neu(); return WOCHE; };
 })();

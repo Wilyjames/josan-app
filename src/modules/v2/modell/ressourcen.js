@@ -11,7 +11,7 @@
 //  Une donnée absente reste « nicht gemessen » / « nicht gelesen » ; jamais 0, jamais « possible ».
 //  PUR : importe seulement le kern.
 // ============================================================
-import { istSegment, ueberlappt, aufenthaltNaechte, istIsoTag, ZUSTAENDE, stundenText } from "../kern/index.js";
+import { istSegment, ueberlappt, aufenthaltNaechte, istIsoTag, stundenText } from "../kern/zeit.js"; import { ZUSTAENDE } from "../kern/vertrag.js";
 
 const [BEREIT, ZU_BESTAETIGEN, NICHT_MOEGLICH] = ZUSTAENDE;
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -166,7 +166,7 @@ export function praeferenzen(loesung = {}, kontext = {}) {
   }
   const km = typeof loesung.km === "number" && Number.isFinite(loesung.km) ? loesung.km : null;
   const leereNaechte = ganz(loesung.leereNaechte) ? loesung.leereNaechte : null;
-  return { wechsel, lastSpanne, seltenVerbraucht, km, leereNaechte };
+  return { wechsel, lastSpanne, seltenVerbraucht, km, leereNaechte, ...(istObjekt(kontext.readFrom) && kontext.readFrom["fix:v2_fermeture_1219"] === "an" ? { nichtGelesen: Object.freeze({ fahrzeug: "nicht gelesen", material: "nicht gelesen", projekt: "nicht gelesen", buero: "nicht gelesen" }) } : {}) };   // A48 : préférences absentes de l'app, dites, jamais devinées ni classées
 }
 
 export const PRAEFERENZ_REIHE = Object.freeze(["wechsel", "seltenVerbraucht", "leereNaechte", "km", "lastSpanne"]);

@@ -14,7 +14,7 @@
 //  PUR : kern seul. La règle `traegerAm` est INJECTÉE (o.traeger) par le lecteur : son module atteint la paie
 //  (tagesbericht/logic → lib/feiertageLand → lib/lohnEinstellungenWirkung), la V2 ne l'importe donc pas.
 // ============================================================
-import { stundenText } from "../kern/index.js";
+import { stundenText } from "../kern/zeit.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const txt = (v) => (v == null ? "" : String(v)).trim();

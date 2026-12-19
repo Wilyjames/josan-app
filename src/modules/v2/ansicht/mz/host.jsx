@@ -7,17 +7,17 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { v2MzAn } from "./schalter.js";
-import { V2MeinZwilling } from "./V2MeinZwilling.jsx";
+import { V2MeinZwilling } from "./V2MeinZwilling.jsx"; import { v2Audit104An } from "../../audit104/schalter.js"; import { mitEntscheidungen } from "../../a53/rueckgabeLesen.js";   // audit 10.4 E-8 · A53-3 : les décisions du retour (AUS : la réponse elle-même)
 
 function MitDaten({ ich = null, start = null, lesen = null, gemeinsamQuelle = null }) {
-  const [daten, setDaten] = useState(start);
+  const [daten, setDaten] = useState(start); const [runde, setRunde] = useState(0);
   useEffect(() => {
-    if (start || typeof lesen !== "function") return undefined;
+    if ((start && runde === 0) || typeof lesen !== "function") return undefined;
     let lebt = true;
-    Promise.resolve().then(lesen).then((r) => { if (lebt) setDaten(r || { fehler: "nicht gelesen" }); }, () => { if (lebt) setDaten({ fehler: "nicht gelesen" }); });
+    Promise.resolve().then(lesen).then((r) => mitEntscheidungen(r)).then((r) => { if (lebt) setDaten(r || { fehler: "nicht gelesen" }); }, () => { if (lebt) setDaten({ fehler: "nicht gelesen" }); });
     return () => { lebt = false; };
-  }, [start, lesen]);
-  return <V2MeinZwilling ich={ich} daten={daten} gemeinsamQuelle={gemeinsamQuelle} />;
+  }, [start, lesen, runde]);
+  return <V2MeinZwilling ich={ich} daten={daten} gemeinsamQuelle={gemeinsamQuelle} erneut={v2Audit104An() && typeof lesen === "function" ? () => setRunde((n) => n + 1) : null} />;   // audit 10.4 E-8 : relire la source (AUS : rien)
 }
 
 /** Enveloppe l'écran. `lesenStd` : la lecture de l'écran (sa porte serveur, filtrée par profil).

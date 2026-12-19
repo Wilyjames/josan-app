@@ -21,6 +21,7 @@
 //   ④ rueckweg : tout revient ; ⑤ aucun droit client.
 //  ROUGE SANS LA MIGRATION : AUD_Q14C_OHNE=1. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -68,7 +69,7 @@ beforeAll(async () => {
   db = await r32Base(OHNE ? { ohne: [MIGRATION] } : undefined);
   // Le décor pose les droits Supabase APRÈS les migrations : on rejoue celle-ci
   // par-dessus (rejouable), comme sur la vraie base (REVOKE après la création).
-  if (!OHNE) await db.exec(fs.readFileSync(path.resolve(process.cwd(), "supabase", "migrations", MIGRATION), "utf8"));
+  if (!OHNE) await db.exec(__anwenden(() => fs.readFileSync(path.resolve(process.cwd(), "supabase", "migrations", MIGRATION), "utf8")));
   await setzen(db, KEY, LISTE);
   await q(`insert into public.dokumente_versionen (key, id, wurzel, vorgaenger, version, vorlage, zustand, daten_text)
            values ($1, 'dok-g1', 'dok-g1', null, 1, 'LNW-FWD', 'Entwurf', $2)`, [KEY, JSON.stringify(G1)]);

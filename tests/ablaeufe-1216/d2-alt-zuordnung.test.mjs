@@ -1,5 +1,5 @@
 // B1 (17.12) — banc de d2-alt-zuordnung.json (anciens ids → Abläufe D2) et des stufen_befunde de la référence D2.
-import { test } from "node:test";
+import { test } from "vitest";   // C24 : la suite du dépôt est vitest (node:test y donnait « No test suite found »)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -32,9 +32,24 @@ test("ersetzt cite des Abläufe D2 existants ; veraltet et ausserhalb n'en citen
   }
 });
 
-test("veraltet : `spuren` liste exactement les fichiers (src, supabase, hors tests) qui portent encore l'id", async () => {
-  const { spurenVon } = await import("../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs");
-  for (const v of Z.verdikte.filter((x) => x.verdikt === "veraltet")) assert.deepEqual(v.spuren, spurenVon(v.id), `${v.id} : relancer d2-alt-spuren.mjs`);
+test("veraltet : `spuren` liste exactement les fichiers (src, supabase, hors tests, HORS PAIE) qui portent encore l'id ; sans trace hors paie : gardée", async () => {
+  const { spurenVon, PAIE_NAME } = await import("../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs");
+  const garder = Z.garder_nicht_pruefbar_ohne_paie || [];
+  for (const v of Z.verdikte.filter((x) => x.verdikt === "veraltet")) {
+    const s = spurenVon(v.id);
+    for (const f of s) assert.ok(!PAIE_NAME.test(f), `${f} : chemin de paie dans spuren`);
+    if (s.length) { assert.deepEqual(v.spuren, s, `${v.id} : relancer d2-alt-spuren.mjs`); assert.ok(!garder.includes(v.id), `${v.id} gardée ET à effacer`); }
+    else { assert.equal(v.spuren, undefined, `${v.id} : aucune trace hors paie → jamais de liste d'effacement`); assert.ok(garder.includes(v.id), `${v.id} absente de garder_nicht_pruefbar_ohne_paie`); }
+  }
+  for (const id of garder) assert.ok(Z.verdikte.some((v) => v.id === id && v.verdikt === "veraltet"), `${id} gardée sans verdict veraltet`);
+});
+
+test("paie : PAIE_NAME reconnaît chaque règle (par le nom seul, aucun fichier ouvert)", async () => {
+  const { PAIE_NAME, PAIE_AUSSCHLUSS } = await import("../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs");
+  for (const f of ["src/lib/lohnEntscheide1111.js", "src/lohnsaetze.json", "src/modules/lohn/x/y.jsx", "src/lib/woche.js", "src/modules/a/AbwesenheitenView.jsx",
+    "src/modules/a/vertretungQuelle.js", "src/modules/a/lohnPruefung.js", "src/modules/a/maLohnSicht.js", "supabase/migrations/lohn_x.sql"]) assert.ok(PAIE_NAME.test(f), f);
+  for (const f of ["src/lib/wochenplan.js", "src/modules/v2/x.js", "supabase/migrations/20261217120700_vernetzung_luecken.sql"]) assert.ok(!PAIE_NAME.test(f), f);
+  assert.ok(PAIE_AUSSCHLUSS.every((p) => p.startsWith(":(exclude")), "pathspec : exclusions seulement");
 });
 
 test("référence : chaque stufen_befund des lots est versé dans d2-stufen-referenz.json, rangé par domaine connu", () => {
@@ -42,4 +57,16 @@ test("référence : chaque stufen_befund des lots est versé dans d2-stufen-refe
   const n = Object.values(sb).reduce((s, l) => s + l.length, 0);
   assert.equal(n, D2.stufen_befunde.length);
   for (const d of Object.keys(sb)) assert.ok(REF.domaenen[d], `domaine ${d} absent de domaenen`);
+});
+
+test("contre-épreuve (traces injectées, aucun git) : une id sans trace hors paie va dans garder_nicht_pruefbar_ohne_paie, jamais dans spuren", async () => {
+  const { neuerInhalt } = await import("../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs");
+  const alt = readFileSync(new URL("../../docs/ablaeufe-1216/dissection/d2-alt-zuordnung.json", import.meta.url), "utf8");
+  const ids = Z.verdikte.filter((v) => v.verdikt === "veraltet").map((v) => v.id);
+  const [weg, ...rest] = ids;
+  const { Z: neu } = neuerInhalt(alt, (id) => (id === weg ? [] : ["src/x.js"]));
+  assert.deepEqual(neu.garder_nicht_pruefbar_ohne_paie, [weg]);
+  assert.equal(neu.verdikte.find((v) => v.id === weg).spuren, undefined);
+  for (const id of rest) assert.deepEqual(neu.verdikte.find((v) => v.id === id).spuren, ["src/x.js"]);
+  assert.equal(neuerInhalt(alt, () => ["src/x.js"]).Z.garder_nicht_pruefbar_ohne_paie, undefined);
 });

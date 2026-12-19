@@ -44,7 +44,8 @@ describe("② AN", () => {
 describe("③ les écrans appellent datumDe au rendu", () => {
   it("V2LageVoll : Stand, Fenster, Stand Experte", () => {
     const s = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx");
-    expect(s).toContain("{datumDe(q.stand)}"); expect(s).toContain("{datumDe(ex.fenster)}"); expect(s).toContain("{datumDe(ex.stand)}");
+    // fusion prod → essai (SELBST 19.12) : Stand et Stand Experte gardent aussi la clé de l'essai fix:lage_voll_datum_1219 — « {clé ? anzeigeDatum(x) : datumDe(x)} »
+    expect(s).toMatch(/\{(?:schalterAn\("fix:lage_voll_datum_1219"\) \? anzeigeDatum\(q\.stand\) : )?datumDe\(q\.stand\)\}/); expect(s).toContain("{datumDe(ex.fenster)}"); expect(s).toMatch(/\{(?:schalterAn\("fix:lage_voll_datum_1219"\) \? anzeigeDatum\(ex\.stand\) : )?datumDe\(ex\.stand\)\}/);
   });
   it("EchtAnsicht : titre du Wochenplan réel", () => { expect(lies("src/modules/v2/anschluss/EchtAnsicht.jsx")).toContain("datumDe(`${d.von} – ${d.bis}`)"); });
   it("QuellenBand : von – bis", () => { expect(lies("src/modules/v2/anschluss/QuellenBand.jsx")).toContain("datumDe(` · ${q.von} – ${q.bis}`)"); });

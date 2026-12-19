@@ -1,0 +1,98 @@
+--- a/src/modules/v2/szenario/__tests__/echt-r33-i160d-1219.test.js
++++ b/src/modules/v2/szenario/__tests__/echt-r33-i160d-1219.test.js
+@@ -450,3 +450,95 @@
+     expect(empreinte({ d: r.dossiers, s: r.signale })).toBe(AUS_EMPREINTE);
+   });
+ });
++
++// =====================================================================================================================
++//  I160e (C2, 19.12.2026) · R 09 — patch r09-fahrer/01 (clé AUS fix:v2_fahrer_echt_1219, v2/anschluss), posé sur la tête
++//  4a74b6a282 qui porte déjà R 22. Clé AUS : le constat R 09 ci-dessus reste vrai, à l'octet (empreinte du conducteur parti).
++// =====================================================================================================================
++const AUS_R09 = "8b8cd60d379ebef6";   // lauf g + pruef + quellen + welt du conducteur parti, pose abc41f0566 SANS le lot, UTC et Berlin
++const kastenJe = (titel, plan, uhr = "22:00-06:00") => {
++  const tage = Object.keys(plan).map(Number); const days = Array.from({ length: 7 }, () => ({})); const titles = Array(7).fill("");
++  for (const t of tage) { days[t] = { uhrzeit: uhr }; titles[t] = titel; }
++  const alle = [...new Set(tage.flatMap((t) => plan[t].map(([, id]) => id)))];
++  return { titles, days, soll: [{ funktion: "SIPO", anzahl: Math.max(...tage.map((t) => plan[t].length)) }],
++    pers: alle.map((id) => ({ perDay: Array.from({ length: 7 }, (_, i) => { const w = (plan[i] || []).find(([, x]) => x === id); return w ? { gemeldet: w[0], maId: id, funktion: "SIPO" } : {}; }) })) };
++};
++// Nord lundi : MA-05 (conducteur, Zuordnung F1 lun.–mar.), MA-01, MA-02 ; mardi : MA-05 a quitté le groupe
++const GRUPPE = () => [kastenJe("Nord", { 0: [P[4], P[0], P[1]], 1: [P[0], P[1]] })];
++const FS_WERKZEUG = { fuehrerscheinStatus: (fs) => ({ fahrbereit: !!(fs && fs.nummer) }) };
++const DI = "KW51-2026|0|1";
++const Z1 = () => fuhrpark([{ id: "z1", fahrzeugId: "F1", mitarbeiterId: "e05", von: "2026-12-14", bis: "2026-12-15" }]);
++
++describe("I160e · R 22 corrigé (clé fix:v2_panne_je_fahrzeug_1219 AN) — une panne, un dossier, un signal", () => {
++  it("AN : F1 en panne lun. et mar. → 1 dossier (les deux Schichten), 2 meldungen ; fuhrpark reçoit 1 signal", () => {
++    karte({ "fix:v2_signal_domaenen_1219": "an", "fix:v2_panne_je_fahrzeug_1219": "an" });
++    PANNE();
++    const r = v2Signale(appStand(), { jetzt: JETZT, heute: H, karte: {} });
++    expect(r.dossiers).toHaveLength(1);
++    expect(r.dossiers[0].engagements).toEqual(["KW51-2026|0|0", "KW51-2026|0|1"]);
++    expect(r.dossiers[0].ursachen).toEqual([expect.objectContaining({ typ: "panne", meldungen: 2 })]);
++    alsProfil("fuhrpark");
++    expect(meineV2Signale(r, "fuhrpark").map((z) => signalZeileSicht(z, aktuellerLeser()))).toHaveLength(1);
++    expect(meinZwillingStand(r.signale, "fuhrpark").text).toBe("1 eigene Aufgabe offen");
++    expect(new Set(r.signale.map((x) => x.an.profil)).size).toBe(r.signale.length);
++  });
++  it("contre-épreuve : la même panne, clé AUS → 2 dossiers (ROUGE pour R 22)", () => {
++    karte({ "fix:v2_signal_domaenen_1219": "an" });
++    PANNE();
++    expect(v2Signale(appStand(), { jetzt: JETZT, heute: H, karte: {} }).dossiers).toHaveLength(2);
++  });
++  it("AN : deux véhicules en panne → un événement par véhicule ; sans Kennzeichen lisible → la Schicht, comme hier", () => {
++    karte({ "fix:v2_panne_je_fahrzeug_1219": "an" });
++    const v = { domaene: "fahrzeug", zustand: "nicht_moeglich", engagementId: "S1", fehlend: [{ typ: "fahrzeug", segment: NACHT, anzahl: 1 }],
++      gruende: [{ code: "FZ_KEIN_KANDIDAT", text: "Kein zulässiges Fahrzeug" }, { code: "FZ_PANNE", text: "XX-2: Fahrzeug in der Werkstatt (Panne)" }, { code: "FZ_PANNE", text: "XX-1: Fahrzeug in der Werkstatt (Panne)" }] };
++    const refs = ereignisseAusVerdikten([v]).map((e) => e.objektRef.toLowerCase());
++    expect(refs).toHaveLength(2);
++    expect(refs[0]).toContain("xx-1"); expect(refs[1]).toContain("xx-2");
++    expect(ereignisseAusVerdikten([{ ...v, gruende: [{ code: "FZ_PANNE", text: "" }] }]).map((e) => e.objektRef.toLowerCase())).toEqual([expect.stringContaining("s1")]);
++  });
++});
++
++describe("I160e · R 09 corrigé (clé fix:v2_fahrer_echt_1219 AN) — le conducteur quitte le groupe", () => {
++  const mitFs = (fs) => relais(GRUPPE(), { ...Z1(), ...(fs ? { fuehrerscheine: fs } : {}) }, { werkzeuge: FS_WERKZEUG });
++  it("AN, permis lus : mardi le besoin est conservé ; les deux passagers sans permis → FAHRER_FEHLT, les 3 places, événement fahrer_fehlt", () => {
++    karte({ "fix:v2_fahrer_echt_1219": "an" });
++    const l = mitFs({ e05: { nummer: "B-1" } });
++    expect(l.a.quellen["Führerscheine"]).toBe("gelesen");
++    expect(l.pruef[DI].fahrzeug).toEqual({ geprueft: true });
++    const v = l.g.fahrzeug.verdikte.find((x) => x.engagementId === DI);
++    expect(v.zustand).toBe("nicht_moeglich");
++    expect(v.betroffenePersonen).toBe(3);   // les 3 places du groupe (Soll du Kasten) : tous les passagers prévus sont comptés
++    expect(v.gruende.map((g) => g.code)).toContain("FAHRER_FEHLT");
++    expect(ereignisseAusVerdikten([{ ...v, domaene: "fahrzeug" }]).map((e) => e.def)).toContain("fahrer_fehlt");
++    expect(l.g.fahrzeug.verdikte.find((x) => x.engagementId === "KW51-2026|0|0").gruende.map((g) => g.code)).toContain("FAHRER_OK");   // lundi : MA-05 conduit
++  });
++  it("AN, permis non déposés : besoin conservé, « Führerschein im Team nicht geprüft » (nicht gelesen), jamais « ok »", () => {
++    karte({ "fix:v2_fahrer_echt_1219": "an" });
++    const l = mitFs(null);
++    expect(l.a.quellen["Führerscheine"]).toBe("nicht gelesen");
++    const codes = l.g.fahrzeug.verdikte.find((x) => x.engagementId === DI).gruende.map((g) => g.code);
++    expect(codes).toEqual(expect.arrayContaining(["FAHRER_UNSICHER", "QUELLE_NICHT_GELESEN"]));
++    expect(codes).not.toContain("FAHRER_OK");
++  });
++  it("AN, à l'écran : seulement « Führerschein … » — aucun numéro, classe, date ni identifiant d'une autre personne", () => {
++    karte({ "fix:v2_fahrer_echt_1219": "an" });
++    mitFs({ e05: { nummer: "B-123456", klasse: "C1E", gueltigBis: "2031-05-05" } });
++    for (const p of ["einsatzleiter", "fuhrpark", "teamleiter"]) {
++      alsProfil(p);
++      const t = JSON.stringify(verdikteSicht(echteVerdikte(appStand(), { heute: H }), aktuellerLeser()));
++      expect(t).not.toMatch(/B-123456|C1E|2031|nummer|klasse|gueltigBis|"e0\d"/);
++    }
++  });
++  it("contre-épreuve : clé AUS, même relais → mardi plus de besoin véhicule, passagers perdus (ROUGE pour R 09), permis non lu", () => {
++    const l = mitFs({ e05: { nummer: "B-1" } });
++    expect(l.pruef[DI].fahrzeug).toEqual({ geprueft: false, grund: GRUND.FZ_KEIN_BEDARF });
++    expect(l.a.quellen["Führerscheine"]).toBe("nicht gelesen");
++  });
++});
++
++describe("I160e · R 09 AUS à l'octet — la clé éteinte, le lauf d'hier", () => {
++  it("conducteur parti : empreinte identique", () => {
++    const l = relais(GRUPPE(), { ...Z1(), fuehrerscheine: { e05: { nummer: "B-1" } } }, { werkzeuge: FS_WERKZEUG });
++    expect(empreinte({ g: l.g, p: l.pruef, q: l.a.quellen, w: l.welt })).toBe(AUS_R09);
++  });
++});

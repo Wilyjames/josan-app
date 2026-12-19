@@ -16,10 +16,11 @@ import { V2Krise } from "../V2Krise.jsx";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { v2KriseAn, v2VergleichAn } from "../schalter.js";
 import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
-import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn } from "./schalter.js";
+import { v2SteuerungAn, v2SzenarienAn, v2ModiAn, v2ZwillingSuiteAn, v2ZwillingEchtAn, v2AuditZwillingAn, v2ZwillingReelAn } from "./schalter.js";
+import { UnternehmenEcht, KarteEcht } from "./ReelModi.jsx";   // F28 C2-ZWILLING-REEL : Unternehmen et Karte sur le plan réel (clé concept:v2_zwilling_reel_1219)
 import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
 import { appStand } from "../../anschluss/appStand.js";
-import { BueroEcht } from "./BueroEcht.jsx";
+import { BueroEcht } from "./BueroEcht.jsx"; import { echtZugangDazu } from "./echtZugang.jsx";   /* C2-ZWILLING-ECHT-ZUGANG (I167b) */
 import { stundenText } from "../../kern/index.js";
 import { kriseVollAn } from "../krise/schalter.js";
 import { Krise1640 } from "../krise/Krise1640.jsx";
@@ -31,7 +32,7 @@ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
-import { V2Z_CSS } from "./stil.js";
+import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx";
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 
@@ -46,14 +47,14 @@ function UebungBand() {
 }
 
 // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
-function ZielVier() { if (kopieGesperrt()) return null;
-  const z = useMemo(() => zielVergleich(), []);
+function ZielVier() { if (kopieGesperrt() && !zielEchtAn()) return null;   // echte AN : seulement le plan réel (clé ziel_echt AN), jamais l'exercice
+  const z = useZielEcht(useMemo(() => zielVergleich(), []));   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet)
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
       <NeuMarke />
       <h3>{tt("Gleiches Ziel, vier Blickwinkel")}</h3>
       <p className="v2e-leise">{tt(z.ziel)}</p>
-      <UebungBand />
+      {zielBand(z, <UebungBand />)}
       <div className="v2z-vier">
         {z.spalten.map((s) => (
           <div key={s.id} className="v2z-feld" data-spalte={s.id}>
@@ -296,7 +297,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
 
 /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
 export function V2Szenarien({ zuTab = null, hier = false }) {
-  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return <section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>;
+  if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return echtZugangDazu(<section className="v2e" data-anker="v2.szenarien"><V2Stil /><OhneKopie was="Szenarien" /></section>, { Strategie: StrategieEcht, Buero: BueroEcht });   /* C2-ZWILLING-ECHT-ZUGANG (I167b) : fix:v2_zwilling_echt_zugang_1219 ; AUS : l'élément lui-même */
   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
 }
 
@@ -364,6 +365,7 @@ function ModiInhalt() {
   const [modus, setModus] = useState("unternehmen");
   const profil = String((verlaufAkteur() || {}).drole || "");
   const m = MODI.find((x) => x.id === modus);
+  const reel = v2ZwillingReelAn(); const sichtbar = kopieGesperrt() ? MODI.filter((x) => x.id === "unternehmen" || x.id === "karte") : MODI;   // echte AN : seulement les modes réels (F28 reel.js), jamais la copie
   return (
     <section className="v2e" aria-label={tt("Digitaler Zwilling")} data-anker="v2.modi">
       <Stil />
@@ -371,19 +373,19 @@ function ModiInhalt() {
         <NeuMarke />
         <p className="v2e-ueber">{tt("Digitaler Zwilling")}</p>
         <div className="v2e-wahl" role="group" aria-label={tt("Ansicht")}>
-          {MODI.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
+          {sichtbar.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
         </div>
         <p className="v2e-leise">{tt(m.satz)}</p>
-        {modus !== "organisation" ? <UebungBand /> : null}
+        {modus !== "organisation" && !(reel && (modus === "unternehmen" || modus === "karte")) ? <UebungBand /> : null}
       </div>
-      {modus === "unternehmen" ? <Unternehmen profil={profil} /> : null}
-      {modus === "karte" ? <Karte /> : null}
-      {modus === "szenarien" ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
+      {modus === "unternehmen" ? (reel ? <UnternehmenEcht profil={profil} /> : <Unternehmen profil={profil} />) : null}
+      {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
+      {modus === "szenarien" && !kopieGesperrt() ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
     </section>
   );
 }
 
 export function V2Modi() {
-  if (!v2ModiAn()) return null; if (kopieGesperrt()) return null;
+  if (!v2ModiAn()) return null; if (kopieGesperrt() && !v2ZwillingReelAn()) return null;
   return <ModiInhalt />;
 }

@@ -4,7 +4,7 @@
 // Copié de origin/coord/audit-notifications:bancs/ (C.aud-notif) par B.glocke ; seule la source de
 // glocke_senden change : la dernière migration qui la définit.
 import { describe, it, expect, beforeAll } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh, { migrationen: true }); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 

@@ -4,7 +4,7 @@
 // vorgeschlagen » et s'y tranche (décision n°20). Classes de l'écran (sec, kf-*) : aucune règle CSS ajoutée.
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E1 fix:namen_ohne_id_1219 : un nom manquant → « eine Person » (AUS : l'id, à l'octet)
 import { queryClient } from "../../../data/queryClient.js";
 import { heuteIso, berlinDatum } from "../../../lib/dates.js";
 import { quelleLabel } from "../../notation/logic.js";
@@ -36,7 +36,7 @@ export default function NotationFakten({ notation, mitarbeiter = [], darf = fals
     anfragen: f.anfragen || [], heute: heuteIso(), regeln: notation.regeln,
     notenVorschlaege: notation.notenVorschlaege, ereignisse: notation.bewertungEreignisse,
     mitarbeiter: mitarbeiter.length ? mitarbeiter : null });
-  const name = (id) => (mitarbeiter.find((m) => m.id === id) || {}).name || id;
+  const name = (id) => (mitarbeiter.find((m) => m.id === id) || {}).name || (ohneIdAn() ? tt("eine Person") : id);
   const vorschlagen = async (x) => {
     setLaeuft(x.key);
     try {

@@ -13,10 +13,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+vi.mock("../../../../../lib/schalterKarte.js", async (o) => { const m = await o(), K = "concept:v2_echte_daten_1217"; return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), [K]: "aus" }), schalterAn: (d) => d !== K && m.schalterAn(d) }; });   // KOPIE-BANK (V2-RECETTE 19.12, rallumage R0–R2) : ce banc affirme la copie → concept:v2_echte_daten_1217 figée AUS
 import { V2_WARUM, warumAn } from "../schalter.js";
 import { warumBaum, fallLink, fallLinkLesen, fallOeffnen, fallVersion, privatFrei } from "../modell.js";
 import { merken, zurueckholen, anwenden, pileTiefe, _pileLeeren } from "../ruecksprung.js";
@@ -146,17 +147,34 @@ describe("⑤ clé", () => {
 describe("⑥ gardes", () => {
   const BASIS = "d6d256a42d";
   const alt = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString();
+  // DOSSIER (19.12, ordre COORD, modèle RACCORD 276014a48f / ecrans-172) : App.jsx a reçu, après la base, R7-FIX
+  // (aa71efdabb, c1a4d12f35, 7c9d345f77 ; clé fix:wochenplan_gleichzeitig_1218 AUS → la liste d'hier, titelKonflikt null) :
+  // 3 lignes existantes complétées, aucune ajoutée. Sa base devient 7c9d345f77 ; le test suivant prouve que l'écart avec la base
+  // du banc est exactement ces 3 lignes. Les autres fichiers gardent leur base.
+  const APP_R7 = (p) => execFileSync("git", ["show", `7c9d345f77:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
+  const altVon = (p) => (p === "src/legacy/App.jsx" ? APP_R7(p) : alt(p));
   const WC = (s) => (s.match(/\n/g) || []).length;
   it("Teile.jsx : aucune ligne ajoutée ; seules la ligne d'import et `{children}` complétées", () => {
     const p = "src/modules/v2/ansicht/Teile.jsx";
     expect(WC(lies(p))).toBe(WC(alt(p)));
-    const zurueck = lies(p).replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace(' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', "").replace("{stempelDazu(v.quellen)}{children}", "{children}").replace("{children}{warumDazu(v)}", "{children}");
+    // I154p (fix:v2_daumen_ziel_1219, AUS → "") : 2 lignes existantes complétées (import de daumen/stil.js, `+ daumenCss()` dans V2Stil) — défaites mot pour mot
+    // fusion prod → essai (SELBST 19.12) : + fix:v2_r2_cibles_1219 de la prod (AUS → "") sur les mêmes 2 lignes — défait mot pour mot
+    const zurueck = lies(p).replace(' import { ciblesDazu } from "./tippziele1219.js";   /* fix:v2_r2_cibles_1219 (AUS : "") */', "").replace(" + ciblesDazu()}</style>;", "}</style>;").replace(' import { daumenCss } from "./daumen/stil.js";   /* I154p : fix:v2_daumen_ziel_1219 (AUS : "", la feuille d\'hier à l\'octet) */', "")
+      .replace("<style>{(v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS) + daumenCss()}</style>;", "<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;")
+      .replace('import { V2E_CSS, V2E_ECHT_CSS } from "./stil.js";', 'import { V2E_CSS } from "./stil.js";').replace('<style>{v2EchteDatenAn() ? V2E_CSS + V2E_ECHT_CSS : V2E_CSS}</style>;   /* RECETTE VISUELLE 19.12 : données réelles AN → V2E_ECHT_CSS (cartes à 390) ; AUS : V2E_CSS seul, à l\'octet */', "<style>{V2E_CSS}</style>;")   // + V2-VISUEL #160 (44379aae8a, en prod) : 2 lignes existantes complétées (import de stil.js, V2Stil) — défaites mot pour mot
+      .replace(' import { warumDazu } from "./warum/Warum.jsx";   /* V2-MZ Lot C : « Warum? » sous chaque verdict (concept:v2_warum_1218 ; AUS : rien) */', "").replace(' import { stempelDazu } from "../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */', "").replace("{stempelDazu(v.quellen)}{children}", "{children}").replace("{children}{warumDazu(v)}", "{children}");
     expect(zurueck).toBe(alt(p));
   });
   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === altVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
+    const vorher = alt("src/legacy/App.jsx"); const r7 = APP_R7("src/legacy/App.jsx");
+    expect((r7.match(/\n/g) || []).length).toBe((vorher.match(/\n/g) || []).length);
+    const a = vorher.split("\n"); const b = r7.split("\n");
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
   });
   it("warum/ : aucun import supabase, zustand ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/warum");

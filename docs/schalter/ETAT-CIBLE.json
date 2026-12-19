@@ -1785,6 +1785,26 @@
   },
   {
    "quelle": "read_from",
+   "cle": "verlauf:kv",
+   "prod": "aus",
+   "staging": null,
+   "valeur_ein": "aus",
+   "fiche": "docs/schalter/verlauf-nur-insert.md",
+   "migration": "20261031161400_u1_eventlog_v2.sql",
+   "bemerkung": "19.12 (C, AUDIT-CLÉS étape 4, ordre COORD 05:31Z) : garde lue par une migration mais absente de ce fichier — l'inventaire T12 ne voyait que la PREMIÈRE clé d'un même SELECT (motif consommant) ; il voit désormais chaque `value ->> '…'` d'une instruction qui lit read_from. Valeur prod = relevé COORD docs/plan-1217/PROD-CLES-0519.tsv (19.12 05:19Z), pas une décision ; staging = monde neuf (absente). ATTENTION sens inverse : la branche serveur s'active sur la valeur « aus » (l'écriture KV du Verlauf arrêtée : eventlog_schreib_zeile_an() 20261031161400, v_kv_still de 20261112402120) — valeur_ein vaut donc « aus ». Prod : « aus »."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "schreib_zeile.eventlog",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/tagesbericht-aufbewahrung-loeschen.md",
+   "migration": "20261031161200_u1_eventlog_schreib_zeile.sql",
+   "bemerkung": "19.12 (C, AUDIT-CLÉS étape 4, ordre COORD 05:31Z) : garde lue par une migration mais absente de ce fichier — l'inventaire T12 ne voyait que la PREMIÈRE clé d'un même SELECT (motif consommant) ; il voit désormais chaque `value ->> '…'` d'une instruction qui lit read_from. Valeur prod = relevé COORD docs/plan-1217/PROD-CLES-0519.tsv (19.12 05:19Z), pas une décision ; staging = monde neuf (absente). Lue par eventlog_schreib_zeile_an() (20261031161200, puis 20261031161400 avec verlauf = 'dual' et verlauf:kv = 'aus'). Prod : absente (= AUS)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "antraege:ohne_maid_name_eindeutig_1122",
    "prod": null,
    "staging": null,
@@ -2772,6 +2792,16 @@
    "fiche": "docs/schalter/zwilling-eskalation-1204.md",
    "migration": "20261204100050_netz_eskalation.sql",
    "bemerkung": "04.12 (M10, lot G2 « paliers d'escalade », ligne ajoutée par M10-A1 à l'intégration 5 — omise par le lot, rouge t12-etat-cible) : clé serveur ET client. AUS (clé absente) = netz_eskalation_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture ; le moteur ne lit pas les chaînes ; le verlauf ne rend pas « eskalation » ; la carte R d'hier. AN = chaîne Erinnerung → Vertretung → Leitung par étape, Übernehmen / Zurücksetzen versionnés (Leitung), plafond 20261204201900 (3 Abläufe avec vertretung / gf)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:eskalation_katalog_1213",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-eskalation-katalog-1213.md",
+   "migration": "20261213696200_n1_eskalation_katalog.sql",
+   "bemerkung": "19.12 (C, AUDIT-CLÉS étape 4, ordre COORD 05:31Z) : garde lue par une migration mais absente de ce fichier — l'inventaire T12 ne voyait que la PREMIÈRE clé d'un même SELECT (motif consommant) ; il voit désormais chaque `value ->> '…'` d'une instruction qui lit read_from. Valeur prod = relevé COORD docs/plan-1217/PROD-CLES-0519.tsv (19.12 05:19Z), pas une décision ; staging = monde neuf (absente). Lue par netz_eskalation_katalog_an() (avec zwilling:katalog_verteilung_1213 et zwilling:eine_verteilung_1213). Prod : « an »."
   },
   {
    "quelle": "read_from",
@@ -3882,7 +3912,37 @@
    "fiche": "docs/schalter/fix-profile-sicht-1216.md",
    "migration": "20261217200000_fix_profile_sicht.sql",
    "bemerkung": "17.12 (C24a, pose 1217-h) : garde lue par 20261217200000_fix_profile_sicht.sql, livrée AUS (clé absente du dépôt = null). Prod : \"an\", lu le 17.12 par un SELECT en lecture seule sur app_config.read_from. Staging réel : \"an\" aussi, mais la colonne staging reste null = monde neuf (migrations + seed), qui est ce que t12 compare."
+  },  {
+   "quelle": "read_from",
+   "cle": "fix:selbst_recht_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-selbst-recht-1219.md",
+   "migration": "20261219650000_selbst_recht_1219.sql",
+   "bemerkung": "19.12 (AUDIT-SELBST D1, fenêtre V2-SELBST) : garde lue par 20261219650000_selbst_recht_1219.sql (après 640000 kein_40001), livrée AUS (clé absente = null) : les portes Stopp, Rückgängig, Fälle, Ziele jugent comme hier. AN : le droit nommé sonder.zwilling_selbst_einstellen (role_permissions)."
   },
+  {
+   "quelle": "read_from",
+   "cle": "fix:selbst_eigene_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-selbst-eigene-1219.md",
+   "migration": "20261219660000_selbst_eigene_1219.sql",
+   "bemerkung": "19.12 (AUDIT-SELBST D4, fenêtre V2-SELBST) : garde lue par 20261219660000_selbst_eigene_1219.sql, livrée AUS (clé absente = null) : les lignes « eigene » (herkunft inhaberin) restent à 2 comme hier. AN : elles suivent leur Bereich, sinon le global. COORD l'allume après son relevé prod."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:selbst_stopp_deckel_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-selbst-stopp-deckel-1219.md",
+   "migration": "20261219670000_selbst_stopp_deckel_1219.sql",
+   "bemerkung": "19.12 (AUDIT-SELBST D2, fenêtre V2-SELBST) : garde lue par 20261219670000_selbst_stopp_deckel_1219.sql (bâtie sur 660000), livrée AUS (clé absente = null) : un Stopp de la Selbstständigkeit laisse passer lignes expert et niveaux Netz comme hier. AN : plafond 1 pour tout le Bereich."
+  },
+
   {
    "quelle": "read_from",
    "cle": "fix:traeger_profil_1217",
@@ -4055,6 +4115,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fix:403_rest_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-403-rest-1218.md",
+   "migration": "20261218560000_fix_403_rest.sql",
+   "bemerkung": "18.12 (ROUGES, lot 403) : garde lue par les neuf greffes de 20261218560000 (lecture refusée → forme vide au lieu de 42501) et côté client par src/lib/fix403.js (stammdaten_fichen_lesen, wiederherstellung_pruefen, réglages Verbrauch Fuhrpark : pas d'appel sans le droit, même erreur). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "concept:v2_zwilling_echt_1218",
    "prod": null,
    "staging": null,
@@ -4095,6 +4165,26 @@
   },
   {
    "quelle": "read_from",
+   "cle": "v2audit:g7_vorpruefung_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/v2audit-g7-vorpruefung-1218.md",
+   "migration": "20261218540200_v2_dossier_vorpruefung.sql",
+   "bemerkung": "18.12 (fenêtre DOSSIER, lot G7, AUDIT-16 relu par V2-RACCORD) : garde lue par 20261218540200_v2_dossier_vorpruefung.sql (public.v2_dossier_vorpruefung_an, avec v2_dossier_an) : relecture des sources juste avant l'exécution d'une décision ; écart ou source non lue = nouvel accord, aucun ordre. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:v2_dossier_zwei_tabs_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-v2-dossier-zwei-tabs-1218.md",
+   "migration": "20261218590000_v2_dossier_zwei_tabs.sql",
+   "bemerkung": "18.12 (fenêtre DOSSIER, relecture compte 2 F48 (3)) : garde lue par 20261218590000_v2_dossier_zwei_tabs.sql (public.v2_dossier_zwei_tabs_an, avec v2_dossier_an) : réservation de l'option avant l'ordre de la Vernetzung, plus d'ordre orphelin à deux onglets. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "concept:v2_ereignisse_r10_1218",
    "prod": null,
    "staging": null,
@@ -4122,6 +4212,46 @@
    "fiche": "docs/schalter/concept-v2-befund-l2-1218.md",
    "migration": "20261218525000_v2_befund_l2.sql",
    "bemerkung": "18.12 (fenêtre V2-TERRAIN, L2) : garde lue par 20261218525000_v2_befund_l2.sql (v2_befund_l2_ticken, cron v2-befund-l2) : AUS → le tick ne lit rien et n'ouvre ni ne ferme aucun fait « befund ». Entrée de l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "v2audit:k1_zweiter_1218",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/v2audit-k1-zweiter-1218.md",
+   "migration": "20261218550000_v2_dossier_zweiter.sql",
+   "bemerkung": "18.12 (fenêtre B, AUDIT §17 K1) : garde lue par 20261218550000_v2_dossier_zweiter.sql (public.v2_dossier_zweiter_an, avec v2_dossier_an) : second responsable d'un dossier de décision (nommé par le premier ou la Leitung, retrouve le dossier dans « meine »). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:ereignis_frist_vorwaerts_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-ereignis-frist-vorwaerts-1219.md",
+   "migration": "20261218595600_zwilling_ereignis_frist_vorwaerts.sql",
+   "bemerkung": "19.12 (fenêtre DOSSIER, patch C2-PATCHS-SQL 07, F44) : garde lue par 20261218595600_zwilling_ereignis_frist_vorwaerts.sql (porte zwilling_ereignis_melden) : la frist ne recule plus, un fait fermé ne se rouvre que si elle avance. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:chat_ereignis_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-chat-ereignis-1219.md",
+   "migration": "20261219503600_v2_chat_ereignis.sql",
+   "bemerkung": "19.12 (C2-F55-RESTE, compte 2) : garde lue par 20261219503600_v2_chat_ereignis.sql (public.zwilling_chat_ereignis_an ; bras chat_problem de zwilling_ereignis_profile/titel) : un problème signalé au chat devient un événement. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:exklusiv_ressource_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-exklusiv-ressource-1219.md",
+   "migration": "20261219510000_exklusiv_ressource_a4.sql",
+   "bemerkung": "19.12 (V2-RECETTE, signalé par SELBST, ordre COORD) : garde lue par 20261219510000_exklusiv_ressource_a4.sql (public.exklusiv_a4_an ; déclencheur trg_42_exklusiv_a4 sur app_state, state:unterkunft et state:fuhrpark) : un lit ou un véhicule déjà pris par une autre personne n'est plus enregistré (P0001). Valeur voulue AVANT la pose = absente (null = AUS) en prod et sur le staging. APRÈS la pose, selon la fiche (Empfehlung: an) : « an » d'abord sur le staging, puis en prod, une fois recettées une Belegung et une Zuordnung réelles, et après l'annonce à l'Unterkunft ; cette bascule par la coordination = une ligne changée ici avec sa preuve. Non vérifié en prod (aucun accès)."
   }
  ]
 }

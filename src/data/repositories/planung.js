@@ -2270,3 +2270,16 @@ export function planIndexVereinigenAn() { try { return _ivSchalterAn(PLAN_INDEX_
     return _ivWriteIndex.call(this, [...eigene, ...server.filter((t) => !eigene.includes(t))]);
   }
 }
+
+// ============================================================
+//  18.12.2026 · R7-FIX (b) — fix:wochenplan_gleichzeitig_1218 (AUS par défaut).
+//  Mesuré à sec : la frappe déposée au dernier souffle repart au chargement suivant (`rejeuInDieTabellen`) et arrive
+//  au serveur — mais l'onglet rouvert garde la semaine lue AVANT ce renvoi : le Kasten montre l'ancien nom, la
+//  saisie semble perdue. Sous AN : une semaine renvoyée par la file est RELUE par l'écran (la relecture ciblée
+//  d'App, `zustandNeuLesen`, posée par leseFehlerRelesenSetzen), après la fenêtre anti-écho (kuerzlichGeschrieben,
+//  1600 ms). Seulement après un renvoi réussi (planGeschriebenMelden suit rejeuInDieTabellen) ; AUS : rien.
+// ============================================================
+import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js";
+const _r7Rejeu = new Set();
+aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
+planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });

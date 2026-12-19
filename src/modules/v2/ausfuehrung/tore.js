@@ -101,7 +101,7 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
   if (/lexoffice/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`)) return r("mensch", WEITERE_GESTEN.lexoffice_freigabe.grund);
   if (g.domaene === "geld" || /(^|[:_\-\s])geld([:_\-\s]|$)/i.test(`${txt(op && op.geste)} ${txt(op && op.modul)}`)) return r("mensch", "Geld-Autopilot bleibt aus (autopilot:geld_1214): ein Mensch gibt frei.");
   if (op && op.extern) return r("mensch", "Externer Anbieter: Anfrage durch einen Menschen, dann auf Bestätigung warten.");
-  if (g.regel === "unbekannt") return r("verboten", `Kein bestehender Autopilot-Geste „${g.geste || "leer"}“: die V2 erfindet keinen neuen.`);
+  if (g.regel === "unbekannt") return r("verboten", (lage && lage.karte && lage.karte["fix:v2_sprache_1219"] === "an") ? `Kein bestehender Autopilot-Schritt „${g.geste || "leer"}“: die V2 erfindet keinen neuen.` : `Kein bestehender Autopilot-Geste „${g.geste || "leer"}“: die V2 erfindet keinen neuen.`);   // fix:v2_sprache_1219 (E-L2 ; AUS : à l'octet)
   if (g.regel === "mensch" || (op && op.nurMensch)) return r("mensch", g.grund || "Dieser Schritt bleibt beim Menschen.");
   if (g.regel === "netz") return r("netz", "Der Netz führt diesen Schritt (eine Hand): die V2 löst ihn nicht aus.");
   if (g.regel === "server") return r("server", "Eine Server-Familie führt diesen Schritt unter ihrem eigenen Schlüssel.");
@@ -126,5 +126,5 @@ export function torPruefen(op, lage = {}, { recht, version = null, ja = null, an
     if (ankuendigung.nein) return r("mensch", "Einspruch erhalten: der Schritt bleibt beim Menschen.");
     if (!Number.isInteger(lage.jetzt) || lage.jetzt < ankuendigung.zeit + EINSPRUCH_MINUTEN) return r("warten_einspruch", "Einspruchsfrist läuft noch.", { bis: ankuendigung.zeit + EINSPRUCH_MINUTEN });
   }
-  return r("allein", `Stufe ${n}: Josan führt den bestehenden Geste aus.`);
+  return r("allein", (lage && lage.karte && lage.karte["fix:v2_sprache_1219"] === "an") ? `Stufe ${n}: Josan führt den bestehenden Schritt aus.` : `Stufe ${n}: Josan führt den bestehenden Geste aus.`);   // fix:v2_sprache_1219 (E-L3 ; AUS : à l'octet)
 }

@@ -4,6 +4,8 @@
 Retour : clé absente ou différente de "an" → le Steuerpult n'est pas rendu, son morceau n'est pas téléchargé, aucune lecture de plus : l'onglet Planspiel d'hier, à l'octet (rendu).
 N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
 
+**Profil** : Büro-Profile mit Planspiel — Steuerpult unter der Stadt, nur lesend; Autopilot-Stufen nur für die Leitung (Geschäftsführung `chefin`, Administrator `master`). Rechte unverändert.
+
 **Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel, et depuis le Planspiel régler tout le système, tout le moteur. »
 
 **Ce que fait la clé** (lot P1, VOIR) : sous la ville, le panneau « Steuerpult des Zwillings ».
@@ -18,5 +20,11 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 
 **Bancs** : `src/modules/planspiel1215/lesen/__tests__/pupitre.test.js`, `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*` et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`. Relevé : `node scripts/pupitre-1217/bauen.mjs --check`.
 
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — Steuerpult en lecture seule. Verdict PLANSPIEL VERT après le correctif TEXTE : sans mesure, « 0 / 628 am Maximum » devient « nicht gemessen ». Le correctif est dans l'essai (fusion 9a442e6c0d, Pupitre.jsx l. 151 vérifiée). L'onglet Lohn est en lecture seule (« Lohn: manuell »), aucun fichier de paie lu ; hors R3.
+**À allumer avec** : rien d'obligatoire ; elle porte `planspiel:pupitre_regeln_1217`, `_motor_1217`, `_stopp_1217`, `planspiel:pupitre_probe_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:pupitre_1217' where key = 'read_from';`
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Paie jamais réglée ; le Bereich projekte est montré, pas réglé par cette clé.
 ## Ergänzung K-FICHES (compte 3, 19.12.2026)
 - **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

@@ -7,8 +7,8 @@
 // ============================================================
 import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js";
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
-import { bestaetigungsLuecke } from "../../zeit/lage.js";
-import { berlinMinuten, istIsoTag, stundenText } from "../../kern/index.js";
+import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
+import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js";
 import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js"; import { planPostenAn, planZusatz, planZugeteilt, rechnungStand } from "./planPosten1219.js";   /* R2 R-6 (19.12) : echte AN → les postes du PLAN, pas `fehlend` */   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -35,7 +35,7 @@ export const perimeterListe = (verdikte = []) => [...new Set(verdikte.map((v) =>
  * La liste des Einsätze : filtre du mode (festgestellt = commencé ; prognose = à venir), du périmètre (APRÈS le calcul :
  * un filtre d'affichage ne libère rien), groupes et compteurs, ordre expliqué (6.5 `reihenfolge`).
  */
-export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, baustelle = "" } = {}) {
+export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, baustelle = "", fermeture = false } = {}) {
   const imModus = (v) => {
     const m = MIN(v);
     if (m == null || !Number.isFinite(jetzt) || modus === "simulation") return true;
@@ -44,7 +44,7 @@ export function einsatzListe(verdikte = [], { modus = "prognose", jetzt = null, 
   const liste = (Array.isArray(verdikte) ? verdikte : []).filter((v) => v && v.id && imModus(v) && (!baustelle || v.baustelle === baustelle));
   const rang = { nicht_moeglich: 2, zu_bestaetigen: 1, bereit: 0 };
   const geordnet = reihenfolge(liste.map((v) => ({ ...v, unumkehrbarAb: MIN(v), abweichung: rang[v.zustand] || 0 })), Number.isFinite(jetzt) ? jetzt : 0);
-  const gruppen = GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
+  const gruppen = fermeture === true ? fermetureGruppen(geordnet) : GRUPPEN.map((g) => ({ ...g, eintraege: geordnet.filter((v) => v.zustand === g.zustand) }));
   return { gruppen, zaehler: Object.fromEntries(gruppen.map((g) => [g.key, g.eintraege.length])), gesamt: liste.length, leer: liste.length === 0 };
 }
 
@@ -145,7 +145,7 @@ export function zeitleiste(verdikte = [], { jetzt = null, bis = null, historie =
 /** Le mode expert (10.7) : versions, règles appliquées, délais de lecture, objets ayant servi au calcul. */
 export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true, stand = "", rechnungAm = null } = {}) {   // R2 R-8 : rechnungAm = minute du calcul (echte AN)
   const regeln = [
-    "« bereit » nur, wenn alle Pflichtquellen gelesen sind",
+    "„bereit“ nur, wenn alle Pflichtquellen gelesen sind",
     "Ein Team ist unteilbar: fehlt eine Funktion, ist das ganze Team verhindert",
     "Stunden werden einmal gezählt (Vereinigung der Zeitfenster)",
     "Jede Nacht wird einzeln geprüft",

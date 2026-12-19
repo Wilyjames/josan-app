@@ -24,6 +24,11 @@ const INV2 = "supabase/rollback/20261217202100_auto_max_katalog_inverse.sql";
 const GEL = "src/lib/vernetzung/autoMax.202000.json";
 const MIG3 = "supabase/migrations/20261217202200_auto_max_nachzug.sql";
 const INV3 = "supabase/rollback/20261217202200_auto_max_nachzug_inverse.sql";
+// LOT projekte-deckel (18.12.2026, ordre COORD) : 202200 est POSÉE — figée sur le gel GEL2 (copie à l'octet de autoMax.gen.json
+// au moment de la pose, jamais régénérée) ; ce qui a bougé depuis dans le code part dans le delta MIG4 (+ inverse exact).
+const GEL2 = "src/lib/vernetzung/autoMax.202200.json";
+const MIG4 = "supabase/migrations/20261218600000_projekte_deckel.sql";
+const INV4 = "supabase/rollback/20261218600000_projekte_deckel_inverse.sql";
 const CHECK = process.argv.includes("--check");
 const sq = (v) => (v == null ? "null" : `'${String(v).replace(/'/g, "''")}'`);
 const GRUND = "AUTO-MAX 1217 (Chefin): Stufe = Grenze des Codes";
@@ -33,7 +38,8 @@ if (process.argv.includes("--deckel")) {
   if (r.status !== 0) process.exit(r.status || 1);
 }
 const gen = JSON.parse(fs.readFileSync(path.join(RACINE, GEL), "utf8"));   // 202000 : le gel (posée en prod)
-const neu = JSON.parse(fs.readFileSync(path.join(RACINE, GEN), "utf8"));   // 202200 : le code d'aujourd'hui
+const neu = JSON.parse(fs.readFileSync(path.join(RACINE, GEL2), "utf8"));   // 202200 : le gel (posée en prod, LOT projekte-deckel)
+const heute = JSON.parse(fs.readFileSync(path.join(RACINE, GEN), "utf8"));   // 600000 : le code d'aujourd'hui
 const alle = Object.entries(gen.ablaeufe);
 const ohnePaie = alle.filter(([, a]) => !a.paie);
 const ziel = ohnePaie.filter(([, a]) => a.deckel >= 2);
@@ -367,11 +373,116 @@ begin
 end $kl$;
 `;
 
+// ---- LOT projekte-deckel · 600000 : le delta gel 202200 → code d'aujourd'hui (baisses : Projekte et Nachtrag nur von Hand) --
+const delta4 = Object.entries(heute.ablaeufe).filter(([id, a]) => !a.paie && neu.ablaeufe[id] && !neu.ablaeufe[id].paie && neu.ablaeufe[id].deckel !== a.deckel);
+const hoch4 = delta4.filter(([id, a]) => a.deckel > neu.ablaeufe[id].deckel);
+if (hoch4.length) { console.error("600000 ne fait que BAISSER ; plafond monté depuis 202200 (nouveau delta à décider) : " + hoch4.map(([id]) => id).join(", ")); process.exit(1); }
+const neu4 = Object.entries(heute.ablaeufe).filter(([id, a]) => !a.paie && !neu.ablaeufe[id]);
+if (neu4.length) { console.error("Ablauf absent du gel 202200 (nouveau delta à décider) : " + neu4.map(([id]) => id).join(", ")); process.exit(1); }
+const vals4 = `(values\n${delta4.map(([id, a]) => `    (${sq(id)}, ${a.deckel}, ${sq(a.domaene)})`).join(",\n")}\n  ) v(id, deckel, domaene) join public.zwilling_ablauf_kette k on k.ablauf_id = v.id and not k.paie`;
+const liste4 = delta4.map(([id, a]) => `--    ${id} (${a.domaene}) : ${neu.ablaeufe[id].deckel} → ${a.deckel}`).join("\n");
+
+const mig4 = `-- ============================================================
+--  LOT projekte-deckel (18.12.2026, B, ordre COORD) — DÉFENSE EN PROFONDEUR : « tout automatique SAUF la paie et les projets ».
+--  FICHIER GÉNÉRÉ par scripts/vernetzung/auto-max-bauen.mjs (--check). À appliquer APRÈS 20261217202000 et 202200 (posées).
+--  Le code client plafonne déjà chaque pas pj.* à 2 (brouillon, jamais de départ sans Ja) et ln.nachtragAbrechnen à 2
+--  (src/lib/vernetzung/wirkung/projekte.js, ln.js). Ici, le SERVEUR suit : pour ${delta4.length} Abläufe hors paie (gel ${GEL2} → code) :
+${liste4}
+--  ① sauvegarde (premier passage seulement) des lignes zwilling_ablauf_deckel et zwilling_ablauf_stufe de ces Abläufe dans
+--     public.zwilling_projekte_deckel_vorher ; ② zwilling_ablauf_deckel = le nouveau plafond (le trigger de 202000 rabat à
+--     celui-ci quand la clé vernetzung:auto_max_1217 est AN) ; ③ un niveau stocké au-dessus est RABATTU au plafond, quelle que
+--     soit la clé (baisser ne fait jamais partir un pas). Aucune ligne créée : un Ablauf sans niveau propre garde « Standard ».
+--  Sans 202000 (table zwilling_ablauf_deckel absente) : AUCUNE donnée écrite.
+--  PAIE : AUCUNE ligne touchée (drapeau paie du code ET de zwilling_ablauf_kette) ; aucun calcul de paie touché, aucune clé lue.
+--  Inverse exact : ${INV4} (remet les lignes sauvegardées telles quelles ; à jouer AVANT l'inverse de 202200).
+-- ============================================================
+
+create table if not exists public.zwilling_projekte_deckel_vorher (
+  art          text not null check (art in ('deckel', 'stufe')),
+  id           text not null,
+  vorher       jsonb,
+  gesichert_am timestamptz not null default now(),
+  primary key (art, id)
+);
+comment on table public.zwilling_projekte_deckel_vorher is 'LOT projekte-deckel (18.12.2026) : la ligne d''avant (null = absente), pour l''inverse exact.';
+alter table public.zwilling_projekte_deckel_vorher enable row level security;
+revoke all on table public.zwilling_projekte_deckel_vorher from public, anon, authenticated;
+
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung)
+  select t, k, b, null, 0 from (values
+    ('zwilling_projekte_deckel_vorher', 'system', 'Projekte-Deckel (18.12) : Zeilen vor dem ersten Lauf, für die genaue Umkehr.')
+  ) v(t, k, b)
+  on conflict (tabelle) do nothing;
+end $kl$;
+
+do $pd$
+begin
+  if to_regclass('public.zwilling_ablauf_deckel') is null then
+    raise notice 'Projekte-Deckel : 20261217202000 absente — aucune donnée écrite';
+    return;
+  end if;
+  insert into public.zwilling_projekte_deckel_vorher (art, id, vorher)
+  select 'deckel', v.id, (select to_jsonb(d) from public.zwilling_ablauf_deckel d where d.ablauf_id = v.id)
+    from ${vals4}
+  on conflict (art, id) do nothing;
+  insert into public.zwilling_projekte_deckel_vorher (art, id, vorher)
+  select 'stufe', v.id, (select to_jsonb(s) from public.zwilling_ablauf_stufe s where s.ablauf_id = v.id)
+    from ${vals4}
+  on conflict (art, id) do nothing;
+  insert into public.zwilling_ablauf_deckel (ablauf_id, deckel, domaene)
+  select v.id, v.deckel, v.domaene
+    from ${vals4}
+  on conflict (ablauf_id) do update set deckel = excluded.deckel, domaene = excluded.domaene;
+  update public.zwilling_ablauf_stufe s set stufe = d.deckel
+    from public.zwilling_ablauf_deckel d, public.zwilling_projekte_deckel_vorher n
+   where d.ablauf_id = s.ablauf_id and n.art = 'stufe' and n.id = s.ablauf_id and s.stufe > d.deckel;
+end $pd$;
+`;
+
+const inv4 = `-- ============================================================
+--  INVERSE de 20261218600000_projekte_deckel (LOT projekte-deckel). FICHIER GÉNÉRÉ par scripts/vernetzung/auto-max-bauen.mjs.
+--  Remet EXACTEMENT, pour les Abläufe du delta, les lignes zwilling_ablauf_deckel PUIS zwilling_ablauf_stufe d'avant le premier
+--  passage (lues dans la sauvegarde, jamais recalculées ; absente → retirée ; présente → réécrite telle quelle). Le trigger de
+--  202000 lit le plafond remis d'abord, donc un niveau d'avant revient intact. Puis retire la table de sauvegarde.
+--  À jouer AVANT l'inverse de 202200.
+-- ============================================================
+do $$
+begin
+  if to_regclass('public.zwilling_projekte_deckel_vorher') is null then return; end if;
+  if to_regclass('public.zwilling_ablauf_deckel') is not null then
+    delete from public.zwilling_ablauf_deckel d using public.zwilling_projekte_deckel_vorher v
+     where v.art = 'deckel' and v.id = d.ablauf_id and v.vorher is null;
+    insert into public.zwilling_ablauf_deckel (ablauf_id, deckel, domaene)
+    select r.ablauf_id, r.deckel, r.domaene
+      from public.zwilling_projekte_deckel_vorher v, jsonb_populate_record(null::public.zwilling_ablauf_deckel, v.vorher) r
+     where v.art = 'deckel' and v.vorher is not null
+    on conflict (ablauf_id) do update set deckel = excluded.deckel, domaene = excluded.domaene;
+  end if;
+  delete from public.zwilling_ablauf_stufe s using public.zwilling_projekte_deckel_vorher v
+   where v.art = 'stufe' and v.id = s.ablauf_id and v.vorher is null;
+  insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am, grund)
+  select r.ablauf_id, r.stufe, r.quelle, r.gesetzt_von, r.gesetzt_am, r.grund
+    from public.zwilling_projekte_deckel_vorher v, jsonb_populate_record(null::public.zwilling_ablauf_stufe, v.vorher) r
+   where v.art = 'stufe' and v.vorher is not null
+  on conflict (ablauf_id) do update set stufe = excluded.stufe, quelle = excluded.quelle, gesetzt_von = excluded.gesetzt_von,
+    gesetzt_am = excluded.gesetzt_am, grund = excluded.grund;
+end $$;
+drop table if exists public.zwilling_projekte_deckel_vorher;
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  delete from public.tabellen_klassen where tabelle = 'zwilling_projekte_deckel_vorher';
+end $kl$;
+`;
+
 let drift = false;
-for (const [f, t] of [[MIG, mig], [INV, inv], [MIG2, mig2], [INV2, inv2], [MIG3, mig3], [INV3, inv3]]) {
+for (const [f, t] of [[MIG, mig], [INV, inv], [MIG2, mig2], [INV2, inv2], [MIG3, mig3], [INV3, inv3], [MIG4, mig4], [INV4, inv4]]) {
   const p = path.join(RACINE, f);
   if (CHECK) { if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== t) { console.error("dérive : " + f); drift = true; } }
   else fs.writeFileSync(p, t);
 }
-if (!CHECK) console.log(`écrit : ${MIG}, ${INV} (gel) — ${ohnePaie.length} plafonds, ${ziel.length} niveaux posés, ${paie.length} Abläufe de paie intouchés ; ${MIG3} — ${delta.length} Abläufe au nouveau plafond`);
+if (!CHECK) console.log(`écrit : ${MIG}, ${INV} (gel) — ${ohnePaie.length} plafonds, ${ziel.length} niveaux posés, ${paie.length} Abläufe de paie intouchés ; ${MIG3} — ${delta.length} Abläufe au nouveau plafond ; ${MIG4} — ${delta4.length} Abläufe rabattus (projets / Nachtrag)`);
 process.exit(drift ? 1 : 0);

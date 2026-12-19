@@ -1,0 +1,6467 @@
+{
+ "beginn": "2026-12-19T03:30:35.006Z",
+ "tz": "Europe/Berlin",
+ "schluessel": [
+  "fix:v2_geld_sicht_1218",
+  "concept:v2_quellen_1218",
+  "concept:v2_bedingungen_libell_1218",
+  "concept:v2_lage_kopf_details_1218",
+  "concept:v2_lage_gesten_1218",
+  "concept:v2_vergleich_tranche_1218",
+  "concept:v2_dossier_1218",
+  "v2audit:g6_wohnort_1218",
+  "concept:v2_ausfuehrung_1218",
+  "concept:v2_audit_19_1218",
+  "v2audit:g3_messung_1218",
+  "concept:v2_echte_daten_1217",
+  "concept:v2_ecran_lage_1217",
+  "concept:v2_ecran_lage_voll_1218",
+  "concept:v2_ecran_wochenplan_1217",
+  "concept:v2_ecran_dossier_1217",
+  "concept:v2_warum_1218",
+  "concept:v2_ecran_vergleich_1217",
+  "concept:v2_ecran_krise_1217",
+  "concept:v2_krise_voll_1218",
+  "concept:v2_ecran_mz_1217",
+  "concept:v2_ecran_selbst_1217",
+  "concept:v2_selbst_faelle_1217",
+  "concept:v2_ecran_stadt_1217",
+  "concept:v2_ecran_terrain_1217",
+  "concept:v2_ergebnis_1218",
+  "concept:v2_libellen_1218",
+  "concept:v2_signale_1218",
+  "concept:v2_quellen_zeit_1218",
+  "concept:v2_assistent_1218",
+  "concept:v2_modell_1218",
+  "concept:v2_zwilling_suite_1218",
+  "concept:v2_ecran_steuerung_1218",
+  "fix:v2_leitung_kennung_1219"
+ ],
+ "schemen": [
+  "hell",
+  "dunkel"
+ ],
+ "nur_an": true,
+ "rollen": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "einsatzleiter",
+  "statistiker",
+  "kraftstoff",
+  "fuhrpark",
+  "verwaltung",
+  "lohn",
+  "material",
+  "lnb",
+  "projektmanager",
+  "unterkunft",
+  "fahrgemeinschaft",
+  "qm",
+  "mitarbeiter"
+ ],
+ "breiten": [
+  390,
+  1280
+ ],
+ "ergebnisse": [
+  {
+   "profil": "master@390",
+   "ms": 34675,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "master@390·dunkel",
+   "ms": 32422,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "master@1280",
+   "ms": 34382,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "master@1280·dunkel",
+   "ms": 32310,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "chefin@390",
+   "ms": 33059,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "chefin@390·dunkel",
+   "ms": 31620,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "chefin@1280",
+   "ms": 33572,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "chefin@1280·dunkel",
+   "ms": 32149,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 31,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/tagesberichte_team",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 12,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/zwilling_regler",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "teamleiter@390",
+   "ms": 26119,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "teamleiter@390·dunkel",
+   "ms": 25842,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "teamleiter@1280",
+   "ms": 28355,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "teamleiter@1280·dunkel",
+   "ms": 26065,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "einsatzleiter@390",
+   "ms": 25848,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "einsatzleiter@390·dunkel",
+   "ms": 23942,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "einsatzleiter@1280",
+   "ms": 26203,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "einsatzleiter@1280·dunkel",
+   "ms": 24624,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/cockpit",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "statistiker@390",
+   "ms": 23849,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "statistiker@390·dunkel",
+   "ms": 24020,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "statistiker@1280",
+   "ms": 25049,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "statistiker@1280·dunkel",
+   "ms": 24537,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "kraftstoff@390",
+   "ms": 24682,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "kraftstoff@390·dunkel",
+   "ms": 24348,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "kraftstoff@1280",
+   "ms": 26362,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "kraftstoff@1280·dunkel",
+   "ms": 25243,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fuhrpark@390",
+   "ms": 24758,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fuhrpark@390·dunkel",
+   "ms": 23736,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fuhrpark@1280",
+   "ms": 25360,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fuhrpark@1280·dunkel",
+   "ms": 24950,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "verwaltung@390",
+   "ms": 23113,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "verwaltung@390·dunkel",
+   "ms": 22944,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 16,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "verwaltung@1280",
+   "ms": 24057,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "verwaltung@1280·dunkel",
+   "ms": 23183,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lohn@390",
+   "ms": 24132,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lohn@390·dunkel",
+   "ms": 23564,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lohn@1280",
+   "ms": 24746,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lohn@1280·dunkel",
+   "ms": 23726,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "material@390",
+   "ms": 23754,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "material@390·dunkel",
+   "ms": 22673,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "material@1280",
+   "ms": 23932,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "material@1280·dunkel",
+   "ms": 23995,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lnb@390",
+   "ms": 23246,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lnb@390·dunkel",
+   "ms": 22763,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lnb@1280",
+   "ms": 24144,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "lnb@1280·dunkel",
+   "ms": 23400,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "projektmanager@390",
+   "ms": 23938,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "projektmanager@390·dunkel",
+   "ms": 23431,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "projektmanager@1280",
+   "ms": 24722,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "projektmanager@1280·dunkel",
+   "ms": 23916,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "unterkunft@390",
+   "ms": 23592,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "unterkunft@390·dunkel",
+   "ms": 23139,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "unterkunft@1280",
+   "ms": 24459,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "unterkunft@1280·dunkel",
+   "ms": 23718,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fahrgemeinschaft@390",
+   "ms": 22980,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fahrgemeinschaft@390·dunkel",
+   "ms": 22748,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fahrgemeinschaft@1280",
+   "ms": 24158,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "fahrgemeinschaft@1280·dunkel",
+   "ms": 23472,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/plan/kw51-2026",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/plan/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "qm@390",
+   "ms": 25560,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "qm@390·dunkel",
+   "ms": 24777,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 17,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "qm@1280",
+   "ms": 26115,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "light",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "qm@1280·dunkel",
+   "ms": 25518,
+   "schirme": [
+    {
+     "id": "lage",
+     "pfad": "/lage",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "plan",
+     "pfad": "/plan/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "cockpit",
+     "pfad": "/cockpit",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "fuel",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "tagesberichte_team",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Vergleich",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Szenarien",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Selbstständigkeit",
+     "pfad": "/fuel/kw51-2026",
+     "griff": "Reiter fehlt",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "zwilling_regler>Ziele>Ergebniskontrolle",
+     "pfad": "/ziele",
+     "griff": "Geste fehlt (keine Steuerung)",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling",
+     "pfad": "/mein_zwilling",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    },
+    {
+     "id": "mein_zwilling>Planspiel",
+     "pfad": "/mein_zwilling",
+     "griff": "ok",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 15,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "mitarbeiter@390",
+   "ms": 7095,
+   "schirme": [
+    {
+     "id": "ma/heute",
+     "pfad": "/ma/heute",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 1,
+     "css": []
+    },
+    {
+     "id": "ma/plan",
+     "pfad": "/ma/plan",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "mitarbeiter@390·dunkel",
+   "ms": 6898,
+   "schirme": [
+    {
+     "id": "ma/heute",
+     "pfad": "/ma/heute",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 1,
+     "css": []
+    },
+    {
+     "id": "ma/plan",
+     "pfad": "/ma/plan",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "mitarbeiter@1280",
+   "ms": 7147,
+   "schirme": [
+    {
+     "id": "ma/heute",
+     "pfad": "/ma/heute",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 1,
+     "css": []
+    },
+    {
+     "id": "ma/plan",
+     "pfad": "/ma/plan",
+     "griff": "",
+     "stabil": true,
+     "thema": "light",
+     "chips": 0,
+     "css": []
+    }
+   ]
+  },
+  {
+   "profil": "mitarbeiter@1280·dunkel",
+   "ms": 7215,
+   "schirme": [
+    {
+     "id": "ma/heute",
+     "pfad": "/ma/heute",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 1,
+     "css": []
+    },
+    {
+     "id": "ma/plan",
+     "pfad": "/ma/plan",
+     "griff": "",
+     "stabil": true,
+     "thema": "dark",
+     "chips": 0,
+     "css": []
+    }
+   ]
+  }
+ ],
+ "ende": "2026-12-19T03:56:35.076Z",
+ "maengel": []
+}

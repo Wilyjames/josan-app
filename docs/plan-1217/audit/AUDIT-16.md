@@ -127,3 +127,59 @@ Les moteurs construisent leurs objets sans passer par ces contrats. Les faire v�
 | **G5** | Faire passer les objets des moteurs par les contrats 16.3 (au moins Résultat : réconcilier les **coûts** comme les minutes). | l. 1227-1238 | 3-4 Std. |
 | **G6** | Banc de concurrence par ressource : deux demandes différentes sur le même lit, le même véhicule ou le même article (PGlite puis recette staging). | l. 1289 | 3-4 Std. |
 | — | Banc d'égalité `ressourcen/zuteilung.js` = `paar1215.js#zuteilen`, comme celui de `tore.js` pour les clés. | l. 1203 | 1 Std. |
+
+## Suite G5 (fenêtre V2, clé `concept:v2_vertraege_echt_1218`, AUS) — les contrats 16.3 sur leurs vrais appelants
+
+Branché :
+- **`v2Lage`** (le calcul commun de tous les écrans) porte `vertrag`. Chaque engagement réel de la semaine montrée passe par le contrat
+  « Engagement », et chaque source lue par le contrat « Fait », complets (B1). Le résultat donne des comptes par champ, sans nom ni montant.
+  Code : `src/modules/v2/anschluss/vertragEcht.js`, `anschluss/lage.js`.
+- **`varianteRechnen`** (Vergleich) porte `abgleich` : le total des coûts est recalculé depuis ses postes (règle d'intégrité du Résultat,
+  l. 1236). Le résultat est un mot, jamais un montant ; un prix manquant → « nicht gemessen ». Code : `ansicht/vergleich.js`.
+
+Constat sur les engagements réels (monde de banc `_echtWelt.js`, de même forme que l'app) : six champs du contrat ne sont portés par
+**aucun** engagement. Ils sont **nicht erfasst**, rien n'est inventé à leur place :
+
+| Champ du contrat 16.3 (l. 1233) | Dans l'app | État |
+|---|---|---|
+| `nachfrage` (demande) | aucun lien Schicht → Auftrag dans le Wochenplan | nicht erfasst |
+| `prioritaet` (priorité) | aucune priorité contractuelle par Schicht | nicht erfasst |
+| `kommerziell` (état commercial) | non porté par le Wochenplan | nicht erfasst |
+| `projekt` (projet) | non porté par la Schicht (la Baustelle oui) | nicht erfasst |
+| `frist` (échéance) | non portée | nicht erfasst |
+| `volumen` (volume ferme / exploratoire) | non porté (seuls les postes et l'horaire) | nicht erfasst |
+
+Portés : identité, Baustelle, période, postes (fonctions). Les relier (modell/auftrag.js, Projektierung) est un lot à part ; G5 ne fait que
+le dire.
+
+## F30 · Remise en service d'une ressource (compte 2, C2-RESSOURCE-RETOUR, 19.12.2026) — lot G4, partie moteur
+
+Branche `reprise/c2-ressource-retour-1219` (depuis `origin/reprise/pose-1217-l`, avec ce rapport fusionné). Clé `concept:v2_ressource_rueckkehr_1219` (AUS),
+fiche `docs/schalter/concept-v2-ressource-rueckkehr-1219.md`, moteur `src/modules/v2/ressourcen/rueckkehr.js`, banc
+`src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js` (14/14, UTC et Europe/Berlin ; 4 mutants rouges).
+
+**État des lieux (déjà là, non refait)**
+
+| Ressource | Ce qui existait | Où |
+|---|---|---|
+| Véhicule | Une panne met le véhicule en « werkstatt » et l'Ereignis « erledigt » le remet « verfuegbar », **seulement** sous `business:fz_panne_werkstatt_1213` et seulement au moment du geste. Le lecteur V2 ne voit que le statut du moment : un véhicule réparé alors que la clé était AUS, ou réparé avant la clé, reste « werkstatt » pour la V2. Aucune date de retour d'atelier dans l'app. | `fuhrpark/panneWerkstatt1213.js`, `fuhrpark/repository.js` (panneStatusSetzen), `v2/ressourcen/lesen/fahrzeugeLesen.js:5-7` |
+| Matériel | Les retours déjà saisis (Rückgabe, `defekt_erledigt` « repariert ») sont comptés par `artikelStand`. Les pièces encore dehors sur une autre Baustelle : « Rückgabe, Prüfung und Transport nicht erfasst » (R49). | `material/logic.js#artikelStand`, `v2/ressourcen/material.js:31` |
+| Personne | Les jours d'absence sont jugés un par un (`abwesenheitAm`, seule l'existence compte) : le calcul la reprend déjà le jour où elle n'est plus absente. Rien ne DIT qu'elle est de retour. | `v2/personal/lesen/personenLesen.js:12-13,69` |
+| Créneau | Temps de remise en service sur un créneau : `slotBelegung` (B2 de cet audit), sans lecteur qui fournit le `nachlauf`. | `v2/anschluss/audit16.js` |
+
+**Ajouté (clé AUS)**
+
+| Concept | Ajout | Classe avant → après |
+|---|---|---|
+| 16.2 l. 1219 « disponibilité après restitution » ; 16.7 l. 1270 « date de réemploi » | `rueckkehrErkennen` : détecte dans les sources déjà lues (lecture seule) le véhicule réparé (statut « werkstatt » posé par une panne « erledigt », la règle même du Fuhrpark), le matériel qui revient (fin du plan sur sa Baustelle + contrôle et transport) et la personne « wieder da » (premier jour non absent après un jour absent). | MANQUE → codiert |
+| 16.3 l. 1234 « temps de remise en service » ; 5 l. 309 ; 7.8 l. 555 | Valeurs posées : véhicule 0 min (contrôle au départ, `fuhrpark/logic.js` Werkstatt), matériel 1 Tag (contrôle et transfert, granularité du module Material), personne 0 min. | OUBLI → codiert |
+| 16.6 l. 1260 « en parallèle, sans nouvelle écriture » | `mitRueckkehr` : une COPIE des entrées de `fahrzeugePruefen`, `materialPruefen` et des personnes ; la ressource est de nouveau disponible à partir de sa date de retour. Banc : les entrées ne changent pas ; FZ-1 réparé passe « nicht_moeglich » → « bereit » ; 2 Funkgeräte de B servent A le 17.12, pas le 16.12. | — |
+| 5 l. 307 « le motif d'absence reste dans le module autorisé » | Texte unique « wieder da ab TT.MM.JJJJ » ; l'objet rendu par le juge d'absence n'est jamais lu (banc : ni type ni motif dans le résultat). | Couvert |
+| 16.6 l. 1262 « désactivation vérifiée » | AUS : aucune détection, l'entrée ressort (même référence) ; moteurs aktiviert : même sortie qu'avant ; aucun fichier de l'app n'importe le moteur. | Couvert |
+
+Ce qui ne se détecte pas (dit, pas inventé) : « werkstatt » mis à la main → « In der Werkstatt — Rückkehr nicht gelesen » (jamais libéré) ; pièce dehors sans
+jour prévu sur sa Baustelle → « draußen — Rückgabe nicht gelesen ». Logement (lit libéré, nettoyage) : non traité ici (les Belegungen datées le font déjà jour par jour).
+
+**Reste pour le compte 1 (zones du §3)** : brancher `rueckkehrErkennen` + `mitRueckkehr` dans le calcul commun (`v2/anschluss/echt.js`, lecteurs du Fuhrpark :
+`fahrzeugeRoh` et `ereignisse`) ; ajouter le type de signal `ressource_zurueck` dans `signale1216/signalPlan.js` (einsatzleiter, fuhrpark ; digest ; 1 Werktag) ;
+passer `nachlauf` à `slotBelegung` (B2). Garder la date « erledigt » d'une panne (aujourd'hui seulement dans le Verlauf) donnerait une date de retour exacte.

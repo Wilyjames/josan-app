@@ -267,7 +267,7 @@ const kv = {
       adacNummer: clean(fahrzeug.adacNummer) || null,
       adacBis: fahrzeug.adacBis || null,
     };
-    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); const vor = alt && fahrzeug.vorher; const geaendert = vor ? Object.fromEntries(Object.entries(felder).filter(([k]) => String(fahrzeug[k] ?? "") !== String(vor[k] ?? ""))) : felder; if (alt && JSON.stringify({ ...alt, ...geaendert }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein   // REV-FUHRPARK 11 (P069-09) : avec `vorher` (la fiche telle qu ouverte), seuls les champs TOUCHÉS s écrivent — deux onglets ne s effacent plus ; sans `vorher`, comme avant
+    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); const vor = alt && fahrzeug.vorher; const geaendert = vor ? Object.fromEntries(Object.entries(felder).filter(([k]) => String(fahrzeug[k] ?? "") !== String(vor[k] ?? ""))) : felder; if (alt && JSON.stringify({ ...alt, ...geaendert }) === JSON.stringify(alt)) return alt; if (vor && gleichzeitigAn()) { const gz = gleichzeitigeFelder({ felder: Object.keys(geaendert), vorher: vor, meins: felder, aktuell: alt }); if (gz.length) throw gleichzeitigFehler(gz, alt); }   /* fix:fuhrpark_gleichzeitig_1218 (AUS = rien lu) : le même champ changé dans deux onglets → rien ne s'écrit, l'écran demande (Meine/Die andere behalten) */   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein   // REV-FUHRPARK 11 (P069-09) : avec `vorher` (la fiche telle qu ouverte), seuls les champs TOUCHÉS s écrivent — deux onglets ne s effacent plus ; sans `vorher`, comme avant
     const neu = alt
       ? (fahrzeugFassungPruefen(alt, fahrzeug), { ...alt, ...geaendert, ...fahrzeugFassungWeiter(alt) })   // PR-verw-c-08 : verrou optimiste du chemin des données (fin du fichier)
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
@@ -568,7 +568,7 @@ const kv = {
 
   /** Panneau Einstellungen : Verbrauch Auto & Bus programmables
    *  (cahier §1 — miroir app_config kraftstoff_verbrauch_<typ>_l100). */
-  async einstellungenSpeichern({ verbrauchAuto, verbrauchBus, rolle = null, schreibRechte = null }) {
+  async einstellungenSpeichern({ verbrauchAuto, verbrauchBus, rolle = null, schreibRechte = null, vorher = null }) {
     // K035 : ces deux nombres multiplient TOUS les décomptes de carburant du
     // module kraftstoff (voir la trace plus bas, qui le dit déjà mot pour mot).
     // C'est la porte de cet écran qui déplace le plus d'argent d'un seul clic,
@@ -577,7 +577,7 @@ const kv = {
     if (rfE) throw new Error(rfE);
     const fehler = einstellungenFehler({ verbrauchAuto, verbrauchBus });
     if (fehler) throw new Error(fehler);
-    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const S = norm(await sGet(FUHRPARK_KEY, null)); if (vorher && gleichzeitigAn()) { const meinsE = { verbrauchAuto, verbrauchBus }; const gz = gleichzeitigeFelder({ felder: ["verbrauchAuto", "verbrauchBus"], vorher, meins: meinsE, aktuell: S.einstellungen || {} }); if (gz.length) throw gleichzeitigFehler(gz, S.einstellungen || {}); if (wertNorm(verbrauchAuto) === wertNorm(vorher.verbrauchAuto)) verbrauchAuto = S.einstellungen?.verbrauchAuto ?? null; if (wertNorm(verbrauchBus) === wertNorm(vorher.verbrauchBus)) verbrauchBus = S.einstellungen?.verbrauchBus ?? null; }   /* fix:fuhrpark_gleichzeitig_1218 : un champ non touché garde la valeur enregistrée ; le même champ changé des deux côtés → la question */
     const einstellungen = {
       ...S.einstellungen,
       verbrauchAuto: verbrauchAuto == null ? null : +verbrauchAuto,
@@ -1720,7 +1720,7 @@ async function tAktuellerMa(fahrzeugId, maId) {
 const tabellenHand = () => dualSchreiben() && !d5EinSchreiber("fuhrpark");
 
 async function tEinstellungen(e) {
-  const supabase = await sb();
+  fix403Tor.fuhrparkEinstellungen(e); const supabase = await sb();   // ROUGES 403 (18.12) : clé fix:403_rest_1218, garde client (src/lib/fix403.js)
   for (const [key, wert] of [
     ["kraftstoff_verbrauch_auto_l100", e.verbrauchAuto],
     ["kraftstoff_verbrauch_bus_l100", e.verbrauchBus],
@@ -2209,4 +2209,5 @@ function fzGegenteilWeg(fahrzeug, neuMaId, altMaId, bis) {
   try { Promise.resolve(notificationsRepository.zurueckziehenAlle(ids)).catch((e) => console.warn("[fuhrpark] Gegenteil-Glocke", e)); }
   catch (e) { console.warn("[fuhrpark] Gegenteil-Glocke", e); }
 }
-import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
+import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler, wertNorm } from "./gleichzeitig.js"; import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
+import { fix403Tor } from "../../lib/fix403.js";   // ROUGES 403 (18.12) — import en bas (aucune ligne citée ne bouge)

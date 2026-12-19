@@ -1,0 +1,52 @@
+-- Inverse de 20261218540200_v2_dossier_vorpruefung.sql (lot G7) : rend à public.zwilling_entscheidung_entscheiden le corps de
+-- 20261218490000 (sans la clause G7) et retire les fonctions de la vorpruefung. La table
+-- public.zwilling_entscheidung_vorpruefungen RESTE (relectures : nie löschen), ainsi que sa classe (betrieb).
+create or replace function public.zwilling_entscheidung_entscheiden(p_id text, p_option text, p_effekt text, p_auftrag_id uuid default null)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  ich uuid;
+  e public.zwilling_entscheidungen;
+  a public.zwilling_auftraege;
+  v_schl text;
+begin
+  if not public.v2_dossier_an() then raise exception 'Entscheidungsdossier ist aus' using errcode = '55000'; end if;
+  ich := public.zwilling_regler_garde();
+  select * into e from public.zwilling_entscheidungen where id = p_id for update;
+  if not found then raise exception 'Unbekannte Entscheidung' using errcode = '22023'; end if;
+  if not exists (select 1 from jsonb_array_elements(e.optionen) x where x ->> 'id' = p_option) then
+    raise exception 'Unbekannte Option' using errcode = '22023';
+  end if;
+  if coalesce(p_effekt, '') not in ('nichts', 'signal', 'vorschlag', 'wartet_ja', 'einspruch_frist') then
+    raise exception 'Ungültige Wirkung' using errcode = '22023';
+  end if;
+  v_schl := 'v2dossier:' || e.id || ':' || p_option;
+  if p_effekt in ('nichts', 'signal') then
+    if p_auftrag_id is not null then raise exception 'Ohne Auftrag erwartet' using errcode = '22023'; end if;
+  else
+    if p_auftrag_id is null then raise exception 'Auftrag fehlt' using errcode = '22023'; end if;
+    select * into a from public.zwilling_auftraege where id = p_auftrag_id;
+    if not found or a.schluessel <> v_schl then raise exception 'Auftrag gehört nicht zu dieser Entscheidung' using errcode = '22023'; end if;
+    if public.v2_dossier_paie(a.geste) or public.v2_dossier_paie(a.ablauf)
+       or exists (select 1 from public.zwilling_ablauf_domaene d where d.ablauf_id = a.ablauf and d.domaene = 'lohn') then
+      raise exception 'Lohn ist tabu' using errcode = '22023';
+    end if;
+  end if;
+  if e.phase = 'entschieden' then
+    if e.gewaehlt = p_option and e.effekt = p_effekt and e.auftrag_id is not distinct from p_auftrag_id then
+      return public.v2_dossier_zeile(e) || jsonb_build_object('neu', false);
+    end if;
+    raise exception 'Schon entschieden' using errcode = '22023';
+  end if;
+  if e.phase <> 'gespeichert' then raise exception 'Entscheidung ist %', e.phase using errcode = '22023'; end if;
+  update public.zwilling_entscheidungen set phase = 'entschieden', gewaehlt = p_option, effekt = p_effekt, auftrag_id = p_auftrag_id,
+    auftrag_schluessel = case when p_auftrag_id is not null then v_schl end, entschieden_von = ich, entschieden_am = now(),
+    verlauf = verlauf || jsonb_build_array(jsonb_build_object('nach', 'entschieden', 'option', p_option, 'wirkung', p_effekt, 'wer', ich, 'zeit', now()))
+   where id = e.id returning * into e;
+  return public.v2_dossier_zeile(e) || jsonb_build_object('neu', true);
+end;
+$$;
+revoke all on function public.zwilling_entscheidung_entscheiden(text, text, text, uuid) from public, anon;
+grant execute on function public.zwilling_entscheidung_entscheiden(text, text, text, uuid) to authenticated, service_role;
+drop function if exists public.zwilling_entscheidung_vorpruefen(text, jsonb);
+drop function if exists public.v2_dossier_vorgeprueft(text);
+drop function if exists public.v2_dossier_vorpruefung_an();

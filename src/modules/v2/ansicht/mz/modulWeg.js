@@ -13,12 +13,12 @@
 import { tt } from "../../../../i18n.js";
 import { warumAn } from "../warum/schalter.js";
 import { FALL_PARAM } from "../warum/adresse.js";
-import { kachelWeg } from "../warum/kachelWeg.js";
+import { kachelWeg } from "../warum/kachelWeg.js"; import { v2Audit104An } from "../../audit104/schalter.js";
 
 /** Le verbe (mz/modell.js REGELN) → le module qui fait le travail (vue de la coque, libellé du menu). */
 export const VERB_MODUL = Object.freeze({
   "Posten besetzen": { view: "plan", name: "Wochenplan" },
-  "Besetzung bestätigen": { view: "unbest", name: "Bestätigungen" },
+  "Besetzung bestätigen": { view: "unbest", name: "Bestätigungen" }, "Bestätigung nachfassen": { view: "unbest", name: "Bestätigungen" },   // audit 10.4 E-5 : la réponse à relancer
   "Vertretung prüfen": { view: "plan", name: "Wochenplan" },
   "Einsatz entscheiden": { view: "plan", name: "Wochenplan" },
   "Kundenzusage klären": { view: "projekte", name: "Projekte & Nachträge" },
@@ -50,7 +50,7 @@ export function modulWeg(a, fenster = fensterStd()) {
   if (!warumAn() || !z || !f || !f.location || !f.history || typeof f.history.replaceState !== "function") return false;
   try {
     const q = new URLSearchParams(String(f.location.search || "").replace(/^\?/, ""));
-    q.set(FALL_PARAM, a.fallLink);
+    q.set(FALL_PARAM, a.fallLink); if (v2Audit104An() && a.datum) q.set("v2tag", a.datum); else q.delete("v2tag");   // audit 10.4 E-7 : le jour du cas, pour la nuit / les unités
     f.history.replaceState(f.history.state, "", `${f.location.pathname}?${q.toString()}`);
   } catch { return false; }
   return kachelWeg({ view: z.view }, { montag: a.datum || null }, f);

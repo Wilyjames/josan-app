@@ -12,7 +12,7 @@
 //  Aucune lecture de plus : la carte read_from est celle déjà lue (schalterAn).
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { SIGNALE_V2_SCHALTER, kanalFuer, signaleFuerProfil, neuVon } from "./signalPlan.js"; import { v2MeineSignale, v2GlockeMelden, v2FaktenTorSetzen } from "../v2/anschluss/signaleTor.js"; import { zustandStand } from "../zwillingZustand/zustand.js";   // V2-RACCORD LOT 5 (12.3) : clé concept:v2_signale_1218, AUS → []
+import { SIGNALE_V2_SCHALTER, kanalFuer, signaleFuerProfil, neuVon } from "./signalPlan.js"; import { signaleFuerProfilAlle } from "./signaleAlle.js"; import { v2MeineSignale, v2GlockeMelden, v2FaktenTorSetzen } from "../v2/anschluss/signaleTor.js"; import { zustandStand } from "../zwillingZustand/zustand.js";   // V2-RACCORD LOT 5 (12.3) : clé concept:v2_signale_1218, AUS → []
 
 v2FaktenTorSetzen(() => { const s = zustandStand(); return s && Array.isArray(s.fakten) ? s.fakten : null; });   // V2-TERRAIN L1 (18.12) : les faits déjà lus par la file du Zwilling ; lus seulement clé concept:v2_terrain_l1_1218 AN
 const KARTE_AN = Object.freeze({ [SIGNALE_V2_SCHALTER]: "an" });
@@ -79,7 +79,7 @@ export function glockeKanalAnbringen(repo, an = schalterAn) {
 /** « Meine Signale » de Mein Zwilling. AUS ou réponse en erreur : la réponse reçue (même objet). */
 export function meinZwillingSignale(r, profil, ein) {
   if (!ein || !r || typeof r !== "object" || r.fehler) return r;
-  const meine = signaleFuerProfil(profil, KARTE_AN) || [];
+  const meine = signaleFuerProfilAlle(profil, KARTE_AN) || [];   // SIGNALE ALLE (18.12, concept:v2_signale_alle_1218 ; AUS = signaleFuerProfil)
   return {
     ...r,
     signale: [...meine.map((s) => ({ typ: s.typ, signalName: s.name, funktion: `${KANAL_WORT[s.kanal] || s.kanal} · ${s.wann}`, kanal: s.kanal, ablauf: s.ablauf })), ...v2MeineSignale(profil)],

@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["sicherheit:sperre_folgt_1217"]` = "an" (AUS par défaut), serveur seulement.
 
+**Profil** : Kein Bildschirm: Server (Event-Trigger) — neue Tabellen bekommen die Sperre für ungültige Konten von selbst; gültige Konten merken nichts. Rechte unverändert.
+
 **Rückweg** : clé AUS → l'event trigger `c19_konto_gueltig_sperre_folgt` rend la main tout de suite. Aucune policy n'est
 posée, rien n'est écrit dans `q7_sperre_nachzug` : la base se comporte comme hier (banc ②). Inverse SQL :
 `supabase/rollback/20261217420000_c19_sperre_folgt_inverse.sql`. Il retire le trigger et les trois fonctions. Les policies

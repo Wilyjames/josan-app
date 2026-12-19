@@ -8,6 +8,7 @@
 //  20261107120000_notif_gelesen_sonnt_nicht.sql (écrite, jamais posée).
 //  Chaîne réelle : glocke_senden → notifications → (lecture) → la prise.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -63,7 +64,7 @@ beforeAll(async () => {
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
-    try { await db.exec(ohneExt(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    try { await db.exec(ohneExt(__anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec("set timezone to 'UTC'");
@@ -122,8 +123,8 @@ describe("P3 · la prise du push ignore ce qui est déjà lu, accusé ou refusé
     await senden(["r-offen", "r-gelesen"].map((k) => ({ id: k, an: "ma:MA-777", typ: "schicht_zuweisung", titel: k })));
     await db.exec("update public.notifications set gelesen_am = now() where quelle_id = 'r-gelesen'");
     const vorher = await q("select quelle_id, push_ergebnis from public.notifications order by quelle_id");
-    await db.exec(fs.readFileSync(path.join(MIG, "20261107120000_notif_gelesen_sonnt_nicht.sql"), "utf8"));
-    await db.exec(fs.readFileSync(path.join(MIG, "20261107120000_notif_gelesen_sonnt_nicht.sql"), "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(MIG, "20261107120000_notif_gelesen_sonnt_nicht.sql"), "utf8")));
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(MIG, "20261107120000_notif_gelesen_sonnt_nicht.sql"), "utf8")));
     expect(await q("select quelle_id, push_ergebnis from public.notifications order by quelle_id")).toEqual(vorher);
     expect(await genommen()).toEqual(["r-offen"]);
     const recht = await un(`select has_function_privilege('authenticated', 'public.push_faellige_beanspruchen(int)', 'execute') as a,

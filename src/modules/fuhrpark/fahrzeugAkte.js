@@ -23,7 +23,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { berlinTag, berlinDatum } from "../../lib/dates.js";
-import { protokollWann } from "./protokollZeit.js";
+import { stdEinheit } from "../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import { protokollWann } from "./protokollZeit.js";
 
 export const FAHRZEUG_AKTE_SCHALTER = "fuhrpark:fahrzeug_akte";
 
@@ -150,8 +150,8 @@ export const artIkon = (p) => (p && p.art === "uebernahme" ? "➡" : "↩");
 export function dauerText(ms) {
   if (ms == null || !Number.isFinite(ms)) return "—";
   const min = Math.floor(ms / 60000), h = Math.floor(min / 60), t = Math.floor(h / 24);
-  if (t > 0) return `${t} T ${h % 24} h`;
-  if (h > 0) return `${h} h ${min % 60} min`;
+  if (t > 0) return `${t} T ${h % 24} ${stdEinheit()}`;
+  if (h > 0) return `${h} ${stdEinheit()} ${min % 60} min`;
   return `${min} min`;
 }
 

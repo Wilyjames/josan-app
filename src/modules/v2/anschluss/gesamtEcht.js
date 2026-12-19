@@ -21,8 +21,8 @@
 import { gesamtPruefen } from "../szenario/gesamt.js";
 import { bueroPruefen } from "../ressourcen/buero.js";
 import { hausAktiv } from "../ressourcen/betten.js";
-import { berlinTeile, plusTage, istIsoTag, schlechtester } from "../kern/index.js";
-import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js";
+import { berlinTeile, plusTage, istIsoTag } from "../kern/zeit.js"; import { schlechtester } from "../kern/verdikt.js";
+import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js"; import { fahrerAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js"; import { verwaistePruefung } from "./fahrerEcht1219.js";   // I160e R09 (fix:v2_fahrer_echt_1219, option `fahrerEcht` posée par echt.js ; AUS : rien appelé)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
@@ -60,14 +60,14 @@ function materialZeilen(stand, w) {
  * Le monde de gesamtPruefen à partir de la lecture (anschlussLesen) et de l'état déposé.
  * → { welt, pruef: { [engagementId]: { fahrzeug|bett|material: { geprueft, grund } } } }
  */
-export function weltAusLesung(a, stand, { werkzeuge = {} } = {}) {
+export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false } = {}) {
   const s = stand || {};
   const e0 = a.eingabe;
   const team = (id) => [...new Set(liste(e0.zuteilungen).filter((z) => z.engagementId === id && !z.zweitfunktion).map((z) => z.ressourceId))];
   // Fahrzeug
   const fzGelesen = !!(a.welt.fahrzeug && Array.isArray(a.welt.fahrzeug.fahrzeuge));
   const zuordnungen = liste(s.fuhrpark && s.fuhrpark.zuordnungen).filter((z) => z && z.fahrzeugId && txt(z.mitarbeiterId) && txt(z.von));
-  const faehrt = (personId, tag) => zuordnungen.some((z) => txt(z.mitarbeiterId) === personId && txt(z.von).slice(0, 10) <= tag && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= tag));
+  const faehrt = (personId, tag) => zuordnungen.some((z) => txt(z.mitarbeiterId) === personId && txt(z.von).slice(0, 10) <= tag && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= tag)); const verwaist = fahrerEcht && fzGelesen ? verwaistePruefung({ bedarfe: liste(e0.bedarfe), zuteilungen: liste(e0.zuteilungen), zuordnungen, tagVon: (b) => tagVonSeg(b.segment) }) : null;   // I160e R09 : AUS null
   // Unterkunft
   const haeuser = Array.isArray(s.unterkuenfte) ? s.unterkuenfte : null;
   // Material
@@ -83,7 +83,7 @@ export function weltAusLesung(a, stand, { werkzeuge = {} } = {}) {
       ...(b.geschuetzt ? { geschuetzt: true } : {}), ...(b.teilbar === true ? { teilbar: true } : {}) };
     const wer = team(b.engagementId);
     if (!fzGelesen) p.fahrzeug = { geprueft: false, grund: GRUND.FZ_NICHT_GELESEN };
-    else if (wer.some((id) => faehrt(id, tag))) { e.fahrzeug = {}; p.fahrzeug = { geprueft: true }; }
+    else if (wer.some((id) => faehrt(id, tag)) || (verwaist && verwaist(b, wer, tag))) { e.fahrzeug = fahrerEcht && wer.length ? { fahrer: fahrerAusApp({ personIds: wer, fuehrerscheine: s.fuehrerscheine && typeof s.fuehrerscheine === "object" ? s.fuehrerscheine : null, bis: b.segment.bis }, werkzeuge) } : {}; p.fahrzeug = { geprueft: true }; }   // I160e R09 : AUS = la ligne d'hier
     else p.fahrzeug = { geprueft: false, grund: GRUND.FZ_KEIN_BEDARF };
     if (!haeuser) p.bett = { geprueft: false, grund: GRUND.BETT_NICHT_GELESEN };
     else if (haeuser.some((u) => hausAktiv(u) && txt(u.baustelle) && gleich(u.baustelle, b.baustelle))) { e.bett = { naechte: [tag], ort: b.baustelle }; p.bett = { geprueft: true }; }

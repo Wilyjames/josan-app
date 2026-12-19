@@ -15,6 +15,7 @@ import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assiste
 import { berlinTeile } from "../kern/index.js";
 import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js"; import { schalterAn as zielSchalterAn } from "../../../lib/schalterKarte.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
+import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";   // A5 (C2-APPELANTS-A) : le cadre 15.3 affiché sous concept:v2_audit_14_15_1219 (AUS : même réponse)
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const PLAN = { view: "plan" };
@@ -111,7 +112,7 @@ export const V2_DOMAENE = Object.freeze({
   }),
   beispiel: "Welche Schichten sind diese Woche nicht möglich?",
   quelle: "V2 · Personal (nur lesen)",
-  leser: v2Antworten,
+  leser: mitRahmenLeser(v2Antworten),   // A5 : AUS → la réponse de v2Antworten, même objet
 });
 
 /** La porte des domaines (stellen.js) : clé AN → le domaine V2 devant ; AUS → la MÊME liste (même objet). */

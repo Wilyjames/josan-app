@@ -116,6 +116,18 @@ export function designAn(an = schalterAn) {
 }
 
 // ============================================================
+//  D1 1218 (planspiel:katalog_1217_1218, PLANSPIEL-2, décision COORD 18.12. 21:55) — un seul catalogue d'Abläufe pour la ville, les
+//  intérieurs et le Steuerpult : le 1217 (700). Clé absente, illisible ou ≠ "an" = AUS : la ville lit le catalogue d'aujourd'hui
+//  (quellenLeser.js : même référence) et les intérieurs ne reçoivent pas le champ katalog1217 (innen.js : sortie à l'octet).
+//  Fiche : docs/schalter/planspiel-katalog-1217-1218.md (PLANSPIEL-2) ; le littéral est aussi exporté par lesen/katalog1217.js.
+// ============================================================
+export const KATALOG_1217_SCHALTER = "planspiel:katalog_1217_1218";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function katalog1217An(an = schalterAn) {
+  try { return an(KATALOG_1217_SCHALTER) === true; } catch { return false; }
+}
+
+// ============================================================
 //  HOTFIX 19.12. · fix:planspiel_keine_fakezahlen_1219 — LA FENÊTRE DE CHARGEMENT (relevé PLANSPIEL 07:27Z). La ville est
 //  peinte AVANT les lectures (PlanspielTor : planspielStarten, puis appDatenLaden) ; la clé, posée par leser.js dans
 //  PL_APP.lesen, n'arrivait qu'à la fin de TOUTES les lectures : un clic pendant ce temps montrait encore les nombres du monde

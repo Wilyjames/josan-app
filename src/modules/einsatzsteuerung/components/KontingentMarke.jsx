@@ -22,7 +22,7 @@ import { STUFE, kontingentText, stundenText, prozentText, kontingentInfobulle } 
 import { kontingentDurchgehendAn } from "../../../lib/planung/kontingentDurchgehend.js";
 import KontingentPanel from "./KontingentPanel.jsx";
 import { stilEinsetzen } from "../../stammdaten/planungNachVertragStil.js";
-import { panelPlatz } from "../../../lib/planung/kontingentWoche.js";
+import { stdEinheit } from "../../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import { panelPlatz } from "../../../lib/planung/kontingentWoche.js";
 
 const KLASSE = { [STUFE.FREI]: "wchip", [STUFE.TOLERANZ]: "wchip amber", [STUFE.UEBER]: "wchip red", [STUFE.OHNE_VERTRAG]: "wchip amber" };
 
@@ -55,7 +55,7 @@ export default function KontingentMarke({ urteil, tt = (x) => x, voll = false, k
   if (!urteil || !urteil.stufe) return null;
   const text = kontingentText(urteil, tt);
   const kurz = urteil.stufe === STUFE.OHNE_VERTRAG ? tt("Kein Vertrag hinterlegt")
-    : `${stundenText(urteil.istMin)} / ${stundenText(urteil.sollMin)} h${urteil.stufe === STUFE.FREI ? "" : ` (+${prozentText(urteil.prozent)} %)`}`;
+    : `${stundenText(urteil.istMin)} / ${stundenText(urteil.sollMin)} ${stdEinheit()}${urteil.stufe === STUFE.FREI ? "" : ` (+${prozentText(urteil.prozent)} %)`}`;
   const zeichen = urteil.stufe === STUFE.UEBER || urteil.stufe === STUFE.OHNE_VERTRAG ? "⚠ " : ""; if (urteil.beides && urteil.stufe !== STUFE.OHNE_VERTRAG) return <KontingentZwei urteil={urteil} tt={tt} voll={voll} kontext={kontext} text={text} />;   // 22.11 (2) : deux sommes, deux infobulles (clé planung:vertrag_kontingent_monat_1122)
   if (kontext && kontingentDurchgehendAn()) return <KontingentKnopf urteil={urteil} tt={tt} kontext={kontext} text={text} inhalt={<>{zeichen}{voll ? text : kurz}</>} />;
   return (
@@ -75,7 +75,7 @@ function KontingentZwei({ urteil, tt, voll, kontext, text }) {
     const kopf = was === "woche" ? (voll ? tt("Woche") : tt("W")) : (voll ? tt("Monat") : tt("M"));
     return (
       <span className="kt2-seg" data-seg={was} data-stufe={s.stufe} data-massgeblich={urteil.beides.grund === was ? "" : undefined} title={kontingentInfobulle(urteil, was, tt)}>
-        <i>{kopf}</i>{stundenText(s.istMin)}<u>/ {stundenText(s.sollMin)} h</u>
+        <i>{kopf}</i>{stundenText(s.istMin)}<u>/ {stundenText(s.sollMin)} {stdEinheit()}</u>
       </span>
     );
   };

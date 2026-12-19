@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["vernetzung:pont_1218"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` et `vernetzung:ereignis_1217` (V7) = "an". AUS par défaut. LOT 56 de la fenêtre B (18.12.2026), suite du LOT 55 (manque (a) : « aucun événement humain ne nourrit V7 »).
 
+**Profil** : Jedes Büro-Profil, das einen Ablauf von Hand beendet, löst die Folgen aus; sichtbar über „Aufträge des Zwillings“ (Büro mit Zwilling-Regler). Kein Lohn ohne Ja, Rechte unverändert.
+
 **Ce que fait la clé** : un Ablauf **fini à la main** lance ses suites, comme un Ablauf fini par le Zwilling (V7).
 
 - **Registre** : `src/lib/vernetzung/pont.gen.js`, généré par `scripts/vernetzung/pont-bauen.mjs` (`--check`) depuis la dissection (`docs/ablaeufe-1216/dissection/D1…D5.json`) et le registre des fins (`ereignisse.gen.js`).
@@ -56,5 +58,12 @@
 - **res** : 28 fins à la main (26 en table, 2 appels explicites dans `unterkunft/repository.js` et `unterkunft/planBedarf.js`) ; 17 fins automatiques, non suivies.
 - Bancs : `src/lib/vernetzung/__tests__/pont-res.test.js`, `src/__tests__/b57-pont-res/pont-res-pglite.test.js`.
 
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — APRÈS la pose n. Un Ablauf fini à la main lance ses suites comme le Zwilling (V7), par le même chemin et avec les mêmes plafonds. Rien d'inventé (un échec ne signale rien) ; écrivains de paie exclus du registre ; hors R3.
+**Condition** : migration `20261218600000_projekte_deckel.sql` posée d'abord (pose n, n° 15 ; POSE-N-LISTE : « avant tout pont_1218 ») : la Projekte-Stufe est plafonnée à 2 au serveur, sans clé. `vernetzung:wirkung_lohn_1217` reste AUS (paie : rien).
+**À allumer avec** : `concept:vernetzung_1217` et `vernetzung:ereignis_1217` (les deux déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'vernetzung:pont_1218' where key = 'read_from';` (l'oreille se vide à la carte suivante ; les enveloppes restent muettes).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Les suites projekte restent un Entwurf (≤ 2) ; paie ≤ 3, jamais d'écriture sans Ja, et rien tant que `vernetzung:wirkung_lohn_1217` est AUS.
 ## Ergänzung K-FICHES (compte 3, 19.12.2026)
 - **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

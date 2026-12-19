@@ -8,12 +8,12 @@
 //  PUR : aucune horloge (le jour « heute » est passé par l'écran).
 // ============================================================
 import { anschlussLesen } from "./lesen.js"; import "./namenSicht.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7b : clé echte_daten AN → aucun mot « Kopie » */   // HOTFIX N1 (AUDIT-NOMS) : pose la porte des noms de sicht.js (fix:v2_namen_verdikt_1219 ; AUS : rien)
-import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/index.js";
+import { RICHTER_OHNE_LOHN, hfAbdeckungAn, serverSperreAn, sperrSchalterStand } from "./juges/richter.js";
 import { mitDatenstand, zustandZeile, fehlendeQuellen } from "./datenFehlen.js";
 import { koennenTeilen } from "../personal/fragen.js"; import { funktionsLabel, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";   /* R2 (19.12) : écriture officielle des fonctions */
-import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/index.js";
+import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
-import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
+import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
 import { gesamtPruefen } from "../szenario/gesamt.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -59,7 +59,7 @@ export function echtLesen(stand, opt = {}) {
 // une nouvelle version = un nouvel objet) + le jour. Petit cache (4 entrées) : rien ne s'accumule.
 const CACHE = [];
 let zaehler = 0;
-const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan"];   // + parts du relais (LOT 4b, 4c, 4f)
+const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "fuehrerscheine"];   // + parts du relais (LOT 4b, 4c, 4f)
 /** La lecture ET le calcul de la semaine, mémorisés : → { a, von, bis, gelesen, r, g, pruef, woche, buero, v1, welt }.
  *  LOT 4f : lu et calculé sur J−1 … J+1 (les Schichten au bord de la semaine comptent pour le repos, les doublons, le stock) ;
  *  `woche` = les Schichten de la semaine montrée (les seules affichées). `g` = gesamtPruefen (tous domaines), `r` = g.personal. */
@@ -71,7 +71,7 @@ export function lauf(stand, { heute = "" } = {}) {
 // monde des domaines — les outils injectés sont appelés ICI, dans la page) ; ② gesamtPruefen(welt) : données seules, sans
 // fonction — c'est le gros du calcul, il peut tourner dans un Worker (anschluss/laufHintergrund.js) ; ③ laufAbschliessen
 // (assemblage + cache, la même clé). Clé AUS : `lauf` enchaîne les trois ici, dans le même ordre qu'avant.
-const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn()];
+const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || ""), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn()];
 /** Le résultat déjà calculé pour cet état et ce jour, sinon null (ne calcule RIEN). */
 export function laufBereit(stand, { heute = "" } = {}) {
   const s = stand || {};
@@ -93,9 +93,9 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
   const W = v2Werkzeuge();
   const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
-    maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null },
+    maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null, fuehrerscheine: fahrerEchtAn() ? s.fuehrerscheine ?? null : null },
   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
-  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
+  const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn() });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
   const welt = v2ModellAn() ? { ...w0, modell: modellLesung({ von, bis }) } : w0;   // F : clé concept:v2_modell_1218
   const v = { k, hit: null, s, stand, a, von, bis, week, W, welt, pruef };
   if (merken) VOR = v;
@@ -323,7 +323,9 @@ function vergleichRechnen(l, g1fertig = null) {
 export function echteKrise(stand, opt = {}) {
   const l = lauf(stand, opt);
   const vg = echterVergleich(stand, opt);
-  const [p0, p1] = vg.varianten;
+  const gelesen = !vg.fehlend.includes("Wochenplan");   // I158f (§9.5) : Wochenplan non lu → « nicht gelesen », jamais 0 ni « bereit »
+  const ng = (p) => (gelesen ? p : { ...p, zustand: "zu_bestaetigen", stunden: "nicht gelesen", gefordert: "nicht gelesen", teams: "nicht gelesen", posten: "nicht gelesen", grund: "Wochenplan nicht gelesen." });
+  const [p0, p1] = vg.varianten.map(ng);
   const doppelt = echteDoppelbelegungen(stand, opt).faelle;
   const buero = bueroAnzeige(l);
   const ereignisse = [
@@ -336,7 +338,7 @@ export function echteKrise(stand, opt = {}) {
     { art: "offen", text: l.v1.text },
   ];
   return {
-    titel: ereignisse.some((e) => e.art === "fehlt") ? "Diese Woche fehlt etwas." : "Diese Woche fehlt nichts Gemessenes.",
+    titel: !gelesen ? "Diese Woche: nicht gelesen." : ereignisse.some((e) => e.art === "fehlt") ? "Diese Woche fehlt etwas." : "Diese Woche fehlt nichts Gemessenes.",
     ereignisse,
     bedeutung: [
       { was: "Dienst-Std. im Plan (alle Posten)", wert: p0.gefordert },

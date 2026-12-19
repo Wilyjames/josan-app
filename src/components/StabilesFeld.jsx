@@ -52,7 +52,7 @@
 import { useEffect, useRef, useState } from "react";
 import { uebernehmen } from "../lib/feldEcho.js";
 import { tt } from "../i18n.js";
-import { spaeter } from "../lib/sucheSpaet.js";
+import { spaeter } from "../lib/sucheSpaet.js"; import { useLetzterAtem } from "./stabilesFeldAtem.js";   // R7-FIX (C) 18.12 : fix:wochenplan_gleichzeitig_1218
 
 // FAUTE StabilesFeld (A.l-revue-b, sœur de PR-dispo-c-13 ; Wortlaut l. 5569-5572 ② : la collision « se voit »).
 // La règle S01 reste : à la sortie du champ, la vérité est celle du magasin. Mais quand le magasin a reçu PENDANT
@@ -67,7 +67,7 @@ const feldSchluessel = (v) => String(v == null ? "" : v).trim().replace(/\s+/g, 
 // Avec `spaetMs` > 0 : la lettre s’affiche tout de suite (texte local, comme toujours), l’hôte ne reçoit la
 // valeur que `spaetMs` après la DERNIÈRE touche, et TOUJOURS à la sortie du champ et au démontage (rien ne se
 // perd). Sans `spaetMs` : le champ d’avant, à l’identique.
-export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzeilig = false, spaetMs = 0, ...rest }) {
+export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzeilig = false, spaetMs = 0, gleichzeitig = null, ...rest }) {   // R7-FIX : `gleichzeitig` = { mein } d’un conflit de la fusion (fix:wochenplan_gleichzeitig_1218 ; AUS : null)
   const extern = value == null ? "" : String(value);
   const [lokal, setLokal] = useState(extern);
   const hatFokus = useRef(false);
@@ -81,6 +81,7 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
   const [nachBlur, setNachBlur] = useState(0);   // spaetMs : la sortie du champ vient d’envoyer la valeur — la vérité du magasin se lit au rendu suivant
   useEffect(() => { melden.current = onChange; }, [onChange]);
   useEffect(() => () => { if (spaet.current) spaet.current.jetzt(); }, []);   // démontage (Zuklappen pendant la frappe) : l’envoi en attente part
+  useLetzterAtem(spaet, spaetMs);   // R7-FIX (C) : onglet fermé / caché pendant l’attente → l’envoi part AVANT le dernier souffle d’App (clé AUS : rien)
   const spaeterMelden = (v) => {
     if (!spaet.current) spaet.current = spaeter((w) => { if (melden.current) melden.current({ target: { value: w }, currentTarget: { value: w } }); }, spaetMs);
     spaet.current(v);
@@ -135,6 +136,8 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
     if (feld.current && feld.current.focus) feld.current.focus();
   };
   const el = mehrzeilig ? <textarea ref={feld} {...rest} {...handlers} /> : <input ref={feld} {...rest} {...handlers} />;
+  if (!kollision && gleichzeitig && gleichzeitig.mein) return (<>{el}<span className="feld-fremd" role="status" data-anker="feld.gleichzeitig" style={{ display: "block", fontSize: "var(--fs-xs)", lineHeight: 1.35, marginTop: 4, fontWeight: 600 }}>
+    {tt("Inzwischen von jemand anderem geändert.")} {tt("Dein Text")}: „{gleichzeitig.mein}“ — {tt("Zu entscheiden")}</span></>);   // R7-FIX : le conflit de la fusion se dit AUSSI sous le champ (le choix reste dans « Zu entscheiden »)
   if (!kollision) return el;
   return (<>{el}<span className="feld-fremd" role="status" data-anker="feld.fremd" style={{ display: "block", fontSize: "var(--fs-xs)", lineHeight: 1.35, marginTop: 4, fontWeight: 600 }}>
     {tt("Inzwischen von jemand anderem geändert.")} {tt("Dein Text")}: „{kollision.mein}“{" "}

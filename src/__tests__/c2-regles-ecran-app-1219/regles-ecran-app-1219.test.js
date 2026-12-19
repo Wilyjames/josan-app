@@ -1,0 +1,134 @@
+// ============================================================
+//  C2-REGLES-ECRAN-APP (I162, compte 2, 19.12.2026) — BANC PERMANENT : les règles d'écran du Chef sur TOUTE l'app (src/**),
+//  jugées sur les lignes que `git blame` attribue à COMPTE2. Le reste de l'app (compte 1) est nommé dans le rapport
+//  docs/plan-1217/compte2/audit/REGLES-ECRAN-APP.md et corrigé par patch (besoins/I162), jamais ici.
+//  Les chemins de paie sont ÉCARTÉS PAR LEUR NOM AVANT toute lecture (LOHN) : ce banc n'ouvre aucun fichier de paie.
+//  Règles statiques (une ligne de source, hors commentaire) :
+//   R-select : aucun `<select` ;  R-px : aucun px sauf 1px ;  R-h : aucune chaîne affichée « 8 h » / `${n} h` / `} h<` ;
+//   R-motif : aucun motif d'absence (Urlaub, Krank, Krankmeldung…) dans une chaîne ou un texte JSX ;
+//   R-montant : aucun montant de paie (Lohn/Stundensatz/Brutto/Netto + €), aucun € dans une vue MA ;
+//   R-date : aucun `toISOString().slice(0, 10)` posé tel quel dans du JSX ;  aucun lookbehind.
+//  Le rendu (dates ISO, motifs, villes, montants au profil Mitarbeiter) est jugé par la BUEHNE d'I132 dans le banc
+//  d'I158 (c2-regles-ecran-1219) : ce banc-ci ne la rejoue pas.
+//  Contre-épreuves : chaque règle est mutée → le contrôle rougit.
+// ============================================================
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
+import path from "node:path";
+import process from "node:process";
+import { execFileSync } from "node:child_process";
+import { describe, it, expect, beforeAll } from "vitest";
+
+const WURZEL = process.cwd();
+export const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn|(^|\/)lohnsaetze/i;
+const MA = /^src\/(ma\/|modules\/(ma[A-Za-z0-9-]*|zeitMeldung|zwillingMa)\/|components\/Ma)/;
+const PIN = /(^|\/)(App\.jsx|AssistentFrage\.jsx|ZwillingModulBand\.jsx|MeinZwilling\.jsx|LeitstandPremium\.jsx|planZwilling\.js|NetzCockpit\.jsx|KraftstoffLeitstand\.jsx)$/;
+const PATCH = "docs/plan-1217/compte2/besoins/I162/ecran-regeln-1219.patch";
+
+/** Toutes les sources de src/ (hors tests, hors paie : le filtre de nom passe AVANT la lecture). */
+export function alleDateien() {
+  const out = [];
+  const gehen = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name); const rel = path.relative(WURZEL, p).split(path.sep).join("/");
+      if (LOHN.test(rel)) continue;
+      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
+      if (/\.(m?js|jsx|css)$/.test(e.name) && !/\.test\./.test(e.name)) out.push(rel);
+    }
+  };
+  gehen(path.join(WURZEL, "src"));
+  return out.sort();
+}
+
+/** Les fichiers que le compte 2 a touchés (seuls eux peuvent porter une ligne COMPTE2). */
+export function c2Beruehrt() {
+  const out = execFileSync("git", ["log", "--author=COMPTE2", "--name-only", "--format="], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 });
+  return new Set(out.split("\n").map((s) => s.trim()).filter(Boolean));
+}
+
+export function blame(datei) {
+  const out = execFileSync("git", ["blame", "--line-porcelain", "--", datei], { cwd: WURZEL, encoding: "utf8", maxBuffer: 256 << 20 });
+  const zeilen = []; let autor = null;
+  for (const l of out.split("\n")) {
+    if (l.startsWith("author ")) autor = l.slice(7);
+    else if (l.startsWith("\t")) zeilen.push(autor);
+  }
+  return zeilen;
+}
+
+const kommentar = (t) => /^\s*(\/\/|\*|\/\*|\{\s*\/\*)/.test(t);
+const MOTIF_TEXT = />[^<{]*\b(Urlaub|Krank|krank|Krankmeldung|Elternzeit|Sonderurlaub)\w*[^<{]*</;
+const MOTIF_KETTE = /(["'`])[^"'`]*\b(Urlaub\w*|Krank\w*|krankgemeldet|krankgeschrieben|Krankmeldung|Elternzeit|Sonderurlaub|Mutterschutz)\b[^"'`]*\1/;
+// « Gehalt » seul (Gehaltene = « tenues » n'est pas une paie)
+const LOHNBETRAG = /\b(Lohn\w*|Stundensatz\w*|Brutto\w*|Netto\w*|Gehalt|Gehälter|Gehalts\w*)\b[^\n]*€|€[^\n]*\b(Lohn\w*|Stundensatz\w*|Brutto\w*|Gehalt|Gehälter|Gehalts\w*)\b/;
+
+/** Contrôle d'UNE ligne de source. `datei` sert aux règles qui dépendent de la vue (MA). */
+export function zeilePruefen(text, datei = "") {
+  if (kommentar(text)) return [];
+  const t = text.replace(/\s\/\/\s.*$/, "");
+  const e = [];
+  if (/<select\b/.test(t)) e.push("R-select");
+  for (const m of t.match(/\b\d*\.?\d+px\b/g) || []) if (!/^(?:0*1|1\.0*)px$/.test(m)) { e.push(`R-px ${m}`); break; }
+  const s = t.replace(/\bkey:\s*(["'`])[^"'`\n]*\1/g, "key:_").replace(/(["'`])\d+h\1\s*[:\]]/g, "_:").replace(/[!=]==?\s*(["'`])\d+h\1/g, "==_").replace(/(["'`])\d+h\1\s*[!=]==?/g, "_==").replace(/\bk\s*=\s*(["'`])\d+h\1/g, "k=_");
+  if (/["'`>]\s*\d+(?:[,.]\d+)?\s?h\b(?!["'`]\s*[:\]])|\$\{[^}]+\}\s?h\b|\}\s?h\s*</.test(s)) e.push("R-h");
+  if (MOTIF_TEXT.test(t) || MOTIF_KETTE.test(t)) e.push("R-motif");
+  if (LOHNBETRAG.test(t) || (MA.test(datei) && /€|\bEUR\b/.test(t))) e.push("R-montant");
+  if (/\{[^}]*toISOString\(\)\.slice\(0,\s*10\)[^}]*\}\s*</.test(t)) e.push("R-date");
+  if (/\(\?<[!=]/.test(t)) e.push("lookbehind");
+  return e;
+}
+
+const STAND = { dateien: [], c2: [], kandidaten: 0 };
+beforeAll(() => {
+  STAND.dateien = alleDateien();
+  const c2 = c2Beruehrt();
+  for (const d of STAND.dateien) {
+    const zeilen = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
+    const treffer = zeilen.map((z, i) => [i, zeilePruefen(z, d)]).filter(([, e]) => e.length);
+    STAND.kandidaten += treffer.length;
+    if (!treffer.length || !c2.has(d)) continue;
+    const autoren = blame(d);
+    for (const [i, e] of treffer) if (autoren[i] === "COMPTE2") STAND.c2.push(`${d}:${i + 1} · ${e.join(" ; ")}`);
+  }
+}, 600000);
+
+describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, lignes du compte 2", () => {
+  it("périmètre : toute l'app (≥ 3000 sources), aucune de paie", () => {
+    expect(STAND.dateien.length).toBeGreaterThanOrEqual(3000);
+    expect(STAND.dateien.filter((d) => LOHN.test(d))).toEqual([]);
+    expect(STAND.kandidaten).toBeGreaterThan(0);   // le scan voit bien les lignes du compte 1 (nommées dans le rapport)
+  });
+
+  it("aucune ligne COMPTE2 ne viole une règle d'écran (select, px, h, motif, montant, date, lookbehind)", () => {
+    expect(STAND.c2).toEqual([]);
+  });
+
+  it("le patch du compte 1 (besoins/I162) existe et ne touche ni la paie ni un fichier épinglé", () => {
+    const p = fs.readFileSync(path.join(WURZEL, PATCH), "utf8");
+    const dateien = [...p.matchAll(/^diff --git a\/(\S+) b\//gm)].map((m) => m[1]);
+    expect(dateien.length).toBeGreaterThanOrEqual(8);
+    expect(dateien.filter((d) => LOHN.test(d) || /^docs\/schalter\/lohn-/.test(d))).toEqual([]);
+    expect(dateien.filter((d) => PIN.test(d))).toEqual([]);
+    expect(p).not.toMatch(/\(\?<[!=]/);
+  });
+
+  it("contre-épreuves : chaque règle mutée rougit, les clés internes restent vertes", () => {
+    expect(zeilePruefen("  return <select value={x}>")).toContain("R-select");
+    expect(zeilePruefen('  style={{ padding: "12px" }}').some((x) => x.startsWith("R-px"))).toBe(true);
+    expect(zeilePruefen(".x{border:1px solid}")).toEqual([]);
+    expect(zeilePruefen("  const t = `${n} h`;")).toContain("R-h");
+    expect(zeilePruefen("  <b>{fmtH(m)} h</b>")).toContain("R-h");
+    expect(zeilePruefen('  if (k === "24h") return 1;')).toEqual([]);
+    expect(zeilePruefen('  if (k === "jetzt") k = "24h";')).toEqual([]);
+    expect(zeilePruefen("  <span>Krank</span>")).toContain("R-motif");
+    expect(zeilePruefen('  const t = "Urlaub genehmigt";')).toContain("R-motif");
+    expect(zeilePruefen('  if (art === "urlaub") n++;')).toEqual([]);
+    expect(zeilePruefen("  const t = `Lohn ${x} €`;")).toContain("R-montant");
+    expect(zeilePruefen('  <b>{betrag} €</b>', "src/modules/maHeute/X.jsx")).toContain("R-montant");
+    expect(zeilePruefen('  <b>{kosten} €</b>', "src/modules/v2/arbeit/x.js")).toEqual([]);
+    expect(zeilePruefen('  g("leistung_gehalten", "Gehaltene Leistungen"), g("kosten_eur", "Kosten", "€")')).toEqual([]);
+    expect(zeilePruefen("  const t = `Gehalt ${x} €`;")).toContain("R-montant");
+    expect(zeilePruefen("  <i>{d.toISOString().slice(0, 10)}</i>")).toContain("R-date");
+    expect(zeilePruefen("  const r = /(?" + "<!a)b/;")).toContain("lookbehind");
+    expect(zeilePruefen("  // <select> 12px 8 h Krank")).toEqual([]);
+  });
+});

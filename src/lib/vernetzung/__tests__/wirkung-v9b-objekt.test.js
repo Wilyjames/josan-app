@@ -158,12 +158,12 @@ describe("V9b · ⑤ komm (LOT 50)", () => {
 
 describe("V9b · ⑥ ln et projekte (LOT 52)", () => {
   const PZ = "ln.ln.pruefung.";
-  it("clé AUS : rien de neuf ; clé AN : 9 à 4, 3 à 3, 5 à 2 (ZUSTAND) ; un Dossier existant : 3", () => {
+  it("clé AUS : rien de neuf ; clé AN : ln 5 à 4, 2 à 3 ; pj tout à 2 (LOT projekte-deckel) ; un Dossier existant : 2", () => {
     laden(false); for (const id of Object.keys(LNPJ_TUER)) expect(gesteVon(id).ausfuehren, id).toBeFalsy();
     laden(true); const st = {}; for (const id of Object.keys(LNPJ_TUER)) { const d = gesteDeckel(gesteVon(id), {}); st[d] = (st[d] || 0) + 1; }
-    expect(st).toEqual({ 2: 5, 3: 3, 4: 9 });
-    expect(Object.keys(LNPJ_TUER).filter((id) => gesteDeckel(gesteVon(id), {}) === 2).every((id) => gesteVon(id).deckelGrund === OBJEKT_GRUENDE.ZUSTAND)).toBe(true);
-    expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" }, stand: 3 } })).toBe(3);
+    expect(st).toEqual({ 2: 10, 3: 2, 4: 5 });
+    expect(Object.keys(LNPJ_TUER).filter((id) => gesteDeckel(gesteVon(id), {}) === 2).every((id) => gesteVon(id).deckelGrund === (id.startsWith("pj.") && gesteVon(id).ausfuehren ? projekte.PROJEKTE_DECKEL_GRUND : OBJEKT_GRUENDE.ZUSTAND))).toBe(true);   // LOT projekte-deckel
+    expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" }, stand: 3 } })).toBe(2);
     expect(Object.keys(LNPJ_TUER).some((id) => /lohn|abzug|vorschuss|tankbeleg/i.test(id))).toBe(false);   // la paie n'entre pas
   });
   it("akzeptieren ↔ zurücknehmen avec le rec RENDU ; déjà accepté : rien à défaire", async () => {

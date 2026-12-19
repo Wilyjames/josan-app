@@ -92,7 +92,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 
 ## Vollständig zu löschende alte Abläufe
 
-### `altfall_klaerung` — 16 Datei(en)
+### `altfall_klaerung` — 17 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -101,6 +101,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/zwillingVerteilungNetz.js`
 - `src/modules/zwillingRegler/anker.js`
@@ -111,7 +112,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `auslagen` — 17 Datei(en)
+### `auslagen` — 18 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -121,6 +122,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/netzVorschlaege.js`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
@@ -131,7 +133,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `ausschreibung_angebot` — 38 Datei(en)
+### `ausschreibung_angebot` — 39 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/entsprechung1216.gen.json`
@@ -139,6 +141,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`
 - `src/modules/tagesbericht/zwillingVerteilungNetz.js`
@@ -172,7 +175,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 
-### `eingangsrechnung` — 16 Datei(en)
+### `eingangsrechnung` — 17 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -182,6 +185,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
 - `supabase/migrations/20261202000480_netz_schutz_erweitert.sql`
@@ -194,7 +198,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 ### `inventur` — 0 Datei(en)
 
 
-### `jahresabschluss` — 40 Datei(en)
+### `jahresabschluss` — 41 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -204,6 +208,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`
@@ -238,7 +243,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/demo.js`
 
-### `projekt_wochenstatus` — 15 Datei(en)
+### `projekt_wochenstatus` — 16 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -247,6 +252,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
 - `supabase/migrations/20261202000100_netz_qe_saisie.sql`
@@ -256,7 +262,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `prozess_verbesserung` — 14 Datei(en)
+### `prozess_verbesserung` — 15 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -265,6 +271,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
 - `supabase/migrations/20261202000480_netz_schutz_erweitert.sql`
@@ -273,7 +280,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `qm_jahresbewertung` — 15 Datei(en)
+### `qm_jahresbewertung` — 16 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -282,6 +289,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
 - `supabase/migrations/20261202000100_netz_qe_saisie.sql`
@@ -291,7 +299,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `rechnung_verfolgung` — 39 Datei(en)
+### `rechnung_verfolgung` — 40 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -301,6 +309,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`
@@ -333,7 +342,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 
-### `steuer_finanzamt` — 39 Datei(en)
+### `steuer_finanzamt` — 40 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/entsprechung1216.gen.json`
@@ -341,6 +350,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`
@@ -375,7 +385,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121000_netz_schutz_einmal_inverse.sql`
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 
-### `storno_ausgangsrechnung` — 17 Datei(en)
+### `storno_ausgangsrechnung` — 18 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -385,6 +395,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
 - `supabase/migrations/20261128900500_netz_d2_rechnung.sql`
@@ -395,7 +406,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `strafzettel` — 40 Datei(en)
+### `strafzettel` — 41 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -405,6 +416,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`
@@ -439,7 +451,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/rejeuReglage.js`, `src/modules/tagesbericht/zwillingLernen.js`
 
-### `ust_bwa` — 39 Datei(en)
+### `ust_bwa` — 40 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -449,6 +461,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/planspiel1215/host/planspiel.gen.js`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
+- `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`
@@ -1175,7 +1188,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 | `D5.zwillingRegler.prognoseFotoMerken` | Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen | eingabe: Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage). <sub>src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46</sub> | n3.prognoseIstMerken (chefin) | Tabelle Prognose gegen Ist <sub>src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:61</sub> | — | Cron (system) — Foto als frist_cron täglich durch eine Serverfunktion ziehen, unabhängig vom Bildschirm. |
 | `D5.zwillingRegler.schwellenLernen` | Schwellen lernen: Frist- und Soll-Vorschläge aus dem gemessenen Verlauf | eingabe: Öffnen des Regler-Reiters Schwellen (Lesen von zwilling_regler_ziel je Modell). <sub>src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:75</sub> | regler.schwelleUebernehmen (chefin) | Meldung „Übernommen — der neue Wert gilt ab jetzt“ <sub>src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89</sub> | — | Stufe 5 (stufe5-Modul) — Bei Zeilen auf Stufe 5 sichere Vorschläge innerhalb der Grenzen selbst übernehmen. · D5.regler.stufe5Schwellen — Übernommener Schwellenwert als Messpunkt für Stufe 5 (zwillin… |
 | `D5.zwillingRegler.stoerungMelden` | Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande | eingabe: Ein Büroprofil drückt unter einem Bandfakt mit Schicht/Fahrzeug 'Störung: …' und bestätigt 'Ja, melden'. <sub>src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx:19</sub> | zwillingRegler.stoerungMelden (jedes) → verwaltung.sicherheitsrisikoMelden (jedes) | écriture du dernier pas : sicherheitsrisikoMelden (verwaltung/autopilot/sicherheit.js, anderer Lot) — Alarm mit Glocke … <sub>src/modules/zwillingRegler/conceptReste/reglerReste.js:80</sub> | — | D5.… fahrzeug_schaden (Modell fahrzeug_schaden) — Panne → n3_ereignis_start_ziel um panne→fahrzeug_schaden#1 ergänzen, Stufe aus autopilot_stufen_lesen. · Fahrgemeinschaft/Planänderung — Sperrpause e… |
-| `D5.zwillingRegler.szenarioImPlanUebernehmen` | Szenario Personal-/Baustellen-Ausfall durchspielen, als Entwurf speichern, nach Rückfrage im Wochenplan anwenden | eingabe: Leitung spielt im Reiter Vergleich einen Ausfall durch und speichert „A/B als Entwurf“. <sub>src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:230</sub> | regler.szenarioSpeichern (chefin) → regler.szenarioUebernehmen (chefin) → q6.aktionenAnwenden (chefin) → regler.szenarioAngewendet (chefin) | Meldung „Im Plan übernommen: n Schichten“ <sub>src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:106</sub> | — | Ersatzsuche (ErsatzOptionen, zwilling_ersatz_offene) — Nach ausfall_personal entstehen offene Bedarfe; die drei Ersatzoptionen sollten automatisch für diese Zellen gerechnet werden. · Plan senden (D5… |
+| `D5.zwillingRegler.szenarioImPlanUebernehmen` | Szenario Personal-/Baustellen-Ausfall durchspielen, als Entwurf speichern, nach Rückfrage im Wochenplan anwenden | eingabe: Leitung spielt im Reiter Vergleich einen Ausfall durch und speichert „A/B als Entwurf“. <sub>src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:230</sub> | regler.szenarioSpeichern (chefin) → regler.szenarioUebernehmen (chefin) → q6.aktionenAnwenden (chefin) → regler.szenarioAngewendet (chefin) | Meldung „Im Plan übernommen: n Schichten“ <sub>src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:107</sub> | — | Ersatzsuche (ErsatzOptionen, zwilling_ersatz_offene) — Nach ausfall_personal entstehen offene Bedarfe; die drei Ersatzoptionen sollten automatisch für diese Zellen gerechnet werden. · Plan senden (D5… |
 | `D5.zwillingRegler.vertretungVorschlag` | Profil ohne Vertretung — der Zwilling schlägt die Vertretung vor | datenaenderung: Ein Büroprofil hat keine Vertretung (Matrix aus zwilling_katalog_lesen.vertretungen), ggf. heute abwesend. <sub>src/modules/zwillingRegler/components/VerteilungRegler.jsx:364</sub> | zwillingRegler.vertretungSetzen (chefin) | écriture du dernier pas : RPC zwilling_vertretung_setzen (Matrix vertretung) (aucun signal de fin) <sub>src/modules/zwillingRegler/components/VerteilungRegler.jsx:381</sub> | — | Verteilung der Fakten an Vertretung — Gesetzte Vertretung wirkt laut Text serverseitig (bekommt, was das Profil bekommen hätte); Stufe des Vorschlags an zwilling_autonomie_setzen (Bereich Organisatio… |
 
 ### DL (66)

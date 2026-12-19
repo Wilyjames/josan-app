@@ -11,7 +11,7 @@ import { tt } from "../../../../i18n.js";
 import { warumAn } from "./schalter.js";
 import { warumBaum, fallLink, fallOeffnen, ZUSTAND_TEXT } from "./modell.js";
 import { fallAusAdresse, fallUrl, fallAdresseVergessen } from "./adresse.js";
-import { merken, zurueckholen, anwenden } from "./ruecksprung.js";
+import { merken, zurueckholen, anwenden, offenVerlassen, wiederOffen, stelleHier, verlassenVergessen } from "./ruecksprung.js";
 
 export const WARUM_CSS = `
 .v2w-wurzel{display:contents}
@@ -48,16 +48,16 @@ const Zustand = ({ z }) => <span className="v2w-zu" data-zustand={z}><svg viewBo
 
 /** Le geste et l'arbre. `start` : l'ancre du geste (le point de départ, qui reprend le focus au retour). */
 export function Warum({ v }) {
-  const [ankunft] = useState(() => { const l = fallAusAdresse(); return l && v && l.id === v.id ? fallOeffnen(l, [v]) : null; });   // C2 : arrivé par un lien
-  const [offen, setOffen] = useState(() => !!ankunft);
-  const ref = useRef(null);
-  useEffect(() => { if (ankunft && ref.current && ref.current.scrollIntoView) { merken({ anker: `warum:${v.id}`, auswahl: v.id }); ref.current.scrollIntoView({ block: "start" }); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const [ankunft] = useState(() => { const l = fallAusAdresse(); return l && v && l.id === v.id ? fallOeffnen(l, [v]) : null; }); const [wieder] = useState(() => !ankunft && !!v && wiederOffen(v.id));   // C2 : arrivé par un lien ; Lot C·F : revenu par Retour à l'adresse où ce cas était ouvert
+  const [offen, setOffen] = useState(() => !!ankunft || wieder);
+  const ref = useRef(null); const stelle = useRef(""); const offenRef = useRef(false); useEffect(() => { offenRef.current = offen; if (offen) stelle.current = stelleHier(); }, [offen]); useEffect(() => () => { if (offenRef.current) offenVerlassen(v && v.id, stelle.current); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ankunft && ref.current && ref.current.scrollIntoView) { merken({ anker: `warum:${v.id}`, auswahl: v.id }); ref.current.scrollIntoView({ block: "start" }); } }, []); useEffect(() => { if (wieder && ref.current) { if (ref.current.scrollIntoView) ref.current.scrollIntoView({ block: "start" }); const z = ref.current.querySelector('[data-geste="v2-warum-zurueck"]'); if (z && z.focus) z.focus({ preventScroll: true }); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const [wahl, setWahl] = useState(null);
   const [kopiert, setKopiert] = useState(false);
   const baum = offen ? warumBaum(v) : null;
   const anker = `warum:${v && v.id}`;
   const auf = () => { merken({ anker, auswahl: v && v.id }); setOffen(true); };
-  const zu = () => { setOffen(false); setWahl(null); if (ankunft) fallAdresseVergessen(); const p = zurueckholen(); if (p && typeof window !== "undefined") requestAnimationFrame(() => anwenden(p)); };
+  const zu = () => { setOffen(false); setWahl(null); if (ankunft) fallAdresseVergessen(); verlassenVergessen(); const p = zurueckholen(); if (p && typeof window !== "undefined") requestAnimationFrame(() => anwenden(p)); };
   const link = fallLink(v);
   const kopieren = async () => { try { await navigator.clipboard.writeText(fallUrl(v) || link); setKopiert(true); } catch { setKopiert(false); } };
   return (

@@ -119,3 +119,16 @@ export function abweichungen(prognose, ziele = []) {
     return { name, zustand: "gemessen", abweichung: d, text: `${name}: ${d > 0 ? "+" : d < 0 ? "−" : "±"}${zahlDe(Math.abs(d))} ${wert.einheit}` };
   });
 }
+
+/**
+ * AUDIT 19 G5 (concept 19.2 « Soll / Ist : chacun avec unité, période et source ») — ce qu'une mesure ne dit pas, sans rien
+ * changer à `messwert` (ses objets restent identiques) : [] si période et source sont dites, sinon « Zeitraum » / « Quelle ».
+ */
+export function messwertLuecken(m) {
+  if (!m || typeof m !== "object") return ["Einheit", "Zeitraum", "Quelle"];
+  const l = [];
+  if (!m.einheit) l.push("Einheit");
+  if (m.fenster == null) l.push("Zeitraum");
+  if (m.quelle == null || m.quelle === "") l.push("Quelle");
+  return l;
+}

@@ -15,6 +15,9 @@ import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 
 const MIG = "supabase/migrations/20261217120400_vernetzung_auftraege.sql";
 const INV = "supabase/rollback/20261217120400_vernetzung_auftraege_inverse.sql";
+// RACCORD C1 (19.12) : migrations qui ajoutent des portes zwilling_auftrag_* sur la table et vernetzung_auftrag_schritt de
+// 120400 — défaites avant son inverse, reposées après (ajout de liste, assertions inchangées). Ordre : la plus récente d'abord.
+const NACHFOLGER = ["20261218581000_vernetzung_rueckgaengig_reservieren"];
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const J = (x) => JSON.stringify(x);
 let db;
@@ -110,10 +113,12 @@ describe("VERNETZUNG V5 · migration 20261217120400", () => {
     for (const k of lus) expect(etat.some((e) => e.cle === k && e.prod == null), k).toBe(true);
     expect(/\bdelete\s+from\b|\bdrop\s+table\b/i.test(t.replace(/--.*$/gm, "") + lies(INV).replace(/--.*$/gm, ""))).toBe(false);
     const n = (await q("select count(*)::int n from public.zwilling_auftraege"))[0].n;
+    for (const f of NACHFOLGER) await db.exec(lies(`supabase/rollback/${f}_inverse.sql`));   // RACCORD C1 (19.12) : les migrations bâties SUR 120400 se défont d'abord (ordre inverse)
     await db.exec(lies(INV));
     expect((await q("select count(*)::int n from pg_proc where proname like 'zwilling_auftrag%' or proname in ('vernetzung_tick', 'vernetzung_ausfuehrer_an')"))[0].n).toBe(0);
     expect((await q("select count(*)::int n from public.zwilling_auftraege"))[0].n).toBe(n);
     await db.exec(lies(MIG));
+    for (const f of [...NACHFOLGER].reverse()) await db.exec(lies(`supabase/migrations/${f}.sql`));   // puis se reposent
     expect(await als("service", "select public.vernetzung_tick() r")).toBe(0);
   });
 });

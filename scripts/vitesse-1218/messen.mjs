@@ -82,9 +82,12 @@ if (fs.existsSync(PROD)) {
   const neu = { ...((rf && rf.value) || {}), ...prodSchluessel };
   await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
 }
+for (const k of String(arg("an", "")).split(",").filter(Boolean)) prodSchluessel[k] = "an"; for (const k of String(arg("aus", "")).split(",").filter(Boolean)) prodSchluessel[k] = "aus";   // START-RPC : --aus <clés>   // VITESSE 3 : --an perf:start_schlank_1218
+if (arg("an", "") || arg("aus", "")) { const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0]; await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify({ ...((rf && rf.value) || {}), ...prodSchluessel })]); }
 console.error(`[welt] clés de prod posées : ${Object.keys(prodSchluessel).length}`);
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const rest = new PgRest(db, nutzer);
+const RPC_LOG = [];   // START-RPC 1218
 const supa = http.createServer(async (req, res) => {
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,HEAD,OPTIONS", "access-control-expose-headers": "*" };
   if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
@@ -92,6 +95,7 @@ const supa = http.createServer(async (req, res) => {
   const body = teile.length ? Buffer.concat(teile).toString("utf8") : undefined;
   let a; try { a = await rest.behandeln({ method: req.method, url: SUPA + req.url, headers: req.headers, body }); }
   catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+  try { const u = new URL(SUPA + req.url); const name = u.pathname.replace(/^\/rest\/v1\//, ""); if (/^rpc\/|^(zwilling|autopilot|netz|vernetzung)/.test(name)) { let code = null; if (a.status >= 400) { try { code = JSON.parse(a.body || "{}").code || null; } catch { code = null; } } RPC_LOG.push({ ms: Date.now(), m: req.method, name, status: a.status, code, body: (body || "").slice(0, 8000) }); } } catch { /* journal du banc seulement */ }   // START-RPC : chaque RPC, statut + code PostgREST
   res.writeHead(a.status, { "content-type": "application/json", ...cors, ...(a.headers || {}) });
   res.end(a.body || "");
 });
@@ -111,6 +115,8 @@ await ctx.routeWebSocket(/.*/, (ws) => {   // temps réel : le join est confirm�
   });
 });
 const page = await ctx.newPage();
+if (flag("konsole")) { page.on("pageerror", (e) => console.error("[pageerror] " + String(e && e.stack || e).slice(0, 600))); page.on("console", (m) => { if (m.type() === "error") console.error("[console.error] " + m.text().slice(0, 400)); }); }   // VITESSE 3 : --konsole
+if (flag("stapel")) { await page.addInitScript(() => { const ap = Node.prototype.appendChild; Node.prototype.appendChild = function (k) { try { const h = k && (k.href || k.src) || ""; if (/geteilt-spaet/.test(h)) console.log("[spaet-stapel] " + h.split("/").pop() + " " + (new Error().stack || "").split("\n").slice(2, 9).join(" | ")); } catch {} return ap.call(this, k); }; }); page.on("console", (m) => { if (m.text().startsWith("[spaet-stapel]")) console.error(m.text().slice(0, 900)); }); }   // VITESSE 3 : qui insère geteilt-spaet
 await page.addInitScript(() => {
   window.__lt = []; window.__lcp = 0; window.__mut = 0;
   const mo = () => { try { new MutationObserver(() => { window.__mut = performance.now(); }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true }); } catch { /* */ } };
@@ -120,6 +126,7 @@ await page.addInitScript(() => {
 });
 const cdp = await ctx.newCDPSession(page);
 await cdp.send("Network.enable");
+if (flag("stapel")) { await cdp.send("Debugger.enable"); await cdp.send("Debugger.setAsyncCallStackDepth", { maxDepth: 32 }); }   // VITESSE 3 : piles asynchrones (qui a lancé la lecture)
 await cdp.send("Network.setCacheDisabled", { cacheDisabled: false });
 if (NETZ === "fast3g") await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 562.5, downloadThroughput: (1474.56 * 1024) / 8, uploadThroughput: (675 * 1024) / 8 });
 if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
@@ -127,7 +134,8 @@ if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
 // journal réseau (horloge du banc, ms)
 const T = () => performance.now();
 const netz = new Map();   // requestId → { url, s, e, b, typ }
-cdp.on("Network.requestWillBeSent", (e) => { if (!netz.has(e.requestId)) netz.set(e.requestId, { url: e.request.url, s: T(), e: -1, b: 0, typ: e.type, m: e.request.method, body: (e.request.postData || "").slice(0, 160) }); });
+const stapel = (ini) => { const f = []; if (ini && ini.url && !(ini.stack && ini.stack.callFrames && ini.stack.callFrames.length)) f.push("@" + String(ini.url).split("/").pop() + ":" + ini.lineNumber + ":" + ini.columnNumber); for (let st = ini && ini.stack; st && f.length < 30; st = st.parent) for (const c of st.callFrames || []) { if (f.length >= 30) break; f.push((c.functionName || "?") + "@" + String(c.url).split("/").pop() + ":" + c.lineNumber + ":" + c.columnNumber); } return f; };   // VITESSE 3 : qui demande
+cdp.on("Network.requestWillBeSent", (e) => { if (!netz.has(e.requestId)) netz.set(e.requestId, { url: e.request.url, s: T(), e: -1, b: 0, typ: e.type, m: e.request.method, body: (e.request.postData || "").slice(0, 160), init: e.initiator && e.initiator.type, stk: stapel(e.initiator) }); });
 cdp.on("Network.loadingFinished", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.b = e.encodedDataLength; } });
 cdp.on("Network.loadingFailed", (e) => { const x = netz.get(e.requestId); if (x) { x.e = T(); x.fehl = true; } });
 const offen = () => [...netz.values()].some((x) => x.e < 0 && !/websocket/i.test(x.typ || ""));
@@ -166,7 +174,7 @@ await page.fill("input[type=password]", PASSWORT);
 const sZeit0 = await seitenZeit();
 if (arg("abdeckung")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.startPreciseCoverage", { callCount: false, detailed: false }); }
 if (arg("profil")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval", { interval: 1000 }); await cdp.send("Profiler.start"); }
-const t0 = T();
+const t0 = T(); const t0Wand = Date.now();   // START-RPC
 await page.evaluate(() => document.querySelector("form button[type=submit]").click());
 let menue = null;
 const bisMenue = T() + 240000;
@@ -175,7 +183,7 @@ while (T() < bisMenue) {
   if (s && !s.boot && s.nav && !(await page.locator("input[type=password]").count())) { menue = T(); break; }
   await new Promise((r) => setTimeout(r, 50));
 }
-const tRuhe = await ruhe(3000);
+const tRuhe = await ruhe(3000); const tRuheWand = Date.now();   // START-RPC
 // --profil <fichier> : profil CPU de la connexion au calme, temps PROPRE par fichier source (sourcemaps du build --sourcemap)
 if (arg("profil")) {
   const { profile } = await cdp.send("Profiler.stop");
@@ -205,17 +213,20 @@ aus.start = { menue_ms: menue ? Math.round(menue - t0) : null, ruhe_ms: Math.rou
   js_kb_bis_menue: kb(bis.filter(istJs)), js_n_bis_menue: bis.filter(istJs).length, req_n_bis_menue: bis.length,
   js_kb_bis_ruhe: kb(fenster(t0, tRuhe).filter(istJs)), req_n_bis_ruhe: fenster(t0, tRuhe).length,
   lange: await lange(sZeit0) };
+aus.start.rpc = RPC_LOG.filter((x) => x.ms >= t0Wand && x.ms <= tRuheWand).map((x) => ({ ...x, ms: x.ms - t0Wand }));   // START-RPC : les RPC du démarrage (connexion → calme), statut et code
 { // fin de la vague de démarrage : le dernier départ de requête avant le premier trou de 5 s (après le menu) — ne dépend
   // pas d'une requête lente restée ouverte (une relecture périodique de 30 s, sous Fast 3G, ne se termine pas toujours)
   const starts = [...netz.values()].map((x) => x.s).filter((x) => x >= (menue ?? t0)).sort((a, b) => a - b);
   let ende = menue ?? t0; for (const x of starts) { if (x - ende > 5000) break; ende = x; }
   aus.start.welle_ende_ms = Math.round(ende - t0);
-  aus.start.req_n_welle = fenster(t0, ende).length; aus.start.js_kb_welle = kb(fenster(t0, ende).filter(istJs)); }
+  aus.start.req_n_welle = fenster(t0, ende).length; aus.start.js_kb_welle = kb(fenster(t0, ende).filter(istJs));
+  aus.start.js_liste = fenster(tNav, ende).filter(istJs).sort((a, b) => a.s - b.s).map((x) => `${Math.round(x.s - t0)} ${Math.round(x.b / 1024)}k ${x.init || "?"} ${new URL(x.url).pathname.replace("/assets/", "")}${flag("stapel") && x.stk && x.stk.length ? " ⟵ " + x.stk.slice(0, 6).join(" ⟵ ") : ""}`); }
 { // les requêtes Supabase du démarrage, par nom (table, rpc, clé app_state) : relectures en double, minuteries
   const n = {}; for (const x of fenster(t0, tRuhe)) if (x.url.startsWith(SUPA)) { const u = new URL(x.url); const k = (u.pathname.replace(/^\/(rest|auth|storage|functions)\/v1\//, "") + (/key=eq\.([^&]+)/.exec(u.search) ? "[" + decodeURIComponent(/key=eq\.([^&]+)/.exec(u.search)[1]) + "]" : "")).slice(0, 80); n[k] = (n[k] || 0) + 1; }
   aus.start.supabase_n = Object.values(n).reduce((a, b) => a + b, 0);
   aus.start.supabase_doppelt = Object.entries(n).filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, c]) => c + "× " + k);
-  aus.start.supabase_alle = Object.keys(n).sort(); }
+  aus.start.supabase_alle = Object.keys(n).sort();
+  aus.start.supabase_detail = fenster(t0, tRuhe).filter((x) => x.url.startsWith(SUPA) && x.m !== "OPTIONS").sort((a, b) => a.s - b.s).map((x) => ({ ms: Math.round(x.s - t0), m: x.m, p: decodeURIComponent(new URL(x.url).pathname + new URL(x.url).search).slice(0, 200), body: x.body, stk: x.stk })); }
 
 // --abdeckung <fichier> : le code chargé jusqu'au calme et JAMAIS exécuté, par fichier source (sourcemaps du build --sourcemap).
 // Une fonction jamais appelée = ses octets « morts au démarrage » ; le corps du module (niveau supérieur) compte comme exécuté.

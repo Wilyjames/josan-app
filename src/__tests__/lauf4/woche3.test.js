@@ -18,7 +18,7 @@
 //  monde VT2609 (les sept Kunden, les deux personnes U310, M15 intact).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, existsSync, mkdtempSync, copyFileSync, rmSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readdirSync, readFileSync, existsSync, mkdtempSync, copyFileSync, rmSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { liesDrehbuch, DREHBUCH_DIR, PROFILE, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -224,7 +224,7 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     const regressions = [], derive = [];
     for (const g of GESTEN.filter((x) => x.tor)) {
       const r = torOrtPruefen(g, signiert);
-      if (r.art === "ok") continue;
+      if (r.art === "ok" || r.art === "paie") continue;   // paie : hors relevé, jamais lue (garde de paie, C 19.12)
       if (r.art === "derive") { derive.push(`${g.id} : ${g.torOrt} devient ${g.torOrt.split(":")[0]}:${r.zeile}`); continue; }
       regressions.push(`${g.id} : ${r.grund || r.art}`);
     }

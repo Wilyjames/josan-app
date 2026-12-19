@@ -1,5 +1,7 @@
 # Planspiel · audit visuel (téléphone et bureau) — PLANSPIEL-3, 19.12.2026
 
+> Les captures (`captures/*.jpg`, ~25 Mo) et `befunde.json` ne sont PAS dans le dépôt (ordre COORD 19.12 07:07 / 07:14) : ils restent chez PLANSPIEL-3 ; `node scripts/planspiel-1219/visuel-390.mjs` les refait. Chiffres clés : `PLANSPIEL-VISUEL-390-ZAHLEN.md`.
+
 > Généré par `scripts/planspiel-1219/visuel-390.mjs` (ne pas éditer à la main). Ordre de COORD 01:33.
 
 Build mesuré : **ce dépôt** · clés : carte read_from de prod `ist-prod-1219-0050.json` + 7 clés allumées à 01:40 (en prod, les intérieurs « innen » sont AUS : une ouverture montre la fiche de prod).

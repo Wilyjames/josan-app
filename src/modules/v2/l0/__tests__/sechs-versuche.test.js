@@ -1,5 +1,6 @@
 // ============================================================
 //  V2 · L0 (R-A, 16.12.2026) — LES SIX ESSAIS DU CONCEPT (ch. 03.3), REJOUÉS SUR DONNÉES FICTIVES.
+//  concept 3.3 (les six essais de la recette) — rejoués ici ; cité pour le registre (C2-MODELL, 19.12.2026).
 //  Pour chaque essai :
 //   ① AUS — le VRAI code avec les clés hotfix 1215 éteintes : le défaut d'ORIGINE, ligne citée. Ce n'est PAS l'état de prod :
 //      en prod (carte du 16.12 00:37Z) ces clés sont AN, correctif actif ;
@@ -73,6 +74,7 @@ describe("a · ein Agent doppelt gezählt (R01, R37–R39)", () => {
     const r = postenEinmal([post("A1", "A", "SI"), post("B1", "B", "SA")], [{ id: "X", funktionen: ["SI", "SA"] }]);
     expect(r.fehlen).toBe(1);
   });
+  // concept 19.3 : l'agent partagé entre deux chantiers est identifié ; même résultat si l'on inverse les chantiers
   it("② L0 R38 : Y nur SI dazu → Y auf A, X auf B ; Reihenfolge der Eingaben egal", () => {
     const P = [post("A1", "A", "SI"), post("B1", "B", "SA")];
     const K = [{ id: "X", funktionen: ["SI", "SA"] }, { id: "Y", funktionen: ["SI"] }];

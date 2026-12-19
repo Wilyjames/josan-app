@@ -33,7 +33,7 @@ import { buildICSWecker, funktionAnzeige, geplanteSchicht, isAbsent, nextShifts,
 import { abschlussRepository } from "../abschluss/repository.js";
 import GanzeWocheLeiste from "../bestaetigung/components/GanzeWocheLeiste.jsx";
 import SchichtBestaetigung, { SPERRE as BST_SPERRE } from "../bestaetigung/components/SchichtBestaetigung.jsx";
-import { useBestaetigung } from "../bestaetigung/hooks.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { istMeineSchicht } from "../einsatzsteuerung/meineSchicht.js";
+import { useBestaetigung } from "../bestaetigung/hooks.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { istMeineSchicht } from "../einsatzsteuerung/meineSchicht.js"; import { nurIchAn, meineId, eigeneEinsaetze } from "../maHeute/nurIch1219.js";   /* I157c (19.12) */
 import { selbstAntwortErlaubt, wKey } from "../bestaetigung/logic.js"; import { antwortFehlerMeldung, wocheFehlerMeldung, antwortGehalten, gehaltenChatzeileAn } from "../bestaetigung/kollisionGehalten.js";
 import { CONF2_KEY } from "../bestaetigung/repository.js";
 import { istAbweichung, istMeldung } from "../durchfuehrung/differenz.js";
@@ -203,7 +203,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // Schichten. Même asymétrie : `e.name` vient de la cellule (déjà `clean`),
   // `name` des Stammdaten (brut). Le banc n'aurait pas suffi — c'est le
   // rejeu à l'écran qui a montré que la famille n'était pas refermée.
-  const eins=useMemo(()=>all.filter(e=>maeClientAn()?istMeineSchicht(e,me,name):gleicherName(e.name,name)),[all,name,me]);   // LAUF 4 · D3 : maId d abord, nom sinon ; D5 (39) : sous mae:client
+  const eins=useMemo(()=>all.filter(e=>nurIchAn()?gleicherName(e.name,name)&&meineId(e.maId,me&&me.id):maeClientAn()?istMeineSchicht(e,me,name):gleicherName(e.name,name)),[all,name,me]);   /* I157c (ma:sicht_nur_ich_1219, AUS = rien) : AN, une case sans maId n est jamais la mienne */   // LAUF 4 · D3 : maId d abord, nom sinon ; D5 (39) : sous mae:client
   // ============================================================
   //  29.09.2026 · Z4 — SUIS-JE SAKRA AUJOURD'HUI, ET SUR QUEL CHANTIER ?
   //
@@ -334,7 +334,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
   const key=week?wKey(week.tag,name):"";
   const total=eins.filter(e=>geplanteSchicht(e)&&(e.wirk.zaehlt||!istGeleistet({...e,date:dayDate(week.monday,e.tag)},new Date()))).reduce((s,e)=>s+e.net,0); /* W3 : « 1 Einsätze · 0:00 h » — une Schicht encore à confirmer reste PLANIFIÉE (woche.js:1066) ; la paie, elle, ne lit pas ce compteur */
-  const upcoming=useMemo(()=>nextShifts(data,name).filter(s=>!(abs&&isAbsent(abs,name,dayDate(s.monday,s.tag)))),[data,name,abs]);   // AUD-D06-G2-007 : un jour d'absence accordée n'est pas « nächste Schicht »
+  const upcoming=useMemo(()=>eigeneEinsaetze(nextShifts(data,name).filter(s=>!(abs&&isAbsent(abs,name,dayDate(s.monday,s.tag)))),me&&me.id),[data,name,abs,me]);   /* I157c : AN, idem pour « nächste Schicht » */   // AUD-D06-G2-007 : un jour d'absence accordée n'est pas « nächste Schicht »
   const next=upcoming[0];const now=new Date();
   // n°303 : même famille que les DEUX gardes existantes (`🔔 BENACHRICHTIGUNGEN`
   // et `✱ Passwort ändern`, absentes sous `viewAs`) — la permission demandée

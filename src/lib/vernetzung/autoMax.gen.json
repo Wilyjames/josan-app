@@ -1064,19 +1064,19 @@
   },
   "D2.bautagebuch.freigabe": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 2,
    "gesten": 2,
    "paie": false
   },
   "D2.dokumentation.erstellenSenden": {
    "domaene": "projekte",
-   "deckel": 3,
+   "deckel": 2,
    "gesten": 2,
    "paie": false
   },
   "D2.dokumentation.monatArchiv": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 2,
    "gesten": 2,
    "paie": true
   },
@@ -1124,7 +1124,7 @@
   },
   "D2.ln.nachtragAbrechnen": {
    "domaene": "ln",
-   "deckel": 3,
+   "deckel": 2,
    "gesten": 1,
    "paie": false
   },
@@ -1226,25 +1226,25 @@
   },
   "D2.projektierung.pflege": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 2,
    "gesten": 2,
    "paie": false
   },
   "D2.projektierung.planErneuern": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 2,
    "gesten": 1,
    "paie": false
   },
   "D2.projektierung.planLesen": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 2,
    "gesten": 2,
    "paie": false
   },
   "D2.projektierung.pruefung": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 2,
    "gesten": 2,
    "paie": false
   },
@@ -1256,7 +1256,7 @@
   },
   "D2.projektierung.tafelAufgaben": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 2,
    "gesten": 1,
    "paie": false
   },
@@ -3277,7 +3277,7 @@
   },
   "projekte.ablauf.nachtragKreislauf": {
    "domaene": "projekte",
-   "deckel": 4,
+   "deckel": 2,
    "gesten": 5,
    "paie": false
   },

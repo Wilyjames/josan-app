@@ -90,3 +90,13 @@ concept lui-même), plus trois termes du code (Segment, Nacht(D), Verdikt). Chaq
 | **G5** | Soll / Ist : dire « Zeitraum / Quelle nicht angegeben » quand `messwert` est créé sans `fenster` / `quelle` (sans refuser : additif). | l. 1498 | 1 Std. |
 | **G6** | Mémoire (A9) : ajouter la ville / le lieu d'habitation aux clés interdites du dossier stocké (`ort`, `stadt`, `wohnort`, `plz`). | l. 1490 | 0,5 Std., 1 migration (redéfinit `v2_dossier_verbotene_schluessel`) |
 | — | Les BESOIN de F7 (prix de référence, champ « commande ferme », validation « indivisible », profils autorisant une exception, table `erstesBild`, allumage F6) : inchangés, à la coordination 1 et au Chef. | l. 1482-1491 | — |
+
+## Suite (18.12, ordre COORD 21:55) — lots G livrés sur `reprise/audit-19-g-1218`
+| Lot | Livré | Clé | Migration | Banc (UTC + Berlin) |
+|---|---|---|---|---|
+| **G6** | Aucun lieu de VIE d'un Mitarbeiter (wohnort, anschrift…) dans un dossier stocké ; le lieu d'une Baustelle reste permis. | `v2audit:g6_wohnort_1218` | 20261218540000 (redéfinit `v2_dossier_verbotene_schluessel`, inverse = corps de 490000) | `audit-g6-wohnort-pglite` 3, `audit-g6-wohnort` 2 |
+| **G3** | La mesure du résultat (population, période, résultat, source) reliée au dossier : ajoutée, jamais réécrite ; seulement une décision exécutée ; « Getan · gemessen: … » / « Ergebnis nicht gemessen » ; bouton « Ergebnis erfassen ». | `v2audit:g3_messung_1218` | 20261218540100 (table `zwilling_entscheidung_messungen`, 2 RPC) | `audit-g3-messung-pglite` 3, `audit-g3-messung` 5 |
+| **G1** | Pas de recâblage des moteurs aktiviert : un banc de cohérence confronte chaque valeur d'`ARBITRAGE` au code qui l'applique (indivisible, heures fermes, maxAlter, prix ; `erstesBild` lu par aucun écran). | — | — | `zeit/__tests__/audit-19-g` (G1 : 5) |
+| **G2** | Pointeurs corrigés : LV → `modell/lv.js#pruefeLvPosition`, Verlauf → `dossier/entscheidung.js#uebergang`, Resilienz → `resilienz/fragilitaet.js#entfernen`. **Gardés** (aucun code V2 ne porte ce sens, le réseau est hors V2) : Netz / Abläufe / Ketten, Projektierung. | — | — | `audit-19-g` (G2 : 1), `zeit.test.js` (existence) |
+| **G4** | Fonction voisine pure `personentagStunde(r)` : `stundeGeprueft: false`, « Uhrzeit nicht geprüft » ; `gemeinsameTage` rend le même objet qu'avant, à l'octet (ordre COORD 22:16). | — | — | `audit-19-g` (G4 : 1), `l0/sechs-versuche` |
+| **G5** | `messwertLuecken(m)` (pur, additif) dit « Zeitraum » / « Quelle » non dits ; `messwert` inchangé (ses objets sont comparés dans des dizaines de bancs). Branchement à l'écran : hors lot. | — | — | `audit-19-g` (G5 : 1) |

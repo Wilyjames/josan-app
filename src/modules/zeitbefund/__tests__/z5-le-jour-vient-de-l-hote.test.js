@@ -19,7 +19,7 @@
 //     se tait au lieu de montrer la journée d'un autre.
 
 import { test, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { execSync } from "node:child_process";
 import { sichtHindernis, zeilenAus, SAKRA_OHNE_TAG }
   from "../zeiterfassung.js";

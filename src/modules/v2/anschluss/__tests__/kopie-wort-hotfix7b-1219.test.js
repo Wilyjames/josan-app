@@ -16,7 +16,7 @@ import { echterVergleich, _laufLeeren } from "../echt.js";
 import { alsProfil } from "./_rechte.js";
 alsProfil("chefin");   // comme lot5 : le filtre de droits du profil courant (GF)
 
-const KOPIE_WORT = /(?<![\p{L}])Kopie(?![\p{L}])/u;
+const KOPIE_WORT = /(^|[^\p{L}])Kopie(?![\p{L}])/u;
 const karte = (echt) => schalterLeserSetzen(() => ({ [V2_ASSISTENT]: "an", ...(echt ? { [V2_ECHTE_DATEN]: "an" } : {}) }));
 afterEach(() => { schalterLeserSetzen(null); _appStandLeeren(); _laufLeeren(); });
 const MITTWOCH_NEIN = () => { const s = echtStand(); for (const [id, t] of Object.entries(s.verf)) if (id !== "e04") t["2026-12-16"] = "nein"; return s; };

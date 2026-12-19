@@ -1,5 +1,5 @@
 // B3 (17.12) — banc de cohérence du CATALOGUE UNIQUE (docs/ablaeufe-1217/KATALOG.json).
-import { test } from "node:test";
+import { test } from "vitest";   // C24 : la suite du dépôt est vitest (node:test y donnait « No test suite found »)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";

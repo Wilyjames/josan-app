@@ -11,7 +11,7 @@
 //  PUR : importe seulement le kern et l0.
 // ============================================================
 import { verdikt, stabileId } from "../kern/verdikt.js";
-import { messwert, anteil } from "../l0/messung.js";
+import { messwert, anteil } from "../l0/messung.js";   import { schlussVeraltetAn, schluesseNachZustand } from "./schlussFolge.js";   // A16 · fix:schluss_veraltet_1219 (AUS : comme avant)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -63,11 +63,11 @@ export function bestaetigungsLuecke(schichten = [], { tag = "" } = {}) {
  * @param machbarkeit  { offen, machbar }                     contrôle bloc par bloc
  * @param gemeinsam    résultat l0 postenEinmal | null         contrôle commun (si lancé)
  */
-export function deckungUndMachbarkeit({ deckung, machbarkeit, gemeinsam = null }) {
+export function deckungUndMachbarkeit({ deckung, machbarkeit, gemeinsam = null, paar = null, readFrom = null }) {   // A50 (fix:v2_fermeture_1219 AN) : « noch offen » seulement si paar === false
   const zeilen = [
     { key: "deckung", satz: `${deckung.personentageFehlen} Personentage fehlen rechnerisch · KW ${deckung.kw} · nach Funktion`,
       misst: "Fehlende Personentage je Funktion gegen die bekannte Kapazität", fehlt: "Uhrzeiten, gemeinsame Identität mehrfach qualifizierter Personen, Verfügbarkeitstage" },
-    { key: "machbarkeit", satz: `${machbarkeit.offen} offene Stellen einzeln geprüft${gemeinsam ? "" : " · gemeinsame Besetzung noch offen"}`,
+    { key: "machbarkeit", satz: `${machbarkeit.offen} offene Stellen einzeln geprüft${gemeinsam ? "" : !(readFrom && readFrom["fix:v2_fermeture_1219"] === "an") || paar === false ? " · gemeinsame Besetzung noch offen" : paar === true ? " · Ergebnis der gemeinsamen Prüfung nicht gelesen" : " · gemeinsame Prüfung nicht gelesen"}`,
       misst: "Prüfung je Baustelle und Tag; ein Block kann mehrere Posten haben", fehlt: "eine gleichzeitige Lösung mit Mitteln und Bestätigungen" },
   ];
   if (gemeinsam) zeilen.push({ key: "gemeinsam", satz: `${gemeinsam.gedeckt} von ${gemeinsam.posten} Posten gemeinsam besetzbar · ${gemeinsam.fehlen} fehlen`, misst: "Eine Person, ein Posten je Zeitfenster, alle Funktionen", fehlt: gemeinsam.vollstaendig ? "" : "Suche abgebrochen" });
@@ -86,7 +86,7 @@ export function vergleichBericht({ neuBerechnet = [], unveraendert = [], quellen
 }
 
 /** 2.5 · chaque conclusion dit ses sources ; une source non lue la met en attente. */
-export function abhaengigeSchluesse(schluesse = [], quellen = {}) {
+export function abhaengigeSchluesse(schluesse = [], quellen = {}, { readFrom = null } = {}) {   if (schlussVeraltetAn(readFrom)) return schluesseNachZustand(schluesse, quellen);   // A16 : la règle 13.3 (veraltet + fest → ungültig)
   return schluesse.map((s) => {
     const fehlt = (s.braucht || []).filter((q) => quellen[q] !== "gelesen");
     return { ...s, stand: fehlt.length ? "wartet" : "gilt", text: fehlt.length ? `wartet auf: ${fehlt.join(", ")} (nicht gelesen)` : txt(s.text) };

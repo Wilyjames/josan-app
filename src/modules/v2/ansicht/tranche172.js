@@ -13,7 +13,7 @@
 //  Rien n'est écrit : `kopie: true`, `schreibt: false` ; aucun message, aucune affectation réelle (17.2 point 7).
 // ============================================================
 import { koennenTeilen, mitVerstaerkung } from "../personal/fragen.js";
-import { schichtSegment, stundenText as std } from "../kern/index.js";
+import { schichtSegment, stundenText as std } from "../kern/zeit.js";
 
 export const SZENARIEN = Object.freeze([
   { key: "normal", text: "Wie oben" },

@@ -13,3 +13,16 @@ de résistance, chronologie, données de l'écran 16 h 40), §11.1–11.3 (respo
 passation et retour). Tout est calculé sur copie : rien n'est écrit, envoyé, réservé ni confirmé.
 
 **Aucune UI** tant que la Chefin n'a pas validé la maquette. Rapport : `docs/v2-1216/rapports/R-B.md` (vague 2).
+
+## Voreinstellung (§2bis, compte 2, C2-EINSTELLEN-A, 19.12.2026)
+**Empfehlung: an** — tous les réglages de ce moteur ont une valeur par défaut réelle ; fichier voisin `src/modules/v2/szenario/voreinstellung.js`
+(enveloppe `planeVergleichenEingestellt`). Une valeur donnée par l'appelant garde l'ancien résultat exact ; clé AUS → aucun fichier de l'app
+n'importe ce fichier (banc `szenario/__tests__/voreinstellung-1219.test.js`, concept 9.3).
+
+| Réglage | Valeur | Source |
+|---|---|---|
+| Référence des plans (`planeVergleichen`) | P0 | `szenario/krise.js:123` (stresstest) ; concept 9.3 « P0 · Maintenir A et B » |
+| Première échéance à risque du justificatif | début de la vacation | `szenario/nachweis.js:64` (déjà réglé) ; concept 7.9 |
+| Week-end dans `termineAusFenster` | non | `szenario/neueBaustelle.js:23` (déjà réglé) |
+
+Signal : aucun nouveau (le « Nachweis neu prüfen » est le lot C2-SIGNALE). Lohn/Projekte : manuell, auf Wunsch des Chefs.

@@ -14,7 +14,7 @@ import { heuteIso } from "../../lib/dates.js";
 import { adresseBauen, maAdresseBauen } from "../../lib/navigation/adresse.js";
 import { kontenAusCache, kontenMerken } from "../../lib/kontenCache.js";
 import { ketteBauen } from "./kette.js";
-import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js"; import { maLaedt, maChip } from "../../lib/hotfixChiffresZwilling1215.js"; import { maMindestensAn, maGefallen, mindWert } from "../../lib/hotfixMaMindestens1216.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-07 ; AUS : les pastilles d'hier)
+import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js"; import { maLaedt, maChip } from "../../lib/hotfixChiffresZwilling1215.js"; import { maMindestensAn, maGefallen, mindWert } from "../../lib/hotfixMaMindestens1216.js"; import { ficheUngelesen, nullChip, nullZahl } from "../../lib/fixNullStatt01218.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-07 ; AUS : les pastilles d'hier)
 
 export const ZWMA_CSS = `
 .zwma{color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
@@ -117,15 +117,15 @@ export function ZwillingMaDarstellung({ kette: roh, sicht = "ma", titel, satz, o
         {satz ? <p>{tt(satz)}</p> : null}
       </header>
       <ul className="zwma-chips" aria-label={tt("Überblick")}>
-        <li className={`zwma-chip ${z.beiDir ? "zwma-ton-orange" : ""}`}>{maMindestensAn() && sicht === "ma" && kette !== roh && !maLaedt(roh) && maGefallen(roh) > 0 ? <>{mindWert(z.beiDir, true)} {tt("bei dir")}</> : maChip(<>{z.beiDir} {tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter")}</>, tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0)}</li>
-        <li className="zwma-chip">{maMindestensAn() && sicht === "ma" && kette !== roh && !maLaedt(roh) && maGefallen(roh) > 0 ? <>{mindWert(z.beimBuero, true)} {tt("beim Büro")}</> : maChip(<>{z.beimBuero} {tt("beim Büro")}</>, tt("beim Büro"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0)}</li>
+        <li className={`zwma-chip ${z.beiDir ? "zwma-ton-orange" : ""}`}>{maMindestensAn() && sicht === "ma" && kette !== roh && !maLaedt(roh) && maGefallen(roh) > 0 ? <>{mindWert(z.beiDir, true)} {tt("bei dir")}</> : nullChip(maChip(<>{z.beiDir} {tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter")}</>, tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0), tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter"), sicht === "buero" ? ficheUngelesen(roh) : 0)}</li>
+        <li className="zwma-chip">{maMindestensAn() && sicht === "ma" && kette !== roh && !maLaedt(roh) && maGefallen(roh) > 0 ? <>{mindWert(z.beimBuero, true)} {tt("beim Büro")}</> : nullChip(maChip(<>{z.beimBuero} {tt("beim Büro")}</>, tt("beim Büro"), sicht === "ma" && kette !== roh ? maLaedt(roh) : 0), tt("beim Büro"), sicht === "buero" ? ficheUngelesen(roh) : 0)}</li>
         {z.blockiert ? <li className="zwma-chip zwma-ton-rot">{z.blockiert} {tt("blockiert")}</li> : null}
         {z.nichtLesbar.length ? <li className="zwma-chip zwma-ton-grau">{z.nichtLesbar.length} {tt("nicht lesbar")}</li> : null}
-        {sicht === "buero" ? <li className={`zwma-chip ${z.rot ? "zwma-ton-rot" : z.orange ? "zwma-ton-orange" : "zwma-ton-gruen"}`}>{z.rot + z.orange} {tt("Kettenbrüche")}</li> : null}
+        {sicht === "buero" ? <li className={`zwma-chip ${z.rot ? "zwma-ton-rot" : z.orange ? "zwma-ton-orange" : "zwma-ton-gruen"}`}>{nullChip(<>{z.rot + z.orange} {tt("Kettenbrüche")}</>, tt("Kettenbrüche"), ficheUngelesen(roh))}</li> : null}
       </ul>
       {sicht === "buero" ? (
         <section className="zwma-karte" data-bereich="brueche" aria-label={tt("Kettenbrüche")}>
-          <h3>{tt("Kettenbrüche")}<span className="zwma-zahl">{kette.brueche.length}</span></h3>
+          <h3>{tt("Kettenbrüche")}<span className="zwma-zahl">{nullZahl(kette.brueche.length, ficheUngelesen(roh))}</span></h3>
           {!kette.brueche.length ? <p className="zwma-leise">{tt("Kein Kettenbruch in den lesbaren Quellen.")}</p> : (
             <ul className="zwma-liste">{kette.brueche.map((b) => (
               <li key={b.id} className={`zwma-bruch zwma-ton-${b.stufe}`} data-bruch={b.id} data-stufe={b.stufe}><b>{b.stufe === "rot" ? tt("Rot") : tt("Orange")}</b><span>{b.satz}</span></li>

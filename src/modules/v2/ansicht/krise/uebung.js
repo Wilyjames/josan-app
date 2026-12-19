@@ -6,7 +6,7 @@
 //  rien de ceci n'est montré. Aucune réservation, aucun envoi, aucune écriture : `schreibt: false`. PUR.
 // ============================================================
 import { guenstigsterPlan, planBild, planeVergleichen, chronik, entscheidungsBild, ablehnen } from "../../szenario/krise.js";
-import { kriseWelt, OPTIONEN } from "../kriseWelt.js";
+import { kriseWelt, OPTIONEN } from "../kriseWelt.js"; import { NAME as OPTION_NAME } from "./sprache.js";   /* fenêtre C lot LANGUE : « Mietwagen V-L erhalten. » */
 
 export const PREISQUELLE = "Beispielpreise aus dem Konzept (Testdaten), keine Preise aus der App";
 const PREIS = Object.freeze({ "E-A": 320, "E-B": 400, "V-L": 90, "Bett-C": 55 });
@@ -105,7 +105,7 @@ const TEXT = {
   stoerungen: () => "Ein Dossier für die Entscheidung, mit vier getrennten Ereignissen als Quelle.",
   varianten: (v) => `Drei Pläne gerechnet: ${v.text}. P1 ist der günstigste mit C. Nichts ist gebucht.`,
   entscheidung: () => "P1 unter Bedingungen gewählt: jede Zusage hat eine verantwortliche Stelle und eine Frist; der Rückfall P0 ist erlaubt.",
-  bestaetigt: (v, e) => (e.option === "E-A" ? "Zusage von E-A erfasst. Die Bestätigungspflicht ist nur für diesen Posten erfüllt; die anderen Prüfungen bleiben offen." : `${e.option} erhalten.`),
+  bestaetigt: (v, e) => (e.option === "E-A" ? "Zusage von E-A erfasst. Die Bestätigungspflicht ist nur für diesen Posten erfüllt; die anderen Prüfungen bleiben offen." : `${OPTION_NAME[e.option] || e.option} erhalten.`),
   gescheitert: () => "Mietwagen erhalten, Bett C gescheitert: der Teilstand ist sichtbar. Vor einem Rückzug die Stornogebühren des Mietwagens prüfen.",
   angebot: (v, e) => `Neues Angebot für Bett C: ${e.betrag} € statt ${ANGEBOT.vorher} €. Abweichung und Freigabe werden vor jedem weiteren Schritt gezeigt.`,
   alle_bestaetigt: () => "Das Team ist bereit. Die Nacht und der Nachweis bleiben zu beobachten: eine Handlung ist noch kein Ergebnis.",

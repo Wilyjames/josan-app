@@ -17,3 +17,11 @@ Sur l'état de référence FICTIF (`kriseWelt.js`), bandeaux « Simulation · ke
   EXISTANTS de l'Unterkunft (`suchLinks`, `suchFiche`), chargés seulement au clic (import dynamique). Josan ne réserve jamais.
 
 Rien n'est écrit ni envoyé. Paie : rien lu.
+
+## Einstellung (plan 1217, compte 2 §2bis — C2-KRISE, concept 9.1–9.3)
+**Empfehlung: an** — Nichts ist vom Benutzer einzustellen ; jede Vorgabe steht im Code, mit Quelle :
+- Ausgangslage : die fiktive Übung aus concept 9.1 (`src/modules/v2/ansicht/kriseWelt.js`), Nacht Mo 14.12. 22:00 → Di 06:00, je Posten 8 Std., Team R + SI unteilbar.
+- Vergleichsbasis : P0 (A und B halten) — concept 9.3 « Écart contre P0 » ; die 320 € für A+B werden C nicht doppelt angerechnet.
+- Bett C : 1 sicher, 1 « zu bestätigen » — concept 9.1 ; keine Nacht wird aus den Schichtzeiten abgeleitet.
+- Signale : keine (nur Anzeige auf der Kopie) ; kein Eintrag in `signalPlan.js` nötig.
+- Lohn/Projekte : manuell, auf Wunsch des Chefs — kein Lohn gelesen ; Annahme oder Ablehnung von C bleibt eine Entscheidung von Hand.

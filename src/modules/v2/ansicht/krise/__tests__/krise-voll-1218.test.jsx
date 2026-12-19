@@ -56,7 +56,7 @@ describe("16 h 40 · les chiffres du concept, calculés par les moteurs (aucun c
 describe("16 h 40 · l'écran", () => {
   it("rendu : titre, Simulation, prix dits « Testdaten », trois colonnes, double coût, quatre commandes ; « nicht gemessen » par défaut", () => {
     const html = r(h(Krise1640));
-    for (const t of ["A und B bleiben geschützt. Für C fehlt noch: Bett-C und eine neue Freigabe.", "Simulation · keine Änderungen am Einsatzplan", PREISQUELLE,
+    for (const t of ["A und B bleiben geschützt. Für C fehlt noch: ein Bett und eine neue Freigabe.", "Simulation · keine Änderungen am Einsatzplan", PREISQUELLE,
       "Schon erreicht", "Offen", "Rückzug jetzt", "48 Std.", "480 €", "+160 €", "+15 €", "Freigabe 470 € um 10 € überschritten", "Jetzt noch vermeidbar", "nicht gemessen",
       ...BEFEHLE.map((b) => b.text)]) expect(html).toContain(t);
     expect(html).toContain('aria-pressed="true" data-storno="unbekannt"');

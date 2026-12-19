@@ -18,7 +18,7 @@ import path from "node:path";
 import process from "node:process";
 import { css } from "../../../../../styles.js";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
-import { chromiumOeffnen } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, einSkript } from "../../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 // L'assemblage du banc commun (_chromium.buendeln), avec UNE différence : le pont de la vernetzung (lib/vernetzung/pont.js,
 // chargé par import() depuis pontHoerer.js, que verlauf.js tire depuis la pose k) est remplacé par un module vide ; sa clé
@@ -29,15 +29,13 @@ async function buendeln(quelle) {
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   try {
-    const b = await rolldown({
+    return await einSkript((zusatz) => rolldown({   // D3 19.12 (C) : les import() laissés à part (src/supabase.js → appTor, v2Zufuhr.js, unterkunft/entscheidung.js depuis A61) redeviennent statiques, l'IIFE reste d'un morceau
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
       plugins: [{ name: "leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-        resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }],
+        resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
-    });
-    const { output } = await b.generate({ format: "iife", codeSplitting: false, inlineDynamicImports: true });
-    return output[0].code;
+    }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 import { ZP_CSS } from "../../../../zwillingRegler/premium/stil.js";
@@ -67,7 +65,7 @@ import { referenzVerdikte } from "src/modules/v2/ansicht/tranche172.js";
 window.__ids = referenzVerdikte().map((v) => v.id);
 const DATEN = { heute: "2026-12-14", vertretung: { ich_vertrete: [{ funktion_id: "unterkunft", funktion: "Unterkunft", datum: "2026-12-14", titular: "Titular U" }], mich_vertreten: [] } };
 window.__zeigen = (szene) => {
-  const karte = { "concept:v2_ecran_mz_1217": "an", "concept:v2_libellen_1218": "an", "zwilling:mein_fokus_1208": "an", ...(szene === "echt" ? { "concept:v2_echte_daten_1217": "an" } : {}) };
+  const karte = { "concept:v2_ecran_mz_1217": "an", "concept:v2_libellen_1218": "an", "zwilling:mein_fokus_1208": "an", ...(szene === "echt" ? { "concept:v2_echte_daten_1217": "an" } : { "concept:v2_echte_daten_1217": "aus" /* KOPIE-BANK (V2-RECETTE 19.12) : scène copie → echte_daten figée AUS */ }) };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const w = document.getElementById("wurzel");
   if (window.__root) window.__root.unmount();

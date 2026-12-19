@@ -8,10 +8,11 @@
 //  transformation JSX que l'app), le pose dans une page vide et rend la page.
 //  Le réseau est coupé (aucune requête ne sort). Sans Chromium (et seulement alors), `grund` le dit et le banc se tait.
 // ============================================================
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
+import { buendeln } from "../mod-gemeinsam-1111/_chromium.js";
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ROOT = path.resolve(SRC, "..");
@@ -24,17 +25,13 @@ export async function buehne(quelle) {
   const cache = path.join(ROOT, "node_modules", ".cache"); mkdirSync(cache, { recursive: true });
   const ordner = mkdtempSync(path.join(cache, "parcours093-"));
   try {
-    const { build } = await import("vite");
     const { chromium } = await import("playwright");
-    const entree = path.join(ordner, "entree.jsx");
-    writeFileSync(entree, quelle.replaceAll("@src/", SRC.split(path.sep).join("/") + "/"));
     // Sous vitest NODE_ENV vaut « test » : le JSX sortirait en runtime de dev face à un React de prod.
     const vorher = process.env.NODE_ENV; process.env.NODE_ENV = "production";
-    const r = await build({ configFile: false, root: ROOT, logLevel: "silent", mode: "production",
-      define: { "process.env.NODE_ENV": '"production"' },
-      build: { write: false, minify: false, lib: { entry: entree, formats: ["iife"], name: "Buehne" } } })
-      .finally(() => { if (vorher === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = vorher; });
-    const code = (Array.isArray(r) ? r[0] : r).output[0].code;
+    // D3 19.12 (C) : vite 8 lib iife (rolldown 1.1.5) laisse des import() à part → « IIFE not supported for code-splitting builds »
+    // (rouge déjà avant A61). L'assemblage du banc commun (_chromium.js buendeln : rolldown + einSkript, un seul morceau) le remplace ;
+    // un assemblage impossible y lève dans la page, jamais un vert. `build` (vite) n'est plus appelé.
+    const code = await buendeln(quelle.replaceAll("@src/", "src/")).finally(() => { if (vorher === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = vorher; });
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
     await ctx.route(/^https?:\/\//, (rt) => rt.abort());

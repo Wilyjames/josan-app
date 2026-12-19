@@ -16,7 +16,7 @@
 //  Rien n'est écrit, rien n'est annulé : une opération déjà confirmée reste (T-A `behalten`). PUR.
 // ============================================================
 import { vorAnwendung } from "../ausfuehrung/vorpruefung.js";
-import { ueberlappt, fnv64, tagVon } from "../kern/index.js";
+import { ueberlappt, tagVon } from "../kern/zeit.js"; import { fnv64 } from "../kern/verdikt.js";
 import { fingerabdruck, stabilesJson } from "./fingerabdruck.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();

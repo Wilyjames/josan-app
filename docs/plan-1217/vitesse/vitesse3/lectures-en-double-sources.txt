@@ -1,0 +1,48 @@
+31× app_state   (ms 355,386,386,386,1366,1380,1507,1507,1602,1761,1923,1923,1923,1925,2402,2497,2572,2579,2607,2621,2697,2817,3002,3083,3550,3606,3636,3823,4705,4921,5192)
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/demo/global.js:63 ⟵ src/lib/ladeplan.js:287
+      18× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/legacy/App.jsx:1517 ⟵ src/lib/ladeplan.js:232
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/unterkunft/repository.js:143 ⟵ src/modules/unterkunft/components/UnterkunftWaechter.jsx:84
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/lib/fotoLader.js:57 ⟵ src/legacy/App.jsx:942
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/unterkunft/repository.js:2057 ⟵ src/modules/unterkunft/repository.js:2087
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/fuhrpark/repository.js:2044 ⟵ src/modules/fuhrpark/repository.js:226
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/notifications/repository.js:1025 ⟵ src/modules/notifications/repository.js:2048
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/lib/verlauf.js:948 ⟵ src/lib/verlauf.js:1317
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/zwillingRegler/conceptReste/laden.js:41 ⟵ src/modules/zwillingRegler/conceptReste/laden.js:48
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/unterkunft/repository.js:2057 ⟵ src/modules/unterkunft/repository.js:2061
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/lib/dokument/ablage.js:204 ⟵ src/lib/dokument/ablage.js:664
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/notifications/repository.js:978 ⟵ src/modules/notifications/repository.js:1015
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/notifications/repository.js:472 ⟵ src/modules/notifications/repository.js:1957
+14× app_state[state:eventlog]   (ms 3083,3549,3606,3664,5192,5477,6125,6263,6308,6323,6348,6392,6407,6439)
+      4× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/lib/verlauf.js:522 ⟵ src/lib/kvSperre.js:43
+      7× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+      3× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/lib/verlauf.js:948 ⟵ src/lib/verlauf.js:1317
+8× rpc/kv_zeilen_lesen {"p_keys":["state:notifv2"]}   (ms 1366,1788,2402,2621,2697,3823,4705,5192)
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/unterkunft/repository.js:143 ⟵ src/modules/unterkunft/components/UnterkunftWaechter.jsx:84
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/fuhrpark/repository.js:2044 ⟵ src/modules/fuhrpark/repository.js:226
+      2× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/notifications/repository.js:1025 ⟵ src/modules/notifications/repository.js:2048
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/unterkunft/repository.js:2057 ⟵ src/modules/unterkunft/repository.js:2061
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/lib/dokument/ablage.js:204 ⟵ src/lib/dokument/ablage.js:664
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/notifications/repository.js:978 ⟵ src/modules/notifications/repository.js:1015
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/notifications/repository.js:472 ⟵ src/modules/notifications/repository.js:1957
+8× app_state[state:eventlog_stand]   (ms 2833,3191,3643,4921,5642,6275,6334,6403)
+      8× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/lib/verlauf.js:398 ⟵ src/lib/verlauf.js:555
+4× plan_wochen   (ms 369,1536,3007,3264)
+      4× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+4× app_state[state:dokumente]   (ms 1297,3640,5866,6149)
+      4× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+2× role_permissions   (ms 128,128)
+      2× src/data/leseReprise.js:42 ⟵ src/modules/dispoteam/teamBuendel.js:135
+2× rpc/zwilling_fristen_wirksam {}   (ms 1356,1551)
+      2× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+2× rpc/zwilling_fakten_lesen {}   (ms 1487,2225)
+      2× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+2× rpc/zwilling_soll_lesen {}   (ms 1551,3001)
+      2× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+2× app_state[state:smart-bilanz]   (ms 2225,3074)
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/smart/bilanzRepository.js:54 ⟵ src/lib/kvSperre.js:43
+      1× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/modules/smart/bilanzRepository.js:45 ⟵ src/modules/smart/hooks.js:45
+2× rpc/plan_wochen_lesen {"p_tags":["30.11-06.12.26","07.12-13.12.26","14.12-20.12.26   (ms 2232,2232)
+      2× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135
+2× app_state[plan:index]   (ms 3007,3251)
+      2× src/data/leseReprise.js:44 ⟵ src/modules/dispoteam/teamBuendel.js:135 ⟵ src/data/repositories/planung.js:198 ⟵ src/data/repositories/planung.js:1157

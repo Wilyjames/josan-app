@@ -6,10 +6,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+vi.mock("../../../../../lib/schalterKarte.js", async (o) => { const m = await o(), K = "concept:v2_echte_daten_1217"; return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), [K]: "aus" }), schalterAn: (d) => d !== K && m.schalterAn(d) }; });   // KOPIE-BANK (V2-RECETTE 19.12, rallumage R0–R2) : ce banc affirme la copie → concept:v2_echte_daten_1217 figée AUS
 import { V2_ECRAN_KRISE } from "../../schalter.js";
 import { V2_WARUM } from "../schalter.js";
 import { fahrtenVon, fahrzeugeImPlan, fahrtBeziehungen } from "../fahrten.js";
@@ -108,7 +109,13 @@ describe("③ l'hôte V2Krise.jsx", () => {
     const p = "src/modules/v2/ansicht/V2Krise.jsx";
     const neu = lies(p), alt = amBasis(p);
     expect(neu.split("\n").length).toBe(alt.split("\n").length);
-    const ohne = neu.replace(' import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";', "").replace("<FahrzeugFahrten planId={planId} />", "").replace(' import { KostenZelle } from "./zwilling/kriseFinition.jsx"; import { kriseFinitionAn, festSatz } from "./zwilling/kriseFinition.js";   /* fenêtre P lot P-B : concept:v2_krise_finition_1218 (AUS : à l\'octet) */', "").replace("festSatz(k.bedeutungSatz)", "k.bedeutungSatz").replace("kriseFinitionAn() ? <KostenZelle planId={planId} /> : ", "");   // + complément P lot P-B (concept:v2_krise_finition_1218), mêmes lignes, fusion pose m
-    expect(ohne === alt ? "" : "V2Krise.jsx diffère au-delà du complément").toBe("");
+    // C 19.12 : V2Krise a depuis été complété par d'autres lots (P-B fdd0b7c3a4, C2-MONTAGES 7c62bc90a8, b-pilot 8db89410d7,
+    // A61 85e604e10d…), lignes complétées elles aussi. Le contrôle porte sur le commit du lot (b9dfe05d60) : son diff sur ce
+    // fichier = exactement les deux compléments ; les deux sont toujours là, une fois chacun (nombre de lignes : base ci-dessus).
+    const K = [' import FahrzeugFahrten from "./warum/FahrzeugFahrten.jsx";', "<FahrzeugFahrten planId={planId} />"];
+    const vor = execFileSync("git", ["show", `b9dfe05d60^:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+    const lot = execFileSync("git", ["show", `b9dfe05d60:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
+    expect(K.reduce((t, k) => t.replace(k, ""), lot) === vor ? "" : "b9dfe05d60 change V2Krise.jsx au-delà du complément").toBe("");
+    for (const k of K) expect(neu.split(k).length - 1, k).toBe(1);
   });
 });

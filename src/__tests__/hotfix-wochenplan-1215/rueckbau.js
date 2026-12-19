@@ -11,6 +11,14 @@ export const RUECKBAU_APP = [
     'const zuLinie=(k)=>{try{const el=document.getElementById(linieAnker(k));if(el)el.scrollIntoView({block:"start",behavior:"instant"});}catch{/* sans DOM, rien */}};'],
   ['{rundUmDieUhrAn()?<RundDeckung1215 deckung={L.deckung} tage={DAYS_S} tt={tt}/>:L.deckung.map(x=>x.befund.map((f,i)=>(',
     '{L.deckung.map(x=>x.befund.map((f,i)=>('],
+  // R7-FIX (18.12, ROUGES, fix:wochenplan_gleichzeitig_1218 AUS) : ses trois lignes d'App.jsx (aa71efdabb, c1a4d12f35, 7c9d345f77 :
+  // import titelKonflikt/planHinweiseFuerMeldung, `gleichzeitig` du champ titre spaetMs, filtre de planHinweiseMelden), paires exactes.
+  ["import { planHinweiseFuerMeldung, titelKonflikt } from \"../lib/wochenplanGleichzeitig.js\"; import { schreibFile } from \"../lib/schreibfile.js\"; import { eingabeBeginnt } from \"../modules/pwa/neue-version.js\"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from \"../lib/planAntwortUebernehmen.js\";",
+    "import { schreibFile } from \"../lib/schreibfile.js\"; import { eingabeBeginnt } from \"../modules/pwa/neue-version.js\"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from \"../lib/planAntwortUebernehmen.js\";"],
+  ["<StabilesFeld data-anker=\"kasten-titel\" spaetMs={400} gleichzeitig={titelKonflikt(planKonflikte,week&&week.tag,bi)} className=\"k2-name\" placeholder={tt(\"Baustellen-Name …\")} value={title}",
+    "<StabilesFeld data-anker=\"kasten-titel\" spaetMs={400} className=\"k2-name\" placeholder={tt(\"Baustellen-Name …\")} value={title}"],
+  ["const liste=[...new Set((Array.isArray(hinweise)?(typeof planHinweiseFuerMeldung===\"function\"?planHinweiseFuerMeldung(hinweise):hinweise):[]).map(h=>String(h||\"\")).filter(Boolean))];   // R7-FIX (fix:wochenplan_gleichzeitig_1218) : les faits de la fusion ({code,pfad}) ne sont pas un demi-enregistrement",
+    "const liste=[...new Set((Array.isArray(hinweise)?hinweise:[]).map(h=>String(h||\"\")).filter(Boolean))];"],
 ];
 
 /** Le texte d'un fichier, sans les compléments de ce lot (seul App.jsx en porte qu'un banc ancien compare). */

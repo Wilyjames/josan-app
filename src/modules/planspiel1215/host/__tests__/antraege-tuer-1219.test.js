@@ -63,7 +63,7 @@ describe("Anträge : une porte peinte dans la ville (fix:planspiel_antraege_tuer
   it("② AN : chaque domaine a au moins un lieu peint qui l'ouvre (sauf la personne : mitarbeiter)", () => {
     const t = tueren(alleAn());
     const ohne = Object.keys(INNEN_SCHALTER).filter((d) => !t.has(d));
-    expect(ohne).toEqual(["mitarbeiter"]);
+    expect(ohne).toEqual(["ablauf", "mitarbeiter"]);   // fusion prod → essai (SELBST 19.12) : « ablauf » (planspiel:ablauf_innen_1218, essai) s'ouvre par la Liste et les liens « Danach », jamais par un lieu peint
     expect(t.get("antraege")).toEqual(["g3"]);
     expect(t.get("wochenplan")).toEqual(expect.arrayContaining(["g2", "bed.gleis"]));
   });
