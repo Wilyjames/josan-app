@@ -15,7 +15,6 @@ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
 let GEN = null;
 const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
-import { vorladenPlanen, vorgeladen } from "./vorladen1218.js";   // VITESSE 4 (perf:planspiel_vorladen_1218)
 import { neuMalen } from "./neuMalen.js"; import { V2StadtTor } from "../../v2/ansicht/stadt/stadtHost.jsx";   /* V2 (concept:v2_ecran_stadt_1217 ; AUS : rien, rien chargé) */
 // PUPITRE 1217 · purge des Modelle v1 (K8, « les anciens Abläufe complètement effacés ») : la liste générée
 // (src/lib/altWeg1217.gen.json, déjà dans l'app par netzVorschlaege.js) posée sur app.ohneAlt SEULEMENT clé pupitre AN ;
@@ -28,8 +27,7 @@ const datenLaden = () => (DATEN = DATEN || import("./spaet.js").catch((e) => { D
 /** Tout ce que la ville reçoit, depuis les lectures existantes. `laden` : la porte des bancs (sinon quellenLesen). */
 export async function appDatenLaden(app, profil, laden = null) {
   const M = await datenLaden();
-  const vor = laden ? null : vorgeladen(profil);   // VITESSE 4 (perf:planspiel_vorladen_1218) : les lectures anticipées, si fraîches ; AUS : null
-  return M.appDatenLaden(app, profil, laden || (vor ? (a) => vor(a) || M.quellenLesen(a) : M.quellenLesen));
+  return M.appDatenLaden(app, profil, laden || M.quellenLesen);
 }
 
 let HALTER = null;
@@ -169,7 +167,6 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn })
   const profil = akteur && akteur.drole;
   const buero = PLANSPIEL_PROFILE.includes(profil);
   useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]);
-  useEffect(() => (buero && !starten && !laden && reiter !== "planspiel" ? vorladenPlanen({ gen: genLaden, daten: datenLaden, profil }) : undefined), [buero, profil, starten, laden, reiter]);   // VITESSE 4 (perf:planspiel_vorladen_1218 ; AUS : rien) : annulé dès que la ville est ouverte (elle lit elle-même)
   if (!buero) return <Inner {...props} />;
   return (
     <div className="ps1215-tor" data-anker="planspiel-1215.tor" data-ps-tor={reiter}>
