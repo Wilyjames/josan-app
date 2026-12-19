@@ -507,3 +507,5 @@ Pris de SENS/DEFAUTS sans conflit : p3Messung + pilot-p3 (5e motif), plan.js (+4
 Pris : D-2 / D-3 (`zwilling/graph.js`, `Kontinuitaet.jsx`, `kontinuitaet.js`, `ReelModi.jsx`, `reel.js` et leurs bancs), relecture I64, patch D-1 dans `besoins/delta-n/`.
 **Exclu (consigne COORD 02:07 : doublon de I94 AUDIT12-GF)** : la partie alarm-vorrang — `propagation/audit12.js` remis à l'essai,
 `propagation/__tests__/alarm-vorrang-1219.test.js` et `docs/schalter/concept-v2-alarm-vorrang-1219.md` non pris, ligne `concept:v2_alarm_vorrang_1219` retirée de `pilot/plan.js`.
+
+### ⑫₃ `c2-audit12-gf-1219` @ `9430a45e28` (I94) — 0 conflit (base pose n `e19e77461b`) ; générés vérifiés par script.
