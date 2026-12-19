@@ -27,6 +27,6 @@ Lohn/Projekte : manuell, auf Wunsch des Chefs (ce moteur n'y touche pas).
 cette Baustelle pendant son plan) ; un besoin HYPOTHÉTIQUE sur cette même Baustelle après le retour pourrait la compter deux fois.
 
 **Rückweg** : clé absente ou ≠ "an" → `rueckkehrErkennen` rend `{ zurueck: [], offen: [], quellen: {} }` et `mitRueckkehr` rend l'entrée elle-même
-(même référence) : les moteurs aktiviert donnent exactement la même sortie qu'avant. Aucun écran n'importe encore le moteur : app identique à l'octet.
+(même référence) : les moteurs aktiviert donnent exactement la même sortie qu'avant. Aucun écran n'importe encore le moteur : app identique à l'octet. En base : rien n'est écrit, aucune migration — rien ne reste.
 
 **Banc** : `src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js` (14/14, UTC et Europe/Berlin ; 4 mutants rouges).
