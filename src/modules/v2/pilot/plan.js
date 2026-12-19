@@ -38,6 +38,7 @@ export const MANUELL = Object.freeze([
   Object.freeze({ key: "concept:v2_auftrag_ein_fakt_1219", warum: "Auftrag geändert: ein Fakt mit dem Server (A17) — Projekte manuell" }),
   Object.freeze({ key: "concept:v2_projekte_deckel_1219", warum: "Zulässigkeit: höchstens 2 Projekte (A14) — Projekte manuell" }),
   Object.freeze({ key: "concept:v2_rechnungen_echt_1219", warum: "Zahlungen und Rechnungen (R25, Geld) — Projekte manuell, schaltet sich nicht automatisch ein (COORD 19.12, A22)" }),
+  Object.freeze({ key: "concept:v2_rechnungen_bezahlt_echt_1219", warum: "Zahlungseingang der Rechnungen als zweite Quelle (R25, Geld) — Projekte manuell, schaltet sich nicht automatisch ein (wie concept:v2_rechnungen_echt_1219)" }),   // I158g
 ]);
 
 /** Les cinq phases du concept 17.3, dans l'ordre. `weiter` = le critère de poursuite, mot pour mot traduit. */
@@ -156,6 +157,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
+  { key: "concept:v2_tausch_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Tausch-Anträge aus den echten Daten (R57), von keinem Bildschirm gerufen" },   // I158g : fiche I161d (fusion I161e e810b64385) absente du plan → liste exacte rouge
+  { key: "concept:v2_exposition_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Einmalige Belastung je Schicht auf der echten Woche (R44), von keinem Bildschirm gerufen" },   // I158g
   { key: "concept:v2_libellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Abdeckung im Plan" },
   { key: "concept:v2_gedaechtnis_1216", phase: "vorbereitung", sieht: PLAN, was: "Gedächtnis (eigene Entscheidungen)" },
   { key: "concept:v2_quellen_zeit_1218", phase: "vorbereitung", sieht: PLAN, was: "Quellen und Zeit" },
