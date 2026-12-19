@@ -17,7 +17,7 @@
 //  seulement. Jamais le motif privé d'une absence (filtré pour tous). La paie n'est pas lue ici (Lohn : rien).
 // ============================================================
 import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
-import { meinZwillingStand } from "../../propagation/benachrichtigung.js";
+import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes)
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
 
@@ -89,7 +89,7 @@ export const privatFrei = (g) => (PRIVAT.test(String(g)) ? "Abwesend · Grund ni
 /** Les raisons qu'un profil voit : toutes (sans motif privé) pour la planification ; sinon celles de son métier. */
 export function gruendeFuer(v, profil, schluessel = []) {
   const alle = liste(v && v.gruende).map(privatFrei);
-  if (VOLLER_BLICK.includes(profil)) return { gruende: alle, verborgen: 0 };
+  if (rechtOderListe1219("sonder.v2_gruende_alle_sehen", profil, VOLLER_BLICK)) return { gruende: alle, verborgen: 0 };
   const eigen = alle.filter((g) => schluessel.some((s) => g.includes(s)));
   return { gruende: eigen, verborgen: alle.length - eigen.length };
 }
