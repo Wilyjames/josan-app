@@ -5,10 +5,10 @@
 //  `--pruefen` compare (sortie 1 si le SQL a dérivé du code). Le banc
 //  w4-rechte-einheit fait la même comparaison.
 // ============================================================
-import fs from "node:fs";
+import { gardeFs, importOhnePaie } from "../paie-garde.mjs"; import fsRoh from "node:fs"; const fsG = gardeFs(fsRoh); const fs = fsG;
 import path from "node:path";
-import { rechteKatalog, ANSICHT_BRAUCHT } from "../../src/lib/rechteKatalog.js";
-import { DROLE_ZU_ROLLE } from "../../src/lib/rechteSpeicher.js";
+const { rechteKatalog, ANSICHT_BRAUCHT } = await importOhnePaie(new URL("../../src/lib/rechteKatalog.js", import.meta.url).href);
+const { DROLE_ZU_ROLLE } = await importOhnePaie(new URL("../../src/lib/rechteSpeicher.js", import.meta.url).href);
 
 export const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261028030000_w4_rechte_einheit.sql");
 export const ANFANG = "-- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mjs — nicht von Hand ändern)";

@@ -26,7 +26,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join } from "node:path"; import { istPaie } from "../../../scripts/paie-garde.mjs";   // garde de paie (C 19.12)
 import { DREHBUCH_DIR, RACINE, FENSTER, WINTERTAGE, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG, DESTRUKTIV_ECRAN_FINAL_REIHE, KOLLISION_QUELLE, KOLLISION_GABARIT } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
@@ -372,7 +372,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       // l'autre champ de citation) : une citation à l'antislash échoue déjà ici.
       const m = String(quelle).match(/^(src\/[^:]+):(\d+)$/);
       expect(m, `${wo} : quelle ${quelle}`).toBeTruthy();
-      const L = lies(m[1]);
+      if (istPaie(m[1])) { paieHors++; return; }   const L = lies(m[1]);   // garde de paie (C 19.12) : une source de paie n'est jamais lue ; comptée hors relevé
       expect(L, `${wo} : fichier ${m[1]}`).toBeTruthy();
       const n = Number(m[2]);
       const fenster = norm(L.slice(Math.max(0, n - 4), n + 3).join("\n"));
@@ -385,7 +385,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
         : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);
       for (const t of teile) expect(fenster.includes(t), `${wo} : « ${t} » absent de ${quelle}`).toBe(true);
     };
-    let geprueft = 0;
+    let geprueft = 0, paieHors = 0;   // paieHors : citations dans la paie, non lues
     for (const g of GESTEN) {
       if (g.erwartet.ergebnis === "refus" && g.erwartet.quelle) { pruefe(g.erwartet.motif, g.erwartet.quelle, g.id); geprueft++; }
       for (const p of g.pruefungen) if (p.motif && p.quelle && /^src\//.test(p.quelle)) { pruefe(p.motif, p.quelle, `${g.id} ${p.kontrolle}`); geprueft++; }

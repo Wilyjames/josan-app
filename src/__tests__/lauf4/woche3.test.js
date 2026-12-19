@@ -224,7 +224,7 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     const regressions = [], derive = [];
     for (const g of GESTEN.filter((x) => x.tor)) {
       const r = torOrtPruefen(g, signiert);
-      if (r.art === "ok") continue;
+      if (r.art === "ok" || r.art === "paie") continue;   // paie : hors relevé, jamais lue (garde de paie, C 19.12)
       if (r.art === "derive") { derive.push(`${g.id} : ${g.torOrt} devient ${g.torOrt.split(":")[0]}:${r.zeile}`); continue; }
       regressions.push(`${g.id} : ${r.grund || r.art}`);
     }
