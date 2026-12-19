@@ -34,7 +34,7 @@ describe("① copies locales = originaux (texte)", () => {
       ["export const A61 =", ";"], ["export function zeigen(", "return { html, text: text(html) }; }"], ["export function aufraeumen()", "}"], ["const TEIL =", ";"]]) {
       expect(buehne, von).toContain(stueck(scene, von, bis));
     }
-    for (const [von, bis] of [["export function standardZeilen()", "return z; }"], ["export function alsProfil(", "setRechteZeilen(zeilen); }"], ["export function rechteLeeren()", "}"]]) {
+    for (const [von, bis] of [["const STANDARD_TABELLE =", "));"], ["export function standardZeilen()", "return z; }"], ["export function alsProfil(", "setRechteZeilen(zeilen); }"], ["export function rechteLeeren()", "}"]]) {
       expect(rechte, von).toContain(stueck(scene, von, bis));
     }
     expect(scene).not.toMatch(/from "[^"]*(_buehne\.jsx|__tests__\/_rechte\.js|c2-sans-kopie-1219\/schluessel\.js)"/);
