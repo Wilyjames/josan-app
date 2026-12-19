@@ -5,7 +5,7 @@ Il remplace la lecture une à une des branches `reprise/c2-*`. Chaque paquet gar
 
 - **Recensement** : `git ls-remote origin 'refs/heads/reprise/c2-*'` (133 têtes), plus le bus `reprise/plan-1217`. On y a lu tous les fichiers sous
   `docs/plan-1217/compte2/{besoins,patchs-*,langue-patches}/`. Quand un même chemin existe dans plusieurs branches, c'est le **dernier commit
-  qui l'a touché** qui fait foi (colonne « source »). Résultat : 78 patchs ou diffs, **0 patch recensé hors index**.
+  qui l'a touché** qui fait foi (colonne « source »). Résultat : 82 patchs ou diffs (78 au lot I58, plus 4 variantes du lot I69 dans `besoins/index-trous/`), **0 patch recensé hors index**.
 - **Vérification** : `git apply --cached --check` dans un index jetable, sans arbre de travail ni ref touchés. La base de chaque vérification est la tête
   de la pose, plus les branches c2 « avant » fusionnées par `git merge-tree`, plus les patchs « après » déjà posés. Si le patch ne passe pas, on essaie
   `-R` (déjà posé), puis `--3way`. Un patch dont la déclaration (`T("type"`, `export …`) est déjà dans le fichier, ou dont ≥ 80 % des lignes y
@@ -138,8 +138,8 @@ voir la matrice (§6).
 ## 5. Série `besoins/00–16` (C2-BESOINS, F28) : état sur les trois poses
 
 Cette série a été écrite sur pose-l @6a43136fc0, avec les branches c2 citées, ou sur c2-integration. Sur n, la plupart des patchs sont déjà
-posés ou ont été remplacés par les raccords. Il reste **05 et 06** (`rechnung_offen`, `auftrag_geaendert`), qui ne sont dans aucune pose : ils sont
-indexés en n sous sg-05 et sg-06. 14/14b (« Vom Büro zu erfassen ») ne passe sur aucune tête : V2LageKopf a changé ; à rebaser.
+posés ou ont été remplacés par les raccords. Il reste **05 et 06** (`rechnung_offen`, `auftrag_geaendert`), qui ne sont dans aucune pose : en l et m, ce sont les variantes sg-l et sg-m ;
+en n, ils sont bloqués (D12). 14/14b est **sans objet** : le montage est déjà fait autrement dans n (§9 c).
 
 <!-- c2-index:serie-besoins -->
 | n° | patch | source | but | branche c2 fusionnée dans la base jetable | l | m | n |
@@ -265,29 +265,51 @@ Patchs recensés hors index : aucun.
 | **besoins-01, 03, 04, 07, 08, 09, 12** sur n | Déjà là : le compte 1 les a recopiés dans signalPlan.js ou QuellenBand. 03 et 04 sont des « doublons ? » (l'entrée `T("…"` existe, retouchée). Ne pas reposer. |
 | **mv-01 / mv-02** (manifeste-v2) sur n | Remplacés par **fp-00**, qui reprend les deux patchs sur n. |
 | **js-03** contre **js-03b** | js-03 pour m ; js-03b pour n (planspiel3-f43 inclus). Pas les deux. |
-| **14** contre **14b** | L'un ou l'autre selon la base. Aujourd'hui, aucun des deux ne passe. |
+| **14** / **14b** | **Sans objet** : le montage est déjà dans n par C2-MONTAGES-C2 (`stammDazu`) ; en m, il arrive avec la fusion c2 (§9 c). |
 | **kc-m** contre **kc-l** (verantwortlich-kriseChronik) | kc-m pour m, kc-l pour l. Sur n, aucun des deux ne passe : à rebaser. |
 | **porte-objekt-art-null** | Ce n'est pas un patch autonome : c'est 2 mots à fondre dans la migration de sql-07 (une seule redéfinition de la porte 730700). |
 | **stil-cle/fusion-zugang-c1-resolution.diff** | Résolution de conflit, à utiliser au moment de fusionner `c2-zugang-c1-1219` ou `c2-stil-cle-1219` sur n. |
 | **pj-2** (keine-paie-jsx) | Plus tard : tant que `keine-paie-jsx-1219` garde des `it.fails`, il mettrait 49 bancs au rouge. |
 | **pn-04**, **mv-03** | Patchs d'outils du compte 2 (branches c2), pas des poses. |
+| **zu-02m** contre **zu-01 + zu-02** | L'un **ou** l'autre : zu-02m si la pose ne reçoit pas c2-ziel-haus ; zu-01 + zu-02 avec la fusion c2 (c2-integration). zu-01 seul sur m **casse le build** (import absent). |
+| **ns-4m** contre **ns-4** | ns-4m en m (innen seul) ; ns-4 en n avec ns-3. |
+| **sg-l / sg-m** contre **besoins 00 + 05 + 06** | sg-l/sg-m remplacent la série 00 → 05/06 en l et m (00 ne passe plus sur m). |
 | **design.klassen-existieren (pose n)** | Déjà corrigé par le compte 1 dans n (« P · H6 ») : aucun patch. |
 
-## 8. Décisions demandées au compte 1
+## 8. Décisions demandées au compte 1 — avec la RECOMMANDATION du compte 2
 
-| n° | décision | source | proposition du compte 2 |
-|---|---|---|---|
-| D1 | **Contraste d'Einstellen visible en prod** (js-06) : `#9a9183` passe à `#6b6252` (ratio de 2.64:1 à 5.10:1), sans clé. Le rendu change pour tous. | js-correctifs/LISEZ-MOI | poser : c'est un bug d'accessibilité, sans clé possible (« bug pur ») |
-| D2 | **Table d'hôtes Supabase dans le build factice** : le build des briefs sort les 2 hôtes réels (`VITE_SUPABASE_URL_PRODUKTION`/`_STAGING` lus en premier). Faut-il changer la recette (4 variables à l'adresse morte) et faire échouer `buildPruefen` sur une recette mixte (`scripts/lib/banc-ohne-prod.mjs` l.104–117) ? | garde-hotes/README.md | oui aux deux |
-| D3 | **`gate-sweep.json` et les lookbehind** : `src/diagnose/gate-sweep.json` contient des `(?<!ge)` dans un texte de critères qui n'est jamais compilé. La garde bm-04 ne lit que les `*.gen.json`. Faut-il exclure gate-sweep.json nommément, ou réécrire ses critères ? | pose-m-bloquant/LISEZ-MOI §04 | laisser hors garde (aucun `RegExp` dans registerLaden.js) |
-| D4 | **Fiches sans Profil / Empfehlung** : 1005 fiches (2357 champs) et 82 clés sans fiche (annexe 1 de fiches-pose-n). Le compte 2 n'écrit ni Profil ni Empfehlung : écrire « Profil », c'est décider qui voit la fonction ; écrire « Empfehlung », c'est décider de l'état de la prod. Les 2 lignes `**Profil** :` de concept-v2-parallel-1218.md et concept-v2-vertraege-echt-1218.md suffisent à mettre pilot-173-174 au vert. | fiches-pose-n/ANNEXE-1, ROUGES-POSE-N.md | le compte 1 écrit ; en priorité les 2 lignes de pilot-173-174 |
-| D5 | **39 points d'AUDIT-REVUE-1219 sans trace** (`reprise/c2-audit-revue-1219`, `docs/plan-1217/audit/AUDIT-REVUE-1219.md` §(c)) : répartition 00-01 ×4, 02-03 ×6, 04-05 ×6, 06 ×3, 07 ×2, 11 ×5, 13 ×5, 14-15 ×4, 18-20 ×4. Le point 14-15 n° 6 (« Tür », « Geste ») est servi en partie par lg-02 et lg-03. | AUDIT-REVUE-1219 | trier : accepté / différé / refusé, une ligne chacun dans REPONSES.md |
-| D6 | **Migration 540300 (DOSSIER)** : sql-02 et sql-03 la reprennent à l'identique. Sans 540300 en m, il faut les régénérer sur 500000/525000. | sql-correctifs/LISEZ-MOI | poser 540300 en m |
-| D7 | **F44 change la porte prod `zwilling_ereignis_melden`** pour toutes les sortes : la frist ne recule plus (`greatest`), et le titre suit la frist retenue. | sql-correctifs/LISEZ-MOI | accepter, en y fondant porte-objekt-art-null |
-| D8 | **Prod l maintenant ou attendre m** pour F39 B1/B2 (04l/05l) et B3 (js-01) | §1 | selon la date de la pose m |
-| D9 | **Migration chat 20261219503600** : le signal `chat_problem` est déjà dans n. Faut-il poser la migration, puis allumer `zwilling:chat_ereignis_1219` ? | BESOINS.md | décision du compte 1 (migration, prod) |
-| D10 | **pilotLuecken / REGLER_SICHT** : Einsatzleitung et Fuhrpark sont hors de la population « Leitung ». Élargir, c'est une décision de droits. | BESOINS.md « Décisions du Chef » | au Chef |
-| D11 | **JS sans garde serveur** (ZWEI-TABS-C1 §1 et §2) : `p_version_erwartet` dans `zwilling_selbststaendigkeit_setzen`, et un pas `ausgefuehrt → rueckgaengig_laeuft`. Ce sont des migrations du compte 1, sans patch. | js-correctifs/LISEZ-MOI | à ouvrir comme lot SQL |
+Le compte 1 tranche. Chaque recommandation tient sur une ligne : ce qu'on recommande, sa raison, sa source.
+
+| n° | décision | recommandation du compte 2 · raison · source |
+|---|---|---|
+| D1 | **Contraste d'Einstellen visible en prod** (js-06) : `#9a9183` → `#6b6252` (2.64:1 → 5.10:1), sans clé | **Poser js-06 tel quel** : 2.64:1 est sous le seuil WCAG AA de 4.5:1 ; c'est un bug pur, et une clé laisserait le défaut actif (AUS = illisible) · js-correctifs/LISEZ-MOI ligne 6 |
+| D2 | **Hôtes Supabase dans le build factice** (2 hôtes réels sortent) | **Oui aux deux** : recette à 4 variables à l'adresse morte, et `buildPruefen` qui échoue sur une recette mixte. Sinon la règle « 0 hôte réel » des briefs ne peut pas tenir dans un conteneur qui porte les variables · garde-hotes/README.md « À décider » |
+| D3 | **`gate-sweep.json` et ses `(?<!ge)`** | **Laisser hors garde** (bm-04 ne lit que les `*.gen.json`) : c'est un texte de critères jamais compilé (registerLaden.js n'a aucun `RegExp`) ; le scanner donnerait un faux positif · pose-m-bloquant/LISEZ-MOI §04 |
+| D4 | **Fiches sans Profil / Empfehlung** (1005 fiches, 82 clés sans fiche) | **Écrire d'abord les 2 lignes `**Profil** :`** de concept-v2-parallel-1218 et concept-v2-vertraege-echt-1218 (dernier rouge de pilot-173-174), puis l'annexe 1 par lots. Profil = droits, Empfehlung = état de la prod : seul le compte 1 peut les écrire · ROUGES-POSE-N.md ; fiches-pose-n/ANNEXE-1 |
+| D5 | **39 points d'AUDIT-REVUE-1219 sans trace** | **Trier en une passe dans REPONSES.md** (accepté / différé pose n / refusé, une ligne chacun). Commencer par 04-05 n° 3 (la phrase des 72 h est encore dans toutes les branches) et 14-15 n° 6 (déjà servi par lg-02/lg-03) · AUDIT-REVUE-1219 §(c) |
+| D6 | **Migration 540300 (DOSSIER) en m** | **Poser 540300 en m avant sql-01…03** : sql-02/03 reprennent son corps à l'identique. Sans elle, il faudrait les régénérer sur 500000/525000 et perdre le correctif F45 · sql-correctifs/LISEZ-MOI « À savoir » 1 |
+| D7 | **F44 change la porte prod `zwilling_ereignis_melden`** | **Accepter sql-07 en y fondant porte-objekt-art-null** (une seule redéfinition de 730700) : la frist qui recule et le fait fermé qui se rouvre sont des pertes de données entre deux appareils · sql-correctifs/LISEZ-MOI 4 ; porte-objekt-art-null.patch |
+| D8 | **Prod l maintenant ou attendre m** (F39 B1/B2/B3) | **Attendre m** si la pose m part sous 48 h (une seule chaîne, pas de doublon 04l/05l) ; sinon **04l + 05l + js-01 en l** et ne pas reposer 04/05 en m · §1 et §7 de cet index |
+| D9 | **Migration chat 20261219503600** | **Poser la migration, laisser la clé `zwilling:chat_ereignis_1219` AUS** jusqu'à la recette : le signal `chat_problem` est déjà dans n, sa clé de lecture est dans ETAT-CIBLE · BESOINS.md ; ROUGES-POSE-N.md (t12) |
+| D10 | **pilotLuecken / REGLER_SICHT** (Einsatzleitung, Fuhrpark hors « Leitung ») | **Au Chef, sans recommandation sur le fond** (décision de droits) ; d'ici là, le filtre de population côté hôte tient · BESOINS.md « Décisions du Chef » 1 |
+| D11 | **JS sans garde serveur** (ZWEI-TABS-C1 §1, §2) | **Ouvrir un lot SQL du compte 1** : `p_version_erwartet` dans `zwilling_selbststaendigkeit_setzen`, puis un pas `ausgefuehrt → rueckgaengig_laeuft` (`for update`). Une correction JS seule ne suffit pas (même valeur 1 après relance) · js-correctifs/LISEZ-MOI « Non livré en JS » |
+| D12 | **sg-05/06 sur n** (`rechnung_offen`, `auftrag_geaendert`) : la garde signalPlan-1216 ② « ≥ 90 % des types ont un pas » tombe à 106/119 = 0,891 (0,906 avant) | **Ne pas poser sur n tant qu'il n'y a pas de pas du catalogue** (Projekte/Rechnungen sont manuels : le compte 2 n'en invente pas, et on n'abaisse pas la garde). Le compte 1 choisit : un pas existant (par exemple `d1_app_manuelle_rechnung#1`, comme `rechnung_ueberfaellig`), ou renoncer aux deux types. En l et m, sg-l / sg-m passent (ratio 0,935) · lot I69, §9 |
 
 Besoins **sans patch** (avec leur raison) : voir `besoins/BESOINS.md`, « Besoins sans patch » (Worker de rechnen.js, lecteurs d'instants 18.6,
 hôte de vergleichEcht, warumSchema). La liste n'a pas changé.
+
+## 9. Trous fermés (lot I69 C2-INDEX-TROUS, 19.12.2026)
+
+Les patchs neufs sont dans `besoins/index-trous/`, sur cette branche. Chaque banc a été lancé seul, `--maxWorkers=1`, en UTC puis en Europe/Berlin.
+Les fichiers générés ne sont pas livrés : ils se régénèrent par leur script, comme dit ligne par ligne.
+
+| trou | verdict | patch | preuve |
+|---|---|---|---|
+| (a) zu-02 en conflit sur m | **Variante m.** zu-01 passait `git apply` sur m, mais il **casse le build** : il importe `ansicht/haus/hausSchalter.js`, absent de m et de n. c2-ziel-haus est une branche d'intégration (304 fichiers, 9 conflits avec m) : on ne la fusionne pas pour 2 lignes. zu-02m apporte le minimum, repris à l'octet (`ziel/hausregeln.js`, `haus/hausSchalter.js`), plus la fiche adaptée à m, le branchement de zielUebung et un banc. | `zu-02m-ziel-haus-pose-m.patch` (m ; `--check` OK aussi sur n) | ziel-haus-m-1219 : sur m nu, 1 rouge (③ « aucun écran n'appelle zielSuche( en direct ») ; avec le patch, 5/5. Voisins : zwilling 110/110, v2 keine-paie + ziel + personal/reinheit + hf-ios 320/320, lint 0. fichenIndex à régénérer. |
+| (b) ns-4 sur m | **Partie planspiel sans objet en m** : `lesen/liste.js` n'existe que dans n (ns-3, LISEZ-MOI nurselbst). **Variante m pour la partie innen.** | `ns-4m-bancs-sicht-ma-innen-pose-m.patch` (après la fusion de c2-sicht-ma-1219, propre avec m, puis ns-1 et ns-2) | sicht-ma-innen : 18 rouges sans ns-1/ns-2 ; 32/32 avec. Planspiel : aucun fichier ouvert, aucun touché. |
+| (c) 14 / 14b, aucun ne passe | **Sans objet, prouvé.** Dans n (et c2-integration), V2LageKopf.jsx l.58 porte déjà `stammDazu(tafelDazu(…))`, posé par C2-MONTAGES-C2 F33 @7c62bc90a8 (`ansicht/stammqualitaet/stammHost.jsx`, même rôle que stammQualitaetHost). m n'a ni `v2/stammqualitaet/` ni `tafelDazu` : le montage arrive avec la fusion c2, il n'y a rien à patcher. Un 14c serait un doublon. | — | `git show <tête>:src/modules/v2/ansicht/V2LageKopf.jsx` l.58 (n) ; `git ls-tree` de `src/modules/v2/stammqualitaet` (vide en m). |
+| (d) sg-05/06 | **l et m : variantes.** Les deux patchs passent `apply` partout, mais seuls ils mettent 2 bancs au rouge (⑨ « seule assistent_relais porte une clé », abdeckung ③). sg-l et sg-m ajoutent les entrées, ⑨ en liste fermée (ajout nommé, rien d'autre ne passe) et ⑨bis (AUS : invisibles ; AN : still, sans pas, destinataires exacts). **n : bloqué** (D12). | `sg-0506l-…-pose-l.patch` (l et f2434b4a77), `sg-0506m-…-pose-m.patch` (m) | l : signale1216 76/76 + 2 voisins 25/25. m : 120/120. Avant les variantes : 2 rouges. K6-abdeckung.md à régénérer (`node scripts/signale-1216/abdeckung-pruefen.mjs`). n : 2 rouges **déjà là avant** (signale-alle-1218 ②, hors lot). |
+| (e) D1–D12 | Recommandations écrites au §8. | — | — |
+
+La tête de la pose n a avancé pendant le lot (2dabda9b7e → e1a1bffb40) : la matrice est mesurée sur la tête du jour.
+

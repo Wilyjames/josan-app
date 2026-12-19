@@ -75,6 +75,10 @@ export const PATCHS = [
   { id: "lg-05", chemin: "langue-patches/05-banc-rueckbau-app-sprache.patch", pose: "l", ordre: 8, facultatif: true, apres: ["lg-04"],
     but: "Banc : les 7 bancs « App.jsx = base » acceptent les 14 lignes de langue", bancs: "einsatz-ruhig, gewohnheit-ruhig, chiffres-einsatz, hotfix-wochenplan…", dep: "après lg-04 (obligatoire avec)" },
 
+  { id: "sg-l", chemin: `${B}/index-trous/sg-0506l-signalplan-rechnung-auftrag-pose-l.patch`, pose: "l", ordre: 9, facultatif: true,
+    but: "rechnung_offen + auftrag_geaendert (still, sans Frist, manuel) sous concept:v2_events_factures_1219 (AUS) + banc ⑨ en liste fermée + ⑨bis (AUS/AN)",
+    bancs: "signale1216 76/76 + 2 voisins 25/25, UTC et Berlin (avant : 2 rouges, ⑨ et abdeckung ③)", dep: "puis `node scripts/signale-1216/abdeckung-pruefen.mjs` (K6-abdeckung.md généré)" },
+
   // ── pose m ──
   { id: "bm-01", chemin: `${B}/pose-m-bloquant/01-stil-aria-disabled.patch`, pose: "m", ordre: 1,
     but: "BLOQUANT prod m : V2E_CSS sans règle hors clé ; règle aria-disabled dans V2Z_CSS", bancs: "warum-dossier-aus-1218 4/4, stil-ohne-schluessel 5/5, zwilling-*-1218, keine-paie 224", dep: "aucune ; OBLIGATOIRE avant la prod de m" },
@@ -116,18 +120,22 @@ export const PATCHS = [
     but: "nurSelbst : les 9 lecteurs Innen ne montrent à un MA que ce qui est à lui", bancs: "sicht-ma-innen", dep: "aucune" },
   { id: "ns-2", chemin: `${B}/nurselbst/2-nurselbst-p1-b1.patch`, pose: "m", ordre: 20, apres: ["ns-1"],
     but: "nurSelbst : profil/kern.js (P1) et berichte.js (B1)", bancs: "sicht-ma-innen", dep: "après ns-1" },
-  { id: "ns-4", chemin: `${B}/nurselbst/4-bancs-sicht-ma.patch`, pose: "m", ordre: 21, apres: ["ns-1", "ns-2"], avant: ["reprise/c2-sicht-ma-1219"],
-    but: "Bancs sicht-ma : .fails retirés, cas « siens » et « bureau »", bancs: "sicht-ma-innen, sicht-ma-planspiel", dep: "après ns-2 + branche c2-sicht-ma-1219 ; sur m seule la partie sicht-ma-innen compte (sicht-ma-planspiel = pose n, LISEZ-MOI)" },
+  { id: "ns-4m", chemin: `${B}/index-trous/ns-4m-bancs-sicht-ma-innen-pose-m.patch`, pose: "m", ordre: 21, apres: ["ns-1", "ns-2"], avant: ["reprise/c2-sicht-ma-1219"],
+    but: "Variante m de ns-4 : banc sicht-ma-innen seul (.fails retirés, cas « siens » et « bureau ») ; la partie planspiel est SANS OBJET en m (liste.js = pose n)",
+    bancs: "sicht-ma-innen : 18 rouges sans ns-1/ns-2 → 32/32 avec, UTC et Berlin", dep: "branche c2-sicht-ma-1219 (fusion propre avec m) + ns-1 + ns-2" },
   { id: "mv-01", chemin: `${B}/manifeste-v2/01-collecteur-manifeste.patch`, pose: "m", ordre: 22,
     but: "Collecteur du manifeste : +65 clés (1178 → 1243) ; schalterManifest.json régénéré", bancs: "messung-schalter-manifest --pruefen", dep: "aucune ; sur n → fp-00" },
   { id: "mv-02", chemin: `${B}/manifeste-v2/02-fiches-empfehlung-rueckweg.patch`, pose: "m", ordre: 23,
     but: "26 fiches : 21 « Empfehlung: an », 5 « aus », 7 lignes Rückweg", bancs: "—", dep: "indépendant de mv-01 ; sur n → fp-00" },
   { id: "kc-m", chemin: `${B}/verantwortlich-kriseChronik-pose-m.patch`, pose: "m", ordre: 24,
     but: "F37 : branchement de KriseVerantwortlich dans KriseChronik (+6 lignes, clé AUS = base)", bancs: "verantwortlich ① + Chromium (branche c2-audit-revue-1219)", dep: "fichiers ansicht/verantwortlich/ de reprise/c2-audit-revue-1219" },
-  { id: "zu-01", chemin: `${B}/zielUebung-sucheFuer.patch`, pose: "m", ordre: 25,
-    but: "zielUebung : sucheFuer() sous concept:v2_ziel_haus_1219 (AUS = zielSuche)", bancs: "zielBild 19 choix identiques", dep: "avec zu-02" },
-  { id: "zu-02", chemin: `${B}/ziel-haus-1219-exclusion.patch`, pose: "m", ordre: 26, apres: ["zu-01"], avant: ["reprise/c2-ziel-haus-1219"],
-    but: "Banc ziel-haus-1219 : exclusion de zielUebung.js", bancs: "ziel-haus-1219", dep: "après zu-01 + branche c2-ziel-haus-1219" },
+  { id: "zu-02m", chemin: `${B}/index-trous/zu-02m-ziel-haus-pose-m.patch`, pose: "m", ordre: 25,
+    but: "Variante m de zu-01 + zu-02 : ziel/hausregeln.js et haus/hausSchalter.js (repris à l'octet de c2-ziel-haus), fiche concept-v2-ziel-haus-1219 (pose m), zielUebung → sucheFuer(), banc ziel-haus-m-1219",
+    bancs: "ziel-haus-m-1219 : 1 rouge (③ branchement) → 5/5 ; + zwilling/__tests__ = 110/110 ; v2 keine-paie, ziel, personal/reinheit, hf-ios = 320/320 ; UTC et Berlin ; lint 0",
+    dep: "aucune ; puis régénérer fichenIndex.json (fiche neuve). Vaut aussi pour n (check OK, bancs non joués sur n)" },
+  { id: "sg-m", chemin: `${B}/index-trous/sg-0506m-signalplan-rechnung-auftrag-pose-m.patch`, pose: "m", ordre: 26,
+    but: "Variante m de sg-05/06 (⑨ de m porte aussi entscheidung_auftrag) : mêmes entrées, banc ⑨ en liste fermée + ⑨bis",
+    bancs: "signale1216 + voisins 120/120, UTC et Berlin (avant : 2 rouges)", dep: "puis `node scripts/signale-1216/abdeckung-pruefen.mjs`" },
   { id: "lg-m", chemin: "langue-patches/01-v2-lage-modell-zitat.patch", pose: "m", ordre: 27, renvoi: "lg-01…lg-05",
     but: "Langue 01–05 (si non posés en l)", bancs: "voir pose l", dep: "base de preuve = m @ cea0b203ea" },
 
@@ -182,15 +190,19 @@ export const PATCHS = [
   { id: "rp-02", chemin: "patchs-rouges-pose-n/02-sicht-zwilling-echt-montagVon.patch", pose: "n", ordre: 22, avant: DELTA_N, apres: ["rp-01"],
     but: "sicht-1218 ④ : ansicht/zwilling/echt.js montagVon (DOSSIER)", bancs: "sicht-1218", dep: "après rp-01" },
   { id: "sg-05", chemin: `${B}/05-signalplan-rechnung-offen.patch`, pose: "n", ordre: 23,
-    but: "signalPlan : rechnung_offen (still, sans Frist, manuel)", bancs: "signalPlan-1216", dep: "00 dans BESOINS ; absent de n et de m" },
+    but: "signalPlan : rechnung_offen (still, sans Frist, manuel)", bancs: "signalPlan-1216", dep: "décision D12",
+    force: { n: "BLOQUÉ : signalPlan-1216 ② « ≥ 90 % des types ont un pas » tombe à 106/119 = 0,891 (0,906 avant) — décision D12" } },
   { id: "sg-06", chemin: `${B}/06-signalplan-auftrag-geaendert.patch`, pose: "n", ordre: 24, apres: ["sg-05"],
-    but: "signalPlan : auftrag_geaendert (still, sans Frist, manuel)", bancs: "signalPlan-1216", dep: "après sg-05" },
+    but: "signalPlan : auftrag_geaendert (still, sans Frist, manuel)", bancs: "signalPlan-1216", dep: "après sg-05 ; décision D12",
+    force: { n: "BLOQUÉ avec sg-05 (même garde ②) — décision D12" } },
   { id: "pj-1", chemin: `${B}/paie-jsx/1-lage-port.patch`, pose: "n", ordre: 25, avant: ["reprise/c2-integration-1219"],
     but: "Port lageRechnenPort : V2LageKopf/V2LageVoll ne tirent plus leitstandPremium par import", bancs: "lage-rechnen-gleich-1219 (neuf), keine-paie, montages-c2", dep: "c2-integration (dans dn-00)" },
   { id: "pj-2", chemin: `${B}/paie-jsx/2-keine-paie-jsx.patch`, pose: "n", ordre: 26, apres: ["pj-1"],
     but: "Garde keine-paie-jsx stricte", bancs: "keine-paie-jsx-1219", dep: "PLUS TARD : quand keine-paie-jsx-1219 n'a plus d'it.fails (sinon 49 rouges)" },
   { id: "ns-3", chemin: `${B}/nurselbst/3-nurselbst-l1-liste.patch`, pose: "n", ordre: 27, apres: ["ns-1", "ns-2"],
     but: "nurSelbst : liste.js (L1a/L1b) — pose n seulement", bancs: "sicht-ma-planspiel", dep: "après ns-1/ns-2 ; conflits d'en-tête sur la NOUVELLE n (planspiel3) → PLANSPIEL-3" },
+  { id: "ns-4", chemin: `${B}/nurselbst/4-bancs-sicht-ma.patch`, pose: "n", ordre: 27.5, apres: ["ns-1", "ns-2", "ns-3"],
+    but: "Bancs sicht-ma (innen + planspiel) — pose n, avec ns-3", bancs: "sicht-ma-innen, sicht-ma-planspiel", dep: "après ns-3 ; même sort que ns-1…3 sur la nouvelle n (PLANSPIEL-3)" },
   { id: "sc-0", chemin: `${B}/stil-cle/fusion-zugang-c1-resolution.diff`, pose: "n", ordre: 28, texte: true,
     but: "Résolution de conflit pour fusionner c2-zugang-c1 sur n (pas un patch autonome)", bancs: "zugang-1219 7/7", dep: "à la fusion de reprise/c2-zugang-c1-1219 / c2-stil-cle-1219" },
   { id: "kc-l", chemin: `${B}/verantwortlich-kriseChronik.patch`, pose: "n", ordre: 29, renvoi: "kc-m",
@@ -199,6 +211,10 @@ export const PATCHS = [
   // ── hors pose : outils et branches du compte 2 ──
   { id: "mv-03", chemin: `${B}/manifeste-v2/03-c2-allumage-pruefen.patch`, pose: "x", ordre: 1, sur: "reprise/c2-allumage-ordre-1219",
     but: "Outil ALLUMAGE : compte les clés comme le collecteur patché", bancs: "—", dep: "branche outil c2-allumage-ordre-1219" },
+  { id: "zu-01", chemin: `${B}/zielUebung-sucheFuer.patch`, pose: "x", ordre: 3, sur: "reprise/c2-integration-1219",
+    but: "zielUebung → sucheFuer() (version prouvée sur c2-integration) — avec la fusion c2 ; sinon zu-02m", bancs: "ziel-haus-1219 12 + zwilling-*", dep: "avec zu-02 ; DOUBLON de zu-02m" },
+  { id: "zu-02", chemin: `${B}/ziel-haus-1219-exclusion.patch`, pose: "x", ordre: 4, sur: "reprise/c2-integration-1219", apres: ["zu-01"],
+    but: "Banc ziel-haus-1219 : exclusion de zielUebung.js retirée", bancs: "ziel-haus-1219", dep: "après zu-01" },
   { id: "pn-04", chemin: `${B}/pose-n/04-recette-pose-n-bekannt-r2-r3.patch`, pose: "x", ordre: 2, sur: "reprise/c2-recette-pose-n-1219",
     but: "Recette pose n : R2/R3 retirés des constats BEKANNT", bancs: "c2-recette-pose-n-1219-chromium", dep: "avec pn-01 + pn-02 posés" },
 ];
@@ -226,10 +242,12 @@ const SERIE_BESOINS = [
   ["16", "16-zusatz-fuehrerscheine", [], "zusatzLesen : fuhrpark.fuehrerscheine", "reprise/c2-stammqualitaet-1219"],
 ];
 const REMPLACE_N = { "02": "remplacé par rc-21", "13": "remplacé par rc-45", "15": "remplacé par rc-22", "16": "remplacé par rc-27",
-  "05": "à poser : sg-05", "06": "à poser : sg-06" };
+  "05": "BLOQUÉ (D12) ; l/m : sg-l / sg-m", "06": "BLOQUÉ (D12) ; l/m : sg-l / sg-m" };
+const SANS_OBJET_14 = "SANS OBJET : montage déjà fait par C2-MONTAGES-C2 F33 @7c62bc90a8 (stammDazu, stammHost.jsx) — dans n et c2-integration ; m n'a ni le module stammqualitaet ni tafelDazu (vient avec la fusion c2)";
 for (const [n, nom, apres, but, avant] of SERIE_BESOINS) {
   PATCHS.push({ id: `bs-${n}`, chemin: `${B}/${nom}.patch`, pose: "s", ordre: PATCHS.length, apres: apres.map((a) => `bs-${a}`),
-    avant: avant ? [avant] : [], but, serie: true, force: REMPLACE_N[n] ? { n: REMPLACE_N[n] } : undefined });
+    avant: avant ? [avant] : [], but, serie: true,
+    force: /^14/.test(n) ? { l: SANS_OBJET_14, m: SANS_OBJET_14, n: SANS_OBJET_14 } : REMPLACE_N[n] ? { n: REMPLACE_N[n] } : undefined });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
