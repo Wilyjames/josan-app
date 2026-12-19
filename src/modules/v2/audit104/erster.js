@@ -15,7 +15,7 @@
 //                « Im Blick » ; tâches → la première liste où le profil agit ; zéro → la liste commune.
 //  La paie n'est pas lue (Lohn : rien). Aucun motif d'absence. Rien n'est écrit ni envoyé.
 // ============================================================
-import { zieleDerPeriode, zielStatusInfo } from "./zielPur.js";   // copie pure : koordination/logic.js tire la paie (keine-paie)
+import { zieleDerPeriode, zielStatusInfo } from "./zielPur.js"; import { v2A53An } from "../a53/schalter.js";   // copie pure : koordination/logic.js tire la paie (keine-paie)
 
 export const PRIO_MAX = 3;
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -76,7 +76,7 @@ export function ersterSchirm({ mz = null, daten = null, heute = "", gemeinsam = 
   const weitere = alle.length - prioritaer.length;
   const fehlt = [!mz || mz.unvollstaendig ? "Dossiers" : null, !schritteGelesen ? "Schritte" : null, !auftraegeGelesen ? "Aufträge" : null].filter(Boolean);
   const vollstaendig = fehlt.length === 0;
-  const listeTxt = Number.isInteger(gemeinsam) && gemeinsam >= 0 ? `${gemeinsam} Punkte in der gemeinsamen Liste` : "gemeinsame Liste nicht gelesen";
+  const listeTxt = Number.isInteger(gemeinsam) && gemeinsam >= 0 ? `${gemeinsam} ${gemeinsam === 1 && v2A53An() ? "Punkt" : "Punkte"} in der gemeinsamen Liste` : "gemeinsame Liste nicht gelesen";   // A53-5 : « 1 Punkt » (AUS : le texte d'hier)
   const zahl = { v2: v2.length, schritte: schritte.length, auftraege: auftraege.length };
   let satz;
   if (alle.length) satz = `${alle.length} ${alle.length === 1 ? "eigener Schritt" : "eigene Schritte"} heute offen`;
