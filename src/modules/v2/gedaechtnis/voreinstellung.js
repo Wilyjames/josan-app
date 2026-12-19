@@ -79,7 +79,7 @@ export function nachtAbfahrtLektionEingestellt(abfahrten = null, { fruehMin = nu
  * est celle d'une entrée de signale1216/signalPlan.js, à y ajouter par le compte 1 (zone interdite au compte 2).
  */
 export const LEKTION_SIGNAL = Object.freeze({
-  typ: "lektion_revision", name: "Lektion zur Prüfung fällig", an: Object.freeze([STANDARD_PROFIL, "statistiker"]),
+  typ: "lektion_revision", name: "Lektion zur Revision fällig", an: Object.freeze([STANDARD_PROFIL, "statistiker"]),
   kanal: "digest", wann: "Am Revisionstag der Lektion, einmal am Tag gesammelt", frist: Object.freeze({ wt: 5 }),
   quelle: "concept 15.2 « date de révision et responsable métier » ; Frist 5 Werktage = letzte Stufe von PALIERS_VORHER (signalPlan.js:368)",
 });
@@ -93,5 +93,5 @@ export function lektionenFaellig(lektionen = [], jetzt) {
     if (!Number.isInteger(l.revisionAm)) ohneDatum.push(l);
     else if (l.revisionAm <= jetzt) faellig.push(l);
   }
-  return { faellig, ohneDatum, text: `${faellig.length} ${faellig.length === 1 ? "Lektion" : "Lektionen"} zur Prüfung fällig` };
+  return { faellig, ohneDatum, text: `${faellig.length} ${faellig.length === 1 ? "Lektion" : "Lektionen"} zur Revision fällig` };
 }

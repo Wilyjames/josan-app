@@ -84,12 +84,12 @@ describe("concept 15.2 — la fiche d'une leçon, eingestellt", () => {
     const o = { fruehMin: 120, revisionAm: 7, verantwortlich: "einsatzleiter" };
     expect(nachtAbfahrtLektionEingestellt(A, o)).toEqual({ ...nachtAbfahrtLektion(A, o), voreingestellt: [] });
   });
-  it("signal « Lektion zur Prüfung fällig » : due seulement si la date est passée ; sans date → à part", () => {
+  it("signal « Lektion zur Revision fällig » : due seulement si la date est passée ; sans date → à part", () => {
     const jetzt = n("2027-03-12", "08:00");
     const r = lektionenFaellig([{ revisionAm: n("2027-03-12", "00:00") }, { revisionAm: n("2027-04-01", "00:00") }, { revisionAm: null }], jetzt);
     expect(r.faellig).toHaveLength(1);
     expect(r.ohneDatum).toHaveLength(1);
-    expect(r.text).toBe("1 Lektion zur Prüfung fällig");
+    expect(r.text).toBe("1 Lektion zur Revision fällig");
     expect(lektionenFaellig([], null).text).toBe("Zeitpunkt nicht gelesen");
     expect(LEKTION_SIGNAL.an).toEqual(["einsatzleiter", "statistiker"]);
   });

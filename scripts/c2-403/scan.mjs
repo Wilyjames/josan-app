@@ -352,6 +352,11 @@ export function korrektur(a) {
   return `-- ${u.text}`;
 }
 
+/** Vrai si un compte a reçu 54001 (« stack depth limit exceeded ») : le monde PGlite est épuisé (C2-403-RELANCE-N2). */
+export function erschoepft(r) {
+  try { return Object.values((r && r.proKonto) || {}).some((v) => v && v.code === "54001"); } catch { return false; }
+}
+
 export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, branche = null, gegen = null, log = () => {} } = {}) {
   const fnNamen = new Set((await db.query("select distinct p.proname from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'")).rows.map((r) => r.proname));
   if (schalter === "an") log(`clés read_from mises « an » : ${await schalterAn(db, root)}`);
@@ -380,6 +385,14 @@ export async function scannen({ root = process.cwd(), db, welt = null, konten, s
       // PGlite reste parfois bloqué dans une transaction avortée après une longue série d'appels : on rebâtit le monde, on rejoue la cible.
       if (!welt) throw e;
       log(`monde rebâti (${z.art} ${z.name} : ${e.code || e.message})`);
+      db = await welt();
+      if (schalter === "an") await schalterAn(db, root);
+      r = await pruefe();
+    }
+    // C2-403-RELANCE-N2 (I73) : un 54001 rendu pour UN compte (sans que la cible lève) = monde PGlite épuisé, pas un verdict :
+    // on rebâtit et on rejoue la cible une fois (banc c2-403-erschoepft). Un 54001 qui reste sur un monde neuf est gardé.
+    if (welt && erschoepft(r)) {
+      log(`monde rebâti (${z.art} ${z.name} : 54001 pour ${Object.entries(r.proKonto).filter(([, v]) => v?.code === "54001").map(([k]) => k).join(", ")})`);
       db = await welt();
       if (schalter === "an") await schalterAn(db, root);
       r = await pruefe();
