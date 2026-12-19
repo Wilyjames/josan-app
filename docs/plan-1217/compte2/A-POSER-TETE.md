@@ -5,11 +5,12 @@ fait foi. Mesure faite sur **pose-1218-n-essai @286ad596a3** : `git cherry` (pat
 Essai à blanc local (non poussé), pile `essai-a-poser` @a4a0fbed6f : 32 commits sur 286ad596a3 (30 de branches et les 2 patchs I145c).
 Bancs : `--maxWorkers=1`, fichier seul, TZ=UTC et Europe/Berlin.
 
-## ⟳ ÉTAT COURANT (I145d, gardien) — tête **f58f1fbd0e** — cette section fait foi (les sections A/B/C plus bas = relevé du 286ad596a3)
+## ⟳ ÉTAT COURANT (I145d, gardien) — tête **1173fb4080** — cette section fait foi (les sections A/B/C plus bas = relevé du 286ad596a3)
 
-Essai à blanc `essai-a-poser` @8b26d26d6a : **0 conflit**, 14 commits (10 lignes + I145c/03). Bancs des lots + keine-paie :
-22/24 en UTC + Berlin (seul rouge : pilot-173-174 16/17, **déjà rouge sur 05c243159a nue** : fiche concept-v2-ergebnis-echt-1219.md sans clé
-au plan → BESOIN propriétaire du plan) ; registres 0/0 ; build factice EXIT 0 (168 assets, 0 hôte réel).
+Essai à blanc `essai-a-poser` @779ac9480c : **0 conflit**, 14 commits (9 lignes + I145c/03). Bancs des lots + keine-paie : 17/20 au premier
+passage — pilot-173-174 16/17 UTC + Berlin (**déjà rouge sur la tête nue** : ergebnis-echt sans clé au plan) ; c2-cles-2bis : délai
+dépassé UTC au PREMIER passage après redémarrage du conteneur (40 s, cache froid), puis 141/141 deux fois de suite (git log seul : 0,9 s).
+Registres 0/0 ; build factice EXIT 0 (169 assets, 0 hôte réel).
 
 ### URGENT — EN TÊTE (homonyme)
 | branche | sha | état |
@@ -20,31 +21,33 @@ au plan → BESOIN propriétaire du plan) ; registres 0/0 ; build factice EXIT 0
 14df6423d8, b6f50214cd, 3612365540, d676a51701 : NE PAS POSER.
 Notes COORD2 : montages-c2 réglé par B (#278) ; I150/3, I150/4, I150/5 ne sont PAS à poser.
 
-### À POSER, dans l'ordre (0 conflit sur 05c243159a)
+### À POSER, dans l'ordre (0 conflit sur 1173fb4080)
 | ordre | branche | sha | mode | note |
 |---|---|---|---|---|
-| 1 | c2-seul-403-relance-n2-1219c-39 | 63ff77d453 | cherry-pick (2) | **REMPLACE** A13 735326ab77 (écartée par C1) et eb8d6dcf96 : rafraîchie par I145d sur 39748265ab (compte de clés en union 61 + lektion_revision = 62, registres refaits). erschoepft 3/3, lektion-libelle 4/4, keine-paie 472, UTC + Berlin |
-| 2 | c2-int-pilot-liste-1219-tete | 1fbfee022b | **MERGE** (ou diff écrasé 286ad596a3..1fbfee022b) — jamais commit par commit | à l'octet de 57ba54048d ; population-porte a2a2e4370d déjà dedans |
-| 3 | c2-seul-warum-liste-karte-1219-tete | d0101de91a | cherry-pick | I148 |
-| 4 | c2-seul-pglite-berlin-1219 | 490972f2b7 | cherry-pick | I148 |
-| 5 | c2-seul-sur-tete-1219b | 202b0b3851 | cherry-pick | I148 (docs) |
-| 6 | c2-seul-fichen-auteur-sur268-1219 | 69dd20ad12 | cherry-pick (ou 684c565bac) | après #268 |
-| 7 | c2-seul-rouges-anciens-1219-tete | **80720db4fd** | cherry-pick | I155e (a) ; REMPLACE eff6bcbc22 / 432c7e6c8a. ⚠ COORD2 annonçait 36a8b16f39 : **absent du dépôt**, la branche distante pointe sur 80720db4fd |
-| 8 | c2-seul-paie-garde-graphe-1219 | 3b9d270484 | cherry-pick | décision C1 05:36Z ; paie-garde-graphe 9/9 UTC + Berlin |
-| 9 | c2-seul-rouges-tete-nue-1219 | 1b1455a863 | cherry-pick | g6 BLEIBEN |
-| 10 | c2-seul-regles-ecran-1219 | 5ca67e91b8 | cherry-pick (2) | |
-| + | besoins/I145c/03-ma-sicht-apres-403c.patch | — | git apply | **c2-cles-2bis est ROUGE sur 05c243159a nue** (fiche c2 `ma:sicht_nur_ich_1219` d'I156 hors liste et incomplète) : le patch met la clé dans la liste (forme « src: » écrite pour un lecteur hors V2) et complète la fiche (Profil, Empfehlung, Rückweg, Standardwerte, Lohn/Projekte). Avec 1 + 03 : 141/141 UTC + Berlin. Sans 403c : `03-ma-sicht-sur-tete.patch` (139/139) |
+| 1 | c2-seul-403-relance-n2-1219c-39 | 63ff77d453 | cherry-pick (2) | registres à régénérer par leurs scripts (I145d) |
+| 2 | c2-int-pilot-liste-1219-tete | 1fbfee022b | **MERGE** (jamais commit par commit) | |
+| 3 | c2-seul-warum-liste-karte-1219-tete | d0101de91a | cherry-pick | |
+| 4 | c2-seul-pglite-berlin-1219 | 490972f2b7 | cherry-pick | |
+| 5 | c2-seul-sur-tete-1219b | 202b0b3851 | cherry-pick | docs |
+| 6 | c2-seul-fichen-auteur-sur268-1219 | 69dd20ad12 | cherry-pick | |
+| 7 | c2-seul-paie-garde-graphe-1219 | 3b9d270484 | cherry-pick | décision C1 05:36Z ; 9/9 |
+| 8 | c2-seul-regles-ecran-1219 | 5ca67e91b8 | cherry-pick (2) | |
+| 9 | c2-seul-zugang-echt-1219-tete | 3faefb5845 | cherry-pick | |
+| 10 | c2-seul-population-fiche-1219 | 68a2765af1 | cherry-pick | |
+| + | besoins/I145c/03-ma-sicht-apres-403c.patch | — | git apply | sans 403c : 03-ma-sicht-sur-tete.patch |
 
-### DÉJÀ DEDANS (posés par C1 depuis 94624ae905)
+### DÉJÀ DEDANS (sur 1173fb4080)
 langue, paie-garde, bancs-paie-coupe, appelants-a-1219b, nach-vollstaendig, relecture-c2-ecrans a/b/c, paie-jsx, solveur-reprise-tete2,
-migrations-aller-retour, population-porte a2a2e4370d, recette-an-1219b, epingles-1219-tete cb60fced42, paie-porte-1219b, I145c/00 et 01.
+migrations-aller-retour, population-porte a2a2e4370d, recette-an-1219b, epingles-1219-tete, paie-porte-1219b, rouges-anciens-1219-tete 80720db4fd,
+ma-optionen-1219b-tete ee3c5031f0, banc-croise-b-1219-tete2 4675f9a9c0, rouges-tete-nue 1b1455a863, gardes-derivees 980fb33f91,
+chromium-rendu 49fa1c7e93 (ancêtre de la tête : zwilling-suite inclus), I145c/00 et 01.
 
 ### ÉCARTÉES / NE PAS POSER
-403-relance-n2-1219b-tete 735326ab77 (C1 : texte affiché sans clé) ; epingles 63cd7c2ead (REMPLACÉE par -tete) ;
-c2-seul-sicht-ma-hors-v2-korrektur-1219 (NE PAS POSER).
+fix:ma_nur_id_1219 (toutes versions, C1 05:18Z) ; 403-relance-n2-1219b-tete 735326ab77 ; epingles 63cd7c2ead ; sicht-ma-hors-v2-korrektur ;
+I150/3, /4, /5. montages-c2 réglé par #278.
 
-### En attente d'un nouveau sha (rebase en cours)
-rouges-anciens, ma-optionen-1219b, banc-croise-b-tete (I155e) ; aus-octet (I148d, référence relevée sur 94624ae905).
+### En attente d'un sha
+aus-octet (I148d) ; c2-seul-sicht-ma-nur-ich-tete-1219 (I156, tête de liste homonyme).
 
 ## A. À POSER — dans cet ordre (essai à blanc : 0 conflit dans cet ordre)
 
