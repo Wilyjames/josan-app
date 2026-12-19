@@ -4,7 +4,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
 
 const WURZEL = process.cwd();
 
@@ -28,7 +27,8 @@ export function c2Schluessel() {
       const p = path.join(d, e.name);
       const rel = path.relative(WURZEL, p).split(path.sep).join("/");
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
-      if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel) || PAIE_NAME.test(rel) || /lohn/i.test(e.name)) continue;   // I167c : + PAIE_NAME et *Lohn* (LohnAusgleichHinweis.jsx était lu, surveillant 19.12)
+      // I158i : LOHN tient compte de la casse ; « LohnAusgleichHinweis.jsx » était lu. Test insensible à la casse AVANT la lecture (COORD 08:41Z).
+      if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel) || /(^|\/)lohn/i.test(rel)) continue;
       for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]);
     }
   };
