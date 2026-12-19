@@ -74,3 +74,17 @@ Modules : `lib/demoData.js`, `demoSchichtenDev.js`, `demoWeltOktober.js`, `demoW
 - L'état des clés en prod n'est pas lu par le banc (le TSV est sur le bus). Il est figé dans ce rapport.
 
 **Incident de méthode, déclaré à COORD :** un premier grep de contenu sur les 4116 modules du bundle est passé une fois sur des fichiers de paie (`src/lib/lohn*`, `src/modules/lohn/**`). Seuls des noms ont été imprimés. Le filtre PAIE a été appliqué ensuite partout, banc compris.
+
+## DÉCISIONS COORD (19.12)
+
+- **V2 · `projektierung/beispiel.js` : ACCEPTÉ.** Ces exemples sont étiquetés « Beispiel · … », en lecture seule, et c'est l'utilisateur qui les choisit : rien n'est présenté comme réel. Le banc le surveille :
+  - chaque exemple est reconnu par `istBeispiel`, avec un numéro `XX0-00-0000n`, et le reste quand un dossier est créé à partir de lui ;
+  - le préfixe « Beispiel · » est présent aux deux lignes de l'en-tête ;
+  - `istBeispiel` bloque Wochenplan, Melden et `updateWeek`, et met la saisie en lecture seule.
+  Si l'une de ces conditions tombe, le banc passe au rouge.
+- **V1 · `planspiel.gen.js` :** zone PLANSPIEL, où la clé `fix:planspiel_keine_fakezahlen_1219` est en cours. Ici, on relève seulement. Quand le chemin sera débranché, l'entrée SICHTBAR sortira du REGISTRE (②).
+- **G1 :** réglé par hotfix7 (TERRAIN). Une fois hotfix7 PRÊT, le banc prouvera que `datenWahl` ne rend **jamais** la copie quand `echte_daten` est AN, même si la lecture réelle rend `null` ou lève. **Ajout à venir, en attente de hotfix7.**
+- **G2 :** `concept:v2_ecran_modi_1218` et `concept:v2_ecran_szenarien_1218` restent absentes ou « aus » tant que leur lecture n'est pas réelle. Le banc vérifie :
+  - que `V2Zwilling.jsx` n'a toujours aucune lecture réelle ;
+  - qu'aucune migration et aucune source de l'app (hors tests) n'allume ces clés.
+- **Déclaration paie :** notée par COORD, le filtre est en place. Clos.
