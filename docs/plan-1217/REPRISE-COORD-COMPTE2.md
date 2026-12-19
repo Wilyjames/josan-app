@@ -261,3 +261,22 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
   - Plan-Wirkung : non conclu.
 - **Pas encore confirmés arrêtés** : B, V2, PLANSPIEL. QUELLEN est arrêté : sa chasse Planspiel en prod est à relancer, voir ETAT-QUELLEN-1219.md. Les relais détaillés sont dans etat/P.md et etat/PLANSPIEL-3.md.
 - **V2 : nouvelle tête reprise/v2-r2-fix-1219 @699a76064b**, qui remplace b46ec5a416. Elle contient la prod 9d0a695fed et 3 tests ré-épinglés : 113 fichiers verts en UTC+Berlin, build factice OK. **ATTENTION : elle ne contient PAS encore les corrections de la revue SELBST (§2.5, points 1, 2, 3, 4 et 6). Elle reste BLOQUÉE pour la prod** tant que ces corrections ne sont pas faites et repassées par MZ, TERRAIN klick-r2, QUELLEN et le delta SELBST. Pour le déploiement, il faudra aussi fusionner la prod e975655dc8.
+
+## COORD2 a repris la COORDINATION · 19.12 09:46Z UTC (ordre du Chef)
+Les 14 fenêtres du compte 1 sont relancées dans le compte 2, chacune reprend sa ligne d'ARRET-1219.md (sessions ci-dessous). Commits REPRISE. COORD2 seul déploie (feu vert du Chef). Prod = e975655dc8.
+
+- B session_013TyqLH7kuaG1z7V58MARws
+- TERRAIN session_013TyqLGa5QTa9dKTFHP1VeA
+- MZ session_013TyqLEvf784AoBEN3UQr5Y
+- V2 session_013TyqLJTEwrXvmbADVJekEa
+- C session_013TyqLJLaMcNsLJxyUwpa3m
+- P session_013TyqLGEqX8CgKS2mKsXvtp
+- SELBST session_013TyqLGRHpKNtA4P1hYetUk
+- RACCORD session_013TyqLEVRZGBwYEUH47nWNE
+- RECETTE session_013TyqLEAjfD92SWE1HfrseY
+- ROUGES session_013TyqLHjeuB7UtvGKKt6WEB
+- PLANSPIEL session_013TyqLGT8SZdrv3Hu5mvgBU
+- PLANSPIEL-2 session_013TyqLHMYrzqho8j32fNNwH
+- PLANSPIEL-3 session_013TyqLFNHib6mSLqR46D89H
+- QUELLEN session_013TyqLHdESp7eWA63L1LkZr
+- DOSSIER session_013TyqLFSxzsRBn9FTYmmWd3
