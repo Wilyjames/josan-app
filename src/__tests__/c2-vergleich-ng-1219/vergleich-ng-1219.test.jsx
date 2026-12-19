@@ -36,9 +36,11 @@ const BASIS = { "concept:v2_echte_daten_1217": "an", "fix:v2_sans_kopie_1219": "
 const karte = (k) => schalterLeserSetzen(() => k);
 const AN = () => karte({ ...BASIS, [FIX]: "an" });
 /** Les écarts de la tête sans le patch C1. Mode STRENG : aucun. */
-export const BESOIN_C1 = { "Vergleich · ohne Schicht": "01-echt-vergleich-nicht-gelesen.patch", "V2Vergleich · ohne Schicht": "01-echt-vergleich-nicht-gelesen.patch" };
+// 19.12 (K-ROUGES-GARDE) : la prod R2 (97862c5632) a corrigé la donnée (« Keine Schicht gelesen. », « nicht gelesen ») ; reste l'écart du texte « Wochenplan nicht gelesen. » dans le HTML, que seul le patch pose.
+export const BESOIN_C1 = { "V2Vergleich · ohne Schicht": "01-echt-vergleich-nicht-gelesen.patch" };
 const FALSCH = ["Alle Schichten bereit.", "0 Std.", "0 von 0"];
 
+const istFalsch = (p) => FALSCH.some((f) => [p.grund, p.stunden, p.teams, p.posten].includes(f));
 const vg = (stand) => { _laufLeeren(); const x = echterVergleich(stand, { heute: "2026-12-16" }); return { ...x, varianten: x.varianten.map(({ verdikte, ...p }) => ({ ...p, n: verdikte.length })) }; };
 const bild = () => { _laufLeeren(); return r(h(V2Vergleich)); };
 const leer = () => { _appStandLeeren(); return { vg: vg({}), html: bild() }; };
@@ -56,7 +58,7 @@ function faelle() {
   AN();
   const e = [];
   const { vg: v, html } = leer();
-  if (v.varianten.some((p) => FALSCH.some((f) => [p.grund, p.stunden, p.teams, p.posten].includes(f)))) e.push("Vergleich · ohne Schicht");
+  if (v.varianten.some(istFalsch)) e.push("Vergleich · ohne Schicht");
   const t = htmlText(html);
   if (FALSCH.some((f) => t.includes(f)) || !t.includes("Wochenplan nicht gelesen.")) e.push("V2Vergleich · ohne Schicht");
   return e;
@@ -89,11 +91,12 @@ describe("echte_daten + sans_kopie AN, Schichten non lues : jamais « Alle Schic
   it(STRENG ? "STRENG : aucun écart (patch C1 appliqué)" : "tête sans le patch : exactement les écarts de BESOIN_C1", () => {
     expect(faelle()).toEqual(STRENG ? [] : Object.keys(BESOIN_C1));
   });
-  it(STRENG ? "patch posé : P0 et P1 « zu bestätigen · Wochenplan nicht gelesen. », aucun 0" : "tête sans le patch : le constat mesuré (« Alle Schichten bereit. », « 0 Std. », « 0 von 0 »)", () => {
+  it(STRENG ? "patch posé : P0 et P1 « zu bestätigen · Wochenplan nicht gelesen. », aucun 0" : "tête (prod R2 97862c5632) : « Keine Schicht gelesen. » et « nicht gelesen », jamais « Alle Schichten bereit. », « 0 Std. », « 0 von 0 »", () => {
     const { vg: v, html } = leer();
     if (!STRENG) {
-      for (const p of v.varianten) expect([p.grund, p.stunden, p.teams, p.posten]).toEqual(["Alle Schichten bereit.", "0 Std.", "0 von 0", "0 von 0"]);
-      expect(htmlText(html)).toContain("Alle Schichten bereit.");
+      for (const p of v.varianten) expect([p.grund, p.stunden, p.teams, p.posten]).toEqual(["Keine Schicht gelesen.", "nicht gelesen", "nicht gelesen", "nicht gelesen"]);
+      expect(htmlText(html)).toContain("Keine Schicht gelesen.");
+      for (const f of FALSCH) expect(htmlText(html), f).not.toContain(f);
       return;
     }
     for (const p of v.varianten) expect([p.zustand, p.grund, p.stunden, p.teams, p.posten]).toEqual(["zu_bestaetigen", "Wochenplan nicht gelesen.", "nicht gelesen", "nicht gelesen", "nicht gelesen"]);
@@ -108,8 +111,12 @@ describe("echte_daten + sans_kopie AN, Schichten non lues : jamais « Alle Schic
     expect(JSON.stringify(voll())).toBe(JSON.stringify(an));
   });
   it("contre-épreuve du juge : la sortie fautive de la tête (gold-aus) est bien détectée", () => {
-    expect(GOLD.leer.vg.varianten.some((p) => p.grund === "Alle Schichten bereit.")).toBe(true);
-    expect(htmlText(GOLD.leer.html)).toContain("Alle Schichten bereit.");
+    // 19.12 : le gold décrit désormais la tête corrigée (R2) ; la sortie FAUTIVE d'hier (instantané d'origine, valeurs littérales) doit rester détectée par le même juge.
+    const fautiv = { grund: "Alle Schichten bereit.", stunden: "0 Std.", teams: "0 von 0", posten: "0 von 0" };
+    expect(istFalsch(fautiv)).toBe(true);
+    for (const f of FALSCH) expect(istFalsch({ grund: "", stunden: f, teams: "", posten: "" }) || istFalsch({ grund: f, stunden: "", teams: "", posten: "" }) || istFalsch({ grund: "", stunden: "", teams: f, posten: "" }), f).toBe(true);
+    expect(GOLD.leer.vg.varianten.some(istFalsch)).toBe(false);
+    expect(htmlText(GOLD.leer.html)).toContain("Keine Schicht gelesen.");
   });
 });
 
