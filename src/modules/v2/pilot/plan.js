@@ -81,6 +81,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },
   { key: "concept:v2_quellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Stand und Quelle an jedem Element" },
   { key: "concept:v2_ressource_rueckkehr_1219", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "teamleiter", "fuhrpark", "material"]), was: "Ressource wieder einsatzbereit" },
+  { key: "concept:v2_bestand_gemeinsam_1219", phase: "vorbereitung", sieht: PLAN, was: "Material · gemeinsamer Bestand aller Baustellen" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
@@ -157,6 +158,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_terrain_1217", phase: "vorbereitung", sieht: LEITUNG, was: "Terrain (Mitarbeiter sehen nur sich selbst)" },
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
   { key: "concept:v2_team_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)" },
+  { key: "concept:v2_dossier_warum_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Dossier „Warum“ je Schicht (nur lesen)" },   // K-DOSSIER-WARUM, ligne posée au croisement r48×team (pilot-173-174 ①) ; fiche concept-v2-dossier-warum-1219.md
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
