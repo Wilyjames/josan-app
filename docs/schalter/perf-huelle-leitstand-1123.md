@@ -22,3 +22,10 @@ Allumer : bâtir avec `PERF_HUELLE_LEITSTAND_1123=an`. Éteindre : bâtir sans. 
 - `src/__tests__/m8-nuit-1123/huelle-leitstand.test.js` (6 cas) : ROUGE 2/6 sur bc5ec4aa54 → VERT 6/6 ; AUS (absente, `aus`, `ein`, `true`) = liste d'aujourd'hui.
 - Voisins du découpage, AUS : k4-chunk-plan, r35-chunk-gruppen, zero-pr-ma-l-04, perf-c2-1114 c2-asset-grenze, audit2-serveur sw-borne : verts.
 - Sous AN (vrai build rolldown) : le banc C1 de la branche d'origine (c1-huelle-ohne-geteilt-spaet, 2/4 rouge sur T6) 4/4, et les mêmes voisins verts, borne MAX_ASSETS comprise : 28/28.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Build-Schalter, nicht über read_from; wird beim Build entschieden (Koordination), nicht in app_config.
+- **Profil** : kein Bildschirm — Aufteilung der Build-Dateien; kein Profil sieht einen Unterschied.
+- **Rückweg** : Build-Variable entfernen (oder ≠ « an ») und neu bauen — dieselbe Aufteilung wie vorher; nichts in der Datenbank.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

@@ -1,4 +1,4 @@
-# Schalter `netz:kunde_stufe3_1204` — « kunde » ohne Geld nicht mehr gedeckelt (FRAGE an die Eigentümerin)
+# `netz:kunde_stufe3_1204` — Schalter `netz:kunde_stufe3_1204` — « kunde » ohne Geld nicht mehr gedeckelt (FRAGE an die Eigentümerin)
 
 04.12.2026, M10-A3 (Los T14, Zweig `m10/a-t14-1204`). Migration `supabase/migrations/20261204200310_netz_kunde_stufe3.sql`,
 Inverse `supabase/rollback/20261204200310_netz_kunde_stufe3_inverse.sql` (**nie automatisch**). Standard AUS (Schlüssel
