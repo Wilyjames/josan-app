@@ -1,0 +1,14 @@
+diff --git a/src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js b/src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js
+index aefe8fde26..c1f4bca28b 100644
+--- a/src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js
++++ b/src/modules/v2/autonomie/__tests__/zulaessigkeit.test.js
+@@ -171,6 +171,8 @@ describe("R33 · module désactivé / clés indisponibles : aucun nouveau geste,
+     expect(reinheit(resolve(__dirname, "../index.js"), { erlaubtUnter: V2 }).verboten).toEqual([]);
+     const SRC = resolve(__dirname, "../../../..");
+     const alle = (d, o = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) alle(p, o); else if (/\.(js|jsx)$/.test(n)) o.push(p); } return o; };
+-    expect(alle(SRC).filter((f) => !f.startsWith(V2) && /v2\/autonomie/.test(readFileSync(f, "utf8")))).toEqual([]);
++    // un BANC n'est pas un écran : seul ce banc-là est exclu, par son chemin exact (a23, REPRISE 0fec36947a) — tout autre fichier reste compté
++    const BAENKE = [join(SRC, "__tests__/a23-1219/selbst-zahlen-gezaehlt.test.js")];
++    expect(alle(SRC).filter((f) => !f.startsWith(V2) && !BAENKE.includes(f) && /v2\/autonomie/.test(readFileSync(f, "utf8")))).toEqual([]);
+   });
+ });

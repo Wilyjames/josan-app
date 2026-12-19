@@ -365,7 +365,7 @@ function ModiInhalt() {
   const [modus, setModus] = useState("unternehmen");
   const profil = String((verlaufAkteur() || {}).drole || "");
   const m = MODI.find((x) => x.id === modus);
-  const reel = v2ZwillingReelAn();
+  const reel = v2ZwillingReelAn(); const sichtbar = kopieGesperrt() ? MODI.filter((x) => x.id === "unternehmen" || x.id === "karte") : MODI;   // echte AN : seulement les modes réels (F28 reel.js), jamais la copie
   return (
     <section className="v2e" aria-label={tt("Digitaler Zwilling")} data-anker="v2.modi">
       <Stil />
@@ -373,19 +373,19 @@ function ModiInhalt() {
         <NeuMarke />
         <p className="v2e-ueber">{tt("Digitaler Zwilling")}</p>
         <div className="v2e-wahl" role="group" aria-label={tt("Ansicht")}>
-          {MODI.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
+          {sichtbar.map((x) => <button key={x.id} type="button" aria-pressed={modus === x.id} data-modus-wahl={x.id} onClick={() => setModus(x.id)}>{tt(x.titel)}</button>)}
         </div>
         <p className="v2e-leise">{tt(m.satz)}</p>
         {modus !== "organisation" && !(reel && (modus === "unternehmen" || modus === "karte")) ? <UebungBand /> : null}
       </div>
       {modus === "unternehmen" ? (reel ? <UnternehmenEcht profil={profil} /> : <Unternehmen profil={profil} />) : null}
       {modus === "karte" ? (reel ? <KarteEcht /> : <Karte />) : null}
-      {modus === "szenarien" ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
+      {modus === "szenarien" && !kopieGesperrt() ? (v2SzenarienAn() ? <SzenarienInhalt hier /> : <p className="v2e-leise" data-aus="">{tt("Dieser Bildschirm ist noch ausgeschaltet.")}</p>) : null}
     </section>
   );
 }
 
 export function V2Modi() {
-  if (!v2ModiAn()) return null; if (kopieGesperrt()) return null;
+  if (!v2ModiAn()) return null; if (kopieGesperrt() && !v2ZwillingReelAn()) return null;
   return <ModiInhalt />;
 }
