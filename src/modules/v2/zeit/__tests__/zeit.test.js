@@ -268,7 +268,8 @@ describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
   const module = { "kern/zeit.js": kern, "kern/vertrag.js": kern, "kern/verdikt.js": kern, "l0/messung.js": l0, "l0/regeln.js": l0, "zeit/zahlen.js": Z, "zeit/lage.js": Z, "zeit/zeitachse.js": Z, "zeit/vertraege.js": Z, "autonomie/zulaessigkeit.js": autonomie, "modell/lv.js": lvModell, "dossier/entscheidung.js": entscheidungModell, "resilienz/fragilitaet.js": fragilitaetModell };   // + AUDIT 19 G2 (18.12) : pointeurs LV, Verlauf, Resilienz corrigés
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
-      const [datei, name] = g.code.split("#");
+      const [ort, name] = g.code.split("#");
+      const datei = { Vernetzung: "src/lib/vernetzung/stufe.js" }[ort] || ort;   // A30 : « Vernetzung » nommée sans chemin dans glossar.js (banc stufe-v1)
       if (datei.startsWith("src/")) {   // A30 (19.12) : pointeur hors V2 (Projektierung, Netz) → l'export existe dans ce fichier
         const text = readFileSync(new URL(`../../../../../${datei}`, import.meta.url), "utf8");
         expect(new RegExp(`^export (async )?(function|const|class) ${name}\\b`, "m").test(text), `${g.begriff} → ${g.code}`).toBe(true);
