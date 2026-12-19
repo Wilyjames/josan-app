@@ -537,7 +537,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-bancs-froids-1219 | c480842cd4 | ABANDONNÉE (C1 06:04Z a posé 826b06371e ; la fiche/liste viennent d'I163) — ancien texte : LIVRER à la place de 826b06371e (P-49) : la suite retire l'ajout ma-sicht-nur-ich de la liste et de la fiche (propriétaires I157c / I163) ; c2-cles-2bis 137/138 = même rouge que la tête nue |
 | reprise/c2-seul-echt-13-19-1219 | cca9e0d3b4 | LIVRER (bancs + rapport seuls ; §13.1 14.3 16.3 16.6 17.1 19.1 19.3 GETESTET-PRÊT ; BESOIN C1 §13.4 §19.2) |
 | reprise/c2-seul-i150e-1219 | 7bde9f88ac | DOCS-BANC (patchs C1 besoins/I150e : assistant bureau sous fix:assistent_ma_abwesend_1219 ; Plan.jsx « Std. » sous fix:ma_plan_std_1219) |
-| reprise/c2-seul-5-fiches-1219 | 83688946a1 | LIVRER (5 fiches c2 + 62 clés ; remplace c2-seul-fichen-auteur-sur268-1219 69dd20ad12) |
+| reprise/c2-seul-5-fiches-1219 | 83688946a1 | DÉJÀ DEDANS (tête 50d9ecb7db, 87f8ecc1ac) — ancien : LIVRER (5 fiches c2 + 62 clés ; remplace c2-seul-fichen-auteur-sur268-1219 69dd20ad12) |
 | reprise/c2-seul-referenzen20-cause-1219 | 9cc2db3e06 | LIVRER (sur 9cceb27ef3 ; remplace la partie referenzen de 5007ac108d P-52) |
 | reprise/c2-seul-liste-karte-1219 | cd916448cb | LIVRER (banc liste-karte 11/11 ; écarts AUS = 2 lignes C1 nommées ; sur b3be886821) |
 | reprise/c2-int-banc-croise-b-1219-tete2 | 4675f9a9c0 | DÉJÀ DEDANS (contenu dans la tête 9cceb27ef3, P-39 clos) |
