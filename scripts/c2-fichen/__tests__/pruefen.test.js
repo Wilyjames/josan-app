@@ -58,6 +58,13 @@ describe("C2-FICHEN · pruefen.mjs", () => {
     expect(ficheMaengel(ohneIdent)).toEqual(["Rückweg: App identisch"]);
   });
 
+  it("une ligne qui commence par « #149 » (numéro de lot, pas un titre Markdown) reste dans le paragraphe du Rückweg ; un vrai titre « ## » le ferme", () => {
+    const mitNummer = VOLL.replace("En base : rien n'est écrit, aucune migration.", "#149 choix-tor/01 : app identique à l'octet. Aucune donnée, aucune migration.").replace(", app identique à l'octet", "");
+    expect(ficheMaengel(mitNummer)).toEqual([]);
+    const mitTitel = VOLL.replace("En base : rien n'est écrit, aucune migration.", "## Suite\nEn base : rien n'est écrit, aucune migration.");
+    expect(ficheMaengel(mitTitel)).toEqual(["Rückweg: was in der Datenbank bleibt"]);
+  });
+
   it("Profil manquant ou en français, Empfehlung, Lohn/Projekte, valeurs par défaut : chacun signalé", () => {
     expect(ficheMaengel(VOLL.replace(/^\*\*Profil\*\*.*$/m, ""))).toContain("Profil");
     expect(ficheMaengel(VOLL.replace(/^\*\*Profil\*\* : .*$/m, "**Profil** : seulement le moteur, pour les profils du bureau."))).toContain("Profil nicht deutsch");

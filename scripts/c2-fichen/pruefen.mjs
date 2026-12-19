@@ -27,7 +27,7 @@ function absatz(t, re) {
   const i = z.findIndex((l) => re.test(l));
   if (i < 0) return null;
   const out = [z[i]];
-  for (let j = i + 1; j < z.length && z[j].trim() && !/^(\*\*[^*]+\*\*\s*:|#)/.test(z[j]); j++) out.push(z[j]);
+  for (let j = i + 1; j < z.length && z[j].trim() && !/^(\*\*[^*]+\*\*\s*:|#{1,6}\s)/.test(z[j]); j++) out.push(z[j]);
   return out.join(" ");
 }
 
