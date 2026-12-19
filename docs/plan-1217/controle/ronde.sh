@@ -14,8 +14,9 @@ info "prod=${P:0:10} essai=${E:0:10} train5=${T:0:10}"
 IDX=$(curl -s https://josan-cockpit.de/ | grep -oE 'index-[A-Za-z0-9_-]+\.js' | head -1)
 grep -q "${IDX%.js}" docs/plan-1217/PROD-SHA && info "site sert $IDX (inscrit)" || act "site sert $IDX, absent de PROD-SHA"
 # 2. PRÊT (PRETS.md + MESSAGES-C3) : dernier sha par branche
-SRC="docs/plan-1217/PRETS.md docs/plan-1217/compte3/MESSAGES-C3.md"
+SRC="docs/plan-1217/PRETS.md docs/plan-1217/compte3/MESSAGES-C3.md"   # PRETS.md = source de vérité ; MESSAGES-C3 lu aussi par prudence
 grep -hE 'PR[ÊE]T( \(| :| HOTFIX|\*\*)' $SRC | grep -viE 'REFUS|refusé|PAS ACCEPT|ATTENTE' | grep -oE '(c3|reprise)/[A-Za-z0-9._-]+ @[0-9a-f]{7,40}' | awk '{d[$1]=$2} END{for(b in d) print b, d[b]}' | sort > /tmp/ronde_prets.$$
+echo "info    $(wc -l < /tmp/ronde_prets.$$) lots PRÊT lus (0 = ALERTE outil)"; [ -s /tmp/ronde_prets.$$ ] || act "ronde.sh n'a lu AUCUN PRÊT : outil ou locale cassé"
 EXCLU=$(grep -hoE 'EXCLU[^|]{0,3}(c3|reprise)/[A-Za-z0-9._-]+' $SRC | grep -oE '(c3|reprise)/[A-Za-z0-9._-]+' | sort -u)
 while read b s; do s=${s#@}; git cat-file -e "$s^{commit}" 2>/dev/null || { act "PRÊT $b @$s : sha inconnu (fetch ?)"; continue; }
   tete=$(git rev-parse -q --verify "origin/$b" 2>/dev/null)
@@ -25,7 +26,8 @@ while read b s; do s=${s#@}; git cat-file -e "$s^{commit}" 2>/dev/null || { act 
   echo "$EXCLU" | grep -qx "$b" && continue
   grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue
   # (b) hotfix prod : seulement le sha qui suit directement « HOTFIX PROD … <branche> @ »
-  if grep -hoE "HOTFIX PROD[^@]{0,120}$b @[0-9a-f]{7,40}" $SRC | grep -q "@${s:0:10}"; then act "HOTFIX PROD À DÉPLOYER : $b @$s"; continue; fi
+  if grep -hoE "HOTFIX PROD[^@]{0,120}$b @[0-9a-f]{7,40}" $SRC | grep -q "@${s:0:10}"; then
+    git merge-base --is-ancestor $P $s && act "HOTFIX PROD À DÉPLOYER : $b @$s" || act "HOTFIX $b @${s:0:10} NE CONTIENT PAS la prod ${P:0:10} → renvoyer au compte 3 (fusionner la prod en avant)"; continue; fi
   act "PRÊT hors prod/essai/train5 : $b @$s"
 done < /tmp/ronde_prets.$$
 # 3. lot_fini : chaque PRÊT doit avoir une ligne CONTROLE-OK sur son sha
@@ -40,6 +42,13 @@ for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/c3/)
   grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue   # destination inscrite pour CE sha
   grep -qE "$b.*(REMPLAC|ABANDON|EXCLU|NON PROUV|ÉCART)" $SRC docs/plan-1217/compte3/ORDRES-C3.md && continue   # verdict définitif écrit
   act "branche sans destination : $b ${s:0:10} (lot_fini puis ligne dans controle/destinations.tsv)"
+done
+# 4b. ancienneté : un TRAIN-PRÊT doit contenir l'essai ET la prod actuels
+grep -hoE 'TRAIN-PR[ÊE]T[^@]{0,80}@[0-9a-f]{7,40}' docs/plan-1217/PRETS.md | tail -1 | grep -oE '[0-9a-f]{7,40}$' | while read t; do
+  git cat-file -e "$t^{commit}" 2>/dev/null || continue
+  git merge-base --is-ancestor $t $E && continue
+  git merge-base --is-ancestor $E $t || act "dernier TRAIN-PRÊT ${t:0:10} ne contient pas l'essai ${E:0:10}"
+  git merge-base --is-ancestor $P $t || info "dernier TRAIN-PRÊT ${t:0:10} ne contient pas la prod ${P:0:10} (fusion de la prod à faire à la pose)"
 done
 # 5. BESOIN COORD2 des 2 dernières heures non soldés (à lire)
 git log --since='2 hours ago' -p -- docs/plan-1217/compte3/MESSAGES-C3.md docs/plan-1217/PRETS.md | grep -E '^\+.*BESOIN( COORD2)?' | grep -viE 'LEVÉ|fait' | cut -c2-200 | sed 's/^/LIRE    /'

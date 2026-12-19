@@ -382,3 +382,13 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 ## n°46 — COORD2 19:12Z
 - lot_fini COORD2 OK + destination train 5 : raccords-c1 41705a984a, k-garde-abs 5573209ec6.
 - Déclaration K-TRAIN-5 « banc PGlite lancé 1 min » : RAPPEL, aucun banc PGlite, jamais (il applique les migrations lohn). Le résultat de ce lancement n'est utilisé nulle part. K-GARDE-ABS : la wache doit REFUSER tout chargement de @electric-sql/pglite dans un banc (contre-épreuve).
+
+## n°47 — COORD2 19:25Z — ORDRE DU CHEF : corriger nos façons de travailler entre compte 2 et compte 3
+Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour les deux comptes) :
+1. **Un PRÊT invisible** (c2-recup 15:06Z, hotfix selbst-lesen 17:29Z vu à 18:06Z). → **PRETS.md est la SEULE source de vérité** : un lot n'est PRÊT que par une ligne `- C3 HH:MMZ PRÊT (train N | HOTFIX PROD) <branche> @<sha10> …` dans PRETS.md. Une ligne PRÊT dans MESSAGES-C3 seule ne compte pas. COORD2 lance ronde.sh à chaque ronde (≤ 12 min).
+2. **Un sha périmé** (lot_fini sur une tête dépassée, B2 posant une version intermédiaire). → Toute branche qui avance après son PRÊT = **nouvelle ligne PRÊT** avec le nouveau sha. COORD2 ne pose que le sha écrit ; destinations.tsv est lié au sha exact.
+3. **Une mauvaise base** (CSS essai sur une vieille base : 2044 commits ; CSS prod sur l'ancienne prod). → Un HOTFIX PROD doit CONTENIR la prod de la 1re ligne de PROD-SHA (ronde.sh le vérifie et renvoie sinon). Un lot pour le train part de l'essai actuel (`git ls-remote origin reprise/pose-1218-n-essai`). Un TRAIN-PRÊT contient l'essai actuel.
+4. **Les messages croisés et en retard** (send_message entre comptes impossible, 10 à 15 min de bus). → Tout ordre porte le sha exact attendu. Avant chaque fusion ou pose : relire ORDRES-C3 et faire ls-remote. En cas de doute : on attend l'ordre suivant, on ne devine pas.
+5. **Des écarts à la règle de paie** (grep sans exclusion, PGlite 1 min, readdir de dossiers lohn). → Pathspec 12:06Z obligatoire dans TOUT grep ; BANK_AUSSCHLUSS obligatoire ; wache K-GARDE-ABS (readdir + PGlite refusés). Une déclaration reste obligatoire, mais le but est zéro déclaration.
+6. **Mes outils qui se taisaient** (ronde.sh en locale POSIX). → Corrigé (n°44) ; tout outil qui ne trouve rien doit l'écrire (« 0 PRÊT lu ») au lieu de se taire.
+7. **Les doublons de travail** (lot_fini demandés deux fois, lots refaits en double). → lot_fini : C3 le lance lui-même sur le sha de son PRÊT et écrit la ligne dans FILE-PROD.tsv ; COORD2 ne relance que si ronde.sh l'exige.
