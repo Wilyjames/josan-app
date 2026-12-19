@@ -1,0 +1,78 @@
+// concept 8.5 · 14.3 · 14.4 · 18 — banc des preuves recalées (C2-PREUVES-LIGNES, I53).
+// Rapport : docs/plan-1217/audit/PREUVES-LIGNES.md. Pour chaque preuve fichier:ligne corrigée dans AUDIT-08,
+// AUDIT-14-15 et AUDIT-18-20 : la référence corrigée figure dans le rapport, le fichier existe, la ligne existe
+// et elle contient le motif qui prouve la règle. Lecture seule : aucun moteur importé.
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const V2 = fileURLToPath(new URL("../../", import.meta.url));
+const ROOT = path.resolve(V2, "../../..");
+const AUDIT = path.join(ROOT, "docs/plan-1217/audit");
+const zeile = (rel, n) => {
+  const p = path.join(V2, rel);
+  if (!fs.existsSync(p)) return null;
+  const z = fs.readFileSync(p, "utf8").split("\n");
+  return n >= 1 && n <= z.length ? z[n - 1] : null;
+};
+
+// [rapport, référence écrite dans le rapport, fichier (sous src/modules/v2), ligne, motif attendu]
+const PREUVES = [
+  ["AUDIT-08.md", "`ziel/strategie.js:18-20`, `:46-69`", "ziel/strategie.js", 18, "OPTION_ARTEN"],
+  ["AUDIT-08.md", "`ziel/strategie.js:18-20`, `:46-69`", "ziel/strategie.js", 46, "export function strategieVergleich"],
+  ["AUDIT-08.md", "`strategie.js:25`, `:64`", "ziel/strategie.js", 25, "o.verfuegbarAb"],
+  ["AUDIT-08.md", "`strategie.js:25`, `:64`", "ziel/strategie.js", 64, "ab ${o.verfuegbarAb}"],
+  ["AUDIT-08.md", "`strategie.js:31`, `:61`", "ziel/strategie.js", 31, "bestaetigt: false, fiktiv: true"],
+  ["AUDIT-08.md", "`strategie.js:31`, `:61`", "ziel/strategie.js", 61, "nie zum bestätigten Personal"],
+  ["AUDIT-08.md", "`strategie.js:31`, `:62`", "ziel/strategie.js", 31, "anonym:"],
+  ["AUDIT-08.md", "`strategie.js:31`, `:62`", "ziel/strategie.js", 62, "keine Einzelperson"],
+  ["AUDIT-14-15.md", "ausfuehren.js:69 → tore.js:95, :109", "ausfuehrung/ausfuehren.js", 69, "torPruefen(op, lage, { recht: rechte[op.id]"],
+  ["AUDIT-14-15.md", "ausfuehren.js:69 → tore.js:95, :109", "ausfuehrung/tore.js", 95, "export function torPruefen"],
+  ["AUDIT-14-15.md", "ausfuehren.js:69 → tore.js:95, :109", "ausfuehrung/tore.js", 109, "if (recht !== true)"],
+  ["AUDIT-14-15.md", "ausfuehren.js:35-36, :71-77", "ausfuehrung/ausfuehren.js", 36, "haende = {}"],
+  ["AUDIT-14-15.md", "ausfuehren.js:35-36, :71-77", "ausfuehrung/ausfuehren.js", 71, "const hand = haende[op.geste]"],
+  ["AUDIT-14-15.md", "ausfuehren.js:11-12, :46-51", "ausfuehrung/ausfuehren.js", 11, "nachsehen(schluessel)"],
+  ["AUDIT-14-15.md", "ausfuehren.js:11-12, :46-51", "ausfuehrung/ausfuehren.js", 48, "befund = await nachsehen(op.schluessel)"],
+  ["AUDIT-14-15.md", "ausfuehren.js:11-12, :46-51", "ausfuehrung/ausfuehren.js", 51, "ein Mensch prüft beim Modul"],
+  ["AUDIT-14-15.md", "wiederaufnahme.js:19, :38-53", "ausfuehrung/wiederaufnahme.js", 19, "Anderes Bett suchen"],
+  ["AUDIT-14-15.md", "wiederaufnahme.js:19, :38-53", "ausfuehrung/wiederaufnahme.js", 38, "export function teilStand"],
+  ["AUDIT-14-15.md", "wiederaufnahme.js:19, :38-53", "ausfuehrung/wiederaufnahme.js", 53, "ausgesetzt: st.ausgesetzt"],
+  ["AUDIT-14-15.md", "wiederaufnahme.js:65-74", "ausfuehrung/wiederaufnahme.js", 65, "export function verzichten"],
+  ["AUDIT-14-15.md", "wiederaufnahme.js:26-31", "ausfuehrung/wiederaufnahme.js", 26, "export function wasRueckgaengig"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:126", "l0/__tests__/sechs-versuche.test.js", 126, "(R06, R42–R43)"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:78", "l0/__tests__/sechs-versuche.test.js", 78, "② L0 R38"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:57", "l0/__tests__/sechs-versuche.test.js", 57, "(R01, R37–R39)"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:87", "l0/__tests__/sechs-versuche.test.js", 87, "② L0 R39"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:101", "l0/__tests__/sechs-versuche.test.js", 101, "(R40–R41)"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:158", "l0/__tests__/sechs-versuche.test.js", 158, "(R10, R44–R45)"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:177", "l0/__tests__/sechs-versuche.test.js", 177, "② L0 R45"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:190", "l0/__tests__/sechs-versuche.test.js", 190, "(R46–R47)"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:205", "l0/__tests__/sechs-versuche.test.js", 205, "② L0 R46"],
+  ["AUDIT-18-20.md", "sechs-versuche.test.js:212", "l0/__tests__/sechs-versuche.test.js", 212, "② L0 R47"],
+  ["AUDIT-18-20.md", "zeit.test.js:201", "zeit/__tests__/zeit.test.js", 201, "13.5 / R55"],
+];
+
+describe("concept 8.5 · 14.3 · 14.4 · 18 — preuves fichier:ligne recalées sur la tête de l'intégration", () => {
+  for (const [bericht, ref, datei, n, motiv] of PREUVES) {
+    it(`${bericht} · ${datei}:${n} contient « ${motiv} »`, () => {
+      expect(fs.readFileSync(path.join(AUDIT, bericht), "utf8")).toContain(ref);
+      expect(fs.existsSync(path.join(V2, datei))).toBe(true);
+      const z = zeile(datei, n);
+      expect(z).not.toBeNull();
+      expect(z).toContain(motiv);
+    });
+  }
+
+  it("les anciennes références périmées ont disparu des trois rapports", () => {
+    const alt = {
+      "AUDIT-08.md": ["strategie.js:81-132", "strategie.js:88`", "strategie.js:94`"],
+      "AUDIT-14-15.md": ["ausfuehren.js:92-155", "ausfuehren.js:116-125", "ausfuehren.js:142", "wiederaufnahme.js:183-188", "wiederaufnahme.js:230-239", "wiederaufnahme.js:191-196"],
+      "AUDIT-18-20.md": ["sechs-versuche.test.js:124", "sechs-versuche.test.js:76", "sechs-versuche.test.js:85", "sechs-versuche.test.js:99", "sechs-versuche.test.js:156", "sechs-versuche.test.js:175", "sechs-versuche.test.js:188", "sechs-versuche.test.js:203", "sechs-versuche.test.js:210", "zeit.test.js:197"],
+    };
+    for (const [bericht, liste] of Object.entries(alt)) {
+      const t = fs.readFileSync(path.join(AUDIT, bericht), "utf8");
+      for (const a of liste) expect(t.includes(a), `${bericht} : ${a}`).toBe(false);
+    }
+  });
+});
