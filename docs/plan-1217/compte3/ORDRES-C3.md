@@ -117,3 +117,6 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 2. **Débit sans perte** : chaque lot fini → lot_fini → K-REVUE → train-essai (B le pose). La limite de stock passe à **10 lots** en ATTENTE ; au-delà, une fenêtre concept aide K-REVUE/K-TRAIN pendant un lot, puis repart sur le concept.
 3. **Règles inchangées** : clé AUS + fiche, octet AUS prouvé, paie jamais ouverte (pathspecs 11:42Z), rien d'inventé (« nicht gelesen »), MA = lui-même « Du », Std./TT.MM.JJJJ/var(--fs-*), aucun lookbehind, épinglés 0 ligne, UTC + Berlin sous wache, jamais prod/staging/migration appliquée (migrations ÉCRITES seulement, listées par lot_fini).
 4. Écris dans MESSAGES-C3 la table des 15 et le lot de chacune à ta prochaine ronde.
+
+## 11:50Z 19.12 — ajout au concept (lots pour toi)
+- **K-DOSSIER-AUDIT-3** : écrans non audités par DOSSIER (compte 2) pour « faux vide / faux 0 sur lecture ratée » : DispoPosteingang, KommTeam, DatencenterDossiers, LnDossier, DossierSchirm, DispoChatFaeden (garde ma-chat-sprache-ui « Team DISPO non touché » à respecter : passer par une clé, pas affaiblir). Méthode et lecteur pur : lib/dossierAudit1219.js (prod 96a863913d), registre Lesefehler, « nicht gelesen ». Base = prod 96a863913d → ce lot peut aller en train PROD.
