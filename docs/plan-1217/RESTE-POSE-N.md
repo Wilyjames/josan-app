@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : c98b10f6d4** (19.12 07:23Z, B : TERRAIN zielvier-plus posé) — rejeux seuls RACCORD : A4–A8 sur a2b2f83018, pilot-173-174 sur a75a845981
+**Tête de l'essai : 52a47037cd** (19.12 07:25Z, B : TERRAIN paie-scan posé) — rejeux seuls RACCORD : A4–A8 sur a2b2f83018, pilot-173-174 sur a75a845981
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -87,7 +87,7 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
-| zielvier-echt-1219 (ALLE_V2 parcourt tout src/ sans exclure la paie) | TERRAIN (exclure la paie AVANT la lecture) | B 07:23Z |
+| ~~zielvier-echt-1219~~ : filtre la paie par le chemin avant de lire depuis TERRAIN 52a47037cd ; 12/12 UTC+Berlin (ohne-kopie-hotfix7 23/23 idem) | TERRAIN | B 07:25Z |
 | ~~ergebnis-1218~~ : filtre la paie depuis MZ abc41f0566, relancé 6/6 | MZ | B 07:08Z |
 - **P-80 / klick-r2 7b01a6a932** : POSÉ par B (98a0ca6b22) mais NON LANCÉ ; le banc attend la déclaration de TERRAIN (B 07:02Z).
 - **PLANSPIEL-3 cles 1d431e5943 (P-27)** : NON posé (B 07:07Z) — 4 conflits de fond, deux designs : p4-blatt (NL5 contre textFix), plan-app.css (quartiere contre VISUEL 1219), Einstellen.jsx (palette compte 2 c9334e8903 contre palette PLANSPIEL-3), planspiel.gen.js (généré → app-bauen.mjs). → PLANSPIEL-3 rebase sur 98a0ca6b22 ; choix de design à arbitrer par COORD si PLANSPIEL-3 ne tranche pas.
