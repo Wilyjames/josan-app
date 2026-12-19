@@ -115,13 +115,13 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_vergleich_1219", phase: "referenz", sieht: MOTOR, was: "Motor Vergleich V1 ↔ V2" },
   { key: "concept:v2_versprechen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Versprechen" },
   { key: "concept:v2_verstehen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Verstehen" },
-  { key: "concept:v2_pilot_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Pilot: Korrekturen Audit 17.3/17.4 (im Pilot-Bildschirm)" },
-  { key: "concept:v2_population_1219", phase: "vorbereitung", sieht: MOTOR, was: "Aktivierung je Population (Hauptschlüssel ; Population = Bildschirm)" },
+  { key: "concept:v2_pilot_1218", phase: "referenz", sieht: LEITUNG, was: "Pilot: Korrekturen Audit 17.3/17.4 (im Pilot-Bildschirm)" },
+  { key: "concept:v2_population_1219", phase: "referenz", sieht: MOTOR, was: "Aktivierung je Population (Hauptschlüssel ; Population = Bildschirm)" },
   { key: "concept:v2_neuberechnen_1219", phase: "referenz", sieht: MOTOR, was: "Neu rechnen und Freigabe neu prüfen (16.8)" },   // C2-DEFAUTS-ESSAI-N : kein eigener Bildschirm → Referenz
-  { key: "concept:v2_audit54_1219", phase: "vorbereitung", sieht: MOTOR, was: "Korrekturen Audit 00–11: ein Wortschatz (Motor)" },   // I107 ④ (compte 2)
+  { key: "concept:v2_audit54_1219", phase: "referenz", sieht: MOTOR, was: "Korrekturen Audit 00–11: ein Wortschatz (Motor)" },   // I107 ④ (compte 2)
   { key: "concept:v2_perf_1219", phase: "referenz", sieht: MOTOR, was: "Personal schneller rechnen (16.4)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
   { key: "concept:v2_zwei_tabs_c2_1219", phase: "referenz", sieht: MOTOR, was: "Schutz: zwei Tabs überschreiben sich nicht still (kein Bildschirm)" },   // QUELLEN #220 final : fiche 953e4d347d (aucune vue, une garde) — à confirmer compte 2
-  { key: "concept:v2_buero_listen_1219", phase: "vorbereitung", sieht: MOTOR, was: "Vier Büro-Listen im Lage-Ergebnis (kein Bildschirm)" },   // I107 ④ (compte 1, A52 : à confirmer, besoins)
+  { key: "concept:v2_buero_listen_1219", phase: "referenz", sieht: MOTOR, was: "Vier Büro-Listen im Lage-Ergebnis (kein Bildschirm)" },   // I107 ④ (compte 1, A52 : à confirmer, besoins)
   { key: "concept:v2_pilot_p3_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot: Aussetzen-Prüfung aus den Recette-Ergebnissen" },   // C2-DEFAUTS-ESSAI-N : avec v2_pilot_1218 (fiche : Geschäftsführung, Administrator)
   // Vergleich — fiktive Krise und Vergleich, nur Zwilling-Steuerung
   { key: "concept:v2_ecran_krise_1217", phase: "vergleich", sieht: LEITUNG, was: "Krise A · B · C" },
@@ -133,7 +133,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_reste_1219", phase: "vergleich", sieht: LEITUNG, was: "Zeile „Neu berechnet“ im Vergleich" },
   { key: "concept:v2_ecran_choix_1219", phase: "vergleich", sieht: LEITUNG, was: "Wahl im Vergleich" },
   { key: "concept:v2_ziel_rahmen_1219", phase: "vergleich", sieht: LEITUNG, was: "Ziel-Rahmen mit Beträgen" },
-  { key: "concept:v2_ecran_steuerung_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
+  { key: "concept:v2_ecran_steuerung_1218", phase: "vergleich", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
   { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   { key: "concept:v2_fristen_fragil_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen und Fragilität (8.3, 8.4)" },   // QUELLEN #220 final : fiche 45c5595f86 (écran sous Krise, comme bestaetigung_verantwortlich) — à confirmer compte 2
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
@@ -142,8 +142,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_lage_1217", phase: "pilot", sieht: LEITUNG, was: "Lage-Zeile" },
   { key: "concept:v2_ecran_lage_voll_1218", phase: "pilot", sieht: LEITUNG, was: "Lage vollständig" },
   { key: "concept:v2_warum_1218", phase: "pilot", sieht: LEITUNG, was: "Warum? zu einem Verdikt" },
-  { key: "concept:v2_liste_karte_1219", phase: "pilot", sieht: LEITUNG, was: "Liste oder Karte in der Lage" },   // C2-ROUGES-BASE ef0ec17eb0 (partiel, I142) : fiche dans n, seule clé « pilot » du bloc
-  { key: "concept:v2_glossar_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Begriffe unter „Experte“ der Lage" },   // I107 ④ (compte 1, A30 : à confirmer, besoins)
+  { key: "concept:v2_liste_karte_1219", phase: "pilot", sieht: LEITUNG, was: "Liste oder Karte in der Lage" },
+  { key: "concept:v2_glossar_1219", phase: "pilot", sieht: LEITUNG, was: "Begriffe unter „Experte“ der Lage" },   // I107 ④ (compte 1, A30 : à confirmer, besoins)
   // Vorbereitung — alle Profile mit Wochenplan, Signale an die Träger
   { key: "concept:v2_assistent_1218", phase: "vorbereitung", sieht: PLAN, was: "Josan-Assistent liest das Modell" },
   { key: "concept:v2_ecran_mz_1217", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling" },

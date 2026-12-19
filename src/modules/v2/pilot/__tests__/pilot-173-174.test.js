@@ -77,7 +77,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const s = phaseStand(k);
     expect(s.aktuell).toBe("referenz");
     expect(s.sprung).toEqual(["pilot"]);
-    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 10, erreicht: false });   // 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) ; glossar en Vorbereitung (I149, PILOT-PHASES.md : aucun verdict §B)
+    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 11, erreicht: false });   // 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) + glossar (I107 ④)
   });
   it("suspension : sans source « nicht gemessen » (jamais « weiter ») ; un seul motif → anhalten + signal à la Geschäftsführung", () => {
     expect(ANHALTEN.map((a) => a.key)).toEqual(["geschuetzt_verschoben", "doppelte_wirkung", "vertraulich_ohne_recht", "simulation_aendert_echt", "pilot_erzeugt_akt"]);
@@ -162,7 +162,7 @@ describe("③ gardes", () => {
   it("le signal d'arrêt suit la forme du plan des signaux, et il y est, sous la clé du pilote (besoins-c2, compte 1)", () => {
     expect(SIGNAL_ANHALTEN).toMatchObject({ an: ["chefin"], kanal: "sofort", ablauf: null });
     expect(SIGNAL_ANHALTEN.ohneAblauf).toBeTruthy();
-    // C2-ROUGES-POSE-N : le BESOIN COMPTE 1 est servi (signalPlan.js, besoins-c2 af7f886ac3) — même type, mêmes destinataires, même canal,
+    // BANCS-UNIQUES (B, I72) : le BESOIN COMPTE 1 est servi (signalPlan.js, a9f1dcb00c) — même type, mêmes destinataires, même canal,
     // même délai, sans pas du catalogue, et seulement sous concept:v2_pilot_1219.
     const s = SIGNALE.filter((x) => x.typ === "v2_pilot_anhalten");
     expect(s).toHaveLength(1);
