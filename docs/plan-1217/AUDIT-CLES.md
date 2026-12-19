@@ -22,7 +22,7 @@
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1289 | — |
+| OK | 1302 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
 | clé morte | 8 | 8 |
@@ -31,11 +31,11 @@
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
-| sans banc AUS | 99 | 108 |
+| sans banc AUS | 86 | 95 |
 
-Parmi les 108 clés « sans banc AUS » (toutes classes) : défaut AUS prouvé 13 · rien 95.
+Parmi les 95 clés « sans banc AUS » (toutes classes) : défaut AUS prouvé 13 · rien 82.
 
-## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (82)
+## URGENT — actives en prod (docs/plan-1217/PROD-CLES-0519.tsv) avec fiche manquante, sans Rückweg ou sans banc AUS (70)
 
 Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'audit) ; 533 clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.
 
@@ -106,18 +106,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `unterkunft:schreibrechte` | an | `unterkunft-schreibrechte.md` | non | sans banc AUS | non |
 | `unterkunft:zahlung_monat_fallback` | an | `unterkunft-zahlung-monat-fallback.md` | non | sans banc AUS | non |
 | `vernetzung:entwurf_objekt_1217` | an | `vernetzung-entwurf-objekt-1217.md` | non | sans banc AUS | non |
-| `vernetzung:luecken_geld_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_komm_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_ln_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_netz_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_notation_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_plan_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_projekte_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_res_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_terrain_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:luecken_verw_1217` | an | `vernetzung-luecken-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:wirkung_netz_1217` | an | `vernetzung-wirkung-1217.md` | oui | sans banc AUS | non |
-| `vernetzung:wirkung_notation_1217` | an | `vernetzung-wirkung-1217.md` | oui | sans banc AUS | non |
 | `versions_tout:gezielt` | an | `versions-tout-gezielt.md` | non | sans banc AUS | non |
 | `zeit:lohn_pause_deklariert_1122` | an | `zeit-lohn-pause-deklariert-1122.md` | non | sans banc AUS | non |
 | `zeitbefund:ma_lohn_glocke_1130` | an | — | non | fiche manquante | — |
@@ -206,7 +194,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | — | — |
 | `tagesbericht:stand_monat_erster_1201` | an | `tagesbericht-stand-monat-erster-1201.md` | non | — | — |
 
-### sans banc AUS (99)
+### sans banc AUS (86)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |
 |---|---|---|---|---|---|
@@ -292,19 +280,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `unterkunft:zahlung_monat_fallback` | an | `unterkunft-zahlung-monat-fallback.md` | non | — | non |
 | `v2:boot_auto_neu_laden` | absente | `boot-auto-neu-laden.md` | non | — | non |
 | `vernetzung:entwurf_objekt_1217` | an | `vernetzung-entwurf-objekt-1217.md` | non | — | non |
-| `vernetzung:luecken_geld_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_komm_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_ln_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_netz_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_notation_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_plan_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_projekte_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_res_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_terrain_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:luecken_verw_1217` | an | `vernetzung-luecken-1217.md` | oui | — | non |
-| `vernetzung:wirkung_netz_1217` | an | `vernetzung-wirkung-1217.md` | oui | — | non |
-| `vernetzung:wirkung_notation_1217` | an | `vernetzung-wirkung-1217.md` | oui | — | non |
-| `vernetzung:wirkung_projekte_1217` | absente | `vernetzung-wirkung-1217.md` | oui | — | non |
 | `versions_tout:gezielt` | an | `versions-tout-gezielt.md` | non | — | non |
 | `zeit:lohn_pause_deklariert_1122` | an | `zeit-lohn-pause-deklariert-1122.md` | non | — | non |
 | `zeitbefund:zf06_restrisiken` | an | `zeitbefund-zf06-restrisiken.md` | non | — | non |
