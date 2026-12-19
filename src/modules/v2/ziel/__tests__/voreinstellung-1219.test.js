@@ -1,0 +1,88 @@
+// C2-EINSTELLEN-A (lot 22) — concept 8.1 · 8.5 · 9.4 : le mandat du jumeau inversé est « eingestellt » (§2bis).
+// Prouve : (1) chaque valeur par défaut = celle de sa source ; (2) donner la valeur par défaut à la main = l'ancien résultat
+// exact ; (3) une valeur donnée par l'appelant n'est jamais remplacée ; (4) le plafond de coût reste manuel ;
+// (5) clé AUS : aucun fichier de l'app n'importe voreinstellung.js → app identique à l'octet.
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { VOREINSTELLUNG, standardStoerungen, mandatVoreinstellen, mandatLesenEingestellt, zielSucheEingestellt } from "../voreinstellung.js";
+import { mandatLesen } from "../mandat.js";
+import { zielSuche } from "../varianten.js";
+import { zustand09, mandat09 } from "./_kapitel09.js";
+
+const SRC = resolve(__dirname, "../../../..");
+const zeile = (p, n) => readFileSync(join(SRC, p), "utf8").split("\n")[n - 1];
+const ohne = (m) => { const x = { ...m }; delete x.robustheit; delete x.empfaenger; return x; };
+
+describe("concept 8.1 · 8.5 — sources des valeurs par défaut (ziel)", () => {
+  it("Entscheider = Geschäftsführung (realZustand.js:86)", () => {
+    expect(zeile("modules/v2/ziel/lesen/realZustand.js", 86)).toMatch(/entscheider: "Geschäftsführung"/);
+    expect(VOREINSTELLUNG.entscheider.wert).toBe("Geschäftsführung");
+    expect(VOREINSTELLUNG.betraegeSehen.wert).toEqual(["Geschäftsführung"]);
+  });
+  it("Beispiel-Störung « eine Verstärkung sagt ab » (mandat.js:56)", () => {
+    expect(zeile("modules/v2/ziel/mandat.js", 56)).toMatch(/eine Verstärkung sagt ab/);
+  });
+  it("Kostengrenze bleibt manuell (null, Freigabe)", () => {
+    expect(VOREINSTELLUNG.kostenObergrenze.wert).toBeNull();
+    expect(VOREINSTELLUNG.kostenObergrenze.quelle).toMatch(/manuell/);
+  });
+});
+
+describe("concept 9.4 — Standard-Störungen", () => {
+  it("je eine Absage pro externe Verstärkung (E-A, E-B), sortiert", () => {
+    expect(standardStoerungen(zustand09())).toEqual([
+      { id: "absage:E-A", art: "ressource_weg", ids: ["E-A"], text: "Verstärkung E-A sagt ab" },
+      { id: "absage:E-B", art: "ressource_weg", ids: ["E-B"], text: "Verstärkung E-B sagt ab" },
+    ]);
+  });
+  it("keine Verstärkung → keine Störung erfunden, Mandat ohne Robustheit wie vorher", () => {
+    const z = { ...zustand09(), ressourcen: zustand09().ressourcen.filter((r) => r.eigenschaften.hebel !== "verstaerkung") };
+    const { mandat, voreingestellt } = mandatVoreinstellen(ohne(mandat09()), z);
+    expect(mandat.robustheit).toBeUndefined();
+    expect(voreingestellt).toEqual(["entscheider", "bestaetiger", "betraegeSehen"]);
+  });
+});
+
+describe("concept 8.1 — mandat eingestellt", () => {
+  const z = zustand09();
+  it("leeres Feld → Voreinstellung ; Frage « Wer entscheidet » und Annahme « keine Störung » verschwinden", () => {
+    const vorher = mandatLesen(ohne(mandat09()), z);
+    expect(vorher.fragen.map((f) => f.feld)).toEqual(expect.arrayContaining(["robustheit", "empfaenger"]));
+    const r = mandatLesenEingestellt(ohne(mandat09()), z);
+    expect(r.voreingestellt).toEqual(["robustheit", "entscheider", "bestaetiger", "betraegeSehen"]);
+    expect(r.fragen.map((f) => f.feld)).not.toContain("robustheit");
+    expect(r.fragen.map((f) => f.feld)).not.toContain("empfaenger");
+    expect(r.empfaenger).toEqual({ entscheider: "Geschäftsführung", bestaetiger: ["Disposition"], betraegeSehen: ["Geschäftsführung"] });
+    expect(r.robustheit.map((s) => s.id)).toEqual(["absage:E-A", "absage:E-B"]);
+  });
+  it("von Hand gegebene Voreinstellung = altes Ergebnis exakt (mandatLesen und zielSuche)", () => {
+    const hand = { ...ohne(mandat09()), robustheit: standardStoerungen(z), empfaenger: { entscheider: "Geschäftsführung", bestaetiger: ["Disposition"], betraegeSehen: ["Geschäftsführung"] } };
+    const { voreingestellt: v1, ...m } = mandatLesenEingestellt(ohne(mandat09()), z);
+    expect(v1.length).toBe(4);
+    expect(m).toEqual({ ...mandatLesen(hand, z) });
+    const { voreingestellt: v2, ...s } = zielSucheEingestellt(ohne(mandat09()), z);
+    expect(v2.length).toBe(4);
+    expect(s).toEqual({ ...zielSuche(hand, z) });
+  });
+  it("gegebene Felder bleiben: mandat09 vollständig → Ergebnis = Motor, nur fehlende Empfänger ergänzt", () => {
+    const m = { ...mandat09(), empfaenger: { entscheider: "Disposition", bestaetiger: ["Einsatzleitung"], betraegeSehen: ["Disposition"] } };
+    const { voreingestellt, ...s } = zielSucheEingestellt(m, z);
+    expect(voreingestellt).toEqual([]);
+    expect(s).toEqual({ ...zielSuche(m, z) });
+  });
+});
+
+describe("Schlüssel AUS — App identisch", () => {
+  const dateien = [];
+  const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (f === "__tests__" || f === "node_modules") continue; const s = statSync(p); if (s.isDirectory()) lauf(p); else if (/\.(jsx?|mjs)$/.test(f)) dateien.push(p); } };
+  lauf(SRC);
+  it("kein Quellfile importiert ziel/voreinstellung.js", () => {
+    const hier = join(SRC, "modules/v2/ziel");
+    const treffer = dateien.filter((p) => p !== join(hier, "voreinstellung.js")).filter((p) => {
+      const t = readFileSync(p, "utf8");
+      return /ziel\/voreinstellung(\.js)?["']/.test(t) || (p.startsWith(hier + "/") && /\.\/voreinstellung(\.js)?["']/.test(t));
+    });
+    expect(treffer).toEqual([]);
+  });
+});

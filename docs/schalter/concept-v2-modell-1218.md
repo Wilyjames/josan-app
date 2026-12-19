@@ -83,3 +83,18 @@ Non repris de §3.F : « résultat attendu » et « conditions » de l'unité de
 maillon 5 (E1-203/204, lecteurs), le choix « économie ou réserve » du décideur (E1-305, écran).
 
 Rien n'est écrit, envoyé ni affecté. Aucune migration. Paie : rien lu.
+
+## Voreinstellung (§2bis, compte 2, C2-EINSTELLEN-A, 19.12.2026)
+**Empfehlung: an** pour les seuils ci-dessous — **mais l'avertissement plus haut reste** : la clé ne s'allume qu'avec les lecteurs Projekt/LV
+(Projekte : manuell, auf Wunsch des Chefs). Fichier voisin `src/modules/v2/modell/voreinstellung.js` (`frischeEingestellt`,
+`wiederkehrEingestellt`, `rechtzeitigEingestellt`). Clé AUS → aucun fichier de l'app n'importe ce fichier
+(banc `modell/__tests__/voreinstellung-1219.test.js`, concept 6.2 · 13.1).
+
+| Réglage | Valeur | Source |
+|---|---|---|
+| frisch (Frische) | ≤ 30 Min. | `zwillingRegler/conceptReste/frische.js:22` REGELKREIS_FRISCH_MIN |
+| veraltet | ab 24 Std. (dazwischen « wird alt ») | `zwillingRegler/stundenKette.js:115` FRISCH_STUNDEN ; concept 13.1 « Prochaines 24 h » |
+| Wiederkehr-Fenster | 28 Tage | `koordination/logic.js:2396` WIEDERKEHR_TAGE |
+| Vorbereitung vor der Fahrt | 0 Min. | `modell/ressourcen.js:103` (déjà réglé ; keine Vorbereitungszeit gemessen) |
+
+Signal : aucun nouveau. Lohn/Projekte : manuell, auf Wunsch des Chefs.
