@@ -113,7 +113,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
   const gw = useV2Verdikte(kopieVerdikte, { heute, runde, voll: true }); const wahl = useMemo(() => {
     void runde;
     if (echtAn && !stand) return { daten: [], echt: true, grund: null, gelesen: false };
-    const w = gw;   // le choix copie / réel et le filtre de droits faits par la porte (même datenWahl qu'avant)
+    const w = gw; if (echtAn && (!w || w.daten == null)) return { daten: [], echt: true, grund: (w && w.grund) || "Echte Daten nicht gelesen", gelesen: false };   // HOTFIX7 : clé AN non lue → « nicht gelesen », jamais « · Kopie » ; le choix copie / réel et le filtre de droits faits par la porte (même datenWahl qu'avant)
     return { ...w, gelesen: true };
   }, [echtAn, stand, gw, runde]);
   const m = useMemo(() => mzModell({

@@ -95,7 +95,7 @@ describe("① le modèle réel", () => {
     expect(p1.posten).toBe("10 von 10");
     expect(p0.zustand).toBe("nicht_moeglich");
     expect(p1.zustand).toBe("zu_bestaetigen");
-    expect(p1.zusatz).toMatch(/Verstärkung.*auf der Kopie · Kosten: nicht gemessen/);
+    expect(p1.zusatz).toMatch(/Verstärkung.*angenommen, nichts gespeichert · Kosten: nicht gemessen/); expect(p1.zusatz).not.toMatch(/Kopie/);   // HOTFIX7 : jamais « Kopie » avec les données réelles
     expect(JSON.stringify([p0, p1])).not.toMatch(/€/);
   });
   it("Krise : les manques réels, la Doppelbelegung, les sources non lues, le repli", () => {

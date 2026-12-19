@@ -13,7 +13,7 @@ import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT, lauf } from "./
 import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
-import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js";   // R9.1 « Personal einstellen? »
+import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
 
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -62,7 +62,7 @@ export function v2Antworten(p = {}, welt = {}) {
   if (!typ && istEinstellenFrage(p.text || "")) return einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze });   // les six types du tableau 15.3 d'abord
   if (typ && typ.typ === "investition") {
     const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten;
-    zeilen.push({ text: `Mit Verstärkung je offenem Posten: Posten besetzt ${p0.posten} → ${p1.posten} (Kopie, Kosten nicht gemessen)`, ziel: PLAN });
+    zeilen.push({ text: `Mit Verstärkung je offenem Posten: Posten besetzt ${p0.posten} → ${p1.posten} ${ohneKopieWort() ? "(angenommen, nichts gespeichert, Kosten nicht gemessen)" : "(Kopie, Kosten nicht gemessen)"}`, ziel: PLAN });   // HOTFIX7b : même règle que l'einstellen
   }
   const kopf = v.length
     ? `Diese Woche: ${v.length} Schichten · ${offen.length} nicht möglich · ${zuBest.length} zu bestätigen · ${doppelt.length} Doppelbelegung${doppelt.length === 1 ? "" : "en"}.`
@@ -85,7 +85,7 @@ function einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze }) {
   const l = lauf(stand, { heute });
   let vergleich = null;
   try { const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten; if (p0 && p1) vergleich = { vorher: p0.posten, nachher: p1.posten }; } catch { vergleich = null; }
-  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null });
+  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); }
   const ziel = absicht === "uebung" ? ZIEL_UEBUNG : ZIEL_GEMEINSAM;
   return {
     gemessen: true,

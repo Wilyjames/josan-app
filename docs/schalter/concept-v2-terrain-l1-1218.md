@@ -19,3 +19,5 @@ Il faut AUSSI `concept:v2_audit_terrain_1218` (le moteur A1–A3) et les clés d
 
 **Reste (L1b)** : la version de chaque Schicht atteinte vient de la confirmation (empreinte datum|uhrzeit|ort|treffpunkt|funktion) dont le
 module tire la paie : non branchée, dite « nicht gelesen ». Banc : `src/modules/v2/anschluss/__tests__/l1-1218.test.js`.
+
+**Empfehlung: an** — nur zusammen mit `concept:v2_audit_terrain_1218` (allein ohne Wirkung) : client seul, AUS = octet, aucune lecture neuve, aucun nom ni motif repris ; la version d’une Schicht (L1b) reste dite « nicht gelesen ».

@@ -66,7 +66,14 @@ describe("① clé AUS : le calcul d'avant", () => {
     expect(neu.join("\n")).toContain('wert: lageNullAn() && bereitschaftUnbestimmt(eb) ? "nicht gemessen" : quoteText(eb), basis:');
     expect(neu.join("\n")).toContain(': (h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher);');
     expect(alt.join("\n")).toContain('const gelesen = h.key === "vergangen" || h.key === "jetzt" || gelesenBis == null || gelesenBis > vorher;');
-    expect(lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx")).toBe(prod("src/modules/v2/ansicht/lage/V2LageVoll.jsx"));
+    // HOTFIX7 (19.12) : V2LageVoll.jsx n'est plus celui de la prod à l'octet — chaque ligne changée est NOMMÉE : la ligne
+    // NULL-STATT-0 (a131179421, 7 lignes : « nicht gelesen » au lieu d'un plantage ou d'un 0) et les 3 lignes HOTFIX7 (pas de Simulation sur la copie, clé echte_daten AN).
+    const vAlt = prod("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n"), vNeu = lies("src/modules/v2/ansicht/lage/V2LageVoll.jsx").split("\n");
+    expect(vAlt.length).toBe(vNeu.length);
+    const anders = vNeu.filter((l, i) => l !== vAlt[i]);
+    expect(anders).toHaveLength(10);
+    expect(anders.filter((l) => !/kopieGesperrt/.test(l) && /NULL-STATT-0|lageGelesen|quelle && quelle\.verdikte|h\.anzahl == null \|\|/.test(l))).toHaveLength(7);
+    expect(anders.filter((l) => /kopieGesperrt/.test(l))).toHaveLength(3);
   });
 });
 

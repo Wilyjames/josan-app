@@ -15,7 +15,7 @@ import { heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { terrainAn } from "./schalter.js";
 import { v2LageAn, v2WochenplanAn } from "../schalter.js";
-import { heuteKarten, zaehlungText } from "./leitungModell.js";
+import { heuteKarten, zaehlungText } from "./leitungModell.js"; import { useKennungNamen } from "./kennungNamen.js";   /* A25 (fix:v2_leitung_kennung_1219 ; AUS : null, rien chargé) */
 import { useOnline } from "./netz.js";
 import { V2T_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
@@ -81,8 +81,8 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
 export function V2TerrainLeitung({ onGehZu = null, ort = null }) {
   const verdikte = useV2Verdikte(referenzVerdikte);
   const echt = v2EchteDatenAn();
-  const online = useOnline();
-  const karten = useMemo(() => heuteKarten(verdikte, { heute: echt ? heuteIso() : null }), [verdikte, echt]);
+  const online = useOnline(); const kn = useKennungNamen();   // A25 : la Kennung d'une raison → le nom selon namenRegel (AUS : null)
+  const karten = useMemo(() => heuteKarten(kn ? kn(verdikte) : verdikte, { heute: echt ? heuteIso() : null }), [verdikte, echt, kn]);
   const da = ort && ORTE[ort] && ORTE[ort].an() ? ort : null;
   return <TerrainLeitungKarten karten={karten} kopie={!echt} online={online} onGehZu={onGehZu} ort={da} />;
 }
