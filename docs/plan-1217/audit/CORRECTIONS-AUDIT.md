@@ -28,3 +28,13 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A22 | DOSSIER | anschluss/signale.js:45 force domaene "personal" (véhicule/lit/matériel/bureau jamais) | P | donné 00:56 |
 | A23 | DOSSIER | selbst.js:44-45 « 661/104/765 » périmé après AUTO-MAX → compter, pas écrire en dur | SELBST (après VITESSE 4) | donné 00:56 |
 | A24 | DOSSIER | 4 LANGUE d'AUDIT-14-15 (« Tür », « Geste ») | C (avec LANGUE) | donné 00:56 |
+| A25 | V2 défaut 2 | Begründung Plan@390 : Kennung au lieu du nom pour BUERO (v2/personal/motor.js:102, personenLesen.js:100 hors namenRegel) — règle « le bureau voit tous les noms » | V2 (trouve la clé) puis RACCORD | en cours V2 |
+| A26 | DOSSIER 17.3f | population pilote à profil inconnu reste valide et s'élargit (pilot/population.js:58-60,70) | PLANSPIEL-3 (après sicht-ma) | file |
+| A27 | DOSSIER 17.4d | abweichungAnlegen (plan.js:233-243) accepte une correction sans rejeu | PLANSPIEL-3 (avec A26) | file |
+| A28 | DOSSIER T3-2 | 7 clés hors allumage : vergleich_1219, messen_1219, ecran_nutzen_1219, niveau4_1219, ecran_zeit_1219, k1_zweiter_1218, g7_vorpruefung_1218 | C (avec A19) | donné 00:57 |
+| A29 | DOSSIER 19.1d | « indivisible par défaut » (kern/vertrag.js:10) : TRANCHÉ COORD — la décision R-A (ADAPTATION ch.19) vaut ; pas une erreur ; ajouter le renvoi R-A dans le concept §19.1 | C (LANGUE) | donné 00:57 |
+| A30 | DOSSIER 19.2 | glossaire : Projektierung et Netz pointent faux ; glossaire affiché nulle part | RACCORD | file |
+| A31 | DOSSIER | V2Pilot.jsx:42/126 sans befunde/uebergang/abweichungen/vergleich ; vergleichEcht sans appelant | PLANSPIEL-3 (avec A26) | file |
+| A32 | DOSSIER | K1 second responsable sans écran | RACCORD | file |
+| A33 | DOSSIER §18 | RECETTE.md R01-R60 pas rejouée sur pose n | RECETTE (après PRÊT pose m) | file |
+| A34 | DOSSIER §20 | REGISTRE-LIVRAISON l.4 prod = pose-1217-l → régénéré au moment de la pose | COORD | à la pose |
