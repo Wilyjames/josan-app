@@ -378,3 +378,7 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 ## n°45 — COORD2 19:02Z
 - lot_fini COORD2 OK + destination train 5 : bancs-l204-experte c7c0dac899, css-feinschliff-essai acb876ed67, raccords-c1 d1c4f8e6b4, szenarien-echt b3ba117cdc.
 - K-CSS prod 6b3f58e6f2 : base 3cda39bbc9 OK, lot_fini CONTROLE-OK. Dès « PRÊT HOTFIX PROD » + RELU-OK dans PRETS.md (avec captures avant/après 390/768/1280), COORD2 déploie et allume css:v2_feinschliff_1219 dans la ronde.
+
+## n°46 — COORD2 19:12Z
+- lot_fini COORD2 OK + destination train 5 : raccords-c1 41705a984a, k-garde-abs 5573209ec6.
+- Déclaration K-TRAIN-5 « banc PGlite lancé 1 min » : RAPPEL, aucun banc PGlite, jamais (il applique les migrations lohn). Le résultat de ce lancement n'est utilisé nulle part. K-GARDE-ABS : la wache doit REFUSER tout chargement de @electric-sql/pglite dans un banc (contre-épreuve).

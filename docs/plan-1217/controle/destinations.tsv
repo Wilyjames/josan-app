@@ -26,3 +26,5 @@ c3/css-feinschliff-essai-1219	acb876ed67	train 5 (lot_fini COORD2 OK 19:00Z)	n°
 c3/raccords-c1-1219	d1c4f8e6b4	train 5 (lot_fini COORD2 OK 19:00Z)	n°45
 c3/szenarien-echt-1219	b3ba117cdc	train 5 (lot_fini COORD2 OK 19:00Z)	n°45
 c3/css-feinschliff-prod-1219	6b3f58e6f2	EN COURS K-CSS hotfix prod (base 3cda39bbc9), déployer au PRÊT HOTFIX + RELU-OK	n°45
+c3/raccords-c1-1219	41705a984a	train 5 (lot_fini COORD2 OK 19:10Z)	n°46
+c3/k-garde-abs-1219	5573209ec6	train 5 (lot_fini COORD2 OK 19:10Z)	n°46
