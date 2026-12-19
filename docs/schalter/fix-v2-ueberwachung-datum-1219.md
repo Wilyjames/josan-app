@@ -20,7 +20,7 @@ lecture de plus, aucune écriture.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** La clé ne lit ni n'affiche aucune donnée de paie ni de projet.
 
 **Rückweg** : clé absente ou ≠ "an" (« aus », « AUS », "", false) → App identique : l'écran est identique à l'octet au code
-d'avant (banc Chromium : même sha 33e82b0ed797829d). Rien n'est écrit, aucune migration : rien ne reste en base, rien n'est à
+d'avant (banc Chromium : même sha d5a6880a2cb28d0b, remesuré sur la tête fd4be69fb7 sans le correctif). Rien n'est écrit, aucune migration : rien ne reste en base, rien n'est à
 défaire.
 
 **Banc** : `scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs` (UTC et Europe/Berlin) ;
