@@ -1,4 +1,4 @@
-# bancs qui importent @electric-sql/pglite (noms seulement) — direct : 566, via une aide : 1085
+# bancs qui importent @electric-sql/pglite (noms seulement) — direct : 565, via une aide : 1085
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
 src/__tests__/a-mig-1115/aufbewahrung-7-12-pglite.test.js
@@ -299,7 +299,6 @@ src/__tests__/perf-0311/eventlog-archiv-pglite.test.js
 src/__tests__/perf-0311/perf-notifications-policy-pglite.test.js
 src/__tests__/perf-0311/perf-realtime-publikation-pglite.test.js
 src/__tests__/perf-0311/rls-app-state-pglite.test.js
-src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx
 src/__tests__/perf-h10-1114/h10-kv-familien-befunde-pglite.test.js
 src/__tests__/plan-mineurs/projektion-kopie-pglite.test.js
 src/__tests__/plan-mineurs/ps06-m1-verschiebung-plan-pglite.test.js

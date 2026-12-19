@@ -36,7 +36,8 @@ const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map(
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
       '**/.{idea,git,cache,output,temp}/**',
       '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
-      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**'
+      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
+      ...JSON.parse(fs.readFileSync(new URL('./scripts/pglite-ausschluss-1219.json', import.meta.url), 'utf8')).pfade,   // n°48 (19.12) : bancs PGlite hors suite, TOUJOURS (liste générée, NON PROUVÉ (PGlite) ; la garde les refuse si on les lance)
 ]
 
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
