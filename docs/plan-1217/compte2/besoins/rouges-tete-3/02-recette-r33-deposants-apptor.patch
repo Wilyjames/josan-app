@@ -1,0 +1,17 @@
+diff --git a/src/modules/v2/recette/__tests__/recette.test.js b/src/modules/v2/recette/__tests__/recette.test.js
+index 7d38ab9af8..ef5ece50e0 100644
+--- a/src/modules/v2/recette/__tests__/recette.test.js
++++ b/src/modules/v2/recette/__tests__/recette.test.js
+@@ -145,7 +145,11 @@ describe("§18.3 · expérience et droits", () => {
+       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(readFileSync(p, "utf8"))) treffer.push(p);
+     } };
+     lauf(join(WURZEL, "src"));
+-    expect(treffer.filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
++    // A61 (fusion 130, 1eac85cb73 ; comme lot6-konvergenz, fusion 218) : les DÉPOSANTS de la porte kern/appTor.js n'importent de v2
++    // QUE `{ appTorSetzen }` (ils déposent, la V2 lit) ; exception étroite, fichier par fichier, vérifiée ici même.
++    const DEPOSANTS = ["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"];
++    const deposant = (p) => DEPOSANTS.some((d) => p.endsWith(d)) && JSON.stringify((readFileSync(p, "utf8").match(/import\s*\{[^}]*\}\s*from\s+["'][^"']*\/v2\/[^"']*["']|import\(\s*["'][^"']*\/v2\/[^"']*["']/g) || []).map((m) => m.replace(/\s+/g, " ").replace(/["'][^"']*\/v2\//, '"v2/'))) === JSON.stringify(['import { appTorSetzen } from "v2/kern/appTor.js"']);
++    expect(treffer.filter((p) => !deposant(p)).filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
+   });
+   it("site invisible : « nicht verfügbar », sans site ni personne", () => {
+     const r = fahrzeugePruefen({ bedarfe: [{ engagementId: "B", baustelle: "B", segment: NACHT, personen: 2, fahrer: fahrer("P2"), personIds: ["P2"] }], fahrzeuge: [fz("V1")], quellen: Q }).verdikte[0];
