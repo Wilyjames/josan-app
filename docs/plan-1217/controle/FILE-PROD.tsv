@@ -96,3 +96,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T12:09Z	c3/oublis-outil-1219	1517ad6e96	K-VERIF	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (4 commits)
 2026-12-19T12:10Z	c3/messen-echt-1219	48eaf80cc0	K-LAGE	C3	CONTROLE-OK	20261219684000_v2_messen_lesen_1219.sql	concept:v2_messen_echt_1219	base 95f36ee9b1 (6 commits)
 2026-12-19T12:08Z	c3/oublis-outil-1219	1517ad6e96	A5	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (4 commits)
+2026-12-19T12:12Z	c3/rebase-planspiel-ouverture-2-1219	472c22db0e	A5	C3	CONTROLE-OK	-	perf:planspiel_ouverture_1219	base 95f36ee9b1 (2 commits)
