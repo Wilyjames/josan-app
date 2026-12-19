@@ -57,7 +57,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 49 | reprise/dossier-r6-zwei-tabs-1218 | 50213c418f (contient g7 35762a32ed) | DOSSIER | F48-3, migration 590000 |
 | 50 | reprise/planspiel2-signale-szene-1218 | 32efa4d44d | PLANSPIEL-2 | 47 sig.* reliés à l'intérieur Signale (+5 de P à venir) |
 | 51 | reprise/start-rpc-1218 | b70495d079 | SELBST | banc start-rpc 273 appels |
-| 52 | reprise/planspiel3-sicht-ma-1218 | ec232e78a3 (PRÊT à venir, sur nurSelbst) | PLANSPIEL-3 | F52 P1/L1/B1 |
+| 52 | reprise/planspiel3-sicht-ma-1218 | 65dd1c8023 PRÊT 01:02 | PLANSPIEL-3 | F52 P1/L1/B1 |
 | 53 | reprise/c-probe-fix-1218 | 4aa7b552bd | C | remplace la ligne 42 |
 | 54 | reprise/raccord-zwei-tabs-c1-1218 | 3f245fef9b | RACCORD | remplace la ligne 48 |
 | 55 | reprise/dossier-migrations-pose-n-1218 | 6c9373a01f | DOSSIER | outil d'audit (pas d'app) |

@@ -38,3 +38,4 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A32 | DOSSIER | K1 second responsable sans écran | RACCORD | file |
 | A33 | DOSSIER §18 | RECETTE.md R01-R60 pas rejouée sur pose n | RECETTE (après PRÊT pose m) | file |
 | A34 | DOSSIER §20 | REGISTRE-LIVRAISON l.4 prod = pose-1217-l → régénéré au moment de la pose | COORD | à la pose |
+| A35 | PLANSPIEL-3 01:02 | rollen-inventar-wache sur pose n : 24 Stellen restantes, toutes src/modules/v2/** (inverse/schalter, nutzen/schalter, pilot, propagation/geldAuftrag, szenario/arbeit11, vergleich/jeProfil, ziel/rahmen) → classer ou passer par role_permissions ; wache 13/13 obligatoire pour la pose n | QUELLEN (AVANT A16) | donné 01:03 |
