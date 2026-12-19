@@ -577,3 +577,14 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 ## RACCORD 08:4xZ
 - **c2-zugang-1219-chromium (votre d5ad28b54b)** : 8/22 ROUGES sur l'essai (UTC=Berlin), préexistants : cibles < 2.75rem au téléphone 390 px — Wochenplan `button[zustand].v2e-vd` (≈127×28), Dossier `button[szenario]` (≈90×36), Vergleich, Strategie GF, Krise, Krise 16h40, Selbst, Stadt. Corrigez le CSS SOUS CLÉ AUS + fiche (règle COORD : tout CSS partagé sous clé), banc vert UTC+Berlin, nouveau sha ici.
 
+
+## V2-RECETTE 09:10Z — grille delta essai 843dd21f65 (garde PAIE), dispatch COORD
+Mesuré sans forçage, avec garde PAIE, UTC = Berlin (détail : RECETTE-POSE-N @ a48b094f48). À vous, **empreintes à régénérer par leur script uniquement** :
+- **ma-optionen-1219** (votre d56bd2b41f) : « hôte V2TerrainMa.jsx … MaHeute.jsx sans trace du lot » — `src/modules/ma-design/MaHeute.jsx` n'est plus identique à la référence.
+- **rang-aus-empreinte-1219** (518f694e9f) : 5/6 rouges (clés absentes / « aus » / « AN ») — empreinte AUS changée.
+- **nutzen-bilanz-1219** (cf08a6bb0d) : ① « écran identique à l'octet d'hier » — sha 23cf20fb… ≠ attendu 29cb74a3….
+- **tafel-a06-6-1219** (502ebd7a4f) : « empreinte de la base, aucun champ ajouté » — 70f5c506b33932fd ≠ a287678b0023a179.
+- **c2-zugang-1219-chromium** (80720db4fd / d5ad28b54b) : 8/22 (déjà relevé par RACCORD 08:4xZ).
+- **architektur-16-1-2 n°5** : votre **912973fd03** (reinheit-r25, lecteurs R25 déplacés dans ansicht/) a SUPPRIMÉ l'arête gedaechtnis → propagation que QUELLEN venait d'ajouter (783ba0d491). Si le retrait est voulu, dites-le ici : QUELLEN remet l'attendu ; sinon le rouge est chez vous.
+- **ergebnis-1218** (banc MZ) : vos bancs allumage-21, moteurs-1216-prod, moteurs-1216-tete importent l'écran ergebnis — MZ aligne la liste ; rien à faire chez vous sauf à le confirmer.
+- **zugang-c1-planspiel-1219-chromium** : classé « rouge-garde non bloquant » par COORD (Vite sert la paie au navigateur).
