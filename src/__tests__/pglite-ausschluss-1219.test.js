@@ -86,6 +86,9 @@ describe(`NON PROUVÉ (PGlite, n°46) : ${N} bancs hors suite`, () => {
     expect(p.rc).not.toBe(0); expect(p.out).toMatch(REFUS);
   }, 180000);
 
+  // LIMITE (K-REVUE-3 D2, écrite) : la détection est STATIQUE. Un chemin CALCULÉ À L'EXÉCUTION (concaténation de variables, boucle,
+  // lecture d'un fichier, argument reçu) n'est pas vu ; le filet est alors la garde (refus PGlite à la résolution et à la lecture, n°46)
+  // et, à venir, la transmission de la wache aux processus fils (NODE_OPTIONS).
   it("chargeur par PROCESSUS (K-REVUE-3) : p031 est listé ; les 5 non-chargeurs relevés ne le sont pas", () => {
     const alle = new Set(g().alle);
     expect(PFADE).toContain("src/__tests__/zero-ouv-1111/p031-welt-wochen-winterzeit.test.js");
@@ -96,6 +99,23 @@ describe(`NON PROUVÉ (PGlite, n°46) : ${N} bancs hors suite`, () => {
       "src/lib/__tests__/p15-verlauf-tabelle.test.js"]) {
       expect(fs.existsSync(path.join(WURZEL, f)), f).toBe(true);
       expect(alle.has(f), f).toBe(false);
+    }
+    // K-REVUE-3 D2 : les 11 chargeurs par variable / segments / constante / env sont listés
+    for (const f of ["src/__tests__/hotfix-1113/sicht/planungsassistent-sicht-browser.test.js", "src/__tests__/hotfix-1311-quelle-dokumente/quelle-dokumente-browser.test.js",
+      "src/__tests__/sicht-39-d15/sicht-39-d15-browser.test.js", "src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js",
+      "src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js", "src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js",
+      "src/__tests__/hotfix-ln-papier-3-1113/sicht/lnp3-sicht-browser.test.js", "src/__tests__/u-app3-1111/gf-l-04-schalter.test.js",
+      "src/__tests__/recette-r7-1218/zwei-tabs-trocken.test.js", "src/__tests__/recette-r7-1218/zwei-tabs-schirme-trocken.test.js",
+      "src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js"]) expect(PFADE, f).toContain(f);
+    // les 5 écartés après lecture par K-REVUE-3, par la règle (aucune arête vers la fermeture) :
+    //  eventlog-direkt-garde : ~90 scripts nommés en DONNÉES (listes lues), jamais dans un lancement ni lié à une variable lancée ;
+    //  pglite-ausschluss-1219 (ce banc) : ne lance que vitest/node sur des fichiers FICTIFS de /tmp ou des fichiers hors fermeture ;
+    //  v10.porte-phantome, f22b-eslint, ein-ausfuehrer-r6 : lancent node/eslint sur des fichiers hors fermeture PGlite.
+    for (const f of ["src/__tests__/eventlog-direkt-garde.test.js", SELBST, "src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js",
+      "src/modules/kraftstoff/__tests__/f22b-eslint-kraftstoff-null.test.js", "src/modules/v2/ausfuehrung/__tests__/ein-ausfuehrer-r6-1219.test.js"]) {
+      expect(fs.existsSync(path.join(WURZEL, f)), f).toBe(true);
+      expect(alle.has(f), f).toBe(false);
+      expect((g().pdeps.get(f) || []).filter((z) => g().huelle.has(z)), f).toEqual([]);
     }
   }, 180000);
 
@@ -134,9 +154,27 @@ describe(`NON PROUVÉ (PGlite, n°46) : ${N} bancs hors suite`, () => {
       `// await import(new URL("../../scripts/w/welt-x.mjs", import.meta.url).href)`,
       `export const lauf = () => execFileSync(process.execPath, ["-e", "1"]);`, ""].join("\n"));
     execFileSync("git", ["add", "src", "scripts"], { cwd: d });
+    // K-REVUE-3 D2 — les 4 formes (jamais lancées) : (i) chemin construit sur une ligne, lancé sur une autre ; (ii) path.join en
+    // segments dans les args ; (iii) chaîne dans une constante, lancée par "node" plus bas ; (iv) chemin passé par l'env à un fils vitest.
+    w("src/f/i.test.js", [`import path from "node:path"; import { execFileSync } from "node:child_process";`,
+      `const SKRIPT = path.join("src", "f", "rendu-i.mjs");`, `export const lauf = () =>`, `  execFileSync(process.execPath, [SKRIPT, "--x"]);`, ""].join("\n"));
+    w("src/f/rendu-i.mjs", `import { weltBauen } from "../../scripts/w/welt-x.mjs";\nweltBauen();\n`);
+    w("src/f/ii.test.js", [`import path from "node:path"; import { execFileSync } from "node:child_process";`,
+      `export const lauf = () => execFileSync(process.execPath, [path.join(ROOT, "scripts", "w", "welt-x.mjs"), "--y"]);`, ""].join("\n"));
+    w("src/f/iii.test.js", [`import { spawnSync } from "node:child_process";`, `const SCRIPT = "scripts/w/welt-x.mjs";`,
+      `const ohne = (e) => ({ ...e });`, `export const lauf = () => spawnSync("node",`, `  [SCRIPT], { env: ohne(process.env) });`, ""].join("\n"));
+    w("src/f/iv.test.js", [`import { spawnSync } from "node:child_process";`, `const LANCEUR = "src/f/lanceur.test.js";`,
+      `export const lauf = () => spawnSync("node_modules/.bin/vitest", ["run", LANCEUR], {`, `  env: { ...process.env, SONDE: "scripts/w/welt-x.mjs" },`, `});`, ""].join("\n"));
+    // témoins écartés : mêmes chemins en DONNÉE (variable jamais lancée) et en COMMENTAIRE, dans un fichier qui lance node
+    w("src/f/donnee.test.js", [`import path from "node:path"; import { execFileSync } from "node:child_process";`,
+      `const LISTE = [path.join("scripts", "w", "welt-x.mjs"), "src/f/rendu-i.mjs"];   // une donnée`,
+      `// execFileSync(process.execPath, [path.join("scripts", "w", "welt-x.mjs")]);`,
+      `export const n = LISTE.length; export const lauf = () => execFileSync(process.execPath, ["-e", "1"]);`, ""].join("\n"));
+    execFileSync("git", ["add", "src", "scripts"], { cwd: d });
     const gp = graphe(d);
-    expect(gp.prozess).toEqual(["src/c/prozess.test.js"]);   // détecté
+    expect(gp.prozess).toEqual(["src/c/prozess.test.js", "src/f/i.test.js", "src/f/ii.test.js", "src/f/iii.test.js", "src/f/iv.test.js"]);   // détectés
     expect(gp.alle).not.toContain("src/c/daten.test.js");     // donnée / commentaire : écarté
-    expect(abgleich(gj.alle, gp.alle).fehlt).toEqual(["src/b/neu.test.js", "src/c/prozess.test.js"]);   // non listé → ROUGE
+    expect(gp.alle).not.toContain("src/f/donnee.test.js");    // donnée / commentaire : écarté
+    expect(abgleich(gj.alle, gp.alle).fehlt).toEqual(["src/b/neu.test.js", "src/c/prozess.test.js", "src/f/i.test.js", "src/f/ii.test.js", "src/f/iii.test.js", "src/f/iv.test.js"]);   // non listés → ROUGE
   }, 180000);
 });
