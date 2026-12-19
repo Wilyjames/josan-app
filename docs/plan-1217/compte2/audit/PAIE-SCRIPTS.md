@@ -1,7 +1,7 @@
 # PAIE-SCRIPTS — quels scripts lisent des fichiers de PAIE (I154j, compte 2, 19.12.2026)
 
-Tête auditée : `reprise/pose-1218-n-essai` @ 2357025d7f, puis les fichiers arrivés jusqu'à **ad8ba85aea** (la branche part de 3eec42a3da, avec la fusion
-ad8ba85aea ; les patchs s'y appliquent, `git apply --check` OK). Aucun fichier de paie n'a été ouvert pour cet audit : le statique
+Tête auditée : `reprise/pose-1218-n-essai` @ 2357025d7f, puis les fichiers arrivés jusqu'à **bb612c980c** (la branche part de 3eec42a3da, avec les fusions
+ad8ba85aea et bb612c980c ; les patchs s'y appliquent, `git apply --check` OK). Aucun fichier de paie n'a été ouvert pour cet audit : le statique
 lit seulement les scripts ; le dynamique passe par un surveillant qui refuse la lecture.
 Déjà corrigés, non touchés ici : `zwilling-fichen-index.mjs` (I154f) et `messung-schalter-manifest.mjs` (I154h).
 
@@ -46,7 +46,7 @@ paie-bancs-scan a un sixième trou : il teste `/lohn/i` **après** la lecture.
 ## Tableau
 
 Légende du correctif : **a** = `I154j/a-exclusions-trouees.patch` · **b** = `I154j/b-ecrivains-paie.patch` ·
-**INST** = sortie consommée par l'app ou un banc : instantané figé nécessaire (modèle I154f/h), BESOIN C1 ·
+**c** = `I154j/c-echtzeit-karte-instantane.patch` · **INST** = sortie consommée par l'app ou un banc : instantané figé nécessaire (modèle I154f/h), BESOIN C1 ·
 **EXCL?** = rapport (stdout ou docs) : une exclusion simple suffit, mais les comptes changent, à décider par C1 (BESOIN C1).
 
 ### A. Lisent la paie, preuve dynamique (surveillant)
@@ -60,7 +60,7 @@ Légende du correctif : **a** = `I154j/a-exclusions-trouees.patch` · **b** = `I
 | scripts/vernetzung/pont-bauen.mjs *(zone interdite)* | `git ls-files src` | **OUI** : PAIE LUE `LohnAusgleichHinweis.jsx` (3 lectures) @l.22, regex sans `/i` | src/lib/vernetzung/pont.gen.js | **a** (patch seulement) — `--check` reste vert |
 | src/__tests__/c2-sans-kopie-1219/schluessel.js (arrivé en 3eec42a3da) | `src` js/jsx/mjs | **OUI** : PAIE LUE `LohnAusgleichHinweis.jsx`, `LohnkostenAblage.jsx` (regex `LOHN` sans `/i`) | bancs sans-kopie-1219, echt-r25-rechnungen-1219 | **a** (`/i`) — 0 lecture, `c2Schluessel()` identique (126 clés) |
 | scripts/c2-mutation/paie-bancs-scan.mjs | `src/modules/v2/**/__tests__` + `scripts/c2-*`, puis imports | **OUI** : PAIE LUE `woche.js` ×34, `vertretungQuelle.js` ×2 | stdout (inventaire) | **a** — 0 lecture, TOTAL 134 → **135** (une chaîne en plus : garde renforcée) |
-| scripts/echtzeit-karte.mjs | `src/**` js/jsx/mjs | **OUI** : PAIE LUE, 201 fichiers @l.194 | **src/lib/echtzeitKarte.js, lu par l'APP** (invalidation temps réel) | **INST** — essai : une exclusion simple change 283 lignes du fichier de l'app (les clés `lohn:*` perdent leurs lecteurs). À refaire sur le modèle I154h. BESOIN C1 |
+| scripts/echtzeit-karte.mjs | `src/**` js/jsx/mjs | **OUI** : PAIE LUE, 201 fichiers @l.194 | **src/lib/echtzeitKarte.js, lu par l'APP** (invalidation temps réel) | **c** (`c-echtzeit-karte-instantane.patch`, instantané figé à l'octet). Sans lui, une simple exclusion changerait 283 lignes du fichier de l'app |
 | scripts/v10/lauf4/code-anker.mjs (aide) | `src` js/jsx/ts/tsx | **OUI** : PAIE LUE 201 @l.314, 201 @l.360, 22 @l.480 | kontrollen, leser-anker*, AUDIT-DES-ANCRES, bancs lauf4 (gestes BLOCKED si ancre absente) | **INST**, BESOIN C1 |
 | scripts/v10/lauf4/kontrollen.mjs | gate-sweep.json → fichier de chaque porte (l.2732) + code-anker + basis-tabelle | **OUI** : PAIE LUE 13 @l.2732, 14 @basis-tabelle.mjs:61, + code-anker | drehbuch/*.kontrolle.json (bancs LAUF 4) | **INST**, BESOIN C1 |
 | scripts/v10/lauf4/basis-tabelle.mjs (aide) | fichiers cités | **OUI** : 14 @l.61 | kontrollen | avec kontrollen |
@@ -82,7 +82,7 @@ v10/lauf4/namen-rollen (68 IMPORT : woche.js, lohn.js…) → **NON**.
 | scripts/localize-dates.cjs *(interdit)* | `src/**` js/jsx | **OUI, et RÉÉCRIT** (l.9, l.23), aucun mode lecture | src/ | **b** |
 | scripts/noms-ersetzen.mjs *(interdit)* | `git ls-files` ∩ `--bereich` (défaut docs/, scripts/) | **OUI** : docs/schalter/lohn-*, lohn*.json ; **réécrit** avec `--anwenden` | fichiers du dépôt | **b** (`PAIE_PFAD` dans `IMMER_AUSSER` : la paie est protégée, et la nommer dans `--bereich` est refusé) |
 | scripts/ln-optimierung-mutanten.mjs | 13 fichiers nommés | **OUI, et RÉÉCRIT** `src/modules/lohn/mindestGrund.js` (P9) et `src/modules/lohn/logic.js` (P10) le temps d'un mutant | console | BESOIN C1 : retirer P9/P10 affaiblirait une garde de paie, donc aucun patch. C1 décide (outil réservé au compte 1 ?) |
-| scripts/v10/gardes/gate-sweep.mjs | `src` .js/.jsx hors tests | OUI | stdout, **src/diagnose/gate-sweep.json** (→ tore, kontrollen, register-spalten, liens) | **INST**, BESOIN C1 |
+| scripts/v10/gardes/gate-sweep.mjs | `src` .js/.jsx hors tests | OUI | **src/diagnose/gate-sweep.json**, écrit par le banc gate-sweep.test.js (ERZEUGEN=1) et **lu par l'APP** (`src/modules/diagnose/registerLaden.js` l.33, `sammler.js`) ; aussi tore, kontrollen, register-spalten, liens | **INST, PRIORITÉ 2** (fichier de l'app, 2,7 Mo). BESOIN C1 |
 | scripts/v10/lauf4/banc/tore.mjs | `src/lib`, `src/modules`, `src/data` .js ; .jsx ; `import()` de la porte | OUI | objet-exposition, bancs LAUF 4 | **INST**, BESOIN C1 |
 | scripts/v10/lauf4/liens.mjs | `src` .js/.jsx/.mjs (6 parcours) | OUI | LIENS-LAUF-4.json, plan, ancres | **INST**, BESOIN C1 |
 | scripts/v10/lauf4/liens-recompte.mjs | `src` .js + gate-sweep | OUI | console, `--depeche` | **EXCL?** |
@@ -200,13 +200,38 @@ Bancs, fichier seul, `--maxWorkers=1`, UTC **et** Europe/Berlin, grep `failed|sk
 
 Aucun de ces trois n'a été lancé : seuls `dateien()` et `node --check` l'ont été, plus l'incident localize-dates noté plus haut.
 
+### `c-echtzeit-karte-instantane.patch` — echtzeit-karte, dont l'APP lit la sortie (à appliquer APRÈS b)
+Même modèle que I154h :
+- `istPaie()` (patch b) : un chemin de paie est sauté **avant** lecture ;
+- la part de paie de `src/lib/echtzeitKarte.js` vient de `scripts/echtzeit-karte.gesperrt.json`. Cet instantané a été tiré
+  **une fois** par différence entre la carte committée (un fichier non-paie, importé) et la carte calculée sans la paie.
+  Aucun fichier de paie n'a été ouvert. Il contient :
+  - `zielePlus` : 163 clés, 673 racines ;
+  - `zieleWeg` : 0 ;
+  - `bekanntPlus` : 83 ;
+  - `bekanntWeg` : 0 ;
+  - `offenWeg` : 6 (des lectures dont la racine n'est définie que dans la paie ; la tête a `offen = []`) ;
+  - `paieNamen` : les 34 **noms** de paie que le parcours rencontre.
+- Si la liste des noms change, le script s'arrête : « la liste des fichiers de paie a changé (34 → 35) ».
+- Avec une autre racine, l'instantané n'est pas appliqué ; avec `{ mitSperre: false }`, on obtient la carte brute.
+- Limite voulue : un changement **dans** un fichier de paie n'est plus suivi par la carte.
+
+Preuves (worktree jetable, têtes ad8ba85aea puis bb612c980c, patchs a + b + c) :
+- `--check` : « aktuell », **à l'octet** ; 0 PAIE LUE (avant : 201 fichiers lus) ;
+- contre-épreuve 1 : un nom factice `src/lib/lohnZzFaux1219.js` (vide) → arrêt, « (34 → 35) » ;
+- contre-épreuve 2 : sans l'instantané → ENOENT. La carte n'est jamais fausse en silence ;
+- les **18 bancs** qui lisent la carte ou le script sont verts en UTC **et** en Europe/Berlin (fichier seul, `--maxWorkers=1`,
+  grep vide) : lesungen-gebuendelt 8, chiffres-einsatz-1215 20, echtzeit-karte-chat-bilanz 3, echtzeitkarte-fuelreq 2,
+  e-standard-kv-355 3, f1-standard-kv 3, b6bis-wa-leser-garde 3, ln-nur-auf-wunsch 5, hotfix-wochenplan-1215 15,
+  backup-portee 9, lager-zuordnen-1215 26, porte-rendu 41, ext31-p04 3, w2-datenschicht 21 (exige `offen = []`),
+  hotfix-lohn-ohne-pause-1113 8, hotfix-1114-lecture-serie 2, fz09 10, k3-fg-ma-07b01 14.
+
 ## BESOIN COMPTE 1
 
 1. **Appliquer a et b** : `git apply docs/plan-1217/compte2/besoins/I154j/a-exclusions-trouees.patch` puis `…/b-ecrivains-paie.patch`.
    Ensuite `node scripts/vernetzung/pont-bauen.mjs --check` (vert) et `node scripts/c2-403/scan.mjs --check` (vert).
-2. **echtzeit-karte (priorité : l'app lit sa sortie)** : instantané figé sur le modèle I154h. Exclusion avant lecture ; la part
-   de paie de `src/lib/echtzeitKarte.js` vient d'un `.gesperrt.json` tiré par différence ; arrêt si la liste des noms change.
-   Une exclusion simple change 283 lignes du fichier de l'app : à ne pas faire.
+2. **echtzeit-karte** : appliquer `c-echtzeit-karte-instantane.patch` **après b**, puis `node scripts/echtzeit-karte.mjs --check`
+   (doit dire « aktuell » sans régénérer). **Priorité suivante : gate-sweep** (src/diagnose/gate-sweep.json est lu par l'app).
 3. **Famille LAUF 4** (code-anker, kontrollen, basis-tabelle, leser-anker*, app-struktur-4, gate-sweep, tore, liens,
    register-spalten, schirm-deckung-tore, ecran/*, drehbuch-anker) et **lecteurs-complets / porte-rendu** : leurs sorties
    nourrissent des bancs ou le choix des bancs. Décider : outils gelés (ne plus les lancer), instantanés figés, ou exception

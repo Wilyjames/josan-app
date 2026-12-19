@@ -1,4 +1,4 @@
-# I154j — inventaire des scripts qui lisent la PAIE, avec deux patchs pour le compte 1
+# I154j — inventaire des scripts qui lisent la PAIE, avec trois patchs pour le compte 1
 
 L'inventaire complet est dans `docs/plan-1217/compte2/audit/PAIE-SCRIPTS.md` : 2544 candidats, 807 filtrés, 124 suspects,
 tous étudiés racine par racine, dont 15 sous surveillant. Ce dossier n'en garde que les correctifs qu'on peut appliquer tout
@@ -31,11 +31,19 @@ noms-ersetzen 17/17, tutorial-moteur-monde-chapitres 30/30.
 **Incident** : `localize-dates.cjs` a été exécuté une fois, par erreur, dans l'arbre jetable, avec sa version **corrigée**.
 Il était sans réseau, et `git status` est resté vide. Le détail est dans PAIE-SCRIPTS.md.
 
+## `c-echtzeit-karte-instantane.patch` — echtzeit-karte : l'APP lit sa sortie (à appliquer après b)
+Le patch saute la paie avant lecture. Sa part de `src/lib/echtzeitKarte.js` vient de l'instantané figé
+`scripts/echtzeit-karte.gesperrt.json`, tiré par différence sans ouvrir la paie. Si la liste des noms change, le script s'arrête.
+Preuves : `--check` « aktuell » à l'octet sur ad8ba85aea et bb612c980c ; 0 PAIE LUE (avant : 201) ; contre-épreuves
+(34 → 35, ENOENT) ; 18 bancs verts UTC et Berlin. Le détail est dans PAIE-SCRIPTS.md.
+
 ## Appliquer (compte 1)
 ```
 git apply docs/plan-1217/compte2/besoins/I154j/a-exclusions-trouees.patch
 git apply docs/plan-1217/compte2/besoins/I154j/b-ecrivains-paie.patch
+git apply docs/plan-1217/compte2/besoins/I154j/c-echtzeit-karte-instantane.patch
+node scripts/echtzeit-karte.mjs --check             # aktuell
 node scripts/vernetzung/pont-bauen.mjs --check      # vert
 node scripts/c2-403/scan.mjs --check                # vert
 ```
-Les BESOINS COMPTE 1 qui restent (echtzeit-karte d'abord : l'app lit sa sortie) sont à la fin de PAIE-SCRIPTS.md.
+Les BESOINS COMPTE 1 qui restent (gate-sweep d'abord : src/diagnose/gate-sweep.json est lu par l'app) sont à la fin de PAIE-SCRIPTS.md.
