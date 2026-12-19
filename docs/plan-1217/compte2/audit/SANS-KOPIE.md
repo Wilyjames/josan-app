@@ -62,5 +62,17 @@ KriseVerantwortlich), soit lisent le réel (InverseEcht → reelWelt).
   carte « nicht gelesen »).
 - C1 / zone interdite : `docs/plan-1217/compte2/besoins/sans-kopie/01…05` + LISEZ-MOI (prouvés par le banc en STRENG).
 
-## 4. Codes nus
-Voir la section « Relevé » ci-dessous (complétée au push).
+## 4. Codes nus (chaque fichier seul, --maxWorkers=1 ; grep `failed|skipped|:: *$` vide sauf mention)
+| banc | UTC | Berlin |
+|---|---|---|
+| sans-kopie-1219 (D/E/F + Kopie forcée, 7 tests) | 0 | 0 |
+| sans-kopie-1219, SANS_KOPIE_STRENG=1, arbre jetable + patchs 01-05 appliqués (`git apply`) | 0 | 0 |
+| sans-kopie-1219, SANS_KOPIE_STRENG=1, sans patchs | 1 (attendu) | — |
+| sans-kopie-1219, SANS_KOPIE_OHNE_FIX=1 (clé fix absente) | 1 (attendu : D/E · vergleich + C1) | — |
+| sans-kopie-1219, SANS_KOPIE_MUTATION=1 (Kopie réinjectée dans la Lage complète) | 1 (attendu : D/E/F · lageVoll) | — |
+| aus-octet-global-1219 (clé c2 AUS = à l'octet) | 0 | 0 |
+| ecrans-echt-1218, design.klassen-existieren, rechte-c2-ecrans, c2-maquette-{choix,strategie,tafel}, ecran-choix, rang-aus-empreinte, inverse-reel, strategie-gf, rang-schalter, rahmen-audit08, tafel-1219, tafel-a06-6, tafel-frische, faisable, abwaegung-rang | 0 | 0 |
+| audit06-1219, audit54 | 1 | 1 — **déjà rouges sur l'essai nu 94624ae905** (même échec, worktree jetable) : hors lot |
+
+Gardes des fichiers C1 patchés (70 bancs qui les citent) : non rejouées ici — à jouer par le compte 1 à la pose des patchs.
+Build factice (11 VITE_SUPABASE_* = https://faux.supabase.co) : code 0, 168 assets, seul hôte supabase : faux.supabase.co.
