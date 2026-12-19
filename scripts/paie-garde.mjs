@@ -47,3 +47,81 @@ export async function importOhnePaie(url) {
   if (!hooksPoses) { const { register } = await import("node:module"); register("./paie-garde.hooks.mjs", import.meta.url); hooksPoses = true; }
   return import(url);
 }
+
+// ---------- migrations de paie (décision COORD 19.12 07:14Z) ----------
+// Une migration (ou son inverse) dont le NOM contient « lohn » est une migration de paie. Son TEXTE n'est jamais lu, affiché ni
+// affirmé par un outil ou un banc. L'APPLIQUER dans un monde PGlite (pour bâtir le schéma) n'est pas la lire. Ce n'est permis
+// que dans `anwendenOhneLesen` (ci-dessous) : le texte va droit au moteur et n'est jamais gardé.
+// istPaie ne les couvre PAS (gardeFs les cacherait aux mondes de banc qui bâtissent le schéma).
+export const MIGRATION_PAIE = /(^|\/)supabase\/(migrations|rollback)\/[^/]*lohn[^/]*$/i;
+export const istPaieMigration = (p) => MIGRATION_PAIE.test(norm(p));
+const ANWENDEN = Symbol.for("paie-garde.anwenden");
+/** Fait tourner `f` (synchrone) avec la seule permission d'aller chercher le texte de migrations de paie pour les APPLIQUER. */
+export function anwendenOhneLesen(f) { const vor = globalThis[ANWENDEN]; globalThis[ANWENDEN] = true; try { return f(); } finally { globalThis[ANWENDEN] = vor; } }
+
+// ---------- processus fils (git, grep) ----------
+// Le surveillant fs ne voit pas ce que lit un processus fils. `gardeKind(cp)` enveloppe child_process : un git cat-file / show /
+// grep / diff / log -p / blame / archive, ou un grep / rg, qui VISE un chemin de paie (code ou migration) est refusé AVANT de partir ;
+// la sortie d'un git grep / grep / show / diff / log est relue : une ligne qui vient d'un fichier de paie lève. Un blob de
+// cat-file --batch est reconnu par les ls-tree vus passer dans le même processus.
+export class PaieKind extends Error {
+  constructor(was) { super(`garde de paie : processus fils refusé (${was})`); this.code = "PAIE"; }
+}
+const vise = (s) => { const t = String(s); const p = t.includes(":") && !/^[a-z]+:\/\//i.test(t) ? t.slice(t.indexOf(":") + 1) : t; return istPaie(p) || istPaieMigration(p) || istPaie(t) || istPaieMigration(t); };
+const pfadartig = (a) => !a.startsWith("-") && !/^:(\(exclude\)|\(top,exclude\)|!|\^)/.test(a) && (a.includes("/") || /\.[A-Za-z]\w*$/.test(a));   // un MOTIF (« lohnKonto ») n'est pas un chemin
+const INHALT_GIT = new Set(["cat-file", "show", "grep", "diff", "log", "blame", "archive", "format-patch", "whatchanged"]);
+const paieBlobs = new Set();
+function zerlegen(cmd, args) {
+  if (args === undefined || !Array.isArray(args)) { const teile = String(cmd).trim().split(/\s+/); return { bin: teile[0], argv: teile.slice(1) }; }
+  return { bin: String(cmd), argv: args.map(String) };
+}
+function vorher({ bin, argv }, input) {
+  const name = bin.split("/").pop();
+  if (name === "git") {
+    const sub = argv.find((a) => !a.startsWith("-")) || "";
+    if (!INHALT_GIT.has(sub) || (sub === "log" && !argv.some((a) => /^(-p|-u|--patch|-L.*|--word-diff.*|--full-diff)$/.test(a)))) return { name, sub: sub === "log" ? "log-meta" : sub };   // log sans patch : métadonnées seules
+    const erlaubt = globalThis[ANWENDEN] === true;
+    for (const a of argv) if (pfadartig(a) && vise(a) && !(erlaubt && !istPaie(a.slice(a.indexOf(":") + 1)))) throw new PaieKind(`git ${sub} ${a.split("/").pop()}`);
+    if (sub === "cat-file" && input != null) for (const z of String(input).split("\n").filter(Boolean)) {
+      const code = istPaie(z.slice(z.indexOf(":") + 1)) || paieBlobs.has(z.trim() + "#code");
+      if ((vise(z) || paieBlobs.has(z.trim())) && !(erlaubt && !code)) throw new PaieKind("git cat-file (blob de paie)");
+    }
+    return { name, sub };
+  }
+  if (name === "grep" || name === "rg" || name === "egrep") { for (const a of argv) if (pfadartig(a) && vise(a)) throw new PaieKind(`${name} ${a.split("/").pop()}`); }
+  return { name, sub: "" };
+}
+function nachher(k, out) {
+  if (out == null) return;
+  const text = Buffer.isBuffer(out) ? out.toString("utf8") : String(out);
+  if (k.name === "git" && k.sub === "ls-tree") {
+    for (const l of text.split("\n")) { const m = /^\d+ blob ([0-9a-f]+)\t(.*)$/.exec(l); if (m && (istPaie(m[2]) || istPaieMigration(m[2]))) { paieBlobs.add(m[1]); if (istPaie(m[2])) paieBlobs.add(m[1] + "#code"); } }
+    return;
+  }
+  const liest = (k.name === "git" && ["grep", "show", "diff", "log", "blame"].includes(k.sub)) || k.name === "grep" || k.name === "rg" || k.name === "egrep";
+  if (!liest || globalThis[ANWENDEN] === true) return;
+  for (const l of text.split("\n")) {
+    const d = /^(?:diff --git a\/|\+\+\+ b\/|--- a\/)(\S+)/.exec(l); const greppt = k.sub === "grep" || k.name !== "git"; const felder = d ? [d[1]] : greppt ? l.split(":").slice(0, 2) : [];   // « pfad:… » ou « ref:pfad:… »
+    const f = felder.find((x) => x && (istPaie(x) || istPaieMigration(x)));
+    if (f) throw new PaieKind(`${k.name} ${k.sub} : sortie d'un fichier de paie (${f.split("/").pop()})`);
+  }
+}
+export function gardeKind(cp) {
+  const syncs = { execFileSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}],
+    execSync: (c, o) => [zerlegen(c), o || {}],
+    spawnSync: (f, a, o) => [zerlegen(f, Array.isArray(a) ? a : []), (Array.isArray(a) ? o : a) || {}] };
+  for (const [n, parse] of Object.entries(syncs)) {
+    const orig = cp[n];
+    cp[n] = function (...r) {
+      const [c, o] = parse(...r); const k = vorher(c, o.input);
+      const res = orig.apply(this, r);
+      nachher(k, n === "spawnSync" ? res && res.stdout : res);
+      return res;
+    };
+  }
+  for (const n of ["execFile", "exec", "spawn"]) {
+    const orig = cp[n];
+    cp[n] = function (f, a, ...r) { vorher(n === "exec" ? zerlegen(f) : zerlegen(f, Array.isArray(a) ? a : [])); return orig.call(this, f, a, ...r); };
+  }
+  return cp;
+}
