@@ -38,3 +38,10 @@ Lu dans /root/v41b (branche asm/train-44), 2026-11-16. Prod : clé absente du re
 - `read_from` est AUSSI lu par le client (`src/data/backendFlag.js:63-71`, relu toutes les 5 min, l.76). Une clé inconnue y semble sans effet (lecture par nom), non prouvé par un banc dédié.
 - Si `rechte_nur_aktives_profil` est allumée aussi, `rollen_von` change → le critère « sans droit » peut changer pour un compte multi-profils.
 - Écrire `read_from` à la main : ne pas écraser l'objet (utiliser `||` / `-`, pas `set value = '{…}'`).
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Vorbereitungsfiche ohne Entscheidung (T44.16); einschaltender Wert ist « ein ». Entscheidung der Koordination.
+- **Profil** : kein Bildschirm — Edge-Funktion notify; betrifft Konten ohne Recht (nur eigene Benachrichtigungen).
+- **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

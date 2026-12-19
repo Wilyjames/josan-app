@@ -22,3 +22,8 @@ le serveur ne lit rien. Inverse SQL : `supabase/rollback/20261218510000_v2_buero
 
 **Paie** : le profil « lohn » et tout fait qui le touche ne sortent pas du serveur ; aucune lecture de paie ni d'absence côté écran.
 Rien n'est écrit, réservé ni envoyé.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — allumage-pose-n 11.7: EN ATTENTE (Entscheidung zu concept:v2_echte_daten_1217 und Büro-Lesung).
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
