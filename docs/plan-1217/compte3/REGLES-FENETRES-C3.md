@@ -188,7 +188,7 @@ Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pou
 La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc interdit 238 bancs du train 1e3318cb37 : ils créent leur serveur vite DANS le processus de banc, gardé par la wache (compté à 21:03Z, noms de bancs seulement, positif src scripts tests + pathspec à 8 entrées, preuve = 0). Le vrai danger est un serveur SANS wache, comme celui de K-CSS (17:21Z → 20:52Z).
 1. INTERDIT : un serveur de l'app (vite dev, vite preview, serve, dist servi, tout serveur http qui sert src/ ou dist/) qui tourne HORS de la wache stricte.
 2. INTERDIT tant que K-WACHE-FILS n'est pas livré : un serveur lancé dans un processus FILS (spawn ou exec de vite, npx, npm run dev/preview, node <script-serveur>). Le fils n'a pas la wache. Ce banc ou cet outil est NOMMÉ, jamais lancé.
-3. PERMIS : le serveur créé DANS le processus gardé, c'est-à-dire createServer de vite appelé dans le fichier de banc et lancé par la commande standard . Tout refus de la wache pendant ce banc → NON PROUVÉ, déclaré (chemin + pile, jamais de contenu).
+3. PERMIS : le serveur créé DANS le processus gardé, c'est-à-dire createServer de vite appelé dans le fichier de banc et lancé par la commande standard « node --import <wache> node_modules/.bin/vitest run … ». Tout refus de la wache pendant ce banc → NON PROUVÉ, déclaré (chemin + pile, jamais de contenu).
 4. CAPTURES de l'app : seulement par le harnais setContent ou un rendu statique (react-dom/server → fichier → file://, http(s) aborté), sous la wache.
    - Texte visible contrôlé : 0 montant, 0 motif d'absence, 0 id, 0 ville, rien de Planspiel pour un MA.
    - Une capture faite HORS wache n'est ni poussée ni rouverte : elle est effacée par son chemin.
