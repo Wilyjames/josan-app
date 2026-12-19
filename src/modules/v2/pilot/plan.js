@@ -226,8 +226,22 @@ export function anhaltenPruefen(befunde = {}) {
 }
 
 /**
+ * concept 17.4 l. 1344 — les motifs qui CORRIGENT quelque chose (données, règle, solution, explication) : chacun se
+ * REJOUE avec le cas qui l'a révélé. Même liste que KORREKTUR_GRUENDE du module pilote de B (banc a27).
+ */
+export const KORREKTUR_MOTIVE = Object.freeze(["daten_fehlen", "regel_falsch", "loesung_verpasst", "erklaerung_ungenuegend"]);
+const nachspiel = (f) => {
+  if (!f || typeof f !== "object" || Array.isArray(f)) return null;
+  const fallId = f.fall == null ? "" : String(f.fall).trim();
+  return fallId && (f.ergebnis === "gruen" || f.ergebnis === "rot") ? Object.freeze({ fall: fallId, ergebnis: f.ergebnis }) : null;
+};
+
+/**
  * concept 17.4 — la fiche d'une différence. Refuse (fehler) ce qui manque : la proposition actuelle, la variante V2,
- * les versions lues, la décision motivée du responsable, un motif parmi les six. Rien n'est écrit.
+ * les versions lues, la décision motivée du responsable, un motif parmi les six — et, pour une CORRECTION
+ * (KORREKTUR_MOTIVE), le rejeu avec son cas : `fall = { fall, ergebnis: "gruen" | "rot" }` ; absent ou incomplet →
+ * « fall », rouge → « fall_rot » (A27, audit DOSSIER 17.4d : une seule règle avec abweichungPruefen, module pilote de B).
+ * Rien n'est écrit.
  */
 export function abweichungAnlegen({ aktuell, v2, versionen, entscheidung, begruendung, motiv, fall } = {}) {
   const fehlt = [];
@@ -237,9 +251,14 @@ export function abweichungAnlegen({ aktuell, v2, versionen, entscheidung, begrue
   if (!entscheidung) fehlt.push("entscheidung");
   if (!begruendung || !String(begruendung).trim()) fehlt.push("begruendung");
   if (!MOTIVE.some((m) => m.key === motiv)) fehlt.push("motiv");
+  const n = nachspiel(fall);
+  if (KORREKTUR_MOTIVE.includes(motiv)) {
+    if (!n) fehlt.push("fall");
+    else if (n.ergebnis === "rot") fehlt.push("fall_rot");
+  }
   if (fehlt.length) return { fehler: true, fehlt };
   return Object.freeze({ aktuell, v2, versionen: { ...versionen }, entscheidung, begruendung: String(begruendung).trim(), motiv,
-    motivText: MOTIVE.find((m) => m.key === motiv).text, nachspielen: fall || null, schreibt: false });
+    motivText: MOTIVE.find((m) => m.key === motiv).text, nachspielen: n, korrektur: KORREKTUR_MOTIVE.includes(motiv), schreibt: false });
 }
 
 /** Les différences comptées par motif ; liste absente → « nicht gemessen » (null), jamais 0. */
