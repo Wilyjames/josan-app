@@ -179,7 +179,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
   const raus = eintraege.map(({ key, ...r }) => (sicht.namen ? { id: key, ...r } : r));
   // F43 B1 : un compte qui ne voit que lui-même (Mitarbeiter, « Du ») ne compte que lui-même — jamais les absences ni les
   //  chiffres des collègues
-  const gezeigt = sicht.alle ? null : new Set(alle);
+  const gezeigt = sicht.alle && !txt(ma) ? null : new Set(alle);   // F40 B3 : aussi le bureau qui a choisi `ma`
   const meins = (z) => !gezeigt || gezeigt.has(txt(z.ma));
   const zahl = (k) => (Q[k] ? Q[k].filter((z) => meins(z) && (k === "unterkunft" || k === "antraege" ? imZeitraum(z) : inW(z))).length : NICHT_GELESEN);
   const ablaeufe = raus.flatMap((m) => (Array.isArray(m.ablaeufe) ? m.ablaeufe.map((a) => ({ ...a, bei: m.anzeige })) : []));
