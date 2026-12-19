@@ -233,3 +233,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T18:18Z	c3/recup-oublis-2-1219	527be94ac4	COORD2	C3	CONTROLE-OK	-	-	base 78d2c61890 (1 commits)
 2026-12-19T18:18Z	c3/rouges-essai-a-recup-1219	22995acc2a	COORD2	C3	CONTROLE-OK	-	-	base 8246c9bf7d (1 commits)
 2026-12-19T18:18Z	c3/szenarien-echt-1219	6f507374f6	COORD2	C3	CONTROLE-OK	-	concept:v2_szenarien_echt_1219	base 95f36ee9b1 (8 commits)
+2026-12-19T18:25Z	c3/oublis-outil-1219	a3207f19bd	COORD2	C3	CONTROLE-OK	-	-	base 1517ad6e96 (1 commits)
+2026-12-19T18:25Z	c3/selbst-lesen-1219	4593e3f49d	COORD2	C3	CONTROLE-OK	-	-	base b4a16872f1 (4 commits)
+2026-12-19T18:25Z	c3/terrain-bancs-1219	c3019231b5	COORD2	C3	CONTROLE-OK	-	-	base 06bea5e1ad (1 commits)

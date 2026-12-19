@@ -34,7 +34,9 @@ done < /tmp/ronde_prets.$$; rm -f /tmp/ronde_prets.$$
 # 4. branches c3 sans destination (ni prod, ni essai, ni train5, ni verdict écrit)
 for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/c3/); do b=${r#origin/}; s=$(git rev-parse $r)
   git merge-base --is-ancestor $s $P || git merge-base --is-ancestor $s $E || { [ -n "$T" ] && git merge-base --is-ancestor $s $T; } && continue
-  grep -qE "$b.*(REMPLAC|ABANDON|EXCLU|NON PROUV|ÉCART|train 5|hotfix prod|EN COURS)" $SRC docs/plan-1217/compte3/ORDRES-C3.md || act "branche sans destination : $b ${s:0:10}"
+  grep -qP "^$b\t${s:0:10}\t" docs/plan-1217/controle/destinations.tsv && continue   # destination inscrite pour CE sha
+  grep -qE "$b.*(REMPLAC|ABANDON|EXCLU|NON PROUV|ÉCART)" $SRC docs/plan-1217/compte3/ORDRES-C3.md && continue   # verdict définitif écrit
+  act "branche sans destination : $b ${s:0:10} (lot_fini puis ligne dans controle/destinations.tsv)"
 done
 # 5. BESOIN COORD2 des 2 dernières heures non soldés (à lire)
 git log --since='2 hours ago' -p -- docs/plan-1217/compte3/MESSAGES-C3.md docs/plan-1217/PRETS.md | grep -E '^\+.*BESOIN( COORD2)?' | grep -viE 'LEVÉ|fait' | cut -c2-200 | sed 's/^/LIRE    /'
