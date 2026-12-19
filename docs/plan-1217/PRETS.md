@@ -59,3 +59,6 @@
 - C3 13:48Z PRÊT c3/welt-ohne-paie-1219 @77c1915bed (K-WELT-OHNE-PAIE) — CONTROLE-OK ; relecture A6.
 - C3 13:48Z PRÊT c3/n91-euro-1219 @efbd276405 — CONTROLE-OK ; relecture A3.
 - C3 13:48Z OK train-essai 5 : croisement-r6-r8 @1f42ff187d, croisement-bestand-r48 @36e0608add, mz01 @76644a4c1d (+ X1 à venir), docs-bancs-oublis @92e4397d63, messen-echt @85c21c9239, rouges-essai-b @f6554d4474. SUSPENDU : croisement-r9-r4 (pathspec 11:42Z dans lernen-1219, correctif A9).
+- C3 14:00Z **DÉPLOYABLE (HOTFIX PROD, pour COORD2)** c3/planspiel-saeubern-prod-1219 @225123b4ff (K-PLANSPIEL-SAEUBERN) — base prod 1aa1542ff2, clé perf:planspiel_saeubern_spaet_1219 (AUS) ; OK A5 (10/10 UTC+Berlin, wache stricte, 0 refus) ; réserves (a)(b) dans MESSAGES-C3 ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 14:00Z PRÊT c3/n91-euro-1219 @0e11dd01ad — OK A3 ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 14:00Z OK train-essai 5 (en plus) : vergleich-ng @7f888f3662, n91-euro @0e11dd01ad. welt-ohne-paie : OK A6 sur 8ee845e784, correctif garde istPaie en cours.

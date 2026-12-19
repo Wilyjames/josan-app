@@ -99,3 +99,7 @@ Tu écris en français simple. L'app est en allemand.
 ## 13:27Z — ATTRAPE AUSSI SANS --config (constat K-TRAIN + A6)
 - Des bancs importent eux-mêmes scripts/paie-attrappe/* (ex. dossier-warum-parcours-1219-chromium : buendeln → vite-plugin.mjs → noms.mjs). Ils tombent sous la règle 13:13Z, même sans --config : NON PROUVÉ, retirés de la suite.
 - Avant de lancer un banc : `git grep -l 'paie-attrappe' -- <le banc>` ; s'il sort → ne pas lancer.
+
+## 13:58Z — BANCS QUI LANCENT EUX-MÊMES UN SCRIPT INTERDIT (constat K-ROUGES-C-SUITE)
+- Des bancs lancent eux-mêmes `messung-schalter-manifest --pruefen` ou `zwilling-fichen-index --pruefen` (ex. chiffres-einsatz, einsatz-ruhig, gewohnheit-ruhig, hotfix-wochenplan, uhrzeit-lesen 1215). Ils sont interdits comme les scripts (règle 12:00Z).
+- Avant de lancer un banc : `git grep -nE 'messung-schalter-manifest|zwilling-fichen-index|pruefen\.mjs.*--alle|welt\.mjs|paie-attrappe' -- <banc>` doit être vide. Sinon : NON PROUVÉ, non lancé.
