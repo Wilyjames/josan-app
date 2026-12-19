@@ -9,7 +9,7 @@
 // Fin : les générés régénérés par LEURS scripts (fichenIndex, schalterManifest), un commit si diff.
 // Ne touche ni prod ni staging ; ne lit aucun fichier de paie (le chemin seul suffit à refuser).
 import { execFileSync, spawnSync } from "node:child_process";
-import { writeFileSync, mkdtempSync } from "node:fs";
+import { writeFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -45,13 +45,60 @@ const EXCLUDE = { "fr-01c": FR01_1219, "fp-02": [...["concept-v2-audit-10-4-1219
 // Arbre 2 : [branche à fusionner (ou null), patchs qui en dépendent].
 // I130d : montages, zyklus-traeger, appelants-a et fristen-fragil sont dans 39748265ab (rpn-01m, ae-01b, aa-01, ff-01, ff-rt2 : sans objet).
 export const BRANCHES = [["reprise/c2-seul-a54-appelants-1219", ["a54-01", "a54-02"]],   // a54-03 : sans objet sur bb612c980c (audit54 18/18 tête nue)
-  ["reprise/c2-seul-regles-ecran-1219b", []], ["reprise/c2-seul-i161b-1219d", ["i161b-01", "i150e-02d", "i163b-02"]]];   // I130f : branches rebasées sur 7f29601cca ; n1s-02 et i163b-01 DÉJÀ DEDANS (SELBST ; C1 ea2ea6ad5d)
+  ["reprise/c2-seul-regles-ecran-1219b", []], ["reprise/c2-seul-i161b-1219d", ["i161b-01", "i150e-02d", "i163b-02"]],
+  // I171b (tête f6a860c6f8) : PRÊTS du bus depuis 08:45 UTC, dans l'ordre des dépendances déclarées (« même train » groupés).
+  [null, ["i154n-01", "i154o-01"]],
+  ["reprise/c2-seul-bancs-sans-paie-1219-a", []], ["reprise/c2-seul-bancs-sans-paie-1219-b", []], ["reprise/c2-seul-bancs-sans-paie-1219-c", []],
+  ["reprise/c2-seul-bancs-sans-paie-1219-d", []], ["reprise/c2-seul-bancs-sans-paie-1219-e", []],
+  ["reprise/c2-seul-paie-name-i-1219", ["i160j-01", "i160j-02", "i160k-eg-01"]],   // MÊME TRAIN I160j/I160k
+  ["reprise/c2-seul-wache-transitif-1219", ["i163j-01", "i163j-02", "i163j-03b", "i163j-04", "i163j-05"]],
+  ["reprise/c2-seul-sans-kopie-wache-1219", []], ["reprise/c2-seul-rouges-herites-1219", ["i146e-k436"]],
+  ["reprise/c2-seul-rouges-droits-1219", ["i146f-rm"]],
+  ["reprise/c2-seul-heute-zuerst-reste-1219", ["i161g-mz-01", "i169-0102", "i169b-01", "i169b-02"]],   // inclut i161g-1219c ; i169-0102 REMPLACE i161g-hz-01
+  ["reprise/c2-seul-vsk-r45-r58-1219", ["i167c-01", "i167c-03"]], ["reprise/c2-besoins-i166e-1219", ["i166e-01", "i166e-banc-01"]],
+  ["reprise/c2-seul-vsk-a-1219", []], ["reprise/c2-prod-r0-controle-1219", ["i165-03"]], ["reprise/c2-seul-rolldown-paie-1219", ["i163i-01"]],
+  ["reprise/c2-seul-von-profil-1219", ["i146g-506322"]],   // migration : posée dans l'arbre jetable seulement (décision C1)
+  ["reprise/c2-seul-zugang-chromium-1219", []], ["reprise/c2-seul-css-cle-1219", []], ["reprise/c2-seul-erfunden-1219", []],
+  ["reprise/c2-bilan-3-1219", []], ["reprise/c2-seul-constats-vsk-1219", []], ["reprise/c2-seul-lage-10-2-1219", []],
+  ["reprise/c2-seul-tafel-a06-1219", []], ["reprise/c2-seul-vsk-reste-1219", []], ["reprise/c2-seul-audit-fiches-1219", []],
+  ["reprise/c2-plan-allumage-prod-1219", []], ["reprise/c2-besoins-i160j-1219", []], ["reprise/c2-seul-garde-ausfuehrung-ma-1219", []],
+  ["reprise/c2-seul-garde-hotes-1219", []],
+  ["reprise/c2-seul-403-relance-n2-1219c", []], ["reprise/c2-seul-wochen-ordnung-1219c", []],   // I170 : compteurs 2bis + fichenIndex
+  ["reprise/c2-langsam-geteilt-1219", ["i170-lg-01"]], ["reprise/c2-corrige-delta-n-1219", []]];   // I170 : à REFAIRE sur la tête (conflits connus)   // I130f : branches rebasées sur 7f29601cca ; n1s-02 et i163b-01 DÉJÀ DEDANS (SELBST ; C1 ea2ea6ad5d)
 
 const GENERES = { "src/modules/zwillingRegler/leitstand/fichenIndex.json": "scripts/zwilling-fichen-index.mjs",
   "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs",
   "src/modules/v2/ansicht/__tests__/_montagesFremd.js": "scripts/c2-montages-fremd.mjs" };   // I148c ; mf-01 (I130d)
 // Conflits de fusion tranchés par lecture : le côté de la chaîne (« ours ») porte DÉJÀ ce que la branche ajoute.
 const OURS = { "reprise/c2-int-fristen-fragil-1219b": ["src/modules/tagesbericht/__tests__/vertretung-pglite.test.js"] };   // 610000 déjà dans la tête (3ecfe388fe, I143) ; la chaîne y ajoute 506300/506301 (rn-02c)
+// I171b : c2-cles-2bis en conflit de fusion = deux branches ajoutent chacune leur clé c2 à LECTEUR et leur compteur. Résolution
+// MÉCANIQUE et stricte : bloc de lignes « "clé": "lecteur", » des deux côtés → union (les nôtres, puis les leurs absentes) ; bloc
+// « expect(CLES.length).toBe(N); // … » des deux côtés → N = nombre RÉEL de clés de LECTEUR après union, commentaire = le nôtre +
+// les ajouts du leur. Tout autre bloc → null (le conflit reste, la fusion est abandonnée et notée).
+const ZWEIBIS = "src/modules/v2/__tests__/c2-cles-2bis-1219.test.js";
+export function zweiBisVereinen(texte) {
+  const CLE = /^\s*"[^"]+": "[^"]+",/;
+  const CPT = /^(\s*expect\(CLES\.length\)\.toBe\()(\d+)(\);\s*\/\/\s*)(.*)$/;
+  const blocs = [...texte.matchAll(/^<<<<<<< [^\n]*\n([\s\S]*?)^=======\n([\s\S]*?)^>>>>>>> [^\n]*\n/gm)];
+  if (!blocs.length) return null;
+  let aus = texte, compteur = null;
+  for (const [tout, a, b] of blocs) {
+    const la = a.split("\n").filter(Boolean), lb = b.split("\n").filter(Boolean);
+    if (la.every((l) => CLE.test(l)) && lb.every((l) => CLE.test(l))) {
+      const cle = (l) => l.trim().split(":")[0];
+      aus = aus.replace(tout, [...la, ...lb.filter((l) => !la.some((x) => cle(x) === cle(l)))].join("\n") + "\n");
+    } else if (la.length === 1 && lb.length === 1 && CPT.test(la[0]) && CPT.test(lb[0])) {
+      const [, pre, , mid, ca] = la[0].match(CPT); const cb = lb[0].match(CPT)[4];
+      const plus = cb.split(" ; ").filter((x) => !ca.split(" ; ").includes(x));
+      compteur = `${pre}@@N@@${mid}${[ca, ...plus].join(" ; ")}`;
+      aus = aus.replace(tout, compteur + "\n");
+    } else return null;
+  }
+  const m = aus.match(/const LECTEUR = \{\n([\s\S]*?)\n\};/);
+  if (!m) return null;
+  const n = m[1].split("\n").filter((l) => CLE.test(l)).length;
+  return aus.replace("@@N@@", String(n));
+}
 const g = (args, o = {}) => spawnSync("git", ["-C", WT, ...args], { encoding: "utf8", maxBuffer: 1 << 28, ...o });
 const versions = recenser();
 const tmp = mkdtempSync(join(tmpdir(), "c2-chaine-"));
@@ -84,11 +131,14 @@ for (const id of CHAINE) lignes.push(["1", id, poser(id)]);
 const arbre1 = g(["rev-parse", "--short=10", "HEAD"]).stdout.trim();
 for (const [b, ids] of BRANCHES) {
   let etat = "déjà dans la tête";
+  if (b && g(["rev-parse", "-q", "--verify", `origin/${b}`]).status !== 0) { lignes.push(["2", `fusion ${b}`, "branche absente (fetch ?)"]); continue; }
   if (b && g(["merge-base", "--is-ancestor", `origin/${b}`, "HEAD"]).status !== 0) {
     const m = g(["-c", "user.name=COMPTE2", "-c", "user.email=compte2@bus", "merge", "--no-edit", "-q", `origin/${b}`]);
     const u = m.status !== 0 ? g(["diff", "--name-only", "--diff-filter=U"]).stdout.trim().split("\n").filter(Boolean) : [];
-    if (u.length && u.every((f) => GENERES[f] || (OURS[b] || []).includes(f))) {   // conflit sur des générés seulement : leur script les refait (jamais à la main)
-      for (const f of u) { g(["checkout", "--ours", "--", f]); if (GENERES[f]) spawnSync("node", [GENERES[f]], { cwd: WT, encoding: "utf8" }); g(["add", "--", f]); }
+    const zb = u.includes(ZWEIBIS) ? zweiBisVereinen(readFileSync(join(WT, ZWEIBIS), "utf8")) : null;
+    if (u.length && u.every((f) => GENERES[f] || (OURS[b] || []).includes(f) || (f === ZWEIBIS && zb))) {   // générés : leur script ; 2bis : union mécanique
+      for (const f of u) { if (f === ZWEIBIS) { writeFileSync(join(WT, f), zb); g(["add", "--", f]); continue; }
+        g(["checkout", "--ours", "--", f]); if (GENERES[f]) spawnSync("node", [GENERES[f]], { cwd: WT, encoding: "utf8" }); g(["add", "--", f]); }
       commit(`chaîne I130d : fusion ${b} (générés refaits par leur script, sinon côté chaîne : ${u.join(", ")})`); etat = `fusionnée (générés refaits / côté chaîne : ${u.join(", ")})`;
     } else if (m.status !== 0) { g(["merge", "--abort"]); propre(); etat = `FUSION EN CONFLIT — ${u.join(", ")}`; }
     else etat = "fusionnée";
