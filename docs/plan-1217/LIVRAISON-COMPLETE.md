@@ -12,53 +12,53 @@ Compte 1 : ROUGES classe toutes les branches non `c2-`. Compte 2 : classe toutes
 | branche | sha | date | commits hors essai | verdict | par |
 |---|---|---|---|---|---|
 | reprise/c24-garde-f-1217 | 9d2b630041 | 2026-12-19 | +87 | **LIVRER** 9d2b630041 — à REBASER par C (merge-tree : 21 conflits) ; code déjà dans l'essai (migration 20261218100000, K8) sauf altWeg1217.js « ma_zu sans repli » + bancs dokumente-schirm-browser, d2-alt-zuordnung ; reste = états C | ROUGES (essai 88ae62f970) |
-| reprise/c2-annexe-profils-1219 | 62cfa0e3a4 | 2026-12-19 | +2 | | |
+| reprise/c2-annexe-profils-1219 | 62cfa0e3a4 | 2026-12-19 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 16 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/dossier-lot6-bestaetigung-1219 | 663f9fb9b4 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (livrer) 663f9fb9b4 — banc lot6-konvergenz-1218 seul, absent de l'essai | ROUGES (essai 88ae62f970) |
 | reprise/raccord-rouges-base-n2-1219 | 17037b8945 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (livrer) 17037b8945 — bancs _patchStand.js + zeit.test.js | ROUGES (essai 88ae62f970) |
 | reprise/rollen-a35ter-1219 | 4eba6d959b | 2026-12-19 | +4 | **LIVRER** 4eba6d959b (contient rollen-rueck) — bestand seul ; ⚠ classe audit12 LEITUNG_OBEN en empfaenger : COORD a dit « audit12 attend le compte 2 » → à confirmer | ROUGES (essai 88ae62f970) |
-| reprise/c2-essai-n-plus-2-1219 | 5efb4134d7 | 2026-12-19 | +225 | | |
-| reprise/c2-garde-cycles-1219 | f6aa71ae57 | 2026-12-19 | +1 | | |
-| reprise/c2-index-besoins-1219 | c1c97f0d2a | 2026-12-19 | +690 | | |
+| reprise/c2-essai-n-plus-2-1219 | 5efb4134d7 | 2026-12-19 | +225 | **ABANDONNÉE** : essai c2-essai-n-plus arrêté ; correctifs utiles repris (rouges-essai-2 e13d190143, zugang-c1) | C2 I116 |
+| reprise/c2-garde-cycles-1219 | f6aa71ae57 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 3 banc(s), 2 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-index-besoins-1219 | c1c97f0d2a | 2026-12-19 | +690 | **DOCS/BANC SEUL** (9 commit(s) propres hors n : 17 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/rollen-rueck-1219 | 12efe52691 | 2026-12-19 | +1 | **REMPLACÉE PAR** rollen-a35ter-1219 4eba6d959b (ancêtre) | ROUGES (essai 88ae62f970) |
-| reprise/c2-allumage-n-final-1219 | fc1acfec47 | 2026-12-19 | +6 | | |
-| reprise/c2-patchs-langsam-1219 | 2afa5af7ce | 2026-12-19 | +7 | | |
+| reprise/c2-allumage-n-final-1219 | fc1acfec47 | 2026-12-19 | +6 | **DOCS/BANC SEUL** (4 commit(s) propres hors n : 4 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-patchs-langsam-1219 | 2afa5af7ce | 2026-12-19 | +7 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 5 banc(s), 39 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/p-liste-1218 | d7b74cd00e | 2026-12-19 | +3 | **DOCS/BANC SEUL** (livrer) d7b74cd00e — bancs liste-h6-appdaten + liste-h6-chromium ; le câblage H6 est dans l'essai | ROUGES (essai 88ae62f970) |
 | reprise/planspiel-vorladen-1219 | a6188109a7 | 2026-12-19 | +2 | **LIVRER** a6188109a7 — perf:planspiel_vorladen_1219 (AUS = rien) ; après mz-schnell-n ; générés à refaire | ROUGES (essai 88ae62f970) |
-| reprise/c2-patchs-en-chaine-1219 | d22dca66a7 | 2026-12-19 | +2 | | |
+| reprise/c2-patchs-en-chaine-1219 | d22dca66a7 | 2026-12-19 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 17 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/terrain-namen-1219 | fcff095a6b | 2026-12-19 | +1 | **DOCS/BANC SEUL** fcff095a6b — rapport + captures APP-REELLE-NAMEN (docs/plan-1217) | ROUGES (essai 88ae62f970) |
-| reprise/c2-sicht-ma-pglite-1219 | 77aec727b6 | 2026-12-19 | +2 | | |
-| reprise/c2-preuves-registre-n-1219 | 0b50836aed | 2026-12-19 | +160 | | |
+| reprise/c2-sicht-ma-pglite-1219 | 77aec727b6 | 2026-12-19 | +2 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 2 banc(s), 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-preuves-registre-n-1219 | 0b50836aed | 2026-12-19 | +160 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 1 banc(s), 6 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/c-fermeture-2-1219 | f8f5873a46 | 2026-12-19 | +1 | **LIVRER** 4c66524113 — fix:v2_fermeture_1219 (AUS) ; après c-fermeture-1219 ; fichenIndex à refaire | ROUGES (essai 88ae62f970) |
-| reprise/c2-essai-m-sql-1219 | 07534f63b8 | 2026-12-19 | +1 | | |
-| reprise/c2-patchs-en-chaine-m-1219 | 3ab7c0b25e | 2026-12-19 | +2 | | |
-| reprise/c2-audit12-gf-1219 | 9430a45e28 | 2026-12-19 | +1 | | |
+| reprise/c2-essai-m-sql-1219 | 07534f63b8 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 7 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-patchs-en-chaine-m-1219 | 3ab7c0b25e | 2026-12-19 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 5 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-audit12-gf-1219 | 9430a45e28 | 2026-12-19 | +1 | **DÉJÀ DEDANS** : 9430a45e28 est ancêtre de n 436faa2846 | C2 I116 |
 | reprise/vitesse4-1218 | f88185738d | 2026-12-19 | +6 | **DOCS/BANC SEUL** f88185738d — MESURE-VITESSE4 + messen.mjs (banc de mesure) ; le préchargement 1218 est RETIRÉ (814d53a893), remplacé par planspiel-vorladen-1219 | ROUGES (essai 88ae62f970) |
 | reprise/raccord-c2-patchs-js-1218 | d106956b1c | 2026-12-19 | +4 | **DOCS/BANC SEUL** d106956b1c — état V2-RACCORD seul | ROUGES (essai 88ae62f970) |
 | reprise/planspiel3-visuel-1219 | 5b0091f716 | 2026-12-19 | +1 | **DOCS/BANC SEUL** 5b0091f716 — audit visuel 390 (captures, befunde) + script | ROUGES (essai 88ae62f970) |
-| reprise/c2-rouges-poses-pures-1219 | 2d4293adfa | 2026-12-19 | +2 | | |
-| reprise/c2-zugang-cle-n-1219 | c269a4e2a3 | 2026-12-19 | +1 | | |
-| reprise/c2-bancs-uniques-1219 | d6e8e83f61 | 2026-12-19 | +159 | | |
-| reprise/c2-sicht-ma-n-1219 | b781c1299d | 2026-12-19 | +1 | | |
+| reprise/c2-rouges-poses-pures-1219 | 2d4293adfa | 2026-12-19 | +2 | **LIVRER** 2d4293adfa — useC2Quellen.js sans ligne ajoutée (s'applique sur n, dist identique) ; + patchs rpp-01…04 (INDEX) | C2 I116 |
+| reprise/c2-zugang-cle-n-1219 | c269a4e2a3 | 2026-12-19 | +1 | **LIVRER** c269a4e2a3 — correctif seul sur n : cibles 2.75rem derrière concept:v2_zugang_1219 (8 fichiers src v2, 1 absent de n : zugang.js) ; remplace c2-stil-cle 7a572aadc0 | C2 I116 |
+| reprise/c2-bancs-uniques-1219 | d6e8e83f61 | 2026-12-19 | +159 | **DOCS/BANC SEUL** (10 commit(s) propres hors n : 5 banc(s), 8 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-sicht-ma-n-1219 | b781c1299d | 2026-12-19 | +1 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 1 banc(s), 2 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/planspiel2-wenn-390-1219 | c9992ec3b3 | 2026-12-19 | +1 | **LIVRER** c9992ec3b3 — lesen/wasWaere.js + banc wenn-browser (capture du Chef 390) ; planspiel.gen.js à refaire | ROUGES (essai 88ae62f970) |
-| reprise/c2-rouges-essai-2-1219 | e13d190143 | 2026-12-19 | +205 | | |
-| reprise/c2-relecture-vague6-1219 | e319c59dc6 | 2026-12-19 | +168 | | |
-| reprise/c2-rueckweg-fiches-1219 | 642784811d | 2026-12-19 | +2 | | |
+| reprise/c2-rouges-essai-2-1219 | e13d190143 | 2026-12-19 | +205 | **LIVRER** e13d190143 seul — ziel/voreinstellung.js (s'applique sur n) ; le reste de la branche = essai arrêté | C2 I116 |
+| reprise/c2-relecture-vague6-1219 | e319c59dc6 | 2026-12-19 | +168 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 5 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-rueckweg-fiches-1219 | 642784811d | 2026-12-19 | +2 | **DOCS/BANC SEUL** (2 commit(s) propres hors n : 16 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/c-fermeture-1219 | 9e12f6dad0 | 2026-12-19 | +1 | **LIVRER** 9e12f6dad0 — commentaire seul (ressourcen/kalender.js:11) | ROUGES (essai 88ae62f970) |
-| reprise/c2-appelants-a-1219 | 9534a7b60c | 2026-12-19 | +1 | | |
-| reprise/c2-codiert-getestet-1219 | 51d65fb3bb | 2026-12-19 | +5 | | |
+| reprise/c2-appelants-a-1219 | 9534a7b60c | 2026-12-19 | +1 | **LIVRER** 9534a7b60c — gedaechtnis/rahmenLeser.js (neuf, s'applique) + patch aa-01 (INDEX) | C2 I116 |
+| reprise/c2-codiert-getestet-1219 | 51d65fb3bb | 2026-12-19 | +5 | **DOCS/BANC SEUL** (5 commit(s) propres hors n : 5 banc(s), 6 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/c-fichen-2-1219 | ceb89c8169 | 2026-12-19 | +1 | **DOCS/BANC SEUL** (livrer) ceb89c8169 — 6 fiches docs/schalter (4 absentes, 2 à fusionner à la main) | ROUGES (essai 88ae62f970) |
-| reprise/c2-recette-pose-n-1219 | 4985ee2517 | 2026-12-19 | +4 | | |
-| reprise/c2-sens-essai-n-1219 | 16a26fc6fb | 2026-12-19 | +149 | | |
-| reprise/c2-corrige-delta-n-1219 | a463b2d3c3 | 2026-12-19 | +142 | | |
-| reprise/c2-a-partiels-1219 | 3d62f89aca | 2026-12-19 | +4 | | |
+| reprise/c2-recette-pose-n-1219 | 4985ee2517 | 2026-12-19 | +4 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 2 banc(s), 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-sens-essai-n-1219 | 16a26fc6fb | 2026-12-19 | +149 | **LIVRER** 8af77792f2 (pilot/plan.js : 4 clés au plan) — conflit sur n, à rebaser ; reste = bases de bancs (DOCS/BANC) + patchs de-1…4 (INDEX) | C2 I116 |
+| reprise/c2-corrige-delta-n-1219 | a463b2d3c3 | 2026-12-19 | +142 | **LIVRER** 7db8f52805 + a463b2d3c3 (D-2/D-3 zwilling graph/reel/kontinuitaet, audit12) — 5 fichiers sur 9 absents de n : DÉPEND de c2-integration ; fiche alarm-vorrang = doublon I94 (n°114), ne pas poser rf-02 | C2 I116 |
+| reprise/c2-a-partiels-1219 | 3d62f89aca | 2026-12-19 | +4 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 4 doc(s)/patch(s)/outil(s)) | C2 I116 |
 | reprise/rollen-a35bis-1218 | d83bebe6a0 | 2026-12-19 | +1 | **REMPLACÉE PAR** rollen-a35ter-1219 4eba6d959b (même bestand, après correctif GF) | ROUGES (essai 88ae62f970) |
 | reprise/mz-schnell-n-1219 | 1629017257 | 2026-12-19 | +2 | **LIVRER** 1629017257 — perf:mz_schnell_1218 (AUS = dist identique) ; générés à refaire | ROUGES (essai 88ae62f970) |
 | reprise/c-maquette-zeit-1219 | ab454ab2a9 | 2026-12-19 | +1 | **REMPLACÉE PAR** jsonAlsModul de RACCORD dans _chromium.js (essai, l.66-75) | ROUGES (essai 88ae62f970) |
-| reprise/c2-f44-variante-l-1219 | cb26896356 | 2026-12-19 | +6 | | |
-| reprise/c2-recette-n-plus-1219 | 40b1b73db8 | 2026-12-19 | +140 | | |
-| reprise/c2-integration-1219 | 16d58517dd | 2026-12-19 | +165 | | |
-| reprise/c2-a-ids-1219 | e8cab19fcc | 2026-12-19 | +766 | | |
-| reprise/c2-403-relance-n2-1219 | 258c99bea4 | 2026-12-19 | +161 | | |
+| reprise/c2-f44-variante-l-1219 | cb26896356 | 2026-12-19 | +6 | **DOCS/BANC SEUL** (3 commit(s) propres hors n : 9 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-recette-n-plus-1219 | 40b1b73db8 | 2026-12-19 | +140 | **ABANDONNÉE** : recette de l'essai essai-n-plus (arrêté) — DOCS seul | C2 I116 |
+| reprise/c2-integration-1219 | 16d58517dd | 2026-12-19 | +165 | **LIVRER** 16d58517dd — prérequis dn-00 (POSE-N-DELTA-C2) : porte ~45 lots c2 dont le code manque à n (zwilling/graph.js, inverse/reelWelt.js, kanal/zweiTabs.js, auditreste, pilot/branche.js…) ; ses 3 commits propres = outil final.mjs + INTEGRATION-FINAL.md ; fusion à refaire sur n (merge-tree) | C2 I116 |
+| reprise/c2-a-ids-1219 | e8cab19fcc | 2026-12-19 | +766 | **DOCS/BANC SEUL** (1 commit(s) propres hors n : 1 doc(s)/patch(s)/outil(s)) | C2 I116 |
+| reprise/c2-403-relance-n2-1219 | 258c99bea4 | 2026-12-19 | +161 | **LIVRER** 258c99bea4 seul — gedaechtnis/voreinstellung.js (s'applique sur n) ; reste = scan 403 (DOCS) | C2 I116 |
 | reprise/c2-patch-bloquant-m-1219 | d1805cee7b | 2026-12-19 | +3 | | |
 | reprise/v2-modell-1218 | 2e0c67c347 | 2026-12-19 | +24 | **DOCS/BANC SEUL** 2e0c67c347 — état V2 seul | ROUGES (essai 88ae62f970) |
 | reprise/v2-recette-an-c1-1218 | ccae6f0f9f | 2026-12-19 | +5 | **DOCS/BANC SEUL** ccae6f0f9f — outil de recette scripts/recette-an-c1-1218 (WIP) | ROUGES (essai 88ae62f970) |
