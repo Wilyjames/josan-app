@@ -41,16 +41,25 @@ describe("concept 12.3 — clé AUS : rien ne change", () => {
     const src = readFileSync(join(HIER, "../index.js"), "utf8");
     expect(src).not.toMatch(/signalEintraege/);
   });
-  it("signalPlan.js n'est pas touché : aucun des quatre types n'y est encore (BESOIN COMPTE 1 : un import)", () => {
-    for (const t of TYPEN) expect(signalVon(t)).toBeNull();
+  it("signalPlan.js porte les quatre types, recopiés par le compte 1 (besoins-c2) sous concept:v2_signal_eintraege_1219 seulement", () => {
+    // C2-ROUGES-POSE-N : le BESOIN COMPTE 1 est servi (recopie, pas d'import : signalPlan.js n'importe rien). Ce que le compte 1 a gardé
+    // doit être notre entrée : même nom, canal, délai, moment de départ, fin, pas du catalogue, et le même premier destinataire ;
+    // ses destinataires sont une partie des nôtres (il a retiré teamleiter de v2_falsch_bereit et v2_nachweis_neu_pruefen : son choix).
+    for (const e of V2_SIGNAL_EINTRAEGE) {
+      const s = signalVon(e.typ);
+      expect(s, e.typ).not.toBeNull();
+      expect([s.name, s.kanal, s.frist, s.wann, s.ablauf, s.ende, s.moment.art, s.an[0]], e.typ).toEqual([e.name, e.kanal, e.frist, e.wann, e.ablauf, e.ende, e.moment.art, e.an[0]]);
+      for (const p of s.an) expect(e.an, e.typ).toContain(p);
+      expect(s.schalter, e.typ).toBe(V2_SIGNAL_EINTRAEGE_SCHALTER);
+    }
   });
 });
 
 describe("concept 12.3 — les quatre entrées, forme de signalPlan.js", () => {
   it("les quatre types demandés en vague 1, uniques, jamais en double avec un type existant", () => {
     expect(V2_SIGNAL_EINTRAEGE.map((e) => e.typ)).toEqual(TYPEN);
-    const existants = new Set(SIGNALE.map((s) => s.typ));
-    for (const e of V2_SIGNAL_EINTRAEGE) expect(existants.has(e.typ)).toBe(false);
+    // jamais en double : chaque type est UNE fois au plan, et c'est la recopie sous notre clé (aucun type d'avant ne porte ce nom)
+    for (const e of V2_SIGNAL_EINTRAEGE) expect(SIGNALE.filter((s) => s.typ === e.typ).map((s) => s.schalter), e.typ).toEqual([V2_SIGNAL_EINTRAEGE_SCHALTER]);
     expect(Object.isFrozen(V2_SIGNAL_EINTRAEGE)).toBe(true);
   });
   it("règle 1 : ce qui a changé, qui agit (profil du bureau, jamais une personne ni la paie), avant quand, lieu = dossier", () => {
