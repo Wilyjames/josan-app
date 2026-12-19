@@ -12,7 +12,7 @@
 //  Lancer seul : TZ=UTC npx vitest run src/__tests__/c2-garde-hotes-1219.test.js --maxWorkers=1 (puis TZ=Europe/Berlin).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import fs from "node:fs";
+import fsRoh from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -138,3 +138,9 @@ describe("C2-GARDE-HOTES · ② src sans nom d'hôte Supabase en dur", () => {
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   });
 });
+
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const fs = { ...fsRoh, readdirSync: (d, o) => fsRoh.readdirSync(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`)) };

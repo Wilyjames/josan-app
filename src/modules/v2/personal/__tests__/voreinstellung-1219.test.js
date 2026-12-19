@@ -3,12 +3,17 @@
 // source, (2) donné à la main = l'ancien résultat exact, (3) ne remplace jamais une valeur de l'appelant,
 // (4) clé AUS : aucun fichier de l'app ne l'importe → app identique à l'octet (même sortie qu'avant).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync as readdirRoh, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { VOREINSTELLUNG, personalPruefenEingestellt } from "../voreinstellung.js";
 import { personalPruefen, ZUSTAND, RUHE_STANDARD, GRENZE_KNOTEN } from "../motor.js";
 import { personalEingabeAusApp } from "../lesen/quellen.js";
 import { GELESEN, person, bedarf } from "./_welt.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const readdirSync = (d, o) => readdirRoh(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`));
 
 const SRC = resolve(__dirname, "../../../..");
 const P = VOREINSTELLUNG.pflichtQuellen.wert;

@@ -2,7 +2,7 @@
 // laissait « nicht gemessen », le tableau complet, et les cinq conditions de sortie. Données INVENTÉES, aucun nom réel.
 // concept 18.2 : non refait ici — R15–R25 sont prouvés par la recette (geprueft.gen.js), lus par ausgangPruefen.
 import { describe, it, expect } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync as readdirRoh, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { falschBereit, nichtErbrachteStd, reaktionszeit, vorlauf, planstabilitaet, entscheidungsaufwand, gegenReferenz, perzentil, median, VORGABEN } from "../indikatoren.js";
 import { nutzenVoll } from "../nutzenVoll.js";
@@ -10,6 +10,11 @@ import { nutzenMessen } from "../../gedaechtnis/nutzen.js";
 import { ausgangPruefen, AUSGANGSBEDINGUNGEN } from "../ausgang.js";
 import { GEPRUEFT } from "../../recette/geprueft.gen.js";
 import { V2_MESSEN, v2MessenAn } from "../schalter.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const readdirSync = (d, o) => readdirRoh(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`));
 
 const H = 3600000, T0 = Date.UTC(2026, 11, 14, 6, 0);   // lundi 14.12.2026 07:00 Berlin
 

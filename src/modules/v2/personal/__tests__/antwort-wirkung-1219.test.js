@@ -1,7 +1,7 @@
 // V2 · C2-AUDIT-07 — concept 7.4 (5e point) et 7.6 : une personne sans réponse n'est jamais sûre ; l'effet de son
 // acceptation et celui de son refus sont calculés sur copie. Clé concept:v2_antwort_1219 (AUS).
 import { describe, it, expect, afterEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync as readdirRoh, statSync } from "node:fs";
 import { join } from "node:path";
 import { personalPruefen } from "../motor.js";
 import { antwortWirkung, MAX_PERSONEN } from "../antwortWirkung.js";
@@ -9,6 +9,11 @@ import { antwortPruefen, V2_ANTWORT_SCHALTER } from "../antwortTor.js";
 import * as personalTor from "../index.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { NACHT, GELESEN, IMMER, person, bedarf } from "./_welt.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const readdirSync = (d, o) => readdirRoh(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`));
 
 const eingabe = (x) => ({ quellen: GELESEN, ...x });
 afterEach(() => schalterLeserSetzen(null));

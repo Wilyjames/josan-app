@@ -2,13 +2,18 @@
 // retour, personne « wieder da »). Données ENTIÈREMENT fictives (sites A, B ; véhicules FZ-… ; personnes P-…).
 // À lancer sous TZ=UTC ET TZ=Europe/Berlin : mêmes résultats (minutes epoch, jours de Berlin par le kern).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync as readdirRoh } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rueckkehrErkennen, mitRueckkehr, rueckkehrAn, V2_RUECKKEHR_SCHALTER, NACHLAUF, RK_TEXT } from "../rueckkehr.js";
 import { fahrzeugePruefen } from "../fahrzeug.js";
 import { materialPruefen } from "../material.js";
 import { tagSegment, berlinMinuten, ZUSTAND } from "../kernBruecke.js";
+// I158i (C2-BANCS-C2-SANS-PAIE) : le parcours ne voit JAMAIS un fichier de paie, donc ne le lit pas. PAIE_REGEL = copie exacte de
+// scripts/paie-garde.mjs:15 (reprise/c-paie-scripts-1219 @ 6389f71fe3), insensible à la casse ; même filtre que gardeFs (l.29).
+const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$/i;
+const istPaie = (p) => PAIE_REGEL.test(String(p).split("\\").join("/"));
+const readdirSync = (d, o) => readdirRoh(d, o).filter((e) => !istPaie(`${d}/${typeof e === "string" ? e : e.name}`));
 
 const AN = { an: () => true };
 const AUS = { an: () => false };
