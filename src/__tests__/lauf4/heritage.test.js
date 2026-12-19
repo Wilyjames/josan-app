@@ -53,7 +53,7 @@
 //  ciblés (décision de Proprietaire du 11.10.2026 au soir), lus dans le schéma.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync, existsSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, basename } from "node:path";
 import { pruefeGeste, liesDrehbuch, imFenster, DREHBUCH_DIR, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 

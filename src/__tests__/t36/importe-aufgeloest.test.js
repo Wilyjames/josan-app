@@ -4,7 +4,7 @@
 // chargeait plus. Les bancs de texte (E1) et de rendu SSR (E2) ne le voyaient pas : l'import() dort dans un useEffect.
 // Lecture statique seulement (aucun build, aucun navigateur).
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync, statSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, existsSync, statSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { parse } from "@babel/parser";

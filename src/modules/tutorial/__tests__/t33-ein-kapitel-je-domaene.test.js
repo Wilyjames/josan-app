@@ -18,7 +18,7 @@
 //  registre de la maison garde ses 82 chapitres, le Mitarbeiter les siens).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import process from "node:process";
 import { alleKapitel, kapitelFuer, PROFILE } from "../../../lib/tutorial/kapitel/index.js";

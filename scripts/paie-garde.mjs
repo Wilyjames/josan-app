@@ -178,17 +178,18 @@ const relDepot = (p) => { const a = path.resolve(norm(p)).split(path.sep).join("
 export const istPaieStreng = (p) => { const r = relDepot(p); return istPaie(p) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || LOHN_SEGMENT.test(r); };
 /** gardeFs avec istPaieStreng : un parcours (readdirSync/readdir/promises.readdir, récursif compris) ne voit AUCUNE entrée de paie,
  *  existsSync la dit absente, toute lecture (readFileSync, readFile, openSync, createReadStream, promises.readFile) d'un chemin de paie LÈVE. */
-export function gardeFsStreng(fs) {
-  const lesen = (orig) => function (p, ...r) { if (typeof p !== "number" && istPaieStreng(p)) throw new PaieGelesen(p); return orig.call(this, p, ...r); };
+export function gardeFsStreng(fs, { migrationen = false } = {}) {   // migrationen : un banc qui BALAIE le texte des migrations ne voit ni ne lit une migration *lohn* (COORD2 11:58Z)
+  const istPaieStreng_ = migrationen ? (p) => istPaieStreng(p) || istPaieMigration(p) : istPaieStreng;
+  const lesen = (orig) => function (p, ...r) { if (typeof p !== "number" && istPaieStreng_(p)) throw new PaieGelesen(p); return orig.call(this, p, ...r); };
   const dirStr = (d) => (d && d.href ? new URL(d.href).pathname : Buffer.isBuffer(d) ? d.toString() : String(d));
   const pfad = (d, e) => (typeof e === "string" ? path.join(dirStr(d), e) : Buffer.isBuffer(e) ? path.join(dirStr(d), e.toString())
     : e && typeof e.name === "string" ? path.join(String(e.parentPath || e.path || dirStr(d)), e.name) : dirStr(d));
-  const ohne = (d, ein) => (Array.isArray(ein) ? ein.filter((e) => !istPaieStreng(pfad(d, e))) : ein);
+  const ohne = (d, ein) => (Array.isArray(ein) ? ein.filter((e) => !istPaieStreng_(pfad(d, e))) : ein);
   return {
     ...fs,
     readdirSync: (d, ...r) => ohne(d, fs.readdirSync(d, ...r)),
     readdir: (d, ...r) => { const cb = r.pop(); return fs.readdir(d, ...r, (err, ein) => cb(err, ohne(d, ein))); },
-    existsSync: (p) => !istPaieStreng(p) && fs.existsSync(p),
+    existsSync: (p) => !istPaieStreng_(p) && fs.existsSync(p),
     readFileSync: lesen(fs.readFileSync),
     readFile: lesen(fs.readFile),
     openSync: lesen(fs.openSync),

@@ -59,7 +59,7 @@ export async function supabaseTischrechte(db) {
 export function spaltenRechteAusMigrationen(liste = migrationsListe()) {
   const letzte = {};
   for (const f of liste) {
-    const t = fs.readFileSync(path.join(MIG, f), "utf8").replace(/--[^\n]*/g, "");
+    const t = __anwenden(() => fs.readFileSync(path.join(MIG, f), "utf8")).replace(/--[^\n]*/g, "");   // C 1219d : les droits de colonne tirés du texte sont APPLIQUÉS au monde (jamais affichés)
     for (const m of t.matchAll(/grant\s+select\s*\(([^)]*)\)\s*on\s+(?:table\s+)?public\.(\w+)\s+to\s+([^;]*);/gi)) {
       if (/\bauthenticated\b/i.test(m[3])) letzte[m[2]] = m[1].split(",").map((c) => c.trim().replace(/^"|"$/g, "")).filter(Boolean);
     }
