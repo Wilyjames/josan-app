@@ -46,9 +46,7 @@ const C2_PATCH = new Map([]);
 // Une fois le patch appliqué, retirer la ligne (la liste ne peut que rétrécir).
 const C1_NEU = new Map([
   ["modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "0bc4298ac0 A2 (rechte.js, ausfuehren.js, supabase.js), 31f5500351 A44 (freigabe1216.js), df327dbc57 A63 (stand.js)"],
-  ["modules/v2/ansicht/zweiter/zweiterStand.js", "be1e8b1155 A32 (rechte.js, fixProfileSicht1216.js)"],
-  ["modules/v2/ansicht/pilot/V2Pilot.jsx", "84f6d80e52 A31 (rechte.js)"],
-]);
+]);   // QUELLEN (essai 99059646f0) : zweiterStand.js (coupé par A60 8441930cb9) et V2Pilot.jsx (coupé par #167 cead9902aa, porte kern/appTor.js) retirés — plus aucune sortie
 
 // Les tuyaux du compte 1, dans l'ordre où l'on classe une sortie (première règle qui va). T6 (styles/refonte/index → lohn.js)
 // ne touche qu'une aide de banc (_c2-maquette-gemeinsam.js), aucun écran : pas de cas ici (rapport PAIE-JSX.md).
@@ -59,6 +57,7 @@ const TUYAUX = [
   ["T5 AppZwilling, bestaetigung, autres → woche.js", (a) => /verhalten\/AppZwilling\.jsx$|modules\/bestaetigung\//.test(rel(a.nach)) || /→ lib\/woche\.js$/.test(letzte(a))],
   ["T2 supabase.js / backendFlag → lohnEntscheide1111", (a) => rel(a.nach) === "supabase.js" || /^data\/backendFlag\.js → /.test(letzte(a))],
   ["T3 roles.js → lohnKontoProfile", (a) => letzte(a) === "lib/roles.js → lib/lohnKontoProfile.js"],
+  ["T8 rechte.js → lohnKontoProfile", (a) => letzte(a) === "lib/rechte.js → lib/lohnKontoProfile.js"],   // QUELLEN (essai 99059646f0) : V2Ausfuehrung.jsx → lib/rechte.js, chemin exact, rouge attendu (it.fails) jusqu'à sa coupe (DOSSIER, porte kern/appTor.js)
   ["T7 planungsAssistent → lib/lohn.js", (a) => letzte(a) === "lib/planungsAssistent.js → lib/lohn.js"],
 ];
 const tuyau = (a) => (TUYAUX.find(([, t]) => t(a)) || ["?"])[0];
@@ -69,9 +68,8 @@ const tuyau = (a) => (TUYAUX.find(([, t]) => t(a)) || ["?"])[0];
 const A_OFFEN = new Set([]);
 // I135 : écrans dont la seule sortie hors QUELLEN_C1 vient d'une source C1_NEU (attendent le patch keine-paie-jsx, compte 1).
 const C1_OFFEN = new Set([
-  "modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx", "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "modules/v2/ansicht/pilot/V2Pilot.jsx",
-  "modules/v2/ansicht/pilot/pilotHost.jsx", "modules/v2/ansicht/zweiter/V2Zweiter.jsx",
-]);
+  "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx",
+]);   // QUELLEN (essai 99059646f0) : V2Pilot, pilotHost, V2Zweiter guéris (#167, A60) ; V2Ausfuehrung n'est plus atteint par une source C1_NEU (sa sortie est la sienne, QUELLEN_C1, tuyau T8)
 // I135 : tuyaux du compte 1 coupés sur la tête (0 écran) — cas passés en `it`.
 const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js"]);
 
