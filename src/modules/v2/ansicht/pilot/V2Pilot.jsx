@@ -8,7 +8,7 @@
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { meineProfile } from "../../../../lib/fixProfileSicht1216.js";
+import { meineProfile } from "./meineProfileRein.js";   /* C2-PAIE-JSX (I40) : voisin pur (avant : lib/fixProfileSicht1216.js, chaîne → paie) */
 import { PHASEN, MOTIVE, UMFANG, PROFIL_NAME, phaseStand, anhaltenPruefen, uebergangPruefen, abweichungenZaehlen,
   schluesselJeProfil, pilotLuecken, tagesplan, heuteBerlin } from "../../pilot/plan.js";
 import { pilotKarte } from "../../pilot/schalter.js"; import { nutzenDazu } from "../nutzen/V2Nutzen.jsx";   /* C2-ECRAN-NUTZEN */
