@@ -121,6 +121,8 @@ const SPAETER_KLASSIERT = Object.freeze({
   // donc migration neuve 121310 (contrôle B4 de la pose).
   zwilling_profil_traeger: "20261213121310_zwilling_traeger_klassen_nachtrag.sql",
   zwilling_profil_traeger_verlauf: "20261213121310_zwilling_traeger_klassen_nachtrag.sql", jumeau_katalog_1216: "20261217200600_tabellen_klassen_1217.sql", signale_v2_plan: "20261217200600_tabellen_klassen_1217.sql", signale_v2_cron_fusion: "20261217200600_tabellen_klassen_1217.sql", signale_v2_cron_takt: "20261217200600_tabellen_klassen_1217.sql", signale_v2_cron_vorher: "20261217200600_tabellen_klassen_1217.sql", zwilling_schutz_regler: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_ablauf_kette: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_ablauf_stufe: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_auftraege: "20261217201300_tabellen_klassen_vernetzung.sql", zwilling_ablauf_domaene: "20261217201300_tabellen_klassen_vernetzung.sql", vernetzung_folgen: "20261217201300_tabellen_klassen_vernetzung.sql", vernetzung_ereignis: "20261217201300_tabellen_klassen_vernetzung.sql", vernetzung_kettenende: "20261217201300_tabellen_klassen_vernetzung.sql",   // C24b (17.12) : tables nées sans classe, classées par les migrations neuves 200600 et 201300 (posées en prod, non réécrites)
+  v2_signal_marken: "20261218531000_v2_klassen_nachtrag.sql",
+  zwilling_melde_puls: "20261218531000_v2_klassen_nachtrag.sql",   // KLASSEN-NACHTRAG (18.12) : tables de 170000 et 200000 nées sans classe, posées en prod à 21:59 (non réécrites)
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne

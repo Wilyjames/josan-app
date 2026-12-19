@@ -19,7 +19,7 @@ import { QuellenBand, useAppStand, heuteIso, Verweigert } from "./QuellenBand.js
 import { useLeser } from "./leserHook.js";
 import { verdikteSicht, planSicht, doppeltSicht, vergleichSicht, kriseSicht } from "./sicht.js";   // LOT 4e : tout passe par le filtre de droits
 import { MitFortschritt } from "./Fortschritt.jsx";
-import { SignalMarken } from "./SignalMarken.jsx";   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
+import { SignalMarken } from "./SignalMarken.jsx"; import SeitSimulation from "./SeitSimulation.jsx";   // V2-MZ Lot C·D (concept:v2_warum_1218, AUS : null) ;   // R4 : les quatre gestes du signal V2 de la Schicht (clé AUS : rien)
 
 /** Lage : les verdicts réels (clé AN) ou la copie (`fiktiv`, clé AUS : exactement l'appel d'avant). */
 export function useV2Verdikte(fiktiv, { heute = null, runde = 0, voll = false } = {}) {   // pose l (V2MeinZwilling) : jour lu, « Erneut prüfen », choix entier ; défauts = l'appel d'avant
@@ -124,7 +124,7 @@ function VergleichInhalt() {
   ];
   return (
     <section className="v2e" aria-label={tt("Varianten vergleichen")} data-anker="v2.vergleich" data-echt="">
-      <V2Stil />
+      <V2Stil /><SeitSimulation stand={stand} L={L} heute={heuteIso()} />
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Vergleich · echte Woche")}</p>
@@ -158,7 +158,7 @@ function KriseInhalt() {
   const p = k.plaene[planId];
   return (
     <section className="v2e" aria-label={tt("Krise · echte Woche")} data-anker="v2.krise" data-echt="">
-      <V2Stil />
+      <V2Stil /><SeitSimulation stand={stand} L={L} heute={heuteIso()} />
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Szenarien · echte Woche")}</p>

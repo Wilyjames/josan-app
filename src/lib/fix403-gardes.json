@@ -1,0 +1,8 @@
+{
+ "quelle": "src/lib/fix403.js — ROUGES 403 (18.12.2026), clé read_from[\"fix:403_rest_1218\"] ; lue par scripts/c2-403/scan.mjs (gardes déclarées : un 403 du scan sur ces cibles est arrêté côté client, sans appel)",
+ "gardes": [
+  { "art": "rpc", "name": "stammdaten_fichen_lesen", "recht": "mitarbeiter.write", "ort": "src/data/repositories/stammdatenTabellen.js" },
+  { "art": "rpc", "name": "wiederherstellung_pruefen", "recht": "config.write", "ort": "src/lib/backup.js" },
+  { "art": "tabelle", "name": "app_config", "ops": ["upsert"], "recht": "config.write", "ort": "src/modules/fuhrpark/repository.js" }
+ ]
+}

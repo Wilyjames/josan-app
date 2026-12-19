@@ -89,6 +89,9 @@ function ohne1058c(rel, s) {
     // Z1 F5b (13.12) : le panneau Projektierung du Zwilling (clé zwilling:modul_verhalten_1213) n'est pas de 1058-c : retiré aussi, comme les ajouts Z1 de Lage.
     s = s.replace(/ import \{ ProjektierungZwillingPanel \} from "\.\.\/\.\.\/zwillingRegler\/verhalten\/ProjekteZwilling\.jsx";[^\n]*?\*\//, "");
     s = s.replace(/\{dossier && <ProjektierungZwillingPanel [^\n]*?\/>\}/, "");
+    // LOT 60 (18.12, pont projekte, clé vernetzung:pont_1218) n'est pas de 1058-c : l'import de pontEnde et l'appel après le toast Lageplan, retirés aussi (paires exactes).
+    s = s.replace(' import { pontEnde } from "../../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont_1218)', "");
+    s = s.replace(' pontEnde("D2.projektierung.planLesen", String(d.dossier.id || ""));   // LOT 60 : le pont (clé AUS : rien)', "");
   }
   if (rel.endsWith("MitteilungenZentrale.jsx")) {
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 (garde) */', "");

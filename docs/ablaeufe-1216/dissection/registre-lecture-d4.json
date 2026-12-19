@@ -5621,7 +5621,7 @@
     [
      512,
      700,
-     "addFoto : saveFile puis dateienRepository.fotoHinzufuegen (l.527) au Kasten ouvert seulement. Rendu du panneau : choix de type selon les droits, cible nom/A-Nr/période, boutons « LN hochladen », « Rechnung zuordnen », « Tankbeleg hochladen », « Foto hochladen », import Datencenter (DokumentWaehler)."
+     "addFoto: saveFile, dann dateienRepository.fotoHinzufuegen (l.527) nur am geöffneten Kasten. Darstellung des Felds: Typauswahl nach Rechten, Ziel Name/A-Nr/Zeitraum, Knöpfe « LN hochladen », « Rechnung zuordnen », « Tankbeleg hochladen », « Foto hochladen », Import Datencenter (DokumentWaehler)."
     ],
     [
      701,
@@ -6196,7 +6196,7 @@
     [
      300,
      453,
-     "kv.antragStellen (geste du Mitarbeiter) : gardes antragFehler, schichtTorFehler (Schicht annulée), idempotence par id, wiederholterVorschuss sans id, « un Vorschuss par jour », une seule demande ouverte par case de Tausch ; écrit la nouvelle demande (sSet l.415, statut « kollege » si un collègue est nommé, sinon « beantragt ») ; Verlauf antrag_gestellt (l.419) ; cloche antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung (l.439) ; cloche tausch_anfrage au collègue nommé (l.445)."
+     "kv.antragStellen (Geste des Mitarbeiters): Wächter antragFehler, schichtTorFehler (Schicht storniert), Idempotenz über id, wiederholterVorschuss ohne id, « ein Vorschuss pro Tag », nur ein offener Antrag je Tausch-Feld; schreibt den neuen Antrag (sSet l.415, Status « kollege », wenn ein Kollege genannt ist, sonst « beantragt »); Verlauf antrag_gestellt (l.419); Glocke antrag_neu (wichtig) an jedes Profil aus antragGlockenEmpfaenger, ohne Betrag für die Einsatzleitung (l.439); Glocke tausch_anfrage an den genannten Kollegen (l.445)."
     ],
     [
      454,

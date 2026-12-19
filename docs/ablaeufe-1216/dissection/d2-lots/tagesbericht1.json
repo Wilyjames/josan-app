@@ -818,7 +818,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/koordination/repository.js:420",
-     "quoi": "« Aufgabe zugewiesen » seulement si l'étape va à un PROFIL (besitzerRolle) ; une étape à porteur (besitzerId) ne sonne pas",
+     "quoi": "« Aufgabe zugewiesen » nur, wenn der Schritt an ein PROFIL geht (besitzerRolle); ein Schritt mit Träger (besitzerId) klingelt nicht",
      "devrait": true
     }
    ],
@@ -1004,7 +1004,7 @@
     {
      "type": "cloche",
      "ou": "src/modules/koordination/repository.js:420",
-     "quoi": "cloche au profil de l'étape suivante seulement ; le porteur nommé n'est pas sonné",
+     "quoi": "Glocke nur an das Profil des nächsten Schritts; der genannte Träger wird nicht angeklingelt",
      "devrait": true
     }
    ],
@@ -1106,7 +1106,7 @@
     {
      "type": "cloche",
      "ou": "aucun",
-     "quoi": "abbrechen ne prévient pas les porteurs des tâches ouvertes de la chaîne",
+     "quoi": "abbrechen benachrichtigt die Träger der offenen Aufgaben der Kette nicht",
      "devrait": true
     }
    ],
@@ -1481,7 +1481,7 @@
     {
      "type": "cloche",
      "ou": "aucun",
-     "quoi": "après QUITTUNG_STUNDEN (4 h) sans quittance, la Vertretung voit l'Auftrag (règle de lecture 20261125260000:235) mais n'est pas sonnée",
+     "quoi": "nach QUITTUNG_STUNDEN (4 h) ohne Quittung sieht die Vertretung den Auftrag (Leseregel 20261125260000:235), wird aber nicht angeklingelt",
      "devrait": true
     }
    ],
@@ -1626,7 +1626,7 @@
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:209",
-     "quoi": "message à l'écran seulement ; aucune cloche quand une proposition attend",
+     "quoi": "nur ein Hinweis auf dem Bildschirm; keine Glocke, wenn ein Vorschlag wartet",
      "devrait": true
     }
    ],
@@ -1785,7 +1785,7 @@
     {
      "type": "aucun",
      "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:293",
-     "quoi": "message weiter_fertig + lignes nées après la décision restent « fragt vorher »",
+     "quoi": "Hinweis weiter_fertig + nach der Entscheidung entstandene Zeilen bleiben « fragt vorher »",
      "devrait": false
     }
    ],

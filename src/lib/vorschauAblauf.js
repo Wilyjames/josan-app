@@ -95,7 +95,7 @@
 //  sur un champ absent.
 // ============================================================
 import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
-import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { geplanteSchicht } from "./woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "./weekEinsaetzeCache.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
 import { clean, slug, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, mitStandardFunktion } from "./funktionen.js";
 import { maByName } from "./lohn.js";
