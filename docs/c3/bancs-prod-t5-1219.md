@@ -109,3 +109,28 @@ Contre-épreuves par mutation du code (fichier copié, muté, banc lancé, puis 
   l'avant (R3 retiré) en AN promet encore la Kennung (⑦, vert = la contre-épreuve tient).
 
 Build factice (règle 14:49Z) : `vite build` exit 0, 173 lignes `dist/` ; hôtes supabase réels : 0 ; lookbehind dans dist : 0.
+
+## Ajout COORD3 (22:50Z) : `src/modules/v2/anschluss/__tests__/selbst-lesen-ecran-1219.test.jsx`
+
+Constat K-TRAIN-6 : 10/11 sur le train 6. Le test ① « QuellenBand et V2LageVoll : clé AUS, sans plan puis avec plan » est rouge, parce que
+l'avant = « parent du DERNIER commit qui a ajouté la fiche ». Sur un train qui a fusionné la prod, ce commit est côté prod. Son avant ignore donc
+l'essai d5ad28b54b (C2-ZUGANG F12, style inline retiré de ol.v2l-kette dans V2LageVoll.jsx).
+Sur MA base (train 5 1c04d428d7), seul le commit de l'essai (4a7d93629a) ajoute la fiche : le banc d'origine y était VERT, 11/11 (UTC,
+mesuré avant l'adaptation). Le rouge est donc propre aux trains qui portent les deux commits de la fiche. L'adaptation enlève cette fragilité.
+
+Adaptation, même méthode que les bancs ohne-id-null : avant = l'ARBRE MOINS UNE LISTE FERMÉE des blocs du lot selbst-lesen dans les 3
+fichiers hôtes (QuellenBand.jsx 5 blocs, appStand.js 2, V2LageVoll.jsx 4), chacun trouvé exactement 1 fois, sinon NON PROUVÉ. Plus de git
+dans le banc (ni sha, ni réf). Mêmes assertions (AUS = octet identique, 3 cartes, sans plan puis avec plan ; contre-épreuve AN).
+Ajouts : test 0 (blocs 1 fois ; l'avant ne contient plus « selbst ») ; bloc doublé/absent → NON PROUVÉ ; avant NON ADAPTÉ (style F12
+d'avant remis sur ol.v2l-kette, comme l'avant côté prod) → ROUGE (rendu V2LageVoll différent).
+
+| Assertion d'origine | Où elle est prouvée (même banc) |
+|---|---|
+| ① AUS octet, QuellenBand + V2LageVoll, sans/avec plan, 3 cartes | ①, inchangé ; avant = liste fermée au lieu du parent de la fiche |
+| ① contre-épreuve AN → rendu différent | ①, inchangé |
+| ② ③ ④ (AN, aucune écriture, aucune paie) | inchangés |
+
+Chiffres (wache stricte, 0 refus) : 14/14 UTC, 14/14 Europe/Berlin (11 d'origine + 3).
+Contre-épreuve par mutation (1 ligne du lot : `selbstLesen.js` l.23 `v2SelbstLesenAn = () => true`, puis restauré) : 2 rouges / 14
+(① AUS octet ; « clé AUS : rien lu, rien chargé »), en UTC ET en Berlin. Avant non adapté : rouge DANS le banc (test ajouté, vert = la
+contre-épreuve tient).

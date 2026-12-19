@@ -4,9 +4,13 @@
 // ② AN, Wochenplan jamais ouvert : Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen, MA-Dokumente lus et affichés ;
 //    Wochenplan « nicht gelesen » avec sa raison ; Mein Zwilling ne dit jamais « Keine eigene Aufgabe offen ».
 // ③ aucune écriture : sSet jamais appelé. ④ aucune source de paie lue (clés demandées, champs des Stammdaten).
+// ADAPTÉ AU TRAIN (K-BANCS-PROD-T5, ajout COORD3 22:50Z) : l'avant n'est plus « le parent du commit qui a ajouté la fiche » (sur un
+//    train qui porte les 2 commits de la fiche, prod et essai, ce parent est côté prod et ignore l'essai d5ad28b54b, C2-ZUGANG F12 :
+//    style inline retiré de ol.v2l-kette dans V2LageVoll.jsx → faux rouge). L'avant = l'ARBRE MOINS UNE LISTE FERMÉE des blocs du
+//    lot selbst-lesen dans les 3 fichiers hôtes, chaque bloc trouvé EXACTEMENT une fois (sinon « NON PROUVÉ »). Mêmes assertions.
+//    Contre-épreuves : bloc doublé/absent → NON PROUVÉ ; avant « non adapté » (le style F12 remis dans l'avant) → ROUGE.
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, afterAll, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -54,25 +58,72 @@ const lesenAus = (db) => async (k, d) => (k in db ? db[k] : d);
 
 // ---------- ① AUS octet identique : l'avant calculé par git ----------
 const LOT = ["src/modules/v2/anschluss/QuellenBand.jsx", "src/modules/v2/anschluss/appStand.js", "src/modules/v2/ansicht/lage/V2LageVoll.jsx"];
-const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8" }).trim();
-/** Le commit d'avant le lot : parent (premier) du commit qui a AJOUTÉ la fiche. K-REVUE-2 R3 : fiche pas encore commitée →
- *  l'arbre se comparerait à lui-même → NON PROUVÉ (le banc lève, jamais vert). */
-function avantCommit() {
-  const fiche = git("log", "-1", "--format=%H", "--diff-filter=A", "--", "docs/schalter/fix-v2-selbst-lesen-1219.md");
-  if (!fiche) throw new Error("NON PROUVÉ : fiche pas encore commitée, l'avant serait l'arbre lui-même");
-  const avant = git("rev-parse", `${fiche}^1`);
-  if (avant === git("rev-parse", "HEAD")) throw new Error("NON PROUVÉ : l'avant est HEAD");
-  return avant;
+// LISTE FERMÉE des blocs du lot selbst-lesen dans les 3 fichiers hôtes (« nachher » = avec le lot, « vorher » = sans).
+export const BLOECKE = Object.freeze({
+  "src/modules/v2/anschluss/QuellenBand.jsx": [
+    { nachher: 'import { useSelbstStand } from "./selbstHook.js"; import { NICHT_SELBST } from "./selbstLesen.js";   /* fix:v2_selbst_lesen_1219 (AUS : null, rien lu) */ ', vorher: "" },
+    { nachher: "const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219\n", vorher: "" },
+    { nachher: "  const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)\n", vorher: "" },
+    { nachher: "useMemo(() => (selbst ? { ...echtLesen(selbst, { heute: heuteIso() }), gelesen: false, selbst: true } : L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L, selbst]);",
+      vorher: "useMemo(() => (L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);" },
+    { nachher: '{tt(q.selbst ? SELBST_SATZ : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}', vorher: '{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}' },
+  ],
+  "src/modules/v2/anschluss/appStand.js": [
+    { nachher: `// fix:v2_selbst_lesen_1219 (AUS : jamais rempli → \`appStandSelbst()\` rend null, \`appStand()\` inchangé) — ce que la V2 a lu
+// ELLE-MÊME (selbstLesen.js : Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen, par sGet, lecture seule) quand
+// aucun Wochenplan n'a été ouvert. JAMAIS mêlé au plan : \`appStand()\` reste null tant que le relais du plan n'a rien
+// déposé (les écrans qui calculent des verdicts disent donc toujours « nicht gelesen ») ; seules les bandes des sources
+// le lisent. \`weeks\` reste null : le Wochenplan ne se lit que par la planification de l'app (woche.js, interdit ici).
+const SELBST_FELDER = ["sd", "verf", "antraege", "qualis"];
+let SELBST = null;
+let SELBST_MIT = null;
+export function appStandSelbstMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
+  if (!an() || !t || typeof t !== "object") return false;
+  const neu = Object.fromEntries(SELBST_FELDER.map((k) => [k, t[k] ?? null]));
+  if (SELBST && SELBST_FELDER.every((k) => SELBST[k] === neu[k])) return false;
+  zeitenSetzen(SELBST, neu, SELBST_FELDER, jetzt());
+  SELBST = Object.freeze(neu);
+  SELBST_MIT = null;
+  VERSION += 1;
+  wecken();
+  return true;
+}
+/** L'état lu par la V2 elle-même (+ les parts des autres hôtes), sans plan : \`weeks\` et \`week\` null, \`selbst: true\`. */
+export const appStandSelbst = () => {
+  if (!SELBST) return null;
+  if (!SELBST_MIT || SELBST_MIT.teil !== TEIL) SELBST_MIT = { teil: TEIL, wert: Object.freeze({ weeks: null, week: null, ...SELBST, ...(TEIL || {}), selbst: true }) };
+  return SELBST_MIT.wert;
+};
+`, vorher: "" },
+    { nachher: "MIT = null; SELBST = null; SELBST_MIT = null; ZEITEN", vorher: "MIT = null; ZEITEN" },
+  ],
+  "src/modules/v2/ansicht/lage/V2LageVoll.jsx": [
+    { nachher: ' import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   /* fix:v2_selbst_lesen_1219 */', vorher: "" },
+    { nachher: "  const selbst = useSelbstStand(stand, leser);   // fix:v2_selbst_lesen_1219 AN, sans plan : l'état des sources lues par la V2 elle-même (AUS : null)\n", vorher: "" },
+    { nachher: "quellen: (selbst && selbstQuellen(selbst, leser, { heute: tag })) || l.quellen || {},", vorher: "quellen: l.quellen || {}," },
+    { nachher: "}).daten, [an, stand, leser, selbst]);", vorher: "}).daten, [an, stand, leser]);" },
+  ],
+});
+/** L'arbre moins la liste fermée : chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ. */
+export function ohneBloecke(quelle, bloecke, datei = "") {
+  let out = quelle;
+  for (const b of bloecke) {
+    const n = out.split(b.nachher).length - 1;
+    if (n !== 1) throw new Error(`NON PROUVÉ : bloc trouvé ${n} fois (attendu 1) : ${datei} ${JSON.stringify(b.nachher.slice(0, 60))}`);
+    out = out.replace(b.nachher, () => b.vorher);
+  }
+  return out;
 }
 const TMP = path.join(WURZEL, "src/modules/v2/anschluss/__tests__", `__avant_selbst_${process.pid}`);
 afterAll(() => { fs.rmSync(TMP, { recursive: true, force: true }); });
-/** Écrit les fichiers du lot tels qu'à l'avant, imports relatifs réécrits vers les originaux (sauf entre fichiers du lot). */
-function avantSchreiben() {
-  const c = avantCommit();
+/** Écrit les fichiers du lot tels qu'à l'avant (arbre − liste fermée), imports relatifs réécrits vers les originaux (sauf entre
+ *  fichiers du lot). `marke` : suffixe des noms (une autre variante = d'autres modules) ; `nachbessern(rel, src)` : contre-épreuve. */
+function avantSchreiben({ marke = "", nachbessern = null } = {}) {
   fs.mkdirSync(TMP, { recursive: true });
-  const ziel = (rel) => path.join(TMP, rel.replace(/\//g, "__"));
+  const ziel = (rel) => path.join(TMP, `${marke}${rel.replace(/\//g, "__")}`);
   for (const rel of LOT) {
-    let src = git("show", `${c}:${rel}`);
+    let src = ohneBloecke(fs.readFileSync(path.join(WURZEL, rel), "utf8"), BLOECKE[rel], rel);
+    if (nachbessern) src = nachbessern(rel, src);
     src = src.replace(/(from\s+|import\()(["'])(\.{1,2}\/[^"']+)\2/g, (m, pre, q, spec) => {
       const abs = path.resolve(path.dirname(path.join(WURZEL, rel)), spec);
       const relZiel = path.relative(WURZEL, abs).replace(/\\/g, "/");
@@ -80,13 +131,31 @@ function avantSchreiben() {
     });
     fs.writeFileSync(ziel(rel), src);
   }
-  return { commit: c, datei: ziel };
+  return { datei: ziel };
 }
+
+describe("0 · l'avant : l'arbre moins la liste fermée", () => {
+  it("chaque bloc trouvé exactement une fois ; l'avant ne parle plus du lot selbst-lesen", () => {
+    for (const rel of LOT) {
+      const q = fs.readFileSync(path.join(WURZEL, rel), "utf8");
+      for (const b of BLOECKE[rel]) expect(q.split(b.nachher).length - 1, rel).toBe(1);
+      expect(ohneBloecke(q, BLOECKE[rel], rel), rel).not.toMatch(/selbst|SELBST/i);
+    }
+  });
+  it("contre-épreuve : un bloc DOUBLÉ ou ABSENT → NON PROUVÉ", () => {
+    for (const rel of LOT) {
+      const q = fs.readFileSync(path.join(WURZEL, rel), "utf8");
+      for (const b of BLOECKE[rel]) {
+        expect(() => ohneBloecke(q + b.nachher, BLOECKE[rel], rel)).toThrow(/NON PROUVÉ.*2 fois/);
+        expect(() => ohneBloecke(q.replace(b.nachher, ""), BLOECKE[rel], rel)).toThrow(/NON PROUVÉ.*0 fois/);
+      }
+    }
+  });
+});
 
 describe("① AUS = octet identique (avant calculé), contre-épreuve", () => {
   it("QuellenBand et V2LageVoll : clé AUS, sans plan puis avec plan → même rendu que l'avant", async () => {
-    const { commit, datei } = avantSchreiben();
-    expect(commit).toMatch(/^[0-9a-f]{40}$/);
+    const { datei } = avantSchreiben();
     const A_qb = await import(/* @vite-ignore */ datei(LOT[0]));
     const A_st = await import(/* @vite-ignore */ datei(LOT[1]));
     const A_lv = await import(/* @vite-ignore */ datei(LOT[2]));
@@ -104,6 +173,22 @@ describe("① AUS = octet identique (avant calculé), contre-épreuve", () => {
       expect(r(h(QuellenBand))).toBe(r(h(A_qb.QuellenBand)));
       _appStandLeeren(); A_st._appStandLeeren(); _selbstLeeren();
     }
+  });
+  it("contre-épreuve : avant NON ADAPTÉ (le style inline d'avant F12 remis sur ol.v2l-kette, comme l'avant côté prod) → ROUGE", async () => {
+    const ALT_OL = '<ol className="v2l-kette" style={{ listStyle: "none", margin: 0, padding: 0 }}>';
+    const { datei } = avantSchreiben({ marke: "f12_", nachbessern: (rel, src) => {
+      if (!rel.endsWith("V2LageVoll.jsx")) return src;
+      expect(src.split('<ol className="v2l-kette">').length - 1).toBe(1);
+      return src.replace('<ol className="v2l-kette">', () => ALT_OL);
+    } });
+    const A_lv = await import(/* @vite-ignore */ datei(LOT[2]));
+    alsProfil("einsatzleiter");
+    const abweichend = [];
+    for (const karte of [{}, { [ECHT]: "an" }, { [V2_SELBST_LESEN]: "aus", [ECHT]: "an" }]) {
+      schalterLeserSetzen(() => karte);
+      if (r(h(V2LageVoll, { daten: null, faelle: [], heute: "2026-12-15" })) !== r(h(A_lv.V2LageVoll, { daten: null, faelle: [], heute: "2026-12-15" }))) abweichend.push(JSON.stringify(karte));
+    }
+    expect(abweichend.length).toBeGreaterThan(0);
   });
   it("contre-épreuve : clé AN sans plan → le rendu diffère de l'avant (la comparaison voit un changement)", async () => {
     const { datei } = avantSchreiben();
