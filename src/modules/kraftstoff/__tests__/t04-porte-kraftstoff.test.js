@@ -57,11 +57,20 @@ describe("T04 · porte kraftstoff : aucun droit retiré, rôle par rôle", () =>
   });
 
   it("les gestes T04 ne sont appelés que par l'écran du Mitarbeiter (maB3), derrière l'interrupteur AUS", () => {
+    // Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ; seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
+    const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
     const rufer = fs.readdirSync("src", { recursive: true })
+      .filter((f) => { const r = "src/" + String(f).split("\\").join("/"); return !/lohn/i.test(r) || LOHN_EXAKT.has(r); })
       .filter((f) => /\.(js|jsx)$/.test(f) && !/__tests__/.test(f) && !/kraftstoff[\\/]maNachtraeglich\.js$/.test(f))
-      .filter((f) => fs.readFileSync("src/" + f, "utf8").includes("maNachtraeglichRepository"))
+      // Le pont (B57, chargé seulement clé vernetzung:pont_1218 AN) NOMME l'objet dans sa table (`objekt: "…"`, texte, jamais un appel) : seule cette ligne-là est écartée, comptée plus bas.
+      .filter((f) => fs.readFileSync("src/" + f, "utf8").replace(/objekt:\s*"maNachtraeglichRepository"/g, "").includes("maNachtraeglichRepository"))
       .map((f) => f.split("\\").join("/"));
     expect(rufer).toEqual(["modules/maB3/TankNachtraeglich.jsx"]);
+    // la ligne du pont : UNE seule, en texte, dans la table du domaine res ; elle n'appelle rien (le pont est AUS par défaut)
+    const pontRes = fs.readFileSync("src/lib/vernetzung/pontDomaenen/res.js", "utf8");
+    expect(pontRes.split("maNachtraeglichRepository").length - 1).toBe(1);
+    expect(pontRes).toMatch(/objekt:\s*"maNachtraeglichRepository"/);
+    expect(pontRes).not.toMatch(/maNachtraeglichRepository\s*[.(]/);
     const ma = fs.readFileSync("src/modules/maB3/TankMa.jsx", "utf8");
     expect(ma).toMatch(/const t04 = !nurLesen && nachtraeglichAn\(\)/);
   });
