@@ -100,9 +100,9 @@ describe("R58 · covoiturage du lendemain, conducteur changé — lecteur réel 
     expect(zeitDe("2026-07-01T22:15:00.000Z")).toBe("02.07.2026 00:15 Uhr");
     expect(zeitDe("kaputt")).toBeNull();
   });
-  it("app identique à l'octet : aucun fichier de src (hors bancs) n'importe fgEcht.js", () => {
+  it("app identique à l'octet : un seul fichier de src (hors bancs) importe fgEcht.js — l'hôte nommé du patch I167c/03 (AUS : fgEchtLesen rend { aus: true }, FgEcht rend null)", () => {
     let out = "";
     try { out = execFileSync("git", ["grep", "-lE", "from ['\"][./]*.*fahrgemeinschaft/fgEcht", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString(); } catch (e) { if (e.status !== 1) throw e; }
-    expect(out.trim()).toBe("");
+    expect(out.trim()).toBe("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");   // B pose n (19.12) : hôte posé par besoins/I167c/r58-fg/03 (I167d/I167e)
   });
 });
