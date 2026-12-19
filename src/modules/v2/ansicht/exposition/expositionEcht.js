@@ -28,6 +28,7 @@ export const expositionEchtAn = () => an(V2_EXPOSITION_ECHT) && an(ECHTE_DATEN);
 
 export const NICHT_GELESEN_TEXT = "Exposition: nicht gelesen (keine Ressource gelesen)";
 const NAME = { personal: "Personal", fahrzeug: "Fahrzeug", bett: "Unterkunft", material: "Material" };
+const WEITERE = "weitere Ressource";   // I172e (réserve r25-r44) : domaine inconnu → libellé neutre allemand
 const RESSOURCEN = ["fahrzeug", "bett", "material"];
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const datumDe = (tag) => { const [j, m, d] = txt(tag).split("-"); return j && m && d ? `${d}.${m}.${j}` : ""; };
@@ -50,7 +51,7 @@ export function expositionAusLauf(l) {
     for (const d of RESSOURCEN) { if (p[d] && p[d].geprueft) gelesenIrgendwo = true; else if (p[d] && /nicht gelesen/i.test(txt(p[d].grund))) nichtGelesen.add(NAME[d]); }
     const posten = [{ id: e.engagementId, engagementId: e.engagementId, segment: e.segment, teilbar: false, team: null }];
     const signale = (Array.isArray(e.luecken) ? e.luecken : []).filter((f) => f && gelesenD(f.domaene))
-      .map((f) => ({ id: signalId(e.engagementId, f), ursache: NAME[f.domaene] || f.domaene, dienst: NAME[f.domaene] || f.domaene, postenId: e.engagementId, segment: f.segment && f.segment.bis > f.segment.von ? f.segment : e.segment }));
+      .map((f) => ({ id: signalId(e.engagementId, f), ursache: NAME[f.domaene] || WEITERE, dienst: NAME[f.domaene] || WEITERE,   /* I172e : jamais le code brut du domaine */ postenId: e.engagementId, segment: f.segment && f.segment.bis > f.segment.von ? f.segment : e.segment }));
     if (!signale.length) continue;
     const z = expositionZusammenfassung(posten, signale);
     if (!z.exposition.direktMinuten) continue;
