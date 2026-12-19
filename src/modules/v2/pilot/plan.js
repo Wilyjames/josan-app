@@ -107,6 +107,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_modell_ebenen_1219", phase: "referenz", sieht: MOTOR, was: "Motor Modell-Ebenen" },
   { key: "concept:v2_niveau4_1219", phase: "referenz", sieht: MOTOR, was: "Motor Stufe 4" },
   { key: "concept:v2_signal_eintraege_1219", phase: "referenz", sieht: MOTOR, was: "Signal-Einträge (Daten)" },
+  { key: "concept:v2_team_unterkunft_1219", phase: "referenz", sieht: MOTOR, was: "Motor Team-Zeitraum und Unterkunft je Person und Nacht" },   // K-R40 (compte 3)
   { key: "concept:v2_zeit_1216", phase: "referenz", sieht: MOTOR, was: "Motor Zeit" },
   // C2-ROUGES-BASE (19.12) : les clés livrées après la vague 2 (une fiche docs/schalter chacune). Moteurs sans écran → Referenz.
   { key: "concept:v2_antwort_1219", phase: "referenz", sieht: MOTOR, was: "Motor Antwort" },
@@ -156,6 +157,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_stadt_1217", phase: "vorbereitung", sieht: PLAN, was: "Planspiel-Schicht" },
   { key: "concept:v2_ecran_terrain_1217", phase: "vorbereitung", sieht: LEITUNG, was: "Terrain (Mitarbeiter sehen nur sich selbst)" },
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
+  { key: "concept:v2_team_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)" },
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte

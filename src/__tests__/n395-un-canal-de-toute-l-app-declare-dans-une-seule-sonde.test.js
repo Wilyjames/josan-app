@@ -45,7 +45,7 @@
 //  motif et son propre plafond, sans que les deux se mélangent.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { konsoleSortieren, RAHMEN_KONSOLE_ERWARTET } from "../../scripts/v10/gemeinsam.mjs";

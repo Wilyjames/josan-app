@@ -16,7 +16,7 @@
 //  cassé rend le banc rouge au lieu de le rendre aveugle. Les exceptions sont nommées une à une, avec leur raison.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
-import fs from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const fs = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import path from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";

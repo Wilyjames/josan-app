@@ -186,6 +186,9 @@ describe("④ clé AUS : rien ; contre-épreuve AN", () => {
     " ; K-DOSSIER-WARUM (concept:v2_dossier_warum_1219 ; AUS : null)",
     "{D ? D.knopf(z) : null}",
     "{D ? D.ansicht : null}",
+    // K-TEAM-ECRAN (c3/team-ecran-1219, croisement c3/croisement-r48-team-v2-1219) : un import complété, un enfant complété (AUS → null)
+    ' import NeueBaustelleKarte from "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx";   // K-TEAM-ECRAN (C3 19.12) : concept:v2_team_ecran_1219 AUS → null, rien calculé ni rendu',
+    "<NeueBaustelleKarte stand={stand} L={L} />{/* K-TEAM-ECRAN (C3 19.12) : AUS → null */}",
   ]);
   const ohneKomplemente = (text) => KOMPLEMENTE.reduce((t, k) => { const n = t.split(k).length - 1; if (n > 1) throw new Error(`Complément en double : ${k}`); return t.replace(k, ""); }, text);
   it("AUS octet : EchtAnsicht = la base + les compléments de ligne connus (K-R48, K-DOSSIER-WARUM), rien d'autre ; un enfant null n'écrit rien", () => {
@@ -205,6 +208,9 @@ describe("④ clé AUS : rien ; contre-épreuve AN", () => {
     expect(ohneKomplemente(neu.replace("import { tt }", "import { fremd } from \"./x.js\"; import { tt }"))).not.toBe(alt);
     expect(ohneKomplemente(`${neu}\n// neu`)).not.toBe(alt);
     expect(() => ohneKomplemente(neu.replace("{bestandDazu()}", "{bestandDazu()}{bestandDazu()}"))).toThrow(/en double/);
+    // K-TEAM-ECRAN : la carte connue passe, un voisin inconnu à côté d'elle reste ROUGE
+    expect(neu).toContain("<NeueBaustelleKarte stand={stand} L={L} />");
+    expect(ohneKomplemente(neu.replace("<NeueBaustelleKarte stand={stand} L={L} />", "<NeueBaustelleKarte stand={stand} L={L} /><TeamFremd />"))).not.toBe(alt);
   });
   it("AN sans droit « plan » lu : rien (jamais une carte vide inventée)", () => {
     karte({ [ECHT]: "an", [V2_BESTAND_GEMEINSAM_1219]: "an" });
