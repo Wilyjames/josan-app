@@ -218,11 +218,11 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | concept:v2_assistent_1218 | | | | |
 | concept:v2_audit16_1218 | | | | |
 | concept:v2_audit_terrain_1218 | | | | |
-| concept:v2_audit_zwilling_1218 | | | | |
+| concept:v2_audit_zwilling_1218 | **c2 (fiche corrigée seulement, clé née chez C1)** — ordre : allumage-pose-n **11.6**, après 11.3, 11.4 et 11.1 (`concept:v2_krise_finition_1218`) ; c2 : C2-ROUGES-BASE 8ee063b7cc | V2 (concept:v2_*) ; simulation c2 I113 `reprise/c2-seul-allumage-simulation-1219` @ 841918e607 : clé dans la carte de base, 13 écrans V2 390/1280 sans pageerror ni réseau — pas encore le rapport CSS de la clé | | |
 | concept:v2_befund_l2_1218 | | | | |
 | concept:v2_echte_daten_1217 | | | | |
 | concept:v2_ecran_dossier_1217 | | | | |
-| concept:v2_ecran_krise_1217 | | | | |
+| concept:v2_ecran_krise_1217 | **c2 (fiches Krise §2bis, C2-KRISE 72fe69ad81)** — écran Krise (onglet Szenarien) ; ordre : allumage-pose-n « pose l reste B.8 a », **avant** 13.2 `concept:v2_ressourcen_1219` ; prérequis : aucun | V2 ; simulation c2 I113 `reprise/c2-seul-allumage-simulation-1219` @ 841918e607 : clé dans la carte de base, 13 écrans V2 390/1280 sans pageerror ni réseau — pas encore le rapport CSS de la clé | | |
 | concept:v2_ecran_lage_1217 | | | | |
 | concept:v2_ecran_lage_voll_1218 | | | | |
 | concept:v2_ecran_modi_1218 | | | | |
@@ -238,12 +238,12 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | concept:v2_ergebnis_1218 | | | | |
 | concept:v2_erinnerung_sofort_1218 | | | | |
 | concept:v2_krise_finition_1218 | | | | |
-| concept:v2_krise_voll_1218 | | | | |
+| concept:v2_krise_voll_1218 | **c2 (C2-KRISE 72fe69ad81)** — crise complète ; **à ne pas allumer avec `concept:v2_echte_daten_1217`** (E8 d'ALLUMAGE-ORDRE : sans effet sur données réelles ; copie ou réel = décision GF) ; si allumée : après `concept:v2_ecran_krise_1217` et 11.1 `concept:v2_krise_finition_1218` | V2 (non simulée : hors carte) | | |
 | concept:v2_lage_gesten_1218 | | | | |
 | concept:v2_lage_kopf_details_1218 | | | | |
 | concept:v2_libellen_1218 | | | | |
-| concept:v2_modell_1218 | | | | |
-| concept:v2_pilot_1218 | | | | |
+| concept:v2_modell_1218 | **à ne pas allumer** — fiche « ⚠ Ne PAS allumer » (E4 : domaine projekt ; Lohn/Projekte : manuell, auf Wunsch des Chefs) ; c2 : C2-RUECKWEG e15721ad20 (inventaire), C2-PROFIL-DOUBLE F56 | — (jamais allumée) | | |
+| concept:v2_pilot_1218 | **c2 (C2-PILOT-BRANCHE 00d2f3c3b2)** — ordre : allumage-pose-n **7**, sans prérequis, sans effet visible seule ; **avant** `concept:v2_pilot_1219` / `concept:v2_pilot_p3_1219` (ALLUMAGE-POSE-N-C2 n° 38 / 53) | V2 ; simulation c2 I113 `reprise/c2-seul-allumage-simulation-1219` @ 841918e607 : clé dans la carte de base, 13 écrans V2 390/1280 sans pageerror ni réseau — pas encore le rapport CSS de la clé | | |
 | concept:v2_quellen_zeit_1218 | | | | |
 | concept:v2_selbst_faelle_1217 | | | | |
 | concept:v2_signale_1218 | | | | |
@@ -336,3 +336,14 @@ Vérification CSS : V2 (écrans concept:v2_*), PLANSPIEL-3 (planspiel:*, innen:*
 | zwilling:q2_konzept_1213x | | | | |
 | zwilling:sim_absicht | | | | |
 | zwilling_zeile_profile:157 | | | | |
+
+**Compte 2 (I113-A, 19.12) :** aucune des 127 clés n'est née au compte 2 (`git log --remotes --author=COMPTE2 --diff-filter=A -- docs/schalter/` :
+0 fiche) ; le compte 2 a seulement corrigé les fiches de 5 clés (lignes remplies ci-dessus : `concept:v2_audit_zwilling_1218`,
+`concept:v2_ecran_krise_1217`, `concept:v2_krise_voll_1218`, `concept:v2_modell_1218`, `concept:v2_pilot_1218`). Les clés du compte 2
+(`*_1219`) ne sont pas lues par le code de prod cff1236f3d : leur ordre, leurs prérequis (branches et patchs avec sha) et les « à ne pas
+allumer » sont dans `docs/plan-1217/compte2/ALLUMAGE-POSE-N-C2.md` (`reprise/c2-allumage-n-final-1219` @ 5cba9945ed, 53 clés, 10 à ne
+pas poser dont `concept:v2_auftrag_ein_fakt_1219` et `concept:v2_projekte_deckel_1219` = Projekte, manuell ; `concept:v2_alarm_vorrang_1219`
+= doublon de I94). Vérif CSS : V2 pour `concept:v2_*`, C pour les moteurs (n° 1–22 de cette liste).
+**Décision C1 (notée par le compte 2) :** 15.13 `fix:v2_eskalation_katalog_1219` et 15.18 `concept:v2_audit_12_1219` dans la **même** pose,
+**`concept:v2_audit_12_1219` d'abord** (la GF reste prévenue tout de suite pour Arbeitsunfall / Gesundheit : I94, 9430a45e28), **puis**
+`fix:v2_eskalation_katalog_1219`.
