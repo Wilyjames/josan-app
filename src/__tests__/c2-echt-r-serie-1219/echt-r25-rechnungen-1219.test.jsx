@@ -6,6 +6,9 @@
 //  illisible → « nicht gelesen », 0 [data-v2-kopie]), KOPIE forcée (echte_daten absente → rien lu, contrôle rouge),
 //  AUS (clé absente → client jamais appelé, rien rendu, aucun fichier de l'app n'importe le lecteur), Mitarbeiter (rien lu,
 //  aucun montant), graphe d'import (aucun fichier de paie atteint ; un fichier de paie n'est jamais ouvert).
+//  I161c : encaissements depuis le registre Rechnungsausgang (app_state `state:rechnreg`, format de
+//  20260912160000_ln_und_rechnungen_prozesstabellen.sql:1476-1488 : nr, brutto, eingB, offen, status) — ECHT, FEHLT, double
+//  encaissement, contre-épreuve sans doublon ; la table OBSOLÈTE rechnung_register_zeilen n'est jamais appelée.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -38,12 +41,39 @@ const TABELLEN = {
     { rechnung_id: "r3", baustelle_id: B2, betrag_anteil: 200, bestaetigt_am: "2026-12-12T09:00:00Z" },
   ],
 };
-/** Le client de l'hôte, simulé : `daten[tabelle]` = lignes | "fehler" ; compte les appels. */
+// le registre Rechnungsausgang (INVENTÉ) : payée, stornée ET payée, payée deux fois (même numéro, casse/espaces), payée plus que
+// facturée, sans montant encaissé
+const REGISTER = { stand: "2026-12-18T07:00:00Z", rows: [
+  { nr: "RE-1001", brutto: 1000, eingB: 1000, offen: 0, status: "bez." },
+  { nr: "RE-1002", brutto: 600, eingB: 600, offen: 0, status: "Storniert" },
+  { nr: "RE-1004", brutto: 500, eingB: 500, offen: 0, status: "bez." },
+  { nr: "re-1004 ", brutto: 500, eingB: 500, offen: 0, status: "bez." },
+  { nr: "RE-1005", brutto: 300, eingB: 350, offen: 0, status: "bez." },
+  { nr: "RE-1006", brutto: 200, eingB: null, offen: 200, status: "offen" },
+] };
+const OHNE_DOPPEL = { stand: "2026-12-18T07:00:00Z", rows: [
+  { nr: "RE-1001", brutto: 1000, eingB: 1000, offen: 0, status: "bez." },
+  { nr: "RE-1004", brutto: 500, eingB: 200, offen: 300, status: "offen" },
+] };
+/** Le client de l'hôte, simulé : `daten[tabelle]` = lignes | "fehler" ; `daten.app_state[clé]` = valeur | "fehler" ; compte les appels. */
 function client(daten) {
   const c = { aufrufe: [] };
-  c.from = (t) => ({ select: async (sp) => { c.aufrufe.push(`${t}(${sp})`); const d = daten[t]; return d === "fehler" ? { data: null, error: { message: "nein" } } : { data: d ?? null, error: null }; } });
+  const antwort = (d) => (d === "fehler" ? { data: null, error: { message: "nein" } } : { data: d ?? null, error: null });
+  c.from = (t) => ({ select: (sp) => {
+    const q = { then: (ok, nein) => { c.aufrufe.push(`${t}(${sp})`); return Promise.resolve(antwort(daten[t])).then(ok, nein); } };   // appelé seulement si attendu
+    q.eq = (k, v) => ({ maybeSingle: async () => {
+      c.aufrufe.push(`${t}(${sp})[${k}=${v}]`);
+      const tab = daten[t];
+      if (tab === "fehler") return antwort("fehler");
+      const w = tab && Object.prototype.hasOwnProperty.call(tab, v) ? tab[v] : undefined;
+      return w === "fehler" ? antwort("fehler") : { data: w === undefined ? null : { value: w }, error: null };
+    } });
+    return q;
+  } });
   return c;
 }
+const MIT_REGISTER = { ...TABELLEN, app_state: { "state:rechnreg": REGISTER } };
+const REG_AUFRUF = "app_state(value)[key=state:rechnreg]";
 const AN = { [V2_RECHNUNGEN_ECHT]: "an", [ECHT]: "an" };
 async function szene(daten, { k = AN, profil = "chefin" } = {}) {
   alsProfil(profil); karte(k);
@@ -54,7 +84,14 @@ async function szene(daten, { k = AN, profil = "chefin" } = {}) {
 }
 const MUSS = [/Rechnung RE-1001: berechnet 1\.000,00 € · Gutschrift 0,00 € · netto 1\.000,00 €/, /Rechnung RE-1002: berechnet 600,00 € · Gutschrift 600,00 € · netto 0,00 €/,
   /Baustelle b-0001 · Rechnung RE-1001: netto 600,00 €/, /Baustelle b-0002 · Rechnung RE-1001: netto 400,00 €/, /Gutschrift GS-1003 ohne bekannte Rechnung: nicht verrechnet\./,
-  /Zahlungen: nicht gelesen \(keine Zahlungstabelle\) · Erlös eingegangen: nicht gemessen/];
+  /Zahlungen: nicht gelesen \(Rechnungsausgang nicht gelesen\) · Erlös eingegangen: nicht gemessen/];
+const ZAHLUNG_MUSS = [/Zahlungen \(Rechnungsausgang, Stand 2026-12-18\): eingegangen 2\.450,00 € brutto · offen 200,00 € · 5 Rechnungen · 1 ohne Zahlungsbetrag \(nicht gemessen\) · 3 Hinweise zum doppelten Zahlungseingang/,
+  /Rechnung RE-1004: 2-mal als eingegangen geführt \(500,00 € \+ 500,00 €\): doppelter Zahlungseingang, zu prüfen; einmal gezählt\./,
+  /Rechnung RE-1005: 350,00 € eingegangen, 300,00 € berechnet: 50,00 € zu viel, zu erstatten oder zu klären\./,
+  /Rechnung RE-1002: storniert, aber 600,00 € eingegangen: doppelte Einnahme möglich, zu prüfen\./,
+  /state:rechnreg: gelesen/];
+const zfehlt = (t) => ZAHLUNG_MUSS.filter((m) => !m.test(t)).map(String);
+const nieRegisterTabelle = (c) => expect(c.aufrufe.filter((a) => /rechnung_register_zeilen/.test(a))).toEqual([]);
 const fehlt = (t) => MUSS.filter((m) => !m.test(t)).map(String);
 
 describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/__tests__/nutzen-18-6.test.js)", () => {
@@ -68,11 +105,41 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
     expect(s.text).not.toMatch(/b-0003/);
     expect(s.text).not.toMatch(/Erlös eingegangen: \d/);
     expect(kopieMarken(s.html)).toEqual([]);
-    expect(s.c.aufrufe).toEqual(["rechnungen(id,nummer,betrag,storno)", "rechnung_zuordnungen(rechnung_id,baustelle_id,betrag_anteil,bestaetigt_am)"]);
+    expect(s.c.aufrufe).toEqual(["rechnungen(id,nummer,betrag,storno)", "rechnung_zuordnungen(rechnung_id,baustelle_id,betrag_anteil,bestaetigt_am)", REG_AUFRUF]);
+  });
+  it("I161c ECHT : encaissements réels du registre, chaque double encaissement signalé et compté une fois ; jamais rechnung_register_zeilen", async () => {
+    const s = await szene(MIT_REGISTER);
+    expect(zfehlt(s.text), s.text).toEqual([]);
+    expect(fehlt(s.text).filter((m) => !/Zahlungen/.test(m))).toEqual([]);
+    expect(s.r.zahlungsHinweise.map((h) => h.code).sort()).toEqual(["MEHR_EINGEGANGEN_ALS_BERECHNET", "STORNIERT_UND_BEZAHLT", "ZAHLUNG_DOPPELT_EINGEGANGEN"]);
+    expect(s.text).not.toMatch(/Zahlungen: nicht gelesen/);
+    expect(kopieMarken(s.html)).toEqual([]);
+    nieRegisterTabelle(s.c);
+    expect(s.c.aufrufe).toContain(REG_AUFRUF);
+  });
+  it("I161c FEHLT : registre absent, illisible, sans ligne ou JSON cassé → « Zahlungen: nicht gelesen », aucun encaissement chiffré", async () => {
+    for (const app_state of [undefined, "fehler", { "state:rechnreg": "fehler" }, { "state:rechnreg": { stand: "x", rows: [] } }, { "state:rechnreg": "{kaputt" }, { "state:rechnreg": null }]) {
+      const s = await szene({ ...TABELLEN, app_state });
+      expect(s.text).toMatch(/Zahlungen: nicht gelesen \(Rechnungsausgang nicht gelesen\)/);
+      expect(s.text).toMatch(/state:rechnreg: nicht gelesen/);
+      expect(s.text).not.toMatch(/eingegangen \d/);
+      expect(s.html.includes("data-v2-kopie")).toBe(false);
+      expect(zfehlt(s.text).length).toBe(ZAHLUNG_MUSS.length);
+      nieRegisterTabelle(s.c);
+    }
+  });
+  it("I161c contre-épreuve : registre sans doublon → « kein doppelter Zahlungseingang », 0 signal ; registre en JSON texte lu pareil", async () => {
+    for (const w of [OHNE_DOPPEL, JSON.stringify(OHNE_DOPPEL)]) {
+      const s = await szene({ ...TABELLEN, app_state: { "state:rechnreg": w } });
+      expect(s.text).toMatch(/Zahlungen \(Rechnungsausgang, Stand 2026-12-18\): eingegangen 1\.200,00 € brutto · offen 300,00 € · 2 Rechnungen · kein doppelter Zahlungseingang/);
+      expect(s.r.zahlungsHinweise).toEqual([]);
+      expect(s.html).not.toMatch(/data-hinweis="(ZAHLUNG_DOPPELT_EINGEGANGEN|MEHR_EINGEGANGEN_ALS_BERECHNET|STORNIERT_UND_BEZAHLT)"/);
+    }
   });
   it("FEHLT : table vide (RLS) ou illisible → « Rechnungen: nicht gelesen », 0 [data-v2-kopie], aucun montant", async () => {
-    for (const d of [{ ...TABELLEN, rechnungen: [] }, { ...TABELLEN, rechnungen: "fehler" }, {}]) {
+    for (const d of [{ ...MIT_REGISTER, rechnungen: [] }, { ...MIT_REGISTER, rechnungen: "fehler" }, {}]) {
       const s = await szene(d);
+      expect(s.c.aufrufe).not.toContain(REG_AUFRUF);
       expect(s.text).toMatch(/Rechnungen: nicht gelesen/);
       expect(s.html.includes("data-v2-kopie")).toBe(false);
       expect(s.text).not.toMatch(/€/);
@@ -83,14 +150,15 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
     expect(z.text).not.toMatch(/Baustelle b-000/);
   });
   it("KOPIE forcée (echte_daten absente) → rien lu, rien rendu : le contrôle R25 est ROUGE", async () => {
-    const s = await szene(TABELLEN, { k: { [V2_RECHNUNGEN_ECHT]: "an" } });
+    const s = await szene(MIT_REGISTER, { k: { [V2_RECHNUNGEN_ECHT]: "an" } });
     expect(s.r).toEqual({ aus: true });
     expect(s.c.aufrufe).toEqual([]);
     expect(fehlt(s.text).length).toBe(MUSS.length);
+    expect(zfehlt(s.text).length).toBe(ZAHLUNG_MUSS.length);
   });
   it("AUS (clé absente, « aus », « AN ») → client jamais appelé, rien rendu ; aucun fichier de l'app n'importe le lecteur ni l'écran", async () => {
     for (const k of [{ [ECHT]: "an" }, { [ECHT]: "an", [V2_RECHNUNGEN_ECHT]: "aus" }, { [ECHT]: "an", [V2_RECHNUNGEN_ECHT]: "AN" }]) {
-      const s = await szene(TABELLEN, { k });
+      const s = await szene(MIT_REGISTER, { k });
       expect(s.r).toEqual({ aus: true }); expect(s.c.aufrufe).toEqual([]); expect(s.html).toBe("");
     }
     const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "rechnungenEcht|RechnungenEcht", "--", "src", ":!*__tests__*", ":!*lohn*"], { encoding: "utf8" }).trim().split("\n").sort();
@@ -98,9 +166,9 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
   });
   it("Mitarbeiter (et tout profil hors Geld) : rien lu, aucun montant, la phrase « Keine Berechtigung »", async () => {
     for (const profil of ["mitarbeiter", "einsatzleiter", "lohnbuchhaltung", ""]) {
-      const s = await szene(TABELLEN, { profil });
+      const s = await szene(MIT_REGISTER, { profil });
       expect(s.c.aufrufe, profil).toEqual([]);
-      expect(s.text, profil).not.toMatch(/€|RE-10|b-000/);
+      expect(s.text, profil).not.toMatch(/€|RE-10|b-000|eingegangen|Zahlungen/);
       expect(s.text, profil).toContain(KEIN_RECHT);
     }
   });

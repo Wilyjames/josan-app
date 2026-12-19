@@ -17,10 +17,15 @@ importée (banc : graphe d'import parcouru, aucun fichier de paie atteint).
 |---|---|---|
 | `rechnungen` (:143) | id, nummer, betrag, storno | `storno` = avoir du montant entier ; montant négatif = avoir sans facture d'origine connue |
 | `rechnung_zuordnungen` (:167) | rechnung_id, baustelle_id, betrag_anteil, bestaetigt_am | seule une Zuordnung CONFIRMÉE (`bestaetigt_am`) impute ; granularité réelle : la Baustelle |
+| `app_state`, clé `state:rechnreg` (I161c) | value : `{ stand, rows: [{ nr, brutto, eingB, offen, status }] }` | le registre Rechnungsausgang, source réelle des encaissements (droits de lecture de 20261103180000:198, dont `ln.select`) ; base brute partout |
 
-- Pas de table des encaissements : « Zahlungen: nicht gelesen · Erlös eingegangen: nicht gemessen », jamais 0 €.
+- Encaissements (I161c) : « Zahlungen (Rechnungsausgang, Stand …): eingegangen X € brutto · offen Y € · N Rechnungen ». Registre absent,
+  illisible ou sans ligne → « Zahlungen: nicht gelesen », jamais 0 €.
+- Pas de double encaissement : même facture deux fois « eingegangen », plus encaissé que facturé, facture stornée encaissée → un
+  signal par facture, le montant compté une seule fois.
+- `rechnung_register_zeilen` n'est **jamais** lue : copie OBSOLÈTE, REVOKE anon/authenticated (20261104100000_audit_q7_tote_kopien_revoke.sql).
 - Table illisible ou VIDE → « nicht gelesen » (la RLS `ln.select` rend une liste vide à qui n'a pas le droit).
-- Ni client (`kunde`), ni date, ni auteur lus.
+- Ni client (`kunde`), ni auteur affichés ; du registre, seule la date du Stand est montrée.
 
 ## Valeurs par défaut
 Aucune valeur à régler : un interrupteur (la clé ET `concept:v2_echte_daten_1217`), le droit `sonder.v2_betraege_sehen` (défaut : profils Geld).
