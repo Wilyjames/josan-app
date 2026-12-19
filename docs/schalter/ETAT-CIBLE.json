@@ -4142,6 +4142,16 @@
    "fiche": "docs/schalter/v2audit-k1-zweiter-1218.md",
    "migration": "20261218550000_v2_dossier_zweiter.sql",
    "bemerkung": "18.12 (fenêtre B, AUDIT §17 K1) : garde lue par 20261218550000_v2_dossier_zweiter.sql (public.v2_dossier_zweiter_an, avec v2_dossier_an) : second responsable d'un dossier de décision (nommé par le premier ou la Leitung, retrouve le dossier dans « meine »). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:chat_ereignis_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-chat-ereignis-1219.md",
+   "migration": "20261219503600_v2_chat_ereignis.sql",
+   "bemerkung": "19.12 (compte 2, V2 F16 ; entrée posée par C2-ROUGES-POSE-N, couverture T12) : garde lue par 20261219503600_v2_chat_ereignis.sql (public.zwilling_chat_ereignis_an) : AUS → aucun message du chat ne devient événement « chat_problem ». Entrée de l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

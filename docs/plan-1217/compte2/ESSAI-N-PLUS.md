@@ -76,3 +76,13 @@ Deux clés d'accessibilité se croisent : `concept:v2_zugang_1219` (②, rouges-
 | `src/modules/v2/ansicht/lage/V2LageVoll.jsx` l.127 | `style={v2ZugangAn() ? undefined : lageKetteStil()}` (② AN → la feuille ZUGANG ; sinon ⑦ : AN → feuille c1, AUS → `LAGE_KETTE_ALT`, le style d'avant à l'octet) |
 | `src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js` (add/add) | version de n/① (contrôle de date AAAA-MM-JJ en plus ; règle « h » qui ignore `key: "24h"`) |
 | fichenIndex.json, schalterManifest.json, REGISTRE | scripts |
+
+### ⑧ (en plus) `reprise/c2-rouges-pose-n-1219` @ `1b0bcb74f4` (F54 `8642a057a3` + t12 + pilot-173-174) — 1 conflit
+| fichier | résolution |
+|---|---|
+| `src/modules/v2/pilot/__tests__/pilot-173-174.test.js` (phase pilot) | ⑧ : `von: 10` (6 clés C2 + 4 Lage du compte 1 ajoutées au plan par ⑧) |
+
+Après ⑧ : pilot-173-174 16/17 — 4 fiches arrivées par ④⑤⑥⑦ n'ont pas de clé dans `pilot/plan.js` : `concept-v2-pilot-p3-1219`, `concept-v2-neuberechnen-1219`,
+`concept-v2-kontinuitaet-experte-1219`, `concept-v2-zugang-c1-1219` (voir rouges).
+
+### ⑨ (en plus) `reprise/c2-r10-503600-n-1219` (F55) — **pas poussée** au moment de l'essai (ls-remote vide) : non fusionnée.
