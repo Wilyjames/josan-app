@@ -20,7 +20,7 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
   const [dossier, setDossier] = useState(false);
   const r = useMemo(() => { try { return leitstandRechnen(daten, faelle || [], heute, "woche"); } catch { return null; } }, [daten, faelle, heute]);
   const k = useMemo(() => lageKopf(r ? r.kette : null), [r]);
-  const verdikte = useV2Verdikte(referenzVerdikte);
+  const roh = useV2Verdikte(referenzVerdikte); const verdikte = roh || [];   // HOTFIX7 : clé AN non lue → null (jamais la copie) → « nicht gelesen »
   const dossierAn = v2SichtbarFuerIch(V2_ECRAN_DOSSIER);
   return (
     <section className="v2e" aria-label={tt("Lage · noch zu klären")} data-anker="v2.lage.kopf">
@@ -39,7 +39,7 @@ function Inhalt({ daten, faelle, heute, onGehZu }) {
           </div>
         </div>
         <details data-v2-verdikte="" {...(fallStart(verdikte.map((x) => [x.id, x.id])) || wiederDa(verdikte.map((x) => x.id)) ? { open: true } : {})}>
-          <summary>{tt(v2EchteDatenAn() ? "Einsätze dieser Woche" : "Einsätze auf der Kopie")}: {tt(verdikteZaehlen(verdikte))}</summary>
+          <summary>{tt(v2EchteDatenAn() ? "Einsätze dieser Woche" : "Einsätze auf der Kopie")}: {tt(roh ? verdikteZaehlen(verdikte) : "nicht gelesen")}</summary>
           <div className="v2e-stapel">
             <KopieBand /><ArbeitsstandMarke stand="auto" /><FallHinweis verdikte={verdikte} />
             {verdikte.map((v) => <VerdiktBlock key={v.id} v={v} titel={`${tt("Baustelle")} ${v.baustelle} · ${v.tag} · ${tt(v.team)}`} />)}

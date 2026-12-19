@@ -49,7 +49,7 @@ export const V2_ZU_VERLAUF = Object.freeze({ personal: "plan", fahrzeug: "fuhrpa
 export const KEIN_RECHT = "Keine Berechtigung für den Wochenplan: hier wird nichts angezeigt.";
 export const RECHTE_NICHT_GELESEN = "Rechte nicht gelesen: hier wird nichts angezeigt.";
 
-const txt = (v) => (v == null ? "" : String(v)).trim();
+const txt = (v) => (v == null ? "" : String(v)).trim(); let NAMEN = null; /** HOTFIX N1 (AUDIT-NOMS) : la porte des noms (namenSicht.js s'y pose, fix:v2_namen_verdikt_1219 ; sans elle ou AUS : rien) — sicht.js reste une feuille. */ export function namenPorteSetzen(p) { NAMEN = p && typeof p.mit === "function" && typeof p.version === "function" ? p : null; }
 
 /**
  * Le lecteur : → { profil, gelesen, darf: { plan, antraege, verwaltung, personalakte, fuhrpark, unterkunft, material } }.
@@ -73,9 +73,9 @@ let zuletzt = null;
 export function aktuellerLeser() {
   const p = txt((verlaufAkteur() || {}).drole);
   const n = rechteStand() + vertretungStand1219();   // AUS : + 0
-  if (zuletzt && zuletzt.p === p && zuletzt.n === n) return zuletzt.L;
-  const L = mitVertretung1219(leserAus({ profil: p }), leserAus);   // AUS : le lecteur lui-même
-  zuletzt = { p, n, L };
+  const nv = NAMEN ? NAMEN.version() : -1; if (zuletzt && zuletzt.p === p && zuletzt.n === n && zuletzt.nv === nv) return zuletzt.L;
+  const L = ((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(mitVertretung1219(leserAus({ profil: p }), leserAus));   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
+  zuletzt = { p, n, L, nv };
   return L;
 }
 
@@ -105,7 +105,7 @@ export function textFuer(s, L) {
   let out = t;
   if (!(L && (L.darf.verwaltung || L.darf.personalakte))) out = out.replace(AKTE, "nicht einsetzbar");
   if (!(L && L.darf.antraege)) out = out.replace(ABWESEND, "nicht einsetzbar");
-  return out;
+  return L && typeof L.namenText === "function" ? L.namenText(out) : out;   // HOTFIX N1 : la règle des noms (AUS : `out` d'hier)
 }
 const texte = (l, L) => (Array.isArray(l) ? l.map((x) => textFuer(x, L)).filter((x) => x != null) : []);
 const quellenFuer = (q) => Object.fromEntries(Object.entries(q || {}).filter(([k]) => !NIE.test(k)));
@@ -152,12 +152,12 @@ export function planSicht(d, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { von: d ? d.von : "", bis: d ? d.bis : "", zeilen: [], quellen: {}, fehlend: [] });
   const rest = { ...d };
   delete rest.stand;   // `stand` : le registre interne des sources (non affiché) ne sort pas
-  return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null })),
+  return { ...rest, quellen: quellenFuer(d.quellen), zeilen: d.zeilen.map((z) => ({ ...z, verdikt: z.verdikt ? verdiktFuerLeser(z.verdikt, L) : null, ...(typeof L.namenText === "function" && Array.isArray(z.posten) ? { posten: z.posten.map((x) => (x && x.wer ? { ...x, wer: L.namenText(x.wer) } : x)) } : {}) })),   /* HOTFIX N1 : la personne d'un Posten (AUS : rien) */
     ...(d.buero ? { buero: bueroSicht(d.buero, L) } : {}) };
 }
 export function doppeltSicht(d, L) {
   if (!(L && L.darf.plan)) return verweigert(L, { faelle: [], quellen: {}, fehlend: [] });
-  return { ...d, quellen: quellenFuer(d.quellen), faelle: d.faelle.map((f) => ({ ...f, satz: textFuer(f.satz, L) ?? "", verdikte: verdikteFuer(f.verdikte, L) })) };
+  return { ...d, quellen: quellenFuer(d.quellen), faelle: d.faelle.map((f) => ({ ...f, satz: textFuer(f.satz, L) ?? "", verdikte: verdikteFuer(f.verdikte, L), ...(typeof L.namenText === "function" ? { person: L.namenText(f.person) } : {}) })) };   /* HOTFIX N1 : la personne doublement planifiée (AUS : rien) */
 }
 const varianteSicht = (v, L) => ohneGeld({ ...v, verdikte: verdikteFuer(v.verdikte, L), grund: textFuer(v.grund, L) ?? "", zusatz: textFuer(v.zusatz, L) ?? "" });
 export function vergleichSicht(r, L) {

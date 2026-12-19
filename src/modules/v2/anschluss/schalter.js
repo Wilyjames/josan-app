@@ -2,7 +2,7 @@
 //  V2 · ANSCHLUSS · schalter.js — la clé des DONNÉES RÉELLES des écrans V2 : concept:v2_echte_daten_1217, livrée AUS.
 //  AUS (absente, illisible, toute valeur ≠ « an ») : `datenWahl` rend la copie fictive et n'appelle JAMAIS le lecteur
 //  réel — l'écran est identique à l'octet. AN : le lecteur réel (`anschlussLesen`) ; s'il échoue, la copie fictive
-//  revient AVEC `echt: false` et la raison, pour que l'écran garde son bandeau « alle Daten erfunden ».
+//  revient AVEC `echt: false` et la raison, pour que l'écran garde son bandeau « alle Daten erfunden ». HOTFIX7 (19.12) : NON — clé AN, la copie ne revient JAMAIS : `daten: null` + la raison (« nicht gelesen »).
 //  Fiche : docs/schalter/concept-v2-echte-daten-1217.md. Lecteur pur de la carte (lib/schalterKarte.js).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -16,10 +16,10 @@ export function datenWahl({ fiktiv, echt, an = v2EchteDatenAn } = {}) {
   if (!an() || typeof echt !== "function") return { daten: kopie(), echt: false, grund: null };
   try {
     const d = echt();
-    if (d == null) return { daten: kopie(), echt: false, grund: "Echte Daten nicht gelesen" };
+    if (d == null) return { daten: null, echt: false, grund: "Echte Daten nicht gelesen" };   // HOTFIX7 : clé AN → JAMAIS la copie ; null = « nicht gelesen »
     return { daten: d, echt: true, grund: null };
   } catch (e) {
-    return { daten: kopie(), echt: false, grund: `Echte Daten nicht gelesen: ${String((e && e.message) || e)}` };
+    return { daten: null, echt: false, grund: `Echte Daten nicht gelesen: ${String((e && e.message) || e)}` };   // HOTFIX7 : idem
   }
 }
 
