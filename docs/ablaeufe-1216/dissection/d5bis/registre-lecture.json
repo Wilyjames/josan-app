@@ -1155,7 +1155,7 @@
    ]
   },
   "src/modules/diagnose/sammler.js": {
-   "lignes": 529,
+   "lignes": 531,
    "tranches": [
     [
      1,
@@ -1164,17 +1164,17 @@
     ],
     [
      151,
-     263,
-     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet."
+     265,
+     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici."
     ],
     [
-     264,
-     400,
+     266,
+     402,
      "Importe statistik/logic, roles DISPO_ALLOW, kontenFehler; kostenFuerDiagnose (Baustelle leer nur bei Wirkung direkt), kontenLeseHinweis (Text bei 403 von admin-accounts), rollenFuerDiagnose (nur role disposition), referenzenFuerDiagnose (Fahrzeug-Halter und offene Zuordnungen). Rein lesende Aufbereitung, kein Profil schreibt."
     ],
     [
-     401,
-     529,
+     403,
+     531,
      "meldungenFuerDiagnose (state:notifv2 global), gueltigeZieleFuerDiagnose (dispo, ma:*, dispo:<rolle>, ma:id, konto:id), aktionenFuerDiagnose liest Gate-Sweep-Register AUDIT-Kontrolle, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose waehlt aelteste offene Divergenzmarke mit Berliner Tag und deutscher Grundtext-Uebersetzung. Keine Schreibgeste, kein autonomer Ablauf: Diagnose erkennt Befunde, loest aber kein Signal und keinen Ablauf aus."
     ]
    ]
@@ -1530,12 +1530,12 @@
    ]
   },
   "src/modules/planspiel1215/host/appDaten.jsx": {
-   "lignes": 148,
+   "lignes": 155,
    "tranches": [
     [
      1,
-     148,
-     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : autopilot_stufen_lesen et le miroir seulement si rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : PLANSPIEL_LEITUNG.includes) ; PLANSPIEL A5 (planspiel:spiegel_1217, AUS : rien posé) : imports spiegel.js + zustandStand, app.bruecken (getter) et app.spiegelZeilen en lecture seule, Leitung seulement, aucune lecture neuve. Lesen nur."
+     155,
+     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : autopilot_stufen_lesen et le miroir seulement si rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : PLANSPIEL_LEITUNG.includes) ; PLANSPIEL A5 (planspiel:spiegel_1217, AUS : rien posé) : imports spiegel.js + zustandStand, app.bruecken (getter) et app.spiegelZeilen en lecture seule, Leitung seulement, aucune lecture neuve. Lesen nur. · Nachgelesen 19.12d (Diff seit 884df560b8): E3 planspiel:seit_blick_1218 (AUS : rien n'est lu, q.fil n'existe pas) : le Verlauf par tabelleLesen depuis la dernière heure lue, si rechtOderListe1219(\"verlauf.alle_lesen\", …) ; journal monté par import() de seitHost.jsx ; pulsRelesen relit le fil. Lecture seule."
     ]
    ]
   },
@@ -1560,12 +1560,12 @@
     [
      1,
      125,
-     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja)."
+     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve."
     ],
     [
      126,
      250,
-     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja)."
+     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve."
     ]
    ]
   },
@@ -1580,12 +1580,12 @@
    ]
   },
   "src/modules/planspiel1215/host/leser.js": {
-   "lignes": 61,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     61,
-     "Planspiel-Leser: Faktisch-Platzhalter (lesenAblaeufeFaktisch aus Mein Zwilling, Signale/Regelkreis/WasWaere nicht gemessen), LESER_O mit fusionierten Lesern ablaeufe, signale, regelkreis, wasWaere, laeuft, geschichten; alleLesen ruft jeden Leser auf seinen quellenFuer-Ausschnitt, Fehler -> nicht gemessen; ficheLeser cached die Fiche eines Elements. Rein lesend."
+     66,
+     "Planspiel-Leser: Faktisch-Platzhalter (lesenAblaeufeFaktisch aus Mein Zwilling, Signale/Regelkreis/WasWaere nicht gemessen), LESER_O mit fusionierten Lesern ablaeufe, signale, regelkreis, wasWaere, laeuft, geschichten; alleLesen ruft jeden Leser auf seinen quellenFuer-Ausschnitt, Fehler -> nicht gemessen; ficheLeser cached die Fiche eines Elements. Rein lesend. · Nachgelesen 19.12d (Diff seit 884df560b8): E3 planspiel:seit_blick_1218 : aus.fil = lesenFil(q.fil) seulement si l'hôte a lu le Verlauf (AUS : les six lectures d'hier) ; erreur → « nicht gelesen ». Lecture seule."
     ]
    ]
   },
@@ -1970,12 +1970,12 @@
    ]
   },
   "src/modules/zwillingMa/quellen.js": {
-   "lignes": 272,
+   "lignes": 274,
    "tranches": [
     [
      1,
      94,
-     "Lese-Hook-Bausteine: ausQuery (TanStack→Lesung), netzLesen prüft für MA zuerst state:koordination/state:ketten (null=nicht lesbar) und ruft ablaufGesten.meine, traegerAusPlan (Funktionen mit Träger), wocheVon. Importiert weekEinsaetze aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Keine Schreibaufrufe."
+     "Lese-Hook-Bausteine: ausQuery (TanStack→Lesung), netzLesen prüft für MA zuerst state:koordination/state:ketten (null=nicht lesbar) und ruft ablaufGesten.meine, traegerAusPlan (Funktionen mit Träger), wocheVon. Importiert weekEinsaetze aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Keine Schreibaufrufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule."
     ],
     [
      95,
@@ -1984,8 +1984,8 @@
     ],
     [
      149,
-     272,
-     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe."
+     274,
+     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule."
     ]
    ]
   },
@@ -4380,7 +4380,7 @@
     [
      1,
      49,
-     "NotationFakten (q2 6.V4): faktenLesen liest Personalakte (verwaltungRepository.uebersicht) und Kraftstoff-Anfragen; faktVorschlaege berechnet Notenpunkt-Vorschlaege aus erfassten Fakten (abgelaufene Nachweise, fehlende Tankbelege); vorschlagen() schreibt notationRepository.faktVorschlagen (Vorschlag, kein Punkt), invalidiert Queries, Toast."
+     "NotationFakten (q2 6.V4): faktenLesen liest Personalakte (verwaltungRepository.uebersicht) und Kraftstoff-Anfragen; faktVorschlaege berechnet Notenpunkt-Vorschlaege aus erfassten Fakten (abgelaufene Nachweise, fehlende Tankbelege); vorschlagen() schreibt notationRepository.faktVorschlagen (Vorschlag, kein Punkt), invalidiert Queries, Toast. · Nachgelesen 19.12d (Diff seit 884df560b8): E1 fix:namen_ohne_id_1219 (AUS : l'id comme hier) : un nom manquant s'affiche « eine Person », jamais l'id. Ansicht nur."
     ],
     [
      50,
@@ -5415,17 +5415,17 @@
    ]
   },
   "src/modules/zwillingRegler/raccord7/MaZwilling.jsx": {
-   "lignes": 171,
+   "lignes": 172,
    "tranches": [
     [
      1,
-     97,
-     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
+     98,
+     "Mitarbeiter-Band Mein Zwilling: Kopf mit Schalter raccord_7_1213, Importe (nextShifts aus lib/woche.js, ketteBauen, useZwillingQuellen, maStand), CSS mzw, Ikon, Tagesformat, Faden- und Teil-Komponenten zur Anzeige eigener Fäden mit Zustand, Am-Zug und Blockiert-Grund. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige. · Nachgelesen 19.12d (Diff seit 884df560b8): I156 ma:sicht_nur_ich_1219 (AUS : la liste telle quelle) : la prochaine Schicht filtrée par eigeneEinsaetze(…, ma.id). Ansicht nur."
     ],
     [
-     98,
-     171,
-     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige."
+     99,
+     172,
+     "MaTiroir Schublade nur zum Lesen (Meine Schicht, Meine Aufgaben, Was mich betrifft, nicht lesbar); MaZwillingDarstellung mit Premium-Variante, Knöpfe öffnen nur die Schublade; MitQuellen baut Kette Sicht ma und nächste Schicht; MaZwilling nur unter Schalter, nicht in geliehener Ansicht, ausgeblendet bei ma:zwilling_einfach; keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 64a8574af4): ADAPT-JUMEAU-2 Lot 6 — MaJumeauTeile im Schubfach. Nur Anzeige. · Nachgelesen 19.12d (Diff seit 884df560b8): I156 ma:sicht_nur_ich_1219 (AUS : la liste telle quelle) : la prochaine Schicht filtrée par eigeneEinsaetze(…, ma.id). Ansicht nur."
     ]
    ]
   },
@@ -6700,7 +6700,7 @@
     [
      1,
      81,
-     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2)."
+     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve."
     ]
    ]
   },

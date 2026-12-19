@@ -111,7 +111,7 @@ describe("① le modèle réel", () => {
   it("rien de lu : tout « nicht gelesen », aucune ligne inventée", () => {
     expect(echteVerdikte(null)).toEqual([]);
     expect(echterPlan(null).zeilen).toEqual([]);
-    expect(echteKrise(null).titel).toBe("Diese Woche fehlt nichts Gemessenes.");
+    expect(echteKrise(null).titel).toBe("Diese Woche: nicht gelesen.");   // I158f : plan non lu → « nicht gelesen », jamais « fehlt nichts »
   });
 });
 

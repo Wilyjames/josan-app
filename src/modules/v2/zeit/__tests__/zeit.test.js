@@ -306,6 +306,7 @@ describe("pureté, paie, AUS", () => {
   // ont le droit d'importer v2 — chacun ne rend ni ne lit rien clé AUS (clé entre parenthèses ; bancs de l'écran ou du raccord).
   // Tout autre importeur, ou une autre cible chez un hôte nommé, est rouge.
   const V2_HOSTS = {
+    "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js": ["ansicht/schalter.js"],   // T4 (QUELLEN) : la porte de visibilité de la Lage, rien d'autre
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx": ["ansicht/V2LageKopf.jsx", "ansicht/warum/kachelWeg.js", "ansicht/bedingungen/BedingungenLibell.jsx"],   // + QUELLEN L4 (concept:v2_bedingungen_libell_1218 ; arbitrage COORD 21:55) ;   // concept:v2_ecran_lage_1217 ; V2-MZ Lot C·A (concept:v2_warum_1218, arbitrage COORD 21:31) : AUS = la porte onGehZu elle-même, zeitraumStart absent
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": ["ansicht/V2Vergleich.jsx", "ansicht/V2Krise.jsx", "ansicht/V2Selbst.jsx", "ansicht/zwilling/V2Zwilling.jsx", "ansicht/pilot/pilotHost.jsx"], "src/modules/tagesbericht/components/TagesberichteTeam.jsx": ["ansicht/zwilling/V2Zwilling.jsx"],   // concept:v2_ecran_vergleich_1217 / _krise / _selbst ; fenêtre P D-2 (ReglerSeite et TagesberichteTeam → V2Zwilling.jsx) : concept:v2_ecran_steuerung / _szenarien / _modi_1218 (AUS : null, banc zwilling-d2-1218) ; C2-PILOT : concept:v2_pilot_1219 (concept 17.3, 17.4)
     "src/modules/zwillingRegler/f5bAppHosts.js": ["ansicht/planHost.jsx"], "src/lib/v2Zufuhr.js": ["anschluss/werkzeugTor.js", "anschluss/zusatz.js"],   // concept:v2_ecran_wochenplan_1217 ; A61 (C) : la Zufuhr de QuellenBand, hors V2
@@ -329,7 +330,7 @@ describe("pureté, paie, AUS", () => {
     // QUELLEN (19.12) — contrôle ÉTROIT : la cible est un module PUR SANS AUCUN import (banc keine-paie vert pour elle) ; l'hôte ne
     // fait que lui DÉPOSER ce qu'il a déjà, et rend la même valeur (rien de rendu, rien de lu en plus).
     "src/modules/bestaetigung/hooks.js": ["quellen/bestaetigungVersion.js"],   // A15 #107 : fix:bestaetigung_version_1219 AUS = rien déposé, même Map (banc bestaetigung-version-marken-a15-1219 ④)
-    "src/supabase.js": ["kern/appTor.js"],   // A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
+    "src/supabase.js": ["kern/appTor.js", "anschluss/vertretungSicht1219.js"],   // QUELLEN 19.12 (COORD) : + import() DYNAMIQUE de la porte de la suppléance (A56 n°29 ; sicht.js reste une feuille ; banc vertretung-porte-1219) — A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
     "src/components/FaulerBildschirm.jsx": ["kern/appTor.js"],   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
     // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
     // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).

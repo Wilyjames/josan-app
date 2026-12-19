@@ -318,7 +318,9 @@ function vergleichRechnen(l, g1fertig = null) {
 export function echteKrise(stand, opt = {}) {
   const l = lauf(stand, opt);
   const vg = echterVergleich(stand, opt);
-  const [p0, p1] = vg.varianten;
+  const gelesen = !vg.fehlend.includes("Wochenplan");   // I158f (§9.5) : Wochenplan non lu → « nicht gelesen », jamais 0 ni « bereit »
+  const ng = (p) => (gelesen ? p : { ...p, zustand: "zu_bestaetigen", stunden: "nicht gelesen", gefordert: "nicht gelesen", teams: "nicht gelesen", posten: "nicht gelesen", grund: "Wochenplan nicht gelesen." });
+  const [p0, p1] = vg.varianten.map(ng);
   const doppelt = echteDoppelbelegungen(stand, opt).faelle;
   const buero = bueroAnzeige(l);
   const ereignisse = [
@@ -331,7 +333,7 @@ export function echteKrise(stand, opt = {}) {
     { art: "offen", text: l.v1.text },
   ];
   return {
-    titel: ereignisse.some((e) => e.art === "fehlt") ? "Diese Woche fehlt etwas." : "Diese Woche fehlt nichts Gemessenes.",
+    titel: !gelesen ? "Diese Woche: nicht gelesen." : ereignisse.some((e) => e.art === "fehlt") ? "Diese Woche fehlt etwas." : "Diese Woche fehlt nichts Gemessenes.",
     ereignisse,
     bedeutung: [
       { was: "Dienst-Std. im Plan (alle Posten)", wert: p0.gefordert },

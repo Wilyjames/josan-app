@@ -86,7 +86,7 @@ export const FAELLE = [
     fehlt: { stand: ohneWoche(R04), heute: "2026-12-22", ...WOCHE_FEHLT } },
   { id: "R14", bank: "src/modules/v2/dossier/__tests__/dossier.test.js",
     echt: [{ stand: R37, schirme: ["krise", "vergleich"], muss: [/B · Mo 14\.12\., 22–6 Uhr: 1 × 150/, /Rückfall: P0 · Plan wie gelesen: gilt, solange niemand eine Verstärkung zusagt\./,
-      /1 Verstärkung auf der Kopie · Kosten: nicht gemessen/] }],
+      /1 Verstärkung angenommen, nichts gespeichert · Kosten: nicht gemessen/] }],
     fehlt: { stand: ohneWoche(R37), ...WOCHE_FEHLT } },
   { id: "R37", bank: "src/modules/v2/personal/__tests__/motor.test.js",
     echt: [{ stand: R37, schirme: ["krise", "wochenplan"], muss: [/B · Mo 14\.12\., 22–6 Uhr: 1 × 150/, /Teams vollständig 1 von 2/, /A · Mo 14\.12\., 22–6 Uhr 100 · offen zu bestätigen/] }],
