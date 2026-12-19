@@ -55,9 +55,14 @@ const FAKE = q.get("fakezahlen"), FAKE_KARTE = FAKE ? { karte: { ...karte, ...(F
 // (quellenLesen : karte = readFromKarte) : l'hôte la lit avant les lectures. ?langsam=<ms> : les lectures arrivent <ms> plus tard
 // (une lecture Supabase lente) — la ville est déjà peinte et cliquable pendant ce temps.
 if (FAKE === "1") karte["fix:planspiel_keine_fakezahlen_1219"] = "an";
+// ?boden=1 (BODEN 1219) : clé fix:planspiel_boden_1219 AN, dans la carte globale ET dans la carte lue (laden().karte, que
+// p1b-app.js PL.bodenFix lit dans PL_APP._q.karte, comme en prod) ; sans ?boden : la scène d'hier, inchangée.
+const BODEN_KARTE = q.get("boden") === "1" ? { karte: { ...karte, ...(FAKE_KARTE.karte || {}), "fix:planspiel_boden_1219": "an" } } : {};
+if (q.get("boden") === "1") karte["fix:planspiel_boden_1219"] = "an";
 const LANGSAM = Math.max(0, Number(q.get("langsam")) || 0);   // ?kaputt=1 : la lecture échoue (appDatenLaden : quellen = null)
 const laden = async () => (LANGSAM ? await new Promise((ok) => setTimeout(ok, LANGSAM)) : null, q.get("kaputt") === "1" ? (() => { throw new Error("Lesen gescheitert (Szene)"); })() : null, {
   ...FAKE_KARTE,
+  ...BODEN_KARTE,
   ...(BAU ? { leitstand: LEITSTAND } : {}),
   soll: { soll: [{ ziel: "gesamt", wert: 0.88, einheit: "anteil" }], darf_regeln: LEITUNG },
   regler: { fristen: [], matrix: [], darf_regeln: LEITUNG },
