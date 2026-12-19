@@ -25,6 +25,12 @@ import { berlinMinuten } from "../kern/zeit.js";
 
 export const V2_EVENTS_FACTURES_SCHALTER = "concept:v2_events_factures_1219";
 export const eventsFacturesAn = () => { try { return schalterAn(V2_EVENTS_FACTURES_SCHALTER) === true; } catch { return false; } };
+// A17 (C1 diagnostic de P, compte 2, 19.12) : l'id forcé `ereignis:auftrag_geaendert:projekt:<pid>` ne rejoint pas celui du serveur
+// (`ereignis:sperrpause:projekt:<pid>`, art du catalogue) → un changement de commande compté deux fois. Clé AN : l'id n'est plus
+// forcé, la normalisation (ereignisNormalisieren, même règle que zwilling_ereignis_melden) donne l'id du serveur → un seul fait.
+// AUS (livrée) : l'id d'hier, à l'octet. Fiche docs/schalter/concept-v2-auftrag-ein-fakt-1219.md.
+export const V2_AUFTRAG_EIN_FAKT_SCHALTER = "concept:v2_auftrag_ein_fakt_1219";
+export const auftragEinFaktAn = () => { try { return schalterAn(V2_AUFTRAG_EIN_FAKT_SCHALTER) === true; } catch { return false; } };
 
 /** Qui lit quoi. Rechnung : profils Geld seulement. Auftrag geändert : les profils qui réagissent (ereignisse.js, sperrpause) + chefin. */
 export const RECHNUNG_LESER = GELD_PROFILE;
@@ -86,7 +92,7 @@ export function rechnungEreignisse({ rechnungen = [], zuordnungen = [], baustell
  * version de la commande. Un événement par projet : la dernière version (1 + nombre de Nachträge genehmigt), ce qui a changé,
  * le moment. Sans montant, sans nom, sans notiz.
  */
-export function auftragEreignisse({ nachtraege = [], verlauf = [] } = {}) {
+export function auftragEreignisse({ nachtraege = [], verlauf = [], einFakt = auftragEinFaktAn() } = {}) {
   const nt = new Map((Array.isArray(nachtraege) ? nachtraege : []).filter((n) => n && txt(n.id) && txt(n.projekt_id)).map((n) => [txt(n.id), n]));
   const jeProjekt = new Map();
   const zeilen = (Array.isArray(verlauf) ? verlauf : []).filter((v) => v && txt(v.nach_status) === "genehmigt" && nt.has(txt(v.nachtrag_id)))
@@ -104,7 +110,7 @@ export function auftragEreignisse({ nachtraege = [], verlauf = [] } = {}) {
   const out = [];
   for (const pid of [...jeProjekt.keys()].sort()) {
     const p = jeProjekt.get(pid);
-    out.push(ereignisNormalisieren({ typ: "auftrag_geaendert", id: `ereignis:auftrag_geaendert:projekt:${pid}`, objektArt: "projekt", objektRef: pid,
+    out.push(ereignisNormalisieren({ typ: "auftrag_geaendert", ...(einFakt ? {} : { id: `ereignis:auftrag_geaendert:projekt:${pid}` }), objektArt: "projekt", objektRef: pid,
       version: 1 + p.nachtraege.size, aenderung: [...p.aenderung].sort(), zeit: p.zeit, kanal: "lesen",
       text: `Auftrag geändert: ${p.nachtraege.size} genehmigte${p.nachtraege.size === 1 ? "r" : ""} ${p.nachtraege.size === 1 ? "Nachtrag" : "Nachträge"}` }));
   }
