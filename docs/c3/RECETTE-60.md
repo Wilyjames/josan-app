@@ -5,7 +5,7 @@
 > (`paie-garde.wache.mjs`, branche reprise/c-paie-scripts-1219 @ 6389f71fe3 ; chaque fichier : « [wache] n lectures, 0 paie »).
 > Contrôle des chemins : `node scripts/c3-recette60/pruefen.mjs` (contre-épreuve : `--gegenprobe`).
 
-- Essai testé : `8e293b7b21` (tête de origin/reprise/pose-1218-n-essai, fusionnée sur c3/recette60-1219) · bancs lancés le 19.12.2026 de 11:33 à 11:58 UTC (tête 649ab85b4b = essai 8e293b7b21 + c3/fiches-1219 + ce lot)
+- Essai testé : `8e293b7b21` (tête de origin/reprise/pose-1218-n-essai, fusionnée sur c3/recette60-1219) · bancs lancés le 19.12.2026 de 11:25:59 à 11:45:41 UTC (relevé date -u ; tête 649ab85b4b = essai 8e293b7b21 + c3/fiches-1219 + ce lot)
 - Source des cas : concept V2 l.1354-1436 (`docs/plan-1217/coord-compte1/controle/concept-v2.md`) ; énoncés courts de `src/modules/v2/recette/katalog.js`.
 - Bancs trouvés par `git grep` des identifiants R01…R60 (titres de tests), hors paie ; faux amis (R10/R13… d'autres numérotations : agenten-axe-*, t38-1112, s5-audit, be-2409, relecture-m, concept-reste-1213) écartés.
 - Règle : **vert** = tous les tests qui portent l'identifiant passent en UTC ET à Berlin ; **rouge** = au moins un test échoue ;
