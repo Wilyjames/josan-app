@@ -222,3 +222,14 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
   ② **prod e975655dc8 dans l'essai** : 22 fichiers en conflit, dont tout le Planspiel. Le hotfix de la prod se heurte à VISUEL/A62 de PLANSPIEL-3 cles-essai-2. Il faut une branche de fusion prod→essai, faite par PLANSPIEL-3 pour le Planspiel et par SELBST pour V2Ueberwachung.jsx. C'est le premier préalable de la pose n.
   ③ C 1219c contre PAIE_NAME de RECETTE, dans lot6-konvergenz-1218.test.js : C doit rebaser sur 8fcecb0ac3.
   planspiel-1215-sicherheit dépasse 28 min sur l'essai : PLANSPIEL-3 doit le mesurer.
+- **B, essai pose n, NOUVELLE TÊTE 3bacf4b2ad** :
+  - **44 PRÊT du compte 2 posés** (37 sans conflit, 7 avec conflit c2-cles-2bis/fichenIndex résolu par union, 85 clés).
+  - Les 20 garde-fous qui perdent des lignes deviennent tous plus stricts (/lohn/i). Aucun filtre affaibli.
+  - 5 NON posés (conflit de fond, rebase sur 3bacf4b2ad à demander) :
+    - vsk-r45-r58-1219 6659768ea0 (v2/pilot/plan.js) ;
+    - heute-zuerst-reste-1219 b3873747aa ;
+    - prevision-glossaire-1219b bbafdb85fb ;
+    - rouges-droits-1219 92b939dfd7 (prognoseEcht.js) ;
+    - wache-transitif-1219 5be759e566.
+  - À trancher : 4d09c673c0 (constats-repli-1219-c) est entré comme ancêtre de -d 875a9075fe. Ma recommandation : l'accepter, car -d le contient et le remplace.
+  - Les 57 bancs touchés n'ont PAS de résultat, B étant arrêté.
