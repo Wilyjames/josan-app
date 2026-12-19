@@ -1,7 +1,7 @@
 # concept:v2_prognose_echt_1219 — V2 · §13.4 auf den echten Daten: gespeicherte Prognosen, Horizont, Fälligkeit (compte 2, I166b)
 
 **Clé** : `read_from["concept:v2_prognose_echt_1219"] = "an"` — livrée **AUS**. Agit seulement avec `concept:v2_echte_daten_1217` AN.
-Lue par le client seulement (`src/modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js`, `prognoseEchtAn` : « an » strict, ET `concept:v2_echte_daten_1217` « an » strict).
+Lue par le client seulement (`src/modules/v2/ansicht/prognose134/prognoseEcht.js`, `prognoseEchtAn` : « an » strict, ET `concept:v2_echte_daten_1217` « an » strict).
 
 **Profil** : Geschäftsführung und Administrator (Recht sonder.vollzugriff; ohne Rollentabelle: chefin, master). Mitarbeiter, Lohn und alle anderen Profile: es wird nichts gelesen.
 
@@ -32,6 +32,6 @@ existante, compte 1) : sans elle, l'écran dit honnêtement « keine Prognose ge
 **Rückweg** : remettre la clé à « aus » (`read_from["concept:v2_prognose_echt_1219"] = "aus"`) : `prognoseEchtLesen` rend `{ aus: true }`
 sans toucher le client, `PrognoseEcht` ne rend rien. Aucun hôte ne monte l'écran : l'app est identique, à l'octet. En base : rien n'a été
 écrit, aucune migration, rien à défaire (`n3_prognose_ist` reste telle quelle). Retrait complet : supprimer
-`gedaechtnis/lesen/prognose134/`, `ansicht/prognose134/` et leur banc.
+`ansicht/prognose134/` (lecteur et écran) et son banc.
 
 Banc : `src/__tests__/c2-prevision-glossaire-1219/prognose-echt-1219.test.jsx` (UTC et Berlin, Kopie forcée → rouge). Rapport : `docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md`.

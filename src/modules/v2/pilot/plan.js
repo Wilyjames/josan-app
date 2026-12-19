@@ -37,6 +37,7 @@ const MITARBEITER = Object.freeze([]);                          // nur Mitarbeit
 export const MANUELL = Object.freeze([
   Object.freeze({ key: "concept:v2_auftrag_ein_fakt_1219", warum: "Auftrag geändert: ein Fakt mit dem Server (A17) — Projekte manuell" }),
   Object.freeze({ key: "concept:v2_projekte_deckel_1219", warum: "Zulässigkeit: höchstens 2 Projekte (A14) — Projekte manuell" }),
+  Object.freeze({ key: "concept:v2_rechnungen_echt_1219", warum: "Zahlungen und Rechnungen (R25, Geld) — Projekte manuell, schaltet sich nicht automatisch ein (COORD 19.12, A22)" }),
 ]);
 
 /** Les cinq phases du concept 17.3, dans l'ordre. `weiter` = le critère de poursuite, mot pour mot traduit. */
@@ -137,6 +138,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_steuerung_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Zwilling-Steuerung: vier Wege" },
   { key: "concept:v2_bestaetigung_verantwortlich_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Verantwortlicher je Zusage, „ohne Antwort“" },
   { key: "concept:v2_fristen_fragil_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen und Fragilität (8.3, 8.4)" },   // QUELLEN #220 final : fiche 45c5595f86 (écran sous Krise, comme bestaetigung_verantwortlich) — à confirmer compte 2
+  { key: "concept:v2_fristen_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen auf echten Daten (nur mit fristen_fragil)" },   // I150i compte 2 : fiche concept-v2-fristen-echt-1219.md ; sans effet tant que fristen_fragil reste AUS
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },

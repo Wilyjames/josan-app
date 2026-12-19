@@ -1,0 +1,185 @@
+diff --git a/scripts/v10/lauf4/basis-tabelle.mjs b/scripts/v10/lauf4/basis-tabelle.mjs
+index 860595039c..fb33373bf2 100644
+--- a/scripts/v10/lauf4/basis-tabelle.mjs
++++ b/scripts/v10/lauf4/basis-tabelle.mjs
+@@ -50,6 +50,7 @@
+ import { readFileSync, existsSync } from "node:fs";
+ import { dirname, resolve as pfadAuf } from "node:path";
+ import { RACINE } from "./geste-schema.mjs";
++import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
+ 
+ /** L'unique table de l'app (src/supabase.js:183) et sa colonne de clef. */
+ export const TABELLE = "app_state";
+@@ -58,14 +59,27 @@ export const SPALTE = "key";
+ const TEXT = new Map();
+ const lies = (datei) => {
+   const p = datei.startsWith("/") ? datei : pfadAuf(RACINE, datei);
+-  if (!TEXT.has(p)) TEXT.set(p, existsSync(p) ? readFileSync(p, "utf8") : null);
++  if (!TEXT.has(p)) TEXT.set(p, !istPaie(p) && existsSync(p) ? readFileSync(p, "utf8") : null);   // I154l
+   return TEXT.get(p);
+ };
+ 
+ const KONST = new Map();
++// I154l (compte 2) — INSTANTANÉ FIGÉ des constantes de clef que des portes HORS paie importent d'un fichier de PAIE.
++// Le fichier de paie n'est jamais lu (istPaie, avant lecture) ; la valeur vient des drehbuch/*.kontrolle.json
++// versionnés (basis.filter « eq.app:stammdaten » de funktionenRepository, mitarbeiterRepository…). Si un import
++// de paie demande une autre constante, elle manque : basisFuer le dit (« aucune écriture… »), rien n'est deviné.
++export const PAIE_KONSTANTEN = Object.freeze({
++  "src/lib/lohnsaetze.js": Object.freeze({ STAMMDATEN_KEY: "app:stammdaten" }),
++});
++const relativ = (datei) => { const p = datei.startsWith("/") ? datei : pfadAuf(RACINE, datei); return (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/"); };
+ /** Les constantes de clef d'un fichier, et celles qu'il importe. */
+ export function konstanten(datei) {
+   if (KONST.has(datei)) return KONST.get(datei);
++  if (istPaie(datei)) {                                  // I154l : la paie n'est pas lue, sa part est figée
++    const m = new Map(Object.entries(PAIE_KONSTANTEN[relativ(datei)] || {}));
++    KONST.set(datei, m);
++    return m;
++  }
+   const t = lies(datei) || "";
+   const m = new Map();
+   KONST.set(datei, m);                                   // avant la récursion : pas de boucle
+diff --git a/scripts/v10/lauf4/code-anker.mjs b/scripts/v10/lauf4/code-anker.mjs
+index 92579f92c2..d949621744 100644
+--- a/scripts/v10/lauf4/code-anker.mjs
++++ b/scripts/v10/lauf4/code-anker.mjs
+@@ -29,6 +29,8 @@
+ import { readdirSync, readFileSync, existsSync } from "node:fs";
+ import { join } from "node:path";
+ import { RACINE } from "./geste-schema.mjs";
++import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
++const { anker: PAIE_ANKER, fuellen: PAIE_FUELLEN } = JSON.parse(readFileSync(join(RACINE, "scripts", "c2-gate-sweep", "code-anker.paie-gesperrt.json"), "utf8"));
+ 
+ const RE = /data-(?:anker|testid)="([^"]+)"/g;
+ // 13.10.2026 — TROIS FAÇONS DE POSER UNE ANCRE, ET LE RELEVÉ N'EN VOYAIT QU'UNE.
+@@ -309,6 +311,7 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
+   const sammle = (d) => {
+     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+       const p = join(d, e.name);
++      if (istPaie(p)) continue;   // I154l
+       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) sammle(p); continue; }
+       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
+       const text = readFileSync(p, "utf8");
+@@ -355,6 +358,7 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
+   const gehe = (d) => {
+     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+       const p = join(d, e.name);
++      if (istPaie(p)) continue;   // I154l
+       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
+       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
+       const text = readFileSync(p, "utf8");
+@@ -445,6 +449,10 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
+     }
+   };
+   if (existsSync(wurzel)) gehe(wurzel);
++  // I154l : les ancres posées dans un fichier de PAIE ne sont plus relevées (saut avant lecture) ; leur lieu vient
++  // de l'instantané figé (scripts/c2-gate-sweep/code-anker.paie-gesperrt.json, tiré des drehbuch versionnés).
++  if (wurzel === join(RACINE, "src")) for (const [name, ort] of Object.entries(PAIE_ANKER)) { treffer.set(name, ort); herkunft.set(name, "attribut"); }
++  if (wurzel === join(RACINE, "src")) for (const [name, ort] of Object.entries(PAIE_FUELLEN)) if (!treffer.has(name)) { treffer.set(name, ort); herkunft.set(name, "attribut"); }
+   if (wurzel === join(RACINE, "src")) { RELEVE = treffer; HERKUNFT = herkunft; }
+   return treffer;
+ }
+@@ -475,6 +483,7 @@ function imQuelltext(pruefer, wurzel = join(RACINE, "src")) {
+     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+       if (treffer) return;
+       const p = join(d, e.name);
++      if (istPaie(p)) continue;   // I154l
+       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
+       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
+       const zeilen = readFileSync(p, "utf8").split("\n");
+@@ -547,6 +556,7 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
+     const genannt = [...n.matchAll(/\[data-anker="([^"]+)"\]/g)].map((m) => m[1]);
+     const litteral = (k, wort) => {
+       const datei = String(C.get(k) || "").split(":")[0];
++      if (istPaie(datei)) return false;   // I154l
+       try { return new RegExp(`["'\`]${wort}["'\`]`).test(readFileSync(join(RACINE, datei), "utf8")); } catch { return false; }
+     };
+     const praefix = (x) => [...C.keys()].find((k) => k.endsWith("-") && x.startsWith(k) && /^[a-z0-9]+$/.test(x.slice(k.length)) && litteral(k, x.slice(k.length)));
+diff --git a/scripts/v10/lauf4/kontrollen.mjs b/scripts/v10/lauf4/kontrollen.mjs
+index 2f2ba6a326..c497b7282a 100644
+--- a/scripts/v10/lauf4/kontrollen.mjs
++++ b/scripts/v10/lauf4/kontrollen.mjs
+@@ -48,6 +48,8 @@ import { basisFuer } from "./basis-tabelle.mjs";
+ import { ankerPruefen, codeAnker } from "./code-anker.mjs";
+ import * as ROLLEN from "../../../src/lib/roles.js";
+ import { lesungGesten } from "./lesungen.mjs";
++import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
++import { porteVon } from "../../c2-gate-sweep/lauf4-paie-gesperrt.mjs";
+ 
+ export const SWEEP_PFAD = join(RACINE, "src", "diagnose", "gate-sweep.json");
+ export const QUELLE = "kontrolle";
+@@ -1968,6 +1970,20 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD,
+   //  portes d'écriture, et c'est le juge qui nommera les onze s'il trouve un
+   //  défaut. Ni `nach` ni producteur : une lecture ne dépend d'aucun geste.
+   for (const g of lesungGesten(sweep)) (aus[g.tag] ??= []).push(g);
++  // I154l (compte 2) — LES GESTES DES PORTES DE PAIE SONT FIGÉS. Leur fichier n'est plus lu (istPaie, avant lecture) :
++  //  ce que kontrollen en tirait (« still: [...] », basis, ancre) viendrait vide. Ils sont repris à l'identique de
++  //  l'instantané (scripts/c2-gate-sweep/kontrollen.paie-gesperrt.json, tiré des drehbuch versionnés). Un geste de
++  //  paie sans instantané est une faute (bericht.paieOhneSperre), jamais un geste deviné.
++  bericht.paieOhneSperre = [];
++  {
++    const paie = new Set(sweep.tore.filter((t) => istPaie(t.datei || "")).map((t) => t.porte));
++    const gesperrt = JSON.parse(readFileSync(join(RACINE, "scripts", "c2-gate-sweep", "kontrollen.paie-gesperrt.json"), "utf8")).gesten;
++    for (const tag of Object.keys(aus)) aus[tag] = aus[tag].map((g) => {
++      if (!paie.has(porteVon(g.id))) return g;
++      if (!gesperrt[g.id]) { bericht.paieOhneSperre.push(g.id); return g; }
++      return gesperrt[g.id];
++    });
++  }
+   // l'heure a pu bouger : on re-trie chaque jour pour que le fichier reste lisible
+   for (const tag of Object.keys(aus)) {
+     const idx = new Map(aus[tag].map((g, i) => [g.id, i]));
+@@ -2693,7 +2709,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && pro
+   if (bericht.lesenRemapVerfehlt.length) process.exitCode = 1;
+   console.log(`LAUF 4 · kontrollen : ${n} gestes sur ${Object.keys(tage).length} jours ; ${fehler.length} faute(s) de schéma ; ${abw.length} fichier(s) ${pruefen ? "à régénérer" : "réécrit(s)"}.`);
+   for (const [k, v] of Object.entries(bericht)) if (Array.isArray(v) && v.length) console.log(`  ${k} : ${v.length}`);
+-  process.exit(fehler.length || (pruefen && abw.length) || bericht.fehlendeFakten.length ? 1 : 0);
++  process.exit(fehler.length || (pruefen && abw.length) || bericht.fehlendeFakten.length || (bericht.paieOhneSperre || []).length ? 1 : 0);
+ }
+ 
+ // ============================================================
+@@ -2729,7 +2745,7 @@ function stilleTuer(t) {
+   const datei = String(t.datei).replace(/:\d+$/, "");
+   if (!cache.has(datei)) {
+     let src = "";
+-    try { src = readFileSync(join(RACINE, datei), "utf8"); } catch { src = ""; }
++    if (!istPaie(datei)) try { src = readFileSync(join(RACINE, datei), "utf8"); } catch { src = ""; }   // I154l
+     const namen = new Set();
+     for (const m of src.matchAll(/\bstill:\s*\[([^\]]*)\]/g)) for (const n of m[1].matchAll(/["']([A-Za-z0-9_]+)["']/g)) namen.add(n[1]);
+     cache.set(datei, namen);
+diff --git a/scripts/v10/lauf4/leser-anker.mjs b/scripts/v10/lauf4/leser-anker.mjs
+index fa2bd4c669..1986b91f25 100644
+--- a/scripts/v10/lauf4/leser-anker.mjs
++++ b/scripts/v10/lauf4/leser-anker.mjs
+@@ -40,6 +40,7 @@ import { join, dirname, posix, basename } from "node:path";
+ import { RACINE, liesDrehbuch } from "./geste-schema.mjs";
+ import { ankerPruefen, codeAnker, ankerHerkunft, sonderZiel } from "./code-anker.mjs";
+ import { kopfAufloesen } from "./ecran/schirmnamen.mjs";
++import { istPaie } from "../../lib/paie-pfad.mjs";   // I154l : la paie est sautée AVANT lecture
+ 
+ export const LOTS_K7 = Object.freeze(["woche3", "stoerung"]);
+ export const TABELLE_DATEI = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7.json");
+@@ -87,6 +88,7 @@ export function leseBaum(racine = RACINE) {
+   const gehe = (d) => {
+     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+       const p = join(d, e.name);
++      if (istPaie(p)) continue;   // I154l
+       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
+       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
+       const kurz = p.slice(racine.length + 1).split("\\").join("/");
+@@ -449,6 +451,7 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
+     const i = String(g.ort).lastIndexOf(":");
+     const datei = String(g.ort).slice(0, i);
+     let Z;
++    if (istPaie(datei)) { fehler.push(`${nom} : ancre dans un fichier de paie, non lu (I154l)`); return null; }
+     try { Z = readFileSync(join(RACINE, datei), "utf8").split("\n"); }
+     catch { fehler.push(`${nom} : RÉGRESSION — ${datei} n'existe plus`); return null; }
+     const passt = (l) => l.includes(g.praefix) && /data-(?:anker|testid|geste)=\{/.test(l);
+@@ -479,6 +482,7 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
+       const i = String(ort).lastIndexOf(":");
+       const datei = String(ort).slice(0, i);
+       try {
++        if (istPaie(datei)) throw new Error("paie (I154l)");
+         const Z = readFileSync(join(RACINE, datei), "utf8").split("\n");
+         const zl = Number(String(ort).slice(i + 1));
+         if (test(Z[zl - 1] || "")) return { ort, derive: null };

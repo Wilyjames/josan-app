@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · ANSICHT · prognose134/PrognoseEcht.jsx (compte 2, I166b) — ce que montre le lecteur réel du concept §13.4
-//  (gedaechtnis/lesen/prognose134/prognoseEcht.js : la table n3_prognose_ist). Même forme que repli22/Repli22Echt.jsx (I166) :
+//  (ansicht/prognose134/prognoseEcht.js : la table n3_prognose_ist). Même forme que repli22/Repli22Echt.jsx (I166) :
 //  la phrase réelle, les KW, les horizons, l'état de la source. Source illisible → « nicht gelesen » ; jamais la Kopie.
 //  Clé AUS : `r.aus` → rien rendu. Monté par aucun hôte (pose = choix du compte 1) : app identique à l'octet.
 //  Profil sans droit (Mitarbeiter compris) : la phrase « Keine Berechtigung », rien d'autre.

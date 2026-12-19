@@ -15,7 +15,7 @@ Paie : jamais ouverte. Le seul fichier de la liste paie rencontré est `src/lib/
 
 ## 2. Ajouté : le lecteur réel §13.4
 
-- Lecteur : `src/modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js` (`prognoseEchtLesen`, pur : `prognosenBewerten`).
+- Lecteur : `src/modules/v2/ansicht/prognose134/prognoseEcht.js` (`prognoseEchtLesen`, pur : `prognosenBewerten`).
 - Écran : `src/modules/v2/ansicht/prognose134/PrognoseEcht.jsx`, monté par aucun hôte. Aucun fichier épinglé n'est touché.
 - Clé : `concept:v2_prognose_echt_1219`, **AUS**. Le lecteur n'agit qu'avec cette clé « an » ET `concept:v2_echte_daten_1217` « an ».
   Fiche : `docs/schalter/concept-v2-prognose-echt-1219.md`. Inventaire `c2-cles-2bis-1219.test.js` : la version de la TÊTE a été

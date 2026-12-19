@@ -13,7 +13,8 @@ import { zugangC1An } from "./schalter.js";
 export const ZUGANG_C1_CSS = `.v2l-kette{list-style:none;margin:0;padding:0}
 @media (max-width:37.5em),(pointer:coarse){
 :root .v2e :is(button,summary,[role=button]){min-height:2.75rem;min-width:2.75rem}
-}`;
+}
+@media (pointer:coarse){.v2e .v2e-knopf[data-klein],.v2e button.v2e-vd,.v2e .v2e-wahl button,.v2e .v2k-zeit button{min-height:2.75rem}}`;
 
 /** Lage voll : la liste « Kette der Stunde » portait son reset en style en ligne (« padding: 0px ») ; clé AN → la classe
  *  (.v2l-kette ci-dessus) le porte, plus de px en ligne. Clé AUS → l'objet d'avant, à l'octet. */
