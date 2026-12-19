@@ -13,7 +13,8 @@
 //   Garde : toute sortie vient d'un fichier connu du compte 1 ou de la liste A, et tombe dans un tuyau connu. Une sortie
 //       nouvelle est ROUGE tout de suite. Aucun seuil, aucune exclusion : les listes ne peuvent que rétrécir.
 import { describe, it, expect } from "vitest";
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { reinheitJsx } from "./_reinheitJsx.js";
 
@@ -74,6 +75,11 @@ const C1_OFFEN = new Set([
 // I135 : tuyaux du compte 1 coupés sur la tête (0 écran) — cas passés en `it`.
 const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js"]);
 
+// I135 · la classification, utilisée par les cas réels ET par la contre-épreuve (une seule règle) :
+//   · inconnuesVon : sorties dont la source n'est ni dans QUELLEN_C1, ni dans C2_PATCH, ni dans C1_NEU (chemins EXACTS) ;
+//   · artDesFalls : `it` pour tout écran, `it.fails` SEULEMENT pour un chemin exact de A_OFFEN ou de C1_OFFEN.
+const inconnuesVon = (liste, relF = rel) => [...new Set(liste.filter((a) => !QUELLEN_C1.has(relF(a.von)) && !C2_PATCH.has(relF(a.von)) && !C1_NEU.has(relF(a.von))).map((a) => `${relF(a.von)} → ${relF(a.nach)}`))];
+const artDesFalls = (r) => (A_OFFEN.has(r) ? "fails:A" : C1_OFFEN.has(r) ? "fails:C1" : "it");
 const LISTE = ecrans(V2).map((f) => ({ f, r: rel(f), aus: reinheitJsx(f, V2).ausgaenge }));
 const sorties = LISTE.flatMap((e) => e.aus.map((a) => ({ ...a, ecran: e.r })));
 const c1 = sorties.filter((a) => QUELLEN_C1.has(rel(a.von)));
@@ -84,8 +90,7 @@ describe("V2 · écrans .jsx sans paie, même transitivement (concept 16.1 · r�
     for (const a of sorties) expect(/lohn|woche\.js$|vertretungQuelle|AbwesenheitenView/.test(rel(a.kette.at(-1))), rel(a.kette.at(-1))).toBe(true);
   });
   it("garde : chaque sortie vient du compte 1 connu ou de la liste A, et tombe dans un tuyau connu", () => {
-    const inconnues = sorties.filter((a) => !QUELLEN_C1.has(rel(a.von)) && !C2_PATCH.has(rel(a.von)) && !C1_NEU.has(rel(a.von))).map((a) => `${rel(a.von)} → ${rel(a.nach)}`);
-    expect([...new Set(inconnues)]).toEqual([]);
+    expect(inconnuesVon(sorties)).toEqual([]);
     expect([...new Set(c1.filter((a) => tuyau(a) === "?").map((a) => `${rel(a.von)} → ${rel(a.nach)} ⇒ ${letzte(a)}`))]).toEqual([]);
     // I135 : C1_OFFEN = exactement les écrans qu'une source C1_NEU atteint (ni plus, ni moins) ; chaque source C1_NEU a encore une sortie
     expect([...new Set(sorties.filter((a) => C1_NEU.has(rel(a.von))).map((a) => a.ecran))].sort()).toEqual([...C1_OFFEN].sort());
@@ -96,8 +101,9 @@ describe("V2 · écrans .jsx sans paie, même transitivement (concept 16.1 · r�
 describe("A · compte 2 : aucune sortie posée par un fichier du compte 2", () => {
   for (const { r, aus } of LISTE) {
     const c2 = () => [...new Set(aus.filter((a) => !QUELLEN_C1.has(rel(a.von))).map((a) => `${rel(a.von)} → ${rel(a.nach)}`))];
-    if (A_OFFEN.has(r)) it.fails(`${r} · attend le patch paie-jsx (faulKarte / supabaseKarte, inscription compte 1)`, () => { expect(c2()).toEqual([]); });
-    else if (C1_OFFEN.has(r)) it.fails(`${r} · attend le patch keine-paie-jsx (source C1_NEU, inscription compte 1)`, () => { expect(c2()).toEqual([]); });
+    const art = artDesFalls(r);
+    if (art === "fails:A") it.fails(`${r} · attend le patch paie-jsx (faulKarte / supabaseKarte, inscription compte 1)`, () => { expect(c2()).toEqual([]); });
+    else if (art === "fails:C1") it.fails(`${r} · attend le patch keine-paie-jsx (source C1_NEU, inscription compte 1)`, () => { expect(c2()).toEqual([]); });
     else it(r, () => { expect(c2()).toEqual([]); });
   }
 });
@@ -109,4 +115,29 @@ describe("B · compte 1 : un cas par tuyau (rouge attendu tant qu'il n'est pas c
       expect(c1.filter((a) => tuyau(a) === nom).map((a) => `${rel(a.von)} → ${rel(a.nach)}`)).toEqual([]);
     });
   }
+});
+
+describe("I135 · contre-épreuve : aucune garde affaiblie", () => {
+  it("chaque it.fails nomme UN chemin exact (A_OFFEN, C1_OFFEN : des fichiers .jsx qui existent) ; C1_NEU : des fichiers qui existent", () => {
+    const da = new Set(LISTE.map((e) => e.r));
+    for (const r of [...A_OFFEN, ...C1_OFFEN]) { expect(r, r).toMatch(/^modules\/v2\/[\w/.-]+\.(jsx|tsx)$/); expect(da.has(r), r).toBe(true); }
+    for (const q of C1_NEU.keys()) expect(statSync(resolve(SRC, q)).isFile(), q).toBe(true);
+  });
+  it("un NOUVEAU .jsx qui atteint la paie reste ROUGE (cas `it`, garde rouge), même à côté d'une entrée des listes", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "i135-"));
+    try {
+      const v2 = join(tmp, "src/modules/v2");
+      // faux chemin de paie (fichier vide créé ici, aucun contenu réel ; reconnu par son NOM, jamais ouvert)
+      mkdirSync(join(tmp, "src/lib"), { recursive: true }); writeFileSync(join(tmp, "src/lib/lohnZeugeI135.js"), "");
+      mkdirSync(join(v2, "ansicht/pilot"), { recursive: true });
+      writeFileSync(join(v2, "ansicht/pilot/V2PilotNeu.jsx"), 'import { x } from "../../../../lib/lohnZeugeI135.js";\nexport const N = () => x;\n');
+      const relT = (p) => p.slice(join(tmp, "src").length + 1);
+      const aus = reinheitJsx(join(v2, "ansicht/pilot/V2PilotNeu.jsx"), v2).ausgaenge;
+      expect(aus.map((a) => relT(a.nach))).toEqual(["lib/lohnZeugeI135.js"]);
+      expect(inconnuesVon(aus, relT)).toEqual(["modules/v2/ansicht/pilot/V2PilotNeu.jsx → lib/lohnZeugeI135.js"]);
+      expect(artDesFalls("modules/v2/ansicht/pilot/V2PilotNeu.jsx")).toBe("it");
+      // un voisin d'une entrée (même nom, autre extension ou autre dossier) n'est pas couvert non plus
+      for (const r of ["modules/v2/ansicht/pilot/V2Pilot.tsx", "modules/v2/ansicht/pilot/x/V2Pilot.jsx", "modules/v2/ansicht/zweiter/V2ZweiterNeu.jsx"]) expect(artDesFalls(r), r).toBe("it");
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+  });
 });
