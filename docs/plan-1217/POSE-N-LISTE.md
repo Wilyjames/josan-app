@@ -72,7 +72,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 64 | reprise/planspiel2-abdeckung-haeuser-1218 | d64fed23ef | PLANSPIEL-2 | outil innen-abdeckung (maisons du canevas) |
 | 65 | reprise/mz-ios-pdf-1218 | f93bf79dc8 | MZ | AUSSI POSE M (pdf.js iOS + BroadcastChannel) |
 | 66 | reprise/v2-mz-ba1-garde-1218 | 88ff55f7b8 | MZ | garde B-A1 (avec 21 audit104) |
-| 67 | reprise/quellen-innen-quellen-1218 | b8b40b0294 (WIP) | QUELLEN | 11 sources + tampons Zentrale/Quartiere + fix:planspiel_null_1218 |
+| 67 | reprise/quellen-innen-quellen-1218 | 0638a43359 PRÊT | QUELLEN | 11 sources + tampons Zentrale/Quartiere + fix:planspiel_null_1218 |
 
 ## Compte 2
 Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie vert (c2-relecture 9e4af07e67 obligatoire dans la chaîne). Rouges ouverts c2 : chiffres-einsatz (useC2Quellen.js 143 lignes), t12 (ETAT-CIBLE chat_ereignis_1219), zeit (useC2Quellen hôte non nommé), pilot-173-174, maxalter-band-1219, sicht-1218 (pris par C2-ROUGES-POSE-N) ; warum-dossier-aus-1218 (F53) + warum-fahrten-1218 (F54) + ereignisse-r10-pglite (F55).
@@ -98,3 +98,11 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 86 | POSE-N-DELTA-C2 ⑤ c2-168-appelant (fiche neuberechnen_1219) | 1e0c4e75f3 | compte 2 → B | règle A37(1) ; dans le delta c2 que B prend |
 | 87 | mz-schirm-vide (FallEinheiten/FallNacht dans VIDE_PAR_DESSEIN, banc seul) | a011ba5ea6 | MZ | |
 | 88 | planspiel3-a32 (écran Zweite Verantwortung, clé v2audit:k1_zweiter_1218) | be1e8b1155 | PLANSPIEL-3 | |
+| 89 | planspiel ZEIT (curseur KW = Zeitregler, clé planspiel:zeit_1218) | dc0931a134 | PLANSPIEL | sur MONTAGES 563590a25b (62) |
+| 90 | raccord A44 (garde rückgängig = miroir serveur zwilling_regler_garde) | d2211dd0b6 | RACCORD | |
+| 91 | raccord A36 (fiche audit16 : Empfehlung aus) | 9ffa4fd3f6 | RACCORD | |
+| 92 | dossier A30 (glossaire corrigé + volet Begriffe, clé concept:v2_glossar_1219) | 9855818ce0 | DOSSIER | |
+| 93 | mz-schnell-n (groupe geteilt-mz, interrupteur build VITE_PERF_MZ_SCHNELL_1218) | 1629017257 (WIP, chiffres à venir) | MZ | |
+| 94 | c-lage-null (V2LageVoll.jsx:30 garde null) | 26298b1683 | C | |
+| 95 | c-fichen-2 (6 fiches complétées, docs) | ceb89c8169 | C | |
+| 96 | dossier-lauf-leser (3 lecteurs ajoutés à LAUF_LESER, sicht-1218 vert) | 1105ac10f8 | DOSSIER | |

@@ -231,9 +231,12 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   sa définition — cause : import JSON de src/lib/fix403.js (fusion 27 rouges-403, premier rouge 8d6415a2ad) ; remède banc einSkript + .json
   en module JS → eb79ee2b76, 9/9 pose m et essai UTC+Berlin. A36 : fiche concept:v2_audit16_1218 « Empfehlung: aus » sur
   reprise/v2-raccord-audit16-1218 @9ffa4fd3f6.
+- 19.12 01:38 UTC : A44 PRÊT reprise/raccord-zwei-tabs-c1-1218 @d2211dd0b6 — garde client rueckRecht.js (règle zwilling_regler_garde :
+  profils de bureau), « Nur für das Büro … » sans code, 42501 → kein_recht ; banc rueck-recht-a44 9/9 (3 rouges sans) UTC+Berlin, voisins verts,
+  build 156 assets 0 hôte. F12 (question COORD) : répondu, classé par COORD.
 
 ## PRÉSENT
-- C2-PATCHS-JS PRÊT envoyé (eb79ee2b76 + 03b e3cd0ff9a9) ; A36 fait ; A44 : contenu non reçu.
+- C2-PATCHS-JS (eb79ee2b76), A36 (9ffa4fd3f6), A44 (d2211dd0b6) PRÊTS ; en attente d'ordre.
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
