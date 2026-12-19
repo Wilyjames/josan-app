@@ -260,3 +260,4 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
   - Fahrzeugakte : vert, avec réserve.
   - Plan-Wirkung : non conclu.
 - **Pas encore confirmés arrêtés** : B, V2, PLANSPIEL. QUELLEN est arrêté : sa chasse Planspiel en prod est à relancer, voir ETAT-QUELLEN-1219.md. Les relais détaillés sont dans etat/P.md et etat/PLANSPIEL-3.md.
+- **V2 : nouvelle tête reprise/v2-r2-fix-1219 @699a76064b**, qui remplace b46ec5a416. Elle contient la prod 9d0a695fed et 3 tests ré-épinglés : 113 fichiers verts en UTC+Berlin, build factice OK. **ATTENTION : elle ne contient PAS encore les corrections de la revue SELBST (§2.5, points 1, 2, 3, 4 et 6). Elle reste BLOQUÉE pour la prod** tant que ces corrections ne sont pas faites et repassées par MZ, TERRAIN klick-r2, QUELLEN et le delta SELBST. Pour le déploiement, il faudra aussi fusionner la prod e975655dc8.
