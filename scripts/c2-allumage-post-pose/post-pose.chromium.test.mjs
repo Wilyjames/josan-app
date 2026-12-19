@@ -41,9 +41,16 @@ const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
 const MIT_KLAUSEL = fs.existsSync(path.join(process.cwd(), "src/modules/maHeute/nurIch1219.js"));   // I157c : la clé unique est dans l'arbre ?
 // I157c : la branche fondue ne porte PAS fix:assistent_ma_abwesend_1219 (I151c) ; sans elle, « an-abwesend » = PROD et « an-beide »
 // = « an-nur-id ». Les attentes propres à cette clé (le motif, et le « tout corrigé » des deux ensemble) ne valent que si elle est là.
-// I157e (C1 07:44Z, PAIE_NAME) : le git grep sur src/ exclut la paie par ses pathspecs (jamais lue, jamais affichée)
-const PAIE_AUSSCHLUSS = ["**/lohn*", "src/modules/lohn/**", "**/AbwesenheitenView.jsx", "**/woche.js", "**/vertretungQuelle.js", "**/lohnPruefung.js", "**/maLohnSicht.js"].map((g) => `:(exclude,glob,icase)${g}`);
-const MIT_ABWESEND = (() => { try { return execFileSync("git", ["grep", "-l", MA_ABWESEND, "--", "src", ...PAIE_AUSSCHLUSS], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() !== ""; } catch { return false; } })();
+// I157e (C1 07:44Z, PAIE_NAME) : le git grep sur src/ exclut la paie par les pathspecs PAIE_AUSSCHLUSS COMPLETS de
+// docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs (modèle a2fd8eddbf), les 9, avec en plus « icase » (comme PAIE_REGEL /i du
+// surveillant : LohnAusgleichHinweis.jsx est exclu aussi) et les dossiers src/__tests__/*lohn*/ ; la sortie repasse par PAIE_NAME, copié
+// tel quel du modèle à la tête 2b0364e542 (/i) — jamais lue, jamais affichée
+const PAIE_AUSSCHLUSS = [":(exclude,glob,icase)**/lohn*", ":(exclude,glob,icase)**/lohnsaetze*", ":(exclude,icase)src/modules/lohn", ":(exclude,glob,icase)src/lib/lohn*",
+  ":(exclude,glob,icase)**/AbwesenheitenView.jsx", ":(exclude,glob,icase)**/woche.js", ":(exclude,glob,icase)**/vertretungQuelle.js", ":(exclude,glob,icase)**/lohnPruefung.js",
+  ":(exclude,glob,icase)**/maLohnSicht.js", ":(exclude,glob,icase)src/__tests__/*lohn*/**",
+  ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":!src/lib/woche.js"];   // règle COORD2 11:39Z (plus stricte), ajoutée telle quelle
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const MIT_ABWESEND = (() => { try { return execFileSync("git", ["grep", "-l", MA_ABWESEND, "--", "src", ...PAIE_AUSSCHLUSS], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean).filter((f) => !PAIE_NAME.test(f)).length > 0; } catch { return false; } })();
 const REF_DATEI = path.join(HIER, "referenz-basis.json");
 const JOSAN = { "josan:wissen_voll_1213": "an", "josan:wissen_kette_1213": "an", "josan:katalog_ziel_1214": "an" };
 
