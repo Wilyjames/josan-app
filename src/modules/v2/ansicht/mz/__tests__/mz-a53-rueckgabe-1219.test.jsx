@@ -72,7 +72,7 @@ describe("A53-3 · §11 n° 28 résumé des décisions au retour", () => {
     expect(appels).toBe(0);
     const r = await mitEntscheidungen(antwort, { dienste });
     expect(r.vertretung.entscheidungen).toEqual({ ich: ICH, dossiers: DOSSIERS });
-    expect(appels).toBe(1);
+    expect(appels).toBe(2);   // A56 (b) : + zwilling_vertretung_bis_lesen
     karte({ [V2_A53_SCHALTER]: "an" });   // dossiers éteints : rien affirmé
     expect((await mitEntscheidungen(antwort, { dienste })).vertretung.entscheidungen).toEqual({ fehler: true });
   });

@@ -54,7 +54,14 @@ Lecture impossible (dossiers éteints, échec, compte inconnu) → « Entscheidu
 prise pendant la fenêtre pour mon propre profil compte aussi ; d'où « während der Vertretung », pas « für X ». Le côté titulaire
 (« Bei deiner Rückkehr bekommst du … zusammengefasst ») reste le texte d'hier : la lecture de la veille n'existe pas côté serveur.
 
+## Point 5 — A56 (b) : la fin réelle de la suppléance (contrat SELBST, migration 20261219620000)
+`a53/rueckgabeLesen.js` lit aussi `zwilling_vertretung_bis_lesen` (même porte posée hors v2) ; `mz/modell.js` (lignes existantes)
+et `a53/rueckgabe.js` (`rueckgabeWann`, `tagKurz`) : `bis` = jour du retour → « Rückgabe am Do 17.12. an X: … », l'échéance de la
+passation = début de ce jour ; `bis` null (absence > 62 jours) → « Rückgabe an X: Rückkehrtag offen: … », jamais une date inventée.
+Fonction non posée (42883), refusée (42501), échec ou profil sans ligne → « Rückgabe heute um 24 Uhr » (le texte d'hier).
+
 ## Banc
+`src/modules/v2/ansicht/mz/__tests__/mz-a56-bis-1219.test.jsx` (A56 b : AUS = hier ; bis → date ; null → offen ; non lu → hier ; repli 42883/42501).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-zahl-1219.test.jsx` (A53-4 : AUS = toute la liste ; AN sans champ = toute la liste ; AN = mon profil ; non lue = null).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-rueckgabe-1219.test.jsx` (n° 28 : AUS = hier même avec dossiers ; AN : mes décisions de la fenêtre, pas celles d'un autre, d'hier ni ouvertes ; « nicht gelesen » ; lecture AUS = aucun appel).
 `src/modules/v2/ansicht/mz/__tests__/mz-a53-e9-1219.test.jsx` (E-9 : AUS = hier même avec le champ ; AN sans champ = hier ; AN : filtre, « Alle », vide honnête ; migration = hier + un champ, inverse = hier).

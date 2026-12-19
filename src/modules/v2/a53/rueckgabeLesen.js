@@ -16,13 +16,14 @@ export function rueckgabeTorSetzen({ rpc = null, konto = null } = {}) { TOR = { 
 export async function mitEntscheidungen(antwort, { dienste = null, an = v2A53An } = {}) {
   const v = antwort && antwort.vertretung;
   if (!an() || !v || !Array.isArray(v.ich_vertrete) || !v.ich_vertrete.length) return antwort;
-  let ent;
+  let ent; let bis = null;
   try {
     const d = dienste || TOR;
     if (typeof d.rpc !== "function" || typeof d.konto !== "function") return { ...antwort, vertretung: { ...v, entscheidungen: { fehler: true } } };
     const ich = txt(await d.konto());
     const r = await dossierLesen(null, { rpc: d.rpc });
     ent = ich && r && r.lief && Array.isArray(r.dossiers) ? { ich, dossiers: r.dossiers } : { fehler: true };
+    try { const b = await d.rpc("zwilling_vertretung_bis_lesen", {}); bis = Array.isArray(b) ? b : null; } catch { bis = null; }   // A56 (b) : absente / refusée → null (texte d'hier)
   } catch { ent = { fehler: true }; }
-  return { ...antwort, vertretung: { ...v, entscheidungen: ent } };
+  return { ...antwort, vertretung: { ...v, entscheidungen: ent, ...(bis ? { bisListe: bis } : {}) } };
 }
