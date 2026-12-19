@@ -19,6 +19,7 @@
 //    X  : sans les exports par module                                     → rouge (export manquant)
 //    S  : shimMissingExports global remis                                 → rouge (le vrai export manquant neutre est caché)
 //    J  : bouchons remis dans le journal des REFUS                        → rouge (N REFUS ≠ 0)
+//    K : throw synchrone remis dans readdir / opendir à callback          → wache-rueckruf rouge (fdir / tinyglobby)
 // ============================================================
 import fs from "node:fs";
 
@@ -51,6 +52,8 @@ const BLOECKE = {
   ],
   S: [["const rollMit = (o) => ({ ...(o || {}), plugins: rollPlugins(o && o.plugins) });", "const rollMit = (o) => ({ ...(o || {}), shimMissingExports: true, plugins: rollPlugins(o && o.plugins) });"]],
   J: [["  bouchonZahl++;\n", '  bouchonZahl++; refusJournal("natif-bouchon", base, new Error(`garde native : paie bouchonnée (${base})`));\n']],
+  // K-TRAIN-5 22:40Z, banc src/__tests__/wache-rueckruf-1219.test.js : throw SYNCHRONE remis dans readdir / opendir à callback
+  K: [['for (const f of ["readdir", "opendir"]) fs[f] = mitRueckruf(fs[f], (d, opt) => pruefeListe(d, opt));', 'for (const f of ["readdir", "opendir"]) { const o = fs[f]; fs[f] = function (d, opt, ...r) { pruefeListe(d, opt); return o.call(this, d, opt, ...r); }; }']],
   T: [
     ["  if (PAIE_NAME(basis)) return { paie: basis };\n", "  "],
     ["const k = basis + e; if (PAIE_NAME(k)) return { paie: basis }; if", "const k = basis + e; if"],

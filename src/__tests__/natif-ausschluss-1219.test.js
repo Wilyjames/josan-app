@@ -38,6 +38,11 @@ const DATEIEN = {
   // D1 : 1 entrée littérale + 1 entrée CALCULÉE → « dyn », jamais ii-0
   "src/__tests__/e.test.js": 'import { rolldown } from "rolldown";\nimport path from "node:path";\nconst L = "src/neutral.js";\nfor (const x of ["a"]) rolldown({ input: path.join("src", x) });\n',
   // D2 : « esbuild » dans un COMMENTAIRE seulement, et deno bundle → non protégé
+  // D4 : serveur vite avec découverte → scan ; avec noDiscovery + entries [] → pas de scan
+  "src/__tests__/g.test.js": 'import { createServer } from "vite";\nawait createServer({ root: "x" });\n',
+  "src/__tests__/h.test.js": 'import { createServer } from "vite";\nawait createServer({ optimizeDeps: { noDiscovery: true, entries: [] } });\n',
+  // D3 : CLI vite lancé avec path.join(…) (la « ) » avant la virgule)
+  "src/__tests__/i.test.js": 'import cp from "node:child_process";\nimport path from "node:path";\ncp.execFileSync(process.execPath, [path.join(W, "node_modules/vite/bin/vite.js"), "build"]);\n',
   "src/__tests__/f.test.js": '// esbuild : ancien commentaire\nimport cp from "node:child_process";\ncp.spawnSync("deno", ["bundle", "src/neutral.js"]);\n',
 };
 for (const [rel, text] of Object.entries(DATEIEN)) { const p = path.join(T, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); }
@@ -63,6 +68,9 @@ describe("(2) dépôt synthétique : compte par le NOM, verdicts", () => {
     expect(by["src/__tests__/e.test.js"]).toMatchObject({ dyn: true, paieGesamt: 0, geschuetzt: true, urteil: "i-garde" });
     expect(by["src/__tests__/f.test.js"]).toMatchObject({ dyn: true, geschuetzt: false, urteil: "SORTI" });
     expect(by["src/__tests__/f.test.js"].gruende.join(" ")).toMatch(/deno/);
+    expect(by["src/__tests__/g.test.js"]).toMatchObject({ scan: true, geschuetzt: true, urteil: "i-garde" });
+    expect(by["src/__tests__/h.test.js"]).toMatchObject({ scan: false });
+    expect(by["src/__tests__/i.test.js"]).toMatchObject({ dyn: true, geschuetzt: true });
     expect(r.sorti).toEqual(["src/__tests__/c.test.js", "src/__tests__/f.test.js"]);
     expect(JSON.stringify(r)).not.toMatch(/lohn/i);   // le NOM du module de paie n'est jamais écrit
     expect(journalVorher()).toBe(vor);                // aucune lecture de paie tentée (la wache aurait écrit un refus)

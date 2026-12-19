@@ -30,6 +30,9 @@ const DATEIEN = {
   "src/e_milieu.js": 'import { b } from "./a/bLohnC.js";\nexport default b;\n',
   "src/a/xLohnY.svg": `<svg xmlns="http://www.w3.org/2000/svg"><text>${MARKE}</text></svg>\n`,
   "src/e_asset.js": 'const u = new URL("./a/xLohnY.svg", import.meta.url);\nglobalThis.__u = u.href;\nexport default 1;\n',
+  "scan/index.html": '<script type="module" src="/main.js"></script>\n',
+  "scan/main.js": 'import { a } from "./xLohnA.js";\nconsole.log(a);\n',
+  "scan/xLohnA.js": "export const a = 1;\n",
   "src/e_pg_spez.js": 'import x from "@electric-sql/pglite";\nexport default x;\n',
   "src/e_pg_pfad.js": 'import x from "../node_modules/@electric-sql/pglite/index.js";\nexport default x;\n',
   [`${PG.join("/")}/package.json`]: '{"name":"@electric-sql/pglite","version":"0.0.0","main":"index.js","type":"module"}\n',
@@ -45,7 +48,7 @@ afterAll(() => {
     for (let d = path.dirname(rel); d !== "."; d = path.dirname(d)) dirs.add(d);
   }
   for (const d of [...dirs].sort((a, b) => b.length - a.length)) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
-  for (const d of ["dist", ""]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
+  for (const d of ["scan", "dist", ""]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide ou absent */ }
 });
 
 const lesen = () => (fs.existsSync(LESEN) ? fs.readFileSync(LESEN, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
@@ -168,6 +171,26 @@ describe("R2 — esbuild : un greffon de l'appelant rend un contenu pour un chem
     expect(fehler && PAIE.test(String(fehler.message))).toBe(true);
     expect(o).toBe(null);
   });
+});
+
+describe("D4 — serveur vite : le scan des dépendances (rolldown/experimental scan) est REFUSÉ ; noDiscovery + entries [] → pas de scan", () => {
+  const server = async (od) => { const { createServer } = await import("vite"); return createServer({ configFile: false, root: path.join(T, "scan"), logLevel: "silent", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: od }); };
+  const scanRefus = () => journal().filter((z) => z.art === "natif-experimental" && z.pid === process.pid).length;
+  it("avec découverte (entries index.html) : refus « rolldown/experimental.scan » au journal, xLohnA jamais lu", async () => {
+    const n0 = scanRefus();
+    const s = await server({ entries: ["index.html"] });
+    for (let i = 0; i < 100 && scanRefus() === n0; i++) await new Promise((r) => setTimeout(r, 100));
+    await s.close();
+    expect(scanRefus()).toBeGreaterThan(n0);
+    expect(imJournal("scan/xLohnA.js")).toBe(false);   // ni lu par Node (aucun refus de lecture), ni par le scan natif (refusé avant)
+  }, 30000);
+  it("noDiscovery: true + entries: [] : aucun scan, 0 refus", async () => {
+    const n0 = journal().filter((z) => z.pid === process.pid).length;
+    const s = await server({ noDiscovery: true, entries: [] });
+    await new Promise((r) => setTimeout(r, 1500));
+    await s.close();
+    expect(journal().filter((z) => z.pid === process.pid).length).toBe(n0);
+  }, 30000);
 });
 
 describe("R1 — formes natives que l'enveloppe ne garde pas : REFUS (marqueur absent, refus au journal)", () => {
