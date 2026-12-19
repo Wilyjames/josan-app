@@ -55,10 +55,14 @@ const lesenAus = (db) => async (k, d) => (k in db ? db[k] : d);
 // ---------- ① AUS octet identique : l'avant calculé par git ----------
 const LOT = ["src/modules/v2/anschluss/QuellenBand.jsx", "src/modules/v2/anschluss/appStand.js", "src/modules/v2/ansicht/lage/V2LageVoll.jsx"];
 const git = (...a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8" }).trim();
-/** Le commit d'avant le lot : parent (premier) du commit qui a AJOUTÉ la fiche ; fiche pas encore commitée → HEAD. */
+/** Le commit d'avant le lot : parent (premier) du commit qui a AJOUTÉ la fiche. K-REVUE-2 R3 : fiche pas encore commitée →
+ *  l'arbre se comparerait à lui-même → NON PROUVÉ (le banc lève, jamais vert). */
 function avantCommit() {
   const fiche = git("log", "-1", "--format=%H", "--diff-filter=A", "--", "docs/schalter/fix-v2-selbst-lesen-1219.md");
-  return fiche ? git("rev-parse", `${fiche}^1`) : git("rev-parse", "HEAD");
+  if (!fiche) throw new Error("NON PROUVÉ : fiche pas encore commitée, l'avant serait l'arbre lui-même");
+  const avant = git("rev-parse", `${fiche}^1`);
+  if (avant === git("rev-parse", "HEAD")) throw new Error("NON PROUVÉ : l'avant est HEAD");
+  return avant;
 }
 const TMP = path.join(WURZEL, "src/modules/v2/anschluss/__tests__", `__avant_selbst_${process.pid}`);
 afterAll(() => { fs.rmSync(TMP, { recursive: true, force: true }); });
