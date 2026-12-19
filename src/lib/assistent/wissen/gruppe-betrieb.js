@@ -11,7 +11,7 @@
 // fonctions de calcul des modules (woche.js, durchfuehrung, zeitbefund, koordination, todo…).
 // Aucune donnée de santé : une Krankmeldung se dit en nombre, jamais avec un nom ni un motif.
 // Aucun montant : un Vorschuss se dit par son type et son statut.
-import { antwort, nichtGemessen, quelleVon, zahlWort, ABSICHT } from "./vertrag.js";
+import { antwort, nichtGemessen, quelleVon, zahlWort, ABSICHT } from "./vertrag.js"; import { schalterAn } from "../../schalterKarte.js";
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { weekEinsaetze, weekIndexForDate, problemSchichten, blockDays, nextShifts, geplanteSchicht } from "../../woche.js";
 import { dayDate, isoDay } from "../../dates.js";
@@ -341,6 +341,7 @@ const zeitmeldung = {
   },
 };
 
+export const MA_ABWESEND_SCHALTER = "fix:assistent_ma_abwesend_1219";
 const meineAntraege = {
   id: "meine_antraege", titel: "Meine Anträge", ansicht: null, quelle: "Anträge (eigene)", ueberblick: false,
   beispiel: "Ist mein Urlaub genehmigt?",
@@ -361,12 +362,15 @@ const meineAntraege = {
     const meine = [...A, ...(Array.isArray(S) ? S : [])].filter((a) => lebend(a) && fuerMich(a, name, maId))
       .sort((a, b) => txt(b.createdAt || b.erstellt).localeCompare(txt(a.createdAt || a.erstellt)));
     const krank = meine.filter((a) => a.typ === "krank").length;
+    // I151c (19.12.2026, clé fix:assistent_ma_abwesend_1219, AUS = la réponse d'hier) : pour le Mitarbeiter (drole null), jamais le
+    // motif d'une absence, même la sienne — « Abwesend » seulement (règle du Chef, banc c2-assistent-ma-1219). Le bureau : inchangé.
+    const nurAbwesend = !p.drole && (() => { try { return schalterAn(MA_ABWESEND_SCHALTER) === true; } catch { return false; } })();
     const zeilen = meine.filter((a) => a.typ !== "krank").slice(0, 10).map((a) => {
-      if (a.typ === "urlaub") return { text: `Urlaub ${spanne(a.von, a.bis)}: ${abwStatus(a.status)}` };
+      if (a.typ === "urlaub") return { text: `${nurAbwesend ? "Abwesend" : "Urlaub"} ${spanne(a.von, a.bis)}: ${abwStatus(a.status)}` };
       if (istZeitMeldung(a.typ)) return { text: `${ZEIT_MELDUNG_META[a.typ].label}: ${zeitMeldungStatus(a).text}` };
       return { text: `${typInfo(a.typ).label}: ${statusInfo(a.status).label}` };
     });
-    if (krank) zeilen.push({ text: `Krankmeldungen: ${krank}` });
+    if (krank) zeilen.push({ text: nurAbwesend ? `Weitere Abwesenheiten gemeldet: ${krank}` : `Krankmeldungen: ${krank}` });
     if (!zeilen.length) return antwort("Von dir liegt kein Antrag vor.", []);
     const offen = meine.filter((a) => (a.typ === "urlaub" || a.typ === "krank") ? abwesenheitUnentschieden(a.status) : antragWartetAufEntscheidung(a.status)).length;
     return antwort(`Deine Anträge: ${zahlWort(offen, "wartet", "warten")} noch auf eine Antwort.`, zeilen);
