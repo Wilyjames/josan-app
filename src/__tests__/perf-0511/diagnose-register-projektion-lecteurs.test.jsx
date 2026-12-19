@@ -1709,6 +1709,7 @@ const ENDUNGEN = [".mjs", ".js", ".mts", ".ts", ".jsx", ".tsx", ".json"];
 const CODE = /\.[cm]?[jt]sx?$/;
 const DATEI = new Map();
 const istDatei = (rel) => {
+  if (paieName(rel)) return false;   // refus A3 (R2) : le NOM (non ancré, /lohn/i) AVANT tout statSync
   let v = DATEI.get(rel);
   if (v === undefined) { try { v = statSync(join(ROOT, rel)).isFile(); } catch { v = false; } DATEI.set(rel, v); }
   return v;
@@ -1726,6 +1727,7 @@ function aufloesen(vonRel, spec, extra = null) {
   const rein = spec.split(/[?#]/)[0];
   if (!rein.startsWith(".") && !rein.startsWith("/")) return null;
   const b = (rein.startsWith("/") ? rein.slice(1) : join(dirname(vonRel), rein)).replace(/\\/g, "/");
+  if (paieName(b)) return b;   // refus A3 (R2) : cible de paie NOMMÉE, jamais stat ni realpath (le recensement la range dans c.paie)
   const ts = b.match(/^(.*)\.([cm]?)js(x?)$/);
   const kandidaten = () => [b, ...ENDUNGEN.map((e) => b + e), ...(ts ? [`${ts[1]}.${ts[2]}ts${ts[3]}`] : []), ...ENDUNGEN.map((e) => `${b}/index${e}`)];
   const da = (k) => extra && Object.prototype.hasOwnProperty.call(extra, k);

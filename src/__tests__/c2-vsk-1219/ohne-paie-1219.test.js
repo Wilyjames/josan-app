@@ -16,7 +16,11 @@ import { PAIE_NAME, istPaie, c2Schluessel, ausgeschlossen } from "./_schluessel.
 import { attrappe, POSEN } from "./_paieAttrappe.js";
 
 const W = process.cwd();
-const lies = (rel) => { if (istPaie(rel)) throw new Error(`banc : lecture de paie refusée (${rel})`); return fs.readFileSync(path.join(W, rel), "utf8"); };
+// refus léger A3 (R2) : exclu par le NOM avant toute lecture — istPaie || /lohn/i sur le chemin ENTIER (ausgeschlossen), sauf la liste
+// FERMÉE des 2 faux positifs de la règle COORD3 13:18Z, par CHEMIN EXACT (relatif, \ → /, casse comprise).
+const AUSNAHMEN = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const raus = (rel) => { const r = String(rel).split("\\").join("/"); return ausgeschlossen(r) && !AUSNAHMEN.has(r); };
+const lies = (rel) => { if (raus(rel)) throw new Error(`banc : lecture de paie refusée (${rel})`); return fs.readFileSync(path.join(W, rel), "utf8"); };
 const HIER = "src/__tests__/c2-vsk-1219";
 const PAIE_AUSSCHLUSS_TEXT = (lies("docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs").match(/export const PAIE_AUSSCHLUSS = (\[[^\]]*\]);/) || [])[1];
 
@@ -65,11 +69,16 @@ describe("③ _ohnePaie.js couvre tout module de paie du graphe des bancs", () =
       const b = path.resolve(path.dirname(von), spec);
       for (const k of [b, `${b}.js`, `${b}.jsx`, `${b}.mjs`, path.join(b, "index.js"), path.join(b, "index.jsx")]) {
         const rel = path.relative(W, k).split(path.sep).join("/");
-        if (istPaie(rel)) return { rel, paie: true };   // nommé, jamais touché
+        if (raus(rel)) return { rel, paie: true };   // nommé, jamais touché (refus A3 : /lohn/i chemin entier, AVANT existsSync/statSync)
         if (fs.existsSync(k) && fs.statSync(k).isFile()) return { rel, paie: false };
       }
       return null;
     };
+    // refus A3 — contre-épreuve sur des chemins FABRIQUÉS (aucun fichier n'existe ni n'est lu) : exclus avant tout accès disque
+    expect(ziel(path.join(W, "src/x/a.js"), "./aLohnb.js")).toEqual({ rel: "src/x/aLohnb.js", paie: true });
+    expect(() => lies("src/x/aLohnb.js")).toThrow(/lecture de paie refusée/);
+    expect(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"].map(raus)).toEqual([false, false]);
+    expect(["src/modules/ln/xdigitalOhneDokument.js", "src/modules/ln/DigitalOhneDokument.js", "src/x/aLohnb.js"].map(raus)).toEqual([true, true, true]);
     const gehen = (rel) => {
       if (seen.has(rel)) return; seen.add(rel);
       if (!/\.(m?js|jsx)$/.test(rel)) return;
