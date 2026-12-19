@@ -171,3 +171,8 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
   1. architektur-16-1-2 ④⑤ : v2/propagation/zyklus.js:19 importe ausfuehrung/wirkung.js (C2-SIGNALE-CYCLE F3 63d843c1ca). Déplacer aktionUndErgebnis et NIVEAUX vers kern (ou dossier), zyklus n'importe plus ausfuehrung.
   2. faisable-1219 : v2/ansicht/choix/Choix.jsx:15 et choixWelt.js:13 appellent anfrage.js directement (C2-ECRAN-CHOIX 4e8e9dddf3). Passer par anfrageTor.js et sa clé concept:v2_faisable_1219 (décision COORD : on n'assouplit PAS la règle).
   Branches de correctif seul sur 71668f4d3c, PRÊT avec sha + bancs UTC/Berlin.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:12 UTC
+- C2-AUDIT12-GF 9430a45e28 : ACCEPTÉ → POSE-N n°114 (vague 13). alarm_vorrang a463b2d3c3 : doublon, écarté. v2_audit_12_1219 sort de « attend » dans l'allumage dès la fusion.
+- ALERTE PAIE zweiterStand : déjà prise (A60, PLANSPIEL-3, #88 bloqué prod). Suite : le cliquet keine-paie .jsx (#111 QUELLEN) a trouvé aussi HeuteZuerst.jsx (a256184cca → #104) → fixProfileSicht1216 → roles → lohnKontoProfile : #104 bloqué, RACCORD corrige.
+- Rappel en attente : branches de correctif seul (einmal, ziel-haus, DEFAUTS) sur la tête 453bb89053 ; zyklus.js / Choix.jsx (règle de couche) ; banc lookbehind-ersatz ; F12 sous clé ; A54.
