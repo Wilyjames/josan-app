@@ -274,6 +274,7 @@ export function zusammenfuehren(liste) {
   r.zonen = liste.map((x) => ({ tz: x.tz || "?", ok: x.cles.filter((c) => c.ergebnis === "OK").length, rouge: x.cles.filter((c) => c.ergebnis === "rouge").length, pageerror: x.pageerror, anfragen: x.anfragen }));
   r.pageerror = liste.reduce((a, x) => a + x.pageerror, 0); r.anfragen = liste.reduce((a, x) => a + x.anfragen, 0);
   r.instabil = [...new Set(liste.flatMap((x) => x.instabil.map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
+  if (liste.some((x) => x.faulFehlt)) r.faulFehlt = [...new Set(liste.flatMap((x) => (x.faulFehlt || []).map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
   if (liste.some((x) => x.nonMonte)) r.nonMonte = [...new Set(liste.flatMap((x) => (x.nonMonte || []).map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
   r.cles = r.cles.map((c, n) => {
     const alle = liste.map((x) => x.cles[n]);
@@ -407,7 +408,8 @@ export function mdSchreiben(o, r, prof = [], zug = null) {
   p();
   p(`- Tête simulée : \`${o.kopf}\` (reprise/pose-1218-n-essai). Ordre lu : \`${o.quellen.ordre}\`.`);
   p(`- Build factice : ${r.build || "voir PRÊT"}.`);
-  if (r.nonMonte) p(`- Écran monté : chaque scène se monte sur la carte de base (assertion par écran, I153) — non montés : ${r.nonMonte.length ? r.nonMonte.join(", ") : "aucun"}.`);
+  if (r.nonMonte) p(`- Écran monté : chaque scène se monte sur la carte complète, base + liste c2 (assertion par écran, I153 ; Pilot n'existe qu'avec n° 38) — non montés : ${r.nonMonte.length ? r.nonMonte.join(", ") : "aucun"}.`);
+  if (r.faulFehlt) p(`- Porte A61 (alerte I149) : « faul est une fonction » à chaque scène — manquante : ${r.faulFehlt.length ? r.faulFehlt.join(", ") : "aucune"} ; porte laissée par les seuls imports (avant remplissage explicite) : ${r.torVorher ? Object.entries(r.torVorher).map(([k, v]) => `${k} = ${v}`).join(", ") : "non mesurée"}.`);
   p(`- Carte de base (allumée **avant** la liste c2) : ${o.basis.length} clés (listes d'avant non EN ATTENTE, prod « an », COORD) ; retirées de la base : ${o.basisAusgelassen.length} (paie/projets, pont, « Ne PAS allumer », \`concept:v2_dossier_1218\`, « Pas à poser »).`);
   p(`- Toujours AUS : ${o.nieAn.map((k) => `\`${k}\``).join(", ")}.`);
   p(`- Largeurs : ${r.breiten.join(" et ")} CSS-px. Horloge figée (\`page.clock.setFixedTime\`) : ${r.uhr}.`);

@@ -45,6 +45,11 @@ import * as _FaulerDerApp from "src/components/FaulerBildschirm.jsx"; window.__f
 // A61 (2) pilot (C1, reprise/quellen-a61-eg-pilot-1219) : V2Pilot lit rechte.js et fixProfileSicht1216.js par la même porte ; ces
 // deux modules s'y déposent à leur chargement (comme dans l'app). Avant A61 (2) : import sans effet sur la scène.
 import * as _rechteDerApp from "src/lib/rechte.js"; import * as _sichtDerApp from "src/lib/fixProfileSicht1216.js"; window.__rechteDerApp = [_rechteDerApp, _sichtDerApp];
+import { appTorTeil, appTorSetzen } from "src/modules/v2/kern/appTor.js";
+// I153 (alerte I149) : dans l'iife de la scène, le dépôt par effet de bord peut ne pas s'exécuter → on MESURE la porte telle que
+// l'import l'a laissée (window.__torVorher), puis on la remplit EXPLICITEMENT avec les mêmes fonctions de l'app (cf. b0c9bbfc60).
+window.__torVorher = { faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") };
+appTorSetzen({ faul: _FaulerDerApp.faul, hatRecht: _rechteDerApp.hatRecht, meineProfile: _sichtDerApp.meineProfile });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -104,14 +109,14 @@ window.__zeigen = async (szene, cles, anker, drole) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
   window.__root.render(h(QueryClientProvider, { client: qc }, SZENEN[szene](drole)));
   await ruhe(); await ruhe();
-  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker) };
+  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker), faul: typeof appTorTeil("faul") };
 };
 `;
 
 const SIMUL = O.cles.filter((c) => c.statut === "simulée");
 const betrifft = (c, szene) => (c.szenen || []).includes(szene) || (WIRKUNG_AUSSERHALB[c.cle] || []).includes(szene);
 let b;
-const ERG = { kopf: O.kopf, tz: process.env.TZ || "", profile: PROFILE, breiten: BREITEN, themen: THEMEN, uhr: UHR, pageerror: 0, anfragen: 0,
+const ERG = { kopf: O.kopf, tz: process.env.TZ || "", profile: PROFILE, breiten: BREITEN, themen: THEMEN, uhr: UHR, pageerror: 0, anfragen: 0, faulFehlt: [], torVorher: null,
   konfigurationen: 0, renders: 0, vorher: {}, drift: [], cles: {}, maMontiert: {} };
 
 beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
@@ -131,6 +136,7 @@ describe("C2-ALLUMAGE-REJEU · profils × tailles × thèmes (aucun hôte réel)
       ERG.konfigurationen++;
       const page = await seite(b, { breite, dunkel: thema === "dunkel" });
       await page.clock.setFixedTime(new Date(UHR));
+      if (!ERG.torVorher) ERG.torVorher = await page.evaluate(() => window.__torVorher);
       const zeigen = async (szene, cles) => {
         const f0 = page.fehler.length, a0 = page.anfragen.length;
         const r = await page.evaluate(([s, k, a, d]) => window.__zeigen(s, k, a, d), [szene, cles, SZENEN[szene], drole]);
@@ -151,6 +157,7 @@ describe("C2-ALLUMAGE-REJEU · profils × tailles × thèmes (aucun hôte réel)
       for (const szene of Object.keys(SZENEN)) {
         let karte = [...O.basis];
         const base = await zeigen(szene, karte);
+        if (base.faul !== "function") ERG.faulFehlt.push(`${szene}@${breite}/${thema}/${drole}`);   // I153 : la porte A61 est remplie
         if (drole === "mitarbeiter") ERG.maMontiert[`${szene}@${breite}/${thema}`] = base.monte;
         const bekanntCss = new Set((await audit()).map(auditSchluessel));
         const bekanntText = new Set(textPruef(szene, base.text));
@@ -190,6 +197,7 @@ describe("C2-ALLUMAGE-REJEU · profils × tailles × thèmes (aucun hôte réel)
       await page.context().close();
     }
     expect(ERG.anfragen, "aucune requête réseau").toBe(0);
+    expect(ERG.faulFehlt, "faul est une fonction, chaque scène").toEqual([]);
     const rouges = Object.entries(ERG.cles).filter(([, v]) => v.rot.length).map(([k, v]) => `${v.nr} ${k} : ${v.rot.slice(0, 3).join(" | ")}`);
     // le banc n'échoue pas sur un écart maquette ou un rouge : il le rapporte (verdict CORRIGER dans le MD) ; il échoue
     // seulement s'il n'a rien joué

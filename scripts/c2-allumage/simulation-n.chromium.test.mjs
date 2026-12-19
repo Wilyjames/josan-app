@@ -31,6 +31,11 @@ import * as _FaulerDerApp from "src/components/FaulerBildschirm.jsx"; window.__f
 // A61 (2) pilot (C1, reprise/quellen-a61-eg-pilot-1219) : V2Pilot lit rechte.js et fixProfileSicht1216.js par la même porte ; ces
 // deux modules s'y déposent à leur chargement (comme dans l'app). Avant A61 (2) : import sans effet sur la scène.
 import * as _rechteDerApp from "src/lib/rechte.js"; import * as _sichtDerApp from "src/lib/fixProfileSicht1216.js"; window.__rechteDerApp = [_rechteDerApp, _sichtDerApp];
+import { appTorTeil, appTorSetzen } from "src/modules/v2/kern/appTor.js";
+// I153 (alerte I149) : dans l'iife de la scène, le dépôt par effet de bord peut ne pas s'exécuter → on MESURE la porte telle que
+// l'import l'a laissée (window.__torVorher), puis on la remplit EXPLICITEMENT avec les mêmes fonctions de l'app (cf. b0c9bbfc60).
+window.__torVorher = { faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") };
+appTorSetzen({ faul: _FaulerDerApp.faul, hatRecht: _rechteDerApp.hatRecht, meineProfile: _sichtDerApp.meineProfile });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -88,13 +93,13 @@ window.__zeigen = async (szene, cles, anker) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
   window.__root.render(h(QueryClientProvider, { client: qc }, SZENEN[szene]()));
   await ruhe(); await ruhe();
-  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker) };
+  return { html: w.innerHTML, text: w.innerText, monte: !!w.querySelector(anker), faul: typeof appTorTeil("faul") };
 };
 `;
 
 const SIMUL = O.cles.filter((c) => c.statut === "simulée");
 let b;
-const ERG = { kopf: O.kopf, tz: process.env.TZ || "", breiten: BREITEN, uhr: UHR, build: process.env.SIMULATION_BUILD || "", pageerror: 0, anfragen: 0, instabil: [], nonMonte: [], vorher: [], cles: [] };
+const ERG = { kopf: O.kopf, tz: process.env.TZ || "", breiten: BREITEN, uhr: UHR, build: process.env.SIMULATION_BUILD || "", pageerror: 0, anfragen: 0, instabil: [], nonMonte: [], faulFehlt: [], torVorher: null, vorher: [], cles: [] };
 
 beforeAll(async () => { b = await vorbereiten(BUEHNE); }, 240000);
 afterAll(async () => {
@@ -117,6 +122,7 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
     for (const breite of BREITEN) {
       const page = await seite(b, { breite, dunkel: false });
       await page.clock.setFixedTime(new Date(UHR));
+      if (!ERG.torVorher) ERG.torVorher = await page.evaluate(() => window.__torVorher);
       const zeigen = async (szene, cles) => {
         const f0 = page.fehler.length, a0 = page.anfragen.length;
         const r = await page.evaluate(([s, k, a]) => window.__zeigen(s, k, a), [szene, cles, SZENEN[szene]]);
@@ -128,8 +134,8 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
         let vor = await zeigen(szene, karte);
         const nochmal = await zeigen(szene, karte);
         if (nochmal.html !== vor.html) ERG.instabil.push(`${szene}@${breite}`);
-        // chaque écran se monte sur la carte de base (assertion « écran monté » par écran, demandée par COORD 2)
-        if (!vor.monte) ERG.nonMonte.push(`${szene}@${breite}`);
+        // I153 : la porte A61 est remplie (« faul est une fonction ») à chaque scène
+        if (vor.faul !== "function") ERG.faulFehlt.push(`${szene}@${breite}`);
         for (const [name, extrait] of verbotenFinden(vor.text)) ERG.vorher.push({ szene, breite, name, extrait });
         for (const x of [...vor.fehler, ...nochmal.fehler]) { ERG.pageerror++; je.get(SIMUL[0].cle)[breite].push(`${szene} (base) : pageerror ${x.slice(0, 80)}`); }
         for (const c of SIMUL) {
@@ -146,6 +152,8 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
           karte = [...karte, c.cle];
           vor = an;
         }
+        // I153 : « écran monté », chaque écran, sur la carte complète (base + toute la liste c2 : Pilot n'existe qu'avec n° 38)
+        if (!vor.monte) ERG.nonMonte.push(`${szene}@${breite}`);
       }
       await page.context().close();
     }
@@ -156,7 +164,8 @@ describe("C2-ALLUMAGE-SIMULATION · l'ordre du compte 2 joué sur la tête de la
     }
     const rouges = ERG.cles.filter((c) => c.ergebnis === "rouge").map((c) => `${c.nr} ${c.cle} : ${[...c.je[390], ...c.je[1280]].slice(0, 3).join(" | ")}`);
     expect(ERG.anfragen, "aucune requête réseau").toBe(0);
-    expect(ERG.nonMonte, "écran monté, chaque écran").toEqual([]);
+    expect(ERG.faulFehlt, "faul est une fonction, chaque scène").toEqual([]);
+    expect(ERG.nonMonte, "écran monté, chaque écran (carte complète)").toEqual([]);
     expect(rouges).toEqual([]);
     // la simulation agit vraiment : des clés à écran changent le DOM de l'écran que leur fiche nomme
     const sichtbar = ERG.cles.filter((c) => c.szenen.some((s) => c.wirkung && c.wirkung[1280].includes(s))).map((c) => c.cle);
