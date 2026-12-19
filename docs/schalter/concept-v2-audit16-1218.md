@@ -18,3 +18,7 @@
   Aucun appelant de l'app ne fournit encore `nachlauf` (lot G4 de l'audit).
 
 Bancs : `src/modules/v2/anschluss/__tests__/audit16-1218.test.js`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**

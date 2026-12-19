@@ -28,3 +28,6 @@ N'agit que là où le Planspiel est allumé (concept:planspiel_1215 « an » : o
 **Bancs** : `src/modules/planspiel1215/host/__tests__/design-1218.test.js` (la clé ; la feuille : chaque règle vise la porte, police de l'app, pas de px, aucun texte ni hôte, un seul !important ; la feuille posée avant le pouls ; les règles de la ville sous [data-pl-design]), `src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-aus-octet-design.test.jsx` (AUS : la scène et la porte à l'octet ; AN : le rendu ne change pas), `src/modules/planspiel1215/host/__tests__/design-browser-1218.test.js` (Chromium : AUS ; AN à 1280 — de bord à bord, îlots sans chevauchement, onglets cliquables, aucune étiquette sous le verre ; 390 / 768 / 1024 / 1280 / 1440 / 1920, clair et sombre, fiche ouverte ; plein écran ; captures).
 
 **Captures** : `docs/plan-1217/planspiel-design/avant/` (le Planspiel actuel) et `docs/plan-1217/planspiel-design/apres/` (clé AN), même scène (?p=chefin&an=1&pult=1&live=1), 390 et 1280, clair et sombre, échelle 2, la fenêtre (comme « avant »). Les autres largeurs de la règle (768, 1440, 1920, clair et sombre, échelle 1) : `docs/plan-1217/planspiel-design/apres/largeurs/`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
