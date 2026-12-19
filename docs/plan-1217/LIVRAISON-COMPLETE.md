@@ -293,6 +293,31 @@ Livraison des restes : **reprise/raccord-z1-docs-bancs-1219 @80fd4872af** (docs 
 | z1/c-reste-1213 | 7da7a0a6fd | DOCS/BANC SEUL → LIVRER | 5 rapports Z1 + c-reste-1213.md ; correction R1 du banc concept-reste (assertion « aucun paramètre » fausse → GLIED_PARAMETER 2..7) → raccord-z1-docs-bancs-1219 |
 | z1/lohn-pruefung-155-1213 | 0ba64d75d7 | ABANDONNÉE | paie : non ouverte (ordre COORD) |
 
+
+### A-quinquies. Verdicts COMPTE 2 — c2-* poussées depuis 03:06Z (oublis.sh PROD=d6362d262f) — 2026-12-19 03:23Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-warum-liste-karte-1219 | ae0b1acbc7 | **LIVRER** — contient zugang-cle-n (83371b0b44 = c269a4e2a3) + banc liste-karte ; warum-dossier-aus 4/4 ; POSE-N candidat |
+| reprise/c2-seul-epingles-1219 | 63cd7c2ead | **LIVRER** (banc seul) — montages-c2 ④, 41 compléments nommés ; POSE-N candidat (relecture C1) |
+| reprise/c2-seul-ma-optionen-maxalter-1219 | ac14b73ca9 | **RETENUE / REMPLACÉE PAR** ma-optionen-1219b + patch besoins/maxalter-band (maxalter-band-1219.test.js est en v2/anschluss = zone interdite) — EN COURS I107 |
+| reprise/c2-seul-appelants-a-1219b | e30ef5b986 | **LIVRER** (remplace 9534a7b60c) + besoins/appelants-a/01 ; POSE-N candidat |
+| reprise/c2-seul-403-relance-n2-1219b | 5c6445887d | **LIVRER** (remplace 258c99bea4) ; POSE-N candidat |
+| reprise/c2-seul-nach-vollstaendig-1219 | 7d164d1d18 | **LIVRER** (banc seul) + besoins/nach-tete/01 ou 01b ; POSE-N candidat |
+| reprise/c2-train-essai-1219 | cc32ec37b4 | **DOCS/ESSAI — NE PAS POSER** (train jetable de preuve, I129 EN COURS) |
+| reprise/c2-int-maquette-1219 | aba8f1ac7f | **LIVRER** (integration découpée, I138) — verif C2 : 0 interdit, keine-paie seul zweiterStand ; POSE-N candidat |
+| reprise/c2-int-paie-garde-1219 | 8933ca7705 | **LIVRER** (integration découpée, I138 ; garde paie, aucun chemin paie ouvert) — verif C2 : 0 interdit ; 1 rouge réel de n (3 bancs C1 importent lib/woche.js) → BESOIN propriétaires ; POSE-N candidat |
+| reprise/c2-int-audit-revue-1219 | bc1a56ab21 | **LIVRER** (integration découpée, I138) — verif C2 en cours |
+| reprise/c2-int-signalplan-cles-1219 | f56f15ce98 | **LIVRER APRÈS** audit-reste, banc-croise, fristen-fragil, perf, ziel-haus, zugang, zwei-tabs-c2, zwilling-graphe, zwilling-reel (96/116 seul) — EN COURS I136/I138b |
+| reprise/c2-int-mutation-bancs-1219 | 19e4b79c04 | **LIVRER APRÈS** c2-int-403-c2 (hunk zwilling-403-c2 non pris) — verif C2 en cours |
+| reprise/c2-int-einmal-pur-1219 | d01a9746c8 | **LIVRER** (empilée sur mutation-bancs) — verif C2 en cours |
+| reprise/c2-int-bancs-paie-coupe-1219 | ef2659d5cc | **LIVRER** (empilée sur einmal-pur) — verif C2 en cours |
+| reprise/c2-int-audit-reste-1219 | bbb7ff732e | **LIVRER** (integration découpée, I136) — verif C2 en cours |
+| reprise/c2-int-langue-1219 | 9b2f94d255 | **LIVRER** (integration découpée, I136) — verif C2 en cours |
+| reprise/c2-seul-rouges-pose-n-1219b | dfab360023 | **EN COURS (I140)** |
+| reprise/c2-rahmen-importeur-1219 | de3b7d3f55 | **EN COURS (I133)** — garde rahmen-audit08 |
+| reprise/c2-seul-pglite-berlin-1219 | 490972f2b7 | **EN COURS (I131)** — heure d'été PGlite |
+| reprise/c2-rouges-tete-2-1219 | 6642f95cc1 | **EN COURS (I128)** |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
