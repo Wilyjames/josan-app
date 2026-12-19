@@ -154,3 +154,12 @@ Fusionnées sur `7e0e41d19a`, dans cet ordre :
   | `ansicht/lage/V2LageVoll.jsx` | essai : `style={v2ZugangAn() ? undefined : lageKetteStil()}` + les 2 imports |
   | `pilot/plan.js` | essai (les clés de F53 ⊆ celles de l'essai) |
   | fichenIndex.json, schalterManifest.json (+ REGISTRE) | scripts |
+
+### Contrôles après la reprise 2 (tête `00328b401a` + ce paragraphe)
+- keine-paie 351/351 UTC + Berlin ; graphe paie contre pose n (`e1a1bffb40` à ce moment) : 54 chaînes, **0 fautive** ; hf-ios garde-statique 3/3 et lookbehind 16/16 ;
+  t12-etat-cible 6/6, g6-inverse-gardes 10/10, vertretung-pglite 24/24 ; build factice 161 assets, 0 hôte réel.
+- **Devenus verts** : `zeit.test` 33/33, `architektur-16-1-2` 97/97 (les deux arêtes ont disparu, y compris ressourcen → personal), `neuberechnen-1219` 13/13, `purete-168-1219` 17/17.
+  → les rouges **5** et **6** du tableau sont réglés.
+- **Restent 16 rouges**, mêmes causes qu'au tableau (n° 1–4, 7–18), UTC et Berlin identiques. pilot-173-174 : toujours les 4 fiches sans clé ; c2-fichen : toujours les 5 fiches.
+  Totaux : **16 rouges — c2 15, compte 1 1** (ergebnis-1218).
+- La pose n a avancé à `e1a1bffb40` pendant l'essai : **non fusionnée** ici (l'essai part de `d740a110be`).
