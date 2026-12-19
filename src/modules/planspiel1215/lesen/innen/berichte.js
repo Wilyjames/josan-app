@@ -17,6 +17,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, innenSchluessel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
+import { nurSelbst } from "./_innen.js";   // C2-PATCH-NURSELBST (SICHT-MA-PLANSPIEL B1) : un compte MA ne lit que son Tagesbericht
 import { kwGrenzen, kwVon, inKw } from "./kw.js";
 
 export const DOMAENE = "berichte";
@@ -45,7 +46,7 @@ const LN_TEXT = Object.freeze({ angefordert: "angefordert", eingereicht: "einger
   in_korrektur: "in Korrektur", archiviert: "archiviert" });
 const zahl = (v) => (typeof v === "number" && Number.isFinite(v) ? v : NICHT_GELESEN);
 
-export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null } = {}) {
+export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
   void namen;   // aucun nom de personne ici
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const tbRecht = rechte.includes("berichte"), lnRecht = rechte.includes("ln");
@@ -65,8 +66,9 @@ export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, 
   const objekte = [], links = [];
   const ab = { tbOffen: [], lnAngefordert: [], lnEingereicht: [], lnAbgelehnt: [] };
   // Tagesberichte : le Stand de la KW, par compte (id seul)
+  const darf = nurSelbst(profil, selbst);   // B1 : `selbst` = son profil_id ; bureau → toujours vrai (sortie inchangée)
   for (const p of liste(TB && TB.personen)) {
-    if (!istObj(p) || !txt(p.profil_id) || !g) continue;
+    if (!istObj(p) || !txt(p.profil_id) || !g || !darf(p.profil_id)) continue;   // B1 : le sien seulement
     const offenKw = liste(p.offen).map(isoTag).filter((d) => inKw(d, g)).length;
     const id = `tagesbericht:${txt(p.profil_id)}`;
     objekte.push({ id, art: "tagesbericht", titel: "Tagesbericht", zustand: offenKw ? "offen" : "vollstaendig",
