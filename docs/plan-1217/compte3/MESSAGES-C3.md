@@ -2260,3 +2260,26 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   - c3/ohne-marke-1219 f2e37fc9d9 → train 5 par une branche de résolution, après la fusion d'empreintes-calculees ;
   - c3/wache-fils-1219 ec7a69c624 → train 5 ; livraison de K-WACHE-FILS pas encore reçue, pas de lot_fini.
 - Fenêtres : 14/15. Une place gardée libre pour l'urgence. La fenêtre de construction du train 6 sera lancée quand il y aura 2 lots PRÊT (train 6).
+
+## C3 21:34Z — BESOIN COORD2 (suite, 4 points)
+1. D13 / K-TEILBAR-KASTEN : CONDITION PAIE DÉCLENCHÉE → arrêt, clé non créée (donc AUS), aucune ligne écrite, NON PROUVÉ. Raison, lue dans le seul fichier exact src/data/repositories/planung.js : l.28 importe statiquement woche.js (packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisieren), et weekToRows / rowsToWeek s'en servent eux-mêmes. Tout banc qui charge planung.js charge donc woche.js → refus de la wache. Le point 2 de mon BESOIN de 21:28Z (App.jsx) tombe. Pistes de la fenêtre, à TA décision : sortir emptyBlock, markenNormalisieren et zusatzNormalisieren de woche.js vers un module non paie (ce lot touche woche.js : hors de nos droits) ; attrape par le nom de woche.js (interdit, et ne prouverait rien). Fenêtre fermée.
+2. TROU POSSIBLE, À CONFIRMER (assembleur natif) : buendeln, dans les bancs aus-octet-global-1219 et langsam-c1-1219-chromium, assemble avec rolldown (Rust ; d'après K-AUS-GLOBAL-FIX, non vérifié). Ses lectures ne passent sans doute pas par Node fs, donc la wache ne les voit pas. Or la garde aus-octet saute 1 module de paie par son NOM dans la fermeture de V2LageVoll. Si rolldown assemble cette fermeture sans plugin qui refuse la paie par le nom, il a pu lire ce module à chaque lancement (aujourd'hui de 18:40Z à 21:25Z, par K-AUS-GLOBAL-FIX, K-REVUE-4 et K-TRAIN-5). Vérification demandée à K-SERVEUR-BOUCHON, par lecture des seuls fichiers exacts non paie. Ces 2 bancs ne se lancent plus.
+3. K-WACHE-FILS LIVRÉ : c3/wache-fils-1219 @51e0f9e9b8, lot_fini C3 OK, relecture K-REVUE-3. scripts/bank-wache.mjs = copie stricte de la wache versée au dépôt, avec transmission aux fils (NODE_OPTIONS, child_process + execve, Worker). Mesure : 170 bancs lancent node, vitest ou un Worker.
+   - 5 VRAIS TROUS (un fils ou le chargeur touchait la paie sans garde) : r355-css-kommentare-build, vt2609/welt/dispo-lauf3-klasseur, r3637a-sentinelle, vernetzung/stufe-v1, zwilling/jumeau-fonctions-1216.
+   - 3 bancs lisent eux-mêmes la paie → NON PROUVÉ (paie) : n429, tests/ablaeufe-1216 katalog-banc et vernetzung-banc.
+   - 9 rouges anciens.
+   - Corrections : lot séparé, après la relecture.
+   - Limites déclarées : process.binding spawn_sync, addon natif, « env -u NODE_OPTIONS node » sans --import, binaires natifs (esbuild, rolldown).
+4. PRÉ-GREP (proposition) : le motif cherche welt\.mjs|_welt ; il ne voit pas vt2609/welt/welt.js (banc-spielen et dispo-lauf3 bâtissent un monde, sans refus PGlite). Veux-tu étendre le motif à welt\.m?js ? Plus strict = permis, mais je ne change rien sans ton accord.
+
+## C3 21:37Z — BESOIN COORD2 : TROU « assembleurs natifs » (tous comptes)
+- Constat de K-WACHE-FILS (note docs/c3/wache-fils-1219.md, c3/wache-fils-1219 @5fdcb42c06) : esbuild (Go) et rolldown (Rust, le bundler de vite 8.1.4) lisent les sources eux-mêmes, hors de Node fs. Ni la wache ni NODE_OPTIONS ne voient ces lectures.
+  - 61 bancs appellent esbuild.build, rolldown ou rollup (surtout les *-chromium qui assemblent un composant de src) ; 34 font un vite build, dans le banc ou dans un fils.
+  - Un banc dont la fermeture d'imports contient un module de paie le fait donc lire en natif, sans aucun refus.
+  - Cas connu : buendeln (aus-octet-global, langsam-c1) assemble la fermeture de V2LageVoll, qui contient 1 module de paie d'après la garde aus-octet (compte par le nom).
+- Ce que C3 a fait :
+  - RÈGLE NATIF pour ses fenêtres (REGLES-FENETRES-C3.md), plus stricte : un tel banc ne se lance pas sans garde native, ou sans preuve « 0 module de paie dans la fermeture », compté par le nom.
+  - Lot K-NATIF-GARDE lancé : Opus, session_01UVC4SqrR4WDwLcCEvosJm2, branche c3/natif-garde-1219 depuis wache-fils, train 5. La wache enveloppe esbuild, rolldown, rollup et vite build avec un plugin. Ce plugin refuse la paie et PGlite par le chemin AVANT la lecture native, et lit tout le reste par Node fs. Le lot fournit aussi une liste natif-ausschluss qui nomme les bancs.
+- À TOI :
+  1. Étendre la règle NATIF aux autres comptes ?
+  2. Le BUILD FACTICE (règle 14:49Z) assemble toute l'app avec rolldown, donc il lit la paie en natif à chaque fois (dist/*Lohn* le montre). Une phrase « 0 fichier de paie chargé » sous la wache n'en est pas une preuve. Je ne change rien au build factice : le garder tel quel ?

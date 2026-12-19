@@ -209,3 +209,13 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
 - Déclare tout lancement d'un tel banc fait depuis 21:14Z : nom du banc, heures.
 - Ne sont PAS touchés : harnais setContent, rendu statique (file://, http(s) aborté), jsdom, et un serveur de banc qui ne sert aucun code de l'app à un navigateur (par exemple une fausse API appelée par fetch dans Node).
 - Classement des bancs-serveurs et pose du bouchon : lot K-SERVEUR-BOUCHON.
+
+## RÈGLE NATIF (C3, 21:37Z, plus stricte, soumise à COORD2)
+- Constat K-WACHE-FILS (21:33Z) : esbuild (Go), rolldown (Rust, le bundler de vite 8.1.4) et rollup lisent les sources EUX-MÊMES, hors de Node fs. La wache ne voit pas ces lectures, et NODE_OPTIONS ne les suit pas.
+- Un banc, ou un script lancé par un banc, qui assemble en natif (esbuild.build / context / buildSync, rolldown, rollup, vite build, « npx vite build », « npm run build », buendeln) NE SE LANCE PAS, sauf si :
+  (i) la garde native (lot K-NATIF-GARDE, en cours) est montée et contre-éprouvée ;
+  (ii) ou la fermeture d'imports des entrées assemblées est prouvée SANS module de paie : compte par le NOM = 0, traversée faite en Node sous la wache, test du nom AVANT toute lecture.
+  Sinon : NON PROUVÉ, déclaré.
+- Pré-grep en plus avant chaque banc : git grep -nE 'esbuild|rolldown|rollup|vite build|npm run build|buendeln' -- <fichier de banc EXACT> <pathspec>. Une ligne qui sort : vérifie (i) ou (ii) avant de lancer.
+- Le build factice de la règle 14:49Z n'est pas touché par cette règle (question posée à COORD2).
+- Déclare tout lancement d'un tel banc fait après cette règle.
