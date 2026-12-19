@@ -13,7 +13,7 @@
 //     { verweigert: true } et rien d'autre ;
 //   · les noms : la règle des lecteurs (_innen.js#namenRegel, tout le bureau) ; l'hôte ne passe que [{ id, name }] des
 //     Stammdaten ; jamais de paie, de motif d'absence, ni de ville pour un Mitarbeiter.
-//  Rien ici n'écrit, ne lit le serveur ni ne démarre de minuterie.
+//  Rien ici n'écrit, ne lit le serveur ni ne démarre de minuterie — sauf, clé planspiel:innen_quellen_1218 AN, les lectures d'écran de innenQuellenJe.js à l'ouverture d'un intérieur.
 // ============================================================
 import ZUORDNUNG from "../lesen/innen/zuordnung.gen.json";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -24,7 +24,7 @@ import { PLANSPIEL_PROFILE } from "./schalter.js";
 import { STAMMDATEN_SCHLUESSEL } from "./baustellenQuelle.js";
 import { baustellenNamenAus } from "../lesen/baustellen.js";
 import { schichtenAusWeeks } from "../lesen/innen/_schichten.js";
-import { baustellenIndex } from "../lesen/innen/_innen.js";
+import { baustellenIndex } from "../lesen/innen/_innen.js";   import { innenQuellenJe, innenStempel } from "./innenQuellenJe.js";   // QUELLEN 19.12 (planspiel:innen_quellen_1218, AUS : le même objet)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -206,7 +206,7 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
  * Lit l'intérieur d'un élément (`ref` = id de la ville) ou d'un objet ({ domaene, ziel }, l'univers qu'un objet ouvre).
  * → { art: "innen" | "verweigert" | "kein" | "aus" | "fehler", … } ; null = élément hors table.
  */
-export async function innenLesen(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG } = {}) {
+export async function innenLesen(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG, jeLaden = innenQuellenJe } = {}) {
   const e = typeof ref === "string" ? innenEintrag(ref, tabelle) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: txt(ref.anker) || null, filter: istObj(ref.filter) ? ref.filter : null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", id: typeof ref === "string" ? ref : null, text: e.text };
@@ -219,7 +219,7 @@ export async function innenLesen(ref, { profil = null, heute = null, q = null, k
   const opt = { profil, heute, rechte, namen: PLANSPIEL_PROFILE.includes(profil), ziel: e.ziel, kw, selbst: null };
   if (e.domaene === "mitarbeiter") { opt.ma = e.ziel; delete opt.ziel; }
   let modell = null;
-  try { modell = f(quellen || innenQuellen(q || {}), opt); } catch { return { art: "fehler", domaene: e.domaene }; }
+  try { const qq = await jeLaden(e.domaene, quellen || innenQuellen(q || {}), { mod, rechte, an }); modell = innenStempel(f(qq, opt), qq); } catch { return { art: "fehler", domaene: e.domaene }; }
   if (!istObj(modell)) return { art: "fehler", domaene: e.domaene };
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell };
 }
