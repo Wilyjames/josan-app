@@ -3,12 +3,8 @@
 --  À ne jouer que pour revenir en arrière : 40001 fait rejouer PostgREST (règle 20261021225500).
 -- =============================================================================
 
-CREATE OR REPLACE FUNCTION public.zwilling_entscheidung_entscheiden(p_id text, p_option text, p_effekt text, p_auftrag_id uuid DEFAULT NULL::uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.zwilling_entscheidung_entscheiden(p_id text, p_option text, p_effekt text, p_auftrag_id uuid default null)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   ich uuid;
   e public.zwilling_entscheidungen;
@@ -61,14 +57,10 @@ begin
    where id = e.id returning * into e;
   return public.v2_dossier_zeile(e) || jsonb_build_object('neu', true);
 end;
-$function$;
+$$;
 
-CREATE OR REPLACE FUNCTION public.zwilling_selbststaendigkeit_zuruecknehmen(p_stufe integer, p_domaene text, p_version_erwartet integer)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.zwilling_selbststaendigkeit_zuruecknehmen(p_stufe int, p_domaene text, p_version_erwartet int)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_b text := coalesce(nullif(btrim(coalesce(p_domaene, '')), ''), 'global');
   v_ist int;
@@ -86,14 +78,10 @@ begin
   end if;
   return public.zwilling_selbststaendigkeit_setzen(p_stufe, p_domaene, null);
 end;
-$function$;
+$$;
 
-CREATE OR REPLACE FUNCTION public.zwilling_entscheidung_reservieren(p_id text, p_option text)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.zwilling_entscheidung_reservieren(p_id text, p_option text)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   ich uuid;
   e public.zwilling_entscheidungen;
@@ -119,4 +107,4 @@ begin
   on conflict (entscheidung_id) do update set option = excluded.option, reserviert_von = excluded.reserviert_von, reserviert_am = excluded.reserviert_am;
   return jsonb_build_object('id', e.id, 'option', p_option, 'phase', e.phase, 'neu', true);
 end;
-$function$;
+$$;

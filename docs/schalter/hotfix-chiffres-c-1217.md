@@ -3,6 +3,8 @@
 **Clé** : `read_from["hotfix:chiffres_c_1217"]` = "an" (AUS par défaut), client seulement. Aucune migration.
 Rückweg : clé AUS → chaque écran rend ce qu'il rend aujourd'hui, à l'octet (banc ①).
 
+**Profil** : Büro-Profile mit Leitstand, Eine Seite, Regler, Planspiel, Kennzahlen oder Cockpit: nur Zahlenformat, Einheiten und Texte. Rechte unverändert.
+
 **Ce que fait la clé** (FIX-CHIFFRES lot 11 ; audit 1, `docs/audit-1216/1-CHIFFRES.md`, les cosmétiques ; `src/lib/hotfixChiffresC1217.js`) :
 
 | Point | Écran | Avant | Clé AN |

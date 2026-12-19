@@ -1,0 +1,20 @@
+diff --git a/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx b/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx
+index 966e4879f4..ee7cc41b60 100644
+--- a/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx
++++ b/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx
+@@ -76,7 +76,14 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
+ describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique à l'octet", () => {
+   it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx d'avant (même props)", async () => {
+     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx");
+-    fs.writeFileSync(tmp, basis(HOST));
++    // l'hôte « d'avant » = l'hôte de la TÊTE moins les 4 ajouts exacts du montage cb5839e187 (chacun présent une seule fois) :
++    // les textes posés ensuite par d'autres lots (C LANGUE 0f091c6ddc, null-statt-0 a131179421…) restent des deux côtés.
++    const MONTAGE = [' import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */',
++      " const lk = useListeKarte();", "{lk.knopf}", "lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : "];
++    let vorher = lies(HOST);
++    for (const m of MONTAGE) { expect(vorher.split(m).length - 1, m).toBe(1); vorher = vorher.replace(m, ""); }
++    expect(vorher).not.toMatch(/ListeKarte|\blk\./);
++    fs.writeFileSync(tmp, vorher);
+     try {
+       const alt = await import(/* @vite-ignore */ tmp);
+       for (const w of AUS_WERTE) {

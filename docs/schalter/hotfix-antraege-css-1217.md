@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["hotfix:antraege_css_1217"]` = "an" (AUS par défaut), lue par le client (`schalterAn`).
 
+**Profil** : Mitarbeiter (Mitarbeiter-App, Blatt „Anträge & Belege“): nur Darstellung. Rechte unverändert.
+
 **Rückweg** : clé AUS. `MaC2EinreichenBlatt.jsx` ne pose plus l'attribut `data-hotfix1217="an"` sur l'hôte, et aucune règle de
 `src/modules/ma-einreichen/ma-c2-1217.css` ne s'applique : la feuille « Anträge & Belege » est celle d'hier, à l'octet
 (banc ①).

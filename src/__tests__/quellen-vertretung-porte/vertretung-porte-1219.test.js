@@ -1,0 +1,103 @@
+// QUELLEN · 19.12.2026 (COORD, anschluss-lesen-1217 16.7) — LA PORTE DE LA SUPPLÉANCE dans sicht.js.
+// sicht.js n'importe plus vertretungSicht1219.js (qui lit la base par kern/appTor) : celui-ci se POSE dans la porte
+// (vertretungPorteSetzen), et il est chargé AU DÉMARRAGE par src/supabase.js par un import() DYNAMIQUE sans await (COORD : le
+// morceau d'entrée reste à ±0,5 Ko de la base ; la lecture est de toute façon asynchrone).
+//  ① statique : src/main.jsx → … → src/supabase.js par des imports STATIQUES seulement (morceau d'entrée), et supabase.js
+//     lance import("…/vertretungSicht1219.js") (dynamique, jamais statique) ; le noyau pur d'anschluss n'atteint ni vertretungSicht1219 ni kern/appTor ;
+//  ② clé AN, en ne chargeant QUE src/supabase.js et sicht.js : la porte est posée quelques instants après le chargement ;
+//     l'aktuellerLeser suivant déclenche la lecture, et dès qu'elle revient le lecteur porte la suppléance (même ordre qu'avant) ; témoin : sans
+//     src/supabase.js (porte vide) → jamais de suppléance, aucune lecture ;
+//  ③ clé AUS, porte posée : le lecteur d'hier (même valeur, même objet mémo, clé de mémo inchangée), aucune lecture.
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { reinheit } from "../../modules/v2/kern/__tests__/reinheit.js";
+
+const ROOT = process.cwd();
+const lies = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+const da = (p) => { try { return fs.statSync(path.join(ROOT, p)).isFile(); } catch { return false; } };
+function statischErreichbar(von, nach) {
+  const seen = new Set(); const st = [von];
+  while (st.length) {
+    const m = st.pop(); if (seen.has(m)) continue; seen.add(m);
+    if (m === nach) return true;
+    if (!/\.(jsx?|mjs)$/.test(m) || /(^|\/)lohn[^/]*$|^src\/modules\/lohn\/|^src\/lib\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|AbwesenheitenView\.jsx$/i.test(m)) continue;
+    for (const x of lies(m).matchAll(/(?:import|export)\s[^'"`;]*?from\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|;\s*import\s*["']([^"']+)["']/gm)) {
+      const s = x[1] || x[2] || x[3]; if (!s || !s.startsWith(".")) continue;
+      const b = path.posix.normalize(path.posix.join(path.posix.dirname(m), s));
+      const t = [b, `${b}.js`, `${b}.jsx`, `${b}/index.js`, `${b}/index.jsx`].find(da); if (t) st.push(t);
+    }
+  }
+  return false;
+}
+
+const ZEILE = { profil: "fuhrpark", durch: "einsatzleiter", datum: "2026-12-01", bis: "2099-12-31" };
+const client = () => { const c = { n: 0, rpc: async () => { c.n += 1; return { data: [ZEILE], error: null }; } }; return c; };
+const warte = () => new Promise((r) => setTimeout(r, 0));
+
+async function welt({ mitHost, an }) {
+  vi.resetModules();
+  if (mitHost) { vi.stubGlobal("window", {}); vi.stubGlobal("localStorage", { getItem: () => null, setItem() {}, removeItem() {} }); await import("../../supabase.js"); }   // comme les bancs pwa (agenten-axe-r24)   // l'hôte du démarrage (pose aussi le client dans la porte commune)
+  const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
+  const { akteurLeserSetzen } = await import("../../lib/akteurKarte.js");
+  const { setRechteZeilen, rechteStand } = await import("../../lib/rechteSpeicher.js");
+  const { appTorSetzen } = await import("../../modules/v2/kern/appTor.js");
+  const sicht = await import("../../modules/v2/anschluss/sicht.js");
+  const c = client(); appTorSetzen({ supabase: () => c });   // le client du banc à la place du vrai (aucun réseau)
+  schalterLeserSetzen(() => (an ? { "fix:vertretung_ende_1219": "an" } : {}));
+  setRechteZeilen([{ rolle: "einsatzleiter", permission: "ansicht.plan" }, { rolle: "fuhrpark", permission: "ansicht.fzliste" }]);
+  akteurLeserSetzen(() => ({ name: "Probe", drole: "einsatzleiter" }));
+  return { c, sicht, rechteStand };
+}
+
+afterEach(() => { vi.resetModules(); vi.unstubAllGlobals(); });
+
+describe("① le chemin du démarrage", () => {
+  it("src/main.jsx atteint src/supabase.js par des imports STATIQUES (morceau d'entrée) ; supabase.js charge vertretungSicht1219.js en DYNAMIQUE", () => {
+    expect(statischErreichbar("src/main.jsx", "src/supabase.js")).toBe(true);
+    expect(lies("src/supabase.js")).toMatch(/import\("\.\/modules\/v2\/anschluss\/vertretungSicht1219\.js"\)\.catch\(\(\) => null\);/);
+    expect(lies("src/supabase.js")).not.toMatch(/import\s+["']\.\/modules\/v2\/anschluss\/vertretungSicht1219\.js["']/);   // jamais statique (morceau d'entrée)
+    expect(statischErreichbar("src/main.jsx", "src/modules/v2/anschluss/vertretungSicht1219.js")).toBe(false);
+  });
+  it("sicht.js ne l'importe plus ; le noyau pur d'anschluss n'atteint ni vertretungSicht1219 ni kern/appTor (16.7)", () => {
+    expect(lies("src/modules/v2/anschluss/sicht.js")).not.toMatch(/from "\.\/vertretungSicht1219\.js"/);
+    for (const f of ["index.js", "sicht.js"]) {
+      const d = reinheit(path.join(ROOT, "src/modules/v2/anschluss", f)).dateien.map((x) => path.relative(ROOT, x));
+      expect(d, f).not.toContain("src/modules/v2/anschluss/vertretungSicht1219.js");
+      expect(d, f).not.toContain("src/modules/v2/kern/appTor.js");
+    }
+  });
+});
+
+describe("② clé AN : la suppléance est appliquée dès la première lecture, par le seul hôte du démarrage", () => {
+  it("avec src/supabase.js : porte posée après le chargement → l'aktuellerLeser suivant lit ; revenue → la suppléance (droits du remplacé)", async () => {
+    const { c, sicht } = await welt({ mitHost: true, an: true });
+    await vi.waitFor(() => { sicht.aktuellerLeser(); expect(c.n).toBe(1); }, { timeout: 5000, interval: 5 });   // la porte se pose (import dynamique), la lecture part
+    await warte(); await warte();
+    expect(c.n).toBe(1);   // une seule lecture
+    const L1 = sicht.aktuellerLeser();
+    expect(L1.darf.fuhrpark).toBe(true);
+    expect(L1.vertretung).toEqual([{ profil: "fuhrpark", bis: "2099-12-31" }]);
+    expect(L1.profil).toBe("einsatzleiter");
+  });
+  it("témoin : sans src/supabase.js (porte vide) → aucune lecture, jamais de suppléance", async () => {
+    const { c, sicht } = await welt({ mitHost: false, an: true });
+    sicht.aktuellerLeser(); await warte(); await warte();
+    expect(c.n).toBe(0);
+    expect(sicht.aktuellerLeser().darf.fuhrpark).toBe(false);
+    expect("vertretung" in sicht.aktuellerLeser()).toBe(false);
+  });
+});
+
+describe("③ clé AUS, porte posée : le lecteur d'hier", () => {
+  it("même valeur que leserAus, même objet mémo, clé de mémo = rechteStand, aucune lecture", async () => {
+    const { c, sicht, rechteStand } = await welt({ mitHost: true, an: false });
+    const L = sicht.aktuellerLeser();
+    expect(L).toEqual(sicht.leserAus({ profil: "einsatzleiter" }));
+    expect("vertretung" in L).toBe(false);
+    expect(sicht.aktuellerLeser()).toBe(L);
+    expect(typeof rechteStand()).toBe("number");
+    await warte(); expect(c.n).toBe(0);
+  });
+});

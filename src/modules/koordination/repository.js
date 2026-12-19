@@ -2236,3 +2236,7 @@ async function faktenGesehenLauf({ fakten = [], tag = null } = {}) {
   queryClient.invalidateQueries({ queryKey: ["koordination"] });
   return { neueAufgaben };
 }
+// RACCORD (19.12) · « Heute zuerst » (E-1/E-2) : ce module, chargé au démarrage par la coque et déjà maître de la lecture des Ziele,
+// pose la porte de Tagesbericht (tagesbericht/zieleQuelle.js) ; Tagesbericht ne le nomme jamais (Brandmauer ⑨ de ziele-pglite).
+import { zieleQuellePorteSetzen } from "../tagesbericht/zieleQuelle.js";
+zieleQuellePorteSetzen((drole) => koordinationRepository.uebersicht({ drole }));

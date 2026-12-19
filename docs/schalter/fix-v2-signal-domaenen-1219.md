@@ -4,6 +4,8 @@
 Côté CLIENT seulement : aucune fonction serveur, aucune migration, aucune écriture ; le canal reste « still » (aucun son, aucun Push).
 **Rückweg** : clé AUS → `anschluss/signale.js#v2Signale` rend exactement ce qu'il rendait hier.
 
+**Profil** : Büro-Profile, die V2-Signale erhalten: zusätzlich Meldungen zu Fahrzeug, Bett, Material und Büro (still, kein Push). Kein Lohn. Rechte unverändert.
+
 **Pourquoi** : `v2Signale` (l.45) ne prenait que les verdicts du personnel, et les marquait tous `domaene: "personal"`. Les branches Fahrzeug, Bett, Material et Büro de `ereignisseAusVerdikten` ne recevaient donc jamais rien.
 
 **Ce que fait la clé** (`src/modules/v2/propagation/audit1219.js#andereVerdikte`, pur) :

@@ -32,5 +32,5 @@ export function useZielEcht(z, { an = zielEchtAn } = {}) {
 /** À la place du bandeau « Übung » : données réelles → le bandeau de la copie réelle ; sinon `alt` (le bandeau d'hier). */
 export function zielBand(z, alt) {
   if (!z || !z.echt) return alt;
-  return <p className="v2e-leise" data-v2-ziel-echt="">{tt(z.verweigert ? "Keine Berechtigung für den Wochenplan." : "Echte Daten · nur lesen · Störung nur auf der Kopie gerechnet, nichts wird geändert.")}</p>;
+  return <p className="v2e-leise" data-v2-ziel-echt="">{tt(z.verweigert ? "Keine Berechtigung für den Wochenplan." : "Echte Daten · nur lesen · Störung nur angenommen, nichts wird geändert.")}</p>;
 }

@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["vernetzung:kette_1217"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` = "an". La clé est AUS par défaut. Lot V4 de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ②).
 
+**Profil** : Zwilling-Regler, Reiter Autonomie, Bildschirm „Ketten“: Stufen setzen nur Geschäftsführung (`chefin`), lesen das Büro. Kein Lohn, Rechte unverändert.
+
 **Ce que fait la clé** : héritage le long d'une chaîne.
 
 - **Chaînes** : ce sont les composantes connexes du graphe `weiter` du catalogue unique (`docs/ablaeufe-1217/KATALOG.json`), soit **88** chaînes et **434** Abläufe membres. Les 266 autres Abläufe sont seuls.

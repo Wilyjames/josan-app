@@ -1,5 +1,7 @@
 # Clé `vernetzung:auto_max_1217` — LOT 51 AUTO-MAX : chaque Ablauf hors paie au plafond que permet le code
 
+**Profil** : Kein Bildschirm: Server-Migration setzt jeden Ablauf außer Lohn auf seinen Deckel; sichtbar über das Steuerpult (Planspiel) und den Zwilling-Regler. Kein Lohn, Rechte unverändert.
+
 read_from["vernetzung:auto_max_1217"] = "an" · par défaut AUS · lue par la migration `20261217202000_auto_max.sql` (au passage et par son trigger).
 
 **Ordre de la Chefin** : « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. »

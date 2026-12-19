@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["vernetzung:ausfuehrer_1217"]` = "an", **avec** la maîtresse `concept:vernetzung_1217` = "an". La clé est AUS par défaut. Lot V5 de la VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md` ④).
 
+**Profil** : Büro mit Zwilling-Regler — „Mein Zwilling“, Karte „Aufträge des Zwillings“ (Ja, Nein, Einspruch, Rückgängig); die Aufträge-RPC nur fürs Büro, kein Mitarbeiter-Konto. Rechte unverändert.
+
 **Ce que fait la clé** : les exécuteurs communs des niveaux 2, 3 et 4.
 
 - **Registre des gestes** (`src/lib/vernetzung/gesten.js`). Les lots V6.* y enregistrent chaque geste : `entwurf`, `ausfuehren` (la fonction de dépôt citée par la dissection), `rueckgaengig`.

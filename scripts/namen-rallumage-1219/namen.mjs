@@ -42,8 +42,11 @@ const UHR = new Date(arg("uhr", new Date().toISOString().slice(0, 10) + "T09:00:
 const ECRANS = ["concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218", "concept:v2_ecran_wochenplan_1217", "concept:v2_ecran_dossier_1217",
   "concept:v2_ecran_krise_1217", "concept:v2_ecran_mz_1217", "concept:v2_ecran_steuerung_1218"];
 const NAMEN_KEYS = ["fix:v2_namen_verdikt_1219", "fix:namen_ohne_id_1219"];
-export const SCHLUESSEL = Object.freeze([...new Set([...PAKETE.R0.schluessel, ...PAKETE.R1.schluessel, ...PAKETE.R2.schluessel,
-  ...ECRANS, ...NAMEN_KEYS])]);   // ergebnis_1218 / A8 : HORS de R2 (décision COORD 05:44Z) — sans zwilling_suite (R3), aucun chemin ne l'atteint
+// --pakete R0[,R1,R2] (défaut R0,R1,R2) : les paquets de la carte ; --ohne-ecrans : sans les clés d'écran (la carte prod seule
+// ouvre ou non les écrans) ; --ohne-namen : contre-épreuve. Ergebniskontrolle : HORS de R2 (R3 éteinte, décision COORD 05:44Z).
+const PAKET_IDS = String(arg("pakete", "R0,R1,R2")).split(",").filter(Boolean);
+for (const i of PAKET_IDS) if (!PAKETE[i]) throw new Error(`paquet inconnu : ${i}`);
+export const SCHLUESSEL = Object.freeze([...new Set([...PAKET_IDS.flatMap((i) => PAKETE[i].schluessel), ...(flag("ohne-ecrans") ? [] : ECRANS), ...NAMEN_KEYS])]);
 
 // ---- les trois Mitarbeiter ---------------------------------------------------------------------------------------------------
 export const U = Object.freeze(["7e1a0c2d-4b6f-4a1e-9c3d-000000000001", "7e1a0c2d-4b6f-4a1e-9c3d-000000000002", "7e1a0c2d-4b6f-4a1e-9c3d-000000000003"]);
@@ -196,6 +199,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
       const namen = { [SELBST]: 0, [DRITTER]: 0 }; let du = 0;
       for (const s of schirme) {
         if (s.griff !== "ok" && s.ohne) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : ${s.ohne}` });
+        else if (s.griff !== "ok" && s.id === "lage>Simulation" && schirme.some((x) => x.id === "lage" && x.zonen > 0)) (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : voulu : hotfix7 D1, Simulation retirée sous echte AN` });   // COORD 06:11Z
         else if (s.griff !== "ok") (lauf.info = lauf.info || []).push({ profil: drole, schirm: s.id, detail: `${s.griff} : écran non offert à ce profil (droits)` });
         for (const b of urteil({ drole, v2: s.v2, seite: s.seite, alt: um.alt, homonymMarke: variante === "marque" })) lauf.befunde.push({ profil: drole, variante, schirm: s.id, ...b });
         namen[SELBST] += zaehl(s.v2, wort(SELBST)); namen[DRITTER] += zaehl(s.v2, wort(DRITTER)); du += zaehl(drole === "mitarbeiter" ? s.seite : s.v2, /\bDu\b/g);
