@@ -231,8 +231,8 @@ describe("⑤ aucune écriture", () => {
 describe("⑥ la source", () => {
   const D = "src/modules/v2/ansicht/szenarienEcht";
   const dateien = fs.readdirSync(path.join(WURZEL, D)).filter((n) => /\.(jsx?|mjs)$/.test(n) && !/lohn/i.test(n));
-  it("trois fichiers, sans lookbehind, sans px, sans <select>, sans kriseWelt ni supabase, sans clé d'exercice", () => {
-    expect(dateien.sort()).toEqual(["SzenarienEcht.jsx", "modell.js", "schalter.js"]);
+  it("quatre fichiers, sans lookbehind, sans px, sans <select>, sans kriseWelt ni supabase, sans clé d'exercice", () => {
+    expect(dateien.sort()).toEqual(["SzenarienEcht.jsx", "infoWertEcht.js", "modell.js", "schalter.js"]);   // + infoWertEcht.js (K-INFO-WERT-ECHT, clé AUS propre)
     for (const n of dateien) {
       const s = lies(`${D}/${n}`);
       const code = s.split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");

@@ -97,7 +97,9 @@ describe("⑤ clé, app inchangée, code, fiche", () => {
     expect(infoWertAn((k) => k === INFO_WERT_SCHALTER)).toBe(true);
     for (const k of [undefined, null, "an", () => false, () => "an", () => { throw new Error("x"); }]) expect(infoWertAn(k)).toBe(false);
   });
-  it("aucun fichier de src (hors bancs) n'importe infoWert.js : clé AUS = app identique", () => {
+  //  K-INFO-WERT-ECHT (c3, 19.12, déclaré) : UN importeur, en liste FERMÉE — l'écran szenarien-echt, derrière sa propre clé AUS
+  //  concept:v2_info_wert_echt_1219 (AUS = octet prouvé par src/__tests__/c3-info-wert-echt-1219, ②). Tout autre importeur reste rouge.
+  it("aucun fichier de src (hors bancs) n'importe infoWert.js, sauf l'écran szenarien-echt derrière sa clé AUS : clé AUS = app identique", () => {
     const treffer = [];
     const lauf = (dir) => {
       for (const e of fs.readdirSync(path.join(WURZEL, dir), { withFileTypes: true })) {
@@ -108,7 +110,7 @@ describe("⑤ clé, app inchangée, code, fiche", () => {
       }
     };
     lauf("src");
-    expect(treffer).toEqual([]);
+    expect(treffer).toEqual(["src/modules/v2/ansicht/szenarienEcht/infoWertEcht.js"]);
   });
   it("pur : imports du lot ziel seulement ; aucune écriture, aucune paie, aucun lookbehind, aucun px", () => {
     const s = lies("src/modules/v2/ziel/infoWert.js");
