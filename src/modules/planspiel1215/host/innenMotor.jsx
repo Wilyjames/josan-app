@@ -17,13 +17,14 @@ import { ansichtenVon } from "../../../lib/roles.js";
 import { zentraleWas, zentraleAn, zentraleLesen, quartiereAn, quartiereLesen, quellenStempelAn, quellenZeiten } from "./montagen.js";
 import { stempelAusInnen } from "../../v2/quellen/stempel.js";
 import { QuellStempel } from "../../v2/quellen/QuellStempel.jsx";
+import { ZEIT_ART, ZEIT_NUR_LESEN } from "./zeit.js";   // ZEIT 1218 : les mots de la semaine choisie (zeit.js est déjà lu par appDaten.jsx)
 
 // les lecteurs des vues montées, chargés à la première ouverture seulement (clés AUS : jamais chargés)
 export const MONTAGE_LESER = Object.freeze({
   zentrale: () => Promise.all([import("./pupitre/pupitreDaten.js"), import("../../../lib/vernetzung/leser.js"), import("../lesen/zentrale.js"), import("../lesen/pupitre.gen.json")])
     .then(([P, V, Z, G]) => ({ roh: P.pultRohLesen, schutz: V.schutzRegler, lesen: Z.lesenZentrale, gen: G.default || G })),
   quartiere: () => Promise.all([import("../../v2/anschluss/appStand.js"), import("../../v2/anschluss/echt.js"), import("../lesen/quartiere.js")])
-    .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, lesen: Q.lesenQuartiere })),
+    .then(([A, E, Q]) => ({ stand: A.appStand, laufen: E.lauf, montag: E.montagVon, lesen: Q.lesenQuartiere })),
 });
 
 /** QUELLEN (concept:v2_quellen_1218) : un tampon par source de l'intérieur, sous sa ligne « Stand » ; clé AUS ou rien lu : null. */
@@ -48,6 +49,14 @@ export function quelleWort(k) {
 }
 const istGelesen = (v) => { const t = txt(v); return t === "gelesen" || /^\d+ gelesen\b/.test(t); };   // « 12 gelesen (höchstens 200) » (lesen/zentrale.js)
 const istVerweigert = (v) => { const t = txt(v); return t === "verweigert" || t === "nicht erlaubt"; };
+/** ZEIT 1218 : la feuille de la ligne de la semaine dans un intérieur (rem seulement, 1px pour le trait), posée AVEC elle. */
+export const ZEIT_ZEILE_CSS = `
+.ps1215 .pli-zeit{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.75rem .75rem 0;padding:.5rem .75rem;border:1px solid var(--st-warn);border-radius:.875rem;background:linear-gradient(var(--st-warn-fl),var(--st-warn-fl)),var(--flaeche-hoch);color:var(--tx-body);font-size:.8125rem;line-height:1.35}
+.ps1215 .pli-zeit[data-art="vorschau"]{border-color:var(--st-info);background:linear-gradient(var(--st-info-fl),var(--st-info-fl)),var(--flaeche-hoch)}
+.ps1215 .pli-zeit i{font-style:normal;color:var(--st-warn)}
+.ps1215 .pli-zeit[data-art="vorschau"] i{color:var(--st-info)}
+.ps1215 .pli-zeit b{font-weight:800;color:var(--tinte);white-space:nowrap}
+`;
 /** La feuille des tampons (rem seulement, 1px pour le trait), posée AVEC eux : clé AUS ou rien lu → ni tampon ni feuille (la couche
  *  des intérieurs garde sa feuille d'hier, à l'octet). */
 export const QUELLEN_CSS = `
@@ -113,13 +122,15 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
     if (ref && typeof ref === "object" && ref.domaene === "zentrale") {   // MONTAGES · E6
       if (!zentraleAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "zentrale" };
       let L = null; try { L = await montageLeser.zentrale(); } catch { return { art: "fehler", domaene: "zentrale" }; }
-      return gelesenUm(await zentraleLesen(ref, { profil, heute, ...L }));
+      const nurJetzt = app.zeit && app.zeit.jetzt === false ? { roh: async () => null, schutz: () => null } : {};   // ZEIT 1218 : hors « Jetzt », le Steuerpult et les plafonds (lus pour maintenant) ne sont pas passés → « nicht gelesen » (AUS : app.zeit absent)
+      return gelesenUm(await zentraleLesen(ref, { profil, heute, ...L, ...nurJetzt }));
     }
     if (ref && typeof ref === "object" && ref.domaene === "quartiere") {   // MONTAGES · E5
       if (!quartiereAn(profil, ...(an ? [an] : []))) return { art: "aus", domaene: "quartiere" };
       let L = null; try { L = await montageLeser.quartiere(); } catch { return { art: "fehler", domaene: "quartiere" }; }
       let rechte = null; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
-      return gelesenUm(await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, ...L }));
+      const woche = app.zeit && typeof app.zeit.montag === "string" ? app.zeit.montag : null;   // ZEIT 1218 : la semaine de la ville (AUS : app.zeit absent)
+      return gelesenUm(await quartiereLesen(ref, { profil, heute, rechte, quellen: app._innenQ || null, woche, ...L }));
     }
     let zd = null;
     if (typeof ref === "string" && /^[a-z]+:/.test(ref.trim())) { try { zd = (await zielTabelle()).zielDomaene || null; } catch { zd = null; } }
@@ -134,9 +145,15 @@ export function innenMotorBauen({ app, profil, heute, ansichtLaden, an, wurzelBa
         jetzt: Math.floor(Date.now() / 60000), ...(an ? { an: () => quellenStempelAn(an) } : {}) });   // jetzt : « Stand hh:mm » le jour même
     } catch { return null; }
   };
+  // ZEIT 1218 (CV:937) : hors « Jetzt », la semaine choisie reste visible dans l'intérieur (la couche couvre la barre de la ville) ;
+  // sa feuille est posée avec elle (AUS ou « Jetzt » : ni ligne ni feuille)
+  const zeitZeile = () => {
+    const z = app.zeit && app.zeit.jetzt === false ? app.zeit : null, w = z ? ZEIT_ART[z.art] : null;   // ZEIT 1218 (AUS : app.zeit absent → rien)
+    return w ? <><style>{ZEIT_ZEILE_CSS}</style><p className="pli-zeit" role="status" data-art={z.art}><i aria-hidden="true">{w.zeichen}</i><b>{`${w.wort} · ${z.kw}`}</b><span>{ZEIT_NUR_LESEN}</span></p></> : null;
+  };
   const malen = () => {
     const s = app._innenSchicht; if (!s) return;
-    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} />);
+    s.wurzel.render(<InnenSchicht {...s.props} lesen={lesen} ansichtLaden={ansichtLaden} standZusatz={standZusatz} kopfZeile={zeitZeile()} />);
   };
   const schliessen = () => {
     const s = app._innenSchicht; app._innenSchicht = null;
