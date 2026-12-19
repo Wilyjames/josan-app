@@ -154,6 +154,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_fristen_echt_1219", phase: "vergleich", sieht: LEITUNG, was: "Krise: Fristen auf echten Daten (nur mit fristen_fragil)" },   // I150i compte 2 : fiche concept-v2-fristen-echt-1219.md ; sans effet tant que fristen_fragil reste AUS
   // Pilot auf Lesen — echte Daten, nur lesen, nur Leitung
   { key: "concept:v2_echte_daten_1217", phase: "pilot", sieht: LEITUNG, was: "Echte Daten lesen (in den Leitungs-Bildschirmen)" },
+  { key: "concept:v2_domaenen_alle_1219", phase: "vorbereitung", sieht: PLAN, was: "Quellenband: eine Zeile je Bereich (Personal, Fahrzeug, Unterkunft, Material, Büro), V2 und V1 (nur mit Echte Daten an)" },   // K-R5 (compte 3) : fiche concept-v2-domaenen-alle-1219.md (pilot-173-174 ①)
   { key: "concept:v2_ecran_dossier_1217", phase: "pilot", sieht: LEITUNG, was: "Dossier aus der Lage" },
   { key: "concept:v2_ecran_lage_1217", phase: "pilot", sieht: LEITUNG, was: "Lage-Zeile" },
   { key: "concept:v2_ecran_lage_voll_1218", phase: "pilot", sieht: LEITUNG, was: "Lage vollständig" },
