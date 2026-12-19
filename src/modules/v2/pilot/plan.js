@@ -81,6 +81,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_quellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Stand und Quelle an jedem Element" },
   { key: "concept:v2_ressource_rueckkehr_1219", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "teamleiter", "fuhrpark", "material"]), was: "Ressource wieder einsatzbereit" },
   { key: "concept:v2_ein_ausfuehrer_1219", phase: "vorbereitung", sieht: MOTOR, was: "Ein Ausführer: nur über die Vernetzung (Motor)" },   // compte 3 (pilot-173-174 ①)
+  { key: "concept:v2_ueberwachung_server_1219", phase: "vorbereitung", sieht: MOTOR, was: "Überwachung auf dem Server: Lücken ohne offenen Browser" },
+  { key: "concept:v2_ueberwachung_server_ansicht_1219", phase: "vorbereitung", sieht: GF, was: "Überwachung: vom Server gemeldete Lücken sehen" },
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },

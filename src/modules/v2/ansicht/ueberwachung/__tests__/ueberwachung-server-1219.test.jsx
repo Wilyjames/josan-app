@@ -1,6 +1,6 @@
 // ============================================================
 //  K-R8 (compte 3, 19.12.2026) — l'écran de la surveillance serveur (concept:v2_ueberwachung_server_ansicht_1219, AUS).
-//   ① AUS = l'écran d'avant À L'OCTET : le code d'avant (git show de la base e47cec2c41) et le code d'aujourd'hui rendent le même
+//   ① AUS = l'écran d'avant À L'OCTET : le code d'avant (le code d'aujourd'hui MOINS la liste fermée KOMPLEMENTE du lot, sans sha) et le code d'aujourd'hui rendent le même
 //     HTML, pour chaque valeur « non an » de la clé, avec et sans les clés voisines (datum, namen) ; contre-épreuve : AN → différent ;
 //   ② l'image : « ohne Messung » dit par source, jamais un nom de groupe technique ; non lu → « nicht gelesen », jamais 0 ;
 //     les trois états (ohne Messung / nicht mehr gemeldet / geschlossen) jamais confondus ; refus dits tels quels ;
@@ -9,7 +9,6 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, afterAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -22,9 +21,35 @@ import { PAIE_NAME } from "../../../../../../docs/ablaeufe-1216/dissection/d2-al
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const DIR = "src/modules/v2/ansicht/ueberwachung";
-const BASIS = "e47cec2c41";
 const lies = (p) => { if (PAIE_NAME.test(p)) throw new Error(`paie : ${p} n'est jamais lu`); return fs.readFileSync(path.join(WURZEL, p), "utf8"); };
-const amBasis = (p) => { if (PAIE_NAME.test(p)) throw new Error(`paie : ${p}`); return execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }); };
+// Le code d'avant SANS sha figé (refus A6 19.12 : un sha figé tombe dès que l'essai avance) : liste FERMÉE des changements du lot
+// K-R8 dans les deux fichiers existants, [aujourd'hui, avant]. Chacun doit se trouver EXACTEMENT une fois ; le reste du fichier
+// est pris tel quel. Toute autre ligne touchée par K-R8 manquerait ici et le banc ② de KOMPLEMENTE le dit (aucune trace K-R8 restante).
+// Vérifié une fois à la pose, hors banc : la reconstruction = la base du lot à l'octet, pour les deux fichiers.
+const KOMPLEMENTE = Object.freeze({
+  "modell.js": [
+    ["export function ueberwachungBild(stand, neu = null, dazu = null) {   // I163d : `neu` = le format TT.MM.JJJJ sous la clé AN ; null = comme avant ; K-R8 1219 : `dazu` = jobs de server1219.js sous la clé écran AN ; null = registre d'hier",
+      "export function ueberwachungBild(stand, neu = null) {   // I163d : `neu` = le format TT.MM.JJJJ sous la clé AN ; null = comme avant"],
+    ["const server = (Array.isArray(dazu) && dazu.length ? [...SERVER_JOBS, ...dazu] : SERVER_JOBS).map(", "const server = SERVER_JOBS.map("],
+  ],
+  "V2Ueberwachung.jsx": [
+    ['import { ueberwachungServerAnsichtAn, SERVER_JOBS_1219 } from "./server1219.js"; import { V2UeberwachungLuecken } from "./V2UeberwachungLuecken.jsx";   // K-R8 (C3, 19.12) : concept:v2_ueberwachung_server_ansicht_1219 (AUS : rien de plus)\n', ""],
+    ["export function UeberwachungAnsicht({ roh, laedt = false, onNeu = null, luecken = null }) {", "export function UeberwachungAnsicht({ roh, laedt = false, onNeu = null }) {"],
+    [", ueberwachungServerAnsichtAn() ? SERVER_JOBS_1219 : null), [roh]);   // K-R8 : AUS → null, le registre d'hier   // I163d", "), [roh]);   // I163d"],
+    ["      {luecken}\n", ""],
+    [" luecken={ueberwachungServerAnsichtAn() ? <V2UeberwachungLuecken rpc={rpc || echtesRpc} /> : null} />;", " />;"],
+  ],
+});
+const vorher = (datei, text) => {
+  let t = text;
+  for (const [neu, alt] of KOMPLEMENTE[datei]) {
+    const n = t.split(neu).length - 1;
+    if (n !== 1) throw new Error(`${datei} : complément trouvé ${n} fois (attendu 1) : ${neu.slice(0, 60)}`);
+    t = t.replace(neu, () => alt);
+  }
+  return t;
+};
+const amBasis = (p) => vorher(path.basename(p), lies(p));
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const ROH = { stand: "2026-12-18T18:00:00Z", jobs: [{ name: "vernetzung-tick", zeitplan: "*/5 * * * *", aktiv: true, zuletzt: "2026-12-18T17:55:00Z", status: "succeeded" }],
@@ -42,6 +67,25 @@ const basisSetzen = () => {
   return v;
 };
 afterAll(() => { for (const f of TMP) try { fs.unlinkSync(f); } catch { /* déjà retiré */ } });
+
+describe("⓪ le code d'avant sans sha : liste fermée KOMPLEMENTE", () => {
+  it("chaque complément trouvé une fois ; après retrait, aucune trace K-R8 ; contre-épreuve : un complément altéré → refus", () => {
+    for (const datei of Object.keys(KOMPLEMENTE)) {
+      const heute = lies(`${DIR}/${datei}`);
+      const alt = vorher(datei, heute);
+      expect(alt).not.toBe(heute);
+      expect(alt).not.toMatch(/K-R8|server1219|SERVER_JOBS_1219|luecken|Luecken|\bdazu\b/);
+      // contre-épreuve : un complément qui ne se trouve plus (ligne retouchée) ou deux fois → le banc refuse, il ne devine pas
+      const [neu] = KOMPLEMENTE[datei][0];
+      expect(() => vorher(datei, heute.replace(neu, () => neu + " "))).not.toThrow();   // ajout APRÈS le complément : encore trouvé
+      expect(() => vorher(datei, heute.replace(neu, () => neu.slice(0, -2)))).toThrow(/trouvé 0 fois/);
+      expect(() => vorher(datei, heute + "\n" + neu)).toThrow(/trouvé 2 fois/);
+    }
+    // aujourd'hui, les deux fichiers portent la trace K-R8 que la liste retire
+    expect(lies(`${DIR}/V2Ueberwachung.jsx`)).toMatch(/K-R8/);
+    expect(lies(`${DIR}/modell.js`)).toMatch(/K-R8/);
+  });
+});
 
 describe("① clé écran AUS = l'écran d'avant à l'octet", () => {
   it("chaque valeur non « an », avec/sans clés voisines : même HTML que la base ; contre-épreuve AN → différent", async () => {
