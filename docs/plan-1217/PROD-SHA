@@ -1,4 +1,5 @@
-21309d3a820c118c8ebdb06e37bad896e9a4c7c5
+9d0a695feda8ab993b751d49b279f956998c0e80
+# 2026-12-19T09:16Z 9d0a695fed = 21309d3a82 + SELBST Eskalation afa976d989 + Überwachung 628d94c7fb (index-Cbgj1UYd.js) + clé fix:v2_ueberwachung_namen_1219 an · smoke 8/8 stg+prod
 # 2026-12-19 09:10Z HOTFIX PLANSPIEL 21309d3a82 (index-DjCNgtly.js) + cles an: fix:planspiel_null_1218, laufend_null_1219, probe_fest_1219, keine_fakezahlen_1219 · smoke 8/8 stg+prod
 # 2026-12-19T08:43Z 43a3f1851e = caa573cb95 + DOSSIER lot D f49eb18f42 (Erlös sous kein_falsches_gruen AN ; fix:projekte_kein_falsches_gruen_1219 AUS, le Chef l'allume), smoke 8/8
 # 2026-12-19T08:27Z caa573cb95 = 42dc6dfa54 + RACCORD hotfix UUID cea3d43f3d (clé namen_verdikt déjà AN), smoke 8/8 staging+prod
