@@ -11,7 +11,7 @@
 import { stufeFuer } from "./stufe.js";
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
-import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js";   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
+import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
   try {
@@ -107,8 +107,9 @@ export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_POR
  *  serveur), défaire ensuite, puis conclure (rueckgaengig ; si le geste échoue : l'ordre redevient ausgefuehrt). Le second
  *  onglet est refusé AVANT toute écriture métier : { lief: false, grund: "vergeben" }. */
 async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
+  if (rueckVerweigert()) return { lief: false, grund: "kein_recht" };   // A44 : compte sans profil de bureau → aucun appel (zwilling_regler_garde)
   const res = await porten.rueckReservieren({ p_id: auftrag.id });
-  if (!res || res.fehler) return { lief: false, grund: "vergeben", code: res ? res.code : "" };
+  if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "" };
   try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
   catch { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); return { lief: false, grund: "fehler" }; }
   const r = await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: true, p_grund: null });
