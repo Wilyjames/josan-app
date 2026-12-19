@@ -72,10 +72,10 @@ describe("HOTFIX I165 · ④ état lu → identique", () => {
   it("table d'un état sain : même forme (pas de nichtGelesen), noms et Einsätze lus ; texte sans id inchangé", () => {
     karte(PROD);
     const t = namenTafel(echtStand());
-    expect(Object.keys(t).sort()).toEqual(["einsaetze", "personen"]);
+    expect(Object.keys(t).sort()).toEqual(["dinge", "einsaetze", "personen"]);   // HOTFIX UUID (COORD 08:03Z) : + les ids d'objets de l'état ; toujours pas de nichtGelesen
     expect(t.personen.size).toBeGreaterThan(0);
     expect(namenErsetzen("Montag frei", t, "chefin")).toBe("Montag frei");
-    expect(namenErsetzen(`${ID} fehlt`, { personen: new Map(), einsaetze: new Map() }, "chefin")).toBe(`${ID} fehlt`);   // table lue mais vide : comme avant
+    expect(namenErsetzen(`${ID} fehlt`, { personen: new Map(), einsaetze: new Map() }, "chefin")).toBe(`${EINE_PERSON} fehlt`);   // HOTFIX UUID (COORD 08:03Z) : table lue mais vide → aucun id visible (avant : l'id restait, défaut relevé par SELBST)
     appStandMelden(echtStand()); expect(appStand()).not.toBe(null);
   });
 });
