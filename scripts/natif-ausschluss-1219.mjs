@@ -32,7 +32,7 @@ export const PATHSPEC = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob
 export const PAIE_NAME = (f) => istPaie(f) || /lohn/i.test(f) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|maLohnSicht\.js|lohnPruefung\.js)$/i.test(f);
 const CODE = /\.(m?js|jsx|cjs|ts|tsx|mts|cts)$/;
 const BANC = /\.(test|spec)\.(m?js|jsx|cjs|ts|tsx)$/;
-export const NATIF_GREP = /esbuild|rolldown|rollup|vite build|npm run build|buendeln/;   // = le pré-grep natif (git grep -E)
+export const NATIF_GREP = /esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite\/bin|vite\.js/;   // = le pré-grep NATIF de REGLES-FENETRES-C3 (COORD3 22:22Z)
 const VITE_IMPORT = /from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)|require\(\s*["'`]vite["'`]\s*\)/;
 /** Pré-grep natif, PLUS « build() / createBuilder() de vite importé par son nom » (trou du pré-grep, constat 22:15Z). */
 const VITE_CLI_BUILD = /["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,\s*\[?\s*["'`]build["'`]/;   // execFileSync(node, ["…/vite.js", "build", …]) ou spawn("vite", ["build"])

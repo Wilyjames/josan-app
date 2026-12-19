@@ -55,16 +55,20 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
   - le test PGlite (qui fait un realpath) n'est pas appelé dans ce cas.
 - PGlite reste REFUSÉ (n°46). Un chemin de paie atteint seulement APRÈS la résolution (alias) reste REFUSÉ.
 - Module servi : virtuel, unique, déterministe, sans donnée.
-  - rolldown, rollup, vite : `\0bank-wache-natif-bouchon` (« export {} »), avec `shimMissingExports: true` forcé = exports synthétiques ;
+  - rolldown, rollup, vite : exports PAR MODULE. Le bouchon déclare exactement les noms que l'IMPORTEUR (non paie, lu par Node fs sous la wache) demande à ce spécifieur : `{ a }`, `default`, `* as ns` + `ns.x`, `export { … } from`. Chacun vaut `void 0`. L'id est `\0bank-wache-natif-bouchon:<empreinte>`, sans aucun nom. Si l'importeur est illisible : REFUS (« natif-bouchon-impossible »).
+  - JAMAIS de `shimMissingExports` global (COORD3 22:19Z), qui cacherait un vrai export manquant d'un module non paie.
+  - rollup sait faire `syntheticNamedExports` par module ; rolldown 1.1.5 non (essai : MISSING_EXPORT). Le même mécanisme sert donc pour les trois.
   - esbuild : namespace `bank-wache-natif-bouchon`, « module.exports = {} » : CommonJS, tout nom importé y est permis.
 - Journal : 1 ligne « natif-bouchon » par module de paie et par build, avec le nom de base seulement (format PaieGelesen).
 - Marque : stderr « paie bouchonnée — résultat valable pour les écrans sans paie seulement », une fois par processus. La sortie du bundle n'est pas modifiée.
 - La ligne de journal passe par refusJournal : le compte « N REFUS » de fin de processus l'inclut.
-- Banc `src/__tests__/natif-bouchon-1219.test.js` (8) :
+- Banc `src/__tests__/natif-bouchon-1219.test.js` (10) :
   - un faux lohn.js et un faux bLohnC.js portent un TÉMOIN tiré au hasard ;
   - en mode bouchon, rolldown, vite build configFile:false, esbuild (build, context) et rollup construisent le bundle ;
   - le témoin et les chemins de paie sont absents de la sortie ;
   - l'espion fs (stat, lstat, realpath(.native), exists, access, open, lecture, promises) voit 0 accès ;
   - le journal porte lohn.js et bLohnC.js ; la sortie est déterministe ;
-  - par défaut : REFUS ; PGlite : REFUS.
+  - par défaut : REFUS ; PGlite : REFUS ;
+  - un module NEUTRE à qui il manque un export casse toujours le build en mode bouchon (rolldown, vite, esbuild, rollup).
 - Outil : champ `bouchonMoeglich` (protégé par la garde ET compte de paie > 0, décidé par le nom). Aucun banc natif réel n'est lancé en mode bouchon avant le RELU-OK de l'étape 2.
+- Pré-grep de l'outil = le motif NATIF de REGLES-FENETRES-C3 (COORD3 22:22Z). Résultat : 675 bancs natifs, Dnatif 44/44.
