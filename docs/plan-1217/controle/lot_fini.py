@@ -114,7 +114,7 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
             refus.append("src/styles.js modifié")
     GEN = [":(exclude,glob)**/fichenIndex.json", ":(exclude,glob)**/schalterManifest.json", ":(exclude,glob)**/*.gen.js",
            ":(exclude,glob)**/*.gen.json"]
-    diff = git("diff", "-U0", base, full, "--", "src", "supabase", "docs/schalter", *EXCL, *GEN)
+    diff = git("diff", "-U0", base, full, "--", "src", "supabase", "docs", *EXCL, *GEN)
     ajouts = [l[1:] for l in diff.split("\n") if l.startswith("+") and not l.startswith("+++")]
     diff_app = git("diff", "-U0", base, full, "--", "src", *EXCL, ":(exclude,glob)**/*.test.*", ":(exclude,glob)**/tests/**", ":(exclude,glob)**/__tests__/**")
     lb = [l[1:].strip()[:80] for l in diff_app.split("\n") if l.startswith("+") and not l.startswith("+++") and re.search(r"\(\?<[=!]", l)]
@@ -127,16 +127,16 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
     cles = set(cles_annoncees)
     # clés nouvelles : cherchées hors bancs (un type de signal « v2:s1b » dans un test n'est pas une clé)
     TESTS = [":(exclude,glob)**/*.test.*", ":(exclude,glob)**/tests/**", ":(exclude,glob)**/__tests__/**"]
-    diff_cles = git("diff", "-U0", base, full, "--", "src", "supabase", "docs/schalter", *EXCL, *GEN, *TESTS)
+    diff_cles = git("diff", "-U0", base, full, "--", "src", "supabase", "docs", *EXCL, *GEN, *TESTS)
     for l in [l[1:] for l in diff_cles.split("\n") if l.startswith("+") and not l.startswith("+++")]:
         for m in re.finditer(KRE, l):
             if m.group(1) not in dans_prod:
                 cles.add(m.group(1))
     # n°51 : liste des fiches par NOMS (ls-tree), noms de paie écartés AVANT toute lecture ; seules les fiches non paie sont lues
-    noms = [n for n in git("ls-tree", "-r", "--name-only", full, "--", "docs/schalter").split("\n") if n and not PAIE_NAME.search(n)]
+    noms_fiches = [n for n in git("ls-tree", "-r", "--name-only", full, "--", "docs").split("\n") if n.startswith("docs/schalter/") and not PAIE_NAME.search(n)]
     fiches = set()
-    if noms:
-        lot = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{full}:{n}\n" for n in noms), capture_output=True, text=True).stdout
+    if noms_fiches:
+        lot = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{full}:{n}\n" for n in noms_fiches), capture_output=True, text=True).stdout
         for t in lot.split("\n"):
             if t.startswith("# "):
                 fiches.add((t[2:].split() or [""])[0].strip("`"))

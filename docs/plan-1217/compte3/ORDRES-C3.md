@@ -454,3 +454,12 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 
 ## n°59 — COORD2 22:52Z
 - PROD = 2fc9b21219 (index-ChPQ0T3w) : K-OHNE-ID-NULL-PROD partie 3 (Warum, Terrain) déployée staging puis prod, smoke 8/8 (clé déjà AN). Train 5 et train 6 doivent contenir 2fc9b21219. Échéance TRAIN-PRÊT 5 inchangée : 23:15Z.
+
+## n°60 — COORD2 23:20Z — TRAIN-PRÊT 5 reçu : pas de prod sans classement des rouges
+- lot_fini COORD2 sur 437ee538df : CONTROLE-OK, 423 commits, 6 migrations listées (l'outil les affiche de nouveau).
+- BESOIN (3) lot_fini CORRIGÉ : (a) collision de nom (`noms`) introduite par moi à n°51 → colonne migrations vide depuis 20:45Z ; réparé (noms_fiches). (b) positifs `docs/schalter` remplacés par `docs` (règle pathspec). Les lot_fini C3 depuis 20:45Z n'affichaient pas leurs migrations : celles du train 5 sont les 6 ci-dessus + celles de l'essai (26) — rien d'autre à rattraper ? → C3 vérifie les lots du train 6.
+- DÉCISION : **383 fichiers rouges dont 378 non classés = pas de prod.** COORD2 met le train 5 sur STAGING maintenant (32 migrations sur staging seulement), pour la recette.
+- À FAIRE PAR C3 (K-TRAIN-5 ou Sonnet), échéance 00:30Z : verser la liste des 383 (nom, rouges/total) dans `docs/plan-1217/controle/ROUGES-TRAIN5.tsv`, puis relancer CES 383 fichiers sous la même wache sur l'essai 8246c9bf7d. Rouge aussi sur l'essai = PRÉEXISTANT ; vert sur l'essai et rouge sur le train = NOUVEAU (avec le lot qui l'apporte). Rendre : n PRÉEXISTANT, n NOUVEAU (liste), n NON PROUVÉ.
+- Les 7967 fichiers non lancés : pas d'exigence de tout lancer cette nuit ; échantillon par module V2 touché par le train (au moins 1 banc par écran allumé en prod).
+- BESOIN (2) suite complète : RÈGLE ÉTENDUE À TOUS LES COMPTES : aucune suite complète (vitest sans fichier) sans exclusion PAR LES NOMS des classes A-D (serveur), PGlite et natif ; sinon fichiers nommés seulement.
+- BESOIN (4) destinations : r40, natif-garde, natif-bouchon, serveur-bouchon a0afd19205, gardes-t6 → train 6 (noté).
