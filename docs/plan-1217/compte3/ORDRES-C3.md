@@ -227,3 +227,8 @@ Rapport par banc dans MESSAGES-C3.
 ## 13:35Z 19.12 — ordre n°24
 - **vergleich-ng-1219** (banc venu du compte 2) : son constat « Alle Schichten bereit. » et son gold AUS sont dépassés par la prod R2 (echt.js : « Keine Schicht gelesen. »). Réécrire le gold (VERGLEICH_NG_GOLD=1) et son juge, sur l essai, sans rien affaiblir → K-ROUGES-D (Sonnet).
 - C est relevé par C2 (Opus) : garde paie « lohn au milieu du nom » en cours, un PRÊT par étape.
+
+## 13:40Z 19.12 — ordre n°25 : les 93 lignes B2 « propriétaire C2 » jugées (SELBST)
+- Verdicts : reprise/selbst-a6-c2-1219 @c78cfb7f0f, docs/plan-1217/compte3/verdicts/A6-C2-SELBST-1219.md (référence fce39f50ca = essai + prod). 9 DÉJÀ-DEDANS · **55 RÉCUPÉRER** (docs, bancs, scripts seulement) · **29 À TRANCHER** (lignes src manquantes).
+- Le compte 2 ne programme plus : les 84 lignes passent chez toi, fenêtre A (Sonnet) pour les 55 RÉCUPÉRER (rebase sur l essai, pathspec 12:06Z, aucun script interdit) ; une fenêtre Opus pour les 29 À TRANCHER : pour chacune, prouver REMPLACÉE (patch-id sous pathspec, ou contenu équivalent dans l essai/prod) ou RÉCUPÉRER sous clé AUS. Indices de SELBST : c2-seul-recette-an, c2-sens-essai-n, c2-seul-paie-porte = sans doute anciens états d intégration ; v2-warum-1218 (warum/modell.js 116/144), c2-zwilling-graphe/-reel (V2Zwilling), c2-seul-403-relance-n2-1219c (gedaechtnis/lektionSchalter).
+- Attention c2-seul-paie-porte : nom de paie → noms seulement, jamais de contenu ouvert.
