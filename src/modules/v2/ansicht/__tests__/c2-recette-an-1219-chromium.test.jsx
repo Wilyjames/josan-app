@@ -27,7 +27,10 @@ import { NAMEN as KRISE_NAMEN } from "./_c2-recette-an-namen.js";
 const C2_FICHEN = execSync("git ls-files docs/schalter", { encoding: "utf8" }).split("\n").filter((f) => /-1219\.md$/.test(f));
 export const C2_SCHLUESSEL = C2_FICHEN.map((f) => {
   const n = f.replace(/^docs\/schalter\//, "").replace(/\.md$/, "");
-  const m = n.match(/^(concept|zwilling)-(.+)$/);
+  // I107 c) : la pose n porte aussi des fiches « fix- », « perf- » (et « hotfix- ») en -1219 : leur clé est allumée comme les
+  // autres (fix-v2-dossier-garde-1219 → fix:v2_dossier_garde_1219). Un préfixe inconnu fait tomber le banc, nommément.
+  const m = n.match(/^(concept|zwilling|fix|perf|hotfix)-(.+)$/);
+  if (!m) throw new Error(`C2-RECETTE-AN : fiche ${f} — préfixe de clé inconnu`);
   return `${m[1]}:${m[2].replace(/-/g, "_")}`;
 }).sort();
 const VORAUSSETZUNG = ["concept:v2_ecran_dossier_1217", "concept:v2_ecran_krise_1217", "concept:v2_ecran_lage_1217", "concept:v2_ecran_lage_voll_1218",
@@ -157,7 +160,7 @@ describe("C2-RECETTE-AN · toutes les clés c2 AN ensemble · 7 hôtes V2 × 390
   it("la carte porte toutes les clés c2 (une par fiche docs/schalter/*-1219.md) à « an »", () => {
     expect(C2_SCHLUESSEL.length).toBeGreaterThanOrEqual(30);
     for (const k of C2_SCHLUESSEL) expect(KARTE[k], k).toBe("an");
-    for (const k of Object.keys(KARTE)) expect(/^(concept|zwilling):[a-z0-9_]+_12\d\d$/.test(k), k).toBe(true);
+    for (const k of Object.keys(KARTE)) expect(/^(concept|zwilling|fix|perf|hotfix):[a-z0-9_]+_12\d\d$/.test(k), k).toBe(true);   // I107 c) : mêmes préfixes que les fiches
   });
   it("l'outil de texte attrape ce qu'il doit attraper", () => {
     const t = (s, o) => textPruefen(s, o).length;
