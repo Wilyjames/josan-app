@@ -1,0 +1,34 @@
+diff --git a/src/__tests__/rouges-403-1218/fix-403-client.test.js b/src/__tests__/rouges-403-1218/fix-403-client.test.js
+index bc74e5d8e4..271ef90b29 100644
+--- a/src/__tests__/rouges-403-1218/fix-403-client.test.js
++++ b/src/__tests__/rouges-403-1218/fix-403-client.test.js
+@@ -66,7 +66,9 @@ describe("fix:403_rest_1218 · AN", () => {
+ 
+ describe("fix:403_rest_1218 · câblage et liste déclarée", () => {
+   const STELLEN = [
+-    ["src/data/repositories/stammdatenTabellen.js", "fix403Tor.stammdatenFichen();", 'supabase.rpc("stammdaten_fichen_lesen"', 'import { fix403Tor } from "../../lib/fix403.js";'],
++    // C2-GARDE-CYCLES (I87) : ici fix403.js est chargé À L'APPEL (import paresseux) — l'import statique ouvrait, dans les scènes V2,
++    // le cycle kraftstoff/logic ↔ plausibilitaet par le mauvais bout (« init_logic$17 is not a function »). Même garde, même place.
++    ["src/data/repositories/stammdatenTabellen.js", '(await import("../../lib/fix403.js")).fix403Tor.stammdatenFichen();', 'supabase.rpc("stammdaten_fichen_lesen"', "// ROUGES 403 (18.12) : fix403.js est chargé à l'appel (import paresseux, C2-GARDE-CYCLES)"],
+     ["src/lib/backup.js", "fix403Tor.wiederherstellungPruefen();", 'supabase.rpc("wiederherstellung_pruefen"', 'import { fix403Tor } from "./fix403.js";'],
+     ["src/modules/fuhrpark/repository.js", "fix403Tor.fuhrparkEinstellungen(e);", 'supabase.from("app_config").upsert(', 'import { fix403Tor } from "../../lib/fix403.js";'],
+   ];
+diff --git a/src/data/repositories/stammdatenTabellen.js b/src/data/repositories/stammdatenTabellen.js
+index 44c346faa1..49a6dfe509 100644
+--- a/src/data/repositories/stammdatenTabellen.js
++++ b/src/data/repositories/stammdatenTabellen.js
+@@ -728,7 +728,7 @@ export function ficheGleich(a, b) {
+ export async function fichenZeilenLesen(refs) {
+   const liste = refs == null ? null : [...new Set(refs.map(String))];
+   if (liste && !liste.length) return new Map();
+-  fix403Tor.stammdatenFichen(); const supabase = await sb();   // ROUGES 403 (18.12) : clé fix:403_rest_1218, garde client (src/lib/fix403.js)
++  (await import("../../lib/fix403.js")).fix403Tor.stammdatenFichen(); const supabase = await sb();   // ROUGES 403 (18.12) : clé fix:403_rest_1218, garde client (src/lib/fix403.js)
+   const { data, error } = await supabase.rpc("stammdaten_fichen_lesen", { p_refs: liste });
+   if (error) {
+     const e = new Error("stammdaten_fichen_lesen: " + error.message);
+@@ -838,4 +838,4 @@ async function alleZeilenLesen(tabelle, spalten) {
+     if (seite.length < SEITE) return aus;
+   }
+ }
+-import { fix403Tor } from "../../lib/fix403.js";   // ROUGES 403 (18.12) — import en bas (aucune ligne du haut ne bouge)
++// ROUGES 403 (18.12) : fix403.js est chargé à l'appel (import paresseux, C2-GARDE-CYCLES) — ligne gardée, aucune ligne du haut ne bouge

@@ -1,0 +1,115 @@
+// ============================================================
+//  C2-GARDE-CYCLES (I87, compte 2, 19.12.2026) — un import ajouté AILLEURS ne doit pas casser une scène V2 par un cycle.
+//  Cas d'origine : pose n e1a1bffb40, scènes Lage (liste-karte-1219-chromium 0/4, c2-zugang-1219-chromium 0/19) :
+//  « init_logic$17 is not a function » — le paquet entre dans le cycle kraftstoff/logic ↔ plausibilitaet par plausibilitaet,
+//  appelé au PREMIER NIVEAU avant que init_logic$17 soit défini (import statique de lib/fix403.js ajouté par ROUGES 403).
+//
+//  ① PAQUET (le détecteur) : chaque scène est assemblée comme dans les bancs Chromium (`buendeln`, sans navigateur) ; un appel
+//     `init_A()` de premier niveau qui atteint un `init_B` défini plus bas = rouge, avec la chaîne. Liste nommée des cas connus.
+//  ② GRAPHE STATIQUE (la carte) : les cycles d'imports atteints depuis les mêmes entrées, leurs PORTES (membres où l'on entre de
+//     l'extérieur) et les appels au chargement d'un nom venu du cycle. Liste nommée (propriétaire) : vert aujourd'hui, rouge si un
+//     cycle nouveau, une porte nouvelle ou un appel au chargement apparaît. LIMITE : ② ne voit pas un chemin qui ne passe QUE
+//     par la paie (lohnsaetze.js → stammdatenTabellen.js ici) — c'est pourquoi ① existe : l'assembleur, lui, la traverse.
+//  ③ contre-épreuve : tant que stammdatenTabellen.js importe fix403.js en statique, ① DOIT retrouver kraftstoff logic ↔
+//     plausibilitaet ; sans cet import (patch docs/plan-1217/compte2/besoins/garde-cycles/), ① ne doit plus le voir.
+//  PAIE : chemins seulement (ni le graphe ni le paquet ne lisent une région/un fichier de paie). Aucun lookbehind.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { buendeln } from "../mod-gemeinsam-1111/_chromium.js";
+import { befund, WURZEL } from "./_graphe.js";
+import { ladeReihenfolge } from "./_paquet.js";
+
+const GEMEINSAM = ["src/styles.js", "src/data/backendFlag.js", "src/lib/schalterKarte.js"];
+const SZENEN = {
+  lage: ["src/modules/v2/ansicht/lage/V2LageVoll.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/karte/ListeKarte.jsx"],
+  dossier: ["src/modules/v2/ansicht/V2Dossier.jsx", "src/modules/v2/ansicht/V2WochenplanBand.jsx"],
+  krise: ["src/modules/v2/ansicht/V2Krise.jsx", "src/modules/v2/ansicht/V2Vergleich.jsx"],
+  zwilling: ["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"],
+  pilot: ["src/modules/v2/ansicht/pilot/pilotHost.jsx"],
+};
+const buehne = (dateien) => [...GEMEINSAM, ...dateien].map((d, i) => `import * as m${i} from "${d}";`).join("\n")
+  + `\nwindow.__szene = [${[...GEMEINSAM, ...dateien].map((_, i) => `m${i}`).join(", ")}];\n`;
+
+// ① cas connus : « scène · appel → cible » ; propriétaire ; sortie prévue.
+const PAQUET_BEKANNT = {
+  "lage · init_plausibilitaet → init_logic$17": "compte 1 — ROUGES 403 (lib/fix403.js importé en statique par data/repositories/stammdatenTabellen.js) ; patch besoins/garde-cycles/01",
+};
+const schluessel = (szene, t) => `${szene} · ${t.aufruf} → ${t.ziel}`;
+
+// ② cycles connus (membres triés) → propriétaire ; portes attendues (triées). Tout écart = rouge.
+const ZYKLEN_BEKANNT = {
+  "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": "compte 1 (data)",
+  "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": "compte 1 (einsatzsteuerung)",
+  "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": "compte 1 (abwesenheit)",
+  "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": "compte 1 (abwesenheit / antraege / verwaltung)",
+  "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": "compte 1 (dispoteam)",
+  "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js": "compte 1 (kraftstoff) — cas init_logic$17",
+  "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/index.js": "compte 1 (v2/anschluss)",
+};
+const VERNETZUNG = "src/lib/vernetzung/";   // zone compte 1 : un cycle entièrement dans lib/vernetzung est nommé par son dossier
+const TAGESBERICHT = "src/modules/tagesbericht/";
+const ZWILLINGZUSTAND = "src/modules/zwillingZustand/";
+const zyklusName = (glieder) => {
+  const k = glieder.join("|");
+  if (ZYKLEN_BEKANNT[k]) return k;
+  for (const d of [VERNETZUNG, TAGESBERICHT, ZWILLINGZUSTAND]) if (glieder.every((g) => g.startsWith(d))) return `${d}*`;
+  return k;
+};
+const ORDNER_BEKANNT = { [`${VERNETZUNG}*`]: "compte 1 (lib/vernetzung, zone compte 1)", [`${TAGESBERICHT}*`]: "compte 1 (tagesbericht)", [`${ZWILLINGZUSTAND}*`]: "compte 1 (zwillingZustand)" };
+
+describe("C2-GARDE-CYCLES · ① paquet de chaque scène : aucun init appelé avant d'être défini", () => {
+  const funde = {};
+  for (const [szene, dateien] of Object.entries(SZENEN)) {
+    it(`scène ${szene}`, async () => {
+      const skript = await buendeln(buehne(dateien));
+      expect(skript.startsWith("window.__buendelFehler"), `${szene} : assemblage`).toBe(false);
+      const r = ladeReihenfolge(skript);
+      funde[szene] = r.treffer;
+      const neu = r.treffer.filter((t) => !PAQUET_BEKANNT[schluessel(szene, t)])
+        .map((t) => `${schluessel(szene, t)} · ligne ${t.zeile} (${t.region}) avant la définition ligne ${t.def} (${t.defRegion}) · ${t.kette.join(" → ")}`);
+      expect(neu).toEqual([]);
+    }, 240000);
+  }
+  it("③ contre-épreuve : kraftstoff logic ↔ plausibilitaet trouvé tant que stammdatenTabellen.js importe fix403.js en statique, absent sinon", async () => {
+    const stat = /^import\s*\{[^}]*\bfix403Tor\b[^}]*\}\s*from\s*["'][./]*lib\/fix403\.js["']/m.test(readFileSync(join(WURZEL, "src/data/repositories/stammdatenTabellen.js"), "utf8"));
+    const r = funde.lage || ladeReihenfolge(await buendeln(buehne(SZENEN.lage))).treffer;
+    const k = r.find((t) => t.aufruf === "init_plausibilitaet" && t.ziel === "init_logic$17");
+    if (stat) {
+      expect(k, "le cas d'origine doit être retrouvé").toBeTruthy();
+      expect(k.kette.map((x) => x.split(" (")[1])).toEqual(["src/modules/kraftstoff/plausibilitaet.js)", "src/modules/kraftstoff/logic.js)"]);
+    } else expect(k).toBeUndefined();
+  }, 240000);
+});
+
+describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au chargement (paie : chemins seulement)", () => {
+  const b = befund([...GEMEINSAM, ...Object.values(SZENEN).flat()]);
+  it("chaque cycle atteint est nommé (propriétaire) ; aucun appel au chargement d'un nom venu du cycle", () => {
+    const unbekannt = b.zyklen.map((z) => zyklusName(z.glieder)).filter((n) => !ZYKLEN_BEKANNT[n] && !ORDNER_BEKANNT[n]);
+    expect(unbekannt).toEqual([]);
+    expect(b.zyklen.flatMap((z) => z.laden)).toEqual([]);
+  });
+  it("les portes des cycles connus ne changent pas (une porte nouvelle = un ordre d'évaluation nouveau possible)", () => {
+    const jetzt = Object.fromEntries(b.zyklen.map((z) => [zyklusName(z.glieder), z.tueren.length]));
+    expect(jetzt).toEqual(PORTES);
+  });
+  it("la paie n'est jamais ouverte : ses nœuds sont nommés par leur chemin et n'ont aucune arête sortante", () => {
+    expect(b.paie.length).toBeGreaterThan(0);
+    for (const p of b.paie) expect(/lohn|woche\.js$|AbwesenheitenView|vertretungQuelle|lohnPruefung/.test(p), p).toBe(true);
+  });
+});
+
+// Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
+const PORTES = {
+  "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": 3,
+  "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
+  "src/lib/vernetzung/*": 2,
+  "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": 1,
+  "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
+  "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,
+  "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js": 3,
+  "src/modules/tagesbericht/*": 2,
+  "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/index.js": 1,
+  "src/modules/zwillingZustand/*": 3,
+};
