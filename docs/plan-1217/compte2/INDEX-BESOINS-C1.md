@@ -1,0 +1,293 @@
+# INDEX DES BESOINS DU COMPTE 1 : tous les patchs du compte 2, par pose (C2-INDEX-BESOINS-C1, lot I58, 19.12.2026)
+
+C'est l'index **unique** des patchs que le compte 2 livre au compte 1. Il est vérifié sur les têtes actuelles des poses.
+Il remplace la lecture une à une des branches `reprise/c2-*`. Chaque paquet garde son LISEZ-MOI : c'est la référence pour le détail et les preuves.
+
+- **Recensement** : `git ls-remote origin 'refs/heads/reprise/c2-*'` (133 têtes), plus le bus `reprise/plan-1217`. On y a lu tous les fichiers sous
+  `docs/plan-1217/compte2/{besoins,patchs-*,langue-patches}/`. Quand un même chemin existe dans plusieurs branches, c'est le **dernier commit
+  qui l'a touché** qui fait foi (colonne « source »). Résultat : 78 patchs ou diffs, **0 patch recensé hors index**.
+- **Vérification** : `git apply --cached --check` dans un index jetable, sans arbre de travail ni ref touchés. La base de chaque vérification est la tête
+  de la pose, plus les branches c2 « avant » fusionnées par `git merge-tree`, plus les patchs « après » déjà posés. Si le patch ne passe pas, on essaie
+  `-R` (déjà posé), puis `--3way`. Un patch dont la déclaration (`T("type"`, `export …`) est déjà dans le fichier, ou dont ≥ 80 % des lignes y
+  sont déjà, est marqué « doublon ? ».
+- **Refaire la vérification** : `node scripts/c2-besoins/index.mjs --fetch --ecrire`. Le script réécrit les tableaux entre les marques
+  `<!-- c2-index:… -->` ; le reste de ce fichier est écrit à la main. Avec `--check`, il rend le code 1 si l'index est périmé.
+- **Paie** : aucun fichier de paie n'est ouvert. Le script contrôle seulement les **chemins** visés par chaque patch. Résultat : **0 défaut**,
+  aucun patch ne vise un fichier de paie.
+- **Formats** : les patchs `sql-correctifs`, `js-correctifs` et `pose-m-bloquant` sont des `git format-patch` (`git am`, auteur COMPTE2). Les autres sont des
+  `git diff` (`git apply`). Après une série, il faut régénérer les fichiers générés par leurs scripts : `node scripts/zwilling-fichen-index.mjs`,
+  `node scripts/messung-schalter-manifest.mjs` et `node scripts/v2-registre/registre.mjs`.
+
+**Légende des statuts.** « s'applique » : `apply --check` passe. « s'applique (3way) » : passe seulement en 3 voies. « sans objet (déjà posé) » :
+le patch inverse passe. « doublon ? » : passe, mais le contenu est déjà là. « conflit » : ne passe pas. « limité à : X » veut dire que seul le
+fichier X bloque : ce sont souvent les **lignes-registres** NACH / SANS_AUCH, à reposer à la main, sur une seule ligne. « base … → mesuré sur la tête
+seule » : la fusion des branches « avant » est en conflit dans l'index jetable (conflits résolus à la main dans le document de la série) ; le statut
+est alors mesuré sur la tête seule. « sans X (ne passe pas) » : la dépendance X ne passe pas sur cette tête ; le statut est mesuré sans elle.
+**En gras** : un statut décidé à la lecture (doublon ou sans objet), affiché avant le statut mesuré.
+
+---
+
+## 1. Pose l (prod) : `reprise/pose-1217-l` et `f2434b4a77` (hotfix lookbehind)
+
+À poser seulement si la prod doit être corrigée **avant** la pose m. Les poses m et n contiennent l, et toutes les deux contiennent f2434b4a77.
+Si 04l et 05l sont posés en l, **ne pas reposer** sql-04 et sql-05 en m : les migrations sont identiques, seules les lignes NACH et SANS_AUCH diffèrent.
+
+<!-- c2-index:pose-l -->
+| # | patch | source (branche @ tête (commit du fichier)) | but | bancs | dépendances | statut pose-1217-l (prod) | statut f2434b4a77 (l + hotfix lookbehind) |
+|---|---|---|---|---|---|---|---|
+| 1 | `besoins/sql-correctifs/pose-l/04l-F39-B1-ueberwachung-puls-sur-pose-l.patch` | c2-patchs-sql-1219 @9e19230f4c (8854ee019e) | F39 B1 : la surveillance liste un groupe mesuré (pouls écrit) sans fait — migration 20261219506203 + inverse | f39-b1 (pglite), NACH/SANS_AUCH | aucune (variante prod de sql-04) | s'applique | s'applique |
+| 2 | `besoins/sql-correctifs/pose-l/05l-F39-B2-marken-serverzeit-sur-pose-l.patch` | c2-patchs-sql-1219 @9e19230f4c (8854ee019e) | F39 B2 : les 4 marques V2 prennent l'heure du serveur — migration 20261219506204 + inverse | f39-b2 (pglite) | après sql-04l | s'applique | s'applique |
+| 3 | `besoins/js-correctifs/01-F39-B3-betrag-text.patch` | c2-patchs-js-1219 @9822f93cfb (85cc069a49) | F39 B3 : « EUR 480 », « € 480 », « 480 Euro » ne passent plus le filtre d'argent (anschluss/sicht.js) | geld-sicht-relecture (5 it.fails → it), keine-paie, design.klassen | aucune ; vaut aussi pour m et n | s'applique | s'applique |
+| 4 (fac.) | `langue-patches/01-v2-lage-modell-zitat.patch` | c2-langue-patches-1219 @d032535807 (d032535807) | Langue : guillemets allemands „bereit“ (lage/modell.js:147) | lage-voll-1218, lage-kopf-details-1218, libellen-1218… | aucune | s'applique | s'applique |
+| 5 (fac.) | `langue-patches/02-v2-ausfuehren-schnittstelle.patch` | c2-langue-patches-1219 @d032535807 (d032535807) | Langue : « Keine Schnittstelle des Moduls » (ausfuehren.js:72) | ausfuehren, ausfuehrer-v5 | aucune | s'applique | s'applique |
+| 6 (fac.) | `langue-patches/03-v2-tore-geste.patch` | c2-langue-patches-1219 @d032535807 (d032535807) | Langue : « die Geste » (tore.js:44,104,129) | tore, zulaessigkeit | aucune | s'applique | s'applique |
+| 7 (fac.) | `langue-patches/04-app-std-zitat.patch` | c2-langue-patches-1219 @d032535807 (d032535807) | Langue : « 24 Std. », « Std./Woche » dans App.jsx (jeton App.jsx) | voir lg-05 | AVEC lg-05 (sinon 7 bancs App.jsx rouges) | s'applique | s'applique |
+| 8 (fac.) | `langue-patches/05-banc-rueckbau-app-sprache.patch` | c2-langue-patches-1219 @d032535807 (d032535807) | Banc : les 7 bancs « App.jsx = base » acceptent les 14 lignes de langue | einsatz-ruhig, gewohnheit-ruhig, chiffres-einsatz, hotfix-wochenplan… | après lg-04 (obligatoire avec) | s'applique | s'applique |
+<!-- /c2-index:pose-l -->
+
+## 2. Pose m : `reprise/pose-1218-m`
+
+Ordre : le bloquant d'abord (bm-01 **obligatoire avant la prod de m**), puis le SQL (chaîne 01→05, qui exige la migration 540300 de
+`reprise/dossier-540300-1218`, absente de m), puis le JS, puis les fiches et les raccords.
+js-01 et les patchs de langue sont décrits dans la section de la pose l ; ils s'appliquent aussi en m.
+
+<!-- c2-index:pose-m -->
+| # | patch | source (branche @ tête (commit du fichier)) | but | bancs | dépendances | statut pose-1218-m |
+|---|---|---|---|---|---|---|
+| 1 | `besoins/pose-m-bloquant/01-stil-aria-disabled.patch` | c2-patch-bloquant-m-1219 @4932e2de99 (c8d92e5e63) | BLOQUANT prod m : V2E_CSS sans règle hors clé ; règle aria-disabled dans V2Z_CSS | warum-dossier-aus-1218 4/4, stil-ohne-schluessel 5/5, zwilling-*-1218, keine-paie 224 | aucune ; OBLIGATOIRE avant la prod de m | s'applique |
+| 2 | `besoins/pose-m-bloquant/02-gefahr.patch` | c2-patch-bloquant-m-1219 @4932e2de99 (4932e2de99) | InnenAnsicht « gefahr » sans lookbehind, égal à l'ancien motif (fuzz 300 000) | gefahr-gleich-angeklebt 2/2, lookbehind-gleich-1218, innen-ansicht 37/37 | après bm-01 | s'applique |
+| 3 | `besoins/pose-m-bloquant/03-gen-lookbehind.patch` | c2-patch-bloquant-m-1219 @4932e2de99 (4932e2de99) | fiche.gen.json#verboten sans lookbehind (ohne-lookbehind.cjs) — 2,6 Mo | fiche 25/25, fiche-ohne-maquette 3/3 | après bm-02 | s'applique |
+| 4 | `besoins/pose-m-bloquant/04-garde-json.patch` | c2-patch-bloquant-m-1219 @4932e2de99 (4932e2de99) | Garde hf-ios étendue aux *.gen.json, littéraux joints, \u003c | hf-ios/garde-statique 4/4 | APRÈS bm-03 (sans 03 : rouge voulu) | s'applique |
+| 5 | `besoins/sql-correctifs/01-F40-S1-dossier-grund.patch` | c2-patchs-sql-1219 @9e19230f4c (1ed5362366) | F40 S1 : motif d'absence sous `grund` refusé dans un dossier stocké — 20261219506200 | f40-s1 pglite + parité JS/SQL 8 cas | 540300 (reprise/dossier-540300-1218) | s'applique |
+| 6 | `besoins/sql-correctifs/02-F40-S2-r10-schicht-offen.patch` | c2-patchs-sql-1219 @9e19230f4c (1ed5362366) | F40 S2 : schicht_offen refermé même > 12 Std. après la fin — 20261219506201 | f40-s2 pglite | EXIGE 540300 ; après sql-01 | s'applique |
+| 7 | `besoins/sql-correctifs/03-F40-S3-l2-konflikt.patch` | c2-patchs-sql-1219 @9e19230f4c (1ed5362366) | F40 S3 : un konflikt n'ouvre plus « Funktion ungedeckt » — 20261219506202 | f40-s3-l2-pglite 3 | EXIGE 540300 ; après sql-02 | s'applique |
+| 8 | `besoins/sql-correctifs/04-F39-B1-ueberwachung-puls.patch` | c2-patchs-sql-1219 @9e19230f4c (8854ee019e) | F39 B1 (chaîne m) — même migration que sql-04l | f39-b1 pglite | après sql-03 ; PAS si sql-04l est posé en l | s'applique |
+| 9 | `besoins/sql-correctifs/05-F39-B2-marken-serverzeit.patch` | c2-patchs-sql-1219 @9e19230f4c (8854ee019e) | F39 B2 (chaîne m) — même migration que sql-05l | f39-b2 pglite | après sql-04 ; PAS si sql-05l est posé en l | s'applique |
+| 10 | `besoins/js-correctifs/02-F40-B1B2B4-isotag-berlin.patch` | c2-patchs-js-1219 @9822f93cfb (88e7ef7af0) | F40 B1/B2/B4 : lundi ISO UTC rangé au jour de Berlin (Schichten, Wochenplan, Berichte, messages…) | relecture-pose-m B1 B2 B4 | aucune | s'applique |
+| 11 | `besoins/js-correctifs/03-F40-B3-compteurs-ma.patch` | c2-patchs-js-1219 @9822f93cfb (88e7ef7af0) | F40 B3 : un compte MA ne reçoit plus les compteurs de toute l'équipe | relecture-pose-m B3 | m seule ; sur n : js-03b | s'applique |
+| 12 | `besoins/js-correctifs/04-ZUGANG-dossierwarum-0px.patch` | c2-patchs-js-1219 @9822f93cfb (317f31a0e4) | ZUGANG : DossierWarum padding-left « 0rem » | zugang-c1-1219-chromium | aucune | s'applique |
+| 13 | `besoins/js-correctifs/05-ZUGANG-pi-pfad.patch` | c2-patchs-js-1219 @9822f93cfb (dfb7b7b663) | ZUGANG : fil « Stadt › … » sans 0px en ligne (classe .pi-pfad) | zugang-c1-planspiel-1219-chromium | aucune | s'applique |
+| 14 | `besoins/js-correctifs/06-ZUGANG-einstellen-kontrast-marge.patch` | c2-patchs-js-1219 @9822f93cfb (dfb7b7b663) | ZUGANG : contraste Einstellen #6b6252 (5.10:1) au lieu de #9a9183 (2.64:1) — VISIBLE, sans clé | zugang-c1-planspiel, einstellen-1215, einstellen-*-1217 | aucune ; décision D1 | s'applique |
+| 15 | `besoins/js-correctifs/07-ZUGANG-pl-zu-2_75rem.patch` | c2-patchs-js-1219 @9822f93cfb (317f31a0e4) | ZUGANG : « × » de la fiche à 2.75rem au téléphone (plan-app.css + planspiel.gen.js régénéré) | zugang-c1-planspiel, design-1218 ⑤ | aucune | s'applique |
+| 16 | `besoins/js-correctifs/08-ZWEITABS-dossier-r6-ordre-orphelin.patch` | c2-patchs-js-1219 @9822f93cfb (dfb7b7b663) | Dossier R6 : refus serveur du 2e choix → plus d'ordre Vernetzung orphelin | dossier-r6-zwei-tabs-pglite ① | aucune | s'applique |
+| 17 | `besoins/pose-n/01-r2-lagekopf-nachweise-nenner.patch` | c2-patchs-pose-n-1219 @e038b136e6 (e038b136e6) | R2 : en-tête Lage « Nachweise 0 Std. von 96 Std. » / « nicht gelesen » | c2-r2-nachweise-nenner-1219 (neuf) | aucune ; vaut m et n | s'applique |
+| 18 | `besoins/pose-n/02-r3-tranche-telefon.patch` | c2-patchs-pose-n-1219 @e038b136e6 (e038b136e6) | R3 : « Erste Tranche » en cartes au téléphone (≤ 40rem) | c2-r3-tranche-telefon-1219-chromium (neuf) | aucune ; vaut m et n | s'applique |
+| 19 | `besoins/nurselbst/1-nurselbst-m1-m9.patch` | c2-patch-nurselbst-1219 @a69aaedfac (587771acaa) | nurSelbst : les 9 lecteurs Innen ne montrent à un MA que ce qui est à lui | sicht-ma-innen | aucune | s'applique |
+| 20 | `besoins/nurselbst/2-nurselbst-p1-b1.patch` | c2-patch-nurselbst-1219 @a69aaedfac (587771acaa) | nurSelbst : profil/kern.js (P1) et berichte.js (B1) | sicht-ma-innen | après ns-1 | s'applique |
+| 21 | `besoins/nurselbst/4-bancs-sicht-ma.patch` | c2-patch-nurselbst-1219 @a69aaedfac (587771acaa) | Bancs sicht-ma : .fails retirés, cas « siens » et « bureau » | sicht-ma-innen, sicht-ma-planspiel | après ns-2 + branche c2-sicht-ma-1219 ; sur m seule la partie sicht-ma-innen compte (sicht-ma-planspiel = pose n, LISEZ-MOI) | conflit — limité à : sicht-ma-planspiel.test.js (le reste s'applique) |
+| 22 | `besoins/manifeste-v2/01-collecteur-manifeste.patch` | c2-manifeste-v2-1219 @2cbe0c2900 (9d47c1a84b) | Collecteur du manifeste : +65 clés (1178 → 1243) ; schalterManifest.json régénéré | messung-schalter-manifest --pruefen | aucune ; sur n → fp-00 | s'applique |
+| 23 | `besoins/manifeste-v2/02-fiches-empfehlung-rueckweg.patch` | c2-manifeste-v2-1219 @2cbe0c2900 (9d47c1a84b) | 26 fiches : 21 « Empfehlung: an », 5 « aus », 7 lignes Rückweg | — | indépendant de mv-01 ; sur n → fp-00 | s'applique |
+| 24 | `besoins/verantwortlich-kriseChronik-pose-m.patch` | c2-audit-revue-1219 @3d5b0e770f (ed3e45d052) | F37 : branchement de KriseVerantwortlich dans KriseChronik (+6 lignes, clé AUS = base) | verantwortlich ① + Chromium (branche c2-audit-revue-1219) | fichiers ansicht/verantwortlich/ de reprise/c2-audit-revue-1219 | s'applique |
+| 25 | `besoins/zielUebung-sucheFuer.patch` | c2-petits-correctifs-1219 @b7684880d0 (b7684880d0) | zielUebung : sucheFuer() sous concept:v2_ziel_haus_1219 (AUS = zielSuche) | zielBild 19 choix identiques | avec zu-02 | s'applique |
+| 26 | `besoins/ziel-haus-1219-exclusion.patch` | c2-petits-correctifs-1219 @b7684880d0 (b7684880d0) | Banc ziel-haus-1219 : exclusion de zielUebung.js | ziel-haus-1219 | après zu-01 + branche c2-ziel-haus-1219 | conflit — fusion en conflit : reprise/c2-ziel-haus-1219 → mesuré sur la tête seule ; limité à : ziel-haus-1219.test.js (le reste s'applique) |
+| 27 | → lg-01…lg-05 | — | Langue 01–05 (si non posés en l) | voir pose l | base de preuve = m @ cea0b203ea | voir la ligne d'origine |
+<!-- /c2-index:pose-m -->
+
+## 3. Pose n : `reprise/pose-1218-n-essai`
+
+D'abord le **préalable dn-00** : les fusions c2 de `POSE-N-DELTA-C2.md` (branche `reprise/c2-controle-pose-n-1219`). Les raccords (rc-*) et
+les patchs rp-* ont été prouvés sur la pose n **avec** ce delta. Dans l'index jetable, la fusion du delta est en conflit (il faut résoudre les
+conflits à la main) ; ces patchs sont donc mesurés sur la tête seule, et les conflits affichés sont attendus tant que le delta n'est pas posé.
+La pose n ne contient **pas** la pose m (16 commits de m absents de n). Les correctifs de m (bm-*, js-*, pn-01/02, langue) passent aussi sur n :
+voir la matrice (§6).
+
+<!-- c2-index:pose-n -->
+| # | patch | source (branche @ tête (commit du fichier)) | but | bancs | dépendances | statut pose-1218-n-essai |
+|---|---|---|---|---|---|---|
+| 0 | `reprise/c2-integration-1219`, `reprise/c2-rouges-base-1219`, `reprise/c2-recette-an-1219`, `reprise/c2-pilot-p3-1219`, `reprise/c2-168-appelant-1219` | — | PRÉALABLE : fusions de POSE-N-DELTA-C2 (c2-integration, c2-rouges-base, c2-recette-an, c2-pilot-p3, c2-168-appelant ; conflits résolus comme le document) | voir POSE-N-DELTA-C2.md | — | — |
+| 1 | `besoins/sql-correctifs/06-F49-BK1-zweiter-nicht-entscheider.patch` | c2-patchs-sql-1219 @9e19230f4c (8854ee019e) | F49 B K1 : la personne qui a décidé ne peut pas être « second responsable » — 20261219506205 | b-k1-zweiter-entscheider-pglite | 550000 | **SANS OBJET : 20261218570000_v2_dossier_zweiter_entscheider déjà dans n** (mesuré : conflit — limité à : vertretung-pglite.test.js (le reste s'applique)) |
+| 2 | `besoins/sql-correctifs/07-F44-ereignis-frist-vorwaerts.patch` | c2-patchs-sql-1219 @9e19230f4c (8854ee019e) | F44 : la frist d'un événement ne recule plus, un fait fermé ne se rouvre pas — 20261219506206 (porte prod 730700) | zwei-tabs-c2-server-1219-pglite (2 it.fails) | « après 06 » dans le LISEZ-MOI ; 06 sans objet → à poser seul ; y fondre porte-objekt-art-null | conflit — limité à : g6-inverse-gardes-1204-pglite.test.js, vertretung-pglite.test.js (le reste s'applique) |
+| 3 | `besoins/porte-objekt-art-null.patch` | c2-audit-revue-1219 @3d5b0e770f (c7795625ac) | Porte 730700 : objekt_art NUL → 22023 (et non 23502) — 2 mots, à FONDRE dans la migration de sql-07 | relecture-sql-c2-1219-pglite (it.fails) | sql-07 (même redéfinition) | texte (à fondre) — pas un patch autonome (à fondre / résolution de fusion) |
+| 4 | `besoins/pose-n/03-f50-dossier-buero-garde.patch` | c2-patchs-pose-n-1219 @e038b136e6 (e038b136e6) | F50 : garde nichtBuero avant toute RPC du dossier (10 lieux) — plus de 403 latents | c2-f50-buero-garde-1219 (neuf) | n seule (zweiter.js absent de m) | s'applique |
+| 5 | → pn-01, pn-02 | — | R2/R3 (mêmes patchs qu'en m, si m n'est pas fusionnée dans n) | voir pose m | aucune | voir la ligne d'origine |
+| 6 | `besoins/js-correctifs/03b-F40-B3-compteurs-ma-sur-planspiel3.patch` | c2-patchs-js-1219 @9822f93cfb (dfb7b7b663) | F40 B3 sur planspiel3 (bureau qui a choisi une personne compris) | relecture-pose-m B3 | n (contient planspiel3-f43) ; remplace js-03 | s'applique |
+| 7 | → js-01, js-02, js-04…js-08 | — | Correctifs JS (mêmes patchs qu'en m, si m n'est pas fusionnée dans n) | voir pose m | aucune | voir la ligne d'origine |
+| 8 | → bm-01…bm-04 | — | Bloquant m (mêmes patchs, s'appliquent aussi sur n) | voir pose m | ordre 01→04 | voir la ligne d'origine |
+| 9 | `besoins/fiches-pose-n/00-manifeste-v2-sur-pose-n.patch` | c2-fiches-pose-n-1219 @b447f18723 (b447f18723) | mv-01 + mv-02 reposés sur n (collecteur + 21 fiches) | messung-schalter-manifest --pruefen | remplace mv-01/mv-02 sur n | s'applique |
+| 10 | `besoins/fiches-pose-n/01-fiches-neuves.patch` | c2-fiches-pose-n-1219 @b447f18723 (ae060459aa) | 4 fiches neuves (clés lues sans fiche) | c2-fichen/pruefen --alle | après fp-00 | s'applique |
+| 11 | `besoins/fiches-pose-n/02-fiches-c2-et-pruefen-alle.patch` | c2-fiches-pose-n-1219 @b447f18723 (ae060459aa) | pruefen.mjs --alle + 5 fiches c2 complétées | c2-fichen/__tests__/alle (neuf) | après fp-01 | s'applique |
+| 12 | `besoins/fiches-pose-n/03-fiches-compte1.patch` | c2-fiches-pose-n-1219 @b447f18723 (b447f18723) | 589 lignes **Rückweg** copiées d'une phrase de la même fiche (que des ajouts) | controle-patchs.py | après fp-02 | s'applique |
+| 13 | `besoins/fiches-pose-n/04-generes.patch` | c2-fiches-pose-n-1219 @b447f18723 (b447f18723) | Générés : fichenIndex.json, schalterManifest.json, offen-pose-n.json | --pruefen des 3 scripts | après fp-03 ; ou régénérer par script | conflit — limité à : fichenIndex.json, schalterManifest.json (le reste s'applique) |
+| 14 | `besoins/raccords-pose-n/04-signale-audit12.patch` | c2-raccords-c1-1219 @9c68d4e0bc (9c68d4e0bc) | Raccord clé 4 audit_12 : v2Signale → signaleNachAudit12, ereignisseRejeu | voir LISEZ-MOI raccords | APRÈS dn-00 | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; limité à : audit12-1219.test.js (le reste s'applique) |
+| 15 | `besoins/raccords-pose-n/19-echt-neuberechnen.patch` | c2-raccords-c1-1219 @9c68d4e0bc (9c68d4e0bc) | Raccord clé 19 : laufAbschliessen → neuBewertungMerken (16.8) | anschluss/__tests__ neuberechnen | après rc-04 | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; sans rc-04 (ne passe pas) ; limité à : neuberechnen-1219.test.js (le reste s'applique) |
+| 16 | `besoins/raccords-pose-n/21-banc-signal-eintraege.patch` | c2-raccords-c1-1219 @9c68d4e0bc (9c68d4e0bc) | Banc signal-eintraege-1219 : les 4 types SONT dans signalPlan.js (= besoins-02) | signal-eintraege-1219 19/19 | DOUBLON de c2-rouges-pose-n-1219 @ 882827996b : prendre l'un OU l'autre | **DOUBLON avec c2-rouges-pose-n 882827996b** (mesuré : s'applique — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; sans rc-04, rc-19 (ne passe pas)) |
+| 17 | `besoins/raccords-pose-n/22-signale-zyklus.patch` | c2-raccords-c1-1219 @9c68d4e0bc (9c68d4e0bc) | Raccord clé 22 : markenAusSpuren dans v2Signale (= besoins-15 rebasé) | zyklus-1219 | après rc-04 | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; sans rc-04, rc-19 (ne passe pas) ; limité à : signale.js (le reste s'applique) |
+| 18 | `besoins/raccords-pose-n/27-zusatz-fuehrerscheine.patch` | c2-raccords-c1-1219 @9c68d4e0bc (9c68d4e0bc) | Raccord clé 27 : zusatzLesen porte fuhrpark.fuehrerscheine (= besoins-16) | zusatz-fuehrerscheine-1219 | aucune | s'applique — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule |
+| 19 | `besoins/raccords-pose-n/40-tagesbericht-audit104.patch` | c2-raccords-c1-1219 @9c68d4e0bc (9c68d4e0bc) | Raccord clé 40 : MeinZwilling via mitAudit104 (« Heute zuerst ») | audit-10-4 | APRÈS dn-00 | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; limité à : audit-10-4.test.jsx (le reste s'applique) |
+| 20 | `besoins/raccords-pose-n/45-appstand-relecture.patch` | c2-raccords-c1-1219 @9c68d4e0bc (9c68d4e0bc) | Raccord clé 45 : relecture réussie confirme l'heure (appStand + QuellenBand) (= besoins-13 rebasé) | appstand-relecture, maxalter-band | APRÈS dn-00 | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; limité à : QuellenBand.jsx, maxalter-band-1219.test.js (le reste s'applique) |
+| 21 | `patchs-rouges-pose-n/01-sicht-reel-anschluss.patch` | plan-1217 @c5b2bc6c7e (f4dce5438b) | sicht-1218 ④ : ansicht/zwilling/reel.js lit par anschluss (V2-RACCORD) | sicht-1218 17/17 (avec rp-02) | APRÈS dn-00 ; avec rp-02 | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; limité à : zwilling-reel-1219.test.jsx, reel.js (le reste s'applique) |
+| 22 | `patchs-rouges-pose-n/02-sicht-zwilling-echt-montagVon.patch` | plan-1217 @c5b2bc6c7e (f4dce5438b) | sicht-1218 ④ : ansicht/zwilling/echt.js montagVon (DOSSIER) | sicht-1218 | après rp-01 | s'applique — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; sans rp-01 (ne passe pas) |
+| 23 | `besoins/05-signalplan-rechnung-offen.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | signalPlan : rechnung_offen (still, sans Frist, manuel) | signalPlan-1216 | 00 dans BESOINS ; absent de n et de m | s'applique |
+| 24 | `besoins/06-signalplan-auftrag-geaendert.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | signalPlan : auftrag_geaendert (still, sans Frist, manuel) | signalPlan-1216 | après sg-05 | s'applique |
+| 25 | `besoins/paie-jsx/1-lage-port.patch` | c2-garde-hotes-1219 @af98b42fdc (69fdb2e0c1) | Port lageRechnenPort : V2LageKopf/V2LageVoll ne tirent plus leitstandPremium par import | lage-rechnen-gleich-1219 (neuf), keine-paie, montages-c2 | c2-integration (dans dn-00) | s'applique (3way) — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule |
+| 26 | `besoins/paie-jsx/2-keine-paie-jsx.patch` | c2-garde-hotes-1219 @af98b42fdc (69fdb2e0c1) | Garde keine-paie-jsx stricte | keine-paie-jsx-1219 | PLUS TARD : quand keine-paie-jsx-1219 n'a plus d'it.fails (sinon 49 rouges) | s'applique |
+| 27 | `besoins/nurselbst/3-nurselbst-l1-liste.patch` | c2-patch-nurselbst-1219 @a69aaedfac (587771acaa) | nurSelbst : liste.js (L1a/L1b) — pose n seulement | sicht-ma-planspiel | après ns-1/ns-2 ; conflits d'en-tête sur la NOUVELLE n (planspiel3) → PLANSPIEL-3 | conflit — sans ns-1, ns-2 (ne passe pas) ; limité à : liste.js (le reste s'applique) |
+| 28 | `besoins/stil-cle/fusion-zugang-c1-resolution.diff` | c2-stil-cle-1219 @3c916207e1 (3c916207e1) | Résolution de conflit pour fusionner c2-zugang-c1 sur n (pas un patch autonome) | zugang-1219 7/7 | à la fusion de reprise/c2-zugang-c1-1219 / c2-stil-cle-1219 | texte (à fondre) — pas un patch autonome (à fondre / résolution de fusion) |
+| 29 | → kc-m | — | F37 (version pose-l) — sur n : ni l'une ni l'autre version ne s'applique, à rebaser | voir kc-m | c2-audit-revue-1219 | voir la ligne d'origine |
+<!-- /c2-index:pose-n -->
+
+## 4. Hors pose : outils et branches du compte 2
+
+<!-- c2-index:hors-pose -->
+| # | patch | source | but | base | statut sur la base |
+|---|---|---|---|---|---|
+| 1 | `besoins/manifeste-v2/03-c2-allumage-pruefen.patch` | c2-manifeste-v2-1219 @2cbe0c2900 (9d47c1a84b) | Outil ALLUMAGE : compte les clés comme le collecteur patché | `reprise/c2-allumage-ordre-1219` | s'applique |
+| 2 | `besoins/pose-n/04-recette-pose-n-bekannt-r2-r3.patch` | c2-patchs-pose-n-1219 @e038b136e6 (e038b136e6) | Recette pose n : R2/R3 retirés des constats BEKANNT | `reprise/c2-recette-pose-n-1219` | s'applique |
+<!-- /c2-index:hors-pose -->
+
+## 5. Série `besoins/00–16` (C2-BESOINS, F28) : état sur les trois poses
+
+Cette série a été écrite sur pose-l @6a43136fc0, avec les branches c2 citées, ou sur c2-integration. Sur n, la plupart des patchs sont déjà
+posés ou ont été remplacés par les raccords. Il reste **05 et 06** (`rechnung_offen`, `auftrag_geaendert`), qui ne sont dans aucune pose : ils sont
+indexés en n sous sg-05 et sg-06. 14/14b (« Vom Büro zu erfassen ») ne passe sur aucune tête : V2LageKopf a changé ; à rebaser.
+
+<!-- c2-index:serie-besoins -->
+| n° | patch | source | but | branche c2 fusionnée dans la base jetable | l | m | n |
+|---|---|---|---|---|---|---|---|
+| 00 | `besoins/00-banc-signalplan-cles-c2.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | Banc signalPlan ⑨/⑩ : liste fermée des types C2, chacun sous SA clé | — | s'applique | conflit — limité à : signalPlan-1216.test.js (le reste s'applique) | conflit — limité à : signalPlan-1216.test.js (le reste s'applique) |
+| 01 | `besoins/01-signalplan-c2-signale-vague1.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | 4 types C2 recopiés dans signalPlan.js | `reprise/c2-signale-1219` | s'applique — fusion en conflit : reprise/c2-signale-1219 → mesuré sur la tête seule | s'applique (3way) — fusion en conflit : reprise/c2-signale-1219 → mesuré sur la tête seule ; sans bs-00 (ne passe pas) | doublon ? — sans bs-00 (ne passe pas) ; déclaration déjà là : T("team_posten_ohne_loesung" |
+| 02 | `besoins/02-banc-c2-signale-apres-01.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | Banc signal-eintraege : les 4 types y sont | `reprise/c2-signale-1219` | conflit — fusion en conflit : reprise/c2-signale-1219 → mesuré sur la tête seule ; limité à : signal-eintraege-1219.test.js (le reste s'applique) | conflit — fusion en conflit : reprise/c2-signale-1219 → mesuré sur la tête seule ; sans bs-00 (ne passe pas) ; limité à : signal-eintraege-1219.test.js (le reste s'applique) | **remplacé par rc-21** (mesuré : s'applique — sans bs-00 (ne passe pas)) |
+| 03 | `besoins/03-signalplan-v2-pilot-anhalten.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | v2_pilot_anhalten | — | s'applique | s'applique — sans bs-00 (ne passe pas) | doublon ? — sans bs-00 (ne passe pas) ; déclaration déjà là : T("v2_pilot_anhalten" |
+| 04 | `besoins/04-signalplan-v2-vergleich-abweichung.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | v2_vergleich_abweichung | — | s'applique | s'applique — sans bs-00 (ne passe pas) | doublon ? — sans bs-00 (ne passe pas) ; déclaration déjà là : T("v2_vergleich_abweichung" |
+| 05 | `besoins/05-signalplan-rechnung-offen.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | rechnung_offen | — | s'applique | s'applique — sans bs-00 (ne passe pas) | **à poser : sg-05** (mesuré : s'applique — sans bs-00 (ne passe pas)) |
+| 06 | `besoins/06-signalplan-auftrag-geaendert.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | auftrag_geaendert | — | s'applique | s'applique — sans bs-00 (ne passe pas) | **à poser : sg-06** (mesuré : s'applique — sans bs-00 (ne passe pas)) |
+| 07 | `besoins/07-signalplan-chat-problem.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | chat_problem | — | s'applique | s'applique — sans bs-00 (ne passe pas) | sans objet (déjà posé) — sans bs-00 (ne passe pas) |
+| 08 | `besoins/08-signalplan-stammdaten-unvollstaendig.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | stammdaten_unvollstaendig | — | s'applique | s'applique — sans bs-00 (ne passe pas) | sans objet (déjà posé) — sans bs-00 (ne passe pas) |
+| 09 | `besoins/09-signalplan-quelle-veraltet.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | quelle_veraltet | — | s'applique | s'applique — sans bs-00 (ne passe pas) | sans objet (déjà posé) — sans bs-00 (ne passe pas) |
+| 10 | `besoins/10-registre-cles-1219.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | registre.mjs reconnaît les clés _121x | — | s'applique | s'applique | conflit — limité à : registre.mjs (le reste s'applique) |
+| 11 | `besoins/11-ansicht-v2SichtbarFuer.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | schalter.js ré-exporte v2SichtbarFuer | `reprise/c2-pilot-profil-1219` | s'applique — fusion en conflit : reprise/c2-pilot-profil-1219 → mesuré sur la tête seule | s'applique — fusion en conflit : reprise/c2-pilot-profil-1219 → mesuré sur la tête seule | conflit — limité à : schalter-profil-c2-1219.test.js, schalter.js (le reste s'applique) |
+| 12 | `besoins/12-quellenband-maxalter.patch` | c2-besoins-1219 @6416bc0060 (43bfe069b8) | QuellenBand lit maxalter.gen.json | `reprise/c2-maxalter-1219` | s'applique | s'applique | sans objet (déjà posé) |
+| 13 | `besoins/13-appstand-relecture.patch` | c2-besoins-1219 @6416bc0060 (6416bc0060) | appStand : relecture réussie confirme l'heure | `reprise/c2-maxalter-1219` | s'applique | s'applique | **remplacé par rc-45** (mesuré : s'applique) |
+| 14 | `besoins/14-lage-stammqualitaet.patch` | c2-besoins-1219 @6416bc0060 (6416bc0060) | « Vom Büro zu erfassen » sous la Lage | — | conflit — limité à : V2LageKopf.jsx, tafel-1219.test.jsx (le reste s'applique) | conflit — limité à : V2LageKopf.jsx, tafel-1219.test.jsx (le reste s'applique) | conflit — limité à : V2LageKopf.jsx (le reste s'applique) |
+| 14b | `besoins/14b-lage-stammqualitaet-sur-c2-integration.patch` | c2-besoins-1219 @6416bc0060 (6416bc0060) | idem, contexte c2-integration | `reprise/c2-integration-1219` | conflit — limité à : V2LageKopf.jsx, tafel-1219.test.jsx (le reste s'applique) | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; limité à : V2LageKopf.jsx, tafel-1219.test.jsx (le reste s'applique) | conflit — fusion en conflit : reprise/c2-integration-1219 → mesuré sur la tête seule ; limité à : V2LageKopf.jsx (le reste s'applique) |
+| 15 | `besoins/15-signale-zyklus-marken.patch` | c2-besoins-1219 @6416bc0060 (6416bc0060) | v2Signale : markenAusSpuren | `reprise/c2-signale-cycle-1219` | s'applique — fusion en conflit : reprise/c2-signale-cycle-1219 → mesuré sur la tête seule | conflit — fusion en conflit : reprise/c2-signale-cycle-1219 → mesuré sur la tête seule ; limité à : signale.js (le reste s'applique) | **remplacé par rc-22** (mesuré : conflit — limité à : signale.js (le reste s'applique)) |
+| 16 | `besoins/16-zusatz-fuehrerscheine.patch` | c2-besoins-1219 @6416bc0060 (6416bc0060) | zusatzLesen : fuhrpark.fuehrerscheine | `reprise/c2-stammqualitaet-1219` | s'applique — fusion en conflit : reprise/c2-stammqualitaet-1219 → mesuré sur la tête seule | s'applique — fusion en conflit : reprise/c2-stammqualitaet-1219 → mesuré sur la tête seule | **remplacé par rc-27** (mesuré : s'applique) |
+<!-- /c2-index:serie-besoins -->
+
+## 6. Matrice : chaque patch sur les quatre têtes
+
+<!-- c2-index:matrice -->
+| patch | pose-1217-l (prod) @975579de5c | f2434b4a77 (l + hotfix lookbehind) @f2434b4a77 | pose-1218-m @e1543740a3 | pose-1218-n-essai @2dabda9b7e |
+|---|---|---|---|---|
+| sql-04l | s'applique | s'applique | conflit | conflit |
+| sql-05l | s'applique | s'applique | conflit‡ | conflit‡ |
+| js-01 | s'applique | s'applique | s'applique | s'applique |
+| lg-01 | s'applique | s'applique | s'applique | s'applique |
+| lg-02 | s'applique | s'applique | s'applique | s'applique |
+| lg-03 | s'applique | s'applique | s'applique | s'applique |
+| lg-04 | s'applique | s'applique | s'applique | s'applique |
+| lg-05 | s'applique | s'applique | s'applique | s'applique |
+| bm-01 | conflit | conflit | s'applique | s'applique |
+| bm-02 | conflit‡ | conflit‡ | s'applique | s'applique |
+| bm-03 | conflit‡ | conflit‡ | s'applique | s'applique |
+| bm-04 | s'applique‡ | s'applique‡ | s'applique | s'applique |
+| sql-01 | s'applique | s'applique | s'applique | conflit |
+| sql-02 | s'applique | s'applique | s'applique | conflit‡ |
+| sql-03 | s'applique | s'applique | s'applique | conflit‡ |
+| sql-04 | s'applique | s'applique | s'applique | conflit‡ |
+| sql-05 | s'applique | s'applique | s'applique | conflit‡ |
+| js-02 | conflit | conflit | s'applique | s'applique |
+| js-03 | conflit | conflit | s'applique | conflit |
+| js-04 | s'applique | s'applique | s'applique | s'applique |
+| js-05 | conflit | conflit | s'applique | s'applique |
+| js-06 | s'applique | s'applique | s'applique | s'applique |
+| js-07 | conflit | conflit | s'applique | s'applique |
+| js-08 | conflit | conflit | s'applique | s'applique |
+| pn-01 | conflit | conflit | s'applique | s'applique |
+| pn-02 | conflit | conflit | s'applique | s'applique |
+| ns-1 | conflit | conflit | s'applique | conflit |
+| ns-2 | conflit‡ | conflit‡ | s'applique | conflit‡ |
+| ns-4 | conflit | conflit | conflit | conflit‡ |
+| mv-01 | conflit | conflit | s'applique | conflit |
+| mv-02 | conflit | conflit | s'applique | conflit |
+| kc-m | s'applique (3way) | s'applique (3way) | s'applique | conflit |
+| zu-01 | conflit | conflit | s'applique | s'applique |
+| zu-02 | conflit‡ | conflit‡ | conflit† | conflit† |
+| sql-06 | conflit | conflit | conflit | conflit |
+| sql-07 | conflit | conflit | conflit | conflit |
+| pa-0 | texte (à fondre) | texte (à fondre) | texte (à fondre) | texte (à fondre) |
+| pn-03 | conflit | conflit | conflit | s'applique |
+| js-03b | conflit | conflit | conflit | s'applique |
+| fp-00 | conflit | conflit | conflit | s'applique |
+| fp-01 | s'applique‡ | s'applique‡ | s'applique‡ | s'applique |
+| fp-02 | conflit‡ | conflit‡ | conflit‡ | s'applique |
+| fp-03 | conflit‡ | conflit‡ | conflit‡ | s'applique |
+| fp-04 | conflit‡ | conflit‡ | conflit‡ | conflit |
+| rc-04 | conflit† | conflit† | conflit† | conflit† |
+| rc-19 | conflit†‡ | conflit†‡ | conflit†‡ | conflit†‡ |
+| rc-21 | conflit†‡ | conflit†‡ | conflit†‡ | s'applique†‡ |
+| rc-22 | conflit†‡ | conflit†‡ | conflit†‡ | conflit†‡ |
+| rc-27 | s'applique† | s'applique† | s'applique† | s'applique† |
+| rc-40 | conflit† | conflit† | conflit† | conflit† |
+| rc-45 | conflit† | conflit† | conflit† | conflit† |
+| rp-01 | conflit† | conflit† | conflit† | conflit† |
+| rp-02 | conflit†‡ | conflit†‡ | conflit†‡ | s'applique†‡ |
+| sg-05 | s'applique | s'applique | s'applique | s'applique |
+| sg-06 | s'applique | s'applique | s'applique | s'applique |
+| pj-1 | s'applique | s'applique | conflit† | s'applique (3way)† |
+| pj-2 | s'applique‡ | s'applique‡ | s'applique‡ | s'applique |
+| ns-3 | conflit‡ | conflit‡ | conflit | conflit‡ |
+| sc-0 | texte (à fondre) | texte (à fondre) | texte (à fondre) | texte (à fondre) |
+| bs-00 | s'applique | s'applique | conflit | conflit |
+| bs-01 | s'applique† | s'applique† | s'applique (3way)†‡ | doublon ?‡ |
+| bs-02 | conflit† | conflit† | conflit†‡ | s'applique‡ |
+| bs-03 | s'applique | s'applique | s'applique‡ | doublon ?‡ |
+| bs-04 | s'applique | s'applique | s'applique‡ | doublon ?‡ |
+| bs-05 | s'applique | s'applique | s'applique‡ | s'applique‡ |
+| bs-06 | s'applique | s'applique | s'applique‡ | s'applique‡ |
+| bs-07 | s'applique | s'applique | s'applique‡ | sans objet (déjà posé)‡ |
+| bs-08 | s'applique | s'applique | s'applique‡ | sans objet (déjà posé)‡ |
+| bs-09 | s'applique | s'applique | s'applique‡ | sans objet (déjà posé)‡ |
+| bs-10 | s'applique | s'applique | s'applique | conflit |
+| bs-11 | s'applique† | s'applique† | s'applique† | conflit |
+| bs-12 | s'applique | s'applique | s'applique | sans objet (déjà posé) |
+| bs-13 | s'applique | s'applique | s'applique | s'applique |
+| bs-14 | conflit | conflit | conflit | conflit |
+| bs-14b | conflit | conflit | conflit† | conflit† |
+| bs-15 | s'applique† | s'applique† | conflit† | conflit |
+| bs-16 | s'applique† | s'applique† | s'applique† | s'applique |
+
+† base fusionnée (branches « avant ») en conflit : mesuré sur la tête seule. ‡ une dépendance (« après ») ne passe pas : mesuré sans elle.
+
+Têtes vérifiées : `reprise/pose-1217-l` @975579de5c · `reprise/hotfix-lookbehind-1218` @f2434b4a77 · `reprise/pose-1218-m` @e1543740a3 · `reprise/pose-1218-n-essai` @2dabda9b7e.
+Défauts paie : aucun (aucun patch ne vise un fichier de paie).
+Patchs recensés hors index : aucun.
+<!-- /c2-index:matrice -->
+
+## 7. Doublons et sans-objet (lecture)
+
+| cas | ce qu'il faut faire |
+|---|---|
+| **sql-06** (F49 B K1) et la pose n | **Sans objet** : `20261218570000_v2_dossier_zweiter_entscheider` est déjà dans n. Ne pas poser 506205 ; poser sql-07 seul (ses conflits sont limités aux lignes-registres). |
+| **sql-04l / sql-05l** contre **sql-04 / sql-05** | Même migration (506203, 506204) en deux variantes : l'une **ou** l'autre. 04l/05l pour corriger la prod maintenant ; 04/05 à la suite de la chaîne m. |
+| **rc-21** (raccords) contre **c2-rouges-pose-n @882827996b** | Même changement du banc `signal-eintraege-1219` (les 4 types sont dans signalPlan.js). Prendre **l'un ou l'autre**. Si c2-rouges-pose-n est fusionnée, rc-21 est sans objet. |
+| **besoins-02 / 13 / 15 / 16** sur n | Remplacés par rc-21, rc-45, rc-22 et rc-27 (rebasés sur n). Ne pas poser les anciens sur n. |
+| **besoins-01, 03, 04, 07, 08, 09, 12** sur n | Déjà là : le compte 1 les a recopiés dans signalPlan.js ou QuellenBand. 03 et 04 sont des « doublons ? » (l'entrée `T("…"` existe, retouchée). Ne pas reposer. |
+| **mv-01 / mv-02** (manifeste-v2) sur n | Remplacés par **fp-00**, qui reprend les deux patchs sur n. |
+| **js-03** contre **js-03b** | js-03 pour m ; js-03b pour n (planspiel3-f43 inclus). Pas les deux. |
+| **14** contre **14b** | L'un ou l'autre selon la base. Aujourd'hui, aucun des deux ne passe. |
+| **kc-m** contre **kc-l** (verantwortlich-kriseChronik) | kc-m pour m, kc-l pour l. Sur n, aucun des deux ne passe : à rebaser. |
+| **porte-objekt-art-null** | Ce n'est pas un patch autonome : c'est 2 mots à fondre dans la migration de sql-07 (une seule redéfinition de la porte 730700). |
+| **stil-cle/fusion-zugang-c1-resolution.diff** | Résolution de conflit, à utiliser au moment de fusionner `c2-zugang-c1-1219` ou `c2-stil-cle-1219` sur n. |
+| **pj-2** (keine-paie-jsx) | Plus tard : tant que `keine-paie-jsx-1219` garde des `it.fails`, il mettrait 49 bancs au rouge. |
+| **pn-04**, **mv-03** | Patchs d'outils du compte 2 (branches c2), pas des poses. |
+| **design.klassen-existieren (pose n)** | Déjà corrigé par le compte 1 dans n (« P · H6 ») : aucun patch. |
+
+## 8. Décisions demandées au compte 1
+
+| n° | décision | source | proposition du compte 2 |
+|---|---|---|---|
+| D1 | **Contraste d'Einstellen visible en prod** (js-06) : `#9a9183` passe à `#6b6252` (ratio de 2.64:1 à 5.10:1), sans clé. Le rendu change pour tous. | js-correctifs/LISEZ-MOI | poser : c'est un bug d'accessibilité, sans clé possible (« bug pur ») |
+| D2 | **Table d'hôtes Supabase dans le build factice** : le build des briefs sort les 2 hôtes réels (`VITE_SUPABASE_URL_PRODUKTION`/`_STAGING` lus en premier). Faut-il changer la recette (4 variables à l'adresse morte) et faire échouer `buildPruefen` sur une recette mixte (`scripts/lib/banc-ohne-prod.mjs` l.104–117) ? | garde-hotes/README.md | oui aux deux |
+| D3 | **`gate-sweep.json` et les lookbehind** : `src/diagnose/gate-sweep.json` contient des `(?<!ge)` dans un texte de critères qui n'est jamais compilé. La garde bm-04 ne lit que les `*.gen.json`. Faut-il exclure gate-sweep.json nommément, ou réécrire ses critères ? | pose-m-bloquant/LISEZ-MOI §04 | laisser hors garde (aucun `RegExp` dans registerLaden.js) |
+| D4 | **Fiches sans Profil / Empfehlung** : 1005 fiches (2357 champs) et 82 clés sans fiche (annexe 1 de fiches-pose-n). Le compte 2 n'écrit ni Profil ni Empfehlung : écrire « Profil », c'est décider qui voit la fonction ; écrire « Empfehlung », c'est décider de l'état de la prod. Les 2 lignes `**Profil** :` de concept-v2-parallel-1218.md et concept-v2-vertraege-echt-1218.md suffisent à mettre pilot-173-174 au vert. | fiches-pose-n/ANNEXE-1, ROUGES-POSE-N.md | le compte 1 écrit ; en priorité les 2 lignes de pilot-173-174 |
+| D5 | **39 points d'AUDIT-REVUE-1219 sans trace** (`reprise/c2-audit-revue-1219`, `docs/plan-1217/audit/AUDIT-REVUE-1219.md` §(c)) : répartition 00-01 ×4, 02-03 ×6, 04-05 ×6, 06 ×3, 07 ×2, 11 ×5, 13 ×5, 14-15 ×4, 18-20 ×4. Le point 14-15 n° 6 (« Tür », « Geste ») est servi en partie par lg-02 et lg-03. | AUDIT-REVUE-1219 | trier : accepté / différé / refusé, une ligne chacun dans REPONSES.md |
+| D6 | **Migration 540300 (DOSSIER)** : sql-02 et sql-03 la reprennent à l'identique. Sans 540300 en m, il faut les régénérer sur 500000/525000. | sql-correctifs/LISEZ-MOI | poser 540300 en m |
+| D7 | **F44 change la porte prod `zwilling_ereignis_melden`** pour toutes les sortes : la frist ne recule plus (`greatest`), et le titre suit la frist retenue. | sql-correctifs/LISEZ-MOI | accepter, en y fondant porte-objekt-art-null |
+| D8 | **Prod l maintenant ou attendre m** pour F39 B1/B2 (04l/05l) et B3 (js-01) | §1 | selon la date de la pose m |
+| D9 | **Migration chat 20261219503600** : le signal `chat_problem` est déjà dans n. Faut-il poser la migration, puis allumer `zwilling:chat_ereignis_1219` ? | BESOINS.md | décision du compte 1 (migration, prod) |
+| D10 | **pilotLuecken / REGLER_SICHT** : Einsatzleitung et Fuhrpark sont hors de la population « Leitung ». Élargir, c'est une décision de droits. | BESOINS.md « Décisions du Chef » | au Chef |
+| D11 | **JS sans garde serveur** (ZWEI-TABS-C1 §1 et §2) : `p_version_erwartet` dans `zwilling_selbststaendigkeit_setzen`, et un pas `ausgefuehrt → rueckgaengig_laeuft`. Ce sont des migrations du compte 1, sans patch. | js-correctifs/LISEZ-MOI | à ouvrir comme lot SQL |
+
+Besoins **sans patch** (avec leur raison) : voir `besoins/BESOINS.md`, « Besoins sans patch » (Worker de rechnen.js, lecteurs d'instants 18.6,
+hôte de vergleichEcht, warumSchema). La liste n'a pas changé.

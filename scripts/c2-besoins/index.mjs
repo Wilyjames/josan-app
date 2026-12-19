@@ -1,0 +1,492 @@
+#!/usr/bin/env node
+// scripts/c2-besoins/index.mjs — C2-INDEX-BESOINS-C1 (lot interne I58, compte 2), 19.12.2026.
+//
+// Refait à la demande la vérification « s'applique » des patchs que le compte 2 livre au compte 1, et réécrit les
+// tableaux de statut de docs/plan-1217/compte2/INDEX-BESOINS-C1.md (entre les marques <!-- c2-index:… -->).
+//
+//   node scripts/c2-besoins/index.mjs            # recense, vérifie, affiche la matrice (rien n'est écrit)
+//   node scripts/c2-besoins/index.mjs --fetch    # d'abord : fetch des branches reprise/c2-*, des poses et des bases
+//   node scripts/c2-besoins/index.mjs --ecrire   # réécrit les tableaux de l'index
+//   node scripts/c2-besoins/index.mjs --check    # code 1 si l'index écrit diffère de la vérification du jour
+//
+// Ce que fait le script, et rien d'autre :
+//   1. recense : `git ls-remote origin 'refs/heads/reprise/c2-*'` + la branche du bus (reprise/plan-1217) ; pour chaque
+//      tête, les fichiers sous docs/plan-1217/compte2/{besoins,patchs-*,langue-patches} ; garde, pour chaque chemin, la
+//      version du DERNIER commit qui l'a touché (même chemin dans plusieurs branches : la plus récente gagne) ;
+//   2. pour chaque patch et chaque tête cible, dans un INDEX JETABLE (GIT_INDEX_FILE dans le dossier temporaire ; ni
+//      arbre de travail, ni branche, ni ref ne sont touchés) : base = la tête (+ les branches « avant », fusionnées par
+//      `git merge-tree`), puis les patchs « après » posés, puis `git apply --cached --check` ;
+//      sinon `-R` (déjà posé) ; sinon `--3way` ; sinon conflit. Un patch qui passe mais dont ≥ 80 % des lignes ajoutées
+//      sont DÉJÀ dans le fichier cible est marqué « doublon ? » (cas réel : signalPlan.js de la pose n) ;
+//   3. refuse tout patch qui vise un fichier de paie (chemin seul, le fichier n'est jamais ouvert) → DÉFAUT.
+// Il ne modifie aucun fichier de code, ne pousse rien, ne touche ni prod ni staging. Les seuls objets écrits dans la base
+// git sont des blobs/arbres/commits sans ref (git apply --cached, merge-tree, commit-tree), ramassés par git gc.
+
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const RACINE = "docs/plan-1217/compte2";
+const INDEX_MD = `${RACINE}/INDEX-BESOINS-C1.md`;
+const BUS = "reprise/plan-1217";
+const SEUIL_DOUBLON = 0.8;
+
+// Les têtes cibles (l = prod).
+export const TETES = [
+  { id: "l", branche: "reprise/pose-1217-l", nom: "pose-1217-l (prod)" },
+  { id: "lh", branche: "reprise/hotfix-lookbehind-1218", nom: "f2434b4a77 (l + hotfix lookbehind)" },
+  { id: "m", branche: "reprise/pose-1218-m", nom: "pose-1218-m" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", nom: "pose-1218-n-essai" },
+];
+
+// Fichiers de paie : le chemin seul suffit pour refuser ; jamais ouverts.
+const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^src\/modules\/lohn\//i,
+  /AbwesenheitenView\.jsx$/, /^src\/lib\/woche\.js$/, /vertretungQuelle\.js$/, /lohnPruefung\.js$/, /^docs\/schalter\/lohn-/];
+
+const DELTA_N = ["reprise/c2-integration-1219", "reprise/c2-rouges-base-1219", "reprise/c2-recette-an-1219",
+  "reprise/c2-pilot-p3-1219", "reprise/c2-168-appelant-1219"];
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Les paquets. `pose` = la section de l'index (ordre d'application) ; `apres` = patchs (id) posés avant, dans l'index
+// jetable ; `avant` = branches fusionnées dans la base jetable ; `sur` = base qui n'est PAS une pose (outil / branche c2) ;
+// `force` = statut décidé par lecture (doublon, sans objet), affiché devant le statut mesuré, par tête.
+// ---------------------------------------------------------------------------------------------------------------------
+const B = "besoins";
+export const PATCHS = [
+  // ── pose l (prod) ──
+  { id: "sql-04l", chemin: `${B}/sql-correctifs/pose-l/04l-F39-B1-ueberwachung-puls-sur-pose-l.patch`, pose: "l", ordre: 1,
+    but: "F39 B1 : la surveillance liste un groupe mesuré (pouls écrit) sans fait — migration 20261219506203 + inverse",
+    bancs: "f39-b1 (pglite), NACH/SANS_AUCH", dep: "aucune (variante prod de sql-04)", force: { m: "doublon de sql-04 si posé en l", n: "doublon de sql-04 si posé en l" } },
+  { id: "sql-05l", chemin: `${B}/sql-correctifs/pose-l/05l-F39-B2-marken-serverzeit-sur-pose-l.patch`, pose: "l", ordre: 2, apres: ["sql-04l"],
+    but: "F39 B2 : les 4 marques V2 prennent l'heure du serveur — migration 20261219506204 + inverse",
+    bancs: "f39-b2 (pglite)", dep: "après sql-04l", force: { m: "doublon de sql-05 si posé en l", n: "doublon de sql-05 si posé en l" } },
+  { id: "js-01", chemin: `${B}/js-correctifs/01-F39-B3-betrag-text.patch`, pose: "l", ordre: 3,
+    but: "F39 B3 : « EUR 480 », « € 480 », « 480 Euro » ne passent plus le filtre d'argent (anschluss/sicht.js)",
+    bancs: "geld-sicht-relecture (5 it.fails → it), keine-paie, design.klassen", dep: "aucune ; vaut aussi pour m et n" },
+  { id: "lg-01", chemin: "langue-patches/01-v2-lage-modell-zitat.patch", pose: "l", ordre: 4, facultatif: true,
+    but: "Langue : guillemets allemands „bereit“ (lage/modell.js:147)", bancs: "lage-voll-1218, lage-kopf-details-1218, libellen-1218…", dep: "aucune" },
+  { id: "lg-02", chemin: "langue-patches/02-v2-ausfuehren-schnittstelle.patch", pose: "l", ordre: 5, facultatif: true,
+    but: "Langue : « Keine Schnittstelle des Moduls » (ausfuehren.js:72)", bancs: "ausfuehren, ausfuehrer-v5", dep: "aucune" },
+  { id: "lg-03", chemin: "langue-patches/03-v2-tore-geste.patch", pose: "l", ordre: 6, facultatif: true,
+    but: "Langue : « die Geste » (tore.js:44,104,129)", bancs: "tore, zulaessigkeit", dep: "aucune" },
+  { id: "lg-04", chemin: "langue-patches/04-app-std-zitat.patch", pose: "l", ordre: 7, facultatif: true,
+    but: "Langue : « 24 Std. », « Std./Woche » dans App.jsx (jeton App.jsx)", bancs: "voir lg-05", dep: "AVEC lg-05 (sinon 7 bancs App.jsx rouges)" },
+  { id: "lg-05", chemin: "langue-patches/05-banc-rueckbau-app-sprache.patch", pose: "l", ordre: 8, facultatif: true, apres: ["lg-04"],
+    but: "Banc : les 7 bancs « App.jsx = base » acceptent les 14 lignes de langue", bancs: "einsatz-ruhig, gewohnheit-ruhig, chiffres-einsatz, hotfix-wochenplan…", dep: "après lg-04 (obligatoire avec)" },
+
+  // ── pose m ──
+  { id: "bm-01", chemin: `${B}/pose-m-bloquant/01-stil-aria-disabled.patch`, pose: "m", ordre: 1,
+    but: "BLOQUANT prod m : V2E_CSS sans règle hors clé ; règle aria-disabled dans V2Z_CSS", bancs: "warum-dossier-aus-1218 4/4, stil-ohne-schluessel 5/5, zwilling-*-1218, keine-paie 224", dep: "aucune ; OBLIGATOIRE avant la prod de m" },
+  { id: "bm-02", chemin: `${B}/pose-m-bloquant/02-gefahr.patch`, pose: "m", ordre: 2, apres: ["bm-01"],
+    but: "InnenAnsicht « gefahr » sans lookbehind, égal à l'ancien motif (fuzz 300 000)", bancs: "gefahr-gleich-angeklebt 2/2, lookbehind-gleich-1218, innen-ansicht 37/37", dep: "après bm-01" },
+  { id: "bm-03", chemin: `${B}/pose-m-bloquant/03-gen-lookbehind.patch`, pose: "m", ordre: 3, apres: ["bm-01", "bm-02"],
+    but: "fiche.gen.json#verboten sans lookbehind (ohne-lookbehind.cjs) — 2,6 Mo", bancs: "fiche 25/25, fiche-ohne-maquette 3/3", dep: "après bm-02" },
+  { id: "bm-04", chemin: `${B}/pose-m-bloquant/04-garde-json.patch`, pose: "m", ordre: 4, apres: ["bm-01", "bm-02", "bm-03"],
+    but: "Garde hf-ios étendue aux *.gen.json, littéraux joints, \\u003c", bancs: "hf-ios/garde-statique 4/4", dep: "APRÈS bm-03 (sans 03 : rouge voulu)" },
+  { id: "sql-01", chemin: `${B}/sql-correctifs/01-F40-S1-dossier-grund.patch`, pose: "m", ordre: 5, avant: ["reprise/dossier-540300-1218"], am: true,
+    but: "F40 S1 : motif d'absence sous `grund` refusé dans un dossier stocké — 20261219506200", bancs: "f40-s1 pglite + parité JS/SQL 8 cas", dep: "540300 (reprise/dossier-540300-1218)" },
+  { id: "sql-02", chemin: `${B}/sql-correctifs/02-F40-S2-r10-schicht-offen.patch`, pose: "m", ordre: 6, avant: ["reprise/dossier-540300-1218"], apres: ["sql-01"], am: true,
+    but: "F40 S2 : schicht_offen refermé même > 12 Std. après la fin — 20261219506201", bancs: "f40-s2 pglite", dep: "EXIGE 540300 ; après sql-01" },
+  { id: "sql-03", chemin: `${B}/sql-correctifs/03-F40-S3-l2-konflikt.patch`, pose: "m", ordre: 7, avant: ["reprise/dossier-540300-1218"], apres: ["sql-01", "sql-02"], am: true,
+    but: "F40 S3 : un konflikt n'ouvre plus « Funktion ungedeckt » — 20261219506202", bancs: "f40-s3-l2-pglite 3", dep: "EXIGE 540300 ; après sql-02" },
+  { id: "sql-04", chemin: `${B}/sql-correctifs/04-F39-B1-ueberwachung-puls.patch`, pose: "m", ordre: 8, avant: ["reprise/dossier-540300-1218"], apres: ["sql-01", "sql-02", "sql-03"], am: true,
+    but: "F39 B1 (chaîne m) — même migration que sql-04l", bancs: "f39-b1 pglite", dep: "après sql-03 ; PAS si sql-04l est posé en l" },
+  { id: "sql-05", chemin: `${B}/sql-correctifs/05-F39-B2-marken-serverzeit.patch`, pose: "m", ordre: 9, avant: ["reprise/dossier-540300-1218"], apres: ["sql-01", "sql-02", "sql-03", "sql-04"], am: true,
+    but: "F39 B2 (chaîne m) — même migration que sql-05l", bancs: "f39-b2 pglite", dep: "après sql-04 ; PAS si sql-05l est posé en l" },
+  { id: "js-02", chemin: `${B}/js-correctifs/02-F40-B1B2B4-isotag-berlin.patch`, pose: "m", ordre: 10,
+    but: "F40 B1/B2/B4 : lundi ISO UTC rangé au jour de Berlin (Schichten, Wochenplan, Berichte, messages…)", bancs: "relecture-pose-m B1 B2 B4", dep: "aucune" },
+  { id: "js-03", chemin: `${B}/js-correctifs/03-F40-B3-compteurs-ma.patch`, pose: "m", ordre: 11,
+    but: "F40 B3 : un compte MA ne reçoit plus les compteurs de toute l'équipe", bancs: "relecture-pose-m B3", dep: "m seule ; sur n : js-03b" },
+  { id: "js-04", chemin: `${B}/js-correctifs/04-ZUGANG-dossierwarum-0px.patch`, pose: "m", ordre: 12,
+    but: "ZUGANG : DossierWarum padding-left « 0rem »", bancs: "zugang-c1-1219-chromium", dep: "aucune" },
+  { id: "js-05", chemin: `${B}/js-correctifs/05-ZUGANG-pi-pfad.patch`, pose: "m", ordre: 13,
+    but: "ZUGANG : fil « Stadt › … » sans 0px en ligne (classe .pi-pfad)", bancs: "zugang-c1-planspiel-1219-chromium", dep: "aucune" },
+  { id: "js-06", chemin: `${B}/js-correctifs/06-ZUGANG-einstellen-kontrast-marge.patch`, pose: "m", ordre: 14,
+    but: "ZUGANG : contraste Einstellen #6b6252 (5.10:1) au lieu de #9a9183 (2.64:1) — VISIBLE, sans clé", bancs: "zugang-c1-planspiel, einstellen-1215, einstellen-*-1217", dep: "aucune ; décision D1" },
+  { id: "js-07", chemin: `${B}/js-correctifs/07-ZUGANG-pl-zu-2_75rem.patch`, pose: "m", ordre: 15,
+    but: "ZUGANG : « × » de la fiche à 2.75rem au téléphone (plan-app.css + planspiel.gen.js régénéré)", bancs: "zugang-c1-planspiel, design-1218 ⑤", dep: "aucune" },
+  { id: "js-08", chemin: `${B}/js-correctifs/08-ZWEITABS-dossier-r6-ordre-orphelin.patch`, pose: "m", ordre: 16,
+    but: "Dossier R6 : refus serveur du 2e choix → plus d'ordre Vernetzung orphelin", bancs: "dossier-r6-zwei-tabs-pglite ①", dep: "aucune" },
+  { id: "pn-01", chemin: `${B}/pose-n/01-r2-lagekopf-nachweise-nenner.patch`, pose: "m", ordre: 17,
+    but: "R2 : en-tête Lage « Nachweise 0 Std. von 96 Std. » / « nicht gelesen »", bancs: "c2-r2-nachweise-nenner-1219 (neuf)", dep: "aucune ; vaut m et n" },
+  { id: "pn-02", chemin: `${B}/pose-n/02-r3-tranche-telefon.patch`, pose: "m", ordre: 18,
+    but: "R3 : « Erste Tranche » en cartes au téléphone (≤ 40rem)", bancs: "c2-r3-tranche-telefon-1219-chromium (neuf)", dep: "aucune ; vaut m et n" },
+  { id: "ns-1", chemin: `${B}/nurselbst/1-nurselbst-m1-m9.patch`, pose: "m", ordre: 19,
+    but: "nurSelbst : les 9 lecteurs Innen ne montrent à un MA que ce qui est à lui", bancs: "sicht-ma-innen", dep: "aucune" },
+  { id: "ns-2", chemin: `${B}/nurselbst/2-nurselbst-p1-b1.patch`, pose: "m", ordre: 20, apres: ["ns-1"],
+    but: "nurSelbst : profil/kern.js (P1) et berichte.js (B1)", bancs: "sicht-ma-innen", dep: "après ns-1" },
+  { id: "ns-4", chemin: `${B}/nurselbst/4-bancs-sicht-ma.patch`, pose: "m", ordre: 21, apres: ["ns-1", "ns-2"], avant: ["reprise/c2-sicht-ma-1219"],
+    but: "Bancs sicht-ma : .fails retirés, cas « siens » et « bureau »", bancs: "sicht-ma-innen, sicht-ma-planspiel", dep: "après ns-2 + branche c2-sicht-ma-1219 ; sur m seule la partie sicht-ma-innen compte (sicht-ma-planspiel = pose n, LISEZ-MOI)" },
+  { id: "mv-01", chemin: `${B}/manifeste-v2/01-collecteur-manifeste.patch`, pose: "m", ordre: 22,
+    but: "Collecteur du manifeste : +65 clés (1178 → 1243) ; schalterManifest.json régénéré", bancs: "messung-schalter-manifest --pruefen", dep: "aucune ; sur n → fp-00" },
+  { id: "mv-02", chemin: `${B}/manifeste-v2/02-fiches-empfehlung-rueckweg.patch`, pose: "m", ordre: 23,
+    but: "26 fiches : 21 « Empfehlung: an », 5 « aus », 7 lignes Rückweg", bancs: "—", dep: "indépendant de mv-01 ; sur n → fp-00" },
+  { id: "kc-m", chemin: `${B}/verantwortlich-kriseChronik-pose-m.patch`, pose: "m", ordre: 24,
+    but: "F37 : branchement de KriseVerantwortlich dans KriseChronik (+6 lignes, clé AUS = base)", bancs: "verantwortlich ① + Chromium (branche c2-audit-revue-1219)", dep: "fichiers ansicht/verantwortlich/ de reprise/c2-audit-revue-1219" },
+  { id: "zu-01", chemin: `${B}/zielUebung-sucheFuer.patch`, pose: "m", ordre: 25,
+    but: "zielUebung : sucheFuer() sous concept:v2_ziel_haus_1219 (AUS = zielSuche)", bancs: "zielBild 19 choix identiques", dep: "avec zu-02" },
+  { id: "zu-02", chemin: `${B}/ziel-haus-1219-exclusion.patch`, pose: "m", ordre: 26, apres: ["zu-01"], avant: ["reprise/c2-ziel-haus-1219"],
+    but: "Banc ziel-haus-1219 : exclusion de zielUebung.js", bancs: "ziel-haus-1219", dep: "après zu-01 + branche c2-ziel-haus-1219" },
+  { id: "lg-m", chemin: "langue-patches/01-v2-lage-modell-zitat.patch", pose: "m", ordre: 27, renvoi: "lg-01…lg-05",
+    but: "Langue 01–05 (si non posés en l)", bancs: "voir pose l", dep: "base de preuve = m @ cea0b203ea" },
+
+  // ── pose n ──
+  { id: "dn-00", chemin: null, pose: "n", ordre: 0, but: "PRÉALABLE : fusions de POSE-N-DELTA-C2 (c2-integration, c2-rouges-base, c2-recette-an, c2-pilot-p3, c2-168-appelant ; conflits résolus comme le document)",
+    bancs: "voir POSE-N-DELTA-C2.md", dep: "—", branches: DELTA_N },
+  { id: "sql-06", chemin: `${B}/sql-correctifs/06-F49-BK1-zweiter-nicht-entscheider.patch`, pose: "n", ordre: 1, am: true,
+    but: "F49 B K1 : la personne qui a décidé ne peut pas être « second responsable » — 20261219506205", bancs: "b-k1-zweiter-entscheider-pglite",
+    dep: "550000", force: { n: "SANS OBJET : 20261218570000_v2_dossier_zweiter_entscheider déjà dans n" } },
+  { id: "sql-07", chemin: `${B}/sql-correctifs/07-F44-ereignis-frist-vorwaerts.patch`, pose: "n", ordre: 2, am: true,
+    but: "F44 : la frist d'un événement ne recule plus, un fait fermé ne se rouvre pas — 20261219506206 (porte prod 730700)", bancs: "zwei-tabs-c2-server-1219-pglite (2 it.fails)",
+    dep: "« après 06 » dans le LISEZ-MOI ; 06 sans objet → à poser seul ; y fondre porte-objekt-art-null" },
+  { id: "pa-0", chemin: `${B}/porte-objekt-art-null.patch`, pose: "n", ordre: 3, texte: true,
+    but: "Porte 730700 : objekt_art NUL → 22023 (et non 23502) — 2 mots, à FONDRE dans la migration de sql-07", bancs: "relecture-sql-c2-1219-pglite (it.fails)", dep: "sql-07 (même redéfinition)" },
+  { id: "pn-03", chemin: `${B}/pose-n/03-f50-dossier-buero-garde.patch`, pose: "n", ordre: 4,
+    but: "F50 : garde nichtBuero avant toute RPC du dossier (10 lieux) — plus de 403 latents", bancs: "c2-f50-buero-garde-1219 (neuf)", dep: "n seule (zweiter.js absent de m)" },
+  { id: "pn-01n", chemin: `${B}/pose-n/01-r2-lagekopf-nachweise-nenner.patch`, pose: "n", ordre: 5, renvoi: "pn-01, pn-02",
+    but: "R2/R3 (mêmes patchs qu'en m, si m n'est pas fusionnée dans n)", bancs: "voir pose m", dep: "aucune" },
+  { id: "js-03b", chemin: `${B}/js-correctifs/03b-F40-B3-compteurs-ma-sur-planspiel3.patch`, pose: "n", ordre: 6,
+    but: "F40 B3 sur planspiel3 (bureau qui a choisi une personne compris)", bancs: "relecture-pose-m B3", dep: "n (contient planspiel3-f43) ; remplace js-03" },
+  { id: "jsn", chemin: `${B}/js-correctifs/02-F40-B1B2B4-isotag-berlin.patch`, pose: "n", ordre: 7, renvoi: "js-01, js-02, js-04…js-08",
+    but: "Correctifs JS (mêmes patchs qu'en m, si m n'est pas fusionnée dans n)", bancs: "voir pose m", dep: "aucune" },
+  { id: "bmn", chemin: `${B}/pose-m-bloquant/01-stil-aria-disabled.patch`, pose: "n", ordre: 8, renvoi: "bm-01…bm-04",
+    but: "Bloquant m (mêmes patchs, s'appliquent aussi sur n)", bancs: "voir pose m", dep: "ordre 01→04" },
+  { id: "fp-00", chemin: `${B}/fiches-pose-n/00-manifeste-v2-sur-pose-n.patch`, pose: "n", ordre: 9,
+    but: "mv-01 + mv-02 reposés sur n (collecteur + 21 fiches)", bancs: "messung-schalter-manifest --pruefen", dep: "remplace mv-01/mv-02 sur n" },
+  { id: "fp-01", chemin: `${B}/fiches-pose-n/01-fiches-neuves.patch`, pose: "n", ordre: 10, apres: ["fp-00"],
+    but: "4 fiches neuves (clés lues sans fiche)", bancs: "c2-fichen/pruefen --alle", dep: "après fp-00" },
+  { id: "fp-02", chemin: `${B}/fiches-pose-n/02-fiches-c2-et-pruefen-alle.patch`, pose: "n", ordre: 11, apres: ["fp-00", "fp-01"],
+    but: "pruefen.mjs --alle + 5 fiches c2 complétées", bancs: "c2-fichen/__tests__/alle (neuf)", dep: "après fp-01" },
+  { id: "fp-03", chemin: `${B}/fiches-pose-n/03-fiches-compte1.patch`, pose: "n", ordre: 12, apres: ["fp-00", "fp-01", "fp-02"],
+    but: "589 lignes **Rückweg** copiées d'une phrase de la même fiche (que des ajouts)", bancs: "controle-patchs.py", dep: "après fp-02" },
+  { id: "fp-04", chemin: `${B}/fiches-pose-n/04-generes.patch`, pose: "n", ordre: 13, apres: ["fp-00", "fp-01", "fp-02", "fp-03"],
+    but: "Générés : fichenIndex.json, schalterManifest.json, offen-pose-n.json", bancs: "--pruefen des 3 scripts", dep: "après fp-03 ; ou régénérer par script" },
+  { id: "rc-04", chemin: `${B}/raccords-pose-n/04-signale-audit12.patch`, pose: "n", ordre: 14, avant: DELTA_N,
+    but: "Raccord clé 4 audit_12 : v2Signale → signaleNachAudit12, ereignisseRejeu", bancs: "voir LISEZ-MOI raccords", dep: "APRÈS dn-00" },
+  { id: "rc-19", chemin: `${B}/raccords-pose-n/19-echt-neuberechnen.patch`, pose: "n", ordre: 15, avant: DELTA_N, apres: ["rc-04"],
+    but: "Raccord clé 19 : laufAbschliessen → neuBewertungMerken (16.8)", bancs: "anschluss/__tests__ neuberechnen", dep: "après rc-04" },
+  { id: "rc-21", chemin: `${B}/raccords-pose-n/21-banc-signal-eintraege.patch`, pose: "n", ordre: 16, avant: DELTA_N, apres: ["rc-04", "rc-19"],
+    but: "Banc signal-eintraege-1219 : les 4 types SONT dans signalPlan.js (= besoins-02)", bancs: "signal-eintraege-1219 19/19",
+    dep: "DOUBLON de c2-rouges-pose-n-1219 @ 882827996b : prendre l'un OU l'autre", force: { n: "DOUBLON avec c2-rouges-pose-n 882827996b" } },
+  { id: "rc-22", chemin: `${B}/raccords-pose-n/22-signale-zyklus.patch`, pose: "n", ordre: 17, avant: DELTA_N, apres: ["rc-04", "rc-19"],
+    but: "Raccord clé 22 : markenAusSpuren dans v2Signale (= besoins-15 rebasé)", bancs: "zyklus-1219", dep: "après rc-04" },
+  { id: "rc-27", chemin: `${B}/raccords-pose-n/27-zusatz-fuehrerscheine.patch`, pose: "n", ordre: 18, avant: DELTA_N,
+    but: "Raccord clé 27 : zusatzLesen porte fuhrpark.fuehrerscheine (= besoins-16)", bancs: "zusatz-fuehrerscheine-1219", dep: "aucune" },
+  { id: "rc-40", chemin: `${B}/raccords-pose-n/40-tagesbericht-audit104.patch`, pose: "n", ordre: 19, avant: DELTA_N,
+    but: "Raccord clé 40 : MeinZwilling via mitAudit104 (« Heute zuerst »)", bancs: "audit-10-4", dep: "APRÈS dn-00" },
+  { id: "rc-45", chemin: `${B}/raccords-pose-n/45-appstand-relecture.patch`, pose: "n", ordre: 20, avant: DELTA_N,
+    but: "Raccord clé 45 : relecture réussie confirme l'heure (appStand + QuellenBand) (= besoins-13 rebasé)", bancs: "appstand-relecture, maxalter-band", dep: "APRÈS dn-00" },
+  { id: "rp-01", chemin: "patchs-rouges-pose-n/01-sicht-reel-anschluss.patch", pose: "n", ordre: 21, avant: DELTA_N,
+    but: "sicht-1218 ④ : ansicht/zwilling/reel.js lit par anschluss (V2-RACCORD)", bancs: "sicht-1218 17/17 (avec rp-02)", dep: "APRÈS dn-00 ; avec rp-02" },
+  { id: "rp-02", chemin: "patchs-rouges-pose-n/02-sicht-zwilling-echt-montagVon.patch", pose: "n", ordre: 22, avant: DELTA_N, apres: ["rp-01"],
+    but: "sicht-1218 ④ : ansicht/zwilling/echt.js montagVon (DOSSIER)", bancs: "sicht-1218", dep: "après rp-01" },
+  { id: "sg-05", chemin: `${B}/05-signalplan-rechnung-offen.patch`, pose: "n", ordre: 23,
+    but: "signalPlan : rechnung_offen (still, sans Frist, manuel)", bancs: "signalPlan-1216", dep: "00 dans BESOINS ; absent de n et de m" },
+  { id: "sg-06", chemin: `${B}/06-signalplan-auftrag-geaendert.patch`, pose: "n", ordre: 24, apres: ["sg-05"],
+    but: "signalPlan : auftrag_geaendert (still, sans Frist, manuel)", bancs: "signalPlan-1216", dep: "après sg-05" },
+  { id: "pj-1", chemin: `${B}/paie-jsx/1-lage-port.patch`, pose: "n", ordre: 25, avant: ["reprise/c2-integration-1219"],
+    but: "Port lageRechnenPort : V2LageKopf/V2LageVoll ne tirent plus leitstandPremium par import", bancs: "lage-rechnen-gleich-1219 (neuf), keine-paie, montages-c2", dep: "c2-integration (dans dn-00)" },
+  { id: "pj-2", chemin: `${B}/paie-jsx/2-keine-paie-jsx.patch`, pose: "n", ordre: 26, apres: ["pj-1"],
+    but: "Garde keine-paie-jsx stricte", bancs: "keine-paie-jsx-1219", dep: "PLUS TARD : quand keine-paie-jsx-1219 n'a plus d'it.fails (sinon 49 rouges)" },
+  { id: "ns-3", chemin: `${B}/nurselbst/3-nurselbst-l1-liste.patch`, pose: "n", ordre: 27, apres: ["ns-1", "ns-2"],
+    but: "nurSelbst : liste.js (L1a/L1b) — pose n seulement", bancs: "sicht-ma-planspiel", dep: "après ns-1/ns-2 ; conflits d'en-tête sur la NOUVELLE n (planspiel3) → PLANSPIEL-3" },
+  { id: "sc-0", chemin: `${B}/stil-cle/fusion-zugang-c1-resolution.diff`, pose: "n", ordre: 28, texte: true,
+    but: "Résolution de conflit pour fusionner c2-zugang-c1 sur n (pas un patch autonome)", bancs: "zugang-1219 7/7", dep: "à la fusion de reprise/c2-zugang-c1-1219 / c2-stil-cle-1219" },
+  { id: "kc-l", chemin: `${B}/verantwortlich-kriseChronik.patch`, pose: "n", ordre: 29, renvoi: "kc-m",
+    but: "F37 (version pose-l) — sur n : ni l'une ni l'autre version ne s'applique, à rebaser", bancs: "voir kc-m", dep: "c2-audit-revue-1219" },
+
+  // ── hors pose : outils et branches du compte 2 ──
+  { id: "mv-03", chemin: `${B}/manifeste-v2/03-c2-allumage-pruefen.patch`, pose: "x", ordre: 1, sur: "reprise/c2-allumage-ordre-1219",
+    but: "Outil ALLUMAGE : compte les clés comme le collecteur patché", bancs: "—", dep: "branche outil c2-allumage-ordre-1219" },
+  { id: "pn-04", chemin: `${B}/pose-n/04-recette-pose-n-bekannt-r2-r3.patch`, pose: "x", ordre: 2, sur: "reprise/c2-recette-pose-n-1219",
+    but: "Recette pose n : R2/R3 retirés des constats BEKANNT", bancs: "c2-recette-pose-n-1219-chromium", dep: "avec pn-01 + pn-02 posés" },
+];
+
+// Patchs de la série « besoins/00–16 » (C2-BESOINS, F28), écrits sur pose-l + branches c2 : statut seul, dans une
+// section à part (la plupart sont déjà dans n ou remplacés par les raccords).
+const SERIE_BESOINS = [
+  ["00", "00-banc-signalplan-cles-c2", [], "Banc signalPlan ⑨/⑩ : liste fermée des types C2, chacun sous SA clé"],
+  ["01", "01-signalplan-c2-signale-vague1", ["00"], "4 types C2 recopiés dans signalPlan.js", "reprise/c2-signale-1219"],
+  ["02", "02-banc-c2-signale-apres-01", ["00", "01"], "Banc signal-eintraege : les 4 types y sont", "reprise/c2-signale-1219"],
+  ["03", "03-signalplan-v2-pilot-anhalten", ["00"], "v2_pilot_anhalten"],
+  ["04", "04-signalplan-v2-vergleich-abweichung", ["00"], "v2_vergleich_abweichung"],
+  ["05", "05-signalplan-rechnung-offen", ["00"], "rechnung_offen"],
+  ["06", "06-signalplan-auftrag-geaendert", ["00"], "auftrag_geaendert"],
+  ["07", "07-signalplan-chat-problem", ["00"], "chat_problem"],
+  ["08", "08-signalplan-stammdaten-unvollstaendig", ["00"], "stammdaten_unvollstaendig"],
+  ["09", "09-signalplan-quelle-veraltet", ["00"], "quelle_veraltet"],
+  ["10", "10-registre-cles-1219", [], "registre.mjs reconnaît les clés _121x"],
+  ["11", "11-ansicht-v2SichtbarFuer", [], "schalter.js ré-exporte v2SichtbarFuer", "reprise/c2-pilot-profil-1219"],
+  ["12", "12-quellenband-maxalter", [], "QuellenBand lit maxalter.gen.json", "reprise/c2-maxalter-1219"],
+  ["13", "13-appstand-relecture", ["12"], "appStand : relecture réussie confirme l'heure", "reprise/c2-maxalter-1219"],
+  ["14", "14-lage-stammqualitaet", [], "« Vom Büro zu erfassen » sous la Lage"],
+  ["14b", "14b-lage-stammqualitaet-sur-c2-integration", [], "idem, contexte c2-integration", "reprise/c2-integration-1219"],
+  ["15", "15-signale-zyklus-marken", [], "v2Signale : markenAusSpuren", "reprise/c2-signale-cycle-1219"],
+  ["16", "16-zusatz-fuehrerscheine", [], "zusatzLesen : fuhrpark.fuehrerscheine", "reprise/c2-stammqualitaet-1219"],
+];
+const REMPLACE_N = { "02": "remplacé par rc-21", "13": "remplacé par rc-45", "15": "remplacé par rc-22", "16": "remplacé par rc-27",
+  "05": "à poser : sg-05", "06": "à poser : sg-06" };
+for (const [n, nom, apres, but, avant] of SERIE_BESOINS) {
+  PATCHS.push({ id: `bs-${n}`, chemin: `${B}/${nom}.patch`, pose: "s", ordre: PATCHS.length, apres: apres.map((a) => `bs-${a}`),
+    avant: avant ? [avant] : [], but, serie: true, force: REMPLACE_N[n] ? { n: REMPLACE_N[n] } : undefined });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+const git = (args, opts = {}) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28, ...opts });
+const gitOk = (args, opts = {}) => spawnSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28, ...opts });
+const court = (s) => s.slice(0, 10);
+
+function recenser() {
+  const tetes = git(["ls-remote", "origin", "refs/heads/reprise/c2-*"]).trim().split("\n").filter(Boolean)
+    .map((l) => l.split("\t")[1].replace("refs/heads/", ""));
+  tetes.push(BUS);
+  const versions = new Map(); // chemin → { branche, sha, blob, t, commit }
+  for (const b of tetes) {
+    const ref = `origin/${b}`;
+    if (gitOk(["rev-parse", "-q", "--verify", ref]).status !== 0) continue;
+    const sha = git(["rev-parse", ref]).trim();
+    const fichiers = git(["ls-tree", "-r", sha, "--", `${RACINE}/`]).trim().split("\n").filter(Boolean)
+      .map((l) => { const [meta, f] = l.split("\t"); return { f, blob: meta.split(" ")[2] }; })
+      .filter(({ f }) => /^docs\/plan-1217\/compte2\/(besoins\/|patchs-[^/]+\/|langue-patches\/)/.test(f));
+    for (const { f, blob } of fichiers) {
+      const [t, commit] = git(["log", "-1", "--format=%ct %h", sha, "--", f]).trim().split(" ");
+      const ancien = versions.get(f);
+      if (!ancien || Number(t) > ancien.t) versions.set(f, { branche: b, sha, blob, t: Number(t), commit });
+    }
+  }
+  return versions;
+}
+
+function cheminsDuPatch(texte) {
+  const res = [];
+  for (const m of texte.matchAll(/^diff --git a\/(\S+) b\/(\S+)$/gm)) res.push(m[2]);
+  return [...new Set(res)];
+}
+
+function ajoutsParFichier(texte) {
+  const parFichier = new Map();
+  const retraits = new Map();
+  let courant = null;
+  for (const l of texte.split("\n")) {
+    const m = l.match(/^\+\+\+ b\/(.+)$/);
+    if (m) { courant = m[1]; parFichier.set(courant, []); retraits.set(courant, []); continue; }
+    if (l.startsWith("+++ /dev/null")) { courant = null; continue; }
+    if (courant && l.startsWith("+") && !l.startsWith("+++")) {
+      const t = l.slice(1).trim();
+      if (t.length >= 12) parFichier.get(courant).push(t);
+    }
+    if (courant && l.startsWith("-") && !l.startsWith("---")) retraits.get(courant).push(l.slice(1).trim());
+  }
+  parFichier.retraits = retraits;
+  return parFichier;
+}
+
+// Taux de doublon : part des lignes ajoutées (≥ 12 caractères) déjà présentes dans le fichier cible. Une DÉCLARATION
+// déjà présente (entrée `T("type"` de signalPlan, `export const|function NOM`) compte comme doublon même si le corps a
+// été retouché par le compte 1 (cas réel : v2_pilot_anhalten dans la pose n).
+const DECLARATION = /^(T\("[^"]+"|export (?:const|function|async function) [A-Za-z0-9_$]+)/;
+function tauxDoublon(sha, texte) {
+  let total = 0, deja = 0, declaration = null;
+  const ajouts = ajoutsParFichier(texte);
+  for (const [f, lignes] of ajouts) {
+    if (!lignes.length) continue;
+    const r = gitOk(["cat-file", "-p", `${sha}:${f}`]);
+    if (r.status !== 0) continue; // fichier neuf : pas de doublon mesurable
+    const present = r.stdout.split("\n").map((x) => x.trim());
+    const ensemble = new Set(present);
+    total += lignes.length;
+    deja += lignes.filter((x) => ensemble.has(x)).length;
+    for (const x of lignes) {
+      const m = x.match(DECLARATION);
+      const retire = (ajouts.retraits.get(f) || []).some((y) => y.startsWith(m ? m[1] : "\0"));
+      if (m && !retire && present.some((y) => y.startsWith(m[1]))) declaration = m[1];
+    }
+  }
+  return { taux: total ? deja / total : 0, declaration };
+}
+
+const cacheBase = new Map();
+function base(sha, avant = []) {
+  const cle = [sha, ...avant].join("+");
+  if (cacheBase.has(cle)) return cacheBase.get(cle);
+  let commit = sha, conflit = null;
+  for (const b of avant) {
+    const autre = gitOk(["rev-parse", "-q", "--verify", `origin/${b}`]);
+    if (autre.status !== 0) { conflit = `branche absente : ${b}`; break; }
+    const r = gitOk(["merge-tree", "--write-tree", "--no-messages", commit, autre.stdout.trim()]);
+    if (r.status !== 0) { conflit = `fusion en conflit : ${b}`; break; }
+    const arbre = r.stdout.split("\n")[0].trim();
+    commit = git(["commit-tree", arbre, "-p", commit, "-p", autre.stdout.trim(), "-m", "c2-index jetable"]).trim();
+  }
+  const res = { commit, conflit };
+  cacheBase.set(cle, res);
+  return res;
+}
+
+function verifier(tete, p, fichiers, tmp) {
+  if (!p.chemin) return { code: "—" };
+  if (p.texte) return { code: "texte", detail: "pas un patch autonome (à fondre / résolution de fusion)" };
+  const f = fichiers.get(p.chemin);
+  if (!f) return { code: "absent", detail: "patch introuvable au recensement" };
+  const shaTete = git(["rev-parse", `origin/${tete.branche}`]).trim();
+  let { commit, conflit } = base(shaTete, p.avant || []);
+  const notes = [];
+  if (conflit) { notes.push(`${conflit} → mesuré sur la tête seule`); commit = shaTete; }
+  // --3way écrit les fichiers NEUFS dans l'arbre de travail même avec --cached : arbre de travail jetable aussi.
+  const wt = join(tmp, `wt-${tete.id}`);
+  mkdirSync(wt, { recursive: true });
+  const gitDir = git(["rev-parse", "--absolute-git-dir"]).trim();
+  const env = { ...process.env, GIT_DIR: gitDir, GIT_INDEX_FILE: join(tmp, `idx-${tete.id}`), GIT_WORK_TREE: wt };
+  const o = { env, cwd: wt };
+  git(["read-tree", commit], o);
+  // Dépendances : posées au mieux ; celles qui ne passent pas sont nommées.
+  const depKO = [];
+  for (const a of p.apres || []) {
+    const pa = PATCHS.find((x) => x.id === a);
+    const fa = pa && fichiers.get(pa.chemin);
+    if (!fa || gitOk(["apply", "--cached", "--3way", fa.local], o).status !== 0) depKO.push(a);
+  }
+  if (depKO.length) notes.push(`sans ${depKO.join(", ")} (ne passe pas)`);
+  const texte = readFileSync(f.local, "utf8");
+  let code;
+  const essai = gitOk(["apply", "--cached", "--check", f.local], o);
+  // Fichiers fautifs, mesurés AVANT l'essai --3way (qui écrit dans l'index jetable).
+  let fautifs = [], resteOk = false;
+  if (essai.status !== 0) {
+    fautifs = [...new Set([...(essai.stderr || "").matchAll(/error: (?:patch failed: )?([^\n:]+?)(?::\d+)?(?:: |\n|$)/g)].map((m) => m[1].trim()))]
+      .filter((x) => x && !/patch does not apply|already exists/.test(x));
+    resteOk = fautifs.length > 0 && gitOk(["apply", "--cached", "--check", ...fautifs.map((x) => `--exclude=${x}`), f.local], o).status === 0;
+  }
+  if (essai.status === 0) code = "ok";
+  else if (gitOk(["apply", "--cached", "--check", "-R", f.local], o).status === 0) code = "posé";
+  else if (gitOk(["apply", "--cached", "--3way", f.local], o).status === 0) code = "3way";
+  else {
+    code = "conflit";
+    if (resteOk) notes.push(`limité à : ${fautifs.map((x) => x.split("/").pop()).join(", ")} (le reste s'applique)`);
+    else if (fautifs.length) notes.push(`fichiers : ${fautifs.map((x) => x.split("/").pop()).join(", ")}`);
+  }
+  const { taux, declaration } = tauxDoublon(commit, texte);
+  if ((code === "ok" || code === "3way") && (taux >= SEUIL_DOUBLON || declaration)) {
+    code = "doublon";
+    notes.push(declaration ? `déclaration déjà là : ${declaration}` : `${Math.round(taux * 100)} % des lignes ajoutées déjà là`);
+  }
+  return { code, detail: notes.join(" ; "), depKO: depKO.length > 0, baseKO: !!conflit };
+}
+
+const LIBELLE = { ok: "s'applique", "3way": "s'applique (3way)", posé: "sans objet (déjà posé)", doublon: "doublon ?", conflit: "conflit",
+  texte: "texte (à fondre)", absent: "absent", "—": "—" };
+const court2 = (s) => LIBELLE[s.code] + (s.baseKO ? "†" : "") + (s.depKO ? "‡" : "");
+
+function statutCellule(p, s, tete) {
+  const lib = LIBELLE[s.code] + (s.detail ? ` — ${s.detail}` : "");
+  const force = p.force && p.force[tete];
+  return force ? `**${force}** (mesuré : ${lib})` : lib;
+}
+
+function main() {
+  const args = new Set(process.argv.slice(2));
+  if (args.has("--fetch")) {
+    const refs = ["+refs/heads/reprise/c2-*:refs/remotes/origin/reprise/c2-*", ...[BUS, ...TETES.map((t) => t.branche), "reprise/dossier-540300-1218"]
+      .map((b) => `+refs/heads/${b}:refs/remotes/origin/${b}`)];
+    git(["fetch", "-q", "origin", ...refs]);
+  }
+  const tmp = mkdtempSync(join(tmpdir(), "c2-index-"));
+  try {
+    const fichiers = recenser();
+    for (const [f, v] of fichiers) {
+      if (!/\.(patch|diff)$/.test(f)) continue;
+      v.local = join(tmp, f.replace(/\//g, "_"));
+      writeFileSync(v.local, git(["cat-file", "blob", v.blob]));
+    }
+    // Abréger les chemins de PATCHS (relatifs à RACINE).
+    for (const p of PATCHS) if (p.chemin && !p.chemin.startsWith("docs/")) p.chemin = `${RACINE}/${p.chemin}`;
+
+    const defauts = [];
+    const connus = new Set(PATCHS.map((p) => p.chemin));
+    const nonIndexes = [...fichiers.keys()].filter((f) => /\.(patch|diff)$/.test(f) && !connus.has(f));
+    for (const [f, v] of fichiers) {
+      if (!v.local) continue;
+      const paie = cheminsDuPatch(readFileSync(v.local, "utf8")).filter((c) => PAIE.some((re) => re.test(c)));
+      if (paie.length) defauts.push(`${f} vise un fichier de paie : ${paie.join(", ")}`);
+    }
+
+    const tetes = TETES.map((t) => ({ ...t, sha: court(git(["rev-parse", `origin/${t.branche}`]).trim()) }));
+    const lignes = [];
+    for (const p of PATCHS) {
+      const f = p.chemin && fichiers.get(p.chemin);
+      const res = {};
+      for (const t of tetes) {
+        if (p.sur) continue;
+        res[t.id] = verifier(t, p, fichiers, tmp);
+      }
+      if (p.sur) {
+        const t = { id: "sur", branche: p.sur };
+        res.sur = verifier(t, p, fichiers, tmp);
+      }
+      lignes.push({ p, f, res });
+    }
+    const rendu = rendre(lignes, tetes, defauts, nonIndexes);
+    if (!args.has("--ecrire") && !args.has("--check")) process.stdout.write(rendu.matrice + "\n");
+    if (args.has("--ecrire") || args.has("--check")) {
+      let md = readFileSync(INDEX_MD, "utf8");
+      for (const [cle, bloc] of Object.entries(rendu.blocs)) {
+        const re = new RegExp(`(<!-- c2-index:${cle} -->\\n)[\\s\\S]*?(<!-- /c2-index:${cle} -->)`);
+        if (!re.test(md)) throw new Error(`marque absente dans l'index : ${cle}`);
+        md = md.replace(re, (_, a, b) => `${a}${bloc}\n${b}`);
+      }
+      if (args.has("--check")) {
+        const ok = md === readFileSync(INDEX_MD, "utf8");
+        console.log(ok ? "index à jour" : "index PÉRIMÉ : relancer avec --ecrire");
+        process.exitCode = ok ? 0 : 1;
+      } else {
+        writeFileSync(INDEX_MD, md);
+        console.log(`écrit : ${INDEX_MD}`);
+      }
+    }
+    if (defauts.length) { console.error("DÉFAUTS (paie) :\n" + defauts.join("\n")); process.exitCode = 2; }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+function source(f) {
+  return f ? `${f.branche.replace("reprise/", "")} @${court(f.sha)} (${f.commit})` : "—";
+}
+
+function rendre(lignes, tetes, defauts, nonIndexes) {
+  const blocs = {};
+  const col = (r, id) => (r[id] ? statutCellule(r.p, r.res[id], id) : "");
+  const tableauPose = (pose, ids) => {
+    const entete = `| # | patch | source (branche @ tête (commit du fichier)) | but | bancs | dépendances | ${ids.map((i) => `statut ${tetes.find((t) => t.id === i).nom}`).join(" | ")} |`;
+    const sep = `|${"---|".repeat(6 + ids.length)}`;
+    const rows = lignes.filter((l) => l.p.pose === pose).sort((a, b) => a.p.ordre - b.p.ordre).map(({ p, f, res }) => {
+      const nom = p.renvoi ? `→ ${p.renvoi}` : p.chemin ? `\`${p.chemin.replace(`${RACINE}/`, "")}\`` : (p.branches || []).map((b) => `\`${b}\``).join(", ");
+      const st = ids.map((i) => (p.renvoi ? "voir la ligne d'origine" : res[i] ? statutCellule(p, res[i], i) : "—"));
+      return `| ${p.ordre}${p.facultatif ? " (fac.)" : ""} | ${nom} | ${p.renvoi ? "—" : source(f)} | ${p.but} | ${p.bancs || "—"} | ${p.dep || "—"} | ${st.join(" | ")} |`;
+    });
+    return [entete, sep, ...rows].join("\n");
+  };
+  blocs["pose-l"] = tableauPose("l", ["l", "lh"]);
+  blocs["pose-m"] = tableauPose("m", ["m"]);
+  blocs["pose-n"] = tableauPose("n", ["n"]);
+  blocs["hors-pose"] = ["| # | patch | source | but | base | statut sur la base |", "|---|---|---|---|---|---|",
+    ...lignes.filter((l) => l.p.pose === "x").map(({ p, f, res }) =>
+      `| ${p.ordre} | \`${p.chemin.replace(`${RACINE}/`, "")}\` | ${source(f)} | ${p.but} | \`${p.sur}\` | ${statutCellule(p, res.sur, "sur")} |`)].join("\n");
+  blocs["serie-besoins"] = ["| n° | patch | source | but | branche c2 fusionnée dans la base jetable | l | m | n |", "|---|---|---|---|---|---|---|---|",
+    ...lignes.filter((l) => l.p.pose === "s").map(({ p, f, res }) =>
+      `| ${p.id.slice(3)} | \`${p.chemin.replace(`${RACINE}/`, "")}\` | ${source(f)} | ${p.but} | ${(p.avant || []).map((b) => `\`${b}\``).join(", ") || "—"} | ${statutCellule(p, res.l, "l")} | ${statutCellule(p, res.m, "m")} | ${statutCellule(p, res.n, "n")} |`)].join("\n");
+  blocs["matrice"] = ["| patch | " + tetes.map((t) => `${t.nom} @${t.sha}`).join(" | ") + " |", `|---|${tetes.map(() => "---|").join("")}`,
+    ...lignes.filter((l) => l.p.chemin && !l.p.renvoi && !l.p.sur).map(({ p, res }) =>
+      `| ${p.id} | ${tetes.map((t) => court2(res[t.id])).join(" | ")} |`),
+    "", "† base fusionnée (branches « avant ») en conflit : mesuré sur la tête seule. ‡ une dépendance (« après ») ne passe pas : mesuré sans elle.",
+    "", `Têtes vérifiées : ${tetes.map((t) => `\`${t.branche}\` @${t.sha}`).join(" · ")}.`,
+    `Défauts paie : ${defauts.length ? defauts.join(" ; ") : "aucun (aucun patch ne vise un fichier de paie)"}.`,
+    `Patchs recensés hors index : ${nonIndexes.length ? nonIndexes.map((x) => `\`${x}\``).join(", ") : "aucun"}.`].join("\n");
+  const matrice = lignes.filter((l) => l.p.chemin && !l.p.renvoi).map(({ p, res }) =>
+    `${p.id.padEnd(8)} ${Object.entries(res).map(([k, v]) => `${k}=${court2(v)}`).join(" ")}`).join("\n")
+    + `\nhors index : ${nonIndexes.length}\ndéfauts paie : ${defauts.length}`;
+  return { blocs, matrice };
+}
+
+main();
