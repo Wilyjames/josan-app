@@ -1,4 +1,4 @@
-# Schalter `netz:profil_teile_1206` — parallele Teile eines Schritts (Los 2 « Profil »)
+# `netz:profil_teile_1206` — Schalter `netz:profil_teile_1206` — parallele Teile eines Schritts (Los 2 « Profil »)
 
 07.12.2026, M3-P2 (Branche `m3/profil-lot2-1207`, Basis `bdf5f78bde` = Prod `ea13d86761` + Los 1). `read_from`, Server **und**
 Client lesen ihn. Standard **AUS** (Schlüssel fehlt). Er wirkt nur, wenn `netz:profil_empfang_1206` (Los 1) ebenfalls AN ist.
