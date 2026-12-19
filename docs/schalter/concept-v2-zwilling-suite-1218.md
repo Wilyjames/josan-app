@@ -23,3 +23,8 @@ Lue par `src/modules/v2/ansicht/zwilling/schalter.js` (`v2ZwillingSuiteAn`) ; ag
 
 Tout sur copie (bandeau « Simulation · keine Änderungen am Einsatzplan ») : rien n'est écrit, réservé ni envoyé. Paie : rien lu.
 Aucune migration.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Liste ALLUMER Nr. 13 (nach 12); ohne die D-2-Bildschirme (Steuerung, Szenarien, Modi — AUS) wirkt sie nicht.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
