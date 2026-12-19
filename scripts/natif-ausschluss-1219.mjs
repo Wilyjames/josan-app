@@ -15,7 +15,7 @@
 //     « npm run build », build() de vite) → les <script src> de index.html ;
 //   · fermeture = import / export from / require / import() (compte « statique » sans import(), compte « total » avec) ; paquets nus
 //     non suivis (node_modules) ; un fichier qui n'est pas du code est compté par le nom, jamais lu.
-//  Verdict : « ii-0 » (fermeture sans paie, condition ii) ; « i-garde » (la garde native le protège : si compte > 0, elle REFUSERA) ;
+//  Verdict : « ii-0 » (fermeture sans paie ET toutes les entrées littérales, condition ii ; une entrée calculée = « dyn », jamais ii-0) ; « i-garde » (la garde native le protège : si compte > 0, elle REFUSERA) ;
 //  « SORTI » (compte > 0 ou entrées introuvables, ET la garde ne le protège pas : buildSync, CLI natif, rolldown/experimental,
 //  binding direct) — NOMMÉ et sorti de la suite.
 // ============================================================
@@ -32,12 +32,14 @@ export const PATHSPEC = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob
 export const PAIE_NAME = (f) => istPaie(f) || /lohn/i.test(f) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|maLohnSicht\.js|lohnPruefung\.js)$/i.test(f);
 const CODE = /\.(m?js|jsx|cjs|ts|tsx|mts|cts)$/;
 const BANC = /\.(test|spec)\.(m?js|jsx|cjs|ts|tsx)$/;
-export const NATIF_GREP = /esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite\/bin|vite\.js/;   // = le pré-grep NATIF de REGLES-FENETRES-C3 (COORD3 22:22Z)
+export const NATIF_GREP = /esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite\/bin|vite\.js|deno (bundle|compile)|bun (build|run)/;   // = le pré-grep NATIF de REGLES-FENETRES-C3 (COORD3 22:22Z + 22:26Z)
 const VITE_IMPORT = /from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)|require\(\s*["'`]vite["'`]\s*\)/;
 /** Pré-grep natif, PLUS « build() / createBuilder() de vite importé par son nom » (trou du pré-grep, constat 22:15Z). */
 const VITE_CLI_BUILD = /["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,\s*\[?\s*["'`]build["'`]/;   // execFileSync(node, ["…/vite.js", "build", …]) ou spawn("vite", ["build"])
 export const istNatif = (t) => NATIF_GREP.test(t) || VITE_CLI_BUILD.test(t) || (VITE_IMPORT.test(t) && /\b(build|createBuilder)\s*\(/.test(t));
 const UNGESCHUETZT = [
+  [/\bdeno\s+(bundle|compile)\b|\bdeno\b[\s\S]*["'`](bundle|compile)["'`]/i, "deno bundle / compile (binaire natif, non enveloppé)"],
+  [/\bbun\s+(build|run)\b|["'`]bun["'`]\s*,\s*\[\s*["'`](build|run)["'`]/, "bun build / run (binaire natif, non enveloppé)"],
   [/buildSync/, "esbuild.buildSync (refusé par la garde, aucun greffon en synchrone)"],
   [/\.bin\/(esbuild|rolldown|rollup)\b|\bnpx\s+(esbuild|rolldown|rollup)\b|["'`](esbuild|rolldown|rollup)["'`]\s*,\s*\[/, "CLI natif (binaire ou CLI qui importe son dist en relatif)"],
   [/import\s*\{[^}]*\b(scan|dev)\b[^}]*\}\s*from\s*["'`]rolldown\/experimental["'`]|import\s*\*\s*as\s+\w+\s+from\s*["'`]rolldown\/experimental["'`]|\(\s*["'`]rolldown\/experimental["'`]\s*\)/, "rolldown/experimental scan / dev (non enveloppés ; minifySync, transform : chaînes, permis)"],
@@ -150,6 +152,22 @@ function hilfen(wurzel, banc) {
   return [...g].sort();
 }
 
+/** Le code sans commentaires (approché : « // » de fin de ligne hors chaîne simple, blocs de commentaire). Jamais plus large que le texte. */
+export function ohneKommentare(t) {
+  return String(t).replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => { const m = /(^|[^:"'`\\])\/\/.*$/.exec(l); if (!m) return l; const vor = l.slice(0, m.index + m[1].length); return (vor.match(/["'`]/g) || []).length % 2 === 0 ? vor : l; }).join("\n");
+}
+/** D2 (K-REVUE-3) : « protégé » SEULEMENT si le CODE (hors commentaires) appelle un outil que la garde enveloppe. */
+const ENVELOPPE = /(?:from|import\s*\(|require\s*\()\s*["'`](?:esbuild|rolldown|rollup|vite)["'`]|\bbuendeln\w*\s*\(|vite build|npm run build|["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,\s*\[?\s*["'`]build["'`]/;
+/** D1 (K-REVUE-3) : entrée CALCULÉE (non littérale) ou build natif lancé dans un fils → « dyn », jamais ii-0. */
+const EINGANG_LIT = /^\s*(?:["'][^"'`$]*["']|\[\s*(?:["'][^"'`$]*["']\s*,?\s*)+\])\s*(?:[,}\n]|$)/;
+const LANCE = /\b(?:execFileSync|spawnSync|execSync|execFile|spawn|fork|exec)\s*\(/;
+function dynamisch(code) {
+  for (const m of code.matchAll(/\b(input|entryPoints|entry|stdin)\s*:/g)) if (!EINGANG_LIT.test(code.slice(m.index + m[0].length, m.index + m[0].length + 400))) return true;
+  if (LANCE.test(code) && /vite build|npm run build|\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,|\bdeno\b|\bbun\b|esbuild|rolldown|rollup/.test(code)) return true;
+  if (/\bbuendeln\w*\s*\(/.test(code)) return true;   // la scène est assemblée depuis une source construite à l'exécution
+  return false;
+}
+
 export function berechnen(wurzel = WURZEL) {
   const alle = dateien(wurzel);
   const baenke = alle.filter((f) => BANC.test(f) && !PAIE_NAME(f)).sort();
@@ -157,21 +175,24 @@ export function berechnen(wurzel = WURZEL) {
   for (const b of baenke) {
     const orte = hilfen(wurzel, b).filter((f) => !KEIN_ORT.has(f) && istNatif(lesen(wurzel, f)));
     if (!orte.length) continue;
-    const eintraege = new Set(); const gruende = new Set();
+    const eintraege = new Set(); const gruende = new Set(); let dyn = false; let ruft = false;
     for (const o of orte) {
       for (const e of eintraegeVon(wurzel, o)) eintraege.add(e);
-      const t = lesen(wurzel, o);
-      for (const [re, g] of UNGESCHUETZT) if (re.test(t)) gruende.add(g);
+      const t = lesen(wurzel, o); const code = ohneKommentare(t);
+      for (const [re, g] of UNGESCHUETZT) if (re.test(code)) gruende.add(g);
+      if (dynamisch(code)) dyn = true;
+      if (ENVELOPPE.test(code)) ruft = true;
     }
-    if (Object.hasOwn(AUSNAHMEN, b)) { liste.push({ banc: b, sites: orte, eintraege: 0, module: 0, paieStatisch: 0, paieGesamt: 0, geschuetzt: true, gruende: [], urteil: "i-garde", bouchonMoeglich: false, ausnahme: AUSNAHMEN[b] }); continue; }
+    if (!ruft) gruende.add("aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)");
+    if (Object.hasOwn(AUSNAHMEN, b)) { liste.push({ banc: b, sites: orte, eintraege: 0, dyn: false, module: 0, paieStatisch: 0, paieGesamt: 0, geschuetzt: true, gruende: [], urteil: "i-garde", bouchonMoeglich: false, ausnahme: AUSNAHMEN[b] }); continue; }
     const ein = [...eintraege];
     const stat = huelle(wurzel, ein, { dyn: false }); const ges = huelle(wurzel, ein, { dyn: true });
     const geschuetzt = gruende.size === 0;
-    const urteil = ein.length && ges.paie === 0 ? "ii-0" : geschuetzt ? "i-garde" : "SORTI";
+    const urteil = ein.length && !dyn && ges.paie === 0 ? "ii-0" : geschuetzt ? "i-garde" : "SORTI";
     // « bouchon possible » (étape 2, NATIF_MODUS=bouchon) : passe par l'API enveloppée ET chaque module de paie est atteint par un
     // spécifieur relatif / absolu / « src/… » dont le NOM décide (c'est ainsi que l'outil les compte) — jamais par lecture de la paie.
     const bouchonMoeglich = geschuetzt && ges.paie > 0;
-    liste.push({ banc: b, sites: orte, eintraege: ein.length, module: ges.module, paieStatisch: stat.paie, paieGesamt: ges.paie, geschuetzt, gruende: [...gruende].sort(), urteil, bouchonMoeglich });
+    liste.push({ banc: b, sites: orte, eintraege: ein.length, dyn, module: ges.module, paieStatisch: stat.paie, paieGesamt: ges.paie, geschuetzt, gruende: [...gruende].sort(), urteil, bouchonMoeglich });
   }
   const sorti = liste.filter((x) => x.urteil === "SORTI").map((x) => x.banc);
   const refus = liste.filter((x) => x.urteil === "i-garde" && x.paieGesamt > 0).map((x) => x.banc);

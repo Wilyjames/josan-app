@@ -13,11 +13,14 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
+import cp from "node:child_process";
+import crypto from "node:crypto";
 
 const T = fs.mkdtempSync(path.join(os.tmpdir(), "natif-garde-"));
 const LESEN = path.join(T, "lesen.ndjson");
 process.env.BANK_WACHE_NATIF_LESEN = LESEN;
 const PG = ["node_modules", "@electric-sql", "pglite"];
+const MARKE = `MARKE_${crypto.randomBytes(8).toString("hex")}`;   // marqueur synthétique : ne doit JAMAIS sortir
 const DATEIEN = {
   "src/neutral.js": 'export const neutral = "neutral-marke";\n',
   "src/lib/lohn.js": "export const a = 1;\n",                 // chemin de paie (istPaie) — contenu banal
@@ -25,6 +28,8 @@ const DATEIEN = {
   "src/e_neutral.js": 'import { neutral } from "./neutral.js";\nglobalThis.__natifGarde = neutral;\nexport default neutral;\n',
   "src/e_paie.js": 'import { a } from "./lib/lohn.js";\nexport default a;\n',
   "src/e_milieu.js": 'import { b } from "./a/bLohnC.js";\nexport default b;\n',
+  "src/a/xLohnY.svg": `<svg xmlns="http://www.w3.org/2000/svg"><text>${MARKE}</text></svg>\n`,
+  "src/e_asset.js": 'const u = new URL("./a/xLohnY.svg", import.meta.url);\nglobalThis.__u = u.href;\nexport default 1;\n',
   "src/e_pg_spez.js": 'import x from "@electric-sql/pglite";\nexport default x;\n',
   "src/e_pg_pfad.js": 'import x from "../node_modules/@electric-sql/pglite/index.js";\nexport default x;\n',
   [`${PG.join("/")}/package.json`]: '{"name":"@electric-sql/pglite","version":"0.0.0","main":"index.js","type":"module"}\n',
@@ -111,6 +116,12 @@ describe("vite build (configFile:false) — greffon pre ET rolldown enveloppé",
   it("import de paie → REFUS", async () => { await expect(vb(E("paie"))).rejects.toThrow(PAIE); });
   it("« lohn » au milieu → REFUS", async () => { await expect(vb(E("milieu"))).rejects.toThrow(PAIE); });
   it("PGlite → REFUS", async () => { await expect(vb(E("pg_spez"))).rejects.toThrow(PGLITE); });
+  it("R4 : asset new URL(« …xLohnY.svg ») — le build ÉCHOUE ou le refus est au journal ; le marqueur ne sort jamais", async () => {
+    let out = null; let fehler = null;
+    try { const o = await vb(E("asset")); out = Array.isArray(o) ? o[0] : o; } catch (e) { fehler = e; }
+    expect((fehler && PAIE.test(String(fehler.message))) || imJournal("src/a/xLohnY.svg")).toBe(true);
+    if (out) for (const c of out.output) expect(String(c.type === "chunk" ? c.code : Buffer.from(c.source || "").toString())).not.toContain(MARKE);
+  });
 });
 
 describe("esbuild (Go) — build, context, buildSync", () => {
@@ -140,6 +151,53 @@ describe("esbuild (Go) — build, context, buildSync", () => {
     const r = reqP("esbuild");
     expect(() => r.buildSync({ entryPoints: [E("neutral")], write: false })).toThrow(/buildSync refusé/);
     await expect(r.build({ entryPoints: [E("paie")], bundle: true, write: false, logLevel: "silent" })).rejects.toThrow(PAIE);
+  });
+});
+
+describe("R2 — esbuild : un greffon de l'appelant rend un contenu pour un chemin « lohn » sans rien lire : SEUL vor refuse", () => {
+  const da = wo("esbuild");
+  it(da ? "esbuild présent : REFUS, marqueur absent" : "esbuild ABSENT du dépôt : rien ne peut le charger ici", async () => {
+    if (!da) { expect(wo("esbuild")).toBe(null); return; }
+    const esb = await laden("esbuild");
+    const vorbei = { name: "vorbei", setup(b) {
+      b.onResolve({ filter: /lohn/ }, () => ({ path: "/virtuel/lib/lohn.js", namespace: "vorbei" }));
+      b.onLoad({ filter: /.*/, namespace: "vorbei" }, () => ({ contents: `export const a = "${MARKE}";`, loader: "js" }));
+    } };
+    let o = null; let fehler = null;
+    try { o = await esb.build({ entryPoints: [E("paie")], bundle: true, write: false, logLevel: "silent", plugins: [vorbei] }); } catch (e) { fehler = e; }
+    expect(fehler && PAIE.test(String(fehler.message))).toBe(true);
+    expect(o).toBe(null);
+  });
+});
+
+describe("R1 — formes natives que l'enveloppe ne garde pas : REFUS (marqueur absent, refus au journal)", () => {
+  const OUT = path.join(T, "r1-out.js");
+  const ROLLDOWN_CLI = path.join(process.cwd(), "node_modules/rolldown/bin/cli.mjs");
+  it("CLI rolldown lancé par un fils (node bin/cli.mjs) → REFUS, rien d'écrit", () => {
+    expect(() => cp.spawnSync(process.execPath, [ROLLDOWN_CLI, E("neutral"), "--file", OUT])).toThrow(/CLI rolldown/);
+    expect(() => cp.execSync(`npx rolldown ${E("neutral")} --file ${OUT}`)).toThrow(/CLI rolldown/);
+    expect(fs.existsSync(OUT)).toBe(false);
+    expect(journal().some((z) => z.art === "natif-kind" && z.pid === process.pid)).toBe(true);
+  });
+  it("CLI rolldown importé (dist/cli.mjs) → REFUS à la résolution", async () => {
+    await expect(import(pathToFileURL(path.join(process.cwd(), "node_modules/rolldown/dist/cli.mjs")).href)).rejects.toThrow(/CLI natif/);
+  });
+  it("rolldown/experimental : scan et dev REFUSÉS (le reste du module passe)", async () => {
+    const x = await import("rolldown/experimental");
+    expect(() => x.scan({ input: E("neutral") })).toThrow(/scan/);
+    expect(() => x.dev({ input: E("neutral") })).toThrow(/dev/);
+    expect(typeof x.viteJsonPlugin).toBe("function");
+  });
+  it("@rolldown/binding-* importé hors de rolldown → REFUS", async () => {
+    await expect(import("@rolldown/binding-linux-x64-gnu")).rejects.toThrow(/binding natif/);
+  });
+  it("binaire esbuild / CLI rollup par un fils → REFUS (même absent du dépôt : le refus précède le lancement)", () => {
+    const bin = wo("esbuild") ? path.join(path.dirname(path.dirname(wo("esbuild"))), "..", "@esbuild/linux-x64/bin/esbuild") : "esbuild";
+    expect(() => cp.spawnSync(bin, [E("neutral"), "--bundle", `--outfile=${OUT}`])).toThrow(/binaire esbuild/);
+    expect(() => cp.execSync(`npx esbuild ${E("neutral")} --bundle --outfile=${OUT}`)).toThrow(/binaire esbuild/);
+    expect(() => cp.execFileSync(path.join(PAKETE, "node_modules/.bin/esbuild"), ["--version"])).toThrow(/binaire esbuild/);
+    expect(() => cp.execSync("npx rollup -v")).toThrow(/CLI rollup/);
+    expect(fs.existsSync(OUT)).toBe(false);
   });
 });
 
