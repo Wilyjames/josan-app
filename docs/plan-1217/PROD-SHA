@@ -1,4 +1,4 @@
-8620c8d7e912bdd381091f28563f83e13820c32c
+dbe9faca832631bab5bc5bb800df04b569199972
 # 2026-12-19T09:30Z e975655dc8 = 9d0a695fed + DOSSIER J1 Basis 0 + KILOMETER 1f174f8b3c (sous kein_falsches_gruen AN), smoke 8/8 stg+prod
 # 2026-12-19T09:16Z 9d0a695fed = 21309d3a82 + SELBST Eskalation afa976d989 + Überwachung 628d94c7fb (index-Cbgj1UYd.js) + clé fix:v2_ueberwachung_namen_1219 an · smoke 8/8 stg+prod
 # 2026-12-19 09:10Z HOTFIX PLANSPIEL 21309d3a82 (index-DjCNgtly.js) + cles an: fix:planspiel_null_1218, laufend_null_1219, probe_fest_1219, keine_fakezahlen_1219 · smoke 8/8 stg+prod
@@ -14,3 +14,4 @@
 # Clés R1 AN 06:32Z staging puis prod (VERDICT V2 R1 VERT, 24 passages) : concept:v2_{dossier,ausfuehrung,audit_19,ueberwachung}_1218 (ecran_selbst/selbst_faelle déjà an). Smoke 8/8. 20 concept:v2_* an.
 # 07:25Z e4371fd176 HOTFIX DOSSIER faux-verts lot A (index-D5TE5CIj.js) sur 1ec2cda549 ; smoke 8/8 staging+prod ; clé fix:kein_falsches_gruen_1219 an (staging puis prod, smoke 8/8)
 2026-12-19T10:14Z 8620c8d7e912bdd381091f28563f83e13820c32c reprise/hotfix-selbst-jobnamen-1219 (namen1219.js sans lookbehind) — bundle index-C-oczsCK.js, smoke 8/8 staging+prod — COORD2
+2026-12-19T10:20Z dbe9faca832631bab5bc5bb800df04b569199972 reprise/hotfix-prod-lesbar-1219 (ROUGES lesbar + 8620) — bundle index-CwbmPSdU.js, smoke 8/8 staging+prod ; clé fix:planspiel_einstellen_lesbar_1219 an staging puis prod — COORD2
