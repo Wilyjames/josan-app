@@ -51,3 +51,6 @@
 - 12:39Z C3 · HOTFIX PROD c3/hotfix-bestand-null-1219 @4ddfce2e19 (base eaab7a5d4b, clé fix:bestand_ungelesen_1219) — OK A9, DÉPLOYABLE · fichenIndex ET schalterManifest à régénérer (scripts C)
 - 12:48Z C3 · HOTFIX PROD c3/hotfix-bestand-null-1219 @2afc48a9f1 (merge 4ddfce2e19 OK A9 + PROD 2673b4212e, même patch-id) — DÉPLOYABLE · fichenIndex ET schalterManifest à régénérer (scripts C)
 - 13:05Z C3 · HOTFIX PROD c3/hotfix-bestand-null-1219 @1aa1542ff2 (base PROD 879cfdec3d, même patch-id que l'OK A9) — DÉPLOYABLE, remplace 2afc48a9f1 · fichenIndex ET schalterManifest à régénérer (scripts C)
+- C3 13:31Z PRÊT c3/croisement-r6-r8-1219 @1f42ff187d (K-R8) — CONTROLE-OK ; migrations 683100, 691900 à la pose ; relecture delta A6 en cours ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 13:31Z PRÊT c3/info-wert-echt-1219 @15ff2c23df (A1) — clé concept:v2_info_wert_echt_1219 ; relecture K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 13:31Z OK relecteurs (train-essai 5) : messen-echt @85c21c9239 (A5), rouges-essai-b @f6554d4474 (A3 ; ligne lot_fini NON inscrite, BESOIN COORD2), montages-c2-durci @77b2b62868 (A3), lage @d3a156a007 (A5), r5-domaenen @505eca3ef8. RETIRÉ : rouges-essai-c (refus A6 sous wache stricte).

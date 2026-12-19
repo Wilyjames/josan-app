@@ -90,3 +90,12 @@ Tu écris en français simple. L'app est en allemand.
 - scripts/paie-garde.vite.mjs `indexBauen` (chargé par vite.config.js) scanne src et fait readFileSync sur les fichiers « …lohn… » au milieu du nom (son istPaie est ancré) ; l'erreur est avalée. Sous la wache stricte, ces lectures sont refusées.
 - Un refus qui vient SEULEMENT de indexBauen, avalé, ne rend pas le banc NON PROUVÉ, À CONDITION que la pile du journal de refus le prouve pour CHAQUE refus. Tout autre refus → NON PROUVÉ.
 - Compte et origine des refus à donner dans chaque rendu. BESOIN à C : `if (istPaie(p) || /lohn/i.test(p)) continue;` avant readFileSync.
+
+## 13:22Z — COMPTER LES REFUS DE TOUS LES PROCESSUS (constat A9)
+- Un compteur tenu en mémoire et affiché à l'exit du processus principal ne voit PAS les refus des workers vitest.
+- Chaque refus est écrit SUR-LE-CHAMP dans un journal (fichier du scratchpad : heure, pid, chemin, pile), quel que soit le processus. Le compte du rendu se lit dans ce journal.
+- Preuve avant usage : une sonde lit src/a/bLohnC.js DANS un worker vitest → le refus apparaît dans le journal avec le pid du worker.
+
+## 13:27Z — ATTRAPE AUSSI SANS --config (constat K-TRAIN + A6)
+- Des bancs importent eux-mêmes scripts/paie-attrappe/* (ex. dossier-warum-parcours-1219-chromium : buendeln → vite-plugin.mjs → noms.mjs). Ils tombent sous la règle 13:13Z, même sans --config : NON PROUVÉ, retirés de la suite.
+- Avant de lancer un banc : `git grep -l 'paie-attrappe' -- <le banc>` ; s'il sort → ne pas lancer.

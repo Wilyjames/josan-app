@@ -21,3 +21,8 @@ Hotfix fix:bestand_ungelesen_1219 (prod 1aa1542ff2, essai via croisement-bestand
 
 ## D12 — 13:12Z — Mein Zwilling < 2 s : les fichiers épinglés bloquent
 Mesure (prod 879cfdec3d, CPU×4, sans freinage réseau) : menu 2,5 s, MZ 2,9 s après le clic. Au clic, aucun JS n'est téléchargé ; c'est l'évaluation (0,8 s) et le rendu (1,6 s) qui coûtent. K-MZ-CHUNKS gagne ~0,5–0,7 s sans toucher aux épinglés (MZ ≈ 2,2–2,4 s). Le reste (zwillingRegler 1,46 Mo importé en statique par MeinZwilling.jsx, Planspiel par PlanspielTor.jsx) ne peut être différé QUE si le Chef autorise une modification de ces fichiers épinglés. Estimation du gain en plus : à venir de K-ROUGES-A.
+
+## D13 — Source du type de prestation (Leistungsart), lié à D5 (A1, 13:30Z)
+- Constat : le plan réel ne porte AUCUN type de prestation (bloc Wochenplan = titles, days, pers, soll ; personal/lesen/wocheLesen.js:63-80). planLesen.js:10 : le Kasten entier = UNE équipe indivisible (décision R-B, « à confirmer par métier »).
+- Conséquence : la règle « teilbar » du concept §19.1 (par type de prestation et version du besoin) ne peut pas être lue. Le lot fix:v2_teilbar_regel_1219 montre seulement, là où ça change le résultat, « unteilbar: 0 Std. bereit · falls teilbar: X Std. ».
+- À décider : où saisir la Leistungsart (dans le Kasten ? un tableau à part ?) et qui fixe les règles teilbar (D5).
