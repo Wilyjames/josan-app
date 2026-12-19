@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["concept:v2_vertraege_echt_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/vertragEcht.js`).
 
+**Profil** : kein Bildschirm — `vertrag` (Lage) und `abgleich` (Vergleich) werden nur berechnet (`src/modules/v2/anschluss/vertragEcht.js`); kein Bildschirm zeigt sie bisher, von keinem Profil direkt sichtbar.
+
 **Rückweg** : clé ≠ "an" → `v2Lage` (anschluss/lage.js) et `varianteRechnen` (ansicht/vergleich.js) rendent exactement les objets d'hier
 (banc : même JSON, champ ajouté retiré). Aucun serveur, aucune écriture, aucune paie.
 
