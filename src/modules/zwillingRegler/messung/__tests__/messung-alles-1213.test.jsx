@@ -13,6 +13,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";   // C3 K-ROUGES-ESSAI-B : manifeste prouvé par son script (--pruefen)
 import process from "node:process";
 
 const KEY = "zwilling:messung_alles_1213";
@@ -204,9 +205,12 @@ describe("③ sources de l'écran", () => {
     expect(ausserLvMessen(null, { logik })).toBe(null);
   });
   it("schalter_fiche : le manifeste est à jour et ne montre aucune clé à l'écran", async () => {
-    const { manifestBauen } = await import("../../../../../scripts/messung-schalter-manifest.mjs");
     const datei = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/messung/schalterManifest.json"), "utf8"));
-    expect(Object.keys(datei)).toEqual(Object.keys(manifestBauen())); expect(datei).toEqual(manifestBauen());   // la forme, puis l'actualité (AUTO-LN 14.12, #255 : rouge si non régénéré — node scripts/messung-schalter-manifest.mjs)
+    // C3 K-ROUGES-ESSAI-B (19.12) : dans le worker, la suite CACHE la paie aux parcours (setup-paie-wache, COORD 07:38Z) — le contrôle de
+    // l'instantané gesperrt.json (liste des NOMS de paie) y verrait 0 nom et s'arrête. L'actualité est donc prouvée par le script lui-même,
+    // dans son processus (aucune paie lue, le surveillant suit par NODE_OPTIONS) : --pruefen = comparaison À L'OCTET (plus strict que toEqual).
+    const pruefen = execFileSync(process.execPath, ["scripts/messung-schalter-manifest.mjs", "--pruefen"], { cwd: process.cwd(), encoding: "utf8" });
+    expect(pruefen).toMatch(/schalterManifest\.json aktuell/);   // AUTO-LN 14.12, #255 : rouge si non régénéré — node scripts/messung-schalter-manifest.mjs
     expect(datei.schalter).toBeGreaterThan(800);
     expect(datei.ohneFiche.every((x) => /^[0-9a-f]{10}$/.test(x))).toBe(true);   // aucune clé en clair dans l'app
     const { schalterFicheMessen } = await import("../laden.js");
