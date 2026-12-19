@@ -140,6 +140,11 @@ Liste : les bancs ajoutés par la série, les bancs qui nomment une fonction ou 
 - **08m** ajoute `20261218200000_v2_ueberwachung` et `20261219506203_v2_ueberwachung_puls_gruppen` à `NACH_661000`, et la
   longueur attendue passe de 2 à 4 (`[1]` reste 730700). Aucune assertion retirée. Résultat : **16/16 en UTC et à Berlin**.
 - 08m se pose **après 04** : sans 04, le filtre `existsSync` retire 506203, et la longueur 4 n'est pas atteinte.
+- **Contre-épreuve ajoutée (lot I102)** : avec **200000 seul** dans `NACH_661000` (longueur 3, sans 506203), le banc est aussi
+  vert sur l'arbre d'essai (16/16, UTC). Ce qui lève le rouge, c'est donc 200000 seul. 506203 n'est pas exigé par le banc ; 08m le
+  garde pour défaire dans l'ordre inverse strict (506203 redéfinit `zwilling_ueberwachung_stand`, née en 200000), comme 07l en l.
+  La pose n fait le choix inverse (`NACH_661000` = 730000, 730700, 200000, 595600, sans 595300), et elle est verte aussi.
+  Les deux formes sont justes. Si le compte 1 préfère s'aligner sur n, 08m se réduit à 200000 et à une longueur de 3.
 - Si 506206 (F44) vient un jour en m, il s'ajoute en fin de liste, comme en 07l, et la longueur passe à 5.
 
 ## 5. Build factice
