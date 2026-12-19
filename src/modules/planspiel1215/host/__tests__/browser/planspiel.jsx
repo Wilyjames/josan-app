@@ -11,6 +11,15 @@ import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
 import { mitPlanspiel } from "../../PlanspielTor.jsx";
 import { INNEN_SCHALTER } from "../../innen.js";
+// I157e (A61) : la porte kern/appTor.js remplie comme dans l'app — « import * as » des trois modules qui s'y déposent, puis
+// dépôt explicite (alerte I149) ; le banc lit window.__porteA61() (faul, hatRecht, meineProfile : des fonctions).
+import { createElement as __torH } from "react";
+import * as __faulModul from "../../../../../components/FaulerBildschirm.jsx";
+import * as __rechteModul from "../../../../../lib/rechte.js";
+import * as __sichtModul from "../../../../../lib/fixProfileSicht1216.js";
+import { appTorSetzen as __torSetzen, appTorTeil as __torTeil } from "../../../../v2/kern/appTor.js";
+__torSetzen({ faul: __faulModul.faul, h: __torH, hatRecht: __rechteModul.hatRecht, meineProfile: __sichtModul.meineProfile });
+window.__porteA61 = () => ["faul", "hatRecht", "meineProfile"].map((k) => typeof __torTeil(k));
 
 const q = new URLSearchParams(location.search);
 // ?innen=1 (INTÉRIEURS 1218) : la clé du moteur (planspiel:innen_ansicht_1218) et les 18 clés de domaine AN ; le carnet des

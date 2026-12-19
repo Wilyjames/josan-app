@@ -1,0 +1,16 @@
+// CONTRE-ÉPREUVE voie a (COORD2/C1 08:00Z) : fs espionné. Toute lecture d'un chemin de paie (istPaie du VRAI surveillant) est classée :
+// « banc » si une frame de la pile est un fichier de banc (*.test.*, __tests__/, scripts/ ; le banc ou ses aides l'ont demandée) → REFUSÉE (lève) ;
+// « transitif » sinon (chargeur vite/vitest qui transforme un module importé) → tolérée, comptée, jamais affichée.
+// Les processus fils héritent (NODE_OPTIONS). Sortie : « [espion] N lectures, T paie transitif, B paie banc » sur stderr.
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+import { istPaie, PaieGelesen } from "./paie-garde.mjs";
+const SELBST = new URL(import.meta.url).pathname; const DIR = SELBST.replace(/\/[^/]+$/, "/");
+let n = 0, t = 0, b = 0;
+const vomBanc = () => (new Error().stack || "").split("\n").slice(1).some((l) => /(__tests__\/|\.test\.|\/scripts\/)/.test(l) && !l.includes("/node_modules/") && !l.includes(DIR));   // une frame du banc ou de ses aides (tests, __tests__, scripts/)
+const garde = (orig) => function (p, ...r) { if (istPaie(p)) { if (vomBanc()) { b++; throw new PaieGelesen(p); } t++; } n++; return orig.call(this, p, ...r); };
+for (const f of ["readFileSync", "readFile", "openSync", "createReadStream"]) fs[f] = garde(fs[f]);
+fs.promises.readFile = garde(fs.promises.readFile);
+{ const no = process.env.NODE_OPTIONS || ""; if (!no.includes(SELBST)) process.env.NODE_OPTIONS = `${no} --import ${SELBST}`.trim(); }
+syncBuiltinESMExports();
+process.on("exit", () => process.stderr.write(`[espion] ${n} lectures, ${t} paie transitif, ${b} paie banc\n`));
