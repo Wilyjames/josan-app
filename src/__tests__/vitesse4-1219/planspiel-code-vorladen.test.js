@@ -66,13 +66,91 @@ describe("perf:planspiel_vorladen_1219", () => {
     expect(codeVorladenPlanen({ an: () => { throw new Error("x"); }, spiel: AN, profil: () => "chefin", fenster: w.fenster, dok: w.dok, uhr: w.uhr })).toBe(false);
   });
 
-  it("hôte : tagesbericht/index.js complète une ligne existante (21 lignes), PlanspielTor.jsx intouché ; mêmes modules que l'onglet", () => {
+  it("hôte : tagesbericht/index.js complète une ligne existante (21 lignes), PlanspielTor ne planifie rien ; mêmes modules que l'onglet", () => {
     const idx = fs.readFileSync("src/modules/tagesbericht/index.js", "utf8");
     expect(idx.split("\n")).toHaveLength(22);   // 21 lignes + fin de fichier
     expect(idx).toContain('import { codeVorladenPlanen } from "../planspiel1215/host/codeVorladen1219.js"; codeVorladenPlanen();');
-    expect(fs.readFileSync("src/modules/planspiel1215/host/PlanspielTor.jsx", "utf8")).not.toContain("codeVorladen");
+    expect(fs.readFileSync("src/modules/planspiel1215/host/PlanspielTor.jsx", "utf8")).not.toContain("codeVorladenPlanen");
     const tor = fs.readFileSync("src/modules/planspiel1215/host/PlanspielTor.jsx", "utf8");
     const mod = fs.readFileSync("src/modules/planspiel1215/host/codeVorladen1219.js", "utf8");
     for (const s of ['import("./planspiel.gen.js")', 'import("./spaet.js")']) { expect(tor).toContain(s); expect(mod).toContain(s); }
+  });
+});
+
+// ============================================================
+//  VITESSE 4 · 2 (décision COORD 02:38) — les lectures au CLIC sur l'onglet (avant les ≈ 4 s de démarrage de la ville).
+//  PlanspielTor.jsx (épinglé) intouché : écouteur dans codeVorladen1219.js, reprise une fois dans quellen.js.
+// ============================================================
+import { beimKlick, heuteWieAppDaten, REITER } from "../../modules/planspiel1215/host/codeVorladen1219.js";
+import { quellenLesen, quellenVorziehen, _vorgezogenVergessen, VORGEZOGEN_MS, LESER } from "../../modules/planspiel1215/host/quellen.js";
+
+const klick = (sel = "true", treffer = true) => ({ target: { closest: (s) => (treffer && s === REITER ? { getAttribute: (a) => (a === "aria-selected" ? sel : null) } : null) } });
+
+describe("beimKlick (écouteur du clic, clé AN)", () => {
+  it("AUS : rien ; un autre clic : rien ; l'onglet déjà ouvert : rien", async () => {
+    const daten = vi.fn(async () => ({ quellenVorziehen: vi.fn() }));
+    expect(beimKlick(klick("false"), { an: AUS, profil: () => "chefin", daten })).toBe(false);
+    expect(beimKlick(klick("false", false), { an: AN, profil: () => "chefin", daten })).toBe(false);
+    expect(beimKlick(klick("true"), { an: AN, profil: () => "chefin", daten })).toBe(false);
+    expect(beimKlick({}, { an: AN, profil: () => "chefin", daten })).toBe(false);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(daten).not.toHaveBeenCalled();
+  });
+  it("AN, clic sur l'onglet fermé : quellenVorziehen avec le profil de la connexion et le « heute » de appDaten.jsx", async () => {
+    const vz = vi.fn();
+    expect(beimKlick(klick("false"), { an: AN, profil: () => "chefin", daten: async () => ({ quellenVorziehen: vz }) })).toBe(true);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(vz).toHaveBeenCalledWith({ profil: "chefin", heute: heuteWieAppDaten() });
+  });
+  it("REITER = le bouton de l'onglet dans PlanspielTor.jsx", () => {
+    expect(fs.readFileSync("src/modules/planspiel1215/host/PlanspielTor.jsx", "utf8")).toContain('data-geste="planspiel-reiter-planspiel"');
+  });
+});
+
+describe("quellen.js · quellenVorziehen : la lecture déjà partie, reprise UNE fois", () => {
+  beforeEach(() => _vorgezogenVergessen());
+  it("sans quellenVorziehen (AUS) : quellenLesen comme hier (une nouvelle lecture à chaque appel)", async () => {
+    const a = quellenLesen({ profil: "chefin", heute: "2026-12-19" }); const b = quellenLesen({ profil: "chefin", heute: "2026-12-19" });
+    expect(a).not.toBe(b); await Promise.all([a, b]);
+  }, 30000);
+  it("même profil, même jour : la même promesse, une fois ; les mêmes données qu'une lecture neuve", async () => {
+    const vor = quellenVorziehen({ profil: "chefin", heute: "2026-12-19" });
+    const erst = quellenLesen({ profil: "chefin", heute: "2026-12-19" });
+    const zweit = quellenLesen({ profil: "chefin", heute: "2026-12-19" });
+    const [v, x, y] = await Promise.all([vor, erst, zweit]);
+    expect(x).toBe(v);   // la lecture déjà partie, l'objet même
+    expect(y).not.toBe(v);   // 2e lecture : neuve
+    expect(Object.keys(x).sort()).toEqual(Object.keys(y).sort());
+    expect(x).toEqual(y);
+  }, 30000);
+  it("autre profil, autre jour, lecteur injecté (bancs, relecture ciblée) : relu, et la lecture anticipée est jetée", async () => {
+    quellenVorziehen({ profil: "chefin", heute: "2026-12-19" });
+    expect(quellenLesen({ profil: "disposition", heute: "2026-12-19" })).not.toBe(undefined);
+    const v2 = quellenVorziehen({ profil: "chefin", heute: "2026-12-19" });
+    expect(await quellenLesen({ profil: "chefin", heute: "2026-12-20" })).not.toBe(await v2);
+    const v3 = quellenVorziehen({ profil: "chefin", heute: "2026-12-19" });
+    const leser = { soll: async () => ({ x: 1 }) };
+    const r = quellenLesen({ profil: "chefin", heute: "2026-12-19", leser });
+    expect(r).not.toBe(v3); expect((await r).soll).toEqual({ x: 1 });
+    expect(await quellenLesen({ profil: "chefin", heute: "2026-12-19" })).toBe(await v3);   // pas prise par le lecteur injecté
+  }, 30000);
+  it("plus vieille que VORGEZOGEN_MS (30 s) : relue", async () => {
+    expect(VORGEZOGEN_MS).toBe(30000);
+    const jetzt = Date.now(); const spy = vi.spyOn(Date, "now").mockReturnValue(jetzt);
+    const v = quellenVorziehen({ profil: "chefin", heute: "2026-12-19" });
+    spy.mockReturnValue(jetzt + VORGEZOGEN_MS + 1);
+    const r = quellenLesen({ profil: "chefin", heute: "2026-12-19" });
+    spy.mockRestore();
+    expect(await r).not.toBe(await v);
+  }, 30000);
+  it("LESER (les lecteurs d'hier) inchangés", () => { expect(Object.isFrozen(LESER)).toBe(true); });
+});
+
+describe("hôtes épinglés et partagés", () => {
+  it("PlanspielTor.jsx intouché (aucune référence à cette clé) ; spaet.js : une ligne complétée (7 lignes)", () => {
+    expect(fs.readFileSync("src/modules/planspiel1215/host/PlanspielTor.jsx", "utf8")).not.toMatch(/codeVorladen|quellenVorziehen|vorladen_1219/);
+    const sp = fs.readFileSync("src/modules/planspiel1215/host/spaet.js", "utf8");
+    expect(sp.split("\n").filter(Boolean)).toHaveLength(7);
+    expect(sp).toContain('export { PlanspielAusnahmen, PlanspielEinstellen } from "./vues/VuesInnen.jsx"; export { quellenVorziehen } from "./quellen.js";');
   });
 });
