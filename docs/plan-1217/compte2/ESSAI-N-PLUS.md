@@ -238,3 +238,140 @@ Les deux clés restent : `concept:v2_zugang_1219` (rouges-base, via integ) et `c
 
 ### ⑩₂ `c2-integration-1219` @ `4c34e80f29` (PRÊT 14 : + `c2-paie-jsx-1219` @ `907ad3d40c`, PAIE-JSX v2) — 0 conflit ; générés vérifiés par script.
 F55 : non prise (F55-RESTE en cours).
+
+### Liste CONTROLE (écrite ici, demande de la COORDINATION 2)
+Liste reconstituée en essai 1 : 37 bancs du delta déjà présents sur n `58cd803f58` + 7 nommés au § 4a de POSE-N-DELTA-C2 = **44 fichiers** ;
+plus les **42 bancs nouveaux** du delta ; plus `ergebnis-1218` et les 3 bancs hf-ios. Chaque fichier seul, `--maxWorkers=1`, UTC puis Europe/Berlin.
+
+<details><summary>44 bancs CONTROLE</summary>
+
+- `scripts/c2-fichen/__tests__/pruefen.test.js`
+- `src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js`
+- `src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx`
+- `src/__tests__/design.klassen-existieren.test.js`
+- `src/__tests__/m2-t12/t12-etat-cible-pglite.test.js`
+- `src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js`
+- `src/modules/planspiel1215/host/pupitre/__tests__/lesen-pur-1218.test.js`
+- `src/modules/tagesbericht/__tests__/vertretung-pglite.test.js`
+- `src/modules/v2/__tests__/keine-paie.test.js`
+- `src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js`
+- `src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js`
+- `src/modules/v2/anschluss/__tests__/sicht-1218.test.js`
+- `src/modules/v2/ansicht/__tests__/c2-zugang-1219-chromium.test.jsx`
+- `src/modules/v2/ansicht/__tests__/montages-c2-1219.test.jsx`
+- `src/modules/v2/ansicht/karte/__tests__/liste-karte-1219-chromium.test.js`
+- `src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx`
+- `src/modules/v2/ansicht/pilot/__tests__/pilot-ecran-1219.test.jsx`
+- `src/modules/v2/ansicht/tafel/__tests__/tafel-1219.test.jsx`
+- `src/modules/v2/ansicht/warum/__tests__/warum-dossier-aus-1218.test.jsx`
+- `src/modules/v2/ansicht/zeit/__tests__/ecran-zeit-1219.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/buero-offen-1218-pglite.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-audit-1218-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-audit-1218.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-d2-1218-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-d2-1218.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-echt-1218-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-echt-1218.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-suite-1218-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-suite-1218.test.jsx`
+- `src/modules/v2/architektur/__tests__/architektur-16-1-2.test.js`
+- `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx`
+- `src/modules/v2/kanal/__tests__/einmal-1219.test.js`
+- `src/modules/v2/pilot/__tests__/pilot-1218.test.js`
+- `src/modules/v2/pilot/__tests__/pilot-173-174.test.js`
+- `src/modules/v2/pilot/__tests__/population-1219.test.js`
+- `src/modules/v2/propagation/__tests__/zyklus-1219.test.js`
+- `src/modules/v2/ressourcen/__tests__/c2-ressourcen-1219.test.js`
+- `src/modules/v2/stammqualitaet/__tests__/stammqualitaet-1219.test.jsx`
+- `src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js`
+- `src/modules/v2/versprechen/__tests__/versprechen-1219.test.js`
+- `src/modules/v2/zeit/__tests__/zeit-audit13-1219.test.js`
+- `src/modules/v2/zeit/__tests__/zeit-genau-1219.test.js`
+- `src/modules/v2/zeit/__tests__/zeit.test.js`
+- `src/modules/v2/ziel/__tests__/rahmen-audit08-1219.test.js`
+
+</details>
+
+<details><summary>42 bancs nouveaux</summary>
+
+- `scripts/c2-403/__tests__/c2-403-c2.test.mjs`
+- `scripts/c2-403/__tests__/c2-403-scan.test.mjs`
+- `scripts/c2-langue/__tests__/pruefen.test.js`
+- `src/__tests__/c2-sicht-ma/sicht-ma-c2.test.jsx`
+- `src/modules/v2/__tests__/paie-garde-graphe-1219.test.js`
+- `src/modules/v2/anschluss/__tests__/maxalter-heiss-1219-browser.test.jsx`
+- `src/modules/v2/ansicht/__tests__/c2-recette-an-1219-chromium.test.jsx`
+- `src/modules/v2/ansicht/__tests__/zugang-1219.test.jsx`
+- `src/modules/v2/ansicht/fristen/__tests__/fristen-8-3-8-4-1219.test.jsx`
+- `src/modules/v2/ansicht/haus/__tests__/fragilitaet-fahrzeug-1219.test.js`
+- `src/modules/v2/ansicht/haus/__tests__/ziel-haus-1219.test.js`
+- `src/modules/v2/ansicht/inverse/__tests__/doublon-strategie-1219.test.js`
+- `src/modules/v2/ansicht/inverse/__tests__/inverse-reel-1219.test.jsx`
+- `src/modules/v2/ansicht/inverse/__tests__/relecture-inverse-1219.test.jsx`
+- `src/modules/v2/ansicht/pilotbranche/__tests__/pilot-branche-1219.test.jsx`
+- `src/modules/v2/ansicht/pilotbranche/__tests__/relecture-pilot-branche-1219.test.jsx`
+- `src/modules/v2/ansicht/verantwortlich/__tests__/bestaetigung-verantwortlich-1219-chromium.test.js`
+- `src/modules/v2/ansicht/verantwortlich/__tests__/bestaetigung-verantwortlich-1219.test.jsx`
+- `src/modules/v2/ansicht/verantwortlich/__tests__/relecture-verantwortlich-fokus-1219-chromium.test.js`
+- `src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-1219-chromium.test.js`
+- `src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-aus-1219.test.jsx`
+- `src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-planspiel-1219-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/kontinuitaet-experte-1219-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/kontinuitaet-experte-1219.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/relecture-graphe-1219.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/relecture-graphe-fokus-1219-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-403-c2-1219.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-graphe-1219-chromium.test.js`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-graphe-1219.test.jsx`
+- `src/modules/v2/ansicht/zwilling/__tests__/zwilling-reel-1219.test.jsx`
+- `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx`
+- `src/modules/v2/audit104/__tests__/relecture-audit104-1219.test.jsx`
+- `src/modules/v2/audit1820/__tests__/relecture-moteurs-1219.test.js`
+- `src/modules/v2/auditreste/__tests__/audit-reste-1219.test.jsx`
+- `src/modules/v2/kanal/__tests__/zwei-tabs-c2-1219.test.js`
+- `src/modules/v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js`
+- `src/modules/v2/pilot/__tests__/pilot-p3-1219.test.jsx`
+- `src/modules/v2/propagation/__tests__/audit12-1219.test.js`
+- `src/modules/v2/stammqualitaet/__tests__/relecture-stammqualitaet-1219.test.jsx`
+- `src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js`
+- `src/modules/v2/ziel/__tests__/abwaegung-rang-1219.test.jsx`
+- `src/modules/v2/ziel/__tests__/kreuz-8-1-1219.test.js`
+
+</details>
+
+### Contrôles de l'essai 2 (tête `a086a9024a` + ce document)
+- **keine-paie** 367/367 UTC + Berlin ; **graphe paie** contre pose n : 64 chaînes, **0 fautive** ; **hf-ios** 3/3, 16/16, 9/9 ; t12 6/6.
+- **Bancs** (liste ci-dessus, 90 fichiers, chacun seul, UTC puis Berlin) : **69 verts, 21 rouges**, mêmes dans les deux fuseaux.
+- **Build factice** : 161 assets, 0 hôte réel (`faux.supabase.co` ; `bank.supabase.co` = sentinelle de test).
+- La pose n a encore bougé pendant l'essai 2 : `c66236039a` (non prise ; l'essai 2 part de `e1a1bffb40`).
+
+### Rouges : essai 1 (18) → essai 2 (21)
+**Réglés (3)** : `zeit.test` (neuBewertung168 pur, ⑤₂) ; `chiffres-einsatz-1215` (vert) ; `architektur-16-1-2` pour ses 2 anciennes arêtes (neuBewertung168, ressourcen → personal) — mais rouge pour 3 nouvelles, voir n° 9.
+**Toujours là (15)** : n° 1–4, 7–18 de l'essai 1 sauf 12 (chiffres-einsatz) → listés ci-dessous.
+**Nouveaux (6, dont 5 qui viennent de la pose n `e1a1bffb40`)** : c2-zugang-chromium, zugang-c1-chromium, c2-recette-an-chromium, ziel-haus, architektur (arêtes nouvelles), einmal-1219.
+
+| # | banc | cause | vient de | propriétaire | qui corrige |
+|---|---|---|---|---|---|
+| 1 | `pilot-p3-1219` (8/16) | 5e motif `pilotErzeugtAkt` de B non mesuré par `p3Messung.js` | fusion (sens) | c2 | C2-PAIE-JSX / C2-PILOT-P3 (PAIE-JSX v2 ne l'a pas réglé) |
+| 2 | `pilot-1218` (1/16) | `p3Messung.js` importe `pilot1218.js`, absent de la liste des importeurs | fusion (sens) | c2 | idem |
+| 3 | `pilot-173-174` (1/17) | 4 fiches sans clé dans `pilot/plan.js` : pilot-p3, neuberechnen, kontinuitaet-experte, zugang-c1 | c2 | c2 | C2-ROUGES-POSE-N |
+| 4 | `c2-fichen pruefen` (1/7) | 5 fiches : « Rückweg : App identisch » (4) / « was in der Datenbank bleibt » (ressource-rueckkehr) | c2 | c2 | C2-ROUGES-POSE-N |
+| 5 | `sicht-1218` (1/17) | `zwilling/echt.js`, `zwilling/reel.js` hors LAUF_LESER | c2 + liste compte 1 | c2 | C2-ROUGES-POSE-N, sinon BESOIN COMPTE 1 (V2-RACCORD) |
+| 6 | `montages-c2-1219` (1/8) | V2LageKopf : lignes de V2-MZ (compte 1) comptées contre la base c2 | base ancienne | c2 | C2-ROUGES-POSE-N |
+| 7 | `liste-karte-1219` (1/9) | rendu Lage AUS ≠ base ancienne | base ancienne | c2 | C2-LISTE-KARTE |
+| 8 | `liste-karte-1219-chromium` (**4/4**, essai 1 : 2/4) | idem + scène Chromium | base ancienne + pose n | c2 | C2-LISTE-KARTE |
+| 9 | `architektur-16-1-2` (1/97) | **nouvelles** arêtes `ausfuehrung → autonomie`, `dossier → autonomie, zeit` : `ausfuehrung/voreinstellung.js`, `dossier/voreinstellung.js` (C2-EINSTELLEN-B `a754e6b23f`, entrés par la pose n) ; rouge aussi sur n seule | pose n | c2 | C2-EINSTELLEN (porte ou §1b à jour) |
+| 10 | `ziel-haus-1219` (1/12) | `ziel/voreinstellung.js` (C2-EINSTELLEN-A `3385d89e21`, entré par la pose n) appelle `zielSuche(` en direct ; vert sur integ seule | pose n | c2 | C2-EINSTELLEN (passer par `sucheFuer`) |
+| 11 | `einmal-1219` (1/12) | graphe statique de l'original : 73 chemins « lohn » atteints (chemins lus seulement, aucun fichier de paie ouvert) ; rouge aussi sur integ `4c34e80f29` seule | integ | c2 | C2-EINMAL-PUR |
+| 12 | `c2-recette-an-1219-chromium` (no tests) | la fiche `fix-ereignis-frist-vorwaerts-1219.md` (patch C2-PATCHS-SQL 07, entrée par la pose n) ne commence ni par `concept-` ni par `zwilling-` → `m` null au chargement | pose n | c2 | C2-RECETTE-AN (accepter `fix-`, ou filtrer) |
+| 13 | `c2-zugang-1219-chromium` (19/19) | la scène ne se charge pas : `init_logic$17 is not a function` (ordre d'initialisation du paquet) ; **rouge aussi sur la pose n seule**, vert sur integ seule | pose n | à trancher : c2 (scène du banc) | C2-ZUGANG ; si la cause est un cycle d'import du compte 1 → BESOIN COMPTE 1 |
+| 14 | `zugang-c1-1219-chromium` (9/9) | même cause (`window.__zeigen is not a function`) ; rouge aussi sur la pose n seule | pose n | idem | C2-ZUGANG-C1 |
+| 15 | `warum-dossier-aus-1218` (3/4) | empreinte du rendu AUS figée sur rouges-base seule | base ancienne | c2 | C2-ROUGES-BASE |
+| 16 | `paie-garde-graphe-1219` (1/5) | base pose-1217-l : banc vitesse du compte 1 → woche.js ; contre pose n : 0 fautive | base ancienne | c2 | C2-PAIE-GARDE (base = pose n, **sans** exclusion) |
+| 17 | `zugang-1219` (1/7) | stil.js ≠ pose-1217-l | base ancienne | c2 | C2-ZUGANG |
+| 18 | `zugang-c1-aus-1219` (1/4) | empreintes AUS figées | base ancienne | c2 | C2-ZUGANG-C1 |
+| 19 | `inverse-reel-1219` (1/20) | V2Vergleich.jsx complété par n et integ | base ancienne | c2 | C2-INVERSE-REEL |
+| 20 | `doublon-strategie-1219` (1/11) | copie de `zwilling/echt.js` (Strategie) divergée | base ancienne | c2 | C2-INVERSE-REEL |
+| 21 | `ergebnis-1218` (1/5) | 2 bancs c2 importent l'écran Ergebnis | compte 1 (banc) | **compte 1** | BESOIN COMPTE 1 (P) |
+
+**Totaux essai 2 : 21 rouges — c2 20, compte 1 1.** Aucun ne touche la paie.
