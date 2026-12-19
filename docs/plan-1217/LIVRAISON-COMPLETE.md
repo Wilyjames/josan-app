@@ -992,3 +992,14 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-constats-repli-1219-c | 4d09c673c0 | LIVRER (remplace -1219 9469863761 et -1219-b 4632651875) |
 | reprise/c2-seul-constats-repli-1219-b | 4632651875 | REMPLACÉE par -1219-c |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
+
+### §A-oublis-0745 (PROD=1ec2cda549, essai acc4708ade)
+| branche | sha | verdict |
+|---|---|---|
+| planspiel3-cles-essai-2-1219 | 9a442e6c0d | P-87 |
+| c2/i150i-fristen-echt | 1dde3dd61e | P-88 |
+| mz-kette-bestaetigt-1219 | b4614f2e9c | P-89 |
+| selbst-lage-voll-1219 | 99c851dbe1 | P-90 |
+| c2-seul-i161g2-1219 | 6929cb0770 | P-91 |
+| reprise/c2-seul-constats-repli-1219-b | 4632651875 | compte 2 : rebase (REPONSES 07:45Z) |
+| reprise/c2-seul-prevision-glossaire-1219 | d2ac981fb9 | (a) B 07:45Z |

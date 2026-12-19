@@ -466,3 +466,8 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-84 | terrain-aus-octet-zugang-1219 | 9f027c75d4 | TERRAIN | DÉJÀ DANS L'ESSAI (correctif F12/F17 CSS sans clé, COORD 07:11Z) |
 | P-85 | c2-seul-datum-anzeige-1219 (SIGNALÉ) | 280afd9b8b | compte 2 (I146c / I158 renvoyé) | fix:datum_anzeige_1219 : V2Tafel, PilotBranche, zeit/anzeigeDatum.js ; CONFLIT essai sur c2-cles-2bis-1219.test.js (fichier de GARDE DE PAIE) → rebase sur la tête, diff de garde obligatoire ; recouvre-t-il I158c §19.3 (fix:ausfuehrung_anzeige_1219) ? écrans différents (Tafel/PilotBranche vs Ausführung) → pas un doublon, mais 2 clés de date : COORD tranche |
 | P-86 | mz-faux-verts-1219 (SIGNALÉ) | 1dab563b81 | MZ | audit faux verts (sonde Chromium 18 écrans V2) ; 0 app ; fusion propre |
+| P-87 | planspiel3-cles-essai-2-1219 (SIGNALÉ) | 9a442e6c0d | PLANSPIEL-3 | rebase de P-27 cles (VISUEL 1219 + A62 + §B jumeau_live + Pupitre « nicht gemessen ») ; fusion propre essai acc4708ade ; remplace planspiel3-cles-essai-1219 82b50fed20 ; PRÊT de PLANSPIEL-3 attendu (choix de design des 4 conflits ?) |
+| P-88 | c2/i150i-fristen-echt (IGNORÉ) | 1dde3dd61e | compte 2 | ancienne variante, remplacée par reprise/c2-seul-fristen-echt-1219 aec40b7ccc ((a) B 07:45Z) |
+| P-89 | mz-kette-bestaetigt-1219 (SIGNALÉ) | b4614f2e9c | MZ | F1 côté prod (ordre COORD) : NON — rapport ; fusion propre |
+| P-90 | selbst-lage-voll-1219 (SIGNALÉ) | 99c851dbe1 | SELBST | référence aus-octet-global réécrite par referenz-schreiben.mjs ; CONFLIT essai ; recouvre compte 2 tete4 7cfe0a5415 (A8) → COORD choisit UNE référence |
+| P-91 | c2-seul-i161g2-1219 | 6929cb0770 | compte 2 | trié (a) B 07:45Z (remplace i161f/i161g) |
