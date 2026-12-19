@@ -16,7 +16,7 @@
 //  Détail selon le rôle : la planification voit les raisons de personnel ; les autres métiers voient leurs raisons
 //  seulement. Jamais le motif privé d'une absence (filtré pour tous). La paie n'est pas lue ici (Lohn : rien).
 // ============================================================
-import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js"; import { v2A53An } from "../../a53/schalter.js"; import { rueckgabeProtokoll, rueckgabeText } from "../../a53/rueckgabe.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
+import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; import { fallLink } from "../warum/modell.js"; import { verbUndErgebnis, nullStatt0 } from "./audit104.js"; import { v2A53An } from "../../a53/schalter.js"; import { rueckgabeProtokoll, rueckgabeText, rueckgabeWann } from "../../a53/rueckgabe.js";   // V2-MZ Lot C·B : le lien du cas, pour le module
 import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes)
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js";
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
@@ -184,22 +184,22 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
   // 11.3 — Heute in Vertretung : la mission, sa durée, son périmètre, son retour
   const v0 = vertretung || {};
   const tagStart = /^\d{4}-\d{2}-\d{2}$/.test(heute) ? schichtSegment(heute, "00:00", "23:59").von : null;
-  const vertretungen = liste(v0.ich_vertrete).filter((x) => !heute || x.datum === heute).map((x) => {
+  const nurTerrain = v2A53An() && !meine.some((p) => PROFIL_NAME[p]); const vertretungen = liste(v0.ich_vertrete).filter((x) => !nurTerrain && (!heute || x.datum === heute)).map((x) => {   /* A53-6 : un compte sans profil du bureau (Mitarbeiter) ne voit ni suppléance ni « Rückgabe an … » (AUS : comme hier) */
     const p = profilVonFunktion(x);
     const fuerTxt = txt(x.funktion) || (p ? PROFIL_NAME[p] : "Funktion");
     const auf = p && !meine.includes(p) ? vs.flatMap((v) => REGELN.filter((r) => r.profil === p && r.art === "handeln" && r.wenn(v)).map((r) => aufgabeBauen(v, r, p, jetzt, fuerTxt))) : [];
-    let rueck = null; const pk = v2A53An() && tagStart != null ? rueckgabeProtokoll(v0.entscheidungen, { beginn: tagStart, ende: tagStart + 24 * 60 }) : null;   // A53-3 §11 n° 28 (AUS : null, le protocole vide d'hier)
+    let rueck = null; const pk = v2A53An() && tagStart != null ? rueckgabeProtokoll(v0.entscheidungen, { beginn: tagStart, ende: tagStart + 24 * 60 }) : null; const wann = pk ? rueckgabeWann(v0.bisListe, p) : null;   /* A56 (b) : la fin réelle (null : « heute um 24 Uhr » d'hier) */   // A53-3 §11 n° 28 (AUS : null, le protocole vide d'hier)
     if (tagStart != null) {
-      const pass = passationAnlegen({ id: `vertretung:${txt(x.funktion_id)}:${x.datum}`, vonProfil: p || txt(x.funktion_id), anProfil: meine[0] || "ich", beginn: tagStart, ende: tagStart + 24 * 60,
+      const pass = passationAnlegen({ id: `vertretung:${txt(x.funktion_id)}:${x.datum}`, vonProfil: p || txt(x.funktion_id), anProfil: meine[0] || "ich", beginn: tagStart, ende: wann && wann.art === "datum" ? schichtSegment(wann.tag, "00:00", "23:59").von : tagStart + 24 * 60,
         domaene: [p || txt(x.funktion_id)], rechte: [p || txt(x.funktion_id)],
         dossiers: [...auf.map((a) => ({ id: a.verdiktId, uebertragbar: true, frist: a.frist })), ...(pk ? pk.dossiers : []), { id: "lohn", uebertragbar: false, grund: "Lohn wird nie übertragen" }] });
       const r = rueckkehr(pass, pk ? pk.protokoll : []);
-      rueck = { bis: zeitpunktText(pass.ende), offen: r.offen.length, ausgeschlossen: r.ausgeschlossen.map((a) => a.grund), text: pk ? rueckgabeText({ an: fuerTxt, lief: pk.lief, r }) : `Rückgabe heute um 24 Uhr an ${fuerTxt}: ${r.offen.length} offen gehen mit, mit Zusammenfassung.`, ...(pk ? { entscheidungen: pk.lief ? r.entscheidungen : null } : {}) };
+      rueck = { bis: wann && wann.art === "offen" ? null : zeitpunktText(pass.ende), offen: r.offen.length, ausgeschlossen: r.ausgeschlossen.map((a) => a.grund), text: pk ? rueckgabeText({ an: fuerTxt, lief: pk.lief, r, wann }) : `Rückgabe heute um 24 Uhr an ${fuerTxt}: ${r.offen.length} offen gehen mit, mit Zusammenfassung.`, ...(pk ? { entscheidungen: pk.lief ? r.entscheidungen : null } : {}) };
     }
     return { key: `${txt(x.funktion_id)}:${x.datum}`, funktion: fuerTxt, profil: p, titular: txt(x.titular), dauer: x.datum === heute ? "heute" : txt(x.datum),
       umfang: p ? [...new Set(REGELN.filter((r) => r.profil === p && r.art === "handeln").map((r) => r.verb))] : [], aufgaben: auf.sort(ordnen), rueckgabe: rueck };
   });
-  const michVertreten = liste(v0.mich_vertreten).filter((x) => x && x.heute).length;
+  const michVertreten = nurTerrain ? 0 : liste(v0.mich_vertreten).filter((x) => x && x.heute).length;
 
   aufgaben.sort(ordnen);
   const alleAufgaben = [...aufgaben, ...vertretungen.flatMap((x) => x.aufgaben)].sort(ordnen);

@@ -39,6 +39,9 @@ describe("QUELLE_WORT des intérieurs", () => {
     expect(quelleWort("ln")).toBe("Leistungsnachweise");
     expect(quelleWort("antraege")).toBe("Anträge");
     expect(quelleWort("xyz")).toBe("xyz");
+    expect(quelleWort("ablaufStufen")).toBe("Stufen der Abläufe");   // lecteurs de l'essai B (ablauf.js, _kw.js)
+    expect(quelleWort("auftraege")).toBe("Aufträge");
+    expect(quelleWort("plan")).toBe("Plan");
     expect(nichtGelesenText("ln")).toBe("Leistungsnachweise: nicht gelesen.");
     expect(nichtGelesenEintrag("unterkuenfte")).toEqual({ id: "unterkuenfte", text: "Unterkünfte: nicht gelesen." });
   });

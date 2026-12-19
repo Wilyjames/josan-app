@@ -28,8 +28,11 @@ import { lesenQuartiere } from "../../modules/planspiel1215/lesen/quartiere.js";
 import { lesenZentrale } from "../../modules/planspiel1215/lesen/zentrale.js";
 import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "../../modules/planspiel1215/host/schalter.js";
 import { RUECK_BUERO_PROFILE } from "../../lib/zweiTabs1218/rueckRecht.js";
+import { BUERO_PROFILE } from "../../modules/zwillingRegler/stand.js";
 import { GELD_PROFILE, darfGeld } from "../../modules/v2/anschluss/sicht.js";
-import { GELD_PROFILE as GELD_SICHTBARKEIT } from "../../modules/v2/propagation/sichtbarkeit.js";
+import { GELD_PROFILE as GELD_SICHTBARKEIT, aggregat } from "../../modules/v2/propagation/sichtbarkeit.js";
+import { betragRolle } from "../../modules/v2/ansicht/inverse/reelSchalter.js";
+import { zentraleAn } from "../../modules/planspiel1215/host/montagen.js";
 import { RECHNUNG_LESER, AUFTRAG_LESER, fuerLeser } from "../../modules/v2/propagation/geldAuftrag.js";
 import { VOLLER_BLICK, gruendeFuer } from "../../modules/v2/ansicht/mz/modell.js";
 import { BETRAEGE_STANDARD, betraegeFuer } from "../../modules/v2/ziel/rahmen.js";
@@ -58,10 +61,11 @@ const tabelle = (recht, nur) => setRechteZeilen([...zeilen.filter((z) => z.permi
   ...nur.map((d) => ({ rolle: Object.keys(ROLLE_ZU_DROLE).find((r) => ROLLE_ZU_DROLE[r] === d), permission: recht }))]);
 
 describe("① tor bestehend : la liste du code = zwilling_buero_profile() = un droit role_permissions", () => {
-  it("BUERO (lesen/signale.js) et RUECK_BUERO_PROFILE : mot pour mot, dans l'ordre du serveur", () => {
+  it("BUERO (lesen/signale.js), RUECK_BUERO_PROFILE, BUERO_PROFILE (stand.js) : mot pour mot, dans l'ordre du serveur", () => {
     expect(buero).toHaveLength(15);
     expect([...BUERO]).toEqual(buero);
     expect([...RUECK_BUERO_PROFILE]).toEqual(buero);
+    expect([...BUERO_PROFILE]).toEqual(buero);   // codeVorladen1219.js (préchargement du code de la ville, bureau seulement)
   });
   it("PLANSPIEL_PROFILE (host/schalter.js) : le même ensemble ; PROFILE (profil/kern.js) = le bureau + mitarbeiter", () => {
     expect(satz(PLANSPIEL_PROFILE)).toEqual(satz(buero));
@@ -109,7 +113,10 @@ const PORTEN = [
   ["geldAuftrag fuerLeser rechnung", "sonder.v2_betraege_sehen", RECHNUNG_LESER, (p) => fuerLeser([{ def: "rechnung" }], p).length === 1],
   ["geldAuftrag fuerLeser auftrag", "sonder.v2_auftrag_aenderung_sehen", AUFTRAG_LESER, (p) => fuerLeser([{ def: "auftrag_geaendert" }], p).length === 1],
   ["mz gruendeFuer", "sonder.v2_gruende_alle_sehen", VOLLER_BLICK, (p) => gruendeFuer({ gruende: ["Fahrzeug fehlt"] }, p).verborgen === 0],
-  ["rahmen betraegeFuer (ohne Mandat)", "sonder.gewinn_sehen", BETRAEGE_STANDARD, (p) => betraegeFuer(ERG, { rolle: p }) === ERG],
+  ["rahmen betraegeFuer (ohne Mandat, porte de l'hôte)", "sonder.gewinn_sehen", BETRAEGE_STANDARD, (p) => betraegeFuer(ERG, { rolle: p, darf: (r) => rechtOderListe1219("sonder.gewinn_sehen", r, BETRAEGE_STANDARD) }) === ERG],
+  ["sichtbarkeit aggregat", "sonder.v2_betraege_sehen", GELD_SICHTBARKEIT, (p) => aggregat([1, 2, 3], p).wert === 6],
+  ["reelSchalter betragRolle", "sonder.gewinn_sehen", BETRAEGE_STANDARD, (p) => betragRolle({ droles: ["lohn_x", p] }) === p],
+  ["montagen zentraleAn", "sonder.vollzugriff", PLANSPIEL_LEITUNG, (p) => zentraleAn(p, () => true) === true],
 ];
 
 describe("③ AUS : la règle de la liste, à l'octet, quoi que dise la table", () => {
@@ -122,6 +129,9 @@ describe("③ AUS : la règle de la liste, à l'octet, quoi que dise la table", 
       expect(ALLE.map((p) => [p, porte(p)])).toEqual(vorher);
     });
   }
+  it("rahmen sans porte : BETRAEGE_STANDARD, comme hier (rahmen.js n'importe rien hors de ziel/)", () => {
+    for (const an of [false, true]) { karte(an); tabelle("sonder.gewinn_sehen", ["qm"]); expect(ALLE.map((p) => [p, betraegeFuer(ERG, { rolle: p }) === ERG])).toEqual(ALLE.map((p) => [p, BETRAEGE_STANDARD.includes(p)])); }
+  });
   it("rahmen : le mandat garde la main, sous AUS comme sous AN", () => {
     for (const an of [false, true]) { karte(an); expect(betraegeFuer(ERG, { rolle: "qm", betraegeSehen: ["qm"] })).toBe(ERG); expect(betraegeFuer(ERG, { rolle: "chefin", betraegeSehen: ["qm"] }).betraegeVerborgen).toBe(true); }
   });
@@ -148,12 +158,18 @@ describe("⑤ chaque appel nomme un droit dont les porteurs = la liste passée",
   (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== "__tests__") lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) dateien.push(p); } })(SRC);
   const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD };
   const aufrufe = dateien.flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/rechtOderListe1219\("([a-z0-9_.]+)",\s*[^,]+,\s*([A-Z_]+)\)/g)].map((m) => ({ datei: path.relative(SRC, f), recht: m[1], liste: m[2] })));
-  it("les 11 appels (Planspiel 4, V2 7)", () => { expect(aufrufe).toHaveLength(11); });
+  it("les 19 appels (Planspiel 11 — dont le miroir A5 de #230, host/appDaten.jsx —, V2 8 ; rahmen : porte injectée par l’hôte)", () => { expect(aufrufe).toHaveLength(19); });
   it("droit mesuré = liste", () => {
     for (const a of aufrufe) {
       expect(LISTEN[a.liste], `${a.datei} ${a.liste}`).toBeTruthy();
       expect(satz(rp[a.recht] || []), `${a.datei} ${a.recht}`).toEqual(mitMaster(LISTEN[a.liste]));
     }
+  });
+  it("rahmen.betraegeFuer : chaque appel de l'hôte (reelWelt.js) passe la porte betraegeDarf", () => {
+    const t = fs.readFileSync(path.join(SRC, "modules/v2/ansicht/inverse/reelWelt.js"), "utf8");
+    const aufrufe2 = [...t.matchAll(/betraegeFuer\([^)]*\)/g)].map((m) => m[0]);
+    expect(aufrufe2.length).toBe(2);
+    for (const x of aufrufe2) expect(x).toContain("darf: betraegeDarf");
   });
   it("rechtOderListe1219 : AUS = includes, sans lire la table", () => {
     setRechteZeilen([{ rolle: "qualitaetsmanagement", permission: "x.y" }]);

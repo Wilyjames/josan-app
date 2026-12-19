@@ -31,8 +31,29 @@ export function rueckgabeProtokoll(ent, { beginn, ende }) {
 }
 
 /** La phrase de retour sous la clé : décisions (ou « nicht gelesen ») · offen · les trois premières décisions. PUR. */
-export function rueckgabeText({ an, lief, r }) {
+export function rueckgabeText({ an, lief, r, wann = null }) {
   const ent = !lief ? "Entscheidungen: nicht gelesen" : `${r.entscheidungen.length} ${r.entscheidungen.length === 1 ? "Entscheidung" : "Entscheidungen"} während der Vertretung`;
   const liste = lief && r.entscheidungen.length ? ` — ${r.entscheidungen.slice(0, 3).map((e) => e.text).join(" · ")}${r.entscheidungen.length > 3 ? ` · und ${r.entscheidungen.length - 3} weitere` : ""}` : "";
-  return `Rückgabe heute um 24 Uhr an ${an}: ${ent} · ${r.offen.length} offen gehen mit${liste}.`;
+  const kopf = wann && wann.art === "datum" ? `Rückgabe am ${tagKurz(wann.tag)} an ${an}` : wann && wann.art === "offen" ? `Rückgabe an ${an}: Rückkehrtag offen` : `Rückgabe heute um 24 Uhr an ${an}`;   // A56 (b)
+  return `${kopf}: ${ent} · ${r.offen.length} offen gehen mit${liste}.`;
+}
+
+// ---- A56 (b) (19.12.2026, contrat SELBST : zwilling_vertretung_bis_lesen, migration 20261219620000) -------------------------
+//  La fin RÉELLE de la suppléance : `bis` = premier jour où le profil remplacé est de nouveau là (null = au-delà de 62 jours).
+//  Lecture absente (fonction non posée 42883, refus 42501, échec) ou profil sans ligne → null : le texte d'hier (« heute um 24 Uhr »).
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
+/** « Do 17.12. » pour une date ISO (jour civil, sans fuseau). PUR. */
+export function tagKurz(iso) {
+  const t = String(iso || "").slice(0, 10);
+  if (!ISO_TAG.test(t)) return t;
+  return `${WT[new Date(`${t}T12:00:00Z`).getUTCDay()]} ${t.slice(8, 10)}.${t.slice(5, 7)}.`;
+}
+/** Quand je rends `profil` : { art: "datum", tag } | { art: "offen" } | null (non lu, ou aucune ligne pour ce profil). PUR. */
+export function rueckgabeWann(bisListe, profil) {
+  if (!Array.isArray(bisListe) || !txt(profil)) return null;
+  const z = bisListe.find((x) => x && txt(x.profil) === txt(profil));
+  if (!z) return null;
+  const tag = String(z.bis || "").slice(0, 10);
+  return ISO_TAG.test(tag) ? { art: "datum", tag } : z.bis == null ? { art: "offen" } : null;
 }

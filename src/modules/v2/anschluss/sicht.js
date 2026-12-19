@@ -22,7 +22,7 @@
 //  Sans profil, ou table des droits pas encore lue : RIEN (« Rechte nicht gelesen ») — jamais le standard du code.
 //  PUR : aucune horloge, aucun stockage ; les deux lecteurs sont injectables (bancs).
 // ============================================================
-import { verlaufAkteur } from "../../../lib/akteurKarte.js";
+import { verlaufAkteur } from "../../../lib/akteurKarte.js"; import { mitVertretung1219, vertretungStand1219 } from "./vertretungSicht1219.js";   // A56 n°29 (fix:vertretung_ende_1219, AUS = même lecteur)
 import { liveRollen, rechteStand, rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { schalterAn } from "../../../lib/schalterKarte.js"; const rechtOderListe1219 = (r, p, l) => (schalterAn("fix:rollen_recht_1219") ? rechtOderStandard(r, p, l) : l.includes(p));   // = lib/rollenRecht1219.js, recopié : sicht.js reste une feuille (sicht-1218 ①) ; AUS : GELD_PROFILE.includes
 
@@ -72,9 +72,9 @@ export function leserAus({ profil, rollen = liveRollen } = {}) {
 let zuletzt = null;
 export function aktuellerLeser() {
   const p = txt((verlaufAkteur() || {}).drole);
-  const n = rechteStand();
+  const n = rechteStand() + vertretungStand1219();   // AUS : + 0
   if (zuletzt && zuletzt.p === p && zuletzt.n === n) return zuletzt.L;
-  const L = leserAus({ profil: p });
+  const L = mitVertretung1219(leserAus({ profil: p }), leserAus);   // AUS : le lecteur lui-même
   zuletzt = { p, n, L };
   return L;
 }

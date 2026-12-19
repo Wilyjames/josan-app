@@ -1,7 +1,7 @@
 // ============================================================
 //  C · FERMETURE (19.12) — orphelines A46, A48, A49, A50 sous UNE clé AUS : fix:v2_fermeture_1219.
 //  ① AUS (absente, « aus », « AN », « true », « », « ein ») : chaque fichier touché rend exactement ce que rendait sa version
-//    d'avant (BASIS, copiée à côté et importée) — Lage, Vergleich, choix, préférences, deckungUndMachbarkeit, Karte.
+//    d'avant (la tête moins le lot, copiée à côté et importée) — Lage, Vergleich, choix, préférences, deckungUndMachbarkeit, Karte.
 //  ② AN · A49 : quatre groupes blockiert · zu prüfen · fragil · bereit ; « fragil » non mesuré → « nicht gemessen ».
 //  ③ AN · A50 : « gemeinsame Besetzung noch offen » seulement si le contrôle commun n'a pas tourné (paar === false).
 //  ④ AN · A46 : « Preis: nicht gelesen » (postes, total, choix) ; aucun montant.
@@ -31,32 +31,39 @@ import { deckungUndMachbarkeit } from "../../zeit/lage.js";
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const BASIS = "712e099b4b";   // origin/reprise/pose-1218-n-essai, départ du lot
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const zeige = (rev, p) => execFileSync("git", ["show", `${rev}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
-// 19.12 (COORD) : la PROD a6dfc5b801 (V2 visuel #160, 65c72b49e9) a changé vergleich.js (+ VGL_CSS, 58 → 62 lignes) et V2Vergleich.jsx
-// (<style>{VGL_CSS}</style>). La version « d'avant » = BASIS + exactement ces deux changements de la prod (morceaux lus DANS la prod,
-// chacun présent une seule fois), rien d'autre : la sortie attendue est celle de la prod, sans le lot fermeture.
-const PROD_160 = "a6dfc5b801", PROD_HF4 = "0cf942c777";   // + hotfix4 (prod 19.12) : vergleich.js 62 → 65
-const einmal = (s, alt, neu, wo) => { if (s.split(alt).length !== 2) throw new Error(`${wo} : « ${alt.slice(0, 60)} » doit apparaître une seule fois`); return s.replace(alt, neu); };
-const VGL_STUECK = (() => { const s = zeige(PROD_160, "src/modules/v2/ansicht/vergleich.js"), i = s.indexOf("\n/** RECETTE VISUELLE 19.12"); if (i < 0 || s.indexOf("\n/** RECETTE VISUELLE 19.12", i + 1) >= 0) throw new Error("VGL_CSS : un seul bloc attendu dans la prod"); return s.slice(i); })();
-const NACH_160 = {
-  "src/modules/v2/ansicht/vergleich.js": (s) => {
-    if (!s.endsWith("}\n") || s.includes("VGL_CSS") || s.includes("vergleichKopie")) throw new Error("vergleich.js BASIS inattendu");
-    // + hotfix4 0cf942c777 (fix:v2_geld_sicht_1218, recette 19.12 (b)) : l'import de geldKopie.js et vergleichRechnen → vergleichKopie(vergleichRoh(…)), lus dans la prod
-    const prod = zeige(PROD_HF4, "src/modules/v2/ansicht/vergleich.js"), IMP = 'import { vergleichKopie } from "./geldKopie.js";', ALT = 'export function vergleichRechnen(auswahl = ["P0", "P1", "P2"]) {';
-    const i = prod.indexOf("/** RECETTE 19.12 (b)"), j = prod.indexOf('function vergleichRoh(auswahl = ["P0", "P1", "P2"]) {');
-    if (prod.split(IMP).length !== 2 || i < 0 || j < i || prod.split("/** RECETTE 19.12 (b)").length !== 2) throw new Error("prod hotfix4 vergleich.js inattendue");
-    const KW = 'import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js";', k = s.indexOf(KW), eol = s.indexOf("\n", k);
-    if (k < 0 || s.indexOf(KW, k + 1) >= 0) throw new Error("vergleich.js BASIS : import kriseWelt une fois");
-    const mitImp = s.slice(0, eol + 1) + IMP + "\n" + s.slice(eol + 1);
-    return einmal(mitImp, ALT, prod.slice(i, j) + 'function vergleichRoh(auswahl = ["P0", "P1", "P2"]) {', "vergleich.js vergleichRechnen") + VGL_STUECK;
-  },
-  "src/modules/v2/ansicht/V2Vergleich.jsx": (s) => {
-    const prod = zeige(PROD_160, "src/modules/v2/ansicht/V2Vergleich.jsx");
-    for (const t of ["auswahlUmschalten, VGL_CSS } from \"./vergleich.js\"", "<V2Stil /><style>{VGL_CSS}</style>"]) if (prod.split(t).length !== 2) throw new Error(`prod V2Vergleich : « ${t} » une fois`);
-    return einmal(einmal(s, "auswahlUmschalten } from \"./vergleich.js\"", "auswahlUmschalten, VGL_CSS } from \"./vergleich.js\"", "V2Vergleich import"), "<V2Stil />\n", "<V2Stil /><style>{VGL_CSS}</style>\n", "V2Vergleich style");
-  },
+// 19.12 (C, COORD, 3ᵉ rouge par une pose de prod) : la version « d'avant » n'est PLUS épinglée sur une prod. C'est la TÊTE moins le
+// LOT, ligne à ligne : le lot (BASIS → LOT_ENDE, deux commits) ne fait que REMPLACER des lignes (0 ligne nette) ; chaque ligne qu'il a
+// écrite doit se trouver UNE fois dans la tête et y reprend son texte d'avant. Toute pose ultérieure (prod #160, hotfix4, hotfix6…, autres
+// lots) est donc dans la référence sans y toucher. Une ligne du lot réécrite depuis par un autre ou dédoublée → le banc lève (jamais vert).
+const LOT_ENDE = "4c66524113";
+function lotPaare(p) {
+  const diff = execFileSync("git", ["diff", "-U0", BASIS, LOT_ENDE, "--", p], { cwd: WURZEL, maxBuffer: 16 * 1024 * 1024 }).toString("utf8").split("\n");
+  const paare = []; let alt = [], neu = [];
+  const fertig = () => { if (alt.length !== neu.length) throw new Error(`${p} : le lot n'est pas ligne pour ligne (${alt.length} → ${neu.length})`); neu.forEach((n, i) => paare.push([n, alt[i]])); alt = []; neu = []; };
+  for (const z of diff) {
+    if (z.startsWith("@@")) fertig();
+    else if (z.startsWith("-") && !z.startsWith("---")) alt.push(z.slice(1));
+    else if (z.startsWith("+") && !z.startsWith("+++")) neu.push(z.slice(1));
+  }
+  fertig(); return paare;
+}
+const basis = (p) => {
+  const zeilen = lies(p).split("\n");
+  for (const [n, a] of lotPaare(p)) {
+    const wo = zeilen.flatMap((z, i) => (z === n ? [i] : []));
+    if (wo.length === 1) { zeilen[wo[0]] = a; continue; }
+    // ligne réécrite depuis par un AUTRE lot (ex. choixWelt.js l. import, C2-ABWAEGUNG-RANG puis C2-SEUL-CHOIXWELT-REPLI) : seul le
+    // MORCEAU écrit par le lot (hors préfixe et suffixe communs, ≥ 20 caractères) est retiré, s'il est sur UNE seule ligne, UNE fois
+    let vorn = 0; while (vorn < a.length && vorn < n.length && a[vorn] === n[vorn]) vorn += 1;
+    let hinten = 0; while (hinten < a.length - vorn && hinten < n.length - vorn && a[a.length - 1 - hinten] === n[n.length - 1 - hinten]) hinten += 1;
+    const stueckNeu = n.slice(vorn, n.length - hinten), stueckAlt = a.slice(vorn, a.length - hinten);
+    const treffer = zeilen.flatMap((z, i) => (z.includes(stueckNeu) ? [i] : []));
+    if (wo.length !== 0 || stueckNeu.length < 20 || treffer.length !== 1 || zeilen[treffer[0]].split(stueckNeu).length !== 2)
+      throw new Error(`${p} : la ligne du lot « ${n.slice(0, 70)} » est ${wo.length} fois dans la tête, son morceau « ${stueckNeu.slice(0, 50)} » sur ${treffer.length} ligne(s) (attendu 1)`);
+    zeilen[treffer[0]] = zeilen[treffer[0]].replace(stueckNeu, stueckAlt);
+  }
+  return zeilen.join("\n");
 };
-const basis = (p) => { const s = zeige(BASIS, p); return NACH_160[p] ? NACH_160[p](s) : s; };
 const karte = (k) => schalterLeserSetzen(() => k);
 const AN = () => karte({ [V2_FERMETURE]: "an" });
 afterEach(() => schalterLeserSetzen(null));
@@ -180,11 +187,8 @@ describe("fix:v2_fermeture_1219 · ⑥ gardes", () => {
   it("V2LageVoll.jsx, lage/modell.js, V2Vergleich.jsx, vergleich.js, choixWelt.js, ressourcen.js, zeit/lage.js, karte : aucune ligne ajoutée", () => {
     // le LOT lui-même (BASIS → 4c66524113, ses deux commits) : chaque fichier autant de lignes retirées qu'ajoutées
     for (const d of DATEIEN) { const [plus, minus] = execFileSync("git", ["diff", "--numstat", BASIS, "4c66524113", "--", d], { cwd: WURZEL }).toString("utf8").trim().split(/\s+/).map(Number); expect(plus, `${d} : le lot`).toBe(minus); }
-    // la tête : même nombre que la version d'avant (BASIS + prod #160 + hotfix4 : vergleich.js 65) ; choixWelt.js : + 2 lignes d'un AUTRE lot
-    // (4de90cd5d8, C2-ABWAEGUNG-RANG : un import, une ligne de commentaire), exactement 2, pas plus
-    const AUTRES = { "src/modules/v2/ansicht/choix/choixWelt.js": 2 };
-    for (const d of DATEIEN) expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length + (AUTRES[d] || 0));
-    expect(lies("src/modules/v2/ansicht/vergleich.js").split("\n").length).toBe(zeige(PROD_HF4, "src/modules/v2/ansicht/vergleich.js").split("\n").length);
+    // la tête moins le lot (basis) : chaque ligne du lot retrouvée une fois ; même nombre de lignes, par construction ligne pour ligne
+    for (const d of DATEIEN) { expect(lotPaare(d).length, `${d} : le lot y écrit`).toBeGreaterThan(0); expect(lies(d).split("\n").length, d).toBe(basis(d).split("\n").length); }
   });
   it("nouveaux fichiers (fermeture.js, lage/gruppen4.js) : pas de <select>, pas de px, pas de paie, aucune écriture ; gruppen4 sans import", () => {
     for (const d of ["src/modules/v2/ansicht/fermeture.js", "src/modules/v2/ansicht/lage/gruppen4.js"]) {
