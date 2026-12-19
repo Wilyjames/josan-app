@@ -12,6 +12,7 @@
 // Aucune donnée de santé : une Krankmeldung se dit en nombre, jamais avec un nom ni un motif.
 // Aucun montant : un Vorschuss se dit par son type et son statut.
 import { antwort, nichtGemessen, quelleVon, zahlWort, ABSICHT } from "./vertrag.js";
+import { schalterAn } from "../../schalterKarte.js";   // I150e (19.12) : fix:assistent_ma_abwesend_1219, AUS = les réponses d'avant
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { weekEinsaetze, weekIndexForDate, problemSchichten, blockDays, nextShifts, geplanteSchicht } from "../../woche.js";
 import { dayDate, isoDay } from "../../dates.js";
@@ -251,8 +252,10 @@ const abwStatus = (s) => ABW_STATUS[txt(s)] || txt(s) || "eingereicht";
 const lebend = (a) => a && !a.deletedAt && !a.geloescht;
 
 const abwesenheit = {
-  id: "abwesenheit", titel: "Abwesenheiten", ansicht: ["abwesenheiten", "urlaubverw"], quelle: "Anträge (Urlaub, Krankmeldung)",
-  beispiel: "Welche Urlaubsanträge sind offen?",
+  id: "abwesenheit", titel: "Abwesenheiten", ansicht: ["abwesenheiten", "urlaubverw"],
+  // I150e (clé fix:assistent_ma_abwesend_1219, AUS = les deux textes d'avant) : AN, ni « Urlaub » ni « Krankmeldung » à l'écran.
+  get quelle() { return nurAbwesendAn() ? "Anträge (Abwesenheiten)" : "Anträge (Urlaub, Krankmeldung)"; },
+  get beispiel() { return nurAbwesendAn() ? "Welche Abwesenheiten sind offen?" : "Welche Urlaubsanträge sind offen?"; },
   objekte: {
     de: ["abwesenheit", "abwesenheiten", "abwesend", "urlaub", "urlaubsantrag", "urlaubsantrage", "krankmeldung", "krankmeldungen", "krank", "frei", "wer ist abwesend", "wer hat urlaub", "wer ist krank", "fehlzeit", "fehlzeiten", "urlab", "urluab", "abwesenhiet"],
     fr: ["absence", "absences", "absent", "absents", "conge", "conges", "vacances", "demande de conge", "arret maladie", "malade", "qui est absent"],
@@ -267,6 +270,7 @@ const abwesenheit = {
     if (!Array.isArray(A)) return nichtGemessen(this.titel, ziel);
     const heute = heuteIso(welt);
     const abw = A.filter((a) => lebend(a) && (a.typ === "urlaub" || a.typ === "krank"));
+    if (nurAbwesendAn()) return abwesenheitOhneGrund(p, welt, abw, ziel, heute);   // I150e : AN, « abwesend » seulement, aucun compteur par motif
     const offen = abw.filter((a) => abwesenheitUnentschieden(a.status));
     const offenUrlaub = offen.filter((a) => a.typ === "urlaub");
     const offenKrank = offen.filter((a) => a.typ === "krank").length;
@@ -346,9 +350,37 @@ const zeitmeldung = {
   },
 };
 
+export const MA_ABWESEND_SCHALTER = "fix:assistent_ma_abwesend_1219";
+// I150e (19.12.2026) : la clé vaut pour TOUS les profils (règle du Chef : jamais de motif d'absence à l'écran, seulement
+// « abwesend », aucun compteur par motif). AUS (absente, "aus", "AUS", "", false) : les réponses d'avant, à l'octet.
+export function nurAbwesendAn() { try { return schalterAn(MA_ABWESEND_SCHALTER) === true; } catch { return false; } }
+const AUS_ZU = ["abgelehnt", "zurueckgezogen", "storniert"];
+/** Le domaine « Abwesenheiten » sous la clé : chaque absence (Urlaub comme Krankmeldung) se dit « abwesend », avec son nom
+ *  (le bureau planifie avec), sa période et son statut ; jamais le motif ; un seul compteur, toutes absences confondues. */
+function abwesenheitOhneGrund(p, welt, abw, ziel, heute) {
+  const offen = abw.filter((a) => abwesenheitUnentschieden(a.status));
+  const zeile = (a) => ({ text: `Abwesend: ${txt(a.name) || "—"}, ${spanne(a.von, a.bis)} (${abwStatus(a.status)})`, ziel });
+  const grenze = "Abwesenheiten nenne ich ohne Grund.";
+  if (p.ueberblick) return antwort(`Abwesenheiten: ${zahlWort(offen.length, "Antrag", "Anträge")} offen`, offen.map(zeile), { ziel });
+  const imZeitraum = (a, iso) => txt(a.von).slice(0, 10) <= iso && txt(a.bis || a.von).slice(0, 10) >= iso;
+  const gilt = (a) => (a.typ === "urlaub" ? txt(a.status) === "genehmigt" : !AUS_ZU.includes(txt(a.status)));
+  const tag = (p.zeit && p.zeit.iso) || heute;
+  const heuteWeg = abw.filter((a) => gilt(a) && imZeitraum(a, tag));
+  if (hat(p, ABSICHT.WER) || /abwesend|absent|off\b|izinli|nieobecn/.test(String(p.text || "").toLowerCase())) {
+    return antwort(`${isoLabel(tag)}: ${zahlWort(heuteWeg.length, "Person", "Personen")} abwesend.`,
+      heuteWeg.map((a) => ({ text: `${txt(a.name)}: abwesend ${spanne(a.von, a.bis)}`, ziel })), { ziel, grenze });
+  }
+  if (hat(p, ABSICHT.WANN)) {
+    const kommend = abw.filter((a) => gilt(a) && txt(a.bis || a.von).slice(0, 10) >= heute).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
+    return antwort(`Abwesenheiten ab heute: ${kommend.length}.`, kommend.map((a) => ({ text: `${txt(a.name)}: abwesend ${spanne(a.von, a.bis)}`, ziel })), { ziel, grenze });
+  }
+  const entschieden = abw.filter((a) => ["genehmigt", "abgelehnt"].includes(txt(a.status)) && txt(a.bis || a.von).slice(0, 10) >= heute);
+  if (!offen.length) return antwort(`Abwesenheiten: kein Antrag offen. ${zahlWort(heuteWeg.length, "Person ist", "Personen sind")} heute abwesend.`, entschieden.slice(0, 8).map(zeile), { ziel, grenze });
+  return antwort(`Abwesenheiten: ${zahlWort(offen.length, "Antrag", "Anträge")} offen.`, [...offen.map(zeile), ...entschieden.slice(0, 6).map(zeile)], { ziel, grenze });
+}
 const meineAntraege = {
   id: "meine_antraege", titel: "Meine Anträge", ansicht: null, quelle: "Anträge (eigene)", ueberblick: false,
-  beispiel: "Ist mein Urlaub genehmigt?",
+  get beispiel() { return nurAbwesendAn() ? "Ist meine Abwesenheit genehmigt?" : "Ist mein Urlaub genehmigt?"; },   // I150e
   objekte: {
     de: ["mein urlaub", "meinen urlaub", "mein antrag", "meine antrage", "mein urlaubsantrag", "meine nachmeldung", "meine reklamation", "ist mein urlaub"],
     fr: ["mon conge", "mes conges", "ma demande", "mes demandes", "ma reclamation"],
@@ -369,12 +401,16 @@ const meineAntraege = {
     const meine = [...A, ...(Array.isArray(S) ? S : [])].filter((a) => lebend(a) && (nurId ? meineId(a.maId || a.mitarbeiterId, maId) : fuerMich(a, name, maId)))
       .sort((a, b) => txt(b.createdAt || b.erstellt).localeCompare(txt(a.createdAt || a.erstellt)));
     const krank = meine.filter((a) => a.typ === "krank").length;
-    const zeilen = meine.filter((a) => a.typ !== "krank").slice(0, 10).map((a) => {
+    // I150e (clé fix:assistent_ma_abwesend_1219, AUS = la réponse d'hier) : pour tous les profils, jamais le motif d'une absence,
+    // même la sienne — « Abwesend » seulement, aucun compteur par motif (règle du Chef).
+    const nurAbwesend = nurAbwesendAn();
+    const zeilen = meine.filter((a) => nurAbwesend || a.typ !== "krank").slice(0, 10).map((a) => {
+      if (nurAbwesend && (a.typ === "urlaub" || a.typ === "krank")) return { text: `Abwesend ${spanne(a.von, a.bis)}: ${abwStatus(a.status)}` };
       if (a.typ === "urlaub") return { text: `Urlaub ${spanne(a.von, a.bis)}: ${abwStatus(a.status)}` };
       if (istZeitMeldung(a.typ)) return { text: `${ZEIT_MELDUNG_META[a.typ].label}: ${zeitMeldungStatus(a).text}` };
       return { text: `${typInfo(a.typ).label}: ${statusInfo(a.status).label}` };
     });
-    if (krank) zeilen.push({ text: `Krankmeldungen: ${krank}` });
+    if (krank && !nurAbwesend) zeilen.push({ text: `Krankmeldungen: ${krank}` });
     if (!zeilen.length) return antwort("Von dir liegt kein Antrag vor.", []);
     const offen = meine.filter((a) => (a.typ === "urlaub" || a.typ === "krank") ? abwesenheitUnentschieden(a.status) : antragWartetAufEntscheidung(a.status)).length;
     return antwort(`Deine Anträge: ${zahlWort(offen, "wartet", "warten")} noch auf eine Antwort.`, zeilen);
