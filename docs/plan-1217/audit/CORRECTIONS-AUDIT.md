@@ -5,7 +5,7 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | id | source | correction | à qui | état |
 |---|---|---|---|---|
 | A1 | C §10.4 | E-1/E-2 « Heute zuerst » : mitAudit104 sans appelant → monter à l'écran | V2 | donné 00:53 |
-| A2 | DOSSIER T2 (1) | aucun écran ne crée/décide un dossier (dossierSpeichern/entscheiden/vorpruefen sans appelant .jsx) | DOSSIER (après A3) | donné 00:58 |
+| A2 | DOSSIER T2 (1) | aucun écran ne crée/décide un dossier (dossierSpeichern/entscheiden/vorpruefen sans appelant .jsx) | DOSSIER | FAIT 0bc4298ac0 (pose n 77) |
 | A3 | DOSSIER 16-38 | banc Rückweg 16.6 à mettre sur le chemin réel (pas ausfuehren.js isolé) | DOSSIER | FAIT 81487c2748 (pose n 73) |
 | A4 | DOSSIER 16-52 | exclusivité lit/véhicule/article entre deux demandes | TERRAIN (après preuve noms) | file |
 | A5 | DOSSIER (4) | cadre de réponse Josan (rahmen) calculé jamais affiché — AssistentFrage.jsx ÉPINGLÉ : passer par un hôte hors épingle | RACCORD | file |
