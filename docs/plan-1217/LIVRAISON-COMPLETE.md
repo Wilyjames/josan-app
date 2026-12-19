@@ -984,4 +984,6 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-besoins-i157d-1219 | 014d6f0493 | BESOINS C1 (I157d/01-02 remplacent I157/01-02 ; homonyme sous ma:sicht_nur_ich_1219) |
 | reprise/c2-seul-fristen-echt-1219 | 13b8598e52 | LIVRER (concept:v2_fristen_echt_1219 AUS ; fristen_fragil reste AUS, décision Chef) |
 | reprise/c2-besoins-i154m-1219 | d2bfeb8743 | BESOIN C1 (patch regex paie audit-cles) |
+| reprise/c2-seul-pilot-kopie-wort-1219 | 733ab79306 | LIVRER (fix:pilot_kopie_wort_1219 AUS) |
+| reprise/c2-seul-i163d-1219 | d1242b8f9e | BESOIN C1 (fix:v2_ueberwachung_datum_1219, patch Überwachung) |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
