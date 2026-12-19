@@ -14,6 +14,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { V2_OHNE_MARKE, OHNE_CSS, OHNE_REGELN, NEU_OMBRE, ohneDazu, ohneMarkeAn } from "../ohneMarke1219.js";
@@ -184,25 +185,39 @@ describe("③ contre-épreuves", () => {
   });
 });
 
-// ④ UN seul point de décision : liste FERMÉE des fichiers qui posent NeuMarke ; aucun ne connaît la clé ; le total est celui du relevé.
-const USAGES = Object.freeze({
-  "../../anschluss/EchtAnsicht.jsx": 5, "../../anschluss/Fortschritt.jsx": 1, "../V2Dossier.jsx": 1, "../V2Krise.jsx": 3, "../V2LageKopf.jsx": 1,
-  "../V2Selbst.jsx": 1, "../V2Vergleich.jsx": 1, "../V2WochenplanBand.jsx": 1, "../ergebnis/V2Ergebniskontrolle.jsx": 1, "../krise/Krise1640.jsx": 2,
-  "../krise/KriseBelastung.jsx": 1, "../krise/KriseChronik.jsx": 1, "../lage/V2LageVoll.jsx": 1, "../libellen/LibellZeile.jsx": 1, "../mz/V2MeinZwilling.jsx": 1,
-  "../selbst/SelbstFaelle.jsx": 1, "../stadt/V2StadtSchicht.jsx": 1, "../terrain/V2TerrainLeitung.jsx": 1, "../terrain/V2TerrainMa.jsx": 1,
-  "../ueberwachung/V2Ueberwachung.jsx": 1, "../zwilling/V2Zwilling.jsx": 4, "../zwilling/kriseFinition.jsx": 1,
-});
+// ④ UN seul point de décision, CALCULÉ (aucune liste de fichiers ni total figés) : les NOMS viennent de `git ls-files -- src <pathspec>`
+//    (positif de 1er niveau, règle n°50), puis le contenu des fichiers de code est lu ; la liste de ceux qui parlent de la clé doit être
+//    EXACTEMENT {Teile.jsx, ohneMarke1219.js} + les bancs de ce lot (+ le banc ⑤ de K-CSS, qui vérifie l'ordre). Un fichier de plus → ROUGE.
+const WURZEL = path.resolve(__dirname, "../../../../..");
+const PFADSPEC = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,glob)**/lohnPruefung.js"];   // pathspec de contenu (n°50)
+const PAIE_NAME = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$/i;
+const SCHLUESSEL = /ohneMarke1219|ohne_marke_1219|ohneMarkeAn|V2_OHNE_MARKE|OHNE_REGELN|OHNE_CSS|ohneDazu\(\)/;
+const ERLAUBT_BASIS = ["src/modules/v2/ansicht/Teile.jsx", "src/modules/v2/ansicht/ohneMarke1219.js", "src/modules/v2/ansicht/__tests__/ohne-marke-1219.test.jsx", "src/modules/v2/ansicht/__tests__/ohne-marke-portee-1219-chromium.test.js"];
+const ERLAUBT_OPTIONAL = ["src/modules/v2/ansicht/__tests__/feinschliff-1219.test.jsx"];   // K-CSS ⑤ : l'ordre feinDazu() < ohneDazu()
+export function codeNamen() {
+  const namen = execFileSync("git", ["ls-files", "-z", "--", "src", ...PFADSPEC], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
+  if (namen.length < 100) throw new Error("NON PROUVÉ : liste de noms trop courte");
+  if (namen.some((n) => PAIE_NAME.test(n))) throw new Error("NON PROUVÉ : un nom de paie est sorti de ls-files");
+  return namen.filter((n) => /\.(jsx?|mjs|cjs)$/.test(n));
+}
+export const mitSchluessel = (namen, lesen) => namen.filter((n) => SCHLUESSEL.test(lesen(n)));
 describe("④ un seul point de décision (Teile.jsx / ohneMarke1219.js)", () => {
-  it("chaque usage de <NeuMarke /> est nu, aucun écran ne lit la clé ; total = 32 ; chaque carte « neu » est précédée d'un V2Stil dans son arbre", () => {
-    let total = 0;
-    for (const [rel, soll] of Object.entries(USAGES)) {
-      const q = fs.readFileSync(path.resolve(__dirname, rel), "utf8");
-      expect(q.split("<NeuMarke />").length - 1).toBe(soll); total += soll;
-      expect(q).not.toMatch(/ohneMarke|ohne_marke|OHNE_MARKE|ohneDazu/);
-      expect(q.split("NeuMarke").length - 1).toBe(soll + 1);   // l'import + les usages ; jamais un autre emploi (prop, condition, wrapper)
-    }
-    expect(total).toBe(32);
+  it("les fichiers qui parlent de la clé = Teile.jsx, ohneMarke1219.js et les bancs, rien d'autre ; chaque écran qui pose NeuMarke ne la connaît pas", () => {
+    const namen = codeNamen();
+    const treffer = mitSchluessel(namen, (n) => fs.readFileSync(path.join(WURZEL, n), "utf8"));
+    for (const n of ERLAUBT_BASIS) expect(treffer).toContain(n);
+    expect(treffer.filter((n) => !ERLAUBT_BASIS.includes(n) && !ERLAUBT_OPTIONAL.includes(n))).toEqual([]);
     const teile = fs.readFileSync(TEILE, "utf8");
     expect(teile.split("ohneMarkeAn()").length - 1).toBe(1);
+    // les écrans qui posent <NeuMarke /> existent (le calcul n'est pas vide) et ne sont pas dans la liste de la clé
+    const nutzer = namen.filter((n) => n.startsWith("src/modules/v2/") && !n.includes("__tests__") && fs.readFileSync(path.join(WURZEL, n), "utf8").includes("<NeuMarke />"));
+    expect(nutzer.length).toBeGreaterThan(10);
+    for (const n of nutzer) expect(treffer).not.toContain(n);
+  });
+  it("contre-épreuve : un fichier de plus qui lit la clé est vu (ROUGE)", () => {
+    const namen = ["src/a.js", "src/modules/v2/ansicht/Teile.jsx", "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"];
+    const quellen = { "src/a.js": "x", "src/modules/v2/ansicht/Teile.jsx": "ohneMarkeAn()", "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx": "if (schalterAn(\"css:v2_ohne_marke_1219\")) return null;" };
+    const t = mitSchluessel(namen, (n) => quellen[n]);
+    expect(t.filter((n) => !ERLAUBT_BASIS.includes(n) && !ERLAUBT_OPTIONAL.includes(n))).toEqual(["src/modules/v2/ansicht/zwilling/V2Zwilling.jsx"]);
   });
 });
