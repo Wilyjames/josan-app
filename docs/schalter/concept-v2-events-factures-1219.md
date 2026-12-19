@@ -4,7 +4,7 @@
 
 **Profil** : Rechnung — Chefin, Statistiker, Projektmanager (nur Geld-Profile) ; Auftrag geändert — Chefin, Einsatzleiter, Projektmanager, Fahrgemeinschaft, Unterkunft, LNB. Mitarbeiter und Lohn sehen nichts.
 
-**Empfehlung: an.** Lecture seule, aucun envoi : l'allumer ne fait que rendre lisibles deux lignes du catalogue §12.1 qui n'avaient aucun lecteur.
+**Empfehlung: aus** — reste OFF (règle du plan 1217, PROMPT-COMPTE-3 §5 « Restent OFF : … events_factures » ; contrôle B-21, COORD3 19.12, K-FICHES). Ce qu'elle ferait si le Chef la demande : lecture seule, aucun envoi, deux lignes du catalogue §12.1 rendues lisibles.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucune frist, aucune escalade, aucun rappel, aucune écriture : les événements portent `frist: null`
 (propagation/voreinstellung.js, liste `MANUELL`, contient déjà `rechnung` et `auftrag_geaendert`). Projekte, Aufträge, Nachträge et Rechnungen
