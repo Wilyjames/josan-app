@@ -28,6 +28,6 @@ Lue par `src/modules/v2/propagation/audit12.js` (`audit12An(readFrom)`). Aucune 
 escalade automatique. Aucun montant n'entre ni ne sort ; aucun motif d'absence (santé → « Schicht ohne Besetzung »), aucune ville.
 
 **Rückweg** : clé absente ou ≠ "an" → `signaleNachAudit12` rend exactement `signaleBilden` ; aucun fichier de l'app n'importe
-`audit12.js` (prouvé par le banc). Retrait complet : supprimer `src/modules/v2/propagation/audit12.js` et son banc.
+`audit12.js` (prouvé par le banc) : app identique à l'octet. En base : rien n'est écrit, aucune migration (`audit12.js` n'appelle ni supabase ni rpc) — rien ne reste. Retrait complet : supprimer `src/modules/v2/propagation/audit12.js` et son banc.
 
 **Banc** : `src/modules/v2/propagation/__tests__/audit12-1219.test.js` (UTC + Europe/Berlin).
