@@ -197,7 +197,7 @@ try { await (0, eval)("(fs, P) => " + OPS[process.argv[2]])(fs, process.argv[3])
   afterAll(() => {
     // effacement SANS listage : fichiers connus (créés ici ou copiés depuis le parent NEUTRE), puis rmdir non récursif
     const kopien = ["cpSync", "cpCb", "promisesCp"].flatMap((k) => [E, N].map((d) => `${d}-kopie-${k}`));
-    for (const k of kopien) for (const f of ["n.txt", "sub/b.txt"]) { try { fs.unlinkSync(path.join(k, f)); } catch { /* absent */ } }
+    for (const k of kopien) for (const f of ["n.txt", "sub/b.txt", "xLohnDir/a.txt"]) { try { fs.unlinkSync(path.join(k, f)); } catch { /* absent */ } }
     for (const k of kopien) { for (const d of ["sub", "xLohnDir", ""]) { try { fs.rmdirSync(path.join(k, d)); } catch { /* absent */ } } }
     for (const p of angelegt) { try { fs.unlinkSync(p); } catch { /* */ } }
     for (const d of [path.join(E, "xLohnDir"), E, path.join(N, "sub"), N, R]) { try { fs.rmdirSync(d); } catch { /* */ } }
