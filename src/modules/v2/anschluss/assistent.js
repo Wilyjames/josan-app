@@ -62,7 +62,7 @@ export function v2Antworten(p = {}, welt = {}) {
   if (!typ && istEinstellenFrage(p.text || "")) return einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze });   // les six types du tableau 15.3 d'abord
   if (typ && typ.typ === "investition") {
     const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten;
-    zeilen.push({ text: `Mit Verstärkung je offenem Posten: Posten besetzt ${p0.posten} → ${p1.posten} (Kopie, Kosten nicht gemessen)`, ziel: PLAN });
+    zeilen.push({ text: `Mit Verstärkung je offenem Posten: Posten besetzt ${p0.posten} → ${p1.posten} ${ohneKopieWort() ? "(angenommen, nichts gespeichert, Kosten nicht gemessen)" : "(Kopie, Kosten nicht gemessen)"}`, ziel: PLAN });   // HOTFIX7b : même règle que l'einstellen
   }
   const kopf = v.length
     ? `Diese Woche: ${v.length} Schichten · ${offen.length} nicht möglich · ${zuBest.length} zu bestätigen · ${doppelt.length} Doppelbelegung${doppelt.length === 1 ? "" : "en"}.`
