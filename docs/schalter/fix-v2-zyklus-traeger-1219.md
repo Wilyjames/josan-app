@@ -31,3 +31,6 @@ en base par ce fichier ; retrait complet : retirer `opts` et les trois constante
 
 **Banc** : `src/modules/v2/propagation/__tests__/zyklus-traeger-1219.test.js` (UTC + Europe/Berlin ; rouge 4/6 sur la tête
 `f07082ce10`, vert 6/6 avec le correctif).
+
+## Valeurs par défaut
+Aucune valeur à régler (voir « Empfehlung » ci-dessus).
