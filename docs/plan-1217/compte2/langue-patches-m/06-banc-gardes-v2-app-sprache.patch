@@ -1,0 +1,102 @@
+From 2700be38b3b1684be7fca5c57980a437458dea97 Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 02:23:31 +0100
+Subject: [PATCH] langue-patches/06 (I60, pose m) : ecrans-echt-1218,
+ terrain-1218, warum-1218 comparent App.jsx sans le seul texte de langue de 04
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Avec 04+05 sur la pose m, ces trois gardes V2 (« App.jsx = leur base, à l'octet ») passaient au rouge : 05 ne couvrait
+que six bancs. ohneSprache1219 (rueckbau.js) rend les dix lignes de 04 telles qu'avant, chacune présente UNE fois ;
+le reste d'App.jsx reste comparé à l'octet. Aucune assertion retirée.
+---
+ src/__tests__/hotfix-wochenplan-1215/rueckbau.js         | 9 +++++++++
+ .../v2/anschluss/__tests__/ecrans-echt-1218.test.jsx     | 3 ++-
+ .../v2/ansicht/terrain/__tests__/terrain-1218.test.jsx   | 3 ++-
+ .../v2/ansicht/warum/__tests__/warum-1218.test.jsx       | 3 ++-
+ 4 files changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/src/__tests__/hotfix-wochenplan-1215/rueckbau.js b/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
+index ecc6033c6e..9c4df36af2 100644
+--- a/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
++++ b/src/__tests__/hotfix-wochenplan-1215/rueckbau.js
+@@ -49,3 +49,12 @@ export const RUECKBAU_SPRACHE_1219 = [
+   ["      details:tt(\"Der Nachweis geht zurück auf „eingereicht“. Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf.\"),",
+     "      details:tt(\"Der Nachweis geht zurück auf « eingereicht ». Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf.\"),"],   // l.14481
+ ];
++
++/** C2-PATCHS-EN-CHAINE-M (I60) — langue-patches/06 : pour les bancs V2 dont la base porte déjà les compléments de 1215
++ *  (ecrans-echt-1218, terrain-1218, warum-1218) : App.jsx SANS le seul texte de langue de 04 ; le reste à l'octet. */
++export function ohneSprache1219(rel, text) {
++  if (!/src\/legacy\/App\.jsx$/.test(String(rel))) return text;
++  let t = String(text);
++  for (const [neu, alt] of RUECKBAU_SPRACHE_1219) if (t.split(neu).length === 2) t = t.replace(neu, alt);
++  return t;
++}
+diff --git a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+index f78d105592..6c8d27e12e 100644
+--- a/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
++++ b/src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx
+@@ -29,6 +29,7 @@ import { KOPIE_SATZ } from "../../ansicht/tranche172.js";
+ import { reinheit } from "../../kern/__tests__/reinheit.js";
+ import { echtStand, echtWoche } from "./_echtWelt.js";
+ import { alsProfil } from "./_rechte.js";
++import { ohneSprache1219 } from "../../../../__tests__/hotfix-wochenplan-1215/rueckbau.js";   // langue-patches/06 (I60) : App.jsx comparé sans le texte de langue de 04, le reste à l'octet
+ alsProfil("einsatzleiter");   // LOT 4e : les vues réelles passent par le filtre de droits du profil courant
+ 
+ const WURZEL = path.resolve(__dirname, "../../../../..");
+@@ -209,7 +210,7 @@ describe("⑤ gardes", () => {
+   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
+     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
+-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : lies(p)) === basis(p) ? "" : `${p} modifié`).toBe("");
++      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect((p.endsWith("leitstand/Leitstand.jsx") ? ohneErgaenzungen(lies(p)) : ohneSprache1219(p, lies(p))) === basis(p) ? "" : `${p} modifié`).toBe("");
+   });
+   it("anschluss : textes (pas de <select>, pas de px hors 1px, « Std. » jamais « h ») ; aucune paie ni supabase", () => {
+     for (const f of ["EchtAnsicht.jsx", "QuellenBand.jsx", "echt.js", "appStand.js"]) {
+diff --git a/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx b/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx
+index 9269112eb0..c3f64ffbf1 100644
+--- a/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx
++++ b/src/modules/v2/ansicht/terrain/__tests__/terrain-1218.test.jsx
+@@ -31,6 +31,7 @@ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+ const BASIS = "76c59a76b5";   // reprise/pose-1217-k au départ de la fenêtre
+ const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+ import { leitstandOhneErgaenzungen as ohneErgaenzungen } from "../../../__tests__/_leitstandErgaenzungen.js";   // arbitrage COORD 21:55 : UNE liste nommée des compléments permis de Leitstand.jsx (MZ-A, QUELLEN-L4, …) ; un complément inconnu reste et fait tomber la garde
++import { ohneSprache1219 } from "../../../../../__tests__/hotfix-wochenplan-1215/rueckbau.js";   // langue-patches/06 (I60) : App.jsx comparé sans le texte de langue de 04, le reste à l'octet
+ const WC = (s) => s.split("\n").length;
+ const karte = (k) => schalterLeserSetzen(() => k);
+ afterEach(() => schalterLeserSetzen(null));
+@@ -239,7 +240,7 @@ describe("⑤ gardes", () => {
+   it("hôtes : une ligne existante complétée, aucune ligne ajoutée", () => {
+     for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
+     expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));
+-    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(lies(p), p).toBe(basis(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
++    for (const p of ["src/legacy/App.jsx", "src/components/AssistentFrage.jsx"]) { try { expect(ohneSprache1219(p, lies(p)), p).toBe(basis(p)); } catch (e) { if (!/ENOENT|exists on disk/.test(String(e))) throw e; } }
+   });
+   it("aucune écriture, aucun envoi, aucune notification, aucune affectation ; aucune paie, aucun supabase", () => {
+     for (const p of dateien) {
+diff --git a/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx b/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
+index 9fdeac299a..bc38840feb 100644
+--- a/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
++++ b/src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx
+@@ -28,6 +28,7 @@ import { V2LageKopf } from "../../V2LageKopf.jsx";
+ import { V2Dossier } from "../../V2Dossier.jsx";
+ import { echteVerdikte } from "../../../anschluss/echt.js";
+ import { echtStand } from "../../../anschluss/__tests__/_echtWelt.js";
++import { ohneSprache1219 } from "../../../../../__tests__/hotfix-wochenplan-1215/rueckbau.js";   // langue-patches/06 (I60) : App.jsx comparé sans le texte de langue de 04, le reste à l'octet
+ 
+ const WURZEL = path.resolve(__dirname, "../../../../../..");
+ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+@@ -156,7 +157,7 @@ describe("⑥ gardes", () => {
+   it("App.jsx, AssistentFrage.jsx, fichiers épinglés : identiques à la base", () => {
+     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
+-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === alt(p) ? "" : `${p} modifié`).toBe("");
++      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(ohneSprache1219(p, lies(p)) === alt(p) ? "" : `${p} modifié`).toBe("");
+   });
+   it("warum/ : aucun import supabase, zustand ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
+     const dir = path.join(WURZEL, "src/modules/v2/ansicht/warum");
+-- 
+2.43.0
+

@@ -1,0 +1,40 @@
+// I60 (banc JETABLE, non livré) — chaîne pglite aller → inverse → aller des migrations posées sur la pose m :
+// 20261218540300 (DOSSIER, F45) puis 20261219506200…506204 (C2-PATCHS-SQL 01–05).
+// S0 = schéma à la migration précédente ; aller → S1 ; inverses en ordre inverse → doit redonner S0 ; aller → doit redonner S1.
+// Comparaison : empreinte md5 de chaque définition de fonction (public) et de chaque déclencheur. Données : aucune.
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it, expect, beforeAll } from "vitest";
+import { weltAufbauen } from "../m2-s-droits/_welt.js";
+import { spielen } from "../bugs947/l15/_pglite-dekor.js";
+
+const MIGS = ["20261218540300_v2_ticks_datum_sicher.sql", "20261219506200_v2_dossier_grund.sql",
+  "20261219506201_v2_r10_schicht_offen_schliessen.sql", "20261219506202_v2_l2_konflikt_gedeckt.sql",
+  "20261219506203_v2_ueberwachung_puls_gruppen.sql", "20261219506204_v2_signal_marken_serverzeit.sql"];
+const inv = (f) => path.join(process.cwd(), "supabase/rollback", f.replace(/\.sql$/, "_inverse.sql"));
+let db;
+const bild = async () => {
+  const f = (await db.query(`select p.oid::regprocedure::text n, md5(pg_get_functiondef(p.oid)) d from pg_proc p
+    join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.prokind = 'f'`)).rows;
+  const t = (await db.query(`select tgrelid::regclass::text || '.' || tgname n, md5(pg_get_triggerdef(oid)) d from pg_trigger where not tgisinternal`)).rows;
+  return Object.fromEntries([...f, ...t].map((r) => [r.n, r.d]));
+};
+const diff = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).sort();
+let S0, S1;
+
+describe("I60 · chaîne aller → inverse → aller (540300 + 506200…506204)", () => {
+  beforeAll(async () => { db = await weltAufbauen({ bis: "20261218540299" }); S0 = await bild(); }, 600_000);
+  it("aller : les 6 migrations passent, et changent des fonctions", async () => {
+    for (const f of MIGS) await spielen(db, f);
+    S1 = await bild();
+    expect(diff(S0, S1).length).toBeGreaterThan(0);
+  }, 120_000);
+  it("inverse (ordre inverse) : chaque inverse passe et le schéma redevient S0", async () => {
+    for (const f of [...MIGS].reverse()) await db.exec(fs.readFileSync(inv(f), "utf8"));
+    expect(diff(S0, await bild())).toEqual([]);
+  }, 120_000);
+  it("aller à nouveau : le schéma redevient S1", async () => {
+    for (const f of MIGS) await spielen(db, f);
+    expect(diff(S1, await bild())).toEqual([]);
+  }, 120_000);
+});

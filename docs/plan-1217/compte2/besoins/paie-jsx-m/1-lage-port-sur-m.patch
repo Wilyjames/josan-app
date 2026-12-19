@@ -1,0 +1,147 @@
+From 1d19712c15e0037e46c8abe2eea70df7d21aaebf Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 01:39:17 +0100
+Subject: [PATCH] =?UTF-8?q?essai=20cha=C3=AEne=20m=20:=201-lage-port=20(va?=
+ =?UTF-8?q?riante=20m=20:=20sans=20montages-c2-1219,=20import=20V2LageKopf?=
+ =?UTF-8?q?=20l.12=20pos=C3=A9=20=C3=A0=20la=20main)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/lib/lageRechnenPort.js                    | 19 ++++++
+ src/modules/v2/ansicht/V2LageKopf.jsx         |  2 +-
+ src/modules/v2/ansicht/lage/V2LageVoll.jsx    |  2 +-
+ .../lage-rechnen-gleich-1219.test.jsx         | 58 +++++++++++++++++++
+ .../zwillingRegler/leitstandPremium/modell.js |  1 +
+ 5 files changed, 80 insertions(+), 2 deletions(-)
+ create mode 100644 src/lib/lageRechnenPort.js
+ create mode 100644 src/modules/v2/ansicht/lage/__tests__/lage-rechnen-gleich-1219.test.jsx
+
+diff --git a/src/lib/lageRechnenPort.js b/src/lib/lageRechnenPort.js
+new file mode 100644
+index 0000000000..7067bec961
+--- /dev/null
++++ b/src/lib/lageRechnenPort.js
+@@ -0,0 +1,19 @@
++// ============================================================
++//  C2-PAIE-JSX (compte 2, I40) · LANGSAM-C1 P6 — le calcul de la Lage, passé aux écrans V2 SANS chaîne d'import vers la paie.
++//  `leitstandPremium/modell.js` (compte 1) s'inscrit ici en se chargeant ; V2LageKopf.jsx et V2LageVoll.jsx importent
++//  `leitstandRechnen` de CE fichier (même nom, même signature) au lieu de modell.js, dont la chaîne atteint src/lib/woche.js.
++//  Dans l'app, modell.js est déjà chargé par l'hôte (Leitstand → LeitstandPremium) avant le rendu de la Lage :
++//  même fonction, mêmes arguments, même sortie (banc lage-rechnen-gleich-1219).
++//  Non inscrit (banc qui monte l'écran seul) : lève → l'écran attrape et rend `null`, comme un calcul en échec.
++//  Pur : aucun import.
++// ============================================================
++let rechner = null;
++
++/** Inscrit le calcul (appelé par leitstandPremium/modell.js). Une valeur qui n'est pas une fonction efface. */
++export function leitstandRechnenSetzen(f) { rechner = typeof f === "function" ? f : null; }
++
++/** Même signature que leitstandPremium/modell.js#leitstandRechnen. */
++export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") {
++  if (!rechner) throw new Error("Lage: Berechnung nicht geladen");
++  return rechner(daten, faelle, heute, zeitraum);
++}
+diff --git a/src/modules/v2/ansicht/V2LageKopf.jsx b/src/modules/v2/ansicht/V2LageKopf.jsx
+index 0a5e073538..55a0f823a3 100644
+--- a/src/modules/v2/ansicht/V2LageKopf.jsx
++++ b/src/modules/v2/ansicht/V2LageKopf.jsx
+@@ -9,7 +9,7 @@
+ // ============================================================
+ import { useMemo, useState } from "react";
+ import { tt } from "../../../i18n.js";
+-import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";
++import { leitstandRechnen } from "../../../lib/lageRechnenPort.js";   /* C2-PAIE-JSX (I40) : le calcul inscrit par leitstandPremium/modell.js, sans chaîne d'import vers la paie */
+ import { v2LageAn, v2DossierAn } from "./schalter.js";
+ import { lageKopf } from "./lageKopf.js";
+ import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index baff3ffd88..25b8241288 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -9,7 +9,7 @@
+ // ============================================================
+ import { useMemo, useState } from "react";
+ import { tt } from "../../../../i18n.js";
+-import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
++import { leitstandRechnen } from "../../../../lib/lageRechnenPort.js";   /* C2-PAIE-JSX (I40) : le calcul inscrit par leitstandPremium/modell.js, sans chaîne d'import vers la paie */
+ import { lageKopf } from "../lageKopf.js";
+ import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx";
+ import { V2Dossier } from "../V2Dossier.jsx";
+diff --git a/src/modules/v2/ansicht/lage/__tests__/lage-rechnen-gleich-1219.test.jsx b/src/modules/v2/ansicht/lage/__tests__/lage-rechnen-gleich-1219.test.jsx
+new file mode 100644
+index 0000000000..c444518de7
+--- /dev/null
++++ b/src/modules/v2/ansicht/lage/__tests__/lage-rechnen-gleich-1219.test.jsx
+@@ -0,0 +1,58 @@
++// C2-PAIE-JSX (I40) · banc d'ÉGALITÉ du patch Lage (LANGSAM-C1 P6) : V2LageKopf et V2LageVoll n'importent plus
++// leitstandPremium/modell.js ; ils lisent le même calcul par src/lib/lageRechnenPort.js, où modell.js s'inscrit en se
++// chargeant. La sortie ne change pas : les empreintes ci-dessous ont été relevées sur origin/reprise/c2-integration-1219
++// @ 3fe2e0148c (code d'AVANT) avec ce même fichier, puis retrouvées à l'identique sur le code d'APRÈS.
++// Ce banc (__tests__) exécute le calcul de la Lage ; il n'ouvre aucun fichier de paie et n'en importe aucun directement.
++import { describe, it, expect, afterEach } from "vitest";
++import { createHash } from "node:crypto";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
++import { V2_LAGE_VOLL } from "../schalter.js";
++import { V2LageKopf } from "../../V2LageKopf.jsx";
++import { V2LageVoll } from "../V2LageVoll.jsx";
++import { V2_ECRAN_LAGE } from "../../schalter.js";
++import { leitstandRechnen } from "../../../../zwillingRegler/leitstandPremium/modell.js";
++import * as W from "../../../../zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
++import { daten } from "../../../../zwillingRegler/__tests__/kette-im-leitstand-1214.welt.js";
++
++afterEach(() => schalterLeserSetzen(null));
++const karte = (k) => schalterLeserSetzen(() => k);
++const sha = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
++const P = () => ({ daten: daten(), faelle: [], heute: W.HEUTE, onGehZu: () => {} });
++
++// Empreintes d'AVANT — variante pose m (I60) : relevées sur pose-1218-m e1543740a3 + A–D + langue 01 (APRÈS F01, qui change le texte de la Lage), SANS le port (UTC et Berlin) ; sur c2-integration elles valaient 0f1f64a5…/bdc9f933….
++const VORHER = {
++  kopf_voll_an: "4edcf6a8c2103ac7",
++  kopf_voll_aus: "f455ad24fc9b5610",
++  voll_direkt: "4edcf6a8c2103ac7",
++};
++
++describe("Lage · même sortie par le port lageRechnenPort (patch C2-PAIE-JSX)", () => {
++  it("le calcul a bien des chiffres (sinon l'égalité ne prouverait rien)", () => {
++    const x = leitstandRechnen(daten(), [], W.HEUTE, "woche");
++    expect(x && x.kette && Array.isArray(x.kette.glieder) && x.kette.glieder.length).toBeGreaterThan(0);
++  });
++  it("V2LageKopf, lage AN + lage_voll AN : HTML identique à l'octet", () => {
++    karte({ [V2_ECRAN_LAGE]: "an", [V2_LAGE_VOLL]: "an" });
++    const html = r(h(V2LageKopf, P()));
++    expect(html).toContain('data-anker="v2.lage.voll"');
++    expect(sha(html)).toBe(VORHER.kopf_voll_an);
++  });
++  it("V2LageKopf, lage AN + lage_voll AUS (le haut de Lage) : HTML identique à l'octet", () => {
++    karte({ [V2_ECRAN_LAGE]: "an" });
++    const html = r(h(V2LageKopf, P()));
++    expect(html).toContain('data-anker="v2.lage.kopf"');
++    expect(sha(html)).toBe(VORHER.kopf_voll_aus);
++  });
++  it("les chiffres comptent : sans données (daten null), l'empreinte est autre", () => {
++    karte({ [V2_ECRAN_LAGE]: "an", [V2_LAGE_VOLL]: "an" });
++    expect(sha(r(h(V2LageKopf, { ...P(), daten: null })))).not.toBe(VORHER.kopf_voll_an);
++    karte({ [V2_ECRAN_LAGE]: "an" });
++    expect(sha(r(h(V2LageKopf, { ...P(), daten: null })))).not.toBe(VORHER.kopf_voll_aus);
++  });
++  it("V2LageVoll monté seul : HTML identique à l'octet", () => {
++    karte({ [V2_ECRAN_LAGE]: "an", [V2_LAGE_VOLL]: "an" });
++    expect(sha(r(h(V2LageVoll, P())))).toBe(VORHER.voll_direkt);
++  });
++});
+diff --git a/src/modules/zwillingRegler/leitstandPremium/modell.js b/src/modules/zwillingRegler/leitstandPremium/modell.js
+index fd583a5723..eb6d519ffc 100644
+--- a/src/modules/zwillingRegler/leitstandPremium/modell.js
++++ b/src/modules/zwillingRegler/leitstandPremium/modell.js
+@@ -51,3 +51,4 @@ export function heldSatz(r) {
+   }
+   return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null, ...("engpassLuecke" in k ? { nachSoll: true, unterSoll: k.engpassLuecke } : {}) };   // Q1 #47 : clé AN seulement
+ }
++import { leitstandRechnenSetzen } from "../../../lib/lageRechnenPort.js"; leitstandRechnenSetzen(leitstandRechnen);   /* C2-PAIE-JSX (I40) : la Lage V2 lit ce calcul par le port, sans importer ce fichier */
+-- 
+2.43.0
+
