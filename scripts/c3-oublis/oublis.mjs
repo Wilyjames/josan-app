@@ -28,10 +28,11 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|(^|\/)LohnAusgleichHinweis\.jsx$|(^|\/)LohnkostenAblage\.jsx$|(^|\/)docs\/schalter\/lohn-|(^|\/)src\/styles\/refonte\/lohn\.js$|(^|\/)dist\/.*lohn/i;
-export const estPaie = (p) => PAIE_NAME.test(String(p)) || /(^|\/)lohn/i.test(String(p));
+// 12:06Z (COORD2) : /lohn/i sur le CHEMIN ENTIER (lohn au milieu du nom compris : austrittLohnGlocke.js, *-lohn-*.md, …_lohn_rollen.sql)
+export const estPaie = (p) => PAIE_NAME.test(String(p)) || /lohn/i.test(String(p));
 
 export const EXCLUSIONS = [
-  ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
+  ":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js",
   ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js",
   ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase,glob)**/LohnAusgleichHinweis.jsx",
   ":(exclude,icase,glob)**/LohnkostenAblage.jsx", ":(exclude,icase,glob)docs/schalter/lohn-*", ":(exclude,icase,glob)dist/*lohn*",

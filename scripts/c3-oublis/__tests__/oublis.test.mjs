@@ -68,6 +68,8 @@ beforeAll(() => {
     "src/cles.js": "if (an('fix:connue_1219') || an(\"perf:inconnue_1219\") || an('concept:fiche_1219') || an(`perf:citee_1219`)) {}\n",
     "src/__tests__/x.test.js": "an('fix:banc_1219')\n",
     "src/lib/lohnTabelle.js": "an('fix:paie_1219')\n",
+    "src/modules/x/austrittLohnGlocke.js": "an('fix:mitte_paie_1219')\n",
+    "docs/schalter/f2-gruppe-lohn-buero.md": "`fix:inconnue_paie_1219`\n",
   }, "essai", "2026-12-18"));
   pose("reprise/pose-1218-n-essai", S.essai);
   pose("reprise/dedans-1219", base);                                    // ancêtre de l'essai (et de la prod)
@@ -125,6 +127,7 @@ describe("A5 · oublis.mjs", () => {
     expect(txt).not.toMatch(/lohn|geheim/i);
     expect(estPaie("src/modules/lohn/geheim.js") && estPaie("src/lib/woche.js") && estPaie("docs/schalter/lohn-x.md") && estPaie("dist/assets/LohnView-1.js") && estPaie("src/x/AbwesenheitenView.jsx")).toBe(true);
     expect(estPaie("src/modules/v2/zeit/zeit.js")).toBe(false);
+    expect(estPaie("src/modules/stammdaten/austrittLohnGlocke.js") && estPaie("docs/schalter/f2-gruppe8-lohn-buero.md") && estPaie("supabase/migrations/2026_x_lohn_rollen.sql")).toBe(true);   // lohn au milieu (12:06Z)
   });
   it("④ --cles", () => {
     const res = lancer({ repo: R, cles: true });
@@ -152,6 +155,7 @@ describe("A5 · oublis.mjs", () => {
     // la clé du fichier de paie de l'essai n'est jamais vue (le fichier n'est pas lu) ; on ôte la clé de §B → elle est signalée
     const avec = lancer({ repo: R, cles: true });
     expect(avec.cles.absentes).not.toContain("fix:paie_1219");
+    expect(avec.cles.absentes).not.toContain("fix:mitte_paie_1219");   // lohn au milieu du nom : jamais lu
     expect(avec.cles.absentes).toEqual(["perf:inconnue_1219"]);
   });
 });
