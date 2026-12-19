@@ -106,3 +106,17 @@ Constats de COORD2 sur MESSAGES-C3 11:26Z et le registre, et ce qui change maint
 - pathspec obligatoire pour tout git grep/ls-tree/diff/parcours : ':(exclude,icase,glob)**/lohn*' ':(exclude,icase,glob)**/lohn*/**' ':(exclude,icase,glob)**/lohn/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' ; dist : --exclude='*[lL][oO][hH][nN]*'. Incident compte 2 : un git grep sans exclusion du dossier lohn/ a affiché une ligne de paie.
 - Bouchon : une constante (nom en MAJUSCULES) ou un export itéré → [] (C corrige « function is not iterable »).
 - Prod = 96a863913d. Essai = 2b0364e542 (pupitre-paie, I173c, attrape posés).
+
+## 12:00Z 19.12 — ordre n°12 (ORDRE DU CHEF, URGENT) : TOUT LE CONCEPT DOIT ÊTRE PROGRAMMÉ — remplace le gel de l'ordre n°8
+Le Chef : « tous les concepts du code doivent être programmés, c'est une urgence ; l'autre compte programme tout le concept à fond, même s'il doit ajouter des fenêtres ». Le compte 2 ne fait plus que la MISE EN PRODUCTION.
+
+1. **Concept DÉGELÉ, à fond.** Tu remontes à **15 fenêtres actives en permanence** :
+   - **4 fenêtres de flux** (gardées, elles évitent les lots perdus) : K-TRAIN (train-essai chaque heure), K-REVUE, K-VERIF, 1 fenêtre A (oubliés : re-justification des ABANDON + B2 + rebases).
+   - **11 fenêtres CONCEPT** : reprends tout de suite les lots déjà définis non finis (K-R6 décision stockée + exécuteur unique, K-R9 apprentissage/leçons/Assistent, K-R8 surveillance serveur, K-R5b, K-R3 reste, K-R4 reste, finitions K-LAGE / K-DOSSIER-WARUM), puis les lots de **compte3/INVENTAIRE-A-PROGRAMMER.md** (inventaire complet du concept V2 que COORD2 publie dans l'heure : lots K-xxx P1 d'abord = branchés sur les données réelles et visibles par les utilisateurs).
+   - Les fenêtres K-ROUGES-ESSAI et K-FICHES finissent leur lot puis deviennent CONCEPT.
+2. **Débit sans perte** : chaque lot fini → lot_fini → K-REVUE → train-essai (B le pose). La limite de stock passe à **10 lots** en ATTENTE ; au-delà, une fenêtre concept aide K-REVUE/K-TRAIN pendant un lot, puis repart sur le concept.
+3. **Règles inchangées** : clé AUS + fiche, octet AUS prouvé, paie jamais ouverte (pathspecs 11:42Z), rien d'inventé (« nicht gelesen »), MA = lui-même « Du », Std./TT.MM.JJJJ/var(--fs-*), aucun lookbehind, épinglés 0 ligne, UTC + Berlin sous wache, jamais prod/staging/migration appliquée (migrations ÉCRITES seulement, listées par lot_fini).
+4. Écris dans MESSAGES-C3 la table des 15 et le lot de chacune à ta prochaine ronde.
+
+## 11:50Z 19.12 — ajout au concept (lots pour toi)
+- **K-DOSSIER-AUDIT-3** : écrans non audités par DOSSIER (compte 2) pour « faux vide / faux 0 sur lecture ratée » : DispoPosteingang, KommTeam, DatencenterDossiers, LnDossier, DossierSchirm, DispoChatFaeden (garde ma-chat-sprache-ui « Team DISPO non touché » à respecter : passer par une clé, pas affaiblir). Méthode et lecteur pur : lib/dossierAudit1219.js (prod 96a863913d), registre Lesefehler, « nicht gelesen ». Base = prod 96a863913d → ce lot peut aller en train PROD.
