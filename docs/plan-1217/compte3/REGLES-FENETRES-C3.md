@@ -113,3 +113,9 @@ Tu écris en français simple. L'app est en allemand.
 
 ## 14:20Z — build factice : grep des hôtes et comparaison de dist
 - Les morceaux de dist issus des fichiers paie sans « lohn » dans leur nom (AbwesenheitenView, vertretungQuelle, lohnPruefung, maLohnSicht, woche) ne doivent être ni lus ni comparés octet pour octet. Exclusions obligatoires : `--exclude='*[lL][oO][hH][nN]*' --exclude='AbwesenheitenView*' --exclude='vertretungQuelle*' --exclude='maLohnSicht*' --exclude='woche*'`. Pour ces morceaux, on compare seulement le nom et la taille. (Constaté par K-MZ-CHUNKS : la commande commune les lisait, sans rien afficher.)
+
+## 14:36Z — complément de l'ordre n°27 (COORD2 14:28Z / 14:35Z)
+- La tête FINALE de la garde paie est reprise/c-paie-scripts-1219e @41fac37b44. Les scripts autorisés (zwilling-fichen-index, messung-schalter-manifest, paie-pfad.mjs, localize-dates.cjs) le sont SEULEMENT sur une branche qui contient 41fac37b44, ou dans l'essai de552e4534 ou plus récent quand COORD2 l'indique, et sous le surveillant de cette version.
+- **welt.mjs reste INTERDIT** (NON PROUVÉ), tout comme `pruefen.mjs --alle`.
+- Ailleurs, rien ne change : les règles 13:58Z et 14:17Z s'appliquent.
+- La liste complète des NON PROUVÉ de C2 est dans docs/plan-1217/etat/C2-ETAT-1219e.md, sur reprise/c-paie-scripts-1219e.
