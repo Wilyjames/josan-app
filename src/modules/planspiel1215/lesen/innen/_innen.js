@@ -201,7 +201,15 @@ export function gestenBauen(ablaeufe, tabelle, objekteVon) {
       gesehen.set(id, g);
     }
   }
-  return [...gesehen.values()].map((g) => ({ ...g, link: g.link || NICHT_GELESEN, fuer: [...g.fuer].sort() }))
+  // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19) : deux gestes du code au même titre ET au même écran (ex. « Fahrgemeinschafts-Vorschlag
+  // ablehnen » : befehle.fahrgemeinschaftAblehnen et fahrgemeinschaft.ablehnen, FgVorschlaege.jsx) ne font qu'UNE ligne pour la
+  // personne — la première garde son gesteId, les autres sont dans `auch`. Les intérieurs seulement (clés planspiel:innen_*, AUS).
+  const eins = new Map();
+  for (const g of [...gesehen.values()].sort((x, y) => x.gesteId.localeCompare(y.gesteId))) {
+    const k = `${g.titel}|${g.link || NICHT_GELESEN}`, v = g.titel ? eins.get(k) : null;
+    if (v) { v.auch.push(g.gesteId); for (const o of g.fuer) v.fuer.add(o); } else eins.set(g.titel ? k : `#${g.gesteId}`, { ...g, fuer: new Set(g.fuer), auch: [] });
+  }
+  return [...eins.values()].map(({ auch, ...g }) => ({ ...g, link: g.link || NICHT_GELESEN, fuer: [...g.fuer].sort(), ...(auch.length ? { auch } : {}) }))
     .sort((x, y) => x.gesteId.localeCompare(y.gesteId));
 }
 

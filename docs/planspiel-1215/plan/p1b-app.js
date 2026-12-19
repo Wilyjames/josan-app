@@ -277,6 +277,9 @@
   // nombre « offen » d'une Bedingung n'est JAMAIS celui du monde factice (daten.json) : seulement le compte LU par le miroir
   // A5 (PL.appBruecke, s'il existe), sinon null — aucun nombre (« liefert », « misst », « nicht gemessen »). AUS : b.offen d'hier.
   PL.ohneFakezahlen = () => { const A = APP(); return !!A && (A.ohneFakezahlen === true || !!(A.lesen && A.lesen.ohneFakezahlen === true)); };   // A.ohneFakezahlen : posée par l'hôte AVANT les lectures
+  // BODEN 1219 (clé fix:planspiel_boden_1219, lue comme TEXT_FIX dans la carte read_from déjà lue par l'hôte : PL_APP._q.karte ;
+  // "an"/"ein" = AN) : les 4 textes du sol passent sur une rue libre (p3-karte.js bodenSetzen). AUS ou hors app : false, rien ne change.
+  PL.bodenFix = () => { try { const A = window.PL_APP, k = A && A._q && A._q.karte, v = k && typeof k === "object" ? k["fix:planspiel_boden_1219"] : null; return v === "an" || v === "ein"; } catch { return false; } };
   PL.bedOffen = (b) => { if (!PL.ohneFakezahlen()) return b.offen; const r = PL.appBruecke ? PL.appBruecke(`bed.${b.key}`) : null; return r && Number.isInteger(r.offen) ? r.offen : null; };
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();

@@ -1,31 +1,23 @@
 # `fix:planspiel_texte_1219` — Planspiel: Texte der Stadt ohne Wiederholung, ohne interne Namen, „nicht gelesen“ statt „keins“ (PLANSPIEL-3, audit visuel 390, 19.12.2026)
 
-**Clé** : `read_from["fix:planspiel_texte_1219"] = "an"` — AUS par défaut (absente). Clé client, sans migration.
-Lue dans la carte `read_from` que l'hôte du Planspiel a déjà lue (`PL_APP._q.karte`) : `docs/planspiel-1215/plan/p1b-app.js` (`TEXT_FIX`),
-`p4-blatt.js`, `p6-seite.js`, assemblés par leur script dans `src/modules/planspiel1215/host/planspiel.gen.js` (fichier généré).
-Aucune ligne dans host/schalter.js, design.js ni dans un fichier épinglé. Fiche écrite le 19.12.2026 par K-FICHES (compte 3) :
-la clé était lue par le code sans fiche (contrôle « clé lue sans registre »). Source : `docs/plan-1217/pose-m/PLANSPIEL-VISUEL-390-CORRECTIFS.md` (§ TEXTE).
+**Clé** : `read_from["fix:planspiel_texte_1219"]` = "an". Livrée AUS (absente). **Empfehlung: an**.
+**Profil** : jedes Büro-Profil mit Planspiel — „Mein Zwilling“, Reiter „Planspiel“ (Stadt, Fiche, Einstellen) und das Inneres eines Elements. Der Mitarbeiter hat kein Planspiel.
+**Rückweg** : clé absente, illisible ou différente de "an" → les textes d'hier, octet pour octet : côté ville, le plan (PLANSPIEL-3, `docs/planspiel-1215/plan/*.js`) garde ses anciens textes ; côté intérieurs, `src/lib/fixPlanspielInnenTexte1219.js` rend le texte reçu tel quel et `InnenAnsicht.jsx` le nom d'hier (bancs `innen-texte-1219` ② AUS, `innen-ansicht` 42/42). Rien ne reste en base : la clé ne fait aucune lecture ni écriture, aucune donnée, aucun stockage, aucune migration. Pour revenir en arrière : mettre la clé à AUS (ou la retirer), sans déploiement.
 
-**Profil** : alle Büro-Profile, die das Planspiel sehen (die Stadt in der App); nur Texte ändern sich, keine Zahlen, keine Rechte. Ein Mitarbeiter hat kein Planspiel.
+**Pourquoi** : relevés visuels du 19.12 (PLANSPIEL-3, VISUEL 1219 et LIVRAISON §B, `scripts/planspiel-1219/visuel-390.mjs --fix --innen`) : des textes de chantier et des noms internes étaient visibles. Règle : un écran dit un vrai nom lu, sinon il se tait.
 
-## Ce que la clé ouvre (PLANSPIEL-VISUEL-390-CORRECTIFS.md, § TEXTE)
-- un complément identique au titre n'est plus répété (« Arbeitsunfall · Arbeitsunfall ») ;
-- les lignes en double n'apparaissent qu'une fois (Überblick, Läuft) ;
-- « keins / keine » devient « nicht gelesen » (Mein Platz) ;
-- noms internes dans Einstellen (« MA1 · … », « Regel 10 · … ») : le code d'un Ablauf ou d'un Signal prend son nom allemand LU
-  (`lesen.ablaeufe` / `lesen.signale`) ; sans nom lu, la ligne est masquée ;
-- « Hier gestellt · 449 » devient « 449 Einstellungen an diesem Element ».
-Banc : `src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js` ② ; mesure `scripts/planspiel-1219/visuel-390.mjs --fix`
-(texte interne 288 → 40 vues, PLANSPIEL-VISUEL-390-ZAHLEN.md).
+**Ce que fait la clé** :
+- Ville / Fiche / Einstellen (PLANSPIEL-3, VISUEL 1219) : titre répété, doublons, « keins/keine » → « nicht gelesen », noms internes d'Einstellen → nom LU sinon masqués, deux lieux du même nom portent leur famille. Détail : `docs/plan-1217/pose-m/PLANSPIEL-VISUEL-390-CORRECTIFS.md`.
+- Intérieurs (PLANSPIEL-2, TEXTE 1219) : l'état d'une maison du Zwilling « läuft im Code » → « in Betrieb », « noch nicht programmiert » → « geplant » (étiquette seulement ; une phrase de la fiche qui le dit reste du contenu lu) ; un lien vers un intérieur « Kraftstoff (Innen) » → « Kraftstoff » (le nom du domaine) ; domaine sans nom → pas de lien. Une source non lue sans mot allemand (« zzz: nicht gelesen. ») → « Eine weitere Quelle: nicht gelesen. » (jamais une clé de machine à l'écran).
 
-**Rückweg** : clé absente ou ≠ "an" → `TEXT_FIX()` rend faux, les listes et textes passent tels quels : « Clé `fix:planspiel_texte_1219`
-AUS : texte des 96 vues comparées identique à la prod » (PLANSPIEL-VISUEL-390-ZAHLEN.md) — app identique. En base : rien n'est écrit
-(texte seul) ; rien ne reste, rien à défaire.
+**Valeurs par défaut** : aucune valeur à poser (la clé seule ; source : ces lots).
 
-## Valeurs par défaut
-Aucune valeur à régler : les mots (« nicht gelesen », « Einstellungen an diesem Element ») sont fixes dans `p1b-app.js`, `p4-blatt.js`,
-`p6-seite.js` (source : PLANSPIEL-VISUEL-390-CORRECTIFS.md).
+Lohn/Projekte : manuell, auf Wunsch des Chefs (aucun texte de paie n'est montré ni changé).
 
-Lohn/Projekte : manuell, auf Wunsch des Chefs — la clé ne change aucun texte de paie ni de projet et n'en lit aucun.
+**Ce que la clé ne fait PAS** : aucune lecture, aucune écriture, aucun lecteur changé (les modèles sont les mêmes), aucun fichier épinglé touché ; InnenAnsicht.jsx : 5 lignes complétées, aucune ajoutée.
 
-**Empfehlung: an** — texte seul, mesuré (texte interne 288 → 40, AUS identique à la prod), demandé par l'audit visuel 390 ; avec le Planspiel déjà allumé.
+**Fichiers** : intérieurs — `src/lib/fixPlanspielInnenTexte1219.js` (nouveau), `src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx` (import, Zustand, zielName « innen », LinkKnopf, sources non lues) ; ville — voir le rapport de PLANSPIEL-3 ci-dessus.
+
+**Bancs** : `src/modules/planspiel1215/lesen/innen/ansicht/__tests__/innen-texte-1219.test.jsx` (① la clé ; ② AUS = textes d'hier ; ③ AN = aucun texte de chantier dans les intérieurs du Zwilling, nom du domaine sinon rien) ; ville : `src/modules/planspiel1215/host/__tests__/visuel-1219-browser.test.js` (PLANSPIEL-3). ; navigateur : `node scripts/planspiel-1219/innen-ids-1219.mjs` (6 domaines, chefin + einsatzleiter, 390 + 1280, clé AN : 0 id technique visible ; non lancé clé AUS).
+
+**Ordre d'allumage** : après `planspiel:innen_ansicht_1218` et les clés des intérieurs pour la partie intérieurs ; la partie ville n'en dépend pas.

@@ -4,7 +4,7 @@
 //  vérifié. Rien n'est écrit ni envoyé : le bandeau le redit. Monté par ansicht/Teile.jsx (KopieBand, ligne complétée).
 // ============================================================
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { datumDe } from "../ansicht/datum1219.js";   /* fix:v2_r2_datum_1219 (AUS : la valeur inchangée) */
 import { appStand, appStandAbonnieren, appStandZeiten } from "./appStand.js";
 import { echtLesen, echtLesenVorabSchritte, laufBereit } from "./echt.js"; import { laufWorkerAn } from "./laufHintergrund.js";   // PERF-LAUF (clé perf:lauf_worker_1218, AUS)
 import { pflichtQuellen } from "./quellen.js";
@@ -67,7 +67,7 @@ export function QuellenBand() {
   const qs = quellenSicht(q.a.quellen, L);
   return (
     <div className="v2e-kopie" role="note" style={{ flexDirection: "column", alignItems: "flex-start" }} data-v2-quellen="" data-gelesen={q.gelesen ? "ja" : "nein"}>
-      <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? ` · ${quellenZeitVollAn() && v2QuellenZeitAn() ? `${datumText(q.von)} – ${datumText(q.bis)}` : `${q.von} – ${q.bis}`}` : ""}</p>
+      <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? (quellenZeitVollAn() && v2QuellenZeitAn() ? ` · ${datumText(q.von)} – ${datumText(q.bis)}` : datumDe(` · ${q.von} – ${q.bis}`)) : ""}</p>
       {q.gelesen ? null : <p>{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
       {v2QuellenZeitAn() ? (quellenZeitVollAn() ? <QuellenZeitVoll q={q} stand={stand} L={L} anstossen={zusatzAnstossen} /> : <QuellenZeit q={q} stand={stand} L={L} />) : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
