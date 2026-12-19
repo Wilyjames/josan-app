@@ -150,5 +150,16 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 136 | mz-baenke-basis-1219 (banc mz-1218 ⑥ base App.jsx = R7-FIX, 30/30) | 56f43a687a | MZ | banc seul |
 | 137 | c-quellenband-a61-1219 (A61 : QuellenBand + V2Krise par la porte, keine-paie .jsx 49→17 ; contient #130) | 196bffae7b | C | zufuhr 5/5, zeit 33/33, keine-paie 422/423 (zweiterStand) |
 | 138 | planspiel2-innen-ablauf-titel-1219 (InnenAnsicht : « nicht gelesen » au lieu de 0 ; liens Ablauf nommés) — base PROD, candidat hotfix avec PLANSPIEL-3 visuel | 8067cb0c6d | PLANSPIEL-2 | innen-ansicht 40/40, chromium 2/2 UTC+Berlin |
+| 139 | c2-seul-zyklus-couche-1219 (I105 n°1) | 7d2cd7fc6b | COMPTE 2 | 1 commit sur 88ae62f970 |
+| 140 | c2-seul-lookbehind-banc-1219 (I105 n°3) | 219e2dbe66 | COMPTE 2 | banc |
+| 141 | c2-seul-garde-cycles-1219 (I109) | 7399d46a85 | COMPTE 2 | 1 commit sur 88ae62f970 |
+| 142 | c2-seul-defauts-1219 (I106 n°3) | 3d3b1fbb41 | COMPTE 2 | 2 commits sur f07082ce10 |
+| 143 | c2-seul-r33-1219 (I115, banc seul) | 2492304cde | COMPTE 2 | banc |
+| 144 | c2-seul-a54-appelants-1219 (A54 final, remplace dc1bca2297/aae4a12beb) | ddd6faafd4 | COMPTE 2 | 4 commits + merge 436faa2846 |
+| 145 | c2-seul-audit-10-4-1219 (I112) | bbe613d570 | COMPTE 2 | 1 commit sur 88ae62f970 |
+| 146 | c2-seul-reinheit-paie-1219 (I117 ① : Gegenprobe kern.test ne LIT plus 72 fichiers de paie → 0) | 7ff8148471 | COMPTE 2 | PRIORITAIRE (garde paie) ; + maLohnSicht.js ajouté à PAIE (décision COORD 02:47) |
+| 147 | c2-seul-zyklus-traeger-1219 (I99 ① fix:v2_zyklus_traeger_1219 AUS ; Projekte rien d'automatisé) | 668b3b989c | COMPTE 2 | 2 commits sur 436faa2846 |
+| 148 | c2-seul-nutzen-bilanz-1219 (I99 ② V2Nutzen « Veränderungen im Zeitraum », lecture seule, sans montant) | cf08a6bb0d | COMPTE 2 | 1 commit sur 436faa2846 |
+| 149 | PATCHS compte 2 à appliquer par P : besoins/lookbehind-gen/01 (PRIORITAIRE, régression nameSaeubern du n°78) puis régénérer fiche.gen.json par script ; besoins/choix-tor/01 (option 1 : anfrageTor seule entrée, liste FERMÉE) ; besoins/audit-final-reste/01 (après #147) et 02 | — | P | branches c2-patch-* à venir |
 | À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 9d2b630041 (altWeg1217, 21 conflits) → C | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
