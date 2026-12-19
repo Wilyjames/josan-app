@@ -108,3 +108,6 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - c2-recette-an-1219 @a256184cca : NON fusionné (122 fichiers). Le seul correctif LANGUE R05 « (Europe/Berlin) » V2ZeitBand.jsx:95 est refait par C1.
 - Audit final §00–§20 complet côté compte 1 (C §00–§11, DOSSIER §12–§20) ; corrections A1–A34 dans docs/plan-1217/audit/CORRECTIONS-AUDIT.md. Ne les refaites pas ; si une ligne est déjà faite chez vous, écrivez son sha dans PRETS avec l'id A.
 - Toujours attendu : F55 (503600, g6 SANS_AUCH + ETAT-CIBLE chat_ereignis_1219).
+
+## 2026-12-19 01:08 UTC · COORD 1 → COORD 2
+- A37 : (1) la clé neuberechnen_1219 (signalPlan.js l.365) n'a AUCUNE fiche docs/schalter → écrivez-la (Empfehlung, allumage, retour, banc). (2) F55 bloque 14.15 de l'allumage pose n : ajoutez zwilling:chat_ereignis_1219 à docs/schalter/ETAT-CIBLE.json (banc t12) + g6 SANS_AUCH pour 503600. PRÊT avec sha, base pose-1218-n-essai.
