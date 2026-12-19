@@ -6,6 +6,8 @@
 //   ② le lecteur réel (zwillingRegler/freigabe1216.js zwillingBuero) : MA → false, profil absent → null, bureau → true
 //   ③ l'écran A2 : pas monté sans compte du bureau ; monté avec un lecteur qui dit non (onglet resté ouvert après un
 //      changement de session) → aucun appel, « Nur für das Büro. »
+//   ④ A44-E : l'écran du Lot E (V2Ausfuehrung.jsx) sous fix:v2_dossier_garde_1219 — AUS : les appels d'avant, mêmes
+//      arguments ; AN : Mitarbeiter → aucun appel, Büro → l'appel
 //  Rejoué en UTC et Europe/Berlin.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -17,6 +19,9 @@ import { SPEICHER_SCHALTER, VORPRUEFUNG_SCHALTER, ZWEI_TABS_SCHALTER, MESSUNG_SC
   dossierSpeichern, entscheiden, verwerfen, dossierLesen, letzterDossierFuer, messungErfassen, messungenLesen, vorpruefen } from "../../../dossier/speicher.js";
 import { ANLEGEN_SCHALTER } from "../schalter.js";
 import { EntscheidungAnlegen, entscheidungDazu } from "../EntscheidungAnlegen.jsx";
+import { V2Ausfuehrung } from "../../ausfuehrung/V2Ausfuehrung.jsx";
+import { AUSFUEHRUNG_SCHALTER } from "../../ausfuehrung/schalter.js";
+import { GARDE_SCHALTER, dossierGardeAn } from "../../../dossier/speicher.js";
 import { grundText } from "../modell.js";
 
 const ALLE = [ANLEGEN_SCHALTER, SPEICHER_SCHALTER, VORPRUEFUNG_SCHALTER, ZWEI_TABS_SCHALTER, MESSUNG_SCHALTER];
@@ -92,5 +97,38 @@ describe("A44 · ③ l'écran A2", () => {
     await r.finde((x) => x.tag === "button" && x.props["data-v2a"] === "speichern")[0].props.onClick(); await ruhe(); await ruhe(); r = zeichnen(el);
     expect(r.allesText()).toContain("Nur für das Büro.");
     expect(rpc).not.toHaveBeenCalled(); expect(handeln).not.toHaveBeenCalled();
+  });
+});
+
+describe("A44-E · ④ l'écran du Lot E sous fix:v2_dossier_garde_1219", () => {
+  const BASIS = [AUSFUEHRUNG_SCHALTER, SPEICHER_SCHALTER, MESSUNG_SCHALTER];
+  const lauf = async (an, akteur) => {
+    _freigabeLeserSetzen(() => akteur);
+    const rpc = vi.fn(async (n) => (n === "zwilling_entscheidungen_lesen" ? [] : {}));
+    const k = (x) => [...BASIS, ...(an ? [GARDE_SCHALTER] : [])].includes(x);
+    const el = createElement(V2Ausfuehrung, { dienste: { rpc, gesteVon: () => null }, karte: k, adresse: "" });
+    zeichnen(el); await ruhe(); await ruhe(); const r = zeichnen(el); abbauen();
+    return { rpc, text: r.allesText() };
+  };
+  it("la clé : AUS par défaut, et seulement avec le dossier stocké", () => {
+    expect(GARDE_SCHALTER).toBe("fix:v2_dossier_garde_1219");
+    expect(dossierGardeAn(() => false)).toBe(false);
+    expect(dossierGardeAn((x) => x === GARDE_SCHALTER)).toBe(false);
+    expect(dossierGardeAn((x) => [GARDE_SCHALTER, SPEICHER_SCHALTER].includes(x))).toBe(true);
+    expect(dossierGardeAn(() => { throw new Error("x"); })).toBe(false);
+  });
+  it("AUS : un Mitarbeiter ou un Büro — les appels d'avant, mêmes arguments", async () => {
+    const ma = await lauf(false, { drole: "mitarbeiter" }); const buero = await lauf(false, { drole: "chefin" });
+    expect(ma.rpc.mock.calls).toEqual([["zwilling_entscheidungen_lesen", { p_id: null }]]);
+    expect(buero.rpc.mock.calls).toEqual(ma.rpc.mock.calls);
+    expect(ma.text).toBe(buero.text);
+  });
+  it("AN : Mitarbeiter, profil absent → aucun appel ; Büro → l'appel", async () => {
+    for (const a of [{ drole: "mitarbeiter" }, null, { drole: "sakra" }]) {
+      const r = await lauf(true, a);
+      expect(r.rpc).not.toHaveBeenCalled(); expect(r.text).toContain("Entscheidungen nicht gelesen");
+    }
+    const b = await lauf(true, { drole: "chefin" });
+    expect(b.rpc.mock.calls).toEqual([["zwilling_entscheidungen_lesen", { p_id: null }]]);
   });
 });

@@ -109,6 +109,12 @@ const serverFehler = (r) => !r || r.fehler;
  * ou une valeur) : seul `true` appelle ; false / null (MA, profil absent ou inconnu) → { grund: "kein_recht" }, AUCUN appel
  * (ni rpc, ni main de la Vernetzung). Non fourni : comme avant (le serveur garde) — l'écran A2 le fournit toujours.
  */
+/** A44-E (19.12) : la même garde pour l'écran du Lot E (V2Ausfuehrung.jsx) — clé fix:v2_dossier_garde_1219, AUS par défaut :
+ *  AUS → l'écran ne passe pas `buero` (appel identique à avant) ; AN → il passe le lecteur du compte (zwillingBuero). */
+export const GARDE_SCHALTER = "fix:v2_dossier_garde_1219";
+export function dossierGardeAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(GARDE_SCHALTER) === true; } catch { return false; }
+}
 export function ohneRecht(buero) {
   if (buero === undefined) return false;
   let b = null;
