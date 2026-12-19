@@ -11,8 +11,13 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
-import { text, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
+// Règle C1 07:44Z / COORD 08:08Z : ni _rechte.js (rechteKatalog → roles.js → paie) ni _buehne.jsx (lib/woche.js) : copies locales.
+// Le droit Geld se juge ici sans table (fix:rollen_recht_1219 absente de la carte → GELD_PROFILE.includes(profil), rollenRecht1219.js:22).
+const KOPIE_SPUR = ["data-v2-kopie", "alle Daten erfunden", "R-A", "R-B", "Mitarbeiter X", "Verstärkung Y", "14.12.2026, 18:00",
+  "Baustelle A", "Baustelle B", "Tor 5", "k-fakt", "k-prog", "k-s-", "Übung (fiktiv)", "(erfunden)", "Übungsannahme", "Gerechnet auf einer Kopie",
+  "data-v2-erfunden", "data-v2-simulation"];   // copie de c2-echt-r-serie-1219/_buehne.jsx:40
+const text = (html) => html.replace(/<style[^]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
+const kopieMarken = (html) => KOPIE_SPUR.filter((m) => html.includes(m));
 import { rechnungenEchtLesen, V2_RECHNUNGEN_ECHT, V2_RECHNUNGEN_BEZAHLT_ECHT, bezahltAusZuordnung, KEIN_RECHT } from "../../modules/v2/ansicht/rechnungen/rechnungenEcht.js";
 import { RechnungenEcht } from "../../modules/v2/ansicht/rechnungen/RechnungenEcht.jsx";
 
@@ -66,7 +71,7 @@ const ZU_AUFRUF = "app_state(value)[key=state:rechnungzuordnung]";
 const BASIS = { [V2_RECHNUNGEN_ECHT]: "an", [ECHT]: "an" };
 const AN = { ...BASIS, [V2_RECHNUNGEN_BEZAHLT_ECHT]: "an" };
 async function szene(daten, { k = AN, profil = "chefin", jetzt = NACH_MITTERNACHT } = {}) {
-  alsProfil(profil); karte(k);
+  karte(k);
   const c = client(daten);
   const r = await rechnungenEchtLesen(c, { profil, jetzt });
   const html = renderToStaticMarkup(h(RechnungenEcht, { r }));
