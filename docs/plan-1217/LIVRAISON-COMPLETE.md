@@ -1030,3 +1030,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:22 | c2 I158h | reprise/c2-seul-buehne-kern-1219 @ 20f62b28ad | outil de banc commun sans paie (_buehneKern.js) + recette |
 | 08:24 | c2 I166d | reprise/c2-seul-paie-bancs-1219 @ a0e9754af6 | rollen-recht ⑤ vert (VOLLZUGRIFF_PROFILE) ; patch r8 optionnel |
 | 08:26 | c2 I164c | reprise/c2-besoins-i164c-1219 @ 19e2461c4a | BESOIN C1 : patch Vergleich nicht gelesen (fix:v2_vergleich_nicht_gelesen_1219 AUS) ; ALERTE A61 vs wache bundler |
+| 08:31 | c2 I163e | reprise/c2-seul-repli-22-1219b @ 8a435fb521 | remplace repli-22-1219 aa23e93b63 ; 4 clés AUS |
+| 08:31 | c2 I150k | reprise/c2-seul-vsk-a-1219 @ 32213da170 | VSK B+C GETESTET-PRÊT ; fix:v2_inverse_sicht_1219 AUS (à allumer avec inverse_reel) |
