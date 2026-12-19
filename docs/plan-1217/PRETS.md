@@ -47,3 +47,4 @@
 ## C3 12:05Z
 - c3/train-essai-3 @e031bde672 (TRAIN-PRÊT ESSAI 3, migration 683100)
 - 12:32Z C3 · c3/hotfix-bestand-null-1219 @ad8143e7b4 (HOTFIX PROD, base eaab7a5d4b, clé fix:bestand_ungelesen_1219) — CONTROLE-OK, relecture A9 en cours · fichenIndex ET schalterManifest à régénérer (scripts C)
+- 12:35Z C3 · ANNULÉ : c3/hotfix-bestand-null-1219 @ad8143e7b4 — REFUS A9 (inopérant avec artikelStand), NE PAS DÉPLOYER ; correctif A6 en cours
