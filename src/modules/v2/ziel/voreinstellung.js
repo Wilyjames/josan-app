@@ -60,8 +60,10 @@ export function mandatLesenEingestellt(m = {}, zustand = {}) {
   return { ...mandatLesen(mandat, zustand), voreingestellt };
 }
 
-/** zielSuche sur le mandat complété ; rend aussi `voreingestellt`. */
-export function zielSucheEingestellt(m = {}, zustand = {}, o = {}) {
+/** zielSuche sur le mandat complété ; rend aussi `voreingestellt`.
+ *  C2-ROUGES-ESSAI-2 (I86) : `suche` = la recherche reçue (défaut zielSuche, sortie identique), comme strategie/gewinn/probe/rahmen :
+ *  l'appelant d'écran passe `sucheFuer()` (haus/hausSchalter.js, clé concept:v2_ziel_haus_1219) — mêmes règles dans les deux sens (8.1). */
+export function zielSucheEingestellt(m = {}, zustand = {}, o = {}, suche = zielSuche) {
   const { mandat, voreingestellt } = mandatVoreinstellen(m, zustand);
-  return { ...zielSuche(mandat, zustand, o), voreingestellt };
+  return { ...suche(mandat, zustand, o), voreingestellt };
 }
