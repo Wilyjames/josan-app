@@ -114,3 +114,17 @@ export const DESIGN_SCHALTER = "planspiel:design_premium_1218";
 export function designAn(an = schalterAn) {
   try { return an(DESIGN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  HOTFIX 19.12. · fix:planspiel_keine_fakezahlen_1219 — LA FENÊTRE DE CHARGEMENT (relevé PLANSPIEL 07:27Z). La ville est
+//  peinte AVANT les lectures (PlanspielTor : planspielStarten, puis appDatenLaden) ; la clé, posée par leser.js dans
+//  PL_APP.lesen, n'arrivait qu'à la fin de TOUTES les lectures : un clic pendant ce temps montrait encore les nombres du monde
+//  factice (daten.json : « 7 offen », « 280,5 Std. »), et une lecture tombée (quellen = null) ne la posait jamais. Ici, la même
+//  clé dans la même carte (quellenLesen : karte = readFromKarte), lue par appDatenLaden AVANT `await laden` et posée sur
+//  PL_APP.ohneFakezahlen. Clé absente, illisible ou ≠ "an" = AUS : rien. Fiche : docs/schalter/fix-planspiel-keine-fakezahlen-1219.md.
+// ============================================================
+export const FAKEZAHLEN_SCHALTER = "fix:planspiel_keine_fakezahlen_1219";
+/** La clé, lue comme toutes les autres (read_from). */
+export function ohneFakezahlenAn(an = schalterAn) {
+  try { return an(FAKEZAHLEN_SCHALTER) === true; } catch { return false; }
+}

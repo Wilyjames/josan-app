@@ -22,6 +22,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, baustellenIndex,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
+import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "finanzen";
 export const INNEN_FINANZEN_SCHALTER = "planspiel:innen_finanzen_1218";
@@ -59,14 +60,15 @@ const ZUSTAND_TEXT = Object.freeze({ storniert: "storniert", gutschrift: "Gutsch
 function zustandVon(row, heute) {
   if (istStorno(row.status)) return "storniert";
   if (istGutschrift(row)) return "gutschrift";
-  const offen = Number(row.offen);
+  // F43 B5 : Number("") et Number(null) valent 0 — une colonne « offen » vide ou absente n'est PAS « bezahlt » (nicht gelesen)
+  const offen = row.offen == null || txt(row.offen) === "" ? NaN : Number(row.offen);
   if (!Number.isFinite(offen)) return txt(row.status) ? txt(row.status).toLowerCase() : "unbekannt";
   if (offen <= 0.005) return "bezahlt";
   const f = isoTag(row.faellig);
   return f && heute && f < heute ? "ueberfaellig" : "offen";
 }
 
-export function lesenInnenFinanzen(quellen = {}, { profil = null, heute = null, rechte = null } = {}) {
+function lesenInnenFinanzenOhneKw(quellen = {}, { profil = null, heute = null, rechte = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   void profil;
   const q = istObj(quellen) ? quellen : {};
@@ -123,4 +125,14 @@ export function lesenInnenFinanzen(quellen = {}, { profil = null, heute = null, 
     gesten: gestenBauen(kat, SCHIRME, objVon),
     nichtGelesen,
   };
+}
+
+/** La semaine (option `kw`, contrat de ./_kw.js) : Rechnungsdatum (passé), échéance d'une facture encore due (futur). Aucune donnée de paie : jamais lue ici. */
+export const KW_REGEL = Object.freeze({
+  datum: (o) => (o.art === "rechnung" ? tagVon(o.werte && o.werte.datum) : standTag(o)),
+  plan: (o) => (o.art === "rechnung" && (o.zustand === "offen" || o.zustand === "ueberfaellig") ? tagVon(o.werte && o.werte.faellig) : null),
+});
+/** L'intérieur ; `kw` absent → la sortie d'aujourd'hui, même référence. */
+export function lesenInnenFinanzen(quellen = {}, opts = {}) {
+  return mitKw(lesenInnenFinanzenOhneKw(quellen, opts), opts, KW_REGEL);
 }
