@@ -87,7 +87,7 @@ export function pfadAus(stapel, { viertel = null, titel = null } = {}) {
  * La couche. `lesen(ref)` → host/innen.js#innenLesen (par le pont) ; `ansichtLaden(domaene)` → le composant de la vue ;
  * `zu()` rend la ville ; `einstellen()` (facultatif) ouvre la fiche d'hier sur « Einstellen » ; `viertel` : le nom du quartier.
  */
-export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null }) {
+export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, ansichtLaden, thema = "dunkel", stand = 0, zu, einstellen = null, standZusatz = null, kopfZeile = null, fokusHalten = false }) {
   const [stapel, setStapel] = useState(() => [{ ref: start, titel: txt(startTitel) || null }]);
   const [anzeige, setAnzeige] = useState(null);   // { ebene, ergebnis, Ansicht }
   const [alleJe, setAlleJe] = useState({});   // par niveau : les listes que l'utilisateur a dépliées en entier (« Alle n zeigen »)
@@ -120,9 +120,11 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
   useEffect(() => {
     try { const b = wurzelRef.current && wurzelRef.current.querySelector("button"); if (b) b.focus({ preventScroll: true }); } catch { /* sans focus */ }
   }, [angekommen, auswahlJe]);   // eslint-disable-line react-hooks/exhaustive-deps
-  // ABLÄUFE 1218 : une relecture au même niveau (la semaine choisie, la minute) remonte la vue : le focus qui y était tombe sur
-  // <body> et Échap ne fermerait plus la couche — il revient alors sur son premier bouton (jamais pris à un autre élément)
+  // ABLÄUFE 1218 (fokusHalten : clé planspiel:ablauf_innen_1218 AN) : une relecture au même niveau (la semaine choisie, la minute)
+  // remonte la vue : le focus qui y était tombe sur <body> et Échap ne fermerait plus la couche — il revient sur son premier bouton
+  // (jamais pris à un autre élément)
   useEffect(() => {
+    if (!fokusHalten) return;
     try { const w = wurzelRef.current, a = document.activeElement; if (w && (!a || a === document.body)) { const b = w.querySelector("button"); if (b) b.focus({ preventScroll: true }); } } catch { /* sans focus */ }
   }, [stand]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {

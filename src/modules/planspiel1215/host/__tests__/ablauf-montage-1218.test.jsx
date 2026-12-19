@@ -88,6 +88,7 @@ describe("② la lecture d'un Ablauf", () => {
     const pult = vi.fn();
     const I = innenMotorBauen({ app: { _innenQ: {} }, profil: "chefin", heute: "2026-12-17", ansichtLaden: async () => null, wurzelBauen: () => ({ render() {}, unmount() {} }), montageLeser: { pult } });
     expect(await I.lesen({ domaene: "ablauf", ziel: ID })).toEqual({ art: "aus", domaene: "ablauf" });
+    expect(await I.lesen(`ablauf:${ID}`)).toBeNull();   // un lien « ablauf:<id> » (Signale) : le chemin d'hier, rien ne s'ouvre
     expect(pult).not.toHaveBeenCalled();
     const { I: J } = bauen();
     const u = await J.lesen({ domaene: "ablauf", ziel: "gibt.es.nicht" });
