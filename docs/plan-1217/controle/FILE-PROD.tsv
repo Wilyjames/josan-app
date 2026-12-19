@@ -204,3 +204,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T14:43Z	c3/docs-bancs-oublis-1219	ad469bf587	A3	C3	CONTROLE-OK	-	-	base e47cec2c41 (10 commits)
 2026-12-19T14:53Z	c3/rouges-essai-e-1219	2d1c54f31c	K-ROUGES-E	C3	CONTROLE-OK	-	-	base b4a16872f1 (2 commits)
 2026-12-19T15:03Z	c3/ohne-id-null-1219	46ed547357	K-OHNE-ID-NULL	C3	CONTROLE-OK	-	concept:v2_ohne_id_null_1219	base caf66bc093 (9 commits)
+2026-12-19T15:18Z	c3/dossier-audit-3-1219	e6982d4111	K-DOSSIER-AUDIT-5	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base b4a16872f1 (9 commits)
+2026-12-19T15:18Z	c3/dossier-audit-3-prod-1219	aa7ec81ecd	K-DOSSIER-AUDIT-5	C3	CONTROLE-OK	-	fix:dossier_audit_3_1219	base 8e93ce46ac (8 commits)
