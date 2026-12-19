@@ -5,7 +5,7 @@ Compte 2, 19.12.2026. Banc : `src/__tests__/c2-aus-octet-global-1219/aus-octet-g
 
 ## Verdict sur la tête de l'essai (demande C1 #205-bis, 19.12)
 
-Branche `reprise/c2-seul-aus-octet-global-1219-tete`, 1 commit sur l'essai 229fb3c467. **UTC 10/10, Berlin 10/10.**
+Branche `reprise/c2-seul-aus-octet-global-1219-essai`, 1 commit sur l'essai 229fb3c467. **UTC 10/10, Berlin 10/10.**
 
 1. **Référence A/B réécrite sur la tête nue de l'essai** (`aus-octet-global-1219.json`) : 77 clés d'avant c2, 46 clés c2
    (registre). Scène C (nœuds > 0 + ancres, FaulerBildschirm/rechte/fixProfileSicht chargés) verte.
