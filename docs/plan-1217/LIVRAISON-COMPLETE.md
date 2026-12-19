@@ -981,4 +981,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-pilot-173-174-1219 | 229583a884 | LIVRER (plan.js +1 : clé rechnungen_echt au plan pilote) |
 | reprise/c2-seul-moteurs-1216-tete-1219 | 83d694ba82 | DOCS-BANC TÊTE (6 moteurs ALLUMER ; pose prod exige fix:v2_sans_kopie_1219 AN) |
 | reprise/c2-seul-r22-r09-1219 | 1b6d1aced3 | BESOINS C1 (patchs R22 panne_je_fahrzeug + R09 fahrer_echt, clés AUS) |
+| reprise/c2-besoins-i157d-1219 | 014d6f0493 | BESOINS C1 (I157d/01-02 remplacent I157/01-02 ; homonyme sous ma:sicht_nur_ich_1219) |
 | reprise/mz-faux-verts-1219 | 1dab563b81 | P-86 |
