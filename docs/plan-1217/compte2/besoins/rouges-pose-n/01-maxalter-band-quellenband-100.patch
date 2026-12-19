@@ -1,0 +1,12 @@
+diff --git a/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+index 8188797b80..d825774084 100644
+--- a/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
++++ b/src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js
+@@ -37,6 +37,6 @@ describe("concept 13.3 — maxAlter dans le bandeau des sources", () => {
+   it("QuellenBand complète sa ligne existante (aucune ligne ajoutée) et passe maxAlterFuer()", () => {
+     const src = readFileSync("src/modules/v2/anschluss/QuellenBand.jsx", "utf8");
+     expect(src).toMatch(/quellenZeit\(q\.a, \{ zeiten: appStandZeiten\(\), weeks: stand \? stand\.weeks : null, von: q\.von, L, maxAlter: maxAlterFuer\(\) \}\)/);
+-    expect(src.split("\n").filter((l) => l.length).length).toBe(84);   // autant de lignes qu'avant le patch
++    expect(src.split("\n").filter((l) => l.length).length).toBe(100);   // autant de lignes qu'avant le patch : base pose m (PERF-LAUF R7, 105 lignes dont 100 non vides ; 84 avant R7) — C2-ROUGES-POSE-N 73c87d6e8e
+   });
+ });
