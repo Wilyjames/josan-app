@@ -13,7 +13,7 @@
 //  Hors de app.lesen (accord PLANSPIEL-2, 21:47Z) : aucune lecture tant que personne n'ouvre la vue. Rien n'est écrit.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE } from "./schalter.js";
+import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE } from "./schalter.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */
 import { QUARTIER_AUTOPILOT_SCHALTER } from "../lesen/zentrale.js";
 import { QUARTIERE_ECHT_SCHALTER, V2_ECHTE_DATEN_SCHALTER_NAME } from "../lesen/quartiere.js";
 
@@ -24,7 +24,7 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 const sicherAn = (an, k) => { try { return an(k) === true; } catch { return false; } };
 
 /** E6 : la clé du quartier Autopilot et un profil de la Leitung. */
-export const zentraleAn = (profil, an = schalterAn) => sicherAn(an, QUARTIER_AUTOPILOT_SCHALTER) && PLANSPIEL_LEITUNG.includes(profil);
+export const zentraleAn = (profil, an = schalterAn) => sicherAn(an, QUARTIER_AUTOPILOT_SCHALTER) && rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG);
 /** E5 : les DEUX clés (quartiers réels, données réelles V2) et un profil du bureau. */
 export const quartiereAn = (profil, an = schalterAn) => sicherAn(an, QUARTIERE_ECHT_SCHALTER) && sicherAn(an, V2_ECHTE_DATEN_SCHALTER_NAME) && PLANSPIEL_PROFILE.includes(profil);
 /** QUELLEN : la clé du tampon. */

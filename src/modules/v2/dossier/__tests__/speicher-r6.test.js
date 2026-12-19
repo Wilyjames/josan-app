@@ -100,7 +100,7 @@ describe("R6 · ① clé AUS, pureté, un seul exécuteur", () => {
       return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : [];
     });
     expect(alle(SRC).filter((p) => /dossier\/speicher/.test(readFileSync(p, "utf8"))).map((p) => p.slice(SRC.length)).sort())
-      .toEqual(["modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx", "modules/v2/ansicht/ausfuehrung/schalter.js",
+      .toEqual(["modules/v2/a53/rueckgabeLesen.js", "modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx", "modules/v2/ansicht/ausfuehrung/schalter.js",   // V2-MZ A53-3 (19.12) : les décisions du retour, lues par dossierLesen seulement sous fix:v2_a53_rueckweg_1219 ET une Vertretung du jour (AUS : aucun appel, banc mz-a53-rueckgabe ⑤)
         // A2 (19.12) : l'écran « Entscheidung anlegen », sa clé et son modèle pur (AUS : entscheidungDazu() null, banc entscheidung-anlegen-a2 ①)
         "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "modules/v2/ansicht/entscheidung/modell.js", "modules/v2/ansicht/entscheidung/schalter.js"]);
   });
