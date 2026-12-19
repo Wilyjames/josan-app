@@ -26,15 +26,16 @@ Commits : d7db601e73 (1-4), (5), 6e53cc698e (6), 4a91a82c3b (7), 94a848ee8d (8).
 - Contrôle : grep -E 'failed|:: *$' ; build factice rc 0, 139 assets, 0 hôte.
 - Aucune migration delta : rien à poser en base.
 
-## PRÉSENT (19.12 ~00:40 UTC)
-- katalog-l-1218, abwesenheit-maid-1218 : PRÊT, intégrés à pose l.
-- R7-FIX reprise/wochenplan-gleichzeitig-1218 @ b688ca6796 : + rueckbau.js retire les 3 compléments R7-FIX d'App.jsx (paires exactes) ;
-  les 6 bancs *-1215 : test App vert ; reste un rouge styles.js épinglé venu de 4d335bf1ec (RACCORD, via pose l), pas de moi.
-- pose-cloud @ dc2813a832, chunk @ 0746dbb384 : PRÊT.
-- a1 (pose m) reprise/pose-m-a1-1218 @ baddd5aca8 : PRÊT. App réelle OK (build servi, 0 erreur). Cause = limite du banc :
-  einSkript rend statiques les import() de pontDomaenen → cycle fabriqué vers storage.js ; graphe statique inchangé.
-  Correctif dans l'assembleur d'a1 seulement ; 3/3 UTC + Berlin.
-- 403 reprise/rouges-403-1218 @ 17df74ae46 : PRÊT (560000 + inverse, fix403.js, scan à 0 pour les 12 ; 537/546 voisins verts, rouges = base).
+## PRÉSENT (19.12 ~02:40 UTC)
+- pose m en PROD (cff1236f3d), avec a1 : reprise/pose-m-a1-1218 @ 54d4da9dcc (pontHorsScene dans einSkript + MZ f93bf79dc8) ;
+  101 bancs einSkript/buendeln : 202/202 verts (UTC + Berlin).
+- 403 reprise/rouges-403-1218 @ b19a244ce1 : PRÊT (fix403.js sans import JSON ni rechte/verlauf ; diag-1119 6/6) ;
+  35 bancs chromium : 64/70, les 6 rouges = pont, rouges aussi sur cea0b203ea, réglés par 54d4da9dcc. Vrai build : 139/139 morceaux OK.
+- zugang-c1 : reprise/zugang-c1-motif-1219 @ d3cc25dafe (motif MZ dans son assembleur), n°103.
+- R7-FIX @ b688ca6796 (pose n #25).
+- rollen-inventar : reprise/rollen-inventar-ps3-1219 @ 2e7e0cf223 (base planspiel3-sicht-ma 65dd1c8023) : 51 classées,
+  24 droits par nom de rôle listés à la coordination (non classés, wache rouge pour eux seuls).
+- EN COURS : A57-bis, 133 bancs chromium de l'essai n e19e77461b en Berlin.
 
 ## FUTUR
-Attente de la coordination.
+PRÊT A57-bis (liste rouge/vert + lot d'origine de chaque rouge).
