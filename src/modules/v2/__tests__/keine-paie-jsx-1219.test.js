@@ -45,8 +45,7 @@ const C2_PATCH = new Map([]);
 // tête. Coupées par le patch docs/plan-1217/compte2/besoins/keine-paie-jsx/ (lecteur pur lib/rechteKarte.js, inscription compte 1).
 // Une fois le patch appliqué, retirer la ligne (la liste ne peut que rétrécir).
 const C1_NEU = new Map([
-  ["modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "0bc4298ac0 A2 (rechte.js, ausfuehren.js, supabase.js), 31f5500351 A44 (freigabe1216.js), df327dbc57 A63 (stand.js)"],
-]);   // QUELLEN (essai 99059646f0) : zweiterStand.js (coupé par A60 8441930cb9) et V2Pilot.jsx (coupé par #167 cead9902aa, porte kern/appTor.js) retirés — plus aucune sortie
+]);   // QUELLEN (essai f6dfbfac68) : EntscheidungAnlegen.jsx retiré (coupé par DOSSIER #218 f7ce901c0b, porte kern/appTor.js) — QUELLEN (essai 99059646f0) : zweiterStand.js (coupé par A60 8441930cb9) et V2Pilot.jsx (coupé par #167 cead9902aa, porte kern/appTor.js) retirés — plus aucune sortie
 
 // Les tuyaux du compte 1, dans l'ordre où l'on classe une sortie (première règle qui va). T6 (styles/refonte/index → lohn.js)
 // ne touche qu'une aide de banc (_c2-maquette-gemeinsam.js), aucun écran : pas de cas ici (rapport PAIE-JSX.md).
@@ -68,10 +67,9 @@ const tuyau = (a) => (TUYAUX.find(([, t]) => t(a)) || ["?"])[0];
 const A_OFFEN = new Set([]);
 // I135 : écrans dont la seule sortie hors QUELLEN_C1 vient d'une source C1_NEU (attendent le patch keine-paie-jsx, compte 1).
 const C1_OFFEN = new Set([
-  "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx",
-]);   // QUELLEN (essai 99059646f0) : V2Pilot, pilotHost, V2Zweiter guéris (#167, A60) ; V2Ausfuehrung n'est plus atteint par une source C1_NEU (sa sortie est la sienne, QUELLEN_C1, tuyau T8)
+]);   // QUELLEN (essai f6dfbfac68) : EntscheidungAnlegen guéri (#218) — QUELLEN (essai 99059646f0) : V2Pilot, pilotHost, V2Zweiter guéris (#167, A60) ; V2Ausfuehrung n'est plus atteint par une source C1_NEU (sa sortie est la sienne, QUELLEN_C1, tuyau T8)
 // I135 : tuyaux du compte 1 coupés sur la tête (0 écran) — cas passés en `it`.
-const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js"]);
+const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js", "T8 rechte.js → lohnKontoProfile"]);   // + T8 : coupé par DOSSIER #218 (V2Ausfuehrung, EntscheidungAnlegen par la porte), essai f6dfbfac68
 
 // I135 · la classification, utilisée par les cas réels ET par la contre-épreuve (une seule règle) :
 //   · inconnuesVon : sorties dont la source n'est ni dans QUELLEN_C1, ni dans C2_PATCH, ni dans C1_NEU (chemins EXACTS) ;

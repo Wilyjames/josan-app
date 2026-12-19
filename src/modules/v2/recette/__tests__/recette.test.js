@@ -25,6 +25,16 @@ const Q = { fuehrerscheine: "gelesen" };
 const haus = (belegungen, plaetze = 1) => [{ id: "H1", name: "Haus 1", baustelle: "A", plaetze, status: "Aktiv", belegungen }];
 const funk = (imLager, jeBaustelle = {}) => [{ id: "F", name: "Funkgerät", imLager, jeBaustelle }];
 
+
+// A61 (QUELLEN, 19.12) · R33 : les modules de l'app qui se DÉPOSENT dans la porte V2 (kern/appTor.js, aucun import, aucun calcul).
+// Exception NOMMÉE, chemins exacts ; leur SEUL import V2 doit être exactement « { appTorSetzen } » de kern/appTor.js (même règle que
+// DEPOSANTS de lot6-konvergenz, DOSSIER). Clés AUS : le dépôt écrit une entrée dans un objet que personne ne lit → aucun geste V2.
+const R33_DEPOSANTS = ["src/supabase.js", "src/components/FaulerBildschirm.jsx", "src/lib/rechte.js", "src/lib/fixProfileSicht1216.js", "src/lib/vernetzung/ausfuehren.js"];   // ausfuehren.js : DOSSIER (#218, vernetzungGesten)
+const r33NurTor = (t, zeilen) => { const z = zeilen(t); const alle = t.match(/from\s+["'][^"']*\/v2\/[^"']*["']/g) || [];
+  return z.length === 1 && alle.length === 1 && /^import\s*\{\s*appTorSetzen\s*\}\s*from\s+["'](\.\/|(\.\.\/)+)modules\/v2\/kern\/appTor\.js["']$/.test(z[0]); };
+const r33Deposant = (p) => R33_DEPOSANTS.some((d) => p === join(WURZEL, d)) &&
+  r33NurTor(readFileSync(p, "utf8"), (t) => t.match(/import\s*\{[^}]*\}\s*from\s+["'][^"']*\/v2\/[^"']*["']/g) || []);
+
 describe("§3.3 · essais du lot R-C rejoués", () => {
   fall("E3", "une nuit réservée ne valide pas le séjour", () => {
     const v = bettenPruefen({ bedarfe: [{ engagementId: "A", baustelle: "A", anreise: "2026-12-14", abreise: "2026-12-19", personen: ["P1", "P2", "P3", "P4"].map((personId) => ({ personId })) }],
@@ -145,7 +155,18 @@ describe("§18.3 · expérience et droits", () => {
       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(readFileSync(p, "utf8"))) treffer.push(p);
     } };
     lauf(join(WURZEL, "src"));
-    expect(treffer.filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
+    expect(treffer.filter((p) => !r33Deposant(p)).filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
+  });
+  it("R33 · témoin de l'exception DEPOSANTS (A61) : chemin exact ET seul import V2 = { appTorSetzen } de kern/appTor.js", () => {
+    expect(R33_DEPOSANTS.map((d) => existsSync(join(WURZEL, d)))).toEqual(R33_DEPOSANTS.map(() => true));
+    const zeilen = (t) => t.match(/import\s*\{[^}]*\}\s*from\s+["'][^"']*\/v2\/[^"']*["']/g) || [];
+    expect(r33NurTor('import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ x });', zeilen)).toBe(true);
+    expect(r33NurTor('import { appTorSetzen } from "./modules/v2/kern/appTor.js";', zeilen)).toBe(true);   // forme de src/supabase.js
+    expect(r33NurTor('import { appTorSetzen } from "/modules/v2/kern/appTor.js";', zeilen)).toBe(false);
+    for (const falsch of ['import { appTorTeil } from "../modules/v2/kern/appTor.js";', 'import { appTorSetzen, appTorTeil } from "../modules/v2/kern/appTor.js";',
+      'import { appTorSetzen } from "../modules/v2/kern/appTor.js"; import { berlinTeile } from "../modules/v2/kern/zeit.js";', 'import { appTorSetzen } from "../modules/v2/kern/appTorX.js";'])
+      expect(r33NurTor(falsch, zeilen), falsch).toBe(false);
+    expect(r33Deposant(join(WURZEL, "src/lib/rechteNeu.js"))).toBe(false);   // autre chemin : jamais exempté, même avec la bonne ligne
   });
   it("site invisible : « nicht verfügbar », sans site ni personne", () => {
     const r = fahrzeugePruefen({ bedarfe: [{ engagementId: "B", baustelle: "B", segment: NACHT, personen: 2, fahrer: fahrer("P2"), personIds: ["P2"] }], fahrzeuge: [fz("V1")], quellen: Q }).verdikte[0];
