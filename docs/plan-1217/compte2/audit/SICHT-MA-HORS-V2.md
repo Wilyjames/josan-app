@@ -1,14 +1,28 @@
-# C2-SICHT-MA-HORS-V2 (lot I156, compte 2, 19.12.2026) : les 4 règles d'écran du Chef, compte Mitarbeiter, écrans hors V2
+# C2-SICHT-MA-HORS-V2 (lots I156 puis I157c, compte 2, 19.12.2026) : les 4 règles d'écran du Chef, compte Mitarbeiter, écrans hors V2
 
-- **Tête** : `origin/reprise/pose-1218-n-essai` @ **d3a0217aac** (plus récente que 286ad596a3). Prod de référence : 0cfa530676.
-- **Branches** :
-  - `reprise/c2-seul-sicht-ma-hors-v2-1219` : bancs et rapport seulement, **aucun fichier de src/ modifié** ;
-  - `reprise/c2-seul-sicht-ma-hors-v2-korrektur-1219` : construite sur la précédente. Elle ajoute le correctif sous la clé **AUS** `ma:sicht_nur_ich_1219`, sa fiche et les deux générés, refaits par leur script.
-- **Verdict** : il y a **une fuite (règle 4)**, et elle vient d'un **HOMONYME**, c'est-à-dire une autre fiche qui porte le même nom que le compte. Trois écrans du Mitarbeiter cherchent la personne **par le nom** :
-  - la bande et le tiroir Zwilling du MA. Ils sont **AN en PROD** (`zwilling:raccord_7_1213`) ;
-  - « Dein Stand ». Il est AUS en prod (`ma:zwilling_einfach_1213`).
-
-  Aucune fuite de paie, de motif d'absence ni de ville du compte lui-même sur les écrans couverts. La ville « Erfurt » qui apparaît appartient à l'Unterkunft de l'homonyme : c'est la même fuite de règle 4.
+- **Branche fondue** (propriété I157c depuis le recyclage d'I156) : `reprise/c2-seul-sicht-ma-nur-ich-tete-1219`, sur l'essai
+  b7a693340f. Variante prod : `reprise/c2-seul-sicht-ma-nur-ich-prod-1219` sur 0cfa530676.
+- **Une seule clé** (décision C1 19.12, 05:18Z) : `ma:sicht_nur_ich_1219`, AUS par défaut, **une seule fonction** :
+  `src/modules/maHeute/nurIch1219.js`. `fix:ma_nur_id_1219` (I157) est abandonnée ; son périmètre est fondu ici.
+- **Verdict** : une seule famille de fuite, la **règle 4**. Elle vient d'un **HOMONYME** : une autre fiche, ou une ligne sans id,
+  qui porte le même nom que le compte. Les écrans du Mitarbeiter qui cherchent la personne **par le nom** :
+  1. la bande et le tiroir Zwilling du MA (`raccord7/MaZwilling.jsx`, **AN en PROD**) ;
+  2. `zwillingMa/quellen.js` (tiroir « Schicht bestätigen », Anträge, Zeiten ohne Ist, Material-Verluste, Unterkunft) ;
+  3. « Dein Stand » (Schicht, Unterkunft, Fahrgemeinschaft, véhicule) ;
+  4. Tank (`kraftstoff/hooks.js#useMeineSchichten`, `KraftstoffPlanHinweis`) ;
+  et, repris d'I157 : l'assistant (meine_schicht, meine_antraege), Heute (`maHeute/logic.js`), Deine Lage / ICS
+  (`homonymRestMaId.js`), Mein Plan (`MaPlan.jsx` l. 206/337).
+  Aucune fuite de paie, de motif d'absence ni de ville du compte lui-même. « Erfurt » est la ville de l'Unterkunft de l'homonyme.
+- **Règle AN** (C1 05:24Z) : une ligne n'est au compte que si elle porte un id **et** que c'est le sien. Une ligne sans id n'est
+  jamais lue par le nom : elle est exclue de la vue MA. Un compte sans id : rien. Bureau : identique à AUS.
+- **Monde piégé, I157c** : en plus de l'homonyme avec id (jeudi, « Baustelle Ost », Pension Erfurt Mitte, FG du vendredi), une case
+  **sans maId** (mercredi 14:00, « Baustelle Süd », planWirkung.js l. 53) et sa Fahrgemeinschaft (place sans id, conduite par
+  Bruno). Clé AUS, fuites figées : bande Zwilling « Baustelle Süd » + « Baustelle Ost » ; Dein Stand « Baustelle Süd », « Bruno »,
+  « Fremd », « Erfurt ». La règle d'I156 (id seulement quand les deux en portent) laissait passer la case sans id ; clé AN : 0.
+- **Rejeu I157** (e9a847e3d3, UTC et Berlin, clé AN) : 3 trous chez I157 (quellen l. 168, DeinStand l. 127/136), fermés ici.
+- **Limites** (zones interdites, non touchées) : `einsatzsteuerung/meineSchicht.js#istMeineSchicht`, `bestaetigung/logic.js#alleSchichtenVon`
+  (patchs `besoins/I157/01-02`, branche I157), Material au nom (`material/logic.js`, `ma-design/kopfLogik.js`). Hors zone, à mesurer :
+  « Verbrauch meine Woche » (`zeileDesMitarbeiters`, id OU nom) et `fuhrpark` `meineMeldungen` (maName).
 
 ## Les 4 règles (texte visible ET attributs du DOM ; détecteurs d'I152 repris tels quels)
 
