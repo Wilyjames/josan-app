@@ -1,4 +1,4 @@
-# Interrupteur `read_from["perf:ma_heute_wartet"]` — H6 (fenêtre PERF, train 41, 14.11.2026)
+# `perf:ma_heute_wartet` — Interrupteur `read_from["perf:ma_heute_wartet"]` — H6 (fenêtre PERF, train 41, 14.11.2026)
 
 Code : `src/lib/maStartPlan.js` (`MA_HEUTE_SCHALTER`, `wennMaSteht`) ; `src/lib/maStartVorladen.js` (la décision).
 Banc : `src/__tests__/perf-h6-1114/h6-ma-heute-wartet.test.js` (AUS, EIN, et le témoin).
