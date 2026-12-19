@@ -52,3 +52,4 @@
 - Bloqué : non.
 - 05:30 VISUEL+A62 PRÊT : reprise/planspiel3-visuel-1219 14a187a933 (prod 3da90656fb fusionnée) ; fusionné par PLANSPIEL-2 dans reprise/planspiel2-klickzonen-1219 (PRÊT unique de son côté). Bancs UTC+Berlin verts ; app-pruefung ④ rouge identique à la prod (4 netz.signal sans Probe, à attribuer).
 - WIP §B : reprise/planspiel3-cles-1219 8a4cc6e2a3 (visuel-390 --an= --innen). Partage avec PLANSPIEL (innen_ansicht, innen_baustelle, ablauf_innen, spiegel = lui).
+- 05:31 §B : reprise/planspiel3-cles-1219 1d431e5943 (WIP poussé). jumeau_live_1218 VERT après forme sans clé (icône .pl-live ≥ .75rem) : 40 états, 0 défaut nouveau. Intérieurs innen_* ROUGE au 1er essai (p3a-gitter hors écran, 0 nu, pi-zeile chevauchement, pi-krumel tronqué, « läuft im Code ») → périmètre PLANSPIEL-2 (lesen/innen/ansicht), signalé à COORD + PLANSPIEL-2. ④ : liste des 4 lignes envoyée à COORD → C. En cours : tournée --innen complète 5 profils × 4 largeurs.
