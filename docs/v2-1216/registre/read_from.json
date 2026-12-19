@@ -20,7 +20,10 @@
   "concept:v2_szenario_1216": "an",
   "concept:v2_zeit_1216": "an",
   "concept:v2_ziel_1216": "an",
+  "fix:planungspanel_1218": "an",
+  "fix:zeit_berlin_ma_1218": "an",
   "hotfix:abdeckung_1214": "an",
+  "netz:app_config_wache": "an",
   "zwilling:autopilot_1214": "an",
   "zwilling:stufe5_1213": "an"
  },
@@ -43,8 +46,21 @@
   "concept:v2_szenario_1216": "an",
   "concept:v2_zeit_1216": "an",
   "concept:v2_ziel_1216": "an",
+  "fix:planungspanel_1218": "an",
+  "fix:zeit_berlin_ma_1218": "an",
   "hotfix:abdeckung_1214": "an",
+  "netz:app_config_wache": "an",
   "zwilling:autopilot_1214": "an",
   "zwilling:stufe5_1213": "an"
+ },
+ "nachtrag": {
+  "am": "2026-12-19T02:31Z",
+  "schluessel": [
+   "fix:planungspanel_1218",
+   "fix:zeit_berlin_ma_1218",
+   "netz:app_config_wache"
+  ],
+  "quelle": "COORD : allumées en staging puis en prod à 02:31Z (smoke 8/8, logs propres) — allumage-pose-n.md § 16.1–16.3 ; ajoutées à la main (aucune lecture de la base ici). Les autres valeurs restent celles du relevé gelesen_am.",
+  "nicht_nachgetragen": "23 clés concept:v2_* AN en staging seulement (COORD 02:53Z) : pas encore relues, non reportées."
  }
 }
