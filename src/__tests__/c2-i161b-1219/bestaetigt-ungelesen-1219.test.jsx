@@ -23,6 +23,7 @@ import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appS
 import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
 import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
 import { V2LageVoll } from "../../modules/v2/ansicht/lage/V2LageVoll.jsx";
+import { lageErgebnis, _lageErgebnisVergessen } from "../../modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // T4 (C1) : la Lage reçoit le RÉSULTAT par la prop `lage`, calculé comme par l'hôte Leitstand.jsx
 import { V2LageKopf } from "../../modules/v2/ansicht/V2LageKopf.jsx";
 import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung, bestaetigungGelesen, V2_BESTAETIGT_UNGELESEN } from "../../modules/v2/ansicht/quote/quoteEcht.js";
 
@@ -40,7 +41,8 @@ function zeigen(k, { schirm = "voll" } = {}) {
   alsProfil("chefin"); _readFromFuerBank(k); schalterLeserSetzen(() => k);
   const s = echtStand();
   _appStandLeeren(); appStandMelden(s, { an: () => true });
-  const props = { daten: { weeks: s.weeks }, faelle: [], heute: "2026-12-19", onGehZu: () => {} };
+  _lageErgebnisVergessen();
+  const props = { lage: lageErgebnis({ weeks: s.weeks }, [], "2026-12-19"), heute: "2026-12-19", onGehZu: () => {} };   // T4 : comme l'hôte (Leitstand.jsx)
   const el = schirm === "voll" ? h(V2LageVoll, props) : h(V2LageKopf, props);
   const html = renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, el));
   return { html, text: txt(html) };
