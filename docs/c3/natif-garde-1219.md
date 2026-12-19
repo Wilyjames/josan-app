@@ -1,0 +1,40 @@
+# K-NATIF-GARDE (C3, 19.12.2026, train 5) — la wache garde aussi les assembleurs natifs
+
+Outillage des bancs, pas l'app : aucune clé, 0 fichier d'app touché. Base : c3/wache-fils-1219 @5fdcb42c06.
+
+## Le problème (constat K-WACHE-FILS, 21:33Z)
+esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les sources eux-mêmes, hors de Node fs : la wache ne voyait pas ces lectures.
+
+## La garde (scripts/bank-wache.mjs)
+- Accroche : le hook `resolve` de `module.registerHooks` (import ET require, dans chaque processus et worker qui porte la wache) repère l'ENTRÉE principale des paquets esbuild, rolldown, rollup, vite par l'URL RÉSOLUE (exports["."], main, module du package.json). Il renvoie vers une enveloppe générée par le hook `load` : `export *` du vrai paquet, plus des versions enveloppées de esbuild `build` / `context` / `buildSync`, de rolldown `rolldown` / `build` / `watch`, de rollup `rollup` / `watch` et de vite `build` ; « module.exports » pour require.
+- Greffon `bank-wache-natif-vor`, EN PREMIER (filtre /.*/ ; `enforce: "pre"` en plus pour vite) :
+  - à la résolution : refus si importeur + spécifieur (chemin relatif résolu sur le dossier de l'importeur, chemin absolu, ou nom nu / alias pris tel quel) répond à `istPaie || /lohn/i` ou à PGlite, AVANT toute résolution native ;
+  - puis résolution déléguée (`this.resolve` skipSelf / `build.resolve` marqué) et refus sur le chemin résolu ;
+  - au chargement : refus de la paie et de PGlite.
+- Greffon `bank-wache-natif-nach`, EN DERNIER (avant `builtin:vite-load-fallback` s'il existe) : tout fichier de code (js, mjs, cjs, jsx, ts, mts, cts, tsx, json, css, html) que personne n'a chargé est lu par `fs.readFileSync` de Node (enveloppé par la wache). Si `BANK_WACHE_NATIF_LESEN` nomme un fichier, chaque lecture y est notée (« natif-lecture », un nom, jamais de contenu).
+- `esbuild.buildSync` : REFUSÉ toujours (aucun greffon possible en synchrone), journalisé (« natif-sync »).
+- vite build est couvert 2 fois : par le greffon pre et parce que vite 8.1.4 importe « rolldown » par son nom nu. C'est vrai aussi pour « npx vite build » ou « npm run build » dans un fils qui hérite de la wache.
+- Aucun interrupteur. Un greffon de l'appelant passe APRÈS la garde. Prouvé : un resolveId qui vise la paie ne la court-circuite pas.
+
+### Non couvert (déclaré)
+- CLI natifs : le binaire esbuild, et les CLI rolldown et rollup (ils importent leur dist en relatif). Aussi les bindings .node importés directement, et `rolldown/experimental` scan / dev (minifySync et transform travaillent sur des chaînes).
+- Ids à ?query et ids virtuels : contrôlés pour la paie, mais chargés par l'outil. Fichiers non-code (images, etc.) laissés à l'outil après le contrôle du nom.
+- Lecture native des package.json et tsconfig pendant la résolution.
+- Un alias dont le spécifieur contient « lohn » est refusé sans exception, même vers les 2 chemins exacts de la règle 13:18Z.
+- esbuild et rollup NE SONT PAS dans node_modules du dépôt. Ils sont éprouvés sur une installation jetable (scratchpad, NATIF_PAKETE).
+
+## Outil de preuve : scripts/natif-ausschluss-1219.mjs (+ .json)
+- `node --import ./scripts/bank-wache.mjs scripts/natif-ausschluss-1219.mjs [--pruefen]`
+- Entrée : la liste `git ls-files` avec la pathspec n°47, en positifs de 1er niveau (le compte de noms de paie doit être 0, sinon arrêt).
+- Bancs natifs : le banc et ses aides relatives qui répondent au pré-grep natif.
+- Entrées : les littéraux de chemin de ces fichiers ; pour un build de l'app entière, les scripts de index.html.
+- Fermeture : traversée en Node sous la wache, avec le test du NOM AVANT toute lecture. Un module de paie est compté, jamais ouvert, et son nom n'est jamais écrit.
+- Verdicts :
+  - « ii-0 » : la fermeture n'a pas de paie ;
+  - « i-garde » : la garde protège le banc ; si le compte est > 0, elle REFUSERA ;
+  - « SORTI » : compte > 0 (ou entrées introuvables) ET pas de protection. Le banc est nommé et sort de la suite.
+- Liste fermée d'exceptions par chemin exact : les 2 bancs de ce lot (fichiers synthétiques hors dépôt).
+
+## Bancs
+- `src/__tests__/natif-garde-1219.test.js` (17) : rolldown, vite build (configFile:false), esbuild (build, context, buildSync, require) et rollup, sur des fichiers SYNTHÉTIQUES de os.tmpdir(). Résultats : neutre → passe et lu par Node ; src/lib/lohn.js (existe) → REFUS ; « lohn » au milieu → REFUS ; PGlite (spécifieur, chemin) → REFUS.
+- `src/__tests__/natif-ausschluss-1219.test.js` (3) : le .json est égal au calcul ; un dépôt git synthétique donne les verdicts attendus, et aucune lecture de paie n'est tentée.
