@@ -26,7 +26,7 @@ clair à l'écran. « Künftig berechnet » reste « nicht gemessen » tant qu'a
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs.
 
-**Rückweg** : clé absente ou ≠ "an" (ou données réelles AUS) → aucune lecture en plus, l'écran d'hier à l'octet
+**Rückweg** : clé absente ou ≠ "an" (ou données réelles AUS) → aucune lecture en plus, App identisch : l'écran d'hier à l'octet
 (Steuerung seulement avec `concept:v2_ecran_steuerung_1218`, colonne « Beste vergleichbare Woche » « nicht gelesen »).
 
 **Banc** : `src/modules/v2/anschluss/__tests__/steuerung-echt-1219.test.jsx`.
