@@ -40,9 +40,7 @@ AN : `sucheFuer()` rend `zielSucheKreuz` ; les écrans `ansicht/choix/choixWelt.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Rien ici ne lit ni n'automatise la paie, les projets, Aufträge, Nachträge
 ou Angebote. Aucun montant, aucun nom, aucun motif d'absence, aucune ville.
 
-## Rückweg
-
-Clé absente ou ≠ « an » → `sucheFuer()` n'appelle pas `zielSucheKreuz` ; sans `regeln.fahrerRegel`, `ziel/suche.js` et
+**Rückweg** : clé absente ou ≠ « an » → `sucheFuer()` n'appelle pas `zielSucheKreuz` ; sans `regeln.fahrerRegel`, `ziel/suche.js` et
 `ziel/varianten.js` rendent exactement la même sortie qu'avant (banc). Aucune donnée écrite, aucune migration.
 Retrait complet : supprimer `ziel/weltBruecke.js`, `szenario/kreuzRichter.js`, la fonction `fahrerDa` et sa ligne dans
 `blatt` (`ziel/suche.js`), le dernier champ de la ligne `const opt = …` de `ziel/varianten.js`, les 4 lignes C2-BANC-CROISE de `ansicht/haus/hausSchalter.js` (commentaire, import, `V2_BANC_CROISE`,
