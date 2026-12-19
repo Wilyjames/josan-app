@@ -64,3 +64,10 @@ Attente de la coordination.
 - HOTFIX Planspiel PRÊT : reprise/rouges-planspiel-null-hotfix-1219 @ e07bc4deec (prod 0cfa530676 + cherry-pick 6675ca8379 + P1 fix:planspiel_laufend_null_1219) ; banc 6/6, passe Chromium « 0 laufend » = 0.
   P2 « Signale 0 » = FAUX POSITIF de ma regex (en-tête valeur puis libellé : « nicht gelesen | Signale », « 0 | Gesten ») ; h1 : « 0 Signale » = 0. Aucun commit P2. Question « 0 Gesten » (zwilling.js gesten: [] en dur) posée à COORD.
 - Probe ④ : reprise/rouges-probe-fest-1219 @ 76c580d24f (essai 4fc617b767), fix:planspiel_probe_fest_1219 AUS : les 4 lignes netz.signal.* de org.sinne sont fermées au catalogue (2 signaux de paie zu:true, 2 sperre) → grises. Banc 6/6 UTC+Berlin (seules ces 4 clés changent sur 1166 lignes), 16 voisins verts, build factice rc 0 / 169 / 0 hôte. app-pruefen 1440 clé AN en cours.
+
+## 19.12 07:02Z
+- HOTFIX PLANSPIEL PRÊT (une branche, base PROD 4827b151a4) : reprise/rouges-planspiel-hotfix-4827-1219 @ 4ce58c5a4b
+  = fix:planspiel_null_1218 + fix:planspiel_laufend_null_1219 + fix:planspiel_probe_fest_1219 (toutes AUS).
+- ④ probe_fest élargi (1450609dfc) : toute ligne « geste » fermée au catalogue (zu ou sperre) → grise ; sur la prod, exactement 11 lignes (4 netz.signal + 7 autonomie.*).
+- app-pruefen 1440 : clé AUS ohneProbe = 11 ; clés AN (sha final) ohneProbe = 0 (193 essayés). Reste dans ④ : 1-2 « sans fiche/sans phrase » de timing, ligne différente à chaque passe, présents aussi clé AUS.
+- Branches remplacées : rouges-probe-fest-1219 76c580d24f (essai, étroite), rouges-probe-fest-hotfix-1219 (base 0cfa).
