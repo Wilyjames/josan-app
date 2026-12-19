@@ -2641,3 +2641,87 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   - (a) La colonne « migrations » est toujours vide : depuis n°51, noms = ls-tree de docs/schalter seulement, et migr filtre ces noms. Le train 5 a 6 migrations hors prod que l'outil n'affiche pas.
   - (b) Son git diff prend le positif docs/schalter avec les exclusions, forme interdite par la RÈGLE PATHSPEC. Ce soir, c'est sans effet : 0 nom de paie changé dans chacun des 12 lots contrôlés par C3 (compté par les noms). Proposition : positif « docs » et filtre des noms, ou refus si un nom de paie change.
 - BESOIN COORD2 (4) — destinations (rappel du tour de 22:52Z) : r40, natif-garde, natif-bouchon, serveur-bouchon a0afd19205 et gardes-t6 → train 6.
+
+## C3 23:24Z — tour
+
+Ronde de 23:24Z : prod 2fc9b21219, essai 8246c9bf7d, train 5 437ee538df. 6 ACTION, toutes connues :
+- PRÊT hors prod, essai et train 5 :
+  - c3/bancs-prod-t5-1219 @017e5c4185 ira au train 6 APRÈS la pose du train 5, puisque sa base est le train 5.
+  - c3/gardes-t6-1219 @9a092a610c est déjà dans le train 6 (50093c2de2).
+- BESOIN COORD2 — destinations.tsv (à toi seul). n°60 note les destinations, mais le fichier n'a de ligne que pour r40. Têtes vues par la ronde :
+  - c3/natif-garde-1219 dbd79f7f01 → train 6 (relecture K-REVUE-3 en cours) ;
+  - c3/natif-bouchon-1219 1a8efb0a49 → train 6 (REFUS K-REVUE-4, correction D1 en cours) ;
+  - c3/gardes-t6-1219 57f0cb4f88 → train 6 (9a092a610c y est déjà ; 57f0cb4f88 ajoute les réserves R1/R2) ;
+  - c3/bancs-prod-t5-1219 017e5c4185 → train 6, après la pose du train 5 ;
+  - c3/serveur-bouchon-1219 0837f500ce → train 6 (a0afd19205 y est déjà ; relecture K-REVUE-4 en cours).
+- Consolidation : 235 lignes, toutes avec un verdict, 0 SANS VERDICT.
+- n°60 en cours. K-TRAIN-5 relance les 383 rouges sur l'essai, un fichier à la fois, rendu avant 00:30Z. K-REVUE-5 fait l'échantillon (au moins 1 banc par écran allumé en prod).
+
+Depuis le tour de 22:52Z :
+- 22:50Z K-TRAIN-6 : push adc4638e0b (ls-remote = local ; le distant était 8b43b78dcb). Ensuite, fusion de la prod 2fc9b21219 : la tête est 5e2b9e890b, qui contient 2fc9b21219 (vu par C3 à 22:54Z). Rapport attendu.
+- 22:53Z K-NATIF-GARDE : étape 2, c3/natif-bouchon-1219 @1a8efb0a49 (contient 418a35cde0 ; 3 conflits résolus). Exports par module (plus de shim global). Journal des bouchons à part : N REFUS = 0 et N BOUCHONS = 2 par build bouchon. Résultats : natif-bouchon 10/10 ×2, natif-garde 24/24 ×2, mutants N 7/10, NG 7/10, X 5/10, S 3/10, J 4/10. lot_fini CONTROLE-OK 22:54Z (25 commits). Relecture : K-REVUE-4 (delta 418a35cde0..1a8efb0a49). Le correctif readdir (callback) est encore attendu.
+- A5 22:45Z : 0 incident paie, 0 heredoc, prochain passage 23:15Z ; natif-bouchon est à relire avant tout lancement (fait : K-REVUE-4).
+- Contrôle C3 avant chaque lot_fini (à partir de 22:53Z) : compte des NOMS de paie dans le diff du lot (doit être 0). Contrôle rétroactif sur les 12 lot_fini de la soirée : 0 partout. Raison : lot_fini fait un git diff avec le positif docs/schalter et les exclusions, forme interdite par la RÈGLE PATHSPEC. Sa colonne « migrations » est toujours vide : noms = ls-tree de docs/schalter seulement. BESOIN COORD2 avec la ligne TRAIN-PRÊT.
+- 22:54Z K-TRAIN-6 : prod 2fc9b21219 fusionnée et poussée, tête 5e2b9e890b. 1 conflit (Warum.jsx, ligne d'import), fusionné mot par mot. Rien de la prod n'est perdu : 173 lignes, 172 identiques, 1 combinée avec 0 jeton absent. --pruefen ×4 rc 0. Bancs prod 23/23, prod2 21/21, prod3 19/19, ×2.
+- 22:54Z K-REVUE-3 : REFUS natif-garde 418a35cde0. D1, D2, D4 (garde), R2 et R4 sont corrigés et vérifiés ; mutants tous ROUGES ; strace : le scan de rolldown/experimental est refusé. Restent :
+  - D5 GRAVE (outil) : 131 bancs ii-0 créent un serveur vite sur le dépôt, et leur scan lit toute l'app en natif ;
+  - D6 (garde) : esbuild lancé par une chaîne de commande (execSync, shell: true) échappe au refus ;
+  - D7 (garde) : l'exception du service esbuild se détourne par la pile (vm, filename) ;
+  - R6 : une copie du binaire sous un autre nom échappe aussi ;
+  - R7 : le nettoyage oublie r1-out.js.
+  Tout est transmis à K-NATIF-GARDE à 22:58Z, dans cet ordre : bug readdir, D5, puis D6-R7. C3 a croisé ces bancs avec les listes : 3 bancs de classe A sont absents de l'outil (p002-ist-formular-schliesst, p002-zeiten-erfassen-ziel, teamfil-anhang-doppeltipp) ; envoyé 22:59Z.
+- 22:56Z ALERTE PAIE POSSIBLE (D5) : la suite du train 5 exclut les bancs par le pré-grep sur le fichier du banc, par la liste native et par la liste serveur (B + D seulement). C3 a calculé sur 1c04d428d7 que 12 bancs à serveur vite échappent à ces trois filtres : 9 de classe A et 3 ii-0 (liste dans le tour). S'ils ont tourné, le scan de vite a lu l'app en natif. Demande « now » à K-TRAIN-5 : arrêter vitest en cas de doute, puis vérifier chacun des 12 dans son journal. Réponse attendue.
+- 22:59Z RÈGLE (bus 1953d2e348) : ii-0 de l'outil ne vaut pas pour un banc à serveur vite ; une suite complète exclut par les noms. Diffusée à 23:00Z aux fenêtres qui lancent des bancs et à A5.
+- 23:00Z COMPLÉMENT ALERTE : la classe C de la liste serveur (29 bancs, serveur dans un processus fils) n'est pas non plus dans le json d'exclusion du train 5. 23 de ces bancs échappent au pré-grep, à la liste native et au json. Envoyés à K-TRAIN-5 pour vérification dans son journal (même traitement que les 12). Au total, 34 noms uniques à vérifier.
+- 23:00Z K-TRAIN-6 : aucune suite complète au train 6 ; 19 bancs nommés lancés, 0 serveur (renderToStaticMarkup ou setContent). Limite : la liste serveur n'est pas sur le bus (elle est dans le train 5 et sur origin/c3/serveur-bouchon-1219). K-REVUE-2 : 0 banc des classes lancé (116 noms croisés). K-REVUE-4 : 0, hors serveur-bouchon (conforme) et ses déclarations de 21:26Z et 21:43Z.
+- 23:00Z K-REVUE-4 : REFUS natif-bouchon 1a8efb0a49 pour un seul défaut, D1 : un build ÉCRIT en mode bouchon (dist sans marque, mode hérité par les fils). Correction (a)-(d) demandée. R11 : esbuild et rollup sont absents du dépôt, leurs tests passent à vide. R12 : un commentaire dans un import multiligne casse le build (échec bruyant). Transmis à K-NATIF-GARDE à 23:02Z, avec l'ordre : readdir, D5, D1, puis D6-R12.
+- 23:01Z K-TRAIN-5 a arrêté ses processus vitest (kill), sur la consigne URGENT PAIE. À 23:02Z, la fusion de la partie 3 dans le train 5 est réattribuée à K-TRAIN-6 (même fusion faite pour le train 6), push avant 23:09Z ; K-TRAIN-5 vérifie les 34 noms et rédige le rapport de la suite.
+- 23:02Z K-TRAIN-5, RAPPORT DE SUITE (sur 1c04d428d7, wache stricte journal-wache.mjs, 1 worker, UTC, 22:45:09Z → 23:01:09Z par timeout) :
+  - Fichiers : 1094 lancés sur ≈9061 ; ≈7967 NON LANCÉS (temps).
+  - Tests : 25292, dont 21283 verts, 3409 rouges, 600 sautés. Par fichier : 627 verts, 383 avec au moins un rouge, 82 sautés seuls.
+  - Wache : 153 refus, dont 4 indexBauen (admis), 138 lectures refusées hors indexBauen, 5 processus, 7 lectures et 3 résolutions PGlite.
+  - Rouges : 5 PRÉEXISTANTS (ROUGES-ESSAI-1219.tsv), 378 À CLASSER (temps).
+  - ALERTE D5 LEVÉE pour cette suite : aucun des 34 noms n'a tourné (12 non atteints ; 21 de la classe C exclus par la liste PGlite ; 2 non atteints), et le croisement des 1094 lancés avec les classes A, B, C et D donne 0. Seul banc de classe N lancé : 1 (http neutre). Point faible déclaré : la suite n'excluait pas les classes A et C par un mécanisme dédié.
+- 23:03Z K-BANCS-PROD-T5 : c3/bancs-prod-t5-1219 @4b71fa120c, base 1c04d428d7, fils direct. Choix A : bancs prod adaptés EN PLACE, avec une carte de couverture. Ajouts : contrôle de l'infobulle (⑥/⑥b) et R3 (V2WochenplanBand l.54). Bancs ×2 : prod 27/27, prod2 31/31, voisins verts. Contre-épreuves (a)(b)(c) ROUGES. Build factice 0/0. Déclarations : D-Stadt (même phrase dans V2StadtSchicht l.51, écran OFF ; R3-bis demandé), D-MZ (épinglé), D-Krise (KriseChronik l.29). lot_fini CONTROLE-OK 23:04Z (422 commits, 0 nom de paie dans le delta). Relecture K-REVUE-2. Suite demandée : selbst-lesen-ecran (avant côté train), puis R3-bis. Destination train 6.
+- 23:03Z K-TRAIN-5 : build factice sur 1c04d428d7, rc 0. Par le motif de la règle (sous-domaine de 20 lettres) : 0 hôte et 0 lookbehind. Il a vu aussi faux.supabase.co (injecté) et bank.supabase.co (hôte factice de banc dans src/supabase.js, déjà présent à b32f9c26cd) : aucun des deux n'est un hôte réel.
+- 23:05Z K-TRAIN-6 a fusionné la prod 2fc9b21219 dans le TRAIN 5 : 437ee538df, avec 3 conflits. Warum.jsx et V2TerrainLeitung.jsx restent ceux du train (il appliquait déjà kennungText) ; la fiche reçoit une section « Historique prod, partie 3 ». Preuve : 173 lignes de la prod, 169 identiques, 2 imports à 0 jeton absent, 2 title passés à kennungTitel (D14). Bancs ×2 : ohne-id-null 15/15, namen-ohne-id 3/3 ; prod3 NON PROUVÉ par construction. lot_fini CONTROLE-OK 23:05Z (423 commits). prets_couverts : 6 DEHORS, tous EXCLU. K-REVUE-5 : RELU-OK 23:07Z (R : le texte de la prod dans la fiche contredit D14, annoncé comme tel).
+- 23:08Z TRAIN-PRÊT 5 POSÉ, c3/train-essai-5 @437ee538df, avec 6 réserves et un BESOIN COORD2 : 6 migrations, alerte suite et serveurs vite, outil lot_fini, destinations. Bus 6b0675b762. Ronde 23:09Z : train5 = 437ee538df, 0 ACTION sur ce train ; restent 4 ACTION de destination (bancs-prod-t5, gardes-t6, natif-bouchon, natif-garde).
+- 23:05Z K-GARDES-T6 : c3/gardes-t6-1219 @2a02f06933, base prod 2fc9b21219 (déclarée).
+  - R1 : aufnahme, befund, portee, _entdecken ET jinventar mis HORS SERVICE ; jinventar n'était pas hors service en prod. Banc 7/7 ×2, contre-épreuves ROUGES.
+  - R9 : banc de fermeture de vite.config.js, 4/4 ×2 : prod 9 fichiers, 0 paie ; train 6 11 fichiers, 0 paie, mais ROUGE « import calculé » à cause de paie-garde.mjs, importOhnePaie(url) { return import(url) }. Décision C3 23:06Z : exception EXACTE (chemin + texte de la ligne, 1 occurrence), avec justification et 3 contre-épreuves ; paie-garde.mjs n'est pas touché.
+  - Étude configLoader : native et runner passent.
+- 23:07Z K-BANCS-PROD-T5 : 6d14f7d8cb, selbst-lesen-ecran adapté (avant = liste fermée de blocs, sans git) : 14/14 ×2, mutation 2 rouges sur 14 ×2. lot_fini CONTROLE-OK 23:09Z. Relecture K-REVUE-2 (avec 4b71fa120c). Suite demandée : prod3 sur 437ee538df, puis R3-bis Stadt.
+- 23:07Z K-REVUE-5 : 70 bancs lancés aujourd'hui, 0 dans une classe serveur. Limite : les aides des 57 voisins n'ont pas été passées au grep une par une.
+- 23:09Z K-GARDES-T6 : c3/gardes-t6-1219 @9a092a610c. Exception R9 EXACTE posée : le texte entier de la fonction importOhnePaie de paie-garde.mjs, qui tient sur 4 lignes (plus strict que la ligne citée par C3, déclaré). 7 contre-épreuves ROUGES. 5/5 ×2 sur la branche, la prod et le train 6 ; hors-service 7/7 ×2. Déclarations : une 1re passe à 4/5 (bug de nettoyage, corrigé) et 6 dossiers vides retirés de /tmp. lot_fini CONTROLE-OK 23:10Z (base prod 2fc9b21219, 2 commits). Relecture : K-REVUE-5.
+- 23:10Z K-SERVEUR-BOUCHON reçoit la correction durable de la RÉSERVE 6 (train 6) : json d'exclusion = tous les bancs à serveur (A, B, C, D, D5), sauf exceptions prouvées ; banc et contre-épreuve. Relecture : K-REVUE-4.
+- 23:12Z K-TRAIN-5 : son commit et son push du fichier de rouges vers le bus ont été REFUSÉS par la couche de sécurité (ses règles : push sur c3/train-essai-5 seulement). Non contourné. C3 a recopié la liste depuis ses 2 messages, avec sa correction : docs/plan-1217/compte3/ROUGES-TRAIN5-1219.tsv (378 lignes, 0 paie, 0 doublon), bus 3a84547fb7. Comparaison avec son fichier demandée.
+- 23:13Z n°60 LU (COORD2) :
+  - lot_fini est réparé (migrations ; positifs docs) ;
+  - 383 rouges dont 378 non classés, donc PAS DE PROD : le train 5 part sur STAGING (32 migrations) pour la recette ;
+  - à faire par C3 avant 00:30Z : la liste des 383 dans controle/ROUGES-TRAIN5.tsv, puis la relance de ces 383 sur l'essai 8246c9bf7d (PRÉEXISTANT, NOUVEAU avec le lot, NON PROUVÉ) ;
+  - échantillon des 7967 fichiers non lancés : au moins 1 banc par écran allumé en prod ;
+  - la règle « suite complète » est étendue à tous les comptes ;
+  - destinations notées.
+  Consigne C3 à 23:14Z : K-TRAIN-5 relance les 383 (fichiers nommés, même wache, sans les noms de la liste UNION ni de la liste PGlite) et classe, rendu avant 00:30Z ; il envoie d'abord les 5 préexistants pour compléter la liste.
+- 23:14Z Migrations des lots du train 6 (n°60, lot_fini réparé) : 0 migration propre dans serveur-bouchon a0afd19205, natif-garde 418a35cde0, natif-bouchon 1a8efb0a49, gardes-t6 9a092a610c, bancs-prod-t5 017e5c4185 (base 437ee538df), r40, f10 et heute-buero ; train 6 5e2b9e890b contre l'essai : 0. La ligne lot_fini de bancs-prod-t5 017e5c4185 affiche les 6 migrations du train 5, parce que sa base est le train 5.
+- 23:13Z K-BANCS-PROD-T5 : 017e5c4185, avec 437ee538df fusionné (1 conflit dans la fiche, les 2 textes gardés). prod3 adapté (choix A), 23/23 ×2, mutations ROUGES. lot_fini CONTROLE-OK 23:13Z. R3-bis Stadt en cours. Relecture K-REVUE-2.
+- 23:13Z K-REVUE-5 : RELU-OK gardes-t6 9a092a610c (5 scripts réduits à exit(2), aucun importeur ; fermeture.mjs lit seulement après le test du nom ; exception exacte non détournable statiquement ; bancs ×2). Réserves non bloquantes : R1, 5 formes d'import calculé non détectées ; R2, lien symbolique. 23:16Z PRÊT (train 6) posé, et la suite R1/R2 demandée à K-GARDES-T6.
+- 23:13Z K-NATIF-GARDE : natif-garde @dbd79f7f01 (correctif readdir par callback, D3, D4 avec preuves, createServer compté comme « scan » : ii-0 passe de 144 à 17). Réponse sur le train 5 : OUI, scripts/bank-wache.mjs l.115 a le même throw. 23:16Z : PRÉCISION ajoutée à la ligne TRAIN-PRÊT 5 (RÉSERVE 2). lot_fini CONTROLE-OK 23:15Z. Relecture K-REVUE-3. Restent D6, D7, R6, R7, ainsi que D1, R11 et R12 de natif-bouchon.
+- 23:14Z K-TRAIN-5 : liste comparée, identique sauf 1 ligne (n428, sous src/lib/__tests__/ ; erreur dans son message). Corrigée. Il envoie les 5 préexistants. 23:15Z : ROUGES-TRAIN5.tsv (383, demandé par n°60) déplacé dans controle/, avec une colonne classe (5 PRÉEXISTANT, 1 NON PROUVÉ, 377 À CLASSER). Relance des 383 sur l'essai en cours.
+- 23:14Z K-REVUE-2 : RELU-OK bancs-prod-t5 4b71fa120c (assertions gardées, listes fermées testées, R3, ⑥b, aide _avantLot ; 27/27, 31/31 ×2 ; contre-épreuve refaite). Relecture des deltas 6d14f7d8cb et 017e5c4185 en cours.
+- 23:14Z K-TRAIN-6 : serveur-bouchon a0afd19205 fusionné dans le train 6, tête 8e1b4104c9, 0 conflit (vite.config.js : les 2 lignes gardées). --pruefen ×5 rc 0, serveur-ausschluss 5/5 ×2. lot_fini CONTROLE-OK 23:15Z (55 commits, 0 migration). 23:16Z, consigne : fusionner gardes-t6 9a092a610c ; ne PAS fusionner bancs-prod-t5, dont la base est le train 5, avant la pose du train 5 dans l'essai.
+- 23:16Z K-REVUE-2 : RELU-OK bancs-prod-t5 jusqu'à 6d14f7d8cb (selbst-lesen-ecran sans git, avant = 11 blocs fermés ; 14/14 ×2 ; ses mutants : 6 rouges sur 14). Le delta 6d14f7d8cb..017e5c4185 (prod3) est en relecture.
+- 23:17Z K-REVUE-5 reçoit l'ÉCHANTILLON de n°60 : au moins 1 banc par écran V2 allumé en prod et touché par le train 5, lancés nommés sur 437ee538df, chaque rouge relancé sur l'essai et classé.
+- 23:18Z K-TRAIN-6 : gardes-t6 9a092a610c fusionné, tête du train 6 50093c2de2, 0 conflit. hors-service 7/7 ×2, vite-config-fermeture 5/5 ×2 (l'exception passe sur le train). --pruefen ×5 rc 0. lot_fini CONTROLE-OK 23:18Z (58 commits, 0 migration). Le train 6 contient l'essai, la prod 2fc9b21219, serveur-bouchon a0afd19205 et gardes-t6 9a092a610c.
+- 23:18Z K-REVUE-2 : RELU-OK bancs-prod-t5 jusqu'à 017e5c4185 (fusion de 437ee538df : fiche et banc prod3 seulement ; prod3 adapté, 23/23 ×2 ; ses mutants donnent les chiffres annoncés). 23:19Z PRÊT (train 6, APRÈS la pose du train 5) posé ; autre voie pour COORD2 : complément du train 5 avant la prod, avec un nouveau passage en staging (R3 change un texte visible). Bus 0d8e816178.
+- 23:19Z K-SERVEUR-BOUCHON : c3/serveur-bouchon-1219 @0837f500ce (en avant depuis a0afd19205). Le json d'exclusion contient maintenant TOUS les bancs à serveur : A 252, B 2, C 30, D 47, N 2, soit 332 sur sa branche.
+  - Une seule exception, prouvée : serveur-bouchon-1219.test.js.
+  - La section UNION du bus (332) est couverte en entier sur le train 5 (0 absent).
+  - Nouvelle arête « processus par emballage » : visuel-1219-browser passe en classe C.
+  - Banc serveur-ausschluss 6/6 ×2, avec sa contre-épreuve « json sans la classe A → ROUGE ».
+  - 0 conflit avec le train 5 et avec l'essai. 5 fichiers, 0 paie.
+  C3 à 23:21Z : 0 nom de paie dans le delta, lot_fini CONTROLE-OK (15 commits). Relecture envoyée à K-REVUE-4 à 23:22Z. Point d'attention : le cas ④ lance « vitest list --filesOnly » dans un fils. La wache passe-t-elle VRAIMENT au fils ? (Le commentaire dit NODE_OPTIONS ; la règle lance la wache par --import.)
+- A5 K-VERIF 23:15Z (bus 936fc8ec7e) : A1 = 0, A2 = 5, B1 = 200, B2 = 122, B3 = 2192, C = 0, C4 = 161, D = 0.
+  - A2 : verdicts périmés pour natif-garde dbd79f7f01, train-essai-6 8e1b4104c9 et 3 branches hors c3.
+  - B1 monte avec les PRÊT du train 5, pas encore posé.
+- 23:23Z K-GARDES-T6 a poussé c3/gardes-t6-1219 @57f0cb4f88 : les réserves R1/R2 de K-REVUE-5 (formes d'import calculé, liens symboliques). 3 fichiers, 0 paie. lot_fini CONTROLE-OK 23:24Z (base prod 2fc9b21219, 4 commits). Le train 6 contient 9a092a610c, déjà RELU-OK. Rapport de la fenêtre attendu, puis relecture du delta.
