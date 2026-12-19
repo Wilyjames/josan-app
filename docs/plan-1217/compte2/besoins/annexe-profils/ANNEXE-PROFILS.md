@@ -1,5 +1,7 @@
 # C2-ANNEXE-PROFILS (lot interne I61, compte 2) — Profil prouvé par le code pour l'ANNEXE-1 de FICHES-POSE-N
 
+
+**Suite : lot I75 (C2-PROFILS-B)** — `ANNEXE-PROFILS-B.md`. 66 (A) de plus (patchs 03 et 04) ; les (B) et (C) y sont reclassées par raison avec la sonde corrigée. Les tableaux B et C ci-dessous sont ceux d'I61, remplacés par ceux d'I75.
 Écrit le 19.12.2026 par la fenêtre C2-ANNEXE-PROFILS. Branche `reprise/c2-annexe-profils-1219`, créée depuis
 `origin/reprise/pose-1218-n-essai` @2dabda9b7e. **Documents et patchs seulement** : aucun code, aucune fiche du dépôt modifiée
 directement ; seul le champ **Profil** est traité (aucune « Empfehlung », aucun « Rückweg »).

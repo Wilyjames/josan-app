@@ -1,0 +1,792 @@
+diff --git a/docs/schalter/anforderungen-austritt-filter.md b/docs/schalter/anforderungen-austritt-filter.md
+index 4a5b2162b1..60b56b3905 100644
+--- a/docs/schalter/anforderungen-austritt-filter.md
++++ b/docs/schalter/anforderungen-austritt-filter.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["anforderungen.austritt_filter"]` — FAUTE-A2-partiels-30 (M2.a2-durch, 13.11.2026)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ Code : `src/modules/anforderungen/dispoAnsicht.js` (`empfaengerWahl`, option `austrittPruefen` ; `AUSTRITT_FILTER_SCHALTER` en fin de fichier) ; `DispoAnforderungen.jsx` (lit l'interrupteur et le jour).
+ Banc : `src/__tests__/m2-a2-durch-1113/mineure-30-austritt-filter.test.js`.
+ Aucune migration. Côté client seulement.
+diff --git a/docs/schalter/auth-konto-ohne-akte-hinweis.md b/docs/schalter/auth-konto-ohne-akte-hinweis.md
+index b3f0e3398e..c1c084ef92 100644
+--- a/docs/schalter/auth-konto-ohne-akte-hinweis.md
++++ b/docs/schalter/auth-konto-ohne-akte-hinweis.md
+@@ -1,5 +1,7 @@
+ # `auth:konto_ohne_akte_hinweis` — un compte sans fiche se dit à la Diagnose
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ **État livré : AUS.** T44, lot 42 C10.
+ 
+ ## Le constat
+diff --git a/docs/schalter/bestaetigung-erinnern-glocke-1121.md b/docs/schalter/bestaetigung-erinnern-glocke-1121.md
+index 6a5abe0194..57a93f4f59 100644
+--- a/docs/schalter/bestaetigung-erinnern-glocke-1121.md
++++ b/docs/schalter/bestaetigung-erinnern-glocke-1121.md
+@@ -1,5 +1,7 @@
+ # Schalter `read_from["bestaetigung:erinnern_glocke_1121"]` — « Unbestätigte erinnern » läutet beim Mitarbeiter
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „unbest“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5744` (`view==="unbest"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ M8, Nacht 21.11.2026 (Entscheid M6). Bank: `src/__tests__/m8-nuit-1121/erinnern-glocke.test.js`. Code: `src/modules/bestaetigung/erinnernGlocke.js`, Aufruf in `UnbestaetigtBoard.jsx` (`alleErinnern`).
+ 
+ ## Was der Schalter tut
+diff --git a/docs/schalter/bestaetigung-planungsfaelle-alle-1130.md b/docs/schalter/bestaetigung-planungsfaelle-alle-1130.md
+index 5013a040ce..79e990e641 100644
+--- a/docs/schalter/bestaetigung-planungsfaelle-alle-1130.md
++++ b/docs/schalter/bestaetigung-planungsfaelle-alle-1130.md
+@@ -1,5 +1,7 @@
+ # Schalter `bestaetigung:planungsfaelle_alle_1130` — offene Planungs-Fälle aller Wochen
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „unbest“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5744` (`view==="unbest"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 30.11.2026, Welle 3, Lot F3 (C03). Nur Client, keine Migration. Standard AUS (Schlüssel fehlt). Code : `src/modules/bestaetigung/planungsfaelleAlle.js`, `repository.js` (`rueckRepository.offeneFaelleAlle`, nur lesen), `components/UnbestaetigtBoard.jsx` (Abschnitt « PLANUNGS-FÄLLE »). Bank : `src/__tests__/v3-f3/c03-planungsfaelle-alle.test.jsx`.
+ 
+ Befund : Ein Planungs-Fall (`state:planungsfaelle`, gesetzt, wenn eine genehmigte Abwesenheit auf eine bestätigte Schicht fällt) war nur im Board SEINER Woche sichtbar und schließbar. Nach dieser Woche blieb er für immer « offen », ohne Bildschirm. Prod 30.11 : 2 offene Fälle aus einer Oktoberwoche.
+diff --git a/docs/schalter/datencenter-fakt-ohne-ids.md b/docs/schalter/datencenter-fakt-ohne-ids.md
+index b19dc1d83a..f24d6fe08d 100644
+--- a/docs/schalter/datencenter-fakt-ohne-ids.md
++++ b/docs/schalter/datencenter-fakt-ohne-ids.md
+@@ -1,5 +1,7 @@
+ # `datencenter:fakt_ohne_ids` — l'empreinte d'un report ne porte plus les ids
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ | | |
+ |---|---|
+ | Clé | `read_from["datencenter:fakt_ohne_ids"]` |
+diff --git a/docs/schalter/datencenter-plan-erledigt-bleibt.md b/docs/schalter/datencenter-plan-erledigt-bleibt.md
+index d9886d8fc2..1fe9710fa5 100644
+--- a/docs/schalter/datencenter-plan-erledigt-bleibt.md
++++ b/docs/schalter/datencenter-plan-erledigt-bleibt.md
+@@ -1,5 +1,7 @@
+ # `datencenter:plan_erledigt_bleibt` — « Plan erledigt » survit à la fermeture
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ | | |
+ |---|---|
+ | Clé | `read_from["datencenter:plan_erledigt_bleibt"]` |
+diff --git a/docs/schalter/durchfuehrung-befehl-ueberschreibungen.md b/docs/schalter/durchfuehrung-befehl-ueberschreibungen.md
+index b29385afbf..328012bd31 100644
+--- a/docs/schalter/durchfuehrung-befehl-ueberschreibungen.md
++++ b/docs/schalter/durchfuehrung-befehl-ueberschreibungen.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["durchfuehrung.befehl_ueberschreibungen"]` — FAUTE-A2-partiels-26 (M2.a2-durch, 13.11.2026)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fahrgemeinschaft“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Fuhrpark, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6042` (`view==="fahrgemeinschaft"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ Code : `src/lib/befehle.metier.js` (`durchfuehrungAbschliessen.rechte` ; `durchfuehrungUeberschreibungAn` en fin de fichier) ; `DurchfuehrungBoard.jsx` passe `overrides` (les mêmes surcharges que son `darf`).
+ Banc : `src/__tests__/m2-a2-durch-1113/befehl-ueberschreibungen-schalter.test.js` (AUS, EIN, EIN sans surcharge).
+ Aucune migration. Côté client seulement.
+diff --git a/docs/schalter/einreichen-krank-datum-de-1121.md b/docs/schalter/einreichen-krank-datum-de-1121.md
+index 62317b1071..5745042a2d 100644
+--- a/docs/schalter/einreichen-krank-datum-de-1121.md
++++ b/docs/schalter/einreichen-krank-datum-de-1121.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `einreichen:krank_datum_de_1121` — die Krankmeldung schreibt ihre Daten deutsch
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20066` (`MaC2Antrag`).
++
+ 21.11.2026, M8.personal (Nacht 20→21.11, FILE n°156 b, OUI M3 7d1p). Nur Client, keine Migration, keine Datenänderung. Neuer Schlüssel, Standard AUS (die Anzeige ändert sich).
+ 
+ Befund : Die Krankmeldung aus der Palette (`MaC2Antrag.jsx:78`) schrieb ihren Text als « Krank 2026-12-07 – 2026-12-09 · Arzt » (ISO). Die Anträge-Schirme, die Palette und die Warteschlange zeigen ihn schon deutsch ; die Suche des Mitarbeiters (`MaSearch.jsx:86`) zeigte ihn roh.
+diff --git a/docs/schalter/fuhrpark-bedarf-glocke-nur-voll.md b/docs/schalter/fuhrpark-bedarf-glocke-nur-voll.md
+index 174c4d502e..88de5df4bd 100644
+--- a/docs/schalter/fuhrpark-bedarf-glocke-nur-voll.md
++++ b/docs/schalter/fuhrpark-bedarf-glocke-nur-voll.md
+@@ -1,5 +1,7 @@
+ # fuhrpark:bedarf_glocke_nur_voll
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
++
+ - **Clé** : `fuhrpark:bedarf_glocke_nur_voll` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
+ - **Lecteur** : `src/modules/fuhrpark/planBedarf.js` (`bedarfGlockeSender`), appelé par `src/modules/fuhrpark/bedarfGlocke.js`.
+ - **État à la livraison** : AUS (clé neuve, 17.11.2026, M6.DIAG). Ne sert que si `fuhrpark:bedarf_glocke` est allumée.
+diff --git a/docs/schalter/fuhrpark-fuehrerschein-60-server-1204.md b/docs/schalter/fuhrpark-fuehrerschein-60-server-1204.md
+index 0a3918536f..684691ac34 100644
+--- a/docs/schalter/fuhrpark-fuehrerschein-60-server-1204.md
++++ b/docs/schalter/fuhrpark-fuehrerschein-60-server-1204.md
+@@ -1,5 +1,7 @@
+ # `fuhrpark:fuehrerschein_60_server_1204` — le palier 60 jours du permis posé par le serveur
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
++
+ **Lot** M10 T4a (04.12.2026) · branche `m10/zw-waechter-signale-1204` · migration `20261204200110_fuhrpark_fuehrerschein_60_server.sql`
+ (`_fz_fs60_soll`, `fuhrpark_fs60_ticken`, job `fuhrpark-fs-60` `27 4,5 * * *` = 06:27 Berlin (M10-A1 : était 29, minute interdite)) ;
+ navigateur : `src/modules/fuhrpark/server60.js`, `FuehrerscheinWaechter.jsx` (lignes inchangées en nombre).
+diff --git a/docs/schalter/fuhrpark-glocke-lot2-1205.md b/docs/schalter/fuhrpark-glocke-lot2-1205.md
+index 5860ac17f1..83f6f5beba 100644
+--- a/docs/schalter/fuhrpark-glocke-lot2-1205.md
++++ b/docs/schalter/fuhrpark-glocke-lot2-1205.md
+@@ -1,5 +1,7 @@
+ # Clé `fuhrpark:glocke_lot2_1205` — audit Glocke, lot 2 (M12, 05.12.2026)
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
++
+ État livré : **AUS** (clé absente de `read_from`). Rien ne change à la pose des migrations.
+ 
+ | Défaut | Sous la clé AN | Où |
+diff --git a/docs/schalter/fuhrpark-glocke-ohne-uebergabe-1124.md b/docs/schalter/fuhrpark-glocke-ohne-uebergabe-1124.md
+index a590ce7d3e..552ea14940 100644
+--- a/docs/schalter/fuhrpark-glocke-ohne-uebergabe-1124.md
++++ b/docs/schalter/fuhrpark-glocke-ohne-uebergabe-1124.md
+@@ -1,5 +1,7 @@
+ # `fuhrpark:glocke_ohne_uebergabe_1124` — cloche quotidienne « Fahrzeug ohne Übergabe-Protokoll »
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
++
+ **Lot** n°1065f Fuhrpark lot 2 (24.11.2026) · branche `m8/lot-1124-fuhrpark-lot2` · base `95d7347405`
+ **État livré** ÉTEINT. Client seul, **aucune migration**.
+ Décision M8 (délégation du propriétaire, ordre 18.11 : « le compte approprié doit recevoir la notification ») ;
+diff --git a/docs/schalter/fuhrpark-schaden-jedes-fahrzeug.md b/docs/schalter/fuhrpark-schaden-jedes-fahrzeug.md
+index d538845f05..258e1d53d1 100644
+--- a/docs/schalter/fuhrpark-schaden-jedes-fahrzeug.md
++++ b/docs/schalter/fuhrpark-schaden-jedes-fahrzeug.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `fuhrpark:schaden_jedes_fahrzeug` (AUS par défaut)
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ **T02**, porteur M1.ba-05, 12.11.2026 : déclarer un dégât, un Unfall ou une Panne sur tout véhicule que le Mitarbeiter a utilisé (pool, Fahrgemeinschaft), avec photo et date.
+ 
+ ## Ce qu'il fait
+diff --git a/docs/schalter/fuhrpark-tuev-60-server-1204.md b/docs/schalter/fuhrpark-tuev-60-server-1204.md
+index 6434c9dbc5..a852fb292b 100644
+--- a/docs/schalter/fuhrpark-tuev-60-server-1204.md
++++ b/docs/schalter/fuhrpark-tuev-60-server-1204.md
+@@ -1,5 +1,7 @@
+ # `fuhrpark:tuev_60_server_1204` — le palier 60 jours du TÜV posé par le serveur
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
++
+ **Lot** M10 T4a (04.12.2026) · branche `m10/zw-waechter-signale-1204` · migration `20261204200100_fuhrpark_tuev_60_server.sql`
+ (`_fz_tuev60_soll`, `fuhrpark_tuev60_ticken`, job pg_cron `fuhrpark-tuev-60` `19 4,5 * * *` = 06:19 Berlin) ;
+ navigateur : `src/modules/fuhrpark/server60.js`, `FuhrparkWaechter.jsx` (lignes inchangées en nombre).
+diff --git a/docs/schalter/fuhrpark-unfall-verletzt-hinweis-1130.md b/docs/schalter/fuhrpark-unfall-verletzt-hinweis-1130.md
+index 3a74809885..5f9072938a 100644
+--- a/docs/schalter/fuhrpark-unfall-verletzt-hinweis-1130.md
++++ b/docs/schalter/fuhrpark-unfall-verletzt-hinweis-1130.md
+@@ -1,5 +1,7 @@
+ # `fuhrpark:unfall_verletzt_hinweis_1130` — un Unfall de véhicule renvoie le blessé au Verbandbuch
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
++
+ **Lot** audit L6 (30.11.2026) · branche `m3/lot-l6` · client seul, **aucune migration**.
+ **État livré** ÉTEINT (clé absente).
+ 
+diff --git a/docs/schalter/hotfix-rund-um-die-uhr-1215.md b/docs/schalter/hotfix-rund-um-die-uhr-1215.md
+index bcaa15255b..4b31efecb2 100644
+--- a/docs/schalter/hotfix-rund-um-die-uhr-1215.md
++++ b/docs/schalter/hotfix-rund-um-die-uhr-1215.md
+@@ -1,5 +1,7 @@
+ # hotfix:rund_um_die_uhr_1215
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ **Clé** : `read_from["hotfix:rund_um_die_uhr_1215"]` = "an" (AUS par défaut), client seulement.
+ Rückweg : clé absente ou ≠ "an" → l'app d'aujourd'hui, à l'octet : `tagesDeckung` est celle de schichtSpuren.js
+ (banc ② : 4 000 jours tirés au sort, 4 valeurs éteintes, résultats identiques) ; dans App.jsx, la branche AUS de chaque
+diff --git a/docs/schalter/hotfix-tank-ma-premium-1214.md b/docs/schalter/hotfix-tank-ma-premium-1214.md
+index ce079ee1a7..5743095b58 100644
+--- a/docs/schalter/hotfix-tank-ma-premium-1214.md
++++ b/docs/schalter/hotfix-tank-ma-premium-1214.md
+@@ -1,5 +1,7 @@
+ # hotfix:tank_ma_premium_1214
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
++
+ **Clé** : `read_from["hotfix:tank_ma_premium_1214"] = "an"` (AUS par défaut). Lue côté client seulement
+ (`src/modules/maB3/tankPremium1214.jsx`, `tankPremiumAn()`). Ordre de la propriétaire, 14.12.2026 : « ça doit rendu premium »
+ — l'écran Tank du Mitarbeiter, au téléphone.
+diff --git a/docs/schalter/kasten-sonstiges-auch-mit-typ.md b/docs/schalter/kasten-sonstiges-auch-mit-typ.md
+index 4bb3e13447..26e22f4f1d 100644
+--- a/docs/schalter/kasten-sonstiges-auch-mit-typ.md
++++ b/docs/schalter/kasten-sonstiges-auch-mit-typ.md
+@@ -1,5 +1,7 @@
+ # kasten:sonstiges_auch_mit_typ
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ - **Clé** : `kasten:sonstiges_auch_mit_typ` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
+ - **Lecteur** : `src/modules/einsatzsteuerung/components/KastenAuftrag.jsx` → `kundeWahlVon` (`src/modules/einsatzsteuerung/kastenAuftrag.js`).
+ - **État à la livraison** : AUS (clé neuve, 17.11.2026, M6.DIAG, vu à la R9 du staging).
+diff --git a/docs/schalter/komm-anfragen-nur-mit-recht.md b/docs/schalter/komm-anfragen-nur-mit-recht.md
+index a27e7daffa..43cd2f56fa 100644
+--- a/docs/schalter/komm-anfragen-nur-mit-recht.md
++++ b/docs/schalter/komm-anfragen-nur-mit-recht.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `komm:anfragen_nur_mit_recht` — Anfragen nur mit Entscheidungsrecht (FAUTE-A2-partiels-03)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5810` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 13.11.2026, M2.a2-partiels (Audit 1113, lot partiels). Nur Client, keine Migration.
+ 
+ Befund : `src/modules/mitteilungen/warteschlange.js` (`sichtbareArten`) zählte « LN prüfen » (`ln`) und « Bewerten »
+diff --git a/docs/schalter/komm-antraege-ansicht.md b/docs/schalter/komm-antraege-ansicht.md
+index d0bb6e320e..408291726d 100644
+--- a/docs/schalter/komm-antraege-ansicht.md
++++ b/docs/schalter/komm-antraege-ansicht.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `komm:antraege_ansicht` — Team › Anträge nur mit der Ansicht « antr » (rev dispoteam, P085-1 / P087-F1)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 11.11.2026. Nur Client, keine Migration. Code: `src/modules/dispoteam/komm/kommRubriken.js` (`antraegeSichtbar`,
+ `ANTR_SCHALTER`), `src/modules/dispoteam/komm/KommTeam.jsx` (Rail, Panel, Zähler, Faden « Eingänge »).
+ Bank: `src/__tests__/rev-dispoteam-1111/parcours/p085-komm-antraege-ohne-recht.test.jsx` (beide Stellungen).
+diff --git a/docs/schalter/koordination-eskalation-ab-uebergabe-1130.md b/docs/schalter/koordination-eskalation-ab-uebergabe-1130.md
+index 3487cb80b2..49e6f42bb8 100644
+--- a/docs/schalter/koordination-eskalation-ab-uebergabe-1130.md
++++ b/docs/schalter/koordination-eskalation-ab-uebergabe-1130.md
+@@ -1,5 +1,7 @@
+ # Schalter `koordination:eskalation_ab_uebergabe_1130` — die 24 Stunden einer Eskalation zählen ab der Neuvergabe
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).
++
+ 30.11.2026, M3 Welle 4 G1 (C43-AUFG). Migration `20261130196100_eskalation_ab_uebergabe.sql`, Client
+ `src/modules/koordination/repository.js` (todoSpeichern setzt `uebergabeAm`) und `src/modules/koordination/logic.js`
+ (`aufgabeEskalationAb`). Standard AUS.
+diff --git a/docs/schalter/koordination-eskalation-server-1130.md b/docs/schalter/koordination-eskalation-server-1130.md
+index 6591c6747e..efdba3988d 100644
+--- a/docs/schalter/koordination-eskalation-server-1130.md
++++ b/docs/schalter/koordination-eskalation-server-1130.md
+@@ -1,5 +1,7 @@
+ # Schalter `koordination:eskalation_server_1130` — die Eskalation einer Aufgabe ohne Rückmeldung kommt vom Server
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).
++
+ 30.11.2026, Lot L7 (C43-AUFG). Migration `20261130131000_l7_aufgabe_eskalation_server.sql`, Client `src/modules/koordination/eskalationServer.js` (lu par `components/KoordinationWaechter.jsx`). Standard AUS.
+ 
+ Befund : Die Glocke « Aufgabe eskaliert — keine Rückmeldung » (kritisch, an den Auftraggeber und die Geschäftsführung, 24 h nach der Vergabe ohne Organisation und ohne Status) entstand nur im Browser (`KoordinationWaechter`). Ohne angemeldetes Profil : keine Eskalation. Die Fristerinnerung selbst läuft schon serverseitig (`notify_auto_taeglich`, T44).
+diff --git a/docs/schalter/kraftstoff-alarm-server.md b/docs/schalter/kraftstoff-alarm-server.md
+index 818ec28c52..c4adb22054 100644
+--- a/docs/schalter/kraftstoff-alarm-server.md
++++ b/docs/schalter/kraftstoff-alarm-server.md
+@@ -1,5 +1,7 @@
+ # Interrupteur · La cloche du dépassement carburant est posée par le serveur · `read_from["kraftstoff:alarm_server"]`
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ > M1.ba-01, 12.11.2026, d'après la branche `a/t40-1112` @57e4800829 (T40, A.t40).
+ > Migration `20261112402140_t40_ks_schaetzung_glocke_server.sql` : une seule fonction, aucune table, aucun cron, aucun droit retiré, aucun DELETE.
+ > **Qui allume** : le coordinateur (M2), sur preuve, **staging d'abord, puis prod**. Le montage (migration, code) est fait par le train (M2.chef-train-a). **Ce document ne bascule rien.**
+diff --git a/docs/schalter/kraftstoff-beleg-verlust-warnung-1121.md b/docs/schalter/kraftstoff-beleg-verlust-warnung-1121.md
+index 6c02dbfda5..3913da5a97 100644
+--- a/docs/schalter/kraftstoff-beleg-verlust-warnung-1121.md
++++ b/docs/schalter/kraftstoff-beleg-verlust-warnung-1121.md
+@@ -1,5 +1,7 @@
+ # kraftstoff:beleg_verlust_warnung_1121
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
++
+ - **Clé** : `app_config.read_from["kraftstoff:beleg_verlust_warnung_1121"]` — allumée : `"an"` (`schalterAn(K) === true`, lu dans un try/catch). Absente, `""`, `"aus"`, `"ein"`, `true`, `"AN"` : AUS.
+ - **Lecteur** : `src/modules/maB3/TankNachtraeglich.jsx` (`belegVerlustWarnungAn`, composant `BelegVerlustWarnung`), dans `TankMaAktionen`.
+ - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-beleg-verlust-warnung-1121`, n°190). Aucune migration.
+diff --git a/docs/schalter/kraftstoff-chronologisch-heute-zuerst.md b/docs/schalter/kraftstoff-chronologisch-heute-zuerst.md
+index 52e4e65339..5748f5c987 100644
+--- a/docs/schalter/kraftstoff-chronologisch-heute-zuerst.md
++++ b/docs/schalter/kraftstoff-chronologisch-heute-zuerst.md
+@@ -1,5 +1,7 @@
+ # kraftstoff:chronologisch_heute_zuerst
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ - **Clé** : `kraftstoff:chronologisch_heute_zuerst` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
+ - **Lecteur** : `src/modules/kraftstoff/zeitOrdnung.js` (`anfragenNachZeit`, `chronoAn`) ; écran `LeitstandAnfragen.jsx` (« Anfragen — Freigabe »).
+ - **État à la livraison** : AUS (clé neuve, 17.11.2026, hotfix ordre du propriétaire).
+diff --git a/docs/schalter/kraftstoff-konto-verwaist-1119.md b/docs/schalter/kraftstoff-konto-verwaist-1119.md
+index 654b0aed11..4d16c05fc8 100644
+--- a/docs/schalter/kraftstoff-konto-verwaist-1119.md
++++ b/docs/schalter/kraftstoff-konto-verwaist-1119.md
+@@ -1,5 +1,7 @@
+ # `kraftstoff:konto_verwaist_1119` — compte carburant orphelin nommé par les Stammdaten
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ Reprise 19.11.2026 (audit M6, oubli m1/ba-05-material-1111, commit d'origine c82338057b, INVARIANTS l.173).
+ 
+ | | Leitstand › Belege, liste des soldes |
+diff --git a/docs/schalter/kraftstoff-lexoffice-status-frisch-1206.md b/docs/schalter/kraftstoff-lexoffice-status-frisch-1206.md
+index 186d502df0..f561bff308 100644
+--- a/docs/schalter/kraftstoff-lexoffice-status-frisch-1206.md
++++ b/docs/schalter/kraftstoff-lexoffice-status-frisch-1206.md
+@@ -1,5 +1,7 @@
+ # Schalter `kraftstoff:lexoffice_status_frisch_1206` (Client) — die Lexoffice-Plakette liest nach, wenn sich etwas ändert
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 06.12.2026, M10-L (Mission 21 Punkt 5; Audit der Kreisläufe vom 04.12, Team B, weitergegebener Befund B2 T2).
+ Branche `m10/b-transmis-lexoffice-1206`. **Standard AUS** (fehlt in `read_from`). Wirkt nur zusammen mit
+ `kraftstoff:lexoffice_status_1201` (ohne diesen wird keine Plakette montiert). Keine Migration, keine Edge.
+diff --git a/docs/schalter/kraftstoff-lexoffice-testlauf-rueckzug-1206.md b/docs/schalter/kraftstoff-lexoffice-testlauf-rueckzug-1206.md
+index 90d84fc1ca..341d6b143f 100644
+--- a/docs/schalter/kraftstoff-lexoffice-testlauf-rueckzug-1206.md
++++ b/docs/schalter/kraftstoff-lexoffice-testlauf-rueckzug-1206.md
+@@ -1,5 +1,7 @@
+ # Schalter `kraftstoff:lexoffice_testlauf_rueckzug_1206` (Client) — zurückgezogener Testlauf sagt nicht mehr „in Lexoffice prüfen“
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 06.12.2026, M10-L (Mission 21 Punkt 7; Audit der Kreisläufe vom 04.12, Team B, weitergegebener Befund B2 T4).
+ Branche `m10/b-transmis-lexoffice-1206`. **Standard AUS** (fehlt in `read_from`). Wirkt nur zusammen mit
+ `kraftstoff:lexoffice_status_1201`. Keine Migration, keine Edge.
+diff --git a/docs/schalter/kraftstoff-ma-nachtraeglich.md b/docs/schalter/kraftstoff-ma-nachtraeglich.md
+index d542c8105a..d495442b30 100644
+--- a/docs/schalter/kraftstoff-ma-nachtraeglich.md
++++ b/docs/schalter/kraftstoff-ma-nachtraeglich.md
+@@ -1,5 +1,7 @@
+ # Interrupteur · `read_from["kraftstoff:ma_nachtraeglich"]` — Kraftstoff côté Mitarbeiter (T04)
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
++
+ > M1.ba-12, 12.11.2026, branche `m1/ba-12-t04-1112`. Concept `coord/bus-1111:travail/concepts/T04.md` (validé par le propriétaire).
+ > Migration `supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql`. **Standard AUS. Ce document ne bascule rien.** Seul A bascule, staging d'abord.
+ 
+diff --git a/docs/schalter/kraftstoff-offline-vorbehalt-1121.md b/docs/schalter/kraftstoff-offline-vorbehalt-1121.md
+index 14fd306bfb..570b81b715 100644
+--- a/docs/schalter/kraftstoff-offline-vorbehalt-1121.md
++++ b/docs/schalter/kraftstoff-offline-vorbehalt-1121.md
+@@ -1,5 +1,7 @@
+ # Schalter `kraftstoff:offline_vorbehalt_1121` — der Bildschirm verspricht offline keinen Erfolg mehr
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
++
+ M8 · NUIT 21.11.2026 · n°189 (entschieden von F3). Messung : `fuelreq-portes-mesure-pglite` @0307ae6ee0 (n°191).
+ 
+ ## Worum es geht
+diff --git a/docs/schalter/ma-antraege_per_id.md b/docs/schalter/ma-antraege_per_id.md
+index 0053fec970..3a0e4ca2b4 100644
+--- a/docs/schalter/ma-antraege_per_id.md
++++ b/docs/schalter/ma-antraege_per_id.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `ma:antraege_per_id` (read_from, app_config)
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20059` (`MaC2SucheTor`).
++
+ - **Faute** : FAUTE-SICHT-03 (audit ba-14, 12.11.2026) — homonymes. « Mes Anträge » de la recherche MA rapprochait par le NOM : l'Antrag d'un homonyme (autre maId) se rangeait chez moi.
+ - **Code** : `src/components/MaSearch.jsx`, `meinAntrag(a, name, meId, perId)` (fin du module) ; `maSuchTreffer({ …, meId })`.
+ - **AUS (absent, défaut)** : rapprochement par le nom, identique à avant. Aussi quand l'appelant ne passe pas `meId`.
+diff --git a/docs/schalter/ma-nur-ansicht-ohne-tuer.md b/docs/schalter/ma-nur-ansicht-ohne-tuer.md
+index 285275d454..65914de964 100644
+--- a/docs/schalter/ma-nur-ansicht-ohne-tuer.md
++++ b/docs/schalter/ma-nur-ansicht-ohne-tuer.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `ma:nur_ansicht_ohne_tuer` (P104 · Nur-Ansicht ohne Schreib-Tür, 14.11.2026)
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19991` (`MaAbweichungMelden`).
++
+ Client: `src/modules/audit/components/MaAbweichungMelden.jsx` (`NUR_ANSICHT_OHNE_TUER`, gelesen über `data/backendFlag.js#schalterAn`).
+ Server: **keine Migration, keine RPC, kein Recht.** Reine Anzeige: der Schalter entfernt einen Knopf, er erlaubt nichts.
+ Bänke: `src/modules/audit/__tests__/p104-nur-ansicht-ohne-tuer.test.jsx` (AUS und EIN), und `qm4-die-tuer-des-mitarbeiters.test.jsx` bleibt unverändert — sie beschreibt den Stand AUS.
+diff --git a/docs/schalter/ma-profil-p57a.md b/docs/schalter/ma-profil-p57a.md
+index fe4e7b02c4..1fcad53dd8 100644
+--- a/docs/schalter/ma-profil-p57a.md
++++ b/docs/schalter/ma-profil-p57a.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `ma:profil_p57a` (T44.9, portage MQ_PROFIL — P57 A)
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20066` (`MaC2Antrag`).
++
+ Depuis `MQ_PROFIL=true` (`src/legacy/App.jsx:654`), l'écran du profil MA est `ProfilMaquette.jsx` ; `MaProfil` n'est plus monté. Neuf lignes écrites le 30.10 pour `MaProfil` sont donc restées dans une zone morte : personne ne les voit. Cette clé allume leur portage dans l'écran vivant.
+ 
+ - Où : `app_config.read_from["ma:profil_p57a"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.
+diff --git a/docs/schalter/material-rueckgabe-server-1130.md b/docs/schalter/material-rueckgabe-server-1130.md
+index f20582d523..d05d690dfe 100644
+--- a/docs/schalter/material-rueckgabe-server-1130.md
++++ b/docs/schalter/material-rueckgabe-server-1130.md
+@@ -1,5 +1,7 @@
+ # `material:rueckgabe_server_1130` — « Material-Rückgabe fällig » mené par le serveur (C14)
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5554` (`MaterialWaechter`).
++
+ **Lot** vague 3 F2 (30.11.2026) · branche `m3/v3-f2` · migration `20261130194100_material_rueckgabe_server.sql`
+ (`_mat_rg_soll`, `_mat_rg_dispo_ruht`, `material_rueckgabe_fuehren`, étape ⑦ de `waechter_uhr_ticken`) ;
+ navigateur : `src/modules/material/rueckgabeServer.js`, `MaterialWaechter.jsx`.
+diff --git a/docs/schalter/netz-vorschlag-eindeutig-1208.md b/docs/schalter/netz-vorschlag-eindeutig-1208.md
+index e1e4640648..63803d07e4 100644
+--- a/docs/schalter/netz-vorschlag-eindeutig-1208.md
++++ b/docs/schalter/netz-vorschlag-eindeutig-1208.md
+@@ -1,5 +1,7 @@
+ # Schalter `netz:vorschlag_eindeutig_1208` — Cockpit: jede Karte sagt, worum es geht
+ 
++**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
++
+ 08.12.2026, M3 (Branche `m3/netz-vorschlag-eindeutig-1208`, Basis Prod `de68a37eea`). `read_from`, nur der **Client** liest ihn.
+ Standard **AUS** (Schlüssel fehlt); nur `"an"` schaltet ein.
+ 
+diff --git a/docs/schalter/notation-hilfe-objektiv.md b/docs/schalter/notation-hilfe-objektiv.md
+index eef43807ec..bb67174e98 100644
+--- a/docs/schalter/notation-hilfe-objektiv.md
++++ b/docs/schalter/notation-hilfe-objektiv.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `notation:hilfe_objektiv` — der Hilfetext der objektiven Note sagt, wie sie entsteht
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „notation“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6130` (`view==="notation"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 14.11.2026 (P85, Zug 41, C-QM ; Quelle feat/qcm-nb1 @429fff8032, QCM K27.3b). Client:
+ `src/modules/notation/components/StellungnahmeBereich.jsx` (Hinweis unter „NOTEN-ÜBERSICHT“). Keine Migration.
+ Bänke: `src/__tests__/qcm/k4-qcm-nb1.test.js` (EIN), `src/__tests__/m5-t41-p85/p85-schalter-aus.test.js` (AUS).
+diff --git a/docs/schalter/notation-objektiv-mit-punkten.md b/docs/schalter/notation-objektiv-mit-punkten.md
+index 119e73089f..1d1155b224 100644
+--- a/docs/schalter/notation-objektiv-mit-punkten.md
++++ b/docs/schalter/notation-objektiv-mit-punkten.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["notation:objektiv_mit_punkten"] = "an"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-08)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „notation“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6130` (`view==="notation"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 13.11.2026. Décision du propriétaire (04:40Z, « selon la proposition de M1 », choix a). Aucune migration.
+ Code : `src/modules/notation/logic.js` (`objektivAnzeige`), appelé par `StellungnahmeBereich.jsx` (pastille « objektiv »).
+ Banc : `src/__tests__/audit2-1113/a2-gestes/a2-gestes-07-08-notation-entscheide.test.js`.
+diff --git a/docs/schalter/planung-edit-monat-zu.md b/docs/schalter/planung-edit-monat-zu.md
+index e54f5ddde9..4ea3c62e9e 100644
+--- a/docs/schalter/planung-edit-monat-zu.md
++++ b/docs/schalter/planung-edit-monat-zu.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `planung:edit_monat_zu` (13.11.2026 · M1.a3-app, fautes A3-app-T3-01 et A3-app-T3-02)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ Client: `PlanEdit` in `src/legacy/App.jsx` — `teamVomVortag` (l.7917) und (folgt, T3-02) `dupB` (l.8487), gelesen über
+ `stammSchalterAn` (`src/data/backendFlag.js#schalterAn`, Wert `"an"`). Bänke:
+ `src/__tests__/audit3-1113/a3-app/A3-app-T3-01-team-vom-vortag-monat-zu.rouge.test.js`,
+diff --git a/docs/schalter/planung-ersetzt-hinweis-1121.md b/docs/schalter/planung-ersetzt-hinweis-1121.md
+index adda174934..0e8d5edff4 100644
+--- a/docs/schalter/planung-ersetzt-hinweis-1121.md
++++ b/docs/schalter/planung-ersetzt-hinweis-1121.md
+@@ -1,5 +1,7 @@
+ # Schalter `read_from["planung:ersetzt_hinweis_1121"]` — « Zuvor bestätigt von <Name> » im Wochenplan
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ M8, Nacht 21.11.2026 (Entscheid M6 56dn). Bank: `src/lib/planung/__tests__/m8-nuit-1121-ersetzt-hinweis.test.jsx`.
+ 
+ ## Was der Schalter tut
+diff --git a/docs/schalter/planung-fahrer-kandidaten.md b/docs/schalter/planung-fahrer-kandidaten.md
+index d708f01eb0..e8972deb69 100644
+--- a/docs/schalter/planung-fahrer-kandidaten.md
++++ b/docs/schalter/planung-fahrer-kandidaten.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["planung:fahrer_kandidaten"]` — la pastille « Schicht prête » propose un conducteur
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ T44 · 41 P44 (M3.ma-b, 16.11.2026). Client seul (`src/legacy/App.jsx`, ligne 10174).
+ Aucune migration, aucun droit, aucune écriture, aucun réseau.
+ 
+diff --git a/docs/schalter/planung-kasten-fluss-1121.md b/docs/schalter/planung-kasten-fluss-1121.md
+index 38f38891d1..55b2dee17e 100644
+--- a/docs/schalter/planung-kasten-fluss-1121.md
++++ b/docs/schalter/planung-kasten-fluss-1121.md
+@@ -1,5 +1,7 @@
+ # planung:kasten_fluss_1121
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ - **Clé** : `app_config.read_from["planung:kasten_fluss_1121"]` — allumée : `"an"` (`schalterAn(K) === true`, dans un try). Absente ou toute autre valeur : AUS.
+ - **Lecteur** : `src/modules/einsatzsteuerung/kastenFluss1121.js` (`kastenFlussAn`, `kastenFlussStattSprung`), appelé par `src/legacy/App.jsx` (`scrollDetail`) ; à l'ouverture, `<html data-kasten-fluss>` ; règles `src/styles.js` (`[data-kasten-fluss] .k2-detail`). Le `div.k2-detail` d'App.jsx n'est pas touché.
+ - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-r70-kasten-fluss-1121`, n°70 RÉÉCRIRE réduit, DECISION-E2-a). Aucune migration, aucune écriture.
+diff --git a/docs/schalter/planung-uebertragen-ersetzt-melden-1122.md b/docs/schalter/planung-uebertragen-ersetzt-melden-1122.md
+index 4353ee76b7..d64f01af7e 100644
+--- a/docs/schalter/planung-uebertragen-ersetzt-melden-1122.md
++++ b/docs/schalter/planung-uebertragen-ersetzt-melden-1122.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `planung:uebertragen_ersetzt_melden_1122` — « Übertragen » rend la personne qu'il remplace (HOTFIX 22.11.2026)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ Ordre du propriétaire (22.11) : « Corrige tous les défauts du Baukasten. Beaucoup de personnes ont eu des problèmes pour confirmer leur Schicht et il y a eu des disparitions de Schichten. »
+ 
+ - Où : `app_config.read_from["planung:uebertragen_ersetzt_melden_1122"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.
+diff --git a/docs/schalter/planung-uebertragen-material-index-1206.md b/docs/schalter/planung-uebertragen-material-index-1206.md
+index 9083c80436..8a18c34ed1 100644
+--- a/docs/schalter/planung-uebertragen-material-index-1206.md
++++ b/docs/schalter/planung-uebertragen-material-index-1206.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `planung:uebertragen_material_index_1206` — « ⇄ Übertragen » : un « materialweg » coché ne décale plus le matériel (06.12.2026)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"planung:uebertragen_material_index_1206"`. Seule la valeur `"an"` allume ; absente ou autre = AUS.
+ Lu par `uebMaterialIndexAn()` (`src/lib/aenderungUebertragen.js`, lecteur pur `schalterKarte`), à chaque appel de `aenderungUebertragen` et de `uebPostenFuer`. Interrupteur CLIENT, aucune migration. M3 allume.
+ 
+diff --git a/docs/schalter/planung-zutun-abgelehnt.md b/docs/schalter/planung-zutun-abgelehnt.md
+index 10993173d5..eed31cfd23 100644
+--- a/docs/schalter/planung-zutun-abgelehnt.md
++++ b/docs/schalter/planung-zutun-abgelehnt.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `planung:zutun_abgelehnt` (T44, 41 P44 — part « statusVon »)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ `PlanungsPanel` sait depuis le train 41 compter les Schichten REFUSÉES dans « Zu tun » (`abgelehnteDerWoche`, `sollZuTun.js`), mais l'hôte ne lui passait pas `statusVon` : les 12 lignes d'`App.jsx` du dépôt `travail/M4/lignes/T41/P44.txt` n'étaient pas posées (0/12). La ligne 11322 l'est maintenant.
+ 
+ - Où : `app_config.read_from["planung:zutun_abgelehnt"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.
+diff --git a/docs/schalter/postfach-domaenen.md b/docs/schalter/postfach-domaenen.md
+index da3cf1502a..74d76f1b29 100644
+--- a/docs/schalter/postfach-domaenen.md
++++ b/docs/schalter/postfach-domaenen.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["postfach:domaenen"]` — la boîte commune par domaine (T39)
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ M3.allumage37, 13.11.2026, à partir du code de T39 (branche `m3/t39-37-1113` @58f7132906, monté au train 37).
+ Concept : `docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md` (§3, §4, §5). **Aucune migration, aucun Edge : client seul.**
+ **Ce document ne bascule rien.** Seul A bascule, sur preuve, staging d'abord, puis prod.
+diff --git a/docs/schalter/qm-kontrolle-je-besuch.md b/docs/schalter/qm-kontrolle-je-besuch.md
+index b3bdb47931..07a2b3b0ad 100644
+--- a/docs/schalter/qm-kontrolle-je-besuch.md
++++ b/docs/schalter/qm-kontrolle-je-besuch.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `qm:kontrolle_je_besuch` — eine QM-Kontrolle je Besuch
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5244` (`PhaseCTor`).
++
+ 14.11.2026 (P84, Zug 41, C-QM ; Quelle feat/qcm-los-q1 @e7660513e3, QCM D8 vom 30.10.2026). Client:
+ `src/lib/kontrolle.js` (`kontrolleBesuchZeitraum`, rein), Anzeige/Ablage in `src/modules/phasec/PhaseCSchirme.jsx`.
+ Keine Migration. Bänke: `src/__tests__/qcm-los-q1/qcm-los-q1.test.js` (EIN), `src/__tests__/m5-t41-p84/p84-schalter-aus.test.js` (AUS).
+diff --git a/docs/schalter/schulung-zuweisung-glocke-1121.md b/docs/schalter/schulung-zuweisung-glocke-1121.md
+index c1a0e0b9a8..d0189ecf09 100644
+--- a/docs/schalter/schulung-zuweisung-glocke-1121.md
++++ b/docs/schalter/schulung-zuweisung-glocke-1121.md
+@@ -1,5 +1,7 @@
+ # Schalter `read_from["schulung:zuweisung_glocke_1121"]` — « Schulung zuweisen » läutet beim Mitarbeiter
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ M8, Nacht 21.11.2026 (n°105 ; Entscheid des Inhabers, QCM 04:52Z, Frage 4 → A). Bänke: `src/__tests__/m8-nuit-1121/schulung-zuweisung-glocke.test.js` (KV) und `schulung-zuweisung-glocke-tabellen-pglite.test.js` (Tabellen). Code: `src/modules/dispoteam/komm/schulungZuweisungGlocke.js`, Aufruf in `postfachAktionen.js` (`schulungZuweisen`).
+ 
+ ## Was der Schalter tut
+diff --git a/docs/schalter/smart-dossier-link-sicht.md b/docs/schalter/smart-dossier-link-sicht.md
+index b18869d141..01c9eecf87 100644
+--- a/docs/schalter/smart-dossier-link-sicht.md
++++ b/docs/schalter/smart-dossier-link-sicht.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["smart:dossier_link_sicht"]` — un dossier ouvert par lien suit la même règle que la liste
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5662` (`DossierSchirm`).
++
+ AUDIT2-1113, faute A2-outils-08 (M1.a2-outils, 13.11.2026). **Défaut : AUS** (clé absente). Pas de migration.
+ Seul l'agent de déploiement bascule : staging d'abord, puis prod.
+ 
+diff --git a/docs/schalter/suche-antraege-recht.md b/docs/schalter/suche-antraege-recht.md
+index 245cd6b7db..72245ce652 100644
+--- a/docs/schalter/suche-antraege-recht.md
++++ b/docs/schalter/suche-antraege-recht.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `suche:antraege_recht` — la recherche globale ne montre que les Anträge qu'on a le droit de lire (T43)
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).
++
+ **Position par défaut : AUS.** A l'allume après la preuve (PROTOCOLE §5 ; accord permanent du propriétaire du 12.11 07:45Z : staging d'abord, contrôle avant et après).
+ 
+ ## Ce qu'il change (src/lib/globalSuche.js, `sucheAlles`, seul)
+diff --git a/docs/schalter/suche-antraege_nur_antr.md b/docs/schalter/suche-antraege_nur_antr.md
+index c32f69c910..811dc8647f 100644
+--- a/docs/schalter/suche-antraege_nur_antr.md
++++ b/docs/schalter/suche-antraege_nur_antr.md
+@@ -1,5 +1,7 @@
+ # Schalter `suche:antraege_nur_antr` — die Lupe zeigt Anträge nur dem Profil mit der Ansicht „Anträge“
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).
++
+ 11.11.2026 · F95 = P082-3 (Entscheidung Nr. 20, `CHEFS-1111/DECISIONS-1111.md`: „À FERMER derrière AUS“).
+ Client `src/lib/globalSuche.js` (`ANTRAEGE_NUR_ANTR_SCHALTER`, `sucheAlles`). Keine Migration.
+ Bank: `src/__tests__/parcours-082-1111/suche-zeigt-fremde-antraege.test.js`.
+diff --git a/docs/schalter/suche-rechnungen_nur_recht.md b/docs/schalter/suche-rechnungen_nur_recht.md
+index f8276dcb01..5a2060a99a 100644
+--- a/docs/schalter/suche-rechnungen_nur_recht.md
++++ b/docs/schalter/suche-rechnungen_nur_recht.md
+@@ -1,5 +1,7 @@
+ # Schalter `suche:rechnungen_nur_recht` — die Lupe zeigt Rechnungen nur dem Profil mit „Kosten & Erlöse“ oder „Leistungsnachweise“
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).
++
+ 11.11.2026 · P040-02 (PARCOURS 040, Disposition ; Regel des Inhabers 27.10 „kein sichtbarer Menüpunkt ohne Recht“).
+ Client `src/lib/globalSuche.js` (`RECHNUNGEN_NUR_RECHT_SCHALTER`, `sucheAlles`). Keine Migration.
+ Bänke: `src/__tests__/parcours-040-1111/p040-02-schalter-aus-an.test.js` (AUS / EIN),
+diff --git a/docs/schalter/tagesbericht-signale.md b/docs/schalter/tagesbericht-signale.md
+index 332f2746cd..edfabbfde8 100644
+--- a/docs/schalter/tagesbericht-signale.md
++++ b/docs/schalter/tagesbericht-signale.md
+@@ -1,5 +1,7 @@
+ # tagesbericht:signale
+ 
++**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
++
+ **Schlüssel:** `app_config.read_from["tagesbericht:signale"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `read_from["tagesbericht:modul"] = "an"` (`docs/schalter/tagesbericht-modul.md`): fehlt einer der beiden, ist alles AUS.
+ **Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtSignaleAn()` = Modul **und** `tagesbericht:signale`, unter try/catch → sonst falsch), gelesen von `components/TagesberichteTeam.jsx` (Stamm und Cockpit) → `components/Signale.jsx` (`SignaleReferenz`, `SignaleKachel`), Logik rein in `src/modules/tagesbericht/signale.js`.
+ **Server:** keiner liest den Schlüssel. Keine Migration, keine neue RPC, kein Recht, keine Ansicht, kein Menüeintrag. Lesen: `tagesbericht_stamm_lesen` (gibt `signale` schon zurück); Schreiben: die **bestehende** Op `signal` von `tagesbericht_stamm_schreiben` (`20261125210000_tagesbericht_vorrat.sql`, `tagesbericht_signal_anwenden`: Lohn-Wache, Funktion vorhanden, Aufgabe dieser Funktion, Upsert auf `typ`, nie DELETE).
+diff --git a/docs/schalter/tagesbericht-ungedeckt.md b/docs/schalter/tagesbericht-ungedeckt.md
+index 3cb4965918..472790ae93 100644
+--- a/docs/schalter/tagesbericht-ungedeckt.md
++++ b/docs/schalter/tagesbericht-ungedeckt.md
+@@ -1,5 +1,7 @@
+ # tagesbericht:ungedeckt
+ 
++**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
++
+ **Schlüssel:** `app_config.read_from["tagesbericht:ungedeckt"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `tagesbericht:modul`, `tagesbericht:vertretung` **und** `tagesbericht:design` = `"an"`: fehlt einer der vier, ist die Kachel AUS.
+ **Eigener Schlüssel** (R1 des k97p konzept-a, Entscheidung M8): `vertretung` und `design` sind in Produktion schon AN — ohne eigenen Schlüssel erschiene die Kachel mit dem Deploy, ohne Geste.
+ **Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtUngedecktKachelAn()`, unter try/catch → sonst falsch), gelesen von `components/TagesberichteTeam.jsx` (Cockpit) und `components/UngedecktKachel.jsx` (die Lesung). Logik rein: `vertretungQuelle.js` (`ungedecktJeFunktion`).
+diff --git a/docs/schalter/team-alle-testkonto-hinweis.md b/docs/schalter/team-alle-testkonto-hinweis.md
+index 21bcd874cc..da8fe4c243 100644
+--- a/docs/schalter/team-alle-testkonto-hinweis.md
++++ b/docs/schalter/team-alle-testkonto-hinweis.md
+@@ -1,5 +1,7 @@
+ # `team:alle_testkonto_hinweis` — Team › « Josan Mitarbeiter » (Alle), compte de test
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 18.11.2026 · HOTFIX, sur ordre du propriétaire. La clé est neuve et AUS par défaut.
+ 
+ ## Constat (prod, 02:46:45Z et 02:47:06Z)
+diff --git a/docs/schalter/todo-frist-erinnerung.md b/docs/schalter/todo-frist-erinnerung.md
+index c16b464757..a3384333dc 100644
+--- a/docs/schalter/todo-frist-erinnerung.md
++++ b/docs/schalter/todo-frist-erinnerung.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `todo:frist_erinnerung` — die Fristerinnerung der Aufgaben geht einmal am Tag raus (L4 / K4 G27)
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).
++
+ 14.11.2026, Couloir RAPPELS. Client : `src/modules/todo/erinnerungsWaechter.js#fristErinnerungAn`,
+ gerufen von `src/modules/koordination/components/KoordinationWaechter.jsx`.
+ Bank : `src/__tests__/rappels-1114/l4-g27-fristerinnerung-genau-einmal.test.js`.
+diff --git a/docs/schalter/ui-chat-avatar-proportion-1119.md b/docs/schalter/ui-chat-avatar-proportion-1119.md
+index 47e08ecd78..7615c1837a 100644
+--- a/docs/schalter/ui-chat-avatar-proportion-1119.md
++++ b/docs/schalter/ui-chat-avatar-proportion-1119.md
+@@ -1,5 +1,7 @@
+ # `ui:chat_avatar_proportion_1119` — les ronds de profil du chat Team restent des cercles
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ **État livré : AUS.** Hotfix du 19.11 (propriétaire, capture du chat de groupe à ~835 px : « hotfix ..css à corriger »,
+ précisé ensuite : les photos de profil sont déformées, étirées ou écrasées). Client seulement, CSS seulement : aucune
+ donnée, aucune migration, aucun texte ne change.
+diff --git a/docs/schalter/ui-qm-freigabe-sperre-1121.md b/docs/schalter/ui-qm-freigabe-sperre-1121.md
+index 96f80295be..beab69154e 100644
+--- a/docs/schalter/ui-qm-freigabe-sperre-1121.md
++++ b/docs/schalter/ui-qm-freigabe-sperre-1121.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `ui:qm_freigabe_sperre`. La libération QM part une seule fois par clic en cours (21.11.2026)
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5244` (`PhaseCTor`).
++
+ Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"ui:qm_freigabe_sperre"`. Seule la valeur `"an"` allume ; absente ou autre (`""`, `"aus"`, `"ein"`, `true`, `"AN"`) = AUS.
+ Lu par `qmFreigabeSperreAn()` (`src/modules/phasec/freigabeSperre.js`). Interrupteur CLIENT, aucune migration.
+ **Seul M6 allume.**
+diff --git a/docs/schalter/ui-ze-team-desktop.md b/docs/schalter/ui-ze-team-desktop.md
+index 4434921f2f..1679fd3a4a 100644
+--- a/docs/schalter/ui-ze-team-desktop.md
++++ b/docs/schalter/ui-ze-team-desktop.md
+@@ -1,5 +1,7 @@
+ # ui:ze_team_desktop
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20005` (`MaPlan`).
++
+ - **Clé** : `app_config.read_from["ui:ze_team_desktop"]` — allumée : `"an"`. Absente ou autre valeur : AUS.
+ - **Lecteur** : `src/modules/zeitbefund/zeTeamDesktop.js` (`schalterAn`, `src/data/backendFlag.js`). Client seul, aucune écriture.
+ - **Où** : MA › Plan › fiche de la Schicht du jour, vue du Sakra — la carte « Zeiterfassung — mein Team »
+diff --git a/docs/schalter/ui-zwilling-menue-oben-1206.md b/docs/schalter/ui-zwilling-menue-oben-1206.md
+index 9b8f61de09..fcf8272f4c 100644
+--- a/docs/schalter/ui-zwilling-menue-oben-1206.md
++++ b/docs/schalter/ui-zwilling-menue-oben-1206.md
+@@ -1,5 +1,7 @@
+ # ui:zwilling_menue_oben_1206 — « Digitaler Zwilling », « Mein digitaler Zwilling », « Mein Tagesbericht » en haut du menu (hotfix de la propriétaire, 06.12)
+ 
++**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:4227` (`gruppenOrdnen`).
++
+ Clé client seule (pas dans ETAT-CIBLE). Lue par `src/lib/zwillingMenueOben1206.js` (`zwillingMenueObenAn()`), appelée par
+ `tagesberichtNav` (`src/modules/tagesbericht/schalter.js`) et `gruppenOrdnen` (`src/lib/menue.js`). Livrée **AUS**.
+ Demande : propriétaire, 06.12 ~15:50Z (tiroir du menu Büro, « Nach Nutzung ordnen » coché) → M3 → M40-W3.
+diff --git a/docs/schalter/unterkunft-kaution-schluessel.md b/docs/schalter/unterkunft-kaution-schluessel.md
+index 17a1c7abc6..d411254da3 100644
+--- a/docs/schalter/unterkunft-kaution-schluessel.md
++++ b/docs/schalter/unterkunft-kaution-schluessel.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `unterkunft:kaution_schluessel` (T10) — Kaution, clés, état des lieux
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „unterkunft“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Verwaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6038` (`view==="unterkunft"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ - **Porteur** : M1.ba-01 (12.11.2026). Concept : travail/concepts/T10.md (bus coord/bus-1111).
+ - **Allumer** : `read_from["unterkunft:kaution_schluessel"] = "an"` dans `app_config`. Le cache client se relit toutes les 5 min, sans redéploiement.
+ - **Éteint (AUS, par défaut)** : l'app d'aujourd'hui. La carte du contrat montre la Kaution comme un simple montant ; aucun geste n'existe.
+diff --git a/docs/schalter/unterkunft-melden-nur-mit-haus-1122.md b/docs/schalter/unterkunft-melden-nur-mit-haus-1122.md
+index 94c81ea257..768b97793d 100644
+--- a/docs/schalter/unterkunft-melden-nur-mit-haus-1122.md
++++ b/docs/schalter/unterkunft-melden-nur-mit-haus-1122.md
+@@ -1,5 +1,7 @@
+ # Interrupteur `read_from["unterkunft:melden_nur_mit_haus_1122"]` — n°606 (22.11.2026, M3.smart)
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20053` (`MaUnterkunftPanel`).
++
+ Code : `src/modules/unterkunft/meldenNurMitHaus.js` (`meldenOhneHausPruefen`, `meldenZeigen`), appelé par `unterkunftProblemMelden` (`src/modules/unterkunft/repository.js`) et par `src/modules/ma-profil/ProfilMaquette.jsx` (remplacements en ligne, nombre de lignes inchangé : 2699 et 929).
+ Banc : `src/modules/unterkunft/__tests__/uk-melden-ohne-haus-606-1122.test.js`.
+ Clé lue par le client seul ; aucune migration ; pas d'entrée dans ETAT-CIBLE.json.
+diff --git a/docs/schalter/unterkunft-problem-keine-dublette.md b/docs/schalter/unterkunft-problem-keine-dublette.md
+index 7c0ba47a91..c04b76fdc7 100644
+--- a/docs/schalter/unterkunft-problem-keine-dublette.md
++++ b/docs/schalter/unterkunft-problem-keine-dublette.md
+@@ -1,5 +1,7 @@
+ # unterkunft:problem_keine_dublette
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20053` (`MaUnterkunftPanel`).
++
+ - **Clé** : `app_config.read_from["unterkunft:problem_keine_dublette"]` — allumée : `"an"`. Absente ou autre valeur : AUS.
+ - **Lecteur** : `src/modules/unterkunft/repository.js` (`PROBLEM_KEINE_DUBLETTE_SCHALTER`, UK-10, 14.11.2026). Client seul.
+ - **État** : absente en prod (relevé du 17.11.2026).
+diff --git a/docs/schalter/zeit-checkin-korrektur-glocke-1121.md b/docs/schalter/zeit-checkin-korrektur-glocke-1121.md
+index 6e0064729e..d3d76c26f1 100644
+--- a/docs/schalter/zeit-checkin-korrektur-glocke-1121.md
++++ b/docs/schalter/zeit-checkin-korrektur-glocke-1121.md
+@@ -1,5 +1,7 @@
+ # Runbook · Schalter `zeit:checkin_korrektur_glocke_1121` — ein nach vier Augen korrigierter Check-in läutet beim Mitarbeiter
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ 21.11.2026, M8.lohn (Nacht 20→21.11, Kreis Disposition ↔ Mitarbeiter). Ja von M3 (Bus 607w, Punkt 5). Nur Client, keine Migration. Standard AUS.
+ 
+ Befund (Bus qihx) : Disposition › Team › Postfach › Aktionen › « ↩ Check-in korrigieren ». Ein Prüfer schlägt eine andere Uhrzeit vor, ein ANDERER übernimmt sie (`team_checkin_pruefung_entscheiden`). Die geltende Zeit des Mitarbeiters ändert sich — er erfuhr es nie : keine Glocke.
+diff --git a/docs/schalter/zwilling-mein-zwilling-ma-1205.md b/docs/schalter/zwilling-mein-zwilling-ma-1205.md
+index 1f9669ef48..5991223222 100644
+--- a/docs/schalter/zwilling-mein-zwilling-ma-1205.md
++++ b/docs/schalter/zwilling-mein-zwilling-ma-1205.md
+@@ -1,5 +1,7 @@
+ # zwilling:mein_zwilling_ma_1205 — « Mein digitaler Zwilling » dans l'app Mitarbeiter (K2, option A de M3, 05.12)
+ 
++**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19961` (`LageMitarbeiter`).
++
+ Clé client seule (pas dans ETAT-CIBLE, règle t12), livrée AUS. Lue par `src/modules/maHeute/components/MeinZwillingPlatz.jsx`
+ (`meinZwillingMaAn()`), effective seulement avec `tagesbericht:modul` ET `zwilling:mein_zwilling_1205` (lot de R17, en prod
+ depuis le train24). Demande : M10 → M40 05.12 09:37Z/09:38Z (« pour chaque profil »), mission K2 (M3 12:27Z, 13:06Z),
+diff --git a/docs/schalter/zwilling-ort-im-rang-1213.md b/docs/schalter/zwilling-ort-im-rang-1213.md
+index a3c5acf962..fdc4f02865 100644
+--- a/docs/schalter/zwilling-ort-im-rang-1213.md
++++ b/docs/schalter/zwilling-ort-im-rang-1213.md
+@@ -1,5 +1,7 @@
+ # zwilling:ort_im_rang_1213
+ 
++**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
++
+ **Clé** : `read_from["zwilling:ort_im_rang_1213"] = "an"` (AUS par défaut). Lot N4, 13.12.2026, ligne 203 du tableau final
+ (M4.5, raccordements 3/6/7 : logement et matériel « affichés mais ne changent pas le rang »).
+ 
+diff --git a/docs/schalter/zwilling-was-waere-komplett-1204.md b/docs/schalter/zwilling-was-waere-komplett-1204.md
+index 7b577c9b9f..aac2cf732a 100644
+--- a/docs/schalter/zwilling-was-waere-komplett-1204.md
++++ b/docs/schalter/zwilling-was-waere-komplett-1204.md
+@@ -1,5 +1,7 @@
+ # Schalter `zwilling:was_waere_komplett_1204` — « Was wäre » komplett
+ 
++**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
++
+ 04.12.2026, M10 (Los `m10/zw-was-waere-komplett-1204`, Lot T9, Basis `m3/train13-1204` @05c911c11). **Nur Client-Schlüssel**,
+ keine Migration, daher keine Zeile in `ETAT-CIBLE.json`. Standard AUS (Schlüssel fehlt). Wirkt nur zusammen mit
+ `zwilling:was_waere_1203` (die Karte selbst) und dem Recht der Leitung.
