@@ -8,9 +8,14 @@
 //  les clés d'écran hôtes (Lage, Lage voll, Wochenplan, Dossier, Mein Zwilling) ; R3 éteint.
 //   ① pour CHAQUE profil (15 Büro + mitarbeiter) et chaque écran (Lage, Wochenplan, Dossier, Mein Zwilling, Josan) :
 //      0 « TESTMOTIV » ; le motif n'est jamais dit, seulement l'absence ;
-//   ② le MA lecteur (MA-03, Süd) : 0 « TESTORT » (la Schicht d'autrui) ; il voit la ville de SA Schicht (Süd, « Stadt-EIGEN », D2) ;
+//   ② le MA lecteur (MA-03, Süd) : 0 « TESTORT » (la Schicht d'autrui). D2 est une PERMISSION (arbitrage COORD 06:39Z) :
+//      si une ville apparaît chez le MA, c'est uniquement celle de SA Schicht (« Stadt-EIGEN ») ; aucune ville = VERT ;
 //      écrans MA : les 5 ci-dessus + la carte Terrain du MA (V2TerrainMa : useQueryClient ne se monte pas dans le mini-rendu,
-//      on joue sa chaîne pure schichtenAusWoche → ohneAbwesenheit → maSicht → TerrainMaKarte, porte de confirmation émulée).
+//      on joue sa chaîne pure schichtenAusWoche → ohneAbwesenheit → maSicht → TerrainMaKarte, porte de confirmation émulée)
+//      + l'écran Heute du MA (ma:heute_block_1219 + ma:heute_karte) : la carte réelle heuteKarteBauen → heuteKarteSchreiben →
+//      heuteKarteLesen (maSchale.js), lignes `{ tag, ort: baustelle, zeit }` comme App.jsx (nextShifts du lecteur, émulé sur le Kasten).
+//  Écarts de méthode (acceptés par COORD) : le Wochenplan est la bande V2WochenplanBand montée sans planHost.jsx (useContext) ;
+//  V2TerrainMa et Heute passent par leur chaîne pure (useQueryClient / MaSchlank hors mini-rendu).
 //   ③ contre-épreuves : le motif et la ville sont bien dans les données LUES (appStand) ; un détecteur les voit.
 //  Données inventées. Aucun fichier de paie ouvert ni importé. Aucun réseau. Pas de lookbehind.
 // ============================================================
@@ -36,6 +41,8 @@ import { V2MeinZwilling } from "../../ansicht/mz/V2MeinZwilling.jsx";
 import { TerrainMaKarte } from "../../ansicht/terrain/V2TerrainMa.jsx";
 import { schichtenAusWoche, ohneAbwesenheit } from "../../ansicht/terrain/maEcht.js";
 import { maSicht } from "../../ansicht/terrain/maModell.js";
+import { heuteKarteBauen, heuteKarteSchreiben } from "../../../einsatzsteuerung/maHeuteKarte.js";
+import { heuteKarteLesen, heuteBlockAn, MA_HEUTE_BLOCK_SCHALTER, SCHALTER_GEMERKT_KEY } from "../../../../ma/maSchale.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 // ---- la carte ----
@@ -72,7 +79,7 @@ const MA_LESER = { name: "Person MA-03", rolle: "mitarbeiter", drole: "mitarbeit
 // ---- la lecture ----
 const ohneCss = (t) => String(t).replace(/<style[\s\S]*?<\/style>/g, "").replace(/\.[a-z0-9-]+(?:[ >:.#[\]=a-z0-9-"]*)\{[^}]*\}/gi, "");
 const treffer = (t, wort) => [...ohneCss(t).matchAll(new RegExp(`.{0,40}${wort}.{0,20}`, "g"))].map((m) => m[0]);
-async function text(el) { let r = zeichnen(el); for (let i = 0; i < 6; i += 1) await ruhe(); r = zeichnen(el); const t = r.allesText(); abbauen(); return t; }
+async function text(el) { if (typeof el === "string") return el; let r = zeichnen(el); for (let i = 0; i < 6; i += 1) await ruhe(); r = zeichnen(el); const t = r.allesText(); abbauen(); return t; }
 function welt(profil) {
   schalterLeserSetzen(() => KARTE);
   _readFromFuerBank(KARTE);
@@ -96,6 +103,17 @@ const JETZT_MA = new Date("2026-12-14T08:00:00Z");
 const terrainMa = () => { const s = STAND();
   const schichten = ohneAbwesenheit(schichtenAusWoche(s.week, MA_LESER.name, () => ({ st: "offen" }), { maId: MA_LESER.maId, jetzt: JETZT_MA, porte: PORTE }), { id: MA_LESER.id, name: MA_LESER.name }, s.antraege);
   return h(TerrainMaKarte, { sicht: maSicht({ schichten, gelesen: true, online: true, jetztMs: JETZT_MA.getTime() }) }); };
+// l'écran Heute du MA : la carte que l'app pose (lignes du lecteur seulement) et que la coque relit ; ce que HeuteBlock affiche
+const KONTO_MA = "konto-ma-03";
+const heuteMa = () => { const s = STAND(); const m = new Map();
+  const speicher = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+  speicher.setItem(SCHALTER_GEMERKT_KEY, JSON.stringify({ [MA_HEUTE_BLOCK_SCHALTER]: "an" }));
+  const monday = new Date(s.week.monday); const iso = (t) => new Date(monday.getTime() + t * 864e5).toISOString().slice(0, 10);
+  const zeilen = s.week.blocks.flatMap((b) => b.pers.flatMap((p) => p.perDay.map((d, t) => (d && d.maId === MA_LESER.maId ? { tag: iso(t), ort: b.titles[t], zeit: (b.days[t] || {}).uhrzeit || "" } : null)).filter(Boolean)));
+  expect(heuteKarteSchreiben(heuteKarteBauen({ zeilen, konto: KONTO_MA, heute: "2026-12-14" }), speicher, { schalter: true })).toBe(true);
+  expect(heuteBlockAn(speicher)).toBe(true);
+  const k = heuteKarteLesen({ konto: KONTO_MA, heute: "2026-12-14", speicher });
+  return k ? ["Heute", k.heute ? `${k.heute.ort} ${k.heute.zeit}` : "Heute kein Einsatz.", k.naechste ? `Nächste Schicht ${k.naechste.ort} ${k.naechste.zeit}` : ""].join(" · ") : "nicht gelesen"; };
 const josan = () => { const s = STAND(); return JSON.stringify(["Wer fehlt diese Woche?", "Warum fehlt MA-02?", "Wie sieht die Woche aus?", "Wo arbeitet MA-04?"]
   .map((f) => v2Antworten({ text: f }, { data: { weeks: s.weeks, stammdaten: s.sd }, verfuegbarkeit: s.verf, qualis: s.qualis, antraege: s.antraege, jetzt: Date.parse("2026-12-16T10:00:00Z") }))); };
 const PROFILE = [...BUERO_PROFILE, "mitarbeiter"];
@@ -134,7 +152,7 @@ describe("① AUCUN MOTIF : 0 « TESTMOTIV », pour chaque profil et chaque écr
 });
 
 describe("② AUCUNE VILLE d'autrui chez le MA lecteur (MA-03) ; sa propre ville oui (D2)", () => {
-  const MA_ECRANS = { ...ECRANS, "Terrain (MA)": terrainMa };
+  const MA_ECRANS = { ...ECRANS, "Terrain (MA)": terrainMa, "Heute (MA)": () => heuteMa() };
   it("Terrain (MA) : la carte rend la Schicht du lecteur (Süd), pas celle d'autrui", async () => {
     welt("mitarbeiter");
     const t = ohneCss(await text(terrainMa()));
@@ -152,12 +170,18 @@ describe("② AUCUNE VILLE d'autrui chez le MA lecteur (MA-03) ; sa propre ville
     welt("mitarbeiter");
     expect(treffer(josan(), "TESTORT")).toEqual([]);
   });
-  it("mitarbeiter : la ville de SA Schicht (Süd) est visible sur au moins un écran (D2)", async () => {
+  it("Heute (MA) : la carte du lecteur seulement (Süd lundi), jamais la Schicht d'autrui", () => {
     welt("mitarbeiter");
-    const alle = [];
-    for (const el of Object.values(MA_ECRANS)) alle.push(await text(el("mitarbeiter")));
-    alle.push(josan());
-    expect(alle.some((t) => ohneCss(t).includes(ORT_EIGEN))).toBe(true);
+    const t = heuteMa();
+    expect(t).toContain("Süd 22:00-06:00");
+    expect(t).not.toContain("Ost");
+  });
+  it("D2 (permission) : chaque ville vue par le MA est la sienne ; aucune ville = vert", async () => {
+    welt("mitarbeiter");
+    const gesehen = [];
+    for (const [name, el] of Object.entries(MA_ECRANS)) for (const m of ohneCss(await text(el("mitarbeiter"))).matchAll(/Stadt-[A-Z]+/g)) gesehen.push(`${name}: ${m[0]}`);
+    for (const m of josan().matchAll(/Stadt-[A-Z]+/g)) gesehen.push(`Josan: ${m[0]}`);
+    expect(gesehen.filter((g) => !g.endsWith(ORT_EIGEN))).toEqual([]);
   });
 });
 
