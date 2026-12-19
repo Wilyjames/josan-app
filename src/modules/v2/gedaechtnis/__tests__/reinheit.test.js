@@ -9,7 +9,9 @@ const V2 = resolve(__dirname, "../..");
 const SRC = resolve(__dirname, "../../../..");
 const WURZEL = resolve(SRC, "..");
 const PAIE_NAME = { test: (r) => PAIE.test(`/${r}`) };   // chemins relatifs à la racine (src/…), comme PAIE_NAME
-const paie = (p) => { const r = p.slice(WURZEL.length + 1).split("\\").join("/"); return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+// Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ou stat ; seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const paie = (p) => { const r = p.slice(WURZEL.length + 1).split("\\").join("/"); return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`) || (/lohn/i.test(r) && !LOHN_EXAKT.has(r)); };
 const TEST_DATEI = (p) => /\/__tests__\/|\.test\.jsx?$/.test(p);   // I145b / COORD 19.12 : une chaîne de banc n'est pas un import
 const readFileSync = (f, enc) => fs.readFileSync(f, enc);
 
