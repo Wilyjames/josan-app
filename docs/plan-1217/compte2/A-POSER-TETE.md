@@ -5,10 +5,10 @@ fait foi. Mesure faite sur **pose-1218-n-essai @286ad596a3** : `git cherry` (pat
 Essai à blanc local (non poussé), pile `essai-a-poser` @a4a0fbed6f : 32 commits sur 286ad596a3 (30 de branches et les 2 patchs I145c).
 Bancs : `--maxWorkers=1`, fichier seul, TZ=UTC et Europe/Berlin.
 
-## ⟳ ÉTAT COURANT (I145d, gardien) — tête **05c243159a** — cette section fait foi (les sections A/B/C plus bas = relevé du 286ad596a3)
+## ⟳ ÉTAT COURANT (I145d, gardien) — tête **f58f1fbd0e** — cette section fait foi (les sections A/B/C plus bas = relevé du 286ad596a3)
 
-Essai à blanc `essai-a-poser` @83eff588fc : **0 conflit**, 9 commits (6 lignes + I145c/03). Bancs des lots + keine-paie + architektur ×2 :
-18/20 en UTC + Berlin (seul rouge : pilot-173-174 16/17, **déjà rouge sur 05c243159a nue** : fiche concept-v2-ergebnis-echt-1219.md sans clé
+Essai à blanc `essai-a-poser` @8b26d26d6a : **0 conflit**, 14 commits (10 lignes + I145c/03). Bancs des lots + keine-paie :
+22/24 en UTC + Berlin (seul rouge : pilot-173-174 16/17, **déjà rouge sur 05c243159a nue** : fiche concept-v2-ergebnis-echt-1219.md sans clé
 au plan → BESOIN propriétaire du plan) ; registres 0/0 ; build factice EXIT 0 (168 assets, 0 hôte réel).
 
 ### URGENT — EN TÊTE (homonyme)
@@ -29,6 +29,10 @@ Notes COORD2 : montages-c2 réglé par B (#278) ; I150/3, I150/4, I150/5 ne sont
 | 4 | c2-seul-pglite-berlin-1219 | 490972f2b7 | cherry-pick | I148 |
 | 5 | c2-seul-sur-tete-1219b | 202b0b3851 | cherry-pick | I148 (docs) |
 | 6 | c2-seul-fichen-auteur-sur268-1219 | 69dd20ad12 | cherry-pick (ou 684c565bac) | après #268 |
+| 7 | c2-seul-rouges-anciens-1219-tete | **80720db4fd** | cherry-pick | I155e (a) ; REMPLACE eff6bcbc22 / 432c7e6c8a. ⚠ COORD2 annonçait 36a8b16f39 : **absent du dépôt**, la branche distante pointe sur 80720db4fd |
+| 8 | c2-seul-paie-garde-graphe-1219 | 3b9d270484 | cherry-pick | décision C1 05:36Z ; paie-garde-graphe 9/9 UTC + Berlin |
+| 9 | c2-seul-rouges-tete-nue-1219 | 1b1455a863 | cherry-pick | g6 BLEIBEN |
+| 10 | c2-seul-regles-ecran-1219 | 5ca67e91b8 | cherry-pick (2) | |
 | + | besoins/I145c/03-ma-sicht-apres-403c.patch | — | git apply | **c2-cles-2bis est ROUGE sur 05c243159a nue** (fiche c2 `ma:sicht_nur_ich_1219` d'I156 hors liste et incomplète) : le patch met la clé dans la liste (forme « src: » écrite pour un lecteur hors V2) et complète la fiche (Profil, Empfehlung, Rückweg, Standardwerte, Lohn/Projekte). Avec 1 + 03 : 141/141 UTC + Berlin. Sans 403c : `03-ma-sicht-sur-tete.patch` (139/139) |
 
 ### DÉJÀ DEDANS (posés par C1 depuis 94624ae905)
