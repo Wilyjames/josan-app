@@ -251,3 +251,10 @@
   - DESTINATION : le TRAIN 6, mais APRÈS la pose du train 5 dans l'essai. Sa base est le train 5 : le fusionner plus tôt ferait entrer tout le train 5 dans le train 6.
     Autre voie, à la décision de COORD2 : un complément du train 5 avant sa mise en prod. C'est un fils direct de 437ee538df (merge-tree 0 conflit). Il faudrait alors repasser par le staging, puisque R3 change un texte visible.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 23:33Z PRÊT (train 6, APRÈS la pose du train 5) c3/bancs-prod-t5-1219 @394ff534fb — remplace la ligne de 23:19Z (017e5c4185). RELU-OK K-REVUE-2 23:30Z sur R3-bis ; avec ses verdicts de 23:14Z, 23:16Z et 23:18Z, tout le lot 4b71fa120c..394ff534fb est relu. Base : train 5 437ee538df (0 avance depuis). lot_fini CONTROLE-OK 23:26Z ; les 6 migrations affichées sont celles du train 5 (sa base) ; le lot lui-même n'en a aucune. 0 nom de paie.
+  - Contenu : bancs prod, prod2, prod3 et selbst-lesen-ecran adaptés au train 5 (avant calculé : listes fermées de blocs, chacun trouvé 1 fois). R3 : V2WochenplanBand l.54. R3-bis : V2StadtSchicht l.51 (+1 import, ohneIdNull.js, déjà dans la fermeture de l'écran). Clé concept:v2_ohne_id_null_1219 AN : « Tippe ein Verdikt an: Grund und Quellen. » ; clé AUS : identique à l'octet. Stadt reste OFF.
+  - Bancs ×2 (UTC et Berlin, wache stricte, 0 refus) : prod 27/27, prod2 31/31, prod3 23/23, selbst-lesen-ecran 14/14, et 8 voisins verts. Contre-épreuves et mutants ROUGES. Build factice : 0 hôte, 0 lookbehind.
+  - Déclarations restantes : D-MZ (V2MeinZwilling épinglé), D-Krise (réserve de la fiche).
+  - À venir sur la même branche : la correction du banc warum-1218, rouge NOUVEAU de l'échantillon n°60 (garde de source Teile.jsx, lot K-OHNE-MARKE, aucun effet d'écran). Commit séparé, relu à part.
+  - Autre voie pour COORD2 : complément du train 5 avant la prod (re-staging nécessaire).
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
