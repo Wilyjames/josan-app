@@ -72,8 +72,8 @@ export function QuellenBand() {
       {v2QuellenZeitAn() ? <QuellenZeit q={q} stand={stand} L={L} /> : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
       </div>}
-      <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>
-      <p className="v2e-leise" data-v2-v1="">{tt(q.v1)}</p>{domaenenAlleAn() ? <DomaenenZeilen zeilen={domaenenUebersicht(laufBereit(stand, { heute: heuteIso() }), { werkzeuge: v2Werkzeuge() })} /> : null}{/* K-R5 : clé concept:v2_domaenen_alle_1219, AUS = rien */}
+      {domaenenAlleAn() ? null : <p className="v2e-leise" data-v2-nicht-geprueft="">{tt(q.nichtGeprueft)}</p>}{/* K-R5b : AN, les lignes par domaine le disent (dont la V1 Machbarkeit) */}
+      {domaenenAlleAn() ? null : <p className="v2e-leise" data-v2-v1="">{tt(q.v1)}</p>}{domaenenAlleAn() ? <DomaenenZeilen zeilen={domaenenUebersicht(laufBereit(stand, { heute: heuteIso() }), { werkzeuge: v2Werkzeuge(), L })} /> : null}{/* K-R5 : clé concept:v2_domaenen_alle_1219, AUS = rien */}
     </div>
   );
 }

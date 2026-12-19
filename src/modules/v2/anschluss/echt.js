@@ -14,7 +14,7 @@ import { koennenTeilen } from "../personal/fragen.js";
 import { berlinTeile, plusTage, istIsoTag, stundenText as std } from "../kern/zeit.js";
 import { weltAusLesung, bueroVerdikte, v1Machbarkeit, v1Zeile, verdiktGesamt, pflichtDomaenen, SCHICHT_DOMAENEN, DOMAENE_NAME } from "./gesamtEcht.js";   // LOT 4f
 import { v2Werkzeuge, v2WerkzeugVersion } from "./werkzeugTor.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { v2ModellAn, modellLesung } from "../modell/schalter.js";   // F
-import { gesamtPruefen } from "../szenario/gesamt.js"; import { fehlDomaenen, domaenenAlleAn } from "./domaenenAlle1219.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : ["personal"] comme hier)
+import { gesamtPruefen } from "../szenario/gesamt.js"; import { fehlDomaenen, domaenenAlleAn, mittelGruende } from "./domaenenAlle1219.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : ["personal"] comme hier)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -175,7 +175,7 @@ export function anzeigeEcht(v, a, bedarf = null, l = null) {
   const p = l && l.pruef ? l.pruef[v.engagementId] || null : null;
   const je = p && l.g ? l.g.jeEngagement.find((x) => x.engagementId === v.engagementId) || null : null;
   const artikel = l && l.welt && l.welt.material && Array.isArray(l.welt.material.artikel) ? l.welt.material.artikel : [];
-  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; } }) : v;
+  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; }, mittel: mittelGruende(l, v.engagementId) }) : v;   // K-R5b : AUS → []
   const m = mitDatenstand(vg, a, p ? pflichtDomaenen(p) : DOMAENEN);
   const b = bedarf || (a.eingabe.bedarfe || []).find((x) => x.engagementId === v.engagementId) || null;
   return {

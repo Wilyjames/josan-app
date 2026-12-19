@@ -14,6 +14,8 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { hausAktiv } from "../ressourcen/betten.js";
+import { bettenListe } from "../../unterkunft/logic.js";   // la règle V1 du module Unterkunft (déjà importée par ressourcen/betten.js)
+import { V2_ZU_VERLAUF } from "./sicht.js";
 
 export const V2_DOMAENEN_ALLE_SCHALTER = "concept:v2_domaenen_alle_1219";   // nom en …_SCHALTER : lu par scripts/messung-schalter-manifest.mjs
 export const V2_DOMAENEN_ALLE = V2_DOMAENEN_ALLE_SCHALTER;
@@ -51,6 +53,9 @@ export function weltOhneIds(welt, an = domaenenAlleAn) {
   if (welt.betten && Array.isArray(welt.betten.unterkuenfte)) {
     w.betten = { ...welt.betten, unterkuenfte: welt.betten.unterkuenfte.map((u) => (!u || txt(u.name) ? u : { ...u, name: EINE_UNTERKUNFT })) };
   }
+  if (welt.material && Array.isArray(welt.material.artikel)) {
+    w.material = { ...welt.material, artikel: welt.material.artikel.map((a) => (!a || txt(a.name) ? a : { ...a, name: EIN_ARTIKEL })) };   // K-R5b : sinon « Material: : 2 gebraucht »
+  }
   return w;
 }
 /** ④ AN : le nom d'un article inconnu. AUS : null (fehltName garde « Artikel <id> » d'hier). */
@@ -77,8 +82,9 @@ function v1Text(d, l, werkzeuge) {
   if (d === "bett") {
     const hs = w.betten && Array.isArray(w.betten.unterkuenfte) ? w.betten.unterkuenfte : null;
     if (!hs) return "V1 (Unterkunft): nicht gelesen";
-    const aktiv = hs.filter(hausAktiv).length;
-    return `V1 (Unterkunft): ${aktiv} ${aktiv === 1 ? "aktives Haus" : "aktive Häuser"}`;
+    const aktiv = hs.filter(hausAktiv);
+    const betten = aktiv.reduce((n, u) => n + bettenListe(u).length, 0);   // K-R5b : la règle du module (Betten ou Plätze)
+    return `V1 (Unterkunft): ${aktiv.length} ${aktiv.length === 1 ? "aktives Haus" : "aktive Häuser"} · ${betten} ${betten === 1 ? "Bett" : "Betten"}`;
   }
   if (d === "material") {
     const art = w.material && Array.isArray(w.material.artikel) ? w.material.artikel : null;
@@ -98,7 +104,7 @@ function v1Text(d, l, werkzeuge) {
  * ③ AN : les cinq domaines de la semaine montrée. `l` = le résultat de `lauf` (echt.js). → [{ domaene, name, gelesen, v2, v1 }]
  * AUS (ou `l` sans calcul) : null — rien n'est rendu.
  */
-export function domaenenUebersicht(l, { an = domaenenAlleAn, werkzeuge = null } = {}) {
+export function domaenenUebersicht(l, { an = domaenenAlleAn, werkzeuge = null, L = undefined } = {}) {
   if (!an() || !l || !l.pruef || !l.g || !l.woche) return null;
   const ids = [...l.woche];
   const je = new Map(liste(l.g.jeEngagement).map((x) => [x.engagementId, x]));
@@ -121,5 +127,46 @@ export function domaenenUebersicht(l, { an = domaenenAlleAn, werkzeuge = null } 
   const b = l.buero;
   zeilen.push({ domaene: "buero", name: NAME.buero, gelesen: !!(b && b.gelesen),
     v2: !b || !b.gelesen ? `V2: nicht gelesen (${(b && b.grund) || "Vertretungsplan nicht gelesen"})` : `V2: ${liste(b.verdikte).length} Funktionstage geprüft · ${ZAEHL(liste(b.verdikte).map((v) => v.zustand))}` });
-  return zeilen.map((z) => Object.freeze({ ...z, v1: v1Text(z.domaene, l, werkzeuge) }));
+  // K-R5b : le droit du Verlauf de CE domaine (sicht.js V2_ZU_VERLAUF) ; sans lui, ni chiffre ni réponse V1. `L` absent (banc) : pas de filtre.
+  const darf = (d) => L === undefined || !!(L && L.darf && L.darf[V2_ZU_VERLAUF[d]]);
+  return zeilen.map((z) => Object.freeze(darf(z.domaene) ? { ...z, v1: v1Text(z.domaene, l, werkzeuge) } : { ...z, gelesen: false, v2: "nicht freigegeben", v1: "nicht freigegeben", gesperrt: true }));
+}
+
+// --- K-R5b : l'identité des moyens d'une Schicht (E1-011 : « chaque lit et chaque équipement identifiable ») ----------
+/**
+ * AN : un motif par domaine, préfixé (« Fahrzeug: », « Unterkunft: », « Material: ») pour que sicht.js le filtre par droit
+ * (sans droit : « Fahrzeug: nicht freigegeben »). Les noms viennent du monde déjà nettoyé (weltOhneIds) : jamais un id.
+ * AUS ou rien d'attribué : [].
+ */
+export function mittelGruende(l, engagementId, an = domaenenAlleAn) {
+  if (!an() || !l || !l.g || !Array.isArray(l.g.zuteilungen)) return [];
+  const w = l.welt || {};
+  const zu = l.g.zuteilungen.filter((z) => z && z.engagementId === engagementId);
+  const out = [];
+  const fz = zu.filter((z) => z.rolle === "fahrzeug").map((z) => {
+    const f = w.fahrzeug && Array.isArray(w.fahrzeug.fahrzeuge) ? w.fahrzeug.fahrzeuge.find((x) => x && x.id === z.ressourceId) : null;
+    const k = f && f.eigenschaften ? txt(f.eigenschaften.kennzeichen) : "";
+    return k && k !== txt(z.ressourceId) ? k : EIN_FAHRZEUG;
+  });
+  if (fz.length) out.push({ code: "EINGESETZT", text: `Fahrzeug: eingesetzt ${[...new Set(fz)].join(", ")}`, quelle: "fahrzeuge" });
+  const haeuser = new Map();
+  for (const z of zu) {
+    const m = /^bett:(.+?):/.exec(String(z.ressourceId || ""));
+    if (!m) continue;
+    const u = w.betten && Array.isArray(w.betten.unterkuenfte) ? w.betten.unterkuenfte.find((x) => x && String(x.id) === m[1]) : null;
+    const name = u && txt(u.name) ? txt(u.name) : EINE_UNTERKUNFT;
+    haeuser.set(name, (haeuser.get(name) || 0) + 1);
+  }
+  if (haeuser.size) out.push({ code: "EINGESETZT", text: `Unterkunft: eingesetzt ${[...haeuser].map(([n, k]) => `${n} (${k} ${k === 1 ? "Personennacht" : "Personennächte"})`).join(", ")}`, quelle: "unterkuenfte" });
+  const artikel = new Map();
+  for (const z of zu) {
+    const m = /^artikel:(.+)$/.exec(String(z.ressourceId || ""));
+    if (!m) continue;
+    const a = w.material && Array.isArray(w.material.artikel) ? w.material.artikel.find((x) => x && String(x.id) === m[1]) : null;
+    const name = a && txt(a.name) ? txt(a.name) : EIN_ARTIKEL;
+    const menge = Number((/^menge:(\d+)/.exec(String(z.rolle || "")) || [])[1]) || 1;
+    artikel.set(name, (artikel.get(name) || 0) + menge);
+  }
+  if (artikel.size) out.push({ code: "EINGESETZT", text: `Material: eingesetzt ${[...artikel].map(([n, k]) => `${n} × ${k}`).join(", ")}`, quelle: "material" });
+  return out;
 }

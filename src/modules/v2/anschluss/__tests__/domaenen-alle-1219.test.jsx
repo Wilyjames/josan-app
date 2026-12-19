@@ -8,6 +8,8 @@
 //     « kein … erfasst » ne bloque pas ; mêmes ids de verdict qu'AUS.
 //  ④ AN : une ligne par domaine (V2 + V1 à côté) ; données absentes → « nicht gelesen », jamais 0.
 //  ⑤ AN : aucun id technique dans un texte (« ein Fahrzeug », « eine Unterkunft », « ein Artikel »).
+//  ⑥ K-R5b AN : l'identité des moyens de chaque Schicht (véhicule, maison et nuits, article et quantité), par domaine.
+//  ⑦ K-R5b AN : filtre par profil — sans le droit du domaine (Verlauf), « nicht freigegeben », ni nom ni chiffre.
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
@@ -17,7 +19,8 @@ vi.mock("../../../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () =>
 vi.mock("../../../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { szene, szenen, SZENEN, H } from "./_domaenenAlleSzenen.js";
-import { V2_DOMAENEN_ALLE, domaenenAlleAn, fehlDomaenen, ungeleseneDomaenen, domaenenUebersicht } from "../domaenenAlle1219.js";
+import { V2_DOMAENEN_ALLE, domaenenAlleAn, fehlDomaenen, ungeleseneDomaenen, domaenenUebersicht, mittelGruende } from "../domaenenAlle1219.js";
+import { verdiktFuerLeser } from "../sicht.js";
 import { lauf, echteVerdikte, echterPlan, echterVergleich, echteKrise, _laufLeeren } from "../echt.js";
 import { v2Lage } from "../lage.js";
 import { v2WerkzeugeSetzen, _werkzeugeLeeren, v2Werkzeuge } from "../werkzeugTor.js";
@@ -106,7 +109,7 @@ describe("④ AN : une ligne par domaine, la réponse V1 à côté, jamais 0 pou
     expect(z.fahrzeug.v2).toMatch(/^V2: 1 von 5 Schichten geprüft · .* · ohne Prüfung: 4 × kein Fahrzeug für dieses Team zugeordnet$/);
     expect(z.fahrzeug.v1).toBe("V1 (Fuhrpark): 0 von 1 Fahrzeugen gesperrt (TÜV)");
     expect(z.bett.v2).toMatch(/^V2: 1 von 5 Schichten geprüft/);
-    expect(z.bett.v1).toBe("V1 (Unterkunft): 1 aktives Haus");
+    expect(z.bett.v1).toBe("V1 (Unterkunft): 1 aktives Haus · 1 Bett");
     expect(z.material.v2).toMatch(/^V2: 1 von 5 Schichten geprüft · 0 bereit, 0 zu bestätigen, 1 nicht möglich/);
     expect(z.material.v1).toBe("V1 (Material): 0 von 1 Artikeln nicht im Lager");
     expect(z.buero.v2).toBe("V2: 7 Funktionstage geprüft · 1 bereit, 5 zu bestätigen, 1 nicht möglich");
@@ -135,5 +138,49 @@ describe("⑤ AN : aucun id technique en texte", () => {
     expect(texte).toMatch(/ein Fahrzeug: Fahrzeug in der Werkstatt/);
     expect(texte).toMatch(/Material: ein Artikel/);
     expect(s.html).not.toMatch(/\bF1\b|\bH1\b|\bA1\b/);
+  });
+});
+
+describe("⑥ K-R5b AN : l'identité de chaque moyen dans le verdict de la Schicht (même id)", () => {
+  it("tout lu : West « Fahrzeug: eingesetzt XX-1 » ; Nord « Material: eingesetzt ein Artikel × 1 » ; AUS : aucun motif EINGESETZT", () => {
+    const aus = echteVerdikte(stand("voll"), opt);
+    expect(aus.flatMap((v) => v.gruende).some((g) => / eingesetzt /.test(g))).toBe(false);
+    AN();
+    const an = echteVerdikte(stand("voll"), opt);
+    expect(an.map((v) => v.id)).toEqual(aus.map((v) => v.id));
+    const west = an.find((v) => v.baustelle === "West"), nord = an.find((v) => v.baustelle === "Nord" && v.gruende.some((g) => g.startsWith("Material")));
+    expect(west.gruende).toContain("Fahrzeug: eingesetzt XX-1");
+    expect(nord.gruende).toContain("Material: eingesetzt ein Artikel × 1");
+    expect(nord.gruende.join(" ")).not.toMatch(/Material: : /);
+    for (const v of an) expect(v.gruende.at(-1)).toMatch(/^Geprüft: /);   // la ligne « Geprüft » reste la dernière
+  });
+  it("lits : la maison et ses nuits, sans id (maison sans nom → « eine Unterkunft ») ; véhicule sans Kennzeichen → « ein Fahrzeug »", () => {
+    AN();
+    const l = { welt: { betten: { unterkuenfte: [{ id: "H1", name: "Haus Ost" }, { id: "H2", name: "" }] }, fahrzeug: { fahrzeuge: [{ id: "F9", eigenschaften: { kennzeichen: "F9" } }] }, material: { artikel: [{ id: "A1", name: "Funkgerät" }] } },
+      g: { zuteilungen: [{ ressourceId: "bett:H1:B1", engagementId: "E", rolle: "p0" }, { ressourceId: "bett:H1:B2", engagementId: "E", rolle: "p1" }, { ressourceId: "bett:H2:B1", engagementId: "E", rolle: "p2" },
+        { ressourceId: "F9", engagementId: "E", rolle: "fahrzeug" }, { ressourceId: "artikel:A1", engagementId: "E", rolle: "menge:2" }, { ressourceId: "bett:H1:B3", engagementId: "ANDERS", rolle: "p0" }] } };
+    expect(mittelGruende(l, "E").map((g) => g.text)).toEqual(["Fahrzeug: eingesetzt ein Fahrzeug", "Unterkunft: eingesetzt Haus Ost (2 Personennächte), eine Unterkunft (1 Personennacht)", "Material: eingesetzt Funkgerät × 2"]);
+    schalterLeserSetzen(null);
+    expect(mittelGruende(l, "E")).toEqual([]);
+  });
+});
+
+describe("⑦ K-R5b AN : filtre par profil (droits du Verlauf par domaine)", () => {
+  const L = (darf) => ({ profil: "einsatzleiter", gelesen: true, darf: { plan: true, antraege: false, verwaltung: false, personalakte: false, fuhrpark: false, unterkunft: false, material: false, ...darf } });
+  it("sans droit fuhrpark : le motif d'identité devient « Fahrzeug: nicht freigegeben » ; avec : le Kennzeichen", () => {
+    AN();
+    const west = echteVerdikte(stand("voll"), opt).find((v) => v.baustelle === "West");
+    expect(verdiktFuerLeser(west, L({})).gruende.join(" ")).not.toMatch(/XX-1/);
+    expect(verdiktFuerLeser(west, L({})).gruende).toContain("Fahrzeug: nicht freigegeben");
+    expect(verdiktFuerLeser(west, L({ fuhrpark: true })).gruende).toContain("Fahrzeug: eingesetzt XX-1");
+  });
+  it("lignes par domaine : sans droit, « nicht freigegeben » (ni chiffre ni V1) ; Personal suit le droit plan", () => {
+    AN();
+    const l = lauf(stand("voll"), opt);
+    const z = Object.fromEntries(domaenenUebersicht(l, { werkzeuge: v2Werkzeuge(), L: L({ material: true }) }).map((r) => [r.domaene, r]));
+    for (const d of ["fahrzeug", "bett", "buero"]) { expect(z[d].v2, d).toBe("nicht freigegeben"); expect(z[d].v1, d).toBe("nicht freigegeben"); }
+    expect(z.material.v2).toMatch(/^V2: 1 von 5/);
+    expect(z.personal.v2).toMatch(/^V2: 5 von 5/);
+    expect(domaenenUebersicht(l, { L: null }).every((r) => r.v2 === "nicht freigegeben")).toBe(true);   // aucun profil : rien
   });
 });

@@ -149,10 +149,11 @@ export function fehltName(f, artikelName = () => null) {
   if (f.funktion === "fahrer") return "Fahrer";
   return f.funktion || "Bedarf";
 }
-export function verdiktGesamt(vPersonal, je, p, { artikelName = () => null } = {}) {
+export function verdiktGesamt(vPersonal, je, p, { artikelName = () => null, mittel = [] } = {}) {   // K-R5b : `mittel` (domaenenAlle1219.js mittelGruende), AUS : []
   const andere = SCHICHT_DOMAENEN.map((d) => [d, je && je.domaene ? je.domaene[d] : null]).filter(([d, v]) => v && p && p[d] && p[d].geprueft);
   const gruende = liste(vPersonal.gruende).filter((g) => g.code !== "NUR_PERSONAL").map((g) => ({ ...g }));
   for (const [d, v] of andere) for (const g of liste(v.gruende)) gruende.push({ ...g, text: `${DOMAENE_NAME[d]}: ${g.text}` });
+  for (const g of liste(mittel)) gruende.push({ ...g });
   gruende.push({ code: "GEPRUEFT", text: pruefText(p), quelle: "anschluss" });
   const quellen = { ...(vPersonal.quellen || {}) };
   for (const [, v] of andere) Object.assign(quellen, v.quellen || {});
