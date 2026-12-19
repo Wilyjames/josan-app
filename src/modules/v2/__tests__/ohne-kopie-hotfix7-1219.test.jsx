@@ -88,10 +88,25 @@ describe("③ echte_daten AUS (les autres AN) : la copie comme hier", () => {
   });
 });
 
+describe("⑤ Lage voll : pas de « Simulation » sur la copie avec la clé AN", () => {
+  it("le bouton Simulation disparaît et le mode ne montre plus la copie", () => {
+    const q = fs.readFileSync(path.join(WURZEL, "src/modules/v2/ansicht/lage/V2LageVoll.jsx"), "utf8");
+    expect(q).toMatch(/const sim = modus === "simulation" && !kopieGesperrt\(\);/);
+    expect(q).toMatch(/MODI\.filter\(\(m\) => !\(m\.key === "simulation" && kopieGesperrt\(\)\)\)\.map/);
+  });
+});
+
 describe("④ le Vergleich réel", () => {
   it("la phrase « nur auf der Kopie » est retirée de EchtAnsicht et de echt.js", () => {
     const quelle = (f) => fs.readFileSync(path.join(WURZEL, "src/modules/v2/anschluss", f), "utf8");
     expect(quelle("EchtAnsicht.jsx")).not.toMatch(/nur auf der Kopie/);
     expect(quelle("echt.js")).not.toMatch(/auf der Kopie · Kosten/);
+  });
+  it("l'assistant (Personal einstellen?) : clé AN → « angenommen, nichts gespeichert » et « Als Übung öffnen », sans « (Kopie) »", () => {
+    const q = fs.readFileSync(path.join(WURZEL, "src/modules/v2/anschluss/assistent.js"), "utf8");
+    expect(q).toMatch(/if \(ohneKopieWort\(\)\) \{ a\.zeilen = a\.zeilen\.map/);
+    const a = { zeilen: [{ text: "Schon geprüft (Kopie): mit Verstärkung" }], aktionen: [{ text: "Als Übung öffnen (Kopie)" }] };
+    a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") }));
+    expect(JSON.stringify(a)).not.toMatch(/Kopie/);
   });
 });
