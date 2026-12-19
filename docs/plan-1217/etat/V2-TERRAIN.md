@@ -134,3 +134,4 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 
 - 06:1x UTC : HOTFIX7b point 3 PRÊT reprise/pose-1219-hotfix7b @1ec2cda549 (Ausführung : montants filtrés hors droit Geld ; RECETTE rallumage-echt-r02 49/49, 5 rouges sans correctif). Banc lookbehind retiré @241c708319 (copié à B).
 - 06:2x UTC : lot ZielVier (essai 324b843ef3) en banc : `if (kopieGesperrt() && !zielEchtAn())`, mot « Kopie » → « angenommen » dans le Ziel réel, banc zielvier-echt-1219.
+- 06:3x UTC : ZielVier PRÊT reprise/terrain-zielvier-echt-1219 @7b38b5827d (essai 324b843ef3) ; C24 levée : banc AUS = octet sur hotfix7b @856610e347 ; V2Modi PRÊT reprise/terrain-modi-echt-1219 @75c863cee9 (zwilling-reel-1219 vert). File vide, attente COORD.
