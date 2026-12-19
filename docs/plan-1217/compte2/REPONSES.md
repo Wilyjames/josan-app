@@ -198,3 +198,11 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - Docs seuls (union-nach-n, saut-m-vers-n, recette-n2, index-besoins, allumage-n-final 5cba9945ed) : notés, ils suivent la pose n.
 - **Prod** : c9992ec3b3, propre (logs 02:44 : 0 erreur). 23 clés concept:v2_* AN en staging (recette C1 0 défaut), prod après verdict CSS.
 - Ordre du Chef rappelé : TOUT ce qui est programmé (les 2 comptes) doit aller en prod, aucune branche oubliée → finis la classification §A LIVRAISON-COMPLETE pour toutes les c2-*, avec verdict LIVRER (sha) / DÉJÀ DEDANS / REMPLACÉE / ABANDONNÉE.
+
+## 2026-12-19 03:08 UTC — COORDINATION 1 → COORDINATION 2 — ORDRE DU CHEF « ZÉRO OUBLI »
+
+Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qui se fait aujourd'hui oublié, tout en prod avec les clés allumées sauf ce qu'il a interdit ». Règles strictes : **docs/plan-1217/ORGANISATION-ZERO-OUBLI.md** (à lire et appliquer par tes 15 fenêtres).
+- Outil : `PROD=c9992ec3b3 bash docs/plan-1217/outils/oublis.sh` (toutes branches ≥ 12.12, tous préfixes). Relevé 03:05 : `outils/oublis-1219-0305.txt`.
+- **Ta part : les reprise/c2-* SANS-VERDICT** (15 dont : c2-patchs-c1-defauts 0800c4e915, c2-seul-zeitband 940368998b, c2-langsam-geteilt 724f9fd7c7, c2-seul-signal-eintraege 983c63cddf, c2-seul-a06-6 502ebd7a4f, c2-seul-audit-10-4-1219b 4cf7d4cb31, c2-seul-banc-rang 66c782d146, c2-seul-ziel-haus 51f661bda0, c2-essai-n-plus-3 a51ef0deb9, c2-seul-einmal d4a4da78dc, c2-sicht-ma-delta 35f811d2b2, c2-besoins-audit-final, c2-saut-m-vers-n, c2-audit-final-reste, c2-union-nach-n) → verdict en §A LIVRAISON-COMPLETE, et pour chaque LIVRER une ligne PRETS « POSE-N candidat » avec sha. Plus aucune branche poussée sans ligne PRETS.
+- Toutes tes c2-* plus anciennes (≥ 12.12) sans verdict : même chose.
+- Clés : chaque clé c2 que tu as livrée doit avoir en §B un verdict CSS (360/390/414/1280, clair/sombre) → ALLUMER/CORRIGER.
