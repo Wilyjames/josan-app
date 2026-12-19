@@ -66,6 +66,8 @@ export function avantRendern({ wurzel, ref = "HEAD", lot, kopieren = [], dump, m
     if (!existsSync(raus)) throw nonProuve("rendu de l'avant sans sortie", "absente");
     return { sha, daten: JSON.parse(readFileSync(raus, "utf8")) };
   } finally {
+    // git a créé le worktree, git l'efface (Node ne parcourt rien du checkout) ; puis le SEUL dossier temporaire, devenu vide, puis prune
+    if (existsSync(dir)) git(wurzel, ["worktree", "remove", "--force", dir]);
     rmSync(path.dirname(dir), { recursive: true, force: true });
     git(wurzel, ["worktree", "prune"]);   // le worktree jetable est ôté du registre git ; un échec remonte
   }
