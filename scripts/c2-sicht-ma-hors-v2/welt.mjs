@@ -34,7 +34,8 @@ export const KORREKTUR = "ma:sicht_nur_ich_1219";
 
 /** Les réglages : nom → liste des clés « an ». */
 export function reglages() {
-  const prod = Object.entries(PROD.read_from).filter(([, v]) => v === "an").map(([k]) => k).sort();
+  // I157c prod b : prod HOTFIX7 4827b151a4 — concept:v2_echte_daten_1217 et fix:v2_namen_verdikt_1219 y sont AN (COORD2 06:36)
+  const prod = [...new Set([...Object.entries(PROD.read_from).filter(([, v]) => v === "an").map(([k]) => k), "concept:v2_echte_daten_1217", "fix:v2_namen_verdikt_1219"])].sort();
   const c2 = [...new Set([...ORDRE.basis, ...ORDRE.cles.map((c) => c.cle)])].sort();
   return { prod, c2, "c2+mz": [...new Set([...c2, ...MZ])].sort(), "c2+einfach": [...new Set([...c2, ...EINFACH])].sort(), "c2+sichtbar": [...new Set([...c2, ...SICHTBAR])].sort() };
 }
