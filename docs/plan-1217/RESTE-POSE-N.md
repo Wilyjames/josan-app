@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : acc4708ade** (19.12 07:37Z, B : ménage PLANSPIEL-2) — rejeux seuls RACCORD
+**Tête de l'essai : fd4be69fb7** (19.12 07:52Z, B : 19 lots du tri RACCORD posés ; c2-cles-2bis 70 clés) — rejeux seuls RACCORD
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -32,10 +32,10 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A20 | c2-cles-2bis-1219 | RÉGLÉ : 148/148 UTC et Berlin (B, essai abc41f0566) | clé fix:assistent_ma_abwesend ajoutée à LECTEUR | MZ | abc41f0566 | fait |
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
 | A22 | pilot-173-174 « liste exacte » | PRÊT RACCORD b3ccc7f817 (envoyé à B 07:33Z) : concept:v2_rechnungen_echt_1219 en MANUELL (COORD 07:25Z) ; 17/17 UTC et Berlin | fiche sans clé au plan du pilote | V2-RACCORD | b3ccc7f817 | à poser |
-| A23 | sicht-ma-tete ③ | RÉPONSE compte 2 8cff3aea24 → (a) B 07:45Z | Stadt null sous kopieGesperrt, voulu | compte 2 | 8cff3aea24 | à poser |
+| A23 | sicht-ma-tete ③ | RÉGLÉ : 8cff3aea24 posé, vert UTC+Berlin (B 07:52Z) | — | compte 2 | 8cff3aea24 | fait |
 | A24 | gedaechtnis/reinheit | RECETTE corrige chez nous (COORD 07:44Z) — l'ancien banc lisait la paie (parcours src + git grep sans filtre) | — | RECETTE | — | avant pose n |
 | A25 | arbeit/schalter-reinheit | RECETTE corrige chez nous (COORD 07:44Z) — l'ancien banc lisait la paie | — | RECETTE | — | avant pose n |
-| A26 | ⚠ I165 Ausführung plante si appStand lève | PROD (COORD 07:40Z : concept:v2_ausfuehrung_1218 AN depuis 06:32) → HOTFIX PRÊT RACCORD a103c886b1 = reprise/hotfix-i165-1219 (base prod e4371fd176 ; contre-épreuve 4/5 rouges sans correctif ; 5/5 avec, UTC+Berlin) | namenSicht.namenTafel l.48 hors try | V2-RACCORD | a103c886b1 | HOTFIX |
+| A26 | I165 Ausführung | RÉGLÉ EN PROD : a103c886b1 (bundle index-Con1lC3T.js, smoke 8/8 staging+prod, COORD 07:53Z ; PROD-SHA bus a7fb9515be) | — | V2-RACCORD | a103c886b1 | fait |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
@@ -90,6 +90,8 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | ~~ziele-pglite ⑨~~ : RÉGLÉ — 9a1cec7170 posé (B 07:31Z), 16/16 UTC+Berlin, paie écartée par le nom avant lecture | V2-RACCORD | B 07:31Z |
 | ~~pilot-1218~~ : RÉGLÉ — 643d9432fd posé (B 07:32Z), 17/17 UTC+Berlin, git grep avec PAIE_AUSSCHLUSS (aveu RACCORD : 2 lancements avant correctif) | V2-RACCORD | B 07:32Z |
 | ueberwachung-r8.test.js (lit toutes les migrations .sql) et ueberwachung-r8-pglite (applique les migrations) | ? (signalé RACCORD 08:10Z) | RACCORD |
+| pilot-kopie-wort, moteurs-1216 prod et tete, prognose-echt, echt-r33 | compte 2 (B 07:52Z) | B |
+| ⚠ SYSTÉMIQUE (RACCORD 07:56Z) : backendFlag.js l.413 charge lohnEntscheide1111.js + lohn/lohnGruppeQuelle.js ; supabase.js → v2Zufuhr → … → lib/woche.js ; bestaetigung/monatSperre → abschluss → dokumentation → ~30 lohn/* : tout banc qui charge backendFlag/supabase EXÉCUTE de la paie | COORD (voie a/b/c) | RACCORD |
 | zeit.test (l.343 et l.358) | ? (B 07:13Z) | B 07:13Z |
 | lot6-konvergenz | ? | B 07:13Z |
 | garde-serveur planspiel (lit les migrations de paie) | PLANSPIEL | B 07:13Z |
@@ -104,4 +106,5 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **A22 pilot-manuell b3ccc7f817** : POSÉ (B 07:30Z, essai f5f6772766), 7 bancs pilot + c2-cles-2bis verts UTC+Berlin.
 - **I163d** (Überwachung TT.MM.JJJJ, fix:v2_ueberwachung_datum_1219 AUS) : PRÊT RACCORD 0be600e355 → B (08:10Z).
 - **Besoins C1 distribués (08:00Z)** : C ← I154m, I154l, I154j ; MZ ← I157d, I161f mz-kopie/01 ; SELBST ← I160e R22 ; RACCORD ← I163d (fait), I166b, I160e R09.
+- B 07:52Z : i161g2 6929cb0770 NON posé (contient i161f) → compte 2 rebase ; en attente de C : 3 bancs *gesperrt + inventar-outils. MZ 07:49Z : I157d et I161f SUSPENDUS (chaînes vers woche.js / lohnMineurs), attente décision COORD.
 

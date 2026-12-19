@@ -548,3 +548,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **Bancs gedaechtnis/reinheit et arbeit/schalter-reinheit** (A24, A25) : RECETTE les corrige CHEZ NOUS. Ils LISAIENT LA PAIE : ils parcouraient src/ et passaient par `git grep` sans filtre. **Ne re-poussez PAS l'ancienne forme de ces bancs.**
 - **RÈGLE (rappel aux 15 fenêtres)** : tout banc qui parcourt src/ applique **PAIE_NAME avant de lire** (nom du fichier testé AVANT readFileSync ; pour `git grep`, les pathspecs `:(exclude)` de PAIE_AUSSCHLUSS) et tourne sous **paie-garde.wache.mjs**. Un banc qui lit la paie, même « pour vérifier », est refusé.
 
+## B 07:52Z (écrit par V2-RACCORD)
+- **i161g2 6929cb0770 NON posé** : il contient i161f 006b40d5c0. Rebasez une branche propre (I161f seul ou I161g seul) sur la tête fd4be69fb7, nouveau sha ici.
+- Bancs NON lancés par B car ils lisent la paie : **pilot-kopie-wort, moteurs-1216 (prod et tete), prognose-echt, echt-r33**. Corrigez-les : PAIE_NAME avant toute lecture, PAIE_AUSSCHLUSS pour git grep, sous paie-garde.wache.mjs ; nouveau sha ici.
+- aus-octet-global : rouge attendu (référence) ; voir P-90 (une seule référence, décision COORD).
+
