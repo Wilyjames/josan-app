@@ -9,6 +9,9 @@ Le propriétaire est « le Chef », un homme. Réponds-lui en français simple. 
 Ordre permanent : « Ne pose plus de question… j'autorise tout ». On décide et on rend compte.
 La couche de sécurité peut refuser une action : ne jamais la contourner, le dire au Chef en une ligne.
 
+## 0. LIRE AUSSI
+`coord-compte1/HISTORIQUE-COMPTE1.md` (passé de COORD et des 14 fenêtres), `coord-compte1/INVENTAIRE-LOTS.md` (1155 branches avec statut PROD/ESSAI/AUCUN, zéro lot oublié), `coord-compte1/controle/` (fichiers de contrôle).
+
 ## 1. PROD ACTUELLE
 
 - **e975655dc8** (`reprise/hotfix-prod-basis-1219`), bundle `index-Dh1eJneK.js`, smoke 8/8 staging + prod.
