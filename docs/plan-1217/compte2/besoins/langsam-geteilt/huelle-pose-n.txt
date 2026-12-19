@@ -1,0 +1,32 @@
+START 275 HÜLLE 2722 racines dyn du boot 30
+lib/vernetzung/pont.js : lib/vernetzung/pont.js
+1903 Ko brut ← modules/zwillingRegler/etape5/ZwillingModulBand.jsx
+1273 Ko brut ← lib/vernetzung/pont.js
+1213 Ko brut ← modules/smart/components/Lage.jsx
+686 Ko brut ← modules/assistent/components/AssistentFrage.jsx
+234 Ko brut ← modules/kraftstoff/repository.js
+234 Ko brut ← modules/notifications/repository.js
+194 Ko brut ← lib/ketten/repository.js
+192 Ko brut ← lib/dokument/ablage.js
+179 Ko brut ← modules/verwaltung/repository.js
+178 Ko brut ← modules/material/repository.js
+172 Ko brut ← modules/zwillingRegler/f5bAppHosts.js
+149 Ko brut ← modules/koordination/components/GfAbteilungLeiste.jsx
+144 Ko brut ← modules/bestaetigung/components/UnbestaetigtBoard.jsx
+135 Ko brut ← hooks/useC2Quellen.js
+131 Ko brut ← lib/dokument/planFolger.js
+120 Ko brut ← modules/unterkunft/repository.js
+115 Ko brut ← modules/datencenter/deckungLage.js
+113 Ko brut ← modules/ln/index.js
+106 Ko brut ← modules/fuhrpark/repository.js
+105 Ko brut ← components/GlobalSearch.jsx
+103 Ko brut ← lib/baustelleCascade.js
+97 Ko brut ← modules/einsatzsteuerung/logic.js
+93 Ko brut ← modules/ln/postfachLage.js
+92 Ko brut ← modules/kraftstoff/logic.js
+91 Ko brut ← modules/assistent/handelnTueren.js
+86 Ko brut ← modules/bestaetigung/repository.js
+86 Ko brut ← modules/projektierung/components/SchichtProjektierung.jsx
+85 Ko brut ← modules/fahrgemeinschaft/repository.js
+84 Ko brut ← modules/material/logic.js
+80 Ko brut ← modules/ln/hooks.js
