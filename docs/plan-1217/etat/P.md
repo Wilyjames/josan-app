@@ -1,3 +1,16 @@
+# AUDIT A13/A18/A22 PRÊT · H6 poussé (19.12.2026, ~02:10 UTC)
+
+## PASSÉ
+- signal-innen n°47 PRÊT ae2f463136 ; sécurité Planspiel après fusion 9/9 UTC + Berlin.
+- reprise/p-audit-a13-1219 @ 82b9389adb (base pose-1218-n-essai e1a1bffb40) : A13 fix:v2_eskalation_katalog_1219, A18 fix:v2_signal_was_text_1219, A22 fix:v2_signal_domaenen_1219, stufe-v1 probe.js. Verts UTC+Berlin ; rouges de base signalés (signal-eintraege, lot6 useC2Quellen, wache 31 autres). A17 → compte 2.
+- reprise/p-liste-1218 @ 22c91dd331 : H6, Liste en couche depuis appDaten (2 lignes complétées), fusion planspiel3-sicht-ma ; bancs liste-h6-appdaten 4, liste-h6-chromium 5 (390/1280 clair/sombre), liste 30, liste-1218 18+8, innen-motor 21, baustellen 13, gardes ×11, sicht-ma 13, design.klassen 9 — UTC+Berlin. Build 162, 0 hôte.
+
+## PRÉSENT
+- Sécurité Planspiel H6 en cours (UTC puis Berlin). wache H6 rouge : 78 Stellen de la base planspiel3-sicht-ma (non classées chez QUELLEN), 0 de mes fichiers ; fusion QUELLEN = conflits de code d'autres équipes, non tranchés.
+
+## FUTUR
+- PRÊT H6 après sécurité ; attendre COORD.
+
 # LOT signal-innen PRÊT · puis AUDIT A13/A18/A22/A17 · puis H6 (19.12.2026, ~01:20 UTC)
 
 ## PASSÉ
