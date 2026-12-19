@@ -15,12 +15,16 @@ const KEIN_BEWEIS = "Ein Zusammenhang, keine Wirkung: ob die Stellschraube wirkt
 // REPRISE 15.12 (correction 4, R47) : une série constante sur les semaines communes n'est pas mesurée — elle est nommée.
 const flachText = (w) => (w && Array.isArray(w.flach) && w.flach.length
   ? `${tt("nicht auswertbar, Verlauf gleichbleibend")}: ${w.flach.map((x) => `${name(x.nr)} (${wochen(x.n)})`).join(", ")}` : "");
+// K-Q6 1219 (fix:v2_q6_korrelation_1219) : un lien NÉGATIF sur les semaines alignées est dit, jamais proposé. Seul un résultat
+// q6-v2 porte `gegenlaeufig` : clé AUS, ce texte est vide et l'écran ne change pas.
+const gegenText = (w) => (w && Array.isArray(w.gegenlaeufig) && w.gegenlaeufig.length
+  ? `${tt("gegenläufig, kein Vorschlag")}: ${w.gegenlaeufig.map((x) => `${name(x.nr)} (r = ${NF.format(x.r)} · ${x.n} ${tt("von")} ${x.gesamt} ${tt("Wochen gemeinsam")})`).join(", ")} · ${tt("kleine Stichprobe")}` : "");
 
 /** La même chose en une phrase (le « grund » du héros de GliederPremium). */
 export function wirkungSatzDatiert(w) {
   if (w.gemessen) {
     const mit = w.wirkt.slice(1);
-    return `${tt("Hängt zusammen mit (gemessen)")}: ${mit.length ? mit.map((x) => `${name(x.nr)} (${wochen(x.n)})`).join(", ") : tt("kein Glied danach läuft messbar mit")}${flachText(w) ? ` · ${flachText(w)}` : ""}`;
+    return `${tt("Hängt zusammen mit (gemessen)")}: ${mit.length ? mit.map((x) => `${name(x.nr)} (${wochen(x.n)})`).join(", ") : tt("kein Glied danach läuft messbar mit")}${flachText(w) ? ` · ${flachText(w)}` : ""}${gegenText(w) ? ` · ${gegenText(w)}` : ""}`;
   }
   return `${tt("Verknüpft laut Modell (angenommen, nicht gemessen)")}: ${w.wirkt.map((x) => name(x.nr)).join(" → ")} · ${flachText(w) || tt(w.grund === "flach" ? "der Verlauf ist zu gleichmäßig" : "zu wenig Verlauf")}`;
 }
@@ -37,6 +41,7 @@ export function WirktAufDatiert({ w }) {
           : tt("kein Glied danach läuft messbar mit")}
         {zuWenig.length ? ` · ${tt("zu wenig Verlauf")}: ${zuWenig.join(", ")}` : ""}
         {flachText(w) ? ` · ${flachText(w)}` : ""}
+        {gegenText(w) ? ` · ${gegenText(w)}` : null}
         {` · ${tt(KEIN_BEWEIS)}`}
       </small>
     );

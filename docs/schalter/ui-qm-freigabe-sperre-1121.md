@@ -20,3 +20,5 @@ n°241. `KontrolleVorbereiten` garde son voyant « en cours » dans un état Rea
 update public.app_config set value = value || '{"ui:qm_freigabe_sperre": "an"}'::jsonb where key = 'read_from';
 ```
 Retour en arrière : supprimer l'entrée.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5244` (`PhaseCTor`).

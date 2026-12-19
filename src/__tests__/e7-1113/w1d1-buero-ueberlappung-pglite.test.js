@@ -5,6 +5,7 @@
 //  read_from["lohn:buero_ueberlappung_server"] = "an" ; AUS = la prod
 //  d'aujourd'hui. DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -57,7 +58,7 @@ async function messen() {
 beforeAll(async () => {
   db = await weltAufbauen();
   await db.query("insert into public.app_state (key, value) values ('state:buero', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify(BASIS)]);
-  await db.exec(fs.readFileSync(MIG, "utf8"));   // pose x2 (la 1re vient de la liste des migrations)
+  await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));   // pose x2 (la 1re vient de la liste des migrations)
   M.aus = await messen();
   await schalter(true); M.an = await messen();
   // un recouvrement ANCIEN, déjà stocké, n'empêche pas d'écrire une autre ligne (posé par le service)

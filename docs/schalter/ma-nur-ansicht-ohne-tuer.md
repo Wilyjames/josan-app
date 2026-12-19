@@ -20,3 +20,5 @@ update public.app_config set value = value - 'ma:nur_ansicht_ohne_tuer' where ke
 ```
 
 Eintrag in `docs/schalter/ETAT-CIBLE.json`: **noch nicht gesetzt** — diese Datei schreibt M2.t-serveur (T12). Zu tragen: `quelle: "read_from"`, `cle: "ma:nur_ansicht_ohne_tuer"`, `prod: null`, `staging: null`, `valeur_ein: "an"`, `fiche: "docs/schalter/ma-nur-ansicht-ohne-tuer.md"`, `migration: null`.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19991` (`MaAbweichungMelden`).

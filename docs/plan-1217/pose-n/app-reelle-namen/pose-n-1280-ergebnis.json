@@ -1,0 +1,642 @@
+{
+  "name": "pose-n-1280",
+  "prod": "ist-prod.json",
+  "prodSchluessel": 1734,
+  "dazu": [
+    "concept:planspiel_1215",
+    "planspiel:liste_1218",
+    "planspiel:innen_ansicht_1218",
+    "planspiel:innen_wochenplan_1218",
+    "concept:v2_ecran_terrain_1217",
+    "concept:v2_echte_daten_1217",
+    "fix:v2_leitung_kennung_1219"
+  ],
+  "rollenAusRolePermissions": [
+    "administrator",
+    "geschaeftsfuehrung",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "materialwirtschaft",
+    "ln_manager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "projektmanager",
+    "qualitaetsmanagement"
+  ],
+  "buero": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "projektmanager",
+    "qm"
+  ],
+  "ohneKonto": [],
+  "personen": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "selbst": "P1",
+  "faelle": [
+    {
+      "id": "mitarbeiter-1280",
+      "profil": "mitarbeiter",
+      "selbst": "P1",
+      "tabs": [
+        "ma-tab-heute",
+        "ma-tab-plan",
+        "ma-tab-stunden",
+        "ma-tab-chat",
+        "ma-tab-tank",
+        "ma-tab-material",
+        "ma-tab-profil"
+      ],
+      "planspiel": false,
+      "schritte": [
+        {
+          "tab": "ma-tab-heute",
+          "offen": true,
+          "wo": "ma-tab-heute",
+          "du": true,
+          "andere": [],
+          "sakraNamen": [],
+          "sakraOrt": [],
+          "sakraMotiv": [],
+          "andereZeilen": [],
+          "motiv": [],
+          "abwesenheitWort": false
+        },
+        {
+          "tab": "ma-tab-plan",
+          "offen": true,
+          "wo": "ma-tab-plan",
+          "du": true,
+          "andere": [],
+          "sakraNamen": [
+            "P3"
+          ],
+          "sakraOrt": [],
+          "sakraMotiv": [],
+          "andereZeilen": [
+            "Sakra: P3 ⭐",
+            "P3 ⭐",
+            "P3 ⭐",
+            "Als Sicherungsposten bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra P3.",
+            "macht der Sakra P3"
+          ],
+          "motiv": [],
+          "abwesenheitWort": false
+        }
+      ],
+      "planspielNachTabs": false,
+      "leitungKarte": false,
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-master-1280",
+      "profil": "master",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-chefin-1280",
+      "profil": "chefin",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-teamleiter-1280",
+      "profil": "teamleiter",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-einsatzleiter-1280",
+      "profil": "einsatzleiter",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-statistiker-1280",
+      "profil": "statistiker",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-kraftstoff-1280",
+      "profil": "kraftstoff",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-fuhrpark-1280",
+      "profil": "fuhrpark",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-verwaltung-1280",
+      "profil": "verwaltung",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-lohn-1280",
+      "profil": "lohn",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-material-1280",
+      "profil": "material",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-lnb-1280",
+      "profil": "lnb",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-unterkunft-1280",
+      "profil": "unterkunft",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-fahrgemeinschaft-1280",
+      "profil": "fahrgemeinschaft",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-projektmanager-1280",
+      "profil": "projektmanager",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "buero-qm-1280",
+      "profil": "qm",
+      "eintrag": true,
+      "planspielTab": true,
+      "stadt": true,
+      "duBist": true,
+      "listeKnopf": false,
+      "wochenplanOffen": true,
+      "wochenplan": true,
+      "verweigert": false,
+      "namenSichtbar": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "namenFehlen": [],
+      "leitung": {
+        "host": "plan",
+        "da": true,
+        "sichtbar": false,
+        "kennungen": 0,
+        "namen": [
+          "P1",
+          "P5"
+        ],
+        "einePerson": 0,
+        "text": " .v2e{display:flex;flex-direction:column;gap:.75rem;min-width:0;color:var(--tinte);box-sizing:border-box;container-type:inline-size;container-name:v2e} .v2e *,.v2e *::before,.v2e *::after{box-sizing:border-box} .ps1215-tor .v2e{--linie-weich:var(--linie)} .v2e p{margin:0} .v2e h2,.v2e h3{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--tinte)} .v2e h2{font-size:var(--fs-",
+        "ok": true
+      },
+      "ok": true,
+      "pageerror": []
+    }
+  ],
+  "pageerror": [],
+  "fremd": [],
+  "gruen": true
+}

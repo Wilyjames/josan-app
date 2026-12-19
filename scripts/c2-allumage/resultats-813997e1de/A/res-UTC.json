@@ -1,0 +1,1142 @@
+{
+ "kopf": "813997e1de",
+ "tz": "UTC",
+ "breiten": [
+  390,
+  1280
+ ],
+ "uhr": "2026-12-18T09:00:00Z",
+ "build": "",
+ "pageerror": 0,
+ "anfragen": 0,
+ "instabil": [],
+ "nonMonte": [],
+ "faulFehlt": [],
+ "torVorher": {
+  "faul": "function",
+  "hatRecht": "function",
+  "meineProfile": "function"
+ },
+ "kopie": {
+  "lageEcht": "OK (« nicht gelesen », sans Kopie)",
+  "sichtbar": []
+ },
+ "vorher": [],
+ "cles": [
+  {
+   "nr": "1",
+   "cle": "concept:v2_antwort_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "2",
+   "cle": "concept:v2_arbeit_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "3",
+   "cle": "concept:v2_audit11_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "4",
+   "cle": "concept:v2_audit_12_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "I94 (9430a45e28) dans la tête",
+   "szenen": [
+    "mz"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "5",
+   "cle": "concept:v2_audit_14_15_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "6",
+   "cle": "concept:v2_bildschirme_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "7",
+   "cle": "concept:v2_chiffres_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "8",
+   "cle": "concept:v2_equipe_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "9",
+   "cle": "concept:v2_faisable_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "10",
+   "cle": "concept:v2_messen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "11",
+   "cle": "concept:v2_modell_ebenen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "12",
+   "cle": "concept:v2_niveau4_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "13",
+   "cle": "concept:v2_versprechen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "14",
+   "cle": "concept:v2_verstehen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "15",
+   "cle": "concept:v2_zeit_audit13_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "wochenplan"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "16",
+   "cle": "concept:v2_zeit_genau_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "wochenplan"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "17",
+   "cle": "concept:v2_ziel_rahmen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "vergleich"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "18",
+   "cle": "concept:v2_ressource_rueckkehr_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "19",
+   "cle": "concept:v2_neuberechnen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "20",
+   "cle": "concept:v2_vergleich_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "21",
+   "cle": "concept:v2_signal_eintraege_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "22",
+   "cle": "concept:v2_signal_zyklus_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "23",
+   "cle": "concept:v2_zugang_c1_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "lage",
+     "lageVoll",
+     "lageEcht"
+    ],
+    "1280": [
+     "lage",
+     "lageVoll",
+     "lageEcht"
+    ]
+   }
+  },
+  {
+   "nr": "24",
+   "cle": "concept:v2_audit_04_05_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "lage",
+    "wochenplan",
+    "dossier",
+    "vergleich",
+    "krise",
+    "stadt"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "lage",
+     "lageVoll",
+     "stadt",
+     "terrainMa"
+    ],
+    "1280": [
+     "lage",
+     "lageVoll",
+     "stadt",
+     "terrainMa"
+    ]
+   }
+  },
+  {
+   "nr": "25",
+   "cle": "concept:v2_audit_reste_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "26",
+   "cle": "concept:v2_liste_karte_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "lageVoll"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "lage",
+     "lageVoll",
+     "lageEcht"
+    ],
+    "1280": [
+     "lage",
+     "lageVoll",
+     "lageEcht"
+    ]
+   }
+  },
+  {
+   "nr": "27",
+   "cle": "concept:v2_stammqualitaet_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "lage"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "lage"
+    ],
+    "1280": [
+     "lage"
+    ]
+   }
+  },
+  {
+   "nr": "28",
+   "cle": "concept:v2_ecran_tafel_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "lage"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "lage"
+    ],
+    "1280": [
+     "lage"
+    ]
+   }
+  },
+  {
+   "nr": "29",
+   "cle": "concept:v2_wahrheit06_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "lage"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "30",
+   "cle": "concept:v2_ecran_zeit_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "wochenplan"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "wochenplan"
+    ],
+    "1280": [
+     "wochenplan"
+    ]
+   }
+  },
+  {
+   "nr": "31",
+   "cle": "concept:v2_ecran_choix_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "vergleich"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "vergleich"
+    ],
+    "1280": [
+     "vergleich"
+    ]
+   }
+  },
+  {
+   "nr": "32",
+   "cle": "concept:v2_inverse_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "vergleich"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "vergleich"
+    ],
+    "1280": [
+     "vergleich"
+    ]
+   }
+  },
+  {
+   "nr": "33",
+   "cle": "concept:v2_inverse_reel_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "vergleich"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "vergleich"
+    ],
+    "1280": [
+     "vergleich"
+    ]
+   }
+  },
+  {
+   "nr": "34",
+   "cle": "concept:v2_abwaegung_rang_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "vergleich"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "35",
+   "cle": "concept:v2_ziel_haus_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "36",
+   "cle": "concept:v2_fristen_fragil_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "krise"
+    ],
+    "1280": [
+     "krise"
+    ]
+   }
+  },
+  {
+   "nr": "37",
+   "cle": "concept:v2_ressourcen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "krise"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "krise"
+    ],
+    "1280": [
+     "krise"
+    ]
+   }
+  },
+  {
+   "nr": "38",
+   "cle": "concept:v2_pilot_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "pilot"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "39",
+   "cle": "concept:v2_ecran_nutzen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "pilot"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "40",
+   "cle": "concept:v2_audit_10_4_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "mz"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "mz",
+     "pilot"
+    ],
+    "1280": [
+     "mz",
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "41",
+   "cle": "concept:v2_ma_optionen_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "terrainMa"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "42",
+   "cle": "concept:v2_kontinuitaet_experte_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "absente",
+   "warum": "fiche ou lecteur absents de la tête : branche pas encore posée",
+   "szenen": [],
+   "ergebnis": "non simulée",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "43",
+   "cle": "zwilling:chat_ereignis_1219",
+   "bloc": 1,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "44",
+   "cle": "concept:v2_zwei_tabs_c2_1219",
+   "bloc": 1,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "45",
+   "cle": "concept:v2_maxalter_1219",
+   "bloc": 2,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "lage",
+    "lageVoll"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "46",
+   "cle": "concept:v2_pilot_profil_1219",
+   "bloc": 2,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "pilot"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "47",
+   "cle": "concept:v2_population_1219",
+   "bloc": 2,
+   "dansN": "oui",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "pilot"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "48",
+   "cle": "concept:v2_zugang_1219",
+   "bloc": 3,
+   "dansN": "non",
+   "statut": "sans objet",
+   "warum": "décision C2 : ZUGANG est dans la tête sans clé (exigé par C1) ; mesuré : aucune fiche, clé lue par aucun fichier de src (hors paie) — allumée, elle ne ferait rien",
+   "szenen": [
+    "lage",
+    "lageVoll",
+    "dossier",
+    "vergleich"
+   ],
+   "ergebnis": "non simulée",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "49",
+   "cle": "concept:v2_banc_croise_1219",
+   "bloc": 3,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "50",
+   "cle": "concept:v2_perf_1219",
+   "bloc": 3,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  },
+  {
+   "nr": "51",
+   "cle": "v2audit:g7_vorpruefung_1218",
+   "bloc": 3,
+   "dansN": "oui",
+   "statut": "AUS",
+   "warum": "correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) pas posé : zweiterStand.js importe encore lib/rechte.js → AUS",
+   "szenen": [],
+   "ergebnis": "non simulée",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "52",
+   "cle": "v2audit:k1_zweiter_1218",
+   "bloc": 3,
+   "dansN": "oui",
+   "statut": "AUS",
+   "warum": "correctif C1 RACCORD (zweiterStand + HeuteZuerst, keine-paie .jsx vert) pas posé : zweiterStand.js importe encore lib/rechte.js → AUS",
+   "szenen": [],
+   "ergebnis": "non simulée",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [],
+    "1280": []
+   }
+  },
+  {
+   "nr": "53",
+   "cle": "concept:v2_pilot_p3_1219",
+   "bloc": 4,
+   "dansN": "non",
+   "statut": "simulée",
+   "warum": "",
+   "szenen": [
+    "pilot"
+   ],
+   "ergebnis": "OK",
+   "je": {
+    "390": [],
+    "1280": []
+   },
+   "wirkung": {
+    "390": [
+     "pilot"
+    ],
+    "1280": [
+     "pilot"
+    ]
+   }
+  }
+ ]
+}

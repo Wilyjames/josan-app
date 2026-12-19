@@ -78,3 +78,5 @@ Verdict attendu : vert si 1 à 3 tiennent ; tout écart de texte, de geste ou de
 
 ## Retour arrière
 Retirer la valeur : l'attribut disparaît, la feuille ne s'applique plus.
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20005` (`MaPlan`).

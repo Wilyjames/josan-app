@@ -14,3 +14,12 @@ Rien ne change côté serveur (`tagesbericht_stand`, `tagesbericht_soll_tage`) n
 **Zurück.** `update public.app_config set value = value - 'tagesbericht:stand_monat_erster_1201' where key = 'read_from';`
 
 **Bancs.** `src/modules/tagesbericht/__tests__/stand-monat-erster.test.js` ; stand-letzte-7-tage, erfassungs-stand et design3b-ecrans inchangés.
+
+**Profil** : jedes Profil, das „Tagesbericht · Stand“ sieht (Büro); nur der Zeitraum des Filters „Dieser Monat“ am 1. ändert sich, keine Rechte.
+
+**Rückweg** : clé absente ou ≠ "an" (commande « Zurück » ci-dessus) → le filtre d'hier, app identique. En base : rien n'est écrit (client seul, aucune migration) ; rien à défaire.
+
+## Valeurs par défaut
+Aucune valeur à régler (bornes des filtres fixes dans `src/modules/tagesbericht/erinnerung.js`).
+
+**Empfehlung: an** — déjà « an » en prod (relevé `scripts/visuel-v2-1219/ist-prod-1219-0050.json`, 00:50Z). Complété le 19.12.2026 par K-FICHES (compte 3) : Rückweg absent (manifeste « ohne Rückweg »).

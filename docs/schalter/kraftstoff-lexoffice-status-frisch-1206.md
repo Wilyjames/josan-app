@@ -33,3 +33,5 @@ mit/ohne `beleg` identisch.
 
 ## Einschalten / Zurück
 `read_from["kraftstoff:lexoffice_status_frisch_1206"] = "an"` (M3, nach GO). Zurück: Schlüssel entfernen oder `"aus"`.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

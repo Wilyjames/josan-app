@@ -14,7 +14,7 @@ import { baustellenQuellen, baustellenNamenLesen, lesezeit } from "./baustellenQ
 import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
-import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn, ohneFakezahlenAn } from "./schalter.js"; import { namenNachRecht } from "./namenRecht.js"; import { schalterAn as namenSchalterAn } from "../../../lib/schalterKarte.js";   /* A39 (AUS : la liste d'avant) */ import { pulsRelesenBauen } from "./pulsLesen.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
+import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, jumeauLiveAn, baustellenAn, ohneFakezahlenAn } from "./schalter.js"; import { namenNachRecht } from "./namenRecht.js"; import { schalterAn as namenSchalterAn } from "../../../lib/schalterKarte.js";   /* A39 (AUS : la liste d'avant) */ import { pulsRelesenBauen } from "./pulsLesen.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   /* fix:rollen_recht_1219 (AUS : PLANSPIEL_LEITUNG.includes) */   /* JUMEAU LIVE 1218 · E2 (AUS : rien) */ import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js"; import { ficheSaeubernPlanen } from "./saeubernSpaet1219.js";
 import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { createRoot } from "react-dom/client";
@@ -79,7 +79,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   // O7 : un chunk à part (fiche.js + son relevé, ≈ 140 ko gz), attendu à l'ouverture de l'onglet. KORREKTUR 16.12 (lot 3) : le
   // chargement « à la demande » du lot 1 est retiré — tant que la fiche n'était pas là, la ville retombait sur le nom de la
   // maquette (« Sakra vor Ort », « Übungswelt » : banc planspiel-1215-sicherheit rouge). La fiche est là avant le premier clic.
-  let lesenFiche = null; try { ({ lesenFiche } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }
+  let lesenFiche = null, ficheVorwaermen = null; try { ({ lesenFiche, ficheVorwaermen } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; } ficheSaeubernPlanen(ficheVorwaermen);
   app.fiche = ficheLeser(lesenFiche, q, { profil, heute });
   app.rechte = rechte;
   // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement

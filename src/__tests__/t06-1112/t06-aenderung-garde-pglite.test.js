@@ -13,6 +13,7 @@
 //   ⑤ les trois gestes d'avant passent toujours ; la Disposition décide
 //   ⑥ la migration rejouée ne change rien
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
@@ -66,8 +67,8 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
-  if (MIG && process.env.T06_MIG) await db.exec(fs.readFileSync(MIG, "utf8"));
-  await db.exec(fs.readFileSync(SEED, "utf8"));
+  if (MIG && process.env.T06_MIG) await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
+  await db.exec(__anwenden(() => fs.readFileSync(SEED, "utf8")));
   await supabaseTischrechte(db);
   await q("insert into public.mitarbeiter (source_key, name) values ('m-1', 'Probe Anna'), ('m-2', 'Probe Bert')");
   await q("insert into auth.users (id, email) values ($1, 'anna@t06.test'), ($2, 'dispo@t06.test'), ($3, 'bert@t06.test')", [MA1, DISPO, MA2]);
@@ -146,8 +147,8 @@ describe("T06 · ⑤ le reste ne bouge pas", () => {
 describe("T06 · ⑥ rejeu", () => {
   it("la migration rejouée ne change rien ; AUS rend la garde d'avant", async () => {
     expect(MIG, "le fichier de migration T06").toBeTruthy();
-    await db.exec(fs.readFileSync(MIG, "utf8"));
-    await db.exec(fs.readFileSync(MIG, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
+    await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));
     await schalter(true);
     expect(await ma(mitAe("g1", { art: "storno" }))).toBeNull();
     await schalter(false);

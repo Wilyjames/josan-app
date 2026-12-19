@@ -24,3 +24,5 @@ update public.app_config set value = value || '{"bestaetigung:erinnern_glocke_11
 ```sql
 update public.app_config set value = value - 'bestaetigung:erinnern_glocke_1121' where key = 'read_from';
 ```
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „unbest“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5744` (`view==="unbest"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

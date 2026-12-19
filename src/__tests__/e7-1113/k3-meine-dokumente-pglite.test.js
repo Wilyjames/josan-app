@@ -5,6 +5,7 @@
 //  tous. Cadre A.mig (…y5em) ①–⑥ ; OUI M4 sous AUS (…nsd7). Monde de la matrice
 //  RLS (droits de PRODUCTION). DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -60,7 +61,7 @@ beforeAll(async () => {
   db = await weltAufbauen();
   for (const [key, wert] of [["state:verwaltung", VERWALTUNG], ["state:personalakte", AKTE]])
     await db.query("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [key, JSON.stringify(wert)]);
-  await db.exec(fs.readFileSync(MIG, "utf8"));   // pose x2 (la 1re vient de la liste des migrations)
+  await db.exec(__anwenden(() => fs.readFileSync(MIG, "utf8")));   // pose x2 (la 1re vient de la liste des migrations)
   M.aus = await alle();
   await schalter(true);
   M.an = await alle();

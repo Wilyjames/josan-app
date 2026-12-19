@@ -21,3 +21,5 @@ La poignée de la mosaïque (mosaicH ; masquée en prod par `plan:wochenplan_ohn
 
 ## Retour arrière
 Retirer la valeur.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

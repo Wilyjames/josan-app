@@ -22,3 +22,11 @@ Aucune migration, aucune écriture.
 Signal : `quelle_veraltet` (patch 09, même clé) → le profil propriétaire de la source, digest.
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs** — aucune source de paie ni de projet dans le registre ; rien n'est allumé ici.
+
+## Sichtbar (Simulation C2-ALLUMAGE-REJEU, I133, 19.12.2026)
+
+- **Bildschirme** (überall, wo der Quellen-Streifen `src/modules/v2/anschluss/QuellenBand.jsx` steht) : Lage (vollständig, `lage/V2LageVoll.jsx`),
+  **Pilot** (`pilot/V2Pilot.jsx`), Tafel der Kennzahlen (`tafel/V2Tafel.jsx`), Ziel suchen auf dem echten Plan (`inverse/InverseEcht.jsx`), Terrain Leitung,
+  Fortschritt und Echt-Ansicht.
+- Simulation (Kopie, 19.12) : sichtbar auf **Pilot** (Geschäftsführung, Administrator) ; auf der Lage ohne echte Daten
+  (`concept:v2_echte_daten_1217`) keine Änderung — erwartet.

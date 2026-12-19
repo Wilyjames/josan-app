@@ -21,3 +21,5 @@ Wirkt ohne Deploy (der Client liest `read_from` alle 5 Minuten neu).
 update public.app_config set value = value - 'qm:kontrolle_je_besuch' where key = 'read_from';
 ```
 Keine Daten nachzuspielen: unter EIN angelegte Besuchs-Bögen bleiben bestehen, neue werden wieder je Baustelle geführt.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5244` (`PhaseCTor`).

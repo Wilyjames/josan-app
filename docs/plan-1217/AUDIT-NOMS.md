@@ -74,3 +74,13 @@ Méthode : lecture du code de la prod 0cfa530676 (lecture seule), aucune donnée
 - **E3** `tagesbericht/components/StammEditor.jsx:128` : un profil introuvable devient « Konto » suivi des 8 premiers caractères de son uuid.
 
 Correctif proposé pour les trois : « eine Person » (ou « Konto ohne Namen ») à la place de l'id, sous une clé AUS. Propriétaires : Leitstand (E1, E2) et Tagesbericht (E3). Non fait ici : relevé en lecture seule.
+
+### Le « Du » du Mitarbeiter et `akteur.maId` (remarque V2 sur N1) — sans objet
+
+Sans objet : aucune surface du Mitarbeiter ne passe par ce chemin. Sonde du 19.12., profil `mitarbeiter` avec la clé `fix:v2_namen_verdikt_1219` AN, une fois avec `maId` et une fois sans :
+- **V2** (Wochenplan, Dossier, Krise, Lage voll) : le lecteur du Mitarbeiter a tous ses droits fermés (plan, antraege, verwaltung, personalakte, fuhrpark, unterkunft, material). Aucun texte de personne ne s'affiche : 0 nom, 0 « Du », 0 « eine Person », 0 uuid, avec ou sans `maId`. Les « Meine Signale » passent par `leserAus`, sans noms.
+- **Mitarbeiter-Zwilling** (`zwillingMa/kette.js`) : le « Du » est écrit en dur (`WER.ma`), sans `maId`.
+- **V2 Mein Zwilling** (A53-5) : « Du » vient du profil (`modell.js`), sans `maId`.
+- **Planspiel** : le Mitarbeiter n'a pas l'onglet. `PlanspielTor.jsx:170` n'affiche l'onglet qu'au bureau (`if (!buero) return <Inner/>`).
+
+Pour mémoire, la session du Mitarbeiter pose bien `maId` (`App.jsx:1349`), depuis `account.mitarbeiter_id`, sinon depuis un nom unique dans les Stammdaten.

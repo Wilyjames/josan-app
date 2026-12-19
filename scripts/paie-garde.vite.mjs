@@ -12,7 +12,9 @@
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
-import { istPaie } from "./paie-garde.mjs";
+import { istPaie, istPaieEng, OHNE_AUSNAHMEN } from "./paie-garde.mjs";
+// C2 1219e : faux positifs « …lOhne… » (liste fermée de chemins exacts, scripts/paie-garde.mjs#OHNE_AUSNAHMEN) ; le reste du chemin sans « lohn »
+const istPaieAusnahme = (p) => { const r = p.split(path.sep).join("/"); const n = path.posix.normalize(r); return OHNE_AUSNAHMEN.some((a) => n.endsWith("/" + a) && !/lohn/i.test(n.slice(0, n.length - a.length)) && !/lohn/i.test(r.slice(0, r.lastIndexOf("/") + 1))); };
 
 const PREFIX = "\0paie-bouchon:";
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".ts", ".tsx", "/index.js", "/index.jsx"];
@@ -32,7 +34,7 @@ function indexBauen(wurzel) {
     let ein = []; try { ein = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
     for (const x of ein) {
       const p = path.join(d, x.name);
-      if (istPaie(p)) continue;                                  // jamais lu
+      if (istPaie(p) || (/lohn/i.test(p) && !istPaieAusnahme(p))) continue;   // jamais lu — C2 1219e : « lohn » n'importe où dans le chemin, AVANT toute lecture (double sûreté : istPaie est déjà large)
       if (x.isDirectory()) { if (x.name !== "node_modules" && !x.name.startsWith(".")) lauf(p); continue; }
       if (!/\.(jsx?|mjs|tsx?)$/.test(x.name)) continue;
       let src; try { src = fs.readFileSync(p, "utf8"); } catch { continue; }
@@ -61,7 +63,7 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
     async resolveId(source, importer, options) {
       if (!importer) return null;
       const von = importer.split("?")[0];
-      if (von.startsWith(PREFIX) || istPaie(von)) return null;     // la paie entre elle : intacte
+      if (von.startsWith(PREFIX) || istPaieEng(von)) return null;  // la paie entre elle : intacte — C2 1219e : ÉTROITE (un banc « …lohn… » garde ses bouchons ; la règle large l'exempterait = affaiblissement)
       const r = await this.resolve(source, importer, { ...options, skipSelf: true });
       if (!r || r.external) return null;
       const id = r.id.split("?")[0];
@@ -76,11 +78,21 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
       // Code : une fonction NEUTRE (rend undefined), pas une qui lève : l'app appelle des setters de paie AU CHARGEMENT
       // (src/data/backendFlag.js:413, lohnEntscheideQuelle(schalterAn)…) ; un bouchon qui lève casserait tout banc qui charge l'app.
       // PAIE_BOUCHON=streng rend la version qui lève (pour prouver qu'un banc n'appelle pas la paie).
-      const wert = css ? '""' : process.env.PAIE_BOUCHON === "streng"
+      const fn = process.env.PAIE_BOUCHON === "streng"
         ? `(() => { const f = () => { throw new Error("paie non chargée (garde de paie) : ${path.basename(ziel)}"); }; return f; })()`
         : "(() => { const f = () => undefined; return f; })()";
-      const zeilen = [...e.noms].sort().map((n) => `export const ${n} = ${wert};`);
-      zeilen.push(`export default ${wert};`);
+      // C 1219d (COORD2 11:38Z, alignée sur l'attrape commune de PLANSPIEL-2) : la valeur suit la FORME du nom, jamais un chiffre.
+      //   *_CSS → "" ; CONSTANTE (MAJUSCULES) → [] gelé (un importeur l'itère : sentinelle.js:253 new Set(ABZUG_LOHNARTEN)) ;
+      //   kontoProfile → [] ; ist*/hat* → () => false ; Composant (Majuscule initiale) → () => null ; autre fonction → neutre.
+      const wertFuer = (n) => css || /_CSS$/.test(n) ? '""'
+        : /^[A-Z][A-Z0-9_]*$/.test(n) ? "Object.freeze([])"
+        : process.env.PAIE_BOUCHON === "streng" ? fn   // mode strict inchangé : toute fonction de paie appelée lève
+        : n === "kontoProfile" ? "(() => { const f = () => []; return f; })()"
+        : /^(ist|hat)[A-Z]/.test(n) ? "(() => { const f = () => false; return f; })()"
+        : /^[A-Z]/.test(n) ? "(() => { const f = () => null; return f; })()"
+        : fn;
+      const zeilen = [...e.noms].sort().map((n) => `export const ${n} = ${wertFuer(n)};`);
+      zeilen.push(`export default ${css ? '""' : process.env.PAIE_BOUCHON === "streng" ? fn : "(() => { const f = () => null; return f; })()"};`);
       return zeilen.join("\n") + "\n";
     },
   };

@@ -15,6 +15,7 @@
 //   n'est refusé (mêmes nombres de lignes touchées).
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { welt, als, zeile, signal, schalter, STEMPEL } from "./_welt.js";
 import { setzen, schreiben, eigenAendern } from "../w4/_ma-schreiben.js";
@@ -177,7 +178,7 @@ describe("structure", () => {
   it("la migration se rejoue", async () => {
     const fs = await import("node:fs");
     const db = await kopie(mit);
-    await db.exec(fs.readFileSync("supabase/migrations/" + STEMPEL, "utf8"));
-    await db.exec(fs.readFileSync("supabase/migrations/" + STEMPEL, "utf8"));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + STEMPEL, "utf8")));
+    await db.exec(__anwenden(() => fs.readFileSync("supabase/migrations/" + STEMPEL, "utf8")));
   });
 });

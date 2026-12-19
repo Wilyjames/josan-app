@@ -26,3 +26,5 @@ est pire que pas de mission.
 ## Prérequis à l'allumage
 Les lignes de `src/ma/MaSchlank.jsx` (l'écran qui montre la carte) ont un écrivain unique, M4 PERF : tant qu'elles ne sont pas
 posées, allumer la clé ne fait que déposer une carte que personne n'affiche — sans risque, mais sans effet.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19591` (`heuteKarteSchalterLesen`).

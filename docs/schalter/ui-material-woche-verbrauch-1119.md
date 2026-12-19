@@ -35,3 +35,5 @@ Retour : `update public.app_config set value = value - 'ui:material_woche_verbra
 
 `ETAT-CIBLE.json` : pas d'entrée (clé client, aucune migration — comme les autres `ui:*`). `echtzeitKarte.js` : inchangée
 (`node scripts/echtzeit-karte.mjs --check` : à jour ; la clé n'est lue que par App.jsx).
+
+**Profil** : jedes Profil mit der Ansicht „material“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Materialwirtschaft, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:5735` (`view==="material"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

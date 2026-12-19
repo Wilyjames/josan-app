@@ -7,6 +7,7 @@
 //  ROUGE sur le corps d'avant (20261113432830 rejoué : le test « an » voit la résurrection), VERT après.
 //  Données inventées.
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../team-t2k/_welt.js";
@@ -21,7 +22,7 @@ const SIG = "public.notification_upsert(uuid, text, public.notification_priorita
 const Q = "nx-1064b:tuev:fz-erfunden-1";
 
 let db;
-const spielen = async (f) => db.exec(fs.readFileSync(`supabase/migrations/${f}`, "utf8"));
+const spielen = async (f) => db.exec(__anwenden(() => fs.readFileSync(`supabase/migrations/${f}`, "utf8")));
 const koerper = async () => (await db.query(`select md5(prosrc) m, proacl::text acl, pg_get_function_identity_arguments(oid) sig,
   prosecdef, proconfig::text cfg, provolatile from pg_proc where oid = to_regprocedure('${SIG}')`)).rows[0];
 const schalter = async (wert) => {

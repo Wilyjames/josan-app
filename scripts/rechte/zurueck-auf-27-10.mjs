@@ -85,6 +85,7 @@
 // Exit : 0 ok · 1 Aufruf/Verbindung · 2 Abbruch (Prüfsumme, Größe ohne --gross, Zahlen weichen ab —
 //        vorher oder nach dem Lauf ; nach dem Lauf mit dem Rückweg --rollback <id>).
 // =============================================================================
+import { anwendenOhneLesen as __anwenden } from "../paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -749,7 +750,7 @@ export async function pgliteBauen(migrationsDir, seedPfad, { nur = null, nachher
   let seedDrin = false;
   const alle = await migrationsReihenfolge(migrationsDir);
   const spielen = async (f) => {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(migrationsDir, f), "utf8"))); }
+    try { await db.exec(ohneSupabaseExtension(__anwenden(() => fs.readFileSync(path.join(migrationsDir, f), "utf8")))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
     if (!seedDrin) {
       try { await db.exec("begin;\n" + seed + "\ncommit;"); seedDrin = true; } catch { await db.exec("rollback").catch(() => {}); }

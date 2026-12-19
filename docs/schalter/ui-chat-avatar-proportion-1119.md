@@ -47,3 +47,5 @@ team.js, `margin: … -8 %`) dépasse la liste (`scrollWidth` 476 pour 461) : un
 `read_from["ui:chat_avatar_proportion_1119"] = "an"` ; retour : retirer la clé. Clé CLIENT (aucune migration ne la lit) :
 pas d'entrée dans ETAT-CIBLE.json. R9 avant allumage : Team Dispo 390 / 835 / 1280, un groupe avec photos, « Alle
 Mitarbeiter » avec une bande « ungelesen ».
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

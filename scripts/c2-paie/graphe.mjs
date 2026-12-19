@@ -45,7 +45,9 @@ const PAIE_PROMPT = [
   /(^|\/)lohnPruefung\.js$/i,
   /(^|\/)maLohnSicht\.js$/i,      // I160k : manquait (liste PAIE_NAME de C)
 ];
-export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel));
+// C2 1219e : + la règle LARGE de C (« lohn » n'importe où dans le chemin ; scripts/paie-garde.mjs#istPaie) : un tel fichier n'est jamais ouvert.
+import { istPaie as istPaieBreit } from "../paie-garde.mjs";
+export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel)) || istPaieBreit(rel);
 
 // ── Lecture des imports (seulement les lignes d'import/export) ───────────────────────────────────────────────────
 const LIGNE = /\bfrom\s*["'][^"']+["']|\bimport\s*\(\s*["'][^"']+["']|^\s*import\s*["'][^"']+["']/;

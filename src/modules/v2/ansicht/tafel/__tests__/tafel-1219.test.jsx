@@ -147,6 +147,7 @@ describe("③ clé AUS = hôte identique", () => {
     expect(neu[anders[0]]).toBe(`${ohne[anders[0]]}${IMP}`);
     expect(neu[anders[1]]).toBe(ohne[anders[1]].replace("v2TerrainLeitungDazu(", "tafelDazu(v2TerrainLeitungDazu(").replace('ort: "lage" })', 'ort: "lage" }))'));
     expect(neu.join("\n").split("tafelDazu").length - 1).toBe(2);   // l'import et l'unique appel
+    expect(ohne.join("\n")).not.toMatch(/tafel/i);   // C2-BANCS-UNIQUES (I90, garde de C2-CODIERT-GETESTET) : sans nos deux morceaux, aucune trace du tableau
     expect(typeof v2TerrainLeitungDazu).toBe("function");
   });
 });

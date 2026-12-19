@@ -1,4 +1,4 @@
-# fix:planspiel_texte_1219
+# `fix:planspiel_texte_1219` — Planspiel: Texte der Stadt ohne Wiederholung, ohne interne Namen, „nicht gelesen“ statt „keins“ (PLANSPIEL-3, audit visuel 390, 19.12.2026)
 
 **Clé** : `read_from["fix:planspiel_texte_1219"]` = "an". Livrée AUS (absente). **Empfehlung: an**.
 **Profil** : jedes Büro-Profil mit Planspiel — „Mein Zwilling“, Reiter „Planspiel“ (Stadt, Fiche, Einstellen) und das Inneres eines Elements. Der Mitarbeiter hat kein Planspiel.

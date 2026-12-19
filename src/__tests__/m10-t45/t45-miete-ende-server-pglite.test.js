@@ -9,6 +9,7 @@
 //   ⑤ le Netz : fait D2 → netzLauf → « Ablauf starten: mietmaterial » (S101, niveau 1 : argent, la Leitung décide)
 //   ⑥ volume (plafond 500, < 1 s) · ⑦ droits · ⑧ inverses (200150 puis 200130)
 // ============================================================
+import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";   // C 1219d : une migration *lohn* n'est lue que pour être APPLIQUÉE
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -210,7 +211,7 @@ describe("T5b Miete · ⑦ droits", () => {
 describe("T5b Miete · ⑧ inverses", () => {
   it("200150 puis 200130 : les fonctions tombent, aucune ligne effacée", async () => {
     const n0 = await alle();
-    const rb = (f) => db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8"));
+    const rb = (f) => db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8")));
     await db.exec("update public.app_config set value = value - 'fuhrpark:tuev_60_server_1204' - 'fuhrpark:fuehrerschein_60_server_1204' - 'fuhrpark:adac_frist_1204' - 'material:miete_ende_server_1204' - 'material:bestand_niedrig_server_1204' where key = 'read_from'");   // M10-A1 intégration 4 : les inverses refusent 55000 sous clé AN (banc a1-t45-inverse-garde) — on éteint d'abord, comme la fiche le demande
     await rb("20261204200150_netz_d2_material_inverse.sql");
     expect((await q("select to_regprocedure('public.tagesbericht_netz_ereignisse_material()') a"))[0].a).toBeNull();

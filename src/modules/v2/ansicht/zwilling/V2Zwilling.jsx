@@ -32,7 +32,7 @@ import { Krise1640OhneGeld } from "./kriseFinition.jsx";
 import { V2ErgebnisTor } from "../ergebnis/ergebnisHost.jsx";
 import { v2ErgebnisAn, ERGEBNIS_ANKER } from "../ergebnis/schalter.js";
 import { zielBild, HEBEL_WAHL, OBERGRENZEN } from "./zielUebung.js";
-import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx";
+import { V2Z_CSS } from "./stil.js"; import { useZielEcht, zielBand, zielEchtAn } from "./zielEcht.jsx"; import { steuerungEchtAn } from "./steuerungEcht.jsx";   // K-STEUERUNG-ECHT (c3, concept:v2_steuerung_echt_1219 AUS)
 import { tagText, steuerungWahl, zielVergleich, fragenListe, ergebnisLink, OFFEN_SATZ, neueBaustelleBild, MODI, unternehmenBild, seitBesuch, besuchSchluessel, karteListe,
   UEBUNG_SATZ, ERFUNDEN_SATZ, NICHT_GEMESSEN, fragenMitAudit, plaeneNebeneinander } from "./modell.js";
 
@@ -47,8 +47,8 @@ function UebungBand() {
 }
 
 // ---------------------------------------------------------------- Gleiches Ziel, vier Blickwinkel
-function ZielVier() { if (kopieGesperrt() && !zielEchtAn()) return null;   // echte AN : seulement le plan réel (clé ziel_echt AN), jamais l'exercice
-  const z = useZielEcht(useMemo(() => zielVergleich(), []));   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet)
+function ZielVier() { if (kopieGesperrt() && !zielEchtAn() && !steuerungEchtAn()) return null;   // echte AN : seulement le plan réel (clé ziel_echt ou steuerung_echt AN), jamais l'exercice
+  const z = useZielEcht(useMemo(() => zielVergleich(), []), { steuerung: true });   // QUELLEN P-F (concept:v2_ziel_echt_1218 ; AUS : l'exercice, le même objet) ; K-STEUERUNG-ECHT : + la Steuerung réelle et la chaîne lue
   return (
     <div className="v2e-karte v2e-neu" data-anker="v2.steuerung.ziel">
       <NeuMarke />
@@ -106,7 +106,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
 
 /** `tabs` : [[clé, libellé], …] de l'hôte ; `zuTab(clé)` : ouvre l'onglet ; `onGehZu` : la navigation de l'app (facultative). */
 export function V2Steuerung({ tabs = [], zuTab = null, onGehZu = null }) {
-  if (!v2SteuerungAn()) return null;
+  if (!v2SteuerungAn() && !steuerungEchtAn()) return null;   // K-STEUERUNG-ECHT : l'accueil réel sans l'écran d'exercice
   return <SteuerungInhalt tabs={tabs} zuTab={zuTab} onGehZu={onGehZu} />;
 }
 
