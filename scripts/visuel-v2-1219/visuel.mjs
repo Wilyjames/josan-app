@@ -34,7 +34,7 @@ if (!PAKET) { console.error("paquet inconnu : " + Object.keys(PAKETE).join(", ")
 const PROFILE = String(arg("profile", "chefin,master,teamleiter,einsatzleiter,verwaltung,mitarbeiter")).split(",");
 const BREITEN = String(arg("breiten", "360,390,414,1280")).split(",").map(Number);
 const THEMEN = String(arg("themen", "hell,dunkel")).split(",");
-const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-visuel-dist")));
+const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-visuel-dist")));   // 19.12 : sans --neu-bauen, l'assemblage existant est RÉUTILISÉ (il peut venir d'un autre code) — toujours --neu-bauen pour un verdict
 const FAKE = "https://bank.supabase.co";
 const log = (s) => console.error(s);
 const UHR = new Date(arg("uhr", new Date().toISOString().slice(0, 10) + "T09:00:00Z"));
@@ -92,7 +92,7 @@ const SCHIRME_BUERO = [
 const SCHIRME_MA = [{ id: "ma/heute", tab: "heute" }, { id: "ma/plan", tab: "plan" }];
 
 /** Le relevé, DANS la page, limité aux zones V2. (Méthode : scripts/planspiel-1219/visuel-390.mjs, PLANSPIEL-3.) */
-const KOPIE_SPUREN = [["erfunden", /erfunden/giu], ["Kopie", /(?<![\p{L}])Kopie(?![\p{L}])/gu], ["Baustelle A/B/C", /Baustelle [ABC](?![\p{L}\p{N}])/gu], ["id de la copie", /v2·36cd/gu]];
+const KOPIE_SPUREN = [["erfunden", /erfunden/giu], ["Kopie", /(?<![\p{L}])Kopie(?![\p{L}])/gu], ["Baustelle A/B/C", /Baustelle [ABC](?![\p{L}\p{N}])/gu], ["id de la copie", /v2·36cd/gu], ["CSS sichtbar", /container-name|[.#][\w-]+\s*\{|\{[a-z-]+:[^}]*\}/gu], ["Kennung v2·", /v2·[0-9a-f]{4}/gu]];   // 19.12 : feuille de style rendue en texte (MZ) ; aucune Kennung v2· visible (R-3)
 function relevePage({ mobil }) {
   const zonen = [...document.querySelectorAll("[data-anker^='v2'], [class^='v2'], [class*=' v2']")].filter((z) => !z.parentElement || !z.parentElement.closest("[data-anker^='v2'], [class^='v2'], [class*=' v2']"));
   const sichtbar = (e) => { const s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
@@ -223,7 +223,7 @@ for (const drole of PROFILE) {
       // HOTFIX7 (incident Kopie 19.12) : avec VISUEL_KOPIE=1, toute trace de la copie de démonstration en plus de la base est relevée.
       if (process.env.VISUEL_KOPIE) for (const [nom, re] of KOPIE_SPUREN) {
         const n = (t) => (String(t || "").match(re) || []).length, plus = n(s.text) - n(basis[i].text);
-        if (plus > 0) { const m = String(s.text).match(new RegExp(`.{0,40}(?:${re.source}).{0,30}`, "iu")); add({ profil: p, schirm: s.id, art: "Kopie sichtbar", anker: "—", detail: `${nom} +${plus} « ${m ? m[0] : ""} »` }); }
+        if (plus > 0) { const m = String(s.text).replace(/\s+/g, " ").match(new RegExp(`.{0,${process.env.VISUEL_KONTEXT || 40}}(?:${re.source}).{0,30}`, "iu")); add({ profil: p, schirm: s.id, art: "Kopie sichtbar", anker: "—", detail: `${nom} +${plus} « ${m ? m[0] : ""} »` }); }
       }
       if (breite === 390 && th === "hell") { const bz = basis[i];
         for (const l of lecksZaehlen({ drole, basis: bz.text, an: s.text, maNamen: MA_NAMEN, maSelbst: MA_NAMEN[0] })) add({ profil: p, schirm: s.id, art: "fuite " + l.art, anker: "—", detail: l.detail });
