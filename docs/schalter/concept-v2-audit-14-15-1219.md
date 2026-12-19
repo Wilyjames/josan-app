@@ -19,6 +19,10 @@ En base : rien n'est écrit, aucune migration ni table — après l'arrêt de la
   Josan ne réserve jamais) et l'opération préparatoire est planifiée ; rien n'est envoyé (`src/modules/v2/ausfuehrung/konfliktAlternative.js`).
 - 15.3 — le cadre de chaque réponse (date Europe/Berlin, périmètre, source, calcul, données manquantes, action) en six lignes
   allemandes ; absent = « nicht gelesen » (`src/modules/v2/gedaechtnis/rahmenZeilen.js`).
+  Appelant (A5, C2-APPELANTS-A) : `src/modules/v2/gedaechtnis/rahmenLeser.js` `mitRahmenLeser(leser)` enveloppe le
+  lecteur du domaine V2 de Josan ; la ligne `leser: mitRahmenLeser(v2Antworten)` dans `anschluss/assistent.js` (zone
+  V2-RACCORD) est le patch `docs/plan-1217/compte2/besoins/appelants-a/01-assistent-rahmen.patch`. Clé AUS → même
+  réponse, même objet (banc `src/modules/v2/dossier/__tests__/rahmen-leser-a5-1219.test.js`).
 
 **Valeurs par défaut posées (sources)** :
 - alternatives par module : table `ALTERNATIVE` de `ausfuehrung/wiederaufnahme.js` (unterkunft, fuhrpark, fahrgemeinschaft,

@@ -1,0 +1,29 @@
+// C2-APPELANTS-A (compte 2, 19.12.2026) — banc du patch 01 (A5) : le cadre 15.3 arrive à l'écran par la porte de Josan.
+// À copier dans src/modules/v2/dossier/__tests__/ APRÈS `git apply` du patch 01. ROUGE sans le patch (AN : pas de cadre),
+// VERT avec ; clé AUS : la réponse est celle d'hier, à l'octet (vert avant et après).
+import { describe, it, expect, afterEach } from "vitest";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { AUDIT_14_15_SCHALTER } from "../variantenVerlauf.js";
+import { V2_ASSISTENT } from "../../anschluss/schalter.js";
+import { V2_DOMAENE, v2Antworten } from "../../anschluss/assistent.js";
+import { wissenStellen } from "../../../../lib/assistent/wissen/stellen.js";
+
+const karte = (k) => schalterLeserSetzen(() => k);
+afterEach(() => schalterLeserSetzen(null));
+const FRAGE = "Welche Verdikte sind diese Woche nicht möglich?";
+const WELT = { jetzt: new Date(Date.UTC(2026, 11, 18, 15, 40)) };
+
+describe("A5 · raccord : V2_DOMAENE.leser passe par mitRahmenLeser", () => {
+  it("clé AUS : la réponse du domaine = v2Antworten, à l'octet", () => {
+    karte({ [V2_ASSISTENT]: "an" });
+    expect(JSON.stringify(V2_DOMAENE.leser({ text: FRAGE }, WELT))).toBe(JSON.stringify(v2Antworten({ text: FRAGE }, WELT)));
+  });
+  it("clé AN : Josan montre les six lignes du cadre (Stand … Vorgeschlagene Aktion)", () => {
+    karte({ [V2_ASSISTENT]: "an", [AUDIT_14_15_SCHALTER]: "an" });
+    const r = wissenStellen(FRAGE, { drole: "chefin" }, WELT);
+    expect(r.antwort.domain).toBe("v2_verdikte");
+    const t = r.antwort.zeilen.map((z) => z.text);
+    expect(t).toContain("Stand: Fr 18.12. 16:40");
+    expect(t.slice(-6).map((x) => x.split(":")[0])).toEqual(["Stand", "Umfang", "Quelle", "Rechnung", "Fehlende Daten", "Vorgeschlagene Aktion"]);
+  });
+});
