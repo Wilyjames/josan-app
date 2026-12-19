@@ -62,11 +62,12 @@ const statisch = http.createServer((req, res) => {
   let f = path.join(DIST, p);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
   const typ = MIME[path.extname(f)] || "application/octet-stream";
+  const cache = flag("prod-cache") && p.startsWith("/assets/") ? { "cache-control": "public, max-age=31536000, immutable" } : {};   // VITESSE 4 : comme public/_headers en prod
   // comme la production : texte servi compressé (gzip niveau 9, mis en cache), le reste tel quel
   if (/text|json|javascript|svg|manifest/.test(typ) && /gzip/.test(req.headers["accept-encoding"] || "")) {
     if (!GZ.has(f)) GZ.set(f, zlib.gzipSync(fs.readFileSync(f), { level: 9 }));
-    res.writeHead(200, { "content-type": typ, "content-encoding": "gzip" }); return res.end(GZ.get(f)); }
-  res.writeHead(200, { "content-type": typ });
+    res.writeHead(200, { "content-type": typ, "content-encoding": "gzip", ...cache }); return res.end(GZ.get(f)); }
+  res.writeHead(200, { "content-type": typ, ...cache });
   fs.createReadStream(f).pipe(res);
 });
 await new Promise((r) => statisch.listen(0, "127.0.0.1", r));
@@ -116,6 +117,8 @@ await ctx.routeWebSocket(/.*/, (ws) => {   // temps réel : le join est confirm�
 });
 const page = await ctx.newPage();
 if (flag("konsole")) { page.on("pageerror", (e) => console.error("[pageerror] " + String(e && e.stack || e).slice(0, 600))); page.on("console", (m) => { if (m.type() === "error") console.error("[console.error] " + m.text().slice(0, 400)); }); }   // VITESSE 3 : --konsole
+const BEOB = [];   // VITESSE 4
+if (arg("beobachte", "")) { await page.addInitScript((sel) => { let alt = ""; setInterval(() => { try { const e = document.querySelector(sel); const r = e ? e.getBoundingClientRect() : null; const st = e ? getComputedStyle(e) : null; const z = !e ? "fehlt" : `da ${Math.round(r.width)}x${Math.round(r.height)} ${st.display}/${st.visibility}/${st.opacity} kinder=${e.children.length} [${[...e.children].slice(0, 6).map((k) => k.tagName.toLowerCase() + "." + String(k.className && k.className.baseVal != null ? k.className.baseVal : k.className).split(" ")[0]).join(",")}] text=${(e.children.length ? "" : (e.textContent || "").slice(0, 30))}`; if (z !== alt) { alt = z; console.log("[beob] " + Math.round(performance.now()) + " " + z); } } catch {} }, 250); }, arg("beobachte", "")); page.on("console", (m) => { if (m.text().startsWith("[beob]")) { console.error(m.text()); BEOB.push(m.text().slice(7)); } }); }   // VITESSE 4 : --beobachte <css>
 if (flag("stapel")) { await page.addInitScript(() => { const ap = Node.prototype.appendChild; Node.prototype.appendChild = function (k) { try { const h = k && (k.href || k.src) || ""; if (/geteilt-spaet/.test(h)) console.log("[spaet-stapel] " + h.split("/").pop() + " " + (new Error().stack || "").split("\n").slice(2, 9).join(" | ")); } catch {} return ap.call(this, k); }; }); page.on("console", (m) => { if (m.text().startsWith("[spaet-stapel]")) console.error(m.text().slice(0, 900)); }); }   // VITESSE 3 : qui insère geteilt-spaet
 await page.addInitScript(() => {
   window.__lt = []; window.__lcp = 0; window.__mut = 0;
@@ -183,7 +186,7 @@ while (T() < bisMenue) {
   if (s && !s.boot && s.nav && !(await page.locator("input[type=password]").count())) { menue = T(); break; }
   await new Promise((r) => setTimeout(r, 50));
 }
-const tRuhe = flag("frueh") ? T() : await ruhe(3000);   // VITESSE 4 : --frueh = les écrans s'ouvrent dès le menu (pendant la vague de démarrage) const tRuheWand = Date.now();   // START-RPC
+const tRuhe = flag("frueh") ? T() : await ruhe(3000); const tRuheWand = Date.now();   // VITESSE 4 : --frueh = les écrans s'ouvrent dès le menu (pendant la vague de démarrage) ; START-RPC : tRuheWand
 // --profil <fichier> : profil CPU de la connexion au calme, temps PROPRE par fichier source (sourcemaps du build --sourcemap)
 if (arg("profil")) {
   const { profile } = await cdp.send("Profiler.stop");
@@ -287,14 +290,14 @@ for (const name of String(arg("schirme", "")).split("|").filter(Boolean)) {
   const l = fenster(tk, te);
   const h = await page.evaluate(() => ((document.querySelector("main h1, main h2, h1, h2") || {}).innerText || "").slice(0, 60)).catch(() => "");
   const nn = {}; for (const x of l) if (x.url.startsWith(SUPA)) { const u = new URL(x.url); const k = (u.pathname.replace(/^\/(rest|auth|storage|functions)\/v1\//, "") + (/key=eq\.([^&]+)/.exec(u.search) ? "[" + decodeURIComponent(/key=eq\.([^&]+)/.exec(u.search)[1]) + "]" : "")).slice(0, 80); nn[k] = (nn[k] || 0) + 1; }
-  aus.schirme.push({ bereit_ms: bereitMs, bereit_sel: bereitSel, schritte, supabase_top: Object.entries(nn).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, c]) => c + "× " + k), schirm: name, gefunden: ok, ms: Math.max(Math.round(te - tk), mutMs), netz_ms: Math.max(0, Math.round(te - tk)), js_kb: kb(l.filter(istJs)), js_n: l.filter(istJs).length, req_n: l.length, lange: await lange(sZ), titel: h });
+  aus.schirme.push({ bereit_ms: bereitMs, bereit_sel: bereitSel, schritte, detail: flag("detail") ? fenster(tk, te).filter((x) => istJs(x) || x.url.startsWith(SUPA)).filter((x) => x.m !== "OPTIONS").sort((a, b) => a.s - b.s).map((x) => `${Math.round(x.s - tk)}→${x.e < 0 ? "offen" : Math.round(x.e - tk)} ${Math.round(x.b / 1024)}k ${istJs(x) ? new URL(x.url).pathname.replace("/assets/", "") : decodeURIComponent(new URL(x.url).pathname.replace("/rest/v1/", "") + (/key=eq\.([^&]+)/.exec(new URL(x.url).search) ? "[" + /key=eq\.([^&]+)/.exec(new URL(x.url).search)[1] + "]" : ""))}`) : undefined, supabase_top: Object.entries(nn).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, c]) => c + "× " + k), schirm: name, gefunden: ok, ms: Math.max(Math.round(te - tk), mutMs), netz_ms: Math.max(0, Math.round(te - tk)), js_kb: kb(l.filter(istJs)), js_n: l.filter(istJs).length, req_n: l.length, lange: await lange(sZ), titel: h });
   if (!ok) aus.schirme[aus.schirme.length - 1].menu = await punkte();
   if (flag("erkunden")) console.log(name, JSON.stringify(await page.evaluate(() => ({ anker: [...new Set([...document.querySelectorAll("main [data-anker]")].map((x) => x.dataset.anker))].filter((a) => !/^(menue|nav\.|schale|mobbar)/.test(a)).slice(0, 60), geste: [...new Set([...document.querySelectorAll("main [data-geste]")].map((x) => x.dataset.geste))].slice(0, 40) }))));
 }
 aus.offen_am_ende = [...netz.values()].filter((x) => x.e < 0).map((x) => `${Math.round(x.s - t0)} ${x.typ} ${x.url.slice(0, 110)}`).slice(0, 12);
 aus.fremd_abgewiesen = [...netz.values()].filter((x) => x.fehl && !x.url.startsWith(APP) && !x.url.startsWith(SUPA)).length;
 await browser.close(); statisch.close(); supa.close();
-if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(aus, null, 1));
+aus.beob = BEOB; if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify(aus, null, 1));
 // --protokoll <fichier> : chaque requête Supabase (ms depuis la connexion, méthode, chemin, clé, début du corps)
 if (arg("protokoll")) fs.writeFileSync(arg("protokoll"), [...netz.values()].filter((x) => x.url.startsWith(SUPA)).sort((a, b) => a.s - b.s)
   .map((x) => { const u = new URL(x.url); return `${Math.round(x.s - t0)}\t${x.m}\t${u.pathname.replace(/^\/(rest|auth)\/v1\//, "")}\t${decodeURIComponent(u.search).slice(0, 140)}\t${x.body}`; }).join("\n") + "\n");
