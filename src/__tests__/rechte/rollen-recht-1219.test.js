@@ -28,8 +28,11 @@ import { lesenQuartiere } from "../../modules/planspiel1215/lesen/quartiere.js";
 import { lesenZentrale } from "../../modules/planspiel1215/lesen/zentrale.js";
 import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "../../modules/planspiel1215/host/schalter.js";
 import { RUECK_BUERO_PROFILE } from "../../lib/zweiTabs1218/rueckRecht.js";
+import { BUERO_PROFILE } from "../../modules/zwillingRegler/stand.js";
 import { GELD_PROFILE, darfGeld } from "../../modules/v2/anschluss/sicht.js";
-import { GELD_PROFILE as GELD_SICHTBARKEIT } from "../../modules/v2/propagation/sichtbarkeit.js";
+import { GELD_PROFILE as GELD_SICHTBARKEIT, aggregat } from "../../modules/v2/propagation/sichtbarkeit.js";
+import { betragRolle } from "../../modules/v2/ansicht/inverse/reelSchalter.js";
+import { zentraleAn } from "../../modules/planspiel1215/host/montagen.js";
 import { RECHNUNG_LESER, AUFTRAG_LESER, fuerLeser } from "../../modules/v2/propagation/geldAuftrag.js";
 import { VOLLER_BLICK, gruendeFuer } from "../../modules/v2/ansicht/mz/modell.js";
 import { BETRAEGE_STANDARD, betraegeFuer } from "../../modules/v2/ziel/rahmen.js";
@@ -58,10 +61,11 @@ const tabelle = (recht, nur) => setRechteZeilen([...zeilen.filter((z) => z.permi
   ...nur.map((d) => ({ rolle: Object.keys(ROLLE_ZU_DROLE).find((r) => ROLLE_ZU_DROLE[r] === d), permission: recht }))]);
 
 describe("① tor bestehend : la liste du code = zwilling_buero_profile() = un droit role_permissions", () => {
-  it("BUERO (lesen/signale.js) et RUECK_BUERO_PROFILE : mot pour mot, dans l'ordre du serveur", () => {
+  it("BUERO (lesen/signale.js), RUECK_BUERO_PROFILE, BUERO_PROFILE (stand.js) : mot pour mot, dans l'ordre du serveur", () => {
     expect(buero).toHaveLength(15);
     expect([...BUERO]).toEqual(buero);
     expect([...RUECK_BUERO_PROFILE]).toEqual(buero);
+    expect([...BUERO_PROFILE]).toEqual(buero);   // codeVorladen1219.js (préchargement du code de la ville, bureau seulement)
   });
   it("PLANSPIEL_PROFILE (host/schalter.js) : le même ensemble ; PROFILE (profil/kern.js) = le bureau + mitarbeiter", () => {
     expect(satz(PLANSPIEL_PROFILE)).toEqual(satz(buero));
@@ -110,6 +114,9 @@ const PORTEN = [
   ["geldAuftrag fuerLeser auftrag", "sonder.v2_auftrag_aenderung_sehen", AUFTRAG_LESER, (p) => fuerLeser([{ def: "auftrag_geaendert" }], p).length === 1],
   ["mz gruendeFuer", "sonder.v2_gruende_alle_sehen", VOLLER_BLICK, (p) => gruendeFuer({ gruende: ["Fahrzeug fehlt"] }, p).verborgen === 0],
   ["rahmen betraegeFuer (ohne Mandat)", "sonder.gewinn_sehen", BETRAEGE_STANDARD, (p) => betraegeFuer(ERG, { rolle: p }) === ERG],
+  ["sichtbarkeit aggregat", "sonder.v2_betraege_sehen", GELD_SICHTBARKEIT, (p) => aggregat([1, 2, 3], p).wert === 6],
+  ["reelSchalter betragRolle", "sonder.gewinn_sehen", BETRAEGE_STANDARD, (p) => betragRolle({ droles: ["lohn_x", p] }) === p],
+  ["montagen zentraleAn", "sonder.vollzugriff", PLANSPIEL_LEITUNG, (p) => zentraleAn(p, () => true) === true],
 ];
 
 describe("③ AUS : la règle de la liste, à l'octet, quoi que dise la table", () => {
@@ -148,7 +155,7 @@ describe("⑤ chaque appel nomme un droit dont les porteurs = la liste passée",
   (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== "__tests__") lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) dateien.push(p); } })(SRC);
   const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD };
   const aufrufe = dateien.flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/rechtOderListe1219\("([a-z0-9_.]+)",\s*[^,]+,\s*([A-Z_]+)\)/g)].map((m) => ({ datei: path.relative(SRC, f), recht: m[1], liste: m[2] })));
-  it("les 11 appels (Planspiel 4, V2 7)", () => { expect(aufrufe).toHaveLength(11); });
+  it("les 19 appels (Planspiel 10, V2 9)", () => { expect(aufrufe).toHaveLength(19); });
   it("droit mesuré = liste", () => {
     for (const a of aufrufe) {
       expect(LISTEN[a.liste], `${a.datei} ${a.liste}`).toBeTruthy();
