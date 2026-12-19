@@ -6,6 +6,7 @@ import { dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, b
 import { gleicherName, clean } from "../../lib/format.js";
 import { maeClientAn } from "../bestaetigung/maeClient.js";
 import { heuteHomonymAn } from "./homonymSchalter.js";
+import { maNurIdAn, nurMitId } from "../../lib/maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
 import { sakraBinIch } from "../../lib/sakraMaId.js";   // n°457 (clé ma:sakra_maid_1121, AUS) : « du bist Sakra » au maId, le juge du Plan
  export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
@@ -48,6 +49,7 @@ function schichtEndeMin(s) {
  *  ma/MaPlan.jsx:206). Sous maheute:homonym_maid_1121 (AUS par défaut, verdict M6) ET mae:client, quand la case ET la
  *  session portent un maId, lui seul décide ; sinon le nom. AUS : le nom seul, comme avant. */
 function meineSchicht(e, name, maId) {
+  if (maNurIdAn()) return gleicherName(e && e.name, name) && nurMitId(e && e.maId, maId);   // I157 : AN, une case sans maId (ou sans fiche) n'est jamais « ma » Schicht
   if (!heuteHomonymAn()) return gleicherName(e && e.name, name);
   const zelle = clean((e && e.maId) || ""), fiche = clean(maId || "");
   if (maeClientAn() && zelle && fiche) return zelle === fiche;
@@ -59,7 +61,9 @@ function meineSchicht(e, name, maId) {
  *  liste vide : la liste telle quelle, même référence. Pur. */
 export function ohneHomonymSchichten(liste, data, name, maId) {
   const fiche = clean(maId || "");
-  if (!Array.isArray(liste) || !liste.length || !fiche || !heuteHomonymAn() || !maeClientAn() || !data || !Array.isArray(data.weeks)) return liste;
+  const nurId = maNurIdAn();   // I157 (fix:ma_nur_id_1219) : AN, la règle de `meineSchicht` sans les deux clés d'avant ; sans fiche, rien n'est à moi
+  if (nurId && Array.isArray(liste) && liste.length && !fiche) return [];
+  if (!Array.isArray(liste) || !liste.length || !fiche || (!nurId && (!heuteHomonymAn() || !maeClientAn())) || !data || !Array.isArray(data.weeks)) return liste;
   const tags = new Set(liste.map((s) => s && s.einsatz && s.einsatz.weekTag).filter(Boolean));
   const fremd = new Set();
   for (const w of data.weeks) {
@@ -210,13 +214,14 @@ export function alleszurSchichtZeilen(ms, { chatUngelesen = 0 } = {}) {
 /** La Fahrgemeinschaft de CETTE Schicht (même jour, même Baustelle si elle est dite), et sa réponse. */
 export function fgDerSchicht(fgListe, { maId = "", name = "", datum = "", baustelle = "" } = {}) {
   const clean = (s) => String(s || "").trim().toLowerCase();
-  const ich = (x) => x && ((maId && x.maId === maId) || (name && clean(x.name) === clean(name)));
-  const key = maId || clean(name);
+  const nurId = maNurIdAn();   // I157 (retour I156) : AN, la Fahrgemeinschaft est à moi par mon maId seul (jamais par le nom de l'homonyme)
+  const ich = (x) => x && (nurId ? nurMitId(x.maId, maId) : ((maId && x.maId === maId) || (name && clean(x.name) === clean(name))));
+  const key = nurId ? String(maId || "").trim() : maId || clean(name);
   const L = (fgListe || []).filter((f) => f && String(f.datum || "") === datum && (f.status === "Bestätigt" || f.status === "Problem")
     && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)));
   const fg = L.find((f) => !baustelle || !f.baustelle || clean(f.baustelle) === clean(baustelle)) || L[0] || null;
   if (!fg) return null;
-  const eigen = (m) => Object.entries(m || {}).some(([k]) => k === maId || k === clean(name));
+  const eigen = (m) => Object.entries(m || {}).some(([k]) => k === maId || (!nurId && k === clean(name)));
   return { fg, binFahrer: !!ich(fg.fahrer), zugesagt: !!(fg.empfangen || {})[key], abgesagt: eigen(fg.absagen) };
 }
 

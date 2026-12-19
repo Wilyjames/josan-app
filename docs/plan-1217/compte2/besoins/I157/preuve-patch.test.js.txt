@@ -1,0 +1,41 @@
+// I157 · PREUVE des patchs besoins/I157/01 et 02 (zones interdites einsatzsteuerung, bestaetigung).
+// À jouer APRÈS `git apply` des deux patchs : copier ce fichier en src/__tests__/c2-ma-nur-id-1219/preuve-patch.test.js.
+import { describe, it, expect, afterAll } from "vitest";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+import { MA_NUR_ID_SCHALTER } from "../../lib/maNurId1219.js";
+import { istMeineSchicht } from "../../modules/einsatzsteuerung/meineSchicht.js";
+import { alleSchichtenVon } from "../../modules/bestaetigung/logic.js";
+
+const setzen = (an) => schalterLeserSetzen(() => (an ? { [MA_NUR_ID_SCHALTER]: "an" } : {}));
+afterAll(() => schalterLeserSetzen(null));
+const N = "Anna Selbst", ID = "ma-selbst-11";
+const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
+const week = {
+  tag: "KW51", monday: "2026-12-14T00:00:00.000Z",
+  blocks: [
+    { titles: tage((d) => (d < 5 ? "Baustelle Nord" : "")), days: tage((d) => (d < 5 ? { uhrzeit: "06:00-14:00" } : {})),
+      pers: [{ perDay: tage((d) => (d < 5 ? { gemeldet: N, maId: ID, funktion: "SAKRA" } : {})) }] },
+    { titles: tage((d) => (d < 5 ? "Gleis Zweitanna" : "")), days: tage((d) => (d < 5 ? { uhrzeit: "15:00-21:00" } : {})),
+      pers: [{ perDay: tage((d) => (d < 5 ? { gemeldet: N, funktion: "SIPO" } : {})) }] },
+  ],
+};
+describe("I157 · patchs 01 (istMeineSchicht) et 02 (alleSchichtenVon)", () => {
+  it("01 · AUS : une case sans maId est « la mienne » au nom ; AN : jamais ; la case à mon maId : toujours", () => {
+    setzen(false);
+    expect(istMeineSchicht({ name: N }, { id: ID }, N)).toBe(true);
+    setzen(true);
+    expect(istMeineSchicht({ name: N }, { id: ID }, N)).toBe(false);
+    expect(istMeineSchicht({ name: N, maId: ID }, { id: ID }, N)).toBe(true);
+    expect(istMeineSchicht({ name: N, maId: "ma-homonym-33" }, { id: ID }, N)).toBe(false);
+  });
+  it("02 · AUS : la confirmation « Ganze Woche » couvre aussi la case de l'homonyme ; AN (avec maId) : non ; sans maId d'appelant : inchangé", () => {
+    setzen(false);
+    const aus = alleSchichtenVon(week, N, ID).length;
+    const ohneAus = alleSchichtenVon(week, N).length;
+    setzen(true);
+    const an = alleSchichtenVon(week, N, ID).length;
+    expect(aus).toBe(10);
+    expect(an).toBe(5);
+    expect(alleSchichtenVon(week, N).length).toBe(ohneAus);
+  });
+});
