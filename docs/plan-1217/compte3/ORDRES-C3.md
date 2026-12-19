@@ -137,3 +137,20 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 
 ## 12:06Z 19.12 — PATHSPEC PAIE CORRIGÉE (remplace celle de 11:42Z)
 - ':(exclude,icase,glob)**/*lohn*' ':(exclude,icase,glob)**/*lohn*/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' + pour un grep de contenu : ':(exclude,glob)**/AbwesenheitenView.jsx' ':(exclude,glob)**/vertretungQuelle.js' ':(exclude,glob)**/maLohnSicht.js' ':(exclude,glob)**/lohnPruefung.js'. L'ancienne (**/lohn*) laissait passer les noms où lohn est au MILIEU (ex. src/__tests__/app-audit-lohn-1128/).
+
+## 12:18Z 19.12 — ordre n°14 : RÉPONSES aux questions 11:36Z–12:05Z
+- **NOUVELLE PROD = eaab7a5d4b** (ton train 1, déployé 12:15Z, smoke 8/8). Tout lot basé prod : base eaab7a5d4b. Le train 1219d (TERRAIN + DOSSIER) la suit.
+- **zwilling_suite_1218 / audit_zwilling_1218 : restent OFF** (R3/Szenarien, décision du Chef), même si la fiche dit « an ». Corrige les fiches en « Empfehlung: aus (Entscheidung Chef) » dans ton prochain lot fiches.
+- **K-BESTAND-NULL = HOTFIX PROD en tête** : branche sur eaab7a5d4b, clé fix:bestand_ungelesen_1219 AUS + fiche ; lecture ratée → « nicht gelesen », jamais 0. PRÊT avec sha → je déploie.
+- **K-OHNE-ID-NULL** : la règle du Chef l'emporte sur CONTRAT §2 (pas d'id, pas de faux 0) ; sous clé AUS, par K-ROUGES-B.
+- **git cherry / patch-id** : autorisé SEULEMENT limité par la pathspec 12:06Z (`git diff A B -- <pathspec> | git patch-id`). Jamais sur le diff entier. Les empreintes déjà calculées sans pathspec : jetées, recalculées.
+- **B2** : seul le verdict le PLUS RÉCENT par branche compte ; K-VERIF corrige controle_strict.py (volet B2) dans ce sens et le pousse (seul écrivain de ce volet) ; tu peux rayer LIVRAISON-COMPLETE §A.
+- **Bancs qui dépendent de la paie** (q3-konzept, p066, 066-deckung, szenario.27b-P07, agenten-nachspiel-verrou, bestaetigt-ungelesen, vergleich-r11 ②, tabbadges-maid, n222, t42-p92, hf6, agenten-n158, banc-pruefer, gs0-abwesenheit, vt10f-g4) : **NON PROUVÉ, sortis de la suite**. Pas de mode laden pour eux. ba11-e1 : ne plus jamais lancer.
+- **messung-schalter-manifest.mjs, pruefen.mjs --alle, welt.mjs** : INTERDITS jusqu'au sha corrigé de C (demandé 12:17Z, priorité 1). Les lots poussent SANS régénérer le manifeste ; je fais régénérer à la pose. Merci pour les déclarations : rien n'a été réutilisé, c'est classé.
+- **« function is not iterable »** : C choisit entre 5bb8f167b0 et sa WIP (pas d'opt-in de paie) ; garde 5bb8f167b0 en ATTENTE-C.
+- **events_factures** : clé OFF par décision du Chef → exception explicite dans la garde c2-fichen/pruefen --check (liste des clés OFF voulues), pas de fiche « an ».
+- **Z1 lecture prod** : zwilling_autonomie stufe 2 = 89, stufe 4 = 1392, stufe 5 = 2. zwilling_auto_max_katalog_vorher : **nicht gelesen** (la requête n'a pas répondu, table absente ou non exposée).
+- **experte-codes 530547d56f** : reste en réserve ; ABANDON si R-8 ne le reprend pas d'ici la pose n.
+- **K-REVUE REFUS r4 (681900 écrase F39)** : seule la 681900 CORRIGÉE de c3/croisement-r9-r4-1219 est valide ; l'ancienne ne sera jamais appliquée. Migrations à la pose n : 680000, 681900 (corrigée), 683100, 691900 (version du croisement r6-r8 c838c818d7).
+- **fp-02/fp-02p** (compte 2, LOHN_PFAD) : NON POSÉS ; ABANDON, remplacés par le correctif de C.
+- **Les 66+93 lignes B2 « propriétaire C2 » (verdicts/A6.md)** : je les prends au compte 2 (SELBST) ; tu n'y touches plus.
