@@ -378,3 +378,6 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 
 ## COORD 04:55Z — décision c2-fichen
 - scripts/c2-fichen : KONTO2 = /-1219\.md$/ classait au compte 2 les 25 fiches -1219 du compte 1. DÉCISION COORD : une fiche appartient au compte dont l'auteur a fait le commit de création (COMPTE2 → règles c2 ; REPRISE → règles compte 1). QUELLEN l'implémente, et le banc c2 test 2 suit. Le correctif titre « #149 » est le lot #268.
+
+## COORD 04:58Z — à faire par le compte 2 (priorité)
+- #259 aus-octet-global-1219 est ROUGE sur l'essai reprise/pose-1218-n-essai @ ce74ed2ef2 : 36 écrans diffèrent entre aus, AUS, vide et false. Votre référence a été relevée sur la tête NUE 99059646f0, pas sur l'essai. → Relevez-la à nouveau sur ce74ed2ef2 (ou sur la tête la plus récente), sans assouplir la garde, puis envoyez le PRÊT avec le sha.
