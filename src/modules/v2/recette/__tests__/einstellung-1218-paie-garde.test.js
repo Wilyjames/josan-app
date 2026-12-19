@@ -26,6 +26,9 @@ function baum() {
   leg("src/lib/lohnKram.js", 'schalterAn("test:paie_lib");');
   leg("src/lib/woche.js", 'schalterAn("test:paie_woche");');
   leg("src/modules/abwesenheit/components/AbwesenheitenView.jsx", 'schalterAn("test:paie_abw");');
+  // REFUS A3 12:24Z : « lohn » au MILIEU du nom
+  leg("src/a/bLohnC.js", 'schalterAn("test:paie_mitte_src");');
+  leg("src/modules/x/kontoLohnSicht.jsx", 'schalterAn("test:paie_mitte_jsx");');
   return w;
 }
 function mitSpion(f) {
@@ -39,6 +42,22 @@ describe("EINSTELLUNG 1218 · garde de paie (paie.mjs)", () => {
     for (const p of ["src/modules/lohn/x.js", "src/lib/lohnPruefung.js", "src/lib/woche.js", "src/LIB/WOCHE.JS", "docs/schalter/lohn-a.md", "a/Lohnsaetze.json", "x/AbwesenheitenView.jsx", "src/lib/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js"])
       expect(istPaieWeg(p), p).toBe(true);
     for (const p of ["src/modules/v2/zeit/zeitachse.js", "scripts/einstellung-1218/schalter.mjs", "docs/schalter/ETAT-CIBLE.json"]) expect(istPaieWeg(p), p).toBe(false);
+  });
+  it("REFUS A3 : « lohn » au MILIEU du nom est refusé (docs/schalter/x-lohn-y.md, src/a/bLohnC.js, …)", () => {
+    for (const p of ["docs/schalter/x-lohn-y.md", "src/a/bLohnC.js", "src/modules/zeitbefund/maLOHNsicht.js", "docs/schalter/concept-azk-lohn-ausgleich.md", "C:\\a\\bLohnC.js"])
+      expect(istPaieWeg(p), p).toBe(true);
+    // contre-épreuve : l'ancienne garde /(^|\/)lohn/i les laissait passer
+    const ALT = /(^|\/)lohn/i;
+    expect(ALT.test("docs/schalter/x-lohn-y.md")).toBe(false);
+    expect(ALT.test("src/a/bLohnC.js")).toBe(false);
+  });
+  it("REFUS A3 : sicherLesen refuse un chemin « lohn au milieu » SANS l'ouvrir", () => {
+    const w = baum();
+    const { gelesen } = mitSpion(() => {
+      expect(() => sicherLesen(fs, path.join(w, "src/a/bLohnC.js"), w)).toThrow(PaieRefus);
+      expect(() => sicherLesen(fs, path.join(w, "src/modules/x/kontoLohnSicht.jsx"), w)).toThrow(PaieRefus);
+    });
+    expect(gelesen.some((p) => /lohn/i.test(p))).toBe(false);
   });
   it("migrations *lohn* exclues par le NOM (milieu, majuscules) ; une migration normale passe", () => {
     expect(migrationPaie("20261101_lohn_satz.sql")).toBe(true);

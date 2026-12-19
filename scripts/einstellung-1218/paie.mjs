@@ -1,7 +1,7 @@
 // ============================================================
 //  EINSTELLUNG 1218 · GARDE DE PAIE DANS LE CODE (C3, 19.12.2026, ordre COORD3).
 //  Avant CHAQUE lecture (fichier du dépôt, migration, `git show`), le chemin est testé : PAIE_NAME (règle de C,
-//  scripts/paie-garde.mjs, /i) || /(^|\/)lohn/i. Un chemin de paie n'est jamais lu, jamais parcouru.
+//  scripts/paie-garde.mjs, /i) || /lohn/i (n’importe où, milieu de nom compris). Un chemin de paie n'est jamais lu, jamais parcouru.
 //  Les migrations *lohn* sont exclues par leur NOM avant la lecture ; la liste d'exclusion est vérifiée NON VIDE au
 //  chargement (une exclusion vide ne doit jamais passer en silence).
 // ============================================================
@@ -9,7 +9,7 @@ import path from "node:path";
 import { PAIE_REGEL, MIGRATION_PAIE } from "../paie-garde.mjs";
 
 export const PAIE_NAME = new RegExp(PAIE_REGEL.source, "i");
-export const LOHN_SEGMENT = /(^|\/)lohn/i;
+export const LOHN_SEGMENT = /lohn/i; // REFUS A3 12:24Z : « lohn » n’importe où dans le chemin (milieu de nom compris)
 const norm = (p) => String(p ?? "").split("\\").join("/");
 export const istPaieWeg = (p) => PAIE_NAME.test(norm(p)) || LOHN_SEGMENT.test(norm(p));
 
