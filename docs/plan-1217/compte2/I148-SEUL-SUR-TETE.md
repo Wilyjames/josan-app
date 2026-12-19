@@ -43,3 +43,27 @@ Aucun fichier de paie ouvert. Aucune migration. Aucun fichier épinglé touché.
 1. `V2Ausfuehrung.jsx → lib/rechte.js ⇒ lib/lohnKontoProfile.js` sur 99059646f0 (vu par le banc keine-paie-jsx d'I135 ; c2-seul-keine-paie-jsx-492 dit 0 sortie sur 492ef8c0d9 : à confirmer sur la tête).
 2. Sur la tête nue : c2-zugang-1219-chromium 15/19 (4 délais `locator.waitFor` : Lage Tafel, Nachweis, Pilot, Nutzen).
 3. aus-octet-global : la référence se réécrit à chaque pose (`AUS_OCTET_SCHREIBEN=1` sur la tête nue), sinon le banc rougit dès que les écrans de la tête changent.
+
+## I148b (tête d'essai 229fb3c467)
+
+### (A) V2Ausfuehrung.jsx → lib/rechte.js → lohnKontoProfile
+- Sur **99059646f0** (relevé statique des imports, aucun fichier paie lu) : `V2Ausfuehrung.jsx → src/lib/rechte.js → src/lib/lohnKontoProfile.js`,
+  plus 19 chemins par `lib/vernetzung/ausfuehren.js → … → src/lib/woche.js / src/lib/lohn.js / src/modules/lohn/…`.
+- Sur **229fb3c467** : **0 chemin**. A61 f7ce901c0b (« EntscheidungAnlegen et V2Ausfuehrung par la porte kern/appTor.js — 0 paie ») :
+  V2Ausfuehrung.jsx:19 `import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js";` ; plus aucun import de lib/rechte.js ni de lib/vernetzung.
+  Le dépôt se fait dans l'autre sens : rechte.js:32 `import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ hatRecht });`.
+  rechte.js:15 importe encore `kontoProfile, istLohnRecht` de `./lohnKontoProfile.js` (cité, non ouvert) : c'est le côté app, hors V2.
+- keine-paie-jsx-1219 (version de la tête) : T8 « rechte.js → lohnKontoProfile » est dans COUPES → cas `it`, **vert**, « entraîne 0 écran » ;
+  V2Ausfuehrung.jsx vert. 81 + 5 expected fail, UTC = Berlin ; keine-paie 467/467 UTC = Berlin.
+- Montant ou motif à l'écran par cette chaîne : **non** pour les imports statiques (0 chemin) ; imports dynamiques : la porte ne livre que `hatRecht` (booléen).
+- Remède : **aucun à faire**. La forme dépôt-dans-porte (comme T4) est déjà posée par A61.
+
+### (B) epingles : ZugangC1Stil (V2Dossier) dans la liste du banc
+- L'épingle est prouvée à l'octet : `<ZugangC1Stil />` rend null avec la clé AUS (zugang-c1-aus-1219 4/4, UTC = Berlin).
+- **NON FAIT, banc pas vert.** Sur 229fb3c467, 4b0bf31525 n'est PAS un ancêtre. Le banc compare donc à `BASIS = 9f927aafe1`, parent direct de
+  C2-MONTAGES 7c62bc90a8 : c'est la bonne base. Contre elle, les paires de `_montagesFremd.js` (écrites contre 4b0bf31525) ne suffisent pas :
+  - QuellenBand.jsx : **106 lignes contre 89** (A61 C a retiré les imports dynamiques) → la règle « même nombre de lignes » ne se règle pas par des paires de lignes ;
+  - lignes d'autres lots sans paire : V2Dossier 2 (ZugangC1Stil compris), V2Vergleich 5, V2Krise 3, V2LageVoll 15 ; et 2 paires de la tête qui ne tombent plus.
+  - Ajouter la seule ligne ZugangC1Stil fait seulement passer l'échec à V2Vergleich.
+- Pour mettre ce banc au vert, il faut régénérer `_montagesFremd.js` contre 9f927aafe1, avec des blocs FREMD_STUECKE multi-lignes pour QuellenBand. Le fichier dit
+  « ne pas élargir à la main » et n'a pas de générateur : c'est un lot à part (générateur + liste), propriétaire I107. Aucune branche poussée.
