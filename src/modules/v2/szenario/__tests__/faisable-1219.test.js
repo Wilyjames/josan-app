@@ -168,8 +168,11 @@ describe("clé concept:v2_faisable_1219 (AUS) — app identique à l'octet", () 
   it("aucun fichier hors de v2/szenario n'importe anfrage.js ; anfrageTor.js (la porte) seulement par l'écran choix", () => {
     const src = resolve(__dirname, "../../../..");
     const treffer = [], tor = [];
+    // I145b (décision COORDINATION 2) : la liste fermée de la PORTE ne compte que le code applicatif ; un fichier de TEST
+    // (src/**/__tests__/** ou *.test.js / *.test.jsx) peut citer le chemin (table de lecteurs de c2-cles-2bis). anfrage.js reste interdit partout.
+    const TEST_DATEI = (rel) => /(^|\/)__tests__\//.test(rel) || /\.test\.jsx?$/.test(rel);
     const lauf = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "node_modules") lauf(p); continue; }
-      if (!/\.(jsx?|mjs)$/.test(n) || p.includes("/v2/szenario/")) continue; const s = readFileSync(p, "utf8"); if (/szenario\/anfrage(\.js)?["']/.test(s)) treffer.push(p); if (/szenario\/anfrageTor(\.js)?["']/.test(s)) tor.push(p.slice(src.length + 1)); } };
+      if (!/\.(jsx?|mjs)$/.test(n) || p.includes("/v2/szenario/")) continue; const s = readFileSync(p, "utf8"); if (/szenario\/anfrage(\.js)?["']/.test(s)) treffer.push(p); if (/szenario\/anfrageTor(\.js)?["']/.test(s) && !TEST_DATEI(p.slice(src.length + 1))) tor.push(p.slice(src.length + 1)); } };
     lauf(src);
     expect(treffer).toEqual([]); expect(tor.sort()).toEqual(["modules/v2/ansicht/choix/Choix.jsx", "modules/v2/ansicht/choix/choixWelt.js"]);   // BESOIN choix-tor (option 1, décidée par C1) : la porte, et seulement par l'écran choix (sous sa propre clé AUS)
   });
