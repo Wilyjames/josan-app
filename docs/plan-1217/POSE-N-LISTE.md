@@ -167,7 +167,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 153 | terrain-am-datum-1219 (maEcht lit schichtKey/snap de la vraie porte : jour + statut justes ; « (Datum nicht gelesen) » jamais « am — ») — base PROD, hotfix avec #138 + visuel P3 ; requis avant concept:v2_ecran_terrain_1217 | ffc01dad39 — **EN PROD 03:20Z (d6362d262f)** | TERRAIN | am-datum 9/9 chaîne réelle UTC+Berlin, voisins verts |
 | 154 | c-d5-rouges-1219 (D5/D5bis ré-ancrés par script, docs générées ; après #151 : relancer katalog-bauen + vernetzung-bauen) | 93edc60ba5 | C | d5 5/5, d5bis 11/11 |
 | 155 | planspiel-v2-1218 lot ④ Südtor (planspiel:innen_ansicht_1218 + innen_baustelle_1218 AUS ; contient ③ #129) | f486560ad0 | PLANSPIEL | 24/24 UTC+Berlin, sécu 9/9, build 0 hôte |
-| 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 | MZ | 7/7 UTC+Berlin |
+| 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 → **b0cd132dd0** (A53-2 E-9 + migration 20261219540000 zwilling_fakten_lesen +fuer_mich, à appliquer par COORD) | MZ | 7/7 + e9 6/6 UTC+Berlin |
 | RÉSERVÉ 157 | v2-warum-1218 16b3b8ec31 à rebaser (→ C) | — | C | |
 | RÉSERVÉ 158 | planspiel-korrektur-1216 A5 10b1daca95 (PRÊT ~03:40) | — | PLANSPIEL | |
 | 159 | raccord-zeit-doublon-1219 (zeit.test doublon useC2Quellen l.324 retiré ; revue #145 OK) | 357d51b842 | RACCORD | zeit 33/33, audit-10-4 26/26 |
