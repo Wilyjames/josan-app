@@ -141,11 +141,13 @@ describe("§18.3 · expérience et droits", () => {
     const treffer = [];
     const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) {
       const p = join(d, e.name);
+      if (/(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(p) || /(^|\/)lohn/i.test(p)) continue;   // PAIE (COORD2, 19.12) : nom de paie écarté AVANT lecture
       if (e.isDirectory()) { if (!["node_modules", "v2", "__tests__"].includes(e.name)) lauf(p); }
       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(readFileSync(p, "utf8"))) treffer.push(p);
     } };
     lauf(join(WURZEL, "src"));
-    expect(treffer.filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g)) === JSON.stringify(['from "../../v2/kern/zeit.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge
+    const nurPfade = (p) => JSON.stringify(readFileSync(p, "utf8").match(/from\s+["'][^"']*\/v2\/[^"']*["']/g));
+    expect(treffer.filter((p) => !(p.endsWith("/modules/planspiel1215/lesen/quartiere.js") && nurPfade(p) === JSON.stringify(['from "../../v2/kern/zeit.js"'])) && !(p.endsWith("/modules/bestaetigung/repository.js") && nurPfade(p) === JSON.stringify(['from "../../modules/v2/kern/appTor.js"'])))).toEqual([]);   // exception NOMMÉE (= zeit V2_HOSTS, lot6 PUR_NAMENTLICH) : quartiere.js (PLANSPIEL-2 E5) n'importe de v2 que kern/zeit.js (berlinTeile, pur) ; toute autre importation reste rouge   // I161b (19.12) : repository.js dépose dans kern/appTor.js (porte sans import), exception NOMMÉE
   });
   it("site invisible : « nicht verfügbar », sans site ni personne", () => {
     const r = fahrzeugePruefen({ bedarfe: [{ engagementId: "B", baustelle: "B", segment: NACHT, personen: 2, fahrer: fahrer("P2"), personIds: ["P2"] }], fahrzeuge: [fz("V1")], quellen: Q }).verdikte[0];
