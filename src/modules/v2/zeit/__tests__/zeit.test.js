@@ -269,6 +269,11 @@ describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
       const [datei, name] = g.code.split("#");
+      if (datei.startsWith("src/")) {   // A30 (19.12) : pointeur hors V2 (Projektierung, Netz) → l'export existe dans ce fichier
+        const text = readFileSync(new URL(`../../../../../${datei}`, import.meta.url), "utf8");
+        expect(new RegExp(`^export (async )?(function|const|class) ${name}\\b`, "m").test(text), `${g.begriff} → ${g.code}`).toBe(true);
+        continue;
+      }
       expect(module[datei], g.begriff).toBeTruthy();
       expect(name in module[datei], `${g.begriff} → ${g.code}`).toBe(true);
     }
@@ -313,7 +318,7 @@ describe("pureté, paie, AUS", () => {
     "src/modules/einsatzsteuerung/components/WochePruefen.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Machbarkeit au-dessus du résultat
     "src/modules/tagesbericht/components/TeamCockpit.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Tagesberichte (cockpitDaten().gesamt)
     "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": ["ansicht/libellen/LibellZeile.jsx", "ansicht/libellen/modell.js"],   // Kraftstoff (Anfragen déjà lues)
-    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx"],   // LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
+    "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": ["ansicht/ausfuehrung/V2Ausfuehrung.jsx", "ansicht/entscheidung/EntscheidungAnlegen.jsx"],   // A2 (19.12) : concept:v2_entscheidung_anlegen_1219, entscheidungDazu() AUS = null (banc entscheidung-anlegen-a2 ①) ; LOT E (18.12) : concept:v2_ausfuehrung_1218 (+ v2_dossier_1218), ausfuehrungDazu() AUS = null, rien lu (banc ausfuehrung-e ①)
     "src/modules/planspiel1215/lesen/quartiere.js": ["kern/zeit.js"],   // PLANSPIEL-2 E5 (clé planspiel:quartiere_echt_1218 AUS) : lecteur pur des quartiers, berlinTeile seulement (pur, aucune lecture)
     // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
     "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas

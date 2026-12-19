@@ -10,7 +10,7 @@ Dépend de : `src/modules/v2/pilot/profilSchalter.js` et `profilTor.js` (C2-PILO
 
 **Profil** : Wirkt für jedes der 15 Büro-Profile, aber nur auf V2-Bildschirme, die dieses Profil schon sehen darf; eine Population gibt kein neues Recht. Mitarbeiter-Konten gehören nie zu einer Population und sehen nie einen Leitungs-Bildschirm.
 
-**Rückweg** : clé maître absente ou ≠ "an" → `sichtbarFuerKontext(clé, kontext)` = `sichtbarFuer(clé, profil)` de profilSchalter.js, et, la clé pilote AUS aussi, = `read_from[clé] === "an"` = `schalterAn(clé)`, exactement comme aujourd'hui (banc ①, toutes les clés lues par l'app). Une clé d'écran mise à "population" n'est « an » pour aucun hôte actuel : sans hôte branché sur `v2SichtbarFuerKontext`, elle reste éteinte pour tous. Aucune migration, aucune table, aucune écriture : rien à défaire côté serveur. Aucun fichier de l'app n'importe le module (banc ⑤). Banc : `src/modules/v2/pilot/__tests__/population-1219.test.js`.
+**Rückweg** : clé maître absente ou ≠ "an" → `sichtbarFuerKontext(clé, kontext)` = `sichtbarFuer(clé, profil)` de profilSchalter.js, et, la clé pilote AUS aussi, = `read_from[clé] === "an"` = `schalterAn(clé)`, exactement comme aujourd'hui, app identique (banc ①, toutes les clés lues par l'app). Une clé d'écran mise à "population" n'est « an » pour aucun hôte actuel : sans hôte branché sur `v2SichtbarFuerKontext`, elle reste éteinte pour tous. Aucune migration, aucune table, aucune écriture : rien à défaire côté serveur. Aucun fichier de l'app n'importe le module (banc ⑤). Banc : `src/modules/v2/pilot/__tests__/population-1219.test.js`.
 
 ## Le mécanisme
 | Carte read_from | Effet |

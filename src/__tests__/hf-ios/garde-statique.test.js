@@ -6,6 +6,9 @@
 //     (il s'évalue donc avant tout code de src). crypto.randomUUID, structuredClone, requestIdleCallback, Object.hasOwn
 //     et .at() peuvent alors être appelés partout.
 //  ③ La cible de compilation couvre Safari / iOS 14 (vite.config.js) ; le CSS garde la sienne.
+//  ①bis (C2-PATCH-BLOQUANT-M, 19.12.2026, R1 de F51) : la même recherche voit aussi les GÉNÉRÉS .gen.json (motifs compilés
+//     au chargement, ex. fiche.gen.json#verboten → new RegExp), un motif construit par CONCATÉNATION de littéraux
+//     (« "(?<" + "!x)" ») et un « < » écrit \u003c / \x3c. Limite assumée : deux variables jointes ailleurs ne sont pas suivies.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -17,16 +20,26 @@ function* dateien(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) { if (e.name === "__tests__" || e.name === "node_modules") continue; yield* dateien(p); }
-    else if (/\.(m?js|cjs|jsx|ts|tsx)$/.test(e.name) && !/\.(test|spec)\.[a-z]+$/.test(e.name)) yield p;
+    else if ((/\.(m?js|cjs|jsx|ts|tsx)$/.test(e.name) && !/\.(test|spec)\.[a-z]+$/.test(e.name)) || /\.gen\.json$/.test(e.name)) yield p;
   }
 }
 
+// ①bis : « < » échappé rendu tel quel, littéraux concaténés joints ("a" + "b" → "ab") avant la recherche
+const zusammen = (t) => t.replace(/\\u003[cC]|\\x3[cC]|\\u\{3[cC]\}/g, "<").replace(/(["'`])\s*\+\s*(["'`])/g, "");
+
 describe("hf-ios · garde-fou statique", () => {
+  it("①bis la recherche voit la concaténation, l'échappement et le JSON ; pas un groupe nommé", () => {
+    const LB = /\(\?<[!=]/;
+    for (const s of ['new RegExp("(?<" + "!a)b")', "'(?<' + '=x)y'", "`(?<` + `!a)`", '{"verboten":["(?<!a)b"]}', '"(?\\u003c!a)b"', '"(?\\x3C=a)b"']) expect([s, LB.test(zusammen(s))]).toEqual([s, true]);
+    for (const s of ['"(?<name>x)"', '"(?" + "<name>x)"', "a + b", '"<" + "!--"']) expect([s, LB.test(zusammen(s))]).toEqual([s, false]);
+    const gen = [...dateien(SRC)].filter((f) => f.endsWith(".gen.json")).map((f) => path.relative(RACINE, f));
+    expect(gen).toContain("src/modules/planspiel1215/lesen/fiche.gen.json");
+  });
   it("① aucun lookbehind dans src (hors bancs)", () => {
     const funde = [];
     for (const f of dateien(SRC)) {
       const t = fs.readFileSync(f, "utf8");
-      t.split("\n").forEach((z, i) => { if (/\(\?<[!=]/.test(z)) funde.push(`${path.relative(RACINE, f)}:${i + 1}`); });
+      zusammen(t).split("\n").forEach((z, i) => { if (/\(\?<[!=]/.test(z)) funde.push(`${path.relative(RACINE, f)}:${i + 1}`); });
     }
     expect(funde).toEqual([]);
   });

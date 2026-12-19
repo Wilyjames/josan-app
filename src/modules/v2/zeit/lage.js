@@ -11,7 +11,7 @@
 //  PUR : importe seulement le kern et l0.
 // ============================================================
 import { verdikt, stabileId } from "../kern/verdikt.js";
-import { messwert, anteil } from "../l0/messung.js";
+import { messwert, anteil } from "../l0/messung.js";   import { schlussVeraltetAn, schluesseNachZustand } from "./schlussFolge.js";   // A16 · fix:schluss_veraltet_1219 (AUS : comme avant)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -86,7 +86,7 @@ export function vergleichBericht({ neuBerechnet = [], unveraendert = [], quellen
 }
 
 /** 2.5 · chaque conclusion dit ses sources ; une source non lue la met en attente. */
-export function abhaengigeSchluesse(schluesse = [], quellen = {}) {
+export function abhaengigeSchluesse(schluesse = [], quellen = {}, { readFrom = null } = {}) {   if (schlussVeraltetAn(readFrom)) return schluesseNachZustand(schluesse, quellen);   // A16 : la règle 13.3 (veraltet + fest → ungültig)
   return schluesse.map((s) => {
     const fehlt = (s.braucht || []).filter((q) => quellen[q] !== "gelesen");
     return { ...s, stand: fehlt.length ? "wartet" : "gilt", text: fehlt.length ? `wartet auf: ${fehlt.join(", ")} (nicht gelesen)` : txt(s.text) };

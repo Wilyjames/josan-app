@@ -204,7 +204,7 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   Instrument : entrée de menu d'un groupe replié (clic JS), question de confirmation (FrageHost) répondue,
   juge complété de ces textes. Vorlagen Fahrt/Antrag/Anfrage = à sec seulement (staging : « nicht gemessen »).
 
-- 19.12 00:10 : AUDIT-16(b) PRÊT. Les 5 cas joués ensemble à sec : tous VERTS. Banc 12/12 UTC + Berlin ; build 143 assets, 0 hôte.
+- 18.12 23:38 UTC : AUDIT-16(b) PRÊT. Les 5 cas joués ensemble à sec : tous VERTS. Banc 12/12 UTC + Berlin ; build 143 assets, 0 hôte.
 
 ## PRÉSENT
 - AUDIT-16(b) PRÊT envoyé ; en attente d'ordre. Aucun rouge nouveau → rien pour TERRAIN.

@@ -15,6 +15,6 @@ ancienne ne passe plus par cette porte : un humain ferme le fait.
 
 **Valeurs par défaut posées** : aucune. Lohn/Projekte : manuell, auf Wunsch des Chefs.
 
-**Rückweg** : clé absente ou ≠ "an" → clause ON CONFLICT de 20261213730700 à l'identique (frist reprise telle quelle, réouverture dès qu'elle change).
+**Rückweg** : clé absente ou ≠ "an" → clause ON CONFLICT de 20261213730700 à l'identique (frist reprise telle quelle, réouverture dès qu'elle change). En base : la migration ne crée aucune table (elle redéfinit la seule porte `zwilling_ereignis_melden`) ; les faits écrits pendant que la clé était « an » restent dans `zwilling_fakten` avec leur frist et leur état (rien n'est réécrit à l'arrêt). Retrait complet : l'inverse rend le corps de 730700.
 
 **Banc** : `src/__tests__/c2-patchs-sql/f44-ereignis-frist-pglite.test.js` (AN + AUS + inverse), `src/modules/v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js`.

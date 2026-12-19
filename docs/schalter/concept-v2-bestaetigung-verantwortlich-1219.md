@@ -8,7 +8,7 @@ fenêtre P (zone ansicht/krise/**, ordre COORD 18.12) en 6 lignes complétées, 
 
 **Profil** : wie der Verlauf des Dossiers (Bildschirm Krise, Zwilling-Steuerung, Reiter Szenarien) ; nur Stellen und Rollen, keine Personennamen, keine Beträge der Lohnabrechnung.
 
-**Rückweg** : clé absente ou ≠ "an" (« aus », « AN », « true », « », « ein ») → `KriseChronik` rend ses blocs d'avant, **à l'octet**
+**Rückweg** : clé absente ou ≠ "an" (« aus », « AN », « true », « », « ein ») → `KriseChronik` rend ses blocs d'avant, **à l'octet** (app identique)
 (banc ① : KriseChronik, rendu comparé au fichier de la base `cea0b203ea`, pas 0 à 9, pour chaque valeur AUS). Rien n'est écrit : éteindre la clé ne laisse aucune trace. Aucune migration.
 
 ## Ce que fait la clé (concept 9.5, l. 694 et l. 821)

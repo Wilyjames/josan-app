@@ -14,13 +14,18 @@
 //  AUS : chaque garde ne fait rien.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
-import { verlaufAkteur } from "./verlauf.js";
-import { hatRecht } from "./rechte.js";
+import { verlaufAkteur } from "./akteurKarte.js";   // même acteur que verlauf.js (qui y pose son lecteur), sans tirer le journal ni le pont
+import { liveRollen } from "./rechteSpeicher.js"; import { standardRollen } from "./rechteKatalog.js";   // pas rechte.js : il tire profil-laden et sitzungsPoll (le banc diag-1119 en un morceau perdait son ordre d'init) ; la ligne « je Konto » de hatRecht ne vaut que pour baustellen.adresse_bearbeiten
 import { MITARBEITER_WRITE_SERVER } from "./roles.js";
-import GARDEN from "./fix403-gardes.json";
 
 export const FIX403_SCHALTER = "fix:403_rest_1218";
-export const FIX403_GARDEN = GARDEN.gardes;
+// La liste déclarée, en JS : un import JSON ici faisait perdre son ordre d'init au banc diag-1119-fuhrpark-pdf (assemblage en un
+// morceau). src/lib/fix403-gardes.json (lu par scripts/c2-403/scan.mjs) en est la copie : le banc fix-403-client exige l'égalité.
+export const FIX403_GARDEN = Object.freeze([
+  {"art": "rpc", "name": "stammdaten_fichen_lesen", "recht": "mitarbeiter.write", "ort": "src/data/repositories/stammdatenTabellen.js"},
+  {"art": "rpc", "name": "wiederherstellung_pruefen", "recht": "config.write", "ort": "src/lib/backup.js"},
+  {"art": "tabelle", "name": "app_config", "ops": ["upsert"], "recht": "config.write", "ort": "src/modules/fuhrpark/repository.js"},
+]);
 const CONFIG_WRITE_SERVER = ["master", "chefin"];   // config.write : Administrator, Geschäftsführung (rolle_aus_drole)
 
 export function fix403An() { try { return schalterAn(FIX403_SCHALTER) === true; } catch { return false; } }
@@ -42,7 +47,7 @@ export function fix403Verweigert(recht, standard, ich = undefined) {
   const p = fix403Profile(ich);
   if (p === null) return false;
   if (!p.length) return true;
-  try { return !hatRecht(recht, p, standard); } catch { return false; }
+  try { const liste = liveRollen(recht) || standardRollen(recht) || standard || []; return !p.some((r) => liste.includes(r)); } catch { return false; }   // = hatRecht (table vivante, standard du code, repli) sur l'union des profils
 }
 
 const fehler = (text, extra) => Object.assign(new Error(text), extra);

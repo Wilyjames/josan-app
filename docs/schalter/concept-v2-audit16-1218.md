@@ -18,3 +18,5 @@
   Aucun appelant de l'app ne fournit encore `nachlauf` (lot G4 de l'audit).
 
 Bancs : `src/modules/v2/anschluss/__tests__/audit16-1218.test.js`.
+
+**Empfehlung: aus** — aucun appelant de l'app ne lit cette clé (le seul usage réel, vertragEcht.js, appelle le contrat complet sous sa propre clé concept:v2_vertraege_echt_1218) et B2 attend `nachlauf` des appelants (lot G4) : l'allumer ne change rien de visible.

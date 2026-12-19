@@ -181,12 +181,24 @@ const dateien = fs.readdirSync(path.join(WURZEL, ANSICHT)).filter((f) => /\.(js|
 const BASIS = "5c0eafa262";   // reprise/sw-assets-1217 (= pose 1217-j + MAX_ASSETS 400)
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
 const WC = (s) => (s.match(/\n/g) || []).length;
+// RACCORD (19.12, ordre COORD) : App.jsx a reçu, après la base, R7-FIX (reprise/wochenplan-gleichzeitig-1218, ordonné par COORD,
+// clé fix:wochenplan_gleichzeitig_1218 AUS → planHinweiseFuerMeldung rend la liste d'hier, titelKonflikt rend null) : 3 lignes
+// existantes complétées, aucune ajoutée. Sa base devient 7c9d345f77 ; le test suivant prouve que l'écart avec 5c0eafa262 est
+// exactement ces 3 lignes. Les autres fichiers gardent la base 5c0eafa262.
+const BASIS_VON = { "src/legacy/App.jsx": "7c9d345f77" };
+const basisVon = (p) => (BASIS_VON[p] ? execFileSync("git", ["show", `${BASIS_VON[p]}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }) : basis(p));
 
 describe("⑤ gardes", () => {
   it("App.jsx, AssistentFrage.jsx et les fichiers épinglés : identiques à la base", () => {
     for (const p of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
       "src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", "src/modules/tagesbericht/components/MeinZwilling.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === basis(p) ? "" : `${p} modifié`).toBe("");
+      "src/modules/tagesbericht/components/NetzCockpit.jsx"]) expect(lies(p) === basisVon(p) ? "" : `${p} modifié`).toBe("");
+  });
+  it("App.jsx : depuis la base, seul R7-FIX 7c9d345f77 (3 lignes existantes complétées, AUS = inchangé) ; aucune ligne ajoutée", () => {
+    const vorher = basis("src/legacy/App.jsx"); const r7 = basisVon("src/legacy/App.jsx");
+    expect(WC(r7)).toBe(WC(vorher));
+    const a = vorher.split("\n"); const b = r7.split("\n");
+    expect(a.map((z, i) => (z === b[i] ? null : i + 1)).filter(Boolean)).toEqual([96, 9892, 22457]);
   });
   it("Leitstand.jsx et f5bAppHosts.js : aucune ligne ajoutée (une ligne existante complétée)", () => {
     for (const p of ["src/modules/zwillingRegler/leitstand/Leitstand.jsx", "src/modules/zwillingRegler/f5bAppHosts.js"]) expect(WC(lies(p))).toBe(WC(basis(p)));

@@ -94,7 +94,7 @@ export function label(tabelle, k) {
 }
 const GELD = /^(betrag\w*|beitrag|netto|brutto|eingegangen|offen|summe|erloes|kosten)$/i;
 const ZUSTAND_TON = [
-  [{ test: (z) => /gestoppt|nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(String(z).replace(/teilweise gestoppt/gi, "\u0000")) }, "gefahr"],   // sans lookbehind (iOS < 16.4) : « teilweise gestoppt » n'est pas « gestoppt »
+  [{ test: (z) => { const s = String(z); return /nicht möglich|nicht verfügbar|abgelaufen|verloren|ueberfaellig|überfällig|fehlt|abgelehnt|unfall|storniert|defekt|schaden|gesperrt|fehler/i.test(s) || [...s.matchAll(/gestoppt/gi)].some((m) => !/^teilweise $/i.test(s.slice(Math.max(0, m.index - 10), m.index))); } }, "gefahr"],   // sans lookbehind (iOS < 16.4), égal à l'ancien motif à lookbehind (fuzz 0 écart) : « gestoppt » compte sauf si les 10 caractères d'avant sont « teilweise »
   [/bald|offen|niedrig|pruefung|prüfung|leitung|erwartet|wartet|gemeldet|befristet|künftig|unterwegs|werkstatt|bestellt|zu bestätigen|knapp|zugeordnet|nicht geprüft|teilweise gestoppt|nicht belegt|einspruch|fällig|vorschlag/i, "warn"],
   [/gültig|gueltig|bezahlt|erledigt|akzeptiert|vorhanden|vorrätig|laufend|eingereicht|verfuegbar|verfügbar|geliefert|abgelegt|unterschrieben|bereit|frei|\baktiv|läuft|ausgeführt|eingestellt/i, "ok"],
 ];

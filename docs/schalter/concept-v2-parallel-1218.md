@@ -2,6 +2,8 @@
 
 **Clé** : `read_from["concept:v2_parallel_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/parallel.js`).
 
+**Profil** : kein Bildschirm — `parallel` liegt nur im gemeinsamen Lage-Ergebnis (`src/modules/v2/anschluss/lage.js`); kein Bildschirm zeigt es bisher, von keinem Profil direkt sichtbar.
+
 **Rückweg** : clé ≠ "an" → `v2Lage` (anschluss/lage.js) rend exactement l'objet d'hier (banc : même JSON, champ ajouté retiré). Aucun écran V1
 n'est modifié, aucun serveur, aucune écriture, aucune paie.
 
