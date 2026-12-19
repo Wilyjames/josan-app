@@ -45,9 +45,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js";
-appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });   // porte A61, comme b0c9bbfc60
-window.__porte = { faul: typeof __faul, hatRecht: typeof __hatRecht, meineProfile: typeof __meineProfile };
+// I157e (A61) : « import * as » (un import nu ou nommé peut rester non résolu dans l'assemblage) ; porte remplie à la main (alerte I149),
+// puis LUE dans kern/appTor.js (pas le typeof local) : faul / hatRecht / meineProfile doivent y être des fonctions.
+import * as __faulModul from "src/components/FaulerBildschirm.jsx"; import * as __rechteModul from "src/lib/rechte.js"; import * as __sichtModul from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js";
+appTorSetzen({ faul: __faulModul.faul, hatRecht: __rechteModul.hatRecht, meineProfile: __sichtModul.meineProfile });   // porte A61, comme b0c9bbfc60
+window.__porte = { faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") };
 import MaZwilling from "src/modules/zwillingRegler/raccord7/MaZwilling.jsx";
 import { MaPlan } from "src/modules/ma/MaPlan.jsx";
 import { ZwillingMaFiche } from "src/modules/zwillingMa/ZwillingMaAnsicht.jsx";

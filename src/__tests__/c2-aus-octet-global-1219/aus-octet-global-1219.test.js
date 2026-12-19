@@ -102,6 +102,7 @@ window.__geladen = [FAUL, RECHTE, FIXSICHT].map((m) => Object.keys(m).length);
 // et, vide, remplie explicitement avec le même \`faul\` (comme FaulerBildschirm.jsx:216). Branche sans appTor.js (prod) : ligne ôtée.
 import * as TOR from "src/modules/v2/kern/appTor.js";   // TOR-PORTE
 window.__faulVorher = typeof TOR.appTorTeil("faul"); if (typeof TOR.appTorTeil("faul") !== "function") TOR.appTorSetzen({ faul: FAUL.faul }); window.__faul = typeof TOR.appTorTeil("faul");   // TOR-PORTE
+TOR.appTorSetzen({ hatRecht: RECHTE.hatRecht, meineProfile: FIXSICHT.meineProfile }); window.__porteA61 = ["faul", "hatRecht", "meineProfile"].map((k) => typeof TOR.appTorTeil(k));   // TOR-PORTE · I157e : hatRecht et meineProfile aussi, remplis à la main et relus
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
 import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx";
@@ -200,9 +201,10 @@ async function szeneC() {
   }
   const geladen = await page.evaluate(() => window.__geladen);
   const faul = await page.evaluate(() => [window.__faulVorher, window.__faul]);
+  const porte = await page.evaluate(() => window.__porteA61 || null);   // I157e
   const stoer = [...page.anfragen.map((x) => `réseau : ${x}`), ...page.fehler.map((x) => `erreur : ${x}`)];
   await page.context().close();
-  return { out, geladen, faul, stoer };
+  return { out, geladen, faul, porte, stoer };
 }
 
 // Les scènes, dans l'ordre (lu dans la page pour que la liste soit celle du banc, pas une copie).
@@ -370,6 +372,8 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
     // porte appTor remplie : faul est une fonction (sauf branche sans appTor.js, la prod)
     if (process.env.AUS_OCTET_SONDE) fs.appendFileSync(process.env.AUS_OCTET_SONDE, `SONDE FAUL : ${STAND.c.faul.join(" → ")}\n`);
     expect(STAND.c.faul[1]).toBe(FEHLT.includes("src/modules/v2/kern/appTor.js") ? "ohne-tor" : "function");
+    // I157e : faul, hatRecht, meineProfile sont tous trois des fonctions dans la porte (branche sans appTor.js : ligne ôtée → null)
+    expect(STAND.c.porte).toEqual(FEHLT.includes("src/modules/v2/kern/appTor.js") ? null : ["function", "function", "function"]);
     const pilotFehlt = FEHLT.includes("src/modules/v2/ansicht/pilot/pilotHost.jsx");
     const befund = [];
     for (const [szene, { knoten, fehlt }] of Object.entries(STAND.c.out)) {
