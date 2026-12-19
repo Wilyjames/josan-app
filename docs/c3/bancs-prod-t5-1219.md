@@ -177,3 +177,32 @@ ohne-id-null-1219 15/15 · 15/15 ; namen-ohne-id-1219 3/3 · 3/3 ; ohne-id-null-
 feinschliff-1219 32/32 · 32/32 ; lage-komplett-aus-1219 10/10 · 10/10 ; mz01-komplemente-1219 4/4 · 4/4 ; aus-octet-hotfix7-1219
 19/19 · 19/19 ; stadt-ausnahme 5/5 · 5/5.
 Build factice refait : exit 0, 173 lignes dist ; hôtes supabase 0 ; lookbehind dist 0.
+
+## Ajout COORD3 (23:29Z) : `src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx`
+
+Constat : 14/15 sur le train 5 (437ee538df), 15/15 sur l'essai 8246c9bf7d. Test en cause : « Teile.jsx : aucune ligne ajoutée ; seules la ligne
+d'import et {children} complétées ». Teile.jsx a 52 lignes sur le train (base du banc : 51). La ligne en plus est l'import ohne-marke
+(81ba000dab). Le train porte aussi css:v2_feinschliff_1219 dans Teile.jsx (import et feinDazu() dans V2Stil). La chaîne de .replace
+d'origine passait à côté sans rien dire : un .replace qui ne trouve rien ne signale rien.
+
+Adaptation :
+- La chaîne de .replace devient une LISTE FERMÉE `TEILE_BLOECKE` (mêmes remplacements, mot pour mot), appliquée dans l'ordre. Chaque
+  bloc doit être trouvé EXACTEMENT une fois, sinon le banc est ROUGE « NON PROUVÉ : bloc trouvé n fois ». Blocs ajoutés :
+  ohne-marke (ligne d'import, ` + ohneDazu()`, `ohneMarkeAn() ? null : ` de NeuMarke) et feinschliff (import, ` + feinDazu()`).
+  Les blocs cibles et V2Stil ont été réécrits pour coller au texte du train (le feinschliff s'insère au milieu).
+- Aucune assertion affaiblie. Le compte de lignes reste comparé deux fois :
+  - l'arbre a exactement base + `TEILE_ZEILEN_DAZU` lignes (le nombre est calculé à partir de la liste : la seule ligne ajoutée est celle d'ohne-marke) ;
+  - Teile.jsx moins la liste a exactement le nombre de lignes de la base.
+  La comparaison avec la base reste entière.
+- Nouveau test de contre-épreuve : une ligne INCONNUE dans une copie → le compte et la comparaison sont ROUGES. Chaque bloc doublé ou
+  absent (muté dans le texte où il est cherché) → NON PROUVÉ.
+- DÉCLARÉ : le banc garde sa base d'origine `BASIS = "d6d256a42d"` et `7c9d345f77` (R7 d'App.jsx), qui sont des sha écrits en dur,
+  antérieurs à ce lot. Je ne les ai pas touchés, et je n'ai ajouté aucun sha. Les remplacer par une réf nommée serait un autre lot (à décider par COORD3).
+
+Chiffres (wache stricte, 0 refus, pré-grep 13:58Z + NATIF = 0, 0 createServer), UTC / Berlin :
+warum-1218 16/16 · 16/16 (15 + 1) ; warum-dossier-1218 24/24 · 24/24 ; ohne-id-null-prod3-1219 23/23 · 23/23.
+Contre-épreuve sur le code : une ligne inconnue ajoutée dans le vrai Teile.jsx (avant NeuMarke) → 1 rouge sur 16, « expected 53 to be 52 »,
+en UTC ET en Berlin ; restauré (cmp identique, git diff vide).
+
+QUESTION OUVERTE (non mesurée, rien lancé sur la prod) : d'après COORD3, la prod 2fc9b21219 a aussi 52 lignes dans Teile.jsx (hotfix
+ohne-marke-prod b2fa9f7509), et son warum-1218 est une autre version. Il reste à savoir si le warum-1218 de la prod est rouge là-bas.
