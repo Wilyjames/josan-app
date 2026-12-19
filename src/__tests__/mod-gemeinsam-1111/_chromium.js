@@ -5,7 +5,7 @@
 //  vrai Chromium (Playwright, comme hotfix4-signatur-pad-layout) et l'on y
 //  joue les vrais gestes. Sans Chromium : le banc le dit et se tait.
 // ============================================================
-import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
@@ -63,12 +63,24 @@ export const pontHorsScene = {
   resolveId: (src, von) => (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/")) ? "\0pont-hors-scene" : null),
   load: (id) => (id === "\0pont-hors-scene" ? { code: 'export function pontInstallieren() { throw new Error("banc : pont hors scène (vernetzung:pont_1218)"); }', moduleType: "js" } : null),
 };
+/** POSE N (19.12, RACCORD) — un `.json` importé par l'app (src/lib/fix403.js → fix403-gardes.json, rouges-403, fusion 27) :
+ *  en UN morceau, rolldown 1.1.5 range la liste d'init eager de l'importeur à la place du JSON, avant des modules paresseux
+ *  encore non définis (« init_logic$18 is not a function », kraftstoff/logic.js ; window.__zeigen jamais posé). Le JSON est
+ *  rendu ici comme un module JS ordinaire (`export default <contenu>`) : même valeur, ordre d'init correct. Banc seulement :
+ *  le vrai build (vite, morceaux séparés) n'est pas touché. Constaté sur l'essai 2e526b7e7b (zugang-c1-1219 9/9 rouges,
+ *  verts avec ce greffon). ROUGES a depuis retiré l'import JSON de fix403.js (b19a244ce1) : la cause n'est plus dans l'essai
+ *  712e099b4b ; ce greffon garde tous les bancs qui passent par einSkript/buendeln si un autre .json revient dans un hôte.
+ *  Banc : json-als-modul-1219.test.js. */
+export const jsonAlsModul = {
+  name: "json-als-modul",
+  load: (id) => (/\.json$/.test(id) && !id.startsWith("\0") && !id.includes("/node_modules/") ? { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" } : null),
+};
 export async function einSkript(bauen) {
-  const b = await bauen([pontHorsScene]);
+  const b = await bauen([pontHorsScene, jsonAlsModul]);
   const probe = await b.generate({ format: "esm", codeSplitting: false });
   const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
   if (!extra.size) return (await b.generate({ format: "iife", codeSplitting: false })).output[0].code;
-  const b2 = await bauen([pontHorsScene, dynStatischFuer(extra)]);
+  const b2 = await bauen([pontHorsScene, jsonAlsModul, dynStatischFuer(extra)]);
   return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
 }
 
