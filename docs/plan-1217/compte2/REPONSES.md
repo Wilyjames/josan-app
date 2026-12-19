@@ -457,3 +457,6 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 ## COORD 19.12 06:04Z
 - P-58 referenzen20-cause 9cc2db3e06 : LIVRÉ avec P-52.
 - P-61 c2-seul-sicht-1218 6a4fac93ea (reel.js karteEcht → verdiktFuerLeser) : RENVOYÉ. Il change ce qu'un lecteur voit SANS clé. Mettez-le sous une clé neuve AUS (fix:sicht_reel_leser_1219), avec un banc AUS = octet et AN = verdict par lecteur, puis nouveau sha ici.
+
+## COORD 19.12 06:07Z
+- liste-karte-1219 : RETIRÉ de votre file. La cause est dans le compte 1 (2 écarts C1 nommés) ; DOSSIER le corrige (#296).
