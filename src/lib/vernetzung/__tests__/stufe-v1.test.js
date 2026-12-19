@@ -16,7 +16,7 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx",
   "src/modules/datencenter/registerNachfuehrung.js",
   // + PUPITRE 1217 (fenêtre P) : le Steuerpult lit le niveau (stufe.js), les ordres (ausfuehren.js), les chaînes (ketten.gen.js), relit après réglage (leser.js)
-  "src/modules/planspiel1215/lesen/pupitre.js", "src/modules/planspiel1215/host/pupitre/pupitreDaten.js", "src/modules/planspiel1215/host/pupitre/motor.js", "src/modules/zwillingRegler/vernetzung/pultPorten.js",
+  "src/modules/planspiel1215/lesen/pupitre.js", "src/modules/planspiel1215/host/pupitre/pupitreDaten.js", "src/modules/planspiel1215/host/pupitre/motor.js", "src/modules/zwillingRegler/vernetzung/pultPorten.js", "src/modules/planspiel1215/host/pupitre/probe.js",   // + lot 53 (C, c-probe-fix 4aa7b552bd) : la Probe du pupitre lit les chaînes (ketten.gen.js) pour annoncer la Stufe wirksam, lecture seule
   // + 18.12 (coordination, pose k) : B56 « pont » (logEreignis du Verlauf annonce la fin d'un Ablauf fait à la main, pont.js chargé clé AN) ; V2-SELBST 3b : la V2 lit le niveau ln par la Vernetzung (tore.js, zulaessigkeit.js), jamais l'inverse
   // + 18.12 (B, LOT 57-59 « pont ») : fin d'un Ablauf fait à la main, annoncée par pontEnde / pontGemeldet (pontHoerer.js, clé vernetzung:pont_1218, AUS : rien) — befehle.js, planSenden.js, unterkunft/planBedarf.js, unterkunft/repository.js
   "src/lib/befehle.js", "src/modules/einsatzsteuerung/planSenden.js", "src/modules/unterkunft/planBedarf.js", "src/modules/unterkunft/repository.js",
