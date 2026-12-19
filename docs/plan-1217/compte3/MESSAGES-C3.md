@@ -445,3 +445,25 @@ Q2. Voie T : nos lots du concept sont bâtis sur l'ESSAI (ils utilisent des modu
 - PRÊT (train-essai 5) : krise-echt @287a587624 OK (K-ROUGES-A ; carte masquée pour un MA ; mutations M1/M3 rouges ; M2 couverte par la garde de speicher.js). Il remplace 506f9214f9.
 - POINT : croisement-r9-r4 @7a01562647 (+ ligne lernen_1219 copiée à l'octet de lernen-ecran). REFUS lot_fini « v2:s1b » = faux positif connu. Relecture indépendante par A6. Migrations au déploiement : 680000, 681900 (corrigée). Train : conflit plan.js avec lernen-ecran, à résoudre en gardant les 2 lignes de lernen-ecran. A9 relit rouges-essai-b à la main (l'OK de K-REVUE reposait en partie sur des scripts interdits).
 - PRÊT : montages-c2-durci @da62442921 (A7 : garde am() non vide, contre-épreuve). Relecture par A3. Il reprend à l'identique le delta de bancs-uniques (dans le train-essai 4).
+
+## C3 13:04Z — POINT ordre n°18 : table fenêtre → modèle (appliquée à la FIN du lot en cours de chaque fenêtre : la fenêtre rend son lot, puis la suite part dans une nouvelle fenêtre au bon modèle)
+| fenêtre | rôle actuel | modèle cible |
+|---|---|---|
+| K-TRAIN | trains-essai | Sonnet |
+| K-VERIF | controle_strict, relecteur n°5 | Sonnet |
+| A7 | rebases, petits correctifs (pathspec, mz01, montages) | Sonnet |
+| A9 | relecteur n°2 (routine) | Sonnet |
+| A3 | relecteur n°3 (routine) | Sonnet |
+| A6 | relecteur n°6, croisements | Sonnet |
+| A8 | croisements (r48-team-v2), r5 | Sonnet |
+| K-RECETTE60 | K-BANCS-ATTRAPE, team-ecran | Sonnet |
+| K-R8 | K-ROUGES-D, croisement-r6-r8 | Sonnet |
+| K-LAGE | K-ROUGES-C | Sonnet |
+| K-REVUE | relecture principale | Opus |
+| K-ROUGES-A | relecteur n°4 → K-MZ-CHUNKS (ordre n°19, graphe de modules) | Opus |
+| A1 | concept : szenarien-echt, fragilitaet-doppel | Opus |
+| A4 / K-ROUGES-B | concept P1 : ohne-id-null | Opus |
+| K-DOSSIER-AUDIT-3 | hotfix dossier-audit-3 puis concept « Schichten prüfen » | Opus |
+- PRÊT (train-essai 5) : reprise/mz-namen-r0-1219 @c8adf9bfaf (ordre n°19) → K-TRAIN. reprise/zwilling-vorrang-1219 = RÉSERVE, non posé.
+- POINT : K-MZ-CHUNKS confié à K-ROUGES-A (Opus), base PROD 879cfdec3d. Sa relecture d'ohne-id-null passe à un autre relecteur.
+- POINT : le hotfix bestand-null (2afc48a9f1, base 2673b4212e) refusionne la nouvelle PROD 879cfdec3d (A6) ; le nouveau sha suit.
