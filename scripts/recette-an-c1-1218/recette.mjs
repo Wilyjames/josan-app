@@ -212,12 +212,15 @@ const maSelbst = MA_NAMEN[0];   // le compte MA = premier Mitarbeiter (welt.mjs)
 const maeng = [];
 /** La clé que vise un débordement (repère du data-anker / de la classe) ; « * » sinon. */
 const cssSchluessel = (d) => (/@v2\.terrain\.leitung/.test(d) ? "concept:v2_ecran_terrain_1217 · fix:v2_leitung_kennung_1219" : /@v2\.terrain/.test(d) || /\.v2t/.test(d) ? "concept:v2_ecran_terrain_1217" : /v2e-chip|v2e-kopie/.test(d) ? "concept:v2_echte_daten_1217" : "*");
+/** HOTFIX7 (19.12) : les traces de la Kopie de démonstration — « erfunden », « Kopie », « Baustelle A/B/C », un id v2·xxxx. */
+const KOPIE_SPUR = /erfunden|Kopie|Baustellen? [ABC](?![\p{L}\d])|(?<![\p{L}])Übung|v2·36cd/gu;
+const kopieSpuren = (t) => [...String(t || "").matchAll(KOPIE_SPUR)].map((m) => String(t).slice(Math.max(0, m.index - 50), m.index + m[0].length + 50).replace(/\s+/g, " "));
 const mangel = (schluessel, profil, schirm, art, detail) => maeng.push({ schluessel, profil, schirm, art, detail: String(detail).slice(0, 240) });
 for (const drole of ROLLEN) for (const breite of BREITEN) for (const schema of SCHEMEN) {
   const t0 = performance.now();
   // Aufwärmen : un premier passage jeté (premier démarrage du compte : toasts « une fois », annuaire) — la base est le 2e.
   if (NUR_AN) { await karteSetzen(true); const b = await sitzung(drole, breite, schema); const profil = `${drole}@${breite}${schema === "dunkel" ? "·dunkel" : ""}`;
-    for (const B of b.schirme) { for (const c of B.css || []) mangel(cssSchluessel(c.d), profil, B.id, "CSS", `${c.d} +${c.px}px`); }
+    for (const B of b.schirme) { for (const c of B.css || []) mangel(cssSchluessel(c.d), profil, B.id, "CSS", `${c.d} +${c.px}px`); for (const k of kopieSpuren(B.text)) mangel("concept:v2_echte_daten_1217", profil, B.id, "Kopie-Spur", k); }
     lauf.ergebnisse.push({ profil, ms: Math.round(performance.now() - t0), schirme: b.schirme.map((x) => ({ id: x.id, pfad: x.pfad, griff: x.griff, stabil: x.stabil, thema: x.thema, chips: x.chips, terrain: x.terrain, css: x.css })) });
     log(`${profil} : ${Math.round(performance.now() - t0)} ms, ${maeng.filter((m) => m.profil === profil).length} Mängel`); continue; }
   await karteSetzen(false); const w = await sitzung(drole, breite, schema);   // Aufwärmen = aussi une 2e base : un écran qui diffère entre
