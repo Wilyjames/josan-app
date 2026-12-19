@@ -661,6 +661,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function bezuegeStellen() {
     if (!BEZUG.length) return; const belegt = [], trifft = (r) => belegt.some((o) => r[0] < o[0] + o[2] && r[0] + r[2] > o[0] && r[1] < o[1] + o[3] && r[1] + r[3] > o[1]);
     CHIP.forEach((c, id) => { if (c.w && (!fokusSet || fokusSet.has(id))) belegt.push([c.ax + c.x0 * SKAL, c.ay + c.y0 * SKAL, c.w * SKAL, c.h * SKAL]); });
+    // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19 ; clé fix:planspiel_texte_1219, AUS = comme avant) : l'écriteau d'un lien évite aussi les
+    // TEXTES des lieux (titres et lignes sous le titre, ex. « nicht gemessen » / « Projekte der Woche » de bs.B), pas seulement les pastilles
+    if (PL.textFix && PL.textFix() && gBezug.ownerSVGElement && gBezug.getScreenCTM) { const m = gBezug.getScreenCTM(); if (m) { const inv = m.inverse();
+      gBezug.ownerSVGElement.querySelectorAll(".o text").forEach((t) => { const r = t.getBoundingClientRect(); if (!r.width || !r.height) return; const a1 = new DOMPoint(r.left, r.top).matrixTransform(inv), a2 = new DOMPoint(r.right, r.bottom).matrixTransform(inv); belegt.push([Math.min(a1.x, a2.x), Math.min(a1.y, a2.y), Math.abs(a2.x - a1.x), Math.abs(a2.y - a1.y)]); }); } }
     BEZUG.slice().sort((p, q) => q.d - p.d).forEach((z) => { const w = z.w * SKAL, h = 22 * SKAL; let ok = null;
       for (const t of [0.5, 0.38, 0.62, 0.27, 0.73, 0.18, 0.82]) { const u = 1 - t, x = u * u * z.P0.x + 2 * u * t * z.C.x + t * t * z.Q0.x, y = u * u * z.P0.y + 2 * u * t * z.C.y + t * t * z.Q0.y, r = [x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6]; if (!trifft(r)) { ok = [x, y, r]; break; } }
       if (!ok) { z.g.style.display = "none"; return; } belegt.push(ok[2]); z.g.style.display = ""; z.g.setAttribute("transform", `translate(${f1(ok[0])} ${f1(ok[1])}) scale(${SKAL.toFixed(3)})`); });
