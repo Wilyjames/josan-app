@@ -1,0 +1,32 @@
+From 92dfa20eb607a0423cefc78e7bba9e9fc3e6964e Mon Sep 17 00:00:00 2001
+From: COMPTE2 <compte2@bus>
+Date: Sat, 19 Dec 2026 02:32:28 +0100
+Subject: [PATCH] =?UTF-8?q?C2-EN-CHAINE-N2=20(I80)=20:=20595600,=20en-t?=
+ =?UTF-8?q?=C3=AAte=20sans=20=C2=AB=20concept:v2=5F=20=C2=BB=20(commentair?=
+ =?UTF-8?q?e=20seul)=20=E2=80=94=20r33-recette=20=E2=91=A1=20/=20=E2=91=A3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+La ligne 4 citait la clé V2 du correctif client en commentaire ; r33 ② lit tout le texte des migrations.
+Corps et inverse inchangés.
+---
+ .../20261218595600_zwilling_ereignis_frist_vorwaerts.sql        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql b/supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql
+index 0717090c8f..a4322b210a 100644
+--- a/supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql
++++ b/supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql
+@@ -1,7 +1,7 @@
+ -- =============================================================================
+ -- 20261218595600_zwilling_ereignis_frist_vorwaerts (compte 2, C2-PATCHS-SQL, 19.12.2026) — CORRECTIF F44 (deux appareils).
+ -- Relecture : C2-ZWEI-TABS-C2 (F44), banc src/modules/v2/kanal/__tests__/zwei-tabs-c2-server-1219-pglite.test.js (2 it.fails,
+---   branche reprise/c2-zwei-tabs-c2-1219) ; le correctif client (Web Locks, concept:v2_zwei_tabs_c2_1219) ne couvre qu'UN navigateur.
++--   branche reprise/c2-zwei-tabs-c2-1219) ; le correctif client (Web Locks, sous sa propre clé V2) ne couvre qu'UN navigateur.
+ -- Bug : 20261213730700 — zwilling_ereignis_melden fait `frist = excluded.frist` et rouvre le fait dès que la frist CHANGE : un second
+ --   appareil qui envoie une frist PLUS ANCIENNE (sans relire) la fait reculer et rouvre un fait déjà fermé.
+ -- Correctif : CREATE OR REPLACE du corps de 20261213730700 À L'OCTET (gardes, santé jamais par cette porte, objets, N3 start, mêmes
+-- 
+2.43.0
+
