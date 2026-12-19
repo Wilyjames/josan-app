@@ -48,6 +48,14 @@ export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
   // précharge après « utilisable » (perf:start_nach_laden), entre dans la Hülle : son partagé ne tire plus geteilt-spaet.
   // AUS : la liste d avant, le même découpage. Fiche : docs/schalter/perf-huelle-leitstand-1123.md.
   ...(HUELLE_LEITSTAND_AN ? ["/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"] : [])];
+/** I104b (19.12.2026, C2-LANGSAM-GETEILT) — interrupteur de BUILD `perf:huelle_ohne_pont_1219`, AUS par défaut :
+ *  VITE_PERF_HUELLE_OHNE_PONT_1219=an au build (« an » seul ; build-schalter.json ou l'environnement). Sous AN, les racines
+ *  import() de START listées ici ne comptent PLUS dans la Hülle : lib/vernetzung/pont.js n'est chargé que par import()
+ *  depuis pontHoerer.js, sous la clé vernetzung:pont_1218 ; sa fermeture (ereignis → ausfuehren → wirkung, ≈ 1,27 Mo brut)
+ *  quittait geteilt (chargé au démarrage, clé AUS comprise) pour le morceau qui la charge au premier import(). Un module
+ *  que la Hülle atteint AUSSI autrement y reste. AUS : liste vide, le même découpage. Fiche : docs/schalter/perf-huelle-ohne-pont-1219.md */
+export const HUELLE_OHNE_SCHALTER = "perf:huelle_ohne_pont_1219";
+export const HUELLE_OHNE = ["/src/lib/vernetzung/pont.js"];
 /** PR-ma-l-04 (13.11.2026) : les écrans du Mitarbeiter (onglets heute, team, tank, material, profil, dokument),
  *  chargés à la demande par legacy/App.jsx. Leur partagé tombait dans geteilt-spaet (≈ 378 Ko gz) : la 1re
  *  ouverture d'un écran MA tirait TOUT geteilt-spaet. Ce qu'ils partagent (≥ 2 morceaux) va dans `geteilt-ma`,
@@ -104,12 +112,13 @@ export function huelleVon(wurzel, info, menge = new Set()) {
 }
 
 /** Rein : aus dem Modulgraphen START und HÜLLE berechnen. `ids` = alle Modul-IDs, `info(id)` = { isEntry, importedIds, dynamicallyImportedIds }. */
-export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN) {
+export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, huelleOhne = []) {
   const start = new Set();
   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
   const huelle = new Set(start);
-  for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) huelleVon(d, info, huelle);
+  const ohne = (d) => huelleOhne.some((o) => norm(d).endsWith(o));   // I104b : vide sous AUS
+  for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) if (!ohne(d)) huelleVon(d, info, huelle);
   for (const h of huelleDazu) for (const id of ids) if (norm(id).endsWith(h)) huelleVon(id, info, huelle);
   // geteilt-ma (PR-ma-l-04) : hors Hülle, src seulement, un module de la Hülle statique d'un écran MA qui est partagé
   // — par ≥ 2 écrans MA, importé aussi hors de ces écrans, ou chargé aussi par import() —, plus les écrans de MA_EIGEN eux-mêmes. Le compte
@@ -135,16 +144,18 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
-export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
+export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN, huelleOhne } = {}) {
   let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
+  const ohnePontAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_HUELLE_OHNE_PONT_1219 === "an";   // I104b, lu ICI comme exportAn
+  const ohneListe = huelleOhne || (ohnePontAn ? HUELLE_OHNE : []);
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
     buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
-      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen);
+      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, ohneListe);
     },
   };
   // FIX-VITESSE 1216 (audit 3 C1 ①, point 3) — interrupteur de BUILD `perf:vendor_export_1216`, AUS par défaut :
