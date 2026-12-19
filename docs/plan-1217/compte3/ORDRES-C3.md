@@ -236,3 +236,6 @@ Rapport par banc dans MESSAGES-C3.
 ## 13:45Z 19.12 — ordre n°26 : train-essai 4
 - L essai avance chez B2 (Sonnet, compte 2) : PLANSPIEL 7da7d5fbde, puis fusion prod→essai de SELBST (fce39f50ca), puis C 1219e (682149c094), puis prod 1aa1542ff2. Résultat attendu vers 14:15Z.
 - **K-TRAIN** : avant le PRÊT du train-essai 4, fusionne la NOUVELLE tête de l essai annoncée par B2 (merge, pas de rebase) et résous TOI-MÊME les conflits (preuves-lignes-1219.test.js de te3 en conflit de fond chez B2). B2 ne pose que des trains déjà fusionnés sur sa tête. Manifeste = essai, fichenIndex = union (sans script).
+
+## 13:46Z 19.12 — complément ordre n°22 (K-PLANSPIEL-SAEUBERN)
+- Reprendre le WIP de P : reprise/p-saeubern-spaet-1219 @1cf5968ca9 (base prod 1aa1542ff2), relais docs/plan-1217/relais/P-SAEUBERN-SPAET-1219.md. Cause prouvée : lesen/fiche.js l.64/l.405 → ficheSaeubern 550 ms CPU au boot (×4). Reste : mesure d ouverture Planspiel AUS/AN, banc AUS=octet / AN=deep-equal, fiche, fichenIndex = union À LA MAIN (pas de script), bancs sous wache stricte UTC+Berlin, build factice, PRÊT. Base PROD → hotfix prod.
