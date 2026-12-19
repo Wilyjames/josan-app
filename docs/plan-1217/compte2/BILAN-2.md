@@ -1,7 +1,7 @@
 # BILAN 2 — concept V2 vers « getestet » (lot I167, COMPTE 2, 2026-12-19)
 
 > Docs seuls. Base : bilan 1 `reprise/c2-bilan-getestet-1219` @ `a3ae32a77e` (I154b). Tête mesurée : `reprise/pose-1218-n-essai` @ `98a0ca6b22`. Prod : `1ec2cda549` (hotfix7b).
-> Livraisons lues : `docs/plan-1217/compte2/PRETS.md` (05:40 → 07:26 UTC), `LIVRAISON-COMPLETE.md` §A-quattuordecies et suivants, `compte2/REPONSES.md` (COORD jusqu'à 07:02Z), `B-21.md` (`reprise/c2-b21-1219` @ `a323c31add`), `PROD-18.md` (`reprise/c2-prod-18-1219` @ `352919c37f`), `audit/ECHT-R-SERIE.md`, `rouges-8/RAPPORT-I158e.md`, `echt-13-19/RAPPORT-I158c.md`, `besoins/I149e/LISEZ-MOI.md`, `docs/plan-1217/PROD-SHA`.
+> Livraisons lues : `docs/plan-1217/compte2/PRETS.md` (05:40 → 07:29 UTC), `LIVRAISON-COMPLETE.md` §A-quattuordecies et suivants, `compte2/REPONSES.md` (COORD jusqu'à 07:02Z), `B-21.md` (`reprise/c2-b21-1219` @ `a323c31add`), `PROD-18.md` (`reprise/c2-prod-18-1219` @ `352919c37f`), `audit/ECHT-R-SERIE.md`, `rouges-8/RAPPORT-I158e.md`, `echt-13-19/RAPPORT-I158c.md`, `besoins/I149e/LISEZ-MOI.md`, `docs/plan-1217/PROD-SHA`.
 
 ## Statuts
 
@@ -19,9 +19,9 @@ Le statut VERT-PAS-EN-PROD du bilan 1 disparaît : chaque ligne passe en GETESTE
 |---|---|---|
 | GETESTET | **3** | 14 |
 | GETESTET-PRÊT | **103** | — |
-| VERT-SUR-KOPIE | **25** | 94 |
-| ROUGE | **2** | 35 |
-| BESOIN C1 | **28** | — |
+| VERT-SUR-KOPIE | **22** | 94 |
+| ROUGE | **0** | 35 |
+| BESOIN C1 | **33** | — |
 | VERT-PAS-EN-PROD | — | 18 |
 | **Total** | **161** | 161 |
 
@@ -109,14 +109,14 @@ Pourquoi GETESTET baisse (14 → 3) : depuis l'incident « Kopie » (06:02Z), le
 | **§7.8** Logement, matériel et mobilité sur le même calendrier | GETESTET | **GETESTET-PRÊT** | reprise/pose-1218-n-essai @ 98a0ca6b22 · nachweis-ecran-1219.test.jsx 9/9 (vraies données, rejoués UTC+Berlin) | C1 : allumage de `concept:v2_ressourcen_1219` (ALLUMER) |
 | **§7.9** Le justificatif de faisabilité remis à la Disposition | GETESTET | **GETESTET-PRÊT** | reprise/pose-1218-n-essai @ 98a0ca6b22 · nachweis-ecran-1219.test.jsx 9/9 (vraies données, rejoués UTC+Berlin) | C1 : allumage de `concept:v2_ressourcen_1219` (ALLUMER) |
 
-### 8 — Arbitrage — GETESTET-PRÊT 2 · VERT-SUR-KOPIE 3
+### 8 — Arbitrage — GETESTET-PRÊT 2 · BESOIN C1 3
 
 | Exigence | Bilan 1 | **Bilan 2** | Preuve (branche @ sha · banc) | Qui maintenant |
 |---|---|---|---|---|
-| **§8.1** Partir du résultat recherché | ROUGE | **VERT-SUR-KOPIE** | reprise/pose-1218-n-essai @ 98a0ca6b22 · bancs verts (ergebnis, zwilling-suite, aus-octet, inverse-reel, rahmen rejoués) ; clé concept:v2_fristen_fragil_1219 BLEIBEN AUS (pas de vraies données Fristen, B-21) | I150i (Fristen) |
+| **§8.1** Partir du résultat recherché | ROUGE | **BESOIN C1** | reprise/c2-seul-fristen-echt-1219 @ 13b8598e52 (I150i, pas encore dans l'essai) · fristen-echt 10/10 + fristen-8-3-8-4 11/11 UTC+Berlin (clé AUS concept:v2_fristen_echt_1219) ; concept:v2_fristen_fragil_1219 RESTE AUS | Chef : décision fristen_fragil ; I150i |
 | **§8.2** Ordre recommandé pour l’arbitrage | ROUGE | **GETESTET-PRÊT** | reprise/pose-1218-n-essai @ 98a0ca6b22 · ergebnis-1218.test.jsx 5/5 (vraies données, rejoués UTC+Berlin) | C1 : allumage de `concept:v2_abwaegung_rang_1219`, `concept:v2_ecran_choix_1219`, `concept:v2_inverse_1219` (ALLUMER) ; sans verdict : `concept:v2_zwilling_suite_1218` |
-| **§8.3** Mesurer la fragilité | VERT-PAS-EN-PROD | **VERT-SUR-KOPIE** | reprise/pose-1218-n-essai @ 98a0ca6b22 · fristen-8-3-8-4 vert ; clé concept:v2_fristen_fragil_1219 BLEIBEN AUS (« Fristen noch nicht angeschlossen », B-21) | I150i (Fristen) |
-| **§8.4** Protéger les options qui vont expirer | VERT-PAS-EN-PROD | **VERT-SUR-KOPIE** | reprise/pose-1218-n-essai @ 98a0ca6b22 · fristen-8-3-8-4 vert ; clé concept:v2_fristen_fragil_1219 BLEIBEN AUS (« Fristen noch nicht angeschlossen », B-21) | I150i (Fristen) |
+| **§8.3** Mesurer la fragilité | VERT-PAS-EN-PROD | **BESOIN C1** | reprise/c2-seul-fristen-echt-1219 @ 13b8598e52 (I150i, pas encore dans l'essai) · fristen-echt 10/10 + fristen-8-3-8-4 11/11 UTC+Berlin (clé AUS concept:v2_fristen_echt_1219) ; concept:v2_fristen_fragil_1219 RESTE AUS | Chef : décision fristen_fragil ; I150i |
+| **§8.4** Protéger les options qui vont expirer | VERT-PAS-EN-PROD | **BESOIN C1** | reprise/c2-seul-fristen-echt-1219 @ 13b8598e52 (I150i, pas encore dans l'essai) · fristen-echt 10/10 + fristen-8-3-8-4 11/11 UTC+Berlin (clé AUS concept:v2_fristen_echt_1219) ; concept:v2_fristen_fragil_1219 RESTE AUS | Chef : décision fristen_fragil ; I150i |
 | **§8.5** Un niveau stratégique pour la direction | VERT-SUR-KOPIE | **GETESTET-PRÊT** | reprise/pose-1218-n-essai @ 98a0ca6b22 · inverse-reel-1219.test.jsx 20/20 (vraies données, rejoués UTC+Berlin) | C1 : allumage de `concept:v2_inverse_1219`, `concept:v2_inverse_reel_1219` (ALLUMER) ; sans verdict : `concept:v2_zwilling_echt_1218`, `fix:v2_wochen_montag_1218` |
 
 ### 9 — Crise — GETESTET-PRÊT 4 · VERT-SUR-KOPIE 1 · BESOIN C1 1
@@ -226,7 +226,7 @@ Pourquoi GETESTET baisse (14 → 3) : depuis l'incident « Kopie » (06:02Z), le
 | **§19.2** Glossaire de travail | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-echt-13-19-1219 @ cca9e0d3b4, dans l'essai · glossar-echt-19-2 (le glossaire est une constante) | V2-RACCORD : fix:v2_glossar_leer_1219 (reprise/raccord-c1-i162-i158c-1219) |
 | **§19.3** Décision de lancement recommandée | VERT-SUR-KOPIE | **GETESTET-PRÊT** | reprise/c2-seul-echt-13-19-1219 @ cca9e0d3b4, dans l'essai · ausfuehrung-echt-17-1-19-3 (+ fix:ausfuehrung_anzeige_1219, V2-RACCORD) | C1 : allumage |
 
-### Cas numérotés E1–E6, H1–H2, R01–R60 (§3.3, §3.4, §18.1–18.4) — GETESTET 3 · GETESTET-PRÊT 36 · VERT-SUR-KOPIE 5 · ROUGE 2 · BESOIN C1 22
+### Cas numérotés E1–E6, H1–H2, R01–R60 (§3.3, §3.4, §18.1–18.4) — GETESTET 3 · GETESTET-PRÊT 36 · VERT-SUR-KOPIE 5 · BESOIN C1 24
 
 | Exigence | Bilan 1 | **Bilan 2** | Preuve (branche @ sha · banc) | Qui maintenant |
 |---|---|---|---|---|
@@ -246,7 +246,7 @@ Pourquoi GETESTET baisse (14 → 3) : depuis l'incident « Kopie » (06:02Z), le
 | **R06** §18.1 · 4 personnes × 5 nuits, 1 nuitée prouvée | VERT-SUR-KOPIE | **GETESTET-PRÊT** | reprise/c2-seul-r33-echt-1219 @ 67bac470d0 (pas encore dans l'essai) · echt-r33-i160d-1219 32/32 (lauf()+sicht.js, Kopie forcée → rouge) ; recette 24/24 sur la tête | C1 : pose + allumage — I160d |
 | **R07** §18.1 · 90 nuits à 50 € pour une personne | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-r33-echt-1219 @ 67bac470d0 (pas encore dans l'essai) · CAUSE : le lecteur réel ne porte ni séjour multi-nuits ni prix (aucun montant inventé) | C1 : séjour arrivée/départ — I160d |
 | **R08** §18.1 · Deux sites, même véhicule ou même article | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-r33-echt-1219 @ 67bac470d0 (pas encore dans l'essai) · ECHT partiel (écart du chemin réel, audit/R33-ECHT.md) | C1 (ereignisse.js / echt.js / double véhicule, liste I160d) — I160d |
-| **R09** §18.1 · Un conducteur quitte le groupe | VERT-SUR-KOPIE | **ROUGE** | reprise/c2-seul-r33-echt-1219 @ 67bac470d0 (pas encore dans l'essai) · écart sur vraies données : passagers non retrouvés quand le conducteur part, permis jamais lu (fuehrerscheine absent de lauf, echt.js:62) | C1 (echt.js) — I160d |
+| **R09** §18.1 · Un conducteur quitte le groupe | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-r33-echt-1219 @ 67bac470d0 (pas encore dans l'essai) · écart réel (permis jamais lu, passagers perdus) ; correctif prouvé reprise/c2-seul-r22-r09-1219 @ 1b6d1aced3 (docs, patchs C1) : clé AUS fix:v2_fahrer_echt_1219, echt-r33 40/40 UTC+Berlin avec les patchs | C1 : appliquer I160e patchs 1, 2, 4 (zone v2/anschluss) — I160d/e |
 | **R10** §18.1 · Lit et matériel indisponibles sur une équipe de 16 h | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-repli-22-1219 @ aa23e93b63 (pas encore dans l'essai) · non faisable sans porte neuve | C1 : porte neuve — I166 |
 | **R11** §18.1 · Homonymes, deux lots de même nom, bloc dupliqué | GETESTET | **GETESTET-PRÊT** | reprise/pose-1218-n-essai @ 98a0ca6b22 · lesen.test.js 8/8, lesen.test.js 13/13, pilot-profil-1219.test.js 27/27 (vraies données, rejoués UTC+Berlin) | C1 : pose en prod (clés déjà AN ; code/bancs pas encore dans 1ec2cda549) |
 | **R12** §18.1 · P0, P1, P2 du ch. 09 | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-repli-22-1219 @ aa23e93b63 (pas encore dans l'essai) · PAIE : non ouvert | C1 (paie) — I166 |
@@ -259,7 +259,7 @@ Pourquoi GETESTET baisse (14 → 3) : depuis l'incident « Kopie » (06:02Z), le
 | **R19** §18.2 · Lit 55 € → 70 € après accord | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-repli-22-1219 @ aa23e93b63 (pas encore dans l'essai) · non faisable sans porte neuve (+ prix de lit = montant de paie ?) | C1 : porte neuve — I166 |
 | **R20** §18.2 · Navigateur fermé, reprise ailleurs | GETESTET | **GETESTET-PRÊT** | reprise/pose-1218-n-essai @ 98a0ca6b22 · beweis.test.js 17/17 (vraies données, rejoués UTC+Berlin) | C1 : pose en prod (clés déjà AN ; code/bancs pas encore dans 1ec2cda549) |
 | **R21** §18.2 · Hebel starten sans changement puis confirmations spontanées | GETESTET | **GETESTET** | prod 1ec2cda549 : clés AN ; bancs rejoués sur la prod, UTC+Berlin : beweis 17/17, dossier/lesen 8/8, wirkung 9/9, sechs-versuche 28/28, recette 23/23, betten-kosten 9/9, r-c-ressourcen 35/35 | — |
-| **R22** §18.2 · Un incident produit un fait, une chaîne et un rappel | VERT-SUR-KOPIE | **ROUGE** | reprise/c2-seul-r33-echt-1219 @ 67bac470d0 (pas encore dans l'essai) · écart sur vraies données : 1 panne → 2 dossiers + 2 signaux (ereignisse.js:156, clé = Schicht) | C1 (ereignisse.js:156) — I160d |
+| **R22** §18.2 · Un incident produit un fait, une chaîne et un rappel | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-r33-echt-1219 @ 67bac470d0 (pas encore dans l'essai) · écart réel (1 panne → 2 dossiers) ; correctif prouvé reprise/c2-seul-r22-r09-1219 @ 1b6d1aced3 (docs, patchs C1) : clé AUS fix:v2_panne_je_fahrzeug_1219, echt-r33 40/40 avec les patchs | C1 : appliquer I160e (ereignisse.js:156), allumer avec signal_domaenen — I160d/e |
 | **R23** §18.2 · Une source expire ou cesse de publier | VERT-SUR-KOPIE | **BESOIN C1** | reprise/c2-seul-echt-r-serie-1219 @ c5cf7d84c2, dans l'essai · r23 5/5 avec patch besoins/I161/01 (QuellenBand.jsx:86 sans jetzt) | C1 : poser I161/01 |
 | **R24** §18.2 · LN accepté corrigé après clôture | GETESTET | **GETESTET** | prod 1ec2cda549 : clés AN ; bancs rejoués sur la prod, UTC+Berlin : beweis 17/17, dossier/lesen 8/8, wirkung 9/9, sechs-versuche 28/28, recette 23/23, betten-kosten 9/9, r-c-ressourcen 35/35 | — |
 | **R25** §18.2 · Facture multi-vacations puis avoir | VERT-SUR-KOPIE | **GETESTET-PRÊT** | reprise/c2-seul-echt-r-serie-1219 @ c5cf7d84c2, dans l'essai · echt-r25 10/10 (lecteur rechnungenEcht.js, clé concept:v2_rechnungen_echt_1219 AUS) | Chef : la clé ne s'allume pas sans décision (Projekte + argent) ; C1 : hôte de l'écran |
@@ -312,8 +312,8 @@ Pourquoi GETESTET baisse (14 → 3) : depuis l'incident « Kopie » (06:02Z), le
 | 6 | M | Patchs / décisions C1 déjà prêts : I164 (6 patchs, §5.5 §7.7), I161/01 QuellenBand (R23), décision §9.5 (journal réel ou « exercice seulement »), §12.3 « liste vide ≠ nicht gelesen », §19.2 glossaire (V2-RACCORD fix:v2_glossar_leer_1219), hôte des écrans RechnungenEcht / Repli22Echt | C1 | §5.5, §7.7, R23, §9.5, §12.3, §19.2, R15, R16, R17, R25, R35 |
 | 7 | M | Décisions du Chef : `concept:v2_events_factures_1219` (Rechnung / Auftrag geändert) et `concept:v2_rechnungen_echt_1219` (paiements lus) — Projekte + argent | Chef via C1 | §12.1, R25 |
 | 8 | M–L | Écrire un banc sur vraies données (echte_daten AN, lecteur réel, scènes réel / « nicht gelesen » / Kopie forcée → rouge) pour les VERT-SUR-KOPIE sans fenêtre | C2 (lot à ouvrir) | 18 : §1.1, §1.2, §1.4, §2.3, §4.2, §6.2, §6.3, §6.4, §6.6, §6.7, §7.1, §12.2, §14.1, §14.2, §14.4, R05, R34, R59 |
-| 9 | L | Recette R33, écarts du chemin réel trouvés par I160d (`67bac470d0`, audit/R33-ECHT.md) : ereignisse.js:156 (R22, R26), fuehrerscheine absent de lauf (R09), séjour multi-nuits et prix (H2, R07, R60), double véhicule (R08), poste perdu (R01), restitution (R49), Vertretung (R29) | C1 (zones echt.js / ereignisse.js) ; I160d | R01, R07, R08, R09, R22, R26, R29, R49, R60, H2 |
-| 10 | L | Fristen : brancher les vraies échéances avant d'allumer `concept:v2_fristen_fragil_1219` (BLEIBEN AUS, B-21) | I150i | §8.1, §8.3, §8.4 |
+| 9 | L | Recette R33, écarts du chemin réel trouvés par I160d (`67bac470d0`, audit/R33-ECHT.md) : ereignisse.js:156 (R22, R26), fuehrerscheine absent de lauf (R09), séjour multi-nuits et prix (H2, R07, R60), double véhicule (R08), poste perdu (R01), restitution (R49), Vertretung (R29) | C1 (zones echt.js / ereignisse.js) ; I160d | R01, R07, R08, R09, R22, R26, R29, R49, R60, H2 (R09 et R22 : patchs C1 prouvés, I160e `1b6d1aced3`) |
+| 10 | M | Fristen : vraies échéances branchées par I150i `13b8598e52` (concept:v2_fristen_echt_1219 AUS) ; reste la décision du Chef sur `concept:v2_fristen_fragil_1219` (RESTE AUS) | Chef via C1 ; I150i | §8.1, §8.3, §8.4 |
 | 11 | L | Lecteurs réels encore absents (repli Kopie prouvé) | I161 | R45, R58 ; R44 (exposition), R51 (après I161b/01) |
 | 12 | L / hors C2 | Paie (intouchable pour le compte 2) ou porte neuve | C1 (I166 / I161 ont relevé) | E5, R12, R13, R27, R53, R54 (paie) ; E4, R10, R19, R28, R36 (porte neuve) |
 | 13 | ? | §13.4 : aucune source de prévision dans l'app | COORD | §13.4 |
@@ -384,6 +384,8 @@ Les 6 moteurs 1216 (I148f) : les clés concept:v2_*_1216 sont AN en prod depuis 
 | reprise/c2-seul-i161e-1219 | e810b64385 = | non |
 | reprise/c2-seul-moteurs-1216-prod-1219 | f29f061004 = | non |
 | reprise/c2-seul-moteurs-1216-tete-1219 | 83d694ba82 = | non |
+| reprise/c2-seul-r22-r09-1219 | 1b6d1aced3 = | non |
+| reprise/c2-seul-fristen-echt-1219 | 13b8598e52 = | non |
 
 ## Annexe C — branches NON comptées (REMPLACÉES ou ABANDONNÉES dans PRETS / REPONSES)
 
