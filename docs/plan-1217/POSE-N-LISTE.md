@@ -130,3 +130,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 117 | raccord-heute-zuerst-paie (HeuteZuerst lit les profils par lib/akteurKarte, plus de fixProfileSicht1216) | fab3d265e3 | RACCORD | base f07082ce10 ; DÉBLOQUE #104 |
 | 118 | raccord-rouges-base-n2 (zeit V2_HOSTS + app-kopplung base R7) | 17037b8945 | RACCORD | base e19e77461b ; bancs seuls |
 | 119 | c-fermeture-2 (A49 4 groupes, A50, A46 Preis nicht gelesen, A48 préférences nicht gelesen) | 4c66524113 | C | base 712e099b4b ; clé fix:v2_fermeture_1219 |
+| PROD 02:28 | reprise/pose-1219-wenn = cff1236f3d + PLANSPIEL-2 c9992ec3b3 (« Wenn? » 390) | c9992ec3b3 | COORD | build factice rc 0 (0 vrai hôte), staging puis prod, bundle index-BB3Y_N-V.js servi, smoke |
