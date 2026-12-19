@@ -87,4 +87,16 @@ Méthode : le script relève chaque référence `fichier.ext:N`, `:N-M` et `, :N
 | AUDIT-13:54, AUDIT-18-20:102 | `zeit.test.js:201` | `:202` | « 13.5 / R55 » |
 | AUDIT-14-15:99 | `ausfuehrung/wirkung.js:56-67` | `:41-52` | `export function tauschStand` (NIVEAUX et aktionUndErgebnis partis dans `kern/vertrag.js`, 7d2cd7fc6b) |
 
+## Recalage sur l'essai 2b0364e542 (C3 · K-R55-ANCRES, 19.12)
+
+`zeit.test.js` a pris 10 lignes au-dessus des sections 13.x (garde de paie de la pose n, 9b5fb068a3 / 44dfc51f47) ;
+`juges/index.js` n'est plus qu'une réexportation (33fa27ea16 : le code est dans `juges/richter.js`).
+
+| rapport:ligne | avant (tête n) | essai 2b0364e542 | motif contrôlé |
+|---|---|---|---|
+| AUDIT-13:11 | `zeit.test.js:167-213` | `:177-223` | `it("13.1` … `it("13.6` |
+| AUDIT-13:34 | `zeit.test.js:172` | `:182` | `it("13.2` |
+| AUDIT-13:54, AUDIT-18-20:102 | `zeit.test.js:202` | `:212` | « 13.5 / R55 » |
+| SICHT-MA:95 | `v2/anschluss/juges/index.js:87` | `v2/anschluss/juges/richter.js:78` | `export function abwesendAm` |
+
 Hors balayage, ajoutés : `COMPAT-IOS.md` et `COMPAT-IOS-ROH.md` (QUELLEN, 8c114b5dda, compte 1). Leurs renvois pointent dans `node_modules/`, hors du dépôt : c'est un faux positif nommé.

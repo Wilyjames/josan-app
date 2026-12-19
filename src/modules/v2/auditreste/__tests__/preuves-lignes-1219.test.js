@@ -55,19 +55,21 @@ const PREUVES = [
   ["AUDIT-18-20.md", "sechs-versuche.test.js:190", "l0/__tests__/sechs-versuche.test.js", 190, "(R46–R47)"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:205", "l0/__tests__/sechs-versuche.test.js", 205, "② L0 R46"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:212", "l0/__tests__/sechs-versuche.test.js", 212, "② L0 R47"],
-  ["AUDIT-18-20.md", "zeit.test.js:202", "zeit/__tests__/zeit.test.js", 202, "13.5 / R55"],   // tête n 492ef8c0d9 : +1 ligne (I138b)
+  ["AUDIT-18-20.md", "zeit.test.js:212", "zeit/__tests__/zeit.test.js", 212, "13.5 / R55"],   // tête n 492ef8c0d9 : +1 ligne (I138b) ; essai 2b0364e542 : +10 (K-R55-ANCRES)
   // 2e passage : les 4 références hors des 16, puis le balayage de tous les rapports (AUDIT-00-01).
   ["AUDIT-08.md", "strategie.js:59", "ziel/strategie.js", 59, "NICHT_GEMESSEN"],
   ["AUDIT-14-15.md", "wiederaufnahme.js:38-54", "ausfuehrung/wiederaufnahme.js", 38, "export function teilStand"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:57", "l0/__tests__/sechs-versuche.test.js", 57, "(R01, R37–R39)"],
   ["AUDIT-18-20.md", "sechs-versuche.test.js:73", "l0/__tests__/sechs-versuche.test.js", 73, "② L0 R37"],
-  ["AUDIT-13.md", "zeit.test.js:167-213", "zeit/__tests__/zeit.test.js", 167, "it(\"13.1"],
-  ["AUDIT-13.md", "zeit.test.js:167-213", "zeit/__tests__/zeit.test.js", 213, "it(\"13.6"],
-  ["AUDIT-13.md", "zeit.test.js:172", "zeit/__tests__/zeit.test.js", 172, "it(\"13.2"],
-  ["AUDIT-13.md", "zeit.test.js:202", "zeit/__tests__/zeit.test.js", 202, "13.5 / R55"],
+  ["AUDIT-13.md", "zeit.test.js:177-223", "zeit/__tests__/zeit.test.js", 177, "it(\"13.1"],
+  ["AUDIT-13.md", "zeit.test.js:177-223", "zeit/__tests__/zeit.test.js", 223, "it(\"13.6"],
+  ["AUDIT-13.md", "zeit.test.js:182", "zeit/__tests__/zeit.test.js", 182, "it(\"13.2"],
+  ["AUDIT-13.md", "zeit.test.js:212", "zeit/__tests__/zeit.test.js", 212, "13.5 / R55"],
   // tête n 492ef8c0d9 (I138b) : NIVEAUX / aktionUndErgebnis partis dans kern/vertrag.js (7d2cd7fc6b) → tauschStand remonte de 15 lignes
   ["AUDIT-14-15.md", "wirkung.js:41-52", "ausfuehrung/wirkung.js", 41, "export function tauschStand"],
   ["AUDIT-00-01.md", "ziel/gewinn.js:24-46", "ziel/gewinn.js", 24, "export function gewinnRechnen"],
+  // C3 · K-R55-ANCRES (essai 2b0364e542) : juges/index.js n'est plus qu'une réexportation (33fa27ea16), le code est dans richter.js
+  ["SICHT-MA.md", "`v2/anschluss/juges/richter.js:78`", "anschluss/juges/richter.js", 78, "export function abwesendAm"],
 ];
 
 describe("concept 8.5 · 14.3 · 14.4 · 18 — preuves fichier:ligne recalées sur la tête de l'intégration", () => {
@@ -86,8 +88,9 @@ describe("concept 8.5 · 14.3 · 14.4 · 18 — preuves fichier:ligne recalées 
       "AUDIT-08.md": ["strategie.js:81-132", "strategie.js:88`", "strategie.js:94`", "strategie.js:122"],
       "AUDIT-14-15.md": ["wirkung.js:56-67", "ausfuehren.js:92-155", "ausfuehren.js:116-125", "ausfuehren.js:142", "wiederaufnahme.js:183-188", "wiederaufnahme.js:230-239", "wiederaufnahme.js:191-196", "wiederaufnahme.js:203-219"],
       "AUDIT-00-01.md": ["gewinn.js:24-49"],
-      "AUDIT-13.md": ["zeit.test.js:163-207", "zeit.test.js:168", "zeit.test.js:197", "zeit.test.js:166-212", "zeit.test.js:171`", "zeit.test.js:201`"],
-      "AUDIT-18-20.md": ["sechs-versuche.test.js:56", "sechs-versuche.test.js:72", "sechs-versuche.test.js:124", "sechs-versuche.test.js:76", "sechs-versuche.test.js:85", "sechs-versuche.test.js:99", "sechs-versuche.test.js:156", "sechs-versuche.test.js:175", "sechs-versuche.test.js:188", "sechs-versuche.test.js:203", "sechs-versuche.test.js:210", "zeit.test.js:197"],
+      "AUDIT-13.md": ["zeit.test.js:163-207", "zeit.test.js:168", "zeit.test.js:197", "zeit.test.js:166-212", "zeit.test.js:171`", "zeit.test.js:201`", "zeit.test.js:167-213", "zeit.test.js:172`", "zeit.test.js:202`"],
+      "AUDIT-18-20.md": ["sechs-versuche.test.js:56", "sechs-versuche.test.js:72", "sechs-versuche.test.js:124", "sechs-versuche.test.js:76", "sechs-versuche.test.js:85", "sechs-versuche.test.js:99", "sechs-versuche.test.js:156", "sechs-versuche.test.js:175", "sechs-versuche.test.js:188", "sechs-versuche.test.js:203", "sechs-versuche.test.js:210", "zeit.test.js:197", "zeit.test.js:202 "],
+      "SICHT-MA.md": ["juges/index.js:87"],   // C3 · K-R55-ANCRES
     };
     for (const [bericht, liste] of Object.entries(alt)) {
       const t = fs.readFileSync(path.join(AUDIT, bericht), "utf8");
