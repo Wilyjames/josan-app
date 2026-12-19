@@ -346,7 +346,7 @@ describe("pureté, paie, AUS", () => {
     // V2 F16 (c2-chat-ereignis cc0e8ad3db + c2-relecture 9e4af07e67) : zwilling:chat_ereignis_1219 — AUS : useChatEreignisse ne calcule ni n'émet
     // rien ; einmalTorSetzen ne fait que poser la porte (jamais appelée). Banc : chiffres-einsatz-1215 ② (useC2Quellen = base hors F16, clé fausse).
     "src/hooks/useC2Quellen.js": ["ansicht/kanal/chatHost.js"],   // relais de v2/kanal/chatEreignis.js et v2/kanal/einmal.js
-    "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"],   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
+    "src/lib/rechte.js": ["kern/appTor.js"], "src/lib/fixProfileSicht1216.js": ["kern/appTor.js"], "src/lib/vernetzung/ausfuehren.js": ["kern/appTor.js"], "src/modules/bestaetigung/repository.js": ["kern/appTor.js"],   /* I161b : la porte de confirmation chargée, déposée comme résultat */   /* A61 (DOSSIER) : les gestes déposés ; aucune lecture */   // A61 (2) pilot : hatRecht / meineProfile déposés ; porte vide → fermé ([], false)   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];

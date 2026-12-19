@@ -30,7 +30,7 @@ const funk = (imLager, jeBaustelle = {}) => [{ id: "F", name: "Funkgerät", imLa
 // A61 (QUELLEN, 19.12) · R33 : les modules de l'app qui se DÉPOSENT dans la porte V2 (kern/appTor.js, aucun import, aucun calcul).
 // Exception NOMMÉE, chemins exacts ; leur SEUL import V2 doit être exactement « { appTorSetzen } » de kern/appTor.js (même règle que
 // DEPOSANTS de lot6-konvergenz, DOSSIER). Clés AUS : le dépôt écrit une entrée dans un objet que personne ne lit → aucun geste V2.
-const R33_DEPOSANTS = ["src/supabase.js", "src/components/FaulerBildschirm.jsx", "src/lib/rechte.js", "src/lib/fixProfileSicht1216.js", "src/lib/vernetzung/ausfuehren.js"];   // ausfuehren.js : DOSSIER (#218, vernetzungGesten)
+const R33_DEPOSANTS = ["src/supabase.js", "src/components/FaulerBildschirm.jsx", "src/lib/rechte.js", "src/lib/fixProfileSicht1216.js", "src/lib/vernetzung/ausfuehren.js", "src/modules/bestaetigung/repository.js"];   // ausfuehren.js : DOSSIER (#218, vernetzungGesten) ; repository.js : I161b (bestaetigungsTorGeladen)
 const r33NurTor = (t, zeilen) => { const z = zeilen(t); const alle = t.match(/from\s+["'][^"']*\/v2\/[^"']*["']/g) || [];
   return z.length === 1 && alle.length === 1 && /^import\s*\{\s*appTorSetzen\s*\}\s*from\s+["'](\.\/|(\.\.\/)+)modules\/v2\/kern\/appTor\.js["']$/.test(z[0]); };
 const r33Deposant = (p) => R33_DEPOSANTS.some((d) => p === join(WURZEL, d)) &&
@@ -165,7 +165,7 @@ describe("§18.3 · expérience et droits", () => {
     // A61 (QUELLEN/DOSSIER, 19.12) : la PORTE kern/appTor.js (aucun import, 35 lignes) est remplie par l'app. Ces hôtes n'en
     //  importent QUE `appTorSetzen` (ils déposent ; seule la V2 lit) : liste EXACTE, mot pour mot — un hôte de plus, un autre
     //  symbole, un autre fichier de kern/ressourcen/propagation/recette → rouge (vérité établie par V2-RECETTE, COORD 05:52Z).
-    const APP_TOR = ["src/components/FaulerBildschirm.jsx", "src/lib/fixProfileSicht1216.js", "src/lib/rechte.js", "src/lib/vernetzung/ausfuehren.js", "src/supabase.js"];
+    const APP_TOR = ["src/components/FaulerBildschirm.jsx", "src/lib/fixProfileSicht1216.js", "src/lib/rechte.js", "src/lib/vernetzung/ausfuehren.js", "src/modules/bestaetigung/repository.js", "src/supabase.js"];   // I161b : + repository.js
     const v2Von = (p) => (readFileSync(p, "utf8").match(/import\s*(?:\{[^}]*\}|[\w$*\s,]+)\s*from\s+["'][^"']*\/v2\/(?:kern|ressourcen|propagation|recette)[^"']*["']/g) || []).map((x) => x.replace(/\s+/g, " ").replace(/from "[^"]*\/v2\//, 'from "…/v2/'));
     const rel = (p) => p.slice(join(WURZEL, "src").length - "src".length);
     const torHost = (p) => APP_TOR.includes(rel(p)) && JSON.stringify(v2Von(p)) === JSON.stringify(['import { appTorSetzen } from "…/v2/kern/appTor.js"']);
