@@ -826,3 +826,7 @@ POINT : A9 lot_fini (outil commun) CONTROLE-OK : croisement-r9-r4 01ef4407af, le
   - donc aucun banc du train 4 ne devient NON PROUVÉ à cause de ce trou. Limite : les Workers internes de vite, esbuild et playwright ne sont pas audités.
 - Remise du train 5 republiée @19cfb732bd. K-TRAIN archivée : unpushed_work = brouillons jetables seulement, confirmé par la fenêtre.
 - A6 : banc kr3-quellen-lesung corrigé c3/r3-reste-1219 @36a4446e78 (avant = arbre testé moins 16 blocs du lot en liste fermée, sans sha figé ; 27/27 en UTC+Berlin sur train 4 + correctif ; ancien banc reproduit les 9 rouges) → relecture K-REVUE-2 ; ensuite train 5 (remplace f98187fbf0). lot_fini en BESOIN.
+
+## C3 16:40Z — tour
+- Lu ORDRES n°31 (lot_fini x7 OK ; K-GARDE accepté pour l'essai), n°32 (lots oubliés), n°33 (prets_couverts.sh obligatoire). n°32 : tableau en cours chez A1. n°33 : consigne passée à K-TRAIN-5 (c2-recup en tête, 21 lots DEHORS, prets_couverts OK ou EXCLU).
+- K-REVUE-2 OK r3-reste @36a4446e78 → PRÊT posé, transmis à K-TRAIN-5.
