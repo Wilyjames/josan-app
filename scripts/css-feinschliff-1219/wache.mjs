@@ -35,8 +35,8 @@ function melden(p) {
   try { appendRoh(JOURNAL, `${process.pid}\t${pfadText(p)}\t${(new Error().stack || "").split("\n").slice(2, 14).join(" | ")}\n`); } catch { /* journal indisponible */ }
   const e = new Error("wache: refus (paie)"); e.code = "EACCES"; return e;
 }
-const SYNC = ["readFileSync", "openSync", "createReadStream"];   // lecture / ouverture de FICHIER (les listes de dossiers et stat ne lisent aucun contenu)
-const ASYNC = ["readFile", "open"];
+const SYNC = ["readFileSync", "openSync", "createReadStream", "readdirSync", "opendirSync"];   // lecture / ouverture de fichier ; liste d'un DOSSIER dont le chemin porte « lohn » (règle 18:33Z) — refus entier, jamais de filtrage des entrées d'un dossier neutre
+const ASYNC = ["readFile", "open", "readdir", "opendir"];
 for (const n of SYNC) {
   const orig = fs[n]; if (typeof orig !== "function") continue;
   fs[n] = function (p, ...r) { if (verboten(p)) { const e = melden(p); throw e; } return orig.call(this, p, ...r); };
@@ -47,7 +47,7 @@ for (const n of ASYNC) {
   fs[n] = function (p, ...r) { if (verboten(p)) { const e = melden(p); const cb = r[r.length - 1]; if (typeof cb === "function") { process.nextTick(cb, e); return; } throw e; } return orig.call(this, p, ...r); };
   if (orig.native) fs[n].native = orig.native;
 }
-for (const n of ["readFile", "open"]) {
+for (const n of ["readFile", "open", "readdir", "opendir"]) {
   const orig = fsp[n]; if (typeof orig !== "function") continue;
   fsp[n] = function (p, ...r) { if (verboten(p)) return Promise.reject(melden(p)); return orig.call(this, p, ...r); };
 }

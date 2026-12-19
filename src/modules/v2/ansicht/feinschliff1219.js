@@ -36,8 +36,8 @@ export const FEIN_CSS = [
   ".v2e .v2e-karte>details{margin-inline:-1.25rem;padding-inline:1.25rem}",
   // D9 — barre du haut vide sur Mein digitaler Zwilling et Digitaler Zwilling (le libellé manque dans App.jsx, épinglé) : le titre
   //   de l'écran, repéré par l'entrée de menu active (.on, menu latéral et barre du bas).
-  "body:is(:has(.v2mz-kopf),:has([data-view=mein_zwilling].on)) .shell .main>.mainbar>.mainbar-t[data-anker=schale-schirm-titel]:empty::before{content:\"Mein digitaler Zwilling\"}",
-  "body:has([data-view=tagesberichte_team].on) .shell .main>.mainbar>.mainbar-t[data-anker=schale-schirm-titel]:empty::before{content:\"Digitaler Zwilling\"}",
+  "body:is(:has(.v2mz-kopf),:has([data-view=mein_zwilling].on)) .shell .main>.mainbar>.mainbar-t[data-anker=schale-schirm-titel]:empty::before{content:\"Mein digitaler Zwilling\";width:auto;height:auto;background:none;box-shadow:none;border-radius:0}",
+  "body:has([data-view=tagesberichte_team].on) .shell .main>.mainbar>.mainbar-t[data-anker=schale-schirm-titel]:empty::before{content:\"Digitaler Zwilling\";width:auto;height:auto;background:none;box-shadow:none;border-radius:0}",
 ].join("");
 
 /** Le CSS à ajouter à V2Stil : vide si la clé n'est pas « an ». */
