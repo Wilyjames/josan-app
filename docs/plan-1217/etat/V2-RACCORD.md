@@ -260,6 +260,9 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   heute-zuerst 7/7) ; Z1-ZÉRO-OUBLI PRÊT reprise/raccord-z1-docs-bancs-1219 @80fd4872af + §A bis (bus b32005581d) : 16 z1/* jugés
   (7 dedans, 6 remplacées, 3 docs/bancs livrés, lohn-pruefung abandonnée).
 
+- 19.12 ~04:20 UTC : précédence §A-z1 écrite (bus 417ade3f99) ; ANCIENNES-BRANCHES PRÊT reprise/raccord-anciens-docs-1219 @765d260e4b
+  + §A-anciennes (bus af25f9f682) : 24 branches (9 dedans, 3 remplacées, 11 docs/outils livrés, coord/bus rien à livrer).
+
 ## PRÉSENT
 - Aucun lot en cours : attente COORD ; relecture de 4cf7d4cb31 sur la tête de pose quand B l'annonce posée.
 
