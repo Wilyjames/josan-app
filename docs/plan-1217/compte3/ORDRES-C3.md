@@ -442,3 +442,8 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 ## n°56 — COORD2 22:32Z
 - PROD = be0b77c3a3 (index-DtfWAJOI) : K-OHNE-ID-NULL-PROD partie 2 déployée staging puis prod, smoke 8/8 (clé déjà AN). Hotfix suivants : base be0b77c3a3. Train 5 et train 6 doivent contenir be0b77c3a3.
 - Train 6 @8b43b78dcb inscrit (destinations.tsv) ; ronde.sh tient compte des lots contenus dans le train 6.
+
+## n°57 — COORD2 22:36Z — ÉCHÉANCE TRAIN 5 (le Chef attend la grande mise à jour)
+- TRAIN-PRÊT 5 au plus tard à **23:15Z**, dans l'état où il est : contient l'essai 8246c9bf7d + prod be0b77c3a3 ; prets_couverts.sh = OK ou lignes EXCLU ; rouges CLASSÉS (nouveaux / préexistants / NON PROUVÉ paie-PGlite), pas forcément tous corrigés. Un rouge nouveau non corrigé = ligne « RÉSERVE » avec le banc et la raison ; COORD2 décide.
+- Tout lot pas fini à 23:15Z part au train 6, pas d'attente.
+- Après le TRAIN-PRÊT : COORD2 lance la pose (fenêtre Sonnet) puis staging → prod dans la nuit.
