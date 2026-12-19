@@ -24,6 +24,8 @@
 //  Contre-épreuve : une clé c2 à « an » (scène B) change au moins une empreinte (inverse_1219, ecran_krise_1217).
 //  Mitarbeiter (scènes A et B) : aucun montant en €, aucun motif d'absence (seulement « abwesend »), aucune ville, aucun
 //  autre nom que le sien (« MA-T »).
+//  Branche où un écran n'existe pas encore (prod 3da90656fb : pilot/pilotHost.jsx) : il n'est pas dans l'app, sa scène
+//  rend vide (`buehneFuerZweig`) ; seul le Pilot y a droit, et la référence l'attend vide (clé c2 pilot_1219 éteinte).
 //  Ce banc n'ouvre ni n'importe aucun fichier de paie.
 // ============================================================
 import fs from "node:fs";
@@ -149,6 +151,18 @@ window.__zeigen = (szene, karte, akteur) => {
 };
 `;
 
+/** Un écran absent de la branche (ex. pilot/pilotHost.jsx sur la prod 3da90656fb) n'est pas dans l'app : il ne montre
+ *  rien. Son import devient un composant vide (« () => null ») ; la liste est rendue pour le rapport. */
+export function buehneFuerZweig() {
+  const fehlt = [];
+  const quelle = BUEHNE.replace(/^import \{ ([A-Za-z0-9_]+) \} from "(src\/modules\/v2\/[^"]+)";$/gm, (zeile, name, datei) => {
+    if (fs.existsSync(path.join(WURZEL, datei))) return zeile;
+    fehlt.push(datei); return `const ${name} = () => null;`;
+  });
+  return { quelle, fehlt };
+}
+let FEHLT = [];
+
 // Les scènes, dans l'ordre (lu dans la page pour que la liste soit celle du banc, pas une copie).
 const SZENEN = ["lage", "terrainLeitung", "lageVoll", "wochenplan", "dossier", "vergleich", "krise", "selbst", "ueberwachung", "stadt", "terrainMa", "ergebnis", "mz", "mzMa", "pilot", "pilotProfil"];
 
@@ -229,7 +243,7 @@ beforeAll(async () => {
   C2 = SCHLUESSEL.filter((k) => !BASIS.includes(k));
   const c = await chromiumOeffnen();
   if (!c.browser) { B = { grund: c.grund }; return; }
-  B = { browser: c.browser, skript: await buendeln(BUEHNE) };
+  B = { browser: c.browser, skript: await buendeln((({ quelle, fehlt }) => { FEHLT = fehlt; return quelle; })(buehneFuerZweig())) };
   STAND.a = await releve(karteA(undefined), "A");
   STAND.b = await releve(karteB(undefined), "B");
   if (process.env.AUS_OCTET_SCHREIBEN === "1") {
@@ -243,6 +257,8 @@ describe("C2-AUS-OCTET-GLOBAL · toutes les clés c2 AUS = l'app de la pose n, �
   it("le relevé couvre 3 profils × 16 scènes × 2 largeurs × 2 thèmes, deux scènes, ≥ 100 clés V2 dont ≥ 40 c2", () => {
     if (!B.browser) throw new Error(`Chromium absent : ${B.grund}`);
     const n = 3 * SZENEN.length * BREITEN.length * THEMEN.length;
+    // écrans absents de la branche (rendus vides) : seulement le Pilot, et seulement là où il n'existe pas encore
+    expect(FEHLT.every((d) => d === "src/modules/v2/ansicht/pilot/pilotHost.jsx"), FEHLT.join(", ")).toBe(true);
     expect(Object.keys(REF.a)).toHaveLength(n);
     expect(Object.keys(REF.b)).toHaveLength(n);
     expect(SCHLUESSEL.length).toBeGreaterThanOrEqual(100);
