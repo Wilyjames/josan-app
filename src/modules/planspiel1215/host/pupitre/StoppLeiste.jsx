@@ -11,7 +11,7 @@ import { tt } from "../../../../i18n.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
 import { stilSetzen } from "./PultRegler.jsx";
 import { PULT_FEHLER } from "./regeln.js";
-import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText } from "./stopp.js";
+import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText } from "./stopp.js"; import { probeAn, probeStopp } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const STOPP_CSS = `.ps-pult .pp-stopp-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.5rem;margin-top:.5rem}
 .ps-pult .pp-stopp{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#101F2B;border:1px solid #1C3345;border-radius:.75rem;padding:.5rem .625rem}
@@ -88,7 +88,7 @@ export default function StoppLeiste({ pult, profil, porten = null, neuLesen, sta
           <b>{`${tt(frage.name)}: ${tt(frage.art === "stopp" ? "stoppen?" : "wieder starten?")}`}</b>
           <p className="pp-meldung">{tt(frage.art === "stopp"
             ? "Alles in diesem Bereich steht sofort auf Stufe 0: keine neuen Starts, keine Schritte des Zwillings. Die Einstellungen bleiben gespeichert."
-            : "Der Bereich läuft wieder genau so, wie er vor dem Stopp eingestellt war.")}</p>
+            : "Der Bereich läuft wieder genau so, wie er vor dem Stopp eingestellt war.")}</p>{probeAn() ? <ProbeBlick probe={probeStopp(pult, frage.id, frage.art)} /> : null}
           <div className="pp-zeile2">
             <button type="button" className={`pp-knopf haupt${frage.art === "stopp" ? " stopp" : ""}`} data-geste={frage.art === "stopp" ? "pupitre-stopp-ja" : "pupitre-start-ja"} disabled={laeuft} onClick={ja}>{tt(frage.art === "stopp" ? "Ja, stoppen" : "Ja, wieder starten")}</button>
             <button type="button" className="pp-knopf" onClick={() => setFrage(null)}>{tt("Abbrechen")}</button>
