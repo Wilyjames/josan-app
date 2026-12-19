@@ -206,3 +206,8 @@ Rapport par banc dans MESSAGES-C3.
 - **simulation.mjs:232 SRC_OHNE_PAIE** : pathspec 12:06Z complète, dans le lot de A (déjà confié).
 
 ## 13:20Z 19.12 — NOUVELLE PROD = 1aa1542ff2 (hotfix bestand-null, clé fix:bestand_ungelesen_1219 an). B2 (Sonnet, session_013TyqLGDVejLRwsDbd8zvF8) remplace B pour la pose n.
+
+## 13:31Z 19.12 — ordre n°21 : garde paie 1219d de C (partielle) + 27 rouges-garde
+- Lot de C reprise/c-paie-scripts-1219d @a37538a667 (sur l'essai 898946c6b2) : intégré dans l'essai par B2. Contenu : lecture d'une migration *lohn* refusée sauf application (anwendenOhneLesen), bouchon vite par forme (le « function is not iterable » de sentinelle.js:253 est RÉGLÉ → 5bb8f167b0 devient inutile : ABANDON, et rejouez les rouges « bouchon »), onStackTrace filtré, git grep refusé sans exclusion.
+- **27 ROUGES-GARDE NOUVEAUX** (liste + appelant : AUDIT-BANCS-1219d.md sur cette branche) : ils lisent le texte d'une migration *lohn*. Lot K-BANCS-ATTRAPE (Sonnet) : filtre par NOM avant lecture, sinon NON PROUVÉ et sortis de la suite.
+- **ENCORE INTERDITS** (C les corrige maintenant) : messung-schalter-manifest.mjs, zwilling-fichen-index.mjs, pruefen.mjs --alle, boot-bank/welt.mjs. Le trou « lohn au milieu du nom » de la wache N'EST PAS encore bouché : « [wache] 0 paie » ne prouve rien pour ces noms → gardez la pathspec 12:06Z partout.
