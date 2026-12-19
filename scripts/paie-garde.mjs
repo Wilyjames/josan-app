@@ -316,6 +316,12 @@ export const istPglitePfad = (p) => {
   if (typeof p === "number" || p == null) return false;
   const formen = [norm(p), enPfad(p)];
   for (const f of [...formen]) { try { formen.push(decodeURIComponent(f)); } catch { /* forme brute gardée */ } }
+  // durcissement K-REVUE-3 : chemin RELATIF résolu contre cwd (cwd sous node_modules/@electric-sql) ; LIEN symbolique résolu par
+  // realpathSync.native (résolution de NOM, jamais de contenu) quand le chemin existe. Échec de realpath : les formes brutes restent.
+  // Jamais de realpath sur un nom de paie (« lohn » n'importe où, ou istPaie) : ce nom est refusé ailleurs, sans toucher au disque.
+  const brut = enPfad(p);
+  try { formen.push(path.resolve(brut)); } catch { /* formes brutes */ }
+  if (!LOHN_BREIT.test(brut) && !LOHN_BREIT.test(norm(p)) && !istPaie(p)) { try { formen.push(fsRoh.realpathSync.native(brut)); } catch { /* absent ou illisible : formes brutes */ } }
   return formen.some((f) => PGLITE_PFAD.test(String(f).split("\\").join("/")));
 };
 /** Le spécifieur d'import désigne-t-il PGlite (nom de paquet, ou chemin/URL sous node_modules/@electric-sql/pglite) ? */

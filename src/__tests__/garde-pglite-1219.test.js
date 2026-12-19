@@ -4,7 +4,7 @@
 // Chaque refus : « garde : PGlite refusé (n°46) » + ligne de journal (spécifieur ou chemin + pile ; jamais de contenu).
 // Ce banc ne CHARGE pas PGlite : il prouve le refus. Le nom du paquet n'y figure qu'en chaîne de contre-épreuve (déclaré).
 // Les lectures refusées se font dans des processus fils (sinon le setup de la suite compterait le refus VOULU comme une tentative).
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterAll } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -17,6 +17,14 @@ const WACHE = path.join(WURZEL, "scripts/paie-garde.wache.mjs");
 const PAKET = ["@electric-sql", "pglite"].join("/");   // jamais écrit en dur dans un import statique : vite l'analyserait au chargement du banc
 const node = (args, cwd = WURZEL) => { try { return { rc: 0, out: execFileSync(process.execPath, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, NODE_OPTIONS: "" } }) }; } catch (e) { return { rc: e.status, out: String(e.stdout) + String(e.stderr) }; } };
 const REFUS = /garde : PGlite refusé \(n°46\)/;
+// dossiers temporaires créés par CE banc, effacés en fin de banc (garde : basename « garde-pglite-* » et parent = os.tmpdir() ; aucun nom « lohn »)
+const ERSTELLT = [];
+const tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "garde-pglite-")); ERSTELLT.push(d); return d; };
+afterAll(() => {
+  for (const d of ERSTELLT.splice(0)) {
+    if (path.basename(d).startsWith("garde-pglite-") && path.dirname(d) === os.tmpdir() && !/lohn/i.test(d)) fs.rmSync(d, { recursive: true, force: true });
+  }
+});
 
 describe("n°46 : PGlite refusé par la garde commune", () => {
   it("reconnaissance par le nom : spécifieurs et chemins (rien d'autre n'est pris)", () => {
@@ -76,7 +84,7 @@ describe("n°46 : PGlite refusé par la garde commune", () => {
 
   it("(2) lecture / ouverture directe sous node_modules/@electric-sql/pglite → refusée AVANT ouverture (fils, wache commune)", () => {
     const echt = path.join(WURZEL, "node_modules", PAKET, "package.json");
-    const d = fs.mkdtempSync(path.join(os.tmpdir(), "garde-pglite-"));
+    const d = tmp();
     const fiktiv = path.join(d, "node_modules", PAKET, "dist", "postgres.wasm"); fs.mkdirSync(path.dirname(fiktiv), { recursive: true }); fs.writeFileSync(fiktiv, "FICTIF\n");
     for (const p of [echt, fiktiv]) {
       for (const code of [`require("node:fs").readFileSync(${JSON.stringify(p)})`, `require("node:fs").openSync(${JSON.stringify(p)}, "r")`,
@@ -86,6 +94,20 @@ describe("n°46 : PGlite refusé par la garde commune", () => {
       }
       const pr = node(["--import", WACHE, "--input-type=module", "-e", `import fs from "node:fs"; await fs.promises.readFile(${JSON.stringify(p)});`]);
       expect(pr.rc).not.toBe(0); expect(pr.out).toMatch(REFUS);
+    }
+    // durcissement K-REVUE-3 — niveau (2) SEUL (lecture directe, aucun import) : LIEN symbolique vers le paquet, et chemin RELATIF
+    // avec cwd = node_modules/@electric-sql ; refusés avant ouverture (pas de ENOENT).
+    const lien = path.join(d, "lien"); fs.symlinkSync(echt, lien);
+    expect(istPglitePfad(lien)).toBe(true);
+    for (const code of [`require("node:fs").readFileSync(${JSON.stringify(lien)})`, `require("node:fs").openSync(${JSON.stringify(lien)}, "r")`]) {
+      const r = node(["--import", WACHE, "-e", code]);
+      expect(r.rc, code).not.toBe(0); expect(r.out, code).toMatch(REFUS);
+    }
+    const nmEs = path.join(WURZEL, "node_modules", "@electric-sql");
+    // « pglite/absent-…wasm » n'existe pas : realpath échoue, seul path.resolve(cwd) le reconnaît → refus (garde), pas ENOENT
+    for (const code of [`require("node:fs").readFileSync("pglite/package.json")`, `require("node:fs").openSync("./pglite/package.json", "r")`, `require("node:fs").readFileSync("pglite/absent-garde-1219.wasm")`]) {
+      const r = node(["--import", WACHE, "-e", code], nmEs);
+      expect(r.rc, code).not.toBe(0); expect(r.out, code).toMatch(REFUS); expect(r.out).not.toMatch(/ENOENT/);
     }
     const neutre = path.join(d, "neutre.txt"); fs.writeFileSync(neutre, "N\n");
     expect(node(["--import", WACHE, "-e", `require("node:fs").readFileSync(${JSON.stringify(neutre)})`]).rc).toBe(0);   // témoin
