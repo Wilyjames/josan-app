@@ -36,6 +36,8 @@ export const BRANCHES = [["reprise/c2-int-montages-1219", ["rpn-01m"]], ["repris
 
 const GENERES = { "src/modules/zwillingRegler/leitstand/fichenIndex.json": "scripts/zwilling-fichen-index.mjs",
   "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs" };
+// Conflits de fusion tranchés par lecture : le côté de la chaîne (« ours ») porte DÉJÀ ce que la branche ajoute.
+const OURS = { "reprise/c2-int-fristen-fragil-1219b": ["src/modules/tagesbericht/__tests__/vertretung-pglite.test.js"] };   // 610000 déjà dans la tête (3ecfe388fe, I143) ; la chaîne y ajoute 506300/506301 (rn-02c)
 const g = (args, o = {}) => spawnSync("git", ["-C", WT, ...args], { encoding: "utf8", maxBuffer: 1 << 28, ...o });
 const versions = recenser();
 const tmp = mkdtempSync(join(tmpdir(), "c2-chaine-"));
@@ -71,9 +73,9 @@ for (const [b, ids] of BRANCHES) {
   if (b && g(["merge-base", "--is-ancestor", `origin/${b}`, "HEAD"]).status !== 0) {
     const m = g(["-c", "user.name=COMPTE2", "-c", "user.email=compte2@bus", "merge", "--no-edit", "-q", `origin/${b}`]);
     const u = m.status !== 0 ? g(["diff", "--name-only", "--diff-filter=U"]).stdout.trim().split("\n").filter(Boolean) : [];
-    if (u.length && u.every((f) => GENERES[f])) {   // conflit sur des générés seulement : leur script les refait (jamais à la main)
-      for (const f of u) { g(["checkout", "--ours", "--", f]); spawnSync("node", [GENERES[f]], { cwd: WT, encoding: "utf8" }); g(["add", "--", f]); }
-      commit(`chaîne I130c : fusion ${b} (générés refaits par leur script : ${u.join(", ")})`); etat = `fusionnée (générés refaits : ${u.join(", ")})`;
+    if (u.length && u.every((f) => GENERES[f] || (OURS[b] || []).includes(f))) {   // conflit sur des générés seulement : leur script les refait (jamais à la main)
+      for (const f of u) { g(["checkout", "--ours", "--", f]); if (GENERES[f]) spawnSync("node", [GENERES[f]], { cwd: WT, encoding: "utf8" }); g(["add", "--", f]); }
+      commit(`chaîne I130c : fusion ${b} (générés refaits par leur script, sinon côté chaîne : ${u.join(", ")})`); etat = `fusionnée (générés refaits / côté chaîne : ${u.join(", ")})`;
     } else if (m.status !== 0) { g(["merge", "--abort"]); propre(); etat = `FUSION EN CONFLIT — ${u.join(", ")}`; }
     else etat = "fusionnée";
   }

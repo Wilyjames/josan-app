@@ -34,3 +34,36 @@ poser. Le banc maxalter-band 3/4 → 4/4 est confié à I145 : non refait ici.
 (575491ec67) À CÔTÉ de celle de `ansicht/zeit/V2ZeitBand.jsx` (zeitband 940368998b) sur la ligne ⑥ de
 `zeit-audit13-1219.test.js` (l.100) : c'est exactement la version fusionnée prouvée par I130. zeit-audit13-1219 **10/10**
 UTC et Berlin sur la tête nue.
+
+## 5. Conflits de la chaîne sur 492ef8c0d9, triés (bancs sur la tête NUE, UTC et Berlin)
+
+| patch | conflit | décision | preuve |
+|---|---|---|---|
+| rt-01 | lot6-konvergenz-1218.test.js | **SANS OBJET** | lot6-konvergenz-1218 10/10 |
+| dc-01 | `_paieCode.js` (banc) | **SANS OBJET** | chiffres-einsatz-1215 20/20 |
+| ct-01 | Choix.jsx, choixWelt.js | **SANS OBJET** | faisable-1219 19/19, c2-maquette-choix 5/5 |
+| lbg-01 | ohne-lookbehind.cjs, ficheSaeubern.js | **SANS OBJET** | lookbehind-gen-gleich-1219 5/5 |
+| af-01 / ae-01 | anschluss/signale.js | **SANS OBJET** | C1 3f95ea3634 (#149 = audit-final-reste/01) a monté `signaleNachAudit12` ; avec **ae-01b seul** : audit12-1219 15/16 → **16/16** |
+| af-02 | QuellenBand.jsx | **SANS OBJET** | son banc `besoin-i120-quellen-zustaendig-1219` est déjà dans la tête, 3/3 |
+| fc-01 / fc-02 / fc-03 | fermeture-1219.test.jsx | **SANS OBJET** | C1 a réépinglé le banc (b7c2aaa57c) : fermeture-1219 12/12 |
+| ff-01 | — | **SANS OBJET** | `git apply -R --check` passe après la fusion de `c2-int-fristen-fragil-1219b` (V2Krise déjà dans la tête) |
+| n2-02b | keine-paie.test.js | **REFAIT** `n2-02b-sur-492e.patch` | après n2-02 : keine-paie 460/462 → **462/462** |
+| rn-02h | vertretung-pglite (NACH), SelbstFaelle.jsx | **REFAIT** `rn02-af04-sur-492e.patch` | NACH : 506300, 506301 après 503600 (610000 de C1 conservé). SelbstFaelle passe désormais par `faelle.js#rueckFehlerText` (A44) : PT409 y est ajouté (zone selbst : texte du patch, prouvé dans l'arbre jetable) et le banc pt409 ③ lit la fonction. wortlaut-532-stammdaten-fiche 16/17 → **17/17**, pt409 4/4, dossier-r6 6/6, erinnerung-506301 11/11, vertretung 24/24, selbst-rueck-recht-a44 9/9 |
+| fr-01r | perf-planspiel-vorladen-1219.md | **REFAIT** `fr-01-sur-492e.patch` | la fiche réécrite par C1 reçoit le bloc en fin ; planspiel-liste / ablauf-innen : vraie ligne Profil (ils ont un lecteur). pruefen : fiches -1219 en manque 16 → 5 |
+| ap-05oc | dispo-import-alias (après fp-03) | **REFAIT** : après fr-01c, réduit à 4 fiches (alias, homonyme, quartal-sprung, ma-status) — fr-01c porte les 3 autres | — |
+| lg2-01 | scripts/lib/chunk-plan.mjs | **À REBASER** (lot d'origine, C2-LANGSAM-GETEILT) | VITESSE 4 MZ (1629017257, `perf:mz_schnell_1218`) a changé le fichier ; la preuve « dist identique » est à refaire |
+| kpj-01 | EntscheidungAnlegen.jsx, V2Pilot.jsx, zweiterStand.js, keine-paie(-jsx).test.js | **À REBASER** (I135) | keine-paie-jsx-1219 rouge 3 sur la tête nue (EntscheidungAnlegen attend ce patch) |
+| pnl-01 | `_paieCode.js` | **À REBASER** (I135) | la tête a changé le fichier |
+
+**g6-inverse-gardes-1204-pglite est rouge sur la tête NUE (9/10)** : ② « restées après la chaîne = BLEIBEN » (29 contre 30).
+Préexistant, pas dû à rn-02c. BESOIN COMPTE 1.
+
+## 6. Chaîne prouvée (outil `scripts/c2-besoins/chaine.mjs <worktree> 492ef8c0d9`)
+
+Arbre 1, dans l'ordre, **0 conflit** : ls-p1, ls-p1g, **ls-p5nc**, ls-p4n, ls-p7, gc-01, n2-02 (3way), **n2-02bc**, rpp-03 (3way),
+fp-00, fp-01, fp-02 (`--exclude` des 5 fiches conformes), fp-03, ap-01, ap-03, rt2-01, rn-01, **rn-02c**, sm-01, sm-02, ap-05s,
+**fr-01c**, fr-03 (3way), **ap-05oc**, af-03, a104-01.
+Arbre 2, au-dessus : montages (déjà dans la tête) → rpn-01m ; zyklus-traeger (déjà) → ae-01b ; a54-appelants (déjà) → a54-01,
+a54-02 ; a06-6 (déjà) → a54-03 ; **c2-seul-appelants-a-1219b fusionnée** → aa-01 ; **c2-int-fristen-fragil-1219b fusionnée**
+(fichenIndex.json refait par son script ; vertretung-pglite côté chaîne : la branche n'y ajoute que 610000, déjà dans la tête
+par 3ecfe388fe) → ff-01 déjà posé. Fin : `zwilling-fichen-index.mjs` et `messung-schalter-manifest.mjs` relancés.
