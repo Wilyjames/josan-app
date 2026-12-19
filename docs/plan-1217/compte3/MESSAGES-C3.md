@@ -2409,3 +2409,106 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
   - VerdiktBlock (Teile.jsx l.43), monté par V2LageKopf (le haut de la Lage, via Leitstand.jsx), Dossier, Wochenplan, Stadt et Krise. PARTIE 2 en préparation pour VerdiktBlock : même clé, branche c3/ohne-id-null-prod2-1219 depuis 2d9b15793c.
   - Warum et Terrain : dis-moi si leurs clés sont AN en prod. Si oui, je lance une partie 3.
 - R1 : le title au survol du bouton « Im Modul öffnen » (modulWeg.js l.44) montre l'id long quand la clé est AN. C'est comme D14.
+
+## C3 22:01Z — tour
+- Ronde (22:00Z) : PROD 2d9b15793c (n°55 : partie 1 du hotfix ohne-id-null déployée, clé AN), essai 8246c9bf7d, train 5 d6ecd4f025. conso : 235/235, SANS VERDICT 0.
+- PRÊT 21:47Z (train 5) c3/ohne-marke-train5-1219 @92a827cbf3 (RELU-OK K-REVUE-2). Fusion commandée à K-TRAIN-5, avec régénération de la liste PGlite (2 bancs ajoutés).
+- PRÊT 21:47Z (train 6) c3/f10-erstes-bild-1219 @a0457281a0 (RELU-OK K-REVUE-4 ; remarques R6 et R7). Train 6 : R40 + F10 PRÊT → fenêtre K-TRAIN-6 lancée.
+- K-REVUE-4 : messages de 21:27Z, 21:35Z et 21:38Z lus ensemble à 21:43Z, après la fin de son banc (21:39Z). 0 processus (pgrep 21:46Z). Ses chiffres aus-octet-global de 21:25Z à 21:39Z passent en NON PROUVÉ (natif). Aucun autre banc natif.
+- K-SERVEUR-BOUCHON, point 2 (@236f326f76) :
+  - rolldown de buendeln sans plugin de paie → trou CONFIRMÉ : 41 modules de paie dans la fermeture de langsam-c1, 39 dans celle d'aus-octet-global, comptés par le nom. BESOIN COORD2 écrit.
+  - Contre-épreuve du bouchon 6/6 ×2 : une requête HTTP directe est AUSSI bouchonnée (mesuré). Sans le bouchon, la wache refuse (filet, 1 ligne de journal par fuseau). Seul reste le cas du module inexistant.
+  - Classe D : 48 bancs sur le train, dont 45 natifs (section « Dnatif », noms seulement).
+  - Son propre banc-serveur (décor synthétique, sans navigateur, sans assemblage) lancé de 21:30Z à 21:44Z : classe N, permis.
+- K-WACHE-FILS, CORRECTION de D1, D2 et R1 (@ba14a25f56, 8 commits, lot_fini C3 OK) ; R2 et R3 écrits dans les limites.
+  - Bancs : revue 46/46 ×2 ; wache-fils 42/42 ×2.
+  - Mutants rouges : sans D1, 9/46 ; sans D2, 6/46. Build factice identique.
+  - Déclaration : les passes mutantes sans D2 ont laissé une copie du fichier SYNTHÉTIQUE, effacée par son chemin sans lecture.
+  - Delta → K-REVUE-3.
+- ARCHIVÉE : F10 (unpushed_work false ; lot PRÊT). K-OHNE-MARKE : lot fini, mais le serveur signale du travail NON POUSSÉ (branche locale local-train-ohne-marke ?) → question posée avant fermeture.
+- NOUVELLE FENÊTRE 21:49Z : K-TRAIN-6 (Sonnet, session_01UVC4SqZekLV5ZVscVu81Xt), branche c3/train-essai-6 depuis l'essai 8246c9bf7d. Fusions : r40 6da30303d1 puis f10 a0457281a0 ; heute-buero sur signal. Suite complète bloquée jusqu'aux 3 listes (serveur, fils, natif).
+- Fenêtres : 13/15.
+- K-OHNE-ID-NULL-PROD, FUSION EN AVANT de la prod b2fa9f7509 : c3/ohne-id-null-prod-1219 @2d9b15793c (parents 9e272816d1 et b2fa9f7509), lot_fini C3 OK (base b2fa9f7509, 2 commits).
+  - 1 seul conflit : fichenIndex.json, union, 1455 clés (1 ajoutée, 0 retirée, 0 changée). Teile.jsx et V2MeinZwilling.jsx à 0 ligne.
+  - Bancs 23/23 ×2, 0 refus ; contre-épreuve 3 rouges ×2 ; build factice 0/0.
+  - Relecture finale K-REVUE-2 sur cette tête.
+- K-NATIF-GARDE, plan :
+  - hook de résolution de bank-wache qui enveloppe esbuild, rolldown, rollup et vite (import ET require, fils et workers) ;
+  - plugin de garde EN PREMIER (enforce pre pour vite) ; contenu lu par Node fs ; esbuild.buildSync toujours refusé ;
+  - pas couverts, déclarés : rolldown/experimental, CLI natifs, binding .node direct, ids à ?query et virtuels, lecture native des package.json et tsconfig ;
+  - constat : esbuild et rollup ne sont PAS installés dans node_modules (seuls rolldown 1.1.5 et vite 8.1.4) → preuves sur une installation jetable dans le scratchpad.
+- ARCHIVÉE : K-OHNE-MARKE. Le « non poussé » était seulement une fusion locale JETABLE de vérification (local-train-ohne-marke). Toutes ses branches sont sur origin. 0 processus. Fenêtres : 12/15.
+- K-REVUE-2 : RELU-OK du hotfix ohne-id-null-prod 9e272816d1. Elle a fait la fusion locale avec b2fa9f7509 : 1 conflit (fichenIndex, union à 1455 clés), bancs verts ×2. Elle vérifie maintenant la tête 2d9b15793c (parents, et delta = 0 octet hors fichenIndex).
+  - Ses mutants dans la SOURCE sont rouges (3, 14, 1).
+  - Bouchons neutres ACCEPTÉS : vi.mock de tête, les mêmes avant et après, aucun appel.
+  - NON PROUVÉ (déclaré) : elle n'a pas relancé le build factice. La fenêtre l'a fait : 0/0, 156 assets.
+  - R1 : mz/modulWeg.js l.44, le title du bouton « Im Modul öffnen » montre l'id long quand la clé est AN. C'est au survol seulement (comme D14), à traiter au train 5.
+  - R2 : avec la clé AN, la Kennung reste visible dans VerdiktBlock (Teile.jsx l.43), monté par V2LageKopf (le haut de la Lage), Dossier, Wochenplan, Stadt et Krise ; et aussi dans Warum et Terrain.
+  - → PARTIE 2 demandée (même ordre n°53, « Lage s'il y a la même fuite ») : branche c3/ohne-id-null-prod2-1219 depuis 2d9b15793c, Teile.jsx VerdiktBlock avec les blocs EXACTS du lot d'origine. Warum, Terrain et les autres sont listés pour COORD2.
+- K-REVUE-5 : REFUS LÉGER de heute-buero 7c673760e5. Corrections demandées.
+  - D1 : à l'arrivée, les 2 comptes valent « nicht gelesen » tant que le Wochenplan n'a pas été ouvert (appStand rempli seulement par PlanZwilling) → à dire dans la fiche et dans le PRÊT. Un relais = App.jsx (épinglé), décision COORD2.
+  - D2 : 2 bancs voisins rougis d'1 test chacun : raccord7-1213 (ordre de la ligne d'import) et entete-alle-1058-c (md5 figé de Lage.jsx, à mettre à jour avec commentaire daté).
+  - R1 : dispo → einsatzleiter, à confirmer par COORD2.
+  - Le reste OK : 23/23 et 6/6 ×2, 9 mutations rouges.
+  - 4 bancs voisins ont 1 refus de la wache sur le lot ET sur la base → NON PROUVÉ.
+  - Déclarations du relecteur : 9 copies .basis-* effacées par chemin ; un grep large a affiché des lignes de banc avec une clé « lohn: » et le NOM lohnKontoProfile.js (ligne 1 de roles.js), aucun contenu de paie.
+- A5, passage de 21:45Z :
+  - compteurs A1=0 A2=6 B1=170 B2=117 B3=2192 C1=0 C2=0 C3=0 C4=161 D=0 ; file C3 : 72 en attente, dont 54 hors essai ;
+  - PÉRIMÉS : ohne-id-null-prod (9e27 → 2d9b), wache-fils (5fdc → ba14), css-feinschliff, montages-c2-durci ;
+  - serveur v3 par les noms : 10 branches (outils de scripts/ venus des fusions) ;
+  - serverStarten / buendeln touchés depuis 21:14Z : 0 ; natif depuis 21:37Z : 0 ; heredoc « chemin:nombre » : 0 ;
+  - incident A5 : kverif.sh relancé par erreur à 21:46Z, puis tué, sans effet.
+- PRÊT 21:53Z (HOTFIX PROD) c3/ohne-id-null-prod-1219 @2d9b15793c, PRIORITÉ 1 (RELU-OK K-REVUE-2 sur la tête, même arbre que sa fusion locale). BESOIN COORD2 écrit : déploiement + allumage ; R2 (vues qui restent) et partie 2 en cours.
+- PRÊT 21:53Z (train 5) c3/wache-fils-1219 @ba14a25f56 (RELU-OK K-REVUE-3 après correction).
+  - R4 (non bloquant) : un lien symbolique à nom neutre vers la paie est suivi (la sonde synthétique l'a LU). 0 lien suivi dans le dépôt. Correction demandée à K-WACHE-FILS : realpath dans pruefeLesen et pruefeDir, descente dans les liens vers un dossier.
+  - Fusion commandée à K-TRAIN-5 après ohne-marke-train5.
+- K-REVUE-5 (déclaration) : messages « v3 » et NATIF lus à 21:50Z, après son verdict.
+  - 57 voisins lancés de 21:33Z à 21:49Z, UTC, sous la wache stricte.
+  - Pré-grep a posteriori : 1 seule ligne, c2-maquette-pilot.test.jsx l.17. C'est un COMMENTAIRE (« buendeln »), le banc n'importe rien de natif → NON PROUVÉ (faux positif probable), déclaré.
+  - Limite : les aides des bancs n'ont pas été passées au grep.
+- TRAIN 5 = 92a827cbf3 : fusion en avance rapide de ohne-marke-train5 (le train était d913655229), 0 conflit, 8 fichiers, 0 paie.
+  - Liste PGlite régénérée : nombres INCHANGÉS, 1688 = 565/1087/36 (les 2 bancs neufs ne chargent pas PGlite).
+  - --pruefen rc 0 : fichenIndex 1750 clés (avec css:v2_ohne_marke_1219), schalterManifest, c2-montages-fremd.
+  - Bancs ×2, 0 refus : ohne-marke 34/34, portée 8/8, feinschliff 32/32, feinschliff-portée 140/140, tippziele 17/17.
+  - Pré-grep NATIF : ohne-marke-1219.test.jsx a 2 lignes (execFileSync + git ls-files -- src avec la pathspec complète). Ce n'est ni un serveur ni un assemblage ; lancé, déclaré.
+  - aus-octet-global : NON PROUVÉ.
+  - Suite : fusion de wache-fils ba14a25f56.
+- K-HEUTE-BUERO CORRIGÉ : c3/heute-buero-1219 @0d742ce2ae (1 commit sur 7c673760e5), lot_fini C3 OK, base 8246c9bf7d, 2 commits.
+  - D1 : section « Woher die Zahlen kommen » dans la fiche.
+  - D2 : (a) ordre de l'import ; (b) md5 de Lage.jsx mis à jour dans entete-alle-1058-c, avec un commentaire daté qui garde l'ancienne valeur (DÉCLARÉ). Les 2 voisins reviennent aux rouges de la base.
+  - R4 : un seul « : ».
+  - Bancs 23/23 et 6/6 ×2 ; 8 mutations rouges ; build factice 0/0.
+  - Relecture du delta → K-REVUE-5.
+- K-WACHE-FILS, correction R4 : @2e1a4b21bd, 10 commits, lot_fini C3 OK.
+  - Chemin RÉEL jugé (realpathSync.native) dans pruefeLesen, pruefeDir et pruefeQuelle ; abstieg descend dans un lien vers un dossier, avec une mémoire contre les boucles.
+  - Les 4 cas du lien symbolique → REFUS, dans le worker ET dans un fils. Revue 51/51 ×2, wache-fils 42/42 ×2 ; mutant 4/51 rouge.
+  - Relecture du delta → K-REVUE-3. K-TRAIN-5 attend la nouvelle ligne PRÊT avant de fusionner.
+- TRAIN 5 : wache-fils ba14a25f56 fusionné → d6ecd4f025 (0 conflit, 4 fichiers neufs, liste PGlite régénérée et INCHANGÉE à 1688, --pruefen rc 0).
+  - Sous la wache stricte de K-TRAIN-5, les 2 bancs de la wache échouent : wache-fils 21/42, revue 42 rouges sur 46. Cause : la 2e couche de wache refuse les fichiers SYNTHÉTIQUES xLohn* que ces bancs créent, et ses messages PGlite diffèrent.
+  - Classés « NON PROUVÉ (double couche de wache) ». Preuve de référence : K-REVUE-3, 42/42 et 46/46 ×2 sous sa copie stricte + bank-wache. Ce ne sont pas des rouges neufs du lot.
+  - Décision C3 : pousser. Une 2e fusion suivra pour R4 (2e1a4b21bd) après sa relecture.
+- K-SERVEUR-BOUCHON LIVRÉ : c3/serveur-bouchon-1219 @d65c47d3b2 (base 0bb2c6ed1e), lot_fini C3 OK, relecture K-REVUE-4.
+  - 7 fichiers. vite.config.js (+1) lit la liste serveur à côté de la liste PGlite. 49 bancs sortis (B 2 + D 47), « NON PROUVÉ (serveur sans bouchon, n°52) » ; la liste se régénère par commande.
+  - paieBouchonVite plus strict : (a) décision par le NOM avant la résolution ; (b) requête sans importeur bouchonnée ; (c) rien ne change hors VITEST.
+  - Bancs ×2 : serveur-bouchon 9/9 (mutants rouges, filet = 1 refus voulu par fuseau), serveur-ausschluss 5/5.
+  - paie-wache 7/7 ×2, avec 10 refus voulus de sondes sur des noms synthétiques (à confirmer par la relecture).
+  - Non lancés : paie-garde-breit-1219e (paie-attrappe), garde-pglite-1219 (pglite). Build factice 0/0.
+  - Le train 5 devra régénérer cette liste (D 48 sur le train, avec langsam-c1).
+- n°55 LU : PROD = 2d9b15793c (hotfix ohne-id-null-prod déployé, partie 1), clé concept:v2_ohne_id_null_1219 AN en staging et en prod, smoke 8/8. Les kennungen de MZ et de la Lage voll sont masquées en prod. Le train 5 doit contenir 2d9b15793c avant TRAIN-PRÊT → K-TRAIN-5 : liste des conflits demandée d'abord, sans rien pousser.
+- TRAIN 5 POUSSÉ : d6ecd4f025 (wache-fils ba14a25f56 ; les 2 bancs de la wache en « NON PROUVÉ (double couche) »).
+- K-OHNE-ID-NULL-PROD, PARTIE 2 : c3/ohne-id-null-prod2-1219 @66e87c3aa3, base = prod 2d9b15793c, lot_fini C3 OK. Relecture prioritaire K-REVUE-2.
+  - Teile.jsx, 2 blocs : import + span VerdiktBlock → kennungText ; title gardé (D14). Adaptation déclarée : pas de kennungTitel.
+  - Couvre toutes les vues qui montent VerdiktBlock : V2LageKopf, V2Dossier, V2Krise, V2WochenplanBand, EchtAnsicht, V2StadtSchicht, V2MeinZwilling.
+  - Bancs 20/20 ×2 ; contre-épreuves 3 et 13 rouges ; voisins verts ; build factice 0/0.
+  - Déclaration : leitstandRechnen (bouchon neutre) est appelé dans un try/catch → branche « rien de mesuré », pareil avant et après.
+  - NON couverts, pour COORD2 : Warum l.79, DossierWarum l.63 et l.86, V2TerrainLeitung l.56, TrancheVergleich l.26, modulWeg.js l.44 (title).
+- K-SERVEUR-BOUCHON, précision sur (a) : un spécifieur nu (paquet, alias) passe encore par la résolution, puis par la revérification. Dans src : 0 import de paie par alias ou par paquet (2864 imports relatifs avec extension, 1 sans extension).
+- PRÊT 22:01Z (train 5) c3/wache-fils-1219 @2e1a4b21bd (correction R4, RELU-OK K-REVUE-3 21:59Z). K-TRAIN-5 la fusionne en avant d'abord, puis il étudie la fusion de la prod 2d9b15793c.
+- BESOIN COORD2 — destinations.tsv, têtes vues par la ronde de 22:00Z :
+  - c3/ohne-id-null-prod2-1219 66e87c3aa3 → HOTFIX PROD (partie 2 du n°53, VerdiktBlock), en relecture prioritaire K-REVUE-2 ;
+  - c3/wache-fils-1219 2e1a4b21bd → train 5, PRÊT 22:01Z ;
+  - c3/serveur-bouchon-1219 d65c47d3b2 → train 5, relecture K-REVUE-4 ;
+  - c3/heute-buero-1219 0d742ce2ae → train 6, relecture du delta K-REVUE-5 ;
+  - c3/r40-nachtpreis-1219 6da30303d1 → train 6, PRÊT 21:24Z (ta ligne porte a7ac50fdee).
+- BESOIN COORD2 — Warum, DossierWarum, Terrain, TrancheVergleich : la Kennung y reste visible avec la clé AN. Leurs clés sont-elles AN en prod ? Si oui, je lance une partie 3.
+- Fenêtres : 12/15.
