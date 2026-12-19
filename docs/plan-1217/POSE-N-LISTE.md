@@ -433,6 +433,10 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-61 | c2 sicht-1218 reel.js 6a4fac93ea | — | RENVOYÉ | change la vue d'un lecteur sans clé → clé AUS exigée ; **RENVOYÉE** (COORD) : clé AUS exigée |
 | 295 | TERRAIN punkt (libellen/modell.js:70 Einzahl, sous concept:v2_libellen_1218) | reprise/terrain-punkt-1219 | 62b848f27e | base 9cceb27ef3 ; punkt-einzahl 8/8 ; AUS = octet |
 | 296 | DOSSIER lage-aus (liste-karte-1219 : 2 écarts C1 nommés avec sha) | reprise/dossier-lage-aus-1219 | 3860bdfab2 | banc seul ; écarts 0f091c6ddc (C LANGUE) et a131179421 (NULL-STATT-0) ; contre-épreuve rouge |
+| 297 | SELBST M11 banc RLS Vertretung (PGlite) | reprise/selbst-m11-vertretung-rls-1219 | e948cc9f4a | 7/7 UTC+Berlin |
+| 298 | MZ mska skips → 0 skip | reprise/mz-mska-skip-1219 | 47c5fd605a | 21/21 ; MSK.A bloc non livré → lot ma:heute_block_1219 confié à MZ |
+| 296b | DOSSIER m590-corps (inverse 640000) | reprise/dossier-m590-corps-1219 | 7daccad7d1+ | 2e commit zuruecknehmen attendu |
+| — | RECETTE bancs R0-R2 + KOPIE-BANK | reprise/recette-echt-bancs2-1219 | 645eac526f | RETENU jusqu'à HOTFIX7b TERRAIN |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) → 20261219640000 (RECETTE kein-40001 #265) → 20261219650000/660000/670000 (SELBST D1/D4/D2, branche unique à venir) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
