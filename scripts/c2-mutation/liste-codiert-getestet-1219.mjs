@@ -15,5 +15,5 @@ export default [
   R("tafel-ligne-ajoutee", B.tafel, `${V}/ansicht/V2LageKopf.jsx`, `import { tafelDazu } from "./tafel/tafelHost.jsx";`, `\nimport { tafelDazu } from "./tafel/tafelHost.jsx";`),
   R("tafel-trace", B.tafel, `${V}/ansicht/V2LageKopf.jsx`, `import { V2Dossier } from "./V2Dossier.jsx";`, `import { V2Dossier } from "./V2Dossier.jsx"; /* tafel */`),
   R("mao-ligne-ajoutee", B.mao, `${V}/ansicht/terrain/V2TerrainMa.jsx`, `  return <>{el}<V2TerrainMa {...p} />{maOptionenDazu(p)}</>;`, `  return <>{el}<V2TerrainMa {...p} />\n{maOptionenDazu(p)}</>;`),
-  R("mao-maheute", B.mao, "src/modules/ma-design/MaHeute.jsx", `import`, `/* maOptionen */ import`),
+  R("mao-maheute", B.mao, "src/modules/ma-design/MaHeute.jsx", `import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";`, `/* maOptionen */ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";`),
 ];
