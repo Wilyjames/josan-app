@@ -28,7 +28,11 @@ const INV2 = fs.readFileSync(path.join(R, "supabase/rollback/20261217202100_auto
 const MIG3 = fs.readFileSync(path.join(R, "supabase/migrations/20261217202200_auto_max_nachzug.sql"), "utf8");
 const INV3 = fs.readFileSync(path.join(R, "supabase/rollback/20261217202200_auto_max_nachzug_inverse.sql"), "utf8");
 const GEN = JSON.parse(fs.readFileSync(path.join(R, "src", "lib", "vernetzung", "autoMax.202000.json"), "utf8")).ablaeufe;   // le gel de 202000
-const NEU = JSON.parse(fs.readFileSync(path.join(R, "src", "lib", "vernetzung", "autoMax.gen.json"), "utf8")).ablaeufe;   // le code d'aujourd'hui
+const NEU = JSON.parse(fs.readFileSync(path.join(R, "src", "lib", "vernetzung", "autoMax.202200.json"), "utf8")).ablaeufe;   // le gel de 202200 (posée ; LOT projekte-deckel)
+const HEUTE = JSON.parse(fs.readFileSync(path.join(R, "src", "lib", "vernetzung", "autoMax.gen.json"), "utf8")).ablaeufe;   // le code d'aujourd'hui
+const MIG4 = fs.readFileSync(path.join(R, "supabase/migrations/20261218600000_projekte_deckel.sql"), "utf8");
+const INV4 = fs.readFileSync(path.join(R, "supabase/rollback/20261218600000_projekte_deckel_inverse.sql"), "utf8");
+const DELTA4 = Object.entries(HEUTE).filter(([id, a]) => !a.paie && NEU[id] && NEU[id].deckel !== a.deckel);
 const DELTA = Object.entries(NEU).filter(([id, a]) => !a.paie && (!GEN[id] || GEN[id].deckel !== a.deckel));
 const J = (x) => JSON.stringify(x);
 let W;
@@ -43,7 +47,7 @@ const LOHN = "fuhrpark.ablauf.schaden";
 let PROD_BILD, LOHN_KAT, KAT2;
 
 beforeAll(async () => {
-  W = await weltAufbauen({ ohne: ["20261217202000_auto_max.sql", "20261217202100_auto_max_katalog.sql", "20261217202200_auto_max_nachzug.sql"] });
+  W = await weltAufbauen({ ohne: ["20261217202000_auto_max.sql", "20261217202100_auto_max_katalog.sql", "20261217202200_auto_max_nachzug.sql", "20261218600000_projekte_deckel.sql"] });
   await q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value`, [J(PROD)]);
   // l'état « prod » : quelques niveaux déjà posés par la Leitung
   await q(`insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_am, grund) values
@@ -154,6 +158,47 @@ describe("LOT 51 AUTO-MAX · 202000", () => {
     for (const [id] of ziel) expect((await q("select deckel from public.zwilling_ablauf_deckel where ablauf_id = $1", [id]))[0].deckel, id).toBe(GEN[id].deckel);
     expect((await q("select to_regclass('public.zwilling_auto_max_nachzug_vorher') t"))[0].t).toBe(null);
     await W.exec(MIG3);   // reposée, pour l'inverse complet ④
+  }, 900000);
+
+  it("⑥ LOT projekte-deckel · 600000 : projets et Nachtrag rabattus à 2, quelle que soit la clé ; paie intouchée ; rejouable ; inverse exact", async () => {
+    expect(DELTA4.length).toBeGreaterThan(0);
+    expect(DELTA4.every(([id, a]) => a.deckel <= 2 && a.deckel < NEU[id].deckel)).toBe(true);   // ne fait que baisser
+    expect(DELTA4.every(([id, a]) => a.domaene === "projekte" || id === "D2.ln.nachtragAbrechnen")).toBe(true);
+    const da = new Set((await q("select k.ablauf_id from public.zwilling_ablauf_kette k where not k.paie")).map((r) => r.ablauf_id));
+    const ziel = DELTA4.filter(([id]) => da.has(id));
+    expect(ziel.length).toBeGreaterThan(0);
+    // un niveau posé à la main au-dessus (clé AUS : le trigger ne rabat pas) — 600000 le rabat quand même
+    await karte(false);
+    const [hand] = ziel[0];
+    await q("update public.zwilling_ablauf_stufe set stufe = 5, grund = 'Hand' where ablauf_id = $1", [hand]);
+    if (!(await q("select 1 from public.zwilling_ablauf_stufe where ablauf_id = $1", [hand])).length)
+      await q("insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_am, grund) values ($1, 5, 'eigen', '2026-12-06T08:00:00Z', 'Hand')", [hand]);
+    const vor = await bild();
+    const dkVor = await q("select ablauf_id, deckel, domaene from public.zwilling_ablauf_deckel order by ablauf_id");
+    await W.exec(MIG4);
+    const st = Object.fromEntries((await q("select ablauf_id, stufe from public.zwilling_ablauf_stufe")).map((r) => [r.ablauf_id, r.stufe]));
+    const dk = Object.fromEntries((await q("select ablauf_id, deckel from public.zwilling_ablauf_deckel")).map((r) => [r.ablauf_id, r.deckel]));
+    for (const [id, a] of ziel) { expect([id, dk[id]]).toEqual([id, a.deckel]); if (st[id] != null) expect([id, st[id] <= a.deckel]).toEqual([id, true]); }
+    expect(st[hand]).toBe(2);
+    const ids = new Set(ziel.map(([id]) => id));
+    const rest = (b) => JSON.parse(b).ablauf.filter((r) => !ids.has(r.ablauf_id));
+    expect(rest(await bild())).toEqual(rest(vor));   // rien d'autre touché, paie comprise
+    expect(st[LOHN]).toBe(2);
+    expect(JSON.parse(await bild()).katalog).toEqual(JSON.parse(vor).katalog);
+    // clé AN : le serveur rabat désormais à 2 une demande plus haute
+    await karte(true);
+    await q("update public.zwilling_ablauf_stufe set stufe = 4 where ablauf_id = $1", [hand]);
+    expect((await q("select stufe from public.zwilling_ablauf_stufe where ablauf_id = $1", [hand]))[0].stufe).toBe(2);
+    await karte(false);
+    await q("update public.zwilling_ablauf_stufe set stufe = 2 where ablauf_id = $1", [hand]);
+    const zwei = await bild();
+    await W.exec(MIG4);
+    expect(await bild()).toBe(zwei);   // rejouable
+    // inverse : les lignes d'avant, lues dans la sauvegarde
+    await W.exec(INV4);
+    expect(await bild()).toBe(vor);
+    expect(await q("select ablauf_id, deckel, domaene from public.zwilling_ablauf_deckel order by ablauf_id")).toEqual(dkVor);
+    expect((await q("select to_regclass('public.zwilling_projekte_deckel_vorher') t"))[0].t).toBe(null);
   }, 900000);
 
   it("④ inverse : exactement l'état prod", async () => {
