@@ -84,4 +84,12 @@ describe("C2-ALLUMAGE-N-FINAL · clés nées depuis 4131c4860a", () => {
     expect(ko.out).toMatch(/\(c\) concept:v2_events_factures_1219 — clé de paie ou de projets/);
     expect(ko.out).toMatch(/\(c\) concept:v2_auftrag_ein_fakt_1219 — clé de paie ou de projets/);
   }, 180000);
+
+  it("⑥ I93-bis : zugang n° 48 = version clé de I95 (c269a4e2a3 avec zugang-c1-motif d3cc25dafe), lue en 2e ; I100 condition globale ; corrige-delta-n n'est plus une condition", () => {
+    const cfg = JSON.parse(fs.readFileSync(path.resolve("scripts/c2-allumage/pose-n.json"), "utf8"));
+    expect(cfg.refs.slice(0, 2)).toEqual(["origin/reprise/pose-1218-n-essai", "origin/reprise/c2-zugang-cle-n-1219"]);
+    expect(text).toMatch(/^\| 48 \| `concept:v2_zugang_1219` \|.*c2-zugang-cle-n-1219` @ c269a4e2a3.*zugang-c1-motif-1219` @ d3cc25dafe/m);
+    expect(text).toMatch(/Condition préalable \*\*globale\*\* : aucune clé qui monte l'écran « zweiter »[\s\S]{0,120}avant I100 \(`reprise\/c2-paie-zweiter-1219`\)/);
+    expect(text).not.toMatch(/fusionner[^\n]*corrige-delta-n[^\n]*avant/i);
+  });
 });

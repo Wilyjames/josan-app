@@ -1,7 +1,8 @@
 {
- "quelle": "C2-ALLUMAGE-POSE-N (lot I39, compte 2, 19.12.2026) : sources de la pose n pour pruefen.mjs --pose=n. La PREMIÈRE ref est la pose n à blanc (colonne « Dans n ») ; les suivantes portent les clés c2 qui n'y sont pas encore, dans cet ordre de recherche. C2-ALLUMAGE-N-FINAL (I93) : + c2-corrige-delta-n-1219 (concept:v2_alarm_vorrang_1219).",
+ "quelle": "C2-ALLUMAGE-POSE-N (lot I39, compte 2, 19.12.2026) : sources de la pose n pour pruefen.mjs --pose=n. La PREMIÈRE ref est la pose n à blanc (colonne « Dans n ») ; les suivantes portent les clés c2 qui n'y sont pas encore, dans cet ordre de recherche. C2-ALLUMAGE-N-FINAL (I93) : + c2-corrige-delta-n-1219 (concept:v2_alarm_vorrang_1219). I93-bis : + c2-zugang-cle-n-1219 (version clé de concept:v2_zugang_1219, I95), lue juste après la pose n.",
  "refs": [
   "origin/reprise/pose-1218-n-essai",
+  "origin/reprise/c2-zugang-cle-n-1219",
   "origin/reprise/c2-integration-1219",
   "origin/reprise/c2-zugang-c1-1219",
   "origin/reprise/c2-kontinuitaet-experte-1219",

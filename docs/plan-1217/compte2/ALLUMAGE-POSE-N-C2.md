@@ -12,7 +12,8 @@ en staging : c'est la COORDINATION 1 qui allume, **après la pose n**, dans l'or
 | C2-ZUGANG-C1 (F41) | `origin/reprise/c2-zugang-c1-1219` @ c6ed9a0a3b (I81 : 0e97524152) | `concept:v2_zugang_c1_1219` (branche sur la pose m) |
 | C2-KONTINUITAET-EXPERTE (F38) | `origin/reprise/c2-kontinuitaet-experte-1219` @ 552a36ae5a | `concept:v2_kontinuitaet_experte_1219` (branche sur la pose m) |
 | C2-168-APPELANT (F29) | `origin/reprise/c2-168-appelant-1219` @ 1e0c4e75f3 | `concept:v2_neuberechnen_1219` — I93 : 9b3f90e410 est **dans la pose n** (fiche et lecteur) |
-| C2-CORRIGE-DELTA-N (I70) | `origin/reprise/c2-corrige-delta-n-1219` @ a463b2d3c3 | `concept:v2_alarm_vorrang_1219` (doublon de I94 : à ne pas allumer) et `concept:v2_pilot_p3_1219` (n° 53) ; pas encore dans la pose n |
+| C2-CORRIGE-DELTA-N (I70) | `origin/reprise/c2-corrige-delta-n-1219` @ a463b2d3c3 | `concept:v2_alarm_vorrang_1219` (doublon de I94 : à ne pas allumer) et `concept:v2_pilot_p3_1219` (n° 53) ; pas encore dans la pose n. Reste utile pour D-1/D-2/D-3, **sans** sa partie code alarm_vorrang ; n'est pas une condition d'allumage (I93-bis) |
+| C2-ZUGANG-CLE-N (I95) | `origin/reprise/c2-zugang-cle-n-1219` @ c269a4e2a3 | version clé de `concept:v2_zugang_1219` (n° 48), lue en priorité ; à poser avec `reprise/zugang-c1-motif-1219` @ d3cc25dafe (I93-bis) |
 | C2-A17-GELD (A17) | `origin/reprise/c2-a17-geld-1219` @ 6aa6923afe | `concept:v2_auftrag_ein_fakt_1219` — dans la pose n ; clé de **projets** : « Pas à poser » |
 | C2-APPELANTS-A (I78, A5) | `origin/reprise/c2-appelants-a-1219` @ 9534a7b60c | appelant `mitRahmenLeser` de `concept:v2_audit_14_15_1219` (n° 5, déjà dans n) — pas encore dans la pose n |
 | Listes d'avant | `docs/plan-1217/audit/ALLUMAGE-ORDRE.md` (liste corrigée, 30 clés) puis `allumage-pose-n.md` (`reprise/plan-1217` @ b03fd10c23) | prérequis comptés comme allumés **avant** cette liste (sauf les lignes EN ATTENTE) |
@@ -98,7 +99,7 @@ Mitarbeiter ; **403** = appel refusé par le serveur ; **perf** = calcul ou char
 | 45 | `concept:v2_maxalter_1219` | Büro mit Planrecht (Quellen-Streifen) | `concept:v2_quellen_zeit_1218` ; `concept:v2_echte_daten_1217` (accord des propriétaires des sources) | an | `maxAlterFuer()` rend `{}` | oui | **accord** : une source « veraltet » met un écran en doute ; correctif useMemo (F33) sur `reprise/c2-montages-1219` @ b64f7bc5ef |
 | 46 | `concept:v2_pilot_profil_1219` | GF, Administrator (carte) ; wirkt je Profil | `concept:v2_pilot_1219` (décision de la GF, phase Pilot auf Lesen) | an | `sichtbarFuer` = `read_from === "an"` | oui | **décision GF** ; aucun droit élargi (« Recht fehlt ») |
 | 47 | `concept:v2_population_1219` | 15 Büro-Profile, nie Mitarbeiter | `concept:v2_pilot_profil_1219` (décision de la GF) | an | rien n'ouvre « population » | oui | **décision GF** ; définition vide = personne ; MA jamais |
-| 48 | `concept:v2_zugang_1219` | alle Profile, die schon einen V2-Bildschirm sehen (dieselben Rechte) | — | an | `ansicht/stil.js` et `lage/stil.js` de la base ; octet | non — `reprise/c2-integration-1219` @ 4c34e80f29 | aucun : cibles tactiles au téléphone seulement ; MA non ; 403 non ; paie non (I81 : clé arrivée sur c2-integration après I39) |
+| 48 | `concept:v2_zugang_1219` | alle Profile, die schon einen V2-Bildschirm sehen (dieselben Rechte) | — | an | `ansicht/stil.js` et `lage/stil.js` de la base ; octet | non — `reprise/c2-zugang-cle-n-1219` @ c269a4e2a3 (I95, avec `reprise/zugang-c1-motif-1219` @ d3cc25dafe) | aucun : cibles tactiles au téléphone seulement ; MA non ; 403 non ; paie non (I81 : clé arrivée sur c2-integration après I39 ; I93-bis : version clé de I95) |
 | 49 | `concept:v2_banc_croise_1219` | Büro-Profile mit „Ziel suchen“ (Geschäftsführung, Disposition) | — | an | `sucheFuer()` n'appelle pas `zielSucheKreuz` ; octet | non — `reprise/c2-integration-1219` @ 4c34e80f29 | aucun (règle de calcul du jumeau, client seulement) ; MA non ; paie non (I81) |
 | 50 | `concept:v2_perf_1219` | kein eigener Bildschirm — alle Profile mit V2-Verdikten | — | an | `personalPruefen` sans `schnell` ; octet | non — `reprise/c2-integration-1219` @ 4c34e80f29 | **perf** seulement en mieux (même sortie, moins de temps) ; MA non ; paie non (I81) |
 | 51 | `v2audit:g7_vorpruefung_1218` | Büro mit Zwilling-Regler (Geschäftsführung, Disposition) — wer ein Dossier entscheidet | `concept:v2_dossier_1218` (allumage-pose-m 7) ; migration `20261218540200` posée | an | RPC 55000 avant toute lecture ; `entscheiden` comme avant | oui | **serveur** ; clé du compte 1 : même ligne que allumage-pose-n.md **14.12** (C) — A28 ; l'ordre de C fait foi ; **condition préalable (COORD 2) : lot I100 posé** — `keine-paie` rouge sur la pose n e19e77461b (`zweiterStand.js` → `rechte.js` → paie) |
@@ -196,6 +197,8 @@ concept:v2_pilot_p3_1219
 
 Conditions (COORD 2, I93) : `concept:v2_audit_12_1219` (bloc 1) **seulement si I94 est fusionnée**, sinon la sauter (AUS) ;
 `v2audit:g7_vorpruefung_1218` et `v2audit:k1_zweiter_1218` (bloc 3) **seulement après le lot I100** (`keine-paie` vert).
+Condition préalable **globale** : aucune clé qui monte l'écran « zweiter » (`v2audit:k1_zweiter_1218`, `concept:v2_dossier_1218`)
+avant I100 (`reprise/c2-paie-zweiter-1219`).
 
 Forme SQL, une clé à la fois (même forme que `allumage-pose-n.md`), contrôle avant et après par le bloc 0 de ce document :
 
@@ -237,7 +240,7 @@ sur leur nom), plus les clés nommées par la COORDINATION 2. « Dans n » = com
 | `concept:v2_alarm_vorrang_1219` | `reprise/c2-corrige-delta-n-1219` @ a463b2d3c3 | non | **non** | doublon de I94 (COORD 2) : à ne pas allumer, AUS |
 | `zwilling:chat_ereignis_1219` | F55 (`besoins/f55/01`, appliqué) ; ETAT-CIBLE (t12) | oui | oui | n° 43 : F55 et l'entrée ETAT-CIBLE sont dans n ; migration 20261219503600 posée d'abord (COORD) |
 | `concept:v2_audit_14_15_1219` | appelant A5 `reprise/c2-appelants-a-1219` @ 9534a7b60c | oui (clé) / non (appelant) | oui | n° 5 ; sans effet visible tant que l'appelant et le patch 01 du compte 1 ne sont pas posés |
-| `concept:v2_zugang_1219` | `reprise/c2-integration-1219` @ 16d58517dd | non | non (pas encore) | n° 48 (I81) ; branche pas encore posée |
+| `concept:v2_zugang_1219` | `reprise/c2-zugang-cle-n-1219` @ c269a4e2a3 (I95) | non | non (pas encore) | n° 48 (I81) ; version clé de I95, à poser avec `reprise/zugang-c1-motif-1219` @ d3cc25dafe |
 | `concept:v2_pilot_p3_1219` (née avant 4131c4860a, I21) | `reprise/c2-pilot-p3-1219` @ cc7e048099 | non | non (pas encore) | n° 53 ; trouvée par l'outil (i) ; branche pas encore posée |
 
 Jamais dans une liste : `vernetzung:pont_1218` (attend), `vernetzung:wirkung_projekte_1217` (éteinte), `vernetzung:wirkung_lohn_1217`,
@@ -292,5 +295,9 @@ Le manifeste (`schalterManifest.json`) ne compte pas les clés lues par une cons
    **15.4** `concept:v2_projekte_deckel_1219` : ce sont des clés de **projets** (« Auftrag geändert », plafond Projekte).
    Lohn/Projekte : manuell, auf Wunsch des Chefs — à retirer de l'ordre, ou à allumer seulement sur demande du Chef.
 7. (I93, COORD 2) n° 4 `concept:v2_audit_12_1219` : seulement avec I94 (`reprise/c2-audit12-gf-1219` @ 9430a45e28) fusionnée ; sinon AUS.
-8. (I93, COORD 2) `keine-paie` rouge sur la pose n e19e77461b (`zweiterStand.js` → `rechte.js` → paie) : le lot **I100** est la
-   condition préalable de tout allumage qui touche `v2audit:k1_zweiter_1218` / `concept:v2_dossier_1218` (n° 51, 52 ; et 15.1 de C).
+8. (I93, COORD 2) `keine-paie` rouge sur la pose n e19e77461b (`zweiter/zweiterStand.js` → `lib/rechte.js` → `lohnKontoProfile.js`) :
+   le lot **I100** (`reprise/c2-paie-zweiter-1219`) est la condition préalable **globale** : aucune clé qui monte l'écran « zweiter »
+   (`v2audit:k1_zweiter_1218`, `concept:v2_dossier_1218`) avant I100 (n° 51, 52 ; et 15.1 de C).
+9. (I93-bis) n° 48 `concept:v2_zugang_1219` : poser la version clé de I95 `reprise/c2-zugang-cle-n-1219` (c269a4e2a3) avec
+   `reprise/zugang-c1-motif-1219` (d3cc25dafe). `reprise/c2-corrige-delta-n-1219` reste utile pour D-1/D-2/D-3, sans sa partie code
+   alarm_vorrang ; elle n'est plus une condition d'allumage.
