@@ -136,7 +136,7 @@ describe("concept 10.5 · ④ gardes", () => {
     //  ③ LOT = commits non-fusion qui touchent maoptionen/ : pour chacun, MaHeute.jsx et App.jsx sont inchangés (parent → commit) ;
     //  ④ FENÊTRE M..HEAD, M = merge-base avec la référence NOMMÉE origin/reprise/pose-1218-n-essai (absente → NON PROUVÉ). Tout commit
     //    de la fenêtre qui touche ces fichiers est examiné, FUSIONS COMPRISES (git log -m, diff contre chaque parent) : un commit
-    //    non-fusion y est inattribuable (NON PROUVÉ) ; une fusion qui touche aussi maoptionen/ dans le MÊME diff l'est aussi ;
+    //    non-fusion y est inattribuable (NON PROUVÉ) ; une fusion qui touche aussi maoptionen/ dans le MÊME diff contre un parent PORTEUR du lot l'est aussi ;
     //    les autres fusions sont celles d'AUTRES lots (train) et ne comptent pas ;
     //  ⑤ aucune trace du lot par son nom (plus haut).
     // LIMITES écrites : (a) une ligne SANS nom du lot apportée par une FUSION d'une autre branche est indiscernable d'une fusion
@@ -163,6 +163,8 @@ describe("concept 10.5 · ④ gardes", () => {
         const dateien = git("diff", "--name-only", par, c, "--", ...EPINGLES).trim();
         if (dateien === "") continue;
         if (eltern.length < 2) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche ${dateien.replace(/\n/g, ", ")} : ligne inattribuable`);
+        // un parent SANS le lot (ex. la prod fusionnée au train) donne un diff qui contient tout le lot : il ne dit rien (limite a)
+        try { git("cat-file", "-e", `${par}:${LOT_DIR}/MaOptionen.jsx`); } catch { continue; }
         expect(git("diff", "--name-only", par, c, "--", LOT_DIR).trim(), `NON PROUVÉ : la fusion ${c} (parent ${par}) touche ${dateien.replace(/\n/g, ", ")} ET le lot dans le même diff`).toBe("");
       }
     }
