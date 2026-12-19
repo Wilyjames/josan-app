@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { syncBuiltinESMExports } from "node:module";
+import { syncBuiltinESMExports, registerHooks } from "node:module";
 
 const WURZEL = process.env.WACHE_WURZEL || process.cwd();
 const JOURNAL = process.env.WACHE_JOURNAL || path.join(WURZEL, "node_modules", ".wache-css-1219.log");
@@ -24,9 +24,12 @@ function pfadText(p) {
     return String(p);
   } catch { return ""; }
 }
+const PGLITE_PFAD = /node_modules\/@electric-sql\/pglite/;   // règle n°46 (COORD2 19:12Z) : PGlite refusé, niveau 2 (chemin)
+const PGLITE_SPEC = /^@electric-sql\/pglite(\/|$)/;           // niveau 1 (spécifieur)
 export function verboten(p) {
   const roh = pfadText(p); if (!roh) return false;
   const abs = path.resolve(roh.replace(/^file:\/\//, "")).split("\\").join("/");
+  if (PGLITE_PFAD.test(abs)) return true;
   const rel = path.relative(WURZEL, abs).split("\\").join("/");
   if (AUSNAHMEN.has(rel)) return false;
   return PAIE_NAME.test(abs) || /lohn/i.test(abs);
@@ -52,3 +55,5 @@ for (const n of ["readFile", "open", "readdir", "opendir"]) {
   fsp[n] = function (p, ...r) { if (verboten(p)) return Promise.reject(melden(p)); return orig.call(this, p, ...r); };
 }
 syncBuiltinESMExports();
+// Règle n°46, niveau 1 : la résolution du spécifieur « @electric-sql/pglite » (et sous-chemins) est refusée, avec journal.
+if (typeof registerHooks === "function") registerHooks({ resolve(spec, ctx, next) { if (PGLITE_SPEC.test(spec)) throw melden(spec); return next(spec, ctx); } });

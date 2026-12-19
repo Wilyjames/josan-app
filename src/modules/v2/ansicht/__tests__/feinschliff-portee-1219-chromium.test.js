@@ -34,6 +34,11 @@ const SCHIRM = {
   mzV1: ["mein_zwilling", "<section class=\"tb-mz\">Mein digitaler Zwilling</section>"],
   planspiel: ["mein_zwilling", `<div class="ps1215-tor" data-ps-tor="planspiel">${KARTE}</div>`],
   hostV1: ["plan", KARTE],
+  // hôtes V1 de l'inventaire J × barre (COORD3 20:56Z) : DOM SYNTHÉTIQUE, aucune donnée réelle, aucun mot de paie
+  gfcockpit: ["gfcockpit", `<section class="gf-kopf">Cockpit</section>${KARTE}<section><button>Öffnen</button></section>`],
+  tagesberichte_team: ["tagesberichte_team", `<section>Berichte</section>${KARTE}<section><button>Öffnen</button></section>`],
+  plan: ["plan", `<section>Wochenplan</section>${KARTE}<section><button>Öffnen</button></section>`],
+  fuel: ["fuel", `<section>Kraftstoff</section>${KARTE}<section><button>Öffnen</button></section>`],
   ma: ["heute", `<div class="maapp">${KARTE}</div>`],
 };
 const SEITENREGELN = [];
@@ -75,7 +80,7 @@ describe("portée des règles de page (Chromium, menu réel)", () => {
   for (const [name, soll] of [["lageV2", true], ["mzV2", true]]) {
     it(`témoin : ${name} → règles de page présentes`, async () => { const m = await messen(name); expect(m.seite > 0).toBe(soll); });
   }
-  for (const name of ["assistent", "entscheidungen", "lageOhneV2", "mzV1", "planspiel", "hostV1", "ma"]) {
+  for (const name of ["assistent", "entscheidungen", "lageOhneV2", "mzV1", "planspiel", "hostV1", "gfcockpit", "tagesberichte_team", "plan", "fuel", "ma"]) {
     it(`${name} → aucune règle de page, aucun titre D9`, async () => { const m = await messen(name); expect(m.seite).toBe(0); expect(m.titel).toBe(0); });
   }
   it("titre D9 : MZ V2 seulement", async () => { expect((await messen("mzV2")).titel).toBe(1); expect((await messen("lageV2")).titel).toBe(0); });
@@ -129,6 +134,33 @@ const STYLES = fs.readFileSync(path.resolve(__dirname, "../../../../styles.js"),
 // la règle de BASE du sélecteur : position:fixed ET z-index dans le même bloc (les retouches de @media sans position sont ignorées)
 const regel = (sel) => { const re = new RegExp("(?:^|[\\s}])(" + sel.replace(/[.]/g, "\\.") + "\\{[^}]*\\})", "gm"); for (const m of STYLES.matchAll(re)) if (/position:fixed/.test(m[1]) && /z-index:\d+/.test(m[1])) return m[1]; return null; };
 const SCHICHTEN = { dialogue: [".modal-bg", '<div class="modal-bg"><div style="width:100%;height:100%"></div></div>'], menu: [".side-ov", '<div class="side-ov"></div>'], voile: [".phc-voile", '<div class="phc-voile"></div>'], toast: [".toasts", '<div class="toasts" style="pointer-events:auto;right:0;bottom:0;left:0;top:0"><div style="flex:1"></div></div>'] };
+// INVENTAIRE PAR LA PORTÉE (COORD3 20:56Z) : la règle du J n'agit que sous SEITE (Lage V2, MZ V2). Sur tout autre écran où le J
+// et la barre coexistent, la clé AN ne change RIEN au J : même boîte, même z-index, même élément au centre que clé AUS.
+async function jZustand(name, breite, premium, css) {
+  await page.setViewportSize({ width: breite, height: 844 });
+  const [view, inhalt] = SCHIRM[name];
+  const html = `<style>${LEISTE}${T3}${css}</style><div class="shell">${menu(view)}<div class="main"><main class="content">${inhalt}</main></div><span class="jt-tor" style="display:contents"><button class="jd-knopf"><b>J</b><i class="jd-zahl">99+</i></button></span></div>`;
+  const r = await page.evaluate(([html, premium]) => {
+    if (premium) document.documentElement.setAttribute("data-tel-premium", ""); else document.documentElement.removeAttribute("data-tel-premium");
+    document.body.innerHTML = html;
+    const j = document.querySelector(".jd-knopf"); const q = j.getBoundingClientRect(); const s = getComputedStyle(j); const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+    return JSON.stringify({ box: [q.left, q.top, q.width, q.height].map(Math.round), z: s.zIndex, oben: !!(t && t.closest(".jd-knopf")), leiste: !!(t && t.closest(".mobbar")) });
+  }, [html, premium]);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  return r;
+}
+describe("HOTFIX J · inventaire par la portée : hors Lage V2 / MZ V2, clé AN = clé AUS pour le J (390/620, premium et standard)", () => {
+  for (const name of ["gfcockpit", "tagesberichte_team", "plan", "fuel", "hostV1", "assistent", "entscheidungen", "lageOhneV2", "mzV1", "planspiel", "ma"]) for (const breite of [390, 620]) for (const premium of [false, true]) {
+    it(`${name} · ${breite} · ${premium ? "tel-premium" : "standard"} : J identique AN/AUS, visible, jamais sous .mobbar`, async () => {
+      const an = await jZustand(name, breite, premium, FEIN_CSS); const aus = await jZustand(name, breite, premium, "");
+      expect(an).toBe(aus); const o = JSON.parse(an); expect(o.oben).toBe(true); expect(o.leiste).toBe(false);
+    });
+  }
+  for (const name of ["lageV2", "mzV2"]) it(`témoin : ${name} · 390 · tel-premium → la clé AN CHANGE le J (règle D4 active)`, async () => {
+    expect(await jZustand(name, 390, true, FEIN_CSS)).not.toBe(await jZustand(name, 390, true, ""));
+  });
+});
+
 describe("HOTFIX J : dialogue, menu, voile, toast ouverts restent AU-DESSUS du J (390, tel-premium et standard)", () => {
   for (const [art, [sel, html]] of Object.entries(SCHICHTEN)) {
     it(`règle ${sel} lue dans styles.js, z-index > 41`, () => { const r = regel(sel); expect(r).toBeTruthy(); expect(Number(r.match(/z-index:(\d+)/)[1])).toBeGreaterThan(41); });

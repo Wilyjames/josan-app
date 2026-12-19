@@ -3,8 +3,15 @@
 // pour chaque écran du menu (hors paie/projets, jamais ouverts), au téléphone (390 et 620), en tel-premium ET sans :
 // le J et la .mobbar coexistent-ils ? elementFromPoint au centre du J = le J ? Aucun texte d'écran n'est écrit : ids de vue seulement.
 //   node scripts/css-feinschliff-1219/jinventar.mjs --profil admin|dispo|ma [--fein] [--breiten 390,620]
-import { chromium } from "playwright";
-import { karte } from "./karte.mjs";
+// ⚠ AVERTISSEMENT (COORD3 20:51Z / 20:56Z, réserve R1 de K-REVUE-2) : ce script pilotait l'app COMPLÈTE sur un serveur vite de dev.
+// vite LIT et sert alors les modules de paie que App.jsx importe. paieBouchonVite existe (scripts/paie-garde.vite.mjs, essai), pour vitest seulement. Règle n°52 : aucun serveur de l'app sans bouchon monté + wache + contre-épreuve. Cet outil reste hors service.
+// Il est donc HORS SERVICE : il refuse de démarrer. Aucun serveur de l'app (dev, preview, dist servi) n'est permis.
+// L'inventaire « J × barre du bas » se fait par la PORTÉE et par le harnais setContent du banc
+// src/modules/v2/ansicht/__tests__/feinschliff-portee-1219-chromium.test.js (DOM synthétique, sans serveur, sous la wache).
+console.error("jinventar.mjs : HORS SERVICE (serveur de l'app interdit). Voir le banc feinschliff-portee-1219-chromium.test.js.");
+process.exit(2);
+// (import de playwright retiré : le script ne doit rien charger)
+// (import de karte.mjs retiré)
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const FEIN = process.argv.includes("--fein");
 const PROFIL = arg("profil", "admin");
