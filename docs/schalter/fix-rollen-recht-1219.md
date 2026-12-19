@@ -9,7 +9,7 @@ que la table n'est pas lue.
 
 | Porte | Droit lu | Porteurs d'aujourd'hui |
 |---|---|---|
-| Planspiel `darfProfilInnen` (profil/kern.js), quartiers sans écran (quartiere.js), Zentrale (zentrale.js, host/montagen.js zentraleAn), lecture Autopilot et miroir A5 (host/appDaten.jsx ×2), sources Leitung (host/quellen.js ×3, pupitre/pupitreDaten.js, quellenLeser.js cockpit) | `sonder.vollzugriff` (existant) | chefin, master |
+| Planspiel `darfProfilInnen` (profil/kern.js), quartiers sans écran (quartiere.js), Zentrale (zentrale.js, host/montagen.js zentraleAn), lecture Autopilot et miroir A5 (host/appDaten.jsx ×2, la seconde par PLANSPIEL #230), sources Leitung (host/quellen.js ×3, pupitre/pupitreDaten.js, quellenLeser.js cockpit) | `sonder.vollzugriff` (existant) | chefin, master |
 | V2 Ziel `betraegeFuer` sans mandat (ziel/rahmen.js), profil des montants `betragRolle` (ansicht/inverse/reelSchalter.js) | `sonder.gewinn_sehen` (existant) | chefin, master |
 | V2 `darfGeld` (anschluss/sicht.js), factures (propagation/geldAuftrag.js), agrégat de montants (propagation/sichtbarkeit.js `aggregat`) | `sonder.v2_betraege_sehen` (neu, 20261219610000) | chefin, statistiker, projektmanager |
 | V2 « Auftrag geändert » (propagation/geldAuftrag.js) | `sonder.v2_auftrag_aenderung_sehen` (neu) | chefin, einsatzleiter, projektmanager, fahrgemeinschaft, unterkunft, lnb |

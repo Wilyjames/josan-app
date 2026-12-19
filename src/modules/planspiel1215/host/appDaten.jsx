@@ -48,7 +48,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   //  file du Kompass (état unique déjà tenu, zustandStand) en lecture seule, Leitung seulement — aucune lecture neuve ; relu à
   //  chaque accès (la file change sans que la ville relise) → les ponts et la fiche d'un signal ou d'un pont
   if (spiegelAn(q.karte)) {
-    const sp = () => (rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) ? spiegelAus({ stand: zustandStand(), verlauf: (app._q || q).netzVerlauf || null, jetzt: Date.now() }) : null);
+    const sp = () => (PLANSPIEL_LEITUNG.includes(profil) ? spiegelAus({ stand: zustandStand(), verlauf: (app._q || q).netzVerlauf || null, jetzt: Date.now() }) : null);
     Object.defineProperty(app, "bruecken", { configurable: true, enumerable: true, get: () => { try { return brueckenAus(sp()); } catch { return null; } } });
     app.spiegelZeilen = (id) => { try { return spiegelZeilen(id, sp()); } catch { return null; } };
   }

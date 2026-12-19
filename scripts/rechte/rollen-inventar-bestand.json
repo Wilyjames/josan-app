@@ -5730,7 +5730,7 @@
    "am": "2026-12-19",
    "basis": "reprise/rollen-recht3-1219 sur f5b5566928",
    "stellen": 1,
-   "grund": "V2-RECETTE, lot 2 droits par nom de rôle (COORD #178 suite) : PLANSPIEL_LEITUNG (quellen ×3, pupitreDaten, quellenLeser, montagen zentraleAn, appDaten spiegel A5) → sonder.vollzugriff ; sichtbarkeit aggregat → sonder.v2_betraege_sehen ; reelSchalter betragRolle → sonder.gewinn_sehen ; 7 verwendungen retirées ; codeVorladen1219 BUERO_PROFILE tor bestehend (égalité src/__tests__/rechte/rollen-recht-1219.test.js) ; PlanspielTor.jsx:46 laissé (épinglé)"
+   "grund": "V2-RECETTE, lot 2 droits par nom de rôle (COORD #178 suite) : PLANSPIEL_LEITUNG (quellen ×3, pupitreDaten, quellenLeser, montagen zentraleAn) → sonder.vollzugriff (appDaten.jsx:51 spiegel A5 : par PLANSPIEL #230) ; sichtbarkeit aggregat → sonder.v2_betraege_sehen ; reelSchalter betragRolle → sonder.gewinn_sehen ; 7 verwendungen retirées ; codeVorladen1219 BUERO_PROFILE tor bestehend (égalité src/__tests__/rechte/rollen-recht-1219.test.js) ; PlanspielTor.jsx:46 laissé (épinglé)"
   }
  ]
 }
