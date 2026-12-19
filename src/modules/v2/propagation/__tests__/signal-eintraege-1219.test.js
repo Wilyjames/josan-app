@@ -41,16 +41,17 @@ describe("concept 12.3 — clé AUS : rien ne change", () => {
     const src = readFileSync(join(HIER, "../index.js"), "utf8");
     expect(src).not.toMatch(/signalEintraege/);
   });
-  it("signalPlan.js n'est pas touché : aucun des quatre types n'y est encore (BESOIN COMPTE 1 : un import)", () => {
-    for (const t of TYPEN) expect(signalVon(t)).toBeNull();
+  it("signalPlan.js porte les quatre types (BESOIN posé par le compte 1, fusion besoins-c2 0ee052d237), sous la clé du lot seulement", () => {
+    for (const t of TYPEN) expect(signalVon(t)).toMatchObject({ typ: t, schalter: V2_SIGNAL_EINTRAEGE_SCHALTER });
   });
 });
 
 describe("concept 12.3 — les quatre entrées, forme de signalPlan.js", () => {
   it("les quatre types demandés en vague 1, uniques, jamais en double avec un type existant", () => {
     expect(V2_SIGNAL_EINTRAEGE.map((e) => e.typ)).toEqual(TYPEN);
-    const existants = new Set(SIGNALE.map((s) => s.typ));
-    for (const e of V2_SIGNAL_EINTRAEGE) expect(existants.has(e.typ)).toBe(false);
+    // recopiées dans signalPlan.js (0ee052d237) : chacune une seule fois, jamais en double avec un autre type
+    for (const e of V2_SIGNAL_EINTRAEGE) expect(SIGNALE.filter((s) => s.typ === e.typ)).toHaveLength(1);
+    expect(new Set(SIGNALE.map((s) => s.typ)).size).toBe(SIGNALE.length);
     expect(Object.isFrozen(V2_SIGNAL_EINTRAEGE)).toBe(true);
   });
   it("règle 1 : ce qui a changé, qui agit (profil du bureau, jamais une personne ni la paie), avant quand, lieu = dossier", () => {
