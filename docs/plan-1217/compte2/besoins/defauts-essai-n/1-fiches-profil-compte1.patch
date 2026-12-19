@@ -1,0 +1,26 @@
+diff --git a/docs/schalter/concept-v2-parallel-1218.md b/docs/schalter/concept-v2-parallel-1218.md
+index 40b506e79f..2fb00fc048 100644
+--- a/docs/schalter/concept-v2-parallel-1218.md
++++ b/docs/schalter/concept-v2-parallel-1218.md
+@@ -2,6 +2,8 @@
+ 
+ **Clé** : `read_from["concept:v2_parallel_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/parallel.js`).
+ 
++**Profil** : kein eigener Bildschirm. Der Vergleich V1/V2 liegt in `v2Lage` und erscheint nur dort, wo die V2-Lage schon gezeigt wird (Geschäftsführung, Administrator) ; Mitarbeiter-Konten : nichts. Kein neues Recht.
++
+ **Rückweg** : clé ≠ "an" → `v2Lage` (anschluss/lage.js) rend exactement l'objet d'hier (banc : même JSON, champ ajouté retiré). Aucun écran V1
+ n'est modifié, aucun serveur, aucune écriture, aucune paie.
+ 
+diff --git a/docs/schalter/concept-v2-vertraege-echt-1218.md b/docs/schalter/concept-v2-vertraege-echt-1218.md
+index 9e2591f10a..8895283d11 100644
+--- a/docs/schalter/concept-v2-vertraege-echt-1218.md
++++ b/docs/schalter/concept-v2-vertraege-echt-1218.md
+@@ -2,6 +2,8 @@
+ 
+ **Clé** : `read_from["concept:v2_vertraege_echt_1218"] = "an"` — AUS par défaut. Lue par le client seulement (`src/modules/v2/anschluss/vertragEcht.js`).
+ 
++**Profil** : kein eigener Bildschirm. Die Vertragsprüfung liegt in `v2Lage` und `varianteRechnen` und erscheint nur dort, wo die V2-Lage und der Vergleich schon gezeigt werden (Geschäftsführung, Administrator) ; Mitarbeiter-Konten : nichts. Kein neues Recht.
++
+ **Rückweg** : clé ≠ "an" → `v2Lage` (anschluss/lage.js) et `varianteRechnen` (ansicht/vergleich.js) rendent exactement les objets d'hier
+ (banc : même JSON, champ ajouté retiré). Aucun serveur, aucune écriture, aucune paie.
+ 
