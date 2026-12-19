@@ -149,7 +149,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 135 | v2-recette-an-c1-1218 (recette AN 33 clés, rapport + scripts ; 0 défaut hors terrain_1217/echte_daten) | 80e623b337 | V2 | docs/scripts seul ; 23 clés concept:v2_* allumées STAGING 02:45Z, prod après verdict CSS V2 |
 | 136 | mz-baenke-basis-1219 (banc mz-1218 ⑥ base App.jsx = R7-FIX, 30/30) | 56f43a687a | MZ | banc seul |
 | 137 | c-quellenband-a61-1219 (A61 : QuellenBand + V2Krise par la porte, keine-paie .jsx 49→17 ; contient #130) | 196bffae7b | C | zufuhr 5/5, zeit 33/33, keine-paie 422/423 (zweiterStand) |
-| 138 | planspiel2-innen-ablauf-titel-1219 (InnenAnsicht : « nicht gelesen » au lieu de 0 ; liens Ablauf nommés) — base PROD, candidat hotfix avec PLANSPIEL-3 visuel | 199e8e25b0 (=8067cb0c6d + banc sans skip) | PLANSPIEL-2 | innen-ansicht 40/40, chromium 2/2 UTC+Berlin |
+| 138 | planspiel2-innen-ablauf-titel-1219 (InnenAnsicht : « nicht gelesen » au lieu de 0 ; liens Ablauf nommés) — base PROD, candidat hotfix avec PLANSPIEL-3 visuel | 199e8e25b0 (=8067cb0c6d + banc sans skip) — **EN PROD 03:20Z (d6362d262f)** | PLANSPIEL-2 | innen-ansicht 40/40, chromium 2/2 UTC+Berlin |
 | 139 | c2-seul-zyklus-couche-1219 (I105 n°1) | 7d2cd7fc6b | COMPTE 2 | 1 commit sur 88ae62f970 |
 | 140 | c2-seul-lookbehind-banc-1219 (I105 n°3) | 219e2dbe66 | COMPTE 2 | banc |
 | 141 | c2-seul-garde-cycles-1219 (I109) | 7399d46a85 | COMPTE 2 | 1 commit sur 88ae62f970 |
@@ -164,7 +164,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 150 | mz-schnell-an-1219 (build-schalter.json VITE_PERF_MZ_SCHNELL_1218 = an ; APRÈS #93) | a5000eea21 | MZ | build AN 161 assets, 0 hôte, Planspiel ouvert |
 | 151 | c24-garde-f-essai-1219 (remplace c24-garde-f-1217 9d2b630041 : bancs ablaeufe-1216 réellement exécutés + dokumente-schirm, 3 listes régénérées par script ; altWeg déjà dans l'essai) | eb71a1a907 | C | bancs/docs seuls, verts UTC+Berlin |
 | 152 | c-registre-read-from-1219 (read_from.json source : 3 clés AN prod 02:31Z, nachtrag) | dd4ff9a32e | C | docs ; REGISTRE-LIVRAISON régénéré à la pose |
-| 153 | terrain-am-datum-1219 (maEcht lit schichtKey/snap de la vraie porte : jour + statut justes ; « (Datum nicht gelesen) » jamais « am — ») — base PROD, hotfix avec #138 + visuel P3 ; requis avant concept:v2_ecran_terrain_1217 | ffc01dad39 | TERRAIN | am-datum 9/9 chaîne réelle UTC+Berlin, voisins verts |
+| 153 | terrain-am-datum-1219 (maEcht lit schichtKey/snap de la vraie porte : jour + statut justes ; « (Datum nicht gelesen) » jamais « am — ») — base PROD, hotfix avec #138 + visuel P3 ; requis avant concept:v2_ecran_terrain_1217 | ffc01dad39 — **EN PROD 03:20Z (d6362d262f)** | TERRAIN | am-datum 9/9 chaîne réelle UTC+Berlin, voisins verts |
 | 154 | c-d5-rouges-1219 (D5/D5bis ré-ancrés par script, docs générées ; après #151 : relancer katalog-bauen + vernetzung-bauen) | 93edc60ba5 | C | d5 5/5, d5bis 11/11 |
 | 155 | planspiel-v2-1218 lot ④ Südtor (planspiel:innen_ansicht_1218 + innen_baustelle_1218 AUS ; contient ③ #129) | f486560ad0 | PLANSPIEL | 24/24 UTC+Berlin, sécu 9/9, build 0 hôte |
 | 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 | MZ | 7/7 UTC+Berlin |
