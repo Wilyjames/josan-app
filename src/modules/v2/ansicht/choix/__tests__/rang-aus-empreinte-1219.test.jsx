@@ -3,7 +3,7 @@
 //  Le lot (C2-INVERSE-REEL 221143c4ed + C2-ABWAEGUNG-RANG 77bbaba382 + correctif 9c44dfa2fa) touche Choix.jsx, choixWelt.js,
 //  StrategieGF.jsx (InverseEcht) : avec concept:v2_inverse_reel_1219 et concept:v2_abwaegung_rang_1219 absentes ou ≠ « an »,
 //  le Vergleich (Strategie GF + Choix) et l'écran Choix rendent exactement ce que rendait la pose n 1127c6eda2, AVANT le lot.
-//  Fixture rang-aus-empreinte-1219.json : écrite UNE fois sur la pose n 1127c6eda2 par CE fichier (RANG_AUS_SCHREIBEN=1) ;
+//  Fixture rang-aus-empreinte-1219.json : écrite par CE fichier (RANG_AUS_SCHREIBEN=1), d'abord sur la pose n 1127c6eda2, puis (I145, après hotfix3/4 et #149) sur b5537e74a9 SANS le lot (câblage de StrategieGF/Choix/choixWelt défait) ;
 //  ce banc n'importe aucun fichier du lot (il tourne tel quel sur la pose n). Données fictives des écrans. UTC et Berlin.
 // ============================================================
 import fs from "node:fs";
