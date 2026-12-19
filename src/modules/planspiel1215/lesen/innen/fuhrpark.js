@@ -21,6 +21,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
+import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "fuhrpark";
 export const INNEN_FUHRPARK_SCHALTER = "planspiel:innen_fuhrpark_1218";
@@ -72,7 +73,7 @@ function tuevZustand(tuevBis, heute) {
   return d < 0 ? "abgelaufen" : d <= BALD_TAGE ? "läuft bald ab" : "gültig";
 }
 
-export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
+function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
@@ -213,4 +214,16 @@ export function lesenInnenFuhrpark(quellen = {}, { profil = null, heute = null, 
   const namenKarte = N.karte();
   if (namenKarte) aus.namen = namenKarte;
   return aus;
+}
+
+/** La semaine (option `kw`, contrat de ./_kw.js) : événements datés (passé) ; TÜV dû, Zuordnung et Versicherung en cours (futur) ; un Fahrzeug seul n'a pas de date. */
+export const KW_REGEL = Object.freeze({
+  datum: (o) => (o.art === "fahrzeug" ? null
+    : o.art === "zuordnung" || o.art === "versicherung" ? { von: tagVon(o.werte && o.werte.von), bis: tagVon(o.werte && o.werte.bis) } : standTag(o)),
+  plan: (o) => (o.art === "fahrzeug" ? tagVon(o.werte && o.werte.tuevBis)
+    : o.art === "zuordnung" || o.art === "versicherung" ? { von: tagVon(o.werte && o.werte.von), bis: tagVon(o.werte && o.werte.bis) } : null),
+});
+/** L'intérieur ; `kw` absent → la sortie d'aujourd'hui, même référence. */
+export function lesenInnenFuhrpark(quellen = {}, opts = {}) {
+  return mitKw(lesenInnenFuhrparkOhneKw(quellen, opts), opts, KW_REGEL);
 }

@@ -16,12 +16,14 @@
 //   zuordnung.gen.json : { art, zustand, titel, code, element } → éléments marqués et en tête), aktionen (nœud dans la barre),
 //   alle (clés des listes montrées en entier : "gesten", "ablaeufe", "signale", "objekte:<art>") + onAlle(clé) : au plus
 //   ZEILEN_MAX (24) lignes par liste sinon, puis « Alle n zeigen ».
+//   standZusatz (nœud, null par défaut) : rendu juste sous « Stand: gelesen am … · KW » (tampons de source, clé concept:v2_quellen_1218 de l'hôte).
 //   Tolérant : objekte non-tableau (Baustelle) → section sautée ; ablaeufe/signale/gesten = chaîne → montrée telle quelle ;
 //   objet sans art/titel (Mitarbeiter) → objektRender d'abord, sinon carte « Objekt ».
 //   onZiel reçoit l'id liée (« baustelle:<id> », « mitarbeiter:<id> », « fahrzeug:<id> »…), l'étape du fil (pfad[i].ziel),
 //   ou « innen:<domaine> » quand l'objet porte son propre intérieur (o.innen, ex. maisons du Zwilling).
 // ============================================================
-import { innenCss } from "./stil.js";
+import { innenCss } from "./stil.js";   import { objekteNichtGelesen, signaleNichtGelesen, laufendNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   import { laufendZeilen } from "../../../../../lib/fixPlanspielLaufendNull1219.js";   export { sperrenNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // fix:planspiel_null_1218 (AUS : null → comme avant)
+import { nichtGelesenAnzeige } from "../quelleWort.js";   // une clé de source → son mot allemand (19.12)
 
 export const INNEN_ANSICHT_SCHALTER = "planspiel:innen_ansicht_1218";
 export const INNEN_SCHLUESSEL = INNEN_ANSICHT_SCHALTER;
@@ -32,7 +34,7 @@ const ISO = /^(\d{4})-(\d{2})-(\d{2})(T.*)?$/;
 
 /** Table d'affichage allemande des SORTES d'objets (jamais la clé brute ; banc : toutes les sortes des 15 domaines y sont). */
 export const ART_TEXT = Object.freeze({
-  bereich: "Bereich",
+  bereich: "Bereich", ablauf: "Ablauf", schritt: "Schritt",
   baustelle: "Baustelle", mitarbeiter: "Mitarbeiter", fahrzeug: "Fahrzeug", kunde: "Kunde", auftrag: "Auftrag",
   rechnung: "Rechnung", artikel: "Artikel", einheit: "Inventar", bewegung: "Bewegung", rueckgabe: "Rückgabe",
   anfrage: "Tankanfrage", beleg: "Tankbeleg", rueckzahlung: "Rückzahlung", papierkorb: "Papierkorb", zuordnung: "Zuordnung",
@@ -57,6 +59,9 @@ export const WERT_TEXT = Object.freeze({
   wirkung: "Wirkung", lexoffice: "Lexoffice", stopp: "Stopp", lohnGrenze: "Grenze Lohn", schutzGrenze: "Grenze mit Schutz", ohneSchutz: "Grenze ohne Schutz",
   bereich: "Bereich", einspruchBis: "Einspruch bis", ausgefuehrt: "Ausgeführt am", entschieden: "Entschieden am", zurueckgenommen: "Zurückgenommen am",
   ablaeufe: "Abläufe",
+  wirksam: "Wirksam", obergrenze: "Obergrenze", herkunft: "Herkunft der Stufe", schritte: "Schritte", auftraegeOffen: "Aufträge offen",
+  traeger: "Wer", auch: "Auch", ecran: "Bildschirm", recht: "Recht", ausloeser: "Auslöser", rueckweg: "Rückgängig möglich", hinweis: "Hinweis",
+  laeuft: "Läuft", neuInKw: "Neu in der KW", ausgefuehrtInKw: "Ausgeführt in der KW", abgelehntInKw: "Abgelehnt in der KW",
   typ: "Typ", tuevBis: "TÜV bis", tuev: "TÜV", fahrer: "Fahrer", adac: "ADAC", adacBis: "ADAC bis", fahrten: "Fahrten",
   von: "Von", bis: "Bis", datum: "Datum", km: "Kilometer", beitrag: "Beitrag", betrag: "Betrag", status: "Status", art: "Art",
   netto: "Netto", brutto: "Brutto", eingegangen: "Eingegangen", offen: "Offen", kunde: "Kunde", faellig: "Fällig",
@@ -322,7 +327,7 @@ export function trifft(filter, was, x) {
 export const ANKER = Object.freeze(["stand", "objekte", "ablaeufe", "signale", "gesten"]);
 
 export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, thema, nacht = false, objektRender, vorObjekten, nachObjekten, titelZusatz,
-  anker = null, filter = null, aktionen = null, alle = null, onAlle = null }) {
+  anker = null, filter = null, aktionen = null, alle = null, onAlle = null, standZusatz = null }) {
   const I = innen && typeof innen === "object" ? innen : { verweigert: true };
   const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
   const titel = I.titel || (pfad.length ? pfad[pfad.length - 1].titel : "Innen");
@@ -347,7 +352,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
   // un lecteur peut rendre la chaîne « nicht gelesen » à la place d'un tableau : elle est montrée telle quelle
   const alsText = (v) => (typeof v === "string" && v ? v : Array.isArray(v) ? null : NG);
   const ablaufText = alsText(I.ablaeufe), signalText = alsText(I.signale), gestenText = alsText(I.gesten);
-  const ablaeufe = Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : [];
+  const ablaeufe = laufendZeilen(I, Array.isArray(I.ablaeufe) ? I.ablaeufe.filter(Boolean) : []);   // ROUGES 19.12 : « 0 laufend » par ligne → « nicht gelesen » si une source n'est pas lue (clé AUS : telle quelle)
   const signale = Array.isArray(I.signale) ? I.signale.filter(Boolean) : [];
   const gesten = Array.isArray(I.gesten) ? I.gesten.filter(Boolean) : [];
   const nicht = Array.isArray(I.nichtGelesen) ? I.nichtGelesen : [];
@@ -398,10 +403,11 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
             <header className="pi-kopf" id={ank === "stand" ? "pi-stand" : undefined}>
               <h1>{titel}{titelZusatz}</h1>
               <p className="pi-stand">Stand: gelesen am {stand.heute && stand.heute !== NG ? datumText(stand.heute) : NG} · {kwText(stand.kw)}</p>
+              {standZusatz != null && standZusatz !== false ? standZusatz : null}
               <div className="pi-zahlen">
-                {objekteListe && <div className="pi-zahl"><b>{zahlText(objekte.length)}</b><span>Objekte</span></div>}
-                <div className="pi-zahl"><b>{ablaufText || laufendNG || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
-                <div className="pi-zahl"><b>{istZahl(signalSumme) ? zahlText(signalSumme) : signalText || NG}</b><span>Signale</span></div>
+                {objekteListe && <div className="pi-zahl"><b>{objekteNichtGelesen(I, objekte) || zahlText(objekte.length)}</b><span>Objekte</span></div>}
+                <div className="pi-zahl"><b>{ablaufText || laufendNichtGelesen(I, laufend) || laufendNG || zahlText(laufend.length)}</b><span>Abläufe laufen</span></div>
+                <div className="pi-zahl"><b>{signaleNichtGelesen(I, signale) || (istZahl(signalSumme) ? zahlText(signalSumme) : signalText || NG)}</b><span>Signale</span></div>
                 <div className="pi-zahl"><b>{gestenText || zahlText(gesten.length)}</b><span>Gesten</span></div>
               </div>
             </header>
@@ -414,7 +420,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {vorObjekten}
 
-            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekte.length} leer="Keine Objekte gelesen." kinder={gruppen.length ? gruppen.map((g, gi) => (
+            {objekteListe && <Teil id={ank === "objekte" ? "pi-objekte" : undefined} titel="Objekte" anzahl={objekteNichtGelesen(I, objekte) || objekte.length} leer={objekteNichtGelesen(I, objekte) ? "Objekte: nicht gelesen." : "Keine Objekte gelesen."} kinder={gruppen.length ? gruppen.map((g, gi) => (
               <Teil key={`${g.art}-${gi}`} titel={label(ART_TEXT, g.art)} anzahl={g.liste.length}
                 offen={g.liste.some((o) => tObj.has(o)) || (tObj.size === 0 && g.liste.length <= KARTEN_MAX && (objekte.length <= OFFEN_MAX || gi === 0))} kinder={
                 g.liste.length <= KARTEN_MAX ? (
@@ -433,7 +439,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
 
             {nachObjekten}
 
-            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || "Keine Abläufe."} kinder={ablaeufe.length ? (
+            <Teil id={ank === "ablaeufe" ? "pi-ablaeufe" : undefined} titel="Abläufe" anzahl={ablaufText || laufendNichtGelesen(I, ablaeufe) || ablaeufe.length} offen={laufend.length > 0 || tAbl.length > 0 || ank === "ablaeufe"} leer={ablaufText || (laufendNichtGelesen(I, ablaeufe) ? "Abläufe: nicht gelesen." : "Keine Abläufe.")} kinder={ablaeufe.length ? (
               <>
                 {tAbl.length > 0 && <div className="pi-treffer-block"><AblaufListe liste={tAbl} /></div>}
                 {laufend.length > 0 ? <AblaufListe liste={laufend} /> : <p className="pi-leer">Kein Ablauf läuft.</p>}
@@ -443,7 +449,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               </>
             ) : null} />
 
-            <Teil id={ank === "signale" ? "pi-signale" : undefined} titel="Signale" anzahl={istZahl(signalSumme) ? signalSumme : NG} offen={aktiv.length > 0 || tSig.length > 0 || ank === "signale"} leer={signalText || "Keine Signale."} kinder={signale.length ? (
+            <Teil id={ank === "signale" ? "pi-signale" : undefined} titel="Signale" anzahl={signaleNichtGelesen(I, signale) || (istZahl(signalSumme) ? signalSumme : NG)} offen={aktiv.length > 0 || tSig.length > 0 || ank === "signale"} leer={signalText || (signaleNichtGelesen(I, signale) ? "Signale: nicht gelesen." : "Keine Signale.")} kinder={signale.length ? (
               <>
                 {tSig.length > 0 && <div className="pi-treffer-block"><SignalListe liste={tSig} innen={I} onZiel={onZiel} /></div>}
                 {aktiv.length > 0 ? <SignalListe liste={aktiv} innen={I} onZiel={onZiel} /> : <p className="pi-leer">Kein Signal steht an.</p>}
@@ -464,7 +470,7 @@ export default function InnenAnsicht({ innen, pfad = [], onZiel, onZurueck, them
               <Mehr n={gesten.length} gezeigt={kappen(gesten, "gesten", alle).length} schluessel="gesten" onAlle={onAlle} /></>
             ) : null} />
 
-            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{n.text || `${n.id}: ${NG}.`}</p>)}</div>}
+            {nicht.length > 0 && <div aria-label="Nicht gelesen">{nicht.map((n, i) => <p key={`${n.id}-${i}`} className="pi-nicht">{nichtGelesenAnzeige(n)}</p>)}</div>}
           </>
         )}
       </div>

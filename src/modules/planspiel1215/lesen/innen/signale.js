@@ -21,6 +21,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
+import { mitKw, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "signale";
 export const INNEN_SIGNALE_SCHALTER = "planspiel:innen_signale_1218";
@@ -72,7 +73,7 @@ function empfaenger(an) {
   return m[1] === "dispo" ? { profil: m[2] } : { ma: m[2] };
 }
 
-export function lesenInnenSignale(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
+function lesenInnenSignaleOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const q = istObj(quellen) ? quellen : {};
   const tag = isoTag(heute) || null;
@@ -151,4 +152,14 @@ export function lesenInnenSignale(quellen = {}, { profil = null, heute = null, r
   const namenKarte = N.karte();
   if (namenKarte) aus.namen = namenKarte;
   return aus;
+}
+
+/** La semaine (option `kw`, contrat de ./_kw.js) : Glocken en attente créées dans la KW (passé) ; le catalogue reste, son état (an/aus, offen) n'est lu qu'au présent. */
+export const KW_REGEL = Object.freeze({
+  datum: (o) => standTag(o),
+  zeitlos: new Set(["signaltyp"]), jetzt: ["offen"], zustandJetzt: true, signaleAusObjekten: true,
+});
+/** L'intérieur ; `kw` absent → la sortie d'aujourd'hui, même référence. */
+export function lesenInnenSignale(quellen = {}, opts = {}) {
+  return mitKw(lesenInnenSignaleOhneKw(quellen, opts), opts, KW_REGEL);
 }

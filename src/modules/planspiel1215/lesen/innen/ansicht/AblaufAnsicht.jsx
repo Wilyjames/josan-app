@@ -1,0 +1,61 @@
+// ============================================================
+//  PLANSPIEL-2 · 18.12.2026 — LA VUE DE L'INTÉRIEUR D'UN ABLAUF (clé planspiel:ablauf_innen_1218, AUS).
+//  Rend la sortie de lesen/innen/ablauf.js#lesenInnenAblauf avec InnenAnsicht, plus deux bandes propres à l'Ablauf :
+//   · le curseur de la semaine (KW précédente / suivante / cette semaine) au-dessus des objets ;
+//   · les Abläufe suivants (« weiter »), chacun ouvrable (onAblauf), sous les objets.
+//  Paie : InnenAnsicht montre le titre et « Lohn: manuell » ; aucune bande, aucun pas.
+//  Aucun hook, aucun état, aucune écriture : l'hôte (PLANSPIEL, host/**) tient le curseur et lit la clé.
+//  PROPS : innen, onKw(kw), onAblauf(id), + celles d'InnenAnsicht (pfad, onZiel, onZurueck, thema, nacht, aktionen, anker, filter).
+// ============================================================
+import InnenAnsicht, { kwText } from "./InnenAnsicht.jsx";
+
+export { ABLAUF_INNEN_SCHALTER } from "../ablauf.js";
+
+function Woche({ woche, onKw }) {
+  if (!woche || typeof woche.kw !== "string") return null;
+  const geh = (kw) => (typeof onKw === "function" && kw ? () => onKw(kw) : undefined);
+  return (
+    <nav className="pi-leiste" aria-label="Woche">
+      <button type="button" className="pi-knopf" disabled={!geh(woche.vor)} onClick={geh(woche.vor)}>
+        <span aria-hidden="true">←</span> {kwText(woche.vor)}
+      </button>
+      <span className="pi-kw" aria-current="date">{kwText(woche.kw)}</span>
+      <button type="button" className="pi-knopf" disabled={!geh(woche.nach)} onClick={geh(woche.nach)}>
+        {kwText(woche.nach)} <span aria-hidden="true">→</span>
+      </button>
+      {woche.heute && woche.heute !== woche.kw && (
+        <button type="button" className="pi-knopf" onClick={geh(woche.heute)}>Diese Woche</button>
+      )}
+    </nav>
+  );
+}
+
+function Weiter({ innen, onAblauf }) {
+  const ziele = (Array.isArray(innen.weiter) ? innen.weiter : []).filter((w) => w && typeof w.id === "string");
+  if (!ziele.length) return null;
+  return (
+    <section aria-label="Nächste Abläufe">
+      <h2 className="pi-k">Danach</h2>
+      <ul className="pi-liste">
+        {ziele.map((w) => (
+          <li key={w.id} className="pi-zeile">
+            {typeof onAblauf === "function"
+              ? <button type="button" className="pi-knopf" onClick={() => onAblauf(w.id)}>{w.titel || w.id} <span aria-hidden="true">→</span></button>
+              : <span className="pi-t">{w.titel || w.id}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default function AblaufAnsicht({ innen, onKw, onAblauf, ...rest }) {
+  const I = innen && typeof innen === "object" ? innen : { verweigert: true };
+  if (I.unbekannt) return <InnenAnsicht {...rest} innen={{ domaene: "ablauf", titel: "Ablauf", objekte: [], links: [], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [{ id: "ablauf", text: "Ablauf nicht im Katalog." }] }} />;
+  const band = !I.verweigert && !I.paie;
+  return (
+    <InnenAnsicht {...rest} innen={I}
+      vorObjekten={band ? <Woche woche={I.woche} onKw={onKw} /> : null}
+      nachObjekten={band ? <Weiter innen={I} onAblauf={onAblauf} /> : null} />
+  );
+}

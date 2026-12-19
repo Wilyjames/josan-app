@@ -6,7 +6,7 @@
 //   lesenInnen<Domaene>(quellen, { profil, heute, rechte, namen }) →
 //     · sans droit : { domaene, verweigert: true } — rien d'autre ;
 //     · sinon : { domaene, titel, stand: { heute, kw, quellen }, objekte, links, ablaeufe, signale, gesten, nichtGelesen, namen? }
-//   nichtGelesen [{ id: <source>, text: "<source>: nicht gelesen." }]   (même forme que lesen/innen/baustelle.js de PLANSPIEL-3)
+//   nichtGelesen [{ id: <source>, text: "<Mot allemand de la source>: nicht gelesen." }]  (quelleWort.js)   (même forme que lesen/innen/baustelle.js de PLANSPIEL-3)
 //   Baustelle : lien « baustelle:<baustelleId> » (id des Stammdaten = `ziel` de lesenInnenBaustelle) ; Mitarbeiter : « mitarbeiter:<id> ».
 //   objekte  [{ id: "<art>:<id>", art, titel, zustand, zustandText, stand, werte, innen }]
 //   links    [{ von, nach, art }]           (ids seuls ; les noms vont dans `namen`, selon namenRegel)
@@ -19,6 +19,7 @@ import KATALOG from "../ablaeufeV2_1216.gen.json";
 import { id1217, katalog1217Angereichert } from "../katalog1217.js";   // D1 : clé planspiel:katalog_1217_1218 (quellen.katalog1217 === true)
 import { adresseBauen, maAdresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js";
 import { kwVon } from "./kw.js";
+import { nichtGelesenText } from "./quelleWort.js";
 import { BUERO } from "../signale.js";   // = BUERO_LISTE du lecteur RPC de la Vernetzung (non importable ici : tire Supabase ; le banc vérifie l'égalité)   // la KW : une seule source (PLANSPIEL-3, lesen/innen/kw.js)
 
 export const NICHT_GELESEN = "nicht gelesen";
@@ -27,6 +28,25 @@ export const LEITUNG = Object.freeze(["chefin", "master"]);
 export { BUERO };
 
 export const txt = (v) => (v == null ? "" : String(v).trim());
+
+// AUSLÖSER 1219 (PLANSPIEL, vérif CSS de planspiel:ablauf_innen_1218) : dans le catalogue 1216 enrichi, le déclencheur d'un PAS est un
+// objet { art, von? } — l'écran montrait « [object Object] ». L'art s'écrit en allemand ; « von » est l'id d'une geste : il s'écrit par
+// le TITRE de ce pas dans le catalogue, jamais par l'id (une geste sans titre connu n'est pas nommée). Une chaîne (niveau Ablauf) reste
+// telle quelle. Vide, ou art inconnu → « nicht gelesen ».
+export const AUSLOESER_ART = Object.freeze({ klick: "Klick", ereignis: "Ereignis", laden: "Laden", folge: "Folge", zeitplan: "Zeitplan" });
+let GESTE_TITEL = null;
+const gesteTitel = (id) => {
+  if (!GESTE_TITEL) { GESTE_TITEL = new Map(); for (const a of liste(KATALOG.ablaeufe)) for (const s of liste(a && a.schritte)) { const g = txt(s && s.gesteId), t = txt(s && s.titel); if (g && t && !GESTE_TITEL.has(g)) GESTE_TITEL.set(g, t); } }
+  return GESTE_TITEL.get(id) || "";
+};
+export function ausloeserText(x) {
+  if (x == null) return NICHT_GELESEN;
+  if (typeof x !== "object") return txt(x) || NICHT_GELESEN;
+  const art = Object.prototype.hasOwnProperty.call(AUSLOESER_ART, txt(x.art)) ? AUSLOESER_ART[txt(x.art)] : "";
+  if (!art) return NICHT_GELESEN;
+  const t = gesteTitel(txt(x.von));
+  return t ? `${art} von „${t}“` : art;
+}
 export const liste = (v) => (Array.isArray(v) ? v : []);
 export const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 export const istFehler = (v) => istObj(v) && typeof v.fehler === "string";
@@ -197,8 +217,29 @@ export function quellenStand(quellen, namen) {
   return r;
 }
 
+/**
+ * GARDE COMMUNE DU MOTIF D'ABSENCE (F43 B3, ordre COORD 19.12) — sur le modèle de zentrale.js (« jamais le texte du pas »).
+ * Un Ablauf d'absence (Krankmeldung, Urlaub, AU, Arbeitsunfall, Abwesenheit…) ne dit jamais son motif, surtout pas à côté d'un nom :
+ * il s'appelle « Abwesenheit », sans pas ni id de modèle. Un seul endroit : tous les lecteurs passent par ici.
+ */
+const MOTIV_ABWESENHEIT = /abwesen|krank|urlaub|arbeitsunf|\bau[-_ ]?(mahnung|bescheinigung|nachreich|fehlt)/i;
+const MOTIV_AU = /\bAU\b/;   // « AU » en capitales seulement (un « au » ordinaire n'en est pas)
+export const ABWESENHEIT_TITEL = "Abwesenheit";
+/** Vrai si l'un des textes (id du modèle, nom, titre du pas, geste…) désigne un Ablauf d'absence. */
+export function istAbwesenheitsAblauf(...texte) {
+  return texte.some((t) => { const s = txt(t); return !!s && (MOTIV_ABWESENHEIT.test(s) || MOTIV_AU.test(s)); });
+}
+/** Le titre à montrer d'un Ablauf : « Abwesenheit » si son titre (ou l'un des `auch` : id, pas…) désigne une absence, sinon le titre. */
+export function ablaufTitelSicher(titel, ...auch) {
+  return istAbwesenheitsAblauf(titel, ...auch) ? ABWESENHEIT_TITEL : titel;
+}
+/** Un Ablauf lu (dossier, kette…) rendu sûr : { modellId, name, schritt } → absence : { modellId: null, name: "Abwesenheit", schritt: null }. */
+export function ablaufSicher({ modellId = null, name = null, schritt = null } = {}) {
+  return istAbwesenheitsAblauf(modellId, name, schritt) ? { modellId: null, name: ABWESENHEIT_TITEL, schritt: null } : { modellId, name, schritt };
+}
+
 /** Une entrée de nichtGelesen. */
-export const nichtGelesenEintrag = (id) => ({ id, text: `${id}: nicht gelesen.` });
+export const nichtGelesenEintrag = (id) => ({ id, text: nichtGelesenText(id) });   // le mot allemand, jamais la clé (quelleWort.js)
 
 /** Le « Stand » commun : le jour, la KW qui s'en déduit (kw.js), l'état de chaque source. */
 export function standBauen(quellen, namen, tag) {
