@@ -26,7 +26,7 @@ Aucun interrupteur : aucune variable d'env ne coupe la garde (pas de « modus la
 
 ## Bancs
 - `src/__tests__/wache-fils-1219.test.js` (42) : (i) lecture de `…/xLohnY.js` (inexistant) refusée dans le fils, 7 lanceurs ; (ii) PGlite refusé à la résolution ; (iii) env `{}`, execve, variables « d'arrêt » sans effet ; (iv) petit-fils et arrière-petit-fils ; (v) fils neutre ; (a) racine sans NODE_OPTIONS (`env -u`) ; (c) Workers ; journal avec le pid du fils.
-- `src/__tests__/bank-wache-revue-1219.test.js` (25) : chaque refus, dans le worker ET dans un fils (env hérité et `{}`) ; prédicat ⊇ setup-paie-wache et ⊇ copie stricte.
+- `src/__tests__/bank-wache-revue-1219.test.js` (29) : chaque refus, dans le worker ET dans un fils (env hérité et `{}`) ; prédicat ⊇ setup-paie-wache et ⊇ copie stricte ; parité avec la garde PGlite de garde-pglite-1219 (cc7d56f9be).
 - Mutants (worktree jetable, jamais poussé) : sans (a) 1 rouge, sans (b) 18, sans (c) 4 — UTC et Europe/Berlin.
 
 ## Limites (déclarées)
