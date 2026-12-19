@@ -30,8 +30,20 @@ existante, compte 1) : sans elle, l'écran dit honnêtement « keine Prognose ge
 ## Rückweg
 
 **Rückweg** : remettre la clé à « aus » (`read_from["concept:v2_prognose_echt_1219"] = "aus"`) : `prognoseEchtLesen` rend `{ aus: true }`
-sans toucher le client, `PrognoseEcht` ne rend rien. Aucun hôte ne monte l'écran : l'app est identique, à l'octet. En base : rien n'a été
+sans toucher le client, `PrognoseEcht` ne rend rien ; l'hôte (`prognose134/dazu.js` `prognoseEchtDazu`) rend null : aucun hook, aucune requête, l'écran Zeit identique, à l'octet. En base : rien n'a été
 écrit, aucune migration, rien à défaire (`n3_prognose_ist` reste telle quelle). Retrait complet : supprimer
 `ansicht/prognose134/` (lecteur et écran) et son banc.
+
+## Hôte (V2-RACCORD, I166b, 19.12.2026)
+
+Monté dans l'écran Zeit (`ansicht/zeit/V2ZeitBand.jsx` `v2ZeitDazu`, ligne existante complétée), sous la Bezugszeit, **seulement
+dans le monde réel** (`concept:v2_echte_daten_1217` AN ; l'écran Zeit exige aussi `concept:v2_ecran_zeit_1219` et
+`concept:v2_zeit_genau_1219`). Hôte `ansicht/prognose134/PrognoseEchtHost.jsx` : le client par la porte commune
+(`kern/appTor.js` `appSupabase`, déposé par `src/supabase.js` hors V2 : ni la base ni la paie importées), le profil par le lecteur
+courant (`anschluss/leserHook.js`), la lecture dans l'effet (`hostLesen.js`) : tant que rien n'est lu, porte vide ou échec →
+« Gespeicherte Prognosen: nicht gelesen ». Banc hôte : `src/modules/v2/ansicht/prognose134/__tests__/prognose-host-1219.test.jsx`
+(AUS = octet sur 8 variantes, AN = carte sous la Bezugszeit, 0 Kopie, lecture réelle simulée, Mitarbeiter sans requête, graphe sans paie).
+L'erreur par horizon de l'écran Zeit (`fehlerJeHorizont`) reste « nicht gemessen » dans le monde réel : la table ne fixe pas l'Ist
+à l'avance (aucune valeur inventée) ; elle deviendra mesurable avec la migration additive demandée au compte 1 (ist_art, regel_version, quellen).
 
 Banc : `src/__tests__/c2-prevision-glossaire-1219/prognose-echt-1219.test.jsx` (UTC et Berlin, Kopie forcée → rouge). Rapport : `docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md`.
