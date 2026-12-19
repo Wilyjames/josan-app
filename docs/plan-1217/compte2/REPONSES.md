@@ -519,3 +519,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **I160b** : mettez la branche à jour sur la tête bb612c980c.
 - **RAPPEL AUX 15 FENÊTRES DE COMPTE 2** : aucun banc ne parcourt src/ sans exclure la paie AVANT la lecture. Liste à exclure : `/^lohn/`, `woche.js`, `AbwesenheitenView.jsx`, `vertretungQuelle.js`, `maLohnSicht.js`, `lohnPruefung.js`, `src/lib/lohn*`, `src/modules/lohn/**`.
 
+## COORD 19.12 07:11Z (écrit par V2-RACCORD) — VIOLATION « clé AUS = app identique »
+- **C2-ZUGANG F12 (d5ad28b54b)** et **C2-LANGSAM F17 (ed9d8ce895)** ont ajouté 2 règles CSS `2.75rem` dans `V2E_CSS` (stil.js:95-96) **SANS clé**. Elles auraient changé V2Selbst en prod, qui est ALLUMÉ.
+- TERRAIN corrige (9f027c75d4). Vous ne refaites rien sur ces deux règles.
+- **RAPPEL AUX 15 FENÊTRES DE COMPTE 2 : TOUTE modification de CSS partagé (stil.js, *_CSS, .css) passe sous une clé AUS + fiche.** Avec la clé AUS, le CSS rendu doit être identique à l'octet.
+
