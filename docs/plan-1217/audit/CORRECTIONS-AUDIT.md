@@ -38,6 +38,6 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A32 | DOSSIER | K1 second responsable sans écran | RACCORD | file |
 | A33 | DOSSIER §18 | RECETTE.md R01-R60 pas rejouée sur pose n | RECETTE (après PRÊT pose m) | file |
 | A34 | DOSSIER §20 | REGISTRE-LIVRAISON l.4 prod = pose-1217-l → régénéré au moment de la pose | COORD | à la pose |
-| A35 | PLANSPIEL-3 01:02 | rollen-inventar-wache sur pose n : 24 Stellen restantes, toutes src/modules/v2/** (inverse/schalter, nutzen/schalter, pilot, propagation/geldAuftrag, szenario/arbeit11, vergleich/jeProfil, ziel/rahmen) → classer ou passer par role_permissions ; wache 13/13 obligatoire pour la pose n | QUELLEN (AVANT A16) | donné 01:03 |
+| A35 | PLANSPIEL-3 01:02 | rollen-inventar-wache sur pose n : 24 Stellen restantes, toutes src/modules/v2/** (inverse/schalter, nutzen/schalter, pilot, propagation/geldAuftrag, szenario/arbeit11, vergleich/jeProfil, ziel/rahmen) → classer ou passer par role_permissions ; wache 13/13 obligatoire pour la pose n | QUELLEN | FAIT bd80407ab4 (pose n 75) |
 | A36 | C 01:07 | fiches sans Empfehlung : audit16 (RACCORD), terrain_l1 (TERRAIN), selbst_rueckgaengig (SELBST), vernetzung_rueckgaengig (B) → chaque propriétaire écrit « Empfehlung: an/aus » + raison dans sa fiche ; C les ajoute ensuite à allumage-pose-n | RACCORD, TERRAIN, SELBST, B | donné 01:08 |
 | A37 | C 01:07 | neuberechnen_1219 sans fiche (signalPlan.js l.365) ; zwilling:chat_ereignis_1219 absente d'ETAT-CIBLE.json (= F55) | compte 2 | REPONSES 01:08 |
