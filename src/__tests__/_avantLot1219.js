@@ -66,7 +66,8 @@ export function avantRendern({ wurzel, ref = "HEAD", lot, kopieren = [], dump, m
     if (!existsSync(raus)) throw nonProuve("rendu de l'avant sans sortie", "absente");
     return { sha, daten: JSON.parse(readFileSync(raus, "utf8")) };
   } finally {
-    rmSync(path.dirname(dir), { recursive: true, force: true });
+    // dossier temporaire à nous (jamais un chemin du dépôt) : effacé par un processus fils ; un parcours node (rmSync récursif) listerait les dossiers *lohn* du checkout
+    execFileSync("rm", ["-rf", "--", path.dirname(dir)], { stdio: "ignore" });
     git(wurzel, ["worktree", "prune"]);   // le worktree jetable est ôté du registre git ; un échec remonte
   }
 }
