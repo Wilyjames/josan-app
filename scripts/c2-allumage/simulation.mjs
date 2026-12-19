@@ -230,7 +230,8 @@ export function bedingungen(git = gitOk) {
 export const OHNE_SCHLUESSEL = { "concept:v2_zugang_1219": "décision C2 : ZUGANG est dans la tête sans clé (exigé par C1)" };
 /** Pathspec de src SANS la paie (jamais lue, même par un grep). */
 export const SRC_OHNE_PAIE = ["src", ":(exclude,icase,glob)**/*lohn*", ":(exclude,glob)src/modules/lohn/**", ":(exclude,glob)**/AbwesenheitenView.jsx",
-  ":(exclude)src/lib/woche.js", ":(exclude,glob)**/vertretungQuelle.js"];
+  ":(exclude)src/lib/woche.js", ":(exclude,glob)**/vertretungQuelle.js",
+  ":(exclude,glob)**/__tests__/**"];   // un banc qui CITE la clé ne la lit pas (813997e1de : c2-cles-2bis-1219.test.js)
 
 export function ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed, kopf, gelesen = () => true }) {
   const rows = ordreLesen(ordreText);
