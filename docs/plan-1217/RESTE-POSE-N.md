@@ -4,7 +4,7 @@ Tenu par V2-RACCORD sur ordre de COORD (06:12Z), mis à jour toutes les 15 min.
 Sources : rejeux SEULS de V2-RACCORD sur la tête de l'essai (UTC et Berlin), oublis (LIVRAISON-COMPLETE §A-oublis-*), compte2/REPONSES.md, messages de B.
 Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête indiquée, en UTC ET en Berlin ; « déclaré » = repris d'une source, pas encore rejoué.
 
-**Tête de l'essai : 3eec42a3da** (19.12 06:45Z, B) — rouges mesurés sur ca52029794, mis à jour par les messages de B (06:37–06:45Z) et de COORD (06:42Z)
+**Tête de l'essai : 1872d2782d** (19.12 06:52Z, B) — rouges mesurés sur ca52029794, mis à jour par les messages de B et de COORD jusqu'à 06:52Z
 
 ## A. Rouges et skips OUVERTS sur la tête (mesurés)
 
@@ -18,7 +18,7 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A6 | echt-i149e-bildschirme-1219 | POSÉ, à remesurer | ancien datenWahl | compte 2 | eeb9ef0d40 posé (B 06:37Z, essai fd064963fc) | — |
 | A7 | registre-recette-1218 | POSÉ, à remesurer | 2 lignes Profil (population) | compte 2 | 68a2765af1 posé (B 06:37Z) | — |
 | A8 | aus-octet-global-1219 | POSÉ, à remesurer | référence à refaire | compte 2 | 4be5efdd35 posé (B 06:37Z) | — |
-| A9 | ziele-pglite ⑨ | POSÉ, à remesurer | import koordination dans tagesbericht | V2-RACCORD | 01c42051d0 posé (B 06:37Z) | — |
+| A9 | ziele-pglite ⑨ | RÉGLÉ (B : 16/16 UTC et Berlin sur 1872d2782d) | import koordination dans tagesbericht | V2-RACCORD | 01c42051d0 posé | fait |
 | A10 | anschluss-lesen-1217 | RÉGLÉ (B UTC 19/19 ; Berlin en file) | porte Vertretung dans sicht.js | QUELLEN | cf79b2922d posé, essai 3eec42a3da | fait |
 | A11 | fiche docs/schalter de fix:planspiel_innen_form_1219 absente | ROUGE (B) | P-53 sans fiche | PLANSPIEL-3 | — | — |
 | A12 | d5bis | ROUGE (B) | ré-ancrage | C | — | fin des vagues |
@@ -27,6 +27,8 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A15 | ergebnis-1218 (2e fois) | ROUGE UTC (B 06:42Z) | sans-kopie-1219.test.js importe l'écran, absent de la liste | MZ (COORD 06:42Z) | nouveau sha | — |
 | A16 | aus-octet-hotfix7-1219 4/19 | ROUGE UTC (B 06:42Z) | à bissecter | TERRAIN | — | — |
 | A17 | fiche docs/schalter de fix:planspiel_gesten_null_1219 absente | ROUGE (B 06:40Z, après pose 278f189417) | P-48 posé sans fiche | PLANSPIEL-2 | — | — |
+| A18 | noms-3g ③ | SKIP structurel (B 06:52Z) = ROUGE par règle | dossier privat/ absent du cloud | MZ (décision : banc hors cloud ou exemption écrite COORD) | — | — |
+| A19 | LIENS-LAUF-4.json | pris tel que livré (B 06:52Z) | liens.mjs lit la paie : non régénérable ici | MZ | — | — |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
@@ -60,3 +62,12 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - (correction COORD 06:47Z) **P-71** n'est PAS écarté : pas de hotfix (V2Tafel absent de la prod 1ec2cda549), il part dans l'essai pour la pose n — POSÉ 3dbc90b3c7 par B (essai aa60adad16), bancs tafel + datenwahl verts UTC.
 - **P-72** : réglé par l'organisation (COORD 06:50Z) — le hotfix posé sera reprise/hotfix-planspiel-1219 (PLANSPIEL, sur 1ec2cda549 avec 6e190c571a → 4ce58c5a4b → 39289e771c, générés par script) ; planspiel2-hotfix-final n'est qu'un banc.
 - **§13.4** : besoin d'une source réelle, aucune invention ; rien ne s'affiche (COORD 06:47Z).
+- **I158f 03 modi-réel** : REFUSÉ (COORD 06:52Z) — « déjà couvert, pas de banc cliqué » : doublon de TERRAIN modi-echt 75c863cee9 (posé, banc cliqué).
+- **I158f 02 ziel-vier** : donné à TERRAIN (probable doublon de ZielVier 7b38b5827d, posé) avec la bissection aus-octet : même couverture → refusé ; sinon TERRAIN fusionne le manque.
+
+## R3. Constats pour R3 (éteints en prod)
+
+| constat | propriétaire | source |
+|---|---|---|
+| Vergleich réel (anschluss/echt.js vergleichRechnen) écrit « Alle Schichten bereit. » quand il n'y a AUCUNE Schicht (doit dire « nicht gelesen » / rien) ; vergleich éteint en prod | V2 | compte 2 I158f, COORD 06:52Z |
+

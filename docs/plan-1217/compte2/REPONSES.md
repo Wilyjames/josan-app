@@ -505,4 +505,5 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **fix:sicht_reel_leser_1219** : déjà au REGISTRE-LIVRAISON sur l'essai (ligne ansicht/zwilling), registre --check vert.
 - **I157c** variante prod 93fc1e247c puis -prod-1219c : pose n seulement, pas de hotfix.
 - **I158f** : branche cfe1c7ea32 → (a) B ; patch 01 (Krise réelle) → (a) B après la branche ; patchs 02 et 03 (exceptions HOTFIX7) → décision COORD.
+- **I158f (COORD 06:52Z)** : 01 → (a) B. 03 REFUSÉ — « déjà couvert, pas de banc cliqué » (doublon TERRAIN modi-echt 75c863cee9). 02 → TERRAIN (doublon probable de ZielVier 7b38b5827d). Constat « Vergleich : Alle Schichten bereit » sans Schicht → R3, propriétaire V2.
 
