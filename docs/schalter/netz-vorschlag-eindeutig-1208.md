@@ -1,4 +1,4 @@
-# Schalter `netz:vorschlag_eindeutig_1208` — Cockpit: jede Karte sagt, worum es geht
+# `netz:vorschlag_eindeutig_1208` — Schalter `netz:vorschlag_eindeutig_1208` — Cockpit: jede Karte sagt, worum es geht
 
 08.12.2026, M3 (Branche `m3/netz-vorschlag-eindeutig-1208`, Basis Prod `de68a37eea`). `read_from`, nur der **Client** liest ihn.
 Standard **AUS** (Schlüssel fehlt); nur `"an"` schaltet ein.

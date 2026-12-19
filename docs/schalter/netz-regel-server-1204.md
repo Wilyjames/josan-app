@@ -1,4 +1,4 @@
-# Schalter `netz:regel_server_1204` (Server + Edge) — Regeln der Datei am Server berechnet
+# `netz:regel_server_1204` — Schalter `netz:regel_server_1204` (Server + Edge) — Regeln der Datei am Server berechnet
 
 04.12.2026, M10, Los T2 (Familie c). Migrationen `20261204200220_netz_regel_server.sql` (Gruppe „regel“) und
 `20261204200230_netz_motor_t2.sql` (Motor, gemeinsam mit `netz:kette_start_d2_1204`). Standard **AUS**.
