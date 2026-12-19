@@ -119,7 +119,7 @@ describe("pureté, paie, clé AUS", () => {
     lauf(SRC);
     const importeure = alle.filter((p) => p !== fileURLToPath(import.meta.url) && !p.includes("/__tests__/") && !p.startsWith(MOD + "/versprechen.js") && !p.startsWith(join(MOD, "schalter.js"))
       && /from\s+["'][^"']*\/versprechen\/(versprechen|schalter)(\.js)?["']/.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p));
-    expect(importeure).toEqual([]);
+    expect(importeure).toEqual(["modules/v2/ansicht/inverse/EntlastungBelegt.jsx"]);   // C3 K-ENTLASTUNG-BELEGT : liste FERMÉE — le seul importeur, derrière SA clé AUS concept:v2_entlastung_belegt_1219 (+ echte_daten) : AUS → rend null sans rien calculer (banc inverse/__tests__/entlastung-belegt-1219 ②, rendu d'avant calculé)
   });
 });
 
