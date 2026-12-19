@@ -1,0 +1,28 @@
+diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+index bbd7fabb3e..6b6972a306 100644
+--- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
++++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
+@@ -92,11 +92,21 @@ const CLES = Object.keys(LECTEUR);
+ // AJOUTÉE (git log --diff-filter=A) est d'auteur COMPTE2, ou si son titre dit « compte 2 » ET la fiche porte la mention c2 ③
+ // « Lohn/Projekte : manuell, auf Wunsch des Chefs ». Toute autre fiche *-1219 est au compte 1 et sort de l'inventaire c2.
+ const MENTION = /Lohn\/Projekte\s*:?\s*manuell,?\s*auf Wunsch des Chefs/;
++// UN seul `git log` pour toutes les fiches (un appel par fiche dépassait le délai du banc) : pour chaque fiche, le PREMIER
++// commit qui l'a ajoutée (le plus ancien, comme `git log --diff-filter=A -- <fiche> | tail -1`).
++let AJOUT = null;
++function ajoutVon(n) {
++  if (!AJOUT) {
++    AJOUT = new Map(); let kopf = null;
++    const out = execFileSync("git", ["log", "--diff-filter=A", "--name-only", "--format=@@%an%x09%s", "--", "docs/schalter"], { cwd: W, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
++    for (const z of out.split("\n")) { if (z.startsWith("@@")) kopf = z.slice(2); else if (z.startsWith("docs/schalter/") && kopf !== null) AJOUT.set(z.slice("docs/schalter/".length), kopf); }
++  }
++  return AJOUT.get(n) || "";
++}
+ const C2_CACHE = new Map();
+ function c2Fiche(n) {
+   if (C2_CACHE.has(n)) return C2_CACHE.get(n);
+-  const z = execFileSync("git", ["log", "--diff-filter=A", "--format=%an%x09%s", "--", `docs/schalter/${n}`], { cwd: W }).toString("utf8").trim().split("\n").pop() || "";
+-  const [autor, titel = ""] = z.split("\t");
++  const [autor, titel = ""] = ajoutVon(n).split("\t");
+   const ja = autor === "COMPTE2" || (/compte 2/i.test(titel) && MENTION.test(readFileSync(resolve(W, "docs/schalter", n), "utf8")));
+   C2_CACHE.set(n, ja); return ja;
+ }
