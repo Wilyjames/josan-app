@@ -266,6 +266,16 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | P-12 | c2-int-rouges-base-a-1219 (PROPOSÉ par V2-RACCORD) | 89098e31c3 | compte 2 | pilot/plan.js : 21 clés C2 ajoutées à SCHLUESSEL ; fusion propre |
 | VERDICT MZ pose n | concept:v2_ecran_mz_1217 AN + fix:v2_a53_rueckweg_1219 AN si #204 + e138064bbd + #221 92fc31f05c + #232 posés ; relevé 64 rendus 0 défaut sans faux supabase | — | MZ | migrations 540000/620000 non bloquantes |
 | 235 | v2-lage-null-1219 (ROUGES D1/D2 : Lage « nicht gemessen »/« nicht gelesen » au lieu de 0) | 0cfa530676 | ROUGES | EN PROD 1219 ~05:10Z = reprise/pose-1219-hotfix6 (sur 3da90656fb), bundle index-BSky24Qy.js ; lage 52/52, build 156/0 ; fix:v2_lage_null_1219 = "an" staging + prod, smoke 8/8 ×2 |
+| 236 | (P-3) c2-seul-keine-paie-jsx-492 | 7077bda172 | compte 2 | fusion propre |
+| 237 | (P-5) c2-int-preuves-lignes | 567d5a5245 | compte 2 | fusion propre |
+| 238 | (P-6) planspiel2-quelle-wort-2 (3 mots ablaufStufen/auftraege/plan) | c52c81a218 | PLANSPIEL-2 | corrige quelle-wort 5/6 |
+| 239 | (P-7) c-einzustand-a53-3 | 28243336d5 | C | fusion propre |
+| 240 | (P-8) c2-int-banc-croise (fahrerDa sous concept:v2_banc_croise_1219 AUS) | 27a623fbb8 | compte 2 | fichenIndex seul |
+| 241 | (P-10) v2-baenke-essai (rahmen-audit08 + inverse-reel réépinglés, 3 mutants rouges) | 7945fd0c6c | V2 | base 99059646f0 |
+| 242 | (P-11) c2-int-rouges-base-b | 9ef58bdac2 | compte 2 | fusion propre |
+| 243 | (P-12) c2-int-rouges-base-a (corrige probablement pilot-173-174) | 89098e31c3 | compte 2 | fusion propre |
+| 244 | (P-4) c2-besoins-keine-paie-jsx | 9216dfda83 | compte 2 → QUELLEN | À REBASER après #236 (conflit V2Pilot.jsx) ; patch rechteKarte : revue QUELLEN |
+| 245 | (P-9) c2-seul-rouges-tete-3 | 755c39bcbb | compte 2 | À REBASER (choixWelt.js vs #227) |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) → 20261219620000 (SELBST A56a, lecture seule) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
