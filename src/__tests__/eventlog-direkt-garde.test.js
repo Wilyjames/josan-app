@@ -120,6 +120,7 @@ export const LESER = {
   "scripts/v10/schirm/proben/u-lnw-bearbeiten.schirm.mjs": SCHIRM, "scripts/v10/schirm/proben/u-machbarkeit.schirm.mjs": SCHIRM,
   "scripts/lib/verlaufSecours.mjs": "le fichier de secours du Verlauf (hors base, hors dépôt) ; NOMME state:eventlog pour dire qu'on n'y écrit jamais — la recopie passe par R6 --aus-secours",
   "scripts/w4/archiv-suche-bank.mjs": "banc LOCAL (PGlite) de la recherche dans l'archive",
+  "scripts/daten/kunde-infrago-fusion.mjs": "M3 (04.12) : NOMME state:eventlog* pour l'EXCLURE de la fusion (histoire, jamais réécrite) et le compter à l'inventaire (select) ; sa trace passe par verlauf_anhaengen (_daten.mjs)",
 };
 
 describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou lecteur listé", () => {
