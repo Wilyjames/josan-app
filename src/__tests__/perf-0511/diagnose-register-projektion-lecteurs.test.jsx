@@ -286,6 +286,7 @@ import process from "node:process";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
 import * as BT from "@babel/types";
+import { istPaieName } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 import {
   registerProjektionPlugin,
   GATE_WURZEL_WEG, GATE_TOR_WEG, ZELLE_WEG, ABDECKUNG_WURZEL_WEG, ZEILE_WEG, FOLGE_ZELLE_WEG, QUELLE_WEG,

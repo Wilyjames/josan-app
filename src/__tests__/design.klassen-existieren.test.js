@@ -59,6 +59,7 @@ import { BOARD_CSS } from "../modules/bestaetigung/boardStil.js";
 // 10.12 (M3 HOTFIX 08.12 projekte:premium_1208) : la feuille `pjp-*` des cartes Projekte, posée en <style> par ProjekteBereich.jsx
 // (`{prem && <style>{PROJEKT_PREMIUM_CSS}</style>}`, racine `.pjp`) — absente de `css`, lue ici comme BOARD_CSS. Une classe qu'elle ne définit pas reste rouge.
 import { PROJEKT_PREMIUM_CSS } from "../modules/projekte/projektPremium.js"; import { KONTEN_PRUEFUNG_CSS } from "../modules/stammdaten/kontenPruefungStil.js";   // Z1 HOTFIX 5 (13.12) : la feuille `khf-*` de <KontenPruefung>, posée en <style> par le composant (clé verwaltung:konten_hotfix_1213)
+import { istPaieName } from "./_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 const STYLE = KONTEN_PRUEFUNG_CSS + ZVH_CSS + PROJEKT_PREMIUM_CSS + BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
@@ -102,6 +103,7 @@ const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modul
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
+    if (istPaieName(path.relative(process.cwd(), f))) return [];   // C3 K-BANCS-ATTRAPE 19.12 : paie (« lohn » n’importe où, casse ignorée) écartée par le NOM, ni parcourue ni lue
     if (e.isDirectory()) return e.name === "__tests__" ? [] : jsx(f);
     return e.name.endsWith(".jsx") ? [f] : [];
   });

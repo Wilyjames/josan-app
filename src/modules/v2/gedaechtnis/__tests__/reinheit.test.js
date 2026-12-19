@@ -4,6 +4,9 @@ import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espi
 import { join, resolve } from "node:path";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 import { PAIE } from "../../__tests__/_paieSpur.js";   // PAIE (COORD 19.12) : même liste que PAIE_NAME (d2-alt-spuren), prise DANS v2 (règle vague 2 : les tests du lot n'importent que v2), appliquée AVANT toute lecture
+// C3 K-BANCS-ATTRAPE : copie EN LIGNE de istPaieName (règle vague 2 : les tests du lot n'importent que v2). « lohn » n'importe où dans le chemin, casse ignorée, sauf les 2 chemins EXACTS de la règle 13:18Z.
+const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const istPaieName = (p) => { const r = String(p).split("\\").join("/"); if (LOHN_EXAKT.has(r)) return false; return /lohn/i.test(r) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(r); };
 
 const V2 = resolve(__dirname, "../..");
 const SRC = resolve(__dirname, "../../../..");

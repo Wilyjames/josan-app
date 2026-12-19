@@ -36,6 +36,7 @@ vi.setConfig({ testTimeout: 180000 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
 import { MESSUNG } from "./messungDaten.js";
+import { skriptLauf } from "../../../../__tests__/_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12
 
 const zielVon = (res, id) => res.ziele.find((z) => z.id === id);
 
