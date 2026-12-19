@@ -52,3 +52,8 @@ Aucun fichier de paie ouvert. Générés régénérés par leur script :
 **Conflit de sens (sans marqueur)** : `pilot/__tests__/pilot-p3-1219.test.jsx` est vert sur sa branche (16/16) mais **rouge après fusion (8/16)** :
 la pose n contient `50749f54ae` (B, « PILOT cohérence ») qui ajoute un 5e motif de suspension `pilotErzeugtAkt` à `pilot1218.js AUSSETZ_GRUENDE`.
 `p3Messung.js` ne mesure que 4 motifs → `nichtGemessen` = 5 au lieu de 4, et 2 « nicht gemessen » au lieu de 1. Correctif c2 (voir tableau des rouges).
+
+### ⑤ `reprise/c2-168-appelant-1219` @ `9b3f90e410` — 1 conflit
+| fichier | résolution |
+|---|---|
+| fichenIndex.json | script |
