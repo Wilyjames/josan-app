@@ -111,8 +111,14 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
 - A23 PRÊT reprise/selbst-zahlen-a23-1219 (base pose-1218-n-essai) : 661/104/765 = exemples dans 2 commentaires de selbst.js
   (corrigés) ; aucun chiffre figé affiché (phrases = lecture ; serveur count(*) ; INVENTAR_1214 témoin d'archive) ; banc 9/9.
 
+- A23 0fec36947a = #210.
+- A56 (a) PRÊT reprise/selbst-vertretung-ende-a56-1219 ed6c93d741 (base pose-1218-n-essai) : migration 20261219620000
+  zwilling_vertretung_bis_lesen() lecture seule (Büro = zwilling_konto_profile non vide, sinon 42501) → [{profil, durch,
+  datum, bis}] (bis = 1er jour Berlin non absent de profil sur 62 j, null sinon) + inverse ; NACH de vertretung-pglite
+  (reste rouge 530/529 : 610000 rollen_recht non déclaré, préexistant) ; g6 SANS_AUCH 10/10 ; banc a56 6/6 UTC+Berlin.
+
 ## FUTUR
-- A56 (§11 n°29/30 fin réelle de la suppléance).
+- A56 (b) modell.js = V2-MZ (contrat envoyé) ; n°29 côté anschluss après (a) ; assistant = limite (AssistentFrage épinglé).
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
