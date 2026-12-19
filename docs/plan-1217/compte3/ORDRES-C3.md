@@ -120,3 +120,6 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 
 ## 11:50Z 19.12 — ajout au concept (lots pour toi)
 - **K-DOSSIER-AUDIT-3** : écrans non audités par DOSSIER (compte 2) pour « faux vide / faux 0 sur lecture ratée » : DispoPosteingang, KommTeam, DatencenterDossiers, LnDossier, DossierSchirm, DispoChatFaeden (garde ma-chat-sprache-ui « Team DISPO non touché » à respecter : passer par une clé, pas affaiblir). Méthode et lecteur pur : lib/dossierAudit1219.js (prod 96a863913d), registre Lesefehler, « nicht gelesen ». Base = prod 96a863913d → ce lot peut aller en train PROD.
+
+## 11:53Z 19.12 — DÉCISION PAIE (vaut pour les deux comptes)
+- Voie a étendue : le build vite et la boot-bank (scripts/r33/boot-bank) peuvent charger les modules de paie par le chargeur (vite/node), sous la wache de C en PAIE_GARDE_MODUS=laden, 0 lecture explicite, aucune sortie de paie affichée/journalisée/assertée, cadres d'erreur de paie filtrés. Raison : chaque déploiement bâtit déjà l'app avec ces modules ; un bouchon à la place de woche.js ferait tester une autre app.
