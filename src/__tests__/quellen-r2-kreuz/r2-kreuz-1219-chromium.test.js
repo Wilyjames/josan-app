@@ -7,7 +7,8 @@
 //   ZAHL_LEER : chiffre métier affiché alors que RIEN n'est lu (monde LEER) — hors dates, heures, KW, Std.-règles listées
 //   OHNE_ZEIT : écran qui affiche un chiffre métier sans bandeau de sources portant une heure de lecture
 //   ARTEFAKT  : null / undefined / NaN / [object Object]
-//  STRICT par défaut : ID, ARTEFAKT, NULL0 (hors ERLAUBT, liste nommée des cas arbitrés légitimes), requête réseau ou erreur
+//  CSS       : texte de style dans l'innerText (« container-name », « { … : … } », @media, --var:)
+//  STRICT par défaut : ID, ARTEFAKT, NULL0, CSS (hors ERLAUBT, liste nommée des cas arbitrés légitimes), requête réseau ou erreur
 //  JS → rouge. ZAHL_LEER et OHNE_ZEIT sont rapportés seulement (heuristiques). KREUZ_BERICHT=1 : relevé sans échec.
 //  Carte : R2 de V2 (19.12, 07:46 UTC : 21 clés AN sur la prod, R0+R1, hôtes ; vergleich/krise/stadt/modi/szenarien/steuerung et R3
 //  AUS) + les deux clés V2 de la prod qui touchent ces écrans (lage_null, geld_sicht). KREUZ_KARTE (JSON) remplace la carte.
@@ -65,7 +66,8 @@ import { V2Ausfuehrung } from "src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.
 import { V2Ueberwachung } from "src/modules/v2/ansicht/ueberwachung/V2Ueberwachung.jsx";
 const KARTE = ${JSON.stringify(KARTE)};
 const HEUTE = "2026-12-16";
-const leer = { liste: () => [], abonnieren: () => () => {}, version: () => 0 };
+const leer = { liste: () => null, abonnieren: () => () => {}, version: () => 0 };   // LEER : liste commune non chargée (null, comme gemeinsamOffen en prod) ; ECHT : lue et vide
+const gelesenLeer = { liste: () => [], abonnieren: () => () => {}, version: () => 0 };
 window.__zeigen = (schirm, welt, profil) => {
   _readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
   akteurLeserSetzen(() => ({ name: "", rolle: profil, drole: profil }));
@@ -82,7 +84,7 @@ window.__zeigen = (schirm, welt, profil) => {
     : schirm === "vergleich" ? h(V2Vergleich, null)
     : schirm === "krise" ? h(V2Krise, null)
     : schirm === "selbst" ? h(V2Selbst, null)
-    : schirm === "mz" ? h(V2MeinZwilling, { ich: { profil }, daten: { fehler: "nicht gelesen" }, gemeinsamQuelle: leer })
+    : schirm === "mz" ? h(V2MeinZwilling, { ich: { profil }, daten: { fehler: "nicht gelesen" }, gemeinsamQuelle: welt === "echt" ? gelesenLeer : leer })
     : schirm === "ergebnis" ? h(V2Ergebniskontrolle, null)
     : schirm === "terrainLeitung" ? h(V2TerrainLeitung, null)
     : schirm === "ausfuehrung" ? h(V2Ausfuehrung, { dienste: {}, karte: KARTE, adresse: "" })
@@ -110,6 +112,7 @@ window.__lesen = () => {
 const DATUM = /\b\d{1,2}\.\s?\d{1,2}\.(?:\d{2,4})?|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b|\bKW\s?\d{1,2}\b|\b20\d{2}\b/g;
 const ID = /\bv2[·.:][\w.-]+|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-|\be0[1-9]\b|\bKW\d+-\d{4}\|\d|Kennung\s*[:·]?\s*\S+\d/;
 const ART = /\b(null|undefined|NaN)\b|\[object Object\]/;
+const CSS = /container-name|container-type|@media|@container|\{[^}]*[a-z-]+\s*:[^}]*\}|\{\s*$|^\s*\}|--[a-z][a-z0-9-]*\s*:/;   // COORD 19.12 : texte de style visible
 const NULL0 = /(^|[^\d,.:/-])0(?![\d,.:%])(?=\s|$|[^\w])/;
 
 function klassieren(r, welt) {
@@ -118,6 +121,7 @@ function klassieren(r, welt) {
     const ohneDatum = b.t.replace(DATUM, " ");
     if (ID.test(b.t)) f.push({ k: "ID", t: b.t, ctx: b.ctx, wo: b.wo });
     if (ART.test(b.t)) f.push({ k: "ARTEFAKT", t: b.t, ctx: b.ctx });
+    if (!b.attr && CSS.test(b.t)) f.push({ k: "CSS", t: b.t, ctx: b.ctx });
     if (b.attr) continue;
     if (NULL0.test(ohneDatum) && (welt === "leer" || b.lesen)) f.push({ k: "NULL0", t: b.t, ctx: b.ctx });
     else if (welt === "leer" && /\d/.test(ohneDatum)) f.push({ k: "ZAHL_LEER", t: b.t, ctx: b.ctx });
@@ -156,7 +160,7 @@ describe("QUELLEN · croisement V2 R2 « rien d'inventé »", () => {
       ERG.push({ profil, breite, anfragen });
       await page.context().close();
       const hier = ERG.filter((e) => e.schirm && e.profil === profil && e.breite === breite);
-      const rot = hier.flatMap((e) => e.funde.filter((f) => ["ID", "ARTEFAKT", "NULL0"].includes(f.k) && !erlaubt(f, e.welt)).map((f) => `[${f.k}] ${e.schirm}/${e.welt} « ${f.t.slice(0, 120)} »`));
+      const rot = hier.flatMap((e) => e.funde.filter((f) => ["ID", "ARTEFAKT", "NULL0", "CSS"].includes(f.k) && !erlaubt(f, e.welt)).map((f) => `[${f.k}] ${e.schirm}/${e.welt} « ${f.t.slice(0, 120)} »`));
       const fehler = hier.flatMap((e) => e.fehler.map((x) => `${e.schirm}/${e.welt} : ${x}`));
       if (STRENG) {
         expect([...new Set(rot)], `${profil} · ${breite} : rien d'inventé`).toEqual([]);
