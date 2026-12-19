@@ -57,6 +57,8 @@ __rendern(h(V2LageKopf, { daten: null, faelle: [], heute: "2026-12-14" }));`,
 import { V2Ausfuehrung } from "src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx";
 import { gesteRegistrieren, gesteVon } from "src/lib/vernetzung/gesten.js";
 import { jaSagen, neinSagen, rueckgaengigMachen } from "src/lib/vernetzung/ausfuehren.js";
+import { _freigabeLeserSetzen } from "src/modules/zwillingRegler/freigabe1216.js";
+_freigabeLeserSetzen(() => ({ drole: "chefin" }));   // C3-BANCS-R2 : un lecteur du PROFIL BUREAU (comme les bancs de la garde A61) — la garde fix:v2_dossier_garde_1219 reste AN
 import { VERNETZUNG_SCHALTER } from "src/lib/vernetzung/stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "src/lib/vernetzung/leser.js";
 vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
@@ -78,7 +80,7 @@ const rpc = async (name, a) => { __auf(name, a); await new Promise((r) => setTim
   return { fehler: true, code: "42883" }; };
 const dienste = { rpc, gesteVon, ja: (a) => jaSagen(a, {}, P), nein: (a) => neinSagen(a, "", P), rueckgaengig: (a) => rueckgaengigMachen(a, {}, P),
   auftragLesen: async (id) => (await P.lesen({ p_status: ["ausgefuehrt"] })).find((x) => x.id === id) || null };
-__rendern(h(V2Ausfuehrung, { dienste, karte: (k) => k !== "fix:v2_dossier_garde_1219", adresse: "" }));   // A1 recup-oublis-2 : la garde bureau (A61) hors de la scène — sinon un lecteur sans profil bureau ne voit à juste titre aucun bouton`,
+__rendern(h(V2Ausfuehrung, { dienste, karte: () => true, adresse: "" }));   // C3-BANCS-R2 : configuration réelle AN, garde A61 comprise (lecteur du bureau ci-dessus) ; avant : la garde était coupée de la scène`,
     gesten: [
       { name: "Ja, ausführen", tun: klickText('[data-anker="v2-ausfuehrung"] button', "Ja, ausführen"),
         fertig: fn(`/Ausgeführt\\./.test(document.querySelector('[data-anker="v2-ausfuehrung"]').textContent)`) },

@@ -5,7 +5,7 @@
 //  ② clé AN : deux options, mot + icône, chacune appelle le geste réel ; geste absent → désactivée avec la raison.
 //  ③ vue empruntée (nurLesen) : rien.
 //  ④ gardes : aucun motif d'absence affiché, pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, aucune écriture ;
-//    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx à l'octet.
+//    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -22,7 +22,6 @@ import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const BASIS = "21031e1076";   // origin/reprise/pose-1217-l au départ de la fenêtre
-const POSE_N = "5b7489ad20";   // I107 ③ : épingles rebasées sur la tête de la pose n essai
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
@@ -125,7 +124,20 @@ describe("concept 10.5 · ④ gardes", () => {
     expect(al[diff[0]]).toBe('import { V2T_CSS } from "./stil.js";');
     for (const i of diff) expect(basis(p).split("\n"), al[i]).toContain(al[i]);   // les 2 lignes complétées existaient déjà à 21031e1076
     expect(al[diff[1]]).toMatch(/^ {2}return <>\{el\}<V2TerrainMa \{\.\.\.p\} \/><\/>;/);
-    for (const q of ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"]) expect(lies(q), q).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
-    for (const q of ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"]) expect(lies(q), q).toBe(execFileSync("git", ["show", `${POSE_N}:${q}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));
+    const EPINGLES = ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"];
+    for (const q of EPINGLES) expect(lies(q), q).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
+    // BASE CALCULÉE (C3-BANCS-R1, 19.12) — plus de sha figé : MaHeute.jsx a changé après la pose n par d'autres lots (dossier_audit,
+    // R-MA1, fusion prod), l'ancienne égalité « à l'octet de 5b7489ad20 » était rouge pour une mauvaise raison. Ce que le banc doit
+    // prouver est que MaOptionen n'ajoute RIEN à ces deux fichiers : la liste des commits du lot est CALCULÉE (les commits non-fusion
+    // qui touchent le dossier maoptionen/), et pour chacun, la différence de ces deux fichiers entre le parent et le commit est vide.
+    // Les lignes ajoutées par les autres lots ne comptent donc pas ; la moindre ligne du lot, y compris sans son nom, est rouge.
+    const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    const lot = git("log", "--no-merges", "--format=%H", "--", "src/modules/v2/ansicht/maoptionen").split("\n").filter(Boolean);
+    if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire (clone superficiel ?)");
+    for (const c of lot) {
+      let eltern;
+      try { eltern = git("rev-parse", `${c}^`).trim(); } catch { throw new Error(`NON PROUVÉ : le commit ${c} du lot n'a pas de parent lisible`); }
+      expect(git("diff", "--name-only", eltern, c, "--", ...EPINGLES).trim(), `commit ${c} du lot : MaHeute.jsx / App.jsx inchangés`).toBe("");
+    }
   });
 });
