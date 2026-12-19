@@ -54,8 +54,11 @@ describe("concept 8.1 · ① clé AUS = même sortie qu'avant", () => {
     expect(mitInverseEcht(el)).toBe(el);
   });
   it("hôtes : V2Vergleich.jsx inchangé ; StrategieGF.jsx garde son nombre de lignes (deux lignes complétées, aucune ajoutée)", () => {
-    expect(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).toBe(basis("src/modules/v2/ansicht/V2Vergleich.jsx"));
-    const neu = lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n"), alt = basis("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
+    // C2-SEUL-RANG (I124) : sur la branche « correctif seul » (pose n 1127c6eda2 + ce lot), la base des hôtes est la pose n de départ.
+    const imSeul = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "1127c6eda2", "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
+    const ref = (p) => (imSeul ? execFileSync("git", ["show", `1127c6eda2:${p}`], { cwd: WURZEL, encoding: "utf8" }) : basis(p));
+    expect(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).toBe(ref("src/modules/v2/ansicht/V2Vergleich.jsx"));
+    const neu = lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n"), alt = ref("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
     expect(neu.length).toBe(alt.length);
     expect(neu.filter((l, i) => l !== alt[i]).length).toBe(3);
   });
