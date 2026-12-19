@@ -49,12 +49,26 @@ export const dynStatischFuer = (ziele) => ({ name: "dyn-statisch-ziele", async t
  * Si rolldown laisse des modules à part malgré codeSplitting:false, le build est refait avec `dynStatischFuer` sur
  * CES modules seulement. Pour les harnais de banc qui ont leur propre assemblage (mêmes options qu'avant).
  */
+/** POSE M (19.12, ROUGES) — le pont de la vernetzung (src/lib/vernetzung/pont.js, LOT 56-59 de B) n'est chargé que par
+ *  `import("./pont.js")` dans pontHoerer.js, et seulement sous la clé vernetzung:pont_1218 AN, qu'aucun banc ne pose.
+ *  En UN morceau (codeSplitting:false), rolldown 1.1.5 inline ce import() et les import() de pontDomaenen/* (16 dépôts) :
+ *  ces modules deviennent paresseux et entraînent storage.js ; la liste d'init eager de l'hôte appelle alors init_storage
+ *  avant sa définition (« init_storage is not a function », window.__start jamais posé : a1-stamm-konten-404,
+ *  kontoview-team-rollen-laedt-1207, b4-madokumente-personwechsel). Le vrai build (vite 8, morceaux séparés) n'est pas
+ *  touché : ses 139 morceaux, pont compris, s'importent sans erreur dans l'app servie. Même remède que mz-1218-chromium et
+ *  warum-1218-chromium (pont.js vide quand pontHoerer.js l'importe), posé ici pour tout banc qui passe par einSkript.
+ *  Jamais silencieux : si une scène allumait la clé, pontInstallieren lève « pont hors scène ». */
+export const pontHorsScene = {
+  name: "pont-hors-scene",
+  resolveId: (src, von) => (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/")) ? "\0pont-hors-scene" : null),
+  load: (id) => (id === "\0pont-hors-scene" ? { code: 'export function pontInstallieren() { throw new Error("banc : pont hors scène (vernetzung:pont_1218)"); }', moduleType: "js" } : null),
+};
 export async function einSkript(bauen) {
-  const b = await bauen([]);
+  const b = await bauen([pontHorsScene]);
   const probe = await b.generate({ format: "esm", codeSplitting: false });
   const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
   if (!extra.size) return (await b.generate({ format: "iife", codeSplitting: false })).output[0].code;
-  const b2 = await bauen([dynStatischFuer(extra)]);
+  const b2 = await bauen([pontHorsScene, dynStatischFuer(extra)]);
   return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
 }
 
