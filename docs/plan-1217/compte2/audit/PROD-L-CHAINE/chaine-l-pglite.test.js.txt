@@ -1,0 +1,51 @@
+// C2-PROD-L-CHAINE (compte 2, 19.12.2026) — chaîne aller → inverse → aller des migrations 506203 et 506204 (variante pose l).
+// Banc jetable (scratchpad, jamais commité) : chaque inverse rend le corps précédent à l'octet (pg_get_functiondef + proacl).
+import fs from "node:fs";
+import { it, expect, afterAll } from "vitest";
+import { weltAufbauen } from "../m2-s-droits/_welt.js";
+
+const M3 = "20261219506203_v2_ueberwachung_puls_gruppen.sql", M4 = "20261219506204_v2_signal_marken_serverzeit.sql";
+const I3 = "20261219506203_v2_ueberwachung_puls_gruppen_inverse.sql", I4 = "20261219506204_v2_signal_marken_serverzeit_inverse.sql";
+const FN = ["zwilling_ueberwachung_stand", "v2_signal_marken_vorwaerts"];
+const dat = (d, f) => fs.readFileSync(`supabase/${d}/${f}`, "utf8");
+let db;
+const bild = async () => {
+  const o = {};
+  for (const f of FN) o[f] = (await db.query(`select pg_get_functiondef(p.oid) d, coalesce(p.proacl::text,'') a, p.prosecdef s from pg_proc p where p.oid = 'public.${f}()'::regprocedure`)).rows[0];
+  o.trigger = (await db.query(`select string_agg(pg_get_triggerdef(t.oid), ' | ' order by t.tgname) d from pg_trigger t where t.tgfoid = 'public.v2_signal_marken_vorwaerts()'::regprocedure`)).rows[0].d;
+  return JSON.stringify(o);
+};
+afterAll(async () => { if (db) await db.close(); });
+
+it("aller → inverse → aller : chaque inverse rend l'état précédent à l'octet, le second aller redonne l'état du premier", async () => {
+  db = await weltAufbauen({ ohne: [M3, M4] });
+  const e0 = await bild();
+  await db.exec(dat("migrations", M3)); const e3 = await bild();
+  await db.exec(dat("migrations", M4)); const e4 = await bild();
+  expect(e3).not.toBe(e0); expect(e4).not.toBe(e3);
+  await db.exec(dat("rollback", I4)); expect(await bild()).toBe(e3);
+  await db.exec(dat("rollback", I3)); expect(await bild()).toBe(e0);
+  await db.exec(dat("migrations", M3)); expect(await bild()).toBe(e3);
+  await db.exec(dat("migrations", M4)); expect(await bild()).toBe(e4);
+  // inverse dans l'ordre inverse, deuxième tour
+  await db.exec(dat("rollback", I4)); await db.exec(dat("rollback", I3)); expect(await bild()).toBe(e0);
+  await db.exec(dat("migrations", M3)); await db.exec(dat("migrations", M4)); expect(await bild()).toBe(e4);
+  await db.close(); db = null;
+  db = await weltAufbauen();   // monde complet (toutes les migrations de l'arbre combiné) : même état que la chaîne
+  expect(await bild()).toBe(e4);
+  console.log("CHAINE-OK", e0.length, e3.length, e4.length);
+}, 1_200_000);
+
+// F44 (porte en prod zwilling_ereignis_melden) : la migration 506206 hors de l'arbre (le patch 07 vise la pose n), jouée seule sur le monde pose l.
+it("F44 sur pose l : 506206 aller → inverse → aller ; l'inverse rend le corps de 20261213730700 à l'octet", async () => {
+  const B = "/tmp/claude-0/s/431821840790/scratchpad/f44/a/supabase";
+  const def = async () => JSON.stringify((await db.query(`select pg_get_functiondef(p.oid) d, coalesce(p.proacl::text,'') a from pg_proc p where p.proname = 'zwilling_ereignis_melden' and p.pronamespace = 'public'::regnamespace order by p.oid`)).rows);
+  if (db) await db.close();
+  db = await weltAufbauen();
+  const e0 = await def();
+  await db.exec(fs.readFileSync(`${B}/migrations/20261219506206_zwilling_ereignis_frist_vorwaerts.sql`, "utf8")); const e1 = await def();
+  expect(e1).not.toBe(e0);
+  await db.exec(fs.readFileSync(`${B}/rollback/20261219506206_zwilling_ereignis_frist_vorwaerts_inverse.sql`, "utf8")); expect(await def()).toBe(e0);
+  await db.exec(fs.readFileSync(`${B}/migrations/20261219506206_zwilling_ereignis_frist_vorwaerts.sql`, "utf8")); expect(await def()).toBe(e1);
+  console.log("F44-OK", e0.length, e1.length);
+}, 1_200_000);
