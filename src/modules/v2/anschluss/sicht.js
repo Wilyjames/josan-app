@@ -114,8 +114,9 @@ const GELD_FELD = /betrag|euro|preis|lohn|gehalt|stundensatz/i;
 const ohneGeld = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !GELD_FELD.test(k)));
 // fix:v2_geld_sicht_1218 : les clés d'argent (dont `kosten` et `total`) partent, à toute profondeur ; un montant écrit dans
 // un texte (« 480 € », « 12 EUR ») devient « Betrag nicht freigegeben ». Le profil Geld (concept 16.5) garde tout.
+// F39 (relecture C2, B3) : aussi la devise AVANT le nombre (« EUR 480 », « € 480 », « €480 ») et « Euro » écrit en entier.
 const GELD_TIEF = /betrag|euro|preis|lohn|gehalt|stundensatz|kosten|^total$|^eur$|gegenreferenz|mandat/i;
-const BETRAG_TEXT = /[+−-]?\d[\d.,]*\s?(€|eur(?!\p{L}))/giu;
+const BETRAG_TEXT = /(?:€|\beuro?(?!\p{L}))\s?[+−-]?\d[\d.,]*|[+−-]?\d[\d.,]*\s?(?:€|euro?(?!\p{L}))/giu;
 export const darfGeld = (L) => !!(L && L.profil && GELD_PROFILE.includes(L.profil));
 export function ohneGeldTief(x, L, an = v2GeldSichtAn) {
   if (!an() || darfGeld(L)) return x;
