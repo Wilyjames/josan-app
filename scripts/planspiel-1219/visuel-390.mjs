@@ -15,7 +15,7 @@
 //   · kontrast     : contraste < 4,5 (texte normal) ou < 3 (≥ 24 px, ou ≥ 18,66 px gras), fond effectif des ancêtres.
 //  Le texte peint dans le <canvas> de la ville n'est pas mesurable ici : il est dit « non mesuré ».
 //  Usage : node scripts/planspiel-1219/visuel-390.mjs [--wurzel=<arbre>] [--profile=…] [--breiten=360,390,414,1280]
-//          [--aus=docs/plan-1217/pose-m/visuel-390] [--ohne-bilder] [--kein-bericht] [--nur-bericht]   (les deux derniers : le banc visuel-1219)
+//          [--aus=docs/plan-1217/pose-m/visuel-390] [--ohne-bilder] [--kein-bericht] [--nur-bericht] [--fix] [--innen] [--an=clé1,clé2] [--bericht=<md>]   (les deux derniers : le banc visuel-1219)
 //  Sortie : <aus>/befunde.json, <aus>/captures/*.jpg, docs/plan-1217/pose-m/PLANSPIEL-VISUEL-390.md.
 // ============================================================
 import { createServer } from "vite";
@@ -125,7 +125,7 @@ async function zustand(browser, basis, profil, breite, thema) {
   const page = await ctx.newPage(); const fehler = [], fremd = [];
   page.on("pageerror", (e) => fehler.push(e.message.slice(0, 160)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.host); return r.abort(); });
-  await page.goto(`${basis}/${SZENE_REL}/visuel.html?p=${profil}${thema === "dunkel" ? "&dark=1" : ""}${ARG.fix ? "&fix=1" : ""}`, { timeout: 180000 });
+  await page.goto(`${basis}/${SZENE_REL}/visuel.html?p=${profil}${thema === "dunkel" ? "&dark=1" : ""}${ARG.fix ? "&fix=1" : ""}${ARG.innen ? "&innen=1" : ""}${typeof ARG.an === "string" ? `&an=${encodeURIComponent(ARG.an)}` : ""}`, { timeout: 180000 });
   await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 180000 });
   await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 180000 });
