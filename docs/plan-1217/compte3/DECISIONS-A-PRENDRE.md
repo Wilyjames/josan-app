@@ -37,3 +37,21 @@ Mesure (prod 879cfdec3d, CPU×4, sans freinage réseau) : menu 2,5 s, MZ 2,9 s a
 - D12 : PAS d'exception aux épinglés. K-MZ-CHUNKS rapporte le gain réel.
 - 7 assertions prouvables seulement par la paie : restent écrites, banc NON PROUVÉ (paie), sorti de la suite.
 - Encore ouvertes pour le Chef : D13 (source Leistungsart), D14 (exception d'épinglage MZ l.192 — probablement réglée par D12 : NON).
+
+## TRANCHÉES PAR COORD2 SUR DÉLÉGATION DU CHEF (19.12 ~20:25Z : « tu tranches selon ton Vorschlag »)
+| n° | décision | suite |
+|---|---|---|
+| D1 prix renfort | PAS de proposition chiffrée → rien d'inventé : reste « nicht gemessen ». | C3 cherche un chiffre dans le concept §19.1 / docs ; s'il existe → proposition chiffrée, COORD2 tranche. Sinon le chiffre doit venir du Chef. |
+| D2 prix location | idem D1. | idem D1. |
+| D3 prix nuit | **ADOPTÉ** : 55 € par personne et par nuit, affiché « simuliert » ; alerte à 70 €/nuit (+15 € → nouvel accord). | NACHT_PREIS_ENTSCHIEDEN = 55 sous la clé du lot R40 (AUS → AN à la pose). |
+| D4 maxAlter | **ADOPTÉ** : la table maxalter.gen.json telle quelle (30 Min. / 24 Std. / 7 Tage). | Allumer concept:v2_quellen_zeit_1218, concept:v2_maxalter_1219, concept:v2_quellen_zeit_voll_1219 après la grande mise à jour. |
+| D5 10 arbitrages | Pas encore de proposition (« à recopier »). | C3 recopie les 10 arbitrages §19.1 avec UNE proposition chacun ; COORD2 tranche selon la proposition. |
+| D6 leçons | **ADOPTÉ** : stockage autorisé (après engagement vérifié, jamais modifié ni supprimé, lecture ansicht.plan, décision chefin/master). | Migration 20261219680000 posée à la pose n ; concept:v2_lernen_1219 AN après contrôle. |
+| D7 autonomie | **CONFIRMÉ, rien à décider** : auto-max du 17.12 en prod (stufe 4 = 1392, 5 = 2, 2 = 89), paie exclue. | — |
+| D8 Lexoffice | **ADOPTÉ** : jamais automatique ; le Geld propose, bouton manuel gardé. autopilot:geld_1214 reste OFF. | — |
+| D9 « Heute » bureau | **ADOPTÉ selon l'exemple** : profils chefin, master, dispo ; Josan dit d'abord les comptes réels (« 3 Schichten heute offen · 2 Anträge warten ») ; « nicht gelesen » si une source manque ; aucun montant, aucun motif. | Lot K-HEUTE-BUERO, clé AUS concept:v2_heute_buero_1219 + fiche. |
+| D10 681900 | **ACCEPTÉ** (déjà, n°23). | — |
+| D11 Bestand | **ADOPTÉ (b)** : si a.bestand est illisible mais que le stock est calculé par les mouvements, l'afficher avec « aus Bewegungen berechnet ». | Lot K-BESTAND-BEWEGUNG, clé AUS fix:bestand_aus_bewegungen_1219. |
+| D12 épinglés MZ | Pas de proposition d'exception → **NON** (règle du Chef sur les épinglés maintenue). | — |
+| D13 Leistungsart | Pas de proposition. Reste « unteilbar » (Kasten = une équipe). | C3 propose UNE solution (où saisir, qui fixe teilbar) ; COORD2 tranche. |
+| D14 id au survol MZ | **NON** (épinglé), reste déclaré. | — |

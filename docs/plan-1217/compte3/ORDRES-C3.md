@@ -401,3 +401,11 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 ## n°49 — COORD2 20:58Z — marque « neu · V2 » (question du Chef sur sa capture)
 - La marque « neu · V2 » + le cadre pointillé or (Teile.jsx NeuMarke, stil.js, principe MAQUETTE) servaient à repérer les ajouts V2 pendant la transition. En prod, pour les utilisateurs, c'est du bruit.
 - Lot K-OHNE-MARKE (Sonnet, mécanique) : clé AUS css:v2_ohne_marke_1219 + fiche ; AN = ni marque « neu · V2 » ni cadre pointillé (carte normale, même espacement) ; AUS = octet identique. Versions HOTFIX PROD (base 457ea034de) + essai/train. Bancs UTC+Berlin, rendu 390/1280, relecture K-REVUE-2. COORD2 l'allume après la grande mise à jour.
+
+## n°50 — COORD2 20:25Z — DÉCISIONS D1-D14 TRANCHÉES (délégation du Chef), voir DECISIONS-A-PRENDRE.md fin
+- À programmer (clé AUS + fiche, bancs UTC+Berlin, relecture, PRÊT dans PRETS.md ; train 6 ou hotfix si base prod) :
+  1. D3 : prix nuit 55 € « simuliert », alerte 70 € (dans le lot R40, sous sa clé).
+  2. D9 : K-HEUTE-BUERO (concept:v2_heute_buero_1219) — Opus.
+  3. D11(b) : K-BESTAND-BEWEGUNG (fix:bestand_aus_bewegungen_1219) — Sonnet.
+- À préparer (proposition chiffrée, une par point, sans rien inventer) : D1, D2 (chiffre du concept s'il existe), D5 (10 arbitrages §19.1), D13 (Leistungsart).
+- D4, D6 : COORD2 allume / pose à la grande mise à jour. D8, D12, D14 : rien.
