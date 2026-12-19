@@ -54,8 +54,9 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
     app.spiegelZeilen = (id) => { try { return spiegelZeilen(id, sp()); } catch { return null; } };
   }
   // JUMEAU LIVE 1218 · E3 (planspiel:seit_blick_1218) : le Verlauf, par la porte de l'app tabelleLesen, depuis la dernière heure lue — à
-  // l'ouverture, à chaque relecture complète et à chaque réveil du pouls (« fil » dans _teil) ; AUS : rien n'est lu, q.fil n'existe pas
-  if (seitBlickAn() && PLANSPIEL_PROFILE.includes(profil) && (!teil || teil.has("fil"))) { if (laden && laden.filPorten) app._filPorten = laden.filPorten;   /* les portes de la scène de banc ; l'app : celles de seitHost */ try { const { seitLesen } = await import("./seitHost.jsx"); q.fil = await seitLesen(app, profil); } catch { q.fil = { verlauf: null }; } }
+  // l'ouverture, à chaque relecture complète et à chaque réveil du pouls (« fil » dans _teil) ; AUS : rien n'est lu, q.fil n'existe pas ;
+  // qui : le droit verlauf.alle_lesen (fix:rollen_recht_1219 ; AUS : le bureau, PLANSPIEL_PROFILE, à l'octet)
+  if (seitBlickAn() && rechtOderListe1219("verlauf.alle_lesen", profil, PLANSPIEL_PROFILE) && (!teil || teil.has("fil"))) { if (laden && laden.filPorten) app._filPorten = laden.filPorten;   /* les portes de la scène de banc ; l'app : celles de seitHost */ try { const { seitLesen } = await import("./seitHost.jsx"); q.fil = await seitLesen(app, profil); } catch { q.fil = { verlauf: null }; } }
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
@@ -98,7 +99,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const nachher = () => appDatenLaden(app, profil, (laden && laden.voll) || laden).then(neuMalen);   // JUMEAU LIVE 1218 · E2 : après une relecture ciblée, « Ja » relit toujours TOUT (AUS : laden.voll n'existe pas)
   if (jumeauLiveAn()) {   // JUMEAU LIVE 1218 · E2 (planspiel:jumeau_live_1218) : la relecture ciblée que le pouls demande ; AUS : rien
     const voll = (laden && laden.voll) || laden;
-    app.pulsRelesen = pulsRelesenBauen({ app, leser: LESER, voll: nachher, teil: (qq) => appDatenLaden(app, profil, Object.assign(async () => qq, { voll })).then(neuMalen), fil: seitBlickAn() && PLANSPIEL_PROFILE.includes(profil) });
+    app.pulsRelesen = pulsRelesenBauen({ app, leser: LESER, voll: nachher, teil: (qq) => appDatenLaden(app, profil, Object.assign(async () => qq, { voll })).then(neuMalen), fil: seitBlickAn() && rechtOderListe1219("verlauf.alle_lesen", profil, PLANSPIEL_PROFILE) });
     try { if (typeof window !== "undefined" && window.PL_PULS) window.PL_PULS.gelesen(); } catch { /* pouls arrêté */ }
   }
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });

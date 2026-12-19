@@ -146,9 +146,9 @@ describe("⑤ chaque appel nomme un droit dont les porteurs = la liste passée",
   const SRC = path.join(process.cwd(), "src");
   const dateien = [];
   (function lauf(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== "__tests__") lauf(p); } else if (/\.(js|jsx)$/.test(e.name)) dateien.push(p); } })(SRC);
-  const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD };
+  const LISTEN = { LEITUNG: L_INNEN, PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE, GELD_PROFILE, RECHNUNG_LESER, AUFTRAG_LESER, VOLLER_BLICK, BETRAEGE_STANDARD };
   const aufrufe = dateien.flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/rechtOderListe1219\("([a-z0-9_.]+)",\s*[^,]+,\s*([A-Z_]+)\)/g)].map((m) => ({ datei: path.relative(SRC, f), recht: m[1], liste: m[2] })));
-  it("les 12 appels (Planspiel 5 — dont le miroir A5, host/appDaten.jsx —, V2 7)", () => { expect(aufrufe).toHaveLength(12); });
+  it("les 14 appels (Planspiel 7 — dont le miroir A5 et le journal E3 ×2, host/appDaten.jsx —, V2 7)", () => { expect(aufrufe).toHaveLength(14); });
   it("droit mesuré = liste", () => {
     for (const a of aufrufe) {
       expect(LISTEN[a.liste], `${a.datei} ${a.liste}`).toBeTruthy();
