@@ -1,10 +1,15 @@
-# besoins/registre — preuves de test du compte 2 pour `scripts/v2-registre/registre.mjs --tests` (C2-CODIERT-GETESTET, I77)
+# besoins/registre — preuves de test du compte 2 pour `scripts/v2-registre/registre.mjs --tests` (I77, mis à jour I98)
 
-- Quoi : les résultats des 54 bancs des 17 lots du compte 2, une ligne par banc, au format que lit le script
-  (`<chemin> :: Tests …`, registre.mjs:110-115) : `tests-c2-utc.txt` (TZ=UTC) et `tests-c2-berlin.txt` (TZ=Europe/Berlin).
-  Chaque banc joué seul, `--maxWorkers=1`. 49 sur la pose n `e1a1bffb40`, 5 recalés sur `reprise/c2-codiert-getestet-1219`.
-- Utilisation (compte 1, au moment où la pose n devient la production) :
-  `node scripts/v2-registre/registre.mjs --prod <pose n en prod> --integration <suivante> --tests docs/plan-1217/compte2/besoins/registre/tests-c2-utc.txt,docs/plan-1217/compte2/besoins/registre/tests-c2-berlin.txt`
-- Effet (simulé, prod = pose n) : 15 lots « getestet » ; `ansicht/karte` et `pilot` restent « integriert » (un résultat « failed » lu) —
-  voir docs/plan-1217/audit/CODIERT-GETESTET-C2.md §4.
-- Ordre : après la fusion de `reprise/c2-codiert-getestet-1219` (les 5 bancs recalés), sinon 3 lots de plus lisent un rouge.
+- Fichiers : `tests-c2-utc.txt` (TZ=UTC) et `tests-c2-berlin.txt` (TZ=Europe/Berlin), une ligne par banc VERT au format lu par le script
+  (`<chemin> :: Tests …`, registre.mjs:110-115). **68 bancs, les mêmes dans les deux fichiers**, chacun joué seul (`--maxWorkers=1`),
+  grep `failed|skipped|:: *$` vide :
+  - 65 bancs des 21 lots du compte 2 de `reprise/c2-preuves-registre-n-1219` (= bancs-uniques d6e8e83f61 + audit06 recalé) ;
+  - 3 bancs de `reprise/c2-corrige-delta-n-1219` (a463b2d3c3), joués sur cette branche + a463b2d3c3 fusionnée (fusion propre).
+- Un banc rouge n'est PAS listé : `v2/pilot/__tests__/pilot-173-174.test.js` (16/17, « liste exacte » : fiche `concept-v2-parallel-1218`
+  sans ligne **Profil**). **Appliquer d'abord `01-fiches-profil-parallel-vertraege.patch`** (fiches du compte 1 ; avec lui 17/17
+  UTC+Berlin, vérifié). Sans lui, le registre dirait `pilot` « getestet » alors qu'un de ses bancs est rouge : le script ne bloque que sur
+  un rouge qu'il LIT.
+- Commande (compte 1, quand la pose portant ces lots est en production) :
+  `node scripts/v2-registre/registre.mjs --prod <pose en prod> --integration <suivante> --tests docs/plan-1217/compte2/besoins/registre/tests-c2-utc.txt,docs/plan-1217/compte2/besoins/registre/tests-c2-berlin.txt`
+- À blanc (sortie dans le brouillon, `--prod = --integration = HEAD` de cette branche) : 20 lots c2 « getestet », `ansicht/rang`
+  « integriert » (aucun banc). Détail : docs/plan-1217/audit/PREUVES-REGISTRE-N.md.
