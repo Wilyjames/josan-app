@@ -4162,6 +4162,16 @@
    "fiche": "docs/schalter/v2audit-k1-zweiter-1218.md",
    "migration": "20261218550000_v2_dossier_zweiter.sql",
    "bemerkung": "18.12 (fenêtre B, AUDIT §17 K1) : garde lue par 20261218550000_v2_dossier_zweiter.sql (public.v2_dossier_zweiter_an, avec v2_dossier_an) : second responsable d'un dossier de décision (nommé par le premier ou la Leitung, retrouve le dossier dans « meine »). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fix:ereignis_frist_vorwaerts_1219",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fix-ereignis-frist-vorwaerts-1219.md",
+   "migration": "20261218595600_zwilling_ereignis_frist_vorwaerts.sql",
+   "bemerkung": "19.12 (fenêtre DOSSIER, patch C2-PATCHS-SQL 07, F44) : garde lue par 20261218595600_zwilling_ereignis_frist_vorwaerts.sql (porte zwilling_ereignis_melden) : la frist ne recule plus, un fait fermé ne se rouvre que si elle avance. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }
