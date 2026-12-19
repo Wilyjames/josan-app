@@ -68,6 +68,18 @@ for (const f of fiches) {
 }
 const ficheVon = (k) => ficheKeys.get(k) || nachName.get(slug(k)) || fiches.find((x) => x.s.includes(k)) || null;
 
+// ②bis l'état PROD relevé par COORD (read_from, clé<TAB>valeur JSON) : an (« an », « ein », true) · aus (« aus », false, null) ·
+// valeur (tout autre réglage : mode « tables », « kv »… = actif) · absente (pas dans read_from = AUS par défaut)
+const PROD_DATEI = "docs/plan-1217/PROD-CLES-0519.tsv";
+const prodWert = new Map();
+for (const z of fs.readFileSync(path.join(W, PROD_DATEI), "utf8").split("\n")) {
+  if (!z || z.startsWith("#")) continue;
+  const [k, v] = z.split("\t"); let w; try { w = JSON.parse(v); } catch { w = v; }
+  prodWert.set(k, w);
+}
+const prodVon = (k) => { if (!prodWert.has(k)) return "absente"; const w = prodWert.get(k); return w === "an" || w === "ein" || w === true ? "an" : w === "aus" || w === false || w === null ? "aus" : `valeur ${JSON.stringify(w)}`; };
+const aktiv = (p) => p === "an" || p.startsWith("valeur");
+
 // ③ ETAT-CIBLE et bancs
 const etat = JSON.parse(fs.readFileSync(path.join(W, "docs/schalter/ETAT-CIBLE.json"), "utf8")).eintraege;
 const etatVon = new Map(etat.map((e) => [e.cle, e]));
@@ -90,7 +102,7 @@ for (const k of alle) {
   const fehler = [];
   // clé de paie (nom lohn… ou fiche au nom de paie) : seule l'EXISTENCE de la fiche est vue, par son nom ; rien n'est lu
   const ficheNomPaie = fs.existsSync(path.join(W, "docs/schalter", slug(k))) && paie(`docs/schalter/${slug(k)}`);
-  if (/^(lohn|kvs:lohn)/.test(k) || ficheNomPaie) { zeilen.push({ k, f: ficheNomPaie ? slug(k) : (f ? f.n : null), server: serverKeys.has(k), fehler: [ficheNomPaie || f ? "paie (non audité)" : "paie (non audité, fiche introuvable par le nom)"], banc: null }); continue; }
+  if (/^(lohn|kvs:lohn)/.test(k) || ficheNomPaie) { zeilen.push({ k, prod: prodVon(k), f: ficheNomPaie ? slug(k) : (f ? f.n : null), server: serverKeys.has(k), fehler: [ficheNomPaie || f ? "paie (non audité)" : "paie (non audité, fiche introuvable par le nom)"], banc: null }); continue; }
   if (!gelesen) fehler.push("clé morte");
   if (!f) fehler.push("fiche manquante");
   if (serverKeys.has(k)) {
@@ -100,7 +112,7 @@ for (const k of alle) {
   }
   if (f && !RUECK.test(f.s)) fehler.push("sans Rückweg");
   if (!(bancAus.get(k) || []).length) fehler.push("sans banc AUS");
-  zeilen.push({ k, f: f ? f.n : null, server: serverKeys.has(k), fehler, banc: (bancAus.get(k) || [])[0] || null });
+  zeilen.push({ k, prod: prodVon(k), f: f ? f.n : null, server: serverKeys.has(k), fehler, banc: (bancAus.get(k) || [])[0] || null });
 }
 const KLASSEN = ["paie (non audité)", "paie (non audité, fiche introuvable par le nom)", "clé morte", "fiche manquante", "sans ETAT-CIBLE", "ETAT-CIBLE incohérent (fiche absente)", "ETAT-CIBLE incohérent (valeur)", "sans Rückweg", "sans banc AUS"];
 const klasse = (z) => KLASSEN.find((c) => z.fehler.includes(c)) || "OK";
@@ -119,6 +131,7 @@ L.push("- **Fiche** : la fiche dont le titre nomme la clé, sinon `docs/schalter
 L.push("- **ETAT-CIBLE** : exigé pour les seules clés SERVEUR (lues par une migration) ; entrée de `docs/schalter/ETAT-CIBLE.json`, fiche citée existante, valeurs prod/staging ∈ {null, false, valeur_ein}. Le fichier se dit lui-même « NON TENU » pour prod/staging : ces valeurs ne sont pas l'état réel (COORD le lit en prod).");
 L.push("- **Rückweg** : la fiche nomme le chemin d'arrêt (AUS, Rückweg, retour, inverse, rollback) — même règle que le manifeste.");
 L.push("- **Banc AUS** : au moins un banc (`*.test.*` sous src, tests, scripts) qui NOMME la clé et parle de AUS / « à l'octet » / identique / unverändert. Heuristique : un banc trouvé n'est pas relu ici assertion par assertion.");
+L.push(`- **Prod** : relevé \`${PROD_DATEI}\` (COORD, read_from) — an (« an », « ein », true) · aus · valeur (autre réglage, actif) · absente (= AUS par défaut).`);
 L.push("- **Clé morte** : nommée par une fiche, lue nulle part (ni `src` hors tests, ni migrations).");
 L.push(`- **Paie** : aucun fichier de paie ouvert (filtre par chemin avant lecture). ${ficheAusgelassen.length} fiche(s) au nom de paie non lue(s) ; une clé lue SEULEMENT dans un fichier de paie peut sortir « morte » — à confirmer par qui a le droit de lire.`);
 L.push("- **Paie (non audité)** : clé au nom de paie (`lohn…`) ou dont la fiche porte un nom de paie : la fiche est cherchée par son NOM seulement (jamais ouverte) ; ni Rückweg, ni banc, ni lecture vérifiés — à auditer par qui a le droit de lire la paie. Ce ne sont pas des défauts.");
@@ -133,6 +146,16 @@ L.push("|---|---:|---:|");
 L.push(`| OK | ${zahl.OK} | — |`);
 for (const c of KLASSEN) L.push(`| ${c} | ${zahl[c]} | ${flagZahl[c]} |`);
 L.push("");
+const URGENT = ["fiche manquante", "sans Rückweg", "sans banc AUS"];
+const dringend = zeilen.filter((z) => aktiv(z.prod) && z.fehler.some((x) => URGENT.includes(x)));
+L.push(`## URGENT — actives en prod (${PROD_DATEI}) avec fiche manquante, sans Rückweg ou sans banc AUS (${dringend.length})`);
+L.push("");
+L.push(`Prod : an ${zeilen.filter((z) => z.prod === "an").length} · valeur ${zeilen.filter((z) => z.prod.startsWith("valeur")).length} · aus ${zeilen.filter((z) => z.prod === "aus").length} · absente ${zeilen.filter((z) => z.prod === "absente").length} (sur les ${zeilen.length} clés de l'audit) ; ${[...prodWert.keys()].filter((k) => !alle.includes(k)).length} clés du relevé prod ne sont ni lues par le code ni nommées par une fiche.`);
+L.push("");
+L.push("| Clé | Prod | Fiche | Serveur | Défauts |");
+L.push("|---|---|---|---|---|");
+for (const z of dringend) L.push(`| \`${z.k}\` | ${z.prod} | ${z.f ? `\`${z.f}\`` : "—"} | ${z.server ? "oui" : "non"} | ${z.fehler.join(" · ")} |`);
+L.push("");
 L.push("## Défauts et clés de paie, par classe principale");
 for (const c of KLASSEN) {
   const zs = zeilen.filter((z) => klasse(z) === c);
@@ -140,9 +163,9 @@ for (const c of KLASSEN) {
   L.push("");
   L.push(`### ${c} (${zs.length})`);
   L.push("");
-  L.push("| Clé | Fiche | Serveur | Autres défauts |");
-  L.push("|---|---|---|---|");
-  for (const z of zs) L.push(`| \`${z.k}\` | ${z.f ? `\`${z.f}\`` : "—"} | ${z.server ? "oui" : "non"} | ${z.fehler.filter((x) => x !== c).join(" · ") || "—"} |`);
+  L.push("| Clé | Prod | Fiche | Serveur | Autres défauts |");
+  L.push("|---|---|---|---|---|");
+  for (const z of zs) L.push(`| \`${z.k}\` | ${z.prod} | ${z.f ? `\`${z.f}\`` : "—"} | ${z.server ? "oui" : "non"} | ${z.fehler.filter((x) => x !== c).join(" · ") || "—"} |`);
 }
 L.push("");
 L.push(`## Fiches sans clé identifiable dans le titre (${ohneSchluessel.length})`);
