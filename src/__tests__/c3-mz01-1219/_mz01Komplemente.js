@@ -10,6 +10,12 @@ export const MZ_KOMPLEMENTE = Object.freeze([
   [" import { mitKopf } from \"../mzRechte/rechteUngelesen.js\";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : l'en-tête quand la lecture est incomplète (§10.2)", ""],
   ["return mitKopf({", "return {"],
   ["  });", "  };"],   // la fin du même objet (voir MZ_BLOCK : ce « }); » est celui du return mitKopf, une seule fois)
+  // compléments du lot K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219, AUS : à l'octet) dans le même fichier ; origine prouvée par git log -S
+  // (commits K-OHNE-ID-NULL : import + ligne n0, puis import étendu à kennungText + les 2 lignes `kurz`). Chacun trouvé exactement 1 fois.
+  ["import { ohneIdNullAn, eigeneOhneProfil, kennungText } from \"../ohneIdNull.js\"; import { v2Audit104An } from \"../../audit104/schalter.js\"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ ", ""],
+  ["verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", team:", "verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", team:"],
+  ["verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", was:", "verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || \"\", was:"],
+  ["eigeneOhneProfil(nullStatt0({ gelesen, meine, geteilt: imBlick.length }, () => v2Audit104An() || ohneIdNullAn()), { meine, aufgaben: alleAufgaben.length })", "nullStatt0({ gelesen, meine, geteilt: imBlick.length })"],
 ].map((p) => Object.freeze(p)));
 // le bloc entier, une seule fois : « return mitKopf({ … }); » à la fin de mzModell
 export const MZ_BLOCK = /\n  return mitKopf\(\{\n[\s\S]*?\n  \}\);\n\}/g;
