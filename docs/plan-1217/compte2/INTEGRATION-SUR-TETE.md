@@ -83,7 +83,9 @@ Contrôles sur l'union locale des 5 branches (non poussée), avec les mêmes ré
 - ③ `audit-18-20` (« aucun fichier de l'app hors audit1820/ n'importe ces calculs ») : `ansicht/nutzen/V2Nutzen.jsx` les importe dans n. Le rouge est identique sans le lot, et le lot ne touche pas V2Nutzen. → **BESOIN** : propriétaire d'audit1820 / nutzen.
 - **BESOIN COMPTE 1** : `keine-paie` → retirer `ansicht/pilot/V2Pilot.jsx` et `pilotHost.jsx` de `ROUGE_JSX_19_12`. C'est un cliquet qui se resserre, pas une garde affaiblie.
 
-## I143 (fenêtre C2-INTEGRATION-ZWILLING : zwilling-reel puis zwilling-graphe)
+## I143 (fenêtre C2-INTEGRATION-ZWILLING)
+
+### Paquet 1 — zwilling-reel, zwilling-graphe (lot retiré par la COORDINATION 2 : messages croisés avec I136)
 
 Tête : `reprise/pose-1218-n-essai` @d50c5e309b. `git cherry` : ba42524cac et 982d547d1b **absents** de la tête (`+`) ; aucun fichier du lot dans la tête.
 **Déjà là, à ne pas refaire** : I136 a poussé `reprise/c2-int-zwilling-reel-1219` @75402d63c0 et `reprise/c2-int-zwilling-graphe-1219` @bfc356b510,
@@ -101,3 +103,23 @@ Sur les deux branches :
 - `c2-fichen/pruefen --check` : 13 fiches en défaut, comme la tête ; aucune nouvelle. `zwilling-fichen-index --pruefen` = 0 ; `messung-schalter-manifest --pruefen` = 0.
 - **Build factice** (toutes les VITE_SUPABASE_* = faux) : rc 0, 167 assets, 0 hôte réel. `bank.supabase.co` est le littéral de garde déjà présent dans n.
 - Contrôles : aucun chemin de paie ; épinglés 0 ; zones interdites 0 ; lookbehind 0 ; `<select>` 0 ; px 0 (lignes ajoutées hors bancs).
+
+Suite : la pose n a fusionné `-tete` @b71e1b07a4 (fusion 192, qui contient aussi reel-tete). Les branches d'I136 ne sont pas touchées.
+
+### Paquet 2 — fristen-fragil, bestaetigung-verantwortlich, zwei-tabs-c2 (tête `reprise/pose-1218-n-essai` @f5b5566928)
+
+Contrôles joués sur chaque branche, UTC puis Europe/Berlin, avec des résultats identiques :
+- bancs du lot et voisins, chacun seul, `--maxWorkers=1` ;
+- keine-paie **vert**, sans aucun rouge : sur f5b5566928, la tête seule fait 440/440 ;
+- `c2-fichen/pruefen --check` : 15 fiches en défaut, comme la tête seule ; aucune nouvelle ;
+- `zwilling-fichen-index --pruefen` = 0 et `messung-schalter-manifest --pruefen` = 0 ;
+- build factice (toutes les VITE_SUPABASE_* = faux) : rc 0, 0 hôte réel ;
+- paie, fichiers épinglés, lookbehind, `<select>`, px : 0.
+
+Sur la tête plus récente @ee81027042, `git merge-tree` ne montre de conflit que sur les registres générés (fichenIndex.json, schalterManifest.json), à régénérer à la pose.
+
+| lot | branche @ sha | commits | « déjà là » | conflits / ajustements | bancs (UTC = Berlin) |
+|---|---|---|---|---|---|
+| fristen-fragil (#15) | c2-int-fristen-fragil-1219 @8ec54390d1 | 45c5595f86 = cherry-pick -x 2915a75237 ; 3ecfe388fe = reprise de a6f77b358c ; 8ec54390d1 = ajustement | rien (`git cherry` +) | **V2Krise.jsx** : union (lignes de la tête, plus l'import `fristenDazu` et l'enveloppe `V2Krise → fristenDazu(V2KriseKern())`). Fiche : partie fristen-fragil de 6f5dac7f27. **a6f77b358c** est en conflit et vertretung-pglite est rouge sur la tête seule (529 migrations, 528 listées) : `20261219610000_rollen_recht_1219.sql` est ajoutée à la liste NACH, assertion inchangée. **keine-paie** : 4 rouges nouveaux sans ajustement (`V2Krise`, `fristenHost`, `stadt/V2StadtSchicht`, `stadt/stadtHost` → `components/FaulerBildschirm.jsx` → … → paie, non ouverte) ; `fristenHost` passe donc par `kern/appFaul.js` (porte A61) | fristen-8-3-8-4 11/11 (① clé AUS : même objet, même HTML) ; kreuz-8-1 7/7 ; vertretung-pglite 24/24 ; krise-voll 24/24 + chromium 6/6 ; nachweis-ecran, geld-kopie, c2-maquette-nachweis, krise-selbst, warum-fahrten, zwilling-finition verts ; keine-paie 444/444 ; build 168 assets. montages-c2-1219 7/8 : **même rouge sur la tête seule** (lot montages) |
+| bestaetigung-verantwortlich (#9) | **aucune branche** | — | **déjà dans la tête** : intégré par C1 (1a2fe5e05a, fenêtre P, KriseChronik branché en 6 lignes complétées) puis fiche complétée (723d616907) ; `verantwortlich.js` identique à l'octet. Les 3 commits ne portent sinon que les patchs `besoins/verantwortlich-kriseChronik*.patch`, sans objet | — | sur la tête : bestaetigung-verantwortlich-1219 14/14 ; chromium 4/4 |
+| zwei-tabs-c2 (#20) | c2-int-zwei-tabs-c2-1219 @953e4d347d | 953e4d347d = cherry-pick -x 3ad87d1cc7 (+ générés) | **4b0bf31525** : la tête a déjà le Rückweg « app identique à l'octet » (fiche audit-18-20, C1) → non pris. **336412efdb** n'est pas pris : liste-karte-1219 ② est rouge sur la tête seule, et l'est encore AVEC ce commit (l'hôte V2LageVoll de la tête a changé) → **BESOIN propriétaire liste-karte** | conflit add/add `zwei-tabs-c2-server-1219-pglite.test.js` → version de la tête (00702d4079 : patch SQL 07 posé, clé `fix:ereignis_frist_vorwaerts_1219`) ; fichenIndex et schalterManifest régénérés (la fiche et la clé n'y étaient pas) | zwei-tabs-c2-1219 13/13 (① clé AUS = l'app d'hier) ; server-pglite 3/3 + 1 « expected fail » voulu ; einmal-1219 8/8 ; chat-ereignis-1219 8/8 ; zeit 33/33 ; lot6-konvergenz 10/10 ; chiffres-einsatz-1215 20/20 ; k4-chunk-plan 4/4 ; keine-paie 441/441 ; build 167 assets |
