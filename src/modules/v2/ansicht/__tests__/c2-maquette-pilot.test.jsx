@@ -5,7 +5,7 @@
 //  « nicht gemessen », volets « Schalter je Profil » au clavier, contrastes, pas de px, pas de <select>, pas de défilement
 //  en largeur, tableaux en cartes empilées au téléphone, aucun réseau. Profil Disposition : rien. Lecture seule : aucun bouton d'action.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
 import { BREITEN, vorbereiten, seite, pruefen, tastatur, quellePruefen } from "./_c2-maquette-gemeinsam.js";
 
 const BUEHNE = `

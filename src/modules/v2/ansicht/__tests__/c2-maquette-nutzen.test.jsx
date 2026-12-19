@@ -5,7 +5,7 @@
 //  profil chefin : 390 et 1440, clair et sombre — sous le Pilot, cadre « neu · V2 », « nicht gemessen » / « nicht gelesen »
 //  jamais 0, Lohn sans montant, contrastes, pas de px, pas de défilement en largeur, aucun réseau. Disposition : rien.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest"; import "../../../../lib/rechte.js"; import "../../../../lib/fixProfileSicht1216.js";   // A61 : comme l'app, les deux se déposent dans kern/appTor.js (V2Pilot les lit par la porte)
 import { BREITEN, vorbereiten, seite, pruefen, tastatur, quellePruefen } from "./_c2-maquette-gemeinsam.js";
 
 const BUEHNE = `

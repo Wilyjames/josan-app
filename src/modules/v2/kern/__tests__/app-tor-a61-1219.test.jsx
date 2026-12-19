@@ -53,4 +53,20 @@ describe("A61 · porte commune vers l'app", () => {
     }
     for (const p of V2) expect(readFileSync(join(W, p), "utf8"), p).not.toMatch(/FaulerBildschirm\.jsx["']|supabase\.js["']/);
   });
+  it("⑤ (2) pilot : appHatRecht / appMeineProfile = hatRecht / meineProfile une fois rechte.js et fixProfileSicht1216.js chargés ; vide → fermé", async () => {
+    const { appHatRecht, appMeineProfile } = await import("../appTor.js");
+    expect(appHatRecht("ansicht.plan", ["chefin"])).toBe(false);
+    expect(appMeineProfile({ drole: "chefin" })).toEqual([]);
+    const { hatRecht } = await import("../../../../lib/rechte.js");
+    const { meineProfile } = await import("../../../../lib/fixProfileSicht1216.js");
+    expect(appTorTeil("hatRecht")).toBe(hatRecht);
+    expect(appTorTeil("meineProfile")).toBe(meineProfile);
+    const ich = [{ drole: "chefin" }, { droles: ["einsatzleiter", "qm"] }, { maId: "m1" }, null];
+    for (const x of ich) expect(appMeineProfile(x)).toEqual(meineProfile(x));
+    const { PILOT_RECHT } = await import("../../ansicht/pilot/pilotDaten.js");
+    for (const p of [["chefin"], ["master"], ["einsatzleiter"], ["mitarbeiter"], []]) for (const n of [PILOT_RECHT, "ansicht.plan"]) expect(appHatRecht(n, p), `${n} ${p}`).toBe(hatRecht(n, p) === true);
+    const v = readFileSync(join(W, "src/modules/v2/ansicht/pilot/V2Pilot.jsx"), "utf8");
+    expect(v).not.toMatch(/lib\/rechte\.js|fixProfileSicht1216\.js["']/);
+  });
 });
+
