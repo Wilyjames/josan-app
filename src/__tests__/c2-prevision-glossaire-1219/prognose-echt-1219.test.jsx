@@ -211,7 +211,7 @@ describe("I166b-bis · copies locales (au lieu de _buehne.jsx, dont le graphe ch
     const quelle = fs.readFileSync(path.join(process.cwd(), "src/__tests__/c2-echt-r-serie-1219/_buehne.jsx"), "utf8");
     expect(quelle).toContain(`export const text = ${text.toString()};`);
     for (const m of KOPIE_SPUR) expect(quelle).toContain(JSON.stringify(m));
-    expect((quelle.match(/export const KOPIE_SPUR = \[([^\]]*)\]/) || [, ""])[1].match(/"[^"]*"/g).length).toBe(KOPIE_SPUR.length);
+    expect((quelle.match(/export const KOPIE_SPUR = \[([^\]]*)\]/) || [null, ""])[1].match(/"[^"]*"/g).length).toBe(KOPIE_SPUR.length);
   });
 });
 

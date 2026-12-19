@@ -127,7 +127,15 @@ describe("concept 14.7 · clé concept:v2_niveau4_1219 AUS : même sortie qu'ava
   });
   it("pur : aucun import ; ne contient aucun appel réseau ni écriture", () => {
     const t = readFileSync(resolve(__dirname, "../nachweis.js"), "utf8");
-    expect(t).not.toMatch(/^\s*import\s/m);
+    // K-ROUGES-ESSAI-A (c3, 19.12) : I163e (4833e8cb99, fix:datum_anzeige_1219) a ajouté UN import, le lecteur de clés
+    // src/lib/schalterKarte.js. « Pur » reste prouvé : ce seul import est permis, nommé, et schalterKarte.js n'importe RIEN
+    // et ne touche ni réseau ni stockage (pureté transitive) ; tout autre import rougit.
+    const imports = t.split("\n").filter((z) => /^\s*import\s/.test(z));
+    expect(imports.map((z) => (z.match(/from\s+["']([^"']+)["']/) || [])[1])).toEqual(["../../../lib/schalterKarte.js"]);
+    expect(imports[0]).toMatch(/^import \{ schalterAn \} from "\.\.\/\.\.\/\.\.\/lib\/schalterKarte\.js";/);
+    const karte = readFileSync(resolve(__dirname, "../../../../lib/schalterKarte.js"), "utf8");
+    expect(karte).not.toMatch(/^\s*import\s|\bimport\(|\brequire\(/m);
+    expect(karte.replace(/\/\/.*$/gm, "")).not.toMatch(/fetch\(|supabase|\.rpc\(|localStorage|sessionStorage/);
     expect(t).not.toMatch(/fetch\(|supabase|\.rpc\(|localStorage/);
   });
 });

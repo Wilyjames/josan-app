@@ -76,9 +76,12 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
       // Code : une fonction NEUTRE (rend undefined), pas une qui lève : l'app appelle des setters de paie AU CHARGEMENT
       // (src/data/backendFlag.js:413, lohnEntscheideQuelle(schalterAn)…) ; un bouchon qui lève casserait tout banc qui charge l'app.
       // PAIE_BOUCHON=streng rend la version qui lève (pour prouver qu'un banc n'appelle pas la paie).
+      // K-ROUGES-ESSAI-A (c3, 19.12) : une LISTE de paie importée comme constante (ex. src/lib/sentinelle.js:253
+      // `new Set(ABZUG_LOHNARTEN)`) faisait lever « function is not iterable » au chargement (12 bancs « no tests »). Le bouchon
+      // neutre est donc aussi un itérable VIDE (règle « fonctions de liste → [] ») ; streng lève aussi à l'itération.
       const wert = css ? '""' : process.env.PAIE_BOUCHON === "streng"
-        ? `(() => { const f = () => { throw new Error("paie non chargée (garde de paie) : ${path.basename(ziel)}"); }; return f; })()`
-        : "(() => { const f = () => undefined; return f; })()";
+        ? `(() => { const leve = () => { throw new Error("paie non chargée (garde de paie) : ${path.basename(ziel)}"); }; const f = () => leve(); f[Symbol.iterator] = leve; return f; })()`
+        : "(() => { const f = () => undefined; f[Symbol.iterator] = function* () {}; return f; })()";
       const zeilen = [...e.noms].sort().map((n) => `export const ${n} = ${wert};`);
       zeilen.push(`export default ${wert};`);
       return zeilen.join("\n") + "\n";
