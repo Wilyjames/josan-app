@@ -23,6 +23,8 @@ aucune migration : rien ne reste en base.
 - Deine Lage / ICS (`src/lib/homonymRestMaId.js` `naechsteSchichtenVon`), Dein Stand (`maHeute/components/DeinStand.jsx`),
   Mein Zwilling MA (`zwillingRegler/raccord7/MaZwilling.jsx`), Mein Plan (`src/modules/ma/MaPlan.jsx`, la semaine et
   « nächste Schicht ») : idem.
+- bande Zwilling MA (raccord7, AN en prod) et « Mein Zwilling » MA : `src/modules/zwillingMa/quellen.js` (`ichVon`, vue MA) —
+  Schichten bestätigt, Zeiten ohne Ist, Anträge, Material-Verluste : le maId seul (plus le repli au nom d'`istPerson`, kette.js).
 - Zones interdites, en patch (`docs/plan-1217/compte2/besoins/I157/`, LISEZ-MOI) : `einsatzsteuerung/meineSchicht.js`
   (`istMeineSchicht`) et `bestaetigung/logic.js` (`alleSchichtenVon`, la confirmation « Ganze Woche »).
 
