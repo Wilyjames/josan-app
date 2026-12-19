@@ -262,6 +262,7 @@ export function korrektur(a) {
 // ---------- ④ les gardes client déclarées (ROUGES 403, 18.12) ----------
 /** src/lib/fix403-gardes.json : les appels arrêtés côté client quand le profil n'a pas le droit (clé fix:403_rest_1218).
  *  Un 403 du monde PGlite sur une de ces cibles n'atteint pas le serveur : la cible est comptée « gardée côté client ». */
+export const GARDEN_DATEI = "src/lib/fix403.js";
 export function clientGarden(root = process.cwd()) {
   const f = path.join(root, "src", "lib", "fix403-gardes.json");
   if (!fs.existsSync(f)) return [];
@@ -276,7 +277,7 @@ export function istClientGarde(ziel, garden) {
 export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, log = () => {} } = {}) {
   const fnNamen = new Set((await db.query("select distinct p.proname from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'")).rows.map((r) => r.proname));
   if (schalter === "an") log(`clés read_from mises « an » : ${await schalterAn(db, root)}`);
-  let aufrufe = frontAufrufe(root, fnNamen);
+  let aufrufe = frontAufrufe(root, fnNamen).filter((a) => a.datei !== GARDEN_DATEI);   // la liste déclarée des gardes nomme les cibles : ce n'est pas un appel
   if (nur) aufrufe = aufrufe.filter((a) => nur.includes(a.name));
   const ziele = new Map();
   for (const a of aufrufe) {

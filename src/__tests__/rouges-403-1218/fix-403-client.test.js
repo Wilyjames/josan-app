@@ -82,6 +82,7 @@ describe("fix:403_rest_1218 · câblage et liste déclarée", () => {
     });
   }
   it("la liste déclarée = celle du scan, avec le fichier de chaque garde", () => {
+    expect(JSON.parse(fs.readFileSync("src/lib/fix403-gardes.json", "utf8")).gardes).toEqual(FIX403_GARDEN);   // la copie du scan = la liste du client, champ pour champ
     expect(clientGarden().map((g) => g.name)).toEqual(FIX403_GARDEN.map((g) => g.name));
     expect(FIX403_GARDEN.map((g) => g.ort)).toEqual(STELLEN.map((s) => s[0]));
     const ziel = { art: "rpc", name: "wiederherstellung_pruefen", ops: [], orte: ["src/lib/backup.js:2296"] };
