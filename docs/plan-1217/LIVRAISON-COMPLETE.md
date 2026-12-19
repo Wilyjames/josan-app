@@ -555,7 +555,7 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219 | c289c74294 | DÉJÀ DEDANS (dbafd239ef, garde c2-cles-2bis rétablie par C1) — ancien : LIVRER EN TÊTE (homonyme, clé unique ma:sicht_nur_ich_1219 ; contient P-44) |
 | reprise/c2-seul-sicht-ma-nur-ich-prod-1219b | 93fc1e247c | LIVRER EN PROD (variante sur HOTFIX7 4827b151a4) |
 | reprise/c2-seul-sicht-ma-nur-ich-prod-1219 | cd0879dc71 | REMPLACÉE PAR -prod-1219b (base 0cfa530676 dépassée) |
-| reprise/c2-index-besoins-1219e | f05c2425d3 | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
+| reprise/c2-index-besoins-1219e | f05c2425d3 (REMPLACÉE par -1219f 94a7872c7b) | DOCS-BANC (index + chaîne des besoins, 1 commit sur la tête) |
 | reprise/c2-seul-echt-2-7-hotfix7-1219 | eeb9ef0d40 | LIVRER (P-55 aligné HOTFIX7, à poser par-dessus 7beeed01b9) |
 | reprise/c2-aus-octet-global-1219-tete2 | 4be5efdd35 | LIVRER (P-57 refait sur 361449359e, 0 conflit ; remplace bbbcc89a33) |
 | reprise/c2-seul-i163b-1219 | df8bed01f6 | DOCS-BANC (patchs C1 ausfuehrung-datum + Stunden Std.) |
@@ -982,6 +982,7 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c2-seul-moteurs-1216-tete-1219 | 83d694ba82 | DOCS-BANC TÊTE (6 moteurs ALLUMER ; pose prod exige fix:v2_sans_kopie_1219 AN) |
 | reprise/c2-seul-r22-r09-1219 | 1b6d1aced3 | BESOINS C1 (patchs R22 panne_je_fahrzeug + R09 fahrer_echt, clés AUS) |
 | reprise/c2-besoins-i160g-1219 | 2bf103cb5c | BESOIN C1 (banc Chromium 02 des patchs R22/R09 ; puis ALLUMER panne_je_fahrzeug + fahrer_echt) |
+| reprise/c2-index-besoins-1219f | 94a7872c7b | LIVRER (index + chaîne ; ordre : fp-00e → I161/01 → I150e/02 → I163b/02) |
 | reprise/c2-besoins-i157d-1219 | 014d6f0493 | BESOINS C1 (I157d/01-02 remplacent I157/01-02 ; homonyme sous ma:sicht_nur_ich_1219) |
 | reprise/c2-seul-fristen-echt-1219 | aec40b7ccc (remplace 13b8598e52) | LIVRER (concept:v2_fristen_echt_1219 AUS ; fristen_fragil reste AUS, décision Chef) |
 | reprise/c2-besoins-i154m-1219 | d2bfeb8743 | BESOIN C1 (patch regex paie audit-cles) |
