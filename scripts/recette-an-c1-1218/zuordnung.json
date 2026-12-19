@@ -1,3 +1,4 @@
 [
-  { "muster": "^mitarbeiter@\\d+ ma/(heute|plan) |^mitarbeiter@\\d+ \\(Sitzung\\) schreibt bei AN POST rpc/(verlauf_anhaengen|app_state_schreibbar)", "schluessel": "concept:v2_ecran_terrain_1217 + concept:v2_echte_daten_1217", "eigner": "V2-TERRAIN (corrigé : reprise/terrain-ma-echt-1218 @37181e7807)" }
+  { "muster": "^mitarbeiter@\\d+ ma/(heute|plan) |^mitarbeiter@\\d+ \\(Sitzung\\) schreibt bei AN POST rpc/(verlauf_anhaengen|app_state_schreibbar)", "schluessel": "concept:v2_ecran_terrain_1217 + concept:v2_echte_daten_1217", "eigner": "V2-TERRAIN — DÉFAUT 1 (MaEcht sans .daten) ; levé par reprise/terrain-ma-echt-1218 @a131179421 (recette rejouée : 0)" },
+  { "muster": "Kennung statt Name", "schluessel": "concept:v2_ecran_terrain_1217 + concept:v2_echte_daten_1217", "eigner": "V2-TERRAIN (carte Leitung, leitungModell.js:43) + V2-PERSONAL (motor.js:102 anzeige‖id) — DÉFAUT 2, ouvert" }
 ]

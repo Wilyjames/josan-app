@@ -92,7 +92,7 @@ const SCHIRME_BUERO = [
   { id: "tagesberichte_team", pfad: "/tagesberichte_team" },
   ...ZR_REITER.map((t) => ({ id: "zwilling_regler>" + t, pfad: "/zwilling_regler", reiter: t })),
   // Ergebniskontrolle : l'accueil « Zwilling-Steuerung » (onglet Ziele), choix « Ergebniskontrolle » (geste v2-steuerung-ergebnis).
-  { id: "zwilling_regler>Ziele>Ergebniskontrolle", pfad: "/zwilling_regler", reiter: "Ziele", geste: "v2-steuerung-ergebnis" },
+  { id: "zwilling_regler>Ziele>Ergebniskontrolle", pfad: "/zwilling_regler", reiter: "Ziele", geste: "v2-steuerung-ergebnis" },   // les onglets [role=tab] d'abord (sinon « Ziele » viserait le menu /ziele),
   { id: "mein_zwilling", pfad: "/mein_zwilling" },
   { id: "mein_zwilling>Planspiel", pfad: "/mein_zwilling", geste: "planspiel-reiter-planspiel" },
 ];
@@ -155,9 +155,11 @@ async function sitzung(drole, breite) {
     if (s.pfad) await page.evaluate((p) => { window.history.pushState({}, "", p); window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); }, s.pfad).catch(() => {});
     if (s.tab) { const t = await page.evaluate((t) => { const el = document.querySelector(`[data-anker="ma-tab-${t}"]`); if (el) { el.click(); return "ok"; } return "Tab fehlt"; }, s.tab).catch(() => "Tab fehlt"); if (t !== "ok") griff = t; }
     await page.waitForTimeout(300); await ruhig(15000);
-    if (s.reiter) griff = await page.evaluate((t) => { const el = [...document.querySelectorAll("button, [role=tab], a")].find((x) => (x.innerText || "").trim().split("\n")[0].trim() === t); if (el) { el.click(); return "ok"; } return "Reiter fehlt"; }, s.reiter).catch(() => "Reiter fehlt");
+    if (s.reiter) griff = await page.evaluate((t) => { const el = [...document.querySelectorAll("[role=tab]"), ...document.querySelectorAll("button, a")].find((x) => (x.innerText || "").trim().split("\n")[0].trim() === t); if (el) { el.click(); return "ok"; } return "Reiter fehlt"; }, s.reiter).catch(() => "Reiter fehlt");
     if (s.reiter && s.geste) { await page.waitForTimeout(300); await ruhig(15000); }
-    if (s.geste && (!griff || griff === "ok")) griff = await page.evaluate((g) => { const el = document.querySelector(`[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt");
+    if (s.geste && (!griff || griff === "ok")) griff = await page.evaluate((g) => { const el = document.querySelector(`[data-geste="${g}"]`); if (el) { el.click(); return "ok"; }
+      // Diagnostic : le bouton voisin désactivé (lien présent mais indisponible) et sa raison, sinon rien.
+      const z = document.querySelector("[data-ziel-anker]"); return "Geste fehlt" + (z ? ` (Knopf ${z.disabled ? "gesperrt" : "da"} : ${(z.parentElement && z.parentElement.innerText || "").replace(/\s+/g, " ").slice(0, 120)})` : document.querySelector("[data-wahl]") ? " (Steuerung da, kein Link)" : " (keine Steuerung)"); }, s.geste).catch(() => "Geste fehlt");
     if (s.reiter || s.geste) { await page.waitForTimeout(300); await ruhig(15000); }
     const z = await page.evaluate(() => {
       const wurzel = document.querySelector("main") || document.body;

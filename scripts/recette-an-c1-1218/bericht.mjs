@@ -14,17 +14,22 @@ const kurz = (s) => s.replace("zwilling_regler>", "Steuerung›").replace("mein_
 
 const aus = [];
 for (const { tz, j } of laeufe) aus.push(`- **${tz}** : ${j.beginn} → ${j.ende}, ${j.ergebnisse.length} passages (profil × largeur), ${j.schluessel.length} clés AN, ${j.maengel.filter((m) => m.schluessel !== "—").length} défaut(s), ${j.maengel.filter((m) => m.schluessel === "—").length} base(s) instable(s).`);
-aus.push("", "### Couverture (largeur 1280 ; 390 identique sauf mention)", "", "| Profil | Écrans où la V2 se voit avec les clés AN | Écrans non atteints (refus du profil) |", "|---|---|---|");
+aus.push("", "### Couverture (largeur 1280 ; 390 identique sauf mention)", "", "| Profil | Écrans atteints où la V2 se voit avec les clés AN | Écrans non ouverts au profil (l'app reste ailleurs) |", "|---|---|---|");
 const j0 = laeufe[0].j;
 for (const e of j0.ergebnisse.filter((x) => x.profil.endsWith("@1280"))) {
-  const sicht = e.schirme.filter((s) => s.v2_sichtbar && (s.pfad === s.pfad_basis)).map((s) => kurz(s.id));
-  const nicht = e.schirme.filter((s) => s.griff && s.griff !== "ok").map((s) => `${kurz(s.id)} (${s.griff})`);
+  // Un écran est ATTEINT si l'adresse est la sienne et que son onglet/geste a répondu ; sinon le profil n'y a pas droit
+  // (l'app reste sur l'écran précédent) — ce n'est pas un défaut de clé.
+  const ziel = (s) => "/" + s.id.split(">")[0];
+  const erreicht = (s) => String(s.pfad || "").startsWith(ziel(s)) && (!s.griff || s.griff === "ok");
+  const sicht = e.schirme.filter((s) => erreicht(s) && s.v2_sichtbar).map((s) => kurz(s.id));
+  const nicht = e.schirme.filter((s) => !erreicht(s)).map((s) => kurz(s.id));
   aus.push(`| ${e.profil.replace("@1280", "")} | ${sicht.join(", ") || "—"} | ${nicht.join(", ") || "—"} |`);
 }
 aus.push("", "### Défauts", "", "| Clé | Profil | Écran | Constat | Fuseau(x) | Propriétaire |", "|---|---|---|---|---|---|");
 const zeilen = new Map();
 for (const { tz, j } of laeufe) for (const m of j.maengel) {
-  const det = m.detail.replace(/localhost:\d+/g, "localhost").replace(/App-[\w-]+\.js:\d+:\d+/g, "App.js");
+  // Les Kennungen du banc (ERFUNDEN, mais en forme de nom) ne sont pas recopiées dans le rapport.
+  const det = m.detail.replace(/\b[a-z]+-[a-z]+(?= \()/g, "‹Kennung›").replace(/localhost:\d+/g, "localhost").replace(/App-[\w-]+\.js:\d+:\d+/g, "App.js");
   const k = `${m.profil}|${m.schirm}|${m.art}|${det}`;
   if (!zeilen.has(k)) zeilen.set(k, { ...m, detail: det, tz: [] });
   zeilen.get(k).tz.push(tz);
