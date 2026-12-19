@@ -4,7 +4,7 @@
 aucune écriture, aucun réseau. **Empfehlung: an** (règle du Chef « rien d'inventé »). Lecteur pur : `src/lib/keinFalschesGruen1219.js`.
 Audit FAUX VERTS du 19.12.2026 (DOSSIER) sur la prod 1ec2cda549 ; même règle que `fix:kein_falscher_null_1213`.
 
-**Profil** : Geschäftsführung und Büro-Profile mit Tagesberichte (Teamansicht, DigZw premium: Ziele, Kalender, Berichte, Lernvorschläge) und alle Konten mit Mitteilungen. Rechte unverändert, kein Lohn.
+**Profil** : Geschäftsführung und Büro-Profile mit Tagesberichte (Teamansicht, DigZw premium: Ziele, Kalender, Berichte, Lernvorschläge), alle Konten mit Mitteilungen, Kraftstoff-Leitstand (Rückzahlungen), Mitarbeiter (Heute « Neu in Team », Kraftstoff « Meine Woche »), Einsatzplanung (Plan-Wirkung), Fuhrpark (Bedarf, Fahrzeugakte). Rechte unverändert, kein Lohn.
 
 **Ce que fait la clé AN** (lignes complétées, aucune ligne ajoutée) :
 
@@ -15,12 +15,20 @@ Audit FAUX VERTS du 19.12.2026 (DOSSIER) sur la prod 1ec2cda549 ; même règle q
 | DigZw · Berichte heute (`berichteLage`) | « Heute ist noch kein Bericht fällig » | « Berichte von heute nicht gelesen: … » |
 | Lernvorschläge (`LernVorschlaege.jsx`) | Stamm non lu → « Keine Vorschläge — nichts wiederholt sich gerade » | « Funktionen nicht gelesen: Lernvorschläge können nicht berechnet werden. » (ou « wird berechnet » au chargement) |
 | Mitteilungen (`MitteilungenZentrale.jsx`, en-tête et puce « Alle ») | une source non lue → « 0 warten », « Alle 0 » | « nicht gelesen » (rien de compté) ou « mind. n » |
+| Kraftstoff · Rückzahlungen (`LeitstandRueckzahlungen.jsx`, lit le cache Durchführung du Leitstand ; `KraftstoffLeitstand.jsx` épinglé, intact) | Durchführung non lue → « ✓ Kein offener Fall — alles sauber. » | « Durchführung nicht gelesen — offene Fälle nicht geprüft. » |
+| Kraftstoff · Meine Woche (`VerbrauchMeineWoche.jsx`) | semaine illisible sautée, rien trouvé → « Keine Woche im Plan. » | « Dieser Bereich konnte nicht geladen werden. » |
+| Heute · Neu in Team (`NeuInTeamQuellen.jsx` → `HeuteKarten.jsx#NeuInTeam`) | fil de chantier non lu → « Noch keine Nachrichten. » | « Nachrichten nicht gelesen. » |
+| Plan-Wirkung · LV (`PlanWirkungBand.jsx`) | projets non lus → `[]` → « nicht berührt », « Keine LV-Position … betroffen » | « nicht gelesen », « Projekte nicht gelesen — LV-Wirkung nicht geprüft. » |
+| Fuhrpark · Wochenrückblick (`FahrzeugBedarf.jsx`) | Kraftstoff-Anfragen non lues → « 0,00 € » | « nicht gelesen » (« … » au chargement) |
+| Fuhrpark · Fahrzeugakte Journal (`FahrzeugAkte.jsx`) | journal illisible → « Journal (0) » | « Journal (—) » |
 
 **Non corrigé ici** : la carte « Übersicht » du DigZw (`uebersichtLage`) est rendue par `DigZwLage.jsx`, qui importe la paie
-(fichier non ouvert) — signalé à COORD.
+(fichier non ouvert) — signalé à COORD. De même `KraftstoffHeld` (lit `kraftstoff/hooks.js`, non ouvert).
+Déjà gardés en prod, donc non touchés : Kraftstoff-Abweichungen (`fix:kein_falscher_null_1213`), MA Heute « Alles erledigt » (`hotfix:lesbar_1215`) ; Planungsassistent « Lücke in Stunden » (`LueckeStunden`/`LueckePremium`, monté seulement si `r.gemessen` et des lignes, `PlanungsPanel.jsx` l.598-605).
+Non vérifiables sans la paie (importent la paie, non ouverts) : `kettePremium/wahrheit.js`, `conceptReste/plan.js`, `assistent/wissen/gruppe-kaufmaennisch.js`, `stundenKette.js` ; Vorausblick « ✓ alle Wochen gedeckt » (`fehlend` vient de `bedarfsprognose.js` via `Vorausblick.jsx`, tous deux importent la paie).
 
 **Rückweg** : clé absente ou ≠ « an » (« aus », « AN », « true », vide) → l'app d'hier à l'octet (banc ⑤ : `digzwLage.js`
-comparé à celui de 1ec2cda549 sur les mêmes entrées ; banc ⑥ : chaque fichier touché a le nombre de lignes de 1ec2cda549 et chaque ligne changée porte la clé ou sa valeur). Rien n'est écrit : après l'arrêt de la clé, rien ne reste.
+comparé à celui de 1ec2cda549 sur les mêmes entrées ; banc ⑦ : chaque fichier touché a le nombre de lignes de 1ec2cda549 et chaque ligne changée porte la clé ou sa valeur). Rien n'est écrit : après l'arrêt de la clé, rien ne reste.
 
 **Banc** : `src/modules/tagesbericht/__tests__/kein-falsches-gruen-1219.test.jsx` (UTC + Europe/Berlin).
 
