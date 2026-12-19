@@ -349,6 +349,25 @@ Livraison des restes (docs et outils, 0 fichier produit) : **reprise/raccord-anc
 | ultra/uploads-zwilling-1214 | c1fad9f155 | DÉJÀ DEDANS | 20261214200000_zwilling_uploads_verbunden dans l'essai ; 3 lignes de listes de bancs |
 | coord/bus-1111 | b6a3902284 | DOCS — RIEN À LIVRER | ancien bus de coordination (histoire séparée, 68 785 commits) ; le bus courant est reprise/plan-1217 |
 
+
+### A-sexies. Verdicts COMPTE 2 — c2-* poussées depuis 03:22Z (oublis.sh PROD=a6dfc5b801) — 2026-12-19 03:41Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-zeit-hotes-1219 | b9a65e5d69 | **LIVRER** — zeit.test hôte a53 déclaré étroitement ; POSE-N candidat |
+| reprise/c2-seul-zugang-c1-1219b | 00dde100b8 | **LIVRER** — zugang-c1 (5 commits portés en 1) + besoins/zugang-rouges/01 ; POSE-N candidat |
+| reprise/c2-int-montages-1219 | 7cd71a8bd9 | **LIVRER** (integration, ordre 3) — cherry-pick net de b64f7bc5ef en zone anschluss → relecture QUELLEN |
+| reprise/c2-int-solveur-schnell-1219 | 77b7c5352a | **LIVRER** (integration, ordre 4) |
+| reprise/c2-int-solveur-1219 | b6513e478f | **LIVRER** (integration, ordre 5, sur solveur-schnell) |
+| reprise/c2-int-ecran-choix-1219 | c9a22d4af1 | **LIVRER** (integration, ordre 6, APRÈS c2-int-maquette aba8f1ac7f) — verif C2 en cours |
+| reprise/c2-int-zwilling-reel-1219 | 75402d63c0 | **LIVRER** (integration, ordre 7) — verif C2 en cours |
+| reprise/c2-int-zwilling-graphe-1219 | bfc356b510 | **LIVRER** (integration, ordre 8, sur reel) — verif C2 en cours |
+| reprise/c2-int-403-c2-1219 | f6f2f9ee3b | **LIVRER** (integration, ordre 9, sur graphe) — verif C2 en cours |
+| reprise/c2-int-pilot-branche-1219 | b109e9b51e | **EN COURS (I142)** — chaîne pilot |
+| reprise/c2-seul-rang-delai-1219 | f1e05aba45 | **LIVRER** après #163 (délai explicite, assertion inchangée) |
+| reprise/c2-index-besoins-1219b | a84fbb740d | **DOCS (index des patchs ; chaîne de 30 prouvée sur 18ee6e1b94)** — à appliquer dans l'ordre de l'index |
+| reprise/c2-seul-keine-paie-jsx-1219 | d5fd5ad957 | **EN COURS (I135)** |
+| reprise/c2-seul-paie-porte-1219 | 842f15494e | **EN COURS (I107, 5 écrans → paie par la porte A61)** |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
