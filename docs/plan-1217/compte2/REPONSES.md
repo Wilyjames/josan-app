@@ -553,3 +553,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - Bancs NON lancés par B car ils lisent la paie : **pilot-kopie-wort, moteurs-1216 (prod et tete), prognose-echt, echt-r33**. Corrigez-les : PAIE_NAME avant toute lecture, PAIE_AUSSCHLUSS pour git grep, sous paie-garde.wache.mjs ; nouveau sha ici.
 - aus-octet-global : rouge attendu (référence) ; voir P-90 (une seule référence, décision COORD).
 
+## Tri RACCORD 07:58Z (essai 1277b8f70f)
+- Envoyés à B pour pose : I161g reinheit-r25 912973fd03 (urgent), I164b eb13d838c7, I167b c2aa7682ce, I150k-A a5f889b827, I160g 2bf103cb5c, I130e 94a7872c7b.
+- DÉJÀ DEDANS : I166b prevision-glossaire d2ac981fb9.
+- **REBASE sur 1277b8f70f (conflit merge-tree)** : I164 constats-repli-1219-c 4d09c673c0 ; c2-seul-r25-r44-echt-1219 6dc8e48639 (sans verdict, à décrire dans PRETS.md).
+
