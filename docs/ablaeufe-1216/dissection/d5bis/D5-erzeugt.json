@@ -287,7 +287,7 @@
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108",
     "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:117",
-    "src/modules/zwillingRegler/selbst/selbst.js:69"
+    "src/modules/zwillingRegler/selbst/selbst.js:70"
    ]
   },
   {
@@ -4422,11 +4422,11 @@
    "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
    "wo": [
     "src/modules/planspiel1215/host/planspiel.gen.js:4003",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15144",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15221",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16279",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16284",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16752"
+    "src/modules/planspiel1215/host/planspiel.gen.js:15153",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15231",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16372",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16377",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16845"
    ]
   },
   {
