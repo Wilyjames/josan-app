@@ -32,7 +32,11 @@ export const PATHSPEC = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob
 export const PAIE_NAME = (f) => istPaie(f) || /lohn/i.test(f) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|maLohnSicht\.js|lohnPruefung\.js)$/i.test(f);
 const CODE = /\.(m?js|jsx|cjs|ts|tsx|mts|cts)$/;
 const BANC = /\.(test|spec)\.(m?js|jsx|cjs|ts|tsx)$/;
-export const NATIF = /esbuild|rolldown|rollup|vite build|npm run build|buendeln/;   // = le pré-grep natif (git grep -E)
+export const NATIF_GREP = /esbuild|rolldown|rollup|vite build|npm run build|buendeln/;   // = le pré-grep natif (git grep -E)
+const VITE_IMPORT = /from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)|require\(\s*["'`]vite["'`]\s*\)/;
+/** Pré-grep natif, PLUS « build() / createBuilder() de vite importé par son nom » (trou du pré-grep, constat 22:15Z). */
+const VITE_CLI_BUILD = /["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,\s*\[?\s*["'`]build["'`]/;   // execFileSync(node, ["…/vite.js", "build", …]) ou spawn("vite", ["build"])
+export const istNatif = (t) => NATIF_GREP.test(t) || VITE_CLI_BUILD.test(t) || (VITE_IMPORT.test(t) && /\b(build|createBuilder)\s*\(/.test(t));
 const UNGESCHUETZT = [
   [/buildSync/, "esbuild.buildSync (refusé par la garde, aucun greffon en synchrone)"],
   [/\.bin\/(esbuild|rolldown|rollup)\b|\bnpx\s+(esbuild|rolldown|rollup)\b|["'`](esbuild|rolldown|rollup)["'`]\s*,\s*\[/, "CLI natif (binaire ou CLI qui importe son dist en relatif)"],
@@ -42,13 +46,15 @@ const UNGESCHUETZT = [
 /** Liste FERMÉE, par chemin EXACT : bancs dont les littéraux « src/… » désignent un dossier JETABLE hors dépôt (pas d'entrée du dépôt). */
 export const AUSNAHMEN = { "src/__tests__/natif-garde-1219.test.js": "banc de la garde native : fichiers synthétiques dans os.tmpdir(), aucune entrée du dépôt ; buildSync y est éprouvé REFUSÉ",
   "src/__tests__/natif-ausschluss-1219.test.js": "banc de cet outil : dépôt git synthétique dans os.tmpdir(), aucune entrée du dépôt ; n'assemble rien" };
+/** Liste FERMÉE, par chemin EXACT : fichiers qui NOMMENT les assembleurs sans assembler (la garde elle-même). */
+export const KEIN_ORT = new Set(["scripts/bank-wache.mjs"]);
 const HILFE = /(^|\/)(__tests__|tests?|scripts)\/|(^|\/)_[^/]*$/;
 const SPEZ = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s+)["'`]([^"'`\n]+)["'`]/g;
 const DYN = /^import\s*\(/;
 const WURZEL_LIT = /["'`]\/?((?:src|scripts|tests)\/[^"'`\s$]+?)["'`]/g;
 const REL_LIT = /["'`](\.{1,2}\/[^"'`\s$]+?)["'`]/g;
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", "/index.js", "/index.jsx", "/index.ts", "/index.tsx"];
-const GANZE_APP = (t) => /vite build|npm run build/.test(t) || (/from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)/.test(t) && /\bbuild\s*\(/.test(t));
+const GANZE_APP = (t) => /vite build|npm run build/.test(t) || VITE_CLI_BUILD.test(t) || (/from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)/.test(t) && /\bbuild\s*\(/.test(t));
 
 /** Les fichiers suivis (pathspec n°47). Preuve en COMPTE seul : 0 nom de paie dans la sortie, sinon arrêt (rc 3). */
 export function dateien(wurzel = WURZEL) {
@@ -132,8 +138,9 @@ function hilfen(wurzel, banc) {
   const g = new Set([banc]); const st = [banc];
   while (st.length) {
     const f = st.pop();
-    for (const { spez } of kanten(wurzel, f)) {
-      if (!/^\.{1,2}\//.test(spez)) continue;
+    const lits = [...lesen(wurzel, f).matchAll(/["'`]((?:\.{1,2}\/|scripts\/|tests\/)[^"'`\s$]+?\.(?:m?js|cjs))["'`]/g)].map((m) => m[1]);   // script lancé par chemin (processus)
+    for (const spez of [...kanten(wurzel, f).map((k) => k.spez), ...lits]) {
+      if (!/^(\.{1,2}|scripts|tests)\//.test(spez)) continue;
       const r = aufloesen(wurzel, f, spez);
       if (!r || r.paie || !CODE.test(r.rel) || !HILFE.test(r.rel) || g.has(r.rel)) continue;
       g.add(r.rel); st.push(r.rel);
@@ -147,7 +154,7 @@ export function berechnen(wurzel = WURZEL) {
   const baenke = alle.filter((f) => BANC.test(f) && !PAIE_NAME(f)).sort();
   const liste = [];
   for (const b of baenke) {
-    const orte = hilfen(wurzel, b).filter((f) => NATIF.test(lesen(wurzel, f)));
+    const orte = hilfen(wurzel, b).filter((f) => !KEIN_ORT.has(f) && istNatif(lesen(wurzel, f)));
     if (!orte.length) continue;
     const eintraege = new Set(); const gruende = new Set();
     for (const o of orte) {

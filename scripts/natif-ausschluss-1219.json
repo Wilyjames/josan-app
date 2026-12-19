@@ -1,28 +1,34 @@
 {
  "regel": "RÈGLE NATIF (C3 21:37Z) / K-NATIF-GARDE — SORTI = compte de paie > 0 (ou entrées introuvables) ET non protégé par la garde native : NOMMÉ, hors suite",
  "werkzeug": "scripts/natif-ausschluss-1219.mjs",
- "anzahl": 336,
+ "anzahl": 386,
  "zaehlung": {
   "ii-0": 2,
-  "i-garde": 334,
+  "i-garde": 384,
   "SORTI": 0,
-  "i-garde-mit-paie (la garde REFUSERA)": 323
+  "i-garde-mit-paie (la garde REFUSERA)": 374
  },
  "sorti": [],
  "gardeRefusErwartet": [
   "scripts/c2-allumage-post-pose/post-pose.chromium.test.mjs",
   "scripts/c2-allumage/simulation-n.chromium.test.mjs",
   "scripts/c2-allumage/simulation-profile.chromium.test.mjs",
+  "scripts/c2-allumage/simulation.test.mjs",
+  "scripts/c2-allumage/stadt-ausnahme.test.mjs",
   "scripts/c2-sicht-ma-hors-v2/sicht-ma-hors-v2.chromium.test.mjs",
   "scripts/c2-sicht-ma-tete/sicht-ma-tete.chromium.test.mjs",
   "scripts/c2-ueberwachung-datum/ueberwachung-datum.chromium.test.mjs",
   "scripts/v10/kampagne/__tests__/verdrahtung-lauf3.test.mjs",
   "scripts/v10/oeil/__tests__/logout-fix-welt-der-porte.test.mjs",
+  "scripts/v10/schirm/__tests__/uhr-sprung-ist-keine-untaetigkeit.test.mjs",
   "scripts/v10/schirm/proben/__tests__/woche-kein-datumfeld-motiv.test.mjs",
   "src/__tests__/a56-1219/vertretung-bis-pglite.test.js",
   "src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js",
   "src/__tests__/agenten-11-09-rezepte-dokumentation.test.js",
+  "src/__tests__/agenten-fix-a9-ronde9-l2-arbeitsplatz-ohne-ziel-2026-09-04.test.js",
   "src/__tests__/agenten-fix-instrument-k1755-k1758-2026-09-03.test.js",
+  "src/__tests__/agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js",
+  "src/__tests__/agenten-fix-instrument-k1948-daumen-ohne-anspruch-2026-09-04.test.js",
   "src/__tests__/agenten-fix-instrument-schirm-2026-09-03-soir.test.js",
   "src/__tests__/agenten-fix-m8-ronde9-k1949-tisch-ohne-messung-2026-09-04.test.js",
   "src/__tests__/anciens-39/a1-stamm-konten-404.test.js",
@@ -36,7 +42,9 @@
   "src/__tests__/audit-selbst-1219/selbst-stopp-deckel-d2-pglite.test.js",
   "src/__tests__/audit2-1113/a2-ma/a2-ma-06-07-material-browser.test.js",
   "src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js",
+  "src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js",
   "src/__tests__/banc-ohne-prod/garde-navigateur.test.js",
+  "src/__tests__/banc-ohne-prod/hook-dist-factice.test.js",
   "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
   "src/__tests__/c2-cycles/cycles-scenes-1219.test.js",
   "src/__tests__/c2-echt-rouges-1219/selbst-echt-10-6-chromium.test.js",
@@ -64,16 +72,20 @@
   "src/__tests__/corr-verwaltung-1111/p069-kunde-anlegen-rueckmeldung.test.js",
   "src/__tests__/corr-verwaltung-1111/r29a-funktionsliste-basis-und-refus.test.js",
   "src/__tests__/css-feinschliff-1202/css-feinschliff-1202-chromium.test.js",
+  "src/__tests__/datenschutz/noms-3ef-privat-hors-depot.test.js",
   "src/__tests__/deploiement-sans-coupure-1117/a-serveur-alte-assets.test.js",
+  "src/__tests__/eventlog-direkt-garde.test.js",
   "src/__tests__/ext21/liens-rename.test.js",
   "src/__tests__/fix-vitesse-1216/xlsx-zellen.test.js",
   "src/__tests__/fp-audit-1208/motif-buehne.test.js",
   "src/__tests__/h-mat-verlust/a7-und-verlust-browser.test.js",
+  "src/__tests__/h2bis/h2bis-tour8-sw.test.js",
   "src/__tests__/hf-1130-fix/tastatur-rand-chromium.test.js",
   "src/__tests__/hf-assistent-updater-1122/tuer-updater-spaeter-chromium.test.js",
   "src/__tests__/hf-beleg/stellvertretend-dialog-1214-chromium.test.js",
   "src/__tests__/hf-beleg/stellvertretend-filter-1214-chromium.test.js",
   "src/__tests__/hf-beleg/stellvertretend-journal-breite-chromium.test.js",
+  "src/__tests__/hf-ios/pdf-worker-ios-1218.test.js",
   "src/__tests__/hf-kontingent-durchgehend-1120/hf2b-freigabe-nur-ueber.test.jsx",
   "src/__tests__/hf-kontingent-durchgehend-1120/pastille-cliquable.test.jsx",
   "src/__tests__/hf-kontingent-durchgehend-1120/schirm-schalter-recht.test.jsx",
@@ -85,10 +97,13 @@
   "src/__tests__/hf-lesbar-1215/klick-rest-1215-chromium.test.js",
   "src/__tests__/hf-lesbar-1215/lesbar-1215-chromium.test.js",
   "src/__tests__/hf-lesbar-1215/zahlen-1215-chromium.test.js",
+  "src/__tests__/hf-ma-sicht-1129/b6bis-wa-leser-garde.test.js",
   "src/__tests__/hf22/ln-drehen-buehne.test.js",
   "src/__tests__/hotfix-ausgabe-art-1113/ausgabe-art-rendu-browser.test.js",
+  "src/__tests__/hotfix-ln-papier-3-1113/ln-papier-box-default.test.js",
   "src/__tests__/hotfix-tank-1113/tank-rendu-browser.test.js",
   "src/__tests__/k4-chunk-plan.test.js",
+  "src/__tests__/k4/glocke-senden-ausnahme.test.js",
   "src/__tests__/kaskade-leiste-1117/kaskade-dialog-chromium.test.js",
   "src/__tests__/lauf4/ancres-imports-je-zeile.test.js",
   "src/__tests__/lauf4/banc-jourjeu.test.js",
@@ -109,15 +124,20 @@
   "src/__tests__/lauf4/ecran-schritte.test.js",
   "src/__tests__/lauf4/ecran-sitzung-neu.test.js",
   "src/__tests__/lauf4/ecran-spieler.test.js",
+  "src/__tests__/lauf4/ecran-uhr.test.js",
   "src/__tests__/lauf4/ext34-ln-ruecknahme-monat-zu-hat-rezept.test.js",
   "src/__tests__/lauf4/joubar.test.js",
   "src/__tests__/lauf4/k16-partage-jouables.test.js",
+  "src/__tests__/lauf4/liens-format.test.js",
   "src/__tests__/lauf4/liens.test.js",
+  "src/__tests__/lauf4/portes-instrument.test.js",
+  "src/__tests__/lauf4/portes-menage.test.js",
   "src/__tests__/lenteur-0611/l1-ecrans-a-la-demande.test.js",
   "src/__tests__/lenteur-0611/l2-ma-schlank-prod-an.test.js",
   "src/__tests__/lv-huelle-1216/lv-huelle-1216-chromium.test.jsx",
   "src/__tests__/m2-link-kopieren-1111/link-kopieren-recht-browser.test.js",
   "src/__tests__/m3-fix-tranche3-1208/css-browser.test.jsx",
+  "src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js",
   "src/__tests__/m8-nuit-1123/huelle-leitstand.test.js",
   "src/__tests__/m8-nuit-css-d-1121/ckl-wer-kontrast-1280.test.js",
   "src/__tests__/m9-fuenf-maengel/status-puce-zeiger-chromium.test.jsx",
@@ -128,6 +148,7 @@
   "src/__tests__/meine-schritte-v2-1215/meine-schritte-v2-1215-chromium.test.jsx",
   "src/__tests__/messung-v10-k1883-captures-hors-racine.test.js",
   "src/__tests__/mobil-a/p3-reaktion-plus-chromium.test.js",
+  "src/__tests__/mobil-b/hinweis-chromium.test.js",
   "src/__tests__/mobil-b/zahlfeld-urlaub-ereignisse-chromium.test.js",
   "src/__tests__/mod-gemeinsam-1111/a61-garde-1219.test.js",
   "src/__tests__/mod-gemeinsam-1111/bildzuschnitt-ein-versand.test.jsx",
@@ -151,6 +172,8 @@
   "src/__tests__/n379-ein-lesbares-token-ist-keine-offene-sitzung.test.js",
   "src/__tests__/n380-un-refus-de-trop-nest-pas-un-bruit-inconnu.test.js",
   "src/__tests__/n395-un-canal-de-toute-l-app-declare-dans-une-seule-sonde.test.js",
+  "src/__tests__/n411-das-kreuz-der-modale-unter-dem-daumen.test.js",
+  "src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js",
   "src/__tests__/parcours-015-1111/garde-p015.test.js",
   "src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js",
   "src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js",
@@ -171,6 +194,7 @@
   "src/__tests__/parcours-099-1111/fuehrerschein-geprueft-von.test.js",
   "src/__tests__/parcours-099-1111/unterkunft-fahrtregel-komma.test.js",
   "src/__tests__/perf-c2-1114/c2-asset-grenze-ohne-karten.test.js",
+  "src/__tests__/perf-porte-1114/porte-rendu.test.js",
   "src/__tests__/perf/ma-weg-direkt.test.js",
   "src/__tests__/preuves-1111/p003-tank-beleg-ungueltiger-betrag.test.js",
   "src/__tests__/preuves-1111/p024-material-blatt-escape.test.js",
@@ -184,11 +208,16 @@
   "src/__tests__/push-schluessel-setzen.test.js",
   "src/__tests__/q11-perf-1213/faul-klein.test.js",
   "src/__tests__/quellen-r2-kreuz/r2-kreuz-1219-chromium.test.js",
+  "src/__tests__/r35-geburtstagsgruss-ohne-schleife.test.js",
   "src/__tests__/r355-css-kommentare-build.test.js",
+  "src/__tests__/r355-ma-schlank-weiche.test.js",
+  "src/__tests__/recette-r7-1218/rechnen-blockiert-nicht-trocken.test.js",
+  "src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.test.js",
   "src/__tests__/rev-components-1111/p053-3-doppeltipp-frage-durchschlag.test.js",
   "src/__tests__/rev-components-1111/p084-01-doppeltipp-frage-browser.test.js",
   "src/__tests__/rev-components-1111/p093-f2-doppeltipp-frage.test.js",
   "src/__tests__/rev-datencenter-1111/086-fiche-baustelle-rohschluessel.test.jsx",
+  "src/__tests__/rev-dispoteam-1111/p077-2-team-retour-browser.test.js",
   "src/__tests__/rev-dispoteam-1111/parcours/p067-gf-team-browser.test.js",
   "src/__tests__/rev-fuhrpark-1111/p099-fuehrerschein-formular-telefon.test.js",
   "src/__tests__/rev-fuhrpark-1111/p099-fuehrerschein-geprueft-von.test.js",
@@ -196,11 +225,15 @@
   "src/__tests__/rev-gemeinsam-1111/bildzuschnitt-pinch-dann-ein-finger.test.jsx",
   "src/__tests__/rev-gemeinsam-1111/josanwahl-gleicher-wert-kein-change.test.jsx",
   "src/__tests__/rev-gemeinsam-1111/modulnavigation-modulwechsel.test.jsx",
+  "src/__tests__/rev-stammdaten-1111/adressen-panel-browser.test.js",
   "src/__tests__/rouges-chunk-1218/chunk-nach-pose-chromium.test.js",
+  "src/__tests__/sondes-garde/sonde-lauf.test.js",
+  "src/__tests__/styles-zitate-verankert.test.js",
   "src/__tests__/t45-p60b-client/buerotage-r9-browser.test.jsx",
   "src/__tests__/t45-tank-tagesabsage/tag-absage-r9-browser.test.jsx",
   "src/__tests__/tank-notfall-ghost-1118/tank-notfall-ghost-chromium.test.js",
   "src/__tests__/v10.anmeldung-fenster.test.js",
+  "src/__tests__/v10.be-gf-note-korrektur.test.jsx",
   "src/__tests__/v10.be-km-plancher-in-kapitaelchen.test.js",
   "src/__tests__/v10.be-monat-schirm-verloren.test.js",
   "src/__tests__/v10.be-passwort-ausnahme.test.js",
@@ -208,16 +241,22 @@
   "src/__tests__/v10.be-schluss.test.js",
   "src/__tests__/v10.be-semoirs-onglets-310.test.js",
   "src/__tests__/v10.be-sitzung-mitten-im-los.test.js",
+  "src/__tests__/v10.be-tl-ln-anfordern.test.js",
   "src/__tests__/v10.couloir-dreht-das-token.test.js",
   "src/__tests__/v10.das-datum-stand-auf-der-karte.test.js",
   "src/__tests__/v10.ein-betrag-vergleicht-sich-nie-mit-includes.test.js",
   "src/__tests__/v10.eine-differenz-liest-sich-auch-als-abstand.test.js",
   "src/__tests__/v10.ladewache-echter-geste.test.js",
+  "src/__tests__/v10.moteur.test.js",
   "src/__tests__/v10.oeil-sol-propre-port-libre.test.js",
   "src/__tests__/v10.pool-leitet-den-meister-nicht-mehr-ab.test.js",
+  "src/__tests__/v10.porte-baum-bewegt-kollision.test.js",
+  "src/__tests__/v10.routeur.test.js",
   "src/__tests__/v10.schirm-konsole.test.js",
   "src/__tests__/v10.schirm-ohne-messung.test.js",
+  "src/__tests__/v10.schirm-plafond.test.js",
   "src/__tests__/v10.supervision-instrument-ronde2.test.js",
+  "src/__tests__/v10.zeit-kollision.test.js",
   "src/__tests__/vitesse4-mz/geteilt-mz-1219.test.js",
   "src/__tests__/vt2609/hauswahl-feldsetzen-lauf3.test.js",
   "src/__tests__/zahlen-1215/hotfix-zahlen-1215-chromium.test.js",
@@ -227,11 +266,17 @@
   "src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js",
   "src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js",
   "src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js",
+  "src/lib/__tests__/agenten-konf2-S100-die-karte-ohne-namen.test.js",
+  "src/lib/__tests__/agenten-konf2-s37-die-tuer-des-mitarbeiter-portals.test.js",
   "src/lib/__tests__/umgebung-ein-build-zwei-welten.test.js",
   "src/modules/abwesenheit/__tests__/b4-urlaub-aenderung-doppelklick-browser.test.jsx",
+  "src/modules/bestaetigung/__tests__/agenten-konf2-s02-zwei-tueren-ein-name.test.js",
   "src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js",
   "src/modules/einsatzsteuerung/__tests__/planungspanel-1218-chromium.test.js",
+  "src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js",
   "src/modules/erfahrung/__tests__/erfahrung-wahl-zeilen-chromium.test.js",
+  "src/modules/fuhrpark/__tests__/agenten-konf2-S46-der-weg-hinaus-aus-der-stille.test.js",
+  "src/modules/fuhrpark/__tests__/agenten-konf2-s46-die-tuer-die-nicht-antwortet.test.js",
   "src/modules/fuhrpark/__tests__/diag-1119-fuhrpark-pdf.test.jsx",
   "src/modules/gemeinsam/__tests__/josanwahl-ref-1203-chromium.test.js",
   "src/modules/koordination/__tests__/f1-stamm-start-suche-1218-chromium.test.js",
@@ -244,15 +289,20 @@
   "src/modules/maB3/__tests__/b5-rueck-taste-1204-browser.test.js",
   "src/modules/maB3/__tests__/rev-mab3-1111-beleg-blur.test.js",
   "src/modules/maB3/__tests__/rev-mab3-1111-null-euro.test.js",
+  "src/modules/maDesign2/__tests__/mq2-unterkunft-semis.test.js",
   "src/modules/maDesign2/__tests__/stunden-konto-erklaerung-1202-chromium.test.js",
   "src/modules/material/__tests__/fehler-hint-rot-chromium.test.js",
   "src/modules/material/__tests__/verlust-hint-chromium.test.js",
+  "src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js",
+  "src/modules/notifications/__tests__/agenten-konf2-S07-die-info-stand-am-ende-des-panels.test.js",
   "src/modules/planspiel1215/host/__tests__/blatt-layout-1219-browser.test.js",
   "src/modules/planspiel1215/host/__tests__/ouverture-1219-browser.test.js",
   "src/modules/planspiel1215/host/einstellen/__tests__/einstellen-erhalten-1219-browser.test.jsx",
   "src/modules/planspiel1215/host/pupitre/__tests__/pupitre-probe-1218-chromium.test.js",
   "src/modules/planspiel1215/liste/__tests__/liste-1218-chromium.test.js",
   "src/modules/planspiel1215/liste/__tests__/liste-h6-chromium.test.js",
+  "src/modules/pwa/__tests__/agenten-axe-r24-a3-lebenszyklus-der-schale.test.js",
+  "src/modules/pwa/__tests__/agenten-axe-r24-a7-die-panne-die-spricht.test.js",
   "src/modules/stammdaten/__tests__/ma-anlage-1218-browser.test.jsx",
   "src/modules/tagesbericht/__tests__/netz-echt-alles-text-1202-chromium.test.js",
   "src/modules/tagesbericht/__tests__/netz-echt-text-1202-chromium.test.js",
@@ -322,6 +372,7 @@
   "src/modules/v2/recette/__tests__/kein-technischer-text-1219-chromium.test.js",
   "src/modules/v2/recette/__tests__/r34-ecrans-chromium.test.js",
   "src/modules/v2/recette/__tests__/terrain-recette-1218-chromium.test.js",
+  "src/modules/verwaltung/__tests__/agenten-konf2-S21-die-spalte-die-die-sonde-nie-las.test.js",
   "src/modules/verwaltung/__tests__/b4-madokumente-personwechsel-browser.test.jsx",
   "src/modules/verwaltung/__tests__/b4-plansperre-ehrlich-browser.test.jsx",
   "src/modules/verwaltung/__tests__/b4-plansperre-lage-medizin-browser.test.jsx",
@@ -367,6 +418,34 @@
   },
   {
    "banc": "scripts/c2-allumage/simulation-profile.chromium.test.mjs",
+   "sites": [
+    "src/__tests__/mod-gemeinsam-1111/_chromium.js",
+    "src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js"
+   ],
+   "eintraege": 1,
+   "module": 1018,
+   "paieStatisch": 3,
+   "paieGesamt": 38,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "scripts/c2-allumage/simulation.test.mjs",
+   "sites": [
+    "src/__tests__/mod-gemeinsam-1111/_chromium.js",
+    "src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js"
+   ],
+   "eintraege": 1,
+   "module": 1018,
+   "paieStatisch": 3,
+   "paieGesamt": 38,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "scripts/c2-allumage/stadt-ausnahme.test.mjs",
    "sites": [
     "src/__tests__/mod-gemeinsam-1111/_chromium.js",
     "src/modules/v2/ansicht/__tests__/_c2-maquette-gemeinsam.js"
@@ -452,6 +531,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "scripts/v10/schirm/__tests__/uhr-sprung-ist-keine-untaetigkeit.test.mjs",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "scripts/v10/schirm/proben/__tests__/woche-kein-datumfeld-motiv.test.mjs",
    "sites": [
     "scripts/v10/gemeinsam.mjs"
@@ -505,7 +597,50 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/agenten-fix-a9-ronde9-l2-arbeitsplatz-ohne-ziel-2026-09-04.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/agenten-fix-instrument-k1755-k1758-2026-09-03.test.js",
+   "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js",
+   "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/agenten-fix-instrument-k1948-daumen-ohne-anspruch-2026-09-04.test.js",
    "sites": [
     "scripts/v10/gemeinsam.mjs"
    ],
@@ -712,6 +847,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js",
+   "sites": [
+    "scripts/lib/banc-ohne-prod.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/banc-ohne-prod/garde-navigateur.test.js",
    "sites": [
     "scripts/lib/banc-ohne-prod.mjs",
@@ -726,13 +874,27 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/banc-ohne-prod/hook-dist-factice.test.js",
+   "sites": [
+    "scripts/lib/banc-ohne-prod.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
    "sites": [
+    "src/__tests__/c2-aus-octet-global-1219/_basisBuendel.mjs",
     "src/__tests__/c2-aus-octet-global-1219/aus-octet-global-1219.test.js",
     "src/__tests__/mod-gemeinsam-1111/_chromium.js"
    ],
-   "eintraege": 28,
-   "module": 1330,
+   "eintraege": 29,
+   "module": 1331,
    "paieStatisch": 5,
    "paieGesamt": 39,
    "geschuetzt": true,
@@ -1114,6 +1276,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/datenschutz/noms-3ef-privat-hors-depot.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/deploiement-sans-coupure-1117/a-serveur-alte-assets.test.js",
    "sites": [
     "scripts/deploy-alte-assets.mjs"
@@ -1122,6 +1297,24 @@
    "module": 4279,
    "paieStatisch": 4,
    "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/eventlog-direkt-garde.test.js",
+   "sites": [
+    "scripts/r33/boot-bank/bank.mjs",
+    "scripts/r355/boot-zeit.mjs",
+    "scripts/r355/dok-fremd-realtime.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/lauf4/liens.mjs",
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs"
+   ],
+   "eintraege": 20,
+   "module": 4307,
+   "paieStatisch": 73,
+   "paieGesamt": 92,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -1169,6 +1362,19 @@
    "banc": "src/__tests__/h-mat-verlust/a7-und-verlust-browser.test.js",
    "sites": [
     "src/__tests__/h-mat-verlust/a7-und-verlust-browser.test.js"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/h2bis/h2bis-tour8-sw.test.js",
+   "sites": [
+    "src/__tests__/h2bis/h2bis-tour8-sw.test.js"
    ],
    "eintraege": 1,
    "module": 4279,
@@ -1244,6 +1450,19 @@
    "module": 1024,
    "paieStatisch": 7,
    "paieGesamt": 38,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/hf-ios/pdf-worker-ios-1218.test.js",
+   "sites": [
+    "src/__tests__/hf-ios/pdf-worker-ios-1218.test.js"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -1405,6 +1624,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/hf-ma-sicht-1129/b6bis-wa-leser-garde.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/hf22/ln-drehen-buehne.test.js",
    "sites": [
     "src/__tests__/mod-gemeinsam-1111/_chromium.js",
@@ -1424,6 +1656,19 @@
     "src/__tests__/hotfix-ausgabe-art-1113/ausgabe-art-rendu-browser.test.js"
    ],
    "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/hotfix-ln-papier-3-1113/ln-papier-box-default.test.js",
+   "sites": [
+    "src/__tests__/hotfix-ln-papier-3-1113/sicht/rendu-lnp3.mjs"
+   ],
+   "eintraege": 1,
    "module": 4279,
    "paieStatisch": 4,
    "paieGesamt": 91,
@@ -1453,6 +1698,19 @@
    "eintraege": 45,
    "module": 4281,
    "paieStatisch": 75,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/k4/glocke-senden-ausnahme.test.js",
+   "sites": [
+    "scripts/r33/boot-bank/bank.mjs"
+   ],
+   "eintraege": 5,
+   "module": 4283,
+   "paieStatisch": 8,
    "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
@@ -1720,6 +1978,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/lauf4/ecran-uhr.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/lauf4/ext34-ln-ruecknahme-monat-zu-hat-rezept.test.js",
    "sites": [
     "scripts/v10/gemeinsam.mjs"
@@ -1759,6 +2030,20 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/lauf4/liens-format.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/lauf4/liens.mjs"
+   ],
+   "eintraege": 13,
+   "module": 4287,
+   "paieStatisch": 72,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/lauf4/liens.test.js",
    "sites": [
     "scripts/v10/lauf4/liens.mjs"
@@ -1772,14 +2057,31 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/lauf4/portes-instrument.test.js",
+   "sites": [
+    "scripts/lib/banc-ohne-prod.mjs",
+    "scripts/maquette/portes-menage.mjs",
+    "scripts/portes.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4288,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/lauf4/portes-menage.test.js",
    "sites": [
-    "scripts/maquette/portes-menage.mjs"
+    "scripts/lib/banc-ohne-prod.mjs",
+    "scripts/maquette/portes-menage.mjs",
+    "scripts/portes.mjs"
    ],
-   "eintraege": 0,
-   "module": 0,
-   "paieStatisch": 0,
-   "paieGesamt": 0,
+   "eintraege": 6,
+   "module": 4288,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -1845,6 +2147,19 @@
    "module": 1018,
    "paieStatisch": 3,
    "paieGesamt": 38,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js",
+   "sites": [
+    "scripts/r33/boot-bank/bank.mjs"
+   ],
+   "eintraege": 5,
+   "module": 4283,
+   "paieStatisch": 8,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -1977,6 +2292,19 @@
    "module": 1018,
    "paieStatisch": 3,
    "paieGesamt": 38,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/mobil-b/hinweis-chromium.test.js",
+   "sites": [
+    "src/__tests__/mobil-b/hinweis-chromium.test.js"
+   ],
+   "eintraege": 5,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -2286,6 +2614,21 @@
   {
    "banc": "src/__tests__/n380-un-refus-de-trop-nest-pas-un-bruit-inconnu.test.js",
    "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/n395-un-canal-de-toute-l-app-declare-dans-une-seule-sonde.test.js",
+   "sites": [
     "scripts/v10/gemeinsam.mjs"
    ],
    "eintraege": 2,
@@ -2297,7 +2640,7 @@
    "urteil": "i-garde"
   },
   {
-   "banc": "src/__tests__/n395-un-canal-de-toute-l-app-declare-dans-une-seule-sonde.test.js",
+   "banc": "src/__tests__/n411-das-kreuz-der-modale-unter-dem-daumen.test.js",
    "sites": [
     "scripts/v10/gemeinsam.mjs"
    ],
@@ -2339,8 +2682,22 @@
    "ausnahme": "banc de la garde native : fichiers synthétiques dans os.tmpdir(), aucune entrée du dépôt ; buildSync y est éprouvé REFUSÉ"
   },
   {
+   "banc": "src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js",
+   "sites": [
+    "src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser-welt.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/parcours-015-1111/garde-p015.test.js",
    "sites": [
+    "scripts/lib/banc-ohne-prod.mjs",
     "src/__tests__/parcours-015-1111/_garde-p015.mjs"
    ],
    "eintraege": 1,
@@ -2608,6 +2965,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/perf-porte-1114/porte-rendu.test.js",
+   "sites": [
+    "scripts/porte-rendu.mjs"
+   ],
+   "eintraege": 5,
+   "module": 4283,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/perf/ma-weg-direkt.test.js",
    "sites": [
     "src/__tests__/perf/ma-weg-direkt.test.js"
@@ -2794,6 +3164,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/r35-geburtstagsgruss-ohne-schleife.test.js",
+   "sites": [
+    "scripts/r33/boot-bank/bank.mjs"
+   ],
+   "eintraege": 5,
+   "module": 4283,
+   "paieStatisch": 8,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/r355-css-kommentare-build.test.js",
    "sites": [
     "src/__tests__/r355-css-kommentare-build.test.js"
@@ -2801,6 +3184,46 @@
    "eintraege": 3,
    "module": 4279,
    "paieStatisch": 5,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/r355-ma-schlank-weiche.test.js",
+   "sites": [
+    "scripts/r355/boot-zeit.mjs",
+    "scripts/r355/warm-zeit.mjs"
+   ],
+   "eintraege": 3,
+   "module": 4283,
+   "paieStatisch": 8,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/recette-r7-1218/rechnen-blockiert-nicht-trocken.test.js",
+   "sites": [
+    "scripts/lib/banc-ohne-prod.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.test.js",
+   "sites": [
+    "src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.test.js"
+   ],
+   "eintraege": 2,
+   "module": 4285,
+   "paieStatisch": 12,
    "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
@@ -2851,6 +3274,19 @@
    "banc": "src/__tests__/rev-datencenter-1111/086-fiche-baustelle-rohschluessel.test.jsx",
    "sites": [
     "src/__tests__/rev-datencenter-1111/086-fiche-baustelle-rohschluessel.test.jsx"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/rev-dispoteam-1111/p077-2-team-retour-browser.test.js",
+   "sites": [
+    "src/__tests__/rev-dispoteam-1111/p077-2-team-retour-browser.test.js"
    ],
    "eintraege": 1,
    "module": 4279,
@@ -2958,11 +3394,50 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/rev-stammdaten-1111/adressen-panel-browser.test.js",
+   "sites": [
+    "src/__tests__/rev-stammdaten-1111/adressen-panel-browser.test.js"
+   ],
+   "eintraege": 2,
+   "module": 4280,
+   "paieStatisch": 6,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/rouges-chunk-1218/chunk-nach-pose-chromium.test.js",
    "sites": [
     "scripts/deploy-alte-assets.mjs"
    ],
    "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/sondes-garde/sonde-lauf.test.js",
+   "sites": [
+    "scripts/lib/banc-ohne-prod.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/styles-zitate-verankert.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
    "module": 4279,
    "paieStatisch": 4,
    "paieGesamt": 91,
@@ -3016,6 +3491,19 @@
   },
   {
    "banc": "src/__tests__/v10.anmeldung-fenster.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/v10.be-gf-note-korrektur.test.jsx",
    "sites": [
     "scripts/v10/gemeinsam.mjs"
    ],
@@ -3120,13 +3608,28 @@
    "urteil": "i-garde"
   },
   {
-   "banc": "src/__tests__/v10.couloir-dreht-das-token.test.js",
+   "banc": "src/__tests__/v10.be-tl-ln-anfordern.test.js",
    "sites": [
     "scripts/v10/gemeinsam.mjs"
    ],
    "eintraege": 2,
    "module": 4279,
    "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/v10.couloir-dreht-das-token.test.js",
+   "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
    "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
@@ -3185,14 +3688,31 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/__tests__/v10.moteur.test.js",
+   "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/__tests__/v10.oeil-sol-propre-port-libre.test.js",
    "sites": [
     "scripts/lib/banc-ohne-prod.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs",
     "src/__tests__/v10.oeil-sol-propre-port-libre.test.js"
    ],
-   "eintraege": 3,
+   "eintraege": 6,
    "module": 4288,
-   "paieStatisch": 4,
+   "paieStatisch": 5,
    "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
@@ -3206,6 +3726,36 @@
    "eintraege": 2,
    "module": 4279,
    "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/v10.porte-baum-bewegt-kollision.test.js",
+   "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/v10.routeur.test.js",
+   "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
    "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
@@ -3227,6 +3777,21 @@
   {
    "banc": "src/__tests__/v10.schirm-ohne-messung.test.js",
    "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/v10.schirm-plafond.test.js",
+   "sites": [
     "scripts/v10/gemeinsam.mjs"
    ],
    "eintraege": 2,
@@ -3245,6 +3810,21 @@
    "eintraege": 2,
    "module": 4279,
    "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/__tests__/v10.zeit-kollision.test.js",
+   "sites": [
+    "scripts/deploy-guard.mjs",
+    "scripts/v10/gemeinsam.mjs",
+    "scripts/v10/oeil/oeil.mjs"
+   ],
+   "eintraege": 6,
+   "module": 4281,
+   "paieStatisch": 5,
    "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
@@ -3372,11 +3952,38 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/lib/__tests__/agenten-konf2-S100-die-karte-ohne-namen.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/lib/__tests__/agenten-konf2-s37-die-tuer-des-mitarbeiter-portals.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/lib/__tests__/umgebung-ein-build-zwei-welten.test.js",
    "sites": [
+    "scripts/deploy-guard.mjs",
     "src/lib/__tests__/umgebung-ein-build-zwei-welten.test.js"
    ],
-   "eintraege": 4,
+   "eintraege": 6,
    "module": 4282,
    "paieStatisch": 4,
    "paieGesamt": 91,
@@ -3412,6 +4019,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/modules/bestaetigung/__tests__/agenten-konf2-s02-zwei-tueren-ein-name.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js",
    "sites": [
     "src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js"
@@ -3439,6 +4059,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/modules/erfahrung/__tests__/erfahrung-wahl-zeilen-chromium.test.js",
    "sites": [
     "src/__tests__/mod-gemeinsam-1111/_chromium.js",
@@ -3448,6 +4081,32 @@
    "module": 1265,
    "paieStatisch": 23,
    "paieGesamt": 42,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/modules/fuhrpark/__tests__/agenten-konf2-S46-der-weg-hinaus-aus-der-stille.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/modules/fuhrpark/__tests__/agenten-konf2-s46-die-tuer-die-nicht-antwortet.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -3629,6 +4288,19 @@
    "urteil": "i-garde"
   },
   {
+   "banc": "src/modules/maDesign2/__tests__/mq2-unterkunft-semis.test.js",
+   "sites": [
+    "scripts/lib/banc-ohne-prod.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
    "banc": "src/modules/maDesign2/__tests__/stunden-konto-erklaerung-1202-chromium.test.js",
    "sites": [
     "src/__tests__/mod-gemeinsam-1111/_chromium.js",
@@ -3666,6 +4338,32 @@
    "module": 1096,
    "paieStatisch": 11,
    "paieGesamt": 39,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/modules/notifications/__tests__/agenten-konf2-S07-die-info-stand-am-ende-des-panels.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -3776,6 +4474,32 @@
    "module": 1237,
    "paieStatisch": 7,
    "paieGesamt": 39,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/modules/pwa/__tests__/agenten-axe-r24-a3-lebenszyklus-der-schale.test.js",
+   "sites": [
+    "scripts/sw-version.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/modules/pwa/__tests__/agenten-axe-r24-a7-die-panne-die-spricht.test.js",
+   "sites": [
+    "scripts/sw-version.mjs"
+   ],
+   "eintraege": 1,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
@@ -4756,6 +5480,19 @@
    "module": 1115,
    "paieStatisch": 3,
    "paieGesamt": 38,
+   "geschuetzt": true,
+   "gruende": [],
+   "urteil": "i-garde"
+  },
+  {
+   "banc": "src/modules/verwaltung/__tests__/agenten-konf2-S21-die-spalte-die-die-sonde-nie-las.test.js",
+   "sites": [
+    "scripts/v10/gemeinsam.mjs"
+   ],
+   "eintraege": 2,
+   "module": 4279,
+   "paieStatisch": 4,
+   "paieGesamt": 91,
    "geschuetzt": true,
    "gruende": [],
    "urteil": "i-garde"
