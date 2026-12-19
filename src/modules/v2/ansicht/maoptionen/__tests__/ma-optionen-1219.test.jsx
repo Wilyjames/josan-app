@@ -22,7 +22,11 @@ import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 const BASIS = "21031e1076";   // origin/reprise/pose-1217-l au départ de la fenêtre
-const POSE_N = "5b7489ad20";   // I107 ③ : épingles rebasées sur la tête de la pose n essai
+// I107 ③ : épingles rebasées sur la tête de la pose n essai (5b7489ad20).
+// I170 (19.12, compte 2) : épingle rebasée sur 553798cb01 (REPRISE, R-MA1/R-MA3) — seul commit depuis 5b7489ad20 qui touche
+// MaHeute.jsx (App.jsx inchangé) : WocheKarte lit `ohneId`, posé par maHeute/logic.js seulement sous ma:sicht_nur_ich_1219 ;
+// clé AUS → `ohneId` absent → même HTML (« n Schichten », « frei »). MaHeute.jsx et App.jsx de la tête f6a860c6f8 = 553798cb01.
+const POSE_N = "553798cb01";
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
