@@ -1,0 +1,53 @@
+1	concept:v2_antwort_1219	moteur	ALLUMER après hotfix7
+2	concept:v2_arbeit_1219	moteur	ALLUMER après hotfix7
+3	concept:v2_audit11_1219	moteur	ALLUMER après hotfix7
+4	concept:v2_audit_12_1219	mz	ALLUMER après hotfix7
+5	concept:v2_audit_14_15_1219	moteur	ALLUMER après hotfix7
+6	concept:v2_bildschirme_1219	moteur	ALLUMER après hotfix7
+7	concept:v2_chiffres_1219	moteur	ALLUMER après hotfix7
+8	concept:v2_equipe_1219	moteur	ALLUMER après hotfix7
+9	concept:v2_faisable_1219	moteur	ALLUMER après hotfix7
+10	concept:v2_messen_1219	moteur	ALLUMER après hotfix7
+11	concept:v2_modell_ebenen_1219	moteur	ALLUMER après hotfix7
+12	concept:v2_niveau4_1219	moteur	ALLUMER après hotfix7
+13	concept:v2_versprechen_1219	moteur	ALLUMER après hotfix7
+14	concept:v2_verstehen_1219	moteur	ALLUMER après hotfix7
+15	concept:v2_zeit_audit13_1219	wochenplan	ALLUMER après hotfix7
+16	concept:v2_zeit_genau_1219	wochenplan	ALLUMER après hotfix7
+17	concept:v2_ziel_rahmen_1219	vergleich	ALLUMER après hotfix7
+18	concept:v2_ressource_rueckkehr_1219	moteur	ALLUMER après hotfix7
+19	concept:v2_neuberechnen_1219	moteur	ALLUMER après hotfix7
+20	concept:v2_vergleich_1219	moteur	ALLUMER après hotfix7
+21	concept:v2_signal_eintraege_1219	moteur	ALLUMER après hotfix7
+22	concept:v2_signal_zyklus_1219	moteur	ALLUMER après hotfix7
+23	concept:v2_zugang_c1_1219	moteur	ALLUMER après hotfix7
+24	concept:v2_audit_04_05_1219	lage, wochenplan, dossier, vergleich, krise, stadt	ALLUMER après hotfix7
+25	concept:v2_audit_reste_1219	moteur	ALLUMER après hotfix7
+26	concept:v2_liste_karte_1219	lageVoll	ALLUMER après hotfix7
+27	concept:v2_stammqualitaet_1219	lage	ALLUMER après hotfix7
+28	concept:v2_ecran_tafel_1219	lage	ALLUMER après hotfix7 et après le patch n1-stand (BESOIN C1, 8fa6f000ce) + I158 (5ca67e91b8)
+29	concept:v2_wahrheit06_1219	lage	ALLUMER après hotfix7
+30	concept:v2_ecran_zeit_1219	wochenplan	ALLUMER après hotfix7
+31	concept:v2_ecran_choix_1219	vergleich	ALLUMER après hotfix7
+32	concept:v2_inverse_1219	vergleich	ALLUMER après hotfix7
+33	concept:v2_inverse_reel_1219	vergleich	ALLUMER après hotfix7
+34	concept:v2_abwaegung_rang_1219	vergleich	ALLUMER après hotfix7
+35	concept:v2_ziel_haus_1219	moteur	ALLUMER après hotfix7
+36	concept:v2_fristen_fragil_1219	moteur	ALLUMER après hotfix7
+37	concept:v2_ressourcen_1219	krise	ALLUMER après hotfix7
+38	concept:v2_pilot_1219	pilot	ALLUMER après hotfix7
+39	concept:v2_ecran_nutzen_1219	pilot	ALLUMER après hotfix7
+40	concept:v2_audit_10_4_1219	mz	ALLUMER après hotfix7
+41	concept:v2_ma_optionen_1219	terrainMa	ALLUMER après hotfix7 ; hotfix 37181e7807 requis (Terrain MA)
+42	concept:v2_kontinuitaet_experte_1219	moteur	EN ATTENTE (branche pas encore dans la tête)
+43	zwilling:chat_ereignis_1219	moteur	ALLUMER
+44	concept:v2_zwei_tabs_c2_1219	moteur	ALLUMER après hotfix7
+45	concept:v2_maxalter_1219	lage, lageVoll	ALLUMER après hotfix7
+46	concept:v2_pilot_profil_1219	pilot	ALLUMER après hotfix7
+47	concept:v2_population_1219	pilot	ALLUMER après hotfix7
+48	concept:v2_zugang_1219	lage, lageVoll, dossier, vergleich	SANS OBJET (décision C2 : ZUGANG est dans la tête sans clé (exigé par C1) ; clé lue par aucun code)
+49	concept:v2_banc_croise_1219	moteur	ALLUMER après hotfix7
+50	concept:v2_perf_1219	moteur	ALLUMER après hotfix7
+51	v2audit:g7_vorpruefung_1218	moteur	EN ATTENTE (correctif C1 RACCORD)
+52	v2audit:k1_zweiter_1218	moteur	EN ATTENTE (correctif C1 RACCORD)
+53	concept:v2_pilot_p3_1219	pilot	ALLUMER après hotfix7 et après le patch n1-stand (BESOIN C1, 8fa6f000ce) + I158 (5ca67e91b8)
