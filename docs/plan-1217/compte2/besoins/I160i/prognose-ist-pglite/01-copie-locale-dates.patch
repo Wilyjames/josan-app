@@ -1,0 +1,57 @@
+diff --git a/src/__tests__/n3-q2-1213/4-prognose-ist-pglite.test.js b/src/__tests__/n3-q2-1213/4-prognose-ist-pglite.test.js
+index 06236bbf91..4809732747 100644
+--- a/src/__tests__/n3-q2-1213/4-prognose-ist-pglite.test.js
++++ b/src/__tests__/n3-q2-1213/4-prognose-ist-pglite.test.js
+@@ -13,8 +13,42 @@ import fs from "node:fs";
+ import path from "node:path";
+ import { describe, it, expect, beforeAll, afterAll } from "vitest";
+ import { basisAufbauen, KONTEN } from "../droits-fuites/_basis.js";
+-import { montagVon, isoJahrVon } from "../../modules/zwillingRegler/q2rest/prognoseIst.js";
+-import { kwVon } from "../../modules/zwillingRegler/etape6/vorausblick.js";
++// RÈGLE C1 07:44Z / COORD 07:58Z §4 (I160i) : prognoseIst.js charge lib/woche.js (via q2/abwesenheitPrognose.js) et vorausblick.js
++// charge lib/lohn.js (via hotfixAbdeckung1214.js → planungsAssistent.js) : aucun des deux ne s'exécute ici. Le banc n'en prend que
++// trois aides de date PURES, en COPIE LOCALE ci-dessous, à l'octet ; beforeAll vérifie (lecture du TEXTE des deux sources, hors
++// paie) que chaque ligne copiée y figure toujours telle quelle — une divergence fait tomber le banc entier.
++const KOPIE_PROGNOSE_IST = [
++  "const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };",
++  "export const montagVon = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return plusTage(iso, -((d.getUTCDay() + 6) % 7)); };",
++  "export const isoJahrVon = (iso) => Number(plusTage(montagVon(iso), 3).slice(0, 4));",
++];
++const KOPIE_VORAUSBLICK = String.raw`export function kwVon(iso) {
++  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
++  if (!m) return null;
++  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
++  const tag = (d.getUTCDay() + 6) % 7;
++  d.setUTCDate(d.getUTCDate() - tag + 3);
++  const erst = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
++  return 1 + Math.round(((d - erst) / 86400000 - 3 + ((erst.getUTCDay() + 6) % 7)) / 7);
++}`;
++const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
++const montagVon = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return plusTage(iso, -((d.getUTCDay() + 6) % 7)); };
++const isoJahrVon = (iso) => Number(plusTage(montagVon(iso), 3).slice(0, 4));
++function kwVon(iso) {
++  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
++  if (!m) return null;
++  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
++  const tag = (d.getUTCDay() + 6) % 7;
++  d.setUTCDate(d.getUTCDate() - tag + 3);
++  const erst = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
++  return 1 + Math.round(((d - erst) / 86400000 - 3 + ((erst.getUTCDay() + 6) % 7)) / 7);
++}
++function kopieGleich() {
++  const quelle = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8").replace(/\r\n/g, "\n");
++  const pi = quelle("src/modules/zwillingRegler/q2rest/prognoseIst.js"), vb = quelle("src/modules/zwillingRegler/etape6/vorausblick.js");
++  for (const z of KOPIE_PROGNOSE_IST) if (!pi.includes(z)) throw new Error(`copie locale périmée (prognoseIst.js) : ${z}`);
++  if (!vb.includes(KOPIE_VORAUSBLICK)) throw new Error("copie locale périmée (vorausblick.js) : kwVon");
++}
+ 
+ const INVERSE = path.join(process.cwd(), "supabase/rollback/20261213660000_n3_prognose_ist_inverse.sql");
+ let db;
+@@ -40,6 +74,7 @@ const lesen = () => async () => (await q("select public.n3_prognose_ist_lesen(6)
+ const anzahl = async () => Number((await q("select count(*)::int n from public.n3_prognose_ist"))[0].n);
+ 
+ beforeAll(async () => {
++  kopieGleich();
+   db = await basisAufbauen();
+   HEUTE = (await q("select ((now() at time zone 'Europe/Berlin')::date)::text t"))[0].t;
+ }, 240000);
