@@ -5,14 +5,15 @@
 //    (« an » seul compte, saut signalé) ; les motifs de suspension (« nicht gemessen » sans source, jamais « weiter »).
 //  ② concept 17.4 : périmètre, déroulé de 7 jours daté en Europe/Berlin (prochain lundi), fiche d'une différence (six
 //    motifs, refus de ce qui manque), comptage par motif, décision de passage, trous de population du pilote.
-//  ③ gardes : module pur (aucun import), aucun envoi ; le signal d'arrêt n'existe pas encore au plan des signaux.
+//  ③ gardes : module pur (aucun import), aucun envoi ; le signal d'arrêt est au plan des signaux, sous la clé du pilote.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { PHASEN, SCHLUESSEL, PROFILE, ANHALTEN, MOTIVE, UMFANG, UEBERGANG, TAGE, SIGNAL_ANHALTEN, schluesselJeProfil, phaseStand,
+import { PHASEN, SCHLUESSEL, MANUELL, PROFILE, ANHALTEN, MOTIVE, UMFANG, UEBERGANG, TAGE, SIGNAL_ANHALTEN, schluesselJeProfil, phaseStand,
   anhaltenPruefen, abweichungAnlegen, abweichungenZaehlen, uebergangPruefen, pilotLuecken, tagesplan, heuteBerlin, schluesselDerPhase } from "../plan.js";
 import { V2_PILOT_SCHALTER } from "../schalter.js";
+import { SIGNALE } from "../../../signale1216/signalPlan.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -26,7 +27,11 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
   });
   it("liste exacte : chaque fiche concept-v2-* est une clé du plan et chaque clé du plan a sa fiche (Profil, Rückweg)", () => {
     const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f)).sort();
-    expect(SCHLUESSEL.map((s) => fiche(s.key).replace("docs/schalter/", "")).sort()).toEqual(fichen);
+    // I107 ④ : les clés « Lohn / Projekte : manuell » ont leur fiche, ne sont pas au plan, et portent un mot de paie ou de projet.
+    const manuell = MANUELL.map((m) => fiche(m.key).replace("docs/schalter/", ""));
+    for (const m of MANUELL) { expect(m.key).toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i); expect(fichen, m.key).toContain(fiche(m.key).replace("docs/schalter/", "")); expect(SCHLUESSEL.map((s) => s.key)).not.toContain(m.key); expect(m.warum).toMatch(/manuell/); }
+    expect(MANUELL).toHaveLength(2);
+    expect(SCHLUESSEL.map((s) => fiche(s.key).replace("docs/schalter/", "")).sort()).toEqual(fichen.filter((f) => !manuell.includes(f)));
     for (const s of SCHLUESSEL) {
       const t = lies(fiche(s.key));
       expect(t, s.key).toMatch(/\*\*Profil\*\*/);
@@ -72,7 +77,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const s = phaseStand(k);
     expect(s.aktuell).toBe("referenz");
     expect(s.sprung).toEqual(["pilot"]);
-    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 5, erreicht: false });
+    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 11, erreicht: false });   // 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) + glossar (I107 ④)
   });
   it("suspension : sans source « nicht gemessen » (jamais « weiter ») ; un seul motif → anhalten + signal à la Geschäftsführung", () => {
     expect(ANHALTEN.map((a) => a.key)).toEqual(["geschuetzt_verschoben", "doppelte_wirkung", "vertraulich_ohne_recht", "simulation_aendert_echt", "pilot_erzeugt_akt"]);
@@ -154,9 +159,15 @@ describe("③ gardes", () => {
     expect(s.replace(/\b1px\b/g, "")).not.toMatch(/\d(\.\d+)?px\b/);
     expect(s).not.toMatch(/\d\s?h\b(?![-\w])/);
   });
-  it("le signal d'arrêt suit la forme du plan des signaux, et il n'y est pas encore (BESOIN COMPTE 1)", () => {
+  it("le signal d'arrêt suit la forme du plan des signaux, et il y est, sous la clé du pilote (besoins-c2, compte 1)", () => {
     expect(SIGNAL_ANHALTEN).toMatchObject({ an: ["chefin"], kanal: "sofort", ablauf: null });
     expect(SIGNAL_ANHALTEN.ohneAblauf).toBeTruthy();
-    expect(lies("src/modules/signale1216/signalPlan.js")).not.toMatch(/v2_pilot_anhalten/);
+    // BANCS-UNIQUES (B, I72) : le BESOIN COMPTE 1 est servi (signalPlan.js, a9f1dcb00c) — même type, mêmes destinataires, même canal,
+    // même délai, sans pas du catalogue, et seulement sous concept:v2_pilot_1219.
+    const s = SIGNALE.filter((x) => x.typ === "v2_pilot_anhalten");
+    expect(s).toHaveLength(1);
+    expect(s[0]).toMatchObject({ name: SIGNAL_ANHALTEN.name, an: ["chefin"], kanal: "sofort", ablauf: null, wann: SIGNAL_ANHALTEN.wann, frist: { std: 4 }, schalter: V2_PILOT_SCHALTER });
+    expect(s[0].ohneAblauf).toBeTruthy();
+    expect(s[0].vorher).toBeUndefined();
   });
 });
