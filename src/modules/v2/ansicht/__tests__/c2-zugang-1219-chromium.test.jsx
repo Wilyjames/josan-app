@@ -26,7 +26,7 @@ import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as _
 window.__tor = () => ({ faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") });
 import * as KW from "src/modules/zwillingRegler/__tests__/hotfix-kette-1213.welt.js";
 import * as RW from "src/modules/zwillingRegler/__tests__/hotfix-regler-1213.welt.js";
-import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // I163f : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop `lage` (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
+import { V2LageKopf } from "src/modules/v2/ansicht/V2LageKopf.jsx"; import { lageErgebnis } from "src/modules/zwillingRegler/leitstandPremium/lageErgebnis.js";   // I163f : QUELLEN-T4 (ad570cf45f) — la Lage reçoit le RÉSULTAT par la prop « lage » (l'hôte Leitstand.jsx le calcule) ; la scène le calcule comme l'hôte
 import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 import { V2WochenplanBand } from "src/modules/v2/ansicht/V2WochenplanBand.jsx";

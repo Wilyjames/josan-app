@@ -25,3 +25,9 @@ La feuille de paie n'est plus lue ; la scène Chromium passe, elle, par le greff
 ## Réserves
 - Le vert suppose les patches C1 **I154p** (Teile.jsx) et **I163i** (_chromium.js) posés. Sans I154p : 8/22 rouges (préexistants, cibles < 2.75rem).
 - Aucun fichier de paie ouvert, lu ni lancé. Aucun fichier épinglé ni zone interdite touché.
+
+## I177b — fusion de la tête 3bacf4b2ad (COORD2)
+- Fusion sans réécriture. 2bis = tête 85 + `fix:v2_daumen_ziel_1219` = 86. fichenIndex et schalterManifest régénérés par leurs scripts, sous wache (0 paie).
+- Carte du banc : les deux intentions sont gardées, `concept:v2_zugang_c1_1219` (I163f) et `fix:v2_daumen_ziel_1219` (I154p), toutes deux AN.
+- **Défaut de la tête :** le banc ne compilait plus (PARSE_ERROR, ligne 29). Un commentaire d'I163f, placé dans le gabarit `BUEHNE`, contenait des backticks autour de lage, et ils fermaient le gabarit. Ils sont remplacés par « lage » (seul changement).
+- Rejoué sous wache, patches I154p et I163i reposés dans le worktree sans commit : **21 passés + 1 expected fail**, UTC et Berlin, `[wache] 343 lectures, 0 paie`, `10 remplacés, 0 chargés`. c2-cles-2bis 188/188, daumen-ziel-aus-octet 3/3, daumen-v2stil-an 1/1 (UTC+Berlin, 0 paie).
