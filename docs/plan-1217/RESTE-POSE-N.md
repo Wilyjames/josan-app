@@ -31,7 +31,7 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A19 | LIENS-LAUF-4.json | pris tel que livré | liens.mjs lit la paie (interdit d'ici là) | C (l'exclut) — COORD 06:56Z | — | — |
 | A20 | c2-cles-2bis-1219 | RÉGLÉ : 148/148 UTC et Berlin (B, essai abc41f0566) | clé fix:assistent_ma_abwesend ajoutée à LECTEUR | MZ | abc41f0566 | fait |
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
-| A22 | src/modules/v2/pilot/__tests__/pilot-173-174.test.js « liste exacte » | ROUGE 16/17 UTC et Berlin (rejeu seul RACCORD, essai a75a845981) | fiche docs/schalter/concept-v2-rechnungen-echt-1219.md (I161 fea5550e9b) sans clé au plan du pilote (pilot/plan.js SCHLUESSEL / MANUELL) | compte 2 (I161 / C2-PILOT) — COORD : clé au plan (phase ?) ou MANUELL (« Projekte et argent », mais MANUELL exige lohn/projekt… et en compte 2) | — | — |
+| A22 | pilot-173-174 « liste exacte » | PRÊT RACCORD b3ccc7f817 (envoyé à B 07:33Z) : concept:v2_rechnungen_echt_1219 en MANUELL (COORD 07:25Z) ; 17/17 UTC et Berlin | fiche sans clé au plan du pilote | V2-RACCORD | b3ccc7f817 | à poser |
 | A23 | scripts/c2-sicht-ma-tete/sicht-ma-tete.chromium.test.mjs ③ | ROUGE (B 07:13Z, essai 9acce88c86) | « écrans Büro vides : ['stadt'] » : V2StadtSchicht null sous kopieGesperrt, VOULU (Stadt R3) | compte 2 : réancrer sur HOTFIX7 (REPONSES 07:13Z) | — | — |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
@@ -93,3 +93,4 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 - **PLANSPIEL-3 cles 1d431e5943 (P-27)** : NON posé (B 07:07Z) — 4 conflits de fond, deux designs : p4-blatt (NL5 contre textFix), plan-app.css (quartiere contre VISUEL 1219), Einstellen.jsx (palette compte 2 c9334e8903 contre palette PLANSPIEL-3), planspiel.gen.js (généré → app-bauen.mjs). → PLANSPIEL-3 rebase sur 98a0ca6b22 ; choix de design à arbitrer par COORD si PLANSPIEL-3 ne tranche pas.
 - **I158f/02 et 03** : REFUSÉS définitivement (COORD 07:14Z) — doublons de TERRAIN (ZielVier, banc 816b9fdffe ; modi-echt ① + klick-r2).
 - QUELLEN T4 c5af0e6114 + complément porte be2272f81e posés (B 07:13Z) ; keine-paie-jsx 4 expected fail.
+- **PRÊT c1-i162-i158c f9dc3b92f2** : transmis à B par COORD (07:25Z).
