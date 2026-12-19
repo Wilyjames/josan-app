@@ -17,3 +17,6 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la 
 **Fichiers** : `src/modules/planspiel1215/host/pupitre/{motor.js, MotorPult.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js` (porte `kette`), `host/pupitre/pupitreDaten.js` (lecture brute `netzVerlauf` jointe), `host/schalter.js` (`pupitreMotorAn`).
 
 **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-motor-1217.test.jsx`, `pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Netz-Motor liest die letzten 28 Einträge des Verlaufs (`steuerungRepository.verlauf(28)`, siehe oben).

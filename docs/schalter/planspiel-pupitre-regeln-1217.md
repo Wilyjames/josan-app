@@ -19,3 +19,6 @@ N'agit que là où `planspiel:pupitre_1217` est « an » (le Steuerpult sous la 
 **Fichiers** : `src/modules/planspiel1215/host/pupitre/{regeln.js, PultRegler.jsx}`, `src/modules/zwillingRegler/vernetzung/pultPorten.js`, `host/schalter.js` (`pupitreRegelnAn`).
 
 **Bancs** : `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-regeln-1217.test.jsx`, `pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*`, `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

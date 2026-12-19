@@ -1,4 +1,4 @@
-# Schalter `netz:echtbetrieb_freigabe` — Freigabe des echten Betriebs des Netz-Motors (condition 2(d) de M3)
+# `netz:echtbetrieb_freigabe` — Schalter `netz:echtbetrieb_freigabe` — Freigabe des echten Betriebs des Netz-Motors (condition 2(d) de M3)
 
 01.12.2026, M9 (Los „netz-steuerung-6“, réserve M3 (2)). Migration `20261201003900_netz_steuerung_6.sql`
 (`netz_motor_einstellungen_setzen`), inverse dans `supabase/rollback/`. Standard **AUS** (clé absente). Ne s'allume QUE
