@@ -45,7 +45,7 @@ const EXCLUDE = { "fr-01c": FR01_1219, "fp-02": [...["concept-v2-audit-10-4-1219
 // Arbre 2 : [branche à fusionner (ou null), patchs qui en dépendent].
 // I130d : montages, zyklus-traeger, appelants-a et fristen-fragil sont dans 39748265ab (rpn-01m, ae-01b, aa-01, ff-01, ff-rt2 : sans objet).
 export const BRANCHES = [["reprise/c2-seul-a54-appelants-1219", ["a54-01", "a54-02"]],   // a54-03 : sans objet sur bb612c980c (audit54 18/18 tête nue)
-  ["reprise/c2-seul-regles-ecran-1219b", []], ["reprise/c2-seul-i161b-1219c", ["i161b-01", "i150e-02d", "i163b-02"]]];   // I130f : branches rebasées sur 7f29601cca ; n1s-02 et i163b-01 DÉJÀ DEDANS (SELBST ; C1 ea2ea6ad5d)
+  ["reprise/c2-seul-regles-ecran-1219b", []], ["reprise/c2-seul-i161b-1219d", ["i161b-01", "i150e-02d", "i163b-02"]]];   // I130f : branches rebasées sur 7f29601cca ; n1s-02 et i163b-01 DÉJÀ DEDANS (SELBST ; C1 ea2ea6ad5d)
 
 const GENERES = { "src/modules/zwillingRegler/leitstand/fichenIndex.json": "scripts/zwilling-fichen-index.mjs",
   "src/modules/zwillingRegler/messung/schalterManifest.json": "scripts/messung-schalter-manifest.mjs",

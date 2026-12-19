@@ -11,7 +11,7 @@
 - **Pose** : `git am 02c-maplan-std.patch` (auteur COMPTE2 gardé : la fiche est c2, la clé est dans LECTEUR → vert), puis
   `node scripts/zwilling-fichen-index.mjs` (sinon c2-cles-2bis ④ « fiche indexée » rouge pour cette clé), puis
   `../I163b/02-stunden-std.patch` (git am, inchangé).
-- **Avec c2-seul-i161b-1219c** : les deux ajoutent une ligne LECTEUR et le compteur → conflit d'une ligne ; prendre les deux
+- **Avec c2-seul-i161b-1219d** : les deux ajoutent une ligne LECTEUR et le compteur → conflit d'une ligne ; prendre les deux
   lignes et compteur = tête + 2.
 
 **Preuve** (arbre jetable 7f29601cca + 02c + fichenIndex par script ; puis + I163b/02), chaque banc seul, `--maxWorkers=1`,
@@ -19,7 +19,7 @@ UTC = Berlin : I163b/02 posé ensuite : stunden-std chromium 4/4,
 maplan-std 4/4, c2-cles-2bis 162/162, pruefen 8/8. Stunden.jsx importe des modules de paie (cités dans ../I163b/LISEZ-MOI.md) :
 non ouverts.
 
-**02d** (`02d-maplan-std-apres-i161b.patch`) : le même 02c, pour un arbre où `reprise/c2-seul-i161b-1219c` est déjà fusionnée
+**02d** (`02d-maplan-std-apres-i161b.patch`) : le même 02c, pour un arbre où `reprise/c2-seul-i161b-1219d` est déjà fusionnée
 (sa clé `fix:v2_bestaetigt_ungelesen_1219` est dans LECTEUR : compteur 73 → 74). Preuve (7f29601cca + i161b-1219c + 02d +
 fichenIndex + I163b/02, UTC = Berlin) : c2-cles-2bis 164/164, pruefen 8/8, maplan-std 4/4, stunden-std 4/4.
 Poser **02c OU 02d**, jamais les deux.
