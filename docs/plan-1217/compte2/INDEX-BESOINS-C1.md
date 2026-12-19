@@ -5,7 +5,7 @@ Il remplace la lecture une à une des branches `reprise/c2-*`. Chaque paquet gar
 
 - **Recensement** : `git ls-remote origin 'refs/heads/reprise/c2-*'` (133 têtes), plus le bus `reprise/plan-1217`. On y a lu tous les fichiers sous
   `docs/plan-1217/compte2/{besoins,patchs-*,langue-patches}/`. Quand un même chemin existe dans plusieurs branches, c'est le **dernier commit
-  qui l'a touché** qui fait foi (colonne « source »). Résultat : 111 patchs ou diffs (78 au lot I58, 4 variantes au lot I69, 29 neufs au lot I79), **0 patch recensé hors index** (ligne « hors index » de la matrice, §6).
+  qui l'a touché** qui fait foi (colonne « source »). Résultat : 113 patchs ou diffs (78 au lot I58, 4 variantes au lot I69, 29 neufs au lot I79, 2 variantes au lot I84), **0 patch recensé hors index** (ligne « hors index » de la matrice, §6).
 - **Vérification** : `git apply --cached --check` dans un index jetable, sans arbre de travail ni ref touchés. La base de chaque vérification est la tête
   de la pose, plus les branches c2 « avant » fusionnées par `git merge-tree`, plus les patchs « après » déjà posés. Si le patch ne passe pas, on essaie
   `-R` (déjà posé), puis `--3way`. Un patch dont la déclaration (`T("type"`, `export …`) est déjà dans le fichier, ou dont ≥ 80 % des lignes y
@@ -403,4 +403,11 @@ Les têtes ont avancé pendant le lot : m = 271ee913e1, n = 101168038d ; n est a
 **Statuts notables :** sql-07l passe sur l et sur f2434b4a77. LANGSAM P2→P7 passent tous en chaîne sur m. Sur la nouvelle n,
 ls-p5 est en conflit et ls-p4 aussi (sans ls-p5) : la pose n a bougé depuis la mesure. de-1 et de-2 passent sur n. Sur la nouvelle n,
 pj-n passe et ap-01 aussi. dn-d1 exige sa base c2-essai-n-plus + I64 : sa fusion est en conflit dans l'index jetable (mesuré sur la tête seule).
+
+## 11. LANGSAM sur n (lot I84 C2-LANGSAM-N, 19.12.2026)
+
+`besoins/langsam-n/` : **ls-p5n** et **ls-p4n**, variantes n de P5 et P4 (en conflit sur la nouvelle n), pour un même effet.
+Chaîne sur n vérifiée : P1 → P1-garde → ls-p5n → ls-p4n → P7 ; P2 en 3 voies ; P3 ne pas appliquer. Mesures (Fast 3G + CPU ×4) :
+Baustelle öffnen 2 755 → **1 673 ms** (UTC) / 2 778 → **1 680 ms** (Berlin) ; Reiter → Pult 21 181 → **11 039 ms** / 21 132 → **11 045 ms** ;
+DOM identique avant/après. Garde-aus-octet ×4 vert avec chaque patch (rendu AUS à l'octet). Détails et bancs : `besoins/langsam-n/LISEZ-MOI.md`.
 

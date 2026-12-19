@@ -1,0 +1,3241 @@
+[
+ {
+  "ecran": "Steuerpult (Weg der App)",
+  "froid": {
+   "fcp_ms": 7144,
+   "angezeigt_ms": 6817,
+   "interaktiv_ms": 6817,
+   "lange_aufgaben": 2,
+   "lange_ms": 222,
+   "js_ko": 194.9,
+   "js_dateien": 30,
+   "js_groesste": [
+    [
+     "/app.js",
+     75.4
+    ],
+    [
+     "/storage-Ck1gcDJh.js",
+     48.2
+    ],
+    [
+     "/verlauf-1Ifxxo3Z.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 911.3
+  },
+  "app_ouverte": {
+   "fcp_ms": null,
+   "angezeigt_ms": 3766,
+   "interaktiv_ms": 3766,
+   "lange_aufgaben": 1,
+   "lange_ms": 75,
+   "js_ko": 194.9,
+   "js_dateien": 30,
+   "js_groesste": [
+    [
+     "/app.js",
+     75.4
+    ],
+    [
+     "/storage-Ck1gcDJh.js",
+     48.2
+    ],
+    [
+     "/verlauf-1Ifxxo3Z.js",
+     10.2
+    ],
+    [
+     "/queryClient-C6uKURsq.js",
+     8.5
+    ],
+    [
+     "/rechteKatalog-C9jsAwIb.js",
+     7.3
+    ],
+    [
+     "/roles-BdQ3iFU-.js",
+     5.2
+    ],
+    [
+     "/anker-BG4pxwga.js",
+     5.1
+    ],
+    [
+     "/dates-CZbF0xJz.js",
+     4.4
+    ]
+   ],
+   "ko_gesamt": 194.9
+  },
+  "js_ko_assemble": 3328.3,
+  "js_morceaux": 311,
+  "vorgeladen": 29,
+  "inhalt": {
+   "/app.js": [
+    [
+     "/home/user/josan-app/node_modules/react-dom/cjs/react-dom-client.production.js",
+     443
+    ],
+    [
+     "src/lib/fehlerKlartext.js",
+     16
+    ],
+    [
+     "src/modules/v2/pilot/plan.js",
+     13
+    ],
+    [
+     "src/modules/planspiel1215/host/PlanspielTor.jsx",
+     13
+    ]
+   ],
+   "/InnenAnsicht-CfF0xtaC.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/InnenAnsicht.jsx",
+     38
+    ],
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/stil.js",
+     11
+    ],
+    [
+     "src/lib/fixPlanspielNull1218.js",
+     2
+    ]
+   ],
+   "/Pupitre-BhiRb68S.js": [
+    [
+     "src/lib/vernetzung/ketten.gen.js",
+     106
+    ],
+    [
+     "src/modules/planspiel1215/host/pupitre/MotorPult.jsx",
+     18
+    ],
+    [
+     "src/modules/planspiel1215/host/pupitre/Pupitre.jsx",
+     18
+    ],
+    [
+     "src/modules/planspiel1215/host/pupitre/PultRegler.jsx",
+     13
+    ]
+   ],
+   "/QuellStempel-DMTiuIEL.js": [
+    [
+     "src/modules/v2/quellen/stempel.js",
+     5
+    ],
+    [
+     "src/modules/v2/anschluss/quellenZeit.js",
+     4
+    ],
+    [
+     "src/modules/v2/zeit/zeitachse.js",
+     2
+    ],
+    [
+     "src/modules/v2/quellen/QuellStempel.jsx",
+     2
+    ]
+   ],
+   "/V2Nachweis-BDwXhZFh.js": [
+    [
+     "src/modules/v2/ressourcen/nachweisDokument.js",
+     5
+    ],
+    [
+     "src/modules/v2/ansicht/ressourcen/V2Nachweis.jsx",
+     5
+    ]
+   ],
+   "/V2StadtSchicht-DI12Bj2v.js": [
+    [
+     "src/modules/v2/szenario/krise.js",
+     13
+    ],
+    [
+     "src/modules/v2/ansicht/warum/DossierWarum.jsx",
+     13
+    ],
+    [
+     "src/modules/v2/anschluss/neuberechnen.js",
+     13
+    ],
+    [
+     "src/modules/v2/ansicht/krise/Krise1640.jsx",
+     13
+    ]
+   ],
+   "/_innen-D77Jy0Lz.js": [
+    [
+     "src/modules/planspiel1215/lesen/ablaeufeKatalog1217.gen.json",
+     703
+    ],
+    [
+     "src/modules/planspiel1215/lesen/signale.js",
+     19
+    ],
+    [
+     "src/modules/planspiel1215/lesen/innen/_innen.js",
+     12
+    ],
+    [
+     "src/modules/planspiel1215/lesen/katalog1217.js",
+     2
+    ]
+   ],
+   "/_kw-Bkl53PYn.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/_kw.js",
+     4
+    ]
+   ],
+   "/_schichten-Bth2jUme.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/_schichten.js",
+     2
+    ]
+   ],
+   "/_spezial-C9gU04a2.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/_spezial.js",
+     9
+    ]
+   ],
+   "/abgleichBilanz-DxQB0IST.js": [
+    [
+     "src/data/abgleichBilanz.js",
+     1
+    ]
+   ],
+   "/ablaeufe-DMQo75Fg.js": [
+    [
+     "src/modules/planspiel1215/lesen/ablaeufe.js",
+     19
+    ]
+   ],
+   "/ablaeufeV2_1216.gen-BrYRUTIg.js": [
+    [
+     "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
+     1331
+    ]
+   ],
+   "/ablage-DOmLpjBI.js": [
+    [
+     "src/lib/dokument/ablage.js",
+     101
+    ],
+    [
+     "src/lib/dokument/vertrauen.js",
+     36
+    ],
+    [
+     "src/lib/dokument/unterschrift.js",
+     21
+    ],
+    [
+     "src/lib/dokument/kopfStand.js",
+     9
+    ]
+   ],
+   "/ablauf-BoHKwq63.js": [
+    [
+     "src/lib/zwilling/drahtVorschlaege.js",
+     28
+    ],
+    [
+     "src/modules/tagesbericht/ablauf.js",
+     22
+    ],
+    [
+     "src/lib/ketten/kette.js",
+     18
+    ],
+    [
+     "src/modules/tagesbericht/netzVorschlaege.js",
+     18
+    ]
+   ],
+   "/ablaufKette-9TvG0Oc9.js": [
+    [
+     "src/modules/tagesbericht/ablaufKette.js",
+     9
+    ],
+    [
+     "src/modules/tagesbericht/dossierProfil.js",
+     2
+    ]
+   ],
+   "/ablaufRepository-Bqixvf-d.js": [
+    [
+     "src/modules/tagesbericht/ablaufRepository.js",
+     15
+    ],
+    [
+     "src/modules/zwillingRegler/schliessen.js",
+     1
+    ]
+   ],
+   "/adapter-DHHgidoX.js": [
+    [
+     "src/modules/zeitbefund/adapter.js",
+     17
+    ],
+    [
+     "src/modules/zeitbefund/abrechnung.js",
+     9
+    ],
+    [
+     "src/modules/zeitbefund/zeitTag.js",
+     1
+    ],
+    [
+     "src/modules/durchfuehrung/differenz.js",
+     0
+    ]
+   ],
+   "/adresse-5N7xbXDU.js": [
+    [
+     "src/lib/navigation/adresse.js",
+     3
+    ]
+   ],
+   "/akteurKarte-BcvpUK4T.js": [
+    [
+     "src/lib/akteurKarte.js",
+     0
+    ]
+   ],
+   "/aktionen-DRPdcnqJ.js": [
+    [
+     "src/modules/verlauf/aktionen.js",
+     48
+    ]
+   ],
+   "/alarmZentrale-DyBjVLld.js": [
+    [
+     "src/modules/projekte/nachtragModell.js",
+     24
+    ],
+    [
+     "src/modules/projekte/tracker.js",
+     15
+    ],
+    [
+     "src/modules/projekte/alarmZentrale.js",
+     10
+    ],
+    [
+     "src/modules/projekte/lvLose.js",
+     9
+    ]
+   ],
+   "/altWeg1217.gen-DaKvfJM4.js": [
+    [
+     "src/lib/altWeg1217.gen.json",
+     8
+    ]
+   ],
+   "/anforderungSchliessen-RoyImvmQ.js": [
+    [
+     "src/modules/ln/anforderungSchliessen.js",
+     1
+    ]
+   ],
+   "/anforderungen-DMUx6z_M.js": [
+    [
+     "src/modules/anforderungen/anforderungen.js",
+     3
+    ]
+   ],
+   "/anfrageErfuellt-B1VknOlh.js": [
+    [
+     "src/modules/ln/anfrageErfuellt.js",
+     1
+    ]
+   ],
+   "/anfrageRepository-11jE3CK_.js": [
+    [
+     "src/modules/ln/anfrageRepository.js",
+     5
+    ],
+    [
+     "src/modules/ln/anfrageGlocke.js",
+     2
+    ],
+    [
+     "src/modules/ln/anfrageErinnern.js",
+     1
+    ]
+   ],
+   "/anker-BG4pxwga.js": [
+    [
+     "src/modules/zwillingRegler/anker.js",
+     14
+    ]
+   ],
+   "/antraege-B0tDmzqm.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/antraege.js",
+     6
+    ]
+   ],
+   "/appStand-BoBG2Jzo.js": [
+    [
+     "src/modules/v2/anschluss/appStand.js",
+     3
+    ],
+    [
+     "src/modules/v2/anschluss/schalter.js",
+     1
+    ]
+   ],
+   "/arbzgSchreiben-CfNnKRkG.js": [
+    [
+     "src/lib/arbzg.js",
+     21
+    ],
+    [
+     "src/lib/arbzgSchreiben.js",
+     15
+    ]
+   ],
+   "/archiv-DlR_GdTs.js": [
+    [
+     "src/modules/dokumentation/archiv.js",
+     9
+    ]
+   ],
+   "/auditFix1208-DqhJH6lY.js": [
+    [
+     "src/modules/ln/auditFix1208.js",
+     0
+    ]
+   ],
+   "/auditFix1208-eNRHBL77.js": [
+    [
+     "src/modules/lohn/auditFix1208.js",
+     1
+    ]
+   ],
+   "/ausDurchfuehrung-CPRlsiq0.js": [
+    [
+     "src/modules/abwesenheit/ausDurchfuehrung.js",
+     3
+    ]
+   ],
+   "/azk-ys4RIs1V.js": [
+    [
+     "src/modules/lohn/azk.js",
+     6
+    ]
+   ],
+   "/azkAuszahlungMonat-zEfx39uO.js": [
+    [
+     "src/modules/lohn/azkAuszahlungMonat.js",
+     10
+    ],
+    [
+     "src/modules/lohn/nachweisFiche.js",
+     0
+    ]
+   ],
+   "/baustelle-C4fsQso0.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/baustelle.jsx",
+     6
+    ]
+   ],
+   "/baustelle-CU0gkOJS.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/baustelle.js",
+     14
+    ]
+   ],
+   "/baustellenQr-DzfRYtXG.js": [
+    [
+     "src/modules/material/baustellenQr.js",
+     10
+    ],
+    [
+     "src/modules/material/baustellenQrLogik.js",
+     4
+    ],
+    [
+     "src/lib/qr.js",
+     0
+    ]
+   ],
+   "/befunde-CoTMIITJ.js": [
+    [
+     "src/modules/statistik/befunde.js",
+     15
+    ],
+    [
+     "src/modules/statistik/befundGlockeZiel.js",
+     0
+    ]
+   ],
+   "/berichte-CBQf8acf.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/berichte.js",
+     6
+    ]
+   ],
+   "/bewegung-Cf7Kf_U0.js": [
+    [
+     "src/modules/material/bewegung.js",
+     15
+    ]
+   ],
+   "/brand-cjn5Dghp.js": [
+    [
+     "src/lib/export/brand.js",
+     2
+    ]
+   ],
+   "/broadcast-Buy04RcQ.js": [
+    [
+     "src/data/broadcast.js",
+     2
+    ]
+   ],
+   "/browser-DEYugRT4.js": [
+    [
+     "/home/user/josan-app/node_modules/fflate/esm/browser.js",
+     62
+    ]
+   ],
+   "/browser-DaU3UDSM.js": [
+    [
+     "/home/user/josan-app/node_modules/qrcode/lib/core/qrcode.js",
+     11
+    ],
+    [
+     "/home/user/josan-app/node_modules/qrcode/lib/core/segments.js",
+     9
+    ],
+    [
+     "/home/user/josan-app/node_modules/qrcode/lib/core/mask-pattern.js",
+     6
+    ],
+    [
+     "/home/user/josan-app/node_modules/qrcode/lib/core/error-correction-code.js",
+     4
+    ]
+   ],
+   "/buero-BzH4M5Fj.js": [
+    [
+     "src/modules/lohn/buero.js",
+     51
+    ],
+    [
+     "src/modules/lohn/bueroPlausi.js",
+     3
+    ],
+    [
+     "src/modules/lohn/bueroDatiert.js",
+     2
+    ],
+    [
+     "src/modules/lohn/bueroAussendienst.js",
+     2
+    ]
+   ],
+   "/bueroEinsaetze-CIjZ1oAI.js": [
+    [
+     "src/modules/lohn/bueroEinsaetze.js",
+     1
+    ]
+   ],
+   "/bueroUrlaubHalbtag-Dy4Ra1Kz.js": [
+    [
+     "src/modules/lohn/bueroUrlaubHalbtag.js",
+     1
+    ]
+   ],
+   "/business1213-BD79W9HO.js": [
+    [
+     "src/lib/business1213.js",
+     2
+    ]
+   ],
+   "/dateiAusgabe-OsxAyQ-H.js": [
+    [
+     "src/lib/dateiAusgabe.js",
+     6
+    ]
+   ],
+   "/dateiGrenze-C5BC5WwY.js": [
+    [
+     "src/lib/dateiGrenze.js",
+     0
+    ]
+   ],
+   "/dateiWarteIdb-CABLg9hw.js": [
+    [
+     "src/lib/dateiWarteIdb.js",
+     2
+    ]
+   ],
+   "/dates-CZbF0xJz.js": [
+    [
+     "src/lib/dates.js",
+     20
+    ]
+   ],
+   "/datevPersonalnr-ayQBeAmP.js": [
+    [
+     "src/lib/datevPersonalnr.js",
+     0
+    ]
+   ],
+   "/datumKlartext1121-Bx8TsAPf.js": [
+    [
+     "src/lib/datumKlartext1121.js",
+     0
+    ]
+   ],
+   "/demo-CXJFzqvI.js": [
+    [
+     "src/modules/tagesbericht/demo.js",
+     111
+    ],
+    [
+     "src/modules/tagesbericht/konstanten.js",
+     16
+    ],
+    [
+     "src/modules/tagesbericht/traegerAm.js",
+     14
+    ],
+    [
+     "src/modules/tagesbericht/vorrat.js",
+     5
+    ]
+   ],
+   "/demoWeltNetz-Bzy-Dy_p.js": [
+    [
+     "src/lib/demoWeltNetz.js",
+     3
+    ]
+   ],
+   "/digitalOhneDokument-D0PcbwPj.js": [
+    [
+     "src/modules/ln/digitalOhneDokument.js",
+     1
+    ]
+   ],
+   "/dokumentKetten-BewTYKKW.js": [
+    [
+     "src/lib/dokument/dokumentKetten.js",
+     2
+    ]
+   ],
+   "/dossierRepository-DqWjH_yc.js": [
+    [
+     "src/lib/smart/dossierBestand.js",
+     20
+    ],
+    [
+     "src/modules/smart/dossierRepository.js",
+     13
+    ],
+    [
+     "src/modules/smart/zeilenTuer.js",
+     0
+    ]
+   ],
+   "/echt-DfaoayMz.js": [
+    [
+     "src/modules/v2/personal/motor.js",
+     22
+    ],
+    [
+     "src/modules/v2/anschluss/echt.js",
+     21
+    ],
+    [
+     "src/modules/v2/modell/lv.js",
+     11
+    ],
+    [
+     "src/modules/v2/anschluss/gesamtEcht.js",
+     11
+    ]
+   ],
+   "/echtzeit-CX-6TBqZ.js": [
+    [
+     "src/modules/zwillingZustand/echoStill.js",
+     1
+    ],
+    [
+     "src/modules/zwillingZustand/echtzeit.js",
+     1
+    ]
+   ],
+   "/echtzeitKarte-Ckl6J95Y.js": [
+    [
+     "src/lib/echtzeitKarte.js",
+     48
+    ]
+   ],
+   "/ehrlicheRueckmeldung-DUn1UMJn.js": [
+    [
+     "src/lib/ehrlicheRueckmeldung.js",
+     0
+    ]
+   ],
+   "/einsatzWelt-CNpg-lIu.js": [
+    [
+     "src/lib/einsatzWelt.js",
+     1
+    ]
+   ],
+   "/entscheidung-Dq5iTaop.js": [
+    [
+     "src/modules/unterkunft/entscheidung.js",
+     49
+    ]
+   ],
+   "/entscheidungen-BozzyRBP.js": [
+    [
+     "src/modules/statistik/entscheidungen.js",
+     16
+    ]
+   ],
+   "/entscheidungen-DJ5fcLmh.js": [
+    [
+     "src/lib/entscheidungen.js",
+     47
+    ],
+    [
+     "src/lib/vorschau/fuhrpark.js",
+     1
+    ],
+    [
+     "src/modules/zwillingRegler/etape8/schalter.js",
+     0
+    ]
+   ],
+   "/ereignisse-BC3hTar-.js": [
+    [
+     "src/modules/notifications/ereignisse.js",
+     35
+    ],
+    [
+     "src/modules/notifications/aufgabeZugewiesenId.js",
+     0
+    ],
+    [
+     "src/modules/notifications/aufgabeGeloeschtZiel.js",
+     0
+    ]
+   ],
+   "/erfahrung-Dvbn3WQz.js": [
+    [
+     "src/modules/unterkunft/erfahrung.js",
+     3
+    ],
+    [
+     "src/modules/unterkunft/tankgeld.js",
+     2
+    ]
+   ],
+   "/erloesSchicht-BbqzFSlC.js": [
+    [
+     "src/modules/ln/erloesSchicht.js",
+     2
+    ],
+    [
+     "src/modules/ln/rechnung.js",
+     0
+    ],
+    [
+     "src/modules/ln/registerV5.js",
+     0
+    ]
+   ],
+   "/erneuerung-9a3aFYZE.js": [
+    [
+     "src/lib/ketten/abwesenheit.js",
+     7
+    ],
+    [
+     "src/lib/ketten/erneuerung.js",
+     5
+    ],
+    [
+     "src/lib/ketten/baustellenende.js",
+     2
+    ]
+   ],
+   "/erreichbarkeit-Bj1oW_CQ.js": [
+    [
+     "src/modules/notifications/erreichbarkeit.js",
+     1
+    ]
+   ],
+   "/errorLog-Dh7amZZU.js": [
+    [
+     "src/modules/diagnose/errorLog.js",
+     4
+    ]
+   ],
+   "/fahrgemeinschaft-M3TD02E6.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/fahrgemeinschaft.js",
+     6
+    ]
+   ],
+   "/fiche-B2MKRlCu.js": [
+    [
+     "src/modules/planspiel1215/lesen/fiche.gen.json",
+     1520
+    ],
+    [
+     "src/modules/planspiel1215/lesen/fiche.js",
+     28
+    ],
+    [
+     "src/modules/planspiel1215/lesen/hilfe/ficheSaeubern.js",
+     4
+    ],
+    [
+     "src/lib/lookbehindErsatz.js",
+     2
+    ]
+   ],
+   "/fichenIndex-fYsegkt7.js": [
+    [
+     "src/modules/zwillingRegler/leitstand/fichenIndex.json",
+     55
+    ]
+   ],
+   "/files-WqGOoMmu.js": [
+    [
+     "src/lib/files.js",
+     19
+    ],
+    [
+     "src/lib/dokument/empreinte.js",
+     2
+    ],
+    [
+     "src/lib/fileindex.js",
+     1
+    ]
+   ],
+   "/finanzen-DOL9GZ34.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/finanzen.js",
+     6
+    ]
+   ],
+   "/firmenQuellen-JDQ4fSIh.js": [
+    [
+     "src/modules/statistik/firmenQuellen.js",
+     1
+    ]
+   ],
+   "/firmenkosten-6qEDiLp_.js": [
+    [
+     "src/modules/statistik/firmenkosten.js",
+     18
+    ],
+    [
+     "src/modules/statistik/fixAbMonat.js",
+     2
+    ],
+    [
+     "src/modules/statistik/firmenkostenGruppe.js",
+     1
+    ]
+   ],
+   "/fix403-CeXY6mQl.js": [
+    [
+     "src/lib/fix403.js",
+     2
+    ],
+    [
+     "src/lib/fix403-gardes.json",
+     0
+    ]
+   ],
+   "/folge-C57u_PrY.js": [
+    [
+     "src/modules/zeitMeldung/folge.js",
+     4
+    ],
+    [
+     "src/modules/zeitMeldung/logic.js",
+     1
+    ]
+   ],
+   "/format-BptfIAKD.js": [
+    [
+     "src/lib/format.js",
+     10
+    ],
+    [
+     "src/lib/hotfixUhrzeitLesen1215.js",
+     1
+    ]
+   ],
+   "/frage-Bx75IHGl.js": [
+    [
+     "src/lib/frage.js",
+     1
+    ]
+   ],
+   "/fristenWirken-B8LxoLEW.js": [
+    [
+     "src/modules/zwillingRegler/leitstand/fristenWirken.js",
+     10
+    ],
+    [
+     "src/modules/zwillingRegler/leitstand/schalter.js",
+     0
+    ]
+   ],
+   "/fuhrpark-DLbfeOEo.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/fuhrpark.js",
+     12
+    ]
+   ],
+   "/fuhrparkAbzug-CAD2FdE4.js": [
+    [
+     "src/modules/lohn/fuhrparkAbzug.js",
+     7
+    ],
+    [
+     "src/modules/lohn/abzugGlocke.js",
+     1
+    ]
+   ],
+   "/funktionen-KBmtipDV.js": [
+    [
+     "src/lib/funktionen.js",
+     23
+    ]
+   ],
+   "/funktionenRepository-DDx-VvG-.js": [
+    [
+     "src/modules/verwaltung/funktionenRepository.js",
+     7
+    ]
+   ],
+   "/geld-cf-rxLg6.js": [
+    [
+     "src/lib/geld.js",
+     32
+    ],
+    [
+     "src/lib/baustellenOrt.js",
+     8
+    ],
+    [
+     "src/lib/kartenpunkt.js",
+     4
+    ],
+    [
+     "src/modules/kraftstoff/treffpunkt.js",
+     4
+    ]
+   ],
+   "/geo-D8jbHmol.js": [
+    [
+     "src/lib/geo.js",
+     8
+    ]
+   ],
+   "/glockeFrisch-DXnQ6iBX.js": [
+    [
+     "src/data/realtimeTabellenKarte.js",
+     1
+    ],
+    [
+     "src/lib/glockeFrisch.js",
+     1
+    ]
+   ],
+   "/glockeUnterwegs-DLE1S_BU.js": [
+    [
+     "src/lib/glockeUnterwegs.js",
+     2
+    ]
+   ],
+   "/gruppe-Cg7QT_Wa.js": [
+    [
+     "src/modules/dispoteam/gruppe.js",
+     13
+    ],
+    [
+     "src/modules/chat/bilderSchlank.js",
+     6
+    ],
+    [
+     "src/modules/chat/gruppeSeit.js",
+     3
+    ]
+   ],
+   "/homonymSchluessel-CiW4MRss.js": [
+    [
+     "src/modules/bestaetigung/homonymSchluessel.js",
+     3
+    ]
+   ],
+   "/hooks-C7J51BSv.js": [
+    [
+     "src/modules/statistik/hooks.js",
+     9
+    ]
+   ],
+   "/hotfixChiffresC1217-DL0lGoVZ.js": [
+    [
+     "src/lib/hotfixChiffresC1217.js",
+     2
+    ]
+   ],
+   "/html2canvas-wF1T3JZB.js": [
+    [
+     "/home/user/josan-app/node_modules/html2canvas/dist/html2canvas.js",
+     323
+    ]
+   ],
+   "/i18n-zuF2jK6b.js": [
+    [
+     "src/i18n.js",
+     1
+    ]
+   ],
+   "/imFlug-DKLh827i.js": [
+    [
+     "src/lib/imFlug.js",
+     1
+    ]
+   ],
+   "/index.es-Bm9hafx9.js": [
+    [
+     "/home/user/josan-app/node_modules/canvg/lib/index.es.js",
+     139
+    ],
+    [
+     "/home/user/josan-app/node_modules/svg-pathdata/lib/SVGPathData.module.js",
+     25
+    ],
+    [
+     "/home/user/josan-app/node_modules/stackblur-canvas/dist/stackblur-es.js",
+     12
+    ],
+    [
+     "/home/user/josan-app/node_modules/core-js/modules/es.promise.constructor.js",
+     9
+    ]
+   ],
+   "/innenAnsichten-BT-dc4av.js": [
+    [
+     "src/modules/planspiel1215/host/innenAnsichten.js",
+     1
+    ]
+   ],
+   "/istGilt-BmQcNfeX.js": [
+    [
+     "src/modules/lohn/istGilt.js",
+     4
+    ]
+   ],
+   "/istzeitGesehen-Cn_dlxdp.js": [
+    [
+     "src/modules/bestaetigung/istzeitGesehen.js",
+     1
+    ]
+   ],
+   "/istzeitTor-DQxmNxBL.js": [
+    [
+     "src/modules/bestaetigung/istzeitTor.js",
+     1
+    ]
+   ],
+   "/jspdf.es.min-D7eLeAf_.js": [
+    [
+     "/home/user/josan-app/node_modules/jspdf/dist/jspdf.es.min.js",
+     464
+    ],
+    [
+     "/home/user/josan-app/node_modules/fast-png/node_modules/pako/dist/pako.esm.mjs",
+     102
+    ],
+    [
+     "/home/user/josan-app/node_modules/iobuffer/lib-esm/IOBuffer.js",
+     16
+    ],
+    [
+     "/home/user/josan-app/node_modules/fast-png/lib-esm/PngDecoder.js",
+     12
+    ]
+   ],
+   "/jspdf.plugin.autotable-DqrTSeJY.js": [
+    [
+     "/home/user/josan-app/node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.mjs",
+     59
+    ]
+   ],
+   "/jsx-runtime-Cfp04BAP.js": [
+    [
+     "/home/user/josan-app/node_modules/react/cjs/react-jsx-runtime.production.js",
+     1
+    ],
+    [
+     "/home/user/josan-app/node_modules/react/jsx-runtime.js",
+     0
+    ]
+   ],
+   "/kanalstatus-Cux9G160.js": [
+    [
+     "src/lib/kanalstatus.js",
+     5
+    ]
+   ],
+   "/kaskade-journal-Bz50aTLX.js": [
+    [
+     "src/lib/kaskade-journal.js",
+     15
+    ]
+   ],
+   "/klaerung-CqRbzGW4.js": [
+    [
+     "src/modules/lohn/klaerung.js",
+     22
+    ],
+    [
+     "src/modules/lohn/klaerungNummer.js",
+     2
+    ],
+    [
+     "src/modules/lohn/klaerungMonatSchalter.js",
+     0
+    ]
+   ],
+   "/klaerung-JY6Dk-yg.js": [
+    [
+     "src/modules/ln/klaerung.js",
+     10
+    ],
+    [
+     "src/modules/ln/klaerungFrist.js",
+     1
+    ]
+   ],
+   "/kommServer-6_Ix6cK0.js": [
+    [
+     "src/modules/dispoteam/kommServer.js",
+     13
+    ],
+    [
+     "src/modules/dispoteam/teamBuendel.js",
+     6
+    ]
+   ],
+   "/kommWelt-CaQVLaUI.js": [
+    [
+     "src/lib/demo/kommWelt.js",
+     22
+    ]
+   ],
+   "/kommunikation-DmXlqWDU.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/kommunikation.js",
+     5
+    ]
+   ],
+   "/kompass-Cyd9ZYVk.js": [
+    [
+     "src/lib/kompass.js",
+     7
+    ],
+    [
+     "src/modules/koordination/sichten.js",
+     2
+    ]
+   ],
+   "/kontakt-0viBLG62.js": [
+    [
+     "src/lib/kontakt.js",
+     0
+    ]
+   ],
+   "/kontingentDurchgehend-BbZIMrD2.js": [
+    [
+     "src/lib/planung/kontingentDurchgehend.js",
+     9
+    ]
+   ],
+   "/kontrolle-D6kj9kgP.js": [
+    [
+     "src/modules/durchfuehrung/kontrolle.js",
+     5
+    ]
+   ],
+   "/kontrolle-DUB4fTdG.js": [
+    [
+     "src/lib/kontrolle.js",
+     11
+    ]
+   ],
+   "/kostenAnteil-BnnitIQk.js": [
+    [
+     "src/modules/fuhrpark/kostenAnteil.js",
+     8
+    ]
+   ],
+   "/kraftstoff-ynIj7P1f.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/kraftstoff.js",
+     10
+    ]
+   ],
+   "/krankDfSchalter-C5gD95mU.js": [
+    [
+     "src/modules/abwesenheit/krankDfSchalter.js",
+     1
+    ]
+   ],
+   "/kvEigen-BSf3W3EA.js": [
+    [
+     "src/lib/kvEigen.js",
+     13
+    ],
+    [
+     "src/lib/kvEigenZeile.js",
+     3
+    ],
+    [
+     "src/lib/kvEigenEintrag.js",
+     1
+    ],
+    [
+     "src/lib/buerotageAnzeige.js",
+     0
+    ]
+   ],
+   "/kvEintraege-BPkqvFz8.js": [
+    [
+     "src/lib/kvEintraege.js",
+     7
+    ]
+   ],
+   "/kw-EmiZCTy2.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/kw.js",
+     3
+    ]
+   ],
+   "/kwBelegung-X39cuVPt.js": [
+    [
+     "src/modules/unterkunft/kwBelegung.js",
+     3
+    ],
+    [
+     "src/modules/gemeinsam/modulNavigation.js",
+     2
+    ]
+   ],
+   "/laden-B4ovXybS.js": [
+    [
+     "src/modules/zwillingRegler/q1Konzept/katalogAuszug.js",
+     75
+    ],
+    [
+     "src/modules/zwillingRegler/leitstand/kette.js",
+     18
+    ],
+    [
+     "src/modules/zwillingRegler/leitstand/laden.js",
+     15
+    ],
+    [
+     "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+     11
+    ]
+   ],
+   "/laden-Bwd7wo9x.js": [
+    [
+     "src/modules/zwillingZustand/ausfall.js",
+     3
+    ],
+    [
+     "src/modules/zwillingZustand/laden.js",
+     2
+    ],
+    [
+     "src/modules/zwillingZustand/assistenten.js",
+     1
+    ]
+   ],
+   "/laden-DD018vyf.js": [
+    [
+     "src/modules/zwillingRegler/messung/laden.js",
+     5
+    ]
+   ],
+   "/laden-S4PUHUOA.js": [
+    [
+     "src/lib/dokument/original/laden.js",
+     2
+    ]
+   ],
+   "/lauf-4MHwANI1.js": [
+    [
+     "src/lib/vernetzung/ereignisse.gen.js",
+     65
+    ],
+    [
+     "src/lib/vernetzung/wirkung/plan.js",
+     37
+    ],
+    [
+     "src/modules/projektierung/systeme.js",
+     30
+    ],
+    [
+     "src/lib/vernetzung/wirkung/paie.js",
+     29
+    ]
+   ],
+   "/leseGeteilt-C9tGxU-B.js": [
+    [
+     "src/data/leseGeteilt.js",
+     3
+    ]
+   ],
+   "/leser-BxNsIQmH.js": [
+    [
+     "src/modules/zeitbefund/leser.js",
+     8
+    ]
+   ],
+   "/leser-EPEj4ijT.js": [
+    [
+     "src/lib/vernetzung/leser.js",
+     9
+    ]
+   ],
+   "/liesZeile-qHntINMZ.js": [
+    [
+     "src/lib/liesZeile.js",
+     6
+    ],
+    [
+     "src/lib/liesZeileBlobAus.js",
+     1
+    ]
+   ],
+   "/listenLeser-BvLh_0jI.js": [
+    [
+     "src/lib/dokument/einDokument.js",
+     6
+    ],
+    [
+     "src/lib/dokument/koepfe.js",
+     3
+    ],
+    [
+     "src/lib/dokument/listenLeser.js",
+     3
+    ],
+    [
+     "src/lib/dokument/useEinDokument.js",
+     0
+    ]
+   ],
+   "/lnNummerKern-CbZIuwKg.js": [
+    [
+     "src/lib/dokument/pdf.js",
+     28
+    ],
+    [
+     "src/lib/checkliste.js",
+     9
+    ],
+    [
+     "src/lib/kontrolleErfassung.js",
+     6
+    ],
+    [
+     "src/lib/lnwInfragoBuero.js",
+     3
+    ]
+   ],
+   "/lnVersandDaten-C-JzuboT.js": [
+    [
+     "src/modules/projekte/lnVersand/lnVersandDaten.js",
+     6
+    ],
+    [
+     "src/modules/projekte/lnVersand/lnVersandAnhaenge.js",
+     1
+    ]
+   ],
+   "/logic-34JjGu-8.js": [
+    [
+     "src/modules/bautagebuch/logic.js",
+     5
+    ]
+   ],
+   "/logic-B23WM14R.js": [
+    [
+     "src/modules/material/logic.js",
+     104
+    ],
+    [
+     "src/modules/material/lagerBedarf.js",
+     7
+    ],
+    [
+     "src/modules/material/verbrauchsart.js",
+     6
+    ],
+    [
+     "src/lib/bugs947/monatsgarde.js",
+     1
+    ]
+   ],
+   "/logic-BEGG8gl1.js": [
+    [
+     "src/modules/fahrgemeinschaft/logic.js",
+     59
+    ],
+    [
+     "src/modules/fahrgemeinschaft/adresseGiltAb.js",
+     2
+    ]
+   ],
+   "/logic-BuLMfkXt.js": [
+    [
+     "src/modules/durchfuehrung/logic.js",
+     14
+    ],
+    [
+     "src/lib/zeitBerlinMa1218.js",
+     2
+    ]
+   ],
+   "/logic-C0C_w0jA.js": [
+    [
+     "src/modules/lohn/logic.js",
+     65
+    ],
+    [
+     "src/modules/lohn/nachweis.js",
+     57
+    ],
+    [
+     "src/modules/verwaltung/logic.js",
+     34
+    ],
+    [
+     "src/modules/einsatzsteuerung/logic.js",
+     29
+    ]
+   ],
+   "/logic-C0X-_v9b.js": [
+    [
+     "src/modules/projekte/logic.js",
+     28
+    ],
+    [
+     "src/modules/projekte/sollLvGruppen1212.js",
+     8
+    ]
+   ],
+   "/logic-C4YWXY5-.js": [
+    [
+     "src/modules/koordination/logic.js",
+     32
+    ]
+   ],
+   "/logic-C8Y5qxwD.js": [
+    [
+     "src/modules/zeitbefund/logic.js",
+     15
+    ]
+   ],
+   "/logic-CatnKlBn.js": [
+    [
+     "src/modules/fuhrpark/logic.js",
+     64
+    ],
+    [
+     "src/modules/fuhrpark/plausibel.js",
+     1
+    ],
+    [
+     "src/modules/fuhrpark/tageWort.js",
+     0
+    ],
+    [
+     "src/modules/fuhrpark/fz02Schalter.js",
+     0
+    ]
+   ],
+   "/logic-Cbj1EKb0.js": [
+    [
+     "src/modules/chat/logic.js",
+     16
+    ],
+    [
+     "src/modules/chat/sprache/vertrag.js",
+     1
+    ]
+   ],
+   "/logic-DF5_amgy.js": [
+    [
+     "src/modules/notifications/logic.js",
+     8
+    ]
+   ],
+   "/logic-D_1v1t2D2.js": [
+    [
+     "src/modules/dateien/logic.js",
+     2
+    ],
+    [
+     "src/modules/verwaltung/components/schreibWache.js",
+     0
+    ]
+   ],
+   "/logic-DalqFZjJ.js": [
+    [
+     "src/modules/dispoteam/logic.js",
+     19
+    ],
+    [
+     "src/modules/dispoteam/modern.js",
+     6
+    ],
+    [
+     "src/modules/dispoteam/audio/vertrag.js",
+     2
+    ]
+   ],
+   "/logic-De2UHON5.js": [
+    [
+     "src/modules/bestaetigung/logic.js",
+     24
+    ],
+    [
+     "src/lib/planKopie.js",
+     5
+    ],
+    [
+     "src/lib/planStand.js",
+     4
+    ],
+    [
+     "src/lib/dispo/wocheErsetzenPlan.js",
+     3
+    ]
+   ],
+   "/logic-R7Q8yxC_.js": [
+    [
+     "src/modules/statistik/logic.js",
+     69
+    ],
+    [
+     "src/modules/statistik/lohnSichtbarkeit.js",
+     0
+    ],
+    [
+     "src/modules/statistik/kostenKategorien.js",
+     0
+    ]
+   ],
+   "/lohn-BVR9oN7D.js": [
+    [
+     "src/lib/lohn.js",
+     49
+    ],
+    [
+     "src/lib/feiertageLand.js",
+     5
+    ],
+    [
+     "src/lib/lohnPauseDeklariert.js",
+     4
+    ],
+    [
+     "src/lib/stammdaten.js",
+     3
+    ]
+   ],
+   "/lohnEntscheide1111-BST9jd5P.js": [
+    [
+     "src/lib/lohnEntscheide1111.js",
+     1
+    ]
+   ],
+   "/lohnGruppeQuelle-D6zrTRGc.js": [
+    [
+     "src/modules/lohn/lohnGruppeQuelle.js",
+     0
+    ]
+   ],
+   "/lohnMonatQuelle-CO4WnaVs.js": [
+    [
+     "src/modules/lohn/lohnMonatQuelle.js",
+     12
+    ],
+    [
+     "src/modules/lohn/lohnAusgleich.js",
+     8
+    ],
+    [
+     "src/modules/lohn/useAzkAuszahlung.js",
+     2
+    ],
+    [
+     "src/modules/lohn/hooks.js",
+     1
+    ]
+   ],
+   "/lohnMonatRezept-DKl9Bi8Y.js": [
+    [
+     "src/modules/lohn/lohnMonatRezept.js",
+     5
+    ]
+   ],
+   "/lohnPforte-BIpsyuh7.js": [
+    [
+     "src/modules/statistik/lohnPforte.js",
+     3
+    ]
+   ],
+   "/lohnSchalter1117b1e-DevFH7jd.js": [
+    [
+     "src/lib/lohnSchalter1117b1e.js",
+     1
+    ]
+   ],
+   "/lohnkosten-CNbqf5dL.js": [
+    [
+     "src/modules/statistik/lohnkosten.js",
+     19
+    ]
+   ],
+   "/lohnsaetze-CUSRIqSw.js": [
+    [
+     "src/lib/lohnsaetze.js",
+     13
+    ],
+    [
+     "src/data/repositories/stammdatenTabellen.js",
+     11
+    ],
+    [
+     "src/lib/recht-gedaechtnis.js",
+     4
+    ],
+    [
+     "src/lib/stammdatenZeilen.js",
+     0
+    ]
+   ],
+   "/lvCockpit-qQLDQ4Ro.js": [
+    [
+     "src/modules/projekte/lvCockpit.js",
+     2
+    ]
+   ],
+   "/maNachtraeglich-C96zhs17.js": [
+    [
+     "src/modules/kraftstoff/maNachtraeglich.js",
+     8
+    ]
+   ],
+   "/managementRepository-zFBHmDRY.js": [
+    [
+     "src/modules/ln/managementRepository.js",
+     60
+    ],
+    [
+     "src/modules/ln/glockenNachEntscheidung.js",
+     1
+    ],
+    [
+     "src/modules/ln/abgelehntSchliesst.js",
+     1
+    ],
+    [
+     "src/modules/ln/eskalationZiel.js",
+     1
+    ]
+   ],
+   "/margeRechnungSchalter-Dqe8ZFfT.js": [
+    [
+     "src/lib/margeRechnungSchalter.js",
+     0
+    ]
+   ],
+   "/material-D_G15I1A.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/material.js",
+     14
+    ]
+   ],
+   "/medizinUrteil-CxPyoSx9.js": [
+    [
+     "src/modules/verwaltung/medizinUrteil.js",
+     11
+    ]
+   ],
+   "/medizinmaske-BfDot2lP.js": [
+    [
+     "src/modules/verwaltung/medizinmaske.js",
+     1
+    ]
+   ],
+   "/miete-CmA9otHR.js": [
+    [
+     "src/modules/material/miete.js",
+     13
+    ]
+   ],
+   "/mindestGrund-BpmQiYz3.js": [
+    [
+     "src/modules/lohn/mindestGrund.js",
+     2
+    ]
+   ],
+   "/mitarbeiter-C6O7wiCp.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/mitarbeiter.js",
+     11
+    ]
+   ],
+   "/mitarbeiter-D1PK5n1t.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/mitarbeiter.jsx",
+     6
+    ]
+   ],
+   "/monatUnlesbar-DxOO3uW0.js": [
+    [
+     "src/modules/abschluss/monatUnlesbar.js",
+     1
+    ]
+   ],
+   "/monatVeraendertSchalter-DRhO5bBj.js": [
+    [
+     "src/modules/abschluss/monatVeraendertSchalter.js",
+     1
+    ]
+   ],
+   "/montageAnsichten-DYgRONAV.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/ZentraleAnsicht.jsx",
+     9
+    ],
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/QuartiereAnsicht.jsx",
+     8
+    ],
+    [
+     "src/modules/planspiel1215/host/montageAnsichten.jsx",
+     1
+    ]
+   ],
+   "/nachfassenRepository-CXvu8Vnz.js": [
+    [
+     "src/lib/antwortzeit.js",
+     6
+    ],
+    [
+     "src/modules/audit/nachfassenRepository.js",
+     5
+    ],
+    [
+     "src/modules/audit/nachfassen.js",
+     4
+    ],
+    [
+     "src/modules/audit/rechte.js",
+     1
+    ]
+   ],
+   "/nachrichtenRepository-DaUHR7Qk.js": [
+    [
+     "src/modules/dispoteam/nachrichtenRepository.js",
+     12
+    ],
+    [
+     "src/modules/dispoteam/dispomsgsGarde.js",
+     5
+    ],
+    [
+     "src/modules/dispoteam/praesenzSpeicher.js",
+     0
+    ],
+    [
+     "src/modules/dispoteam/glockeHintergrund.js",
+     0
+    ]
+   ],
+   "/nachtrag-Bq3zCQ9r.js": [
+    [
+     "src/modules/projekte/nachtrag.js",
+     5
+    ]
+   ],
+   "/nachtragTerrainRepository-BUafZHTG.js": [
+    [
+     "src/modules/projekte/nachtragTerrainRepository.js",
+     6
+    ],
+    [
+     "src/modules/projekte/nachtragTerrain.js",
+     5
+    ]
+   ],
+   "/nachweis-DRMbdnX2.js": [
+    [
+     "docs/v2-1216/quellen/maxalter.gen.json",
+     15
+    ],
+    [
+     "src/modules/v2/ansicht/warum/Warum.jsx",
+     11
+    ],
+    [
+     "src/modules/v2/ansicht/stil.js",
+     9
+    ],
+    [
+     "src/modules/v2/anschluss/QuellenBand.jsx",
+     8
+    ]
+   ],
+   "/netzAusfall-NcaoGBpQ.js": [
+    [
+     "src/lib/netzAusfall.js",
+     1
+    ]
+   ],
+   "/netzSteuerung-D6wSvREA.js": [
+    [
+     "src/lib/zwilling/reglerSimulation.js",
+     59
+    ],
+    [
+     "src/modules/tagesbericht/netzSteuerung.js",
+     13
+    ],
+    [
+     "src/modules/zwillingRegler/selbst/selbst.js",
+     4
+    ],
+    [
+     "src/modules/planspiel1215/gesten/netzSteuerung.js",
+     4
+    ]
+   ],
+   "/nichtkonformitaeten-C_UbOh4S.js": [
+    [
+     "src/lib/audit/nichtkonformitaeten.js",
+     48
+    ],
+    [
+     "src/lib/audit/kennungsTag.js",
+     1
+    ],
+    [
+     "src/lib/audit/nkAbschlussMa.js",
+     1
+    ],
+    [
+     "src/lib/audit/nkMassnahmeMa.js",
+     1
+    ]
+   ],
+   "/nurOriginal-Bt0ezVdz.js": [
+    [
+     "src/lib/dokument/nurOriginal.js",
+     2
+    ]
+   ],
+   "/objekt-d4RAeI0k.js": [
+    [
+     "src/lib/dokument/objekt.js",
+     39
+    ],
+    [
+     "src/lib/dokument/lnNummerKopf1204.js",
+     1
+    ]
+   ],
+   "/original-CmtUeet1.js": [
+    [
+     "/home/user/josan-app/node_modules/pdf-lib/es/api/PDFPage.js",
+     50
+    ],
+    [
+     "/home/user/josan-app/node_modules/pdf-lib/es/api/PDFDocument.js",
+     48
+    ],
+    [
+     "/home/user/josan-app/node_modules/@pdf-lib/upng/UPNG.js",
+     44
+    ],
+    [
+     "/home/user/josan-app/node_modules/pako/lib/zlib/deflate.js",
+     28
+    ]
+   ],
+   "/pdf-Drn07Dnj.js": [
+    [
+     "src/lib/export/pdf.js",
+     13
+    ]
+   ],
+   "/planSenden-B4bbo35r.js": [
+    [
+     "src/modules/einsatzsteuerung/planSenden.js",
+     10
+    ],
+    [
+     "src/modules/einsatzsteuerung/planStille.js",
+     2
+    ],
+    [
+     "src/modules/einsatzsteuerung/kopieNurEigene.js",
+     1
+    ],
+    [
+     "src/modules/einsatzsteuerung/planSendenGespeichert.js",
+     0
+    ]
+   ],
+   "/planTor-U6k2z7NM.js": [
+    [
+     "src/modules/bestaetigung/planTor.js",
+     5
+    ],
+    [
+     "src/modules/bestaetigung/planTorSchalter.js",
+     0
+    ]
+   ],
+   "/planspiel.gen-C-Kk4Gxy.js": [
+    [
+     "src/modules/planspiel1215/host/planspiel.gen.js",
+     4037
+    ]
+   ],
+   "/planung-BN6AvP9A.js": [
+    [
+     "src/data/repositories/planung.js",
+     78
+    ],
+    [
+     "src/lib/planMerge.js",
+     20
+    ],
+    [
+     "src/data/repositories/planFondCas.js",
+     2
+    ],
+    [
+     "src/lib/planAntwortUebernehmen.js",
+     1
+    ]
+   ],
+   "/pont-5bZbuk8y.js": [
+    [
+     "src/lib/vernetzung/pont.gen.js",
+     8
+    ],
+    [
+     "src/lib/vernetzung/pont.js",
+     8
+    ],
+    [
+     "src/lib/vernetzung/pontDomaenen/res.js",
+     7
+    ],
+    [
+     "src/lib/vernetzung/pontDomaenen/plan.js",
+     5
+    ]
+   ],
+   "/postfachAdapter-LiZ-hsb-.js": [
+    [
+     "src/modules/ln/postfachAdapter.js",
+     3
+    ]
+   ],
+   "/profil-BktVW3aP.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/profil/kern.js",
+     14
+    ],
+    [
+     "src/modules/planspiel1215/lesen/innen/profil/index.js",
+     1
+    ],
+    [
+     "src/modules/planspiel1215/lesen/innen/profil/einsatzleiter.js",
+     0
+    ],
+    [
+     "src/modules/planspiel1215/lesen/innen/profil/chefin.js",
+     0
+    ]
+   ],
+   "/profil-WCFLq0rc.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/profil.jsx",
+     10
+    ]
+   ],
+   "/profilVerteilungV2-BQhMZ77A.js": [
+    [
+     "src/modules/tagesbericht/profilVerteilungV2.json",
+     84
+    ]
+   ],
+   "/projekte-B2cGe9hH.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/projekte.js",
+     7
+    ]
+   ],
+   "/pupitre-LZyw6BLN.js": [
+    [
+     "src/modules/planspiel1215/lesen/pupitre.js",
+     9
+    ]
+   ],
+   "/pupitre.gen-Cj5oY7qu.js": [
+    [
+     "src/modules/planspiel1215/lesen/pupitre.gen.json",
+     363
+    ]
+   ],
+   "/pupitreDaten-CM4SPtls.js": [
+    [
+     "src/modules/planspiel1215/host/pupitre/pupitreDaten.js",
+     2
+    ]
+   ],
+   "/purify.es-3W8ASDlD.js": [
+    [
+     "/home/user/josan-app/node_modules/dompurify/dist/purify.es.mjs",
+     80
+    ]
+   ],
+   "/q1Konzept-BAjYXXdH.js": [
+    [
+     "src/modules/zwillingRegler/q1Konzept/q1Konzept.js",
+     16
+    ],
+    [
+     "src/lib/hotfixChiffresLage1215.js",
+     3
+    ],
+    [
+     "src/lib/hotfixChiffres1216.js",
+     1
+    ]
+   ],
+   "/qm-C3jiY2JA.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/qm.js",
+     8
+    ]
+   ],
+   "/qmFreigabe-DhUxGOwz.js": [
+    [
+     "src/modules/projekte/qmFreigabe.js",
+     8
+    ]
+   ],
+   "/quartiere-Eip8fow6.js": [
+    [
+     "src/modules/planspiel1215/lesen/quartiere.js",
+     15
+    ]
+   ],
+   "/quellen-B6__1hdP.js": [
+    [
+     "src/modules/v2/kern/verdikt.js",
+     3
+    ],
+    [
+     "src/modules/v2/anschluss/quellen.js",
+     3
+    ],
+    [
+     "src/modules/v2/kern/vertrag.js",
+     2
+    ],
+    [
+     "src/modules/v2/kern/index.js",
+     0
+    ]
+   ],
+   "/queryClient-C6uKURsq.js": [
+    [
+     "/home/user/josan-app/node_modules/@tanstack/query-core/build/modern/query.js",
+     10
+    ],
+    [
+     "/home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryClient.js",
+     8
+    ],
+    [
+     "/home/user/josan-app/node_modules/@tanstack/query-core/build/modern/utils.js",
+     6
+    ],
+    [
+     "/home/user/josan-app/node_modules/@tanstack/query-core/build/modern/mutation.js",
+     5
+    ]
+   ],
+   "/react-DhntIWOA.js": [
+    [
+     "/home/user/josan-app/node_modules/react/cjs/react.production.js",
+     15
+    ],
+    [
+     "/home/user/josan-app/node_modules/react/index.js",
+     0
+    ]
+   ],
+   "/rechnungBezahlt-efaz25IU.js": [
+    [
+     "src/modules/ln/rechnungBezahlt.js",
+     3
+    ]
+   ],
+   "/rechnungRepository-81pgSNFq.js": [
+    [
+     "src/modules/ln/rechnungRepository.js",
+     16
+    ],
+    [
+     "src/modules/ln/rechnungLnPflicht.js",
+     3
+    ],
+    [
+     "src/modules/ln/lnDokumentAngenommen.js",
+     1
+    ]
+   ],
+   "/rechte-C7E1O7AE.js": [
+    [
+     "src/modules/lohn/rechte.js",
+     2
+    ]
+   ],
+   "/rechte-Cs04IhEh.js": [
+    [
+     "src/lib/rechte.js",
+     13
+    ],
+    [
+     "src/lib/profil-laden.js",
+     1
+    ],
+    [
+     "src/lib/geraete-schluessel.js",
+     1
+    ],
+    [
+     "src/lib/rechteRtWiederLesen.js",
+     0
+    ]
+   ],
+   "/rechteKatalog-C9jsAwIb.js": [
+    [
+     "src/lib/rechteKatalog.js",
+     27
+    ]
+   ],
+   "/rechteSpeicher-DZYx1D5X.js": [
+    [
+     "src/lib/rechteModulKarte.js",
+     6
+    ],
+    [
+     "src/lib/rechteSpeicher.js",
+     6
+    ]
+   ],
+   "/refusVorab1218-DWcAVNMh.js": [
+    [
+     "src/lib/refusVorab1218.js",
+     3
+    ]
+   ],
+   "/registerRepository-1odVECcF.js": [
+    [
+     "src/lib/dokument/register.js",
+     24
+    ],
+    [
+     "src/modules/datencenter/registerRepository.js",
+     20
+    ],
+    [
+     "src/lib/dokument/leser.js",
+     16
+    ],
+    [
+     "src/modules/datencenter/logic.js",
+     15
+    ]
+   ],
+   "/registerSaat-w32QhZXA.js": [
+    [
+     "src/modules/datencenter/registerSaat.js",
+     7
+    ]
+   ],
+   "/repository-89KgHYao.js": [
+    [
+     "src/modules/kraftstoff/repository.js",
+     189
+    ],
+    [
+     "src/modules/kraftstoff/belegTeilannahme.js",
+     10
+    ],
+    [
+     "src/modules/kraftstoff/belegAblehnen.js",
+     8
+    ],
+    [
+     "src/modules/kraftstoff/rueckzahlungAusnahme.js",
+     7
+    ]
+   ],
+   "/repository-B3wRUwue.js": [
+    [
+     "src/modules/verwaltung/repository.js",
+     158
+    ],
+    [
+     "src/modules/zeitbefund/repository.js",
+     56
+    ],
+    [
+     "src/modules/verwaltung/schulungPose.js",
+     8
+    ],
+    [
+     "src/modules/verwaltung/urlaubEinheit.js",
+     7
+    ]
+   ],
+   "/repository-BAW1UZKX.js": [
+    [
+     "src/modules/notifications/repository.js",
+     91
+    ],
+    [
+     "src/lib/zwilling/signalEinmal.js",
+     11
+    ],
+    [
+     "src/modules/notifications/warteschlange.js",
+     7
+    ],
+    [
+     "src/modules/zwillingRegler/ueberall.js",
+     7
+    ]
+   ],
+   "/repository-BLe_g7rD.js": [
+    [
+     "src/modules/fahrgemeinschaft/repository.js",
+     86
+    ],
+    [
+     "src/modules/fahrgemeinschaft/glocken.js",
+     5
+    ],
+    [
+     "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js",
+     4
+    ],
+    [
+     "src/modules/fahrgemeinschaft/fgTueren1111.js",
+     4
+    ]
+   ],
+   "/repository-BMVwLbv9.js": [
+    [
+     "src/modules/abwesenheit/repository.js",
+     24
+    ],
+    [
+     "src/modules/gemeinsam/LinienIcon.jsx",
+     19
+    ],
+    [
+     "src/modules/abwesenheit/gespraechTermin.js",
+     9
+    ],
+    [
+     "src/modules/gemeinsam/JosanWahl.jsx",
+     8
+    ]
+   ],
+   "/repository-BRaavhhF.js": [
+    [
+     "src/modules/todo/repository.js",
+     7
+    ],
+    [
+     "src/modules/todo/serverErinnerung.js",
+     2
+    ]
+   ],
+   "/repository-BnG_0eiK.js": [
+    [
+     "src/modules/dateien/repository.js",
+     19
+    ]
+   ],
+   "/repository-CEiFt4l82.js": [
+    [
+     "src/modules/ln/repository.js",
+     14
+    ],
+    [
+     "src/lib/dokument/nurPdf.js",
+     3
+    ],
+    [
+     "src/modules/ln/lnMonatSperre.js",
+     1
+    ]
+   ],
+   "/repository-COu8mH6W2.js": [
+    [
+     "src/modules/koordination/repository.js",
+     62
+    ],
+    [
+     "src/modules/todo/aufgabe.js",
+     13
+    ],
+    [
+     "src/modules/koordination/faktenVerlauf.js",
+     2
+    ],
+    [
+     "src/modules/notifications/zielAdresseNotif.js",
+     2
+    ]
+   ],
+   "/repository-CTrgQT3o.js": [
+    [
+     "src/modules/chat/repository.js",
+     52
+    ],
+    [
+     "src/modules/chat/bearbeitungGlocke.js",
+     3
+    ],
+    [
+     "src/modules/chat/nachAbschluss.js",
+     2
+    ],
+    [
+     "src/modules/chat/faktFaden.js",
+     2
+    ]
+   ],
+   "/repository-CVHQzgOZ.js": [
+    [
+     "src/modules/statistik/repository.js",
+     36
+    ]
+   ],
+   "/repository-CiF_2b93.js": [
+    [
+     "src/modules/unterkunft/repository.js",
+     104
+    ],
+    [
+     "src/modules/unterkunft/monatsTore.js",
+     20
+    ],
+    [
+     "src/modules/unterkunft/planSammel.js",
+     4
+    ],
+    [
+     "src/modules/unterkunft/pruefung.js",
+     2
+    ]
+   ],
+   "/repository-DM4xqN7b.js": [
+    [
+     "src/lib/ketten/repository.js",
+     50
+    ],
+    [
+     "src/lib/ketten/planErsatz.js",
+     7
+    ]
+   ],
+   "/repository-DQjRUfEr.js": [
+    [
+     "src/modules/projekte/repository.js",
+     45
+    ],
+    [
+     "src/lib/akte.js",
+     7
+    ],
+    [
+     "src/modules/projekte/nachtragAutor.js",
+     2
+    ],
+    [
+     "src/modules/projekte/nachtragNummer.js",
+     1
+    ]
+   ],
+   "/repository-DoH_6xwG.js": [
+    [
+     "src/modules/bautagebuch/repository.js",
+     6
+    ]
+   ],
+   "/repository-IM7IbPXI.js": [
+    [
+     "src/modules/notation/repository.js",
+     36
+    ],
+    [
+     "src/modules/notation/antwortIdentitaet.js",
+     1
+    ]
+   ],
+   "/repository-IVmLLBt5.js": [
+    [
+     "src/modules/dokumentation/repository.js",
+     84
+    ],
+    [
+     "src/modules/dokumentation/buecher/einsatzleitung.js",
+     34
+    ],
+    [
+     "src/modules/dokumentation/logic.js",
+     22
+    ],
+    [
+     "src/modules/dokumentation/buecher/kraftstoff.js",
+     19
+    ]
+   ],
+   "/repository-VWeR1gay.js": [
+    [
+     "src/modules/antraege/repository.js",
+     52
+    ],
+    [
+     "src/modules/antraege/tauschPruefung1213.js",
+     9
+    ],
+    [
+     "src/modules/antraege/demoSonstige.js",
+     2
+    ],
+    [
+     "src/modules/antraege/lohnAuditFix1208.js",
+     2
+    ]
+   ],
+   "/repository-Xcf1-Tir.js": [
+    [
+     "src/modules/fuhrpark/repository.js",
+     80
+    ],
+    [
+     "src/modules/fuhrpark/josanFormular.js",
+     7
+    ],
+    [
+     "src/lib/umzug/d5Zeilen.js",
+     5
+    ],
+    [
+     "src/modules/fuhrpark/bussgeld.js",
+     5
+    ]
+   ],
+   "/repository-YEbiS5VZ.js": [
+    [
+     "src/modules/anschlaege/repository.js",
+     14
+    ],
+    [
+     "src/modules/anschlaege/logic.js",
+     5
+    ],
+    [
+     "src/modules/anschlaege/versionSigniert.js",
+     1
+    ]
+   ],
+   "/repository-YJvwx0Bf2.js": [
+    [
+     "src/modules/lohn/repository.js",
+     37
+    ],
+    [
+     "src/modules/lohn/konditionen.js",
+     16
+    ],
+    [
+     "src/modules/lohn/pruefassistent.js",
+     3
+    ]
+   ],
+   "/repository-YMdYnIhS.js": [
+    [
+     "src/modules/material/repository.js",
+     158
+    ],
+    [
+     "src/modules/material/rueckgabeTuer.js",
+     10
+    ],
+    [
+     "src/modules/material/nichterhalten.js",
+     8
+    ],
+    [
+     "src/modules/material/schreibZeile.js",
+     7
+    ]
+   ],
+   "/repository-aaCEenXc.js": [
+    [
+     "src/modules/bestaetigung/repository.js",
+     45
+    ],
+    [
+     "src/modules/bestaetigung/conf2RejeuTor.js",
+     6
+    ],
+    [
+     "src/lib/schichtSpeicher.js",
+     5
+    ],
+    [
+     "src/modules/bestaetigung/absenz.js",
+     5
+    ]
+   ],
+   "/repository-coRMSN5g.js": [
+    [
+     "src/lib/backup.js",
+     14
+    ],
+    [
+     "src/modules/abschluss/repository.js",
+     12
+    ],
+    [
+     "src/modules/dateien/lohnexport.js",
+     9
+    ],
+    [
+     "src/lib/sperrLesung.js",
+     2
+    ]
+   ],
+   "/repository-ze-9TSLV.js": [
+    [
+     "src/modules/durchfuehrung/repository.js",
+     21
+    ],
+    [
+     "src/modules/durchfuehrung/abschluss.js",
+     2
+    ],
+    [
+     "src/modules/durchfuehrung/krankZurueck.js",
+     2
+    ],
+    [
+     "src/modules/durchfuehrung/planTor.js",
+     2
+    ]
+   ],
+   "/roles-BdQ3iFU-.js": [
+    [
+     "src/lib/roles.js",
+     28
+    ],
+    [
+     "src/lib/lohnKontoProfile.js",
+     1
+    ],
+    [
+     "src/lib/ansichtenGedaechtnis.js",
+     0
+    ]
+   ],
+   "/rolldown-runtime-QTnfLwEv.js": [
+    [
+     "\u0000rolldown/runtime.js",
+     1
+    ]
+   ],
+   "/sammler-2ssULej1.js": [
+    [
+     "src/modules/statistik/sammler.js",
+     32
+    ]
+   ],
+   "/schalter-B8cUjgWf.js": [
+    [
+     "src/modules/tagesbericht/repository.js",
+     34
+    ],
+    [
+     "src/modules/gemeinsam/zentralen.js",
+     11
+    ],
+    [
+     "src/modules/zwillingRegler/laden.js",
+     3
+    ],
+    [
+     "src/lib/navOrdnungPremium1214.js",
+     2
+    ]
+   ],
+   "/schalter-BSLzhrJp.js": [
+    [
+     "src/modules/planspiel1215/host/schalter.js",
+     3
+    ]
+   ],
+   "/schalter-DoZZIR7V.js": [
+    [
+     "src/modules/zwillingRegler/freigabe1216.js",
+     3
+    ],
+    [
+     "src/modules/zwillingRegler/messung/schalter.js",
+     0
+    ]
+   ],
+   "/schalter-DsObnm0q.js": [
+    [
+     "src/modules/zwillingRegler/q2/schalter.js",
+     0
+    ]
+   ],
+   "/schalterKarte-Tp3_Eygj.js": [
+    [
+     "src/lib/schalterKarte.js",
+     1
+    ]
+   ],
+   "/schalterManifest-CaynfuO3.js": [
+    [
+     "src/modules/zwillingRegler/messung/schalterManifest.json",
+     2
+    ]
+   ],
+   "/scheinTitel-COIuBsMW.js": [
+    [
+     "src/modules/unterkunft/logic.js",
+     35
+    ],
+    [
+     "src/modules/verwaltung/sipo425.js",
+     5
+    ],
+    [
+     "src/modules/verwaltung/pflichtAusnahme.js",
+     2
+    ],
+    [
+     "src/modules/verwaltung/bestandsschutzErneuerung.js",
+     1
+    ]
+   ],
+   "/schreibZeile-D-Oo3xbe.js": [
+    [
+     "src/lib/schreibZeile.js",
+     6
+    ]
+   ],
+   "/sentinelle-C9ce2skG.js": [
+    [
+     "src/lib/sentinelle.js",
+     3
+    ],
+    [
+     "src/lib/planbarkeitMelder.js",
+     0
+    ]
+   ],
+   "/serverNummer-DjimqnnC.js": [
+    [
+     "src/lib/serverNummer.js",
+     3
+    ]
+   ],
+   "/sicht-Dyd8u0bd.js": [
+    [
+     "src/modules/v2/anschluss/sicht.js",
+     8
+    ]
+   ],
+   "/signalPlan-RiTT0c5S.js": [
+    [
+     "src/modules/signale1216/signalPlan.js",
+     52
+    ]
+   ],
+   "/signale-BJaOwUXS.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/signale.js",
+     8
+    ],
+    [
+     "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js",
+     5
+    ]
+   ],
+   "/signaleTor-BbvAN1tO.js": [
+    [
+     "src/modules/v2/propagation/ereignisse.js",
+     10
+    ],
+    [
+     "src/modules/v2/anschluss/marken.js",
+     1
+    ],
+    [
+     "src/modules/v2/propagation/l2.js",
+     0
+    ],
+    [
+     "src/modules/v2/propagation/r10.js",
+     0
+    ]
+   ],
+   "/sitzungsPoll-BdJnymBC.js": [
+    [
+     "src/data/sitzungsPoll.js",
+     3
+    ]
+   ],
+   "/sollBesetzung-BxvRCWoR.js": [
+    [
+     "src/lib/tagMarken.js",
+     4
+    ],
+    [
+     "src/modules/abwesenheit/regeln.js",
+     1
+    ],
+    [
+     "src/lib/sollBesetzung.js",
+     1
+    ]
+   ],
+   "/sonderfall-DCYy1wH8.js": [
+    [
+     "src/modules/lohn/sonderfall.js",
+     4
+    ]
+   ],
+   "/spaet-DG2UbePC.js": [
+    [
+     "src/modules/planspiel1215/lesen/geschichten.js",
+     47
+    ],
+    [
+     "src/modules/planspiel1215/lesen/regelkreis.js",
+     29
+    ],
+    [
+     "src/lib/zwilling/katalogModelle.gen.json",
+     25
+    ],
+    [
+     "src/modules/planspiel1215/lesen/laeuft.js",
+     20
+    ]
+   ],
+   "/stammdatenRueckleser-CbllmEfl.js": [
+    [
+     "src/modules/lohn/stammdatenRueckleser.js",
+     2
+    ]
+   ],
+   "/stand-s92lMlKf.js": [
+    [
+     "src/modules/zwillingRegler/stand.js",
+     5
+    ]
+   ],
+   "/stichtag-DUn1UMJn.js": [
+    [
+     "src/modules/notifications/stichtag.js",
+     0
+    ]
+   ],
+   "/storage-Ck1gcDJh.js": [
+    [
+     "src/lib/storage.js",
+     144
+    ],
+    [
+     "src/data/kvLeseQuellen.js",
+     26
+    ],
+    [
+     "src/data/quellenRegister.js",
+     25
+    ],
+    [
+     "src/data/backendFlag.js",
+     19
+    ]
+   ],
+   "/stufe-Cfey6mjZ.js": [
+    [
+     "src/lib/vernetzung/stufe.js",
+     5
+    ]
+   ],
+   "/stundenKette-uHT-4dH-.js": [
+    [
+     "src/modules/zwillingRegler/stundenKette.js",
+     15
+    ],
+    [
+     "src/lib/kohaerenz1216.js",
+     6
+    ],
+    [
+     "src/modules/zwillingRegler/leitstand/stundenEinmalSchalter.js",
+     0
+    ]
+   ],
+   "/supabase-C_VahcyE.js": [
+    [
+     "/home/user/josan-app/node_modules/@supabase/auth-js/dist/module/GoTrueClient.js",
+     192
+    ],
+    [
+     "/home/user/josan-app/node_modules/@supabase/postgrest-js/dist/index.mjs",
+     103
+    ],
+    [
+     "/home/user/josan-app/node_modules/@supabase/storage-js/dist/index.mjs",
+     102
+    ],
+    [
+     "/home/user/josan-app/node_modules/@supabase/phoenix/priv/static/phoenix.mjs",
+     48
+    ]
+   ],
+   "/timeline-CiSh4en4.js": [
+    [
+     "src/modules/antraege/timeline.js",
+     13
+    ],
+    [
+     "src/modules/gemeinsam/statusWort.js",
+     5
+    ]
+   ],
+   "/torwache-DhSexDlz.js": [
+    [
+     "src/lib/torwache.js",
+     3
+    ]
+   ],
+   "/trackerEinstellungen-DBaxrLMq.js": [
+    [
+     "src/modules/projekte/trackerEinstellungen.js",
+     1
+    ]
+   ],
+   "/trackerStatus-DRLyxPyZ.js": [
+    [
+     "src/modules/projekte/trackerStatus.js",
+     4
+    ]
+   ],
+   "/typeof-B5XbjTb1.js": [
+    [
+     "/home/user/josan-app/node_modules/@babel/runtime/helpers/esm/typeof.js",
+     0
+    ]
+   ],
+   "/umzugU3Zeilen-DPzpS5ic.js": [
+    [
+     "src/lib/umzugU3Zeilen.js",
+     4
+    ]
+   ],
+   "/unterkunft-voeh4OQ4.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/unterkunft.js",
+     5
+    ]
+   ],
+   "/urlaubHalbtag-hDyBd4Dg.js": [
+    [
+     "src/modules/abwesenheit/luSchalter.js",
+     1
+    ],
+    [
+     "src/modules/verwaltung/urlaubHalbtag.js",
+     1
+    ]
+   ],
+   "/urlaubSaisieFest-ChXlnMa4.js": [
+    [
+     "src/modules/verwaltung/urlaubSaisieFest.js",
+     1
+    ]
+   ],
+   "/useQuery-CnUZd7Vc.js": [
+    [
+     "/home/user/josan-app/node_modules/@tanstack/query-core/build/modern/queryObserver.js",
+     14
+    ],
+    [
+     "/home/user/josan-app/node_modules/@tanstack/react-query/build/modern/useBaseQuery.js",
+     2
+    ],
+    [
+     "/home/user/josan-app/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js",
+     1
+    ],
+    [
+     "/home/user/josan-app/node_modules/@tanstack/react-query/build/modern/errorBoundaryUtils.js",
+     1
+    ]
+   ],
+   "/variante-BhKouD4M.js": [
+    [
+     "src/lib/zwilling/variante.js",
+     6
+    ]
+   ],
+   "/verlauf-1Ifxxo3Z.js": [
+    [
+     "src/lib/verlauf.js",
+     46
+    ],
+    [
+     "src/lib/verlaufTabelle.js",
+     15
+    ],
+    [
+     "src/lib/verlaufArchivTabelle.js",
+     2
+    ],
+    [
+     "src/lib/verlaufGanzAus.js",
+     0
+    ]
+   ],
+   "/versionenArchiv-BjqUGCPd.js": [
+    [
+     "src/lib/dokument/versionenArchiv.js",
+     10
+    ]
+   ],
+   "/vertrag-B9sIFGDp.js": [
+    [
+     "src/lib/lnOptimierung.js",
+     15
+    ],
+    [
+     "src/lib/vertrag.js",
+     8
+    ],
+    [
+     "src/lib/lnAbgleich.js",
+     6
+    ],
+    [
+     "src/lib/lohnEinstellungenWirkung.js",
+     2
+    ]
+   ],
+   "/vertragsKontingent-Ckx4Fj5N.js": [
+    [
+     "src/lib/planung/vertragsKontingent.js",
+     14
+    ],
+    [
+     "src/modules/lohn/vertragsWochen.js",
+     2
+    ]
+   ],
+   "/verwaltung-C_5ZdoDB.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/verwaltung.js",
+     5
+    ]
+   ],
+   "/vorschlagLauf-CWTThh4K.js": [
+    [
+     "src/lib/dokument/vorschlaege.js",
+     9
+    ],
+    [
+     "src/modules/datencenter/vorschlagLauf.js",
+     2
+    ]
+   ],
+   "/winansi-BNKJf5RW.js": [
+    [
+     "src/lib/logo.js",
+     28
+    ],
+    [
+     "src/lib/export/winansi.js",
+     3
+    ]
+   ],
+   "/wirkung-ClukxFiu.js": [
+    [
+     "src/modules/abwesenheit/urlaubFeiertageQuelle.js",
+     1
+    ],
+    [
+     "src/modules/abwesenheit/wirkung.js",
+     1
+    ],
+    [
+     "src/modules/abwesenheit/urlaubGenehmigung.js",
+     0
+    ]
+   ],
+   "/wirtschaft-BYkIfCii.js": [
+    [
+     "src/modules/statistik/wirtschaft.js",
+     6
+    ]
+   ],
+   "/woche-CB-Se1mH.js": [
+    [
+     "src/lib/woche.js",
+     47
+    ],
+    [
+     "src/lib/lnwVordruck.js",
+     20
+    ],
+    [
+     "src/lib/lnwMaterial.js",
+     12
+    ],
+    [
+     "src/lib/nachweis.js",
+     12
+    ]
+   ],
+   "/wochePruefen-D4U7ZgSz.js": [
+    [
+     "src/lib/zwilling/machbarkeit.js",
+     38
+    ],
+    [
+     "src/lib/zwilling/paar1215.js",
+     11
+    ],
+    [
+     "src/modules/einsatzsteuerung/wochePruefen.js",
+     7
+    ],
+    [
+     "src/lib/hotfixRuheWochengrenze1215.js",
+     6
+    ]
+   ],
+   "/wochenEintrag-Bhnw4jCb.js": [
+    [
+     "src/lib/wochenEintrag.js",
+     3
+    ]
+   ],
+   "/wochenplan-DvlUlLfi.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/wochenplan.js",
+     8
+    ]
+   ],
+   "/wochenplan-iJi4ux9h.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/ansicht/wochenplan.jsx",
+     6
+    ]
+   ],
+   "/zeilenListeTuer-BSCfCi5U.js": [
+    [
+     "src/lib/zeilenListeTuer.js",
+     8
+    ]
+   ],
+   "/zeit-JIC2naZy.js": [
+    [
+     "src/modules/v2/kern/zeit.js",
+     6
+    ]
+   ],
+   "/zeitbefundLnRegel1214-DlpZWUhR.js": [
+    [
+     "src/modules/ln/zeitbefundLnRegel1214.js",
+     2
+    ]
+   ],
+   "/zentrale--Az090MC.js": [
+    [
+     "src/modules/planspiel1215/lesen/zentrale.js",
+     10
+    ]
+   ],
+   "/zf06Leser-D7EWVmjT.js": [
+    [
+     "src/modules/zeitbefund/zf06Leser.js",
+     1
+    ]
+   ],
+   "/zielgespraechTermin-CFUUrwUP.js": [
+    [
+     "src/modules/tagesbericht/zielgespraechTermin.js",
+     2
+    ]
+   ],
+   "/zip-DxOMH5b4.js": [
+    [
+     "src/modules/dokumentation/zip.js",
+     6
+    ]
+   ],
+   "/zuordnung.gen-Bb3SGUH3.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+     249
+    ]
+   ],
+   "/zurueckGlocke-BbvvLFQm.js": [
+    [
+     "src/modules/bestaetigung/zurueckGlocke.js",
+     3
+    ],
+    [
+     "src/modules/rueckgaengig/wiederMelden.js",
+     1
+    ]
+   ],
+   "/zustand-DnhY6XYV.js": [
+    [
+     "src/modules/zwillingZustand/zustand.js",
+     7
+    ],
+    [
+     "src/modules/zwillingZustand/objektSchluessel1213.js",
+     2
+    ],
+    [
+     "src/modules/zwillingRegler/conceptReste/objekte.js",
+     1
+    ],
+    [
+     "src/modules/zwillingRegler/conceptReste/schalter.js",
+     0
+    ]
+   ],
+   "/zwilling-gO3BLUyS.js": [
+    [
+     "src/modules/planspiel1215/lesen/innen/zwilling.js",
+     6
+    ]
+   ]
+  },
+  "gesten": [
+   {
+    "name": "Reiter Planspiel → Pult",
+    "ms": 21181,
+    "js_ko": 1645,
+    "js_dateien": 179,
+    "js_groesste": [
+     [
+      "/lauf-4MHwANI1.js",
+      160.6
+     ],
+     [
+      "/ablaeufeV2_1216.gen-BrYRUTIg.js",
+      139.7
+     ],
+     [
+      "/_innen-D77Jy0Lz.js",
+      82.9
+     ],
+     [
+      "/spaet-DG2UbePC.js",
+      79.3
+     ],
+     [
+      "/repository-IVmLLBt5.js",
+      56.1
+     ]
+    ]
+   }
+  ],
+  "doppelt": {
+   "anfragen": [],
+   "daten": []
+  },
+  "fehler": [],
+  "dom_angezeigt": "5dc0eba2:622",
+  "dom_ende": "f938d8a8:46042"
+ }
+]
