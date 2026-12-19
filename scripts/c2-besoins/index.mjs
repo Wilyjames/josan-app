@@ -42,7 +42,7 @@ export const TETES = [
   { id: "nb", branche: "reprise/pose-1218-n-essai", fixe: "18ee6e1b94", nom: "n @18ee6e1b94 (chaîne I130)" },
   { id: "nd", branche: "reprise/pose-1218-n-essai", fixe: "87de432854", nom: "n @87de432854 (I130 suite)" },
   { id: "nc", branche: "reprise/pose-1218-n-essai", fixe: "492ef8c0d9", nom: "n @492ef8c0d9 (I130c)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "ca52029794", nom: "n @ca52029794 (tête du jour, I130d ; patchs faits sur 39748265ab)" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "305bf78b0c", nom: "n @305bf78b0c (tête du jour, I130d ; patchs faits sur 39748265ab)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 

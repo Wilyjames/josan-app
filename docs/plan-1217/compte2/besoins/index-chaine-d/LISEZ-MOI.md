@@ -95,3 +95,14 @@ de banc déjà présent sur la tête), 0 hôte réel.
   `src/lib/maNurId1219.js` de leur branche, hors tête → `avant: c2-seul-ma-nur-id-1219` dans l'index.
 - I145c/02 (bus, bc9cdfc353) : vide GEMELDET_KRISE ; seulement avec la feuille `<ZugangC1Stil />` de V2Krise (zr-01), absente de
   la tête (grep = 0).
+
+## 8. Dernière tête (la tête a encore bougé : 1173fb4080 → c551ec33fe → ca52029794 → 305bf78b0c)
+
+- **rn-02e** (sur c551ec33fe, remplace rn-02d) : C1 a ajouté 650000/660000/670000 (AUDIT-SELBST 8bcd67b81f) sur la même ligne NACH de
+  vertretung-pglite ; même contenu, contexte refait. vertretung 24/24, erinnerung-506301 11/11, g6 10/10 (UTC, Berlin).
+- **eg-02** (sur ca52029794) : ergebnis-1218 ① rouge sur la TÊTE NUE (4/5) — 5ᵉ banc importeur `kopie-stand-null-1219`
+  (HOTFIX7 3d928b362c). ZONE ergebnis : texte du patch ; 5/5 sur la tête nue ET sur l'arbre final.
+- Chaîne finale sur **305bf78b0c** : **0 conflit** (arbre 2 @ d4c902311d). Bancs, chacun seul, UTC = Berlin : keine-paie 474/474,
+  vertretung 24/24, wortlaut-532-stammdaten-fiche 17/17, audit12 16/16, zeit-audit13 10/10, pruefen 8/8, fristen 11/11, ergebnis 5/5,
+  erinnerung-506301 11/11. Build factice : code 0, 200 fichiers, 169 assets, hôtes faux.supabase.co + bank.supabase.co (faux de banc).
+  Les autres bancs du §6 (kern, g6, montages, maxalter, kreuz, dossier-r6, huelle-ohne-pont, geteilt-mz) : verts sur ca52029794.
