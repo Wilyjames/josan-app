@@ -142,5 +142,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 128 | dossier-a63-garde-1219 (A63 : nichtBuero suit zwillingBuero sous fix:v2_dossier_garde_1219, F50 inchangée AUS) | df327dbc57 | DOSSIER | a63 9/9 + voisins verts |
 | 129 | planspiel-v2-1218 lot ③ (intérieur d'Ablauf, planspiel:ablauf_innen_1218 AUS, lecture seule) | d7ee63beb5 | PLANSPIEL | 30/30 UTC+Berlin, sécu 9/9, build 0 hôte |
 | 130 | quellen-a61-n-1219 (= #121 A61 résolu avec #107 sur SignalMarken:15 + zeit.test V2_HOSTS 4af95a1f8d) — REMPLACE #121 ff1328994c | 1eac85cb73 | QUELLEN | zeit 33/33, app-tor 4/4, keine-paie 422/423 (zweiterStand) |
+| 131 | raccord-buero-listen-1219 n°25 A52(b) (Vertretungsplan + Fristen dans appStand/v2Lage, concept:v2_buero_listen_1219 AUS, sans migration) | a96ee906bb | RACCORD | 4/4 pglite UTC+Berlin, voisins verts, build 0 hôte |
+| 132 | p-liste-1218 (bancs H6 Liste, câblage déjà dans l'essai) | d7b74cd00e | P | banc seul |
 | À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 9d2b630041 (altWeg1217, 21 conflits) → C | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
