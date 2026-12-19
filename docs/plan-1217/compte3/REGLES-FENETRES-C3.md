@@ -99,3 +99,31 @@ Tu écris en français simple. L'app est en allemand.
 ## 13:27Z — ATTRAPE AUSSI SANS --config (constat K-TRAIN + A6)
 - Des bancs importent eux-mêmes scripts/paie-attrappe/* (ex. dossier-warum-parcours-1219-chromium : buendeln → vite-plugin.mjs → noms.mjs). Ils tombent sous la règle 13:13Z, même sans --config : NON PROUVÉ, retirés de la suite.
 - Avant de lancer un banc : `git grep -l 'paie-attrappe' -- <le banc>` ; s'il sort → ne pas lancer.
+
+## 13:58Z — BANCS QUI LANCENT EUX-MÊMES UN SCRIPT INTERDIT (constat K-ROUGES-C-SUITE)
+- Des bancs lancent eux-mêmes `messung-schalter-manifest --pruefen` ou `zwilling-fichen-index --pruefen` (ex. chiffres-einsatz, einsatz-ruhig, gewohnheit-ruhig, hotfix-wochenplan, uhrzeit-lesen 1215). Ils sont interdits comme les scripts (règle 12:00Z).
+- Avant de lancer un banc : `git grep -nE 'messung-schalter-manifest|zwilling-fichen-index|pruefen\.mjs.*--alle|welt\.mjs|paie-attrappe' -- <banc>` doit être vide. Sinon : NON PROUVÉ, non lancé.
+
+## 14:17Z — ordre n°27 de COORD2 : garde paie élargie (reprise/c-paie-scripts-1219e @2c01fd6ff6)
+- Dans 2c01fd6ff6, /lohn/i porte sur le CHEMIN ENTIER partout : wache, gardeFs, gardeFsStreng, gardeKind, indexBauen, hooks, noms.mjs, graphe.mjs. Exceptions par chemin exact : les 2 de la règle 13:18Z.
+- `zwilling-fichen-index.mjs` et `messung-schalter-manifest.mjs` sont AUTORISÉS dans CETTE version SEULEMENT : sur 2c01fd6ff6 ou une branche qui la contient (`git merge-base --is-ancestor 2c01fd6ff6 HEAD`), et sous le surveillant de cette version. Ailleurs, ils restent interdits, et le grep de la règle 13:58Z s'applique toujours.
+- Toujours interdits : `scripts/lib/paie-pfad.mjs` (18 outils), `localize-dates.cjs`, `welt.mjs`, `pruefen.mjs --alle`.
+- fichenIndex et schalterManifest : quand la branche contient 2c01fd6ff6, on les régénère avec ces scripts (commit à part, --pruefen vert) au lieu de faire « l'union à la main ». Sinon, rien ne change : « à régénérer (scripts C) ».
+- Nouveaux NON PROUVÉ (paie) : sicht-1218 l.245, v10.be-sitzung ④, seiten-abdeckung, l8-v2-austritt, c50-urlaubsabgeltung.
+
+## 14:20Z — build factice : grep des hôtes et comparaison de dist
+- Les morceaux de dist issus des fichiers paie sans « lohn » dans leur nom (AbwesenheitenView, vertretungQuelle, lohnPruefung, maLohnSicht, woche) ne doivent être ni lus ni comparés octet pour octet. Exclusions obligatoires : `--exclude='*[lL][oO][hH][nN]*' --exclude='AbwesenheitenView*' --exclude='vertretungQuelle*' --exclude='maLohnSicht*' --exclude='woche*'`. Pour ces morceaux, on compare seulement le nom et la taille. (Constaté par K-MZ-CHUNKS : la commande commune les lisait, sans rien afficher.)
+
+## 14:36Z — complément de l'ordre n°27 (COORD2 14:28Z / 14:35Z)
+- La tête FINALE de la garde paie est reprise/c-paie-scripts-1219e @41fac37b44. Les scripts autorisés (zwilling-fichen-index, messung-schalter-manifest, paie-pfad.mjs, localize-dates.cjs) le sont SEULEMENT sur une branche qui contient 41fac37b44, ou dans l'essai de552e4534 ou plus récent quand COORD2 l'indique, et sous le surveillant de cette version.
+- **welt.mjs reste INTERDIT** (NON PROUVÉ), tout comme `pruefen.mjs --alle`.
+- Ailleurs, rien ne change : les règles 13:58Z et 14:17Z s'appliquent.
+- La liste complète des NON PROUVÉ de C2 est dans docs/plan-1217/etat/C2-ETAT-1219e.md, sur reprise/c-paie-scripts-1219e.
+
+## 14:49Z — ordre n°29 : commande du build factice (elle REMPLACE celle de 14:20Z)
+```
+X="--exclude=*[lL][oO][hH][nN]* --exclude=*[aA]bwesenheit* --exclude=*[vV]ertretungQuelle* --exclude=*[wW]oche*"
+grep -rhoE 'https://[a-z]{20}\.supabase\.co' $X dist | sort -u | wc -l   # = 0
+grep -rlE '\(\?<[=!]' $X dist | wc -l                                  # = 0
+```
+Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pour eux, on compare seulement le nom et la taille.

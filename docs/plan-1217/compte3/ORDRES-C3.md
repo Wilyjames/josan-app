@@ -239,3 +239,34 @@ Rapport par banc dans MESSAGES-C3.
 
 ## 13:46Z 19.12 — complément ordre n°22 (K-PLANSPIEL-SAEUBERN)
 - Reprendre le WIP de P : reprise/p-saeubern-spaet-1219 @1cf5968ca9 (base prod 1aa1542ff2), relais docs/plan-1217/relais/P-SAEUBERN-SPAET-1219.md. Cause prouvée : lesen/fiche.js l.64/l.405 → ficheSaeubern 550 ms CPU au boot (×4). Reste : mesure d ouverture Planspiel AUS/AN, banc AUS=octet / AN=deep-equal, fiche, fichenIndex = union À LA MAIN (pas de script), bancs sous wache stricte UTC+Berlin, build factice, PRÊT. Base PROD → hotfix prod.
+
+## 14:16Z 19.12 — lot_fini refait par COORD2 (BESOIN 14:00Z)
+- team-ecran 0a26dc30e9 : CONTROLE-OK. croisement-r6-r8 1f42ff187d : CONTROLE-OK (migrations 683100, 691900). rouges-essai-b f6554d4474 : CONTROLE-OK (13:46Z). croisement-r48-team-v2 25ea481bd2 : REFUS = sha périmé (branche avancée, fa126027cb) → A8 relance lot_fini sur son nouveau sha.
+- Hotfix prod c3/planspiel-saeubern-prod-1219 @225123b4ff : reçu ; déployé APRÈS le hotfix vitesse de P (même zone Planspiel), je fusionne moi-même.
+
+## 14:23Z 19.12 — ordre n°27 : GARDE PAIE ÉLARGIE (C2) — scripts de nouveau AUTORISÉS dans leur version corrigée
+- reprise/c-paie-scripts-1219e @2c01fd6ff6 : /lohn/i sur le CHEMIN ENTIER (wache, gardeFs, gardeFsStreng, gardeKind, indexBauen, hooks, noms.mjs, graphe.mjs) ; exceptions par chemin exact (digitalOhneDokument.js, signalOhneAblauf.js).
+- **zwilling-fichen-index.mjs et messung-schalter-manifest.mjs de CETTE version** régénèrent sans ouvrir la paie (instantanés renouvelés par scripts/c2-paie/*-sperre-erneuern.mjs). Ils redeviennent AUTORISÉS, **seulement depuis 2c01fd6ff6 ou une branche qui la contient, et sous le surveillant de cette version**. Toute version plus ancienne reste interdite.
+- **K-TRAIN** : dès que B2 a posé 2c01fd6ff6 dans l essai, fusionne l essai dans ton train, puis régénère UNE fois fichenIndex.json et schalterManifest.json par ces scripts (commit à part, --pruefen vert). Tous les lots ensuite : régénérer par ces scripts au lieu de « union à la main ».
+- Encore étroits (C2 étape 3b) : scripts/lib/paie-pfad.mjs (18 outils), localize-dates.cjs, welt.mjs → ne pas les lancer d ici là.
+- Nouveaux NON PROUVÉ (paie) : sicht-1218 l.245, v10.be-sitzung ④, seiten-abdeckung (pas de régénération du registre Master), l8-v2-austritt, c50-urlaubsabgeltung.
+
+## 14:25Z 19.12 — ordre n°28 : 4 rouges RÉELS de l essai (bouchon levé)
+Essai 662168f863 (B2). Ces bancs ne se chargeaient pas (« not iterable ») et tournent maintenant : à corriger par leur propriétaire (Sonnet, base essai), sans rien affaiblir :
+- dossier-audit-1219 ④ (MaHeute.jsx : ligne `const n = tage.reduce… ohneId` attendue dans le diff AUS — sans doute la fusion de la prod) ;
+- wortlaut-374 (2 : reading titles/days undefined) ; t04-porte-kraftstoff (1) ; t33-ein-kapitel (2).
+Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen, wortlaut-477-migrationen, w4-kv-eigen-adapter, st12b-schalter-schluessel, s01-quellen-register → K-ROUGES-GARDE (filtre par nom ou NON PROUVÉ).
+
+## 14:28Z 19.12 — complément ordre n°27
+- Tête FINALE de la garde paie : reprise/c-paie-scripts-1219e @41fac37b44 (+ registre.mjs, scripts/lib/paie-pfad.mjs, localize-dates.cjs en règle large ; gate-sweep renouvelé ; 9 bancs lohn remis à l état d origine par git). Les scripts AUTORISÉS le sont depuis CETTE version. paie-pfad.mjs et localize-dates.cjs ne sont plus interdits dans cette version. welt.mjs reste refusé (NON PROUVÉ).
+- C2 a fini (archivée). Liste NON PROUVÉ complète : docs/plan-1217/etat/C2-ETAT-1219e.md sur cette branche.
+
+## 14:35Z 19.12 — essai de552e4534 (B2)
+- Essai = garde paie C2 (248e1d574f, + 41fac37b44 en cours) + fichenIndex (1696 clés) et schalterManifest (1280) RÉGÉNÉRÉS par les scripts corrigés, --pruefen vert, 0 paie. **K-TRAIN** : fusionne de552e4534 (ou plus récent) dans le train-essai 4, prends la version ESSAI des deux registres puis régénère-les par les scripts de cette version ; ensuite TRAIN-PRÊT ESSAI 4.
+- Les 4 bancs manifeste ⑤ (einsatz-ruhig, gewohnheit-ruhig, uhrzeit-lesen, chiffres-einsatz) gardent 2/5/5/9 échecs d autres causes → K-ROUGES-C-SUITE.
+
+## 14:45Z 19.12 — ordre n°29 : commande du build factice corrigée (alerte K-MZ-CHUNKS juste)
+- **CONTRÔLE DU BUILD FACTICE, commande CORRIGÉE (14:45Z, les deux comptes)** : les deux grep sur dist excluent la paie AVANT lecture : `X="--exclude=*[lL][oO][hH][nN]* --exclude=*[aA]bwesenheit* --exclude=*[vV]ertretungQuelle* --exclude=*[wW]oche*"` puis `grep -rhoE 'https://[a-z]{20}\.supabase\.co' $X dist | sort -u | wc -l` = 0 et `grep -rlE '\(\?<[=!]' $X dist | wc -l` = 0. L'ancienne commande (hôtes sans exclusion) lisait les morceaux *Lohn* et AbwesenheitenView-*.js : déclaration COORD2 (tous mes builds de prod aujourd'hui), rien affiché hors un compte d'hôtes. Pas de comparaison octet à octet de dist incluant ces morceaux.
+- Les 2 rouges d outils de l essai b4a16872f1 (préexistants) : lauf4/leser-anker-poser ⑬ (extraction non régénérée) et paie-stack-filter-1219d ③ (témoin ZEUGE absent) → K-ROUGES-C-SUITE.
+- registre.mjs est gardé dans 41fac37b44 (dans l essai). lot6-konvergenz : à vérifier par K-ROUGES-GARDE avec la wache de 41fac37b44 ; s il lit encore la paie → NON PROUVÉ et signale.
+- dossier-audit-3 : refaire sur la PROD 8e93ce46ac (merge), sans empreinte figée ; ensuite PRÊT HOTFIX PROD.
