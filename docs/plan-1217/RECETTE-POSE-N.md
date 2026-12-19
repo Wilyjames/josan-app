@@ -16,6 +16,43 @@ Hors grille : **10 rouges hérités** (indépendants de la clé, causes et propr
 (97 du groupe A, 53 du groupe B), attendus du forçage ou du masquage de la copie par hotfix7 — dont **2 régressions de hotfix7** à
 trancher (Ziel réel, Zwilling réel).
 
+## MISE À JOUR · 19.12 ~07:10 UTC — hérités et groupe B rejoués sur la tête de l'essai `3eec42a3da` (UTC et Berlin, identiques)
+
+La tête contient 3d0981f0ad, 645eac526f (KOPIE-BANK), 1ec2cda549 (hotfix7b), cf79b2922d, 84d141ed6d, ba2240dcb8, 75c863cee9,
+7b38b5827d, 361449359e (P-46), 736f1d94b5 et c289c74294.
+
+**Banc R0–R2 « AN + lecteur réel » + « aucun € »** sur hotfix7b 1ec2cda549 : **49/49** en UTC et en Berlin (confirmé de mon côté).
+
+### Hérités : 8 sur 10 réglés sur tête
+
+| Banc | Sur 3eec42a3da | Réglé par / reste |
+|---|---|---|
+| paie-garde-graphe-1219 | **vert 9/9** | P-46 3b9d270484 (posé à 361449359e) |
+| c2-recette-an-1219-chromium | **vert 24/24** | réglé sur tête (aucun correctif de ma part) |
+| anschluss-lesen-1217 | **vert 19/19** | porte QUELLEN cf79b2922d |
+| zwilling-reel-1219 | **vert 24/24** | TERRAIN modi-echt 75c863cee9 |
+| ziel-echt-1218 | **vert 7/7** | TERRAIN ZielVier 7b38b5827d |
+| selbst-zahlen-a23-1219 | **vert 9/9** | M2 bis ba2240dcb8 |
+| echt-i149e-bildschirme-1219 | **vert 17/17** | réglé sur tête |
+| registre-recette-1218 | **vert 8/8** | réglé sur tête |
+| ergebnis-1218 ① « aucun fichier hors de ergebnis/ n'importe l'écran » | **ROUGE** (6 au lieu de 5) | importeur en plus : `src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js` (sha fautif **b463daf07f**, C2-SANS-KOPIE I159, compte 2) : le banc Chromium monte V2Ergebniskontrolle, c'est VOULU. Correctif : ajouter ce banc à la liste nommée d'ergebnis-1218 (compte 2, I159). |
+| audit54 « seule la porte anfrageTor appelle audit54Tor » | **ROUGE** (4 au lieu de 3) | `src/modules/v2/pilot/plan.js` l.121 ne l'APPELLE pas : il nomme la clé `concept:v2_audit54_1219` dans le plan pilote (sha **6ead50f9bf**, I149 C2-INT-PILOT-LISTE, compte 2). C'est VOULU. Le garde cherche le mot « audit54 » dans tout src : faux positif. Correctif dans le banc (compte 2, C2-A54) : chercher l'import de audit54Tor, pas le mot. |
+
+### Groupe B : aucun vrai rouge
+
+29 bancs rejoués avec la clé forcée AN : 12 verts (les KOPIE-BANK : ecrans-172, geld-kopie, lage-voll, stadt, vergleich-tranche,
+warum-1218, warum-dossier, warum-fahrten, zwilling-audit, zwilling-d2, zwilling-finition, zwilling-suite) ; 17 rouges.
+Ces **17 sont TOUS verts sans forçage** en UTC et en Berlin :
+- leur contenu suit la clé (ils la posent eux-mêmes : mz-1218, mz-1218-chromium, warum-c2, ecrans-echt, v2stil-echt) ;
+- ou ils affirment un contenu masqué avec la clé AN : modes-10-3, echt-i149e-vergleich, fermeture, fristen-8-3-8-4, mz-audit104,
+  nachweis-ecran, zugang-c1-aus, zwilling-reel ④, audit-reste ;
+- ou ce sont des artefacts du forçage : population-porte, ma-optionen (QueryClient), pilot-karte-neu.
+
+Aucun rouge du groupe B n'est un défaut de l'app.
+
+**Bilan sur tête :** grille 68/68 (rejeu du 19.12 sur d24d0bda6f) ; 2 rouges hors grille, deux gardes à recaler (compte 2), aucun
+défaut de l'app.
+
 ## Les 60 cas (§18.1–18.4)
 
 | R | § | Tests UTC | Tests Berlin | Verdict |
