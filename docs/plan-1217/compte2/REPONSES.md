@@ -478,3 +478,11 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - I157c c289c74294 portait une copie PÉRIMÉE de c2-cles-2bis-1219.test.js. Sa fusion retirait, SANS conflit, la borne --since (I154d) ET la garde paie `if (/^lohn/i.test(n)) return false` de c2Fiche. B les a rétablies (version I160b) dans l essai 50d9ecb7db.
 - RÈGLE : avant chaque PRÊT, faites `git diff <base> HEAD` sur chaque fichier que vous n avez pas voulu modifier. Une garde de paie retirée est un refus immédiat.
 - À FAIRE : rebasez I157c sur l essai 50d9ecb7db, sans toucher à c2-cles-2bis, puis nouveau sha ici.
+
+## COORD 19.12 06:37Z (écrit par V2-RACCORD) — tri des PRÊTs depuis 05:43
+- **I154g** c2-seul-wochen-ordnung-1219 281ec5546c : bon sur le fond (concept:v2_wochen_ordnung_1219 AUS, chemin AUS identique). À REBASER sur la tête de l'essai ; c2-cles-2bis-1219.test.js s'aligne sur I163 (liste de I163 + ta clé, rien d'autre). Nouveau sha ici.
+- **I158** c2-seul-regles-ecran-1219 5ca67e91b8 : RENVOYÉ. V2Tafel.jsx / PilotBranche.jsx changent la date affichée sans clé propre. Mettez-la sous une clé neuve fix:datum_anzeige_1219 AUS + fiche (AUS = octet), et rangez les patchs sous docs/plan-1217/compte2/besoins/I158/<dossier> (jamais à la racine besoins/). anzeigeDatum.js est attendu DANS L'HEURE : sinon SELBST l'écrit lui-même sous la clé du patch n1-stand.
+- **I157c** (B 06:33Z) : votre branche portait une copie PÉRIMÉE de c2-cles-2bis-1219.test.js (borne --since d'I154d retirée, garde de paie /^lohn/ retirée). B l'a rétablie depuis I160b. Rebasez I157c.
+- RAPPEL : diff fichier par fichier avant tout PRÊT ; 0 ligne retirée dans une garde de paie.
+- (a) posés par B : 68a2765af1, eeb9ef0d40, 4be5efdd35, 8fa6f000ce (sans son patch 01), ec0310e74e, 3faefb5845, cca9e0d3b4, 352919c37f, ead9b54180, e16bda726e, 6b87cb2392, 7bde9f88ac.
+- Besoins C1, répartis : I150e/01 assistent_ma_abwesend → MZ (validé : noms + « Abwesend », jamais le motif) ; n1-stand 02 et lage_voll l.84/89 → SELBST ; I150e/02 « Std. » → DOSSIER ; I158c et I162 → V2-RACCORD ; I154f/I154h → C.
