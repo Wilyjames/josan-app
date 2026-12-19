@@ -9,15 +9,27 @@ import { fileURLToPath } from "node:url";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(HIER, "../../..");
+// PAIE (C, 19.12, ordre COORD) : les chemins de paie sont EXCLUS PAR PATHSPEC — git ne les lit pas. Règle de sécurité : une id
+// sans aucune trace hors paie n'est JAMAIS mise sur la liste d'effacement ; elle va, id seule, dans
+// `garder_nicht_pruefbar_ohne_paie` (« non vérifiable sans la paie : garder »).
+export const PAIE_AUSSCHLUSS = [":(exclude,glob)**/lohn*", ":(exclude,glob)**/lohnsaetze*", ":(exclude)src/modules/lohn", ":(exclude,glob)src/lib/lohn*",
+  ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js",
+  ":(exclude,glob)**/maLohnSicht.js"];
+export const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;
 export const spurenVon = (id) => {
   let out = "";
-  try { out = execFileSync("git", ["grep", "-l", "-w", id, "--", "src", "supabase"], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
-  return out.split("\n").filter(Boolean).filter((f) => !/__tests__|\.test\.|\/tests?\//.test(f)).sort();
+  try { out = execFileSync("git", ["grep", "-l", "-w", id, "--", "src", "supabase", ...PAIE_AUSSCHLUSS], { cwd: RACINE, encoding: "utf8" }); } catch { out = ""; }
+  return out.split("\n").filter(Boolean).filter((f) => !/__tests__|\.test\.|\/tests?\//.test(f)).filter((f) => !PAIE_NAME.test(f)).sort();
 };
 /** Le contenu que l'écriture produirait, à partir du texte actuel (`spuren` injectable pour un banc). */
 export function neuerInhalt(alt, spuren = spurenVon) {
   const Z = JSON.parse(alt);
-  for (const v of Z.verdikte) if (v.verdikt === "veraltet") v.spuren = spuren(v.id);
+  const garder = [];
+  for (const v of Z.verdikte) if (v.verdikt === "veraltet") {
+    const s = spuren(v.id);
+    if (s.length) v.spuren = s; else { delete v.spuren; garder.push(v.id); }   // aucune trace hors paie : jamais à effacer
+  }
+  if (garder.length) Z.garder_nicht_pruefbar_ohne_paie = garder.sort(); else delete Z.garder_nicht_pruefbar_ohne_paie;
   return { Z, text: JSON.stringify(Z, null, 1) + "\n" };
 }
 if (import.meta.url === `file://${process.argv[1]}`) {

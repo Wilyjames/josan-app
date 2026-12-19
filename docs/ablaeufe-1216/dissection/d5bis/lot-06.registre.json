@@ -836,7 +836,7 @@
     [
      1,
      49,
-     "NotationFakten (q2 6.V4): faktenLesen liest Personalakte (verwaltungRepository.uebersicht) und Kraftstoff-Anfragen; faktVorschlaege berechnet Notenpunkt-Vorschlaege aus erfassten Fakten (abgelaufene Nachweise, fehlende Tankbelege); vorschlagen() schreibt notationRepository.faktVorschlagen (Vorschlag, kein Punkt), invalidiert Queries, Toast."
+     "NotationFakten (q2 6.V4): faktenLesen liest Personalakte (verwaltungRepository.uebersicht) und Kraftstoff-Anfragen; faktVorschlaege berechnet Notenpunkt-Vorschlaege aus erfassten Fakten (abgelaufene Nachweise, fehlende Tankbelege); vorschlagen() schreibt notationRepository.faktVorschlagen (Vorschlag, kein Punkt), invalidiert Queries, Toast. · Nachgelesen 19.12d (Diff seit 884df560b8): E1 fix:namen_ohne_id_1219 (AUS : l'id comme hier) : un nom manquant s'affiche « eine Person », jamais l'id. Ansicht nur."
     ],
     [
      50,
