@@ -10,11 +10,15 @@
 //   · la conséquence d'une source « veraltet » (concept 13.3 : les décisions qui en dépendent fermement sont invalides).
 //  Les 6 états restent ceux de zeit/zeitachse.js `quelleBewerten` (libellés du concept 13.3). Aucun verdict n'est changé.
 //  « nicht erlaubt » : ni heure, ni validité, ni détail. Aucun id technique : seuls les noms du registre (quellen.js).
+//  Suite K-R3 (clé concept:v2_quellen_lesung_1219, passée par QuellenZeitVoll.jsx ; AUS → widersprueche null = l'écran d'avant
+//  à l'octet) : « widerspruch » affirmé seulement sur un CONSTAT du détecteur existant (quellen/widerspruchLage.js, A42 :
+//  même personne, même jour, « eingeteilt » au Wochenplan ≠ « abwesend » aux Abwesenheiten), passé par `widersprueche`.
 //  PUR : aucune horloge (`jetzt` passé), aucun import hors de la V2 (sauf la lecture des clés), aucune paie.
 // ============================================================
 import { berlinTeile } from "../kern/zeit.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { quellenZeit } from "./quellenZeit.js";
+import { quelleBewerten } from "../zeit/zeitachse.js";
 
 export const V2_QUELLEN_ZEIT_VOLL = "concept:v2_quellen_zeit_voll_1219";
 export const quellenZeitVollAn = () => { try { return schalterAn(V2_QUELLEN_ZEIT_VOLL) === true; } catch { return false; } };
@@ -30,19 +34,26 @@ export const datumUhr = (minute) => { if (!Number.isInteger(minute)) return "nic
 
 /**
  * @param a  la lecture (`anschlussLesen`)
- * @param o  { zeiten, weeks, von, L, jetzt: minute (OBLIGATOIRE), maxAlter: { [quelle]: minutes } }
+ * @param o  { zeiten, weeks, von, L, jetzt: minute (OBLIGATOIRE), maxAlter: { [quelle]: minutes },
+ *             widersprueche: { befunde: [{ a: { quelle }, b: { quelle }, text }], weitere } | null (widerspruchLage) }
  * @returns  { zeilen[{ quelle, zustand, schluss, verhalten, um, gueltigBis, text }], wochen, gueltigkeit, zaehlung, summe, hinweis } | null
  */
-export function quellenZeitVoll(a, { zeiten = {}, weeks = null, von = "", L = null, jetzt = null, maxAlter = {} } = {}) {
+export function quellenZeitVoll(a, { zeiten = {}, weeks = null, von = "", L = null, jetzt = null, maxAlter = {}, widersprueche = null } = {}) {
   if (!Number.isInteger(jetzt)) return null;   // sans heure de jugement, « veraltet » serait faux : rien plutôt qu'un état inventé
   const mA = maxAlter && typeof maxAlter === "object" ? maxAlter : {};
   const z = quellenZeit(a, { zeiten, weeks, von, L, jetzt, maxAlter: mA });
-  const zeilen = z.zeilen.map((r) => {
+  const befunde = widersprueche && Array.isArray(widersprueche.befunde) ? widersprueche.befunde : [];
+  const strittig = new Set(befunde.flatMap((b) => [b && b.a && b.a.quelle, b && b.b && b.b.quelle]).filter(Boolean));
+  const zeilen = z.zeilen.map((r0) => {
+    // concept 13.3 : une source LUE nommée par un constat passe en « widerspruch » (avant « veraltet », comme quelleBewerten)
+    const w = strittig.has(r0.quelle) && ["gelesen", "teilweise", "veraltet"].includes(r0.zustand) ? quelleBewerten({ name: r0.quelle, gelesen: true, widerspruch: true }) : null;
+    const r = w ? { ...r0, zustand: w.zustand, schluss: w.schluss, verhalten: w.verhalten } : r0;
     if (r.zustand === "nicht erlaubt") return { ...r, um: null, gueltigBis: null, text: `${r.quelle}: nicht erlaubt` };
     const m = Number.isInteger(mA[r.quelle]) ? mA[r.quelle] : null;
     const gueltigBis = Number.isInteger(r.um) && m != null ? r.um + m : null;
     const lese = Number.isInteger(r.um) ? `gelesen am ${datumUhr(r.um)}` : "Lesezeit nicht gemessen";
-    const gilt = gueltigBis == null ? "" : r.zustand === "veraltet" ? ` · abgelaufen seit ${datumUhr(gueltigBis)}` : ` · gültig bis ${datumUhr(gueltigBis)}`;
+    const abgelaufen = w ? jetzt > gueltigBis : r.zustand === "veraltet";   // sans constat : la règle d'avant, inchangée
+    const gilt = gueltigBis == null ? "" : abgelaufen ? ` · abgelaufen seit ${datumUhr(gueltigBis)}` : ` · gültig bis ${datumUhr(gueltigBis)}`;
     return { ...r, gueltigBis, text: `${r.quelle}: ${r.zustand} · ${lese}${gilt}` };
   });
   const w = z.wochen;
@@ -56,6 +67,7 @@ export function quellenZeitVoll(a, { zeiten = {}, weeks = null, von = "", L = nu
     gueltigkeit: z.gueltigkeit,
     zaehlung,
     summe: summe.replace(/ · $/, ""),
+    widerspruch: befunde.length ? { zeilen: befunde.map((b) => b.text), weitere: Math.max(0, Number(widersprueche.weitere) || 0) } : null,
     hinweis: alt.length ? `Veraltet: ${alt.join(", ")}. Entscheidungen, die fest darauf bauen, sind ungültig, bis neu gelesen ist.` : null,
     stand: `Beurteilt am ${datumUhr(jetzt)}`,
   };
