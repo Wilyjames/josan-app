@@ -297,6 +297,11 @@ const { diagnose } = await import("../../lib/diagnose.js");
 const { clean: CLEAN } = await import("../../lib/format.js");
 
 const ROOT = process.cwd();
+// C3 K-ROUGES-ESSAI-B (19.12) : PAIE jamais lue — un fichier de paie (prédicat de C, scripts/paie-garde.mjs, sur le NOM) n'est ni
+// recensé ni ouvert ; le recensement le note dans `paie` (noms seulement). Les imports PROPRES d'un module de paie restent donc hors
+// recensement (lire la paie est interdit) : dit dans le rendu, pas caché.
+const { istPaie } = await import("../../../scripts/paie-garde.mjs");
+const paieName = (rel) => istPaie(join(ROOT, rel));
 const lies = (p) => readFileSync(join(ROOT, p), "utf8");
 const html = (el) => renderToStaticMarkup(el);
 /** Les registres COMPLETS : le texte des fichiers, relu en JSON — ce que vitest sert pour leur import (le banc
@@ -1782,7 +1787,7 @@ function srcQuellen() {
       const rel = `${dir}/${e.name}`;
       const st = e.isSymbolicLink() ? statSync(join(ROOT, rel)) : e;
       if (st.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(rel); continue; }
-      if (st.isFile() && CODE.test(e.name)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");
+      if (st.isFile() && CODE.test(e.name) && !paieName(rel)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");   // PAIE : écartée par son nom, avant lecture
     }
   };
   lauf("src");
@@ -1893,7 +1898,7 @@ function recensement(quellen, zusatz = {}) {
   for (const rel of Object.keys(quellen)) if (!istDatei(rel)) mehr[rel] = true;
   const extra = Object.keys(mehr).length ? mehr : null;
   const alle = new Map(Object.entries(quellen)); const offen = [...alle.keys()];
-  const c = { dateien: 0, bezug: {}, aufrufer: [], berechnet: [], meta: [], require: [], laufzeit: [], pfade: [], unbekannt: [], unaufgeloest: [], ausserhalb: [] };
+  const c = { dateien: 0, bezug: {}, aufrufer: [], berechnet: [], meta: [], require: [], laufzeit: [], pfade: [], unbekannt: [], unaufgeloest: [], ausserhalb: [], paie: [] };
   while (offen.length) {
     const rel = offen.pop();
     const z = zensusDatei(rel, alle.get(rel));
@@ -1904,13 +1909,14 @@ function recensement(quellen, zusatz = {}) {
       const ziel = aufloesen(rel, s, extra);
       if (!ziel) { c.unaufgeloest.push(`${rel} : ${s}`); continue; }
       if (ZIELE[ziel]) t.add(ZIELE[ziel]);
+      if (!(ziel in zusatz) && paieName(ziel)) { c.paie.push(ziel); continue; }   // PAIE : jamais ouverte (nom seulement)
       if (CODE.test(ziel) && !alle.has(ziel) && !ziel.split("/").includes("node_modules")) { alle.set(ziel, zusatz[ziel] ?? lies(ziel)); c.ausserhalb.push(ziel); offen.push(ziel); }
     }
     if (t.size) c.bezug[rel] = [...t].sort();
     if (z.nennt) c.aufrufer.push(rel);
     c.berechnet.push(...z.berechnet); c.meta.push(...z.meta); c.require.push(...z.require); c.laufzeit.push(...z.laufzeit); c.pfade.push(...z.pfade);
   }
-  for (const k of ["aufrufer", "berechnet", "meta", "require", "laufzeit", "pfade", "unbekannt", "unaufgeloest", "ausserhalb"]) c[k] = [...new Set(c[k])].sort();
+  for (const k of ["aufrufer", "berechnet", "meta", "require", "laufzeit", "pfade", "unbekannt", "unaufgeloest", "ausserhalb", "paie"]) c[k] = [...new Set(c[k])].sort();
   c.bezug = Object.fromEntries(Object.entries(c.bezug).sort(([a], [b]) => (a < b ? -1 : 1)));
   c.view = diagnoseView(alle.get(VIEW));
   return c;
@@ -2357,6 +2363,9 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(c.unbekannt, "une source nue qui n'est pas un paquet installé (un alias, un module virtuel) : le recensement ne sait pas où elle mène").toEqual([]);
     expect(c.unaufgeloest, "une source relative qui ne se résout pas").toEqual([]);
     expect(c.ausserhalb, "un fichier hors de src/ (ou d'un dossier de bancs) qu'un import de l'app atteint").toEqual([]);
+    // C3 K-ROUGES-ESSAI-B : le filtre de paie mord (l'app importe bien des modules de paie) et ne retient QUE de la paie, jamais ouverte
+    expect(c.paie.length, "imports de l'app vers la paie, écartés par leur nom").toBeGreaterThan(0);
+    expect(c.paie.filter((r) => !paieName(r)), "seuls des noms de paie dans c.paie").toEqual([]);
     for (const [k, warum] of Object.entries({ ...IMPORT_BERECHNET, ...IMPORT_META, ...REQUIRE_NUTZUNG, ...LAUFZEIT, ...PFADE })) expect(warum.length, k).toBeGreaterThan(30);
     // DiagnoseView : la Tafel (export par défaut seul, sans prop), useRegister seul, `{ gate: GATE_SWEEP }` passé tel quel à ⑥.
     expect(c.view, "DiagnoseView ne fait que monter la Tafel et passer le Gate Sweep à ⑥").toEqual({
