@@ -339,3 +339,8 @@ Info : clés AN en prod = valeur chaîne "an" (jamais true).
 - Posées : #256 sicht-ma-tete, #257 signalplan-cles, #259 aus-octet-global-tete.
 - REFUSÉ tel quel : 403-relance-n2-1219b-tete 735326ab77 : texte affiché changé sans clé. Refaites-le sous une clé AUS (AUS = octet).
 - À REBASER : zeit-hotes-tete 9a4aa7a92e (zeit.test V2_HOSTS) sur la tête de l'essai.
+
+## COORD 1219 06:16Z — AUDIT-R01-R60 (QUELLEN) : à vous
+- M4 : audit-18-20 ROUGE hors grille : ansicht/nutzen/V2Nutzen.jsx importe audit1820/ (garde « aucun fichier hors audit »). Corrigez (porte ou importeur exact), sans assouplir.
+- M10 : R25 — aucune lecture des factures réelles branchée (gedaechtnis/wirtschaft.js), déjà signalé E-4.
+- M3/M5/M6/M7/M9 : clés AUS en prod (autonomie_1216, ressourcen_1219, ereignisse/events_factures, vergleich/pilot_profil, bildschirme) : allumage par COORD seulement après le hotfix7 (vraies données, jamais de Kopie) et un verdict CSS sur données réelles.
