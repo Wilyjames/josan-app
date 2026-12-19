@@ -62,7 +62,7 @@ describe("écran", () => {
     const gelesen = r(h(MessenEchtHost, { kind: h(NutzenAnsicht, {}), anfang: { gelesen: true, eingaben: eingabenAusAntwort(ANTWORT) } }));
     expect(zeile(gelesen, "autopilot")).toBe("teilweise"); expect(zeile(gelesen, "wirtschaft")).toBe("teilweise");
     expect(gelesen).toContain("1 Tausch-Einträge von allein");
-    expect(gelesen).not.toMatch(/Lohnbereich|lohn_anzahl/); expect(gelesen).toContain("Lohn wird weder gelesen noch gezählt.");
+    expect(gelesen).not.toMatch(/Lohnbereich|lohn_anzahl/); expect(gelesen).toContain("Lohn wird nicht gelesen und nicht freigegeben.");
     const nicht = r(h(MessenEchtHost, { kind: h(NutzenAnsicht, {}), anfang: { gelesen: false, eingaben: { spur: null, register: null } } }));
     expect(zeile(nicht, "autopilot")).toBe("nicht gemessen");
     expect(nicht).toContain("Autopilot-Spur: nicht gelesen");
