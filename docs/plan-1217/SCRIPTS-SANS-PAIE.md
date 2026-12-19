@@ -39,11 +39,13 @@ supabase, build, boot-bank) : c'est le mode `laden` du surveillant.
 | fs d'un script | `gardeFs(fs)`, `scripts/paie-garde.mjs` | Un listage ne montre aucune entrée de paie, `existsSync` la dit absente, une lecture nommée lève. |
 | import d'un script | `importOhnePaie(url)` + `scripts/paie-garde.hooks.mjs` | Un module de paie importé par l'app devient un bouchon (noms déclarés par l'importeur) ; un appel lève « paie non chargée ». |
 | surveillant | `node --import ./scripts/paie-garde.wache.mjs <script>` | Toute lecture de paie lève, quel que soit le module. git cat-file/show/grep/diff/log -p/blame et grep/rg visant la paie sont refusés. La sortie d'un grep ou d'un diff qui vient de la paie lève. Les processus fils node héritent du surveillant (NODE_OPTIONS). Toute magie d'exclusion (`:(exclude…)`, `:!`, `:^`) est acceptée. |
-| mode `laden` | `PAIE_GARDE_MODUS=laden` | Le CHARGEUR de modules de node (pile `node:internal/modules/esm`, `cjs`) peut ouvrir la paie ; c'est compté (« N fichier(s) de paie chargé(s) »). Une lecture explicite reste refusée. |
+| mode `laden` | `PAIE_GARDE_MODUS=laden` | Le CHARGEUR de modules de node (pile `node:internal/modules/esm`, `cjs`) et la transformation de vite/vitest (`node_modules/vite`, `vitest`, `@vitest/*`) peuvent ouvrir la paie ; c'est compté (« N fichier(s) de paie chargé(s) »). Une lecture explicite reste refusée. |
 | suite vitest | `src/__tests__/setup-paie-wache.mjs` (setupFiles) | Un parcours (readdir, readdirSync, sortie de git ls-files / ls-tree / grep non ciblé) ne voit pas la paie. `existsSync` dit vrai sur le nom (les gardes d'import voient le fichier). Une lecture nommée lève, et le banc rougit en afterAll même s'il a avalé l'erreur. Un banc qui EST de la paie voit tout. |
-| suite vitest, chargement | `scripts/paie-garde.vite.mjs` (plugins, sous VITEST seulement) | Un module de paie importé hors paie devient un bouchon, jamais lu : `""` pour une feuille de style, sinon une fonction qui lève. Identifiant stable, donc `vi.mock` reste juste. La paie entre elle reste intacte. Le build n'est pas touché. |
+| suite vitest, chargement | `scripts/paie-garde.vite.mjs` (plugins, sous VITEST seulement) | Un module de paie importé hors paie devient un bouchon, jamais lu : `""` pour une feuille de style, sinon une fonction NEUTRE (rend `undefined`). Elle ne lève pas, parce que l'app appelle des setters de paie AU CHARGEMENT (`src/data/backendFlag.js:413`, `lohnEntscheideQuelle(schalterAn)`…) ; `PAIE_BOUCHON=streng` rend la version qui lève. Identifiant stable, donc `vi.mock` reste juste. La paie entre elle reste intacte. Le build n'est pas touché. Avec ce bouchon, vite ne lit jamais la paie pour un banc hors paie, même sous le surveillant hérité (vérifié : `ueberwachung-r8-ansicht` 7/7, défaut comme `laden`, 0 paie lue). |
 
 Sentinelles : `src/__tests__/paie-wache.test.js` (6) et `src/__tests__/paie-wache-laden.test.js` (2).
+
+Autre outil corrigé : `docs/plan-1217/outils/audit-cles.mjs` (I154m de RACCORD, patch appliqué tel quel ; `AUDIT-CLES-C.md` régénéré sous surveillant).
 
 Limites connues :
 
@@ -137,7 +139,10 @@ Pour séparer la part de paie de la péremption, il faudrait faire tourner ces o
 | `src/modules/v2/zeit/__tests__/zeit.test.js` | rouge sous la garde (lisait LohnAusgleichHinweis.jsx) | 33/33 |
 | `src/modules/v2/anschluss/__tests__/lot6-konvergenz-1218.test.js` | rouge sous la garde | 10/10 (tête cccac14518) |
 | `src/modules/planspiel1215/__tests__/planspiel-1215-garde/garde-serveur.test.js` | lisait les 79 migrations de paie | 1560/1639 migrations lues, 8/8 |
-| `src/__tests__/lauf4/liens.test.js` | — | ④ et ⑦ sans les portes de paie, mais ④ exige qu'elles soient TOUTES nommées hors relevé ; ⑥ compte `horsReleve` |
+| `src/__tests__/lauf4/liens.test.js` | — | ④ et ⑦ sans les portes de paie, mais ④ exige qu'elles soient TOUTES nommées hors relevé ; ⑥ compte `horsReleve` ; 11/11 |
+| `src/__tests__/eventlog-direkt-garde.test.js` | ses listes nomment 3 sondes au nom de paie (`scripts/v10/schirm/proben/be/lohn-1.mjs`, `lohn-4.mjs`, `lohn-bord-taux-virgule.schirm.mjs`), cachées et donc « en trop » | les sondes de paie sont écartées des contrôles par `istPaie` (ni lues ni comptées) |
+| `src/__tests__/perf/ma-weg-direkt.test.js` | la Hülle d'App.jsx suivait les imports jusque dans la paie et la lisait | la Hülle ne suit pas un fichier de paie ; 2/3, le rouge ① est ANTÉRIEUR et sans lien (2 barrels V2 dans la Hülle : `v2/kern/index.js`, `v2/anschluss/juges/index.js`) |
+| `src/__tests__/seiten-abdeckung.test.js` | ne se chargeait pas avec un bouchon qui lève (backendFlag) | 39/39 avec le bouchon neutre |
 
 Lacune déclarée de ces corrections : un fichier de paie qui importerait V2 (zeit, lot6), ou une migration de paie qui ajouterait une
 fonction du Planspiel (garde-serveur), n'est plus vu.

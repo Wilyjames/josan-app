@@ -48,7 +48,10 @@ describe("garde de paie de la suite", () => {
     const code = p.load(PREFIX + process.cwd() + "/src/lib/lohnKontoProfile.js");
     expect(code).toMatch(/export default \(\(\) =>/);
     const m = await import("data:text/javascript," + encodeURIComponent(code));
-    expect(() => m.default()).toThrow(/paie non chargée/);
+    expect(m.default()).toBe(undefined);   // neutre : l'app appelle des setters de paie au chargement (backendFlag.js:413)
+    process.env.PAIE_BOUCHON = "streng"; const streng = paieBouchonVite().load(PREFIX + process.cwd() + "/src/lib/lohnKontoProfile.js"); delete process.env.PAIE_BOUCHON;
+    const ms = await import("data:text/javascript," + encodeURIComponent(streng + "//s"));
+    expect(() => ms.default()).toThrow(/paie non chargée/);
     expect(p.load("/autre/module.js")).toBe(null);
     vider();
   });

@@ -13,7 +13,7 @@ const LADEN = process.env.PAIE_GARDE_MODUS === "laden";
 const vomLader = () => {
   const rahmen = String(new Error().stack).split("\n").slice(1).map((l) => l.trim()).filter((l) => l.startsWith("at "));
   const erster = rahmen.find((l) => !l.includes("paie-garde.wache.mjs") && !/[( ]node:(fs|internal\/fs\/)/.test(l));   // readFileSync → openSync : même lecture
-  return !!erster && /node:internal\/modules\/(esm|cjs)\//.test(erster);
+  return !!erster && (/node:internal\/modules\/(esm|cjs)\//.test(erster) || /\/node_modules\/(vite|vitest|@vitest\/[^/]+|vite-node)\//.test(erster));   // + la transformation de vite/vitest (COORD 08:45Z)
 };
 const garde = (orig) => function (p, ...r) {
   if (istPaie(p)) { if (LADEN && vomLader()) { geladen.add(String(p && p.href ? p.href : p)); return orig.call(this, p, ...r); } throw new PaieGelesen(p); }

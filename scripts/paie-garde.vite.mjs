@@ -4,7 +4,8 @@
 // fichier de paie n'est jamais lu :
 //   · les noms exportés par le bouchon sont ceux que les fichiers non-paie de src/ (et leurs bancs) importent de ce module,
 //     relevés dans LEUR texte (jamais dans celui de la paie) ;
-//   · valeur : "" pour une feuille de style (src/styles/**, *.css) ; ailleurs une fonction qui lève « paie non chargée ».
+//   · valeur : "" pour une feuille de style (src/styles/**, *.css) ; ailleurs une fonction NEUTRE (rend undefined) ;
+//     PAIE_BOUCHON=streng : une fonction qui lève « paie non chargée ».
 // L'identifiant du bouchon ne dépend que du chemin du module : vi.mock() d'un module de paie reste juste.
 // Un module de paie importé par de la paie (chaîne interne, ou banc de paie) n'est pas touché ici.
 // PAIE_ECHT=1 éteint ce bouchon (aucune session n'y est autorisée aujourd'hui).
@@ -36,12 +37,13 @@ function indexBauen(wurzel) {
       if (!/\.(jsx?|mjs|tsx?)$/.test(x.name)) continue;
       let src; try { src = fs.readFileSync(p, "utf8"); } catch { continue; }
       if (!/lohn|Abwesenheiten|woche|vertretungQuelle/i.test(src)) continue;   // filtre rapide sur le TEXTE de l'importeur
-      for (const m of src.matchAll(/(?:^|[\s;])(import|export)\s+([^;]*?)\s+from\s+["']([^"']+)["']/g)) {
+      // forme EXACTE d'une clause (défaut, { … }, * as x, ou défaut + l'une d'elles) : un commentaire n'y entre pas
+      for (const m of src.matchAll(/(?:^|[\s;])(import|export)\s+((?:[A-Za-z_$][\w$]*\s*,\s*)?(?:\{[^{}]*\}|\*\s+as\s+[A-Za-z_$][\w$]*|\*|[A-Za-z_$][\w$]*))\s+from\s+["']([^"']+)["']/g)) {
         const ziel = aufloesen(p, m[3]); if (!ziel || !istPaie(ziel)) continue;
         const kl = m[2]; const noms = [];
         const acc = kl.match(/\{([^}]*)\}/); if (acc) for (const n of acc[1].split(",")) { const nom = n.trim().split(/\s+as\s+/)[0].trim(); if (nom && nom !== "default") noms.push(nom); else if (nom === "default") merke(ziel, [], true); }
         const defaut = m[1] === "import" && /^\s*[A-Za-z_$][\w$]*\s*(,|$)/.test(kl);
-        merke(ziel, noms, defaut);
+        merke(ziel, noms.filter((n) => /^[A-Za-z_$][\w$]*$/.test(n)), defaut);
       }
       for (const m of src.matchAll(/import\(\s*["']([^"']+)["']\s*\)/g)) { const ziel = aufloesen(p, m[1]); if (ziel && istPaie(ziel)) merke(ziel, [], true); }
     }
@@ -71,7 +73,12 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
       if (!idx) idx = indexBauen(wurzel);
       const e = idx.get(ziel) || { noms: new Set(), defaut: false };
       const css = /\/src\/styles\//.test(ziel.split(path.sep).join("/")) || /\.css$/.test(ziel);
-      const wert = css ? '""' : `(() => { const f = () => { throw new Error("paie non chargée (garde de paie) : ${path.basename(ziel)}"); }; return f; })()`;
+      // Code : une fonction NEUTRE (rend undefined), pas une qui lève : l'app appelle des setters de paie AU CHARGEMENT
+      // (src/data/backendFlag.js:413, lohnEntscheideQuelle(schalterAn)…) ; un bouchon qui lève casserait tout banc qui charge l'app.
+      // PAIE_BOUCHON=streng rend la version qui lève (pour prouver qu'un banc n'appelle pas la paie).
+      const wert = css ? '""' : process.env.PAIE_BOUCHON === "streng"
+        ? `(() => { const f = () => { throw new Error("paie non chargée (garde de paie) : ${path.basename(ziel)}"); }; return f; })()`
+        : "(() => { const f = () => undefined; return f; })()";
       const zeilen = [...e.noms].sort().map((n) => `export const ${n} = ${wert};`);
       zeilen.push(`export default ${wert};`);
       return zeilen.join("\n") + "\n";
