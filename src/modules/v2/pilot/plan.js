@@ -178,6 +178,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_zeit_audit13_1219", phase: "vorbereitung", sieht: PLAN, was: "Zeitschnitt, Quellenstand, Prognosefehler" },
   { key: "concept:v2_audit_10_4_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst (Audit 10.4)" },
   { key: "concept:v2_audit_10_4_suite_1219", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling: Heute zuerst, Fortsetzung (Audit 10.4)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
+  { key: "concept:v2_lernen_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Lektion eines ähnlichen Falls im Dossier; Übernehmen/Ablehnen nur Geschäftsführung oder Administrator" },   // K-LERNEN-ECRAN (compte 3)
   { key: "concept:v2_ecran_zeit_schnitt_1219", phase: "vorbereitung", sieht: PLAN, was: "Bildschirm Zeit: Bezugszeit und Prognosefehler je Horizont" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20)
   { key: "concept:v2_zugang_c1_1219", phase: "vorbereitung", sieht: PLAN, was: "Barrierefreiheit der Lage (Kette, Telefon)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de 8af77792f2
   { key: "concept:v2_abwaegung_rang_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter"]), was: "Eine Reihenfolge der Varianten (Abwägung und Rang)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de c2-integration

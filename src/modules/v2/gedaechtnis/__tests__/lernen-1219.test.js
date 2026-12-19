@@ -100,8 +100,8 @@ function nutzer(wurzel = "src") {
 }
 
 describe("⑥ clé AUS : l'app ne change pas", () => {
-  it("aucun fichier de l'app n'importe lernen1219.js ni ne lit concept:v2_lernen_1219", () => {
-    expect(nutzer()).toEqual([]);
+  it("aucun fichier de l'app n'importe lernen1219.js ni ne lit concept:v2_lernen_1219 — sauf la LISTE FERMÉE de l'écran K-LERNEN-ECRAN (sous sa clé AUS, prouvée par lernen-ecran-1219.test.jsx)", () => {
+    expect(nutzer()).toEqual(["src/modules/v2/anschluss/LernenKarte.jsx", "src/modules/v2/gedaechtnis/lernenEcran1219.js"]);
   });
   it("contre-épreuve : le détecteur trouve bien un importeur quand il y en a un (le banc lui-même, compté à part)", () => {
     const s = fs.readFileSync("src/modules/v2/gedaechtnis/__tests__/lernen-1219.test.js", "utf8");
