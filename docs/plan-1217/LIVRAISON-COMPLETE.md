@@ -1032,3 +1032,8 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:26 | c2 I164c | reprise/c2-besoins-i164c-1219 @ 19e2461c4a | BESOIN C1 : patch Vergleich nicht gelesen (fix:v2_vergleich_nicht_gelesen_1219 AUS) ; ALERTE A61 vs wache bundler |
 | 08:31 | c2 I163e | reprise/c2-seul-repli-22-1219b @ 8a435fb521 | remplace repli-22-1219 aa23e93b63 ; 4 clés AUS |
 | 08:31 | c2 I150k | reprise/c2-seul-vsk-a-1219 @ 32213da170 | VSK B+C GETESTET-PRÊT ; fix:v2_inverse_sicht_1219 AUS (à allumer avec inverse_reel) |
+| 08:33 | c2 I167b | reprise/c2-seul-zwilling-echt-zugang-1219 @ ffe39241fd | BESOIN C1 patch V2Zwilling ; fix:v2_zwilling_echt_zugang_1219 AUS |
+| 08:33 | c2 I167b | reprise/c2-seul-allumage-21-paie-1219 @ 906c964c57 | CADUQUE (contenu dans zwilling-echt-zugang) |
+| 08:33 | c2 I148k | reprise/c2-seul-moteurs-1216-tete-1219-c @ b15f1eaaad | banc tête sous wache 0 paie |
+| 08:33 | c2 I148k | reprise/c2-seul-moteurs-1216-prod-1219-c @ 40bb5275f8 | banc prod statique (option a) |
+| 08:33 | c2 I148k | reprise/c2-seul-moteurs-1216-{tete,prod}-1219-b, pilot-kopie-wort-1219-b | REMPLACÉES / CADUQUES |
