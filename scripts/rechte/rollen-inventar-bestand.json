@@ -5213,7 +5213,7 @@
    "rollen": [],
    "einordnung": "tor",
    "recht": "bestehend: Leitung",
-   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : la Leitung voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne, jamais de paie ni de motif) ; les autres seulement les Abläufe où ils portent un pas — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : la Leitung voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne, jamais de paie ni de motif) ; les autres seulement les Abläufe où ils portent un pas — EXCLUT. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé. Arbitrage COORD 00:51Z : reste « tor » — filtre d'affichage sur une définition du catalogue, sans donnée de personne, Mitarbeiter exclu."
   },
   {
    "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#BUERO.includes(p)#1",
@@ -5222,7 +5222,7 @@
    "rollen": [],
    "einordnung": "tor",
    "recht": "bestehend: Büro-Profil (zwilling_buero_profile)",
-   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : un profil du bureau voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne) ; le Mitarbeiter seulement ses Abläufe — EXCLUT le Mitarbeiter. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé."
+   "notiz": "19.12.2026 · QUELLEN (arbitrage COORD 00:43Z, base 8e7fd3798c + 385b40850d/563590a25b) : darfAblauf : un profil du bureau voit l'intérieur de tout Ablauf (définition du catalogue, aucune donnée de personne) ; le Mitarbeiter seulement ses Abläufe — EXCLUT le Mitarbeiter. Anzeige-Tor im Client ; Server-Recht bleibt maßgeblich. Aucun code changé. Arbitrage COORD 00:51Z : reste « tor » — filtre d'affichage sur une définition du catalogue, sans donnée de personne, Mitarbeiter exclu."
   },
   {
    "sig": "src/modules/planspiel1215/lesen/innen/ablauf.js#verwendung#BUERO.includes(txt(profil)#1",
