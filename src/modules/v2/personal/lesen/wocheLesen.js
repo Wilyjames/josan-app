@@ -18,7 +18,7 @@ import { tagGeplant } from "../../../../lib/tagMarken.js";
 import { clean, splitUhrzeit } from "../../../../lib/format.js";
 import { normFunktion } from "../../../../lib/funktionen.js";
 import { sollNormalisieren } from "../../../../lib/sollBesetzung.js";
-import { plusTage } from "../../kern/index.js";
+import { plusTage } from "../../kern/zeit.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 
 // C2 I154g (19.12.2026) · clé concept:v2_wochen_ordnung_1219, AUS par défaut (fiche docs/schalter/concept-v2-wochen-ordnung-1219.md).

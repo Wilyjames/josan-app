@@ -5,7 +5,7 @@
 //  le motif s'ajoute. Jamais de montée vers « bereit ». L'id ne change pas (le même dans Lage, Wochenplan, Vergleich).
 //  PUR : importe le kern et le registre.
 // ============================================================
-import { pruefeVerdikt, datenFehlen, GRUND, ZUSTAND_TEXT } from "../kern/index.js";
+import { pruefeVerdikt, ZUSTAND_TEXT } from "../kern/vertrag.js"; import { datenFehlen, GRUND } from "../kern/verdikt.js";
 import { pflichtQuellen } from "./quellen.js";
 
 /** Les sources obligatoires des domaines qui ne sont pas « gelesen » dans un résultat d'`anschlussLesen`. */

@@ -1,5 +1,7 @@
 # `perf:start_schlank_1218` — le démarrage ne tire plus ce qui n'est pas à l'écran
 
+Empfehlung: an (COORD, 19.12, paquet allumage)
+
 **Profil** : Kein Bildschirm (Leistung): späteres Nachladen beim Start (v. a. Büro: Lage / Leitstand); Anzeige unverändert. Rechte unverändert.
 
 * **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.

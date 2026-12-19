@@ -12,7 +12,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
-import { v2InverseReelAn, betragRolle } from "./reelSchalter.js";
+import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js"; import { aktuellerLeser } from "../../anschluss/sicht.js";   /* I150k : fix:v2_inverse_sicht_1219 (AUS : à l'octet) */
 import { v2AbwaegungRangAn } from "../rang/schalter.js";
 import { zielEcht, strategieReal, ECHT_OPTIONEN, GRUNDLAGE, datumText } from "./reelWelt.js";
 
@@ -126,6 +126,6 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
  * Clé AUS : exactement ce que mitStrategie rendait avant (l'élément seul = même objet, ou élément + Übung).
  */
 export function mitInverseEcht(element, { uebung: u = null } = {}) { const uebung = u && ohneKopieAn() ? <NichtGelesen titel="Strategie · 30 und 90 Tage" anker="v2.strategie" /> : u;
-  if (!v2InverseReelAn()) return uebung ? <>{element}{uebung}</> : element;
+  if (!v2InverseReelAn() || (v2InverseSichtAn() && !aktuellerLeser().darf.plan)) return uebung ? <>{element}{uebung}</> : element;   // I150k : sans droit plan, pas de simulation
   return <>{element}<InverseEcht gf={!!uebung} uebung={uebung} /></>;
 }

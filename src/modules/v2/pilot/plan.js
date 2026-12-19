@@ -38,6 +38,7 @@ export const MANUELL = Object.freeze([
   Object.freeze({ key: "concept:v2_auftrag_ein_fakt_1219", warum: "Auftrag geändert: ein Fakt mit dem Server (A17) — Projekte manuell" }),
   Object.freeze({ key: "concept:v2_projekte_deckel_1219", warum: "Zulässigkeit: höchstens 2 Projekte (A14) — Projekte manuell" }),
   Object.freeze({ key: "concept:v2_rechnungen_echt_1219", warum: "Zahlungen und Rechnungen (R25, Geld) — Projekte manuell, schaltet sich nicht automatisch ein (COORD 19.12, A22)" }),
+  Object.freeze({ key: "concept:v2_rechnungen_bezahlt_echt_1219", warum: "Zahlungseingang der Rechnungen als zweite Quelle (R25, Geld) — Projekte manuell, schaltet sich nicht automatisch ein (wie concept:v2_rechnungen_echt_1219)" }),   // I158g
 ]);
 
 /** Les cinq phases du concept 17.3, dans l'ordre. `weiter` = le critère de poursuite, mot pour mot traduit. */
@@ -157,6 +158,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
   { key: "concept:v2_ergebnis_1218", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle" },
   { key: "concept:v2_ergebnis_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Ergebniskontrolle auf echten Daten (nur mit Ergebniskontrolle und Echte Daten an)" },   // QUELLEN 19.12 : fiche 85fa90b5cb (A8) — lit le réel, agit seulement si v2_ergebnis_1218 (vorbereitung) ET v2_echte_daten_1217 (pilot) AN : même phase et même population que l'écran hôte
+  { key: "concept:v2_tausch_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Tausch-Anträge aus den echten Daten (R57), von keinem Bildschirm gerufen" },   // I158g : fiche I161d (fusion I161e e810b64385) absente du plan → liste exacte rouge
+  { key: "concept:v2_exposition_echt_1219", phase: "vorbereitung", sieht: MOTOR, was: "Einmalige Belastung je Schicht auf der echten Woche (R44), von keinem Bildschirm gerufen" },   // I158g
   { key: "concept:v2_libellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Abdeckung im Plan" },
   { key: "concept:v2_gedaechtnis_1216", phase: "vorbereitung", sieht: PLAN, was: "Gedächtnis (eigene Entscheidungen)" },
   { key: "concept:v2_quellen_zeit_1218", phase: "vorbereitung", sieht: PLAN, was: "Quellen und Zeit" },
@@ -188,6 +191,10 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
   { key: "concept:v2_entscheidung_anlegen_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen (Menü „Entscheidungen“)" },   // I107 ④ (compte 1, A2 : à confirmer, besoins)
   { key: "concept:v2_prognose_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Gespeicherte Prognosen: Horizont und Fälligkeit (echte Daten)" },   // I166b (§13.4, compte 2) : lecteur réel n3_prognose_ist
+  { key: "concept:v2_fahrzeug_weg_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter", "fuhrpark"]), was: "Fahrzeug weg: abhängige Zuordnungen ungültig (echte Daten)" },   // I166 R15 (compte 2) : Profil de la fiche (fuhrpark.select)
+  { key: "concept:v2_einheit_doppelt_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter"]), was: "Gleiche Einheit, gleiche Zeit: nur eine kann gelten (echte Daten)" },   // I166 R16 : Profil de la fiche (fuhrpark + unterkunft)
+  { key: "concept:v2_teil_dossier_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter"]), was: "Fahrzeug gehalten, Bett offen: Teil-Dossier (echte Daten)" },   // I166 R17 : Profil de la fiche (fuhrpark + unterkunft)
+  { key: "concept:v2_server_uhr_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Serverseitige Kontrollen ohne Browser (echte Daten)" },   // I166 R35 : Profil de la fiche (sonder.vollzugriff)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
@@ -390,13 +397,13 @@ const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCD
  * concept 17.4 — le déroulé daté : la semaine commence au prochain lundi (date de Berlin), valeur par défaut posée.
  * `heute` absent ou invalide → les jours sans date (« Tag 1 … Tag 7 »), rien d'inventé.
  */
-export function tagesplan(heute) {
+export function tagesplan(heute, datumFmt = null) {   // I163e : `datumFmt` = anzeigeDatum sous fix:datum_anzeige_1219 (passé par V2Pilot) ; null = comme avant
   const ok = typeof heute === "string" && /^\d{4}-\d{2}-\d{2}$/.test(heute) && !Number.isNaN(Date.parse(`${heute}T12:00:00Z`));
   let start = null;
   if (ok) { const wt = new Date(`${heute}T12:00:00Z`).getUTCDay(); start = plusTage(heute, ((8 - wt) % 7) || 7); }
   return TAGE.map((t) => {
     const datum = start ? plusTage(start, t.tag - 1) : null;
     const wt = datum ? WT[new Date(`${datum}T12:00:00Z`).getUTCDay()] : null;
-    return { ...t, datum, text: datum ? `${wt} ${datum.slice(8, 10)}.${datum.slice(5, 7)}.` : `Tag ${t.tag}`, anhalten: ANHALTEN.map((a) => a.key) };
+    return { ...t, datum, text: datum ? (typeof datumFmt === "function" ? `${wt} ${datumFmt(datum)}` : `${wt} ${datum.slice(8, 10)}.${datum.slice(5, 7)}.`) : `Tag ${t.tag}`, anhalten: ANHALTEN.map((a) => a.key) };
   });
 }

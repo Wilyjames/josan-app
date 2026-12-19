@@ -14,6 +14,13 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
+// PAIE (règle C1 07:44Z, COORD 07:58Z §4, COMPTE2 I148k) : le graphe d'import du banc atteint trois modules de paie (data/backendFlag.js →
+// lib/lohnEntscheide1111.js et modules/lohn/lohnGruppeQuelle.js ; lib/roles.js et lib/rechte.js → lib/lohnKontoProfile.js).
+// Ils sont remplacés par des bouchons AVANT tout chargement : le fichier réel n'est jamais ouvert (surveillant paie-garde.wache.mjs : « 0 paie »).
+// Les noms viennent des lignes d'import des importeurs, jamais de la paie. Bouchons neutres : clé de paie AUS, aucun droit de paie.
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "lohn:entscheide_1111", lohnEntscheideQuelle: () => {} }));
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d == null || d === "" ? [] : [String(d)]), istLohnRecht: () => false }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

@@ -10,7 +10,7 @@
 // ============================================================
 import { ZUSTAND, personalBedarf } from "./gesamt.js";
 import { mitVerstaerkung } from "../personal/fragen.js";
-import { fnv64, stundenText, tagVon } from "../kern/index.js";
+import { stundenText, tagVon } from "../kern/zeit.js"; import { fnv64 } from "../kern/verdikt.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const GEWISSHEIT = Object.freeze({

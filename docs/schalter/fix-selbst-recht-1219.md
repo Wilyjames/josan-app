@@ -1,5 +1,7 @@
 # `fix:selbst_recht_1219` — la Selbstständigkeit jugée par un droit nommé, jamais par un nom de profil
 
+Empfehlung: an (COORD, 19.12, paquet allumage)
+
 **Profil** : Geschäftsführung (`chefin`) und Administrator (`master`, unentziehbar) über das Recht `sonder.zwilling_selbst_einstellen` (Stufe, Stopp, Rückgängig, Fälle, Ziele); im Rechte-Bildschirm einstellbar. Nie Lohn. Rechte: nach Recht statt nach Profilname.
 
 * **Clé SERVEUR** (read_from), lue par `public.zwilling_selbst_recht_an()` — entrée dans `docs/schalter/ETAT-CIBLE.json`.

@@ -24,3 +24,6 @@ Rien n'est écrit en base, rien n'est à défaire ; retrait complet : retirer `B
 
 **Banc** : `src/modules/v2/ansicht/nutzen/__tests__/nutzen-bilanz-1219.test.jsx` (UTC + Europe/Berlin ; rouge 3/4 sur la tête `f07082ce10`,
 vert 4/4 avec le correctif).
+
+## Valeurs par défaut
+Aucune valeur posée : les chiffres viennent de `eingaben.bilanz = { referenz, aktuell }` de l'hôte ; sans lecteur réel, la carte dit « nicht gemessen » (source : concept §18.6, `bilanzKontext.js` DIMENSIONEN).

@@ -22,3 +22,10 @@ N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel »
 **Ce que la clé ne fait PAS** : aucune écriture, aucun fait ni alerte produit (CV:958), jamais la paie, aucune clé interdite lue, aucune table ajoutée au Realtime.
 
 **Bancs** : `src/modules/planspiel1215/host/__tests__/puls-1218.test.js`, `puls-sonnettes-1218.test.js`, `lesen/__tests__/klingel.test.js`, gardes `planspiel-1215-garde/*` (dont `garde-serveur.test.js` et `garde-aus-octet-live.test.jsx`) et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — relectures ciblées sur des sonnettes qui existent déjà ; aucun canal neuf, aucune écriture. Le bandeau dit « Live: nicht gemessen » ou « Stand nicht gelesen » plutôt qu'une heure inventée. Verdict PLANSPIEL VERT (40 états, 0 erreur) ; paie jamais relue ; hors R3.
+**À allumer avec** : rien d'obligatoire ; profite à `planspiel:baustellen_1218` et `planspiel:seit_blick_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:jumeau_live_1218' where key = 'read_from';` (le pouls ne redémarre pas au prochain montage).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Ni paie ni projet relus.

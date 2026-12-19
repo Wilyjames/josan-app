@@ -1,0 +1,217 @@
+diff --git a/src/__tests__/c2-css-cle-1219/lage-f12-aus-octet.test.jsx b/src/__tests__/c2-css-cle-1219/lage-f12-aus-octet.test.jsx
+new file mode 100644
+index 0000000000..c756472636
+--- /dev/null
++++ b/src/__tests__/c2-css-cle-1219/lage-f12-aus-octet.test.jsx
+@@ -0,0 +1,61 @@
++// ============================================================
++//  I154n · reste de C2-ZUGANG F12 (d5ad28b54b) dans la Lage voll — banc du PATCH docs/plan-1217/compte2/besoins/I154n/lage-f12/
++//  (fichiers du compte 1 : lage/stil.js, lage/V2LageVoll.jsx). F12 y avait posé SANS clé : 3 cibles 2.5 → 2.75rem
++//  (.v2l-seg button, .v2l-umfang summary, .v2l-chip, au bureau aussi) et le reset de .v2l-kette dans V2L_CSS, en retirant le
++//  style en ligne de la liste « Kette der Stunde ». Visible dès concept:v2_ecran_lage_voll_1218 AN (clé du compte 1), toutes
++//  les clés c2 AUS. Le patch rend lage/stil.js à l'octet de la prod (blob c21185d428) et passe la liste par lageKetteStil()
++//  (concept:v2_zugang_c1_1219) : AUS = le style d'avant ; AN = la classe de ZUGANG_C1_CSS (qui couvre déjà, au téléphone,
++//  button/summary ≥ 2.75rem).
++//   ① V2L_CSS = prod 0cfa530676 (sha256), plus aucun 2.75rem ;
++//   ② clé zugang AUS : la liste porte le style de la prod, ZugangC1Stil absent ;
++//   ③ clé zugang AN : la liste sans style en ligne, la feuille ZUGANG_C1 posée.
++//  Rejoué en UTC et Europe/Berlin.
++// ============================================================
++import crypto from "node:crypto";
++import { describe, it, expect, afterEach, vi } from "vitest";
++// Règle C1 07:44Z : banc sous paie-garde.wache.mjs ; data/backendFlag.js (→ lib/roles.js) importe trois modules de paie :
++// doubles vides (fabrique vi.mock, fichiers jamais ouverts). Aucun calcul de paie n'est en jeu dans ce banc.
++vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: () => [] }));
++vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheideQuelle: () => {} }));
++vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import { _readFromFuerBank } from "../../data/backendFlag.js";
++import { akteurLeserSetzen } from "../../lib/akteurKarte.js";
++import { V2L_CSS } from "../../modules/v2/ansicht/lage/stil.js";
++import { LageVollAnsicht } from "../../modules/v2/ansicht/lage/V2LageVoll.jsx";
++import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "../../modules/v2/ansicht/lage/kopie.js";
++
++const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
++const PROD_V2L = "db86485d3bfe0a42b95a3490cd6edfec4778d8b97b191dbcb4a20df2ff53bf71";   // git show 0cfa530676:src/modules/v2/ansicht/lage/stil.js
++const ALT_OL = '<ol class="v2l-kette" style="list-style:none;margin:0;padding:0">';
++function setzen(zugang) {
++  const k = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an" };
++  if (zugang) k["concept:v2_zugang_c1_1219"] = "an";
++  _readFromFuerBank(k); schalterLeserSetzen(() => k); akteurLeserSetzen(() => ({ drole: "chefin" }));
++}
++afterEach(() => { _readFromFuerBank({}); schalterLeserSetzen(null); akteurLeserSetzen(null); });
++const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: false }] };
++const lage = () => r(h(LageVollAnsicht, { quelle: { verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: KOPIE_JETZT + 6 * 1440, stand: KOPIE_STAND, kopf: null, quellen: {} },
++  kette: KETTE, einsaetze: [], heute: "2026-12-16", onGehZu: () => {}, dossierAn: true }));
++
++describe("I154n · Lage voll, reste de F12 sous concept:v2_zugang_c1_1219", () => {
++  it("① V2L_CSS = prod à l'octet", () => {
++    expect(sha(V2L_CSS)).toBe(PROD_V2L);
++    expect(V2L_CSS).not.toContain("2.75rem");
++  });
++  it("② clé AUS : la Kette garde le style de la prod ; aucune feuille ZUGANG_C1", () => {
++    setzen(false);
++    const m = lage();
++    expect(m).toContain(ALT_OL);
++    expect(m).not.toContain("data-zugang-c1");
++    expect(m).toContain(r(h("style", null, V2L_CSS)));
++  });
++  it("③ clé AN : la Kette sans style en ligne ; la feuille ZUGANG_C1 posée", () => {
++    setzen(true);
++    const m = lage();
++    expect(m).toContain('<ol class="v2l-kette">');
++    expect(m).toContain("data-zugang-c1");
++  });
++});
+diff --git a/src/modules/v2/ansicht/__tests__/_montagesFremd.js b/src/modules/v2/ansicht/__tests__/_montagesFremd.js
+index d3d3d4395f..2cb0acfd4e 100644
+--- a/src/modules/v2/ansicht/__tests__/_montagesFremd.js
++++ b/src/modules/v2/ansicht/__tests__/_montagesFremd.js
+@@ -55,7 +55,7 @@ export const FREMD_STUECKE = Object.freeze({
+   "src/modules/v2/ansicht/lage/V2LageVoll.jsx": [
+     ["import { useMemo, useState } from \"react\";\nimport { tt } from \"../../../../i18n.js\"; import { schalterAn } from \"../../../../lib/schalterKarte.js\"; import { anzeigeDatum } from \"../../zeit/anzeigeDatum.js\";   /* n1-stand 02 : fix:lage_voll_datum_1219 (AUS : la valeur brute, à l'octet) · fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */\n/* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT arrive par la prop `lage` (V2LageKopf la transmet telle quelle) */",
+      "import { useMemo, useState } from \"react\";\nimport { tt } from \"../../../../i18n.js\";\nimport { leitstandRechnen } from \"../../../zwillingRegler/leitstandPremium/modell.js\";"],
+-    ["import { lageKopf } from \"../lageKopf.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktChip } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from \"../zugangc1/ZugangC1Stil.jsx\";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */\nimport { V2Dossier } from \"../V2Dossier.jsx\"; import { glossarDazu } from \"../glossar/V2Glossar.jsx\";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */\nimport { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from \"../schalter.js\"; import { fermetureAn } from \"../fermeture.js\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */",
++    ["import { lageKopf } from \"../lageKopf.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktChip } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil, lageKetteStil } from \"../zugangc1/ZugangC1Stil.jsx\";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */\nimport { V2Dossier } from \"../V2Dossier.jsx\"; import { glossarDazu } from \"../glossar/V2Glossar.jsx\";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */\nimport { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from \"../schalter.js\"; import { fermetureAn } from \"../fermeture.js\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */",
+      "import { lageKopf } from \"../lageKopf.js\";\nimport { V2Stil, NeuMarke, KopieBand, VerdiktChip } from \"../Teile.jsx\"; import { ArbeitsstandMarke } from \"../ArbeitsstandMarke.jsx\";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */\nimport { V2Dossier } from \"../V2Dossier.jsx\";\nimport { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from \"../schalter.js\"; import { fermetureAn } from \"../fermeture.js\";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */"],
+     ["import { useLeser } from \"../../anschluss/leserHook.js\";\nimport { useAppStand, heuteIso } from \"../../anschluss/QuellenBand.jsx\";   import { appStandZeiten } from \"../../anschluss/appStand.js\"; import { lageWidersprueche } from \"../../quellen/widerspruchLage.js\"; import { widerspruchBandDazu } from \"../../quellen/WiderspruchBand.jsx\";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */",
+      "import { useLeser } from \"../../anschluss/leserHook.js\";\nimport { useAppStand, heuteIso } from \"../../anschluss/QuellenBand.jsx\";"],
+@@ -95,6 +95,8 @@ export const FREMD_STUECKE = Object.freeze({
+      "            {e.gruende.length ? <details><summary>{tt(\"Warum?\")} ({e.gruende.length})</summary><ul>{e.gruende.map((x) => <li key={x}>{tt(x)}</li>)}</ul></details> : null}\n            <div className=\"v2e-quellen\">{e.quellen.map((x) => <span key={x.k} className=\"v2e-chip\" data-gelesen={x.s === \"gelesen\" ? \"ja\" : \"nein\"}>{tt(x.k)}: {tt(x.s)}</span>)}</div>"],
+     ["      <div className=\"v2e-karte\">\n        <h3>{tt(\"Kennzahlen\")}</h3>{stempelDazu({ Wochenplan: (q.quellen || {}).Wochenplan || \"nicht gelesen\" }, { kopie: q.kopie })}",
+      "      <div className=\"v2e-karte\">\n        <h3>{tt(\"Kennzahlen\")}</h3>"],
++    ["        <h3>{tt(\"Kette der Stunde\")}</h3>\n        <ol className=\"v2l-kette\" style={lageKetteStil()}>{glieder.map((g) => (",
++     "        <h3>{tt(\"Kette der Stunde\")}</h3>\n        <ol className=\"v2l-kette\">{glieder.map((g) => ("],
+     ["        <div className=\"v2l-leiste\" role=\"list\">{leiste.map((h) => (\n          <div key={h.key} role=\"listitem\" data-key={h.key} data-gelesen={h.gelesen ? \"ja\" : \"nein\"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null || !lageGelesen ? tt(\"nicht gelesen\") : `${h.anzahl} ${tt(h.anzahl === 1 ? \"Einsatz\" : \"Einsätze\")}`}</b></div>))}</div>",
+      "        <div className=\"v2l-leiste\" role=\"list\">{leiste.map((h) => (\n          <div key={h.key} role=\"listitem\" data-key={h.key} data-gelesen={h.gelesen ? \"ja\" : \"nein\"} title={tt(h.genau)}><span>{tt(h.text)}</span><b>{h.anzahl == null ? tt(\"nicht gelesen\") : `${h.anzahl} ${tt(h.anzahl === 1 ? \"Einsatz\" : \"Einsätze\")}`}</b></div>))}</div>"],
+     ["        <details className=\"v2l-ex\" data-v2l-experte=\"\"><summary>{tt(\"Experte\")}</summary>\n          <dl className=\"v2l-dl\"><dt>{tt(\"Version\")}</dt><dd>{tt(ex.version)}</dd><dt>{tt(\"Fenster\")}</dt><dd>{ex.fenster}</dd><dt>{tt(\"Stand\")}</dt><dd>{schalterAn(\"fix:lage_voll_datum_1219\") ? anzeigeDatum(ex.stand) : ex.stand}</dd></dl>",
+diff --git a/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx b/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx
+index 029af983e9..1366f65638 100644
+--- a/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx
++++ b/src/modules/v2/ansicht/karte/__tests__/liste-karte-1219.test.jsx
+@@ -33,7 +33,9 @@ const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZE
+ // chacun une seule fois et présent tel quel dans l'hôte d'aujourd'hui : tout le reste du rendu reste comparé à l'octet.
+ // 19.12 (V2-SELBST, ordre COORD) : ces deux écarts sont désormais sous fix:lage_voll_c1_1219 ; clé AUS (la carte de ce banc) = la base telle
+ // quelle, plus rien à y reporter.
+-const C1_NACH_BASIS = [];
++// I154n (patch lage-f12) : la base d5ad28b54b EST F12 (style en ligne de la Kette retiré sans clé) ; clé zugang AUS, l'hôte rend de
++// nouveau le style de la prod (lageKetteStil() = LAGE_KETTE_ALT) : il est reporté dans la base, littéralement.
++const C1_NACH_BASIS = [["I154n", ...['<ol className="v2l-kette">', '<ol className="v2l-kette" style={{ listStyle: "none", margin: 0, padding: 0 }}>']]];
+ const basisMitC1 = (src) => C1_NACH_BASIS.reduce((s, [sha, alt, neu]) => {
+   if (s.split(alt).length !== 2) throw new Error(`${sha} : « ${alt} » absent ou multiple dans la base`);
+   if (!lies(HOST).includes(neu.split("{")[0])) throw new Error(`${sha} : « ${neu} » absent de l'hôte`);
+diff --git a/src/modules/v2/ansicht/lage/V2LageVoll.jsx b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+index 31cb59c528..ccb1609d51 100644
+--- a/src/modules/v2/ansicht/lage/V2LageVoll.jsx
++++ b/src/modules/v2/ansicht/lage/V2LageVoll.jsx
+@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
+ import { tt } from "../../../../i18n.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   /* n1-stand 02 : fix:lage_voll_datum_1219 (AUS : la valeur brute, à l'octet) · fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */
+ /* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT arrive par la prop `lage` (V2LageKopf la transmet telle quelle) */
+ import { lageKopf } from "../lageKopf.js";
+-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
++import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */ import { ZugangC1Stil, lageKetteStil } from "../zugangc1/ZugangC1Stil.jsx";   /* C2-ZUGANG-C1 (concept:v2_zugang_c1_1219 ; AUS : null, à l'octet) */
+ import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
+ import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js"; import { fermetureAn } from "../fermeture.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
+ import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
+@@ -124,7 +124,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
+         <h3>{tt("Kennzahlen")}</h3>{stempelDazu({ Wochenplan: (q.quellen || {}).Wochenplan || "nicht gelesen" }, { kopie: q.kopie })}
+         <div className="v2l-kz">{kz.map((x) => <div key={x.key} data-v2l-kz={x.key}><span className="v2e-leise">{tt(x.name)}</span><b>{tt(x.wert)}</b>{x.basis ? <small>{tt(x.basis)}</small> : null}</div>)}</div>
+         <h3>{tt("Kette der Stunde")}</h3>
+-        <ol className="v2l-kette">{glieder.map((g) => (
++        <ol className="v2l-kette" style={lageKetteStil()}>{glieder.map((g) => (
+           <li key={g.nr} className="v2l-glied" data-glied={g.nr} data-gemessen={g.gemessen ? "ja" : "nein"}><span>{g.nr} · {tt(g.label)}</span><b>{tt(g.wert)}</b>{g.zusatz ? <span>{tt(g.zusatz)}</span> : null}</li>))}</ol>
+         <h3>{tt("Zeitleiste")}</h3>
+         <div className="v2l-leiste" role="list">{leiste.map((h) => (
+diff --git a/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx b/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx
+index baa9fc318c..a8a5f1e20e 100644
+--- a/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx
++++ b/src/modules/v2/ansicht/lage/__tests__/erfunden-experte-1219.test.jsx
+@@ -46,7 +46,11 @@ describe("ERFUNDEN-1219 · Lage complète, Experte", () => {
+   });
+   it("③ echte_daten AUS : le rendu de 65399fc859, à l'octet", async () => {
+     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-erfunden-1219.tmp.jsx");
+-    fs.writeFileSync(tmp, execFileSync("git", ["show", `${BASIS}:${HOST}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
++    // I154n (patch lage-f12) : 65399fc859 porte F12 (style en ligne de la Kette retiré sans clé) ; l'hôte rend de nouveau celui de la prod.
++    const kette = ['<ol className="v2l-kette">', '<ol className="v2l-kette" style={{ listStyle: "none", margin: 0, padding: 0 }}>'];
++    const roh = execFileSync("git", ["show", `${BASIS}:${HOST}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8");
++    expect(roh.split(kette[0]).length).toBe(2);
++    fs.writeFileSync(tmp, roh.replace(kette[0], kette[1]));
+     try {
+       const alt = await import(/* @vite-ignore */ tmp);
+       for (const w of [undefined, "aus", "AN", "true", ""]) {
+diff --git a/src/modules/v2/ansicht/lage/__tests__/lage-voll-c1-1219.test.jsx b/src/modules/v2/ansicht/lage/__tests__/lage-voll-c1-1219.test.jsx
+index 450670778c..b7939dc470 100644
+--- a/src/modules/v2/ansicht/lage/__tests__/lage-voll-c1-1219.test.jsx
++++ b/src/modules/v2/ansicht/lage/__tests__/lage-voll-c1-1219.test.jsx
+@@ -53,7 +53,11 @@ describe("② clé AN : les deux changements C1", () => {
+ describe("③ clé AUS = le V2LageVoll.jsx d'avant (d5ad28b54b), à l'octet", () => {
+   it("absente, « aus », « AN », « » × trois modes × réelle lue, copie", async () => {
+     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-lage-voll-c1-1219.tmp.jsx");
+-    fs.writeFileSync(tmp, execFileSync("git", ["show", `d5ad28b54b:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));
++    // I154n (patch lage-f12) : d5ad28b54b porte F12 (style en ligne de la Kette retiré sans clé) ; l'hôte rend de nouveau celui de la prod.
++    const kette = ['<ol className="v2l-kette">', '<ol className="v2l-kette" style={{ listStyle: "none", margin: 0, padding: 0 }}>'];
++    const roh = execFileSync("git", ["show", `d5ad28b54b:${HOST}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
++    expect(roh.split(kette[0]).length).toBe(2);
++    fs.writeFileSync(tmp, roh.replace(kette[0], kette[1]));
+     try {
+       const alt = await import(/* @vite-ignore */ tmp);
+       const KETTE = { glieder: [1, 2, 3, 4, 5, 7].map((nr) => ({ nr, gemessen: false })) };
+diff --git a/src/modules/v2/ansicht/lage/stil.js b/src/modules/v2/ansicht/lage/stil.js
+index 9d56e299a7..c21185d428 100644
+--- a/src/modules/v2/ansicht/lage/stil.js
++++ b/src/modules/v2/ansicht/lage/stil.js
+@@ -7,12 +7,12 @@ export const V2L_CSS = `
+ .v2l-kopf h2{font-size:var(--fs-xl)}
+ .v2l-meta{display:flex;flex-wrap:wrap;gap:.375rem .75rem;align-items:center;font-size:var(--fs-sm);color:var(--tx-muted)}
+ .v2l-seg{display:inline-flex;padding:.1875rem;border:1px solid var(--linie-weich);border-radius:62.5rem;background:var(--grund);gap:.125rem}
+-.v2l-seg button{min-height:2.75rem;padding:0 .875rem;border:0;border-radius:62.5rem;background:none;color:var(--tx-body,var(--tinte));font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
++.v2l-seg button{min-height:2.5rem;padding:0 .875rem;border:0;border-radius:62.5rem;background:none;color:var(--tx-body,var(--tinte));font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+ .v2l-seg button[aria-pressed=true]{background:var(--flaeche);color:var(--akzent-tx);font-weight:750;box-shadow:0 .0625rem .25rem color-mix(in srgb,var(--tinte) 14%,transparent)}
+ .v2l-seg button:focus-visible,.v2l-zeile:focus-visible,.v2l-chip:focus-visible{outline:.125rem solid var(--fokus,var(--akzent-tx));outline-offset:.125rem}
+-.v2l-umfang summary{min-height:2.75rem;font-size:var(--fs-sm)}
++.v2l-umfang summary{min-height:2.5rem;font-size:var(--fs-sm)}
+ .v2l-chips{display:flex;flex-wrap:wrap;gap:.375rem;padding:.25rem 0}
+-.v2l-chip{min-height:2.75rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);cursor:pointer}
++.v2l-chip{min-height:2.5rem;padding:0 .875rem;border:1px solid var(--linie);border-radius:62.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+ .v2l-chip[aria-pressed=true]{border-color:var(--akzent);background:color-mix(in oklab,var(--akzent) 16%,var(--flaeche));color:var(--akzent-tx);font-weight:700}
+ .v2l-sim{display:flex;align-items:center;gap:.5rem;padding:.625rem .875rem;border-radius:.75rem;border:1px dashed var(--akzent-tx);background:color-mix(in oklab,var(--akzent) 12%,var(--flaeche));color:var(--akzent-tx);font-weight:700;font-size:var(--fs-sm)}
+ .v2l-sim svg{flex:none;width:1.125rem;height:1.125rem}
+@@ -35,7 +35,7 @@ export const V2L_CSS = `
+ .v2l-kz>div{display:flex;flex-direction:column;gap:.125rem;padding:.75rem .875rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
+ .v2l-kz b{font-size:var(--fs-lg,1.125rem);font-variant-numeric:tabular-nums}
+ .v2l-kz small{font-size:var(--fs-xs);color:var(--tx-muted)}
+-.v2l-kette{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;counter-reset:gl}
++.v2l-kette{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;counter-reset:gl}
+ .v2l-glied{position:relative;display:flex;flex-direction:column;gap:.125rem;padding:.625rem .75rem;border:1px solid var(--linie-weich);border-radius:.75rem;background:var(--grund);font-size:var(--fs-sm)}
+ .v2l-glied[data-gemessen=nein]{border-style:dashed}
+ .v2l-glied span{font-size:var(--fs-xs);color:var(--tx-muted)}
+diff --git a/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-aus-1219.json b/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-aus-1219.json
+index a54a203a75..7563fbe44a 100644
+--- a/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-aus-1219.json
++++ b/src/modules/v2/ansicht/zugangc1/__tests__/zugang-c1-aus-1219.json
+@@ -88,5 +88,23 @@
+       "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
+       "laenge": 35588
+     }
++  },
++  "essai-b11f5dfc1a-I154n-lage-f12-prod": {
++    "lageVoll": {
++      "sha256": "94c905f765f784646d1617b9a976baa0ab0f31258ab92ee2e8766c700e6f58da",
++      "laenge": 24714
++    },
++    "lage": {
++      "sha256": "ea8cdb72afc50cacf8af7b0e03cd03615f2ef8c3a31a3a7886fc9da71438b0c9",
++      "laenge": 19285
++    },
++    "dossier": {
++      "sha256": "bc829ae58158f134fb7a8791d0f70788e28b9cdb8004e99de776566c9611fdae",
++      "laenge": 31874
++    },
++    "krise": {
++      "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
++      "laenge": 35588
++    }
+   }
+ }
