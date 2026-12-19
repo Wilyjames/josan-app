@@ -94,6 +94,32 @@ Le **code** de la ville seulement (`planspiel.gen.js`, `spaet.js`) est chargé a
 
 Lancer les lectures avant ce calcul, en parallèle, donnerait encore ≈ 2 s, mais demande une ligne de `PlanspielTor` : c'est à la coordination de décider.
 
+## 3 ter. Planspiel — partie 2 : les lectures au premier geste (décision COORD 02:38, `reprise/planspiel-vorladen-2-1219`)
+
+Même clé `perf:planspiel_vorladen_1219`. **`PlanspielTor.jsx` n'est pas touché.** Compléter ses lignes casse la garde `puls-1218` : exactement 2 lignes différentes de 18162ffef6, déjà prises.
+
+- Sous la clé AN, un écouteur (capture, passif) voit le **premier geste** sur l'onglet fermé : survol, appui, focus ou clic. Il lance `quellenVorziehen` (`quellen.js`), une fois par 10 s.
+- La première lecture par défaut qui suit (même profil, même jour, moins de 30 s) reprend cette lecture déjà partie : même fonction, mêmes arguments.
+- Mesuré : lancées dans le clic seul, les lectures restaient derrière les ≈ 4 s de calcul de la ville, parce que le client Supabase attend sa session. Au survol, le fil principal est encore libre.
+
+**Mesure** : même build (`1a8e72b93c` + partie 2), clé AUS / AN, 2 tours alternés, au calme, `--supa-gzip --dok-koepfe`.
+- Geste du banc : `hover:` (la souris passe sur l'onglet), 300 ms, puis clic.
+- On mesure la ville dessinée, en ms après le clic. JSON dans `vitesse4-1219-2/`.
+- Avec la clé AN, la colonne mesure les deux parties ensemble : le code est préchargé, et les lectures partent au geste.
+
+| geste | largeur | AUS | AN (parties 1 + 2) | Δ médiane |
+|---|---|---|---|---|
+| ouverture de MZ, survol, clic | 1280 | 7 776 / 8 786 | 6 184 / 3 868 | **−3,3 s** |
+| ouverture de MZ, survol, clic | 390 | 8 060 / 7 193 | 5 405 / 3 836 | **−3,0 s** |
+| 10 s sur MZ, survol, clic | 1280 | 7 744 / 8 172 | 3 643 / 3 699 | **−4,3 s** |
+| 10 s sur MZ, survol, clic | 390 | 7 118 / 6 811 | 3 716 / 4 086 | **−3,1 s** |
+
+Sans survol (clic au clavier ou banc `el.click()`), seule la partie 1 joue (§3 bis).
+
+## 2 bis. Mein Zwilling — la mesure de V2-MZ
+
+Mesure complète de `geteilt-mz` : `docs/plan-1217/vitesse/MESURE-VITESSE4-MZ.md` (`reprise/mz-schnell-n-1219` @37ccd0b036). À froid, écran 9,8 → 6,8 s en 1280 et en 390 ; à chaud, inchangé.
+
 ## 4. V2 Lage / Dossier / Krise — pas de coût lourd
 
 | | 1280 froid | 1280 calme | 390 froid | 390 calme |

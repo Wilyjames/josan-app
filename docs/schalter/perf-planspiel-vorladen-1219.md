@@ -22,7 +22,8 @@ Au clic sur « Planspiel » (Mein Zwilling) : `planspiel.gen` (≈ 590 Ko gz, 3,
   Un échec est avalé : l'onglet recharge et relit lui-même. L'écouteur relit la clé à chaque clic (AUS en cours de page : rien).
 * Les lectures de la ville partent déjà en parallèle (`quellenLesen`, `Promise.all`).
 * **Partie 2** (décision COORD 02:38, branche `reprise/planspiel-vorladen-2-1219`) : au clic sur l'onglet, la ville
-  calcule ≈ 4 s (démarrage) AVANT de lire. Sous la clé AN, un écouteur (capture, passif) voit le clic sur
+  calcule ≈ 4 s (démarrage) AVANT de lire. Sous la clé AN, un écouteur (capture, passif) voit le premier geste (survol,
+  appui, focus, clic ; une fois par 10 s) sur
   `[data-geste="planspiel-reiter-planspiel"]` (onglet pas encore ouvert) et appelle `quellenVorziehen` (`quellen.js`) :
   les lectures partent tout de suite. La première lecture par défaut qui suit (même profil, même jour, moins de 30 s)
   reprend cette lecture déjà partie, une seule fois ; toute autre lecture relit comme hier. Même fonction, mêmes
@@ -40,4 +41,5 @@ Aucune donnée, aucune migration.
 ## Bancs
 * `src/__tests__/vitesse4-1219/planspiel-code-vorladen.test.js` (AUS : rien ; AN : profils du bureau seulement, une fois,
   après load + 1 s + repos ; hôte = une ligne complétée).
-* Mesure : `docs/plan-1217/vitesse/MESURE-VITESSE4.md` §3 bis.
+* Mesure : `docs/plan-1217/vitesse/MESURE-VITESSE4.md` §3 bis (code préchargé : −0,5 à −1,8 s) et §3 ter (avec les
+  lectures au premier geste : −3,0 à −4,3 s, ville ≈ 3,7 s au lieu de ≈ 7,8 s).
