@@ -12,7 +12,7 @@
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { funktionsSchluessel, voraussetzungsFunktionen, dokumentPruefung } from "./dokumente.js";
-import { qualifikationAm, NICHT_GELESEN } from "./index.js";
+import { qualifikationAm, NICHT_GELESEN } from "./richter.js";
 
 export const HF_ABDECKUNG_SCHALTER = "hotfix:abdeckung_1214";
 export const hfAbdeckungAn = () => { try { return schalterAn(HF_ABDECKUNG_SCHALTER) === true; } catch { return false; } };
