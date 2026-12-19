@@ -72,7 +72,7 @@ Attente de la coordination.
 - app-pruefen 1440 : clé AUS ohneProbe = 11 ; clés AN (sha final) ohneProbe = 0 (193 essayés). Reste dans ④ : 1-2 « sans fiche/sans phrase » de timing, ligne différente à chaque passe, présents aussi clé AUS.
 - Branches remplacées : rouges-probe-fest-1219 76c580d24f (essai, étroite), rouges-probe-fest-hotfix-1219 (base 0cfa).
 
-## 19.12 09:00Z
+## 19.12 08:01Z (heure réelle date -u)
 - HOTFIX Planspiel 4ce58c5a4b enregistré par COORD (fusion par PLANSPIEL dans reprise/hotfix-planspiel-1219).
 - ④ « sans fiche » = CLICS PERDUS, pas de lenteur (ouvrir 56 ms, revenir 65 ms, médianes 207 lignes) : la fiche de la ville refait son
   innerHTML à chaque redessin, einstellenMontieren démontait la racine React (ligne ouverte, valeur, Grund perdus).
