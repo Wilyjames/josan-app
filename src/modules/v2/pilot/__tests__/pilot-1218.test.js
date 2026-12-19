@@ -140,9 +140,9 @@ describe("V2 · PILOT · cohérence avec plan.js (compte 2)", () => {
       expect(r.naechste === "vorbereitung", `${recette}/${stopp}/${fach}`).toBe(u.entscheidung === "Vorbereitung");
     }
   });
-  it("écart CONNU (fichier c2, non touché) : la fiche de plan.js accepte une correction sans rejeu, la mienne non", () => {
+  it("écart FERMÉ (A27) : la fiche de plan.js refuse aussi une correction sans rejeu — une seule règle", () => {
     const sans = { aktuell: "SI · X", v2: "SI · offen", versionen: { Wochenplan: "v7" }, entscheidung: "korrigiert", begruendung: "Ruhezeit", motiv: "regel_falsch" };
-    expect(abweichungAnlegen(sans).fehler).toBeUndefined();                      // plan.js : acceptée
+    expect(abweichungAnlegen(sans)).toEqual({ fehler: true, fehlt: ["fall"] });   // plan.js : refusée (A27)
     expect(abweichungPruefen(voll({ entscheidung: { grund: "regel_falsch", begruendung: "Ruhezeit", wer: "Disposition" } })).vollstaendig).toBe(false);   // concept 17.4 : « rejouer chaque correction »
   });
 });
