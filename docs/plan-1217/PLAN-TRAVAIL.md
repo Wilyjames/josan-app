@@ -1,7 +1,7 @@
 # PLAN DE TRAVAIL VIVANT — plan 1217 (COORD2 + COORD3)
 
 > Mis à jour par COORD2 à CHAQUE ronde (toutes les 15-30 min). Le compte 3 ne l'écrit pas : il écrit MESSAGES-C3.md.
-> Dernière mise à jour : 19.12.2026 11:22Z (date -u) · PROD = a4592778f0 · ESSAI (pose n) = e09a5f2ad1
+> Dernière mise à jour : 19.12.2026 11:22Z (date -u) · PROD = 96a863913d · ESSAI (pose n) = e09a5f2ad1
 
 ## 0. Règle du jeu (ordre du Chef, 19.12)
 - **Rien n'est oublié** : aucune clé laissée éteinte sans décision écrite, aucune migration oubliée, aucun rouge non corrigé.
