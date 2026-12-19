@@ -19,6 +19,13 @@ describe("garde de paie de la suite", () => {
     expect(() => execFileSync("grep", ["-n", "x", "src/lib/woche.js"])).toThrow(/garde de paie/);
     expect(vider().length).toBeGreaterThan(0);
   });
+  it("magie d'exclusion acceptée sous toutes ses formes ; un vrai chemin de paie toujours refusé (non-régression COORD 07:27Z)", () => {
+    for (const x of [":(exclude,glob)**/lohn*", ":(exclude)src/modules/lohn", ":(top,exclude)src/lib/lohnKontoProfile.js", ":(glob,exclude)**/woche.js", ":!src/modules/lohn", ":^**/lohn*"])
+      expect(() => execFileSync("git", ["grep", "-c", "appTorSetzen", "--", "src/supabase.js", x], { encoding: "utf8" }), x).not.toThrow();
+    for (const x of ["src/modules/lohn/repository.js", "src/lib/lohnKontoProfile.js", ":(glob)**/lohn*.js", "src/modules/x/woche.js"])
+      expect(() => execFileSync("git", ["grep", "-c", "x", "--", x], { encoding: "utf8" }), x).toThrow(/garde de paie/);
+    vider();
+  });
   it("lire hors paie passe ; un motif « lohn… » n'est pas un chemin", () => {
     expect(readFileSync("package.json", "utf8")).toMatch(/"name"/);
     expect(execFileSync("git", ["grep", "-c", "lohnKonto", "--", "src/lib/roles.js"], { encoding: "utf8" })).toMatch(/^src\/lib\/roles\.js:\d+/);
