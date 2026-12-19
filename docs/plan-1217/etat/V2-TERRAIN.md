@@ -131,3 +131,6 @@ Mission : étude V2-1 §16 Lot B. Découpage : **3a = la Lage V2 complète** (fa
 - 05:00 · VERDICTS CLÉS TERRAIN PRÊT : reprise/terrain-verdict-cles-1219 @48c991bb7d — terrain VERT, echte_daten VERT avec V2E_ECHT_CSS (rouge sans), kennung VERT ; CSS 0 défaut (128 sessions) ; complet 0 défaut de clé (1 faux positif Stadt expliqué). Aucun lot en cours.
 - 06:03 · HOTFIX7 PRÊT FINAL reprise/pose-1219-hotfix7 @3d928b362c (jamais la Kopie avec echte_daten AN ; banc ohne-kopie 17/17 + V2 kopie-stand-null 64/64 ; Chromium 0 trace, mutant 15) · ma-optionen vert sur 9cceb27ef3 (rien à faire) · « Punkt » PRÊT reprise/terrain-punkt-1219 @62b848f27e. Aucun lot en cours.
 - 06:14 · HOTFIX7b PRÊT reprise/pose-1219-hotfix7b @bbc264587a (assistent l.65, echt.js l.260 ; banc kopie-wort 5/5) · banc ③ pour l'essai PRÊT reprise/terrain-banc-h7-essai-1219 @dca848a9be (23/23). Aucun lot en cours.
+
+- 06:1x UTC : HOTFIX7b point 3 PRÊT reprise/pose-1219-hotfix7b @1ec2cda549 (Ausführung : montants filtrés hors droit Geld ; RECETTE rallumage-echt-r02 49/49, 5 rouges sans correctif). Banc lookbehind retiré @241c708319 (copié à B).
+- 06:2x UTC : lot ZielVier (essai 324b843ef3) en banc : `if (kopieGesperrt() && !zielEchtAn())`, mot « Kopie » → « angenommen » dans le Ziel réel, banc zielvier-echt-1219.
