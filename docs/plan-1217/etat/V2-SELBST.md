@@ -78,5 +78,5 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   UTC+Berlin, contre-épreuves 55000 et 42501) ; rien ne manque face à ROUGES (AUDIT-403) ; aucun correctif.
 
 ## FUTUR
-- PRÊT START-RPC ; ouvert : état prod de fix:nur_hauptprofil_1213 et sicherheit:krank_datum_1217 ; fusion du journal /
+- START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).

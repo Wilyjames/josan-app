@@ -1,244 +1,232 @@
 {
  "rolle": "lohn",
- "prod_schluessel": 283,
- "menue_ms": 920,
+ "prod_schluessel": 285,
+ "menue_ms": 960,
  "rpc": [
   {
-   "ms": 124,
+   "ms": 182,
    "name": "rpc/autopilot_stufen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 515,
+   "ms": 541,
    "name": "rpc/plan_wochen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 543,
+   "ms": 567,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 553,
+   "ms": 575,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 872,
+   "ms": 909,
    "name": "rpc/zwilling_ablauf_stufen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 884,
+   "ms": 929,
    "name": "rpc/zwilling_schutz_regler_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 919,
+   "ms": 974,
    "name": "rpc/zwilling_fristen_wirksam",
    "status": 200,
    "code": null
   },
   {
-   "ms": 935,
+   "ms": 993,
    "name": "rpc/kv_zeilen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 951,
+   "ms": 1011,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1038,
-   "name": "rpc/netz_signal_regler_waechter_tage",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1045,
-   "name": "rpc/dispo_gruppe_seit_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1053,
-   "name": "rpc/zwilling_katalog_stand",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1062,
-   "name": "rpc/zwilling_fakten_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1088,
+   "ms": 1039,
    "name": "rpc/zwilling_ablauf_kontrolle",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1098,
+   "ms": 1047,
+   "name": "rpc/dispo_gruppe_seit_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1054,
+   "name": "rpc/netz_signal_regler_waechter_tage",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1065,
+   "name": "rpc/zwilling_katalog_stand",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1078,
    "name": "rpc/zwilling_fakten_melden",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1236,
-   "name": "rpc/zwilling_vorwarnung_melden",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1241,
-   "name": "rpc/zwilling_soll_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1246,
-   "name": "rpc/zwilling_kette_woche_spanne",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1252,
-   "name": "rpc/zwilling_ersatz_offene",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1255,
-   "name": "rpc/zwilling_fristen_wirksam",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1266,
-   "name": "rpc/zwilling_vorausblick_fakten",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1378,
-   "name": "rpc/dokumente_offene_pflicht_zaehlen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1382,
-   "name": "rpc/kv_zeilen_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1386,
-   "name": "rpc/app_state_eigen_viele_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1473,
-   "name": "rpc/dokumente_koepfe_stand_seit",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1499,
-   "name": "rpc/zwilling_fakten_melden",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1505,
+   "ms": 1097,
    "name": "rpc/zwilling_fakten_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1556,
-   "name": "rpc/plan_wochen_lesen",
+   "ms": 1214,
+   "name": "rpc/zwilling_vorwarnung_melden",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1638,
-   "name": "rpc/plan_wochen_lesen",
+   "ms": 1218,
+   "name": "rpc/zwilling_soll_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1654,
-   "name": "rpc/kv_zeilen_lesen",
+   "ms": 1222,
+   "name": "rpc/zwilling_kette_woche_spanne",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1712,
+   "ms": 1225,
+   "name": "rpc/zwilling_fristen_wirksam",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1233,
+   "name": "rpc/zwilling_vorausblick_fakten",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1238,
+   "name": "rpc/zwilling_ersatz_offene",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1342,
+   "name": "rpc/dokumente_offene_pflicht_zaehlen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1434,
+   "name": "rpc/dokumente_koepfe_stand_seit",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1455,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1878,
+   "ms": 1466,
    "name": "rpc/kv_zeilen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1883,
+   "ms": 1500,
+   "name": "rpc/zwilling_fakten_melden",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1549,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1623,
+   "name": "rpc/plan_wochen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1647,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1696,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1899,
-   "name": "rpc/zwilling_messung_stunden_setzen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1903,
-   "name": "rpc/app_state_eigen_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1913,
-   "name": "rpc/zwilling_messung_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 1921,
+   "ms": 1700,
    "name": "rpc/kv_zeilen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 2224,
+   "ms": 1718,
    "name": "rpc/app_state_schreibbar",
    "status": 200,
    "code": null
   },
   {
-   "ms": 2429,
+   "ms": 1722,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1733,
+   "name": "rpc/zwilling_messung_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1748,
    "name": "rpc/verlauf_seite",
    "status": 200,
    "code": null
   },
   {
-   "ms": 2438,
+   "ms": 1758,
+   "name": "rpc/zwilling_messung_stunden_setzen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1790,
+   "name": "rpc/kv_zeilen_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 1828,
    "name": "rpc/app_state_praefix_lesen",
    "status": 200,
    "code": null

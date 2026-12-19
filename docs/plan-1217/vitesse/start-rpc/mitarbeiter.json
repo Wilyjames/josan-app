@@ -1,70 +1,70 @@
 {
  "rolle": "mitarbeiter",
- "prod_schluessel": 283,
- "menue_ms": 873,
+ "prod_schluessel": 285,
+ "menue_ms": 726,
  "rpc": [
   {
-   "ms": 196,
+   "ms": 151,
    "name": "rpc/autopilot_stufen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 354,
+   "ms": 288,
    "name": "rpc/dokumente_wahlkoepfe_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 422,
-   "name": "rpc/app_state_eigen_viele_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 504,
-   "name": "rpc/app_state_eigen_viele_lesen",
-   "status": 200,
-   "code": null
-  },
-  {
-   "ms": 510,
+   "ms": 296,
    "name": "rpc/plan_wochen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 620,
+   "ms": 433,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 885,
+   "ms": 490,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 506,
+   "name": "rpc/app_state_eigen_viele_lesen",
+   "status": 200,
+   "code": null
+  },
+  {
+   "ms": 735,
    "name": "rpc/kv_zeilen_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 901,
+   "ms": 749,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 906,
+   "ms": 789,
    "name": "rpc/nicht_stoeren_lesen",
    "status": 200,
    "code": null
   },
   {
-   "ms": 915,
+   "ms": 802,
    "name": "rpc/netz_signal_regler_waechter_tage",
    "status": 200,
    "code": null
   },
   {
-   "ms": 1169,
+   "ms": 1051,
    "name": "rpc/app_state_eigen_viele_lesen",
    "status": 200,
    "code": null

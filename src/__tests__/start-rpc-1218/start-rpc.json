@@ -283,7 +283,9 @@
   "fix:v2_geld_sicht_1218": "an",
   "fix:abwesenheit_fremd_maid_1218": "an",
   "hotfix:chiffres_c5_1217": "an",
-  "hotfix:signal_trous_1217": "an"
+  "hotfix:signal_trous_1217": "an",
+  "fix:nur_hauptprofil_1213": "an",
+  "sicherheit:krank_datum_1217": "an"
  },
  "aufrufe": [
   {
@@ -329,17 +331,7 @@
   {
    "profil": "chefin",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtn67tz-35-rpkxuo\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtn67tz-35-rpkxuo\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtn67tz-35-rpkxuo\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
-  },
-  {
-   "profil": "chefin",
-   "name": "zwilling_kette_woche_spanne",
-   "body": "{\"p_wochen\":26}"
-  },
-  {
-   "profil": "chefin",
-   "name": "zwilling_soll_lesen",
-   "body": "{}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnjzuw-35-78m29y\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnjzuw-35-78m29y\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnjzuw-35-78m29y\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "chefin",
@@ -348,8 +340,18 @@
   },
   {
    "profil": "chefin",
+   "name": "zwilling_soll_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "chefin",
    "name": "zwilling_ersatz_offene",
    "body": "{}"
+  },
+  {
+   "profil": "chefin",
+   "name": "zwilling_kette_woche_spanne",
+   "body": "{\"p_wochen\":26}"
   },
   {
    "profil": "chefin",
@@ -384,7 +386,7 @@
   {
    "profil": "chefin",
    "name": "zwilling_messung_stunden_setzen",
-   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtn67tz-35-rpkxuo\",\"h\":37.5,\"schichten\":5}]}"
+   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtnjzuw-35-78m29y\",\"h\":37.5,\"schichten\":5}]}"
   },
   {
    "profil": "chefin",
@@ -438,12 +440,7 @@
   },
   {
    "profil": "einsatzleiter",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtn8ons-35-6arj88\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtn8ons-35-6arj88\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtn8ons-35-6arj88\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
-  },
-  {
-   "profil": "einsatzleiter",
-   "name": "zwilling_ablauf_kontrolle",
+   "name": "zwilling_katalog_stand",
    "body": "{}"
   },
   {
@@ -453,13 +450,23 @@
   },
   {
    "profil": "einsatzleiter",
-   "name": "zwilling_katalog_stand",
+   "name": "zwilling_ablauf_kontrolle",
    "body": "{}"
   },
   {
    "profil": "einsatzleiter",
    "name": "zwilling_vorwarnung_melden",
    "body": "{}"
+  },
+  {
+   "profil": "einsatzleiter",
+   "name": "zwilling_soll_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "einsatzleiter",
+   "name": "zwilling_kette_woche_spanne",
+   "body": "{\"p_wochen\":26}"
   },
   {
    "profil": "einsatzleiter",
@@ -473,13 +480,8 @@
   },
   {
    "profil": "einsatzleiter",
-   "name": "zwilling_kette_woche_spanne",
-   "body": "{\"p_wochen\":26}"
-  },
-  {
-   "profil": "einsatzleiter",
-   "name": "zwilling_soll_lesen",
-   "body": "{}"
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnm8q9-35-hrpgbs\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnm8q9-35-hrpgbs\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnm8q9-35-hrpgbs\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "einsatzleiter",
@@ -513,7 +515,7 @@
   },
   {
    "profil": "fahrgemeinschaft",
-   "name": "zwilling_fristen_wirksam",
+   "name": "zwilling_ablauf_stufen_lesen",
    "body": "{}"
   },
   {
@@ -523,7 +525,7 @@
   },
   {
    "profil": "fahrgemeinschaft",
-   "name": "zwilling_ablauf_stufen_lesen",
+   "name": "zwilling_fristen_wirksam",
    "body": "{}"
   },
   {
@@ -533,7 +535,7 @@
   },
   {
    "profil": "fahrgemeinschaft",
-   "name": "zwilling_fakten_lesen",
+   "name": "zwilling_katalog_stand",
    "body": "{}"
   },
   {
@@ -543,13 +545,13 @@
   },
   {
    "profil": "fahrgemeinschaft",
-   "name": "zwilling_katalog_stand",
-   "body": "{}"
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnrol4-35-aauovo\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnrol4-35-aauovo\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnrol4-35-aauovo\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "fahrgemeinschaft",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtne79h-35-2rk1ak\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtne79h-35-2rk1ak\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtne79h-35-2rk1ak\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+   "name": "zwilling_fakten_lesen",
+   "body": "{}"
   },
   {
    "profil": "fahrgemeinschaft",
@@ -568,13 +570,13 @@
   },
   {
    "profil": "fahrgemeinschaft",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
+   "name": "zwilling_ersatz_offene",
+   "body": "{}"
   },
   {
    "profil": "fahrgemeinschaft",
-   "name": "zwilling_ersatz_offene",
-   "body": "{}"
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
   },
   {
    "profil": "fahrgemeinschaft",
@@ -593,7 +595,27 @@
   },
   {
    "profil": "fuhrpark",
+   "name": "zwilling_ablauf_stufen_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "fuhrpark",
+   "name": "zwilling_schutz_regler_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "fuhrpark",
    "name": "zwilling_fristen_wirksam",
+   "body": "{}"
+  },
+  {
+   "profil": "fuhrpark",
+   "name": "zwilling_ablauf_kontrolle",
+   "body": "{}"
+  },
+  {
+   "profil": "fuhrpark",
+   "name": "zwilling_fakten_lesen",
    "body": "{}"
   },
   {
@@ -608,28 +630,8 @@
   },
   {
    "profil": "fuhrpark",
-   "name": "zwilling_fakten_lesen",
-   "body": "{}"
-  },
-  {
-   "profil": "fuhrpark",
-   "name": "zwilling_ablauf_kontrolle",
-   "body": "{}"
-  },
-  {
-   "profil": "fuhrpark",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnae0e-35-w34e5x\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnae0e-35-w34e5x\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnae0e-35-w34e5x\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
-  },
-  {
-   "profil": "fuhrpark",
-   "name": "zwilling_ablauf_stufen_lesen",
-   "body": "{}"
-  },
-  {
-   "profil": "fuhrpark",
-   "name": "zwilling_schutz_regler_lesen",
-   "body": "{}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnnw9m-35-mh3d2a\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnnw9m-35-mh3d2a\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnnw9m-35-mh3d2a\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "fuhrpark",
@@ -673,12 +675,12 @@
   },
   {
    "profil": "kraftstoff",
-   "name": "zwilling_ablauf_stufen_lesen",
+   "name": "zwilling_schutz_regler_lesen",
    "body": "{}"
   },
   {
    "profil": "kraftstoff",
-   "name": "zwilling_schutz_regler_lesen",
+   "name": "zwilling_ablauf_stufen_lesen",
    "body": "{}"
   },
   {
@@ -688,12 +690,7 @@
   },
   {
    "profil": "kraftstoff",
-   "name": "zwilling_ablauf_kontrolle",
-   "body": "{}"
-  },
-  {
-   "profil": "kraftstoff",
-   "name": "zwilling_fakten_lesen",
+   "name": "netz_signal_regler_waechter_tage",
    "body": "{}"
   },
   {
@@ -703,13 +700,18 @@
   },
   {
    "profil": "kraftstoff",
-   "name": "netz_signal_regler_waechter_tage",
+   "name": "zwilling_ablauf_kontrolle",
    "body": "{}"
   },
   {
    "profil": "kraftstoff",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtn9ski-35-jce2ps\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtn9ski-35-jce2ps\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtn9ski-35-jce2ps\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnnbzz-35-8zda5i\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnnbzz-35-8zda5i\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnnbzz-35-8zda5i\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+  },
+  {
+   "profil": "kraftstoff",
+   "name": "zwilling_fakten_lesen",
+   "body": "{}"
   },
   {
    "profil": "kraftstoff",
@@ -728,13 +730,13 @@
   },
   {
    "profil": "kraftstoff",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
+   "name": "zwilling_ersatz_offene",
+   "body": "{}"
   },
   {
    "profil": "kraftstoff",
-   "name": "zwilling_ersatz_offene",
-   "body": "{}"
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
   },
   {
    "profil": "kraftstoff",
@@ -773,17 +775,12 @@
   },
   {
    "profil": "lnb",
-   "name": "zwilling_katalog_stand",
+   "name": "zwilling_fakten_lesen",
    "body": "{}"
   },
   {
    "profil": "lnb",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnckn9-35-1xyd85\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnckn9-35-1xyd85\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnckn9-35-1xyd85\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
-  },
-  {
-   "profil": "lnb",
-   "name": "zwilling_fakten_lesen",
+   "name": "zwilling_katalog_stand",
    "body": "{}"
   },
   {
@@ -803,18 +800,23 @@
   },
   {
    "profil": "lnb",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
-  },
-  {
-   "profil": "lnb",
    "name": "zwilling_kette_woche_spanne",
    "body": "{\"p_wochen\":26}"
   },
   {
    "profil": "lnb",
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
+  },
+  {
+   "profil": "lnb",
    "name": "zwilling_ersatz_offene",
    "body": "{}"
+  },
+  {
+   "profil": "lnb",
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"schicht_unbestaetigt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"material_nicht_bereit\",\"lohn_ist_abweichung\",\"fahrt_nach_planaenderung\",\"lohn_abrechnung_ungesehen\",\"material_rueckgabe_ueberfaellig\",\"nk_wirksamkeit_offen\",\"nk_frist_ueberschritten\",\"ln_zeitbefund_offen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnq2b7-35-a6v5y2\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnq2b7-35-a6v5y2\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnq2b7-35-a6v5y2\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"schicht_unbestaetigt:gesamt\",\"herkunft\":\"schicht_unbestaetigt\",\"regel\":\"schicht_unbestaetigt\",\"katalog_id\":\"c86873d2fb\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"Schicht nicht bestätigt\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Schicht nicht bestätigt\",\"ursache\":\"Die geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt.\",\"ziel\":\"unbest\",\"anker\":\"einsatzleiter-unbest-board-lecture\",\"anzahl\":4,\"objekte\":[]},\"frist\":null,\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"einsatzleiter\",\"lohn\",\"qm\"]}]}"
   },
   {
    "profil": "lnb",
@@ -848,6 +850,11 @@
   },
   {
    "profil": "lohn",
+   "name": "zwilling_ablauf_kontrolle",
+   "body": "{}"
+  },
+  {
+   "profil": "lohn",
    "name": "netz_signal_regler_waechter_tage",
    "body": "{}"
   },
@@ -858,18 +865,13 @@
   },
   {
    "profil": "lohn",
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnozbt-35-3vgacg\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnozbt-35-3vgacg\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnozbt-35-3vgacg\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+  },
+  {
+   "profil": "lohn",
    "name": "zwilling_fakten_lesen",
    "body": "{}"
-  },
-  {
-   "profil": "lohn",
-   "name": "zwilling_ablauf_kontrolle",
-   "body": "{}"
-  },
-  {
-   "profil": "lohn",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnbi0h-35-i2dimj\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnbi0h-35-i2dimj\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnbi0h-35-i2dimj\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "lohn",
@@ -888,13 +890,13 @@
   },
   {
    "profil": "lohn",
-   "name": "zwilling_ersatz_offene",
-   "body": "{}"
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
   },
   {
    "profil": "lohn",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
+   "name": "zwilling_ersatz_offene",
+   "body": "{}"
   },
   {
    "profil": "lohn",
@@ -903,13 +905,13 @@
   },
   {
    "profil": "lohn",
-   "name": "zwilling_messung_stunden_setzen",
-   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtnbi0h-35-i2dimj\",\"h\":37.5,\"schichten\":5}]}"
+   "name": "zwilling_messung_lesen",
+   "body": "{\"p_profil\":\"lohn\"}"
   },
   {
    "profil": "lohn",
-   "name": "zwilling_messung_lesen",
-   "body": "{\"p_profil\":\"lohn\"}"
+   "name": "zwilling_messung_stunden_setzen",
+   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtnozbt-35-3vgacg\",\"h\":37.5,\"schichten\":5}]}"
   },
   {
    "profil": "master",
@@ -943,18 +945,18 @@
   },
   {
    "profil": "master",
-   "name": "zwilling_katalog_stand",
-   "body": "{}"
-  },
-  {
-   "profil": "master",
    "name": "zwilling_ablauf_kontrolle",
    "body": "{}"
   },
   {
    "profil": "master",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtn7fbq-35-6w5o56\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtn7fbq-35-6w5o56\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtn7fbq-35-6w5o56\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnl2x6-35-lam4r6\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnl2x6-35-lam4r6\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnl2x6-35-lam4r6\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+  },
+  {
+   "profil": "master",
+   "name": "zwilling_katalog_stand",
+   "body": "{}"
   },
   {
    "profil": "master",
@@ -968,8 +970,8 @@
   },
   {
    "profil": "master",
-   "name": "zwilling_ersatz_offene",
-   "body": "{}"
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
   },
   {
    "profil": "master",
@@ -978,8 +980,8 @@
   },
   {
    "profil": "master",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
+   "name": "zwilling_ersatz_offene",
+   "body": "{}"
   },
   {
    "profil": "master",
@@ -1009,7 +1011,7 @@
   {
    "profil": "master",
    "name": "zwilling_messung_stunden_setzen",
-   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtn7fbq-35-6w5o56\",\"h\":37.5,\"schichten\":5}]}"
+   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtnl2x6-35-lam4r6\",\"h\":37.5,\"schichten\":5}]}"
   },
   {
    "profil": "master",
@@ -1043,17 +1045,17 @@
   },
   {
    "profil": "material",
-   "name": "zwilling_fristen_wirksam",
-   "body": "{}"
-  },
-  {
-   "profil": "material",
    "name": "zwilling_ablauf_stufen_lesen",
    "body": "{}"
   },
   {
    "profil": "material",
    "name": "zwilling_schutz_regler_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "material",
+   "name": "zwilling_fristen_wirksam",
    "body": "{}"
   },
   {
@@ -1079,7 +1081,7 @@
   {
    "profil": "material",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnc19q-35-2mxfrl\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnc19q-35-2mxfrl\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnc19q-35-2mxfrl\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnpivb-35-a70vek\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnpivb-35-a70vek\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnpivb-35-a70vek\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "material",
@@ -1088,13 +1090,13 @@
   },
   {
    "profil": "material",
-   "name": "zwilling_kette_woche_spanne",
-   "body": "{\"p_wochen\":26}"
+   "name": "zwilling_soll_lesen",
+   "body": "{}"
   },
   {
    "profil": "material",
-   "name": "zwilling_soll_lesen",
-   "body": "{}"
+   "name": "zwilling_kette_woche_spanne",
+   "body": "{\"p_wochen\":26}"
   },
   {
    "profil": "material",
@@ -1133,22 +1135,17 @@
   },
   {
    "profil": "projektmanager",
-   "name": "zwilling_ablauf_stufen_lesen",
-   "body": "{}"
-  },
-  {
-   "profil": "projektmanager",
    "name": "zwilling_schutz_regler_lesen",
    "body": "{}"
   },
   {
    "profil": "projektmanager",
-   "name": "zwilling_fristen_wirksam",
+   "name": "zwilling_ablauf_stufen_lesen",
    "body": "{}"
   },
   {
    "profil": "projektmanager",
-   "name": "zwilling_fakten_lesen",
+   "name": "zwilling_fristen_wirksam",
    "body": "{}"
   },
   {
@@ -1163,8 +1160,8 @@
   },
   {
    "profil": "projektmanager",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnd55w-35-wxoqb4\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnd55w-35-wxoqb4\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnd55w-35-wxoqb4\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+   "name": "zwilling_fakten_lesen",
+   "body": "{}"
   },
   {
    "profil": "projektmanager",
@@ -1188,13 +1185,13 @@
   },
   {
    "profil": "projektmanager",
-   "name": "zwilling_ersatz_offene",
-   "body": "{}"
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
   },
   {
    "profil": "projektmanager",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
+   "name": "zwilling_ersatz_offene",
+   "body": "{}"
   },
   {
    "profil": "projektmanager",
@@ -1208,17 +1205,17 @@
   },
   {
    "profil": "projektmanager",
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"schicht_unbestaetigt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"material_nicht_bereit\",\"lohn_ist_abweichung\",\"fahrt_nach_planaenderung\",\"lohn_abrechnung_ungesehen\",\"material_rueckgabe_ueberfaellig\",\"nk_wirksamkeit_offen\",\"nk_frist_ueberschritten\",\"problem_gemeldet\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnqmnv-35-ggi41k\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnqmnv-35-ggi41k\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnqmnv-35-ggi41k\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"schicht_unbestaetigt:gesamt\",\"herkunft\":\"schicht_unbestaetigt\",\"regel\":\"schicht_unbestaetigt\",\"katalog_id\":\"c86873d2fb\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"Schicht nicht bestätigt\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Schicht nicht bestätigt\",\"ursache\":\"Die geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt.\",\"ziel\":\"unbest\",\"anker\":\"einsatzleiter-unbest-board-lecture\",\"anzahl\":4,\"objekte\":[]},\"frist\":null,\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"einsatzleiter\",\"lohn\",\"qm\"]}]}"
+  },
+  {
+   "profil": "projektmanager",
    "name": "zwilling_messung_lesen",
    "body": "{\"p_profil\":\"projektmanager\"}"
   },
   {
    "profil": "qm",
    "name": "autopilot_stufen_lesen",
-   "body": "{}"
-  },
-  {
-   "profil": "qm",
-   "name": "zwilling_fristen_wirksam",
    "body": "{}"
   },
   {
@@ -1233,17 +1230,22 @@
   },
   {
    "profil": "qm",
+   "name": "zwilling_fristen_wirksam",
+   "body": "{}"
+  },
+  {
+   "profil": "qm",
    "name": "netz_signal_regler_waechter_tage",
    "body": "{}"
   },
   {
    "profil": "qm",
-   "name": "zwilling_katalog_stand",
+   "name": "zwilling_fakten_lesen",
    "body": "{}"
   },
   {
    "profil": "qm",
-   "name": "zwilling_fakten_lesen",
+   "name": "zwilling_katalog_stand",
    "body": "{}"
   },
   {
@@ -1254,16 +1256,16 @@
   {
    "profil": "qm",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtneqot-35-mcwc6e\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtneqot-35-mcwc6e\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtneqot-35-mcwc6e\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
-  },
-  {
-   "profil": "qm",
-   "name": "zwilling_vorwarnung_melden",
-   "body": "{}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtns7kr-35-9m9x9c\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtns7kr-35-9m9x9c\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtns7kr-35-9m9x9c\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "qm",
    "name": "zwilling_soll_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "qm",
+   "name": "zwilling_vorwarnung_melden",
    "body": "{}"
   },
   {
@@ -1294,7 +1296,7 @@
   {
    "profil": "qm",
    "name": "zwilling_messung_stunden_setzen",
-   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtneqot-35-mcwc6e\",\"h\":37.5,\"schichten\":5}]}"
+   "body": "{\"p_mess\":[{\"id\":\"kompass:lohn_ist_abweichung:s1-mxtns7kr-35-9m9x9c\",\"h\":37.5,\"schichten\":5}]}"
   },
   {
    "profil": "statistiker",
@@ -1318,6 +1320,11 @@
   },
   {
    "profil": "statistiker",
+   "name": "zwilling_fakten_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "statistiker",
    "name": "netz_signal_regler_waechter_tage",
    "body": "{}"
   },
@@ -1328,18 +1335,8 @@
   },
   {
    "profil": "statistiker",
-   "name": "zwilling_fakten_lesen",
-   "body": "{}"
-  },
-  {
-   "profil": "statistiker",
    "name": "zwilling_ablauf_kontrolle",
    "body": "{}"
-  },
-  {
-   "profil": "statistiker",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtn99a8-35-hitcb1\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtn99a8-35-hitcb1\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtn99a8-35-hitcb1\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "statistiker",
@@ -1358,13 +1355,13 @@
   },
   {
    "profil": "statistiker",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
+   "name": "zwilling_ersatz_offene",
+   "body": "{}"
   },
   {
    "profil": "statistiker",
-   "name": "zwilling_ersatz_offene",
-   "body": "{}"
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
   },
   {
    "profil": "statistiker",
@@ -1375,6 +1372,11 @@
    "profil": "statistiker",
    "name": "zwilling_fakten_melden",
    "body": "{\"p_quelle\":\"assistent\",\"p_herkunft\":[\"lv_waechter\"],\"p_fakten\":[]}"
+  },
+  {
+   "profil": "statistiker",
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"schicht_unbestaetigt\",\"kraftstoff_offen\",\"beleg_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"material_nicht_bereit\",\"lohn_ist_abweichung\",\"fahrt_nach_planaenderung\",\"lohn_abrechnung_ungesehen\",\"material_rueckgabe_ueberfaellig\",\"nk_wirksamkeit_offen\",\"nk_frist_ueberschritten\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnmtbs-35-qtd2as\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnmtbs-35-qtd2as\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnmtbs-35-qtd2as\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"schicht_unbestaetigt:gesamt\",\"herkunft\":\"schicht_unbestaetigt\",\"regel\":\"schicht_unbestaetigt\",\"katalog_id\":\"c86873d2fb\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"Schicht nicht bestätigt\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Schicht nicht bestätigt\",\"ursache\":\"Die geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt.\",\"ziel\":\"unbest\",\"anker\":\"einsatzleiter-unbest-board-lecture\",\"anzahl\":4,\"objekte\":[]},\"frist\":null,\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"einsatzleiter\",\"lohn\",\"qm\"]}]}"
   },
   {
    "profil": "statistiker",
@@ -1408,18 +1410,23 @@
   },
   {
    "profil": "teamleiter",
-   "name": "zwilling_fakten_lesen",
+   "name": "zwilling_katalog_stand",
    "body": "{}"
   },
   {
    "profil": "teamleiter",
-   "name": "zwilling_katalog_stand",
+   "name": "zwilling_fakten_lesen",
    "body": "{}"
   },
   {
    "profil": "teamleiter",
    "name": "zwilling_ablauf_kontrolle",
    "body": "{}"
+  },
+  {
+   "profil": "teamleiter",
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnlobq-35-04sqdr\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnlobq-35-04sqdr\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnlobq-35-04sqdr\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "teamleiter",
@@ -1438,18 +1445,13 @@
   },
   {
    "profil": "teamleiter",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
-  },
-  {
-   "profil": "teamleiter",
    "name": "zwilling_ersatz_offene",
    "body": "{}"
   },
   {
    "profil": "teamleiter",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"ln_abgelehnt\",\"schicht_unbestaetigt\",\"kraftstoff_offen\",\"beleg_fehlt\",\"ma_nicht_planbar\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"material_nicht_bereit\",\"lohn_ist_abweichung\",\"fahrt_nach_planaenderung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\",\"nachweis_laeuft_ab\",\"material_rueckgabe_ueberfaellig\",\"nk_wirksamkeit_offen\",\"nk_frist_ueberschritten\",\"problem_gemeldet\",\"ln_zeitbefund_offen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtn83vx-35-l84yyy\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtn83vx-35-l84yyy\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtn83vx-35-l84yyy\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_abgelehnt:gesamt\",\"herkunft\":\"ln_abgelehnt\",\"regel\":\"ln_abgelehnt\",\"katalog_id\":\"7ed277c4b4\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"daten\":{\"ic\":\"✅\",\"text\":\"LN abgelehnt — Eskalation (Sakra nachfassen)\",\"ursache\":\"Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":1,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]},{\"id\":\"schicht_unbestaetigt:gesamt\",\"herkunft\":\"schicht_unbestaetigt\",\"regel\":\"schicht_unbestaetigt\",\"katalog_id\":\"c86873d2fb\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"Schicht nicht bestätigt\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Schicht nicht bestätigt\",\"ursache\":\"Die geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt.\",\"ziel\":\"unbest\",\"anker\":\"einsatzleiter-unbest-board-lecture\",\"anzahl\":4,\"objekte\":[]},\"frist\":null,\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"einsatzleiter\",\"lohn\",\"qm\"]}]}"
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
   },
   {
    "profil": "teamleiter",
@@ -1488,11 +1490,6 @@
   },
   {
    "profil": "unterkunft",
-   "name": "zwilling_katalog_stand",
-   "body": "{}"
-  },
-  {
-   "profil": "unterkunft",
    "name": "zwilling_fakten_lesen",
    "body": "{}"
   },
@@ -1504,16 +1501,26 @@
   {
    "profil": "unterkunft",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtndoc0-35-mwmjbv\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtndoc0-35-mwmjbv\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtndoc0-35-mwmjbv\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnr5rv-35-9p3fwq\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnr5rv-35-9p3fwq\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnr5rv-35-9p3fwq\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "unterkunft",
-   "name": "zwilling_vorwarnung_melden",
+   "name": "zwilling_katalog_stand",
    "body": "{}"
   },
   {
    "profil": "unterkunft",
+   "name": "zwilling_vorausblick_fakten",
+   "body": "{\"p_wochen\":8}"
+  },
+  {
+   "profil": "unterkunft",
    "name": "zwilling_soll_lesen",
+   "body": "{}"
+  },
+  {
+   "profil": "unterkunft",
+   "name": "zwilling_vorwarnung_melden",
    "body": "{}"
   },
   {
@@ -1528,11 +1535,6 @@
   },
   {
    "profil": "unterkunft",
-   "name": "zwilling_vorausblick_fakten",
-   "body": "{\"p_wochen\":8}"
-  },
-  {
-   "profil": "unterkunft",
    "name": "zwilling_fakten_melden",
    "body": "{\"p_quelle\":\"assistent\",\"p_herkunft\":[\"material_nachbestell_radar\"],\"p_fakten\":[]}"
   },
@@ -1543,13 +1545,13 @@
   },
   {
    "profil": "unterkunft",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"assistent\",\"p_herkunft\":[\"unterkunft_bedarf\"],\"p_fakten\":[]}"
+   "name": "zwilling_messung_lesen",
+   "body": "{\"p_profil\":\"unterkunft\"}"
   },
   {
    "profil": "unterkunft",
-   "name": "zwilling_messung_lesen",
-   "body": "{\"p_profil\":\"unterkunft\"}"
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"assistent\",\"p_herkunft\":[\"unterkunft_bedarf\"],\"p_fakten\":[]}"
   },
   {
    "profil": "unterkunft",
@@ -1583,12 +1585,12 @@
   },
   {
    "profil": "verwaltung",
-   "name": "zwilling_fakten_lesen",
+   "name": "zwilling_katalog_stand",
    "body": "{}"
   },
   {
    "profil": "verwaltung",
-   "name": "zwilling_katalog_stand",
+   "name": "zwilling_fakten_lesen",
    "body": "{}"
   },
   {
@@ -1599,7 +1601,7 @@
   {
    "profil": "verwaltung",
    "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnayn9-35-abqa8x\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnayn9-35-abqa8x\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnayn9-35-abqa8x\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
+   "body": "{\"p_quelle\":\"kompass\",\"p_herkunft\":[\"schicht_problem\",\"ln_fehlt\",\"einweisung_fehlt\",\"abwesenheit_offen\",\"lohn_ist_abweichung\",\"lohn_abrechnung_ungesehen\",\"pflicht_vor_einsatz\"],\"p_fakten\":[{\"id\":\"lohn_ist_abweichung:s1-mxtnog2l-35-w4sssp\",\"herkunft\":\"lohn_ist_abweichung\",\"regel\":\"lohn_ist_abweichung\",\"katalog_id\":\"be375f100b\",\"objekt_art\":\"schicht\",\"objekt_ref\":\"s1-mxtnog2l-35-w4sssp\",\"titel\":\"Mehr Ist-Stunden als geplant\",\"daten\":{\"ic\":\"🕒\",\"text\":\"Mehr Ist-Stunden als geplant\",\"ursache\":\"Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.\",\"baustelle\":\"Karlsruhe Gbf\",\"sid\":\"s1-mxtnog2l-35-w4sssp\",\"tag\":\"2026-12-14\",\"ziel\":\"lohnmonat\",\"anzahl\":1,\"objekte\":[\"Enno Sandmark\"],\"person\":\"Enno Sandmark\",\"stand\":\"mehr\"},\"frist\":\"2026-12-14\",\"schwere\":\"orange\",\"inhaber\":[\"master\",\"chefin\",\"lohn\",\"qm\"]},{\"id\":\"ln_fehlt:gesamt\",\"herkunft\":\"ln_fehlt\",\"regel\":\"ln_fehlt\",\"katalog_id\":\"e1653ac7cc\",\"objekt_art\":null,\"objekt_ref\":null,\"titel\":\"LN fehlt\",\"daten\":{\"ic\":\"📄\",\"text\":\"LN fehlt\",\"ursache\":\"Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.\",\"ziel\":\"ln\",\"anker\":\"teamleiter-ln-anfordern\",\"anzahl\":2,\"objekte\":[]},\"frist\":null,\"schwere\":\"rot\",\"inhaber\":[\"master\",\"chefin\",\"teamleiter\",\"lnb\",\"qm\"]}]}"
   },
   {
    "profil": "verwaltung",
@@ -1609,11 +1611,6 @@
   {
    "profil": "verwaltung",
    "name": "zwilling_soll_lesen",
-   "body": "{}"
-  },
-  {
-   "profil": "verwaltung",
-   "name": "zwilling_ersatz_offene",
    "body": "{}"
   },
   {
@@ -1628,6 +1625,11 @@
   },
   {
    "profil": "verwaltung",
+   "name": "zwilling_ersatz_offene",
+   "body": "{}"
+  },
+  {
+   "profil": "verwaltung",
    "name": "zwilling_fakten_melden",
    "body": "{\"p_quelle\":\"assistent\",\"p_herkunft\":[\"material_nachbestell_radar\"],\"p_fakten\":[]}"
   },
@@ -1638,13 +1640,13 @@
   },
   {
    "profil": "verwaltung",
-   "name": "zwilling_messung_lesen",
-   "body": "{\"p_profil\":\"verwaltung\"}"
+   "name": "zwilling_fakten_melden",
+   "body": "{\"p_quelle\":\"assistent\",\"p_herkunft\":[\"unterkunft_bedarf\"],\"p_fakten\":[]}"
   },
   {
    "profil": "verwaltung",
-   "name": "zwilling_fakten_melden",
-   "body": "{\"p_quelle\":\"assistent\",\"p_herkunft\":[\"unterkunft_bedarf\"],\"p_fakten\":[]}"
+   "name": "zwilling_messung_lesen",
+   "body": "{\"p_profil\":\"verwaltung\"}"
   },
   {
    "profil": "verwaltung",
