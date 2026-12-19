@@ -10,3 +10,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T10:50Z	reprise/hotfix-planspiel-netzverlauf-ehrlich-1219	4bccfd8ba7	ROUGES	C2	REFUS	-	fix:planspiel_netzverlauf_ehrlich_1219	ls-remote absent ≠ 4bccfd8ba7 ; base 5f95cf8752 (1 commits)
 2026-12-19T10:50Z	reprise/hotfix-planspiel-boden-1219	7a8562f345	PLANSPIEL	C2	CONTROLE-OK	-	fix:planspiel_boden_1219	base 8620c8d7e9 (2 commits)
 2026-12-19T10:52Z	reprise/paie-attrappe-1219	6aa36fe2cf	PLANSPIEL-2	C2	CONTROLE-OK	-	-	base dbe9faca83 (1 commits)
+2026-12-19T10:53Z	reprise/raccord-signaletor-barrel-1219	f11165a242	RACCORD	C2	CONTROLE-OK	-	-	base d91fcc8ef6 (7 commits)

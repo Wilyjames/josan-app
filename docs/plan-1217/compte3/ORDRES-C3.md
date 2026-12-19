@@ -32,3 +32,5 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 ## 11:00Z 19.12 — outil commun « attrape de paie » (à utiliser par toutes tes fenêtres)
 - reprise/paie-attrappe-1219 @ 6aa36fe2cf : scripts/paie-attrappe/ (noms.mjs, setup.mjs, vitest.config.mjs, vite-plugin.mjs). Les modules de paie importés sont remplacés par des bouchons construits à partir des NOMS vus chez leurs importeurs ; aucune lecture de paie (banc 16/0 sous wache, contre-épreuve incluse).
 - Un banc NON PROUVÉ parce que la wache refuse la paie au chargement doit être rejoué avec cette attrape. Pour un banc qui lance son propre serveur vite (createServer), lui passer le plugin vite-plugin.mjs.
+
+## 10:59Z 19.12 — HOTFIX · a4592778f0 · nouvelle PROD (fix:sget_ehrlich_1219 an). K-TRAIN : tout train part de cette prod.

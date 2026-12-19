@@ -1,7 +1,7 @@
 # PLAN DE TRAVAIL VIVANT — plan 1217 (COORD2 + COORD3)
 
 > Mis à jour par COORD2 à CHAQUE ronde (toutes les 15-30 min). Le compte 3 ne l'écrit pas : il écrit MESSAGES-C3.md.
-> Dernière mise à jour : 19.12.2026 10:58Z (date -u) · PROD = b1eebe51f3 · ESSAI (pose n) = e09a5f2ad1
+> Dernière mise à jour : 19.12.2026 10:58Z (date -u) · PROD = a4592778f0 · ESSAI (pose n) = e09a5f2ad1
 
 ## 0. Règle du jeu (ordre du Chef, 19.12)
 - **Rien n'est oublié** : aucune clé laissée éteinte sans décision écrite, aucune migration oubliée, aucun rouge non corrigé.
@@ -40,13 +40,14 @@
 | 10:14Z | 8620c8d7e9 | hotfix Safari (lookbehind namen1219) |
 | 10:19Z | dbe9faca83 | Planspiel lesbar, clé fix:planspiel_einstellen_lesbar_1219 an |
 | 10:30Z | b1eebe51f3 | V2 R2 (20 clés encore éteintes) |
+| 10:58Z | a4592778f0 | HOTFIX ROUGES : 3 faux verts sGet (Kraftstoff, Erlös, archivage), clé fix:sget_ehrlich_1219 an |
 Contrôles faits : chasse stricte Planspiel prod VERTE (QUELLEN), non-régression 162 verts (RECETTE), lecture ligne par ligne des reprises (preuve envoyée).
 
 ## 4. À FAIRE — file de production (ordre)
 | # | Voie | Lot | Sha | Propriétaire | Condition restante | Clés à allumer après |
 |---|---|---|---|---|---|---|
 | 1 | H | DOSSIER audit | 929840e1c1 (CONTROLE-OK) | C2/DOSSIER | banc sous wache + OK SELBST | fix:dossier_audit_1219 |
-| 2 | H | ROUGES sget ehrlich (3 faux verts, risque d'écriture) | a4592778f0 (CONTROLE-OK) | C2/ROUGES | OK SELBST (demandé 10:55Z) | fix:sget_ehrlich_1219 |
+| 2 | H | ROUGES sget ehrlich | a4592778f0 | — | **EN PROD 10:58Z, clé an** | fix:sget_ehrlich_1219 ✔ |
 | 3 | T | train 1219c : texte + quartiere + antraege-tuer + tor2 + netzverlauf 4bccfd8ba7 + boden 7a8562f345 + lookbehind a6c4507efd | f18031c4d9 REFUSÉ (garde InnenAnsicht:215 dans un commentaire) | C2/PLANSPIEL-2 | correctif + fusions + PRÊT + SELBST | selon revue |
 | 4 | — | 20 clés R2 (déjà en prod, éteintes) | b1eebe51f3 | C2/QUELLEN + V2 | cross r2 vert + verdict CSS V2 | 20 clés R2 |
 | 5 | T | MZ zwilling vorrang | a75b75e19d (local) | C2/MZ | push + lot_fini + SELBST | perf:mz_schnell_1218 + clé vorrang |

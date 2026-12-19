@@ -1,4 +1,5 @@
-b1eebe51f3dfede5505057bfecee891c4ea11928
+a4592778f09df10a52c03d2f641cc3303ade583d
+# 2026-12-19T10:58Z a4592778f0 = b1eebe51f3 + ROUGES sget ehrlich (3 faux verts, autopilote archivage) (index-DYpxPffd.js) + clé fix:sget_ehrlich_1219 an · smoke 8/8 stg+prod (HOTFIX, OK SELBST 10:53Z)
 # 2026-12-19T09:30Z e975655dc8 = 9d0a695fed + DOSSIER J1 Basis 0 + KILOMETER 1f174f8b3c (sous kein_falsches_gruen AN), smoke 8/8 stg+prod
 # 2026-12-19T09:16Z 9d0a695fed = 21309d3a82 + SELBST Eskalation afa976d989 + Überwachung 628d94c7fb (index-Cbgj1UYd.js) + clé fix:v2_ueberwachung_namen_1219 an · smoke 8/8 stg+prod
 # 2026-12-19 09:10Z HOTFIX PLANSPIEL 21309d3a82 (index-DjCNgtly.js) + cles an: fix:planspiel_null_1218, laufend_null_1219, probe_fest_1219, keine_fakezahlen_1219 · smoke 8/8 stg+prod
