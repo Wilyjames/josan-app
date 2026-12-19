@@ -326,6 +326,11 @@ describe("pureté, paie, AUS", () => {
     // Audit 10.4 · E-7 (V2-MZ, concept:v2_audit_10_4_1219 ; AUS : null, l'adresse n'est pas lue) : le cas arrivé de Mein Zwilling.
     "src/modules/unterkunft/components/FallNacht.jsx": ["ansicht/mz/fallOrt.js"],   // « Bett prüfen » → la nuit du cas
     "src/modules/material/components/FallEinheiten.jsx": ["ansicht/mz/fallOrt.js"],   // « Material bereitstellen » → les unités du cas
+    // QUELLEN (19.12) — contrôle ÉTROIT : la cible est un module PUR SANS AUCUN import (banc keine-paie vert pour elle) ; l'hôte ne
+    // fait que lui DÉPOSER ce qu'il a déjà, et rend la même valeur (rien de rendu, rien de lu en plus).
+    "src/modules/bestaetigung/hooks.js": ["quellen/bestaetigungVersion.js"],   // A15 #107 : fix:bestaetigung_version_1219 AUS = rien déposé, même Map (banc bestaetigung-version-marken-a15-1219 ④)
+    "src/supabase.js": ["kern/appTor.js"],   // A61 #121 : la porte commune se remplit du client (getter) ; aucune lecture, aucun rendu (banc app-tor-a61-1219 ③)
+    "src/components/FaulerBildschirm.jsx": ["kern/appTor.js"],   // A61 #121 : la porte reçoit `faul` ; rendu identique prouvé (banc app-tor-a61-1219 ②)
   };
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
