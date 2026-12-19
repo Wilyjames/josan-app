@@ -128,7 +128,7 @@ describe("A56 n°29 — fin réelle de la suppléance dans le lecteur V2", () =>
     await warte(); expect(c.n).toBe(0);
     const src = readFileSync(new URL("../sicht.js", import.meta.url), "utf8").split("\n");
     expect(src.length).toBe(202);   // 201 lignes + fin de fichier : aucune ligne ajoutée
-    expect(src.filter((l) => /vertretung(Stand|Sicht)?1219|mitVertretung1219/i.test(l))).toHaveLength(3);
+    expect(src.filter((l) => /\bVERTR\b|vertretungPorteSetzen/.test(l))).toHaveLength(3);   // QUELLEN 19.12 : les 3 lignes A56 passent par la porte (import → porte, stand, mit) ; sicht.js n'importe plus vertretungSicht1219
   });
 
   it("⑩ sicht.js#aktuellerLeser, clé AN : vue Fuhrpark pendant, retirée à 00:00 Berlin du jour du retour", async () => {

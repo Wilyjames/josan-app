@@ -133,19 +133,41 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
     expect(fristStand({ faelligAm: 0, verantwortlich: "X" }, 10)).toEqual({ stand: "ueberfaellig", ton: "gefahr", text: "überfällig · zuständig: X" });
     expect(pruefeRelation({ von: "a", nach: "b", art: "alternativ", quelle: "q", version: 1, beginn: 0 }).fehler).toEqual(["Relation: art unbekannt"]);
   });
-  it("seule la porte anfrageTor appelle audit54Tor ; fiche avec Profil et Empfehlung", () => {
-    const treffer = [];
+  // V2-RECETTE 19.12 (ordre COORD) : un APPELANT importe le module (import statique, import() ou require), il ne se contente pas
+  // de nommer la clé — v2/pilot/plan.js (6ead50f9bf, I149) nomme concept:v2_audit54_1219 dans le plan pilote sans rien appeler.
+  const APPEL54 = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|^\s*import\s*)["'][^"']*\baudit54(?:Tor)?(?:\.js)?["']/m;
+  const ohneKommentar = (t) => String(t).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'])\/\/[^\n]*/g, "$1");
+  const appelanten = (dateien) => dateien.filter(([, t]) => APPEL54.test(ohneKommentar(t))).map(([p]) => p).sort();
+  const quelltexte = () => {
+    const out = [];
     const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (/^lohn/i.test(e.name)) continue;                     // la paie n'est jamais lue, même par un banc
       if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(p); }
-      else if (/\.(js|jsx)$/.test(e.name) && !/modell[\\/]audit54(Tor)?\.js$/.test(p) && /audit54/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);
+      else if (/\.(js|jsx)$/.test(e.name) && !/modell[\\/]audit54(Tor)?\.js$/.test(p)) out.push([p, fs.readFileSync(p, "utf8")]);
     } };
     lauf("src");
+    return out;
+  };
+  const ERWARTET = ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", ["src/modules/v2/szenario", "anfrageTor.js"].join("/")];
+  it("contre-épreuves du garde : un vrai 4e appelant le rend rouge ; nommer la clé ne compte pas", () => {
+    const echt = quelltexte();
+    expect(appelanten(echt)).toEqual(ERWARTET);
+    for (const neu of ['import { reihenfolge } from "../modell/audit54Tor.js";', "const m = await import('../../modell/audit54.js');",
+      'const t = require("./audit54Tor");', 'import "../modell/audit54Tor.js";']) {
+      expect(appelanten([...echt, ["src/modules/v2/x/vierter.js", neu]]), neu).not.toEqual(ERWARTET);
+      expect(appelanten([["src/modules/v2/x/vierter.js", neu]]), neu).toEqual(["src/modules/v2/x/vierter.js"]);
+    }
+    for (const nur of ['{ key: "concept:v2_audit54_1219", sieht: MOTOR }', "// voir modell/audit54Tor.js", "/* from \"../modell/audit54Tor.js\" */", "const audit54 = 1;"])
+      expect(appelanten([["src/modules/v2/x/nennt.js", nur]]), nur).toEqual([]);
+    expect(echt.some(([p, t]) => p === "src/modules/v2/pilot/plan.js" && /audit54/.test(t))).toBe(true);   // le cas qui avait trompé le garde : présent, non compté
+  });
+  it("seule la porte anfrageTor appelle audit54Tor ; fiche avec Profil et Empfehlung", () => {
+    const treffer = appelanten(quelltexte());
     // C2-A54-APPELANTS : seule la porte c2 anfrageTor appelle la porte A54 (les moteurs purs ne lisent aucune clé) ; AUS = sortie identique
     // (chemin coupé en deux : le banc faisable-1219 cherche ce nom dans tout src)
     // C2-SEUL-A06-6 : + l'écran V2Tafel (porte) et son monde pur tafelWelt (le module nu, option passée par l'écran)
-    expect(treffer.sort()).toEqual(["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", ["src/modules/v2/szenario", "anfrageTor.js"].join("/")]);
+    expect(treffer).toEqual(ERWARTET);
     for (const f of treffer) expect(fs.readFileSync(f, "utf8")).toMatch(/tafelWelt/.test(f) ? /from "\.\.\/\.\.\/modell\/audit54\.js"/ : /from "(\.\.\/)+modell\/audit54Tor\.js"/);
     const fiche = fs.readFileSync("docs/schalter/concept-v2-audit54-1219.md", "utf8");
     expect(fiche).toMatch(/\*\*Profil\*\* :/);

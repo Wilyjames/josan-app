@@ -42,7 +42,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const offen = useMemo(() => offeneSchichten(einsaetze, { heute }), [einsaetze, heute]);
   const kz = useMemo(() => kennzahlen(q.verdikte), [q]);
   const leiste = useMemo(() => zeitleiste(q.verdikte, { jetzt: q.jetzt, bis: q.bis }), [q]);
-  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: q.kopie, stand: q.stand });
+  const ex = experte({ kopf: q.kopf, quellen: q.quellen, verdikte: q.verdikte, kopie: v2EchteDatenAn() && q.kopie == null ? false : q.kopie, stand: q.stand });   // ERFUNDEN-1219 (règle du Chef « rien d'inventé ») : echte_daten AN, lecture cassée → q sans `kopie` → le défaut d'experte (true) écrivait « Kopie · Referenz 17.2 (erfunden) » ; AUS : à l'octet
   const orte = perimeterListe((quelle && quelle.verdikte) || []);
   const zeig69 = liste69 && offen.gelesen ? offen.offen.filter((s) => liste69 === "alle" || s.ueberfaellig) : null;
   return (
