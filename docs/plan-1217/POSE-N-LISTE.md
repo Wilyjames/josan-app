@@ -139,5 +139,6 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 125 | v2-mz-ba1-garde (banc) | 88ff55f7b8 | V2/MZ | banc seul |
 | 126 | c9-v2 (banc kein-freies-identifiant) | d346e47ce4 | C | banc seul |
 | 127 | planspiel3-e8 (1 ligne de banc) | 57c2dc7242 | PLANSPIEL-3 | banc seul |
+| 128 | dossier-a63-garde-1219 (A63 : nichtBuero suit zwillingBuero sous fix:v2_dossier_garde_1219, F50 inchangée AUS) | df327dbc57 | DOSSIER | a63 9/9 + voisins verts |
 | À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 9d2b630041 (altWeg1217, 21 conflits) → C | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
