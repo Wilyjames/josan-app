@@ -90,6 +90,13 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
 - V2 Lage/Dossier/Krise : 0,02-0,6 s / Krise ≈ 1 s (un aller-retour) — pas de coût lourd.
 - A36 : Empfehlung fix:selbst_rueckgaengig_1218 = an (après migration 20261218580000) — donnée à COORD.
 
+- VITESSE 4 PRÊT f88185738d (reçu COORD 01:58). Décision : piste (2) → perf:planspiel_vorladen_1219.
+- perf:planspiel_vorladen_1219 sur reprise/planspiel-vorladen-1219 (base f172f69a52) : host/codeVorladen1219.js (code de la
+  ville après load + 1 s + repos, profils BUERO_PROFILE, une fois) ; hôte tagesbericht/index.js l.15 complétée ; garde
+  mz-1218 l.277 complétée (signalé à MZ). Mesure : ville −0,5 à −1,8 s (§3 bis). Reste ≈ 4 s de démarrage de la ville
+  puis lectures — ordre fixé dans PlanspielTor (épinglé).
+- A36 : ligne Empfehlung envoyée à COORD pour allumage-pose-n §15.
+
 ## FUTUR
 - A44 (zuruecknehmen : pas de bouton sans le droit, message allemand au refus, banc), puis A23 (selbst.js 661/104/765 calculés du catalogue, clé AUS).
 
