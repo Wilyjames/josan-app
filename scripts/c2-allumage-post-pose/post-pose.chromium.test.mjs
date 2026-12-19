@@ -38,6 +38,10 @@ const MIT_ABWESEND = (() => { try { return execSync(`git grep -l "${MA_ABWESEND}
 const REF_DATEI = path.join(HIER, "referenz-basis.json");
 const JOSAN = { "josan:wissen_voll_1213": "an", "josan:wissen_kette_1213": "an", "josan:katalog_ziel_1214": "an" };
 
+// I157c, variante prod : la porte A61 (kern/appTor.js) n'existe pas sur 0cfa530676 → remplaçant local dans la scène.
+const TOR_IMPORT = fs.existsSync(process.cwd() + "/src/modules/v2/kern/appTor.js")
+  ? "import { appTorSetzen, appTorTeil } from \"src/modules/v2/kern/appTor.js\";"
+  : "const __torTeile = {}; const appTorSetzen = (o) => Object.assign(__torTeile, o); const appTorTeil = (k) => __torTeile[k];   /* I157c prod : 0cfa530676 n a pas kern/appTor.js (porte A61) \u2014 rempla\u00e7ant local de banc */";
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
@@ -45,7 +49,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; import { appTorSetzen } from "src/modules/v2/kern/appTor.js";
+import __faul from "src/components/FaulerBildschirm.jsx"; import { hatRecht as __hatRecht } from "src/lib/rechte.js"; import { meineProfile as __meineProfile } from "src/lib/fixProfileSicht1216.js"; ${TOR_IMPORT}
 appTorSetzen({ faul: __faul, hatRecht: __hatRecht, meineProfile: __meineProfile });   // porte A61, comme b0c9bbfc60
 window.__porte = { faul: typeof __faul, hatRecht: typeof __hatRecht, meineProfile: typeof __meineProfile };
 import MaZwilling from "src/modules/zwillingRegler/raccord7/MaZwilling.jsx";

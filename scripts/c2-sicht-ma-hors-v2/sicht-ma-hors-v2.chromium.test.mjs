@@ -36,6 +36,10 @@ const UHR = "2026-12-16T08:00:00Z";            // mercredi KW51
 const BREITEN = [390, 1280];
 const BUERO = "einsatzleiter";
 
+// I157c, variante prod : la porte A61 (kern/appTor.js) n'existe pas sur 0cfa530676 → remplaçant local dans la scène.
+const TOR_IMPORT = fs.existsSync(process.cwd() + "/src/modules/v2/kern/appTor.js")
+  ? "import { appTorSetzen, appTorTeil } from \"src/modules/v2/kern/appTor.js\";"
+  : "const __torTeile = {}; const appTorSetzen = (o) => Object.assign(__torTeile, o); const appTorTeil = (k) => __torTeile[k];   /* I157c prod : 0cfa530676 n a pas kern/appTor.js (porte A61) \u2014 rempla\u00e7ant local de banc */";
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
@@ -46,7 +50,7 @@ import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 // A61 : « import * as » (un import nu n'est pas résolu par l'assemblage) ET la porte remplie à la main (alerte I149)
 import * as _faulModul from "src/components/FaulerBildschirm.jsx";
 import * as _rechteDerApp from "src/lib/rechte.js"; import * as _sichtDerApp from "src/lib/fixProfileSicht1216.js";
-import { appTorSetzen, appTorTeil } from "src/modules/v2/kern/appTor.js";
+${TOR_IMPORT}
 appTorSetzen({ faul: _faulModul.faul, hatRecht: _rechteDerApp.hatRecht, meineProfile: _sichtDerApp.meineProfile });
 window.__appTor = { faul: typeof appTorTeil("faul"), hatRecht: typeof appTorTeil("hatRecht"), meineProfile: typeof appTorTeil("meineProfile") };
 import MeinZwillingPlatz from "src/modules/maHeute/components/MeinZwillingPlatz.jsx";
