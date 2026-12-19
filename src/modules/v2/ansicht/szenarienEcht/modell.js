@@ -100,14 +100,14 @@ export function doppelt(w) {
 const fehltText = (fehlend) => liste(fehlend).map((f) => `${Number.isInteger(f.anzahl) ? f.anzahl : 1} × ${funktionText(f.funktion)}`).join(", ");
 
 /** « Jemand fällt aus » : la personne retirée de la COPIE du plan réel ; → { zeilen, unberuehrt, nichtGelesen } ou null. */
-export function ausfall(w, schluessel) {
+export function ausfall(w, schluessel, { rechnen = entfernen } = {}) {   // `rechnen` : le moteur (banc : un moteur témoin)
   if (!w || !w.gelesen || !schluessel) return null;
   const e = w.l.a.eingabe;
   const bedarf = new Map(liste(e.bedarfe).map((b) => [b.engagementId, b]));
   const m = anzeigeVon(w);
   let r;
   try {
-    r = entfernen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: e.zuteilungen }, { ohne: [schluessel] });
+    r = rechnen({ bedarfe: e.bedarfe, ressourcen: e.ressourcen, quellen: e.quellen }, { zuteilungen: e.zuteilungen }, { ohne: [schluessel] });
   } catch {
     //  Le moteur refuse de rendre un repli quand le plan réel contient déjà une double affectation (constat du banc :
     //  « Doppelbelegung im Ergebnis ») : on le DIT, avec les personnes concernées ; rien n'est calculé à sa place.
@@ -128,7 +128,10 @@ export function ausfall(w, schluessel) {
       fehlt: b.ersatz ? "" : fehltText(liste(b.offen).flatMap((o) => liste(o.fehlend))),
     };
   });
-  return { zeilen, name: nameVon(m, schluessel), nichtGelesen: nichtGelesen(w), keinePlanung: zeilen.length === 0 };
+  //  c3/fragilitaet-doppel-1219 (clé fix:fragilitaet_doppel_1219) : le moteur calcule malgré une double affectation déjà
+  //  présente et la rend en constat ({ text }, sans id) ; sans ce champ (clé AUS ou moteur d'hier) : aucun constat.
+  const bestehend = liste(r.bestehendeDoppelbelegung).map((d) => txt(d && d.text)).filter(Boolean);
+  return { zeilen, name: nameVon(m, schluessel), nichtGelesen: nichtGelesen(w), keinePlanung: zeilen.length === 0, bestehend };
 }
 
 /** Les véhicules lus du Fuhrpark : { gelesen:false } si le Fuhrpark n'est pas dans l'état ; sinon { gelesen, fahrzeuge }. */

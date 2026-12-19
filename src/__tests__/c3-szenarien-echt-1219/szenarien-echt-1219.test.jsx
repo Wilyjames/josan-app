@@ -25,6 +25,7 @@ import { V2Szenarien } from "../../modules/v2/ansicht/zwilling/V2Zwilling.jsx";
 import { SzenarienEcht } from "../../modules/v2/ansicht/szenarienEcht/SzenarienEcht.jsx";
 import { V2_SZENARIEN_ECHT, v2SzenarienEchtAn } from "../../modules/v2/ansicht/szenarienEcht/schalter.js";
 import * as M from "../../modules/v2/ansicht/szenarienEcht/modell.js";
+import { entfernen as entfernenEcht } from "../../modules/v2/resilienz/fragilitaet.js";
 
 const CLE = "concept:v2_szenarien_echt_1219";
 const ECHT = "concept:v2_echte_daten_1217";
@@ -137,6 +138,16 @@ describe("④ le modèle sur l'état réel", () => {
     const w = M.wocheLesen(st, { heute: H });
     expect(M.doppelt(w)).toEqual([]);
     for (const p of M.personenDerWoche(w)) expect(M.ausfall(w, p.schluessel).fehler, p.name).toBeUndefined();
+  });
+  it("constat « bereits doppelt » : absent avec le moteur d'aujourd'hui ; repris tel quel d'un moteur qui le rend (c3/fragilitaet-doppel-1219)", () => {
+    const w = M.wocheLesen(echtStand(), { heute: H });
+    expect(M.ausfall(w, "e01").bestehend).toEqual([]);
+    const echt = M.ausfall(w, "e01");
+    const zeuge = (...a) => ({ ...entfernenEcht(...a), bestehendeDoppelbelegung: [{ person: "MA-01", tag: "Mo 14.12.", text: "Bereits doppelt eingeteilt: MA-01 (Mo 14.12.)" }] });
+    const r = M.ausfall(w, "e01", { rechnen: zeuge });
+    expect(r.bestehend).toEqual(["Bereits doppelt eingeteilt: MA-01 (Mo 14.12.)"]);
+    expect(r.zeilen).toEqual(echt.zeilen);
+    expect(JSON.stringify(r.bestehend)).not.toMatch(TECHNISCH);
   });
   it("« Ein Fahrzeug fällt weg » : seule la Schicht qui en dépend se dégrade", () => {
     const st = echtStand({ fuhrpark: FP() });

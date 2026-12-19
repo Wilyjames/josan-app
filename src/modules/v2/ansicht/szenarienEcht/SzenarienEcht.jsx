@@ -54,6 +54,7 @@ function Ausfall({ w }) {
             ))}
           </ul>
         )}
+        {(r.bestehend || []).map((x, i) => <p key={`d${i}`} className="v2e-leise" data-bestehend="">{tt(x)}</p>)}
         {r.nichtGelesen.length ? <p className="v2e-leise" data-quellen="">{`${tt("Nicht gelesen")}: ${r.nichtGelesen.map((q) => tt(q)).join(", ")}`}</p> : null}
       </> : null}
     </div>
