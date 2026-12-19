@@ -5,7 +5,7 @@
 //  (même objet) et l'écran n'est même pas chargé (import à la demande, faul) → app identique à l'octet.
 //  Fiche : docs/schalter/concept-v2-fristen-fragil-1219.md.
 // ============================================================
-import { faul } from "../../../../components/FaulerBildschirm.jsx";
+import { appFaul as faul } from "../../kern/appFaul.js";   /* A61 : FaulerBildschirm par la porte (kern/appTor.js), sans chaîne vers la paie (I143) */
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 
 export const V2_FRISTEN_FRAGIL_1219 = "concept:v2_fristen_fragil_1219";
