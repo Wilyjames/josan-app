@@ -246,7 +246,8 @@ if (REJOUER) {
     await db.exec(SUPABASE_DEKOR); await db.exec(SUPABASE_STANDARDRECHTE);
     for (const f of kette) {
       if (paieMigs.has(f)) {   // migration de paie : appliquée sans être lue (texte → PGlite, jamais gardé ni comparé)
-        await db.exec(ohneSupabaseExtension(anwendenOhneLesen(() => lesenViele([paieMigs.get(f).blob])[0])));
+        try { await db.exec(ohneSupabaseExtension(anwendenOhneLesen(() => lesenViele([paieMigs.get(f).blob])[0]))); }
+        catch { throw new Error(`la migration de paie ${f} échoue au rejeu (message du moteur non repris : garde de paie)`); }
         if (!prod.has(version(f))) rejeu.zeilen.push({ mig: f, geaendert: "hors relevé (paie)", punkte: [] });
         continue;
       }

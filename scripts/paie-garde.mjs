@@ -68,7 +68,7 @@ export class PaieKind extends Error {
   constructor(was) { super(`garde de paie : processus fils refusé (${was})`); this.code = "PAIE"; }
 }
 const vise = (s) => { const t = String(s); const p = t.includes(":") && !/^[a-z]+:\/\//i.test(t) ? t.slice(t.indexOf(":") + 1) : t; return istPaie(p) || istPaieMigration(p) || istPaie(t) || istPaieMigration(t); };
-const pfadartig = (a) => !a.startsWith("-") && !/^:(\(exclude\)|\(top,exclude\)|!|\^)/.test(a) && (a.includes("/") || /\.[A-Za-z]\w*$/.test(a));   // un MOTIF (« lohnKonto ») n'est pas un chemin
+const pfadartig = (a) => !a.startsWith("-") && !/^:(\([^)]*exclude[^)]*\)|!|\^)/.test(a) && (a.includes("/") || /\.[A-Za-z]\w*$/.test(a));   // un MOTIF (« lohnKonto ») n'est pas un chemin
 const INHALT_GIT = new Set(["cat-file", "show", "grep", "diff", "log", "blame", "archive", "format-patch", "whatchanged"]);
 const paieBlobs = new Set();
 function zerlegen(cmd, args) {

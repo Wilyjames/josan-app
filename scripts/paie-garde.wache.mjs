@@ -9,6 +9,8 @@ let n = 0;
 const garde = (orig) => function (p, ...r) { if (istPaie(p)) throw new PaieGelesen(p); n++; return orig.call(this, p, ...r); };
 for (const f of ["readFileSync", "readFile", "openSync", "createReadStream"]) fs[f] = garde(fs[f]);
 fs.promises.readFile = garde(fs.promises.readFile);
-gardeKind(cp);   // processus fils : git cat-file/show/grep… et grep/rg visant la paie refusés (07:14Z)
+gardeKind(cp);
+// les processus fils node (npx vitest, node script) héritent du surveillant (COORD 07:27Z) : NODE_OPTIONS reçoit --import <ce fichier>
+{ const selbst = new URL(import.meta.url).pathname; const no = process.env.NODE_OPTIONS || ""; if (!no.includes(selbst)) process.env.NODE_OPTIONS = `${no} --import ${selbst}`.trim(); }   // processus fils : git cat-file/show/grep… et grep/rg visant la paie refusés (07:14Z)
 syncBuiltinESMExports();
 process.on("exit", () => process.stderr.write(`[wache] ${n} lectures, 0 paie\n`));
