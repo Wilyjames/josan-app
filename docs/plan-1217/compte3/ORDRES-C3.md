@@ -311,3 +311,16 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 - Cause : les écrans V2 ne lisent les données QUE si le Wochenplan a été ouvert avant (appStand, anschluss/QuellenBand.jsx l.71, mz/modell.js l.213/221 ; étude-2 E2-078 PARTIEL). Un utilisateur qui ouvre l'app directement sur la V2 ne voit que des « nicht gelesen ». C'est honnête mais inutilisable.
 - À programmer : la V2 lit elle-même, en lecture seule, les sources obligatoires (Wochenplan, Stammdaten, Qualifikationen, MA-Dokumente, etc.) quand elles ne sont pas encore en mémoire, par la porte storage existante (sGet), sans écrire, sans notifier. INTERDIT : importer ou modifier woche.js ou tout fichier de paie ; si une source n'est lisible que par woche.js → elle reste « nicht gelesen » avec la raison, et le lot le liste. Les sources de paie restent non lues.
 - Clé AUS + fiche : fix:v2_selbst_lesen_1219. AUS = octet identique. Bancs UTC+Berlin sous wache, contre-épreuve (clé AN, Wochenplan jamais ouvert → les sources non-paie lues), build factice. Relecture K-REVUE-2. Livrer en HOTFIX PROD sur base a40fa78ada (+ version essai). Priorité : avant le train 5.
+
+## n°36 — COORD2 17:05Z — ORDRE DU CHEF : « Corrige le CSS de chaque nouvel écran » — lot K-CSS (Opus pour l'inventaire, Sonnet pour les corrections mécaniques)
+Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein digitaler Zwilling) :
+1. Badge « neu · V2 » posé sur le bord : il chevauche la carte suivante (pas d'espace vertical entre deux cadres pointillés).
+2. Double cadre : cadre pointillé doré + bord/ombre de la carte → deux cadres, largeur perdue sur mobile.
+3. Pastilles de sources (« Wochenplan: nicht gelesen · Stand nicht gemessen ») : forme pilule sur 2 lignes, texte qui casse mal → lignes de liste ou rayon adapté au multi-ligne.
+4. Bouton flottant « J » (et son badge « 99+ ») recouvre des boutons (« Ursache prüfen ») et des pastilles.
+5. Le bas du contenu passe sous la barre de navigation (dernière pastille coupée) → marge basse = hauteur de la barre + zone sûre.
+6. Titres en gris pâle (« Eigene Aufgaben noch nicht vollständig geprüft », « Noch nicht vollständig geprüft ») : contraste trop faible → titre foncé, l'état en couleur secondaire ; contraste ≥ 4,5:1.
+7. « Ursache prüfen » paraît désactivé sans explication → soit actif, soit raison visible.
+8. Trait de séparation sous « Stand… KW 51 » plus court que la carte.
+9. Mein Zwilling : barre du haut sans titre (Lage en a un).
+À FAIRE : (a) inventaire de TOUS les nouveaux écrans allumés en prod (concept:v2_* AN, Planspiel AN) en captures 390 / 768 / 1280, clé AN, profils Admin + Disponent + MA ; liste des défauts par écran dans docs/c3/CSS-INVENTAIRE.md ; (b) corrections sous UNE clé AUS css:v2_feinschliff_1219 + fiche ; AUS = octet identique ; (c) captures avant/après, 0 px, 0 <select>, aucune modif de src/styles.js (figé), ni d'épinglé, ni de src/styles/refonte/lohn.js ; (d) bancs UTC+Berlin sous wache, build factice ; relecture K-REVUE-2 ; livrer en HOTFIX PROD base a40fa78ada (+ essai). Priorité : avec n°35, avant le train 5.
