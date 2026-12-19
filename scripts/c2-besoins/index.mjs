@@ -40,7 +40,8 @@ export const TETES = [
   { id: "n0", branche: "reprise/pose-1218-n-essai", fixe: "e1a1bffb40", nom: "n @e1a1bffb40 (tête du brief I79)" },
   { id: "n1", branche: "reprise/pose-1218-n-essai", fixe: "436faa2846", nom: "n @436faa2846 (tête d'I108)" },
   { id: "nb", branche: "reprise/pose-1218-n-essai", fixe: "18ee6e1b94", nom: "n @18ee6e1b94 (chaîne I130)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "87de432854", nom: "n @87de432854 (tête du jour, I130 suite)" },
+  { id: "nd", branche: "reprise/pose-1218-n-essai", fixe: "87de432854", nom: "n @87de432854 (I130 suite)" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "492ef8c0d9", nom: "n @492ef8c0d9 (tête du jour, I130c)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
@@ -147,7 +148,7 @@ export const PATCHS = [
     but: "Variante m de sg-05/06 (⑨ de m porte aussi entscheidung_auftrag) : mêmes entrées, banc ⑨ en liste fermée + ⑨bis",
     bancs: "signale1216 + voisins 120/120, UTC et Berlin (avant : 2 rouges)", dep: "puis `node scripts/signale-1216/abdeckung-pruefen.mjs`" },
   { id: "ls-p2", poseN: "1", chemin: `${B}/langsam/P2-ausfuehrung-import.patch`, pose: "m", ordre: 30,
-    but: "LANGSAM P2 : Ausführung charge l'exécuteur au premier geste — affiché 17 701 → 2 404 ms", bancs: "mesures/P2-01-*.json, DOM identique", dep: "ordre LANGSAM 1", force: { n: "CONFLIT sur 18ee6e1b94 : à rebaser par le lot d'origine (fichiers bougés chez C1)" } },
+    but: "LANGSAM P2 : Ausführung charge l'exécuteur au premier geste — affiché 17 701 → 2 404 ms", bancs: "mesures/P2-01-*.json, DOM identique", dep: "ordre LANGSAM 1", force: { nd: "CONFLIT sur 18ee6e1b94 : à rebaser par le lot d'origine (fichiers bougés chez C1)", n: "SANS OBJET sur 492ef8c0d9 : A61 (f7ce901c0b) a retiré l'import de lib/vernetzung/ausfuehren.js de V2Ausfuehrung.jsx — gestes par kern/appTor.js (vernetzungGesten) ; 0 import statique (I130c)" } },
   { id: "ls-p1", poseN: "2", chemin: `${B}/langsam/P1-stadt-vorladen.patch`, pose: "m", ordre: 31, apres: ["ls-p2"],
     but: "LANGSAM P1 : Planspiel — ville, données et fiche préchargées au repos (host/vorladen.js) — ZONE PLANSPIEL", bancs: "mesures/P1-*.json", dep: "avec ls-p1g" },
   { id: "ls-p1g", poseN: "3 (avec 2)", chemin: `${B}/langsam/P1-garde-puls.patch`, pose: "m", ordre: 32, apres: ["ls-p2", "ls-p1"],
@@ -274,7 +275,7 @@ export const PATCHS = [
   { id: "ls-p5n", poseN: "4", chemin: `${B}/langsam-n/P5n-innen-parallel-sur-n.patch`, pose: "n", ordre: 47,
     but: "Variante n de LANGSAM P5 (même effet : la vue du domaine part avec son lecteur ; table des vues préchargée) — contexte MONTAGES de n — ZONE PLANSPIEL",
     bancs: "innen-1218 13, innen-motor-1218 21, innen-browser-1218 8 (+1 skipIf RELEVES), planspiel-1215 14, planspiel-1215-browser 5, garde-aus-octet ×4, keine-paie 345, garde-statique 4 ; UTC et Berlin ; mesures langsam-n/",
-    dep: "ordre LANGSAM sur n : P2 (3way) → P1 + garde → ls-p5n → ls-p4n → P7 (chaîne vérifiée)", force: { n: "CONFLIT sur 18ee6e1b94 : à rebaser par le lot d'origine (fichiers bougés chez C1)" } },
+    dep: "ordre LANGSAM sur n : P2 (3way) → P1 + garde → ls-p5n → ls-p4n → P7 (chaîne vérifiée)", force: { nd: "CONFLIT sur 18ee6e1b94 : à rebaser par le lot d'origine (fichiers bougés chez C1)", n: "NE PAS POSER : remplacé par ls-p5nc (rebasé sur 492ef8c0d9, I130c)" } },
   { id: "ls-p4n", poseN: "5", chemin: `${B}/langsam-n/P4n-pupitre-gen-sur-n.patch`, pose: "n", ordre: 48, apres: ["ls-p5n"],
     but: "Variante n de LANGSAM P4 (pupitre.gen.json et ausfuehren.js par import() ; relevé lu en parallèle de pultRohLesen, que la Zentrale E6 garde tel quel) — ZONE PLANSPIEL",
     bancs: "pupitre-1217 10, -motor 13, -regeln 17, -stopp 8, lesen-pur-1218 4, zentrale 9, zentrale-ansicht 5, stufe-v1-pglite 22, keine-paie 345, garde-statique 4 ; stufe-v1 1 rouge PRÉEXISTANT sur n nu (liste identique) ; mesures langsam-n/",
@@ -310,7 +311,7 @@ export const PATCHS = [
   { id: "ap-04", poseN: "16 (après régénération)", chemin: `${B}/annexe-profils/04-generes.patch`, pose: "n", ordre: 58, apres: ["fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-02", "ap-03"],
     but: "Générés : offen-pose-n.json, fichenIndex.json (après ap-03)", bancs: "--pruefen des scripts", dep: "après ap-03 et la régénération ; ou régénérer par script" },
   { id: "reg-01", poseN: "17 (avant --tests)", chemin: `${B}/registre/01-fiches-profil-parallel-vertraege.patch`, pose: "n", ordre: 59,
-    but: "Lignes **Profil** de concept-v2-parallel-1218 et concept-v2-vertraege-echt-1218 (pilot-173-174 16/17 → 17/17)", bancs: "pilot-173-174 17/17 UTC+Berlin ; registre tests-c2-{utc,berlin}.txt (68 bancs)", dep: "AVANT registre --tests ; même effet que de-1 (l'un OU l'autre)", force: { n: "CONFLIT sur 18ee6e1b94 : à rebaser par le lot d'origine (fichiers bougés chez C1)" } },
+    but: "Lignes **Profil** de concept-v2-parallel-1218 et concept-v2-vertraege-echt-1218 (pilot-173-174 16/17 → 17/17)", bancs: "pilot-173-174 17/17 UTC+Berlin ; registre tests-c2-{utc,berlin}.txt (68 bancs)", dep: "AVANT registre --tests ; même effet que de-1 (l'un OU l'autre)", force: { nd: "CONFLIT sur 18ee6e1b94 : à rebaser par le lot d'origine (fichiers bougés chez C1)", n: "SANS OBJET : les deux lignes **Profil** posées par C1 (276014a48f) ; pilot-173-174 ① rouge pour une AUTRE cause (119 fiches concept-v2 contre 75 clés du plan, compte 1) (I130c)" } },
   { id: "aa-01", chemin: `${B}/appelants-a/01-assistent-rahmen.patch`, pose: "n", ordre: 60, avant: ["reprise/c2-seul-appelants-a-1219b"],
     but: "A5 : le cadre 15.3 affiché par Josan (anschluss/assistent.js via gedaechtnis/rahmenLeser.js)", bancs: "raccord-rahmen-a5-1219 2/2, lot5-signale-assistent-1218 17/17", dep: "avec la branche c2-appelants-a-1219 (rahmenLeser.js)" },
   { id: "de-4", chemin: `${B}/defauts-essai-n/04-warum-dossier-aus-base.patch`, pose: "n", ordre: 61,
@@ -334,7 +335,7 @@ export const PATCHS = [
     but: "lot6-konvergenz : supabase.js et FaulerBildschirm.jsx → kern/appTor.js (A61), useC2Quellen → chatHost (banc seul)", bancs: "lot6-konvergenz-1218 9/10 → 10/10, zeit 33/33", dep: "aucune (I126)" },
   { id: "rt-02", poseN: "19", chemin: `${B}/rouges-tete/02-zeit-audit13-widerspruchLage.patch`, pose: "n", ordre: 69,
     but: "zeit-audit13 ⑥ : quellen/widerspruchLage.js permis comme importeur d'audit13 (banc seul)", bancs: "zeit-audit13-1219",
-    dep: "MÊME LIGNE que reprise/c2-seul-zeitband-1219 (940368998b) : garder les deux exceptions — version fusionnée prouvée : besoins/index-chaine/rt-02-zeitband-fusion.diff (I130)" },
+    dep: "MÊME LIGNE que reprise/c2-seul-zeitband-1219 (940368998b) : garder les deux exceptions — version fusionnée prouvée : besoins/index-chaine/rt-02-zeitband-fusion.diff (I130)", force: { nd: "à poser (voir rt-02z)", n: "SANS OBJET sur 492ef8c0d9 : C1 575491ec67 a posé widerspruchLage à côté de V2ZeitBand sur la ligne ⑥ ; zeit-audit13-1219 10/10 UTC+Berlin (I130c)" } },
   { id: "dc-01", poseN: "20", chemin: `${B}/defauts-c1/01-paie-code-casse.patch`, pose: "n", ordre: 70,
     but: "chiffres-einsatz ⑤ : la garde de paie devient sensible à la casse ([lL]ohn|LOHN) — signalOhneAblauf n'est pas de la paie", bancs: "chiffres-einsatz-1215 19/20 → 20/20, paie-code-casse-1219 3/3, paie-code-temoin 2/2", dep: "aucune (I123)" },
   { id: "rn-01", poseN: "21", chemin: `${B}/rouges-n2-neufs/01-ergebnis-garde-ohne-baenke.patch`, pose: "n", ordre: 71,
@@ -352,7 +353,7 @@ export const PATCHS = [
   { id: "ap-05s", poseN: "27", chemin: `${B}/annexe-profils/05-profils-serveur-stichprobe.patch`, pose: "n", ordre: 77, apres: ["fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-02", "ap-03", "ap-04"],
     but: "10 lignes Profil tirées de la garde SQL (I110)", bancs: "preuves-pruefen", dep: "après ap-04" },
   { id: "ap-05o", poseN: "28 (proposition)", chemin: `${B}/annexe-profils/05-ohne-wirkung-vorschlag.patch`, pose: "n", ordre: 78, facultatif: true, apres: ["fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-02", "ap-03", "ap-04", "ap-05s"],
-    but: "7 lignes Profil « ohne Wirkung » / « kein Profil » — PROPOSITION à relire", bancs: "—", dep: "après ap-05s", force: { n: "CONFLIT sur 18ee6e1b94 (planspiel-ablauf-innen, planspiel-liste, zwilling-verteilung) : proposition à refaire" } },
+    but: "7 lignes Profil « ohne Wirkung » / « kein Profil » — PROPOSITION à relire", bancs: "—", dep: "après ap-05s", force: { nd: "CONFLIT sur 18ee6e1b94 (planspiel-ablauf-innen, planspiel-liste, zwilling-verteilung) : proposition à refaire", n: "NE PAS POSER : remplacé par ap-05oc (refait sur 492ef8c0d9, I130c)" } },
   { id: "ap-05g", poseN: "29 (après régénération)", chemin: `${B}/annexe-profils/05-generes.patch`, pose: "n", ordre: 79, apres: ["fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-02", "ap-03", "ap-04", "ap-05s", "ap-05o"],
     but: "offen-pose-n.json régénéré (17 manques Profil en moins)", bancs: "—", dep: "après ap-05s (+ ap-05o)" },
   { id: "af-01", chemin: `${B}/audit-final-reste/01-signale-audit12-zyklus.patch`, pose: "n", ordre: 80, avant: ["reprise/c2-seul-zyklus-traeger-1219"],
@@ -366,7 +367,7 @@ export const PATCHS = [
   { id: "a54-03", chemin: `${B}/a54/03-audit54-liste-appelants.patch`, pose: "n", ordre: 84, avant: ["reprise/c2-seul-a54-appelants-1219", "reprise/c2-seul-a06-6-1219"], apres: ["a54-01", "a54-02"],
     but: "audit54.test : la liste des appelants permis gagne audit16 et V2LageVoll", bancs: "audit54 17/17", dep: "après a54-01, a54-02 ; EXIGE aussi reprise/c2-seul-a06-6-1219 (V2Tafel dans la liste)" },
   { id: "a104-01", chemin: `${B}/audit-10-4/01-banc-host.patch`, pose: "n", ordre: 85, facultatif: true, avant: ["reprise/c2-seul-audit-10-4-1219b"],
-    but: "banc Chromium 10.4 : la clé suite AN prouvée (facultatif : sans lui le banc reste vert)", bancs: "banc chromium 10.4 7/7", dep: "AVEC reprise/c2-seul-audit-10-4-1219b (I112) — sa fusion sur 18ee6e1b94 est en CONFLIT (HeuteZuerst.jsx:22, akteur.js de C1) : branche à rafraîchir" },
+    but: "banc Chromium 10.4 : la clé suite AN prouvée (facultatif : sans lui le banc reste vert)", bancs: "banc chromium 10.4 7/7", dep: "AVEC reprise/c2-seul-audit-10-4-1219b (I112) — sa fusion sur 18ee6e1b94 est en CONFLIT (HeuteZuerst.jsx:22, akteur.js de C1) : branche à rafraîchir ; I130c : sur 492ef8c0d9, le code de la branche (4cf7d4cb31) EST dans la tête ; ses 2 commits générés (20f47e88bd, 102cf1cfe6) ne se cherry-pickent plus (fichenIndex.json) mais les scripts régénérés sur la tête donnent 0 diff (--pruefen vert) : RIEN à fusionner, poser a104-01 seul", force: { n: "s'applique sur la tête nue (git apply --check) ; audit-10-4 21/21, audit-10-4-suite 13/13 UTC+Berlin (I130c)" } },
   { id: "ct-01", poseN: "31", chemin: `${B}/choix-tor/01-choix-par-anfrageTor.patch`, pose: "n", ordre: 86,
     but: "faisable-1219 l.168 : l'écran choix passe par anfrageTor.js (option 1, liste fermée)", bancs: "faisable-1219, c2-maquette-choix", dep: "décision C1 (option 1) (I105)" },
   { id: "lbg-01", poseN: "32", chemin: `${B}/lookbehind-gen/01-gen-vor-gruppe.patch`, pose: "n", ordre: 87,
@@ -379,7 +380,7 @@ export const PATCHS = [
   { id: "fr-03", poseN: "27.7", chemin: `${B}/index-chaine/fr-03-a53-rueckweg.patch`, pose: "n", ordre: 90,
     but: "fiche fix-v2-a53-rueckweg-1219 (C1, 283cdf3072) au format §2bis : Rückweg « app identique » + rien en base, valeurs par défaut", bancs: "pruefen 6/7 → 7/7 (avec c2-seul-fiches-reste)", dep: "avec reprise/c2-seul-fiches-reste-1219 (I130)" },
   { id: "rt-02z", chemin: `${B}/index-chaine/rt-02-zeitband-fusion.diff`, pose: "n", ordre: 91, texte: true,
-    but: "Résolution prouvée rt-02 × c2-seul-zeitband : la ligne ⑥ garde widerspruchLage ET V2ZeitBand", bancs: "zeit-audit13-1219 10/10 (UTC, Berlin)", dep: "à la fusion de reprise/c2-seul-zeitband-1219 après rt-02 (I130)" },
+    but: "Résolution prouvée rt-02 × c2-seul-zeitband : la ligne ⑥ garde widerspruchLage ET V2ZeitBand", bancs: "zeit-audit13-1219 10/10 (UTC, Berlin)", dep: "à la fusion de reprise/c2-seul-zeitband-1219 après rt-02 (I130)", force: { nd: "texte à fondre", n: "SANS OBJET sur 492ef8c0d9 : les deux exceptions déjà sur la ligne ⑥ (C1 575491ec67) (I130c)" } },
   { id: "af-03", chemin: `${B}/audit-final-reste/03-dossier-verlauf-konflikt.patch`, pose: "n", ordre: 92,
     but: "DOSSIER : konfliktAlternative et variantenVerlauf montés depuis l'écran A2 (audit 14-13, 14-18), sous clé AUS", bancs: "besoin-i120b-dossier-verlauf 7/7 + chromium 2/2", dep: "aucune (I120b)" },
   { id: "af-04", chemin: `${B}/audit-final-reste/04-l3-version-server.patch`, pose: "n", ordre: 93, am: true,
@@ -408,6 +409,10 @@ export const PATCHS = [
     but: "maxalter-band : QuellenBand compte 100 lignes non vides (base pose m R7)", bancs: "maxalter-band-1219 3/4 → 4/4", dep: "tête SANS c2-int-montages ; avec montages : rpn-01m" },
   { id: "rpn-01m", chemin: `${B}/index-chaine/rpn-01-apres-montages.patch`, pose: "n", ordre: 104, avant: ["reprise/c2-int-montages-1219"],
     but: "rpn-01 refait APRÈS c2-int-montages @7cd71a8bd9 (la ligne au-dessus a changé : contexte)", bancs: "maxalter-band-1219 3/4 → 4/4 (UTC, Berlin)", dep: "APRÈS c2-int-montages ; l'un OU l'autre avec rpn-01 (I130)" },
+  { id: "ls-p5nc", poseN: "4 (sur 492e, remplace ls-p5n) — ZONE PLANSPIEL", chemin: `${B}/index-chaine-c/ls-p5n-sur-492e.patch`, pose: "n", ordre: 105,
+    but: "ls-p5n rebasé sur 492ef8c0d9 (appDaten.jsx l.141, innenMotor.jsx import + bloc après le « was(r) ») + banc innen-parallel-p5n-1219 (neuf)", bancs: "innen-parallel-p5n-1219 1/2 → 2/2, innen-1218 13, innen-motor-1218 22, keine-paie 460, garde-statique 4, garde-aus-octet ×4 (6, 6, 5, 5) ; UTC et Berlin", dep: "remplace ls-p5n ; zone planspiel : à poser par C1 (I130c)" },
+  { id: "ap-05oc", poseN: "28 (proposition, sur 492e)", chemin: `${B}/index-chaine-c/ap-05o-sur-492e.patch`, pose: "n", ordre: 106, facultatif: true,
+    but: "ap-05o refait sur 492ef8c0d9 : 5 lignes « ohne Wirkung / kein Profil » revérifiées ; planspiel-liste et planspiel-ablauf-innen ONT un lecteur (appDaten.jsx:142, host/innen.js:44) → vraie ligne Profil", bancs: "fiches sans **Profil** 1285 → 1278", dep: "remplace ap-05o ; indépendant d'ap-05s (I130c)" },
   // ── hors pose : outils et branches du compte 2 ──
   { id: "mv-03", chemin: `${B}/manifeste-v2/03-c2-allumage-pruefen.patch`, pose: "x", ordre: 1, sur: "reprise/c2-allumage-ordre-1219",
     but: "Outil ALLUMAGE : compte les clés comme le collecteur patché", bancs: "—", dep: "branche outil c2-allumage-ordre-1219" },
@@ -606,7 +611,7 @@ const court2 = (s) => LIBELLE[s.code] + (s.baseKO ? "†" : "") + (s.depKO ? "�
 
 function statutCellule(p, s, tete) {
   const lib = LIBELLE[s.code] + (s.detail ? ` — ${s.detail}` : "");
-  const force = p.force && p.force[tete];
+  const force = p.force && (p.force[tete] ?? (tete === "nd" ? p.force.n : undefined));   // I130c : nd (87de) reprend la décision « n » sauf mention propre
   return force ? `**${force}** (mesuré : ${lib})` : lib;
 }
 
