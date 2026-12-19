@@ -9,7 +9,7 @@
 //  PROPS : quartiere (sortie de lesenQuartiere), auswahl, onAuswahl(id), onZiel(ziel), onZurueck(), pfad, thema, nacht, aktionen.
 // ============================================================
 import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";
-import { innenCss } from "./stil.js";
+import { innenCss } from "./stil.js";   import { objekteNichtGelesen } from "../../../../../lib/fixPlanspielNull1218.js";   // HOTFIX 1219 (PLANSPIEL-3, COORD 09:19) : fix:planspiel_null_1218
 
 export { QUARTIERE_ECHT_SCHALTER } from "../../quartiere.js";
 
@@ -21,14 +21,14 @@ const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
 function Kachel({ q, onAuswahl }) {
   const z = q.zaehler;
   const schlimmst = !z ? "neutral" : z.nicht_moeglich ? "gefahr" : z.zu_bestaetigen ? "warn" : z.bereit ? "ok" : "neutral";
-  const anzahl = q.innen && Array.isArray(q.innen.objekte) ? q.innen.objekte.length : null;
+  const anzahl = q.innen && Array.isArray(q.innen.objekte) ? q.innen.objekte.length : null, ngObjekte = q.innen ? objekteNichtGelesen(q.innen, q.innen.objekte) : null;   // clé AN : source non lue → « nicht gelesen », jamais « 0 Objekte » ; AUS : null
   const inhalt = (
     <>
       <span className="pi-art">Quartier</span>
       <h3>{q.titel}</h3>
       {!q.darf ? <span className="pi-zustand" data-ton="neutral"><span aria-hidden="true">· </span>nicht freigegeben</span> : (
         <>
-          {istZahl(anzahl) && <span className="pi-k">{anzahl} {anzahl === 1 ? "Objekt" : "Objekte"}</span>}
+          {ngObjekte ? <span className="pi-k">{ngObjekte}</span> : istZahl(anzahl) && <span className="pi-k">{anzahl} {anzahl === 1 ? "Objekt" : "Objekte"}</span>}
           {z ? (
             <ul className="pi-schritte" aria-label="Verdikte">
               {ZEILEN.filter(([k]) => istZahl(z[k]) && z[k] > 0).map(([k, wort, icon, ton]) => (
