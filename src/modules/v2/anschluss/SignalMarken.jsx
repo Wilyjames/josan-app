@@ -12,14 +12,14 @@ import { tt } from "../../../i18n.js";
 import { v2SignalZustaendeAn } from "./schalter.js";
 import { MARKEN, ZUSTAND_WORT, markenStand, markenAbonnieren, markenTorSetzen, markenTorDa, markenLaden, markeSetzen } from "./marken.js";
 import { v2Signale, glockeZuordnen } from "./signale.js";
-import { v2Glocke } from "./signaleTor.js"; import { versionFuerEngagement } from "../quellen/bestaetigungVersion.js"; import { readFromKarte as bvKarte } from "../../../lib/schalterKarte.js";   // A15 (QUELLEN) : « Version der Bestätigung », clé fix:bestaetigung_version_1219 AUS = rien
+import { v2Glocke } from "./signaleTor.js"; import { appSupabase } from "../kern/appTor.js"; import { versionFuerEngagement } from "../quellen/bestaetigungVersion.js"; import { readFromKarte as bvKarte } from "../../../lib/schalterKarte.js";   // A15 (QUELLEN) : « Version der Bestätigung », clé fix:bestaetigung_version_1219 AUS = rien
 import { tagVon } from "../kern/index.js";
 
 const SPALTEN = "dossier_id,profil,gelesen_am,uebernommen_am,ausgefuehrt_am,ergebnis_geprueft_am,version";
 /** La porte de la base, chargée à la demande (aucun import statique du client dans la V2). */
 function torLaden() {
   if (markenTorDa()) return Promise.resolve(true);
-  return import("../../../supabase.js").then(({ supabase }) => {
+  return Promise.resolve(appSupabase()).then((supabase) => { if (!supabase) return false;   // A61 : le client par la porte (kern/appTor.js), plus d'import de supabase.js
     markenTorSetzen({
       lesen: async (profil) => { const { data, error } = await supabase.from("v2_signal_marken").select(SPALTEN).eq("profil", profil); if (error) throw error; return data || []; },
       schreiben: async (zeile) => { const { error } = await supabase.from("v2_signal_marken").upsert(zeile, { onConflict: "dossier_id,profil" }); if (error) throw error; return true; },
