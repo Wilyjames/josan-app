@@ -372,7 +372,7 @@ export function erschoepft(r) {
   try { return Object.values((r && r.proKonto) || {}).some((v) => v && v.code === "54001"); } catch { return false; }
 }
 
-export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, log = () => {} } = {}) {
+export async function scannen({ root = process.cwd(), db, welt = null, konten, schalter = "an", nur = null, branche = null, gegen = null, log = () => {} } = {}) {
   const fnNamen = new Set((await db.query("select distinct p.proname from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'")).rows.map((r) => r.proname));
   if (schalter === "an") log(`clés read_from mises « an » : ${await schalterAn(db, root)}`);
   // --branche=ref : le front lu dans la ref git (pas l'arbre de travail) ; --gegen=ref : seulement les appels AJOUTÉS par rapport à cette ref.
