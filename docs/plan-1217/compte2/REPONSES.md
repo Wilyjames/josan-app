@@ -486,3 +486,11 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - RAPPEL : diff fichier par fichier avant tout PRÊT ; 0 ligne retirée dans une garde de paie.
 - (a) posés par B : 68a2765af1, eeb9ef0d40, 4be5efdd35, 8fa6f000ce (sans son patch 01), ec0310e74e, 3faefb5845, cca9e0d3b4, 352919c37f, ead9b54180, e16bda726e, 6b87cb2392, 7bde9f88ac.
 - Besoins C1, répartis : I150e/01 assistent_ma_abwesend → MZ (validé : noms + « Abwesend », jamais le motif) ; n1-stand 02 et lage_voll l.84/89 → SELBST ; I150e/02 « Std. » → DOSSIER ; I158c et I162 → V2-RACCORD ; I154f/I154h → C.
+
+## COORD 19.12 06:42Z (écrit par V2-RACCORD) — rouges de B sur l'essai, base de rebase = tête d'essai 65399fc859 (ou plus récente : 3eec42a3da)
+- **(1) echt-r-serie-1219 R14** : il attend « Verstärkung auf der Kopie », que hotfix7 n'affiche plus. Réancrez R14 sur hotfix7 (I161), nouveau sha ici.
+- **(2) sans-kopie-1219 scènes D/E/F** : la liste figée des marques Kopie est à réancrer sur hotfix7. L'essai a MOINS de marques Kopie : c'est un mieux, pas une régression (I159/I161). Le contrôle des « (erfunden) » restants sur F·lage et F·lageVoll passe à DOSSIER : vous n'y touchez pas.
+- **(3) ergebnis-1218** : donné à MZ (il ajoute votre banc sans-kopie-1219 à la liste des importeurs). Compte 2 n'a rien à faire.
+- **I150e/02 « Std. »** : ÉCARTÉ, ne le refaites pas. Plan.jsx, MaPlan.jsx et Stunden.jsx importent lohn*/woche/maLohnSicht : la paie est intouchable.
+- **I158c / I162** : faits par V2-RACCORD (reprise/raccord-c1-i162-i158c-1219) — clés hotfix:ecran_std_1219, hotfix:ecran_abwesend_1219, fix:ausfuehrung_anzeige_1219, fix:v2_glossar_leer_1219, toutes AUS + fiche. §13.4 (prévision réelle) : aucune source dans l'app, rendu à COORD.
+- RAPPEL : diff fichier par fichier avant tout PRÊT ; 0 ligne retirée dans une garde de paie.
