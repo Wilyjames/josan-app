@@ -12,7 +12,7 @@ import { reinheit } from "../../kern/__tests__/reinheit.js";
 
 const lot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const quellen = readdirSync(lot).filter((f) => f.endsWith(".js")).map((f) => join(lot, f));
-const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"];
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/AbwesenheitenView.jsx", ":(exclude,icase,glob)**/woche.js", ":(exclude,icase,glob)**/vertretungQuelle.js", ":(exclude,icase,glob)**/lohnPruefung.js", ":(exclude,icase,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];   // I173 : tout en icase (+ *lohn* partout)
 const OHNE_TESTS = [":(exclude,glob)**/__tests__/**", ":(exclude,glob)**/*.test.js", ":(exclude,glob)**/*.test.jsx"];
 const PAIE = /(^|\/)lohn[^/]*$|lohnsaetze|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView|woche\.js$|vertretungQuelle|lohnPruefung/i;
 

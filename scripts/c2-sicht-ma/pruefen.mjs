@@ -26,7 +26,9 @@ import { posix } from "node:path";
 export const PAIE_BANC = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
 const PAIE_PROMPT = [/(^|\/)lohn[^/]*$/, /^src\/lib\/lohn/, /^src\/modules\/lohn\//, /(^|\/)AbwesenheitenView\.jsx$/,
   /^src\/lib\/woche\.js$/, /(^|\/)vertretungQuelle\.js$/, /(^|\/)lohnPruefung\.js$/, /(^|\/)maLohnSicht\.js$/ /* I154j */];
-export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel));
+// I173 (même règle que graphe.mjs @ 32300e1ecc, I160k) : insensible à la casse (LohnAusgleichHinweis.jsx…) + maLohnSicht.js
+const PAIE_I = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$|maLohnSicht\.js$|\/docs\/schalter\/lohn-/i;
+export const estPaie = (rel) => PAIE_BANC.test(`/${rel}`) || PAIE_PROMPT.some((r) => r.test(rel)) || PAIE_I.test(`/${rel}`) || /(^|\/)lohn/i.test(rel);
 
 // ── Les écrans de l'app Mitarbeiter (points d'entrée du profil « mitarbeiter ») ──────────────────────────────────
 export const MA_WURZELN = Object.freeze([
