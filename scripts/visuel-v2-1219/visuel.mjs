@@ -27,12 +27,14 @@ import { PAKETE } from "./pakete.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const flag = (n) => process.argv.includes("--" + n);
-const PAKET = PAKETE[arg("paket", "P1")];
+// « --paket R0+R1+R2 » : les paquets s'ajoutent (rallumage par étapes, chaque étape sur la précédente).
+const PAKET = (() => { const ids = String(arg("paket", "P1")).split("+"); for (const i of ids) if (!PAKETE[i]) throw new Error(`paquet inconnu : ${i}`);
+  return ids.length === 1 ? PAKETE[ids[0]] : { titel: ids.map((i) => PAKETE[i].titel).join(" + "), schluessel: [...new Set(ids.flatMap((i) => PAKETE[i].schluessel))] }; })();
 if (!PAKET) { console.error("paquet inconnu : " + Object.keys(PAKETE).join(", ")); process.exit(2); }
 const PROFILE = String(arg("profile", "chefin,master,teamleiter,einsatzleiter,verwaltung,mitarbeiter")).split(",");
 const BREITEN = String(arg("breiten", "360,390,414,1280")).split(",").map(Number);
 const THEMEN = String(arg("themen", "hell,dunkel")).split(",");
-const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-visuel-dist")));
+const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-visuel-dist")));   // 19.12 : sans --neu-bauen, l'assemblage existant est RÉUTILISÉ (il peut venir d'un autre code) — toujours --neu-bauen pour un verdict
 const FAKE = "https://bank.supabase.co";
 const log = (s) => console.error(s);
 const UHR = new Date(arg("uhr", new Date().toISOString().slice(0, 10) + "T09:00:00Z"));
@@ -65,9 +67,11 @@ const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   await db.query("update public.app_state set value = $1, version = version + 1 where key = 'app:stammdaten'", [JSON.stringify(sd)]); }
 const MA_NAMEN = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value).mitarbeiter.map((m) => ({ id: String(m.id), name: String(m.name) }));
 const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
-const IST = JSON.parse(fs.readFileSync(new URL("./ist-prod-1219-0050.json", import.meta.url), "utf8")).cles;
+const IST = (() => { const c = JSON.parse(fs.readFileSync(new URL("./ist-prod-1219-0050.json", import.meta.url), "utf8")).cles;
+  // VISUEL_IST_OHNE_V2=1 : la prod après l'incident Kopie (19.12) — toutes les concept:v2_* éteintes ; le paquet rallume.
+  return process.env.VISUEL_IST_OHNE_V2 ? Object.fromEntries(Object.entries(c).filter(([k]) => !k.startsWith("concept:v2_"))) : c; })();
 const OHNE = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|eigen_eintrag)/;
-const BASIS = { ...welt0, ...Object.fromEntries(Object.entries(IST).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE.test(k))) };
+const BASIS = { ...(process.env.VISUEL_IST_OHNE_V2 ? Object.fromEntries(Object.entries(welt0).filter(([k]) => !k.startsWith("concept:v2_"))) : welt0), ...Object.fromEntries(Object.entries(IST).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE.test(k))) };
 delete BASIS["vernetzung:wirkung_lohn_1217"];
 async function karte(an) { const k = { ...BASIS }; if (an) for (const s of PAKET.schluessel) k[s] = "an";
   await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
@@ -79,6 +83,8 @@ async function thema(t) { // l'app lit app:ui (applyUi : theme « dunkel » → 
 const SCHIRME_BUERO = [
   { id: "lage", pfad: "/lage" }, { id: "plan", pfad: "/plan" }, { id: "cockpit", pfad: "/cockpit" }, { id: "fuel", pfad: "/fuel" },
   { id: "tagesberichte_team", pfad: "/tagesberichte_team" },
+  { id: "lage>Simulation", pfad: "/lage", geste: '[data-geste="v2l-modus"][data-modus="simulation"]' },
+  { id: "lage>Festgestellt", pfad: "/lage", geste: '[data-geste="v2l-modus"][data-modus="festgestellt"]' },   // R2 R-1 : 400 au clic   // HOTFIX7 D1 : le mode Simulation de la Lage
   ...["Vergleich", "Szenarien", "Selbstständigkeit", "Ziele"].map((t) => ({ id: "zwilling_regler>" + t, pfad: "/zwilling_regler", reiter: t })),
   { id: "zwilling_regler>Ziele>Ergebniskontrolle", pfad: "/zwilling_regler", reiter: "Ziele", geste: "v2-steuerung-ergebnis" },
   { id: "mein_zwilling", pfad: "/mein_zwilling" }, { id: "mein_zwilling>Planspiel", pfad: "/mein_zwilling", geste: "planspiel-reiter-planspiel" },
@@ -86,6 +92,7 @@ const SCHIRME_BUERO = [
 const SCHIRME_MA = [{ id: "ma/heute", tab: "heute" }, { id: "ma/plan", tab: "plan" }];
 
 /** Le relevé, DANS la page, limité aux zones V2. (Méthode : scripts/planspiel-1219/visuel-390.mjs, PLANSPIEL-3.) */
+const KOPIE_SPUREN = [["erfunden", /erfunden/giu], ["Kopie", /(?<![\p{L}])Kopie(?![\p{L}])/gu], ["Baustelle A/B/C", /Baustelle [ABC](?![\p{L}\p{N}])/gu], ["id de la copie", /v2·36cd/gu], ["CSS sichtbar", /container-name|[.#][\w-]+\s*\{|\{[a-z-]+:[^}]*\}/gu], ["Kennung v2·", /v2·[0-9a-f]{4}/gu]];   // 19.12 : feuille de style rendue en texte (MZ) ; aucune Kennung v2· visible (R-3)
 function relevePage({ mobil }) {
   const zonen = [...document.querySelectorAll("[data-anker^='v2'], [class^='v2'], [class*=' v2']")].filter((z) => !z.parentElement || !z.parentElement.closest("[data-anker^='v2'], [class^='v2'], [class*=' v2']"));
   const sichtbar = (e) => { const s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
@@ -182,7 +189,7 @@ async function sitzung(drole, breite, th, { messen = true } = {}) {
     await page.waitForTimeout(300); await ruhig();
     if (s.reiter) griff = await page.evaluate((t) => { const el = [...document.querySelectorAll("[role=tab]"), ...document.querySelectorAll("button, a")].find((x) => (x.innerText || "").trim().split("\n")[0].trim() === t); if (el) { el.click(); return "ok"; } return "Reiter fehlt"; }, s.reiter).catch(() => "Reiter fehlt");
     if (s.reiter) { await page.waitForTimeout(300); await ruhig(); }
-    if (s.geste && (!griff || griff === "ok")) { griff = await page.evaluate((g) => { const el = document.querySelector(`[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt"); await page.waitForTimeout(300); await ruhig(); }
+    if (s.geste && (!griff || griff === "ok")) { griff = await page.evaluate((g) => { const el = document.querySelector(g.startsWith("[") ? g : `[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt"); await page.waitForTimeout(300); await ruhig(); }
     const ziel = s.pfad ? "/" + s.id.split(">")[0] : null;
     const pfadJetzt = await page.evaluate(() => location.pathname).catch(() => "?");
     const erreicht = (!ziel || pfadJetzt.startsWith(ziel)) && (!griff || griff === "ok");
@@ -213,6 +220,11 @@ for (const drole of PROFILE) {
       for (const b of s.befunde.filter((x) => !(x.art === "klein" && x.mal === "schrift"))) add({ profil: p, schirm: s.id, art: b.art, anker: b.anker, detail: `${b.mal ? b.mal + " · " : ""}${b.k ? "k=" + b.k + " < " + b.soll + " · " : ""}${b.px != null ? b.px + " px · " : ""}${b.treffer ? "« " + b.treffer + " » · " : ""}${b.mit ? "avec " + b.mit + " · " : ""}${b.cadre ? "sort de " + b.cadre + " (largeur " + b.breite + " px, min-width " + b.minw + ", white-space " + b.ws + ") · " : ""}${b.wo} « ${b.text} »` });
       // Erreur de page : seulement si la base (même profil, sans le paquet) ne l'a pas déjà sur cet écran.
       for (const k of s.konsole.filter((x) => !basis[i].konsole.includes(x))) add({ profil: p, schirm: s.id, art: "erreur de page", anker: "—", detail: k });
+      // HOTFIX7 (incident Kopie 19.12) : avec VISUEL_KOPIE=1, toute trace de la copie de démonstration en plus de la base est relevée.
+      if (process.env.VISUEL_KOPIE) for (const [nom, re] of KOPIE_SPUREN) {
+        const n = (t) => (String(t || "").match(re) || []).length, plus = n(s.text) - n(basis[i].text);
+        if (plus > 0) { const m = String(s.text).replace(/\s+/g, " ").match(new RegExp(`.{0,${process.env.VISUEL_KONTEXT || 40}}(?:${re.source}).{0,30}`, "iu")); add({ profil: p, schirm: s.id, art: "Kopie sichtbar", anker: "—", detail: `${nom} +${plus} « ${m ? m[0] : ""} »` }); }
+      }
       if (breite === 390 && th === "hell") { const bz = basis[i];
         for (const l of lecksZaehlen({ drole, basis: bz.text, an: s.text, maNamen: MA_NAMEN, maSelbst: MA_NAMEN[0] })) add({ profil: p, schirm: s.id, art: "fuite " + l.art, anker: "—", detail: l.detail });
         for (const h of s.http.filter((x) => !bz.http.includes(x))) add({ profil: p, schirm: s.id, art: "HTTP", anker: "—", detail: h }); }
