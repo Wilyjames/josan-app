@@ -23,8 +23,8 @@ const imDiff = (datei, liste) => {
 describe("mz01 · mz/modell.js : seulement `return mitKopf({…})` et son import", () => {
   it("chaque complément présent, le bloc une seule fois ; le diff depuis l'essai ne porte que la liste", () => {
     const t = lies(MZ_DATEI);
-    expect(t.split(MZ_KOMPLEMENTE[0][0]).length - 1).toBe(1);
-    expect(t.split(MZ_KOMPLEMENTE[1][0]).length - 1).toBe(1);
+    // TOUTE la liste, jamais un complément retiré ou doublé en silence. Seule exception : la fin « }); » (non unique en soi ; son unicité = le bloc MZ_BLOCK, vérifié ci-dessous).
+    MZ_KOMPLEMENTE.forEach(([neu], i) => { if (neu.trim() === "});") return; expect(t.split(neu).length - 1, `complément n°${i + 1}/${MZ_KOMPLEMENTE.length} (« ${neu.slice(-50)} ») : attendu EXACTEMENT 1 fois`).toBe(1); });
     expect((t.match(MZ_BLOCK) || []).length).toBe(1);
     expect(imDiff(MZ_DATEI, MZ_KOMPLEMENTE)).toEqual([]);
   });
