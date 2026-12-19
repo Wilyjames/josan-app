@@ -4,7 +4,8 @@ Mis à jour : 19.12.2026 ~04:45 UTC (05:45 Berlin) — horloge de la machine
 
 ## PRÉSENT (compte 2, session_013TyqLEAjfD92SWE1HfrseY) — 19.12 10:45Z
 - Non-régression PROD e975655dc8 / 5ad3b1a410 : AUCUNE RÉGRESSION PROUVÉE. 192 verts UTC = Berlin, 0 rouge, 1 skipped hérité, 215 NON PROUVÉ (wache). Boot-bank refusée par la wache (woche.js). Détail : docs/plan-1217/recette/NONREG-PROD-e975-1219.md.
-- d90b6e3b87 et rollen-recht3 851bcfdac6 sont déjà dans l'essai d3e69bbf24 → grille delta en cours sur d3e69bbf24 (446 fichiers × 2 fuseaux, wache + 3 mocks).
+- d90b6e3b87 et rollen-recht3 851bcfdac6 sont déjà dans l'essai d3e69bbf24. Grille delta (446 × UTC + Berlin) : 380 verts et 66 rouges. Correctif RECETTE : PRÊT reprise/recette-contre-epreuve-1219 @ f9f5254ad0 (37 contre-épreuves compatibles avec le setup de C, gedaechtnis/voreinstellung, preuves-lignes) → 414 verts et 32 rouges, aucun des 32 n'étant de RECETTE. Détail : docs/plan-1217/recette/GRILLE-DELTA-d3e69-1219.md.
+- rollen-recht3 sur d3e69bbf24 : rollen-recht-1219, rahmen-audit08 (après correctif), ziel/reinheit et vertretung-pglite sont VERTS ; rollen-inventar-wache est ROUGE à cause de 2 listes de rôles ajoutées par d'autres lots (namenSicht.js:26, prognoseEcht.js:31).
 
 ## PRÉSENT — AUDIT-R01-R60 M12 LIVRÉ : PRÊT reprise/recette-r33-domaenen-1219 @ 5deb0799fd (ls-remote vérifié), base essai d3a0217aac
 - Banc r33-domaenen-pglite (5) : R33 rejoué pour plan, terrain, ln, geld et res, chacun par sa porte serveur réelle (ln : aucun exécuteur, prouvé au pg_proc). ① AN, ② V2 coupé, ③ 6 cartes indisponibles + sans carte (rien écrit), ④ traces intactes. 5/5 en UTC et en Berlin. Registre régénéré.
