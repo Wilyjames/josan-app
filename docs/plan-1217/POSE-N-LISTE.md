@@ -170,5 +170,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 156 | mz-a53-1219 A53-1 (fix:v2_a53_rueckweg_1219 AUS : lien v2fall:2 échéance+retour, tuile→dossier+période+retour) | 283cdf3072 | MZ | 7/7 UTC+Berlin |
 | RÉSERVÉ 157 | v2-warum-1218 16b3b8ec31 à rebaser (→ C) | — | C | |
 | RÉSERVÉ 158 | planspiel-korrektur-1216 A5 10b1daca95 (PRÊT ~03:40) | — | PLANSPIEL | |
+| 159 | raccord-zeit-doublon-1219 (zeit.test doublon useC2Quellen l.324 retiré ; revue #145 OK) | 357d51b842 | RACCORD | zeit 33/33, audit-10-4 26/26 |
+| RÉSERVÉ 160 | v2-visuel-1219 (CSS des 23 clés V2 : vergleich_tranche 390, ecran_vergleich 1280, selbst_faelle 390 ; V2E_ECHT_CSS) — hotfix prod puis allumage prod des 23 | WIP 65c72b49e9 | V2 | passe S23 en cours |
 | À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
