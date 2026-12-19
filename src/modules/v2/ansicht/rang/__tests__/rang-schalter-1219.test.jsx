@@ -105,7 +105,7 @@ describe("ansicht/rang · ① clé AUS = sortie identique à l'octet", () => {
       for (const x of z) expect(x.titel).not.toMatch(/^\d+\. /);
       expect(JSON.stringify(zielEcht(W.stand, { heute: W.w.von, rolle }))).toBe(JSON.stringify(zielEcht(W.stand, { heute: W.w.von, rolle, rang: false })));
     }
-  });
+  }, 120000); // délai explicite (I141) : 6 mondes × 3 profils × 2 GF × 8 cartes = 288 rendus ; 24 s mesurés sous charge (POSE-N #163)
 });
 
 describe("ansicht/rang · ② clé AN = ce que dit la fiche", () => {
