@@ -45,7 +45,7 @@ const MIT_BILD = (p, b) => !ARG["ohne-bilder"] && (b === 390 || p === "chefin");
 
 /** Le relevé, exécuté DANS la page. `wurzel` = sélecteur de la zone mesurée ; `mobil` = cible tactile mesurée. */
 function relevePage({ mobil }) {
-  const zone = [...document.querySelectorAll(".ps1215, .pl-seite, .pl-kopf, .pl-fragen, .pli, [data-geste^='planspiel-reiter']")];
+  const zone = [...document.querySelectorAll(".ps1215, .pl-seite, .pl-kopf, .pl-fragen, .pli, .ps-pult, [data-geste^='planspiel-reiter']")];   // §B : .ps-pult = le Steuerpult (planspiel:pupitre_1217), sous la ville
   const raus = new Set();
   const sichtbar = (e) => { const s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const name = (e) => { let s = e.tagName.toLowerCase(); if (e.classList.length) s += "." + [...e.classList].slice(0, 3).join("."); for (const a of ["data-o", "data-frage", "data-geh", "data-reiter", "data-f", "data-geste"]) if (e.hasAttribute(a)) { s += `[${a}=${e.getAttribute(a)}]`; break; } return s; };
@@ -143,7 +143,7 @@ async function zustand(browser, basis, profil, breite, thema) {
     let bild = null;
     if (MIT_BILD(profil, breite)) { bild = `captures/${profil}-${breite}-${thema}-${vue}.jpg`; await page.screenshot({ path: path.join(AUS, bild), type: "jpeg", quality: 55 }); }
     // le texte de la vue (panneau ouvert) : la preuve « clé AUS = le même texte qu'en prod » compare ceci entre deux arbres
-    const text = await page.evaluate(() => { const x = document.querySelector(".pli") || document.querySelector(".pl-seite:not([hidden])"); return x ? x.innerText.replace(/\s+/g, " ").trim() : ""; });
+    const text = await page.evaluate(() => { const x = document.querySelector(".pli") || document.querySelector(".pl-seite:not([hidden])"); const p = document.querySelector(".ps-pult"); return [x, p].filter(Boolean).map((e) => e.innerText.replace(/\s+/g, " ").trim()).join(" ¶ "); });   // §B : + le texte du Steuerpult s'il est là (AUS : absent, texte inchangé)
     out.push({ profil, breite, thema, vue, titel, bild, text, ...r });
   };
   for (const [k, t] of REITER) { const b = await page.$(`button[data-frage="${k}"]`); if (!b) { out.push({ profil, breite, thema, vue: k, titel: t, fehlt: true, befunde: [] }); continue; } await b.click(); await messen(k, t); }
