@@ -13,7 +13,7 @@ import { bild1640, STORNO } from "./uebung.js";
 import { kriseVollAn } from "./schalter.js";
 import { V2K_CSS, V2K_ZEIT_CSS } from "./stil.js";
 import { KriseChronik } from "./KriseChronik.jsx";
-import { KriseBelastung } from "./KriseBelastung.jsx"; import { Krise1640OhneGeld } from "../zwilling/kriseFinition.jsx"; import { kriseFinitionAn, geldErlaubt, bild1640Finition } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
+import { KriseBelastung } from "./KriseBelastung.jsx"; import { Krise1640OhneGeld } from "../zwilling/kriseFinition.jsx"; import { bild1640Finition, betragVerborgen } from "../zwilling/kriseFinition.js";   /* fenêtre P lot P-B (AUS : à l'octet) */
 
 const NAME = Object.fromEntries(OPTIONEN.map((o) => [o.id, o.text]));
 const name = (id) => NAME[id] || id;
@@ -120,5 +120,5 @@ export function Krise1640({ start = "unbekannt" } = {}) {
 /** Le relais de l'écran Krise : clé AUS → `el` lui-même ; AN → l'écran de 16:40 sous la copie d'aujourd'hui. */
 export function kriseVollDazu(el) {
   if (!kriseVollAn()) return el;
-  return <>{el}{kriseFinitionAn() && !geldErlaubt() ? <Krise1640OhneGeld /> : <Krise1640 />}</>;
+  return <>{el}{betragVerborgen() ? <Krise1640OhneGeld /> : <Krise1640 />}</>;   /* RECETTE 19.12 (b) : sans € hors profil Geld dès fix:v2_geld_sicht_1218 */
 }

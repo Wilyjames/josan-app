@@ -10,6 +10,7 @@ import { gesamtPruefen } from "../szenario/gesamt.js";
 import { summe } from "../resilienz/kosten.js";
 import { schlechtester, stundenText as std } from "../kern/index.js";
 import { kriseWelt, OPTIONEN, PLAENE } from "./kriseWelt.js";
+import { vergleichKopie } from "./geldKopie.js";
 
 const eur = (n) => `${String(Math.round(n * 100) / 100).replace(".", ",")} €`;
 const DOMAENE_WORT = { personal: "Personal", fahrzeug: "Fahrzeug", bett: "Bett", material: "Material", buero: "Büro" };
@@ -39,7 +40,9 @@ export function varianteRechnen(id, welt = kriseWelt()) {
 }
 
 /** Le comparatif de 2 ou 3 variantes (au moins deux : sinon la sélection garde les deux premières). */
-export function vergleichRechnen(auswahl = ["P0", "P1", "P2"]) {
+/** RECETTE 19.12 (b) : hors profil Geld (fix:v2_geld_sicht_1218 AN), aucun € sur la copie ; sinon à l'octet. */
+export const vergleichRechnen = (auswahl) => vergleichKopie(vergleichRoh(auswahl));
+function vergleichRoh(auswahl = ["P0", "P1", "P2"]) {
   const ids = Object.keys(PLAENE).filter((k) => auswahl.includes(k));
   const nutzen = ids.length >= 2 ? ids : Object.keys(PLAENE).slice(0, 2);
   const welt = kriseWelt();
