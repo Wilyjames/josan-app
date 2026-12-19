@@ -27,10 +27,13 @@ kein Abwesenheitsgrund.
 | 8 | Trennlinie unter « Stand … KW 51 » kürzer als die Karte | die Linie geht von Kartenrand zu Kartenrand |
 | 9 | Mein digitaler Zwilling : obere Leiste ohne Titel | « Mein digitaler Zwilling » in der oberen Leiste (nur wenn der Titel leer ist ; die eigentliche Ursache liegt in `App.jsx`, gesperrt) |
 
-**Reichweite** (K-REVUE-2) : Regeln innerhalb einer V2-Karte (`.v2e…`) gelten überall, wo eine V2-Karte steht. Regeln für die
-ganze Seite (Punkte 4, 5, 9) gelten NUR auf den V2-Bildschirmen der geschlossenen Liste : `lage` und `mein_zwilling` (mit seiner
-V2-Karte). Ausgenommen : die Mitarbeiter-App (`.maapp`), das Planspiel (`[data-ps-tor=planspiel]`) und alle V1-Bildschirme, die eine
-V2-Karte enthalten (Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler Zwilling, MaHeute …).
+**Reichweite** (K-REVUE-2 D-1, D-2) : Regeln innerhalb einer V2-Karte (`.v2e…`) gelten überall, wo eine V2-Karte steht.
+Regeln für die ganze Seite (Punkte 4, 5, 9) gelten NUR auf den V2-Bildschirmen der geschlossenen Liste, erkannt an einem Knoten,
+den nur dieser Bildschirm zeigt (nie am Menü oder an der unteren Leiste) : Lage V2 = `[data-anker="lage.tor"]` mit V2-Karte ;
+Mein digitaler Zwilling V2 = `.v2mz-kopf` (auch für den Titel, Punkt 9). Ausgenommen : Josan-Assistent und Entscheidungen
+(gleiche Zentrale wie die Lage), Lage ohne V2-Karte, Mein Zwilling V1, die Mitarbeiter-App (`.maapp`), das Planspiel
+(`[data-ps-tor=planspiel]`) und alle V1-Bildschirme mit einer V2-Karte (Wochenplan, Kraftstoff, Zahlen-Cockpit, Digitaler
+Zwilling, MaHeute …).
 
 **Rückweg** : Clé absent ou ≠ « an » (« aus », « AN », `true`, leer, carte illisible) → `feinDazu()` rend "" et `V2Stil` rend
 exactement le texte d'avant (octet). Rien n'est écrit : après l'arrêt de la clé, rien ne reste. Banc :

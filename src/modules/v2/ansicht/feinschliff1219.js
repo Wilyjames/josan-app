@@ -12,14 +12,16 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 export const V2_FEINSCHLIFF = "css:v2_feinschliff_1219";
 export const feinschliffAn = () => { try { return schalterAn(V2_FEINSCHLIFF) === true; } catch { return false; } };
 
-// PORTÉE DES RÈGLES DE PAGE (K-REVUE-2 D-1, 19.12) : une règle qui touche autre chose que l'intérieur d'une carte V2 (`.v2e…`)
-// ne vaut QUE sur les écrans V2 eux-mêmes — liste FERMÉE : la Lage (`lage`) et Mein digitaler Zwilling (`mein_zwilling`, avec sa
-// carte V2 montée). Exclus explicitement : l'app MA (.maapp), le Planspiel ([data-ps-tor=planspiel]) et tout hôte V1 qui monte
+// PORTÉE DES RÈGLES DE PAGE (K-REVUE-2 D-1 et D-2, 19.12) : une règle qui touche autre chose que l'intérieur d'une carte V2
+// (`.v2e…`) ne vaut QUE sur les écrans V2 eux-mêmes — liste FERMÉE, ancrée sur un nœud que SEUL l'écran affiché rend, jamais sur
+// le menu ni la barre du bas (le menu met `.on` sur toute une Zentrale : « assistenz » = lage, assistent, entscheidungen) :
+//   · Lage V2 : `[data-anker="lage.tor"]` (App.jsx, rendu seulement si view === "lage") qui CONTIENT une carte V2 ;
+//   · Mein digitaler Zwilling V2 : `.v2mz-kopf` (V2MeinZwilling seul ; absent de MZ V1 et de l'onglet Planspiel). Exclus explicitement : l'app MA (.maapp), le Planspiel ([data-ps-tor=planspiel]) et tout hôte V1 qui monte
 // une carte V2 (Planspiel/V2StadtSchicht, MaHeute/V2TerrainMa, WochePruefen/LibellZeile, TagesberichteTeam, TeamCockpit,
 // ReglerSeite, Leitstand, MeinZwillingD1, KraftstoffZwilling) : ils ne sont pas dans la liste.
 export const V2_SEITEN = Object.freeze(["lage", "mein_zwilling"]);
-export const SEITE = "body:not(:has(.maapp)):not(:has([data-ps-tor=planspiel])):is(:has([data-view=lage].on),:has([data-view=mein_zwilling].on):has(.v2mz-kopf))";
-const TITEL = "body:not(:has(.maapp)):not(:has([data-ps-tor=planspiel]))";
+export const SEITE = 'body:not(:has(.maapp)):not(:has([data-ps-tor=planspiel])):is(:has([data-anker="lage.tor"] .v2e-karte),:has(.v2mz-kopf))';
+const TITEL = "body:not(:has(.maapp)):not(:has([data-ps-tor=planspiel])):has(.v2mz-kopf)";
 const TITEL_STIL = ";width:auto;height:auto;background:none;box-shadow:none;border-radius:0}";
 /** Une règle complète par entrée (le banc vérifie la portée règle par règle). */
 export const FEIN_REGELN = Object.freeze([
@@ -49,7 +51,7 @@ export const FEIN_REGELN = Object.freeze([
   // D9 — barre du haut vide sur Mein digitaler Zwilling (le libellé manque dans App.jsx, épinglé) : le titre de l'écran, repéré
   //   par l'entrée de menu active (.on) ; jamais dans l'app MA ni le Planspiel. « Digitaler Zwilling » (tagesberichte_team) est un
   //   hôte V1 : hors portée (K-REVUE-2 D-1), BLOQUÉ (App.jsx).
-  `${TITEL}:is(:has(.v2mz-kopf),:has([data-view=mein_zwilling].on)) .shell .main>.mainbar>.mainbar-t[data-anker=schale-schirm-titel]:empty::before{content:"Mein digitaler Zwilling"${TITEL_STIL}`,
+  `${TITEL} .shell .main>.mainbar>.mainbar-t[data-anker=schale-schirm-titel]:empty::before{content:"Mein digitaler Zwilling"${TITEL_STIL}`,
 ]);
 /** Portée d'une règle : intérieur de carte (.v2e…, @container v2e), écran V2 de la liste fermée (SEITE), ou titre D9. */
 export const TITEL_SCOPE = TITEL;
