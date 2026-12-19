@@ -4,6 +4,8 @@
 lot ZWEI-TABS C1 §2 (défaut prouvé par le compte 2, F48 : `docs/plan-1217/audit/ZWEI-TABS-C1.md`). Clé lue côté client
 seulement (`src/lib/zweiTabs1218/schalter.js`).
 
+**Empfehlung: an** — après la pose de la migration 20261218581000 (sans elle, rien à réserver) : clé AUS, deux onglets « Ja, zurücknehmen » écrivent le retour métier deux fois (défaut prouvé F48) ; AN le refuse avant toute écriture, sans droit élargi.
+
 **Le défaut** : Ausführung der Entscheidungen (V2). Deux onglets « Ja, zurücknehmen » presque ensemble sur le même ordre
 exécuté : `rueckgaengigMachen` (`src/lib/vernetzung/ausfuehren.js`) exécutait le geste de retour AVANT
 `zwilling_auftrag_rueckgaengig` (seul verrouillé) — le retour métier s'écrivait deux fois ; B lisait « Nicht ausgeführt »
