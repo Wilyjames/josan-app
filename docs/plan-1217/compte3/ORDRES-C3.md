@@ -363,3 +363,8 @@ Défauts vus par le Chef en prod a40fa78ada (mobile ~390 de large, Lage et Mein 
 - Nouvel outil `docs/plan-1217/controle/ronde.sh` (lancé par COORD2 à chaque ronde) : site servi = PROD-SHA ; chaque PRÊT (PRETS.md ET MESSAGES-C3) placé (prod / essai / train 5 / EXCLU) ; HOTFIX PROD non déployé ; lot_fini CONTROLE-OK sur le sha exact ; branche c3 sans destination ; BESOIN COORD2.
 - Trouvé à 18:28Z, lot_fini COORD2 CONTROLE-OK sur chacun, OBLIGATOIRES dans le train 5 avant TRAIN-PRÊT : empreintes-calculees 3753e71940, info-wert bc51e58b8c (ziel-haus ①), kontinuitaet bea8abd91e, recup-oublis-2 527be94ac4, rouges-essai-a-recup 22995acc2a, szenarien-echt 6f507374f6.
 - RÈGLE pour K-TRAIN-5 : TRAIN-PRÊT refusé si `ronde.sh` affiche une ligne « ACTION » concernant le train. Chaque correctif en avant = une ligne « PRÊT (train 5) <branche> @<sha> » dans PRETS.md, sinon il est invisible.
+
+## n°43 — COORD2 18:36Z — ronde.sh plus strict
+- Une branche c3 n'est « placée » que si : ancêtre de la prod / de l'essai / du train 5, OU verdict définitif écrit (REMPLACÉE / ABANDON / EXCLU / NON PROUVÉ / ÉCARTÉE), OU une ligne dans `docs/plan-1217/controle/destinations.tsv` pour SON sha exact (COORD2 l'inscrit après lot_fini). Une branche qui avance redevient « ACTION » jusqu'à nouvelle inscription.
+- Inscrits ce tour (lot_fini COORD2 OK) pour le train 5 : oublis-outil a3207f19bd, selbst-lesen (version essai) 4593e3f49d, terrain-bancs c3019231b5 (+ les 6 de n°42).
+- K-CSS en cours (css-feinschliff 0c85842323 / -prod 0ed50144bc) : la version prod doit partir de la prod 3cda39bbc9.

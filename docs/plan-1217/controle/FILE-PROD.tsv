@@ -254,3 +254,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T18:24Z	c3/rebase-p-planspiel-blatt-layout-1219	3484ee9219	COORD3	C3	CONTROLE-OK	-	-	base 06bea5e1ad (3 commits)
 2026-12-19T18:24Z	c3/welt-ohne-paie-1219	7bcfa4d13e	COORD3	C3	CONTROLE-OK	-	-	base 898946c6b2 (6 commits)
 2026-12-19T18:24Z	c3/train-essai-3	e031bde672	COORD3	C3	CONTROLE-OK	-	-	base e031bde672 (0 commits)
+2026-12-19T18:25Z	c3/oublis-outil-1219	a3207f19bd	COORD2	C3	CONTROLE-OK	-	-	base 1517ad6e96 (1 commits)
+2026-12-19T18:25Z	c3/selbst-lesen-1219	4593e3f49d	COORD2	C3	CONTROLE-OK	-	-	base b4a16872f1 (4 commits)
+2026-12-19T18:25Z	c3/terrain-bancs-1219	c3019231b5	COORD2	C3	CONTROLE-OK	-	-	base 06bea5e1ad (1 commits)
