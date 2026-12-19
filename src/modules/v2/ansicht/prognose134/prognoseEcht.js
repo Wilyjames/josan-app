@@ -1,5 +1,5 @@
 // ============================================================
-//  V2 · L6 GEDÄCHTNIS · lesen/prognose134/prognoseEcht.js (compte 2, I166b, 19.12.2026) — concept §13.4 « Prévisions
+//  V2 · ANSICHT · prognose134/prognoseEcht.js (compte 2, I166b, 19.12.2026 ; déplacé depuis gedaechtnis/lesen/prognose134/ : aucun fichier hors v2 n'importe le lot gedaechtnis, banc gedaechtnis/reinheit) — concept §13.4 « Prévisions
 //  vérifiables » sur les VRAIES données. Modèle : lesen/repli22/ (I166) et le lecteur réel des factures (R25).
 //  Source réelle : la table `public.n3_prognose_ist` (20261213660000_n3_prognose_ist.sql) — la photographie de la prévision
 //  du Vorausblick pour une KW, prise un jour donné (date d'émission posée par le serveur), écrite par la porte EXISTANTE
@@ -15,8 +15,8 @@
 //  Profils : droit sonder.vollzugriff (repli : chefin, master). Mitarbeiter, sans profil, lohn : rien n'est lu.
 //  Aucun nom, aucun montant, aucun motif (la table n'en porte pas). Aucun fichier de paie importé (banc : graphe parcouru).
 // ============================================================
-import { schalterAn } from "../../../../../lib/schalterKarte.js";
-import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
+import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js";
 
 export const V2_PROGNOSE_ECHT = "concept:v2_prognose_echt_1219";
 export const ECHTE_DATEN = "concept:v2_echte_daten_1217";

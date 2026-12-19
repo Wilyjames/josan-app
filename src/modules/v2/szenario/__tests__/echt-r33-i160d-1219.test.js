@@ -11,7 +11,7 @@
 //  À lancer en TZ=UTC ET TZ=Europe/Berlin.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs"; import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement as h } from "react";
@@ -28,7 +28,7 @@ import { mitVertretung1219, zeilenLesen } from "../../anschluss/vertretungSicht1
 import { EchtWochenplan } from "../../anschluss/EchtAnsicht.jsx";
 import { alsProfil, rechteLeeren } from "../../anschluss/__tests__/_rechte.js";
 import { bettenPruefen, materialPruefen, fahrzeugePruefen } from "../../ressourcen/index.js";
-import { meinZwillingStand } from "../../propagation/index.js";
+import { meinZwillingStand, ereignisseAusVerdikten } from "../../propagation/index.js";
 import { berlinMinuten } from "../../kern/index.js";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "../../../../..");
@@ -385,8 +385,8 @@ describe("R33 — module V2 désactivé : parcours historique préservé", () =>
     expect(JSON.stringify(l.g)).not.toMatch(/"(A|B|V1|P1)"/);
   });
   it("GRANT/REVOKE : la table des droits du Verlauf (lue par sicht.js) est REVOKE ALL puis GRANT SELECT authenticated ; aucune migration ne la referme", () => {
-    const dir = join(WURZEL, "supabase/migrations");
-    const treffer = readdirSync(dir).filter((f) => f.endsWith(".sql")).flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n")
+    const dir = join(WURZEL, "supabase/migrations"); const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/;   // paie : nom testé AVANT lecture (PAIE_NAME + /lohn/i)
+    const treffer = readdirSync(dir).filter((f) => f.endsWith(".sql") && !PAIE_NAME.test(`supabase/migrations/${f}`) && !/lohn/i.test(f)).flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n")
       .filter((z) => /^\s*(revoke|grant)\b/i.test(z) && /verlauf_domaene_recht|role_permissions/.test(z)).map((z) => `${f}: ${z.trim()}`));
     expect(treffer).toEqual([
       "20261029180400_r35_verlauf_je_domaene.sql: revoke all on table public.verlauf_domaene_recht from public, anon, authenticated;",
@@ -396,5 +396,51 @@ describe("R33 — module V2 désactivé : parcours historique préservé", () =>
     // role_permissions : aucune ligne GRANT/REVOKE propre (droits par défaut de Supabase) ; anon retiré globalement
     const anon = readFileSync(join(dir, "20260827120000_anon_grants_widerrufen.sql"), "utf8");
     expect(anon).toMatch(/revoke all on all tables in schema public from anon;/);
+  });
+});
+
+// =====================================================================================================================
+//  I160e (C2, 19.12.2026) — R22 corrigé sous la clé AUS neuve fix:v2_panne_je_fahrzeug_1219 (propagation/panneFahrzeug1219.js),
+//   posé par V2-SELBST (répartition RACCORD/COORD 07:43Z). R09 (fix:v2_fahrer_echt_1219, v2/anschluss) reste chez V2-RACCORD :
+//   ses cas ne sont pas ici. Clé AUS : les constats ci-dessus restent vrais, à l'octet (empreinte des signaux de la panne).
+// =====================================================================================================================
+const AUS_EMPREINTE = "48433eadfe7e530b";   // signaux de la panne, pose abc41f0566 SANS le lot (I160e), UTC et Berlin ; revérifié sur fd4be69fb7 sans le lot
+const empreinte = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex").slice(0, 16);
+
+describe("I160e · R 22 corrigé (clé fix:v2_panne_je_fahrzeug_1219 AN) — une panne, un dossier, un signal", () => {
+  it("AN : F1 en panne lun. et mar. → 1 dossier (les deux Schichten), 2 meldungen ; fuhrpark reçoit 1 signal", () => {
+    karte({ "fix:v2_signal_domaenen_1219": "an", "fix:v2_panne_je_fahrzeug_1219": "an" });
+    PANNE();
+    const r = v2Signale(appStand(), { jetzt: JETZT, heute: H, karte: {} });
+    expect(r.dossiers).toHaveLength(1);
+    expect(r.dossiers[0].engagements).toEqual(["KW51-2026|0|0", "KW51-2026|0|1"]);
+    expect(r.dossiers[0].ursachen).toEqual([expect.objectContaining({ typ: "panne", meldungen: 2 })]);
+    alsProfil("fuhrpark");
+    expect(meineV2Signale(r, "fuhrpark").map((z) => signalZeileSicht(z, aktuellerLeser()))).toHaveLength(1);
+    expect(meinZwillingStand(r.signale, "fuhrpark").text).toBe("1 eigene Aufgabe offen");
+    expect(new Set(r.signale.map((x) => x.an.profil)).size).toBe(r.signale.length);
+  });
+  it("contre-épreuve : la même panne, clé AUS → 2 dossiers (ROUGE pour R 22)", () => {
+    karte({ "fix:v2_signal_domaenen_1219": "an" });
+    PANNE();
+    expect(v2Signale(appStand(), { jetzt: JETZT, heute: H, karte: {} }).dossiers).toHaveLength(2);
+  });
+  it("AN : deux véhicules en panne → un événement par véhicule ; sans Kennzeichen lisible → la Schicht, comme hier", () => {
+    karte({ "fix:v2_panne_je_fahrzeug_1219": "an" });
+    const v = { domaene: "fahrzeug", zustand: "nicht_moeglich", engagementId: "S1", fehlend: [{ typ: "fahrzeug", segment: NACHT, anzahl: 1 }],
+      gruende: [{ code: "FZ_KEIN_KANDIDAT", text: "Kein zulässiges Fahrzeug" }, { code: "FZ_PANNE", text: "XX-2: Fahrzeug in der Werkstatt (Panne)" }, { code: "FZ_PANNE", text: "XX-1: Fahrzeug in der Werkstatt (Panne)" }] };
+    const refs = ereignisseAusVerdikten([v]).map((e) => e.objektRef.toLowerCase());
+    expect(refs).toHaveLength(2);
+    expect(refs[0]).toContain("xx-1"); expect(refs[1]).toContain("xx-2");
+    expect(ereignisseAusVerdikten([{ ...v, gruende: [{ code: "FZ_PANNE", text: "" }] }]).map((e) => e.objektRef.toLowerCase())).toEqual([expect.stringContaining("s1")]);
+  });
+});
+
+describe("I160e · AUS à l'octet — la clé éteinte, les signaux d'hier (empreinte prise sur la pose sans le lot)", () => {
+  it("panne (dossiers et signaux) : empreinte identique", () => {
+    karte({ "fix:v2_signal_domaenen_1219": "an" });
+    PANNE();
+    const r = v2Signale(appStand(), { jetzt: JETZT, heute: H, karte: {} });
+    expect(empreinte({ d: r.dossiers, s: r.signale })).toBe(AUS_EMPREINTE);
   });
 });

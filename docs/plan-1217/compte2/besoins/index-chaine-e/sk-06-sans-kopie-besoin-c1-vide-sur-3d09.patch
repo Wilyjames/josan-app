@@ -1,0 +1,18 @@
+diff --git a/src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js b/src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js
+index 7a4d7355f3..d5a779758e 100644
+--- a/src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js
++++ b/src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js
+@@ -37,11 +37,8 @@ const OHNE_FIX = process.env.SANS_KOPIE_OHNE_FIX === "1";
+ 
+ /** Les écarts qui restent sur la branche c2 : code C1 ou zone interdite, corrigés par un patch de besoin (relevé du 19.12).
+  *  « scène · écran » → patch. Un écart de plus, ou de moins, fait échouer le banc (la liste se tient à jour). */
+-export const BESOIN_C1 = {
+-  "D · stadt": "01-stadt", "E · stadt": "01-stadt", "F · stadt": "01-stadt",
+-  "D · szenarien": "02-szenarien", "E · szenarien": "02-szenarien", "F · szenarien": "02-szenarien",
+-  "F · lage": "03-lage-verdikte", "F · lageVoll": "04-lage-voll", "F · mz": "03-lage-verdikte",
+-};
++export const BESOIN_C1 = {};   // I130e (19.12) : vidé — 01/02 (stadt, szenarien) et 03 pour mz posés par C1 (HOTFIX7 kopieGesperrt / datenWahl) ;
++// F · lage et F · lageVoll fermés par besoins/index-chaine-e/sk-07 (V2LageVoll l.45 : experte({ kopie: q.kopie === true })). 03/04/05 : sans objet.
+ 
+ export const KOPIE_SPUR = [
+   "data-v2-kopie", "alle Daten erfunden",

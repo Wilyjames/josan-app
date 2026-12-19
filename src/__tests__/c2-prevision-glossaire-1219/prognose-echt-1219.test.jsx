@@ -1,6 +1,6 @@
 // ============================================================
 //  C2-PREVISION-GLOSSAIRE (I166b, compte 2, 19.12.2026) — concept §13.4 sur la VRAIE source (rapport
-//  docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md). Lecteur : src/modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js ;
+//  docs/plan-1217/compte2/audit/PREVISION-GLOSSAIRE.md). Lecteur : src/modules/v2/ansicht/prognose134/prognoseEcht.js ;
 //  écran : ansicht/prognose134/PrognoseEcht.jsx. Source : la table n3_prognose_ist (SELECT seul).
 //  Le client supabase est simulé : from().select().gte().order().limit(). Données INVENTÉES au format de la table
 //  (20261213660000_n3_prognose_ist.sql : iso_jahr, kw, art, genommen_am, montag, werte).
@@ -12,13 +12,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
+import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
+// PAIE : git grep n'ouvre JAMAIS un fichier de paie (pathspec d'exclusion complet, insensible à la casse)
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
 import { text, kopieMarken } from "../c2-echt-r-serie-1219/_buehne.jsx";
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
-import { prognoseEchtLesen, prognosenBewerten, V2_PROGNOSE_ECHT, KEIN_RECHT, TABELLE } from "../../modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js";
+import { prognoseEchtLesen, prognosenBewerten, V2_PROGNOSE_ECHT, KEIN_RECHT, TABELLE } from "../../modules/v2/ansicht/prognose134/prognoseEcht.js";
 import { PrognoseEcht } from "../../modules/v2/ansicht/prognose134/PrognoseEcht.jsx";
 
 const ECHT = "concept:v2_echte_daten_1217";
@@ -128,7 +131,7 @@ describe("I166b · le jour de Berlin (même sortie en TZ=UTC et TZ=Europe/Berlin
 
 describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
   it("aucun fichier de l'app n'importe le lecteur ni l'écran (app identique à l'octet)", () => {
-    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "prognose134", "--", "src", ":!*__tests__*", ":!*lohn*"], { encoding: "utf8" }).trim().split("\n").sort();
+    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "prognose134", "--", "src", ":!*__tests__*", ...OHNE_PAIE], { encoding: "utf8" }).trim().split("\n").sort();
     expect(importeure.every((f) => /\/prognose134\//.test(f)), importeure.join()).toBe(true);
   });
   it("graphe d'import du lecteur et de l'écran : aucun fichier de paie atteint (jamais ouvert)", () => {
@@ -150,7 +153,7 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
         const z = loesen(f, spec); if (z) gehen(z);
       }
     };
-    gehen(path.join(wurzel, "src/modules/v2/gedaechtnis/lesen/prognose134/prognoseEcht.js"));
+    gehen(path.join(wurzel, "src/modules/v2/ansicht/prognose134/prognoseEcht.js"));
     gehen(path.join(wurzel, "src/modules/v2/ansicht/prognose134/PrognoseEcht.jsx"));
     expect(gesehen.size).toBeGreaterThan(3);
     expect(lohn).toEqual([]);
@@ -162,5 +165,17 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
     expect(sql).not.toMatch(/grant (insert|update|delete|all)[^;]*on table public\.n3_prognose_ist/i);
     expect(sql).toContain("alter table public.n3_prognose_ist enable row level security;");
     expect(sql).toMatch(/create policy n3_prognose_ist_lesen on public\.n3_prognose_ist for select to authenticated using \(public\.n3_prognose_ist_darf\(\)\)/);
+  });
+});
+
+describe("PAIE (COORD 19.12) : le git grep ne parcourt aucun fichier de paie", () => {
+  it("git ls-files (suivis + non suivis, mêmes pathspecs que git grep --untracked) : des NOMS seulement, rien n'est lu", () => {
+    const ls = (...spec) => execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
+    const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
+    const gesucht = ls("src", ":!*__tests__*", ...OHNE_PAIE);
+    expect(gesucht.length).toBeGreaterThan(100);
+    expect(gesucht.filter(istPaie)).toEqual([]);
+    expect(ls("src").filter(istPaie).length).toBeGreaterThan(0);   // l'exclusion porte sur de VRAIS fichiers
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js"]) if (ls(f).length) expect(gesucht, f).not.toContain(f);
   });
 });

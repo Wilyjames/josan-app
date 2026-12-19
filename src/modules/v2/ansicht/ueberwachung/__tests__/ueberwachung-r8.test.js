@@ -5,7 +5,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { SERVER_JOBS, BROWSER, DURCH, bereichVonJob } from "../register.js";
 import { ueberwachungBild, zeitText } from "../modell.js";
 
@@ -15,7 +15,16 @@ const MIG = path.join(WURZEL, "supabase/migrations");
 describe("registre", () => {
   it("SERVER_JOBS = exactement les noms posés par cron.schedule dans les migrations", () => {
     const namen = new Set();
-    for (const f of fs.readdirSync(MIG).filter((x) => x.endsWith(".sql"))) for (const m of fs.readFileSync(path.join(MIG, f), "utf8").matchAll(/cron\.schedule\s*\(\s*'([^']+)'/g)) namen.add(m[1]);
+    // PAIE (COORD 19.12) : une migration dont le NOM contient « lohn » n'est jamais ouverte (exclue AVANT lecture) ; contre-épreuve fs espionné
+    const spion = vi.spyOn(fs, "readFileSync");
+    let gelesen;
+    try {
+      for (const f of fs.readdirSync(MIG).filter((x) => x.endsWith(".sql") && !/lohn/i.test(x))) for (const m of fs.readFileSync(path.join(MIG, f), "utf8").matchAll(/cron\.schedule\s*\(\s*'([^']+)'/g)) namen.add(m[1]);
+      gelesen = spion.mock.calls.map(([f]) => String(f).split("/").pop());
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => /lohn/i.test(f))).toEqual([]);
+    expect(fs.readdirSync(MIG).filter((x) => /lohn/i.test(x)).length).toBeGreaterThan(0);   // l'exclusion porte sur de vraies migrations
     expect([...SERVER_JOBS].sort()).toEqual([...namen].sort());
   });
   it("chaque producteur navigateur cite une ligne de code qui existe et dit ce qu'il fait", () => {

@@ -1,7 +1,7 @@
 # concept:v2_rechnungen_echt_1219 — V2 · Rechnungen aus den echten Tabellen (R25, concept §18.2 ; compte 2, I161)
 
 **Clé** : `read_from["concept:v2_rechnungen_echt_1219"] = "an"` — livrée **AUS**. Agit seulement avec `concept:v2_echte_daten_1217` AN.
-Lue par le client seulement (`src/modules/v2/gedaechtnis/lesen/rechnungenEcht.js`, `rechnungenEchtAn`).
+Lue par le client seulement (`src/modules/v2/ansicht/rechnungen/rechnungenEcht.js`, `rechnungenEchtAn`).
 
 **Profil** : nur Geld-Profile (Chefin, Statistiker, Projektmanager; Recht `sonder.v2_betraege_sehen`) — Mitarbeiter und alle anderen Profile sehen keinen Betrag, es wird nichts gelesen.
 
@@ -34,6 +34,6 @@ Aucune valeur à régler : un interrupteur (la clé ET `concept:v2_echte_daten_1
 
 **Rückweg** : remettre la clé à « aus » (`read_from["concept:v2_rechnungen_echt_1219"] = "aus"`) : `rechnungenEchtLesen` rend `{ aus: true }` sans
 toucher le client, `RechnungenEcht` ne rend rien. Aucun hôte ne monte l'écran : l'App est identique, à l'octet. Rien n'est écrit en base, aucune
-migration : rien à défaire. Retrait complet : supprimer `gedaechtnis/lesen/rechnungenEcht.js`, `ansicht/rechnungen/` et leur banc.
+migration : rien à défaire. Retrait complet : supprimer `ansicht/rechnungen/` (lecteur et écran) et son banc.
 
 Banc : `src/__tests__/c2-echt-r-serie-1219/echt-r25-rechnungen-1219.test.jsx` (UTC et Berlin, contre-épreuve Kopie). Rapport : `docs/plan-1217/compte2/audit/ECHT-R-SERIE.md`.

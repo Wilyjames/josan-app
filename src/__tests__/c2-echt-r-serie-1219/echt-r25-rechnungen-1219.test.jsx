@@ -1,6 +1,6 @@
 // ============================================================
 //  C2-ECHT-R-SERIE (I161) — R25 §18.2 « Facture multi-vacations puis avoir », sur les VRAIES tables (lecteur neuf
-//  gedaechtnis/lesen/rechnungenEcht.js, clé concept:v2_rechnungen_echt_1219 AUS, fiche docs/schalter/…-rechnungen-echt-1219.md).
+//  ansicht/rechnungen/rechnungenEcht.js, clé concept:v2_rechnungen_echt_1219 AUS, fiche docs/schalter/…-rechnungen-echt-1219.md).
 //  Le client supabase est simulé (from().select()) avec des lignes au format des tables `rechnungen` / `rechnung_zuordnungen`
 //  (20260717300000_p4_ln_re_tables.sql:143, :167). INVENTÉES. Scènes : ECHT (la vraie valeur à l'écran), FEHLT (table vide,
 //  illisible → « nicht gelesen », 0 [data-v2-kopie]), KOPIE forcée (echte_daten absente → rien lu, contrôle rouge),
@@ -14,13 +14,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach } from "vitest";
+import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
+// PAIE (COORD 19.12) : git grep n'ouvre JAMAIS un fichier de paie (pathspec d'exclusion complet, insensible à la casse)
+const OHNE_PAIE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js", ":(exclude,icase)*lohn*"];
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { alsProfil } from "../../modules/v2/anschluss/__tests__/_rechte.js";
 import { A61, faulImTor, text, kopieMarken } from "./_buehne.jsx";
 import { LOHN } from "../c2-sans-kopie-1219/schluessel.js";
-import { rechnungenEchtLesen, V2_RECHNUNGEN_ECHT, KEIN_RECHT } from "../../modules/v2/gedaechtnis/lesen/rechnungenEcht.js";
+import { rechnungenEchtLesen, V2_RECHNUNGEN_ECHT, KEIN_RECHT } from "../../modules/v2/ansicht/rechnungen/rechnungenEcht.js";
 import { RechnungenEcht } from "../../modules/v2/ansicht/rechnungen/RechnungenEcht.jsx";
 
 const ECHT = "concept:v2_echte_daten_1217";
@@ -161,8 +164,8 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
       const s = await szene(MIT_REGISTER, { k });
       expect(s.r).toEqual({ aus: true }); expect(s.c.aufrufe).toEqual([]); expect(s.html).toBe("");
     }
-    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "rechnungenEcht|RechnungenEcht", "--", "src", ":!*__tests__*", ":!*lohn*"], { encoding: "utf8" }).trim().split("\n").sort();
-    expect(importeure).toEqual(["src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx", "src/modules/v2/gedaechtnis/lesen/rechnungenEcht.js"]);
+    const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "rechnungenEcht|RechnungenEcht", "--", "src", ":!*__tests__*", ...OHNE_PAIE], { encoding: "utf8" }).trim().split("\n").sort();
+    expect(importeure).toEqual(["src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx", "src/modules/v2/ansicht/rechnungen/rechnungenEcht.js"]);
   });
   it("Mitarbeiter (et tout profil hors Geld) : rien lu, aucun montant, la phrase « Keine Berechtigung »", async () => {
     for (const profil of ["mitarbeiter", "einsatzleiter", "lohnbuchhaltung", ""]) {
@@ -191,9 +194,21 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
         const z = loesen(f, spec); if (z) gehen(z);
       }
     };
-    gehen(path.join(wurzel, "src/modules/v2/gedaechtnis/lesen/rechnungenEcht.js"));
+    gehen(path.join(wurzel, "src/modules/v2/ansicht/rechnungen/rechnungenEcht.js"));
     gehen(path.join(wurzel, "src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx"));
     expect(gesehen.size).toBeGreaterThan(5);
     expect(lohn).toEqual([]);
+  });
+});
+
+describe("PAIE (COORD 19.12) : le git grep ne parcourt aucun fichier de paie", () => {
+  it("git ls-files (suivis + non suivis, mêmes pathspecs que git grep --untracked) : des NOMS seulement, rien n'est lu", () => {
+    const ls = (...spec) => execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", ...spec], { encoding: "utf8" }).split("\n").filter(Boolean);
+    const istPaie = (f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f);
+    const gesucht = ls("src", ":!*__tests__*", ...OHNE_PAIE);
+    expect(gesucht.length).toBeGreaterThan(100);
+    expect(gesucht.filter(istPaie)).toEqual([]);
+    expect(ls("src").filter(istPaie).length).toBeGreaterThan(0);   // l'exclusion porte sur de VRAIS fichiers
+    for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js"]) if (ls(f).length) expect(gesucht, f).not.toContain(f);
   });
 });
