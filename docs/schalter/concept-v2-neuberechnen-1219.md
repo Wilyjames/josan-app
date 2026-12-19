@@ -32,6 +32,7 @@ Lohn/Projekte : manuell, auf Wunsch des Chefs (ce lot ne lit ni la paie ni les p
 Dans `src/modules/v2/anschluss/echt.js`, fonction `lauf`, juste après `CACHE.length = Math.min(CACHE.length, 4);` :
 `neuBewertungMerken(wert);` avec `import { neuBewertungMerken } from "../zeit/neuBewertung168.js";`.
 Clé AUS → la fonction rend null sans rien garder : sortie de `lauf` identique.
+**Posé** (K-RACCORDS-C1, compte 3, branche `c3/raccords-c1-1219`) : `echt.js` importe aussi `neuberechnenEinrichten`, le moteur `./neuberechnen.js` et `schalterAn`, et pose à son chargement `neuberechnenEinrichten({ an: () => schalterAn(V2_NEUBERECHNEN) === true, motor })` (sans cette pose, `neuBewertung168.js`, rendu pur, resterait AUS même clé AN). Banc AUS à l'octet : `anschluss/__tests__/raccords-c1-aus-octet-1219.test.js` (l'« avant » est calculé : echt.js moins une liste fermée de blocs) ; effet AN : `anschluss/__tests__/raccord-neuberechnen-1219.test.js`.
 Quand la clé sera AN pour de bon, l'ancien `neuBewerten` de `vertraege.js` pourra être retiré (aucun appelant hors banc).
 
 Bancs : `src/modules/v2/zeit/__tests__/neuberechnen-1219.test.js` (13 tests ; AUS : 8 cas réels + 600 tirés au hasard, 5 valeurs de clé ; mutants « clé ignorée » et « AN par défaut » rouges).

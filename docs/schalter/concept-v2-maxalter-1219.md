@@ -6,7 +6,7 @@ Lue par `src/modules/v2/anschluss/maxAlter.js` (`v2MaxAlterAn`, `maxAlterFuer`) 
 
 **Profil** : Büro mit Planrecht (wer den Quellen-Streifen der V2 sieht: Geschäftsführung, Administrator, Disposition) — nur lesend; Mitarbeiter-Konten sehen den Streifen nicht.
 
-**Empfehlung: an** — après la pose de la table (branche reprise/c2-maxalter-1219) et l'accord des propriétaires des sources.
+**Empfehlung: an** — après la pose de la table (branche reprise/c2-maxalter-1219) et l'accord des propriétaires des sources. **À allumer AVEC `concept:v2_quellen_lesung_1219`** (K-RACCORDS-C1, raccord n° 45 remplacé par `anschluss/lesung.js`) : sans elle, une relecture réussie sans changement ne fait pas avancer l'heure de lecture et « veraltet » peut s'afficher à tort.
 
 **Rückweg** : clé absente ou ≠ "an" → `maxAlterFuer()` rend `{}`, exactement l'argument d'avant (app identique) : aucune source « veraltet »,
 le texte « Gültigkeitsdauer der Quellen nicht festgelegt » reste (banc `src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js`).

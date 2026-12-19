@@ -155,7 +155,7 @@ const ATTEND = {
 };
 const OHNE_LECTEUR = { "concept:v2_ziel_rahmen_1219": "ziel/rahmen.js lu seulement par inverse/reelWelt.js et reelSchalter.js, sous concept:v2_inverse_reel_1219",
   "concept:v2_banc_croise_1219": "aucun fichier de l'app n'importe ziel/weltBruecke.js ni szenario/kreuzRichter.js ; regeln.fahrerRegel n'est posé nulle part (fiche, ch. AUS)",
-  "concept:v2_neuberechnen_1219": "zeit/neuBewertung168.js : lecteur posé par neuberechnenEinrichten, que personne n'appelle (raccord anschluss/echt.js n° 19 non posé) ; neuberechnenAn = anLeser() === true, sinon false" };
+  "concept:v2_neuberechnen_1219": "zeit/neuBewertung168.js : lecteur posé par neuberechnenEinrichten, posé par anschluss/echt.js à son chargement (raccord C1 n° 19, c3/raccords-c1-1219) ; neuberechnenAn = anLeser() === true, sinon false" };
 
 // Les signaux des clés c2 : type → clé qui le garde dans signalPlan.js, clé c2 qui le porte, et ses lignes BESOIN (PRETS.md, bus
 // reprise/plan-1217 @ lu le 19.12 ; patchs de reprise/c2-besoins-1219 @ 6416bc0060, docs/plan-1217/compte2/besoins/BESOINS.md).

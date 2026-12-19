@@ -25,7 +25,7 @@ Quatre familles, lues dans l'état DÉJÀ chargé par l'app (`anschluss/appStand
 
 ## Valeurs par défaut (aucune à régler)
 - Aucun seuil : une fiche est complète ou ne l'est pas ; la règle est celle des modules eux-mêmes (types du Fuhrpark `auto`/`bus` — `fuhrpark/suche/quellen.js` ; Mindestbestand 0 = non posé — `material/logic.js` l. 265 ; fiche active — `stammdaten/ficheLuecken.js#ficheAktiv`).
-- Source absente → « nicht gelesen », jamais « 0 offen » (ex. : le relais `zusatz.js` ne porte pas encore `fuehrerscheine` → la famille Führerschein dit « nicht gelesen »).
+- Source absente → « nicht gelesen », jamais « 0 offen » (clé AUS : le relais `zusatz.js` ne porte pas `fuehrerscheine` → la famille Führerschein dit « nicht gelesen » ; clé AN : `zusatzLesen` porte `fuhrpark.fuehrerscheine` — raccord C1 n° 27, K-RACCORDS-C1, banc `anschluss/__tests__/zusatz-fuehrerscheine-1219.test.js`, AUS à l'octet `raccords-c1-aus-octet-1219.test.js`).
 - Constat de départ (FILE-LOTS F14) : 15 articles sur 16 sans Mindestbestand en prod — la liste les nommera, sans proposer de valeur.
 
 ## Signal
