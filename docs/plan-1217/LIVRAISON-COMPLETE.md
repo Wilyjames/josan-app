@@ -417,4 +417,4 @@ pas poser dont `concept:v2_auftrag_ein_fakt_1219` et `concept:v2_projekte_deckel
 | reprise/raccord-verdicts-cles-1219 | 95265d8b45 | DOCS-BANC → LIVRER #173 (banc verdicts-cles-1219-browser) |
 | reprise/dossier-a61-analyse-1219 | 9b47774aa8 | DOCS → LIVRER #173 (A61-DOSSIER-COUPES.md) |
 | reprise/recette-pose-n-1219 | 41ebcaa173 | DOCS → LIVRER #173 (recette A33 R01–R60) |
-| reprise/rollen-inventar-ps3-1219 | 2e7e0cf223 | À VÉRIFIER par QUELLEN (inventaire 51 Stellen sur base planspiel3-sicht-ma : déjà couvert par rollen-a35ter #115 ?) |
+| reprise/rollen-inventar-ps3-1219 | 2e7e0cf223 | **REMPLACÉE** (QUELLEN 04:20Z) — ses 51 Stellen sont TOUTES déjà dans l'essai 82b71f3272, apportées par 0bd0e28577 (pose-m-rollen-q 8e7fd3798c, 46 Stellen planspiel innen, arbitrage COORD), 39742937cf (6 tor) et bd80407ab4 (A35 #75) ; 16 y sont classées autrement (ANSICHTEN → tor, DOMAENE / PROFILE → zuordnung, au lieu de kein_recht) : la classification de l'essai, arbitrée par COORD, prévaut. Rien à livrer ; ne pas fusionner (elle réécrirait 16 classements et le zaehler). |
