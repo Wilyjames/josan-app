@@ -74,3 +74,9 @@
 - C3 14:35Z PRÊT c3/rouges-essai-d2-1219 @5945bd6608 (ordre n°28) — OK A3 ; NON PROUVÉ (paie) déclarés : t33 ×2, wortlaut-374, modul-verhalten, agenten-axe ×3, zeit-browser ④.
 - C3 14:50Z PRÊT c3/docs-bancs-oublis-1219 @ad469bf587 (A3) — correctif des fiches (Profil en dernière ligne) ; preuve K-TRAIN : fichenIndex 1721, 0 clé retirée ; CONTROLE-OK.
 - C3 14:50Z SUSPENDU mz01 @76644a4c1d → remplacé par mz01 @a112185a77 (OK A9) ; pour le train : prendre X1 c3/croisement-r48-mz01-1219 (relecture K-REVUE-2 en cours ; lot_fini en BESOIN COORD2).
+- C3 15:06Z PRÊT c3/croisement-r48-mz01-1219 (X1) @630eb37410 — OK K-REVUE-2 ; remplace r48 36e0608add et mz01 seuls ; lot_fini en BESOIN COORD2 (c3/verdicts-a9-1219 @76d2071abf).
+- C3 15:06Z PRÊT c3/rouges-essai-e-1219 @2d1c54f31c — OK A5 ; NON PROUVÉ : paie-stack-filter ③ et les 4 bancs manifeste ⑤.
+- C3 15:06Z PRÊT c3/r3-quellen-zeit-1219 @2410fdb56d et c3/r3-reste-1219 @f98187fbf0 — OK A5 (base calculée).
+- C3 15:06Z PRÊT c3/c2-recup-1219 @82f1365a7d — OK A6 ; aucune migration ; 10 bancs PROUVÉS.
+- C3 15:06Z PRÊT c3/ohne-id-null-1219 @46ed547357 — OK K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 15:06Z POUR DÉCISION COORD2 : hotfix c3/dossier-audit-3-prod-1219 @8af06f105b (fix:dossier_audit_3_1219). Bancs NON PROUVÉ sur la prod, prouvés sur l'essai @0128087c37, fichiers identiques (OK A9). Réserves en cours chez K-DOSSIER-AUDIT-5. lot_fini en BESOIN.
