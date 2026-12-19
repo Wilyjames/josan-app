@@ -49,6 +49,7 @@ test("pose l : les 4 clés ; pose l — reste : les 28 clés ; pose n : les 60 c
     "planspiel:zeit_1218", "planspiel:innen_quellen_1218", "fix:planspiel_null_1218", "fix:vernetzung_rueckgaengig_1218",
     "fix:selbst_rueckgaengig_1218",
     "fix:v2_eskalation_katalog_1219", "fix:v2_signal_was_text_1219", "fix:v2_signal_domaenen_1219", "fix:v2_fermeture_1219", "fix:v2_dossier_garde_1219", "concept:v2_audit_12_1219",
+    "fix:zeit_berlin_ma_1218", "fix:planungspanel_1218", "netz:app_config_wache",
     "perf:lauf_worker_1218"]);
   for (const x of ["fix:v2_geld_sicht_1218", "concept:v2_quellen_1218", "concept:v2_bedingungen_libell_1218", "concept:v2_lage_kopf_details_1218",
     "concept:v2_lage_gesten_1218", "concept:v2_vergleich_tranche_1218", "concept:v2_dossier_1218", "v2audit:g6_wohnort_1218",
