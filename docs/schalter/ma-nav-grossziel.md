@@ -1,7 +1,5 @@
 # Interrupteur `read_from["ma:nav_grossziel"]` — la cible tactile des sept boutons de la navigation MA
 
-**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19917` (`MaNav`).
-
 **AUS par défaut.** Éteint, aucun attribut n'est posé et aucune règle ne
 s'applique : la navigation d'aujourd'hui, **à l'octet**.
 
@@ -57,3 +55,5 @@ resserrer ces boutons.
   tourne dans toutes les passes : éteinte aucun attribut, allumée l'attribut sur
   les deux formes, la hauteur posée **uniquement** derrière l'attribut, et
   l'ordre des six onglets inchangé.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19917` (`MaNav`).

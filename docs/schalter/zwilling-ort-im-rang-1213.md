@@ -1,7 +1,5 @@
 # zwilling:ort_im_rang_1213
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 **Clé** : `read_from["zwilling:ort_im_rang_1213"] = "an"` (AUS par défaut). Lot N4, 13.12.2026, ligne 203 du tableau final
 (M4.5, raccordements 3/6/7 : logement et matériel « affichés mais ne changent pas le rang »).
 
@@ -30,3 +28,5 @@ lu dans le plan de la semaine (`kundeAusWochen`), la fonction est celle du poste
   `PlanungsPanel.jsx` (une ligne modifiée et une ligne d'import, nombre de lignes constant).
 - AUS : aucune lecture, le rang et la raison d'hier à l'identique.
 - Banc : `src/__tests__/n4-modules-1213/g-erfahrung-rang.test.jsx`.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

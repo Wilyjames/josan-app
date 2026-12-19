@@ -1,7 +1,5 @@
 # tagesbericht:ungedeckt
 
-**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
-
 **Schlüssel:** `app_config.read_from["tagesbericht:ungedeckt"]` — nur der Wert `"an"` schaltet ein; fehlend, `"aus"` oder jeder andere Wert = **AUS**. Wirkt nur zusammen mit `tagesbericht:modul`, `tagesbericht:vertretung` **und** `tagesbericht:design` = `"an"`: fehlt einer der vier, ist die Kachel AUS.
 **Eigener Schlüssel** (R1 des k97p konzept-a, Entscheidung M8): `vertretung` und `design` sind in Produktion schon AN — ohne eigenen Schlüssel erschiene die Kachel mit dem Deploy, ohne Geste.
 **Leser (nur Client):** `src/modules/tagesbericht/schalter.js` (`tagesberichtUngedecktKachelAn()`, unter try/catch → sonst falsch), gelesen von `components/TagesberichteTeam.jsx` (Cockpit) und `components/UngedecktKachel.jsx` (die Lesung). Logik rein: `vertretungQuelle.js` (`ungedecktJeFunktion`).
@@ -28,3 +26,5 @@ Konzept TB.2 v7 §4 D (D1 Rang: „ungedeckt“); Audit TB.2 (26.11) Nr. 1: „u
 ## Rückweg
 
 `read_from["tagesbericht:ungedeckt"] = "aus"`: sofort das Cockpit von gestern; nichts wird gespeichert.
+
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.

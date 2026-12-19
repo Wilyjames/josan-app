@@ -1,7 +1,5 @@
 # `fuhrpark:fuehrerschein_60_server_1204` — le palier 60 jours du permis posé par le serveur
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
-
 **Lot** M10 T4a (04.12.2026) · branche `m10/zw-waechter-signale-1204` · migration `20261204200110_fuhrpark_fuehrerschein_60_server.sql`
 (`_fz_fs60_soll`, `fuhrpark_fs60_ticken`, job `fuhrpark-fs-60` `27 4,5 * * *` = 06:27 Berlin (M10-A1 : était 29, minute interdite)) ;
 navigateur : `src/modules/fuhrpark/server60.js`, `FuehrerscheinWaechter.jsx` (lignes inchangées en nombre).
@@ -23,3 +21,5 @@ navigateur). `fz02` AUS → `{lauf:"fz02_aus"}`. Source illisible → `nicht_gel
 `select count(*) from public.notifications where typ = 'fz_fuehrerschein' and quelle_id like 'fz-fs:%:60:%' and created_at > now() - interval '1 day';` plausible, pas de doublon.
 **Éteindre** : retirer la clé. **Inverse** : `supabase/rollback/20261204200110_fuhrpark_fuehrerschein_60_server_inverse.sql`.
 **Bancs** : `src/__tests__/m10-t45/t45-fuehrerschein-60-server-pglite.test.js`, `src/__tests__/m10-t45/t45-client-aus-an.test.jsx`.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).

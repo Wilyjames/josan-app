@@ -1,7 +1,5 @@
 # kraftstoff:chronologisch_heute_zuerst
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 - **Clé** : `kraftstoff:chronologisch_heute_zuerst` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
 - **Lecteur** : `src/modules/kraftstoff/zeitOrdnung.js` (`anfragenNachZeit`, `chronoAn`) ; écran `LeitstandAnfragen.jsx` (« Anfragen — Freigabe »).
 - **État à la livraison** : AUS (clé neuve, 17.11.2026, hotfix ordre du propriétaire).
@@ -24,3 +22,5 @@ Ordre du propriétaire : « par ordre chronologique, du jour d'aujourd'hui aux j
 
 ## Retour arrière
 Retirer la clé de `read_from` : effet à la relecture de la carte (5 minutes).
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

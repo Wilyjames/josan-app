@@ -1,7 +1,5 @@
 # Runbook · Schalter `zeit:checkin_korrektur_glocke_1121` — ein nach vier Augen korrigierter Check-in läutet beim Mitarbeiter
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 21.11.2026, M8.lohn (Nacht 20→21.11, Kreis Disposition ↔ Mitarbeiter). Ja von M3 (Bus 607w, Punkt 5). Nur Client, keine Migration. Standard AUS.
 
 Befund (Bus qihx) : Disposition › Team › Postfach › Aktionen › « ↩ Check-in korrigieren ». Ein Prüfer schlägt eine andere Uhrzeit vor, ein ANDERER übernimmt sie (`team_checkin_pruefung_entscheiden`). Die geltende Zeit des Mitarbeiters ändert sich — er erfuhr es nie : keine Glocke.
@@ -32,3 +30,5 @@ Lokal zuerst, dann Staging, dann Produktion (M6, nach dem Ja von M3).
 
 ## Rücksprung
 Eintrag entfernen (oder ein anderer Wert als `"an"`). Nichts ist zu reparieren : schon gesendete Glocken bleiben beim Mitarbeiter lesbar.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

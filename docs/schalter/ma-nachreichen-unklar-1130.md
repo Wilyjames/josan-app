@@ -1,7 +1,5 @@
 # Runbook · Schalter `ma:nachreichen_unklar_1130` — « Datei nachreichen » auch bei einem Nachweis « unklar » / « ungültig »
 
-**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
-
 30.11.2026, M9 (Los L5-v2, Kreis C40 « Personal-Dokumente »). Nur Client, keine Migration. Neuer Schlüssel, Standard AUS.
 
 Befund : Die Verwaltung prüft einen Nachweis (`dokumentPruefen` : geprüft / unklar / ungültig, mit Grund). Seit ba-04 liest der Mitarbeiter in « Meine Nachweise » den Befund und den Grund — aber er hatte keinen Knopf, um eine bessere Datei zu schicken. « Datei nachreichen » gab es nur für eine Zeile, die ohne Netz ohne Datei gegangen war.
@@ -27,3 +25,5 @@ Sinnvoll zusammen mit `verwaltung:nachweis_eingang_glocke_1130`, damit die Verwa
 
 ## Rücksprung
 Eintrag entfernen. Schon nachgereichte Nachweise bleiben als eingereichte Nachweise stehen.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).

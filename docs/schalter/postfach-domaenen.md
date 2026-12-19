@@ -1,7 +1,5 @@
 # Interrupteur `read_from["postfach:domaenen"]` — la boîte commune par domaine (T39)
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 M3.allumage37, 13.11.2026, à partir du code de T39 (branche `m3/t39-37-1113` @58f7132906, monté au train 37).
 Concept : `docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md` (§3, §4, §5). **Aucune migration, aucun Edge : client seul.**
 **Ce document ne bascule rien.** Seul A bascule, sur preuve, staging d'abord, puis prod.
@@ -58,3 +56,5 @@ Le cache `read_from` se relit toutes les 5 minutes. Aucun déploiement n'est né
 update public.app_config set value = value - 'postfach:domaenen' where key = 'read_from';
 ```
 Effet en 5 minutes au plus. Rien n'a été écrit, donc il n'y a rien à défaire.
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

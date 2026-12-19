@@ -1,7 +1,5 @@
 # Interrupteur `ma:profil_p57a` (T44.9, portage MQ_PROFIL — P57 A)
 
-**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20066` (`MaC2Antrag`).
-
 Depuis `MQ_PROFIL=true` (`src/legacy/App.jsx:654`), l'écran du profil MA est `ProfilMaquette.jsx` ; `MaProfil` n'est plus monté. Neuf lignes écrites le 30.10 pour `MaProfil` sont donc restées dans une zone morte : personne ne les voit. Cette clé allume leur portage dans l'écran vivant.
 
 - Où : `app_config.read_from["ma:profil_p57a"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.
@@ -30,3 +28,5 @@ Immédiat : retirer la clé de `read_from`.
 - `src/__tests__/t44-mq-profil/p57a-c2-vorlage.test.jsx` — ⑥ mesuré à l'ouverture du formulaire, dans les deux positions.
 
 Les clauses d'origine qui lisent `App.jsx` ne sont NI retirées NI désarmées : elles restent le contrôle d'assemblage de la zone morte, à re-pointer au lot de retrait (décision M6).
+
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20066` (`MaC2Antrag`).

@@ -1,7 +1,5 @@
 # Interrupteur `read_from["ma:heute_karte"]` — carte « Heute » du démarrage allégé (M3.ma-a, 14.11.2026)
 
-**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19591` (`heuteKarteSchalterLesen`).
-
 Item : P3 P59 (train 41), couloir C-MA-a. Source `feat/qcm-m2 @f7c48f8e4c` (QCM MSK.A), réécrit sur le gel 39.
 Clé **client** : lue par `src/legacy/App.jsx` (`readFromKarte`), posée par personne au serveur — **aucune migration**.
 Code : `src/modules/einsatzsteuerung/maHeuteKarte.js` (écriture, porte `heuteKarteSchreiben`), `src/ma/maSchale.js` (lecture).
@@ -28,3 +26,5 @@ est pire que pas de mission.
 ## Prérequis à l'allumage
 Les lignes de `src/ma/MaSchlank.jsx` (l'écran qui montre la carte) ont un écrivain unique, M4 PERF : tant qu'elles ne sont pas
 posées, allumer la clé ne fait que déposer une carte que personne n'affiche — sans risque, mais sans effet.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19591` (`heuteKarteSchalterLesen`).

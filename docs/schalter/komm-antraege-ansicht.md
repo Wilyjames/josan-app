@@ -1,7 +1,5 @@
 # Runbook · Schalter `komm:antraege_ansicht` — Team › Anträge nur mit der Ansicht « antr » (rev dispoteam, P085-1 / P087-F1)
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 11.11.2026. Nur Client, keine Migration. Code: `src/modules/dispoteam/komm/kommRubriken.js` (`antraegeSichtbar`,
 `ANTR_SCHALTER`), `src/modules/dispoteam/komm/KommTeam.jsx` (Rail, Panel, Zähler, Faden « Eingänge »).
 Bank: `src/__tests__/rev-dispoteam-1111/parcours/p085-komm-antraege-ohne-recht.test.jsx` (beide Stellungen).
@@ -74,3 +72,5 @@ rollback;
 update public.app_config set value = value || '{"komm:antraege_ansicht": "eigene"}'::jsonb where key = 'read_from';
 update public.app_config set value = value - 'komm:antraege_ansicht' where key = 'read_from';
 ```
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).

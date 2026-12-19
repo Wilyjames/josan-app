@@ -1,7 +1,5 @@
 # `fuhrpark:glocke_ohne_uebergabe_1124` — cloche quotidienne « Fahrzeug ohne Übergabe-Protokoll »
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
-
 **Lot** n°1065f Fuhrpark lot 2 (24.11.2026) · branche `m8/lot-1124-fuhrpark-lot2` · base `95d7347405`
 **État livré** ÉTEINT. Client seul, **aucune migration**.
 Décision M8 (délégation du propriétaire, ordre 18.11 : « le compte approprié doit recevoir la notification ») ;
@@ -65,3 +63,5 @@ update public.app_config set value = value || '{"fuhrpark:glocke_ohne_uebergabe_
 ```
 Ne jamais retirer la clé, jamais de DELETE. Les cloches déjà posées restent (elles se retirent d'elles-mêmes
 quand la clé revient AN et que l'écart est réglé, ou à la main dans la cloche).
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).

@@ -1,7 +1,5 @@
 # Interrupteur `suche:antraege_recht` — la recherche globale ne montre que les Anträge qu'on a le droit de lire (T43)
 
-**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).
-
 **Position par défaut : AUS.** A l'allume après la preuve (PROTOCOLE §5 ; accord permanent du propriétaire du 12.11 07:45Z : staging d'abord, contrôle avant et après).
 
 ## Ce qu'il change (src/lib/globalSuche.js, `sucheAlles`, seul)
@@ -22,3 +20,5 @@ Retirer la valeur (ou toute valeur autre que `"an"`). La carte se relit toutes l
 
 ## Banc
 src/lib/__tests__/t43/suche-antraege-recht.test.js : 6/6 avec la correction ; 3 rouges sans.
+
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).

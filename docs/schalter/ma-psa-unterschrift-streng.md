@@ -1,7 +1,5 @@
 # Interrupteur `read_from["ma.psa_unterschrift_streng"]` — FAUTE-A2-partiels-34 (M2.a2-durch, 13.11.2026)
 
-**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`MeineUnterschriften`).
-
 Code : `src/modules/ma/meineUnterschriften.js` (`meineUnterschriften`, option `psaStreng` ; `PSA_STRENG_SCHALTER` en fin de fichier) ; `MeineUnterschriften.jsx` (lit l'interrupteur).
 Banc : `src/__tests__/m2-a2-durch-1113/mineure-34-psa-streng.test.js`.
 Aucune migration. Côté client seulement.
@@ -21,3 +19,5 @@ Un Mitarbeiter ne voit plus, dans sa liste, les PSA d'un homonyme ni les PSA san
 ## Basculer
 `… value || '{"ma.psa_unterschrift_streng":"an"}'::jsonb …` ; retour : `value - 'ma.psa_unterschrift_streng'`.
 Aucun texte neuf.
+
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`MeineUnterschriften`).

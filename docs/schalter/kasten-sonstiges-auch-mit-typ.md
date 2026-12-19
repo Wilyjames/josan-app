@@ -1,7 +1,5 @@
 # kasten:sonstiges_auch_mit_typ
 
-**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
-
 - **Clé** : `kasten:sonstiges_auch_mit_typ` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
 - **Lecteur** : `src/modules/einsatzsteuerung/components/KastenAuftrag.jsx` → `kundeWahlVon` (`src/modules/einsatzsteuerung/kastenAuftrag.js`).
 - **État à la livraison** : AUS (clé neuve, 17.11.2026, M6.DIAG, vu à la R9 du staging).
@@ -21,3 +19,5 @@ ignoré : impossible de saisir un autre client.
 
 ## Retour arrière
 Retirer la clé de `read_from` : effet à la relecture de la carte (5 minutes).
+
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
