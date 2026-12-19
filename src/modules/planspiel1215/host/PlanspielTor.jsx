@@ -169,7 +169,7 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn })
   const profil = akteur && akteur.drole;
   const buero = PLANSPIEL_PROFILE.includes(profil);
   useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]);
-  useEffect(() => (buero && !starten && !laden ? vorladenPlanen({ gen: genLaden, daten: datenLaden, profil }) : undefined), [buero, profil, starten, laden]);   // VITESSE 4 (perf:planspiel_vorladen_1218 ; AUS : rien)
+  useEffect(() => (buero && !starten && !laden && reiter !== "planspiel" ? vorladenPlanen({ gen: genLaden, daten: datenLaden, profil }) : undefined), [buero, profil, starten, laden, reiter]);   // VITESSE 4 (perf:planspiel_vorladen_1218 ; AUS : rien) : annulé dès que la ville est ouverte (elle lit elle-même)
   if (!buero) return <Inner {...props} />;
   return (
     <div className="ps1215-tor" data-anker="planspiel-1215.tor" data-ps-tor={reiter}>

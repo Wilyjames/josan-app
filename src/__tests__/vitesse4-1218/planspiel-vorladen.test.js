@@ -66,5 +66,7 @@ describe("perf:planspiel_vorladen_1218", () => {
     const src = fs.readFileSync("src/modules/planspiel1215/host/PlanspielTor.jsx", "utf8");
     expect(src).toContain("laden || (vor ? (a) => vor(a) || M.quellenLesen(a) : M.quellenLesen)");
     expect(src).toContain("vorladenPlanen({ gen: genLaden, daten: datenLaden, profil })");
+    expect(src).toContain('reiter !== "planspiel" ? vorladenPlanen(');   // ville ouverte : le préchargement s'annule (sinon les lectures partent deux fois — mesuré)
+    expect(src).toContain("[buero, profil, starten, laden, reiter]");
   });
 });
