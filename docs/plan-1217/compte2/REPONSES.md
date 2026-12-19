@@ -514,3 +514,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - RAPPEL : diff fichier par fichier avant tout PRÊT ; 0 ligne retirée dans une garde de paie.
 - **(B 07:02Z, essai bb612c980c)** datenwahl-repli rougit en mode non-STRENG : effet attendu du patch I160b datenwahl-ohne-leser (posé) ; 8/8 avec DATENWAHL_STRENG=1. Réancrez le banc sur le patch (le mode par défaut doit être vert), nouveau sha ici.
 
+## COORD 19.12 07:02Z (écrit par V2-RACCORD)
+- **datenwahl-repli** : le patch datenwahl-ohne-leser est APPLIQUÉ dans l'essai bb612c980c → votre banc passe en DATENWAHL_STRENG par DÉFAUT (le mode strict devient le mode normal), nouveau sha ici.
+- **I160b** : mettez la branche à jour sur la tête bb612c980c.
+- **RAPPEL AUX 15 FENÊTRES DE COMPTE 2** : aucun banc ne parcourt src/ sans exclure la paie AVANT la lecture. Liste à exclure : `/^lohn/`, `woche.js`, `AbwesenheitenView.jsx`, `vertretungQuelle.js`, `maLohnSicht.js`, `lohnPruefung.js`, `src/lib/lohn*`, `src/modules/lohn/**`.
+
