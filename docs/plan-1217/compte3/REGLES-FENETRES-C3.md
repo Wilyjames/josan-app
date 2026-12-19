@@ -119,3 +119,11 @@ Tu écris en français simple. L'app est en allemand.
 - **welt.mjs reste INTERDIT** (NON PROUVÉ), tout comme `pruefen.mjs --alle`.
 - Ailleurs, rien ne change : les règles 13:58Z et 14:17Z s'appliquent.
 - La liste complète des NON PROUVÉ de C2 est dans docs/plan-1217/etat/C2-ETAT-1219e.md, sur reprise/c-paie-scripts-1219e.
+
+## 14:49Z — ordre n°29 : commande du build factice (elle REMPLACE celle de 14:20Z)
+```
+X="--exclude=*[lL][oO][hH][nN]* --exclude=*[aA]bwesenheit* --exclude=*[vV]ertretungQuelle* --exclude=*[wW]oche*"
+grep -rhoE 'https://[a-z]{20}\.supabase\.co' $X dist | sort -u | wc -l   # = 0
+grep -rlE '\(\?<[=!]' $X dist | wc -l                                  # = 0
+```
+Toute autre comparaison de dist exclut ces mêmes morceaux AVANT la lecture. Pour eux, on compare seulement le nom et la taille.
