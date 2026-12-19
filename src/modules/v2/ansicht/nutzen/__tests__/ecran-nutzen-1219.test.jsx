@@ -46,6 +46,8 @@ describe("concept 18.6 · concept 14.5 · ① clé AUS = hôte identique", () =>
     }
     akteurLeserSetzen(() => { throw new Error("x"); });
     expect(darfNutzenSehen()).toBe(false);
+    // C2-MUTATION-BANCS (I44) : profil entouré d'espaces = le même profil (le .trim() retiré restait vert)
+    expect([darfNutzenSehen({ drole: " chefin " }), darfNutzenSehen({ droles: ["lohn", "master "] }), darfNutzenSehen({ drole: " lohn " })]).toEqual([true, true, false]);
   });
   it("② clé AN + chefin ou master : l'écran s'ajoute SOUS l'hôte, hôte inchangé au début", () => {
     karte(ALLE);
