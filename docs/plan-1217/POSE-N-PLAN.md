@@ -1,6 +1,6 @@
 # POSE-N-PLAN — préparation de la pose n (lecture seule, rien en base)
 
-Fenêtre B, 19.12.2026, sur ordre de COORD (08:34Z). Essai `reprise/pose-1218-n-essai` @ 7f29601cca ; prod `caa573cb95`.
+Fenêtre B, 19.12.2026, sur ordre de COORD (08:34Z). Essai `reprise/pose-1218-n-essai` @ 22b7d070c6 ; prod `caa573cb95`.
 Aucune base touchée, aucune migration appliquée. Outils : `scripts/migrations-pose-n/audit.mjs` (lecture git) et `--rejouer` (PGlite en mémoire, chaîne entière, 1639 migrations), plus des contrôles `git ls-tree`.
 
 ## ① Migrations de l'essai absentes de la prod (après 20261218540100), dans l'ordre de pose
@@ -45,14 +45,14 @@ Point d'attention : **20261218595400_v2_signal_marken_serverzeit.sql** redéfini
 
 1. Les 85 « Empfehlung an » sont à ALLUMER. Ordre du Chef : « toutes les clés allumées après vérification du CSS, sauf ce qui est interdit ». Condition pour chacune : sa ligne de vérification CSS/Chromium doit être **verte sur l'essai avant l'allumage**. Statut : « ALLUMER (Chef, sous vérif CSS) ».
 2. Les clés sans fiche ni décision passent chez **DOSSIER**, qui écrit la fiche et l'Empfehlung. Ensuite, même règle (vérif CSS verte, puis allumage).
-3. **Restent AUS** (interdit) : Projekte, la paie, R3 (zwilling_suite, ergebnis*, krise_voll, vergleich_tranche, ecran_stadt, ecran_vergleich), ecran_modi, szenarien, steuerung, krise, events_factures, fristen_fragil, et les 2 « Empfehlung aus ». Cet interdit prime sur toute autre ligne de ce document, paquets compris.
+3. **Restent AUS** (interdit) : Projekte (dont `fix:projekte_kein_falsches_gruen_1219`, prod 43a3f1851e, le Chef l'allume), la paie, R3 (zwilling_suite, ergebnis*, krise_voll, vergleich_tranche, ecran_stadt, ecran_vergleich), ecran_modi, szenarien, steuerung, krise, events_factures, fristen_fragil, et les 2 « Empfehlung aus ». Cet interdit prime sur toute autre ligne de ce document, paquets compris.
 4. 20261218595400 et SANS_AUCH : confié à **V2** (confirmation par g6 ou ajout à la liste).
 5. `supabase/baseline/manifest-produktion.json` en retard : à régénérer **par son script, au moment de la pose**, pas avant.
 
 ## ② CLES-APRES-POSE-N consolidé
 
 Ordre : staging → prod → smoke ; valeur = la chaîne "an". **Projekte reste AUS** (le Chef l'allume) : `concept:v2_projekte_deckel_1219`, `planspiel:innen_projekte_1218`, et toute clé « projekte ».
-Les décisions de COORD (CLES-APRES-POSE-N.md, lu sur le bus @ d961de419d) priment. La colonne « fiche » donne l'**Empfehlung** de la fiche `docs/schalter/*.md` de l'essai. Les clés déjà "an" en prod (CLES-AN-PROD.txt, 08:07Z) sont exclues.
+Les décisions de COORD (CLES-APRES-POSE-N.md, lu sur le bus @ 1c20d54fe4) priment. La colonne « fiche » donne l'**Empfehlung** de la fiche `docs/schalter/*.md` de l'essai. Les clés déjà "an" en prod (CLES-AN-PROD.txt, 08:07Z) sont exclues.
 
 ### Paquets imposés par COORD (inchangés, dans l'ordre)
 
