@@ -215,8 +215,8 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 198 | c2-seul-keine-paie-jsx-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | d5fd5ad957 | compte 2 | rebase : conflit V2Pilot.jsx ; à poser avec la précédente |
 | 199 | c2-seul-rang-delai-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | f1e05aba45 | compte 2 | fusion propre (délai 120 s d'un banc) |
 | 200 | c2-besoins-nicht-lohn-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | 3961227111 | compte 2 (patch C1) | fusion propre ; À VÉRIFIER : garde keine-paie, /lohn/i gardé mais 2 chemins exacts exclus (NICHT_LOHN) |
-| 201 | v2-tranche-telefon-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | dd120b5d5f | V2 | rebase : conflit TrancheVergleich.jsx |
-| 202 | c-fermeture-repin-1219 (PROPOSÉ par V2-RACCORD, oublis 03:45Z) | e63cbda5bb | C | fusion propre (fermeture-1219 réépinglé sur la prod a6dfc5b801) |
+| 201 | v2-tranche-telefon-1219 (WIP V2 : attendre le PRÊT V2, base 0cf942c777, puis hotfix5 en prod) | dd120b5d5f | V2 | rebase : conflit TrancheVergleich.jsx |
+| 202 | DOUBLON de #189 — c-fermeture-repin-1219 | e63cbda5bb | C | fusion propre (fermeture-1219 réépinglé sur la prod a6dfc5b801) |
 | IGNORER | planspiel-vorladen-2-1219 @20cf838212 (inventaire codeVorladen) | 20cf838212 | SELBST | doublon de RECETTE rollen-recht2 ; poser b20a4ad94d (#187) seulement |
 | MIGRATIONS DE LA POSE N (COORD, dans CET ordre, staging puis prod, après la série verte) | 20261219510000 (A4 #170) → 20261219540000 (A53 #156, NACH à corriger) → 20261219550000 (KV-A10 #171) → 20261219610000 (droits RECETTE) | — | COORD | ne PAS appliquer 550000 seule avant : les 510000/540000 trieraient avant une migration appliquée |
 | À REBASER | v2-warum-1218 → REMPLACÉE par 46892ad945, bancs #157 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 → FAIT #151 eb71a1a907 | — | — | sur la tête de l'essai |
