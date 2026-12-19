@@ -107,7 +107,7 @@ describe("② le cas d'une Schicht réelle et la carte rendue", () => {
     const f = fallFuer(MITTWOCH_NEIN(), D, OST, DI_MITTAG);
     expect(f).toMatchObject({ engagementId: OST, vorfall: "nicht_verfuegbar" });
     expect(["nacht", "tag"]).toContain(f.bedingungen.plage);
-    expect(fallFuer(MITTWOCH_NEIN(), "dossier:inconnu", OST, DI_MITTAG)).toBeNull();
+    expect(fallFuer(MITTWOCH_NEIN(), "dossier-inconnu", OST, DI_MITTAG)).toBeNull();
   });
   it("LernenKarte : la fiche, les gestes du Chef, la phrase « rien n'est exécuté » ; MA : rien", () => {
     const x = r(h(LernenKarte, { fall: FALL, profil: "chefin", lektionenAnfang: [lek()] }));
