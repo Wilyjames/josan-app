@@ -36,6 +36,7 @@ import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js
 import { BUERO } from "../signale.js";
 import { namenRegel, quellenStand, istAbwesenheitsAblauf, ABWESENHEIT_TITEL } from "./_innen.js";   // LA règle des noms et la garde d'absence F43 B3 (PLANSPIEL-2)
 const ABWESENHEIT_SCHRITT = "Schritt einer Abwesenheit";   // le pas d'une absence, comme lesen/zentrale.js
+import { nichtGelesenText } from "./quelleWort.js";   // le mot allemand d'une source (19.12)
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -97,7 +98,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche gewählt: die Woche ist nicht gelesen." });
   const Q = Object.fromEntries(QUELLEN.map((k) => [k, quelle(q, k)]));
-  for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: `${k}: nicht gelesen.` });
+  for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: nichtGelesenText(k) });
 
   // qui : la liste des MA (Stammdaten), sinon les ids vus dans les sources ; ordre des ids (jamais un rang)
   const ids = new Set();

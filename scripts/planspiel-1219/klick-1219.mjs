@@ -4,7 +4,7 @@
 //  Pour CHAQUE lieu de la ville (g.o du plan, hors étiquettes) : un point de son corps dessiné (zone .treffer) où rien
 //  d'autre n'est par-dessus (ni l'étiquette d'un voisin, ni la barre HTML), un VRAI clic souris (page.mouse.click), puis
 //  la fiche ouverte doit porter le nom du lieu (PL.info(id).name). Un lieu entièrement caché (sous la barre) est compté à part.
-//  Usage : node scripts/planspiel-1219/klick-1219.mjs [--wurzel=<arbre>] [--breiten=390,1280] [--json]
+//  Usage : node scripts/planspiel-1219/klick-1219.mjs [--wurzel=<arbre>] [--breiten=390,1280] [--json] [--innen]  (--innen : couche des intérieurs AN → Klickzonen de PLANSPIEL-2)
 // ============================================================
 import { createServer } from "vite";
 import { chromium } from "playwright";
@@ -25,7 +25,7 @@ try {
   for (const breite of BREITEN) {
     const page = await (await browser.newContext({ viewport: { width: breite, height: breite <= 414 ? 844 : 900 }, timezoneId: "Europe/Berlin", locale: "de-DE" })).newPage();
     await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:" ? r.continue() : r.abort(); });
-    await page.goto(`${basis}/scripts/planspiel-1219/szene/visuel.html?p=chefin`, { timeout: 180000 });
+    await page.goto(`${basis}/scripts/planspiel-1219/szene/visuel.html?p=chefin${ARG.innen ? "&innen=1" : ""}`, { timeout: 180000 });
     await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 180000 });
     await page.click('[data-geste="planspiel-reiter-planspiel"]');
     await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 180000 });
