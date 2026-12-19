@@ -25,3 +25,5 @@ src/lib/__tests__/w4-kv-eigen-adapter.test.js
 src/modules/tagesbericht/__tests__/hinweis-angaben-pglite.test.js
 src/modules/tagesbericht/__tests__/netz-profil-verteilung-v3-1208-pglite.test.js
 src/modules/verlauf/__tests__/rev-verlauf-n26-lohnsatz-maske-entwurf-pglite.test.js
+src/__tests__/t41-c2b/st12b-schalter-schluessel-wie-server.test.js
+src/data/__tests__/s01-quellen-register.test.js
