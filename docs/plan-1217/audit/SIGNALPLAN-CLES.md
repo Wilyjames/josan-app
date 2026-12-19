@@ -138,3 +138,23 @@ BESOINS.md. Ils s'appliquent tels quels sur ca2878e495. Ensuite, régénérer fi
   - « Lektion zur Prüfung fällig » dans `gedaechtnis/voreinstellung.js:82` ;
   - « Lektion zur Revision fällig » dans `signalEintraege.js`, recopié par le patch 01.
   Il faut en garder un au moment où le compte 1 applique 01.
+
+## I145b — re-mesure sur la tête de l'essai (50e7fd7b83), 19.12.2026
+
+**Règle écrite de l'inventaire** (`c2Fiche` dans le banc, aucune exemption au cas par cas) : une fiche `docs/schalter/*-1219.md`
+est c2 si le commit qui l'a ajoutée est d'auteur COMPTE2, ou si son titre dit « compte 2 » ET la fiche porte la mention ③
+« Lohn/Projekte : manuell, auf Wunsch des Chefs ». Sur 81 fiches *-1219 de la tête : 59 c2, 22 au compte 1 (dont
+`fix-v2-quellen-zustaendig-1219.md` : patch du compte 2, mais fiche écrite par le compte 1 sans la mention c2).
+
+- **Ajoutées (11)** : concept:v2_audit_10_4_suite_1219, concept:v2_audit54_1219, concept:v2_auftrag_ein_fakt_1219,
+  concept:v2_ecran_zeit_schnitt_1219, concept:v2_neuberechnen_1219, concept:v2_pilot_p3_1219, concept:v2_ressource_rueckkehr_1219,
+  concept:v2_zugang_c1_1219, fix:ereignis_frist_vorwaerts_1219 (lecteur SERVEUR : migration 20261218595600, `->> '…' = 'an'`),
+  fix:v2_nutzen_bilanz_1219, fix:v2_zyklus_traeger_1219.
+- **En attente de leur lot (3, hors liste, ni fiche ni lecteur « an » exigés ; le banc rougit à leur arrivée)** :
+  concept:v2_ziel_haus_1219 (attend ziel-haus, c2-seul-ziel-haus-1219 @51f661bda0), concept:v2_banc_croise_1219 (attend banc-croise),
+  concept:v2_zugang_1219 (attend zugang ; la tête porte ZUGANG-C1 sous concept:v2_zugang_c1_1219).
+- ① : deux formes écrites en plus — la carte injectée dont le défaut est `schalterAn`, comparée à `=== true` (zugangc1/schalter.js) ;
+  « personne ne l'allume » pour concept:v2_neuberechnen_1219 (aucun appelant de `neuberechnenEinrichten`), comme ziel_rahmen.
+- ② : trois fiches c2 complétées sur leur **Rückweg** (faisable : une ligne commençait par « #149 » et coupait le paragraphe ;
+  ecran-zeit-schnitt, zugang-c1 : « identique » dit en clair).
+- Banc : 133/133 en UTC et Europe/Berlin. Contre-épreuve : une clé retirée de la liste → 2 rouges.
