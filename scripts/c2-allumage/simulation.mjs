@@ -224,7 +224,13 @@ export function bedingungen(git = gitOk) {
   };
 }
 
-export function ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed, kopf }) {
+/** I153 (décision COORD 2) : clés dont l'effet est livré dans la tête SANS clé. Sans objet si la clé n'est plus lue par src. */
+export const OHNE_SCHLUESSEL = { "concept:v2_zugang_1219": "décision C2 : ZUGANG est dans la tête sans clé (exigé par C1)" };
+/** Pathspec de src SANS la paie (jamais lue, même par un grep). */
+export const SRC_OHNE_PAIE = ["src", ":(exclude,icase,glob)**/*lohn*", ":(exclude,glob)src/modules/lohn/**", ":(exclude,glob)**/AbwesenheitenView.jsx",
+  ":(exclude)src/lib/woche.js", ":(exclude,glob)**/vertretungQuelle.js"];
+
+export function ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed, kopf, gelesen = () => true }) {
   const rows = ordreLesen(ordreText);
   const ausschluss = ausschlussLesen(ordreText);
   const blocs = blocsLesen(ordreText);
@@ -235,6 +241,7 @@ export function ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed, ko
     const k = r.keys[0];
     let statut = "simulée", warum = "";
     if (PAIE_NOM.test(k)) { statut = "AUS"; warum = "Lohn/Projekte : manuell, auf Wunsch des Chefs"; }
+    else if (OHNE_SCHLUESSEL[k] && !inTete(k) && !gelesen(k)) { statut = "sans objet"; warum = `${OHNE_SCHLUESSEL[k]} ; mesuré : aucune fiche, clé lue par aucun fichier de src (hors paie) — allumée, elle ne ferait rien`; }
     else if (!inTete(k)) { statut = "absente"; warum = "fiche ou lecteur absents de la tête : branche pas encore posée"; }
     else if (bed[k] && !bed[k].ok) { statut = "AUS"; warum = bed[k].warum; }
     else if (bed[k]) warum = bed[k].warum;
@@ -257,7 +264,7 @@ export const FICHEN_URTEIL = [
   { nr: 29, cle: "concept:v2_wahrheit06_1219", beob: "lage sans effet", fiche: "c2 — juste (Tafel, avec n° 28 et n° 7)", urteil: "pas de correction : la copie inventée n'a pas de chiffre que l'audit 06 change ; effet attendu sur données réelles" },
   { nr: 41, cle: "concept:v2_ma_optionen_1219", beob: "terrainMa sans effet", fiche: "c2 — juste (« Heute, unter der Karte »)", urteil: "défaut de la **scène** d'I113 (V2TerrainMa monté sans le relais `v2TerrainHeld`) ; corrigé dans le banc profils : effet visible, profil MA" },
   { nr: 45, cle: "concept:v2_maxalter_1219", beob: "lage/lageVoll sans effet, effet sur pilot", fiche: "c2 — incomplète (« Quellen-Streifen » sans écran)", urteil: "**corrigée** : nomme les écrans du `QuellenBand.jsx` (Lage complète, **Pilot**, Tafel, Ziel suchen réel, Terrain Leitung) ; sur la Lage, effet seulement avec données réelles" },
-  { nr: 47, cle: "concept:v2_population_1219", beob: "pilot sans effet", fiche: "c2 — incomplète (lecteur annoncé, jamais monté)", urteil: "**corrigée** (constat) : `pilot/populationTor.js` n'a aucun importeur dans src → la valeur « population » n'agit nulle part ; verdict CORRIGER (`reprise/c2-population-1219`)" },
+  { nr: 47, cle: "concept:v2_population_1219", beob: "pilot sans effet", fiche: "c2 — incomplète (lecteur annoncé, jamais monté)", urteil: "I133 : `pilot/populationTor.js` sans importeur → CORRIGER. **I153** : correctif I147 `reprise/c2-seul-population-porte-1219` @ cc102efa60 dans la tête (fusion 226) ; `pilot/profilTor.js` importe `populationTor.js` (clé d'écran « population » + clé maître an) ; bancs `population-porte-1219` 12/12 et `population-1219` 46/46 en UTC et Berlin ; DOM de la scène Pilot inchangé (la carte du banc ne met aucune clé d'écran à « population ») → ALLUMER" },
 ];
 
 /** Plusieurs résultats du banc simulation-n (un par fuseau, `tz`) → un seul : une clé est rouge si un fuseau l'est. */
@@ -267,6 +274,7 @@ export function zusammenfuehren(liste) {
   r.zonen = liste.map((x) => ({ tz: x.tz || "?", ok: x.cles.filter((c) => c.ergebnis === "OK").length, rouge: x.cles.filter((c) => c.ergebnis === "rouge").length, pageerror: x.pageerror, anfragen: x.anfragen }));
   r.pageerror = liste.reduce((a, x) => a + x.pageerror, 0); r.anfragen = liste.reduce((a, x) => a + x.anfragen, 0);
   r.instabil = [...new Set(liste.flatMap((x) => x.instabil.map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
+  if (liste.some((x) => x.nonMonte)) r.nonMonte = [...new Set(liste.flatMap((x) => (x.nonMonte || []).map((s) => `${s}${liste.length > 1 ? ` (${x.tz})` : ""}`)))];
   r.cles = r.cles.map((c, n) => {
     const alle = liste.map((x) => x.cles[n]);
     const je = { 390: [...new Set(alle.flatMap((a) => a.je?.[390] || []))], 1280: [...new Set(alle.flatMap((a) => a.je?.[1280] || []))] };
@@ -368,23 +376,29 @@ function zugAbschnitt(p, o, r, zug) {
 
 /** Verdict ZÉRO OUBLI (LIVRAISON-COMPLETE §B) d'une clé c2 : ALLUMER, CORRIGER (motif), EN ATTENTE (raison). */
 export function verdikt(c, p) {
-  if (c.ergebnis === "non simulée") return /RACCORD/.test(c.warum || "") ? "EN ATTENTE (correctif C1 RACCORD)" : "EN ATTENTE (train I129)";
+  if (c.statut === "sans objet") return `SANS OBJET (${OHNE_SCHLUESSEL[c.cle] || c.warum} ; clé lue par aucun code)`;
+  if (c.ergebnis === "non simulée") return /RACCORD/.test(c.warum || "") ? "EN ATTENTE (correctif C1 RACCORD)" : "EN ATTENTE (branche pas encore dans la tête)";
   if (c.ergebnis === "rouge") return "CORRIGER (rouge de la simulation)";
   if (p && p.rot.size) return "CORRIGER (profils : " + [...p.rot][0].replace(/\s*\(.*$/, "") + ")";
-  if (p && p.css.size) return "CORRIGER (CSS : " + [...p.css][0].replace(/\s*\(.*$/, "") + ")";
+  if (p && p.css.size) return "CORRIGER (CSS : " + [...p.css][0].replace(/\s*\(.*$/, "") + (KORRIGIEREN[c.cle] ? ` → ${KORRIGIEREN[c.cle]}` : "") + ")";
   if (KORRIGIEREN[c.cle]) return `CORRIGER (${KORRIGIEREN[c.cle]})`;
   return "ALLUMER";
 }
 /** Clés simulées vertes mais qu'il faut corriger avant d'allumer (lecture absente ; voir « Observations »). */
 export const KORRIGIEREN = {
-  "concept:v2_population_1219": "reprise/c2-population-1219 : `pilot/populationTor.js` lu par aucun hôte, la valeur « population » n'agit pas",
+  // I153 : n° 47 population retirée — correctif I147 (cc102efa60) dans la tête (fusion 226) : profilTor.js importe populationTor.js
+  // n° 28 Tafel : l'écart CSS (date ISO « Stand ») attend I146 ; aucune branche reprise/c2-*stand* ni besoins/n1-stand poussée (19.12)
+  "concept:v2_ecran_tafel_1219": "I146 (date « Stand » ISO ; correctif non poussé)",
 };
 
 export function mdSchreiben(o, r, prof = [], zug = null) {
+  // I153 : le statut et sa raison viennent de l'ordre (--ordre, régénérable sans rejouer le banc)
+  const oc = new Map((o.cles || []).map((c) => [c.cle, c]));
+  r = { ...r, cles: r.cles.map((c) => (oc.has(c.cle) && c.ergebnis === "non simulée" ? { ...c, statut: oc.get(c.cle).statut, warum: oc.get(c.cle).warum } : c)) };
   const P = profilZusammen(prof);
   const L = [];
   const p = (s = "") => L.push(s);
-  p("# Simulation de l'ordre d'allumage du compte 2 sur la pose n (C2-ALLUMAGE-SIMULATION I113, rejeu par profil I133, 19.12.2026)");
+  p("# Simulation de l'ordre d'allumage du compte 2 sur la pose n (C2-ALLUMAGE-SIMULATION I113, rejeu par profil I133, rejeu sur la tête I153, 19.12.2026)");
   p();
   p("**Généré** par `node scripts/c2-allumage/simulation.mjs --md <résultats> --profil <résultats>` à partir des bancs");
   p("`scripts/c2-allumage/simulation-n.chromium.test.mjs` et `simulation-profile.chromium.test.mjs`. Ne pas éditer à la main. **Rien n'est allumé** : aucune base, aucun hôte réel ;");
@@ -393,10 +407,11 @@ export function mdSchreiben(o, r, prof = [], zug = null) {
   p();
   p(`- Tête simulée : \`${o.kopf}\` (reprise/pose-1218-n-essai). Ordre lu : \`${o.quellen.ordre}\`.`);
   p(`- Build factice : ${r.build || "voir PRÊT"}.`);
+  if (r.nonMonte) p(`- Écran monté : chaque scène se monte sur la carte de base (assertion par écran, I153) — non montés : ${r.nonMonte.length ? r.nonMonte.join(", ") : "aucun"}.`);
   p(`- Carte de base (allumée **avant** la liste c2) : ${o.basis.length} clés (listes d'avant non EN ATTENTE, prod « an », COORD) ; retirées de la base : ${o.basisAusgelassen.length} (paie/projets, pont, « Ne PAS allumer », \`concept:v2_dossier_1218\`, « Pas à poser »).`);
   p(`- Toujours AUS : ${o.nieAn.map((k) => `\`${k}\``).join(", ")}.`);
   p(`- Largeurs : ${r.breiten.join(" et ")} CSS-px. Horloge figée (\`page.clock.setFixedTime\`) : ${r.uhr}.`);
-  p(`- Scènes : ${Object.keys(SZENEN).length} écrans réels (scène du banc C2-ZUGANG, données INVENTÉES) ; \`FaulerBildschirm.jsx\` chargé comme dans l'app (porte A61 \`kern/appTor.js\` : sans lui, Pilot ne se monte pas).`);
+  p(`- Scènes : ${Object.keys(SZENEN).length} écrans réels (scène du banc C2-ZUGANG, données INVENTÉES) ; \`FaulerBildschirm.jsx\`, \`rechte.js\` et \`fixProfileSicht1216.js\` chargés comme dans l'app, sous la forme \`import * as … from "src/…"\` (porte A61 \`kern/appTor.js\` : sans eux, Pilot ne se monte pas).`);
   if (prof.length) {
     const q = prof[0];
     p(`- Profils (banc profils) : ${q.profile.map((d) => `\`${d}\``).join(", ")} × largeurs ${q.breiten.join(", ")} × ${q.themen.map((t) => (t === "hell" ? "clair" : "sombre")).join(" et ")} ; fuseaux ${prof.map((x) => x.tz).join(" et ")} ; ${prof.reduce((a, x) => a + x.konfigurationen, 0)} configurations, ${prof.reduce((a, x) => a + x.renders, 0)} rendus.`);
@@ -474,7 +489,8 @@ function main(argv) {
     const prod = JSON.parse(gitShow(QUELLEN.prod)), coord = JSON.parse(gitShow(QUELLEN.coord));
     const inTete = (k) => gitOk(["cat-file", "-e", `HEAD:${slug(k)}`]);
     const kopf = execFileSync("git", ["rev-parse", "--short=10", "HEAD"]).toString().trim();
-    const o = ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed: bedingungen(), kopf });
+    const gelesen = (k) => gitOk(["grep", "-q", "-F", k, "HEAD", "--", ...SRC_OHNE_PAIE]);
+    const o = ordreBauen({ ordreText, avantTexte, prod, coord, inTete, bed: bedingungen(), kopf, gelesen });
     fs.writeFileSync(ORDRE_JSON, JSON.stringify(o, null, 1) + "\n");
     console.log(`${path.relative(process.cwd(), ORDRE_JSON)} : ${o.cles.length} clés (${o.cles.filter((c) => c.statut === "simulée").length} simulées), base ${o.basis.length}`);
     return 0;

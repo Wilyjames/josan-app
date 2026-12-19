@@ -44,6 +44,13 @@ describe("C2-ALLUMAGE-SIMULATION · simulation.mjs (pur)", () => {
     expect(o.nieAn).not.toContain("concept:v2_glossar_x_1219");
   });
 
+  it("③bis I153 : clé livrée sans clé (OHNE_SCHLUESSEL), sans fiche et lue par aucun code → « sans objet » ; encore lue → « absente »", () => {
+    const doc = DOC.replace("`concept:v2_b_1219`", "`concept:v2_zugang_1219`");
+    const bau = (gelesen) => ordreBauen({ ordreText: doc, avantTexte: [], prod: {}, coord: {}, inTete: (k) => k !== "concept:v2_zugang_1219", kopf: "x", bed: {}, gelesen })
+      .cles.find((c) => c.cle === "concept:v2_zugang_1219").statut;
+    expect([bau(() => false), bau(() => true)]).toEqual(["sans objet", "absente"]);
+  });
+
   it("④ textes interdits : montant de paie, motif d'absence, ville, « h » ; pas de faux rouge sur « Lohn: erfüllt » ni « 16 Std. »", () => {
     expect(verbotenFinden("Stundenlohn 14,50 €").map((x) => x[0])).toEqual(["montant de paie"]);
     expect(verbotenFinden("12,00 € / Std.").map((x) => x[0])).toEqual(["montant de paie"]);
@@ -83,11 +90,15 @@ describe("C2-ALLUMAGE-SIMULATION · simulation.mjs (pur)", () => {
     const r = zusammenfuehren([{ tz: "UTC", pageerror: 0, anfragen: 0, instabil: [], vorher: [], breiten: [390, 1280], uhr: "u", cles: [c("OK")] },
       { tz: "Europe/Berlin", pageerror: 0, anfragen: 0, instabil: [], vorher: [], breiten: [390, 1280], uhr: "u", cles: [{ ...c("rouge"), je: { 390: ["x"], 1280: [] } }] }]);
     expect([r.cles[0].ergebnis, r.zonen.map((z) => z.rouge)]).toEqual(["rouge", [0, 1]]);
-    expect(verdikt(c("non simulée", "fiche ou lecteur absents de la tête"))).toBe("EN ATTENTE (train I129)");
+    expect(verdikt(c("non simulée", "fiche ou lecteur absents de la tête"))).toBe("EN ATTENTE (branche pas encore dans la tête)");
     expect(verdikt(c("non simulée", "correctif C1 RACCORD pas posé"))).toBe("EN ATTENTE (correctif C1 RACCORD)");
     expect(verdikt(c("OK"), { rot: new Set(), css: new Set() })).toBe("ALLUMER");
     expect(verdikt(c("OK"), { rot: new Set(), css: new Set(["chefin@390/hell lage : contraste 3.1:1 (UTC)"]) })).toMatch(/^CORRIGER \(CSS : chefin@390\/hell lage : contraste/);
-    expect(verdikt({ ...c("OK"), cle: "concept:v2_population_1219" }, { rot: new Set(), css: new Set() })).toMatch(/^CORRIGER \(reprise\/c2-population-1219/);
+    // I153 : n° 47 population → ALLUMER (correctif I147 dans la tête) ; n° 28 Tafel → CSS + I146 ; n° 48 zugang → SANS OBJET
+    expect(verdikt({ ...c("OK"), cle: "concept:v2_population_1219" }, { rot: new Set(), css: new Set() })).toBe("ALLUMER");
+    expect(verdikt({ ...c("OK"), cle: "concept:v2_ecran_tafel_1219" }, { rot: new Set(), css: new Set(["chefin@360/hell lage : date AAAA-MM-JJ à l'écran (UTC)"]) }))
+      .toBe("CORRIGER (CSS : chefin@360/hell lage : date AAAA-MM-JJ à l'écran → I146 (date « Stand » ISO ; correctif non poussé))");
+    expect(verdikt({ ...c("non simulée"), cle: "concept:v2_zugang_1219", statut: "sans objet" })).toMatch(/^SANS OBJET \(décision C2 : ZUGANG est dans la tête sans clé/);
     const prof = [{ tz: "UTC", profile: ["chefin", "mitarbeiter"], breiten: [360], themen: ["hell", "dunkel"], konfigurationen: 4, renders: 99, pageerror: 0, anfragen: 0, drift: [], vorher: {}, maMontiert: { "terrainMa@360/hell": true },
       cles: { "concept:v2_a_1219": { nr: "1", rot: [], css: [], wirkung: { lage: ["chefin@360/hell"] } } } }];
     expect(profilZusammen(prof)["concept:v2_a_1219"].wirkung.lage).toEqual(new Set(["chefin"]));
