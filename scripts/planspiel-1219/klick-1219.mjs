@@ -48,12 +48,33 @@ try {
           const og = oben.closest("g.o"); if (og === g || (og && og.dataset.o === id && !og.classList.contains("chip"))) { versteckt = false; gut.push({ x, y }); }
         }
       } finally { blick.remove(); }
-      return { name, punkte: gut.length ? [gut[0], gut[gut.length - 1]] : [], versteckt };
+      // la mesure complète, sans clic : pour CHAQUE point peint du lieu, le lieu que le navigateur toucherait vraiment.
+      // « voisin » = un AUTRE lieu (ou son étiquette) ; « jour » = aucun lieu (la ville décide alors : repli ou maison)
+      let voisin = 0, jour = 0; const wer = new Set();
+      for (const pk of gut) { const t = document.elementFromPoint(pk.x, pk.y), o = t && t.closest ? t.closest(".o") : null; if (!o) jour += 1; else if (o.dataset.o !== id) { voisin += 1; wer.add(o.dataset.o); } }
+      return { name, punkte: gut.length ? [gut[0], gut[gut.length - 1]] : [], versteckt, alle: gut.length, voisin, jour, wer: [...wer].slice(0, 4) };
     }, id);
     const zu = async () => { for (let n = 0; n < 3; n++) { const b = await page.$(".pl-seite:not([hidden]) .pl-blatt .pl-zu, .pl-seite:not([hidden]) .pl-zu"); if (!b) break; await b.click().catch(() => {}); await page.waitForTimeout(250); } await page.waitForTimeout(900); };
     const ids = await page.evaluate(() => [...document.querySelectorAll(".pl-svg g.o:not(.chip):not(.bau-name):not(.zug-o):not(.o-bau)")].filter((g) => g.dataset.o && g.querySelector(":scope > .treffer")).map((g) => g.dataset.o));
+    // les MAISONS de la ville (dessinées sur le canvas, sous le SVG ; un clic ouvre leur élément ou leur intérieur) : pour chaque
+    // maison dont le toit est visible (aucun lieu PEINT par-dessus), ce que le navigateur toucherait vraiment. « volé » = un lieu
+    // du SVG (sa zone transparente, son anneau, son halo) prend le clic à la place de la maison — le « voisin » de TERRAIN.
+    const haeuser = await page.evaluate(() => {
+      const svg = document.querySelector(".pl-svg"), host = svg.parentNode, hr = svg.getBoundingClientRect(), K = window.PL.karte, Z = K.haeuser ? K.haeuser() : [];
+      const blick = document.createElement("style"); blick.textContent = ".pl-svg *{pointer-events:visiblePainted!important}.pl-svg .treffer,.pl-svg .stiel,.pl-svg g.o ellipse,.pl-svg g.o [fill-opacity^='.0'],.pl-svg g.o [fill-opacity^='.1']{pointer-events:none!important}";
+      const seite = document.querySelector(".pl-seite:not([hidden])"), sb = seite ? seite.getBoundingClientRect() : null, frage = document.querySelector(".pl-fragen"), fb = frage ? frage.getBoundingClientRect() : null;
+      const pts = [];
+      for (const z of Z) { if (!z.id && z.zeile == null) continue; const p = K.zuSchirm(z.x, z.y - z.h); const x = hr.left + p.x, y = hr.top + p.y;
+        if (x < hr.left + 4 || x > hr.right - 4 || y < hr.top + 4 || y > hr.bottom - 4) continue; if (sb && x >= sb.left && x <= sb.right && y >= sb.top && y <= sb.bottom) continue; if (fb && x >= fb.left && x <= fb.right && y >= fb.top && y <= fb.bottom) continue;
+        pts.push({ x, y, id: z.id || `zeile ${z.zeile}` }); }
+      document.head.appendChild(blick); const frei = pts.map((q) => { const t = document.elementFromPoint(q.x, q.y); return !(t && svg.contains(t) && t.closest(".o")) && (!t || svg.contains(t) || t === host || host.contains(t)); }); blick.remove();
+      let sicht = 0, gestohlen = 0; const wer = {};
+      pts.forEach((q, i) => { if (!frei[i]) return; sicht += 1; const t = document.elementFromPoint(q.x, q.y), o = t && t.closest ? t.closest(".o") : null; if (o) { gestohlen += 1; wer[o.dataset.o] = (wer[o.dataset.o] || 0) + 1; } });
+      return { gesamt: pts.length, sicht, gestohlen, wer };
+    });
+    bericht.haeuser = bericht.haeuser || {}; bericht.haeuser[breite] = haeuser;
     const zeilen = [];
-    for (const id of ids) {
+    for (const id of ARG["nur-haeuser"] ? [] : ids) {   // --nur-haeuser : la mesure des maisons seule (rapide)
       await zu();
       await page.evaluate((id) => { try { window.PL.karte.zeigen([id], { ms: 0, kMax: 1.1 }); } catch { /* */ } }, id); await page.waitForTimeout(400);   // le lieu dans le cadre
       const z = { id, ...(await punkteVon(id)) };
@@ -75,6 +96,10 @@ try {
 if (ARG.json) process.stdout.write(`KLICK-JSON ${JSON.stringify(bericht)}\n`);
 for (const [b, z] of Object.entries(bericht.breiten)) {
   const n = (e) => z.filter((x) => x.ergebnis === e).length;
+  const H = (bericht.haeuser || {})[b]; if (H) console.log(`== ${b} · maisons au toit visible ${H.sicht} · clic VOLÉ par un lieu ${H.gestohlen}${H.gestohlen ? ` (${Object.entries(H.wer).sort((x, y) => y[1] - x[1]).slice(0, 6).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
+  const P = z.reduce((m, x) => ({ alle: m.alle + (x.alle || 0), voisin: m.voisin + (x.voisin || 0), jour: m.jour + (x.jour || 0) }), { alle: 0, voisin: 0, jour: 0 });
+  console.log(`== ${b} · points peints ${P.alle} · touchent un VOISIN ${P.voisin} · touchent un jour ${P.jour}`);
+  for (const x of z.filter((y) => y.voisin)) console.log(`   points voisins ${x.id} ${x.voisin}/${x.alle} → ${x.wer.join(", ")}`);
   console.log(`== ${b} : ${z.length} lieux · ok ${n("ok")} · voisin ${n("VOISIN")} · rien ${n("rien")} · couverts ${n("couvert")} · hors cadre ${n("hors cadre")}`);
   for (const x of z.filter((y) => y.ergebnis !== "ok")) console.log(`   ${x.ergebnis} ${x.id} (${x.name})${x.offen ? ` → ${x.offen}` : ""}`);
 }

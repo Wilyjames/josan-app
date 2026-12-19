@@ -1,6 +1,7 @@
 // ============================================================
 //  PLANSPIEL-3 · VISUEL 1219 + A62 — le banc du téléphone, dans Chromium, sur la scène de l'audit (carte prod + clés de 01:40).
-//   ① A62 : un VRAI clic souris sur le corps peint de chaque lieu ouvre CE lieu, jamais le voisin (390 et 1280) ;
+//   ① A62 : un VRAI clic souris sur le corps peint de chaque lieu ouvre CE lieu, jamais le voisin (390 et 1280) ; et AUCUNE
+//      maison de la ville au toit visible ne se fait voler le clic par un lieu voisin (prod c9992ec3b3 : 44 à 390, 50 à 1280) ;
 //   ② clé fix:planspiel_texte_1219 AN, chefin 360 et 1280, clair et sombre (scripts/planspiel-1219/visuel-390.mjs) :
 //      0 défilement de la page, 0 doublon ni nom interne, 0 texte < 12 px, 0 cible tactile < 44 px, 0 contraste < 4,5:1,
 //      0 débordement HTML. Restent permis : une étiquette estompée du fond rognée par le BORD du cadre de la ville
@@ -24,6 +25,10 @@ describe("VISUEL 1219 · le Planspiel au téléphone", () => {
     for (const [b, z] of Object.entries(j.breiten)) {
       expect(z.filter((x) => x.ergebnis === "ok").length, `${b} : lieux cliqués`).toBeGreaterThan(30);
       expect(z.filter((x) => x.ergebnis === "VOISIN" || x.ergebnis === "rien").map((x) => `${x.id} → ${x.offen || "rien"}`), `${b}`).toEqual([]);
+      expect(z.reduce((m, x) => m + (x.voisin || 0), 0), `${b} : points peints qui touchent un voisin`).toBe(0);
+      const h = j.haeuser[b];
+      expect(h.sicht, `${b} : maisons au toit visible`).toBeGreaterThan(500);
+      expect(h.gestohlen, `${b} : clics de maison volés ${JSON.stringify(h.wer)}`).toBe(0);
     }
   }, 1200000);
 

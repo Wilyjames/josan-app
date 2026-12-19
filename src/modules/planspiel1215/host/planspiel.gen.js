@@ -15897,8 +15897,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // ---------- gestes : glisser, molette, deux doigts, clic, clavier ----------
   function gesten() {
     const Z = new Map(); let start = null, weit = false, pinch = null;
-    // A62 (VISUEL 1219) : dans l'app, le corps PEINT prend le clic (plan-app.css). Un clic dans un jour du dessin (rien de peint) :
-    // repli sur la zone .treffer qui contient le point — la plus petite gagne (le pont posé sur le canal). Hors app : inchangé.
+    // A62 (VISUEL 1219) : dans l'app, le corps PEINT prend le clic (plan-app.css). Un clic où rien n'est peint et où aucune maison
+    // n'est dessinée : repli sur la zone .treffer qui contient le point — la plus petite gagne (le pont posé sur le canal). Hors app : inchangé.
     const genauer = (cx, cy, o) => { if (o || !svg.closest(".pl-in-app")) return o; let best = null, fl = Infinity;
       for (const t of svg.querySelectorAll("g.o:not(.chip) > .treffer")) { const g = t.parentNode; if (!g.dataset.o || g.style.display === "none") continue;
         let drin = false, f = Infinity; try { const m = t.getScreenCTM(); if (!m) continue; const p = svg.createSVGPoint(); p.x = cx; p.y = cy; drin = t.isPointInFill(p.matrixTransform(m.inverse())); if (drin) { const bb = t.getBBox(); f = bb.width * bb.height; } } catch (er) { drin = false; }
@@ -15910,7 +15910,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
       if (Z.size === 2 && pinch) { const [p, q] = [...Z.values()], d = Math.hypot(p.x - q.x, p.y - q.y); zoomAn((p.x + q.x) / 2, (p.y + q.y) / 2, (pinch.k * (d / pinch.d)) / cam.k); return; }
       if (start && Z.size === 1) { const dx = e.clientX - start.x, dy = e.clientY - start.y; if (!weit && Math.hypot(dx, dy) > 6) { weit = true; rahmenArt = null; svg.classList.add("zieht"); hausUeber(null); } if (weit) { cam = grenzen({ x: start.cx - dx / cam.k, y: start.cy - dy / cam.k, k: cam.k }); setzen(); } } });
     const ende = (e) => { const war = Z.has(e.pointerId); Z.delete(e.pointerId); if (Z.size < 2) pinch = null; svg.classList.remove("zieht");
-      if (war && start && !weit && Z.size === 0) { const o = genauer(e.clientX, e.clientY, start.ziel.closest && start.ziel.closest(".o")); if (o) ruf("klick", o.dataset.o, e); else { const z = zelleBei(e.clientX, e.clientY); if (z) ruf("haus", z, e); else ruf("leer", e); } }
+      if (war && start && !weit && Z.size === 0) { const o = start.ziel.closest && start.ziel.closest(".o"); if (o) ruf("klick", o.dataset.o, e); else { const z = zelleBei(e.clientX, e.clientY), r = z ? null : genauer(e.clientX, e.clientY, null); if (z) ruf("haus", z, e); else if (r) ruf("klick", r.dataset.o, e); else ruf("leer", e); } }   // A62 : la maison d'abord, le repli .treffer seulement dans le vide
       if (Z.size === 0) start = null; else { const r = [...Z.values()][0]; start = { x: r.x, y: r.y, cx: cam.x, cy: cam.y, ziel: svg }; weit = true; } };
     svg.addEventListener("pointerup", ende); svg.addEventListener("pointercancel", ende); svg.addEventListener("pointerleave", () => { hausUeber(null); ruf("ueber", null); });
     svg.addEventListener("dblclick", (e) => { if (!(e.target.closest && e.target.closest(".o"))) zoomAn(e.clientX, e.clientY, 1.7); });
