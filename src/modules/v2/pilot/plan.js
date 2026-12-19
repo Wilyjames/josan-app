@@ -187,6 +187,10 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_audit_12_1219", phase: "vorbereitung", sieht: PLAN, was: "Propagation: Träger, Wiederholung, Abschluss je Signal" },
   { key: "concept:v2_entscheidung_anlegen_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen (Menü „Entscheidungen“)" },   // I107 ④ (compte 1, A2 : à confirmer, besoins)
   { key: "concept:v2_prognose_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Gespeicherte Prognosen: Horizont und Fälligkeit (echte Daten)" },   // I166b (§13.4, compte 2) : lecteur réel n3_prognose_ist
+  { key: "concept:v2_fahrzeug_weg_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter", "fuhrpark"]), was: "Fahrzeug weg: abhängige Zuordnungen ungültig (echte Daten)" },   // I166 R15 (compte 2) : Profil de la fiche (fuhrpark.select)
+  { key: "concept:v2_einheit_doppelt_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter"]), was: "Gleiche Einheit, gleiche Zeit: nur eine kann gelten (echte Daten)" },   // I166 R16 : Profil de la fiche (fuhrpark + unterkunft)
+  { key: "concept:v2_teil_dossier_echt_1219", phase: "vorbereitung", sieht: Object.freeze(["master", "chefin", "einsatzleiter"]), was: "Fahrzeug gehalten, Bett offen: Teil-Dossier (echte Daten)" },   // I166 R17 : Profil de la fiche (fuhrpark + unterkunft)
+  { key: "concept:v2_server_uhr_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Serverseitige Kontrollen ohne Browser (echte Daten)" },   // I166 R35 : Profil de la fiche (sonder.vollzugriff)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
