@@ -1,4 +1,4 @@
-# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse3-1218 (avant : reprise/vitesse-1218, reprise/v2-selbst5-1218)
+# État V2-SELBST (fenêtre V2-SELBST, session_016ocQJZ6TZzFfqxxtqqzf8L) — branche reprise/vitesse4-1218 (avant : reprise/vitesse3-1218, reprise/vitesse-1218, reprise/v2-selbst5-1218)
 
 Mis à jour : 18.12.2026 (voir horodatage du commit).
 
@@ -77,6 +77,28 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   fix:leser_akteur_1218 AUS. Tableau docs/plan-1217/vitesse/START-RPC.md ; banc start-rpc-1218/start-rpc-pglite (4/4
   UTC+Berlin, contre-épreuves 55000 et 42501) ; rien ne manque face à ROUGES (AUDIT-403) ; aucun correctif.
 
+- START-RPC PRÊT FINAL b70495d079 — ACCEPTÉ (pose n #51).
+
+## PRÉSENT — VITESSE 4 (ordre COORD 00:09Z), reprise/vitesse4-1218 (sur vitesse3 967427600f)
+- Rapport docs/plan-1217/vitesse/MESURE-VITESSE4.md (+ vitesse4/*.json). Aucune ligne de l'app changée (diff = banc seul).
+- Banc messen.mjs : --supa-gzip (JSON compressé comme la prod : sans lui, chiffres gonflés ×1,5 à ×7), --dok-koepfe (têtes
+  state:dokumente par le chemin normal : 8 Mo « ganz » = artefact du double), --frueh, --detail, --beobachte, pause:<ms>.
+- MZ/Regler à froid (8,3/8,8 s → 4,7/5,2 s) : corrigé par geteilt-mz de V2-MZ (1629017257) — mon doublon
+  (VITE_PERF_ZWILLING_SCHNITT_1218) RETIRÉ sur arbitrage COORD.
+- Planspiel 8,1-8,8 s jusqu'à la ville (gen 4,1 s + exécution 3,3 s + lectures 2,8 s) : perf:planspiel_vorladen_1218
+  ABANDONNÉE (PlanspielTor.jsx épinglé, STOP COORD ; fichier = base, garde verte). Pistes dans le rapport §3.
+- V2 Lage/Dossier/Krise : 0,02-0,6 s / Krise ≈ 1 s (un aller-retour) — pas de coût lourd.
+- A36 : Empfehlung fix:selbst_rueckgaengig_1218 = an (après migration 20261218580000) — donnée à COORD.
+
+- VITESSE 4 PRÊT f88185738d (reçu COORD 01:58). Décision : piste (2) → perf:planspiel_vorladen_1219.
+- perf:planspiel_vorladen_1219 sur reprise/planspiel-vorladen-1219 (base f172f69a52) : host/codeVorladen1219.js (code de la
+  ville après load + 1 s + repos, profils BUERO_PROFILE, une fois) ; hôte tagesbericht/index.js l.15 complétée ; garde
+  mz-1218 l.277 complétée (signalé à MZ). Mesure : ville −0,5 à −1,8 s (§3 bis). Reste ≈ 4 s de démarrage de la ville
+  puis lectures — ordre fixé dans PlanspielTor (épinglé).
+- A36 : ligne Empfehlung envoyée à COORD pour allumage-pose-n §15.
+
 ## FUTUR
+- A44 (zuruecknehmen : pas de bouton sans le droit, message allemand au refus, banc), puis A23 (selbst.js 661/104/765 calculés du catalogue, clé AUS).
+
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
