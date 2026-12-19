@@ -1,18 +1,18 @@
 {
   "lageVoll": {
-    "sha256": "f364b5682847120435c951d22bc610c9b79d21187049e31d732d196ad595b7b9",
-    "laenge": 24716
+    "sha256": "980b7b5c064360340b432705af9fccc56faca5cb4e65f5c420ce0a18725488ef",
+    "laenge": 24768
   },
   "lage": {
-    "sha256": "ea8cdb72afc50cacf8af7b0e03cd03615f2ef8c3a31a3a7886fc9da71438b0c9",
-    "laenge": 19285
+    "sha256": "5ca3e8ed35c825f793b2d365be8678ef3424be1919d8777ec1d870e3efd2e45a",
+    "laenge": 19318
   },
   "dossier": {
-    "sha256": "e9d9506d03c94963081aa49c618a04eed6eafd2dcd6922fda8c1f541f92665c6",
-    "laenge": 31868
+    "sha256": "97f630cfd01933666f75850cb3b7eff491ddb69de8a0cfdb1904734d78dddade",
+    "laenge": 31901
   },
   "krise": {
-    "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
-    "laenge": 35588
+    "sha256": "86f3c272ce095881cdeccaaf680eafa952a712220e7cc9ad66291a55d561c840",
+    "laenge": 35654
   }
 }

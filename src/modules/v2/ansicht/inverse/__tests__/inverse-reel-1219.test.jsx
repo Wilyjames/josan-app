@@ -57,7 +57,11 @@ describe("concept 8.1 · ① clé AUS = même sortie qu'avant", () => {
     // C2-INTEGRATION : audit-reste et montages complètent V2Vergleich avant la fusion d'inverse-reel → dans l'intégration, « inchangé » = identique
     // à l'intégration juste avant inverse-reel (cd213afdae). Sur la branche inverse-reel seule : la base d'origine.
     const imInt = (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "cd213afdae", "HEAD"], { cwd: WURZEL, stdio: "ignore" }); return true; } catch { return false; } })();
-    expect(lies("src/modules/v2/ansicht/V2Vergleich.jsx")).toBe(imInt ? execFileSync("git", ["show", "cd213afdae:src/modules/v2/ansicht/V2Vergleich.jsx"], { cwd: WURZEL, encoding: "utf8" }) : basis("src/modules/v2/ansicht/V2Vergleich.jsx"));
+    // C2-DEFAUTS-ESSAI-N (I72) : QUELLEN K4 (9b206245ab, compte 1, ⊂ pose n d740a110be ; concept:v2_vergleich_tranche_1218 AUS : rien)
+    // complète DEUX lignes de V2Vergleich (import + appel), aucune ajoutée. On retire EXACTEMENT ces deux morceaux (présents une fois au plus).
+    const K4 = [' import { trancheVergleichDazu } from "./tranchevgl/TrancheVergleich.jsx";', "{trancheVergleichDazu()}{/* QUELLEN K4 (concept:v2_vergleich_tranche_1218 ; AUS : rien) */}"];
+    const ohneK4 = (t) => K4.reduce((s, m) => { expect(s.split(m).length <= 2, m).toBe(true); return s.replace(m, ""); }, t);
+    expect(ohneK4(lies("src/modules/v2/ansicht/V2Vergleich.jsx"))).toBe(imInt ? execFileSync("git", ["show", "cd213afdae:src/modules/v2/ansicht/V2Vergleich.jsx"], { cwd: WURZEL, encoding: "utf8" }) : basis("src/modules/v2/ansicht/V2Vergleich.jsx"));
     const neu = lies("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n"), alt = basis("src/modules/v2/ansicht/inverse/StrategieGF.jsx").split("\n");
     expect(neu.length).toBe(alt.length);
     expect(neu.filter((l, i) => l !== alt[i]).length).toBe(3);
