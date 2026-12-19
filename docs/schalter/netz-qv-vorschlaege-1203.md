@@ -1,4 +1,4 @@
-# Schalter `netz:qv_vorschlaege_1203` — Q-V für die Vorschläge des Netzes
+# `netz:qv_vorschlaege_1203` — Schalter `netz:qv_vorschlaege_1203` — Q-V für die Vorschläge des Netzes
 
 03.12.2026, M9 (Los `m9/netz-qv-vorschlaege-1203`). Migration `20261203000050_netz_qv_vorschlaege.sql`, Inverse
 `supabase/rollback/20261203000050_netz_qv_vorschlaege_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).

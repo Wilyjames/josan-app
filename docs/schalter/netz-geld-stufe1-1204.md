@@ -1,4 +1,4 @@
-# Schalter `netz:geld_stufe1_1204` — Geld höchstens Stufe 1 (Entscheidung 04.12)
+# `netz:geld_stufe1_1204` — Schalter `netz:geld_stufe1_1204` — Geld höchstens Stufe 1 (Entscheidung 04.12)
 
 04.12.2026, M10 (Los T0, Zweig `m10/zw-geld-stufe1-1204`, Basis Prod `3ae450df14`). Migration
 `supabase/migrations/20261204200000_netz_geld_stufe1.sql`, Inverse

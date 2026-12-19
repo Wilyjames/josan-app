@@ -1,4 +1,4 @@
-# Schalter `netz:steuerung_1201` — die Steuerung des Netzes (Schritt 6, Konzept §8)
+# `netz:steuerung_1201` — Schalter `netz:steuerung_1201` — die Steuerung des Netzes (Schritt 6, Konzept §8)
 
 01.12.2026, M9 (Los E). Migrationen `20261201003100_netz_steuerung.sql` und `20261201003200_netz_steuerung_tor.sql`
 (nach `20261201003000`), Inversen in `supabase/rollback/`. Standard AUS. Die Steuerung **ruft** die RPC des Motors

@@ -1,4 +1,4 @@
-# Schalter `netz:cockpit_1202` (Client) — das Cockpit der Abläufe
+# `netz:cockpit_1202` — Schalter `netz:cockpit_1202` (Client) — das Cockpit der Abläufe
 
 02.12.2026, M9, Los „netz-cockpit-1202“ (Wunsch der Eigentümerin, über M3: „L'écran de contrôle des Abläufe est trop
 technique … même pour un bébé de 2 ans“ + Nachtrag „le plus explicatif possible“). **Standard AUS** (fehlt in `read_from`).
