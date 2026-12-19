@@ -74,7 +74,6 @@ const ROUGE_JSX_19_12 = [
   "ansicht/ueberwachung/V2Ueberwachung.jsx",
   "ansicht/warum/DossierWarum.jsx",
   "ansicht/zeit/V2ZeitBand.jsx",
-  "ansicht/zweiter/V2Zweiter.jsx",
   "ansicht/zwilling/BueroEcht.jsx",
   "ansicht/zwilling/V2Zwilling.jsx",
   "ansicht/zwilling/kriseFinition.jsx",

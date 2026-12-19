@@ -21,7 +21,7 @@ import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeA
 import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
 import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
-import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
+import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js"; import { hatRecht } from "../../../../lib/rechte.js";   /* A60 : le droit, injecté dans zweiterStand (pur) */   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
 
 /** G3 : les quatre champs d'une mesure (zeit/vertraege.js pruefeMessung + la source). */
 const MESS_FELDER = Object.freeze([["ergebnis", "Ergebnis"], ["population", "Wer oder was (Population)"], ["referenzzeit", "Zeitraum"], ["quelle", "Quelle"]]);
@@ -58,7 +58,7 @@ export const ECHTE_DIENSTE = Object.freeze({
  *  clé v2audit:k1_zweiter_1218 + concept:v2_dossier_1218, droit ansicht.entscheidungen) suit ; AUS → exactement l'élément d'hier. */
 export function ausfuehrungDazu(karte = undefined) {
   const a = v2AusfuehrungAn(karte) ? <V2Ausfuehrung /> : null;
-  const z = zweiterSichtbar({ karte }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;
+  const z = zweiterSichtbar({ karte, recht: hatRecht }) ? <V2Zweiter rpc={ECHTE_DIENSTE.rpc} karte={karte} /> : null;
   return z ? <>{a}{z}</> : a;
 }
 
