@@ -13,7 +13,9 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { writeFileSync, mkdirSync } from "node:fs";
 import process from "node:process";
 import { css } from "../../../../styles.js";
-import { chromiumOeffnen, buendeln } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { chromiumOeffnen, dynStatischFuer } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { mkdtempSync, rmSync } from "node:fs";
+import path from "node:path";
 import { NAMEN as FREMDE } from "./_c2-recette-an-namen.js";
 
 export const ORDRE = ["concept:v2_antwort_1219", "concept:v2_arbeit_1219", "concept:v2_audit11_1219", "concept:v2_audit_12_1219",
@@ -27,7 +29,10 @@ export const ORDRE = ["concept:v2_antwort_1219", "concept:v2_arbeit_1219", "conc
   "concept:v2_ziel_haus_1219", "concept:v2_fristen_fragil_1219", "concept:v2_ressourcen_1219", "concept:v2_pilot_1219",
   "concept:v2_ecran_nutzen_1219", "concept:v2_audit_10_4_1219", "concept:v2_ma_optionen_1219", "concept:v2_kontinuitaet_experte_1219",
   "zwilling:chat_ereignis_1219", "concept:v2_zwei_tabs_c2_1219", "concept:v2_maxalter_1219", "concept:v2_pilot_profil_1219",
-  "concept:v2_population_1219"];
+  "concept:v2_population_1219",
+  // C2-RECETTE-N2 (I82) : clés arrivées depuis la passe d0fb2150d5, allumées après les 47 (zwilling:chat_ereignis_1219, F55, y est déjà au n° 43)
+  "concept:v2_auftrag_ein_fakt_1219", "concept:v2_alarm_vorrang_1219"];
+export const N = ORDRE.length;
 // Socle : prérequis de la colonne « Prérequis » + clés d'écran des listes d'avant + pose m (banc d'origine), MOINS
 // « Ne PAS allumer » (v2_modell_1218, v2_ergebnis_1218) et EN ATTENTE (v2_zwilling_echt_1218, v2_krise_voll_1218).
 export const SOCLE = ["concept:signale_v2_1216", "concept:v2_echte_daten_1217", "concept:v2_quellen_zeit_1218", "concept:v2_signal_zustaende_1218",
@@ -124,6 +129,28 @@ export function textPruefen(text, { mitarbeiter = false, gemessen = [] } = {}) {
 }
 function aus(t, i, w = 25) { return t.slice(Math.max(0, i - w), i + 35 + w).replace(/\s+/g, " ").trim(); }
 
+// C2-RECETTE-N2 (I82) : depuis la fusion 27 de la pose n (17df74ae46, src/lib/fix403.js importé par stammdatenTabellen,
+// backup et fuhrpark/repository), le script d'un seul morceau de _chromium.js#buendeln appelle init de kraftstoff/logic.js
+// avant de l'avoir défini (« init_logic$17 is not a function ») et la scène ne se charge plus. Même assemblage, mais avec
+// strictExecutionOrder (rolldown) : l'ordre d'exécution des modules ESM est gardé. Rien ne change dans l'app.
+async function buendeln(quelle) {
+  const { rolldown } = await import("rolldown");
+  const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".c2-recette-n2-"));
+  const eingang = path.join(dir, "eingang.jsx");
+  writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  const bauen = (zusatz) => rolldown({ input: eingang,
+    transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+    plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }, ...zusatz], logLevel: "silent" });
+  try {
+    const b = await bauen([]);
+    const probe = await b.generate({ format: "esm", codeSplitting: false, strictExecutionOrder: true });
+    const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
+    const b2 = extra.size ? await bauen([dynStatischFuer(extra)]) : b;
+    return (await b2.generate({ format: "iife", codeSplitting: false, strictExecutionOrder: true })).output[0].code;
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:80rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}";
 const BILDER = process.env.RECETTE_BILDER || "";
 const AUSGABE = process.env.RECETTE_AUSGABE || "";
@@ -195,6 +222,7 @@ async function zeigen(s, szene, drole, karte) {
   if (ma) for (const x of r.leitung) befund.push(`zone de direction montée pour un MA : ${x}`);
   for (const x of s.fehler) befund.push(x);
   for (const x of s.anfragen) befund.push(`réseau : ${x}`);
+  if (process.env.RECETTE_DUMP) writeFileSync(`${process.env.RECETTE_DUMP}/${szene}-${drole}-${s.page.viewportSize().width}.txt`, r.text);
   return { befund: [...new Set(befund)], text: r.text, anker: r.anker };
 }
 
@@ -227,9 +255,9 @@ const schluessel = (szene, drole, breite) => `${szene}/${drole}/${breite}`;
 
 describe("C2-RECETTE-N-PLUS · pose n enrichie · passe AUS puis 47 clés dans l'ordre · 7 hôtes × 4 profils × 390/1440", () => {
   it("l'ordre a 47 clés, aucune clé interdite ni en attente dans la carte", () => {
-    expect(ORDRE.length).toBe(47);
-    expect(new Set(ORDRE).size).toBe(47);
-    const k = karteFuer(47);
+    expect(ORDRE.length).toBe(49);
+    expect(new Set(ORDRE).size).toBe(49);
+    const k = karteFuer(N);
     for (const x of NIE) expect(k[x], x).toBeUndefined();
     expect(karteFuer(-1)).toEqual({});
   });
@@ -250,7 +278,7 @@ describe("C2-RECETTE-N-PLUS · pose n enrichie · passe AUS puis 47 clés dans l
     }
   }, 600000);
   const NUR = process.env.RECETTE_NUR || "";
-  for (let stufe = 0; stufe <= 47; stufe += 1) {
+  for (let stufe = 0; stufe <= N; stufe += 1) {
     if (NUR && !NUR.split(",").includes(String(stufe))) continue;
     it(`passe 2 · étape ${stufe}${stufe ? ` · + ${ORDRE[stufe - 1]}` : " · socle seul"}`, async (ctx) => {
       if (!c.browser) return ctx.skip(c.grund);
@@ -259,13 +287,13 @@ describe("C2-RECETTE-N-PLUS · pose n enrichie · passe AUS puis 47 clés dans l
         const r = await zeigen(seiten[breite], szene, drole, karte);
         const k = schluessel(szene, drole, breite);
         for (const b of r.befund) if (ERGEBNIS.erste[`${k} · ${b}`] === undefined) ERGEBNIS.erste[`${k} · ${b}`] = stufe;
-        if (stufe === 47 || String(stufe) === process.env.RECETTE_NUR) { ERGEBNIS.stufen[k] = r.befund; ERGEBNIS.anker[k] = r.anker; }
+        if (stufe === N || String(stufe) === process.env.RECETTE_NUR) { ERGEBNIS.stufen[k] = r.befund; ERGEBNIS.anker[k] = r.anker; }
       }
     }, 600000);
   }
-  it("étape 47 · boutons morts (390, chaque profil)", async (ctx) => {
+  it("étape finale · boutons morts (390, chaque profil)", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
-    for (const [, szene] of HOSTS) for (const drole of PROFILE) ERGEBNIS.knoepfe[`${szene}/${drole}`] = await knoepfePruefen(seiten[390], szene, drole, karteFuer(47));
+    for (const [, szene] of HOSTS) for (const drole of PROFILE) ERGEBNIS.knoepfe[`${szene}/${drole}`] = await knoepfePruefen(seiten[390], szene, drole, karteFuer(N));
   }, 900000);
   it("captures (passe AUS et étape 47, clair ; étape 47 sombre au téléphone)", async (ctx) => {
     if (!c.browser || !BILDER) return ctx.skip("RECETTE_BILDER absent");
@@ -274,7 +302,7 @@ describe("C2-RECETTE-N-PLUS · pose n enrichie · passe AUS puis 47 clés dans l
     for (const eintrag of plan) {
       const [passe, szene, drole, breite, thema] = eintrag.split(":");
       const s = await seiteOeffnen(Number(breite), thema === "dunkel");
-      await s.page.evaluate(([a, b, k]) => window.__zeigen(a, b, k), [szene, drole, passe === "aus" ? {} : karteFuer(47)]);
+      await s.page.evaluate(([a, b, k]) => window.__zeigen(a, b, k), [szene, drole, passe === "aus" ? {} : karteFuer(N)]);
       await s.page.waitForTimeout(400);
       await s.page.evaluate(() => { for (const d of document.querySelectorAll("#wurzel details")) d.open = true; });
       await s.page.waitForTimeout(80);
