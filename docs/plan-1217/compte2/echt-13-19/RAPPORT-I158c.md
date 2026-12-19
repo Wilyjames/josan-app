@@ -1,6 +1,6 @@
 # I158c · C2-ECHT-13-19 — bancs « vraies données » pour §13.1 → §19.3 (19.12.2026)
 
-Base : `reprise/pose-1218-n-essai` @ 4fc617b767. Branche : `reprise/c2-seul-echt-13-19-1219`.
+Base : `reprise/pose-1218-n-essai` @ 4fc617b767, puis fusion de la tête 9cceb27ef3 (bancs rejoués verts UTC + Berlin). Branche : `reprise/c2-seul-echt-13-19-1219`.
 Règle C1 (incident 04:50Z) : un banc vert ne compte que s'il joue les VRAIES données — `concept:v2_echte_daten_1217 = "an"`
 (une chaîne) et la valeur réelle simulée DANS LE LECTEUR (jamais dans la Kopie), une scène « source manquante »
 (« nicht gelesen », 0 `[data-v2-kopie]`) et une contre-épreuve (Kopie forcée → le juge rougit).
