@@ -48,7 +48,7 @@ Rückweg : appliquer l'inverse de `supabase/rollback/`.
 **Cause.** PGlite 0.5.4 lit TZ=Europe/Berlin comme `Etc/GMT-1` (UTC+1 fixe). Les bancs « Berlin » ne voient ni le 29.03, ni le
 25.10, ni l'été.
 
-**Geste.** +5 lignes. À la naissance d'une base (`geboren`), avant de rejouer les textes notés, le module pose
+**Geste.** +6 lignes dans le module. À la naissance d'une base (`geboren`), avant de rejouer les textes notés, le module pose
 `set time zone '<TZ>'`, mais seulement si TZ est un nom Région/Ville (`/^[A-Za-z]+\/[A-Za-z_]+$/`). TZ=UTC, ou l'absence de
 TZ, ne changent rien, à l'octet. Limites : `new PGlite(options non reproductibles)`, qui passe par la PGlite d'origine, et
 `PGLITE_MODELL=aus` n'en profitent pas.
@@ -57,8 +57,19 @@ TZ, ne changent rien, à l'octet. Limites : `new PGlite(options non reproductibl
 touchent au fuseau, sous TZ=Europe/Berlin. Aucun verdict n'a changé, hors les effets de charge et les deux sentinelles lot-h, qui
 testaient la copie (rapport §1).
 
-**Preuves, patch appliqué** (48 bancs : sentinelles lot-h, les 7 bancs c2, les 38 bancs qui citent le 29.03 ou le 25.10, s4,
-le banc neuf ; TZ=UTC et TZ=Europe/Berlin) : voir la section « Preuves 02 » ci-dessous.
+**La sentinelle aussi.** `src/__tests__/lot-h/pglite-modell.test.js` compare la base née du module à une base « rejouée en
+vrai » par la PGlite d'origine, session comprise. Avec la zone posée, ①② rougissaient sous Berlin : la session portait
+`TimeZone=Europe/Berlin` d'un côté seulement. Le patch donne à `vrai()` la même zone, via l'export `SITZUNGS_ZONE` du module
+(+2 lignes, −1). Aucun cas n'est retiré, et sous UTC la sentinelle reste identique à l'octet.
+
+**Preuves, patch appliqué, 48 bancs.** Le lot comprend les sentinelles lot-h (pglite-modell, stille), les 7 bancs c2, les 38
+bancs qui citent le 29.03 ou le 25.10, s4 et le banc neuf. Une passe par fuseau, `--maxWorkers=2` :
+- avant la retouche de la sentinelle : UTC 1010 verts, 1 rouge (s4, réglé par 01) ; Berlin 1008 verts, 3 rouges (s4 et
+  pglite-modell ①②) ;
+- après, chaque fichier seul, `--maxWorkers=1` : lot-h/pglite-modell 8/8 et lot-h/stille 8/8, en UTC et en Berlin ;
+- 01 et 02 ensemble : s4 11/11 et vertretung-pglite 24/24, en UTC et en Berlin.
+
+Rückweg : `git apply -R` du patch.
 
 ## Constats sans patch (rouges sur la tête, identiques en UTC et en Berlin, donc sans lien avec le fuseau)
 

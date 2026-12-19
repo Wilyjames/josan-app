@@ -115,6 +115,8 @@ touchée, aucune porte de droits n'est redéfinie : `create or replace` garde la
 À la naissance d'une base, le module pose `set time zone '<TZ>'` quand TZ est un nom Région/Ville. UTC, ou l'absence de TZ, ne
 change rien. Les bancs « Berlin » voient alors vraiment l'heure d'été. Limites : les bases d'options non reproductibles
 (`new Echt` direct) et `PGLITE_MODELL=aus` n'en profitent pas.
+La sentinelle `lot-h/pglite-modell` reçoit la même zone pour sa base « rejouée en vrai ». Preuve sur 48 bancs, en UTC et en Berlin,
+détaillée dans le LISEZ-MOI.
 
 ### Rien d'autre
 
@@ -130,4 +132,7 @@ change rien. Les bancs « Berlin » voient alors vraiment l'heure d'été. Limit
 
 - Banc neuf : UTC 8/8, Berlin 8/8.
 - Bancs c2 (7) : aucun écart avec ou sans Berlin en session ; vertretung-pglite 24/24 en UTC et en Berlin sur la tête.
-- Patch 01 : voir le LISEZ-MOI (chiffres par banc, UTC et Berlin).
+- Patch 01 : 11 bancs, tous verts en UTC et en Berlin ; s4 passe de ROUGE à 11/11.
+- Patch 02 : 48 bancs ; après la retouche de la sentinelle, rien de rouge hors s4 (réglé par 01).
+- Hook : les commits qui suivent 490972f2b7 portent l'auteur Claude, pas COMPTE2 ; le hook Stop de l'environnement marque
+  les commits COMPTE2 comme « Unverified ».
