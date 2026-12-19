@@ -38,6 +38,11 @@ const PROFILE = {
   "Disponent": { role: "disposition", drole: "einsatzleiter" },
   "Mitarbeiter": { role: "mitarbeiter", drole: "mitarbeiter" },
 };
+// I130f (rebase sur 4a74b6a282) : la règle 4 passe par DEUX clés AUS, toutes deux dans la tête — fix:datum_anzeige_1219
+// (I146c 944d4625f9, ansicht/datumAnzeige.js → zeit/anzeigeDatum.js : V2Tafel « Stand », PilotBranche « Gemessen an ») et
+// fix:lage_voll_datum_1219 (n1-stand/02, SELBST côté C1 : V2LageVoll l.56 « Stand »). Le rendu les met à « an » ; AUS, la date ISO
+// revient (contre-épreuve « les 2 clés de date » ci-dessous).
+export const DATUM_SCHLUESSEL = ["fix:datum_anzeige_1219", "fix:lage_voll_datum_1219"];
 const SZENEN = ["lage", "terrainLeitung", "lageVoll", "wochenplan", "dossier", "vergleich", "krise", "selbst", "ueberwachung", "stadt", "terrainMa", "ergebnis", "mz", "mzMa", "pilot", "pilotProfil"];
 
 // Chemins de paie : JAMAIS ouverts. Le filtre s'applique au NOM, avant toute lecture.
@@ -146,11 +151,9 @@ export function v2Schluessel() {
 // Constats du rendu qui ne sont PAS du compte 2 (ligne d'un autre auteur, clé d'avant le compte 2 : la corriger ici
 // changerait l'app clés c2 AUS). Nommés un par un, avec leur origine et leur patch ; chacun doit encore se produire
 // (sinon on le retire d'ici).
-export const GEERBT = [
-  { muster: /^(Büro|Disponent|Mitarbeiter) · (lage|terrainLeitung) · \d+ · R4 date ISO : « .*Stand: 2026-12-18 Umfang/,
-    herkunft: "src/modules/v2/ansicht/lage/V2LageVoll.jsx:56 « {q.stand} » (REPRISE 80e7c451c1, clé BASIS concept:v2_ecran_lage_voll_1218)",
-    patch: "besoins/I158/V2LageVoll-stand-datum.patch" },
-];
+// I130f : l'ancien hérité V2LageVoll.jsx:56 « {q.stand} » est corrigé dans la tête par n1-stand/02 (fix:lage_voll_datum_1219,
+// SELBST) → l'entrée et besoins/I158/V2LageVoll-stand-datum.patch sont SANS OBJET (voir besoins/I158/LISEZ-MOI.md).
+export const GEERBT = [];
 const geerbt = (x) => GEERBT.some((g) => g.muster.test(x));
 
 let B = null;
@@ -180,7 +183,7 @@ beforeAll(async () => {
   const c = await chromiumOeffnen();
   if (!c.browser) { B = { grund: c.grund }; return; }
   B = { browser: c.browser, skript: await buendeln(buehne()) };
-  const karte = Object.fromEntries(v2Schluessel().map((k) => [k, "an"]));
+  const karte = { ...Object.fromEntries(v2Schluessel().map((k) => [k, "an"])), ...Object.fromEntries(DATUM_SCHLUESSEL.map((k) => [k, "an"])) };
   for (const breite of BREITEN) {
     const page = await seite(breite);
     for (const [profil, akteur] of Object.entries(PROFILE)) for (const szene of SZENEN) {
@@ -240,6 +243,24 @@ describe("C2-REGLES-ECRAN · les règles d'écran du Chef sur le code du compte 
     expect(anzeigeDatum("")).toBe("nicht gelesen");
     expect(textPruefen(anzeigeDatum("Recette R17: alle grün · Stand abc, 2026-12-18 21:50 UTC"))).toEqual([]);
   });
+
+  it("les 2 clés de date (I146c fix:datum_anzeige_1219, n1-stand/02 fix:lage_voll_datum_1219) : AN → aucune date ISO ; AUS → la date ISO revient (contre-épreuve)", async () => {
+    if (!B.browser) return;
+    const page = await seite(1280);
+    const v2 = Object.fromEntries(v2Schluessel().map((k) => [k, "an"]));
+    const r4 = async (szene, karte) => {
+      await page.evaluate(([s, k, a]) => window.__zeigen(s, k, a), [szene, karte, PROFILE["Büro"]]);
+      await page.waitForTimeout(120);
+      const r = await page.evaluate(domPruefen);
+      return textPruefen(r.text).filter((x) => x.startsWith("R4"));
+    };
+    const an = { ...v2, ...Object.fromEntries(DATUM_SCHLUESSEL.map((k) => [k, "an"])) };
+    for (const szene of ["lageVoll", "pilot"]) expect(await r4(szene, an), `AN · ${szene}`).toEqual([]);
+    expect((await r4("lageVoll", { ...an, "fix:lage_voll_datum_1219": "aus" })).length, "lageVoll sans fix:lage_voll_datum_1219").toBeGreaterThan(0);
+    expect(await r4("lageVoll", { ...an, "fix:datum_anzeige_1219": "aus" }), "lageVoll ne dépend pas de fix:datum_anzeige_1219").toEqual([]);
+    expect((await r4("pilot", { ...an, "fix:datum_anzeige_1219": "aus" })).length, "pilot sans fix:datum_anzeige_1219").toBeGreaterThan(0);
+    await page.context().close();
+  }, 120000);
 
   // ---------- contre-épreuves : une mutation par règle doit rougir ----------
   it("contre-épreuves source (R1, R2, R3, R6) : la ligne mutée est vue", () => {
