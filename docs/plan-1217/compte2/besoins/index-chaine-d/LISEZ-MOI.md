@@ -106,3 +106,10 @@ de banc déjà présent sur la tête), 0 hôte réel.
   vertretung 24/24, wortlaut-532-stammdaten-fiche 17/17, audit12 16/16, zeit-audit13 10/10, pruefen 8/8, fristen 11/11, ergebnis 5/5,
   erinnerung-506301 11/11. Build factice : code 0, 200 fichiers, 169 assets, hôtes faux.supabase.co + bank.supabase.co (faux de banc).
   Les autres bancs du §6 (kern, g6, montages, maxalter, kreuz, dossier-r6, huelle-ohne-pont, geteilt-mz) : verts sur ca52029794.
+
+## 9. Décisions COORD2 (06:29Z)
+
+- rn-02e et eg-02 : à poser par C1 (inscrits).
+- I157/01-02 : `reprise/c2-seul-ma-nur-id-1219` est ABANDONNÉE (décision C1 05:18Z), NE PAS la fusionner. S'ils doivent vivre, ils
+  sont à rebaser sur la fondue c289c74294 : c'est ainsi qu'ils sont inscrits dans l'index (statut forcé « À REBASER »).
+- I145c/02 : à poser avec zr-01, après la feuille `<ZugangC1Stil />` dans V2Krise. Seule la dépendance est inscrite.
