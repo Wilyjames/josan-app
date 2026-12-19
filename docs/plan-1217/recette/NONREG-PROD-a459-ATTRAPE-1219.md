@@ -26,10 +26,10 @@ Ordre de COORD2 (10:57Z et 11:07Z) : rejouer les NON PROUVÉ en utilisant l'attr
 | NON PROUVÉ : le banc lit lui-même un fichier de paie | 26 |
 | NON PROUVÉ : banc navigateur ou délai dépassé | 16 |
 
-**AUCUNE RÉGRESSION.** Les 4 bancs du matin sont VERTS en UTC et en Berlin :
-- fix-planspiel-laufend-null-1219 et fix-planspiel-null-1218 (4/4, rejoué seul) ;
-- kein-falsches-gruen-erloes-1219 ;
-- les bancs Planspiel. baustellen-1218 est l'exception : il fait partie des 31 rouges identiques sur 5ad3.
+**AUCUNE RÉGRESSION.** Sur les 4 bancs rouges du matin :
+- 3 sont VERTS en UTC et en Berlin : fix-planspiel-laufend-null-1219, fix-planspiel-null-1218 (4/4, rejoué seul),
+  kein-falsches-gruen-erloes-1219 ;
+- baustellen-1218 reste rouge (« null.… »), à l'identique sur 5ad3b1a410 : il fait partie des 31.
 
 ### Les 31 rouges identiques sur 5ad3b1a410
 - Ce ne sont pas des régressions. La plupart viennent du bouchon de l'attrape : une fonction de paie bouchée rend
