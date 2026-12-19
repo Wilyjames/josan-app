@@ -1,0 +1,104 @@
+// ============================================================
+//  QUELLEN · 19.12.2026 — LES SOURCES D'UN INTÉRIEUR, lues À L'OUVERTURE de cet intérieur (clé planspiel:innen_quellen_1218, AUS).
+//  Relevé PLANSPIEL-3 (docs/plan-1217/innen-abdeckung/ABDECKUNG.md, « Sources jamais reçues ») : l'hôte ne passait pas ces
+//  sources aux lecteurs, qui disaient « nicht gelesen ». Ici, pour un domaine ouvert, et SEULEMENT si le profil a l'une des
+//  vues du lecteur (`ANSICHTEN` du module, _innen.js#darfInnen), on appelle LA MÊME lecture que l'écran de l'app (même
+//  dépôt, même fonction de lecture, mêmes gardes serveur) et on la passe sous le nom que le lecteur attend, avec l'heure
+//  de lecture (`quellenAm[nom]`, ISO).
+//  · Une lecture qui échoue ou rend une erreur → la source n'est pas posée → le lecteur dit « <source>: nicht gelesen. »
+//    (jamais 0, jamais inventé).
+//  · Par domaine, parce que deux lecteurs nomment `uebersicht` (Fuhrpark, Material), `fahrzeuge`, `antraege`, `unterkunft`
+//    des formes différentes : la source d'un domaine ne traverse jamais vers un autre.
+//  · Les sources dont la forme demandée n'est PAS la sortie brute d'une lecture existante (une liste dérivée, à plat,
+//    construite pour Baustelle/Mitarbeiter, ou une lecture que l'app n'a pas) ne sont PAS lues ici : elles restent
+//    « nicht gelesen » (liste NICHT_HIER, docs/schalter/planspiel-innen-quellen-1218.md).
+//  · Aucune écriture, aucune minuterie, aucune paie (src/modules/lohn** jamais importé), aucun motif d'absence ni ville :
+//    les lecteurs gardent leur liste blanche.
+//  AUS : `innenQuellenJe` rend l'objet reçu tel quel (le même objet) et `innenStempel` le modèle tel quel.
+// ============================================================
+import { schalterAn } from "../../../lib/schalterKarte.js";
+import { darfInnen } from "../lesen/innen/_innen.js";
+
+export const INNEN_QUELLEN_SCHALTER = "planspiel:innen_quellen_1218";
+
+const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const istFehler = (v) => istObj(v) && (v.fehler != null || v.error != null);
+
+/** Les lectures existantes, par domaine : nom attendu par le lecteur → () => la lecture de l'écran. */
+export const JE_DOMAENE = Object.freeze({
+  kraftstoff: {
+    leitstand: () => import("../../kraftstoff/repository.js").then((m) => m.kraftstoffRepository.leitstand()),
+    fahrzeuge: () => import("../../kraftstoff/repository.js").then((m) => m.kraftstoffRepository.fahrzeuge()),
+  },
+  fuhrpark: { uebersicht: () => import("../../fuhrpark/repository.js").then((m) => m.fuhrparkRepository.uebersicht()) },
+  material: {
+    uebersicht: () => import("../../material/repository.js").then((m) => m.materialRepository.uebersicht()),
+  },
+  unterkunft: { unterkuenfte: () => import("../../unterkunft/repository.js").then((m) => m.unterkunftRepository.liste()) },
+  fahrgemeinschaft: {
+    fahrgemeinschaften: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fahrgemeinschaftenRepository.liste()),
+    vorschlaege: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fgVorschlagRepository.liste()),
+    probleme: () => import("../../fahrgemeinschaft/repository.js").then((m) => m.fgProblemRepository.liste()),
+  },
+  projekte: {
+    projekte: () => import("../../projekte/repository.js").then((m) => m.projekteRepository.liste()),
+    nachtraege: () => import("../../projekte/repository.js").then((m) => m.projekteRepository.nachtraege()),
+  },
+  qm: {
+    nichtkonformitaeten: () => import("../../../lib/audit/nichtkonformitaeten.js").then((m) => m.nichtkonformitaetenRepository.liste()),
+  },
+});
+
+/** Les sources du relevé qui ne sont PAS lues ici (elles restent « nicht gelesen ») et pourquoi — la fiche les reprend. */
+export const NICHT_HIER = Object.freeze({
+  antraege: "sonstigeAntraegeRepository.uebersicht() fait d'abord un Schicht-Abgleich qui peut ÉCRIRE : pas une lecture pure",
+  verwaltung: "verwaltungRepository.uebersicht() fusionne la Personalakte ; les lecteurs (Verwaltung, Material/PSA) attendent la source SANS elle",
+  schulungen: "un champ de verwaltungRepository.uebersicht() (même raison : la Personalakte y est fusionnée)",
+  signale: "la file des signaux de la Lage : aucune lecture de l'app ne rend cette forme pour un intérieur",
+  meldungen: "notificationsRepository.list(who) : demande l'identité de l'appareil (who), hors de l'hôte",
+  nachrichten: "forme dérivée (Mitarbeiter, Kommunikation) : aucune lecture brute ne la rend",
+  faeden: "aucune lecture existante",
+  fahrten: "calculé (fuhrpark/logic.js#fahrtenJeFahrzeug sur quatre sources) : pas une lecture",
+  auditmappen: "aucune lecture existante (state:auditmappen sans dépôt)",
+  einweisungen: "aucune lecture existante",
+  unfaelle: "aucune lecture existante",
+  rechnreg: "le Rechnungsausgang de FinanzenView : pas de dépôt de lecture",
+  sperren: "aucune lecture existante (le grund n'est jamais lu)",
+  tbStand: "forme dérivée (Berichte)",
+  live: "le Zwilling en direct : pas une lecture de l'app",
+  schirme: "forme dérivée (Profil)",
+  "baustelle/mitarbeiter (material, lager, fahrzeuge, unterkunft, tagesberichte, ln, antraege, tankanfragen, fahrgemeinschaft)":
+    "listes à plat dérivées pour ces deux lecteurs : aucune lecture existante ne les rend",
+});
+
+const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || istFehler(r) ? null : r), () => null);
+
+/**
+ * Les sources de `domaene`, ajoutées à `basis` (l'objet de host/innen.js#innenQuellen). AUS, domaine sans lecture ici, ou
+ * profil sans aucune vue du lecteur → `basis` tel quel (le même objet, rien n'est lu).
+ * @param {string} domaene
+ * @param {object} basis
+ * @param {{ mod?: object, rechte?: string[], an?: Function, jetzt?: () => string, je?: object }} o
+ */
+export async function innenQuellenJe(domaene, basis, { mod = null, rechte = null, an = schalterAn, jetzt = () => new Date().toISOString(), je = JE_DOMAENE } = {}) {
+  let ein = false; try { ein = an(INNEN_QUELLEN_SCHALTER) === true; } catch { ein = false; }
+  if (!ein) return basis;
+  const plan = je[domaene];
+  if (!istObj(plan)) return basis;
+  const ansichten = mod && Array.isArray(mod.ANSICHTEN) ? mod.ANSICHTEN : null;
+  if (!ansichten || !darfInnen(rechte, ansichten)) return basis;
+  const namen = Object.keys(plan);
+  const werte = await Promise.all(namen.map((n) => sicher(plan[n])));
+  const out = { ...(istObj(basis) ? basis : {}) };
+  const am = { ...(istObj(out.quellenAm) ? out.quellenAm : {}) };
+  namen.forEach((n, i) => { if (werte[i] != null) { out[n] = werte[i]; am[n] = jetzt(); } });
+  out.quellenAm = am;
+  return out;
+}
+
+/** Le tampon de lecture dans le modèle : stand.gelesenAm = { source: ISO } pour les sources lues ici. AUS → le modèle tel quel. */
+export function innenStempel(modell, quellen) {
+  if (!istObj(modell) || !istObj(quellen) || !istObj(quellen.quellenAm) || !istObj(modell.stand)) return modell;
+  const am = Object.fromEntries(Object.entries(quellen.quellenAm).filter(([n]) => istObj(modell.stand.quellen) && n in modell.stand.quellen));
+  return Object.keys(am).length ? { ...modell, stand: { ...modell.stand, gelesenAm: am } } : modell;
+}

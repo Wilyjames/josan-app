@@ -67,7 +67,7 @@ const CSS = ".pi-innen .pi-kachel{font:inherit;text-align:left;cursor:pointer;co
   + ".pi-innen .pi-seite[data-seite=getan]{border-left:.375rem double var(--pi-ok)}"
   + ".pi-innen .pi-seite h2{margin:.25rem 0}.pi-innen .pi-seite>p{margin:0 0 .75rem;color:var(--pi-leise)}";
 
-export default function ZentraleAnsicht({ zentrale, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null, anker = null, filter = null }) {
+export default function ZentraleAnsicht({ zentrale, auswahl = null, onAuswahl, onZiel, onZurueck, pfad = [], thema, nacht = false, aktionen = null, anker = null, filter = null, standZusatzFuer = null }) {
   const R = zentrale && typeof zentrale === "object" ? zentrale : { quartiere: [], stand: {} };
   const liste = Array.isArray(R.quartiere) ? R.quartiere : [];
   const gewaehlt = auswahl ? liste.find((q) => q.id === auswahl) : null;
@@ -77,7 +77,7 @@ export default function ZentraleAnsicht({ zentrale, auswahl = null, onAuswahl, o
     const letzt = basisPfad[basisPfad.length - 1];
     return <InnenAnsicht innen={innen} pfad={[...basisPfad.slice(0, -1), { ...letzt, ziel: letzt.ziel || "zentrale" }, { titel: gewaehlt.titel }]}
       onZiel={(z) => (z === "zentrale" && typeof onAuswahl === "function" ? onAuswahl(null) : typeof onZiel === "function" ? onZiel(z) : undefined)}
-      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} anker={anker} filter={filter} />;
+      onZurueck={typeof onAuswahl === "function" ? () => onAuswahl(null) : onZurueck} thema={thema} nacht={nacht} aktionen={aktionen} anker={anker} filter={filter} standZusatz={typeof standZusatzFuer === "function" ? standZusatzFuer(innen) : null} />;
   }
   const st = R.stand || {};
   const zurueck = typeof onZurueck === "function" ? () => onZurueck() : null;

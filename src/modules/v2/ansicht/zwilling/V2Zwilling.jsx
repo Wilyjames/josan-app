@@ -92,7 +92,7 @@ function SteuerungInhalt({ tabs, zuTab, onGehZu }) {
               : <p className="v2e-leise">{tt("Kein Reiter dafür eingeschaltet.")}</p>}
             {w.link ? (() => { const l = linkVon(w); return <div className="v2e-reihe">{l.verfuegbar
               ? <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} data-geste="v2-steuerung-ergebnis" aria-expanded={ergebnis} onClick={() => setErgebnis(!ergebnis)}>{tt(l.label)}</button>
-              : <button type="button" className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} disabled={!l.verfuegbar}>{tt(l.label)}</button>}{l.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div>; })() : null}
+              : <span className="v2e-knopf" data-klein="" data-ziel-anker={l.anker} aria-disabled="true">{tt(l.label)}</span>}{l.verfuegbar ? null : <span className="v2e-leise" data-nicht-verfuegbar="">{tt("noch nicht verfügbar")}</span>}</div>; })() : null}
             {w.hinweis ? <p className="v2e-leise">{tt(w.hinweis)}</p> : null}
           </div>
         ))}

@@ -44,7 +44,8 @@ import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
 import { autopilotAn, autopilotStufe, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { ablaufModelle } from "../lesen/ablaeufe.js";
-import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An } from "./schalter.js";
+import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An, katalog1217An } from "./schalter.js";
+import { verteilungFuer } from "../lesen/katalog1217.js";   // D1 1218 : le catalogue 1217 pour la ville (clé planspiel:katalog_1217_1218)
 // O7, O8, O9 (15.12.) : les constantes du code de la prod qu'ils lisent (aucune lecture serveur de plus)
 import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN, regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";
 import { HEBEL, zieleDefinition } from "../../zwillingRegler/leitstand/ziele.js";
@@ -152,7 +153,7 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
   const draehte = arr(q.draehte) || (q.draehte && arr(q.draehte.zeilen)) || null;
   // concept:ablaeufe_v2_1216 « an » : le catalogue v2-1216 à la place de la v2, pour tous les lecteurs ; AUS : la v2, à l'octet
   const v2An = ablaeufeV2An(karte);
-  const KAT = v2An ? V2_1216 : V2;
+  const KAT = verteilungFuer(katalog1217An(), v2An ? V2_1216 : V2);   // D1 1218 (planspiel:katalog_1217_1218) : le 1217 (700) ; AUS : la même référence qu'hier
   return {
     ablaeufe: { verteilung: KAT, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL,
       meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null },

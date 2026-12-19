@@ -1,80 +1,175 @@
 // ============================================================
-//  PLANSPIEL-2 · AUDIT 18.12.2026 · C1 — LECTEUR PUR « fil » : « Seit deinem letzten Blick » (étude V2·3 §E3, CV:779, CV:941).
-//  Clé planspiel:audit_1218 (AUS) : aucun fichier de l'app ne l'appelle tant que l'hôte (PLANSPIEL, host/puls.js) ne lit pas
-//  le Verlauf par la porte de l'app (src/lib/verlaufTabelle.js#tabelleLesen({ von, max: 200 })) et ne lui passe pas les entrées.
-//  Entrée : quellen = {
-//    verlauf : [entrée du Verlauf, forme eintragAusZeile : { id, ts, domaene, aktion, akteur, rolle, ref, details, … }] | null
-//              (null = Verlauf pas lu → « nicht gelesen », jamais « rien ne s'est passé ») ;
-//    letzterBlick : ISO — l'heure de la dernière lecture vue par cette personne (null = première fois) }.
-//  Sortie : { stand, seit, eintraege: [{ id, domaene, bereich, aktion, tag, uhrzeit, rolle, wer, nachgereicht }], anzahl,
-//            lohnAusgeblendet, text, nichtGelesen }.
-//  Règles : dédoublonné par id ; trié du plus récent au plus ancien ; jour et heure de BERLIN ; une entrée dont l'heure d'origine
-//  précède le dernier regard (rattrapée hors ligne) est « nachgereicht » ; paie (domaine lohn*) retirée et seulement comptée ;
-//  le nom de l'auteur seulement pour la Leitung, sinon son rôle ; JAMAIS vorher, nachher, details, grund, dateien ni ref.
-//  Pur : ni React, ni réseau, ni horloge (l'heure arrive en entrée).
+//  JUMEAU LIVE 1218 · E3 — LECTEUR PUR « fil » : « Seit deinem letzten Blick ».
+//  (étude V2·3 §D.3 [R] « lesen/fil.js (événements → bâtiments) », §D.9 la table domaine → élément de la ville, §E3 ;
+//  clé planspiel:seit_blick_1218, AUS par défaut.)
+//  Entrée (ce que l'hôte a lu par la porte de l'app tabelleLesen({ von, max: 200 }), src/lib/verlaufTabelle.js) :
+//   quellen.verlauf = [{ id, ts, domaene, aktion, akteur, rolle, ref, details, demo }]   (le plus récent d'abord ou non)
+//   quellen.seit    = "zuletzt gesehen" (ISO) — l'heure du dernier regard de CE profil sur la ville ;
+//   quellen.gesehen = [id…] déjà montrés (reconnexion, relecture avec marge de 2 min : jamais deux fois la même entrée) ;
+//   quellen.abgeschnitten = la lecture a atteint `max` (le fil est alors « teilweise »).
+//  Sortie : { stand, eintraege, gebaeude: { <bâtiment>: n }, anzahl, ausgeblendet: { paie, technik, glocke }, nichtGemessen }.
+//  Une entrée de sortie : { id, ts, datumBerlin, zeitBerlin, gebaeude, gebaeudeName, domaene, aktion, objekt, rolle, akteur,
+//   nachgereicht, geschuetzt, anzahl } — `anzahl` > 1 quand plusieurs entrées du même dossier sont regroupées (R22).
+//  Ce qui ne sort JAMAIS : la paie (domaines lohn*, zeitbefund, geld, abschluss…, demandes Vorschuss / Reklamation /
+//  Nachmeldung) — retirée et seulement comptée ; un motif ou un type d'absence (une absence devient « abwesend ») ; le texte
+//  d'un message ; `grund`, `details`, `vorher`, `nachher` ; un montant. Les noms suivent namenRegel (lesen/innen/_innen.js) :
+//  profil du bureau → le nom de l'auteur ; Mitarbeiter → « Du » pour ses propres entrées (option `selbst` = le nom d'auteur
+//  de son compte dans le Verlauf), rien d'autre ; tout autre profil → aucun nom. Jamais de nom sur une absence.
+//  Pur : ni React, ni réseau, ni horloge, ni stockage (l'heure du dernier regard arrive en entrée).
 // ============================================================
-import { NICHT_GELESEN, LEITUNG, txt, liste, istObj } from "./innen/_innen.js";
+import { namenRegel } from "./innen/_innen.js";
 
-export const AUDIT_PLANSPIEL_SCHALTER = "planspiel:audit_1218";
-export const MARGE_MINUTEN = 2;
-export const MAX_EINTRAEGE = 200;
-
-/** Les domaines du Verlauf → nom allemand du quartier de la ville ; inconnu → « Sonstiges » (rien n'est deviné). */
-export const BEREICH = Object.freeze({
-  planung: "Planung", plan: "Planung", ln: "Leistungsnachweise", antraege: "Anträge", ketten: "Abläufe", koordination: "Koordination",
-  leitstand: "Leitstand", fuhrpark: "Fuhrpark", fahrzeuge: "Fuhrpark", kraftstoff: "Kraftstoff", material: "Material", unterkunft: "Unterkunft",
-  fahrgemeinschaft: "Fahrgemeinschaft", verwaltung: "Verwaltung", dokumente: "Verwaltung", qm: "QM", projekte: "Projekte", finanzen: "Finanzen",
-  kommunikation: "Kommunikation", chat: "Kommunikation", zwilling: "Zwilling", netz: "Netz", abwesenheit: "Abwesenheit", stammdaten: "Stammdaten",
+/** Les bâtiments de la ville (étude §D.9), avec leur nom allemand. */
+export const GEBAEUDE = Object.freeze({
+  woche: "Woche",
+  projekte: "Projekte",
+  entscheidungen: "Entscheidungen",
+  garage: "Garage",
+  strassen: "Fahrgemeinschaften",
+  tankstelle: "Tankstelle",
+  gaestehaeuser: "Gästehäuser",
+  lager: "Lager",
+  rathaus: "Rathaus",
+  schule: "Schule",
+  markt: "Markt",
+  zuege: "Abläufe",
+  zentrale: "Zentrale",
+  kiosk: "Kiosk",
+  post: "Post",
+  portal: "Portal",
+  unfall: "Unfallmeldung",
+  hinterhof: "Hinterhof",
 });
-const LOHN = /^lohn/i;
 
-const FMT = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-/** ISO → { tag: "2026-12-18", uhrzeit: "07:15" } à Berlin ; illisible → null. */
-export function berlinZeit(iso) {
-  const d = typeof iso === "string" && iso ? new Date(iso) : null;
-  if (!d || Number.isNaN(d.getTime())) return null;
-  const t = Object.fromEntries(FMT.formatToParts(d).map((p) => [p.type, p.value]));
-  return { tag: `${t.year}-${t.month}-${t.day}`, uhrzeit: `${t.hour}:${t.minute}` };
+/** Domaine du Verlauf → bâtiment. Un domaine absent d'ici : « sonstiges » (montré sans bâtiment, jamais deviné). */
+export const DOMAENE_GEBAEUDE = Object.freeze({
+  plan: "woche", planung: "woche", plan_index: "woche", einsatzsteuerung: "woche", projektierung: "woche",
+  bestaetigung: "woche", bestaetigungen: "woche", durchfuehrung: "woche", praesenz: "woche", terrain: "woche",
+  tagesbericht: "woche", ln: "woche", baustellenfotos: "woche", foto: "woche",
+  projekte: "projekte", projekt: "projekte", nachtraege: "projekte", nachtrag: "projekte", kundenkataloge: "projekte",
+  statistik: "entscheidungen", statistik_wirtschaftregeln: "entscheidungen",
+  fuhrpark: "garage", fahrzeug: "garage",
+  fahrgemeinschaft: "strassen",
+  kraftstoff: "tankstelle", tankbelege: "tankstelle", tankbelegzuordnung: "tankstelle", fuelreq: "tankstelle", fuelwk: "tankstelle",
+  unterkunft: "gaestehaeuser", bett: "gaestehaeuser",
+  material: "lager",
+  stammdaten: "rathaus", verwaltung: "rathaus", verw: "rathaus", buero: "rathaus", personal: "rathaus", dispoprofile: "rathaus",
+  buerokonfig: "rathaus", personalakte: "rathaus", akten: "rathaus", akte: "rathaus", qm_freigaben: "rathaus",
+  notation: "rathaus", erfahrung: "rathaus", lehren: "rathaus",
+  dokumente: "schule", dokumentation: "schule", dokumentation_regeln: "schule", qualis: "schule", nachweis: "schule",
+  koordination: "markt", aufgabenerinnerung: "markt", aufgabenerinnerung_zurueck: "markt", nachfassen: "markt",
+  ketten: "zuege", kette: "zuege", dossiers: "zuege", netz: "zuege",
+  zwilling: "zentrale",
+  smart: "kiosk", assistent: "kiosk",
+  chat: "post", dispomsgs: "post", dispoteam: "post", komm: "post", anschlaege: "post", anschlag_lesungen: "post", brett: "post", brettack: "post",
+  zugaenge: "portal", rechte: "portal",
+  arbeitsunfall: "unfall",
+  audit: "hinterhof", auditmappe: "hinterhof",
+});
+
+/** La paie : jamais montrée, seulement comptée. Domaine qui commence par « lohn », ou l'un de ceux-ci. */
+const PAIE_DOMAENE = new Set(["zeitbefund", "geld", "steuerfaelle", "abschluss", "monatsabschluss", "bueroabschluss",
+  "lohnfreigabe", "erloeszuordnung"]);
+/** Les demandes qui touchent la paie (avance, heures réclamées ou déclarées après coup). */
+const PAIE_ANTRAG = new Set(["vorschuss", "reklamation", "nachmeldung"]);
+/** Les demandes qui sont une absence : montrées « abwesend », sans type ni motif. */
+const ABWESEND_ANTRAG = new Set(["urlaub", "krank", "abwesend", "abwesenheit"]);
+/** Hors ville : la technique, l'écran, les essais. La Glocke de chacun a sa propre vue (jamais celle d'un autre). */
+const TECHNIK = /^(test|demo|x|t|d|l0|system|app|app_ui|showroom|diagnose|eventlog|datencenter|res|u1[a-z0-9]*|n34zeile|unbekannt_dom|material_test|geo|geoadr|route|distanzmatrix|verbindung|file|dateien|dateien_status|dateien_archiv|kaskade_journal|zentral)$/;
+const GLOCKE = /^(notifications|notifv2)$/;
+
+/** Les champs de `ref` qui disent un OBJET sans dire une personne (chantier, semaine, projet, véhicule, logement, article). */
+const OBJEKT_FELDER = ["baustelle", "weekTag", "woche", "projekt", "kennzeichen", "unterkunft", "artikel"];
+/** Les champs de `ref` qui disent le dossier d'un incident (R22 : un incident = une ligne par dossier). */
+const DOSSIER_FELDER = ["dossierId", "dossier", "ketteId", "fallId", "schichtKey", "antragId", "faktId"];
+
+const istPaie = (d) => /^lohn/.test(d) || PAIE_DOMAENE.has(d);
+const textOf = (v) => (v == null ? "" : String(v));
+const refObj = (r) => (r && typeof r === "object" && !Array.isArray(r) ? r : {});
+
+const BERLIN = (() => {
+  try {
+    return new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  } catch { return null; }
+})();
+/** L'heure de Berlin d'un instant : { datum: "YYYY-MM-DD", zeit: "HH:mm" } (changement d'heure compris). */
+export function berlinZeit(ts) {
+  const d = new Date(ts);
+  if (!BERLIN || Number.isNaN(d.getTime())) return { datum: "", zeit: "" };
+  const t = Object.fromEntries(BERLIN.formatToParts(d).map((p) => [p.type, p.value]));
+  return { datum: `${t.year}-${t.month}-${t.day}`, zeit: `${t.hour}:${t.minute}` };
 }
-const ms = (iso) => { const d = typeof iso === "string" && iso ? Date.parse(iso) : NaN; return Number.isFinite(d) ? d : null; };
 
-/** L'heure « von » à demander au Verlauf : dernier regard moins la marge (ISO), ou null (première fois : l'hôte lit le jour). */
-export function vonFuer(letzterBlick) {
-  const t = ms(letzterBlick);
-  return t == null ? null : new Date(t - MARGE_MINUTEN * 60000).toISOString();
-}
-
-export function lesenFil(quellen = {}, { profil = null, heute = null } = {}) {
-  const q = istObj(quellen) ? quellen : {};
-  const leitung = LEITUNG.includes(txt(profil));
-  const seit = ms(q.letzterBlick) == null ? null : new Date(ms(q.letzterBlick)).toISOString();
-  const stand = { heute: txt(heute) || NICHT_GELESEN, seit: seit || NICHT_GELESEN, quelle: "Verlauf (verlauf_seite)" };
-  if (!Array.isArray(q.verlauf)) {
-    return { stand, seit, eintraege: [], anzahl: null, lohnAusgeblendet: null, text: "Verlauf nicht gelesen",
-      nichtGelesen: [{ id: "verlauf", text: "Der Verlauf wurde nicht gelesen: es ist unbekannt, was seitdem geschehen ist." }] };
+/** Une entrée du Verlauf → sa ligne de fil, ou { aus: "paie" | "technik" | "glocke" | "demo" }. */
+export function filZeile(e, { name = () => "" } = {}) {
+  if (!e || typeof e !== "object") return { aus: "technik" };
+  if (e.demo) return { aus: "demo" };
+  const domaene = textOf(e.domaene).trim().toLowerCase();
+  const ref = refObj(e.ref);
+  const typ = textOf(ref.typ).toLowerCase();
+  if (!domaene || TECHNIK.test(domaene)) return { aus: "technik" };
+  if (istPaie(domaene)) return { aus: "paie" };
+  if (GLOCKE.test(domaene)) return { aus: "glocke" };
+  let aktion = textOf(e.aktion).trim();
+  let gebaeude = DOMAENE_GEBAEUDE[domaene] || "sonstiges";
+  let geschuetzt = false;
+  if (domaene === "antraege" || domaene === "sonstige_antraege" || domaene === "abwesenheit") {
+    if (PAIE_ANTRAG.has(typ) || /vorschuss|reklamation|nachmeld/i.test(aktion)) return { aus: "paie" };
+    if (domaene === "abwesenheit" || ABWESEND_ANTRAG.has(typ) || /krank|urlaub|abwesen|au_/i.test(aktion)) {
+      gebaeude = "woche"; aktion = "abwesend"; geschuetzt = true;   // jamais le type ni le motif (étude §D.9)
+    } else {
+      gebaeude = "rathaus"; aktion = "Antrag";                       // un Gespräch, un Tausch, un autre Antrag : sans son type
+    }
   }
-  const gesehen = new Set();
-  let lohn = 0;
-  const eintraege = [];
-  for (const e of liste(q.verlauf)) {
-    if (!istObj(e) || !txt(e.id) || gesehen.has(txt(e.id))) continue;
-    gesehen.add(txt(e.id));
-    const dom = txt(e.domaene).toLowerCase();
-    if (LOHN.test(dom)) { lohn += 1; continue; }
-    const z = berlinZeit(e.ts);
-    eintraege.push({
-      id: txt(e.id), domaene: dom || "sonstiges", bereich: BEREICH[dom] || "Sonstiges", aktion: txt(e.aktion) || NICHT_GELESEN,
-      tag: z ? z.tag : NICHT_GELESEN, uhrzeit: z ? z.uhrzeit : NICHT_GELESEN, ts: ms(e.ts),
-      rolle: txt(e.rolle) || NICHT_GELESEN, wer: leitung ? txt(e.akteur) || NICHT_GELESEN : null,
-      nachgereicht: seit != null && ms(e.ts) != null && ms(e.ts) < ms(seit),
-    });
-  }
-  eintraege.sort((a, b) => (b.ts ?? -Infinity) - (a.ts ?? -Infinity) || a.id.localeCompare(b.id));
-  const out = eintraege.slice(0, MAX_EINTRAEGE).map(({ ts, ...r }) => r);
-  const n = out.length;
+  const objekt = geschuetzt ? "" : OBJEKT_FELDER.map((f) => textOf(ref[f]).trim()).filter(Boolean).join(" · ");
+  const dossier = DOSSIER_FELDER.map((f) => textOf(ref[f]).trim()).find(Boolean) || "";
+  const { datum, zeit } = berlinZeit(e.ts);
   return {
-    stand, seit, eintraege: out, anzahl: n, lohnAusgeblendet: lohn,
-    text: seit ? `Seit deinem letzten Blick: ${n} ${n === 1 ? "Ereignis" : "Ereignisse"}` : `Heute: ${n} ${n === 1 ? "Ereignis" : "Ereignisse"}`,
-    nichtGelesen: eintraege.length > MAX_EINTRAEGE ? [{ id: "mehr", text: `Mehr als ${MAX_EINTRAEGE} Ereignisse: die ältesten sind nicht gezeigt.` }] : [],
+    id: textOf(e.id) || textOf(e._server && e._server.id), ts: e.ts, datumBerlin: datum, zeitBerlin: zeit,
+    gebaeude, gebaeudeName: GEBAEUDE[gebaeude] || "ohne Gebäude", domaene, aktion: aktion.replace(/_/g, " "),
+    objekt, rolle: textOf(e.rolle) || "", akteur: geschuetzt ? "" : name(textOf(e.akteur).trim()),
+    geschuetzt, dossier, anzahl: 1,
   };
+}
+
+const zeitWert = (ts) => { const t = new Date(ts).getTime(); return Number.isNaN(t) ? null : t; };
+
+export function lesenFil(quellen = {}, { profil = null, heute = "", selbst = null } = {}) {   // eslint-disable-line no-unused-vars
+  const roh = quellen && Array.isArray(quellen.verlauf) ? quellen.verlauf : null;
+  if (!roh) return { stand: "nicht gelesen", eintraege: [], gebaeude: {}, anzahl: null, ausgeblendet: null, nichtGemessen: ["verlauf"] };
+  // La règle des noms : UNE seule source (namenRegel). Le Verlauf ne porte que le nom d'auteur : il sert d'identifiant.
+  const regel = namenRegel(profil, { selbst });
+  const name = (a) => { if (!a) return ""; regel.add(a, a); const k = regel.karte(); return (k && k[`mitarbeiter:${a}`]) || ""; };
+  const seit = zeitWert(quellen.seit);
+  const gesehen = new Set((Array.isArray(quellen.gesehen) ? quellen.gesehen : []).map(String));
+  const ausgeblendet = { paie: 0, technik: 0, glocke: 0 };
+  const ids = new Set();
+  const zeilen = [];
+  for (const e of roh) {
+    const z = filZeile(e, { name });
+    if (z.aus) { if (z.aus === "demo") ausgeblendet.technik += 1; else ausgeblendet[z.aus] += 1; continue; }
+    if (!z.id || ids.has(z.id) || gesehen.has(z.id)) continue;   // R35 : relecture avec marge, reconnexion — jamais deux fois
+    ids.add(z.id);
+    const t = zeitWert(z.ts);
+    if (t == null) continue;
+    z.nachgereicht = seit != null && t < seit;   // arrivée après le dernier regard, datée d'avant : rattrapée hors ligne
+    zeilen.push({ z, t });
+  }
+  zeilen.sort((a, b) => b.t - a.t || (a.z.id < b.z.id ? -1 : 1));
+  // R22 : un incident = une ligne par dossier (même domaine, même action, même dossier) ; la plus récente garde la place.
+  const nachDossier = new Map();
+  const eintraege = [];
+  for (const { z } of zeilen) {
+    if (z.dossier) {
+      const k = `${z.domaene}|${z.aktion}|${z.dossier}`;
+      const erste = nachDossier.get(k);
+      if (erste) { erste.anzahl += 1; continue; }
+      nachDossier.set(k, z);
+    }
+    eintraege.push(z);
+  }
+  const gebaeude = {};
+  for (const z of eintraege) gebaeude[z.gebaeude] = (gebaeude[z.gebaeude] || 0) + 1;   // garde:null-ok compteur d'entrées réelles, pas une donnée absente
+  return { stand: quellen.abgeschnitten ? "teilweise" : "ok", eintraege, gebaeude, anzahl: eintraege.length, ausgeblendet, nichtGemessen: [] };
 }

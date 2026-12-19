@@ -35,7 +35,11 @@ export const PULT_LESER = Object.freeze({
 });
 
 /** Tout lire, puis le lecteur pur. → le Steuerpult (voir lesen/pupitre.js). */
-export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN } = {}) {
+/**
+ * Les lectures BRUTES du Steuerpult, telles quelles (MONTAGES 1218 : la Zentrale E6 de PLANSPIEL-2 lit exactement celles-ci).
+ * → { karte, ablaufStufen, autopilot, auftraege, netzVerlauf } ; chaque lecture tombée = null.
+ */
+export async function pultRohLesen({ profil = null, leser = PULT_LESER } = {}) {
   let karte = null; try { karte = leser.karte(); } catch { karte = null; }
   const s = schluesselAus(karte);
   const leitung = PLANSPIEL_LEITUNG.includes(profil);
@@ -45,6 +49,10 @@ export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN }
     s && s.ausfuehrer ? sicher(leser.auftraege).then((r) => (Array.isArray(r) ? r : null)) : null,
     sicher(leser.netzVerlauf),
   ]);
+  return { karte, ablaufStufen, autopilot, auftraege, netzVerlauf };
+}
+export async function pultLesen({ profil = null, leser = PULT_LESER, gen = GEN } = {}) {
+  const { karte, ablaufStufen, autopilot, auftraege, netzVerlauf } = await pultRohLesen({ profil, leser });
   // P3 (moteur) : la lecture brute de la Netz-Steuerung jointe (le brouillon du Netz-Motor part d'elle) ; P1 ne la lit pas
   return { ...pupitreLesen({ gen, karte, ablaufStufen, autopilot, auftraege, netzVerlauf, namen: DROLE_LABEL }), netzVerlauf };
 }

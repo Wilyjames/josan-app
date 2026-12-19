@@ -295,7 +295,7 @@
     };
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && vollAn()) vollSetzen(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && vollAn() && !document.fullscreenElement) { vollSetzen(false); } });
-    $(".pl-werk").addEventListener("click", (e) => { const b = e.target.closest("[data-z],[data-auf]"); if (!b) return; if (b.dataset.auf) return deckeAuf(b.dataset.auf); if (b.dataset.z === "voll") return voll(); if (b.dataset.z === "ganz") K.ganz(); else K.zoom(b.dataset.z === "ein" ? 1.45 : 1 / 1.45); });
+    $(".pl-werk").addEventListener("click", (e) => { const b = e.target.closest("[data-z],[data-auf],[data-quartiere]"); if (!b) return; if (b.hasAttribute("data-quartiere")) return quartiereAuf(); if (b.dataset.auf) return deckeAuf(b.dataset.auf); if (b.dataset.z === "voll") return voll(); if (b.dataset.z === "ganz") K.ganz(); else K.zoom(b.dataset.z === "ein" ? 1.45 : 1 / 1.45); });
     fragenEl.addEventListener("click", (e) => { const b = e.target.closest("[data-frage]"); if (b) frage(b.dataset.frage); });
     frageEl.addEventListener("click", (e) => {
       const t = e.target.closest("[data-fzu],[data-fach],[data-auf],[data-lauf],[data-zurueck],[data-alleszurueck],[data-stgeh]"), d = t ? t.dataset : {};
@@ -336,6 +336,26 @@
       if (!ok) { innenZu(vorher); return false; }
       return true;
     }
+    // MONTAGES 1218 · E5 : le bouton « Quartiere » de l'en-tête ouvre les quartiers V2 réels dans la même couche (PL_APP.innen :
+    // quartiereDa = les deux clés et un profil du bureau ; AUS : jamais posé, la ville d'hier)
+    function quartiereKnopf() {
+      const I = APP && APP.innen, werk = $(".pl-werk"); if (!werk) return;
+      const da = !!(I && typeof I.quartiereDa === "function" && I.quartiereDa()), alt = werk.querySelector("[data-quartiere]");
+      if (da && !alt) werk.insertAdjacentHTML("afterbegin", `<button class="pl-wk quartiere" data-quartiere="" aria-haspopup="dialog">Quartiere</button>`);
+      else if (!da && alt) alt.remove();
+    }
+    function quartiereAuf() {
+      const I = APP && APP.innen; if (!I || typeof I.quartiereOeffnen !== "function") return false;
+      if (S.aktiv()) S.ende(); deckeZu(); startAus(); tipp.hidden = true; if (offenKarte()) B.schliessen();
+      const vorher = document.activeElement;
+      innenZu(null);
+      INNEN_EL = document.createElement("section"); INNEN_EL.className = "pl-innen";
+      wurzel.appendChild(INNEN_EL); wurzel.setAttribute("data-innen", "");
+      if (!I.quartiereOeffnen(INNEN_EL, { zu: () => innenZu(vorher) })) { innenZu(vorher); return false; }
+      return true;
+    }
+    const neuZeichnenSeite = K.neuZeichnen;   // les lectures arrivent après la ville : le bouton suit chaque repeinture
+    if (typeof neuZeichnenSeite === "function") K.neuZeichnen = (...x) => { const r = neuZeichnenSeite(...x); try { quartiereKnopf(); } catch (e) { /* ville pas prête */ } return r; };
     K.an("klick", (id, e) => { if (innenAuf(id)) return; oeffne(id, null, { vonKarte: true }); if (e && e.type === "keydown") requestAnimationFrame(() => { const z = seite.hidden ? null : seite.querySelector(".pl-blatt .pl-zu"); if (z) z.focus(); }); });   // O12 : au clavier, la fiche ouverte reçoit le focus (sinon 59 bâtiments avant elle)
     K.an("haus", (z) => { if (z.id && innenAuf(z.id)) return; if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
     K.an("hinein", (id) => { innenAuf(id); });   // INTÉRIEURS 1218 : zoomer au-delà du maximum sur un élément ouvre son univers (AUS : rien)

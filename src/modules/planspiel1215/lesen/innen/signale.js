@@ -21,7 +21,7 @@ import {
   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
-import { mitKw, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
+import { mitKw, standTag } from "./_kw.js"; export { signalInnenBgAnzeigeFrist, signalInnenPushFehlt, signalInnenKvSpiegelFehler, signalInnenDauerauftrag, signalInnenNachricht } from "./signalOhneAblauf.js";   // la semaine (option kw, ordre COORD 22:52) ; P 19.12 : les 5 signaux sans Ablauf (noms hors /^lesenInnen/ : le lecteur par défaut du domaine reste lesenInnenSignale)
 
 export const DOMAENE = "signale";
 export const INNEN_SIGNALE_SCHALTER = "planspiel:innen_signale_1218";
