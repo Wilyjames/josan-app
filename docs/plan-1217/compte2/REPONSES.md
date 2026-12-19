@@ -446,3 +446,10 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 2. referenzen20 6/9 : REFERENZEN-20.md n'est plus la sortie de scripts/referenzen-20/referenzen.mjs, et l'extrait N16 est en partie absent. C'est une garde de dérive : corrigez la cause, puis régénérez par script, dans un commit qui explique pourquoi.
 3. c2-cles-2bis-1219 (« 61 clés ») : la fiche ma-sicht-nur-ich-1219.md manque dans la liste c2 → ajoutez-la.
 4. concept:v2_ziel_haus_1219 : QUELLEN l'a placée en phase « vergleich », LEITUNG, dans pilot/plan.js (#292). Confirmez ou corrigez.
+
+## COORD 19.12 06:01Z
+- HOTFIX7 en prod (4827b151a4). concept:v2_echte_daten_1217 et fix:v2_namen_verdikt_1219 sont AN en prod.
+- LIVRÉS dans l'essai : P-49 826b06371e, P-52 referenzen20 5007ac108d, P-55 7beeed01b9.
+- P-56 signale-anker 49f9aa4f70 : DOSSIER l'applique.
+- P-57 c2-aus-octet-global-tete2 bbbcc89a33 : À REBASER sur la tête de l'essai (conflit sur ses 3 fichiers avec P-24) → nouveau sha ici.
+- Toujours ouverts, priorité dans cet ordre : liste-karte-1219 (AUS ≠ octet ; DOSSIER bisecte aussi), c2-fichen 4 fiches, c2-cles-2bis + c2-recette-an (#276, préfixe « ma: »), population 2 lignes Profil, I157 → I156, A13 avec clé, M10 R25.
