@@ -18,20 +18,20 @@
 
 ## Compte
 
-1443 clés (1181 lues par le code, dont 386 serveur ; 1320 nommées par une fiche). 1382 fiches lues, 65 sans clé identifiable dans le titre.
+1443 clés (1181 lues par le code, dont 386 serveur ; 1330 nommées par une fiche). 1392 fiches lues, 65 sans clé identifiable dans le titre.
 
 | Classe principale | Clés | Défaut présent (toutes classes) |
 |---|---:|---:|
-| OK | 1280 | — |
+| OK | 1286 | — |
 | paie (non audité) | 34 | 34 |
 | paie (non audité, fiche introuvable par le nom) | 3 | 3 |
 | clé morte | 8 | 8 |
-| fiche manquante | 27 | 27 |
+| fiche manquante | 17 | 17 |
 | sans ETAT-CIBLE | 0 | 0 |
 | ETAT-CIBLE incohérent (fiche absente) | 0 | 0 |
 | ETAT-CIBLE incohérent (valeur) | 0 | 0 |
 | sans Rückweg | 2 | 2 |
-| sans banc AUS | 89 | 108 |
+| sans banc AUS | 93 | 108 |
 
 Parmi les 108 clés « sans banc AUS » (toutes classes) : défaut AUS prouvé 13 · rien 95.
 
@@ -186,7 +186,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `statistik.quartal_sprung` | absente | `statistik-quartal-sprung.md` | non | sans banc AUS | non |
 | `verwaltung:loehne_nicht_purgen` | an | `verwaltung-loehne-nicht-purgen.md` | non | — | — |
 
-### fiche manquante (27)
+### fiche manquante (17)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |
 |---|---|---|---|---|---|
@@ -194,16 +194,6 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `dokumente:fristen_server` | absente | — | oui | sans banc AUS | non |
 | `ln:unterschrift_server` | absente | — | oui | sans banc AUS | non |
 | `planspiel:audit_1218` | absente | — | non | — | — |
-| `planspiel:innen_antraege_1218` | absente | — | non | sans banc AUS | non |
-| `planspiel:innen_baustelle_1218` | absente | — | non | — | — |
-| `planspiel:innen_berichte_1218` | absente | — | non | sans banc AUS | non |
-| `planspiel:innen_fahrgemeinschaft_1218` | absente | — | non | sans banc AUS | non |
-| `planspiel:innen_finanzen_1218` | absente | — | non | — | — |
-| `planspiel:innen_fuhrpark_1218` | absente | — | non | — | — |
-| `planspiel:innen_kommunikation_1218` | absente | — | non | sans banc AUS | non |
-| `planspiel:innen_kraftstoff_1218` | absente | — | non | — | — |
-| `planspiel:innen_material_1218` | absente | — | non | — | — |
-| `planspiel:innen_mitarbeiter_1218` | absente | — | non | — | — |
 | `planspiel:innen_profile_1218` | absente | — | non | sans banc AUS | non |
 | `planspiel:innen_projekte_1218` | absente | — | non | sans banc AUS | non |
 | `planspiel:innen_qm_1218` | absente | — | non | sans banc AUS | non |
@@ -225,7 +215,7 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `tagesbericht:stand_letzte_7_tage_1201` | an | `tagesbericht-stand-letzte-7-tage-1201.md` | non | — | — |
 | `tagesbericht:stand_monat_erster_1201` | an | `tagesbericht-stand-monat-erster-1201.md` | non | — | — |
 
-### sans banc AUS (89)
+### sans banc AUS (93)
 
 | Clé | Prod | Fiche | Serveur | Autres défauts | Défaut AUS prouvé |
 |---|---|---|---|---|---|
@@ -268,6 +258,10 @@ Prod : an 1179 · valeur 6 · aus 50 · absente 208 (sur les 1443 clés de l'aud
 | `notation:objektiv_mit_punkten` | an | `notation-objektiv-mit-punkten.md` | non | — | non |
 | `notifications:rueckzug_warteschlange_1121` | an | `notifications-rueckzug-warteschlange-1121.md` | non | — | non |
 | `plan:schicht_entfernt_maid_1122` | an | `plan-schicht-entfernt-maid-1122.md` | non | — | non |
+| `planspiel:innen_antraege_1218` | absente | `planspiel-innen-antraege-1218.md` | non | — | non |
+| `planspiel:innen_berichte_1218` | absente | `planspiel-innen-berichte-1218.md` | non | — | non |
+| `planspiel:innen_fahrgemeinschaft_1218` | absente | `planspiel-innen-fahrgemeinschaft-1218.md` | non | — | non |
+| `planspiel:innen_kommunikation_1218` | absente | `planspiel-innen-kommunikation-1218.md` | non | — | non |
 | `planung:archivierte_woche_gesperrt` | an | `planung-archivierte-woche-gesperrt.md` | oui | — | non |
 | `planung:fahrer_kandidaten` | an | `planung-fahrer-kandidaten.md` | non | — | non |
 | `planung:fond_lesen_ohne_cas_1204` | an | `planung-fond-lesen-ohne-cas-1204.md` | non | — | non |
