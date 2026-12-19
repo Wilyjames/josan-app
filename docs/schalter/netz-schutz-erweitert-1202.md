@@ -1,4 +1,4 @@
-# Schalter `netz:schutz_erweitert_1202` (Server) und `netz:schutz_liste_1202` (Client) — Schutz §7 durch ausdrückliche Einstufung
+# `netz:schutz_erweitert_1202` — Schalter `netz:schutz_erweitert_1202` (Server) und `netz:schutz_liste_1202` (Client) — Schutz §7 durch ausdrückliche Einstufung
 
 02.12.2026, M9, Los „netz-schutz-erweitert“ (Auftrag und Entscheidung M3). Migration `20261202000480_netz_schutz_erweitert.sql`,
 Inverse `supabase/rollback/20261202000480_netz_schutz_erweitert_inverse.sql`. Beide Schlüssel Standard **AUS**.

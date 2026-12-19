@@ -23,3 +23,8 @@
 - Job pg_cron `*/15`, idempotent ; la surveillance R8 le liste.
 
 Bancs : `src/modules/v2/propagation/__tests__/befund-l2-pglite.test.js`, `befund-l2.test.js`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Server-Takt mit Migration; allumage-pose-m l. 24 und Liste B-21: wartet auf die Entscheidung der Koordination.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
