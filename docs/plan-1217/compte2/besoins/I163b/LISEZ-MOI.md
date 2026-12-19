@@ -1,5 +1,13 @@
 # I163b · deux défauts d'écran (remontés par I158c et I150e) — patchs `git am`
 
+> **Mise à jour I163c (19.12)** : les patchs 01 et 02 ont été refaits sur la tête **50d9ecb7db**, qui contient déjà I163 et
+> P-49, et ils suivent maintenant **I150e/02b**, qui remplace I150e/02 (voir `../I150e/LISEZ-MOI-02b.md`).
+> - 01 a été réconcilié avec HOTFIX7b, qui ajoute dans `V2Ausfuehrung.jsx` l'import `useLeser`/`ohneGeldTief` et `ohneBetrag`.
+>   Ces lignes sont gardées.
+> - c2-cles-2bis : 65 clés sur la tête, 66 avec 02b, **67** avec 01.
+> - L'arbre combiné est vert : la section « À trancher » plus bas est résolue par 02b.
+
+
 Les deux lignes fautives n'ont pas été écrites par le compte 2 (`git blame`). Le correctif est donc livré en patch, au format
 `git am`, avec COMPTE2 pour auteur. Chaque patch contient son code, sa fiche et son banc.
 
@@ -20,7 +28,7 @@ Avec la clé AUS, l'écran reste celui d'avant, à l'octet. Avec la clé AN :
 - Lecteur : `ansicht/ausfuehrung/schalter.js#ausfuehrungDatumAn`, `karte(clé) === true`.
 - `stand.js` reste sans import (règle du banc LOT E `ausfuehrung-e` ①). Sous AUS, `neu` vaut `null`.
 - `zweiterStand.js` (zweiterZeile) appelle aussi `dossierZeile`, mais n'affiche aucune date. Il reste inchangé, car `neu` vaut `null` par défaut.
-- Le patch passe `c2-cles-2bis-1219.test.js` à **63 clés**. Il faut donc d'abord le lot I163 (62 clés).
+- Le patch passe `c2-cles-2bis-1219.test.js` à **67 clés** (après I150e/02b, qui en compte 66).
 
 ## (2) Stunden : « Std. » sous la clé d'I150e
 `Stunden.jsx` l. 289 change dans une seule expression : `{stundenStdAn("fix:ma_plan_std_1219") === true ? "Std." : "h"}`. L'import
@@ -34,22 +42,15 @@ La fiche `fix-ma-plan-std-1219.md` nomme désormais les deux écrans.
 - Relevé hors lot (non corrigé, pas demandé) : Stunden.jsx l. 288 `<small>h</small>` sous « Netto-Arbeitsstunden », et l. 289
   « zählt erst nach Prüfung +… h ».
 
-## Appliquer
+## Appliquer (sur reprise/pose-1218-n-essai @ 50d9ecb7db, dans cet ordre)
 ```
-# (2) sur la tête, après le patch d'I150e qui crée la clé et sa fiche
-git am docs/plan-1217/compte2/besoins/I150e/02-maplan-std.patch     # (branche reprise/c2-seul-i150e-1219)
+git am docs/plan-1217/compte2/besoins/I150e/02b-maplan-std.patch       # remplace I150e/02 : la clé, sa fiche, Plan.jsx ; 66 clés
 git am docs/plan-1217/compte2/besoins/I163b/02-stunden-std.patch
-# (1) après reprise/c2-seul-5-fiches-1219 (I163, c2-cles à 62 clés) et le commit d'I158 qui crée zeit/anzeigeDatum.js
-#     (reprise/c2-seul-regles-ecran-1219, 09873ecc77)
-git am docs/plan-1217/compte2/besoins/I163b/01-ausfuehrung-datum.patch
+git cherry-pick 09873ecc77                                              # I158 (reprise/c2-seul-regles-ecran-1219) : crée zeit/anzeigeDatum.js
+git am docs/plan-1217/compte2/besoins/I163b/01-ausfuehrung-datum.patch  # 67 clés
 node scripts/zwilling-fichen-index.mjs && node scripts/messung-schalter-manifest.mjs   # fichiers générés, par leurs scripts
 ```
-Essayé avec `git am` sur des arbres propres :
-- (2) sur la tête 9cceb27ef3 + I150e/02 ;
-- (1) sur 83688946a1 (I163) + 09873ecc77 (I158) ;
-- les quatre ensemble.
-
-Chaque fois, les patchs s'appliquent sans conflit, et l'arbre est celui qui a été mesuré.
+Essayé sur un arbre propre (tête 50d9ecb7db) : la série s'applique sans conflit et donne l'arbre mesuré.
 
 ## Mesuré (19.12, chaque fichier lancé seul, `--maxWorkers=1`, UTC et Europe/Berlin)
 Voir le message PRÊT d'I163b pour les chiffres (bancs, voisins).
@@ -72,16 +73,8 @@ Voir le message PRÊT d'I163b pour les chiffres (bancs, voisins).
 « gemeldet » de `planspiel1215/lesen/innen/_schichten.js` et `wochenplan.js` ne sont pas déclarées. Il est rouge avec ou sans
 ce patch.
 
-## À trancher par la coordinatrice : I150e/02 et `c2-cles-2bis`
-Arbre combiné : tête 9cceb27ef3 + I163 (83688946a1) + I158 (09873ecc77) + 01 + I150e/02 + 02, fichiers générés régénérés.
-- Les trois bancs Chromium (ausfuehrung-datum, stunden-std, maplan-std) passent 4/4 en UTC et en Berlin.
-- `c2-cles-2bis-1219` est rouge, avec 140/141 en UTC et en Berlin. Le test qui tombe exige que chaque fiche c2 soit une clé de
-  la liste. Or I150e/02 crée `fix-ma-plan-std-1219.md` avec COMPTE2 pour auteur : la fiche est donc c2, mais sa clé n'est pas
-  dans `LECTEUR`.
-- Ce rouge vient d'I150e/02, pas d'I163b : sans I150e/02, le patch 01 est vert (141/141).
-- Le correctif demande deux choses :
-  - ajouter `"fix:ma_plan_std_1219"` à `LECTEUR`, ce qui fait 64 clés ;
-  - réécrire ses lecteurs (Plan.jsx, Stunden.jsx) sous une forme que le banc reconnaît. Aujourd'hui, l'alias
-    `planStdAn(…) === true` n'est pas vu par la regex.
-
-  Je ne l'ai pas fait : la décision revient à la coordinatrice.
+## Résolu (I163c) : I150e/02 et `c2-cles-2bis`
+Avec I150e/02, l'arbre combiné rendait `c2-cles-2bis` rouge : sa fiche c2 n'avait pas de clé dans `LECTEUR`, et son lecteur
+passait par un alias que la règle ne reconnaît pas. **02b** corrige les deux, avec un lecteur littéral `schalterAn(…) === true`
+et la clé inscrite dans le banc, sans rien affaiblir. Sur l'arbre combiné de la tête 50d9ecb7db, `c2-cles-2bis` passe
+**150/150** en UTC et en Berlin.

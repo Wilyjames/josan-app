@@ -1,4 +1,4 @@
-From f4305f6291473d7266e7e222fc3009c2b66aca0f Mon Sep 17 00:00:00 2001
+From 799848e97481f06647b8703ca27b666329043778 Mon Sep 17 00:00:00 2001
 From: COMPTE2 <compte2@bus>
 Date: Sat, 19 Dec 2026 07:07:57 +0100
 Subject: [PATCH] =?UTF-8?q?I163b=20(1)=20:=20fix:v2=5Fausfuehrung=5Fdatum?=
@@ -20,11 +20,11 @@ Claude-Session: https://claude.ai/code/session_013TyqLGiywHUnkEq4jnMcXq
 ---
  .../schalter/fix-v2-ausfuehrung-datum-1219.md |  31 +++++
  .../ausfuehrung-datum.chromium.test.mjs       | 125 ++++++++++++++++++
- .../v2/__tests__/c2-cles-2bis-1219.test.js    |   5 +-
+ .../v2/__tests__/c2-cles-2bis-1219.test.js    |   3 +-
  .../v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx  |   9 +-
  .../v2/ansicht/ausfuehrung/schalter.js        |   4 +
  src/modules/v2/ansicht/ausfuehrung/stand.js   |  22 +--
- 6 files changed, 181 insertions(+), 15 deletions(-)
+ 6 files changed, 180 insertions(+), 14 deletions(-)
  create mode 100644 docs/schalter/fix-v2-ausfuehrung-datum-1219.md
  create mode 100644 scripts/c2-ausfuehrung-datum/ausfuehrung-datum.chromium.test.mjs
 
@@ -197,30 +197,28 @@ index 0000000000..f2589cbfd6
 +  });
 +});
 diff --git a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
-index 8cb15ca31f..f9b54b57d0 100644
+index 645d4fb856..189da397ea 100644
 --- a/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
 +++ b/src/modules/v2/__tests__/c2-cles-2bis-1219.test.js
-@@ -88,6 +88,7 @@ const LECTEUR = {
-   "fix:v2_nutzen_bilanz_1219": "ansicht/nutzen/schalter.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
-   "fix:v2_zyklus_traeger_1219": "propagation/zyklus.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
-   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I156 : clé c2 hors src/modules/v2 (bande Zwilling MA, quellen.js, Dein Stand) ; lecteur strict === true
+@@ -92,6 +92,7 @@ const LECTEUR = {
+   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
+   "concept:v2_rechnungen_echt_1219": "gedaechtnis/lesen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+   "fix:ma_plan_std_1219": "../maDesign2/plan/Plan.jsx",   // I150e/02b : clé c2 hors src/modules/v2 (en-tête de semaine du Plan MA) ; lecteur strict schalterAn(…) === true
 +  "fix:v2_ausfuehrung_datum_1219": "ansicht/ausfuehrung/schalter.js",   // I163b : dates TT.MM.JJJJ et mesures non lues de l'écran d'exécution ; lecteur strict === true
  };
  const CLES = Object.keys(LECTEUR);
  // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
-@@ -143,8 +144,8 @@ const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return
- const QUELLEN = alle(resolve(W, MOD, "v2"));
- 
- describe("§2bis · inventaire fermé des clés c2", () => {
--  it("62 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
--    expect(CLES.length).toBe(62);
-+  it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-+    expect(CLES.length).toBe(63);
+@@ -159,7 +160,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
+     expect(ohne).toEqual([]);
+   });
+   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+-    expect(CLES.length).toBe(66);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/02b : + fix:ma_plan_std_1219
++    expect(CLES.length).toBe(67);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/02b : + fix:ma_plan_std_1219 ; I163b : + fix:v2_ausfuehrung_datum_1219
      const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
      expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
    });
 diff --git a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
-index 054ae765b5..5f6b97df37 100644
+index 7b56c4811c..49ed491a4e 100644
 --- a/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
 +++ b/src/modules/v2/ansicht/ausfuehrung/V2Ausfuehrung.jsx
 @@ -18,7 +18,7 @@ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldun
@@ -229,11 +227,11 @@ index 054ae765b5..5f6b97df37 100644
  import { dossierLesen, messungAn, messungenLesen, messungErfassen, dossierGardeAn } from "../../dossier/speicher.js"; import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js"; const gardeBuero = (karte) => (dossierGardeAn(karte) ? zwillingBuero : undefined);   // A44-E (19.12) : clé fix:v2_dossier_garde_1219 — AN : sans profil du bureau, aucun appel ; AUS : undefined, l'appel d'avant
 -import { v2AusfuehrungAn, audit19An } from "./schalter.js";
 +import { v2AusfuehrungAn, audit19An, ausfuehrungDatumAn } from "./schalter.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";
- import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js";
+ import { dossierZeile, erlaubteAktionen, rueckgaengigSatz, dossierAusAdresse, dreiFragen } from "./stand.js"; import { useLeser } from "../../anschluss/leserHook.js"; import { ohneGeldTief } from "../../anschluss/sicht.js";   /* HOTFIX7b (RECETTE « aucun € ») : montants filtrés hors droit Geld */
  import { INZWISCHEN_GEAENDERT } from "../../../../lib/zweiTabs1218/schalter.js"; import { NUR_BUERO } from "../../../../lib/zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2
  import { V2Zweiter } from "../zweiter/V2Zweiter.jsx"; import { zweiterSichtbar } from "../zweiter/zweiterStand.js";   /* A60 : le droit (appHatRecht), injecté dans zweiterStand (pur) */   // A32 (audit DOSSIER K1) : clé v2audit:k1_zweiter_1218, AUS : null
 @@ -66,6 +66,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
-   const fokus = dossierAusAdresse(adresse);
+   const fokus = dossierAusAdresse(adresse); const L = useLeser(); const ohneBetrag = (s) => ohneGeldTief(s, L, () => true);   // sans droit Geld (profil lu des droits, jamais du nom du rôle) : « Betrag nicht freigegeben »
    const drei = audit19An(karte);
    const mess = drei && messungAn(karte);   // AUDIT §19 G3 (clé v2audit:g3_messung_1218, AUS : rien lu, rien montré)
 +  const neu = ausfuehrungDatumAn(karte) ? anzeigeDatum : null;   // I163b : fix:v2_ausfuehrung_datum_1219 — dates TT.MM.JJJJ, mesures non lues dites « nicht gelesen » ; AUS : comme avant
@@ -266,7 +264,7 @@ index 054ae765b5..5f6b97df37 100644
 +              ...(drei ? (({ versprochen, getan, belege }) => [`${tt("Versprochen")}: ${versprochen}`, `${tt("Getan")}: ${getan}`, `${tt("Belegt durch")}: ${belege}`])(dreiFragen(d, mess ? (je === false ? false : je[d.id] || []) : null, neu)) : []),   // AUDIT §19.3 (clé concept:v2_audit_19_1218, AUS : rien)
              ].filter(Boolean).join(" · ");
              return (
-               <ZpZeile key={d.id} titel={z.objekt} meta={meta} data-dossier={d.id} data-zustand={z.zustand} data-signal={SIGNAL_STATUS.includes(z.auftragStatus) ? SIGNAL_TYP : undefined} data-fokus={d.id === fokus ? "ja" : undefined}
+               <ZpZeile key={d.id} titel={ohneBetrag(z.objekt)} meta={ohneBetrag(meta)} data-dossier={d.id} data-zustand={z.zustand} data-signal={SIGNAL_STATUS.includes(z.auftragStatus) ? SIGNAL_TYP : undefined} data-fokus={d.id === fokus ? "ja" : undefined}
 diff --git a/src/modules/v2/ansicht/ausfuehrung/schalter.js b/src/modules/v2/ansicht/ausfuehrung/schalter.js
 index 7d38dec7ad..dcd5723fcb 100644
 --- a/src/modules/v2/ansicht/ausfuehrung/schalter.js
