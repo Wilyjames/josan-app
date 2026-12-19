@@ -144,6 +144,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 130 | quellen-a61-n-1219 (= #121 A61 résolu avec #107 sur SignalMarken:15 + zeit.test V2_HOSTS 4af95a1f8d) — REMPLACE #121 ff1328994c | 1eac85cb73 | QUELLEN | zeit 33/33, app-tor 4/4, keine-paie 422/423 (zweiterStand) |
 | 131 | raccord-buero-listen-1219 n°25 A52(b) (Vertretungsplan + Fristen dans appStand/v2Lage, concept:v2_buero_listen_1219 AUS, sans migration) | a96ee906bb | RACCORD | 4/4 pglite UTC+Berlin, voisins verts, build 0 hôte |
 | 132 | p-liste-1218 (bancs H6 Liste, câblage déjà dans l'essai) | d7b74cd00e | P | banc seul |
-| 133 | motif-mz-bancs-1219 (5 harnais chromium : motif ?worker&url, faux « skipped » → verts) | c6b0d93b1b | ROUGES | harnais seul, UTC+Berlin verts |
+| 133 | motif-mz-bancs-1219 (5 harnais chromium : motif ?worker&url, faux « skipped » → verts) | 89aec5766a | ROUGES | harnais seul, UTC+Berlin verts |
+| 134 | planspiel-vorladen-1219 (perf:planspiel_vorladen_1219 AUS : préchargement du code Planspiel pour BUERO_PROFILE, ville −1,3 s) | 1a8e72b93c | SELBST | 8/8 UTC+Berlin, build 0 hôte ; mz-1218 rouge App.jsx préexistant |
 | À REBASER | v2-warum-1218 16b3b8ec31 (concept:v2_ecran_warum_1218, 20 conflits) → V2 ; planspiel-korrektur-1216 10b1daca95 (A5 planspiel:spiegel_1217, 9 conflits) → PLANSPIEL ; c24-garde-f-1217 9d2b630041 (altWeg1217, 21 conflits) → C | — | — | sur la tête de l'essai |
 | ABANDONNÉE (confirmé) | c8-k5-tb-lohn-1217 (tagesbericht_erinnerung_vierzehn) : lot « tb-lohn », touche la paie → reste hors prod (règle paie intouchable) | — | COORD | 02:30 |
