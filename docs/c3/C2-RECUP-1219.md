@@ -1,4 +1,4 @@
-> **BESOIN COORD2 : décision d'application** — 2 migrations récupérées, jamais appliquées : `supabase/migrations/20261219630000_selbst_recht_1219.sql` et `20261219640000_selbst_eigene_1219.sql` (inverses dans `supabase/rollback/`). NACH de `vertretung-pglite.test.js` non touchée (décision COORD3).
+> **BESOIN COORD2 : décision d'application** — AUCUNE migration à appliquer dans ce lot (corrigé 14:55Z). Les 2 migrations récupérées (`20261219630000_selbst_recht_1219`, `20261219640000_selbst_eigene_1219`, + inverses) étaient des **doublons** : l'essai porte déjà les mêmes migrations sous `20261219650000_selbst_recht_1219` et `20261219660000_selbst_eigene_1219` (inverses compris ; l'inverse « eigene » est identique à l'octet, hors numéro ; « recht » : seule une ligne de commentaire d'ordre et les numéros de commentaire diffèrent, et l'essai a la version à jour). Numéro 640000 = déjà `v2_kein_40001` dans l'essai ; une renumérotation (libre : 695000) aurait appliqué deux fois la même règle. Les 4 fichiers sont donc retirés de la branche et gardés en `.txt` (`_retires/`). NACH de `vertretung-pglite.test.js` non touchée.
 
 # C2-RECUP-1219 — les 55 lignes « RÉCUPÉRER » (A-C2-RECUP, compte 3, ordre n°25)
 
@@ -79,3 +79,10 @@ Rangés dans `docs/c3/c2-recup-1219-versions/_retires/` (nom = chemin avec `__`)
 - **7 bancs ROUGES, hors train rouges** (la cause est dans le banc, pas affaiblie) : `empfehlung.test.js` (2 fiches §2bis non conformes), `lektion-libelle-1219` et `voreinstellung-1219` (libellé « Revision » : src de 403-relance-n2-1219c, À TRANCHER), `ma-optionen-1219` (MaHeute.jsx pas octet-égal), `langsam-daumen-1219-chromium` (cible pouce 2,25 rem < 2,75 : aucune preuve que l'essai l'ait voulu), `sicht-ma-delta`, `ma-panel-staging-trocken`.
 - **`c2-garde-hotes-1219`** : lit lui-même des chemins /lohn/i (ligne 58) ; rangé.
 Les 11 bancs PROUVÉS restent dans la branche.
+
+## Corrections COORD3 (14:48Z)
+- **Migrations** : voir en tête — doublons de 650000/660000 déjà dans l'essai, retirés (pas de renumérotation). Vérifié : numéros 20261219610000…693000 pris sur l'essai, toutes les branches distantes et `git log --all`.
+- **`recette-1218/ma-panel-staging.mjs` et `ma-panel-pruefung.mjs`** (outil staging) : en `.txt` sous `_retires/`, absents de la branche.
+- **`perf-0511/diagnose-register-projektion-lecteurs.test.jsx`** : remis à la version de l'essai ; ma version en `.txt`.
+- **`rang-aus-empreinte-1219.test.jsx` + `.json`** (empreinte sha256 figée, réécrite par `RANG_AUS_SCHREIBEN=1` = BASE déguisée) : remis à l'essai, ma version en `.txt` ; **NON PROUVÉ** (non converti : pas de « avant » calculé fourni).
+- Bancs PROUVÉS restants : 10 (rang-aus-empreinte en moins).
