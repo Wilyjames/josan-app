@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { BEISPIELE, BEISPIEL_NUMMER, beispielModell, istBeispiel } from "../../modules/projektierung/beispiel.js";
 
 const ROOT = process.cwd();
 const PAIE = /(^|\/)lohn[^/]*$|lohnsaetze|^src\/modules\/lohn\/|AbwesenheitenView\.jsx$|^src\/lib\/woche\.js$|vertretungQuelle\.js$|lohnPruefung\.js$/i;
@@ -154,5 +155,67 @@ describe("AUDIT-FACTICE · témoin : le banc voit un nouveau chemin factice", ()
     expect(faux).toEqual(["src/modules/neu/datenBeispiel.js"]);
     expect(NAME.test("src/modules/neu/datenBeispiel.js")).toBe(true);
     expect(MARK.test("// DONNÉES INVENTÉES")).toBe(true);
+  });
+});
+
+// ---- DÉCISIONS COORD 19.12 (docs/plan-1217/AUDIT-FACTICE.md §DÉCISIONS COORD)
+describe("AUDIT-FACTICE · décision V2 (ACCEPTÉ) : projektierung/beispiel.js reste étiqueté et en lecture seule", () => {
+  const PB = "src/modules/projektierung/components/ProjektierungBereich.jsx";
+  it("chaque exemple est reconnu comme exemple (istBeispiel), numéro XX0-00-0000n — jamais un numéro réel", () => {
+    expect(BEISPIELE.length).toBeGreaterThan(0);
+    for (const b of BEISPIELE) {
+      const m = beispielModell(b.id);
+      expect(istBeispiel(m), b.id).toBe(true);
+      expect(BEISPIEL_NUMMER.test(m.kopf.nummer), b.id).toBe(true);
+      expect(istBeispiel({ modell: m }), b.id).toBe(true);   // un dossier créé à partir de l'exemple
+    }
+    expect(istBeispiel({ nummer: "DB1-23-45678" })).toBe(false);
+  });
+  it("le préfixe « Beispiel · » devant le numéro, aux deux lignes de l'en-tête", () => {
+    const n = lies(PB).split("${istBeispiel(dossier) ? `${tt(\"Beispiel\")} · ` : \"\"}${dossier.nummer}").length - 1;
+    expect(n).toBe(2);
+  });
+  it("istBeispiel bloque Wochenplan et Melden (lecture seule)", () => {
+    const t = lies(PB);
+    for (const m of [
+      "if (!dossier || istBeispiel(dossier) || !akteur) return;",
+      "const darfMelden = Boolean(updateWeek) && Boolean(dossier) && !istBeispiel(dossier) && Boolean(akteur);",
+      "onWochenplan={updateWeek && !istBeispiel(dossier) ? wochenplanSchreiben : undefined} updateWeek={updateWeek && !istBeispiel(dossier) ? updateWeek : undefined}",
+      "updateWeek: updateWeek && !istBeispiel(dossier) ? updateWeek : undefined",
+      "nurLesen={gesperrt || istBeispiel(dossier)}",
+    ]) expect(t.includes(m), m).toBe(true);
+  });
+});
+
+describe("AUDIT-FACTICE · décision G2 : modi et szenarien restent absents/« aus » tant que leur lecture n'est pas réelle", () => {
+  const KEYS = ["concept:v2_ecran_modi_1218", "concept:v2_ecran_szenarien_1218"];
+  const V2Z = "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+  const echt = /datenWahl\(|EchtAnsicht|anschluss\/echt/.test(lies(V2Z));
+  it("aujourd'hui : V2Modi / V2Szenarien n'ont AUCUNE lecture réelle (copie seule)", () => {
+    expect(echt).toBe(false);
+  });
+  it("aucune migration ni source de l'app n'allume ces clés (tant que la lecture n'est pas réelle)", () => {
+    const dateien = [];
+    const lauf = (d) => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+      const p = `${d}/${e.name}`;
+      if (e.isDirectory()) { if (!/__tests__|__vorschau__|node_modules/.test(e.name)) lauf(p); }
+      else if (/\.(sql|js|jsx|mjs|json)$/.test(e.name) && !PAIE.test(p) && !/\.test\./.test(e.name)) dateien.push(p);
+    } };
+    lauf("supabase"); lauf("src");
+    const an = [];
+    for (const d of dateien) {
+      const t = lies(d);
+      for (const k of KEYS) {
+        const re = new RegExp(`["']${k}["']\\s*[:,]\\s*["']an["']|${k}["']?\\s*=>?\\s*["']an["']|'${k}'\\s*,\\s*'an'`);
+        if (re.test(t)) an.push(`${d} : ${k}`);
+      }
+    }
+    if (!echt) expect(an).toEqual([]);
+  });
+  it("témoin : le motif reconnaît un allumage", () => {
+    const k = KEYS[0];
+    const re = new RegExp(`["']${k}["']\\s*[:,]\\s*["']an["']`);
+    expect(re.test(`{"${k}": "an"}`)).toBe(true);
+    expect(re.test(`{"${k}": "aus"}`)).toBe(false);
   });
 });
