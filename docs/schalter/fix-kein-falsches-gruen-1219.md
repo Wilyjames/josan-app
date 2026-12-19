@@ -4,7 +4,7 @@
 aucune écriture, aucun réseau. **Empfehlung: an** (règle du Chef « rien d'inventé »). Lecteur pur : `src/lib/keinFalschesGruen1219.js`.
 Audit FAUX VERTS du 19.12.2026 (DOSSIER) sur la prod 1ec2cda549 ; même règle que `fix:kein_falscher_null_1213`.
 
-**Profil** : Geschäftsführung und Büro-Profile mit Tagesberichte (Teamansicht, DigZw premium: Ziele, Kalender, Berichte, Lernvorschläge), alle Konten mit Mitteilungen, Kraftstoff-Leitstand (Rückzahlungen), Mitarbeiter (Heute « Neu in Team », Kraftstoff « Meine Woche »), Einsatzplanung (Plan-Wirkung), Fuhrpark (Bedarf, Fahrzeugakte). Rechte unverändert, kein Lohn.
+**Profil** : Geschäftsführung und Büro-Profile mit Tagesberichte (Teamansicht, DigZw premium: Ziele, Kalender, Berichte, Lernvorschläge), alle Konten mit Mitteilungen, Kraftstoff-Leitstand (Rückzahlungen), Mitarbeiter (Heute « Neu in Team », Kraftstoff « Meine Woche »), Einsatzplanung (Plan-Wirkung), Fuhrpark (Bedarf, Fahrzeugakte), Zeiterfassung (Zwilling · Zeitbefund), LN-Management und Statistik (Erlös je Schicht). Rechte unverändert, kein Lohn.
 
 **Ce que fait la clé AN** (lignes complétées, aucune ligne ajoutée) :
 
@@ -21,6 +21,8 @@ Audit FAUX VERTS du 19.12.2026 (DOSSIER) sur la prod 1ec2cda549 ; même règle q
 | Plan-Wirkung · LV (`PlanWirkungBand.jsx`) | projets non lus → `[]` → « nicht berührt », « Keine LV-Position … betroffen » | « nicht gelesen », « Projekte nicht gelesen — LV-Wirkung nicht geprüft. » |
 | Fuhrpark · Wochenrückblick (`FahrzeugBedarf.jsx`) | Kraftstoff-Anfragen non lues → « 0,00 € » | « nicht gelesen » (« … » au chargement) |
 | Fuhrpark · Fahrzeugakte Journal (`FahrzeugAkte.jsx`) | journal illisible → « Journal (0) » | « Journal (—) » |
+| Zwilling · Zeitbefund (Zeiterfassung, `zwillingRegler/verhalten/PlanIstAbgleich.jsx`) | check-in ou LN non lus (ou en lecture) → « Keine Abweichung zwischen Plan, Präsenz und Ist-Zeit », « ✓ n Ist-Zeiten gesammelt freigeben », « n zur Freigabe bereit » | « Check-in oder Leistungsnachweis nicht gelesen », Freigabe fermée avec sa raison, chiffres « — », aucun ✓ |
+| LN · Erlös je Schicht (`ln/components/ErloesSchirm.jsx`) | registre non lu → « Kein Rechnungsausgang geladen — Register hochladen » ; Zuordnung non lue → toutes les Schichten « — keine — » ; Geldeingang 0 € | « Rechnungsausgang nicht gelesen. » ; « Erlös-Zuordnung nicht gelesen — keine Schicht wird als nicht zugeordnet gezeigt. » ; Geldeingang « nicht berechnet » |
 
 **Non corrigé ici** : la carte « Übersicht » du DigZw (`uebersichtLage`) est rendue par `DigZwLage.jsx`, qui importe la paie
 (fichier non ouvert) — signalé à COORD. De même `KraftstoffHeld` (lit `kraftstoff/hooks.js`, non ouvert).
@@ -30,6 +32,6 @@ Non vérifiables sans la paie (importent la paie, non ouverts) : `kettePremium/w
 **Rückweg** : clé absente ou ≠ « an » (« aus », « AN », « true », vide) → l'app d'hier à l'octet (banc ⑤ : `digzwLage.js`
 comparé à celui de 1ec2cda549 sur les mêmes entrées ; banc ⑦ : chaque fichier touché a le nombre de lignes de 1ec2cda549 et chaque ligne changée porte la clé ou sa valeur). Rien n'est écrit : après l'arrêt de la clé, rien ne reste.
 
-**Banc** : `src/modules/tagesbericht/__tests__/kein-falsches-gruen-1219.test.jsx` (UTC + Europe/Berlin).
+**Banc** : `src/modules/tagesbericht/__tests__/kein-falsches-gruen-1219.test.jsx` et `src/modules/zwillingRegler/__tests__/kein-falsches-gruen-zeitbefund-1219.test.jsx`, `src/modules/ln/__tests__/kein-falsches-gruen-erloes-1219.test.jsx` (UTC + Europe/Berlin).
 
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun écran de paie n'est touché.
