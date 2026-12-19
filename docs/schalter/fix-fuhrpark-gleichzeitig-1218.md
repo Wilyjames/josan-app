@@ -33,3 +33,10 @@ Un nombre se compare en valeur : 9,4 et 9.4 sont la même valeur, ce n'est pas u
 
 **Banc** : `src/modules/fuhrpark/__tests__/gleichzeitig-1218.test.jsx` (AUS = comme avant ; AN = question, choix,
 fusion, 9,4 / 9.4).
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — corrige une perte silencieuse (deux onglets : la dernière saisie écrasait l'autre sans un mot). La question montre les deux valeurs réellement saisies, rien d'inventé ; aucune migration, aucun droit changé, hors R3.
+**À allumer avec** : rien.
+**Rückweg** : `update public.app_config set value = value - 'fix:fuhrpark_gleichzeitig_1218' where key = 'read_from';` (le formulaire n'envoie plus `vorher`, l'app d'hier).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Fuhrpark et Unterkunft seulement ; ni paie ni projet.

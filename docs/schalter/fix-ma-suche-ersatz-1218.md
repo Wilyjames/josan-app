@@ -20,3 +20,10 @@ Ne s'allume que pour revenir à l'ancienne recherche.
 **Paie** : aucune.
 
 **Retour** : clé AUS (aucun état serveur).
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: aus** — clé de REPLI : AN remonte l'ancienne recherche `MaSearch` à la place de la palette `MaC2Suche` (prod d'aujourd'hui). L'allumer reviendrait en arrière sans défaut constaté. Elle sert seulement si la palette casse en prod : alors AN sans déploiement.
+**À allumer avec** : rien.
+**Rückweg** : clé absente = la palette d'aujourd'hui ; aucun état serveur.
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Recherche de Mitarbeiter (nom, disponibilité) ; ni paie ni projet.

@@ -57,3 +57,10 @@ la ville : `plan/p7-live.js#PL.seitPlatz`, `plan/p6-seite.js#PL.innenStart` ; au
   la semaine ; une lecture fraîche attend dans « Jetzt » ; rien n'est marqué « vu » hors « Jetzt ».
 - **AUS** : `appDaten.jsx` n'importe pas `seitHost.jsx` ; rien n'est lu, rien n'est posé ; `app.lesen` garde ses six lectures.
 - **Bancs de l'hôte** : `host/__tests__/seit-host-1218.test.jsx` (16) et `seit-browser-1218.test.js` (8, Chromium ; ⑦ ⑧ : rien ne se recouvre dans l'en-tête), UTC et Europe/Berlin.
+
+## Pose N — Empfehlung (DOSSIER, 19.12.2026, ordre COORD 08:38Z)
+
+**Empfehlung: an** — journal réel du Verlauf, par la porte existante `verlauf_seite`. Sans lecture : « Verlauf nicht gelesen », jamais « 0 Ereignisse ». Paie retirée ; une absence = « abwesend » sans motif ni nom ; noms de personne pour la Leitung seule ; hors R3.
+**À allumer avec** : rien d'obligatoire ; avec `planspiel:jumeau_live_1218` il suit le pouls, et les bâtiments ouvrent les Quartiere ou la Zentrale quand leurs clés sont AN. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
+**Rückweg** : `update public.app_config set value = value - 'planspiel:seit_blick_1218' where key = 'read_from';` (« zuletzt gesehen » reste dans le localStorage du poste, sans effet).
+**Lohn/Projekte : manuell, auf Wunsch des Chefs.** Domaines de paie (lohn*, zeitbefund, abschluss, …) jamais montrés.
