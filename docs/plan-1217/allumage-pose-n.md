@@ -8,7 +8,7 @@ coordination qui allume. Même forme que `allumage-pose-m.md`. Le script `script
 Notation : `:T_AN` = l'heure UTC de l'allumage de la clé, ex. `'2026-12-19 08:00:00+00'`. Toutes les clés ci-dessous sont
 **AUS tant qu'elles sont absentes** de `public.app_config` (`key = 'read_from'`).
 
-**Toutes les clés retenues sont CLIENT SEULEMENT** : aucune migration, aucune fonction SQL ne les lit, aucune écriture en base.
+**Les clés retenues sont CLIENT SEULEMENT, sauf 11.7 et 14.12 à 14.15** (migration, voir leur section) : pour les autres, aucune migration, aucune fonction SQL ne les lit, aucune écriture en base.
 Le contrôle SQL d'une clé est donc toujours le même : la clé et ses prérequis valent ce qu'il faut (bloc 0), et rien d'autre ne
 change au serveur. L'effet se constate à l'écran.
 
@@ -52,7 +52,9 @@ change au serveur. L'effet se constate à l'écran.
 | 13.1 | `concept:v2_audit_04_05_1219` | client | au moins un écran V2 allumé (Lage, Wochenplan, Dossier, Vergleich, Krise, Stadt) ; sinon sans effet visible |
 | 13.2 | `concept:v2_ressourcen_1219` | client | `concept:v2_ecran_krise_1217` (pose l reste B.8 a), sur la copie |
 | 13.3 | `concept:v2_audit_10_4_1219` | client | `concept:v2_ecran_mz_1217` (pose l reste B.9) |
-| 13.4 | `concept:v2_wahrheit06_1219` | client | `concept:v2_ecran_tafel_1219` **et** `concept:v2_chiffres_1219` — **dans aucun document d'allumage** : sans eux, sans effet visible |
+| 13.3a | `concept:v2_chiffres_1219` | client | — (moteurs) ; avant 13.3b et 13.4 |
+| 13.3b | `concept:v2_ecran_tafel_1219` | client | 13.3a et `concept:v2_ecran_lage_1217` |
+| 13.4 | `concept:v2_wahrheit06_1219` | client | `concept:v2_ecran_tafel_1219` (13.3b) **et** `concept:v2_chiffres_1219` (13.3a) : sans elles, sans effet visible |
 | 13.5 | `concept:v2_versprechen_1219` | client | — · moteur sans écran : **aucun effet visible** |
 | 13.6 | `concept:v2_bildschirme_1219` | client | — · moteur sans écran : **aucun effet visible** |
 | 13.7 | `concept:v2_antwort_1219` | client | — · moteur sans écran : **aucun effet visible** |
@@ -60,6 +62,21 @@ change au serveur. L'effet se constate à l'écran.
 | 13.9 | `concept:v2_audit11_1219` | client | — · moteur sans écran : **aucun effet visible** |
 | 13.10 | `concept:v2_arbeit_1219` | client | — · moteur sans écran : **aucun effet visible** |
 | 13.11 | `concept:v2_audit_terrain_1218` | client | — · **Ne PAS allumer** : sa fiche ne recommande pas l'allumage |
+| 14.1 | `concept:v2_zeit_genau_1219` | client | — (moteur) |
+| 14.2 | `concept:v2_ecran_zeit_1219` | client | 14.1 et `concept:v2_ecran_wochenplan_1217` |
+| 14.3 | `concept:v2_zeit_audit13_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 14.4 | `concept:v2_messen_1219` | client | — (moteur) |
+| 14.5 | `concept:v2_niveau4_1219` | client | — (moteur) |
+| 14.6 | `concept:v2_ecran_nutzen_1219` | client | 14.4, 14.5 et `concept:v2_pilot_1219` |
+| 14.7 | `concept:v2_vergleich_1219` | client | — ; effet seulement avec § 8 |
+| 14.8 | `concept:v2_audit_14_15_1219` | client | — · moteur sans écran : **aucun effet visible** |
+| 14.9 | `concept:v2_signal_zyklus_1219` | client | `concept:v2_signal_zustaende_1218` ; BESOIN COMPTE 1 non posé : **aucun effet visible** |
+| 14.10 | `concept:v2_events_factures_1219` | client | — · sans importeur : **aucun effet visible** |
+| 14.11 | `concept:v2_signal_eintraege_1219` | client | — |
+| 14.12 | `v2audit:g7_vorpruefung_1218` | **client + serveur** (migration `20261218540200`) | `concept:v2_dossier_1218` ; migration posée |
+| 14.13 | `v2audit:k1_zweiter_1218` | **client + serveur** (migration `20261218550000`) | `concept:v2_dossier_1218` ; migration posée |
+| 14.14 | `fix:v2_dossier_zwei_tabs_1218` | **client + serveur** (migration `20261218590000`) | `concept:v2_dossier_1218` ; migration posée |
+| 14.15 | `zwilling:chat_ereignis_1219` | **client + serveur** (migration `20261219503600`) | migration posée ; clé ajoutée à ETAT-CIBLE.json (manque dans la pose n) |
 
 Pourquoi cet ordre :
 - **1 à 3** complètent la Lage, qui doit déjà être allumée (pose l reste, B.2/B.3). Ce sont des affichages en lecture seule.
@@ -78,10 +95,14 @@ Pourquoi cet ordre :
 - **12** (`perf:start_schlank_1218`, VITESSE 3) : sans lien avec les autres ; elle ne fait que retarder ce qui n'est pas à
   l'écran au démarrage.
 
-- **13** : les 11 clés des audits du compte 2 (AUDIT-FINAL-V2, constat T6). D'abord les 4 qui ont un écran, puis les 6 moteurs
-  sans écran, qu'on peut allumer sans risque mais sans preuve visible (comme 6 et 7). La 13.11 n'est pas allumée.
+- **13** : les clés des audits du compte 2 (AUDIT-FINAL-V2, constat T6). D'abord celles qui ont un écran (13.1 à 13.4, avec
+  13.3a et 13.3b, chiffres et Tafel, avant 13.4). Les 6 moteurs sans écran (13.5 à 13.10) **en dernier**, après le § 14
+  (décision COORD 00:51 : tout doit être réglé pour marcher seul, sauf la paie et les projets). La 13.11 n'est pas allumée.
 
-**Une seule clé avec serveur : 11.7** (`concept:v2_zwilling_echt_1218`, EN ATTENTE). Aucune clé de paie ni de projet : la seule
+- **14** : les corrections que DOSSIER a trouvées hors de tout allumage (A12, A19, A28). Client d'abord (14.1 à 14.11), puis
+  les quatre avec migration (14.12 à 14.15). Celles sans « Empfehlung » ou hors de la pose n attendent (§ E).
+
+**Clés avec serveur : 11.7** (`concept:v2_zwilling_echt_1218`, EN ATTENTE) **et 14.12 à 14.15** (migration posée d'abord par COORD). Aucune clé de paie ni de projet : la seule
 qui touche des prix et des projets est exclue (§ E). Les € de 11.5 et 11.6 sont les prix d'exemple « Testdaten » de l'exercice,
 montrés aux seuls profils Geld (11.1).
 
@@ -760,8 +781,8 @@ Chaque fonction reprend le chemin d'hier au prochain rendu ou au prochain démar
 sont **client seulement** : aucune migration, rien n'est écrit, aucune paie. Avec la clé AUS, l'app est identique à l'octet ; chaque
 fiche nomme son banc.
 
-**Ordre** : 13.1 à 13.4 (avec écran, chacune après son écran hôte), puis 13.5 à 13.10 (moteurs sans écran, dans n'importe quel
-ordre). La 13.11 n'est pas allumée.
+**Ordre** : 13.1 à 13.4 (avec écran, chacune après son écran hôte ; 13.3a puis 13.3b avant 13.4), puis le § 14, puis **en
+dernier** 13.5 à 13.10 (moteurs sans écran, dans n'importe quel ordre ; COORD 00:51). La 13.11 n'est pas allumée.
 
 ### 13.1 `concept:v2_audit_04_05_1219` (client seulement)
 
@@ -843,9 +864,61 @@ Banc : `src/modules/v2/ansicht/mz/__tests__/mz-audit104-1218.test.jsx`.
 update public.app_config set value = value - 'concept:v2_audit_10_4_1219' where key = 'read_from';
 ```
 
+### 13.3a `concept:v2_chiffres_1219` (client seulement ; avant 13.3b et 13.4)
+
+**Prérequis** : — (moteurs purs).
+
+**Ce qui change** : les moteurs de la vérité des chiffres (concept 6.2, 6.3, 6.4, 6.7) : `modell/tafel64.js`, `modell/achsen62.js`, `zeit/zahlen.js`, `dossier/segmente.js`. Aucun écran ne les appelle sans 13.3b. Rien n'est écrit ; aucun salaire (les coûts sont ceux des variantes).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_chiffres_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_chiffres_1219 absente ; après : « an »
+```
+
+**À constater** : rien seule ; elle sert 13.3b et 13.4.
+
+Banc : `src/modules/v2/modell/__tests__/chiffres-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_chiffres_1219' where key = 'read_from';
+```
+
+### 13.3b `concept:v2_ecran_tafel_1219` (client seulement ; après 13.3a, avant 13.4)
+
+**Prérequis** : `concept:v2_chiffres_1219` (13.3a) et `concept:v2_ecran_lage_1217` (pose l reste B.2 : l'écran se monte sous la Lage).
+
+**Ce qui change** : `ansicht/tafel/` : sous la Lage, le tableau de bord aux dénominateurs (concept 6.4) et les deux axes (6.2). Lecture seule ; une des deux clés absente → l'hôte est rendu tel quel.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ecran_tafel_1219', 'concept:v2_chiffres_1219', 'concept:v2_ecran_lage_1217']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_ecran_tafel_1219 absente ; après : « an »
+```
+
+**À constater** : sous la Lage V2, la Tafel avec ses dénominateurs (« ohne Bezug » quand le besoin manque, jamais 0). Lage éteinte : rien.
+
+Banc : `src/modules/v2/ansicht/tafel/__tests__/tafel-1219.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ecran_tafel_1219' where key = 'read_from';
+```
+
 ### 13.4 `concept:v2_wahrheit06_1219` (client seulement)
 
-**Prérequis** : `concept:v2_ecran_tafel_1219` **et** `concept:v2_chiffres_1219` — **dans aucun document d'allumage** : sans eux, sans effet visible.
+**Prérequis** : `concept:v2_ecran_tafel_1219` (13.3b) **et** `concept:v2_chiffres_1219` (13.3a) : sans eux, sans effet visible.
 
 **Ce qui change** : dans la table des chiffres (`V2Tafel.jsx`) : la ligne Bedarfsdeckung ajoute « fehlende Deckung: N Std. » (A06-3). Les autres corrections du chapitre 06 (`messwertVoll62`, `gewinnMarginalVoll`, `verlustMitKorrekturen`) n'ont aucun appelant.
 
@@ -1039,6 +1112,438 @@ select coalesce(c.value ->> 'concept:v2_audit_terrain_1218', '(absente = AUS)') 
 update public.app_config set value = value - 'concept:v2_audit_terrain_1218' where key = 'read_from';
 ```
 
+## 14. Les clés de correction hors de tout allumage (A12, A19, A28 de CORRECTIONS-AUDIT.md)
+
+**Source** : ordres COORD 00:55–00:57 (DOSSIER T6 et T3-2, AUDIT-FINAL-V2-12-20.md). Fiches lues sur `reprise/pose-1218-n-essai`
+@e1a1bffb40. Retenues : celles qui sont dans la pose n **et** dont la fiche dit « Empfehlung: an » (14.1 à 14.15). Les autres
+attendent, avec leur raison, au § E (fin du tableau). Aucune ne touche la paie ni les projets.
+
+**Ordre** : 14.1 à 14.11 (client seulement ; chaque écran après ses moteurs : 14.1 → 14.2, 14.4 et 14.5 → 14.6), puis 14.12 à
+14.15 (client + serveur : la migration d'abord, par COORD ; 14.15 après la correction d'ETAT-CIBLE). Les moteurs sans effet
+visible (14.3, 14.8, 14.9, 14.10) se vérifient par leur banc seulement.
+
+### 14.1 `concept:v2_zeit_genau_1219` (client seulement ; moteur)
+
+**Prérequis** : —.
+
+**Ce qui change** : `zeit/genau.js` : Bezugszeit, les quatre dates d'un fait, fiabilité des sources, prévision juste. Fonctions pures ; aucun fichier de l'app ne les importe sans 14.2.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_zeit_genau_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_zeit_genau_1219 absente ; après : « an »
+```
+
+**À constater** : rien seule ; elle sert 14.2.
+
+Banc : `src/modules/v2/zeit/__tests__/zeit-genau-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_zeit_genau_1219' where key = 'read_from';
+```
+
+### 14.2 `concept:v2_ecran_zeit_1219` (client seulement ; après 14.1)
+
+**Prérequis** : `concept:v2_zeit_genau_1219` (14.1) et l'hôte `concept:v2_ecran_wochenplan_1217` (pose l reste B.4).
+
+**Ce qui change** : `ansicht/zeit/V2ZeitBand.jsx` : dans la bande Wochenplan V2, la Bezugszeit permanente, les quatre dates d'un fait et la prévision juste. Une des deux clés absente → l'élément de l'hôte tel quel.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ecran_zeit_1219', 'concept:v2_zeit_genau_1219', 'concept:v2_ecran_wochenplan_1217']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_ecran_zeit_1219 absente ; après : « an »
+```
+
+**À constater** : dans le Wochenplan V2, la bande « Zeit ». Wochenplan V2 éteint : rien. (Texte « (Europe/Berlin) » à corriger : n°72, lot LANGUE de C.)
+
+Banc : `src/modules/v2/ansicht/zeit/__tests__/ecran-zeit-1219.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ecran_zeit_1219' where key = 'read_from';
+```
+
+### 14.3 `concept:v2_zeit_audit13_1219` (client seulement ; moteur sans écran)
+
+**Prérequis** : — (complète 14.1).
+
+**Ce qui change** : `zeit/audit13.js` : Zeitschnitt de la liste (13.1), suites de l'état des sources (13.3), erreur de prévision par horizon (13.4). Aucun fichier de l'app n'importe `audit13.js` : **aucun effet visible**.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_zeit_audit13_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_zeit_audit13_1219 absente ; après : « an »
+```
+
+**À constater** : rien.
+
+Banc : `src/modules/v2/zeit/__tests__/zeit-audit13-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_zeit_audit13_1219' where key = 'read_from';
+```
+
+### 14.4 `concept:v2_messen_1219` (client seulement ; moteur)
+
+**Prérequis** : —.
+
+**Ce qui change** : `messen/` : l'intérêt pour Josan (concept 18.6) ; sans fait lu, chaque indicateur reste « nicht gemessen ». Rien n'est écrit.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_messen_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_messen_1219 absente ; après : « an »
+```
+
+**À constater** : rien seule ; elle sert 14.6.
+
+Banc : `src/modules/v2/messen/__tests__/nutzen-18-6.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_messen_1219' where key = 'read_from';
+```
+
+### 14.5 `concept:v2_niveau4_1219` (client seulement ; moteur)
+
+**Prérequis** : —.
+
+**Ce qui change** : `autonomie/niveau4.js`, `ausfuehrung/nachweis.js` : le niveau 4 observé par famille (14.5) et la preuve de chaque ligne (14.7). Aucun écran ne les importe sans 14.6 ; l'étape de paie ou d'argent n'a que son titre.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_niveau4_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_niveau4_1219 absente ; après : « an »
+```
+
+**À constater** : rien seule ; elle sert 14.6.
+
+Banc : `src/modules/v2/autonomie/__tests__/niveau4-1219.test.js`, `src/modules/v2/ausfuehrung/__tests__/nachweis-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_niveau4_1219' where key = 'read_from';
+```
+
+### 14.6 `concept:v2_ecran_nutzen_1219` (client seulement ; après 14.4 et 14.5)
+
+**Prérequis** : `concept:v2_pilot_1219` (l'écran « Pilot », hôte), `concept:v2_messen_1219` (14.4), `concept:v2_niveau4_1219` (14.5).
+
+**Ce qui change** : dans l'écran Pilot de la Geschäftsführung : les cartes « Nutzen für Josan » (18.6) et « Stufe 4 je Familie » (14.5). Profil autre que chefin/master, ou une clé absente → l'hôte tel quel.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_ecran_nutzen_1219', 'concept:v2_pilot_1219', 'concept:v2_messen_1219', 'concept:v2_niveau4_1219']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_ecran_nutzen_1219 absente ; après : « an »
+```
+
+**À constater** : dans Pilot (GF), les deux cartes ; sans lecteur réel, « nicht gemessen » / « nicht gelesen ». Pilot éteint : rien.
+
+Banc : `src/modules/v2/ansicht/nutzen/__tests__/ecran-nutzen-1219.test.jsx`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_ecran_nutzen_1219' where key = 'read_from';
+```
+
+### 14.7 `concept:v2_vergleich_1219` (client seulement ; moteur)
+
+**Prérequis** : —.
+
+**Ce qui change** : `vergleich/` : comparaison V1 ↔ V2 sur la même population, registre des différences (R11, concept 17.3/17.4). Lecture seule ; seul `ansicht/pilotprofil/ProfilPilot.jsx` l'importe (sous `concept:v2_pilot_profil_1219`, § 8).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_vergleich_1219', 'concept:v2_pilot_profil_1219']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_vergleich_1219 absente ; après : « an »
+```
+
+**À constater** : seulement avec § 8 allumée.
+
+Banc : `src/modules/v2/vergleich/__tests__/vergleich-r11-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_vergleich_1219' where key = 'read_from';
+```
+
+### 14.8 `concept:v2_audit_14_15_1219` (client seulement ; moteur sans écran)
+
+**Prérequis** : —.
+
+**Ce qui change** : variante recalculée = nouvelle version chaînée (14.2), alternative concrète à un conflit de réservation (14.3), cadre en six lignes de chaque réponse (15.3). Aucun `index.js` ne ré-exporte ces ajouts : **aucun effet visible**.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_audit_14_15_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_audit_14_15_1219 absente ; après : « an »
+```
+
+**À constater** : rien.
+
+Banc : `src/modules/v2/dossier/__tests__/audit-14-15-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_audit_14_15_1219' where key = 'read_from';
+```
+
+### 14.9 `concept:v2_signal_zyklus_1219` (client seulement ; moteur)
+
+**Prérequis** : `concept:v2_signal_zustaende_1218` (« an » en prod au relevé 00:50).
+
+**Ce qui change** : `propagation/zyklus.js` : la trace d'exécution complète le cycle d'un signal (« ausgeführt », « Ergebnis geprüft »). Son BESOIN COMPTE 1 (brancher `markenAusSpuren` dans le lecteur des marques) **n'est pas posé** : aucun fichier n'importe `zyklus.js` → **aucun effet visible**.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_signal_zyklus_1219', 'concept:v2_signal_zustaende_1218']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_signal_zyklus_1219 absente ; après : « an »
+```
+
+**À constater** : rien tant que le BESOIN COMPTE 1 manque.
+
+Banc : `src/modules/v2/propagation/__tests__/zyklus-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_signal_zyklus_1219' where key = 'read_from';
+```
+
+### 14.10 `concept:v2_events_factures_1219` (client seulement ; moteur)
+
+**Prérequis** : —.
+
+**Ce qui change** : `propagation/geldAuftrag.js` : lecture (SELECT seul) des événements « Rechnung » et « Auftrag geändert » (§12.1), sans montant, profils Geld seulement pour Rechnung. Aucun fichier de l'app ne l'importe → **aucun effet visible** (audit 12-16 : « sans importeur »).
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_events_factures_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_events_factures_1219 absente ; après : « an »
+```
+
+**À constater** : rien.
+
+Banc : `src/modules/v2/propagation/__tests__/events-factures-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_events_factures_1219' where key = 'read_from';
+```
+
+### 14.11 `concept:v2_signal_eintraege_1219` (client seulement)
+
+**Prérequis** : —.
+
+**Ce qui change** : les quatre entrées de signal V2 (`lektion_revision`, `v2_falsch_bereit`, `v2_nachweis_neu_pruefen`, `team_posten_ohne_loesung`), importées dans `signale1216/signalPlan.js` (BESOIN COMPTE 1 posé dans la pose n). Côté serveur, aucune ligne `signale_v2_plan` : pas de cloche serveur.
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['concept:v2_signal_eintraege_1219']) as k
+where c.key = 'read_from';
+-- attendu : rien d'autre à vérifier ; avant : v2_signal_eintraege_1219 absente ; après : « an »
+```
+
+**À constater** : dans le plan des signaux, les quatre types ; aucune paie, aucun projet.
+
+Banc : `src/modules/v2/propagation/__tests__/signal-eintraege-1219.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'concept:v2_signal_eintraege_1219' where key = 'read_from';
+```
+
+### 14.12 `v2audit:g7_vorpruefung_1218` (client + serveur)
+
+**Prérequis** : `concept:v2_dossier_1218` (pose m) ; migration posée (ci-dessous).
+
+**Ce qui change** : juste avant d'exécuter un dossier, les sources du diagnostic sont relues ; une source changée ou non lue → « neu prüfen », nouvelle Freigabe, aucun ordre. Le serveur refuse `zwilling_entscheidung_entscheiden` sans relecture valide de moins de 15 Minuten.
+
+**Serveur** : migration `supabase/migrations/20261218540200_v2_dossier_vorpruefung.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261218540200_v2_dossier_vorpruefung_inverse.sql`. Contrôle :
+
+```sql
+select proname from pg_proc where proname = 'v2_dossier_vorpruefung_an';
+-- attendu : 1 ligne (migration posée) ; sinon NE PAS allumer
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['v2audit:g7_vorpruefung_1218', 'concept:v2_dossier_1218']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : g7_vorpruefung_1218 absente ; après : « an »
+```
+
+**À constater** : dans un dossier stocké, « Seit der Diagnose geändert: … Neue Freigabe nötig. » quand une source a changé.
+
+Banc : `src/modules/v2/dossier/__tests__/g7-vorpruefung.test.js`, `g7-vorpruefung-pglite.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'v2audit:g7_vorpruefung_1218' where key = 'read_from';
+```
+
+L'inverse SQL n'est utile que pour retirer la migration ; la table `zwilling_entscheidung_vorpruefungen` reste (nie löschen).
+
+### 14.13 `v2audit:k1_zweiter_1218` (client + serveur)
+
+**Prérequis** : `concept:v2_dossier_1218` (pose m) ; migration posée (ci-dessous).
+
+**Ce qui change** : une seconde personne responsable par dossier de décision (AUDIT §17 K1) : `zwilling_entscheidungen_meine()` rend aussi les dossiers dont je suis le second. **Aucun écran** (le bouton viendra avec l'écran des dossiers).
+
+**Serveur** : migration `supabase/migrations/20261218550000_v2_dossier_zweiter.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261218550000_v2_dossier_zweiter_inverse.sql`. Contrôle :
+
+```sql
+select proname from pg_proc where proname = 'v2_dossier_zweiter_an';
+-- attendu : 1 ligne (migration posée) ; sinon NE PAS allumer
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['v2audit:k1_zweiter_1218', 'concept:v2_dossier_1218']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : k1_zweiter_1218 absente ; après : « an »
+```
+
+**À constater** : rien à l'écran ; le RPC répond au lieu de 55000.
+
+Banc : `src/modules/v2/dossier/__tests__/k1-zweiter.test.js`, `k1-zweiter-pglite.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'v2audit:k1_zweiter_1218' where key = 'read_from';
+```
+
+### 14.14 `fix:v2_dossier_zwei_tabs_1218` (client + serveur)
+
+**Prérequis** : `concept:v2_dossier_1218` (pose m) ; migration posée (ci-dessous).
+
+**Ce qui change** : deux onglets ouverts sur le même dossier R6 : un seul choix passe ; l'ordre en double est retiré par le Nein de la Vernetzung (motif « Entscheidung inzwischen … »).
+
+**Serveur** : migration `supabase/migrations/20261218590000_v2_dossier_zwei_tabs.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261218590000_v2_dossier_zwei_tabs_inverse.sql`. Contrôle :
+
+```sql
+select proname from pg_proc where proname = 'v2_dossier_zwei_tabs_an';
+-- attendu : 1 ligne (migration posée) ; sinon NE PAS allumer
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['fix:v2_dossier_zwei_tabs_1218', 'concept:v2_dossier_1218']) as k
+where c.key = 'read_from';
+-- attendu : les prérequis « an » ; avant : v2_dossier_zwei_tabs_1218 absente ; après : « an »
+```
+
+**À constater** : rien tant qu'un seul onglet décide.
+
+Banc : `src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js`, `src/modules/v2/dossier/__tests__/zwei-tabs-1218.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'fix:v2_dossier_zwei_tabs_1218' where key = 'read_from';
+```
+
+### 14.15 `zwilling:chat_ereignis_1219` (client + serveur ; après la correction d'ETAT-CIBLE)
+
+**Prérequis** : migration posée (ci-dessous) ; **et** la clé ajoutée à `docs/schalter/ETAT-CIBLE.json` (elle y manque dans la pose n `e1a1bffb40` : banc t12 rouge, AUDIT-FINAL-V2-12-20 12-24 — à corriger par le propriétaire, compte 2).
+
+**Ce qui change** : un message « problem » du Baustellen-Chat devient **un** fait `ereignis:chat_problem:baustelle:<hachage>` par Baustelle et par jour, par la porte existante `zwilling_ereignis_melden`. Jamais le texte du message. Monté dans `hooks/useC2Quellen.js`.
+
+**Serveur** : migration `supabase/migrations/20261219503600_v2_chat_ereignis.sql` posée **avant** la clé (COORD), inverse `supabase/rollback/20261219503600_v2_chat_ereignis_inverse.sql`. Contrôle :
+
+```sql
+select proname from pg_proc where proname = 'zwilling_chat_ereignis_an';
+-- attendu : 1 ligne (migration posée) ; sinon NE PAS allumer
+```
+
+**Contrôle avant / après** :
+
+```sql
+select k, coalesce(c.value ->> k, '(absente = AUS)') as wert
+from public.app_config c,
+     unnest(array['zwilling:chat_ereignis_1219']) as k
+where c.key = 'read_from';
+-- attendu : migration posée ; avant : chat_ereignis_1219 absente ; après : « an »
+```
+
+**À constater** : pour Einsatzleiter et Projektmanager, le fait « Problem im Baustellen-Chat · TT.MM.JJJJ — Lage vor Ort klären ». Sans Schicht sûre : rien.
+
+Banc : `src/modules/v2/kanal/__tests__/chat-ereignis-1219.test.jsx`, `chat-ereignis-503600-pglite.test.js`.
+
+**Retour** :
+
+```sql
+update public.app_config set value = value - 'zwilling:chat_ereignis_1219' where key = 'read_from';
+```
+
+Les faits déjà écrits restent (rien n'est effacé).
+
 ---
 
 ## E. Clés exclues ou sans clé
@@ -1047,6 +1552,15 @@ update public.app_config set value = value - 'concept:v2_audit_terrain_1218' whe
 |-----|----------|
 | `concept:v2_audit_18_20_1219` (c2 54ec806598) | **Prix et projets**. Elle ouvre le total simulé d'un séjour (nuits × personnes × prix par nuit, en €) et compte le périmètre des projets dans le bilan. La règle de ce lot est « aucune clé paie/projets ». Elle n'a de toute façon aucun écran et aucun lecteur réel (« nicht gemessen » partout). À décider par la Geschäftsführung avec le Geld. |
 | `vernetzung:wirkung_lohn_1217` (rappel) | paie : reste AUS (`allumage-pose-l-reste.md`) |
+| `concept:v2_audit16_1218` | **attend** : fiche sans « Empfehlung » (client seulement, `anschluss/audit16.js`). |
+| `perf:lauf_worker_1218` | **attend** : fiche sans « Empfehlung » ; elle donne pourtant l'allumage et le retour (`'an'` / `'aus'`, aucune migration). À trancher par COORD. |
+| `concept:v2_neuberechnen_1219` | **attend** : aucune fiche dans `docs/schalter` ; la clé n'existe que dans une entrée de `signale1216/signalPlan.js` (l. 365). |
+| `concept:v2_terrain_l1_1218` | **attend** : fiche sans « Empfehlung » (V2-TERRAIN, client). |
+| `concept:v2_ereignisse_r10_1218` (R10), `concept:v2_befund_l2_1218` (L2), `concept:v2_erinnerung_sofort_1218` (L3) | **attend** : la raison d'`allumage-pose-m.md` l. 24 tient toujours — aucune des trois fiches n'a d'« Empfehlung » à e1a1bffb40. S'y ajoutent : L3 retire le rappel même quand la réponse porte sur une version dépassée (AUDIT-FINAL-V2-12-20, ERREUR 12-33) ; R10 et L2 ne voient aucun verdict véhicule/matériel, le flux réel forçant `domaene: "personal"` (12-07, 12-09). Serveur : migrations `20261218500000`, `20261218525000`, `20261218520000`. |
+| `fix:selbst_rueckgaengig_1218`, `fix:vernetzung_rueckgaengig_1218` | **attend** : fiches sans « Empfehlung » (RACCORD) ; avec migration (`zwilling_selbststaendigkeit_zuruecknehmen`, `20261218581000`). |
+| `concept:v2_audit_12_1219` | **attend** : pas dans la pose n (`reprise/c2-audit-12-1219` 2dec4196a6, constat T7). |
+| `concept:v2_nutzen_1219` (nom de la liste T6) | **sans clé** : aucune clé de ce nom dans la pose n ; l'écran « Nutzen » est `concept:v2_ecran_nutzen_1219` (14.6). |
+| `concept:v2_audit_terrain_1218` | voir 13.11 : reste éteinte (COORD 00:51, question posée au compte 2). |
 
 Deux demandes n'ont pas donné de clé :
 - **DOSSIER G1–G6 (e7277e3c01)** : ce commit ajoute un banc de cohérence pour G1, G2, G4 et G5 (« aucun moteur recâblé ») et 3
