@@ -1,0 +1,130 @@
+{
+ "aus-einsatzleiter-ohne": [
+  "bae83745da09bb395b3e0bfb64ca87d8f4ce741f03eda598be93785b1b57b0e8",
+  14347
+ ],
+ "aus-einsatzleiter-fall": [
+  "bae83745da09bb395b3e0bfb64ca87d8f4ce741f03eda598be93785b1b57b0e8",
+  14347
+ ],
+ "aus-einsatzleiter-dossier": [
+  "bae83745da09bb395b3e0bfb64ca87d8f4ce741f03eda598be93785b1b57b0e8",
+  14347
+ ],
+ "aus-einsatzleiter-beide": [
+  "bae83745da09bb395b3e0bfb64ca87d8f4ce741f03eda598be93785b1b57b0e8",
+  14347
+ ],
+ "aus-geschaeftsfuehrung-ohne": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-geschaeftsfuehrung-fall": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-geschaeftsfuehrung-dossier": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-geschaeftsfuehrung-beide": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-disponent-ohne": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-disponent-fall": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-disponent-dossier": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-disponent-beide": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-mitarbeiter-ohne": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-mitarbeiter-fall": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-mitarbeiter-dossier": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "aus-mitarbeiter-beide": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-einsatzleiter-ohne": [
+  "bae83745da09bb395b3e0bfb64ca87d8f4ce741f03eda598be93785b1b57b0e8",
+  14347
+ ],
+ "an-einsatzleiter-fall": [
+  "a5a6da41f0218049cdf61f5d28f04bd464513c01a1a36f691329887932789076",
+  22610
+ ],
+ "an-einsatzleiter-dossier": [
+  "bae83745da09bb395b3e0bfb64ca87d8f4ce741f03eda598be93785b1b57b0e8",
+  14347
+ ],
+ "an-einsatzleiter-beide": [
+  "a5a6da41f0218049cdf61f5d28f04bd464513c01a1a36f691329887932789076",
+  22610
+ ],
+ "an-geschaeftsfuehrung-ohne": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-geschaeftsfuehrung-fall": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-geschaeftsfuehrung-dossier": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-geschaeftsfuehrung-beide": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-disponent-ohne": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-disponent-fall": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-disponent-dossier": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-disponent-beide": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-mitarbeiter-ohne": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-mitarbeiter-fall": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-mitarbeiter-dossier": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ],
+ "an-mitarbeiter-beide": [
+  "2d71cb9d41d906666bd4de67d0b6429d3a57b72ecd90514c1b32a45985edc599",
+  9825
+ ]
+}
