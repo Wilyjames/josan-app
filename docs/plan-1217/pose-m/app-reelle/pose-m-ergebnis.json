@@ -1,0 +1,164 @@
+{
+  "name": "pose-m",
+  "faelle": [
+    {
+      "id": "konten-390",
+      "schritte": [
+        {
+          "profil": "master",
+          "gewaehlt": "Administrator",
+          "kontoOffen": true,
+          "block": true,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 1
+        },
+        {
+          "profil": "chefin",
+          "gewaehlt": "Geschäftsführung\nvoller Zugriff (wie Master)",
+          "kontoOffen": true,
+          "block": true,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 1
+        },
+        {
+          "profil": "qm",
+          "gewaehlt": "Qualitätsmanagement\nQM-Übersicht · Baustellen-Postfach · Aud",
+          "kontoOffen": true,
+          "block": true,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 1
+        },
+        {
+          "profil": "einsatzleiter",
+          "gewaehlt": "Einsatzleitung\nCockpit · Planung · Bilanz · Unterkunft & Fah",
+          "kontoOffen": true,
+          "block": false,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 0
+        }
+      ],
+      "pageerror": [],
+      "ok": true
+    },
+    {
+      "id": "personalakte-390",
+      "schritte": [
+        {
+          "menueDokumente": true
+        },
+        {
+          "personA": true
+        },
+        {
+          "pieceSichtbar": true
+        },
+        {
+          "stift": true
+        },
+        {
+          "formularOffenBeiA": true
+        },
+        {
+          "personB": true
+        },
+        {
+          "formularOffenBeiB": false
+        },
+        {
+          "speichernSichtbarBeiB": false
+        },
+        {
+          "schreibungenNachWechsel": 0,
+          "dokVonAbeiB": 0
+        }
+      ],
+      "ok": true,
+      "pageerror": []
+    },
+    {
+      "id": "konten-1280",
+      "schritte": [
+        {
+          "profil": "master",
+          "gewaehlt": "Administrator",
+          "kontoOffen": true,
+          "block": true,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 1
+        },
+        {
+          "profil": "chefin",
+          "gewaehlt": "Geschäftsführung\nvoller Zugriff (wie Master)",
+          "kontoOffen": true,
+          "block": true,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 1
+        },
+        {
+          "profil": "qm",
+          "gewaehlt": "Qualitätsmanagement\nQM-Übersicht · Baustellen-Postfach · Aud",
+          "kontoOffen": true,
+          "block": true,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 1
+        },
+        {
+          "profil": "einsatzleiter",
+          "gewaehlt": "Einsatzleitung\nCockpit · Planung · Bilanz · Unterkunft & Fah",
+          "kontoOffen": true,
+          "block": false,
+          "laedt": false,
+          "liste": true,
+          "listAufrufe": 0
+        }
+      ],
+      "pageerror": [],
+      "ok": true
+    },
+    {
+      "id": "personalakte-1280",
+      "schritte": [
+        {
+          "menueDokumente": true
+        },
+        {
+          "personA": true
+        },
+        {
+          "pieceSichtbar": true
+        },
+        {
+          "stift": true
+        },
+        {
+          "formularOffenBeiA": true
+        },
+        {
+          "personB": true
+        },
+        {
+          "formularOffenBeiB": false
+        },
+        {
+          "speichernSichtbarBeiB": false
+        },
+        {
+          "schreibungenNachWechsel": 0,
+          "dokVonAbeiB": 0
+        }
+      ],
+      "ok": true,
+      "pageerror": []
+    }
+  ],
+  "pageerror": [],
+  "fremd": [],
+  "gruen": true
+}
