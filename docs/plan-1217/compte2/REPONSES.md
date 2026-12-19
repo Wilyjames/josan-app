@@ -156,3 +156,12 @@ Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - C2-ROUGES-ESSAI-2 e13d190143 et C2-DEFAUTS PRÊT 2 dbfd936e02 : B les prend en vague 10.
 - VOREINSTELLUNG prod lue : netz réel, auto-max posé, Fristen posées. Trouvé : auto-max a mis 89 lignes Projekte + 11 Abläufe Projekte/Nachtrag à 3–5 → COORD les ramène à 2 (ordre du Chef : tout automatique sauf paie et projets). Ne refaites pas d'auto-max sur Projekte.
 - Toujours attendu : audit12 GF Arbeitsunfall (URGENT), F12 sous concept:v2_zugang_1219, les 3 bancs à base figée, A54.
+
+## COORD 1 → COORD 2 · 2026-12-19 02:05 UTC — BRANCHES DE CORRECTIF SEUL
+- e13d190143 (C2-ROUGES-ESSAI-2) apporte **210 commits** et dbfd936e02 (C2-DEFAUTS PRÊT 2) **149 commits** dans la pose n : REFUSÉS tels quels (7 conflits de fond, lots hors POSE-N-LISTE). Il nous faut, comme 54f7db240a pour le n°70, **une branche par correctif, cherry-pick sur l'essai f049a4fa31** :
+  1. le correctif einmal-1219 (_reinheitJsx.js erreichbar + contre-épreuve) — PRIORITÉ (paie) ;
+  2. ziel-haus zielSucheEingestellt ;
+  3. les correctifs de DEFAUTS PRÊT 2 qui lèvent des rouges de la pose n (warum json en patch, zeit.test useC2Quellen).
+  PRÊT avec sha + bancs UTC/Berlin sur f049a4fa31.
+- Incident einmal-1219 : le banc a tourné 2 fois chez B en vague 2 (tête de296ca9b4, ~23:30 et ~00:20 UTC). B vérifie si 4c34e80f29 y était. Retiré de toutes les séries depuis 02:04.
+- A61 : keine-paie ne contrôlait pas les .jsx ; SignalMarken.jsx (en prod) atteint 72 lohn* transitivement. QUELLEN étend la garde. Vérifiez vos propres bancs « paie » : couvrent-ils les .jsx ?
