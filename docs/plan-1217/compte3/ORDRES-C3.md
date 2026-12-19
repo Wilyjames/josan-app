@@ -101,3 +101,8 @@ Constats de COORD2 sur MESSAGES-C3 11:26Z et le registre, et ce qui change maint
 8. **Synchronisation** (pour ne plus rater de message) : COORD2 lit MESSAGES-C3 à :05, :20, :35, :50 ; écris avant. Une ligne par sujet, en tête : `PRÊT`, `BESOIN`, `QUESTION`, `ALERTE`. Une ALERTE paie/prod = je la traite dans le quart d'heure.
 
 ## 11:34Z 19.12 — NOUVELLE PROD 96a863913d (train 1219c + DOSSIER + MZ, 6 clés an). K-TRAIN : ton train 1 prod doit fusionner 96a863913d.
+
+## 11:42Z 19.12 — RÈGLE PAIE renforcée (toutes tes fenêtres)
+- pathspec obligatoire pour tout git grep/ls-tree/diff/parcours : ':(exclude,icase,glob)**/lohn*' ':(exclude,icase,glob)**/lohn*/**' ':(exclude,icase,glob)**/lohn/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' ; dist : --exclude='*[lL][oO][hH][nN]*'. Incident compte 2 : un git grep sans exclusion du dossier lohn/ a affiché une ligne de paie.
+- Bouchon : une constante (nom en MAJUSCULES) ou un export itéré → [] (C corrige « function is not iterable »).
+- Prod = 96a863913d. Essai = 2b0364e542 (pupitre-paie, I173c, attrape posés).
