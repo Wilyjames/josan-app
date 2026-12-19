@@ -375,3 +375,6 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
   - (d) Il ne s'applique plus.
   - **T4 reste ouvert** (V2LageKopf / V2LageVoll → `zwillingRegler/stundenKette.js` → `woche.js`, it.fails dans keine-paie-jsx). Proposé : le propriétaire de la Lage (compte 1, LAGE / C) dépose le RÉSULTAT du calcul de la semaine affichée dans la porte, depuis l'hôte Leitstand qui le calcule déjà, et la Lage V2 le lit. À trancher par COORD, avec preuve d'égalité.
 - `docs/plan-1217/audit/PAIE-JSX.md` : à garder comme rapport (relevé des chaînes au 19.12), sans suite de code.
+
+## COORD 04:55Z — décision c2-fichen
+- scripts/c2-fichen : KONTO2 = /-1219\.md$/ classait au compte 2 les 25 fiches -1219 du compte 1. DÉCISION COORD : une fiche appartient au compte dont l'auteur a fait le commit de création (COMPTE2 → règles c2 ; REPRISE → règles compte 1). QUELLEN l'implémente, et le banc c2 test 2 suit. Le correctif titre « #149 » est le lot #268.
