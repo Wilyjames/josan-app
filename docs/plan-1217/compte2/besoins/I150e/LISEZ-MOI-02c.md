@@ -18,3 +18,8 @@
 UTC = Berlin : I163b/02 posé ensuite : stunden-std chromium 4/4,
 maplan-std 4/4, c2-cles-2bis 162/162, pruefen 8/8. Stunden.jsx importe des modules de paie (cités dans ../I163b/LISEZ-MOI.md) :
 non ouverts.
+
+**02d** (`02d-maplan-std-apres-i161b.patch`) : le même 02c, pour un arbre où `reprise/c2-seul-i161b-1219c` est déjà fusionnée
+(sa clé `fix:v2_bestaetigt_ungelesen_1219` est dans LECTEUR : compteur 73 → 74). Preuve (7f29601cca + i161b-1219c + 02d +
+fichenIndex + I163b/02, UTC = Berlin) : c2-cles-2bis 164/164, pruefen 8/8, maplan-std 4/4, stunden-std 4/4.
+Poser **02c OU 02d**, jamais les deux.
