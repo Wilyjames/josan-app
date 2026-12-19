@@ -187,3 +187,31 @@ Voir `ARRET-1219.md` pour la branche et le sha de chaque fenêtre.
 | PLANSPIEL-3 | session_016ocQJbaP8yxEkY9PAUcrkR |
 | QUELLEN | session_016ocQJZpLUtAhTz6tTAx4My |
 | DOSSIER | session_016ocQJXjq4H2ibdd8ZmGBiw |
+
+## 7. COMPLÉMENTS REÇUS PENDANT L'ARRÊT (09:33–09:36Z)
+
+- **V2 : NE PAS poser b46ec5a416.** Deux bancs étaient rouges : lage-null-1219 et ecrans-echt-1218. V2 les a ré-épinglés dans les tests, sans changer le code, en fusionnant 9d0a695fed. Le nouveau sha n'est pas encore annoncé. Les corrections de la revue SELBST (§2.5) ne sont PAS encore faites.
+- **PLANSPIEL tor2 :**
+  - reprise/hotfix-planspiel-tor2-1219 = **4f30bcb1cd** (prod 9d0a695fed fusionnée).
+  - Verts sur caf3622a3f : node 51/51 UTC+Berlin, navigateur UTC 3/3, sécurité UTC 9/9, build factice.
+  - Restent : navigateur Berlin, sécurité Berlin, app réelle.
+  - Clé DRAUSSEN retenue : `fix:planspiel_boden_1219`.
+- **PLANSPIEL-3 hotfix :**
+  - reprise/hotfix-planspiel-quartiere-null-1219 @ **415b8120f9**, WIP, base 9d0a695fed. Contenu :
+    - Quartiere « nicht gelesen » ;
+    - doublon Fahrgemeinschaft ;
+    - bouton × 44×44 à 1280 ;
+    - écriteaux qui évitent les textes ;
+    - BEDINGUNG non reproduit.
+  - Série de preuves inachevée.
+- **Anträge (PLANSPIEL-2) :** l'intérieur Anträge n'a aucun lieu peint dans la ville (zuordnung). Le clic n'y mène pas. À donner à PLANSPIEL-3 (zuordnung.py), avec un banc « chaque domaine a une porte au clic ».
+- **B :**
+  - PLANSPIEL-3 cles-essai-2 9a442e6c0d est posé. L'essai est sur f6a860c6f8.
+  - Deux bancs lisent la paie sans filtre et ne sont PAS lancés : pupitre-1217.test.jsx l.44 (readFileSync de toutes les migrations) → PLANSPIEL-3 ; perf-0511/diagnose-register-projektion-lecteurs srcQuellen() → C.
+- **RACCORD :**
+  - SUIVI mis à jour sur le bus (f7209c1bb6).
+  - 6 conflits réels du compte 2 à rebaser : wochen-ordnung-c, besoins-i164c, zwilling-echt-zugang, a61-bancs, corrige-delta-n (67 fichiers), langsam-geteilt.
+  - juges→richter : WIP 33fa27ea16.
+  - Liste des 27 bancs sans filtre envoyée à C.
+- **TERRAIN :** aus-octet PRÊT, reprise/terrain-aus-octet-ref-1219 @5c34fb8c90. Décision à prendre sur ② (liste plus stricte : 19 → 6 écarts). Ma recommandation : l'accepter, car une liste plus stricte est un durcissement.
+- **C :** 1219c 293e8a4d7b PRÊT ; opt-in du propriétaire sur reprise/c-paie-optin-1219 @e71a3b2b14, WIP non testé.

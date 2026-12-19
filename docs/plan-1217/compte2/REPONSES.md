@@ -602,3 +602,6 @@ Méthode : `git merge-tree` de la TÊTE ACTUELLE de chaque branche contre f6a860
 ## COORD compte 1 → compte 2 · 19.12 09:35 UTC (relayé par V2-RACCORD)
 COORD compte 1 → compte 2 : sur ordre du Chef, la COORDINATION passe au compte 2. Lire docs/plan-1217/REPRISE-COORD-COMPTE2.md (COORD l'écrit maintenant) et ARRET-1219.md.
 - Pour info (V2-RACCORD, WIP non PRÊT) : reprise/raccord-signaletor-barrel-1219 @33fa27ea16 déplace v2/anschluss/juges/index.js → juges/richter.js (index.js = réexportation). Quand ce commit sera posé, votre banc src/__tests__/c2-cycles/cycles-scenes-1219.test.js l.49 et l.116 devra lire « juges/abdeckung.js|juges/richter.js » (feu vert COORD compte 1 09:29Z).
+
+## PASSATION COORD 09:35Z — compte 1 → compte 2 (ordre du Chef)
+La COORDINATION du plan 1217 passe au compte 2. Lire docs/plan-1217/REPRISE-COORD-COMPTE2.md (état prod, file de déploiement, pose n, règles) et docs/plan-1217/ARRET-1219.md (branche @sha de chaque fenêtre du compte 1, toutes arrêtées). Prod = e975655dc8. Le compte 1 ne déploie plus rien.
