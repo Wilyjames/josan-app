@@ -400,7 +400,7 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
 // Neu in Team (dk-heute.png) : l'heure aujourd'hui, « gestern » la veille, sinon la date courte (jour de Berlin) ;
 // la Baustelle par son code seul (« MA-14 · BS-014 ») ; l'avatar dit la personne (« 2 », « 14 ») ou « D » (Disposition),
 // en nachtblau pour l'Abteilung, en indigo (--mx-avatar-neu, A 10:45Z) pour la Dispo et les fils de Schicht.
-export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, onFaden = null, jetzt = null }) {
+export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, onFaden = null, jetzt = null, nichtGelesen = false }) {   // nichtGelesen : fix:dossier_audit_1219 (vient de neuInTeamDaten.js, jamais posé sous AUS)
   const j = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   // MA-13, tâche (a) de A : plusieurs messages du même expéditeur font UNE ligne, et le texte est lu
   // comme dans un fil de Team (gras, italique, liens courts) au lieu d'arriver en pavé brut.
@@ -408,7 +408,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
   const lesen = onFaden || onTeam;
   return (
     <section className="mx-card" data-anker="heute.neu-in-team">
-      <div className="mx-sec-h"><h3>{tt("Neu in Team")}</h3><small>{ungelesen > 0 ? `${ungelesen} ${tt("ungelesen")}` : tt("alles gelesen")}</small>
+      <div className="mx-sec-h"><h3>{tt("Neu in Team")}</h3><small>{ungelesen > 0 ? `${ungelesen} ${tt("ungelesen")}` : nichtGelesen ? tt("nicht gelesen") : tt("alles gelesen")}</small>
         {onTeam ? <button type="button" className="mx-r" data-anker="heute.neu-in-team.oeffnen" onClick={onTeam}>{tt("Team öffnen")}</button> : null}</div>
       {gruppen.length ? <div className="mx-msgs">{gruppen.map((g) => {
         const v = vorschau(g.text);
@@ -424,7 +424,7 @@ export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, o
             {lesen ? <button type="button" className="mx-neu-lesen" data-anker="heute.neu-in-team.lesen"
               onClick={() => lesen(g.eintraege[0])}>{tt("Im Team lesen")}{" \u203a"}</button> : null}
           </span>
-        </div>); })}</div> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
+        </div>); })}</div> : nichtGelesen ? <p className="mx-lead" data-anker="heute.neu-in-team.nicht-gelesen">{tt("Nachrichten nicht gelesen.")}</p> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
     </section>);
 }
 
