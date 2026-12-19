@@ -1090,3 +1090,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 09:19 | c2 I170 | 054e3b5e0c / 4fd7345187 / 6a7d672e26 / 079fae2820 | 4 fiches complétées ; delta-n et langsam en conflit préexistant (à refaire) |
 | 09:21 | c2 I169b | reprise/c2-seul-heute-zuerst-reste-1219 @ b3873747aa | patchs audit-10-4 + heute-zuerst-host-chromium sans paie |
 | 09:22 | c2 I163j | reprise/c2-seul-wache-transitif-1219 @ 1c6a1c643c | 4 bancs c2 sous wache + 5 patchs REPRISE (dont sicht-1218 lecture paie) |
+| 09:23 | c2 I130f | i161b-1219d 2fc3c7d024 ; regles-ecran-1219b 4c1aa2803e ; index-besoins-1219g b829537a7d | index et ordre de pose c2 à jour |
