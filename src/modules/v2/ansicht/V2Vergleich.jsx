@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { v2VergleichAn } from "./schalter.js";
-import { vergleichRechnen, auswahlUmschalten } from "./vergleich.js";
+import { vergleichRechnen, auswahlUmschalten, VGL_CSS } from "./vergleich.js";
 import { PLAENE } from "./kriseWelt.js"; import { trancheVergleichDazu } from "./tranchevgl/TrancheVergleich.jsx";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "./Teile.jsx"; import { datenWahl } from "../anschluss/schalter.js"; import { EchtVergleich } from "../anschluss/EchtAnsicht.jsx";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */
 
@@ -31,7 +31,7 @@ function Inhalt() {
   const r = useMemo(() => vergleichRechnen(auswahl), [auswahl]);
   return (
     <section className="v2e" aria-label={tt("Varianten vergleichen")} data-anker="v2.vergleich">
-      <V2Stil />
+      <V2Stil /><style>{VGL_CSS}</style>
       <div className="v2e-karte v2e-neu" data-held="">
         <NeuMarke />
         <p className="v2e-ueber">{tt("Vergleich · bis zu drei Varianten")}</p>

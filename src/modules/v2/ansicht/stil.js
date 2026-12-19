@@ -93,3 +93,5 @@ button.v2e-vd{cursor:pointer}
 .v2e-vgl-zeile .v2e-stapel>.v2e-vd{align-self:flex-end}
 .v2e table th[scope=row]{font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap}
 `;
+/** RECETTE VISUELLE V2 (19.12, PRIORITÉ 1) — avec les données réelles (concept:v2_echte_daten_1217 AN), le bandeau .v2e-kopie et les pastilles de sources (.v2e-chip, sans retour à la ligne) débordaient de 30 à 78 px à 390. Ajouté par V2Stil SEULEMENT si echte_daten est AN : clé AUS → V2E_CSS seul, à l'octet. */
+export const V2E_ECHT_CSS = ".v2e-chip{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}.v2e-kopie>*{min-width:0;overflow-wrap:anywhere}";
