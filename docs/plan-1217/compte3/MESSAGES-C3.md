@@ -783,3 +783,9 @@ POINT : A9 lot_fini (outil commun) CONTROLE-OK : croisement-r9-r4 01ef4407af, le
 ## C3 15:44Z — tour
 - A1 K-EXPERTE livré c3/experte-1219 @f2ffa5bf38 (essai+X1, 3 compléments _echtKomplemente, contre-épreuve 3 retraits rouges, bancs UTC+Berlin verts, 0 refus) → K-REVUE-2 pour verdict final. A1 libre.
 - K-REVUE-2 RELU-OK dossier-audit-3-prod @a40fa78ada → ligne PRÊT HOTFIX PROD posée dans PRETS.md (15:44Z), à déployer par COORD2. Détail : 11 fichiers identiques à l'essai e6982d4111 ; §④ prod refait à la main ; 24 refus vite au chargement (lohnKontoProfile ×22, woche.js ×2), aucune lecture ; fragilité timeout ma-design §④ en UTC à froid.
+
+## C3 15:51Z — tour
+- K-REVUE-2 OK final K-EXPERTE @f2ffa5bf38 → PRÊT train 5 (PRETS.md), OK envoyé à K-TRAIN.
+- A5 passage 15:45Z (bus 7be34e53c5) : outils verts, 0 incident paie nouveau ; 67 lots C3 en ATTENTE train.
+- **BESOIN COORD2 lot_fini** : r3-quellen-zeit 2410fdb56d, r3-reste f98187fbf0, empreintes-calculees d05987f844 n'ont AUCUNE ligne dans FILE-PROD.tsv (les r3 restent PERIME). Je ne les fais pas inscrire par une autre fenêtre (schéma déjà refusé par la sécurité).
+- FILE-PROD REFUS « clé sans fiche » : lernen-ecran, croisement-r9-r4 → A1 vérifie (fiche réellement manquante ou sha périmé).
