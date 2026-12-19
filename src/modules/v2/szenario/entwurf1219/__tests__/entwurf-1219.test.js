@@ -36,7 +36,17 @@ describe("① clé AUS : rien", () => {
   });
   it("octet : aucun fichier existant de src modifié par rapport à la base ; aucun importeur du moteur", () => {
     const geaendert = execFileSync("git", ["diff", "--name-only", "--diff-filter=M", BASIS], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter((f) => f && !PAIE.test(f) && f.startsWith("src/"));
-    expect(geaendert).toEqual([]);
+    // seule exception : la liste pilote reçoit exactement +1 ligne (la clé du lot), 0 ligne retirée
+    const PLAN_JS = "src/modules/v2/pilot/plan.js";
+    if (geaendert.includes(PLAN_JS)) {
+      const d = execFileSync("git", ["diff", "-U0", BASIS, "--", PLAN_JS], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+      const plus = d.filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+      const moins = d.filter((l) => l.startsWith("-") && !l.startsWith("---"));
+      expect(moins).toEqual([]);
+      expect(plus.length).toBe(1);
+      expect(plus[0]).toContain(`"${V2_ENTWURF_1219}"`);
+    }
+    expect(geaendert.filter((f) => f !== PLAN_JS)).toEqual([]);
     const alle = (d) => fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true }).flatMap((e) => {
       const r = `${d}/${e.name}`;
       if (PAIE.test(r) || r === "src/modules/v2/szenario/entwurf1219") return [];
