@@ -1,0 +1,97 @@
+// ============================================================
+//  V2 · AUDIT 10.4 · HeuteZuerst.jsx — « Heute zuerst » : le premier écran du concept 10.4 (rôle, délégations reçues,
+//  objectif du jour, au plus trois actions, l'urgente toujours), au-dessus du bloc V2-MZ. Clé concept:v2_audit_10_4_1219.
+//  Fichier VOISIN : mz/** (V2-MZ) et MeinZwilling.jsx (épinglé) ne sont pas touchés ; le bloc lit ce qu'ils lisent.
+//  `mitAudit104(Schirm, { lesen, zieleLesen, gemeinsamQuelle })` : AUS (ou clé V2-MZ éteinte, ou écran `eingebettet`)
+//  → exactement l'élément d'hier (même type, mêmes props), rien n'est lu. NON MONTÉ dans ce lot : le montage est une
+//  ligne existante de tagesbericht/index.js à compléter (BESOIN COMPTE 1, rapport AUDIT-10-4.md).
+//  Lecture seule : rien n'est écrit ni envoyé ; la paie n'est pas lue.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { v2Audit104An } from "./schalter.js";
+import { v2MzAn } from "../ansicht/mz/schalter.js";
+import { mzModell, kopieVerdikte, KOPIE_JETZT, PROFIL_NAME } from "../ansicht/mz/modell.js";
+import { tagVon } from "../kern/index.js";
+import { tagesziel, ersterSchirm } from "./erster.js";
+import { meineProfile } from "../../../lib/fixProfileSicht1216.js";   // RACCORD (19.12) : sans prop `ich` (App.jsx monte <MeinZwilling/>), les profils de l'acteur, comme V2MeinZwilling
+
+export const HZ_CSS = `
+.v2hz{display:flex;flex-direction:column;gap:.5rem;padding:.875rem 1rem;border:1px solid var(--linie-weich);border-radius:.875rem;background:var(--grund)}
+.v2hz-satz{margin:0;font-size:var(--fs-lg);font-weight:750}
+.v2hz-zeile{display:flex;flex-wrap:wrap;gap:.375rem .625rem;align-items:center;font-size:var(--fs-sm)}
+.v2hz-leise{color:var(--tx-muted);font-size:var(--fs-xs)}
+.v2hz-liste{display:flex;flex-direction:column;gap:.375rem;margin:0;padding:0;list-style:none}
+.v2hz-punkt{display:flex;flex-wrap:wrap;gap:.25rem .625rem;align-items:baseline;padding:.375rem 0;border-top:1px solid var(--linie-weich)}
+.v2hz-punkt[data-dringend]{font-weight:700}
+`;
+
+const hinScrollen = (anker) => { try { const e = document.querySelector(`[data-anker="${anker}"]`); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* rien */ } };
+
+/** Le rendu, pur : `rolle` (noms), `vertretung` (fonctions reprises), `ziel` (tagesziel), `schirm` (ersterSchirm). */
+export function HeuteZuerstBlock({ rolle = [], vertretung = [], ziel, schirm, onErneut = null }) {
+  const s = schirm;
+  const aktion = () => (s.aktion === "Erneut prüfen" ? (onErneut && onErneut()) : s.gebraucht ? hinScrollen(s.gebraucht) : null);
+  return (
+    <section className="v2hz" aria-label={tt("Heute zuerst")} data-anker="v2.hz">
+      <style>{HZ_CSS}</style>
+      <p className="v2hz-zeile">{tt("Deine Rolle heute")}: <b>{rolle.length ? rolle.join(" · ") : tt("nicht gemessen")}</b>
+        {" · "}{tt("Heute in Vertretung")}: <b data-v2hz="vertretung">{vertretung.length ? vertretung.join(" · ") : tt("keine")}</b></p>
+      <p className="v2hz-zeile" data-v2hz="ziel"><b>{tt(ziel.text)}</b>{ziel.ziele.length ? <span className="v2hz-leise">· {tt("Stand")}: {tt(ziel.ziele[0].stand)}{ziel.ziele.length > 1 ? ` · +${ziel.ziele.length - 1}` : ""}</span> : null}</p>
+      <h4 className="v2hz-satz" data-v2hz="satz">{tt(s.satz)}</h4>
+      <p className="v2hz-leise" data-v2hz="liste">{tt(s.listeTxt)}{s.unvollstaendigText ? ` · ${tt(s.unvollstaendigText)}` : ""}</p>
+      {s.prioritaer.length ? (
+        <ol className="v2hz-liste" data-v2hz="prio">
+          {s.prioritaer.map((a) => (
+            <li key={a.key} className="v2hz-punkt" data-art={a.art} {...(a.dringend ? { "data-dringend": "" } : {})}>
+              {a.dringend ? <span>{tt(a.ueberfaellig ? "überfällig" : "dringend")} ·</span> : null}
+              <span>{tt(a.titel)}</span>
+              <span className="v2hz-leise">{tt(a.fristText)} · {tt("Ergebnis")}: {tt(a.ergebnis)}{a.funktion ? ` · ${a.funktion}` : ""}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {s.weitere ? <p className="v2hz-leise" data-v2hz="weitere">{tt("Weitere")}: {s.weitere} · {tt("vollständige Liste unten")}</p> : null}
+      {s.aktion ? <div><button type="button" className="v2e-knopf" data-klein="" data-geste="v2-hz-aktion" onClick={aktion}>{tt(s.aktion)}</button></div> : null}
+    </section>
+  );
+}
+
+const jetztMin = () => Math.floor(Date.now() / 60000);
+
+/** Sans hook réel injecté : la copie (mêmes verdicts que la Lage fictive). Le hook réel (`useV2Verdikte`, porte filtrée
+ *  d'anschluss) est passé par l'hôte au montage : ce fichier n'importe pas anschluss (chaîne de paie, banc graphe c2-paie). */
+function useKopie(fiktiv) { return useMemo(() => ({ daten: fiktiv(), echt: false, grund: null }), [fiktiv]); }
+
+function MitDaten({ ich = null, start = null, lesen = null, zieleLesen = null, gemeinsamQuelle = null, useVerdikte = useKopie }) {
+  const [daten, setDaten] = useState(start);
+  const [ziele, setZiele] = useState(null);
+  const [runde, setRunde] = useState(0);
+  const profile = ich && ich.drole ? [String(ich.drole)] : meineProfile(ich || undefined);
+  const drole = profile[0] || "";
+  useEffect(() => {
+    let lebt = true;
+    if (!start && typeof lesen === "function") Promise.resolve().then(lesen).then((r) => { if (lebt) setDaten(r || { fehler: "nicht gelesen" }); }, () => { if (lebt) setDaten({ fehler: "nicht gelesen" }); });
+    if (typeof zieleLesen === "function") Promise.resolve().then(() => zieleLesen(drole)).then((r) => { if (lebt) setZiele(r || { leseFehler: true }); }, () => { if (lebt) setZiele({ leseFehler: true }); });
+    return () => { lebt = false; };
+  }, [start, lesen, zieleLesen, drole, runde]);
+  const heute = (daten && typeof daten.heute === "string" && daten.heute) || tagVon(jetztMin());
+  const gw = useVerdikte(kopieVerdikte, { heute, runde, voll: true });
+  const mz = useMemo(() => mzModell({ profile, verdikte: gw.daten || [], jetzt: gw.echt ? jetztMin() : KOPIE_JETZT,
+    vertretung: daten && daten.vertretung, heute, echt: gw.echt, grund: gw.grund, gelesen: true }), [profile.join(","), gw, daten, heute]);   // eslint-disable-line react-hooks/exhaustive-deps
+  let gemeinsam = null;
+  try { const l = gemeinsamQuelle && typeof gemeinsamQuelle.liste === "function" ? gemeinsamQuelle.liste() : null; gemeinsam = Array.isArray(l) ? l.length : null; } catch { gemeinsam = null; }
+  const ziel = tagesziel({ ziele: ziele && Array.isArray(ziele.ziele) ? ziele.ziele : null, leseFehler: !!(ziele && ziele.leseFehler), drole, heute });
+  const schirm = ersterSchirm({ mz, daten, heute, gemeinsam });
+  return <HeuteZuerstBlock rolle={profile.map((x) => PROFIL_NAME[x] || x)} vertretung={mz.vertretungen.map((x) => x.funktion)} ziel={ziel} schirm={schirm} onErneut={() => setRunde(runde + 1)} />;
+}
+
+/** Enveloppe l'écran (même voie que mz/host.jsx). AUS → l'élément d'hier, tel quel. */
+export function mitAudit104(Schirm, { lesen = null, zieleLesen = null, gemeinsamQuelle = null, useVerdikte = useKopie } = {}) {
+  function MeinZwillingAudit104(props) {
+    if (!v2Audit104An() || !v2MzAn() || (props && props.eingebettet)) return <Schirm {...props} />;
+    const p = props || {};
+    return <><MitDaten ich={p.ich || null} start={p.start || null} lesen={p.lesen || lesen} zieleLesen={zieleLesen} gemeinsamQuelle={gemeinsamQuelle} useVerdikte={useVerdikte} /><Schirm {...props} /></>;
+  }
+  return MeinZwillingAudit104;
+}
