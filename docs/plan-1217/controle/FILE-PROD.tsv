@@ -57,3 +57,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:36Z	c3/fiches-2-1219	1599987ad1	K-FICHES	C3	CONTROLE-OK	-	-	base 8e293b7b21 (6 commits)
 2026-12-19T11:36Z	c3/lage-1219	81e4dfe8cd	K-LAGE	C3	CONTROLE-OK	-	concept:v2_lage_komplett_1219	base e47cec2c41 (7 commits)
 2026-12-19T11:38Z	c3/docs-bancs-oublis-1219	abcba37af5	A1	C3	CONTROLE-OK	-	-	base e47cec2c41 (1 commits)
+2026-12-19T11:39Z	c3/rebase-migrations-aller-retour-1219	3e52b4cb25	A8	C3	CONTROLE-OK	-	-	base 2b0364e542 (1 commits)
+2026-12-19T11:40Z	c3/rebase-bancs-uniques-1219	4ff4bea1d1	A8	C3	CONTROLE-OK	-	-	base 2b0364e542 (1 commits)
+2026-12-19T11:42Z	c3/rouges-essai-b-1219	7a326d0950	K-ROUGES-B	C3	CONTROLE-OK	-	-	base 2b0364e542 (7 commits)
