@@ -668,5 +668,21 @@
     "vorher": ""
    }
   ]
+ },
+ {
+  "lot": "K-CSS (css:v2_feinschliff_1219)",
+  "marker": "docs/schalter/css-v2-feinschliff-1219.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": " import { feinDazu } from \"./feinschliff1219.js\";   /* css:v2_feinschliff_1219 (AUS : \"\") */",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/ansicht/Teile.jsx",
+    "nachher": " + feinDazu()",
+    "vorher": ""
+   }
+  ]
  }
 ]
