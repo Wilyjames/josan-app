@@ -110,5 +110,13 @@ describe("clé AUS : rahmen.js n'est importé que par ses bancs et les deux lect
       expect(zeilen[0][1].split(",").map((x) => x.trim()).filter(Boolean).sort(), f).toEqual([...namen].sort());
       expect(s, f).not.toMatch(/import\(\s*["'][^"']*ziel\/rahmen/);   // aucun import dynamique en plus
     }
+    // 19.12 (COORD 04:05Z) : le lot inverse-reel (concept:v2_inverse_reel_1219, AUS) lit betraegeFuer / BETRAEGE_STANDARD.
+    //  Seuls ces deux fichiers, joints SEULEMENT par l'écran InverseEcht.jsx, qui ne rend rien sans sa clé : AUS → app identique.
+    const INVERSE = ["src/modules/v2/ansicht/inverse/reelSchalter.js", "src/modules/v2/ansicht/inverse/reelWelt.js"];
+    const rel = (f) => f.slice(SRC.length - "src".length);
+    expect(importeure.map(rel).sort()).toEqual(INVERSE);
+    const vonInverse = alle(SRC).filter((f) => !f.includes("__tests__") && /inverse\/reel(Schalter|Welt)(\.js)?["']|\.\/reel(Schalter|Welt)(\.js)?["']/.test(readFileSync(f, "utf8"))).map(rel).sort();
+    expect(vonInverse).toEqual(["src/modules/v2/ansicht/inverse/InverseEcht.jsx", "src/modules/v2/ansicht/inverse/reelWelt.js"]);
+    expect(readFileSync(join(SRC, "modules/v2/ansicht/inverse/InverseEcht.jsx"), "utf8")).toMatch(/v2InverseReelAn\(\)/);
   });
 });

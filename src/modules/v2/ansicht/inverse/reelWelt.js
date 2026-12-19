@@ -14,7 +14,7 @@ import { realZustand } from "../../ziel/lesen/realZustand.js";
 import { angespanntesteNacht, TAGE_STANDARD } from "../../ziel/angespannt.js";
 import { zielSuche } from "../../ziel/varianten.js";
 import { strategieVergleich } from "../../ziel/strategie.js";
-import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js";
+import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
 import { plusTage, berlinTeile } from "../../kern/index.js";
 
@@ -76,7 +76,7 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
   const mandat = { ...rz.mandat, robustheit: mitStoerung && nacht.stoerung ? [nacht.stoerung] : [],
     empfaenger: { ...rz.mandat.empfaenger, betraegeSehen: [...BETRAEGE_STANDARD] } };
   const roh = rz.zustand.engagements.length ? zielSuche(mandat, rz.zustand, { analyse: false }) : null;
-  const e = roh ? betraegeFuer(roh, { rolle, betraegeSehen: mandat.empfaenger.betraegeSehen }) : null;
+  const e = roh ? betraegeFuer(roh, { rolle, betraegeSehen: mandat.empfaenger.betraegeSehen, darf: betraegeDarf }) : null;
   return Object.freeze({
     gelesen: true, schreibt: false, kopie: true,
     wochen: wochenGelesen(stand.weeks, heute, TAGE_STANDARD),
@@ -107,7 +107,7 @@ export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT
   const opt = liste(optionen).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
   const r = strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt });
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, funktion: f, funktionen,
-    wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle }),
+    wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle, darf: betraegeDarf }),
     nichtGelesen: ["Langzeitmiete (Fahrzeuge nicht gelesen)", "Umorganisation (Standorte nicht gelesen)"] });
 }
 
