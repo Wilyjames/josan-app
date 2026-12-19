@@ -78,3 +78,18 @@ assertions « faul est une fonction » et « écran monté non vide ». Chaque v
   T1, T2, T3/T8, T7) sont remplacés d'après leur nom résolu, avant tout chargement, par un module neutre. Les noms exportés viennent de
   l'importeur, et `shimMissingExports` couvre le reste. Résultat : 6/6 en UTC et en Berlin, 0 fichier de paie lu. Les empreintes AUS (d)
   sont inchangées et identiques sur la pose pure assemblée de la même façon.
+
+## Mise à jour 2 (I160H, 19.12.2026, après l'ALERTE COORD2 08:08Z) — base 4a74b6a282, sans `_rechte.js`, sous paie-garde.wache.mjs
+- Base du banc : **`reprise/c2-seul-r33-echt-1219c` @ 258a4a1da5**, soit la tête 4a74b6a282 (qui porte déjà R22 : 8c553dc91d) + echt-r33
+  sans paie. `1219b` (b1497a8b1a, sur 67bac470d0) est remplacé : pas de force-push, d'où une branche neuve.
+  La table des droits passe par la copie locale `szenario/__tests__/_rechteLokal1219.js` (akteurKarte + rechteSpeicher). Elle reprend les
+  140 lignes de `standardZeilen()`, relevées une fois sous le surveillant avec `lohnKontoProfile.js` en factory : « [wache] 279 lectures,
+  0 paie ». Il n'y a plus de `vi.mock`, et `_rechte.js` n'est plus importé.
+- `banc/01-echt-r33-i160e-r09-sur-258a4a1da5.patch` : seulement R09 (R22 est sur la tête), soit 4 cas + l'empreinte AUS `8b8cd60d379ebef6`.
+  Ordre : `r09-fahrer/01`, puis ce banc. **44/44** en UTC et en Berlin sous `node --import scripts/paie-garde.wache.mjs` :
+  « [wache] 416 lectures, 0 paie ». L'empreinte R09 AUS est vérifiée aussi sur la tête sans le patch.
+- `banc/02` (Chromium) : `_rechteLokal1219.js` remplace `_rechte.js`. Le greffon `paieHorsScene` continue de remplacer, sans les ouvrir,
+  les modules de paie que tire l'app (`rechte.js` est imposé par la porte A61). **6/6** en UTC et en Berlin : « [wache] 266 lectures,
+  0 paie ». Les empreintes (d) sont identiques sur 258a4a1da5 sans R09.
+- Le surveillant (`scripts/paie-garde.mjs`, `scripts/paie-garde.wache.mjs`) vient de origin/reprise/c-paie-scripts-1219 @ 6389f71fe3, copié
+  hors dépôt et non committé. Contre-épreuve : le banc 67bac470d0 lève « garde de paie : lecture refusée (lohnKontoProfile.js) ».

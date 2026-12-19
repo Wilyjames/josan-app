@@ -1,35 +1,15 @@
 --- a/src/modules/v2/szenario/__tests__/echt-r33-i160d-1219.test.js
 +++ b/src/modules/v2/szenario/__tests__/echt-r33-i160d-1219.test.js
-@@ -11,7 +11,7 @@
- //  À lancer en TZ=UTC ET TZ=Europe/Berlin.
- // ============================================================
- import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
--import { readFileSync, readdirSync } from "node:fs";
-+import { readFileSync, readdirSync } from "node:fs"; import { createHash } from "node:crypto";
- import { join, dirname } from "node:path";
- import { fileURLToPath } from "node:url";
- import { createElement as h } from "react";
-@@ -28,7 +28,7 @@
- import { EchtWochenplan } from "../../anschluss/EchtAnsicht.jsx";
- import { alsProfil, rechteLeeren } from "../../anschluss/__tests__/_rechte.js";
- import { bettenPruefen, materialPruefen, fahrzeugePruefen } from "../../ressourcen/index.js";
--import { meinZwillingStand } from "../../propagation/index.js";
-+import { meinZwillingStand, ereignisseAusVerdikten } from "../../propagation/index.js";
- import { berlinMinuten } from "../../kern/index.js";
- 
- // RÈGLE C1 07:44Z — la paie n'est pas CHARGÉE non plus : la table standard des droits (anschluss/__tests__/_rechte.js → lib/rechteKatalog.js →
-@@ -409,3 +409,103 @@
-     expect(anon).toMatch(/revoke all on all tables in schema public from anon;/);
+@@ -450,3 +450,95 @@
+     expect(empreinte({ d: r.dossiers, s: r.signale })).toBe(AUS_EMPREINTE);
    });
  });
 +
 +// =====================================================================================================================
-+//  I160e (C2, 19.12.2026) — les deux ROUGES corrigés sous deux clés AUS neuves :
-+//   fix:v2_panne_je_fahrzeug_1219 (R22, propagation/panneFahrzeug1219.js) et fix:v2_fahrer_echt_1219 (R09, anschluss/
-+//   fahrerEcht1219.js + fahrerEchtSchalter1219.js). Clés AUS : les constats ci-dessus restent vrais, à l'octet (empreinte).
++//  I160e (C2, 19.12.2026) · R 09 — patch r09-fahrer/01 (clé AUS fix:v2_fahrer_echt_1219, v2/anschluss), posé sur la tête
++//  4a74b6a282 qui porte déjà R 22. Clé AUS : le constat R 09 ci-dessus reste vrai, à l'octet (empreinte du conducteur parti).
 +// =====================================================================================================================
-+const AUS_EMPREINTES = ["48433eadfe7e530b", "8b8cd60d379ebef6"];   // pose abc41f0566 SANS le lot, UTC et Berlin
-+const empreinte = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex").slice(0, 16);
++const AUS_R09 = "8b8cd60d379ebef6";   // lauf g + pruef + quellen + welt du conducteur parti, pose abc41f0566 SANS le lot, UTC et Berlin
 +const kastenJe = (titel, plan, uhr = "22:00-06:00") => {
 +  const tage = Object.keys(plan).map(Number); const days = Array.from({ length: 7 }, () => ({})); const titles = Array(7).fill("");
 +  for (const t of tage) { days[t] = { uhrzeit: uhr }; titles[t] = titel; }
@@ -110,15 +90,9 @@
 +  });
 +});
 +
-+describe("I160e · AUS à l'octet — les deux clés éteintes, les sorties d'hier (empreintes prises sur la pose sans le lot)", () => {
-+  it("panne (signaux) et conducteur parti (lauf) : empreintes identiques", () => {
-+    karte({ "fix:v2_signal_domaenen_1219": "an" });
-+    PANNE();
-+    const r = v2Signale(appStand(), { jetzt: JETZT, heute: H, karte: {} });
-+    const a = empreinte({ d: r.dossiers, s: r.signale });
-+    _appStandLeeren(); _laufLeeren(); _werkzeugeLeeren();
++describe("I160e · R 09 AUS à l'octet — la clé éteinte, le lauf d'hier", () => {
++  it("conducteur parti : empreinte identique", () => {
 +    const l = relais(GRUPPE(), { ...Z1(), fuehrerscheine: { e05: { nummer: "B-1" } } }, { werkzeuge: FS_WERKZEUG });
-+    const b = empreinte({ g: l.g, p: l.pruef, q: l.a.quellen, w: l.welt });
-+    expect([a, b]).toEqual(AUS_EMPREINTES);
++    expect(empreinte({ g: l.g, p: l.pruef, q: l.a.quellen, w: l.welt })).toBe(AUS_R09);
 +  });
 +});

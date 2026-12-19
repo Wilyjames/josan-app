@@ -56,3 +56,17 @@ travail. Banc : 50/50.
 2. `paie-garde.wache.mjs` est cité par la règle, mais je ne le trouve sur aucune branche lisible d'ici. La preuve s'appuie donc sur
    la sonde équivalente `banc/paie-wache.mjs.txt`. Merci de donner le chemin de la vraie sonde : je rejouerai les bancs dessous.
 3. Hors lot : `arbeit/schalter-reinheit` ① est déjà rouge sur acc4708ade.
+
+## Mise à jour 2 (après l'ALERTE COORD2 08:08Z) — base 4a74b6a282 et paie-garde.wache.mjs
+- Ordre sur la tête : `reprise/c2-seul-r33-echt-1219c` @ 258a4a1da5, puis `../I160e/r09-fahrer/01`,
+  `../I160e/banc/01-echt-r33-i160e-r09-sur-258a4a1da5.patch`, `code/01` (inchangé, s'applique tel quel),
+  `banc/01-echt-r33-i160h-sur-i160e.patch` (refait sur cette base), puis `node scripts/zwilling-fichen-index.mjs`.
+  Contrôle à neuf : tout s'applique et les fichiers sont identiques. Diff contre 258a4a1da5 : appStand 1/1, echt 6/6, gesamtEcht 5/5,
+  zusatz 2/1, fahrzeug +29/−4, fichenIndex 1/1 (+ les fichiers neufs).
+- **54/54** en UTC et en Berlin sous `node --import scripts/paie-garde.wache.mjs node_modules/.bin/vitest run … --maxWorkers=1` :
+  « [wache] 418 lectures, 0 paie ». Sans le code I160H, seuls les 4 cas AN tombent ; l'empreinte AUS `e09db88653f3eed5` tient
+  (UTC et Berlin).
+- `banc/paie-wache.mjs.txt` (ma sonde) est retiré : le vrai surveillant le remplace.
+- **NON PROUVÉ sous le surveillant** : `anschluss/__tests__/ecrans-echt-1218.test.jsx` (garde voisine, pas de ce lot). Il lève « garde de
+  paie : lecture refusée (lohnKontoProfile.js) », car il charge lui-même la paie. Il était vert hors surveillant avant la règle ; je ne
+  le relance plus sans surveillant.

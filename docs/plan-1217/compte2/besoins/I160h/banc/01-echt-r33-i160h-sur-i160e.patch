@@ -9,21 +9,21 @@
  import { join, dirname } from "node:path";
  import { fileURLToPath } from "node:url";
  import { createElement as h } from "react";
-@@ -509,3 +509,105 @@
-     expect([a, b]).toEqual(AUS_EMPREINTES);
+@@ -542,3 +542,105 @@
+     expect(empreinte({ g: l.g, p: l.pruef, q: l.a.quellen, w: l.welt })).toBe(AUS_R09);
    });
  });
 +
 +// =====================================================================================================================
-+//  I160h (C2, 19.12.2026) — R01 et R08 sous deux clés AUS neuves : fix:v2_doppelt_posten_1219 (anschluss/doppeltPosten1219.js)
++//  I160H (C2, 19.12.2026) — R01 et R08 sous deux clés AUS neuves : fix:v2_doppelt_posten_1219 (anschluss/doppeltPosten1219.js)
 +//  et fix:v2_fahrzeug_arbitrage_1219 (ressourcen/fahrzeug.js fahrzeugDoppelt, posée par gesamtEcht.js). Clés AUS : les constats
-+//  R01 et R08 ci-dessus restent vrais, à l'octet (empreinte prise sur la pose + I160e, SANS I160h).
++//  R01 et R08 ci-dessus restent vrais, à l'octet (empreinte prise sur la pose + I160e, SANS I160H).
 +// =====================================================================================================================
-+const AUS_I160H = "e09db88653f3eed5";   // pose acc4708ade + I160e SANS I160h, UTC et Berlin
++const AUS_I160H = "e09db88653f3eed5";   // pose acc4708ade + I160e SANS I160H, UTC et Berlin
 +const R01 = () => relais([kasten("Nord", [0], "22:00-06:00", [P[0]]), kasten("Süd", [0], "22:00-06:00", [P[0]])]);
 +const R08 = () => relais([kasten("Nord", [0], "22:00-06:00", [P[4]]), kasten("Süd", [0], "22:00-06:00", [P[5]])], fuhrpark([zu("z1", "e05"), zu("z2", "e06")]));
 +
-+describe("I160h · R01 corrigé (clé fix:v2_doppelt_posten_1219 AN) — le poste perdu par la double affectation est compté", () => {
++describe("I160H · R01 corrigé (clé fix:v2_doppelt_posten_1219 AN) — le poste perdu par la double affectation est compté", () => {
 +  it("AN : un seul poste perdu, dans le fehlend de la Schicht où MA-01 n'est pas gardé ; l'autre Schicht n'en porte pas", () => {
 +    karte({ "fix:v2_doppelt_posten_1219": "an" });
 +    const l = R01();
@@ -60,7 +60,7 @@
 +  });
 +});
 +
-+describe("I160h · R08 corrigé (clé fix:v2_fahrzeug_arbitrage_1219 AN) — F1 zugeordnet à deux équipes la même nuit", () => {
++describe("I160H · R08 corrigé (clé fix:v2_fahrzeug_arbitrage_1219 AN) — F1 zugeordnet à deux équipes la même nuit", () => {
 +  it("AN : arbitrage — une équipe reçoit F1, l'autre « alle vergeben » + fehlend ; la double Zuordnung est signalée sur les deux", () => {
 +    karte({ "fix:v2_fahrzeug_arbitrage_1219": "an" });
 +    const l = R08();
@@ -104,8 +104,8 @@
 +  });
 +});
 +
-+describe("I160h · AUS à l'octet — les deux clés éteintes, les sorties d'hier", () => {
-+  it("R01 (personal) et R08 (fahrzeug) : empreinte identique à la pose + I160e sans I160h", () => {
++describe("I160H · AUS à l'octet — les deux clés éteintes, les sorties d'hier", () => {
++  it("R01 (personal) et R08 (fahrzeug) : empreinte identique à la pose + I160e sans I160H", () => {
 +    const a = R01();
 +    const x = { p: a.g.personal.verdikte, s: a.g.personal.summe };
 +    _appStandLeeren(); _laufLeeren(); _werkzeugeLeeren();

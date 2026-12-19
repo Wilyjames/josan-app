@@ -95,7 +95,7 @@ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "src/modules/v2/anschluss/we
 import { v2Signale, meineV2Signale } from "src/modules/v2/anschluss/signale.js";
 import { aktuellerLeser, verdikteSicht, signalZeileSicht } from "src/modules/v2/anschluss/sicht.js";
 import { EchtWochenplan } from "src/modules/v2/anschluss/EchtAnsicht.jsx";
-import { alsProfil } from "src/modules/v2/anschluss/__tests__/_rechte.js";
+import { alsProfil } from "src/modules/v2/szenario/__tests__/_rechteLokal1219.js";   // RÈGLE C1 07:44Z : plus _rechte.js (rechteKatalog → roles → lohnKontoProfile)
 import { berlinMinuten } from "src/modules/v2/kern/index.js";
 appTorSetzen({ faul: FAUL.default, hatRecht: RECHTE.hatRecht, meineProfile: PROFILE.meineProfile });
 window.__porte = () => ({ faul: typeof FAUL.default, leer: ["faul", "hatRecht", "meineProfile"].filter((k) => typeof appTorTeil(k) !== "function") });
@@ -174,7 +174,8 @@ window.__maSicht = (karte) => {
 `;
 
 const sha = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
-// Pose PURE reprise/pose-1218-n-essai @ acc4708ade, sans aucun patch (I160G_DUMP), clés du lot AUS ; UTC = Berlin.
+// Pose PURE reprise/pose-1218-n-essai @ acc4708ade, sans aucun patch (I160G_DUMP), clés du lot AUS ; UTC = Berlin. Revérifié (I160H) sur
+// 258a4a1da5 (tête 4a74b6a282 + echt-r33 sans paie) sans R09 : mêmes empreintes, sous scripts/paie-garde.wache.mjs « 0 paie ».
 const AUS_PUR = {
   "panne|K0|einsatzleiter": "eaa22fc560712598",
   "panne|K1|einsatzleiter": "eaa22fc560712598",
