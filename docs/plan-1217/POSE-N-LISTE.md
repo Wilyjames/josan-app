@@ -173,7 +173,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 157 | v2-warum-essai-1219 (bancs warum remis au vert ; Lot C déjà dans l'essai via 46892ad945 → v2-warum-1218 16b3b8ec31 REMPLACÉE) | 3813b71b64 | C | bancs seuls, warum ×9 verts UTC+Berlin |
 | RÉSERVÉ 158 | planspiel-korrektur-1216 A5 10b1daca95 (PRÊT ~03:40) | — | PLANSPIEL | |
 | 159 | raccord-zeit-doublon-1219 (zeit.test doublon useC2Quellen l.324 retiré ; revue #145 OK) | 357d51b842 | RACCORD | zeit 33/33, audit-10-4 26/26 |
-| RÉSERVÉ 160 | v2-visuel-1219 (CSS des 23 clés V2 : vergleich_tranche 390, ecran_vergleich 1280, selbst_faelle 390 ; V2E_ECHT_CSS) — hotfix prod puis allumage prod des 23 | WIP 65c72b49e9 | V2 | passe S23 en cours |
+| 160 | v2-visuel-1219 (CSS V2 : vergleich_tranche 390, ecran_vergleich 1280, selbst_faelle 390, V2E_ECHT_CSS) — **EN PROD 03:31Z (pose-1219-hotfix3 = a6dfc5b801)** ; **21 clés concept:v2_* ALLUMÉES en prod 03:33Z** (ecran_lage, lage_voll, lage_gesten, lage_kopf_details, ecran_wochenplan, ecran_dossier, warum, ecran_mz, ecran_stadt, ecran_selbst, selbst_faelle, ecran_steuerung, zwilling_suite, ergebnis, libellen, signale, quellen_zeit, assistent, modell, vergleich_tranche, krise_voll) ; vergleich/krise écrans : attente Geld copie (b) | a6dfc5b801 | V2 | 64 bancs, S23 0 relevé, smoke 8/8 |
 | 161 | c2-seul-a06-6-1219 (A06-6 dans V2Tafel, = a54 + 1 commit) | 502ebd7a4f | COMPTE 2 | |
 | 162 | c2-seul-zeitband-1219 (audit 13.1 Bezugszeit) | 940368998b | COMPTE 2 | sur d48aa44d08 |
 | 163 | c2-seul-rang-1219 (6 cherry-pick : inverse-reel, abwaegung-rang, banc rang-schalter…) | 7b4ab60d2a | COMPTE 2 | sur 1127c6eda2 |
