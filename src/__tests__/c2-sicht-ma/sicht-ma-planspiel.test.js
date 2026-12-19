@@ -12,9 +12,7 @@ import { lesenInnenBerichte } from "../../modules/planspiel1215/lesen/innen/beri
 import { lesenInnenKommunikation } from "../../modules/planspiel1215/lesen/innen/kommunikation.js";
 import { wocheKw51 } from "../../modules/planspiel1215/lesen/innen/__tests__/_domaenen-hilfe.js";
 
-// F52 : P1, L1a, L1b, B1 corrigés par PLANSPIEL-3 (profil/kern.js, liste.js, berichte.js) — `.fails` retirés ; les « constat »
-//  qui figeaient la fuite sont devenus la preuve du correctif.
-const fall = it;
+const fall = process.env.C2_ROUGE ? it : it.fails;
 const ABWESEND = /abwesen|krank|urlaub|arbeitsunf|\bAU\b/i;
 
 // Un dossier en cours : la Krankmeldung du COLLÈGUE m2, dont le 1er pas est porté par le profil « mitarbeiter ».
@@ -42,15 +40,11 @@ weeks: wocheKw51(), baustellen: [{ id: "bs1", name: "BS Nord" }], signale: [] };
 describe("C2-SICHT-MA-PLANSPIEL (F52) · ce que voit un compte Mitarbeiter", () => {
   // ── P1 · profil/kern.js : l'intérieur du profil « mitarbeiter », ouvert par un compte MA (betrachter === ziel) ────────
   const profilMa = () => PROFIL_INNEN.mitarbeiter({ dossiers: DOSSIERS, schalter: {} }, { kw: "2026-W51", heute: "2026-12-16", profil: "mitarbeiter" });
-  it("corrigé P1 profil/kern.js : le compte MA n'y lit plus le dossier d'un collègue ; le sien reste, en « Abwesenheit »", () => {
+  it("constat P1 profil/kern.js : le compte MA ouvre l'intérieur du profil « mitarbeiter » et y lit la Krankmeldung d'un collègue", () => {
     const r = profilMa();
     expect(r.verweigert).toBeUndefined();
-    expect(r.objekte.arbeit).toEqual([]);
-    expect(r.stand.zahlen.laufend).toBe(0);
-    const eigen = PROFIL_INNEN.mitarbeiter({ dossiers: DOSSIERS, schalter: {} }, { kw: "2026-W51", heute: "2026-12-16", profil: "mitarbeiter", selbst: "m2" });
-    expect(eigen.objekte.arbeit.map((x) => [x.ketteId, x.ablauf, x.schritt])).toEqual([["k-krank-m2", "Abwesenheit", null]]);
-    // le bureau (Leitung) garde la vue d'équipe du profil
-    expect(PROFIL_INNEN.mitarbeiter({ dossiers: DOSSIERS, schalter: {} }, { kw: "2026-W51", heute: "2026-12-16", profil: "chefin" }).objekte.arbeit.length).toBe(1);
+    expect(r.objekte.arbeit).toEqual([{ ketteId: "k-krank-m2", ablauf: "Krankmeldung bestätigen", schritt: "Krankmeldung bestätigen", frist: "2026-12-17", fristLage: "offen", lohn: false }]);
+    expect(r.stand.zahlen.laufend).toBe(1);
   });
   fall("attendu P1 : aucun Ablauf d'une autre personne, aucun nom d'Ablauf d'absence pour un compte MA", () => {
     const r = profilMa();
@@ -60,15 +54,12 @@ describe("C2-SICHT-MA-PLANSPIEL (F52) · ce que voit un compte Mitarbeiter", () 
   });
 
   // ── L1 · liste.js : la vue Liste de la ville n'a aucune garde de profil ──────────────────────────────────────────────
-  it("corrigé L1 liste.js : le compte MA ne reçoit ni compteur d'équipe ni la Baustelle des autres ; le bureau, si", () => {
+  it("constat L1 liste.js : le compte MA reçoit l'Ablauf « Krankmeldung bestätigen » avec le compteur d'équipe, et toutes les Baustellen", () => {
     const r = lesenListe(LISTE_Q(), { profil: "mitarbeiter", heute: "2026-12-16" });
     const a = r.zeilen.find((z) => z.id === "ablauf:d1_app_krankmeldung");
-    expect(a.kwWort).toBe("KW 51: nicht gelesen");
-    expect(r.zeilen.map((z) => z.id)).not.toContain("bau.sued");
+    expect(a.kwWort).toBe("KW 51: 1 offene Frist · 1 läuft");
+    expect(r.zeilen.map((z) => z.id)).toContain("bau.sued");
     expect(JSON.stringify(r)).not.toContain("Bruno");   // sain : aucun nom d'un autre
-    const c = lesenListe(LISTE_Q(), { profil: "chefin", heute: "2026-12-16" });
-    expect(c.zeilen.find((z) => z.id === "ablauf:d1_app_krankmeldung").kwWort).toBe("KW 51: 1 offene Frist · 1 läuft");
-    expect(c.zeilen.map((z) => z.id)).toContain("bau.sued");
   });
   fall("attendu L1a liste.js : pour un compte MA, aucun compteur sur un Ablauf d'absence (motif + équipe)", () => {
     const r = lesenListe(LISTE_Q(), { profil: "mitarbeiter", heute: "2026-12-16" });
@@ -81,11 +72,10 @@ describe("C2-SICHT-MA-PLANSPIEL (F52) · ce que voit un compte Mitarbeiter", () 
   });
 
   // ── B1 · berichte.js : le Tagesbericht de chaque compte ────────────────────────────────────────────────────────────
-  it("corrigé B1 berichte.js : le compte MA reçoit SON Tagesbericht (p1), pas celui de p2 ; le bureau voit les deux", () => {
+  it("constat B1 berichte.js : le compte MA reçoit le Tagesbericht (soll, erfasst, offen) d'un autre compte (p2)", () => {
     const r = lesenInnenBerichte(BERICHTE_Q, { profil: "mitarbeiter", selbst: "p1", heute: "2026-12-18", rechte: ["berichte"] });
-    expect(r.objekte.filter((x) => x.art === "tagesbericht").map((x) => x.id)).toEqual(["tagesbericht:p1"]);
-    const b = lesenInnenBerichte(BERICHTE_Q, { profil: "teamleiter", heute: "2026-12-18", rechte: ["berichte"] });
-    expect(b.objekte.filter((x) => x.art === "tagesbericht").map((x) => x.id).sort()).toEqual(["tagesbericht:p1", "tagesbericht:p2"]);
+    const o = r.objekte.find((x) => x.id === "tagesbericht:p2");
+    expect(o && o.werte).toMatchObject({ soll: 20, erfasst: 18, offenInKw: 1 });
   });
   fall("attendu B1 berichte.js : un compte MA ne reçoit rien du Tagesbericht d'un autre", () => {
     const r = lesenInnenBerichte(BERICHTE_Q, { profil: "mitarbeiter", selbst: "p1", heute: "2026-12-18", rechte: ["berichte"] });

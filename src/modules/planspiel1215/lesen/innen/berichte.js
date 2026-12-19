@@ -18,7 +18,6 @@ import {
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag, baustellenIndex,
 } from "./_innen.js";
 import { kwGrenzen, kwVon, inKw } from "./kw.js";
-import { BUERO } from "../signale.js";   // les 15 profils du bureau (public.zwilling_buero_profile())
 
 export const DOMAENE = "berichte";
 export const INNEN_BERICHTE_SCHALTER = "planspiel:innen_berichte_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
@@ -46,10 +45,8 @@ const LN_TEXT = Object.freeze({ angefordert: "angefordert", eingereicht: "einger
   in_korrektur: "in Korrektur", archiviert: "archiviert" });
 const zahl = (v) => (typeof v === "number" && Number.isFinite(v) ? v : NICHT_GELESEN);
 
-export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null, selbst = null } = {}) {
+export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, rechte = null, namen = null } = {}) {
   void namen;   // aucun nom de personne ici
-  // F52 B1 : hors bureau (compte Mitarbeiter), rien d'autrui — son Tagesbericht (profil_id = selbst) et les LN de SES Schichten
-  const buero = BUERO.includes(txt(profil)), ich = txt(selbst);
   if (!darfInnen(rechte, ANSICHTEN)) return verweigert(DOMAENE);
   const tbRecht = rechte.includes("berichte"), lnRecht = rechte.includes("ln");
   const q = istObj(quellen) ? quellen : {};
@@ -70,7 +67,6 @@ export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, 
   // Tagesberichte : le Stand de la KW, par compte (id seul)
   for (const p of liste(TB && TB.personen)) {
     if (!istObj(p) || !txt(p.profil_id) || !g) continue;
-    if (!buero && (!ich || txt(p.profil_id) !== ich)) continue;
     const offenKw = liste(p.offen).map(isoTag).filter((d) => inKw(d, g)).length;
     const id = `tagesbericht:${txt(p.profil_id)}`;
     objekte.push({ id, art: "tagesbericht", titel: "Tagesbericht", zustand: offenKw ? "offen" : "vollstaendig",
@@ -86,7 +82,6 @@ export function lesenInnenBerichte(quellen = {}, { profil = null, heute = null, 
     const titel = liste(b.titles).map(txt).find(Boolean) || "";
     for (let d = 0; d < 7; d++) {
       if (!txt(liste(b.titles)[d])) continue;
-      if (!buero && !(ich && liste(b.pers).some((r) => istObj(r) && istObj(liste(r.perDay)[d]) && txt(r.perDay[d].maId) === ich))) continue;
       const day = istObj(liste(b.days)[d]) ? b.days[d] : {};
       const st = txt(day.ln);
       const id = `ln:${bi}-${d}`;

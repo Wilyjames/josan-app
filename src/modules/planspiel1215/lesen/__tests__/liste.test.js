@@ -54,12 +54,11 @@ describe("lesenListe — les mêmes éléments que la ville", () => {
     expect(JSON.stringify(z)).not.toMatch(/\d\s?h\b/);
   });
   it("les noms selon namenRegel : bureau voit les noms ; Mitarbeiter seulement « Du » ; autre profil aucun", () => {
-    const zeile = (profil, selbst) => lesenListe(quellen({ selbst }), { profil }).zeilen.find((x) => x.id === "bau.nord");
-    expect(zeile("chefin").wer).toEqual(["Test Person A", "Test Person B"]);
-    expect(zeile("mitarbeiter", "Test Person B").wer).toEqual(["Du"]);
-    // F52 L1b : hors bureau, seulement les Baustellen où la personne connectée travaille — sans `selbst`, aucune
-    expect(zeile("mitarbeiter")).toBeUndefined();
-    expect(zeile("gast")).toBeUndefined();
+    const wer = (profil, selbst) => lesenListe(quellen({ selbst }), { profil }).zeilen.find((x) => x.id === "bau.nord").wer;
+    expect(wer("chefin")).toEqual(["Test Person A", "Test Person B"]);
+    expect(wer("mitarbeiter", "Test Person B")).toEqual(["Du"]);
+    expect(wer("mitarbeiter")).toBeUndefined();
+    expect(wer("gast")).toBeUndefined();
   });
   it("Signale → sig.<typ>, événements → ev.<bild> : les ids de la ville ; chacun ouvre son intérieur", () => {
     const z = lesenListe(quellen(), { profil: "chefin" }).zeilen.filter((x) => x.art === "signal");
