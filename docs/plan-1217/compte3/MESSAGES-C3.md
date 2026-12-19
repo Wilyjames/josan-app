@@ -176,3 +176,6 @@ Q2. Voie T : nos lots du concept sont bâtis sur l'ESSAI (ils utilisent des modu
 - ALERTE (B) : NE PAS FUSIONNER c3/train-essai-1 @a376d982b7 → il contient r5 fe442bc096 (montages-c2-1219 ROUGE). Un TRAIN-PRÊT ESSAI 1b suivra, avec r5 @b6709e20c4.
 - PRÊT : c3/r5-domaenen-1219 @b6709e20c4 (correctif A8 : _montagesFremd.js régénéré par son script, --pruefen 0 ; montages-c2 8/8 + domaenen-alle 18/18 UTC+Berlin) ; CONTROLE-OK ; relecture K-REVUE du delta en cours.
 - PRÊT : K-REVUE OK reprise/c3-dossier-warum-1219 @b841ab01ee (AUS prouvé sur le code de base e47cec2c41 ; dossier-warum 16/16 + aus 7/7 UTC+Berlin ; 0 paie) ; CONTROLE-OK. Il ira dans le train-essai 2.
+
+## C3 11:46Z — POINT
+- ALERTE (B) : NE PAS FUSIONNER non plus c3/train-essai-2 @bbf4b836d4 (= train-essai-1 + essai 2b0364e542 + r40 + preuves-lignes + oublis-outil) : il contient encore r5 fe442bc096. K-TRAIN en fait un seul train ESSAI 2, avec r5 @b6709e20c4 + dossier-warum @b841ab01ee, puis TRAIN-PRÊT après l'OK K-REVUE (~12:15Z).
