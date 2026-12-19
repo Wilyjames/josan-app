@@ -113,7 +113,10 @@ describe("③ l'hôte V2Krise.jsx", () => {
     // C2-MONTAGES-C2 F33 (porte par profil), C2-RESSOURCES (nachweisDazu, 7.9), C2-AUDIT-04-05 (ArbeitsstandMarke, 5.5).
     const ohneC2 = ohne.replace('import { v2SichtbarFuerIch, V2_ECRAN_KRISE } from "./schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */', 'import { v2KriseAn } from "./schalter.js";').replace("if (!v2SichtbarFuerIch(V2_ECRAN_KRISE)) return null;", "if (!v2KriseAn()) return null;")
       .replace(' import { nachweisDazu } from "./ressourcen/nachweisHost.jsx";   /* C2-RESSOURCES : concept:v2_ressourcen_1219 AN → le Machbarkeitsnachweis (7.9) dessous ; AUS : l\'élément tel quel, rien chargé */', "").replace("return nachweisDazu(datenWahl({ fiktiv: () => kriseVollDazu(<Inhalt />), echt: () => <EchtKrise /> }).daten);", "return datenWahl({ fiktiv: () => kriseVollDazu(<Inhalt />), echt: () => <EchtKrise /> }).daten;")
-      .replace(' import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */', "").replace('<KopieBand /><ArbeitsstandMarke stand="kopie" />', "<KopieBand />");
+      .replace(' import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */', "").replace('<KopieBand /><ArbeitsstandMarke stand="kopie" />', "<KopieBand />")
+      // + C2-FRISTEN-FRAGIL (a6f77b358c, intégration c2) : l'import et l'enveloppe du retour, mêmes lignes
+      .replace(' import { fristenDazu } from "./fristen/fristenHost.jsx";   /* C2-FRISTEN-FRAGIL : concept 8.3, 8.4 (concept:v2_fristen_fragil_1219 ; AUS : l\'élément tel quel, rien chargé) */', "")
+      .replace("export function V2Krise() { return fristenDazu(V2KriseKern()); } function V2KriseKern() {   // C2-FRISTEN-FRAGIL : clé AUS → V2KriseKern() tel quel (même objet)", "export function V2Krise() {");
     expect(ohneC2 === alt ? "" : "V2Krise.jsx diffère au-delà du complément").toBe("");
   });
 });
