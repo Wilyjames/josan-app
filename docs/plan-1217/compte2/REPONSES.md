@@ -360,3 +360,18 @@ Info : clés AN en prod = valeur chaîne "an" (jamais true).
 3. **Il ajouterait une ligne à `src/lib/rechte.js`** (hunk `@@ -348,3 +348,4`). La règle hôte est « lignes complétées », pas de ligne ajoutée. rechte.js se dépose déjà dans la porte sur sa ligne 32 existante.
 4. **Il créerait un 2ᵉ mécanisme** (`lib/rechteKarte.js`) en parallèle de la porte appTor, pour la même fonction hatRecht : deux lecteurs à garder égaux, pour rien.
 Rien n'est perdu : `meineProfileRein.js` et son banc (de #198) sont dans l'essai et verts.
+
+## QUELLEN 1219 05:05Z · revue P-16 c2-int-paie-jsx @707a32b281 (PAIE-JSX.md + 3 patchs besoins/paie-jsx) : CLASSER, docs seuls — aucun patch à APPLIQUER
+Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour les 3 patchs. L'état actuel vient de chacun d'eux :
+- **Patch 1 (c2-sorties faulKarte + supabaseKarte) : remplacé.** La porte A61 `kern/appTor.js` + `kern/appFaul.js` (QUELLEN #111/#130/#167, DOSSIER #218) fait la même chose, une seule fois, et elle est dans l'essai :
+  - `appSupabase()` et `appFaul()` ;
+  - les dépôts par supabase.js et FaulerBildschirm.jsx, chacun sur une ligne existante.
+  Deux lecteurs de plus (faulKarte, supabaseKarte) seraient un 2ᵉ mécanisme pour les mêmes fonctions.
+- **Patch 9 (keine-paie .jsx « en dernier ») : remplacé.** Le cliquet `.jsx` (`ROUGE_JSX_19_12`, #111) est dans keine-paie.test.js et a déjà rétréci (V2Pilot, pilotHost : #180 ; EntscheidungAnlegen : #218) : 467/467 sur l'essai.
+- **Patch 2 (Lage par `lib/lageRechnenPort.js`, tuyau T4) : REFUSÉ tel qu'écrit.**
+  - (a) Il dépose une **FONCTION** (`leitstandRechnen`) dont la chaîne atteint `woche.js`. La règle COORD : une logique qui tire woche.js dépose des RÉSULTATS, jamais des fonctions.
+  - (b) Il **ajoute une ligne** à `leitstandPremium/modell.js` (`@@ -51,3 +51,4`). La règle hôte est « lignes complétées ».
+  - (c) Il **assouplit** la garde montages-c2 (`≤ 4` → `≤ 5` lignes changées pour V2LageKopf).
+  - (d) Il ne s'applique plus.
+  - **T4 reste ouvert** (V2LageKopf / V2LageVoll → `zwillingRegler/stundenKette.js` → `woche.js`, it.fails dans keine-paie-jsx). Proposé : le propriétaire de la Lage (compte 1, LAGE / C) dépose le RÉSULTAT du calcul de la semaine affichée dans la porte, depuis l'hôte Leitstand qui le calcule déjà, et la Lage V2 le lit. À trancher par COORD, avec preuve d'égalité.
+- `docs/plan-1217/audit/PAIE-JSX.md` : à garder comme rapport (relevé des chaînes au 19.12), sans suite de code.
