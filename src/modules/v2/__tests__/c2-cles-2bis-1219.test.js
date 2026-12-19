@@ -92,13 +92,14 @@ const LECTEUR = {
   "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
   "fix:v2_sans_kopie_1219": "ansicht/ohnekopie/schalter.js",   // I159 (C2-SANS-KOPIE) : clé c2, fiche c2
   "fix:pilot_kopie_wort_1219": "ansicht/pilot/kopieWort.js",   // I148i : clé c2 neuve, fiche fix-pilot-kopie-wort-1219.md
-  "concept:v2_rechnungen_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures (I161e : déplacé de gedaechtnis/lesen/, architektur-16-1-2)
-  "concept:v2_tausch_echt_1219": "ansicht/tausch/tauschEcht.js",   // I161d (R57) : lecteur réel des échanges acceptés
+  "concept:v2_rechnungen_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I161 (R25) : lecteur réel des factures
+  "concept:v2_tausch_echt_1219": "ansicht/tausch/tauschEcht.js",   // I161d (R57) : lecteur réel des échanges acceptés (via I161e e810b64385)
   "concept:v2_rechnungen_bezahlt_echt_1219": "ansicht/rechnungen/rechnungenEcht.js",   // I158g (R25) : 2e source, bezahltAm des factures
   "concept:v2_exposition_echt_1219": "ansicht/exposition/expositionEcht.js",   // I158g (R44) : exposition unique sur la semaine réelle
   "fix:assistent_ma_abwesend_1219": "../../lib/assistent/wissen/gruppe-betrieb.js",   // I150e/01 (besoin compte 2, d95023367a) : clé c2, fiche c2 ; lecteur HORS v2 (assistant)
   "concept:v2_fristen_echt_1219": "ansicht/fristen/fristenEcht.js",   // I150i (C2-FRISTEN-STADT) : Fristen réelles (zwilling_fakten.frist), fiche c2
-  "concept:v2_prognose_echt_1219": "gedaechtnis/lesen/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
+  "fix:v2_ueberwachung_datum_1219": "ansicht/ueberwachung/schalter.js",   // I163d : dates TT.MM.JJJJ de la surveillance ; lecteur strict schalterAn(…) === true
+  "concept:v2_prognose_echt_1219": "ansicht/prognose134/prognoseEcht.js",   // I166b (§13.4) : lecteur réel n3_prognose_ist, clé c2, fiche c2
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -166,7 +167,7 @@ describe("§2bis · inventaire fermé des clés c2", () => {
     expect(ohne).toEqual([]);
   });
   it("63 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(73);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I161d : + concept:v2_tausch_echt_1219 ; I158g : + concept:v2_rechnungen_bezahlt_echt_1219, concept:v2_exposition_echt_1219
+    expect(CLES.length).toBe(74);   // I160b : + fix:sicht_reel_leser_1219 (cfd55347d0) ; I161 : + fix:v2_sans_kopie_1219, concept:v2_rechnungen_echt_1219 ; I150e/01 : + fix:assistent_ma_abwesend_1219 ; I150i : + concept:v2_fristen_echt_1219 ; I163d (RACCORD) : + fix:v2_ueberwachung_datum_1219 ; I161d : + concept:v2_tausch_echt_1219 ; I158g : + concept:v2_rechnungen_bezahlt_echt_1219, concept:v2_exposition_echt_1219
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });

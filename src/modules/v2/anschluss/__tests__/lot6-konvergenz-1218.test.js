@@ -1,6 +1,8 @@
 // V2-RACCORD LOT 6 (plan 1217) — 16.1–16.2, 16.7 : écrans, Mein Zwilling (Terrain compris), Josan lisent UN calcul.
-import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import fs, { readdirSync, statSync } from "node:fs";   // fs.readFileSync : espionnable (contre-épreuve PAIE)
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
+const readFileSync = (f, enc) => fs.readFileSync(f, enc);
 import { join } from "node:path";
 import { echtStand } from "./_echtWelt.js";
 import { lauf, _laufZaehler, _laufLeeren, echteVerdikte, echterPlan, echteDoppelbelegungen, echterVergleich, echteKrise } from "../echt.js";
@@ -91,7 +93,8 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
+  const paie = (p) => { const r = `src${p.slice(R.length)}`; return /^lohn/i.test(r.split("/").pop()) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p)) return [];   /* PAIE : exclu par son NOM, AVANT stat et lecture */ return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
   // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
   //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
   //  · DOSSIER (19.12, grappe (d) RECETTE) : hooks/useC2Quellen.js → v2/kanal/ (F16 cc0e8ad3db, POSE-N fusion 25) : chatEreignis.js et
@@ -103,8 +106,17 @@ describe("④ registre des consommateurs et gardes", () => {
   const DEPOSANTS = Object.freeze(["/supabase.js", "/components/FaulerBildschirm.jsx", "/lib/rechte.js", "/lib/fixProfileSicht1216.js", "/lib/vernetzung/ausfuehren.js"]);   // A61 : déposants de kern/appTor.js
   const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/hooks/useC2Quellen.js": "kanal", "/modules/planspiel1215/host/innenMotor.jsx": "quellen", "/modules/bestaetigung/hooks.js": "quellen", "/supabase.js": "kern", "/components/FaulerBildschirm.jsx": "kern", "/lib/rechte.js": "kern", "/lib/fixProfileSicht1216.js": "kern" });   // + A61 #121 / A61 (2) (QUELLEN 19.12, patch compte 2 rouges-tete/01 + P) — comme zeit.test : l'app DÉPOSE dans la porte kern/appTor.js (aucun import dans la porte), elle ne lit rien de la V2 ; étroit : une seule ligne v2 par fichier, vérifiée plus bas
   it("hors de v2/, le modèle V2 n'est lu QUE par anschluss ou les écrans v2/ansicht", () => {
-    const fremd = dateien(R).filter((f) => !f.includes("/modules/v2/"))
-      .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`))
+    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours de src/ n'ouvre AUCUN fichier de paie
+    let roh, gelesen;
+    try {
+      roh = dateien(R).filter((f) => !f.includes("/modules/v2/"))
+        .flatMap((f) => (readFileSync(f, "utf8").match(/from\s+"[^"]*\/v2\/[a-z]+\//g) || []).map((m) => `${f.slice(R.length)} ${m}`));
+      gelesen = spion.mock.calls.map(([f]) => `src${String(f).slice(R.length)}`);
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(100);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
+    for (const f of ["src/lib/woche.js", "src/a/AbwesenheitenView.jsx", "src/a/vertretungQuelle.js", "src/a/maLohnSicht.js", "src/lib/lohnPruefung.js", "src/modules/lohn/a.js", "src/x/lohnsaetze.js"]) expect(PAIE_NAME.test(f), f).toBe(true);
+    const fremd = roh
       .filter((m) => !/\/v2\/(anschluss|ansicht)\//.test(m))
       .filter((m) => !Object.entries(PUR_NAMENTLICH).some(([datei, ziel]) => m.startsWith(`${datei} `) && m.endsWith(`/v2/${ziel}/`)))
       .filter((m) => !(DEPOSANTS.includes(m.split(" ")[0]) && m.endsWith("/v2/kern/")));
