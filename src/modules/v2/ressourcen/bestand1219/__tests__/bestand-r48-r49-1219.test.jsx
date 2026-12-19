@@ -202,6 +202,12 @@ describe("④ clé AUS : rien ; contre-épreuve AN", () => {
     expect(diffFremd(diff([zeile], []), ECHT_KOMPLEMENTE)).not.toEqual([]);   // ligne d'avant absente
     expect(() => vorher(neu.replace("{bestandDazu()}", "{bestandDazu()}{bestandDazu()}"), ECHT_KOMPLEMENTE, "x")).toThrow(/2 fois/);
     expect(() => vorher(neu.replace("{bestandDazu()}", ""), ECHT_KOMPLEMENTE, "x")).toThrow(/0 fois/);
+    // X1 (c3/croisement-r48-mz01-1219) : la paire de REMPLACEMENT de mz01 (ligne d'avant « voll ? w2 : w2.daten ») — un écart autour
+    // de l'appel (ex. l'objet passé à mitRechten changé, invisible au double rendu mz01 qui ne remplace que mitRechten/mitKopf) → ROUGE
+    const mz = neu.split("\n").find((l) => l.includes("mitRechten(w2, L)"));
+    const mzVor = mz.replace("voll ? (w2 && w2.daten != null ? mitRechten(w2, L) : w2) : w2.daten", "voll ? w2 : w2.daten");
+    expect(diffFremd(diff([mz], [mzVor]), ECHT_KOMPLEMENTE)).toEqual([]);   // témoin
+    expect(diffFremd(diff([mz.replace("mitRechten(w2, L)", "mitRechten({ ...w2, grund: w2.grund || \"x\" }, L)")], [mzVor]), ECHT_KOMPLEMENTE)).not.toEqual([]);
   });
   it("AN sans droit « plan » lu : rien (jamais une carte vide inventée)", () => {
     karte({ [ECHT]: "an", [V2_BESTAND_GEMEINSAM_1219]: "an" });
