@@ -764,3 +764,25 @@ Méthode : merge-tree dans l'essai + contrôle ligne à ligne des ajouts (absent
 | reprise/c2-seul-sur-tete-1219b | 1eb6792378 | DOCS → LIVRER P-34 |
 | reprise/quellen-t4-lage-1219 | 148ef6673c | WIP (QUELLEN, commit « T4 (WIP) ») — pas de numéro ; à reclasser à son PRÊT |
 
+### A-oublis-0545 · SANS-VERDICT de `PROD=0cfa530676 oublis.sh` (19.12 ~05:45Z) — V2-RACCORD, essai 813997e1de
+
+| branche | sha | verdict |
+|---|---|---|
+| reprise/p-h6-garde-1219 | 6a63c72da4 | LIVRER → P-35 |
+| reprise/rouges-planspiel-null-hotfix-1219 | e07bc4deec | LIVRER (candidat HOTFIX) → P-36 |
+| reprise/c-cles-corrections-1219 | 2ca81ed65c | LIVRER → P-37 |
+| reprise/c2-index-besoins-1219d | 4374afd38f | LIVRER LE CONTENU SEUL → P-38 (branche de 704 commits non posable) |
+| reprise/c2-int-banc-croise-b-1219-tete2 | 4675f9a9c0 | LIVRER après rebase → P-39 |
+| reprise/c2-seul-allumage-post-pose-1219 | 85b6c95a49 | LIVRER → P-40 |
+| reprise/c2-seul-chromium-rendu-1219 | 49fa1c7e93 | LIVRER → P-41 |
+| reprise/c2-seul-gardes-derivees-1219 | 980fb33f91 | LIVRER → P-42 (déplacer besoins/ racine) |
+| reprise/dossier-d3-chromium-1219 | 2f0e5ecf3c | LIVRER après rebase → P-43 |
+| reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | LIVRER après rebase sur #277 → P-44 |
+| reprise/c2-seul-rouges-anciens-1219-tete | 80720db4fd | LIVRER → P-45 |
+| reprise/c2-seul-paie-garde-graphe-1219 | 3b9d270484 | LIVRER → P-46 |
+| reprise/c2-seul-rouges-tete-nue-1219 | 1b1455a863 | LIVRER → P-47 |
+| reprise/planspiel2-ablauf-gesten-1219 | c004a40634 | LIVRER → P-48 (affichage changé sans clé, à trancher) |
+| reprise/c2-seul-ma-optionen-1219b-tete | ee3c5031f0 | DÉJÀ DEDANS (0/35 ligne absente) |
+| reprise/pose-1219-hotfix7 | 4827b151a4 | WIP HOTFIX7 de TERRAIN (commits « WIP HOTFIX7 ») — pas de numéro, c'est le hotfix en cours |
+| reprise/selbst-d2-stopp-deckel-1219 | d9b3d27627 | WIP SELBST — contient encore 640000 (refusé) ; la branche unique 650000–670000 annoncée par COORD la remplacera |
+
