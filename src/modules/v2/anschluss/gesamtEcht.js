@@ -22,6 +22,7 @@ import { gesamtPruefen } from "../szenario/gesamt.js";
 import { bueroPruefen } from "../ressourcen/buero.js";
 import { hausAktiv } from "../ressourcen/betten.js";
 import { berlinTeile, plusTage, istIsoTag } from "../kern/zeit.js"; import { schlechtester } from "../kern/verdikt.js";
+import { ungeleseneDomaenen, weltOhneIds, artikelErsatz } from "./domaenenAlle1219.js";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : rien de changé)
 import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js"; import { fahrerAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js"; import { verwaistePruefung } from "./fahrerEcht1219.js";   // I160e R09 (fix:v2_fahrer_echt_1219, option `fahrerEcht` posée par echt.js ; AUS : rien appelé)
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -101,13 +102,14 @@ export function weltAusLesung(a, stand, { werkzeuge = {}, fahrerEcht = false } =
     pruef[b.engagementId] = p;
     return e;
   });
-  const welt = {
+  const welt = weltOhneIds({
     engagements,
     personal: { ressourcen: e0.ressourcen, zuteilungen: e0.zuteilungen, quellen: e0.quellen, pflichtQuellen: e0.pflichtQuellen, regeln: e0.regeln, hinweise: e0.hinweise },
     fahrzeug: fzGelesen ? a.welt.fahrzeug : null,
     betten: haeuser ? a.welt.betten : null,
     material: matGelesen && mz ? { ...a.welt.material, reservierungen: liste(a.welt.material.reservierungen).filter((r) => !genutzt.has(r.engagementId)) } : null,
-  };
+
+  });   // K-R5 ④ : AUS → le même objet
   return { welt, pruef };
 }
 
@@ -141,7 +143,7 @@ export function pruefText(p) {
  */
 /** Le nom d'un manque d'un autre domaine (les moteurs R-C le disent par `typ`, `artikelId` ou `funktion: "fahrer"`). */
 export function fehltName(f, artikelName = () => null) {
-  if (f.typ === "artikel") return artikelName(f.artikelId) || `Artikel ${f.artikelId}`;
+  if (f.typ === "artikel") return artikelName(f.artikelId) || artikelErsatz() || `Artikel ${f.artikelId}`;   // K-R5 ④ : AN « ein Artikel »
   if (f.typ === "bett") return "Bett";
   if (f.typ === "fahrzeug") return "zulässiges Fahrzeug";
   if (f.funktion === "fahrer") return "Fahrer";
@@ -163,7 +165,7 @@ export function verdiktGesamt(vPersonal, je, p, { artikelName = () => null } = {
   };
 }
 /** Les domaines (au sens de quellen.js) dont les sources obligatoires valent pour ce verdict (règle 1). */
-export const pflichtDomaenen = (p) => ["personal", ...SCHICHT_DOMAENEN.filter((d) => p && p[d] && p[d].geprueft).map((d) => PFLICHT_DOMAENE[d])];
+export const pflichtDomaenen = (p) => ["personal", ...SCHICHT_DOMAENEN.filter((d) => p && p[d] && p[d].geprueft).map((d) => PFLICHT_DOMAENE[d]), ...ungeleseneDomaenen(p)];   // K-R5 ② : AN, un domaine non lu bloque « bereit » ; AUS : []
 
 // --- V1 à côté ------------------------------------------------------------
 const V1_TEXT = Object.freeze({ luecke: "Lücke", zu_bestaetigen: "zu bestätigen", gedeckt: "gedeckt", nicht_beurteilbar: "nicht beurteilbar" });
