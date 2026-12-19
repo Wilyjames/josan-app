@@ -955,6 +955,11 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | reprise/c-d5-final-1219 | e5cf0cac0f | P-76 |
 | reprise/mz-garde-a8-sanskopie-1219 | a774cc0da7 | P-77 |
 | reprise/c2-aus-octet-global-1219-tete3 | aa9eac507e | P-78 |
+| reprise/c2-seul-sicht-ma-nur-ich-prod-1219c | 0ef73dee69 | LIVRER EN PROD (sur hotfix7b 1ec2cda549 ; remplace -prod-1219b) |
+| reprise/c2-seul-sicht-ma-nur-ich-tete-1219b | ba7bf41a33 | DÉJÀ DEDANS (diff essai = 0) |
+| reprise/c2-seul-echt-rouges-1219 | 858ed99d24 | LIVRER (remplace cfe1c7ea32 ; patchs 02/03 retirés) |
+| reprise/c2-aus-octet-global-1219-tete4 | 7cfe0a5415 | LIVRER P-78 (remplace tete3 aa9eac507e) |
+| reprise/c2-seul-wochen-ordnung-1219b | 5d6a3e7612 | LIVRER (rebase ; remplace 281ec5546c) |
 | reprise/v2-r2-fix-1219 | c88bbb7330 | P-79 |
 | reprise/terrain-klick-r2-1219 | 7b01a6a932 | P-80 |
 | reprise/c2-seul-sicht-ma-nur-ich-tete-1219b | ba7bf41a33 | DÉJÀ DEDANS (diff vide avec l'essai) |
