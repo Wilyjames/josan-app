@@ -255,6 +255,100 @@
 //  l'a pas mesuré : le quota de 17 % l'estime.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
+// PAIE (COORD2 19.12, I174d) : le graphe d'import atteint la paie (lib/roles.js → lib/lohnKontoProfile.js, lib/geld.js → lib/lohn.js,
+// lib/woche.js…). Chaque module de paie importé dans src/ est remplacé par un bouchon AVANT tout chargement : le fichier réel n'est
+// jamais ouvert. Les noms viennent des lignes d'import des importeurs (jamais de la paie). Bouchon neutre : une valeur qui se laisse
+// appeler (→ undefined), parcourir (vide), lire (→ bouchon) et écrire en texte (""). Clé de paie AUS, aucun droit de paie.
+const { __paieStub } = vi.hoisted(() => {
+  const neutre = () => {
+    const f = function () { return undefined; };
+    return new Proxy(f, { get(t, k) {
+      if (k === Symbol.iterator) return function* () {};
+      if (k === Symbol.toPrimitive || k === "toString" || k === "valueOf") return () => "";
+      if (k === "then" || k === Symbol.toStringTag || k === "$$typeof") return undefined;
+      if (k === "length") return 0;
+      if (k in t) return t[k];
+      return neutre();
+    } });
+  };
+  return { __paieStub: (namen, mitDefault) => Object.fromEntries([...namen.map((n) => [n, neutre()]), ...(mitDefault ? [["default", () => null]] : [])]) };
+});
+vi.mock("../../components/LohnAusgleichHinweis.jsx", () => ({ default: () => null }));
+vi.mock("../../lib/lohn.js", () => __paieStub(["LNW_BIS_2400","LNW_ZUSCHLAEGE_WIE_PAIE","LOHNART_GRUNDLOHN","MINDEST_PFLICHT_AB","PAUSENREGEL","RENTABILITAET_WIE_PAIE","ZUSCHLAG_DEF","ZUSCHLAG_TYP","deutscheFeiertage","einsatzAnzeigeTotal","feiertageFuerJahr","geldLinie","gueltigAbVon","isSakraEinsatz","isSakraFn","istEinsatz","istTagVersatz","kategorienLohn","konstatOffen","lohnMonatSperrtKosten","lohnSchalterAn","lohnStamm","lohnVoll","lohnartFuerRegel","lohnartKollisionen","maByName","mitFestenLohnarten","mitUezTagesVorlauf","naechsteFreieLohnart","netMinutes","normSd","pauseMinFor","rateFor","regelGiltAm","satzHerkunft","setAusfallBezahltZuschlaege","setPausenregel","statusWirkung","vmaRegelAm","vmaTagesSatz","zuschlaegeFuer","zuschlagPflicht","zuschlagRegelnAm"], false));
+vi.mock("../../lib/lohnEinstellungenWirkung.js", () => __paieStub(["lohnEinstellungWert"], false));
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "lohn:entscheide_1111", lohnEntscheideQuelle: () => {} }));
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d == null || d === "" ? [] : [String(d)]), istLohnRecht: () => false }));
+vi.mock("../../lib/lohnMineurs.js", () => __paieStub(["LOHN_MINEURS","lohnMineurAn"], false));
+vi.mock("../../lib/lohnSchalter1117b1.js", () => __paieStub(["urlaubArbeitMitIstAn"], false));
+vi.mock("../../lib/lohnSchalter1117b1e.js", () => __paieStub(["bueroEinsaetzeFuer"], false));
+vi.mock("../../lib/lohnWocheSchaetzung.js", () => __paieStub(["wochenLohnSchaetzung"], false));
+vi.mock("../../lib/lohnarten.js", () => __paieStub(["ABZUG_LOHNARTEN","VMA_LOHNART"], false));
+vi.mock("../../lib/lohnsaetze.js", () => __paieStub(["LOHNSAETZE_KEY","STAMMDATEN_KEY","darfLohnsaetzePflegen","gemerkteLohnsaetze","lohnsaetzeMerken","ohneLohnTeil","saetzeLesbar","stammdatenLesen","stammdatenSchreiben","verschmelzen"], false));
+vi.mock("../../lib/tutorial/kapitel/lohn.js", () => __paieStub(["KAPITEL_LOHN"], false));
+vi.mock("../../lib/woche.js", () => __paieStub(["DOPPELFUNKTIONEN_STANDARD","EINGEBAUTE_CODES","FUNKTIONEN","FUNKTIONS_KATALOG","MAT_STATUS","NICHT_DURCHGEFUEHRT","UNVOLLSTAENDIG_TEXT","aktiveBaustellenNamen","allEinsaetze","auslastungStufe","bestaetigungsTorLesen","blockDays","blockHatEinsatz","buildAbsences","buildICSWecker","computeWeek","effektiveZelle","eigeneFunktionPruefen","einsaetzeImZeitraum","emptyBlock","fingerprint","funktionAnzeige","funktionsCode","funktionsKuerzel","funktionsLabel","geplanteSchicht","gleicherFingerprint","hinweisFuer","isAbsent","markenNormalisieren","nextShifts","niemandVorOrt","normFeld","normOrt","normZeit","packWeek","problemSchichten","ruheVerstoesse","sakraOf","schichtenVonQuelleSetzen","schnappschuss","setBestaetigungsTor","setDurchfuehrung","setEigeneFunktionen","unpackWeek","weekAuslastung","weekEinsaetze","weekEinsaetzeSichtbar","weekIndexForDate","zeileUnvollstaendig","zusatzNormalisieren","zusatzZusammenfassen"], false));
+vi.mock("../../modules/antraege/lohnAuditFix1208.js", () => __paieStub(["loeschSperre","vorschussSperrstandPruefen","vorschussZielMonat"], false));
+vi.mock("../../modules/dateien/lohnexport.js", () => __paieStub(["EXPORT_STAND","EXPORT_TYPEN","LOHNEXPORT_HERKUNFT","LOHNEXPORT_KEY","LOHNEXPORT_QK","ersetztText","exportBilanz","exportKanalVon","exportMann","exportMonat","exportPersonen","exportSchluessel","exportTyp","gehalteneExporte","glockenDateien","lohnExportAblegen","lohnExportEintrag","lohnExportListe","lohnExportName","lohnExportRepository","pruefsumme"], false));
+vi.mock("../../modules/dokumentation/buecher/lohn.js", () => __paieStub(["LOHN_DOMAENEN","lohnbuch"], false));
+vi.mock("../../modules/fuhrpark/lohnEntscheidung.js", () => __paieStub(["lohnEntscheidungenLesen"], false));
+vi.mock("../../modules/lohn/abrechnungGlocke.js", () => __paieStub(["lohnAbrechnungGlockeAus"], false));
+vi.mock("../../modules/lohn/abrechnungenGruppenSchalter.js", () => __paieStub(["abrechnungenGruppenAn"], false));
+vi.mock("../../modules/lohn/auditFix1208.js", () => __paieStub(["auditFix1208An"], false));
+vi.mock("../../modules/lohn/azk.js", () => __paieStub(["AZK_KORREKTUR_KEY"], false));
+vi.mock("../../modules/lohn/azkAuszahlungMonat.js", () => __paieStub(["azkAuszahlungStatistik"], false));
+vi.mock("../../modules/lohn/azkEinstellungenRegel.js", () => __paieStub(["AZK_EINSTELLUNGEN_KEY"], false));
+vi.mock("../../modules/lohn/buero.js", () => __paieStub(["BUERO_QK","bueroAbwesenheitDazu","bueroKategorienJeMa","bueroLohnMonat","bueroRepository","seedeDemoBuero"], false));
+vi.mock("../../modules/lohn/bueroPersonal.js", () => __paieStub(["DISPO_VERZEICHNIS_KEY","siehtBueroPersonal"], false));
+vi.mock("../../modules/lohn/components/DatevPnrFeld.jsx", () => __paieStub([], true));
+vi.mock("../../modules/lohn/components/EinsatzbereichFeld.jsx", () => __paieStub([], true));
+vi.mock("../../modules/lohn/components/LohnBetragHinweis.jsx", () => __paieStub([], true));
+vi.mock("../../modules/lohn/components/LohnSperrenBaustelle.jsx", () => __paieStub([], true));
+vi.mock("../../modules/lohn/components/RechnungsausgangImport.jsx", () => __paieStub([], true));
+vi.mock("../../modules/lohn/components/StundensatzMatrix.jsx", () => __paieStub(["StundensatzAbweichungen"], false));
+vi.mock("../../modules/lohn/components/ZuschlagRegelZusatz.jsx", () => __paieStub(["UezHinweis","UezSchwelle","ZuschlagEinheitWahl"], false));
+vi.mock("../../modules/lohn/datevGrundlage.js", () => __paieStub(["datevGrundlageCsv","datevGrundlageZeilen"], false));
+vi.mock("../../modules/lohn/datevOhnePnr.js", () => __paieStub(["datevOhnePnrFragen","datevZeilenOhnePnr"], false));
+vi.mock("../../modules/lohn/doppelzeile.js", () => __paieStub(["ohneDoppelzeilen"], false));
+vi.mock("../../modules/lohn/einheit.js", () => __paieStub(["LOHN_EINGAENGE","lohnMonatEinheitlich"], false));
+vi.mock("../../modules/lohn/farben.js", () => __paieStub(["AMBER_LESBAR"], false));
+vi.mock("../../modules/lohn/feiertagAltEditor.js", () => __paieStub(["altEditorFeiertagDazu"], false));
+vi.mock("../../modules/lohn/grundlageAusgleich.js", () => __paieStub(["grundlageAusgleichArgument","useGrundlageAusgleich"], false));
+vi.mock("../../modules/lohn/hooks.js", () => __paieStub(["useLohnSonderfaelle"], false));
+vi.mock("../../modules/lohn/klaerung.js", () => __paieStub(["LOHN_KLAERUNG_QK","lohnKlaerungRepository"], false));
+vi.mock("../../modules/lohn/konditionen.js", () => __paieStub(["konditionenAnwenden","lohnMotorNachziehen"], false));
+vi.mock("../../modules/lohn/konditionenVorladen.js", () => __paieStub(["useKonditionenVorladen"], false));
+vi.mock("../../modules/lohn/lnVersionenMarke.js", () => __paieStub(["mitLnMarkeNachLoeschen"], false));
+vi.mock("../../modules/lohn/logic.js", () => __paieStub(["NACHTRAG_SPALTE","mindestAusGeld","mindestJeTag","mindestZeile","zaehltMit"], false));
+vi.mock("../../modules/lohn/lohnAusgleich.js", () => __paieStub(["abschlussVorher","lohnAusgleich"], false));
+vi.mock("../../modules/lohn/lohnGruppeKategorien.js", () => __paieStub(["kategorienQuellenJeFiche"], false));
+vi.mock("../../modules/lohn/lohnGruppeMaId.js", () => __paieStub(["fichenMitNamen","lohnGruppeMaIdAn","lohnGruppeResolver","lohnKarteFiche","lohnKartePrueflinge","lohnKarteZeile"], false));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
+vi.mock("../../modules/lohn/lohnGruppeSonderfall.js", () => __paieStub(["mindestGruppen","mindestJeTagSumme","sonderfallMaId","sonderfallZelle"], false));
+vi.mock("../../modules/lohn/lohnMonatQuelle.js", () => __paieStub(["lohnMonatArgumente","lohnMonatKonfig","useLohnMonatQuellen"], false));
+vi.mock("../../modules/lohn/lohnabrechnungen.js", () => __paieStub(["lohnabrechnungenGruppen"], false));
+vi.mock("../../modules/lohn/meineAbrechnungen.js", () => __paieStub(["abrechnungenAnzeigen","meineLohnabrechnungen"], false));
+vi.mock("../../modules/lohn/mindestGrund.js", () => __paieStub(["MINDEST_GRUND_HINWEIS","MINDEST_OHNE_GRUND","MINDEST_SD_QK","mindestGrundFehler","mindestGrundPflicht","mindestGrundPruefen","mindestStammdatenLesen"], false));
+vi.mock("../../modules/lohn/nachweis.js", () => __paieStub(["KATEGORIE_VORRANG","arbeitsTageVon","einTagEineKategorie","istLeserFuer","kategorienAusDaten","kategorienVerlauf","vmaRegel"], false));
+vi.mock("../../modules/lohn/pruefassistent.js", () => __paieStub(["PRUEF_URSACHE","lohnAnomalien","lohnZeilenAus"], false));
+vi.mock("../../modules/lohn/rechnungsausgangImport.js", () => __paieStub(["lnOffenbachImportAn"], false));
+vi.mock("../../modules/lohn/rechte.js", () => __paieStub(["NUR_SUIVI_ROLLEN","darfLohn","lohnSchreibRollen","rechtEntzogenText"], false));
+vi.mock("../../modules/lohn/repository.js", () => __paieStub(["LOHN_KONDITIONEN_KEY","LOHN_KONFIG_KEY","seedeDemoLohn"], false));
+vi.mock("../../modules/lohn/sonderfallNamen.js", () => __paieStub(["sonderfallNamenRepository"], false));
+vi.mock("../../modules/lohn/stammdatenRueckleser.js", () => __paieStub(["geprueftSchreiben"], false));
+vi.mock("../../modules/lohn/stundenkontoGutschrift.js", () => __paieStub(["abwesenheitsTage","stundenkontoGutschrift"], false));
+vi.mock("../../modules/lohn/stundenlohnFeld.js", () => __paieStub([], true));
+vi.mock("../../modules/lohn/stundenlohnTabelle.js", () => __paieStub(["beimVerlassen","stammdatenHeute","stundenlohnAlteTabelle"], false));
+vi.mock("../../modules/lohn/uezEditorSperre.js", () => __paieStub(["UEZ_EDITOR_SPERRE_TEXT","uezAktivGesperrt","uezEditorEntschaerfen"], false));
+vi.mock("../../modules/lohn/vertragsWochen.js", () => __paieStub(["stundenkontoSoll","vertragsWochenstunden"], false));
+vi.mock("../../modules/lohn/zeilenDerPerson.js", () => __paieStub(["lohnZeilenDerPerson"], false));
+vi.mock("../../modules/lohn/zuschlagSaetze.js", () => __paieStub(["ZS_FS","ZS_NUR_LESEN","darfZuschlaegeBearbeiten"], false));
+vi.mock("../../modules/ma-profil/lohnNeuMarke.js", () => __paieStub(["lohnNeuFuer","profilGlockenTypen"], false));
+vi.mock("../../modules/statistik/lohnPforte.js", () => __paieStub(["useLohnPforte"], false));
+vi.mock("../../modules/statistik/lohnSichtbarkeit.js", () => __paieStub(["KLEINE_GRUPPE_HINWEIS","LOHN_NICHT_SICHTBAR","istKleineGruppe"], false));
+vi.mock("../../modules/statistik/lohnkosten.js", () => __paieStub(["LOHNKOSTEN_FEHLEN_WORT","LOHNKOSTEN_QK","agregatVon","lohnkostenAblegen","lohnkostenBeimAbschluss","lohnkostenFehlenAusSumme","lohnkostenLaden","lohnkostenRepository","lohnkostenServerAn","mitLohnkosten","serverMonate"], false));
+vi.mock("../../modules/tagesbericht/vertretungQuelle.js", () => __paieStub(["VORAUS_TAGE","kontenNamen","meineProjizieren","meineZeitraum","planProjizieren","ungedecktJeFunktion"], false));
+vi.mock("../../modules/verlauf/lohnMaske.js", () => __paieStub(["GEHALT_AKTIONEN","KORREKTUR_AKTION","STUNDENSATZ_AKTIONEN","betragVerdeckt","gehaltMaskieren","lohnsatzMaskeAn"], false));
+vi.mock("../../modules/zeitbefund/maLohnSicht.js", () => __paieStub(["MA_IST_GEPRUEFT_LESEN","abrechnungGlocke","geprueftNichtFrei","korrekturGlocke","korrekturGlockeWeg","maIstLage","maLohnGlockeSenden","maLohnGlockeZurueckziehen"], false));
+vi.mock("../../styles/refonte/lohn.js", () => ({ REFONTE_LOHN_CSS: "" }));
 
 // ------------------------------------------------------------
 //  LE REACT DE PRODUCTION, celui que le build sert. NODE_ENV vaut
@@ -297,7 +391,12 @@ const { diagnose } = await import("../../lib/diagnose.js");
 const { clean: CLEAN } = await import("../../lib/format.js");
 
 const ROOT = process.cwd();
-const lies = (p) => readFileSync(join(ROOT, p), "utf8");
+// PAIE (COORD2 19.12, I174d) : aucun fichier de paie n'est ouvert. Filtre testé AVANT toute lecture : PAIE_NAME /i
+// (même source que docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs, règle reprise/c2-seul-paie-name-i-1219) || /(^|\/)lohn/i.
+// Ce que les fichiers de paie importent n'est donc pas recensé (NON COUVERT, À DESSEIN) ; leurs chemins sont listés dans c.paie.
+const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+const paieName = (rel) => { const r = String(rel).replace(/\\/g, "/"); return /(^|\/)lohn/i.test(r) || PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
+const lies = (p) => { if (paieName(p)) throw new Error(`PAIE : lecture refusée (${p})`); return readFileSync(join(ROOT, p), "utf8"); };
 const html = (el) => renderToStaticMarkup(el);
 /** Les registres COMPLETS : le texte des fichiers, relu en JSON — ce que vitest sert pour leur import (le banc
  *  de projection le vérifie), sans les 4 Mo de modules JSON à transformer : registerLaden reçoit ici des Proxy. */
@@ -1765,7 +1864,7 @@ function nichtLeserHuelle(lesen = lies) {
     const d = offen.pop();
     if (aus[d] !== undefined) continue;
     aus[d] = lesen(d);
-    for (const q of importeVon(aus[d])) { const z = aufloesen(d, q); if (z && CODE.test(z)) offen.push(z); }
+    for (const q of importeVon(aus[d])) { const z = aufloesen(d, q); if (z && CODE.test(z) && !paieName(z)) offen.push(z); }
   }
   return aus;
 }
@@ -1780,6 +1879,7 @@ function srcQuellen() {
     besucht.add(wirklich);
     for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
       const rel = `${dir}/${e.name}`;
+      if (paieName(rel)) continue;   // PAIE : ni dossier ni fichier de paie, avant toute lecture
       const st = e.isSymbolicLink() ? statSync(join(ROOT, rel)) : e;
       if (st.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") lauf(rel); continue; }
       if (st.isFile() && CODE.test(e.name)) aus[rel] = readFileSync(join(ROOT, rel), "utf8");
@@ -1893,7 +1993,7 @@ function recensement(quellen, zusatz = {}) {
   for (const rel of Object.keys(quellen)) if (!istDatei(rel)) mehr[rel] = true;
   const extra = Object.keys(mehr).length ? mehr : null;
   const alle = new Map(Object.entries(quellen)); const offen = [...alle.keys()];
-  const c = { dateien: 0, bezug: {}, aufrufer: [], berechnet: [], meta: [], require: [], laufzeit: [], pfade: [], unbekannt: [], unaufgeloest: [], ausserhalb: [] };
+  const c = { dateien: 0, bezug: {}, aufrufer: [], berechnet: [], meta: [], require: [], laufzeit: [], pfade: [], unbekannt: [], unaufgeloest: [], ausserhalb: [], paie: [] };
   while (offen.length) {
     const rel = offen.pop();
     const z = zensusDatei(rel, alle.get(rel));
@@ -1903,6 +2003,7 @@ function recensement(quellen, zusatz = {}) {
       if (!s.startsWith(".") && !s.startsWith("/")) { if (!paketDa(s)) c.unbekannt.push(`${rel} : ${s}`); continue; }
       const ziel = aufloesen(rel, s, extra);
       if (!ziel) { c.unaufgeloest.push(`${rel} : ${s}`); continue; }
+      if (paieName(ziel)) { c.paie.push(ziel); continue; }   // PAIE : jamais lu, jamais recensé
       if (ZIELE[ziel]) t.add(ZIELE[ziel]);
       if (CODE.test(ziel) && !alle.has(ziel) && !ziel.split("/").includes("node_modules")) { alle.set(ziel, zusatz[ziel] ?? lies(ziel)); c.ausserhalb.push(ziel); offen.push(ziel); }
     }
@@ -1910,7 +2011,7 @@ function recensement(quellen, zusatz = {}) {
     if (z.nennt) c.aufrufer.push(rel);
     c.berechnet.push(...z.berechnet); c.meta.push(...z.meta); c.require.push(...z.require); c.laufzeit.push(...z.laufzeit); c.pfade.push(...z.pfade);
   }
-  for (const k of ["aufrufer", "berechnet", "meta", "require", "laufzeit", "pfade", "unbekannt", "unaufgeloest", "ausserhalb"]) c[k] = [...new Set(c[k])].sort();
+  for (const k of ["aufrufer", "berechnet", "meta", "require", "laufzeit", "pfade", "unbekannt", "unaufgeloest", "ausserhalb", "paie"]) c[k] = [...new Set(c[k])].sort();
   c.bezug = Object.fromEntries(Object.entries(c.bezug).sort(([a], [b]) => (a < b ? -1 : 1)));
   c.view = diagnoseView(alle.get(VIEW));
   return c;
@@ -2340,7 +2441,9 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
   it("② le recensement de src/, seconde moitié et le tout : seuls registerLaden, la Tafel et DiagnoseView chargent un registre ou un lecteur ; tout le reste est épinglé ; aucune source nue inconnue, aucun import non résolu, aucun fichier atteint hors de src/ ; DiagnoseView ne fait que passer le Gate Sweep à ⑥ ; les mutants du recensement rougissent", () => {
     const alle = srcQuellen();
     expect(alle["src/main.jsx"]).toBeTruthy();
+    expect(Object.keys(alle).filter(paieName), "PAIE : aucun fichier de paie dans srcQuellen").toEqual([]);
     const c = recensement(alle);
+    expect(c.paie.filter((p) => !paieName(p)), "PAIE : c.paie ne liste que des noms de paie").toEqual([]);
     expect(c.dateien).toBeGreaterThan(1000);
     expect(c.bezug, "qui charge un registre ou un lecteur : seuls registerLaden, la Tafel et DiagnoseView").toEqual({
       "src/modules/diagnose/components/DiagnoseView.jsx": ["GateSweepTafel.jsx", "registerLaden.js"],
@@ -2507,4 +2610,13 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     // la raison du « connu-limité », vérifiée : chacune des neuf évasions nommées passe encore (aucune n'a été fermée en silence)
     expect(offen.map((x) => x.split(" : ")[0]), "les évasions connues, toutes encore ouvertes").toEqual(CONNU_OFFEN);
   }, 120000);
+});
+
+describe("PAIE (COORD2 19.12, I174d) : le filtre précède toute lecture", () => {
+  it("contre-épreuve : des noms de paie factices sont rejetés, lies() refuse sans lire ; un nom ordinaire passe", () => {
+    for (const f of ["supabase/migrations/LohnX.sql", "LohnX.sql", "src/lib/WOCHE.JS", "src/modules/zeitbefund/MaLohnSicht.js", "src/modules/abwesenheit/components/abwesenheitenview.jsx", "src/modules/tagesbericht/VertretungQuelle.js", "src/modules/LOHN/a.js", "src/lib/lohnPruefung.js"]) expect(paieName(f), f).toBe(true);
+    expect(() => lies("supabase/migrations/LohnX.sql")).toThrow(/PAIE/);
+    expect(paieName("src/main.jsx")).toBe(false);
+    expect(PAIE_NAME.flags).toContain("i");
+  });
 });
