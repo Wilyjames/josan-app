@@ -199,6 +199,29 @@ Verdicts LIVRER / DOCS-BANC (livrer) de ROUGES → n° : c-fermeture #124 · c-f
 
 c2-* (compte 2) sans verdict ni n° (ni compte2/*, ni POSE-N-LISTE) : **c2-langsam-geteilt-1219 724f9fd7c7**, **c2-seul-signal-eintraege-1219 983c63cddf**.
 
+
+### A-quater. Verdicts COMPTE 2 — c2-* SANS-VERDICT de oublis.sh (PROD=d6362d262f) — 2026-12-19 03:05Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-audit-10-4-1219b | 102cf1cfe6 | **LIVRER (#145)** — prendre **102cf1cfe6** (= 4cf7d4cb31 + 20f47e88bd fichenIndex + 102cf1cfe6 schalterManifest, régénérés par leurs scripts ; --pruefen étaient rouges avec 4cf7d4cb31 seul). Remplace bbe613d570 |
+| reprise/c2-seul-reinheit-paie-1219 | f1c4cd3d3d | **REMPLACÉE PAR** c2-seul-reinheit-paie-1219b ff3983e6c1 (#146, même contenu, 1 commit sur la tête) |
+| reprise/c2-seul-banc-rang-1219 | 66c782d146 | **DÉJÀ DANS #163** (rang 7b4ab60d2a contient son cherry-pick -x) |
+| reprise/c2-seul-ziel-haus-1219 | 51f661bda0 | **LIVRER** (PRÊT 02:xx inscrit) — candidat POSE-N, à numéroter |
+| reprise/c2-seul-einmal-1219 | d4a4da78dc | **LIVRER** (PRÊT inscrit) — candidat POSE-N, à numéroter |
+| reprise/c2-sicht-ma-delta-1219 | 35f811d2b2 | **DOCS-BANC (livrer)** — preuve 0 fuite MA ; aucun code d'app |
+| reprise/c2-seul-preuves-n-1219 | b8e7897129 | **DOCS-BANC (livrer)** — tests-c2 utc/berlin mesurés sur la tête (registre) |
+| reprise/c2-patchs-c1-defauts-1219 | 0800c4e915 | **DOCS (patch #166 defauts-c1/01-paie-code-casse)** |
+| reprise/c2-besoins-rouges-tete-1219 | 2d2841c7e3 | **DOCS (patchs #166 rouges-tete/01-02)** |
+| reprise/c2-rouges-n2-neufs-1219 | 31288db696 | **DOCS (patchs rouges-n2-neufs/01-02 ; 02 = migration 20261219506300, décision C1)** — à numéroter |
+| reprise/c2-besoins-audit-final-1219 | 636453fdb2 | **DOCS (patchs audit-final 01-02, #149)** ; 03-04 EN COURS (I120b) |
+| reprise/c2-audit-final-reste-1219 | eb48733dba | **DOCS SEUL** (rapport 228 lignes ; ses patchs = #149) |
+| reprise/c2-saut-m-vers-n-1219 | 68b2b68a71 | **DOCS (saut-m-n 01-02, #166 → COORD à la pose n en prod)** |
+| reprise/c2-union-nach-n-1219 | cbe9a0827d | **DOCS SEUL** (union NACH vide : rien à poser) |
+| reprise/c2-essai-n-plus-3-1219 | 5314efe237 | **ABANDONNÉE (essai à 11 fusions, preuve seulement)** — remplacé par les correctifs seuls ; train propre = c2-train-essai-1219 (I129, EN COURS) |
+| reprise/c2-langsam-geteilt-1219 | 724f9fd7c7 | **EN COURS (I104b)** |
+| reprise/c2-seul-allumage-simulation-1219 | 812a569584 | **DOCS-BANC (livrer)** — outil + banc d'allumage (39/39) ; EN COURS (I133 ajoute le profil MA) |
+| reprise/c2-seul-zeitband-1219, a06-6, rang, signal-eintraege, fiches-reste | 940368998b, 502ebd7a4f, 7b4ab60d2a, 983c63cddf, 43dace724e | **LIVRER #162, #161, #163, #164, #165** |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
