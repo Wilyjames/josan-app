@@ -149,15 +149,16 @@ describe("C2-ZUGANG-C1 · accessibilité des écrans V2 du compte 1 (pose m)", (
       expect([...new Set(befund)], titel).toEqual([]);
     }, 240000);
   }
-  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, la liste garde son style d'avant, les cibles restent à 2.5rem", async (ctx) => {
+  it("clé AUS · Lage voll 390 : aucune feuille ajoutée, aucune règle ZUGANG-C1, la liste garde le style de la pose", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
     const page = await seite({ browser: c.browser, skript }, { breite: 390, dunkel: false });
     await zeigen(page, "lageVoll", '[data-anker="v2.lage.voll"]', [], false);
     expect(await page.locator("style[data-zugang-c1]").count()).toBe(0);
     // pose m : le reset en ligne d'avant ; pose n : plus de style en ligne (la pose l'a retiré) — ① (aus-1219) prouve l'octet.
     expect([null, "list-style: none; margin: 0px; padding: 0px;"]).toContain(await page.locator("ol.v2l-kette").getAttribute("style"));
-    const z = await zugangPruefen(page, '[data-anker="v2.lage.voll"]', { breite: 390 });
-    expect(z.some((x) => /^cible < 2\.75rem \(\d+×40\) : button\[geste\] « Festgestellt »$/.test(x))).toBe(true);
+    // aucune règle de la feuille ZUGANG-C1 dans le document (la taille des cibles, elle, est celle de la pose : 2.5rem sur la
+    // pose m, déjà plus grande sur la pose n — C2-ZUGANG-ROUGES I49 ; ① de aus-1219 prouve le rendu AUS à l'octet).
+    expect(await page.evaluate(() => [...document.styleSheets].flatMap((f) => [...f.cssRules].map((r) => r.cssText)).filter((t) => t.includes(":root .v2e")))).toEqual([]);
     expect(page.anfragen).toEqual([]); expect(page.fehler).toEqual([]);
     await page.context().close();
   }, 120000);
