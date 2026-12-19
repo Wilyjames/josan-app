@@ -1,4 +1,5 @@
 96a863913d0e20b07e590d09ccf5fb52dc29f0e8
+# 2026-12-19T11:50Z clé perf:lauf_worker_1218 an (stg+prod, smoke 8/8 chacun ; banc QUELLEN 12/12 UTC+Berlin ; accord du Chef après blocage du mode auto)
 # 2026-12-19T11:32Z 96a863913d = a4592778f0 + train Planspiel 1219c (texte, quartiere, antraege-tuer, tor2, netzverlauf, boden, lookbehind, attrape) + DOSSIER 929840e1c1 + MZ 117335ee53 (index-BrvYvY5H.js) · OK SELBST 11:25Z · smoke 8/8 stg+prod · clés an : fix:dossier_audit_1219, perf:mz_schnell_1218, fix:planspiel_texte_1219, fix:planspiel_netzverlauf_ehrlich_1219, fix:planspiel_boden_1219, fix:planspiel_antraege_tuer_1219 (8/8 après chacune)
 # 2026-12-19T10:58Z a4592778f0 = b1eebe51f3 + ROUGES sget ehrlich (3 faux verts, autopilote archivage) (index-DYpxPffd.js) + clé fix:sget_ehrlich_1219 an · smoke 8/8 stg+prod (HOTFIX, OK SELBST 10:53Z)
 # 2026-12-19T09:30Z e975655dc8 = 9d0a695fed + DOSSIER J1 Basis 0 + KILOMETER 1f174f8b3c (sous kein_falsches_gruen AN), smoke 8/8 stg+prod
