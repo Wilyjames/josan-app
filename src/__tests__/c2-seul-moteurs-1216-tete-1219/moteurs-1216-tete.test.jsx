@@ -18,6 +18,13 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
+// PAIE (règle C1 07:44Z, COORD 07:58Z §4, COMPTE2 I148k) : le graphe d'import du banc atteint trois modules de paie (data/backendFlag.js →
+// lib/lohnEntscheide1111.js et modules/lohn/lohnGruppeQuelle.js ; lib/roles.js et lib/rechte.js → lib/lohnKontoProfile.js).
+// Ils sont remplacés par des bouchons AVANT tout chargement : le fichier réel n'est jamais ouvert (surveillant paie-garde.wache.mjs : « 0 paie »).
+// Les noms viennent des lignes d'import des importeurs, jamais de la paie. Bouchons neutres : clé de paie AUS, aucun droit de paie.
+vi.mock("../../lib/lohnEntscheide1111.js", () => ({ lohnEntscheidAn: () => false, LOHN_ENTSCHEIDE_SCHALTER: "lohn:entscheide_1111", lohnEntscheideQuelle: () => {} }));
+vi.mock("../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => (d == null || d === "" ? [] : [String(d)]), istLohnRecht: () => false }));
+vi.mock("../../modules/lohn/lohnGruppeQuelle.js", () => ({ lohnGruppeQuelleSetzen: () => {} }));
 import { PAIE_NAME } from "../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12) : la liste complète, appliquée AVANT toute lecture
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -36,7 +43,11 @@ import { DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
 import { V2_ECHTE_DATEN, datenWahl } from "../../modules/v2/anschluss/schalter.js";
 import { appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js";
 import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
-import { standardZeilen } from "../../modules/v2/anschluss/__tests__/_rechte.js";
+// COPIE LOCALE (COORD 19.12 : _rechte.js n'est plus importé) — standardZeilen() recopié sur le texte de
+// src/modules/v2/anschluss/__tests__/_rechte.js : les lignes { rolle, permission } du standard (rechteKatalog) pour les droits que lit sicht.js.
+import { VERLAUF_RECHT } from "../../modules/v2/anschluss/sicht.js";
+const standardZeilen = () => { const z = []; for (const recht of [...new Set(Object.values(VERLAUF_RECHT).flat())]) {
+  for (const d of standardRollen(recht) || []) if (DROLE_ZU_ROLLE[d]) z.push({ rolle: DROLE_ZU_ROLLE[d], permission: recht }); } return z; };
 import { v2PersonalAn } from "../../modules/v2/personal/schalter.js";
 import { v2SzenarioAn } from "../../modules/v2/szenario/schalter.js";
 import { v2PropagationAn } from "../../modules/v2/propagation/index.js";
