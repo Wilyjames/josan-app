@@ -1,30 +1,44 @@
-# fix:planspiel_keine_fakezahlen_1219 — Planspiel : kein « n offen » aus der Übungswelt
+# fix:planspiel_keine_fakezahlen_1219 — Planspiel : aucun nombre de l'Übungswelt, à la source
 
-**Clé** : `read_from["fix:planspiel_keine_fakezahlen_1219"] = "an"` — AUS par défaut (absente). **Empfehlung: an** (règle
-« NE RIEN INVENTER » : chaque chiffre vient d'une donnée lue de l'app, sinon « nicht gemessen »).
+**Clé** : `read_from["fix:planspiel_keine_fakezahlen_1219"] = "an"` — AUS par défaut (absente). **Empfehlung: an** (le Chef :
+« rien d'inventé » ; règle « NE RIEN INVENTER » : chaque chiffre vient d'une donnée lue de l'app, sinon « nicht gelesen » /
+« nicht gemessen »).
 Lue par `src/modules/planspiel1215/host/leser.js` (`alleLesen`, dans la carte déjà lue par le Planspiel, `q.karte`) : AN, l'hôte
-pose `PL_APP.lesen.ohneFakezahlen = true` ; la ville le lit par `PL.ohneFakezahlen()` / `PL.bedOffen(b)`
-(`docs/planspiel-1215/plan/p1b-app.js`, `host/planspiel.gen.js` régénéré par `scripts/planspiel-1215/app-bauen.mjs`).
-Clé client seulement : aucune migration, aucune écriture, aucun réseau, aucune paie. Ne dépend d'aucune autre clé
-(ni planspiel:spiegel_1217, ni planspiel:ohne_maquette_1218). Hotfix sur la prod 0cfa530676.
+pose `PL_APP.lesen.ohneFakezahlen = true` ; la ville le lit par `PL.ohneFakezahlen()` (`docs/planspiel-1215/plan/p1b-app.js`) et
+l'adaptateur par le même champ (`docs/planspiel-1215/adapter.js`) ; `host/planspiel.gen.js` régénéré par
+`scripts/planspiel-1215/app-bauen.mjs`. Clé client seulement : aucune migration, aucune écriture, aucun réseau, aucune paie. Ne
+dépend d'aucune autre clé (ni planspiel:spiegel_1217, ni planspiel:ohne_maquette_1218). HOTFIX sur la prod 4827b151a4.
 
-**Relevé** (PLANSPIEL 19.12. 05:42Z, app réelle sur la boot-bank R33, carte prod 00:50Z, chefin à 360/1280) : un clic sur le pont
-« Die nächsten Tage » (bed.gleis) trace des liens de chaque Bedingung vers « org.voraus », étiquetés « 2 offen · 1 offen ·
-1 offen · 3 offen · 2 offen · 7 offen » — les nombres du monde factice (`docs/planspiel-1215/daten.json`, `bedingungen[].offen`,
-lus par `PlanspielAdapter.bedingungen()`), pas ceux de l'app. Les ponts eux-mêmes étaient déjà gris « nicht gemessen »
-(HOTFIX 16.12, `p3-karte.js` appBed) ; ces autres lectures ne l'étaient pas.
+**Relevé** (PLANSPIEL 19.12. 05:42Z, app réelle sur la boot-bank R33, carte prod) : un clic sur le pont « Die nächsten Tage »
+(bed.gleis) traçait « 2 offen · 1 offen · 1 offen · 3 offen · 2 offen · 7 offen » — les nombres du monde factice
+(`docs/planspiel-1215/daten.json`). Croisement QUELLEN (05:52Z) : la Kette factice sortait aussi par `p2-motor.js` (kette(),
+ketteJetzt(), PL.kette() calculés sur WELT, bâtie depuis `A.kette().projekte`, en mode app aussi), les fiches, les histoires et
+les couches `stadt/schicht-*`. Décision COORD 05:59Z : masquer À LA SOURCE.
 
-**AN** — le nombre « offen » d'une Bedingung est celui LU par le miroir A5 (`PL.appBruecke`, s'il existe), sinon aucun :
-- `p6-seite.js` bezuegeVon : profil (« liefert · n offen » → « liefert »), Mitarbeiter (liens des Bedingungen offen),
-  bed.gleis (« misst · n offen » → « misst »), org.voraus, une Bedingung (→ Mitarbeiter : « liefert »), « Heute offen »
-  (→ « nicht gemessen ») ;
-- `p4-blatt.js` : fiche Mitarbeiter « Die 8 Bedingungen betreffen ihn » (→ « nicht gemessen »), fiche d'une Bedingung
-  (« Heute » → « nicht gemessen »), « Was zuerst » d'un profil (sans Bedingung inventée) ;
-- `p5-spiel.js` : histoires « Der Weg der Stunde » et « Der Mitarbeiter » (« Heute offen: … (n) » → « Was heute offen ist:
-  nicht gemessen. », aucune pastille « n offen »), « zuerst » d'un profil.
-« Die 8 Bedingungen » reste : c'est le nombre de Bedingungen du concept, pas une mesure.
+**AN** (mode app) :
+- **la source** — `adapter.js` : `welt()`, `goldwert()`, `gewicht()`, `zaehler()` rendent `null` ; `kette()` / `glied(n)` rendent
+  la structure des 7 gares (nr, key, label, profil, modul : le dessin) SANS nombre — stunden, wirksam, verlust, luecke, engpass,
+  stand, quelle à `null`, `projekte: []` (plus aucune « Baustelle A (erfunden) ») ; `bedingungen()` garde les mots
+  (label, profil, regeln, einheit) avec `offen` et `stunden` à `null` ;
+- **le moteur** — `p2-motor.js` : `kette()` et `ketteJetzt()` = la chaîne LUE par l'app (`PL.appKette`, Regelkreis du Leitstand) :
+  une gare non lue reste `null` (« nicht gelesen »), aucun goulot, lücke ni budget inventés ; `gewichte()` et `schleife()`
+  rendent `null` (ils ne tournent pas sur l'Übungswelt) ; le Soll réglé par la Leitung reste (réglage lu) ;
+- **les « offen »** — `PL.bedOffen(b)` : le nombre LU par le miroir A5 (`PL.appBruecke`), sinon aucun (`p6-seite.js` bezuegeVon
+  et « Heute offen », `p4-blatt.js` fiches, `p5-spiel.js` histoires) ;
+- **le goulot non lu** — aucune gare mise en avant : `p3-karte.js` (ligne de la Störung vers la gare, « fehlt noch »),
+  `p4-blatt.js` (boîte Regelkreis, état d'un Bahnhof), `p5-spiel.js` (histoires « Regelkreis », « Der Weg der Stunde »,
+  « So liest du die Stadt »), `p6-seite.js` (Lage « Hier hakt es », liens org.vorschlag / org.haende) disent « nicht gelesen »,
+  sans « null » ni plantage ; la Lage ne cite plus « Übungswelt · KW 51/2026 · Stand … » ;
+- « Die 8 Bedingungen » et « 7 Bahnhöfe » restent : ce sont des nombres du concept, pas des mesures.
 
-**Rückweg** : clé absente ou ≠ "an" → `PL.bedOffen(b)` rend `b.offen` (toujours un nombre dans daten.json) : le texte d'avant,
-à l'octet (les branches « nicht gemessen » ne sont atteintes que clé AN).
+**Rückweg** : clé absente ou ≠ "an" → l'adaptateur rend les fichiers tels quels et chaque branche ajoutée retombe sur
+l'expression d'avant : la ville d'hier, à l'octet (gardes garde-aus-octet*).
 
-**Banc** : `src/modules/planspiel1215/host/__tests__/fakezahlen-1219-browser.test.js` (scène de l'hôte, Chromium).
+**Banc** :
+- `src/modules/planspiel1215/host/__tests__/fakezahlen-1219-alles-browser.test.js` — scène de l'hôte, Chromium, clés
+  Planspiel/Leitstand de la carte de prod (`?prod=1`), 5 profils × 1280/390 : l'écran, CHAQUE fiche (`PL.ids()`), chaque
+  question, chaque histoire proposée telle que le lecteur l'affiche, et le texte du canvas (fillText intercepté) contre la liste
+  interdite (verboten-1215 sans « aufgehoben », les nombres de daten.json en « n Std. », « n offen », « n <Einheit> »,
+  « Label (n) », le monde, l'or Z-MON-04, les compteurs) ; clé AUS : le banc voit encore ces nombres (il n'est pas aveugle) ;
+- `src/modules/planspiel1215/host/__tests__/fakezahlen-1219-browser.test.js` — bed.gleis, org.voraus, Mitarbeiter, Bedingung ;
+- l'app réelle : `scripts/planspiel-1219/echt-fakezahlen.mjs --karte PROD-CLES-0602.tsv` (build, boot-bank R33).
