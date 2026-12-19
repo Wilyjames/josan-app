@@ -19,7 +19,7 @@ import { planspielAn } from "./schalter.js";
 import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 
 export const PLANSPIEL_VORLADEN_SCHALTER = "perf:planspiel_vorladen_1219";
-export const WARTE_MS = 1000;
+export const WARTE_MS = 1000; export const OUVERTURE_SCHALTER = "perf:planspiel_ouverture_1219"; export const ouvertureAn = () => perfSchalterAn(OUVERTURE_SCHALTER); if (typeof window !== "undefined" && typeof window.PL_OUVERTURE_1219 !== "function") window.PL_OUVERTURE_1219 = ouvertureAn;   // perf:planspiel_ouverture_1219 : la porte que lit la ville (p3-karte, p1-daten) ; AUS : false, la ville démarre comme avant
 
 export const vorladenAn = () => perfSchalterAn(PLANSPIEL_VORLADEN_SCHALTER);
 const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drole) || null; } catch { return null; } };
