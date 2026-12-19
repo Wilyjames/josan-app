@@ -7,8 +7,14 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { V2E_CSS } from "../stil.js";
-import { FEIN_CSS } from "../feinschliff1219.js";
+import fs from "node:fs";
+import path from "node:path";
 import { OHNE_CSS, OHNE_REGELN } from "../ohneMarke1219.js";
+
+// css:v2_feinschliff_1219 est présent dans la prod et dans le train, absent de l'essai de base : lu seulement s'il existe (même banc partout).
+const FEIN_DATEI = path.resolve(__dirname, "../feinschliff1219.js");
+const FEIN_DA = fs.existsSync(FEIN_DATEI);
+const FEIN_CSS = FEIN_DA ? (await import(/* @vite-ignore */ FEIN_DATEI)).FEIN_CSS : "";
 
 const MARKE = '<span class="v2e-marke" data-v2-neu="">neu · V2</span>';
 const KARTE = (mit, extra = "") => `<div class="v2e-karte v2e-neu" id="k" data-held="">${mit ? MARKE : ""}<p class="v2e-ueber">Titel</p><h2>Wochenplan</h2><p>Text eins</p>${extra}</div>`;
@@ -41,7 +47,7 @@ async function messen({ breite, mit, css, extra }) {
   }, [html(mit, extra), css]);
 }
 const html = (mit, extra) => SEITE(mit, extra);
-const FEINMODI = [["feinschliff AUS", ""], ["feinschliff AN", FEIN_CSS]];
+const FEINMODI = [["feinschliff AUS", ""], ...(FEIN_DA ? [["feinschliff AN", FEIN_CSS]] : [])];
 const BREITEN = [390, 1280];
 
 describe("AN : la marque et le cadre pointillé ont disparu ; l'espacement est celui d'avant (mesuré)", () => {
@@ -81,12 +87,13 @@ describe("AN : la marque et le cadre pointillé ont disparu ; l'espacement est c
 });
 
 describe("contre-épreuves", () => {
+  it("feinschliff : modes mesurés (déclaré : AUS seul si le fichier est absent de la base)", () => { expect(FEINMODI.length).toBe(FEIN_DA ? 2 : 1); });
   it("un cadre qui décale d'une unité est vu (border .125rem) ; un OHNE_CSS sans clé n'existe pas : sans la règle, le pointillé reste", async () => {
     const vorher = await messen({ breite: 390, mit: false, css: VARS + V2E_CSS + FEIN_CSS + OHNE_CSS });
     const schief = await messen({ breite: 390, mit: false, css: VARS + V2E_CSS + FEIN_CSS + OHNE_CSS.replace("border:1px solid", "border:.125rem solid") });
     expect(schief.kinder).not.toEqual(vorher.kinder);
     const ohneRegel = await messen({ breite: 390, mit: false, css: VARS + V2E_CSS + FEIN_CSS });
-    expect(ohneRegel.rahmenK[2]).toBe("dashed");   // sans la règle, le pointillé du feinschliff reste : la règle est nécessaire
+    if (FEIN_DA) expect(ohneRegel.rahmenK[2]).toBe("dashed");   // sans la règle, le pointillé du feinschliff reste : la règle est nécessaire
     const ohneFein = await messen({ breite: 390, mit: false, css: VARS + V2E_CSS });
     expect(ohneFein.rahmenK[0]).toBe("dashed");      // sans la règle (feinschliff AUS), le contour pointillé reste
   });
