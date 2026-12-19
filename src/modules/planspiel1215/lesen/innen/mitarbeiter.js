@@ -34,7 +34,8 @@ import { adresseBauen, linkAdresse } from "../../../../lib/navigation/adresse.js
 // BUERO = la même liste que la BUERO_LISTE du lecteur RPC de la Vernetzung (le banc compare les deux) ; leserRpc.js n'est pas
 // importé : il tire Supabase (garde H4 ④).
 import { BUERO } from "../signale.js";
-import { namenRegel } from "./_innen.js";   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
+import { namenRegel } from "./_innen.js";
+import { nichtGelesenText } from "./quelleWort.js";   // le mot allemand d'une source (19.12)   // LA règle des noms, une fois (PLANSPIEL-2, 18.12)
 
 export const INNEN_MITARBEITER_SCHALTER = "planspiel:innen_mitarbeiter_1218";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -96,7 +97,7 @@ export function lesenInnenMitarbeiter(quellen = {}, { profil = null, heute = nul
   const nichtGelesen = [];
   if (!g) nichtGelesen.push({ id: "kw", text: "Keine Kalenderwoche gewählt: die Woche ist nicht gelesen." });
   const Q = Object.fromEntries(QUELLEN.map((k) => [k, quelle(q, k)]));
-  for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: `${k}: nicht gelesen.` });
+  for (const k of QUELLEN) if (!Q[k]) nichtGelesen.push({ id: k, text: nichtGelesenText(k) });
 
   // qui : la liste des MA (Stammdaten), sinon les ids vus dans les sources ; ordre des ids (jamais un rang)
   const ids = new Set();
