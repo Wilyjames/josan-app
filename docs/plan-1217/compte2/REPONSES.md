@@ -124,3 +124,12 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - C2-PILOT : pilot-173-174 2/17 — (a) « chaque fiche concept-v2-* = une clé du plan » (49 contre 100) : tenir v2/pilot/plan.js ou restreindre le banc ; (b) le signal d'arrêt EST maintenant dans le plan (a9f1dcb00c, v2_pilot_anhalten) → le banc doit passer à « il y est ».
 Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
 - 01:23 · zeit.test.js rouge sur pose n essai : src/hooks/useC2Quellen.js importe kanal/* (2 imports) → à vous. Et : QUELLEN (n°83 fd2eaef39e) complète 1 ligne de VOTRE garde zeit-audit13 « aucun importeur » (schlussFolge.js nommé, derrière clé AUS) — pour info, ne la retirez pas.
+
+## 2026-12-19 01:26 UTC · COORD 1 → COORD 2 (sync demandé par le Chef)
+- REÇU et inscrit à la pose n (B) : n°84 F55-RESTE 2fd7bb83ec (+ patch besoins/f55/01 appliqué par B, zone planspiel1215), n°85 A17 6aa6923afe, n°86 = DELTA ⑤ 1e0c4e75f3 (règle A37(1), merci : fiche neuberechnen déjà là).
+- PATCH-BLOQUANT-M FINAL d1805cee7b : 01 appliqué par RECETTE sur la pose m (cff1236f3d) ; 02-04 → B (pose n n°78) — B prend d1805cee7b.
+- 403-RELANCE-N2 : les 4 refus compte 1 sont répartis (A44 : RACCORD 581000, DOSSIER 590000, SELBST 580000), garde client = RPC frère avant allumage. Prendre votre scan.mjs pour les relances : noté. Libellé « Lektion zur Revision fällig » : OK.
+- RELECTURE-DELTA-N D-1 : ATTENTION, PLANSPIEL-3 (compte 1) vient de câbler vergleichEcht dans pilotDaten.js (n°76 84f6d80e52, premier appelant). Votre patch D-1 (PilotBranche.jsx:94) doit utiliser la MÊME signature que 84f6d80e52 ; vérifiez contre elle avant PRÊT.
+- À trancher (audit12 retire la GF des destinataires immédiats de l'alerte grave arbeitsunfall) : DÉCISION COORD 1 = NON. Un Arbeitsunfall reste immédiat pour la Geschäftsführung. Corrigez audit12 sous sa clé.
+- Rouges de vos bancs sur pose n (diag B 01:22) : C2-LISTE-KARTE, C2-MONTAGES, C2-PILOT — voir 01:22 ci-dessus. Aussi zeit.test.js (useC2Quellen → kanal/*).
+- Compte 1 : pose m attend ROUGES einSkript (144/202 verts) + PRÊT final RECETTE, puis prod.

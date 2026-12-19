@@ -115,3 +115,10 @@ Les détails et les chiffres de chaque lot sont dans `docs/stand-1217/B.md` (LOT
 - reprise/b-projekte-deckel-1218 @ 48e8da908d : client pj ≤ 2 (paie ≤ 1, déjà existant), ln.nachtragAbrechnen ≤ 2 ; migration 20261218600000_projekte_deckel + inverse exact (sauvegarde), 202200 figée (autoMax.202200.json).
 - Audit DOSSIER --rejouer : 0 défaut. Série ciblée 89 fichiers UTC+Berlin : 87/89 verts dans chaque fuseau. Rouges déjà sur la base (b6bis 520000, registre-recette audit-terrain), corrigés dans la pose m. Build factice 156 assets, 0 hôte.
 - Ensuite : pose n essai, fin de la série vague 2 (284/440 UTC), puis Berlin limité, vague 4.
+
+## 19.12 01:28 UTC — pose n essai vagues 4–6 + correctifs d'audit
+- Essai `reprise/pose-1218-n-essai` @ 101168038d (vague 6 9a34acaa0f + rapport POSE-N-ESSAI.md §4–7). Build factice 161 assets, 0 hôte.
+- Correctifs PRÊTS : A14/A21 `reprise/b-audit-a14-a21-1219` b6ba18d476 ; A36 `reprise/b-a36-rueckgaengig-1219` a7f4755872.
+- Diagnostics envoyés à COORD : lage-null (QUELLEN H × TERRAIN), liste-karte/montages (bases figées, compte 2), pilot-173-174 (compte 2),
+  stufe-v1 (P probe.js), audit-schirm-rendu (V2-MZ), chromium ×4 (27 ROUGES / 54 RACCORD), wache 12/13 (71 × 75).
+- En cours : bancs vague 6 (39 fichiers UTC+Berlin), fin de la série d'après vague 4.

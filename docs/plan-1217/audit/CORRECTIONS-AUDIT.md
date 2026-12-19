@@ -20,7 +20,7 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A14 | DOSSIER 14-40/14-50 | Projekte : zulaessigkeit.js:38-40 « für alle Bereiche » contredit niveau4.js et le plafond 2 (600000). Projets = jamais automatiques | B | FAIT b6ba18d476 (80) |
 | A15 | DOSSIER 12-33 | L3 520000 : réponse sur version dépassée compte comme répondue (limite connue, clé AUS, même juge que le tick existant → PAS une régression, ne bloque pas la pose m) | TERRAIN (après A4) | file |
 | A16 | DOSSIER 13-21 | source périmée → décision « attend » au lieu d'être invalidée ; schluesseNachQuellen sans appelant | QUELLEN | FAIT fd2eaef39e (83) |
-| A17 | DOSSIER 12-04 | id auftrag_geaendert ≠ serveur sperrpause (double compte) ; geldAuftrag.js sans importeur (Geld = paie ? lire la fiche, NE PAS toucher la paie) | compte 2 | donné 01:18 |
+| A17 | DOSSIER 12-04 | id auftrag_geaendert ≠ serveur sperrpause (double compte) ; geldAuftrag.js sans importeur (Geld = paie ? lire la fiche, NE PAS toucher la paie) | compte 2 | FAIT 6aa6923afe (85) |
 | A18 | DOSSIER 12-27 | notification « was » = ids internes (benachrichtigung.js:69) → libellés allemands | P | donné 00:56 |
 | A19 | DOSSIER T6 | 21 clés de correction absentes des allumage-pose-*.md + ETAT chat_ereignis_1219 | C | donné 00:56 |
 | A20 | DOSSIER 13-22 | aucun détecteur de sources contradictoires | QUELLEN | FAIT moteur fd2eaef39e (83) ; écran → A42 |
@@ -35,15 +35,17 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A29 | DOSSIER 19.1d | « indivisible par défaut » (kern/vertrag.js:10) : TRANCHÉ COORD — la décision R-A (ADAPTATION ch.19) vaut ; pas une erreur ; ajouter le renvoi R-A dans le concept §19.1 | C | FAIT 0a0caa03ae |
 | A30 | DOSSIER 19.2 | glossaire : Projektierung et Netz pointent faux ; glossaire affiché nulle part | DOSSIER | donné 01:14 |
 | A31 | DOSSIER | V2Pilot.jsx:42/126 sans befunde/uebergang/abweichungen/vergleich ; vergleichEcht sans appelant | PLANSPIEL-3 | FAIT 490baa21b3 (pose n 76) |
-| A32 | DOSSIER | K1 second responsable sans écran | PLANSPIEL-3 | donné 01:16 |
+| A32 | DOSSIER | K1 second responsable sans écran | PLANSPIEL-3 | FAIT be1e8b1155 (88) |
 | A33 | DOSSIER §18 | RECETTE.md R01-R60 pas rejouée sur pose n | RECETTE (après PRÊT pose m) | file |
 | A34 | DOSSIER §20 | REGISTRE-LIVRAISON l.4 prod = pose-1217-l → régénéré au moment de la pose | COORD | à la pose |
 | A35 | PLANSPIEL-3 01:02 | rollen-inventar-wache sur pose n : 24 Stellen restantes, toutes src/modules/v2/** (inverse/schalter, nutzen/schalter, pilot, propagation/geldAuftrag, szenario/arbeit11, vergleich/jeProfil, ziel/rahmen) → classer ou passer par role_permissions ; wache 13/13 obligatoire pour la pose n | QUELLEN | FAIT bd80407ab4 (pose n 75) |
 | A36 | C 01:07 | fiches sans Empfehlung : audit16 (RACCORD), terrain_l1 (TERRAIN), selbst_rueckgaengig (SELBST), vernetzung_rueckgaengig (B) → chaque propriétaire écrit « Empfehlung: an/aus » + raison dans sa fiche ; C les ajoute ensuite à allumage-pose-n | RACCORD, TERRAIN, SELBST, B | donné 01:08 |
-| A37 | C 01:07 | neuberechnen_1219 sans fiche (signalPlan.js l.365) ; zwilling:chat_ereignis_1219 absente d'ETAT-CIBLE.json (= F55) | compte 2 | REPONSES 01:08 |
+| A37 | C 01:07 | neuberechnen_1219 sans fiche (signalPlan.js l.365) ; zwilling:chat_ereignis_1219 absente d'ETAT-CIBLE.json (= F55) | compte 2 | FAIT ⑤ 1e0c4e75f3 + 2fd7bb83ec (84, 86) |
 | A38 | PLANSPIEL-3 01:09 | rouges de base e1a1bffb40 : pilot-173-174 2/17 (fiches concept-v2-* ↔ plan ; signal d arrêt BESOIN COMPTE 1) + fuhrpark/diag-1119-fuhrpark-pdf (ROUGES 403) | B diag / ROUGES | donné |
 | A39 | TERRAIN 01:28 | Planspiel innen.js:217 : droit aux noms `namen: PLANSPIEL_PROFILE.includes(profil)` (liste à la main schalter.js:10) → doit venir de role_permissions (même résultat attendu : les 15 BUERO), clé AUS | QUELLEN | FAIT 663250e52f (82) |
 | A40 | TERRAIN 01:28 | la Liste (planspiel:liste_1218) n'est montée nulle part ; listeSchichtSetzen sans appelant → c'est H6 de P | P (H6) | en file chez P |
 | A41 | PLANSPIEL-3 01:18 | REGLER_SICHT liste en dur dans lib/fixProfileSicht1216.js (+ PILOT_SICHT sur le chemin AUS, inchangeable sans casser AUS=octet) → classer dans rollen-inventar ou passer par role_permissions sous clé | QUELLEN | CLASSÉ : déjà « tor », miroir du serveur zwilling_regler_leitung ; pas de migration |
-| A42 | QUELLEN 01:22 | widersprueche()/mitWiderspruch sans appelant → brancher dans la Lage (bandeau « Widerspruch · … · Abgleich nötig ») sous clé AUS | QUELLEN | donné 01:23 |
+| A42 | QUELLEN 01:22 | widersprueche()/mitWiderspruch sans appelant → brancher dans la Lage (bandeau « Widerspruch · … · Abgleich nötig ») sous clé AUS | QUELLEN | FAIT 40ade67b36 (83) |
 | A43 | QUELLEN 01:22 | rouges de base e1a1bffb40 : zeit.test.js (2 imports src/hooks/useC2Quellen.js → kanal/*) ; sicht-1218 (ansicht/zwilling/echt.js et vergleich/echt.js hors LAUF_LESER) | compte 2 (useC2Quellen) / B diag (sicht) | donné 01:23 |
+| A44 | compte 2 403-RELANCE-N2 258c99bea4 | 4 refus serveur latents (clés AUS) : zwilling_auftrag_rueckgaengig_reservieren/_abschliessen (ausfuehren.js:32-33, 581000 : sans profil + MA) → RACCORD ; zwilling_entscheidung_reservieren (dossier/speicher.js:141, 590000) → DOSSIER ; zwilling_selbststaendigkeit_zuruecknehmen (selbst.js:69, 580000 : tous sauf chefin) → SELBST. Client : même garde que le RPC frère AVANT allumage | RACCORD, DOSSIER, SELBST | donné 01:26 |
+| A45 | compte 2 RELECTURE-DELTA-N | D-1 PilotBranche.jsx:94 vergleichEcht(stand,{heute}) ancienne signature → V1/V2 « nicht gemessen » ; D-2 graph.js uk:${name} homonymes ; D-3 Kontinuitaet key double | compte 2 I70 (D-2/D-3) ; D-1 patch c2 à venir, à vérifier contre A31 PLANSPIEL-3 | suivi |

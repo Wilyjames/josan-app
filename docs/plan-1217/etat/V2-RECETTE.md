@@ -1,6 +1,6 @@
 # État V2-RECETTE (session_016ocQJarDNJwT9T71E5Qs6N)
 
-Mis à jour : 18.12.2026 ~22:45 UTC (23:45 Berlin) — horloge de la machine
+Mis à jour : 19.12.2026 ~01:50 UTC (02:50 Berlin) — horloge de la machine
 
 ## PASSÉ
 - LOT 1 livré : reprise/v2-recette-1217 @ c959ef5c1a6f (68 cas verts UTC + Berlin ; R36 ziel corrigé ; R25 gedaechtnis/wirtschaft.js). Fusionné par la coordination dans reprise/pose-1217-k.
@@ -17,6 +17,12 @@ Mis à jour : 18.12.2026 ~22:45 UTC (23:45 Berlin) — horloge de la machine
 - RECETTE.md régénéré : 68 cas, vert 68 ; rouge hors grille listé en tête. Générés inchangés ; build factice 139 assets, 0 hôte.
 - zwillingZustand/__tests__/hf1-zeile11-echtzeit-1213.test.js : UTC 9 passed (9) · Berlin 9 passed (9)
 - LOT 2 livré : reprise/v2-recette2-1218 @ aa1b658e71 (entre dans la pose k).
+
+## PRÉSENT — POSE M LIVRÉE : PRÊT FINAL reprise/pose-1218-m @ cff1236f3d (ls-remote vérifié, 19.12 ~01:50 UTC)
+- Depuis cea0b203ea : correctifs TERRAIN, P (gesten, ergebnis), ROUGES (pose-cloud, assembleur pont a1/b4/kontoview), PLANSPIEL-2 (lot6, q9+schrift), PLANSPIEL-3 q9, QUELLEN (lookbehind, rollen + P, banc montage), hotfix iOS prod 89ca6594d4, DOSSIER abdeckung, SELBST selbst-zeit, MZ ios-pdf (+ QUELLEN compat-ios), C vt2609, patch C2 01 (stil.js à l'octet), mon commit recette §18.3 (exception nommée quartiere.js → kern/zeit.js, acceptée). Aucune migration nouvelle depuis cea0b203ea.
+- Preuves UTC + Berlin : série 461 fichiers (gardes + v2/** + planspiel1215/**, couverture B pour 118 UTC), sécurité Planspiel 9/9 (COORD), 11 bancs navigateur 11/11, liste C2 verte, build factice 156 assets 0 hôte.
+- À noter pose n : stamm-oeffnen-browser instable sous charge parallèle (9/9 seul).
+- Prochain : rejeu V2 recette sur cff1236f3d, sauf contrordre.
 
 ## PRÉSENT — INTÉGRATION POSE M : reprise/pose-1218-m @ 708cfca6f6 (ls-remote vérifié)
 - Fusionnés (sha ls-remote, PRÊT reçu) : audit-planspiel, planspiel-v2, pose-m-essai, p-audit-09-10, vitesse, terrain-l2, v2-terrain-cron, quellen-lots, audit-19, v2-mz-lotc, raccord-perf-lauf, audit-17, audit-16, r33m, audit-19-g, planspiel2-d1 (8b6fe3ba5a puis D1b 94716b551e), quellen-l4-montage 85aa3b5a67, p-lots-09 fdd0b7c3a4, quellen-k4 9b206245ab, v2-zuteilung-gleich 79c4609a65, pose l ff 975579de5c, planspiel3-e9 557a15b45f, b60 a1de317ec3, terrain-l3 61c6f0d64d, c-sprache 84e77ebc4a. E3 : PAS fusionné (décision COORD 22:18, pose suivante).
