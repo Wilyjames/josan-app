@@ -10,8 +10,9 @@ Qualifikationen / Mitarbeiter-Dokumente « nicht gelesen · Stand nicht gemessen
 Cause : les écrans V2 ne lisaient que ce que le relais du Wochenplan avait déposé (anschluss/appStand.js).
 
 **AN** (sans Wochenplan ouvert, droit « plan ») :
-- la V2 lit elle-même, par `sGet`, en lecture seule : Stammdaten (`app:stammdaten`, champs au nom de paie retirés à la
-  lecture), Verfügbarkeit (`state:verf`), Abwesenheiten (`state:antraege`, affichage « Abwesend » seulement, jamais le motif),
+- la V2 lit elle-même, par `sGet`, en lecture seule : Stammdaten (`app:stammdaten` ; gardé SEULEMENT `mitarbeiter[].{id, name,
+  kuerzel, gesperrteFunktionen}`, liste fermée, rien d'imbriqué — K-REVUE-2 R1), Verfügbarkeit (`state:verf`), Abwesenheiten
+  (`state:antraege` ; gardé SEULEMENT les absences `{maId, von, bis, status}` + `typ: "abwesend"` neutre, ni art ni grund — R2),
   Qualifikationen (`state:qualis`) ; et lance les parts déjà connues (zusatz.js : Fuhrpark, Material, Unterkünfte,
   Verwaltung → Mitarbeiter-Dokumente, Schulungen ; Zwilling-Katalog) ;
 - dépôt À CÔTÉ du plan (`appStandSelbst`) : `appStand()` reste null tant qu'aucun Wochenplan n'est ouvert, donc aucun
