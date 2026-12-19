@@ -71,3 +71,12 @@ Attente de la coordination.
 - ④ probe_fest élargi (1450609dfc) : toute ligne « geste » fermée au catalogue (zu ou sperre) → grise ; sur la prod, exactement 11 lignes (4 netz.signal + 7 autonomie.*).
 - app-pruefen 1440 : clé AUS ohneProbe = 11 ; clés AN (sha final) ohneProbe = 0 (193 essayés). Reste dans ④ : 1-2 « sans fiche/sans phrase » de timing, ligne différente à chaque passe, présents aussi clé AUS.
 - Branches remplacées : rouges-probe-fest-1219 76c580d24f (essai, étroite), rouges-probe-fest-hotfix-1219 (base 0cfa).
+
+## 19.12 09:00Z
+- HOTFIX Planspiel 4ce58c5a4b enregistré par COORD (fusion par PLANSPIEL dans reprise/hotfix-planspiel-1219).
+- ④ « sans fiche » = CLICS PERDUS, pas de lenteur (ouvrir 56 ms, revenir 65 ms, médianes 207 lignes) : la fiche de la ville refait son
+  innerHTML à chaque redessin, einstellenMontieren démontait la racine React (ligne ouverte, valeur, Grund perdus).
+  PRÊT reprise/rouges-einstellen-tempo-1219 @ 18936d092c (essai 1872d2782d), fix:planspiel_einstellen_erhalten_1219 AUS : même élément → même racine.
+  Banc Chromium 4/4 UTC+Berlin, 16 voisins verts, build rc 0 / 170 / 0 hôte ; app-pruefen 1440 clé AN : VERT (rc 0), 0 clic perdu.
+- Rouge préexistant essai 1872d2782d : rollen-recht-1219 ⑤ (22 appels rechtOderListe1219 au lieu de 21), hors de mon diff.
+- Lenteur réelle restante : ouverture des lieux prof.lohn et g6 ≈ 2,3 s (layouts forcés einsatz/frei + zeichnen, planspiel.gen.js → source docs/planspiel-1215).
