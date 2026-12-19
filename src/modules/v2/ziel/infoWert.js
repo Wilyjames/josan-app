@@ -50,13 +50,14 @@ const gleich = (a, b) => !!a && !!b && a.key === b.key && minuten(a) === minuten
 /**
  * @param mandat, zustand  les mêmes entrées que zielSuche (lues, jamais modifiées)
  * @param o.vorrang        l'ordre choisi par le décideur (abwaegung.js) ; défaut : la proposition 8.2
+ * @param o.suche          la recherche à utiliser (porte ziel-haus-1219 : `sucheFuer()` côté écran) ; défaut `zielSuche` lui-même = octet identique
  * @returns { gemessen, text, sieger, fragen: [{ art, frage, wennJa, wennNein, wirkung, entscheidet, verlustMinuten, text }], nuetzlichste, hinweise, schreibt }
  */
-export function infoWert(mandat = {}, zustand = {}, { vorrang = VORRANG_STANDARD } = {}) {
+export function infoWert(mandat = {}, zustand = {}, { vorrang = VORRANG_STANDARD, suche = zielSuche } = {}) {
   if (!zustand || !Array.isArray(zustand.engagements) || !Array.isArray(zustand.ressourcen) || !zustand.engagements.length)
     return { gemessen: false, text: "nicht gelesen", sieger: null, fragen: [], nuetzlichste: null, hinweise: [], schreibt: false };
   let E;
-  try { E = zielSuche(mandat, zustand); } catch { E = null; }
+  try { E = suche(mandat, zustand); } catch { E = null; }
   const s = sieger(E, vorrang);
   if (!s) return { gemessen: false, text: "nicht messbar: keine Variante berechnet", sieger: null, fragen: [], nuetzlichste: null, hinweise: [], schreibt: false };
   const ressourcen = Array.isArray(zustand.ressourcen) ? zustand.ressourcen : [];
@@ -68,7 +69,7 @@ export function infoWert(mandat = {}, zustand = {}, { vorrang = VORRANG_STANDARD
   for (const id of offen.slice(0, ANALYSE_MAX)) {
     const name = ressourceText(nachId.get(id));
     let ohne;
-    try { ohne = sieger(zielSuche(mandat, { ...zustand, ressourcen: ressourcen.filter((r) => r.id !== id) }, { analyse: false }), vorrang); } catch { ohne = null; }
+    try { ohne = sieger(suche(mandat, { ...zustand, ressourcen: ressourcen.filter((r) => r.id !== id) }, { analyse: false }), vorrang); } catch { ohne = null; }
     const nein = ohne ? ohne.v : null;
     const verlust = Math.max(0, minuten(s.v) - minuten(nein));
     const wirkung = !nein || nein.key !== s.v.key ? "entscheidet" : gleich(nein, s.v) ? "ohne_einfluss" : "aendert";
