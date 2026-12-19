@@ -48,18 +48,18 @@
   "concept:v2_zwilling_suite_1218"
  ],
  "stoer": [
-  "Büro · terrainMa · 390 · hell · erreur : Cannot read properties of undefined (reading 'length')",
-  "Disponent · terrainMa · 390 · hell · erreur : Cannot read properties of undefined (reading 'length')",
-  "Mitarbeiter · terrainMa · 390 · hell · erreur : Cannot read properties of undefined (reading 'length')",
-  "Büro · terrainMa · 390 · dunkel · erreur : Cannot read properties of undefined (reading 'length')",
-  "Disponent · terrainMa · 390 · dunkel · erreur : Cannot read properties of undefined (reading 'length')",
-  "Mitarbeiter · terrainMa · 390 · dunkel · erreur : Cannot read properties of undefined (reading 'length')",
-  "Büro · terrainMa · 1280 · hell · erreur : Cannot read properties of undefined (reading 'length')",
-  "Disponent · terrainMa · 1280 · hell · erreur : Cannot read properties of undefined (reading 'length')",
-  "Mitarbeiter · terrainMa · 1280 · hell · erreur : Cannot read properties of undefined (reading 'length')",
-  "Büro · terrainMa · 1280 · dunkel · erreur : Cannot read properties of undefined (reading 'length')",
-  "Disponent · terrainMa · 1280 · dunkel · erreur : Cannot read properties of undefined (reading 'length')",
-  "Mitarbeiter · terrainMa · 1280 · dunkel · erreur : Cannot read properties of undefined (reading 'length')"
+  "Büro · terrainMa · 390 · hell · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Disponent · terrainMa · 390 · hell · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Mitarbeiter · terrainMa · 390 · hell · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Büro · terrainMa · 390 · dunkel · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Disponent · terrainMa · 390 · dunkel · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Mitarbeiter · terrainMa · 390 · dunkel · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Büro · terrainMa · 1280 · hell · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Disponent · terrainMa · 1280 · hell · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Mitarbeiter · terrainMa · 1280 · hell · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Büro · terrainMa · 1280 · dunkel · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Disponent · terrainMa · 1280 · dunkel · erreur : Cannot read properties of undefined (reading 'filter')",
+  "Mitarbeiter · terrainMa · 1280 · dunkel · erreur : Cannot read properties of undefined (reading 'filter')"
  ],
  "a": {
   "Büro · lage · 390 · hell": [
@@ -71,8 +71,8 @@
    0
   ],
   "Büro · lageVoll · 390 · hell": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Büro · wochenplan · 390 · hell": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -135,8 +135,8 @@
    0
   ],
   "Disponent · lageVoll · 390 · hell": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Disponent · wochenplan · 390 · hell": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -199,8 +199,8 @@
    0
   ],
   "Mitarbeiter · lageVoll · 390 · hell": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Mitarbeiter · wochenplan · 390 · hell": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -263,8 +263,8 @@
    0
   ],
   "Büro · lageVoll · 390 · dunkel": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Büro · wochenplan · 390 · dunkel": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -327,8 +327,8 @@
    0
   ],
   "Disponent · lageVoll · 390 · dunkel": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Disponent · wochenplan · 390 · dunkel": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -391,8 +391,8 @@
    0
   ],
   "Mitarbeiter · lageVoll · 390 · dunkel": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Mitarbeiter · wochenplan · 390 · dunkel": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -455,8 +455,8 @@
    0
   ],
   "Büro · lageVoll · 1280 · hell": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Büro · wochenplan · 1280 · hell": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -519,8 +519,8 @@
    0
   ],
   "Disponent · lageVoll · 1280 · hell": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Disponent · wochenplan · 1280 · hell": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -583,8 +583,8 @@
    0
   ],
   "Mitarbeiter · lageVoll · 1280 · hell": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Mitarbeiter · wochenplan · 1280 · hell": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -647,8 +647,8 @@
    0
   ],
   "Büro · lageVoll · 1280 · dunkel": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Büro · wochenplan · 1280 · dunkel": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -711,8 +711,8 @@
    0
   ],
   "Disponent · lageVoll · 1280 · dunkel": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Disponent · wochenplan · 1280 · dunkel": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -775,8 +775,8 @@
    0
   ],
   "Mitarbeiter · lageVoll · 1280 · dunkel": [
-   "dccc689bcefbf1e23d98b70499e00b78a2eda9472c72b0d3aae20191df5fb80c",
-   24196
+   "8dab25574698de90a8dcf38a8b6cb6b6e8c025ad63aeba14cdf8e34282d4b544",
+   24294
   ],
   "Mitarbeiter · wochenplan · 1280 · dunkel": [
    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -833,16 +833,16 @@
  },
  "p": {
   "Büro · lage · 390 · hell": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Büro · terrainLeitung · 390 · hell": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Büro · lageVoll · 390 · hell": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Büro · wochenplan · 390 · hell": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -897,16 +897,16 @@
    0
   ],
   "Disponent · lage · 390 · hell": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Disponent · terrainLeitung · 390 · hell": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Disponent · lageVoll · 390 · hell": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Disponent · wochenplan · 390 · hell": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -961,16 +961,16 @@
    0
   ],
   "Mitarbeiter · lage · 390 · hell": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Mitarbeiter · terrainLeitung · 390 · hell": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Mitarbeiter · lageVoll · 390 · hell": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "3055493a4202913e9205f2583ac5bf488ba2b529de59a737ba5a9e5b8a36852b",
+   21799
   ],
   "Mitarbeiter · wochenplan · 390 · hell": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1025,16 +1025,16 @@
    0
   ],
   "Büro · lage · 390 · dunkel": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Büro · terrainLeitung · 390 · dunkel": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Büro · lageVoll · 390 · dunkel": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Büro · wochenplan · 390 · dunkel": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1089,16 +1089,16 @@
    0
   ],
   "Disponent · lage · 390 · dunkel": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Disponent · terrainLeitung · 390 · dunkel": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Disponent · lageVoll · 390 · dunkel": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Disponent · wochenplan · 390 · dunkel": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1153,16 +1153,16 @@
    0
   ],
   "Mitarbeiter · lage · 390 · dunkel": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Mitarbeiter · terrainLeitung · 390 · dunkel": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Mitarbeiter · lageVoll · 390 · dunkel": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "3055493a4202913e9205f2583ac5bf488ba2b529de59a737ba5a9e5b8a36852b",
+   21799
   ],
   "Mitarbeiter · wochenplan · 390 · dunkel": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1217,16 +1217,16 @@
    0
   ],
   "Büro · lage · 1280 · hell": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Büro · terrainLeitung · 1280 · hell": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Büro · lageVoll · 1280 · hell": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Büro · wochenplan · 1280 · hell": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1281,16 +1281,16 @@
    0
   ],
   "Disponent · lage · 1280 · hell": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Disponent · terrainLeitung · 1280 · hell": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Disponent · lageVoll · 1280 · hell": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Disponent · wochenplan · 1280 · hell": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1345,16 +1345,16 @@
    0
   ],
   "Mitarbeiter · lage · 1280 · hell": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Mitarbeiter · terrainLeitung · 1280 · hell": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Mitarbeiter · lageVoll · 1280 · hell": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "3055493a4202913e9205f2583ac5bf488ba2b529de59a737ba5a9e5b8a36852b",
+   21799
   ],
   "Mitarbeiter · wochenplan · 1280 · hell": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1409,16 +1409,16 @@
    0
   ],
   "Büro · lage · 1280 · dunkel": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Büro · terrainLeitung · 1280 · dunkel": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Büro · lageVoll · 1280 · dunkel": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Büro · wochenplan · 1280 · dunkel": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1473,16 +1473,16 @@
    0
   ],
   "Disponent · lage · 1280 · dunkel": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Disponent · terrainLeitung · 1280 · dunkel": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Disponent · lageVoll · 1280 · dunkel": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "769065276bd507d9f753212fbae174c9aa4be1c8900ebce2792d38eff270de32",
+   27857
   ],
   "Disponent · wochenplan · 1280 · dunkel": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
@@ -1537,16 +1537,16 @@
    0
   ],
   "Mitarbeiter · lage · 1280 · dunkel": [
-   "1f486064b95339c099df85b8c505e06afa6fa5b73b4ac7537671618f1c532e66",
-   34131
+   "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
+   34418
   ],
   "Mitarbeiter · terrainLeitung · 1280 · dunkel": [
    "da524df91f1db4d46cffa5e64d7d5d5cc59244cd1562b76c054973f880beeadb",
    34418
   ],
   "Mitarbeiter · lageVoll · 1280 · dunkel": [
-   "2bdae7630cbda28a7bd233944d9adb696989e36a451ecfd61c27530f08640fa0",
-   25182
+   "3055493a4202913e9205f2583ac5bf488ba2b529de59a737ba5a9e5b8a36852b",
+   21799
   ],
   "Mitarbeiter · wochenplan · 1280 · dunkel": [
    "bd48103fc36edaebb49c8ab4b045175aa5670f5f8b6a4de9cd87d469744a463a",
