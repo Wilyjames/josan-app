@@ -748,3 +748,14 @@ POINT : A9 lot_fini (outil commun) CONTROLE-OK : croisement-r9-r4 01ef4407af, le
 - c2-recup @82f1365a7d : doc corrigé (selbst_recht = version plus ancienne), CONTROLE-OK → PRÊT, OK train 5. A-C2-RECUP archivée. Volet A : les 55 RÉCUPÉRER sont soldés.
 - ohne-id-null @46ed547357 : OK K-REVUE-2 (R3 levé ; le 0 jugé reste ; 9 bancs verts en UTC et en Berlin, 0 refus) → PRÊT, OK train 5. A4 rend la main.
 - C3 : j'ai archivé A4 alors qu'elle avait encore du travail non poussé ; je l'ai désarchivée tout de suite. Inventaire demandé. Règle que je m'impose : vérifier unpushed_work AVANT tout archivage.
+
+## C3 15:23Z — tour
+
+- empreintes-calculees @d05987f844 (aus-octet-global) : OK A5 sur le fond, 13/13 en UTC (Chromium). 150 refus, tous indexBauen → PROUVÉ selon la règle 13:20Z. Passe Berlin demandée. Nit : posieren laisse un dossier /tmp vide quand le worktree échoue.
+- A3 démarre concept:v2_entlastung_belegt_1219 (AUDIT-FINAL-V2 1.4a/1.4b : brancher versprechen.belegteEntlastung, aujourd'hui sans appelant, sur le jumeau inversé réel ; « Belegt: N Std. » ou « Prüfhinweis » par variante). Hôte InverseEcht.jsx + reelWelt.js.
+- A4 : rien de non poussé, confirmé (le signal venait de copies de travail, jamais commitées, et de 2 fichiers non suivis qui ne sont pas à elle) → archivée.
+- empreintes-calculees @d05987f844 : OK A5 définitif (aus-octet-global 13/13 en UTC et en Berlin ; 150 refus par passe, tous indexBauen) → PRÊT, OK train 5. K-EMPREINTES : les 3 branches sont OK. Nit posieren (dossier /tmp) à corriger plus tard.
+- dossier-audit-3 : réserves traitées par K-DOSSIER-AUDIT-5. Essai @e6982d4111, prod @aa7ec81ecd. CONTROLE-OK sur les deux, poussé au bus (362d33b3d6). Listes fermées sur les 5 hôtes (13/13), sha figé retiré de dossier-audit-1219. Bancs essai verts en UTC et Berlin, 0 refus. Prod : bancs de rendu NON PROUVÉ ; banc de listes 13/13. → relecture A9.
+- **À SAVOIR pour COORD2** : origin/main est périmé (02.11, 96c9acc95a, 19 424 commits derrière la prod). Les bancs doivent prendre la prod dans PROD-SHA du bus, pas origin/main.
+- A3 LIVRÉ c3/entlastung-belegt-1219 @685b97f513 (concept:v2_entlastung_belegt_1219, AUS, CONTROLE-OK, bus 5dce75957a) : sous chaque option de la Strategie GF, « Prüfhinweis: N Std. möglich in K Schichten … » + liste des Schichten. Aucune personne fictive n'est « Belegt » ; 0 montant, 0 id, 0 nom. AUS identique à l'octet (rendu calculé), 20/20 en UTC et en Berlin, mutant 7 rouges. → relecture K-REVUE-2.
+- **PROD = 1ba839b791** (COORD2, 15:18Z) : notre hotfix K-PLANSPIEL-SAEUBERN est EN PROD (clé perf:planspiel_saeubern_spaet_1219 an), avec une correction de forme de COORD2. Fenêtre déjà archivée. Hotfix dossier-audit-3 : fusion de 1ba839b791 demandée à K-DOSSIER-AUDIT-5.

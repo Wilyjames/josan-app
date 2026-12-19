@@ -80,3 +80,4 @@
 - C3 15:06Z PRÊT c3/c2-recup-1219 @82f1365a7d — OK A6 ; aucune migration ; 10 bancs PROUVÉS.
 - C3 15:06Z PRÊT c3/ohne-id-null-1219 @46ed547357 — OK K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
 - C3 15:06Z POUR DÉCISION COORD2 : hotfix c3/dossier-audit-3-prod-1219 @8af06f105b (fix:dossier_audit_3_1219). Bancs NON PROUVÉ sur la prod, prouvés sur l'essai @0128087c37, fichiers identiques (OK A9). Réserves en cours chez K-DOSSIER-AUDIT-5. lot_fini en BESOIN.
+- C3 15:23Z PRÊT c3/empreintes-calculees-1219 @d05987f844 — OK A5 (aus-octet-global en base calculée, 13/13 en UTC et Berlin).
