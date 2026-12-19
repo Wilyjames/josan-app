@@ -24,6 +24,15 @@ export const PAIE_REGEL = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src
 export const PAIE_REGEL_ENG = PAIE_REGEL;
 
 const norm = (p) => String(p && p.href ? new URL(p.href).pathname : p).split(path.sep).join("/");
+// K-GARDE-ABS 1219 : une URL file:// (objet URL OU chaîne « file:///… ») devient un CHEMIN (fileURLToPath, %XX décodés) ; tout autre
+// argument reste tel quel. Sert à l'exception exacte (relative à WURZEL) et, EN PLUS de norm, au refus (jamais à sa place).
+const enPfad = (p) => {
+  const s = p && typeof p === "object" && typeof p.href === "string" ? p.href : Buffer.isBuffer(p) ? p.toString() : String(p);
+  if (/^file:/i.test(s)) { try { return fileURLToPath(s); } catch { return s; } }
+  return s;
+};
+/** K-GARDE-ABS 1219 : le chemin (relatif → contre process.cwd(), absolu, ou URL file://) rendu RELATIF à la racine du dépôt (WURZEL), en « / ». */
+export const relZurWurzel = (p) => path.relative(WURZEL, path.resolve(enPfad(p))).split(path.sep).join("/");
 
 // ---------- C2 1219e (ordre COORD2 13:30Z/13:38Z) : « lohn » N'IMPORTE OÙ dans le chemin = paie (refus de lecture) ----------
 // L'ancienne règle ne prenait qu'un nom qui COMMENCE par lohn (bLohnC.js, x-lohn-y.md, austrittLohnGlocke.js passaient).
@@ -47,17 +56,35 @@ const lohnBreit = (n) => {
 //   · seules les barres doublées sont fondues (« src//modules/… ») ;
 //   · un chemin relatif se résout contre process.cwd() ; le résultat, relatif à WURZEL, doit ÉGALER une entrée de OHNE_AUSNAHMEN ;
 //   · aucun « lohn » dans les dossiers du chemin brut.
+// K-GARDE-ABS 1219 (relecture K-REVUE-2 D1) : les 2 vérifications (aucun segment « . »/« .. », aucun « lohn » dans les dossiers) portent sur
+// la chaîne BRUTE (href ou chaîne reçue), sur sa forme %-décodée, ET sur le chemin converti — AVANT toute normalisation par fileURLToPath
+// (qui effaçait « xLohnY/.. » ou « %6Cohn/.. »). « %2e » compte comme un point.
+const vorPruefungOk = (t) => {
+  const u = String(t).split("\\").join("/");
+  if (u.split("/").some((x) => /^(\.|%2e){1,2}$/i.test(x))) return false;
+  return !LOHN_BREIT.test(u.slice(0, u.lastIndexOf("/") + 1));
+};
 export const istOhneAusnahme = (n) => {
-  const roh = String(n);
-  if (roh.split("/").some((s) => s === "." || s === "..")) return false;
-  if (LOHN_BREIT.test(roh.slice(0, roh.lastIndexOf("/") + 1))) return false;
+  const brut = n && typeof n === "object" && typeof n.href === "string" ? n.href : Buffer.isBuffer(n) ? n.toString() : String(n);
+  let dekodiert = brut; try { dekodiert = decodeURIComponent(brut); } catch { return false; }
+  if (!vorPruefungOk(brut) || !vorPruefungOk(dekodiert)) return false;
+  const roh = enPfad(n).split(path.sep).join("/");   // K-GARDE-ABS 1219 : une URL file:// est d'abord un chemin (sinon « file:/… » se résolvait sous cwd = refus à tort)
+  if (!vorPruefungOk(roh)) return false;
   const z = roh.replace(/\/{2,}/g, "/");
-  const abs = path.resolve(z);
-  const rel = path.relative(WURZEL, abs).split(path.sep).join("/");
-  return OHNE_AUSNAHMEN.includes(rel);
+  return OHNE_AUSNAHMEN.includes(relZurWurzel(z));   // relatif à WURZEL, puis égalité EXACTE (casse comprise) ; hors racine → « ../… » ≠ exception
 };
 /** Le chemin (absolu ou relatif) est-il de la paie ? Par le nom seul : ancienne règle OU « lohn » n'importe où (règle large). */
-export const istPaie = (p) => { const n = norm(p); return PAIE_REGEL.test(n) || lohnBreit(n); };
+export const istPaie = (p) => { const n = norm(p); const d = enPfad(p).split(path.sep).join("/"); return PAIE_REGEL.test(n) || lohnBreit(n) || PAIE_REGEL.test(d) || lohnBreit(d); };   // K-GARDE-ABS : + la forme décodée d'une URL file:// (« %6Cohn » = lohn) — un test DE PLUS, aucun retiré
+/** K-GARDE-ABS 1219 — refus STRICT (règle 13:08Z/13:18Z) pour les copies locales strictes de la wache : istPaie, OU « lohn » (toute casse)
+ *  n'importe où dans le chemin ENTIER tel que reçu (et décodé s'il est une URL file://), migrations comprises, SAUF les 2 chemins exacts de
+ *  OHNE_AUSNAHMEN comparés APRÈS passage en relatif à WURZEL (un absolu qui désigne exactement ce fichier sous la racine = le même chemin ;
+ *  hors racine, jamais). */
+export const istPaieStrikt = (p) => {
+  if (istPaie(p)) return true;
+  const roh = p && typeof p === "object" && typeof p.href === "string" ? p.href : Buffer.isBuffer(p) ? p.toString() : String(p);
+  if (!LOHN_BREIT.test(roh) && !LOHN_BREIT.test(enPfad(p))) return false;
+  return !istOhneAusnahme(p);
+};
 /** L'ancienne règle étroite seule (exemption « banc de paie » du setup ; jamais pour un refus de lecture). */
 export const istPaieEng = (p) => PAIE_REGEL_ENG.test(norm(p));
 
