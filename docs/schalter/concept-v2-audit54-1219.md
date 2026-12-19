@@ -5,7 +5,7 @@
 **Empfehlung: an** (nach der Pose durch die COORDINATION 1).
 
 **Clé** : `read_from["concept:v2_audit54_1219"]` = "an" (AUS par défaut), client seulement.
-**Rückweg** : Schlüssel fehlt oder ≠ "an" → die 6 Eingänge von `src/modules/v2/modell/audit54Tor.js` geben `null` zurück ;
+**Rückweg** : Schlüssel fehlt oder ≠ "an" → die 7 Eingänge von `src/modules/v2/modell/audit54Tor.js` geben `null` zurück ;
 nur die Pforte `szenario/anfrageTor.js` ruft sie (Schritt 3 « Bedarfe entwickeln ») und fällt bei `null` auf die
 bisherige Antwort zurück (Banc `audit54-appelants.test.js` : Fingerabdruck AUS = Basis c4adee9a59) ; die reinen Motoren
 lesen keinen Schlüssel ; die App ist byte-identisch. Die aktivierten Motoren

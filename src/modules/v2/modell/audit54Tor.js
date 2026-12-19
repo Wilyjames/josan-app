@@ -4,7 +4,7 @@
 //  l'app identique, à l'octet. Rien n'est écrit, envoyé ni confirmé ; aucune permission n'est créée.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { bindungEinheitlich, relationEinheitlich, fristStandMitDatum, gleicherUmfang, pruefeBedarfPrioritaet, nachPrioritaet } from "./audit54.js";
+import { bindungEinheitlich, relationEinheitlich, relationFuerVertraege, fristStandMitDatum, gleicherUmfang, pruefeBedarfPrioritaet, nachPrioritaet } from "./audit54.js";
 
 export const V2_AUDIT54_SCHALTER = "concept:v2_audit54_1219";
 export function v2Audit54An() {
@@ -13,6 +13,7 @@ export function v2Audit54An() {
 const tor = (f) => (...a) => (v2Audit54An() ? f(...a) : null);
 export const bindung = tor(bindungEinheitlich);
 export const relation = tor(relationEinheitlich);
+export const relationVertraege = tor(relationFuerVertraege);
 export const frist = tor(fristStandMitDatum);
 export const umfang = tor(gleicherUmfang);
 export const bedarfPruefen = tor(pruefeBedarfPrioritaet);

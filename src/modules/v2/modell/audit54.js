@@ -34,6 +34,15 @@ export function bindungEinheitlich(wort) {
   return Object.prototype.hasOwnProperty.call(AUS_VERTRAEGE, w) ? AUS_VERTRAEGE[w] : null;
 }
 
+/** Le mot unique → le mot que le contrôle aktiviert de zeit/vertraege.js attend encore (passage, le temps que le compte 1 unifie). */
+export const NACH_VERTRAEGE = Object.freeze(Object.fromEntries(BINDUNGEN.map((w, i) => [w, RELATION_ARTEN[i]])));
+/** Une relation écrite dans l'un ou l'autre vocabulaire, présentée au contrôle de zeit/vertraege.js ; mot inconnu → inchangée. */
+export function relationFuerVertraege(r) {
+  if (!r || typeof r !== "object") return r;
+  const w = bindungEinheitlich(r.art != null ? r.art : r.bindung);
+  return w ? { ...r, art: NACH_VERTRAEGE[w] } : r;
+}
+
 /** Une relation (forme dossier `bindung` ou forme zeit `art`) lue dans le vocabulaire unique. */
 export function relationEinheitlich(r = {}) {
   const roh = r.bindung != null ? r.bindung : r.art;

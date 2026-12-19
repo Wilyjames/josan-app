@@ -11,7 +11,7 @@ import { RELATION_ARTEN, pruefeRelation } from "../../zeit/vertraege.js";
 import { fristStand, angleichen } from "../../zeit/zahlen.js";
 import { pruefeBedarf } from "../../kern/vertrag.js";
 import {
-  VOKABULAR, bindungEinheitlich, relationEinheitlich,
+  VOKABULAR, bindungEinheitlich, relationEinheitlich, relationFuerVertraege, NACH_VERTRAEGE,
   fristStandMitDatum, gleicherUmfang, PRIORITAET_FELD, pruefeBedarfPrioritaet, nachPrioritaet,
 } from "../audit54.js";
 import * as tor from "../audit54Tor.js";
@@ -34,6 +34,14 @@ describe("5.3 · un seul vocabulaire de la relation", () => {
     expect(relationEinheitlich(r)).toEqual({ ...r, bindung: "fakultativ", fehler: [] });
     expect(relationEinheitlich({ ...r, art: "xyz" }).fehler).toEqual(["Relation: Bindung unbekannt (xyz)"]);
     expect(relationEinheitlich({ ...r, art: undefined, bindung: "alternativ" }).bindung).toBe("alternativ");
+  });
+  it("le mot unique passe le contrôle aktiviert de zeit/vertraege (passage) ; mot inconnu → inchangé, toujours refusé", () => {
+    expect(NACH_VERTRAEGE).toEqual({ pflicht: "pflicht", alternativ: "alternative", fakultativ: "optional", provisorisch: "vorlaeufig" });
+    const r = { von: "a", nach: "b", art: "fakultativ", quelle: "q", version: 1, beginn: 0 };
+    expect(pruefeRelation(r).fehler).toEqual(["Relation: art unbekannt"]);
+    expect(pruefeRelation(relationFuerVertraege(r))).toEqual({ ok: true, fehler: [] });
+    expect(relationFuerVertraege({ ...r, art: "xyz" })).toEqual({ ...r, art: "xyz" });
+    for (const w of RELATION_ARTEN) expect(relationFuerVertraege({ ...r, art: w }).art).toBe(w);
   });
 });
 
@@ -116,7 +124,7 @@ describe("clé concept:v2_audit54_1219 AUS = app identique", () => {
   afterEach(() => schalterLeserSetzen(null));
   it("AUS → null partout ; an → même résultat que le module", () => {
     expect(tor.V2_AUDIT54_SCHALTER).toBe("concept:v2_audit54_1219");
-    for (const f of [tor.bindung, tor.relation, tor.frist, tor.umfang, tor.bedarfPruefen, tor.reihenfolge]) expect(f({})).toBeNull();
+    for (const f of [tor.bindung, tor.relation, tor.relationVertraege, tor.frist, tor.umfang, tor.bedarfPruefen, tor.reihenfolge]) expect(f({})).toBeNull();
     schalterLeserSetzen(() => ({ [tor.V2_AUDIT54_SCHALTER]: "an" }));
     expect(tor.bindung("optional")).toBe("fakultativ");
     expect(tor.frist({ faelligAm: M("2026-12-14"), verantwortlich: "X" }, M("2026-12-19"))).toEqual(fristStandMitDatum({ faelligAm: M("2026-12-14"), verantwortlich: "X" }, M("2026-12-19")));
