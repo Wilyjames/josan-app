@@ -22,7 +22,8 @@ export function bestehendeDoppelbelegung(welt = {}, zuteilungen = []) {
   for (const k of zuteilungKonflikte(liste(zuteilungen))) {
     const t = berlinTeile(k.segment.von), [, m, d] = t.tag.split("-");
     const tag = `${WT_DOPPEL[new Date(`${t.tag}T12:00:00Z`).getUTCDay()]} ${d}.${m}.`;
-    const person = name.get(k.ressourceId) || "Person ohne Namen";
+    const roh = name.get(k.ressourceId) || "";   // `anzeige` = le Kürzel, ou l'id quand la personne n'en a pas : l'id n'est JAMAIS rendu
+    const person = roh && roh !== String(k.ressourceId) && !/^name:/.test(roh) && !/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(roh) ? roh : "Person ohne Namen";
     const text = `Bereits doppelt eingeteilt: ${person} (${tag})`;
     if (!out.has(text)) out.set(text, { person, tag, text });
   }

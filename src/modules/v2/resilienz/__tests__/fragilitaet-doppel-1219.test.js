@@ -133,6 +133,14 @@ describe("⑤ la règle de comptage", () => {
     const neuGegenNeu = [z("p3", "C", seg(0, 60)), z("p3", "D", seg(10, 20))];
     expect(zuteilungKonflikte([...neuGegenNeu, ...fest]).length).toBeGreaterThan(1);
   });
+  it("bestehendeDoppelbelegung : un `anzeige` qui est l'id (personne sans Kürzel), une clé name:, un UUID → « Person ohne Namen »", () => {
+    const fest = [z("3f2c9a10-0000-4000-8000-000000000001", "A", seg(29954700, 29955180)), z("3f2c9a10-0000-4000-8000-000000000001", "B", seg(29954700, 29955180))];
+    for (const anzeige of ["3f2c9a10-0000-4000-8000-000000000001", "name:echte person", "3F2C9A10-1111-4000-8000-000000000009"]) {
+      const r = bestehendeDoppelbelegung({ ressourcen: [{ id: "3f2c9a10-0000-4000-8000-000000000001", eigenschaften: { anzeige } }] }, fest);
+      expect(r.map((x) => x.person), anzeige).toEqual(["Person ohne Namen"]);
+      expect(JSON.stringify(r)).not.toMatch(/3f2c9a10|name:/i);
+    }
+  });
   it("bestehendeDoppelbelegung : personne sans nom → « Person ohne Namen », jamais l'id", () => {
     const fest = [z("p1", "A", seg(29954700, 29955180)), z("p1", "B", seg(29954700, 29955180))];
     expect(bestehendeDoppelbelegung({ ressourcen: [] }, fest)).toEqual([{ person: "Person ohne Namen", tag: "Mo 14.12.", text: "Bereits doppelt eingeteilt: Person ohne Namen (Mo 14.12.)" }]);
