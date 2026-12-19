@@ -57,8 +57,8 @@ Règles à chaque rendu : 0 `data-v2-kopie` ni marque de Kopie ; « nicht gelese
 | Code | Mode | UTC | Europe/Berlin |
 |---|---|---|---|
 | 1ec2cda549 (prod) | défaut | 7/7 | 7/7 |
-| tête d'essai 7b570cd9c8 (fusionnée) | défaut | 7/7 | 7/7 |
-| tête d'essai 7b570cd9c8 + patch 03 | STRENG | 7/7 | 7/7 |
+| tête d'essai 7f29601cca (fusionnée) | défaut | 7/7 | 7/7 |
+| tête d'essai 7f29601cca + patch 03 | STRENG | 7/7 | 7/7 |
 
 Rejeu prod : `git worktree add <dir> 1ec2cda549`, copier `src/__tests__/c2-prod-r0-1219/`, puis
 `TZ=UTC npx vitest run src/__tests__/c2-prod-r0-1219/prod-r0-1219.test.js --maxWorkers=1` (et TZ=Europe/Berlin).
