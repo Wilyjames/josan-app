@@ -1,5 +1,7 @@
 # Interrupteur `planung:uebertragen_ersetzt_melden_1122` — « Übertragen » rend la personne qu'il remplace (HOTFIX 22.11.2026)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 Ordre du propriétaire (22.11) : « Corrige tous les défauts du Baukasten. Beaucoup de personnes ont eu des problèmes pour confirmer leur Schicht et il y a eu des disparitions de Schichten. »
 
 - Où : `app_config.read_from["planung:uebertragen_ersetzt_melden_1122"]`. `"an"` = allumé ; absente ou toute autre valeur : AUS.

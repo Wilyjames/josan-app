@@ -1,5 +1,7 @@
 # Interrupteur `read_from["durchfuehrung.befehl_ueberschreibungen"]` — FAUTE-A2-partiels-26 (M2.a2-durch, 13.11.2026)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fahrgemeinschaft“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Fuhrpark, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6042` (`view==="fahrgemeinschaft"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 Code : `src/lib/befehle.metier.js` (`durchfuehrungAbschliessen.rechte` ; `durchfuehrungUeberschreibungAn` en fin de fichier) ; `DurchfuehrungBoard.jsx` passe `overrides` (les mêmes surcharges que son `darf`).
 Banc : `src/__tests__/m2-a2-durch-1113/befehl-ueberschreibungen-schalter.test.js` (AUS, EIN, EIN sans surcharge).
 Aucune migration. Côté client seulement.

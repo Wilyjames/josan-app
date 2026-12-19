@@ -1,5 +1,7 @@
 # Interrupteur `read_from["ma:heute_karte"]` — carte « Heute » du démarrage allégé (M3.ma-a, 14.11.2026)
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19591` (`heuteKarteSchalterLesen`).
+
 Item : P3 P59 (train 41), couloir C-MA-a. Source `feat/qcm-m2 @f7c48f8e4c` (QCM MSK.A), réécrit sur le gel 39.
 Clé **client** : lue par `src/legacy/App.jsx` (`readFromKarte`), posée par personne au serveur — **aucune migration**.
 Code : `src/modules/einsatzsteuerung/maHeuteKarte.js` (écriture, porte `heuteKarteSchreiben`), `src/ma/maSchale.js` (lecture).

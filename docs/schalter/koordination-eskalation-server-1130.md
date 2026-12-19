@@ -1,5 +1,7 @@
 # Schalter `koordination:eskalation_server_1130` — die Eskalation einer Aufgabe ohne Rückmeldung kommt vom Server
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).
+
 30.11.2026, Lot L7 (C43-AUFG). Migration `20261130131000_l7_aufgabe_eskalation_server.sql`, Client `src/modules/koordination/eskalationServer.js` (lu par `components/KoordinationWaechter.jsx`). Standard AUS.
 
 Befund : Die Glocke « Aufgabe eskaliert — keine Rückmeldung » (kritisch, an den Auftraggeber und die Geschäftsführung, 24 h nach der Vergabe ohne Organisation und ohne Status) entstand nur im Browser (`KoordinationWaechter`). Ohne angemeldetes Profil : keine Eskalation. Die Fristerinnerung selbst läuft schon serverseitig (`notify_auto_taeglich`, T44).

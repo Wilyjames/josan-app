@@ -1,5 +1,7 @@
 # Interrupteur · La cloche du dépassement carburant est posée par le serveur · `read_from["kraftstoff:alarm_server"]`
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 > M1.ba-01, 12.11.2026, d'après la branche `a/t40-1112` @57e4800829 (T40, A.t40).
 > Migration `20261112402140_t40_ks_schaetzung_glocke_server.sql` : une seule fonction, aucune table, aucun cron, aucun droit retiré, aucun DELETE.
 > **Qui allume** : le coordinateur (M2), sur preuve, **staging d'abord, puis prod**. Le montage (migration, code) est fait par le train (M2.chef-train-a). **Ce document ne bascule rien.**

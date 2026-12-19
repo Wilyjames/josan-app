@@ -1,5 +1,7 @@
 # Schalter `suche:antraege_nur_antr` — die Lupe zeigt Anträge nur dem Profil mit der Ansicht „Anträge“
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5602` (`GlobalSearch`).
+
 11.11.2026 · F95 = P082-3 (Entscheidung Nr. 20, `CHEFS-1111/DECISIONS-1111.md`: „À FERMER derrière AUS“).
 Client `src/lib/globalSuche.js` (`ANTRAEGE_NUR_ANTR_SCHALTER`, `sucheAlles`). Keine Migration.
 Bank: `src/__tests__/parcours-082-1111/suche-zeigt-fremde-antraege.test.js`.

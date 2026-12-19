@@ -1,5 +1,7 @@
 # `team:alle_testkonto_hinweis` — Team › « Josan Mitarbeiter » (Alle), compte de test
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 18.11.2026 · HOTFIX, sur ordre du propriétaire. La clé est neuve et AUS par défaut.
 
 ## Constat (prod, 02:46:45Z et 02:47:06Z)

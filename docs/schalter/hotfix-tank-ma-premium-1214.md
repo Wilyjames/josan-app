@@ -1,5 +1,7 @@
 # hotfix:tank_ma_premium_1214
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
+
 **Clé** : `read_from["hotfix:tank_ma_premium_1214"] = "an"` (AUS par défaut). Lue côté client seulement
 (`src/modules/maB3/tankPremium1214.jsx`, `tankPremiumAn()`). Ordre de la propriétaire, 14.12.2026 : « ça doit rendu premium »
 — l'écran Tank du Mitarbeiter, au téléphone.

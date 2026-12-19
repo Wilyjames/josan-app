@@ -1,5 +1,7 @@
 # Interrupteur `fuhrpark:schaden_jedes_fahrzeug` (AUS par défaut)
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
+
 **T02**, porteur M1.ba-05, 12.11.2026 : déclarer un dégât, un Unfall ou une Panne sur tout véhicule que le Mitarbeiter a utilisé (pool, Fahrgemeinschaft), avec photo et date.
 
 ## Ce qu'il fait

@@ -1,5 +1,7 @@
 # Runbook · Schalter `ma:refus_glocke_msgs_1121` — die Absage aus der Glocke schreibt dieselbe Zeile « ✕ ABGELEHNT » in den Faden wie die Plankarte
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19887` (`refusGlockeMsgsAn`).
+
 21.11.2026, M8.material (Nacht 20→21.11, n°234, von lnw übernommen — M6 ojns ; Befund ukqc, Projektierung). Nur Client, keine Migration, kein Recht geändert. Standard AUS.
 
 Befund : Die Plankarte (MaPlan.jsx, `antworte`) hängt bei einer Absage die Zeile « ✕ ABGELEHNT · <Baustelle> · <Tag> <Datum>: <Grund> » an den Dispo-Faden des Mitarbeiters. Die Absage aus der Glocke (App.jsx, Komponente MA, `onEntscheidung`) schrieb die Bestätigung, aber KEINE Zeile — auch online nicht.

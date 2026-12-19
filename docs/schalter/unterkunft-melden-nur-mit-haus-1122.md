@@ -1,5 +1,7 @@
 # Interrupteur `read_from["unterkunft:melden_nur_mit_haus_1122"]` — n°606 (22.11.2026, M3.smart)
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20053` (`MaUnterkunftPanel`).
+
 Code : `src/modules/unterkunft/meldenNurMitHaus.js` (`meldenOhneHausPruefen`, `meldenZeigen`), appelé par `unterkunftProblemMelden` (`src/modules/unterkunft/repository.js`) et par `src/modules/ma-profil/ProfilMaquette.jsx` (remplacements en ligne, nombre de lignes inchangé : 2699 et 929).
 Banc : `src/modules/unterkunft/__tests__/uk-melden-ohne-haus-606-1122.test.js`.
 Clé lue par le client seul ; aucune migration ; pas d'entrée dans ETAT-CIBLE.json.

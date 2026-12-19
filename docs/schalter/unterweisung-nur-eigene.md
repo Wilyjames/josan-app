@@ -1,5 +1,7 @@
 # Interrupteur `unterweisung:nur_eigene` — « Meine Unterweisungen » ne montre que les lignes du dossier (A3-lib-03)
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
+
 13.11.2026 · audit métier 3e tour, faute A3-lib-03 (docs/AUDIT3-1113/M1.a3-lib.md). Client seul : `src/lib/unterweisungSchalter.js` (la clé), `src/lib/eigene-unterweisungen.js`
 (`UW_NUR_EIGENE_SCHALTER`, `nurEigeneAn`), `src/lib/unterweisung-zeilen.js` (`tabellenZeilenErgaenzen`, option `nurEigene`). Aucune migration.
 

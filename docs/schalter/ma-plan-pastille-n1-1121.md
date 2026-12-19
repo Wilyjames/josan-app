@@ -1,5 +1,7 @@
 # Schalter `read_from["ma:plan_pastille_n1_1121"]` — die Plan-Pastille zählt die veröffentlichte Woche N+1 mit
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19915` (`PlanPastille`).
+
 M8, Nacht 21.11.2026 (n°150). Bank: `src/__tests__/m8-nuit-1121/tabbadges-maid.test.jsx`. Code: `src/modules/maHeute/planPastilleN1.js` ; Leser: `src/modules/maHeute/components/TabBadges.jsx` (PlanPastille).
 
 ## Was der Schalter tut

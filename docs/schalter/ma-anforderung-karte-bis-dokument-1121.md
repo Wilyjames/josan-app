@@ -1,5 +1,7 @@
 # Runbook · Schalter `ma:anforderung_karte_bis_dokument_1121` — die Karte « Dokument angefordert » bleibt, bis das Dokument da ist
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
+
 21.11.2026, M8.personal (Nacht 20→21.11, Kreis Verwaltung → Mitarbeiter). Nur Client, keine Migration. Standard AUS.
 
 Befund : Profil des Mitarbeiters › MEINE NACHWEISE. Fordert die Verwaltung ein Dokument an, steht dort die rote Karte « Dokument angefordert … · von der Verwaltung ». Seit P006-F4 (11.11.) verschwindet sie, sobald der Mitarbeiter seine Glocke gelesen hat — auch mit « Alle als gelesen markieren », ohne dass ein Dokument eingetragen wurde.

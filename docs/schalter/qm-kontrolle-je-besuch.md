@@ -1,5 +1,7 @@
 # Runbook · Schalter `qm:kontrolle_je_besuch` — eine QM-Kontrolle je Besuch
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5244` (`PhaseCTor`).
+
 14.11.2026 (P84, Zug 41, C-QM ; Quelle feat/qcm-los-q1 @e7660513e3, QCM D8 vom 30.10.2026). Client:
 `src/lib/kontrolle.js` (`kontrolleBesuchZeitraum`, rein), Anzeige/Ablage in `src/modules/phasec/PhaseCSchirme.jsx`.
 Keine Migration. Bänke: `src/__tests__/qcm-los-q1/qcm-los-q1.test.js` (EIN), `src/__tests__/m5-t41-p84/p84-schalter-aus.test.js` (AUS).

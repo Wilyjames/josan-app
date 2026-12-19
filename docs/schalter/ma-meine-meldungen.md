@@ -1,5 +1,7 @@
 # Runbook · Schalter `ma:meine_meldungen` — der MA liest seine eigenen Meldungen wieder
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20057` (`MaFahrgemeinschaftPanel`).
+
 14.11.2026 (FZ-08, Zug 41, C6b ; Quellen a95340ab13, acc7f63d90, 3b8e8380f0, 88f77daa3e). Client:
 `src/modules/fuhrpark/meineMeldungen.js` (`meineMeldungen`), `src/modules/fahrgemeinschaft/meineMeldungen.js`
 (`meineFgMeldungen`), Anzeige in `src/legacy/App.jsx` (`MaFahrzeugPanel`, `MaFahrgemeinschaftPanel`).

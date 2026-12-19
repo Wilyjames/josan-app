@@ -1,5 +1,7 @@
 # Schalter `kraftstoff:lexoffice_status_frisch_1206` (Client) — die Lexoffice-Plakette liest nach, wenn sich etwas ändert
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 06.12.2026, M10-L (Mission 21 Punkt 5; Audit der Kreisläufe vom 04.12, Team B, weitergegebener Befund B2 T2).
 Branche `m10/b-transmis-lexoffice-1206`. **Standard AUS** (fehlt in `read_from`). Wirkt nur zusammen mit
 `kraftstoff:lexoffice_status_1201` (ohne diesen wird keine Plakette montiert). Keine Migration, keine Edge.

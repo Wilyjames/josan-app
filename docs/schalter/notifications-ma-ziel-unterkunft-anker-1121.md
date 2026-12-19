@@ -1,5 +1,7 @@
 # Interrupteur `read_from["notifications:ma_ziel_unterkunft_anker_1121"]` — n°159 (nuit 21.11.2026, M8.projektierung)
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19892` (`maZielAnker`).
+
 Code : `src/modules/notifications/maZiel.js` (`maZielAnker`, `maAnkerSpringen`), appelé au clic d'une cloche du Mitarbeiter (`src/legacy/App.jsx`, `onOpen` de la cloche MA).
 Banc : `src/__tests__/m8-nuit-1121/unterkunft-glocke-anker.test.js`.
 

@@ -1,5 +1,7 @@
 # Interrupteur `read_from["mae:fiche_mehrdeutig_streng"]` — P3 P90 · mi-6 (M3.plan-b, 14.11.2026, train 42)
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19580` (`meineFiche`).
+
 Code : `src/modules/einsatzsteuerung/meineSchicht.js` (`ficheMehrdeutig`, repli de `meineFiche` ; `FICHE_MEHRDEUTIG_STRENG` en tête de fichier).
 Banc : `src/__tests__/t42-d5-restes/p90-mi6-zwei-akten-ein-name.test.js` (id qui tranche, ambiguïté mesurée, AUS, AN).
 Aucune migration. Côté client seulement.

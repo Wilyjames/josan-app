@@ -1,5 +1,7 @@
 # Runbook · Schalter `komm:anfragen_nur_mit_recht` — Anfragen nur mit Entscheidungsrecht (FAUTE-A2-partiels-03)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5810` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 13.11.2026, M2.a2-partiels (Audit 1113, lot partiels). Nur Client, keine Migration.
 
 Befund : `src/modules/mitteilungen/warteschlange.js` (`sichtbareArten`) zählte « LN prüfen » (`ln`) und « Bewerten »

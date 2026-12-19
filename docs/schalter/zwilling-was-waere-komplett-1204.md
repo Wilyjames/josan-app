@@ -1,5 +1,7 @@
 # Schalter `zwilling:was_waere_komplett_1204` — « Was wäre » komplett
 
+**Profil** : Sichtbar für: Geschäftsführung und Administrator (Recht „sonder.vollzugriff“) — Ansicht „tagesberichte_team“; Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6127` (`view==="tagesberichte_team"`), `src/legacy/App.jsx:4037` (`istLeitung:istAdmin`), `src/modules/tagesbericht/schalter.js:335`, `src/lib/roles.js:833`.
+
 04.12.2026, M10 (Los `m10/zw-was-waere-komplett-1204`, Lot T9, Basis `m3/train13-1204` @05c911c11). **Nur Client-Schlüssel**,
 keine Migration, daher keine Zeile in `ETAT-CIBLE.json`. Standard AUS (Schlüssel fehlt). Wirkt nur zusammen mit
 `zwilling:was_waere_1203` (die Karte selbst) und dem Recht der Leitung.

@@ -1,5 +1,7 @@
 # Interrupteur `planung:uebertragen_material_index_1206` — « ⇄ Übertragen » : un « materialweg » coché ne décale plus le matériel (06.12.2026)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée `"planung:uebertragen_material_index_1206"`. Seule la valeur `"an"` allume ; absente ou autre = AUS.
 Lu par `uebMaterialIndexAn()` (`src/lib/aenderungUebertragen.js`, lecteur pur `schalterKarte`), à chaque appel de `aenderungUebertragen` et de `uebPostenFuer`. Interrupteur CLIENT, aucune migration. M3 allume.
 

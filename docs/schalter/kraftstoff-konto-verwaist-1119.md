@@ -1,5 +1,7 @@
 # `kraftstoff:konto_verwaist_1119` — compte carburant orphelin nommé par les Stammdaten
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 Reprise 19.11.2026 (audit M6, oubli m1/ba-05-material-1111, commit d'origine c82338057b, INVARIANTS l.173).
 
 | | Leitstand › Belege, liste des soldes |

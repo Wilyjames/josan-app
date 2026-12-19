@@ -1,5 +1,7 @@
 # `ui:material_woche_verbrauch_1119` — Material : bandeau de la semaine, une ligne par article et Baustelle, consommation lue dans `mat.verbrauch`
 
+**Profil** : jedes Profil mit der Ansicht „material“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Materialwirtschaft, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:5735` (`view==="material"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 **État livré : AUS.** Interrupteur CLIENT d'écran (lu par `kastenKarte()` dans `MaterialView`, `src/legacy/App.jsx`), aucune
 migration, aucune écriture, hors paie. Lieu : `public.app_config`, ligne `key = 'read_from'`, entrée
 `"ui:material_woche_verbrauch_1119"`. Seule la valeur `"an"` allume ; absente ou autre = AUS (le comportement de

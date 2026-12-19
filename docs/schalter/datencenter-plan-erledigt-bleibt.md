@@ -1,5 +1,7 @@
 # `datencenter:plan_erledigt_bleibt` — « Plan erledigt » survit à la fermeture
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „datencenter“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5931` (`view==="datencenter"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 | | |
 |---|---|
 | Clé | `read_from["datencenter:plan_erledigt_bleibt"]` |

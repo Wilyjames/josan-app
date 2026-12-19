@@ -1,5 +1,7 @@
 # Interrupteur `read_from["anforderungen.austritt_filter"]` — FAUTE-A2-partiels-30 (M2.a2-durch, 13.11.2026)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „showroom“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6136` (`view==="showroom"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 Code : `src/modules/anforderungen/dispoAnsicht.js` (`empfaengerWahl`, option `austrittPruefen` ; `AUSTRITT_FILTER_SCHALTER` en fin de fichier) ; `DispoAnforderungen.jsx` (lit l'interrupteur et le jour).
 Banc : `src/__tests__/m2-a2-durch-1113/mineure-30-austritt-filter.test.js`.
 Aucune migration. Côté client seulement.

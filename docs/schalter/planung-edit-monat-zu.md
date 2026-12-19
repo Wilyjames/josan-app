@@ -1,5 +1,7 @@
 # Runbook · Schalter `planung:edit_monat_zu` (13.11.2026 · M1.a3-app, fautes A3-app-T3-01 et A3-app-T3-02)
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „plan“ (Standard: alle Büro-Profile; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5724` (`view==="plan"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 Client: `PlanEdit` in `src/legacy/App.jsx` — `teamVomVortag` (l.7917) und (folgt, T3-02) `dupB` (l.8487), gelesen über
 `stammSchalterAn` (`src/data/backendFlag.js#schalterAn`, Wert `"an"`). Bänke:
 `src/__tests__/audit3-1113/a3-app/A3-app-T3-01-team-vom-vortag-monat-zu.rouge.test.js`,

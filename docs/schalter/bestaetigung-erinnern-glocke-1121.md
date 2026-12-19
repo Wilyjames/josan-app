@@ -1,5 +1,7 @@
 # Schalter `read_from["bestaetigung:erinnern_glocke_1121"]` — « Unbestätigte erinnern » läutet beim Mitarbeiter
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „unbest“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5744` (`view==="unbest"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 M8, Nacht 21.11.2026 (Entscheid M6). Bank: `src/__tests__/m8-nuit-1121/erinnern-glocke.test.js`. Code: `src/modules/bestaetigung/erinnernGlocke.js`, Aufruf in `UnbestaetigtBoard.jsx` (`alleErinnern`).
 
 ## Was der Schalter tut

@@ -1,5 +1,7 @@
 # `fuhrpark:tuev_60_server_1204` — le palier 60 jours du TÜV posé par le serveur
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5557` (`FuhrparkWaechter`).
+
 **Lot** M10 T4a (04.12.2026) · branche `m10/zw-waechter-signale-1204` · migration `20261204200100_fuhrpark_tuev_60_server.sql`
 (`_fz_tuev60_soll`, `fuhrpark_tuev60_ticken`, job pg_cron `fuhrpark-tuev-60` `19 4,5 * * *` = 06:19 Berlin) ;
 navigateur : `src/modules/fuhrpark/server60.js`, `FuhrparkWaechter.jsx` (lignes inchangées en nombre).

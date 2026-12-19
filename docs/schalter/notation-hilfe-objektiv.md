@@ -1,5 +1,7 @@
 # Runbook · Schalter `notation:hilfe_objektiv` — der Hilfetext der objektiven Note sagt, wie sie entsteht
 
+**Profil** : Sichtbar für: jedes Profil mit der Ansicht „notation“ (Standard: Administrator, Geschäftsführung, Teamleiter, Einsatzleitung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:6130` (`view==="notation"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
 14.11.2026 (P85, Zug 41, C-QM ; Quelle feat/qcm-nb1 @429fff8032, QCM K27.3b). Client:
 `src/modules/notation/components/StellungnahmeBereich.jsx` (Hinweis unter „NOTEN-ÜBERSICHT“). Keine Migration.
 Bänke: `src/__tests__/qcm/k4-qcm-nb1.test.js` (EIN), `src/__tests__/m5-t41-p85/p85-schalter-aus.test.js` (AUS).

@@ -1,5 +1,7 @@
 # Interrupteur `read_from["smart:dossier_link_sicht"]` — un dossier ouvert par lien suit la même règle que la liste
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5662` (`DossierSchirm`).
+
 AUDIT2-1113, faute A2-outils-08 (M1.a2-outils, 13.11.2026). **Défaut : AUS** (clé absente). Pas de migration.
 Seul l'agent de déploiement bascule : staging d'abord, puis prod.
 

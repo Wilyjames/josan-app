@@ -1,5 +1,7 @@
 # kraftstoff:beleg_verlust_warnung_1121
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20012` (`MaAntraege`).
+
 - **Clé** : `app_config.read_from["kraftstoff:beleg_verlust_warnung_1121"]` — allumée : `"an"` (`schalterAn(K) === true`, lu dans un try/catch). Absente, `""`, `"aus"`, `"ein"`, `true`, `"AN"` : AUS.
 - **Lecteur** : `src/modules/maB3/TankNachtraeglich.jsx` (`belegVerlustWarnungAn`, composant `BelegVerlustWarnung`), dans `TankMaAktionen`.
 - **État à la livraison** : AUS (clé neuve, nuit du 21.11.2026, lot `m8/nuit-beleg-verlust-warnung-1121`, n°190). Aucune migration.

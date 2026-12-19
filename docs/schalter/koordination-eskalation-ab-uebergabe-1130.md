@@ -1,5 +1,7 @@
 # Schalter `koordination:eskalation_ab_uebergabe_1130` — die 24 Stunden einer Eskalation zählen ab der Neuvergabe
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5577` (`KoordinationWaechter`).
+
 30.11.2026, M3 Welle 4 G1 (C43-AUFG). Migration `20261130196100_eskalation_ab_uebergabe.sql`, Client
 `src/modules/koordination/repository.js` (todoSpeichern setzt `uebergabeAm`) und `src/modules/koordination/logic.js`
 (`aufgabeEskalationAb`). Standard AUS.

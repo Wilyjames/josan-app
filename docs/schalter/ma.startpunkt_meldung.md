@@ -1,5 +1,7 @@
 # Interrupteur `read_from["ma:startpunkt_meldung"]` — le point de départ changé se dit (M3.ma-a, 14.11.2026)
 
+**Profil** : nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:20045` (`ProfilMaquette`).
+
 Item : P3 P60 (= P1 P45), train 41, couloir C-MA-a. Source `feat/qcm-m1 @42657836eb` (QCM B9), réécrit sur le gel 39.
 Clé **client** : lue par `src/legacy/App.jsx` (`readFromKarte`) — **aucune migration**.
 Code : `src/modules/notifications/startpunktMeldung.js`. Banc : `src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js`.

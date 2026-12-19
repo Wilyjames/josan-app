@@ -1,5 +1,7 @@
 # zwilling:mein_zwilling_ma_1205 — « Mein digitaler Zwilling » dans l'app Mitarbeiter (K2, option A de M3, 05.12)
 
+**Profil** : Sichtbar für: nur Mitarbeiter — in der Mitarbeiter-App; Büro-Profile sehen es nur in der geliehenen Ansicht „als Mitarbeiter“ (Nur-Ansicht). Beleg: `src/legacy/App.jsx:3292` (`screen==="ma"`), `src/legacy/App.jsx:3275` (`viewAsMa`), `src/legacy/App.jsx:19961` (`LageMitarbeiter`).
+
 Clé client seule (pas dans ETAT-CIBLE, règle t12), livrée AUS. Lue par `src/modules/maHeute/components/MeinZwillingPlatz.jsx`
 (`meinZwillingMaAn()`), effective seulement avec `tagesbericht:modul` ET `zwilling:mein_zwilling_1205` (lot de R17, en prod
 depuis le train24). Demande : M10 → M40 05.12 09:37Z/09:38Z (« pour chaque profil »), mission K2 (M3 12:27Z, 13:06Z),

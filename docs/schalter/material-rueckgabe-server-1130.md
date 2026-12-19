@@ -1,5 +1,7 @@
 # `material:rueckgabe_server_1130` — « Material-Rückgabe fällig » mené par le serveur (C14)
 
+**Profil** : Sichtbar für: Büro-Profile (Disposition) — keine Profil-Garde zwischen der Dispo-Hülle und der Lesung, unabhängig von der Ansicht; die Mitarbeiter-App ist nicht betroffen. Beleg: `src/legacy/App.jsx:3284` (`screen==="dispo"`), `src/legacy/App.jsx:5554` (`MaterialWaechter`).
+
 **Lot** vague 3 F2 (30.11.2026) · branche `m3/v3-f2` · migration `20261130194100_material_rueckgabe_server.sql`
 (`_mat_rg_soll`, `_mat_rg_dispo_ruht`, `material_rueckgabe_fuehren`, étape ⑦ de `waechter_uhr_ticken`) ;
 navigateur : `src/modules/material/rueckgabeServer.js`, `MaterialWaechter.jsx`.
