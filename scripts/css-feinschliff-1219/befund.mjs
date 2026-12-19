@@ -10,7 +10,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const FEIN = process.argv.includes("--fein");
 const PROFIL = arg("profil", "admin");
 const VIEWS = arg("views", "lage,mein_zwilling").split(",");
-const BREITEN = arg("breiten", "390,768,1280").split(",").map(Number);
+const BREITEN = arg("breiten", "390,768,1280,1440,1920").split(",").map(Number);
 const BASIS = "http://127.0.0.1:5199/";
 const PAIE = /lohn|gehalt|abrechnung|abwesen|urlaub|krank|zeitkonto|stunden|minijob|vorschuss|kosten|abschluss/i;
 const PROFILE = { admin: ["?dev=dispo", "Administrator"], dispo: ["?dev=dispo", "Einsatzleitung"], ma: ["?dev=ma&mid=" + arg("mid", "enno-sandmark"), null] };
