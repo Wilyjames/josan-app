@@ -60,3 +60,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:39Z	c3/rebase-migrations-aller-retour-1219	3e52b4cb25	A8	C3	CONTROLE-OK	-	-	base 2b0364e542 (1 commits)
 2026-12-19T11:40Z	c3/rebase-bancs-uniques-1219	4ff4bea1d1	A8	C3	CONTROLE-OK	-	-	base 2b0364e542 (1 commits)
 2026-12-19T11:42Z	c3/rouges-essai-b-1219	7a326d0950	K-ROUGES-B	C3	CONTROLE-OK	-	-	base 2b0364e542 (7 commits)
+2026-12-19T11:47Z	c3/oublis-outil-1219	75f3497637	A5	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (3 commits)
