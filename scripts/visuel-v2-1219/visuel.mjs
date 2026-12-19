@@ -67,9 +67,11 @@ const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   await db.query("update public.app_state set value = $1, version = version + 1 where key = 'app:stammdaten'", [JSON.stringify(sd)]); }
 const MA_NAMEN = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value).mitarbeiter.map((m) => ({ id: String(m.id), name: String(m.name) }));
 const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
-const IST = JSON.parse(fs.readFileSync(new URL("./ist-prod-1219-0050.json", import.meta.url), "utf8")).cles;
+const IST = (() => { const c = JSON.parse(fs.readFileSync(new URL("./ist-prod-1219-0050.json", import.meta.url), "utf8")).cles;
+  // VISUEL_IST_OHNE_V2=1 : la prod après l'incident Kopie (19.12) — toutes les concept:v2_* éteintes ; le paquet rallume.
+  return process.env.VISUEL_IST_OHNE_V2 ? Object.fromEntries(Object.entries(c).filter(([k]) => !k.startsWith("concept:v2_"))) : c; })();
 const OHNE = /^(kvs:|lies_zeile\.|schreib_zeile\.|eigen_zeile\.|eigen_lesen|eigen_eintrag)/;
-const BASIS = { ...welt0, ...Object.fromEntries(Object.entries(IST).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE.test(k))) };
+const BASIS = { ...(process.env.VISUEL_IST_OHNE_V2 ? Object.fromEntries(Object.entries(welt0).filter(([k]) => !k.startsWith("concept:v2_"))) : welt0), ...Object.fromEntries(Object.entries(IST).filter(([k, v]) => (v === "an" || v === "ein") && !OHNE.test(k))) };
 delete BASIS["vernetzung:wirkung_lohn_1217"];
 async function karte(an) { const k = { ...BASIS }; if (an) for (const s of PAKET.schluessel) k[s] = "an";
   await db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify(k)]); }
