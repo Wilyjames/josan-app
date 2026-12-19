@@ -16,7 +16,7 @@ import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../script
 import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import { SIGNALE } from "../../signale1216/signalPlan.js";
-import { ficheMaengel } from "../../../../scripts/c2-fichen/pruefen.mjs";
+import { ficheMaengel, GEWOLLT_AUS } from "../../../../scripts/c2-fichen/pruefen.mjs";
 import { V2_SIGNAL_EINTRAEGE } from "../propagation/signalEintraege.js";
 import { SIGNAL_ANHALTEN } from "../pilot/plan.js";
 
@@ -234,8 +234,10 @@ describe("§2bis ② ③ ④ · fiche complète, mention Lohn/Projekte, index", 
     it(k, () => {
       expect(existsSync(resolve(W, fiche(k)))).toBe(true);
       const t = lies(fiche(k));
-      expect(ficheMaengel(t)).toEqual([]);
-      expect(t).toMatch(/Empfehlung: an/);
+      const name = fiche(k).split("/").pop();
+      expect(ficheMaengel(t, name)).toEqual([]);
+      // clé OFF voulue (décision du Chef, liste fermée GEWOLLT_AUS) : « aus (Entscheidung Chef) » ; toute autre : « an »
+      expect(t).toMatch(GEWOLLT_AUS.includes(name) ? /Empfehlung: aus \(Entscheidung Chef\)/ : /Empfehlung: an/);
       expect(t).toMatch(/Lohn\/Projekte\s*:?\s*manuell,?\s*auf Wunsch des Chefs/);
       expect(index[k]).toBe(true);
     });
