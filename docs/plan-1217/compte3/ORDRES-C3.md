@@ -260,3 +260,7 @@ Aussi ROUGE-GARDE 1219d (verts avant) : agenten-migrationen-drei-entscheidungen,
 ## 14:28Z 19.12 — complément ordre n°27
 - Tête FINALE de la garde paie : reprise/c-paie-scripts-1219e @41fac37b44 (+ registre.mjs, scripts/lib/paie-pfad.mjs, localize-dates.cjs en règle large ; gate-sweep renouvelé ; 9 bancs lohn remis à l état d origine par git). Les scripts AUTORISÉS le sont depuis CETTE version. paie-pfad.mjs et localize-dates.cjs ne sont plus interdits dans cette version. welt.mjs reste refusé (NON PROUVÉ).
 - C2 a fini (archivée). Liste NON PROUVÉ complète : docs/plan-1217/etat/C2-ETAT-1219e.md sur cette branche.
+
+## 14:35Z 19.12 — essai de552e4534 (B2)
+- Essai = garde paie C2 (248e1d574f, + 41fac37b44 en cours) + fichenIndex (1696 clés) et schalterManifest (1280) RÉGÉNÉRÉS par les scripts corrigés, --pruefen vert, 0 paie. **K-TRAIN** : fusionne de552e4534 (ou plus récent) dans le train-essai 4, prends la version ESSAI des deux registres puis régénère-les par les scripts de cette version ; ensuite TRAIN-PRÊT ESSAI 4.
+- Les 4 bancs manifeste ⑤ (einsatz-ruhig, gewohnheit-ruhig, uhrzeit-lesen, chiffres-einsatz) gardent 2/5/5/9 échecs d autres causes → K-ROUGES-C-SUITE.
