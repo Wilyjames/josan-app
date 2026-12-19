@@ -18,3 +18,6 @@ Dès la pose de la migration 20261219681900, le déclencheur trg_v2_signal_marke
 
 ## D11 — 13:10Z — Bestand « nicht gelesen » : trop strict ?
 Hotfix fix:bestand_ungelesen_1219 (prod 1aa1542ff2, essai via croisement-bestand-r48), clé AN : si le champ a.bestand est illisible, imLager vaut null (« Bestand nicht gelesen ») MÊME quand artikelStand a calculé un stock à partir des mouvements. Clé AUS : aucun effet. À trancher avant de passer la clé à AN : (a) garder tel quel (seul un champ lu compte) ; (b) accepter le stock calculé par les mouvements quand il existe. Proposition COORD3 : (b), en disant « aus Bewegungen berechnet ».
+
+## D12 — 13:12Z — Mein Zwilling < 2 s : les fichiers épinglés bloquent
+Mesure (prod 879cfdec3d, CPU×4, sans freinage réseau) : menu 2,5 s, MZ 2,9 s après le clic. Au clic, aucun JS n'est téléchargé ; c'est l'évaluation (0,8 s) et le rendu (1,6 s) qui coûtent. K-MZ-CHUNKS gagne ~0,5–0,7 s sans toucher aux épinglés (MZ ≈ 2,2–2,4 s). Le reste (zwillingRegler 1,46 Mo importé en statique par MeinZwilling.jsx, Planspiel par PlanspielTor.jsx) ne peut être différé QUE si le Chef autorise une modification de ces fichiers épinglés. Estimation du gain en plus : à venir de K-ROUGES-A.
