@@ -423,7 +423,7 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 (reprise/planspiel2-fil-1219 481fcbdc76 : pas une branche c2, verdict au compte 1.)
 | reprise/c2-int-pilot-plan-1219-f5 | ae5ba1f405 | LIVRER → POSE-N 218-bis (proposé) | chaîne pilot-branche-f5 ⊂ pilot-p3-f5 ⊂ sens-essai-n-f5 ⊂ pilot-plan-f5, rebasée : seul conflit fichenIndex (généré) ; REMPLACE #207 |
 | reprise/selbst-vertretung-ende-a56-1219 | bde3c24e5a | LIVRER = POSE-N #219 (inscrit par SELBST) | A56 (a) migration 620000 zwilling_vertretung_bis_lesen (lecture seule) + inverse + NACH ; conflits : liste NACH de vertretung-pglite, état V2-SELBST.md |
-| reprise/v2-a8-ergebnis-echt-1219 | 85fa90b5cb | LIVRER → POSE-N 220 (proposé) | Ergebniskontrolle sur données réelles (concept:v2_ergebnis_echt_1219 AUS) ; seul conflit fichenIndex |
+| reprise/v2-a8-ergebnis-echt-1219 | 85fa90b5cb | LIVRER → POSE-N 220-bis (proposé) | Ergebniskontrolle sur données réelles (concept:v2_ergebnis_echt_1219 AUS) ; seul conflit fichenIndex |
 | reprise/c2-int-sens-essai-n-1219-f5 | fb8b7a4244 | DÉJÀ DANS #218-bis | ancêtre de ae5ba1f405 |
 | reprise/c2-int-pilot-p3-1219-f5 | 781a050f80 | DÉJÀ DANS #218-bis | ancêtre |
 | reprise/c2-int-pilot-branche-1219-f5 | 679c417636 | DÉJÀ DANS #218-bis | ancêtre |
