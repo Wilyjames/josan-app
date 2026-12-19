@@ -35,7 +35,7 @@ async function buendeln(quelle) {
   // morceau range les init eager de l'importeur à la place du JSON, avant init_logic (kraftstoff) — même erreur. L'app n'est pas touchée.
   const leer = { name: "leer", load(id) { if (/\.json$/.test(id) && !id.startsWith("\0")) return { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" };
     return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
-    resolveId: (src, von) => (/\?(url|raw|worker|inline)$/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/"))) ? "\0leer:" + src : null) };
+    resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/"))) ? "\0leer:" + src : null) };
   try {
     return await einSkript((extra) => rolldown({
       input: eingang,
