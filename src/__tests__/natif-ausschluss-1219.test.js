@@ -1,0 +1,63 @@
+// ============================================================
+//  K-NATIF-GARDE — banc de l'outil scripts/natif-ausschluss-1219.mjs (liste des bancs qui assemblent en natif).
+//  (1) le .json versionné = le calcul (aucun chiffre figé ici) ; (2) dépôt git JETABLE (os.tmpdir()), fichiers SYNTHÉTIQUES au
+//  contenu banal : le compte de paie se fait par le NOM, sans lire le fichier (la wache refuserait : journal sans ligne de ce pid).
+//  Le dossier jetable est effacé par ses entrées connues, jamais par un listage.
+// ============================================================
+import { describe, it, expect, afterAll } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import cp from "node:child_process";
+import { berechnen, WURZEL, LISTE_JSON } from "../../scripts/natif-ausschluss-1219.mjs";
+
+describe("(1) le .json versionné est exactement le calcul", () => {
+  it("JSON.stringify(berechnen()) = scripts/natif-ausschluss-1219.json", () => {
+    const ist = fs.readFileSync(path.join(WURZEL, LISTE_JSON), "utf8");
+    expect(ist).toBe(`${JSON.stringify(berechnen(), null, 1)}\n`);
+  }, 120000);
+  it("chaque SORTI est non protégé et a un compte > 0 ou aucune entrée ; chaque ii-0 a des entrées et 0 paie", () => {
+    const r = JSON.parse(fs.readFileSync(path.join(WURZEL, LISTE_JSON), "utf8"));
+    for (const b of r.baenke) {
+      if (b.urteil === "SORTI") expect(!b.geschuetzt && (b.paieGesamt > 0 || b.eintraege === 0)).toBe(true);
+      if (b.urteil === "ii-0") expect(b.eintraege > 0 && b.paieGesamt === 0).toBe(true);
+    }
+    expect(r.sorti).toEqual(r.baenke.filter((b) => b.urteil === "SORTI").map((b) => b.banc));
+  });
+});
+
+const T = fs.mkdtempSync(path.join(os.tmpdir(), "natif-ausschluss-"));
+const DATEIEN = {
+  "src/lib/lohn.js": "export const a = 1;\n",                                     // paie par le NOM — jamais lu par l'outil
+  "src/mitte.js": 'import { a } from "./lib/lohn.js";\nexport const m = a;\n',
+  "src/neutral.js": "export const n = 1;\n",
+  "src/__tests__/a.test.js": 'import { rolldown } from "rolldown";\nconst Q = `import { m } from "src/mitte.js";`;\n',
+  "src/__tests__/b.test.js": 'import { rolldown } from "rolldown";\nconst Q = `import { n } from "src/neutral.js";`;\n',
+  "src/__tests__/c.test.js": 'import esbuild from "esbuild";\nesbuild.buildSync({ stdin: { contents: `import { m } from "src/mitte.js";` } });\n',
+  "src/__tests__/d.test.js": 'import { n } from "../neutral.js";\nexport const x = n;\n',
+};
+for (const [rel, text] of Object.entries(DATEIEN)) { const p = path.join(T, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); }
+const git = (...a) => cp.execFileSync("git", ["-C", T, "-c", "user.name=banc", "-c", "user.email=banc@local", ...a], { encoding: "utf8" });
+git("init", "-q"); git("add", "--", ...Object.keys(DATEIEN).filter((f) => !f.includes("/lib/")));   // le fichier « paie » reste hors index (nommé, jamais donné à git) git("commit", "-q", "-m", "synthetique");
+
+afterAll(() => {
+  for (const rel of Object.keys(DATEIEN)) try { fs.unlinkSync(path.join(T, rel)); } catch { /* absent */ }
+  for (const d of ["src/lib", "src/__tests__", "src"]) try { fs.rmdirSync(path.join(T, d)); } catch { /* non vide */ }
+  try { fs.rmSync(path.join(T, ".git"), { recursive: true, force: true }); fs.rmdirSync(T); } catch { /* reste dans tmp */ }
+});
+
+describe("(2) dépôt synthétique : compte par le NOM, verdicts", () => {
+  const journalVorher = () => { const j = process.env.PAIE_GARDE_JOURNAL; return j && fs.existsSync(j) ? fs.readFileSync(j, "utf8").split("\n").filter(Boolean).length : 0; };
+  it("a (rolldown → mitte → lib/lohn.js) : 1 paie, i-garde ; b (neutre) : ii-0 ; c (buildSync) : SORTI ; d (pas natif) : absent", () => {
+    const vor = journalVorher();
+    const r = berechnen(T);
+    const by = Object.fromEntries(r.baenke.map((b) => [b.banc, b]));
+    expect(by["src/__tests__/a.test.js"]).toMatchObject({ paieStatisch: 1, paieGesamt: 1, geschuetzt: true, urteil: "i-garde" });
+    expect(by["src/__tests__/b.test.js"]).toMatchObject({ paieGesamt: 0, urteil: "ii-0" });
+    expect(by["src/__tests__/c.test.js"]).toMatchObject({ paieGesamt: 1, geschuetzt: false, urteil: "SORTI" });
+    expect(by["src/__tests__/d.test.js"]).toBe(undefined);
+    expect(r.sorti).toEqual(["src/__tests__/c.test.js"]);
+    expect(JSON.stringify(r)).not.toMatch(/lohn/i);   // le NOM du module de paie n'est jamais écrit
+    expect(journalVorher()).toBe(vor);                // aucune lecture de paie tentée (la wache aurait écrit un refus)
+  });
+});
