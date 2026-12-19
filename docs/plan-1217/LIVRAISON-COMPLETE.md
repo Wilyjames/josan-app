@@ -515,6 +515,21 @@ Hors c2 (compte 1, pour mémoire, sans verdict c2) : selbst-d4-eigene-1219, v2-b
 | reprise/c2-seul-regles-ecran-1219 | 09873ecc77 | EN COURS (I158 : règles écran R1-R7, anzeigeDatum) |
 | reprise/c2-besoins-rouges-tete-3-1219 | e7dbbd552c | EN COURS (I141 : bisection Chromium de 4 rouges, docs) |
 
+## A-terdecies. Verdicts c2 — ronde 05:50Z (oublis.sh PROD=0cfa530676)
+
+| Branche | sha | Verdict |
+|---|---|---|
+| reprise/c2-seul-zugang-echt-1219-tete | 3faefb5845 | LIVRER (banc zugang sur echte_daten + contre-épreuve ; sur 813997e1de) |
+| reprise/c2-seul-population-fiche-1219 | 68a2765af1 | LIVRER (une seule ligne Profil ; registre-recette 8/8) |
+| reprise/c2-seul-rouges-anciens-3-1219 | 68a2765af1 | REMPLACÉE PAR reprise/c2-seul-population-fiche-1219 (même commit) |
+| reprise/c2-besoins-i141b-1219 | 6b87cb2392 | DOCS-BANC (patchs C1 01 speicher-r6, 02 liste-karte, 03 zulaessigkeit) |
+| reprise/c2-recette-n-tete-1219 | 8fa6f000ce | DOCS-BANC (recette-n 55/55 ; patch C1 n1-stand) |
+| reprise/c2-seul-tafel-stand-1219 | 437e30c4c5 | REMPLACÉE PAR reprise/c2-seul-regles-ecran-1219 5ca67e91b8 (même ligne V2Tafel:55) |
+| reprise/c2-seul-rouges-anciens-1219-tete | 80720db4fd | DÉJÀ DEDANS (813997e1de : zweiTabs même blob) |
+| reprise/c2-seul-ma-optionen-1219b-tete | ee3c5031f0 | DÉJÀ DEDANS (813997e1de : même blob) |
+| reprise/c2-int-banc-croise-b-1219-tete2 | 4675f9a9c0 | DÉJÀ DEDANS (813997e1de : a8e50ef16a, même union reelWelt.js) |
+| reprise/c2-seul-ma-nur-id-quellen-1219 | 79810f27f9 | REMPLACÉE PAR la branche fondue reprise/c2-seul-sicht-ma-nur-ich-tete-1219 (I157c) |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
