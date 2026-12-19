@@ -117,8 +117,37 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
   datum, bis}] (bis = 1er jour Berlin non absent de profil sur 62 j, null sinon) + inverse ; NACH de vertretung-pglite
   (reste rouge 530/529 : 610000 rollen_recht non déclaré, préexistant) ; g6 SANS_AUCH 10/10 ; banc a56 6/6 UTC+Berlin.
 
+- A56 (a) = #219. (b) modell.js fait par V2-MZ (reprise/mz-a56-bis-1219 9778811686).
+- A56 n°29 PRÊT reprise/selbst-vertretung-ende-a56-1219 4f711b8206 (tête essai 492ef8c0d9 fusionnée) : clé
+  fix:vertretung_ende_1219 AUS ; anschluss/vertretungSicht1219.js (zugriff enfin appelé ; droits du profil remplacé par
+  leserAus/role_permissions jusqu'à 00:00 Berlin du jour du retour) ; sicht.js 3 lignes complétées (accord COORD) ;
+  sicht-1218 l.80 complétée (graphe pur) ; banc 10/10 UTC+Berlin ; fiche ; build 168 assets, 0 hôte.
+  Préexistants sur l'essai : g6 BLEIBEN 29/30, sicht-1218 « LAUF_LESER », registre-1217 planungspanel. Limite : src/lib/assistent.
+
+- A56 n°29 = #234.
+- Garde audit12-1219 PRÊT reprise/selbst-audit12-garde-1219 88e363ee80 (tête essai f6dfbfac68) : « personne n'importe
+  audit12.js » → seul l'importeur exact src/modules/v2/anschluss/signale.js (#149(3)) ; 2 lignes complétées ; 16/16 UTC+Berlin.
+
+- Garde audit12 = #246.
+- AUDIT-SELBST PRÊT reprise/selbst-audit-1219 8301499ca3 (essai f6dfbfac68) : docs/plan-1217/AUDIT-SELBST.md + banc
+  src/__tests__/audit-selbst-1219/audit-selbst-pglite.test.js 10/10 UTC+Berlin. D1 droit d'écrire jugé sur le nom chefin
+  (master refusé ; Fälle/Ziele = chefin+master) ; D2 Stopp non absolu (ligne expert, niveau Netz d'Ablauf) ; D3 Geld à 4
+  mais dit « ausgeschlossen » sans Stopp ; D4 lignes « eigene » à 2 (à trancher) ; D5 Ziele : Soll 90 écrit par le client.
+
+- AUDIT-SELBST : arbitrages COORD 05:36Z (tout automatique sauf paie et Projekte ; master a tout ; droit jamais par nom).
+  Lots PRÊTS, tous sous clé AUS, base essai 0f3c864504 :
+  · D5 reprise/selbst-d5-ziele-soll-1219 66a1debb2b — fix:ziele_soll_1219 (Ziele : Soll du serveur sinon « nicht gelesen »).
+  · D3 reprise/selbst-d3-geld-zeile-1219 a1cfa18c07 — fix:selbst_geld_zeile_1219 (Geld ligne ordinaire + Stopp ; Lexoffice en
+    sous-texte ; autopilot:geld_1214 non touchée).
+  · D1 reprise/selbst-d1-recht-1219 a295d2a157 — 20261219630000, fix:selbst_recht_1219 (droit sonder.zwilling_selbst_einstellen,
+    chefin + master ; 5 portes).
+  · D4 reprise/selbst-d4-eigene-1219 6dc5a6266f — 20261219640000, fix:selbst_eigene_1219 (« eigene » suivent Bereich/global).
+  · D2 reprise/selbst-d2-stopp-deckel-1219 be8eb7807d (SUR D4) — 20261219650000, fix:selbst_stopp_deckel_1219 (Stopp = plafond ;
+    enveloppe vernetzung_stufe ; B prévenu ; wirkung-paie l.48 complétée).
+  Préexistants sur l'essai : g6 BLEIBEN 29/30 ; c2-zugang-1219-chromium 4 rouges ; base : 510000 sans ETAT-CIBLE.
+
 ## FUTUR
-- A56 (b) modell.js = V2-MZ (contrat envoyé) ; n°29 côté anschluss après (a) ; assistant = limite (AssistentFrage épinglé).
+- Attente : fusion COORD (NACH/SANS_AUCH/ETAT à unir ; D2 après D4), relevé prod avant allumage D4.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).
