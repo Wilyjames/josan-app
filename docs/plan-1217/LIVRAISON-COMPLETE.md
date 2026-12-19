@@ -1041,3 +1041,6 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:34 | c2 I166c | reprise/c2-besoins-i166c-1219 @ d2f5b53106 | BESOIN C1 migration 506321 + glossaire |
 | 08:35 | c2 I167b | reprise/c2-seul-zwilling-echt-zugang-1219 @ e039ae6e3a | remplace ffe39241fd ; allumage-21 = tête + ④ seul |
 | 08:35 | c2 I150k | reprise/c2-seul-vsk-a-1219 @ 9c786ef9f6 | remplace 32213da170 ; bancs sans paie, MERGE_OK |
+| 08:37 | c2 I148k | reprise/c2-seul-pilot-kopie-wort-1219-c @ 2e0a851e7f | référence régénérée (dérive : 3 clés pilot) ; 100/100 |
+| 08:37 | c2 I148k | reprise/c2-seul-moteurs-1216-tete-1219-c @ b15f1eaaad | FACULTATIF (voie a) |
+| 08:37 | c2 I164d | reprise/c2-seul-paquet-sans-paie-1219 @ 8c18c224a9 | OUTIL facultatif |
