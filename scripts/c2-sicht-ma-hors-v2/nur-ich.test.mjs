@@ -5,7 +5,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { schalterLeserSetzen } from "../../src/lib/schalterKarte.js";
-import { NUR_ICH_SCHALTER, nurIchAn, fremdeId, eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften } from "../../src/modules/maHeute/nurIch1219.js";
+import { NUR_ICH_SCHALTER, nurIchAn, fremdeId, eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, fremderEinsatz, ficheDesEinsatzes } from "../../src/modules/maHeute/nurIch1219.js";
 
 const ICH = "ma-selbst-11", HOM = "ma-homonym-33";
 const E = [{ id: "e1", name: "Anna Selbst", maId: ICH }, { id: "e2", name: "Anna Selbst", maId: HOM }, { id: "e3", name: "Anna Selbst", maId: "" }];
@@ -35,5 +35,16 @@ describe("I156 · ma:sicht_nur_ich_1219", () => {
     expect(uk[0].belegungen).toEqual([{ maId: "", name: "Anna Selbst" }]);
     expect(uk[1]).toBe(UK[1]);
     expect(eigeneFahrgemeinschaften(FG, ICH, "Anna Selbst", true).map((f) => f.id)).toEqual(["f2", "f3"]);
+  });
+  it("Tank (useMeineSchichten, planFahrten) : AUS la règle d'avant (id OU nom), AN l'id seul quand la case en porte un", () => {
+    const MA = [{ id: ICH, name: "Anna Selbst" }];
+    expect(fremderEinsatz(E[1], ICH, false)).toBe(false);
+    expect(fremderEinsatz(E[1], ICH, true)).toBe(true);
+    expect(fremderEinsatz(E[2], ICH, true)).toBe(false);
+    expect(fremderEinsatz(E[1], "", true)).toBe(false);
+    expect(ficheDesEinsatzes(MA, E[1], false)).toBe(MA[0]);    // AUS : l'homonyme est rattaché à Anna par le nom (la fuite)
+    expect(ficheDesEinsatzes(MA, E[1], true)).toBe(null);      // AN : personne
+    expect(ficheDesEinsatzes(MA, E[0], true)).toBe(MA[0]);
+    expect(ficheDesEinsatzes(MA, E[2], true)).toBe(MA[0]);     // case sans id : le nom, comme avant
   });
 });
