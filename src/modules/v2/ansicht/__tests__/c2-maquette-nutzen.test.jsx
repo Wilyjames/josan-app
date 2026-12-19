@@ -14,7 +14,7 @@ import { createRoot } from "react-dom/client";
 import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
-import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";
+import { V2PilotTor } from "src/modules/v2/ansicht/pilot/pilotHost.jsx";   import * as __torRechte from "src/lib/rechte.js"; import * as __torProfile from "src/lib/fixProfileSicht1216.js"; import * as __torFaul from "src/components/FaulerBildschirm.jsx";   // A61 : la scène remplit la porte appTor comme l'app (forme « from », seule réécrite par buendeln)
 window.__zeigen = (drole, motoren) => {
   const karte = { "concept:v2_pilot_1219": "an", "concept:v2_ecran_nutzen_1219": "an", ...(motoren ? { "concept:v2_messen_1219": "an", "concept:v2_niveau4_1219": "an" } : {}) };
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); akteurLeserSetzen(() => ({ drole }));
