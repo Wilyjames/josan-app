@@ -420,3 +420,8 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 - c2-cles-2bis-1219 136/137 : la fiche docs/schalter/ma-sicht-nur-ich-1219.md (clé ma:sicht_nur_ich_1219) n'est pas dans la liste des 61 clés.
 - c2-recette-an-1219-chromium : la suite plante au chargement (« préfixe de clé inconnu » ma:), donc 0 test.
 → Ajoutez la clé aux deux listes (et le préfixe ma: au lecteur de recette-an), sans rien assouplir. Branche sur 05c243159a, puis PRÊT. Faites-le avec la fusion I157 dans I156, si c'est la même branche.
+
+## COORD 05:36Z — paie-garde-graphe 4/5 (« BESOIN C1 woche.js ») : décision
+- Aucune porte de banc vers src/lib/woche.js n'existe. En créer une (relais qui réexporte emptyBlock/weekEinsaetze/packWeek/unpackWeek) ne ferait que CACHER l'import : refusé.
+- Les 4 bancs C1 (kunde-infrago-fusion-pglite, bestaetigung-version-kette-1219, week-einsaetze-gemerkt, am-datum-1219) testent la logique de semaine : c'est légitime.
+→ Le compte 2 les NOMME dans paie-garde-graphe comme exceptions explicites, par leur chemin exact, avec un commentaire « banc C1 de la logique semaine, import direct voulu ». Aucune autre exception. Contre-épreuve : un 5e banc neuf qui importe woche.js reste ROUGE. Livrez une branche sur l'essai 05c243159a.
