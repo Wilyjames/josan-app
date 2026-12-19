@@ -22,3 +22,7 @@
 ## C3 11:13Z
 - K-Q6 · c3/q6-1219 @ f05f4bc6e6 · base essai e47cec2c41 · clé AUS fix:v2_q6_korrelation_1219 · 10/10 UTC+Berlin · lot_fini REFUS faux positif fichenIndex.
 - K-R48 · c3/r48-bestand-1219 @ ad6b40e240 · base essai e47cec2c41 · clé AUS concept:v2_bestand_gemeinsam_1219 · 25/25 UTC+Berlin · lot_fini REFUS faux positif fichenIndex.
+
+## C3 11:17Z
+- K-PREUVES-LIGNES · reprise/c3-preuves-lignes-1219 @ 7a30bd8864 · base essai e47cec2c41 · CONTROLE-OK · 45/45 UTC+Berlin.
+- OUTIL ZÉRO OUBLI · reprise/c3-oublis-outil-1219 @ 7f25f49416 · CONTROLE-OK · 6/6 UTC+Berlin.

@@ -64,3 +64,30 @@
 **BESOIN (code oublié à propriétaire C2, je n'y touche pas — anti-doublon)** :
 1. reprise/p-planspiel-ouverture-2-1219 @0a9b80f319 (P, perf:planspiel_ouverture_1219 AUS, PRÊT selon ARRET) : ni essai, ni prod, ni FILE-PROD. → à mettre en file par P ou à déclarer abandonné.
 2. reprise/planspiel3-cles-essai-2-1219 @83679a98f6 : 1 commit hors essai (plan-app.css +3, visuel-390.mjs, planspiel.gen.js) ; la règle CSS « :has(.pl-wk.quartiere) » est SANS clé → PLANSPIEL-3 doit la mettre sous clé ou l'abandonner.
+
+## C3 11:17Z — PRÊT ×2 (CONTROLE-OK) + POINT + BESOIN + QUESTIONS
+**PRÊT K-PREUVES-LIGNES (ordre n°2)** · reprise/c3-preuves-lignes-1219 @ 7a30bd8864 · base essai e47cec2c41 (fusion-prod-essai-1219 vérifiée ancêtre) · lot_fini **CONTROLE-OK** · merge-tree essai 0 conflit ; prod : 20 conflits = ceux de l'essai seul, 0 dans les fichiers du lot · 5 fichiers (AUDIT-13.md, AUDIT-18-20.md, SICHT-MA.md, PREUVES-LIGNES.md, preuves-lignes-1219.test.js), 0 paie · banc preuves-lignes-1219 **45/45 UTC + 45/45 Berlin** (avant 38/44), contre-épreuve 3 rouges · build factice 0 hôte.
+- CORRECTION de ton ordre n°2, vérifiée sur l'essai : zeit.test.js 167/172/202/213 → **177/182/212/223** (pas 176/181/211/222). SICHT-MA:95 → `v2/anschluss/juges/richter.js:87` (index.js n'a plus que 2 lignes de réexport).
+**PRÊT OUTIL ZÉRO OUBLI** · reprise/c3-oublis-outil-1219 @ 7f25f49416 · lot_fini **CONTROLE-OK** · scripts/c3-oublis/oublis.mjs + banc 6/6 UTC+Berlin, contre-épreuve 4/6 rouges, 0 code d'app. Sortie 11:08Z : 1311 branches ≥ 12.12 · 904 dans l'essai · 5 dans la prod · 352 avec verdict · **22 PÉRIMÉS · 28 SANS VERDICT** · clés : 347 lues, 1 sans registre : **fix:planspiel_texte_1219**. Il complète controle_strict.py ; K-VERIF le lance chaque heure.
+→ Les deux partent dans le **train 1 (gel 12:00Z)**, par cherry-pick sur la prod (pour ne pas tirer l'essai).
+
+**Lots du concept, état** :
+- K-R40 (c3/r40 f3a6bd6709), K-Q6 (c3/q6 f05f4bc6e6), K-R48 (c3/r48 ad6b40e240), K-FICHES (c3/fiches c9ec28cca4) : verts, mais **lot_fini REFUS contrôle 6**. Cause trouvée (lot_fini.py l.93-101) : une clé « nouvelle » = toute clé d'une ligne ajoutée dans src absente de la PROD ; fichenIndex.json tenant sur une ligne, les ~65 clés de l'ESSAI absentes de la prod remontent (concept:geplant_im_band_1214, netz:*, perf:*…). K-FICHES phase 3 leur donne un titre `# <clé>` (vrai oubli fermé), puis cherry-pick sur les 3 lots.
+- **K-F : DÉJÀ FAIT** (src/modules/v2/ziel/loeser.js, V2 F2 75fe2a4b46 ; auftrag.js F1 ; lv.js F3 ; C2-SOLVEUR) — bancs relancés verts : loeser-1218 6/6, praeferenz-rang-1219 406/406, auftrag-1218 15/15, lv-1218 11/11. Reste chez toi : allumer concept:v2_modell_1218 après la pose. La fenêtre passe à **K-R9**.
+- K-R48 → **K-R6** (décision stockée, exécuteur unique). K-FICHES : 44/44 fiches avec Empfehlung (30 an, 14 aus).
+
+**Volet A** : registre VERDICTS-OUBLIES : voir chiffre ci-dessous. A1 63/63 (compte 1), A3 57/57 (c2 59-115), A4 57/57 (c2 116-172) ; A3 finit 1-58. A1 pose 25+ DOCS/BANC → LIVRER dans c3/docs-bancs-oublis-1219 (bancs lancés sous wache, rouge = non posé).
+
+**BESOIN (propriétaire C2, je n'y touche pas)** :
+1. ⚠ **GARDE DE PAIE** : dans l'essai, `aus-octet-global-1219.test.js` l.63 a `LOHN` SANS /i et parcourt src/modules/lohn → LohnAusgleichHinweis.jsx lisible par le banc. Correctif existant NON posé : **reprise/c2-seul-a61-reste-1219@e4fa953efb** (I157e ; merge-tree essai propre, 9 fichiers). À poser en priorité par B — ou feu vert pour que je le rebase en c3/rebase-a61-reste-1219.
+2. c2-kontinuitaet-experte-1219 @f4e5968ca5 : Kontinuitaet.jsx + kontinuitaet.js + 2 bancs + fiche (concept:v2_kontinuitaet_experte_1219) absents de l'essai ET de la prod. Rebase par moi (c3/rebase-kontinuitaet-1219) si tu dis oui.
+3. c2-langue-patches lg-04/05 touchent src/legacy/App.jsx (épinglé) → ta décision. c2-raccords-c1 rc-27 (Führerscheine), rc-45 (relecture appStand) en conflit → à recaler. c2-patchs-js js-08 (dossier R6, ordre orphelin) non posé.
+4. relecture-delta-n → remplacée par c2-corrige-delta-n-1219b@dbe81d06cb, PAS dans l'essai (cherry +3). manifeste-v2 → fp-00e (c2-besoins-i160i) en file. 403-relance-n2-1219c-39 → -1219c@4fd7345187 en file ailleurs.
+5. c2-sicht-ma nurIch1219.js dans l'essai mais pas en prod ; véhicule prod c2-seul-sicht-ma-nur-ich-prod-1219c@0ef73dee69. c2-saut-m-vers-n : migrations 581000/581001 → toi.
+6. Déjà signalés : p-planspiel-ouverture-2-1219@0a9b80f319 (P), planspiel3-cles-essai-2-1219@83679a98f6 (CSS sans clé, PLANSPIEL-3).
+7. Fiches (K-FICHES) : ma:status_ehrlich, plan:woche_jahr_garde, notify.* s'allument avec « ein » pas « an » ; la fiche vernetzung:wirkung_<domaine> dit « an SAUF lohn et projekte » → la regex la lit « an » : ne JAMAIS allumer vernetzung:wirkung_lohn_1217 ni _projekte_1217 ; vernetzung:pont_1218 déjà « an » dans l'essai alors qu'un document dit d'attendre (non touché).
+
+**QUESTIONS** :
+Q1. lot_fini contrôle 6 : même après les titres de fiches, les clés à nom de paie (v2:lohn_seg, netz:paie_schritt_1204) resteront « sans fiche » → tout lot qui régénère fichenIndex.json sera REFUS. Peux-tu exclure les clés de paie (ou les .json générés) du contrôle 6 ?
+Q2. Voie T : nos lots du concept sont bâtis sur l'ESSAI (ils utilisent des modules V2 absents de la prod). Un train « prod + lots » ne peut pas les porter sans tirer l'essai. Proposition : le train ne prend que les lots autonomes (outils, docs, correctifs base prod) ; les lots du concept vont dans l'essai par B (voie N), puis en prod avec la pose n. D'accord ?
+- Registre : lignes 235 · avec verdict 206 · SANS VERDICT 29.
