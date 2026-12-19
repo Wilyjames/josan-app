@@ -24,7 +24,10 @@ export const NICHT_GELESEN = "nicht gelesen";
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const KEIN_RECHT = "Keine Berechtigung für diese Ansicht: hier wird nichts angezeigt.";
 export const TABELLE = "n3_prognose_ist";
-export const PROFILE = Object.freeze(["chefin", "master"]);
+/** Les porteurs du droit sonder.vollzugriff (repli). Nom propre : le banc rechte/rollen-recht-1219 ⑤ (I166d) lit le nom de la liste
+ *  passée à rechtOderListe1219 ; « PROFILE » y désigne déjà la liste du Planspiel. `PROFILE` reste exporté, même objet. */
+export const VOLLZUGRIFF_PROFILE = Object.freeze(["chefin", "master"]);
+export const PROFILE = VOLLZUGRIFF_PROFILE;
 export const WOCHEN_ZURUECK = 12;
 export const MAX_ZEILEN = 500;
 
@@ -35,7 +38,7 @@ export const prognoseEchtAn = () => an(V2_PROGNOSE_ECHT) && an(ECHTE_DATEN);
 export function darf(profil) {
   const p = String(profil || "").trim();
   if (!p || p === "mitarbeiter") return false;
-  try { return rechtOderListe1219("sonder.vollzugriff", p, PROFILE); } catch { return false; }
+  try { return rechtOderListe1219("sonder.vollzugriff", p, VOLLZUGRIFF_PROFILE); } catch { return false; }
 }
 
 const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
