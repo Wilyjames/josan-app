@@ -16,6 +16,10 @@
 //     (par HTTP, un .css direct reste bouchonné par la voie « résolution puis istPaie »).
 //  ⑥ MUTANT (a) retiré (code courant moins BLOC-A) → ① ROUGE ; ⑦ (b) au niveau du plugin (sans importeur, environnement client) et
 //     MUTANT (b) retiré → ROUGE ; ⑧ (c) hors vitest le plugin ne s'applique pas (jamais au build).
+//  ⑩ RÈGLE NATIF (ii) : optimizeDeps coupé (noDiscovery) dans la config effective et aucun dossier .vite/deps après les requêtes.
+//     noDiscovery + include vide = optimiseur ÉTEINT (règle de vite). Contre-épreuve « sans » NON FAITE : elle déclencherait le
+//     pré-assemblage natif (bundler en Rust de vite) — interdit.
+//  Les copies mutantes du plugin (⑥ ⑦ ⑨) : l'original du dépôt moins UN bloc (marqueurs trouvés 1 fois), import mis en chemin absolu.
 //  Lancé seulement sous la wache stricte : node --import <wache> node_modules/.bin/vitest run <ce fichier> --maxWorkers=1.
 //  Aucun navigateur : une requête HTTP suffit. Le journal n'est jamais lu (taille seulement).
 import { describe, it, expect, afterAll } from "vitest";
@@ -33,7 +37,11 @@ const SYNTH = "vertretungQuelle.js";   // nom de paie (PAIE_REGEL), sans « lohn
 const ECHT = "ECHT-NICHT-BOUCHON-1219";
 const MARQUEUR = "paie-bouchon:";   // l'identifiant donné par paieBouchonVite au module bouchonné (PREFIX "\0paie-bouchon:")
 const BOUCHON_DEFAUT = /export default \(\(\) => \{ const f = \(\) => null; return f; \}\)\(\);/;
-const DIRS = []; const OFFEN = [];
+const DIRS = []; const OFFEN = []; const GESTARTET = [];
+// RÈGLE NATIF : l'optimiseur de dépendances de vite (pré-assemblage natif) ne s'éteint que si noDiscovery ET include vide
+// (vite node.js : « !!optimizeDeps.noDiscovery && !optimizeDeps.include?.length »). La config du dépôt ajoute des paquets à include :
+// ce plugin, en DERNIER, remet include et entries à vide (mutation permise dans le hook config).
+const OHNE_DEPS_OPT = { name: "ohne-deps-optimierung-1219", enforce: "post", config: { order: "post", handler(c) { c.optimizeDeps = { ...(c.optimizeDeps || {}), noDiscovery: true, include: [], entries: [] }; } } };
 afterAll(async () => {
   for (const s of OFFEN.splice(0)) await s.close();
   for (const d of DIRS.splice(0)) if (path.dirname(d) === os.tmpdir() && path.basename(d).startsWith("serveur-bouchon-1219-") && !/lohn/i.test(d)) fs.rmSync(d, { recursive: true, force: true });   // dossier neutre, sans « lohn »
@@ -49,7 +57,7 @@ function buehne(spez, { synth = false } = {}) {
 /** Une copie du plugin MOINS un bloc (« BLOC-A » / « BLOC-B », marqueurs trouvés EXACTEMENT 1 fois chacun, sinon rouge), dans /tmp,
  *  qui importe la garde du dépôt par son chemin absolu. bloc = null : la copie entière (témoin). Le source lu : scripts/paie-garde.vite.mjs
  *  (chemin exact, non paie). Aucun « avant » figé : le code courant moins un bloc. */
-async function mutant(bloc, ersetzen = null) {
+async function mutant(bloc) {
   const quelle = fs.readFileSync(path.join(WURZEL, "scripts/paie-garde.vite.mjs"), "utf8");
   let t = quelle;
   if (bloc) {
@@ -57,11 +65,10 @@ async function mutant(bloc, ersetzen = null) {
     expect(quelle.split(anf).length - 1).toBe(1); expect(quelle.split(ende).length - 1).toBe(1);
     t = quelle.slice(0, quelle.indexOf(anf)) + quelle.slice(quelle.indexOf(ende) + ende.length);
   }
-  if (ersetzen) { expect(t.split(ersetzen[0]).length - 1).toBe(1); t = t.replace(ersetzen[0], ersetzen[1]); }   // une ligne EXACTE, trouvée 1 fois
   const imp = 'from "./paie-garde.mjs"'; expect(t.split(imp).length - 1).toBe(1);
   t = t.replace(imp, `from ${JSON.stringify(pathToFileURL(path.join(WURZEL, "scripts/paie-garde.mjs")).href)}`);
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "serveur-bouchon-1219-")); DIRS.push(d);
-  const f = path.join(d, `mutant-${bloc || (ersetzen ? "zeile" : "voll")}.mjs`); fs.writeFileSync(f, t);
+  const f = path.join(d, `mutant-${bloc || "voll"}.mjs`); fs.writeFileSync(f, t);
   return import(/* @vite-ignore */ pathToFileURL(f).href);
 }
 const journal = () => process.env.PAIE_GARDE_JOURNAL || path.join(WURZEL, ".paie-garde-journal.ndjson");
@@ -70,11 +77,11 @@ const groesse = (p) => { try { return fs.statSync(p).size; } catch { return 0; }
 async function starten(dir, { mitBouchon, plugins = [] }) {
   const server = await createServer({
     root: dir, logLevel: "silent", appType: "custom", clearScreen: false, cacheDir: path.join(dir, ".vite"),
-    ...(mitBouchon ? { configFile: path.join(WURZEL, "vite.config.js"), plugins } : { configFile: false, plugins }),
+    ...(mitBouchon ? { configFile: path.join(WURZEL, "vite.config.js"), plugins: [...plugins, OHNE_DEPS_OPT] } : { configFile: false, plugins: [...plugins, OHNE_DEPS_OPT] }),
     server: { port: 0, host: "127.0.0.1", hmr: false, watch: null, fs: { strict: true, allow: [dir] } },
     optimizeDeps: { noDiscovery: true, entries: [] },
   });
-  OFFEN.push(server);
+  OFFEN.push(server); GESTARTET.push({ dir, server });
   await server.listen();
   return `http://127.0.0.1:${server.httpServer.address().port}`;
 }
@@ -196,11 +203,10 @@ describe("n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (co
     }
     expect(groesse(j)).toBe(vorher);   // 0 refus : le bouchon, sans lecture
     // MUTANT : l'ancienne condition (extension JS seulement) remise dans le bloc B
-    const ALT = ["        if (abs && istPaie(abs)) return PREFIX + abs;", "        if (abs && JS_ENDUNG.test(abs) && istPaie(abs)) return PREFIX + abs;"];
     // MUTANTS : chacun rouvre UN trou, le filet (wache) refuse ce fichier-là seul → l'assertion « 0 refus » est ROUGE
     // bloc B sans condition d'extension : prouvé AU NIVEAU DU PLUGIN (par HTTP, un .css direct est aussi bouchonné par la voie
     // « résolution puis istPaie », MESURÉ : le mutant y reste vert, 0 refus) ; le vrai trou HTTP était le .txt (serveur statique).
-    const altB = (await mutant(null, [ALT[0], ALT[1]])).paieBouchonVite({ wurzel: WURZEL });
+    const altB = (await mutant("B8")).paieBouchonVite({ wurzel: WURZEL });   // ancienne condition : extension JS seulement
     const voll = paieBouchonVite({ wurzel: WURZEL });
     const ruf = async (pl, quelle) => { pl.configResolved({ root: "/r8" }); return pl.resolveId.call({ environment: { name: "client" }, resolve: async () => null }, quelle, undefined, {}); };
     expect(await ruf(voll, `/${NAMEN[0]}`)).toBe("\0paie-bouchon:" + path.join("/r8", NAMEN[0]));
@@ -230,4 +236,16 @@ describe("n°52 — contre-épreuve : serveur vite du banc + paieBouchonVite (co
     expect(() => expect(p.bouchon).toBe(true)).toThrow();
     expect(groesse(journal())).toBe(vorher);
   }, 120000);
+  it("⑩ RÈGLE NATIF (ii) : aucun pré-assemblage natif dans ces serveurs — optimizeDeps coupé dans la config effective, aucun dossier .vite/deps", () => {
+    expect(GESTARTET.length).toBeGreaterThanOrEqual(8);
+    for (const { dir, server } of GESTARTET) {
+      for (const od of [server.config.optimizeDeps, server.config.environments?.client?.optimizeDeps].filter(Boolean)) {   // niveau haut ET environnement client
+        expect(od.noDiscovery, dir).toBe(true);
+        expect(od.include || [], dir).toEqual([]);
+        expect(od.entries || [], dir).toEqual([]);
+      }
+      expect(fs.existsSync(path.join(server.config.cacheDir, "deps")), dir).toBe(false);   // 0 pré-assemblage
+      expect(server.config.cacheDir.startsWith(dir)).toBe(true);
+    }
+  });
 });

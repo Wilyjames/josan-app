@@ -89,7 +89,10 @@ export function paieBouchonVite({ wurzel = process.cwd() } = {}) {
         const url = source.split("?")[0].split("#")[0];
         const basis = wurzelServer || wurzel;
         const abs = url.startsWith("/@fs/") ? url.slice(4) : (url.startsWith(basis + "/") ? url : (url.startsWith("/") ? path.join(basis, url) : null));
-        if (abs && istPaie(abs)) return PREFIX + abs;   // K-REVUE-4 R8 : toute extension (un .css ou un .txt de paie servi en direct aussi)
+        if (abs && JS_ENDUNG.test(abs) && istPaie(abs)) return PREFIX + abs;
+        // BLOC-B8 début (K-REVUE-4 R8) : toute autre extension aussi (un .css ou un .txt de paie servi en direct)
+        if (abs && istPaie(abs)) return PREFIX + abs;
+        // BLOC-B8 fin
       }
       // BLOC-B fin
       if (!importer) return null;
