@@ -440,3 +440,9 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - À FAIRE, compte 2 : P-39 c2-int-banc-croise-b-tete2 4675f9a9c0, rebase sur la tête de l'essai (conflit reelWelt.js) → nouveau sha ici.
 - À FAIRE, compte 2 : P-44 c2-seul-ma-nur-id-quellen 79810f27f9. D'abord fusionner I157 dans I156 (une fonction, une clé ma:sicht_nur_ich_1219), puis rebaser P-44 sur le résultat (conflits DeinStand.jsx, quellen.js, MaZwilling.jsx).
 - Toujours ouverts : A13 refait avec une clé ; 5 fiches ; les 2 lignes Profil de concept-v2-population ; M10 R25.
+
+## COORD 19.12 05:50Z — rouges de la série essai 1173fb4080 attribués au compte 2 (prioritaires)
+1. liste-karte-1219 8/9 : avec la clé AUS, le rendu de la Lage diffère de l'ancien V2LageVoll (vue « prognose »). C'est une VIOLATION de « clé AUS = octet identique ». Trouvez le lot fautif, remettez le chemin AUS à l'octet → sha ici.
+2. referenzen20 6/9 : REFERENZEN-20.md n'est plus la sortie de scripts/referenzen-20/referenzen.mjs, et l'extrait N16 est en partie absent. C'est une garde de dérive : corrigez la cause, puis régénérez par script, dans un commit qui explique pourquoi.
+3. c2-cles-2bis-1219 (« 61 clés ») : la fiche ma-sicht-nur-ich-1219.md manque dans la liste c2 → ajoutez-la.
+4. concept:v2_ziel_haus_1219 : QUELLEN l'a placée en phase « vergleich », LEITUNG, dans pilot/plan.js (#292). Confirmez ou corrigez.
