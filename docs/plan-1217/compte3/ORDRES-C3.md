@@ -134,3 +134,6 @@ Le Chef : « tous les concepts du code doivent être programmés, c'est une urge
 - compte3/INVENTAIRE-A-PROGRAMMER.md : 89 exigences du concept V2 (52 faites dans l'essai, 11 faites sur c3, 14 partielles, 6 à programmer, 4 hors périmètre, 2 non vérifiées) → **17 lots** dont 10 P1. Tes 11 fenêtres CONCEPT prennent les lots P1 dans cet ordre : K-BESTAND-NULL (aussi dans ton c3/r48), K-OHNE-ID-NULL, K-R4-MIGRATION (réécrire 681900 sans écraser F39), K-TEAM-ECRAN, K-LERNEN-ECRAN, K-R3-RESTE, K-MESSEN-ECHT, K-SZENARIEN-ECHT, K-STEUERUNG-ECHT, K-KRISE-ECHT (prix = décision du Chef : construire avec « Preis nicht festgelegt », jamais un prix inventé), puis P2/P3.
 - Règle pour SZENARIEN/STEUERUNG/KRISE « echt » : données RÉELLES seulement, sous une clé neuve AUS ; les clés d'exercice R3 restent éteintes (décision du Chef).
 - Les 2 NON VÉRIFIÉ : vérifie-les et classe-les.
+
+## 12:06Z 19.12 — PATHSPEC PAIE CORRIGÉE (remplace celle de 11:42Z)
+- ':(exclude,icase,glob)**/*lohn*' ':(exclude,icase,glob)**/*lohn*/**' ':(exclude)src/modules/lohn' ':!src/lib/woche.js' + pour un grep de contenu : ':(exclude,glob)**/AbwesenheitenView.jsx' ':(exclude,glob)**/vertretungQuelle.js' ':(exclude,glob)**/maLohnSicht.js' ':(exclude,glob)**/lohnPruefung.js'. L'ancienne (**/lohn*) laissait passer les noms où lohn est au MILIEU (ex. src/__tests__/app-audit-lohn-1128/).
