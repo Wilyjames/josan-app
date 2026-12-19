@@ -1065,3 +1065,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:55 | c2 I150l | reprise/c2-bilan-3-1219 @ 9dce49aadc | BILAN-3 : 100 GETESTET /161, 1 ROUGE §10.2, 35 BESOIN C1 |
 | 08:55 | c2 I148l | reprise/c2-seul-constats-vsk-1219 @ 86152c62b9 | Tafel puces fraîcheur sous fix:v2_tafel_quellen_frische_1219 ; qualis voulu |
 | 08:55 | c2 I146e (maj) | reprise/c2-seul-rouges-herites-1219 @ 474c79049d | k436 sans lecture paie ; BESOIN C1 patch planspiel |
+| 08:55 | c2 I165 (maj) | reprise/c2-prod-r0-controle-1219 @ f022e47ce2 | rejeu prod 5ad3b1a410 7/7 ; BESOIN C1 I158c+I163d en prod, patch 03 |
+| 08:55 | c2 I162b | reprise/c2-seul-a61-bancs-1219 @ f8ac643ced | REMPLACÉE (doublon I157c/I157e) — ne pas poser |
