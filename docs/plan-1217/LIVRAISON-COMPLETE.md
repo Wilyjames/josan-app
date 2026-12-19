@@ -1053,3 +1053,5 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:42 | c2 I166c | reprise/c2-seul-prevision-glossaire-1219b @ bbafdb85fb | remplace 5dbccb1b63 |
 | 08:42 | c2 I166c | reprise/c2-besoins-i166c-1219 @ c30181c0bb | remplace d2f5b53106 ; BESOIN C1 migration + glossaire |
 | 08:44 | c2 I160i | reprise/c2-besoins-i160i-1219 @ 7423b8d06b | remplace 2d8fdab1f8 ; 4 patchs à appliquer, 3 facultatifs |
+| 08:44 | c2 I161g | reprise/c2-seul-i161g-1219c @ 29b57e706d | remplace i161f/i161g2 ; BESOIN C1 patchs heute-zuerst + mz-kopf |
+| 08:44 | c2 I161f/g | i161f 006b40d5c0, i161g2 6929cb0770, 4eb3e4ba3c | REMPLACÉES par i161g-1219c |
