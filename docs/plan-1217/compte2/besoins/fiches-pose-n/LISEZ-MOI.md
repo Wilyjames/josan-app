@@ -4,10 +4,9 @@
 `origin/reprise/pose-1218-n-essai` @de296ca9b4. Elle ne contient **que ce dossier** : aucun fichier du compte 1 n'est modifié ici.
 Tout passe par des patchs, prouvés sur un arbre propre de la pose n.
 
-**Paie** : les 105 fiches `docs/schalter/lohn*.md` tombent sous la règle « `lohn*` : jamais ouverts ». Elles ne sont ni contrôlées
-ni modifiées, seulement comptées par leur nom (`pruefen.mjs --alle` les saute). Aveu : mon tout premier sondage, avant que je repère ce
-point, a lu ces fiches par script, et quelques lignes de 4 d'entre elles sont passées dans ma sortie de travail. Rien n'en est repris dans
-les patchs. Le collecteur du manifeste (`scripts/messung-schalter-manifest.mjs`, compte 1) parcourt tout `src/`, dossiers de paie compris,
+**Paie** : les 105 fiches de paie du dossier tombent sous la règle « `lohn*` : jamais ouverts ». Elles ne sont ni contrôlées, ni
+modifiées, ni citées : `pruefen.mjs --alle` ne fait que les compter. Aveu : mon tout premier sondage, avant que je repère ce point, les
+a lues par script. Rien n'en est repris dans les patchs ni dans les annexes. Le collecteur du manifeste (`scripts/messung-schalter-manifest.mjs`, compte 1) parcourt tout `src/`, dossiers de paie compris,
 depuis toujours : je l'ai lancé tel quel, comme l'exige la règle des générés, sans rien ouvrir à la main.
 
 ## Ordre d'application (contre `reprise/pose-1218-n-essai`)
@@ -17,7 +16,7 @@ depuis toujours : je l'ai lancé tel quel, comme l'exige la règle des généré
 | 0 | `00-manifeste-v2-sur-pose-n.patch` | `scripts/messung-schalter-manifest.mjs`, 26 fiches | Les patchs 1 et 2 de C2-MANIFESTE-V2, reposés sur la pose n. Tels quels, ils ne s'appliquent plus : le JSON du manifeste a bougé (il est régénéré au patch 04), et `concept-v2-warum-1218.md` a grandi. Sa ligne « Empfehlung: an » est reposée au même endroit (après le banc `warum-fahrten-1218`), mot pour mot. |
 | 1 | `01-fiches-neuves.patch` | 4 fiches neuves | Les 4 clés lues par le code sans fiche que C2-MANIFESTE-V2 avait signalées (voir (a)). |
 | 2 | `02-fiches-c2-et-pruefen-alle.patch` | `scripts/c2-fichen/pruefen.mjs`, `scripts/c2-fichen/__tests__/alle.test.js` (neuf), 5 fiches `-1219` | Le mode `--alle`. 5 fiches du compte 2 complétées (Rückweg : app identique / ce qui reste en base). |
-| 3 | `03-fiches-compte1.patch` | 1061 fiches du compte 1 | 814 lignes `**Rückweg**` (copies de la fiche), 837 lignes « Empfehlung: an » (source : la carte de la prod), 7 lignes `**Profil**` traduites en allemand. Que des ajouts, sauf les 7 Profils remplacés. |
+| 3 | `03-fiches-compte1.patch` | 814 fiches du compte 1 | 814 lignes `**Rückweg**`, chacune copiée mot pour mot d'une phrase de la même fiche. Que des ajouts. Ni Profil ni Empfehlung (consigne de la COORDINATION 2 : rien de tracé, tableau à trancher). |
 | 4 | `04-generes.patch` | `fichenIndex.json`, `schalterManifest.json`, `scripts/c2-fichen/offen-pose-n.json` (neuf) | Sortie des scripts, livrée telle quelle (voir (c)). |
 
 ```
@@ -34,8 +33,7 @@ Le résultat est identique à l'octet au patch 04, sauf la ligne `"quelle"` du J
 `git apply` ne donne aucune alerte (fin de fichier de `netz-schutz-erweitert-1202.md` corrigée).
 
 `docs/v2-1216/REGISTRE-LIVRAISON.md` (V2-RECETTE) n'est **pas** dans les patchs. Son `--check` est déjà rouge sur la pose n sans
-mes patchs : il inscrit le sha de tête. Les 7 Profils traduits changent deux de ses lignes (`ansicht/ueberwachung`, `ansicht/zwilling`).
-Il se régénère à la pose, par `node scripts/v2-registre/registre.mjs`.
+mes patchs : il inscrit le sha de tête. Les patchs ne changent aucune de ses lignes (ni Profil ni Empfehlung touchés). Il se régénère à la pose, par `node scripts/v2-registre/registre.mjs`.
 
 ## (a) Les 4 fiches neuves
 
@@ -77,10 +75,9 @@ l'outil) · clés du code sans fiche 86. Le mode compte 2 (fiches `-1219`) trouv
 | neuves | 4 | fiches entières | code, commit, bancs (ci-dessus) |
 | compte 2 | 5 (`audit-10-4`, `audit-18-20`, `maxalter`, `population`, `ressource-rueckkehr`, toutes `-1219`) | une phrase au paragraphe Rückweg : app identique / ce qui reste en base | phrases de la même fiche (« rien n'est écrit, envoyé ni affecté », « Aucune migration… », « exactement comme aujourd'hui ») |
 | compte 1 · Rückweg | 814 | `**Rückweg** : <phrase de la fiche>` | copie mot pour mot ; règle et liste complète : `ANNEXE-2-rueckweg-repris.md` |
-| compte 1 · Empfehlung | 837 | `**Empfehlung: an** — déjà « an » dans la carte read_from de la prod du 15.12.2026 (…) : la laisser ainsi.` | `src/__tests__/chiffres-zwilling-1215/fixtures/karte-prod-cea39e9d30.json` (« Carte : celle de la prod au 15.12.2026 ») ; clés de paie ou de projets exclues ; liste : `ANNEXE-3-empfehlung-carte-prod.md` |
-| compte 1 · Profil | 7 | ligne `**Profil**` traduite (même sens) | `concept-v2-ecran-modi`, `-ecran-steuerung`, `-ecran-szenarien`, `-ueberwachung`, `-zwilling-suite`, `fix-zeit-berlin-ma`, `v2audit-k1-zweiter` (toutes `-1218`) |
 
-En tout, 1061 fiches du compte 1 sont touchées par le patch 03. `ETAT-CIBLE.md` (document d'ensemble, pas la fiche d'une clé) est laissé tel quel. Les 7 cas « Profil nicht deutsch » sont tous réglés.
+En tout, 814 fiches du compte 1 sont touchées par le patch 03. `ETAT-CIBLE.md` (document d'ensemble, pas la fiche d'une clé) est laissé tel quel.
+Profil et Empfehlung des anciennes fiches : **rien n'est écrit**, tout est dans le tableau à trancher (annexe 1 : clé, fichier, champ manquant).
 Le manifeste passe de « 2 ohne Rückweg » à **0**.
 
 À relire par le compte 1 : les lignes Rückweg sont choisies par une règle, pas à la main. Une phrase « AUS : … » peut parfois décrire
@@ -88,13 +85,14 @@ un détail au lieu du retour entier. Chaque ligne est une copie : en cas de dout
 
 ## Cas à trancher
 
-Liste complète, fiche par fiche : `ANNEXE-1-cas-a-trancher.md`, et sous forme lisible par l'outil : `scripts/c2-fichen/offen-pose-n.json`
-(patch 04). Au total, **1192 fiches** (1845 manques) et **82 clés sans fiche**.
+**BESOIN COMPTE 1** : trancher le tableau `ANNEXE-1-cas-a-trancher.md` (colonnes : clé, fichier, champ manquant). Même liste, lisible
+par l'outil : `scripts/c2-fichen/offen-pose-n.json` (patch 04). Au total, **1193 fiches** (2689 champs manquants) et **82 clés sans fiche**.
 
 | Manque | Nombre | Pourquoi je ne le tranche pas | Ce qu'il faut pour le fermer |
 |--------|--------|-------------------------------|------------------------------|
 | `Profil` absent | 1166 | Les fiches d'avant le 18.12 ne nomment pas, en une ligne, qui voit la fonction. L'écrire, c'est décider d'un profil : ce serait inventer. | l'auteur de la fiche (compte 1) ajoute `**Profil** : …` en allemand |
-| `Empfehlung` absente | 348 | La clé n'est pas « an » dans la carte de la prod du 15.12 : 113 ont une autre valeur (`"ein"`, `"aus"`, `"kv"`…), 162 sont absentes de la carte, 57 touchent la paie ou les projets (ordre du Chef : manuel), 15 ont plusieurs clés de tête, plus `ETAT-CIBLE.md`. Recommander « an » ou « aus » est une décision. | le compte 1, avec l'état de la prod d'aujourd'hui ; paie et projets : « aus » + « Lohn/Projekte : manuell, auf Wunsch des Chefs » |
+| `Profil nicht deutsch` | 7 | La ligne existe mais est en français (`concept-v2-ecran-modi`, `-ecran-steuerung`, `-ecran-szenarien`, `-ueberwachung`, `-zwilling-suite`, `fix-zeit-berlin-ma`, `v2audit-k1-zweiter`, toutes `-1218`). | la traduire (compte 1) |
+| `Empfehlung` absente | 1185 | Recommander « an » ou « aus » est une décision sur l'état de la prod : le compte 2 ne la prend pas. Aide possible : une carte read_from de la prod du 15.12 existe dans les fixtures (`src/__tests__/chiffres-zwilling-1215/fixtures/karte-prod-cea39e9d30.json`). | le compte 1, avec l'état de la prod d'aujourd'hui ; paie et projets : « aus » + « Lohn/Projekte : manuell, auf Wunsch des Chefs » |
 | `**Rückweg**` absent | 324 | La fiche n'a aucune phrase de retour que la règle reconnaît sans risque (« AUS : … », « Retour : … », « Inverse … »). | ajouter la ligne à la main, à partir de la fiche |
 | `Schlüssel nicht im Code` | 7 | Clé lue par aucun fichier du code hors tests et hors paie : peut-être lue par la paie (non ouverte), peut-être retirée. 6 figurent dans les cartes de la prod (fixtures `carte-prod-1215.json`). | le compte 1 dit si la clé est lue par la paie (la fiche reste) ou retirée (la fiche le dit) |
 | `Schlüssel ohne Fiche` | 82 | Clés lues par le code sans fiche (liste à la fin de l'annexe 1). Écrire 82 fiches dépasse ce lot : je n'ai écrit que les 4 demandées. | une fiche par clé, au format §2bis |
@@ -140,5 +138,10 @@ alerte. Cet arbre est identique à mon arbre de travail (`git diff` vide).
    temporaire qu'un autre banc créait dans le même arbre : rejoués seuls, ils tombent seulement sur la garde des épinglés, comme sur la pose.
    Le `grep -E 'failed|skipped|:: *$'` n'est donc PAS vide : il ne montre que ces 14 fichiers déjà rouges sur la pose, et le `it.skip`
    écrit dans `perf-0511/diagnose-register-projektion-lecteurs` (« connu-limité », déjà relevé par C2-MANIFESTE-V2).
-   Après la dernière retouche (ETAT-CIBLE.md), relancés seuls en série, UTC et Berlin : `c2-fichen/alle`, `c2-fichen/pruefen`, `c2registre`,
-   `messung-alles-1213` (jsdom + pglite), `f2b-leitstand-1213` (jsdom + pglite), `registre-1217` : **16/16 verts** ; `t12-etat-cible` : même rouge que la pose.
+   Ce passage complet a été fait sur une version du patch 03 qui ajoutait aussi des Empfehlung et 7 Profils. Retirés ensuite sur
+   consigne de la COORDINATION 2, le patch 03 ne garde que les Rückweg (les mêmes 814 lignes, à l'identique). Sur l'état final, relancés
+   seuls en série, UTC et Berlin : voir point 4.
+4. **État final** (patch 03 = Rückweg seuls), arbre propre pose n + 00 à 04 : points 1 et 2 identiques (« offen außerhalb : 0 Mängel,
+   0 Schlüssel » ; 2689 champs à trancher, 82 clés). Relancés seuls, en série, UTC puis Europe/Berlin : `c2-fichen/alle`, `c2-fichen/pruefen`,
+   `c2registre`, `messung-alles-1213` (jsdom + pglite), `f2b-leitstand-1213` (jsdom + pglite), `registre-1217` : **16/16 verts**.
+   `registre-recette-1218` (2 rouges sur 8) et `pilot-173-174` (2 rouges sur 17) : mêmes essais tombés que sur la pose n sans patchs.

@@ -1,6 +1,6 @@
 # Annexe 2 — les 814 lignes `**Rückweg**` ajoutées aux fiches du compte 1 (patch 03)
 
-Chaque ligne est la COPIE d'une phrase déjà écrite dans la fiche (numéro de ligne d'origine, avant le patch). Rien n'est reformulé.
+Chaque ligne est la COPIE mot pour mot d'une phrase déjà écrite dans la fiche (numéro de ligne d'origine, avant le patch). Rien n'est reformulé.
 Règle de choix (première trouvée, hors blocs de code) : **R0** une ligne qui commence par « Rückweg / Retour / Retour en arrière / Zurück / Rollback » suivi de « : » ; **R1** une phrase qui commence par AUS / clé absente / Schlüssel fehlt et dit l'effet (identique, inchangé, à l'octet, wie heute, rien, nichts…) ; **R2** une phrase « retour : … », « Inverse : … » ou un chemin `rollback/…_inverse.sql`.
 La ligne est placée après le paragraphe (ou la liste, ou le tableau) qui contient la phrase. `ETAT-CIBLE.md` (document d'ensemble, pas une fiche de clé) est laissé tel quel.
 
