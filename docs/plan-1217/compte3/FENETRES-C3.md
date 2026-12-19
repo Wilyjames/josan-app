@@ -21,3 +21,19 @@
 File suivante (fenêtres A libérées) : K-F (un seul solveur, nature de la demande, LV, priorité) → K-R6 (dossier de décision stocké, un seul exécuteur = Vernetzung) → K-R9 (apprentissage, leçons, Assistent).
 
 ## 11:15Z — réorganisation (ordres COORD2 n°3-6) : 1 K-TRAIN, 1 K-VERIF, 4 volet A (A1, A3, ROUGES-A, ROUGES-B), 9 volet B (Q6, R3, R5, R48, RECETTE60, R4, R8, LAGE, DOSSIER-WARUM). Branches : c3/<lot>-1219.
+
+## 11:35Z — reconfiguration selon ordres COORD2 n°8-9 (11 actives, 4 fermées après leur lot)
+| rôle | session | ex |
+|---|---|---|
+| K-TRAIN (train-essai) | session_01UVC4Ss6wCxsMQJZfZ4V34U | K-R40 |
+| K-REVUE | session_01UVC4St3bKgboLasSjZ1Nhj | K-Q6 → K-F |
+| K-VERIF (A1/A2 n-z) | session_01UVC4SsoYyeeYvksXg9Rx5W | A5 |
+| A1 (docs/bancs oubliés) | session_01UVC4SuqrgaETBhFoWbD96P | A1 |
+| A3 (B2 1re moitié) | session_01UVC4SrcQEC3HwqfPmRboX3 | A3 |
+| A6 (B2 2e moitié) | session_01UVC4SuxZ1nm6cDaFCntuEY | K-R48 |
+| A7 (A1/A2 a-m) | session_01UVC4SsxhsyU1rEPP2fYxqG | K-R3 (après son merge fiches) |
+| A8 (rebases B2 c3) | session_01UVC4SqnkYA3eg2uSrMZnUp | K-R5 (K-R5b arrêté) |
+| K-ROUGES-ESSAI-A | session_01UVC4StNnEiLqn4mHsxS19S | A2 |
+| K-ROUGES-ESSAI-B | session_01UVC4Sv61Uu1Uzj4QR1gn3E | A4 |
+| K-FICHES (fiches-2) | session_01UVC4SuB8XcUhbmGo78vYVA | K-R4 (après son merge fiches) |
+| fermées après leur lot | K-RECETTE60, K-R8, K-LAGE, K-DOSSIER-WARUM | finissent, PRÊT, attendent |

@@ -38,3 +38,8 @@ Tu écris en français simple. L'app est en allemand.
 **Tests** : chaque fichier seul, `--maxWorkers=1`, **TZ=UTC ET TZ=Europe/Berlin**, sous surveillant ; `grep -E 'failed|skipped'` vide ; planspiel-1215-sicherheit ≈ 25 min/fuseau (timeout 3600).
 **Build factice** : `F=https://faux.supabase.co; env $(env | grep -oE '^VITE_SUPABASE_[A-Z_]+' | sed "s#\$#=$F#") VITE_SUPABASE_URL=$F VITE_SUPABASE_KEY=$F npx vite build` puis `grep -rhoE 'https://[a-z]{20}\.supabase\.co' dist --exclude='*[lL][oO][hH][nN]*' | sort -u | wc -l` = 0.
 **Secrets / heure** : ne jamais afficher env ni clés ; ne jamais toucher `.env.staging.users` ; l'heure avec `date -u` ; n'écris jamais une sortie de commande non exécutée.
+
+## RAPPEL PAIE (11:40Z, après 2 incidents)
+- Jamais `grep … supabase/migrations/*.sql` ni un glob qui inclut des fichiers *lohn* : le filtre `grep -v lohn` APRÈS ne protège pas, le fichier est déjà lu. Exclure PAR LE NOM avant la lecture (git grep avec les pathspecs d'exclusion, ou liste de fichiers filtrée par /lohn/i puis lecture).
+- Avant toute commande avec une variable d'exclusion : vérifier qu'elle n'est pas vide (`[ -n "$EXCL" ] || exit 1`).
+- Ordre COORD2 n°8 : la mise en production passe avant tout — aucun nouveau lot de concept tant que le retard n'est pas à 0.
