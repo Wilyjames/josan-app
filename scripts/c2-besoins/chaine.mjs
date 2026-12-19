@@ -29,7 +29,7 @@ const PAIE = [/(^|\/)lohn[^/]*$/i, /(^|\/)lohnsaetze/i, /^src\/lib\/lohn/i, /^sr
 // déjà dans la tête (C1) ; rn-01 SANS OBJET (C1 A8 1d5ee818ea : liste EXACTE des bancs importeurs ; « hors __tests__ » la viderait).
 // _montagesFremd.js (mf-01) : refait par SON script en fin de chaîne.
 export const CHAINE = ["ls-p1", "ls-p1g", "ls-p5nc", "ls-p4n", "ls-p7", "lg2-01d", "gc-01", "n2-02", "n2-02bc", "rpp-03",
-  "fp-00", "fp-01", "fp-02", "fp-02p", "fp-03", "ap-01", "ap-03", "rn-02d", "sm-01", "sm-02",
+  "fp-00", "fp-01", "fp-02", "fp-02p", "fp-03", "ap-01", "ap-03", "rn-02e", "sm-01", "sm-02",
   "ap-05s", "i151-01", "fr-01c", "ap-05oc", "af-03", "a104-01", "fr-04d", "fr-05"];   // eg-01 : déjà dans 1173fb4080 (C1 b4c4c88306)
 // fp-02 : --exclude des 5 fiches que C1 a déjà complétées (I130 §2).
 const FR01_1219 = ["concept-v2-buero-listen-1219.md", "fix-planspiel-namen-recht-1219.md", "fix-quellen-widerspruch-1219.md", "fix-schluss-veraltet-1219.md",

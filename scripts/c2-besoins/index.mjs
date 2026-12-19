@@ -42,7 +42,7 @@ export const TETES = [
   { id: "nb", branche: "reprise/pose-1218-n-essai", fixe: "18ee6e1b94", nom: "n @18ee6e1b94 (chaîne I130)" },
   { id: "nd", branche: "reprise/pose-1218-n-essai", fixe: "87de432854", nom: "n @87de432854 (I130 suite)" },
   { id: "nc", branche: "reprise/pose-1218-n-essai", fixe: "492ef8c0d9", nom: "n @492ef8c0d9 (I130c)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "1173fb4080", nom: "n @1173fb4080 (tête du jour, I130d ; patchs faits sur 39748265ab)" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "c551ec33fe", nom: "n @c551ec33fe (tête du jour, I130d ; patchs faits sur 39748265ab)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
@@ -447,6 +447,8 @@ export const PATCHS = [
   // ── I130d (C2-INDEX-BESOINS-4) : tête 39748265ab ──
   { id: "rn-02d", poseN: "22 (sur 3974, remplace rn-02c)", chemin: `${B}/index-chaine-d/rn-02d-506301-seul-sur-3974.patch`, pose: "n", ordre: 124, am: true,
     but: "rn-02c réduit à 506301 (A15 ②③ serveur, clé fix:v2_erinnerung_version_1219 AUS) + son banc + NACH de vertretung-pglite (506301 après 503600). La partie 506300 (40001 → PT409 des 3 RPC zwilling_*) est DOUBLON de 20261219640000_v2_kein_40001 (C1 5f1e18144c, mêmes 3 fonctions), déjà dans la tête avec speicher.js/faelle.js/dossier-r6 en PT409", bancs: "erinnerung-version-506301 11/11, vertretung-pglite 24/24, dossier-r6 6/6, wortlaut-532-stammdaten-fiche 17/17 (UTC, Berlin)", dep: "remplace rn-02c (I130d)" },
+  { id: "rn-02e", poseN: "22 (sur c551, remplace rn-02d)", chemin: `${B}/index-chaine-d/rn-02e-506301-seul-sur-c551.patch`, pose: "n", ordre: 124.5, am: true,
+    but: "rn-02d sur c551ec33fe : même contenu ; seule la ligne NACH de vertretung-pglite change de contexte (650000, 660000, 670000 d'AUDIT-SELBST 8bcd67b81f ajoutés par C1)", bancs: "vertretung-pglite 24/24, erinnerung-version-506301 11/11, g6-inverse-gardes 10/10 (UTC, Berlin)", dep: "remplace rn-02d dès c551ec33fe (I130d)" },
   { id: "fp-02p", poseN: "14.3b (avec fp-02, --exclude pruefen.mjs)", chemin: `${B}/index-chaine-d/fp-02p-pruefen-sur-3974.patch`, pose: "n", ordre: 125, apres: ["fp-00", "fp-01", "fp-02"],
     but: "pruefen.mjs de fp-02 fusionné avec 92274a9a74 (classement par auteur du commit de création, décision COORD) : formMaengel/--alle de fp-02 + autorenVon ; les fiches lohn* ne sont jamais ouvertes", bancs: "c2-fichen/pruefen (chaîne)", dep: "fp-02 posé avec --exclude scripts/c2-fichen/pruefen.mjs (I130d)" },
   { id: "fr-04d", poseN: "27.8 (sur 3974, remplace fr-04)", chemin: `${B}/index-chaine-d/fr-04d-zugang-c1-sur-3974.patch`, pose: "n", ordre: 126,
