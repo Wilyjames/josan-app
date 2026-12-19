@@ -115,6 +115,12 @@ describe("③ contre-épreuve — un nombre lu reste écrit", () => {
 });
 
 describe("④ gardes", () => {
+  it("épinglé V2MeinZwilling.jsx intouché : la Kennung MZ est filtrée dans mz/modell.js (kurz), hors épinglé", () => {
+    const pin = lies("src/modules/v2/ansicht/mz/V2MeinZwilling.jsx");
+    expect(pin).not.toMatch(/ohneIdNull|kennungText|kennungTitel|K-OHNE-ID-NULL/);
+    const m = lies("src/modules/v2/ansicht/mz/modell.js");
+    expect(m.match(/verdiktId: v\.id, kurz: kennungText\(v\.kurz\),/g)).toHaveLength(2);
+  });
   it("ohneIdNull.js : un seul import (schalterKarte), aucune paie, aucune écriture", () => {
     const s = lies("src/modules/v2/ansicht/ohneIdNull.js");
     expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "../../../lib/schalterKarte.js";']);
