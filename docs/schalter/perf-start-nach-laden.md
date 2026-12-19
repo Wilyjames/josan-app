@@ -1,4 +1,4 @@
-# Interrupteur `read_from["perf:start_nach_laden"]` — H4 (fenêtre PERF, train 41, 14.11.2026)
+# `perf:start_nach_laden` — Interrupteur `read_from["perf:start_nach_laden"]` — H4 (fenêtre PERF, train 41, 14.11.2026)
 
 Code : `src/lib/imLeerlauf.js` (`PERF_START_SCHALTER`, `perfStartLeserSetzen`, `perfStartAn`, `nachDemStart`, `nachDemLaden`) ; `src/lib/kraftstoffVorladen.js` ; `src/main.jsx`.
 Bancs : `src/__tests__/perf-h4-1114/h4-interrupteur-aus.test.js` (AUS, et témoin EIN) ; `src/__tests__/l-perf-1111/c1b-kraftstoff-nach-bedienbar.test.js` et `c4-nach-dem-start.test.js` (EIN, repris de A.l-perf @3fadf21efd).

@@ -28,3 +28,8 @@ Lue par `src/modules/v2/ansicht/terrain/schalter.js` (`terrainAn`). Trois hôtes
 Mitarbeiter = `useBestaetigung` (la même requête que le Plan, lecture seule), Leitung = verdicts réels de la semaine.
 
 Aucun envoi de message ni de notification, aucune écriture, aucune migration. Paie : rien lu, rien écrit.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: an** — Allumage-Reihenfolge der V2-Bildschirme (… MZ, Terrain); nur mit concept:v2_echte_daten_1217 AN.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
