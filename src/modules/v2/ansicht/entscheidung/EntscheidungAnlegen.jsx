@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
 import { hatRecht } from "../../../../lib/rechte.js";
+import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA)
 import { gestenAlle } from "../../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, stufeHandeln, neinSagen } from "../../../../lib/vernetzung/ausfuehren.js";
 import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn, neuPruefenText } from "../../dossier/speicher.js";
@@ -57,13 +58,15 @@ export const ECHTE_DIENSTE = Object.freeze({
   nein: (a, grund) => neinSagen(a, grund, AUFTRAG_PORTEN),
   lesung: echteLesung,
   jetzt: () => Date.now(),
+  buero: zwillingBuero,
 });
 
-/** Le branchement de l'hôte : rien quand la clé est AUS ou que le profil n'a pas le droit « ansicht.entscheidungen ». */
-export function entscheidungDazu(karte = undefined, recht = hatRecht) {
+/** Le branchement de l'hôte : rien quand la clé est AUS, que le profil n'a pas le droit « ansicht.entscheidungen », ou
+ *  (A44) que le compte n'a pas de profil du bureau (Mitarbeiter, profil absent ou inconnu : la garde du serveur). */
+export function entscheidungDazu(karte = undefined, recht = hatRecht, buero = zwillingBuero) {
   if (!anlegenAn(karte)) return null;
   let darf = false;
-  try { darf = recht(ANLEGEN_RECHT) === true; } catch { darf = false; }
+  try { darf = recht(ANLEGEN_RECHT) === true && buero() === true; } catch { darf = false; }
   return darf ? <EntscheidungAnlegen karte={karte} /> : null;
 }
 
@@ -78,7 +81,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   const wahl = gestenWahl(dienste.gesten());
   const g7 = vorpruefungAn(karte);
   const lesen = async () => {
-    const r = await dossierLesen(null, { rpc: dienste.rpc, karte });
+    const r = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: dienste.buero });
     setListe(r.lief ? r.dossiers.filter((d) => d && d.phase === "gespeichert") : { fehler: true });
   };
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -89,7 +92,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
     const anschluss = await dienste.lesung();
     const b = dossierBauen(form, { stichtag: Math.floor(dienste.jetzt() / 60000), verantwortlich: "Büro", anschluss, erlaubt: wahl.map((g) => g.id) });
     if (!b.ok) { setMeldung({ fehler: true, text: b.fehler }); return; }
-    const r = await dossierSpeichern(b.dossier, { gesten: b.gesten, rpc: dienste.rpc, karte });
+    const r = await dossierSpeichern(b.dossier, { gesten: b.gesten, rpc: dienste.rpc, karte, buero: dienste.buero });
     if (!r.lief) { setMeldung({ fehler: true, text: grundText(r) }); return; }
     setMeldung({ fehler: false, text: "Dossier gespeichert." });
     setForm(leer());
@@ -97,11 +100,11 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   });
   const relesen = async () => versionenAus(await dienste.lesung());
   const neuPruefen = (d) => tun(async () => {
-    const v = await vorpruefen(d, { relesen, rpc: dienste.rpc, karte });
+    const v = await vorpruefen(d, { relesen, rpc: dienste.rpc, karte, buero: dienste.buero });
     setPruefung((p) => ({ ...p, [d.id]: v.lief && v.gueltig ? "Quellen unverändert." : neuPruefenText(v) }));
   });
   const waehlen = (d, o) => tun(async () => {
-    const r = await entscheiden(d, o.id, { handeln: dienste.handeln, rpc: dienste.rpc, karte, relesen, nein: dienste.nein });
+    const r = await entscheiden(d, o.id, { handeln: dienste.handeln, rpc: dienste.rpc, karte, relesen, nein: dienste.nein, buero: dienste.buero });
     if (r.lief) setMeldung({ fehler: false, text: WIRKUNG_TEXT[r.wirkung] || "Entschieden." });
     else if (r.grund === "neu_pruefen") setMeldung({ fehler: true, text: neuPruefenText(r.vorpruefung) });
     else setMeldung({ fehler: true, text: grundText(r) });

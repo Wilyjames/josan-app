@@ -109,12 +109,12 @@ describe("A2 · ① clé AUS, droit, hôte, pureté, UI", () => {
     expect(ANLEGEN_RECHT).toBe("ansicht.entscheidungen");
     expect(entscheidungDazu(karte(), () => false)).toBe(null);
     expect(entscheidungDazu(karte(), () => { throw new Error("x"); })).toBe(null);
-    const el = entscheidungDazu(karte(), (n) => n === "ansicht.entscheidungen");
+    const el = entscheidungDazu(karte(), (n) => n === "ansicht.entscheidungen", () => true);
     expect(el && el.type).toBe(EntscheidungAnlegen);
     expect(hatRecht(ANLEGEN_RECHT, "master")).toBe(true);
     expect(hatRecht(ANLEGEN_RECHT, "mitarbeiter")).toBe(false);
-    setRechteProfil("mitarbeiter"); expect(entscheidungDazu(karte())).toBe(null);
-    setRechteProfil("master"); expect(entscheidungDazu(karte()).type).toBe(EntscheidungAnlegen);
+    setRechteProfil("mitarbeiter"); expect(entscheidungDazu(karte(), undefined, () => true)).toBe(null);
+    setRechteProfil("master"); expect(entscheidungDazu(karte(), undefined, () => true).type).toBe(EntscheidungAnlegen);   // A44 : + compte du bureau
   });
   it("l'hôte MeinZwillingD1 : l'import sur une ligne existante, l'appel sur les deux lignes existantes, aucune ligne ajoutée", () => {
     const s = fs.readFileSync("src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "utf8");
