@@ -128,8 +128,14 @@ Mis à jour : 18.12.2026 (voir horodatage du commit).
 - Garde audit12-1219 PRÊT reprise/selbst-audit12-garde-1219 88e363ee80 (tête essai f6dfbfac68) : « personne n'importe
   audit12.js » → seul l'importeur exact src/modules/v2/anschluss/signale.js (#149(3)) ; 2 lignes complétées ; 16/16 UTC+Berlin.
 
+- Garde audit12 = #246.
+- AUDIT-SELBST PRÊT reprise/selbst-audit-1219 8301499ca3 (essai f6dfbfac68) : docs/plan-1217/AUDIT-SELBST.md + banc
+  src/__tests__/audit-selbst-1219/audit-selbst-pglite.test.js 10/10 UTC+Berlin. D1 droit d'écrire jugé sur le nom chefin
+  (master refusé ; Fälle/Ziele = chefin+master) ; D2 Stopp non absolu (ligne expert, niveau Netz d'Ablauf) ; D3 Geld à 4
+  mais dit « ausgeschlossen » sans Stopp ; D4 lignes « eigene » à 2 (à trancher) ; D5 Ziele : Soll 90 écrit par le client.
+
 ## FUTUR
-- Attente du prochain lot de COORD.
+- Attente des arbitrages COORD sur D1–D5.
 
 - START-RPC PRÊT FINAL (fix:nur_hauptprofil_1213 + sicherheit:krank_datum_1217 AN, vérifiées en prod : 0 refus, banc 4/4) ; FIN DU LOT. Ouvert hors lot : fusion du journal /
   des cloches au démarrage = chantier d'écriture (hors lot).

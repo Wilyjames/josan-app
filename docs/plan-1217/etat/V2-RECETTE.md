@@ -1,6 +1,10 @@
 # État V2-RECETTE (session_016ocQJarDNJwT9T71E5Qs6N)
 
-Mis à jour : 19.12.2026 ~03:30 UTC (04:30 Berlin) — horloge de la machine
+Mis à jour : 19.12.2026 ~04:45 UTC (05:45 Berlin) — horloge de la machine
+
+## PRÉSENT — LOT 2 DROITS LIVRÉ : PRÊT reprise/rollen-recht3-1219 @ 851bcfdac6 (ls-remote vérifié), base essai 492ef8c0d9 + #230 fusionné
+- PLANSPIEL_LEITUNG restants (quellen ×3, pupitreDaten, quellenLeser, montagen) → sonder.vollzugriff ; sichtbarkeit aggregat → v2_betraege_sehen ; rahmen.js PUR (porte `darf` injectée par reelWelt via reelSchalter.betraegeDarf) ; rahmen-audit08 nomme les importeurs inverse-reel ; PlanspielTor.jsx:46 laissé (épinglé).
+- Bancs : rollen-recht-1219 36/36, wache 13/13, ziel/reinheit, rahmen-audit08, vertretung-pglite verts ; rouges restants tous hérités de 492ef8c0d9 (même détail).
 
 ## PRÉSENT — LOT DROITS PAR NOM DE RÔLE LIVRÉ : PRÊT reprise/rollen-recht-1219 @ b2872c8f52 (ls-remote vérifié) · migration 20261219610000_rollen_recht_1219.sql (COORD l'applique)
 - Mesuré en PGlite (toutes migrations) : BUERO / PLANSPIEL_PROFILE / RUECK_BUERO_PROFILE / PROFILE = zwilling_buero_profile() = porteurs de mitarbeiter.select → « tor bestehend » (banc ①). LEITUNG = sonder.vollzugriff ; BETRAEGE_STANDARD = sonder.gewinn_sehen ; GELD_PROFILE, AUFTRAG_LESER, VOLLER_BLICK : aucun droit de même ensemble → 3 droits NEUFS (migration 20261219610000, catalogue + saat 1:1 ; l'Administrator les reçoit par trg_rechte_katalog_nachziehen, signalé à COORD).

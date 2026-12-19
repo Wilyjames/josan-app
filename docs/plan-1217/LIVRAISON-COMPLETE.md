@@ -458,6 +458,19 @@ Méthode : merge-tree dans l'essai (conflits listés), lignes ajoutées cherché
 | reprise/c2-int-fristen-fragil-1219b | 30497a3ea6 | **DÉJÀ DEDANS** — 45c5595f86 / 8ec54390d1 / 3ecfe388fe dans 492ef8c0d9 ; fristen 11/11 sur la tête ; patch V2Krise sans objet |
 | reprise/c2-rouges-tete-2-1219 | f413f54134 | **REMPLACÉE PAR** #149 choix-tor/01 (d0d755fc59 inutile et en conflit, I145) ; il reste seulement le BESOIN C1 kern (I150) |
 
+### A-nonies. Verdicts COMPTE 2 — c2-* SANS-VERDICT de `PROD=3da90656fb oublis.sh` — 2026-12-19 04:37Z
+| Branche | sha | Verdict C2 |
+|---|---|---|
+| reprise/c2-seul-migrations-aller-retour-1219 | 9511036936 | **LIVRER** — I151b banc PGlite aller-retour (43/43 sur la tête) ; POSE-N candidat. Patch NACH 506300/506301 = BESOIN C1 |
+| reprise/c2-int-signalplan-cles-1219-tete | a3ef1e25d1 | **EN COURS** — I145b (faisable 19/19 à finir, rejeu sur 0f3c864504) ; remplace c2-int-signalplan-cles f56f15ce98 |
+| reprise/c2-int-ziel-haus-1219-tete | eec009d603 | **LIVRER** — I138b, à poser AVANT banc-croise-b ; ziel-haus 12/12 |
+| reprise/c2-int-banc-croise-b-1219-tete | b9b6b945b1 | **LIVRER** — I138b, empilée sur ziel-haus-tete ; banc-croise-an 13/13 |
+| reprise/c2-seul-allumage-rejeu-2-1219 | 307a7e10f9 | **EN COURS** — I153 (verdicts §B sur la tête) |
+| reprise/c2-int-solveur-reprise-1219-tete | 587b637081 | **LIVRER** — rapport seul ; à rebaser sur #247 (P-14), I148 |
+| reprise/c2-int-relecture-c2-ecrans-a-1219 | 3574b35f5f | **LIVRER** — I138b, a → b → c |
+| reprise/c2-int-relecture-c2-ecrans-b-1219 | f0742cb453 | **LIVRER** — I138b, empilée sur a |
+| reprise/c2-int-relecture-c2-ecrans-c-1219 | 3828a7a653 | **LIVRER** — I138b, empilée sur b (rapport) |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,

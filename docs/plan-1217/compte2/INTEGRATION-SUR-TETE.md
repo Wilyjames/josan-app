@@ -112,6 +112,20 @@ Contrôles sur chaque branche, identiques sur l'union :
 **BESOIN COMPTE 1**
 - Rouges de n inchangés par les lots : pilot-173 « liste exacte », montages-c2 ④, ma-optionen ④, lot6-konvergenz (`lib/rechte.js`, `supabase.js`, `FaulerBildschirm.jsx`, `fixProfileSicht1216.js` importent v2/kern), ziel/reinheit `rahmen.js`, audit06, audit-18-20 (V2Nutzen).
 
+### Paquet 4 (19.12, I138b) — ziel-haus + suites, tête n @229fb3c467 (sans conflit sur 0f3c864504)
+
+**audit-revue : une seule branche.** On garde **c2-int-audit-revue-1219-59 @a28a7b3fdb (I145)** : elle est déjà dans n, avec 6 it.fails → it et 11/11.
+- **REMPLACÉES** : c2-int-audit-revue-1219 @bc1a56ab21 et c2-int-solveur-reprise-1219 @ac84b42b1b. Cette dernière portait le même hunk au commentaire près, et elle est en conflit add/add avec a28a7b3fdb.
+- Seul le rapport manquait : il est sur **c2-int-solveur-reprise-1219-tete @587b637081** (1 commit, SOLVEUR-REPRISE.md).
+
+| branche @ sha (base) | commits | conflits / ajustements | bancs (UTC = Berlin) |
+|---|---|---|---|
+| c2-int-ziel-haus-1219-tete @eec009d603 (n) | 51f661bda0 (C2-SEUL-ZIEL-HAUS) ; 596e2e2bd6 (ziel-haus d'origine : hausSchalter.js, appelants → `sucheFuer`) ; 32089d5fb4 | **union**. choixWelt et reelWelt gardent les signatures de n (`rang`, anfrageTor, rangReihenfolge) et ajoutent `suche = sucheFuer()`. kreuz-8-1 admet les deux lecteurs (hausSchalter, kreuzRichter). rahmen-audit08 garde la liste IMPORTEURE_ERLAUBT de n. fichenIndex régénéré. | ziel-haus 11/12 **seule** : kreuzRichter.js (banc-croise, déjà dans n) appelle zielSuche en direct, et 43cd2fc7c9 le corrige → **poser avec la suivante**. fragilitaet 1 + 1 xfail, versprechen 9/9, kreuz-8-1 7/7, rahmen-audit08 10/10, voreinstellung(-suche) 9/9 + 2/2, banc-croise-8-1 15 + 4 xfail, ziel 38/38, ecran-choix 15/15, faisable 19/19, abwaegung-rang 15/15, c2-maquette-choix 5/5 ; **n** : ziel/reinheit (rahmen.js), inverse-reel ① (V2Vergleich) |
+| c2-int-banc-croise-b-1219-tete @b9b6b945b1 (sur ziel-haus-tete) | 43cd2fc7c9 (I37b, aiguillage hausSchalter → zielSucheKreuz) ; 6f5dac7f27 **partiel** (fiche ziel-haus, Rückweg au format) | fiche banc-croise : format `**Rückweg** :` avec le texte de I37b. Fiches en défaut : 17, comme la tête ; ziel-haus-tete seule en a 18. | ziel-haus **12/12**, banc-croise-an 13/13, banc-croise-8-1 15 + 4 xfail, kreuz-8-1 7/7, voreinstellung 9/9 |
+
+Sur les deux : keine-paie 468/468 ; build factice rc 0, 199 fichiers, 0 hôte réel ; manifest 0 ; paie, épinglés, zones interdites, lookbehind, `<select>`, px : 0.
+**Ordre de pose** : ziel-haus-tete puis banc-croise-b-tete, **ensemble**.
+
 ## I143 (fenêtre C2-INTEGRATION-ZWILLING)
 
 ### Paquet 1 — zwilling-reel, zwilling-graphe (lot retiré par la COORDINATION 2 : messages croisés avec I136)
