@@ -8,12 +8,13 @@ import { readFileSync, existsSync, statSync } from "node:fs";
 import { dirname, resolve, relative, join } from "node:path";
 import { readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { istPaie } from "../lib/paie-pfad.mjs";   // I173 : liste complète, insensible à la casse, testée AVANT lecture
 const IMPORT = /(?:import|export)\s[^'"]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|^\s*import\s*["']([^"']+)["']/gm;
 const E = ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx", "/index.mjs"];
 const auf = (v, s) => { const b = resolve(dirname(v), s); for (const e of E) { const k = b + e; if (existsSync(k) && statSync(k).isFile()) return k; } return null; };
 const R = process.cwd();
 // I154j : la liste COMPLÈTE de la paie (woche.js, AbwesenheitenView.jsx, vertretungQuelle.js, maLohnSicht.js… ne contiennent pas « lohn » en minuscule).
-const PAIE = (rel) => /lohn/i.test(rel) || /(^|\/)(AbwesenheitenView\.jsx|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|(^|\/)src\/lib\/woche\.js$/.test(rel);
+const PAIE = (rel) => /lohn/i.test(rel) || /(^|\/)(AbwesenheitenView\.jsx|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|(^|\/)src\/lib\/woche\.js$/.test(rel) || istPaie(rel);   // I173 : + liste complète /i de scripts/lib/paie-pfad.mjs
 const argv = process.argv.slice(2);
 const ai = argv.indexOf("--auteur"); const auteur = ai >= 0 ? argv[ai + 1] : null;
 let bancs = argv.filter((a, i) => !a.startsWith("--") && i !== ai + 1 || (ai < 0 && !a.startsWith("--")));

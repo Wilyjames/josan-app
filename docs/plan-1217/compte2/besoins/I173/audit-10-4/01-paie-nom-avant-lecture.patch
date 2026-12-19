@@ -1,0 +1,30 @@
+diff --git a/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx b/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
+index ec499283d1..7bd46aed32 100644
+--- a/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
++++ b/src/modules/v2/audit104/__tests__/audit-10-4.test.jsx
+@@ -19,6 +19,7 @@ import { V2_ECRAN_MZ } from "../../ansicht/mz/schalter.js";
+ import { mzModell, kopieVerdikte, KOPIE_JETZT } from "../../ansicht/mz/modell.js";
+ import { tagesziel, ersterSchirm, PRIO_MAX } from "../erster.js";
+ import { HeuteZuerstBlock, mitAudit104 } from "../HeuteZuerst.jsx";
++const PAIE_N = (x) => /lohn|(^|[\/\\])(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/i.test(String(x));   // I173 : paie exclue par son NOM (insensible à la casse), AVANT stat et lecture
+ 
+ const WURZEL = path.resolve(__dirname, "../../../../..");
+ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+@@ -169,7 +170,7 @@ describe("concept 10.4 · clé AUS = app identique (relais mitAudit104)", () =>
+   });
+   it("RACCORD (19.12) : monté — seul tagesbericht/index.js importe HeuteZuerst.jsx ; mz/** ne lit que la clé et les modèles purs", () => {
+     const treffer = []; const hz = [];
+-    const gehen = (d) => { for (const e of fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true })) {
++    const gehen = (d) => { for (const e of fs.readdirSync(path.join(WURZEL, d), { withFileTypes: true }).filter((x) => !PAIE_N(x.name))) {
+       const p = `${d}/${e.name}`;
+       if (e.isDirectory()) { if (p !== "src/modules/v2/audit104" && e.name !== "__tests__") gehen(p); } else if (/\.(jsx?|mjs)$/.test(e.name)) {
+         const s = fs.readFileSync(path.join(WURZEL, p), "utf8");
+@@ -208,7 +209,7 @@ describe("gardes", () => {
+   });
+   it("audit104/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
+     const dir = path.join(WURZEL, "src/modules/v2/audit104");
+-    for (const f of fs.readdirSync(dir).filter((x) => /\.jsx?$/.test(x))) {
++    for (const f of fs.readdirSync(dir).filter((x) => !PAIE_N(x)).filter((x) => /\.jsx?$/.test(x))) {
+       const s = fs.readFileSync(path.join(dir, f), "utf8");
+       expect(s, f).not.toMatch(/supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle|lohnPruefung/i);
+       expect(s, f).not.toMatch(/<select/);
