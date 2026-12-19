@@ -59,7 +59,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 51 | reprise/start-rpc-1218 | cdce73bce0 | SELBST | banc start-rpc 273 appels |
 | 52 | reprise/planspiel3-sicht-ma-1218 | ec232e78a3 (PRÊT à venir, sur nurSelbst) | PLANSPIEL-3 | F52 P1/L1/B1 |
 | 53 | reprise/c-probe-fix-1218 | 4aa7b552bd (sécurité en cours) | C | remplace la ligne 42 |
-| 54 | reprise/raccord-zwei-tabs-c1-1218 | a38ff1ff1c (WIP) | RACCORD | remplace la ligne 48 |
+| 54 | reprise/raccord-zwei-tabs-c1-1218 | 3f245fef9b | RACCORD | remplace la ligne 48 |
 | 55 | reprise/dossier-migrations-pose-n-1218 | 6c9373a01f | DOSSIER | outil d'audit (pas d'app) |
 
 ## Compte 2
