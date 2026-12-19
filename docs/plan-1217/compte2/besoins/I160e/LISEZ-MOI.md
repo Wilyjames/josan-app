@@ -43,3 +43,26 @@ Base : `reprise/pose-1218-n-essai` @ abc41f0566. Constat d'origine : `reprise/c2
 2. `fix:v2_fahrer_echt_1219` : l'outil `fuehrerscheinStatus` est déjà injecté (`src/lib/v2Zufuhr.js:20`) ; le permis n'entre dans `lauf`
    que si `zusatz.js` est appelé avec `state:fuhrpark` et `state:verwaltung` lisibles pour ce profil.
 3. Hors lot : `lot6-konvergenz-1218` ① rouge sur abc41f0566 (`src/supabase.js`).
+
+## I160g (C2, 19.12.2026) — preuve À L'ÉCRAN, Chromium, scène A61
+Banc : `banc/02-i160g-echt-buehne-1219-chromium.test.jsx.txt` → à poser en
+`src/modules/v2/ansicht/__tests__/i160g-echt-buehne-1219-chromium.test.jsx` (arbre jetable, après les patchs 1, 2 et 4,
+puis `node scripts/zwilling-fichen-index.mjs` au lieu du patch 3). Base vérifiée : `reprise/pose-1218-n-essai` @ acc4708ade.
+Écran monté : le vrai `EchtWochenplan` (anschluss/EchtAnsicht.jsx), relais par appStandMelden + appStandTeilMelden +
+v2WerkzeugeSetzen({ fuehrerscheinStatus }), relais PANNE / GRUPPE+Z1+fuehrerscheine du banc echt-r33 ; horloge du navigateur
+figée au 16.12.2026 ; porte A61 remplie par `import * as` (FaulerBildschirm, rechte, fixProfileSicht1216) ;
+assertions « faul est une fonction » et « écran monté non vide ». Chaque verdict est ouvert tour à tour (clic sur la puce).
+- (a) Meine Signale fuhrpark (v2Signale → meineV2Signale → signalZeileSicht, dans la page) : clé panne AN → 1 dossier,
+  1 ligne ; AUS (signal_domaenen AN) → 2 dossiers, 2 lignes.
+- (b) clé fahrer AN, permis « B-123456 / C1E / 2031-05-05 » déposé : 0 occurrence de « B-123456 », « C1E », « 2031 »,
+  « nummer » dans le texte et l'innerHTML (einsatzleiter, fuhrpark, teamleiter, chaque verdict ouvert). Textes du permis :
+  « Zulässiger Fahrer im Team » (lundi) et « Kein zulässiger Fahrer — die ganze Gruppe kommt nicht an » (mardi) ; en plus,
+  la bande des sources dit l'état de la source « Führerscheine: gelesen ». teamleiter : le domaine Fahrzeug ne lui est pas
+  ouvert (sicht.js `V2_ZU_VERLAUF.fahrzeug = "fuhrpark"`) → aucun texte du permis, rien qui fuie.
+- (c) mitarbeiter : `darf.plan` faux, verdikteSicht vide ; l'écran : « Keine Berechtigung… », 0 ligne, 0 « Fahrer ».
+- (d) clés du lot AUS (cartes {echte_daten} et {echte_daten, signal_domaenen}) : sha256 de l'innerHTML (tous états) et des
+  lignes Meine Signale, pris sur la pose PURE acc4708ade = pose + patchs : `eaa22fc560712598` (panne), `0bba137d9bd0452b`
+  (conducteur parti, einsatzleiter/fuhrpark), `b6b485f1319f272f` (mitarbeiter), `cfb1fd7afeed6098` (signaux). Contre-épreuve :
+  clés AN, l'empreinte change.
+- Résultats (fichier seul, --maxWorkers=1) : banc 02 5/5 et echt-r33 40/40, en TZ=UTC et en TZ=Europe/Berlin ; grep
+  `failed|skipped|:: *$` vide. 0 erreur de page, 0 requête réseau.
