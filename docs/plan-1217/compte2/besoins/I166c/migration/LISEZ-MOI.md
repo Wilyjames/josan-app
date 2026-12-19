@@ -3,7 +3,7 @@
 **La pose relève du compte 1. Le compte 2 ne pose JAMAIS en prod ni en staging.** Rien n'est appliqué sur la branche
 `reprise/c2-besoins-i166c-1219` : le patch reste dans ce dossier.
 
-## Ordre de pose (base : `reprise/c2-besoins-i166c-1219` @ 9c9c955549, fusion de `reprise/c2-seul-prevision-glossaire-1219b`)
+## Ordre de pose (base : `reprise/c2-besoins-i166c-1219` @ 5fb7d86fa6, fusion de `reprise/c2-seul-prevision-glossaire-1219b`)
 `git am migration/0001-*.patch migration/0002-*.patch glossaire/0001-*.patch glossaire/0002-*.patch`, dans cet ordre.
 `0002` (19.12, après la RÈGLE C1 07:44Z) retire du banc PGlite l'import de `alsProfil` : `_rechte.js` → `rechteKatalog.js` →
 `roles.js` → `lohnKontoProfile.js`, ce qui faisait lire la paie au chargement. Le lecteur est lu à sa nouvelle place,
@@ -33,7 +33,7 @@ Dans le monde du banc (droits de production, `supabaseTischrechte`), `authentica
 que la migration 20261213660000 accorde. Seule la RLS (une policy, SELECT) ferme l'écriture directe ; le banc vérifie qu'un UPDATE
 direct du bureau ne touche aucune ligne. La proposition ne change rien à cet état.
 
-## Bancs (worktree de vérification avec les 4 patchs appliqués sur 9c9c955549, chaque fichier seul, TZ=UTC et TZ=Europe/Berlin, sous `strace -f -e trace=open,openat,openat2` ; « paie » = fichiers dont le nom répond à PAIE_NAME ouverts, hors listages de dossiers)
+## Bancs (worktree de vérification avec les 4 patchs appliqués sur 5fb7d86fa6, chaque fichier seul, TZ=UTC et TZ=Europe/Berlin, sous `strace -f -e trace=open,openat,openat2` ; « paie » = fichiers dont le nom répond à PAIE_NAME ouverts, hors listages de dossiers)
 `paie-garde.wache.mjs` est introuvable dans le dépôt (ni la tête 9deee3f0dd, ni le bus b9299b2168) : strace en tient lieu.
 | Banc | UTC | Berlin |
 |---|---|---|

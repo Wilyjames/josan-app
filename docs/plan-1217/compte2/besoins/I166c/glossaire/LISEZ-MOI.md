@@ -4,7 +4,7 @@
 correction n'y touche donc pas. Elle est écrite en PATCH ici, à poser par le compte 1.
 
 ## Ordre de pose
-Après `migration/0001` et `migration/0002` (voir leur LISEZ-MOI), sur la base `reprise/c2-besoins-i166c-1219` @ 9c9c955549 :
+Après `migration/0001` et `migration/0002` (voir leur LISEZ-MOI), sur la base `reprise/c2-besoins-i166c-1219` @ 5fb7d86fa6 :
 `git am glossaire/0001-*.patch glossaire/0002-*.patch`. `0002` applique la RÈGLE C1 07:44Z au banc :
 - PAIE_NAME est testé avant tout stat ou lecture ;
 - les imports sur plusieurs lignes, ou plusieurs par ligne, sont compris ;
@@ -19,7 +19,7 @@ Après `migration/0001` et `migration/0002` (voir leur LISEZ-MOI), sur la base `
   l'octet (banc).
 - La fiche `docs/schalter/fix-v2-glossar-funktionen-1219.md`.
 - Le banc `src/__tests__/c2-besoins-i166c-1219/glossar-funktionen-1219.test.jsx`.
-- 2bis : version de la base 9c9c955549 + 1 clé (71).
+- 2bis : version de la base 5fb7d86fa6 + 1 clé (73).
 - `fichenIndex.json` et `schalterManifest.json`, régénérés par leurs scripts.
 
 **À trancher par le compte 1** : « R » n'est pas dans le catalogue des fonctions. Deux voies : l'ajouter au catalogue, ou garder la
@@ -33,7 +33,7 @@ sur `REGISTRE-LIVRAISON.md` vient de la base du raccord, pas de ce patch.
 | Banc | UTC | Berlin |
 |---|---|---|
 | `glossar-funktionen-1219` | 7/7, paie 0 | 7/7, paie 0 |
-| `c2-cles-2bis-1219` | 158/158, paie 0 | 158/158, paie 0 |
+| `c2-cles-2bis-1219` | 162/162, `[wache] 270 lectures, 0 paie` | 162/162, `[wache] 270 lectures, 0 paie` |
 | `glossar-a30` | 7/7, paie 0 | 7/7, paie 0 |
 
 **Bancs C1/REPRISE, verts mais LISANT LA PAIE**, signalés et non relancés :
