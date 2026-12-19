@@ -1,0 +1,42 @@
+# I157 · C2-HOMONYME-MA — inventaire des lecteurs qui attribuent une donnée au Mitarbeiter par son NOM
+
+Règle du Chef : un Mitarbeiter ne voit que lui-même. Une case du plan SANS maId (planWirkung.js l. 53 : une case relue peut
+l'omettre) était attribuée au MA par homonymie. Correctif : clé `fix:ma_nur_id_1219` (AUS par défaut, fiche
+`docs/schalter/fix-ma-nur-id-1219.md`, module `src/lib/maNurId1219.js`). Base : f083af401d (I151c).
+
+Règle de paie : `src/lib/woche.js` (nextShifts, weekEinsaetze) et `src/lib/lohn.js` (importé par einsatzsteuerung/meineSchicht.js,
+`maByName`) ne sont pas ouverts ; la correspondance au nom qui s'y fait est corrigée côté lecteur. Écart à signaler : une commande
+`grep` lancée pendant l'inventaire a parcouru `src/lib/woche.js` (sortie jetée vers /dev/null, rien affiché ni modifié).
+
+## 1. Inventaire
+
+| # | Fichier : ligne | Lecteur | Écran | Zone | Sort |
+|---|---|---|---|---|---|
+| 1 | `src/lib/assistent/wissen/gruppe-betrieb.js` l. 165 (avant) | `meine_schicht` : `nextShifts(name)` + `!txt(e.maId)` laisse passer la case sans maId | Assistent (MA) | libre | **corrigé** |
+| 2 | `src/lib/assistent/wissen/gruppe-betrieb.js` l. 57 | `fuerMich` (meine_antraege) : au nom quand l'Antrag n'a pas de maId | Assistent (MA) | libre | **corrigé** |
+| 3 | `src/modules/maHeute/logic.js` `meineSchicht` / `tagesSchichten` / `heuteSchichten` | au nom sauf sous `maheute:homonym_maid_1121` + `mae:client` et case avec maId | Heute (MA) | libre | **corrigé** |
+| 4 | `src/modules/maHeute/logic.js` `ohneHomonymSchichten` | la Mappe (`lib/sakra-mappe.js`, lue au nom) filtrée seulement sous les deux clés | Heute, Deine Lage (MA) | libre | **corrigé** |
+| 5 | `src/lib/homonymRestMaId.js` `naechsteSchichtenVon` | AUS/sans maId : `nextShifts(name)` tel quel ; sous la clé, `istMeineSchicht` (repli au nom) | Deine Lage, ICS « Wecker » (MA) | libre | **corrigé** |
+| 6 | `src/modules/ma/MaPlan.jsx` l. 206 (`eins`) et l. 337 (`upcoming`) | au nom, ou `istMeineSchicht` sous `mae:client` | Mein Plan (MA) | libre | **corrigé** |
+| 7 | `src/modules/maHeute/components/DeinStand.jsx` l. 115 | `nextShifts(name)` | Dein Stand (MA) | libre | **corrigé** |
+| 8 | `src/modules/zwillingRegler/raccord7/MaZwilling.jsx` l. 161 | `nextShifts(name)` | Mein Zwilling (MA) | libre | **corrigé** |
+| 9 | `src/modules/einsatzsteuerung/meineSchicht.js` `istMeineSchicht` | repli au nom quand la case n'a pas de maId | MaPlan, homonymRestMaId | **interdite** (einsatzsteuerung) | patch `besoins/I157/01`, prouvé |
+| 10 | `src/modules/bestaetigung/logic.js` l. 445 `alleSchichtenVon` | `!e.maId` laisse passer la case de l'homonyme dans « Ganze Woche » | confirmation MA (planTor l. 128/155, befehle l. 272, V2 MaEcht) | **interdite** (bestaetigung) | patch `besoins/I157/02`, prouvé |
+| 11 | `src/lib/planung/bestaetigteSchichtSchutz.js` `istPerson` l. 300 (appels l. 311, 429-430) | repli au nom | garde d'écriture du bureau | libre | inventaire seul : n'attribue rien à l'écran du MA |
+| 12 | `src/modules/zwillingRegler/verhalten/aushangVorSchicht.js` l. 45-47 | `nextShifts(name)` par fiche des Stammdaten | Leitstand (bureau) | libre | inventaire seul (bureau) |
+| 13 | `src/modules/anforderungen/checklisteVorSchicht.js` l. 34 | `nextShifts(e.name)` | Checkliste (bureau) | libre | inventaire seul (bureau) |
+| 14 | `src/modules/bestaetigung/logic.js` l. 570, `befehle.js` l. 223/474 | `alleSchichtenVon(week, name)` sans maId | bureau | interdite | inventaire seul (bureau, inchangé par le patch 02) |
+| 15 | `src/modules/ma-design/MaHeute.jsx` l. 468, 506 | passe `meId` à `fgDerSchicht` et `ohneHomonymSchichten` | Heute (MA) | **interdite** (ma-design) | rien à patcher : couvert par #4 |
+| 16 | `src/modules/v2/ansicht/terrain/V2TerrainMa.jsx` l. 103 | `useBestaetigung(w, name, { maId })` | V2 Terrain (MA) | libre | couvert par #10 (patch) |
+
+C1 : aucun fichier C1 touché. Fichiers épinglés : 0 ligne.
+
+## 2. Correctif (clé AN, compte Mitarbeiter seulement)
+Une case ou une donnée n'est au MA que si son maId est présent ET égal à celui de la session (`nurMitId`). Session sans maId :
+rien ne lui est attribué (l'assistant le dit : « Ich weiß nicht, welche Mitarbeiter-Akte zu dir gehört. »). Bureau : inchangé.
+
+## 3. Bancs
+`src/__tests__/c2-ma-nur-id-1219/ma-nur-id-1219.test.js` (8) — 2 MA « Anna Selbst », case de l'homonyme sans maId :
+AUS = l'ancien comportement en toutes lettres (« Gleis Zweitanna » chez le MA) ; AN = jamais ; chefin / einsatzleiter /
+teamleiter : AN = AUS à l'octet. Preuve AUS : la partie AUS passe telle quelle sur f083af401d (worktree). Mutation
+(`nurMitId = () => true`) : 5 rouges. `assistent-ma-1219.test.js` (I151c) : la limite mesurée gagne son cas AN.

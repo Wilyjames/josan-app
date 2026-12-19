@@ -16,6 +16,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import { maOffen, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { nextShifts } from "../../../lib/woche.js";
+import { nurMeine } from "../../../lib/maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
 import { ketteBauen } from "../../zwillingMa/kette.js";
 import { useZwillingQuellen } from "../../zwillingMa/quellen.js";
 import { raccord7An } from "./schalter.js";
@@ -158,7 +159,7 @@ function MitQuellen({ daten, me, name }) {
   const quellen = useZwillingQuellen({ sicht: "ma", ma, daten });
   const s = useMemo(() => maStand(ketteBauen({ ma, heute: heuteIso(), sicht: "ma", quellen })), [ma, quellen]);
   const weeks = daten && daten.weeks;
-  const naechste = useMemo(() => { try { return naechsteSchicht(nextShifts({ weeks: Array.isArray(weeks) ? weeks : [] }, name)); } catch { return null; } }, [weeks, name]);
+  const naechste = useMemo(() => { try { return naechsteSchicht(nurMeine(nextShifts({ weeks: Array.isArray(weeks) ? weeks : [] }, name), me && me.id)); } catch { return null; } }, [weeks, name, me]);   /* I157 : fix:ma_nur_id_1219 */
   return <MaZwillingDarstellung s={s} naechste={naechste} />;
 }
 

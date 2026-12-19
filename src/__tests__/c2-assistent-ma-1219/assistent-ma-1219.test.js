@@ -18,6 +18,7 @@ import { describe, it, expect, afterAll } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { wissenStellen, wissenStellenFuerDomain, aktiveDomaenen, darfDomain, ALLE_DOMAENEN, KETTE_DOMAENEN } from "../../lib/assistent/wissen/stellen.js";
 import { MA_ABWESEND_SCHALTER } from "../../lib/assistent/wissen/gruppe-betrieb.js";
+import { MA_NUR_ID_SCHALTER } from "../../lib/maNurId1219.js";   // I157
 
 const HIER = path.dirname(new URL(import.meta.url).pathname);
 const lies = (f) => JSON.parse(fs.readFileSync(path.join(HIER, f), "utf8"));
@@ -214,6 +215,13 @@ describe("C2 · assistant MA — limite mesurée : une case du plan sans maId (I
     const ohne = lesbar(wissenStellen("Wann ist meine nächste Schicht?", MA, ohneMaId()));
     expect(verstoesse(mit)).toEqual({});
     expect(verstoesse(ohne).autre).toEqual(["Zweitanna"]);
+  });
+  // I157 (19.12) : la limite est fermée derrière fix:ma_nur_id_1219 — sous AN, la case sans maId n'est jamais au Mitarbeiter.
+  it("I157 · clé fix:ma_nur_id_1219 AN : sans maId, la Schicht de l'homonyme n'apparaît plus", () => {
+    setzen([...REGLAGES["c2+josan"], MA_ABWESEND_SCHALTER, MA_NUR_ID_SCHALTER]);
+    const ohne = lesbar(wissenStellen("Wann ist meine nächste Schicht?", MA, ohneMaId()));
+    expect(verstoesse(ohne)).toEqual({});
+    expect(ohne).toMatch(/Baustelle Nord/);
   });
 });
 

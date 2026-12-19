@@ -1,0 +1,22 @@
+diff --git a/src/modules/bestaetigung/logic.js b/src/modules/bestaetigung/logic.js
+index 6725dd1e05..7d6090d1de 100644
+--- a/src/modules/bestaetigung/logic.js
++++ b/src/modules/bestaetigung/logic.js
+@@ -25,6 +25,7 @@
+ import { dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
+ import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
+ import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
++import { maNurIdAn, nurMitId } from "../../lib/maNurId1219.js";   // I157 (19.12) : fix:ma_nur_id_1219, AUS = rien
+ import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (01.12) F4 : + schalterAn (hier : sans)
+ import { wochenEintrag, wochenEintragSchluessel, a22LesenAn, wochenEintragFusion } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : l'entrée d'une semaine se lit maId d'abord sous A22 ; AUS : conf2[wKey(tag, nom)], comme hier
+ import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib/planKopie.js"; import { planAm } from "../../lib/schichtStand.js";   // PLAN-MINEURS 07.11 · m1 PS-02
+@@ -447,6 +448,9 @@ export const alleSchichtenVon = (week, name, maId = null) =>
+     // LAUF 4 · M3 : sous la clé d'un nom de cellule, un homonyme d'un AUTRE maId
+     // n'entre pas dans ce que la personne couvre.
+     .filter((e) => !maId || !e.maId || String(e.maId).trim() === String(maId).trim())
++    // I157 (fix:ma_nur_id_1219, AUS = rien) : AN, quand la session porte un maId, une case SANS maId (l'homonyme) n'est pas à elle.
++    // Sans maId d'appelant (befehle.js l. 223/474, côté bureau) : inchangé.
++    .filter((e) => !maId || !maNurIdAn() || nurMitId(e.maId, maId))
+     .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+ 
+ /** Bilan Dispo de la semaine : MA tout-verts / MA planifiés + minutes
