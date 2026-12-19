@@ -1,23 +1,11 @@
-import { chromium } from "playwright";
-import { karte } from "./karte.mjs";
-const PAIE = /lohn|gehalt|abrechnung|abwesen|urlaub|krank|zeitkonto|stunden|minijob|vorschuss|kosten|abschluss|personal_?akte/i;
-const [prof, url] = [process.argv[2] || "Administrator", process.argv[3] || "?dev=dispo"];
-const b = await chromium.launch();
-const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
-await ctx.route(/.*/, (r) => r.request().url().startsWith("http://127.0.0.1:5199/") ? r.continue() : r.abort());
-const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-await p.goto("http://127.0.0.1:5199/" + url, { waitUntil: "networkidle", timeout: 120000 });
-await p.evaluate(async (k) => { const m = await import("/src/data/backendFlag.js"); m._readFromFuerBank(k); }, karte());
-if (prof !== "-") await p.getByText(prof, { exact: true }).first().click();
-await p.waitForTimeout(4000);
-const views = await p.$$eval("[data-view]", (es) => [...new Map(es.map((e) => [e.dataset.view, (e.getAttribute("aria-label") || e.innerText || "").trim()])).entries()]);
-const out = [];
-for (const [v, l] of views) {
-  if (PAIE.test(v) || PAIE.test(l)) { out.push(`${v} (${l}) : übersprungen`); continue; }
-  await p.evaluate((v) => document.querySelector(`[data-view="${v}"]`)?.click(), v);
-  await p.waitForTimeout(1800);
-  const n = await p.evaluate(() => ({ neu: document.querySelectorAll("[data-v2-neu]").length, v2: document.querySelectorAll("[class^=v2],[class*=' v2']").length, ps: document.querySelectorAll("[class*=ps1215]").length }));
-  if (n.neu || n.v2 || n.ps) out.push(`${v} (${l}) : neu=${n.neu} v2=${n.v2} ps=${n.ps}`);
-}
-console.log(out.join("\n")); console.log("views", views.length, "errs", errs.length, errs.slice(0, 3).join(" | ").slice(0, 300));
-await b.close();
+#!/usr/bin/env node
+// ⚠ HORS SERVICE (K-GARDES-T6, C3, 19.12 ; R1 de K-REVUE-5 ; RÈGLE SERVEUR v3 = ordre n°52 de COORD2).
+// Ce script pilotait l'app COMPLÈTE servie par un serveur vite de DEV (127.0.0.1:5199) avec Chromium. Ce serveur LIT et SERT les
+// modules de paie que l'app importe, et son scan des dépendances (rolldown, natif) lit toute l'app hors de la wache. Règle n°52 :
+// aucun serveur de l'app sans paieBouchonVite monté + wache stricte + contre-épreuve ; sur la prod, paieBouchonVite n'existe pas.
+// Il REFUSE donc de démarrer : process.exit(2) est sa PREMIÈRE instruction, et il n'a AUCUN import statique (un import statique
+// s'exécute AVANT le corps du module). Le banc src/__tests__/gardes-t6-1219/hors-service-1219.test.js le vérifie.
+// Rendu permis à la place : harnais setContent (DOM synthétique) ou rendu statique (react-dom/server → fichier → file://), http(s) aborté.
+// L'ancien corps reste lisible dans l'histoire git : git show be0b77c3a3:scripts/css-feinschliff-1219/_entdecken.mjs
+// (code de sortie 2, sans message : afficher un avertissement serait déjà une instruction avant la sortie)
+process.exit(2);
