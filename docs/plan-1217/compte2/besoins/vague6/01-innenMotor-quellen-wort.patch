@@ -1,0 +1,12 @@
+diff --git a/src/modules/planspiel1215/host/innenMotor.jsx b/src/modules/planspiel1215/host/innenMotor.jsx
+index 9b0917490d..f36eefb2ff 100644
+--- a/src/modules/planspiel1215/host/innenMotor.jsx
++++ b/src/modules/planspiel1215/host/innenMotor.jsx
+@@ -40,6 +40,7 @@ export const QUELLE_WORT = Object.freeze({
+   material: "Material", leitstand: "Leitstand", lager: "Lager", karte: "Schalter", fahrgemeinschaften: "Fahrgemeinschaften",
+   fahrgemeinschaft: "Fahrgemeinschaft", auditmappen: "Auditmappen",
+   ablaufStufen: "Stufen der Abläufe", selbststaendigkeit: "Selbstständigkeit", schutzRegler: "Schutzregler", auftraege: "Aufträge",
++  autopilotStufen: "Stufen des Autopiloten", netzVerlauf: "Verlauf der Vernetzung", schalter: "Schalter",   // RELECTURE-VAGUE6 (compte 2) : les 3 sources sans mot (banc montagen-1218 ④)
+ });
+ export function quelleWort(k) {
+   const t = txt(k); if (!t) return null;

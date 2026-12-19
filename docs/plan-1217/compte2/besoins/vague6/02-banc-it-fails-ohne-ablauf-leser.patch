@@ -1,0 +1,20 @@
+diff --git a/src/modules/planspiel1215/lesen/innen/__tests__/vague6-ohne-ablauf-leser-1219.test.js b/src/modules/planspiel1215/lesen/innen/__tests__/vague6-ohne-ablauf-leser-1219.test.js
+new file mode 100644
+index 0000000000..a2e848611e
+--- /dev/null
++++ b/src/modules/planspiel1215/lesen/innen/__tests__/vague6-ohne-ablauf-leser-1219.test.js
+@@ -0,0 +1,14 @@
++// RELECTURE-VAGUE6 (compte 2, I76, 19.12.2026) · contre-épreuve d'un bug d'INTERACTION n° 47 (p-signal-innen ae2f463136) × pose n.
++// Dans la pose n, signalPlan.js porte 11 types `ohneAblauf` (les 5 de n° 47 + stammdaten_unvollstaendig, quelle_veraltet,
++// v2_pilot_anhalten, v2_freigabe_neu_pruefen, ressource_zurueck, lektion_revision) ; LESER_JE_TYP n'en lit que 5 : l'ordre
++// « chaque signal sans Ablauf ouvre un intérieur » n'est pas tenu pour 6, et le banc signal-ohne-ablauf (« exactement les 5 »)
++// rougit après fusion. it.fails : VERT tant que le défaut est là ; ROUGE le jour où il est corrigé (retirer alors .fails).
++// Correction attendue (compte 1) : un lecteur par type, chacun SOUS la clé du type (`schalter`, signalAktiv) — clé AUS : rien.
++import { describe, it, expect } from "vitest";
++import { OHNE_ABLAUF, LESER_JE_TYP } from "../signalOhneAblauf.js";
++
++describe("vague 6 · n° 47 × pose n — chaque type sans Ablauf a son lecteur", () => {
++  it.fails("aucun type ohneAblauf du catalogue sans lecteur", () => {
++    expect(OHNE_ABLAUF.filter((t) => !LESER_JE_TYP[t])).toEqual([]);
++  });
++});
