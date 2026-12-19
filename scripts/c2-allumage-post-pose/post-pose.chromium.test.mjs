@@ -225,13 +225,25 @@ describe("C2-ALLUMAGE-POST-POSE · fix:ma_nur_id_1219 et fix:assistent_ma_abwese
     expect(ref, `référence relevée pour TZ=${tz}`).toBeTruthy();
     expect(jetzt).toEqual(ref);
   });
-  it("Disposition et GF : chaque clé AN = la page AUS, à l'octet (la règle ne touche que le compte Mitarbeiter)", () => {
+  // I164e : depuis d95023367a (C1, I150e/01, 19.12 07:49), fix:assistent_ma_abwesend_1219 vaut pour TOUS les profils (« abwesend »
+  // seulement, jamais le motif, règle du Chef) : l'assistant de la Disposition et de la GF change sous cette clé — et seulement
+  // ainsi : le motif que la page AUS montre disparaît, la réponse reste non vide. Les autres écrans et nur_id : l'octet AUS.
+  const abwesendBuero = (f, rn, sfx = "") => {
+    expect(v(f, "prod" + sfx).verstoesse.motif, `${fallName(f)} prod${sfx} : le motif est visible à AUS (sinon la clé ne prouve rien)`).toBeTruthy();
+    expect(v(f, rn).verstoesse.motif, `${fallName(f)} ${rn} : aucun motif`).toBeUndefined();
+    expect(v(f, rn).laenge, `${fallName(f)} ${rn} : réponse non vide`).toBeGreaterThan(20);
+  };
+  it("Disposition et GF : chaque clé AN = la page AUS, à l'octet (nur_id ne touche que le compte Mitarbeiter ; abwesend : l'assistant de tous les profils, motif ôté)", () => {
     for (const f of FAELLE.filter((x) => x[1] !== "mitarbeiter")) for (const rn of ["an-nur-id", "an-abwesend", "an-beide"]) {
       // seule exception attendue : la vue empruntée de MaPlan suit le plan du Mitarbeiter regardé (nur_id), sans rien montrer de plus
       if (f[0] === "maPlan" && rn !== "an-abwesend") { expect(v(f, rn).laenge).toBeGreaterThan(20); continue; }
+      if (f[0] === "assistent" && rn !== "an-nur-id" && MIT_ABWESEND) { abwesendBuero(f, rn); continue; }
       expect(v(f, rn).sha, `${fallName(f)} ${rn}`).toBe(v(f, "prod").sha);
     }
-    for (const f of FAELLE.filter((x) => x[0] === "assistent" && x[1] !== "mitarbeiter")) for (const rn of ["an-nur-id", "an-abwesend", "an-beide"]) expect(v(f, `${rn}+josan`).sha).toBe(v(f, "prod+josan").sha);
+    for (const f of FAELLE.filter((x) => x[0] === "assistent" && x[1] !== "mitarbeiter")) for (const rn of ["an-nur-id", "an-abwesend", "an-beide"]) {
+      if (rn !== "an-nur-id" && MIT_ABWESEND) { abwesendBuero(f, `${rn}+josan`, "+josan"); continue; }
+      expect(v(f, `${rn}+josan`).sha).toBe(v(f, "prod+josan").sha);
+    }
   });
   it("Disposition et GF : 0 montant, 0 bandeau Kopie, sous chaque réglage", () => {
     for (const f of FAELLE.filter((x) => x[1] !== "mitarbeiter")) for (const rn of varianten(f)) {
