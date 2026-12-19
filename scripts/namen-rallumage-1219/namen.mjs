@@ -25,6 +25,7 @@ import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } from "../r33/boot-bank/welt.mjs";
 import { PgRest } from "../r33/boot-bank/pgrest.mjs";
 import { PAKETE } from "../visuel-v2-1219/pakete.mjs";
+import { zonenLesen } from "./zonen.mjs";
 import { demoData } from "../../src/lib/demoData.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
@@ -155,10 +156,7 @@ async function sitzung(db, nutzer, drole) {
     if (s.reiter) griff = await page.evaluate((t) => { const el = [...document.querySelectorAll("[role=tab]"), ...document.querySelectorAll("button, a")].find((x) => (x.innerText || "").trim().split("\n")[0].trim() === t); if (el) { el.click(); return "ok"; } return "Reiter fehlt"; }, s.reiter).catch(() => "Reiter fehlt");
     if (s.reiter) { await page.waitForTimeout(300); await ruhig(); }
     if (s.geste && (!griff || griff === "ok")) { griff = await page.evaluate((g) => { const el = document.querySelector(g.startsWith("[") ? g : `[data-geste="${g}"]`); if (el) { el.click(); return "ok"; } return "Geste fehlt"; }, s.geste).catch(() => "Geste fehlt"); await page.waitForTimeout(300); await ruhig(); }
-    const t = await page.evaluate(() => {
-      const zonen = [...document.querySelectorAll("[data-anker^='v2'], [class^='v2'], [class*=' v2']")].filter((z) => !z.parentElement || !z.parentElement.closest("[data-anker^='v2'], [class^='v2'], [class*=' v2']"));
-      return { v2: zonen.map((z) => z.innerText || "").join("\n"), seite: (document.querySelector("main") || document.body).innerText || "", zonen: zonen.length };
-    }).catch(() => ({ v2: "", seite: "", zonen: 0 }));
+    const t = await page.evaluate(zonenLesen).catch(() => ({ v2: "", seite: "", zonen: 0, verborgen: 0 }));   // zones NON rendues ignorées (zonen.mjs)
     schirme.push({ id: s.id, griff: griff || "ok", ohne: s.ohne || null, ...t });
   }
   await browser.close();
@@ -219,7 +217,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
       }
       // Un profil du bureau doit lire au moins un écran qui nomme une personne : sinon le banc n'a rien prouvé pour lui.
       if (drole !== "mitarbeiter" && !(namen[SELBST] + namen[DRITTER])) lauf.befunde.push({ profil: drole, variante, schirm: "—", art: "aucun nom lu", detail: "aucun écran atteint ne nomme une personne" });
-      lauf.zeilen.push({ profil: drole, variante, schirme: schirme.map((s) => ({ id: s.id, griff: s.griff, zonen: s.zonen })), namen, du });
+      lauf.zeilen.push({ profil: drole, variante, schirme: schirme.map((s) => ({ id: s.id, griff: s.griff, zonen: s.zonen, verborgen: s.verborgen })), namen, du });
       log(`[${variante}] ${drole} : ${lauf.befunde.filter((b) => b.profil === drole && b.variante === variante).length} relevé(s) · noms V2 ${JSON.stringify(namen)} · « Du » ${du}`);
     }
   }
