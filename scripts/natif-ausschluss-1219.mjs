@@ -32,11 +32,14 @@ export const PATHSPEC = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob
 export const PAIE_NAME = (f) => istPaie(f) || /lohn/i.test(f) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|maLohnSicht\.js|lohnPruefung\.js)$/i.test(f);
 const CODE = /\.(m?js|jsx|cjs|ts|tsx|mts|cts)$/;
 const BANC = /\.(test|spec)\.(m?js|jsx|cjs|ts|tsx)$/;
-export const NATIF_GREP = /esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite\/bin|vite\.js|deno (bundle|compile)|bun (build|run)/;   // = le pré-grep NATIF de REGLES-FENETRES-C3 (COORD3 22:22Z + 22:26Z)
+export const NATIF_GREP = /esbuild|rolldown|rollup|vite build|npm run build|buendeln|from .vite[^a-z]|require\(.vite[^a-z]|vite\/bin|vite\.js|import\(.vite[^a-z]|createBuilder|bin\/vite|deno (bundle|compile)|bun (build|run)/;   // = le pré-grep NATIF de REGLES-FENETRES-C3 (COORD3 22:22Z + 22:26Z)
 const VITE_IMPORT = /from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)|require\(\s*["'`]vite["'`]\s*\)/;
 /** Pré-grep natif, PLUS « build() / createBuilder() de vite importé par son nom » (trou du pré-grep, constat 22:15Z). */
-const VITE_CLI_BUILD = /["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,\s*\[?\s*["'`]build["'`]/;   // execFileSync(node, ["…/vite.js", "build", …]) ou spawn("vite", ["build"])
-export const istNatif = (t) => NATIF_GREP.test(t) || VITE_CLI_BUILD.test(t) || (VITE_IMPORT.test(t) && /\b(build|createBuilder)\s*\(/.test(t));
+const VITE_CLI_BUILD = /["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*\)?\s*,\s*\[?\s*["'`]build["'`]/;   // execFileSync(node, ["…/vite.js", "build", …]) ou spawn("vite", ["build"])
+/** D4 (K-REVUE-3) : un serveur vite lance le SCAN des dépendances (rolldown/experimental scan : natif), sauf si la config du banc fixe
+ *  optimizeDeps { noDiscovery: true, entries: [] } (lu dans le texte du site ; la config effective n'est pas évaluée — DÉCLARÉ). */
+export const istScan = (t) => VITE_IMPORT.test(t) && /\bcreateServer\s*\(/.test(t) && !(/noDiscovery\s*:\s*true/.test(t) && /entries\s*:\s*\[\s*\]/.test(t));
+export const istNatif = (t) => istScan(t) || NATIF_GREP.test(t) || VITE_CLI_BUILD.test(t) || (VITE_IMPORT.test(t) && /\b(build|createBuilder)\s*\(/.test(t));
 const UNGESCHUETZT = [
   [/\bdeno\s+(bundle|compile)\b|\bdeno\b[\s\S]*["'`](bundle|compile)["'`]/i, "deno bundle / compile (binaire natif, non enveloppé)"],
   [/\bbun\s+(build|run)\b|["'`]bun["'`]\s*,\s*\[\s*["'`](build|run)["'`]/, "bun build / run (binaire natif, non enveloppé)"],
@@ -56,7 +59,7 @@ const DYN = /^import\s*\(/;
 const WURZEL_LIT = /["'`]\/?((?:src|scripts|tests)\/[^"'`\s$]+?)["'`]/g;
 const REL_LIT = /["'`](\.{1,2}\/[^"'`\s$]+?)["'`]/g;
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".json", "/index.js", "/index.jsx", "/index.ts", "/index.tsx"];
-const GANZE_APP = (t) => /vite build|npm run build/.test(t) || VITE_CLI_BUILD.test(t) || (/from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)/.test(t) && /\bbuild\s*\(/.test(t));
+const GANZE_APP = (t) => istScan(t) || /vite build|npm run build/.test(t) || VITE_CLI_BUILD.test(t) || (/from\s+["'`]vite["'`]|import\(\s*["'`]vite["'`]\s*\)/.test(t) && /\bbuild\s*\(/.test(t));
 
 /** Les fichiers suivis (pathspec n°47). Preuve en COMPTE seul : 0 nom de paie dans la sortie, sinon arrêt (rc 3). */
 export function dateien(wurzel = WURZEL) {
@@ -156,13 +159,13 @@ export function ohneKommentare(t) {
   return String(t).replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => { const m = /(^|[^:"'`\\])\/\/.*$/.exec(l); if (!m) return l; const vor = l.slice(0, m.index + m[1].length); return (vor.match(/["'`]/g) || []).length % 2 === 0 ? vor : l; }).join("\n");
 }
 /** D2 (K-REVUE-3) : « protégé » SEULEMENT si le CODE (hors commentaires) appelle un outil que la garde enveloppe. */
-const ENVELOPPE = /(?:from|import\s*\(|require\s*\()\s*["'`](?:esbuild|rolldown|rollup|vite)["'`]|\bbuendeln\w*\s*\(|vite build|npm run build|["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,\s*\[?\s*["'`]build["'`]/;
+const ENVELOPPE = /(?:from|import\s*\(|require\s*\()\s*["'`](?:esbuild|rolldown|rollup|vite)["'`]|\bbuendeln\w*\s*\(|vite build|npm run build|["'`][^"'`\n]*\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*\)?\s*,\s*\[?\s*["'`]build["'`]/;
 /** D1 (K-REVUE-3) : entrée CALCULÉE (non littérale) ou build natif lancé dans un fils → « dyn », jamais ii-0. */
 const EINGANG_LIT = /^\s*(?:["'][^"'`$]*["']|\[\s*(?:["'][^"'`$]*["']\s*,?\s*)+\])\s*(?:[,}\n]|$)/;
 const LANCE = /\b(?:execFileSync|spawnSync|execSync|execFile|spawn|fork|exec)\s*\(/;
 function dynamisch(code) {
   for (const m of code.matchAll(/\b(input|entryPoints|entry|stdin)\s*:/g)) if (!EINGANG_LIT.test(code.slice(m.index + m[0].length, m.index + m[0].length + 400))) return true;
-  if (LANCE.test(code) && /vite build|npm run build|\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*,|\bdeno\b|\bbun\b|esbuild|rolldown|rollup/.test(code)) return true;
+  if (LANCE.test(code) && /vite build|npm run build|\bvite(?:\/bin\/vite\.js|\.js)?["'`]\s*\)?\s*,|\bdeno\b|\bbun\b|esbuild|rolldown|rollup/.test(code)) return true;
   if (/\bbuendeln\w*\s*\(/.test(code)) return true;   // la scène est assemblée depuis une source construite à l'exécution
   return false;
 }
@@ -174,21 +177,22 @@ export function berechnen(wurzel = WURZEL) {
   for (const b of baenke) {
     const orte = hilfen(wurzel, b).filter((f) => !KEIN_ORT.has(f) && istNatif(lesen(wurzel, f)));
     if (!orte.length) continue;
-    const eintraege = new Set(); const gruende = new Set(); let dyn = false; let ruft = false;
+    const eintraege = new Set(); const gruende = new Set(); let dyn = false; let ruft = false; let scan = false;
     for (const o of orte) {
       for (const e of eintraegeVon(wurzel, o)) eintraege.add(e);
       const t = lesen(wurzel, o); const code = ohneKommentare(t);
       for (const [re, g] of UNGESCHUETZT) if (re.test(code)) gruende.add(g);
       if (dynamisch(code)) dyn = true;
       if (ENVELOPPE.test(code)) ruft = true;
+      if (istScan(code)) { scan = true; ruft = true; }   // scan : REFUSÉ par la garde (rolldown/experimental.scan) → protégé, refus attendu
     }
     if (!ruft) gruende.add("aucun appel d'un outil enveloppé dans le code (mot natif seulement en commentaire ou outil non enveloppé)");
-    if (Object.hasOwn(AUSNAHMEN, b)) { liste.push({ banc: b, sites: orte, eintraege: 0, dyn: false, module: 0, paieStatisch: 0, paieGesamt: 0, geschuetzt: true, gruende: [], urteil: "i-garde", ausnahme: AUSNAHMEN[b] }); continue; }
+    if (Object.hasOwn(AUSNAHMEN, b)) { liste.push({ banc: b, sites: orte, eintraege: 0, dyn: false, module: 0, paieStatisch: 0, paieGesamt: 0, geschuetzt: true, gruende: [], urteil: "i-garde", scan: false, ausnahme: AUSNAHMEN[b] }); continue; }
     const ein = [...eintraege];
     const stat = huelle(wurzel, ein, { dyn: false }); const ges = huelle(wurzel, ein, { dyn: true });
     const geschuetzt = gruende.size === 0;
     const urteil = ein.length && !dyn && ges.paie === 0 ? "ii-0" : geschuetzt ? "i-garde" : "SORTI";
-    liste.push({ banc: b, sites: orte, eintraege: ein.length, dyn, module: ges.module, paieStatisch: stat.paie, paieGesamt: ges.paie, geschuetzt, gruende: [...gruende].sort(), urteil });
+    liste.push({ banc: b, sites: orte, eintraege: ein.length, dyn, scan, module: ges.module, paieStatisch: stat.paie, paieGesamt: ges.paie, geschuetzt, gruende: [...gruende].sort(), urteil });
   }
   const sorti = liste.filter((x) => x.urteil === "SORTI").map((x) => x.banc);
   const refus = liste.filter((x) => x.urteil === "i-garde" && x.paieGesamt > 0).map((x) => x.banc);

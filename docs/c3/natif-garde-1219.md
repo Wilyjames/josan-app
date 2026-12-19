@@ -33,8 +33,8 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
   - Le pré-grep de la RÈGLE NATIF laisse donc passer ces bancs : BESOIN, l'élargir.
 - scripts/bank-wache.mjs (la garde) n'est jamais un site : il nomme les assembleurs sans assembler.
 - Comparaison avec K-SERVEUR-BOUCHON (Dnatif, 44 noms) : 43 sont retrouvés, tous avec paie > 0 ; aus-octet-global : 39 de paie (même compte).
-  - Absent : hotfix-arbzg-regelung-1113/regelung-rendu-browser. Il atteint boot-bank/bank.mjs (npx vite build) par un chemin calculé.
-  - Il est déjà NON PROUVÉ : il importe welt.mjs, interdit, et src/lib/woche.js, de la paie.
+  - Le 44e, hotfix-arbzg-regelung-1113/regelung-rendu-browser, est maintenant retrouvé (D3). La cause donnée avant était FAUSSE : il lance LUI-MÊME (l.79) `execFileSync(process.execPath, [path.join(WURZEL, "node_modules/vite/bin/vite.js"), "build", …])`, c'est-à-dire le build de toute l'app, et l'ancien motif n'admettait pas la « ) » de path.join.
+  - Il reste NON PROUVÉ : il importe welt.mjs, interdit, et src/lib/woche.js, de la paie.
 - Entrées : les littéraux de chemin de ces fichiers ; pour un build de l'app entière, les scripts de index.html.
 - Fermeture : traversée en Node sous la wache, avec le test du NOM AVANT toute lecture. Un module de paie est compté, jamais ouvert, et son nom n'est jamais écrit.
 - Verdicts :
@@ -67,3 +67,22 @@ esbuild (Go), rolldown (Rust, bundler de vite 8.1.4) et rollup lisent les source
   - Le cas R2 est ajouté : un greffon esbuild de l'appelant rend un contenu pour un chemin « lohn » sans rien lire ; seul « vor » le refuse (mutant D → rouge).
 - R4 : asset `new URL("./a/xLohnY.svg", import.meta.url)` dans vite build. Le banc exige l'échec du build OU le refus au journal, et vérifie que le marqueur ne sort jamais (en pratique : refus avalé par vite, présent au journal).
 - R3 (limite commune, comme toutes les gardes) : un contenu de paie sous un nom NEUTRE n'est pas vu. La détection se fait par le nom.
+
+## Corrections après la 2e relecture (K-REVUE-3, 22:31Z) et le constat K-TRAIN-5 (22:40Z)
+- D3 (outil) : le motif du CLI vite admet la « ) » de `path.join(…)`, dans la détection comme dans « dyn ». regelung-rendu-browser est retrouvé ; la cause écrite plus haut est corrigée.
+- D4 (GRAVE) : le serveur de dev vite scanne les dépendances par `scan` de rolldown/experimental, qui lit les sources en natif.
+  - (a) La wache REFUSE `scan` et `dev` de rolldown/experimental (NatifRefus, journal « natif-experimental ») ; le reste du module passe.
+  - Preuve synthétique, serveur vite middlewareMode sans port :
+    - avec découverte : refus au journal ; strace montre 0 ouverture en lecture de main.js et de xLohnA.js ;
+    - avec `noDiscovery: true, entries: []` : pas de scan, 0 refus ;
+    - contre-épreuve (mutant R, sous la wache) : le scan lit main.js.
+  - Banc : natif-garde-1219, bloc D4.
+  - (c) L'outil compte `createServer` de vite comme natif (« scan ») :
+    - les entrées sont celles de l'app entière (index.html) ;
+    - le banc est protégé par le REFUS, donc refus attendu si la fermeture contient de la paie ;
+    - un site qui fixe `noDiscovery: true` et `entries: []` n'est pas « scan ». Ce test lit le TEXTE du site ; la config effective n'est pas évaluée (déclaré).
+  - Mode bouchon (étape 2) : le scan reste REFUSÉ, même avec NATIF_MODUS=bouchon.
+- Pré-grep de l'outil : + `import(vite`, `createBuilder`, `bin/vite` (règle NATIF de COORD3, 22:31Z).
+- K-TRAIN-5 (22:40Z) : un refus de listage ou de lecture par une API À CALLBACK (readdir, opendir, readFile, open, copyFile, rm, cp) est rendu PAR LE CALLBACK (process.nextTick), jamais levé en synchrone. fdir et tinyglobby ne rattrapent pas un throw, et vitest mourait. Le refus reste au journal ; l'original n'est pas appelé. Promesses : rejet ; sync : throw.
+  - Banc `src/__tests__/wache-rueckruf-1219.test.js` (8).
+  - Mutant K (throw synchrone remis) → rouge, avec des erreurs non rattrapées.
