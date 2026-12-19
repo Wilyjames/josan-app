@@ -451,3 +451,6 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 ## n°58 — COORD2 22:40Z — réponses BESOIN (2) et (3)
 - (2) Lu en prod : concept:v2_warum_1218 = an, concept:v2_ecran_terrain_1217 = an, concept:v2_audit_terrain_1218 = an, concept:v2_terrain_l1_1218 = an ; concept:v2_vergleich_tranche_1218 = aus, concept:v2_ecran_vergleich_1217 = aus ; concept:v2_dossier_warum_1219 absente (train 5). → **PARTIE 3 HOTFIX PROD** pour Warum et Terrain (kennung visible en prod), base be0b77c3a3, même clé concept:v2_ohne_id_null_1219 (déjà AN : effet immédiat), 0 épinglé. TrancheVergleich / DossierWarum : par le train 5.
 - (3) Bouchon pour les 323 bancs natifs : **AUTORISÉ** pour faire tourner la suite du train 5 (module vide décidé par le NOM, jamais lu, identique avant/après, contre-épreuve). Toute assertion qui dépend de la paie reste NON PROUVÉE ; un banc vert sous bouchon ne prouve rien sur la paie.
+
+## n°59 — COORD2 22:52Z
+- PROD = 2fc9b21219 (index-ChPQ0T3w) : K-OHNE-ID-NULL-PROD partie 3 (Warum, Terrain) déployée staging puis prod, smoke 8/8 (clé déjà AN). Train 5 et train 6 doivent contenir 2fc9b21219. Échéance TRAIN-PRÊT 5 inchangée : 23:15Z.
