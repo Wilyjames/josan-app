@@ -21,8 +21,6 @@ import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
-const BASIS = "21031e1076";   // origin/reprise/pose-1217-l au départ de la fenêtre
-const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
 const AUS_WERTE = [undefined, "aus", "AN", "true", "", "ein"];
@@ -122,7 +120,11 @@ describe("concept 10.5 · ④ gardes", () => {
     const diff = bl.map((l, i) => (l === al[i] ? null : i)).filter((i) => i !== null);
     expect(diff).toHaveLength(2);
     expect(al[diff[0]]).toBe('import { V2T_CSS } from "./stil.js";');
-    for (const i of diff) expect(basis(p).split("\n"), al[i]).toContain(al[i]);   // les 2 lignes complétées existaient déjà à 21031e1076
+    // Plus de sha figé (C3-BANCS-R1) : l'ancienne assertion « les 2 lignes complétées existaient à 21031e1076 » faisait double emploi
+    // avec la preuve ci-dessus (l'hôte SANS les deux blocs du lot, chacun trouvé exactement 1 fois sinon échec, a 0 trace et autant
+    // de lignes). Ici : les deux lignes complétées, une fois les blocs retirés, sont EXACTEMENT les lignes d'avant le lot — la
+    // première (import du CSS) est testée plus haut, la seconde est le retour d'origine ; toute autre modification est rouge.
+    expect(al[diff[1]]).toBe("  return <>{el}<V2TerrainMa {...p} /></>;");
     expect(al[diff[1]]).toMatch(/^ {2}return <>\{el\}<V2TerrainMa \{\.\.\.p\} \/><\/>;/);
     const EPINGLES = ["src/modules/ma-design/MaHeute.jsx", "src/legacy/App.jsx"];
     for (const q of EPINGLES) expect(lies(q), q).not.toMatch(/maOptionen|MaOptionen|v2_ma_optionen/);
