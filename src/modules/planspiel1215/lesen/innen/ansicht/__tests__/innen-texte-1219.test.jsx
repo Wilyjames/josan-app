@@ -8,7 +8,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import InnenAnsicht, { zielName } from "../InnenAnsicht.jsx";
 import { lesenInnenZwilling, FAMILIEN } from "../../zwilling.js";
-import { FIX_PLANSPIEL_TEXTE_SCHALTER, innenTexteAn, zustandKlar, ZUSTAND_KLAR } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
+import { FIX_PLANSPIEL_TEXTE_SCHALTER, innenTexteAn, zustandKlar, ZUSTAND_KLAR, nichtGelesenKlar, NICHT_GELESEN_OHNE_WORT } from "../../../../../../lib/fixPlanspielInnenTexte1219.js";
 import { schalterLeserSetzen } from "../../../../../../lib/schalterKarte.js";
 
 afterEach(() => schalterLeserSetzen(null));
@@ -49,5 +49,21 @@ describe("fix:planspiel_texte_1219 · textes des intérieurs", () => {
     // un lien vers un intérieur inconnu n'est pas rendu (ni bouton, ni texte)
     const I = { domaene: "zwilling", titel: "T", objekte: [{ id: "element:x", art: "element", titel: "X", innen: "gibtesnicht" }], links: [{ von: "element:x", nach: "innen:gibtesnicht", art: "innen" }], ablaeufe: [], signale: [], gesten: [], nichtGelesen: [] };
     expect(html(I)).not.toContain("gibtesnicht");
+  });
+  it("sources non lues : un mot allemand connu reste ; une clé sans mot → AN « Eine weitere Quelle », AUS tel quel (VERDICTS-CLES 09:05)", () => {
+    const I = { domaene: "zwilling", titel: "T", objekte: [], links: [], ablaeufe: [], signale: [], gesten: [],
+      nichtGelesen: [{ id: "uebersicht" }, { id: "zzz" }, { id: "woche", text: "KW 51: keine Woche im Plan angelegt." }] };
+    const aus = html(I);
+    expect(aus).toContain("Übersicht: nicht gelesen.");   // QUELLE-WORT (rendu, sans clé)
+    expect(aus).toContain("zzz: nicht gelesen.");         // AUS = hier, à l'octet
+    expect(nichtGelesenKlar("zzz: nicht gelesen.", "zzz")).toBe("zzz: nicht gelesen.");
+    an();
+    const s = html(I);
+    expect(s).toContain("Übersicht: nicht gelesen.");
+    expect(s).toContain("KW 51: keine Woche im Plan angelegt.");
+    expect(s).not.toContain("zzz");
+    expect(s).toContain(NICHT_GELESEN_OHNE_WORT);
+    expect(nichtGelesenKlar("Übersicht: nicht gelesen.", "uebersicht")).toBe("Übersicht: nicht gelesen.");
+    expect(nichtGelesenKlar("", "")).toBe("");
   });
 });
