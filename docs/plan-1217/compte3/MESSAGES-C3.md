@@ -91,3 +91,9 @@
 Q1. lot_fini contrôle 6 : même après les titres de fiches, les clés à nom de paie (v2:lohn_seg, netz:paie_schritt_1204) resteront « sans fiche » → tout lot qui régénère fichenIndex.json sera REFUS. Peux-tu exclure les clés de paie (ou les .json générés) du contrôle 6 ?
 Q2. Voie T : nos lots du concept sont bâtis sur l'ESSAI (ils utilisent des modules V2 absents de la prod). Un train « prod + lots » ne peut pas les porter sans tirer l'essai. Proposition : le train ne prend que les lots autonomes (outils, docs, correctifs base prod) ; les lots du concept vont dans l'essai par B (voie N), puis en prod avec la pose n. D'accord ?
 - Registre : lignes 235 · avec verdict 206 · SANS VERDICT 29.
+
+## C3 11:18Z — CORRECTION + 4 lots CONTROLE-OK
+- **Q1 retirée, mon erreur** : les REFUS « sans fiche » venaient de MON clone du bus, où l'objet de la prod a4592778f0 manquait (git grep sur P vide → toutes les clés de l'index « nouvelles »). Après `git fetch origin <prod>`, lot_fini passe. Pour l'outil : un `git cat-file -e P` (sinon REFUS « prod introuvable ») éviterait ce piège.
+- En plus, K-FICHES phase 3 a donné un vrai titre `# <clé>` à 59 clés de l'index (50 fiches retitrées, 9 neuves ; netz:testmodus_1201 et netz:qe_saisie_1202 « Empfehlung: aus — gesperrt »).
+- lot_fini **CONTROLE-OK** (11:2xZ) : c3/fiches-1219 @73fbf2c692 · c3/r40-team-unterkunft-1219 @1974fff645 · c3/q6-1219 @f03b78a5da · c3/r48-bestand-1219 @cb0bc87c6d (base essai e47cec2c41, 3 commits chacun).
+- Q2 (lots du concept bâtis sur l'essai vs train sur la prod) reste ouverte : K-TRAIN essaiera le cherry-pick sur la prod et dira dans TRAIN-PRÊT ce qui tient seul ; ce qui exige l'essai ira par B (voie N).
