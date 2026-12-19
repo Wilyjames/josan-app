@@ -18,8 +18,10 @@ import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";   import { appStandZeiten } from "../../anschluss/appStand.js"; import { lageWidersprueche } from "../../quellen/widerspruchLage.js"; import { widerspruchBandDazu } from "../../quellen/WiderspruchBand.jsx";   /* A42 QUELLEN 19.12 : fix:quellen_widerspruch_1219 (AUS : rien) */
+import { useSelbstStand, selbstQuellen } from "../../anschluss/selbstHook.js";   // fix:v2_selbst_lesen_1219
 import { MODI, SIMULATION_BAND, perimeterListe, einsatzListe, entscheidung, kette7, offeneSchichten, kennzahlen, zeitleiste, experte } from "./modell.js";
 import { kopieVerdikte, simulationVerdikte, KOPIE_JETZT, KOPIE_STAND } from "./kopie.js"; import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */ import { kopieGesperrt } from "../../anschluss/OhneKopie.jsx";   /* HOTFIX7 : clé echte_daten AN → pas de Simulation sur la copie */
+import { kennungText } from "../ohneIdNull.js";   /* K-OHNE-ID-NULL-PROD (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */
 import { V2L_CSS } from "./stil.js"; import { stempelDazu, quellenKopfDazu } from "../../quellen/montage.jsx"; import { wocheDazu, folgeDazu, quellenPruefenDazu } from "../lagekopf/LageKopfDetails.jsx"; import { lageGestenDazu } from "../lagegesten/LageGesten.jsx"; import { useLageUmfang, umfangQuelleDazu, umfangTextDazu, umfangWahlDazu } from "../umfang/LageUmfang.jsx";   /* QUELLEN L1 (concept:v2_lage_kopf_details_1218 ; AUS : rien) */   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const SIM = <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M6 8h8M6 11h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;
@@ -95,7 +97,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
                 <button key={v.id} type="button" className="v2l-zeile" aria-pressed={!!gewaehlt && gewaehlt.id === v.id} data-geste="v2l-einsatz" data-verdikt={v.id} onClick={() => setWahl(v.id)}>
                   <VerdiktChip v={v} />
                   <span><b>{tt("Baustelle")} {v.baustelle}</b><small>{[v.tag, v.team && tt(v.team)].filter(Boolean).join(" · ")}</small></span>
-                  <span className="v2e-id">{v.kurz}</span>
+                  <span className="v2e-id">{kennungText(v.kurz)}</span>
                 </button>
               ))}
             </div>
@@ -104,7 +106,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
         <aside className="v2l-volet" aria-label={tt("Ausgewählte Entscheidung")} data-v2l-volet={e ? e.id : ""}>
           <p className="v2e-ueber">{tt("Ausgewählte Entscheidung")}</p>
           {e ? <>
-            <div className="v2e-reihe"><VerdiktChip v={{ id: e.id, zustand: e.zustand }} /><b>{tt("Baustelle")} {e.ort}</b><span className="v2e-id">{e.kurz}</span></div>
+            <div className="v2e-reihe"><VerdiktChip v={{ id: e.id, zustand: e.zustand }} /><b>{tt("Baustelle")} {e.ort}</b><span className="v2e-id">{kennungText(e.kurz)}</span></div>
             <dl className="v2l-dl">
               <dt>{tt("Zeit")}</dt><dd>{e.zeit || tt("nicht gelesen")}</dd>
               <dt>{tt("Offene Rolle")}</dt><dd>{tt(e.rolle)}</dd>
@@ -146,11 +148,12 @@ export function V2LageVoll({ lage, heute, onGehZu = null }) {
   const stand = useAppStand();
   const an = v2EchteDatenAn();
   const leser = useLeser();   // V2-RACCORD 4g : la Lage passe le filtre des droits (sicht.js), relue quand la table change
+  const selbst = useSelbstStand(stand, leser);   // fix:v2_selbst_lesen_1219 AN, sans plan : l'état des sources lues par la V2 elle-même (AUS : null)
   const quelle = useMemo(() => datenWahl({
     an: () => an,
     fiktiv: () => ({ verdikte: kopieVerdikte(), kopie: true, jetzt: KOPIE_JETZT, bis: null, stand: KOPIE_STAND, kopf: null, quellen: {} }),
     echt: () => { const tag = heuteIso(); const l = v2LageFuerLeser(stand, { heute: tag, leser }); const jetzt = Math.floor(Date.now() / 60000);
-      const w = lageWidersprueche({ stand, zeiten: appStandZeiten(), leser, jetzt }); return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: l.quellen || {}, ...(w ? { widerspruch: w } : {}) }; },
-  }).daten, [an, stand, leser]);
+      const w = lageWidersprueche({ stand, zeiten: appStandZeiten(), leser, jetzt }); return { verdikte: l.verdikte, kopie: false, jetzt, bis: null, stand: l.kopf ? l.kopf.datum : null, kopf: l.kopf, quellen: (selbst && selbstQuellen(selbst, leser, { heute: tag })) || l.quellen || {}, ...(w ? { widerspruch: w } : {}) }; },
+  }).daten, [an, stand, leser, selbst]);
   return <LageVollAnsicht quelle={quelle} kette={r ? r.kette : null} einsaetze={r && Array.isArray(r.einsaetze) ? r.einsaetze : null} heute={heute} onGehZu={onGehZu} dossierAn={v2SichtbarFuerIch(V2_ECRAN_DOSSIER)} profil={leser && leser.profil} />;
 }

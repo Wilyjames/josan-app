@@ -12,6 +12,7 @@
 //  Une erreur = la source reste « nicht gelesen », jamais une donnée inventée.
 // ============================================================
 import { appStandTeilMelden } from "./appStand.js"; import { fahrerEchtAn } from "./fahrerEchtSchalter1219.js"; import { fuehrerscheineSicht } from "../../../lib/befaehigungen.js";   // I160e R09 (fix:v2_fahrer_echt_1219 ; AUS : rien lu de plus)
+import { selbstMelden } from "./selbstLesen.js";   // fix:v2_selbst_lesen_1219 (AUS : rien lu)
 import { v2EchteDatenAn } from "./schalter.js"; import { lesungMelden } from "./lesung.js";   // K-R3 C3 : heure de la lecture réussie (concept:v2_quellen_lesung_1219 AUS : rien)
 import { schalterAn as fgSchalterAn } from "../../../lib/schalterKarte.js";   // I167c R58 : concept:v2_fg_echt_1219 (AUS) — lue ici sans importer ansicht/
 const fgEchtAn = () => { try { return fgSchalterAn("concept:v2_fg_echt_1219") === true; } catch { return false; } };
@@ -57,7 +58,7 @@ export const zusatzZuletzt = () => (Number.isFinite(zuletzt) ? zuletzt : null);
  */
 export function v2ZusatzMelden(lesen, { katalog = null, dossierSichtbar = () => false, an = v2EchteDatenAn, jetzt = () => Date.now(), sofort = false } = {}) {
   try {
-    if (!an()) return false;
+    if (!an()) return false; selbstMelden(lesen, { sofort });   // fix:v2_selbst_lesen_1219 : sans plan, la même porte lit aussi Stammdaten, Verfügbarkeit, Abwesenheiten, Qualifikationen (AUS : false, rien lu)
     const t = jetzt();
     if (laeuft || (!sofort && t - zuletzt < NEU_LESEN_MS)) return laeuft || false;   // R3 : « neu lesen » (sofort) passe la limite des 5 min
     zuletzt = t;

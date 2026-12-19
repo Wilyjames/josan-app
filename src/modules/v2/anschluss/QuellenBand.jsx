@@ -15,6 +15,7 @@ import { appTorTeil } from "../kern/appTor.js";   // A61 (C) : la Zufuhr hors V2
 import { v2EchteDatenAn } from "./schalter.js";
 import { useLeser } from "./leserHook.js";   // LOT 4f : le hook vit dans un .js (react-refresh)
 import { quellenSicht, verweigertText } from "./sicht.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { VOREINSTELLUNG } from "../zeit/voreinstellung.js"; export const V2_QUELLEN_ZUSTAENDIG = "fix:v2_quellen_zustaendig_1219"; const zustaendigAn = () => { try { return schalterAn(V2_QUELLEN_ZUSTAENDIG) === true; } catch { return false; } };   // BESOIN I120 (02) : 13.6 service responsable, clé fix:v2_quellen_zustaendig_1219 AUS = rien
+import { useSelbstStand } from "./selbstHook.js"; import { NICHT_SELBST } from "./selbstLesen.js";   // fix:v2_selbst_lesen_1219 (AUS : null, rien lu)
 
 /** LOT 4b (décision coordination 18.12) : LECTURE DÉDIÉE côté anschluss par la porte storage EXISTANTE (lib/storage.js
  *  `sGet`) et la file du catalogue (zwillingRegler/stand.js), chargées à la demande HORS V2 (A61 : src/lib/v2Zufuhr.js) : les modules
@@ -39,6 +40,7 @@ export const heuteIso = () => tagVon(Math.floor(Date.now() / 60000));
 export const useAppStand = () => useSyncExternalStore(appStandAbonnieren, appStand, appStand);
 /** LOT 4e : le refus (sans profil, sans droit plan, ou droits pas lus) : une phrase, aucun chiffre, aucun lieu. */
 export const Verweigert = ({ L }) => <p className="v2e-leise" data-v2-verweigert="">{tt(verweigertText(L))}</p>;
+const SELBST_SATZ = `Noch kein Wochenplan geöffnet: Wochenplan nicht gelesen (${NICHT_SELBST[0].grund}) Die übrigen Quellen liest die V2 selbst, nur lesend.`;   // fix:v2_selbst_lesen_1219
 const ZEIGEN = [...pflichtQuellen(["personal"]), "Verfügbarkeit", "Mitarbeiter-Dokumente", "Schulungen"];   // les deux dernières : lues par le relais (LOT 4c) ; non lues, elles empêchent « bereit »
 
 /** PERF-LAUF (clé perf:lauf_worker_1218 AN) : tant que le calcul n'est pas en cache, le bandeau se lit en deux tranches
@@ -59,7 +61,8 @@ export function QuellenBand() {
   const stand = useAppStand();
   const L = useLeser();
   useEffect(() => { if (stand && L.darf.plan) zusatzAnstossen(); }, [stand, L]);
-  const q0 = useMemo(() => (L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);
+  const selbst = useSelbstStand(stand, L);   // fix:v2_selbst_lesen_1219 AN, sans plan : les sources lues par la V2 elle-même (le Wochenplan reste non lu)
+  const q0 = useMemo(() => (selbst ? { ...echtLesen(selbst, { heute: heuteIso() }), gelesen: false, selbst: true } : L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L, selbst]);
   const vorab = useVorab(stand, L, q0);   // PERF-LAUF AN : la lecture sans le gros calcul, en tranches, hors du rendu
   const q = q0 || vorab;
   if (!q && L.darf.plan && laufWorkerAn()) return <div className="v2e-kopie" role="note" data-v2-quellen="" data-gelesen="nein" data-v2-liest=""><p>{tt("Die Woche wird gelesen …")}</p></div>;
@@ -68,7 +71,7 @@ export function QuellenBand() {
   return (
     <div className="v2e-kopie" role="note" style={{ flexDirection: "column", alignItems: "flex-start" }} data-v2-quellen="" data-gelesen={q.gelesen ? "ja" : "nein"}>
       <p><b>{tt("Echte Daten · nur lesen")}</b> · {tt("nichts wird gespeichert, niemand wird benachrichtigt")}{q.von ? (quellenZeitVollAn() && v2QuellenZeitAn() ? ` · ${datumText(q.von)} – ${datumText(q.bis)}` : datumDe(` · ${q.von} – ${q.bis}`)) : ""}</p>
-      {q.gelesen ? null : <p>{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
+      {q.gelesen ? null : <p>{tt(q.selbst ? SELBST_SATZ : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}</p>}
       {v2QuellenZeitAn() ? (quellenZeitVollAn() ? <QuellenZeitVoll q={q} stand={stand} L={L} anstossen={zusatzAnstossen} /> : <QuellenZeit q={q} stand={stand} L={L} />) : <div className="v2e-quellen" aria-label={tt("Quellen")}>
         {ZEIGEN.map((k) => { const s = qs[k] === "gelesen" ? "gelesen" : "nicht gelesen"; return <span key={k} className="v2e-chip" data-quelle={k} data-gelesen={s === "gelesen" ? "ja" : "nein"}>{tt(k)}: {tt(s)}</span>; })}
       </div>}

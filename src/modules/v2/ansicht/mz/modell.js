@@ -20,6 +20,7 @@ import { berlinTeile, schichtSegment, tagVon } from "../../kern/index.js"; impor
 import { meinZwillingStand } from "../../propagation/benachrichtigung.js"; import { rechtOderListe1219 } from "../../../../lib/rollenRecht1219.js"; import { planPostenAn } from "../lage/planPosten1219.js";   // fix:rollen_recht_1219 (AUS : VOLLER_BLICK.includes) · SELBST R2 (19.12) : planPostenAn (echte AN : profil inconnu → « ein Profil »)
 import { passationAnlegen, rueckkehr } from "../../szenario/profile.js"; import { mitKopf } from "../mzRechte/rechteUngelesen.js";   // c3 mz01 (fix:v2_mz_rechte_ungelesen_1219, AUS : même objet) : l'en-tête quand la lecture est incomplète (§10.2)
 import { eingabe as kopieEingabe, referenzVerdikte } from "../tranche172.js";
+import { kennungText } from "../ohneIdNull.js";   /* K-OHNE-ID-NULL-PROD (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -144,7 +145,7 @@ function aufgabeBauen(v, r, profil, jetzt, fuer = null) {
   const { gruende, verborgen } = gruendeFuer(v, profil, r.schluessel || []);
   const rest = Number.isInteger(frist) && Number.isInteger(jetzt) ? frist - jetzt : null; const ve = verbUndErgebnis(r);   // audit 10.4 E-5 (concept:v2_audit_10_4_1219 ; AUS : le verbe de la règle)
   return {
-    key: `${v.id}|${r.profil}|${r.verb}`, verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", team: v.team || "",
+    key: `${v.id}|${r.profil}|${r.verb}`, verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", team: v.team || "",
     profil: r.profil, verb: ve.verb, was: r.was(v), ergebnis: ve.ergebnis,
     frist, fristText: frist != null ? `bis ${zeitpunktText(frist)}` : "Frist: nicht gemessen", restText: restText(frist, jetzt),
     ueberschritten: rest != null && rest < 0, dringend: rest != null && (rest < 0 || (rest <= DRINGEND_MIN && nm(v))),
@@ -174,7 +175,7 @@ export function mzModell({ profile = [], verdikte = [], jetzt = null, vertretung
     for (const r of REGELN) {
       if (!meine.includes(r.profil) || !r.wenn(v)) continue;
       if (r.art === "handeln") { const a = aufgabeBauen(v, r, r.profil, jetzt); if (!gesehen.has(a.key)) { gesehen.add(a.key); aufgaben.push(a); } }
-      else blick.push({ key: `${v.id}|${r.profil}|blick|${r.wer}`, verdiktId: v.id, kurz: v.kurz, zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", was: r.was(v), wer: profilName(r.wer), profil: r.profil });
+      else blick.push({ key: `${v.id}|${r.profil}|blick|${r.wer}`, verdiktId: v.id, kurz: kennungText(v.kurz), zustand: v.zustand, baustelle: v.baustelle, tag: v.tag || "", was: r.was(v), wer: profilName(r.wer), profil: r.profil });
     }
   }
   // un verdict où j'agis n'est pas aussi « im Blick » pour moi

@@ -9,6 +9,7 @@ import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumen
 import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js";
 import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js";
+import { ortStattKennung } from "../ohneIdNull.js";   /* K-OHNE-ID-NULL-PROD (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */
 import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js"; import { planPostenAn, planZusatz, planZugeteilt, rechnungStand } from "./planPosten1219.js";   /* R2 R-6 (19.12) : echte AN → les postes du PLAN, pas `fehlend` */   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -157,7 +158,7 @@ export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true
     stand: stand || (kopf && kopf.datum) || "nicht gelesen",
     regeln,
     quellen: Object.entries(quellen || {}).map(([k, s]) => ({ k, s: s === "gelesen" ? "gelesen" : "nicht gelesen" })),
-    objekte: verdikte.map((v) => (planPostenAn() ? `${v.baustelle || "ein Einsatz"} · ${v.tag || ""}`.replace(/ · $/, "") : `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim())),   // R2 (QUELLEN ①) : echte AN → aucune Kennung en texte
+    objekte: verdikte.map((v) => (planPostenAn() ? `${v.baustelle || "ein Einsatz"} · ${v.tag || ""}`.replace(/ · $/, "") : ortStattKennung(v, `${v.kurz || v.id} · ${v.baustelle} · ${v.tag || ""}`.trim()))),   // R2 (QUELLEN ①) : echte AN → aucune Kennung en texte
   };
 }
 
