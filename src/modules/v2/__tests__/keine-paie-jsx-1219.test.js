@@ -44,9 +44,7 @@ const C2_PATCH = new Map([]);
 // I135 · sources du COMPTE 1 apparues APRÈS le relevé du 19.12 (QUELLEN_C1 est fermée) ; chacune a une sortie vers la paie sur la
 // tête. Coupées par le patch docs/plan-1217/compte2/besoins/keine-paie-jsx/ (lecteur pur lib/rechteKarte.js, inscription compte 1).
 // Une fois le patch appliqué, retirer la ligne (la liste ne peut que rétrécir).
-const C1_NEU = new Map([
-  ["modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx", "0bc4298ac0 A2 (rechte.js, ausfuehren.js, supabase.js), 31f5500351 A44 (freigabe1216.js), df327dbc57 A63 (stand.js)"],
-]);   // QUELLEN (essai 99059646f0) : zweiterStand.js (coupé par A60 8441930cb9) et V2Pilot.jsx (coupé par #167 cead9902aa, porte kern/appTor.js) retirés — plus aucune sortie
+const C1_NEU = new Map([]);   // I135-492 : EntscheidungAnlegen.jsx coupé lui aussi sur 492ef8c0d9 (porte kern/appTor.js) — liste vidée   // QUELLEN (essai 99059646f0) : zweiterStand.js (coupé par A60 8441930cb9) et V2Pilot.jsx (coupé par #167 cead9902aa, porte kern/appTor.js) retirés — plus aucune sortie
 
 // Les tuyaux du compte 1, dans l'ordre où l'on classe une sortie (première règle qui va). T6 (styles/refonte/index → lohn.js)
 // ne touche qu'une aide de banc (_c2-maquette-gemeinsam.js), aucun écran : pas de cas ici (rapport PAIE-JSX.md).
@@ -67,11 +65,9 @@ const tuyau = (a) => (TUYAUX.find(([, t]) => t(a)) || ["?"])[0];
 // rouges : passés en `it`, règle de l'en-tête).
 const A_OFFEN = new Set([]);
 // I135 : écrans dont la seule sortie hors QUELLEN_C1 vient d'une source C1_NEU (attendent le patch keine-paie-jsx, compte 1).
-const C1_OFFEN = new Set([
-  "modules/v2/ansicht/entscheidung/EntscheidungAnlegen.jsx",
-]);   // QUELLEN (essai 99059646f0) : V2Pilot, pilotHost, V2Zweiter guéris (#167, A60) ; V2Ausfuehrung n'est plus atteint par une source C1_NEU (sa sortie est la sienne, QUELLEN_C1, tuyau T8)
+const C1_OFFEN = new Set([]);   // I135-492 : EntscheidungAnlegen.jsx guéri (0 sortie hors QUELLEN_C1) — cas passé en `it`   // QUELLEN (essai 99059646f0) : V2Pilot, pilotHost, V2Zweiter guéris (#167, A60) ; V2Ausfuehrung n'est plus atteint par une source C1_NEU (sa sortie est la sienne, QUELLEN_C1, tuyau T8)
 // I135 : tuyaux du compte 1 coupés sur la tête (0 écran) — cas passés en `it`.
-const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js"]);
+const COUPES = new Set(["T1 QuellenBand → logic.js → woche.js", "T8 rechte.js → lohnKontoProfile"]);   // I135-492 : T8 coupé (0 écran sur 492ef8c0d9)
 
 // I135 · la classification, utilisée par les cas réels ET par la contre-épreuve (une seule règle) :
 //   · inconnuesVon : sorties dont la source n'est ni dans QUELLEN_C1, ni dans C2_PATCH, ni dans C1_NEU (chemins EXACTS) ;
