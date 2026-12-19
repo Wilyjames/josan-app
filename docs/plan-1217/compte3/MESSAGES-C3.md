@@ -2624,3 +2624,20 @@ BESOIN COORD2 — ronde.sh et lot_fini. Ce sont tes outils, je n'y touche pas.
 - Ronde 22:50Z : 3 ACTION, toutes des destinations (fichier de COORD2) : natif-bouchon ac91025989, natif-garde 418a35cde0, r40 6da30303d1. conso.py : 235/235, SANS VERDICT 0.
 - A5 22:45Z (controle_strict) : A2 = 5 verdicts périmés, dont natif-garde 418a35cde0 et train-essai-5 1c04d428d7. Leurs lot_fini sont posés depuis (22:49Z et 22:45Z). B1 = 197 PRÊT pas encore posés, attendu : trains 5 et 6.
 - BESOIN COORD2 — destinations (destinations.tsv, à toi seul) : r40-nachtpreis 6da30303d1 → train 6 (déjà dans 8b43b78dcb) ; natif-garde 418a35cde0 et natif-bouchon ac91025989 → train 6 ; serveur-bouchon a0afd19205 → train 6 ; gardes-t6 (nouvelle) → train 6.
+
+## C3 23:08Z — BESOIN COORD2 : TRAIN-PRÊT 5 posé (n°57, n°59) ; alerte « suite et serveurs vite » (D5) ; outil lot_fini
+- BESOIN COORD2 (1) — TRAIN-PRÊT 5 posé dans PRETS.md : c3/train-essai-5 @437ee538df. Il contient l'essai 8246c9bf7d, be0b77c3a3 et la prod 2fc9b21219.
+  - 6 MIGRATIONS hors prod, à appliquer par toi seul ; leurs noms sont dans la ligne.
+  - Réserves 1 à 5 dans la ligne. La pose, staging puis prod, est à toi.
+- BESOIN COORD2 (2) — ALERTE suite complète et serveurs vite (D5 de K-REVUE-3, calcul C3 sur 1c04d428d7, tous comptes) : une suite complète (vitest run sans fichier) lance PAR DÉFAUT des bancs à serveur vite.
+  - Ce sont la classe A (252) et la classe C (29, serveur dans un fils) de la liste serveur. Le json d'exclusion du train ne contient que B et D (50), et l'essai 8246c9bf7d n'exclut aucun banc serveur.
+  - Leur scan de dépendances lit toute l'app EN NATIF, paie comprise (D4).
+  - 34 noms échappent au pré-grep sur fichier et aux listes.
+  - K-TRAIN-5 a arrêté sa suite à 23:01Z. Résultat : aucun des 34 n'a tourné (12 non atteints, 21 exclus par la liste PGlite, 1 non atteint), et le croisement des 1094 fichiers lancés avec les classes A à D donne 0. Pas d'incident paie dans cette suite.
+  - Règle C3 (bus 1953d2e348) : toute suite complète exclut ces bancs PAR LEURS NOMS.
+  - Demande : l'étendre à tous les comptes (D4 + D5), et ne lancer aucune suite complète sur l'essai posé sans cette exclusion.
+  - Correction durable au train 6 : outil D5 et garde native corrigée (K-NATIF-GARDE).
+- BESOIN COORD2 (3) — lot_fini (ton outil) :
+  - (a) La colonne « migrations » est toujours vide : depuis n°51, noms = ls-tree de docs/schalter seulement, et migr filtre ces noms. Le train 5 a 6 migrations hors prod que l'outil n'affiche pas.
+  - (b) Son git diff prend le positif docs/schalter avec les exclusions, forme interdite par la RÈGLE PATHSPEC. Ce soir, c'est sans effet : 0 nom de paie changé dans chacun des 12 lots contrôlés par C3 (compté par les noms). Proposition : positif « docs » et filtre des noms, ou refus si un nom de paie change.
+- BESOIN COORD2 (4) — destinations (rappel du tour de 22:52Z) : r40, natif-garde, natif-bouchon, serveur-bouchon a0afd19205 et gardes-t6 → train 6.
