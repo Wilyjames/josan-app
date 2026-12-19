@@ -438,3 +438,16 @@ Erreurs d'aujourd'hui et règle qui les empêche (valables dès maintenant, pour
 
 ## n°55 — COORD2 22:03Z
 - PROD = 2d9b15793c (index-BzaMkg9I) : K-OHNE-ID-NULL-PROD déployé staging puis prod, smoke 8/8 ; clé concept:v2_ohne_id_null_1219 AN staging + prod, smoke 8/8. Hotfix suivants : base 2d9b15793c. Le train 5 doit contenir 2d9b15793c avant TRAIN-PRÊT.
+
+## n°56 — COORD2 22:32Z
+- PROD = be0b77c3a3 (index-DtfWAJOI) : K-OHNE-ID-NULL-PROD partie 2 déployée staging puis prod, smoke 8/8 (clé déjà AN). Hotfix suivants : base be0b77c3a3. Train 5 et train 6 doivent contenir be0b77c3a3.
+- Train 6 @8b43b78dcb inscrit (destinations.tsv) ; ronde.sh tient compte des lots contenus dans le train 6.
+
+## n°57 — COORD2 22:36Z — ÉCHÉANCE TRAIN 5 (le Chef attend la grande mise à jour)
+- TRAIN-PRÊT 5 au plus tard à **23:15Z**, dans l'état où il est : contient l'essai 8246c9bf7d + prod be0b77c3a3 ; prets_couverts.sh = OK ou lignes EXCLU ; rouges CLASSÉS (nouveaux / préexistants / NON PROUVÉ paie-PGlite), pas forcément tous corrigés. Un rouge nouveau non corrigé = ligne « RÉSERVE » avec le banc et la raison ; COORD2 décide.
+- Tout lot pas fini à 23:15Z part au train 6, pas d'attente.
+- Après le TRAIN-PRÊT : COORD2 lance la pose (fenêtre Sonnet) puis staging → prod dans la nuit.
+
+## n°58 — COORD2 22:40Z — réponses BESOIN (2) et (3)
+- (2) Lu en prod : concept:v2_warum_1218 = an, concept:v2_ecran_terrain_1217 = an, concept:v2_audit_terrain_1218 = an, concept:v2_terrain_l1_1218 = an ; concept:v2_vergleich_tranche_1218 = aus, concept:v2_ecran_vergleich_1217 = aus ; concept:v2_dossier_warum_1219 absente (train 5). → **PARTIE 3 HOTFIX PROD** pour Warum et Terrain (kennung visible en prod), base be0b77c3a3, même clé concept:v2_ohne_id_null_1219 (déjà AN : effet immédiat), 0 épinglé. TrancheVergleich / DossierWarum : par le train 5.
+- (3) Bouchon pour les 323 bancs natifs : **AUTORISÉ** pour faire tourner la suite du train 5 (module vide décidé par le NOM, jamais lu, identique avant/après, contre-épreuve). Toute assertion qui dépend de la paie reste NON PROUVÉE ; un banc vert sous bouchon ne prouve rien sur la paie.
