@@ -251,8 +251,13 @@ Coordination : session_016ocQJatBBaZirdExaWcnyL
   anschluss/bueroListen.js + lage.js sous concept:v2_buero_listen_1219 AUS ; banc PGlite 4/4 UTC+Berlin (rouge sans relais) ;
   voisins verts ; préexistants : keine-paie zweiterStand (A60), zeit bestaetigung/hooks.js (QUELLEN 87096688a2).
 
+- 19.12 ~03:20 UTC : ZEIT-DOUBLON+REVUE-145 PRÊT reprise/raccord-zeit-doublon-1219 @357d51b842 (essai be3f104c90 ; zeit 33/33,
+  audit-10-4 26/26, heute-zuerst-host 7/7, keine-paie : seul zweiterStand). VERDICTS-CLÉS PRÊT : bus d84f81076e
+  (einstellung/VERDICTS-CLES-RACCORD.md), banc reprise/raccord-verdicts-cles-1219 @95265d8b45 (16/16 UTC+Berlin) :
+  ALLUMER fix:planungspanel_1218, fix:zeit_berlin_ma_1218, netz:app_config_wache ; 0 CORRIGER ; NON lohn_seg, material_klassement ; 35 pas des clés.
+
 ## PRÉSENT
-- Aucun lot en cours : attente du prochain ordre COORD (vérification staging de n°25 par COORD).
+- Aucun lot en cours : attente du prochain ordre COORD (allumage des 3 clés par COORD).
 
 ## FUTUR
 - Si COORD le veut : accélérer le moteur (personal/motor konflikt/score/passt, ziel/loeser) pour la Lage gross < 2 s.
