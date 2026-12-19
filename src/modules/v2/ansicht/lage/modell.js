@@ -144,7 +144,7 @@ export function zeitleiste(verdikte = [], { jetzt = null, bis = null } = {}) {
 /** Le mode expert (10.7) : versions, règles appliquées, délais de lecture, objets ayant servi au calcul. */
 export function experte({ kopf = null, quellen = {}, verdikte = [], kopie = true, stand = "" } = {}) {
   const regeln = [
-    "« bereit » nur, wenn alle Pflichtquellen gelesen sind",
+    "„bereit“ nur, wenn alle Pflichtquellen gelesen sind",
     "Ein Team ist unteilbar: fehlt eine Funktion, ist das ganze Team verhindert",
     "Stunden werden einmal gezählt (Vereinigung der Zeitfenster)",
     "Jede Nacht wird einzeln geprüft",
