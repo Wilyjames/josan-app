@@ -1,4 +1,4 @@
-# Schalter `netz:stufen_1201` — Stufen 2 und 3 des Netz-Motors
+# `netz:stufen_1201` — Schalter `netz:stufen_1201` — Stufen 2 und 3 des Netz-Motors
 
 01.12.2026, M9. Migration `20261201001000_netz_motor_grund.sql` (`netz_motor_stufe`). Standard AUS.
 

@@ -16,3 +16,8 @@
   titre ni un melder. `v2Signale(…, { fakten })` les ajoute — aucun appelant ne les fournit encore (lot L1 de l'audit).
 
 Bancs : `src/modules/v2/propagation/__tests__/audit-1218.test.js`.
+
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+**Empfehlung: aus** — Noch kein Aufrufer liefert die Fakten (Lot L1 offen); allumage-pose-n 13.11 « Ne PAS allumer ». Neu prüfen, wenn L1 geliefert ist.
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
+- **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
