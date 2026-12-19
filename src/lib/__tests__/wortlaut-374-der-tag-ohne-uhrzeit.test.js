@@ -126,6 +126,8 @@ describe("④ l'écran ne pose plus d'heure, et l'ancienne condition a disparu",
     const gehe = (dir) => {
       for (const n of readdirSync(dir)) {
         const p = path.join(dir, n);
+        // Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ou stat ; seules les 2 exceptions exactes (pas de la paie) sont lues.
+        { const r = path.relative(process.cwd(), p).split(path.sep).join("/"); if (/lohn/i.test(r) && r !== "src/modules/ln/digitalOhneDokument.js" && r !== "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js") continue; }
         if (statSync(p).isDirectory()) { if (n !== "__tests__") gehe(p); continue; }
         // tagMarken.js est la maison de la condition : elle y vit, une fois.
         if (!/\.(js|jsx)$/.test(n) || n === "tagMarken.js") continue;
