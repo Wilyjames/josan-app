@@ -143,7 +143,10 @@ describe("clé concept:v2_wahrheit06_1219 AUS : app identique à l'octet, module
   });
   it("seul l'écran V2Tafel (déjà derrière ses deux clés) importe wahrheit06, et seulement via v2Wahrheit06An()", () => {
     const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !/\/modell\/wahrheit06(Schalter)?\.js$/.test(p));
-    expect(code.filter((p) => readFileSync(p, "utf8").includes("wahrheit06")).map((p) => relative(SRC, p)).sort())
+    // C2-PREUVES-REGISTRE-N (I98) : on cherche qui IMPORTE le module (statique, nu ou dynamique), pas le mot : pilot/plan.js cite
+    // seulement la clé « concept:v2_wahrheit06_1219 » dans sa liste (C2-ROUGES-BASE ef0ec17eb0) — ce n'est pas un import.
+    const IMPORTIERT = /(?:from\s+|import\s*\(?\s*)["'][^"']*\/wahrheit06(Schalter)?(\.js)?["']/;
+    expect(code.filter((p) => IMPORTIERT.test(readFileSync(p, "utf8"))).map((p) => relative(SRC, p)).sort())
       .toEqual(["modules/v2/ansicht/tafel/V2Tafel.jsx", "modules/v2/ansicht/tafel/tafelWelt.js"]);
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("tafelBild(quelle, { luecke })");
     expect(readFileSync(join(V2, "ansicht/tafel/V2Tafel.jsx"), "utf8")).toContain("const luecke = v2Wahrheit06An();");
