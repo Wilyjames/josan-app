@@ -54,7 +54,9 @@ pilot-173-174 17/17 · paie-garde-graphe 9/9 (P-46, B) · a23 9/9 (M2 bis) · pr
 | I157 → I156, A13 avec clé, M10 R25 | ouverts | compte 2 | — |
 | WIP sans numéro | mz-namen-rallumage 47c887900e (MZ), quellen-t4-lage 148ef6673c (QUELLEN), P-27 planspiel3-cles (PLANSPIEL-3) | — | PRÊT attendu |
 
-## E. Écartés (ne pas refaire)
+## E. Écartés (ne pas refaire) et corrections
 
 - **I150e/02 « Std. »** : ÉCARTÉ (COORD 06:42Z). Plan.jsx, MaPlan.jsx et Stunden.jsx importent lohn*/woche/maLohnSicht ; la paie est intouchable. Compte 2 ne le refait pas.
-- **P-71** V2Tafel datenWahl null : PAS de hotfix — V2Tafel.jsx n'existe pas dans la prod 1ec2cda549 (RACCORD 06:50Z) ; pose n seulement.
+- (correction COORD 06:47Z) **P-71** n'est PAS écarté : pas de hotfix (V2Tafel absent de la prod 1ec2cda549), il part dans l'essai pour la pose n — POSÉ 3dbc90b3c7 par B (essai aa60adad16), bancs tafel + datenwahl verts UTC.
+- **P-72** : réglé par l'organisation (COORD 06:50Z) — le hotfix posé sera reprise/hotfix-planspiel-1219 (PLANSPIEL, sur 1ec2cda549 avec 6e190c571a → 4ce58c5a4b → 39289e771c, générés par script) ; planspiel2-hotfix-final n'est qu'un banc.
+- **§13.4** : besoin d'une source réelle, aucune invention ; rien ne s'affiche (COORD 06:47Z).
