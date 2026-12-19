@@ -3,6 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { execSync } from "node:child_process";
 import {
   VOREINSTELLUNG, revisionVon, reihenBegrenzen, lastKontrolleEingestellt, lektionAnlegenEingestellt,
   nachtAbfahrtLektionEingestellt, lektionenFaellig, LEKTION_SIGNAL,
@@ -13,7 +14,7 @@ import { berlinMinuten, berlinTeile } from "../../kern/zeit.js";
 import { reinheit } from "../../kern/__tests__/reinheit.js";
 // PAIE (V2-RECETTE 19.12, ordre COORD) : git grep n'ouvre JAMAIS un fichier de paie — tout chemin contenant « lohn » (casse ignorée :
 // LohnAusgleichHinweis.jsx, app-audit-lohn-*) et les noms de PAIE_NAME sont exclus par pathspec, AVANT toute lecture.
-import { PAIE_NAME as __PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";
+const __PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|^src\/modules\/lohn\/|^src\/lib\/lohn|^src\/__tests__\/[^/]*lohn[^/]*\/|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;   // B (pose n, 19.12) : copie EXACTE de PAIE_NAME de C (d2-alt-spuren.mjs : /i, dossiers src/__tests__/*lohn*/), en ligne — vague 2 de gedaechtnis/reinheit (aucun import hors v2) ; _paieSpur.js est plus faible (casse, extensions)
 import { execFileSync as __execFile } from "node:child_process";
 const __OHNE_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/woche.js", ":(exclude,glob)**/vertretungQuelle.js", ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"];
 
@@ -101,10 +102,7 @@ describe("concept 15.2 — la fiche d'une leçon, eingestellt", () => {
 
 describe("concept 15.1 / 15.2 — clé AUS = app identique, fiche, pureté", () => {
   it("aucun fichier de l'app n'importe voreinstellung.js (clé AUS : rien ne change à l'octet)", () => {
-    // C3 K-ROUGES-ESSAI-B (19.12) : argv sans shell — un pathspec entre quotes ('…') n'était pas reconnu comme exclusion par la garde
-    // de paie (processus fils refusé) ; mêmes exclusions + celles de la règle PAIE COORD2 11:42Z (icase). Code 1 de git grep = aucun résultat.
-    const __PAIE_ICASE = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];
-    const treffer = (() => { try { return __execFile("git", ["grep", "-l", "voreinstellung", "--", "src", ...__OHNE_PAIE, ...__PAIE_ICASE], { cwd: RACINE, encoding: "utf8" }); } catch (e) { if (e && e.status === 1) return ""; throw e; } })()
+    const treffer = (() => { try { return __execFile("git", ["grep", "-l", "voreinstellung", "--", "src", ...__OHNE_PAIE], { cwd: RACINE, encoding: "utf8" }); } catch (e) { if (e.status === 1) return ""; throw e; } })()   // argv sans guillemets : la garde de C lit les pathspecs d'exclusion
       .split("\n").filter((f) => f && f.includes("gedaechtnis") && !f.includes("__tests__") && !f.endsWith("voreinstellung.js"));
     expect(treffer).toEqual([]);
   });

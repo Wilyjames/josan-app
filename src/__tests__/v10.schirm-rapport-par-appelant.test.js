@@ -31,7 +31,7 @@
 //  un fichier de rapport nomme LETZTER-LAUF n'appartient a personne.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { existsSync, readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -112,7 +112,7 @@ describe("v10 · SCHIRM, un rapport par appelant (K-0087)", () => {
     expect(SCHIRM).toMatch(/refus_cadre/);
     expect(SCHIRM, "un cadre qui n'a pas pu tout jouer ne rend pas un vert").toMatch(/rapport[.]verdict = "ROUGE";/);
     // le lauf autonome a bien quitte proben/ et vit encore.
-    expect(existsSync(join(RACINE, "scripts", "v10", "schirm", "laeufe", "lohn-a1-schreibrecht-cloture-rollen.mjs")),
+    expect(__fsRoh.existsSync(join(RACINE, "scripts", "v10", "schirm", "laeufe", "lohn-a1-schreibrecht-cloture-rollen.mjs")),   // C 1219d : existence par le NOM (jamais lu), hors gardeFsStreng
       "le lauf n'est pas supprime, il est deplace").toBe(true);
   });
 

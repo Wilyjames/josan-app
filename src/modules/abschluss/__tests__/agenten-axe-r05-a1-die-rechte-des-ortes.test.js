@@ -26,7 +26,7 @@ import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vites
 // Seule `Date` est figée : les minuteries restent réelles (mitWiederholung).
 beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
 afterAll(() => { vi.useRealTimers(); });
-import { readFileSync, readdirSync } from "node:fs";
+import __fsRoh from "node:fs"; import { gardeFsStreng } from "../../../../scripts/paie-garde.mjs"; const __paieFs = gardeFsStreng(__fsRoh); const { readFileSync, readdirSync } = __paieFs;   // PAIE (C 1219d) : PAIE_NAME /i || /(^|\/)lohn/i écartés par NOM avant toute lecture
 import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository, ABSCHLUSS_KEY } from "../repository.js";
