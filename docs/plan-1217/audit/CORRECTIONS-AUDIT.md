@@ -33,7 +33,7 @@ Règle : chaque correction derrière une clé AUS (AUS = octet), un banc sur le 
 | A27 | DOSSIER 17.4d | abweichungAnlegen (plan.js:233-243) accepte une correction sans rejeu | PLANSPIEL-3 | FAIT 1fcba352ae (pose n 76) |
 | A28 | DOSSIER T3-2 | 7 clés hors allumage : vergleich_1219, messen_1219, ecran_nutzen_1219, niveau4_1219, ecran_zeit_1219, k1_zweiter_1218, g7_vorpruefung_1218 | C (avec A19) | donné 00:57 |
 | A29 | DOSSIER 19.1d | « indivisible par défaut » (kern/vertrag.js:10) : TRANCHÉ COORD — la décision R-A (ADAPTATION ch.19) vaut ; pas une erreur ; ajouter le renvoi R-A dans le concept §19.1 | C (LANGUE) | donné 00:57 |
-| A30 | DOSSIER 19.2 | glossaire : Projektierung et Netz pointent faux ; glossaire affiché nulle part | RACCORD | file |
+| A30 | DOSSIER 19.2 | glossaire : Projektierung et Netz pointent faux ; glossaire affiché nulle part | DOSSIER | donné 01:14 |
 | A31 | DOSSIER | V2Pilot.jsx:42/126 sans befunde/uebergang/abweichungen/vergleich ; vergleichEcht sans appelant | PLANSPIEL-3 (avec A26) | file |
 | A32 | DOSSIER | K1 second responsable sans écran | RACCORD | file |
 | A33 | DOSSIER §18 | RECETTE.md R01-R60 pas rejouée sur pose n | RECETTE (après PRÊT pose m) | file |
