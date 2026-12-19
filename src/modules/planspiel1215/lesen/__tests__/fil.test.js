@@ -6,7 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
-import { lesenFil, filZeile, berlinZeit, DOMAENE_GEBAEUDE, GEBAEUDE } from "../fil.js";
+import { lesenFil, filZeile, berlinZeit, vonFuer, MARGE_MINUTEN, DOMAENE_GEBAEUDE, GEBAEUDE } from "../fil.js";
+import { regelLeserDirekt, regelPaie, regelUi } from "../../__tests__/planspiel-1215-garde/_regeln.js";
 import { BUERO, LEITUNG } from "../innen/_innen.js";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -165,6 +166,25 @@ describe("fil · l'heure de Berlin (UTC et Europe/Berlin donnent le même résul
   });
   it("heure illisible : ligne écartée, jamais inventée", () => {
     expect(lesenFil({ verlauf: [E({ id: "b1", ts: "pas une date" })] }, { profil: "chefin" }).anzahl).toBe(0);
+  });
+});
+
+// repris de C1 (audit 1218), demandé par V2 à la fusion : la marge de relecture et la garde H4 sur fil.js
+describe("fil · marge de relecture (C1)", () => {
+  it("vonFuer : dernier regard moins 2 min ; sans regard ou illisible → null (l'hôte lit le jour)", () => {
+    expect(MARGE_MINUTEN).toBe(2);
+    expect(vonFuer("2026-12-18T07:00:00Z")).toBe("2026-12-18T06:58:00.000Z");
+    expect(vonFuer("2027-03-28T01:01:00Z")).toBe("2027-03-28T00:59:00.000Z");   // à cheval sur le passage à l'heure d'été : en UTC, sans trou
+    expect(vonFuer(null)).toBeNull();
+    expect(vonFuer("x")).toBeNull();
+  });
+});
+describe("fil · garde H4", () => {
+  it("lecteur pur, sans paie ni écran (regelLeserDirekt, regelPaie, regelUi)", () => {
+    const d = "src/modules/planspiel1215/lesen/fil.js", src = fs.readFileSync(d, "utf8");
+    expect(regelLeserDirekt(d, src)).toEqual([]);
+    expect(regelPaie(d, src)).toEqual([]);
+    expect(regelUi(d, src)).toEqual([]);
   });
 });
 

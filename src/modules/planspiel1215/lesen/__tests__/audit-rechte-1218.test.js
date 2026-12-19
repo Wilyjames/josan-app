@@ -54,6 +54,9 @@ describe("C3 · droits des lecteurs PLANSPIEL-2", () => {
       expect(s, p).toContain("Anna Muster");
     }
   });
+  // Raison (changement par rapport à C1, « nom seulement pour la Leitung ») : l'ordre ⑥ du Chef (18.12 19:23, « le bureau doit voir
+  // le nom de tous les Mitarbeiter ») vaut aussi pour le fil ; une seule règle, namenRegel (_innen.js) : les 15 BUERO voient le nom,
+  // le Mitarbeiter voit « Du » pour lui-même, tout autre profil aucun nom.
   it("fil (lecteur E3 de V2) : ⑥ nom de l'auteur pour les 15 profils du bureau ; ⑦ Mitarbeiter sans nom d'autrui ; paie jamais", () => {
     const v = [{ id: "a", ts: "2026-12-18T07:00:00Z", domaene: "planung", aktion: "x", akteur: "Anna Muster", rolle: "chefin" },
       { id: "b", ts: "2026-12-18T07:00:00Z", domaene: "lohn", aktion: "lohn_freigabe", akteur: "Anna Muster" }];
