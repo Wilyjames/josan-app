@@ -136,7 +136,7 @@ export function karteEcht(stand, { heute, leser = null } = {}) {
   const l = laufHeute(stand, heute);
   const anzeige = new Map(liste(l.a.eingabe.ressourcen).map((x) => [x.id, (x.eigenschaften && x.eigenschaften.anzeige) || x.id]));
   // le même état que partout (anzeigeEcht : une source obligatoire non lue → « zu bestätigen », jamais « bereit »)
-  const zustand = new Map(l.r.verdikte.map((v) => [v.engagementId, anzeigeEcht(v, l.a, null, l).zustand]));
+  const zustand = new Map(l.r.verdikte.map((v) => [v.engagementId, (verdiktFuerLeser(anzeigeEcht(v, l.a, null, l), leser) || {}).zustand]));   // I160b (sicht-1218 ④) : la Karte passe le MÊME filtre que les Dienste (verdiktFuerLeser) ; refusé → « zu_bestaetigen »
   const fzVerdikte = l.g.fahrzeug && Array.isArray(l.g.fahrzeug.verdikte) ? l.g.fahrzeug.verdikte : [];
   const fzName = (id) => { const f = liste(l.welt.fahrzeug && l.welt.fahrzeug.fahrzeuge).find((x) => x.id === id); return txt(f && (f.kennzeichen || f.name)) || id; };
   const haeuser = Array.isArray(stand.unterkuenfte) ? stand.unterkuenfte : null;
