@@ -69,3 +69,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-19T11:48Z	c3/r4-signale-1219	64aced8c88	K-R4	C3	REFUS	20261219681900_v2_signal_kreislauf_1219.sql	concept:v2_signal_kreislauf_1219,v2:s1b	clé(s) sans fiche docs/schalter ; base e47cec2c41 (7 commits) ; sans fiche: v2:s1b
 2026-12-19T11:51Z	reprise/dossier-audit-2-1219	0e406d8329	DOSSIER	C2	CONTROLE-OK	-	-	base 96a863913d (1 commits)
 2026-12-19T11:51Z	reprise/terrain-lesen-ohne-schreiben-1219	bcd8c10738	TERRAIN	C2	CONTROLE-OK	-	fix:lesen_ohne_schreiben_1219	base 96a863913d (7 commits)
+2026-12-19T11:50Z	c3/oublis-outil-1219	75f3497637	K-VERIF	C3	CONTROLE-OK	-	-	base 64f9bcc6fa (3 commits)
+2026-12-19T11:50Z	c3/r55-ancres-1219	c0beb6bd91	K-RECETTE60	C3	CONTROLE-OK	-	-	base 2b0364e542 (1 commits)
+2026-12-19T11:51Z	c3/rouges-essai-b-1219	e3604650b8	K-ROUGES-B	C3	CONTROLE-OK	-	-	base 2b0364e542 (10 commits)
