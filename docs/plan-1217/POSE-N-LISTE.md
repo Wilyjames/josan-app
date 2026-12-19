@@ -126,3 +126,4 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 113 | raccord-json-chromium (greffon jsonAlsModul commun dans _chromium.js, banc json-als-modul) | b8cee05d40 | RACCORD | base 712e099b4b ; harnais seulement |
 | 114 | c2-audit12-gf (Arbeitsunfall/gesundheit → GF toujours, tout de suite ; terrain_alarm/nicht_verfuegbar avec chefin) | 9430a45e28 | compte 2 | base e19e77461b ; clé concept:v2_audit_12_1219 allumable après fusion ; alarm_vorrang a463b2d3c3 = DOUBLON, NE PAS fusionner |
 | 115 | quellen-rollen-a35ter (wache 13/13 : rueckRecht classé tor via zwilling_buero_profile, audit12 LEITUNG_OBEN/MANUELL reclassés après GF) | 4eba6d959b | QUELLEN | APRÈS #114 9430a45e28 ; contient rollen-rueck 12efe52691 ; d83bebe6a0 (a35bis) REMPLACÉE, ne pas poser |
+| 116 | dossier-lot6-bestaetigung (PUR_NAMENTLICH + hooks.js → quellen/bestaetigungVersion.js, contrôles étroits) | 663f9fb9b4 | DOSSIER | base 453bb89053 ; banc seul |
