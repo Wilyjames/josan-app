@@ -65,7 +65,7 @@ Pour B (pose n à blanc) : fusionner dans cet ordre ; un sha plus récent sur la
 | 57 | reprise/dossier-c2-patchs-n-1218 | 00702d4079 | DOSSIER | SQL 07 (595600, fix:ereignis_frist_vorwaerts_1219) + F50 garde bureau ; après 503600 |
 | 58 | (voir 30) | — | — | |
 | 59 | reprise/dossier-rouges-n-1218 | c4631e4c39 | DOSSIER | NACH_661000 +200000 ; SPAETER [503600] |
-| 60 | reprise/raccord-c2-patchs-js-1218 | 91c7ea6d83 (WIP) | RACCORD | patchs JS c2 ; union relecture-pose-m.test.js avec DOSSIER |
+| 60 | reprise/raccord-c2-patchs-js-1218 | eb79ee2b76 | RACCORD | patchs JS c2 ; union relecture-pose-m.test.js avec DOSSIER |
 | 61 | reprise/raccord-c2-patchs-js-03b-1218 | e3cd0ff9a9 | RACCORD | patch 03b sur f43 |
 | 62 | reprise/planspiel-v2-1218 | 563590a25b | PLANSPIEL | MONTAGES : Zentrale E6, Quartiere E5, tampons QUELLEN, catalogue 1217 ; contient planspiel2-d1 + quellen-montage |
 | 63 | reprise/c-vt2609-1218 | b213902078 | C | oracle vt2609 (aussi pose m) |
@@ -92,7 +92,7 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 80 | b-audit-a14-a21 (projets plafonnés à 2, clé concept:v2_projekte_deckel_1219 ; A21 documenté) | b6ba18d476 | B | |
 | 81 | b-a36-rueckgaengig (fiche vernetzung_rueckgaengig : Empfehlung an) | a7f4755872 | B | |
 | 82 | quellen-a39 (droit aux noms Planspiel = hatRecht ansicht.plan, clé fix:planspiel_namen_recht_1219) | 663250e52f | QUELLEN | |
-| 83 | quellen-a16-a20 (conclusions périmées invalidées ; détecteur de contradictions, clés fix:schluss_veraltet_1219 / fix:quellen_widerspruch_1219) | fd2eaef39e | QUELLEN | touche la garde zeit-audit13 du compte 2 (1 ligne) |
+| 83 | quellen-a16-a20 (conclusions périmées invalidées ; détecteur de contradictions, clés fix:schluss_veraltet_1219 / fix:quellen_widerspruch_1219) | 40ade67b36 (+A42 bandeau Widerspruch dans la Lage) | QUELLEN | touche la garde zeit-audit13 du compte 2 (1 ligne) |
 | 84 | c2-f55-reste (ETAT-CIBLE chat_ereignis_1219, g6 SANS_AUCH 503600) + patch besoins/f55/01 (signale.js, zone planspiel1215) | 2fd7bb83ec | compte 2 → B | règle A37(2) / 14.15 |
 | 85 | c2-a17-geld (1 seul fait auftrag, clé concept:v2_auftrag_ein_fakt_1219) | 6aa6923afe | compte 2 → B | A17 |
 | 86 | POSE-N-DELTA-C2 ⑤ c2-168-appelant (fiche neuberechnen_1219) | 1e0c4e75f3 | compte 2 → B | règle A37(1) ; dans le delta c2 que B prend |
