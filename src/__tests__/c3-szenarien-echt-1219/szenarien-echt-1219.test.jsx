@@ -1,0 +1,190 @@
+// ============================================================
+//  c3 · K-SZENARIEN-ECHT (19.12.2026) — l'entrée unique « Was willst du wissen? » sur la SEMAINE RÉELLE.
+//
+//  CE QUE LE BANC TIENT.
+//   ① la clé concept:v2_szenarien_echt_1219 : lue « an » seulement ;
+//   ② AUS à l'octet : V2Zwilling.jsx sans nos 2 lignes = le fichier de l'essai 95f36ee9b1 (empreinte sha256) ; le rendu
+//     de V2Szenarien est le même clé absente / « aus » / « AN », avec et sans les clés d'exercice (R3) ;
+//   ③ AN, clés d'exercice ÉTEINTES : la question métier d'abord, le bandeau « Simulation · keine Änderungen am
+//     Einsatzplan », les 4 questions ; aucune trace de l'Übung fictive ; plan non déposé → « Wochenplan: nicht gelesen » ;
+//   ④ le modèle sur l'état réel (monde de banc inventé _echtWelt.js) : « Jemand fällt aus » (moteur entfernen),
+//     « Ein Fahrzeug fällt weg » (verdicts réels vs copie), Fuhrpark absent → « nicht gelesen » ; aucun identifiant
+//     technique dans les textes ;
+//   ⑤ aucune écriture : l'état de l'app est gelé en profondeur et ressort identique ;
+//   ⑥ la source : aucun lookbehind, aucun px, aucun <select>, ni kriseWelt, ni supabase, ni clé d'exercice lue.
+// ============================================================
+import { describe, it, expect, beforeEach, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
+import { echtStand } from "../../modules/v2/anschluss/__tests__/_echtWelt.js";
+import { V2Szenarien } from "../../modules/v2/ansicht/zwilling/V2Zwilling.jsx";
+import { SzenarienEcht } from "../../modules/v2/ansicht/szenarienEcht/SzenarienEcht.jsx";
+import { V2_SZENARIEN_ECHT, v2SzenarienEchtAn } from "../../modules/v2/ansicht/szenarienEcht/schalter.js";
+import * as M from "../../modules/v2/ansicht/szenarienEcht/modell.js";
+
+const CLE = "concept:v2_szenarien_echt_1219";
+const ECHT = "concept:v2_echte_daten_1217";
+const R3 = "concept:v2_ecran_szenarien_1218";
+const H = "2026-12-15";
+const WURZEL = path.resolve(__dirname, "../../..");
+const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
+const FP = () => ({ fahrzeuge: [{ id: "F1", kennzeichen: "XX-1", status: "verfuegbar", sitze: 5 }],
+  zuordnungen: [{ id: "z1", fahrzeugId: "F1", mitarbeiterId: "e05", von: "2026-12-17", bis: "2026-12-17" }] });
+const TECHNISCH = /KW51-2026\||v2·|\bv2-[0-9a-f]{6}|\be0[1-6]\b|\bF1\b|\bz1\b|engagementId|ressourceId/;
+
+beforeEach(() => _readFromFuerBank(null));
+afterAll(() => _readFromFuerBank(null));
+
+describe("① la clé", () => {
+  it("son nom ; lue « an » seulement", () => {
+    expect(V2_SZENARIEN_ECHT).toBe(CLE);
+    for (const k of [null, {}, { [CLE]: "" }, { [CLE]: "aus" }, { [CLE]: "ein" }, { [CLE]: true }, { [CLE]: "AN" }]) {
+      _readFromFuerBank(k); expect(v2SzenarienEchtAn(), JSON.stringify(k)).toBe(false);
+    }
+    _readFromFuerBank({ [CLE]: "an" }); expect(v2SzenarienEchtAn()).toBe(true);
+  });
+});
+
+describe("② AUS à l'octet", () => {
+  it("V2Zwilling.jsx sans nos 2 lignes = le fichier de l'essai 95f36ee9b1", () => {
+    const s = lies("src/modules/v2/ansicht/zwilling/V2Zwilling.jsx");
+    const unsere = s.split("\n").filter((l) => l.includes("K-SZENARIEN-ECHT"));
+    expect(unsere).toHaveLength(2);
+    const ohne = s.split("\n").filter((l) => !l.includes("K-SZENARIEN-ECHT")).join("\n");
+    expect(ohne).not.toMatch(/SzenarienEcht|szenarienEcht/);
+    expect(crypto.createHash("sha256").update(ohne).digest("hex")).toBe("4254da21f57d7f3eb240e52e6929e9522076608b36870253dee78ec575a82d4b");
+  });
+  for (const basis of [{}, { [R3]: "an" }, { [ECHT]: "an" }, { [R3]: "an", [ECHT]: "an" }]) {
+    it(`V2Szenarien : même rendu clé absente / « aus » / « AN » (cartes ${JSON.stringify(basis)})`, () => {
+      _readFromFuerBank(basis);
+      const ref = renderToStaticMarkup(createElement(V2Szenarien, {}));
+      for (const v of ["aus", "AN", "ein"]) {
+        _readFromFuerBank({ ...basis, [CLE]: v });
+        const html = renderToStaticMarkup(createElement(V2Szenarien, {}));
+        expect(html).toBe(ref);
+        expect(html).not.toMatch(/data-v2-szenarien-echt/);
+      }
+      if (!basis[R3]) expect(ref).toBe("");   // R3 éteinte : V2Szenarien ne rendait rien, et ne rend toujours rien
+    });
+  }
+});
+
+describe("③ AN, clés d'exercice éteintes", () => {
+  it("la question métier d'abord, le bandeau, les 4 questions ; aucune Übung", () => {
+    _readFromFuerBank({ [CLE]: "an", [ECHT]: "an" });
+    const html = renderToStaticMarkup(createElement(SzenarienEcht, { stand: echtStand(), heute: H }));
+    expect(html).toContain("Was willst du wissen?");
+    expect(html).toContain("Simulation · keine Änderungen am Einsatzplan");
+    for (const f of M.FRAGEN) expect(html).toContain(`data-frage="${f.id}"`);
+    expect(html.indexOf("Was willst du wissen?")).toBeLessThan(html.indexOf("data-frage="));
+    const sichtbar = html.replace(/<style>[\s\S]*?<\/style>/g, "");   // le CSS commun porte un sélecteur [data-fiktiv] : seul le texte visible compte
+    expect(sichtbar).not.toMatch(/Übung|fiktiv|erfunden|kriseWelt/i);
+    expect(html).not.toMatch(TECHNISCH);
+    expect(html).not.toMatch(/<select/);
+  });
+  it("monté par V2Szenarien sous la clé, R3 ÉTEINTE", () => {
+    _readFromFuerBank({ [CLE]: "an" });
+    const html = renderToStaticMarkup(createElement(V2Szenarien, {}));
+    expect(html).toContain("data-v2-szenarien-echt");
+    expect(html).toContain("Wochenplan: nicht gelesen");   // aucun plan déposé : dit, jamais rempli
+  });
+  it("plan non déposé → « Wochenplan: nicht gelesen »", () => {
+    _readFromFuerBank({ [CLE]: "an" });
+    for (const st of [null, {}, { weeks: [] }]) {
+      expect(renderToStaticMarkup(createElement(SzenarienEcht, { stand: st, heute: H }))).toContain("Wochenplan: nicht gelesen");
+      expect(M.wocheLesen(st, { heute: H }).gelesen).toBe(false);
+    }
+  });
+});
+
+describe("④ le modèle sur l'état réel", () => {
+  beforeEach(() => _readFromFuerBank({ [ECHT]: "an" }));
+  it("les personnes de la semaine, par leur nom ; les sources non lues sont dites", () => {
+    const w = M.wocheLesen(echtStand(), { heute: H });
+    expect(w.gelesen).toBe(true);
+    expect(M.personenDerWoche(w).map((p) => p.name)).toEqual(["MA-01", "MA-02", "MA-03", "MA-04", "MA-05", "MA-06"]);
+    expect(M.nichtGelesen(w)).toEqual(["Mitarbeiter-Dokumente", "Schulungen"]);
+  });
+  it("« Jemand fällt aus » : Schichten touchées, ce qui manque, en mots", () => {
+    const w = M.wocheLesen(echtStand(), { heute: H });
+    const r = M.ausfall(w, "e01");
+    expect(r.name).toBe("MA-01");
+    expect(r.zeilen.map((z) => `${z.wo} · ${z.wann}`)).toEqual(["Nord · Mo 14.12., 22–6 Uhr", "Nord · Di 15.12., 22–6 Uhr", "Süd · Mo 14.12., 22–6 Uhr"]);
+    for (const z of r.zeilen) {
+      expect(z.zustand).toBe("nicht_moeglich");
+      expect(z.fehlt).toBe("1 × 100 SI, 1 × 150 SA");
+      expect(z.stunden).toMatch(/ Std\.$/);
+    }
+    expect(JSON.stringify({ ...r, zeilen: r.zeilen })).not.toMatch(TECHNISCH);
+    expect(M.ausfall(w, null)).toBeNull();
+    expect(M.ausfall({ gelesen: false }, "e01")).toBeNull();
+  });
+  it("le plan réel a une double affectation (MA-01, lundi) : le moteur ne peut pas replier → c'est DIT, avec la personne", () => {
+    const w = M.wocheLesen(echtStand(), { heute: H });
+    expect(M.doppelt(w)).toEqual(["MA-01 (Mo 14.12.)"]);
+    for (const k of ["e04", "e05", "e06"]) {
+      const r = M.ausfall(w, k);
+      expect(r.zeilen).toEqual([]);
+      expect(r.fehler).toBe("Im Plan ist jemand doppelt eingeteilt (MA-01 (Mo 14.12.)). Erst wenn das geklärt ist, kann die Simulation hier rechnen.");
+    }
+  });
+  it("contre-épreuve : sans la double affectation, les six se calculent", () => {
+    const st = echtStand(); st.weeks[0].blocks[1].pers[0].perDay[0] = { funktion: "SIPO", gemeldet: "MA-04", maId: "e04" }; st.week = st.weeks[0];
+    const w = M.wocheLesen(st, { heute: H });
+    expect(M.doppelt(w)).toEqual([]);
+    for (const p of M.personenDerWoche(w)) expect(M.ausfall(w, p.schluessel).fehler, p.name).toBeUndefined();
+  });
+  it("« Ein Fahrzeug fällt weg » : seule la Schicht qui en dépend se dégrade", () => {
+    const st = echtStand({ fuhrpark: FP() });
+    expect(M.fahrzeugeLesen(st)).toEqual({ gelesen: true, fahrzeuge: [{ schluessel: "F1", name: "XX-1" }] });
+    const r = M.fahrzeugWeg(st, "F1", { heute: H });
+    expect(r.name).toBe("XX-1");
+    expect(r.zeilen).toEqual([{ wo: "West", wann: "Do 17.12., 8–16:30 Uhr", vorher: "zu bestätigen", nachher: "nicht möglich", zustand: "nicht_moeglich" }]);
+    expect(JSON.stringify(r)).not.toMatch(TECHNISCH);
+    expect(M.fahrzeugWeg(st, "F9", { heute: H })).toBeNull();
+  });
+  it("Fuhrpark non lu → « nicht gelesen », jamais une liste vide inventée", () => {
+    _readFromFuerBank({ [CLE]: "an", [ECHT]: "an" });
+    expect(M.fahrzeugeLesen(echtStand())).toEqual({ gelesen: false, fahrzeuge: [] });
+    expect(M.fahrzeugWeg(echtStand(), "F1", { heute: H })).toBeNull();
+  });
+  it("une fonction se dit par son sigle", () => {
+    expect(M.funktionText("100")).toBe("100 SI");
+    expect(M.funktionText("150")).toBe("150 SA");
+    expect(M.funktionText("")).toBe("Funktion ohne Namen");
+  });
+});
+
+describe("⑤ aucune écriture", () => {
+  const gel = (o) => { if (o && typeof o === "object" && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) gel(v); } return o; };
+  it("l'état de l'app, gelé en profondeur, ressort identique", () => {
+    _readFromFuerBank({ [CLE]: "an", [ECHT]: "an" });
+    const st = gel(echtStand({ fuhrpark: FP() }));
+    const vor = JSON.stringify(st);
+    const w = M.wocheLesen(st, { heute: H });
+    for (const p of M.personenDerWoche(w)) M.ausfall(w, p.schluessel);
+    M.fahrzeugWeg(st, "F1", { heute: H });
+    renderToStaticMarkup(createElement(SzenarienEcht, { stand: st, heute: H }));
+    expect(JSON.stringify(st)).toBe(vor);
+  });
+});
+
+describe("⑥ la source", () => {
+  const D = "src/modules/v2/ansicht/szenarienEcht";
+  const dateien = fs.readdirSync(path.join(WURZEL, D)).filter((n) => /\.(jsx?|mjs)$/.test(n) && !/lohn/i.test(n));
+  it("trois fichiers, sans lookbehind, sans px, sans <select>, sans kriseWelt ni supabase, sans clé d'exercice", () => {
+    expect(dateien.sort()).toEqual(["SzenarienEcht.jsx", "modell.js", "schalter.js"]);
+    for (const n of dateien) {
+      const s = lies(`${D}/${n}`);
+      const code = s.split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+      expect(code.includes("(?<!") || code.includes("(?<="), n).toBe(false);
+      expect(code, n).not.toMatch(/\b(?:[2-9]|\d\d+)px\b/);
+      expect(code, n).not.toMatch(/<select/);
+      expect(code, n).not.toMatch(/kriseWelt|supabase|lohn|v2_ecran_szenarien_1218|v2_modi/i);
+    }
+  });
+});
