@@ -314,7 +314,7 @@ describe("pureté, paie, AUS", () => {
   it("AUS = l'app identique : hors src/modules/v2, seuls les hôtes nommés importent v2, chacun ses cibles", () => {
     const treffer = [];
     const rel = (x) => x.slice(WURZEL.length + 1).split("\\").join("/");
-    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
+    const lauf = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (/(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(p) || /(^|\/)lohn/i.test(p)) continue; /* PAIE (COORD2, 19.12) : nom écarté AVANT lecture */ if (p === V2 || p.startsWith(V2 + "/") || p.startsWith(V2 + "\\")) continue;
       if (statSync(p).isDirectory()) { if (f !== "node_modules" && f !== "__tests__") lauf(p); continue; }
       if (!/\.(jsx?|mjs)$/.test(f) || /\.test\./.test(f)) continue;
       for (const m of readFileSync(p, "utf8").matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)) {

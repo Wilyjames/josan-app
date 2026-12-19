@@ -91,7 +91,10 @@ describe("③ un filtre d'affichage ne libère rien (16.7)", () => {
 
 describe("④ registre des consommateurs et gardes", () => {
   const R = join(process.cwd(), "src");
-  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
+  // PAIE (consigne COORD2, 19.12) : parcours de src → le nom de paie écarté AVANT toute lecture (PAIE_NAME /i || /(^|\/)lohn/i)
+  const PAIE_NAME = /(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i;
+  const paie = (p) => PAIE_NAME.test(p) || /(^|\/)lohn/i.test(p);
+  const dateien = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); if (paie(p)) return []; return statSync(p).isDirectory() ? (n === "__tests__" || n === "node_modules" ? [] : dateien(p)) : /\.(jsx?|mjs)$/.test(n) ? [p] : []; });
   // Exceptions NOMMÉES : un lecteur pur qui importe une aide pure de v2 sans lire le modèle V2 (même liste que zeit.test V2_HOSTS).
   //  · planspiel1215/lesen/quartiere.js → v2/kern/zeit.js : berlinTeile seul (jour et heure de Berlin) ; aucun modèle V2 lu.
   const PUR_NAMENTLICH = Object.freeze({ "/modules/planspiel1215/lesen/quartiere.js": "kern", "/modules/bestaetigung/repository.js": "kern" });   // I161b (19.12) : repository.js DÉPOSE « porte de confirmation chargée » dans kern/appTor.js (porte sans import, aucune lecture de V2)

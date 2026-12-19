@@ -141,6 +141,7 @@ describe("§18.3 · expérience et droits", () => {
     const treffer = [];
     const lauf = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) {
       const p = join(d, e.name);
+      if (/(^|\/)lohn[^/]*$|(^|\/)lohnsaetze[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)src\/lib\/lohn|(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$/i.test(p) || /(^|\/)lohn/i.test(p)) continue;   // PAIE (COORD2, 19.12) : nom de paie écarté AVANT lecture
       if (e.isDirectory()) { if (!["node_modules", "v2", "__tests__"].includes(e.name)) lauf(p); }
       else if (/\.(jsx?|mjs)$/.test(e.name) && /from\s+["'][^"']*\/v2\/(kern|ressourcen|propagation|recette)/.test(readFileSync(p, "utf8"))) treffer.push(p);
     } };

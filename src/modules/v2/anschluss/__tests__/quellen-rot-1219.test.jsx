@@ -103,6 +103,6 @@ describe("écriture officielle des fonctions", () => {
     const teams = echteVerdikte(echtStand(), { heute: "2026-12-18" }).map((v) => v.team).filter(Boolean);
     expect(teams.length).toBeGreaterThan(0);
     for (const t of teams) expect(t).toMatch(/^Team \d{3} [A-ZÄÖÜ]{2,}( \+ \d{3} [A-ZÄÖÜ]{2,})*$/);
-    expect(readFileSync(new URL("../EchtAnsicht.jsx", import.meta.url), "utf8")).toContain("{funktionsLabel(p.funktion)} · {p.wer || tt(\"offen\")}");
+    expect(readFileSync(new URL("../EchtAnsicht.jsx", import.meta.url), "utf8")).toContain("{funktionR2(p.funktion)} · {p.wer || tt(\"offen\")}");   // SELBST (19.12) : funktionR2 = funktionsLabel pour un code du catalogue, « eine Funktion » sinon (banc selbst-technisch-1219)
   });
 });
