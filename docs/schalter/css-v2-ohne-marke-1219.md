@@ -40,10 +40,12 @@ ou Nachträge.
 AN ; contre-épreuves) et `src/modules/v2/ansicht/__tests__/ohne-marke-portee-1219-chromium.test.js` (Chromium : plus de
 marque, plus de pointillé, espacement mesuré identique).
 
-**Usages de `NeuMarke`** (tous traités par le même point, aucun écran modifié) : EchtAnsicht ×5, Fortschritt, V2Dossier,
-V2Krise ×3, V2LageKopf, V2Selbst, V2Vergleich, V2WochenplanBand, V2Ergebniskontrolle, Krise1640 ×2, KriseBelastung,
-KriseChronik, V2LageVoll, LibellZeile, V2MeinZwilling, SelbstFaelle, V2StadtSchicht, V2TerrainLeitung, V2TerrainMa,
-V2Ueberwachung, V2Zwilling ×4, kriseFinition.
+**Usages de `NeuMarke`** : tous traités par le même point, aucun écran modifié. La liste n'est PAS figée : le banc ④ la calcule
+(noms par `git ls-files -- src <pathspec>`, puis lecture du code) — les seuls fichiers qui parlent de la clé sont `Teile.jsx`,
+`ohneMarke1219.js` et les bancs ; un fichier de plus qui lit la clé rend le banc ROUGE (contre-épreuve).
 
-**Hinweis (Fiche-Index / Manifest)** : `fichenIndex.json` und `schalterManifest.json` sind in diesem Lot NICHT regeneriert ; sie
-werden später mit den Scripten von C neu erzeugt.
+**Ordre** : la règle de `ohneDazu()` a le même sélecteur que la règle D1+D2 de `css:v2_feinschliff_1219` ; la dernière gagne, donc
+`ohneDazu()` reste APRÈS `feinDazu()` dans `V2Stil` (le banc ⑤ de K-CSS le vérifie, avec contre-épreuve « ordre inversé → rouge »).
+
+**Hinweis (Fiche-Index / Manifest)** : `fichenIndex.json` a reçu la clé à la main (+1 clé, comme `css:v2_feinschliff_1219`) ;
+`schalterManifest.json` n'est PAS régénéré dans ce lot : il le sera avec les scripts de C.
