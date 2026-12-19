@@ -14,7 +14,7 @@
 //  Filet : un refus 42501 d'une porte est retenu pour la session (même porte, mêmes arguments) : elle n'est plus rappelée.
 //  Ce qui est rendu à la place d'un appel : { fehler: true, code: "FREIGABE", nichtFreigegeben: true } → « Nicht freigegeben ».
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // A61 (DOSSIER) : le lecteur PUR de la même carte read_from (backendFlag le pose), plus le magasin
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { BUERO_PROFILE } from "./stand.js";
 
