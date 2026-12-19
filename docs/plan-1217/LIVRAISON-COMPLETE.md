@@ -318,6 +318,35 @@ Livraison des restes : **reprise/raccord-z1-docs-bancs-1219 @80fd4872af** (docs 
 | reprise/c2-seul-pglite-berlin-1219 | 490972f2b7 | **EN COURS (I131)** — heure d'été PGlite |
 | reprise/c2-rouges-tete-2-1219 | 6642f95cc1 | **EN COURS (I128)** |
 
+### A-anciennes · reprise/* 12–16.12 + m3/dok/ultra/coord SANS-VERDICT (oublis-1219-0305) — V2-RACCORD, essai 82b71f3272
+Méthode : `git merge-tree` dans l'essai, puis chaque ligne ajoutée cherchée dans l'essai (historique lu pour les absentes).
+Livraison des restes (docs et outils, 0 fichier produit) : **reprise/raccord-anciens-docs-1219 @765d260e4b**.
+
+| branche | sha | verdict | preuve |
+|---|---|---|---|
+| reprise/planspiel-maquette-1215 | b9ff2007fb | REMPLACÉE PAR f147038c51 | les sources dont app-bauen a besoin sont rapatriées (gen identique à l'octet) ; le reste = l'atelier de la maquette (inventaire, réglages einstellungen-1..3, html publié, prod-patches, audits, ~100 000 lignes), non livré, la branche en reste l'archive |
+| reprise/l-1215 | c78e47779d | DÉJÀ DEDANS | migrations 121000/121100 dans l'essai ; restent 12 lignes de listes de bancs, mises à jour depuis |
+| reprise/tel-premium-t1-1215 · reprise/telefon-premium-t1-1215 | 8033465226 | DÉJÀ DEDANS | 1 ligne (sha) du rapport T1 |
+| reprise/tel-premium-t2-1215 · reprise/telefon-premium-t2-1215 | 16c6df195a | DÉJÀ DEDANS | 1 ligne (sha) du rapport T2 |
+| reprise/tel-premium-t3-1215 | 857a1ae4bb | REMPLACÉE PAR 7f393936dd | hotfix:lv_huelle_gemessen_1215 refait sur la prod (reprise/hotfix-lv-huelle-1216, bancs lv-huelle-1216) |
+| reprise/telefon-premium-lv-1215 | 1f141b8929 | REMPLACÉE PAR 7f393936dd | idem |
+| reprise/planspiel-contrat-1215 | b09d041c6e | DOCS SEUL → LIVRER | INTEGRATION, SOURCES, konzept 1–5 → raccord-anciens-docs-1219 |
+| reprise/planspiel-o7-fiche-1215 | d0c0d5edb8 | DOCS SEUL → LIVRER | rapport O7 complété (banc H1 6/6) |
+| reprise/planspiel-o11-pruefung-1215 | e231256c28 | DOCS SEUL → LIVRER | rapport O11 |
+| reprise/fix-vitesse-2-1216 | b1f1d5748e | DOCS SEUL → LIVRER | note d'arrêt du lot (rien fait) |
+| reprise/pose-1216-c | 02bb76aa1f | DÉJÀ DEDANS | seuls écarts : fichenIndex/schalterManifest (générés) |
+| reprise/hotfix-planspiel-reiter-1216 | 61ed12d12d | DOCS SEUL → LIVRER | fin du RAPPORT design-1216 (la version de l'essai y est entière) |
+| reprise/fix-audits-1216 | f95b760a51 | DOCS SEUL → LIVRER | 5 missions FIX-* (docs/fix-1216) |
+| reprise/lecture-integrale-1216 | a68592c0bf | DÉJÀ DEDANS | 0 écart |
+| reprise/sync-autre-compte | 5cc2fc4817 | DOCS SEUL → LIVRER | docs/sync/SYNC-AUTRE-COMPTE.md |
+| m3/ln-alt-entwuerfe-archiv-1212 | 9e5b163b71 | LIVRER (outil de données) | option --auch-mit-vorgeschichte, fusion propre avec la version de l'essai ; banc 11/11 |
+| m3/zwilling-konzept-1213 | cbc2c5caef | DOCS SEUL → LIVRER | dossier ZWILLING-1213 (concept, PDF, outils ; noms de variables seulement, aucune valeur) |
+| m3/offenbach-baustellen-1211 | 457d00770c | LIVRER (outils de données) | offenbach-projekte-anlegen, kunde-infrago-fusion, ln-mail-test-setup + 7 bancs PGlite 51/51 ; eventlog-direkt-garde 16/16 |
+| dok/geld-nie-1215 | 723b51269b | DÉJÀ DEDANS | 0 écart |
+| dok/projektdoku-1214 | 0b8693e6a6 | DÉJÀ DEDANS | squash 4f8773cc18 ; 14 lignes d'écart = correctif garde (projekt_doku_garde) et hunk ProjekteBereich non appliqué exprès (message de 4f8773cc18) |
+| ultra/uploads-zwilling-1214 | c1fad9f155 | DÉJÀ DEDANS | 20261214200000_zwilling_uploads_verbunden dans l'essai ; 3 lignes de listes de bancs |
+| coord/bus-1111 | b6a3902284 | DOCS — RIEN À LIVRER | ancien bus de coordination (histoire séparée, 68 785 commits) ; le bus courant est reprise/plan-1217 |
+
 ## B. Clés lues par le code de PROD (cff1236f3d) et encore AUS en prod — 127 (relevé 02:20)
 Règle : chaque clé est allumée en STAGING puis en PROD par COORD **après** une vérification CSS/rendu de son écran
 (360/390/414/1280 × clair/sombre, profils chefin/master/teamleiter/einsatzleiter/verwaltung + un MA : 0 débordement horizontal,
