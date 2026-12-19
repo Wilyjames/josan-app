@@ -1,0 +1,68 @@
+diff --git a/scripts/demo/namen-ersetzen.mjs b/scripts/demo/namen-ersetzen.mjs
+index 112295a7e9..db391ede11 100644
+--- a/scripts/demo/namen-ersetzen.mjs
++++ b/scripts/demo/namen-ersetzen.mjs
+@@ -23,6 +23,7 @@
+ //    node scripts/demo/namen-ersetzen.mjs --pruefen  → compte seulement (code 1 s'il en reste)
+ // ============================================================
+ import fs from "node:fs";
++import { istPaie } from "../lib/paie-pfad.mjs";   // I154j
+ import path from "node:path";
+ import process from "node:process";
+ import { fileURLToPath } from "node:url";
+@@ -74,6 +75,7 @@ function dateien(dir, out = []) {
+     // réécrire ici serait défait au tour suivant, et fausserait le registre.
+     if (e.name === "node_modules" || (e.name === "diagnose" && dir === SRC)) continue;
+     const p = path.join(dir, e.name);
++    if (istPaie(p)) continue;   // I154j : la paie n'est ni lue ni réécrite
+     if (e.isDirectory()) dateien(p, out);
+     else if (/\.(js|jsx|mjs|json|css|md|txt)$/.test(e.name)) out.push(p);
+   }
+diff --git a/scripts/lib/paie-pfad.mjs b/scripts/lib/paie-pfad.mjs
+new file mode 100644
+index 0000000000..b7c244e597
+--- /dev/null
++++ b/scripts/lib/paie-pfad.mjs
+@@ -0,0 +1,6 @@
++// La liste des chemins de PAIE (règles du compte 2 ; même liste que I154h). Un outil saute un tel chemin AVANT toute
++// lecture : il ne l'ouvre pas, ne le parcourt pas, ne le réécrit pas. Chemin relatif ou absolu, séparateur / ou \.
++// lohn*, lohnsaetze*, src/lib/lohn*, src/modules/lohn/**, AbwesenheitenView.jsx, src/lib/woche.js, vertretungQuelle.js,
++// lohnPruefung.js, src/modules/zeitbefund/maLohnSicht.js, docs/schalter/lohn-*. (I154j, 19.12.2026)
++export const PAIE_PFAD = /(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)src\/lib\/woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|(^|\/)docs\/schalter\/lohn-[^/]*$/i;
++export const istPaie = (p) => PAIE_PFAD.test(String(p).split("\\").join("/"));
+diff --git a/scripts/localize-dates.cjs b/scripts/localize-dates.cjs
+index e8e0607b97..9d78774e3d 100644
+--- a/scripts/localize-dates.cjs
++++ b/scripts/localize-dates.cjs
+@@ -2,7 +2,10 @@ const fs=require("fs");
+ const path=require("path");
+ const ROOT=path.resolve(__dirname,"..");
+ const SRC=path.join(ROOT,"src");
+-function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?files(p):/\.(js|jsx)$/.test(e.name)?[p]:[];});}
++// I154j : la paie n'est ni lue ni réécrite (même liste que scripts/lib/paie-pfad.mjs).
++const PAIE_PFAD=/(^|\/)lohn[^/]*$|(^|\/)src\/lib\/lohn[^/]*$|(^|\/)src\/modules\/lohn(\/|$)|(^|\/)AbwesenheitenView\.jsx$|(^|\/)src\/lib\/woche\.js$|(^|\/)vertretungQuelle\.js$|(^|\/)lohnPruefung\.js$|(^|\/)maLohnSicht\.js$|(^|\/)docs\/schalter\/lohn-[^/]*$/i;
++const istPaie=(p)=>PAIE_PFAD.test(p.split(path.sep).join("/"));
++function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);if(istPaie(p))return[];return e.isDirectory()?files(p):/\.(js|jsx)$/.test(e.name)?[p]:[];});}
+ let changed=[];
+ for(const file of files(SRC)){
+   if(file.endsWith(`${path.sep}i18n.js`))continue;
+diff --git a/scripts/noms-ersetzen.mjs b/scripts/noms-ersetzen.mjs
+index bc6550c6f5..2cdc1ffe9b 100644
+--- a/scripts/noms-ersetzen.mjs
++++ b/scripts/noms-ersetzen.mjs
+@@ -53,6 +53,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { execFileSync } from "node:child_process";
++import { PAIE_PFAD } from "./lib/paie-pfad.mjs";
+ 
+ // RÈGLES PERMANENTES (M2, 12.11 13:22Z) : ces fichiers ne se réécrivent JAMAIS, quel que soit --bereich.
+ // Les nommer dans --bereich est un REFUS (code 2), pas un contournement.
+@@ -62,6 +63,7 @@ export const IMMER_AUSSER = Object.freeze([
+   /(^|\/)ORAKEL-[^/]*\.json$/,               // oracles
+   /(^|\/)WELT-DUMP\.json$/,                  // dump du monde
+   /BEWEIS/, /drehbuch/i, /JOURS-BANC/, /JOUBAR/,   // preuves, scénarios, journaux de banc (gate-sweep compris)
++  PAIE_PFAD,                                 // I154j : la paie ne se lit ni ne se réécrit
+ ]);
+ export const istAusgeschlossen = (f) => IMMER_AUSSER.some((r) => r.test(f));
+ const BINAER = /\.(png|jpe?g|gif|webp|ico|pdf|zip|gz|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|ogg|sqlite|db|wasm|bin)$/i;
