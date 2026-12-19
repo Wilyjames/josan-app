@@ -24,7 +24,7 @@ import { chromiumOeffnen, buendeln } from "../../../../__tests__/mod-gemeinsam-1
 import { NAMEN as KRISE_NAMEN } from "./_c2-recette-an-namen.js";
 
 // ── 1. La carte : TOUTES les clés c2 du compte 2 (fiches docs/schalter/*-1219.md) + prérequis ──────────────────────
-const C2_FICHEN = execSync("git ls-files docs/schalter", { encoding: "utf8" }).split("\n").filter((f) => /-1219\.md$/.test(f));
+const C2_FICHEN = execSync("git ls-files docs/schalter", { encoding: "utf8" }).split("\n").filter((f) => !/(^|\/)lohn[^/]*$/i.test(f) && /-1219\.md$/.test(f));   // I157e (C1 07:44Z, PAIE_NAME) : une fiche de paie (lohn-*) est écartée par son nom, jamais lue ni nommée
 export const C2_SCHLUESSEL = C2_FICHEN.map((f) => {
   const n = f.replace(/^docs\/schalter\//, "").replace(/\.md$/, "");
   // I107 c) : la pose n porte aussi des fiches « fix- », « perf- » (et « hotfix- ») en -1219 : leur clé est allumée comme les

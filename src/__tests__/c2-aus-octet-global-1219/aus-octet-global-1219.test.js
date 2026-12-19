@@ -57,7 +57,7 @@ const ZUGANG_ALLE = ["chiffres_1219", "ecran_dossier_1217", "ecran_krise_1217", 
   "inverse_1219", "krise_voll_1218", "libellen_1218", "messen_1219", "niveau4_1219", "pilot_1219", "ressourcen_1219", "selbst_faelle_1217", "warum_1218"];
 
 // Fichiers de paie : JAMAIS lus, même pour y chercher une clé.
-const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/;
+const LOHN = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js|maLohnSicht\.js)$|\/modules\/lohn\/|\/lib\/lohn/i;   // I157e : /i — comme PAIE_REGEL (LohnAusgleichHinweis.jsx était lu)
 
 /** Toutes les clés c2 lues par src/ (hors tests, hors paie), triées. */
 export function c2Schluessel() {
@@ -66,7 +66,7 @@ export function c2Schluessel() {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       const rel = path.relative(WURZEL, p).split(path.sep).join("/");
-      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") gehen(p); continue; }
+      if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules" && !LOHN.test(rel + "/")) gehen(p); continue; }   // I157e (PAIE_NAME) : un dossier de paie (src/modules/lohn) n'est pas même parcouru
       if (!/\.(m?js|jsx)$/.test(e.name) || /\.test\./.test(e.name) || LOHN.test(rel)) continue;
       for (const m of fs.readFileSync(p, "utf8").matchAll(/concept:v2_[a-z0-9_]*[a-z0-9]/g)) s.add(m[0]);
     }
