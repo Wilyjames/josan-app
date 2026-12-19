@@ -92,6 +92,34 @@ def dernier_verdict(lignes_sha):
     return max(enumerate(lignes_sha), key=lambda t: (heure_ligne(t[1]), t[0]))[1]
 
 
+# Ordre COORD2 n°14 (A5, 19.12) : plus de « git cherry » (son patch-id porte sur le diff ENTIER, paie comprise). « Contenu déjà
+# dans l'essai » = tous les fichiers que la branche change depuis sa base commune avec l'essai, HORS PAIE (pathspec 12:06Z),
+# sont identiques dans l'essai (git diff --quiet compare des blobs, aucun contenu n'est lu ici). n = commits hors essai (rev-list).
+PATHSPEC_PAIE = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"]
+
+
+def _patch_ids(*revs):
+    """{patch-id: commit} des commits (hors fusions) de revs, patch-id calculé sur le diff LIMITÉ à la pathspec de paie
+    (git log -p -- <pathspec> | git patch-id --stable) : un commit qui ne touche que la paie n'a pas d'empreinte."""
+    log = subprocess.run(["git", "log", "--no-merges", "-p", "--format=commit %H", *revs, "--", ".", *PATHSPEC_PAIE],
+                         capture_output=True, text=True, errors="replace")
+    pid = subprocess.run(["git", "patch-id", "--stable"], input=log.stdout, capture_output=True, text=True).stdout
+    return {l.split()[0]: l.split()[1] for l in pid.split("\n") if len(l.split()) == 2}
+
+
+_ESSAI_PIDS = None
+
+
+def hors_essai(sha):
+    """(n commits de la branche dont l'empreinte hors paie n'est pas dans l'essai, contenu absent ?) — même sens que
+    « git cherry » (+), sans jamais calculer d'empreinte sur le diff entier."""
+    global _ESSAI_PIDS
+    if _ESSAI_PIDS is None:
+        _ESSAI_PIDS = set(_patch_ids("--since=2026-12-01", ESSAI))
+    n = sum(1 for p in _patch_ids(f"{ESSAI}..{sha}") if p not in _ESSAI_PIDS)
+    return n, n > 0
+
+
 # ---------- A. BRANCHES ----------
 seuil = int(datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc).timestamp())
 refs = git("for-each-ref", "--format=%(refname:short) %(objectname) %(committerdate:unix)", "refs/remotes/origin/").split("\n")
@@ -105,9 +133,9 @@ for l in refs:
         continue
     if ok("merge-base", "--is-ancestor", sha, PROD) or ok("merge-base", "--is-ancestor", sha, ESSAI):
         continue
-    n = sum(1 for x in git("cherry", ESSAI, sha).split("\n") if x.startswith("+"))
-    if n == 0:
-        continue  # contenu déjà dans l'essai (patch-id identique)
+    n, absent = hors_essai(sha)
+    if not absent:
+        continue  # contenu (hors paie) déjà dans l'essai : fichiers identiques
     court = b.replace("reprise/", "")
     lignes = [x for x in reglignes if court in x]
     s10 = sha[:10]
@@ -132,7 +160,7 @@ for s in sorted(pret_shas):
         continue
     if ok("merge-base", "--is-ancestor", s, PROD) or ok("merge-base", "--is-ancestor", s, ESSAI):
         continue
-    if not [x for x in git("cherry", ESSAI, s).split("\n") if x.startswith("+")]:
+    if not hors_essai(s)[1]:
         continue
     # remplacé par une branche plus récente qui le contient et a un verdict ? on le signale quand même, avec son sujet
     pret_non_pose.append(f"{s} {git('log', '-1', '--format=%s', s).strip()[:100]}")
