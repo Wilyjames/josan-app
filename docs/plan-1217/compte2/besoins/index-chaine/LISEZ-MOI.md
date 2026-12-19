@@ -88,3 +88,26 @@ zyklus 10/10. Build factice sur la chaîne : 167 assets, 0 hôte réel (`bank.su
 - **ecrans-172-1217** est rouge sur 18ee6e1b94 (24/25) : `v2/ansicht/krise/V2Krise.jsx:15` contient « supabase » (A61, C1,
   8b4de4a5f9 / 85e604e10d) et tombe dans la garde « aucun import supabase ni paie ». Zone interdite (krise) : rien n'est proposé ici.
 - **keine-paie** : `ansicht/zweiter/zweiterStand.js`, préexistant, pris par C1.
+
+## 7. Suite (demandes de la coordination 03:21 et 03:32) — tête du jour 87de432854
+
+**rouges-pose-n/01 après `c2-int-montages-1219` @7cd71a8bd9 : NE PASSE PAS tel quel.** La branche montages change la ligne
+juste au-dessus dans `maxalter-band-1219.test.js` (le `toMatch` de quellenZeit passe par `useMemo`) : le contexte du patch ne
+colle plus. **Refait par-dessus** : `rpn-01-apres-montages.patch` (même ligne 84 → 100). Sur tête + montages : sans le patch
+3/4, avec 4/4, en UTC et en Berlin. Ordre : montages, puis rpn-01m (rpn-01 reste la version « sans montages »).
+
+**Nouveaux patchs, essayés au-dessus de la chaîne (arbre 18ee6e1b94 + §1)** : af-03, af-04 → af-04a → nt-01b, rt2-01, aa-01 posés ;
+lg2-01 en `--3way` ; nt-01 et af-04b en conflit, c'est voulu : ce sont les variantes « sans la chaîne ».
+- **aa-01** demande la fusion de `c2-seul-appelants-a-1219b`, qui embarque zeitband : même conflit ⑥ dans zeit-audit13, même
+  résolution que `rt-02-zeitband-fusion.diff`. Ensuite lot5-signale-assistent 17/17, lot6 10/10, zeit-audit13 10/10.
+- **ae-01 × af-01** : même branchement (`signaleNachAudit12` dans `signale.js`). Prendre l'un **ou** l'autre. Avec af-01, poser
+  aussi `ae-01-banc-seul.patch`, sinon audit12-1219 reste à 15/16 ; avec lui, 16/16 en UTC et en Berlin.
+- af-03 : besoin-i120b-dossier-verlauf 7/7, chromium 2/2. af-04 : erinnerung-version-506301-pglite 11/11.
+
+**Sur 87de432854**, C1 a déjà posé 540000 dans NACH et dans SANS_AUCH (fusion 156t) : **nt-01 et nt-01b sont SANS OBJET**.
+NACH s'y termine par 503600, 510000, 540000, 550000 : rn-02, af-04a et nt-01b ne s'appliquent plus. Ils sont remplacés par
+**`rn02-af04-sur-87de.patch`** = rn-02 + af-04, avec 506300 et 506301 placés juste après 503600 (NACH trié), et 506300 dans
+SANS_AUCH. Bancs : wortlaut-532 17/17, pt409 4/4, dossier-r6 6/6, g6 10/10, erinnerung-506301 11/11.
+**vertretung-pglite est rouge sur 87de432854 NU** : `20261219610000_rollen_recht_1219.sql` (C1) manque dans NACH. Avec cet
+ajout (temporaire, non livré), il passe à 24/24 en UTC et en Berlin : c'est un BESOIN COMPTE 1 (ou un lot NACH-TETE).
+Le rouge ecrans-172 (V2Krise.jsx) est confié à I141 : pas traité ici.
