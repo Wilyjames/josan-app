@@ -35,6 +35,7 @@ export const MA_V2_SCHIRME = Object.freeze({
   "src/modules/v2/quellen/montage.jsx": "tampon « Stand … » de la carte terrain — banc Chromium ①",
   "src/modules/v2/quellen/QuellStempel.jsx": "idem",
   "src/modules/v2/anschluss/QuellenBand.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre) — banc Chromium ①",
+  "src/modules/v2/anschluss/QuellenZeitVoll.jsx": "K-R3 : importé par QuellenBand.jsx, rendu seulement avec le droit plan (Mitarbeiter : refus avant) et la clé concept:v2_quellen_zeit_voll_1219 — non rendu",
   "src/modules/v2/ansicht/warum/Warum.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre v2.warum) — banc Chromium ①",
   "src/modules/v2/ansicht/libellen/LibellZeile.jsx": "importé par KraftstoffZwilling.jsx ; l'app MA (KraftstoffAnfrage) n'en rend que KraftstoffPlanHinweis — non rendu",
 });
