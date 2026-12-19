@@ -52,7 +52,7 @@ Verdicts : **ok** = l'exigence est tenue (preuve) · **OUBLI** = rien n'existe �
 | Réserve réellement mobilisable | `fragilitaet.js:127-145` `reserve` ; banc `stoerung09.test.js:114-117` | ok |
 | Marge de temps (dernier instant utile − heure courante) | `resilienz/letzterMoment.js:64` | ok |
 | Capacité de suppléance | `resilienz/buero.js:33` `bueroAbwesenheit` ; banc `buero.test.js` | ok |
-| Effet d'une acquisition : heures rendues possibles **et coût restant à instruire** | heures : `ziel/gewinn.js:24-46` ; coût : seulement dans le niveau stratégique (`strategie.js:122`), pas dans `gewinnRechnen` | **MANQUE → corrigé** : `rahmen.js` `erwerbWirkung` |
+| Effet d'une acquisition : heures rendues possibles **et coût restant à instruire** | heures : `ziel/gewinn.js:24-46` ; coût : seulement dans le niveau stratégique (`strategie.js:59`), pas dans `gewinnRechnen` | **MANQUE → corrigé** : `rahmen.js` `erwerbWirkung` |
 | Réserve nominale de deux personnes vs ressource commune (véhicule, logement, qualification) | `resilienz/modell.js:77` `gemeinsameAbhaengigkeit` ; banc `stoerung09.test.js:133-137`, `ruptur.test.js:41` | ok |
 | Une vue de ces mesures | aucun écran n'importe `einzelpunkte`, `reserve`, `entfernen` (toutes branches `reprise/*`) | OUBLI (signalé : écran, voir « Lots proposés ») |
 

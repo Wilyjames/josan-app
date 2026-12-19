@@ -35,11 +35,45 @@ Le décalage réel dans `sechs-versuche.test.js` est de +1 avant la ligne 72 et 
 
 Aucune. Pour les 16 preuves, le code qui soutient la règle est toujours présent.
 
-## Hors des 16 : autres références périmées, signalées et non corrigées (hors périmètre du lot)
+## 2e passage : les 4 références hors des 16, plus une trouvée au balayage (corrigées)
+
+| Rapport:ligne | Ancienne preuve | Preuve recalée | Motif vérifié |
+|---|---|---|---|
+| AUDIT-08:55 | `strategie.js:122` (fichier de 69 l.) | `strategie.js:59` | `NICHT_GEMESSEN` (coût) |
+| AUDIT-14-15:57 | `wiederaufnahme.js:203-219` (fichier de 74 l.) | `wiederaufnahme.js:38-54` | `teilStand` |
+| AUDIT-18-20:48 (R01) | `sechs-versuche.test.js:56` | `:57` | describe « (R01, R37–R39) » |
+| AUDIT-18-20:84 (R37) | `:56`, `:72` | `:57`, `:73` | « ② L0 R37 » |
+| AUDIT-13:11 | `zeit.test.js:163-207` | `zeit.test.js:166-212` | `it("13.1` … `it("13.6` |
+| AUDIT-13:34 | `zeit.test.js:168` | `:171` | `it("13.2` |
+| AUDIT-13:54 | `zeit.test.js:197` | `:201` | « 13.5 / R55 » |
+| AUDIT-00-01:51 (balayage) | `ziel/gewinn.js:24-49` (fichier de 47 l.) | `ziel/gewinn.js:24-46` | `gewinnRechnen` |
+
+## Balayage de tous les `docs/plan-1217/audit/*.md`
+
+Méthode : le script relève chaque référence `fichier.ext:N`, `:N-M` et `, :N`. Les préfixes `pose:` et `niv4:` sont retirés. Le chemin est résolu dans l'arbre de c2-integration : chemin complet si la référence en donne un, sinon par le nom de fichier. Une référence est fausse si aucun fichier candidat n'atteint la ligne N (ou M). Le contrôle porte sur l'existence de la ligne, pas sur son contenu. Le banc (`it` « balayage ») refait ce contrôle et rougit dès qu'une fausse référence apparaît hors des exceptions ci-dessous. Il a été vérifié en injectant une fausse ligne.
+
+### Compte 2 : exceptions non corrigeables, à revoir
+
+| Rapport:ligne | Référence | Pourquoi |
+|---|---|---|
+| AUDIT-07:37 | `szenario/modellRessourcen.js:27` | fichier présent seulement sur `reprise/c2-solveur-1219`, non fusionnée (écart déjà rouvert par AUDIT-REVUE) |
+| AUDIT-10-4:42, :43, :44, :63, :65 | `mz/modulWeg.js:21`, `:27-28`, `:47-57` ; `mz-modul-1218.test.jsx:75-110` | fichiers présents seulement sur `reprise/c2-essai-n-plus-1219` et `c2-fiches-pose-n-1219`, non fusionnées |
+| AUDIT-403:110, 111, 199–202 | `src/modules/v2/dossier/speicher.js:…` | fichier présent seulement sur `reprise/dossier-c2-patchs-n-1218`, non fusionnée |
+| AUDIT-403:160, 168, 169, 297, 328, 364, 454 | `src/lib/vernetzung/pontDomaenen/{netz,projekte,res,plan}.js:…` | fichiers présents seulement sur `reprise/b-projekte-deckel-1218` et `b59-pont-netz-k-1218`, non fusionnées |
+| F50-403-pose-n:18–20 | `src/modules/v2/dossier/zweiter.js:29`, `:37`, `:47` | même branche `dossier-c2-patchs-n-1218` |
+| RELECTURE-C2-ECRANS:18 | `GraphKarte.jsx:234` « (avant) » | état d'avant la correction, cité exprès : pas faux |
+| RELECTURE-C2-MOTEURS:29 | `bilanzKontext.js:56-57` « (avant) » | idem |
+| RELECTURE-SQL-C2:31 | `rollback/…503600…_inverse.sql:7-60` | chemin abrégé : le fichier `20261219503600_v2_chat_ereignis_inverse.sql` existe (63 l.) ; faux positif du script |
+
+### Compte 1 (auteur REPRISE) : listé, non corrigé
 
 | Rapport:ligne | Référence | Constat |
 |---|---|---|
-| AUDIT-08:55 | `strategie.js:122` | le fichier a 69 lignes (le coût se trouve en `:59`) |
-| AUDIT-14-15:57 | `wiederaufnahme.js:203-219` (verdict MANQUE → corrigé) | le fichier a 74 lignes (`teilStand` va de `:38` à `:54`) |
-| AUDIT-18-20:48 et :84 | R01, R37 : `sechs-versuche.test.js:56`, `:72` | décalées de +1 (`:57`, `:73`) |
-| AUDIT-13:11, :34, :54 | `zeit.test.js:163-207`, `:168`, `:197` | même décalage que R55 (C2-CITATIONS a ajouté 10 lignes) |
+| AUDIT-09-10:28 | `ansicht/krise.js:90` | le fichier a 47 lignes |
+| AUDIT-09-10:31 | `szenario/krise.js:207-211` ; `krise/KriseBelastung.jsx:123-127` | 206 et 38 lignes |
+| AUDIT-09-10:34 | `szenario/krise.js:238` | 206 lignes |
+| AUDIT-09-10:39 | `KriseChronik.jsx:168-173` | 64 lignes |
+| AUDIT-09-10:44 | `szenario/krise.js:291` | 206 lignes |
+| AUDIT-09-10:84 | `szenario/krise.js:227-230` | 206 lignes |
+| AUDIT-09-10:85 | `KriseChronik.jsx:181-184` | 64 lignes |
+| AUDIT-17 | aucune | toutes les lignes citées existent |
