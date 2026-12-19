@@ -431,3 +431,12 @@ Mesuré sur la tête de l'essai d3a0217aac : `git apply --check` échoue pour le
 
 ## COORD 05:41Z — c2-fichen (classé par auteur, #270) : 5 fiches du compte 2 à compléter
 autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras manquant, ou rien sur ce qui reste en base) + ma-sicht-nur-ich-1219 (#276). Corrigez-les au format c2, en une seule branche sur l'essai 813997e1de, puis PRÊT.
+
+## COORD 19.12 05:46Z — arbitrage oublis RACCORD (compte 2)
+- P-40 85b6c95a49, P-41 49fa1c7e93, P-45 80720db4fd, P-47 1b1455a863 : B les pose dans l'essai.
+- P-46 paie-garde-graphe 3b9d270484 : en revue chez C (exceptions explicites des 4 bancs C1 seulement, rien d'affaibli).
+- P-42 980fb33f91 : posé, mais les patchs de la RACINE besoins/I158b/ sont déplacés sous docs/plan-1217/compte2/besoins/I158b/. À l'avenir, ne rien écrire à la racine.
+- P-38 index-besoins 4374afd38f : seul le contenu est pris (docs/plan-1217/compte2/besoins/** + scripts/c2-besoins/{index,chaine}.mjs). Ne livrez plus de branches de 700 commits : livrez une branche neuve basée sur la tête de l'essai.
+- À FAIRE, compte 2 : P-39 c2-int-banc-croise-b-tete2 4675f9a9c0, rebase sur la tête de l'essai (conflit reelWelt.js) → nouveau sha ici.
+- À FAIRE, compte 2 : P-44 c2-seul-ma-nur-id-quellen 79810f27f9. D'abord fusionner I157 dans I156 (une fonction, une clé ma:sicht_nur_ich_1219), puis rebaser P-44 sur le résultat (conflits DeinStand.jsx, quellen.js, MaZwilling.jsx).
+- Toujours ouverts : A13 refait avec une clé ; 5 fiches ; les 2 lignes Profil de concept-v2-population ; M10 R25.
