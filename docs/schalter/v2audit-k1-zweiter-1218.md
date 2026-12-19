@@ -8,7 +8,7 @@ avec le dossier stocké (R6). Lue au serveur par `public.v2_dossier_zweiter_an()
 Administrator). Être nommé : un compte du Büro, autre que le premier responsable. Un Mitarbeiter-Konto ne voit et n'écrit rien (42501).
 
 **Rückweg** : clé absente ou ≠ "an" → RPC 55000 avant toute lecture ; le client n'appelle rien (`{ lief: false, grund: "aus" }`) ;
-aucun écran n'importe `zweiter.js` (banc) : app identique à l'octet. Les fonctions de R6 ne sont pas redéfinies : `zwilling_entscheidungen_lesen`
+seul l'écran « Zweite Verantwortung » (A32, `src/modules/v2/ansicht/zweiter/`) importe `zweiter.js`, et l'hôte `ausfuehrungDazu` (V2Ausfuehrung.jsx) ne le rend que si `zweiterSichtbar` (clé + dossier + droit) est vrai — sinon l'élément d'hier, à l'identique (bancs `k1-zweiter`, `a32-zweiter-1219` ①) : app identique à l'octet. Les fonctions de R6 ne sont pas redéfinies : `zwilling_entscheidungen_lesen`
 rend exactement ses champs d'hier. Inverse : `supabase/rollback/20261218550000_v2_dossier_zweiter_inverse.sql` (fonctions retirées,
 la table reste : nie löschen).
 
@@ -23,7 +23,7 @@ la table reste : nie löschen).
 Aucune valeur à régler : 200 dossiers au plus par lecture.
 
 ## Ce que la clé ne fait PAS
-- Aucun écran (le bouton « Zweite Verantwortung » viendra avec l'écran des dossiers) ; aucune notification ; aucun droit nouveau :
+- Écran (A32, 19.12) : carte « Zweite Verantwortung » sous « Ausführung der Entscheidungen » (Mein Zwilling) — mes dossiers (erste / zweite Verantwortung), « Zweite Person benennen » par boutons radio parmi les comptes du Büro (zwilling_buero_offen_lesen ; illisible → « nicht gelesen », aucun bouton). Droit de l'écran : role_permissions `ansicht.entscheidungen` (hatRecht). Aucune notification ; aucun droit nouveau :
   la lecture des dossiers reste celle du Büro (R6). Aucune paie, aucun nom stocké (un uuid de compte seulement).
 
 ## Bancs (UTC et Europe/Berlin)
