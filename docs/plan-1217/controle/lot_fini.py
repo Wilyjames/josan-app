@@ -60,7 +60,7 @@ def lignes():
 
 
 def controle(branche, sha, fenetre, compte, cles_annoncees):
-    git("fetch", "-q", "origin", branche)
+    git("fetch", "-q", "origin", branche, "reprise/pose-1218-n-essai:refs/remotes/origin/reprise/pose-1218-n-essai")
     refus, notes = [], []
     distant = git("ls-remote", "origin", f"refs/heads/{branche}").split("\t")[0]
     full = git("rev-parse", sha).strip()

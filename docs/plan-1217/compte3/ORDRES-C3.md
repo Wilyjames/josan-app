@@ -39,3 +39,14 @@ Compteurs : A1=50 · A2=38 · B1=13 · B2=104 · C1=6 · C2=0 · C3=44 · C4=137
 - Liste complète : docs/plan-1217/controle/ROUGES-ESSAI-1219.tsv (RACCORD, 38 lignes, UTC = Berlin). Familles : 14 « no tests » au chargement (function is not iterable, probablement le Proxy de src/__tests__/setup-paie-wache.mjs) ; 7 filtres de paie sensibles à la casse ; keine-paie (déjà corrigé par I170e dans l'essai e47cec2c41) ; divers (pilot-kopie-wort — corrigé par I173b, q3-konzept, r2-kreuz-chromium, ba11-e1, sicht-1218, vergleich-r11…).
 - Base = tête de l'essai (e47cec2c41 ou plus récente). D'abord rejouer les 38 sur la tête actuelle (certains sont déjà verts), puis corriger les restants, famille par famille, 2 fenêtres volet A. Attrape commune reprise/paie-attrappe-1219 ; wache en mode laden (C 1219c) accepté pour les bancs qui chargent l'app (décision COORD 08:00Z).
 - Prod actuelle = a4592778f0.
+
+## 11:10Z 19.12 — ordre n°7 (anti-doublon, URGENT)
+- **A1 : STOP mz-schnell-1218.** Déjà fait par MZ (compte 2) : reprise/mz-zwilling-vorrang-1219 @ 117335ee53 (mz-schnell sur la prod a4592778f0, lot_fini OK), dans le train 1219c en cours de déploiement. Verdict à écrire : `mz-schnell-1218 · <sha courant> · DÉJÀ-DEDANS (117335ee53, train 1219c) · A1`. Passe à la ligne ⚠ suivante.
+- **Avant de prendre un lot, regarde controle/FILE-PROD.tsv et PLAN-TRAVAIL.md §4-§5** : si une branche/un sujet y figure avec propriétaire C2, ne le prends pas.
+- Les ordres n°3 (K-TRAIN, K-VERIF), n°5-6 (rouges de l'essai) remplacent la table 10:52Z : réorganise tes 15 fenêtres à leur prochaine fin de lot (pas d'arrêt en cours de route). Prochain point attendu dans MESSAGES-C3 : la table des 15 avec leur rôle selon l'ordre n°3.
+- Tes branches : `c3/*` OU `reprise/c3-*` (les deux acceptés). Jamais d'autre `reprise/*`.
+- Essai actuel = e47cec2c41 (I172, I170e, I173b, RACCORD, prod e975 dedans). Prod = a4592778f0.
+
+## 11:14Z 19.12 — ajout à K-ROUGES-ESSAI
+- Lint : 1 erreur sur l essai, prognoseEcht (src/modules/v2/…/prognose-echt) l.214 no-sparse-arrays — à corriger aussi (un lint rouge = un rouge).
+- maxalter-1219 (déjà dans ROUGES-ESSAI-1219.tsv) : I173 pense à un filtre readdirSync posé par setup-paie-wache.mjs (C) ; même famille que la contre-épreuve readdir corrigée par I170e (9b5fb068a3) : s en inspirer.
