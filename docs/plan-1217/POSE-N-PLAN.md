@@ -41,10 +41,18 @@ Attention : `supabase/baseline/manifest-produktion.json` est en retard. Il s'arr
 Contrôles globaux : audit 0 défaut, 0 à trancher ; rejeu PGlite : chaque inverse rend toutes les fonctions changées à leur état d'avant, et ne touche rien d'autre (0 défaut).
 Point d'attention : **20261218595400_v2_signal_marken_serverzeit.sql** redéfinit `v2_signal_marken_vorwaerts()` (né en 170000) sans être dans SANS_AUCH. L'audit donne cela comme un indice, et c'est g6-inverse-gardes qui tranche. Le rejeu PGlite prouve que l'inverse rend le corps d'avant (0 défaut). À confirmer par g6 avant la pose, ou à ajouter à SANS_AUCH (propriétaire V2).
 
+## Décisions de COORD (19.12, 08:38Z)
+
+1. Les 85 « Empfehlung an » sont à ALLUMER. Ordre du Chef : « toutes les clés allumées après vérification du CSS, sauf ce qui est interdit ». Condition pour chacune : sa ligne de vérification CSS/Chromium doit être **verte sur l'essai avant l'allumage**. Statut : « ALLUMER (Chef, sous vérif CSS) ».
+2. Les clés sans fiche ni décision passent chez **DOSSIER**, qui écrit la fiche et l'Empfehlung. Ensuite, même règle (vérif CSS verte, puis allumage).
+3. **Restent AUS** (interdit) : Projekte, la paie, R3 (zwilling_suite, ergebnis*, krise_voll, vergleich_tranche, ecran_stadt, ecran_vergleich), ecran_modi, szenarien, steuerung, krise, events_factures, fristen_fragil, et les 2 « Empfehlung aus ». Cet interdit prime sur toute autre ligne de ce document, paquets compris.
+4. 20261218595400 et SANS_AUCH : confié à **V2** (confirmation par g6 ou ajout à la liste).
+5. `supabase/baseline/manifest-produktion.json` en retard : à régénérer **par son script, au moment de la pose**, pas avant.
+
 ## ② CLES-APRES-POSE-N consolidé
 
 Ordre : staging → prod → smoke ; valeur = la chaîne "an". **Projekte reste AUS** (le Chef l'allume) : `concept:v2_projekte_deckel_1219`, `planspiel:innen_projekte_1218`, et toute clé « projekte ».
-Les décisions de COORD (CLES-APRES-POSE-N.md, lu sur le bus @ 135a0bb4ac) priment. La colonne « fiche » donne l'**Empfehlung** de la fiche `docs/schalter/*.md` de l'essai. Les clés déjà "an" en prod (CLES-AN-PROD.txt, 08:07Z) sont exclues.
+Les décisions de COORD (CLES-APRES-POSE-N.md, lu sur le bus @ d961de419d) priment. La colonne « fiche » donne l'**Empfehlung** de la fiche `docs/schalter/*.md` de l'essai. Les clés déjà "an" en prod (CLES-AN-PROD.txt, 08:07Z) sont exclues.
 
 ### Paquets imposés par COORD (inchangés, dans l'ordre)
 
@@ -103,39 +111,39 @@ La clé du hotfix UUID (`fix:v2_namen_verdikt_1219`) existe déjà ; son état e
 
 ### Table complète : 176 clés avec une fiche neuve ou modifiée dans l'essai et AUS en prod
 
-Décompte : À TRANCHER 42 · ALLUMER 128 · RESTE AUS 6.
-« ALLUMER (fiche) » : la fiche dit « Empfehlung: an », mais aucune décision de COORD n'existe encore → **à confirmer par COORD**. « À TRANCHER » : ni Empfehlung ni décision ; la colonne « bus » dit où la clé est citée.
+Décompte : DOSSIER 41 · RESTE AUS 9 · ALLUMER 126.
+Statuts : « ALLUMER (COORD · paquet) » = paquet de COORD ; « ALLUMER (Chef, sous vérif CSS) » = Empfehlung an de la fiche, à allumer une fois sa vérification verte sur l'essai ; « DOSSIER » = fiche à écrire ; « RESTE AUS » = interdit (décision 3). La colonne « bus » dit où la clé est citée.
 
 | statut | clé | fiche | à allumer avec | vérification CSS / Chromium (ligne de la fiche) | bus |
 |---|---|---|---|---|---|
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_banc_croise_1219` | concept-v2-banc-croise-1219.md | — | — | POSE-N-LISTE:AUS |
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_ergebnis_echt_1219` | concept-v2-ergebnis-echt-1219.md | — | — | POSE-N-LISTE:AUS, RALLUMAGE-V2-1219, RALLUMAGE-V2-1219:restent aus |
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_parallel_1218` | concept-v2-parallel-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_pilot_p3_1219` | concept-v2-pilot-p3-1219.md | `concept:v2_pilot_1218` | — | — |
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_ressourcen_1219` | concept-v2-ressourcen-1219.md | `concept:v2_echte_daten_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_vertraege_echt_1218` | concept-v2-vertraege-echt-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_warum_1218` | concept-v2-warum-1218.md | — | - Banc Chromium src/modules/v2/ansicht/warum/__tests__/warum-parcours-1218-chromium.test.js (vrais composants, une coque | CLES-V2-ETEINTES-INCIDENT-1219, RALLUMAGE-V2-1219, einstellung_VERDICTS-CLES-V2:ALLUMER |
-| À TRANCHER (ni fiche ni COORD) | `concept:v2_ziel_haus_1219` | concept-v2-ziel-haus-1219.md | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| À TRANCHER (ni fiche ni COORD) | `dokumente:blob` | dokumente-blob.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `fix:403_rest_1218` | fix-403-rest-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `fix:ausfuehrung_anzeige_1219` | fix-ausfuehrung-anzeige-1219.md | `concept:v2_ausfuehrung_1218` | — | POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `fix:fuhrpark_gleichzeitig_1218` | fix-fuhrpark-gleichzeitig-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `fix:ma_suche_ersatz_1218` | fix-ma-suche-ersatz-1218.md | — | — | einstellung_VERDICTS-CLES-RACCORD |
-| À TRANCHER (ni fiche ni COORD) | `fix:planspiel_namen_recht_1219` | fix-planspiel-namen-recht-1219.md | — | — | POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `fix:quellen_widerspruch_1219` | fix-quellen-widerspruch-1219.md | — | **Bancs** : src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js (A20 ①–④) ; src/modules/v2/quellen/__tests__/widerspruch-lage-a42- | POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `fix:rollen_recht_1219` | fix-rollen-recht-1219.md | — | — | POSE-N-LISTE:AUS |
-| À TRANCHER (ni fiche ni COORD) | `fix:schluss_veraltet_1219` | fix-schluss-veraltet-1219.md | — | — | POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `fix:v2_eskalation_katalog_1219` | fix-v2-eskalation-katalog-1219.md | — | — | POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `fix:v2_glossar_leer_1219` | fix-v2-glossar-leer-1219.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `fix:v2_signal_domaenen_1219` | fix-v2-signal-domaenen-1219.md | — | — | POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `fix:wochenplan_gleichzeitig_1218` | fix-wochenplan-gleichzeitig-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `hotfix:ecran_abwesend_1219` | hotfix-ecran-abwesend-1219.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `hotfix:ecran_std_1219` | hotfix-ecran-std-1219.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `kv.spiegel_fehler_alarm` | kv-spiegel-fehler-alarm.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:ablauf_innen_1218` | planspiel-ablauf-innen-1218.md | — | **Montage dans l'hôte** (PLANSPIEL, 19.12. ; host/innen.js, host/innenMotor.jsx, host/innenAnsichten.js) : « ablauf.<id 1217> » (la Li | POSE-N-LISTE:AUS, POSE-N-LISTE:rouge |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:audit_1218` | planspiel-audit-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:baustellen_1218` | planspiel-baustellen-1218.md | `planspiel:jumeau_live_1218` | - **Dans la ville** (docs/planspiel-1215/plan/p8-baustellen.js, crochets dans p1b-app.js, p3-karte.js, p4-blatt.js, p6-seite.js,  | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:design_premium_1218` | planspiel-design-premium-1218.md | — | **Pourquoi** : demande du Chef (18.12.) — « ultra premium, technologique, beau, raffiné. Ce n'est pas encore le cas. Ça ressemble à un voile | einstellung_VERDICTS-CLES-PLANSPIEL:VERT |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `concept:v2_banc_croise_1219` | concept-v2-banc-croise-1219.md | — | — | POSE-N-LISTE:AUS |
+| RESTE AUS (COORD 08:38, interdit) | `concept:v2_ergebnis_echt_1219` | concept-v2-ergebnis-echt-1219.md | — | — | POSE-N-LISTE:AUS, RALLUMAGE-V2-1219, RALLUMAGE-V2-1219:restent aus |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `concept:v2_parallel_1218` | concept-v2-parallel-1218.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `concept:v2_pilot_p3_1219` | concept-v2-pilot-p3-1219.md | `concept:v2_pilot_1218` | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `concept:v2_ressourcen_1219` | concept-v2-ressourcen-1219.md | `concept:v2_echte_daten_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `concept:v2_vertraege_echt_1218` | concept-v2-vertraege-echt-1218.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `concept:v2_warum_1218` | concept-v2-warum-1218.md | — | - Banc Chromium src/modules/v2/ansicht/warum/__tests__/warum-parcours-1218-chromium.test.js (vrais composants, une coque | CLES-V2-ETEINTES-INCIDENT-1219, RALLUMAGE-V2-1219, einstellung_VERDICTS-CLES-V2:ALLUMER |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `concept:v2_ziel_haus_1219` | concept-v2-ziel-haus-1219.md | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `dokumente:blob` | dokumente-blob.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:403_rest_1218` | fix-403-rest-1218.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:ausfuehrung_anzeige_1219` | fix-ausfuehrung-anzeige-1219.md | `concept:v2_ausfuehrung_1218` | — | POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:fuhrpark_gleichzeitig_1218` | fix-fuhrpark-gleichzeitig-1218.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:ma_suche_ersatz_1218` | fix-ma-suche-ersatz-1218.md | — | — | einstellung_VERDICTS-CLES-RACCORD |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:planspiel_namen_recht_1219` | fix-planspiel-namen-recht-1219.md | — | — | POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:quellen_widerspruch_1219` | fix-quellen-widerspruch-1219.md | — | **Bancs** : src/modules/v2/zeit/__tests__/a16-a20-quellen-1219.test.js (A20 ①–④) ; src/modules/v2/quellen/__tests__/widerspruch-lage-a42- | POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:rollen_recht_1219` | fix-rollen-recht-1219.md | — | — | POSE-N-LISTE:AUS |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:schluss_veraltet_1219` | fix-schluss-veraltet-1219.md | — | — | POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:v2_eskalation_katalog_1219` | fix-v2-eskalation-katalog-1219.md | — | — | POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:v2_glossar_leer_1219` | fix-v2-glossar-leer-1219.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:v2_signal_domaenen_1219` | fix-v2-signal-domaenen-1219.md | — | — | POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `fix:wochenplan_gleichzeitig_1218` | fix-wochenplan-gleichzeitig-1218.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `hotfix:ecran_abwesend_1219` | hotfix-ecran-abwesend-1219.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `hotfix:ecran_std_1219` | hotfix-ecran-std-1219.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `kv.spiegel_fehler_alarm` | kv-spiegel-fehler-alarm.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:ablauf_innen_1218` | planspiel-ablauf-innen-1218.md | — | **Montage dans l'hôte** (PLANSPIEL, 19.12. ; host/innen.js, host/innenMotor.jsx, host/innenAnsichten.js) : « ablauf.<id 1217> » (la Li | POSE-N-LISTE:AUS, POSE-N-LISTE:rouge |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:audit_1218` | planspiel-audit-1218.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:baustellen_1218` | planspiel-baustellen-1218.md | `planspiel:jumeau_live_1218` | - **Dans la ville** (docs/planspiel-1215/plan/p8-baustellen.js, crochets dans p1b-app.js, p3-karte.js, p4-blatt.js, p6-seite.js,  | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:design_premium_1218` | planspiel-design-premium-1218.md | — | **Pourquoi** : demande du Chef (18.12.) — « ultra premium, technologique, beau, raffiné. Ce n'est pas encore le cas. Ça ressemble à un voile | einstellung_VERDICTS-CLES-PLANSPIEL:VERT |
 | ALLUMER (COORD · PLANSPIEL intérieurs, innen_<domaine>) | `planspiel:innen_antraege_1218` | planspiel-innen-antraege-1218.md | — | — | — |
 | ALLUMER (COORD · PLANSPIEL intérieurs, innen_<domaine>) | `planspiel:innen_baustelle_1218` | planspiel-innen-baustelle-1218.md | — | — | — |
 | ALLUMER (COORD · PLANSPIEL intérieurs, innen_<domaine>) | `planspiel:innen_berichte_1218` | planspiel-innen-berichte-1218.md | — | — | — |
@@ -153,20 +161,20 @@ Décompte : À TRANCHER 42 · ALLUMER 128 · RESTE AUS 6.
 | ALLUMER (COORD · PLANSPIEL intérieurs, innen_<domaine>) | `planspiel:innen_verwaltung_1218` | planspiel-innen-verwaltung-1218.md | — | — | — |
 | ALLUMER (COORD · PLANSPIEL intérieurs, innen_<domaine>) | `planspiel:innen_wochenplan_1218` | planspiel-innen-wochenplan-1218.md | — | — | — |
 | ALLUMER (COORD · PLANSPIEL intérieurs, innen_<domaine>) | `planspiel:innen_zwilling_1218` | planspiel-innen-zwilling-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:jumeau_live_1218` | planspiel-jumeau-live-1218.md | — | — | einstellung_VERDICTS-CLES-PLANSPIEL:VERT |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:liste_1218` | planspiel-liste-1218.md | — | - Changer de KW **ne relit rien** : la ville repeint, la liste regarde autrement les lectures déjà faites (app._q). Le banc Chromium le vé | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:ohne_maquette_1218` | planspiel-ohne-maquette-1218.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:pupitre_1217` | planspiel-pupitre-1217.md | — | — | einstellung_VERDICTS-CLES-PLANSPIEL:ROUGE |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:pupitre_motor_1217` | planspiel-pupitre-motor-1217.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:pupitre_probe_1218` | planspiel-pupitre-probe-1218.md | — | dialogue d'hier (banc à l'octet pupitre-probe-1218.test.jsx ; Chromium : AUS = appel direct). Les hôtes PultRegler.jsx, | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:pupitre_regeln_1217` | planspiel-pupitre-regeln-1217.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:pupitre_stopp_1217` | planspiel-pupitre-stopp-1217.md | — | — | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:quartier_autopilot_1218` | planspiel-montagen-1218.md | `concept:v2_echte_daten_1217` `concept:v2_quellen_1218` | src/modules/planspiel1215/host/__tests__/montagen-browser-1218.test.js (5, Chromium ; captures avec RELEVES=) ; | — |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:seit_blick_1218` | planspiel-seit-blick-1218.md | — | - **Bancs de l'hôte** : host/__tests__/seit-host-1218.test.jsx (16) et seit-browser-1218.test.js (8, Chromium ; ⑦ ⑧ : rien ne se recouvr | POSE-N-LISTE:AUS |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:spiegel_1217` | planspiel-spiegel-1217.md | — | — | POSE-N-LISTE:AUS, POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `planspiel:zeit_1218` | planspiel-zeit-1218.md | — | src/modules/planspiel1215/host/__tests__/zeit-browser-1218.test.js (5, Chromium ; captures avec RELEVES=) ; scène du banc | POSE-N-LISTE |
-| À TRANCHER (ni fiche ni COORD) | `vernetzung:pont_1218` | vernetzung-pont-1218.md | `concept:vernetzung_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
-| À TRANCHER (ni fiche ni COORD) | `zwilling:farbe_premium_1213` | zwilling-farbe-premium-1213.md | — | — | POSE-N-LISTE:AUS |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:jumeau_live_1218` | planspiel-jumeau-live-1218.md | — | — | einstellung_VERDICTS-CLES-PLANSPIEL:VERT |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:liste_1218` | planspiel-liste-1218.md | — | - Changer de KW **ne relit rien** : la ville repeint, la liste regarde autrement les lectures déjà faites (app._q). Le banc Chromium le vé | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:ohne_maquette_1218` | planspiel-ohne-maquette-1218.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:pupitre_1217` | planspiel-pupitre-1217.md | — | — | einstellung_VERDICTS-CLES-PLANSPIEL:ROUGE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:pupitre_motor_1217` | planspiel-pupitre-motor-1217.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:pupitre_probe_1218` | planspiel-pupitre-probe-1218.md | — | dialogue d'hier (banc à l'octet pupitre-probe-1218.test.jsx ; Chromium : AUS = appel direct). Les hôtes PultRegler.jsx, | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:pupitre_regeln_1217` | planspiel-pupitre-regeln-1217.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:pupitre_stopp_1217` | planspiel-pupitre-stopp-1217.md | — | — | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:quartier_autopilot_1218` | planspiel-montagen-1218.md | `concept:v2_echte_daten_1217` `concept:v2_quellen_1218` | src/modules/planspiel1215/host/__tests__/montagen-browser-1218.test.js (5, Chromium ; captures avec RELEVES=) ; | — |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:seit_blick_1218` | planspiel-seit-blick-1218.md | — | - **Bancs de l'hôte** : host/__tests__/seit-host-1218.test.jsx (16) et seit-browser-1218.test.js (8, Chromium ; ⑦ ⑧ : rien ne se recouvr | POSE-N-LISTE:AUS |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:spiegel_1217` | planspiel-spiegel-1217.md | — | — | POSE-N-LISTE:AUS, POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `planspiel:zeit_1218` | planspiel-zeit-1218.md | — | src/modules/planspiel1215/host/__tests__/zeit-browser-1218.test.js (5, Chromium ; captures avec RELEVES=) ; scène du banc | POSE-N-LISTE |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `vernetzung:pont_1218` | vernetzung-pont-1218.md | `concept:vernetzung_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
+| DOSSIER (fiche + Empfehlung à écrire, puis même règle) | `zwilling:farbe_premium_1213` | zwilling-farbe-premium-1213.md | — | — | POSE-N-LISTE:AUS |
 | ALLUMER (COORD · MA) | `ma:heute_block_1219` | ma-heute-block-1219.md (Empfehlung an) | — | - Chromium MA 390 et 1280, clair et sombre : scripts/ma-heute-block-1219/chromium.mjs. | CLES-APRES-POSE-N, POSE-N-LISTE, POSE-N-LISTE:AUS |
 | ALLUMER (COORD · PLANSPIEL intérieurs) | `fix:planspiel_innen_form_1219` | fix-planspiel-innen-form-1219.md | — | **Pourquoi** : mesure LIVRAISON-COMPLETE §B (PLANSPIEL-3, 19.12, scripts/planspiel-1219/visuel-390.mjs --innen), intérieurs AN, au télépho | CLES-APRES-POSE-N, RESTE-POSE-N, einstellung_VERDICTS-CLES-PLANSPIEL:AUS, einstellung_VERDICTS-CLES-PLANSPIEL |
 | ALLUMER (COORD · PLANSPIEL intérieurs) | `fix:planspiel_null_1218` | fix-planspiel-null-1218.md | — | — | CLES-APRES-POSE-N, POSE-N-LISTE, POSE-N-LISTE:rouge, einstellung_VERDICTS-CLES-PLANSPIEL:AUS, einstellung_VERDICTS-CLES-PLANSPIEL |
@@ -193,95 +201,95 @@ Décompte : À TRANCHER 42 · ALLUMER 128 · RESTE AUS 6.
 | ALLUMER (COORD · V2 · B-21 sans code en prod) | `v2audit:g7_vorpruefung_1218` | v2audit-g7-vorpruefung-1218.md (Empfehlung an) | `concept:v2_dossier_1218` | — | CLES-APRES-POSE-N |
 | ALLUMER (COORD · V2LageVoll) | `fix:lage_voll_c1_1219` | fix-lage-voll-c1-1219.md | `concept:v2_ecran_lage_voll_1218` | — | CLES-APRES-POSE-N:à allumer |
 | ALLUMER (COORD · V2LageVoll) | `fix:lage_voll_datum_1219` | fix-lage-voll-datum-1219.md | — | — | CLES-APRES-POSE-N:à allumer |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_abwaegung_rang_1219` | concept-v2-abwaegung-rang-1219.md (Empfehlung an) | `concept:v2_ecran_choix_1219` `concept:v2_inverse_reel_1219` | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_antwort_1219` | concept-v2-antwort-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_arbeit_1219` | concept-v2-arbeit-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_audit_04_05_1219` | concept-v2-audit-04-05-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_audit_10_4_1219` | concept-v2-audit-10-4-1219.md (Empfehlung an) | `concept:v2_ecran_mz_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_audit_12_1219` | concept-v2-audit-12-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_audit_14_15_1219` | concept-v2-audit-14-15-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_audit11_1219` | concept-v2-audit11-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_audit54_1219` | concept-v2-audit54-1219.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_auftrag_ein_fakt_1219` | concept-v2-auftrag-ein-fakt-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_autonomie_1216` | concept-v2-autonomie-1216.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_bestaetigung_verantwortlich_1219` | concept-v2-bestaetigung-verantwortlich-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_bildschirme_1219` | concept-v2-bildschirme-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_chiffres_1219` | concept-v2-chiffres-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ecran_choix_1219` | concept-v2-ecran-choix-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ecran_krise_1217` | concept-v2-ecran-krise-1217.md (Empfehlung an) | — | — | POSE-N-LISTE:VERT, compte2_ALLUMAGE-POSE-N-C2, einstellung_VERDICTS-CLES-V2:ROUGE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ecran_tafel_1219` | concept-v2-ecran-tafel-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ecran_zeit_1219` | concept-v2-ecran-zeit-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ecran_zeit_schnitt_1219` | concept-v2-ecran-zeit-schnitt-1219.md (Empfehlung an) | — | **Banc** : src/modules/v2/ansicht/zeit/__tests__/zeit-schnitt-1219.test.jsx (UTC + Europe/Berlin) ; Chromium 390 et 1280 : | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_entscheidung_anlegen_1219` | concept-v2-entscheidung-anlegen-1219.md (Empfehlung an) | — | - src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-anlegen-a2-chromium.test.js : Chromium 390 et 1280, réseau | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_equipe_1219` | concept-v2-equipe-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_faisable_1219` | concept-v2-faisable-1219.md (Empfehlung an) | — | — | POSE-N-LISTE:AUS, compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_fristen_echt_1219` | concept-v2-fristen-echt-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_glossar_1219` | concept-v2-glossar-1219.md (Empfehlung an) | — | - src/modules/v2/ansicht/glossar/__tests__/glossar-a30-chromium.test.js : la Lage complète dans Chromium, 390 et 1280, | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_inverse_1219` | concept-v2-inverse-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_inverse_reel_1219` | concept-v2-inverse-reel-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_krise_voll_1218` | concept-v2-krise-voll-1218.md (Empfehlung an) | `concept:v2_ecran_krise_1217` | — | CLES-V2-ETEINTES-INCIDENT-1219, RALLUMAGE-V2-1219, compte2_ALLUMAGE-POSE-N-C2, einstellung_VERDICTS-CLES-V2:ALLUMER |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_lage_umfang_1218` | concept-v2-lage-umfang-1218.md (Empfehlung an) | `concept:v2_ecran_lage_voll_1218` | **Bancs** : src/modules/v2/ansicht/umfang/__tests__/lage-umfang-1218.test.jsx et lage-umfang-1218-chromium.test.js. | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_liste_karte_1219` | concept-v2-liste-karte-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ma_optionen_1219` | concept-v2-ma-optionen-1219.md (Empfehlung an) | `concept:v2_ecran_terrain_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_maxalter_1219` | concept-v2-maxalter-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_messen_1219` | concept-v2-messen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_modell_ebenen_1219` | concept-v2-modell-ebenen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_neuberechnen_1219` | concept-v2-neuberechnen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2, compte2_ALLUMAGE-POSE-N-C2:vert |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_niveau4_1219` | concept-v2-niveau4-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_perf_1219` | concept-v2-perf-1219.md (Empfehlung an) | — | — | POSE-N-LISTE:AUS |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_pilot_1218` | concept-v2-pilot-1218.md (Empfehlung an) | `concept:v2_pilot_1219` `concept:v2_echte_daten_1217` `concept:v2_vergleich_1219` | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_pilot_1219` | concept-v2-pilot-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_pilot_profil_1219` | concept-v2-pilot-profil-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_population_1219` | concept-v2-population-1219.md (Empfehlung an) | `concept:v2_pilot_profil_1219` | — | POSE-N-LISTE, compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_prognose_echt_1219` | concept-v2-prognose-echt-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_rechnungen_echt_1219` | concept-v2-rechnungen-echt-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | RESTE-POSE-N |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ressource_rueckkehr_1219` | concept-v2-ressource-rueckkehr-1219.md (Empfehlung an) | — | - Matériel : **1440 min (1 Tag)** après la fin du dernier jour prévu sur la Baustelle — source : concept 5 l. 309 et 7.8 l. 555 (contrôle et | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_signal_eintraege_1219` | concept-v2-signal-eintraege-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_signal_zyklus_1219` | concept-v2-signal-zyklus-1219.md (Empfehlung an) | `concept:v2_signal_zustaende_1218` | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_signale_alle_1218` | concept-v2-signale-alle-1218.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_stammqualitaet_1219` | concept-v2-stammqualitaet-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_vergleich_1219` | concept-v2-vergleich-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_versprechen_1219` | concept-v2-versprechen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_verstehen_1219` | concept-v2-verstehen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_wahrheit06_1219` | concept-v2-wahrheit06-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_zeit_audit13_1219` | concept-v2-zeit-audit13-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_zeit_genau_1219` | concept-v2-zeit-genau-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ziel_echt_1218` | concept-v2-ziel-echt-1218.md (Empfehlung an) | `concept:v2_ecran_steuerung_1218` | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_ziel_rahmen_1219` | concept-v2-ziel-rahmen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_zugang_c1_1219` | concept-v2-zugang-c1-1219.md (Empfehlung an) | — | Écrans corrigés (banc chromium zugang-c1-1219-chromium.test.js, 390/1440, clair/sombre) : Lage voll (segments | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_zwei_tabs_c2_1219` | concept-v2-zwei-tabs-c2-1219.md (Empfehlung an) | `zwilling:chat_ereignis_1219` `zwilling:ein_zustand_1213` | Chromium réel, le VRAI chatEreignis.js servi par vite, serveur PGlite (arbre entier des migrations), 0 hôte réel. | compte2_ALLUMAGE-POSE-N-C2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_zwilling_graphe_1219` | concept-v2-zwilling-graphe-1219.md (Empfehlung an) | `concept:v2_zwilling_reel_1219` | téléphone (banc chromium 390). | compte2_ALLUMAGE-POSE-N-C2:À allumer |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `concept:v2_zwilling_reel_1219` | concept-v2-zwilling-reel-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2, compte2_ALLUMAGE-POSE-N-C2:À allumer |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:assistent_ma_abwesend_1219` | fix-assistent-ma-abwesend-1219.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:bestaetigung_version_1219` | fix-bestaetigung-version-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:datum_anzeige_1219` | fix-datum-anzeige-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:ereignis_frist_vorwaerts_1219` | fix-ereignis-frist-vorwaerts-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:exklusiv_ressource_1219` | fix-exklusiv-ressource-1219.md (Empfehlung an) | — | — | POSE-N-LISTE:AUS, POSE-N-LISTE:rouge |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:namen_ohne_id_1219` | fix-namen-ohne-id-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, POSE-N-LISTE:AUS |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:null_statt_0_1218` | fix-null-statt-0-1218.md (Empfehlung an) | — | — | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:pilot_kopie_wort_1219` | fix-pilot-kopie-wort-1219.md (Empfehlung an) | — | Rien d'autre ne change : pas de CSS, pas de donnée. Avec echte_daten AUS, l'écran est sur la copie : le texte d'hier reste vrai et reste. | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:planspiel_gesten_null_1219` | fix-planspiel-gesten-null-1219.md (Empfehlung an) | — | **Pourquoi** : question de PLANSPIEL (vérif CSS de planspiel:ablauf_innen_1218) : l'intérieur d'un Ablauf affichait « 0 Gesten ». Le lecte | POSE-N-LISTE:AUS, POSE-N-LISTE, RESTE-POSE-N |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:sicht_reel_leser_1219` | fix-sicht-reel-leser-1219.md (Empfehlung an) | — | — | RESTE-POSE-N:AUS |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_dossier_garde_1219` | fix-v2-dossier-garde-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, POSE-N-LISTE:AUS |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_dossier_zwei_tabs_1218` | fix-v2-dossier-zwei-tabs-1218.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_fahrer_echt_1219` | fix-v2-fahrer-echt-1219.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_fermeture_1219` | fix-v2-fermeture-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_leitung_kennung_1219` | fix-v2-leitung-kennung-1219.md (Empfehlung an) | `concept:v2_ecran_terrain_1217` | - AN : les 15 profils du bureau et le Mitarbeiter, à 390 et à 1280. | POSE-N-LISTE, einstellung_VERDICTS-CLES-V2 |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_panne_je_fahrzeug_1219` | fix-v2-panne-je-fahrzeug-1219.md (Empfehlung an) | `fix:v2_signal_domaenen_1219` | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_sans_kopie_1219` | fix-v2-sans-kopie-1219.md (Empfehlung an) | — | src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js (Chromium, sans réseau) : echte_daten AN + données réelles | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_sprache_1219` | fix-v2-sprache-1219.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_ueberwachung_datum_1219` | fix-v2-ueberwachung-datum-1219.md (Empfehlung an) | — | d'avant (banc Chromium : même sha d5a6880a2cb28d0b, remesuré sur la tête fd4be69fb7 sans le correctif). Rien n'est écrit, aucune migration : | RESTE-POSE-N:AUS |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_wochen_montag_1218` | fix-v2-wochen-montag-1218.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:v2_zyklus_traeger_1219` | fix-v2-zyklus-traeger-1219.md (Empfehlung an) | `concept:v2_signal_zyklus_1219` `fix:v2_eskalation_katalog_1219` | — | POSE-N-LISTE:AUS |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `fix:vernetzung_rueckgaengig_1218` | fix-vernetzung-rueckgaengig-1218.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `ma:sicht_nur_ich_1219` | ma-sicht-nur-ich-1219.md (Empfehlung an) | — | Le banc Chromium scripts/c2-sicht-ma-hors-v2/sicht-ma-hors-v2.chromium.test.mjs pose un HOMONYME : une autre fiche, même | POSE-N-LISTE:AUS, POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `perf:mz_schnell_1218` | perf-mz-schnell-1218.md (Empfehlung an) | — | — | — |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `v2audit:k1_zweiter_1218` | v2audit-k1-zweiter-1218.md (Empfehlung an) | `concept:v2_dossier_1218` | — | POSE-N-LISTE |
-| ALLUMER (fiche : Empfehlung an) — à confirmer | `zwilling:chat_ereignis_1219` | zwilling-chat-ereignis-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2:aus, compte2_ALLUMAGE-POSE-N-C2 |
-| RESTE AUS (COORD) | `concept:v2_events_factures_1219` | concept-v2-events-factures-1219.md (Empfehlung an) | — | — | CLES-APRES-POSE-N:Restent AUS, compte2_ALLUMAGE-POSE-N-C2, compte2_ALLUMAGE-POSE-N-C2:allumer |
-| RESTE AUS (COORD) | `concept:v2_fristen_fragil_1219` | concept-v2-fristen-fragil-1219.md | — | — | CLES-APRES-POSE-N:Restent AUS, compte2_ALLUMAGE-POSE-N-C2 |
-| RESTE AUS (fiche) | `concept:v2_audit16_1218` | concept-v2-audit16-1218.md (Empfehlung aus) | — | — | — |
-| RESTE AUS (fiche) | `concept:v2_buero_listen_1219` | concept-v2-buero-listen-1219.md (Empfehlung aus) | `concept:v2_echte_daten_1217` | — | POSE-N-LISTE:Vert |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_abwaegung_rang_1219` | concept-v2-abwaegung-rang-1219.md (Empfehlung an) | `concept:v2_ecran_choix_1219` `concept:v2_inverse_reel_1219` | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_antwort_1219` | concept-v2-antwort-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_arbeit_1219` | concept-v2-arbeit-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_audit_04_05_1219` | concept-v2-audit-04-05-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_audit_10_4_1219` | concept-v2-audit-10-4-1219.md (Empfehlung an) | `concept:v2_ecran_mz_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_audit_12_1219` | concept-v2-audit-12-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_audit_14_15_1219` | concept-v2-audit-14-15-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_audit11_1219` | concept-v2-audit11-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_audit54_1219` | concept-v2-audit54-1219.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_auftrag_ein_fakt_1219` | concept-v2-auftrag-ein-fakt-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_autonomie_1216` | concept-v2-autonomie-1216.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_bestaetigung_verantwortlich_1219` | concept-v2-bestaetigung-verantwortlich-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_bildschirme_1219` | concept-v2-bildschirme-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_chiffres_1219` | concept-v2-chiffres-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ecran_choix_1219` | concept-v2-ecran-choix-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| RESTE AUS (COORD 08:38, interdit) | `concept:v2_ecran_krise_1217` | concept-v2-ecran-krise-1217.md (Empfehlung an) | — | — | POSE-N-LISTE:VERT, compte2_ALLUMAGE-POSE-N-C2, einstellung_VERDICTS-CLES-V2:ROUGE |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ecran_tafel_1219` | concept-v2-ecran-tafel-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ecran_zeit_1219` | concept-v2-ecran-zeit-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ecran_zeit_schnitt_1219` | concept-v2-ecran-zeit-schnitt-1219.md (Empfehlung an) | — | **Banc** : src/modules/v2/ansicht/zeit/__tests__/zeit-schnitt-1219.test.jsx (UTC + Europe/Berlin) ; Chromium 390 et 1280 : | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_entscheidung_anlegen_1219` | concept-v2-entscheidung-anlegen-1219.md (Empfehlung an) | — | - src/modules/v2/ansicht/entscheidung/__tests__/entscheidung-anlegen-a2-chromium.test.js : Chromium 390 et 1280, réseau | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_equipe_1219` | concept-v2-equipe-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_faisable_1219` | concept-v2-faisable-1219.md (Empfehlung an) | — | — | POSE-N-LISTE:AUS, compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_fristen_echt_1219` | concept-v2-fristen-echt-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_glossar_1219` | concept-v2-glossar-1219.md (Empfehlung an) | — | - src/modules/v2/ansicht/glossar/__tests__/glossar-a30-chromium.test.js : la Lage complète dans Chromium, 390 et 1280, | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_inverse_1219` | concept-v2-inverse-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_inverse_reel_1219` | concept-v2-inverse-reel-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
+| RESTE AUS (COORD 08:38, interdit) | `concept:v2_krise_voll_1218` | concept-v2-krise-voll-1218.md (Empfehlung an) | `concept:v2_ecran_krise_1217` | — | CLES-V2-ETEINTES-INCIDENT-1219, RALLUMAGE-V2-1219, compte2_ALLUMAGE-POSE-N-C2, einstellung_VERDICTS-CLES-V2:ALLUMER |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_lage_umfang_1218` | concept-v2-lage-umfang-1218.md (Empfehlung an) | `concept:v2_ecran_lage_voll_1218` | **Bancs** : src/modules/v2/ansicht/umfang/__tests__/lage-umfang-1218.test.jsx et lage-umfang-1218-chromium.test.js. | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_liste_karte_1219` | concept-v2-liste-karte-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ma_optionen_1219` | concept-v2-ma-optionen-1219.md (Empfehlung an) | `concept:v2_ecran_terrain_1217` | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_maxalter_1219` | concept-v2-maxalter-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_messen_1219` | concept-v2-messen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_modell_ebenen_1219` | concept-v2-modell-ebenen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_neuberechnen_1219` | concept-v2-neuberechnen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2, compte2_ALLUMAGE-POSE-N-C2:vert |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_niveau4_1219` | concept-v2-niveau4-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_perf_1219` | concept-v2-perf-1219.md (Empfehlung an) | — | — | POSE-N-LISTE:AUS |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_pilot_1218` | concept-v2-pilot-1218.md (Empfehlung an) | `concept:v2_pilot_1219` `concept:v2_echte_daten_1217` `concept:v2_vergleich_1219` | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_pilot_1219` | concept-v2-pilot-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_pilot_profil_1219` | concept-v2-pilot-profil-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_population_1219` | concept-v2-population-1219.md (Empfehlung an) | `concept:v2_pilot_profil_1219` | — | POSE-N-LISTE, compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_prognose_echt_1219` | concept-v2-prognose-echt-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_rechnungen_echt_1219` | concept-v2-rechnungen-echt-1219.md (Empfehlung an) | `concept:v2_echte_daten_1217` | — | RESTE-POSE-N |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ressource_rueckkehr_1219` | concept-v2-ressource-rueckkehr-1219.md (Empfehlung an) | — | - Matériel : **1440 min (1 Tag)** après la fin du dernier jour prévu sur la Baustelle — source : concept 5 l. 309 et 7.8 l. 555 (contrôle et | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_signal_eintraege_1219` | concept-v2-signal-eintraege-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_signal_zyklus_1219` | concept-v2-signal-zyklus-1219.md (Empfehlung an) | `concept:v2_signal_zustaende_1218` | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_signale_alle_1218` | concept-v2-signale-alle-1218.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_stammqualitaet_1219` | concept-v2-stammqualitaet-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_vergleich_1219` | concept-v2-vergleich-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_versprechen_1219` | concept-v2-versprechen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_verstehen_1219` | concept-v2-verstehen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_wahrheit06_1219` | concept-v2-wahrheit06-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_zeit_audit13_1219` | concept-v2-zeit-audit13-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_zeit_genau_1219` | concept-v2-zeit-genau-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ziel_echt_1218` | concept-v2-ziel-echt-1218.md (Empfehlung an) | `concept:v2_ecran_steuerung_1218` | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_ziel_rahmen_1219` | concept-v2-ziel-rahmen-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_zugang_c1_1219` | concept-v2-zugang-c1-1219.md (Empfehlung an) | — | Écrans corrigés (banc chromium zugang-c1-1219-chromium.test.js, 390/1440, clair/sombre) : Lage voll (segments | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_zwei_tabs_c2_1219` | concept-v2-zwei-tabs-c2-1219.md (Empfehlung an) | `zwilling:chat_ereignis_1219` `zwilling:ein_zustand_1213` | Chromium réel, le VRAI chatEreignis.js servi par vite, serveur PGlite (arbre entier des migrations), 0 hôte réel. | compte2_ALLUMAGE-POSE-N-C2 |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_zwilling_graphe_1219` | concept-v2-zwilling-graphe-1219.md (Empfehlung an) | `concept:v2_zwilling_reel_1219` | téléphone (banc chromium 390). | compte2_ALLUMAGE-POSE-N-C2:À allumer |
+| ALLUMER (Chef, sous vérif CSS) | `concept:v2_zwilling_reel_1219` | concept-v2-zwilling-reel-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2, compte2_ALLUMAGE-POSE-N-C2:À allumer |
+| ALLUMER (Chef, sous vérif CSS) | `fix:assistent_ma_abwesend_1219` | fix-assistent-ma-abwesend-1219.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:bestaetigung_version_1219` | fix-bestaetigung-version-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `fix:datum_anzeige_1219` | fix-datum-anzeige-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `fix:ereignis_frist_vorwaerts_1219` | fix-ereignis-frist-vorwaerts-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `fix:exklusiv_ressource_1219` | fix-exklusiv-ressource-1219.md (Empfehlung an) | — | — | POSE-N-LISTE:AUS, POSE-N-LISTE:rouge |
+| ALLUMER (Chef, sous vérif CSS) | `fix:namen_ohne_id_1219` | fix-namen-ohne-id-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, POSE-N-LISTE:AUS |
+| ALLUMER (Chef, sous vérif CSS) | `fix:null_statt_0_1218` | fix-null-statt-0-1218.md (Empfehlung an) | — | — | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `fix:pilot_kopie_wort_1219` | fix-pilot-kopie-wort-1219.md (Empfehlung an) | — | Rien d'autre ne change : pas de CSS, pas de donnée. Avec echte_daten AUS, l'écran est sur la copie : le texte d'hier reste vrai et reste. | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:planspiel_gesten_null_1219` | fix-planspiel-gesten-null-1219.md (Empfehlung an) | — | **Pourquoi** : question de PLANSPIEL (vérif CSS de planspiel:ablauf_innen_1218) : l'intérieur d'un Ablauf affichait « 0 Gesten ». Le lecte | POSE-N-LISTE:AUS, POSE-N-LISTE, RESTE-POSE-N |
+| ALLUMER (Chef, sous vérif CSS) | `fix:sicht_reel_leser_1219` | fix-sicht-reel-leser-1219.md (Empfehlung an) | — | — | RESTE-POSE-N:AUS |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_dossier_garde_1219` | fix-v2-dossier-garde-1219.md (Empfehlung an) | — | — | POSE-N-LISTE, POSE-N-LISTE:AUS |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_dossier_zwei_tabs_1218` | fix-v2-dossier-zwei-tabs-1218.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_fahrer_echt_1219` | fix-v2-fahrer-echt-1219.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_fermeture_1219` | fix-v2-fermeture-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_leitung_kennung_1219` | fix-v2-leitung-kennung-1219.md (Empfehlung an) | `concept:v2_ecran_terrain_1217` | - AN : les 15 profils du bureau et le Mitarbeiter, à 390 et à 1280. | POSE-N-LISTE, einstellung_VERDICTS-CLES-V2 |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_panne_je_fahrzeug_1219` | fix-v2-panne-je-fahrzeug-1219.md (Empfehlung an) | `fix:v2_signal_domaenen_1219` | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_sans_kopie_1219` | fix-v2-sans-kopie-1219.md (Empfehlung an) | — | src/__tests__/c2-sans-kopie-1219/sans-kopie-1219.test.js (Chromium, sans réseau) : echte_daten AN + données réelles | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_sprache_1219` | fix-v2-sprache-1219.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_ueberwachung_datum_1219` | fix-v2-ueberwachung-datum-1219.md (Empfehlung an) | — | d'avant (banc Chromium : même sha d5a6880a2cb28d0b, remesuré sur la tête fd4be69fb7 sans le correctif). Rien n'est écrit, aucune migration : | RESTE-POSE-N:AUS |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_wochen_montag_1218` | fix-v2-wochen-montag-1218.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `fix:v2_zyklus_traeger_1219` | fix-v2-zyklus-traeger-1219.md (Empfehlung an) | `concept:v2_signal_zyklus_1219` `fix:v2_eskalation_katalog_1219` | — | POSE-N-LISTE:AUS |
+| ALLUMER (Chef, sous vérif CSS) | `fix:vernetzung_rueckgaengig_1218` | fix-vernetzung-rueckgaengig-1218.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `ma:sicht_nur_ich_1219` | ma-sicht-nur-ich-1219.md (Empfehlung an) | — | Le banc Chromium scripts/c2-sicht-ma-hors-v2/sicht-ma-hors-v2.chromium.test.mjs pose un HOMONYME : une autre fiche, même | POSE-N-LISTE:AUS, POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `perf:mz_schnell_1218` | perf-mz-schnell-1218.md (Empfehlung an) | — | — | — |
+| ALLUMER (Chef, sous vérif CSS) | `v2audit:k1_zweiter_1218` | v2audit-k1-zweiter-1218.md (Empfehlung an) | `concept:v2_dossier_1218` | — | POSE-N-LISTE |
+| ALLUMER (Chef, sous vérif CSS) | `zwilling:chat_ereignis_1219` | zwilling-chat-ereignis-1219.md (Empfehlung an) | — | — | compte2_ALLUMAGE-POSE-N-C2:aus, compte2_ALLUMAGE-POSE-N-C2 |
+| RESTE AUS (COORD 08:38, interdit) | `concept:v2_events_factures_1219` | concept-v2-events-factures-1219.md (Empfehlung an) | — | — | CLES-APRES-POSE-N:Restent AUS, compte2_ALLUMAGE-POSE-N-C2, compte2_ALLUMAGE-POSE-N-C2:allumer |
+| RESTE AUS (COORD 08:38, interdit) | `concept:v2_fristen_fragil_1219` | concept-v2-fristen-fragil-1219.md | — | — | CLES-APRES-POSE-N:Restent AUS, compte2_ALLUMAGE-POSE-N-C2 |
+| RESTE AUS (fiche : Empfehlung aus) | `concept:v2_audit16_1218` | concept-v2-audit16-1218.md (Empfehlung aus) | — | — | — |
+| RESTE AUS (fiche : Empfehlung aus) | `concept:v2_buero_listen_1219` | concept-v2-buero-listen-1219.md (Empfehlung aus) | `concept:v2_echte_daten_1217` | — | POSE-N-LISTE:Vert |
 | RESTE AUS (Projekte : le Chef) | `concept:v2_projekte_deckel_1219` | concept-v2-projekte-deckel-1219.md (Empfehlung an) | — | — | POSE-N-LISTE |
 | RESTE AUS (Projekte : le Chef) | `planspiel:innen_projekte_1218` | planspiel-innen-projekte-1218.md | — | — | — |
 
