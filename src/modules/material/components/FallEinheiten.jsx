@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { materialVerlauf, normName } from "../logic.js";
-import { fallOrtHier, tagText } from "../../v2/ansicht/mz/fallOrt.js";
+import { fallOrtHier, tagText, fristZeile } from "../../v2/ansicht/mz/fallOrt.js";
 
 /** PUR : → { text, positionen:[{ key, name, menge, status }] } pour la Baustelle et le jour du cas. */
 export function fallEinheitenBild(verlauf, ort) {
@@ -30,6 +30,7 @@ export default function FallEinheiten({ weeks = null, mat = {}, zuSeg = null }) 
   return (
     <section className="tb-ablauf" role="status" aria-label={tt("Aus Mein Zwilling")} data-anker="material.fall-einheiten" data-fall-tag={ort.tag || ""}>
       <p><b>{tt("Aus Mein Zwilling · Material bereitstellen")}</b> · {tt(b.text)}</p>
+      {fristZeile(ort) ? <p className="tb-hinweis" data-anker="fall.frist">{tt(fristZeile(ort))}</p> : null}{/* A53 (fix:v2_a53_rueckweg_1219 ; AUS : lien d'hier → rien) */}
       {b.positionen.length ? <ul>{b.positionen.map((p) => <li key={p.key} data-position={p.name}>{p.name} · {p.menge == null ? tt("Menge nicht gemessen") : p.menge} · {tt(p.status || "Stand nicht gemessen")}</li>)}</ul> : null}
       {zuSeg ? <button type="button" className="tb-knopf" data-geste="mat-fall-woche" onClick={() => zuSeg("woche")}>{tt("Wochenplanung öffnen")}</button> : null}
     </section>
