@@ -1,0 +1,213 @@
+diff --git a/docs/schalter/planspiel-innen-signale-ohne-ablauf-1218.md b/docs/schalter/planspiel-innen-signale-ohne-ablauf-1218.md
+index c1cfaf68ee..215c111f10 100644
+--- a/docs/schalter/planspiel-innen-signale-ohne-ablauf-1218.md
++++ b/docs/schalter/planspiel-innen-signale-ohne-ablauf-1218.md
+@@ -30,6 +30,13 @@
+   - `kv_spiegel_fehler` : hors du profil Administrator, aucune Glocke, seulement la définition ;
+   - `nachricht` : le nombre et l'état, jamais l'expéditeur ni le texte.
+ 
++**Les 6 types de la pose n (V6-1, patch compte 2 `besoins/vague6/03`)** : `stammdaten_unvollstaendig`, `quelle_veraltet`,
++`v2_pilot_anhalten`, `v2_freigabe_neu_pruefen`, `ressource_zurueck`, `lektion_revision` — chacun porte SA clé dans le catalogue
++(`schalter`). Un lecteur par type (`signalInnen…`, même re-export par `signale.js`) ; tant que la clé du type OU
++`concept:signale_v2_1216` n'est pas « an » (`schalterAus`) : la définition seule, « Dieses Signal ist aus: keine Meldungen. »,
++aucune Glocke, aucun lien vers une personne. `v2_pilot_anhalten` (décision de la GF) : Glocken pour la Geschäftsführung seulement.
++Banc : `lesen/innen/__tests__/vague6-ohne-ablauf-6-1219.test.js`. Lohn/Projekte : manuell, auf Wunsch des Chefs — aucun de ces types n'en est.
++
+ **Montage (PLANSPIEL)** :
+ - la scène dessine `sig.<typ>` pour ces 5 types ;
+ - la table (`zuordnung-p2.json` → `zuordnung.gen.json`) reçoit `sig.<typ>` → `{ domaene: "signale", datei: "lesen/innen/signale.js", leser: <LESER_JE_TYP[typ]>, anker: "signale", filter: { code: <typ> } }` ;
+diff --git a/src/modules/planspiel1215/lesen/innen/__tests__/signal-ohne-ablauf.test.js b/src/modules/planspiel1215/lesen/innen/__tests__/signal-ohne-ablauf.test.js
+index c2fa41fe53..4e3857e436 100644
+--- a/src/modules/planspiel1215/lesen/innen/__tests__/signal-ohne-ablauf.test.js
++++ b/src/modules/planspiel1215/lesen/innen/__tests__/signal-ohne-ablauf.test.js
+@@ -30,8 +30,8 @@ const opt = (o = {}) => ({ profil: "chefin", heute: HEUTE, rechte: RECHTE, ...o
+ const LESER = { bg_anzeige_frist: lesenInnenBgAnzeigeFrist, push_fehlt: lesenInnenPushFehlt, kv_spiegel_fehler: lesenInnenKvSpiegelFehler, dauerauftrag: lesenInnenDauerauftrag, nachricht: lesenInnenNachricht };
+ 
+ describe("les 5 types sans Ablauf, lus du catalogue", () => {
+-  it("exactement les 5 du catalogue qui portent ohneAblauf", () => {
+-    expect([...OHNE_ABLAUF].sort()).toEqual(["bg_anzeige_frist", "dauerauftrag", "kv_spiegel_fehler", "nachricht", "push_fehlt"]);
++  it("exactement les types du catalogue qui portent ohneAblauf, chacun avec son lecteur (V6-1 : 5 + les 6 de la pose n)", () => {
++    expect([...OHNE_ABLAUF].sort()).toEqual(Object.keys(LESER_JE_TYP).sort());
+     expect(OHNE_ABLAUF).toEqual(PLAN.filter((s) => s.ohneAblauf).map((s) => s.typ));
+   });
+   it("signale.js (le module que l'hôte charge) exporte un lecteur par type ; le lecteur PAR DÉFAUT du domaine reste lesenInnenSignale", () => {
+diff --git a/src/modules/planspiel1215/lesen/innen/__tests__/vague6-ohne-ablauf-6-1219.test.js b/src/modules/planspiel1215/lesen/innen/__tests__/vague6-ohne-ablauf-6-1219.test.js
+new file mode 100644
+index 0000000000..522e3452e2
+--- /dev/null
++++ b/src/modules/planspiel1215/lesen/innen/__tests__/vague6-ohne-ablauf-6-1219.test.js
+@@ -0,0 +1,57 @@
++// RELECTURE-VAGUE6 / C2-V6-QUALIFIER (compte 2, I88, 19.12.2026) · V6-1 : les 6 types sans Ablauf que la pose n ajoute au catalogue
++// (stammdaten_unvollstaendig, quelle_veraltet, v2_pilot_anhalten, v2_freigabe_neu_pruefen, ressource_zurueck, lektion_revision)
++// ont leur lecteur, CHACUN SOUS SA CLÉ (signalPlan `schalter` + concept:signale_v2_1216) :
++//   clé AUS → la définition seule, aucune Glocke, aucun lien vers une personne ; clé AN → les Glocken du type, gardes de n° 47.
++//   v2_pilot_anhalten : décision de la GF → ses Glocken pour la chefin seulement (comme kv_spiegel_fehler pour l'Admin).
++//   Les 5 de n° 47 (sans clé) ne changent pas. Jamais Lohn, jamais titel/text/details.
++import { describe, it, expect } from "vitest";
++import * as SIG from "../signale.js";
++import { SIGNALE as PLAN } from "../../../../signale1216/signalPlan.js";
++import { OHNE_ABLAUF, LESER_JE_TYP, schalterAus } from "../signalOhneAblauf.js";
++
++const SECHS = ["stammdaten_unvollstaendig", "quelle_veraltet", "v2_pilot_anhalten", "v2_freigabe_neu_pruefen", "ressource_zurueck", "lektion_revision"];
++const FUENF = ["bg_anzeige_frist", "push_fehlt", "kv_spiegel_fehler", "dauerauftrag", "nachricht"];
++const plan = (t) => PLAN.find((s) => s.typ === t);
++const RECHTE = ["lage", "cockpit", "koord", "entscheidungen"];
++const M = (id, typ, an) => ({ id, typ, an, created_at: "2026-12-17T09:00:00Z", gelesen_am: null, bestaetigt_am: null, titel: "GEHEIMER TITEL", text: "GEHEIMER TEXT", details: { betrag: 999 } });
++const meldungen = SECHS.map((t, i) => M(`s${i}`, t, `dispo:${plan(t).an.find((a) => a !== "traeger") || "einsatzleiter"}`));
++const karteAn = (t) => ({ "concept:signale_v2_1216": "an", [plan(t).schalter]: "an" });
++const opt = (profil = "chefin") => ({ profil, heute: "2026-12-18", rechte: RECHTE });
++const lies = (t, karte, profil) => SIG[LESER_JE_TYP[t]]({ karte, mitarbeiter: [{ id: "m1", name: "Test Person" }], meldungen }, opt(profil));
++
++describe("V6-1 · les 6 types sans Ablauf de la pose n", () => {
++  it("le catalogue : 11 types sans Ablauf = 11 lecteurs exportés par signale.js ; les 6 portent une clé, les 5 non", () => {
++    expect([...OHNE_ABLAUF].sort()).toEqual([...FUENF, ...SECHS].sort());
++    for (const t of OHNE_ABLAUF) expect(typeof SIG[LESER_JE_TYP[t]], t).toBe("function");
++    for (const t of SECHS) expect(plan(t).schalter, t).toBeTruthy();
++    for (const t of FUENF) expect(schalterAus(t, {})).toBe(false);
++    for (const t of SECHS) expect(plan(t).an).not.toContain("lohn");
++  });
++
++  for (const t of SECHS) {
++    it(`${t} · clé AUS (absente, « aus », « AN », signale_v2 seule) : définition seule, aucune Glocke`, () => {
++      for (const k of [{}, { [plan(t).schalter]: "aus" }, { "concept:signale_v2_1216": "an", [plan(t).schalter]: "AN" }, { "concept:signale_v2_1216": "an" }, { [plan(t).schalter]: "an" }]) {
++        expect(schalterAus(t, k)).toBe(true);
++        const r = lies(t, k);
++        expect(r.signal.code).toBe(t);
++        expect(r.signal.hinweis).toBe("Dieses Signal ist aus: keine Meldungen.");
++        expect(r.signale[0].objekte).toEqual([]);
++        expect(r.objekte.filter((o) => o.art === "meldung")).toEqual([]);
++        expect(r.links.filter((l) => /^mitarbeiter:/.test(l.nach))).toEqual([]);
++      }
++    });
++    it(`${t} · clé AN : ses Glocken, sans titel/text/details`, () => {
++      const r = lies(t, karteAn(t), t === "v2_pilot_anhalten" ? "chefin" : "chefin");
++      expect(schalterAus(t, karteAn(t))).toBe(false);
++      expect(r.signale[0].objekte.length).toBe(1);
++      expect(JSON.stringify(r)).not.toMatch(/GEHEIM|999/);
++    });
++  }
++
++  it("v2_pilot_anhalten · clé AN : Glocken pour la GF seulement", () => {
++    const t = "v2_pilot_anhalten";
++    expect(lies(t, karteAn(t), "einsatzleiter").signale[0].objekte).toEqual([]);
++    expect(lies(t, karteAn(t), "einsatzleiter").signal.hinweis).toBe("Nur die Geschäftsführung sieht diese Meldungen.");
++    expect(lies(t, karteAn(t), "chefin").signale[0].objekte.length).toBe(1);
++  });
++});
+diff --git a/src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js b/src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js
+index b74979a494..b01366b68d 100644
+--- a/src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js
++++ b/src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js
+@@ -15,7 +15,7 @@
+ //   · nachricht : le nombre et l'état seulement, jamais l'expéditeur ni le texte.
+ //  Pur : ni React, ni réseau, ni horloge.
+ // ============================================================
+-import { SIGNALE as PLAN, paliersVon } from "../../../signale1216/signalPlan.js";
++import { SIGNALE as PLAN, paliersVon, signaleV2An, signalAktiv } from "../../../signale1216/signalPlan.js";
+ import { NICHT_GELESEN, txt, liste, istObj } from "./_innen.js";
+ import { lesenInnenSignale } from "./signale.js";
+ 
+@@ -31,7 +31,7 @@ const wer = (s, p) => (p === "traeger" && txt(s.traegerGrund) ? txt(s.traegerGru
+ const KANAL = Object.freeze({ sofort: "sofort (Glocke und Push)", digest: "einmal am Tag gesammelt", still: "still (nur in der App)" });
+ const fristText = (f) => (!f ? "keine Frist" : f.std != null ? `${f.std} Std.` : f.wt != null ? `${f.wt} Werktage` : NICHT_GELESEN);
+ const OHNE_PERSON = new Set(["bg_anzeige_frist"]);   // accident du travail : jamais relié à une personne
+-const NUR_EMPFAENGER = new Set(["kv_spiegel_fehler"]);   // technique : seuls les destinataires du catalogue (signalPlan `an`) voient ses Glocken
++const NUR_EMPFAENGER = new Set(["kv_spiegel_fehler", "v2_pilot_anhalten"]);   // + RELECTURE-VAGUE6 (V6-1) : l'arrêt du pilote est la décision de la GF   // technique : seuls les destinataires du catalogue (signalPlan `an`) voient ses Glocken
+ 
+ /** La définition du catalogue d'un type (à qui, canal, quand, délai, paliers, pourquoi sans Ablauf). */
+ export function signalDefinition(typ) {
+@@ -50,14 +50,25 @@ export function signalDefinition(typ) {
+ }
+ 
+ /** Resserre la sortie de lesenInnenSignale sur un type sans Ablauf, avec ses gardes. */
+-export function aufTypFokussieren(voll, typ, { profil = null } = {}) {
++/** V6-1 : vrai si le type est porté par une clé (`schalter`) et que cette clé, ou la clé des signaux V2, n'est pas « an ». */
++export function schalterAus(typ, karte) {
++  const s = PLAN.find((x) => x.typ === typ);
++  if (!s || !txt(s.schalter)) return false;
++  const k = istObj(karte) ? karte : null;
++  return !(k && signaleV2An(k) && signalAktiv(s, k));
++}
++const NUR_TEXT = Object.freeze({ v2_pilot_anhalten: "Nur die Geschäftsführung sieht diese Meldungen." });
++
++export function aufTypFokussieren(voll, typ, { profil = null, karte = undefined } = {}) {
+   const d = signalDefinition(typ);
+   if (!istObj(voll) || !d) return voll;
+   if (voll.verweigert === true) return voll;
+   const typId = `signaltyp:${typ}`;
+   const nurAdmin = NUR_EMPFAENGER.has(typ) && !liste((PLAN.find((x) => x.typ === typ) || {}).an).includes(txt(profil));
++  // V6-1 : un type porté par SA clé (`schalter`, signalPlan) n'existe pas tant qu'elle n'est pas « an » : la définition seule, aucune Glocke.
++  const typAus = schalterAus(typ, karte);
+   const eintrag = liste(voll.signale).find((x) => x && x.code === typ) || null;
+-  const meldungen = nurAdmin ? [] : liste(eintrag && eintrag.objekte);
++  const meldungen = nurAdmin || typAus ? [] : liste(eintrag && eintrag.objekte);
+   const behalten = new Set([typId, ...meldungen]);
+   const objekte = liste(voll.objekte).filter((o) => o && behalten.has(o.id));
+   let links = liste(voll.links).filter((l) => l && behalten.has(l.von));
+@@ -65,10 +76,10 @@ export function aufTypFokussieren(voll, typ, { profil = null } = {}) {
+   const personen = new Set(links.map((l) => txt(l.nach)).filter((n) => /^mitarbeiter:/.test(n)));
+   const aus = {
+     domaene: DOMAENE, titel: d.titel, stand: voll.stand,
+-    signal: { ...d, hinweis: nurAdmin ? "Nur der Administrator sieht diese Meldungen." : OHNE_PERSON.has(typ) ? "Nur die Anzahl: nie, wen der Unfall betrifft." : null },
++    signal: { ...d, hinweis: typAus ? "Dieses Signal ist aus: keine Meldungen." : nurAdmin ? (NUR_TEXT[typ] || "Nur der Administrator sieht diese Meldungen.") : OHNE_PERSON.has(typ) ? "Nur die Anzahl: nie, wen der Unfall betrifft." : null },
+     objekte, links,
+     ablaeufe: [],
+-    signale: [{ code: typ, titel: d.titel, anzahl: nurAdmin ? NICHT_GELESEN : eintrag ? eintrag.anzahl : NICHT_GELESEN, objekte: [...meldungen].sort() }],
++    signale: [{ code: typ, titel: d.titel, anzahl: nurAdmin || typAus ? NICHT_GELESEN : eintrag ? eintrag.anzahl : NICHT_GELESEN, objekte: [...meldungen].sort() }],
+     gesten: [],
+     nichtGelesen: liste(voll.nichtGelesen),
+   };
+@@ -83,7 +94,7 @@ export function aufTypFokussieren(voll, typ, { profil = null } = {}) {
+ /** L'intérieur d'un type sans Ablauf (`typ` ∈ OHNE_ABLAUF) ; un autre type → null. */
+ export function lesenInnenSignalOhneAblauf(typ, quellen = {}, opts = {}) {
+   if (!OHNE_ABLAUF.includes(typ)) return null;
+-  return aufTypFokussieren(lesenInnenSignale(quellen, opts), typ, opts);
++  return aufTypFokussieren(lesenInnenSignale(quellen, opts), typ, { ...opts, karte: istObj(quellen) ? quellen.karte : undefined });
+ }
+ 
+ /** Un lecteur par type (ce que la table de l'hôte appelle pour « sig.<typ> »). */
+@@ -92,6 +103,13 @@ export const lesenInnenPushFehlt = (quellen = {}, opts = {}) => lesenInnenSignal
+ export const lesenInnenKvSpiegelFehler = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("kv_spiegel_fehler", quellen, opts);
+ export const lesenInnenDauerauftrag = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("dauerauftrag", quellen, opts);
+ export const lesenInnenNachricht = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("nachricht", quellen, opts);
++// RELECTURE-VAGUE6 (V6-1, compte 2) : les 6 types sans Ablauf que la pose n ajoute au catalogue, chacun sous SA clé (schalterAus).
++export const lesenInnenStammdatenUnvollstaendig = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("stammdaten_unvollstaendig", quellen, opts);
++export const lesenInnenQuelleVeraltet = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("quelle_veraltet", quellen, opts);
++export const lesenInnenV2PilotAnhalten = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("v2_pilot_anhalten", quellen, opts);
++export const lesenInnenV2FreigabeNeuPruefen = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("v2_freigabe_neu_pruefen", quellen, opts);
++export const lesenInnenRessourceZurueck = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("ressource_zurueck", quellen, opts);
++export const lesenInnenLektionRevision = (quellen = {}, opts = {}) => lesenInnenSignalOhneAblauf("lektion_revision", quellen, opts);
+ // Les mêmes, sous le nom que ./signale.js exporte (le module que l'hôte charge pour « signale ») : hors du motif /^lesenInnen/, pour
+ // que le lecteur PAR DÉFAUT du domaine (host/innen.js : la première clé lesenInnen*) reste lesenInnenSignale.
+ export const signalInnenBgAnzeigeFrist = lesenInnenBgAnzeigeFrist;
+@@ -99,8 +117,17 @@ export const signalInnenPushFehlt = lesenInnenPushFehlt;
+ export const signalInnenKvSpiegelFehler = lesenInnenKvSpiegelFehler;
+ export const signalInnenDauerauftrag = lesenInnenDauerauftrag;
+ export const signalInnenNachricht = lesenInnenNachricht;
++export const signalInnenStammdatenUnvollstaendig = lesenInnenStammdatenUnvollstaendig;
++export const signalInnenQuelleVeraltet = lesenInnenQuelleVeraltet;
++export const signalInnenV2PilotAnhalten = lesenInnenV2PilotAnhalten;
++export const signalInnenV2FreigabeNeuPruefen = lesenInnenV2FreigabeNeuPruefen;
++export const signalInnenRessourceZurueck = lesenInnenRessourceZurueck;
++export const signalInnenLektionRevision = lesenInnenLektionRevision;
+ /** Le lecteur de chaque type, pour la table de l'hôte : sig.<typ> → { domaene: "signale", leser }. */
+ export const LESER_JE_TYP = Object.freeze({
+   bg_anzeige_frist: "signalInnenBgAnzeigeFrist", push_fehlt: "signalInnenPushFehlt", kv_spiegel_fehler: "signalInnenKvSpiegelFehler",
+   dauerauftrag: "signalInnenDauerauftrag", nachricht: "signalInnenNachricht",
++  stammdaten_unvollstaendig: "signalInnenStammdatenUnvollstaendig", quelle_veraltet: "signalInnenQuelleVeraltet",
++  v2_pilot_anhalten: "signalInnenV2PilotAnhalten", v2_freigabe_neu_pruefen: "signalInnenV2FreigabeNeuPruefen",
++  ressource_zurueck: "signalInnenRessourceZurueck", lektion_revision: "signalInnenLektionRevision",
+ });
+diff --git a/src/modules/planspiel1215/lesen/innen/signale.js b/src/modules/planspiel1215/lesen/innen/signale.js
+index 5538eac77e..26801d5c49 100644
+--- a/src/modules/planspiel1215/lesen/innen/signale.js
++++ b/src/modules/planspiel1215/lesen/innen/signale.js
+@@ -21,7 +21,7 @@ import {
+   NICHT_GELESEN, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel,
+   katalogAblaeufe, ablaeufeBauen, gestenBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
+ } from "./_innen.js";
+-import { mitKw, standTag } from "./_kw.js"; export { signalInnenBgAnzeigeFrist, signalInnenPushFehlt, signalInnenKvSpiegelFehler, signalInnenDauerauftrag, signalInnenNachricht } from "./signalOhneAblauf.js";   // la semaine (option kw, ordre COORD 22:52) ; P 19.12 : les 5 signaux sans Ablauf (noms hors /^lesenInnen/ : le lecteur par défaut du domaine reste lesenInnenSignale)
++import { mitKw, standTag } from "./_kw.js"; export { signalInnenBgAnzeigeFrist, signalInnenPushFehlt, signalInnenKvSpiegelFehler, signalInnenDauerauftrag, signalInnenNachricht, signalInnenStammdatenUnvollstaendig, signalInnenQuelleVeraltet, signalInnenV2PilotAnhalten, signalInnenV2FreigabeNeuPruefen, signalInnenRessourceZurueck, signalInnenLektionRevision } from "./signalOhneAblauf.js";   // la semaine (option kw, ordre COORD 22:52) ; P 19.12 : les 5 signaux sans Ablauf (noms hors /^lesenInnen/ : le lecteur par défaut du domaine reste lesenInnenSignale)
+ 
+ export const DOMAENE = "signale";
+ export const INNEN_SIGNALE_SCHALTER = "planspiel:innen_signale_1218";
