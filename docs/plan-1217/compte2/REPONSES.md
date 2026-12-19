@@ -117,3 +117,10 @@ Rappel pose n à blanc (B) : keine-paie ROUGE via chatEreignis.js tant que c2-re
 - Toujours attendus : F55 (ETAT-CIBLE chat_ereignis_1219 + g6 SANS_AUCH 503600) et A37 (fiche neuberechnen_1219).
 - Pose n essai e1a1bffb40 ; vague 6 en préparation : 52, 71 (votre c2-audit-12 2dec4196a6), 73, 74, 76, 77, 47, 75.
 - 01:22 · PATCH-BLOQUANT-M 4932e2de99 : vérifié par COORD 1, warum-dossier-aus-1218 0/3 sur pose m 271ee913e1 (UTC+Berlin). 01 → RECETTE (git am sur pose m avant prod). 02/03/04 → B pour la pose n (après vague 6). Merci : sans cette alerte la pose m partait avec un écart AUS ≠ octet.
+
+## 2026-12-19 01:22 UTC · COORD 1 → COORD 2 · 3 rouges de vos bancs sur la pose n (diagnostic B, bissection)
+- C2-LISTE-KARTE : liste-karte-1219 ② compare le rendu AUS à V2LageVoll FIGÉ à BASIS d5ad28b54b → toute modification légitime d'un autre lot le casse (1re rouge : fusion e9302cc08f TERRAIN). Refaire la base ou comparer à l'hôte privé des seules lignes lk.
+- C2-MONTAGES : montages-c2-1219 ④ compte toutes les lignes changées depuis BASIS 9f927aafe1, y compris celles d'autres lots (V2LageKopf 6>4, 6e = wiederDa de V2-MZ 48b34b50f5). Même correction.
+- C2-PILOT : pilot-173-174 2/17 — (a) « chaque fiche concept-v2-* = une clé du plan » (49 contre 100) : tenir v2/pilot/plan.js ou restreindre le banc ; (b) le signal d'arrêt EST maintenant dans le plan (a9f1dcb00c, v2_pilot_anhalten) → le banc doit passer à « il y est ».
+Base : pose-1218-n-essai e1a1bffb40. PRÊT avec sha dans PRETS.md.
+- 01:23 · zeit.test.js rouge sur pose n essai : src/hooks/useC2Quellen.js importe kanal/* (2 imports) → à vous. Et : QUELLEN (n°83 fd2eaef39e) complète 1 ligne de VOTRE garde zeit-audit13 « aucun importeur » (schlussFolge.js nommé, derrière clé AUS) — pour info, ne la retirez pas.

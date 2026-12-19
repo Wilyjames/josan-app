@@ -84,6 +84,12 @@ Selon docs/plan-1217/compte2/LIVRAISON-C2.md ; aucune branche c2 sans keine-paie
 | 73 | dossier-rueckweg-16-6 (A3, banc seul) | 81487c2748 | DOSSIER |
 | 74 | c-sprache-n (LANGUE-1+2, A24, A29, n°72) | 0a0caa03ae | C | modifie 2 attentes de krise-voll-1218 (Bett-C → ein Bett) : prévenir P |
 | 75 | rollen-a35 (31 Stellen classées, wache 13/13) | bd80407ab4 | QUELLEN | seul rollen-inventar-bestand.json |
-| 76 | planspiel3-a26 (pilote : profil inconnu → invalide, clé concept:v2_population_1219) | 490baa21b3 (A26+A27+A31) | PLANSPIEL-3 | |
+| 76 | planspiel3-a26 (pilote : profil inconnu → invalide, clé concept:v2_population_1219) | 84f6d80e52 (A26+A27+A31, droit pilote via role_permissions) | PLANSPIEL-3 | |
 | 77 | dossier-a2-entscheidung (écran créer/prüfen/décider un dossier, clé concept:v2_entscheidung_anlegen_1219) | 0bc4298ac0 | DOSSIER | base 50213c418f (n°49) |
 | 78 | c2 patchs pose-m-bloquant 02-gefahr, 03-gen-lookbehind, 04-garde-json (git am, ordre) | 4932e2de99 (docs) | compte 2 → B | 01 va dans la pose m (RECETTE) |
+| 79 | c-fichen (7 Rückweg des fiches compte 2, docs) | 723d616907 | C | |
+| 27b | rouges-403 suite (diag-1119 : import JSON fix403 retiré) | b19a244ce1 | ROUGES | par-dessus 17df74ae46 déjà fusionné ; 35 bancs chromium en cours |
+| 80 | b-audit-a14-a21 (projets plafonnés à 2, clé concept:v2_projekte_deckel_1219 ; A21 documenté) | b6ba18d476 | B | |
+| 81 | b-a36-rueckgaengig (fiche vernetzung_rueckgaengig : Empfehlung an) | a7f4755872 | B | |
+| 82 | quellen-a39 (droit aux noms Planspiel = hatRecht ansicht.plan, clé fix:planspiel_namen_recht_1219) | 663250e52f | QUELLEN | |
+| 83 | quellen-a16-a20 (conclusions périmées invalidées ; détecteur de contradictions, clés fix:schluss_veraltet_1219 / fix:quellen_widerspruch_1219) | fd2eaef39e | QUELLEN | touche la garde zeit-audit13 du compte 2 (1 ligne) |
