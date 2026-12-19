@@ -12,7 +12,7 @@ import { tt } from "../../../../i18n.js";
 import { leitstandRechnen } from "../../../zwillingRegler/leitstandPremium/modell.js";
 import { lageKopf } from "../lageKopf.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
-import { V2Dossier } from "../V2Dossier.jsx";
+import { V2Dossier } from "../V2Dossier.jsx"; import { glossarDazu } from "../glossar/V2Glossar.jsx";   /* A30 (19.12) : le glossaire 19.2 sous « Experte » (concept:v2_glossar_1219 ; AUS : rien) */
 import { v2SichtbarFuerIch, V2_ECRAN_DOSSIER } from "../schalter.js";   /* C2-MONTAGES-C2 (F33) : porte par profil (concept:v2_pilot_profil_1219 AUS = schalterAn) */
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
@@ -134,7 +134,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
           <p className="v2e-leise">{tt("Angewandte Regeln")}</p><ul>{ex.regeln.map((r) => <li key={r}>{tt(r)}</li>)}</ul>
           {ex.quellen.length ? <><p className="v2e-leise">{tt("Quellen")}</p><div className="v2e-quellen">{ex.quellen.map((x) => <span key={x.k} className="v2e-chip" data-gelesen={x.s === "gelesen" ? "ja" : "nein"}>{tt(x.k)}: {tt(x.s)}</span>)}</div></> : null}
           <p className="v2e-leise">{tt("Objekte der Rechnung")}</p><ul>{ex.objekte.map((o) => <li key={o}>{o}</li>)}</ul>
-        </details>
+        </details>{glossarDazu()}
       </div>
     </section>
   );
