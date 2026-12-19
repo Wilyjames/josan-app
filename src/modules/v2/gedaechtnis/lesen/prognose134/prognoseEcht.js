@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · L6 GEDÄCHTNIS · lesen/prognose134/prognoseEcht.js (compte 2, I166b, 19.12.2026) — concept §13.4 « Prévisions
-//  vérifiables » sur les VRAIES données. Modèle : lesen/repli22/ (I166) et lesen/rechnungenEcht.js (R25).
+//  vérifiables » sur les VRAIES données. Modèle : lesen/repli22/ (I166) et le lecteur réel des factures (R25).
 //  Source réelle : la table `public.n3_prognose_ist` (20261213660000_n3_prognose_ist.sql) — la photographie de la prévision
 //  du Vorausblick pour une KW, prise un jour donné (date d'émission posée par le serveur), écrite par la porte EXISTANTE
 //  n3_prognose_ist_merken (clé n3:q2_reste_1213). Droits déjà posés : `revoke all … from public, anon, authenticated` puis
