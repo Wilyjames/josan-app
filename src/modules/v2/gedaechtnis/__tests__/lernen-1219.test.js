@@ -97,12 +97,17 @@ const PAIE = /lohn|woche\.js$|AbwesenheitenView\.jsx$|vertretungQuelle\.js$|lohn
 const PLAN = "src/modules/v2/pilot/plan.js";
 const PLAN_LIGNE = "  { key: \"concept:v2_lernen_1219\", phase: \"vorbereitung\", sieht: MOTOR, was: \"Lektionen aus geprüften Fällen (r9), Motor und Tabelle\" },   // K-LERNEN-ECRAN : fiche r9 (merge cf92b3c0eb) absente du plan → pilot-173-174 ① rouge sur essai+r9";
 const MOTOR = /lernen1219|v2_lernen_1219/;
+// K-LERNEN-ECRAN : liste fermée de l'écran (chemins EXACTS). Le même banc vit sur croisement-r9-r4 (sans l'écran) et sur lernen-ecran :
+// la liste ne retient que ceux de ces deux chemins qui existent — leur usage sous clé AUS est prouvé par lernen-ecran-1219.test.jsx.
+const ECRAN = ["src/modules/v2/anschluss/LernenKarte.jsx", "src/modules/v2/gedaechtnis/lernenEcran1219.js"].filter((f) => fs.existsSync(path.join(process.cwd(), f)));
 const planNurZeile = (s) => { const z = s.split("\n").filter((l) => MOTOR.test(l)); return z.length === 1 && z[0] === PLAN_LIGNE; };
 /** Les fichiers de l'app (hors bancs, hors paie PAR NOM avant lecture) qui importent le moteur ou lisent la clé.
  *  PAIE (COORD3 13:10Z) : la liste vient de `git ls-files` avec la pathspec 12:06Z complète, PUIS chaque chemin est testé par
  *  /lohn/i sur le chemin ENTIER (\ → /) AVANT toute lecture ; `lesen` refuse lui-même un tel chemin (jamais une lecture silencieuse). */
 const PATHSPEC_1206 = [":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude,icase,glob)**/lohn/**", ":(exclude)src/modules/lohn", ":!src/lib/woche.js"];
-const paie = (f) => PAIE.test(String(f).split("\\").join("/"));
+// RÈGLE COORD3 13:18Z : deux faux positifs (« l·Ohne ») LUS par chemin EXACT (relatif, \ → /, casse comprise), rien d'autre.
+const AUSNAHMEN = Object.freeze(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
+const paie = (f) => { const n = String(f).split("\\").join("/"); return PAIE.test(n) && !AUSNAHMEN.includes(n); };
 const lesen = (f) => { if (paie(f)) throw new Error(`banc : lecture de paie refusée (${f})`); return fs.readFileSync(path.join(process.cwd(), f), "utf8"); };
 const appDateien = (wurzel = "src") => execFileSync("git", ["ls-files", "--", wurzel, ...PATHSPEC_1206], { encoding: "utf8" }).split("\n");
 function nutzer(lies = lesen, dateien = appDateien()) {
@@ -112,17 +117,17 @@ function nutzer(lies = lesen, dateien = appDateien()) {
 }
 
 describe("⑥ clé AUS : l'app ne change pas", () => {
-  it("aucun fichier de l'app n'importe lernen1219.js ni ne lit concept:v2_lernen_1219 (liste fermée : plan.js admis pour sa seule ligne)", () => {
-    expect(nutzer()).toEqual([]);
+  it("aucun fichier de l'app n'importe lernen1219.js ni ne lit concept:v2_lernen_1219 — sauf la LISTE FERMÉE de l'écran K-LERNEN-ECRAN (sous sa clé AUS, prouvée par lernen-ecran-1219.test.jsx) ; plan.js admis pour sa seule ligne", () => {
+    expect(nutzer()).toEqual(ECRAN);
     expect(planNurZeile(lesen(PLAN))).toBe(true);   // la ligne du plan est là, exacte et seule
   });
   it("contre-épreuve plan.js : une 2e mention, une ligne altérée ou un import dans plan.js le rendent importeur", () => {
     const echt = lesen(PLAN);
     const mit = (neu) => nutzer((f) => (f === PLAN ? neu : lesen(f)));
-    expect(mit(`${echt}\nimport { lektionAusEngagement } from "../gedaechtnis/lernen1219.js";\n`)).toEqual([PLAN]);
-    expect(mit(`${echt}\n// concept:v2_lernen_1219\n`)).toEqual([PLAN]);
-    expect(mit(echt.replace(PLAN_LIGNE, PLAN_LIGNE.replace("vorbereitung", "pilot")))).toEqual([PLAN]);
-    expect(mit(echt.replace(`${PLAN_LIGNE}\n`, ""))).toEqual([]);   // sans la ligne : aucun importeur (pilot-173-174 ① la réclame, pas ce banc)
+    expect(mit(`${echt}\nimport { lektionAusEngagement } from "../gedaechtnis/lernen1219.js";\n`)).toEqual([...ECRAN, PLAN]);
+    expect(mit(`${echt}\n// concept:v2_lernen_1219\n`)).toEqual([...ECRAN, PLAN]);
+    expect(mit(echt.replace(PLAN_LIGNE, PLAN_LIGNE.replace("vorbereitung", "pilot")))).toEqual([...ECRAN, PLAN]);
+    expect(mit(echt.replace(`${PLAN_LIGNE}\n`, ""))).toEqual(ECRAN);   // sans la ligne : aucun importeur (pilot-173-174 ① la réclame, pas ce banc)
     expect(PAIE.test("src/modules/x/app-audit-lohn-1.js") && PAIE.test("src/a/LohnAusgleichHinweis.jsx") && !PAIE.test("src/modules/v2/pilot/plan.js")).toBe(true);
   });
   it("contre-épreuve PAIE : un nom fabriqué « src/a/bLohnC.js » n'est jamais lu (espion, aucun vrai fichier ouvert), lesen le refuse", () => {
@@ -132,6 +137,15 @@ describe("⑥ clé AUS : l'app ne change pas", () => {
     expect(gelesen).toEqual(["src/a/sauber.js"]);   // le nom de paie est écarté AVANT la lecture
     expect(() => lesen("src/a/bLohnC.js")).toThrow(/paie refusée/);
     expect(appDateien().filter((f) => /(^|\/)lohn/i.test(f))).toEqual([]);   // la pathspec 12:06Z ôte déjà les noms ancrés ; « lohn » au milieu est ôté par paie() avant lecture
+  });
+  it("contre-épreuve EXCEPTIONS 13:18Z : les 2 chemins exacts sont LUS (un import de lernen1219 y serait vu) ; tout voisin reste refusé", () => {
+    for (const a of AUSNAHMEN) expect(appDateien(), a).toContain(a);   // présents dans la liste de git (pathspec 12:06Z)
+    const gelesen = [];
+    const spion = (f) => { gelesen.push(f); return 'import { vorschlagen } from "../../v2/gedaechtnis/lernen1219.js";'; };
+    const liste = [...AUSNAHMEN, "src/modules/ln/xdigitalOhneDokument.js", "src/modules/LN/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.jsx", "src/a/bLohnC.js"];
+    expect(nutzer(spion, liste)).toEqual([...AUSNAHMEN]);
+    expect(gelesen).toEqual([...AUSNAHMEN]);
+    expect(() => lesen("src/modules/ln/xdigitalOhneDokument.js")).toThrow(/paie refusée/);
   });
   it("contre-épreuve : le détecteur trouve bien un importeur quand il y en a un (le banc lui-même, compté à part)", () => {
     const s = fs.readFileSync("src/modules/v2/gedaechtnis/__tests__/lernen-1219.test.js", "utf8");
