@@ -87,6 +87,7 @@ const LECTEUR = {
   "fix:ereignis_frist_vorwaerts_1219": "sql:supabase/migrations/20261218595600_zwilling_ereignis_frist_vorwaerts.sql",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_nutzen_bilanz_1219": "ansicht/nutzen/schalter.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
   "fix:v2_zyklus_traeger_1219": "propagation/zyklus.js",   // I145b : clé c2 de la tête (règle C2_FICHE)
+  "ma:sicht_nur_ich_1219": "../maHeute/nurIch1219.js",   // I154d : clé c2 de la tête (I156, COMPTE2, fiche ma-sicht-nur-ich-1219.md) ; lecteur HORS v2
 };
 const CLES = Object.keys(LECTEUR);
 // I145b · RÈGLE ÉCRITE (aucune exemption au cas par cas) : une fiche docs/schalter/*-1219.md est une fiche c2 si le commit qui l'a
@@ -95,17 +96,24 @@ const CLES = Object.keys(LECTEUR);
 const MENTION = /Lohn\/Projekte\s*:?\s*manuell,?\s*auf Wunsch des Chefs/;
 // UN seul `git log` pour toutes les fiches (un appel par fiche dépassait le délai du banc) : pour chaque fiche, le PREMIER
 // commit qui l'a ajoutée (le plus ancien, comme `git log --diff-filter=A -- <fiche> | tail -1`).
+// I154d (bancs froids) : à froid (conteneur redémarré, pack de 5,4 Gio pas encore en mémoire), parcourir les ~34 000 commits de
+// l'histoire pour docs/schalter entier dépassait le délai (40 s). Une fiche *-1219.md ne peut être ajoutée qu'à partir de
+// la mi-décembre (la plus ancienne : 18.12.2026 21:35) : le parcours est borné à --since=2026-12-15 et aux seules fiches
+// *-1219.md (~2 700 commits ; même résultat, 88 fiches, mesuré le 19.12). Garde-fou : le test « chaque fiche *-1219.md a son
+// commit d'ajout » rougit si la borne en manquait une.
+const DEPUIS = "2026-12-15";
 let AJOUT = null;
 function ajoutVon(n) {
   if (!AJOUT) {
     AJOUT = new Map(); let kopf = null;
-    const out = execFileSync("git", ["log", "--diff-filter=A", "--name-only", "--format=@@%an%x09%s", "--", "docs/schalter"], { cwd: W, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    const out = execFileSync("git", ["log", `--since=${DEPUIS}`, "--diff-filter=A", "--name-only", "--format=@@%an%x09%s", "--", ":(glob)docs/schalter/*-1219.md"], { cwd: W, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
     for (const z of out.split("\n")) { if (z.startsWith("@@")) kopf = z.slice(2); else if (z.startsWith("docs/schalter/") && kopf !== null) AJOUT.set(z.slice("docs/schalter/".length), kopf); }
   }
   return AJOUT.get(n) || "";
 }
 const C2_CACHE = new Map();
 function c2Fiche(n) {
+  if (/^lohn/i.test(n)) return false;   // paie : une fiche lohn-* n'est jamais ouverte (et n'est jamais une clé c2)
   if (C2_CACHE.has(n)) return C2_CACHE.get(n);
   const [autor, titel = ""] = ajoutVon(n).split("\t");
   const ja = autor === "COMPTE2" || (/compte 2/i.test(titel) && MENTION.test(readFileSync(resolve(W, "docs/schalter", n), "utf8")));
@@ -142,8 +150,12 @@ const alle = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return
 const QUELLEN = alle(resolve(W, MOD, "v2"));
 
 describe("§2bis · inventaire fermé des clés c2", () => {
-  it("61 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
-    expect(CLES.length).toBe(61);
+  it("chaque fiche *-1219.md de docs/schalter a son commit d'ajout (la borne --since n'en manque aucune)", () => {
+    const ohne = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && !ajoutVon(n));
+    expect(ohne).toEqual([]);
+  });
+  it("62 clés ; chaque fiche c2 de docs/schalter (*-1219.md, règle C2_FICHE) est une clé de la liste, et réciproquement", () => {
+    expect(CLES.length).toBe(62);
     const fichen = readdirSync(resolve(W, "docs/schalter")).filter((n) => /-1219\.md$/.test(n) && c2Fiche(n)).sort();
     expect(CLES.map((k) => fiche(k).slice("docs/schalter/".length)).sort()).toEqual(fichen);
   });
