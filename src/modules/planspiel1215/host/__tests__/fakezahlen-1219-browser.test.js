@@ -1,6 +1,7 @@
 // ============================================================
-//  HOTFIX 19.12. — fix:planspiel_keine_fakezahlen_1219 dans Chromium (scène browser/planspiel.jsx ?an=1&fakezahlen=0|1, ville
-//  générée). Le relevé de PLANSPIEL (05:42Z) : un clic sur « Die nächsten Tage » (bed.gleis) traçait « 2 offen · … · 7 offen »,
+//  HOTFIX 19.12. — fix:planspiel_keine_fakezahlen_1219 dans Chromium (scène browser/planspiel.jsx ?an=1&prod=1&fakezahlen=0|1, ville
+//  générée ; prod=1 : les clés Planspiel/Leitstand AN dans la carte de prod relevée à 00:50Z). Clé AN : ni « erfunden » ni « Kopie »
+//  à l'écran (étiquettes de la ville et fiche ouverte). Le relevé de PLANSPIEL (05:42Z) : un clic sur « Die nächsten Tage » (bed.gleis) traçait « 2 offen · … · 7 offen »,
 //  les nombres du monde factice (docs/planspiel-1215/daten.json, bedingungen[].offen), pas ceux de l'app.
 //   ① clé AUS (?fakezahlen=0, carte lue sans la clé) : la ville d'hier — bed.gleis montre encore « 7 offen » (Kraftstoff, daten.json) ;
 //   ② clé AN, chefin / master / teamleiter / einsatzleiter / verwaltung × 390 / 1280 : bed.gleis, org.voraus, le Mitarbeiter
@@ -28,9 +29,17 @@ afterAll(async () => { if (browser) await browser.close(); if (server) await ser
 const oeffnen = async ({ profil = "chefin", breite = 1280, fake = "1" } = {}) => {
   const context = await browser.newContext({ viewport: { width: breite, height: breite <= 414 ? 844 : 900 } });
   const page = await context.newPage();
-  const fehler = []; page.on("pageerror", (e) => fehler.push(e.message)); page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text()); });
+  // la carte de prod (prod=1) : pour la Leitung (chefin, master), l'app ouvre ses canaux realtime, qui ne trouvent aucun serveur
+  // dans la scène (Supabase = 127.0.0.1:9, port refusé par Chromium) : le WebSocket refusé et le constat de l'app « Kanal
+  // abgewiesen (CHANNEL_ERROR) … transport failure ». Seules ces deux lignes-là sont écartées ; toute autre erreur de page ou de
+  // console reste comptée.
+  const SCENE_OHNE_REALTIME = [
+    /^WebSocket connection to 'ws:\/\/127\.0\.0\.1:9\/realtime\/v1\/websocket\?[^']*' failed: Error in connection establishment: net::ERR_UNSAFE_PORT$/,
+    /^\[realtime\] [a-z_]+ : Kanal abgewiesen \(CHANNEL_ERROR\) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz channel error: transport failure$/,
+  ];
+  const fehler = []; page.on("pageerror", (e) => fehler.push(e.message)); page.on("console", (m) => { if (m.type() === "error" && !SCENE_OHNE_REALTIME.some((r) => r.test(m.text()))) fehler.push(m.text()); });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" ? r.continue() : r.abort(); });
-  await page.goto(`${basis}${SEITE}?p=${profil}&an=1&fakezahlen=${fake}`, { timeout: 120000 });
+  await page.goto(`${basis}${SEITE}?p=${profil}&an=1&prod=1&fakezahlen=${fake}`, { timeout: 120000 });   // prod=1 : les clés Planspiel/Leitstand de la carte de prod (00:50Z)
   await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
   await page.click('[data-geste="planspiel-reiter-planspiel"]');
   await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 });
@@ -48,6 +57,7 @@ const waehlen = async (page, id) => {
   return page.evaluate(() => ({
     etiketten: [...document.querySelectorAll(".ps1215 svg text")].map((t) => t.textContent.replace(/\s+/g, " ").trim()).filter((t) => /\b\d+ offen\b/.test(t)),
     blatt: (document.querySelector(".pl-seite:not([hidden])") || {}).textContent || "",
+    erfunden: [...document.querySelectorAll(".ps1215 svg text, .pl-seite:not([hidden])")].map((t) => t.textContent).join(" ").match(/.{0,30}\b(erfunden|Kopie)\b.{0,20}/g) || [],
   }));
 };
 const zu = (page) => page.keyboard.press("Escape").then(() => page.waitForTimeout(300));
@@ -75,6 +85,7 @@ describe("HOTFIX 19.12. · fix:planspiel_keine_fakezahlen_1219 · Chromium", () 
           const r = await waehlen(page, id);
           expect(r.etiketten, `${id} : étiquettes`).toEqual([]);
           expect(OFFEN.test(r.blatt), `${id} : fiche « ${(r.blatt.match(/.{0,40}\b\d+ offen\b.{0,20}/) || [""])[0]} »`).toBe(false);
+          expect(r.erfunden, `${id} : « erfunden » / « Kopie » à l'écran`).toEqual([]);
           if (id === "prof.mitarbeiter" && /Die 8 Bedingungen betreffen ihn/.test(r.blatt)) expect(r.blatt).toContain("nicht gemessen");
           await zu(page);
         }
