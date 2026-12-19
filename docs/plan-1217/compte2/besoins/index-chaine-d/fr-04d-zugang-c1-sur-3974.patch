@@ -1,0 +1,13 @@
+diff --git a/docs/schalter/concept-v2-zugang-c1-1219.md b/docs/schalter/concept-v2-zugang-c1-1219.md
+index 1d3216c09b..1fe2efddad 100644
+--- a/docs/schalter/concept-v2-zugang-c1-1219.md
++++ b/docs/schalter/concept-v2-zugang-c1-1219.md
+@@ -8,7 +8,7 @@ dès la pose qui contient ce lot ; elle ne change que la taille des cibles au t
+ (≤ 37.5em oder grober Zeiger) werden Knöpfe, „summary“ und Segmente mindestens 2.75rem hoch und breit (WCAG 2.5.5).
+ Am Schreibtisch ändert sich nichts. Ein Mitarbeiter-Konto sieht diese Bildschirme nicht.
+ 
+-**Rückweg** : clé absente ou ≠ "an" → `ZugangC1Stil` rend `null` (aucun nœud ; V2Stil et Teile.jsx ne sont pas touchés)
++**Rückweg** : clé absente ou ≠ "an" → app identique : `ZugangC1Stil` rend `null` (aucun nœud ; V2Stil et Teile.jsx ne sont pas touchés)
+ et `lageKetteStil()` rend l'objet d'avant `{ listStyle: "none", margin: 0, padding: 0 }`. Banc
+ `zugangc1/__tests__/zugang-c1-aus-1219.test.jsx` : empreintes sha256 de Lage voll, Lage, Dossier et Krise (P) clé AUS =
+ celles d'une pose PURE (App identique), une entrée par pose (pose-1218-m @ e1543740a3, pose-1218-n @ d740a110be), chacune écrite sur la
