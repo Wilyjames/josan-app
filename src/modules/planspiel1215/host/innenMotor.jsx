@@ -58,13 +58,13 @@ export const QUELLEN_CSS = `
 `;
 export function standZusatzAus(modell, { minute = null, an = quellenStempelAn, jetzt = null } = {}) {
   if (!an() || !modell || typeof modell !== "object" || !modell.stand || typeof modell.stand.quellen !== "object" || !modell.stand.quellen) return null;
-  const quellen = {}, gelesen = {};
+  const quellen = {}, gelesen = {}, am = {}, amQ = modell.stand.gelesenAm && typeof modell.stand.gelesenAm === "object" ? modell.stand.gelesenAm : {};   // QUELLEN 19.12 : heure de lecture par source (planspiel:innen_quellen_1218)
   for (const [k, v] of Object.entries(modell.stand.quellen)) {
     const w = quelleWort(k); if (!w || Object.prototype.hasOwnProperty.call(quellen, w)) continue;
     quellen[w] = istGelesen(v) ? "gelesen" : istVerweigert(v) ? "verweigert" : "nicht gelesen";
-    if (quellen[w] === "gelesen") gelesen[w] = true;
+    if (quellen[w] === "gelesen") { gelesen[w] = true; const t = Date.parse(amQ[k]); if (Number.isFinite(t)) am[w] = Math.floor(t / 60000); }
   }
-  const st = stempelAusInnen({ quellen }, { zeiten: quellenZeiten(gelesen, minute), jetzt });
+  const st = stempelAusInnen({ quellen }, { zeiten: { ...quellenZeiten(gelesen, minute), ...am }, jetzt });
   const namen = Object.keys(st);
   if (!namen.length) return null;
   return <span className="pli-quellen" data-pli-quellen=""><style>{QUELLEN_CSS}</style>{namen.map((n) => <QuellStempel key={n} stempel={st[n]} an={an} />)}</span>;

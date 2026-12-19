@@ -7,11 +7,11 @@ import ZentraleAnsicht from "../lesen/innen/ansicht/ZentraleAnsicht.jsx";
 import QuartiereAnsicht from "../lesen/innen/ansicht/QuartiereAnsicht.jsx";
 
 /** E6 : `innen` = la sortie de lesenZentrale ; `auswahl` / `onAuswahl` : tenus par la couche (host/innenSchicht.jsx). */
-export function ZentraleStufe({ innen, auswahl = null, onAuswahl, onZiel, onZurueck, pfad, thema, nacht, aktionen, anker, filter }) {
-  return <ZentraleAnsicht zentrale={innen} auswahl={auswahl} onAuswahl={onAuswahl} onZiel={onZiel} onZurueck={onZurueck} pfad={pfad} thema={thema} nacht={nacht} aktionen={aktionen} anker={anker} filter={filter} />;
+export function ZentraleStufe({ innen, auswahl = null, onAuswahl, onZiel, onZurueck, pfad, thema, nacht, aktionen, anker, filter, standZusatzFuer = null }) {
+  return <ZentraleAnsicht zentrale={innen} auswahl={auswahl} onAuswahl={onAuswahl} onZiel={onZiel} onZurueck={onZurueck} pfad={pfad} thema={thema} nacht={nacht} aktionen={aktionen} anker={anker} filter={filter} standZusatzFuer={standZusatzFuer} />;
 }
 
 /** E5 : `innen` = la sortie de lesenQuartiere. */
-export function QuartiereStufe({ innen, auswahl = null, onAuswahl, onZiel, onZurueck, pfad, thema, nacht, aktionen }) {
-  return <QuartiereAnsicht quartiere={innen} auswahl={auswahl} onAuswahl={onAuswahl} onZiel={onZiel} onZurueck={onZurueck} pfad={pfad} thema={thema} nacht={nacht} aktionen={aktionen} />;
+export function QuartiereStufe({ innen, auswahl = null, onAuswahl, onZiel, onZurueck, pfad, thema, nacht, aktionen, standZusatzFuer = null }) {
+  return <QuartiereAnsicht quartiere={innen} auswahl={auswahl} onAuswahl={onAuswahl} onZiel={onZiel} onZurueck={onZurueck} pfad={pfad} thema={thema} nacht={nacht} aktionen={aktionen} standZusatzFuer={standZusatzFuer} />;
 }

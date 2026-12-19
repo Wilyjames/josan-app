@@ -176,7 +176,7 @@ export function InnenSchicht({ start, startTitel = null, viertel = null, lesen, 
       <AnsichtGrenze key={`${ebene}|${stand}`} ersatz={eigen(TEXT.ansicht)}>
         <Ansicht innen={e.modell} pfad={pfad} onZiel={onZiel} onZurueck={zurueck} nacht thema={thema} aktionen={aktionen}
           anker={e.anker || null} filter={e.filter || null} hinweis={e.hinweis || null} alle={alle} onAlle={onAlle}
-          auswahl={auswahl} onAuswahl={onAuswahl} standZusatz={typeof standZusatz === "function" ? standZusatz(e.modell) : null} />
+          auswahl={auswahl} onAuswahl={onAuswahl} standZusatz={typeof standZusatz === "function" ? standZusatz(e.modell) : null} standZusatzFuer={typeof standZusatz === "function" ? standZusatz : null} />
       </AnsichtGrenze>
     );
   } else rumpf = eigen(e && (e.art === "innen" || e.art === "verweigert") ? (e.art === "verweigert" ? standText(e) : TEXT.ansicht) : standText(e));
