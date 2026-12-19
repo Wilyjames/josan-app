@@ -55,6 +55,7 @@
 //
 //  Aucun reseau : magasin en memoire (MEM/DEMO de lib/storage.js).
 // ============================================================
+import "./_kasten-ohne-paie/alle.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 // Les VRAIS voisins, non mockes : le journal universel et son lecteur d'ecran.
@@ -67,7 +68,6 @@ import { lnRepository } from "../modules/ln/repository.js";
 // Le CONTROLE du Nachweis vit dans le depot du LN-Management : c'est lui qui
 // pose l'etat « geprueft » que `entfernen` doit refuser de retirer.
 import { lnManagementRepository } from "../modules/ln/managementRepository.js";
-import { lohnRepository } from "../modules/lohn/repository.js";
 import { notationRepository } from "../modules/notation/repository.js";
 
 beforeEach(() => {
@@ -313,89 +313,8 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
       .toBe(vorher);
   });
 
-  // ------------------------------------------------------------
-  //  5) lohn.konfigSetzen — la trace est posee A LA PORTE (la facade), pas
-  //     dans le backend kv : le detecteur de ⑦ ne lit que le kv, il ne peut
-  //     pas la voir. Seule l'execution le dit.
-  // ------------------------------------------------------------
-  it("⑤ lohn.konfigSetzen laisse « lohn_konfig_geaendert » et nomme la regle changee", async () => {
-    const neu = await lohnRepository.konfigSetzen(
-      { ausfallBezahltZuschlaege: true, rundung: "euro" }, "Lohnbuero Eva");
-    expect(neu.ausfallBezahltZuschlaege).toBe(true);
-    expect(neu.rundung).toBe("euro");
-
-    const e = ligneGeprueft(await verlaufListe("lohn"), {
-      domaene: "lohn", aktion: "lohn_konfig_geaendert",
-      refPasst: (r) => r === "state:lohnkonfig",
-    });
-    expect(e.akteur).toBe("Lohnbuero Eva");
-    expect(e.details.regeln).toEqual(["ausfallBezahltZuschlaege", "rundung"]);
-    // n°226 : la regle de paie AVANT et APRES — sans quoi une paie recalculee
-    // ne se justifie plus.
-    expect(JSON.parse(e.vorher)).toEqual({ ausfallBezahltZuschlaege: false, rundung: "none" });
-    expect(JSON.parse(e.nachher)).toEqual({ ausfallBezahltZuschlaege: true, rundung: "euro" });
-    journalUniversell();
-  });
-
-  it("⑤b la porte de l'ECRAN (sans akteur) trace quand meme — et c'est le SERVICE qui signe", async () => {
-    // C'est la porte que l'app emprunte vraiment : LohnBereich.jsx l.983
-    // `kf.konfigSetzen(patch)` → hooks.js l.27 `lohnRepository.konfigSetzen
-    // (patch)`, UN seul argument. Si la trace dependait du second, tout
-    // l'ecran des Konditionen serait muet et la preuve ⑤ ne vaudrait rien.
-    await lohnRepository.konfigSetzen({ nurBestaetigt: false });
-    const e = ligneGeprueft(await verlaufListe("lohn"), {
-      domaene: "lohn", aktion: "lohn_konfig_geaendert",
-      refPasst: (r) => r === "state:lohnkonfig",
-    });
-    expect(e.details.regeln).toEqual(["nurBestaetigt"]);
-    // ------------------------------------------------------------
-    //  CE QUE LE REJEU A TROUVE — et que la lecture du code avait manque.
-    //  La ligne EXISTE (⑤ le prouve) : la methode est bien tracee, le mot
-    //  « faux positif » etait juste — c'est le verdict de ce banc-ci et il
-    //  tient. Mais l'EXECUTION dit AUTRE CHOSE que la source sur un second
-    //  point, que personne n'avait mesure : par CETTE porte-ci — celle de
-    //  l'ecran, sans `akteur` (LohnBereich.jsx l.983 → hooks.js l.27, UN seul
-    //  argument) — le repli vaut le SERVICE, « Lohnbüro », et il s'inscrit
-    //  dans la colonne « qui », session ouverte au nom de Proprietaire. A l'ecran :
-    //  « 👤 Lohnbüro · Administrator ». C'est la forme du n°159 (« un role
-    //  n'est jamais un auteur »), et la garde `akteurPerson` (lib/verlauf.js)
-    //  ne l'attrape pas : sa liste ROLLEN_WORTE est batie sur DROLE_LABEL, qui
-    //  ecrit « Lohnbuchhaltung » (roles.js) — jamais ce synonyme-la.
-    //
-    //  POURQUOI CE BANC NE LE REPARE PAS. Ce n'est pas le defaut qu'il juge :
-    //  sa question est « la methode laisse-t-elle une trace », et la reponse
-    //  est OUI. Le repli d'auteur est une DECISION, et elle est deja prise en
-    //  sens inverse, en toutes lettres, par trois bancs verts de la maison —
-    //  modules/lohn/__tests__/agenten-nachspiel-lohn-konfig-spur.test.js l.78
-    //  (« MESURE 03.09.2026 : c'est la porte qui signe, pas l'homme ») et
-    //  l.91, agenten-lohnkern-konfig-spur.test.js l.60 — et par le commentaire
-    //  pose le meme jour dans modules/lohn/repository.js (l.98-107), qui laisse
-    //  le repli INTACT et renvoie la question a Proprietaire. Trancher ici, depuis
-    //  un banc n158, choisirait a sa place et ferait rougir trois bancs.
-    //
-    //  Alors ce banc MESURE au lieu de decider : il epingle ce que l'app fait
-    //  vraiment, pour que le jour ou Proprietaire tranche, le changement se voie
-    //  ici aussi. La question part en `offen`.
-    // ------------------------------------------------------------
-    // 03.09.2026, 14 h — TRANCHE dans la meme vague (n°159, « un role n'est
-    // jamais un auteur ») : par la porte de l'ecran, sans `akteur`, c'est
-    // l'HOMME de la session qui signe, jamais le service. Le repli
-    // « Lohnbüro » de modules/lohn/repository.js est parti ; ce banc mesure
-    // la regle d'aujourd'hui.
-    expect(e.akteur,
-      "MESURE 03.09.2026 (apres n°159) — par la porte de l'ecran, c'est l'homme"
-      + " de la session qui signe, pas le service").toBe("Proprietaire");
-    // Le ROLE, lui, vient bien de la session : la ligne n'est pas apatride.
-    expect(e.rolle).toBe("Administrator");
-  });
-
-  it("⑤c lohn.konfigSetzen qui ne change RIEN n'invente pas de ligne", async () => {
-    await lohnRepository.konfigSetzen({ rundung: "euro" }, "Lohnbuero Eva");
-    const vorher = (await verlaufListe("lohn")).length;
-    await lohnRepository.konfigSetzen({ rundung: "euro" }, "Lohnbuero Eva");
-    expect((await verlaufListe("lohn")).length,
-      "un reglage re-pose a l'identique a ecrit une seconde ligne").toBe(vorher);
-  });
+  // ⑤ lohn.konfigSetzen (trace posee a la porte) : NON PROUVE ici — K-WELT-OHNE-PAIE : le monde de ce banc ne
+  //   charge aucun module de paie, la methode de paie n'existe donc pas dans le Kasten. Aucune assertion n'est inventee.
 
   // ------------------------------------------------------------
   //  6) notation.stellungnahmeLoeschen — l'acte qu'on relit le plus tard :
@@ -436,7 +355,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
   //  n°158 lui-meme (« 303 → 308 : cinq actes s'etaient evapores »), refaite
   //  sur les six noms que la dette declarait faux positifs.
   // ------------------------------------------------------------
-  it("⑦ six actes dans la meme session = six lignes de plus (la mesure du n°158, refaite)", async () => {
+  it("⑦ cinq actes (hors paie) dans la meme session = cinq lignes de plus (la mesure du n°158, refaite)", async () => {
     const avant = (await verlaufListe()).length;
 
     const a = await sonstigeAntraegeRepository.antragStellen({
@@ -467,18 +386,17 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     await fuhrparkRepository.panneStatusSetzen(ev.id, { panneStatus: "geschaetzt", kosten: 480 });
     await koordinationRepository.berichtLoeschen(b.id, "Bericht doppelt abgelegt");
     await lnRepository.entfernen({ key, grund: "Falsche Datei hochgeladen" });
-    await lohnRepository.konfigSetzen({ zielStundenWoche: 38 }, "Lohnbuero Eva");
     await notationRepository.stellungnahmeLoeschen(s.id, "Vorfall ist geklaert");
 
     const nachher = await verlaufListe();
     expect(nachher.length - basis,
-      `six actes, ${nachher.length - basis} lignes — les manquants sont muets`).toBe(6);
+      `cinq actes, ${nachher.length - basis} lignes — les manquants sont muets`).toBe(5);
     // Et les six sont bien SIX domaines/actions distincts, pas six fois la meme.
-    const sechs = nachher.slice(0, 6).map((e) => `${e.domaene}.${e.aktion}`).sort();
+    const sechs = nachher.slice(0, 5).map((e) => `${e.domaene}.${e.aktion}`).sort();
     expect(sechs).toEqual([
       "antraege.tausch_umgesetzt", "fuhrpark.panne_status_gesetzt",
       "koordination.bericht_geloescht", "ln.ln_entfernt",
-      "lohn.lohn_konfig_geaendert", "notation.stellungnahme_geloescht",
+      "notation.stellungnahme_geloescht",
     ]);
   });
 });

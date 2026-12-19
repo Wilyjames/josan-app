@@ -8,6 +8,8 @@
 //  echte_daten absente → le correctif ne mord pas). Porte A61 remplie. Aucun fichier de paie ouvert (woche.js est exécuté
 //  par la chaîne de la Lage, jamais lu par ce banc).
 // ============================================================
+import "../_kasten-ohne-paie/alle.js";   // K-WELT-OHNE-PAIE : monde sans module de paie (doit rester le PREMIER import)
+import { itMitPaie } from "../_kasten-ohne-paie/kasten.js";
 import process from "node:process";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement as h } from "react";
@@ -76,10 +78,10 @@ describe("I161b · le maillon 3 « Bestätigt » sans source lue", () => {
     try { expect(bestaetigungGelesen()).toBe(true); expect(ohneUngeleseneBestaetigung(r)).toBe(r); }
     finally { TOR.appTorSetzen({ bestaetigungsTorGeladen: null }); }
   });
-  it(`ÉCRAN AUS (clé absente) : la Lage d'aujourd'hui, ${STRENG ? "patch posé" : "sans patch"} — le faux vert « 68,5 von 68,5 Std. bestätigt · 100 % »`, () => {
+  itMitPaie(`ÉCRAN AUS (clé absente) : la Lage d'aujourd'hui, ${STRENG ? "patch posé" : "sans patch"} — le faux vert « 68,5 von 68,5 Std. bestätigt · 100 % »`, () => {
     for (const schirm of ["voll", "kopf"]) expect(zeigen(BASIS, { schirm }).text, schirm).toMatch(FALSCH_GRUEN);
   });
-  it(`ÉCRAN AN ${STRENG ? "(patch I161b/01 posé) : « Bestätigung nicht gelesen », jamais 100 %" : "(sans patch : BESOIN C1 I161b/01, le faux vert reste)"}`, () => {
+  itMitPaie(`ÉCRAN AN ${STRENG ? "(patch I161b/01 posé) : « Bestätigung nicht gelesen », jamais 100 %" : "(sans patch : BESOIN C1 I161b/01, le faux vert reste)"}`, () => {
     for (const schirm of ["voll", "kopf"]) {
       const { text, html } = zeigen(AN, { schirm });
       expect(html.includes("data-v2-kopie"), schirm).toBe(false);
@@ -91,11 +93,11 @@ describe("I161b · le maillon 3 « Bestätigt » sans source lue", () => {
       } else expect(text, `${schirm} : le constat a changé — retirer le BESOIN C1 I161b/01`).toMatch(FALSCH_GRUEN);
     }
   });
-  it("CONTRE-ÉPREUVE · echte_daten absente : le correctif ne mord pas (même texte qu'AUS)", () => {
+  itMitPaie("CONTRE-ÉPREUVE · echte_daten absente : le correctif ne mord pas (même texte qu'AUS)", () => {
     const k = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", [V2_BESTAETIGT_UNGELESEN]: "an" };
     expect(zeigen(k).text).toMatch(FALSCH_GRUEN);
   });
-  it("CONTRE-ÉPREUVE · porte de confirmation déclarée chargée : le chiffre de la chaîne est rendu tel quel (le correctif ne masque rien)", () => {
+  itMitPaie("CONTRE-ÉPREUVE · porte de confirmation déclarée chargée : le chiffre de la chaîne est rendu tel quel (le correctif ne masque rien)", () => {
     TOR.appTorSetzen({ bestaetigungsTorGeladen: true });
     try { for (const schirm of ["voll", "kopf"]) expect(zeigen(AN, { schirm }).text, schirm).toMatch(FALSCH_GRUEN); }
     finally { TOR.appTorSetzen({ bestaetigungsTorGeladen: null }); }
