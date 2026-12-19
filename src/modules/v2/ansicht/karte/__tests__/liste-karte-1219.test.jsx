@@ -76,7 +76,14 @@ describe("concept 10.2 « Liste oder Karte » · ① modèle", () => {
 describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique à l'octet", () => {
   it("le rendu de la Lage clé AUS = le rendu du V2LageVoll.jsx d'avant (même props)", async () => {
     const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219.tmp.jsx");
-    fs.writeFileSync(tmp, basis(HOST));
+    // l'hôte « d'avant » = l'hôte de la TÊTE moins les 4 ajouts exacts du montage cb5839e187 (chacun présent une seule fois) :
+    // les textes posés ensuite par d'autres lots (C LANGUE 0f091c6ddc, null-statt-0 a131179421…) restent des deux côtés.
+    const MONTAGE = [' import { useListeKarte } from "../karte/ListeKarte.jsx";   /* C2-LISTE-KARTE : Liste ↔ Karte (concept:v2_liste_karte_1219 ; AUS : rien) */',
+      " const lk = useListeKarte();", "{lk.knopf}", "lk.karte ? lk.ansicht(liste, { gewaehlt, waehle: setWahl }) : "];
+    let vorher = lies(HOST);
+    for (const m of MONTAGE) { expect(vorher.split(m).length - 1, m).toBe(1); vorher = vorher.replace(m, ""); }
+    expect(vorher).not.toMatch(/ListeKarte|\blk\./);
+    fs.writeFileSync(tmp, vorher);
     try {
       const alt = await import(/* @vite-ignore */ tmp);
       for (const w of AUS_WERTE) {
@@ -88,6 +95,46 @@ describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique 
         }
       }
     } finally { fs.rmSync(tmp, { force: true }); }
+  });
+});
+
+// I158d (19.12, C1 05:50Z n°1) : l'hôte « d'avant » figé (d5ad28b54b) ne diffère du rendu clé AUS de la tête QUE par deux
+// changements de C1 (REPRISE), posés dans l'écran Lage hors du montage liste-karte, sous la seule clé de l'écran
+// (concept:v2_ecran_lage_voll_1218) : C LANGUE 0f091c6ddc (V2LageVoll.jsx:84, « Schichten prüfen » → „Schichten prüfen“) et
+// NULL-STATT-0 a131179421 (V2LageVoll.jsx:89, attribut data-v2l-gesamt). Chacun est présent UNE fois par rendu ; tout autre
+// écart (un ajout sans clé, de qui que ce soit) fait rougir ce cas.
+const C1_AENDERUNGEN = Object.freeze([
+  ["Stornos stehen in « Schichten prüfen »", "Stornos stehen in „Schichten prüfen“"],   // 0f091c6ddc REPRISE (C LANGUE)
+  ['<h3>Einsätze</h3><span class="v2e-leise">', '<h3>Einsätze</h3><span class="v2e-leise" data-v2l-gesamt="">'],   // a131179421 REPRISE (NULL-STATT-0)
+]);
+function mitC1(altHtml) {
+  let s = altHtml;
+  for (const [vor, nach] of C1_AENDERUNGEN) { if (s.split(vor).length - 1 !== 1) return null; s = s.replace(vor, nach); }
+  return s;
+}
+describe("concept 10.2 « Liste oder Karte » · ②b clé AUS = l'hôte figé d5ad28b54b + les 2 changements C1 nommés, rien d'autre", () => {
+  it("chaque valeur AUS, chaque mode : rendu de la tête = rendu figé avec exactement 0f091c6ddc et a131179421", async () => {
+    const tmp = path.join(WURZEL, "src/modules/v2/ansicht/lage/.basis-liste-karte-1219-c1.tmp.jsx");
+    fs.writeFileSync(tmp, basis(HOST));
+    try {
+      const alt = await import(/* @vite-ignore */ tmp);
+      for (const w of AUS_WERTE) {
+        karte(w === undefined ? {} : { [V2_LISTE_KARTE]: w });
+        for (const startModus of ["prognose", "festgestellt", "simulation"]) {
+          const p = { ...PROPS(), startModus };
+          const erwartet = mitC1(r(h(alt.LageVollAnsicht, p)));
+          expect(erwartet, `${w} · ${startModus} : changement C1 absent ou double`).not.toBe(null);
+          expect(r(h(LageVollAnsicht, p)), `${w} · ${startModus}`).toBe(erwartet);
+        }
+      }
+    } finally { fs.rmSync(tmp, { force: true }); }
+  });
+  it("contre-épreuve du juge : un octet de plus dans le rendu AUS → différent ; un changement C1 manquant → null", () => {
+    const a = '<p>Stornos stehen in « Schichten prüfen »</p><h3>Einsätze</h3><span class="v2e-leise">2</span>';
+    expect(mitC1(a)).toBe('<p>Stornos stehen in „Schichten prüfen“</p><h3>Einsätze</h3><span class="v2e-leise" data-v2l-gesamt="">2</span>');
+    expect(mitC1(a) === mitC1(a) + " ").toBe(false);
+    expect(mitC1(a.replace("« Schichten prüfen »", "x"))).toBe(null);
+    expect(mitC1(a + a)).toBe(null);
   });
 });
 
