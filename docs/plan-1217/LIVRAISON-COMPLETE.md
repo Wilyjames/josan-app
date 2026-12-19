@@ -1055,3 +1055,4 @@ Déjà envoyés à B par COORD : I163, I157c, I160b, I158e, I161. Méthode : mer
 | 08:44 | c2 I160i | reprise/c2-besoins-i160i-1219 @ 7423b8d06b | remplace 2d8fdab1f8 ; 4 patchs à appliquer, 3 facultatifs |
 | 08:44 | c2 I161g | reprise/c2-seul-i161g-1219c @ 29b57e706d | remplace i161f/i161g2 ; BESOIN C1 patchs heute-zuerst + mz-kopf |
 | 08:44 | c2 I161f/g | i161f 006b40d5c0, i161g2 6929cb0770, 4eb3e4ba3c | REMPLACÉES par i161g-1219c |
+| 08:46 | c2 I163f | reprise/c2-seul-zugang-chromium-1219 @ f5aa5ec39d | NON PROUVÉ ; BESOIN C1 : lancer le banc |
