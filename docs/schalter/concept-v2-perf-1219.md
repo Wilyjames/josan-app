@@ -28,7 +28,8 @@ de 200 000 nœuds sur une semaine réelle ; il y arrive 4 à 6 fois plus vite.
 - Mesures : `docs/v2-1217/perf/MESSUNG-F13.md` (realistisch p95 1349 → 229 ms, groß 3525 → 568 ms, Node, conteneur).
 
 ## Rückweg
-Clé absente ou ≠ "an" → `personalPruefen` sans `schnell` → `suchen` et `kandidatPruefen` d'avant, inchangés. Aucune donnée écrite,
+
+**Rückweg** : Clé absente ou ≠ "an" → `personalPruefen` sans `schnell` → `suchen` et `kandidatPruefen` d'avant, inchangés. Aucune donnée écrite,
 aucune migration : éteindre la clé suffit.
 
 Lohn/Projekte : manuell, auf Wunsch des Chefs — cette clé n'y touche pas (paie : rien lu). Aucun signal créé.
