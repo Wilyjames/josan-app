@@ -543,3 +543,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **Patchs BESOIN C1** (I154j a/b/c, I154l, I154m, I157d, I160e, I163d, I161f mz-kopie/01, I166b montage, I158f §9.5) : transmis à COORD pour répartition.
 - **I165** (alerte Ausführung sous R0+R1) : transmis à COORD ; la clé concept:v2_ausfuehrung_1218 est AUS en prod aujourd'hui.
 
+## COORD 19.12 07:43–07:44Z (écrit par V2-RACCORD)
+- **Arête gedaechtnis → propagation** (rechnungenEcht.js:30, votre I161) : QUELLEN l'a INSCRITE dans ARCHITEKTUR-16 §1b, sans toucher votre code. Rien à faire de votre côté pour architektur-16-1-2.
+- **Bancs gedaechtnis/reinheit et arbeit/schalter-reinheit** (A24, A25) : RECETTE les corrige CHEZ NOUS. Ils LISAIENT LA PAIE : ils parcouraient src/ et passaient par `git grep` sans filtre. **Ne re-poussez PAS l'ancienne forme de ces bancs.**
+- **RÈGLE (rappel aux 15 fenêtres)** : tout banc qui parcourt src/ applique **PAIE_NAME avant de lire** (nom du fichier testé AVANT readFileSync ; pour `git grep`, les pathspecs `:(exclude)` de PAIE_AUSSCHLUSS) et tourne sous **paie-garde.wache.mjs**. Un banc qui lit la paie, même « pour vérifier », est refusé.
+

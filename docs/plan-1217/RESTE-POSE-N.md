@@ -33,9 +33,9 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
 | A22 | pilot-173-174 « liste exacte » | PRÊT RACCORD b3ccc7f817 (envoyé à B 07:33Z) : concept:v2_rechnungen_echt_1219 en MANUELL (COORD 07:25Z) ; 17/17 UTC et Berlin | fiche sans clé au plan du pilote | V2-RACCORD | b3ccc7f817 | à poser |
 | A23 | sicht-ma-tete ③ | RÉPONSE compte 2 8cff3aea24 → (a) B 07:45Z | Stadt null sous kopieGesperrt, voulu | compte 2 | 8cff3aea24 | à poser |
-| A24 | gedaechtnis/reinheit | ROUGE (RECETTE, essai 643d9432fd) | echt-r25-rechnungen-1219.test.jsx (I161 fea5550e9b) importe le lot depuis l'extérieur de v2 | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
-| A25 | arbeit/schalter-reinheit | ROUGE (RECETTE, essai 643d9432fd) | regles-ecran-app-1219.test.js (I162 ead9b54180) importe v2/arbeit | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
-| A26 | ⚠ I165 Ausführung plante si appStand lève | PROD (COORD 07:40Z : concept:v2_ausfuehrung_1218 AN depuis 06:32) → HOTFIX PRÊT RACCORD a103c886b1 (base prod e4371fd176 ; contre-épreuve 4/5 rouges sans correctif ; 5/5 avec, UTC+Berlin) | namenSicht.namenTafel l.48 hors try | V2-RACCORD | a103c886b1 | HOTFIX |
+| A24 | gedaechtnis/reinheit | RECETTE corrige chez nous (COORD 07:44Z) — l'ancien banc lisait la paie (parcours src + git grep sans filtre) | — | RECETTE | — | avant pose n |
+| A25 | arbeit/schalter-reinheit | RECETTE corrige chez nous (COORD 07:44Z) — l'ancien banc lisait la paie | — | RECETTE | — | avant pose n |
+| A26 | ⚠ I165 Ausführung plante si appStand lève | PROD (COORD 07:40Z : concept:v2_ausfuehrung_1218 AN depuis 06:32) → HOTFIX PRÊT RACCORD a103c886b1 = reprise/hotfix-i165-1219 (base prod e4371fd176 ; contre-épreuve 4/5 rouges sans correctif ; 5/5 avec, UTC+Berlin) | namenSicht.namenTafel l.48 hors try | V2-RACCORD | a103c886b1 | HOTFIX |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
