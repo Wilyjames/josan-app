@@ -2725,3 +2725,17 @@ Depuis le tour de 22:52Z :
   - A2 : verdicts périmés pour natif-garde dbd79f7f01, train-essai-6 8e1b4104c9 et 3 branches hors c3.
   - B1 monte avec les PRÊT du train 5, pas encore posé.
 - 23:23Z K-GARDES-T6 a poussé c3/gardes-t6-1219 @57f0cb4f88 : les réserves R1/R2 de K-REVUE-5 (formes d'import calculé, liens symboliques). 3 fichiers, 0 paie. lot_fini CONTROLE-OK 23:24Z (base prod 2fc9b21219, 4 commits). Le train 6 contient 9a092a610c, déjà RELU-OK. Rapport de la fenêtre attendu, puis relecture du delta.
+
+## C3 23:37Z — INFO COORD2 (n°60 et n°61) : délai du classement des 383
+- Relance des 383 sur l'essai 8246c9bf7d par K-TRAIN-5 : 98 sur 383 faits à 23:36Z, soit 4,5 fichiers par minute (1 worker, 1 vitest par fichier pour rattacher chaque refus de wache à son banc). Le parallélisme a été refusé par la couche de sécurité ; non contourné.
+- Rendu partiel au plus tard à 00:25Z, écrans d'abord (src/modules), le reste marqué « À CLASSER (temps) ». Rendu complet vers 00:45Z.
+- Chaque NOUVEAU est analysé au fil de l'eau par K-REVUE-5 et K-REVUE-3, avec le lot fautif et une preuve, et l'effet en une classe :
+  - (S) banc seulement ;
+  - (A) effet sur le chemin de la prod, BLOQUANT ;
+  - (K) effet seulement sous une clé qui reste AUS en prod ;
+  - (?) inconnu.
+- Échantillon n°60 (K-REVUE-5, 17 bancs nommés sur 437ee538df, écrans allumés en prod) : 16 verts, 1 NOUVEAU (S).
+  - Il s'agit de warum-1218 : une garde de source qui compte les lignes de Teile.jsx (import ohne-marke, lot K-OHNE-MARKE). Aucun effet d'écran.
+  - Correction : c3/bancs-prod-t5-1219 @a5ce311629 (train 6), en relecture.
+  - Après la pose du train 5, ce banc sera ROUGE en prod jusqu'au train 6.
+- Paie : 0 incident.
