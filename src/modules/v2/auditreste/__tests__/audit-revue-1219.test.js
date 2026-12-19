@@ -1,9 +1,9 @@
 // concept 7.2 · 7.3 · 7.4 · 7.5 · 7.8 · 8.5 · 14.3 · 14.4 · 18 — banc de la 2e passe de l'audit (C2-AUDIT-REVUE, I47).
 // Rapport : docs/plan-1217/audit/AUDIT-REVUE-1219.md. Lecture seule : aucun moteur n'est importé pour être changé,
 // aucun banc existant n'est relancé ni réécrit.
-//  · it.fails = écart RÉEL sur la tête de reprise/c2-integration-1219 : les apports de reprise/c2-solveur-1219 et
-//    c2-solveur-schnell-1219 (cités « ok » par AUDIT-07) ne sont pas fusionnés. Le jour où ils le sont, ces cas
-//    deviennent verts → it.fails rougit → retirer le .fails (c'est voulu : la revue se referme d'elle-même).
+//  · ex-it.fails (6) : écarts RÉELS sur la tête de reprise/c2-integration-1219 (c2-solveur-1219 et c2-solveur-schnell-1219
+//    non fusionnés). C2-SOLVEUR-REPRISE (reprise/c2-solveur-reprise-1219) les a fusionnés : les 6 cas sont verts, le
+//    .fails est retiré (la revue s'est refermée d'elle-même).
 //  · it = « ok » qui tiennent toujours, mais dont la preuve fichier:ligne de l'audit était fausse ou décalée.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -26,24 +26,24 @@ function quellen(dir = V2, out = []) {
   return out;
 }
 
-describe("concept 7.2 ⑦ · 7.3 · 7.4 · 7.5 · 7.8 — revue 1219 : apports de c2-solveur absents de l'intégration (écarts rouverts)", () => {
-  it.fails("7.2 ⑦ / 7.3 n° 2 : szenario/modellRessourcen.js (domaines inventaire et trajet) est présent", () => {
+describe("concept 7.2 ⑦ · 7.3 · 7.4 · 7.5 · 7.8 — revue 1219 : apports de c2-solveur, fusionnés par C2-SOLVEUR-REPRISE (écarts refermés)", () => {
+  it("7.2 ⑦ / 7.3 n° 2 : szenario/modellRessourcen.js (domaines inventaire et trajet) est présent", () => {
     expect(da("szenario/modellRessourcen.js")).toBe(true);
   });
-  it.fails("7.2 ⑦ : gesamtPruefen branche l'inventaire et le trajet (import de modellRessourcen)", () => {
+  it("7.2 ⑦ : gesamtPruefen branche l'inventaire et le trajet (import de modellRessourcen)", () => {
     expect(lies("szenario/gesamt.js")).toMatch(/modellRessourcen/);
   });
-  it.fails("7.3 n° 8 : ziel/praeferenzRang.js classe les variantes selon PRAEFERENZ_REIHE", () => {
+  it("7.3 n° 8 : ziel/praeferenzRang.js classe les variantes selon PRAEFERENZ_REIHE", () => {
     expect(da("ziel/praeferenzRang.js")).toBe(true);
   });
-  it.fails("7.3 n° 10 : le banc ziel/__tests__/praeferenz-rang-1219.test.js existe", () => {
+  it("7.3 n° 10 : le banc ziel/__tests__/praeferenz-rang-1219.test.js existe", () => {
     expect(da("ziel/__tests__/praeferenz-rang-1219.test.js")).toBe(true);
   });
-  it.fails("7.4 n° 3 / 7.8 n° 3 : inventarPruefen (modell/ressourcen.js) a un appelant hors banc", () => {
+  it("7.4 n° 3 / 7.8 n° 3 : inventarPruefen (modell/ressourcen.js) a un appelant hors banc", () => {
     const appelants = quellen().filter((f) => !f.endsWith(path.join("modell", "ressourcen.js")) && /inventarPruefen\s*\(/.test(fs.readFileSync(f, "utf8")));
     expect(appelants.length).toBeGreaterThan(0);
   });
-  it.fails("7.5 n° 5 : les mesures docs/v2-1217/perf/MESSUNG-F13.md sont présentes", () => {
+  it("7.5 n° 5 : les mesures docs/v2-1217/perf/MESSUNG-F13.md sont présentes", () => {
     expect(fs.existsSync(path.join(ROOT, "docs/v2-1217/perf/MESSUNG-F13.md"))).toBe(true);
   });
   it("ce qui tient sans c2-solveur : la règle d'inventaire, l'ordre des préférences et la borne du solveur existent", () => {
