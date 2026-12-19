@@ -269,6 +269,11 @@ describe("§19 · glossaire = noms du kern ; arbitrages tranchés", () => {
   it("chaque terme pointe vers un nom de code qui existe", () => {
     for (const g of Z.GLOSSAR) {
       const [datei, name] = g.code.split("#");
+      if (datei.startsWith("src/")) {   // A30 (19.12) : pointeur hors V2 (Projektierung, Netz) → l'export existe dans ce fichier
+        const text = readFileSync(new URL(`../../../../../${datei}`, import.meta.url), "utf8");
+        expect(new RegExp(`^export (async )?(function|const|class) ${name}\\b`, "m").test(text), `${g.begriff} → ${g.code}`).toBe(true);
+        continue;
+      }
       expect(module[datei], g.begriff).toBeTruthy();
       expect(name in module[datei], `${g.begriff} → ${g.code}`).toBe(true);
     }
