@@ -1,0 +1,277 @@
+diff --git a/docs/schalter/concept-v2-audit-10-4-1219.md b/docs/schalter/concept-v2-audit-10-4-1219.md
+index 068a7796e2..8b1a9ee620 100644
+--- a/docs/schalter/concept-v2-audit-10-4-1219.md
++++ b/docs/schalter/concept-v2-audit-10-4-1219.md
+@@ -5,6 +5,7 @@
+ Elle n'agit qu'avec `concept:v2_ecran_mz_1217` (V2-MZ) allumée, et seulement une fois le relais `mitAudit104` monté (BESOIN COMPTE 1 ci-dessous).
+ 
+ **Rückweg** : clé absente ou ≠ "an" (ou V2-MZ éteinte, ou écran posé dans la Lage) → `mitAudit104` rend l'élément d'hier (même type, mêmes props) : rien n'est lu ni calculé (banc `src/modules/v2/audit104/__tests__/audit-10-4.test.jsx`). Aucun fichier de l'app n'importe `audit104/` dans ce lot.
++Clé AUS → app identique à celle d'avant ; en base, rien n'est écrit (« rien n'est écrit, envoyé ni affecté », ligne Empfehlung) : rien ne reste, rien n'est à défaire.
+ 
+ **Profil** : jedes Büro-Profil mit der Ansicht „mein_zwilling“ (wie `concept:v2_ecran_mz_1217`); jedes sieht nur seine eigene Rolle, seine Vertretungen, sein Tagesziel und seine eigenen Schritte und Aufträge — nur lesend.
+ 
+diff --git a/docs/schalter/concept-v2-audit-18-20-1219.md b/docs/schalter/concept-v2-audit-18-20-1219.md
+index 5fb73afb95..c01eb8b318 100644
+--- a/docs/schalter/concept-v2-audit-18-20-1219.md
++++ b/docs/schalter/concept-v2-audit-18-20-1219.md
+@@ -6,6 +6,7 @@ Les calculs de `src/modules/v2/audit1820/` sont PURS et ne lisent aucune clé. A
+ clé AUS → app identique à l'octet (banc `src/modules/v2/audit1820/__tests__/audit-18-20.test.js`).
+ 
+ **Rückweg** : clé absente ou ≠ "an" → personne n'appelle `audit1820/` ; `ressourcen/betten.js`, `gedaechtnis/nutzen.js` et `messen/` restent seuls, non modifiés.
++Clé AUS → app identique à l'octet (banc `src/modules/v2/audit1820/__tests__/audit-18-20.test.js`) ; en base, rien n'est écrit (« rien n'est écrit, envoyé ni affecté », ligne Empfehlung).
+ 
+ **Profil** : Geschäftsführung (chefin), Administrator (master) und Disposition (einsatzleiter) lesen den simulierten Unterkunftspreis und den Kontext der Bilanz; kein Bildschirm in diesem Lot.
+ 
+diff --git a/docs/schalter/concept-v2-maxalter-1219.md b/docs/schalter/concept-v2-maxalter-1219.md
+index 16f0244e82..4d337fe976 100644
+--- a/docs/schalter/concept-v2-maxalter-1219.md
++++ b/docs/schalter/concept-v2-maxalter-1219.md
+@@ -11,6 +11,7 @@ Lue par `src/modules/v2/anschluss/maxAlter.js` (`v2MaxAlterAn`, `maxAlterFuer`)
+ **Rückweg** : clé absente ou ≠ "an" → `maxAlterFuer()` rend `{}`, exactement l'argument d'avant : aucune source « veraltet »,
+ le texte « Gültigkeitsdauer der Quellen nicht festgelegt » reste (banc `src/modules/v2/anschluss/__tests__/maxalter-band-1219.test.js`).
+ Aucune migration, aucune écriture.
++Clé AUS → app identique à celle d'avant (`maxAlterFuer()` rend exactement l'argument d'avant) ; rien ne reste en base.
+ 
+ ## Valeurs par défaut posées (source : docs/v2-1216/quellen/MAXALTER.md, table générée maxalter.gen.json)
+ | Palier | maxAlter | Source |
+diff --git a/docs/schalter/concept-v2-population-1219.md b/docs/schalter/concept-v2-population-1219.md
+index 1cbf946432..4ef562ef84 100644
+--- a/docs/schalter/concept-v2-population-1219.md
++++ b/docs/schalter/concept-v2-population-1219.md
+@@ -11,6 +11,7 @@ Dépend de : `src/modules/v2/pilot/profilSchalter.js` et `profilTor.js` (C2-PILO
+ **Profil** : Wirkt für jedes der 15 Büro-Profile, aber nur auf V2-Bildschirme, die dieses Profil schon sehen darf; eine Population gibt kein neues Recht. Mitarbeiter-Konten gehören nie zu einer Population und sehen nie einen Leitungs-Bildschirm.
+ 
+ **Rückweg** : clé maître absente ou ≠ "an" → `sichtbarFuerKontext(clé, kontext)` = `sichtbarFuer(clé, profil)` de profilSchalter.js, et, la clé pilote AUS aussi, = `read_from[clé] === "an"` = `schalterAn(clé)`, exactement comme aujourd'hui (banc ①, toutes les clés lues par l'app). Une clé d'écran mise à "population" n'est « an » pour aucun hôte actuel : sans hôte branché sur `v2SichtbarFuerKontext`, elle reste éteinte pour tous. Aucune migration, aucune table, aucune écriture : rien à défaire côté serveur. Aucun fichier de l'app n'importe le module (banc ⑤). Banc : `src/modules/v2/pilot/__tests__/population-1219.test.js`.
++Clé AUS → app identique à celle d'avant (« exactement comme aujourd'hui », banc ①) ; en base, rien n'est écrit (« Aucune migration, aucune table, aucune écriture »).
+ 
+ ## Le mécanisme
+ | Carte read_from | Effet |
+diff --git a/docs/schalter/concept-v2-ressource-rueckkehr-1219.md b/docs/schalter/concept-v2-ressource-rueckkehr-1219.md
+index 2b48383db8..f95340cd62 100644
+--- a/docs/schalter/concept-v2-ressource-rueckkehr-1219.md
++++ b/docs/schalter/concept-v2-ressource-rueckkehr-1219.md
+@@ -28,5 +28,6 @@ cette Baustelle pendant son plan) ; un besoin HYPOTHÉTIQUE sur cette même Baus
+ 
+ **Rückweg** : clé absente ou ≠ "an" → `rueckkehrErkennen` rend `{ zurueck: [], offen: [], quellen: {} }` et `mitRueckkehr` rend l'entrée elle-même
+ (même référence) : les moteurs aktiviert donnent exactement la même sortie qu'avant. Aucun écran n'importe encore le moteur : app identique à l'octet.
++En base : « Aucune migration, aucun serveur, aucun réseau » (l. 4) — rien n'est écrit, rien ne reste, rien n'est à défaire.
+ 
+ **Banc** : `src/modules/v2/ressourcen/__tests__/rueckkehr-1219.test.js` (14/14, UTC et Europe/Berlin ; 4 mutants rouges).
+diff --git a/scripts/c2-fichen/__tests__/alle.test.js b/scripts/c2-fichen/__tests__/alle.test.js
+new file mode 100644
+index 0000000000..75286f5a62
+--- /dev/null
++++ b/scripts/c2-fichen/__tests__/alle.test.js
+@@ -0,0 +1,56 @@
++// C2-FICHES-POSE-N (I42, compte 2) · banc du mode --alle de scripts/c2-fichen/pruefen.mjs : TOUTES les fiches
++// docs/schalter/*.md (compte 1 et compte 2) ont **Profil** allemand, « Empfehlung: an|aus » et **Rückweg**, leur clé
++// existe dans le code, et chaque clé du code a sa fiche — sauf les cas à trancher listés dans
++// scripts/c2-fichen/offen-pose-n.json (régénéré par le script). Les fiches `lohn*` (paie) ne sont jamais ouvertes.
++import { describe, it, expect } from "vitest";
++import { spawnSync } from "node:child_process";
++import { readdirSync } from "node:fs";
++import { join, resolve } from "node:path";
++import { formMaengel, kopfSchluessel, alleFichen, LOHN_FICHE } from "../pruefen.mjs";
++
++const SKRIPT = resolve(__dirname, "../pruefen.mjs");
++const WURZEL = resolve(__dirname, "../../..");
++const OFFEN = resolve(__dirname, "../offen-pose-n.json");
++
++const VOLL = [
++  "# Schalter `beispiel:schluessel_1219`",
++  "",
++  "**Profil** : nur die Geschäftsführung sieht den Bildschirm.",
++  "",
++  "**Rückweg** : clé absente → app identique à l'octet ; rien n'est écrit en base.",
++  "",
++  "**Empfehlung: aus** — touche les projets.",
++].join("\n");
++
++describe("C2-FICHES-POSE-N · pruefen.mjs --alle", () => {
++  it("une fiche complète (Empfehlung an OU aus) : aucun manque de forme", () => {
++    expect(formMaengel(VOLL)).toEqual([]);
++    expect(formMaengel(VOLL.replace("Empfehlung: aus", "Empfehlung: an"))).toEqual([]);
++  });
++
++  it("chaque manque est nommé : Profil, Profil nicht deutsch, Empfehlung, **Rückweg**", () => {
++    expect(formMaengel(VOLL.replace(/\*\*Profil\*\* : .*\n/, ""))).toEqual(["Profil"]);
++    expect(formMaengel(VOLL.replace("nur die Geschäftsführung sieht den Bildschirm.", "celui de l'hôte (écran du bureau)."))).toEqual(["Profil nicht deutsch"]);
++    expect(formMaengel(VOLL.replace("**Empfehlung: aus**", "**Empfehlung** : plus tard"))).toEqual(["Empfehlung"]);
++    expect(formMaengel(VOLL.replace("**Rückweg** :", "Rückweg :"))).toEqual(["**Rückweg**"]);
++  });
++
++  it("la clé de tête : citée entre ` `, sans nom de fichier ni « fichier:ligne »", () => {
++    expect(kopfSchluessel(VOLL)).toEqual(["beispiel:schluessel_1219"]);
++    expect(kopfSchluessel("# Quittung `storage.js:1150` et `a/b.md`")).toEqual([]);
++  });
++
++  it("les fiches lohn* ne sont jamais ouvertes, seulement comptées", async () => {
++    const r = await alleFichen(WURZEL);
++    const lohn = readdirSync(join(WURZEL, "docs/schalter")).filter((x) => x.endsWith(".md") && LOHN_FICHE.test(x));
++    expect(r.lohn).toBe(lohn.length);
++    expect(r.fiches.some((x) => LOHN_FICHE.test(x.fiche))).toBe(false);
++    expect(r.fiches.length).toBeGreaterThan(1000);
++  }, 60000);
++
++  it("--alle --check --offen offen-pose-n.json : 0 manque hors des cas à trancher (code 0)", () => {
++    const r = spawnSync(process.execPath, [SKRIPT, "--alle", "--check", "--offen", OFFEN], { cwd: WURZEL, encoding: "utf8" });
++    expect(r.stdout).toMatch(/offen außerhalb : 0 Mängel, 0 Schlüssel/);
++    expect(r.status).toBe(0);
++  }, 60000);
++});
+diff --git a/scripts/c2-fichen/pruefen.mjs b/scripts/c2-fichen/pruefen.mjs
+index bd54a632d9..743eaeb2f6 100644
+--- a/scripts/c2-fichen/pruefen.mjs
++++ b/scripts/c2-fichen/pruefen.mjs
+@@ -12,6 +12,17 @@
+ // Usage : node scripts/c2-fichen/pruefen.mjs [--check] [--konto1] [--dir <dossier>]
+ //   --check  : code 1 s'il manque une ligne dans une fiche du compte 2 ;
+ //   --konto1 : liste aussi les manques des fiches du compte 1.
++// C2-FICHES-POSE-N (I42, 19.12.2026) — mode --alle : TOUTES les fiches docs/schalter/*.md (compte 1 et compte 2), sauf
++// les fiches `lohn*` (paie : jamais ouvertes, seulement comptées par leur nom). Manques contrôlés par fiche :
++//   « Profil » (absent) · « Profil nicht deutsch » · « Empfehlung » (ni « Empfehlung: an » ni « Empfehlung: aus ») ·
++//   « **Rückweg** » (ligne absente) · « Schlüssel nicht im Code » (la clé de la fiche — nom de fichier, ou clé citée dans
++//   ses 12 premières lignes — n'apparaît dans aucun fichier du code hors tests et hors paie) ;
++// et, dans l'autre sens, « Schlüssel ohne Fiche » : une clé lue par le code (mêmes formes que
++// scripts/messung-schalter-manifest.mjs, fichiers de paie exclus) sans fiche (nom de fichier ou citation).
++//   node scripts/c2-fichen/pruefen.mjs --alle [--check] [--offen <cas-a-trancher.json>] [--wurzel <dépôt>]
++//   --offen : les cas à trancher { "fiches": { "<fiche>.md": ["<manque>", …] }, "schluessel": ["<clé>", …] } ne rendent pas
++//   --check rouge ; tout autre manque, si. `--offen-schreiben <fichier>` écrit les manques actuels dans ce format (la liste
++//   des cas à trancher, régénérée par ce script seulement : scripts/c2-fichen/offen-pose-n.json).
+ import fs from "node:fs";
+ import path from "node:path";
+ 
+@@ -20,7 +31,7 @@ export const KONTO1 = /-121[3-8]\.md$/;
+ 
+ // mots français courants : une ligne **Profil** qui en contient n'est pas en allemand (le texte entre ` ` est ignoré)
+ const FRANZ = /\b(le|la|les|du|une|et|pour|qui|sont|aucun|aucune|seulement|écran|profils?\s+du)\b/i;
+-const DEUTSCH = /\b(kein|keine|nur|und|der|die|das|sieht|jedes?|Bildschirm|Profil|alle|über|sichtbar|Motor)\b/;
++const DEUTSCH = /\b(kein|keine|nur|und|der|die|das|sieht|jedes?|Bildschirm|Profil|alle|über|sichtbar|Motor|mit|wer|wie|unter|Büro|Konto)\b/;
+ 
+ function absatz(t, re) {
+   const z = t.split("\n");
+@@ -54,9 +65,85 @@ export function ficheMaengel(text) {
+   return m;
+ }
+ 
++// paie : les fiches `lohn*` ne sont jamais ouvertes (docs/plan-1217/compte2/PROMPT-COMPTE-2.md §2)
++export const LOHN_FICHE = /^lohn/i;
++const LOHN_PFAD = /(^|\/)(lohn[^/]*|AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js|lohnPruefung\.js)$|(^|\/)src\/modules\/lohn(\/|$)/;
++const KEY = /^[a-z][a-z0-9_]*[:.][a-z0-9_.:]+$/;
++const DATEI = /\.(md|js|jsx|mjs|sql|json|jsonc|css|html|ts)(:\d+)?$/;
++
++/** Les manques « de forme » d'une fiche pour le mode --alle (Profil, Empfehlung an/aus, **Rückweg**). */
++export function formMaengel(text) {
++  const t = String(text);
++  const m = [];
++  const profil = (t.match(/^\*\*Profil\*\* : (.+)$/m) || [])[1];
++  if (!profil) m.push("Profil");
++  else {
++    const ohneCode = profil.replace(/`[^`]*`/g, "").replace(/[«“„][^»”“]*[»”“]/g, "");
++    if (FRANZ.test(ohneCode) || !DEUTSCH.test(ohneCode)) m.push("Profil nicht deutsch");
++  }
++  if (!/Empfehlung\s*:\s*\**\s*(an|aus)\b/.test(t)) m.push("Empfehlung");
++  if (!/^\*\*Rückweg\*\*\s*:\s*\S/m.test(t)) m.push("**Rückweg**");
++  return m;
++}
++
++/** Les clés citées en tête de fiche (12 premières lignes) : entre ` ` ou " ". */
++export function kopfSchluessel(text) {
++  const kopf = String(text).split("\n").slice(0, 12).join("\n");
++  return [...new Set([...kopf.matchAll(/[`"]([a-z][a-z0-9_]*[:.][a-z0-9_.:]+)[`"]/g)].map((x) => x[1]).filter((k) => KEY.test(k) && !DATEI.test(k)))];
++}
++
++function dateienUnter(dir, ok, out = []) {
++  if (!fs.existsSync(dir)) return out;
++  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
++    const p = path.join(dir, e.name);
++    if (LOHN_PFAD.test(p.split(path.sep).join("/"))) continue;   // paie : jamais ouverte
++    if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") dateienUnter(p, ok, out); }
++    else if (ok(e.name)) out.push(p);
++  }
++  return out;
++}
++
++/** Le code lu (src + migrations, hors tests, hors paie) : { texte, schluessel } — mêmes formes que le collecteur du manifeste. */
++export async function codeLesen(wurzel) {
++  const { konstantenSchluessel } = await import(path.join(wurzel, "scripts/messung-schalter-manifest.mjs"));
++  const schluessel = new Set(); const teile = [];
++  for (const f of dateienUnter(path.join(wurzel, "supabase/migrations"), (n) => n.endsWith(".sql"))) {
++    const s = fs.readFileSync(f, "utf8"); teile.push(s);
++    for (const m of s.matchAll(/value\s*->>\s*'([^']+)'/g)) if (KEY.test(m[1])) schluessel.add(m[1]);
++  }
++  for (const f of dateienUnter(path.join(wurzel, "src"), (n) => /\.(js|jsx|mjs)$/.test(n) && !/\.test\./.test(n))) {
++    const s = fs.readFileSync(f, "utf8"); teile.push(s);
++    for (const m of s.matchAll(/schalterAn\w*\(\s*["']([^"']+)["']\s*\)/g)) if (KEY.test(m[1])) schluessel.add(m[1]);
++    for (const m of s.matchAll(/[A-Z0-9_]*SCHALTER[A-Z0-9_]*\s*=\s*["']([^"']+)["']/g)) if (KEY.test(m[1])) schluessel.add(m[1]);
++    for (const k of konstantenSchluessel(s)) schluessel.add(k);
++  }
++  return { texte: teile.join("\n"), schluessel };
++}
++
++const slug = (k) => `${k.replace(/[:._]/g, "-")}.md`;
++
++/** Mode --alle : { fiches: [{ fiche, maengel }], ohneFiche: [clé], lohn: n } sur `wurzel` (dépôt). */
++export async function alleFichen(wurzel = process.cwd()) {
++  const dir = path.join(wurzel, "docs/schalter");
++  const namen = fs.readdirSync(dir).filter((x) => x.endsWith(".md")).sort();
++  const lohn = namen.filter((x) => LOHN_FICHE.test(x));
++  const offen = namen.filter((x) => !LOHN_FICHE.test(x)).map((n) => ({ n, s: fs.readFileSync(path.join(dir, n), "utf8") }));
++  const { texte, schluessel } = await codeLesen(wurzel);
++  const nachSlug = new Map([...schluessel].map((k) => [slug(k), k]));
++  const fiches = offen.map(({ n, s }) => {
++    const maengel = formMaengel(s);
++    const kopf = kopfSchluessel(s);
++    if (!nachSlug.has(n) && kopf.length && !kopf.some((k) => schluessel.has(k) || texte.includes(k))) maengel.push("Schlüssel nicht im Code");
++    return { fiche: n, maengel };
++  });
++  const alleNamen = new Set(namen);
++  const ohneFiche = [...schluessel].sort().filter((k) => !alleNamen.has(slug(k)) && !offen.some((f) => f.s.includes(k)));
++  return { fiches, ohneFiche, lohn: lohn.length };
++}
++
+ export function pruefen(dir = "docs/schalter") {
+   const k2 = [], k1 = [];
+-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md")).sort()) {
++  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md") && !LOHN_FICHE.test(x)).sort()) {
+     const ziel = KONTO2.test(f) ? k2 : KONTO1.test(f) ? k1 : null;
+     if (!ziel) continue;
+     ziel.push({ fiche: f, maengel: ficheMaengel(fs.readFileSync(path.join(dir, f), "utf8")) });
+@@ -64,7 +151,36 @@ export function pruefen(dir = "docs/schalter") {
+   return { konto2: k2, konto1: k1 };
+ }
+ 
+-if (process.argv[1] && process.argv[1].endsWith("pruefen.mjs")) {
++if (process.argv[1] && process.argv[1].endsWith("pruefen.mjs") && process.argv.includes("--alle")) {
++  const a = process.argv;
++  const opt = (n) => { const i = a.indexOf(n); return i > 0 ? a[i + 1] : null; };
++  const wurzel = path.resolve(opt("--wurzel") || ".");
++  const offenDatei = opt("--offen");
++  const offen = offenDatei ? JSON.parse(fs.readFileSync(offenDatei, "utf8")) : { fiches: {}, schluessel: [] };
++  const { fiches, ohneFiche, lohn } = await alleFichen(wurzel);
++  const zahl = {}; let rest = 0, getragen = 0;
++  const restZeilen = [];
++  for (const x of fiches) {
++    const erlaubt = new Set((offen.fiches || {})[x.fiche] || []);
++    for (const m of x.maengel) zahl[m] = (zahl[m] || 0) + 1;
++    const r = x.maengel.filter((m) => !erlaubt.has(m)); getragen += x.maengel.length - r.length;
++    if (r.length) { rest += r.length; restZeilen.push(`  ${x.fiche} — ${r.join(" · ")}`); }
++  }
++  const offenSchl = new Set(offen.schluessel || []);
++  const ohneRest = ohneFiche.filter((k) => !offenSchl.has(k));
++  console.log(`Alle Fichen : ${fiches.length} geprüft (+ ${lohn} Lohn-Fichen nicht geöffnet), ${fiches.filter((x) => x.maengel.length).length} mit Mängeln — ${Object.entries(zahl).map(([k, v]) => `${k} ${v}`).join(" · ") || "keine"}`);
++  console.log(`Schlüssel ohne Fiche : ${ohneFiche.length}${ohneFiche.length ? ` (${ohneFiche.join(", ")})` : ""}`);
++  console.log(`Zu entscheiden (--offen) : ${getragen} Mängel, ${ohneFiche.length - ohneRest.length} Schlüssel ; offen außerhalb : ${rest} Mängel, ${ohneRest.length} Schlüssel`);
++  for (const z of restZeilen) console.log(z);
++  for (const k of ohneRest) console.log(`  Schlüssel ohne Fiche — ${k}`);
++  const ziel = opt("--offen-schreiben");
++  if (ziel) {
++    const aus = { quelle: "node scripts/c2-fichen/pruefen.mjs --alle --offen-schreiben " + ziel, fiches: {}, schluessel: ohneFiche };
++    for (const x of fiches) if (x.maengel.length) aus.fiches[x.fiche] = x.maengel;
++    fs.writeFileSync(ziel, `${JSON.stringify(aus, null, 1)}\n`);
++  }
++  if (a.includes("--check") && (rest || ohneRest.length)) process.exit(1);
++} else if (process.argv[1] && process.argv[1].endsWith("pruefen.mjs")) {
+   const a = process.argv;
+   const di = a.indexOf("--dir");
+   const { konto2, konto1 } = pruefen(di > 0 ? a[di + 1] : "docs/schalter");

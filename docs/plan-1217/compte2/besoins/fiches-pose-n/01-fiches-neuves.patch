@@ -1,0 +1,114 @@
+diff --git a/docs/schalter/diagnose-nicht-gelesen-magazine.md b/docs/schalter/diagnose-nicht-gelesen-magazine.md
+new file mode 100644
+index 0000000000..8172c0314c
+--- /dev/null
++++ b/docs/schalter/diagnose-nicht-gelesen-magazine.md
+@@ -0,0 +1,21 @@
++# diagnose:nicht_gelesen_magazine — die nicht gelesenen Speicher des Werksresets bleiben am Bildschirm stehen (T44 K2, 17.11.2026)
++
++**Clé** : `read_from["diagnose:nicht_gelesen_magazine"] = "an"` — STANDARD AUS (absente). Clé client, sans migration.
++Lue par `src/modules/diagnose/nichtGelesenMagazine.js` (`NICHT_GELESEN_MAGAZINE`, `nichtGelesenMagazineAn`, « Le seul lecteur de l'interrupteur (standard AUS) ») ; affichée par `src/modules/diagnose/components/DiagnoseView.jsx` (`nichtGelesenHinweis`).
++Commit d'origine : c7c0b98a84 (« t44a : cueille K2 @85b2b608e7 », 17.11.2026). Fiche écrite le 19.12.2026 par C2-FICHES-POSE-N (compte 2) : la clé était lue par le code sans fiche (C2-MANIFESTE-V2, tableau « sans fiche »).
++
++**Profil** : nur Profile mit dem Recht `diagnose` („System-Health“, Gruppe System, `src/lib/rechteKatalog.js`) — der Bildschirm Diagnose mit dem Werksreset. Keine Namen, keine Beträge.
++
++## Ce que la clé ouvre
++Phrases du code (`nichtGelesenMagazine.js`, en-tête) : « werksReset ne réécrit pas un magasin mixte dont la relecture n'est pas sûre et le nomme dans son retour (`nichtGelesen`, demo/global.js ; H3 tour 5/6). DiagnoseView ne le disait que par un toast, qui s'efface. Sous `diagnose:nicht_gelesen_magazine` (STANDARD AUS), une ligne d'alerte reste sous le bouton, avec le texte de la maison (werksResetNichtGelesenText), jusqu'au Werksreset suivant. »
++- `nichtGelesenHinweis(r)` : `{ text, magazine }` pour un retour de werksReset qui nomme des magasins non relus ; sinon `null` (et toujours `null` sous AUS).
++- Banc : `src/__tests__/t44-k2/k2-diagnose-zeigt-nicht-gelesene.test.jsx`.
++
++**Rückweg** : clé absente ou ≠ "an" → `nichtGelesenHinweis` rend `null` : « AUS : rien (le toast seul, comme au gel) », l'écran Diagnose est identique à celui d'avant. En base : rien n'est écrit par cette clé (la ligne vit dans l'état de l'écran) ; après l'arrêt, rien ne reste et rien n'est à défaire.
++
++## Valeurs par défaut posées (sources)
++- Aucune valeur à régler : le texte est celui de la maison, `werksResetNichtGelesenText` (`src/modules/demo/werksResetSicher.js`) ; la liste des magasins est celle que rend `werksReset` (`r.nichtGelesen`, `src/modules/demo/global.js`).
++- Durée d'affichage : « jusqu'au Werksreset suivant » (en-tête du code).
++- Aucun signal de `src/modules/signale1216/signalPlan.js` n'est créé : la ligne reste à l'écran Diagnose, rien n'est envoyé.
++
++**Empfehlung: an** — affichage seul, sur le seul écran Diagnose : un magasin que le Werksreset n'a pas relu reste dit « nicht gelesen » à l'écran au lieu d'un toast qui s'efface (règle du dépôt : « ce qui n'est pas lu est dit nicht gelesen »). Ni écriture, ni réseau, ni réglage.
+diff --git a/docs/schalter/fehler-lesefehler-kanal.md b/docs/schalter/fehler-lesefehler-kanal.md
+new file mode 100644
+index 0000000000..b6562e771f
+--- /dev/null
++++ b/docs/schalter/fehler-lesefehler-kanal.md
+@@ -0,0 +1,23 @@
++# fehler:lesefehler_kanal — der Fehlerkanal der Abfragen, benannt (T44 I2, 17.11.2026)
++
++**Clé** : `read_from["fehler:lesefehler_kanal"] = "an"` — STANDARD AUS (absente). Clé client, sans migration.
++Lue par `src/lib/lesefehlerKanal.js` (`LESEFEHLER_KANAL`, `lesefehlerKanalAn`, « Der einzige Leser des Schalters (Standard AUS) ») au moyen du lecteur pur `src/lib/schalterKarte.js` ; branchée une fois sur le QueryClient par `src/data/queryClient.js` (`kanalAnschliessen(queryClient)`).
++Commits d'origine : a068482c09 (« I2 (T44) : vert — canal lib/lesefehlerKanal.js branche sur le queryClient … fehler:lesefehler_kanal AUS = le gel ») et 9837c229dc (« le canal lit la clé par lib/schalterKarte.js, plus par backendFlag.js »), 17.11.2026. Fiche écrite le 19.12.2026 par C2-FICHES-POSE-N (compte 2) : la clé était lue par le code sans fiche (C2-MANIFESTE-V2).
++
++**Profil** : alle Profile — das Band „Quelle fehlt“ sieht jedes Profil, das eine Abfrage startet ; es nennt nur den Namen des Moduls (z. B. „Kraftstoff“), keine Daten, keine Namen von Mitarbeitern, keine Beträge.
++
++## Ce que la clé ouvre
++Phrases du code (`lesefehlerKanal.js`, en-tête) : « Eine gefallene sGet-Lesung geht schon ans Band « Quelle fehlt » (lib/leseFehler.js). Eine gefallene useQuery-Abfrage NICHT : der Schirm zeigt bestenfalls seinen eigenen Hinweis, das Band schweigt. Unter `fehler:lesefehler_kanal` (STANDARD AUS) hört dieser Kanal auf den Query-Cache : fällt eine Abfrage (nach ihren Wiederholungen), steht ihr NAME im Band — `meta.lesefehler` der Abfrage, sonst der Name des Moduls ihres queryKey. Gelingt eine Abfrage dieses Namens wieder und ist keine andere desselben Namens mehr gefallen, verschwindet der Eintrag. »
++- Banc : `src/__tests__/t44-i2/i2-lesefehler-kanal-benannt.test.js`.
++
++**Rückweg** : clé absente ou ≠ "an" → « AUS : nichts geht ans Band (der Gel) » : l'app est identique à celle d'avant. « Gelöscht wird immer nur, was dieser Kanal selbst gemeldet hat. » En base : rien n'est écrit ; les entrées vivent dans la liste « Quelle fehlt » de l'onglet (`src/lib/kvEigen.js`, préfixe `lesefehler:`) et rien ne reste en base après l'arrêt.
++
++## Valeurs par défaut posées (sources)
++- Noms affichés : la table `MODUL_NAMEN` de `lesefehlerKanal.js` (racine du queryKey → nom allemand), ou `meta.lesefehler` de la requête.
++- Moment : après les répétitions propres à la requête (« nach ihren Wiederholungen ») ; rien de nouveau à régler.
++- Ce qui n'est PAS un Lesefehler (code) : « ein Rechte-Nein (401, 403, 42501), offline (das Band « Offline » sagt es), eine Abfrage ohne Namen » ; `PGRST301` est aussi compté comme refus de droit, une requête annulée n'est pas comptée.
++- Aucun signal de `src/modules/signale1216/signalPlan.js` n'est créé : le kanal écrit dans le bandeau existant « Quelle fehlt », rien n'est envoyé.
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs** — le kanal ne fait que NOMMER une requête tombée (« Lohn », « Projekte » figurent dans `MODUL_NAMEN` comme noms de module) ; il ne lit aucun montant, ne déclenche rien sur la paie ni sur les projets.
++
++**Empfehlung: an** — une lecture tombée est dite à l'écran au lieu d'un silence (règle du dépôt : « ce qui n'est pas lu est dit nicht gelesen ») ; affichage seul, aucun refus de droit ni hors-ligne compté, rien d'écrit.
+diff --git a/docs/schalter/planung-arbzg-ausnahme-gf.md b/docs/schalter/planung-arbzg-ausnahme-gf.md
+new file mode 100644
+index 0000000000..3ec377ea9a
+--- /dev/null
++++ b/docs/schalter/planung-arbzg-ausnahme-gf.md
+@@ -0,0 +1,26 @@
++# planung:arbzg_ausnahme_gf — die ArbZG-Ausnahme der Geschäftsführung, gespeichert und von der Tür gelesen (HOTFIX ArbZG GF, 13.11.2026)
++
++**Clé** : `read_from["planung:arbzg_ausnahme_gf"] = "an"` — AUS par défaut (absente). Clé client ; les fonctions serveur qu'elle appelle existent déjà (migrations `20261113432610_hotfix_arbzg_ausnahme_gf_ref_und_tage.sql`, `20261113432650_hotfix_arbzg_ausnahme_4_tage_je_baustelle.sql`).
++Lue par `src/lib/arbzgSchreiben.js` (`ARBZG_AUSNAHME_GF`, dans la porte `arbzgSchreibTor`) et par `src/modules/assistent/arbzgZelle.js` (contrôle des 4 jours à la cellule). Elle n'agit que si la porte ArbZG est allumée : `planung:arbzg_streng` (fiche `planung-arbzg-streng.md`).
++Commit d'origine : fd3af4b46a (13.11.2026) — « hotfix ArbZG GF : la porte lit les exceptions enregistrées (arbzg_ausnahmen_tage) et enregistre celle que la GF pose à l'écran (arbzg_ausnahme_setzen_ref), sous planung:arbzg_ausnahme_gf AUS ». Fiche écrite le 19.12.2026 par C2-FICHES-POSE-N (compte 2) : la clé était lue par le code sans fiche (C2-MANIFESTE-V2).
++
++**Profil** : die Geschäftsführung setzt die Ausnahme (Recht `sonder.arbzg_ausnahme`, Standard nur `chefin`, `src/lib/rechteKatalog.js`) ; jedes Profil, das den Wochenplan schreibt (Recht `schreiben.plan`), wird von der gespeicherten Ausnahme gedeckt. Die Tür liest nur Referenz und Tag, keinen Grund, keine Rechtsgrundlage, keinen Urheber.
++
++## Ce que la clé ouvre
++Phrases du code et des bancs :
++- `arbzgSchreiben.js` : « HOTFIX GF : l'exception enregistrée par la GF couvre l'écriture de qui écrit le plan » ; « l'exception posée par la GF à l'écran est aussi ENREGISTRÉE (arbzg_ausnahme_setzen_ref), pour les écritures suivantes de tout Dispo » ; « au plus 4 jours de suite (enregistrés + ceux de ce geste), sinon rien n'est écrit ni enregistré ».
++- Banc `src/__tests__/hotfix-arbzg-gf-1113/porte-liest-erfasste-ausnahme.test.js` : « ① GF EIN + exception enregistrée (ref = maId de la cellule, jour daté) : un Dispo SANS le droit écrit la journée de 12 h ; la trace arbzg_ausnahme (quelle « arbzg_ausnahmen ») est écrite. ② GF AUS : la même écriture est refusée (l'app d'aujourd'hui). ③ GF EIN mais autre jour, autre ref, cellule sans maId, lecture en erreur : refusée, rien n'est tracé. »
++- Autres bancs : `ausnahme-ref-und-tage-pglite.test.js`, `ausnahme-4-tage-je-baustelle-pglite.test.js` (même dossier).
++
++**Rückweg** : clé absente ou ≠ "an" → la porte ignore les exceptions enregistrées et n'enregistre rien : « GF AUS : la même écriture est refusée (l'app d'aujourd'hui) » — app identique à celle d'avant. En base : les exceptions déjà enregistrées (`arbzg_ausnahme_setzen_ref`) et leurs traces de Verlauf restent, en lecture seule, comme le dit `planung-arbzg-streng.md` (« Les traces d'exception restent en lecture seule : elles ne sont jamais retirées ») ; aucune migration n'est à défaire.
++
++## Valeurs par défaut posées (sources)
++- Durée maximale d'une exception : `ARBZG_AUSNAHME_MAX_TAGE = 4` jours de suite, par personne ET par Baustelle (`arbzgSchreiben.js`, « règle du propriétaire 13.11 17:11Z » ; même texte que le serveur 20261113432650 : « Eine ArbZG-Ausnahme gilt höchstens 4 Tage am Stück auf derselben Baustelle. »).
++- Qui pose l'exception : le droit `sonder.arbzg_ausnahme`, standard `["chefin"]` (`ARBZG_AUSNAHME_ROLLEN`, `rechteKatalog.js`).
++- Lecture des jours couverts : 90 jours au plus par appel (migration 20261113432610 ②).
++- Jour d'une exception : le jour local Europe/Berlin (banc ⑤).
++- Aucun signal de `src/modules/signale1216/signalPlan.js` n'est créé : le refus s'affiche à l'écriture (`ARBZG_SCHREIB_TEXT`), la trace va au Verlauf (aktion « arbzg_ausnahme »).
++
++**Lohn/Projekte : manuell, auf Wunsch des Chefs** — la clé ne lit ni n'écrit rien de la paie ni des projets : elle juge seulement l'écriture du Wochenplan.
++
++**Empfehlung: an** — à allumer en même temps que `planung:arbzg_streng`, jamais avant lui (seule, elle ne change rien) : sans elle, une exception que la Geschäftsführung a posée ne couvre pas la semaine écrite par un Dispo, qui est refusée. Planung, ni paie ni projets.
+diff --git a/docs/schalter/ui-ln-zentrale-premium.md b/docs/schalter/ui-ln-zentrale-premium.md
+new file mode 100644
+index 0000000000..eda1dd1e63
+--- /dev/null
++++ b/docs/schalter/ui-ln-zentrale-premium.md
+@@ -0,0 +1,20 @@
++# ui:ln_zentrale_premium — das Bild „Leistungsnachweise“ (LN-Zentrale) im Premium-Format (HF9, 16.11.2026)
++
++**Clé** : `read_from["ui:ln_zentrale_premium"] = "an"` — AUS par défaut. Clé client, sans migration.
++Lue par `src/modules/ln/lnZentralePremium.js` (`LN_ZENTRALE_PREMIUM`, `lnZentralePremiumAn`, `lnPremiumAttribute`) ; utilisée par `src/modules/ln/components/LnZentrale.jsx` et `src/modules/ln/components/LnSec.jsx` ; feuille `src/modules/ln/lnZentralePremium.css`.
++Commit d'origine : 876b3e093d (16.11.2026) — « HF9 DIAG : ecran LN-Zentrale premium sous ui:ln_zentrale_premium (AUS = rendu du gel a l'octet) ». Demande du propriétaire, 22:24 Berlin : « rends le format plus premium ». Fiche écrite le 19.12.2026 par C2-FICHES-POSE-N (compte 2) : la clé était lue par le code sans fiche (C2-MANIFESTE-V2).
++
++**Profil** : alle Profile, die den Bildschirm Leistungsnachweise (LN-Zentrale, LN-Management) sehen ; nur die Darstellung ändert sich, kein Text, keine Reihenfolge, keine Rechte.
++
++## Ce que la clé ouvre
++Phrases du code (`lnZentralePremium.js`, en-tête) : « AN : un attribut `data-lnp` sur la section (LnSec) et la racine de LnZentrale ; la feuille lnZentralePremium.css ne s'applique que sous lui. Le paragraphe d'aide se replie derrière « Mehr » (entier une fois ouvert) ; les emojis des menus et de la ligne deviennent les icônes de la maison (secIkone). Aucun texte ni ordre changé. »
++- Banc : `src/__tests__/hf9/hf9-ln-zentrale-premium.test.jsx` (rendu du gel : `src/__tests__/hf9/gel-rendu.json`).
++
++**Rückweg** : « INTERRUPTEUR : read_from["ui:ln_zentrale_premium"] = "an" ; absent, autre valeur ou carte illisible : AUS, l'écran du gel à l'octet » — `lnPremiumAttribute()` rend `{}`, l'écran est identique à celui d'avant. En base : rien n'est écrit (présentation seule) ; après l'arrêt, rien ne reste et rien n'est à défaire.
++
++## Valeurs par défaut posées (sources)
++- Aucune valeur à régler : la feuille `lnZentralePremium.css` et les icônes de la maison (`secIkone`, `src/modules/gemeinsam/SecIkone.jsx`) sont fixes.
++- Aide repliée par défaut derrière « Mehr » (`LnSec.jsx`, état `auf` = faux).
++- Aucun signal de `src/modules/signale1216/signalPlan.js` n'est créé.
++
++**Empfehlung: an** — présentation seule, voulue par le propriétaire (« rends le format plus premium ») : aucun texte ni ordre changé, rien d'écrit, banc du rendu à l'octet sous AUS.
