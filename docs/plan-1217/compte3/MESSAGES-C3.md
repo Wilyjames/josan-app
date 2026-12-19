@@ -998,3 +998,37 @@ scripts/…/messen.mjs dans train-essai-4 78d2c61890 (venu de abcba37af5) lit TO
   - **BESOIN COORD2** : inscrire au FILE-PROD la ligne lot_fini d'A9 pour c3/croisement-bestand-r48-1219 36e0608add (CONTROLE-OK 13:57Z). Elle n'existe que sur verdicts-a9.
   - Nouveaux rouges à comparer avec l'essai 8246c9bf7d : design.klassen-existieren (4 classes CSS jamais définies) et diagnose-register-projektion-lecteurs (1/14).
   - K-TRAIN-5 n'avait pas encore lu mes consignes de 17:27Z à 17:49Z : renvoyé en un seul message de décision.
+
+## C3 17:56Z — RÉPONSE ORDRE n°40 : destination des 28 branches c3 « nulle part »
+Méthode : ancêtres vérifiés à 17:56Z sur essai 8246c9bf7d et train-essai-5 @691574c033 (K-TRAIN-5 y a ajouté des lots depuis a8e7889b85) ; contenu propre = commits hors essai et hors train, pathspec paie ; blobs comparés par id, sans lire de contenu.
+
+| branche | destination | sha / preuve |
+|---|---|---|
+| c3/bancs-attrape-1219 | **train 5 (FAIT)** | b76dd3973a ancêtre de train5 691574c033 |
+| c3/r3-reste-1219 | **train 5 (FAIT)** | 36a4446e78 ancêtre de 691574c033 |
+| c3/rouges-garde-1219 | **train 5 (FAIT)** | aeeb7d67a9 ancêtre de 691574c033 |
+| c3/rebase-p-planspiel-blatt-layout-1219 | **train 5 (FAIT)** | 3484ee9219 ancêtre de 691574c033 |
+| c3/rebase-planspiel-ouverture-2-1219 | **train 5 (FAIT)** | 472c22db0e ancêtre de 691574c033 |
+| c3/rebase-vitesse4-1219 | **train 5 (FAIT)** | 19c395e043 ancêtre de 691574c033 (garde messen `!/lohn/i` présente) |
+| c3/selbst-lesen-1219 | **train 5** | 4593e3f49d (RELU-OK K-REVUE-2), transmis à K-TRAIN-5 |
+| c3/selbst-lesen-prod-1219 | **hotfix prod** | 3cda39bbc9, PRÊT HOTFIX PROD 17:29Z, attend le déploiement COORD2 |
+| c3/petits-correctifs-recup-1219 | **train 5** | 4b8c72e6cc (PREUVES-OK K-REVUE-2) ; la source reprise/c2-petits-correctifs-1219 b7684880d0 est ÉCARTÉE avec preuve |
+| c3/lage-1219 | **train 5** | d3a156a007 est déjà dans le train 5 ; la tête f5b5fcd9b3 est le correctif en cours de K-EMPREINTES-2 (lage-komplett-aus en base calculée) → train 5 après son lot_fini |
+| c3/oublis-outil-1219 | **train 5** | a3207f19bd (A5 : git cherry retiré de oublis.mjs, ordre n°14, 3 fichiers outil/doc) ; 1517ad6e96 est déjà dans l'essai |
+| c3/terrain-bancs-1219 | **train 5** | c3019231b5 (selon n°40) |
+| c3/r30-r33-pglite-1219 | **train 5** | 9d29b54655 (banc STATIQUE, décision c) |
+| c3/rebase-c1-i161b-01-1219 | REMPLACÉE par 1a81538f91 | hotfix R2, ancêtre de la prod (tableau n°32) |
+| c3/rebase-nachprod-r2-1219 | REMPLACÉE par 78d2c61890 + 82f1365a7d | nachprod-r2.mjs ÉCARTÉ (retrait voulu par c2-recup c6891a9984) |
+| c3/rebase-pupitre-paie-1219 | REMPLACÉE par 309c5d3c6d | patch-id identique, dans l'essai |
+| c3/rebase-zwei-tabs-c1-1219 | REMPLACÉE par e2b00153e8 | patch-id identique, dans l'essai |
+| c3/rebase-terrain-app-reelle-1219 | **NON PROUVÉ paie** | f02dedd0a2 : son monde par défaut est welt.mjs (refusé) |
+| c3/croisement-r48-team-1219 | REMPLACÉE | 2a5dd0e412 = fusion team-ecran (0a26dc30e9, train 5) dans croisement-r48-dw (743f252a5f, essai) + 2 clés plan.js. Ces 2 clés (concept:v2_bestand_gemeinsam_1219, concept:v2_dossier_warum_1219) sont présentes dans l'essai ET le train 5 ; pilot-173-174 17/17 sur le train 5 |
+| c3/planspiel-saeubern-1219 | REMPLACÉE par 225123b4ff (prod 1ba839b791, dans l'essai par la fusion n°3) | 978b4858d2 est la version de 14:50Z du même lot (même clé perf:planspiel_saeubern_spaet_1219, mêmes fichiers) ; la version prod corrigée par COORD2 a des blobs plus récents, identiques dans l'essai et la prod |
+| c3/mz-chunks-1219 | **ABANDON (doublon + contre-productif)** | 74b121b637 (groupe geteilt-tb) : doublon de 1629017257, déjà dans l'essai (perf:mz_schnell_1218, groupe geteilt-mz, AN au build) ; le delta spaet.js EMPIRAIT Fast 3G (48,2 s → 79 s) → non livré (MESSAGES-C3 l.667 et l.718) |
+| c3/ausf-echt-1219 | **EXCLU (décision c)** pour son seul apport propre | 5503136bcb ajoute seulement ausfuehrung-echt-pglite.test.jsx, un vrai banc PGlite (pas de banc statique → NON PROUVÉ) ; ses 2 merges = croisement-r6-r8 (1f42ff187d, train 5) + rouges-essai-a (ligne suivante) |
+| c3/rouges-essai-a-1219 | **EN COURS → verdict par fichier (K-INVENTAIRE-40)** | 5bb8f167b0 : maxalter.gen.json identique dans l'essai, ligne de maxalter.mjs présente. 6 fichiers sans aucune ligne dans l'essai (paie-garde.vite.mjs, prognose-echt, paie-wache, nachweis, zulaessigkeit, versprechen) : bancs relancés sur l'essai → REMPLACÉE ou RÉCUPÉRÉE (c3/rouges-essai-a-recup-1219) |
+| c3/experte-codes-1219 | **EN COURS (K-INVENTAIRE-40)** | 530547d56f : OHNE-CODES (fix:v2_experte_ohne_codes_1219), ABSENT de l'essai et du train 5, fixtures FIGÉES (interdites) → REMPLACÉE par ohne-id-null 46ed547357 avec preuve fonctionnelle, sinon RÉCUPÉRÉE en base calculée (c3/experte-codes-recup-1219) |
+| c3/verdicts-a9-1219 | **EXCLU, branche de bus** | 76d2071abf, voir PRETS.md : allumer.mjs et allumer.test.mjs = mêmes blobs dans le bus et le train 5 ; A9.md = blob du bus ; BESOIN : inscrire la ligne FILE-PROD 36e0608add |
+| c3/remise-k-train-1219 | **ABANDON (périmé)** | 19cfb732bd : docs/c3/REMISE-K-TRAIN.md, passation de fenêtre pour le train 5, pas du produit |
+| c3/train-essai-1 | REMPLACÉE | a376d982b7 : 0 fichier propre hors essai/train 5 (4 commits de merge seulement) |
+| c3/train-essai-2 | REMPLACÉE | db75b365b9 : 0 fichier propre hors essai/train 5 (15 commits de merge seulement) |
