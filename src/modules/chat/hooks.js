@@ -4,7 +4,7 @@
 //  jamais de polling). En démo/local le broadcast est un no-op propre.
 // ============================================================
 import { useEffect, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { dossierAuditGefallen } from "../../lib/dossierAudit1219.js";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { chatRepository, chatQK, chatBackend, chatUngelesenServer, chatUngelesenTables, chatNachrichtenVorlesen } from "./repository.js"; import { chatBilanzServer } from "../../data/backendFlag.js";
@@ -25,7 +25,7 @@ export function useKonversation(konvId, michId, { michName } = {}) {
     queryKey: chatQK(konvId || "?"),
     queryFn: () => chatRepository.nachrichten(konvId),
     enabled: !!konvId, refetchInterval: () => chatNetzIntervall(konvId), refetchIntervalInBackground: false,   // EXT-04 · CH1 : canal refusé → 3 s
-  });
+  }); const gefallen = !!konvId && dossierAuditGefallen(["chat:konv:" + konvId + "*"]);   // fix:dossier_audit_1219 : la lecture tombée du fil passe par sGet (repli vide, jamais q.error) — le registre des Lesefehler le sait ; AUS : aucune clé suivie
 
   useEffect(() => {
     if (!konvId) return undefined;
@@ -37,7 +37,7 @@ export function useKonversation(konvId, michId, { michName } = {}) {
     return {
       list: mitEigenen(konvId, q.data || []),   // EXT-04 · CH1 : l'envoi abouti se voit
       laedt: q.isLoading,
-      fehler: q.error || null,
+      fehler: q.error || null, ...(gefallen ? { gefallen: true } : {}),   // fix:dossier_audit_1219
       refresh,
       // Q30 (02.09.2026, agents) : `optionen` porte `nurLesen` jusqu'au
       // repository, qui tient désormais la règle « fil archivé = lecture
@@ -71,7 +71,7 @@ export function useKonversation(konvId, michId, { michName } = {}) {
         return r;
       },
     };
-  }, [q.data, q.isLoading, q.error, konvId, michId, michName]);
+  }, [q.data, q.isLoading, q.error, konvId, michId, michName, gefallen]);   // gefallen : false sous AUS (fix:dossier_audit_1219)
 }
 
 /** Badges non-lus par fil de Schicht (une lecture par konvId, dédiée au badge). */

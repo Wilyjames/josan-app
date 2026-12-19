@@ -34,3 +34,5 @@
 **À allumer avec** : dans le paquet PLANSPIEL intérieurs (`planspiel:innen_ansicht_1218` d'abord), APRÈS le HOTFIX PLANSPIEL (keine_fakezahlen) en prod, et avec `fix:planspiel_namen_recht_1219` (noms par droit). Le bouton « Innen » de la Liste demande aussi `planspiel:liste_1218`. N'agit que sous `concept:planspiel_1215` (déjà « an » en prod).
 **Rückweg** : `update public.app_config set value = value - 'planspiel:ablauf_innen_1218' where key = 'read_from';`
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** 72 Abläufe « lohn » réduits au titre ; aucun projet réglé ni écrit.
+## Ergänzung K-FICHES (compte 3, 19.12.2026)
+- **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.

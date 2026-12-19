@@ -22,7 +22,7 @@ describe("V2Stil · CSS des données réelles derrière concept:v2_echte_daten_1
   });
   it("les règles : la pastille et le bandeau peuvent passer à la ligne, sans px ni !important", () => {
     expect(V2E_ECHT_CSS).toContain(".v2e-chip{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}");
-    expect(V2E_ECHT_CSS).toContain(".v2e-kopie>*{min-width:0;overflow-wrap:anywhere}");
+    expect(V2E_ECHT_CSS).toContain(".v2e-kopie>*{min-width:0;overflow-wrap:anywhere}"); expect(V2E_ECHT_CSS).toContain("span.v2e-id{display:none}"); expect(V2E_ECHT_CSS).toContain(".v2e style{display:none}");   // R2 R-3 + feuille jamais rendue en texte (19.12), echte AN seulement
     expect(V2E_ECHT_CSS).not.toMatch(/\d+px|!important/);
     expect(V2E_CSS).toContain("white-space:nowrap}");   // la règle d'hier reste dans V2E_CSS (AUS = octet)
   });

@@ -96,7 +96,7 @@ describe("concept 10.2 « Liste oder Karte » · ② clé AUS = hôte identique 
         expect(listeKarteAn(), String(w)).toBe(false);
         for (const startModus of ["prognose", "festgestellt", "simulation"]) {
           const p = { ...PROPS(), startModus };
-          expect(r(h(LageVollAnsicht, p)), `${w} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));
+          expect(r(h(LageVollAnsicht, p)).replace(' data-v2l-gesamt=""', ""), `${w} · ${startModus}`).toBe(r(h(alt.LageVollAnsicht, p)));   // fusion prod (SELBST 19.12) : la ligne du total est hors clé depuis la prod R2 — seul son attribut diffère (Lage lue)
         }
       }
     } finally { fs.rmSync(tmp, { force: true }); }

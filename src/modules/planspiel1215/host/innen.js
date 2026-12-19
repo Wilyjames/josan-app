@@ -92,12 +92,18 @@ export function innenDomaeneAn(domaene, an = schalterAn) {
   try { return an(k) === true; } catch { return false; }
 }
 
+/** La clé d'une porte « tueren » de la table : exactement "an" (via schalterAn), sinon AUS — jamais d'erreur. */
+const wennAn = (k, an) => { if (!txt(k)) return false; try { return an(txt(k)) === true; } catch { return false; } };
+
 /**
  * Ce que la table dit d'un élément de la ville : { art: "innen", domaene, leser, anker, filter, ziel, hinweis } ;
  * { art: "kein", text } (« kein Inneres », la raison dite telle quelle) ; null = élément hors table (sa fiche d'aujourd'hui).
  */
-export function innenEintrag(id, tabelle = ZUORDNUNG) {
-  const e = tabelle && istObj(tabelle.elemente) ? tabelle.elemente[txt(id)] : null;
+export function innenEintrag(id, tabelle = ZUORDNUNG, an = schalterAn) {
+  const e0 = tabelle && istObj(tabelle.elemente) ? tabelle.elemente[txt(id)] : null;
+  // une porte sous clé (zuordnung.py « tueren » : { id: { schalter, …ligne } }) : la variante seulement si SA clé est AN ; AUS → la ligne d'avant
+  const t = istObj(e0) && tabelle && istObj(tabelle.tueren) ? tabelle.tueren[txt(id)] : null;
+  const e = istObj(t) && wennAn(t.schalter, an) && innenDomaeneAn(t.domaene, an) ? t : e0;   // son domaine AUS : la porte d'avant
   if (!istObj(e)) return null;
   if (typeof e.keinInneres === "string") return { art: "kein", text: e.keinInneres };
   if (!INNEN_SCHALTER[e.domaene] || !txt(e.leser)) return null;
@@ -200,7 +206,7 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
   // le dit (« Ablauf nicht im Katalog. »), rien d'inventé. Clé AUS : null, comme hier (la table n'a aucun élément « ablauf.* »).
   const ab = /^ablauf\.(.+)$/.exec(s);
   if (ab) return innenDomaeneAn("ablauf", an) ? { art: "innen", ref: { domaene: "ablauf", ziel: ab[1] } } : null;
-  const e = innenEintrag(s, tabelle);
+  const e = innenEintrag(s, tabelle, an);
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", text: e.text };
   if (!innenDomaeneAn(e.domaene, an)) return null;
@@ -220,7 +226,7 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
  * → { art: "innen" | "verweigert" | "kein" | "aus" | "fehler", … } ; null = élément hors table.
  */
 export async function innenLesen(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG, jeLaden = innenQuellenJe } = {}) {
-  const e = typeof ref === "string" ? innenEintrag(ref, tabelle) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: txt(ref.anker) || null, filter: istObj(ref.filter) ? ref.filter : null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
+  const e = typeof ref === "string" ? innenEintrag(ref, tabelle, an) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: txt(ref.anker) || null, filter: istObj(ref.filter) ? ref.filter : null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", id: typeof ref === "string" ? ref : null, text: e.text };
   if (!innenDomaeneAn(e.domaene, an)) return { art: "aus", domaene: e.domaene };
