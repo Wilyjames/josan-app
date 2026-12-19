@@ -120,14 +120,16 @@ describe("C2-ALLUMAGE-POSE-N · la liste livrée (docs/plan-1217/compte2/ALLUMAG
   const keys = rows.flatMap((r) => r.keys);
   const aus = ausschlussLesen(text);
 
-  it("⑳ 47 clés dans l'ordre, 5 pas à poser, 52 en tout, sans doublon ; la colonne « Dans n » dit 36 oui et 11 non", () => {
-    expect(keys.length).toBe(47);
-    expect(new Set(keys).size).toBe(47);
+  // C2-A-PARTIELS (I81, pose n essai 101168038d) : + 3 clés c2 arrivées après I39 (n° 48–50) et les 2 clés du compte 1 de l'audit A28
+  //  (n° 51–52) ; audit_12 et audit_10_4 sont entrées dans la pose n (« Dans n » = oui).
+  it("⑳ 52 clés dans l'ordre, 5 pas à poser, 57 en tout, sans doublon ; la colonne « Dans n » dit 40 oui et 12 non", () => {
+    expect(keys.length).toBe(52);
+    expect(new Set(keys).size).toBe(52);
     expect(aus.length).toBe(5);
-    expect(new Set([...keys, ...aus.map((a) => a.cle)]).size).toBe(52);
+    expect(new Set([...keys, ...aus.map((a) => a.cle)]).size).toBe(57);
     const n = dansNLesen(text);
-    expect([...n.values()].filter((v) => v === "oui").length).toBe(36);
-    expect([...n.values()].filter((v) => v === "non").length).toBe(11);
+    expect([...n.values()].filter((v) => v === "oui").length).toBe(40);
+    expect([...n.values()].filter((v) => v === "non").length).toBe(12);
     for (const a of aus) expect(a.raison.length).toBeGreaterThan(20);
   });
 
@@ -138,10 +140,11 @@ describe("C2-ALLUMAGE-POSE-N · la liste livrée (docs/plan-1217/compte2/ALLUMAG
     for (const k of keys) expect(k).not.toMatch(/lohn|projekt|auftrag|rechnung|factur/i);
   });
 
-  it("㉒ les deux blocs read_from donnent exactement l'ordre de la table (bloc 1 = n° 1–44, bloc 2 = n° 45–47)", () => {
+  it("㉒ les trois blocs read_from donnent exactement l'ordre de la table (bloc 1 = n° 1–44, bloc 2 = n° 45–47, bloc 3 = n° 48–52)", () => {
     const bloc = (titre) => new RegExp(`${titre}[^\\n]*\\n\\n\`\`\`\\n([\\s\\S]*?)\`\`\``).exec(text)[1].trim().split("\n");
-    const b1 = bloc("Bloc 1"), b2 = bloc("Bloc 2");
-    expect([...b1, ...b2]).toEqual(keys);
+    const b1 = bloc("Bloc 1"), b2 = bloc("Bloc 2"), b3 = bloc("Bloc 3");
+    expect([...b1, ...b2, ...b3]).toEqual(keys);
+    expect(b3).toEqual(["concept:v2_zugang_1219", "concept:v2_banc_croise_1219", "concept:v2_perf_1219", "v2audit:g7_vorpruefung_1218", "v2audit:k1_zweiter_1218"]);
     expect(b2).toEqual(["concept:v2_maxalter_1219", "concept:v2_pilot_profil_1219", "concept:v2_population_1219"]);
     expect(text).toMatch(/À NE PAS POSER PAR NOUS/);
   });
