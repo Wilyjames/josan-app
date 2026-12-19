@@ -58,7 +58,7 @@ describe("② AN", () => {
       const vorher = r(h(alt));
       expect(jetzt).not.toBe(vorher);
       expect(jetzt.replace(FEIN_CSS.replace(/"/g, "&quot;"), "").replace(FEIN_CSS, "")).toBe(vorher);
-      expect(jetzt.split("Mein digitaler Zwilling").length).toBe(2);
+      expect(jetzt.split("Mein digitaler Zwilling").length).toBe(2); expect(FEIN_CSS).toContain('content:"Digitaler Zwilling"');
     });
   }
   it("règles du lot : 0 px hors 1px, 0 lookbehind, 0 <select>, tailles par var(--fs-*)", () => {
