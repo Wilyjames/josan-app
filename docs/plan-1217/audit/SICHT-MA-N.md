@@ -19,9 +19,11 @@ jamais de ville pour un Mitarbeiter ; noms seulement pour les profils du bureau.
 | n°52 PLANSPIEL-3 F52 | banc `sicht-ma-planspiel` | vert, sans `.fails` |
 | n°73 / 74 / 75 | banc seul, langue, inventaire JSON | aucun lecteur ni écran |
 | MA-erreichbar nouveaux : MaOptionen, V2TerrainMa, Warum/ruecksprung, QuellenBand, maxAlter, liste/stadt.js | lecture du diff | MaOptionen ouvre Anträge / Chat, aucun motif ; « Stadt » = la ville du Planspiel (jeu), pas un domicile ; Quartiere : PLANSPIEL_PROFILE (bureau) |
-| Serveur : 16 migrations ajoutées dans n | banc statique `sicht-ma-n` : chaque `grant execute … to authenticated` passe par `zwilling_regler_garde()` / `vernetzung_auftrag_schritt` / Leitung | 8 RPC ouvertes, toutes gardées ; exception nommée : `zwilling_ereignis_melden` (le MA signale un fait, rend id + profils) |
+| Serveur : 16 migrations ajoutées dans n | banc statique `sicht-ma-n` : chaque `grant execute … to authenticated` passe par `zwilling_regler_garde()` / `vernetzung_auftrag_schritt` / Leitung | 11 RPC ouvertes, toutes gardées, sans exception (`zwilling_ereignis_melden` : `zwilling_zustand_garde()`, « Nur für das Büro » — corrigé par C2-SICHT-MA-PGLITE) |
 
 ## Non couvert (dit, pas supposé)
 
-- Pas de banc PGlite de bout en bout des 8 RPC sous un JWT Mitarbeiter : la preuve est statique (la garde est dans le corps).
+- ~~Pas de banc PGlite de bout en bout~~ → couvert par C2-SICHT-MA-PGLITE (I97) : `src/__tests__/c2-sicht-ma/sicht-ma-pglite.test.js`
+  (11 RPC appelées sous JWT Mitarbeiter → 42501 « Nur für das Büro » ; chefin passe la garde ; SELECT des 3 tables nées dans n,
+  de profiles et de zwilling_fakten ; mutation de la garde en mémoire → le Mitarbeiter passerait).
 - Les écrans du bureau (Leitstand, Lage…) pour un profil bureau autre que la Leitung ne sont pas dans ce lot.

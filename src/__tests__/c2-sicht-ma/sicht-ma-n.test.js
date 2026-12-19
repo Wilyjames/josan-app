@@ -70,8 +70,8 @@ describe("C2-SICHT-MA-N · lecteurs de la pose n, compte Mitarbeiter m1, monde p
 // ── Serveur : les migrations arrivées dans n (diff pose m → n, ajoutées, hors paie), lues, jamais modifiées ─────────────────
 // Chaque fonction ouverte à `authenticated` (donc à un compte Mitarbeiter) doit passer par une garde du bureau :
 // zwilling_regler_garde() (« Nur für das Büro »), vernetzung_auftrag_schritt() (qui l'appelle), ou la Leitung
-// (tagesbericht_ablauf_konto() = 'leitung'). Une seule exception, nommée : zwilling_ereignis_melden — un compte Mitarbeiter
-// SIGNALE un fait (Ausfall, Problem) ; la fonction rend l'id et les profils destinataires, jamais une personne ni un motif.
+// (tagesbericht_ablauf_konto() = 'leitung'), ou zwilling_zustand_garde() (« Nur für das Büro », celle de zwilling_ereignis_melden ;
+// corrigé par C2-SICHT-MA-PGLITE : ce n'est pas une exception, le Mitarbeiter y est refusé, prouvé sous JWT dans sicht-ma-pglite).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 const MIG = join(__dirname, "../../../supabase/migrations");
@@ -83,8 +83,8 @@ const MIGRATIONEN_N = [
   "20261218595400_v2_signal_marken_serverzeit.sql", "20261218595600_zwilling_ereignis_frist_vorwaerts.sql", "20261218600000_projekte_deckel.sql",
   "20261219503600_v2_chat_ereignis.sql",
 ];
-const GARDE = /zwilling_regler_garde\(\)|vernetzung_auftrag_schritt\(|tagesbericht_ablauf_konto\(\) is distinct from 'leitung'/;
-const AUSNAHME = Object.freeze({ zwilling_ereignis_melden: "le Mitarbeiter signale un fait ; rend id + profils, aucune personne" });
+const GARDE = /zwilling_regler_garde\(\)|zwilling_zustand_garde\(\)|vernetzung_auftrag_schritt\(|tagesbericht_ablauf_konto\(\) is distinct from 'leitung'/;
+const AUSNAHME = Object.freeze({});   // aucune
 function offeneFunktionen() {
   const out = [];
   for (const datei of MIGRATIONEN_N) {
@@ -103,7 +103,7 @@ describe("C2-SICHT-MA-N · serveur : les RPC nouvelles de n ouvertes à un compt
   it("les 16 migrations sont là, et au moins une RPC ouverte est vue (le banc lit vraiment)", () => {
     expect(offeneFunktionen().length).toBeGreaterThan(5);
   });
-  it("chaque RPC ouverte passe par une garde du bureau ou de la Leitung (sauf l'exception nommée)", () => {
+  it("chaque RPC ouverte passe par une garde du bureau ou de la Leitung, sans exception", () => {
     const ohne = offeneFunktionen().filter((f) => !AUSNAHME[f.fn] && !GARDE.test(f.koerper)).map((f) => `${f.datei}#${f.fn}`);
     expect(ohne).toEqual([]);
   });
