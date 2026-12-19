@@ -67,3 +67,8 @@
 - C3 14:18Z PRÊT c3/rouges-essai-b-1219 @a4e20f81d1 — OK A3 ; lot_fini en BESOIN COORD2.
 - C3 14:18Z PRÊT c3/bancs-attrape-1219 @b76dd3973a — OK A4 sur le code ; 6 bancs PROUVÉS sans l'attrape ; NON PROUVÉ : voreinstellung-1219, agenten-axe-r06, v10.ladewache-echter-geste, modul-verhalten-1213, plus 20 bancs (règle 13:58Z).
 - C3 14:18Z PRÊT c3/c2-trancher-1219 @2631a1a596 (doc) — OK A9 ; 29 REMPLACÉE ; BESOIN décision F38 Kontinuität.
+- C3 14:35Z PRÊT c3/rouges-garde-1219 @aeeb7d67a9 (docs) — OK A5 ; liste d'exclusion de 29 bancs NON PROUVÉ (docs/c3/rouges-garde-1219.ausschluss.txt).
+- C3 14:35Z PRÊT c3/lernen-ecran-1219 @e3aba14c0c et c3/croisement-r9-r4-1219 @01ef4407af — OK K-REVUE-2 ; bancs PGlite r9 NON PROUVÉ.
+- C3 14:35Z PRÊT c3/info-wert-echt-1219 @ae4bebcace — OK K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 14:35Z PRÊT c3/teilbar-regel-1219 @273b18d2f8 (fix:v2_teilbar_regel_1219) — OK K-REVUE-2 ; fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 14:35Z PRÊT c3/rouges-essai-d2-1219 @5945bd6608 (ordre n°28) — OK A3 ; NON PROUVÉ (paie) déclarés : t33 ×2, wortlaut-374, modul-verhalten, agenten-axe ×3, zeit-browser ④.
