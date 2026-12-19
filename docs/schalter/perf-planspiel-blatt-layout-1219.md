@@ -1,27 +1,24 @@
-# `perf:planspiel_blatt_layout_1219` — Planspiel · Fiche ouverte sans mise en page forcée (fenêtre P, repris par A7 compte 3)
+# `perf:planspiel_blatt_layout_1219` — une fiche du Planspiel ouverte sans mise en page forcée
 
-**Clé** : `read_from["perf:planspiel_blatt_layout_1219"] = "an"` — livrée AUS (absente). Lue par le lecteur commun des clés perf
-(`src/lib/imLeerlauf.js` `perfSchalterAn`, posé par `data/backendFlag.js`) ; seule la valeur `"an"` allume.
-Porte : `src/modules/planspiel1215/host/schalter.js` pose `window.PL_BLATT_LAYOUT_1219` (ligne existante complétée) ; la ville
-(`docs/planspiel-1215/plan/p6-seite.js` → `planspiel.gen.js`, régénéré par `scripts/planspiel-1215/app-bauen.mjs`) la lit.
+* **Clé CLIENT.** Fiche seule : pas dans `docs/schalter/ETAT-CIBLE.json`.
+* **AUS par défaut** = la ville d'hier, à l'octet (banc `blatt-layout-1219-browser` : empreinte relevée sur la prod e975655dc8,
+  40 fiches une par une puis 160 d'affilée, 1280 et 390).
+* Plan 1217, 19.12.2026, fenêtre P (vitesse Planspiel). Lue par `perfSchalterAn()` (`src/lib/imLeerlauf.js`) dans
+  `src/modules/planspiel1215/host/schalter.js`, qui pose la porte `window.PL_BLATT_LAYOUT_1219` ; la ville la lit dans
+  `docs/planspiel-1215/plan/p6-seite.js` (`src/modules/planspiel1215/host/planspiel.gen.js` régénéré par
+  `scripts/planspiel-1215/app-bauen.mjs`).
 
-**Profil** : alle Büro-Profile, die den Planspiel öffnen (Geschäftsführung, Administrator, Disposition … ; der Mitarbeiter hat
-keinen Planspiel). Nur Darstellung und Tempo: kein Inhalt ändert sich.
+## Ce qui se passait
+Chaque ouverture de fiche (`PL.blatt.oeffnen`) mesurait tout de suite la place libre (`einsatz`) et la caméra
+(`karteFuer`, `inSicht` → `getBoundingClientRect`) : une mise en page forcée par fiche, ≈ 25 ms sous CPU ×4. Le banc
+`planspiel-1215-sicherheit` ouvre ≈ 5 000 fiches d'affilée : c'est l'essentiel de sa durée.
 
-## Ce que la clé change (AN)
-Quand une fiche s'ouvre, la ville ne mesure plus sa place (getBoundingClientRect) ni ne recadre la caméra à chaque ouverture :
-`einsatz` et le suivi de caméra (`karteFuer`, `inSicht`) sont regroupés au prochain cadre (requestAnimationFrame). Le diagnostic
-de P : 5136 ouvertures × ~25 ms de mise en page forcée dans le banc sicherheit.
-Mesure du banc (160 ouvertures d'affilée, 1280 et 390) : AUS 1288 et 1381 mises en page forcées → AN 0 ; mêmes fiches, même ville.
+## AN
+* `einsatz` et la caméra (`karteFuer`, `inSicht`, `hausZeigen`) sont regroupés au **prochain cadre** ; plusieurs
+  ouvertures dans le même cadre ne mesurent qu'une fois, avec la dernière fiche.
+* La fiche elle-même (texte, onglet) s'affiche comme avant, au même moment.
+* Au repos, l'image, le SVG, le conteneur et le texte de chaque fiche ont la **même empreinte** qu'AUS ; 160 ouvertures
+  d'affilée : 0 mise en page forcée par la ville.
 
-**Rückweg** : clé absente ou ≠ "an" → `LAYOUT_1219()` faux → le code d'avant, **à l'octet** à l'écran : banc
-`src/modules/planspiel1215/host/__tests__/blatt-layout-1219-browser.test.js` ① (empreinte canvas + SVG + conteneur + textes
-relevée sur le `planspiel.gen.js` de l'essai 06bea5e1ad, UTC = Berlin, `fixtures/blatt-layout-1219-aus.json`).
-Aucune migration, aucune écriture, aucun réseau.
-
-**Empfehlung: an** — après la mesure combinée sur l'essai (vorladen + ouverture + blatt-layout, demandée par la COORD).
-
-## Standardwerte
-Aucune valeur : un interrupteur seul (AUS par défaut).
-
-**Lohn/Projekte : manuell, auf Wunsch des Chefs** — rien ici ne touche la paie ni les projets.
+## Retour arrière
+Clé absente ou ≠ « an » : rien ne change. Aucune ligne dans `PlanspielTor.jsx` ni `appDaten.jsx` (épinglés).

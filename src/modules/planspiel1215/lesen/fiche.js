@@ -57,11 +57,11 @@ import ZUORDNUNG from "./innen/zuordnung.gen.json";
 // et tout le reste est « nicht gelesen ». Sans l'option (clé AUS) : la fiche est identique à l'octet.
 export const OHNE_MAQUETTE_SCHALTER = "planspiel:ohne_maquette_1218";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 import { elementSaeubern, istUebung, verbotenSetzen, nameSaeubern, LOHN_SATZ_EINSTELLEN } from "./hilfe/ficheSaeubern.js";
-import { REGEL_ANKER } from "../../zwillingRegler/anker.js";
+import { REGEL_ANKER } from "../../zwillingRegler/anker.js"; import { perfSchalterAn } from "../../../lib/imLeerlauf.js"; export const SAEUBERN_SPAET_SCHALTER = "perf:planspiel_saeubern_spaet_1219";   // le nettoyage du relevé au premier accès (fiche docs/schalter/perf-planspiel-saeubern-spaet-1219.md)
 
 // garde à la lecture : le relevé passe une seconde fois par le nettoyage (aucun chiffre de la maquette, jamais)
 verbotenSetzen(RELEVE_ROH.verboten || []);   // les 75 motifs « maquette ≠ prod » de H1 (audit/verboten-1215.json)
-const RELEVE = { ...RELEVE_ROH, elemente: Object.fromEntries(Object.entries(RELEVE_ROH.elemente).map(([k, v]) => [k, v && !v.nurRegister ? elementSaeubern(v) : v])) };
+const releveSauber = () => Object.fromEntries(Object.entries(RELEVE_ROH.elemente).map(([k, v]) => [k, v && !v.nurRegister ? elementSaeubern(v) : v])); const RELEVE = perfSchalterAn(SAEUBERN_SPAET_SCHALTER) ? (() => { let e = null; return Object.defineProperty({ ...RELEVE_ROH }, "elemente", { get: () => e || (e = releveSauber()), enumerable: true, configurable: true }); })() : { ...RELEVE_ROH, elemente: releveSauber() };   // perf:planspiel_saeubern_spaet_1219 — AUS : nettoyé au chargement du module, comme hier ; AN : au premier accès à elemente (même fonction, même liste verboten, même résultat), jamais au démarrage de l'app (geteilt-spaet)
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const NICHT_GELESEN = "nicht gelesen";
 export const REITER = Object.freeze([
@@ -402,7 +402,7 @@ function elementFiche(Q, id, nicht, viewer = null, ohne = false) {
 }
 
 /** Toutes les ids d'éléments que la fiche connaît (relevé de la maquette V23 ∪ registre element-motor). */
-export const ELEMENT_IDS = Object.freeze(Object.keys(RELEVE.elemente));
+export const ELEMENT_IDS = Object.freeze(Object.keys(perfSchalterAn(SAEUBERN_SPAET_SCHALTER) ? RELEVE_ROH.elemente : RELEVE.elemente)); export const ficheVorwaermen = () => { void RELEVE.elemente; return true; };   // perf:planspiel_saeubern_spaet_1219 AN : les mêmes clés, dans le même ordre, sans nettoyer (releveSauber garde les clés)
 
 export function lesenFiche(quellen, { profil = null, heute = null, element = null, ohneMaquette: ohne = false } = {}) {
   const Q = quellenVon(quellen), nicht = [];
