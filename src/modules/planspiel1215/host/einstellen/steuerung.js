@@ -7,7 +7,7 @@
 // ============================================================
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js";
-import { LEITUNG } from "../../gesten/rechte.js";
+import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js";
 import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
@@ -142,7 +142,7 @@ export function zeilenFuer(element = {}, profil, rechte, { wert = null } = {}) {
     // REPRISE 16.12. : une Probe n'écrit rien — Admin et GF (profils du geste) la lancent même sans droit serveur lu ;
     //  « Ja » exige toujours le droit serveur, lu et vrai (darf).
     const probeDarf = !warum || (LEITUNG.includes(profil) && !(g.rechte && Array.isArray(g.rechte.profile) && !g.rechte.profile.includes(profil)));
-    return { ...basis, stand: "geste", gesteId: g.id, darf: !warum, probeDarf, warum, satz: g.name };
+    return festZeile(roh, { ...basis, stand: "geste", gesteId: g.id, darf: !warum, probeDarf, warum, satz: g.name });   // ROUGES 19.12 ④ : fermée au catalogue → grise (clé AUS : la ligne telle quelle)
   });
 }
 
