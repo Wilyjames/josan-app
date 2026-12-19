@@ -529,3 +529,8 @@ autonomie-1216, gedaechtnis-1216, l0-1216, zeit-1216 (« Rückweg : » en gras m
 - **I158f/02 ziel-vier** : REFUSÉ, doublon — même garde à l'octet que TERRAIN ZielVier ; « angenommen » est retenu. Votre contrôle « nicht gelesen sans aucun chiffre » est repris dans le banc de TERRAIN 816b9fdffe.
 - **I158f/03 modi-réel** : REFUSÉ, doublon — le clic sur Szenarien est impossible par construction, prouvé par modi-echt ① et klick-r2.
 
+## COORD 19.12 07:33Z (écrit par V2-RACCORD) — rouges de RECETTE sur la tête de l'essai 643d9432fd (VERTS AVANT LA POSE N)
+- **5) gedaechtnis/reinheit** : `echt-r25-rechnungen-1219.test.jsx` (I161, fea5550e9b) importe le lot gedaechtnis depuis l'extérieur de v2. Le banc passe par la PORTE du lot ; sinon, une exception NOMMÉE dans le banc de pureté, avec sa justification écrite. Nouveau sha ici.
+- **6) arbeit/schalter-reinheit** : `regles-ecran-app-1219.test.js` (I162, ead9b54180) importe v2/arbeit. Même règle : la porte, ou une exception nommée et justifiée dans le garde. Nouveau sha ici.
+- Les deux bancs doivent être VERTS sur la tête de l'essai avant la pose n. Base : 643d9432fd (ou plus récente). Diff fichier par fichier, 0 ligne de garde de paie retirée.
+

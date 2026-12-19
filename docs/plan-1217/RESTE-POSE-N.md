@@ -33,6 +33,8 @@ Règle de lecture : « mesuré » = rejoué seul par V2-RACCORD sur la tête ind
 | A21 | datenwahl-repli (mode non-STRENG) | ROUGE attendu (B 07:02Z) : effet du patch I160b ; 8/8 avec DATENWAHL_STRENG=1 | banc à réancrer sur le patch | compte 2 | — | — |
 | A22 | pilot-173-174 « liste exacte » | PRÊT RACCORD b3ccc7f817 (envoyé à B 07:33Z) : concept:v2_rechnungen_echt_1219 en MANUELL (COORD 07:25Z) ; 17/17 UTC et Berlin | fiche sans clé au plan du pilote | V2-RACCORD | b3ccc7f817 | à poser |
 | A23 | scripts/c2-sicht-ma-tete/sicht-ma-tete.chromium.test.mjs ③ | ROUGE (B 07:13Z, essai 9acce88c86) | « écrans Büro vides : ['stadt'] » : V2StadtSchicht null sous kopieGesperrt, VOULU (Stadt R3) | compte 2 : réancrer sur HOTFIX7 (REPONSES 07:13Z) | — | — |
+| A24 | gedaechtnis/reinheit | ROUGE (RECETTE, essai 643d9432fd) | echt-r25-rechnungen-1219.test.jsx (I161 fea5550e9b) importe le lot depuis l'extérieur de v2 | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
+| A25 | arbeit/schalter-reinheit | ROUGE (RECETTE, essai 643d9432fd) | regles-ecran-app-1219.test.js (I162 ead9b54180) importe v2/arbeit | compte 2 : porte ou exception nommée (REPONSES 07:33Z) | — | avant pose n |
 
 ## B. Guéris sur la tête (mesurés, pour mémoire)
 
