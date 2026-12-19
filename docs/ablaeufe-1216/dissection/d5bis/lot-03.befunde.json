@@ -1106,7 +1106,7 @@
    "beleg": "src/modules/planspiel1215/gesten/netzSteuerung.js:72",
    "schreibt": "RPC netz_steuerung_simulation_melden (Zeile 67) und netz_steuerung_anwenden (werte, stufen 0-3)",
    "profil": "master/chefin (netzLeitung)",
-   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:68"
+   "rechtZeile": "src/modules/planspiel1215/host/quellen.js:85"
   },
   {
    "id": "planspiel.einstellen.ja",
