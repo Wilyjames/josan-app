@@ -66,7 +66,8 @@ now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 R = []  # lignes du rapport
 
 # ---------- registres de verdicts ----------
-REGS = [f"{D}/REGISTRE-ZERO-OUBLI.tsv", f"{D}/LIVRAISON-COMPLETE.md", f"{D}/compte3/VERDICTS-OUBLIES.md",
+import glob as _g
+REGS = sorted(_g.glob(f"{D}/compte3/verdicts/*.md")) + [f"{D}/controle/FILE-PROD.tsv", f"{D}/REGISTRE-ZERO-OUBLI.tsv", f"{D}/LIVRAISON-COMPLETE.md", f"{D}/compte3/VERDICTS-OUBLIES.md",
         f"{D}/PRETS.md", f"{D}/compte3/MESSAGES-C3.md"]
 regtxt = "\n".join(lire(p) for p in REGS)
 reglignes = regtxt.split("\n")
