@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { PAIE_NAME } from "../../../../../docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs";   // PAIE (COORD 19.12 06:55) : la liste complète, appliquée AVANT toute lecture
 vi.mock("react", async (orig) => (await import("../../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
 import { createElement as h } from "react";
 import { zeichnen, abbauen, ruhe } from "../../../einsatzsteuerung/__tests__/mod-1111-mini.js";
@@ -97,11 +98,20 @@ describe("RALLUMAGE R0 · moteurs sans écran", () => {
     const start = DIRS.flatMap((d) => alle(path.join(V2, d)));
     expect(start.length).toBeGreaterThan(40);
     const vu = new Set(start), weg = [...start], treffer = [];
-    while (weg.length) {
-      const f = weg.pop();
-      if (istKopie(f)) treffer.push(path.relative(WURZEL, f));
-      for (const i of importe(f)) if (!vu.has(i)) { vu.add(i); weg.push(i); }
-    }
+    const paie = (f) => { const r = path.relative(WURZEL, f).split(path.sep).join("/"); return /^lohn/i.test(path.basename(f)) || PAIE_NAME.test(r); };
+    const spion = vi.spyOn(fs, "readFileSync");   // PAIE : contre-épreuve — le parcours n'ouvre AUCUN fichier de paie
+    let gelesen;
+    try {
+      while (weg.length) {
+        const f = weg.pop();
+        if (paie(f)) continue;   // PAIE : exclu AVANT toute lecture (ni lu, ni suivi)
+        if (istKopie(f)) treffer.push(path.relative(WURZEL, f));
+        for (const i of importe(f)) if (!vu.has(i)) { vu.add(i); weg.push(i); }
+      }
+      gelesen = spion.mock.calls.map(([f]) => path.relative(WURZEL, String(f)).split(path.sep).join("/"));
+    } finally { spion.mockRestore(); }
+    expect(gelesen.length).toBeGreaterThan(40);
+    expect(gelesen.filter((f) => PAIE_NAME.test(f) || /(^|\/)lohn/i.test(f))).toEqual([]);
     expect(treffer).toEqual([]);
   });
   it("contre-épreuve : le même détecteur voit une copie", () => {

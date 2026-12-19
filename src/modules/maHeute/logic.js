@@ -115,12 +115,15 @@ export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
   const heute = isoDay(jetzt);
   const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
   const eins = week && name ? weekEinsaetze(week).filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e)) : [];
+  // R-MA1 (19.12, clé ma:sicht_nur_ich_1219, AUS = rien) : une case à SON nom sans maId (ou un compte sans maId) n'est pas attribuable —
+  // la semaine n'est pas lue : chaque jour le porte (`ohneId`), WocheKarte dit « nicht gelesen », jamais « 0 Schichten / frei ».
+  const ohneId = nurIchAn() && week && name ? weekEinsaetze(week).some((e) => e && gleicherName(e.name, name) && schichtFindetStatt(e) && (!clean(e.maId || "") || !clean(maId || ""))) : false;
   return WT.map((kurz, i) => {
     const d = new Date(montag); d.setDate(montag.getDate() + i);
     const iso = isoDay(d);
     const drin = week ? eins.filter((e) => { if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
     return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
-      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })) };
+      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })), ...(ohneId ? { ohneId: true } : {}) };
   });
 }
 
