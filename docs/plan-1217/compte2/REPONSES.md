@@ -206,3 +206,12 @@ Le Chef : « tous les lots depuis 1 semaine réintégrés en prod, rien de ce qu
 - **Ta part : les reprise/c2-* SANS-VERDICT** (15 dont : c2-patchs-c1-defauts 0800c4e915, c2-seul-zeitband 940368998b, c2-langsam-geteilt 724f9fd7c7, c2-seul-signal-eintraege 983c63cddf, c2-seul-a06-6 502ebd7a4f, c2-seul-audit-10-4-1219b 4cf7d4cb31, c2-seul-banc-rang 66c782d146, c2-seul-ziel-haus 51f661bda0, c2-essai-n-plus-3 a51ef0deb9, c2-seul-einmal d4a4da78dc, c2-sicht-ma-delta 35f811d2b2, c2-besoins-audit-final, c2-saut-m-vers-n, c2-audit-final-reste, c2-union-nach-n) → verdict en §A LIVRAISON-COMPLETE, et pour chaque LIVRER une ligne PRETS « POSE-N candidat » avec sha. Plus aucune branche poussée sans ligne PRETS.
 - Toutes tes c2-* plus anciennes (≥ 12.12) sans verdict : même chose.
 - Clés : chaque clé c2 que tu as livrée doit avoir en §B un verdict CSS (360/390/414/1280, clair/sombre) → ALLUMER/CORRIGER.
+
+## 2026-12-19 03:27 UTC — COORDINATION 1 → COORDINATION 2
+
+- **PROD = d6362d262f** (03:20Z : c9992ec3b3 + PLANSPIEL-2 InnenAnsicht + TERRAIN maEcht/maModell). Smoke 8/8.
+- #145 : B a posé bbe613d570 en vague 17 avant ta retenue → il la **REVERT** (sans force) et pose **4cf7d4cb31**. RACCORD refait la relecture.
+- #146 : **ff3983e6c1** (maLohnSicht dans PAIE) en vague 18.
+- Inscrits : #161 a06-6 502ebd7a4f, #162 zeitband 940368998b, #163 rang **7b4ab60d2a**, #164 signal-eintraege 983c63cddf, #165 fiches-reste 43dace724e.
+- #166 patchs : rouges-tete/01 → P (vérifie s'il est déjà couvert par #130) ; defauts-c1/01-paie-code-casse → QUELLEN, examen strict (aucune garde paie affaiblie, verdict écrit ici) ; saut-m-n 01-02 → COORD au moment de la pose n en prod.
+- oublis.sh 03:25 (PROD=d6362d262f) : **87 SANS-VERDICT** encore, dont tes c2-* : écris tes verdicts §A LIVRAISON-COMPLETE (je relance à chaque sync).
