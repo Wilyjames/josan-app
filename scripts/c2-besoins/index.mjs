@@ -38,7 +38,7 @@ export const TETES = [
   { id: "lh", branche: "reprise/hotfix-lookbehind-1218", nom: "f2434b4a77 (l + hotfix lookbehind)" },
   { id: "m", branche: "reprise/pose-1218-m", nom: "pose-1218-m" },
   { id: "n0", branche: "reprise/pose-1218-n-essai", fixe: "e1a1bffb40", nom: "n @e1a1bffb40 (tête du brief I79)" },
-  { id: "n", branche: "reprise/pose-1218-n-essai", nom: "pose-1218-n-essai" },
+  { id: "n", branche: "reprise/pose-1218-n-essai", fixe: "436faa2846", nom: "n @436faa2846 (tête du jour, I108)" },
 ];
 const refDe = (t) => t.fixe || `origin/${t.branche}`;
 
@@ -144,19 +144,19 @@ export const PATCHS = [
   { id: "sg-m", chemin: `${B}/index-trous/sg-0506m-signalplan-rechnung-auftrag-pose-m.patch`, pose: "m", ordre: 26,
     but: "Variante m de sg-05/06 (⑨ de m porte aussi entscheidung_auftrag) : mêmes entrées, banc ⑨ en liste fermée + ⑨bis",
     bancs: "signale1216 + voisins 120/120, UTC et Berlin (avant : 2 rouges)", dep: "puis `node scripts/signale-1216/abdeckung-pruefen.mjs`" },
-  { id: "ls-p2", chemin: `${B}/langsam/P2-ausfuehrung-import.patch`, pose: "m", ordre: 30,
+  { id: "ls-p2", poseN: "1", chemin: `${B}/langsam/P2-ausfuehrung-import.patch`, pose: "m", ordre: 30,
     but: "LANGSAM P2 : Ausführung charge l'exécuteur au premier geste — affiché 17 701 → 2 404 ms", bancs: "mesures/P2-01-*.json, DOM identique", dep: "ordre LANGSAM 1" },
-  { id: "ls-p1", chemin: `${B}/langsam/P1-stadt-vorladen.patch`, pose: "m", ordre: 31, apres: ["ls-p2"],
+  { id: "ls-p1", poseN: "2", chemin: `${B}/langsam/P1-stadt-vorladen.patch`, pose: "m", ordre: 31, apres: ["ls-p2"],
     but: "LANGSAM P1 : Planspiel — ville, données et fiche préchargées au repos (host/vorladen.js) — ZONE PLANSPIEL", bancs: "mesures/P1-*.json", dep: "avec ls-p1g" },
-  { id: "ls-p1g", chemin: `${B}/langsam/P1-garde-puls.patch`, pose: "m", ordre: 32, apres: ["ls-p2", "ls-p1"],
+  { id: "ls-p1g", poseN: "3 (avec 2)", chemin: `${B}/langsam/P1-garde-puls.patch`, pose: "m", ordre: 32, apres: ["ls-p2", "ls-p1"],
     but: "LANGSAM P1 : garde du pouls (le préchargement ne part qu'au repos)", bancs: "mesures/P1c-*.json", dep: "OBLIGATOIRE avec ls-p1" },
   { id: "ls-p5", chemin: `${B}/langsam/P5-innen-parallel.patch`, pose: "m", ordre: 33, apres: ["ls-p2", "ls-p1", "ls-p1g"],
     but: "LANGSAM P5 : la vue intérieure part avec son lecteur — Baustelle öffnen 2 853 → 1 704 ms — ZONE PLANSPIEL", bancs: "mesures/P5-4-*.json", dep: "ordre LANGSAM 3 ; sur n → ls-p5n",
-    force: { n: "remplacé par ls-p5n (lot I84)" } },
+    force: { n: "NE PAS POSER : remplacé par ls-p5n (lot I84)" } },
   { id: "ls-p4", chemin: `${B}/langsam/P4-pupitre-gen.patch`, pose: "m", ordre: 34, apres: ["ls-p2", "ls-p1", "ls-p1g", "ls-p5"],
     but: "LANGSAM P4 : Steuerpult — pupitre.gen.json lu pendant la lecture — 19 881 → 10 815 ms — ZONE PLANSPIEL", bancs: "mesures/P4-6-*.json", dep: "ordre LANGSAM 4 ; sur n → ls-p4n",
-    force: { n: "remplacé par ls-p4n (lot I84)" } },
-  { id: "ls-p7", chemin: `${B}/langsam/P7-krise-cache.patch`, pose: "m", ordre: 35, apres: ["ls-p2", "ls-p1", "ls-p1g", "ls-p5", "ls-p4"],
+    force: { n: "NE PAS POSER : remplacé par ls-p4n (lot I84)" } },
+  { id: "ls-p7", poseN: "6", chemin: `${B}/langsam/P7-krise-cache.patch`, pose: "m", ordre: 35, apres: ["ls-p2", "ls-p1", "ls-p1g", "ls-p5", "ls-p4"],
     but: "LANGSAM P7 : Krise — comparatif des plans calculé une fois — tâches longues 608 → 449 ms", bancs: "mesures/P7-2-*.json, p7-sorties avant/après", dep: "ordre LANGSAM 5" },
   { id: "zr-01", chemin: `${B}/zugang-rouges/01-V2Krise-ZugangC1Stil.patch`, pose: "m", ordre: 36, avant: ["reprise/c2-zugang-c1-1219"],
     but: "ZUGANG-ROUGES : <ZugangC1Stil /> dans V2Krise (cibles 2.75rem de Krise) + garde warum-fahrten ③ + GEMELDET_KRISE vidée", bancs: "zugang-c1 chromium, warum-fahrten-1218 ③", dep: "avec la fusion de c2-zugang-c1-1219" },
@@ -244,7 +244,8 @@ export const PATCHS = [
     but: "La ligne de pose seule, à la suite de rc-19", bancs: "idem", dep: "après rc-19 ; PAS avec p168" },
   { id: "dn-d1", chemin: `${B}/delta-n/d1-pilot-vergleich-tag.patch`, pose: "n", ordre: 35, avant: ["reprise/c2-essai-n-plus-1219"],
     but: "D-1 : la carte Pilot compare V1/V2 par anschluss/vergleichTag.js (lauf + echteVerdikte), LAUF_LESER +1", bancs: "relecture-delta-n-1219 D-1 (it.fails → it), vergleich-r11 ③",
-    dep: "sur c2-essai-n-plus-1219 + I64 2e03e0c140 (ou une tête qui les contient)" },
+    dep: "sur c2-essai-n-plus-1219 + I64 2e03e0c140 (ou une tête qui les contient)",
+    force: { n0: "NE PAS POSER : essais c2-essai-n-plus-* arrêtés (C1 ne prend que des branches « correctif seul »)", n: "NE PAS POSER : essais c2-essai-n-plus-* arrêtés (C1 ne prend que des branches « correctif seul »)" } },
   { id: "de-1", chemin: `${B}/defauts-essai-n/1-fiches-profil-compte1.patch`, pose: "n", ordre: 36,
     but: "Les 2 lignes **Profil** de concept-v2-parallel-1218 et concept-v2-vertraege-echt-1218 (dernier rouge de pilot-173-174 ; D4)", bancs: "pilot-173-174 ①", dep: "aucune" },
   { id: "de-2", chemin: `${B}/defauts-essai-n/2-fiche-bestaetigung-rueckweg-compte1.patch`, pose: "n", ordre: 37,
@@ -268,11 +269,11 @@ export const PATCHS = [
     but: "F39 B2 régénéré sur n (d740) par EN-CHAINE-N (lot en cours, non touché ici)", bancs: "voir branche c2-patchs-en-chaine-1219", dep: "REMPLACE sql-05 sur n" },
   { id: "sqln-07", chemin: `${B}/sql-correctifs-n/07-F44-ereignis-frist-vorwaerts.patch`, pose: "n", ordre: 46, am: true, apres: ["sqln-01", "sqln-02", "sqln-03", "sqln-04", "sqln-05"],
     but: "F44 régénéré sur n (d740) par EN-CHAINE-N (lot en cours, non touché ici)", bancs: "voir branche c2-patchs-en-chaine-1219", dep: "REMPLACE sql-07 sur n" },
-  { id: "ls-p5n", chemin: `${B}/langsam-n/P5n-innen-parallel-sur-n.patch`, pose: "n", ordre: 47,
+  { id: "ls-p5n", poseN: "4", chemin: `${B}/langsam-n/P5n-innen-parallel-sur-n.patch`, pose: "n", ordre: 47,
     but: "Variante n de LANGSAM P5 (même effet : la vue du domaine part avec son lecteur ; table des vues préchargée) — contexte MONTAGES de n — ZONE PLANSPIEL",
     bancs: "innen-1218 13, innen-motor-1218 21, innen-browser-1218 8 (+1 skipIf RELEVES), planspiel-1215 14, planspiel-1215-browser 5, garde-aus-octet ×4, keine-paie 345, garde-statique 4 ; UTC et Berlin ; mesures langsam-n/",
     dep: "ordre LANGSAM sur n : P2 (3way) → P1 + garde → ls-p5n → ls-p4n → P7 (chaîne vérifiée)" },
-  { id: "ls-p4n", chemin: `${B}/langsam-n/P4n-pupitre-gen-sur-n.patch`, pose: "n", ordre: 48, apres: ["ls-p5n"],
+  { id: "ls-p4n", poseN: "5", chemin: `${B}/langsam-n/P4n-pupitre-gen-sur-n.patch`, pose: "n", ordre: 48, apres: ["ls-p5n"],
     but: "Variante n de LANGSAM P4 (pupitre.gen.json et ausfuehren.js par import() ; relevé lu en parallèle de pultRohLesen, que la Zentrale E6 garde tel quel) — ZONE PLANSPIEL",
     bancs: "pupitre-1217 10, -motor 13, -regeln 17, -stopp 8, lesen-pur-1218 4, zentrale 9, zentrale-ansicht 5, stufe-v1-pglite 22, keine-paie 345, garde-statique 4 ; stufe-v1 1 rouge PRÉEXISTANT sur n nu (liste identique) ; mesures langsam-n/",
     dep: "après ls-p5n (indépendants, aucun fichier commun)" },
@@ -280,6 +281,51 @@ export const PATCHS = [
     but: "Résolution de conflit pour fusionner c2-zugang-c1 sur n (pas un patch autonome)", bancs: "zugang-1219 7/7", dep: "à la fusion de reprise/c2-zugang-c1-1219 / c2-stil-cle-1219" },
   { id: "kc-l", chemin: `${B}/verantwortlich-kriseChronik.patch`, pose: "n", ordre: 29, renvoi: "kc-m",
     but: "F37 (version pose-l) — sur n : ni l'une ni l'autre version ne s'applique, à rebaser", bancs: "voir kc-m", dep: "c2-audit-revue-1219" },
+
+  // ── I108 (C2-INDEX-BESOINS-N) : patchs neufs indexés ──
+  { id: "sql-08m", chemin: `${B}/sql-correctifs/pose-m/08m-banc-7-ereignis-nach-661000-sur-pose-m.patch`, pose: "m", ordre: 9.5, avant: ["reprise/dossier-540300-1218"], am: true,
+    but: "Banc 7-ereignis après 661000 sur m (C2-ESSAI-M-SQL I83) : 200000 seul suffit à ⑥ ; 506203 gardé pour l'ordre inverse strict",
+    bancs: "7-ereignis ⑥ 16/16 ; série SQL m 76/76 (UTC, Berlin)", dep: "après la chaîne SQL m (540300, 01m, 02→05)" },
+  { id: "gc-01", poseN: "7", chemin: `${B}/garde-cycles/01-fix403-paresseux-stammdatenTabellen.patch`, pose: "n", ordre: 49,
+    but: "Cycle lage · init_plausibilitaet → init_logic$17 : stammdatenTabellen importe fix403 paresseusement (await import)",
+    bancs: "c2-cycles/cycles-scenes-1219 9/9 (liste des cas connus vidée), fix-403-client, 14 bancs stammdatenTabellen", dep: "aucune (garde de reprise/c2-garde-cycles-1219)" },
+  { id: "n2-01", poseN: "8", chemin: `${B}/en-chaine-n2/01-stil-aria-disabled.patch`, pose: "n", ordre: 50,
+    but: "EN-CHAINE-N2 01 (= bm-01) : règle aria-disabled hors clé, sur n", bancs: "stil-ohne-schluessel 5/5", dep: "ordre 01 → 02 → 03 (git am) ; doublon de bm-01 sur n" },
+  { id: "n2-02", poseN: "9", chemin: `${B}/en-chaine-n2/02-lage-port-sur-n2.patch`, pose: "n", ordre: 51, apres: ["n2-01"],
+    but: "EN-CHAINE-N2 02 : lageRechnenPort, empreintes régénérées sur n (HTML avant/après identiques)", bancs: "lage-rechnen-gleich-1219, montages-c2-1219", dep: "après n2-01 ; remplace pj-n / pj-1 sur n" },
+  { id: "n2-03", poseN: "10", chemin: `${B}/en-chaine-n2/03-595600-commentaire-r33.patch`, pose: "n", ordre: 52, apres: ["n2-01", "n2-02"], am: true,
+    but: "EN-CHAINE-N2 03 : migration 595600, commentaire « sous sa propre clé V2 » (corps et inverse inchangés)", bancs: "r33-recette-pglite 3/5 → 5/5", dep: "après n2-02" },
+  { id: "rpp-01", poseN: "11", chemin: `${B}/rouges-poses-pures/01-zone-interdite-warum-echt-mz.patch`, pose: "n", ordre: 53,
+    but: "warum-1218 ⑥, ecrans-echt-1218 ⑤, mz-1218 ⑥ : App.jsx comparé sans ses compléments nommés", bancs: "attendu 14/14, 21/21, 29/29 — NON PROUVÉ par c2 (zone interdite), preuve au compte 1", dep: "aucune" },
+  { id: "rpp-02", poseN: "12", chemin: `${B}/rouges-poses-pures/02-hors-zone-rueckbau-ecrans172.patch`, pose: "n", ordre: 54,
+    but: "hotfix-wochenplan-1215/rueckbau.js retire les compléments nommés (6 bancs 1215) + ecrans-172-1217 ⑤", bancs: "PROUVÉ UTC et Berlin (pose n pure et m)", dep: "aucune ; vaut aussi pour m" },
+  { id: "rpp-03", poseN: "13", chemin: `${B}/rouges-poses-pures/03-banc-chiffres-einsatz-f16.patch`, pose: "n", ordre: 55, apres: ["rpp-02"],
+    but: "chiffres-einsatz-1215 : compléments F16/F29 nommés (useC2Quellen.js 144 lignes)", bancs: "chiffres-einsatz-1215", dep: "après rpp-02, avec la branche c2-rouges-poses-pures (useC2Quellen.js)" },
+  { id: "rpp-04", poseN: "14", chemin: `${B}/rouges-poses-pures/04-banc-terrain-app.patch`, pose: "n", ordre: 56,
+    but: "terrain-1218 : App.jsx via appOhneErgaenzungen", bancs: "terrain-1218", dep: "avec _appErgaenzungen.js de la branche c2-rouges-poses-pures" },
+  { id: "ap-03", poseN: "15", chemin: `${B}/annexe-profils/03-profils-B-vers-A.patch`, pose: "n", ordre: 57, apres: ["fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-02"],
+    but: "66 lignes **Profil** de la classe B prouvées et passées en A (annexe I75) — que des ajouts aux fiches", bancs: "preuves-pruefen.mjs (7329 preuves), pruefen --alle --check --offen", dep: "après ap-01/ap-02 ; puis RÉGÉNÉRER (messung-schalter-manifest, zwilling-fichen-index, pruefen --offen-schreiben) puis ap-04" },
+  { id: "ap-04", poseN: "16 (après régénération)", chemin: `${B}/annexe-profils/04-generes.patch`, pose: "n", ordre: 58, apres: ["fp-00", "fp-01", "fp-02", "fp-03", "ap-01", "ap-02", "ap-03"],
+    but: "Générés : offen-pose-n.json, fichenIndex.json (après ap-03)", bancs: "--pruefen des scripts", dep: "après ap-03 et la régénération ; ou régénérer par script" },
+  { id: "reg-01", poseN: "17 (avant --tests)", chemin: `${B}/registre/01-fiches-profil-parallel-vertraege.patch`, pose: "n", ordre: 59,
+    but: "Lignes **Profil** de concept-v2-parallel-1218 et concept-v2-vertraege-echt-1218 (pilot-173-174 16/17 → 17/17)", bancs: "pilot-173-174 17/17 UTC+Berlin ; registre tests-c2-{utc,berlin}.txt (68 bancs)", dep: "AVANT registre --tests ; même effet que de-1 (l'un OU l'autre)" },
+  { id: "aa-01", chemin: `${B}/appelants-a/01-assistent-rahmen.patch`, pose: "n", ordre: 60, avant: ["reprise/c2-appelants-a-1219"],
+    but: "A5 : le cadre 15.3 affiché par Josan (anschluss/assistent.js via gedaechtnis/rahmenLeser.js)", bancs: "raccord-rahmen-a5-1219 2/2, lot5-signale-assistent-1218 17/17", dep: "avec la branche c2-appelants-a-1219 (rahmenLeser.js)" },
+  { id: "de-4", chemin: `${B}/defauts-essai-n/04-warum-dossier-aus-base.patch`, pose: "n", ordre: 61,
+    but: "Base de warum-dossier-aus-1218 : `<style>` + .v2e-knopf[aria-disabled] (+33 octets, 76a0f941e5)", bancs: "warum-dossier-aus-1218", dep: "aucune" },
+  { id: "v6-01", chemin: `${B}/vague6/01-innenMotor-quellen-wort.patch`, pose: "n", ordre: 62,
+    but: "V6-2 : un mot pour autopilotStufen, netzVerlauf, schalter (QUELLEN de innen/ablauf.js) — ZONE PLANSPIEL", bancs: "montagen-1218 ④", dep: "avec n° 47" },
+  { id: "v6-02", chemin: `${B}/vague6/02-banc-it-fails-ohne-ablauf-leser.patch`, pose: "n", ordre: 63,
+    but: "V6-1 : banc (it.fails) des 6 types sans Ablauf sans lecteur — ZONE PLANSPIEL", bancs: "vague6-ohne-ablauf-leser-1219", dep: "avant v6-03" },
+  { id: "v6-03", chemin: `${B}/vague6/03-sechs-leser-ohne-ablauf.patch`, pose: "n", ordre: 64, apres: ["v6-02"],
+    but: "V6-1 : 6 lecteurs pour les types sans Ablauf, sous leurs clés (signalOhneAblauf.js) — ZONE PLANSPIEL", bancs: "signal-ohne-ablauf, vague6-ohne-ablauf-6-1219", dep: "après v6-02" },
+  { id: "fe-01", chemin: `${B}/fiches-empfehlung/01-audit-terrain-empfehlung.patch`, pose: "n", ordre: 65,
+    but: "Fiche concept:v2_audit_terrain_1218 : « Empfehlung: an » (PROPOSITION à valider par V2-TERRAIN) + Rückweg", bancs: "c2-fichen/pruefen", dep: "si V2-TERRAIN confirme « an »" },
+  { id: "rf-01", chemin: `${B}/rueckweg-fiches/01-fiches-fix-compte1.patch`, pose: "n", ordre: 66,
+    but: "Fiches fix-* A16, A20, A39 du compte 1 : Rückweg (app identique, rien en base)", bancs: "c2-fichen/pruefen 6/7 → 7/7", dep: "aucune" },
+  { id: "rf-02", chemin: `${B}/rueckweg-fiches/02-alarm-vorrang-c2-corrige-delta-n.patch`, pose: "n", ordre: 67,
+    but: "Fiche alarm-vorrang-1219 (c2-corrige-delta-n) : « app identique »", bancs: "c2-fichen/pruefen", dep: "avec c2-corrige-delta-n-1219",
+    force: { n0: "NE PAS POSER : alarm_vorrang doublon d'I94, accepté par C1 (n°114)", n: "NE PAS POSER : alarm_vorrang doublon d'I94, accepté par C1 (n°114)" } },
 
   // ── hors pose : outils et branches du compte 2 ──
   { id: "mv-03", chemin: `${B}/manifeste-v2/03-c2-allumage-pruefen.patch`, pose: "x", ordre: 1, sur: "reprise/c2-allumage-ordre-1219",
@@ -289,7 +335,7 @@ export const PATCHS = [
   { id: "zu-02", chemin: `${B}/ziel-haus-1219-exclusion.patch`, pose: "x", ordre: 4, sur: "reprise/c2-integration-1219", apres: ["zu-01"],
     but: "Banc ziel-haus-1219 : exclusion de zielUebung.js retirée", bancs: "ziel-haus-1219", dep: "après zu-01" },
   { id: "ls-p3", chemin: `${B}/langsam/P3-innen-import-NE-PAS-APPLIQUER.patch`, pose: "x", ordre: 5, sur: "reprise/pose-1218-m",
-    but: "LANGSAM P3 : NE PAS APPLIQUER (+0,8 s mesuré) — gardé pour la preuve", bancs: "mesures/P3-34-*.json", dep: "—", force: { sur: "NE PAS APPLIQUER" } },
+    but: "LANGSAM P3 : NE PAS APPLIQUER (+0,8 s mesuré) — gardé pour la preuve", bancs: "mesures/P3-34-*.json", dep: "—", force: { sur: "NE PAS POSER : +0,8 s mesuré (LANGSAM P3)", n: "NE PAS POSER : +0,8 s mesuré (LANGSAM P3)" } },
   { id: "pj-s1", chemin: `${B}/paie-jsx/1-c2-sorties-faul-supabase.patch`, pose: "x", ordre: 6, sur: "reprise/c2-paie-jsx-1219",
     but: "paie-jsx : les 6 dernières sorties c2 (FaulerBildschirm, supabaseKarte.js) — 11 écrans libérés", bancs: "supabase-karte-gleich-1219 5/5", dep: "base c2-integration (paie-jsx)" },
   { id: "pj-t4", chemin: `${B}/paie-jsx/2-lage-port-T4.patch`, pose: "x", ordre: 7, sur: "reprise/c2-paie-jsx-1219", apres: ["pj-s1"],
@@ -555,14 +601,17 @@ function source(f) {
 
 function rendre(lignes, tetes, defauts, nonIndexes) {
   const blocs = {};
+  // Ordre de pose sur n (LISEZ-MOI) : LANGSAM P2, P1 + garde, P5n, P4n, P7 ; garde-cycles 01 ; en-chaine-n2 01→03 ;
+  // rouges-poses-pures 01–04 ; annexe-profils 03, régénération, 04 ; registre/01 avant --tests. Un NE PAS POSER sur n : « — ».
+  const ordreN = (p) => (p.force && /^NE PAS POSER/.test(p.force.n || "") ? "— (ne pas poser)" : p.poseN || "—");
   const col = (r, id) => (r[id] ? statutCellule(r.p, r.res[id], id) : "");
   const tableauPose = (pose, ids) => {
-    const entete = `| # | patch | source (branche @ tête (commit du fichier)) | but | bancs | dépendances | ${ids.map((i) => `statut ${tetes.find((t) => t.id === i).nom}`).join(" | ")} |`;
-    const sep = `|${"---|".repeat(6 + ids.length)}`;
+    const entete = `| # | ordre de pose sur n | patch | source (branche @ tête (commit du fichier)) | but | bancs | dépendances | ${ids.map((i) => `statut ${tetes.find((t) => t.id === i).nom}`).join(" | ")} |`;
+    const sep = `|${"---|".repeat(7 + ids.length)}`;
     const rows = lignes.filter((l) => l.p.pose === pose).sort((a, b) => a.p.ordre - b.p.ordre).map(({ p, f, res }) => {
       const nom = p.renvoi ? `→ ${p.renvoi}` : p.chemin ? `\`${p.chemin.replace(`${RACINE}/`, "")}\`` : (p.branches || []).map((b) => `\`${b}\``).join(", ");
       const st = ids.map((i) => (p.renvoi ? "voir la ligne d'origine" : res[i] ? statutCellule(p, res[i], i) : "—"));
-      return `| ${p.ordre}${p.facultatif ? " (fac.)" : ""} | ${nom} | ${p.renvoi ? "—" : source(f)} | ${p.but} | ${p.bancs || "—"} | ${p.dep || "—"} | ${st.join(" | ")} |`;
+      return `| ${p.ordre}${p.facultatif ? " (fac.)" : ""} | ${ordreN(p)} | ${nom} | ${p.renvoi ? "—" : source(f)} | ${p.but} | ${p.bancs || "—"} | ${p.dep || "—"} | ${st.join(" | ")} |`;
     });
     return [entete, sep, ...rows].join("\n");
   };
