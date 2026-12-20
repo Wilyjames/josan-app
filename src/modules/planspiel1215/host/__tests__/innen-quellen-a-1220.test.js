@@ -107,7 +107,7 @@ describe("P-INNEN-QUELLEN-A : le fichier", () => {
     expect(code).not.toMatch(/lohn\//i); expect(code).not.toMatch(/projekte/i);
     expect(code).not.toMatch(/sSet|sEntfernen|\.rpc\(|insert|update\(|upsert|delete\(/);
     expect(code).not.toMatch(/materialRepository/);
-    expect([...new Set([...code.matchAll(/tagesberichtRepository\.([a-zA-Z]+)/g)].map((m) => m[1]))]).toEqual(["standLesen"]);
+    expect([...new Set([...code.matchAll(/tagesberichtRepository\.([a-zA-Z]+)/g)].map((m) => m[1]))]).toEqual(["team", "standLesen"]);   // + team (P-INNEN-LIEN-MA : Mitarbeiter.tagesberichte, lecture)
     expect([...new Set([...code.matchAll(/fuhrparkRepository\.([a-zA-Z]+)/g)].map((m) => m[1]))]).toEqual(["uebersicht"]);
   });
 });

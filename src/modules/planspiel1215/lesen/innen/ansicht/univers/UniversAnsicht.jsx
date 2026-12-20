@@ -1,0 +1,153 @@
+// ============================================================
+//  P-INNEN-UNIVERS · 20.12.2026 — L'ENVELOPPE : onglets « Bild » | « Liste » autour de la vue d'un intérieur.
+//  Montée par host/innenAnsichten.js#ansichtFuer, clé concept:planspiel_innen_univers_1220 AN et domaine dans UNIVERS_DOMAENEN
+//  (AUS : jamais montée, la vue d'hier à l'octet).
+//   · Bild (ouvert d'abord) : la même barre que la Liste (Zurück, fil « Stadt › … », aktionen, KW), le dessin (UniversBild) et la
+//     fiche de l'objet choisi : la carte de la Liste elle-même (univers/karte.jsx, copie conforme d'ObjektKarte, prouvée à l'octet : mêmes valeurs, mêmes liens → onZiel ouvre l'intérieur
+//     suivant, un niveau de plus dans le même fil) ;
+//   · Liste : la vue d'hier, montée telle quelle avec TOUS ses props (rien n'est perdu).
+//  Refus (verweigert) ou intérieur sans liste d'objets lisible : la vue d'hier seule, sans onglet.
+//  Aucune lecture, aucune écriture ; l'état (onglet, objet choisi) vit dans l'enveloppe et repart à « Bild » à chaque relecture.
+// ============================================================
+import React, { useState } from "react";
+import { innenCss } from "../stil.js";
+import { kwText } from "../InnenAnsicht.jsx";
+import { Karte } from "./karte.jsx";
+import { universModell } from "./universModell.js";
+import UniversBild, { TON_FARBE, TON_ICON, TON_WORT } from "./UniversBild.jsx";
+
+export const UNIVERS_CSS = `
+.pu-huelle{display:block}
+.pu-reiter{display:flex;gap:.5rem;margin:0 0 .75rem;padding:.25rem;border:1px solid var(--ps-rand,#1D3549);border-radius:999rem;background:var(--pl-glas,rgba(7,16,24,.72));width:max-content;max-width:100%}
+.pu-reiter button{min-height:2.75rem;min-width:2.75rem;padding:0 1.125rem;border:1px solid transparent;border-radius:999rem;background:transparent;color:var(--tx-body,#B9CEDC);font:inherit;font-size:var(--fs-lg,.9375rem);font-weight:600;cursor:pointer}
+.pu-reiter button[aria-selected=true]{background:var(--ps-kn,#13283A);border-color:var(--ps-rand2,#2A4A61);color:var(--tinte,#F2F7FA)}
+.pu-reiter button:focus-visible{outline:.125rem solid var(--ps-cyan,#9FEAFF);outline-offset:.125rem}
+.pu-legende{display:flex;flex-wrap:wrap;gap:.25rem .875rem;margin:0 0 .75rem;padding:0;list-style:none;font-size:var(--fs-sm,.8125rem);color:var(--tx-body,#B9CEDC)}
+.pu-legende li{display:inline-flex;align-items:center;gap:.375rem}
+.pu-legende i{font-style:normal;font-weight:700}
+.pu-fiche{margin:0 0 .75rem;padding:.75rem;border:1px solid var(--ps-rand2,#2A4A61);border-radius:1rem;background:var(--ps-kn,#13283A)}
+.pu-fiche-kopf{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .5rem}
+.pu-fiche-kopf h2{margin:0;font-size:var(--fs-lg,.9375rem);color:var(--tx-muted,#8FA6B8);font-weight:600}
+.pu-fiche h3{margin:0 0 .375rem;font-size:var(--fs-xl,1.125rem)}
+.pu-fiche p{margin:0 0 .5rem;color:var(--tx-body,#B9CEDC)}
+.pu-fiche-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}
+`;
+
+const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
+
+function Reiter({ reiter, setReiter }) {
+  const r = (id, text) => (
+    <button type="button" role="tab" aria-selected={reiter === id ? "true" : "false"} onClick={() => setReiter(id)}>{text}</button>
+  );
+  return <div className="pu-reiter" role="tablist" aria-label="Ansicht">{r("bild", "Bild")}{r("liste", "Liste")}</div>;
+}
+
+/** La barre de la Liste (InnenAnsicht), reprise pour le Bild : Zurück, le fil, aktionen, la KW. */
+function Leiste({ pfad, titel, onZiel, onZurueck, aktionen, kw }) {
+  const pfadVoll = Array.isArray(pfad) && pfad.length ? pfad : [{ titel: "Stadt" }, { titel }];
+  const vorher = pfadVoll.length > 1 ? pfadVoll[pfadVoll.length - 2] : null;
+  const zurueck = typeof onZurueck === "function" ? () => onZurueck()
+    : vorher && vorher.ziel && typeof onZiel === "function" ? () => onZiel(vorher.ziel) : null;
+  return (
+    <nav className="pi-leiste" aria-label="Pfad">
+      <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+      <ol className="pi-pfad">
+        {pfadVoll.map((p, i) => {
+          const letzt = i === pfadVoll.length - 1;
+          return (
+            <li key={`${i}${p.titel}`} style={{ display: "contents" }}>
+              {i > 0 && <span className="pi-sep" aria-hidden="true">›</span>}
+              <button type="button" className="pi-krumel" aria-current={letzt ? "page" : undefined}
+                onClick={!letzt && p.ziel && typeof onZiel === "function" ? () => onZiel(p.ziel) : undefined}>{p.titel}</button>
+            </li>
+          );
+        })}
+      </ol>
+      {aktionen && <span className="pi-aktionen">{aktionen}</span>}
+      <span className="pi-kw" title="Kalenderwoche der Lesung">{kwText(kw)}</span>
+    </nav>
+  );
+}
+
+function Fiche({ wahl, innen, onZiel, ablaufZiel, zurListe, zu }) {
+  if (!wahl || !wahl.item) return null;
+  const { art, item } = wahl;
+  let inhalt;
+  if (art === "objekt") {
+    const links = (Array.isArray(innen.links) ? innen.links : []).filter((l) => l && l.von === item.o.id);
+    inhalt = <Karte innen={innen} o={item.o} onZiel={onZiel} links={links} treffer={false} />;
+  } else if (art === "ablauf") {
+    let ziel = null;
+    try { const z = typeof ablaufZiel === "function" && typeof onZiel === "function" ? ablaufZiel(item.id) : null; ziel = typeof z === "string" && z.startsWith("ablauf:") ? z : null; } catch { ziel = null; }
+    inhalt = (
+      <>
+        <h3>{item.titel}</h3>
+        <p>{istZahl(item.laufend) ? `${item.laufend.toLocaleString("de-DE")} laufend` : "nicht gelesen"}</p>
+        <div className="pu-fiche-knoepfe">
+          {ziel && <button type="button" className="pi-link" onClick={() => onZiel(ziel)} data-art="ablauf">Ablauf öffnen<span aria-hidden="true"> ↗</span></button>}
+          <button type="button" className="pi-knopf" onClick={zurListe}>In der Liste zeigen</button>
+        </div>
+      </>
+    );
+  } else {
+    inhalt = (
+      <>
+        <h3>{item.titel}</h3>
+        <p>{`${istZahl(item.anzahl) ? item.anzahl.toLocaleString("de-DE") : "nicht gelesen"} gemeldet`}</p>
+        <div className="pu-fiche-knoepfe"><button type="button" className="pi-knopf" onClick={zurListe}>In der Liste zeigen</button></div>
+      </>
+    );
+  }
+  return (
+    <div className="pu-fiche" role="region" aria-label="Ausgewählt">
+      <div className="pu-fiche-kopf"><h2>Ausgewählt</h2><button type="button" className="pi-knopf" onClick={zu}>Schließen</button></div>
+      {inhalt}
+    </div>
+  );
+}
+
+const Legende = () => (
+  <ul className="pu-legende" aria-label="Zustände">
+    {["ok", "warn", "gefahr", "neutral"].map((t) => <li key={t}><i aria-hidden="true" style={{ color: TON_FARBE[t] }}>{TON_ICON[t]}</i>{TON_WORT[t]}</li>)}
+  </ul>
+);
+
+/** Le Bild seul (sans onglets), pur : utilisé par l'enveloppe et par les bancs. `wahl` : l'objet choisi (fiche ouverte). */
+export function UniversSeite({ modell, innen, pfad, onZiel, onZurueck, thema, nacht = true, aktionen = null, ablaufZiel = null, wahl = null, onWahl, zurListe, ficheZu }) {
+  const I = innen;
+  const stand = I.stand && typeof I.stand === "object" ? I.stand : {};
+  return (
+    <section className="pi-innen" data-thema={thema === "dunkel" || thema === "hell" ? thema : undefined} data-nacht={nacht ? "" : undefined} aria-label={`Innen: ${modell.titel}`} data-univers="">
+      <style>{innenCss()}</style>
+      <div className="pi-rahmen">
+        <Leiste pfad={pfad} titel={modell.titel} onZiel={onZiel} onZurueck={onZurueck} aktionen={aktionen} kw={stand.kw} />
+        <Fiche wahl={wahl} innen={I} onZiel={onZiel} ablaufZiel={ablaufZiel} zurListe={zurListe} zu={ficheZu} />
+        <UniversBild modell={modell} onWahl={onWahl} />
+        {modell.objekteZahl > 0 && <Legende />}
+      </div>
+    </section>
+  );
+}
+
+/** L'enveloppe d'une vue (`Liste`) pour un domaine ; `start` : l'onglet ouvert d'abord (« bild » ; « liste » pour les bancs). */
+export function universHuelle(Liste, domaene, { start = "bild" } = {}) {
+  function UniversAnsicht(p) {
+    const [reiter, setReiter] = useState(start === "liste" ? "liste" : "bild");
+    const [wahl, setWahl] = useState(null);
+    const modell = universModell(p.innen, { domaene });
+    if (!modell) return <Liste {...p} />;
+    const onWahl = (w) => { if (w && w.art === "liste") { setWahl(null); setReiter("liste"); return; } setWahl(w || null); };
+    return (
+      <div className="pu-huelle" data-reiter={reiter}>
+        <style>{UNIVERS_CSS}</style>
+        <Reiter reiter={reiter} setReiter={setReiter} />
+        {reiter === "liste" ? <Liste {...p} /> : (
+          <UniversSeite modell={modell} innen={p.innen} pfad={p.pfad} onZiel={p.onZiel} onZurueck={p.onZurueck} thema={p.thema} nacht={p.nacht}
+            aktionen={p.aktionen} ablaufZiel={p.ablaufZiel} wahl={wahl} onWahl={onWahl} zurListe={() => { setWahl(null); setReiter("liste"); }} ficheZu={() => setWahl(null)} />
+        )}
+      </div>
+    );
+  }
+  UniversAnsicht.liste = Liste;
+  return UniversAnsicht;
+}

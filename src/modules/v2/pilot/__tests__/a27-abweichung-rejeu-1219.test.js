@@ -52,7 +52,7 @@ describe("A27 · une correction se rejoue avec son cas", () => {
     }
   });
   it("AUS = octet : aucun fichier de l'app n'appelle abweichungAnlegen", () => {
-    const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8" }).split("\n")
+    const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n")
       .filter((f) => /\.(js|jsx|mjs)$/.test(f) && !f.includes("__tests__") && !PAIE.test(f) && f !== "src/modules/v2/pilot/plan.js");
     const treffer = dateien.filter((f) => { try { return /abweichungAnlegen\s*\(/.test(fs.readFileSync(path.join(WURZEL, f), "utf8")); } catch { return false; } });
     expect(treffer).toEqual([]);

@@ -27,7 +27,7 @@ const PAIE = /lohn|AbwesenheitenView\.jsx$|src\/lib\/woche\.js$|vertretungQuelle
 
 // Toutes les clés que l'app lit (schalterAn("…"), …_SCHALTER = "…") + la liste V2.
 const APP_KEYS = (() => {
-  const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8" }).split("\n")
+  const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n")
     .filter((f) => /\.(js|jsx|mjs)$/.test(f) && !f.includes("__tests__") && !PAIE.test(f));
   const keys = new Set(SCHLUESSEL.map((s) => s.key));
   for (const f of dateien) {
@@ -223,7 +223,7 @@ describe("concept 17.3 · ⑤ défauts, fiche, clé AUS = app identique", () => 
     expect(f).toContain(POPULATION_SCHALTER);
   });
   it("aucun fichier de l'app n'importe population.js ni populationTor.js, sauf la porte des hôtes profilTor.js (I147 ; clé AUS = app identique, banc population-porte-1219 ①)", () => {
-    const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8" }).split("\n")
+    const dateien = execSync("git ls-files src", { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n")
       .filter((f) => /\.(js|jsx|mjs)$/.test(f) && !f.includes("__tests__") && !PAIE.test(f) && !/v2\/pilot\/(population(Tor)?|profilTor)\.js$/.test(f));
     const treffer = dateien.filter((f) => { try { return /from\s+["'][^"']*\/population(Tor)?(\.js)?["']/.test(lies(f)); } catch { return false; } });
     // C2-PILOT-BRANCHE (F36) : seul le modèle pur de la carte Pilot (lecture, derrière concept:v2_pilot_1218 AUS → null) le lit.
