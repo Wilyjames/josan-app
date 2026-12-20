@@ -15,13 +15,28 @@
 //  même personne, même jour, « eingeteilt » au Wochenplan ≠ « abwesend » aux Abwesenheiten), passé par `widersprueche`.
 //  PUR : aucune horloge (`jetzt` passé), aucun import hors de la V2 (sauf la lecture des clés), aucune paie.
 // ============================================================
-import { berlinTeile } from "../kern/zeit.js";
+import { berlinTeile, isoWoche } from "../kern/zeit.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { quellenZeit } from "./quellenZeit.js";
-import { quelleBewerten } from "../zeit/zeitachse.js";
+import { quelleBewerten, antwortGilt } from "../zeit/zeitachse.js";
 
 export const V2_QUELLEN_ZEIT_VOLL = "concept:v2_quellen_zeit_voll_1219";
 export const quellenZeitVollAn = () => { try { return schalterAn(V2_QUELLEN_ZEIT_VOLL) === true; } catch { return false; } };
+// fix:v2_antwort_woche_1220 (lot 4, n°105, concept 13.6 ; AUS : rien de ce qui suit n'est appelé, la sortie d'hier à l'octet) —
+// la réponse du relais (les semaines déposées, `weeks`) ne vaut pour la semaine CHOISIE (`von`) que si elle la contient
+// (zeitachse.js#antwortGilt, lundi de Berlin) : une réponse tardive de la semaine précédente ne la remplace pas.
+export const V2_ANTWORT_WOCHE_SCHALTER = "fix:v2_antwort_woche_1220";
+export const antwortWocheAn = () => { try { return schalterAn(V2_ANTWORT_WOCHE_SCHALTER) === true; } catch { return false; } };
+const ANFRAGE = "wochenplan";   // le relais ne porte pas d'identifiant de demande : une seule demande, celle du Wochenplan
+const wocheMinute = (w) => { const d = w && w.monday != null ? new Date(w.monday) : null; return d && !Number.isNaN(d.getTime()) ? Math.floor(d.getTime() / 60000) : null; };
+/** null : rien à juger (pas de semaines, pas de semaine choisie) ; sinon { gilt, gelesen: [lundis lus, Berlin] }. */
+export function antwortFuerWoche(weeks, von) {
+  if (!Array.isArray(weeks) || !/^\d{4}-\d{2}-\d{2}$/.test(String(von || ""))) return null;
+  const ausgewaehlt = { montag: von, anfrageId: ANFRAGE };
+  const antworten = weeks.map(wocheMinute).filter(Number.isInteger).map((zeitpunkt) => ({ zeitpunkt, anfrageId: ANFRAGE }));
+  return { gilt: antworten.some((x) => antwortGilt(x, ausgewaehlt)), gelesen: [...new Set(antworten.map((x) => berlinMontag(x.zeitpunkt)))].sort() };
+}
+const berlinMontag = (minute) => isoWoche(berlinTeile(minute).tag).montag;
 
 /** Les 6 états du concept 13.3, dans l'ordre de l'écran. */
 export const ZUSTAENDE = Object.freeze(["gelesen", "teilweise", "nicht gelesen", "veraltet", "widerspruch", "nicht erlaubt"]);
@@ -44,7 +59,14 @@ export function quellenZeitVoll(a, { zeiten = {}, weeks = null, von = "", L = nu
   const z = quellenZeit(a, { zeiten, weeks, von, L, jetzt, maxAlter: mA });
   const befunde = widersprueche && Array.isArray(widersprueche.befunde) ? widersprueche.befunde : [];
   const strittig = new Set(befunde.flatMap((b) => [b && b.a && b.a.quelle, b && b.b && b.b.quelle]).filter(Boolean));
+  const fremd = antwortWocheAn() ? antwortFuerWoche(weeks, von) : null;   // fix:v2_antwort_woche_1220 ; AUS : null, la ligne d'hier
   const zeilen = z.zeilen.map((r0) => {
+    if (fremd && !fremd.gilt && r0.quelle === "Wochenplan" && r0.zustand !== "nicht erlaubt") {
+      const b = quelleBewerten({ name: r0.quelle, gelesen: false });
+      const welche = fremd.gelesen.length ? `Antwort für Woche ab ${fremd.gelesen.map(datumText).join(", ")}` : "Antwort ohne lesbare Woche";
+      return { ...r0, zustand: b.zustand, schluss: b.schluss, verhalten: b.verhalten, um: null, gueltigBis: null,
+        text: `${r0.quelle}: ${b.zustand} · ${welche} gilt nicht für die gewählte Woche ab ${datumText(von)}` };
+    }
     // concept 13.3 : une source LUE nommée par un constat passe en « widerspruch » (avant « veraltet », comme quelleBewerten)
     const w = strittig.has(r0.quelle) && ["gelesen", "teilweise", "veraltet"].includes(r0.zustand) ? quelleBewerten({ name: r0.quelle, gelesen: true, widerspruch: true }) : null;
     const r = w ? { ...r0, zustand: w.zustand, schluss: w.schluss, verhalten: w.verhalten } : r0;

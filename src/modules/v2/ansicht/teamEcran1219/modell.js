@@ -11,7 +11,7 @@
 //     jours indissociables). Les nuits : du premier jour commun trouvé (sinon du premier jour) pour `tageNoetig` nuits.
 //   · Prix : décision du Chef (D3) absente → « Preis je Nacht: nicht festgelegt » ; aucun € n'est jamais calculé ici.
 // ============================================================
-import { teamUnterkunftPruefen } from "../../teamUnterkunft1219/index.js";
+import { teamUnterkunftPruefen } from "../../teamUnterkunft1219/pruefen.js";
 import { nennen, istMitarbeiter } from "../../teamUnterkunft1219/namen.js";
 import { tagDe } from "../../teamUnterkunft1219/teamZeitraum.js";
 import { NACHT_TEXT } from "../../teamUnterkunft1219/naechteJePerson.js";

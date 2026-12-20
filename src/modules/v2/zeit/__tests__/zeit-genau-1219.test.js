@@ -135,7 +135,7 @@ describe("clé AUS : concept:v2_zeit_genau_1219 — même sortie qu'avant", () =
       if (/["'][^"']*zeit\/genau(\.js)?["']|["']\.\/genau(\.js)?["']/.test(readFileSync(p, "utf8"))) treffer.push(p.slice(SRC.length + 1));
     } };
     lauf(SRC);
-    expect(treffer).toEqual(["modules/v2/ansicht/zeit/V2ZeitBand.jsx"]);
+    expect(treffer).toEqual(["modules/v2/ansicht/ausfuehrung/basis1220.js", "modules/v2/ansicht/zeit/V2ZeitBand.jsx"]);   // + basis1220.js : clé concept:v2_ausfuehrung_basis_1220 (AUS = écran identique, banc ausfuehrung-basis-1220)
   });
 });
 

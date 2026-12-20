@@ -205,7 +205,14 @@ describe("⑤ sources", () => {
     expect(s).not.toMatch(/lohn|\(\?<[!=]|<select|\d+px\b/i);
   });
   it("versprechen.js et zielSuche non touchés ; ziel/strategie.js : le seul mot « export »", () => {
-    for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(essaiDiff(p), p).toBe("");
+    // K-CORR-PREEX-B (c3/rouges-preex-b-1220, décision COORD3 12:03Z, banc perf/ma-weg-direkt) : une seule différence admise par fichier,
+    // la ligne d'import du barrel kern/index.js remplacée par ses fichiers directs — comparée à l'octet, rien d'autre.
+    const NUR_IMPORT = {
+      "src/modules/v2/versprechen/versprechen.js": ['-import { stundenText, berlinTeile } from "../kern/index.js";', '+import { stundenText, berlinTeile } from "../kern/zeit.js";'],
+      "src/modules/v2/ziel/varianten.js": ['-import { verdikt, datenFehlen, schlechtester, GRUND, stundenText } from "../kern/index.js";', '+import { verdikt, datenFehlen, schlechtester, GRUND } from "../kern/verdikt.js"; import { stundenText } from "../kern/zeit.js";'],
+    };
+    const zeilen = (d) => (d == null ? d : d.split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---) /.test(l)));
+    for (const p of ["src/modules/v2/versprechen/versprechen.js", "src/modules/v2/ziel/varianten.js"]) expect(zeilen(essaiDiff(p)), p).toEqual(NUR_IMPORT[p]);
   });
 });
 

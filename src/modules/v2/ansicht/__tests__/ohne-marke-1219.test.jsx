@@ -193,7 +193,9 @@ const PFADSPEC = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lo
 const PAIE_NAME = /lohn|AbwesenheitenView|vertretungQuelle|(^|\/)woche\.js$/i;
 const SCHLUESSEL = /ohneMarke1219|ohne_marke_1219|ohneMarkeAn|V2_OHNE_MARKE|OHNE_REGELN|OHNE_CSS|ohneDazu\(\)/;
 const ERLAUBT_BASIS = ["src/modules/v2/ansicht/Teile.jsx", "src/modules/v2/ansicht/ohneMarke1219.js", "src/modules/v2/ansicht/__tests__/ohne-marke-1219.test.jsx", "src/modules/v2/ansicht/__tests__/ohne-marke-portee-1219-chromium.test.js"];
-const ERLAUBT_OPTIONAL = ["src/modules/v2/ansicht/__tests__/feinschliff-1219.test.jsx"];   // K-CSS ⑤ : l'ordre feinDazu() < ohneDazu()
+const ERLAUBT_OPTIONAL = ["src/modules/v2/ansicht/__tests__/feinschliff-1219.test.jsx",   // K-CSS ⑤ : l'ordre feinDazu() < ohneDazu()
+  "src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx",   // cb39f6c937f K-BANCS-PROD-T5 : banc, Teile.jsx moins la liste fermée ohne-marke (3 blocs)
+  "src/modules/v2/ansicht/warum/__tests__/warum-1218.test.jsx"];   // a5ce3116292 K-BANCS-PROD-T5 : banc, Teile.jsx moins la liste fermée ohne-marke (3 blocs)
 export function codeNamen() {
   const namen = execFileSync("git", ["ls-files", "-z", "--", "src", ...PFADSPEC], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 }).split("\0").filter(Boolean);
   if (namen.length < 100) throw new Error("NON PROUVÉ : liste de noms trop courte");
