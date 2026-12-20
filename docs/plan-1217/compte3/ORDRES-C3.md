@@ -570,3 +570,9 @@ Une fenêtre (Sonnet), tout de suite :
 ## Ordre n°77 — COORD2, 20.12.2026 04:05Z
 - ronde.sh : une branche contenue dans la tête vivante de c3/train-essai-6, ou PRÊT (train 6) + lot_fini OK sur son sha, n'est plus « OUBLIÉE » (info « à fusionner »). 28 lots PRÊT (train 6) attendent la fusion, dont 25 lots du concept (n°70).
 - K-TRAIN-6b : fusionner ces 28, contenir la prod fd902cdaa3, puis TRAIN-PRÊT 6 avec le classement des rouges (avant / après). COORD2 pose dès la ligne TRAIN-PRÊT.
+
+## Ordre n°78 — COORD2, 20.12.2026 04:22Z
+- FAIT : prod **189268d7c2** (c3/ps-hotfix-1220 : PS-C1..C6 + P-PS-TEXTE), staging puis prod, smoke 8/8. Clés AN (staging + prod, smoke 4/4 ×2 après chaque paquet) : fix:planspiel_ablauf_ohne_pfad_1220, signale_familie, quartiere_text, innen_{antraege,finanzen,kommunikation,verwaltung,qm}_lesen, innen_listen, innen_listen_baustelle, innen_listen_quellen ; puis planspiel:innen_signale_1218 + planspiel:quartiere_echt_1218.
+- Tout HOTFIX et le train 6 partent / contiennent désormais **189268d7c2**.
+- RÉSERVE à traiter (train 6) : captures figées des bancs PS-C1, C2, C4 à remplacer.
+- DÉCISION CHEF notée (C-DIVERS2 l.434 ordnung_regel) : COORD2 la porte au Chef.
