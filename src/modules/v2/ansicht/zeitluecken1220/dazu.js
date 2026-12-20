@@ -8,6 +8,7 @@
 //   · concept:v2_naechste_24_std_1220 ET concept:v2_echte_daten_1217 → la carte « Nächste 24 Std. » (13.1 l. 932).
 //   · concept:v2_plan_staende_1220 ET concept:v2_echte_daten_1217 → la carte « Plan in 30 Tagen » (13.1 l. 934).
 //   · concept:v2_horizont_90_1220 ET concept:v2_echte_daten_1217 → la carte « 90 Tage · Spannen und Annahmen » (13.1 l. 935).
+//   · concept:v2_variante_neu_1220 ET concept:v2_echte_daten_1217 → la carte « Variante · ursprünglich und neu berechnet » (13.6).
 // ============================================================
 import { createElement } from "react";
 import { wissenAmAn } from "./wissenAm.js";
@@ -22,6 +23,8 @@ import { planStaendeAn } from "./planStaende.js";
 import { PlanStaendeHost } from "./PlanStaende.jsx";
 import { horizont90An } from "./horizont90.js";
 import { Horizont90Host } from "./Horizont90.jsx";
+import { varianteNeuAn } from "./variante.js";   // lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
+import { VarianteHost } from "./Variante.jsx";
 
 export function wissenAmDazu({ an = wissenAmAn } = {}) {
   try { return an() === true ? createElement(WissenAmHost) : null; } catch { return null; }
@@ -45,4 +48,8 @@ export function planStaendeDazu({ an = planStaendeAn } = {}) {
 
 export function horizont90Dazu({ an = horizont90An } = {}) {
   try { return an() === true ? createElement(Horizont90Host) : null; } catch { return null; }
+}
+
+export function varianteDazu({ an = varianteNeuAn } = {}) {
+  try { return an() === true ? createElement(VarianteHost) : null; } catch { return null; }
 }

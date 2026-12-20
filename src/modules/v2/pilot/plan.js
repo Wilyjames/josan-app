@@ -259,6 +259,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_prognose_echt_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Gespeicherte Prognosen: Horizont und Fälligkeit (echte Daten)" },   // I166b (§13.4, compte 2) : lecteur réel n3_prognose_ist
   { key: "concept:v2_wissen_am_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Vergangenheit: damals gewusst, heute bekannt (echte Daten)" },   // lot c3 20.12 (§13.1 l. 930, §13.2 l. 941)
   { key: "concept:v2_vergleich_folgewoche_1220", phase: "vorbereitung", sieht: PLAN, was: "Folgewoche: letzte vollständige Lesung, Variante als Annahme" },   // lot c3 20.12 (§13.6 l. 984)
+  { key: "concept:v2_variante_neu_1220", phase: "vorbereitung", sieht: PLAN, was: "Variante: ursprüngliche bleibt, neu berechnete zeigt die betroffenen Posten" },   // lot 5 n°105 c3 20.12 (§13.6)
   { key: "concept:v2_ordnung_regel_1220", phase: "vorbereitung", sieht: PLAN, was: "Leitstand „Jetzt zuerst“: die Regel der Reihenfolge und die Stufe je Fall" },   // lot 9 n°105 c3 20.12 (§6.5 l.434)
   { key: "concept:v2_gesamt_frisch_1220", phase: "vorbereitung", sieht: PLAN, was: "Gesamtstand der Quellen: nur „aktuell“, wenn jede kritische Quelle gelesen und gültig ist" },   // lot c3 20.12 (§13.1 l. 931)
   { key: "concept:v2_naechste_24_std_1220", phase: "vorbereitung", sieht: PLAN, was: "Nächste 24 Std.: Schichten je Intervall, Bestätigung, Posten, Zeit für Ersatz (echte Daten)" },   // lot c3 20.12 (§13.1 l. 932)
