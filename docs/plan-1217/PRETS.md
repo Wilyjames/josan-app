@@ -667,3 +667,15 @@
   - Bancs, UTC et Berlin, 0 refus : prognose-basen-1220 22/22, prognose-klar-1216 5/5, bildschirme-1219 13/13, echt-i149e 17/17, pilot-173-174 17/17, population-1219 46/46, population-porte-1219 13/13, ablaeufe-dossier-1220 23/23.
   - 4-prognose-ist (n3-q2-1213) : 5 rouges sur 13, identiques à la prod (vérifié sur la prod), donc déjà là.
   - RÉSERVE : la preuve AUS fait un git show de la prod dans un processus fils.
+- C3 03:14Z PRÊT (train 6) c3/v2-vorpruefung-abweichung-1220 @a119ce6601 (C-ENTSCH lot 2). Empilé sur le lot 1 25b885d07d, qui contient les 2 lots C-AUSF ; base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_vorpruefung_abweichung_1220 (AUS), fiche docs/schalter/concept-v2-vorpruefung-abweichung-1220.md, 1 ligne dans le plan des clés.
+  - Changements : EntscheidungAnlegen.jsx, 1 import et 1 propriété mehr enveloppée ; nouveau ansicht/entscheidung/abweichung1220.jsx. vorpruefung.js et speicher.js : 0 ligne.
+  - AN, après « Quellen neu prüfen » :
+    - les écarts « Geändert seit der Diagnose: <Quelle> (alt → neu) », avec une version montrée seulement si elle est lisible, jamais un hash ;
+    - les sources non lues ;
+    - « Unverändert, diese Lesungen bleiben gültig » ;
+    - « Optionen übernehmen » remplit le formulaire « Neues Dossier », sans rien écrire.
+  - NICHT GELESEN : l'effet d'un écart sur les options. Classer un écart « sans effet » demande une décision et une migration, non écrites.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, T3' et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : vorpruefung-abweichung-1220 9/9, a61-porte-dossier 10, besoin-i120b-dossier-verlauf 7, entscheidung-anlegen-a2 11, entscheidung-garde-a44 14. 2 bancs Chromium ne sont pas lancés (pré-grep) : NON PROUVÉ.
+  - RÉSERVE : la référence AUS est relue par git dans un processus fils, puis posée à côté le temps du banc.
