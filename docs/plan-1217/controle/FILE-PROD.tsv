@@ -650,3 +650,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T22:55Z	c3/n91-euro-1220	a7afd396bf	K-CLES-ETEINTES	C3	CONTROLE-OK	-	fix:n91_euro_texte_1220	base d8742681d1 (6 commits)
 2026-12-20T23:04Z	c3/concept-sicht-audit-1220	aaeafd2c43	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_sicht_audit_1220	base d8742681d1 (3 commits)
 2026-12-20T23:25Z	reprise/c2-hotfix-h47-1220	46d67593ac	COORD2	C3	CONTROLE-OK	-	concept:v2_lv_ursache_1220,fix:v2_neubewerten_einheit_1220	base 053f28f7a9 (20 commits)
+2026-12-20T23:26Z	c3/concept-unterkunft-storno-1220	372047d903	K-CONCEPT-FIN-C	C3	CONTROLE-OK	-	concept:v2_unterkunft_storno_1220	base ca80798274 (3 commits)
+2026-12-20T23:28Z	c3/innen-real-1220	5577bcb3f2	K-INNEN-REAL	C3	CONTROLE-OK	-	fix:innen_real_1220	base 3c602da826 (1 commits)
