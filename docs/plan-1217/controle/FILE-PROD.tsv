@@ -647,3 +647,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T22:46Z	reprise/c2-hotfix-h46-1220	053f28f7a9	COORD2	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base 3c602da826 (11 commits)
 2026-12-20T22:46Z	c3/concept-sicht-baustelle-1220	d0c25083c5	K-CONCEPT-FIN-D	C3	CONTROLE-OK	-	concept:v2_sicht_baustelle_1220	base ca80798274 (3 commits)
 2026-12-20T22:47Z	c3/concept-sicht-kanal-1220	a7b740229b	K-CONCEPT-FIN-D	C3	CONTROLE-OK	-	concept:v2_sicht_baustelle_1220,concept:v2_sicht_kanal_1220	base ca80798274 (5 commits)
+2026-12-20T22:55Z	c3/n91-euro-1220	a7afd396bf	K-CLES-ETEINTES	C3	CONTROLE-OK	-	fix:n91_euro_texte_1220	base d8742681d1 (6 commits)
