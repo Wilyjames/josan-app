@@ -860,12 +860,12 @@
    ]
   },
   "src/modules/autopilotPlanung/tauschAuto.js": {
-   "lignes": 65,
+   "lignes": 67,
    "tranches": [
     [
      1,
-     65,
-     "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung."
+     67,
+     "Auto-Plan Lot 2: genehmigter Schichttausch soll ohne zweiten Klick in den Plan (sa.tauschUmsetzen -> tauschAnwenden, Spur RPC autopilot_planung_melden p_art tausch_umgesetzt); tauschAutoBereit nur typ tausch, genehmigt, datiert, nicht vergangen; eine Versuch je Antrag/Sitzung. ABER TAUSCH_AUTO_FREIGEGEBEN = false (Z.21) und useTauschAutoUmsetzen verlangt es (Z.57): Autopilot-Stufe 4 plan wirkt fuer den Tausch nie, Bug/Regler ohne Wirkung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): K-ROUGES-C n°39 (76df20093c) : nach dem automatischen Tausch wird die Abfrage « autopilot-planung-heute » invalidiert (queryClient.invalidateQueries, try/catch hors React) ; kein neuer Schreibaufruf, Zeilen verschoben (+1 Import)."
     ]
    ]
   },
@@ -3255,17 +3255,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx": {
-   "lignes": 212,
+   "lignes": 216,
    "tranches": [
     [
      1,
-     100,
-     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel."
+     102,
+     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
     ],
     [
-     101,
-     212,
-     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung."
+     103,
+     216,
+     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
     ]
    ]
   },
