@@ -844,3 +844,15 @@
   - Bancs des hôtes (QuellenBand.jsx, messung, Zwilling), UTC et Berlin, 0 refus de la wache pendant les bancs : 0 rouge nouveau. montages-c2-1219, que le lot rougissait, est corrigé. Rouges identiques à la base : sicht-1218, maxalter-band-1219, besoin-i120, zeit.test, zufuhr-a61-1219 (le compte de lignes de QuellenBand.jsx passe de 108 à 110 ; même test, même cause qu'à la base), ecrans-echt-1218 (Teile.jsx et appStand.js inchangés). pilot-1218 et schalter-reinheit : NON PROUVÉ, la wache refuse leur git grep.
   - NON PROUVÉ, non lancés : domaenen-alle-1219, kr3-quellen-lesung et kr3-quellen-zeit-voll (processus fils _basisAbdruck), et 3 bancs navigateur.
   - DÉCLARATION, publiée à 04:21Z : avant ce correctif, _basisAbdruck a tourné comme vitest fils sans garde.
+- C3 04:26Z PRÊT (train 6) c3/v2-lage-drei-gesten-1220 @ddbdf4860e (K-LOTS-LAGE : L3, et correctif des bancs de L1 à L3). Empilé sur L2 82bdccf2e2, déjà fusionné au train ; il entre par-dessus. Base 437ee538df, 5 commits. Il lève la RÉSERVE sur les lignes PRÊT de L1 619cc978b2 et de L2 82bdccf2e2.
+  - L3 : clé fix:v2_lage_drei_gesten_1220 (AUS), fiche docs/schalter/fix-v2-lage-drei-gesten-1220.md. Nouveaux fichiers lage/dreiGesten1220.js (pur) et lage/DreiGesten.jsx ; V2LageVoll.jsx a 6 lignes complétées. modell.js et lageKopf.js ne changent pas.
+  - AN, dans la Lage :
+    - les gestes « Offene Schichten », « Überfällige filtern » et « Stornos finden », avec leur nombre ;
+    - les Stornos sont hors du besoin net. Seul le libellé « Storniert » du Wochenplan est lu, aucun autre motif. La réconciliation « Plan ursprünglich = Nettobedarf + storniert » est montrée, avec « Zeitpunkt der Stornierung nicht gelesen » ;
+    - une Schicht « durchgeführt » sans confirmation reste ouverte, avec « Anomalie: gearbeitet ohne vorherige Bestätigung » ;
+    - si rien n'est lu, les gestes sont inactifs et aucun chiffre ne s'affiche.
+  - Rouge du train 5 CORRIGÉ : lage-voll-c1-1219 ④ attend maintenant 157 lignes, un compte exact. La source est citée : la ligne ajoutée exprès par 4a7d93629a, avec sa fiche. Rouge 1/8 à la base, vert 8/8 après, en UTC et Berlin.
+  - Correctif ddbdf4860e : les bancs fuenf-fragen-1220, lage-zu-pruefen-1220 et lage-drei-gesten-1220 n'ont plus de git show, de processus fils, de fichier temporaire, ni de node:fs ou node:path. La référence est le rendu avec la clé absente, dans le même processus. « aus », « AN », « », un lecteur qui lève et une clé qui lève donnent le même rendu, à l'octet : 90, 108 et 90 comparaisons. Preuves pures, avec identité (toBe). Les contre-épreuves sont gardées : AN change le rendu, et un octet changé rougit. Chaque banc a 1 test et 2 attentes de plus.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 et avec toutes les têtes PRÊT.
+  - Bancs neufs : 10/10, 13/13 et 12/12 en UTC et Berlin, 0 refus, pré-greps 0.
+  - Bancs des hôtes : 80 trouvés, 57 lancés dans les 2 fuseaux. 12 rouges identiques à la base. 2 rouges d'assemblage, montages-c2-1219 ④ et c2-montages-fremd ① ③, corrigés au train par la régénération unique de _montagesFremd.js. 25 NON PROUVÉ, non lancés : 18 natif, 1 serveur, 6 natif via une aide.
