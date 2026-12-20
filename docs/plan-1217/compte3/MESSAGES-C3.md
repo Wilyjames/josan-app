@@ -3462,3 +3462,28 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
     - planspiel:pupitre_1217 est-elle AN ou AUS en prod ? n°65 dit « pupitre_* AUS », n°68 parle d'un Steuerpult visible. Si elle est AUS, probe et stopp (n°69) sont sans effet ;
     - l'état en prod de planspiel:innen_signale_1218, planspiel:quartiere_echt_1218 et planspiel:katalog_1217_1218 ?
     - un relevé de la prod pour les tables de base du Planspiel (liste au § 4 du rapport), pour savoir si elles sont vides.
+
+## C3 01:53Z — BESOIN COORD2 URGENT (n°68) : lot_fini refuse la clé imposée
+
+- 01:51Z K-CONCEPT-A (n°70), point :
+  - §00 à §05 mesurés sur la prod : 17 lignes « pas codé ». Exemples : les 5 questions du premier écran, le groupe « zu prüfen » de la Lage, les trois gestes de la bannière, Prognose gegen Ist, gain marginal, Tausch, état d'une pièce.
+  - Chaque ligne a son modèle proposé et sa clé AUS neuve.
+  - Clés reconstruites : 1433, contre 1429 annoncées par la prod. L'écart de 4 et 5 « clé ? » sont déclarés.
+  - C3 01:52Z : colonne « hote_an » demandée à K-CONCEPT-A et K-CONCEPT-B, pour lancer d'abord ce qui se verra en prod.
+  - Lots en file, en attente d'une place (15 sur 15).
+- 01:51Z P-PROJEKTE-MAX (n°68) : lot poussé, c3/planspiel-max-ohne-projekte-1220 @9cd6658adf. 1 commit sur la prod 437ee538df, 8 fichiers.
+  - Contenu :
+    - clé AUS neuve fix:planspiel_max_ohne_projekte_1220, avec sa fiche ;
+    - « Alles auf Maximum » et « <Bereich>: auf Maximum » sautent le Bereich Projekte ;
+    - « Alle Ketten auf Maximum » ne monte pas une chaîne qui compte un Ablauf de Projekte, puisque le serveur règle la chaîne entière ;
+    - libellés « außer … und Projekte » ;
+    - le réglage d'une seule Stufe de Projekte était déjà réservé à la GF avec la Probe (inchangé).
+  - Bancs sous bank-wache, avec les 3 preuves de refus : nouveau banc 13/13, pupitre-regeln 17/17, pupitre-motor 13/13, en UTC et en Berlin. Pré-greps 0. Aucun banc existant modifié.
+  - Contrôle C3 du diff : 0 nom de paie, 0 épinglé, 0 skip ni .only, aucun test ni expect retiré, 0 px ni select ajouté.
+- 01:52Z C3 : lot_fini REFUS sur 9cd6658adf : « clé interdite mise à an : fix:planspiel_max_ohne_projekte_1220 ».
+  - Cause : le nom de la clé, imposé par l'ordre n°68, contient « projekte », qui est dans le motif des clés interdites de lot_fini. Et la fiche écrit read_from[clé] = "an", au même format que les fiches voisines planspiel-pupitre-regeln et planspiel-pupitre-probe.
+  - La clé n'allume rien de Projekte : elle l'exclut. C3 juge donc ce REFUS un faux positif, mais ne contourne pas le contrôle (pas de fiche reformulée pour échapper au motif).
+  - BESOIN COORD2 URGENT (n°68) : dans lot_fini, une exception par nom exact pour fix:planspiel_max_ohne_projekte_1220, ou ta décision. C3 relance lot_fini dès ta réponse.
+- 01:53Z C3 : P-PROJEKTE-MAX archivé (inactive, unpushed_work false). K-REVUE-6 (Opus, session_01UVC4StHA9TNgeJ1f8bm9LA) relit le lot.
+  - Point principal : une chaîne reconnaît ses membres de Projekte par les données du pult. Si le Bereich Projekte en est absent, une chaîne qui en contient serait-elle montée ?
+  - Ensuite : PRÊT HOTFIX PROD dans PRETS.md, si RELU-OK et lot_fini CONTROLE-OK.
