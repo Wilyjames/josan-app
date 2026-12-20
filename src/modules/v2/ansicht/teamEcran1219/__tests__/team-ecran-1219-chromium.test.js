@@ -78,9 +78,9 @@ describe("K-TEAM-ECRAN · Chromium 390 / 1280, clair / sombre", () => {
       await page.getByRole("button", { name: "Person MA-02", exact: true }).click();
       await page.waitForFunction(() => /0 von 16 Std\. bereit/.test(document.querySelector("[data-v2-team-ecran]").innerText), null, { timeout: 10000 });
       const t = await page.locator("[data-v2-team-ecran]").innerText();
-      expect(t).toContain("Preis je Nacht: nicht festgelegt");
+      expect(t.split("Preis je Nacht: 55 € (simuliert)").length - 1).toBe(1);   // décision D3 (a7ac50fdee4, train 6) relayée par l'écran
       expect(t).toContain("2 Personentage frei");
-      expect(t).not.toMatch(/€|Kur\b/);
+      expect(t.replace("Preis je Nacht: 55 € (simuliert)", "")).not.toMatch(/€|Kur\b/);
       expect(await page.locator('[data-tabelle="neue-baustelle-tage"] thead th').count()).toBe(8);
       expect(await page.evaluate(RAUS)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

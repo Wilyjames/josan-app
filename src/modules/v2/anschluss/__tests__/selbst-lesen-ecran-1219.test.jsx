@@ -67,6 +67,8 @@ export const BLOECKE = Object.freeze({
     { nachher: "useMemo(() => (selbst ? { ...echtLesen(selbst, { heute: heuteIso() }), gelesen: false, selbst: true } : L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L, selbst]);",
       vorher: "useMemo(() => (L.darf.plan && (!laufWorkerAn() || laufBereit(stand, { heute: heuteIso() })) ? echtLesen(stand, { heute: heuteIso() }) : null), [stand, L]);" },
     { nachher: '{tt(q.selbst ? SELBST_SATZ : "Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}', vorher: '{tt("Noch kein Wochenplan geöffnet: die Daten sind nicht gelesen.")}' },
+    // 257dcc3c461 (V2-MESSWERT, fix:v2_messwert_luecken_1220) : la ligne MesswertBand garde le cas selbst-lesen ; sans le lot, q.selbst n'existe pas
+    { nachher: "sollIstAusLauf(q.gelesen && !q.selbst ? laufBereit(", vorher: "sollIstAusLauf(q.gelesen ? laufBereit(" },
   ],
   "src/modules/v2/anschluss/appStand.js": [
     { nachher: `// fix:v2_selbst_lesen_1219 (AUS : jamais rempli → \`appStandSelbst()\` rend null, \`appStand()\` inchangé) — ce que la V2 a lu
