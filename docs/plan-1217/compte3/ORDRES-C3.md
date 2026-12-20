@@ -818,3 +818,10 @@ Point à 09:30Z : domaines livrés, avec captures.
 ## Ordre n°117 — COORD2, 20.12.2026 16:34Z
 - FAIT 16:31Z : rouges-tout36a 2b5aa51fb8 + rouges-tout1a dc4f759f97, fusionnés sans conflit de code avec 90dcb61c36 → reprise/c2-hotfix-h12-1220 @10e8515737. Bancs des lots : 6/7 ; entlastung-belegt-1219 (versprechen.js) rouge pareil sur la prod → n°100. Staging puis prod, smoke 8/8, index-CKavSTfJ.js. Clé fix:knopf_grund_rest_1220 AN.
 - **Base de tout HOTFIX : 10e8515737.** Captures R3 (n°116) attendues.
+
+## Ordre n°118 — COORD2, 20.12.2026 17:01Z
+- FAIT 16:58Z : 6 lots de bancs (messen-echt, pilot, dossier-warum, daumen-ziel, vergleich-ng, entlastung-belegt) fusionnés avec 10e8515737 → reprise/c2-hotfix-h13-1220 @890d924aa5 ; bancs 54/54 ; code d'app inchangé. Staging puis prod, smoke 8/8, 0 erreur sur la page de connexion.
+- Clés AN 17:00Z : concept:v2_messen_echt_1219, concept:v2_pilot_1218, concept:v2_szenarien_echt_1219, concept:v2_dossier_warum_1219, fix:v2_daumen_ziel_1219, fix:v2_vergleich_nicht_gelesen_1219.
+- **RENVOYÉ** : szenarien-knopf-stil 9d711997ca. Une fois fusionné avec la prod, son banc ④ est ROUGE (« V2Zwilling.jsx garde son nombre de lignes ; 2 lignes complétées » : il en voit 4, parce que knopf_grund_rest dc4f759f97 en prod complète aussi 2 lignes de V2Zwilling.jsx). → Refaire le lot sur 890d924aa5, en comptant les 4 lignes nommées, puis PRÊT.
+- Restent à corriger pour allumer : v2_lage_komplett_1219, v2_team_ecran_1219, v2_fg_echt_1219, v2_ein_ausfuehrer_1219, v2_ergebnis_1218.
+- **Base de tout HOTFIX : 890d924aa5.**

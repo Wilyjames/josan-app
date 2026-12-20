@@ -246,3 +246,11 @@ c3/rouge-entlastung-belegt-1220	3e98eb8d85	HOTFIX PROD (PRÊT C3, n°117 rouge e
 c3/train7-captures-1220	a1cd58fc77	DOCUMENT (captures train 7, rien à poser)	n°110
 c3/v2-vertrag-alle-1220	39ee9edcd3	RIEN À POSER (lot 10 e17c0ea62a déjà en prod ; seul ajout : fusion de d427e8be69)	n°105
 c3/allumer-r3b-chromium-1220	dd000516f3	HOTFIX PROD (PRÊT C3, n°116 allumage lage_komplett, team_ecran ; fg_echt sans changement)	n°116
+c3/allumer-messen-echt-1220	1565f87d76	DÉPLOYÉ (dans 890d924aa5)	n°118
+c3/allumer-pilot-1220	2174700873	DÉPLOYÉ (dans 890d924aa5)	n°118
+c3/allumer-dossier-warum-1220	88fafb60c7	DÉPLOYÉ (dans 890d924aa5)	n°118
+c3/allumer-daumen-ziel-1220	a6b64f1634	DÉPLOYÉ (dans 890d924aa5)	n°118
+c3/allumer-vergleich-ng-1220	cf2b7375a2	DÉPLOYÉ (dans 890d924aa5)	n°118
+c3/rouge-entlastung-belegt-1220	3e98eb8d85	DÉPLOYÉ (dans 890d924aa5)	n°118
+reprise/c2-hotfix-h13-1220	890d924aa5	DÉPLOYÉ (prod)	n°118
+c3/szenarien-knopf-stil-1220	9d711997ca	RENVOYÉ À C3 (banc ④ rouge après fusion : V2Zwilling.jsx a aussi les 2 lignes de knopf_grund_rest, déjà en prod)	n°118
