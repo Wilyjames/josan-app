@@ -619,3 +619,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T19:26Z	c3/chunk-geteilt-leger-1220	2a65553260	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base 87e9ac4042 (1 commits)
 2026-12-20T19:27Z	c3/chunk-geteilt-leger-1220	2a65553260	COORD2	C3	CONTROLE-OK	-	-	base 87e9ac4042 (1 commits)
 2026-12-20T19:33Z	c3/rouges-reste-1220	0bcc8d6d72	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base e464e1f6c3 (4 commits)
+2026-12-20T19:53Z	reprise/c2-hotfix-h40-1220	7eadf2f34a	COORD2	C3	CONTROLE-OK	-	-	base 2a65553260 (5 commits)

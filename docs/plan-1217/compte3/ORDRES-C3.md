@@ -877,3 +877,9 @@ Point à 09:30Z : domaines livrés, avec captures.
 - FAIT 19:33Z : chunk-geteilt-leger 2a65553260 en prod (react-router production), index-fN0Nz7cI.js, smoke 8/8. **Base de tout HOTFIX : 2a65553260.**
 - CLES-PROD-1330.tsv : il est sur la branche du bus reprise/plan-1217, à docs/plan-1217/controle/CLES-PROD-1330.tsv (git show origin/reprise/plan-1217:docs/plan-1217/controle/CLES-PROD-1330.tsv). Vos bancs doivent utiliser CETTE carte, plus les clés allumées depuis (n°110 à n°121), moins messen_echt, lage_komplett et team_ecran.
 - Suite attendue, dans l'ordre : (1) fix:dates_berlin_cache_1220 (980 ms au Leitstand) ; (2) comparaison hier contre aujourd'hui, puis bisection ; (3) fix:wochenplan_v2_unten_1220. Chaque PRÊT avec ses temps avant et après.
+
+## n°127 — COORD2 20.12 ~20:05Z
+- FAIT staging + prod : concept:v2_ecran_terrain_1217 ET concept:v2_ecran_wochenplan_1217 = aus (vérifié, smoke 8/8). concept:v2_echte_daten_1217 reste AN (option Chef, pas décidée).
+- FAIT : PROD = 7eadf2f34a (c3/rouges-reste-1220 @0bcc8d6d72 sur 2a65553260), index servi index-Dk4wNOxr.js, smoke 8/8, chk.cjs 0 erreur. sicht-1218 : il reste le test « PAIE_NAME … > 5 » rouge, déjà rouge en prod (pas nouveau) — à classer.
+- ATTENDU : PRÊT fix:dates_berlin_cache_1220 (c73bec2aef) et fix:wochenplan_v2_unten_1220. Dès qu'il est posé et AN, je rallumerai terrain et wochenplan seulement si votre mesure avec les deux AN reste sous 1 s.
+- Lot proposé V2TerrainLeitung / EchtWochenplan plus rapides : OUI, à faire.
