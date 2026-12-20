@@ -468,3 +468,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T04:42Z	c3/v2-lernen-ln-1220	9030746539	C-NETZ-LN	C3	CONTROLE-OK	-	concept:v2_lernen_ln_1220,concept:v2_stufe5_messung_1220	base 437ee538df (2 commits)
 2026-12-20T04:50Z	c3/rouges-hors-liste-1220	b3d339f1f4	K-HORS-LISTE	C3	CONTROLE-OK	-	-	base 437ee538df (2 commits)
 2026-12-20T04:51Z	c3/v2-lage-verbraucher-1220	4d449ae8b3	C-SELBST	C3	CONTROLE-OK	-	concept:v2_ablaeufe_dossier_1220,concept:v2_kataloge_vergleich_1220,concept:v2_lage_verbraucher_1220,concept:v2_prognose_ist_1220	base 437ee538df (9 commits)
+2026-12-20T04:53Z	c3/v2-beziehung-wort-1220	a8ab7e08cb	C-MOTOR	C3	CONTROLE-OK	-	fix:v2_beziehung_wort_1220	base 437ee538df (3 commits)
+2026-12-20T04:53Z	c3/v2-personentag-uhrzeit-1220	46c8187333	C-MOTOR	C3	CONTROLE-OK	-	fix:v2_beziehung_wort_1220,fix:v2_personentag_uhrzeit_1220	base 437ee538df (6 commits)

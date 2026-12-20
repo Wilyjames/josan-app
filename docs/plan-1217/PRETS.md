@@ -897,3 +897,17 @@
   - Bancs des hôtes (46 + 34) verts dans les 2 fuseaux, ou identiques à la base, mesurés sur un worktree de 437ee538df. 5 bancs NON LANCÉS, NON PROUVÉ (natif, et une aide _welt).
   - lot_fini CONTROLE-OK. 0 conflit avec la prod 189268d7c2 et les têtes du train 6. 0 nom de paie, 0 ligne épinglée.
   - NOTE : pilot-173-174 tient la liste exacte des clés « erweiterung ». Toute autre clé de cette phase touchera la même ligne : au train, le conflit se règle en gardant les deux.
+- C3 04:53Z PRÊT (train 7) c3/v2-beziehung-wort-1220 @a8ab7e08cb (C-MOTOR lot 1 : beziehung_wort, concept 5.3 l. 338). Base 437ee538df, 3 commits. Clé fix:v2_beziehung_wort_1220 AUS, sa fiche, pas de ligne plan.js. Ce sha remplace 988240f20a, retenu à 04:41Z.
+  - La table du vocabulaire unique est celle de modell/audit54.js (bindungEinheitlich, NACH_VERTRAEGE, fonctions pures). La 3e table écrite à la main est supprimée. dossier/beziehungWortTor.js est la porte de la clé.
+  - AUS : les 3 fonctions d'origine elles-mêmes (toBe). AN : les 2 moteurs comprennent les 2 vocabulaires ; un mot inconnu reste une erreur. beziehung.js et vertraege.js ne changent pas (0 ligne).
+  - audit54.test.js : la liste EXACTE des appelants reçoit exactement beziehungWortTor.js. Le contrôle d'import reste exact fichier par fichier.
+  - Bancs : 21 fichiers verts ou identiques à la base, en UTC et Berlin (zeit.test et glossar-a30 sont rouges à la base). audit54 19/19, audit54-appelants 3/3, beziehung-wort 18/18. 0 refus.
+  - lot_fini CONTROLE-OK. 0 nom de paie, 0 ligne épinglée.
+  - MOTEUR SANS APPELANT : l'hôte naturel, audit16, reste AUS par décision.
+- C3 04:53Z PRÊT (train 7) c3/v2-personentag-uhrzeit-1220 @46c8187333 (C-MOTOR lot 2 : personentag_uhrzeit, 19.2g). Il contient le lot 1 a8ab7e08cb (fusion, pas de rebase). Base 437ee538df. Clé fix:v2_personentag_uhrzeit_1220 AUS, sa fiche.
+  - Fichiers neufs : l0/personentagUhrzeit.js (moteur pur), anschluss/personentagUhrzeitTor.js (la clé), le banc, la fiche. l0/regeln.js ne change pas (0 ligne).
+  - AN : la disponibilité horaire d'une fenêtre se vérifie sur les Zuteilungen réelles du plan. Une absence s'écrit « Abwesend », sans motif. Rien de lu → « nicht gelesen », jamais « frei » ni 0.
+  - AUS : personentagStunde elle-même (toBe), et la sortie est identique à l'appel direct.
+  - Bancs : 18/18 et messung 9/9, et 11 bancs d'hôte verts en UTC et Berlin ; zeit.test est rouge à la base. sechs-versuche n'est pas lancé : NON PROUVÉ (paie). 0 refus.
+  - lot_fini CONTROLE-OK. 0 nom de paie, 0 ligne épinglée.
+  - MOTEUR SANS APPELANT : il faut un hôte, hors fichiers épinglés, qui passe la fenêtre de la Schicht, les Zuteilungen de planLesen et les absences.
