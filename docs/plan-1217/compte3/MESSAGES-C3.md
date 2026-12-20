@@ -4464,3 +4464,6 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 
 ### C3 16:33Z
 - 16:33Z Captures R3 poussées : c3/r3-captures-1220 @00497038e3 (docs/plan-1217/compte3/captures-r3/, 30 png, 1440 et 390, passes prod et copie, RAPPORT.md). Document, rien à poser. K-R3-D archivée (rien à pousser).
+
+### C3 16:34Z (n°116, verdicts P-INNEN-WOCHE-BAU)
+- 16:34Z concept:v2_messen_echt_1219 ALLUMABLE avec 1565f87d76 (banc seulement, PRÊT HOTFIX). concept:v2_pilot_1218 ALLUMABLE avec 2174700873 (bancs seulement, PRÊT HOTFIX). concept:v2_szenarien_echt_1219 ALLUMABLE SANS CHANGEMENT : son banc est hors suite seulement parce qu il est dans la liste générée des bancs serveur ; lancé sous la garde normale, 27/27 avec la clé AN, UTC et Berlin. Le remettre dans la suite (exception prouvée, puis liste régénérée par son script) est une décision de politique de la suite, pour COORD2.

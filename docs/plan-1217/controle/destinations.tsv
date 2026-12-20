@@ -236,3 +236,5 @@ c3/r3-captures-1220	00497038e3	DOCUMENT (captures R3 n°116, 30 png et RAPPORT.m
 c3/rouges-tout36a-1220	2b5aa51fb8	DÉPLOYÉ (dans 10e8515737)	n°117
 c3/rouges-tout1a-1220	dc4f759f97	DÉPLOYÉ (dans 10e8515737)	n°117
 reprise/c2-hotfix-h12-1220	10e8515737	DÉPLOYÉ (prod)	n°117
+c3/allumer-messen-echt-1220	1565f87d76	HOTFIX PROD (PRÊT C3, n°116 allumage messen_echt)	n°116
+c3/allumer-pilot-1220	2174700873	HOTFIX PROD (PRÊT C3, n°116 allumage pilot_1218)	n°116

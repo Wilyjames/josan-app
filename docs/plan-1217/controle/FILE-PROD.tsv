@@ -591,3 +591,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T16:27Z	c3/v2-zuordnung-bestaetigen-1220	d9b12c520f	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_zuordnung_bestaetigen_1220	base d427e8be69 (3 commits)
 2026-12-20T16:27Z	c3/v2-verlagert-1220	e2fece3f26	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_verlagert_1220	base d427e8be69 (1 commits)
 2026-12-20T16:30Z	c3/v2-verlagert-1220	8d03b9c73d	K-LOTS-2-3	C3	CONTROLE-OK	-	concept:v2_verlagert_1220	base 90dcb61c36 (2 commits)
+2026-12-20T16:34Z	c3/allumer-messen-echt-1220	1565f87d76	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base 90dcb61c36 (1 commits)
+2026-12-20T16:34Z	c3/allumer-pilot-1220	2174700873	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base 90dcb61c36 (1 commits)
