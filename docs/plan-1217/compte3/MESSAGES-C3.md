@@ -4771,3 +4771,10 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
 ### C3 23:04Z
 - Lot 17 complété (2 mois) PRÊT aaeafd2c43 : il remplace b6b2f7a456.
 - Lot 21, complément « la priorité vient du contrat » : BLOQUÉ. Le contrat client ne vit que dans public.projekte, et Projekte est interdit au compte 3. Décision C3 : aucune colonne ajoutée à projekte, aucune lecture de Projekte. Le lot 21 en prod (6428c74578, AN) reste tel quel. Pour COORD2 : une colonne prioritaet sur public.projekte, ou une autre source du contrat ; le compte 3 la branchera ensuite. FIN-B n'écrit pas de migration sur projekte.
+
+### C3 23:16Z — ronde
+- n°137 lu. Prod 053f28f7a9 ; verif-pret mis à jour. Lots 26, pilot-173-174 et rang-aus en prod.
+- Intérieurs (ordre du Chef 22:47Z) : K-INNEN-REAL élargie à TOUS les intérieurs. Inventaire et captures 390 avant/après dans le PRÊT.
+- Wochenplan (ordre du Chef 22:48Z) : fenêtre K-WOCHENPLAN-HAUT lancée (Planungsassistent en haut, pastille lisible, clé fix:wochenplan_assistent_oben_1220 AUS). App.jsx : voie sans App.jsx cherchée d'abord, sinon le plus petit changement possible, derrière la clé et déclaré (relecture Opus).
+- Lage lot 3 c3/v2-lage-schnell3-1220 @59e6435aad : verif-pret propre (générés seuls en conflit). Mesure demandée. L'égalité sur la vraie fonction de semaine n'est PAS prouvée sous la garde : la sonde en mode tout d'avant 23:01Z est retirée.
+- Fenêtres archivées : FIN-B, FIN-D, K-CLES-ETEINTES (tout poussé). conso 235/235, ronde OK.
