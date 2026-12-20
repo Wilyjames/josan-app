@@ -4006,3 +4006,53 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - 05:08Z PRÊT (train 7) C-AUSF2 1590625aaa : elle remplace cfb0e4352c et contient le lot 1 corrigé 28750c6649. Bancs refaits avec la référence calculée dans le même processus. Lot 3 à partir de 1590625aaa.
   - 05:07Z C-SIGNALE3 : fusion de 35613923d9 faite sur les 3 lots (58413a2ddd, c8050c53f4, 23fe683d3c ; pas encore poussés). signale.js à 128 lignes, jetons gardés (116, 134, 157). Bancs en cours.
   - 05:16Z déclaration : mon message à K-TRAIN-6b porte « 05:17Z », envoyé vers 05:16Z (heure prise trop tôt).
+
+## C3 06:00Z — RONDE (05:45Z, publiée à 06:00Z) : 357 rouges restants (356 NON PROUVÉ, 1 à traiter)
+- 05:24Z Lancé C-SICHT (opus, sur la tête du train 6 fde5da020d) : dossier_vier_sichten 12-20, sicht_baustelle 16-28, verdikt_rolle 17.1m. C-NETZ-LN et K-PS-CAPTURES archivées (travail poussé). 12 fenêtres ouvertes.
+- 05:25Z K-TRAIN-6b : c3/train7-registres-1220 @40be8e86ac poussée (base fde5da020d ; zeit +6 cibles sur 4 fichiers, lot6 +3, LAUF_LESER 29 noms avec assistentDeckung1220.js ; fusion de b3d339f1f4). lot_fini CONTROLE-OK. zeit 34/34, lot6 10/10, pilot-1218 17/17 (UTC et Berlin, 0 refus) ; sicht-1218 garde le NON PROUVÉ et SignalMarken.jsx seul (attendu). Conflit plan.js avec 1b2779b14c (ajouts en fin de liste, union au train 7). PRÊT après la relance des 5 bancs LAUF_LESER (echt-r44-exposition : refus de la wache sur son git grep, NON PROUVÉ, état à la base demandé).
+- 05:26Z PRÊT (train 7) C-LAGE2 lot 1 vertrag_felder 9e95a67bc8 (V2LageVoll.jsx reste à 157 lignes ; 12 rouges identiques à la base).
+- 05:26Z PRÉCISION TRAIN-PRÊT 6, RÉSERVE 7 : 4 clés concept du train 6 ont leur fiche mais pas de ligne dans plan.js : fuenf_fragen (L1), distinkt_klick (T2), reserve_soll (T3') et gewinn_marginal (T5). Le banc pilot-173-174 ② est rouge sur le train 6 (vert à 437ee538df). Correction confiée à K-TRAIN-6b, sur c3/train7-registres-1220. Ma relecture des PRÊT L1, T2, T3' et T5 avait manqué ce point : je contrôle désormais la ligne plan.js de chaque clé concept avant chaque PRÊT.
+- 05:28Z PRÊT (train 7) : C-ROTDATUM rot_datum 6f45151ee9 (V2LageVoll.jsx à 157 lignes ; conflit audit54.test.js avec C-MOTOR : union au train 7 ; déclaration : 1 banc natif lancé par erreur à 04:47Z, arrêté) et C-ASSIST2 lot 3 deckung_funktion cf666f97d3 (contient les lots 1 et 2). C-ASSIST2 et C-ROTDATUM archivées.
+- 05:29Z Lancé C-LAGE3 (sonnet, sur fde5da020d) : basis_auftrag 19.1c. Projekte interdit : si le statut d'Auftrag n'existe que là, le poste reste étiqueté « abgeleitet » et un BESOIN ou une DÉCISION CHEF est écrit. 11 fenêtres ouvertes.
+- 05:30Z PRÊT (train 7) C-SIGNALE2 akte-sicht 7e167862fe : SignalMarken.jsx lit le calcul seulement si le profil qui lit a le droit plan, et chaque ligne passe par le filtre de texte de sicht.js ; inscrit dans LAUF_LESER ; 0 ligne ajoutée. Lève la RÉSERVE 5 quand le train 7 est en prod. C-SIGNALE2 archivée. Elle déclare une heure écrite sans lecture (« après 05:20Z » pour une fin vers 05:16Z).
+- sicht-1218 (lot rouge R7) garde 2 échecs déjà là à 437ee538df : un lecteur hors anschluss, et le test de paie. 3 noms de LAUF_LESER (BestandGemeinsam.jsx, LernenKarte.jsx, selbstHook.js) sont signalés par C-SIGNALE2 sur la l. 210 : cause de la base, déjà comptée au R7.
+- 05:31Z K-TRAIN-6b, branche c3/train7-registres-1220 :
+  - 5 bancs LAUF_LESER verts, sauf echt-r44-exposition 1/8, IDENTIQUE à 437ee538df (même test, même refus de la wache) : NON PROUVÉ déjà à la base.
+  - Contre-épreuve faite : un importeur inventé rougit zeit et lot6 ; fichier effacé.
+  - plan.js : 4 lignes en cours (fuenf_fragen en phase pilot, LEITUNG ; distinkt_klick, reserve_soll, gewinn_marginal en phase vorbereitung, LEITUNG ; repris de l'hôte de chaque fiche). 21 bancs de plan.js en cours ; la ligne PRÊT suivra le push.
+- 05:33Z K-HORS-LISTE (hôtes) 6e58a489ac : les replis de QuellenBand.jsx (110 → 106) et de SignalMarken.jsx (83 → 72) passent 4 rouges au vert (zufuhr-a61, maxalter-band, app-tor-a61, bestaetigung-version-marken). Jetons identiques, et AST identique (enfants JSX normalisés). 1 régression : montages-c2-1219 ④, parce que le fichier généré _montagesFremd.js est périmé. Décision C3 : pas de fichier généré commité sur la branche. Il se régénère une fois au train 7. La preuve (montages-c2 8/8) se fait dans un worktree jetable. Il doit aussi fusionner 7e167862fe si SignalMarken.jsx est en conflit.
+- 05:35Z PRÊT (train 7) C-TAFEL2 lot 1 messwert_art b1b20a8483 (Tafel : Gemessen, Unbekannt ou Simuliert pour chaque valeur ; aucune valeur inventée ; V2Tafel.jsx et tafelWelt.js inchangés). Lot 2 verlust_korrektur BLOQUÉ : BESOIN d'une source des états de prestation (date, auteur, corrections) ; s'il faut écrire en base, migration et DÉCISION CHEF. C-TAFEL2 archivée.
+- 05:36Z Lancé C-ENTSCH2 (opus, sur fde5da020d) : gesten_natur 14-10 (4 natures de geste, confirmation avant engagement ; nature inconnue = « Art nicht festgelegt » et la confirmation la plus stricte). 10 fenêtres ouvertes ; 4 places gardées pour n°80.
+- 05:37Z C-AUSF2 lot 3 storno_bedingungen fcfdff9d99 : pas de PRÊT pour l'instant. Il est bâti sur cfb0e4352c, pas sur 1590625aaa (la tête PRÊT du lot 2). Ordre : fusionner 1590625aaa (0 conflit), relancer les bancs des 3 lots, et appliquer la règle REPLI si un banc compte les lignes de V2Ausfuehrung.jsx (le lot 3 y ajoute 2 lignes). Clé AN : par ordre exécuté, « stornierbar » d'après le geste, « Preis nicht festgelegt », droit du bureau, et la règle du module (Unterkunft, sinon « nicht gelesen »). Rien n'est annulé ni envoyé.
+  - BESOINS (migration, non écrite) : la cible de l'ordre dans la lecture du dossier (contrat, véhicule) ; un coût d'annulation, qui demande une DÉCISION CHEF sur le prix ; les conditions d'annulation du Fuhrpark.
+  - DÉCLARATION : une ligne de commentaire d'un fichier non paie a été affichée sans masque ; elle citait 2 noms de statut qui contiennent le mot de la paie. Aucun fichier de paie n'a été ouvert.
+- 05:42Z PRÊT (train 7) C-AUSF2 storno_bedingungen afed71e92d : il contient les 3 lots et remplace 1590625aaa (fusion sans conflit ni réécriture) ; EntscheidungAnlegen.jsx non touché. BESOINS migration : cible de l'ordre dans le dossier, coût d'annulation (DÉCISION CHEF prix), conditions du Fuhrpark. C-AUSF2 relance encore sa série complète ; archivage après.
+- 05:44Z C-DOSSIER, rendu final de ses bancs d'hôtes (tête 29339fc326, déjà au train 6) : 115 bancs lancés, 100 verts dans les 2 fuseaux, 15 rouges TOUS identiques à la base 437ee538df (vérifié dans un worktree de la base), aucun rouge neuf. a61-porte-dossier rouge sous la charge seulement (vert seul, 10/10 ×2). 24 non lancés (natif, serveur, PGlite, monde de bancs) = NON PROUVÉ. Pour le classement du train 6 : glossar-a30 1/7, liste-karte-1219 1/10, zufuhr-a61 et app-tor-a61 sont rouges dès la base 437ee538df. Fenêtre à fermer : unpushed_work vaut true, je lui ai demandé ce qui n'est pas poussé.
+- 05:45Z C-DOSSIER archivée (3 branches identiques à origin, arbre propre). 9 fenêtres ouvertes.
+- 05:46Z Ordres n°81 à n°84 lus.
+  - n°83 : le train 6 fde5da020d est en prod (PROD-SHA = fde5da020d, 0 migration, smoke 8/8) ; base du train 7 = fde5da020d.
+  - n°80, n°81 et n°82 (paie) : j'attends toujours la confirmation directe du Chef dans ma session ; mes fenêtres gardent la règle de paie.
+  - n°84 : voie B ACCEPTÉE pour ablaeufe-v2-1216.
+- 05:47Z Lancé K-D6-VOIE-B (sonnet), pour n°84. Il crée c3/rouges-d6-voie-b-1220 sur fde5da020d, fusionne f3e45ea9fd, puis fait la cascade : entsprechung1216 régénéré, deltas-1218.mjs étendu aux ajouts, migration delta et son inverse ÉCRITES (pas appliquées), ablaeufeKatalog1217 régénéré. Bancs visés : ablaeufe-v2-1216 22/22, jumeau-fonctions, motor-id-1217, katalog1217. 10 fenêtres ouvertes.
+- 05:46Z ronde : 2 branches dites « OUBLIÉES » sont couvertes par des têtes PRÊT (train 7). c3/v2-kataloge-vergleich-1220 bea44b70e4 est dans 4d449ae8b3, et c3/v2-stufe5-messung-1220 4888a6e47f est dans 1b2779b14c. Elles demandent seulement une ligne dans destinations.tsv (fichier de COORD2).
+- 05:59Z n°80, n°81 et n°82 : CONFIRMÉS par le Chef directement dans la session de COORD3. Avant cela, aucun banc de paie n'a été lancé.
+  - Outil : c3/paie-exec-outil-1220 @e1b3a3c279 = prod fde5da020d + 2 fichiers d'outil, qui ne partent pas en prod.
+    - Une variante de bank-wache permet la paie seulement si PAIE_ECHT=1 ET PAIE_EXEC_1220=1. PGlite, le natif, le serveur et git sur la paie restent refusés (vérifié).
+    - Un lecteur JSON n'imprime que « fichier TAB fuseau TAB verts/total TAB noms des tests rouges masqués ».
+  - Essai : un banc R2 passe à 79/79 en UTC et en Berlin.
+  - 4 fenêtres sonnet lancées à 05:59Z : K-PAIE-R1R2, K-PAIE-R3R4, K-PAIE-R5R6 et K-PAIE-R7R8NP. Elles exécutent et classent, sans rien corriger. Rendu : controle/rouges-lots/PAIE-EXEC-1220.tsv (écrit par C3).
+  - Le premier total de 06:00Z sera en retard : il viendra au premier rendu des fenêtres.
+  - 14 fenêtres ouvertes.
+- 06:00Z PRÊT (train 7) c3/train7-registres-1220 f2a04a24a3 (lève la RÉSERVE 7) et c3/rouges-hors-liste-hotes-1220 ee599cc2d3 (4 rouges corrigés). ETAT : 357 rouges restants (356 NON PROUVÉ, 1 à traiter = D6, chez K-D6-VOIE-B).
+- 06:00Z C-SIGNALE3 a rendu 3 lots empilés : 58413a2ddd, c8050c53f4 et 23fe683d3c.
+  - Contrôles : lot_fini CONTROLE-OK, 0 conflit avec la prod et les têtes du train 7, une ligne plan.js et une fiche par clé, 0 nom de paie.
+  - PRÊT retenu en attendant une preuve : lot6-konvergenz 1/10 et pilot-kopie-wort 10/100 doivent avoir le MÊME message d'échec à la base et sur la tête (règle « même test, autre cause »).
+  - BESOINS : une table des leçons par Baustelle (migration, non écrite) ; une porte des Nachweise posée par la Verwaltung.
+- 06:00Z BESOINS en attente pour COORD2 :
+  - C-ASSIST2 : hôte de welt.selbst et welt.abdeckung.
+  - C-AUSF2 : migration (cible de l ordre), coût d annulation (DÉCISION CHEF prix), Fuhrpark.
+  - C-TAFEL2 lot 2 : source des états de prestation.
+  - C-ZEIT2 lot 2 : state:wa probable.
+  - C-PFLICHT : pflicht et frist.
+  - Seuils stufe5 ; vier_daten_basis, sicht_audit, dossier_phasen ; hôtes des moteurs sans appelant.
+  DÉCISIONS CHEF : ordnung_regel l.434, profile15 (modi), ligne d exercice assistent_typen, prix d annulation.
