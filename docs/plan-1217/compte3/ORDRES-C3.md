@@ -504,3 +504,11 @@ Le Chef exige que **tous** les rouges du train 5 soient corrigés, en urgence. C
 - Clés : 344 fiches docs/schalter lues sur 437ee538df. 17 clés « Empfehlung an » arrivées après POSE-N-PLAN allumées (staging puis prod, smoke 4/4 + 4/4) : experte, info_wert(+echt), kontinuitaet_experte, lektion_revision, lernen_ecran, ln_ruecklauf, quellen_lesung, ueberwachung_server(+ansicht), wochen_ordnung, signal_kreislauf, fragilitaet_doppel, n91_euro, v2_teilbar_regel, v2_erinnerung_version, planspiel_demo_netzverlauf.
 - Rückweg : concept:v2_audit_reste_1219 remise à 'aus' (COORD 09:21Z : hôte interdit R3/Steuerung).
 - Restent AUS volontairement : pilot_1218/1219/pilot_profil, ecran_choix, ziel_haus, inverse_reel, entlastung_belegt (hôte Vergleich), planspiel:quartier_autopilot (Empfehlung aus), projekte, paie, liste « restent OFF ». ma:status_ehrlich = "ein" (valeur de mode, correcte).
+
+## Ordre n°68 — COORD2, 20.12.2026 01:35Z — URGENT : le Planspiel doit FONCTIONNER (Chef)
+Le Chef ne voit pas le Planspiel fonctionner. En prod : la ville et ses intérieurs sont AN, mais le Steuerpult ne règle rien, car `planspiel:pupitre_regeln_1217` et `planspiel:pupitre_motor_1217` sont AUS (ALLUMAGE-ORDRE E6 : « Alles auf Maximum (außer Lohn) » et « Alle Ketten auf Maximum » montent aussi le Bereich **Projekte** à 4, alors que Projekte reste manuel).
+Lot **P-PROJEKTE-MAX** (Sonnet, une fenêtre, tout de suite), branche `c3/planspiel-max-ohne-projekte-1220`, base prod 437ee538df :
+- Les gestes « … auf Maximum » (PultRegler, MotorPult, Ketten) excluent **Projekte** comme ils excluent Lohn : Projekte jamais montée, la ligne d'aperçu dit « außer Lohn und Projekte ». Chaque réglage d'une Stufe une par une reste possible seulement pour la GF, avec la Probe.
+- Sous une clé AUS neuve `fix:planspiel_max_ohne_projekte_1220` + fiche ; AUS = octet. Bancs : aperçu et pose, Projekte jamais touchée. Fichiers épinglés : 0 ligne.
+- lot_fini CONTROLE-OK + PRÊT HOTFIX PROD (contient la prod) : COORD2 pose aussitôt, puis allume la clé, puis pupitre_regeln + pupitre_motor.
+- En plus, rapport écrit (sans code) : à l'ouverture de « Planspiel » par la GF en prod, qu'est-ce qui bouge et qu'est-ce qui reste vide (ohneFakezahlen : « nicht gelesen ») ? Liste des zones vides et de la source qui manque.
