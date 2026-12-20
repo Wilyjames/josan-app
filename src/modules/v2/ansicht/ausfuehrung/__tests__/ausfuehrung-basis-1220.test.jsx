@@ -2,8 +2,8 @@
 //  LOT concept:v2_ausfuehrung_basis_1220 (20.12.2026, compte 3) — concept 13.1, l. 937 : « Les actes réels retrouvent
 //  obligatoirement l'état présent avant toute exécution. »
 //  ① pur : basisPruefen (même état / état changé / illisible), ausfuehrungsBezug (heure de Berlin, TT.MM.JJJJ) ;
-//  ② clé AUS : référence = l'écran rendu clé du lot ABSENTE, dans le même processus ; les variantes « aus », « AN », « true » et
-//     un lecteur de clés qui lève lui sont identiques (arbre, texte, appels, 4 parcours). Rien n'est écrit ni importé de plus :
+//  ② clé AUS : référence = l'écran rendu clé du lot ABSENTE, dans le même processus ; les variantes « aus », « AUS », « », « AN »,
+//     « true », une valeur illisible et un lecteur de clés qui lève lui sont identiques (arbre, texte, appels, 4 parcours). Rien n'est écrit ni importé de plus :
 //     le TEXTE de V2Ausfuehrung.jsx est lu pour compter ses lignes marquées « basis1220 » (le lot n'ajoute QUE ces lignes, 0
 //     retirée). Identité (toBe) des services et de l'ordre passé au geste ;
 //  ③ clé AN : relecture avant Ja et avant Rückgängig ; état changé → rien fait ; lecture en échec → « nicht gelesen », rien fait ;
@@ -33,8 +33,9 @@ afterEach(() => abbauen());
 const BASIS = [AUSFUEHRUNG_SCHALTER, SPEICHER_SCHALTER];
 const karte = (an) => (k) => an.includes(k);
 const AUS = karte(BASIS);   // la référence : la clé du lot ABSENTE, même processus
-/** Les variantes qui doivent rendre la référence à l'octet : valeur « aus », « AN », « true » (texte), lecteur qui lève. */
-const VARIANTEN = Object.freeze({ aus: "aus", AN: "AN", true: "true" });
+/** Les variantes qui doivent rendre la référence à l'octet : « aus », « AUS », « », « AN », « true » (texte), une valeur illisible
+ *  (objet, NaN, undefined), et un lecteur de clés qui lève. */
+const VARIANTEN = Object.freeze({ aus: "aus", AUS: "AUS", leer: "", AN: "AN", true: "true", objet: Object.freeze({ an: true }), nan: Number.NaN, undef: undefined });
 const variante = (w) => (k) => (k === AUSFUEHRUNG_BASIS_SCHALTER ? w : BASIS.includes(k));
 const LEVE = (k) => { if (k === AUSFUEHRUNG_BASIS_SCHALTER) throw new Error("illisible"); return BASIS.includes(k); };
 const AUS_VARIANTEN = [...Object.values(VARIANTEN).map(variante), LEVE];
@@ -100,7 +101,7 @@ describe("① pur", () => {
 });
 
 describe("② clé AUS = l'écran de la base du lot", () => {
-  it("le TEXTE de l'écran ne porte que les 3 lignes marquées du lot ; clé absente / « aus » / « AN » / « true » / illisible → AUS", () => {
+  it("le TEXTE de l'écran ne porte que les 3 lignes marquées du lot ; clé absente / « aus » / « AUS » / « » / « AN » / « true » / valeur illisible / lecteur qui lève → AUS", () => {
     for (const k of AUS_VARIANTEN) expect(ausfuehrungBasisAn(k)).toBe(false);
     expect(marken).toBe(3);
     expect(ausfuehrungBasisAn(AUS)).toBe(false);
@@ -111,7 +112,7 @@ describe("② clé AUS = l'écran de la base du lot", () => {
   it("identité : services reçus rendus tels quels, aucune ligne", () => {
     const d = welt([[D_JA()]]).dienste;
     for (const k of [AUS, ...AUS_VARIANTEN]) expect(basisDienste(k, d, { lesen: () => { throw new Error("jamais"); } })).toBe(d);
-    expect(basisZeile(AUS, D_JA(), ["ja", "nein"], { a1: "x" })).toBe("");
+    for (const k of [AUS, ...AUS_VARIANTEN]) expect(basisZeile(k, D_JA(), ["ja", "nein"], { a1: "x" })).toBe("");   // les 3 lignes ajoutées sont inertes : même objet (toBe), "" ; le useState ajouté ne rend rien
   });
   it("arbre, texte et appels identiques ; Ja et Rückgängig reçoivent le MÊME ordre (toBe)", async () => {
     const daten = () => [D_JA(), D_AUSG(), D_FEHLER()];

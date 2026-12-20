@@ -39,7 +39,7 @@ V2MeinZwilling.jsx et MeinZwilling.jsx : 0 ligne.
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-basis-1220.test.jsx` (10) : pur ; AUS = écran rendu clé ABSENTE dans le même processus,
-identique aux variantes « aus », « AN », « true » et à un lecteur qui lève (4 parcours) ; le texte de V2Ausfuehrung.jsx ne porte que 3 lignes marquées (lu, rien écrit) ; identité des services et de l'ordre ; AN : même état / changé / illisible,
+identique aux variantes « aus », « AUS », « », « AN », « true », une valeur illisible et un lecteur qui lève (4 parcours) ; le texte de V2Ausfuehrung.jsx ne porte que 3 lignes marquées (lu, rien écrit) ; identité des services et de l'ordre ; AN : même état / changé / illisible,
 Rückgängig, aucune écriture neuve.
 
 ## Standardwerte
