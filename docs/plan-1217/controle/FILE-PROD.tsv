@@ -608,3 +608,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T17:25Z	reprise/c2-hotfix-h14-1220	97cb936e80	COORD2	C3	CONTROLE-OK	-	concept:v2_variante_neu_1220,concept:v2_verlust_korrektur_1220,concept:v2_zuordnung_bestaetigen_1220	base 890d924aa5 (24 commits)
 2026-12-20T17:30Z	c3/p-innen-ablauf-oeffnen-1220	ad9848aae4	P-INNEN-RELEVE	C3	CONTROLE-OK	-	fix:planspiel_innen_ablauf_oeffnen_1220	base 90dcb61c36 (6 commits)
 2026-12-20T17:37Z	c3/szenarien-knopf-stil-1220	adb0a82ecf	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	fix:v2_szenarien_knopf_stil_1220	base 97cb936e80 (2 commits)
+2026-12-20T17:54Z	reprise/c2-hotfix-h15-1220	712abfbaa3	COORD2	C3	CONTROLE-OK	-	concept:v2_verlagert_1220,fix:planspiel_innen_ablauf_oeffnen_1220,fix:v2_szenarien_knopf_stil_1220	base 97cb936e80 (17 commits)
