@@ -340,3 +340,116 @@ export const INZWISCHEN_TEXT = "Inzwischen geändert — bitte neu laden.";
 export function zweiTabsAn(karte = schalterAn) {
   try { return speicherAn(karte) && karte(ZWEI_TABS_SCHALTER) === true; } catch { return false; }
 }
+
+// ------------------------------------------------------------
+//  LOT concept:v2_dossier_phasen_1220 (n°105, lot 13, compte 3, 20.12.2026) — §14.2 « Cycle de vie » : les 14 nœuds du schéma
+//  (Exercice → … → Clôture ou correction). Le serveur n'en stocke que 3 (zwilling_entscheidungen.phase : gespeichert, entschieden,
+//  verworfen) ; l'état de l'ordre (zwilling_auftraege.status) et les mesures G3 en donnent d'autres ; ce qui ne se déduit pas
+//  (Revalidation, Changement détecté, Nouvelle décision, Partielle, Résultat vérifié, Clôture) est NOTÉ dans un journal append-only
+//  (migration écrite : docs/plan-1217/compte3/besoins/concept-v2-dossier-phasen-1220.sql, BESOIN COORD2). Sans la migration :
+//  le cycle déduit seul, la note répond « nicht gespeichert ». AJOUT seulement : rien de ce qui précède ne change.
+//  Clé AUS : chaque fonction à effet rend { lief: false, grund: "aus" } sans rien appeler ; les fonctions pures ne sont appelées
+//  par aucun écran quand la clé est AUS.
+// ------------------------------------------------------------
+export const PHASEN_SCHALTER = "concept:v2_dossier_phasen_1220";
+export function phasenAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(PHASEN_SCHALTER) === true; } catch { return false; }
+}
+/** Les nœuds du schéma §14.2, dans l'ordre du concept (clé → mot allemand affiché). */
+export const LEBENSZYKLUS = Object.freeze({
+  uebung: "Übung", variante_gespeichert: "Variante gespeichert", vorgeschlagen: "Entscheidung vorgeschlagen",
+  genehmigt: "Genehmigung erteilt", abgelehnt_abgelaufen: "Abgelehnt oder abgelaufen", revalidierung: "Erneute Prüfung",
+  aenderung_erkannt: "Änderung erkannt", neue_entscheidung: "Neue Entscheidung", in_ausfuehrung: "In Ausführung",
+  teilweise: "Teilweise ausgeführt", wiederaufnehmen: "Wiederaufnehmen", ausgefuehrt: "Ausgeführt",
+  geprueft: "Ergebnis geprüft", abgeschlossen: "Abgeschlossen oder korrigiert",
+});
+/** Les flèches du schéma (de → vers). Une note qui n'en suit pas une est refusée (ici ET au serveur). */
+export const UEBERGAENGE = new Map(Object.entries({
+  uebung: ["variante_gespeichert", "abgelehnt_abgelaufen"],
+  variante_gespeichert: ["vorgeschlagen", "abgelehnt_abgelaufen"],
+  vorgeschlagen: ["genehmigt", "abgelehnt_abgelaufen"],
+  genehmigt: ["revalidierung", "in_ausfuehrung"],
+  revalidierung: ["in_ausfuehrung", "aenderung_erkannt"],
+  aenderung_erkannt: ["neue_entscheidung"],
+  neue_entscheidung: ["vorgeschlagen"],
+  in_ausfuehrung: ["teilweise", "wiederaufnehmen", "ausgefuehrt", "aenderung_erkannt"],
+  teilweise: ["wiederaufnehmen", "ausgefuehrt"],
+  wiederaufnehmen: ["in_ausfuehrung", "neue_entscheidung", "abgeschlossen"],
+  ausgefuehrt: ["geprueft", "abgeschlossen"],
+  geprueft: ["abgeschlossen"],
+  abgelehnt_abgelaufen: ["neue_entscheidung"],
+  abgeschlossen: [],
+}).map(([k, v]) => [k, Object.freeze(v)]));
+export const darfUebergehen = (von, nach) => (UEBERGAENGE.get(von) || []).includes(nach);
+/** Statut de l'ordre de la Vernetzung → nœud du cycle (lu par jointure, jamais une copie). */
+const AUS_STATUS = new Map(Object.entries({
+  vorschlag: "vorgeschlagen", wartet_ja: "vorgeschlagen", einspruch_frist: "genehmigt", faellig: "in_ausfuehrung",
+  ausgefuehrt: "ausgefuehrt", fehler: "wiederaufnehmen", abgelehnt: "abgelehnt_abgelaufen", einspruch: "abgelehnt_abgelaufen",
+  verworfen: "abgelehnt_abgelaufen", rueckgaengig: "abgeschlossen",
+}));
+
+/** Ce que les données stockées disent seules (null = « nicht gelesen »). */
+export function phaseAbgeleitet(d, { messungen = null } = {}) {
+  if (!d || typeof d !== "object") return null;
+  if (d.phase === "gespeichert") return "variante_gespeichert";
+  if (d.phase === "verworfen") return "abgelehnt_abgelaufen";
+  if (d.phase !== "entschieden") return null;
+  let p;
+  if (d.effekt === "nichts" || d.effekt === "signal") p = "ausgefuehrt";
+  else p = d.auftrag && typeof d.auftrag === "object" ? AUS_STATUS.get(d.auftrag.status) || null : null;
+  if (p === "ausgefuehrt" && Array.isArray(messungen) && messungen.length) p = "geprueft";
+  return p;
+}
+
+/**
+ * Le nœud courant : la dernière note du journal si elle prolonge ce que les données disent (ou l'égale), sinon le déduit.
+ * @param notiert  [{ phase, am }] du journal (zwilling_entscheidung_phasen_lesen), ou null (non lu / migration absente)
+ * → { phase|null, text, quelle: "notiert" | "abgeleitet" | null, widerspruch: bool }
+ */
+export function lebenszyklus(d, { messungen = null, notiert = null } = {}) {
+  const abg = phaseAbgeleitet(d, { messungen });
+  const liste = Array.isArray(notiert) ? notiert.filter((n) => n && Object.prototype.hasOwnProperty.call(LEBENSZYKLUS, n.phase)) : [];
+  const letzte = liste.length ? liste[liste.length - 1].phase : null;
+  const ok = letzte && (!abg || letzte === abg || darfUebergehen(abg, letzte) || erreichbar(abg, letzte));
+  const phase = ok ? letzte : abg;
+  return { phase, text: phase ? LEBENSZYKLUS[phase] : "nicht gelesen", quelle: phase ? (ok ? "notiert" : "abgeleitet") : null, widerspruch: Boolean(letzte && !ok) };
+}
+/** Le nœud `nach` est-il atteignable depuis `von` en suivant les flèches (sans boucle) ? Parcours en largeur, Map des vus. */
+export function erreichbar(von, nach) {
+  const gesehen = new Set([von]); const offen = [von];
+  while (offen.length) {
+    const x = offen.shift();
+    for (const y of UEBERGAENGE.get(x) || []) { if (y === nach) return true; if (!gesehen.has(y)) { gesehen.add(y); offen.push(y); } }
+  }
+  return false;
+}
+
+/** Note un passage (clé AN). Aucun texte libre : le nœud seul ; le serveur pose qui (auth.uid) et quand. → { lief, grund?, dossier? } */
+export async function phaseNotieren(gespeichert, nach, { rpc, karte, akteur, buero, bueroProfile, messungen = null, notiert = null } = {}) {
+  if (!phasenAn(karte)) return { lief: false, grund: "aus" };
+  if (nichtBuero(akteur, { karte, bueroProfile })) return { ...NICHT_BUERO };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
+  if (!gespeichert || !txt(gespeichert.id)) return { lief: false, grund: "ohne_dossier" };
+  if (!Object.prototype.hasOwnProperty.call(LEBENSZYKLUS, nach)) return { lief: false, grund: "phase_unbekannt" };
+  const jetzt = lebenszyklus(gespeichert, { messungen, notiert }).phase;
+  if (!jetzt || !darfUebergehen(jetzt, nach)) return { lief: false, grund: "nicht_erlaubt", von: jetzt };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  let r;
+  try { r = await rpc("zwilling_entscheidung_phase_notieren", { p_id: gespeichert.id, p_von: jetzt, p_nach: nach }); } catch { r = null; }
+  if (serverFehler(r)) return { lief: false, grund: r && ["42883", "PGRST202"].includes(r.code) ? "nicht_gespeichert" : "server", code: r ? r.code || "" : "" };
+  return { lief: true, dossier: r };
+}
+
+/** Le journal des passages de ces dossiers (clé AN) : → { lief, je: { [id]: [{ phase, am }] } } ; migration absente → je: null. */
+export async function phasenLesen(ids = [], { rpc, karte, akteur, buero, bueroProfile } = {}) {
+  if (!phasenAn(karte)) return { lief: false, grund: "aus" };
+  if (nichtBuero(akteur, { karte, bueroProfile })) return { lief: true, je: {} };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
+  const l = (Array.isArray(ids) ? ids : []).map(txt).filter(Boolean);
+  if (!l.length) return { lief: true, je: {} };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  let r;
+  try { r = await rpc("zwilling_entscheidung_phasen_lesen", { p_ids: l }); } catch { r = null; }
+  if (!r || r.fehler || typeof r !== "object" || Array.isArray(r)) return { lief: false, grund: "server", code: r ? r.code || "" : "", je: null };
+  return { lief: true, je: r };
+}

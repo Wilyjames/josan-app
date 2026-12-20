@@ -99,7 +99,7 @@ describe("A63 — pureté et branchement", () => {
     expect(e).toMatch(/bueroProfile: BUERO_PROFILE/);
     expect((e.match(/buero: dienste\.buero, bueroProfile: dienste\.bueroProfile \}/g) || []).length).toBe(4);
     const v = readFileSync(join(R, "ansicht/ausfuehrung/V2Ausfuehrung.jsx"), "utf8");
-    expect((v.match(/buero: gardeBuero\(karte\), bueroProfile: BUERO_PROFILE \}/g) || []).length).toBe(5);   // 5e : la relecture avant d'agir (concept:v2_ausfuehrung_basis_1220, basis1220.js), gardée de même
+    expect((v.match(/buero: gardeBuero\(karte\), bueroProfile: BUERO_PROFILE \}/g) || []).length).toBe(6);   // 5e : la relecture avant d'agir (concept:v2_ausfuehrung_basis_1220, basis1220.js), gardée de même ; 6e : la lecture du journal du cycle (lot 13 n°105, concept:v2_dossier_phasen_1220), gardée de même
     expect((v.match(/buero: gardeBuero\(karte\) \}/g) || []).length).toBe(0);
   });
 });
