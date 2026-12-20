@@ -8,7 +8,7 @@ import { BaustelleListen, listenAn } from "./listen1220.jsx";   // PS-C6 1220 (f
 import { pfadOder, SPEZIAL_CSS, wochenTage, kwText, zeitraum, liste, gelesen, NICHT_GELESEN, NICHT_GEMESSEN } from "./_spezial.js";
 
 function Menge({ m }) {
-  const zahlTxt = typeof m.menge === "number" && Number.isFinite(m.menge) ? `${m.menge}${m.einheit ? " " + m.einheit : ""}` : NICHT_GEMESSEN;
+  const zahlTxt = typeof m.menge === "number" && Number.isFinite(m.menge) ? `${String(m.menge).replace(".", ",")}${m.einheit ? " " + m.einheit : ""}` : NICHT_GEMESSEN;
   return <li>{m.name || "Material"} · <span className="p3a-leise">{zahlTxt}</span>{m.ausLager ? <span className="p3a-leise"> · Lager</span> : null}</li>;
 }
 
