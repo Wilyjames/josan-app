@@ -26,7 +26,10 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     for (const p of PHASEN) { expect(p.weiter.length).toBeGreaterThan(10); expect(schluesselDerPhase(p.key).length).toBeGreaterThan(0); }
   });
   it("liste exacte : chaque fiche concept-v2-* est une clé du plan et chaque clé du plan a sa fiche (Profil, Rückweg)", () => {
-    const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f)).sort();
+    // ALLUMAGE n°116 (20.12) : une clé concept: HORS v2 porte sa ligne au plan — concept:planspiel_innen_univers_1220 (fea80f5fa8, P-INNEN-UNIVERS) ; liste EXACTE
+    const HORS_V2 = ["concept-planspiel-innen-univers-1220.md"];
+    const fichen = fs.readdirSync(path.join(WURZEL, "docs/schalter")).filter((f) => /^concept-v2-.*\.md$/.test(f) || HORS_V2.includes(f)).sort();
+    for (const f of HORS_V2) expect(fs.existsSync(path.join(WURZEL, "docs/schalter", f)), f).toBe(true);
     // I107 ④ : les clés « Lohn / Projekte : manuell » ont leur fiche, ne sont pas au plan, et portent un mot de paie ou de projet.
     const manuell = MANUELL.map((m) => fiche(m.key).replace("docs/schalter/", ""));
     for (const m of MANUELL) { expect(m.key).toMatch(/lohn|projekt|auftrag|nachtrag|angebot|rechnung/i); expect(fichen, m.key).toContain(fiche(m.key).replace("docs/schalter/", "")); expect(SCHLUESSEL.map((s) => s.key)).not.toContain(m.key); expect(m.warum).toMatch(/manuell/); }

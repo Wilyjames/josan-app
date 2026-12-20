@@ -42,7 +42,7 @@ describe("V2 · PILOT · clé AUS", () => {
     const quelle = fs.readFileSync(path.join(WURZEL, "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8");
     expect(quelle.replace(/\s+/g, " ")).toContain(`export const PAIE_AUSSCHLUSS = ${JSON.stringify(PAIE_AUSSCHLUSS).replace(/","/g, '", "')};`);
     expect(quelle).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
-    const namen = (spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: WURZEL, encoding: "utf8" }).split("\n").filter(Boolean);   // noms, jamais le contenu
+    const namen = (spec) => execFileSync("git", ["ls-files", "--", ...spec], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").filter(Boolean);   // noms, jamais le contenu ; ALLUMAGE n°116 (20.12) : ENOBUFS — tampon 64 Mio (la liste de src dépasse 1 Mio)
     const alle = namen(["src"]); const geprueft = namen(["src", ...PAIE_AUSSCHLUSS]);
     for (const n of ["src/lib/woche.js", "src/modules/lohn"]) { expect(PAIE_NAME.test(n) || PAIE_NAME.test(n + "/x.js"), n).toBe(true); expect(fs.existsSync(path.join(WURZEL, n)), n).toBe(true); }   // il y a bien de la paie sous src/ (existsSync sur des noms connus : la garde de suite tait la paie dans ls-files — COORD 09:16Z (b)) …
     expect(geprueft.filter((f) => PAIE_NAME.test(f))).toEqual([]);              // … et le parcours n'en voit aucune

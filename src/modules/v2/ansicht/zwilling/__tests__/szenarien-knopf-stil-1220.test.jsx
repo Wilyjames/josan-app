@@ -4,7 +4,7 @@
 //      et AN moins la feuille (retirée exactement une fois) = ce même HTML (rien d'autre ne bouge).
 //   ② AN : la feuille posée une fois, les deux questions réelles (.v2z-fragen button) sont dans la même section.
 //   ③ hors copie verrouillée (echte_daten AUS) : la clé ne change rien (la suite pose déjà la feuille).
-//   ④ source : une seule ligne de V2Szenarien complétée + une ligne d'import ; nombre de lignes de V2Zwilling.jsx inchangé.
+//   ④ source : 4 compléments nommés dans V2Zwilling.jsx (2 du fix, 2 de fix:knopf_grund_rest_1220 en prod) ; sans eux, l'octet de 90dcb61c36 ; nombre de lignes = prod.
 //  Monde : lecteurs du banc c2-seul-zwilling-echt-zugang-1219 (rechte standard, appStand inventé), compte chefin.
 // ============================================================
 import { execFileSync } from "node:child_process";
@@ -58,12 +58,22 @@ describe("fix:v2_szenarien_knopf_stil_1220", () => {
     welt({}, false); const ohne = rendern();
     welt({ [K]: "an" }, false); expect(rendern()).toBe(ohne);
   });
-  it("④ source : V2Zwilling.jsx garde son nombre de lignes ; 2 lignes complétées, nommées", () => {
+  it("④ source : V2Zwilling.jsx garde le nombre de lignes de la prod ; 4 compléments NOMMÉS (2 du fix, 2 de fix:knopf_grund_rest_1220), sans eux l'octet de 90dcb61c36", () => {
     const f = "src/modules/v2/ansicht/zwilling/V2Zwilling.jsx";
-    const alt = execFileSync("git", ["show", `90dcb61c36:${f}`], { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n");
-    const neu = fs.readFileSync(path.join(process.cwd(), f), "utf8").split("\n");
-    expect(neu.length).toBe(alt.length);
-    const anders = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
-    expect(anders.map(([a, b]) => a.replace(' import { szenarienKnopfStilAn } from "./szenarienKnopfStil1220.js";   /* fix:v2_szenarien_knopf_stil_1220 (AUS : à l\'octet) */', "").replace("{szenarienKnopfStilAn() ? <style>{V2Z_CSS}</style> : null}", "") === b)).toEqual([true, true]);
+    const alt = execFileSync("git", ["show", `90dcb61c36:${f}`], { encoding: "utf8", maxBuffer: 1 << 26 });
+    const jetzt = fs.readFileSync(path.join(process.cwd(), f), "utf8");
+    // [complément, ligne (1-based) où il est posé, lot] — chacun trouvé EXACTEMENT une fois, sur sa ligne
+    const KOMPLEMENTE = [
+      [' import { szenarienKnopfStilAn } from "./szenarienKnopfStil1220.js";   /* fix:v2_szenarien_knopf_stil_1220 (AUS : à l\'octet) */', 38, "fix:v2_szenarien_knopf_stil_1220"],
+      ["{szenarienKnopfStilAn() ? <style>{V2Z_CSS}</style> : null}", 315, "fix:v2_szenarien_knopf_stil_1220"],
+      ['   import { knopfGrundRest } from "../../../../lib/fixKnopfGrundRest1220.js";   // fix:knopf_grund_rest_1220 (AUS : à l\'octet)', 43, "fix:knopf_grund_rest_1220 (c03e1d33bb, en prod)"],
+      ['title={knopfGrundRest(typeof zuTab !== "function", "Reiter hier nicht verfügbar")} ', 98, "fix:knopf_grund_rest_1220 (c03e1d33bb, en prod)"],
+    ];
+    const zeilen = jetzt.split("\n");
+    expect(zeilen.length).toBe(alt.split("\n").length);
+    for (const [k, z, lot] of KOMPLEMENTE) { expect(jetzt.split(k).length - 1, lot).toBe(1); expect(zeilen[z - 1].includes(k), `${lot} : ligne ${z}`).toBe(true); }
+    const ohne = KOMPLEMENTE.reduce((t, [k]) => t.replace(k, ""), jetzt);
+    expect(ohne).toBe(alt);   // rien d'autre n'a changé : l'octet de 90dcb61c36
+    expect(jetzt.split("\n").filter((l, i) => l !== alt.split("\n")[i]).length).toBe(4);
   });
 });

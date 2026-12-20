@@ -18,12 +18,12 @@ const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund
 const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
-import { _readFromFuerBank } from "src/data/backendFlag.js";
+// (K-R3-B 20.12) scène sans src/data/backendFlag.js : il tire la paie (l.413), refusée par la garde native dd1995abb4 ; la clé passe par schalterLeserSetzen seule (aucun module de l'écran n'importe backendFlag)
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { LageVollAnsicht } from "src/modules/v2/ansicht/lage/V2LageVoll.jsx";
 import { kopieVerdikte, KOPIE_JETZT, KOPIE_STAND } from "src/modules/v2/ansicht/lage/kopie.js";
 const KARTE = { "concept:v2_ecran_lage_1217": "an", "concept:v2_ecran_lage_voll_1218": "an", "concept:v2_ecran_dossier_1217": "an" };
-_readFromFuerBank(KARTE); schalterLeserSetzen(() => KARTE);
+schalterLeserSetzen(() => KARTE);
 const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: true, wirksam: 280.5 }, { nr: 3, gemessen: true, wirksam: 211.5 },
   { nr: 4, gemessen: true, geschaetzt: true, wirksam: 96 }, { nr: 5, gemessen: false }, { nr: 6, gemessen: false }, { nr: 7, gemessen: false }] };
 const EINS = [["a", "2026-12-14", 8, "A", false], ["b", "2026-12-14", 8, "B", true], ["c", "2026-12-15", 8, "A", false], ["d", "2026-12-16", 6, "B", false], ["e", "2026-12-17", 8, "A", true]]

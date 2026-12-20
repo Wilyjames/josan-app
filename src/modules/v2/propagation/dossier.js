@@ -12,6 +12,7 @@
 // ============================================================
 import { minutenEinmal, vereinigung, stundenText } from "../kern/zeit.js";
 import { ereignisNormalisieren, ereignisDef } from "./ereignisse.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 import { auditTerrainAn, dossierZusatz } from "./audit1218.js";   // AUDIT 18.12 : clé concept:v2_audit_terrain_1218, AUS = rien ajouté
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -43,6 +44,17 @@ export function textVorschlaege(ereignisse = []) {
         out.push({ a: a.id, b: b.id, stand: "zu_bestaetigen", grund: "Nur ähnlicher Text — Zuordnung bitte bestätigen" });
     }
   return out;
+}
+
+/** Clé concept:v2_zuordnung_bestaetigen_1220 (§12.2, 16.5) — livrée AUS. AUS : aucun champ ajouté aux dossiers, à l'octet. */
+export const V2_ZUORDNUNG_BESTAETIGEN = "concept:v2_zuordnung_bestaetigen_1220";
+export const zuordnungBestaetigenAn = () => { try { return schalterAn(V2_ZUORDNUNG_BESTAETIGEN) === true; } catch { return false; } };
+
+/** Les propositions « zu_bestaetigen » qui touchent CE dossier (un de ses événements est a ou b). Aucune autre donnée. */
+export function vorschlaegeFuerDossier(dossier, vorschlaege = []) {
+  const ids = new Set(((dossier && dossier.ursachen) || []).map((u) => u.ereignis));
+  return (Array.isArray(vorschlaege) ? vorschlaege : []).filter((v) => v && v.stand === "zu_bestaetigen" && (ids.has(v.a) || ids.has(v.b)))
+    .map((v) => ({ a: v.a, b: v.b, stand: v.stand, grund: v.grund }));
 }
 
 /**
@@ -121,9 +133,11 @@ export function dossiersBilden({ ereignisse = [], zuteilungen = [], segmenteJeEn
       x.segmente.push(...(segmenteJeEngagement[id] || []), ...evs.filter((e) => e.engagementIds.includes(id)).flatMap((e) => e.segmente));
     }
   }
+  const vorschlaege = textVorschlaege(liste);
+  const mitZuordnung = zuordnungBestaetigenAn() ? dossiers.map((d) => ({ ...d, zuBestaetigen: vorschlaegeFuerDossier(d, vorschlaege) })) : dossiers;   // clé AUS : le tableau d'hier, le même
   return {
-    dossiers,
+    dossiers: mitZuordnung,
     jeEngagement: Object.fromEntries([...jeEngagement].map(([id, x]) => [id, { ursachen: [...new Set(x.ursachen)], minuten: minutenEinmal(x.segmente) }])),
-    vorschlaege: textVorschlaege(liste),
+    vorschlaege,
   };
 }
