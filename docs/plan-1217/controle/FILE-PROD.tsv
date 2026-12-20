@@ -517,3 +517,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T08:30Z	reprise/c2-hotfix-innen-1220	91e978dd84	COORD2	C3	CONTROLE-OK	-	concept:planspiel_innen_univers_1220,fix:planspiel_innen_lien_ma_1220	base 769ffb5d03 (5 commits)
 2026-12-20T08:40Z	c3/rouges-train6-1220	3a33ce49ae	K-ROUGES-T6	C3	CONTROLE-OK	-	-	base 604d75f117 (14 commits)
 2026-12-20T08:41Z	c3/p-innen-univers-1220	66d059e3b4	P-INNEN-UNIVERS	C3	CONTROLE-OK	-	-	base ba2871f485 (5 commits)
+2026-12-20T08:52Z	c3/p-innen-univers-1220	66d059e3b4	COORD2	C3	CONTROLE-OK	-	-	base ba2871f485 (5 commits)
+2026-12-20T08:52Z	reprise/c2-hotfix-innen-1220	eec16398e8	COORD2	C3	CONTROLE-OK	-	-	base 91e978dd84 (6 commits)
