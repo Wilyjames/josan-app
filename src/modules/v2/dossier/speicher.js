@@ -550,3 +550,29 @@ export async function mehrereEntscheiden(gespeichert, optionId, { handeln, rpc, 
   const mit = (s) => aus.filter((x) => x.status === s).map((x) => x.id);
   return { lief: true, operationen: aus, erfolgreich: mit("gesendet"), gescheitert: mit("abgelehnt"), ausgesetzt: mit("ausgesetzt"), gespeichert: gespeichertAmServer };
 }
+
+// ---------- LOT 12 (compte 3, 20.12.2026) · concept §16.2 — décision → opération → quantité → preuve économique ----------
+// Clé concept:v2_dossier_statistik_1220 (AUS) : rien n'est appelé, { lief: false, grund: "aus" }. AN : lecture des références
+// stockées (zwilling_entscheidung_bezuege_lesen — migration ÉCRITE SEULEMENT, BESOIN COORD2 : docs/plan-1217/compte3/besoins/
+// concept-v2-dossier-statistik-1220.sql). Tant qu'elle n'est pas posée : 42883 / PGRST202 → { grund: "fehlt" }, l'écran dit
+// « nicht verknüpft ». Aucun montant n'est lu (le serveur ne rend que l'état de la ligne Statistik et du LN).
+export const STATISTIK_SCHALTER = "concept:v2_dossier_statistik_1220";
+export function statistikAn(karte = schalterAn) {
+  try { return speicherAn(karte) && karte(STATISTIK_SCHALTER) === true; } catch { return false; }
+}
+const FEHLT_CODE = new Set(["42883", "PGRST202"]);
+/** Les références des dossiers `ids` → { lief, je: { [id]: [bezug] } } | { lief: false, grund } ; une seule lecture, indexée. */
+export async function bezuegeLesen(ids = [], { rpc, karte, akteur, buero, bueroProfile } = {}) {
+  if (!statistikAn(karte)) return { lief: false, grund: "aus" };
+  if (nichtBuero(akteur, { karte, bueroProfile })) return { lief: true, je: {}, grund: "nicht_buero" };
+  if (ohneRecht(buero)) return { lief: false, grund: "kein_recht" };
+  if (typeof rpc !== "function") return { lief: false, grund: "ohne_rpc" };
+  const l = [...new Set((Array.isArray(ids) ? ids : []).map(txt).filter(Boolean))].slice(0, 200);
+  if (!l.length) return { lief: true, je: {} };
+  let r;
+  try { r = await rpc("zwilling_entscheidung_bezuege_lesen", { p_ids: l }); } catch (e) { r = { fehler: true, code: String((e && e.code) || "") }; }
+  if (!Array.isArray(r)) { const code = r ? String(r.code || "") : ""; return { lief: false, grund: FEHLT_CODE.has(code) ? "fehlt" : "server", code }; }
+  const je = {};
+  for (const x of r) if (x && x.entscheidung_id) (je[x.entscheidung_id] = je[x.entscheidung_id] || []).push(x);
+  return { lief: true, je };
+}

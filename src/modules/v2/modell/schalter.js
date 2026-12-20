@@ -15,3 +15,8 @@ export const v2ModellAn = () => { try { return schalterAn(V2_MODELL) === true; }
  * « nicht gelesen » (le verdict ne peut donc pas être « bereit » sur le domaine projekt). Jamais de valeur par défaut.
  */
 export const modellLesung = ({ von = null } = {}) => ({ auftraege: null, zuordnung: null, positionen: null, abgerufen: null, regeln: null, tag: von || null });
+
+// LOT 21 (compte 3, 20.12.2026) · concept 7.6 — la priorité contractuelle par poste : concept:v2_vertrag_prioritaet_1220, AUS.
+// Fiche docs/schalter/concept-v2-vertrag-prioritaet-1220.md. AUS (absente, ou autre chose que « an ») : null, rien n'est calculé.
+export const V2_VERTRAG_PRIORITAET = "concept:v2_vertrag_prioritaet_1220";
+export const vertragPrioritaetAn = () => { try { return schalterAn(V2_VERTRAG_PRIORITAET) === true; } catch { return false; } };

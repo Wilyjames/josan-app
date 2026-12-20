@@ -5,7 +5,7 @@
 //  à l'écran (PREISQUELLE) — l'app n'a pas de prix pour le renfort ni la location (CONTRAT §0, lot H) : sur données réelles,
 //  rien de ceci n'est montré. Aucune réservation, aucun envoi, aucune écriture : `schreibt: false`. PUR.
 // ============================================================
-import { guenstigsterPlan, planBild, planeVergleichen, chronik, entscheidungsBild, ablehnen } from "../../szenario/krise.js";
+import { guenstigsterPlan, planBild, planeVergleichen, chronik, entscheidungsBild, ablehnen } from "../../szenario/krise.js"; import { euroSatz } from "../../../../lib/format.js";
 import { kriseWelt, OPTIONEN } from "../kriseWelt.js"; import { NAME as OPTION_NAME } from "./sprache.js";   /* fenêtre C lot LANGUE : « Mietwagen V-L erhalten. » */
 
 export const PREISQUELLE = "Beispielpreise aus dem Konzept (Testdaten), keine Preise aus der App";
@@ -107,7 +107,7 @@ const TEXT = {
   entscheidung: () => "P1 unter Bedingungen gewählt: jede Zusage hat eine verantwortliche Stelle und eine Frist; der Rückfall P0 ist erlaubt.",
   bestaetigt: (v, e) => (e.option === "E-A" ? "Zusage von E-A erfasst. Die Bestätigungspflicht ist nur für diesen Posten erfüllt; die anderen Prüfungen bleiben offen." : `${OPTION_NAME[e.option] || e.option} erhalten.`),
   gescheitert: () => "Mietwagen erhalten, Bett C gescheitert: der Teilstand ist sichtbar. Vor einem Rückzug die Stornogebühren des Mietwagens prüfen.",
-  angebot: (v, e) => `Neues Angebot für Bett C: ${e.betrag} € statt ${ANGEBOT.vorher} €. Abweichung und Freigabe werden vor jedem weiteren Schritt gezeigt.`,
+  angebot: (v, e) => `Neues Angebot für Bett C: ${euroSatz(e.betrag)} statt ${euroSatz(ANGEBOT.vorher)}. Abweichung und Freigabe werden vor jedem weiteren Schritt gezeigt.`,
   alle_bestaetigt: () => "Das Team ist bereit. Die Nacht und der Nachweis bleiben zu beobachten: eine Handlung ist noch kein Ergebnis.",
   ergebnis: (v, e, s) => (s.nachweis ? s.nachweis.text : "Nachweis nicht gelesen."),
 };
@@ -172,9 +172,9 @@ export function belastung(id) {
   const r = stresstest(welt, { optionen: opt, plaene: SUCHE, referenz: "P0", vorher }, st);
   const z = Object.fromEntries(r.vergleich.zeilen.map((x) => [x.id, x]));
   let satz = "";
-  if (id === "ea-weg") satz = `A und B zu schützen kostet jetzt ${z.P0.kosten} €; P2 liegt ${z.P2.gegenReferenz >= 0 ? "+" : "−"}${Math.abs(z.P2.gegenReferenz)} € über der neuen Referenz.`;
+  if (id === "ea-weg") satz = `A und B zu schützen kostet jetzt ${euroSatz(z.P0.kosten)}; P2 liegt ${z.P2.gegenReferenz >= 0 ? "+" : "−"}${euroSatz(Math.abs(z.P2.gegenReferenz))} über der neuen Referenz.`;
   if (id === "vl-weg") satz = `P1 und P2 sind nicht mehr anwendbar. V-R bleibt bei B; für C eine andere Fahrt prüfen.`;
-  if (id === "s1-weg") satz = `A und B: ${z.P0.kosten} € für Verstärkungen; mit C, Mietwagen und Bett: ${z.P1.kosten} €.`;
+  if (id === "s1-weg") satz = `A und B: ${euroSatz(z.P0.kosten)} für Verstärkungen; mit C, Mietwagen und Bett: ${euroSatz(z.P1.kosten)}.`;
   if (id === "vr-weg") {
     const x = mitOptionen(welt, opt.filter((o) => o.id !== "E-B"));
     x.fahrzeug.fahrzeuge = x.fahrzeug.fahrzeuge.filter((f) => f.id !== "V-R");

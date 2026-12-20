@@ -3,7 +3,7 @@
 import { chromium } from "playwright";
 const [dir, ...domaenen] = process.argv.slice(2);
 const b = await chromium.launch();
-for (const d of domaenen) for (const z of ["aus", "an"]) for (const w of [1440, 390]) {
+for (const d of domaenen) for (const z of (process.env.CAP_PAAR || "aus,an").split(",")) for (const w of [1440, 390]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
   await p.goto(`file://${dir}/${d}-${z}.html`);
   await p.evaluate(() => document.querySelectorAll("details").forEach((x) => { x.open = true; }));
