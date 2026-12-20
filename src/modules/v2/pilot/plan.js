@@ -219,6 +219,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_abwaegung_rang_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter"]), was: "Eine Reihenfolge der Varianten (Abwägung und Rang)" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de c2-integration
   { key: "concept:v2_zwilling_graphe_1219", phase: "vorbereitung", sieht: PLAN, was: "Karte und Abhängigkeiten als Graph" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de c2-integration
   { key: "concept:v2_zwilling_reel_1219", phase: "vorbereitung", sieht: PLAN, was: "Unternehmen und Karte auf dem echten Plan" },   // I142 : fiche arrivée sur la tête ee81027042 après la base d'I107 (5b7489ad20) ; ligne de c2-integration
+  { key: "concept:v2_profile15_ecran_1220", phase: "vorbereitung", sieht: PLAN, was: "Organisation: die fünfzehn Profile mit den echten Rechten" },
   { key: "concept:v2_kontinuitaet_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Rückkehr, Suche und Für Fachleute im Digitalen Zwilling" },   // K-KONTINUITAET (C3, F38)
   { key: "concept:v2_audit_zwilling_1218", phase: "vorbereitung", sieht: PLAN, was: "Korrekturen Audit 09/10 (Digitaler Zwilling)" },
   { key: "concept:v2_ecran_modi_1218", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling in vier Modi" },
