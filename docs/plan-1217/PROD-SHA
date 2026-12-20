@@ -1,4 +1,5 @@
-eec16398e81308cec9fe597e069071f2a04d65ff
+ca35a877e54ad3a21d81032b01824fcde818ee84
+# date prod 20.12.2026 09:22Z COORD2 : intégration reprise/c2-hotfix-innen-1220 ca35a877e5 = prod eec16398e8 + univers-2 f6157866d4 (17 domaines dessinés) (index-CE0QN7lN.js), smoke 8/8 ; clé déjà AN
 # date prod 20.12.2026 08:58Z COORD2 : intégration reprise/c2-hotfix-innen-1220 eec16398e8 = prod 91e978dd84 + P-INNEN-UNIVERS 66d059e3b4 (Mitarbeiter, Baustelle dessinés) (index-RavYIrYX.js), smoke 8/8 ; clés déjà AN
 # date prod 20.12.2026 08:34Z COORD2 : intégration reprise/c2-hotfix-innen-1220 91e978dd84 = P-INNEN-UNIVERS ba2871f485 + P-INNEN-LIEN-MA 59323ce01e (index-Ca8papBk), smoke 8/8 ; concept:planspiel_innen_univers_1220 + fix:planspiel_innen_lien_ma_1220 AN
 # date prod 20.12.2026 07:36Z COORD2 : P-INNEN-QUELLEN 769ffb5d03 (keine Einträge, index-PUIYrTsn), smoke 8/8 ; clé déjà AN

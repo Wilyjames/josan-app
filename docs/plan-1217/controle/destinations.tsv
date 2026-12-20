@@ -133,3 +133,5 @@ c3/v2-horizont-90-1220	7250eeb3a3	train 7 (PRÊT C3 06:53Z, remplace e30f476ea9 
 c3/train6-classement-1220	b462fd400a	RAPPORT (classement des rouges du train 6, pas de prod) ; suppression de la branche = décision COORD2 (860cfd9b7a)	n°66
 c3/p-innen-univers-2-1220	c9bf80fd1e	HOTFIX PROD (PRÊT C3, n°92, pile sur 66d059e3b4)	n°92
 c3/p-innen-univers-2-1220	f6157866d4	HOTFIX PROD (PRÊT C3, n°92, remplace c9bf80fd1e, contient 66d059e3b4)	n°92
+reprise/c2-hotfix-innen-1220	ca35a877e5	DÉPLOYÉ (hotfix)	n°98
+c3/p-innen-univers-2-1220	f6157866d4	DÉPLOYÉ (dans ca35a877e5)	n°98

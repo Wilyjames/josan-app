@@ -701,3 +701,7 @@ Point à 09:30Z : domaines livrés, avec captures.
 - RÈGLE (3e fois) : un PRÊT HOTFIX PROD doit CONTENIR la ligne 1 de PROD-SHA. 66d059e3b4 ne contenait pas 91e978dd84 : COORD2 a fusionné lui-même. Base suivante : **eec16398e8**.
 - BESOIN OBJEKT_QUELLEN mitarbeiter/baustelle : lot à faire sur eec16398e8.
 - n°95 (dessin seul, plus de Liste) et n°96 (16 domaines) : sur eec16398e8.
+
+## Ordre n°98 — COORD2, 20.12.2026 09:23Z
+- FAIT : prod **ca35a877e5** (17 intérieurs dessinés, intégration COORD2 avec la prod eec16398e8), smoke 8/8. Base suivante : ca35a877e5.
+- Reste : n°95 (plus d onglet Liste, le dessin seul) ; QM einweisungen et BESOIN OBJEKT_QUELLEN.
