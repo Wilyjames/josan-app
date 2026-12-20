@@ -9,6 +9,7 @@
 //   · concept:v2_plan_staende_1220 ET concept:v2_echte_daten_1217 → la carte « Plan in 30 Tagen » (13.1 l. 934).
 //   · concept:v2_horizont_90_1220 ET concept:v2_echte_daten_1217 → la carte « 90 Tage · Spannen und Annahmen » (13.1 l. 935).
 //   · concept:v2_variante_neu_1220 ET concept:v2_echte_daten_1217 → la carte « Variante · ursprünglich und neu berechnet » (13.6).
+//   · concept:v2_vier_daten_basis_1220 ET concept:v2_echte_daten_1217 → la carte « Vier Daten je Fakt » (13.2, lot 16 n°105).
 // ============================================================
 import { createElement } from "react";
 import { wissenAmAn } from "./wissenAm.js";
@@ -25,6 +26,8 @@ import { horizont90An } from "./horizont90.js";
 import { Horizont90Host } from "./Horizont90.jsx";
 import { varianteNeuAn } from "./variante.js";   // lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
 import { VarianteHost } from "./Variante.jsx";
+import { vierDatenAn } from "./vierDaten.js";   // lot 16 n°105 (concept:v2_vier_daten_basis_1220, AUS : null)
+import { VierDatenHost } from "./VierDaten.jsx";
 
 export function wissenAmDazu({ an = wissenAmAn } = {}) {
   try { return an() === true ? createElement(WissenAmHost) : null; } catch { return null; }
@@ -52,4 +55,8 @@ export function horizont90Dazu({ an = horizont90An } = {}) {
 
 export function varianteDazu({ an = varianteNeuAn } = {}) {
   try { return an() === true ? createElement(VarianteHost) : null; } catch { return null; }
+}
+
+export function vierDatenDazu({ an = vierDatenAn } = {}) {
+  try { return an() === true ? createElement(VierDatenHost) : null; } catch { return null; }
 }

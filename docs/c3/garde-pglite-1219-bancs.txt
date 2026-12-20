@@ -1608,6 +1608,7 @@ src/modules/v2/recette/__tests__/r33-recette-pglite.test.js
 src/modules/v2/recette/__tests__/r35-ohne-browser-pglite.test.js
 src/modules/v2/recette/__tests__/r7-staging-szenarien-pglite.test.js
 src/modules/v2/resilienz/__tests__/buero-listen-echt-1219-pglite.test.js
+src/modules/v2/zeit/__tests__/vier-daten-basis-1220-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-1214-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-dok-1214-pglite.test.js
 src/modules/verwaltung/__tests__/autopilot-verw-nk-1214-pglite.test.js
