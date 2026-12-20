@@ -10,7 +10,7 @@
 //          anker, filter (passés à InnenAnsicht : ex. filter { element: "ap.geld" } met en avant bereich:geld).
 // ============================================================
 import InnenAnsicht, { kwText, datumText } from "./InnenAnsicht.jsx";
-import { innenCss } from "./stil.js";
+import { innenCss } from "./stil.js";   import { knopfGrund } from "../../../../../lib/fixKnopfGrund1220.js";   /* fix:knopf_grund_1220 (AUS : à l'octet) */
 
 export { QUARTIER_AUTOPILOT_SCHALTER } from "../../zentrale.js";
 
@@ -87,7 +87,7 @@ export default function ZentraleAnsicht({ zentrale, auswahl = null, onAuswahl, o
       <style>{CSS}</style>
       <div className="pi-rahmen">
         <nav className="pi-leiste" aria-label="Pfad">
-          <button type="button" className="pi-knopf" disabled={!zurueck} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
+          <button type="button" className="pi-knopf" disabled={!zurueck} title={knopfGrund(!zurueck, "Schon auf der obersten Ebene")} aria-disabled={zurueck ? undefined : "true"} onClick={zurueck || undefined}><span aria-hidden="true">←</span> Zurück</button>
           <ol className="pi-pfad">
             {basisPfad.map((p, i) => (
               <li key={`${i}${p.titel}`} style={{ display: "contents" }}>
