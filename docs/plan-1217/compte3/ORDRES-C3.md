@@ -937,3 +937,14 @@ Cadre qui reste (protection des données, pas de l'accès) : branche à part, to
 - ROUGES PRÉEXISTANTS trouvés dans ces voisins (n°131, à corriger) : f47-h4-dossier-ohne-kennung (5), fahrgemeinschaft/erkennung (5), rev-audit-1111-befaehigung-unter-kennung (2), rev-projekte-1111-l6b-probe-team-traegt-die-kennung (1, Projekte : test seulement, clés Projekte restent AUS), pilot-173-174 (1), pilot-kopie-wort (10).
 - Lot 14 (267121c8ca, contient le lot 13) : prochaine ronde. Lot 21 BESOIN source de la priorité contractuelle : question remontée au Chef.
 - Refus sécurité gardes paie (22:23Z) : remonté au Chef.
+
+## n°136 — COORD2 20.12 22:45Z — PLAINTE DU CHEF, PRIORITÉ 1 (capture téléphone : intérieur Kraftstoff, vue profil)
+Le Chef : « C'est quoi cette merde ? C'est un jeu ? Cet intérieur correspond à quelle réalité ? Ça veut dire quoi ? Pourquoi vous me faites des trucs fictifs ? »
+Ce qu'il voit : Kraftstoff, « Profil · 8 », 8 maisons toutes « ✓ », panneau « Einsatzleitung · ✓ im Austausch · Gibt 0 · Bekommt 1 · Meldet 0 », légende « In Ordnung ».
+Constat COORD2 (code prod 3c602da826) : universModell.js#profil + lesen/innen/profil/kern.js : les 8 maisons sont les 8 PROFILS avec lesquels Kraftstoff a des pas dans le CATALOGUE des Abläufe ; Gibt/Bekommt/Meldet = nombre de pas du catalogue (pas d'activité réelle) ; « ✓ / In Ordnung » = seulement n > 0. Rien n'est contrôlé : le ✓ ment.
+ORDRE (sans éteindre de clé, n°130 ; HOTFIX derrière une clé fix AUS, Durchführung de l'intérieur) :
+1. L'intérieur Kraftstoff montre la RÉALITÉ de la KW : Tankanfragen (offen / genehmigt / abgelehnt), Tankbelege (fehlend / verloren / Papierkorb), Fahrzeuge et Tankkarten, avec leur état réel — ce que lesen/innen/kraftstoff.js lit déjà. C'est le quartier principal.
+2. Les liens du catalogue ne sont plus des maisons « ✓ In Ordnung ». S'ils restent : un petit bloc texte « Zusammenarbeit laut Ablauf » avec « X Schritte an <Profil> », sans ✓, sans couleur d'état, ou seulement les échanges RÉELS de la semaine (dieseWoche).
+3. Aucun ✓ / « In Ordnung » sans une vérification réelle derrière. Appliquer la même règle à TOUS les intérieurs « profil » (même adaptateur).
+4. Chaque mot à l'écran compréhensible par le Chef (pas de « Gibt/Bekommt/Meldet » nus).
+PRÊT avec captures téléphone (390 px) avant/après, banc AUS = octet.
