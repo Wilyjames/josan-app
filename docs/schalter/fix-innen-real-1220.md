@@ -2,7 +2,7 @@
 
 **Clé** : `read_from["fix:innen_real_1220"]` = "an". Livrée AUS. Hotfix, ordre COORD2 n°136 (plainte du Chef, capture téléphone : intérieur Kraftstoff, vue profil).
 **Profil** : Leitung (chefin, master) et chaque profil pour son propre intérieur — « Mein Zwilling », Reiter « Planspiel », clic sur un profil (Kraftstoff, Einsatzleitung, …) ; téléphone (390) et bureau.
-**Rückweg** : clé absente, illisible ou différente de "an" → rendu de 3c602da826 à l'octet (banc `src/modules/planspiel1215/host/__tests__/innen-real-1220.test.jsx` : empreintes sha256 de 42 rendus — 3 profils × 7 cartes × Bild/Liste — référence écrite SUR 3c602da826 avant toute ligne de ce lot ; l'adaptateur rend le même objet).
+**Rückweg** : clé absente, illisible ou différente de "an" → rendu de 3c602da826 à l'octet (banc `src/modules/planspiel1215/host/__tests__/innen-real-1220.test.jsx` : l'adaptateur rend le même objet pour tout domaine ; domaines : banc `univers-nur-bild-aus-1220` ; profils : empreintes sha256 de 42 rendus — 3 profils × 7 cartes × Bild/Liste — référence écrite SUR 3c602da826 avant toute ligne de ce lot ; l'adaptateur rend le même objet).
 
 **Pourquoi** : le Chef voyait dans l'intérieur du profil Kraftstoff 8 maisons « ✓ », un panneau « Einsatzleitung · ✓ im Austausch · Gibt 0 · Bekommt 1 · Meldet 0 », légende « In Ordnung ». Ces maisons étaient les profils liés dans le CATALOGUE des Abläufe ; Gibt/Bekommt/Meldet = nombre de pas du catalogue ; ✓ = seulement « n > 0 ». Rien n'était vérifié : le ✓ mentait.
 
@@ -12,6 +12,12 @@
 3. **Aucun ✓ sans vérification** : un ✓ (« In Ordnung ») seulement pour un état lu qui le dit (genehmigt, Beleg geprüft, Rückzahlung erledigt, Fahrzeug verfügbar, Vorgang erledigt). Les écrans du profil sont neutres (« kann geöffnet werden (keine Prüfung) »). La légende ne montre que les états présents.
 4. **Mots** : plus de « Gibt / Bekommt / Meldet / im Austausch » ; quartiers « Tankanfragen, Tankbelege, Papierkorb, Fahrzeuge, Vorgänge dieser Woche, Bildschirme des Profils » ; dates TT.MM.JJJJ.
 5. Tout profil : ses Vorgänge réels de la semaine (laufend / kommend / erledigt, dossiers lus) deviennent des maisons ; un Vorgang de paie n'est jamais montré.
+
+**n°137 — tous les intérieurs de DOMAINE (ordre du Chef 22:47Z)** (inventaire : `docs/plan-1217/compte3/captures-innen-real-1220/INVENTAR.md`) :
+6. Un état « eingereicht » (remis, pas encore contrôlé) n'est plus ✓ : « Offen » avec « …, noch nicht geprüft » (Kraftstoff, Mitarbeiter, Baustelle/Tagesbericht, Berichte/LN, Verwaltung/Dokument, Projekte/Nachtrag). Un statut seul (« aktiv », « laufend », « läuft », « eingestellt ») n'est plus ✓ : « Ohne Zustand ». La Liste, le dessin et la fiche lisent les mêmes objets corrigés.
+7. Kraftstoff (domaine) : l'encadré « Kraftstoff in dieser Woche » en haut du dessin.
+8. Signale : les types de signaux du catalogue sans Meldung ouverte ne sont plus des maisons ; leur nombre est écrit en texte.
+9. Zentrale (« ausgeführt ») et Quartiere (« bereit ») gardent leur ✓ : états lus. Zwilling (relevé du code, sans ✓) et la page Ablauf (le catalogue nommé comme tel) : inchangés.
 
 **Ce que la clé ne fait PAS** : aucune écriture, aucune migration, aucune source nouvelle (les lectures Kraftstoff existent déjà pour l'intérieur du domaine) ; aucun montant (les champs « betrag » sont retirés des maisons du profil), aucun nom de salarié, aucun motif d'absence ; aucun fichier épinglé, styles.js, InnenAnsicht.jsx intacts ; aucune autre clé touchée.
 

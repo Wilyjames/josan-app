@@ -17,6 +17,7 @@ import { PROFIL_INNEN } from "../../lesen/innen/profil/index.js";
 import { lesenInnenKraftstoff as domaeneKraftstoff } from "../../lesen/innen/kraftstoff.js";
 import { universModell } from "../../lesen/innen/ansicht/univers/universModell.js";
 import { UniversSeite } from "../../lesen/innen/ansicht/univers/UniversAnsicht.jsx";
+import { ALLE, PROJEKTE } from "../../lesen/innen/ansicht/univers/__tests__/_nurBildFaelle.js";
 
 const REF = path.join(__dirname, "_innenReal1220Ref.json");
 const SCHREIBEN = process.env.INNEN_REAL_REF === "schreiben";
@@ -97,7 +98,7 @@ describe("AUS : l'adaptateur rend le même objet", () => {
       expect(await innenReal1220("profil", "kraftstoff", M, {}, { an: f, rechte: ["fuel"], heute: HEUTE, lesen: lesen() })).toBe(M);
     }
     const K = { domaene: "kraftstoff", objekte: [] };
-    expect(await innenReal1220("kraftstoff", null, K, {}, { an, rechte: ["fuel"], heute: HEUTE, lesen: lesen() })).toBe(K);
+    for (const f of [() => false, () => "an", () => { throw new Error("x"); }]) expect(await innenReal1220("kraftstoff", null, K, {}, { an: f, rechte: ["fuel"], heute: HEUTE, lesen: lesen() })).toBe(K);
     const V = { verweigert: true };
     expect(await innenReal1220("profil", "kraftstoff", V, {}, { an, rechte: ["fuel"], lesen: lesen() })).toBe(V);
   });
@@ -196,5 +197,54 @@ describe("AN : même règle pour tous les intérieurs de profil", () => {
       expect(M.real1220.zusammenarbeit.some((z) => /lohn/i.test(z.mit))).toBe(false);
       expect(html).not.toMatch(/Lohnbuchhaltung/);
     }
+  });
+});
+
+// n°137 : la même règle pour chaque intérieur de DOMAINE (cas inventés des bancs univers, lecteurs réels)
+describe("AN : tous les intérieurs de domaine", () => {
+  const FALSCH = /eingereicht|\baktiv|laufend|läuft|eingestellt/i;
+  it("aucun ✓ sur un état non vérifié ; aucun type de signal du catalogue sans Meldung ; mêmes objets sinon", async () => {
+    const { innenReal1220 } = await realModul();
+    const gesehen = [];
+    for (const F of [...ALLE, PROJEKTE]) {
+      const I0 = F.lesen(F.voll());
+      const I = await innenReal1220(F.domaene, null, I0, {}, { an, heute: HEUTE });
+      setzen({ [R]: "an" });   // Mitarbeiter, Baustelle : le dessin lit la clé
+      const mo = universModell(I, { domaene: F.domaene, alle: true });
+      if (!mo) continue;
+      gesehen.push(F.domaene);
+      for (const h of mo.gruppen.flatMap((g) => g.alle)) {
+        if (h.ton === "ok") expect(`${F.domaene}:${h.zustandText}`).not.toMatch(FALSCH);
+        if (h.o.art === "signaltyp") expect(h.o.werte.offen).toBeGreaterThan(0);
+      }
+      // la Liste lit les mêmes objets corrigés (objekte en tableau)
+      if (Array.isArray(I.objekte)) for (const o of I.objekte) if (/eingereicht/i.test(String(o.zustandText))) expect(o.zustand).toBe("offen");
+      const html = renderToStaticMarkup(<UniversSeite modell={mo} {...props(I, F.titel)} nurBild onWahl={() => {}} />);
+      if (mo.objekteZahl > 0 && !mo.gruppen.some((g) => g.alle.some((h) => h.ton === "ok"))) expect(html).not.toContain("In Ordnung");
+    }
+    expect(gesehen.length).toBe(ALLE.length + 1);
+  });
+  it("rien à corriger : le même objet (Wochenplan, Zwilling…)", async () => {
+    const { innenReal1220 } = await realModul();
+    for (const d of ["wochenplan", "zwilling", "kommunikation"]) {
+      const F = ALLE.find((x) => x.domaene === d); const I0 = F.lesen(F.voll());
+      expect(await innenReal1220(d, null, I0, {}, { an, heute: HEUTE })).toBe(I0);
+    }
+  });
+  it("domaine Kraftstoff : l'encadré de la semaine, comptes avant correction", async () => {
+    const { innenReal1220 } = await realModul();
+    const F = ALLE.find((x) => x.domaene === "kraftstoff");
+    const I = await innenReal1220("kraftstoff", null, F.lesen(F.voll()), {}, { an, heute: HEUTE });
+    const mo = universModell(I, { domaene: "kraftstoff", alle: true });
+    expect(mo.real.kraftstoff.zeilen[0]).toMatch(/^Tankanfragen: \d+ offen/);
+    expect(mo.real.kraftstoff.zeilen.join(" ")).toContain("Fahrzeuge: nicht gelesen");   // la liste des Fahrzeuge n'est pas passée ici
+  });
+  it("Signale : les types du catalogue sans Meldung sont comptés en texte", async () => {
+    const { innenReal1220 } = await realModul();
+    const F = ALLE.find((x) => x.domaene === "signale");
+    const I = await innenReal1220("signale", null, F.lesen(F.voll()), {}, { an, heute: HEUTE });
+    expect(I.real1220.katalogOhneMeldung).toBeGreaterThan(100);
+    const html = renderToStaticMarkup(<UniversSeite modell={universModell(I, { domaene: "signale", alle: true })} {...props(I, "Signale")} nurBild onWahl={() => {}} />);
+    expect(html).toContain("Signalarten aus dem Katalog ohne offene Meldung");
   });
 });
