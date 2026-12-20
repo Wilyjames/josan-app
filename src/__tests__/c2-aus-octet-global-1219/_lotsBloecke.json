@@ -705,5 +705,21 @@
     "vorher": ""
    }
   ]
+ },
+ {
+  "lot": "K-ROUGES-T6 dossier ohne id (fix:v2_dossier_ohne_id_1220)",
+  "marker": "docs/schalter/fix-v2-dossier-ohne-id-1220.md",
+  "bloecke": [
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "import { grundOhneId } from \"./dossierOhneId1220.js\";   // fix:v2_dossier_ohne_id_1220 (AUS : le texte du moteur, même chaîne)\n",
+    "vorher": ""
+   },
+   {
+    "datei": "src/modules/v2/anschluss/echt.js",
+    "nachher": "grundOhneId(g, a.eingabe.bedarfe, segmentText)",
+    "vorher": "g.text"
+   }
+  ]
  }
 ]
