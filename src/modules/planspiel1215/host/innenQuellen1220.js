@@ -38,6 +38,22 @@ async function ohneLeseFehler(key, wert) {
   try { const m = await import("../../../lib/leseFehler.js"); return m.leseFehlerFuer(key) ? null : wert; } catch { return null; }
 }
 
+
+/** Berlin : le jour AAAA-MM-JJ d'un instant (la même règle que les écrans du bureau). */
+const berlinTag = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+const tagPlus = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+/** La fenêtre du Stand des Tagesberichte : du lundi d'il y a 4 semaines au dimanche de la semaine en cours (35 jours, ≤ 62 : la limite du RPC). */
+export function standFenster(jetzt = new Date()) {
+  const heute = berlinTag(jetzt), wt = new Date(`${heute}T12:00:00Z`).getUTCDay(), seitMontag = (wt + 6) % 7;
+  const montag = tagPlus(heute, -seitMontag);
+  return { von: tagPlus(montag, -28), bis: tagPlus(montag, 6) };
+}
+/** Les sommes par véhicule SEULEMENT : [{ fahrzeug: { id }, summe: { anzahl, km, betrag } }] (jamais la liste des trajets, qui nomme le conducteur). */
+export function fahrtenSummen(zeilen) {
+  if (!Array.isArray(zeilen)) return null;
+  return zeilen.filter(istObj).map((z) => ({ fahrzeug: { id: z.fahrzeug && z.fahrzeug.id }, summe: istObj(z.summe) ? { anzahl: z.summe.anzahl, km: z.summe.km, betrag: z.summe.betrag } : {} }));
+}
+
 /** LE POINT D'ACCROCHE. Clé AUS : jamais consulté. */
 export const JE_QUELLEN_1220 = Object.freeze({
   kraftstoff: Object.freeze({
@@ -52,6 +68,28 @@ export const JE_QUELLEN_1220 = Object.freeze({
       const m = await import("../../kraftstoff/repository.js");
       const f = await m.kraftstoffRepository.fahrzeuge();
       return Array.isArray(f) ? f : null;
+    },
+  }),
+  // P-INNEN-QUELLEN-A : Berichte et Fuhrpark (lecture seule, le droit de l'écran)
+  berichte: Object.freeze({
+    // = tagesberichtRepository.standLesen({ von, bis }) (RPC tagesbericht_stand, QM / Leitung : le serveur refuse les autres) ; seulement avec la vue « berichte »
+    tbStand: async ({ rechte } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("berichte")) return null;
+      const m = await import("../../tagesbericht/repository.js");
+      const r = await m.tagesberichtRepository.standLesen(standFenster());
+      return istObj(r) && !r.fehler && !m.istFehler(r) && Array.isArray(r.personen) ? r : null;
+    },
+  }),
+  fuhrpark: Object.freeze({
+    // = fahrtenJeFahrzeug (logic.js, pur) sur fuhrparkRepository.uebersicht() (fahrzeuge, zuordnungen) et les Anfragen du Leitstand Kraftstoff (comme FahrzeugAkte) ;
+    // ni Mitarbeiter ni Einsätze du Wochenplan ne sont passés : seules les Fahrten d'une Anfrage genehmigt comptent. Une lecture tombée → null.
+    fahrten: async () => {
+      const [F, K, L] = await Promise.all([import("../../fuhrpark/repository.js"), import("../../kraftstoff/repository.js"), import("../../fuhrpark/logic.js")]);
+      const u = await F.fuhrparkRepository.uebersicht();
+      const le = await K.kraftstoffRepository.leitstand();
+      if (!istObj(u) || !Array.isArray(u.fahrzeuge) || !istObj(le) || !Array.isArray(le.anfragen)) return null;
+      if (await ohneLeseFehler(F.FUHRPARK_KEY, true) == null || await ohneLeseFehler(K.FUELREQ_KEY, true) == null) return null;
+      return fahrtenSummen(L.fahrtenJeFahrzeug({ fahrzeuge: u.fahrzeuge, mitarbeiter: [], einsaetze: [], anfragen: le.anfragen, zuordnungen: u.zuordnungen, periode: "woche", ankerIso: null }));
     },
   }),
 });
