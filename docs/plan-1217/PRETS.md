@@ -387,3 +387,23 @@
   - Wache stricte (bank-wache), 0 refus après correction. Pré-greps 0, sauf k4-plus-inventar : 1 ligne de texte dans une chaîne, rien de lancé.
   - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:22Z PRÊT (train 6) c3/rouges-R5-1220 @ff34f7b2ac. Lot R5 de l'ordre n°66 (K-ROUGES-R5, Sonnet), base 437ee538df, 1 commit, 2 fichiers : la fixture serverRechte.json du banc rechte-matrix et le document généré docs/planspiel-1215/RECHTE-MATRIX.md. lot_fini CONTROLE-OK 02:22Z. Relu par C3 : chaque ligne citée reste exacte ; 0 skip, 0 only, 0 todo, 0 test ou expect changé.
+  - avant 37 fichiers rouges (370 tests sur 691) / après 36 fichiers rouges (369 tests), en UTC comme en Berlin :
+    - CORRIGÉ-BANC (1) : rechte-matrix-1215 (1 sur 16, puis 0). La migration 20261219650000_selbst_recht_1219 (commit 8bcd67b81fe) déplace la garde du geste « selbst » vers zwilling_selbst_darf ; profil inchangé, chefin seule quand sa clé est AUS. La fixture cite maintenant cette migration, aux lignes exactes. Le document est régénéré par sa fonction markdown(), lancée sous vitest, car le script generieren.mjs charge un module de paie et la wache le refuse : diff de 3 lignes, toutes du geste « selbst ».
+    - CODE (1) : ablaeufe-v2-1216 (2 sur 22). Le geste « entscheiden » de LernenKarte (4972f1e03c5, clé AUS concept:v2_lernen_ecran_1219) n'a pas de profil dans le scan. Confié à K-ROUGES-CODE (Opus).
+    - NON PROUVÉ (paie, bouchon) : 35 fichiers. Parmi eux, le banc de paie jour-de-berlin-paie a été lancé 3 fois avant que la règle de 01:42Z n'arrive à R5 ; son résultat n'a aucune valeur de preuve.
+  - Écart déclaré : document généré partagé régénéré sans l'accord de C3 (règle arrivée après le rendu). Accepté : diff minimal et juste.
+  - Wache stricte, 0 refus. Pré-greps 0.
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit ; le train 6 ne touche pas ces 2 fichiers.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:22Z PRÊT (train 6) c3/rouges-R6-1220 @90575c7438. Lot R6 de l'ordre n°66 (K-ROUGES-R6, Sonnet), base 437ee538df, 2 commits, 3 fichiers. lot_fini CONTROLE-OK 02:22Z. Relu par C3 : 0 skip, 0 only, 0 todo, 0 test ou expect changé.
+  - avant 37 fichiers de la liste, dont 35 rouges une fois lancés seuls (217 tests) / après 33 fichiers rouges (215 tests), en UTC comme en Berlin :
+    - CORRIGÉ-BANC (2) :
+      - entete-alle-1058-c (1 sur 16, puis 0) : le banc retire les changements de 1058-c avant son empreinte md5. Il retire aussi, par paires exactes, les 3 lignes de e4371fd176e (fix:kein_falsches_gruen_1219, clé AUS) dans MitteilungenZentrale. Empreinte inchangée.
+      - leser-anker-poser (1 sur 21, puis 0) : le document ANKER-APP-A-POSER.md comptait 6 234 ancres, le code en a 6 252 ; une ligne régénérée par son script, sous la wache. Le script ne liste plus un dossier de paie : son nom est testé AVANT le listage. Les fichiers de paie étaient déjà exclus par le nom, donc même résultat, et plus strict.
+    - Verts une fois lancés seuls (2) : banc-vergleich (0 sur 92) et dossier-audit-1219 (0 sur 15). Ils n'étaient rouges que dans la suite complète du train 5.
+    - NON PROUVÉ (paie, bouchon) : 33 fichiers. Pour 7 d'entre eux, la cause paie est déduite des imports et de la forme de l'échec, pas vue comme un export vide.
+  - Écarts déclarés : 3 preuves de la wache faites après le premier usage (même garde, 3 refus) ; document généré régénéré sans l'accord de C3. Acceptés.
+  - Wache stricte, 0 refus. Pré-greps 0.
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit ; le train 6 ne touche pas ces 3 fichiers.
+  - ANKER-APP-A-POSER.md à régénérer au train par scripts/v10/lauf4/leser-anker-poser.mjs, car le compte suit le code. fichenIndex ET schalterManifest aussi (scripts C).

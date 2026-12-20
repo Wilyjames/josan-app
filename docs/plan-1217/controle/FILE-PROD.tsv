@@ -400,3 +400,5 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T02:07Z	c3/rouges-R2-1220	2e84b64f75	K-ROUGES-R2	C3	CONTROLE-OK	-	-	base 437ee538df (1 commits)
 2026-12-20T02:10Z	c3/planspiel-max-ohne-projekte-1220	9cd6658adf	COORD2	C3	CONTROLE-OK	-	fix:planspiel_max_ohne_projekte_1220	base 437ee538df (1 commits)
 2026-12-20T02:14Z	c3/rouges-R7-1220	c8393201b8	K-ROUGES-R7	C3	CONTROLE-OK	-	-	base 437ee538df (3 commits)
+2026-12-20T02:21Z	c3/rouges-R5-1220	ff34f7b2ac	K-ROUGES-R5	C3	CONTROLE-OK	-	-	base 437ee538df (1 commits)
+2026-12-20T02:21Z	c3/rouges-R6-1220	90575c7438	K-ROUGES-R6	C3	CONTROLE-OK	-	-	base 437ee538df (2 commits)

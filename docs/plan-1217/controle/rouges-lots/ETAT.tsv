@@ -4,9 +4,9 @@ R1b	K-ROUGES-R1b (Sonnet, archivé 02:08Z)	FINI, c402a737bb, lot_fini CONTROLE-O
 R2	K-ROUGES-R2 (Sonnet, archivé 02:08Z)	FINI 02:06Z, 2e84b64f75, lot_fini CONTROLE-OK, PRÊT (train 6) ; 52 NON PROUVÉ (bouchon ; environ 15 par fermeture et sujet)	52	52	0	52	0
 R3	K-ROUGES-R3 (Sonnet, archivé 02:05Z)	FINI 02:02Z, bc1bb8b7d6, lot_fini CONTROLE-OK, PRÊT (train 6) ; 1 CORRIGÉ-BANC, 2 CORRIGÉ-ENV partiels (5 tests verts sous streng), 36 NON PROUVÉ (bouchon)	36	37	1	36	0
 R4	K-ROUGES-R4 (Sonnet)	FINI 02:02Z, 1d4ed2686f, lot_fini CONTROLE-OK, PRÊT (train 6) ; 1 CORRIGÉ-BANC, 36 NON PROUVÉ (bouchon)	36	37	1	36	0
-R5	K-ROUGES-R5 (Sonnet)	EN COURS ; 1 banc de paie, non lancé	37	37	0	0	37
-R6	K-ROUGES-R6 (Sonnet)	EN COURS	37	37	0	0	37
+R5	K-ROUGES-R5 (Sonnet)	FINI 02:12Z, ff34f7b2ac, lot_fini CONTROLE-OK, PRÊT (train 6) ; 1 CORRIGÉ-BANC (rechte-matrix), 1 CODE confié à Opus (ablaeufe-v2-1216), 35 NON PROUVÉ (bouchon), dont 1 banc de paie lancé avant la règle, sans valeur de preuve	36	37	1	35	1
+R6	K-ROUGES-R6 (Sonnet)	FINI 02:13Z, 90575c7438, lot_fini CONTROLE-OK, PRÊT (train 6) ; 2 CORRIGÉ-BANC, 2 verts une fois lancés seuls (rouges seulement dans la suite complète), 33 NON PROUVÉ (bouchon)	33	37	4	33	0
 R7	K-ROUGES-R7 (Sonnet)	FINI 02:11Z, c8393201b8, lot_fini CONTROLE-OK, PRÊT (train 6) ; 4 CORRIGÉ-BANC, 1 partiel (vergleich-r11), 1 déjà corrigé au train 6 (ecrans-echt-1218), 1 CODE confié à Opus (sicht-1218), 30 NON PROUVÉ (bouchon) plus vergleich-r11 ; banc de paie non lancé ; 33 rouges sur la branche, 32 après fusion au train 6	32	37	5	31	1
-R8	K-ROUGES-R8 (Sonnet)	EN COURS	37	37	0	0	37
+R8	K-ROUGES-R8 (Sonnet)	RENDU 02:14Z, aucun commit (rien à corriger dans les bancs) ; 36 NON PROUVÉ (bouchon) ; 1 non lancé (chiffres-einsatz-1215 : pré-grep 1 ligne, script du manifeste ; vérification demandée)	37	37	0	36	1
 NON-PROUVE	K-ROUGES-NP (Opus)	EN COURS : 20 traités à 02:07Z (3e1b2d2203) : 11 CORRIGÉ, 1 MIXTE (20 tests corrigés, 3 NON PROUVÉ), 8 NON PROUVÉ ; 1 transféré à K-TRAIN6-FIX ; 4 bancs NON PROUVÉ par la garde bancGarde (décision COORD2)	28	39	11	9	19
-TOTAL	à 02:16Z		362	383	21	231	131
+TOTAL	à 02:22Z		357	383	26	335	22
