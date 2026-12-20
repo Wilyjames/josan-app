@@ -23,8 +23,7 @@ import { dossierSpeichern, dossierLesen, entscheiden, vorpruefen, vorpruefungAn,
 import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
 import { dossierVerlauf } from "./dossierVerlauf.js"; import { wirkungAn } from "./wirkungFelder1220.js"; import { WirkungEingabe, WirkungAnzeige } from "./WirkungFelder1220.jsx";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219 · C3 20.12 : concept:v2_dossier_wirkung_felder_1220 (AUS : rien)
-import { abweichungMehr } from "./abweichung1220.jsx";   // LOT concept:v2_vorpruefung_abweichung_1220 : AUS = l'élément d'avant, tel quel
-import { statistikAn, bezuegeLesen } from "../../dossier/speicher.js"; import { KetteAbschnitt } from "./StatistikKette1220.jsx";   /* LOT 12 (concept:v2_dossier_statistik_1220, §16.2) : AUS = rien lu, rien monté */
+import { abweichungMehr } from "./abweichung1220.jsx"; import { statistikAn, bezuegeLesen } from "../../dossier/speicher.js"; import { KetteAbschnitt } from "./StatistikKette1220.jsx";   /* LOT 12 (concept:v2_dossier_statistik_1220, §16.2) : AUS = rien lu, rien monté */   // LOT concept:v2_vorpruefung_abweichung_1220 : AUS = l'élément d'avant, tel quel
 
 // La feuille de l'écran, posée en <style> avec lui seulement (clé AUS : rien de plus dans le DOM). rem seulement.
 const CSS = ".v2a-form{display:flex;flex-direction:column;gap:.5rem;min-width:0}.v2a-form label{display:flex;flex-direction:column;gap:.25rem;min-width:0}"
@@ -90,14 +89,12 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
   const [meldung, setMeldung] = useState(null);
   const [pruefung, setPruefung] = useState({});   // id → phrase de la pré-vérification
   const [laeuft, setLaeuft] = useState(false);
-  const [befund, setBefund] = useState({});   // id → rendu brut de la pré-vérification (I120b, lu seulement par verlaufBlock)
-  const [kette, setKette] = useState(null);   // LOT 12 (concept:v2_dossier_statistik_1220) : AUS = reste null, rien rendu
+  const [befund, setBefund] = useState({}); const [kette, setKette] = useState(null);   /* LOT 12 (concept:v2_dossier_statistik_1220) : AUS = reste null, rien rendu */   // id → rendu brut de la pré-vérification (I120b, lu seulement par verlaufBlock)
   const wahl = gestenWahl(dienste.gesten());
   const g7 = vorpruefungAn(karte);
   const lesen = async () => {
     const r = await dossierLesen(null, { rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile });
-    setListe(r.lief ? r.dossiers.filter((d) => d && d.phase === "gespeichert") : { fehler: true });
-    if (statistikAn(karte)) { const ent = r.lief ? r.dossiers.filter((d) => d && d.phase === "entschieden").slice(0, 20) : []; setKette({ dossiers: ent, bezuege: await bezuegeLesen(ent.map((d) => d.id), { rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile }) }); }   // LOT 12
+    setListe(r.lief ? r.dossiers.filter((d) => d && d.phase === "gespeichert") : { fehler: true }); if (statistikAn(karte)) { const ent = r.lief ? r.dossiers.filter((d) => d && d.phase === "entschieden").slice(0, 20) : []; setKette({ dossiers: ent, bezuege: await bezuegeLesen(ent.map((d) => d.id), { rpc: dienste.rpc, karte, buero: dienste.buero, bueroProfile: dienste.bueroProfile }) }); }   // LOT 12
   };
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f) => { setLaeuft(true); try { await f(); } finally { setLaeuft(false); } };
@@ -172,8 +169,7 @@ export function EntscheidungAnlegen({ dienste = ECHTE_DIENSTE, karte = undefined
             ))}
           </ZpListe>
         )}
-      </ZpAbschnitt>
-      {kette ? <KetteAbschnitt dossiers={kette.dossiers} bezuege={kette.bezuege} /> : null}
+      </ZpAbschnitt>{kette ? <KetteAbschnitt dossiers={kette.dossiers} bezuege={kette.bezuege} /> : null}
     </ZpKarte>
   );
 }

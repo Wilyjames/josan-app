@@ -98,7 +98,7 @@ export function rechnungenAbgleichen({ rechnungen = [], gutschriften = [], zahlu
 // ------------------------------------------------------------
 //  LOT 12 (compte 3, 20.12.2026) · concept §16.2 « Résultat opérationnel et économique : références entre décision, opération
 //  réalisée, quantité et preuve économique ». PUR, AUCUN import. Appelé seulement derrière concept:v2_dossier_statistik_1220.
-//  Entrée : un dossier stocké (R6) et ses références (`bezuege`, lues par dossier/speicher.js bezuegeLesen ; null = non lues).
+//  Entrée : un dossier stocké (R6) et ses références (`bezuege`, lues par bezuegeLesen du stockage des dossiers ; null = non lues).
 //  AUCUN montant : la quantité est une quantité (une unité monétaire est refusée), la preuve économique est un ÉTAT (ligne
 //  Statistik : statut et « Ergebnis erfasst » oui/non ; Leistungsnachweis : statut). Aucun nom de personne.
 // ------------------------------------------------------------

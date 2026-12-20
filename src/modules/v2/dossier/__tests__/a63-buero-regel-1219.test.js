@@ -97,7 +97,7 @@ describe("A63 — pureté et branchement", () => {
   it("les deux écrans passent la liste du bureau à chaque appel gardé", () => {
     const e = readFileSync(join(R, "ansicht/entscheidung/EntscheidungAnlegen.jsx"), "utf8");
     expect(e).toMatch(/bueroProfile: BUERO_PROFILE/);
-    expect((e.match(/buero: dienste\.buero, bueroProfile: dienste\.bueroProfile \}/g) || []).length).toBe(4);
+    expect((e.match(/buero: dienste\.buero, bueroProfile: dienste\.bueroProfile \}/g) || []).length).toBe(5);   // + LOT 12 (concept:v2_dossier_statistik_1220, 20.12) : bezuegeLesen, cinquième appel gardé, avec la liste du bureau
     const v = readFileSync(join(R, "ansicht/ausfuehrung/V2Ausfuehrung.jsx"), "utf8");
     expect((v.match(/buero: gardeBuero\(karte\), bueroProfile: BUERO_PROFILE \}/g) || []).length).toBe(5);   // 5e : la relecture avant d'agir (concept:v2_ausfuehrung_basis_1220, basis1220.js), gardée de même
     expect((v.match(/buero: gardeBuero\(karte\) \}/g) || []).length).toBe(0);
