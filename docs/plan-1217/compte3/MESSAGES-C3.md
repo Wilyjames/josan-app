@@ -4742,3 +4742,8 @@ Restent ouvertes, non concernées : 16.7, 19.2, 18.6 et 19.1.
 ### C3 22:36Z — rouges Leitstand (n°131) : NON PROUVÉS par la garde de paie
 K-ROUGES-LEITSTAND, sur d8742681d1, en UTC = Berlin : les 54 rouges des 12 fichiers Leitstand ont UNE cause, le bouchon vite de la garde de paie (be5b6b196f1). Il remplace par une fonction vide la fonction de semaine du fichier de paie de la semaine, d'où « alle is not iterable » (51) et « is not a function » (3). Aucun correctif côté Leitstand ne tient sans toucher ce fichier de paie ou la garde. sicht-1218 « > 5 » : il compte des fichiers que la garde cache (2c01fd6ff6) ; le corriger demande de toucher la garde.
 → Ces 13 rejoignent la demande au Chef en tête de ce fichier (approbation dans une session), et la proposition devient (5) : laisser le vrai fichier de semaine se charger sous vitest, puis rejouer les 12 fichiers en UTC et en Berlin. Rien n'a été contourné. ETAT : 79 au total, dont 77 NON PROUVÉS et 2 à traiter.
+
+### C3 22:37Z — DÉCISIONS DU CHEF (22:37Z, ses mots)
+- Lot 21, concept:v2_vertrag_prioritaet_1220, priorité contractuelle par poste : « Ça vient du contrat. » La priorité est lue dans les données du contrat, jamais saisie à la main par le bureau. Un complément du lot 21 suit : champ du contrat, migration à poser par COORD2, puis lecture.
+- Lot 17, concept:v2_sicht_audit_1220, journal des lectures : durée de conservation de 2 MOIS. Un complément du lot 17 suit : purge des entrées de plus de 2 mois, dans la migration, prouvée par un banc.
+Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branches complétées.
