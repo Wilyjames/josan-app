@@ -98,6 +98,10 @@ function ohne1058c(rel, s) {
     s = s.replace(/ const bandAn = !imTeam && enteteVueAn\("msgs"\);[^\n]*/, "");
     s = s.replace("{!imTeam && !bandAn && <ModulKopf", "{!imTeam && <ModulKopf");
     s = s.replace('{bandAn ? null : <ModulBereiche anker="mitteilungen"', '<ModulBereiche anker="mitteilungen"').replace("onWahl={setBereich} />}", "onWahl={setBereich} />");
+    // fix:kein_falsches_gruen_1219 (e4371fd176e, lot A, AUS) : « lecture tombée ≠ zéro » dans Mitteilungen — pas de 1058-c : retiré aussi (paires exactes, les 3 lignes d'e4371fd176e).
+    s = s.replace("import { tt } from \"../../../i18n.js\"; import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\";", () => "import { tt } from \"../../../i18n.js\";");
+    s = s.replace("  const teilGelesen = keinFalschesGruenAn() && schlange.ungelesen.length > 0; const gesamtText = teilGelesen ? (zahlen.gesamt ? `mind. ${zahlen.gesamt}` : \"nicht gelesen\") : zahlen.gesamt;   /* fix:kein_falsches_gruen_1219 : une source non lue → le compte n'est pas « 0 » */ const chips = [{ id: \"alle\", label: \"Alle\", n: gesamtText }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]", () => "  const chips = [{ id: \"alle\", label: \"Alle\", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]");
+    s = s.replace("        kennzahl={{ wert: gesamtText, label: zahlen.gesamt === 1 && !teilGelesen ? \"wartet\" : \"warten\" }} />}", () => "        kennzahl={{ wert: zahlen.gesamt, label: zahlen.gesamt === 1 ? \"wartet\" : \"warten\" }} />}");
   }
   return s;
 }
