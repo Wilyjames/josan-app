@@ -9,12 +9,12 @@
 
 ## Ce que fait la clé AN
 
-- Domaines dessinés : `UNIVERS_DOMAENEN` (kraftstoff, mitarbeiter, baustelle ; lot 2 : fuhrpark, material, unterkunft, fahrgemeinschaft, antraege). Les autres : la vue d'hier. Vide : « Keine Einträge. » quand les sources d'où viennent les maisons (`universModell.js#BILD_QUELLEN`) sont lues.
+- Domaines dessinés : `UNIVERS_DOMAENEN` (les 18 : kraftstoff, mitarbeiter, baustelle, fuhrpark, material, unterkunft, fahrgemeinschaft, antraege, finanzen, berichte, projekte, qm, verwaltung, kommunikation, signale, zwilling, wochenplan, profil). Les autres : la vue d'hier. Vide : « Keine Einträge. » quand les sources d'où viennent les maisons (`universModell.js#BILD_QUELLEN`) sont lues.
 - L'intérieur s'ouvre sur l'onglet **Bild** : même barre (Zurück, fil « Stadt › … », KW), un dessin en nuit ps1215 (bâtiments isométriques, sol en losange, rues, couleurs de la ville) : l'élément au centre avec son Stand ; autour, un quartier par sorte d'objet lu (Tankanfrage, Tankbeleg, Rückzahlung, Papierkorb, Fahrzeug), une maison par objet, toit à la couleur de son état + icône (✓ ◷ ! ·) ; les Abläufe en cours = tours ; les Signale actifs = balises. Au plus 12 maisons par quartier, puis « +n weitere » (ouvre la Liste).
 - Clic (ou Entrée) sur une maison : la fiche = la carte de la Liste (copie conforme `univers/karte.jsx`, prouvée à l'octet : mêmes valeurs, mêmes liens) ; un lien ouvre l'intérieur suivant dans le même fil (ex. Fahrzeug → Fuhrpark). Un Ablauf : « Ablauf öffnen » si la clé des Abläufe le permet.
 - Vide : « Keine Einträge. » au centre. Source des objets non lue : « Objekte: nicht gelesen. ». Rien n'est inventé.
 - Onglet **Liste** : la vue d'hier, montée telle quelle.
-- Montants : le dessin n'en montre aucun ; la fiche montre ce que la Liste montre déjà (Rückzahlung seulement pour les profils de la vue fuel, décision n°90). Aucune donnée de paie lue ni dessinée.
+- Montants : le dessin n'en montre aucun ; la fiche montre ce que la Liste montre déjà (Rückzahlung seulement pour les profils de la vue fuel, décision n°90). Aucune donnée de paie lue ni dessinée. Profil : le dessin ne lit que `austausch` et `schirme`, jamais `arbeit` ni la partie de paie ; un écran ou un profil de paie (`istPaieView`) n'a pas de maison.
 
 ## Empfehlung
 

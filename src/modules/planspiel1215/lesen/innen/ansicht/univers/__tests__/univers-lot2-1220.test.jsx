@@ -12,9 +12,13 @@ import { universModell, zustandWort, OBJEKTE_NG, BILD_QUELLEN } from "../univers
 import { universHuelle } from "../UniversAnsicht.jsx";
 import { Karte } from "../karte.jsx";
 import { FAELLE } from "./_faelle2.js";
+import { PROFIL_INNEN } from "../../../profil/index.js";
+import { PAIE_VIEWS } from "../../../../../../../lib/hotfixTexte1214.js";
 
 afterEach(() => schalterLeserSetzen(null));
 const karte = (m) => schalterLeserSetzen(() => m);
+const V = (F) => F.Ansicht || InnenAnsicht;   // la vue d'hier du domaine (spéciale pour Wochenplan et Profil)
+const objekteVon = (I, d) => { const M = universModell(I, { domaene: d }); return M ? M.gruppen.flatMap((g) => g.objekte.map((x) => x.o)) : null; };
 const props = (innen, titel) => ({ innen, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel }], onZiel: () => {}, onZurueck: () => {}, nacht: true, thema: "dunkel", aktionen: null });
 const html = (C, p) => renderToStaticMarkup(<C {...p} />);
 const svg = (s, cls) => { const i = s.indexOf(`class="${cls}"`); return i < 0 ? "" : s.slice(i, s.indexOf("</svg>", i)); };
@@ -22,10 +26,13 @@ const labels = (t) => [...t.matchAll(/<g role="button" tabindex="0" aria-label="
 
 describe("la table des domaines dessinés", () => {
   it("liste exacte des domaines et de leurs sources dessinées", () => {
-    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege"]);
+    expect(UNIVERS_DOMAENEN).toEqual(["kraftstoff", "mitarbeiter", "baustelle", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "antraege", "finanzen", "berichte", "projekte", "qm", "verwaltung", "kommunikation", "signale", "zwilling", "wochenplan", "profil"]);
     expect(BILD_QUELLEN).toEqual({
       mitarbeiter: ["tankanfragen", "antraege"], baustelle: ["schichten", "unterkunft", "tagesberichte", "ln"],
       fuhrpark: ["uebersicht"], material: ["uebersicht"], unterkunft: ["unterkuenfte"], fahrgemeinschaft: ["fahrgemeinschaften", "vorschlaege", "probleme"], antraege: ["antraege"],
+      finanzen: ["rechnreg"], berichte: ["tbStand", "weeks"], projekte: ["projekte", "nachtraege"], qm: ["nichtkonformitaeten", "auditmappen", "schulungen", "einweisungen", "unfaelle"],
+      verwaltung: ["verwaltung", "mitarbeiter"], kommunikation: ["nachrichten", "faeden"], signale: ["karte", "meldungen"],
+      zwilling: ["profilNamen"], wochenplan: ["weeks", "sperren"], profil: ["dossiers", "schirme"],
     });
     expect(FAELLE.map((f) => f.domaene)).toEqual(UNIVERS_DOMAENEN.slice(3));
   });
@@ -35,16 +42,15 @@ for (const F of FAELLE) {
   describe(`${F.titel} dessiné`, () => {
     const I = F.lesen(F.voll());
     it("le lecteur réel rend des objets (données de la forme prod)", () => {
-      expect(Array.isArray(I.objekte)).toBe(true);
-      expect(I.objekte.length).toBeGreaterThan(2);
+      expect(objekteVon(I, F.domaene).length).toBeGreaterThan(2);
       expect(I.verweigert).not.toBe(true);
     });
     it("AUS (absente, « aus », autre, lecteur qui tombe) : InnenAnsicht elle-même, même HTML", async () => {
-      karte({}); const ref = html(InnenAnsicht, props(I, F.titel));
+      karte({}); const ref = html(V(F), props(I, F.titel));
       for (const m of [{}, { [UNIVERS_SCHALTER]: "aus" }, { [UNIVERS_SCHALTER]: "ein" }, null]) {
         if (m === null) schalterLeserSetzen(() => { throw new Error("x"); }); else karte(m);
         const A = await ansichtFuer(F.domaene);
-        expect(A).toBe(InnenAnsicht);
+        expect(A).toBe(V(F));
         expect(html(A, props(I, F.titel))).toBe(ref);
       }
     });
@@ -52,32 +58,37 @@ for (const F of FAELLE) {
       karte({ [UNIVERS_SCHALTER]: "an" });
       expect(universFuer(F.domaene)).toBe(true);
       const A = await ansichtFuer(F.domaene);
-      expect(A.liste).toBe(InnenAnsicht);
+      expect(A.liste).toBe(V(F));
       const s = html(A, props(I, F.titel));
       const M = universModell(I, { domaene: F.domaene });
       const gezeigt = M.gruppen.flatMap((g) => g.objekte.map((x) => x.o));
-      expect(gezeigt.length).toBe(Math.min(I.objekte.length, gezeigt.length));
-      for (const o of gezeigt) expect(I.objekte.includes(o)).toBe(true);
-      expect(M.objekteZahl).toBe(I.objekte.length);
+      expect(gezeigt.length).toBe(M.gruppen.reduce((n, g) => n + Math.min(g.anzahl, 12), 0));   // 12 maisons au plus par sorte
+      if (Array.isArray(I.objekte)) { for (const o of gezeigt) expect(I.objekte.includes(o)).toBe(true); expect(M.objekteZahl).toBe(I.objekte.length); }
       const erwartet = gezeigt.map((o) => `${o.titel} · ${zustandWort(o)}`).sort();
       const b = labels(svg(s, "pu-breit"));
-      expect(b.filter((l) => !/^(Signal|Ablauf): /.test(l)).sort()).toEqual(erwartet);
+      const mehr = M.gruppen.filter((g) => g.mehr > 0).map((g) => `${g.titel}: ${g.mehr} weitere in der Liste`).sort();
+      expect(b.filter((l) => / weitere in der Liste$/.test(l)).sort()).toEqual(mehr);   // « +n weitere » : un bouton par sorte de plus de 12 (ouvre la Liste)
+      expect(b.filter((l) => !/^(Signal|Ablauf): /.test(l) && !/ weitere in der Liste$/.test(l)).sort()).toEqual(erwartet);
       expect(labels(svg(s, "pu-schmal"))).toEqual(b);
       expect(svg(s, "pu-breit")).not.toMatch(/€/);
     });
     it("vide, source lue → « Keine Einträge. » au centre ; source non lue → « Objekte: nicht gelesen. » ; aucune maison", () => {
+      if (!F.ungelesen) return;   // objets venus d'un catalogue (Signalarten, relevé du Zwilling) : jamais vides
+      if (F.leer) {
       const L = F.lesen(F.leer());
-      expect(L.objekte).toEqual([]);
-      const a = svg(html(universHuelle(InnenAnsicht, F.domaene), props(L, F.titel)), "pu-breit");
+      expect(objekteVon(L, F.domaene)).toEqual([]);
+      const a = svg(html(universHuelle(V(F), F.domaene), props(L, F.titel)), "pu-breit");
       expect(a).toContain('role="status">Keine Einträge.</text>');
       expect(labels(a).filter((l) => !/^(Signal|Ablauf): /.test(l))).toEqual([]);
+      }
       const U = F.lesen(F.ungelesen());
-      expect(U.objekte).toEqual([]);
-      const u = svg(html(universHuelle(InnenAnsicht, F.domaene), props(U, F.titel)), "pu-breit");
+      expect(objekteVon(U, F.domaene)).toEqual([]);
+      const u = svg(html(universHuelle(V(F), F.domaene), props(U, F.titel)), "pu-breit");
       expect(u).toContain(`role="status">${OBJEKTE_NG}</text>`);
       expect(u).not.toContain("Keine Einträge.");
     });
-    it("fiche = la carte de la Liste à l'octet, pour chaque objet dessiné", () => {
+    it("fiche = la carte de la Liste à l'octet, pour chaque objet dessiné (vue générique ; Profil : pas de carte dans sa Liste)", () => {
+      if (!Array.isArray(I.objekte)) return;
       karte({});
       const liste = html(InnenAnsicht, props(I, F.titel));
       const karten = [...liste.matchAll(/<article class="pi-karte"[\s\S]*?<\/article>/g)].map((m) => m[0]);
@@ -91,10 +102,23 @@ for (const F of FAELLE) {
       }
     });
     it("onglet Liste = le rendu d'avant, tel quel", () => {
-      karte({}); const ref = html(InnenAnsicht, props(I, F.titel));
+      karte({}); const ref = html(V(F), props(I, F.titel));
       karte({ [UNIVERS_SCHALTER]: "an" });
-      const s = html(universHuelle(InnenAnsicht, F.domaene, { start: "liste" }), props(I, F.titel));
+      const s = html(universHuelle(V(F), F.domaene, { start: "liste" }), props(I, F.titel));
       expect(s.slice(s.indexOf("</div>", s.indexOf('class="pu-reiter"')) + 6)).toBe(`${ref}</div>`);
     });
   });
 }
+
+describe("Profil : le dessin ne lit ni la partie de paie ni « arbeit »", () => {
+  it("un écran ou un profil de paie n'a pas de maison ; « arbeit » n'est jamais lu", () => {
+    const I = PROFIL_INNEN.einsatzleiter({ dossiers: { ketten: [] }, schalter: {}, ansichtenVon: () => ["plan", ...PAIE_VIEWS] }, { kw: "2026-W51", heute: "2026-12-18", profil: "chefin" });
+    const piege = { ...I, objekte: { ...I.objekte, austausch: [...(I.objekte.austausch || []), ...PAIE_VIEWS.map((v) => ({ mit: v, name: "X", gibt: 1, bekommt: 1, meldet: 1 }))],
+      arbeit: [{ ketteId: "k", ablauf: "FALLE", schritt: "FALLE", frist: "2026-12-18" }] } };
+    const M = universModell(piege, { domaene: "profil" });
+    const ids = M.gruppen.flatMap((g) => g.objekte.map((x) => x.id));
+    expect(ids).toContain("schirm:plan");
+    for (const v of PAIE_VIEWS) { expect(ids).not.toContain(`schirm:${v}`); expect(ids).not.toContain(`austausch:${v}`); }
+    expect(JSON.stringify(M.gruppen.map((g) => g.objekte.map((x) => x.o)))).not.toContain("FALLE");
+  });
+});

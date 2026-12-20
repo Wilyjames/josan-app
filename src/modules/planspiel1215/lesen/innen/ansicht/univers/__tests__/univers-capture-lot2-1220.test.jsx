@@ -27,8 +27,8 @@ for (const F of FAELLE) {
   const p = { innen: I, pfad: [{ titel: "Stadt", ziel: "stadt" }, { titel: "Nord" }, { titel: F.titel }], onZiel: () => {}, onZurueck: () => {}, nacht: true, thema: "dunkel" };
   const haeuser = quartiere(universModell(I, { domaene: F.domaene })).reduce((s, q) => s + q.haeuser.length + (q.mehr > 0 ? 1 : 0), 0);
   const fall = {
-    bild: renderToStaticMarkup(React.createElement(universHuelle(InnenAnsicht, F.domaene), p)),
-    liste: renderToStaticMarkup(React.createElement(universHuelle(InnenAnsicht, F.domaene, { start: "liste" }), p)),
+    bild: renderToStaticMarkup(React.createElement(universHuelle(F.Ansicht || InnenAnsicht, F.domaene), p)),
+    liste: renderToStaticMarkup(React.createElement(universHuelle(F.Ansicht || InnenAnsicht, F.domaene, { start: "liste" }), p)),
   };
   describe(`capture ${F.titel} (390 et 1440)`, () => {
     for (const breite of [390, 1440]) {
