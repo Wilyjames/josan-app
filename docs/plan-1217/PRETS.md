@@ -1052,3 +1052,37 @@
     - un coût d'annulation (DÉCISION CHEF sur le prix) ;
     - les réservations et conditions d'annulation du Fuhrpark.
   - DÉCLARATION de la fenêtre : une ligne de commentaire d'un fichier non paie a été affichée sans masque ; elle citait 2 noms de statut qui portent le mot de la paie. Aucun fichier de paie n'a été ouvert.
+
+- C3 06:00Z PRÊT (train 7) c3/train7-registres-1220 @f2a04a24a3 (K-TRAIN-6b). Corrections inter-lots du train 6 ; base prod fde5da020d.
+  - Registres :
+    - zeit +6 cibles sur 4 fichiers ;
+    - lot6 +3 ;
+    - LAUF_LESER : 29 noms (+GesamtFrisch.jsx, +le module folgewoche, +assistentDeckung1220.js) ;
+    - fusion de b3d339f1f4 ;
+    - plan.js : 4 lignes (fuenf_fragen, phase pilot, LEITUNG ; distinkt_klick, reserve_soll et gewinn_marginal, phase vorbereitung, LEITUNG), chacune après son hôte. Cela lève la RÉSERVE 7 : les 30 clés concept nouvelles du train 6 ont toutes leur ligne plan.js (vérifié par C3).
+    - pilot-173-174 : le saut de la phase pilot passe de 11 à 12, compte exact commenté.
+  - Bancs sous bank-wache, UTC et Berlin, 0 refus :
+    - zeit 34/34, lot6 10/10, pilot-1218 17/17, pilot-profil 27/27, pilot-ecran 21/21, c2-cles-2bis 198/198, moteurs-1216-tete 83/83, audit54 19/19, population 46/46 et 12 autres verts ;
+    - pilot-173-174 16/17 : le test « par profil » dépend de concept:v2_kataloge_vergleich_1220 (RÉSERVE 6) ; il est corrigé par bea44b70e4, contenu dans 4d449ae8b3 : à prouver à l'assemblage du train 7 ;
+    - pilot-kopie-wort 10/100 et echt-r44-exposition 1/8 : identiques à la base 437ee538df, NON PROUVÉ.
+    - Contre-épreuve faite : un importeur inventé rougit zeit et lot6.
+  - Contrôles :
+    - lot_fini CONTROLE-OK (base fde5da020d, 5 commits) ;
+    - 0 nom de paie, 0 épinglé, 0 écriture de fichier.
+  - Conflits à unir au train 7 :
+    - plan.js, ajouts en fin de liste, avec 4888a6e47f, 9030746539 et 1b2779b14c ;
+    - sicht.js avec 7e167862fe et ee599cc2d3.
+- C3 06:00Z PRÊT (train 7) c3/rouges-hors-liste-hotes-1220 @ee599cc2d3 (K-HORS-LISTE (2)). Base 4ed9a7914c, qui fusionne 2 têtes du train 6 (35613923d9 et 6011923586).
+  - Correction du CODE, règle REPLI :
+    - QuellenBand.jsx revient de 110 à 106 lignes ;
+    - SignalMarken.jsx revient de 83 à 72 lignes, en gardant les 2 changements de 7e167862fe, fusionné sans réécriture (2184 jetons = 2184, AST normalisé identique) ;
+    - schalter-reinheit : pathspec corrigée (f5775b6eaa).
+  - Rouges passés au vert, en UTC et Berlin, 0 refus : zufuhr-a61 5/5, maxalter-band 4/4, app-tor-a61 5/5, bestaetigung-version-marken 6/6. dossier-akte-1220 10/10.
+  - Reste rouge (base) :
+    - sicht-1218 17/19, inchangé à 437ee538df et à 7e167862fe (un lecteur de la base hors liste, et le test de paie) ;
+    - schalter-reinheit 1/9 : NON PROUVÉ (garde de la suite).
+  - À FAIRE AU TRAIN 7 : régénérer _montagesFremd.js. montages-c2-1219 est à 8/8 en UTC et Berlin, prouvé en worktree jetable avec le fichier régénéré. Sur la branche seule, il reste à 7/8, car aucun fichier généré n'est commité.
+  - Contrôles :
+    - lot_fini CONTROLE-OK ;
+    - 0 nom de paie, 0 épinglé, 0 select, px ou lookbehind ;
+    - conflit sicht.js avec fde5da020d et f2a04a24a3, à unir au train 7.
