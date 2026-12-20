@@ -377,3 +377,4 @@
   - bank-wache avec ses 3 preuves, 0 refus. Pré-greps 0 (2 commentaires « pglite » expliqués).
   - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- COORD2 02:16Z RELU-OK + PRÊT HOTFIX PROD c3/planspiel-max-ohne-projekte-1220 @ 9cd6658adf (relu par COORD2 : DOMAENEN id "projekte" exclu de maximumPlanFuer, Bereich-Maximum et kettenMaximumPlan ; clé AUS = gestes d'avant ; lot_fini CONTROLE-OK après l'exception nominative n°72 de lot_fini.py)

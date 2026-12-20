@@ -31,6 +31,7 @@ EPINGLES = ["App.jsx", "AssistentFrage", "ZwillingModulBand", "MeinZwilling.jsx"
 EXCL = [":(exclude,icase,glob)**/*lohn*", ":(exclude,icase,glob)**/*lohn*/**", ":(exclude,icase,glob)**/lohn*", ":(exclude,icase,glob)**/lohn*/**", ":(exclude)src/modules/lohn",
         ":!src/lib/woche.js", ":(exclude,glob)**/AbwesenheitenView.jsx", ":(exclude,glob)**/vertretungQuelle.js",
         ":(exclude,glob)**/lohnPruefung.js", ":(exclude,glob)**/maLohnSicht.js"]
+PROTEGE_PROJEKTE = {"fix:planspiel_max_ohne_projekte_1220"}  # exception nominative, COORD2 n°72
 INTERDITES = re.compile(r"lohn|paie|projekte|dokumente:blob|kv\.spiegel_fehler_alarm|fix:ma_suche_ersatz_1218"
                         r"|tagesbericht:(datenschutz|aufbewahrung_loeschen)|netz:(testmodus_1201|qe_saisie_1202)"
                         r"|fix:projekte_kein_falsches_gruen_1219", re.I)
@@ -142,6 +143,8 @@ def controle(branche, sha, fenetre, compte, cles_annoncees):
                 fiches.add((t[2:].split() or [""])[0].strip("`"))
     sans_fiche = [c for c in sorted(cles) if c not in fiches]
     for c in sorted(cles):
+        if c in PROTEGE_PROJEKTE:  # n°72 : clé qui PROTÈGE Projekte (Maximum sans Projekte), pas une clé Projekte
+            continue
         if INTERDITES.search(c) and re.search(re.escape(c) + r".{0,40}['\"]an['\"]", diff):
             refus.append(f"clé interdite mise à an : {c}")
     if sans_fiche:

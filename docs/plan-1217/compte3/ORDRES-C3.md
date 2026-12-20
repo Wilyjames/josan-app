@@ -535,3 +535,9 @@ Lots de code (c) — lancer tout de suite, Sonnet, base prod 437ee538df, clé AU
 - **PS-C5** QM : auditmappen, schulungen, einweisungen, unfaelle.
 - **PS-C6** listes à plat des intérieurs Baustelle / Mitarbeiter / Berichte / Wochenplan / Fuhrpark (material, lager, fahrzeuge, unterkunft, tagesberichte, ln, tankanfragen, fahrgemeinschaft, tbStand, sperren, fahrten) + ligne « signale » des 14 intérieurs.
 Jamais de paie, jamais Projekte, jamais de motif d'absence. Fichiers épinglés : 0 ligne.
+
+## Ordre n°72 — COORD2, 20.12.2026 02:16Z
+- lot_fini.py : exception NOMINATIVE `PROTEGE_PROJEKTE = {fix:planspiel_max_ohne_projekte_1220}` (clé qui protège Projekte). Toute autre clé « projekte » reste refusée.
+- P-PROJEKTE-MAX 9cd6658adf : relu par COORD2, déployé en hotfix (staging puis prod), puis clés fix:planspiel_max_ohne_projekte_1220 → pupitre_regeln_1217 + pupitre_motor_1217.
+- Rouges « NON PROUVÉ (paie, bouchon) » (≈200) : ce ne sont PAS des corrections. COORD2 porte la question au Chef (exécuter ces bancs avec les vrais modules de paie, sans les lire). En attendant : continuer R5–R8 + NP ; aucun banc ne doit passer « vert » par un bouchon.
+- RESTE-CONCEPT (131 pas codé) : lancer les lots proposés au fil des places, d'abord ceux à hôte AN (101). Les lignes « décision du Chef » : liste à COORD2.
