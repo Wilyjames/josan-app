@@ -4521,3 +4521,10 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - ergebnis_1218 : avec v2_ergebnis_echt_1219 et v2_echte_daten_1217 ;
   - ein_ausfuehrer : déclencheur 20261219683100 posé en base, et v2_dossier_1218, vernetzung_1217, vernetzung:ausfuehrer_1217 AN.
 - Les 13 clés R3 gardées éteintes sont donc toutes jugées : 12 ALLUMABLES, 1 NON (zellname_fiche, paie).
+
+### Ronde C3 19:05Z (n°122, n°123, n°124 : URGENT, lenteur et Wochenplan)
+- 19:05Z Ordres n°122, n°123 et n°124 lus ; prod 87e9ac4042. Mis en route tout de suite :
+  - K-CONCEPT-LOTS : PROFIL du Wochenplan (n°124), rendu local, Chromium 390, carte de clés réelle, scène d'environ 150 personnes et 40 Baustellen ; clés éteintes une par une ou par groupe. Rendu attendu vers 19:30Z, avec « ÉTEINDRE <clé> » en tête si une clé suffit.
+  - P-INNEN-WOCHE-BAU : PROFIL du démarrage et du Leitstand (paquets, minuteries, temps réel).
+  - P-INNEN-RELEVE : HOTFIX fix:wochenplan_v2_unten_1220 (n°122 et n°123 : planning d'abord, V2 en bas, repliée, ni lue ni calculée tant qu'elle est fermée), sur 87e9ac4042, branche c3/wochenplan-v2-unten-1220 ; BESOIN immédiat si l'hôte est épinglé.
+- 19:05Z Rouges : 99 (2 264 avant, 2 165 corrigés, 56 NON PROUVÉ, 43 à traiter) ; conso 235 · 235 · SANS VERDICT 0. K-CLES-ETEINTES continue les 43 à traiter (c3/rouges-reste-1220).
