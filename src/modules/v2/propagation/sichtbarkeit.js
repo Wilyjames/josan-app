@@ -15,7 +15,7 @@
 //     les trois passent par la MÊME fonction.
 //   · Audit : qui (profil), quoi (empreinte du verdict), quand, quel geste — aucun nom, aucun contenu.
 // ============================================================
-import { fnv64 } from "../kern/index.js"; import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : GELD_PROFILE.includes)
+import { fnv64 } from "../kern/verdikt.js";   /* n°100 ma-weg-direkt : chemin direct, pas le barrel (cause d9b12c520f : la hülle d App.jsx passe par ZuordnungBestaetigen1220.jsx) */ import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";   // fix:rollen_recht_1219 (AUS : GELD_PROFILE.includes)
 
 /** Liste protégée du serveur (zwillingZustand/zustand.js:19), servie à ses seuls titulaires. */
 export const GESCHUETZT = Object.freeze(["lohn_ist_abweichung", "monat_nicht_abschliessbar", "lohn_abrechnung_ungesehen", "abwesenheit_offen", "lohn_pruefung", "krankmeldung"]);

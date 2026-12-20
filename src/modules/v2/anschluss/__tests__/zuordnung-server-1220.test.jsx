@@ -85,6 +85,7 @@ describe("② AN : le serveur d'abord", () => {
     const x = html("chefin");
     expect(x).toContain('data-v2-zuordnung-zeile="bestaetigt"'); expect(x).toContain("Zuordnung bestätigt (gespeichert).");
     expect(x).not.toContain("nur bei dir gemerkt"); expect(x).toMatch(/data-v2-zuordnung-knopf=""[^>]*disabled/);
+    expect(x).toContain('title="Zuordnung schon bestätigt (gespeichert)"');   // S38 (audit-knopf-ohne-grund) : le bouton refusé dit pourquoi, sous la clé serveur seule (AUS : aucun title)
     expect(html("einsatzleiter")).not.toContain("gespeichert");   // pour ce profil seulement
   });
   it("repli : table absente ou droit refusé → false, état vide, la marque locale d'hier", async () => {
@@ -95,7 +96,8 @@ describe("② AN : le serveur d'abord", () => {
     expect(w.ok).toBe(false); expect(w.grund).toMatch(/permission/);
     expect(Z.zuordnungServerStand()).toEqual({});
     zuordnungBestaetigen("chefin", sk("chefin"), "2026-12-20T10:00:00.000Z");
-    expect(html("chefin")).toBe(VORHER["chefin|nach"]);   // « nur bei dir gemerkt », comme hier
+    const x = html("chefin"); const T = ' title="Zuordnung schon bestätigt (nur bei dir gemerkt)"';
+    expect(x).toContain(T); expect(x.replace(T, "")).toBe(VORHER["chefin|nach"]);   // « nur bei dir gemerkt », comme hier ; seul ajout sous la clé AN : le title du bouton refusé (S38)
   });
   it("sans porte (pas de client de la base) : rien, repli local", async () => {
     mit(AN);
