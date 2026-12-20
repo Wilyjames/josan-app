@@ -17,7 +17,7 @@ const BUEHNE = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { _readFromFuerBank } from "src/data/backendFlag.js";
+// (K-R3-B 20.12) scène sans src/data/backendFlag.js : il tire la paie (l.413), refusée par la garde native dd1995abb4 ; la clé passe par schalterLeserSetzen seule (aucun module de l'écran n'importe backendFlag)
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
 import { setRechteZeilen } from "src/lib/rechteSpeicher.js";
@@ -30,7 +30,7 @@ const urlaub = (maId, von, bis) => ({ id: "a-" + maId + von, typ: "urlaub", stat
 window.__zeigen = (teamEcran = "an") => {
   const karte = { "concept:v2_echte_daten_1217": "an", "fix:v2_sans_kopie_1219": "an", "concept:v2_ecran_wochenplan_1217": "an",
     "concept:v2_team_unterkunft_1219": "an", "concept:v2_team_ecran_1219": teamEcran };
-  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); setActiveLang();
+  schalterLeserSetzen(() => karte); setActiveLang();
   akteurLeserSetzen(() => ({ name: "", rolle: "chefin", drole: "chefin" })); setRechteZeilen(standardZeilen());
   const leer = { ...echtWoche(), blocks: [] };
   _appStandLeeren(); appStandMelden(echtStand({ weeks: [leer], week: leer,
