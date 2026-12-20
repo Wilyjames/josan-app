@@ -1173,3 +1173,19 @@
     - lot_fini CONTROLE-OK ;
     - 0 nom de paie, 0 épinglé ; les « select » sont des assertions de banc qui l'interdisent ;
     - conflits seulement ceux déjà connus (plan.js et sicht.js), à unir au train 7 ; 0 conflit avec afed71e92d.
+- C3 06:26Z PRÊT (train 7) c3/rouges-d6-voie-b-1220 @2f655be215 (K-D6-VOIE-B, ordre n°84, voie B). Base prod fde5da020d, avec fusion de f3e45ea9fd (0 conflit).
+  - Étapes, un commit chacune :
+    1. entsprechung1216.gen.json refait par son script ;
+    2. deltas-1218.mjs étendu aux ajouts (champ « dazu »), plus la migration supabase/migrations/20261220060000_jumeau_katalog_lernen_d6.sql et son inverse dans supabase/rollback ;
+    3. ablaeufeKatalog1217.gen.json refait par son script, après.
+  - MIGRATION À POSER PAR COORD2 au déploiement : si la table du catalogue du jumeau existe, elle ajoute une ligne (Ablauf d6_v2_lernen_lektion_entscheiden, pas 1). Elle est idempotente (on conflict do nothing) : aucune clé, aucune fonction, aucun schéma. L'inverse retire cette seule ligne.
+  - Bancs en UTC et en Berlin :
+    - ablaeufe-v2-1216 22/22 (2 rouges à la base) ; jumeau-fonctions-1216 20/20 ; motor-id-1217 3/3 ; katalog1217 6/6 ;
+    - 30 autres bancs d'hôtes verts ;
+    - 3 rouges identiques à la base, NON PROUVÉ (wache : git grep ou lecture de paie refusée) : d2-alt-zuordnung, katalog-banc, wache1-jede-tabelle ;
+    - les bancs PGlite, natif ou serveur ne sont pas lancés, donc la migration n'est pas éprouvée par un banc.
+  - Contrôles :
+    - lot_fini CONTROLE-OK (migration listée) ;
+    - 0 nom de paie, 0 épinglé ;
+    - conflits seulement ceux déjà connus (plan.js et sicht.js), à unir au train 7.
+  - ETAT : le dernier rouge « à traiter » est corrigé. 356 restants, tous NON PROUVÉ, en cours d'exécution réelle (n°80).
