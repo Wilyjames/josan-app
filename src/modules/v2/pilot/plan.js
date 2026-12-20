@@ -230,6 +230,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
   { key: "concept:v2_ueberwachung_1218", phase: "erweiterung", sieht: GF, was: "Überwachung" },
   { key: "concept:v2_stufe5_messung_1220", phase: "erweiterung", sieht: MOTOR, was: "Stufe 5: Verfügbarkeit, Schwellen und Grenzen, vorige Fassung, Messung vorher und nachher" },   // C3 20.12 (§14.6, l. 1076) : contrôle + mesure en lecture, aucun écran
+  { key: "concept:v2_empfaenger_pruefung_1220", phase: "erweiterung", sieht: GF, was: "Terrain: Empfänger und Vertretung vor der Ausführung prüfen" },   // C3 20.12 (§14.5, l. 1059) : contrôle dans tore.js et zulaessigkeit.js
 ]);
 
 /** concept 17.3 — les quatre motifs de suspension (« Suspendre l'extension si… »), plus celui du 17.4 (aucun acte). */
