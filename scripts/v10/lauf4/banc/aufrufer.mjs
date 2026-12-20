@@ -979,6 +979,12 @@ const SITZUNGSFELD = {
   // contrôle LIVE RIGHT REMOVED venait d'en poser une — et l'essai accusait
   // la porte de l'ignorer. Mesuré sur aktenRepository.konsolidieren, course 3.
   schreibRechte: () => schreibRechteAktuell(),
+  // 20.12.2026 · K-CORR-PREEX-B — L'ÉTAT DU FORMULAIRE CONCURRENT (`gzOpt`,
+  // 115821cf592, unterkunftRepository.aendern). L'écran ne le passe que sous
+  // la clé gleichzeitig (UnterkunftHaeuser.jsx : `...(gleichzeitigAn() ? [{…}] : [])`),
+  // AUS → trois arguments. Le rejeu rend donc `undefined` : la porte reçoit
+  // son défaut, exactement comme l'appel de l'écran clé AUS.
+  gzOpt: () => undefined,
 };
 
 /** LES NOMS des champs de session, pour qui MESURE (banc du Wächter des
