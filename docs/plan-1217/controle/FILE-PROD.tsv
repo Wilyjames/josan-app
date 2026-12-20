@@ -582,3 +582,6 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T15:45Z	c3/rouges-tout4b-1220	03884bc853	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base ef68217194 (1 commits)
 2026-12-20T15:50Z	c3/p-innen-organisation-1220	44f36aa97a	P-INNEN-RELEVE	C3	CONTROLE-OK	-	fix:planspiel_innen_organisation_1220	base d427e8be69 (4 commits)
 2026-12-20T16:00Z	reprise/c2-hotfix-h11-1220	90dcb61c36	COORD2	C3	CONTROLE-OK	-	fix:planspiel_innen_organisation_1220	base ef68217194 (10 commits)
+2026-12-20T16:00Z	c3/p-innen-meldungen-1220	b8204ba26b	K-CLES-ETEINTES	C3	CONTROLE-OK	-	-	base d427e8be69 (6 commits)
+2026-12-20T16:00Z	c3/v2-neubewerten-einheit-1220	042010a8bb	K-CLES-ETEINTES	C3	CONTROLE-OK	-	fix:v2_neubewerten_einheit_1220	base d427e8be69 (5 commits)
+2026-12-20T16:00Z	c3/v2-lv-ursache-1220	6c5364c0df	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_lv_ursache_1220	base d427e8be69 (5 commits)
