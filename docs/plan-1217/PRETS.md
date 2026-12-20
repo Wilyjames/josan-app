@@ -585,3 +585,85 @@
   - Non lancés, à cause du pré-grep NATIF : regles-ecran-1219, c2-maquette-tafel.
   - RÉSERVE : les empreintes AUS de la base sont FIGÉES dans le banc, et le banc lance un git show de 437ee538df dans un processus fils. Si un train change tafelBild ou TafelAnsicht, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
   - T3 67d547b398 sera relivré par-dessus c9dc227182 : ne PAS fusionner 67d547b398.
+- C3 03:03Z PRÊT (train 6) c3/v2-assistent-kontext-1220 @e82e201525 (C-ASSISTENT lot 2). Empilé sur le lot 1 a82c06928f, base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_assistent_kontext_1220 (AUS), fiche docs/schalter/concept-v2-assistent-kontext-1220.md, 1 ligne dans le plan des clés.
+  - Changements : anschluss/assistent.js, 1 import et 1 enveloppe kontextMit ; nouveau gedaechtnis/kontext1220.js (AssistentFrage non touché).
+  - AN : le contexte de l'Assistent ne garde que les Baustellen que le profil voit encore. Celles qui sont retirées sont comptées, jamais nommées ; un autre profil n'en voit rien.
+  - AUS : kontextMit rend le MÊME objet.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots concept PRÊT (T2 c9dc227182 compris).
+  - Bancs, UTC et Berlin, 0 refus : c3-assistent-kontext-1220 6/6, c3-assistent-option-gueltig-1220 12/12, lot5-signale-assistent-1218 17/17.
+  - Limite écrite dans la fiche : les réponses « Personal einstellen? » et les refus de droit ne mettent pas le contexte à jour.
+  - RÉSERVE, la même qu'au lot 1 : git show de la prod dans un processus fils, et copie temporaire dans le dossier source. La méthode est corrigée à partir du lot 3.
+- C3 03:04Z PRÊT (train 6) c3/v2-lage-zu-pruefen-1220 @82bdccf2e2 (L2, K-LOTS-LAGE). Empilé sur L1 619cc978b2, base 437ee538df, 1 commit de plus, 6 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé fix:v2_lage_zu_pruefen_1220 (AUS), fiche docs/schalter/fix-v2-lage-zu-pruefen-1220.md.
+  - Changements : modell.js et V2LageVoll.jsx, 2 lignes complétées chacun ; nouveau lage/zuPruefen1220.js ; la liste fermée de versprechen-1219 reçoit zuPruefen1220.js, même raison que L1.
+  - AN : 4 groupes (blockiert, zu prüfen, fragil, bereit), classés selon dienstStand. Un état inconnu tombe en « zu prüfen », et la somme des groupes égale le total. « fragil » non mesuré dit « nicht gemessen ». Le volet montre le Lösungsweg, sans id.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots concept PRÊT.
+  - Bancs : 19 fichiers, UTC et Berlin, 0 refus, 18/19 verts. Le seul rouge est lage-voll-c1-1219 ④, déjà là et confié à ce lot ; il sera corrigé en fin de pile, avec le compte exact cité par commit.
+  - Écart corrigé avant la livraison : la 1re version touchait 3 lignes du lot fermeture, et fermeture-1219 rougissait. Le code ne touche plus ces lignes, et fermeture-1219 est vert 12/12.
+  - Les 4 bancs Chromium restent NON PROUVÉ (natif).
+  - RÉSERVE : la preuve AUS fait un git show de V2LageVoll.jsx et modell.js de 437ee538df dans un processus fils, et l'écrit dans le dossier source sous un nom temporaire. Si un train change ces 2 fichiers, ou si la garde des fils devient plus stricte, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
+- C3 03:05Z PRÊT (train 6) c3/v2-antwort-ecran-1220 @4d78b7b24f (C-DOSSIER lot 2). Empilé sur le lot 1 fe353da098, base 437ee538df, 1 commit de plus, 8 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_antwort_ecran_1220 (AUS), à allumer avec concept:v2_antwort_1219 ; fiche docs/schalter/concept-v2-antwort-ecran-1220.md, 1 ligne dans le plan des clés.
+  - Hôte : le Dossier, jamais la Steuerung (le banc le vérifie).
+  - Changements : V2Dossier.jsx, retour complété (0 ligne ajoutée) ; anschluss/sicht.js, 1 lecteur ajouté à la liste fermée LAUF_LESER (antwortEcht.js lit lauf sous darf.plan) ; nouveau ansicht/antwort1220.
+  - AN : l'effet du oui et du non sur le Dossier. État non lu = « Antworten: nicht gelesen » ; Verfügbarkeit non lue = « nicht gemessen ».
+  - Le rendu AN sur une vraie semaine n'est pas rendu par un banc : il est prouvé par le modèle et l'hôte.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 et les lots concept PRÊT.
+  - CONFLIT ATTENDU avec c3/rouges-code-1220 (K-ROUGES-CODE, 477edde8bd), sur la même ligne LAUF_LESER de sicht.js. Résolution : l'UNION des noms, chacun une fois (BestandGemeinsam.jsx, LernenKarte.jsx, selbstHook.js, szenarienEcht/modell.js et antwort1220/antwortEcht.js), plus le commentaire de K-ROUGES-CODE.
+  - Bancs, UTC et Berlin, 0 refus : antwort-ecran-1220 12/12, beleg-stand-1220 9/9, ecrans-172-1217 25/25, montages-c2-1219 8/8, c2-cles-2bis-1219 198/198, pilot-173-174 17/17, pilot-profil-1219 27/27. sicht-1218 : 2 rouges, déjà là à la prod.
+- C3 03:06Z PRÊT (train 6) c3/v2-dossier-folge-1220 @25b885d07d (C-ENTSCH lot 1). Empilé sur les 2 lots C-AUSF (4dae41e9ea), base 437ee538df, 1 commit de plus, 6 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_dossier_folge_1220 (AUS), fiche docs/schalter/concept-v2-dossier-folge-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2Ausfuehrung.jsx, 1 import et 1 ligne dans la liste des lignes du dossier ; nouveau ausfuehrung/folge1220.js (pur). entscheidung.js, stand.js et schalter.js : 0 ligne.
+  - AN : sur chaque dossier décidé, la ligne « Suite — Restvorfälle · Wiederaufnahme · Korrektur · Lektion · Wirtschaft », lue de l'ordre et du dossier. Wirtschaft = le nombre de mesures G3 déjà lues ; « nicht gemessen » s'il n'y en a pas, « nicht gelesen » si la lecture échoue.
+  - NICHT GELESEN : incidents résiduels et leçon, qui ne sont pas stockés. Les stocker demande une MIGRATION et une décision.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : dossier-folge-1220 8/8, ainsi que audit-19, audit-g3-messung, ausfuehrung-bleibt-1220, ausfuehrung-e, geste-nachweis-1220, i158c et signale-sicht, tous verts. ausfuehrung-audit19-1218-chromium n'est pas lancé (pré-grep) : NON PROUVÉ.
+  - RÉSERVE : la référence AUS est relue par git (V2Ausfuehrung.jsx de 4dae41e9ea, dans un processus fils) et posée à côté le temps du banc. Si un train change V2Ausfuehrung.jsx, ou si la garde des fils devient plus stricte, la fenêtre d'assemblage le SIGNALE et ne modifie rien. La règle de 03:02Z interdit cette méthode pour les lots suivants.
+- C3 03:08Z PRÊT (train 6) c3/v2-vergleich-folgewoche-1220 @443f238c6e (C-ZEIT lot 2). Empilé sur le lot 1 5b35d643d7, base 437ee538df, 1 commit de plus, 7 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_vergleich_folgewoche_1220 (AUS), fiche docs/schalter/concept-v2-vergleich-folgewoche-1220.md, 1 ligne dans le plan des clés.
+  - Changements : V2ZeitBand.jsx, 1 montage dans v2ZeitDazu et 1 nom importé ; nouvelle carte dans ansicht/zeitluecken1220 (modèle, rendu, banc). zeitachse inchangé.
+  - Le lot ne touche PAS le module v2/vergleich, qui reste OFF : le banc prouve, par le graphe d'import, qu'aucun de ses fichiers n'est atteint.
+  - AN : la carte « Folgewoche · Lesung und Variante » montre :
+    - l'état de lecture de la semaine suivante ;
+    - la dernière lecture complète, datée, avec son périmètre ;
+    - « noch verwendbar bis » seulement si une durée de validité est décidée, sinon « Gültigkeitsdauer für den Wochenplan nicht festgelegt » ;
+    - la variante qui en dépend, « nur als Annahme ansehbar » tant que la semaine n'est pas lue.
+    Aucun bouton qui agit. Sans droit plan : « kein Zugriff ».
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 1d1e9886f9 et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : folgewoche-1220 24/24, wissen-am-1220 30/30, ecran-zeit-1219 12/12, zeit-schnitt-1219 10/10, prognose-host-1219 20/20, c2-cles-2bis-1219 198/198, c2-maquette-zeit 5/5, c2-zeit-schnitt-1219 5/5, zeit-echt-13-1-13-4-16-6 13/13, pilot-173-174 17/17, einstellen-b-1219 20/20.
+  - NON DISTINGUÉS : 4 des 6 états (chargement, erreur, non publiée, lue sans ligne) s'écrivent « nicht gelesen ». L'hôte Wochenplan de l'app, épinglé et hors V2, ne dépose pas l'état de chargement.
+  - RÉSERVE, la même qu'au lot 1 : la référence AUS est le rendu de la prod écrit tel quel dans le banc (« gestern »), donc figé.
+- C3 03:09Z PRÊT (train 6) c3/v2-assistent-deckung-1220 @ba38adc310 (C-ASSISTENT lot 3). Empilé sur le lot 2 e82e201525 (qui contient le lot 1), base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_assistent_deckung_1220 (AUS), fiche docs/schalter/concept-v2-assistent-deckung-1220.md, 1 ligne dans le plan des clés.
+  - Changements : anschluss/assistent.js, 1 import et 4 points dans einstellenV2 ; nouveau anschluss/assistentDeckung1220.js.
+  - AN :
+    - (15-30) le geste devient « Gemeinsame Prüfung der Woche ab TT.MM.JJJJ öffnen », avec la semaine dans la cible ;
+    - (15-32) les Folgewochen présentes, 3 au plus, sont calculées par le moteur, avec les droits du lecteur, une ligne chacune. Si aucune n'est lue : « Folgewochen nicht gelesen », et la conclusion reste ouverte.
+  - AUS : deckungMit rend le MÊME objet.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6 1d1e9886f9 et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : c3-assistent-deckung-1220 13/13, einstellen-b-1219 20/20, einstellen-1218 7/7, lot5-signale-assistent-1218 17/17, plus les bancs des lots 1 et 2, relancés sur la tête.
+  - NON CODÉ : la part Opus 15-29, Deckung je Funktion.
+  - Limites :
+    - le saut de l'hôte (App.jsx, épinglé) ne relaie pas la semaine ;
+    - si l'hôte ne charge que la semaine courante, la carte dit « Folgewochen nicht gelesen ».
+  - RÉSERVE, la même qu'aux lots 1 et 2 : git show de la prod dans un processus fils. La consigne de 03:00Z n'a pas été appliquée à ce lot.
+- C3 03:11Z PRÊT (train 6) c3/v2-reserve-soll-1220 @b58558cbcf (T3', K-LOTS-TAFEL). Cette ligne REMPLACE la ligne PRÊT de 67d547b398. Elle contient 67d547b398, déjà dans le train 6 (1d1e9886f9), et c9dc227182 (le correctif T2), fusionné EN AVANT par un merge sans fast-forward. Le conflit de V2Tafel.jsx est résolu par la version T2 : 0 marqueur. Base 437ee538df, 5 commits en tout, 9 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Changement : T3 ne touche plus tafel/ (0 ligne de différence avec T2). Sa partie passe dans tafelZusatz : TafelZusatz.jsx, et le nouveau rahmenTafel.js. Banc et fiche à jour.
+  - lot_fini CONTROLE-OK. merge-tree avec le train 6 1d1e9886f9 : 0 conflit ; avec les lots concept PRÊT : 0 conflit.
+  - Bancs, UTC et Berlin, 0 refus : tafel-reserve-soll-1220 14/14, tafel-distinkt-klick-1220 15/15, tafel-1219 15/15, a06-6 5/5, frische 6/6, datum-anzeige-1219 9/9, audit06-1219 18/18, chiffres-1219 25/25, audit54 19/19, c2-cles-2bis 198/198, rechte-c2-ecrans 15/15, datenwahl-repli 9/9.
+  - Rouges, les mêmes qu'à la base : tafel-quellen-frische 60/130, design.klassen 1/9, zufuhr-a61 1/5, app-tor-a61 1/5.
+  - Effet dans le train : les 3 rouges laissés par l'ancien T2 (datum-anzeige-1219, audit06-1219, chiffres-1219) doivent repasser au vert.
+- C3 03:12Z PRÊT (train 6) c3/v2-prognose-ist-1220 @c0370a7d03 (C-DIVERS lot 2). Empilé sur le lot 1 3a505e149c, base 437ee538df, 1 commit de plus, 8 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_prognose_ist_1220 (AUS), à allumer avec concept:v2_echte_daten_1217 ; fiche docs/schalter/concept-v2-prognose-ist-1220.md, 1 ligne dans le plan des clés.
+  - Changements :
+    - Vorausblick.jsx, 2 lignes : import et {null} quand la clé est AUS ;
+    - bildschirme.js : paramètre einheit, dont le défaut « Std. » redonne la sortie d'hier au caractère près ;
+    - banc bildschirme-1219 : 1 appelant nommé de plus ;
+    - nouveaux q2rest/prognoseBasen.js et PrognoseBasen.jsx. PrognoseIstKarte.jsx : 0 octet changé.
+  - AN : sous la carte d'hier, « Zwei Vergleichsbasen » montre 2 comparaisons séparées, jamais additionnées : le plan relu plus tard, et l'exécution documentée. Unités honnêtes : Schichten et Personen, aucune heure inventée.
+  - NICHT GELESEN : l'exécution documentée par semaine, car aucun lecteur n'existe à cet endroit. BESOIN : un lecteur (décision COORD2).
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, T3' et les lots concept PRÊT.
+  - Bancs, UTC et Berlin, 0 refus : prognose-basen-1220 22/22, prognose-klar-1216 5/5, bildschirme-1219 13/13, echt-i149e 17/17, pilot-173-174 17/17, population-1219 46/46, population-porte-1219 13/13, ablaeufe-dossier-1220 23/23.
+  - 4-prognose-ist (n3-q2-1213) : 5 rouges sur 13, identiques à la prod (vérifié sur la prod), donc déjà là.
+  - RÉSERVE : la preuve AUS fait un git show de la prod dans un processus fils.

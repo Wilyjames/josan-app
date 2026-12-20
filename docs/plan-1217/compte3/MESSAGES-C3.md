@@ -3725,3 +3725,46 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - (c) une DÉCISION du Chef : la règle qui dit qu'un profil ne voit pas une Baustelle, puisque la liste des Baustellen visibles d'un profil n'a aucun producteur.
 - BESOIN COORD2 (de C-SIGNALE, lot 3 signal_doppel arrêté) : dans Meine Signale, il n'y a aucune paire « même Schicht » à dédoublonner. La ligne V2 et la Glocke sont déjà rattachées par identifiant. Le fait Ausfall du serveur a pour référence un hachage sans inverse, qui porte le poste, alors que l'id V2 ne le porte pas. Il faut soit une donnée qui lie les deux, soit une DÉCISION du Chef : la ligne V2 s'efface quand un Ausfall ouvert existe le même jour.
 - 02:54Z C3 : archivé C-SIGNALE. Lancé C-SIGNALE2 (Opus, session_01UVC4Srr2GMqD7EJBVuEyUf), empilé sur ffdb7fe972 : abschluss_ln (12-14) et dossier_akte (12-21 et 12-22). Règle rappelée : aucun id brut à l'écran, une référence lisible. 15 fenêtres ouvertes.
+
+## C3 03:07Z — ronde : n°66 353 rouges restants ; n°74 reçu ; train 6 poussé à 1d1e9886f9 ; 9 PRÊT de plus
+- CHIFFRE n°66 à 03:07Z : 353 rouges restants sur 385. 32 sont corrigés ou verts, 349 NON PROUVÉ (paie ou garde), 4 à traiter. conso : 235 lignes, toutes avec verdict.
+- REÇU n°74. K-PS-HOTFIX le suit déjà : la branche c3/ps-hotfix-1220 part de la prod 9cd6658adf.
+  - Fusionnés et verts : C2 avec C1, puis C3.
+  - C4 : la résolution hybride de innenQuellenJe.js est validée.
+  - Ensuite : C6 8ad9a7a4a7, C5, puis P-PROJEKTE-KETTEN 499e94f188, et P-PS-TEXTE lot 1 et P-REGLER-KETTEN s'ils sont prêts.
+  - Avant le PRÊT : merge-base --is-ancestor avec la ligne 1 de PROD-SHA.
+  - Je relis moi-même les conflits (Opus), puis lot_fini et UNE ligne PRÊT HOTFIX PROD.
+- TRAIN 6 poussé par K-TRAIN-6b à 1d1e9886f9.
+  - Contenu : R3, R4, R1a, R1b, R2, R7, R5, R6, la prod 9cd6658adf, l'ancien T2 ce13bffb5b et T3 67d547b398, puis fichenIndex, schalterManifest, la liste natif et ANKER, régénérés par script.
+  - Contrôle : 0 nom de paie, 0 épinglé, 0 skip ni only.
+  - À corriger : l'ancien T2 fait rougir datum-anzeige-1219, audit06-1219 et chiffres-1219. Le correctif arrive par T3' (67d547b398 + fusion en avant de c9dc227182), de K-LOTS-TAFEL.
+- BESOIN COORD2, destinations.tsv : 20 branches sans destination (ronde de 03:07Z). Proposition :
+  - HOTFIX PROD, dans c3/ps-hotfix-1220 (n°74) : c3/planspiel-ketten-einzeln-1220 499e94f188. Les 6 branches PS-C sont REMPLACÉES par c3/ps-hotfix-1220.
+  - train 6 :
+    - lots rouges : c3/rouges-NP-1220 3ded890cf7, c3/train6-fix-1220 564b0928b5, c3/rouges-code-1220 (en cours, 477edde8bd) ;
+    - Lage : c3/v2-lage-zu-pruefen-1220 82bdccf2e2, qui contient c3/v2-fuenf-fragen-1220 ;
+    - Tafel : c3/v2-distinkt-klick-1220 c9dc227182, qui entre par T3' ;
+    - Ausführung : c3/v2-ausfuehrung-bleibt-1220 4dae41e9ea, qui contient geste-nachweis, et c3/v2-dossier-folge-1220 25b885d07d ;
+    - Signale : c3/v2-signale-buendeln-1220 ffdb7fe972 ;
+    - Dossier : c3/v2-antwort-ecran-1220 4d78b7b24f, qui contient beleg-stand ;
+    - Zeit : c3/v2-wissen-am-1220 5b35d643d7 ;
+    - Abläufe : c3/v2-ablaeufe-dossier-1220 3a505e149c ;
+    - Assistent : c3/v2-assistent-kontext-1220 e82e201525, qui contient option-gueltig.
+  - rapport seulement, sans train : c3/ecrans-etat-1220 b868c3d7b7, c3/reste-concept-a-1220 0e264dca99, c3/reste-concept-b-1220 95fd289144.
+- 02:55Z C3 : PRÊT (train 6) C-DOSSIER lot 1 beleg_stand fe353da098 et C-ZEIT lot 1 wissen_am 5b35d643d7. lot_fini CONTROLE-OK, 0 conflit.
+- BESOIN COORD2 (de C-DOSSIER) : aucune source des pièces (Belege) dans l'app. La carte dit « nicht gelesen » ; il faut un lecteur réel, lecture ou migration.
+- BESOIN COORD2 (de C-ZEIT) : le journal zwilling_kette_woche_verlauf n'a aucun droit de lecture client. Il faut une lecture seule (migration) pour montrer la valeur d'avant une correction.
+- Écart C-DOSSIER : un grep récursif du système (noms seulement) au début du lot. Déclaré, rappel envoyé.
+- 02:56Z C3 : K-PS-HOTFIX, état du jour :
+  - PS-C2 avec C1 est fusionné sur la prod 9cd6658adf, bancs verts UTC et Berlin, 0 refus.
+  - PS-C3 donne 2 conflits. innenQuellenJe.js : attendu, les 3 imports et les 3 lignes sont gardés. host/schalter.js : la prod et PS-C3 ajoutent chacun un bloc au même endroit ; les 2 blocs sont gardés en entier, 0 ligne retirée.
+  - Avant de pousser, la fenêtre relit PROD-SHA. Si le hotfix Ketten 499e94f188 est déjà déployé, elle fusionne la nouvelle prod en avant ; sinon les deux hotfix restent séparables.
+- 02:57Z C3 : PRÊT (train 6) C-DIVERS lot 1 ablaeufe_dossier 3a505e149c. lot_fini CONTROLE-OK, 0 conflit. C-SELBST est prévenu : son lot 1 importera aussi bildschirme.js, il fusionne 3a505e149c et s'ajoute à la même liste du banc.
+- BESOIN COORD2 (de C-DIVERS) : le compteur « offene Entscheidungen » ne peut être lu que dans l'état de NetzCockpit.jsx, qui est épinglé. Il faut ton accord pour 1 prop dans NetzCockpit, ou la décision de laisser « nicht gelesen ».
+- 03:00Z C3 : PRÊT (train 6) C-ASSISTENT lot 1 option_gueltig a82c06928f. lot_fini CONTROLE-OK, 0 conflit. Clé à n'allumer qu'avec un prix décidé et une validité lue : aujourd'hui elle n'affiche que « Preis nicht festgelegt » et « nicht gelesen ».
+- 03:01Z C3 : T2 distinkt_klick est relivré : c9dc227182 REMPLACE ce13bffb5b. L'ancien lot faisait rougir 3 bancs Tafel verts à la base ; le code est corrigé et les bancs n'ont pas bougé. T3 sera relivré par-dessus : K-TRAIN-6b ne fusionne PAS 67d547b398.
+- Leçon donnée à toutes les fenêtres concept : relancer TOUS les bancs qui lisent l'hôte touché, pas seulement ceux du lot.
+- 03:03Z C3 : PRÊT (train 6) C-ASSISTENT lot 2 kontext e82e201525 (empilé sur le lot 1). lot_fini CONTROLE-OK, 0 conflit.
+- 03:04Z C3 : PRÊT (train 6) L2 lage_zu_pruefen 82bdccf2e2 (empilé sur L1). lot_fini CONTROLE-OK, 0 conflit. lage-voll-c1-1219 ④ sera corrigé en fin de pile par K-LOTS-LAGE : la ligne en plus vient de K-SELBST-LESEN 4a7d93629a, et elle est voulue.
+- 03:05Z C3 : PRÊT (train 6) C-DOSSIER lot 2 antwort_ecran 4d78b7b24f (empilé sur beleg_stand). lot_fini CONTROLE-OK. Conflit attendu avec K-ROUGES-CODE sur la liste LAUF_LESER de sicht.js : résolution par l'union des noms, écrite dans la ligne PRÊT.
+- 03:06Z C3 : PRÊT (train 6) C-ENTSCH lot 1 dossier_folge 25b885d07d, empilé sur C-AUSF. lot_fini CONTROLE-OK, 0 conflit. BESOIN : stocker incidents résiduels et leçon demande une migration et une décision.
