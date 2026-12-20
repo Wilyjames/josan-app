@@ -5,6 +5,9 @@
 //   · concept:v2_wissen_am_1220 ET concept:v2_echte_daten_1217 → la carte « Passé : damals gewusst, heute bekannt ».
 //   · concept:v2_gesamt_frisch_1220 ET concept:v2_echte_daten_1217 → la ligne « Gesamtstand der Quellen » (13.1 l. 931).
 //   · concept:v2_vergleich_folgewoche_1220 ET concept:v2_echte_daten_1217 → la carte « Folgewoche · Lesung und Variante » (13.6).
+//   · concept:v2_naechste_24_std_1220 ET concept:v2_echte_daten_1217 → la carte « Nächste 24 Std. » (13.1 l. 932).
+//   · concept:v2_plan_staende_1220 ET concept:v2_echte_daten_1217 → la carte « Plan in 30 Tagen » (13.1 l. 934).
+//   · concept:v2_horizont_90_1220 ET concept:v2_echte_daten_1217 → la carte « 90 Tage · Spannen und Annahmen » (13.1 l. 935).
 //   · concept:v2_variante_neu_1220 ET concept:v2_echte_daten_1217 → la carte « Variante · ursprünglich und neu berechnet » (13.6).
 // ============================================================
 import { createElement } from "react";
@@ -14,6 +17,12 @@ import { folgewocheAn } from "./folgewoche.js";
 import { FolgewocheHost } from "./Folgewoche.jsx";
 import { gesamtFrischAn } from "./gesamtFrisch.js";
 import { GesamtFrischHost } from "./GesamtFrisch.jsx";
+import { naechste24An } from "./naechste24.js";
+import { Naechste24Host } from "./Naechste24.jsx";
+import { planStaendeAn } from "./planStaende.js";
+import { PlanStaendeHost } from "./PlanStaende.jsx";
+import { horizont90An } from "./horizont90.js";
+import { Horizont90Host } from "./Horizont90.jsx";
 import { varianteNeuAn } from "./variante.js";   // lot 5 n°105 (concept:v2_variante_neu_1220, AUS : null)
 import { VarianteHost } from "./Variante.jsx";
 
@@ -27,6 +36,18 @@ export function folgewocheDazu({ an = folgewocheAn } = {}) {
 
 export function gesamtFrischDazu({ an = gesamtFrischAn } = {}) {
   try { return an() === true ? createElement(GesamtFrischHost) : null; } catch { return null; }
+}
+
+export function naechste24Dazu({ an = naechste24An } = {}) {
+  try { return an() === true ? createElement(Naechste24Host) : null; } catch { return null; }
+}
+
+export function planStaendeDazu({ an = planStaendeAn } = {}) {
+  try { return an() === true ? createElement(PlanStaendeHost) : null; } catch { return null; }
+}
+
+export function horizont90Dazu({ an = horizont90An } = {}) {
+  try { return an() === true ? createElement(Horizont90Host) : null; } catch { return null; }
 }
 
 export function varianteDazu({ an = varianteNeuAn } = {}) {

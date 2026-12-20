@@ -5,7 +5,7 @@ Lue par `src/modules/v2/ansicht/selbst/katalogVergleichSchalter.js` (`katalogeVe
 `src/modules/v2/ansicht/V2Selbst.jsx` (une ligne : `ueberwachungDazu(vergleichDazu(V2SelbstKern(p), p))` + un import en bas).
 Elle n'agit que si `concept:v2_ecran_selbst_1217` est AUSSI « an » (sinon V2Selbst rend null, et `vergleichDazu` rend ce null).
 
-**Profil** : Geschäftsführung (comme l'écran hôte V2Selbst). Disposition et autres profils : rien. Mitarbeiter : rien. Aucun Planspiel.
+**Profil** : Geschäftsführung (wie die Hostansicht V2Selbst). Disposition und andere Profile: nichts. Mitarbeiter: nichts. Kein Planspiel.
 Les deux lectures sont celles que le serveur refuse déjà aux profils sans droit : refus → « nicht gelesen ».
 
 **Retour (Rückweg)** : clé absente ou ≠ "an" → `vergleichDazu` rend son premier argument, le MÊME objet : l'écran de V2 est identique à

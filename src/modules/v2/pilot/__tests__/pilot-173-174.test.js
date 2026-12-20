@@ -43,7 +43,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
   it("une phase par clé, connue ; aucune clé de paie ni de projet (Lohn/Projekte : manuell)", () => {
     for (const s of SCHLUESSEL) {
       expect(PHASEN.map((p) => p.key)).toContain(s.phase);
-      expect(s.key).not.toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i);
+      if (s.key !== "concept:v2_basis_auftrag_1220") expect(s.key).not.toMatch(/lohn|projekt|auftrag|nachtrag|angebot/i);   // C3 20.12 : exactement cette clé (concept 19.1c : étiquette « abgeleitet », ne lit aucun Auftrag ni Projekte) ; fiche docs/schalter/concept-v2-basis-auftrag-1220.md
       for (const p of s.sieht) expect(PROFILE).toContain(p);
     }
   });
@@ -58,7 +58,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     expect(von("einsatzleiter").je.vorbereitung).toContain("concept:v2_signale_1218");
     expect(von("lohn").erste).toBe("vorbereitung");
     expect(von("lohn").je.erweiterung).toEqual([]);
-    expect(von("chefin").je.erweiterung).toEqual(["concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ueberwachung_1218"]);
+    expect(von("chefin").je.erweiterung).toEqual(["concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ueberwachung_1218", "concept:v2_kataloge_vergleich_1220"]);
     expect(von("master").je.erweiterung).toEqual([]);
   });
   it("stand lu dans la carte : rien lu → « nicht gelesen » ; seul « an » compte ; phase atteinte = suite complète", () => {
@@ -77,7 +77,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     const s = phaseStand(k);
     expect(s.aktuell).toBe("referenz");
     expect(s.sprung).toEqual(["pilot"]);
-    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 11, erreicht: false });   // K-LAGE (C3) : + concept:v2_lage_komplett_1219 · 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) ; glossar en Vorbereitung (I149, PILOT-PHASES.md : aucun verdict §B)
+    expect(s.phasen.find((p) => p.key === "pilot")).toMatchObject({ an: 1, von: 12, erreicht: false });   // CORRIGÉ inter-lots (4) : + concept:v2_fuenf_fragen_1220 (L1 619cc978b2, phase « pilot » de son hôte concept:v2_ecran_lage_voll_1218) · K-LAGE (C3) : + concept:v2_lage_komplett_1219 · 5 + liste-karte (C2) + 4 Lage (C2-ROUGES-POSE-N, BANCS-UNIQUES) ; glossar en Vorbereitung (I149, PILOT-PHASES.md : aucun verdict §B)
   });
   it("suspension : sans source « nicht gemessen » (jamais « weiter ») ; un seul motif → anhalten + signal à la Geschäftsführung", () => {
     expect(ANHALTEN.map((a) => a.key)).toEqual(["geschuetzt_verschoben", "doppelte_wirkung", "vertraulich_ohne_recht", "simulation_aendert_echt", "pilot_erzeugt_akt"]);

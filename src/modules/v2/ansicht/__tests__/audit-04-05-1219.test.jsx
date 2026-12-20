@@ -119,6 +119,10 @@ describe("clé AUS · aucun fichier de l'app n'importe les deux moteurs ; les in
     expect(gelesen.length).toBeGreaterThan(100);
     expect(gelesen.filter((f) => PAIE_NAME.test(f) || /lohn/i.test(f))).toEqual([]);
     for (const f of ["src/lib/woche.js", "src/modules/abwesenheit/components/AbwesenheitenView.jsx", "src/modules/tagesbericht/vertretungQuelle.js", "src/modules/zeitbefund/maLohnSicht.js", "src/components/LohnAusgleichHinweis.jsx", "src/__tests__/app-audit-lohn-1128/x.test.js"]) expect(istPaie(f), f).toBe(true);
-    expect(treffer).toEqual([]);
+    // LISTE EXACTE des importeurs (train 6) : chacun derrière sa propre clé AUS, prouvée à l'octet par son banc
+    expect(treffer.map((p) => path.relative(WURZEL, p).split(path.sep).join("/")).sort()).toEqual([
+      "src/modules/v2/ansicht/ressourcen/belegSicht.js",   // fe353da0980 : concept:v2_beleg_stand_1220 (AUS = octet), concept l.270
+      "src/modules/v2/ansicht/tausch/tauschVerlaufEcht.js",   // 5ecefc1f52b : concept:v2_tausch_verlauf_1220 (AUS), concept l.250
+    ]);
   });
 });
