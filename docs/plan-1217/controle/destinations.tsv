@@ -83,3 +83,7 @@ c3/ps-hotfix-1220	189268d7c2	DÉPLOYÉ (hotfix)	n°78
 c3/v2-assistent-kontext-1220	38f3841a95	train 6 (contenu dans 14496508d3, PRÊT train 6)	n°80
 c3/v2-ausfuehrung-basis-1220	28750c6649	train 7 (contenu dans c3/v2-wiederaufnahme-1220 @1590625aaa)	n°81
 c3/train-essai-6	fde5da020d	DÉPLOYÉ (train 6)	n°83
+c3/planspiel-ablauf-ohne-pfad-1220	eae7a5d1ce	REMPLACÉE / contenue dans les têtes déployées (ps-hotfix 189268d7c2, train 6 fde5da020d) — n°83	n°83
+c3/planspiel-quartiere-text-1220	d49f5b4cd7	REMPLACÉE / contenue dans les têtes déployées (ps-hotfix 189268d7c2, train 6 fde5da020d) — n°83	n°83
+c3/planspiel-signale-familie-1220	53b3cfe7e0	REMPLACÉE / contenue dans les têtes déployées (ps-hotfix 189268d7c2, train 6 fde5da020d) — n°83	n°83
+c3/rouges-code-d6-attente-1220	f3e45ea9fd	REMPLACÉE / contenue dans les têtes déployées (ps-hotfix 189268d7c2, train 6 fde5da020d) — n°83	n°83
