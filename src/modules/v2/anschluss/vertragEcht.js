@@ -15,7 +15,7 @@
 //  PUR (lecture de la carte des clés seulement).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { vertragPruefen } from "./audit16.js";
+import { vertragPruefen, vertragAlleAn, vertragMarke, MARKE } from "./audit16.js";   // LOT 10 : concept:v2_vertrag_alle_1220, AUS
 import { betragLesen } from "../resilienz/kosten.js";   // F49 (G5) : la même lecture des montants que summe
 
 export const V2_VERTRAEGE_ECHT = "concept:v2_vertraege_echt_1218";
@@ -62,15 +62,18 @@ function zusammenfassen(art, objekte) {
 /**
  * Le contrôle des contrats sur le calcul commun (`lauf` de echt.js) : les engagements de la semaine montrée et les
  * sources lues. → { engagement, fakt, text } ; rien de lu → « nicht gelesen ».
+ * LOT 10 (concept:v2_vertrag_alle_1220 AN) : + `alle` (lageVertragAlle) ; `objekte` = { szenarien, operationen, messungen }
+ * déjà en mémoire chez l'appelant (absents → « nicht gelesen »). AUS : `objekte` est ignoré.
  */
-export function lageVertrag(l) {
+export function lageVertrag(l, objekte = {}) {
   const a = l && l.a;
   if (!a || !a.welt || !Array.isArray(a.welt.engagements)) return { engagement: null, fakt: null, text: "Verträge 16.3: nicht gelesen" };
   const woche = l.woche instanceof Set ? l.woche : null;
   const eng = a.welt.engagements.filter((e) => !woche || woche.has(e.engagementId)).map(engagementAlsVertrag);
   const fakt = (Array.isArray(a.stand) ? a.stand : []).filter((s) => s && s.stand === "gelesen").map(quelleAlsFakt);
   const E = zusammenfassen("engagement", eng), F = zusammenfassen("fakt", fakt);
-  return { engagement: E, fakt: F, text: `Verträge 16.3: ${E.vollstaendig} von ${E.geprueft} Einsätzen vollständig · ${F.vollstaendig} von ${F.geprueft} Quellen vollständig` };
+  return { engagement: E, fakt: F, text: `Verträge 16.3: ${E.vollstaendig} von ${E.geprueft} Einsätzen vollständig · ${F.vollstaendig} von ${F.geprueft} Quellen vollständig`,
+    ...(vertragAlleAn() ? { alle: lageVertragAlle(l, objekte, { eng, fakt }) } : {}) };   // LOT 10 : AUS → l'objet d'hier, octet pour octet
 }
 
 export const ABGLEICH_TEXT = Object.freeze({
@@ -92,4 +95,83 @@ export function kostenAbgleich(s, posten = []) {
   const detail = (Array.isArray(posten) ? posten : []).reduce((acc, p) => { const b = betragLesen(p); return acc + (b ? b.betrag : 0); }, 0);
   const stimmt = r2(detail) === r2(s.bekannt);
   return { stimmt, text: stimmt ? ABGLEICH_TEXT.stimmt : ABGLEICH_TEXT.weicht };
+}
+
+// ------------------------------------------------------------
+//  LOT 10 (compte 3, 20.12.2026) — concept:v2_vertrag_alle_1220, AUS. §16.3 pour TOUS les objets que la Lage tient en
+//  mémoire, pas seulement engagements et sources : relation (affectation du Wochenplan), créneau (article de matériel et
+//  ses réservations), scénario, décision/opération, mesure. Chaque objet sans un champ indispensable est marqué
+//  « unvollständig », avec les champs qui manquent. Jamais un nom, un identifiant de personne ni un montant : un objet est
+//  désigné par son ensemble et son rang. Rien n'est inventé : un champ que l'app ne porte pas manque (constat).
+// ------------------------------------------------------------
+const ALLE_MAX = 50;   // les marques détaillées : les 50 premières, le reste compté (`mehr`)
+
+/** Une affectation du Wochenplan (`eingabe.zuteilungen`) → la forme du contrat « Relation ». */
+export function zuteilungAlsRelation(z, { version = null } = {}) {
+  const seg = z && z.segment;
+  return {
+    von: txt(z && z.ressourceId) || null, nach: txt(z && z.engagementId) || null, art: null, quelle: "Wochenplan",
+    version: version != null ? String(version) : null,
+    beginn: seg && Number.isInteger(seg.von) ? seg.von : null, ende: seg && Number.isInteger(seg.bis) ? seg.bis : null,
+  };
+}
+
+/** Un article de matériel (`welt.material.artikel`) et ses réservations → la forme du contrat « Créneau » (Slot). */
+export function artikelAlsSlot(a, reservierungen = []) {
+  const eig = (Array.isArray(reservierungen) ? reservierungen : []).filter((r) => r && r.artikelId === (a && a.id) && r.segment
+    && Number.isFinite(r.segment.von) && Number.isFinite(r.segment.bis));
+  return {
+    id: txt(a && a.id) || null,
+    kapazitaet: a && Number.isFinite(a.bestand) ? a.bestand : null,
+    ort: null,
+    reservierung: eig.length ? "reserviert" : "frei",
+    segment: eig.length ? { von: Math.min(...eig.map((r) => r.segment.von)), bis: Math.max(...eig.map((r) => r.segment.bis)) } : null,
+  };
+}
+
+function ensemble(art, objekte) {
+  if (!Array.isArray(objekte)) return null;
+  const fehlt = {};
+  const unvollstaendig = [];
+  let ok = 0;
+  objekte.forEach((o, i) => {
+    const m = vertragMarke(art, o, { an: () => true });
+    if (m.status === MARKE.voll) { ok += 1; return; }
+    for (const f of m.fehlt) fehlt[f] = (fehlt[f] || 0) + 1;   // garde:null-ok compteur de manques réels
+    unvollstaendig.push({ nr: i + 1, status: m.status, fehlt: m.fehlt });
+  });
+  return {
+    geprueft: objekte.length, vollstaendig: ok,
+    fehlt: Object.fromEntries(Object.entries(fehlt).sort(([a], [b]) => (a < b ? -1 : 1))),
+    unvollstaendig: unvollstaendig.slice(0, ALLE_MAX), mehr: Math.max(0, unvollstaendig.length - ALLE_MAX),
+  };
+}
+
+const NAMEN = Object.freeze([
+  ["engagement", "Einsätze"], ["fakt", "Quellen"], ["relation", "Zuordnungen"], ["slot", "Material-Slots"],
+  ["szenario", "Szenarien"], ["operation", "Entscheidungen"], ["messung", "Messungen"],
+]);
+
+/**
+ * Tous les ensembles 16.3 du calcul commun. → { engagement, fakt, relation, slot, szenario, operation, messung, text } ;
+ * un ensemble non lu = null (« nicht gelesen »), jamais 0.
+ */
+export function lageVertragAlle(l, objekte = {}, { eng = null, fakt = null } = {}) {
+  const a = l && l.a;
+  const woche = l && l.woche instanceof Set ? l.woche : null;
+  const zut = a && a.eingabe && Array.isArray(a.eingabe.zuteilungen) ? a.eingabe.zuteilungen : null;
+  const wpVersion = a && a.basis && a.basis.versionen ? a.basis.versionen.Wochenplan : null;
+  const mat = a && a.welt && a.welt.material;
+  const o = objekte || {};
+  const e = {
+    engagement: ensemble("engagement", eng),
+    fakt: ensemble("fakt", fakt),
+    relation: ensemble("relation", zut ? zut.filter((z) => !woche || woche.has(z.engagementId)).map((z) => zuteilungAlsRelation(z, { version: wpVersion })) : null),
+    slot: ensemble("slot", mat && Array.isArray(mat.artikel) ? mat.artikel.map((x) => artikelAlsSlot(x, mat.reservierungen)) : null),
+    szenario: ensemble("szenario", o.szenarien),
+    operation: ensemble("operation", o.operationen),
+    messung: ensemble("messung", o.messungen),
+  };
+  const text = "Verträge 16.3 (alle): " + NAMEN.map(([k, n]) => (e[k] ? `${n} ${e[k].vollstaendig} von ${e[k].geprueft} vollständig` : `${n} nicht gelesen`)).join(" · ");
+  return { ...e, text };
 }

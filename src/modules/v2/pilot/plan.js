@@ -69,6 +69,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_parallel_1218", phase: "referenz", sieht: MOTOR, was: "V1-Verbraucher parallel gelesen" },
   { key: "concept:v2_lage_verbraucher_1220", phase: "referenz", sieht: MOTOR, was: "Verbraucher des Plans: Ziele und Warnkarten im Register der Lage" },   // c3 (20.12) : concept 16 l.1271, fiche concept-v2-lage-verbraucher-1220.md
   { key: "concept:v2_vertraege_echt_1218", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 an den echten Aufrufern" },
+  { key: "concept:v2_vertrag_alle_1220", phase: "referenz", sieht: MOTOR, was: "Verträge 16.3 für alle Objekte: unvollständige markiert" },   // c3 lot 10 (20.12) : §16.3, fiche concept-v2-vertrag-alle-1220.md
   { key: "concept:v2_krise_finition_1218", phase: "vergleich", sieht: LEITUNG, was: "Krise: Feinschliff (Beträge nur für Geld-Profile)" },
   { key: "concept:v2_vergleich_tranche_1218", phase: "vergleich", sieht: LEITUNG, was: "Erste Tranche im Vergleich" },
   { key: "concept:v2_bedingungen_libell_1218", phase: "pilot", sieht: LEITUNG, was: "„Bedingungen“ in der Lage" },
