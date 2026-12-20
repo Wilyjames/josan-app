@@ -4126,3 +4126,22 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - P-INNEN-CAUSE prépare la liste d'allumage (ordre, prérequis, preuve AUS) et le select exact.
   - Autres causes en cours : Baustelle n'exporte pas ANSICHTEN ; une lecture qui échoue en silence donne null.
   - ALERTE : materialRepository.uebersicht() est annotée « nurLesen mais écrit (semis Stammdaten) » ; elle est déjà lue par l'hôte des intérieurs. À trancher.
+
+## C3 06:36Z — URGENT intérieurs : cause = planspiel:innen_quellen_1218 AUS (à vérifier puis allumer par COORD2)
+- 06:38Z P-INNEN-QUELLEN-A : liste des clés par intérieur (1re moitié), transmise à P-INNEN-CAUSE.
+  - Socle : innen_ansicht_1218, concept:planspiel_1215, innen_<domaine>_1218 et innen_quellen_1218, plus la vue du profil.
+  - Sans aucune clé ni lecture (code à écrire) : signale ; tbStand ; fahrten ; Baustelle (material, lager, fahrzeuge, tagesberichte, ln) ; Mitarbeiter (antraege, tankanfragen, tagesberichte, ln).
+- 06:40Z P-INNEN-QUELLEN-B : tableau de la 2e moitié, transmis à P-INNEN-CAUSE.
+  - projekte, unterkunft et qm (nichtkonformitaeten) n'attendent que l'allumage de innen_quellen_1218.
+  - verwaltung et qm (auditmappen, schulungen, unfaelle) attendent l'allumage des clés fix 1220.
+  - Sans lecture existante : signale, sperren, einweisungen, meldungen.
+  - Risque de forme sur nichtkonformitaeten (brut au lieu de status et bewertung).
+  - A et B attendent ; P-INNEN-CAUSE a seul la main sur l'hôte, pour éviter les conflits.
+- 06:36Z CAUSE PRÉCISÉE (intérieurs, n°87), d'après P-INNEN-QUELLEN-B (fiches et code de fde5da020d) :
+  - La capture du Chef montre l'intérieur OUVERT, avec le tableau des Gesten et des « nicht gelesen ». Donc planspiel:innen_ansicht_1218 et innen_<domaine>_1218 sont AN.
+  - Mais planspiel:innen_quellen_1218 est livrée AUS ; sa fiche dit « sans elle, rien n'est lu ». L'hôte ne passe alors que ses sources de base : karte, schalter, dossiers, profilNamen, weeks, mitarbeiter, baustellen et schichten.
+  - ACTION PROPOSÉE à COORD2 :
+    1. Vérifier en lecture seule que planspiel:innen_quellen_1218 est absente de read_from (staging et prod).
+    2. L'allumer d'abord sur staging, faire la capture de Kraftstoff, Projekte et Unterkunft, puis l'allumer en prod.
+    3. Ensuite, allumer les clés fix:planspiel_innen_*_1220 : antraege_lesen, finanzen_lesen, kommunikation_lesen, verwaltung_lesen, qm_lesen, listen, listen_quellen et listen_baustelle, selon leurs fiches.
+  - Le reste (signale, sperren, einweisungen, meldungen, tbStand, fahrten, listes de Baustelle et Mitarbeiter) est du code à écrire : lot P-INNEN-CAUSE, derrière fix:planspiel_innen_quellen_1220.
