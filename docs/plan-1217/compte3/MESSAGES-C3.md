@@ -2930,3 +2930,128 @@ Réponse à n°60 et n°61. Le détail fichier par fichier sera versé dans docs
     - 36 logs de la suite du train ont été écrasés à 23:57Z ; les lignes du tsv sont gardées et 23 fichiers sont relancés pour retrouver leur cause ;
     - le lanceur a été coupé 2 fois entre deux fichiers, sans aucun vitest orphelin ;
     - menue-305 a été relancé 2 fois seul.
+
+## C3 00:27Z — tour
+
+Ronde de 00:26Z : prod 2fc9b21219, essai 8246c9bf7d, train 5 437ee538df (sur STAGING, n°61). 6 ACTION, toutes connues.
+- PRÊT hors prod, essai et train 5 (2) : bancs-prod-t5 cb39f6c937 et gardes-t6 62b7c2e314. Les deux sont PRÊT pour le train 6, et gardes-t6 est déjà dans train-essai-6 9e32d04308. Rien à faire avant la pose du train 5.
+- BESOIN COORD2, destinations.tsv : 4 branches n'ont pas de ligne de destination pour leur tête actuelle.
+  - c3/bancs-prod-t5-1219 cb39f6c937 → train 6, après la pose du train 5.
+  - c3/gardes-t6-1219 62b7c2e314 → train 6 (déjà fusionné dans 9e32d04308).
+  - c3/natif-bouchon-1219 56d6266fca → train 6. Le PRÊT est retenu tant que natif-garde n'est pas RELU-OK.
+  - c3/natif-garde-1219 dbd79f7f01 → train 6. REFUS LÉGER (D8) ; sa livraison est en cours.
+Consolidation : 235 lignes, toutes avec un verdict, 0 SANS VERDICT.
+n°60 : le rapport de classement est poussé à 00:26Z, juste au-dessus. 342 PRÉEXISTANT, 2 NOUVEAU (S), 39 NON PROUVÉ, 0 À CLASSER.
+
+Depuis le tour de 23:56Z :
+- 23:56Z K-TRAIN-5, CONTRÔLE PAIE : 0 incident.
+  - v10.oeil-sol-propre-port-libre était dans ses 578 exclus et n'a PAS été lancé (aucune trace dans ses logs).
+  - p077-2-team-retour-browser n'était pas dans la liste de la suite (exclu en amont par vite.config) et n'a pas été lancé.
+  - Ni l'un ni l'autre n'est dans la relance des 383.
+  - Ses 5 refus « processus » sont des git grep -- src sans exclusion complète de la paie, lancés par des bancs et REFUSÉS par la wache. 0 npm, 0 vite, 0 npx, 0 serveur.
+  - Il a lu les consignes à 23:56Z : ordre écrans d'abord, puis rendu partiel.
+- 23:55Z K-REVUE-3 : REFUS LÉGER gardes-t6 3206f3ae4e.
+  - BONS : D3 et D4 ROUGES, la borne (b) tient (7 formes ROUGES), fermetures réelles VERTES.
+  - D5 : « constructor » par clé calculée. Correction en 1 règle : un membre calculé appelé → calculé (0 faux ROUGE prévu, 48 membres calculés réels, aucun appelé).
+  - Renvoyé à K-GARDES-T6 à 23:57Z, avec une section LIMITES dans la note : valeur stockée puis appelée ; autre processus ; contenu de paie sous un nom neutre.
+- 23:57Z K-TRAIN-5, RENDU PARTIEL n°60 (message étiqueté 00:03Z par erreur ; parti à 23:57Z).
+  - 240 relancés sur l'essai : PRÉEXISTANT 209, NOUVEAU 2, NON PROUVÉ 29, À CLASSER (temps) 143. 1 fichier absent de l'essai.
+  - Relance réordonnée (écrans d'abord) à 23:57Z, aucun vitest orphelin, 0 refus de sécurité.
+  - NOUVEAU 1 : src/modules/v2/anschluss/__tests__/ecrans-echt-1218.test.jsx, 0/22 sur l'essai, 2/22 sur le train. Tests « aucune ligne ajoutée » et « textes (pas de select, pas de px, Std.) ; aucune paie ni supabase ». Lot probable : raccords-c1 41705a984a (fusion 2e9e42e079). Analyse : K-REVUE-5, à 23:58Z.
+  - NOUVEAU 2 : src/lib/__tests__/menue-305-jede-quelle-hat-ihren-produzenten.test.js, 0/5 sur l'essai, 1/5 sur le train. Test « chaque producteur nommé est une fonction que le module exporte ». Cause non établie : les 20 producteurs non paie sont bons ; les 2 producteurs de paie ne sont pas ouverts, mais ils sont identiques sur l'essai et le train (0 nom de paie dans le diff). Analyse : K-REVUE-3, à 23:58Z.
+- 23:59Z K-GARDES-T6 : c3/gardes-t6-1219 @de63a43d29, D5. Un membre calculé appelé (appel, appel optionnel, new) → calculé. Test 13 : 5 formes ROUGES, témoins VERTS. Pré-grep COMPTÉ d'abord : NATIF 3/2/3 → ARRÊT, chaque ligne expliquée avant lancement. 13/13 ×2 sur 3 racines. Section LIMITES dans la note. C3 à 23:59Z : 0 paie, lot_fini CONTROLE-OK. Relecture K-REVUE-3, après menue-305.
+- 00:00Z K-REVUE-5, analyse du NOUVEAU n°1 (ecrans-echt-1218) : S + S, aucun effet d'app nouveau. Son message était étiqueté 00:10Z par erreur. L'attribution heuristique de K-TRAIN-5 (raccords-c1) est FAUSSE.
+  - Test 1 : « Teile.jsx: expected 52 to be 51 ». Même cause que warum-1218 (ohne-marke 81ba000dab).
+  - Test 2 : appStand.js l.75, un COMMENTAIRE qui cite le nom du fichier de paie de la semaine (lot K-SELBST-LESEN 4a7d93629a). Preuve en worktree jetable : sans ce mot, le test passe.
+  - C3 a vérifié : appStand.js ne diffère entre la prod et le train 5 que d'1 ligne (TEIL_FELDER). Le code selbst-lesen et le commentaire sont donc déjà en prod, et la clé fix:v2_selbst_lesen_1219 y est AN (ORDRES l.357).
+  - Corrections confiées à K-BANCS-PROD-T5 à 00:01Z (train 6) : le banc défait la ligne ohneMarke ; le COMMENTAIRE d'appStand.js est réécrit. Le banc ne change pas, car ignorer les commentaires affaiblirait une garde de paie.
+- 00:02Z K-REVUE-3, NOUVEAU n°2 (menue-305) : classe (?), banc NON relancé par lui, à juste titre.
+  - Le banc importe lui-même la PAIE : sa table QUELLEN (l.48) contient le fichier de la semaine et un 2e module au nom de paie. Le test rouge fait await import() sur chaque producteur.
+  - Sous la wache, ces imports doivent être refusés. Un VERT sur l'essai sans refus journalisé pourrait donc vouloir dire que la paie a été CHARGÉE par la relance.
+  - Analyse statique : la fermeture commune passe de 1010 à 1023 fichiers, tous non paie. Les autres tests du banc sont verts sur le train. Hypothèses : temps (H1), un non paie changé importé par la paie (H2, source = paie non lue), refus de la garde du train (H3).
+  - CONTRÔLE PAIE demandé à K-TRAIN-5 à 00:03Z, en « now » : journal .refus et .meins du banc sur l'essai, sortie des 5 tests, texte de l'échec sur le train, où sa wache écrit ses refus.
+  - Question à K-REVUE-3 : le test tolère-t-il un import refusé (try/catch, ou filtre par nom) ?
+- 00:04Z C3, piste H5 pour menue-305 (message à K-REVUE-3 étiqueté 00:06Z par erreur ; parti à 00:04Z) :
+  - vite.config.js (essai ET train) met paieBouchonVite() en 1er plugin. Sous vitest, un import de paie est remplacé par un BOUCHON virtuel, sans lire le fichier. Le vert sur l'essai ne voudrait donc pas dire « paie chargée ».
+  - Le plugin change entre l'essai et le train (d65c47d3b2 : décision par le nom avant la résolution, nouvel identifiant ; 0245c5a554 ; 34466275f2).
+  - Le banc (identique sur l'essai, le train et la prod) fait import(pfad) sans try/catch. Il dépendrait donc des noms exportés par le bouchon.
+  - Transmis à K-REVUE-3 pour vérification. Le contrôle paie de K-TRAIN-5 reste demandé : il dira si la wache a vu une lecture.
+- 00:04Z K-REVUE-3 : REFUS LÉGER gardes-t6 de63a43d29.
+  - D5 est BON ; fermetures réelles VERTES.
+  - D6 : un membre calculé appelé de façon indirecte (call, apply, bind, gabarit étiqueté, séquence).
+  - Renvoyé à K-GARDES-T6 à 00:05Z, avec les ajouts aux LIMITES (valeur passée en argument ; le banc ne suit pas les valeurs).
+  - DÉCISION C3 pour clore la boucle : après D6, toute nouvelle forme de la même famille va en réserve R (LIMITES), sauf si elle apparaît dans une fermeture réelle.
+- 00:06Z K-REVUE-3 : NOUVEAU n°2 (menue-305), H5 CONFIRMÉE, classe S. La paie n'a jamais été ouverte ni chargée.
+  - Le vert sur l'essai vient du BOUCHON de paieBouchonVite.
+  - Sur le train, BLOC-A de serveur-bouchon d65c47d3b2 (scripts/paie-garde.vite.mjs l.89) fait d'un spécifieur relatif à la racine (« /src/… ») un chemin à la racine du disque. Le bouchon devient VIDE, sans export nommé → ROUGE.
+  - Preuve par une sonde neutre (sans paie). Le plugin ne s'applique que sous VITEST : aucun effet sur l'app.
+  - Correction D3 confiée à K-SERVEUR-BOUCHON à 00:07Z (version plus stricte de C3 : paie si l'une des 2 lectures du chemin est de la paie ; identifiant sous la racine ; banc import(variable)).
+  - Portée : d'autres NOUVEAU de même cause seront groupés sous d65c47d3b2.
+- 00:06Z K-SERVEUR-BOUCHON : c3/serveur-bouchon-1219 @07fc5c103a, D1, D2 et R14-R18 de K-REVUE-4.
+  - D1 : nouvelle arête de lancement (execPath de node:process, commandes en variable, emballages dans des aides, join et gabarits). Une commande relais ou un script introuvable → classe P « serveur possible », exclue. Résultat : A 252, B 2, C 81, D 47, N 2, P 28 ; json de 411 noms ; oeil et p077-2 en C.
+  - D2 : preuve d'exception comptée sans commentaires, 0 skip ; 4 mutants ROUGES.
+  - R18 : commentaire de vite.config.js corrigé.
+  - Bancs 7/7 ×2 ; vite-config-fermeture 5/5 ×2 depuis un worktree du train 6 ; build factice 0/0.
+  - Déclaré : un 1er passage ROUGE (attendu 21, vrai 20), corrigé ; 28 bancs P, dont des bancs de garde, exclus par prudence.
+  - C3 à 00:07Z : 0 paie, lot_fini CONTROLE-OK. Re-relecture K-REVUE-4 à 00:08Z.
+  - Manquent R19 (fils prouvé gardé) et D3 (identifiant du bouchon), demandés à 00:08Z en petit commit séparé. K-REVUE-3 précise : ne jamais joindre 2 fois un chemin déjà sous la racine.
+- 00:07Z K-TRAIN-5, CONTRÔLE PAIE menue-305 : il écrit « CHARGEMENT POSSIBLE » par prudence (règle de C3 : 0 refus et 5 tests passés).
+  - Le log d'origine était écrasé : 36 logs perdus par la renumérotation de 23:57Z (déclaré).
+  - Relance seule sur l'essai à 00:06Z : .refus 0, .meins 0, 5/5 passés, « 16975 lectures, 0 paie ».
+  - Sur le train, l'échec exact est « expected 'undefined' to be 'function' » ; ce n'est ni un délai ni un refus.
+  - Les refus de .meins sont un sous-ensemble de ceux de .refus : aucun refus manqué par son classement.
+  - CONCLUSION C3 à 00:09Z : PAS de chargement de paie. C3 a lu le plugin de l'essai (scripts/paie-garde.vite.mjs) : tout import de paie qui a un importeur est remplacé par un bouchon virtuel AVANT le chargement, avec les noms relevés chez les importeurs non paie ; le fichier de paie n'est jamais lu. C'est la H5 de K-REVUE-3. Question laissée ouverte à K-REVUE-3 pour un éventuel autre chemin.
+- 00:08Z K-GARDES-T6 : c3/gardes-t6-1219 @04fa0f0810, D6 (call, apply, bind, gabarit étiqueté, séquence). Test 14 : 6 ROUGES. LIMITES 1, 5 et 6 dans la note. 14/14 ×2 sur 3 racines. Pré-grep compté et lignes expliquées avant lancement. C3 à 00:09Z : 0 paie, lot_fini CONTROLE-OK. Relecture K-REVUE-3.
+- 00:10Z K-REVUE-3 : RELU-OK gardes-t6 04fa0f0810. D6 fermé ; ses 4 variantes sont ROUGES ; LIMITES 1 à 6 justes. Branche et prod 2fc9b21219 : 9 fichiers VERTS. R1 : la note cite la prod be0b77c3a3 au lieu de 2fc9b21219 ; correction de la note seule demandée à 00:10Z, puis PRÊT (train 6). menue-305 : il confirme qu'il n'y a pas eu de chargement de paie (sous vitest, src est lu en JS, là où la wache compte).
+- 00:11Z K-GARDES-T6 : c3/gardes-t6-1219 @62b7c2e314 (R1 : NOTE seule, prod 2fc9b21219). Vérifié par C3 : 1 fichier docs, +9 −1. lot_fini CONTROLE-OK 00:11Z. Contient 9a092a610c ; 0 conflit avec le train 6. PRÊT (train 6) posé à 00:11Z (bus be58dab065). Fusion dans le train 6 demandée à K-TRAIN-6 à 00:11Z (message étiqueté 00:12Z par erreur).
+- 00:11Z K-SERVEUR-BOUCHON : c3/serveur-bouchon-1219 @2f18a92911, R19. Le cas ④ vérifie que NODE_OPTIONS porte une wache avant le fils ; sinon ROUGE « fils sans garde » et 0 fils. Contre-épreuves avec un lanceur compteur. 7/7 ×2. C3 à 00:11Z : 0 paie, lot_fini CONTROLE-OK. Ajouté à la relecture de K-REVUE-4. D3 (identifiant du bouchon) reste à livrer ; c'est sa priorité.
+- 00:12Z K-BANCS-PROD-T5 : c3/bancs-prod-t5-1219 @cb39f6c937, correction du NOUVEAU n°1 (ecrans-echt-1218).
+  - Liste fermée des 3 blocs ohne-marke dans Teile.jsx.
+  - appStand.js l.75 : le COMMENTAIRE seul est réécrit (vérifié par C3 : 1 ligne). La garde du banc n'est pas touchée.
+  - Effet en chaîne corrigé pareil dans selbst-lesen-ecran-1219 et dans _lotsBloecke.json. Le banc aus-octet-global-1219 qui lit ce JSON n'a PAS été lancé (NATIF), déclaré.
+  - ecrans-echt-1218 24/24 ×2 et 9 voisins verts ×2.
+  - gesamt-1218 13/14 était déjà rouge avant (« appel de paie refusé ») : NON PROUVÉ (paie).
+  - C3 à 00:12Z : 0 nom de paie, lot_fini CONTROLE-OK. Relecture K-REVUE-5 à 00:13Z.
+- 00:13Z K-REVUE-4 : REFUS LÉGER serveur-bouchon 07fc5c103a, pour 2 défauts LATENTS (aucun vrai banc ne s'échappe aujourd'hui).
+  - Fermés : son D1 (oeil en C, p077-2 dans le json), son D2 (4 mutants), et « 21 → 20 », qui est juste. 7/7 ×2.
+  - L1 : 5 formes de lancement non suivies (import renommé, crochets, Worker, join en variable, promisify).
+  - L2 : ⑩ placé dans un if passe encore la preuve.
+  - Réserve P : une exception est possible pour enveloppe-sondes, pas pour sonde-lauf (vrai serveur vite).
+  - Renvoyé à K-SERVEUR-BOUCHON à 00:13Z (message étiqueté 00:14Z par erreur), avec la même règle de clôture que pour gardes-t6. Ordre : D3 de K-REVUE-3 (identifiant du bouchon) d'abord.
+- 00:13Z K-TRAIN-6 : gardes-t6 62b7c2e314 fusionné dans le train 6, tête 9e32d04308. 0 conflit, 0 paie, --pruefen ×5 rc 0. vite-config-fermeture 14/14 ×2, hors-service 7/7 ×2. Déclaré : il n'a pas relu lui-même le compte de fichiers de la fermeture (le banc est vert). C3 à 00:13Z : lot_fini CONTROLE-OK (68 commits, 0 paie contre l'essai).
+- 00:16Z K-REVUE-5 : RELU-OK bancs-prod-t5 cb39f6c937 (correction du NOUVEAU n°1).
+  - Les 2 comptes sont plus stricts que l'ancien. La garde de paie n'est pas touchée (diff 0 sur sa ligne).
+  - Sa mutation réelle (nom remis dans le vrai commentaire) donne 2 ROUGES.
+  - Les consommateurs de _lotsBloecke.json, natifs, ne sont pas lancés.
+  - Bancs ×2 : 24/24, 14/14, 16/16.
+  - PRÊT (train 6, après la pose du train 5) mis à jour à 00:16Z (bus d2320c146f).
+- 00:16Z K-REVUE-4 : R19 (2f18a92911) OK. Le fils est refusé AVANT tout lancement, et la contre-épreuve compte 0 fils. 2 réserves :
+  - R22 : la reconnaissance de la wache se fait par le NOM. N'importe quel « …wache… » passe, et un chemin avec espace est refusé à tort. Proposition : un fils TÉMOIN qui doit être refusé par la garde avant le vrai fils.
+  - R23 : un message d'assertion qui se lit à l'envers.
+  Le REFUS LÉGER sur 07fc5c103a (L1, L2) tient. R22 et R23 ont été ajoutés à la file de K-SERVEUR-BOUCHON à 00:17Z, après D3, L1 et L2.
+- 00:18Z K-SERVEUR-BOUCHON : c3/serveur-bouchon-1219 @927a36d24d, D3 (identifiant du bouchon, cause du NOUVEAU menue-305).
+  - BLOC-D3 dans paie-garde.vite.mjs : un spez absolu est de la paie si l'une des 2 lectures l'est ; l'identifiant est pris sous la racine, sans jamais joindre 2 fois.
+  - Nouveau banc bouchon-wurzel-1219 au niveau du plugin, sans serveur : 4/4 ×2. La contre-épreuve avec la l.89 d'avant est ROUGE.
+  - menue-305 VERT 5/5 ×2 sur sa branche, 0 paie. Build factice 0/0.
+  - C3 à 00:18Z : 0 paie, lot_fini CONTROLE-OK. Relecture K-REVUE-3 à 00:19Z. Restent L1, L2, R22 et R23.
+- 00:20Z A5 K-VERIF (passage 00:15Z, controle_strict seul, lot_fini non lancé) : bus b35e598c5b, conflits 0, tests 8/8 et 62/62, 0 AVERTISSEMENT. Prod 2fc9b21219 et essai 8246c9bf7d inchangés.
+  - Compteurs : A1=0, A2=3, B1=215, B2=124, B3=2192, C1=0, C2=0, C3=0, C4=161, D=0.
+  - A2 (3) : mz-chunks (+1), selbst-a6-c2 (+1586), zwilling-vorrang (+1). Aucun verdict écrit.
+  - File C3 : ATTENTE 80, dont 55 hors essai. PÉRIMÉ 3 (css-feinschliff, montages-c2-durci, serveur-bouchon 2f18 → 927a). REFUS 1 (r5-domaenen, déjà remplacée).
+  - Liste SERVEUR : 14 (les 13 + natif-bouchon 56d6266fca). Il prend la précision de 23:51Z : la wache passe aux fils par NODE_OPTIONS. natif-garde et natif-bouchon restent à relire avant tout lancement.
+  - NATIF : 6 branches (les 4 connues + gardes-t6 62b7c2e314, nouveau nom à relire, + train-essai-6 9e32d04308, hérité).
+  - Classe A et createServer depuis 23:00Z : seulement les bancs propres de natif-bouchon et natif-garde, aucun en classe A. HEREDOC 0. 0 banc lancé, 0 incident paie. Prochain passage 00:45Z.
+- 00:22Z K-REVUE-3 : RELU-OK serveur-bouchon 927a36d24d (D3).
+  - Pré-grep compté sur les 2 bancs : tout à 0.
+  - Sous wache stricte, 1 worker, 0 refus : bouchon-wurzel-1219 4/4 en UTC et en Europe/Berlin ; menue-305 5/5 en UTC et en Europe/Berlin (vert sous bouchon = NON PROUVÉ (bouchon) pour la paie).
+  - Contre-épreuve causale : avec l'ancienne l.89 remise, menue-305 a 1 échec sur 5 (export problemSchichten absent du bouchon de paie-1). La cause du NOUVEAU n°2 est prouvée.
+  - Sonde du plugin seul : un spez absolu de paie hors racine reste bouchonné, sans resolve. Un spez non paie suit la voie normale. Aucun dossier de paie créé, aucune lecture. Pas de régression sur les imports relatifs de paie.
+  - R1 (déjà là avant D3) : un spez de paie SANS extension passe par this.resolve. Vite fait alors un stat du chemin, sans lecture. Voie gardée exprès ; note seulement.
+  - Le lot reste non PRÊT : L1, L2, R22 et R23 (K-REVUE-4) sont à livrer.
+- 00:23Z K-TRAIN-5 : RENDU n°60 1/3 (étiqueté « 00:25 » par erreur, envoyé à 00:23:40Z). Relance de l'essai 8246c9bf7d terminée, de 23:15:18Z à 00:23:10Z.
+  - 383 = PRÉEXISTANT 342, NOUVEAU 2, NON PROUVÉ 39, À CLASSER 0. 382 fichiers relancés ; bank-wache-revue-1219, absent de l'essai, est NON PROUVÉ (double couche).
+  - NOUVEAU : ecrans-echt-1218 et menue-305, déjà analysés (S).
+  - Déclarations : 36 logs écrasés à 23:57Z ; lanceur coupé 2 fois, 0 orphelin ; relance en UTC seulement ; 4 des 5 refus « processus » sont des git grep (le 5e lui est demandé à 00:26Z).
+- 00:25Z C3 : la version du banc ecrans-echt-1218 vient de l'essai (la prod ne l'avait pas changée depuis a40fa78ada). Teile.jsx a 51 lignes sur l'essai, 52 en prod et sur le train 5. Les 2 causes sont donc déjà en prod.
+  - Contrôle « prod non défaite » : la prod a changé 40 fichiers non paie depuis a40fa78ada. Sur le train 5, 21 sont identiques, 19 fusionnés, 0 revenu à la version de l'essai (contrôle par fichier entier).
+- 00:26Z C3 : rapport « BESOIN COORD2 : classement n°60 » poussé avant l'échéance de 00:30Z (bus f7cea479de) : 0 NOUVEAU (A), 0 (K) ; 2 NOUVEAU (S) ; 39 NON PROUVÉ inconnus ; décision de pose à COORD2. Migrations du train 6 : 0 contre l'essai (lot_fini corrigé, 00:13Z). Le tsv fichier par fichier suivra les messages 2/3 et 3/3.
