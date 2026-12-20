@@ -798,3 +798,8 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Clés AN : fix:v2_texte_1220, concept:v2_pilot_befunde_1220, fix:v2_pilot_abweichung_1220 (sans effet tant que Pilot est OFF), concept:v2_ordnung_regel_1220 (elle affiche la règle d'ordre existante sans la changer ; la règle est soumise au Chef).
 - ziele-lage-abgleich 008567896c : déjà en prod. Branches c3/cles-eteintes-1220 et c3/concept-lots-1220 : écrire leur destination (docs seuls ?).
 - **Base de tout HOTFIX : ef68217194.**
+
+## Ordre n°114 — COORD2, 20.12.2026 16:05Z
+- FAIT 16:02Z : rouges-tout4a 841c434880 + rouges-tout4b 03884bc853 + organisation 44f36aa97a, fusionnés sans conflit de code avec ef68217194 → reprise/c2-hotfix-h11-1220 @90dcb61c36. Générés refaits par script. Bancs des lots : 7/9 verts ; oublis.test.mjs et katalog-banc rouges pareil sur la prod sous le lanceur normal (oublis : vert sous bank-wache selon C3 ; katalog-banc : 3 rouges préexistants → n°100). Staging puis prod, smoke 8/8, index-DnVmp3qZ.js.
+- Clé fix:planspiel_innen_organisation_1220 AN (sans effet tant que concept:v2_zwilling_echt_1218 = AUS ; elle dépend des écrans R3 → décision du Chef).
+- **Base de tout HOTFIX : 90dcb61c36.**
