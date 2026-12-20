@@ -8,8 +8,8 @@
 //  Clé AUS : nachDossierDomaenen() = [] → la porte rend la liste d'hier.  Fiche : docs/schalter/concept-v2-assistent-dossier-1220.md.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { antwortRahmen, frageTyp } from "./assistent.js";
-import { mitRahmenLeser } from "./rahmenLeser.js";
+import { antwortRahmen, frageTyp } from "../gedaechtnis/assistent.js";
+import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";
 import { ausfuehrungsZustand, dossierZeile, zeitBerlin } from "../ansicht/ausfuehrung/stand.js";
 import { folgeZeile } from "../ansicht/ausfuehrung/folge1220.js";
 

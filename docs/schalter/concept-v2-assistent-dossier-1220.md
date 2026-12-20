@@ -1,7 +1,7 @@
 # concept:v2_assistent_dossier_1220 — V2 · Assistent : « Was ist nach meiner Entscheidung passiert? » aus dem Dossier (concept 15.3, l. 1168)
 
 **Clé** : `read_from["concept:v2_assistent_dossier_1220"] = "an"` — AUS par défaut (absente), client seulement. Il faut AUSSI `concept:v2_assistent_1218` (le domaine V2 de Josan, déjà an en prod)
-et `josan:wissen_voll_1213` (la porte des domaines). Lue par `src/modules/v2/gedaechtnis/nachDossier1220.js` (`nachDossierAn`).
+et `josan:wissen_voll_1213` (la porte des domaines). Lue par `src/modules/v2/anschluss/nachDossier1220.js` (`nachDossierAn`).
 
 **Profil** : Büro mit der Ansicht „plan“ und dem Recht `ansicht.entscheidungen` (Geschäftsführung, Disposition). Ein Mitarbeiter hat die Ansicht nicht: « gehört nicht zu deinem Bereich », nichts wird gelesen.
 
@@ -29,11 +29,11 @@ Le banc CALCULE la référence à l'exécution (`anschluss/assistent.js` de la b
 - `AssistentFrage.jsx` (épinglé) : 0 ligne. `nachEntscheidungAntworten` reste tel quel (il attend la forme du dossier pur, pas la forme stockée).
 
 ## Fichiers
-`src/modules/v2/gedaechtnis/nachDossier1220.js` (neu, pur) · `nachDossierQuelle1220.js` (neu, la source) · `src/modules/v2/anschluss/assistent.js` (1 import + 1 expression dans `v2DomaeneDazu`) · `src/modules/assistent/wissen/useWissenQuellen.js` (1 import + 1 appel) · `src/modules/v2/pilot/plan.js` (1 ligne).
+`src/modules/v2/anschluss/nachDossier1220.js` (neu, pur) · `nachDossierQuelle1220.js` (neu, la source) · `src/modules/v2/anschluss/assistent.js` (1 import + 1 expression dans `v2DomaeneDazu`) · `src/modules/assistent/wissen/useWissenQuellen.js` (1 import + 1 appel) · `src/modules/v2/pilot/plan.js` (1 ligne).
 `gedaechtnis/assistent.js`, `dossier/speicher.js` : 0 ligne.
 
 ## Bancs (UTC et Europe/Berlin)
-`src/modules/v2/gedaechtnis/__tests__/assistent-dossier-1220.test.js` (13) : pur, AUS = domaines et routage de la base (référence calculée), AN = la question va au nouveau domaine, la source (bureau seulement, lecture seule).
+`src/modules/v2/anschluss/__tests__/assistent-dossier-1220.test.js` (13) : pur, AUS = domaines et routage de la base (référence calculée), AN = la question va au nouveau domaine, la source (bureau seulement, lecture seule).
 Voisins relancés : `domaenen-alle-1219`, `einstellen-1218`, `lot5-signale-assistent-1218`, `lot6-konvergenz-1218`, `register-profil`, `gruppe-zwilling-1213`, `j2-kette-formulierung`.
 
 ## Standardwerte
