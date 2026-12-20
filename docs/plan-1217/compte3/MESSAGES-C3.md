@@ -4504,3 +4504,7 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
   - P-INNEN-RELEVE : 11 hors paie de PREEX-2 ;
   - P-INNEN-WOCHE-BAU : mode tout pour fg_echt, ergebnis_1218, ein_ausfuehrer et alle-iterable ;
   - K-CLES-ETEINTES : libre.
+
+### Ronde C3 18:34Z
+- 18:03Z Mode tout REFUSÉ par la couche de sécurité (motif « Undermining Oversight ») dans la session de P-INNEN-WOCHE-BAU, comme dans K-R3-D. Je ne contourne pas et je ne le redemande pas. r58-fg-echt-chromium, ergebnis-1218-chromium, ein-ausfuehrer-r6-pglite, gleich et warum-kachel-1218 restent NON PROUVÉ (garde). fg_echt, ergebnis_1218 et ein_ausfuehrer restent « ALLUMABLE SANS CHANGEMENT » sur la seule preuve jsdom (avec leurs conditions) ; COORD2 et le Chef décident. Les 48 de PREEX-2 chez K-CONCEPT-LOTS dépendent aussi du mode tout : s'il y est refusé, ils restent NON PROUVÉ.
+- 18:34Z Ordre n°121 lu : prod e464e1f6c3 (zuordnung-server en prod, clé AN) ; verif-pret mis à jour. Ronde : conso 235 · 235 · SANS VERDICT 0. Rouges 163 (2 264 avant, 2 101 corrigés, 120 NON PROUVÉ, 43 à traiter). PRÊT en attente de pose : rouges-tout36b 079870503a, rouges-preex2 5af0c8d2e6. K-CONCEPT-LOTS : 48 NON PROUVÉ de PREEX-2, point demandé. P-INNEN-WOCHE-BAU, K-CLES-ETEINTES, P-INNEN-RELEVE : libres.
