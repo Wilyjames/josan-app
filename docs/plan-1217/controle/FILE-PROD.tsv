@@ -553,3 +553,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T14:06Z	c3/p-innen-meldungen-1220	64ae15531c	P-INNEN-SIGNALE	C3	CONTROLE-OK	-	-	base ad1a6e2b25 (1 commits)
 2026-12-20T14:07Z	c3/v2-variante-neu-1220	cb2907e9aa	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	concept:v2_variante_neu_1220,fix:v2_antwort_woche_1220	base af681c95c5 (6 commits)
 2026-12-20T14:08Z	c3/v2-lv-ursache-1220	56a2a943c3	K-CLES-ETEINTES	C3	CONTROLE-OK	-	concept:v2_lv_ursache_1220	base af681c95c5 (2 commits)
+2026-12-20T14:16Z	c3/v2-ziele-lage-abgleich-1220	3538d3d614	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	concept:v2_ziele_lage_abgleich_1220	base e01dc77734 (3 commits)
