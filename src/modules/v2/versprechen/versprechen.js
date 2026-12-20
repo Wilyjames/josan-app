@@ -13,7 +13,7 @@
 //  Textes allemands, « Std. », « nicht gelesen » / « nicht gemessen ». Aucun nom, aucun motif d'absence, aucune paie.
 //  PUR : importe seulement ../kern et ../ziel/varianten.js ; aucune horloge, aucune écriture.
 // ============================================================
-import { stundenText, berlinTeile } from "../kern/index.js";
+import { stundenText, berlinTeile } from "../kern/zeit.js";
 import { zielSuche } from "../ziel/varianten.js"; import { anzeigeDatum } from "../zeit/anzeigeDatum.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // I163e : fix:datum_anzeige_1219
 
 /** « 14.12. 22:00 » (Europe/Berlin explicitement, via kern). */

@@ -30,7 +30,7 @@ export const C2_SCHLUESSEL = C2_FICHEN.map((f) => {
   // I107 c) : la pose n porte aussi des fiches « fix- », « perf- » (et « hotfix- ») en -1219 : leur clé est allumée comme les
   // autres (fix-v2-dossier-garde-1219 → fix:v2_dossier_garde_1219). Un préfixe inconnu fait tomber le banc, nommément.
   // I157c (C1 05:34Z) : la fiche ma-sicht-nur-ich-1219.md (clé client ma:sicht_nur_ich_1219) — préfixe « ma » ajouté, rien d'assoupli.
-  const m = n.match(/^(concept|zwilling|fix|perf|hotfix|ma)-(.+)$/);
+  const m = n.match(/^(concept|zwilling|fix|perf|hotfix|ma|css|josan)-(.+)$/);   // K-CORR-PREEX-B (20.12) : « css » (css-v2-feinschliff-1219.md 3e14e977b9, css-v2-ohne-marke-1219.md 0ed50144bc) et « josan » (josan-auftraege-katalog-1219.md), rien d'assoupli
   if (!m) throw new Error(`C2-RECETTE-AN : fiche ${f} — préfixe de clé inconnu`);
   return `${m[1]}:${m[2].replace(/-/g, "_")}`;
 }).sort();
@@ -162,7 +162,7 @@ describe("C2-RECETTE-AN · toutes les clés c2 AN ensemble · 7 hôtes V2 × 390
   it("la carte porte toutes les clés c2 (une par fiche docs/schalter/*-1219.md) à « an »", () => {
     expect(C2_SCHLUESSEL.length).toBeGreaterThanOrEqual(30);
     for (const k of C2_SCHLUESSEL) expect(KARTE[k], k).toBe("an");
-    for (const k of Object.keys(KARTE)) expect(/^(concept|zwilling|fix|perf|hotfix|ma):[a-z0-9_]+_12\d\d$/.test(k), k).toBe(true);   // I107 c) : mêmes préfixes que les fiches (I157c : « ma »)
+    for (const k of Object.keys(KARTE)) expect(/^(concept|zwilling|fix|perf|hotfix|ma|css|josan):[a-z0-9_]+_12\d\d$/.test(k), k).toBe(true);   // I107 c) : mêmes préfixes que les fiches (I157c : « ma » ; K-CORR-PREEX-B : « css », « josan »)
   });
   it("l'outil de texte attrape ce qu'il doit attraper", () => {
     const t = (s, o) => textPruefen(s, o).length;
