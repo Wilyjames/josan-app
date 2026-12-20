@@ -3,3 +3,4 @@ fichier	fuseau	verts/total	rouges (noms masqués)
 TOTAL-PARTIEL 06:19Z	R1R2 6/122 fichiers (2 rouges : seiten-abdeckung 38/39, gate-sweep 36/41) ; R3R4 21/148 passes, toutes vertes ; R5R6 6/74 fichiers, tous verts ; R7R8NP 5/113 fichiers (zeit 33/34, registre corrigé par f2a04a24a3)		
 TOTAL-PARTIEL 06:50Z	R1R2 27/122 fichiers (4 rouges) ; R3R4 77/148 passes, toutes vertes ; R5R6 53/74 fichiers (3 rouges, dont ablaeufe-v2-1216 corrigé par D6) ; R7R8NP 35/113 fichiers (environ 7 rouges)		
 RENDU-FINAL 07:02Z R3R4	2 fuseaux	73/74 fichiers verts, 148/148 passes finies, 0 rouge ; résultats identiques UTC et Berlin	hotfix-wochenplan-1215 0/0 (aucun test lancé, NON PROUVÉ)
+RENDU-FINAL 07:07Z R5R6	2 fuseaux	71/74 fichiers verts, identiques UTC et Berlin, 0 non lancé	ablaeufe-v2-1216 20/22 (sans D6 sur l outil ; corrigé par 2f655be215) ; woche3 15/16 (garde) ; kontrollen 8/10
