@@ -58,7 +58,7 @@ describe("① concept 17.3 — déploiement proposé aux équipes", () => {
     expect(von("einsatzleiter").je.vorbereitung).toContain("concept:v2_signale_1218");
     expect(von("lohn").erste).toBe("vorbereitung");
     expect(von("lohn").je.erweiterung).toEqual([]);
-    expect(von("chefin").je.erweiterung).toEqual(["concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ueberwachung_1218"]);
+    expect(von("chefin").je.erweiterung).toEqual(["concept:v2_ecran_selbst_1217", "concept:v2_selbst_faelle_1217", "concept:v2_ueberwachung_1218", "concept:v2_kataloge_vergleich_1220"]);
     expect(von("master").je.erweiterung).toEqual([]);
   });
   it("stand lu dans la carte : rien lu → « nicht gelesen » ; seul « an » compte ; phase atteinte = suite complète", () => {

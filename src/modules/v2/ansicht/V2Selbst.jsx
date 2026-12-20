@@ -83,10 +83,8 @@ function Inhalt({ porten, nurLesen }) {
 }
 
 /** `porten` : bancs (sinon les portes de la page). Clé AUS : null, aucune lecture. */
-export function V2Selbst(p = {}) { return ueberwachungDazu(vergleichDazu(V2SelbstKern(p), p, katalogRpc)); }   /* V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément d'hier, même objet */ function V2SelbstKern({ porten = null, nurLesen = false } = {}) {
+export function V2Selbst(p = {}) { return ueberwachungDazu(vergleichDazu(V2SelbstKern(p), p, async (n, a) => { const { supabase } = await import("../../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; })); }   /* V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément d'hier, même objet */ function V2SelbstKern({ porten = null, nurLesen = false } = {}) {
   if (!v2SelbstAn()) return null; if (selbstFaelleAn()) return <SelbstFaelle porten={porten} nurLesen={nurLesen} />;   /* V2-SELBST (`concept:v2_selbst_faelle_1217` ; AUS : la suite telle quelle) */
   return <Inhalt porten={porten} nurLesen={nurLesen} />;
 }
-import { selbstFaelleAn } from "./selbst/schalter.js"; import { SelbstFaelle } from "./selbst/SelbstFaelle.jsx"; import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx";   // V2-SELBST (fenêtre V2-SELBST, 18.12) — import en bas
-import { vergleichDazu } from "./selbst/KatalogVergleich.jsx";   // concept 2.5 l.175 (concept:v2_kataloge_vergleich_1220 ; AUS : le même objet)
-async function katalogRpc(name, args) { const { supabase } = await import("../../../supabase.js"); const { data, error } = await supabase.rpc(name, args); if (error) throw error; return data; }   // lecture seule : le client serveur injecté dans KatalogVergleich
+import { selbstFaelleAn } from "./selbst/schalter.js"; import { SelbstFaelle } from "./selbst/SelbstFaelle.jsx"; import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx"; import { vergleichDazu } from "./selbst/KatalogVergleich.jsx";   // V2-SELBST (fenêtre V2-SELBST, 18.12) — import en bas

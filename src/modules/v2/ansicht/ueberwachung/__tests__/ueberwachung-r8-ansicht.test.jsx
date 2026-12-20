@@ -19,8 +19,9 @@ const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 // Le code d'avant de V2Selbst.jsx SANS sha figé (ordre COORD3 13:08Z) : liste FERMÉE des compléments de R8, [aujourd'hui, avant].
 const SELBST_KOMPLEMENTE = Object.freeze([
-  ["export function V2Selbst(p = {}) { return ueberwachungDazu(V2SelbstKern(p)); }   /* V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément d'hier, même objet */ function V2SelbstKern({", "export function V2Selbst({"],
+  ["export function V2Selbst(p = {}) { return ueberwachungDazu(vergleichDazu(V2SelbstKern(p), p, async (n, a) => { const { supabase } = await import(\"../../../supabase.js\"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; })); }   /* V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément d'hier, même objet */ function V2SelbstKern({", "export function V2Selbst({"],
   [' import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx";', ""],
+  [' import { vergleichDazu } from "./selbst/KatalogVergleich.jsx";', ""],   // 20.12 (C3, concept:v2_kataloge_vergleich_1220) : relais de la comparaison, même ligne, aucune ligne ajoutée
 ]);
 const amBasis = (p) => vorher(lies(p), SELBST_KOMPLEMENTE, p);
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -83,8 +84,13 @@ describe("clé concept:v2_ueberwachung_1218 et hôte", () => {
     // réserve A6 : depuis le départ commun avec l'essai, toute ligne changée de V2Selbst.jsx est un complément connu
     const d = essaiDiff(WURZEL, p);
     expect(d, `NON PROUVÉ : réf ${ESSAI_REF} absente (fetch par nom)`).not.toBeNull();
-    expect(diffFremd(d, SELBST_KOMPLEMENTE)).toEqual([]);
-    expect(diffFremd(`${d}\n+export const X = 1;`, SELBST_KOMPLEMENTE)).toEqual(["+ export const X = 1;"]);
+    // 20.12 (C3, concept:v2_kataloge_vergleich_1220) : R8 est déjà dans le départ commun avec l'essai quand son « - » porte la ligne R8 ;
+    // alors le diff ne contient QUE le relais de la comparaison (liste fermée MEINE : [aujourd'hui, la ligne R8 d'avant]). Sinon : toute la liste.
+    const R8_ZEILE = SELBST_KOMPLEMENTE[0][0].replace(/vergleichDazu\(V2SelbstKern\(p\), p, .*?\}\)\); \}/, "V2SelbstKern(p)); }");
+    const MEINE = [[SELBST_KOMPLEMENTE[0][0], R8_ZEILE], SELBST_KOMPLEMENTE[2]];
+    const liste = d.includes(`-${R8_ZEILE}`) ? MEINE : SELBST_KOMPLEMENTE;
+    expect(diffFremd(d, liste)).toEqual([]);
+    expect(diffFremd(`${d}\n+export const X = 1;`, liste)).toEqual(["+ export const X = 1;"]);
   });
   it("textes : pas de px hors 1px, pas de « h »", () => {
     for (const f of ["schalter.js", "register.js", "modell.js", "V2Ueberwachung.jsx"]) {
