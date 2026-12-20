@@ -585,3 +585,12 @@
   - Non lancés, à cause du pré-grep NATIF : regles-ecran-1219, c2-maquette-tafel.
   - RÉSERVE : les empreintes AUS de la base sont FIGÉES dans le banc, et le banc lance un git show de 437ee538df dans un processus fils. Si un train change tafelBild ou TafelAnsicht, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
   - T3 67d547b398 sera relivré par-dessus c9dc227182 : ne PAS fusionner 67d547b398.
+- C3 03:03Z PRÊT (train 6) c3/v2-assistent-kontext-1220 @e82e201525 (C-ASSISTENT lot 2). Empilé sur le lot 1 a82c06928f, base 437ee538df, 1 commit de plus, 5 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_assistent_kontext_1220 (AUS), fiche docs/schalter/concept-v2-assistent-kontext-1220.md, 1 ligne dans le plan des clés.
+  - Changements : anschluss/assistent.js, 1 import et 1 enveloppe kontextMit ; nouveau gedaechtnis/kontext1220.js (AssistentFrage non touché).
+  - AN : le contexte de l'Assistent ne garde que les Baustellen que le profil voit encore. Celles qui sont retirées sont comptées, jamais nommées ; un autre profil n'en voit rien.
+  - AUS : kontextMit rend le MÊME objet.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots concept PRÊT (T2 c9dc227182 compris).
+  - Bancs, UTC et Berlin, 0 refus : c3-assistent-kontext-1220 6/6, c3-assistent-option-gueltig-1220 12/12, lot5-signale-assistent-1218 17/17.
+  - Limite écrite dans la fiche : les réponses « Personal einstellen? » et les refus de droit ne mettent pas le contexte à jour.
+  - RÉSERVE, la même qu'au lot 1 : git show de la prod dans un processus fils, et copie temporaire dans le dossier source. La méthode est corrigée à partir du lot 3.
