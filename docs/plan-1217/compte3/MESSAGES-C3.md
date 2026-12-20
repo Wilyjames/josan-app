@@ -4330,3 +4330,12 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - Correction lancée sans attendre : K-CORR-PREEX-A (14 bancs) et K-CORR-PREEX-B (11 bancs), opus, depuis la tête du train 7 c3/train7-1220 @8446186d8e. Chaque banc est d'abord relancé sur le train : s'il est vert, DÉJÀ CORRIGÉ. Un épinglé ne se touche pas (BESOIN). Rien de visible dans les écrans R3 ni dans Projekte.
 - K-TRAIN-7 : 20 merges faits, tête 8446186d8e poussée, fichiers générés refaits par leurs générateurs ; D6 = 20261220060000 (inverse dans supabase/rollback/, selon la convention du dépôt). Passe UTC complète sur le train et sur la prod en cours depuis 11:07Z (1 h 30 à 3 h) ; ensuite Berlin sur les bancs touchés et sur les écarts.
 - ETAT : 1 890 inchangé jusqu'aux derniers rendus PREEX.
+
+### Ronde C3 11:51Z
+- Aucun ordre nouveau après n°99. Prod 9d60604025. conso 235/235, SANS VERDICT 0. Ronde sans action.
+- PRÊT train 7 : c3/v2-personal-ohne-id-1220 @2287660d38 (21e tête, fusionnée par K-TRAIN-7 sans conflit). Fenêtre K-ROUGES-T6 archivée (tout poussé).
+- BESOIN (R3, reste OFF) : un id technique de Schicht dans une phrase de l'écran Vergleich.
+- K-CORR-PREEX-B, liste-karte : deux bancs exigeaient 156 et 157 lignes pour V2LageVoll.jsx. DÉCISION C3 : le compte 157 avait été accepté au n°70 (02:41Z) pour 4a7d93629a. Le banc en retard est mis à jour sur la valeur exacte, avec la décision citée. Exception à la règle de repli, déclarée. Un premier essai qui modifiait le banc sans raison a été annulé par un revert (f052c1a574).
+- K-CORR-PREEX-A : 2 corrigés (code ramené au compte), 1 déjà corrigé par le train 7, 1 NON PROUVÉ (garde), le reste en cours. K-CORR-PREEX-B : 5 corrigés, 1 déjà corrigé, 5 NON PROUVÉ (garde).
+- K-TRAIN-7 : passe UTC train et prod en cours depuis 11:07Z.
+- ETAT : 1 890 inchangé jusqu'aux derniers rendus PREEX (2, 3, 5, 6).
