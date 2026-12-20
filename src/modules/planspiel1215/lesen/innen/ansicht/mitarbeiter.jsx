@@ -3,6 +3,7 @@
 // (période seulement, jamais le lieu), sa Fahrgemeinschaft. Absence : « abwesend », jamais le motif.
 // Lecture seule. Clé planspiel:innen_ansicht_1218 (AUS), lue par l'hôte.
 import InnenAnsicht from "./InnenAnsicht.jsx";
+import { MitarbeiterListen, listenAn } from "./listen1220.jsx";   // PS-C6 1220 (fix:planspiel_innen_listen_1220, AUS : rien de plus)
 import { pfadOder, SPEZIAL_CSS, wochenTage, kwText, zeitraum, tagKurz, liste, gelesen, NICHT_GELESEN } from "./_spezial.js";
 
 const ROLLE = { fahrer: "Fahrer", mitfahrer: "Mitfahrer" };
@@ -62,6 +63,7 @@ export function MitarbeiterWoche({ ma, kw, heute }) {
         <Abschnitt titel="Fahrgemeinschaft" wert={ma.fahrgemeinschaft} leer="keine">
           <ul>{liste(ma.fahrgemeinschaft).map((f, i) => <li key={i}>{tagKurz(f.datum)} · {ROLLE[f.rolle] || "dabei"}</li>)}</ul>
         </Abschnitt>
+        {listenAn() ? <MitarbeiterListen ma={ma} kw={kw} /> : null}
       </div>
     </div>
   );
