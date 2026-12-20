@@ -18,3 +18,13 @@ export function nachweisDazu(el) {
   if (!nachweisAn()) return el;
   return <>{el}<Bildschirm /></>;
 }
+
+// C3 (20.12.2026, RESTE-CONCEPT l.270) : « Beleg · Stand » sous le Dossier réel. Clé concept:v2_beleg_stand_1220 AUS (absente, illisible,
+// ≠ « an ») : `belegDazu(el)` rend `el` LUI-MÊME (même objet), l'écran n'est pas chargé. Fiche : docs/schalter/concept-v2-beleg-stand-1220.md.
+export const V2_BELEG_STAND_1220 = "concept:v2_beleg_stand_1220";
+export const belegAn = () => { try { return schalterAn(V2_BELEG_STAND_1220) === true; } catch { return false; } };
+const BelegBild = faul(() => import("./V2BelegStand.jsx").then((m) => ({ default: m.V2BelegStand })), { still: true });
+export function belegDazu(el) {
+  if (!belegAn()) return el;
+  return <>{el}<BelegBild /></>;
+}
