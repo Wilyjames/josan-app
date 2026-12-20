@@ -140,3 +140,16 @@ export const FAKEZAHLEN_SCHALTER = "fix:planspiel_keine_fakezahlen_1219";
 export function ohneFakezahlenAn(an = schalterAn) {
   try { return an(FAKEZAHLEN_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  PS-C3 1220 · fix:planspiel_innen_kommunikation_lesen_1220 — l'intérieur « Kommunikation » reçoit la LECTURE des Nachrichten et
+//  des Fäden (host/kommunikationQuelle.js) : EN-TÊTES SEULEMENT (art, Datum, dringend, Aufgabe offen/erledigt, Zahl), jamais le
+//  corps ; seulement les fils de la personne connectée. N'agit que si planspiel:innen_quellen_1218 est AN. Clé absente, illisible ou
+//  ≠ "an" = AUS : innenQuellenJe rend l'objet reçu tel quel, l'intérieur d'avant, à l'octet. Aucune écriture.
+//  Fiche : docs/schalter/fix-planspiel-innen-kommunikation-lesen-1220.md.
+// ============================================================
+export const KOMMUNIKATION_LESEN_SCHALTER = "fix:planspiel_innen_kommunikation_lesen_1220";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function kommunikationLesenAn(an = schalterAn) {
+  try { return an(KOMMUNIKATION_LESEN_SCHALTER) === true; } catch { return false; }
+}
