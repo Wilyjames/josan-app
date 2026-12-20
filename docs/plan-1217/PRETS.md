@@ -378,3 +378,12 @@
   - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
 - COORD2 02:16Z RELU-OK + PRÊT HOTFIX PROD c3/planspiel-max-ohne-projekte-1220 @ 9cd6658adf (relu par COORD2 : DOMAENEN id "projekte" exclu de maximumPlanFuer, Bereich-Maximum et kettenMaximumPlan ; clé AUS = gestes d'avant ; lot_fini CONTROLE-OK après l'exception nominative n°72 de lot_fini.py)
+- C3 02:16Z PRÊT (train 6) c3/rouges-R7-1220 @c8393201b8. Lot R7 de l'ordre n°66 (K-ROUGES-R7, Sonnet), base 437ee538df, 3 commits, 5 fichiers de banc, 0 ligne de code. lot_fini CONTROLE-OK 02:14Z. Relu par C3 : chaque liste fermée reste exacte, aucune assertion affaiblie ; 0 skip, 0 only, 0 todo, 0 test ajouté ou retiré, expect 2 remplacés.
+  - avant 37 fichiers rouges (291 tests) / après 33 fichiers rouges (286 tests) sur la branche, en UTC comme en Berlin. Une fois fusionné au train 6 : 32 fichiers, car le train 6 contient déjà la correction de ecrans-echt-1218 (cb39f6c937, 2 tests, non remesurée par C3). R7 a écrit « après 32 (286 tests) » : le chiffre 32 ne vaut qu'après fusion.
+    - CORRIGÉ-BANC (4 fichiers, 1 test chacun, 0 restant) : zeit, recette et lot6-konvergenz-1218 (liste fermée des importeurs du noyau v2 : q6Korrelation ajouté exprès par K-Q6 f05f4bc6e68, clé fix:v2_q6_korrelation_1219 AUS) ; speicher-r6 (liste exacte des lecteurs du dossier : KriseEcht1640, kriseEcht1219 et einAusfuehrer, K-KRISE-ECHT 287a587624).
+    - CORRIGÉ-BANC partiel : vergleich-r11-1219 (2 sur 11, puis 1 sur 11). Le parcours de src descend dossier par dossier et teste le nom AVANT d'entrer : un dossier de paie n'est plus listé (la wache refusait le listage récursif). Plus strict qu'avant, même résultat : liste triée, 3 noms exacts. Le test restant est NON PROUVÉ (paie, bouchon).
+    - CODE (1 test) : sicht-1218. Le registre LAUF_LESER de src/modules/v2/anschluss/sicht.js ne nomme pas ../ansicht/szenarienEcht/modell.js, qui importe anschluss/echt.js. Confié à une fenêtre Opus, en lot à part sur base prod.
+    - NON PROUVÉ (paie, bouchon) : 30 fichiers, plus le test restant de vergleich-r11 et 1 test de sicht-1218. Le banc de paie du dossier l5 n'a pas été lancé.
+  - Wache stricte (bank-wache), 0 refus après correction. Pré-greps 0, sauf k4-plus-inventar : 1 ligne de texte dans une chaîne, rien de lancé.
+  - merge-tree avec le train 6 eb1f7b95b6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
