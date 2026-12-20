@@ -282,3 +282,11 @@
     - un pré-grep pipé dans cut.
     Les règles ont été rappelées.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 00:16Z PRÊT (train 6, APRÈS la pose du train 5) c3/bancs-prod-t5-1219 @cb39f6c937. Il remplace la ligne de 23:38Z (a5ce311629) et ajoute 1 commit : la correction du NOUVEAU n°1 de n°60 (ecrans-echt-1218, classé S par K-REVUE-5).
+  - Teile.jsx : liste fermée des 3 blocs ohne-marke, chaque bloc trouvé 1 fois, avec 2 comptes plus stricts que l'ancien.
+  - src/modules/v2/anschluss/appStand.js l.75 : COMMENTAIRE seul. Le nom du fichier de paie est remplacé par « le fichier de la semaine ». 1 ligne, 0 code. La garde « aucune paie ni supabase » du banc n'est PAS touchée.
+  - Effet en chaîne corrigé pareil : selbst-lesen-ecran-1219 (1 ligne) et src/__tests__/c2-aus-octet-global-1219/_lotsBloecke.json (1 bloc). Leurs consommateurs, _lotsBloecke.js et aus-octet-global-1219, ne sont PAS lancés (NATIF) : NON PROUVÉ sur ce point.
+  - RELU-OK K-REVUE-5 à 00:16Z. Elle a fait sa propre mutation : le nom remis dans le vrai commentaire → 2 ROUGES. Bancs ×2 : ecrans-echt-1218 24/24, selbst-lesen-ecran-1219 14/14, warum-1218 16/16.
+  - lot_fini CONTROLE-OK 00:12Z. Delta : 5 fichiers, 0 nom de paie.
+  - Déclaré : gesamt-1218 est à 13/14, déjà avant ce lot (« appel de paie refusé ») : NON PROUVÉ (paie), hors delta.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
