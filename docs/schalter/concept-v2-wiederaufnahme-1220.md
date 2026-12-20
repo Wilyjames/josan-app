@@ -43,7 +43,7 @@ avant et après « Rückgängig … » (banc). Aucune migration, aucune écritur
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/v2/ansicht/ausfuehrung/__tests__/ausfuehrung-wiederaufnahme-1220.test.jsx` (8) : pur ; AUS = écran rendu clé ABSENTE dans le même processus,
-identique aux variantes « aus », « AN », « true » et à un lecteur qui lève ; le texte de V2Ausfuehrung.jsx ne porte que 2 lignes marquées (lu, rien écrit) ; AN : reprise, correction montrée, aucun appel de plus, aucun id.
+identique aux variantes « aus », « AUS », « », « AN », « true », une valeur illisible et un lecteur qui lève ; le texte de V2Ausfuehrung.jsx ne porte que 2 lignes marquées (lu, rien écrit) ; AN : reprise, correction montrée, aucun appel de plus, aucun id.
 
 ## Standardwerte
 Dates en heure de Berlin, TT.MM.JJJJ HH:MM ; « même objet » = égalité exacte du champ objekt du dossier ; aucune valeur figée.
