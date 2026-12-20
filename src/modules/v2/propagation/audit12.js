@@ -139,15 +139,80 @@ export function dossierAkte(d, { objektVersionen = {}, aktionen = [] } = {}) {
   return { dossierId: d.id, quelle: d.quelle, ursachen: (d.ursachen || []).map((u) => u.ereignis), versionen, aktionen: erledigt };
 }
 
-/** Le critère de fin (12.1) : fermé seulement quand le profil qui agit a « ergebnisGeprueft ». */
-export function abschlussStand(d, marken = {}) {
+/** Le critère de fin (12.1) : fermé seulement quand le profil qui agit a « ergebnisGeprueft ».
+ *  3e argument (lot c3/v2-abschluss-ln-1220) : { karte, lnAnnahmen }. Clé concept:v2_abschluss_ln_1220 AUS (ou carte absente) :
+ *  l'objet d'hier, à l'identique. AN, dossier d'un LN refusé : fermé seulement si, EN PLUS, la pièce lue est recevable et
+ *  acceptée par le destinataire habilité (`lnAbschluss`) ; non lue → « offen », avec « nicht gelesen ». */
+export function abschlussStand(d, marken = {}, { karte = null, lnAnnahmen = null } = {}) {
   if (!d) return null;
   const kriterium = [...new Set((d.ursachen || []).map((u) => (ereignisDef(u.typ) || {}).abschluss).filter(Boolean))];
   const handeln = empfaengerFuer(d)[0] || null;
   const m = (marken && handeln && marken[`${d.id}|${handeln}`]) || {};
   const zu = m.ergebnisGeprueft === true;
+  const ln = abschlussLnAn(karte) ? lnAbschluss(d, { lnAnnahmen }) : null;
+  if (ln) {
+    const fertig = zu && ln.zu;
+    return { dossierId: d.id, stand: fertig ? "abgeschlossen" : "offen", handeln, kriterium, ln: { gelesen: ln.gelesen, zu: ln.zu, text: ln.text },
+      text: fertig ? `Ergebnis geprüft · ${ln.text}` : `Offen bis: ${kriterium.join(" · ") || "Kriterium nicht gelesen"} · ${ln.text}` };
+  }
   return { dossierId: d.id, stand: zu ? "abgeschlossen" : "offen", handeln, kriterium,
     text: zu ? "Ergebnis geprüft" : `Offen bis: ${kriterium.join(" · ") || "Kriterium nicht gelesen"}` };
+}
+
+// ------------------------------------------------------------
+//  LOT c3/v2-abschluss-ln-1220 — concept 12.1 l. 897 (12-14) : « LN rejeté ou incomplet » → le dossier ne se clôt que sur
+//  « une version recevable et prise en compte par le destinataire habilité ». Clé concept:v2_abschluss_ln_1220 (AUS).
+//  Source de l'acceptation : la pièce (leistungsnachweise : status, version, geprueft_von, geprueft_am) rattachée au fait
+//  `ln:<objektRef>`, lue par l'appelant (`lnAnnahmen`, clé = d.quelle). Aucune lecture n'existe aujourd'hui côté V2 qui
+//  rattache la pièce au fait (la lecture ln/ruecklauf.js v2_ln_ruecklauf_lesen ne rend aucun identifiant) → « nicht gelesen », et le dossier reste ouvert.
+// ------------------------------------------------------------
+export const V2_ABSCHLUSS_LN_SCHALTER = "concept:v2_abschluss_ln_1220";
+/** La clé, lue dans la carte read_from déjà lue (aucune lecture de plus). Seul « an » allume. */
+export function abschlussLnAn(karte) {
+  try { return !!karte && typeof karte === "object" && karte[V2_ABSCHLUSS_LN_SCHALTER] === "an"; } catch { return false; }
+}
+//  Vocabulaire de leistungsnachweise (status angefordert · eingereicht · abgelehnt · akzeptiert ; geprueft_von, geprueft_am,
+//  version) : « akzeptiert » est posé par la porte d'acceptation (droit LN) et nomme le contrôleur dans geprueft_von. Aucune personne
+//  affichée (geprueft_von n'est que testé présent), aucun montant. Aucun import neuf (le banc de mutation I94 recopie ce fichier).
+const ANNAHME = "Annahme beim berechtigten Empfänger";
+const BERLIN_TAG = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" });
+/** « TT.MM.JJJJ » (jour de Berlin) d'un instant ISO ; illisible → null. */
+export function datumText(iso) {
+  const t = typeof iso === "string" && iso.trim() ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return null;
+  const teile = Object.fromEntries(BERLIN_TAG.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  return teile.day && teile.month && teile.year ? `${teile.day}.${teile.month}.${teile.year}` : null;
+}
+/**
+ * L'état de la pièce APRÈS le refus. `z` = { status, version, geprueft_von, geprueft_am } lue par l'appelant (aucune lecture ici).
+ * `abgelehntVersion` (facultatif) : la version refusée ; donnée → seule une version PLUS RÉCENTE est recevable.
+ * Ligne absente ou illisible → « nicht gelesen », jamais « angenommen ». → { gelesen, angenommen, text }
+ */
+export function lnAnnahme(z, { abgelehntVersion = null } = {}) {
+  const status = z && typeof z === "object" && typeof z.status === "string" ? z.status : null;
+  if (!status) return { gelesen: false, angenommen: false, text: `${ANNAHME}: nicht gelesen` };
+  const version = Number.isInteger(z.version) && z.version >= 1 ? z.version : null;
+  if (Number.isInteger(abgelehntVersion) && version === null) return { gelesen: false, angenommen: false, text: "Version nach der Ablehnung: nicht gelesen" };
+  if (Number.isInteger(abgelehntVersion) && version <= abgelehntVersion) return { gelesen: true, angenommen: false, text: "Noch keine neue Fassung nach der Ablehnung" };
+  if (status === "akzeptiert") {
+    const wer = typeof z.geprueft_von === "string" && z.geprueft_von.trim() !== "";
+    const am = datumText(z.geprueft_am);
+    if (!wer || !am) return { gelesen: false, angenommen: false, text: `Angenommen, aber ${!wer ? "berechtigter Empfänger" : "Datum der Annahme"}: nicht gelesen` };
+    return { gelesen: true, angenommen: true, text: `Annehmbare Fassung${version ? ` (Version ${version})` : ""} vom berechtigten Empfänger angenommen am ${am}` };
+  }
+  if (status === "eingereicht") return { gelesen: true, angenommen: false, text: `Neue Fassung eingereicht, ${ANNAHME} offen` };
+  if (status === "abgelehnt") return { gelesen: true, angenommen: false, text: "Noch abgelehnt, keine annehmbare Fassung" };
+  if (status === "angefordert") return { gelesen: true, angenommen: false, text: "Neue Fassung angefordert, noch nicht eingereicht" };
+  return { gelesen: false, angenommen: false, text: `${ANNAHME}: nicht gelesen` };
+}
+/** Un dossier dont une cause est « LN abgelehnt ». */
+export const lnDossier = (d) => !!d && (d.ursachen || []).some((u) => u && u.typ === "ln_abgelehnt");
+/** L'état de clôture LN d'un dossier ; pas un dossier LN → null. → { dossierId, zu, gelesen, text } */
+export function lnAbschluss(d, { lnAnnahmen = null } = {}) {
+  if (!lnDossier(d)) return null;
+  const z = lnAnnahmen && typeof lnAnnahmen === "object" && Object.prototype.hasOwnProperty.call(lnAnnahmen, d.quelle) ? lnAnnahmen[d.quelle] : null;
+  const a = lnAnnahme(z);
+  return { dossierId: d.id, zu: a.angenommen, gelesen: a.gelesen, text: a.text };
 }
 
 /**
