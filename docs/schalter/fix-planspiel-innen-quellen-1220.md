@@ -55,3 +55,15 @@ Lecture refusée, tombée ou illisible → source non posée → « <source>: ni
 - wochenplan.sperren : aucune lecture pure rend la liste complète (ArbZG, Pflicht…) ; `schulungsSperren` n'en est qu'une part dérivée (un « 0 gesperrt » faux pour le reste), son grund n'est jamais lu → BESOIN (si voulu : « gesperrt » seulement, une lecture dédiée à créer).
 - signale.meldungen : `notificationsRepository.list(who)` exige l'identité de l'appareil → BESOIN.
 **Bancs** : `host/__tests__/innen-quellen-b-1220.test.js` (AUS = même objet ; AN = forme ; tombée = nicht gelesen ; liste blanche ; sans vue rien n'est lu ; fichier lecture seule).
+
+## Sources ajoutées (P-INNEN-LIEN-MA, ordre n°91 — le lien compte ↔ Mitarbeiter)
+
+Le lien existe déjà, sans migration : `profiles.mitarbeiter_id` (l'id KV de la fiche, posé à l'invitation ; la règle de l'app `lib/profil-laden.js#eigeneAkte`). Il remplace la ligne « mitarbeiter · tagesberichte, ln, nachrichten : NON branchées » ci-dessus pour deux des trois sources.
+
+| domaine · source | lecture (lecture seule, droit de l'écran) | écart déclaré |
+|---|---|---|
+| mitarbeiter · tagesberichte | `tagesberichtRepository.team(standFenster())` (RPC `tagesbericht_team`, Leitung seulement : le serveur refuse les autres) × `admin-accounts` « list » (l'écran Konten prüfen des Stammdaten), réduit à `{ id, mitarbeiter_id }`, par `profiles.mitarbeiter_id` → `[{ ma, datum, status }]` ; seulement avec les vues « berichte » ET « stamm » et les fiches de l'hôte | fenêtre fixe de 35 jours (comme tbStand : le point d'accroche ne reçoit pas la KW) ; sans le repli par e-mail d'`eigeneAkte` (les fiches de l'hôte n'ont pas d'adresse) ; une fiche visée par deux comptes ne sort pas ; la vue « tagesberichte_team » n'est pas dans `ansichtenVon` : « berichte » sert de garde, comme pour tbStand |
+| mitarbeiter · nachrichten | `state:msgs` (le fil MA ↔ Disposition, l'écran « Mitteilungen » ; chaque message porte déjà `maId`, l'id de la fiche) par `sGet` → `[{ ma, profil, datum, richtung }]` ; seulement avec la vue « msgs » et les sujets du profil qui regarde (`roles.js#themenVon`) | `profil` = le profil du sujet (`ln` → `lnb`, sinon le nom du sujet : `allgemein`, `problem`, `kraftstoff`…), pas un compte ; le sujet de la paie ne sort JAMAIS, même pour un profil qui le lit ; ni texte, ni nom, ni auteur ; l'hôte passe désormais `profil` aux entrées (`innen.js` → `innenQuellenJe` → `f({ rechte, basis, profil })`) |
+| mitarbeiter · ln | NON branchée → BESOIN | le rec de `state:ln` (l'écran LN-Management) porte une clé de Kasten et un NOM (`wer`), jamais un id de fiche ni un compte : le lien compte ↔ Mitarbeiter n'y sert pas. Besoin écrit : `docs/plan-1217/compte3/P-INNEN-LIEN-MA.md` |
+
+**Bancs** : `host/__tests__/innen-lien-ma-1220.test.js` (liste exacte des sources en `toEqual` ; lien ; AUS = même objet ; AN = lu ; sans vue rien n'est lu ; tombé = « nicht gelesen » ; jamais le texte, l'adresse ni le sujet de la paie ; le lecteur Mitarbeiter reçoit les deux sources, ln reste « nicht gelesen ») ; `innen-quellen-1220.test.js` : la liste exacte des sources Mitarbeiter mise à jour.

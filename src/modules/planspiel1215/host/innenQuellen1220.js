@@ -19,6 +19,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const QUELLEN_1220_SCHALTER = "fix:planspiel_innen_quellen_1220";   // littérale : scripts/messung-schalter-manifest.mjs la lit
+export const MSGS_KEY = "state:msgs";   // le fil MA ↔ Disposition (legacy/App.jsx lade, data/kvLeseQuellen.js)
 
 export function quellen1220An(an = schalterAn) {
   try { return an(QUELLEN_1220_SCHALTER) === true; } catch { return false; }
@@ -113,6 +114,54 @@ export function baustelleFahrzeugeFlach(schichten, fahrzeuge, zuordnungen, fuerM
   return aus;
 }
 
+/** P-INNEN-LIEN-MA (ordre n°91) — LE LIEN COMPTE ↔ MITARBEITER : profiles.mitarbeiter_id (l'id KV de la fiche, posé à l'invitation),
+ *  la règle de l'app (lib/profil-laden.js#eigeneAkte : l'id d'une fiche vivante ; ici SANS le repli par e-mail, les fiches de l'hôte
+ *  n'ont pas d'adresse). `konten` = admin-accounts « list » (l'écran Konten prüfen des Stammdaten), réduit à { id, mitarbeiter_id } ;
+ *  `mitarbeiter` = les fiches de l'hôte ([{ id }]). → Map profil_id → id de la fiche ; une fiche visée par deux
+ *  comptes ne sort pas (un doublon n'est pas une identité). null si illisible. */
+export function kontoZuMa(konten, mitarbeiter) {
+  if (!Array.isArray(konten) || !Array.isArray(mitarbeiter)) return null;
+  const t = (v) => (v == null ? "" : String(v).trim());
+  const fiches = new Set(mitarbeiter.filter(istObj).map((m) => t(m.id)).filter(Boolean));
+  const paare = konten.filter(istObj).map((k) => [t(k.id), t(k.mitarbeiter_id)]).filter(([p, m]) => p && m && fiches.has(m));
+  const zahl = new Map(); for (const [, m] of paare) zahl.set(m, (zahl.get(m) || 0) + 1);
+  return new Map(paare.filter(([, m]) => zahl.get(m) === 1));
+}
+
+/** Tagesberichte (P-INNEN-LIEN-MA) : tagesberichtRepository.team({ von, bis }) (personen[].profil_id, tage[].{ datum, status }) ×
+ *  kontoZuMa → [{ ma, datum, status }]. JAMAIS repris : email, person, funktionen, von/bis, les comptes (n_erledigt…), le texte.
+ *  Un compte sans fiche ne sort pas. null si illisible. */
+export function tagesberichteFlach(team, zuMa) {
+  if (!istObj(team) || !Array.isArray(team.personen) || !(zuMa instanceof Map)) return null;
+  const aus = [];
+  for (const p of team.personen) {
+    if (!istObj(p)) continue;
+    const ma = zuMa.get(String(p.profil_id == null ? "" : p.profil_id).trim());
+    if (!ma) continue;
+    for (const g of Array.isArray(p.tage) ? p.tage : []) {
+      if (!istObj(g) || !tagVon(g.datum)) continue;
+      aus.push({ ma, datum: tagVon(g.datum), status: g.status == null ? null : String(g.status) });
+    }
+  }
+  return aus;
+}
+
+/** Le fil MA ↔ Disposition (state:msgs, l'écran « Mitteilungen » : msgTopic, from « ma » | « dispo », maId = l'id de la fiche) →
+ *  [{ ma, profil, datum, richtung }] : richtung « an » (du MA), « von » (de la Disposition) ; profil = le profil du sujet (ln → lnb,
+ *  sinon le nom du sujet). SEULEMENT les sujets de `themen` (roles.js#themenVon du profil qui regarde) ; le sujet de la paie ne sort
+ *  JAMAIS, même permis. JAMAIS repris : text, name, von, rd, rm. null si illisible. */
+export const THEMA_PROFIL = Object.freeze({ ln: "lnb" });
+export function nachrichtenFlach(msgs, themen) {
+  if (!Array.isArray(msgs) || !Array.isArray(themen)) return null;
+  const t = (v) => (v == null ? "" : String(v).trim());
+  const PAIE_THEMA = /^l[o]hn|gehalt|paie/i;
+  const erlaubt = new Set(themen.map(t).filter((x) => x && !PAIE_THEMA.test(x)));
+  return msgs.filter((m) => istObj(m) && t(m.maId) && m.zurueckgezogen !== true && (m.from === "ma" || m.from === "dispo"))
+    .map((m) => ({ m, thema: t(m.topic) || "allgemein" }))
+    .filter(({ thema }) => erlaubt.has(thema) && !PAIE_THEMA.test(thema))
+    .map(({ m, thema }) => ({ ma: t(m.maId), profil: THEMA_PROFIL[thema] || thema, datum: tagVon(m.ts), richtung: m.from === "ma" ? "an" : "von" }));
+}
+
 /** LE POINT D'ACCROCHE. Clé AUS : jamais consulté. */
 export const JE_QUELLEN_1220 = Object.freeze({
   kraftstoff: Object.freeze({
@@ -173,6 +222,29 @@ export const JE_QUELLEN_1220 = Object.freeze({
       const [S, A] = await Promise.all([import("../../../lib/storage.js"), import("./innenAntraegeLesen1220.js")]);
       const roh = await S.sGet(A.ANTRAEGE_KEY, null);
       return ohneLeseFehler(A.ANTRAEGE_KEY, antraegeFlach(A.antraegeAufbereiten(roh)));
+    },
+    // P-INNEN-LIEN-MA : = tagesberichtRepository.team(standFenster()) (RPC tagesbericht_team : Leitung seulement, le serveur refuse les
+    // autres) × admin-accounts « list » (l'écran Konten prüfen) par profiles.mitarbeiter_id ; seulement avec les vues « berichte » ET « stamm »
+    tagesberichte: async ({ rechte = null, basis = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("berichte") || !rechte.includes("stamm")) return null;
+      const fiches = istObj(basis) && Array.isArray(basis.mitarbeiter) ? basis.mitarbeiter : null;
+      if (!fiches) return null;
+      const [T, S] = await Promise.all([import("../../tagesbericht/repository.js"), import("../../../supabase.js")]);
+      const [team, konten] = await Promise.all([
+        T.tagesberichtRepository.team(standFenster()),
+        S.supabase.functions.invoke("admin-accounts", { body: { action: "list" } }).then(({ data, error } = {}) => (error || !istObj(data) || !Array.isArray(data.profiles) ? null
+          : data.profiles.filter(istObj).map((p) => ({ id: p.id, mitarbeiter_id: p.mitarbeiter_id })))),
+      ]);
+      if (!istObj(team) || T.istFehler(team)) return null;
+      return tagesberichteFlach(team, kontoZuMa(konten, fiches));
+    },
+    // P-INNEN-LIEN-MA : = state:msgs (sGet, la clé de l'écran « Mitteilungen », legacy lade) ; seulement avec la vue « msgs », et
+    // seulement les sujets du profil qui regarde (roles.js#themenVon) — jamais le sujet de la paie. Lecture tombée → null
+    nachrichten: async ({ rechte = null, profil = null } = {}) => {
+      if (!Array.isArray(rechte) || !rechte.includes("msgs") || !profil) return null;
+      const [S, R] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/roles.js")]);
+      const roh = await S.sGet(MSGS_KEY, null);
+      return ohneLeseFehler(MSGS_KEY, nachrichtenFlach(roh, R.themenVon(profil)));
     },
   }),
   baustelle: Object.freeze({
