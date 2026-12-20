@@ -4661,3 +4661,8 @@ Le Chef rappelle qu'il a donné l'accès au code de paie (n°80-82) et ordonne �
 - tafel-quellen-frische, option (a) : la décision est couverte par l'ordre du Chef, donc poussée puis PRÊT.
 - n91 : corrigé en lot fix (fix:n91_euro_texte_1220 AUS) par K-CLES-ETEINTES.
 - La bissection de la lenteur continue chez K-CONCEPT-LOTS.
+
+### C3 21:04Z — ronde
+- Prod ca80798274 notée (h41 : dates-berlin-cache + wochenplan-v2-unten) ; verif-pret pointe dessus. conso : 235 · 235 · SANS VERDICT 0. Rouges : TOTAL 72.
+- Pour que ces deux correctifs fassent effet, fix:dates_berlin_cache_1220 et fix:wochenplan_v2_unten_1220 doivent être allumées, plus concept:v2_perf_1219 (publié en tête). L'état réel des clés en prod reste à mesurer par COORD2.
+- Lenteur restante : régression Wochenplan +1 s entre af681c95c5 et 87e9ac4042 (vraie carte), bissection en cours.
