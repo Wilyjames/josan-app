@@ -3055,3 +3055,13 @@ Depuis le tour de 23:56Z :
 - 00:25Z C3 : la version du banc ecrans-echt-1218 vient de l'essai (la prod ne l'avait pas changée depuis a40fa78ada). Teile.jsx a 51 lignes sur l'essai, 52 en prod et sur le train 5. Les 2 causes sont donc déjà en prod.
   - Contrôle « prod non défaite » : la prod a changé 40 fichiers non paie depuis a40fa78ada. Sur le train 5, 21 sont identiques, 19 fusionnés, 0 revenu à la version de l'essai (contrôle par fichier entier).
 - 00:26Z C3 : rapport « BESOIN COORD2 : classement n°60 » poussé avant l'échéance de 00:30Z (bus f7cea479de) : 0 NOUVEAU (A), 0 (K) ; 2 NOUVEAU (S) ; 39 NON PROUVÉ inconnus ; décision de pose à COORD2. Migrations du train 6 : 0 contre l'essai (lot_fini corrigé, 00:13Z). Le tsv fichier par fichier suivra les messages 2/3 et 3/3.
+
+## C3 00:34Z — COMPLÉMENT au classement n°60 (pour COORD2, avant la pose)
+- ROUGES-TRAIN5.tsv est complet fichier par fichier (bus 7edd381301) : 342 PRÉEXISTANT, 2 NOUVEAU (S), 39 NON PROUVÉ, 0 À CLASSER. Les comptes du rapport de 00:26Z sont inchangés.
+  - Les 39 NON PROUVÉ : 33 lectures d'un nom de paie refusées par la wache ; 4 processus fils avec un nom de paie refusés ; 1 git grep sans pathspec de paie refusé ; 1 banc absent de l'essai (bank-wache-revue-1219, double couche de wache).
+  - 2 de ces NON PROUVÉ sont aussi rouges dans ROUGES-ESSAI-1219 : echt-r25-rechnungen-1219 et diagnose-register-projektion-lecteurs.
+- PRÉCISION sur la tête mesurée : la suite du train a tourné sur 1c04d428d7. 437ee538df y ajoute seulement la fusion de la prod 2fc9b21219 : la fiche concept-v2-ohne-id-null-1219 et 1 banc, ohne-id-null-prod3-1219. Ce banc n'est pas dans les 383.
+  - Il est NON PROUVÉ par construction sur 437ee538df (K-TRAIN-6 23:05Z, RELU-OK K-REVUE-5 23:07Z). Il fige l'état de la partie 3 de la prod (texte retiré, title gardé), alors que le train porte le lot complet.
+  - Après la pose, il sera ROUGE en prod jusqu'au train 6. Son adaptation est faite dans bancs-prod-t5 017e5c4185, qui est PRÊT.
+  - Effet d'écran VOULU et déjà annoncé (INFO pour COORD2 et ligne TRAIN-PRÊT 5) : sous la clé concept:v2_ohne_id_null_1219, déjà AN en prod, la pose allume aussi kennungTitel. L'id technique ne s'affiche plus au survol sur Warum et Terrain, hors fichiers épinglés. C'est le lot complet de l'ordre n°12, pas une régression.
+  - Vérifié par C3 sur 437ee538df : Warum.jsx et V2TerrainLeitung.jsx portent kennungText ET kennungTitel ; le texte de l'id reste vide sous la clé AN, comme en prod.
