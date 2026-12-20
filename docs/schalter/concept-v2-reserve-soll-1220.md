@@ -1,8 +1,9 @@
 # concept:v2_reserve_soll_1220 — V2 · Tafel : Reserve-Vorgabe, Änderungslast und Wirkung einer Anschaffung auf dem echten Plan (compte 3, K-CONCEPT-TAFEL T3)
 
 **Clé** : `read_from["concept:v2_reserve_soll_1220"] = "an"` — livrée **AUS** (absente), client seulement. Lue par
-`reserveSollAn` (`src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js`), calculée par `rahmenTafel`, montrée par `RahmenTeil`
-(`src/modules/v2/ansicht/tafel/V2Tafel.jsx`).
+`reserveSollAn` (`src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js`), calculée par `rahmenTafel`, appelée par
+`useTafelZusatz` et montrée par `RahmenTeil` (`src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx`, branché par T2 dans
+`tafel/V2Tafel.jsx` en lignes complétées ; T3 ne touche pas V2Tafel.jsx).
 
 **Profil** : wer die Tafel „Kennzahlen · Zähler und Nenner“ sieht UND das Recht „plan“ hat (sicht.js, wie „Ziel suchen ·
 echter Plan“). Im aufgeklappten Teil : „Reserve, Änderungslast, Anschaffung“ — je Variante des echten Plans die freie
@@ -31,7 +32,8 @@ heures de service rendues possibles et coût restant à instruire ». Relevé K-
   rejouée), « +n Std. Dienst möglich » ; aucun prix enregistré → « Preis nicht festgelegt », jamais un montant ;
   mesuré contre le plan tenu par les personnes de l'entreprise (leviers « intern » + « erwerb »), SANS les renforts externes
   fictifs que realZustand propose pour chaque poste ouvert (sinon le gain serait toujours 0) ;
-- copie 17.2 (echte_daten AUS) ou plan non chargé : « nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen ».
+- copie 17.2 (echte_daten AUS) : rien n'est calculé ni montré ; plan réel non chargé : « nicht gelesen: der Wochenplan ist
+  in dieser Sitzung nicht geladen ».
 - Calcul seulement sous la clé, mémorisé par état (`useMemo`) ; mesuré 210 ms sur le monde fictif de 200 Kästen.
 
 **Empfehlung: an** — après décision de la direction sur sa réserve (voir « Manque »).
@@ -47,7 +49,8 @@ l'écran compare au standard 1 et le dit. Les prix d'acquisition ne sont pas enr
 
 ## Fichiers
 - `src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js` (neuf)
-- `src/modules/v2/ansicht/tafel/V2Tafel.jsx` (1 import, `RahmenTeil`, calcul sous clé + droit « plan »)
+- `src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx` (`RahmenTeil`, calcul sous clé + droit « plan » + données réelles)
+- `src/modules/v2/ansicht/tafel/V2Tafel.jsx` : 0 ligne de T3 (le branchement est celui de T2)
 - fichiers épinglés : 0 ligne ; `src/styles.js` inchangé ; aucun CSS neuf ; fichenIndex / schalterManifest : à régénérer
   au train (scripts C).
 
@@ -55,7 +58,7 @@ l'écran compare au standard 1 et le dit. Les prix d'acquisition ne sont pas enr
 - `src/modules/v2/ansicht/tafelZusatz/__tests__/tafel-reserve-soll-1220.test.jsx` : ① AUS = octet du composant complet
   V2Tafel (4 cartes × 4 profils, empreintes de ce13bffb5b, UTC et Europe/Berlin ; clé AN sans droit « plan » = octet) ;
   ② AN sur le monde fictif `ziel/__tests__/_welt4wochen.js` ; ③ règles d'écran.
-- Existants : `tafel/__tests__/tafel-1219`, `tafel-a06-6-1219`, `tafel-frische-1219`, `tafelZusatz/__tests__/tafel-distinkt-klick-1220`.
+- Existants : ceux de T2 (fiche concept-v2-distinkt-klick-1220.md, liste complète) et `tafelZusatz/__tests__/tafel-distinkt-klick-1220`.
 
 ## Standardwerte
 - Réserve : `RESERVE_SOLL_STANDARD = 1` (`ziel/rahmen.js`, concept 8.1 « conserver une solution de repli »), affiché comme

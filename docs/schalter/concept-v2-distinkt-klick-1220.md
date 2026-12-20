@@ -1,15 +1,16 @@
 # concept:v2_distinkt_klick_1220 — V2 · Tafel : bedrohte Stunden, jede nur einmal ; per Klick sehen beide Dienste dieselben Einsätze (compte 3, K-CONCEPT-TAFEL T2)
 
 **Clé** : `read_from["concept:v2_distinkt_klick_1220"] = "an"` — livrée **AUS** (absente), client seulement. Lue par
-`distinktKlickAn` (`src/modules/v2/ansicht/tafelZusatz/distinktKlick.js`), appliquée par `tafelBild(quelle, { klick })`
-(`src/modules/v2/ansicht/tafel/tafelWelt.js`), montrée par `DistinktTeil` (`src/modules/v2/ansicht/tafel/V2Tafel.jsx`).
+`distinktKlickAn` (`src/modules/v2/ansicht/tafelZusatz/distinktKlick.js`), calculée par `useTafelZusatz` et montrée par
+`DistinktTeil` (`src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx`), branchés dans `tafel/V2Tafel.jsx` par des lignes
+COMPLÉTÉES (aucune ligne ajoutée à l'hôte).
 
 **Profil** : wer die Tafel „Kennzahlen · Zähler und Nenner“ unter der Lage sieht (Leitung, Disposition mit Recht „plan“). Im
 aufgeklappten Teil steht „Bedrohte Stunden, jede nur einmal“ : der Satz aus 6.7, darunter je Dienst (Disposition, Fuhrpark,
 Unterkunft, Material) ein aufklappbarer Eintrag mit SEINEN Einsätzen — mit denselben Bezeichnungen wie beim anderen Dienst.
 
-**Retour** (Rückweg) : clé absente ou ≠ « an » → `tafelBild` ne reçoit pas l'option, aucun champ `distinkt`, aucun bloc :
-l'écran est identique à l'octet (banc ①). Rien n'est écrit ni lu en base : aucune migration, rien à défaire.
+**Retour** (Rückweg) : clé absente ou ≠ « an » → rien n'est calculé, aucun champ `distinkt`, aucun bloc : l'écran est
+identique à l'octet (banc ①, composant complet). Sur la copie 17.2 (echte_daten AUS), rien n'est calculé non plus, même AN. Rien n'est écrit ni lu en base : aucune migration, rien à défaire.
 `update public.app_config set value = value - 'concept:v2_distinkt_klick_1220' where key = 'read_from';`
 
 **Pourquoi** : concept 6.7, l.460 : « 8 h menacées · 2 causes · 0 h rétablie par une seule intervention · 8 h si les deux
@@ -31,6 +32,7 @@ n'ouvre la liste commune.
 - un domaine qu'aucun verdict ne juge : « nicht geprüft: Fahrzeug, Unterkunft, Material », jamais 0 ; aucun Einsatz daté lu :
   « Bedrohte Stunden: nicht gelesen » ; rien de bloqué : « 0 Std. bedroht · n Einsätze gelesen » (mesuré).
 - Le clic : un `<details>` par service (aucun `<select>`). Aucune nouvelle feuille CSS (classes v2t- existantes).
+- Copie 17.2 (echte_daten AUS) : rien n'est calculé ni montré (données inventées).
 
 **Empfehlung: an** — avec les clés de l'écran.
 
@@ -42,8 +44,11 @@ n'ouvre la liste commune.
 
 ## Fichiers
 - `src/modules/v2/ansicht/tafelZusatz/distinktKlick.js` (neuf : clé, traduction verdicts → postes/signaux, libellés)
-- `src/modules/v2/ansicht/tafel/tafelWelt.js` (option `klick`, 1 import, 1 champ sous la clé)
-- `src/modules/v2/ansicht/tafel/V2Tafel.jsx` (lecture de la clé, `DistinktTeil` rendu seulement si `bild.distinkt`)
+- `src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx` (neuf : `useTafelZusatz`, `DistinktTeil`, `ZusatzTeile`)
+- `src/modules/v2/ansicht/tafel/tafelWelt.js` (1 ligne complétée : réexport du moteur 6.7 — seul `tafel/` importe les
+  modules de chiffres, banc `modell/__tests__/chiffres-1219`)
+- `src/modules/v2/ansicht/tafel/V2Tafel.jsx` (4 lignes complétées, 0 ajoutée : import, `<ZusatzTeile>`, `useTafelZusatz`,
+  retour ; la ligne `tafelBild(quelle, …)` reste celle que vérifie `modell/__tests__/audit06-1219`)
 - fichiers épinglés : 0 ligne ; `src/styles.js` inchangé ; fichenIndex / schalterManifest : à régénérer au train (scripts C).
 
 ## Bancs
@@ -51,7 +56,9 @@ n'ouvre la liste commune.
   `tafelBild` et du HTML de `TafelAnsicht` relevées sur la base 437ee538df AVANT le lot, 3 sources × 2 jeux d'options, UTC et
   Europe/Berlin ; clé lue « an » seulement pour « an ») ; ② AN : la phrase, les listes par service, les mêmes libellés,
   « nicht geprüft », « nicht gelesen », 0 id ; ③ règles d'écran.
-- Existants : `tafel/__tests__/tafel-1219`, `tafel-a06-6-1219`, `tafel-frische-1219`.
+- Existants : `tafel/__tests__/tafel-1219`, `tafel-a06-6-1219`, `tafel-frische-1219`, `ansicht/__tests__/datum-anzeige-1219`,
+  `modell/__tests__/audit06-1219`, `chiffres-1219`, `audit54`, `__tests__/c2-cles-2bis-1219`, `rechte-c2-ecrans-1219`,
+  `src/__tests__/c2-datenwahl-repli-1219`, `c2-constats-vsk-1219/tafel-quellen-frische-1219` (rouge dès la base), etc.
 
 ## Standardwerte
 Aucune valeur nouvelle inventée. Correspondance domaine → service : `DIENST_JE_DOMAENE` (Personal → Disposition, comme

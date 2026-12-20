@@ -10,13 +10,12 @@
 //  ABSENTE → la ligne dit « nicht gelesen ». Aucun nom de Mitarbeiter, aucune ville, aucun montant de paie, aucun motif
 //  d'absence : le tableau ne compte que des heures et des unités.
 // ============================================================
-import { kennzahlenTafel } from "../../modell/tafel64.js";
+import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres)
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT, frische } from "../../modell/messung.js";
 import { FELD_JE_QUELLE } from "../../anschluss/quellenZeit.js";   // C2 I148l : le champ du relais de chaque source
 import { gleicherUmfang } from "../../modell/audit54.js";
 import { bedarfsDeckungLuecke } from "../../modell/wahrheit06.js";
-import { distinktKlick } from "../tafelZusatz/distinktKlick.js";   // K-CONCEPT-TAFEL T2 : concept:v2_distinkt_klick_1220 (AUS : option non passée, rien ajouté)
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const std = (v) => (v && v.segment && Number.isFinite(v.segment.von) && Number.isFinite(v.segment.bis) && v.segment.bis > v.segment.von ? (v.segment.bis - v.segment.von) / 60 : 0);
@@ -107,7 +106,7 @@ const zahlAus = (t) => { const n = Number(String(t || "").replace(/[^\d,.-]/g, "
  * Bedarfsdeckung dit aussi la couverture manquante (« fehlende Deckung: 20 Std. »). Absent/false → sortie identique à avant.
  * @returns { kopie, stand, umfang, zeilen (8, ordre du concept), prozente (Dokumentdeckung comprise), achsen, tragfaehig, quellen, gelesen }
  */
-export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quellenFrische = false, klick = false } = {}) {
+export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quellenFrische = false } = {}) {
   const verdikte = Array.isArray(quelle.verdikte) ? quelle.verdikte : [];
   const jetzt = Number.isFinite(quelle.jetzt) ? quelle.jetzt : null;
   // C2-RELECTURE-ECRANS : l'heure de LECTURE de la source (réel : appStandZeiten), pas l'horloge de l'écran — sinon une
@@ -140,7 +139,5 @@ export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quell
   const tragfaehig = gemeinsamTragfaehig(achsen.map((a, i) => ({ name: a.name, q: { traegtEntscheidung: a.traegt, grund: a.grund, frischeText: achsen[i].frischeText } })));
   // C2-SEUL-A06-6 : `umfang54` true seulement si la clé concept:v2_audit54_1219 est « an » ; sinon aucun champ ajouté.
   const extra54 = umfang54 === true ? { gleicherUmfang: umfangVergleich(verdikte, stand) } : {};
-  // K-CONCEPT-TAFEL T2 (concept 6.7 l.460) : `klick` true seulement si concept:v2_distinkt_klick_1220 est « an » ; sinon aucun champ.
-  const extraKlick = klick === true ? { distinkt: distinktKlick(verdikte) } : {};
-  return { ...extra54, ...extraKlick, kopie: !!quelle.kopie, stand: stand || "nicht gelesen", umfang, zeilen: t.zeilen, prozente: t.prozente, achsen, tragfaehig, quellen, schwellen: { frischMin: STANDARD_FRISCHE.frischMin, veraltetMin: STANDARD_FRISCHE.veraltetMin } };
+  return { ...extra54, kopie: !!quelle.kopie, stand: stand || "nicht gelesen", umfang, zeilen: t.zeilen, prozente: t.prozente, achsen, tragfaehig, quellen, schwellen: { frischMin: STANDARD_FRISCHE.frischMin, veraltetMin: STANDARD_FRISCHE.veraltetMin } };
 }

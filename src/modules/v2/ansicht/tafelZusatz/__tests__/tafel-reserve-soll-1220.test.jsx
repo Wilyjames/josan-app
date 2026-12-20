@@ -2,7 +2,7 @@
 //  K-CONCEPT-TAFEL T3 (compte 3, 20.12.2026) — concept 8.2 ④ (l.594), 8.2 ⑥ (l.596), 8.3 (l.611) ; clé
 //  concept:v2_reserve_soll_1220 (AUS).
 //  ① AUS = octet : le composant COMPLET V2Tafel (4 cartes de clés × 4 profils) garde les empreintes relevées sur la tête
-//    d'avant le lot (ce13bffb5b, V2Tafel.jsx sans T3), UTC et Europe/Berlin ; clé AN sans droit « plan » : rien non plus ;
+//    d'avant le lot (ce13bffb5b, V2Tafel.jsx sans T3 ; = la base 437ee538df), UTC et Europe/Berlin ; clé AN sans droit « plan » : rien non plus ;
 //    la clé ne se lit « an » que pour « an ».
 //  ② AN : sur le monde FICTIF des bancs (ziel/__tests__/_welt4wochen.js, « Testperson NNN », générateur pur) : la réserve
 //    contre la Vorgabe (dite « nicht festgelegt »), la charge induite (« Kilometer nicht gemessen »), l'effet d'une acquisition
@@ -61,11 +61,12 @@ describe("① clé AUS = à l'octet", () => {
     schalterLeserSetzen(() => { throw new Error("Karte kaputt"); });
     expect(reserveSollAn()).toBe(false);
   });
-  it("V2Tafel.jsx : calcul seulement si clé AN ET droit « plan » ; la copie (echte_daten AUS) ne passe aucun plan", () => {
-    const s = lies("src/modules/v2/ansicht/tafel/V2Tafel.jsx");
-    expect(s).toMatch(/const rahmen = useMemo\(\(\) => \(rahmenAn && darfPlan \? rahmenTafel\(an \? stand : null, \{ heute: heuteIso\(\) \}\) : null\), \[rahmenAn, darfPlan, an, stand\]\);/);
-    expect(s).toMatch(/const darfPlan = !!\(leser && leser\.darf && leser\.darf\.plan === true\);/);
-    expect(s).toMatch(/return <TafelAnsicht bild=\{rahmen \? \{ \.\.\.bild, rahmen \} : bild\} \/>;/);
+  it("TafelZusatz.jsx : calcul seulement si clé AN ET droit « plan » ET données réelles ; V2Tafel.jsx n'est pas touché par T3", () => {
+    const z = lies("src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx");
+    expect(z).toMatch(/const darfPlan = !!\(leser && leser\.darf && leser\.darf\.plan === true\);/);
+    expect(z).toMatch(/const rahmen = useMemo\(\(\) => \(rahmenAn && darfPlan && an \? rahmenTafel\(stand, \{ heute: heuteIso\(\) \}\) : null\), \[rahmenAn, darfPlan, an, stand\]\);/);
+    expect(z).toMatch(/\{b\.rahmen \? <RahmenTeil r=\{b\.rahmen\} \/> : null\}/);
+    expect(lies("src/modules/v2/ansicht/tafel/V2Tafel.jsx")).not.toMatch(/rahmen/i);
   });
 });
 
@@ -122,7 +123,7 @@ describe("② clé AN = l'exigence 8.2 ④ ⑥ et 8.3", () => {
 
 describe("③ règles d'écran sur les fichiers du lot", () => {
   it("pas de px (sauf 1px), pas de <select>, pas de lookbehind, pas de « h », aucune écriture", () => {
-    for (const p of ["src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js", "src/modules/v2/ansicht/tafel/V2Tafel.jsx"]) {
+    for (const p of ["src/modules/v2/ansicht/tafelZusatz/rahmenTafel.js", "src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx"]) {
       const s = lies(p);
       expect(s.replace(/\b1px\b/g, "")).not.toMatch(/\d+px\b/);
       expect(s).not.toMatch(/<select/i);
