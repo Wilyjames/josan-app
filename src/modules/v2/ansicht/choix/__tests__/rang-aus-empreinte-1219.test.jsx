@@ -8,7 +8,7 @@
 // ============================================================
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -22,7 +22,12 @@ import { Inhalt } from "../Choix.jsx";
 const DATEI = new URL("./rang-aus-empreinte-1219.json", import.meta.url);
 const LOT = ["concept:v2_inverse_reel_1219", "concept:v2_abwaegung_rang_1219"];
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
-afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); });
+// K-ROUGES-ZERO (c3, 20.12.2026) : l'horloge est FIXÉE au jour de la fixture (19.12.2026, 04:00 Berlin). Sans elle le DOM du
+// Vergleich « chefin · inverse an » dépend du jour de la course et le banc rougissait chaque jour suivant (preuve : sous cette
+// horloge, la tête 8e88ae71b3 + F12/F17 = l'ancienne fixture sur les 14 entrées, UTC et Berlin). Seule Date est simulée.
+const FIXTURE_ZEIT = "2026-12-19T03:00:00Z";
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(FIXTURE_ZEIT)); });
+afterEach(() => { schalterLeserSetzen(null); akteurLeserSetzen(null); vi.useRealTimers(); });
 
 function releve(lotWert) {
   const lot = lotWert === undefined ? {} : Object.fromEntries(LOT.map((k) => [k, lotWert]));
@@ -43,7 +48,7 @@ function releve(lotWert) {
 }
 
 describe("C2-SEUL-RANG · clés du lot AUS = DOM de la pose n 1127c6eda2, à l'octet", () => {
-  if (process.env.RANG_AUS_SCHREIBEN === "1") fs.writeFileSync(DATEI, `${JSON.stringify(releve(undefined), null, 1)}\n`);
+  if (process.env.RANG_AUS_SCHREIBEN === "1") { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(FIXTURE_ZEIT)); fs.writeFileSync(DATEI, `${JSON.stringify(releve(undefined), null, 1)}\n`); vi.useRealTimers(); }
   const REF = JSON.parse(fs.readFileSync(DATEI, "utf8"));
   it("le relevé couvre le Vergleich (3 profils × Strategie × Choix) et l'écran Choix (2 profils)", () => {
     expect(Object.keys(REF)).toHaveLength(14);
