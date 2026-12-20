@@ -1,7 +1,7 @@
 // P-INNEN-ABLAUF-OEFFNEN · 20.12.2026 (ordre n°107) — banc de fix:planspiel_innen_ablauf_oeffnen_1220 (lib/fixPlanspielInnenAblaufOeffnen1220.js,
 // lesen/innen/mitarbeiter.js). DONNÉES INVENTÉES (Mitarbeiter « Testperson », dossiers factices ; aucune base, aucun réseau).
-//  ① AUS : le modèle Mitarbeiter et le HTML de sa vue identiques à l'octet à la prod cce401ff34 (empreintes
-//     fixtures/ablauf-oeffnen-1220-aus.json, calculées par CE banc sur cce401ff34, ABLAUF_REFERENZ=1) ; clé « ein »/« AN » = AUS ;
+//  ① AUS : le modèle Mitarbeiter et le HTML de sa vue identiques à l'octet à la prod 90dcb61c36 (empreintes
+//     fixtures/ablauf-oeffnen-1220-aus.json, calculées par CE banc sur 90dcb61c36, ABLAUF_REFERENZ=1) ; clé « ein »/« AN » = AUS ;
 //  ② AN : la ligne d'un Ablauf du catalogue porte « Ablauf öffnen », qui ouvre PAR LE VRAI PONT (innenMotorBauen#lesen) l'intérieur
 //     de CET Ablauf ; « laufend » = 1 si un pas est ouvert, 0 sinon ; le dessin (univers) montre la maison de l'Ablauf ;
 //  ③ PIÈGE : un Ablauf de paie et un Ablauf d'absence → AUCUN bouton, AUCUN id de modèle (ni « krank », ni « lohn ») dans le modèle ni le HTML ;
@@ -51,12 +51,12 @@ describe("fix:planspiel_innen_ablauf_oeffnen_1220", () => {
   // Chargement des modules (vue, intérieur Ablauf du catalogue) une fois, hors du temps des cas : sous charge
   // (suite entière) le premier import dépasse les 20 s d'un cas. Aucune attente n'est changée.
   beforeAll(async () => { const { motor } = await szene({}); await motor.lesen(ablaufZiel("d1_app_woche_anlegen")); schalterLeserSetzen(null); }, 120000);
-  it("① AUS (et « ein », « AN ») : modèle et HTML identiques à l'octet à la prod cce401ff34", async () => {
+  it("① AUS (et « ein », « AN ») : modèle et HTML identiques à l'octet à la prod 90dcb61c36", async () => {
     const a = await szene();
     const ist = { modell: sha(JSON.stringify(a.r.modell)), html: sha(a.html) };
-    if (process.env.ABLAUF_REFERENZ === "1") { fs.mkdirSync(path.dirname(REF), { recursive: true }); fs.writeFileSync(REF, JSON.stringify({ basis: "cce401ff34", ...ist }, null, 1) + "\n"); return; }
+    if (process.env.ABLAUF_REFERENZ === "1") { fs.mkdirSync(path.dirname(REF), { recursive: true }); fs.writeFileSync(REF, JSON.stringify({ basis: "90dcb61c36", ...ist }, null, 1) + "\n"); return; }
     const ref = JSON.parse(fs.readFileSync(REF, "utf8"));
-    expect(ref.basis).toBe("cce401ff34");
+    expect(ref.basis).toBe("90dcb61c36");
     expect(ist).toEqual({ modell: ref.modell, html: ref.html });
     for (const v of ["ein", "AN", "true"]) { const b = await szene({ [SCHALTER]: v }); expect({ modell: sha(JSON.stringify(b.r.modell)), html: sha(b.html) }, v).toEqual({ modell: ref.modell, html: ref.html }); }
     expect(a.html).not.toContain("Ablauf öffnen");   // le défaut relevé existe bien AUS
