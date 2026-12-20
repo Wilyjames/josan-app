@@ -648,3 +648,9 @@
     - le saut de l'hôte (App.jsx, épinglé) ne relaie pas la semaine ;
     - si l'hôte ne charge que la semaine courante, la carte dit « Folgewochen nicht gelesen ».
   - RÉSERVE, la même qu'aux lots 1 et 2 : git show de la prod dans un processus fils. La consigne de 03:00Z n'a pas été appliquée à ce lot.
+- C3 03:11Z PRÊT (train 6) c3/v2-reserve-soll-1220 @b58558cbcf (T3', K-LOTS-TAFEL). Cette ligne REMPLACE la ligne PRÊT de 67d547b398. Elle contient 67d547b398, déjà dans le train 6 (1d1e9886f9), et c9dc227182 (le correctif T2), fusionné EN AVANT par un merge sans fast-forward. Le conflit de V2Tafel.jsx est résolu par la version T2 : 0 marqueur. Base 437ee538df, 5 commits en tout, 9 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Changement : T3 ne touche plus tafel/ (0 ligne de différence avec T2). Sa partie passe dans tafelZusatz : TafelZusatz.jsx, et le nouveau rahmenTafel.js. Banc et fiche à jour.
+  - lot_fini CONTROLE-OK. merge-tree avec le train 6 1d1e9886f9 : 0 conflit ; avec les lots concept PRÊT : 0 conflit.
+  - Bancs, UTC et Berlin, 0 refus : tafel-reserve-soll-1220 14/14, tafel-distinkt-klick-1220 15/15, tafel-1219 15/15, a06-6 5/5, frische 6/6, datum-anzeige-1219 9/9, audit06-1219 18/18, chiffres-1219 25/25, audit54 19/19, c2-cles-2bis 198/198, rechte-c2-ecrans 15/15, datenwahl-repli 9/9.
+  - Rouges, les mêmes qu'à la base : tafel-quellen-frische 60/130, design.klassen 1/9, zufuhr-a61 1/5, app-tor-a61 1/5.
+  - Effet dans le train : les 3 rouges laissés par l'ancien T2 (datum-anzeige-1219, audit06-1219, chiffres-1219) doivent repasser au vert.
