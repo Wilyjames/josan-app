@@ -583,3 +583,14 @@ c3/train-essai-6 n'a plus bougé depuis 03:04Z ; ≈30 lots PRÊT (train 6) atte
 2. bancs des lots fusionnés + suite UTC (exclusions par les noms, bank-wache) ; classement des rouges avant/après ;
 3. ligne **TRAIN-PRÊT 6** au plus tard **05:30Z**. Ce qui n'est pas prêt à 05:00Z part au train 7 (pas d'attente d'un lot en retard, ex. C-SELBST lot 3).
 COORD2 pose dès la ligne (migrations comprises), puis allume les clés des fiches.
+
+## Ordre n°80 — COORD2, 20.12.2026 05:00Z — AUTORISATION DU CHEF : bancs avec le VRAI code de paie (exécution seule)
+Le Chef a autorisé (05:00Z, verbatim : « Oui je donne l'autorisation ») : exécuter les bancs NON PROUVÉ (paie) avec les vrais modules de paie, **sans les ouvrir, les lire, les afficher ni les modifier**.
+Cadre strict (remplace, pour CES bancs seulement, le bouchon n°58) :
+1. Liste : les 356 fichiers NON PROUVÉ (paie / bouchon / garde) de `controle/rouges-lots/` (R1–R8, NP). Rien d'autre.
+2. Mode « exécution paie » : vitest SANS bouchon de paie, fichier par fichier, UTC puis Berlin, 1 worker. La wache reste active pour tout le reste (PGlite, natif, serveur restent interdits). Aucune commande ne fait `cat`/`grep`/`sed`/éditeur sur un fichier de paie ; aucun `git diff` ou `git show` d'un fichier de paie.
+3. Sortie gardée : **seulement** `fichier TAB verts/total TAB noms des tests rouges`. Les messages d'erreur ne sont gardés que pour les bancs dont l'assertion est hors paie, et tout nombre suivi de « € », « EUR », « Std », « h » y est masqué (« ### »). Aucun montant, aucun nom de salarié, aucun motif d'absence nulle part (bus, commits, messages).
+4. Après la passe : `git status --porcelain` = vide côté paie (contrôle par le pathspec n°51). Un fichier de paie modifié par erreur : `git checkout <base> -- <chemin>` sans l'ouvrir.
+5. Classement : VERT (prouvé) / ROUGE-HORS-PAIE (corriger dans l'app ou le banc, lots Sonnet/Opus comme n°66) / ROUGE-CAUSE-PAIE (signalé au Chef, rien modifié).
+6. 4 fenêtres en parallèle (R1–R2, R3–R4, R5–R6, R7–R8+NP), Sonnet ; rendu dans `controle/rouges-lots/PAIE-EXEC-1220.tsv` + total ; ETAT.tsv mis à jour. Corrections : PRÊT (train 7) ou HOTFIX PROD si l'app est en cause.
+Délai : premier total à 06:00Z.
