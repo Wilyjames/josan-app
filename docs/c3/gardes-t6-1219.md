@@ -368,11 +368,34 @@ scripts/lib/banc-ohne-prod.mjs:62, :104, :138. Journal 0 refus ; worktrees retir
 Journal 0 refus ; worktrees retirés + prune.
 
 ## LIMITES (NON PROUVÉ par ce banc) — à garder à jour
-1. **Une valeur calculée d'abord stockée, puis appelée** : `const F = p[k]; F(…)`. La liste blanche voit le membre calculé LU (admis),
-   puis un appel d'identifiant ordinaire ; elle ne suit pas les valeurs. Ce cas n'est PAS prouvé.
+1. **Une valeur calculée stockée OU passée en argument, puis appelée** : `const F = p[k]; F(…)`, `[s].map(p[k])`, `g(p[k])`. La liste
+   blanche voit le membre calculé LU (admis), puis un appel ordinaire ; elle ne suit pas les valeurs. Ces cas ne sont PAS prouvés.
 2. **Un autre processus** : `spawn`, `fork`, `exec` ou `execFile` avec `--import` (ou un autre chargeur) dans ses arguments (R1 de
    K-REVUE-3). C'est hors de la fermeture de vite.config.js ; `spawn` et `fork` ne sont pas des noms sensibles.
 3. **Du contenu de paie sous un nom neutre** : le test de paie se fait par le NOM (chemin, et cible de chaque lien symbolique). Un fichier au
    nom neutre dont le contenu serait de la paie n'est pas détecté.
+5. **Le banc ne suit pas les valeurs** : une chaîne de code construite, puis donnée à un constructeur obtenu sans nom sensible, n'est vue
+   que par les formes listées (noms sensibles, membres calculés appelés directement ou par .call/.apply/.bind, gabarit étiqueté, séquence).
+6. **Réserve R (décision C3 00:05Z)** : D6 est la dernière correction de cette famille. Une nouvelle forme de la même famille s'ajoute
+   ICI, sans bloquer le lot, SAUF si elle apparaît dans une fermeture RÉELLE (branche, prod, train).
 4. (Rappel) Les exceptions admises sont des textes figés : `importOhnePaie` (fonction entière) et 5 lignes exactes (4 exigées partout, la 5e
    seulement si `scripts/paie-garde.mjs` est dans la fermeture). Ce qu'elles couvrent n'est prouvé que par leur justification écrite.
+
+## Correction D6 (REFUS LÉGER de K-REVUE-3, 00:04Z, sur de63a43d29) — dernière de la famille (décision C3 00:05Z)
+- La règle D5 vaut aussi quand le membre calculé non littéral est : la balise d'un gabarit étiqueté ; l'objet de `.call`, `.apply` ou
+  `.bind` (répété : `.call.call`) ; la dernière expression d'une séquence appelée (`(0, p[k])(…)`). `rufZiel()` déroule ces enveloppes
+  jusqu'à la cible réellement appelée.
+- Contre-épreuves (test 14), ROUGES : D6-1 `p[k].call(null, …)()`, D6-2 `p[k].apply(null, […])()`, D6-3 `p[k].bind(null, …)()()`,
+  D6-4 `` p[k]`…`() ``, D6-5 `(0, p[k])(…)()` ; + 1 à moi : `p[k].call.call(…)`. Témoins VERTS : `o.f.call/apply/bind` non calculés,
+  gabarit étiqueté par un nom, séquence sans appel calculé.
+- LIMITES complétées : point 1 (valeur stockée OU passée en argument), point 5 (le banc ne suit pas les valeurs), point 6 (réserve R).
+- Pré-grep compté d'abord : 13:58Z 0/0/0 ; NATIF 3/2/3 → ARRÊT ; ce sont les 8 mêmes lignes qu'à D5 (4 commentaires, 4 chaînes de
+  fichiers synthétiques lues par le parseur), revérifiées ligne à ligne avant le lancement.
+
+| racine | UTC | Europe/Berlin | fermeture | exceptions |
+|---|---|---|---|---|
+| branche | 14/14 (00:06:35Z) | 14/14 (00:06:36Z = 01:06:36) | 9, 0 paie, 0 calculé | 4 lignes |
+| prod be0b77c3a3 | 14/14 (00:06:38Z) | 14/14 (00:06:40Z) | 9, 0 paie, 0 calculé | 4 lignes |
+| train 6 @50093c2de2 | 14/14 (00:06:41Z) | 14/14 (00:06:43Z) | 12, 0 paie, 0 calculé | 5 lignes + importOhnePaie |
+| hors-service-1219 | 7/7 (00:06:44Z) | 7/7 (00:06:46Z) | — | — |
+Journal 0 refus ; worktrees retirés + prune ; aucun faux ROUGE.

@@ -420,4 +420,31 @@ describe("R9 — fermeture locale de vite.config.js", () => {
       expect(v.gruen, n + " : " + v.grund).toBe(true);
     }
   });
+
+  it("D6 (K-REVUE-3 00:04Z) : membre calculé appelé de façon INDIRECTE (.call/.apply/.bind, gabarit étiqueté, séquence) → ROUGE", () => {
+    const lauf = (d) => synthetisch(d, (tmp) => verdikt(fermetureLokal(path.join(tmp, "vite.config.js"), { wurzel: tmp })));
+    const kopf = 'const k = "con" + "structor";\nconst p = () => {};\n';
+    const rouges = {
+      "D6-1 p[k].call(null, …)()": 'p[k].call(null, "return 1")();\n',
+      "D6-2 p[k].apply(null, […])()": 'p[k].apply(null, ["return 1"])();\n',
+      "D6-3 p[k].bind(null, …)()()": 'p[k].bind(null, "return 1")()();\n',
+      "D6-4 gabarit étiqueté p[k]`…`()": "p[k]`return 1`();\n",
+      "D6-5 (0, p[k])(…)()": '(0, p[k])("return 1")();\n',
+      "C3-h p[k].call.call(…)": 'p[k].call.call(p[k], null, "return 1");\n',
+    };
+    for (const [n, text] of Object.entries(rouges)) {
+      const v = lauf({ "vite.config.js": kopf + text });
+      expect(v.gruen, n).toBe(false);
+      expect(v.grund, n).toMatch(/NON PROUVÉ \(import calculé\)/);
+    }
+    const temoins = {
+      "o.f.call / apply / bind non calculés": 'const o = { f(a) { return a; } };\no.f.call(null, 1);\no.f.apply(null, [1]);\no.f.bind(null, 1)();\n',
+      "gabarit étiqueté par un nom": 'const t = (s) => s;\nexport const v = t`x`;\n',
+      "séquence sans appel calculé": 'const o = { a: 1 };\nconst k = "a";\nconst f = () => 1;\nexport const v = [(0, f)(), o[k]];\n',
+    };
+    for (const [n, text] of Object.entries(temoins)) {
+      const v = lauf({ "vite.config.js": text });
+      expect(v.gruen, n + " : " + v.grund).toBe(true);
+    }
+  });
 });

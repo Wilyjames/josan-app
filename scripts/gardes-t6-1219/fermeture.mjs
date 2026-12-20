@@ -164,6 +164,16 @@ const OBJ_SENSIBEL = new Set(["module", "process", "globalThis", "global", "requ
 const MOD_SENSIBEL = (spez) => { const n = String(spez).replace(/^node:/, ""); return n === "module" || n === "vm" || n === "worker_threads" ? n : null; };
 const istLit = (n) => literal(n) !== null;
 const istProcessEnv = (m) => m && (m.type === "MemberExpression" || m.type === "OptionalMemberExpression") && m.object && m.object.type === "Identifier" && m.object.name === "process" && eigenschaft(m) === "env";
+const istBerechnetesGlied = (m) => !!m && (m.type === "MemberExpression" || m.type === "OptionalMemberExpression") && m.computed && !istLit(m.property);
+// cible réellement appelée : (a, b, X) → X ; X.call / X.apply / X.bind → X (répété)
+function rufZiel(c) {
+  for (let i = 0; i < 20 && c; i++) {
+    if (c.type === "SequenceExpression") { c = c.expressions[c.expressions.length - 1]; continue; }
+    if ((c.type === "MemberExpression" || c.type === "OptionalMemberExpression") && ["call", "apply", "bind"].includes(eigenschaft(c))) { c = c.object; continue; }
+    return c;
+  }
+  return c;
+}
 function weisseListe(ast) {
   const alle = []; besuchen(ast.program, (n, e, k) => alle.push([n, e, k]));
   const ok = new Set();   // nœuds CONSOMMÉS par une forme suivie
@@ -218,7 +228,10 @@ function weisseListe(ast) {
   // contrôle de CHAQUE occurrence sensible
   for (const [n, e, k] of alle) {
     // D5 (K-REVUE-3 23:55Z) : un membre calculé NON littéral qui est le callee d'un appel ou d'un new → calculé, quel que soit l'objet
-    if ((n.type === "CallExpression" || n.type === "OptionalCallExpression" || n.type === "NewExpression") && n.callee && (n.callee.type === "MemberExpression" || n.callee.type === "OptionalMemberExpression") && n.callee.computed && !istLit(n.callee.property)) { calc("membre calculé non littéral appelé (obj[expr](…) ou new obj[expr](…))", n); continue; }
+    // D6 (K-REVUE-3 00:04Z) : même règle pour la balise d'un gabarit étiqueté, l'objet de .call/.apply/.bind, et la dernière expression
+    // d'une séquence appelée ((0, obj[expr])(…)) ; « rufZiel » déroule ces enveloppes jusqu'à la cible réellement appelée.
+    const ziel = (n.type === "CallExpression" || n.type === "OptionalCallExpression" || n.type === "NewExpression") ? n.callee : n.type === "TaggedTemplateExpression" ? n.tag : null;
+    if (ziel && istBerechnetesGlied(rufZiel(ziel))) { calc("membre calculé non littéral appelé (obj[expr](…), new, .call/.apply/.bind, gabarit étiqueté, (0, obj[expr])(…))", n); continue; }
     if (ok.has(n)) continue;
     const formatModule = n.type === "StringLiteral" && n.value === "module" && e && e.type === "ObjectProperty" && k === "value" && !e.computed && ((e.key.type === "Identifier" && e.key.name === "format") || (e.key.type === "StringLiteral" && e.key.value === "format"));   // ③
     if (n.type === "StringLiteral" && MOD_STRINGS.has(n.value) && !formatModule) { calc(`chaîne « ${n.value} » hors import admis`, n); continue; }
