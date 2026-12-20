@@ -27,7 +27,7 @@ const echtePorten = () => {
 const leer = () => ({ werte: {}, stufen: {} });
 
 /** `pult` : le Steuerpult lu (avec netzVerlauf) ; `porten` : les bancs ; `neuLesen` : relire après un réglage. */
-export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
+export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneProjekte = false }) {
   const [grund, setGrund] = useState("");
   const [laeuft, setLaeuft] = useState(null);
   const [meldung, setMeldung] = useState(null);
@@ -44,7 +44,7 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
   const ok = grundOk(grund);
   const verlauf = pult ? pult.netzVerlauf : null;
   const stand = useMemo(() => netzStand(verlauf), [verlauf]);
-  const ketten = useMemo(() => kettenZeilen(pult), [pult]);
+  const ketten = useMemo(() => (ohneProjekte === true ? kettenZeilen(pult, undefined, true) : kettenZeilen(pult)), [pult, ohneProjekte]);
   const zeilen = useMemo(() => entwurfZeilen(verlauf, entwurf, stand), [verlauf, entwurf, stand]);
   if (!darf) return <section className="pp-regeln" data-anker="planspiel-pupitre.motor"><h4>{tt("Motor einstellen")}</h4><p className="pp-hinweis">{tt(profil === "chefin" ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p></section>;
   const busy = !!laeuft;
@@ -160,14 +160,14 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen }) {
 
       <h4 className="pp-teil">{tt("Ketten (ein Ablauf startet den nächsten)")}</h4>
       <div className="pp-zeile2">
-        <button type="button" className="pp-knopf" data-geste="pupitre-ketten-maximum" disabled={busy} onClick={() => { const p = kettenMaximumPlan(ketten); setVorschau(probeAn() ? { plan: p, probe: probeKetten(pult, p) } : { plan: p }); }}>{tt("Alle Ketten auf Maximum")}</button>
+        <button type="button" className="pp-knopf" data-geste="pupitre-ketten-maximum" disabled={busy} onClick={() => { const p = ohneProjekte === true ? kettenMaximumPlan(ketten, true) : kettenMaximumPlan(ketten); setVorschau(probeAn() ? { plan: p, probe: probeKetten(pult, p) } : { plan: p }); }}>{tt("Alle Ketten auf Maximum")}</button>
         {letzteKetten ? <button type="button" className="pp-knopf" data-geste="pupitre-ketten-rueckgaengig" disabled={busy} onClick={ketteRueck}>{`${tt("Ketten: Rückgängig")} (${letzteKetten.gemacht.length})`}</button> : null}
       </div>
       {vorschau ? (
         <div className="pp-vorschau" role="alertdialog" aria-label={tt("Alle Ketten auf Maximum")}>
           {vorschau.plan.ketten.length ? (
             <>
-              {vorschau.probe ? <ProbeBlick probe={vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${vorschau.plan.ketten.length} ${tt(vorschau.plan.ketten.length === 1 ? "Kette" : "Ketten")} ${tt("auf Stufe")} ${KETTE_MAX}. ${tt("Einzeln eingestellte Abläufe und Lohn bleiben, wie sie sind.")}`}</p>}
+              {vorschau.probe ? <ProbeBlick probe={vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${vorschau.plan.ketten.length} ${tt(vorschau.plan.ketten.length === 1 ? "Kette" : "Ketten")} ${tt("auf Stufe")} ${KETTE_MAX}. ${tt(ohneProjekte === true ? "Einzeln eingestellte Abläufe, Lohn und Projekte bleiben, wie sie sind." : "Einzeln eingestellte Abläufe und Lohn bleiben, wie sie sind.")}`}</p>}
               <div className="pp-zeile2">
                 <button type="button" className="pp-knopf haupt" data-geste="pupitre-ketten-ja" disabled={busy || !ok} title={busy || !ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={() => kettenLauf(vorschau.plan, grund)}>{ok ? `${tt(vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${vorschau.plan.ketten.length})` : tt("Erst einen Grund angeben")}</button>
                 <button type="button" className="pp-knopf" onClick={() => setVorschau(null)}>{tt("Abbrechen")}</button>
