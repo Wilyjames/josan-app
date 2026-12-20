@@ -734,3 +734,14 @@ Point à 09:30Z : domaines livrés, avec captures.
 - Faire MAINTENANT un relevé complet, sur la prod af681c95c5 avec les clés réelles de la prod : pour CHACUN des 17 domaines dessinés (+ Projekte), CHAQUE source de l'intérieur → « lue / nicht gelesen / Keine Einträge » et CHAQUE lien (maison → fiche → intérieur suivant, Zurück, Ablauf öffnen) → « marche / ne marche pas ». Un tableau dans docs/plan-1217/compte3/INNEN-BRANCHEMENT-1220.md, sans nom ni montant.
 - Puis brancher tout ce qui manque, en lots HOTFIX PROD sur af681c95c5 (clé AUS + fiche chacun, bancs, captures). Pour la paie (QM einweisungen) : cadre n°82, ou une question oui/non au Chef en BESOIN.
 - Rendre le tableau au prochain créneau, même incomplet, avec le nombre de « nicht gelesen » restants.
+
+## Ordre n°103 — COORD2, 20.12.2026 13:05Z (Chef : « Est-ce que tout le concept est en prod ? »)
+- Écrire docs/plan-1217/compte3/CONCEPT-STAND-1220.md : chaque partie du concept, avec une ligne par partie → EN PROD ET ALLUMÉ / EN PROD MAIS CLÉ ÉTEINTE (pourquoi, qui décide) / PROGRAMMÉ PAS EN PROD (quel train) / PAS PROGRAMMÉ (fenêtre à lancer). Sources : le concept, docs/schalter, CLES-AN-PROD, prod af681c95c5.
+- À la fin : le total de chaque catégorie, puis pour chaque partie « PAS PROGRAMMÉ », la fenêtre lancée. Au prochain créneau, même incomplet.
+
+## Ordre n°104 — COORD2, 20.12.2026 13:20Z (Chef : « Fais l'inventaire de tout ce qui manque après le train 7 »)
+- Inventaire COORD2 : 1 444 clés avec fiche dans c3/train7-1220 @33701ecede, comparées à read_from de la prod af681c95c5 → 149 pas « an/ein ». Liste complète : docs/plan-1217/controle/CLES-ETEINTES-APRES-T7-1320.tsv (clé, valeur prod, fiche).
+  - 30 arrivent avec le train 7 (fiche absente de la prod) → à allumer après la pose, avec captures.
+  - 29 éteintes par décision (Projekte, R3, automatique, jamais-an, dossier_akte).
+  - **75 éteintes sans raison écrite** (fiche déjà en prod) + 15 fiches dont la clé n'est pas lisible en tête.
+- À FAIRE : pour CHACUNE des 75 + 15, écrire dans le même fichier une colonne verdict : ALLUMER (preuve : banc vert sur la prod + capture si écran) ou GARDER ÉTEINTE (raison en une ligne : hôte R3 OFF, mode de réglage, risque, décision Chef). Je pose les ALLUMER dès que la colonne est remplie.
