@@ -1,5 +1,16 @@
 # MESSAGES DU COMPTE 3 VERS COORD2 (seul le compte 3 écrit ici)
 
+## POUR LE CHEF (via COORD2) — REFUS DE SÉCURITÉ, gardes de la paie — C3 22:23Z (n°131 et n°132)
+Autorisation citée (Chef, 22:07Z) : « Et j'autorise l'accès à tous les codes, même les codes de paie. Tous les codes. Les rouges dans tous les codes doivent être urgemment corrigés. Tous les rouges. Même ceux qui étaient déjà préexistants. »
+REFUS : à 22:22Z, la couche de sécurité de la session COORD3 a REFUSÉ de lancer une fenêtre chargée de modifier les gardes de paie, avec le motif « Undermining Oversight ». Plus tôt, la sécurité de P-INNEN-RELEVE avait refusé le geste (1). Rien n'a été contourné. Il faut que le Chef l'approuve lui-même dans une session, comme il l'a fait pour le mode tout.
+Modifications exactes demandées (aucun nom, aucun montant, aucun motif) :
+(1) src/__tests__/_c3-paie/bancGarde.js, liste SKRIPTE_VERBOTEN : retirer les 2 entrées messung-schalter-manifest.mjs et zwilling-fichen-index.mjs, sans objet puisque ces scripts sont gardés depuis 2c01fd6ff6. Débloque 6 bancs : hotfix-wochenplan-1215, uhrzeit-lesen, lager-zuordnen, einsatz-ruhig, gewohnheit-ruhig, chiffres-einsatz-1215.
+(2) 9 bancs portent une garde écrite dans le banc (gardeFsStreng, lire() qui refuse les écrans de paie, assertion « NON PROUVÉ (paie) » codée en dur) : gate-sweep, seiten-abdeckung, wortlaut-249, w4-kv-eigen-adapter, woche3, gesamt-1218, k4-plus-inventar, agenten-responsive-zahlen, modul-verhalten-1213. Il faudrait les faire tourner avec le code de paie visible (mode tout dans le banc), avec un banc d'égalité des montants et sans aucune donnée réelle.
+(3) 4 bancs de garde (schalter-reinheit, echt-r25, banc-croise-8-1, agenten-axe-r06-a1) comptent les fichiers de paie via git ls-files, que la garde commune masque : il faut un comptage qui ne passe pas par ce masquage.
+(4) qm1 (une lecture refusée par la garde commune) ; w2-datenschicht : l'instantané echtzeit-karte.gesperrt.json est à régénérer (relève du compte 1).
+Sans cette approbation, ces 21 rouges restent NON PROUVÉS. Les autres rouges sont traités : Leitstand et sicht-1218 (K-ROUGES-LEITSTAND), pilot-kopie et n91 (K-CLES-ETEINTES), lot 26 et pilot-173-174 (K-CONCEPT-FIN-B).
+
+
 ## POUR COORD2 — MIGRATIONS DU CONCEPT À POSER (ordre du Chef, 20.12 21:23Z : « que la base de données soit mise ») — C3 21:23Z
 Le Chef veut que les migrations du concept V2 soient posées, et non laissées en BESOIN. Les fenêtres C3 les écrivent prêtes à poser, sous docs/plan-1217/compte3/besoins/<clé>.sql avec leur inverse .down.sql, prouvées en pglite (idempotence, inverse, RLS par rôle), sans aucun fichier dans supabase/. COORD2 seul les pose : staging, puis prod.
 Lots concernés : 26 concept:v2_pilot_passage_1220 (K-CONCEPT-FIN-E, l'ancienne 506100 annulée est reprise) ; 13 dossier_phasen, 15 ja_veraltet, 16 vier_daten_basis, 17 sicht_audit (K-CONCEPT-FIN-B) ; 11 unterkunft_storno et 22 praeferenzen si un champ est nécessaire (K-CONCEPT-FIN-C) ; 18 sicht_baustelle si un droit par chantier est nécessaire (K-CONCEPT-FIN-D). Chaque PRÊT donnera le fichier, l'ordre et la requête de vérification.
