@@ -155,3 +155,4 @@ c3/p-innen-bau-lesen-1220	9d564d5f5d	DÉPLOYÉ (dans af681c95c5, 3 clés AN)	n°
 reprise/c2-hotfix-bau-1220	af681c95c5	DÉPLOYÉ (prod)	n°101
 c3/rouges-preex-c-1220	a709a7acc5	train 7 (PRÊT C3, à empiler après 33701ecede)	n°100
 c3/p-innen-ma-ln-1220	1c33e1ff1f	HOTFIX PROD (PRÊT C3, n°102 L6)	n°102
+c3/p-innen-signale-1220	ad1a6e2b25	HOTFIX PROD (PRÊT C3, n°102 L2 ; L3 empilée ensuite)	n°102
