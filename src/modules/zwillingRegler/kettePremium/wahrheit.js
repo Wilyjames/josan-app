@@ -20,7 +20,7 @@
 //  Fichier PUR : ni React, ni réseau. Paie : rien n'est lu de la paie (le maillon 6 reste « nicht gemessen »).
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
-import { weekEinsaetze, geplanteSchicht, NICHT_DURCHGEFUEHRT } from "../../../lib/woche.js";
+import { geplanteSchicht, NICHT_DURCHGEFUEHRT } from "../../../lib/woche.js"; import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";

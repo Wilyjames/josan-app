@@ -10,7 +10,7 @@
 //   · présente dans le LV du Los, sinon « nicht im LV ».
 //  Une source non lue = « nicht gemessen », jamais un zéro. Module PUR : aucune lecture, aucune date du jour, aucun calcul de paie.
 // ============================================================
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";

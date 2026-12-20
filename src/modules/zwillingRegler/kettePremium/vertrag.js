@@ -13,7 +13,7 @@
 //  Un projet sans Soll, sans Zeitraum, ou dont le Zeitraum ne touche pas la période : son plan reste le maillon 1.
 //  Fichier PUR : ni React, ni réseau. Paie : rien n'est lu de la paie.
 // ============================================================
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { sollLvGruppen, fnLabel } from "../../projekte/sollLvGruppen1212.js";

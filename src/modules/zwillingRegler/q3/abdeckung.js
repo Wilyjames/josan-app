@@ -10,7 +10,7 @@
 // ============================================================
 import { sollAbleiten, STARTWERTE } from "../stundenKette.js";
 import { stundenSumme } from "../etape5/impakt.js";
-import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { offenePosten } from "../../../lib/planung/wochenVorschlag.js"; import { prognoseKlarAn, abdeckungIst } from "../../../lib/hotfixPrognoseKlar1216.js";   // FIX-CHIFFRES 16.12 G20
 

@@ -19,7 +19,7 @@
 //  d'une source qui ne soit pas une donnée de paie individuelle — il est dit « nicht gemessen ».
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
+import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeLage as weekEinsaetze } from "../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { q1KonzeptAn, SYSTEM_REGELN } from "./q1Konzept/q1Konzept.js";   // Q1 #42

@@ -14,7 +14,7 @@
 //  Les faits ne changent ni l'Ist ni la perte du maillon : ils disent POURQUOI les heures ne sont pas encore prouvées et
 //  à qui les rendre (LN-Management). Fichier PUR : ni React, ni réseau, aucun nom, aucun montant.
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";

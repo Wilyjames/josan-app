@@ -7,7 +7,7 @@
 //  à venir, de aujourd'hui jusqu'à la fin de validité de l'Aushang, au plus 14 jours. Rien n'est bloqué, rien n'est écrit :
 //  c'est une lecture qui dit de quoi prévenir, avant la Schicht.
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();

@@ -18,7 +18,7 @@
 //  Une estimation n'est jamais une mesure : `geschaetzt: true`, elle n'entre ni dans ketteRechnen, ni dans Lücke/Engpass.
 //  Quantités seules (heures) : ni prix, ni montant, rien de la paie. Pur : ni React, ni réseau.
 // ============================================================
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
 import { planSchichten } from "../conceptReste/plan.js";

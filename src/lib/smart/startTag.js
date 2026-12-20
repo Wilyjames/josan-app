@@ -19,7 +19,7 @@
 //  NICHT GELESEN ⇒ KEINE ZAHL (null), nie eine erfundene « 0 ». Ohne React,
 //  ohne DOM : eine Bank liest es ohne Browser.
 // ============================================================
-import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js";
+import { weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js"; import { weekEinsaetzeLage as weekEinsaetze } from "../weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { splitUhrzeit } from "../format.js";
 import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren } from "../lesbarErledigt1215.js";

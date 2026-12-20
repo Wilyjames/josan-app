@@ -19,7 +19,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { nachEffekt, stundenImSpiel } from "../etape5/gesten.js";
 import { schichtStunden, stundenSumme, nachWirkung } from "../etape5/impakt.js";
 import { stundenVon, profilRegelkreis, gliedText, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js"; import { stundenVollstaendig, stundenOderNull } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-09 ; AUS : les sommes d'hier)
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetzeLage as weekEinsaetze } from "../../../lib/weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { gleicherName } from "../../../lib/format.js";
 import { istStorniert } from "../../../lib/istStorniert.js"; import { q2An } from "../q2/schalter.js";   // Z1 Q2 ligne 89

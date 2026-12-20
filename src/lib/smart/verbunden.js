@@ -46,7 +46,7 @@
 //  phrase qui porte son nombre n'est pas traduisible, et la maison parle six
 //  langues.
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "../woche.js";
+import { geplanteSchicht } from "../woche.js"; import { weekEinsaetzeLage as weekEinsaetze } from "../weekEinsaetzeLage.js";   // fix:v2_lage_schnell3_1220 (AUS : weekEinsaetze de woche.js)
 import { gleicherName, clean } from "../format.js";
 import { entscheidungenFuer } from "../entscheidungen.js";
 import { betrifftPerson, betrifftSchicht } from "../kompass.js";
