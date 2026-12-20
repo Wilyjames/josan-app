@@ -287,3 +287,15 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
 4. FICHIERS GÉNÉRÉS PARTAGÉS (registres, listes, index, fichenIndex, schalterManifest) : pas de régénération sans l'accord de COORD3. Donne-lui d'abord le nom du fichier et son script. D'autres lots peuvent les toucher.
 5. Lignes affichées : une ligne d'un fichier non paie qui cite un nom de paie est filtrée (grep -v) ou masquée (sed vers « paie-1 »), jamais montrée en clair.
 6. Comptes : des nombres exacts, jamais « ≈ ». Heures : date -u juste avant d'écrire.
+
+## 04:43Z — RÈGLE CHARGEMENT (C3) : tout module de l'app se charge SOUS LA WACHE
+- Trois fenêtres ont importé un module de l'app par node -e hors de la wache. Aucune paie n'a été atteinte, mais un module non paie peut importer un module de paie.
+- Règle : tout chargement d'un module de l'app (node -e, script d'essai, contrôle de syntaxe) passe par node --import scripts/bank-wache.mjs, avec BANK_AUSSCHLUSS, comme un banc. Le journal des refus est lu après.
+- Un contrôle de syntaxe seul se fait avec node --check sur le fichier, qui ne charge rien.
+
+## 04:43Z — RÈGLE REPLI (C3) : ramener un hôte à son compte de lignes
+- Quand un banc fixe le compte de lignes d'un hôte, c'est le CODE qui revient au compte, pas le banc : on replie les lignes AJOUTÉES sur des lignes existantes, ou on les sort dans un module voisin neuf.
+- Seules les lignes ajoutées par les commits cités se replient ; pas de repli de lignes anciennes pour compenser.
+- Un saut de ligne et son retrait deviennent UNE espace. Une ligne qui finit par un commentaire // ne se replie jamais devant du code : le code passe d'abord, ou le commentaire devient /* */.
+- EXCEPTION JSX : entre deux enfants JSX, dont au moins un est un conteneur {…}, le saut de ligne et son retrait sont SUPPRIMÉS, sans espace, parce qu'une espace créerait un nœud texte. Jamais dans du texte JSX entre balises.
+- Preuve dans le rendu : jetons identiques hors commentaires et espaces, fichier par fichier ; bancs d'hôte AUS = octet verts, ou rendu identique à l'octet calculé dans le même processus.
