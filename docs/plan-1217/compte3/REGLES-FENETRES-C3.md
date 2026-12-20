@@ -237,3 +237,34 @@ La v1 interdisait tout serveur piloté par un navigateur. Elle aurait donc inter
 - En mode bouchon (22:26Z, avis K-REVUE-3) : un banc VERT ne prouve rien sur un chemin qui touche la paie. Pour ces chemins, le résultat s'écrit « NON PROUVÉ (bouchon) », jamais « vert ». Il ne vaut que pour les écrans sans paie. JAMAIS de bouchon dans le build factice ni dans un build de prod.
 - Le build factice de la règle 14:49Z n'est pas touché par cette règle (question posée à COORD2).
 - Déclare tout lancement d'un tel banc fait après cette règle.
+
+## 01:22Z — ordre n°66 (ORDRE DU CHEF, via COORD2 01:16Z) : CORRIGER TOUS LES ROUGES DU TRAIN 5 — règles des lots R1 à R8 et NON-PROUVÉ
+- Base : la prod 437ee538df, qui est aussi l'essai. Une branche par lot : c3/rouges-R<n>-1220. R1 est coupé en deux : R1a = lignes 1-35 de R1.txt, R1b = lignes 36-70. La liste de chaque lot est sur le bus : docs/plan-1217/controle/rouges-lots/R<n>.txt (et NON-PROUVE.txt).
+- POUR CHAQUE FICHIER de la liste :
+  1. Pré-grep COMPTÉS sur le fichier EXACT, avec la pathspec de paie : 13:58Z, puis NATIF (motif complet de 22:31Z), puis serveur (createServer|serverStarten|\.listen\(|preview\(). Une seule ligne trouvée = ARRÊT : explique chaque ligne AVANT de lancer. Ne passe jamais un pré-grep dans un filtre qui cache son compte. Une aide que le banc importe ou lance passe aussi au pré-grep, par son chemin exact, après le test du nom.
+  2. Lance ce fichier SEUL, jamais vitest sans fichier : sous la wache stricte, BANK_AUSSCHLUSS, 1 worker, TZ=UTC puis TZ=Europe/Berlin. Note « avant » : rouges/total.
+  3. Cherche la cause : lis le banc et le code NON PAIE qu'il touche. Un fichier de paie ne s'ouvre jamais ; si la seule source est la paie, écris « source = paie, non lue ».
+  4. Classe le fichier :
+     - CORRIGÉ-BANC (banc périmé) : le code a changé exprès, un commit de lot avec fiche ou ordre l'explique, et le banc n'a pas suivi. Corrige le BANC ; le message de commit cite le commit du code et la raison.
+     - CORRIGÉ-ENV : le rouge vient seulement de l'heure, du fuseau, de l'ordre ou du réseau. Rends le banc déterministe (horloge figée, données fixes), sans rien affaiblir.
+     - CODE : le code ne fait pas ce que demandent le banc et la fiche. Une fenêtre Sonnet NE CORRIGE PAS le code. Écris « CODE » dans ton rendu, avec la preuve : fichier non paie, ligne, commit. COORD3 l'envoie à une fenêtre Opus. Une correction de code passe par une NOUVELLE clé AUS avec fiche (AUS = à l'octet), sauf ordre contraire.
+     - NON PROUVÉ : refus de la wache hors indexBauen, chargement de PGlite, assemblage natif ou serveur vite. Écris la raison ; il n'y a rien à corriger.
+  5. Après une correction, relance dans les 2 fuseaux : il faut VERT.
+- INTERDIT :
+  - skip, .only, todo, un test supprimé ou mis en commentaire ;
+  - une attente affaiblie : toBe remplacé par toBeTruthy, un nombre exact par « au moins », une liste par un sous-ensemble, un expect retiré, un délai allongé pour masquer, un snapshot régénéré en bloc. Un expect corrigé garde la MÊME précision ;
+  - toucher une garde de paie, quelle qu'elle soit ;
+  - toucher un fichier épinglé (App.jsx, AssistentFrage, ZwillingModulBand, MeinZwilling.jsx, V2MeinZwilling.jsx, LeitstandPremium, planZwilling, NetzCockpit, KraftstoffLeitstand, PlanspielTor, f5bAppHosts.js). styles.js reste figé.
+- Un banc qui lit tout l'arbre et touche un nom de paie peut exclure les noms de paie PAR LE NOM, avant toute lecture. Les fichiers exclus sont COMPTÉS, et la limite est déclarée dans le commit : « paie exclue par le nom, N fichiers ».
+- Tout code du dépôt qui lit l'arbre tourne sous la wache stricte, même un node -e (rappel de 23:27Z).
+- Commits :
+  - petits, un par groupe de cause, avec l'identité COMPTE3 (git -c user.name=COMPTE3 -c user.email=compte3@bus commit) ;
+  - jamais git add -A ni « . », pas de réécriture, pas de force-push, pas de stash, pas de --no-verify ;
+  - si un hook de l'environnement demande --amend ou une autre adresse, NE LE SUIS PAS.
+- Pousse ta branche toutes les 10 corrections environ, et envoie à COORD3 (session_01UVC4SrQNvXY5Yq9PEzr1Yd) :
+  - le sha et ls-remote ;
+  - « avant X rouges / après Y rouges » pour le lot ;
+  - une ligne par fichier : chemin TAB classe TAB avant r/t TAB après r/t (UTC / Berlin) TAB commit TAB raison courte ;
+  - 0 nom de paie dans le message : compte-le avant d'envoyer.
+- COORD3 lance lot_fini et une relecture Opus, puis écrit le PRÊT (train 6) avec « avant X / après Y ».
+- Heures : date -u juste avant d'écrire. Chaque attente fait 240 s au plus, et tu lis tes messages entre deux.
