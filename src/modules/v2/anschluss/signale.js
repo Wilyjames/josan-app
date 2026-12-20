@@ -48,9 +48,7 @@ export function v2Signale(stand, { jetzt, heute = "", marken = {}, antworten = {
   const k = karte === undefined ? karteLesen() : karte; const a12 = audit12An(k); const { dossiers } = dossiersBilden({ ereignisse: a12 ? ereignisseRejeu(ereignisse) : ereignisse, zuteilungen: a.eingabe.zuteilungen, segmenteJeEngagement, ...(getan ? { getan } : {}) });   // L1 : getan (moteur A2 : clé audit AUS → ignoré) ; BESOIN I120 (01) : la carte déjà lue (aucune lecture serveur de plus)
   const bilden = (m) => (a12 ? signaleNachAudit12(dossiers, { jetzt, marken: m, antworten, erinnerungen }, k) : signaleBilden(dossiers, { jetzt, marken: m, antworten, erinnerungen })); let signale = bilden(marken); let abgeleitet = null; if (Array.isArray(spuren) && zyklusAn(k)) { const z = markenAusSpuren(marken, dossiers, spuren, { karte: k, signale }); abgeleitet = z.abgeleitet; if (abgeleitet.length) signale = bilden(z.marken); }   // 12.3 r. 3 : la trace d'exécution complète le cycle (porteur = signal, Projekte sans marque déduite si fix:v2_zyklus_traeger_1219)
   const baustelle = Object.fromEntries(a.eingabe.bedarfe.map((b) => [b.engagementId, { baustelle: txt(b.baustelle) || "—", zeit: segmentText(b.segment) }]));
-  const res = !a12 && abgeleitet === null ? { signale, dossiers, baustelle } : { signale, dossiers, baustelle, ...(a12 ? { abschluss: dossiers.map((d) => abschlussStand(d, marken, { karte: k, lnAnnahmen })) } : {}), ...(abgeleitet ? { abgeleitet } : {}) };   // clés AUS : l'objet d'hier, à l'identique
-  if (abschlussLnAn(k)) res.lnAbschluss = Object.fromEntries(dossiers.filter(lnDossier).map((d) => [d.id, lnAbschluss(d, { lnAnnahmen })]));   // 12.1 l. 897 (concept:v2_abschluss_ln_1220) : AUS = aucun champ
-  return res;
+  const res = !a12 && abgeleitet === null ? { signale, dossiers, baustelle } : { signale, dossiers, baustelle, ...(a12 ? { abschluss: dossiers.map((d) => abschlussStand(d, marken, { karte: k, lnAnnahmen })) } : {}), ...(abgeleitet ? { abgeleitet } : {}) }; if (abschlussLnAn(k)) res.lnAbschluss = Object.fromEntries(dossiers.filter(lnDossier).map((d) => [d.id, lnAbschluss(d, { lnAnnahmen })])); return res;   // clés AUS : l'objet d'hier, à l'identique ; // 12.1 l. 897 (concept:v2_abschluss_ln_1220) : AUS = aucun champ
 }
 
 const fristText = (min) => (Number.isInteger(min) ? segmentText({ von: min, bis: min + 1 }).replace(/–.*$/, " Uhr") : "ohne Frist");
@@ -70,8 +68,7 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, ln
     const d = dJe.get(s.dossierId);
     const wo = d ? d.engagements.map((id) => baustelle[id]).filter(Boolean) : [];
     const ort = wo.length ? ` · ${wo.map((x) => `${x.baustelle} · ${x.zeit}`).join("; ")}` : "";
-    const ln = lnZu ? lnZu[s.dossierId] || null : null;   // 12.1 l. 897 : présent seulement clé concept:v2_abschluss_ln_1220 AN (v2Signale)
-    if (s.an.profil === p && (s.zustand !== "ergebnis_geprueft" || (ln && !ln.zu))) {   // LN refusé : « Ergebnis geprüft » ne clôt pas sans pièce acceptée lue
+    const ln = lnZu ? lnZu[s.dossierId] || null : null; if (s.an.profil === p && (s.zustand !== "ergebnis_geprueft" || (ln && !ln.zu))) {   // 12.1 l. 897 : ln présent seulement clé concept:v2_abschluss_ln_1220 AN (v2Signale) ; LN refusé : « Ergebnis geprüft » ne clôt pas sans pièce acceptée lue
       const z = { typ: `v2:${s.id}`, signalName: `${l1 ? l1Titel(d) : "Schicht ohne Besetzung"}${ort}`, kanal: "still", ablauf: null, v2: true,
         funktion: `ohne Ton · ${s.handeln === "du" ? "du handelst" : `handelt: ${s.handeln}`} · bis ${fristText(s.bis)}${s.anzahl > 1 ? ` · ${s.anzahl} Meldungen` : ""}${l1 ? l1Zusatz(d) : ""}` };   // L1 (clé concept:v2_terrain_l1_1218) : titre du catalogue, critère de fin, déjà fait
       // R4 (clé concept:v2_signal_zustaende_1218) : l'état (4 marques, 12.3 r. 3), le dossier et le lien vers lui (12.3 r. 1)
@@ -83,8 +80,7 @@ export function meineV2Signale({ signale = [], dossiers = [], baustelle = {}, ln
         z.zustand = s.zustand;
         z.ziel = { view: "plan", anker: "v2.wochenplan.band", engagements: d ? [...d.engagements] : [] };
       }
-      if (ln) z.funktion += ` · ${ln.zu ? "" : "nicht abgeschlossen: "}${ln.text}`;
-      out.push(z);
+      if (ln) z.funktion += ` · ${ln.zu ? "" : "nicht abgeschlossen: "}${ln.text}`; out.push(z);
       if (buendeln && !s.wichtig && s.kanal !== "vorrang" && !s.eskalation) info.set(z, { s, d });
     }
     if (s.eskalation && s.eskalation.an.profil === p) {
