@@ -255,6 +255,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_erstes_bild_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"]), was: "Erstes Bild je Profil: Entscheidungen oder datierte Pflichten (echte Daten)" },   // F10 (C3, A10/D5) : Profil de la fiche
   { key: "concept:v2_heute_buero_1219", phase: "vorbereitung", sieht: Object.freeze(["chefin", "master", "einsatzleiter"]), was: "Heute im Büro: Josan nennt zuerst die echten Zahlen des Tages" },   // K-HEUTE-BUERO (C3, 19.12, D9) : nur mit concept:v2_echte_daten_1217
   { key: "concept:v2_ln_ruecklauf_1219", phase: "vorbereitung", sieht: MOTOR, was: "Rücklauf der Leistungsnachweise: Leistungswoche, Eingang, Median je Horizont" },   // K-LN-RUECKLAUF (C3, 19.12) : lecteur + calcul, aucun écran
+  { key: "concept:v2_lernen_ln_1220", phase: "vorbereitung", sieht: MOTOR, was: "Lernen: jedes Stück an seiner Leistungswoche, Eingangsdatum behalten, Verzug messen" },   // C3 20.12 (§15.1 Punkt 5, l. 1148) : lecteur pur, aucun écran
   { key: "concept:v2_ohne_id_null_1219", phase: "vorbereitung", sieht: PLAN, was: "Keine technische Kennung, „nicht gelesen“ statt 0 (V2-Schirme)" },   // K-OHNE-ID-NULL (ORDRE N°12, compte 3) : Profil de la fiche (Büro-Profile der V2-Schirme)
   { key: "concept:v2_info_wert_echt_1219", phase: "vorbereitung", sieht: PLAN, was: "Szenarien: welche Auskunft entscheidet, wenn jemand ausfällt" },   // c3 K-INFO-WERT-ECHT : fiche concept-v2-info-wert-echt-1219.md
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
@@ -262,6 +263,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },
   { key: "concept:v2_ueberwachung_1218", phase: "erweiterung", sieht: GF, was: "Überwachung" },
   { key: "concept:v2_kataloge_vergleich_1220", phase: "erweiterung", sieht: GF, was: "Katalog und Autonomie-Einstellungen: erst die Kennungen vergleichen" },   // c3 (20.12) : concept 2.5 l.175, fiche concept-v2-kataloge-vergleich-1220.md
+  { key: "concept:v2_stufe5_messung_1220", phase: "erweiterung", sieht: MOTOR, was: "Stufe 5: Verfügbarkeit, Schwellen und Grenzen, vorige Fassung, Messung vorher und nachher" },   // C3 20.12 (§14.6, l. 1076) : contrôle + mesure en lecture, aucun écran
+  { key: "concept:v2_empfaenger_pruefung_1220", phase: "erweiterung", sieht: MOTOR, was: "Terrain: Empfänger und Vertretung vor der Ausführung prüfen" },   // C3 20.12 (§14.5, l. 1059) : contrôle dans tore.js et zulaessigkeit.js
 ]);
 
 /** concept 17.3 — les quatre motifs de suspension (« Suspendre l'extension si… »), plus celui du 17.4 (aucun acte). */
