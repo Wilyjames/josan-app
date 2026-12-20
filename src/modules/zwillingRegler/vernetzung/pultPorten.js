@@ -12,6 +12,8 @@
 // ============================================================
 import { selbstPorten } from "../selbst/selbst.js";
 import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js";
+import { ketteEinzelnAn, ketteSetzenGeschuetzt } from "./ketteEinzeln.js";   // fix:regler_ketten_einzeln_1220
+import { KETTEN } from "../../../lib/vernetzung/ketten.gen.js";
 
 async function ketteRpc(args) {
   try {
@@ -44,13 +46,14 @@ async function ablaufRpc(args) {
 }
 
 /** Les portes réelles. `rpc` / `selbst` : les bancs. */
-export function pultPorten({ rpc = ablaufRpc, kettenRpc = ketteRpc, stopp = stoppRpc, selbst = null, nachher = ablaufStufenLaden } = {}) {
+export function pultPorten({ rpc = ablaufRpc, kettenRpc = ketteRpc, stopp = stoppRpc, selbst = null, nachher = ablaufStufenLaden, einzelnGate = ketteEinzelnAn, ketten = KETTEN } = {}) {
   const S = selbst || selbstPorten();
   return {
     ablauf: ({ ablauf, stufe, grund }) => rpc({ p_ablauf: ablauf, p_stufe: stufe, p_grund: grund }),
     bereich: ({ bereich, stufe }) => S.setzen({ stufe, bereich }),
     // P3 : une chaîne entière (lignes « kette » de ses membres hors paie, jamais une ligne « eigen »)
-    kette: ({ kette, stufe, grund }) => kettenRpc({ p_kette: kette, p_stufe: stufe, p_grund: grund }),
+    // fix:regler_ketten_einzeln_1220 : clé AN, une Kette avec un Ablauf de Projekte (ou inconnue) est refusée ici, sans appel au serveur
+    kette: ({ kette, stufe, grund }) => ketteSetzenGeschuetzt(kettenRpc, kette, { p_kette: kette, p_stufe: stufe, p_grund: grund }, { gate: einzelnGate, ketten }),
     // LOT 5 : Stopp dur (vernetzung_stufe → 0 pour le Bereich tant qu'il est posé ; aucune ligne de réglage touchée)
     stoppLesen: () => stopp("lesen", {}),
     stoppSetzen: ({ bereich, grund }) => stopp("setzen", { p_domaene: bereich, p_grund: grund || null }),
