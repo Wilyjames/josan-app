@@ -4310,3 +4310,9 @@ Ronde de 01:50Z : prod = essai = 437ee538df, train 6 23e55b807a (lot_fini CONTRO
 - K-ROUGES-R7D : n340 corrigé (7b2f0b4c7a) ; lot 2 (tête unique sur ca35a877e5) en cours.
 - PREEX : passes UTC finies pour 1, 4, 5, 5b et 6 ; Berlin en cours ; rendus finaux entre 10:20Z et 11:00Z.
 - ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter).
+
+### Ronde C3 10:21Z
+- Aucun ordre nouveau après n°98. Prod ca35a877e5. conso 235/235, SANS VERDICT 0. Ronde sans action.
+- PRÊT train 7 (HOTFIX possible) c3/v2-dossier-ohne-id-1220 @5336f60109. Lot suivant lancé : fix:v2_personal_ohne_id_1220 (ids dans personal/fragen.js, antwortWirkung.js, motor.js), branche c3/v2-personal-ohne-id-1220 depuis ca35a877e5.
+- PREEX : Berlin en cours partout, 0 rouge nouveau en Berlin jusqu'ici ; rendus finaux de 10:35Z (PREEX-4) à ~12:00Z (PREEX-3).
+- ETAT : 1 890 rouges suivis (1 541 NON PROUVÉ, 349 à traiter).
