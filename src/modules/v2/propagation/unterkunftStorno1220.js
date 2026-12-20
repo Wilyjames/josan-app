@@ -9,13 +9,13 @@
 //   · les contrats d'Unterkunft (state:unterkunft_vertraege, statut « Storniert », cité depuis unterkunft/logic.js, non importé),
 //     lus par la porte de lecture que zusatz.js reçoit de son hôte (posée ici SEULEMENT clé AN) ;
 //   · les frais restants saisis par le bureau : RPC v2_unterkunft_storno_rest_lesen (BESOIN COORD2, migration écrite
-//     seulement : docs/plan-1217/compte3/besoins/concept_v2_unterkunft_storno_1220.sql). Sans elle, ou en erreur : aucun
-//     montant → « Preis nicht festgelegt ».
+//     seulement : docs/plan-1217/compte3/besoins/concept_v2_unterkunft_storno_1220.sql), lue par anschluss/unterkunftStornoTor1220.js
+//     et PASSÉE ici (`rest`) : ce module reste pur (aucun client de base, noyau anschluss sans kern/appTor, banc vertretung-porte ①).
+//     Sans elle, ou en erreur : aucun montant → « Preis nicht festgelegt ».
 //  Calcul : au montage de « Meine Signale » seulement (signaleTor.js), pour les profils destinataires seulement ; index en Map.
 //  Écran : jamais le nom de la maison, ni une ville, ni le motif de l'annulation (« eine Unterkunft »). Aucune écriture.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { appSupabase } from "../kern/appTor.js";
 
 export const V2_UNTERKUNFT_STORNO = "concept:v2_unterkunft_storno_1220";
 /** Vrai seulement si la clé dit « an » (carte passée, sinon la carte read_from déjà lue). Ne lève jamais. */
@@ -85,19 +85,16 @@ export function stornoLeserSetzen(lesen, { an = unterkunftStornoAn } = {}) {
   try { if (an() === true && typeof lesen === "function") LESER = lesen; } catch { /* rien */ }
 }
 
-/** Lit les contrats et les frais saisis. Chaque échec = « non lu » pour sa part (null), jamais un vide inventé. */
-export async function stornoLesen({ lesen = LESER, supabase = appSupabase } = {}) {
+/** Lit les contrats et les frais saisis (`rest` : lecteur passé → lignes ou null). Chaque échec = « non lu » (null), jamais un vide inventé. */
+export async function stornoLesen({ lesen = LESER, rest: restLeser = null } = {}) {
   let vertraege = null, rest = null;
   try {
     const v = typeof lesen === "function" ? await lesen(VERTRAEGE_SCHLUESSEL, null) : null;
     vertraege = v && typeof v === "object" && Array.isArray(v.vertraege) ? v.vertraege : null;
   } catch { vertraege = null; }
   try {
-    const sb = typeof supabase === "function" ? supabase() : null;
-    if (sb && typeof sb.rpc === "function") {
-      const { data, error } = (await sb.rpc(REST_RPC)) || {};
-      rest = !error && Array.isArray(data) ? restIndex(data) : null;
-    }
+    const zeilen = typeof restLeser === "function" ? await restLeser() : null;
+    rest = Array.isArray(zeilen) ? restIndex(zeilen) : null;
   } catch { rest = null; }
   return { vertraege, rest };
 }
@@ -114,10 +111,10 @@ export function stornoAnstossen({ jetzt = Date.now(), lesen = stornoLesen } = {}
  * La part de « Meine Signale » (signaleTor.js, au montage de l'écran). Clé AUS ou profil non destinataire : [] et RIEN n'est lu.
  * Première ouverture : lance la lecture, les lignes viennent à l'affichage suivant (« neu laden » ou nouvelle ouverture).
  */
-export function stornoZeilenFuer(profil, { heute, an = unterkunftStornoAn, jetzt = Date.now(), anstossen = stornoAnstossen } = {}) {
+export function stornoZeilenFuer(profil, { heute, an = unterkunftStornoAn, jetzt = Date.now(), rest = null, anstossen = stornoAnstossen } = {}) {
   try {
     if (an() !== true || !STORNO_EMPFAENGER.includes(txt(profil))) return [];
-    anstossen({ jetzt });
+    anstossen({ jetzt, lesen: () => stornoLesen({ rest }) });
     return STAND ? stornoZeilen(STAND.vertraege, STAND.rest, heute) : [];
   } catch { return []; }
 }

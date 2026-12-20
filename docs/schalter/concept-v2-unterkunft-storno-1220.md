@@ -52,7 +52,9 @@ Les clés de « Meine Signale » ci-dessus (déjà AN en prod). AN avant la migr
 **Empfehlung: an** — client seul, AUS = octet, lecture seulement à l'ouverture de l'écran, aucune écriture. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
 
 ## Fichiers
-`src/modules/v2/propagation/unterkunftStorno1220.js` (nouveau), `src/modules/v2/anschluss/signaleTor.js` (1 ligne complétée + import sur
+`src/modules/v2/propagation/unterkunftStorno1220.js` (nouveau, pur : aucun client de base), `src/modules/v2/anschluss/unterkunftStornoTor1220.js`
+(nouveau : la seule lecture RPC, importée par signaleTor.js seulement — le noyau `anschluss/index.js` n'atteint pas `kern/appTor.js`,
+banc `src/__tests__/quellen-vertretung-porte/vertretung-porte-1219.test.js` ①), `src/modules/v2/anschluss/signaleTor.js` (1 ligne complétée + import sur
 une ligne existante), `src/modules/v2/anschluss/zusatz.js` (porte gardée clé AN, sur des lignes existantes) ; ligne dans
 `src/modules/v2/pilot/plan.js`. `propagation/l2.js` et `modell/ressourcen.js` (cités par la fiche du lot) : non touchés, rien à y faire.
 

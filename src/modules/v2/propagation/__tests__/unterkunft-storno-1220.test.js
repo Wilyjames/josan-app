@@ -12,6 +12,8 @@ import {
   V2_UNTERKUNFT_STORNO, unterkunftStornoAn, stornoZeilen, restIndex, stornoLesen, stornoAnstossen, stornoZeilenFuer, stornoLeserSetzen,
   euroText, PREIS_NICHT_FESTGELEGT, VERTRAEGE_SCHLUESSEL, REST_RPC, _stornoLeeren, _stornoLeser,
 } from "../unterkunftStorno1220.js";
+import { stornoRestLesen } from "../../anschluss/unterkunftStornoTor1220.js";
+import { reinheit } from "../../kern/__tests__/reinheit.js";
 
 const min = (iso) => Math.floor(Date.parse(iso) / 60000);
 const DI_MITTAG = min("2026-12-15T11:00:00Z");       // heute (Berlin) = 2026-12-15
@@ -121,13 +123,13 @@ describe("AN · lignes", () => {
 describe("AN · lecture au montage seulement", () => {
   it("stornoLesen : contrats par la porte, frais par la RPC ; RPC absente ou en erreur → frais non lus (null)", async () => {
     const c = [], r = [];
-    const s = await stornoLesen({ lesen: lesenFalsch(c), supabase: sbFalsch(r) });
+    const s = await stornoLesen({ lesen: lesenFalsch(c), rest: () => stornoRestLesen({ client: sbFalsch(r) }) });
     expect(c).toEqual([VERTRAEGE_SCHLUESSEL]); expect(r).toEqual([REST_RPC]);
     expect(s.vertraege).toBe(VERTRAEGE); expect(s.rest.get("uv-1")).toEqual({ cent: 9000, am: "2026-12-12" });
-    expect((await stornoLesen({ lesen: lesenFalsch([]), supabase: sbFalsch([], { data: null, error: { code: "PGRST202" } }) })).rest).toBe(null);
-    expect((await stornoLesen({ lesen: lesenFalsch([]), supabase: () => null })).rest).toBe(null);
-    expect((await stornoLesen({ lesen: lesenFalsch([]), supabase: () => ({ rpc: async () => { throw new Error("x"); } }) })).rest).toBe(null);
-    expect((await stornoLesen({ lesen: null, supabase: () => null })).vertraege).toBe(null);
+    expect((await stornoLesen({ lesen: lesenFalsch([]), rest: () => stornoRestLesen({ client: sbFalsch([], { data: null, error: { code: "PGRST202" } }) }) })).rest).toBe(null);
+    expect((await stornoLesen({ lesen: lesenFalsch([]), rest: () => stornoRestLesen({ client: () => null }) })).rest).toBe(null);
+    expect((await stornoLesen({ lesen: lesenFalsch([]), rest: () => stornoRestLesen({ client: () => ({ rpc: async () => { throw new Error("x"); } }) }) })).rest).toBe(null);
+    expect((await stornoLesen({ lesen: null, rest: () => stornoRestLesen({ client: () => null }) })).vertraege).toBe(null);
   });
   it("profil non destinataire (ou MA) : rien lu, rien rendu", () => {
     let n = 0;
@@ -138,7 +140,7 @@ describe("AN · lecture au montage seulement", () => {
   it("1re ouverture : la lecture part, puis les lignes ; au plus une lecture par 5 min", async () => {
     AN();
     const c = [], r = [];
-    const lesen = () => stornoLesen({ lesen: lesenFalsch(c), supabase: sbFalsch(r) });
+    const lesen = () => stornoLesen({ lesen: lesenFalsch(c), rest: () => stornoRestLesen({ client: sbFalsch(r) }) });
     const anstossen = ({ jetzt }) => stornoAnstossen({ jetzt, lesen });
     expect(stornoZeilenFuer("unterkunft", { heute: "2026-12-15", jetzt: 1000, anstossen })).toEqual([]);
     await stornoAnstossen({ jetzt: 1000, lesen });   // la même promesse (en cours) ou rien
@@ -166,6 +168,17 @@ describe("AN · lecture au montage seulement", () => {
       `ohne Ton · eine Unterkunft · 20.12.2026 – offen · storniert am 11.12.2026 · Restkosten: ${PREIS_NICHT_FESTGELEGT}`,   // pas de client Supabase déposé : frais non lus
       `ohne Ton · eine Unterkunft · 14.01.2027 – 20.01.2027 · storniert am 10.12.2026 · Restkosten: ${PREIS_NICHT_FESTGELEGT}`,
     ]);
+  });
+});
+
+describe("pureté : le noyau anschluss n'atteint pas kern/appTor (banc vertretung-porte-1219 ①)", () => {
+  it("unterkunftStorno1220.js et zusatz.js : aucun client de base atteint, rien d'interdit ; seule la porte unterkunftStornoTor1220.js lit", () => {
+    for (const f of ["../unterkunftStorno1220.js", "../../anschluss/zusatz.js"]) {
+      const r = reinheit(new URL(f, import.meta.url).pathname);
+      expect(r.dateien.some((d) => /kern\/appTor\.js$/.test(d)), f).toBe(false);
+      expect(r.lohn, f).toEqual([]);
+    }
+    expect(reinheit(new URL("../unterkunftStorno1220.js", import.meta.url).pathname).verboten).toEqual([]);
   });
 });
 
