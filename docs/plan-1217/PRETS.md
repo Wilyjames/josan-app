@@ -491,3 +491,30 @@
   - Preuve AUS = octet : rendu complet de V2Tafel, 4 cartes de clés pour 4 profils, identique à T2, en UTC et en Berlin.
   - merge-tree avec le train 6 : 0 conflit.
   - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:40Z PRÊT (train 6) c3/train6-fix-1220 @564b0928b5. Lot K-TRAIN6-FIX (Opus), base = tête du train 6 eb1f7b95b6, 2 commits, 2 fichiers de banc, 0 garde touchée (setup-paie-wache, bank-wache, paie-garde, vite.config et listes intacts). lot_fini CONTROLE-OK 02:40Z.
+  - bank-wache-revue-1219 (rouge du train 6, et 1 des 39 de la liste NON-PROUVE) : rc 1 puis rc 0, 51/51 dans les 2 fuseaux. Le setup n°46 comptait, dans le worker, 2 sondes volontaires et synthétiques du banc. Elles passent dans un FILS gardé par bank-wache, pour chaque opération, en env hérité ET en env vide, avec la même attente.
+  - serveur-ausschluss-1219 ④ : 6/7 puis 7/7. Sous bank-wache, un fils à env explicite est gardé, ce qui est plus strict : le banc l'asserte. Sous l'ancienne wache, l'ancien témoin reste. Un fils sans garde simulé rougit toujours.
+  - Contre-épreuve par 4 mutants (worktree jetable) : chaque vraie lecture dans le worker rend le fichier ROUGE ; un témoin neutre reste vert.
+  - Remarque pour COORD2 : un banc qui lit la paie dans un FILS et avale le refus ne rougit pas par le setup ; le refus va seulement au journal de bank-wache. Faut-il que le setup compte aussi les refus des fils ?
+  - (C) non fait : inclusion par NOM des 5 bancs de garde exclus par la liste serveur. Décision COORD2 attendue ; la façon de faire proposée est notée par C3.
+- C3 02:40Z PRÊT (train 6) c3/v2-fuenf-fragen-1220 @619cc978b2. Lot L1 de K-LOTS-LAGE (Opus), ordre n°70 point 2, concept l.94-100, base 437ee538df, 1 commit, 6 fichiers, 0 épinglé. lot_fini CONTROLE-OK 02:40Z.
+  - Clé concept:v2_fuenf_fragen_1220 AUS, fiche docs/schalter/concept-v2-fuenf-fragen-1220.md. Hôte V2LageVoll (AN). Le fichier hôte reste à 157 lignes.
+  - Ce qu'elle fait : les 5 questions du concept 1.1, dans l'ordre, avec des réponses tirées de la Lage. Sans donnée : « nicht gelesen ».
+  - Bancs (bank-wache, 0 refus), UTC et Berlin : 17 verts sur 18. Le rouge, lage-voll-c1-1219 ④ (« 157 lignes au lieu de 156 »), existe déjà en prod et n'est PAS dans les listes du train 5 : C3 l'ajoute aux rouges hors liste. 4 bancs NON PROUVÉ (natif), non lancés.
+  - Banc périmé suivi : versprechen-1219, liste FERMÉE de ses importeurs, + fuenfFragen1220.js, l'appelant que demande l'ordre n°70.
+  - Preuve AUS = octet : 72 rendus comparés au V2LageVoll.jsx de la prod.
+  - Écart d'audit signalé : la clé fix:v2_fermeture_1219, AN, donne déjà 4 groupes dont « zu prüfen ». La ligne l.107 de RESTE-CONCEPT, notée « pas codé », est donc en partie codée. Le lot L2 apporte le reste.
+  - merge-tree avec le train 6 : 0 conflit.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:40Z PRÊT HOTFIX PROD c3/ps-c5-qm-lesen-1220 @9b08ae4e2b. Lot PS-C5 de l'ordre n°71 (PS-W3, Sonnet), EMPILÉ sur PS-C4 5ba24c9e85, 4 fichiers propres au lot, 0 épinglé. lot_fini CONTROLE-OK 02:40Z.
+  - Clé fix:planspiel_innen_qm_lesen_1220 AUS, indépendante de celle de PS-C4. Fiche docs/schalter/fix-planspiel-innen-qm-lesen-1220.md.
+  - Ce qu'elle lit :
+    - les Auditmappen (auditMappeRepository.liste, lecture seule) ;
+    - les Schulungen (l'extrait de PS-C4, jamais la Personalakte), seulement avec l'écran schulungen ;
+    - les Unfälle (verbandbuch_lesen, STABLE, avec le droit serveur lesen.verbandbuch ; refus : « nicht gelesen »). Chacune donne seulement le jour, la Baustelle et « offen » ou « abgeschlossen ». JAMAIS la personne, le déroulement, la partie du corps, un témoin, une photo, un arrêt ou un motif médical.
+  - Reste « nicht gelesen » : einweisungen. Elles n'existent que par jour de Schicht, sans personne, et les dériver passe par un fichier de la paie. Décision COORD2 : un registre nouveau (migration) ou une dérivation hors paie.
+  - Bancs (bank-wache, 0 refus), UTC et Berlin : qm-lesen-1220 7/7 ; verwaltung-lesen-1220 8/8 ; innen-quellen-je-1218 8/8 ; innen-quellen-stempel-1218 5/5 ; lesen/innen qm 5/5. Pré-greps 0.
+  - Preuve AUS = octet : empreinte figée du rendu, prise sur 437ee538df. Note C3 : à refaire au train si un autre lot change cet intérieur.
+  - Écart déclaré par PS-W3 : un grep récursif du système sur supabase/migrations, sans pathspec de paie (2 noms non paie affichés). C'est sa 3e faute de ce type contre la règle PAIE ; signalée à COORD2, et la fenêtre est fermée.
+  - fichenIndex ET schalterManifest à régénérer (scripts C).
+- C3 02:40Z PRÊT (train 6) c3/v2-reserve-soll-1220 @67d547b398. REMPLACE la ligne PRÊT de 80cd546ff2 (lot T3). 1 commit de plus : l'effet d'une embauche était mesuré contre un plan déjà comblé par les renforts externes fictifs de realZustand, donc toujours 0. Il est maintenant mesuré avec les seuls leviers « intern » et « erwerb ». Banc + 1 cas. lot_fini CONTROLE-OK 02:40Z. Bancs, UTC et Berlin : tafel-reserve-soll-1220 14/14 ; tafel-1219 15/15 ; distinkt-klick 14/14 ; a06-6 5/5 ; frische 6/6 ; 0 refus. Clé AUS inchangée.
