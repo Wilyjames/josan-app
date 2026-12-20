@@ -15,6 +15,7 @@ import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assiste
 import { berlinTeile } from "../kern/index.js";
 import { istEinstellenFrage, einstellenAntwort, ZIEL_GEMEINSAM, ZIEL_UEBUNG } from "../gedaechtnis/einstellen.js"; import { v2EchteDatenAn as ohneKopieWort } from "./schalter.js"; import { schalterAn as zielSchalterAn } from "../../../lib/schalterKarte.js";   /* HOTFIX7 : clé echte_daten AN → aucun mot « Kopie » */   // R9.1 « Personal einstellen? »
 import { aktuellerLeser, lageSicht, doppeltSicht, vergleichSicht, verweigertText } from "./sicht.js";   // LOT 4e : filtre de droits du profil courant
+import { folgewochenLesen, deckungMit, gewaehlteWoche } from "./assistentDeckung1220.js";   // 15-30 et 15-32 : la semaine dans le geste, les Folgewochen lues (clé concept:v2_assistent_deckung_1220, AUS : même objet, folgewochen: null)
 import { kontextMit } from "../gedaechtnis/kontext1220.js";   // 15-28 : le contexte ne garde que les objets encore autorisés (clé concept:v2_assistent_kontext_1220, AUS : même objet)
 import { mitOption } from "./assistentOption1220.js";   // 15-21 : coût et validité de l'option (clé concept:v2_assistent_option_gueltig_1220, AUS : même objet)
 import { mitRahmenLeser } from "../gedaechtnis/rahmenLeser.js";   // A5 (C2-APPELANTS-A) : le cadre 15.3 affiché sous concept:v2_audit_14_15_1219 (AUS : même réponse)
@@ -87,19 +88,20 @@ export function v2Antworten(p = {}, welt = {}) {
 /** R9.1 : « Personal einstellen? » (concept 15.3, E2-273…277) — chiffres du moteur seulement, droits du lecteur appliqués. */
 function einstellenV2({ welt, stand, heute, jm, absicht, lage, v, L, grenze }) {
   const l = lauf(stand, { heute });
+  const woche = gewaehlteWoche(stand, heute, l.von), fw = folgewochenLesen(stand, woche, L);   // AUS : fw = null, folgewochen: null comme avant
   let vergleich = null;
   try { const [p0, p1] = vergleichSicht(echterVergleich(stand, { heute }), L).varianten; if (p0 && p1) vergleich = { vorher: p0.posten, nachher: p1.posten }; } catch { vergleich = null; }
-  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); const erreichbar = (z) => z === ZIEL_UEBUNG ? zielSchalterAn("concept:v2_ecran_vergleich_1217") === true : z !== ZIEL_GEMEINSAM; a.aktionen = a.aktionen.filter((x) => erreichbar(x.ziel)); a.zeilen = a.zeilen.map((z) => (z.ziel && !erreichbar(z.ziel) ? { text: z.text } : z)); }   // R2 R-5 (19.12) : sous echte AN, un lien qui ne mène nulle part ne s'affiche pas — « Gemeinsame Prüfung » (ancre v2.dossier.172 : klick-r2, le clic reste sur /assistent) jamais ; « Als Übung » (v2.vergleich, R3) seulement si vergleich AN
+  const a = einstellenAntwort({ deckung: (welt && welt.deckung) || null, v1: l.v1 || null, verdikte: v, vergleich, folgewochen: fw ? fw.gelesen : null }); if (ohneKopieWort()) { a.zeilen = a.zeilen.map((z) => ({ ...z, text: String(z.text).replace("Schon geprüft (Kopie)", "Schon geprüft (angenommen, nichts gespeichert)") })); a.aktionen = a.aktionen.map((x) => ({ ...x, text: String(x.text).replace(" (Kopie)", "") })); const erreichbar = (z) => z === ZIEL_UEBUNG ? zielSchalterAn("concept:v2_ecran_vergleich_1217") === true : z !== ZIEL_GEMEINSAM; a.aktionen = a.aktionen.filter((x) => erreichbar(x.ziel)); a.zeilen = a.zeilen.map((z) => (z.ziel && !erreichbar(z.ziel) ? { text: z.text } : z)); }   // R2 R-5 (19.12) : sous echte AN, un lien qui ne mène nulle part ne s'affiche pas — « Gemeinsame Prüfung » (ancre v2.dossier.172 : klick-r2, le clic reste sur /assistent) jamais ; « Als Übung » (v2.vergleich, R3) seulement si vergleich AN
   const ziel = absicht === "uebung" ? ZIEL_UEBUNG : ZIEL_GEMEINSAM;
-  return {
+  return deckungMit({
     gemessen: true,
     kopf: absicht === "anwendung" ? `${a.kopf} Einstellen kann ich nicht: du entscheidest.` : a.kopf,
-    zeilen: [...a.zeilen, { text: a.schluss, ...(!ohneKopieWort() || a.aktionen.some((x) => x.ziel === ZIEL_GEMEINSAM) ? { ziel: ZIEL_GEMEINSAM } : {}) }, ...a.aktionen.map((x) => ({ text: x.text, ziel: x.ziel }))],
+    zeilen: [...a.zeilen, ...(fw ? fw.zeilen : []), { text: a.schluss, ...(!ohneKopieWort() || a.aktionen.some((x) => x.ziel === ZIEL_GEMEINSAM) ? { ziel: ZIEL_GEMEINSAM } : {}) }, ...a.aktionen.map((x) => ({ text: x.text, ziel: x.ziel }))],
     grenze, ziel, lage: lage.kopf, offen: a.offen,
     rahmen: antwortRahmen({ datum: jm, umfang: "Wochenplan dieser Woche", quelle: "Wochenplan, Stammdaten, Verfügbarkeit (gelesen); V1 Machbarkeit; Deckung je Funktion",
       rechnung: "Deckung je Funktion · V1 einzeln je Block · V2 gemeinsame Besetzung aller Schichten", fehlendeDaten: a.fehlendeDaten,
       aktion: a.aktionen[0] ? { text: a.aktionen[0].text, geste: null } : null, zahlen: a.zahlen }),
-  };
+  }, woche);
 }
 
 /** Le domaine, au contrat des domaines de Josan. Droit : la vue « plan » (Wochenplan) du profil. */
