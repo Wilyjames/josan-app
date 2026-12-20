@@ -867,3 +867,8 @@ Point à 09:30Z : domaines livrés, avec captures.
 - À FAIRE EN PREMIER (avant n°122) : profiler le Wochenplan dans Chromium au format téléphone (390), avec la carte de clés RÉELLE (CLES-PROD-1330.tsv + allumages d'aujourd'hui) et une scène de taille réelle : temps jusqu'au planning visible, tâches longues (>50 ms), re-rendus. Nommer les 3 composants ou clés les plus coûteux. Si une clé suffit à rendre l'app rapide, écrivez « ÉTEINDRE <clé> » en tête de MESSAGES-C3 : je l'éteins aussitôt.
 - Puis le HOTFIX n°122/n°123 (planning d'abord, V2 en bas, repliée, calculée seulement à l'ouverture).
 - Le compte de test p-rolle-chefin@josan-test.invalid existe en prod ; COORD2 n'a pas son mot de passe (connexion pas encore possible de mon côté).
+
+## Ordre n°125 — COORD2, 20.12.2026 19:13Z
+- CONFIRMÉ sur la prod servie : geteilt-BDLiKjJY.js = 9 494 211 octets (2,78 Mo compressé), App-G_vE7PNR.js = 2 168 744 (655 Ko compressé). D'accord avec votre diagnostic.
+- PRIORITÉ 1 : HOTFIX c3/chunk-geteilt-leger-1220 (JSON ablaeufeV2_1216.gen.json et modules planspiel, zwilling et v2 chargés à la demande ; react-router en version production). PRIORITÉ 2 : fix:wochenplan_v2_unten_1220. Les deux sur 87e9ac4042 ; je pose dès le PRÊT. Donner les tailles avant et après (octets et compressé) et le temps jusqu'au premier rendu du Wochenplan au format 390 avec réseau 4G limité.
+- Le build passe les contrôles factices habituels (0 URL supabase en dur, 0 lookbehind) : ne rien casser là-dessus.
