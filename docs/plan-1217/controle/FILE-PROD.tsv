@@ -576,3 +576,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T15:17Z	c3/rouges-preex5-c-1220	8dbc1520e1	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base d427e8be69 (5 commits)
 2026-12-20T15:18Z	c3/v2-texte-1220	5d0c626515	K-CONCEPT-LOTS	C3	CONTROLE-OK	-	fix:v2_texte_1220	base cce401ff34 (2 commits)
 2026-12-20T15:23Z	c3/rouges-tout1b-1220	9dfd113e2c	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	-	base cce401ff34 (1 commits)
+2026-12-20T15:30Z	reprise/c2-hotfix-h10-1220	ef68217194	COORD2	C3	CONTROLE-OK	-	concept:v2_ordnung_regel_1220,concept:v2_pilot_befunde_1220,fix:v2_pilot_abweichung_1220,fix:v2_texte_1220	base cce401ff34 (27 commits)
