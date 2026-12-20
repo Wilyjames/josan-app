@@ -31,7 +31,7 @@ chaque Schicht sans occupation faisait sa propre ligne.
 **Empfehlung: an** — client seul, AUS = octet, aucune lecture neuve, aucune écriture. **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
 
 ## Fichiers
-`src/modules/v2/anschluss/signale.js`, `signaleTor.js`, `schalter.js` ; ligne dans `src/modules/v2/pilot/plan.js`.
+`src/modules/v2/anschluss/signale.js` (lignes complétées seulement), `signaleZusatz1220.js` (`zeilenBuendeln`, déplacé hors de signale.js le 20.12 : banc audit-1219 ⑤), `signaleTor.js`, `schalter.js` ; ligne dans `src/modules/v2/pilot/plan.js`.
 
 ## Bancs (UTC et Europe/Berlin)
 `src/modules/v2/anschluss/__tests__/signale-buendeln-1220.test.js` : AUS = octet ; AN = une ligne groupée, importantes et escalades
