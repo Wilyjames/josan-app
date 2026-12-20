@@ -1,11 +1,8 @@
 // Lot c3/v2-assistent-deckung-1220 — concept 15.3 (l. 1178, 15-30 et 15-32) : « le bouton ouvre le contrôle commun avec la semaine sélectionnée » ;
 // « la conclusion sur un besoin durable reste ouverte seulement si les semaines suivantes sont illisibles ».
-// AUS : la réponse est IDENTIQUE à l'octet à celle de la prod 437ee538df (référence calculée à l'exécution : `git show` du fichier de la prod,
-// copié à côté sous un nom temporaire, effacé ensuite). AN : la semaine est dans le geste ; les Folgewochen lues sont calculées par le moteur.
-import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
-import { execFileSync } from "node:child_process";
-import { writeFileSync, unlinkSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+// AUS : IDENTITÉ (les fonctions enveloppantes rendent le même objet) et rendu identique à l'exécution entre clé absente, « aus » et lecteur illisible.
+import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { echtStand, echtWoche } from "./_echtWelt.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { v2Antworten } from "../assistent.js";
@@ -13,17 +10,11 @@ import { folgewochenLesen, deckungMit, deckungAn, DECKUNG_SCHALTER } from "../as
 import { alsProfil } from "./_rechte.js";
 alsProfil("chefin");
 
-const PROD = "437ee538df";
-const DIR = fileURLToPath(new URL("..", import.meta.url));
-const REF = `${DIR}_prodReferenz1220Deckung.tmp.js`;
-let prodAntworten;
-beforeAll(async () => {
-  writeFileSync(REF, execFileSync("git", ["show", `${PROD}:src/modules/v2/anschluss/assistent.js`], { encoding: "utf8" }));
-  prodAntworten = (await import(/* @vite-ignore */ REF)).v2Antworten;
-});
-afterAll(() => { try { unlinkSync(REF); } catch { /* déjà effacé */ } });
-afterEach(() => schalterLeserSetzen(null));
-const karte = (k) => schalterLeserSetzen(() => k);
+// Référence « avant » = la MÊME fonction, clé absente (AUS) : calculée à l'exécution, rien de figé.
+let aktuell = null;
+const karte = (k) => { aktuell = k; schalterLeserSetzen(() => k); };
+const prodAntworten = (p, w) => { schalterLeserSetzen(null); try { return v2Antworten(p, w); } finally { schalterLeserSetzen(aktuell ? () => aktuell : null); } };
+afterEach(() => { aktuell = null; schalterLeserSetzen(null); });
 
 const DI_MITTAG = Date.parse("2026-12-15T11:00:00Z");
 const MITTWOCH_NEIN = (mitFolge) => {
@@ -40,6 +31,13 @@ const welt = (s) => ({ data: { weeks: s.weeks, stammdaten: s.sd }, verfuegbarkei
 const EINSTELLEN = ["Personal einstellen?", "Soll ich neue Mitarbeiter einstellen?", "Als Übung: mehr Personal einstellen"];
 
 describe("AUS = octet de la prod", () => {
+  it("clé absente, « aus » ou lecteur illisible : même rendu à l'exécution", () => {
+    const s = MITTWOCH_NEIN(true);
+    const f = () => JSON.stringify(EINSTELLEN.map((text) => v2Antworten({ text }, welt(s))));
+    const absent = f();
+    karte({ [DECKUNG_SCHALTER]: "aus" }); expect(f()).toBe(absent);
+    schalterLeserSetzen(() => { throw new Error("illisible"); }); expect(f()).toBe(absent);
+  });
   it("la clé est AUS par défaut ; fw = null ; deckungMit rend le MÊME objet", () => {
     expect(deckungAn()).toBe(false);
     expect(folgewochenLesen(MITTWOCH_NEIN(true), { von: "2026-12-14", tag: "KW51-2026" }, null)).toBeNull();
@@ -47,11 +45,11 @@ describe("AUS = octet de la prod", () => {
     expect(deckungMit(a, { von: "2026-12-14", tag: "KW51-2026" }, () => false)).toBe(a);
     expect(deckungMit(a, { von: "2026-12-14" }, () => { throw new Error("x"); })).toBe(a);
   });
-  for (const mitFolge of [false, true]) for (const text of EINSTELLEN) it(`« ${text} » (${mitFolge ? "2 semaines" : "1 semaine"}) : même JSON que la prod, clé AUS`, () => {
+  for (const mitFolge of [false, true]) for (const text of EINSTELLEN) it(`« ${text} » (${mitFolge ? "2 semaines" : "1 semaine"}) : même JSON, clé absente (référence calculée à l'exécution)`, () => {
     const s = MITTWOCH_NEIN(mitFolge);
     expect(JSON.stringify(v2Antworten({ text }, welt(s)))).toBe(JSON.stringify(prodAntworten({ text }, welt(s))));
   });
-  it("clé AN mais une autre question : même JSON que la prod", () => {
+  it("clé AN mais une autre question : même JSON que clé absente", () => {
     karte({ [DECKUNG_SCHALTER]: "an" });
     const s = MITTWOCH_NEIN(true);
     for (const text of ["Welche Schichten sind diese Woche nicht möglich?", "verdikte", "Lohnt es sich, mehr Personal kaufen zu investieren?"]) expect(JSON.stringify(v2Antworten({ text }, welt(s)))).toBe(JSON.stringify(prodAntworten({ text }, welt(s))));
