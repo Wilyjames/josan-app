@@ -148,7 +148,8 @@ describe("n°463 · la limite d'envoi est un fait, pas une panne", () => {
   });
 
   it("⑩  il ne propose QUE ce qui reste à envoyer — jamais un compte actif", () => {
-    expect(APP).toMatch(/const einladbare=\(sd\.mitarbeiter\|\|\[\]\)\.filter\(m=>\["einladbar","erneut"\]\.includes\(einladeStand\(m\)\.st\)\)/);
+    // 255c03855e (stammdaten:ma_anlage_1218, AUS) : la clé ON écarte en plus la fiche pas encore écrite (einladenSperre) ; AUS = la ligne d'avant.
+    expect(APP).toMatch(/const einladbare=\(sd\.mitarbeiter\|\|\[\]\)\.filter\(m=>\["einladbar","erneut"\]\.includes\(einladeStand\(m\)\.st\)&&!\(maAnlage&&einladenSperre\(m\)\)\);/);
     // S32 : tant que la liste des comptes n'a pas été LUE, on ne propose rien.
     // `unbekannt` n'est pas `einladbar` — un échec de lecture ne se lit pas
     // comme « personne n'a de compte ».

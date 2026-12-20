@@ -12,6 +12,11 @@
 //     « la synthèse se réconcilie avec le détail ») appliquée aux COÛTS. Le total est recalculé depuis les postes et
 //     comparé. Le résultat est un MOT, jamais un montant : il est le même pour tous les profils (les montants restent
 //     filtrés par sicht.js, fix:v2_geld_sicht_1218, hors profils Geld). Un prix manquant → « nicht gemessen ».
+//  C3 n°70 (20.12, concept 16.2 l. 1217 + 16.3 l. 1233) : clé concept:v2_vertrag_felder_1220, livrée AUS. AN : chaque
+//  engagement réel porte aussi ce que l'app sait DÉJÀ de son besoin — identité stable (la clé du Kasten du Wochenplan),
+//  volume ferme (la somme des postes, en personnes), période (le segment), validité (la Fassung du Wochenplan lue) et
+//  nature de la source (Sollbesetzung ou « aus dem Plan »). Priorité, état commercial et échéance : l'app ne les porte
+//  pas → « nicht erfasst ». Projekte n'est JAMAIS lu (manuel, décision du Chef). AUS : les mêmes objets qu'avant.
 //  PUR (lecture de la carte des clés seulement).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -20,22 +25,73 @@ import { betragLesen } from "../resilienz/kosten.js";   // F49 (G5) : la même l
 
 export const V2_VERTRAEGE_ECHT = "concept:v2_vertraege_echt_1218";
 export const vertraegeEchtAn = () => { try { return schalterAn(V2_VERTRAEGE_ECHT) === true; } catch { return false; } };
+export const V2_VERTRAG_FELDER = "concept:v2_vertrag_felder_1220";
+export const vertragFelderAn = () => { try { return schalterAn(V2_VERTRAG_FELDER) === true; } catch { return false; } };
+/** Les champs du contrat « Engagement » que l'app ne porte pas (jamais Projekte : manuel, décision du Chef). */
+export const NICHT_ERFASST = Object.freeze(["prioritaet", "kommerziell", "frist"]);
 
 const VOLL = () => true;   // le contrat 16.3 complet (champs d'origine + champs du concept)
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const r2 = (n) => Math.round(n * 100) / 100;
 
-/** Un engagement réel (anschluss/lesen.js `welt.engagements`) → la forme du contrat. Seuls les champs portés par l'app. */
-export function engagementAlsVertrag(e) {
+/**
+ * Un engagement réel (anschluss/lesen.js `welt.engagements`) → la forme du contrat. Seuls les champs portés par l'app.
+ * `k` (clé concept:v2_vertrag_felder_1220 AN seulement) : { ausPlan: Set|null, fassung: string|null } lus dans `lauf`.
+ */
+export function engagementAlsVertrag(e, k = null) {
   const posten = Array.isArray(e && e.posten) ? e.posten.map((p) => txt(p && (p.funktion || p.id))).filter(Boolean) : [];
   const b = txt(e && e.baustelle);
-  return {
+  const v = {
     id: txt(e && e.engagementId) || null,
     baustelle: b && b !== "—" ? b : null,
     segment: e && e.segment ? e.segment : null,
     posten: posten.length ? posten : null,
   };
+  return k ? { ...v, ...bedarfFelder(e, v, k) } : v;
 }
+
+/** Les champs 16.2/16.3 du besoin, tels que l'app les porte. Un champ absent reste absent (le contrôle dit « fehlt »). */
+function bedarfFelder(e, v, k) {
+  const anz = Array.isArray(e && e.posten) ? e.posten.map((p) => Number(p && p.anzahl)) : [];
+  const fest = anz.length && anz.every((n) => Number.isInteger(n) && n >= 0) ? anz.reduce((s, n) => s + n, 0) : null;
+  return {
+    ...(v.id ? { nachfrage: v.id } : {}),
+    ...(fest != null && fest > 0 ? { einheit: "Personen", volumenFest: fest } : {}),
+    ...(v.id && k.ausPlan ? { quelleArt: k.ausPlan.has(v.id) ? "aus dem Plan" : "Sollbesetzung" } : {}),
+    ...(k.fassung ? { gueltig: k.fassung } : {}),
+  };
+}
+
+/** Le contexte lu une fois : les besoins déduits du plan (hinweis BEDARF_AUS_PLAN) et la Fassung du Wochenplan. */
+function bedarfKontext(a) {
+  const h = a && a.eingabe && Array.isArray(a.eingabe.hinweise) ? a.eingabe.hinweise : null;
+  const w = (Array.isArray(a && a.stand) ? a.stand : []).find((s) => s && s.quelle === "Wochenplan" && s.stand === "gelesen");
+  return {
+    ausPlan: h ? new Set(h.filter((x) => x && x.code === "BEDARF_AUS_PLAN").map((x) => x.engagementId)) : null,
+    fassung: w && w.version != null ? String(w.version) : null,
+  };
+}
+
+/** Le résumé des champs du besoin (aucun nom, aucun id, aucun montant). */
+function bedarfZusammenfassen(eng, k) {
+  const n = eng.length;
+  const mit = (f) => eng.filter((v) => v[f] != null).length;
+  const volumen = eng.reduce((s, v) => s + (v.volumenFest || 0), 0);
+  const soll = eng.filter((v) => v.quelleArt === "Sollbesetzung").length, ausPlan = eng.filter((v) => v.quelleArt === "aus dem Plan").length;
+  const teile = [
+    `${n} ${n === 1 ? "Einsatz" : "Einsätze"}`,
+    `Bedarf mit fester Kennung: ${mit("nachfrage")} von ${n}`,
+    mit("volumenFest") ? `fester Umfang: ${volumen} ${volumen === 1 ? "Person" : "Personen"} (${mit("volumenFest")} von ${n})` : "fester Umfang: nicht gelesen",
+    `Zeitraum: ${eng.filter((v) => istSegmentLike(v.segment)).length} von ${n}`,
+    k.ausPlan ? `Herkunft: ${soll} Sollbesetzung · ${ausPlan} aus dem Plan` : "Herkunft: nicht gelesen",
+    k.fassung ? "Gültig für die gelesene Fassung des Wochenplans" : "Gültigkeit: nicht gelesen",
+    "Priorität, kaufmännischer Stand, Frist: nicht erfasst",
+  ];
+  return { bedarfe: n, mitKennung: mit("nachfrage"), volumenFest: mit("volumenFest") ? volumen : null, mitVolumen: mit("volumenFest"),
+    sollbesetzung: k.ausPlan ? soll : null, ausPlan: k.ausPlan ? ausPlan : null, fassungGelesen: !!k.fassung, nichtErfasst: [...NICHT_ERFASST],
+    text: `Bedarfe 16.3: ${teile.join(" · ")}` };
+}
+const istSegmentLike = (s) => !!s && Number.isFinite(s.von) && Number.isFinite(s.bis) && s.bis > s.von;
 
 /** Une source lue (anschluss/lesen.js `stand`) → la forme du contrat « Fait ». */
 export function quelleAlsFakt(s) {
@@ -67,13 +123,16 @@ function zusammenfassen(art, objekte) {
  */
 export function lageVertrag(l, objekte = {}) {
   const a = l && l.a;
-  if (!a || !a.welt || !Array.isArray(a.welt.engagements)) return { engagement: null, fakt: null, text: "Verträge 16.3: nicht gelesen" };
+  const felderAn = vertragFelderAn();
+  if (!a || !a.welt || !Array.isArray(a.welt.engagements)) return felderAn ? { engagement: null, fakt: null, text: "Verträge 16.3: nicht gelesen", bedarf: null } : { engagement: null, fakt: null, text: "Verträge 16.3: nicht gelesen" };
   const woche = l.woche instanceof Set ? l.woche : null;
-  const eng = a.welt.engagements.filter((e) => !woche || woche.has(e.engagementId)).map(engagementAlsVertrag);
+  const k = felderAn ? bedarfKontext(a) : null;
+  const eng = a.welt.engagements.filter((e) => !woche || woche.has(e.engagementId)).map((e) => engagementAlsVertrag(e, k));
   const fakt = (Array.isArray(a.stand) ? a.stand : []).filter((s) => s && s.stand === "gelesen").map(quelleAlsFakt);
   const E = zusammenfassen("engagement", eng), F = zusammenfassen("fakt", fakt);
-  return { engagement: E, fakt: F, text: `Verträge 16.3: ${E.vollstaendig} von ${E.geprueft} Einsätzen vollständig · ${F.vollstaendig} von ${F.geprueft} Quellen vollständig`,
-    ...(vertragAlleAn() ? { alle: lageVertragAlle(l, objekte, { eng, fakt }) } : {}) };   // LOT 10 : AUS → l'objet d'hier, octet pour octet
+  const r = { engagement: E, fakt: F, text: `Verträge 16.3: ${E.vollstaendig} von ${E.geprueft} Einsätzen vollständig · ${F.vollstaendig} von ${F.geprueft} Quellen vollständig` };
+  const rb = felderAn ? { ...r, bedarf: bedarfZusammenfassen(eng, k) } : r;
+  return vertragAlleAn() ? { ...rb, alle: lageVertragAlle(l, objekte, { eng, fakt }) } : rb;   // LOT 10 : AUS → l'objet d'hier, octet pour octet
 }
 
 export const ABGLEICH_TEXT = Object.freeze({

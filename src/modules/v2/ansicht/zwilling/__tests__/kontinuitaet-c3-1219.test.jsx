@@ -63,6 +63,16 @@ export function avantBerechnen(text, liste, name) {
   }
   return t;
 }
+// LISTE FERMÉE des lignes d'AUTRES lots posées depuis À L'INTÉRIEUR d'un bloc du lot (elles coupent son contexte d'une ligne) :
+// [aujourd'hui, avant], chaque entrée trouvée EXACTEMENT 1 fois (même garde que les blocs), retirée AVANT les blocs du lot.
+const FREMD = Object.freeze({
+  "V2Zwilling.jsx": [
+    // 5be9eb14936 (train 6, V2-PROFILE15, concept:v2_profile15_ecran_1220 AUS) : le mode Organisation, entre « karte » et Fachleute
+    ['      {modus === "organisation" && org ? <OrganisationEcht /> : null}\n', ""],
+  ],
+  "BueroEcht.jsx": [],
+});
+export const ohneFremd = (text, name) => avantBerechnen(text, FREMD[name], name);
 const erstesCommit = () => git("log", "--diff-filter=A", "--format=%H", "HEAD", "--", `${DIR}/kontinuitaet.js`).trim().split("\n").filter(Boolean).pop();
 const losBloecke = (erste, datei) => {
   const liste = bloecke(git("diff", "--no-color", "-U1", `${erste}^`, erste, "--", `${DIR}/${datei}`));
@@ -75,8 +85,8 @@ beforeAll(async () => {
   const erste = ERSTE = erstesCommit();
   expect(erste, "commit créateur de kontinuitaet.js").toMatch(/^[0-9a-f]{40}$/);
   const lies = (d) => fs.readFileSync(path.join(WURZEL, DIR, d), "utf8");
-  const v = avantBerechnen(lies("V2Zwilling.jsx"), losBloecke(erste, "V2Zwilling.jsx"), "V2Zwilling.jsx");
-  const b = avantBerechnen(lies("BueroEcht.jsx"), losBloecke(erste, "BueroEcht.jsx"), "BueroEcht.jsx");
+  const v = avantBerechnen(ohneFremd(lies("V2Zwilling.jsx"), "V2Zwilling.jsx"), losBloecke(erste, "V2Zwilling.jsx"), "V2Zwilling.jsx");
+  const b = avantBerechnen(ohneFremd(lies("BueroEcht.jsx"), "BueroEcht.jsx"), losBloecke(erste, "BueroEcht.jsx"), "BueroEcht.jsx");
   expect(v).not.toMatch(/kontinuitaet/i);
   expect(b).not.toMatch(/kontinuitaet/i);
   fs.writeFileSync(path.join(WURZEL, DIR, NAME_B), b);
@@ -112,7 +122,7 @@ describe("① AUS : à l'octet l'avant calculé, l'adresse ni lue ni écrite", (
     }
   });
   it("①bis contre-épreuve : un bloc absent (texte retouché) ou doublé → throw « NON PROUVÉ »", () => {
-    const t = fs.readFileSync(path.join(WURZEL, DIR, "V2Zwilling.jsx"), "utf8");
+    const t = ohneFremd(fs.readFileSync(path.join(WURZEL, DIR, "V2Zwilling.jsx"), "utf8"), "V2Zwilling.jsx");
     const liste = losBloecke(ERSTE, "V2Zwilling.jsx");
     const [neu] = liste[3];
     expect(t.split(neu).length - 1).toBe(1);

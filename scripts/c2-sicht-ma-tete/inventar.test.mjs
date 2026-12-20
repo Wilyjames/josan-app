@@ -41,6 +41,9 @@ export const MA_V2_SCHIRME = Object.freeze({
   // AN, chaque ligne passe le filtre des droits du Verlauf : sans droit, « nicht freigegeben » (ni chiffre ni V1). Couper l'import demandait
   // un fichier épinglé (f5bAppHosts.js, banc ecrans-echt-1218 ⑤) : refusé.
   "src/modules/v2/anschluss/DomaenenZeilen1219.jsx": "importé par QuellenBand.jsx, non rendu par la carte terrain ; clé AUS ; sans droit « nicht freigegeben » — banc Chromium ①",
+  // 257dcc3c461 (train 6, V2-MESSWERT, clé fix:v2_messwert_luecken_1220 AUS) : importé par QuellenBand.jsx seulement, monté
+  // seulement avec L.darf.plan (Mitarbeiter : non) + la clé + v2QuellenZeitAn ; la carte terrain MA ne rend pas QuellenBand.
+  "src/modules/v2/anschluss/MesswertBand1220.jsx": "importé par QuellenBand.jsx, non rendu par la carte terrain ; clé AUS ; sans droit plan rien n'est monté — banc Chromium ①",
   "src/modules/v2/ansicht/warum/Warum.jsx": "importé par Teile.jsx, non rendu par la carte terrain (aucune ancre v2.warum) — banc Chromium ①",
   "src/modules/v2/ansicht/libellen/LibellZeile.jsx": "importé par KraftstoffZwilling.jsx ; l'app MA (KraftstoffAnfrage) n'en rend que KraftstoffPlanHinweis — non rendu",
 });
