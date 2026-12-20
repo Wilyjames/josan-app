@@ -8,7 +8,7 @@
 visuel, aucune capture. Aucun nom de personne dans la liste des postes, aucun montant, aucun motif d'absence.
 
 **Retour (Rückweg)** : clé absente ou ≠ "an" → `teamPruefen` rend la sortie d'hier, le même objet (pas de champ
-`prioritaet`). `pruefeBedarf` (kern) est inchangé à l'octet ; les fonctions ajoutées ne sont appelées que sous la clé.
+`prioritaet`). `kern/vertrag.js` n'est pas touché ; les fonctions ajoutées (modell/auftrag.js) ne sont appelées que sous la clé.
 Banc `src/modules/v2/kern/__tests__/vertrag-prioritaet-1220.test.js` : AUS = toEqual + JSON pour absent, « aus », « AN »,
 « true », « », « ein ». Aucune écriture, aucune migration.
 
@@ -18,7 +18,7 @@ l'équipe, les créneaux alternatifs admis et sa priorité contractuelle. Une li
 La priorité n'existait qu'au niveau de l'Auftrag (modell/auftrag.js), jamais par poste.
 
 ## Ce que fait la clé
-- `postenPrioritaet(bedarf, auftrag)` (kern/vertrag.js, pur) : un poste par place (« 3 SI » = 3 postes), sa priorité :
+- `postenPrioritaet(bedarf, auftrag)` (modell/auftrag.js, pur) : un poste par place (« 3 SI » = 3 postes), sa priorité :
   celle du poste, sinon du Bedarf, sinon de l'Auftrag du même engagement ; absente → « Vertragliche Priorität nicht
   hinterlegt » (jamais inventée). `pruefePostenPrioritaet` : entier ≥ 1.
 - `postenNachPrioritaet(bedarfe, auftraege)` (modell/auftrag.js) : tous les postes rangés — priorité 1 d'abord, « nicht
@@ -39,13 +39,16 @@ Aucun SQL écrit ici : le stockage dépend de cette décision.
 `concept:v2_equipe_1219` (porte de `teamPruefen`).
 
 ## Écarts
-- Fichier hors liste du lot touché : `src/modules/v2/personal/equipe.js` (la porte), car `kern/vertrag.js` et
-  `modell/auftrag.js` ne lisent aucune clé (règle de leurs en-têtes) ; clé posée dans `modell/schalter.js`.
+- `kern/vertrag.js` (liste du lot) N'EST PAS touché : le banc `auditreste/__tests__/audit-reste-1219.test.jsx` exige
+  « kern/vertrag.js n'est pas modifié (aucune mention de prioritaet) » et la liste des fichiers du kern est figée
+  (kern.test.js). La forme par poste vit dans `modell/auftrag.js`, qui complète déjà les formes du kern sans les modifier.
+- Fichier hors liste du lot touché : `src/modules/v2/personal/equipe.js` (la porte), car `modell/auftrag.js` ne lit aucune
+  clé (règle de son en-tête) ; clé posée dans `modell/schalter.js`.
 - Ordre de la solution commune (motor.js) inchangé : la priorité est rendue, pas encore utilisée pour choisir quel poste
   laisser ouvert en cas de manque (moteur aktiviert, hors lot).
 
 ## Fichiers
-`src/modules/v2/kern/vertrag.js` (ajout en fin), `src/modules/v2/modell/auftrag.js` (ajout en fin + 1 import),
+`src/modules/v2/modell/auftrag.js` (ajout en fin),
 `src/modules/v2/modell/schalter.js` (ajout), `src/modules/v2/personal/equipe.js`, `src/modules/v2/pilot/plan.js` (1 ligne),
 cette fiche, le banc. fichenIndex et schalterManifest : régénérés par leur script, commit séparé.
 

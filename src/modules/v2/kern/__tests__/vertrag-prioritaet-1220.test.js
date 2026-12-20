@@ -1,6 +1,6 @@
 // ============================================================
 //  LOT 21 · concept:v2_vertrag_prioritaet_1220 (§7.6 « Entrée par poste … et sa priorité contractuelle »).
-//  ① kern (pur, sans clé) : « 3 SI » = trois postes ; priorité du poste, sinon du Bedarf, sinon de l'Auftrag ; absente →
+//  ① par poste (modell/auftrag.js, pur, sans clé ; kern/vertrag.js inchangé) : « 3 SI » = trois postes ; priorité du poste, sinon du Bedarf, sinon de l'Auftrag ; absente →
 //     « nicht hinterlegt » (jamais inventée) ; validation entier ≥ 1 ; pruefeBedarf inchangé ;
 //  ② modell : postes de plusieurs besoins rangés (1 d'abord, « nicht hinterlegt » à la fin, ferme d'abord) ; ordre d'entrée sans effet ;
 //  ③ porte (personal/equipe.js teamPruefen) : AUS = la sortie d'hier, le même objet, à l'octet (toEqual + JSON) pour absent,
@@ -11,8 +11,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { pruefeBedarf, pruefePostenPrioritaet, postenPrioritaet, PRIORITAET_NICHT_HINTERLEGT } from "../vertrag.js";
-import { postenNachPrioritaet } from "../../modell/auftrag.js";
+import { pruefeBedarf } from "../vertrag.js";
+import { pruefePostenPrioritaet, postenPrioritaet, PRIORITAET_NICHT_HINTERLEGT, postenNachPrioritaet } from "../../modell/auftrag.js";
 import { V2_VERTRAG_PRIORITAET, vertragPrioritaetAn } from "../../modell/schalter.js";
 import { teamPruefen } from "../../personal/equipe.js";
 import { V2_EQUIPE_SCHALTER } from "../../personal/equipeSchalter.js";
@@ -22,7 +22,7 @@ const WURZEL = path.resolve(__dirname, "../../../../..");
 afterEach(() => schalterLeserSetzen(null));
 const karte = (k) => schalterLeserSetzen(() => k);
 
-describe("① kern", () => {
+describe("① par poste", () => {
   it("« 3 SI » = trois postes ; priorité du poste > Bedarf > Auftrag ; absente → nicht hinterlegt", () => {
     const b = { ...bedarf("A", [["SI", 3], ["R"]]), prioritaet: 2 };
     b.posten[1].prioritaet = 1;
@@ -91,10 +91,11 @@ describe("③ la porte teamPruefen", () => {
 });
 
 describe("④ le code", () => {
-  it("1 ligne dans plan.js ; pas de lookbehind", () => {
+  it("1 ligne dans plan.js ; kern/vertrag.js sans « prioritaet » (inchangé) ; pas de lookbehind", () => {
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/v2/kern/vertrag.js"), "utf8")).not.toMatch(/prioritaet/i);
     const plan = fs.readFileSync(path.join(WURZEL, "src/modules/v2/pilot/plan.js"), "utf8");
     expect(plan.split("\n").filter((l) => l.includes(`"${V2_VERTRAG_PRIORITAET}"`)).length).toBe(1);
-    for (const f of ["src/modules/v2/kern/vertrag.js", "src/modules/v2/modell/auftrag.js", "src/modules/v2/personal/equipe.js"])
+    for (const f of ["src/modules/v2/modell/auftrag.js", "src/modules/v2/personal/equipe.js"])
       expect(fs.readFileSync(path.join(WURZEL, f), "utf8"), f).not.toMatch(/\(\?<[=!]/);
   });
 });
