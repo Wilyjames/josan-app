@@ -23,7 +23,7 @@ describe("la base : calculée par son nom, jamais un sha du banc", () => {
     expect(prodSha(WURZEL), "NON PROUVÉ : PROD-SHA illisible").not.toBeNull();
     const b = basis(WURZEL);
     expect(b, "NON PROUVÉ : réf absente").not.toBeNull();
-    expect(["essai", "prod"]).toContain(b.art);
+    expect(["essai", "prod", "lot"]).toContain(b.art);   // « lot » : la prod contient déjà le lot (30f6256a3f) → base = son parent, calculée
     expect(/^[0-9a-f]{40}$/.test(b.mb)).toBe(true);
   });
   it("contre-épreuve : une réf absente → null (le banc dit NON PROUVÉ, jamais un vert)", () => {
