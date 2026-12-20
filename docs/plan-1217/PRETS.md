@@ -594,3 +594,12 @@
   - Bancs, UTC et Berlin, 0 refus : c3-assistent-kontext-1220 6/6, c3-assistent-option-gueltig-1220 12/12, lot5-signale-assistent-1218 17/17.
   - Limite écrite dans la fiche : les réponses « Personal einstellen? » et les refus de droit ne mettent pas le contexte à jour.
   - RÉSERVE, la même qu'au lot 1 : git show de la prod dans un processus fils, et copie temporaire dans le dossier source. La méthode est corrigée à partir du lot 3.
+- C3 03:04Z PRÊT (train 6) c3/v2-lage-zu-pruefen-1220 @82bdccf2e2 (L2, K-LOTS-LAGE). Empilé sur L1 619cc978b2, base 437ee538df, 1 commit de plus, 6 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé fix:v2_lage_zu_pruefen_1220 (AUS), fiche docs/schalter/fix-v2-lage-zu-pruefen-1220.md.
+  - Changements : modell.js et V2LageVoll.jsx, 2 lignes complétées chacun ; nouveau lage/zuPruefen1220.js ; la liste fermée de versprechen-1219 reçoit zuPruefen1220.js, même raison que L1.
+  - AN : 4 groupes (blockiert, zu prüfen, fragil, bereit), classés selon dienstStand. Un état inconnu tombe en « zu prüfen », et la somme des groupes égale le total. « fragil » non mesuré dit « nicht gemessen ». Le volet montre le Lösungsweg, sans id.
+  - lot_fini CONTROLE-OK, 0 conflit avec le train 6 et les lots concept PRÊT.
+  - Bancs : 19 fichiers, UTC et Berlin, 0 refus, 18/19 verts. Le seul rouge est lage-voll-c1-1219 ④, déjà là et confié à ce lot ; il sera corrigé en fin de pile, avec le compte exact cité par commit.
+  - Écart corrigé avant la livraison : la 1re version touchait 3 lignes du lot fermeture, et fermeture-1219 rougissait. Le code ne touche plus ces lignes, et fermeture-1219 est vert 12/12.
+  - Les 4 bancs Chromium restent NON PROUVÉ (natif).
+  - RÉSERVE : la preuve AUS fait un git show de V2LageVoll.jsx et modell.js de 437ee538df dans un processus fils, et l'écrit dans le dossier source sous un nom temporaire. Si un train change ces 2 fichiers, ou si la garde des fils devient plus stricte, la fenêtre d'assemblage le SIGNALE et ne modifie rien.
