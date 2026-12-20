@@ -520,3 +520,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T08:52Z	c3/p-innen-univers-1220	66d059e3b4	COORD2	C3	CONTROLE-OK	-	-	base ba2871f485 (5 commits)
 2026-12-20T08:52Z	reprise/c2-hotfix-innen-1220	eec16398e8	COORD2	C3	CONTROLE-OK	-	-	base 91e978dd84 (6 commits)
 2026-12-20T08:52Z	c3/p-innen-univers-2-1220	c9bf80fd1e	P-INNEN-UNIVERS	C3	CONTROLE-OK	-	-	base ba2871f485 (6 commits)
+2026-12-20T09:12Z	c3/p-innen-univers-2-1220	f6157866d4	P-INNEN-UNIVERS	C3	CONTROLE-OK	-	-	base 66d059e3b4 (4 commits)
