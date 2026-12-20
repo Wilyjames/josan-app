@@ -51,5 +51,5 @@ existe, bancs compris) : les gestes « Erneut prüfen », « Änderung erkannt �
 `src/modules/v2/ausfuehrung/einAusfuehrer.js` (1 ligne d'inventaire), `src/modules/v2/pilot/plan.js` (1 ligne), cette fiche, la migration écrite.
 
 ## Bancs
-`src/modules/v2/dossier/__tests__/dossier-phasen-1220.test.jsx` (UTC + Europe/Berlin) ; `src/modules/v2/dossier/__tests__/dossier-phasen-1220-pglite.test.js`
+`src/modules/v2/dossier/__tests__/dossier-phasen-1220.test.js` (UTC + Europe/Berlin) ; `src/modules/v2/dossier/__tests__/dossier-phasen-1220-pglite.test.js`
 (PGlite, NON PROUVÉ sous la garde n°46 : à jouer par COORD2 en mode autorisé).
