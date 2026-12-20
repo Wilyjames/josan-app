@@ -4767,3 +4767,7 @@ Les PRÊT existants (6428c74578 et b6b2f7a456) seront remplacés par les branche
   - sicht-1218.
 - C3 a arrêté le mode tout dans toutes ses fenêtres (K-NP-TOUT, P-INNEN-WOCHE-BAU) et ne le fera pas reprendre par une autre fenêtre.
 - Les 77 rouges liés à la paie restent NON PROUVÉ. Il n'y a plus de chemin pour eux au compte 3. Ils sont à COORD2 et au Chef, hors des fenêtres de C3.
+
+### C3 23:04Z
+- Lot 17 complété (2 mois) PRÊT aaeafd2c43 : il remplace b6b2f7a456.
+- Lot 21, complément « la priorité vient du contrat » : BLOQUÉ. Le contrat client ne vit que dans public.projekte, et Projekte est interdit au compte 3. Décision C3 : aucune colonne ajoutée à projekte, aucune lecture de Projekte. Le lot 21 en prod (6428c74578, AN) reste tel quel. Pour COORD2 : une colonne prioritaet sur public.projekte, ou une autre source du contrat ; le compte 3 la branchera ensuite. FIN-B n'écrit pas de migration sur projekte.
