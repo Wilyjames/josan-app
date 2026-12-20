@@ -1,22 +1,25 @@
-# CONTRÔLE STRICT 2026-12-20T00:45Z — prod 437ee538df — essai 437ee538df
+# CONTRÔLE STRICT 2026-12-20T01:15Z — prod 437ee538df — essai 437ee538df
 
-**Compteurs** : A1=0 · A2=3 · B1=59 · B2=47 · B3=0 · C1=0 · C2=0 · C3=0 · C4=0 · D=0
+**Compteurs** : A1=0 · A2=4 · B1=62 · B2=46 · B3=0 · C1=0 · C2=0 · C3=0 · C4=0 · D=0
 
 Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dans la ronde (REGISTRE-ZERO-OUBLI.tsv : branche, sha, verdict, par, heure).
 
 ### A1. BRANCHES SANS VERDICT (ni prod, ni essai, contenu absent de l'essai) — 0
 
-### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 3
+### A2. VERDICTS PÉRIMÉS (la branche a bougé après son verdict) — 4
+- c3/natif-bouchon-1219 8a836d5ea0 (+20) — verdict écrit pour un autre sha
 - mz-chunks-1219 b1b1d19db2 (+1) — verdict écrit pour un autre sha
 - selbst-a6-c2-1219 c78cfb7f0f (+1586) — verdict écrit pour un autre sha
 - zwilling-vorrang-1219 4fefd5917e (+1) — verdict écrit pour un autre sha
 
-### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 59
+### B1. PRÊT ANNONCÉS NI DANS L'ESSAI NI DANS LA PROD — 62
 - 017e5c4185 K-BANCS-PROD-T5 : ohne-id-null-prod3-1219 adapté au train (choix A, D14 train : title retiré, infobu
 - 04fa0f0810 K-GARDES-T6 : note, ordre des LIMITES (1 à 6)
 - 0d742ce2ae K-HEUTE-BUERO : corrections de la relecture K-REVUE-5 (D1, D2, R4)
 - 0d8e816178 C3 23:19Z PRÊT (train 6, après la pose du train 5) bancs-prod-t5 017e5c4185 (RELU-OK K-REVUE-2)
 - 149d6e1334 K-R40 D3 : aucun montant quand rien n'est lu (D1) + prix observé invalide (R1)
+- 2770d4c631 K-NATIF-GARDE : R3 (classe A lue d'abord dans l'arbre, réf en repli, sinon rouge) + note LIMITES R1 
+- 296a92ec83 Merge commit 'cb39f6c937' into c3/train-essai-6
 - 2a5dd0e412 K-CROISEMENT-R48-TEAM : les 2 clés manquantes dans pilot/plan.js (pilot-173-174 ① rouge dès la base 
 - 3206f3ae4e K-GARDES-T6 : D3/D4 de K-REVUE-3 — constructor, getBuiltinModule, internes de Module ; 5e exception 
 - 394ff534fb K-BANCS-PROD-T5 R3-bis : V2StadtSchicht l.51 sans Kennung promise sous concept:v2_ohne_id_null_1219 
@@ -48,6 +51,7 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - 8ed1bf9e50 K-NATIF-GARDE : outil — build() de vite importé et CLI vite.js build (trous du pré-grep), scripts la
 - 927a36d24d K-SERVEUR-BOUCHON : D3 (K-REVUE-3 n°60) — identifiant du bouchon pour un spez absolu
 - 94c300b90d C3 23:38Z PRÊT (train 6, après la pose du train 5) bancs-prod-t5 a5ce311629 (RELU-OK K-REVUE-2 warum
+- 96598a8071 K-NATIF-GARDE : D8 — le ChildProcess d'un refus porte des tubes vides puis « close » (comme un ENOEN
 - 9a092a610c K-GARDES-T6 : R9, exception exacte importOhnePaie (décision COORD3 23:07Z), banc VERT sur prod et tr
 - 9e32d04308 Merge commit '62b7c2e314' into c3/train-essai-6
 - a0457281a0 F10 : sachbearbeitung = Vorschlag rôle par rôle (COORD3 21:29Z) ; banc menu vivant
@@ -72,20 +76,19 @@ Chaque compteur doit tomber à 0. Toute ligne doit recevoir un propriétaire dan
 - f4e5968ca5 C2-KONTINUITAET-EXPERTE (F38 = P-D de AUDIT-09-10) : clé concept:v2_kontinuitaet_experte_1219 AUS — 
 - feaf66ab5b C3 19:35Z : lot_fini train5-rouges 24b84e6d49
 
-### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 47
+### B2. VERDICT « LIVRER » PAS ENCORE DANS L'ESSAI — 46
 - c3/ausf-echt-1219 5503136bcb (+5)
 - c3/bancs-prod-t5-1219 cb39f6c937 (+6)
 - c3/experte-codes-1219 530547d56f (+2)
 - c3/f10-erstes-bild-1219 a0457281a0 (+2)
 - c3/gardes-t6-1219 62b7c2e314 (+11)
 - c3/heute-buero-1219 0d742ce2ae (+2)
-- c3/natif-bouchon-1219 56d6266fca (+16)
-- c3/natif-garde-1219 96598a8071 (+10)
+- c3/natif-garde-1219 2770d4c631 (+11)
 - c3/r40-nachtpreis-1219 6da30303d1 (+3)
 - c3/rebase-nachprod-r2-1219 c24904d6e1 (+1)
 - c3/rouges-essai-a-1219 5bb8f167b0 (+4)
-- c3/serveur-bouchon-1219 927a36d24d (+6)
-- c3/train-essai-6 9e32d04308 (+22)
+- c3/serveur-bouchon-1219 fde1de9d93 (+9)
+- c3/train-essai-6 296a92ec83 (+28)
 - c3/verdicts-a9-1219 76d2071abf (+1626)
 - c2-audit-final-reste-1219 eb48733dba (+2)
 - c2-b21-1219 a323c31add (+1)
