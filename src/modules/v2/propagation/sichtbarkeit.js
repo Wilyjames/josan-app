@@ -63,8 +63,12 @@ export function verdiktFuer(v, leser = {}, kontext = {}) {
   if (!v || !profil || (leser.zugriff && leser.zugriff.ok === false)) return null;
   if (GESCHUETZT.includes(txt(kontext.art))) return null;   // pas même son existence
   const basis = { id: v.id, zustand: v.zustand, kopie: true };
-  const sichtbar = !Array.isArray(leser.sichtbareBaustellen) || !txt(kontext.baustelle)
-    || leser.sichtbareBaustellen.some((b) => txt(b).toLowerCase() === txt(kontext.baustelle).toLowerCase());
+  const bm = leser.baustellen instanceof Map ? leser.baustellen : null;   // concept:v2_sicht_baustelle_1220 : l'index en Map (posé par la porte, clé AN seulement)
+  const sichtbar = bm ? (!txt(kontext.baustelle) || bm.has(txt(kontext.baustelle).toLowerCase())) : (!Array.isArray(leser.sichtbareBaustellen) || !txt(kontext.baustelle)
+    || leser.sichtbareBaustellen.some((b) => txt(b).toLowerCase() === txt(kontext.baustelle).toLowerCase()));
+  if (!sichtbar && bm) {   // AN : ni l'id (il porte la référence), ni l'état du chantier caché
+    return { id: fnv64(txt(v.id)), zustand: "zu_bestaetigen", kopie: true, gruende: [{ code: "NICHT_SICHTBAR", text: "Auf diesem Zeitfenster nicht verfügbar", quelle: null }], fehlend: [], quellen: {} };
+  }
   if (!sichtbar) {
     return { ...basis, zustand: v.zustand === "bereit" ? "bereit" : "zu_bestaetigen",
       gruende: [{ code: "NICHT_SICHTBAR", text: "Auf diesem Zeitfenster nicht verfügbar", quelle: null }], fehlend: [], quellen: {} };

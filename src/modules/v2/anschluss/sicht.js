@@ -50,6 +50,7 @@ export const KEIN_RECHT = "Keine Berechtigung für den Wochenplan: hier wird nic
 export const RECHTE_NICHT_GELESEN = "Rechte nicht gelesen: hier wird nichts angezeigt.";
 
 const txt = (v) => (v == null ? "" : String(v)).trim(); let NAMEN = null; /** HOTFIX N1 (AUDIT-NOMS) : la porte des noms (namenSicht.js s'y pose, fix:v2_namen_verdikt_1219 ; sans elle ou AUS : rien) — sicht.js reste une feuille. */ export function namenPorteSetzen(p) { NAMEN = p && typeof p.mit === "function" && typeof p.version === "function" ? p : null; }
+let BAUST = null; /** concept:v2_sicht_baustelle_1220 (§16.5) : la porte des droits par chantier (baustelleSicht1220.js s'y pose ; sans elle ou AUS : rien, aucun calcul). */ export function baustellenPorteSetzen(p) { BAUST = p && typeof p.mit === "function" && typeof p.stand === "function" ? p : null; }
 
 /**
  * Le lecteur : → { profil, gelesen, darf: { plan, antraege, verwaltung, personalakte, fuhrpark, unterkunft, material } }.
@@ -72,9 +73,9 @@ export function leserAus({ profil, rollen = liveRollen } = {}) {
 let zuletzt = null;
 export function aktuellerLeser() {
   const p = txt((verlaufAkteur() || {}).drole);
-  const n = rechteStand() + (VERTR ? VERTR.stand() : 0);   // AUS : + 0
+  const n = rechteStand() + (VERTR ? VERTR.stand() : 0) + (BAUST ? BAUST.stand() : 0);   // AUS : + 0 (concept:v2_sicht_baustelle_1220 AUS : + 0)
   const nv = NAMEN ? NAMEN.version() : -1; if (zuletzt && zuletzt.p === p && zuletzt.n === n && zuletzt.nv === nv) return zuletzt.L;
-  const L = ((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(VERTR ? VERTR.mit(leserAus({ profil: p }), leserAus) : leserAus({ profil: p }));   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
+  const L = ((L1) => (BAUST ? BAUST.mit(L1) : L1))(((L0) => (nv >= 0 ? NAMEN.mit(L0, verlaufAkteur()) : L0))(VERTR ? VERTR.mit(leserAus({ profil: p }), leserAus) : leserAus({ profil: p })));   // concept:v2_sicht_baustelle_1220 : AUS → L1 lui-même   // AUS : le lecteur lui-même ; HOTFIX N1 (fix:v2_namen_verdikt_1219 AN) : + namenText
   zuletzt = { p, n, L, nv };
   return L;
 }
@@ -95,11 +96,74 @@ const ABWESEND = /in diesem Zeitraum nicht einsetzbar/gu;
 const DOMAENE_PRAEFIX = /^(\d+ × )?(Fahrzeug|Unterkunft|Material): /u;
 const PRAEFIX_RECHT = Object.freeze({ Fahrzeug: "fuhrpark", Unterkunft: "unterkunft", Material: "material" });
 
+// --- concept:v2_sicht_baustelle_1220 (§16.5, §10.2 ; décision du Chef 20.12, 21:22Z) ---------------------------------------
+// Un chantier que ce profil n'a pas le droit de voir : SEULEMENT « nicht verfügbar », sans nom de chantier, sans personne, sans
+// motif, sans horaire. Le lecteur porte `baustellen` (Map nom en minuscules → true, les chantiers VISIBLES) seulement clé AN et
+// profil restreint (porte baustelleSicht1220.js) ; sinon le champ n'existe pas et rien ici ne calcule (une lecture de propriété).
+// `verborgen` (Set) : les noms des chantiers cachés RENCONTRÉS dans la forme filtrée, pour retirer tout texte qui les nomme.
+export const NICHT_VERFUEGBAR = "nicht verfügbar";
+const istBaustellenLeser = (L) => !!(L && L.baustellen instanceof Map);
+const baustelleSchluessel = (b) => { const k = txt(b).toLowerCase(); return k === "—" ? "" : k; };
+export const baustelleVerborgen = (b, L) => { if (!istBaustellenLeser(L)) return false; const k = baustelleSchluessel(b); return !!k && !L.baustellen.has(k); };
+const BAUSTELLE_IM_TEXT = /Baustelle ([^·(),]+?) ·/gu;
+function textVerbirgt(t, L) {
+  for (const m of t.matchAll(BAUSTELLE_IM_TEXT)) if (baustelleVerborgen(m[1], L)) return true;
+  if (L.verborgen instanceof Set) { const k = t.toLowerCase(); for (const n of L.verborgen) if (nenntWort(k, n)) return true; }
+  return false;
+}
+const WORTZEICHEN = /[\p{L}\p{N}]/u;
+/** `n` figure dans `k` comme mot entier (pas « Ost » dans « Kostas ») ; sans lookbehind. */
+function nenntWort(k, n) {
+  for (let i = k.indexOf(n); i >= 0; i = k.indexOf(n, i + 1)) {
+    const vor = i > 0 ? k[i - 1] : ""; const nach = k[i + n.length] || "";
+    if (!(vor && WORTZEICHEN.test(vor)) && !(nach && WORTZEICHEN.test(nach))) return true;
+  }
+  return false;
+}
+const ZUSTAND_RANG_SICHT = { bereit: 0, zu_bestaetigen: 1, nicht_moeglich: 2 };   // = lage.js ZUSTAND_RANG (recopie : sicht.js reste une feuille)
+/** La somme de la Lage recomptée sur les seuls verdicts visibles (aucun compte ne trahit un chantier caché). */
+function summeSichtbar(verdikte, alt) {
+  if (!alt || typeof alt !== "object") return alt;
+  const z = (x) => verdikte.filter((v) => v.zustand === x).length;
+  return { ...alt, schichten: verdikte.length, bereit: z("bereit"), zuBestaetigen: z("zu_bestaetigen"), nichtMoeglich: z("nicht_moeglich"),
+    schlimmster: verdikte.reduce((s0, v) => (ZUSTAND_RANG_SICHT[v.zustand] > ZUSTAND_RANG_SICHT[s0] ? v.zustand : s0), verdikte.length ? "bereit" : "zu_bestaetigen") };
+}
+/** AN et premier passage (pas encore de `verborgen`) : la forme filtrée par `f`, puis tout texte qui nomme un chantier caché retiré. */
+const ersterBaustellenPass = (L, x) => istBaustellenLeser(L) && !(L.verborgen instanceof Set) && !!x && !!(L.darf && L.darf.plan);
+/** Le lecteur complété des chantiers cachés nommés dans `liste` (objets à champ `baustelle`, ou noms). AUS : L lui-même. */
+function mitVerborgenen(L, liste) {
+  if (!istBaustellenLeser(L)) return L;
+  const v = new Set(L.verborgen instanceof Set ? L.verborgen : []);
+  for (const x of Array.isArray(liste) ? liste : []) {
+    const o = x && typeof x === "object"; const b = o ? x.baustelle : x;
+    if (!baustelleVerborgen(b, L)) continue;
+    v.add(baustelleSchluessel(b));
+    if (o) for (const id of [x.engagementId, x.id]) if (txt(id)) v.add(txt(id).toLowerCase());   // l'id d'engagement d'un chantier caché, écrit en clair dans un motif, ne sort pas non plus
+  }
+  return Object.freeze({ ...L, verborgen: v });
+}
+const kurzHash = (s) => { let h = 5381; for (const c of String(s == null ? "" : s)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+/** La seule forme d'un verdict d'un chantier caché : aucun champ du chantier (ni nom, ni Schicht, ni équipe, ni motif, ni source). */
+export const nichtVerfuegbar = (v) => Object.freeze({ id: `nv-${kurzHash(v && v.id)}`, kurz: "", zustand: "zu_bestaetigen", baustelle: "", engagementId: "", segment: null,
+  gruende: [], fehlend: [], quellen: {}, tag: "", team: "", zeile: NICHT_VERFUEGBAR, gefiltert: true, verborgen: true });
+/** Toute chaîne qui nomme un chantier caché devient « nicht verfügbar », à toute profondeur (les clés restent). AUS : x. */
+export function ohneVerborgeneTief(x, L) {
+  if (!istBaustellenLeser(L)) return x;
+  const geh = (w) => {
+    if (typeof w === "string") return textVerbirgt(w, L) ? NICHT_VERFUEGBAR : w;
+    if (Array.isArray(w)) return w.map(geh);
+    if (w && typeof w === "object" && [Object.prototype, null].includes(Object.getPrototypeOf(w))) return Object.fromEntries(Object.entries(w).map(([k, v]) => [k, geh(v)]));
+    return w;   // Map, Date… : tels quels (aucun texte de chantier n'y est rangé par les formes d'écran)
+  };
+  return geh(x);
+}
+
 /** Un texte tel que ce profil peut le lire : la chaîne réduite, ou null (rien ne sort). */
 export function textFuer(s, L) {
   if (s == null) return s;
   const t = String(s);
   if (NIE.test(t)) return null;
+  if (istBaustellenLeser(L) && textVerbirgt(t, L)) return NICHT_VERFUEGBAR;   // concept:v2_sicht_baustelle_1220 (AUS : champ absent, rien)
   const pr = DOMAENE_PRAEFIX.exec(t);
   if (pr && !(L && L.darf[PRAEFIX_RECHT[pr[2]]])) return `${pr[1] || ""}${pr[2]}: nicht freigegeben`;
   let out = t;
@@ -136,10 +200,11 @@ export const darfVerdikt = (v, L) => !!(L && L.darf[domaeneVon(v)]);
 /** Un verdict d'écran (forme anzeigeEcht) pour ce profil, ou null s'il ne doit même pas savoir qu'il existe. */
 export function verdiktFuerLeser(v, L) {
   if (!v || !darfVerdikt(v, L)) return null;
+  if (baustelleVerborgen(v.baustelle, L)) return nichtVerfuegbar(v);   // concept:v2_sicht_baustelle_1220 (AUS : false sans calcul)
   const zeile = textFuer(v.zeile, L);
   return Object.freeze(ohneGeld({ ...v, gruende: texte(v.gruende, L), fehlend: texte(v.fehlend, L), quellen: quellenFuer(v.quellen), zeile: zeile == null ? "" : zeile, gefiltert: true }));
 }
-const verdikteFuer = (l, L) => (Array.isArray(l) ? l.map((v) => verdiktFuerLeser(v, L)).filter(Boolean) : []);
+const verdikteFuer = (l, L) => (Array.isArray(l) ? (istBaustellenLeser(L) ? ((L2) => l.filter((v) => !baustelleVerborgen(v && v.baustelle, L2)).map((v) => verdiktFuerLeser(v, L2)).filter(Boolean))(mitVerborgenen(L, l)) : l.map((v) => verdiktFuerLeser(v, L)).filter(Boolean)) : []);   // concept:v2_sicht_baustelle_1220 AN : un chantier caché ne figure pas dans une liste
 
 /** Le refus : la forme d'un écran vide, sans un chiffre ni un lieu. */
 const verweigert = (L, extra = {}) => Object.freeze({ verweigert: true, text: verweigertText(L), ...extra });
@@ -149,6 +214,7 @@ export function verdikteSicht(verdikte, L) {
   return L && L.darf.plan ? verdikteFuer(verdikte, L) : [];
 }
 export function planSicht(d, L) {
+  if (ersterBaustellenPass(L, d)) { const L2 = mitVerborgenen(L, d.zeilen); return ohneVerborgeneTief(planSicht({ ...d, zeilen: (d.zeilen || []).filter((z) => !baustelleVerborgen(z && z.baustelle, L2)) }, L2), L2); }   // concept:v2_sicht_baustelle_1220 AN : la ligne d'un chantier caché ne sort pas
   if (!(L && L.darf.plan)) return verweigert(L, { von: d ? d.von : "", bis: d ? d.bis : "", zeilen: [], quellen: {}, fehlend: [] });
   const rest = { ...d };
   delete rest.stand;   // `stand` : le registre interne des sources (non affiché) ne sort pas
@@ -156,11 +222,18 @@ export function planSicht(d, L) {
     ...(d.buero ? { buero: bueroSicht(d.buero, L) } : {}) };
 }
 export function doppeltSicht(d, L) {
+  if (ersterBaustellenPass(L, d)) {   // concept:v2_sicht_baustelle_1220 AN : la personne reste sur le chantier visible ; l'autre côté = « nicht verfügbar » (ni lieu, ni heure, ni phrase)
+    const L2 = mitVerborgenen(L, (d.faelle || []).flatMap((f) => [...(f && Array.isArray(f.baustellen) ? f.baustellen : []), ...(f && Array.isArray(f.verdikte) ? f.verdikte : [])]));
+    const fall = (f) => (f && Array.isArray(f.baustellen) && f.baustellen.some((b) => baustelleVerborgen(b, L2))
+      ? { ...f, baustellen: f.baustellen.map((b) => (baustelleVerborgen(b, L2) ? NICHT_VERFUEGBAR : b)), zeit: "", satz: NICHT_VERFUEGBAR } : f);
+    return ohneVerborgeneTief(doppeltSicht({ ...d, faelle: (d.faelle || []).map(fall) }, L2), L2);
+  }
   if (!(L && L.darf.plan)) return verweigert(L, { faelle: [], quellen: {}, fehlend: [] });
   return { ...d, quellen: quellenFuer(d.quellen), faelle: d.faelle.map((f) => ({ ...f, satz: textFuer(f.satz, L) ?? "", verdikte: verdikteFuer(f.verdikte, L), ...(typeof L.namenText === "function" ? { person: L.namenText(f.person) } : {}) })) };   /* HOTFIX N1 : la personne doublement planifiée (AUS : rien) */
 }
 const varianteSicht = (v, L) => ohneGeld({ ...v, verdikte: verdikteFuer(v.verdikte, L), grund: textFuer(v.grund, L) ?? "", zusatz: textFuer(v.zusatz, L) ?? "" });
 export function vergleichSicht(r, L) {
+  if (ersterBaustellenPass(L, r)) { const L2 = mitVerborgenen(L, (r.varianten || []).flatMap((v) => (v && Array.isArray(v.verdikte) ? v.verdikte : []))); return ohneVerborgeneTief(vergleichSicht(r, L2), L2); }   // concept:v2_sicht_baustelle_1220
   if (!(L && L.darf.plan)) return verweigert(L, { varianten: [], quellen: {}, fehlend: [], kopie: true, schreibt: false });
   return ohneGeldTief({ ...r, quellen: quellenFuer(r.quellen), varianten: r.varianten.map((v) => varianteSicht(v, L)) }, L);
 }
@@ -171,6 +244,7 @@ export function bueroSicht(b, L) {
   return { ...b, verdikte: verdikteFuer(b.verdikte, L) };
 }
 export function kriseSicht(k, L) {
+  if (ersterBaustellenPass(L, k)) { const L2 = mitVerborgenen(L, Object.values(k.plaene || {}).flatMap((p) => (p && Array.isArray(p.verdikte) ? p.verdikte : []))); return ohneVerborgeneTief(kriseSicht(k, L2), L2); }   // concept:v2_sicht_baustelle_1220
   if (!(L && L.darf.plan)) return verweigert(L, { titel: verweigertText(L), ereignisse: [], bedeutung: [], plaene: {}, rueckfall: "", quellen: {}, fehlend: [], kopie: true, schreibt: false });
   const plaene = Object.fromEntries(Object.entries(k.plaene).map(([id, p]) => [id, varianteSicht(p, L)]));
   const ereignisse = k.ereignisse.filter((e) => e.domaene !== "buero" || (L && L.darf.verwaltung))
@@ -178,6 +252,11 @@ export function kriseSicht(k, L) {
   return ohneGeldTief({ ...k, quellen: quellenFuer(k.quellen), ereignisse, bedeutung: k.bedeutung.map(ohneGeld), plaene }, L);
 }
 export function lageSicht(lage, L) {
+  if (ersterBaustellenPass(L, lage)) {   // concept:v2_sicht_baustelle_1220 AN : verdicts cachés hors liste, somme recomptée, textes nettoyés
+    const L2 = mitVerborgenen(L, [...(Array.isArray(lage.verdikte) ? lage.verdikte : []), ...(lage.buero && Array.isArray(lage.buero.verdikte) ? lage.buero.verdikte : [])]);
+    const out = lageSicht(lage, L2);
+    return ohneVerborgeneTief({ ...out, summe: summeSichtbar(out.verdikte, out.summe) }, L2);
+  }
   if (!(L && L.darf.plan)) return verweigert(L, { kopf: lage ? lage.kopf : null, verdikte: [], summe: null, quellen: {}, kopie: true, schreibt: false });
   return { ...lage, verdikte: verdikteFuer(lage.verdikte, L), quellen: quellenFuer(lage.quellen), ...(lage.buero ? { buero: bueroSicht(lage.buero, L) } : {}) };
 }
