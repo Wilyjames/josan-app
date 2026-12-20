@@ -5,7 +5,8 @@ import { describe, it, expect } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { pruefeBeziehung, beziehung, BINDUNGEN } from "../beziehung.js";
 import { pruefeRelation, RELATION_ARTEN } from "../../zeit/vertraege.js";
-import { WORT, AUS_ZEIT, NACH_ZEIT, einheitlich, istWort } from "../../kern/beziehungWort.js";
+import { VOKABULAR, AUS_VERTRAEGE, NACH_VERTRAEGE, bindungEinheitlich as einheitlich } from "../../modell/audit54.js";
+import * as AUDIT54 from "../../modell/audit54.js";
 import { beziehungPruefer, relationPruefer, beziehungBauer, beziehungWortAn, V2_BEZIEHUNG_WORT } from "../beziehungWortTor.js";
 
 const bz = (bindung) => ({ von: { art: "person", id: "p1" }, nach: { art: "posten", id: "q1" }, typ: "besetzt", bindung, gruppe: "g",
@@ -13,15 +14,22 @@ const bz = (bindung) => ({ von: { art: "person", id: "p1" }, nach: { art: "poste
 const rel = (art) => ({ von: "p", nach: "s", art, quelle: "plan", version: "1", beginn: 0, ende: 100 });
 const MOTS = [...new Set([...BINDUNGEN, ...RELATION_ARTEN, "optionell", "", null, undefined, 7])];
 
-describe("C3 · la table : un seul vocabulaire", () => {
-  it("le mot unique est celui du concept et du dossier", () => { expect(WORT).toEqual(BINDUNGEN); });
+describe("C3 · la table vient de modell/audit54.js : un seul vocabulaire", () => {
+  it("le mot unique est celui du concept et du dossier", () => { expect(VOKABULAR).toEqual(BINDUNGEN); });
   it("chaque mot de zeit/vertraege.js se rapporte à un mot unique, dans l'ordre", () => {
     expect(RELATION_ARTEN.map(einheitlich)).toEqual(BINDUNGEN);
-    expect(AUS_ZEIT).toEqual({ pflicht: "pflicht", alternative: "alternativ", optional: "fakultativ", vorlaeufig: "provisorisch" });
-    expect(RELATION_ARTEN.map((w) => NACH_ZEIT[einheitlich(w)])).toEqual([...RELATION_ARTEN]);
+    expect(AUS_VERTRAEGE).toEqual({ pflicht: "pflicht", alternative: "alternativ", optional: "fakultativ", vorlaeufig: "provisorisch" });
+    expect(RELATION_ARTEN.map((w) => NACH_VERTRAEGE[einheitlich(w)])).toEqual([...RELATION_ARTEN]);
   });
-  it("un mot inconnu reste inconnu (jamais deviné)", () => { for (const m of ["optionell", "", null, undefined, 7, {}]) { expect(einheitlich(m)).toBeNull(); expect(istWort(m)).toBe(false); } });
-  it("la table est gelée", () => { expect(Object.isFrozen(WORT)).toBe(true); expect(Object.isFrozen(AUS_ZEIT)).toBe(true); expect(Object.isFrozen(NACH_ZEIT)).toBe(true); });
+  it("un mot inconnu reste inconnu (jamais deviné)", () => { for (const m of ["optionell", "", null, undefined, 7, {}]) expect(einheitlich(m)).toBeNull(); });
+  it("la porte utilise la table d'audit54 : aucune copie (le fichier de la porte n'écrit pas les mots de zeit)", async () => {
+    const fs = await import("node:fs");
+    const t = fs.readFileSync("src/modules/v2/dossier/beziehungWortTor.js", "utf8");
+    expect(t).toMatch(/from "\.\.\/modell\/audit54\.js"/);
+    expect(t).not.toMatch(/audit54Tor/);
+    expect(t).not.toMatch(/vorlaeufig|optional|alternative["']/);
+    expect(typeof AUDIT54.bindungEinheitlich).toBe("function");
+  });
 });
 
 const AN = { an: () => true }, AUS = { an: () => false };

@@ -15,10 +15,10 @@ Le concept 5.3 (l. 338) dit : « Une relation peut être obligatoire, alternativ
 | `zeit/vertraege.js` (RELATION_ARTEN) | pflicht · alternative · optional · vorlaeufig |
 
 ## Ce que fait la clé
-- **Mot unique** = celui du concept et du dossier. Table de correspondance dans un fichier neuf, pur : `src/modules/v2/kern/beziehungWort.js` (`WORT`, `AUS_ZEIT`, `NACH_ZEIT`, `einheitlich`, `istWort`) ; la porte rapporte le mot reçu au mot que CHAQUE moteur attend (`NACH_ZEIT` pour zeit) avant de l'appeler.
+- **Mot unique** = celui du concept et du dossier. La table de correspondance vient de `src/modules/v2/modell/audit54.js` (`bindungEinheitlich`, `NACH_VERTRAEGE`, tirées de `BINDUNGEN` et `RELATION_ARTEN`, jamais recopiées ; les fonctions PURES, pas `audit54Tor.js` dont la clé est une autre) ; la porte rapporte le mot reçu au mot que CHAQUE moteur attend avant de l'appeler.
 - **AN** : la porte fait que `dossier/beziehung.js` comprend aussi alternative / optional / vorlaeufig (rapportés à alternativ / fakultativ / provisorisch) ; `zeit/vertraege.js` comprend aussi alternativ / fakultativ / provisorisch. `beziehungBauer` construit la relation avec le mot unique. Un mot inconnu reste une erreur (« bindung unbekannt », « art unbekannt »), jamais deviné.
 - **Aucune valeur stockée ne change** : la table n'est lue que pour COMPRENDRE un mot. Rien n'est écrit, aucune migration.
-- **Sans hôte** : aucun écran ne lit ce mot ; le moteur seul est livré et prouvé par ses bancs. Un futur hôte prend sa fonction dans `beziehungWortTor.js`.
+- **Sans hôte** : la porte n'a AUCUN appelant aujourd'hui (l'hôte naturel, `anschluss/audit16.js`, reste AUS par décision) ; aucun écran ne lit ce mot ; le moteur seul est livré et prouvé par ses bancs. Un futur hôte prend sa fonction dans `beziehungWortTor.js`.
 
 **Empfehlung: an** — rien n'est lu en base, rien n'est écrit : un mot de plus est compris, aucune valeur n'est réécrite.
 **Lohn/Projekte : manuell, auf Wunsch des Chefs.** Aucun montant, aucun motif d'absence, aucune ville, aucun id à l'écran.
@@ -27,10 +27,10 @@ Le concept 5.3 (l. 338) dit : « Une relation peut être obligatoire, alternativ
 Rien : la clé est indépendante (aucun écran). Elle n'a d'effet que chez un hôte qui appelle `beziehungWortTor.js`.
 
 ## Rückweg
-Remettre la clé à « aus » (ou la retirer) : les portes rendent `pruefeBeziehung`, `pruefeRelation`, `beziehung` eux-mêmes ; sortie identique à l'octet. Retrait complet : supprimer `kern/beziehungWort.js`, `dossier/beziehungWortTor.js` et le banc ; rien d'autre n'a été touché. Rien en base.
+Remettre la clé à « aus » (ou la retirer) : les portes rendent `pruefeBeziehung`, `pruefeRelation`, `beziehung` eux-mêmes ; sortie identique à l'octet. Retrait complet : supprimer `dossier/beziehungWortTor.js`, le banc et la ligne ajoutée à `audit54.test.js` ; rien d'autre n'a été touché. Rien en base.
 
 ## Fichiers
-- `src/modules/v2/kern/beziehungWort.js` (neuf, pur) · `src/modules/v2/dossier/beziehungWortTor.js` (neuf, la clé)
+- `src/modules/v2/dossier/beziehungWortTor.js` (neuf, la clé ; importe `modell/audit54.js`) · `src/modules/v2/modell/__tests__/audit54.test.js` (liste exacte des appelants : + `beziehungWortTor.js`)
 - Aucun moteur modifié : `dossier/beziehung.js` et `zeit/vertraege.js` restent à l'octet.
 
 ## Bancs
