@@ -630,3 +630,7 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-20T21:54Z	reprise/c2-hotfix-h43-1220	d8742681d1	COORD2	C3	CONTROLE-OK	-	concept:v2_vier_daten_basis_1220	base 8e88ae71b3 (2 commits)
 2026-12-20T21:52Z	c3/concept-pilot-passage-1220	212bfc1e39	K-CONCEPT-FIN-E	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base ca80798274 (1 commits)
 2026-12-20T21:56Z	c3/concept-pilot-passage-1220	7d6d44694b	K-CONCEPT-FIN-E	C3	CONTROLE-OK	-	concept:v2_pilot_passage_1220	base ca80798274 (2 commits)
+2026-12-20T21:57Z	c3/v2-lage-schnell-1220	1aa8c65e3f	P-INNEN-WOCHE-BAU	C3	CONTROLE-OK	-	fix:v2_lage_schnell_1220	base 8e88ae71b3 (2 commits)
+2026-12-20T22:05Z	c3/concept-sicht-audit-1220	b6b2f7a456	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_sicht_audit_1220	base ca80798274 (1 commits)
+2026-12-20T22:06Z	c3/concept-dossier-phasen-1220	fd622b79fa	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	concept:v2_dossier_phasen_1220	base ca80798274 (1 commits)
+2026-12-20T22:06Z	c3/fix-ja-veraltet-1220	ea3dc902ba	K-CONCEPT-FIN-B	C3	CONTROLE-OK	-	fix:v2_ja_veraltet_1220	base ca80798274 (1 commits)
