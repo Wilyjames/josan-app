@@ -102,6 +102,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_signale_alle_1218", phase: "vorbereitung", sieht: Object.freeze(PROFILE.filter((p) => p !== "lohn")), was: "Alle Signale in „Meine Signale“" },
   { key: "concept:v2_terrain_l1_1218", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Erledigt, wenn · Schon getan" },
   { key: "concept:v2_signale_buendeln_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Meine Signale: Hinweise gebündelt (eine Zeile)" },
+  { key: "concept:v2_dossier_vier_sichten_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: Akte gemeinsamen Ursprungs, jeder Fakt mit seinem Stand, jedes Profil sieht seinen Teil" },   // lot c3 20.12 (12.2 l. 906)
   { key: "concept:v2_abschluss_ln_1220", phase: "vorbereitung", sieht: PLAN, was: "Meine Signale: LN abgelehnt erst erledigt, wenn eine annehmbare Fassung beim berechtigten Empfänger angekommen ist" },
   { key: "concept:v2_dossier_akte_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: auslösendes Ereignis, Vorfall, erreichte Objekte mit Version, schon getan (lesbar, ohne Kennungen)" },
   { key: "concept:v2_ziel_echt_1218", phase: "vorbereitung", sieht: PLAN, was: "Gleiches Ziel, vier Blickwinkel (echter Plan)" },
