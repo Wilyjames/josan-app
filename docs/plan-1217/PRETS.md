@@ -763,3 +763,18 @@
   - Bancs, UTC et Berlin, 0 refus : lage-verbraucher-1220 9/9, parallel-1218 11/11, keine-paie 595/595, keine-paie-jsx-1219 111 + 4 expected fail (inchangé), c2-cles-2bis-1219 198/198.
   - Rouge identique à la base : lot6-konvergenz-1218 9/10 (R7).
   - AUS = octet : calculé à l'exécution pour 7 valeurs de clé, 0 champ en plus, et le JSON est identique au résultat AUS.
+- C3 03:43Z PRÊT (train 6) c3/v2-dossier-akte-1220 @3691411881 (C-SIGNALE2 lot 2). Empilé sur abschluss_ln 39fdaadcbd, qu'il REMPLACE au train. Base 437ee538df, 1 commit de plus, 6 fichiers, 0 suppression, 0 épinglé, 0 nom de paie.
+  - Clé concept:v2_dossier_akte_1220 (AUS), fiche docs/schalter/concept-v2-dossier-akte-1220.md, 1 ligne dans le plan des clés.
+  - Changements : propagation/audit12.js (dossierAkte a enfin un appelant V2) ; anschluss/signale.js (réexport, car un banc veut que seul signale.js importe audit12.js) ; anschluss/SignalMarken.jsx (lignes complétées, 82 = 82).
+  - AN : la liste « Akte des Dossiers » donne la source et l'incident, ce qui a été atteint, et ce qui est déjà fait, avec des références lisibles (Schicht et date). 0 id, 0 nom, 0 ville, 0 montant.
+  - NICHT GELESEN : l'heure du signalement (non portée par les événements), la version de chaque objet (pas de version entière par Schicht en V2), et l'heure des actions sans concept:v2_signal_kreislauf_1219.
+  - lot_fini CONTROLE-OK. 0 conflit avec le train 6, les lots PRÊT et la prod fd902cdaa3.
+  - Bancs, UTC et Berlin, 0 refus : dossier-akte-1220 9/9, abschluss-ln-1220 14/14, audit12-1219 17/17, audit12-gf 7/7, signal-zustaende-1218 15/15, lernen-ecran 12/12, kreislauf-k-r4 17/17, keine-paie-jsx-1219 110 + 4 expected fail (inchangé), signale-buendeln 10/10, besoin-i120 3/3, l1-1218 8/8, lot5 17/17.
+  - Rouge identique à la base : bestaetigung-version-marken-a15-1219 5/6 (banc périmé, inscrit HORS-LISTE).
+  - AUS = octet : rendu de SignalMarken avec la clé absente contre « aus », calculé à l'exécution, avec et sans marques et avec 3 autres clés.
+- C3 03:43Z PRÊT (train 6) c3/rouges-code-1220 @571a42bc7f (K-ROUGES-CODE, ordre n°66, items 1, 3 et 4). Base 437ee538df, 3 commits, 3 fichiers, 0 suppression, 0 épinglé, 0 nom de fichier de paie.
+  - Item 1, 477edde8bd : sicht.js, liste LAUF_LESER (4 lecteurs réels ajoutés, 0 retiré). sicht-1218 passe de 2 rouges à 1 ; le dernier est NON PROUVÉ (paie).
+  - Item 3, 01eff5fdb6 : CORRIGÉ-BANC de chiffres-einsatz-1215, contrôle à l'octet et en chaîne du commit voulu 30f6256a3f. Il passe de 10 rouges à 9, tous NON PROUVÉ (8 bouchon, 1 garde).
+  - Item 4, 571a42bc7f : ablaeufeKatalog1217.gen.json refait par son script sous la wache, SANS D6 (--check = 0). L'écart est exactement celui relevé par K-REVUE-7. katalog1217 passe de 1/6 à 0/6 (HORS-LISTE corrigé). Les noms de paie déjà présents dans ce fichier sur une seule ligne sont comptés identiques avant et après, et rien n'est affiché.
+  - lot_fini CONTROLE-OK. CONFLIT attendu avec 29339fc326 sur sicht.js (LAUF_LESER) : on prend l'UNION, soit les 23 noms de 571a42bc7f plus « ../ansicht/antwort1220/antwortEcht.js », 24 noms, aucun retiré.
+  - Item 2, ablaeufe-v2-1216 (R5) : voie B, BESOIN COORD2. Il faudrait une dissection D6, 3 fichiers générés et une migration delta. Rien n'est fusionné.
